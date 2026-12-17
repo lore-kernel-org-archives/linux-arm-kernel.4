@@ -2,75 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC52E606B7CB
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:04:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE84A606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:13:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cnV8FYfC;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G0c9oOTx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=19g11Yto;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DAdcnyCD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ju+NezVXs7z49SwW5KLWVFLIjxcttdfS+ez+U+up5gg=; b=cnV8FYfCkxAIuS
-	PRCZR445f9haBvH7089SXak9EaPkrP5Wlo02ccOcwKSYclxDsN39LoVnRp5oJUoJncColTmq8ApWh
-	YaegbNNGSgKotKnagFVy5o/ni5AaKnN8OjbChiRfHfe3wS7m5rLo40zOZ5h07a/vCm8T7h1rwgZ6H
-	VTZ7jryTjJ/IXiH/1+XdwRjcAX0nZMbXaGgMztnZZvvQUts0oQYWrJs4mwWtdmgLFpTJtpwwZMHBA
-	lpjkt83DhlAJVdsy7VElbvHSnR6EyQqJzcfH8os3T9r/vy52sjSKhGy+rnm4ppgKJqNnrwBGtjwpy
-	nryezosGeOkzZsFS0mUg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=; b=19g11YtoHL+TbKgbyxPxtiZL0g
+	wIOiTbhDa+Up7F5RMVQesahSAsdNBNSIyhD+VP7H2k85jd48r5G7Eo234yuDXmVdSU5bgsRE9tJzq
+	HL+3HYPyLq+GAJIzmIDrv552D6E69/uVioppo7Q6sNyZo4EE/u+7n3oSeCLBhFEzfZmY+8v9EwfKB
+	Pe+Iie4TzBs+iKJv9u8S8RhPulqy4Uygq2JKbWfuxzg6qyoP/P6C3xdixgmRStOQY5d/cr4RGOZxc
+	AxVB5tjwIXClSyjFGYP4wMLN2gnAdT3N3IcTE4qeLbg1FJV96QUS8jbn1ehJK3joM5NuJqH9Q2d5n
+	wn2N7deQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDxs-0000000HILj-07W9;
-	Thu, 17 Dec 2026 16:04:20 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDxA-0000000HHi8-1a48
+	id 1xeE6o-0000000HJtd-24Io;
+	Thu, 17 Dec 2026 16:13:34 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeE6n-0000000HJtU-1TmK
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:03:37 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6ECBB143D;
-	Thu, 17 Dec 2026 08:03:32 -0800 (PST)
-Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 489643F628;
-	Thu, 17 Dec 2026 08:03:33 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797523415; bh=b/25j4p/xHVP+bxUnPYKrg0B1MtgwrlFodekLXSy1hQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=G0c9oOTxO1NbjVpG2aYLIs2AT1DqyyMyASLrlyIggyo5G3T+0qmZovsmBg9C3av2H
-	 YKRjEgM9s1PG0CPWZg7XmQFyuqkxcNKj93LFfD2QY7IzhuHwjjxgpkLAERlupNmi9g
-	 JjpxHnES7XU/rH+ztAcOCVuhYDWrzZAoWEeiMkQI=
-From: Leo Yan <leo.yan@arm.com>
-Date: Thu, 17 Dec 2026 16:02:58 +0000
-Subject: [PATCH v3 19/20] coresight: trbe: Keep the perf handle in per-CPU
- data
+	Thu, 17 Dec 2026 16:13:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9998060E4C;
+	Thu, 17 Dec 2026 16:13:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5B031F000DE;
+	Thu, 17 Dec 2026 16:13:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797524012;
+	bh=7kGwqfZEIdiK7Z374ETnYkNTq5J2mSKDF3yDw0fscp8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DAdcnyCDDpARxZIFWHvCvOZ54W3dVa0Nt2O3dx7a/SHj86VyR/tuhtlz537nBtgGR
+	 EqTHrSJYvvWt19lT7TVfeWe/G9jYfgYaiK5DELdaPXRoi1WcyxsX1Acifrp/LqKb8j
+	 iejH2+1GcnzmnLL7cwk15VD/Rm6MtRxtcZJ4ZI53WH1Vv/B/YFDBWvtGYEji4nR8Lt
+	 5WcodtSMKnmPUpE4IeHd9LjYI7jyPo1F2sFFw+y+4YEB1KqRigdTZ4C14jOZnloxyC
+	 A6A2y16DW8A7Sf79GeSpeJSIUz5U3ZBrvQt3fAHMKOc61MnpR5wXzhKmTCqusCWLo5
+	 9BXkgHjt/6CVw==
+Date: Thu, 17 Dec 2026 16:13:26 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: leo.bras@arm.com, maz@kernel.org, oupton@kernel.org, 
+	fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, 
+	yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com, 
+	rkeilty@meta.com, atish.patra@linux.dev, dgreid@meta.com
+Subject: Re: [PATCH v4] KVM: arm64: Size the stage-2 memcaches from the IPA
+ limit
+Message-ID: <ayQIfsrnk0xqCq9Y@gremlin>
+References: <20261217152521.806062-1-usama.arif@linux.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-trbe_enable_disable_irq_handle_refactor-v3-19-5dd125dcbc15@arm.com>
-References: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
-In-Reply-To: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Anshuman Khandual <anshuman.khandual@arm.com>, 
- Tamas Petz <tamas.petz@arm.com>, Tamas Zsoldos <tamas.zsoldos@arm.com>, 
- Suyash Mahar <smahar@meta.com>, Amir Ayupov <aaupov@fb.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- coresight@lists.linaro.org, Leo Yan <leo.yan@arm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797523371; l=6457;
- i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=b/25j4p/xHVP+bxUnPYKrg0B1MtgwrlFodekLXSy1hQ=;
- b=ggryjhk/syidPtwc/uWyWDdBNkSTFeG0qXfAMXiM5b1B2ugtDlKGAb8AK/9xBLuWYhRkUCvzo
- 4ZMcImnwQ6yDQGcoupIP9H3hpqEOXpwQWO/rue7V83hc3QJMdhxA8xT
-X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
- pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_080336_515138_D330DC82 
-X-CRM114-Status: GOOD (  19.23  )
-X-Spam-Score: -4.4 (----)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217152521.806062-1-usama.arif@linux.dev>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,199 +72,174 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Arm SPE owns a per-CPU perf output handle for the PMU lifetime. TRBE
-instead receives a handle from CoreSight when enabling its sink.
+On Thu, Dec 17, 2026 at 07:25:21AM -0800, Usama Arif wrote:
+> When fewer than kvm_mmu_cache_min_pages() pages are left, a stage-2
+> fault that may need new tables refills the vCPU's memcache to
+> KVM_ARCH_NR_OBJS_PER_MEMORY_CACHE, 40 on arm64, although one map
+> allocates at most kvm_mmu_cache_min_pages(), 3 or fewer. Only vCPU
+> destruction frees the memcache, so the rest stays allocated: up to
+> 2.5 MiB per vCPU with 64 KiB pages. On a 64 KiB host running 101 VMs
+> with 4 vCPUs and 1 GiB each, the memcaches held 986 MiB, against 25 MiB
+> of stage-2 tables in use.
+>
+> Size the memcaches for one map on the deepest stage-2 the host
+> supports, the one for kvm_ipa_limit, so that a refill covers a map on
+> any of a VM's stage-2s. A memcache's capacity can't change once it has
+> been used, and with NV the vCPU's memcache also feeds the shadow
+> stage-2s, which are sized from kvm_ipa_limit.
+> kvm_phys_addr_ioremap()'s temporary memcache uses the same capacity.
+> The pKVM hypervisor memcache and the eager split cache are unchanged.
+>
+> kvm_get_vtcr() uses at least 2 levels, and the capacity has to assume
+> the same, or it would be 0 with 64 KiB pages and a 32-bit IPA limit.
+> Move that minimum into stage2_pgtable_levels(), which only
+> kvm_get_vtcr() used.
+>
+> With a 48-bit IPA limit, the capacity is 3 pages with 4 KiB pages and
+> 2 with 16 KiB and 64 KiB pages, so the memcaches on the host above hold
+> at most 51 MiB instead of 986 MiB, saving at least 935 MiB. Stage-2
+> faults took as long as with 40 on 4 KiB, 16 KiB and 64 KiB kernels, and
+> so did block splits under dirty logging with 4 KiB pages. With 16 KiB
+> and 64 KiB pages, splits were up to about 0.1 ms per VM faster with 40,
+> which allocates their tables in advance and in bigger batches.
+>
+> Suggested-by: Marc Zyngier <maz@kernel.org>
+> Suggested-by: Leonardo Bras <leo.bras@arm.com>
+> Signed-off-by: Usama Arif <usama.arif@linux.dev>
 
-Store the session handle in trbe_cpudata and pass the CPU data as the
-IRQ context. This removes the separate per-CPU array of handle pointers.
-Use the CPU data directly to disable TRBE in the IRQ handler and keep
-passing the validated perf handle to the overflow and spurious interrupt
-handlers.
+Thanks, LGTM, so:
 
-Allocate the CPU data before registering the IRQ and free it after
-releasing the IRQ, keeping the IRQ context valid throughout registration.
+Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Moving the allocation to arm_trbe_probe_irq() removes the only error
-return from arm_trbe_probe_coresight(). Make both the CoreSight probe
-and removal helpers return void and simplify the probe error path.
+Also tested locally and all good, with pre-fault self tests all passing, so:
 
-Reviewed-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Leo Yan <leo.yan@arm.com>
----
- drivers/hwtracing/coresight/coresight-trbe.c | 53 +++++++++++-----------------
- 1 file changed, 20 insertions(+), 33 deletions(-)
+Tested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index dda6b3353df22bfe6bb5b52a34b81332cc3cd62d..615432bc883c6ae8aa39c00c2f5e9164667fda52 100644
---- a/drivers/hwtracing/coresight/coresight-trbe.c
-+++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -139,6 +139,7 @@ struct trbe_save_state {
-  * @cpu			- CPU this TRBE belongs to.
-  * @mode		- Mode of current operation. (perf/disabled)
-  * @buf			- Buffer configuration retained for the enabled session.
-+ * @handle		- Perf output handle from successful enable until disable.
-  * @drvdata		- TRBE specific drvdata
-  * @errata		- Bit map for the errata on this TRBE.
-  */
-@@ -149,6 +150,7 @@ struct trbe_cpudata {
- 	int cpu;
- 	enum cs_mode mode;
- 	struct trbe_buf *buf;
-+	struct perf_output_handle *handle;
- 	struct trbe_drvdata *drvdata;
- 	struct trbe_save_state save_state;
- 	DECLARE_BITMAP(errata, TRBE_ERRATA_MAX);
-@@ -156,7 +158,6 @@ struct trbe_cpudata {
- 
- struct trbe_drvdata {
- 	struct trbe_cpudata __percpu *cpudata;
--	struct perf_output_handle * __percpu *handle;
- 	struct hlist_node hotplug_node;
- 	int irq;
- 	cpumask_t supported_cpus;
-@@ -1108,7 +1109,7 @@ static int arm_trbe_enable(struct coresight_device *csdev, enum cs_mode mode,
- 		return ret;
- 	}
- 
--	*this_cpu_ptr(drvdata->handle) = handle;
-+	cpudata->handle = handle;
- 	cpudata->buf = buf;
- 	cpudata->mode = mode;
- 	return 0;
-@@ -1129,8 +1130,8 @@ static int arm_trbe_disable(struct coresight_device *csdev)
- 	trbe_drain_and_disable_local(cpudata);
- 	clr_trbe_status();
- 
--	*this_cpu_ptr(drvdata->handle) = NULL;
- 	buf->cpudata = NULL;
-+	cpudata->handle = NULL;
- 	cpudata->buf = NULL;
- 	cpudata->mode = CS_MODE_DISABLED;
- 	return 0;
-@@ -1220,9 +1221,8 @@ static u64 cpu_prohibit_trace(void)
- 
- static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
- {
--	struct perf_output_handle **handle_ptr = dev;
--	struct perf_output_handle *handle = *handle_ptr;
--	struct trbe_buf *buf;
-+	struct trbe_cpudata *cpudata = dev;
-+	struct perf_output_handle *handle = cpudata->handle;
- 	enum trbe_fault_action act;
- 	u64 status;
- 	bool truncated = false;
-@@ -1249,8 +1249,7 @@ static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
- 	 * Ensure the trace is visible to the CPUs and
- 	 * any external aborts have been resolved.
- 	 */
--	buf = etm_perf_sink_config(handle);
--	trbe_drain_and_disable_local(buf->cpudata);
-+	trbe_drain_and_disable_local(cpudata);
- 	clr_trbe_irq();
- 	isb();
- 
-@@ -1520,14 +1519,10 @@ static void arm_trbe_remove_coresight_cpu(struct trbe_drvdata *drvdata, int cpu)
- 	}
- }
- 
--static int arm_trbe_probe_coresight(struct trbe_drvdata *drvdata)
-+static void arm_trbe_probe_coresight(struct trbe_drvdata *drvdata)
- {
- 	int cpu;
- 
--	drvdata->cpudata = alloc_percpu(typeof(*drvdata->cpudata));
--	if (!drvdata->cpudata)
--		return -ENOMEM;
--
- 	for_each_cpu(cpu, &drvdata->supported_cpus) {
- 		/* If we fail to probe the CPU, let us defer it to hotplug callbacks */
- 		if (smp_call_function_single(cpu, arm_trbe_probe_cpu, drvdata, 1))
-@@ -1537,10 +1532,9 @@ static int arm_trbe_probe_coresight(struct trbe_drvdata *drvdata)
- 		if (cpumask_test_cpu(cpu, &drvdata->supported_cpus))
- 			smp_call_function_single(cpu, arm_trbe_enable_cpu, drvdata, 1);
- 	}
--	return 0;
- }
- 
--static int arm_trbe_remove_coresight(struct trbe_drvdata *drvdata)
-+static void arm_trbe_remove_coresight(struct trbe_drvdata *drvdata)
- {
- 	int cpu;
- 
-@@ -1548,8 +1542,6 @@ static int arm_trbe_remove_coresight(struct trbe_drvdata *drvdata)
- 		smp_call_function_single(cpu, arm_trbe_disable_cpu, drvdata, 1);
- 		arm_trbe_remove_coresight_cpu(drvdata, cpu);
- 	}
--	free_percpu(drvdata->cpudata);
--	return 0;
- }
- 
- static void arm_trbe_probe_hotplugged_cpu(struct trbe_drvdata *drvdata)
-@@ -1635,14 +1627,14 @@ static int arm_trbe_probe_irq(struct platform_device *pdev,
- 
- 	cpumask_copy(&drvdata->supported_cpus, affinity);
- 
--	drvdata->handle = alloc_percpu(struct perf_output_handle *);
--	if (!drvdata->handle)
-+	drvdata->cpudata = alloc_percpu(typeof(*drvdata->cpudata));
-+	if (!drvdata->cpudata)
- 		return -ENOMEM;
- 
- 	ret = request_percpu_irq_affinity(drvdata->irq, arm_trbe_irq_handler, DRVNAME,
--					  affinity, drvdata->handle);
-+					  affinity, drvdata->cpudata);
- 	if (ret) {
--		free_percpu(drvdata->handle);
-+		free_percpu(drvdata->cpudata);
- 		return ret;
- 	}
- 	return 0;
-@@ -1650,8 +1642,8 @@ static int arm_trbe_probe_irq(struct platform_device *pdev,
- 
- static void arm_trbe_remove_irq(struct trbe_drvdata *drvdata)
- {
--	free_percpu_irq(drvdata->irq, drvdata->handle);
--	free_percpu(drvdata->handle);
-+	free_percpu_irq(drvdata->irq, drvdata->cpudata);
-+	free_percpu(drvdata->cpudata);
- }
- 
- static int arm_trbe_device_probe(struct platform_device *pdev)
-@@ -1676,19 +1668,14 @@ static int arm_trbe_device_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	ret = arm_trbe_probe_coresight(drvdata);
--	if (ret)
--		goto probe_failed;
-+	arm_trbe_probe_coresight(drvdata);
- 
- 	ret = arm_trbe_probe_cpuhp(drvdata);
--	if (ret)
--		goto cpuhp_failed;
-+	if (ret) {
-+		arm_trbe_remove_coresight(drvdata);
-+		arm_trbe_remove_irq(drvdata);
-+	}
- 
--	return 0;
--cpuhp_failed:
--	arm_trbe_remove_coresight(drvdata);
--probe_failed:
--	arm_trbe_remove_irq(drvdata);
- 	return ret;
- }
- 
+> ---
+> This depends on Lorenzo's "KVM: arm64: Unconditionally top up the mmu
+> memcache on user fault" [1]. Without it, a permission fault that has to
+> install a new mapping can find the memcache empty, as it already can
+> with 40, and a smaller capacity makes that easier to hit.
 
--- 
-2.34.1
+Thanks!
 
+>
+> v3 -> v4: https://lore.kernel.org/all/20261207144504.1408220-1-usama.arif@linux.dev/
+> - Retitle, as the patch doesn't use kvm_mmu_cache_min_pages() (Lorenzo).
+> - Move kvm_get_vtcr()'s minimum of 2 levels, and its comment, into
+>   stage2_pgtable_levels() (Lorenzo).
+> - State the dependency on [1] (Lorenzo).
+>
+> v2 -> v3: https://lore.kernel.org/all/20261130143039.867874-1-usama.arif@linux.dev/
+> - One capacity per host from kvm_ipa_limit, computed at top-up, instead
+>   of one per VM in struct kvm_arch (Leo).
+> - Cover one map instead of two. 2x and 4x were no faster than 1x [2].
+>
+> [1] https://lore.kernel.org/all/20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org/
+> [2] https://lore.kernel.org/all/25bc8bdf-53b4-40ad-ad56-db71aedd0d23@linux.dev/
+> ---
+>  arch/arm64/include/asm/stage2_pgtable.h |  6 +++++-
+>  arch/arm64/kvm/hyp/pgtable.c            |  6 ------
+>  arch/arm64/kvm/mmu.c                    | 17 ++++++++++++++---
+>  3 files changed, 19 insertions(+), 10 deletions(-)
+>
+> diff --git a/arch/arm64/include/asm/stage2_pgtable.h b/arch/arm64/include/asm/stage2_pgtable.h
+> index cf57da90b5d152..40544920170250 100644
+> --- a/arch/arm64/include/asm/stage2_pgtable.h
+> +++ b/arch/arm64/include/asm/stage2_pgtable.h
+> @@ -8,6 +8,7 @@
+>  #ifndef __ARM64_S2_PGTABLE_H_
+>  #define __ARM64_S2_PGTABLE_H_
+>
+> +#include <linux/minmax.h>
+>  #include <linux/pgtable.h>
+>
+>  /*
+> @@ -19,8 +20,11 @@
+>   * IPA_SHIFT at stage2 expected by the hardware can be calculated using
+>   * the same logic used for the (non-collapsible) stage1 page tables but for
+>   * (IPA_SHIFT - 4).
+> + *
+> + * Use a minimum 2 level page table to prevent splitting host PMD huge pages
+> + * at stage2.
+>   */
+> -#define stage2_pgtable_levels(ipa)	ARM64_HW_PGTABLE_LEVELS((ipa) - 4)
+> +#define stage2_pgtable_levels(ipa)	max(ARM64_HW_PGTABLE_LEVELS((ipa) - 4), 2)
+>  #define kvm_stage2_levels(mmu)		VTCR_EL2_LVLS((mmu)->vtcr)
+>
+>  /*
+> diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
+> index 45bb3247312c42..9fe6c0a3b09d28 100644
+> --- a/arch/arm64/kvm/hyp/pgtable.c
+> +++ b/arch/arm64/kvm/hyp/pgtable.c
+> @@ -621,13 +621,7 @@ u64 kvm_get_vtcr(u64 mmfr0, u64 mmfr1, u32 phys_shift)
+>
+>  	vtcr |= FIELD_PREP(VTCR_EL2_PS, kvm_get_parange(mmfr0));
+>  	vtcr |= FIELD_PREP(VTCR_EL2_T0SZ, (UL(64) - phys_shift));
+> -	/*
+> -	 * Use a minimum 2 level page table to prevent splitting
+> -	 * host PMD huge pages at stage2.
+> -	 */
+>  	lvls = stage2_pgtable_levels(phys_shift);
+> -	if (lvls < 2)
+> -		lvls = 2;
+>
+>  	/*
+>  	 * When LPA2 is enabled, the HW supports an extra level of translation
+> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+> index d95465b86fa626..0d5dedd5390b6d 100644
+> --- a/arch/arm64/kvm/mmu.c
+> +++ b/arch/arm64/kvm/mmu.c
+> @@ -994,6 +994,16 @@ static int kvm_init_ipa_range(struct kvm_s2_mmu *mmu, unsigned long type)
+>  	return 0;
+>  }
+>
+> +/*
+> + * A memcache's capacity can't change once used, and a vCPU's memcache also
+> + * feeds the shadow stage-2s, so cover a map on the deepest stage-2 the host
+> + * supports: the one for kvm_ipa_limit.
+> + */
+> +static int kvm_mmu_cache_capacity(void)
+> +{
+> +	return stage2_pgtable_levels(get_kvm_ipa_limit()) - 1;
+> +}
+> +
+>  /*
+>   * Assume that @pgt is valid and unlinked from the KVM MMU to free the
+>   * page-table without taking the kvm_mmu_lock and without performing any
+> @@ -1317,8 +1327,8 @@ int kvm_phys_addr_ioremap(struct kvm *kvm, phys_addr_t guest_ipa,
+>  	guest_ipa &= PAGE_MASK;
+>
+>  	for (addr = guest_ipa; addr < guest_ipa + size; addr += PAGE_SIZE) {
+> -		ret = kvm_mmu_topup_memory_cache(&cache,
+> -						 kvm_mmu_cache_min_pages(mmu));
+> +		ret = __kvm_mmu_topup_memory_cache(&cache, kvm_mmu_cache_capacity(),
+> +						   kvm_mmu_cache_min_pages(mmu));
+>  		if (ret)
+>  			break;
+>
+> @@ -1671,7 +1681,8 @@ static int topup_mmu_memcache(struct kvm_s2_mmu *mmu, void *memcache)
+>  	int min_pages = kvm_mmu_cache_min_pages(mmu);
+>
+>  	if (!is_protected_kvm_enabled())
+> -		return kvm_mmu_topup_memory_cache(memcache, min_pages);
+> +		return __kvm_mmu_topup_memory_cache(memcache, kvm_mmu_cache_capacity(),
+> +						    min_pages);
+>
+>  	return topup_hyp_memcache(memcache, min_pages);
+>  }
+> --
+> 2.53.1-Meta
+>
+
+--
+Cheers, Lorenzo
 
