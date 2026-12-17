@@ -2,85 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 391F7606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:48:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3FF760A2603
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:50:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x5EewGUw;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=R+YlWAqJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xrtxr/ki;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=eP/MitzY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
-	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+p3BJRg/ZvbL5XCsh7v1r1MZLoz1kwEijrV7IZbKuX4=; b=x5EewGUwfisp8FPvE5T16ERwZq
-	MeN3eaTYnaFEQWxoWRXgY913b5LdC3e/0+wC8ZqGfJZwl/nJxdegHCTzflyHRp2eRlNqIHiR7lv1c
-	qScfMG3Jzn05FXOM3t7MTZ6NYS0P8ILLtHfs7fwMp0o4lW1fJCKtDj4rqH2jZkHXTQIB6XuNlH5Ri
-	nGpNntEhdbDWPS/DA7vscA6jia/u0Ha5Jr0junwui0X6FQzIBkfHqFMBZeE8vmE9xuaJ32tezVnzi
-	xd1ZLI31aOzgRxsQFUHQ4pd3tOUbLWPkbYaxDAIbwJLi3+g0W+pq8qpO9EkQ+oq1ND7UofbKkyaZg
-	U3+vJRBw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Tg1Jmz6m1gGdJM7rwUsx8P9bCB34SfNwZawl1W1C2yM=; b=Xrtxr/kilOD6i6
+	1a6lWXgr9njvQ7orNDAfIVEC0Pqv0hm1TBuybXo8yErwAQNOr9CBdAuD4H5ef7xbyZqIWdmirOPyE
+	F6u0qmlmbf58Yi+oI6MHQUDttsOJW+5iEMibAbhhT5X2R3W5bNu5LuQXz3O10Lf8lzIPGIdfpQuBm
+	5CPamlEWdXOWmW7VcMNZfXbhbljEHzSMReRaNJ5GhUEEH32u+bCx7fzRHZQujbuTAKNCSU4Vmwabo
+	XPxGZSXEkJhl5GNaJbi2Qk1sZl97nND7511ThToi+4LOIidGMpphC1fKxP4R+//z35x6IqSP+vo0e
+	/+h/z39VvIwRzAB7wfHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEes-0000000HQaJ-3ywn;
-	Thu, 17 Dec 2026 16:48:46 +0000
-Received: from mail-pl1-x647.google.com ([2607:f8b0:4864:20::647])
+	id 1xeEgT-0000000HQpw-0pfX;
+	Thu, 17 Dec 2026 16:50:25 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEea-0000000HQRr-2HhN
+	id 1xeEgQ-0000000HQnu-21Hm
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:48:29 +0000
-Received: by mail-pl1-x647.google.com with SMTP id d9443c01a7336-2f51aeea895so12982105ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 08:48:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797526107; x=1798130907; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+p3BJRg/ZvbL5XCsh7v1r1MZLoz1kwEijrV7IZbKuX4=;
-        b=R+YlWAqJ3n8L/bR6mV3whZnRg35YRxbBZDKjMjklgefLyAXXTHY7bhw5hJCIttWRoP
-         q2d9i6mciba7YY4aURHfHL1F/rVG1YuG3AKEoNXzXtsMPewQf1kmQW4DHLgbRwmj5IkC
-         nF7MOjAHfZWTLu3WimQjwOFTK350JSxtll+0ATANuxUXKdXRVuITp1DKGr5mxifvXhs6
-         SqPSDIMquFdf1i6V+XYhDy1tu8UpQuIm9ZXOb36IItU/SDnEeUipKGpTJGDL2BcPK3c2
-         5bqW/XKJa1qnjzRNER/M5xd4i9K42XYE74OA/snnkzsSZxv+jRkMeJCuQubux98wv8/X
-         X2Cg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797526107; x=1798130907;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+p3BJRg/ZvbL5XCsh7v1r1MZLoz1kwEijrV7IZbKuX4=;
-        b=VxX2IDOkfQ+a01hzjxlUcjxE2dbr4cQfBd9cV/ud2q9COYKFR5l7i/ryJ75CHAdvSh
-         I8SqgCKgLudIlODo/zDBqb1eo2TeqHEshdv3fpZrlwzLq1h5xjDz0bWSpg98XT8N5K9y
-         oFs5Cc2wSdE59aWotKDhCaKlNVSsDJwyf6bAXtL06mTtI5K0QTCQz1XamiGIF+iPGA+2
-         1/l2Gqtp6fjSCnqMkvaFQ0oZWCx7oLUyZeya9Qevfrh4mjE5+zU9Xm78W5mGPrVZ/xNA
-         Txh00LPOKPhoo+jmAQGEpyiljqqHsySwyaedIBQJ3kCrKgNoEDCORiPBQxFQkQpbtM3h
-         TDGw==
-X-Forwarded-Encrypted: i=1; AL+hErGwMnFcqdJV4QHtOnbOUZzWiWT7c4TArQSNFfv7pcPXi+I0v0bUyGWArVV02UC8Jr1bJINGpR9RF6raGSATaMac@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDFs0/oRDWwK+B62txYyWwF6p+qSH5QPB9i8bbwNgunH7mlu0h
-	btnRjv/Y1+JvC/Q621u6S/6vqUkY4zVFGvshhGAJdAMDGD+a/svqct8MqwfmFWIw3fqiRKU/3t7
-	xjVZnQA==
-X-Received: from plde2.prod.google.com ([2002:a17:902:d382:b0:2f5:3c56:bcd3])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:da8e:b0:2f5:5595:ad6
- with SMTP id d9443c01a7336-2f555950ce5mr18538165ad.26.1797526106426; Thu, 17
- Dec 2026 08:48:26 -0800 (PST)
-Date: Thu, 17 Dec 2026 08:48:25 -0800
-In-Reply-To: <05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk>
+	Thu, 17 Dec 2026 16:50:23 +0000
+Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 36323C59;
+	Thu, 17 Dec 2026 17:47:29 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797526050;
+	bh=OdxoBMgdJChWbcbCzH6UX6tveqwpflm0OqTm+/3BPbY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=eP/MitzYH3+k4b5zfNbHJMHPI/zg6et8Louo1hr9sNdEalsi4ZceC2S3ZmlAOtXYh
+	 D6wVbJye8u69+Q+sycE1cKM6NV6W7mgtFbFycpwvU47hJaaYLmz+gnBSgbgKFbLRXp
+	 7E97PiXqWp0RPJ1ElHiIRHmwYKcFOsoVXk/oDIOs=
+From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Date: Thu, 17 Dec 2026 18:49:50 +0200
+Subject: [PATCH v7 02/10] drm/tidss: Remove the unused 'is_enabled'
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk>
-Message-ID: <ayQSWe-Jrz0mGG-d@seanjc-mac.roam.internal>
-Subject: Re: Test failures in pre_fault_memory_test in -next
-From: Sean Christopherson <seanjc@google.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
-	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Aishwarya.TCV@arm.com, 
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-beagley-ai-display-v7-2-cc226a0642d0@ideasonboard.com>
+References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
+In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
+ Devarsh Thakkar <devarsht@ti.com>, 
+ Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
+ Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
+ Tero Kristo <kristo@kernel.org>
+Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1086;
+ i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
+ bh=OdxoBMgdJChWbcbCzH6UX6tveqwpflm0OqTm+/3BPbY=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLEZwyFeXdudDucUzg3eu/Lq0yCdtKaRwVp+
+ 1xuBLeD2c6JAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxAAKCRD6PaqMvJYe
+ 9QU1D/9whXHiOblSRPKzIggWPTVxPod9SPB2LYLUTUzvvZg5l3rDF+lQO5p+qPjsf/RV0YHT3b7
+ g3LvUi7LWFGTmoINqpp/GG8VV1ppbn6+Wwqe/mX6x7XX6ki575Sfa6zo5qJwTCANy7kDfNHRJxw
+ 8gi068S1KlV0DlOxqRTGWBxiVebVmS0CqlBma2bqdkRWCAJLXxfiogOK/9hgj+8g87lbi8EeXA7
+ Vax4BTuLU1146hjM/P9ldyGmWn4UFVBt2jMOVjPUukdukgRG+HBy/WfWkL6THWkOSQLWGtBjTH6
+ 8rIeImzvoWMd+uaOT1zW87XXMx8pMdjiqARX+OmzU8ojKKMYYNBHVkFLtgATDDNEhPf0G1ZDs23
+ hjyQ4ms74CyM2Ty4x6dus0kuhb+34vnT08/eo+eP1wsW+Dvv1gCgkx8zvLqMhp68j2i6kXUFhmh
+ j4FFjwtSNerN7XF8Jn2uasEn0xPGaM/e+rRrZ+uGOYJ6IDTCIhUji7FIj5I6A4HOOcnJNJX/8EW
+ LtPvOGdikh0c6vrEEB76bQWAm+kkRwXRYJpaJMA9mS5oOuXu8nvrivcqIpLaWnvGYa4YvYWfvco
+ VPRVVn5M27iFKqPz76OUQnEtT2Dr7j0zlkEadIYA2OShn4cp90XakraM5gbdwVanE4d4ZjkIYB6
+ JuExpL1Pgsyilkw==
+X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
+ fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_084828_589628_605ABEFF 
-X-CRM114-Status: GOOD (  17.55  )
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261217_085022_695357_378B8447 
+X-CRM114-Status: UNSURE (   7.91  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,70 +96,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026, Mark Brown wrote:
-> Hi,
-> 
-> For the past day or two there have been failures in the
-> pre_fault_memory selftest on several arm64 platforms:
-> 
-> # selftests: kvm: pre_fault_memory_test
-> # Random seed: 0x18a30816
-> # Testing guest mode: PA-bits:40,  VA-bits:48,  4K pages
-> # Testing memory backing src type: anonymous
-> # Testing guest mode: PA-bits:40,  VA-bits:48, 64K pages
-> # Testing memory backing src type: anonymous
-> # Testing guest mode: PA-bits:36,  VA-bits:48,  4K pages
-> # Testing memory backing src type: anonymous
-> # Testing guest mode: PA-bits:36,  VA-bits:48, 64K pages
-> # Testing memory backing src type: anonymous
-> # 
-> # ==== Test Assertion Failure ====
-> #   pre_fault_memory_test.c:334: !ret
-> #   pid=3310 tid=3310 errno=16 - Device or resource busy
-> #      1	0x0000000000402687: test_pre_fault_dirty_ring at pre_fault_memory_test.c:334 (discriminator 4)
-> #      2	 (inlined by) main at pre_fault_memory_test.c:424 (discriminator 4)
-> #      3	0x0000ffc9bbdb251b: ?? ??:0
-> #      4	0x0000ffc9bbdb25fb: ?? ??:0
-> #      5	0x0000000000402c2f: _start at ??:?
-> #   KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy
-> not ok 51 selftests: kvm: pre_fault_memory_test # exit=254
-> 
-> That is on i.MX8MP-EVK (4xA53, GICv3), the Arm internal CI is also
-> seeing this on N1SDP and TX2.
-> 
-> Full log:
-> 
->    https://lava.sirena.org.uk/scheduler/job/396018#L3652
-> 
-> I've got a bisect that shows this happening due to a merge with the
-> kvm-x86 tree in -next but I'm not sure how accurate that is:
+dispc_runtime_resume() sets dispc->is_enabled and dispc_runtime_suspend()
+clears it. Nothing reads the field.
 
-I'm guessing it's spot on.  I suspect the issue is that the new testcase that came
-in via kvm-x86 commit 0a4c6ef2d632 ("KVM: selftests: Test KVM_PRE_FAULT_MEMORY
-against a full dirty ring") is colliding with comimt e0c6b1757f66 ("KVM: arm64:
-Initialise vCPU state before KVM_PRE_FAULT_MEMORY") from the KVM arm64 tree.
+Remove the field.
 
-I think this will fix things?
+Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+---
+ drivers/gpu/drm/tidss/tidss_dispc.c | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git tools/testing/selftests/kvm/pre_fault_memory_test.c tools/testing/selftests/kvm/pre_fault_memory_test.c
-index 9588781fc540..1f4a7eedc916 100644
---- tools/testing/selftests/kvm/pre_fault_memory_test.c
-+++ tools/testing/selftests/kvm/pre_fault_memory_test.c
-@@ -312,6 +312,8 @@ static void test_pre_fault_dirty_ring(void)
-        vm = vm_create(1);
-        vm_enable_dirty_ring(vm, TEST_RING_SIZE);
-        vcpu = vm_vcpu_add(vm, 0, NULL);
-+       kvm_arch_vm_finalize_vcpus(vm);
-+
-        gfns = vcpu_map_dirty_ring(vcpu);
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index 8c4d7e148eb0..9705e25b4b6b 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -407,8 +407,6 @@ struct dispc_device {
+ 
+ 	struct clk *fclk;
+ 
+-	bool is_enabled;
+-
+ 	struct dss_vp_data vp_data[TIDSS_MAX_PORTS];
+ 
+ 	u32 *fourccs;
+@@ -2721,8 +2719,6 @@ int dispc_runtime_suspend(struct dispc_device *dispc)
+ {
+ 	dev_dbg(dispc->dev, "suspend\n");
+ 
+-	dispc->is_enabled = false;
+-
+ 	clk_disable_unprepare(dispc->fclk);
+ 
+ 	return 0;
+@@ -2757,8 +2753,6 @@ int dispc_runtime_resume(struct dispc_device *dispc)
+ 
+ 	dispc_initial_config(dispc);
+ 
+-	dispc->is_enabled = true;
+-
+ 	tidss_irq_resume(dispc->tidss);
+ 
+ 	return 0;
 
-        /* A ring entry is a host page. */
+-- 
+2.53.0
+
 
