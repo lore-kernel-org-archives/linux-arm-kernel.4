@@ -2,79 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56522606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F76D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:29:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Let6hTx6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnLndzqz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tkibl5O7;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LsgiPFzs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+EHxkhIfJNVYAhT48qNOL64Ul3RGbC6oqF0veQVXGP8=; b=Let6hTx6jEzzyF
-	Tcw9uDP8c8GE8DyNCFY4r7YIr83srcw4aI0zVq7BoADQrRe88PKbMg6t9Emvnqye85rFygljDf23o
-	r9rUanc9vddR+rLt2KfKJPiHJeBuvlMaR/VfbfWB02c7SjcDuSzA5V/nplWKE5mwzxGu9TV+HTL4R
-	+8S5ZjhZXl7c7h6KB7J+o3I6D6YdDWuy9ULHFbFcQgprzLExGtOODIbvwvqu75qMEbo8Q56DhcDjY
-	lVYzyU+KNI6xg8TRG85t+ppX1lkXClXu2dqR7hWnbFPt3kUglpLpMalpR88sSwGQNdMC2snINqfKf
-	ZX8UuJc8/hAQdZ53kShQ==;
+	List-Owner; bh=hhI0qBI1CvynO33D62M73nfoS1XXCZVZlwFuq5fvjnE=; b=tkibl5O7+V2sgZ
+	5BZdC8ASi2YNH5H+5MJggWbaUqIW77M2VxiwH5f8He4gtagBxtDekTQ4RZg3NF1nd1MKO0ygy2bxT
+	BBHepWAJNR2YKgvYj7lSooULheKYiW1jsHHlveO3bwSYHz5GRqz1QeZ6T3Ih5gsskXgAFaUBScRxt
+	nM08EBDX22H2VFIX9P1XkLY2mjaa8tH1WvjUscIKWnTqjV4se8K5RJ7/CsxopH5aAqvGW+OD9EqRf
+	wnBNQ7tYVNX7zhkwqEC8AAbO7qcSizD4CUJJATKf7cUGnrYIB9VDkzcSXOLvoOTXrlhaOkax5uDqK
+	3mH67Zw0VxC5bkiUmmCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBW6-0000000Gs0y-1U3R;
-	Thu, 17 Dec 2026 13:27:30 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeBXU-0000000GsL7-2rUu;
+	Thu, 17 Dec 2026 13:28:56 +0000
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBW5-0000000Gs0e-0N5c
+	id 1xeBXQ-0000000GsJa-0Udm
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 13:27:29 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4AE5061B73;
-	Thu, 17 Dec 2026 13:27:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 650AE1F0156B;
-	Thu, 17 Dec 2026 13:27:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797514048;
-	bh=+EHxkhIfJNVYAhT48qNOL64Ul3RGbC6oqF0veQVXGP8=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=KnLndzqz74kFgKYLSWCuzQyWUNOgqGolottFKZxJnAvmE4/CLuLVVSKuoDzbo8CM5
-	 Q7rHDrC2+kLLKWIVovNMPnrGvdB0uFOdYMgViHLTZ/bVzekXCW26VF7+7EbQo6+Yq7
-	 9/XaZRsxhyHSl3xsRRH9YaHB+rnkIoUWJ+6Mws8voz8kUc8E8N6sZ86les0YpsQ5LN
-	 qgGsfX9MQGeUL1X0AfVxvZhKjYOPyfo+XWED+f3PixQ1Kgiif+2Wn9q+0YWzd7WZ0e
-	 mCHvIS6ZYYTbEZsZyt+A4ssYdHS1sQQmx0z8T/4SDseIXOUMTVknzPzlQ+tmYbGPRk
-	 wX6f2YwWba/4Q==
+	Thu, 17 Dec 2026 13:28:54 +0000
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f05b465cd1so4322735ad.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 05:28:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797514131; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nDHyy4v/b0DZhSibiJIUZFzgam6U8FbvBLgRAtj9SuBx/2ORSMUOR7yE35kuvslgG/
+         RO1wsuAlyvvRPW2wx1pv9mZABtHQc2vKK4aJKnY+p9tCoas0AngRuaaz/TvCbCR1x7Il
+         zbjhVP4RSM/MUhQ3fQRIra6bbkvfSE6yNA9qXeTcCr96wUTlUw1rbkBi9w72RdTI3YAZ
+         aJY1wS5GEagRuR9TM2I84T6qJOg138EzqOrtGdU7VGZlDDo1t6DEhuv4uuyi6okWtJf2
+         BuXwXvG1w8mi/8PUI7964a/2iXwzJMKEG1Jm5G4gUwyG3KxFe/IdMG0/cD+CMkg1I/13
+         jlpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hhI0qBI1CvynO33D62M73nfoS1XXCZVZlwFuq5fvjnE=;
+        fh=ePncvx1EZMaOnmIHW5fH4iqK9lzCpN4WweGQBsvmvGI=;
+        b=mfXqLzmCqkSPGGEoSZxlMFvkrqM99yrljMnzwlBHYqDyHz9ukpvdj9phwOTRnXKeTD
+         3TkPYue+CXrYJX1LVUaXiYItRegW7BkV4jlt+i5AOs+ZDOtz7j+On3g19iQZJBgKIKfV
+         uP3CBie3m02kw01o1tEu9aziPCLOzNe72GCagABqenI34FWbQZQ/8QaT9XfUqSuiyLH6
+         VJdDszXbXIdwriWDTlu+1kxnZsD25JLBud1qMJQz9oQXxXIG02dxnQ3ZX0+q1DPQnzU5
+         /+LqEK5N+KgBhEnaPgORrDFC1MN63vbfqMFF9/RwxEkGrdRb9jK8nQwI/ZqPL0am8Z2b
+         Q2GA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797514131; x=1798118931; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hhI0qBI1CvynO33D62M73nfoS1XXCZVZlwFuq5fvjnE=;
+        b=LsgiPFzsgl/KcuRe9yQq5E2GF/78DOKQNzMh59ePwAJME5XSDmDv7+5KEdbnJIqC86
+         dwvN/gHG7E0OxtaUd5b+VBDVWgSJlsRgXOa3e9HaJRjmDoXc9Z8eoWokk5ibGNMwqaBO
+         LRQzte52YlmC5AEfKrseoaFAthbzR5nfl3N0VuupodzAvBTemPB2gpLcqqZtT2hNIDm7
+         2abQIoC/Y2ZRWMQbIeF41xoQlm0KUcibUf2FxF9zZlNTEQYCoZ2s4lrW8WvJlcbowNd8
+         xwPqd2eeSwg2I0uTK4viJhgFs+4zaAT+6hqGbl1eWS1duMvU6EQU2g8Aa4lkZHpEYWDo
+         CRLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797514131; x=1798118931;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hhI0qBI1CvynO33D62M73nfoS1XXCZVZlwFuq5fvjnE=;
+        b=Z1KpzSqjOosQ0nrkxS6Io7MXDkEQGelS+UCNeyPpChrx1oE6e0vIhf9rKvSWBbITIX
+         snk5xbex3+lgzpvHpfQMcTYAHlOUNrfU98cA6LsFx3pgy1/pR7YT2c+hTxrLGMwdHGLg
+         /pIVbArHNDOEMTPIHADQ6Ckon2d9PngPugMCCrKNan8e103QdbS/mME1+gcwjvPIsdt2
+         DuzCFMnZd76LTg6FW2akoIT/Q7uU5WtJNDYeU6bafY0QK8HXC9xhoWM5glO4RyAV0AJk
+         Qm20PhdNQYqGGn3AseMLBkDnHj8LZlw+snRvF6fqt7XRTVUx2P6b9+pX+os1oA3kAd5T
+         gVig==
+X-Forwarded-Encrypted: i=1; AL+hErFI4Nf3vgy6FFs5Jd43XoqPfacmjr5LHKFWYpQZD8lNqBAfjYbjD+cz07wir84PQHTgGE9mDb1JDWJ/Qbrn8kc3@lists.infradead.org
+X-Gm-Message-State: AB4q+uFfD8UgSnTOnEkvPfLkcxeACJCiwVbTgD4BWXufGriLSFIy5F7B
+	/WaQUacnNgMTHTuPq/mvmRovA+hFD8Aa7aaXOsMLFQkMCMPPOQzpU/sO80xFnxgT9jzFRCLRbWO
+	oTOuFrITMNCfnIjntn5kEYBRmK9BkkZrnQRJY
+X-Gm-Gg: AZFdTZcupNMcIbdsQyzaYpM0nA06Ae5B3dIXe8QqLkgeupTl0NIqxsbQxSrg4PLWLFE
+	TXyAoVRXPrOZFF7SHVGLgAoFiU9/Jt2EzvfUcRGP5jW+iSceBOoTDjPHMyOA983ALnb2ZdzAU75
+	o7bYb70Ikb2vg/QY9PZpPnaOhxDFJib5B4swYHEHwS5aQjOsU1L25npwVHIR5ZbwxvunTlnK63g
+	EP6eUmrtdml2iRGcVK6J1VwAaeAbaN3DUWbD9OsRq9GSyhdVAY9HQAsHGhjno1/kH+lhzfxk04r
+	b0TpwjFD7dsW9EZWyfwP4Voo4GErjF5NCk8brMeBRKZIvQunwN74FaPsgas+PTnQ1oi/u8dSlAs
+	xeBBbmPepKAQ7Dqs77Tgbm6DrLnvsWmGyBS4c8p8Ed7iwT1c4qxY4YlAe6Wf0Cc6FVYzrUFsSSP
+	Oqosc4ksajVT3QeXsdf4NNZh8ZqXU0aB/SIn/NgkKAXCqH+sHrcTdd7WgQzCmSd4STGvA=
+X-Received: by 2002:a17:902:e74d:b0:2f0:7a7d:d49e with SMTP id
+ d9443c01a7336-2f548b72181mr16556445ad.35.1797514130912; Thu, 17 Dec 2026
+ 05:28:50 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-From: Sumit Garg <sumit.garg@kernel.org>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Sumit Garg <sumit.garg@kernel.org>, catalin.marinas@arm.com, 
- will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org, 
- m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org, 
- krzk+dt@kernel.org, conor+dt@kernel.org, mark.rutland@arm.com, 
- robin.murphy@arm.com, hch@lst.de, ryan.roberts@arm.com, 
- sudeep.holla@kernel.org, ardb@kernel.org, thierry.reding@kernel.org, 
- david@kernel.org, danielmentz@google.com, 
- linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
- iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <aw_sAlZK4LKIF2BN@google.com>
-References: <20261111110738.872947-1-vdonnefort@google.com>
- <179578166371.172025.10770561998032628043.b4-review@b4>
- <aw_sAlZK4LKIF2BN@google.com>
-Date: Thu, 17 Dec 2026 18:57:14 +0530
-Message-Id: <179751403402.126338.14852118337622651501.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2944; i=sumit.garg@kernel.org;
- h=from:subject:message-id; bh=/l2jN4ksfR5Y7ylcv2P6ftvLYIpQTA6FAuL6HSuOwho=;
- b=owGbwMvMwCV2RWpxpe9rmzmMp9WSGLKVH5vstHtdyHLD9kfr67Lv2x8oV83sPTbVX41ZpvWDv
- teUeD3FjlIWBjEuBlkxRZbUr9+mbRP6VxtqdYIHZg4rE8gQBi5OAZjIAV1GhuuBwrtf9gQ1/lXP
- NNrJd4Znzss7CwKj2Ra7/ptbcDSrJpXhn8IMlQ8+f7/um5NlwsF7MannSlBpkuDT/dtKywWWn1s
- ezQcA
-X-Developer-Key: i=sumit.garg@kernel.org; a=openpgp;
- fpr=65F5F696B612FE7D553AC80CD41AA3794DEB3C9C
+References: <cover.1797508448.git.stefano.r@variscite.com> <90c7d94f8a1f4e476caf3ae1d571c66ce004bd08.1797508448.git.stefano.r@variscite.com>
+ <CAOMZO5DiThvK=LOUUnS2ri1cC1Rr2nmq-6wvAQeV1N87Mx1oUA@mail.gmail.com>
+In-Reply-To: <CAOMZO5DiThvK=LOUUnS2ri1cC1Rr2nmq-6wvAQeV1N87Mx1oUA@mail.gmail.com>
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+Date: Thu, 17 Dec 2026 14:28:34 +0100
+X-Gm-Features: Aa3M54oEy2I__H3h-QQz2z4XYcJo0csjFnEkOfSE5uNayIMXHzE0myurD9MnCZI
+Message-ID: <CAK+owoiOE=gSkBc3ugDHvZSQiyDENMdXUvxqmq_F1Rqz6dfR0Q@mail.gmail.com>
+Subject: Re: [PATCH v7 11/19] ARM: dts: imx6ul: Add LVDS support to VAR-6ULCustomBoard
+To: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, pierluigi.p@variscite.com, 
+	Stefano Radaelli <stefano.r@variscite.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Daniel Baluta <daniel.baluta@nxp.com>, Joseph Guo <qijian.guo@nxp.com>, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, 
+	Ernest Van Hoecke <ernest.vanhoecke@toradex.com>, Benjamin Hahn <B.Hahn@phytec.de>, 
+	Mehmet Fide <mehmet.fide@screeningeagle.com>, 
+	Markus Niebel <Markus.Niebel@ew.tq-group.com>, Leonardo Costa <leonardo.costa@toradex.com>, 
+	Antoine Gouby <antoine.gouby@toradex.com>, Hugo Villeneuve <hvilleneuve@dimonoff.com>, 
+	Marek Vasut <marex@nabladev.com>, Qiu Guochang <guochang.qiu@cn.bosch.com>, 
+	Shawn Guo <shawnguo@kernel.org>, Antonin Godard <antonin.godard@bootlin.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_052853_724067_565877CB 
+X-CRM114-Status: GOOD (  12.61  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,78 +131,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-02 09:59 +0000, Vincent Donnefort wrote:
-> On Fri, Nov 27, 2026 at 05:44:23PM +0530, Sumit Garg wrote:
-> > > This series is a follow-up to the discussion that has started here [1].
-> > > 
-> > > When memory is lent to the Secure world via FF-A, CPU speculative
-> > > accesses from NS to the lent pages can still occur as long as it retains
-> > > a cacheable mapping to it.
-> > 
-> > One thing I forgot to ask during last review, in case of hypervisor
-> > support like pKVM how are going to handle unmap from stage-2? As I can
-> > see from code pKVM doesn't support FF-A lend calls to unmap pages from
-> > stage-2.
-> > 
-> > I think overall it is important to unmap memory from both stage-1 and
-> > stage-2 to avoid CPU speculative accesses from NS when memory is lent to
-> > the secure world. Is there plan to support stage-2 unmapping like in
-> > case of pKVM?
-> 
-> Unmapping from the stage-1 is enough to protect against speculative accesses.
+On Thu, Dec 17, 2026 at 2:07=E2=80=AFPM Fabio Estevam <festevam@gmail.com> =
+wrote:
 >
+> On Thu, Dec 17, 2026 at 9:51=E2=80=AFAM Stefano Radaelli
+> <stefano.radaelli21@gmail.com> wrote:
+>
+> > +       lvds_panel: lvds-panel {
+> > +               compatible =3D "sgd,gktw70sdae4se", "panel-lvds";
+> > +               data-mapping =3D "jeida-18";
+> > +               width-mm =3D <153>;
+> > +               height-mm =3D <86>;
+> > +
+> > +               panel-timing {
+> > +                       clock-frequency =3D <35000000>;
+> > +                       hactive =3D <800>;
+> > +                       vactive =3D <480>;
+> > +                       hback-porch =3D <40>;
+> > +                       hfront-porch =3D <40>;
+> > +                       vback-porch =3D <29>;
+> > +                       vfront-porch =3D <13>;
+> > +                       hsync-len =3D <48>;
+> > +                       vsync-len =3D <3>;
+> > +                       hsync-active =3D <0>;
+> > +                       vsync-active =3D <0>;
+> > +                       de-active =3D <1>;
+> > +                       pixelclk-active =3D <0>;
+>
+> According to the schematics:
+> https://variscite.com/wp-content/uploads/2017/12/V2_VAR-MX6CustomBoard-Sc=
+hematics.pdf#page=3D4
+> There is an LVDS-to-parallel converter, SN75LVDS82, which should be
+> represented in the DTS via the ti,sn75lvds82 compatible.
 
-That's fair, I went through the Arm ARM and agree. For the host's own
-speculation, the stage-2 is only reached via a valid stage-1 translation.
-So with all stage-1 aliases gone, a stage-2 unmap doesn't add anything
-there.
+Hi Fabio,
 
-It would be good to capture the reasoning and the ordering requirements
-in the zap_direct_map() kernel-doc or the commit message though, since
-the speculation part is the actual motivation here:
+I believe you are referring to the wrong schematic.
+The linked document is for the VAR-MX6CustomBoard,
+not the carrier board used in this patch.
 
-- A speculative read that hits memory firewalled off from NS after the
-  lend can raise an SError, so this is a real host stability issue and
-  not just a theoretical one.
-- The PTE invalidate + TLBI + DSB and the clean+invalidate to PoC have to
-  complete before FFA_MEM_LEND, as valid entries can be cached
-  speculatively at any time.
+Also, this patch does not introduce any new LVDS functionality
+or hardware support.
+It simply moves the existing LVDS configuration, already present
+in mainline, from one DTS file to another.
 
-> Android's pKVM has an option to unmap from the stage-2 and getting rid of it was
-> the original intent for this series. The hypervisor really isn't the place to do
-> the unmapping. The platform should be able to work without the need for a
-> hypervisor.
-> 
+No new hardware components are being introduced, and no
+additional bridge needs to be added as part of this change.
 
-Agree for the speculation part, and the series is what FF-A expects from
-a Lender when there's no hypervisor: lent memory must not be mapped in
-the Lender's translation regime.
-
-However, with a hypervisor as the Relayer the stage-2 unmap isn't really
-optional. FF-A spec [1] makes the hypervisor responsible for the stage-2
-of a Non-secure EL1 endpoint, and on FFA_MEM_LEND the Relayer must:
-
-"Unmap the memory region from the translation regime of the Lender, if
-managed by the Relayer"
-
-including any DMA capable devices assigned to it. So that's an isolation
-requirement for pKVM's FF-A proxy rather than something this series should
-handle, but it shouldn't be dropped either.
-
-Also note that at EL2 the EL1&0 regime is out-of-context, so the hypervisor
-still has to make sure lent memory isn't left mapped in its own EL2
-stage-1.
-
-[1] https://support.arm.com/documentation/den0140/k/?lang=en
-
--Sumit
-
+Best Regards,
+Stefano
 
