@@ -2,118 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96B76606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:09:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FB9606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ntamTuCX;
-	dkim=pass (2048-bit key) header.d=raspberrypi.com header.i=@raspberrypi.com header.a=rsa-sha256 header.s=google header.b=t4yfV7j9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yS/YrnGh;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=e5Ybvep/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ptKrwYM10p71ee8E0aLkeru1p1RP8M53yg3gL21oS0U=; b=ntamTuCXZTWq91RLFQhrVOMhYQ
-	OMNS6SB8AfbV3mvoBEmxIA9gVLQat/dqK0T8TREAZRyVah6TvTvZlAzgtvuRuK/V4QVgec6baGRjr
-	ilqgv2HOV9V26ACOslg/QYY5vgeJFIpnGKJ3oHt5GuXxjxsXc5GDL1KozA9EFTJccBvOBaaaZ/A9c
-	WY04TPE5HctLWmx9ecDLmoehQU40KDKfe9m6qMyVCfARTJSgu8qQhq1Iff2QNU8AwIeB6uH7hm/ya
-	rJvz6amotCdqZhsSul+kqQIcUanMwoZ3fj8kIe3fCvFPdlJwgs0a08BXipuO5CX1oxAFw2XFhsiIj
-	s6R15TBw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=uy36XY212D4llzTyBXs27xOIu+3tC0d6QxwpF8H9pXI=; b=yS/YrnGhms7O+8
+	O3vD5GLADCpEXWcEDwcqN5UCGFHJB7w4FyYEq190OWvwuDEfuUljbPuBulHkol+6aggcDWyxBSh0p
+	yDa9FlsF3C6EVsbxu0z6Z9L0P0wdF1OlO4O9dBJQ8aBTz094S12/fusP5xDsYMxANMetC3WXDvk+Z
+	1lYEx9oU/2UsyxIFSslxOY0bjwz1Iny1ebN4rY8SSt5nNiuhxGnkyVoIo8q1niTovNJaMOZgRDcRH
+	2vje+Kks4hG5+6uJo5aeLlwYF+Z/YsZFu1MsQ82f1EwXxK0ZJgfaH+pVy84jXXvwBCpbCq7X5NMtx
+	r9WfSru9bHliAEk3iX8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9M9-0000000GVkT-29XV;
-	Thu, 17 Dec 2026 11:09:05 +0000
-Received: from mail-ot1-x331.google.com ([2607:f8b0:4864:20::331])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9M6-0000000GViu-0IG7
+	id 1xe9Oy-0000000GWG0-2Hc4;
+	Thu, 17 Dec 2026 11:12:00 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xe9Ov-0000000GWDr-2go3
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 11:09:03 +0000
-Received: by mail-ot1-x331.google.com with SMTP id 46e09a7af769-8651abf0325so359041a34.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 03:09:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797505741; cv=none;
-        d=google.com; s=arc-20260327;
-        b=I3FfFNmw+IYalnu9NnC2kqxbpfTtw1922inslz56A38OB+8l283vf1ttspgeTQdTOx
-         Cf24PXOuguSSl1BDo0YHlvTh4vjH3KSPNZwjL1pyHhz90OI/a7gDyLEMJ7QL1xC95cSp
-         ILpY1YTacnBAFP6+xl18vI9i+7s1k3zvIEaht21gdtReySBBmAmu5P7DRG/Mdb72cUrJ
-         +EzPPuz1+p90vAJMMMFcg317VFPooBA4CYXWav9Ppj/Gw5jJyOlA9EIvUu33HJ84CFBL
-         fKaeKFRf7Ooh/xRIBIlr+N1JPdQGc8KKqXjAfLII4mrJhL5fskMikURs4Vrx39y2CRw/
-         Yj/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=ptKrwYM10p71ee8E0aLkeru1p1RP8M53yg3gL21oS0U=;
-        fh=vUDGoa6p8qoJP69RsvN2/804AI/fh2sV98UN+vua/44=;
-        b=gEJ6h6q5fAR6N2ykbIsusKR5PrG1HxL+4EZ+hNgUiuHRxTXGFLT12aLoXPJ8c6aGHb
-         eEek+YeM36S1hlSjH9wr80UPT8DH9NIvPn2jfBlBDUU37y/Pk5H+d+S1IY/63oFMjnvG
-         KUoptlSIWfX1ivmtsofAgW2WtjbpZHbejZgdfx+QCPqioKPL3k30G/zrYuy3Eg3uowwt
-         N7le6DSVvFjnPU0/eyDiRNXiL4yD+1NdF4DQ/VcK+8x3E+KZZAGOomUCIM6bt8iu9rLN
-         EOXK3pyxQVTgwpbSjFx8HltrdToFIwpGAhb0AQlr6W/quNBflY5gh108yH9N7XZ9s1lL
-         5Eqg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=raspberrypi.com; s=google; t=1797505741; x=1798110541; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ptKrwYM10p71ee8E0aLkeru1p1RP8M53yg3gL21oS0U=;
-        b=t4yfV7j9GGz47zq9pMhN/DtON2+CzwUoQYDc6SOnCP5QWGSTEMdVPKPbWcI0C77fzw
-         d0KxLEMGMCLlWdeYBHf41BozCS6bkLACKEzL+9Eym/GGjD222iEeSN9KIsgt9XBa1EGt
-         jf5M0nxiBT78HHUhMt41hAr+iNWMHgJkazJEmz+zySz9sRpLheJc7NTJq4x4sHJFBGZ7
-         KF/RskE4Zip8Ey4pe+27U4tNhhhydSEc6OIYYWPZLsbStcPIvzdw9IMk7yObHz296s4p
-         PQMM1x6HW0qpxOcLiUK9Rp31yMcWXhCIGn5Dpd89kf4LO5I/LU+FD6Kh899lqVF4lnVk
-         Cwyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797505741; x=1798110541;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ptKrwYM10p71ee8E0aLkeru1p1RP8M53yg3gL21oS0U=;
-        b=tRy59jbuS4/lWxgqgfj+gNRaLLaEoaiT5XgRMssX+N7K3xKc3N2ckcpm4Hp+SdRVUg
-         i3dHYcAZMitxqndfba1b+AEhQNJNgrsszquwF03aMEncbrqoNn2+OjZtt6hoZEKY7jTz
-         HGaaR1uMmsvjpl1QdO3Ultdp7x16WXeHO6V86CeheLhxHYKFF66QhSFi9MMNpSbw/TLU
-         0PPHY6hg8ZS9MSnOGgghGI+jb/1gSMVKezLaPARArTXhKu6Pt7L+KgdL7CODxbUOWVRE
-         o0cU5qHRzeo6XuaccCBVMRoo1NxaWmxPWstOC+YLthWyrz3h4FzFIzWcXynysjKFA9go
-         wPhg==
-X-Forwarded-Encrypted: i=1; AL+hErFOLLHFRP/S31pEBC1vypSQ0CcWUMpHtb2BbTwfuvOpbvXAbIbP8DMMu683FKO3ZK/wGBgFa6CMveUxVOVwo6UZ@lists.infradead.org
-X-Gm-Message-State: AB4q+uGOrjNyne0UpOdgstWkG+mODn6r7+eQJblh1UrOVw4eAracvD9o
-	XzCVV4un/n+EOF4pfJfOtWhaL+Eq3M7oGPsPimQWK4drwzl6kcS/TeZBfxHUjyr2q7IG1y6jNYY
-	c99b+7M3esoy7keB77gcvIRtZ5Nko5f8BIZ+JELzLyA==
-X-Gm-Gg: AZFdTZe0I7H8tU3BMU5DwIfao1lUlB2kzP8qjBsLOhhoM4/wMkRG8TsKeuREN0k6jT7
-	DFPY7HkaYh58MAf1ZSH+V6vSYMb6HG4Q44FDxpSQYY2beQpxHJMnB+VC6yYfFvVKJIkmIWtW7Cm
-	LTnp8A7CC7H8yQx28J6fj41MglLlv/zxKn71Qf85lcVPpgfis63OmGFsnXfvvDJP0CTPsxS60Nl
-	6M8vDYMXg4Ka2KV1rUKk5vTPG33XwzAmvwGe3cVHQMeXSEmlxfJKsMAqKA1mOIzP99P4NCQOIsg
-	EECeyhRqnidZhN8ky663vKogqdZofLOBQ9YgwbJSVlUJBtkCQKS046ejfhekClIHJvC/ciuL3ER
-	eXS1R29HmzIblb2H4b5anEmEe5ER9xZScMCXQE3E9bXw2Jebxb0O7v3I+mjtT1z6ik43iLuNvZE
-	xnZFC41AYuWlM3OrtJOnvV5AzbCB3PHJlevM0h+FT7fsN7gKevDPdYD+ZnCieCxKpH9Z0NwdBtA
-	Q==
-X-Received: by 2002:a05:6820:c5d4:20b0:71d:fd5d:2a6b with SMTP id
- 006d021491bc7-725e1d8ff95mr601990eaf.72.1797505740610; Thu, 17 Dec 2026
- 03:09:00 -0800 (PST)
+	Thu, 17 Dec 2026 11:11:58 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8AAFD1476;
+	Thu, 17 Dec 2026 03:11:53 -0800 (PST)
+Received: from [10.57.34.6] (unknown [10.57.34.6])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A3A023F86F;
+	Thu, 17 Dec 2026 03:11:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797505916; bh=bLWpXWU88BC2FaT3Zj3sN9t1AFAmzjnAPJ0Ydc2A/TY=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=e5Ybvep/BRGDAnqvcYGtRW2w4qm/QIUMqsDtYAD4aNPh0QWF6gpet24gl3820iynB
+	 +nSSOKDtMKVWtmIYwVRwsW1CVqbMb4aLJPmu3mlpi8IvhVrg/kTwfKN/k2xI5m7iKg
+	 f/lFcg0XJrZDBJINXCvAixfCQR6dy2tKJehUTmNI=
+Message-ID: <b5105b8e-b122-4764-9695-1948bfdf36ef@arm.com>
+Date: Thu, 17 Dec 2026 11:11:51 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210-rpi-cfe-fix-comp-v1-1-38f499d0ab68@ideasonboard.com>
-In-Reply-To: <20261210-rpi-cfe-fix-comp-v1-1-38f499d0ab68@ideasonboard.com>
-From: Dave Stevenson <dave.stevenson@raspberrypi.com>
-Date: Thu, 17 Dec 2026 11:08:44 +0000
-X-Gm-Features: Aa3M54okxQZQm6wSdkO9Rwo_9dCWA1ms0UNu4w0TvUdCcTgQ9pZZYiSRFOM3rnU
-Message-ID: <CAPY8ntBRbxbGEZiyF53tF2dQ329yw6P=Bp_ri_Pbq5Z+M7ET_g@mail.gmail.com>
-Subject: Re: [PATCH] media: raspberrypi: cfe: Fix the compression control
- register value
-To: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Cc: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
-	Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
-	Naushir Patuck <naush@raspberrypi.com>, Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Alen Karnil <alen.karnil@ideasonboard.com>, 
-	linux-media@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 07/12] KVM: arm64: CCA: Destroy RTTs
+Content-Language: en-GB
+To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
+ kvmarm@lists.linux.dev
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
+ Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
+ Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
+ <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
+ Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
+ Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+ Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
+ <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
+ Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Kohei Enju <enju.kohei@fujitsu.com>,
+ Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
+ <20261216161749.161009-8-steven.price@arm.com>
+From: Suzuki K Poulose <suzuki.poulose@arm.com>
+In-Reply-To: <20261216161749.161009-8-steven.price@arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_030902_280089_7BD222E6 
-X-CRM114-Status: GOOD (  19.41  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_031157_781089_B4DC2CF4 
+X-CRM114-Status: GOOD (  18.25  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,60 +84,113 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 10 Dec 2026 at 10:06, Tomi Valkeinen
-<tomi.valkeinen@ideasonboard.com> wrote:
->
-> Capturing compressed frames from the CSI nodes (i.e. not via FE) does
-> not work, and the frames are received uncompressed.
->
-> The issue is in csi2_set_compression(), where the driver writes to the
-> register with the aid of set_field(), but has the value and mask
-> parameters swapped.
->
-> Pass the arguments in the right order.
->
-> Fixes: 6edb685abb2a ("media: raspberrypi: Add support for RP1-CFE")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Hi Steven
 
-Reviewed-by: Dave Stevenson <dave.stevenson@raspberrypi.com>
+On 16/12/2026 16:17, Steven Price wrote:
+> The RMM owns the stage 2 page tables for a realm, and KVM must request
+> that the RMM creates/destroys entries as necessary. The physical pages
+> to store the page tables are delegated to the realm as required, and can
+> be undelegated when no longer used.
+> 
+> Creating new RTTs is the easy part, destroying them is a little more
+> tricky. The result of realm_rtt_destroy() can be used to effectively
+> walk the tree and destroy the entries (undelegating pages that were
+> given to the realm).
+> 
+> REALM_DESTROY requires no RECs, live mappings, or non-root RTTs. During
+> stage-2 teardown, mark a NEW or ACTIVE Realm DYING and unmap the protected
+> IPA half. Also unmap it when failed activation has already marked the
+> Realm DEAD. After the RECs have been destroyed, use REALM_TERMINATE to
+> move the Realm to ZOMBIE, then destroy non-root RTTs before destroying
+> the RD. Unprotected entries are not live and need no explicit unmap.
+> On successful teardown, undelegate the root RTTs only after the RD has
+> gone away. If teardown fails, retain references to root RTT pages that
+> may still be delegated while releasing host bookkeeping.
 
-> ---
->  drivers/media/platform/raspberrypi/rp1-cfe/csi2.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
-> index 66d0dde6d840..9138a5769fb9 100644
-> --- a/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
-> +++ b/drivers/media/platform/raspberrypi/rp1-cfe/csi2.c
-> @@ -304,9 +304,9 @@ void csi2_set_compression(struct csi2_device *csi2, unsigned int channel,
->  {
->         u32 compression = 0;
->
-> -       set_field(&compression, CSI2_CH_COMP_CTRL_OFFSET_MASK, offset);
-> -       set_field(&compression, CSI2_CH_COMP_CTRL_SHIFT_MASK, shift);
-> -       set_field(&compression, CSI2_CH_COMP_CTRL_MODE_MASK, mode);
-> +       set_field(&compression, offset, CSI2_CH_COMP_CTRL_OFFSET_MASK);
-> +       set_field(&compression, shift, CSI2_CH_COMP_CTRL_SHIFT_MASK);
-> +       set_field(&compression, mode, CSI2_CH_COMP_CTRL_MODE_MASK);
->         csi2_reg_write(csi2, CSI2_CH_COMP_CTRL(channel), compression);
->  }
->
->
-> ---
-> base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
-> change-id: 20261210-rpi-cfe-fix-comp-5ea40ad362c3
->
-> Best regards,
-> --
-> Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
->
+The patch looks good to me overall. Since we have to repost this in the
+next cycle, one minor nit below.
+
+
+> 
+> Signed-off-by: Steven Price <steven.price@arm.com>
+> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+> 
+
+...
+
+> +
+>   void kvm_uninit_stage2_mmu(struct kvm *kvm)
+>   {
+> -	kvm_free_stage2_pgd(&kvm->arch.mmu);
+> +	if (kvm_realm_is_created(kvm))
+> +		kvm_realm_uninit_stage2(&kvm->arch.mmu);
+> +	else
+> +		kvm_free_stage2_pgd(&kvm->arch.mmu);
+
+
+^^^ Could we free the stage2 pgd for Realm in a single place, in 
+kvm_destroy_realm() ? See below.
+
+	if (kvm_vm_is_realm(kvm))
+		kvm_realm_uninit_stage2(&kvm->arch.mmu);
+	else
+		kvm_free_stage2_pgd(&kvm->arch.mmu);
+
+
+>   	kvm_mmu_free_memory_cache(&kvm->arch.mmu.split_page_cache);
+>   }
+>   
+
+...
+
+> @@ -351,26 +484,58 @@ void kvm_destroy_realm(struct kvm *kvm)
+>   {
+>   	struct realm *realm = &kvm->arch.realm;
+>   	size_t pgd_size = kvm_pgtable_stage2_pgd_size(kvm->arch.mmu.vtcr);
+> +	phys_addr_t pgd_phys;
+> +	phys_addr_t phys;
+> +
+> +	/*
+> +	 * Serialize final Realm destruction with Realm creation and stage-2 unmapping,
+
+minor nit: s/stage-2 unmapping/stage-2 tear down/ ?
+
+This could be confused with stage2 unmapping triggered by other things 
+(e.g., conversions)
+
+
+> +	 * which also access Realm state under config_lock.
+> +	 */
+> +	mutex_lock(&kvm->arch.config_lock);
+>   
+>   	if (!kvm_realm_is_created(kvm))
+>   		goto out_free_sro;
+
+goto out_free_pgd;
+
+...
+
+> +out_free_pgd:
+> +	/* Release host bookkeeping and any unreferenced root RTT pages. */
+> +	kvm_free_stage2_pgd(&kvm->arch.mmu);
+>   out_free_sro:
+>   	kfree(realm->sro);
+>   	realm->sro = NULL;
+> +	mutex_unlock(&kvm->arch.config_lock);
+>   }
+>   
+>   int kvm_init_realm(struct kvm *kvm)
+
+With that
+
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+
 
