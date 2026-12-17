@@ -2,64 +2,167 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 365CF606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 15:34:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A5FA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 15:38:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ls8L89Yd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G9xhTuVz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EDcciY2a;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jse6pXnP;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NeXdZ3hi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=e8WeCFS//ccrnuk6RGlMOyhq+q2lHWmj5Q9akPLb2o4=; b=Ls8L89YdFMCnIhJZePOmhuhKiC
-	9huiTmEs9cNM7Dmat8R07SPh075muq/w4bodPx/9lbQytE3UdgJ9uYv8upca8PcuvRy9q+Tjv+Id6
-	kaOl0/7pU3SHSbUdRZuwMTAJXDQSdtmLJTvdIe431Pw0rHMiTU/GW+AIL62omS1LUZx5Am53e/VrG
-	4w2BQpfle/Au473okfkCK8wgjqr3AIh6C6xQQ/jgcPkZQg6JMvYeAp4uL8LlPKGIT3icMeqcNigp/
-	CypcE/8olspOBEdLHYOitvNLAC+mN+C971eotFAbzjCLMbzvd6gk2VJ7G3+Wjv6LsVfuet/mnkuoy
-	//0JMV2Q==;
+	bh=Izm7BjTx8pvuGfcPmd0+BSHFQOGDLB5WG+egaIQ6Luo=; b=EDcciY2aj/2ssCjZVbak70iJ/A
+	jeXZyD+f8Dub8xsVUcnqUtkd8tZGpQUdVp6+IfIh857PaA78lLqu57P1DdfaJjSBSYjZxvn3MxWQq
+	+VwCVAq4nAAHEhE21dYKx3Jg+0Sp5tpDEjNBhlsSU3I/YBSET/vNmprfehDof+gmEhcrBOQ4jEOIW
+	WE6oGqQ15Dy+r63HscnFT9lWjw/6Acl2SZgbr5/Wx6AF+TAeZ9InghmcFDMJ/Gfohx7Xn4pFg370d
+	X96eHq6PVFNFLVvUpiPst3iYKo6MvzBdY4fGzYgxjzoisZDaKHozTzM5d6sbVsKrnllQJgfG4iHhX
+	QGF5TuhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDVI-0000000HDSu-1HR5;
-	Thu, 17 Dec 2026 15:34:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeDZ7-0000000HDp2-0RYd;
+	Thu, 17 Dec 2026 15:38:45 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDVH-0000000HDSN-00nH
+	id 1xeDZ3-0000000HDoV-46KQ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 15:34:47 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0A9AA62782;
-	Thu, 17 Dec 2026 15:34:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8F261F000DE;
-	Thu, 17 Dec 2026 15:34:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797521685;
-	bh=e8WeCFS//ccrnuk6RGlMOyhq+q2lHWmj5Q9akPLb2o4=;
-	h=Date:From:To:Cc:Subject;
-	b=G9xhTuVzSKBA2QVXhAmteUynF5kT/hx5AgMiNyxHGpkoJwLXdt9GBOGNNW4Rea7WY
-	 IQ0MFuXJtcMcP7Fmy7ic3RgqR707UOEV1KIiOCOM6MlzxjQPea14nmZfQeCA1ZKck0
-	 V+W2Ultbe9pul3cqmMhcWihAwLizlqb5E2W/miO7o9AJPPAAZZ06bFkQSkrfGYaJ6a
-	 wCKcgGY+BwKSZ0SDuCs/zLlYK2MXqZxwd50+WXj8lAAeSLSqAfQE34CZNAlic27JGy
-	 tzsLi/o2ecCul2pzT+l8a9fpOYHwMZYHoMTAh/DXtyLgyJvZYHadIGAoesR+DEg9Dq
-	 HLj725lSU5vvA==
-Date: Thu, 17 Dec 2026 15:34:41 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: Aishwarya.TCV@arm.com, linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev
-Subject: Test failures in pre_fault_memory_test in -next
-Message-ID: <05bb7edd-f998-4d04-ae1e-7be485380172@sirena.org.uk>
+	Thu, 17 Dec 2026 15:38:43 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHFcbjf1021867
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 15:38:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=Izm7BjTx8pvuGfcPmd0+BS
+	HFQOGDLB5WG+egaIQ6Luo=; b=Jse6pXnPjP8WhifqerCO+XMOohEk44IWVDE8wY
+	xYGEv5zR8wcomtInD95Bf373lBsQlAzwhzxIjttp3XNcbNE0ORtqVr6T2CTjGOZz
+	v9epGSNxfzbUXuCGWBhWy25uunhiVUvW2J2Ri0R66InHYUDMFoDn2i7L2gE7gODl
+	mDEXKbvc7LGU0YfeXYeAb55FdGx8azM/Qp+j60NldxYOnjTeL2e0OtTiUZjS9zg2
+	CVJydKR+S/SzwXnP3/veVCxiJj6ndA+ISHzS5a/iSC8sffywjtj2E7UdevOXM2Nt
+	b+WsrN6Djb///MZ/UwoZq0+D7ZFpffkObEnCMK+EEcqWj4Lg==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmbb2swge-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 15:38:40 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-9905fc56b60so499500241.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 07:38:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797521920; x=1798126720; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=Izm7BjTx8pvuGfcPmd0+BSHFQOGDLB5WG+egaIQ6Luo=;
+        b=NeXdZ3hikRZXMixBB+h/LB/10kvEg1SoS9Y3L3GaqJyC97Ke+rGdbuJL/owx0vniRc
+         PcrKf8MkMmq3HW7nkCenJigeTAVb0kq5Xa/ibF2lm+iYDCT3AN7Rh7XXcQg5exhwmmBX
+         AMEF93YQd68SLoWBarmYB9Op0VNitgI8aEYS+w4zni6f6cI73gR/l6WjgUiVvBQZq/P8
+         6R4AoVarBC9VDsQO7Wnc0PrIj9zElonexmylZMAZKT2uk5FIkGQ6yrM8+P+sOQWMOaYS
+         a5DbEngSc5jRo+COVzkDPJN9efrlIept20ThxffPl3fl60f6KsHxUBIs+H972V09yMBs
+         rZDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797521920; x=1798126720;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=Izm7BjTx8pvuGfcPmd0+BSHFQOGDLB5WG+egaIQ6Luo=;
+        b=lBp+TkFl6UTdcLmNLX8MBX//gtF2oqWkPf2tSzaVPkvmSjovNu6OTEWVfOb9c5mYm/
+         TykzPrF22H08MHjEPlEMOp/YxAwbhnhpaPaacmIIwlEaKhCnb4OCGqiePMhNDRH9XWpt
+         lrCgwAZeTvBgt5dTmGuuOgBkJl+p4+WYenX86Hww3Aw0x+1V9G5/1bkvmA6l18XRrEGh
+         vh3CTfvRsXk7V7H3lCwsjKT5ViOK7XrDxxLgb2lMrmymMuTIAJsH9u4hLkYn6fUmhmG0
+         usVK0soDrHabAoiBWmgHz9NIVIz6j4XgrQ8afa7MqKpWlY6SNBcSON5sN1vxhGqb6O1c
+         tGyw==
+X-Forwarded-Encrypted: i=1; AL+hErH2OpdEW/mP+EqfqL6nKUYhehEdJdr0+81by4DRQFz+me2J/BSLJVGtFmcakWv5KhEfSWMu6MLuvKXfz3D8hkeG@lists.infradead.org
+X-Gm-Message-State: AB4q+uEi+kWCUpTECK7qUiUOh3OddPU2i2LNsuobay7Gj1KbLtEkz61o
+	6SZ3c/BJvv4+M0TmYfPiLm7IpIAwpKhouN9U8h9t641R/At/FgHFVR5XQFmd7F5EbS3J72/Hp8v
+	iRGM/dfSWRFhJnhWjsb0FyrX4Kd3dDG6e8pYmlhMxJoY9tYE7BgFu2l6R2hj7GvpSsk6eChXdcW
+	B5fg==
+X-Gm-Gg: AZFdTZdrNxAjoophVizHGPQ5SwrDMLzumhUQIOMnTIqncV3U/Hiv+7TZNH/TntybPMM
+	Stv1SSydIzCI4pufKmxWQXbj3aYNuL75aLEzOjMYPZscyem3OWYBGwv7ytEX1JrPJhsg5W2a0ei
+	OC+Hm0sSy6JlIqqHay7WdvnrRVH6QzzHjwrPON1jOAWvG15rS1B31sGTA61UW+ospbUWrRYVlTT
+	l/E6IX7BYQki78UFZxu7OKLqIiS16fcUw4eI1XOHFraJhPv5kDTFaPN1q9SmDPRjRxcAh3gHPt9
+	4r2L/k1+Dommy8z5bDVHRBlDD/Ew3/yl0kJZoLQqmLvA51pvvs4tG4K2DjW+qleSw1FHcwn8VtH
+	HyFNQ3P06CYIz7JMEY+D5QCvEsWP1+PuH7yJmDfQSn5MC5N9rg711MiWmJ6JKQGgTPZ2N1d27vA
+	sa8bU5mu5SrCS7
+X-Received: by 2002:a05:6102:c13:b0:7d2:edb9:f213 with SMTP id ada2fe7eead31-7dd5fb5c95dmr1305357137.24.1797521920064;
+        Thu, 17 Dec 2026 07:38:40 -0800 (PST)
+X-Received: by 2002:a05:6102:c13:b0:7d2:edb9:f213 with SMTP id ada2fe7eead31-7dd5fb5c95dmr1305349137.24.1797521919651;
+        Thu, 17 Dec 2026 07:38:39 -0800 (PST)
+Received: from brgl-qcom.local ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5ccbf3b0sm13608690f8f.58.2026.12.17.07.38.38
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:38:38 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 16:38:35 +0100
+Subject: [PATCH] iommu/arm-smmu-qcom: apply the TLBIVAL workaround on Seca
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="l9pQGEQnA6NdaNDi"
-Content-Disposition: inline
-X-Cookie: You are magnetic in your bearing.
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-seca-tlbival-v1-1-9400c86cda15@oss.qualcomm.com>
+X-B4-Tracking: v=1; b=H4sIAPoBJGsC/y2N3YrCMBCFX6Xk2gQn7aS2LMu+h3iRTCY10J+1S
+ UUR332j7s2B78D5zkMkXiMn0VcPsfI1prjMBWBXCTrbeWAZfWGh99qAhlYmJivz6OLVjpJDXaP
+ HAzpCUSa/K4d4e+uOpw+vfNmKNX9K4WxiScs0xdxXM9+y/Deb137ilOz7s6++nHFUI7UNsW9C0
+ 2GHDTkfqKUAACa4wKSDU9B2RgMCGjXErO7Wb2oafpaU1GWz4+tNlfgWp+fzD2k5tbbxAAAA
+X-Change-ID: 20261217-seca-tlbival-ef335d585bc5
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1501;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=j/OGyXzvgZWODI/lbUq5eo8CqyRGTp3xWogg2MD6xKI=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrJAH96Rr43kROsFQB++z8iO31JQ6q2CpoygsXj
+ /lS9mxAoYiJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayQB/QAKCRAFnS7L/zaE
+ w1qyD/0SVlde1RqpRJga506i9eZg7u22UvwkL2R1Zw2omIjdh/1w9JWGkPA7+MFGR7xdZxKPdCm
+ 2VdF0m9cXhXVqPlQgbdIy8CSt+pCg4pT65il074cWRjPGnPSe7LTPRJzkM8wiwD6/nCDFK6MDbL
+ Tg8EK1KA3hur8IUNi9tbgo6EZlZyE+Myn6rxJJg4vWq1qLIqpujy93CtxJWRsmhqDfwxK9IMWK6
+ 3kjNOiI9WjReIC/qO+yEQCZWkXhtAZqK25OCZp7plVNQm4SJQdtFoQinXKRccEbdqkrhTzSiD7H
+ APcAj0Z1rjP3ADlb3BTle7z3jPduB7HAnzEnNkGL/o/IyZ57ZeG7MsbxkMfihyvPV1NEmk3BMEP
+ R5izHP3HsPHQaqTNJqzZ7jd28B1lV1+SUxCC7l52lF99x73Q1VVp79pCk/7KOWho22YLl0/2Ra4
+ /yjlmh6UI59xhc9rCIBPB3KHbB3E4ynUpioy8IkcGR6WpG76fN29NvHMQ5YiA8lxrz2Je2uBPl0
+ KnKVZAlQdUNx6upq3C/NLKTPLSyWNdiOSvJPrsZrh/R30MgXBMEks1vYGxaqx2+zTbI+em+iHmg
+ f1BWCQ2nBF05V0gqjpoDJvkK2W4eYTc8rcNjEfAhcJk1XhkOFeJgRkCXKMs7NHVHuWdSuNxSwpD
+ qtJiANAzTi6cQ5g==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-ORIG-GUID: wjiZ4qcgqCtkvqDDwPe-6OsA08nJDIuZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfXy7Wq3ylWae3K
+ u00kZDQYZ9u9qffpymVDemI170J33VQaYEZpYIdTn3XR6KfPWU/4vH67SHG4j36ruXwMQ9iG9Ej
+ 0kRcbGdSdOsQJgpsKVgEd+do1rb0Nuk=
+X-Authority-Analysis: v=2.4 cv=WrW+otfv c=1 sm=1 tr=0 ts=6b240200 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=ZpJayKKz_VCL80pxO8QA:9 a=QEXdDO2ut3YA:10
+ a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2MiBTYWx0ZWRfX0Ka2fAkI94QL
+ DrcFV6QOyPnC3s39yR0Z+Rv8A+pfoLy4HxEHh1E2DzFgWPE6bhFye1VgMVtXtuhL389lV5TM4wu
+ vIvSB5a84+BFGYxLZTvIwDKIKx8M4LFi1JN3NtlaacYlR7WF2kBF0WMZYkjXnVM+u7G+/yhq9Mc
+ zRN4S8efVeE4W8DSZ5F7seM88irTjx2VX2PrupNxg30dg98FKI9NhuDdR4P1TxAFLIBi6MzyAtD
+ DJoWnsPnzRC6rUlAXhE+m9M60j8wyamFQnVrAq1wrUenrseVA+8nW31fswGhJaGifkKdHiuS+6w
+ XsBrjiYBAdSMU2boREd6VbQ9SNNZIRRYKFH18NSRReiZImkezXXcICZZZzcPGOspBh7HA4kyccI
+ /Tt6WBCYeFYQNIrEs9LZVAoaCaqrDMSi2vgXWcieRhKMB6yQf8qy2V4pRFHiigxTUEoi3qpF0jP
+ RpcnKBzpEZEmTFDLl4Q==
+X-Proofpoint-GUID: wjiZ4qcgqCtkvqDDwPe-6OsA08nJDIuZ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 suspectscore=0 bulkscore=0 spamscore=0
+ clxscore=1015 lowpriorityscore=0 adultscore=0 malwarescore=0
+ priorityscore=1501 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170062
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_073842_172331_ECD4993D 
+X-CRM114-Status: GOOD (  12.09  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,209 +173,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The Seca SMMU-500 is the same r2p4 revision as the one on Nord, which
+needs the TLBIVAL granule workaround. Without it, unmapping a large
+buffer leaves stale TLB entries behind.
 
---l9pQGEQnA6NdaNDi
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Add Seca to the list of SoCs that need it.
 
-Hi,
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+This change depends on the DT binding patch sent by Yadu:
+  https://lore.kernel.org/all/b6bc35c74ced4f495954cbdfc7cf1116fbfec2fb.1796215156.git.yadu.mg@oss.qualcomm.com/
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-For the past day or two there have been failures in the
-pre_fault_memory selftest on several arm64 platforms:
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+index 583bd58fc7b5c37bdb881cb55e7187ba605b67c5..5cd18e2011b0169957fceddaa517919348c1b042 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c
+@@ -446,6 +446,7 @@ static const char * const qcom_smmu_500_tlbival_errata[] = {
+ 	"qcom,milos-smmu-500",
+ 	"qcom,nord-smmu-500",
+ 	"qcom,sdx75-smmu-500",
++	"qcom,seca-smmu-500",
+ 	"qcom,shikra-smmu-500",
+ 	"qcom,sm8550-smmu-500",
+ 	"qcom,sm8650-smmu-500",
 
-# selftests: kvm: pre_fault_memory_test
-# Random seed: 0x18a30816
-# Testing guest mode: PA-bits:40,  VA-bits:48,  4K pages
-# Testing memory backing src type: anonymous
-# Testing guest mode: PA-bits:40,  VA-bits:48, 64K pages
-# Testing memory backing src type: anonymous
-# Testing guest mode: PA-bits:36,  VA-bits:48,  4K pages
-# Testing memory backing src type: anonymous
-# Testing guest mode: PA-bits:36,  VA-bits:48, 64K pages
-# Testing memory backing src type: anonymous
-#=20
-# =3D=3D=3D=3D Test Assertion Failure =3D=3D=3D=3D
-#   pre_fault_memory_test.c:334: !ret
-#   pid=3D3310 tid=3D3310 errno=3D16 - Device or resource busy
-#      1	0x0000000000402687: test_pre_fault_dirty_ring at pre_fault_memory_=
-test.c:334 (discriminator 4)
-#      2	 (inlined by) main at pre_fault_memory_test.c:424 (discriminator 4)
-#      3	0x0000ffc9bbdb251b: ?? ??:0
-#      4	0x0000ffc9bbdb25fb: ?? ??:0
-#      5	0x0000000000402c2f: _start at ??:?
-#   KVM_PRE_FAULT_MEMORY failed, rc: -1 errno: 16 (Device or resource busy
-not ok 51 selftests: kvm: pre_fault_memory_test # exit=3D254
+---
+base-commit: eba5c636b018888a010252f6bc791be6ccb02796
+change-id: 20261217-seca-tlbival-ef335d585bc5
+prerequisite-message-id: <b6bc35c74ced4f495954cbdfc7cf1116fbfec2fb.1796215156.git.yadu.mg@oss.qualcomm.com>
+prerequisite-patch-id: 0c65b3171a0b021e90c4e564867baeffe972de90
 
-That is on i.MX8MP-EVK (4xA53, GICv3), the Arm internal CI is also
-seeing this on N1SDP and TX2.
+Best regards,
+-- 
+Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-Full log:
-
-   https://lava.sirena.org.uk/scheduler/job/396018#L3652
-
-I've got a bisect that shows this happening due to a merge with the
-kvm-x86 tree in -next but I'm not sure how accurate that is:
-
-# bad: [7689e5ba871e9f586cf016f475187f3a31f645bd] Add linux-next specific f=
-iles for 20261216
-# good: [2cef5c76d98292399d687133003cc460872161fb] Merge branch 'drm-for-li=
-nux-next-fixes' of https://gitlab.freedesktop.org/drm/tip.git
-# good: [8ad9434335a28a826943eed95420f99b19d69f98] xen/privcmd: unregister =
-xenstore notifier on init failure
-# good: [113ddd8de96121a1f33ae6b8b090dd9fcd93e1ed] xen/xenbus: make XEN_BUS=
-_ID_SIZE large enough for 5-digit domids
-# good: [685554123e91ac288acf01230c2934e7036dfcc1] xen/pvcalls: return -EIN=
-TR from recvmsg when the wait is interrupted
-# good: [f03e9a4f0579f53cb258933107a4788bc67c98b5] Merge branch 'vmx'
-# good: [ef4fdfd1713fe14064e974d45737c83aa218d93d] KVM: s390: Fix stale com=
-ments
-# good: [59b3753f37f6b057704cf6edc5e306f1f4d445a6] Merge branch 'for-7.4-fi=
-xes' into for-next
-# good: [db9ffbe080ece1f43a9217b077e852d35f89cab1] KVM: s390: arm64: Enable=
- SError injection
-# good: [4eb034a84c85d20af82896296bb95a8b4d8ff87d] RISC-V: KVM: Flush TLBs =
-before dropping mmu_lock when yielding
-# good: [31f4eeaf9b7bc78f210475a551e7d61840514c03] Merge branch 'for-7.4-fi=
-xes' into for-next
-# good: [6c00bd9f135687f4c88609bc3b5d03076de96dfb] Merge branch 'for-7.5' i=
-nto for-next
-git bisect start '7689e5ba871e9f586cf016f475187f3a31f645bd' '2cef5c76d98292=
-399d687133003cc460872161fb' '8ad9434335a28a826943eed95420f99b19d69f98' '113=
-ddd8de96121a1f33ae6b8b090dd9fcd93e1ed' '685554123e91ac288acf01230c2934e7036=
-dfcc1' 'f03e9a4f0579f53cb258933107a4788bc67c98b5' 'ef4fdfd1713fe14064e974d4=
-5737c83aa218d93d' '59b3753f37f6b057704cf6edc5e306f1f4d445a6' 'db9ffbe080ece=
-1f43a9217b077e852d35f89cab1' '4eb034a84c85d20af82896296bb95a8b4d8ff87d' '31=
-f4eeaf9b7bc78f210475a551e7d61840514c03' '6c00bd9f135687f4c88609bc3b5d03076d=
-e96dfb'
-# test job: [8ad9434335a28a826943eed95420f99b19d69f98] https://lava.sirena.=
-org.uk/scheduler/job/386733
-# test job: [113ddd8de96121a1f33ae6b8b090dd9fcd93e1ed] https://lava.sirena.=
-org.uk/scheduler/job/386590
-# test job: [685554123e91ac288acf01230c2934e7036dfcc1] https://lava.sirena.=
-org.uk/scheduler/job/386492
-# test job: [f03e9a4f0579f53cb258933107a4788bc67c98b5] https://lava.sirena.=
-org.uk/scheduler/job/385960
-# test job: [ef4fdfd1713fe14064e974d45737c83aa218d93d] https://lava.sirena.=
-org.uk/scheduler/job/391640
-# test job: [59b3753f37f6b057704cf6edc5e306f1f4d445a6] https://lava.sirena.=
-org.uk/scheduler/job/386295
-# test job: [db9ffbe080ece1f43a9217b077e852d35f89cab1] https://lava.sirena.=
-org.uk/scheduler/job/391348
-# test job: [4eb034a84c85d20af82896296bb95a8b4d8ff87d] https://lava.sirena.=
-org.uk/scheduler/job/391516
-# test job: [31f4eeaf9b7bc78f210475a551e7d61840514c03] https://lava.sirena.=
-org.uk/scheduler/job/386409
-# test job: [6c00bd9f135687f4c88609bc3b5d03076de96dfb] https://lava.sirena.=
-org.uk/scheduler/job/386051
-# test job: [7689e5ba871e9f586cf016f475187f3a31f645bd] https://lava.sirena.=
-org.uk/scheduler/job/396018
-# bad: [7689e5ba871e9f586cf016f475187f3a31f645bd] Add linux-next specific f=
-iles for 20261216
-git bisect bad 7689e5ba871e9f586cf016f475187f3a31f645bd
-# test job: [5277b4937260b9b1b934d5f6dd46b9080ca0e51d] https://lava.sirena.=
-org.uk/scheduler/job/396886
-# good: [5277b4937260b9b1b934d5f6dd46b9080ca0e51d] Merge branch 'main' of s=
-sh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git
-git bisect good 5277b4937260b9b1b934d5f6dd46b9080ca0e51d
-# test job: [31b6791a33dbfbfa6517c9165e772efcc49a2049] https://lava.sirena.=
-org.uk/scheduler/job/397132
-# good: [31b6791a33dbfbfa6517c9165e772efcc49a2049] Merge branch 'modules-ne=
-xt' of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/modules/linux=
-=2Egit
-git bisect good 31b6791a33dbfbfa6517c9165e772efcc49a2049
-# test job: [7d37aa09e16e1adab959730b4eae1af795475282] https://lava.sirena.=
-org.uk/scheduler/job/397332
-# bad: [7d37aa09e16e1adab959730b4eae1af795475282] Merge branch 'driver-core=
--next' of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/driver-cor=
-e/driver-core.git
-git bisect bad 7d37aa09e16e1adab959730b4eae1af795475282
-# test job: [aabc07c5889aebd06cdb17bc818f5975d01ae811] https://lava.sirena.=
-org.uk/scheduler/job/397463
-# good: [aabc07c5889aebd06cdb17bc818f5975d01ae811] Merge branch 'for-next' =
-of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox=
-=2Egit
-git bisect good aabc07c5889aebd06cdb17bc818f5975d01ae811
-# test job: [65cf078581d8bd90a9dac46d5212afa82132a85e] https://lava.sirena.=
-org.uk/scheduler/job/397616
-# good: [65cf078581d8bd90a9dac46d5212afa82132a85e] Merge branch 'timers/dri=
-vers/next' of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/daniel=
-=2Elezcano/linux.git
-git bisect good 65cf078581d8bd90a9dac46d5212afa82132a85e
-# test job: [39babfb3315cd8c1cc2dbd04647df7213c648f61] https://lava.sirena.=
-org.uk/scheduler/job/397781
-# bad: [39babfb3315cd8c1cc2dbd04647df7213c648f61] Merge branch 'for-next' o=
-f ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/tj/sched_ext.git
-git bisect bad 39babfb3315cd8c1cc2dbd04647df7213c648f61
-# test job: [931a1d7c0468b73ab25e75ed0705f7da3e1b23a7] https://lava.sirena.=
-org.uk/scheduler/job/398010
-# good: [931a1d7c0468b73ab25e75ed0705f7da3e1b23a7] Merge branch 'for-next' =
-of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/trace/linux-trace=
-=2Egit
-git bisect good 931a1d7c0468b73ab25e75ed0705f7da3e1b23a7
-# test job: [77a483a99e0978f67556873cb06e4288cd209e08] https://lava.sirena.=
-org.uk/scheduler/job/398559
-# good: [77a483a99e0978f67556873cb06e4288cd209e08] Merge branch 'non-rcu/ne=
-xt' of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/paulmck/linux=
--rcu.git
-git bisect good 77a483a99e0978f67556873cb06e4288cd209e08
-# test job: [42127e0ca563f31df08a025d619dbbb583af229f] https://lava.sirena.=
-org.uk/scheduler/job/399249
-# good: [42127e0ca563f31df08a025d619dbbb583af229f] Merge branch 'kvm-arm64/=
-selftests-7.5' into kvmarm/next
-git bisect good 42127e0ca563f31df08a025d619dbbb583af229f
-# test job: [fac859ecd6fe989a322ca8c9e8dfb2a3428bf207] https://lava.sirena.=
-org.uk/scheduler/job/399385
-# good: [fac859ecd6fe989a322ca8c9e8dfb2a3428bf207] Merge branch 'kvm-arm64/=
-optimize-pagesplit' into kvmarm/next
-git bisect good fac859ecd6fe989a322ca8c9e8dfb2a3428bf207
-# test job: [a5f825b37434ed9af3fb1fac63d15e2a6c2c7907] https://lava.sirena.=
-org.uk/scheduler/job/399547
-# bad: [a5f825b37434ed9af3fb1fac63d15e2a6c2c7907] Merge branch 'linux-next'=
- of ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/xen/tip.git
-git bisect bad a5f825b37434ed9af3fb1fac63d15e2a6c2c7907
-# test job: [699ee2b61f2815d798e01cc30165d0de75a41b4e] https://lava.sirena.=
-org.uk/scheduler/job/399655
-# good: [699ee2b61f2815d798e01cc30165d0de75a41b4e] Merge branch 'next' of s=
-sh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/kvms390/linux.git
-git bisect good 699ee2b61f2815d798e01cc30165d0de75a41b4e
-# test job: [192845e27bb340b745a8567531c02124ab022cb5] https://lava.sirena.=
-org.uk/scheduler/job/399778
-# good: [192845e27bb340b745a8567531c02124ab022cb5] Merge branch 'riscv_kvm_=
-next' of https://github.com/kvm-riscv/linux.git
-git bisect good 192845e27bb340b745a8567531c02124ab022cb5
-# test job: [6454635101b4298e9ee29ebf9c46c97c574971df] https://lava.sirena.=
-org.uk/scheduler/job/399888
-# bad: [6454635101b4298e9ee29ebf9c46c97c574971df] Merge branch 'next' of ht=
-tps://github.com/kvm-x86/linux.git
-git bisect bad 6454635101b4298e9ee29ebf9c46c97c574971df
-# first bad commit: [6454635101b4298e9ee29ebf9c46c97c574971df] Merge branch=
- 'next' of https://github.com/kvm-x86/linux.git
-
-Thanks,
-Mark
-
---l9pQGEQnA6NdaNDi
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmskARAACgkQJNaLcl1U
-h9BfNwf/RSb0Ubk0CSuhdKyqG5CUIqqgjrt+pz2nLv0yOPFnE1+2VJGFUPzsgbL5
-50ZOx0kDgX9Vh+2u/pxR83h3wdaZRga6Kp2CBd1qWhKJu/XBOoT5F0WhVjNm7H56
-tb/LCs+8gX5Lslyg+KjqSBYywY+2tdPf6Cw+hwMRY2B++0qJIOuU7HDD6QdECiTz
-q5WlN96nRMBsoOzlqc+HrOKbn7vIXwdi1vh6cLOFPqIGmHTbZF8+DWqhxnge9dTu
-kQJjbaKai58lJWy85gV07jwjr7KCecWstjNSnrB9UMO1Fw3Q01P3+ORNLlpUDVGz
-5eKqTFwU+n0LJjWWyaBOmO8tCOoEgg==
-=dIHG
------END PGP SIGNATURE-----
-
---l9pQGEQnA6NdaNDi--
 
