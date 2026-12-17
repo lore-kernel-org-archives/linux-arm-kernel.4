@@ -2,83 +2,118 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9D1B606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:56:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FD13606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:58:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3BohGGdX;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=6RipJbD0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OQtrx3sz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wfk/z6qv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=3BohGGdXW1Q0HY
-	xyf5hegLHcwOEtP2VllM30zdNBpgJKBSDT1kx8ylzpaWMOQwtLTDibz+GqoVj9UZTogoURFLKMrWn
-	Thwrs4jCGzgdw5eSdvOd6FZCpc8tr871nq7QX7xP0NoNsFN80vxtttd9g43T7M+4BlaukTdSvzQYc
-	YEDZ/0v4I6Aq6cCOyzwEhmd48biE/sF3GDzPLy3MEJ/G8MEprJDZKkTVxARuA+J7MbmTs/FMR8Z3z
-	PVEAOu1yv5ctHs7Nv6tKN62yxSRF32NbpYYEz7CmeF5ZucyjkRFpdV1Q9att+bCKOUZx5OlPjl+Eo
-	gan70D2YdOFyYCxh/fhQ==;
+	List-Owner; bh=dWGV/TDTz1qYenvmGN5ZU0ZScjrCfi3BjMCF/LPDchg=; b=OQtrx3szSRFxOq
+	N08fXDzjhLJ8uW8J7lZUeTGNL0yPkG2ZHj9CJDWSsQC8Ma0c8R/4vaHTz4OahxvE/ZL1KGIu2MYaA
+	Jdx1QyEIqe8lXEkVQ1ey3kdwsN+2LrE7BfaJp1MBoRLko8Pwlnr3/FmkGGaHfribiF1VHsRfEs/76
+	xbFB+ymwIkP0Gl0IxzIRGGjrXdAglK9Dw2oczuYryN79fo7rzOLvE6D+5oZ8Vbw6mxquUx/ybV2lk
+	1LePN9HYD9jIjJUqbv1pBsyHfsqfKz6N9+Kw+Dw57sHxYZsXXVhdzMF8YFHTUWf+4GBiqyGN0GXc3
+	rWunBDWcbxEiJ7gK7gOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBy8-0000000Gwp7-0t5O;
-	Thu, 17 Dec 2026 13:56:28 +0000
-Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
+	id 1xeBzn-0000000GxGn-07yB;
+	Thu, 17 Dec 2026 13:58:11 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBy4-0000000GwoV-3O1R;
-	Thu, 17 Dec 2026 13:56:26 +0000
-Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay02.hostedemail.com (Postfix) with ESMTP id 0BEDD1202B8;
-	Thu, 17 Dec 2026 13:56:17 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf04.hostedemail.com (Postfix) with ESMTPA id B330C20027;
-	Thu, 17 Dec 2026 13:56:08 +0000 (UTC)
-Date: Thu, 17 Dec 2026 08:56:07 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Mark Rutland <mark.rutland@arm.com>
-Cc: Ian Rogers <irogers@google.com>, Borislav Petkov <bp@alien8.de>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- jremus@linux.ibm.com, jpoimboe@kernel.org, peterz@infradead.org,
- mingo@redhat.com, tglx@kernel.org, dave.hansen@linux.intel.com,
- x86@kernel.org, hpa@zytor.com, catalin.marinas@arm.com, will@kernel.org,
- linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com,
- aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org,
- hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com,
- borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org,
- luis.augenstein@tngtech.com, maximilian.huber@tngtech.com,
- gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org,
- shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org,
- namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com,
- dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217085607.24ae69f8@gandalf.local.home>
-In-Reply-To: <ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-References: <20261217054630.1711222-1-irogers@google.com>
-	<20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-	<CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
-	<ayOpryzAxxqZVnWa@J2N7QTR9R3.cambridge.arm.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	id 1xeBzl-0000000GxGY-3Wyl;
+	Thu, 17 Dec 2026 13:58:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 80BB945141;
+	Thu, 17 Dec 2026 13:58:09 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 469531F01564;
+	Thu, 17 Dec 2026 13:58:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797515889;
+	bh=dWGV/TDTz1qYenvmGN5ZU0ZScjrCfi3BjMCF/LPDchg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Wfk/z6qvrWiaGtZAaX3ahjbaoW9qwwDXyNK0GjgNgriSzbPGL4ucnkNWMuo/iz/tf
+	 iBgKW+RVuwgbKP5RdBx7VU4dWvTKDlr7O53Mb9cE0fRp4lDx/5ARgyCzYm45+qTvI/
+	 uCVPAWz8wyiGtXuV0VQ1gEK1ouEPHd6RodoBwJ1Tv84+l9G4uaxQid/jbvp3ByxDQh
+	 Ud5voJFc/1I3q5EfAbj0j+gJx39keAEn70HyUXA5377i47C4dOHKlq9ym4p/dsVihc
+	 jRcG1hWjMvfY7XhUupPPEfYoh/4yWKR3Dl8joa4uED5mWpWLAZPzxpYt6AKDzRXUQO
+	 ERqb1tztAEyPw==
+Message-ID: <2ba04577-fe7d-4f9d-b859-b3417d3c708a@kernel.org>
+Date: Thu, 17 Dec 2026 14:57:59 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 3/3] riscv: dts: allwinner: d1s-t113: Add UART
+ compatible
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>
+Cc: James Hilliard <james.hilliard1@gmail.com>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261217100130.2445917-1-angelo.compagnucci@gmail.com>
+ <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261217100130.2445917-4-angelo.compagnucci@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: bywzzihzzf4nruu5xwdc1mx4jiisqg3q
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=ham
-	autolearn_force=no version=4.0.1
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: B330C20027
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX19V4Rc9q1PVzfKsddUeueG8ADn+vGnBpxg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=tHhiCqerAglPy5c/EPJpmdVaMRUgMR4XOdozlTmhvLY=; b=6RipJbD0mUqdiaEFI52XvlXECRFt6GDHl/ieN1k1qh53HQmq4GSH9z3MJfGzcJT87wQ0tdQKldlsNZhYQZDnE4GY2SZmYtCBkcZ9v+nmq9B6sEvZ2hm/NHIpcNxbpcFlkbatWln0ArMQlZArwOqIfih2O8xFkj4vPwf40A1o5Vg=
-X-HE-Tag: 1797515768-479139
-X-HE-Meta: U2FsdGVkX19vt9Ok6ke/454aTNjqAvabXvolTDLu3RcCeReRgWPpFQiF0uViQwv7tDIMY5QQ6aihr1RMtIaXpVqXMc+mad7avhMTswe8UW06y7Fe78FGKU1Fx+l8rtZ1hgep8U7FNwJcMfGNSeo07oPcVskTSay6sUYEtE3dcyu+TZvZZ43VU8aQAAhGZQwGj2euQ9gQM/Snb2O/s0j8gnL5rASov52D9BANRv7tI3/QRs6qRQ4PhHQx6CRNFspjfy7OTXFYLswHXMYWNw/k8FjzNfq5GajEfEqtbqKr89S9NRBSCjdXF6QSuguOWv5oHM2gT0D+s+de+oMwzAwY92ORWASyQ1IBYyR3pjQc9DWIwkSdDQPj8Cgtj6X8zU5E
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_055624_999863_F638FDE5 
-X-CRM114-Status: GOOD (  15.37  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,46 +124,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 09:21:51 +0000
-Mark Rutland <mark.rutland@arm.com> wrote:
-
-> Ian, that wasn't a universal sentiment from the people present in that
-> meeting.
+On 17/12/2026 11:01, Angelo Compagnucci wrote:
+> Add the "allwinner,sun20i-d1-uart" compatible to the six UARTs, with
+> "snps,dw-apb-uart" as the fallback. 8250_dw then reads the FIFO depth
+> of each UART from its FIFO Clock Control register: 64 bytes on UART0,
+> 256 bytes on the others.
 > 
-> Steven had said that since you planned to delete stuff, it was worth
-> sending a new version with that deleted before he would review. That
-> didn't need to be *today*.
+> The ARM T113 boards use this dtsi too, through sun8i-t113s.dtsi.
 > 
-> I requested that you wait until January, given that people needed time
-> to ingest the series, and it would trivially take days to go over one
-> version of the series.
-> 
-> Going forwards, please wait. This is on my queue to look at in January.
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+>  arch/riscv/boot/dts/allwinner/sunxi-d1s-t113.dtsi | 12 ++++++------
+>  1 file changed, 6 insertions(+), 6 deletions(-)
+DTS cannot be combined in this patchset and must be split. Don't mix
+patches from independent subsystems when you send something explicitly
+targeting only one subsystem.
+See also: Documentation/devicetree/bindings/submitting-patches.rst
 
-This is my fault. I did request this to be sent as soon as he had it ready.
-Most everyone else is busy doing other things and then they are going to
-take a holiday break (as Linus requested). I just started a new job and do
-not have the vacation to take off so I get Christmas and New Years off and
-nothing more. During this time I will be working.
 
-Since everyone else will be off, I'll actually have time to look at Ian's
-code so I asked him to send what he has now. Because I want to be reviewing
-his latest work and not something that is already going to change.
-
-Waiting for January means I'll likely be swamped with other things by then
-and will have wasted the time between Christmas and New Years. So I really
-did want him to send it again now (well, he could have waited until next
-week, because I won't be able to get to it until after Christmas).
-
-So let Ian off the hook this time ;-)
-
-Ian,
-
-If you do have changes before Christmas, I'd like you to send another
-revision. But perhaps trim the Cc list.
-
--- Steve
+Best regards,
+Krzysztof
 
