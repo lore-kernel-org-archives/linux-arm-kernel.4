@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA36606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:50:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 226A7606A33F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uxICyafb;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HtsxoDJI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pkxmr9H/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2jLxpm6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,50 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=; b=uxICyafb/U463vUKE80FXctJm9
-	9tdWJAdR0LgowbD1wY76u+FeCaUBaoM8/vP1j6DOLHoWvE5GY/6C8anryPjDHjhkX1yOSZzMCZDhr
-	0qdfJnFM202jONwqZ6liukyNUkPt+5PxvV1pivFGr/S4zGSoPeLhoOg83a0ZEdzR51R6312MKy94D
-	LbRXWRKbDjiYddZelXVaPbjrou+P/ODLk+TuJpVkkCBpxa2dzDN+1Ksqdo5KADP98c9voPidpr0iz
-	fHGNz+tdHFILDhwfUIZ1vJ8l2yn7BI6F4CvTc9+iq3eZGcGrSsD3pFZb4MdsbZLRxOtytqq7DvE+r
-	OFJczMFg==;
+	bh=nAXkFSpbU5JTLpGSZtrQQ5kQvg2jMRo1NX978gJtPtU=; b=pkxmr9H/54nU+ms2WAA3kZ0mhs
+	MMct3bsR1S9LgMzuVlxd0Qx+lW2RZk9AZBEbE1J3EnA0y4E1bDg7OlEEqzuHcNZaSHBh9iCvgo0au
+	LIvcI8uCzkLYMblB/hipcL3hdzquDRlbiUnxzuzmO73OwRiOHxS2N9Ny6P5tVQywXuOC1r/6VVnNo
+	O6KsE57+cCKQrRlBGSLFBAoMyaZGYI+5acJRSiGFjQYca3KvdALpV9EnSQckGx6E3mX4LKmXOex/T
+	tJ4RUwRRuG5g73QjNtFpNB33ElcSJcHxPv42iq/DPRI1/OBJ4sJDOdbTXSmSWi/MQnjZzq2SiYFfb
+	BHBSkQDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFcK-0000000Hah6-2V2D;
-	Thu, 17 Dec 2026 17:50:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeFfO-0000000Hb6f-0WP7;
+	Thu, 17 Dec 2026 17:53:22 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFcJ-0000000HagJ-0vBi
+	id 1xeFfN-0000000Hb6Q-0Y2b
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 17:50:11 +0000
+	Thu, 17 Dec 2026 17:53:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4C2D561103;
-	Thu, 17 Dec 2026 17:50:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5C39B1F000DA;
-	Thu, 17 Dec 2026 17:50:09 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 387D7600F6;
+	Thu, 17 Dec 2026 17:53:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70D3A1F000D9;
+	Thu, 17 Dec 2026 17:53:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797529810;
-	bh=HpV0akZW7/CW+i3vwsjhV4ygtSu+NPQ+PulNXuhYhOA=;
+	s=k20260515; t=1797529999;
+	bh=nAXkFSpbU5JTLpGSZtrQQ5kQvg2jMRo1NX978gJtPtU=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=HtsxoDJIx7zbueTVn5Xorq/162+Hq8iJfqRMy3GeW0IwcEJiGbuCG44KAMZMTaEIm
-	 QtMbWSpF2RGvL2GcSUXSxJN4oDHSBYCWzzaNomF4aoOanCAUjOsgOXZPRz4C0qPhSE
-	 Jl/SazhnQ7HmEHdEtc0bFT0p/hNqB3KBLIJElrC9Dxc2TX5NqnbgjIXpSPWRrQciXW
-	 0P0iSJc0egtX+gO6CjtCcI5WeQq2HWQh5DwM9u4UHTCLd5NwJcxO/y/P0qjCilal8g
-	 bPAiCRxveG5beIVDriATUv0ZRkM8jgTSuhft1rnDU+8Dj2A4CbkKPC0dBzxzgk8OhK
-	 fCYK9Q5l0p+vg==
-Subject: Re: [PATCH net-next v3] net: xilinx: axienet: Derive RX frame length
- from residue in dmaengine path
+	b=L2jLxpm6UjyU2K2z1vz4Ycgz0XLTa1ZSDoqYZxKV9VJp/rIM7aicg0T+aWychGTWH
+	 uSEPNX8SOgRrag2wtCMu0Bryyy8cH6QSYn4MBIRqJuQQ0EoAeeCV5VBooxt2ueYerN
+	 yq6xC4QqZ9mOGjRjYHWa7oFn2WPVpmtN27Sa1sNMc9Tp6YIBfjtIrYeho0W7tLiHHQ
+	 Xri83JX6tZToK6vRlfJYqscRT6tfXqYwiLO6mA2aNgJ/sTe9Wjc9nY7UgJU0oaHNqg
+	 /Jo0km12Poh3nhwcILoDddjBrqMJUyRo9ss0MH5Vb+ez5fKMMbHZPHNCMVmUOpt3UU
+	 6phWJZ2r3Niow==
+Subject: Re: [PATCH net-next v5 02/10] net: phy: dp83867: add regulator supply
+ management
 From: netdev-bot+sashiko@kernel.org
-To: srinivas.neeli@amd.com
-Cc: radhey.shyam.pandey@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, michal.simek@amd.com,
- horms@kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- git@amd.com
-Date: Thu, 17 Dec 2026 17:50:08 +0000
-Message-ID: <179752980892.3147.10878915059531619930@kernel.org>
-In-Reply-To: <20261214144754.501532-1-srinivas.neeli@amd.com>
-References: <20261214144754.501532-1-srinivas.neeli@amd.com>
-X-sashiko-severity: Medium
+To: mohd.anwar@oss.qualcomm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
+ konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
+ joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Thu, 17 Dec 2026 17:53:17 +0000
+Message-ID: <179752999798.3147.17960854724287717096@kernel.org>
+In-Reply-To: <20261214-shikra_ethernet-v5-2-ea0221089a80@oss.qualcomm.com>
+References: <20261214-shikra_ethernet-v5-2-ea0221089a80@oss.qualcomm.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -79,193 +85,121 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 1 (1) · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The patch has a Fixes: tag pointing at 6a91b846af85 (v6.7), so
-  it will be picked for stable.
-- [Low] rx_len = lp->max_frm_size - result->residue is computed in u32
-  with no bounds check.
-- [Low] net: xilinx: axienet: unused write-only skbuf_dma->desc field
-
-Pre-existing issues:
-- [Medium] The legacy (non-dmaengine) RX path, axienet_rx_poll(), still
-  takes the frame length from the APP4 status word (`length =…
+- [Low] The PHY reset line is already released when the new code turns on
+  the supplies.
 
 --
 
-net: xilinx: axienet: Derive RX frame length from residue in dmaengine path
+net: phy: dp83867: add regulator supply management
 
-This patch changes axienet_dma_rx_cb() to compute the RX frame length as
-the posted buffer length minus the dmaengine residue. It no longer reads
-the APP4 metadata word. Failed transfers are now detected through
-result->result, and the unused LEN_APP macro is removed.
+This adds dp83867_power_on(), called from dp83867_probe(), to get and
+enable up to four optional supplies (vdda-2p5, vdd-1p0, vdda-1p8, vddio).
+If any supply was enabled, it then sleeps 200 ms for post power-up
+stabilisation. Missing supplies are skipped, and nothing happens when
+CONFIG_REGULATOR is disabled.
 
-> diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> index 7e83c4b5f1931..5b4998e2ca148 100644
-> --- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-> +++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-
-[ ... ]
-
-> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
->  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  {
+> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+> index b4b4931c6f8ce..ed8b3089e8e0b 100644
+> --- a/drivers/net/phy/dp83867.c
+> +++ b/drivers/net/phy/dp83867.c
 
 [ ... ]
 
-> -	/* TODO: Derive app word index programmatically */
-> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-> +	/* Actual length = posted buffer length - residue. */
-> +	rx_len = lp->max_frm_size - result->residue;
+> @@ -730,11 +731,45 @@ static int dp83867_resume(struct phy_device *phydev)
+>  	return 0;
+>  }
+>  
+> +static int dp83867_power_on(struct phy_device *phydev)
+> +{
+> +	static const char * const supply_names[] = {
+> +		"vdda-2p5", "vdd-1p0", "vdda-1p8", "vddio",
+> +	};
+> +	struct device *dev = &phydev->mdio.dev;
+> +	bool supplies_enabled = false;
+> +	int i, ret;
+> +
+> +	if (!IS_ENABLED(CONFIG_REGULATOR))
+> +		return 0;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(supply_names); i++) {
+> +		ret = devm_regulator_get_enable_optional(dev, supply_names[i]);
+> +		if (ret == -ENODEV)
+> +			continue;
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to enable %s supply\n",
+> +					     supply_names[i]);
+> +		supplies_enabled = true;
+> +	}
+> +
+> +	/* Datasheet section 6.6 suggests a 200ms post power-up stabilization */
+> +	if (supplies_enabled)
+> +		fsleep(200000);
+> +
+> +	return 0;
+> +}
 
-[Severity: Medium]
-In direct (non-SG) mode, does this change rely on commit 5c9142a8063f71
-("dmaengine: xilinx_dma: Add support for residue on direct AXIDMA S2MM")
-to be correct?
+[Severity: Low]
+Should the PHY reset line be held asserted while these rails come up?
 
-The Fixes: tag points at 6a91b846af85, so this patch will probably be
-picked up for stable. 5c9142a8063f71 has no Fixes: or stable tag. Without
-that commit, xilinx_dma_complete_descriptor() takes the fallback branch
-for AXI DMA S2MM without SG:
+By the time dp83867_power_on() runs, the phylib core has already
+deasserted reset twice. Once in phy_device_register():
 
-drivers/dma/xilinx/xilinx_dma.c:xilinx_dma_complete_descriptor() {
+drivers/net/phy/phy_device.c:phy_device_register() {
     ...
-	else
-		desc->residue = 0;
+	/* Deassert the reset signal */
+	phy_device_reset(phydev, 0);
     ...
 }
 
-On such a tree, axienet_dma_rx_cb() would set rx_len to lp->max_frm_size
-for every frame. skb_put() would then pass up the bytes of the
-netdev_alloc_skb() buffer that the DMA never wrote, and rx_bytes would
-be too high.
+and again in phy_probe(), right before the driver probe:
 
-The commit message says:
-
-    The AXI DMA engine already reports how many bytes it wrote into the
-    buffer through the standard dmaengine residue mechanism.
-
-For direct mode, that is only true once 5c9142a8063f71 is applied.
-
-Could the dependency be noted, for example with a stable dependency line
-that names 5c9142a8063f71, or a sentence in the commit message?
-
->  	skb_put(skb, rx_len);
-
-[Severity: Low]
-This isn't a bug, but the subtraction that feeds skb_put() has no bounds
-check. If result->residue were ever larger than lp->max_frm_size, the
-u32 subtraction would wrap and skb_put() would end in skb_over_panic().
-Runt or zero-length frames are also passed up without being dropped.
-
-xilinx_dma_get_residue() computes residue as the programmed length minus
-the bytes transferred. So this can only happen if the hardware
-misbehaves.
-
-Would it be worth checking residue and rx_len before calling skb_put()?
-
->  	skb->protocol = eth_type_trans(skb, lp->ndev);
->  	skb->ip_summed = CHECKSUM_NONE;
-
-[Severity: Medium]
-This is a pre-existing issue and was not introduced by this patch. Does
-the legacy (non-dmaengine) RX path depend on the status/control
-interface in the same way?
-
-axienet_rx_poll() still reads the frame length from APP4:
-
-drivers/net/ethernet/xilinx/xilinx_axienet_main.c:axienet_rx_poll() {
+drivers/net/phy/phy_device.c:phy_probe() {
     ...
-		if (likely(skb)) {
-			length = cur_p->app4 & 0x0000FFFF;
-    ...
-			skb_put(skb, length);
+	/* Deassert the reset signal */
+	phy_device_reset(phydev, 0);
+
+	if (phydev->drv->probe) {
+		err = phydev->drv->probe(phydev);
     ...
 }
 
-The commit message says APP4 is only filled in when the optional
-AXI4-Stream status/control interface is present. On a legacy-mode design
-without that interface, would the RX length be wrong here as well?
+The call chain is phy_probe()->dp83867_probe()->dp83867_power_on(). On a
+board whose PHY node has both reset-gpios and the new switchable supplies,
+the DT reset pulse and the reset-assert-us/reset-deassert-us delays all
+happen while the PHY is unpowered.
 
-The legacy path also uses the APP words for RX checksum. So the status
-stream may already be required in practice for legacy mode.
+That means RESET_N is never held low while the rails ramp up and settle.
+The host GPIO is also already driving RESET_N to its deasserted level
+while the VDDIO domain may still be off.
 
-If not, could the transferred-length field of the BD status word
-(XAXIDMA_BD_STS_ACTUAL_LEN_MASK) be used here? It does not depend on the
-status stream.
+Would it make sense to call phy_device_reset(phydev, 1) before enabling
+the supplies, and phy_device_reset(phydev, 0) after the 200 ms delay?
+
+This may well be harmless in practice. The DP83867 has an internal
+power-on reset, the 200 ms sleep covers post power-up stabilisation, and
+I could not confirm that the datasheet requires RESET_N to be held low
+during power-up. It also only affects boards that describe both
+reset-gpios and these supplies.
+
+>  static int dp83867_probe(struct phy_device *phydev)
+>  {
+>  	struct dp83867_private *dp83867;
+>  	int ret;
+>  
+> +	ret = dp83867_power_on(phydev);
+> +	if (ret)
+> +		return ret;
+> +
 
 [ ... ]
-
-> @@ -1219,30 +1218,27 @@ axienet_start_xmit(struct sk_buff *skb, struct net_device *ndev)
->  static void axienet_dma_rx_cb(void *data, const struct dmaengine_result *result)
->  {
->  	struct skbuf_dma_descriptor *skbuf_dma;
-> -	size_t meta_len, meta_max_len, rx_len;
->  	struct axienet_local *lp = data;
->  	struct sk_buff *skb;
-> -	u32 *app_metadata;
-> +	size_t rx_len;
->  	int i;
->  
->  	skbuf_dma = axienet_get_rx_desc(lp, lp->rx_ring_tail++);
->  	skb = skbuf_dma->skb;
-> -	app_metadata = dmaengine_desc_get_metadata_ptr(skbuf_dma->desc, &meta_len,
-> -						       &meta_max_len);
->  	dma_unmap_single(lp->dev, skbuf_dma->dma_address, lp->max_frm_size,
->  			 DMA_FROM_DEVICE);
->  	skbuf_dma->skb = NULL;
->  
-> -	if (IS_ERR(app_metadata)) {
-> +	if (result->result != DMA_TRANS_NOERROR) {
->  		if (net_ratelimit())
-> -			netdev_err(lp->ndev, "Failed to get RX metadata pointer\n");
-> +			netdev_err(lp->ndev, "RX DMA transfer failed\n");
->  		dev_kfree_skb_any(skb);
->  		lp->ndev->stats.rx_dropped++;
->  		goto rx_submit;
->  	}
->  
-> -	/* TODO: Derive app word index programmatically */
-> -	rx_len = (app_metadata[LEN_APP] & 0xFFFF);
-> +	/* Actual length = posted buffer length - residue. */
-> +	rx_len = lp->max_frm_size - result->residue;
->  	skb_put(skb, rx_len);
->  	skb->protocol = eth_type_trans(skb, lp->ndev);
->  	skb->ip_summed = CHECKSUM_NONE;
-
-[Severity: Low]
-This isn't a bug, but now that the dmaengine_desc_get_metadata_ptr()
-call is gone, does anything still read skbuf_dma->desc?
-
-As far as I can tell, the only remaining reference to the field in the
-driver is the store in axienet_rx_submit_desc():
-
-	skbuf_dma->desc = dma_rx_desc;
-
-The dmaengine TX path in axienet_start_dmaengine_xmit() never sets it,
-and axienet_dma_rx_cb() no longer reads it. That leaves the desc member
-of struct skbuf_dma_descriptor in xilinx_axienet.h as a write-only
-field in every TX and RX ring entry.
-
-On RX, the field also keeps pointing at the dma_async_tx_descriptor
-after xilinx_dma_chan_desc_cleanup() has freed it via
-xilinx_dma_free_tx_descriptor(). Nothing dereferences it today, but a
-future reader would be looking at freed memory.
-
-The patch already drops LEN_APP because it is unused. Could the desc
-member, its @desc kernel-doc line, and the assignment in
-axienet_rx_submit_desc() be removed as well? Or does a follow-up in the
-MCDMA series expect to read it again?
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214144754.501532-1-srinivas.neeli%40amd.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214-shikra_ethernet-v5-0-ea0221089a80%40oss.qualcomm.com
 
