@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB229606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 18:44:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 149EF606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 18:44:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=voRsZzNn;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=dFyIbDOY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w1Do+Uig;
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=cNk/q45n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=; b=voRsZzNnTZSUe+
-	+FhrVG+gyK5sq1bcq0oPn5e/KLMZFmOywbbUc+DQipl/4hMSvqsUCOFlri/OytjZ0HduaSC9qGLX4
-	8Z4mdLiwSdrxMcJFIFZ88nnW7ZWlBYvnuUCpLRGGJ0bEoWOy7gPDhy9S4O/o6EN7vsqT2N0Auqefx
-	gXnQ/FnDnJPBQ2GdhPSOZyg0/0ZMAPIvzpvO/3B4qu1uS0TCatrpAyzSl8VLUguUL9MLozv3vzlrR
-	IE8QHi3hwceBBgm2TxS1WbebHg/iH8rhl7lpcJyX6qTQ/+b+kGyu0rUtHgO7SQ80TbNPA0ii8qvEB
-	tBmL6nnZ7cUy22k2AJaQ==;
+	List-Owner; bh=04NH2deC4eyveeXVnJMbFPuQ7OzjmHhiNE0RPFTSjm4=; b=w1Do+UigiGYNUI
+	cjQ+1uMfEHFlS/h1BjtoXPFcgXTwJ/yaYHPATWgKo3RjNxCy6EWldsAFdIfqRJ1PpuyhMU7lVLrAp
+	5NlBlqRU0+ZaxR8DPl1SeQfvpnz8tJcgC3Ju5LP92jMNCVDhBJalV+LS/mTx8dfXl9lVN0X64lnSV
+	vDICS6nWF2p4jN3n9YspjOzXfBw8oYs0ivtEo5Mdt1BQ9H76WXcO7vR9h1J8S3abeRnXRE0gEZfDo
+	lB0mTFeVD16r7HZXFzyjljii8xzEtGaDM6BtJAMF0s1fMvGeO/N955EKr3W5j/Z3ETSfF7MRdnpP0
+	yuBB6klarCehC24bR6rg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGSG-000000009J2-15RX;
+	id 1xeGSG-000000009JC-1X9q;
 	Thu, 17 Dec 2026 18:43:52 +0000
-Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
+Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeGS5-000000009DP-3WCG
+	id 1xeGS6-000000009Dq-46HS
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 18:43:43 +0000
-Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so633105a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:43:41 -0800 (PST)
+	Thu, 17 Dec 2026 18:43:44 +0000
+Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3b439e37813so629449a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 10:43:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797533021; x=1798137821; darn=lists.infradead.org;
+        d=t0.technology; s=google; t=1797533022; x=1798137822; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
-        b=dFyIbDOYAhLffBAH730gfGqRT4HNbVDxD69Lb2gU23NAzeLQaoldhAd8CojiNJn+CO
-         VqRM1p2+UTdRKxMHQxs+qChp6tlk/82caqkYBJuA7IWbcB2tU11Gv/IQxbVDWNdSn+4m
-         G8VY9rtLMrk5W8PdjwGrrUjzeRwc1beBa8xP2/+/o058eca7Tu6tRrFcKs3jxRweckH5
-         e9Y4VeDjYeRVlXV8gh5p02yugFqaNcU1KEXsKqINHypCnSJvNruPvAUAE3N060GE71Vs
-         ukuid526oudoSAKGgKacYB5HnXDTYjLSzyuHNdyMDf36fHZwBZLm+NhkfOrYxVUF7JGs
-         bCbw==
+        bh=04NH2deC4eyveeXVnJMbFPuQ7OzjmHhiNE0RPFTSjm4=;
+        b=cNk/q45nreM98WN0FW8x6L9JRstMyNomzt9qaoBVcA76FhUaSLn70pUqUcMRpP+vqq
+         C895K6698iXDWgGt5phH2AIE4Z5wy3B5kp/GDgvqn/2m8DFumIfLESgvew10WcBHLSoQ
+         CJQNKlg1NFoHxYoEwcja+wrL2L+WTy0CRwLMZZOy4kiBAtgE2Y4XnXW2VG6WItN44vkN
+         uAlaRPJsmRP6+71Abfqdtxzh8FMmfAOnvNeXEgImIFHXRdvV8gsATXXA63PuxPEcwkyl
+         aivTAFOMNB/nTex/bCWIrH2Xi6QxkT3XUbAiW3mSfl4Juovc8tCLaTOroBVXUPa9nrwW
+         0VXg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797533021; x=1798137821;
+        d=1e100.net; s=20260707; t=1797533022; x=1798137822;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sFOjUDLOudymWK6gq5eALp1LTDu4nNG0BmfxhQTuYhA=;
-        b=MdnHzoNeRVhev+rjC8LHoDbIuXTXEII27PS7S8I+PWabyemgb8f1qKpnzyrpkRBAKF
-         AieTsF8vNG+eyO27xI1cY2I8oX/BDCamWGk2eBM4hFUZ4O/4GXAfcxjpukIsSDBgqSu/
-         6KOqcZJrQcHvzypQM9t8jcwdXzwWbaCPzDtnbKE2CWjVMB6R8QdYFMPFUqMPBVLKYhH4
-         2r5laJGbV4AwV+Dmn51aiLoDw+Xv1S/nUbKdsOVrar8WpFY+9MTWeUW7whhvaHGjRiFr
-         mx/zE5MtQSJLdPo2eDaWSJ6gpt9ohTDNum/v6pctsIonAjfAS35spmqhO+KGlK2dHvM4
-         zhSA==
-X-Forwarded-Encrypted: i=1; AL+hErEgwBpYURg30Sun1gC6fIsLA1tl6kWZ2+3xYYQXPc6tSLwn+px04+ib2RxJgiUJJZKuCoIdPeksfyI58pselwp7@lists.infradead.org
-X-Gm-Message-State: AB4q+uFPbKJ8FQANHFFNrE6oUgQwF0oU863emTS0bxatjCLyNuWZnkpP
-	ABHvedf7JBzcZwUFqRiy1s8OZpVuNUR2V9LcQwjzPpgYRv882aafBUzNaZAnf5xa+2s=
-X-Gm-Gg: AZFdTZeapN2/aUjV4M/xNXtZJOlcfEtrTlHONeiOKyBEzr3LdEIqqnBf5q/wRZEdj/I
-	uLfizn/YUs4qzOQvAF48ZNYfg8dReRYp2kB8ZqZ3xq+V3Pcbf7TScZPxSrc7sKIxa8BL0jYwf4n
-	eBHSerA98Y5V95z/ydPX6xgpB8mlZqtqId40KzY/RsESO18BPaYRv228ISPzWRAE+9XDS+LvS3+
-	jA3AtfzXZnfteBxO8zCEqlyYTBBqwQfOwwyNyA8uimdyAT/eWUtoDevCUI29ywD3UX+zSuJk1Ys
-	3BsxHrSIHw1dPFm/Jdj68MgtlawMEhR9suNtbhrN5YPmjlzrY0LWWaDB++mfXp1joqTBFwcoCcZ
-	e6vY+Cu7X5/rEv4gMsDnsoYsqg8c3FM1Bxhd0/D7MRZ4ZCmDl3cTLh9UPrserlnKU2hUWICIRo/
-	3ONN4uL6dtb3Q2PmeSgGgT0FHID6sMw9ldTIgq501aORpGIVEodpjtrqnTKyyB5d1ZKMz6ZH0yy
-	uYgaPwGpeM4nUiPp72nk39PRFYliIS9QHbZQIMQFpsjHtv2J6wXbRz0PI+GLFDh3mAeBnYN9nT6
-	Q2dxnaN8hpJ4ZuCQtip6BMAHhTrk7JHQsrRKd39T55rau6A8HEXVuKNeMtPOAFnqhDwMLArVfhp
-	hKfqOnlw1VnrU
-X-Received: by 2002:a17:90b:540c:b0:3b9:7cd0:2ec4 with SMTP id 98e67ed59e1d1-3b97cd03645mr1379499a91.23.1797533020897;
-        Thu, 17 Dec 2026 10:43:40 -0800 (PST)
+        bh=04NH2deC4eyveeXVnJMbFPuQ7OzjmHhiNE0RPFTSjm4=;
+        b=X3+yOXRZpGfYQk2wYQiFGJJjwyO0hVFK1KCV0FMhaGxntKLVUwX0Bjm1S1wtdjntVG
+         SU05jTOhmx6Mv//MfkuDVEQxHMiztiYR+sEFC2eGVLMcEzGhepyImAfvPc1ZhdHLesCE
+         J+sRjLUMV3skRbVmDB+MuyyTQX+nOQHePeL5VdiYq38Bugg8cTJ8S3tbemC8xCDXY6xP
+         /3+IcSlQxdjEf/s712AK03g1MT8M7lFMQLn9AWDg7eCDS4zvhT6brdoxe8FXo8h1aQM8
+         04wLis1ZxmaHSnXztlp/jH46+XGn8l4OyUX7jCvdE1pZI91lpqoqyTuJ3sLSlj+iFGWe
+         fgFA==
+X-Forwarded-Encrypted: i=1; AL+hErF09C0ZEr1GhRfmcjMztKjx0W89aXwCTdgdGuhfnwZ4IJidApCE3Mli8ZZIb1HDvIzZtMn5FSse0mCK/90uKVp+@lists.infradead.org
+X-Gm-Message-State: AB4q+uH4hLp1YZRCH7QUnWhKGKLCRfaadb+824o7L8COEDL6ayKuWi7I
+	SaVijyrNnu1LpG2n8gkaIIuq9hLVGblq/R6Ptccdh6I51jhArFH8rcr94R+/2Ix+vuk=
+X-Gm-Gg: AZFdTZdilwnqH8dKvysh37UqOyL3ZUwHT7e8MLgCdl2HwErrvb+fKRFSsnGq92PzC+8
+	KPxdxE4IeNhFuB/Wk1JOUJNjbUaDiD+T+tqXJJtNzYYIGEgU4anjETl2M/Mvw0j5Vj+PpJZP5n+
+	6tNot3FEEuIgRbA0218zVe48ZkGBcAlJynSoqDGbgOjOa5NZQjs2WO1poOSabzP/qBjMIsF0AcO
+	ZhsvMjtTROzkQ/pT2A4SQkeTOM8VFmZ0BzZxc5AR2+VS16Jt6ZyIhpk0ICM5a4AQ1foR/bj1NeO
+	ih1zFL3SzGLr+yGm0TMshOKWXXeHSUQ0lKJfnFVpqQ4okCqw9zcoJ2ww5AVQfzuULL+2+qKheEN
+	APvUXskAGtTFSboAr+FD/9bcfHd7pLv4eEK0ewZQEpfELC3Hls+zd2Y7cqbuLgAqxL84k2SB68f
+	jeys26t9XaA71X32gr1mykHyphA2K4MhNHF0Z2ylp/Az/Fg9J0nXCOQSS/eaughVg67jxUBuUiF
+	YK5tx3xrrevK6/aa78ZpMR/CnDF80PUXSqRwfnNmm/fC7LEYy9I1YdwVY2JyDwQ8TTy/cwwn6tz
+	P8LL6aTpdz869A3j8J3Y6SRKSP2fIfOLxX7IJSZn1XhWN5oIn8P8aXi0uQxUjM01GCBWS6dC0iu
+	5fQv8kvoefC7r
+X-Received: by 2002:a17:90b:1fd0:b0:3b9:732a:576f with SMTP id 98e67ed59e1d1-3b97465778fmr1694685a91.17.1797533022107;
+        Thu, 17 Dec 2026 10:43:42 -0800 (PST)
 Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.39
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc45csm17817580a91.13.2026.12.17.10.43.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 10:43:40 -0800 (PST)
+        Thu, 17 Dec 2026 10:43:41 -0800 (PST)
 From: Graeme Smecher <gsmecher@t0.technology>
 To: netdev@vger.kernel.org
 Cc: bpf@vger.kernel.org,
@@ -118,9 +118,9 @@ Cc: bpf@vger.kernel.org,
 	Meghana Malladi <m-malladi@ti.com>,
 	David Carlier <devnexen@gmail.com>,
 	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH net v2 1/9] i40e: fix double free when mapping an XDP frame fails
-Date: Thu, 17 Dec 2026 11:43:18 -0700
-Message-ID: <20261217184316.28888-12-gsmecher@t0.technology>
+Subject: [PATCH net v2 2/9] i40e: free the frame copy when XSK zero-copy XDP_TX fails
+Date: Thu, 17 Dec 2026 11:43:19 -0700
+Message-ID: <20261217184316.28888-13-gsmecher@t0.technology>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261217184316.28888-11-gsmecher@t0.technology>
 References: <20261217184316.28888-11-gsmecher@t0.technology>
@@ -128,8 +128,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_104341_876916_16ECED6D 
-X-CRM114-Status: GOOD (  10.13  )
+X-CRM114-CacheID: sfid-20261217_104343_016053_88E76DEB 
+X-CRM114-Status: GOOD (  13.45  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -149,32 +149,45 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If DMA mapping fails, i40e_xmit_xdp_ring() leaves tx_head->xdpf set, but
-the caller frees the frame. It is freed again when the ring is cleaned,
-or when AF_XDP Tx reuses the slot. Clear the pointer.
+xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
+and releases the original. If i40e_xmit_xdp_ring() then fails, because
+the ring is full or DMA mapping fails, the copy is leaked. Free it.
 
 Compile-tested only.
 
-Fixes: fe63ec97e394 ("i40e: add xdp frags support to ndo_xdp_xmit")
+Fixes: 0a714186d3c0 ("i40e: add AF_XDP zero-copy Rx support")
 Cc: stable@vger.kernel.org
 Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
 ---
- drivers/net/ethernet/intel/i40e/i40e_txrx.c | 2 ++
- 1 file changed, 2 insertions(+)
+ drivers/net/ethernet/intel/i40e/i40e_txrx.c | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/intel/i40e/i40e_txrx.c b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
-index 7f68adb5109b..ce56fb32bcb9 100644
+index ce56fb32bcb9..2a51fd482033 100644
 --- a/drivers/net/ethernet/intel/i40e/i40e_txrx.c
 +++ b/drivers/net/ethernet/intel/i40e/i40e_txrx.c
-@@ -3858,6 +3858,8 @@ static int i40e_xmit_xdp_ring(struct xdp_frame *xdpf,
- 		index--;
- 	}
+@@ -2246,12 +2246,20 @@ static int i40e_xmit_xdp_ring(struct xdp_frame *xdpf,
  
-+	tx_head->xdpf = NULL;
+ int i40e_xmit_xdp_tx_ring(struct xdp_buff *xdp, struct i40e_ring *xdp_ring)
+ {
++	bool zc = xdp->rxq->mem.type == MEM_TYPE_XSK_BUFF_POOL;
+ 	struct xdp_frame *xdpf = xdp_convert_buff_to_frame(xdp);
++	int ret;
+ 
+ 	if (unlikely(!xdpf))
+ 		return I40E_XDP_CONSUMED;
+ 
+-	return i40e_xmit_xdp_ring(xdpf, xdp_ring);
++	ret = i40e_xmit_xdp_ring(xdpf, xdp_ring);
 +
- 	return I40E_XDP_CONSUMED;
++	/* With zero-copy, xdpf is a copy: free it */
++	if (unlikely(ret == I40E_XDP_CONSUMED) && zc)
++		xdp_return_frame(xdpf);
++
++	return ret;
  }
  
+ /**
 -- 
 2.47.3
 
