@@ -2,96 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86C12606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF64606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HlnrsztY;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=kEbH13Nq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xLzcb2pe;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GCeH7jLr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=7b4oDNfhGnogR/JSM9B2VPOdjKrPLZ2mwMJOsyTRXhA=; b=HlnrsztYYataoH/mcxHCL6vlyX
-	iage4Aqywu0GJjGxNflYqSUVpnOB6OAdjX7UdbbdDMUHiGT4bj/fwgS0DqRnTDMzDlVKgyPnzgdxa
-	+eNQuUeyBFoB5JULAQO8PnlZvLjYLn35rkfowSQABeiS3fpAzZ0Jj51kvgYxh6wp1yFI0WIolfPwC
-	OE9XNkLk/AhXsCWPIkkhVLC8zzHMFesKOy+xK5ETgKbZc5v3p7qCnU2jkZ7L2EGXtUF76H9NNx/rA
-	JcRJp6fFR2yDoHIhDXiYHzfmN7+E2WGI5z3beba9rvjwEW7bkR+PM/2Dv3ghOi3M+BhEi6hvUXWiQ
-	vcb8y1Uw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ELHf4ia4bo1g0hc+d2fpzdc27AuaKfG/u8XOUG2Z7R8=; b=xLzcb2peP0nXQM
+	3mYvnkUykBHXitHxXZkVP6rcpr84w4yA/LJHZ6yyRIdW57a1guiDajd4Ae4JalCv/WACkt0YJ/WpC
+	wC+zMLIVMOGGoLj08mPDsAn3XX/dCGqIj4xDOFIiiPEULTTzRsGMGFckZbeNAAbmovkpHWZoGKLR5
+	Iru4tQpchtss3Euoh7hOfRpIvHy5/848IpUFisretVjQs/7bv+ezObi7IlDzd5jNawDCBjWL7Wbte
+	OSAySNn34YSIsrdM2WHFfWAgq4hrj9Om4n0/RzosQFdBFbi+q3rHs4Q493QilAPaFclzJSqTRZyJ1
+	lDXznduwJ7F6a/Ev1iGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4AI-0000000FlNZ-0kM3;
-	Thu, 17 Dec 2026 05:36:30 +0000
-Received: from esa4.hc1455-7.c3s2.iphmx.com ([68.232.139.117])
+	id 1xe4Ar-0000000FlRE-1EXh;
+	Thu, 17 Dec 2026 05:37:05 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4AF-0000000FlNC-09Fu
+	id 1xe4Ap-0000000FlR5-2ReM
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 05:36:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1797485795; x=1829021795;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1GXZw8pv1WMUzuHOD3Nr0ZifGIaFYGwq0PPIAKwwJOU=;
-  b=kEbH13Nq6cOkSQvNNC8jUp1+CzWnrLeo76NNY7rBhiH27A9oWL0kgKqi
-   1fNs2KQkAJR+orlXWt6dqBI9C1RikD9RfbsAVCMt8BGa6UVCb4jOSJvWx
-   9pfT1qLnLDfCzpIyl8hLC9IJ7OWoIw+dw5iCyW1Ued2WFRM/f50sJf28P
-   gbVImbNqtawjQNcpO0ttl90z/jBWruhBKJoMqa+ICF3yPt94fsxBuXU6H
-   idT69AG9fu3V+v9uyM3Ov90h7dAjIy1Qjb7Lxs/cIwjs7JYck1TPjpCPS
-   4M5ng/psv+YGG6s4SVIL9RStawv3X7qDE31okSiBm2Kt4Pxmr0Hvgzzk0
-   A==;
-X-CSE-ConnectionGUID: etFOUwkQQ6GKqXfx2Rf7tQ==
-X-CSE-MsgGUID: R5iGy0FxRaawAXN3TAKY6w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="265302491"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794841200"; 
-   d="scan'208";a="265302491"
-Received: from gmgwnl01.global.fujitsu.com ([52.143.17.124])
-  by esa4.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 14:36:33 +0900
-Received: from az2nlsmgm4.fujitsu.com (unknown [10.150.26.204])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwnl01.global.fujitsu.com (Postfix) with ESMTPS id 65D7A1C000FF
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 05:36:24 +0000 (UTC)
-Received: from az2nlsmom1.o.css.fujitsu.com (unknown [10.150.26.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2nlsmgm4.fujitsu.com (Postfix) with ESMTPS id 247CA100712B
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 05:36:24 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.239.116])
-	by az2nlsmom1.o.css.fujitsu.com (Postfix) with SMTP id C6E92826C99;
-	Thu, 17 Dec 2026 05:36:15 +0000 (UTC)
-Date: Thu, 17 Dec 2026 14:36:10 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v8 01/12] KVM: arm64: Reject stage-2 access flag faults
- for protected VMs
-Message-ID: <ayN0tPPxHtYEQ9Zm@FCCLS0092175.localdomain>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-2-steven.price@arm.com>
+	Thu, 17 Dec 2026 05:37:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 9933860615;
+	Thu, 17 Dec 2026 05:37:02 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8E7A01F00936;
+	Thu, 17 Dec 2026 05:37:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797485822;
+	bh=ELHf4ia4bo1g0hc+d2fpzdc27AuaKfG/u8XOUG2Z7R8=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=GCeH7jLrvzowpfgixRgGcw6h5KbmQ5azCeLaiZFsGQ23I+JmAtsKbOfZ1z4F5RmEW
+	 9IBccy3tf8r3QMS8hU9E8W7iM9cw85guI4i6QSzj/zjvrqAdCRP13zFi9wHJFec2Sa
+	 2aBmHFqAl9BfWaBFEEhqKcuHTVR1+x9cWWsRJNNwUP51ojRx5lR3pHefXrbL6WrF1n
+	 ft1xzm+UxDUnLtUjLyyUsmUo74f22aCpMD6cIwWkL7b19ateqBMv2GjOiX3+GAVJoA
+	 nqt6QuFfApCBbURVjL4tHGjx75RVjMbWKYlDhsEP0svM/sZAqpdZLudLeDpFHibc7R
+	 cTOt7GamIO8Yw==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id DEDE1198003A;
+	Thu, 17 Dec 2026 00:36:59 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Thu, 17 Dec 2026 00:36:59 -0500
+X-ME-Sender: <xms:-HQja2JsG2UZ63vekCuMbC4uuLNf-yhTP5SUE25ETIDLTzKGK2bpeg>
+    <xme:-HQja48F9HEeXUuh2fMaIhtmdwDACa-Z07k_29utd2_Mqciyn_pjwE0G0RhCPloG6
+    FSt6GVikFRA0ISw-oXMkqf4tPquE1izXqaBIQbqyZezkmfU5W8GgPsZ>
+X-ME-Proxy-Cause: dmFkZTFi3ORmHUmHK2NreAdapgpAs4FVHGUQOG6JFIp3vk6qmEc5G6Nrn40of97QyL6bnJ
+    iziHlDrbvOtLgMJdfECHitTkOgitBF7F+WX/6Vd1TUlaO3R2WztbSBxMYce0KmssBJMVJB
+    CWyACjGkAXNFkgUOWBM7+WZUZGVsSBH6lBq3h5ZToEGkFQNdJt/MfSLzZieMAeuc2OCldB
+    7fdXJdjITHOwYC+DouPgG0HgmPykIQIHEd7gp0p1Q1G2qXEg/eAKnlyOb+ME5ix0jMq2fS
+    7R3u4tczyXgHF7KCmThl1JmVQ4fn4OqL6T+K8yUWMzV9wACrcqqnEYRljnqbk0lq7leMPW
+    u002fA8JDRCaNSUspNVPdsWnsdaIpMaVCflJHxYhnELLvkyMrT3zXaeNeEG6al/YXt6V0Y
+    mDasJ7y3VMHTyyOHMxngZU7MvVedJ1lEo50cPar8qHJrP0PefdGRJLF3J/F781YVuSvBt7
+    3ycCcBVf2r6BLJ1oAyhL9cgoua3+nxP77KqyUqqK/h4eKpfgqUAWUTsG6wF3JFNPgTGDmx
+    b8T4cbQlf/NNuRWR56g9VhFmqYP+SrXYpYqIkROK/wsqEPY+eSlaTxT601Y6O++RmRtEWS
+    qv05Mt63WnRb6uOMGMnJt7tdjBlaVfeHWEEnFSlzqEjQmwyjGTrHjTN6GRNQ
+X-ME-Proxy: <xmx:-3QjayRuu04mnMSLbHHT_qX6AMfeeGEuagxbPZmFZHjCEpn2AT5tUg>
+    <xmx:-3Qja4u7Kugw6vTI6saQ3Cg1QrUnQDJE5XEcPcKpdx99evgiutFH6g>
+    <xmx:-3QjawLCgYvvUKZbhN1UUhrkJu1v3P0A0sfxlt11bMimbbTDyUS3gg>
+    <xmx:-3Qja8cw5z1YFz3NNfoLiYpvofwT0-YCdLUHLo6i8Y9zHsnkUspX5g>
+    <xmx:-3QjayUxrFSfF_SZFqCarYivZVNmucKdEt_vjDLjsmZHi2Xsqohghv9H>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id C80B4F80093; Thu, 17 Dec 2026 00:36:56 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261216161749.161009-2-steven.price@arm.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_213627_371091_C80B3EBE 
-X-CRM114-Status: GOOD (  15.66  )
-X-Spam-Score: -2.8 (--)
+X-ThreadId: AzD6FdsKMmsg
+Date: Thu, 17 Dec 2026 06:36:36 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>
+Cc: "Will Deacon" <will@kernel.org>, x86@kernel.org,
+ linux-kernel@vger.kernel.org, live-patching@vger.kernel.org,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
+Message-Id: <51d6fe89-32e1-4f2c-b1c1-322c56cc33a1@app.fastmail.com>
+In-Reply-To: <ayHmnm3AneidaUuo@jpoimboe>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <ax_LyYftvekbzc5t@willie-the-truck> <ayBktu4oEAfNciYw@jpoimboe>
+ <b332dfb0-3280-4b8c-8fb3-0524a483a769@app.fastmail.com>
+ <ayHmnm3AneidaUuo@jpoimboe>
+Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,50 +104,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/16 16:17, Steven Price wrote:
-> Protected VMs do not use stage-2 access flags. Reject an unexpected
-> access flag fault before calling handle_access_fault(), which cannot
-> make the mapping young for pKVM and would otherwise report the fault as
-> handled.
-> 
-> This applies to both pKVM and CCA realms, so establish the common
-> behavior before introducing realm stage-2 MMU operations.
-> 
-> Signed-off-by: Steven Price <steven.price@arm.com>
 
-Reviewed-by: Kohei Enju <enju.kohei@fujitsu.com>
 
-> ---
-> New patch for v8
-> ---
->  arch/arm64/kvm/mmu.c | 5 +++++
->  1 file changed, 5 insertions(+)
-> 
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..0607ee9dc5d2 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -2562,6 +2562,11 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
->  	VM_BUG_ON(ipa >= kvm_phys_size(mmu));
->  
->  	if (esr_fsc_is_access_flag_fault(esr)) {
-> +		/* Protected VMs have no stage-2 access flags. */
-> +		if (WARN_ON_ONCE(kvm_vm_is_protected(kvm))) {
-> +			ret = -EFAULT;
-> +			goto out_unlock;
-> +		}
->  		handle_access_fault(vcpu, fault_ipa);
->  		ret = 1;
->  		goto out_unlock;
-> -- 
-> 2.43.0
-> 
+On Thu, 17 Dec 2026, at 01:26, Josh Poimboeuf wrote:
+> On Tue, Dec 15, 2026 at 08:29:52AM +0100, Ard Biesheuvel wrote:
+>> 
+>> On Mon, 14 Dec 2026, at 22:53, Josh Poimboeuf wrote:
+>> > On Mon, Dec 14, 2026 at 10:58:17AM +0000, Will Deacon wrote:
+>> >> On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
+>> >> > This is basically just a rebase of v4.  I hope to merge this set soon if
+>> >> > there are no objections.
+>> >> 
+>> >> No, that's not how this works. Lack of objections just means nobody has
+>> >> had a chance to look at this, or they don't care enough to review it
+>> >> ahead of everything else.
+>> >> 
+>> >> The most likely reviewer for this would be Ard, but you didn't even cc
+>> >> him.
+>> >> 
+>> >> The arm64 stuff needs to be reviewed before it gets merged, at which
+>> >> point it will go via the arm64 tree.
+>> >
+>> > Ok, I'll split the series up and post the arm64 stuff separately as a
+>> > prereq, copying Ard.
+>> >
+>> 
+>> Since we seem to have reliable mapping symbols and a fixed instruction
+>> length, could we omit decode_file() on arm64, and just go over the $x
+>> regions 4 bytes at a time, and look for branch opcodes specifically?
+>> I don't think klp needs more from objtool than that, right?
+>
+> klp also needs to be able to read special sections like alternatives and
+> such.
+>
+
+So what makes those special for klp? Is it the fact that subsections are
+not covered by ELF symbols? Because that is something we might fix just
+for general tidiness.
+
+>> Having to add annotations to the code and restrict what we can do in
+>> assembler just to keep decode_file() happy is something I'd prefer
+>> to avoid introducing on arm64 if we can.
+>
+> Hm, yeah, so I think we can replace patch 3
+> (ANNOTATE_INTRA_FUNCTION_CALL) with a generic tweak in objtool, as klp
+> shouldn't need to care about control flow.
+>
+> The ANNOTATE_DATA_SPECIAL annotations (patch 7) might also not
+> technically be needed, if we were to instead hard code the special
+> section offsets/sizes in objtool.  That's less robust, but also less
+> intrusive to arm64 kernel assembly.  I'll look into that.
+>
+
+Could you elaborate? I think adding entsizes to sections with fixed records
+is fine. Could the annotations on the variable size pieces be avoided if
+they have a symbol with a size?
+
+> Beyond those, at the bare minimum I believe we at least need patches 4
+> and 8, any objections to those two?
+>
+>   
+> https://lore.kernel.org/edcc0886152239b174458a34789321e0413940d6.1797232818.git.jpoimboe@kernel.org
+>   
+> https://lore.kernel.org/6d230fab226e2f47e8227006eaa6d145a822b041.1797232818.git.jpoimboe@kernel.org
+>
+
+No objections.
 
