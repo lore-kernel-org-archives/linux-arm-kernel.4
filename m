@@ -2,65 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 643BE606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:34:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FE45606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:38:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f83I/LvD;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=u4BmoWIW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=juKGvvDR;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E6YdG7N3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=; b=f83I/LvD5blIZR8PBIB6lQ+L5v
-	2mXXDUfurrO4quWg81Aet2bVYHQJCDxWIV+T4Zmcw//bxg6HMTnTLO83ibOjRcBlSXXrLdgKewKUc
-	8lpedSh2HzBpErsuBZ0Lkm44uo3wq1VIV1Po9RJMW2M+Fmtu7YBjz34eQG2B5y1xPTe0/GRel0nTN
-	frtdpXfpRBestXDcNDSEexPGEYL17SZr29NRMWvMGCyVt/AKn56wqy4b4vS6pSupo84+dcZzexfMB
-	T66yTJYc7R79ZlQR/51jcnI/1iRb+9C909nDggcA85UYggzpcN9kZyZ3SAiTQq1rL3B6E02GqNkJ+
-	oMUws9yw==;
+	bh=Fh54xNkXe+S8UmXX1YY0vy058f0Hfet4Ht8t/HC4hRs=; b=juKGvvDRmh8Wwx2jQbZFPD3u7O
+	zgBN+LeX/aHeQ4fhmIDcyYHX2IQQSTtTbAYGVB4MUg4MI8eb94zl7cHxxzNzdVa8VNtwdZSDD/2m3
+	uIVFo+Zf2eGMRF0/zs2aK3A8xfwknuZmMYv7Mc6bgUkZq80ynM3IyoCPXOG0wyIm3Zj5mnYP0XxXY
+	78ISWTmdn+dcfwBL1cFRPSvT+8q3eBuGJeXgiQ24P24k+wCIILLC6hBgERRv7hJt3j344iTbXvuda
+	h058H4F+pqXDOdjEftiCPIIljg761nBmy7Uk+ci9DB76l9RCbYUGH3rK81ItjGtcsm7FJIHktYkTh
+	HJB0KGiA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7sp-0000000GFLy-3QRT;
-	Thu, 17 Dec 2026 09:34:43 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xe7wG-0000000GFhO-1mFm;
+	Thu, 17 Dec 2026 09:38:16 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7sn-0000000GFKZ-0ktz;
-	Thu, 17 Dec 2026 09:34:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=aTcpbX8JQ/fKxhhx1zLvfUoKv7wskUp0iMxJLSyi/sI=; b=u4BmoWIW9FXkdqY5qXRug+t32w
-	7iWKtWlHwZAEqk8cSnLN6F10VfdKNEdSQxQwdnuiFC1zW9VHak5bfe2LlTF2s+MdT2vBQYLaB8CMr
-	z28SQ2YTw94oPfjvQzYWEEp9bS8uTQ6c3Fh13vmWW6lLRCAcz2UqfSbQrjL5nDARjeVL2emvdvmDJ
-	q5DqPSATwJxbuaLuv7gxuxfYCcu0xkLbAvkahClYAvkBNzUAeGwGTMHaV+TqlMgiXHg/SydImHXeH
-	ROwblmroomAezryj+7oZIirlktanowBKxPJ9pj7Iew7cdSy/WHNjFAaF9RnZGXLQ4EiBSMSkRG9H4
-	NbRTqSgg==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Weihong Guan <weihong.guan@gmail.com>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
- Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
- Linus Walleij <linusw@kernel.org>, Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
- Zhang Yinkui <yinkui.zhang@nanocode.cn>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
- Weihong Guan <weihong.guan@gmail.com>
-Subject: Re: [PATCH 4/4] arm64: dts: rockchip: Add YourLand CodeBook
-Date: Thu, 17 Dec 2026 10:34:34 +0100
-Message-ID: <sLQQKxCCQ_iefslWSo6VZw@sntech.de>
-In-Reply-To: <20261216135757.2179563-5-weihong.guan@gmail.com>
-References: <20261216135757.2179563-1-weihong.guan@gmail.com>
- <20261216135757.2179563-5-weihong.guan@gmail.com>
+	id 1xe7wE-0000000GFhI-1XAo
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 09:38:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8BEF240B0D;
+	Thu, 17 Dec 2026 09:38:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6CF5D1F00936;
+	Thu, 17 Dec 2026 09:38:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797500292;
+	bh=Fh54xNkXe+S8UmXX1YY0vy058f0Hfet4Ht8t/HC4hRs=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=E6YdG7N3epUpRxP7Iu1MxPqNGdu1nDxQ+BEFhymoza+Z+kpl8BTmGeOtA7WQsX50P
+	 VhoPCFfU4ZBF0PRSp7IlR6LSmkbMfPGba4vBeNPR37NOZNFMzJdjatVKdesHTfy+aZ
+	 xsBjY/sjDGSoJUzC8EAWvbA5dqSoUx6L01SPsq8si/dReClCTDmryI++9/eF8U7aiS
+	 rzy2e+XmhksHMGF6O4N24GaT2N+KF/oALzGMtyFPpnfQgIfnU1WI2l/u6icESn0ZSm
+	 WbFOfkvxSb+26mzEdsBNiqsYbcCBJsDDeFQeHEby0bkl8XZiThb6paDnGlFDAyH/tk
+	 +PoOA8XK695Xw==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xe7wA-0000000CXfX-0QqT;
+	Thu, 17 Dec 2026 09:38:10 +0000
+Date: Thu, 17 Dec 2026 09:38:09 +0000
+Message-ID: <86zeu4tfge.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Mayank Rungta <mrungta@google.com>
+Cc: Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	Wim Van Sebroeck <wim@linux-watchdog.org>,
+	Guenter Roeck <linux@roeck-us.net>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-watchdog@vger.kernel.org,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Douglas Anderson <dianders@chromium.org>
+Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
+In-Reply-To: <20261216182337.2106581-2-mrungta@google.com>
+References: <20261216182337.2106581-1-mrungta@google.com>
+	<20261216182337.2106581-2-mrungta@google.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_013441_219117_79163806 
-X-CRM114-Status: GOOD (  23.17  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: mrungta@google.com, tglx@kernel.org, radu@rendec.net, wim@linux-watchdog.org, linux@roeck-us.net, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, konrad.dybcio@oss.qualcomm.com, dianders@chromium.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,181 +96,113 @@ X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Mittwoch, 16. Dezember 2026, 14:57:57 Mitteleurop=C3=A4ische Normalzeit =
-schrieb Weihong Guan:
-> The YourLand CodeBook is a 14-inch laptop built around the Rockchip
-> RK3588. Add a devicetree for it, covering:
->=20
-> - two RK806 PMICs on SPI2
-> - CPU DVFS, the GPU and the NPU
-> - 1920x1080 eDP panel on eDP1 with PWM backlight, HDMI0 with audio
-> - NVMe on PCIe 3.0 x4, eMMC, microSD, SPI NOR flash
-> - AP6275S Wi-Fi (SDIO) and Bluetooth (UART1)
-> - ES8326 audio codec: headphones, speakers through an amplifier,
->   internal and headset microphones
-> - an internal USB 2.0 hub on USB host 1 for the keyboard, touchpad and
->   both USB-A ports; the camera on USB host 0
-> - HYM8563 RTC, lid switch, 12 V jack detection, charge LEDs
->=20
-> The PMICs' rails are Rockchip's dual-RK806 setup, as on the RK3588
-> EVB1; the machine's vendor devicetree takes them from the same file of
-> Rockchip's BSP (rk3588-rk806-dual.dtsi).
->=20
-> The eDP panel's 141 MHz pixel clock needs V0PLL at 2256 MHz: from the
-> CPLL the VOP gets 136.36 MHz, a 58.08 Hz refresh.
->=20
-> The battery charger, fuel gauge and USB-C PD controller are left for
-> later.
->=20
-> Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
+On Wed, 16 Dec 2026 18:23:33 +0000,
+Mayank Rungta <mrungta@google.com> wrote:
+> 
+> In preparation for allowing global SPIs to be requested as NMIs without
+> requiring IRQF_PERCPU or forcing IRQF_NOBALANCING, GICv3 NMI EOI needs
+> to be safe against concurrent affinity updates on another CPU while
+> handle_fasteoi_nmi() runs without desc->lock.
+> 
+> AI-assisted patch review (Sashiko) flagged two theoretical races by
+> code inspection that would only be exposed if a global SPI NMI is
+> moved across CPUs:
+> 
+> - On GIC-700 silicon affected by erratum 2941627, reading
+>   effective_affinity locklessly in gic_arm64_erratum_2941627_needed()
+>   could race with gic_set_affinity() and skip the required
+>   GICD_ICACTIVER deactivation.
+> - Reading immutable flags in state_use_accessors (irqd_is_per_cpu(),
+>   irqd_is_forwarded_to_vcpu()) during NMI EOI could race under KCSAN
+>   with concurrent updates to sibling bits (such as IRQD_AFFINITY_SET)
+>   under desc->lock.
+
+Why aren't these annotations placed in the helpers instead, rather
+than individual drivers? If they are deemed safe when the lock isn't
+held, this must be true in *any* case, and therefore the helpers
+themselves that should take care of it.
+
+> 
+> To address these, unconditionally take the erratum 2941627 deactivation
+> path for non-per-CPU SPI/ESPI interrupts in NMI context, and wrap the
+> immutable flag reads in NMI EOI with data_race().
+> 
+> Signed-off-by: Mayank Rungta <mrungta@google.com>
 > ---
->  arch/arm64/boot/dts/rockchip/Makefile         |    1 +
->  .../dts/rockchip/rk3588-yourland-codebook.dts | 1394 +++++++++++++++++
->  2 files changed, 1395 insertions(+)
->  create mode 100644 arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook=
-=2Edts
->=20
-> diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/=
-rockchip/Makefile
-> index 175c788e69..a740bb42e1 100644
-> --- a/arch/arm64/boot/dts/rockchip/Makefile
-> +++ b/arch/arm64/boot/dts/rockchip/Makefile
-> @@ -237,6 +237,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-toybrick-x0.d=
-tb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-turing-rk1.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-axon.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-vicharak-vaaman2.dtb
-> +dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-yourland-codebook.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588-youyeetoo-yy3588.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-armsom-sige7s.dtb
->  dtb-$(CONFIG_ARCH_ROCKCHIP) +=3D rk3588s-coolpi-4b.dtb
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts b/=
-arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> new file mode 100644
-> index 0000000000..57e1d1632d
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-yourland-codebook.dts
-> @@ -0,0 +1,1394 @@
-> +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-> +/*
-> + * YourLand CodeBook, a 14-inch laptop built around the Rockchip RK3588
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include <dt-bindings/gpio/gpio.h>
-> +#include <dt-bindings/input/input.h>
-> +#include <dt-bindings/input/gpio-keys.h>
-> +#include <dt-bindings/leds/common.h>
-> +#include <dt-bindings/pinctrl/rockchip.h>
-> +#include <dt-bindings/soc/rockchip,vop2.h>
-> +#include "rk3588.dtsi"
-> +
-> +/ {
-> +	model =3D "YourLand CodeBook";
-> +	compatible =3D "yourland,codebook", "rockchip,rk3588";
-> +
-> +	aliases {
-> +		mmc0 =3D &sdhci;
-> +		mmc1 =3D &sdmmc;
-> +		mmc2 =3D &sdio;
-> +	};
-> +
-> +	chosen {
-> +		stdout-path =3D "serial2:1500000n8";
-> +	};
-> +
-> +	backlight: backlight {
-> +		compatible =3D "pwm-backlight";
-> +		enable-gpios =3D <&gpio4 RK_PB5 GPIO_ACTIVE_HIGH>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&bl_en>;
-> +		pwms =3D <&pwm15 0 25000 0>;
-> +	};
-> +
-> +	/* The charge indicator by the power jack, white and green */
+> Note that this issue was found solely by AI-assisted code inspection
+> and has not been observed in practice. I do not have GIC-700 hardware
+> to test erratum 2941627, could not reproduce the KCSAN warning under
+> stress testing on SC7180/GICv3, and have not seen any problems running
+> the qcom-wdt driver without this patch.
 
-please drop comments that don't add value.
-The nodes below contain all the necessary information the comment
-provides.
+You don't have a QC machine based on X1 or X2? I'm... surprised.
 
-> +	charge-leds {
-> +		compatible =3D "gpio-leds";
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&led_charging_pin>, <&led_full_pin>;
-> +
-> +		led-charging {
-> +			color =3D <LED_COLOR_ID_WHITE>;
-> +			function =3D LED_FUNCTION_CHARGING;
-> +			gpios =3D <&gpio3 RK_PD4 GPIO_ACTIVE_HIGH>;
-> +			default-state =3D "off";
-> +		};
-> +
-> +		led-full {
-> +			color =3D <LED_COLOR_ID_GREEN>;
-> +			function =3D LED_FUNCTION_CHARGING;
-> +			gpios =3D <&gpio3 RK_PD3 GPIO_ACTIVE_HIGH>;
-> +			default-state =3D "off";
-> +		};
-> +	};
-> +
-> +	/*
-> +	 * The 12 V jack: it powers the system and charges the battery on a
-> +	 * path of its own, beside the USB-C's charger. Its detect is GPIO0_D1,
-> +	 * low.
-> +	 */
+> 
+> I am not deeply familiar with the GIC-700 erratum internals, so I am
+> including this out of caution and deferring to the irqchip maintainers'
+> expertise on whether it is actually needed. Please let me know if it
+> would be better to drop this patch.
+> 
+>  drivers/irqchip/irq-gic-v3.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+> index 94873646d46..ab7c7a6e384 100644
+> --- a/drivers/irqchip/irq-gic-v3.c
+> +++ b/drivers/irqchip/irq-gic-v3.c
+> @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(struct irq_data *d)
+>  	range = get_intid_range(d);
+>  
+>  	/*
+> -	 * The workaround is needed if the IRQ is an SPI and
+> -	 * the target cpu is different from the one we are
+> -	 * executing on.
+> +	 * The workaround is needed if the IRQ is an SPI and the target CPU is
+> +	 * different from the one we are executing on. Because handle_fasteoi_nmi()
+> +	 * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI NMI can
+> +	 * race with gic_set_affinity(); always apply the workaround in that case
+> +	 * to avoid reading effective_affinity locklessly (IRQD_PER_CPU is
+> +	 * immutable while active).
+>  	 */
+>  	return (range == SPI_RANGE || range == ESPI_RANGE) &&
+> -		!cpumask_test_cpu(raw_smp_processor_id(),
+> -				  irq_data_get_effective_affinity_mask(d));
+> +		((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
+> +		 !cpumask_test_cpu(raw_smp_processor_id(),
+> +				   irq_data_get_effective_affinity_mask(d)));
 
-in contrast, this provides additional information, keep it
+I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
+rare and few, SPI NMIs are almost non-existent, and those that would
+eventually be global are a count of exactly *one*.
 
-> +	dc-in {
-> +		compatible =3D "gpio-charger";
-> +		charger-type =3D "mains";
-> +		gpios =3D <&gpio0 RK_PD1 GPIO_ACTIVE_LOW>;
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&dc_det>;
-> +	};
-> +
-> +	/* The lid's hall sensor: low with the lid shut */
+Please keep things simple.
 
-again not providing additional information
+>  }
+>  
+>  static void gic_eoi_irq(struct irq_data *d)
+> @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
+>  static void gic_eoimode1_eoi_irq(struct irq_data *d)
+>  {
+>  	/*
+> -	 * No need to deactivate an LPI, or an interrupt that
+> -	 * is getting forwarded to a vcpu.
+> +	 * No need to deactivate an LPI, or an interrupt that is getting
+> +	 * forwarded to a vcpu. Use data_race() because handle_fasteoi_nmi()
+> +	 * runs EOI without desc->lock while sibling state bits may update
+> +	 * concurrently (e.g. during affinity migration).
+>  	 */
+> -	if (irqd_to_hwirq(d) >= 8192 || irqd_is_forwarded_to_vcpu(d))
+> +	if (irqd_to_hwirq(d) >= 8192 || data_race(irqd_is_forwarded_to_vcpu(d)))
+>  		return;
 
-> +	gpio-keys {
-> +		compatible =3D "gpio-keys";
-> +		pinctrl-names =3D "default";
-> +		pinctrl-0 =3D <&lid_switch>;
-> +
-> +		switch-lid {
-> +			label =3D "Lid";
-> +			gpios =3D <&gpio0 RK_PD2 GPIO_ACTIVE_LOW>;
-> +			linux,input-type =3D <EV_SW>;
-> +			linux,code =3D <SW_LID>;
-> +			debounce-interval =3D <20>;
-> +			wakeup-source;
-> +			wakeup-event-action =3D <EV_ACT_DEASSERTED>;
-> +		};
-> +	};
-> +
-> +	hdmi0-con {
-> +		compatible =3D "hdmi-connector";
-> +		hdmi-pwr-supply =3D <&vcc5v0_hdmi0>;
-> +		type =3D "a";
-> +
-> +		port {
-> +			hdmi0_con_in: endpoint {
-> +				remote-endpoint =3D <&hdmi0_out_con>;
-> +			};
-> +		};
-> +	};
-> +
-> +	/* VBUS of the internal USB camera on USB host 0 */
+As I said above, I don't think this belongs here. Either the helpers
+are always safe and the annotation belongs to the helper, or this
+isn't safe at all.
 
-again not providing additional information - you get the idea,
-so I'll not comment on the rest :-)
+Thanks,
 
-Rest of the dts looks ok.
+	M.
 
-
-Heiko
-
-
+-- 
+Without deviation from the norm, progress is not possible.
 
