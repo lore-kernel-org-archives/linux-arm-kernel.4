@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86719606B7C1
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC52E606B7CB
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:04:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dZzuO+40;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tVj4eY1J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cnV8FYfC;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=G0c9oOTx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=u9DXGXPt7OUtuqU4ElkciLqgtaauf1hNvXdm58szPqE=; b=dZzuO+40MVqyXH
-	kLIdNfJo4e05iNlOYRHe3Pa7D3eWR84F1YArMIffwfYpLFiufXwyZjWS52x9lcT4myW1NfQYF3CO/
-	WcFNoiVhfir5y57HpE9L98HIeQdTDJ0IoAH/1sz1Y1Hgjqa+fhBvFAG5i2v+NTsDQUyvs6o5R4SFw
-	ZMjh6cx4yD7eWj83KVidCyBK5dgECClm+eVvSBMLe6hM89PV3bOnv0+jPLlV6Hs9aCLGaZQXorDEa
-	uNWjEgDlToJ6+DwaGLHmM4wl5s6j7E//UQb0jLV/gve1WEla9mGLWegOORLHVc4GX+0ZMFWNTu31S
-	ajF/K/6fRMFvYl6l9UiQ==;
+	List-Owner; bh=ju+NezVXs7z49SwW5KLWVFLIjxcttdfS+ez+U+up5gg=; b=cnV8FYfCkxAIuS
+	PRCZR445f9haBvH7089SXak9EaPkrP5Wlo02ccOcwKSYclxDsN39LoVnRp5oJUoJncColTmq8ApWh
+	YaegbNNGSgKotKnagFVy5o/ni5AaKnN8OjbChiRfHfe3wS7m5rLo40zOZ5h07a/vCm8T7h1rwgZ6H
+	VTZ7jryTjJ/IXiH/1+XdwRjcAX0nZMbXaGgMztnZZvvQUts0oQYWrJs4mwWtdmgLFpTJtpwwZMHBA
+	lpjkt83DhlAJVdsy7VElbvHSnR6EyQqJzcfH8os3T9r/vy52sjSKhGy+rnm4ppgKJqNnrwBGtjwpy
+	nryezosGeOkzZsFS0mUg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDxr-0000000HIKG-0rro;
-	Thu, 17 Dec 2026 16:04:19 +0000
+	id 1xeDxs-0000000HILj-07W9;
+	Thu, 17 Dec 2026 16:04:20 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeDx6-0000000HHi8-1Zgs
+	id 1xeDxA-0000000HHi8-1a48
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:03:34 +0000
+	Thu, 17 Dec 2026 16:03:37 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C01C3143D;
-	Thu, 17 Dec 2026 08:03:23 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6ECBB143D;
+	Thu, 17 Dec 2026 08:03:32 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 99A3E3F632;
-	Thu, 17 Dec 2026 08:03:24 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 489643F628;
+	Thu, 17 Dec 2026 08:03:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797523406; bh=v5nVVbvcG09JHMtMIsaEUTaxbS7ZgIJxtfx9TF9cDqw=;
+	t=1797523415; bh=b/25j4p/xHVP+bxUnPYKrg0B1MtgwrlFodekLXSy1hQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=tVj4eY1Jrj8GXz17VgKy97PI8J3QuwoXAKN2nEmM8OTTXP2xhsiUqEhQwSbMTK6yd
-	 IQ0blllqQLefmLvxxFGT4pGaACmdhIQHShMhwbQ4rYn1auXfAXNmD5TE4Vy5bMjfXs
-	 LoKnBAXQWAWDgRZhQW7WenbvFB+4on+LpIuDfZ6I=
+	b=G0c9oOTxO1NbjVpG2aYLIs2AT1DqyyMyASLrlyIggyo5G3T+0qmZovsmBg9C3av2H
+	 YKRjEgM9s1PG0CPWZg7XmQFyuqkxcNKj93LFfD2QY7IzhuHwjjxgpkLAERlupNmi9g
+	 JjpxHnES7XU/rH+ztAcOCVuhYDWrzZAoWEeiMkQI=
 From: Leo Yan <leo.yan@arm.com>
-Date: Thu, 17 Dec 2026 16:02:54 +0000
-Subject: [PATCH v3 15/20] coresight: trbe: Treat access not allowed stops
- as fatal
+Date: Thu, 17 Dec 2026 16:02:58 +0000
+Subject: [PATCH v3 19/20] coresight: trbe: Keep the perf handle in per-CPU
+ data
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-trbe_enable_disable_irq_handle_refactor-v3-15-5dd125dcbc15@arm.com>
+Message-Id: <20261217-trbe_enable_disable_irq_handle_refactor-v3-19-5dd125dcbc15@arm.com>
 References: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
 In-Reply-To: <20261217-trbe_enable_disable_irq_handle_refactor-v3-0-5dd125dcbc15@arm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
@@ -60,16 +60,16 @@ To: Suzuki K Poulose <suzuki.poulose@arm.com>,
 Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  coresight@lists.linaro.org, Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797523371; l=2215;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797523371; l=6457;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=v5nVVbvcG09JHMtMIsaEUTaxbS7ZgIJxtfx9TF9cDqw=;
- b=ewY4VHiv0LBgeORME0yac0SdKjSWdNAeJfjhMUeFSnwZxmVXfGsoiQm4On4+u3gwfbsjDGRVL
- fCVK3jr4wUSCbSH2+69dkUc/kFp+86Hy+Q0DDnodKrhDEr6Ph9j0I+p
+ bh=b/25j4p/xHVP+bxUnPYKrg0B1MtgwrlFodekLXSy1hQ=;
+ b=ggryjhk/syidPtwc/uWyWDdBNkSTFeG0qXfAMXiM5b1B2ugtDlKGAb8AK/9xBLuWYhRkUCvzo
+ 4ZMcImnwQ6yDQGcoupIP9H3hpqEOXpwQWO/rue7V83hc3QJMdhxA8xT
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_080332_509367_CF0A1C9B 
-X-CRM114-Status: GOOD (  10.46  )
+X-CRM114-CacheID: sfid-20261217_080336_515138_D330DC82 
+X-CRM114-Status: GOOD (  19.23  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,54 +89,188 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Arm ARM (ARM DDI 0487 M.b), the rule R_RRCNN in "D6.11 UNPREDICTABLE
-behavior" permits a buffer management event when the effective SCR_EL3
-security state does not match the owning Security state. This can stop
-collection with IRQ=1, S=1, EC=0 and BSC=0 while leaving the other
-status fields unchanged.
+Arm SPE owns a per-CPU perf output handle for the PMU lifetime. TRBE
+instead receives a handle from CoreSight when enabling its sink.
 
-With EA and WRAP clear, trbe_get_fault_act() currently returns SPURIOUS
-for this status. The spurious handler re-enables TRBE without clearing
-S, so collection can remain stopped. A retained WRAP indication can
-instead cause the status to be treated as a normal buffer wrap.
+Store the session handle in trbe_cpudata and pass the CPU data as the
+IRQ context. This removes the separate per-CPU array of handle pointers.
+Use the CPU data directly to disable TRBE in the IRQ handler and keep
+passing the validated perf handle to the overflow and spurious interrupt
+handlers.
 
-Recognize this architecturally permitted stopped status as an access
-not allowed error and return FATAL so the fatal handling reports
-truncated trace. Check the syndrome before WRAP and do not exclude
-TRG, since both fields are left unchanged by this stop. Check the saved
-IRQ bit to preserve updates without a pending interrupt.
+Allocate the CPU data before registering the IRQ and free it after
+releasing the IRQ, keeping the IRQ context valid throughout registration.
+
+Moving the allocation to arm_trbe_probe_irq() removes the only error
+return from arm_trbe_probe_coresight(). Make both the CoreSight probe
+and removal helpers return void and simplify the probe error path.
 
 Reviewed-by: James Clark <james.clark@linaro.org>
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- drivers/hwtracing/coresight/coresight-trbe.c | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ drivers/hwtracing/coresight/coresight-trbe.c | 53 +++++++++++-----------------
+ 1 file changed, 20 insertions(+), 33 deletions(-)
 
 diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index 0563bf0d5fa924ecca3af4b3f38711f5ad64ead1..ad6e8dcb4bb7e7c7a15af8b77cb94cb2a55ba6de 100644
+index dda6b3353df22bfe6bb5b52a34b81332cc3cd62d..615432bc883c6ae8aa39c00c2f5e9164667fda52 100644
 --- a/drivers/hwtracing/coresight/coresight-trbe.c
 +++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -719,6 +719,21 @@ static enum trbe_fault_action trbe_get_fault_act(u64 trbsr)
- 		goto out_fatal;
+@@ -139,6 +139,7 @@ struct trbe_save_state {
+  * @cpu			- CPU this TRBE belongs to.
+  * @mode		- Mode of current operation. (perf/disabled)
+  * @buf			- Buffer configuration retained for the enabled session.
++ * @handle		- Perf output handle from successful enable until disable.
+  * @drvdata		- TRBE specific drvdata
+  * @errata		- Bit map for the errata on this TRBE.
+  */
+@@ -149,6 +150,7 @@ struct trbe_cpudata {
+ 	int cpu;
+ 	enum cs_mode mode;
+ 	struct trbe_buf *buf;
++	struct perf_output_handle *handle;
+ 	struct trbe_drvdata *drvdata;
+ 	struct trbe_save_state save_state;
+ 	DECLARE_BITMAP(errata, TRBE_ERRATA_MAX);
+@@ -156,7 +158,6 @@ struct trbe_cpudata {
+ 
+ struct trbe_drvdata {
+ 	struct trbe_cpudata __percpu *cpudata;
+-	struct perf_output_handle * __percpu *handle;
+ 	struct hlist_node hotplug_node;
+ 	int irq;
+ 	cpumask_t supported_cpus;
+@@ -1108,7 +1109,7 @@ static int arm_trbe_enable(struct coresight_device *csdev, enum cs_mode mode,
+ 		return ret;
  	}
  
-+	/*
-+	 * If the Security state selected by the effective value of
-+	 * SCR_EL3.{NSE, NS} differs from the owning Security state,
-+	 * TRBE may stop trace collection with IRQ=1, S=1, EC=0 and
-+	 * BSC=0 (Arm ARM DDI 0487 M.b, D6.11, rule R_RRCNN).
-+	 *
-+	 * In this case, BSC_NOT_STOPPED indicates "access not allowed".
-+	 * Check this condition before handling a wrap.
-+	 */
-+	if (is_trbe_irq(trbsr) && !is_trbe_running(trbsr) &&
-+	    ec == TRBSR_EL1_EC_OTHER && bsc == TRBSR_EL1_BSC_NOT_STOPPED) {
-+		err_str = "Trace buffer access not allowed";
-+		goto out_fatal;
+-	*this_cpu_ptr(drvdata->handle) = handle;
++	cpudata->handle = handle;
+ 	cpudata->buf = buf;
+ 	cpudata->mode = mode;
+ 	return 0;
+@@ -1129,8 +1130,8 @@ static int arm_trbe_disable(struct coresight_device *csdev)
+ 	trbe_drain_and_disable_local(cpudata);
+ 	clr_trbe_status();
+ 
+-	*this_cpu_ptr(drvdata->handle) = NULL;
+ 	buf->cpudata = NULL;
++	cpudata->handle = NULL;
+ 	cpudata->buf = NULL;
+ 	cpudata->mode = CS_MODE_DISABLED;
+ 	return 0;
+@@ -1220,9 +1221,8 @@ static u64 cpu_prohibit_trace(void)
+ 
+ static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
+ {
+-	struct perf_output_handle **handle_ptr = dev;
+-	struct perf_output_handle *handle = *handle_ptr;
+-	struct trbe_buf *buf;
++	struct trbe_cpudata *cpudata = dev;
++	struct perf_output_handle *handle = cpudata->handle;
+ 	enum trbe_fault_action act;
+ 	u64 status;
+ 	bool truncated = false;
+@@ -1249,8 +1249,7 @@ static irqreturn_t arm_trbe_irq_handler(int irq, void *dev)
+ 	 * Ensure the trace is visible to the CPUs and
+ 	 * any external aborts have been resolved.
+ 	 */
+-	buf = etm_perf_sink_config(handle);
+-	trbe_drain_and_disable_local(buf->cpudata);
++	trbe_drain_and_disable_local(cpudata);
+ 	clr_trbe_irq();
+ 	isb();
+ 
+@@ -1520,14 +1519,10 @@ static void arm_trbe_remove_coresight_cpu(struct trbe_drvdata *drvdata, int cpu)
+ 	}
+ }
+ 
+-static int arm_trbe_probe_coresight(struct trbe_drvdata *drvdata)
++static void arm_trbe_probe_coresight(struct trbe_drvdata *drvdata)
+ {
+ 	int cpu;
+ 
+-	drvdata->cpudata = alloc_percpu(typeof(*drvdata->cpudata));
+-	if (!drvdata->cpudata)
+-		return -ENOMEM;
+-
+ 	for_each_cpu(cpu, &drvdata->supported_cpus) {
+ 		/* If we fail to probe the CPU, let us defer it to hotplug callbacks */
+ 		if (smp_call_function_single(cpu, arm_trbe_probe_cpu, drvdata, 1))
+@@ -1537,10 +1532,9 @@ static int arm_trbe_probe_coresight(struct trbe_drvdata *drvdata)
+ 		if (cpumask_test_cpu(cpu, &drvdata->supported_cpus))
+ 			smp_call_function_single(cpu, arm_trbe_enable_cpu, drvdata, 1);
+ 	}
+-	return 0;
+ }
+ 
+-static int arm_trbe_remove_coresight(struct trbe_drvdata *drvdata)
++static void arm_trbe_remove_coresight(struct trbe_drvdata *drvdata)
+ {
+ 	int cpu;
+ 
+@@ -1548,8 +1542,6 @@ static int arm_trbe_remove_coresight(struct trbe_drvdata *drvdata)
+ 		smp_call_function_single(cpu, arm_trbe_disable_cpu, drvdata, 1);
+ 		arm_trbe_remove_coresight_cpu(drvdata, cpu);
+ 	}
+-	free_percpu(drvdata->cpudata);
+-	return 0;
+ }
+ 
+ static void arm_trbe_probe_hotplugged_cpu(struct trbe_drvdata *drvdata)
+@@ -1635,14 +1627,14 @@ static int arm_trbe_probe_irq(struct platform_device *pdev,
+ 
+ 	cpumask_copy(&drvdata->supported_cpus, affinity);
+ 
+-	drvdata->handle = alloc_percpu(struct perf_output_handle *);
+-	if (!drvdata->handle)
++	drvdata->cpudata = alloc_percpu(typeof(*drvdata->cpudata));
++	if (!drvdata->cpudata)
+ 		return -ENOMEM;
+ 
+ 	ret = request_percpu_irq_affinity(drvdata->irq, arm_trbe_irq_handler, DRVNAME,
+-					  affinity, drvdata->handle);
++					  affinity, drvdata->cpudata);
+ 	if (ret) {
+-		free_percpu(drvdata->handle);
++		free_percpu(drvdata->cpudata);
+ 		return ret;
+ 	}
+ 	return 0;
+@@ -1650,8 +1642,8 @@ static int arm_trbe_probe_irq(struct platform_device *pdev,
+ 
+ static void arm_trbe_remove_irq(struct trbe_drvdata *drvdata)
+ {
+-	free_percpu_irq(drvdata->irq, drvdata->handle);
+-	free_percpu(drvdata->handle);
++	free_percpu_irq(drvdata->irq, drvdata->cpudata);
++	free_percpu(drvdata->cpudata);
+ }
+ 
+ static int arm_trbe_device_probe(struct platform_device *pdev)
+@@ -1676,19 +1668,14 @@ static int arm_trbe_device_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = arm_trbe_probe_coresight(drvdata);
+-	if (ret)
+-		goto probe_failed;
++	arm_trbe_probe_coresight(drvdata);
+ 
+ 	ret = arm_trbe_probe_cpuhp(drvdata);
+-	if (ret)
+-		goto cpuhp_failed;
++	if (ret) {
++		arm_trbe_remove_coresight(drvdata);
++		arm_trbe_remove_irq(drvdata);
 +	}
-+
- 	if (is_trbe_wrap(trbsr))
- 		return TRBE_FAULT_ACT_WRAP;
+ 
+-	return 0;
+-cpuhp_failed:
+-	arm_trbe_remove_coresight(drvdata);
+-probe_failed:
+-	arm_trbe_remove_irq(drvdata);
+ 	return ret;
+ }
  
 
 -- 
