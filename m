@@ -2,104 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40FBD606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 04:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60CF6606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 04:35:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w5/EjbRm;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OcAVZcrf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P+88EVBo;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=eComyccL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=; b=w5/EjbRmfB2axX
-	ADKCGjtAy9ypPYbKO8Q/tL9CS7nZ/cRaO6gVmzJH5vhPscVhFbh3O/7BZxsgZBXi6RPN3ApBqnaVl
-	4sZJWPLn5mWngIpoMQgJE7AT1pePKnYF/tKvfBMEKzM8hQuSXKJQqu9/FOkDCDh426DDnU8XpQlmS
-	l/hQexSb9lNFo6aTjkn3jPumYdBPkmUiP3I5w716tD7snodN+AIMyoZQgAazJ3yg1+jLT40k4hEIF
-	8g4OgddUNEIIeAr4LLV8Z0D3jsm5c8Tu6Z42JrQ47QF3TA6EKGL/WIOchE2bB7JlfdN3EfztXi99V
-	4Pobs1zlFaOEVS2gB8+g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RYfHptIyDwS0ahGpdN/vts51ATsiQG66kmT28k2En2k=; b=P+88EVBobbyJh2tIhSugJw8OjE
+	O8dMIRb15xw5lJTBMzNADVCxMSvmG8pmaHLykJKhfte24G6Rc56lgCqJpjyWxW2LjvmsHumfSqH8L
+	Q9nDcFT2N0ReuFoPU95lZnT/n+V9U3Fud7BStmLsZ4QwmsCeuofsbCyNXd54sOZ3yFp0TzWLngz0+
+	JYx1wur/ZTXJbdM7qJ2oSTd30dy4L9zSgHMF6kzFuxk19g7JIvDLJ9YBb5xGY/ky2BekNvj0VgzYT
+	E3mQTaJahREjJCjVmyFObyniycMxUmSJSR2mKXaw2nN4gKQ9JQzuUB/6rYq3Maf2tpUdtfA3KmpoQ
+	Knd1o1Yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe2tb-0000000FfKv-0lVZ;
-	Thu, 17 Dec 2026 04:15:11 +0000
-Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
+	id 1xe3Cs-0000000FgQN-3JUw;
+	Thu, 17 Dec 2026 04:35:06 +0000
+Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe2tP-0000000FfBA-2yip
+	id 1xe3Cp-0000000FgQ1-3AtR
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 04:15:02 +0000
-Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-38431138772so323007eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 20:14:59 -0800 (PST)
+	Thu, 17 Dec 2026 04:35:05 +0000
+Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so238805a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 20:35:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797480899; x=1798085699; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-        b=OcAVZcrfBwpSgfV2BUIhMp5gBPlDAxFGtyhl2EekS5Sma1ziS5zlH9cASjBRxwTDf7
-         LLkyt+nA8l327RxD/y9dnbMTwKrnoYZ7lIvXpSJo+UhWYwtN37Dr9bUJWsy7tztE4XVk
-         6uLXOMUI99PMRTNEltW2dvyNJaRMLzbVnaa/oTLhJbdiq8UCYACzXXsKmPZpfbzh9Kfi
-         sWwFNuJAK9GJjhzDJ7I3Ha/ukoUfQoB84a8V9lVRKXYdRBoemxUFkJ9TM2lc/u1AUCGP
-         72pmt1H4r3SsUS3MWMy4qUk6QK6283cd4UQpKEFNdVL6GC6HMz0rb/VKP2Qx03qvMBmt
-         tpPQ==
+        d=linaro.org; s=google; t=1797482102; x=1798086902; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RYfHptIyDwS0ahGpdN/vts51ATsiQG66kmT28k2En2k=;
+        b=eComyccLIp6LFEMKwSJidWer0VyZQ8ZS3IhG1nlW6tRWcOvB5zZO6EnIdqa0yS8RrI
+         J6vVZoay3wIT1a9tjltcUf9Rh7sDidxSRo0tmY3T1wspiAecNrPG+VN1aZ75j4DoBR2k
+         f90kMkRoRUhYmiPTNx/89vLG3uFGJdqh08amt/KY9YlZ92Yn3W//bIifm4/pVW3DQ4XY
+         Kpd33Y84YRf+oK8vIyEt2/VBBnkQBgbP6W2UXnuui5mJ+0ATIJQI2ZHAFuxJKTnPWAoo
+         G3TNhN6ludZRRQwt+DdpcMmp1qRMfT+3Z+VkW2HJui2YS6iz3IIUPD4Y1T0682e6abBe
+         HqDg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797480899; x=1798085699;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kzwQ42nMGB0k1uBsZDkRF5jjue2xYSMtgvCOQe8hdU4=;
-        b=gyCSAnHgA8/T6fTxdjBEDoV/ZHsFwyvr9o5bKwSuy8O05wg/1aaBRy8ytn8zNtHI66
-         5634rOzxQIDcoorZfItMUWF+VdTVeoauRaaPNak5o0c7mqXrRqFlUmVNqSIboiCQ6VoQ
-         oR3cKNG0S0yN31WfwSfNxnUIjFpWMEQtFcpEH6fYeXOYe1kgerJnU7yxlCR/2HdZ1TwG
-         1uD4zq71UpOSs9tvDE+b9RaXRZs/+Fd/qIrtAey7pwpo32ROQhnlwFruUF5poYIHgjoz
-         iURbkVjQSOVMn7fSkG7OxOdNAVIq39/jR2SG+Dg0bcJFTDunNk/HaRfuN296IgCFgMBl
-         wGhw==
-X-Forwarded-Encrypted: i=1; AL+hErHg0mJKNYtX2uHFy0qQLtL0grtZKJPf0MOrKow8W33/yEdcKFOJD7PMN/HMuNZcV3VJ2wkDz/K9TCxTg9ETZoVP@lists.infradead.org
-X-Gm-Message-State: AB4q+uE5NtV/fWwZinV6Jag02CxFowvHQH5JD95XDGR2h1ZBpEpA9dvS
-	OeI8Rii/fPeJm7TCPmu37ph9lQTCEX9FRvP/PL7rx1aths+mbWuPKBze
-X-Gm-Gg: AZFdTZcskzwdbYG/3UaXqIxVqg9DpLneuDuy5woL4ymv3o3Ym7asxGc5oUSFuaPQtgn
-	EI92QRLaagT2ScgZywdn8nn+zVhMbtFgzJSoBxw+xITpiD+9c9jTZVCzRmNdJdU9UKg2S2crIYc
-	0/JN+Df1OY0UxL8DqCMgUaAaqQ8LMXhkhdhVcMj+wLjZMw2aZxFcUKCM1Xijvxp9xPbXn6+uMIg
-	CExQrjMR+6y93FcZVbfM+r3ln1i0Gev1oQYb9Za3OcQQqwPm+zUJNXh2QxPIF4nmpXU3HLnU9Cu
-	11C2TnOEQtp5vTTWX4SSpO61GpLZ/aU9HrQg7GMt+nVgUMD5Al1+uZv0DJV7zVktfKm/usnFFrH
-	7KpOKft/2lcl6WmBfdYfvu4UMLgjBsIml7ndyBmBcMK5lTOgk9MB+z+HnwgttnthP3/0tYA/4cD
-	iGW/Ke3jQP+t7CU/+/qN2MbY5/JrXev0fR+fe/5es7HQSpc55npw0q4p3Ga4G67brIAGEJVkLw7
-	Ohb3IBRs3xNkNpEYAX4rF6q1BxNmYmcfwkxLJPOxGU5NAvJnK+kt688khcrSbqNe7Xz+26G8Vmq
-	kTnCUo6DgqEucwUVBOZgG1ND1zKBcdno7sr1rMA3Rngo1Kgj2hwBXa/y0AC5UNQmhvFmSj65dFo
-	cjzPEk54R+2a5Jg==
-X-Received: by 2002:a05:7300:2306:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a725a51bamr545473eec.6.1797480898848;
-        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
-Received: from aaron-m75q ([188.253.120.162])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a682d0sm18143399eec.27.2026.12.16.20.14.53
+        d=1e100.net; s=20260707; t=1797482102; x=1798086902;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RYfHptIyDwS0ahGpdN/vts51ATsiQG66kmT28k2En2k=;
+        b=aC8VrBqrkUzkGPlVATffDpcRTmLrucIyrEvYZcpCUj2NYz5+rC26GFs7/Fi4cYmks5
+         jKOAGG3AViceSNEL6kBF206cebpyV9C4l3mkIYDG0zU4Yh7H+IcsAEiaZ7k+2IXf+pVQ
+         +3sXG3E20yFmMVvvK7F6nBzfSz4gkdOiyEwRKAkQYsHjD94fUWRcU3MfcjRRt0aVpV1x
+         3Zeq7rwON2EGbni0JSW40eT0ev0WjoxGM8LqQs79jd4mC8dxiAgxGxcMflMJOSiR8Rjr
+         Gek+8UDrzXoqnLtsfZTNyv6/YhMoN3hf2bMH22KFuKVpQFRVT1fg5cs0IvWlNurZTM0y
+         +kgw==
+X-Forwarded-Encrypted: i=1; AL+hErEQZg4n3UPvuW7WeOVfyYcjvQk358XFvfkU/HHAkQBz/MxNAgxUl3JbuLOLvLjnZbCW36LFiyoxxXBbVopYrwpW@lists.infradead.org
+X-Gm-Message-State: AB4q+uFJplguvHOq6vTi+xV4ppazSL3HkLT5YIwQipLlTdKT/CBMIich
+	6iAis83ARRJN2O4onbuEDcqUFdbFXPyuDZFtJuvw5Bgl2lBhR6GZrHSimFHU6jp6ey0=
+X-Gm-Gg: AZFdTZf8XHwFj5AIyEIZcLt2ZzrkHgHiwrtqgM1jugBcP34KauwEl3nP3uMfzoTT4iX
+	b0IVW/9W5Sp/xaMkoL42UHGRZ+rc5ZEsvmOgov9mw1Q4oyPKMCA1asjDF9XzFMsdiE58TaPBl80
+	OGSkv3GwUuvOCO4WwSx8cbTEOUofO7F62va+37uII4Dhyc3KzHKPRXb9yjHiKw6rUB9Il46Sd85
+	TDC+FMi5HmSyJsrnSGGlRksO476NG7s3acxX+zJd/E1LUDS2ejLDB22D1L3r5QND/gLbDT30l23
+	1f/Y93mS2Gu34bozQDzXqs8QzwK6wMYtMvrmq1kPTEMF3ewP9h2BxHaJAGvDXFKJOKPz6k3jpuf
+	MTd5cW5FG+D4m3hXRDNdjHVj6xlo9QV7CzjG9meZN05aGie+V+GOqDkQIxFaIwwQCPzFh8tNONU
+	aGM8GhLH6g0kjrEdlu6+LwysLJjSkE1kqU0yivQJ2zyJfECsek5kmZkglI2BQkHMStGwuQnrI4K
+	8tiWrbsN2mLKvipawTBpd59itzeP8srLIZHDNEXLR6yewtuFU3u45dekNblIkCieeehiJBURlYQ
+	R6HG0BtIDrvhlUs06+T3s8CRbuUdfqfXU9mn1pzENqHvckg6jcE=
+X-Received: by 2002:a05:6a20:2d2c:b0:3fa:cfec:228a with SMTP id adf61e73a8af0-429e97ae2camr708532637.38.1797482101713;
+        Wed, 16 Dec 2026 20:35:01 -0800 (PST)
+Received: from localhost ([122.172.83.31])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d66eabsm2920858a12.15.2026.12.16.20.35.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 20:14:58 -0800 (PST)
-From: Yaozhong Li <yaozhonguwl@gmail.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Joseph Chen <chenjh@rock-chips.com>,
-	Chris Zhong <zyw@rock-chips.com>,
-	Zhang Qing <zhangqing@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	mfd@lists.linux.dev,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 3/3] arm64: dts: rockchip: fix power-off on Firefly-RK3399
-Date: Thu, 17 Dec 2026 12:14:26 +0800
-Message-ID: <20261217041427.926-4-yaozhonguwl@gmail.com>
-In-Reply-To: <20261217041427.926-1-yaozhonguwl@gmail.com>
-References: <20261217041427.926-1-yaozhonguwl@gmail.com>
+        Wed, 16 Dec 2026 20:35:01 -0800 (PST)
+Date: Thu, 17 Dec 2026 10:04:58 +0530
+From: Viresh Kumar <viresh.kumar@linaro.org>
+To: Minwoo Choi <binast.c@proton.me>
+Cc: Viresh Kumar <vireshk@kernel.org>, Linus Walleij <linusw@kernel.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"soc@lists.linux.dev" <soc@lists.linux.dev>,
+	"linux-gpio@vger.kernel.org" <linux-gpio@vger.kernel.org>
+Subject: Re: [PATCH] pinctrl: spear: Unprepare PLGPIO clock on IRQ allocation
+ failure
+Message-ID: <ayNmcoHRRT7szD-2@vireshk-B250M-D3H>
+References: <a4Bb3WfUsCMfqR0P7elZci3TMEvFeeFPUo5xFha2LM4b_MiL3aNqQSl7ukf4wxUQEpS3l6mjNJYTKhcarvasRfLai_jBwTZ3rwyPgnrW55c=@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a4Bb3WfUsCMfqR0P7elZci3TMEvFeeFPUo5xFha2LM4b_MiL3aNqQSl7ukf4wxUQEpS3l6mjNJYTKhcarvasRfLai_jBwTZ3rwyPgnrW55c=@proton.me>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_201459_828828_3371A4E2 
-X-CRM114-Status: GOOD (  14.06  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261216_203503_802212_A8493586 
+X-CRM114-Status: GOOD (  13.22  )
+X-Spam-Score: 1.2 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,53 +104,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-poweroff on this board drops the rails and immediately brings them back
-up, so it reboots instead of staying off and U-Boot reports a power-on
-reset.
+On 16-12-26, 13:50, Minwoo Choi wrote:
+> plgpio_probe() prepares the controller clock before setting up its GPIO
+> IRQ parent. If allocating the parent IRQ array fails, the direct
+> -ENOMEM return bypasses the existing unprepare_clk cleanup label.
+> 
+> Set the error code and use that cleanup path so the clock prepare and
+> unprepare calls remain balanced.
+> 
+> An x86_64 QEMU KUnit test forced this allocation failure in the real
+> probe function. The test clock prepare count was one before the change
+> and zero after it.
+> 
+> OpenAI Codex assisted with source analysis, code and commit-message
+> drafting, and KUnit test preparation. KUnit was run in QEMU.
+> 
+> Fixes: face7c04b030 ("pinctrl: spear/plgpio: Pass irqchip when adding gpiochip")
+> 
+> Signed-off-by: Minwoo Choi <binast.c@proton.me>
+> ---
+>  drivers/pinctrl/spear/pinctrl-plgpio.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 
-Firefly's BSP drives GPIO1_D0 high while the system runs and low during
-shutdown, before writing the RK808's shutdown bit. Mainline does not
-describe GPIO1_D0 at all, so nothing drives it and the shutdown does not
-stick. Describe it in the PMIC node, with the settle time the vendor
-uses.
+Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-The BSP releases GPIO1_B5 in the same sequence, and in testing the board
-came back up when that pin was still high as the shutdown bit was
-written. Mainline describes GPIO1_B5 as the backlight enable GPIO.
-pwm-backlight drives its enable GPIO low whenever it turns the backlight
-off, including from its shutdown callback in device_shutdown(), which
-runs before the PMIC's power-off prepare handler. When pwm-backlight is
-not bound, nothing claims the pin; on this board it is then an input
-reading low, which also lets the shutdown stick, although that is not
-guaranteed on every board. The pin is therefore left to the backlight.
-
-Claude Code and OpenAI Codex assisted with this patch.
-
-Fixes: 171582e00db1 ("arm64: dts: rockchip: add support for firefly-rk3399 board")
-Signed-off-by: Yaozhong Li <yaozhonguwl@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3399-firefly.dts | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-index 3d22ae64..4de9adad 100644
---- a/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3399-firefly.dts
-@@ -343,6 +343,8 @@ rk808: pmic@1b {
- 		pinctrl-names = "default";
- 		pinctrl-0 = <&pmic_int_l>;
- 		system-power-controller;
-+		power-hold-gpios = <&gpio1 RK_PD0 GPIO_ACTIVE_HIGH>;
-+		power-hold-delay-ms = <200>;
- 		wakeup-source;
- 
- 		vcc1-supply = <&vcc_sys>;
+-- 
+viresh
 
