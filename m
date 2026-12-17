@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0348606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:17:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01DAD606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iwAsMuxQ;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=nk/u3OBI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hZR9EHe2;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lORZRGOI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4oKyI7PXXuGSTTskTz4FFDqtaBu94s+qMDKNiV/mi30=; b=iwAsMuxQePGjhd
-	Yxb/rm615V4ApLqEQ/l6hH4GpD9gDuZPt9E88nzHNXBbHNMJ7wfG9WKaDq5P309Dcp4HUBq1TC5rm
-	m/DPxV/HGfhVNzkFyiATJpVs2MUkWCn5Ldy/AGXWtNq+TrRKklGOLAEhGOQ8scHQ2N+oQ2lqwwpEO
-	Smr/MHpI2RVSUIaA+sny+KvTTTzfgVWwnXobLfZEzVoUalvpubpkjkJze9c12Tq4oy7Jx/S+s//xV
-	BV0ptj+lizP+QT5VGo2rj9d7N1kUbUEQhw/LIo+Ivu8bcH5KLPnSBQYyaFdAQB8kql0S+muzzQ9Bm
-	AZeegmg40EIdmUeL/dbw==;
+	List-Owner; bh=1YYZVh6G5TtZZdiIVp7DyU59y1SjPkP2zEjhxfmQvhc=; b=hZR9EHe2Y/sHSB
+	YKU3AfJSU7G0c9gXn1dWSSExgGPciNhb+5JaBHkgpKla7n8xjSY9ZAAvfs085xtkeqApfmaxBPJ/V
+	ohqnOc5vdYB2wyIOEnVedBEIKP6JufAcjHCzbwyQ9EhPgoNGY/Pw1ND6K3cVfhzwb97HXxVjeXhZY
+	D+iqerAiRnNHwOOng1SQ/CHm3BcNEZW6v0fAGL5NRhubyvbU31JUdFUo6JKxCsZwXiZGKLs+ODnjL
+	bbH4Nypm/DcZXwixIgNAFjsh1Hzds02qcuCbSZEq4GkqY4OYNrox5XeOptT9qbtRLgLCwGaHCuB46
+	s/kEhachqLZ4vS+pMaFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7cB-0000000GBUM-13Q7;
+	id 1xe7cC-0000000GBUm-3u3q;
 	Thu, 17 Dec 2026 09:17:32 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe7c1-0000000GBQf-24iY
+	id 1xe7c2-0000000GBQv-39YL
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 09:17:22 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4a9be758734so259109f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 01:17:21 -0800 (PST)
+	Thu, 17 Dec 2026 09:17:24 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so3690745e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 01:17:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797499040; x=1798103840; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797499041; x=1798103841; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4oKyI7PXXuGSTTskTz4FFDqtaBu94s+qMDKNiV/mi30=;
-        b=nk/u3OBIvRdU+IIDZuU59Q/JUPWmUopfw5MDRBwQooCLlLLHFy5/8yNEKe85JnB6Ou
-         mU2d4Rnt/ksPhIk1VvenJJ4AM5iuCbIH7Ed2rejwvZ9I785xQTSAF+C00U5CH+hlSMsI
-         dhFQOm7df3tn8auhHfQeLjepmtLQde6U1vez/18Ow/yLxtNGasHc28bzPiIp3IDgleMb
-         kN4XZoYq9A3KWzTcpiBni7FlG41nC9hx8340bu0nx4h2l3VbmvvGgKL6DJk1lAmr4T/T
-         7tISWH11u/3clz9d4k4exCGmU6mhB6RNIqFV4vQec4jMFQxYj5clvtjvyrGOjfJ8sz8q
-         y/JQ==
+        bh=1YYZVh6G5TtZZdiIVp7DyU59y1SjPkP2zEjhxfmQvhc=;
+        b=lORZRGOIkJB05K8faqXRjXFAL7257lCRhQLCIDa0za7Jix1TpzVHSxPXJY6KP9FX94
+         f4QzEo9ogNf6BrIkUzLuXoX0bhAQ+MHE+zspMYANAYRIbifldZf3PRpoRH1Z3ipvubgK
+         Tmmj2/n9hbbvqAgp2yt8E9Myt1zDwwZDfJsM46uqcGbPxUAP3eP4thjhFf+3bro92FG+
+         RMremW22dfvqniEAiNIo2sP+a4sCXQ63MFEu2sL9zvwe9KBXljqlsDwdz1ot0ybdEX9W
+         aGJA/i9beupfWCLIZjRL3hoMI5kMc9Day5huyGtMOR+MZawU8TWV4yiy/EshHccPydA7
+         GH8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797499040; x=1798103840;
+        d=1e100.net; s=20260707; t=1797499041; x=1798103841;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4oKyI7PXXuGSTTskTz4FFDqtaBu94s+qMDKNiV/mi30=;
-        b=pvkqw0Dn4QjDVGFTVewMbqV+h1RGUBbEfFjUEszIjTSM3ghok3XBveYLRVziAx2+1c
-         kkHiCfpMWkeyxKtPc6HmTH17aoRNAchNW1It6nTZV30W/+HGZ1aog6xBfwjhQvos4b7t
-         OjL/vtGQotoTxDmRVvbJ7rtwEwHwKKdMnvck8NwZeHovtwFVZty258L86cF2cJFtb7gC
-         yEDBeNwJDo6N5jXRGepbB9BzH2tV1ySntvggpPmBnx1aRSc0eIdq8O6DC+Fiv/c906YD
-         QFztjt54dUGmsIXs8wK64RyFvlUADJcAMPg0GLXPS2Pc6Ixz/hFxiTtn20Q09/YpTDEC
-         GciA==
-X-Forwarded-Encrypted: i=1; AL+hErH27uxvyyPfiimYNReRXZCDW+iiB03Ax3pi6i+qidL4QXAPsfXmXOAViqLEm/ft/OycHCyDVHzIA//qA+3wxQII@lists.infradead.org
-X-Gm-Message-State: AB4q+uETUsvuXLcpVTtsHsoXEhuHMs2+zn8bLps9Uyo+XVAXwaeQsJCz
-	k7+UOqT5qB3oKYCSXa1WzQapUn54QzQQxqy17qqCvmzgxO+PavSsLaEZ6tZV/JKRqUc=
-X-Gm-Gg: AZFdTZffCoSunjYjn6b034kwBXB6/MFRU1GdaHe6mQt7J4gw8m8GKCBHXvHtB4adrzo
-	GQPVtqanDOYyiaIowGox1Q2oXH8GhhkMGlkMXd00LX+rlJl7Zy7EuZf0yk/izawuivPTi38bkGn
-	ZonXP9F1XutwVRpeOvZ8Pwz3nB4tMznHX/lEtDRebMA4mg92K8d7+dd4+I9DqpyfCa2iTfTG+4K
-	jMGKKMoIy1ILZJ2pIzkw77voAFURkPO2iQIySZ0GiGIevafxW+8eYIpPNNuIvfThMsi3I9Cb064
-	72tDupoSYNDfe0lGfL1wnYWZmdzvRVitkIA5UwgT7Kw75Y9ZV6mhcv8ngm5XzpXewqJg7n8LFaG
-	6eP7I86Van2Cm4w083PntuplabvyPpZcwAmwVboauTFGS8aWF9GspNeKNrriLBG7VtXDlq7vuGE
-	TVAbB0IGJdrIzPHJaGRmPsxLsLf3wBPR+ioX96DXfziEZUQ/f8qtsxZw0cTvuFlr8JMRZFcYmns
-	lL6f2M+gltUf38+l0lAZy2yiA80OsfcaMgaOsw/s6NPVlQH7c82O3CUuveg6F2LSMk/U5jkEvDL
-	+8x8GBl0ZS0YCUUKzOINC8NqltXrC2ruobv/DAXZN41L8yVBD+FikGp/CCF4JiE=
-X-Received: by 2002:a05:6000:1869:b0:4e6:ec77:668c with SMTP id ffacd0b85a97d-4ec1e8fb166mr2259236f8f.48.1797499039797;
-        Thu, 17 Dec 2026 01:17:19 -0800 (PST)
+        bh=1YYZVh6G5TtZZdiIVp7DyU59y1SjPkP2zEjhxfmQvhc=;
+        b=n3L1+Pd0UsJ0Xd0fhCA/urMJfnW9IFzB1xzPp6sESH/exfaMmBwlBfFmMG+1Jke42n
+         mT2TRGS0oCcqWXgUPziQROKnnHxvc4YsJdpZqrVD0V8Rtq5/AN6W1XMxPP2OefzQUf9B
+         heEBY2Ilw5SubJf8ZT27cwT7mGkGSf2TevBIPLDwCxm/hkhV5kUvcrNO+kllyR+p525k
+         oBR0Q4fscAr5+xf++qO3ef0Sx0gTBb2YIfNeBi8VDbE/s7UqaSRcTUD+LQWtVVixK8vF
+         oabhUlvo+BQoTTpGXg6gIHl5C/0hV9QLZhroCYuSXBzq+MxKxBiEdvZfimCd9j1XBNlM
+         8zaA==
+X-Forwarded-Encrypted: i=1; AL+hErFY6nJA5H9J6fYdfPX25HFz8x2DCgRLhcBpR8Af6pALVATkECw1lTE2op3qIfoS+9ikyEWxs5UgEhsI0pOK6rgY@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMk44tVrp6+kIeQsRo6NEEIMQqeUCUki92rCLZhptbCnfGJFUH
+	2F0SuLmC67HG8UE6fdTwuacC8dig6Ubd1QoL8nqEahx7YmhIxz4p5S9/JmN42iP/Iyg=
+X-Gm-Gg: AZFdTZcxaTaZHM6F95x3CDuTZiXuncW8742pNkR+kibFfQel1bEx4Fv6yKBXdjmZ0OI
+	omUFH8bvSxs/lLdFFqc8X4GaTL2dEHbmv+4reApTBO5wYdRqmCwaqhfyP4x+sWtBIb3kv/v1ud1
+	2yNAvgC+brzZljKGcnHv4Iq5CBmlMWRlaT8h1/yVznsr09L+RYKwpehcuaiDuSvhZi7y9abe5I8
+	aNAKHawA5aK4czX3S20Eqf6HC39XwWrsKQ1aULSJ3dWMUo1Od2xBauIIMfasQfzpGlxtsmtvAkf
+	mfnIEXK1eEubeUprsfAcAhUJ/23PYBz/vHMOZMeKc6vVdY99CQuQqA00mdviJPSX4PCdPbnaU5i
+	WqD8zIDt8PykGSOrZITCTbgcazfQmEYEcPotZeaPnTWKDt/y9P1feSMHDrXPVhJqa7LuKu3pI5N
+	qEhdRtpIfbfHaysrtlmrrOeucXlyDt8PdxMhWANRdJxdwYuWIJYGnOsqc4pBXW5i3my4kWPTTt0
+	18edNv70EhfsEbrYbA8AAtguyc0mR9RvG0n7d0nimjPpMMMLXDMC+AWAoQampcUhcE4fy6NMXFi
+	3bxW6xhDU+Pph81uqE0wjq7HRv9a0pj6PgiD68EjhRyKPfySc5WMJ0AqmfPl08A=
+X-Received: by 2002:a05:600c:1988:b0:4bc:3399:c9ad with SMTP id 5b1f17b1804b1-4bd9e0badfbmr22131705e9.13.1797499040721;
+        Thu, 17 Dec 2026 01:17:20 -0800 (PST)
 Received: from [127.0.0.2] ([2a02:2454:ff25:4f10:43a9:ca72:f45c:1602])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.17
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f27bbsm11072681f8f.48.2026.12.17.01.17.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 01:17:18 -0800 (PST)
+        Thu, 17 Dec 2026 01:17:20 -0800 (PST)
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-Date: Thu, 17 Dec 2026 10:16:22 +0100
-Subject: [PATCH v2 1/3] clocksource/drivers/arm_arch_timer_mmio: Register
- driver earlier
+Date: Thu, 17 Dec 2026 10:16:23 +0100
+Subject: [PATCH v2 2/3] dt-bindings: timer: arm,arch_timer: Allow ARMv7
+ timer without interrupt
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-arm-arch-timer-mmio-early-v2-1-2e3365a99012@linaro.org>
+Message-Id: <20261217-arm-arch-timer-mmio-early-v2-2-2e3365a99012@linaro.org>
 References: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
 In-Reply-To: <20261217-arm-arch-timer-mmio-early-v2-0-2e3365a99012@linaro.org>
 To: Mark Rutland <mark.rutland@arm.com>, Marc Zyngier <maz@kernel.org>, 
@@ -93,8 +93,8 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-arm-msm@vger.kernel.org, Jack Matthews <jack@jackmatthe.ws>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_011721_555827_8655A28B 
-X-CRM114-Status: GOOD (  14.70  )
+X-CRM114-CacheID: sfid-20261217_011722_812830_D144030F 
+X-CRM114-Status: GOOD (  13.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,48 +114,55 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Qualcomm MDM9607 the CP15 counter can measure elapsed time, but due to a
-hardware limitation the memory-mapped architected timer must be used for
-timer interrupts to advance the jiffies counter and wake timed waits.
+On Qualcomm MDM9607 the architected timer is present in the ARM Cortex-A7
+CPU core, but testing shows no corresponding timer interrupt at the GIC.
+The vendor software uses the memory-mapped architected timer for
+interrupts and does not describe the per-core timer.
 
-With the current setup, registering the MMIO driver at device_initcall()
-can cause earlier initcalls and built-in drivers to run before a timer is
-available. For example, on MDM9607 this causes the USB driver to hang in
-ci_hdrc_msm_probe() -> usleep_range() between asserting and releasing
-reset. The same setup boots with registration at core_initcall().
+The architected timer itself is functional (CNTV_CTL has ISTATUS asserted
+when the timer condition triggers) and the system counter remains readable
+through CP15 even when timer interrupts are unavailable. This can be used
+to measure elapsed time and to generate periodic events for WFE loops.
 
-Register the platform driver at core_initcall() so the MMIO timer can probe
-early before most other drivers.
-
-This also helps for MDM9625, which has only the MMIO timer available (and
-no CP15 counter), although booting with lpj= on the kernel command line is
-required in this case.
+Allow the standalone arm,armv7-timer compatible to describe this mode when
+no interrupts are specified. Keep the existing interrupt requirements for
+the other compatible combinations.
 
 Link: https://lore.kernel.org/r/akKN8EKAOT7GTzdV@linaro.org/
-Link: https://lore.kernel.org/r/46A20F89-E208-4091-8B6E-B5C38BF82B42@jackmatthe.ws/
 Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
 ---
- drivers/clocksource/arm_arch_timer_mmio.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+My thought to make interrupts optional for arm,armv7-timer instead of a
+custom compatible was that the timer itself works as intended, only the
+integration in the SoC omits the interrupt. This is somewhat comparable to
+a generic I2C touchscreen or sensor without the interrupt line connected
+where we need to fall back to polling.
 
-diff --git a/drivers/clocksource/arm_arch_timer_mmio.c b/drivers/clocksource/arm_arch_timer_mmio.c
-index 975c31ff5cfd..cf5f1c861a45 100644
---- a/drivers/clocksource/arm_arch_timer_mmio.c
-+++ b/drivers/clocksource/arm_arch_timer_mmio.c
-@@ -428,7 +428,12 @@ static struct platform_driver arch_timer_mmio_drv = {
- 	},
- 	.probe	= arch_timer_mmio_probe,
- };
--builtin_platform_driver(arch_timer_mmio_drv);
-+
-+static int __init arch_timer_mmio_init(void)
-+{
-+	return platform_driver_register(&arch_timer_mmio_drv);
-+}
-+core_initcall(arch_timer_mmio_init);
+I'm happy to make this conditional to a qcom,mdm9607-armv7-timer compatible
+though if you prefer.
+---
+ Documentation/devicetree/bindings/timer/arm,arch_timer.yaml | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+index c65e48a155ab..34364b78fa18 100644
+--- a/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
++++ b/Documentation/devicetree/bindings/timer/arm,arch_timer.yaml
+@@ -108,6 +108,15 @@ oneOf:
+   - required:
+       - interrupts-extended
  
- static struct platform_driver arch_timer_mmio_acpi_drv = {
- 	.driver	= {
++  # Some ARMv7 SoCs (e.g. Qualcomm MDM9607) have a functional architected timer,
++  # but there is no visible interrupt in the GIC. The timer can be only used as
++  # a counter, so the SoC must have another working timer to function properly.
++  - properties:
++      compatible:
++        const: arm,armv7-timer
++      interrupts: false
++      interrupts-extended: false
++
+ examples:
+   - |
+     timer {
 
 -- 
 2.54.0
