@@ -2,78 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8BD9606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:13:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F158606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:22:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lL/hELcp;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lb1lO1tW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A0E64vTx;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=1z4Um6b3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BeStqUpybOQEWf9m4iv5Wtm19YI7yDCCpdEivwl8u0k=; b=lL/hELcpCT4dY+nj+PxMAUs7QT
-	egFuIULo7j9Cvtkf/O9rLKoal30K5MMPgRgiNWVly2pMGbXwkIBF1+X0fDhyr1lr6R1ImhZa3OqnM
-	+rbuS3AAAcCPcM/osZP1a8WAdBLivAOTjfiJLYoVbDZRKmby7vV36QjropRP9rAxkZyhL5mz5ZuKS
-	D55q2kOoL03M9Ngi3CNNWUzCWaSvlCCP8MbREIk3TYOMWg5cMpbeKTONwLEt/hBHbo4YaLsqEUBTd
-	RCmovL0qPy0Uc5K87aDzwqZB+7OnMZzlDTaCYl0AxRp5CzQZMfL8HnRZmv1VICAe409TtjvfYzNMI
-	iHpe3PRw==;
+	bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=; b=A0E64vTxInziMGVahcNmKd6PnL
+	HXhpJdKdWBrclhWodqHRi9aEhI0FS3ia1xWSTtgruvrrJvVaJ34HE2zGcTcXkmgcfje2Zh4oIdAUa
+	WLLkeO8Tc8ewY5bmcbrv+44Dc7C6w3+YWROL9k0zoTAWZjbH2z6hFt/1D5yefpPE9XH3894SLXoSM
+	kd4Q5kc8TtFlRBH/PPioVBFH+9JdfCYbKEzqgufx+1CKe/V3S7/FlKLv5ENfh7kyDOMUakMmrs/Mw
+	hFFsdWjEN5w8u3xVSUNvjbx7gGHqdDBq2GE5XmgmeTKCe3X5ZjEYT5IcYs7WHexCg/ZNN56pWNazu
+	W5yuqUbg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCEz-0000000H0Co-20wf;
-	Thu, 17 Dec 2026 14:13:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeCMj-0000000H11x-1Txt;
+	Thu, 17 Dec 2026 14:21:53 +0000
+Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCEy-0000000H0CG-3TIg;
-	Thu, 17 Dec 2026 14:13:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4BAA443833;
-	Thu, 17 Dec 2026 14:13:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB4171F00936;
-	Thu, 17 Dec 2026 14:13:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797516832;
-	bh=BeStqUpybOQEWf9m4iv5Wtm19YI7yDCCpdEivwl8u0k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lb1lO1tWctXop/9vcR3zcwB/ILfMjK6/R5Ex3K8S1YxJ5bTb67hVuSgbWSnFzYLy+
-	 FEDjooTBNMd7k1DQTEoVPLeicbEq+E+4pVaHc9NINS3zCO3arwWFGfgZsMGpjob/qe
-	 CiIJQjglAXIY55C2G2lGYkF8NVPBbqSrFF2L1eHZjsx4/kpiycPYGKNRJISpLomq8q
-	 kfSehZZgLIJ+oRT1ka5bqej/kzMtReQLtMpoxSs/i56gwvHRVLat1g+Jba7DaD2AHK
-	 gVxR8V4eHB7QzwgLAewH2MagP5GiNkkWnhQoWzB0E1U5RBZ553I4BSmlNXmTSpQnUE
-	 JArd0boCcaMVg==
-Date: Thu, 17 Dec 2026 08:13:50 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Damon Ding <damon.ding@rock-chips.com>
-Cc: Michael Riesch <michael.riesch@collabora.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	devicetree@vger.kernel.org, linux-iio@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	mfd@lists.linux.dev, Lee Jones <lee@kernel.org>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Alexey Charkov <alchark@flipper.net>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Amin Gattout <amin.gattout@gmail.com>, linux-pwm@vger.kernel.org,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <ukleinek@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>
-Subject: Re: [PATCH v9 1/5] dt-bindings: pwm: Add Rockchip RK3576 PWMv4
- controller
-Message-ID: <179751683023.3790388.1160812709136640616.robh@kernel.org>
-References: <20261215121235.3176738-1-damon.ding@rock-chips.com>
- <20261215121235.3176738-2-damon.ding@rock-chips.com>
+	id 1xeCMg-0000000H119-1cIt
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 14:21:52 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 02EE11A1AF9;
+	Thu, 17 Dec 2026 14:21:46 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BF1DC604ED;
+	Thu, 17 Dec 2026 14:21:45 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C8284103C1015;
+	Thu, 17 Dec 2026 15:21:30 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797517300; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=tCDuYwbGx4bP7hVe2QPArc1VL2qoQ3ovSNByN3rKLWc=;
+	b=1z4Um6b3TpKfEebsy4la7zCJOW29xCe77rX5ZTI5OMRfuBMnJg5+BHTapQY6A/UE3tnBjf
+	NlvjoKsLFkL2M2g8t+4AqSKlx/Bef4E0ofnuPuSpgg5pnuMyD0DALxRhP9YBS69U/tWKZU
+	bWSM7NJ8EPLRkZvwV2iXvQM5lMGn+1mnqr7cbVHAmEW+OZXc/KdW6WbmjNtbk37scoucgj
+	0OsKnG+VMDEO8G3zUg8Q+KF1DI1A8haEwXpwLmirjSjjhHyu1M4pGMjniIZw9yARztW4ES
+	6945EmsHaGqniFW5r2rdnwU0KyWC9LYVWZdrBgWovs43OPl/XObF2Y0thI+5sQ==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Subject: [PATCH 00/23] drm: remove devm_drm_of_get_bridge(), part 1
+Date: Thu, 17 Dec 2026 15:21:19 +0100
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215121235.3176738-2-damon.ding@rock-chips.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWNQQrCMBAAv1L27IIJVqlfEQlJs6krJimbGoTSv
+ xsVj8PAzAqFhKnAuVtBqHLhnBqoXQfjzaaJkH1j0Ht9VEpp9BJxtokexgn75oViroSeajRNmhz
+ MRMvfKhxsr/WpD84eBmjZWSjw67u8XH9cnu5O4/L5wLa9AZkHM6qUAAAA
+X-Change-ID: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Jagan Teki <jagan@amarulasolutions.com>, Liu Ying <victor.liu@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Manikandan Muralidharan <manikandan.m@microchip.com>, 
+ Dharma Balasubiramani <dharma.b@microchip.com>, 
+ Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Douglas Anderson <dianders@chromium.org>
+Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_062150_565580_614449DF 
+X-CRM114-Status: GOOD (  12.26  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,85 +95,136 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+devm_drm_of_get_bridge() is deprecated. By now it is just a complicated
+wrapper to of_drm_get_bridge_by_endpoint(), and it does not implement
+bridge refcounting. Replace all users in drivers/gpu/drm/bridge/.
 
-On Tue, 15 Dec 2026 20:12:31 +0800, Damon Ding wrote:
-> The Rockchip RK3576 SoC has a newer PWM controller IP revision than
-> previous Rockchip SoCs. This IP, called "PWMv4" by Rockchip, introduces
-> several new features, and consequently differs in its bindings.
-> 
-> The PWMv4 hardware is a multi-function block: PWM generation, capture
-> and other functions share the same register range, clocks and
-> interrupt. Model the shared resources in the controller node; only one
-> function may be active per channel at a time, selected by the
-> "rockchip,pwm-mode" property.
-> 
-> The controller can use the "pwm", "osc" or "rc" clock as its working
-> clock. And the interrupt is used to signal events of the individual
-> functions, such as the end of a capture.
-> 
-> Also add a MAINTAINERS entry for the Rockchip PWM subsystem, which
-> takes over maintainership of the existing pwm-rockchip driver and its
-> binding.
-> 
-> Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-> Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-> 
-> ---
-> 
-> Changes in v9:
-> - Align the "#pwm-cells" description with the schema: the property is
->   required for the PWM function but not forbidden for the other modes.
->   (Sashiko)
-> 
-> Changes in v8:
-> - Simplify the "#pwm-cells" constraint to require it only when the
->   "rockchip,pwm-mode" property is absent or "pwm", instead of
->   forbidding it for the other modes. (Rob)
-> - Put pinctrl-0 before pinctrl-names to satisfy dt-check-style.
->   (Sashiko)
-> 
-> Changes in v7:
-> - Drop the function child nodes and add "rockchip,pwm-mode" to select
->   the channel function out of the six hardware functions (default PWM
->   generation). "#pwm-cells" is tied to the PWM mode in the schema.
-> - Drop the now unnecessary #address-cells and #size-cells properties.
->   (Sashiko)
-> - Describe the hardware only and reference pinctrl-consumer.yaml, as
->   the channel node carries the pinctrl of the active function.
->   (Sashiko)
-> - Move rockchip,clk-src after the standard properties. (Sashiko)
-> - Add the pwm-rockchip.yaml to the MAINTAINERS entry, and add the
->   remaining files to it together with the patches introducing them.
->   (Sashiko)
-> - Drop Nicolas from the maintainers of the new binding and the
->   MAINTAINERS entry; he is welcome to be added back if he wants to
->   continue maintaining Rockchip PWM.
-> 
-> Changes in v6:
-> - Model the PWMv4 block as a multi-function controller node with
->   function child nodes instead of a single PWM controller node.
-> - Add child bindings for the PWM generation and capture functions.
-> - Rename the MAINTAINERS section from "ROCKCHIP MFPWM" to
->   "ROCKCHIP PWM".
-> - Describe the clocks as controller working clocks, and select the
->   source statically via "rockchip,clk-src".
-> - Drop the Reviewed-by tags, as the binding was substantially reworked.
-> ---
->  .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 121 ++++++++++++++++++
->  MAINTAINERS                                   |  10 ++
->  2 files changed, 131 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
-> 
+== Two problematic drivers
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Most conversions are trivial, but two drivers (anx7625 and parade-ps8640)
+had a semi-theoretical bug that this series would have worsened. So I added
+a fix commit for each to fix at least the most dangerous effects in a
+relatively simple way.
+
+The fixes are in patches 1 and 15.
+
+@Doug: I think you are the most qualified to look at those fixes in
+addition to the respective driver authors, because it involves
+devm_of_dp_aux_populate_bus().
+
+== Grand plan
+
+This is part of the work to support hotplug of DRM bridges.
+
+Here's the work breakdown (➜ marks the current series):
+
+1. ➜ add refcounting to DRM bridges struct drm_bridge,
+      based on devm_drm_bridge_alloc()
+    A. ✔ add new alloc API and refcounting (v6.16)
+    B. ✔ convert all bridge drivers to new API (v6.17)
+    C. ✔ kunit tests (v6.17)
+    D. ✔ add get/put to drm_bridge_add/remove() + attach/detach()
+         and warn on old allocation pattern (v6.17)
+    E. ➜ add get/put on drm_bridge accessors
+       1. ✔ drm_bridge_chain_get_first_bridge(), add cleanup action (v6.18)
+       2. ✔ drm_bridge_get_prev_bridge() (v6.18)
+       3. ✔ drm_bridge_get_next_bridge() (v6.19)
+       4. ✔ drm_for_each_bridge_in_chain() (v6.19)
+       5. ✔ drm_bridge_connector_init (v6.19)
+       6. ✔ protect encoder bridge chain with a mutex (v7.2)
+       7. ✔ of_drm_find_bridge
+          a. ✔ add of_drm_get_bridge() (v7.0),
+               convert basic direct users (v7.0-v7.1)
+          b. ✔ convert direct of_drm_get_bridge() users, part 2 (v7.0)
+          c. ✔ convert direct of_drm_get_bridge() users, part 3 (v7.0)
+          d. ✔ convert direct of_drm_get_bridge() users, part 4 (v7.1-v7.2)
+          e. ✔ bridge-only drm_of_find_panel_or_bridge() users (v7.2)
+       8. ➜ panel_bridge lifetime
+          a. ✔ cleanup DRM_PANEL in bridge drivers (v7.4)
+	  b. ✔ embed a drm_bridge in every drm_panel (v7.4)
+	  c. ✔ remove *_of_get_bridge(): non-OF drivers (v7.5)
+	  d. ✔ remove drmm_of_get_bridge() (v7.5)
+	  e. ➜ remove devm_drm_of_get_bridge(), part 1
+	  f.   remove devm_drm_of_get_bridge(), part 2
+       9. ✔ enforce drm_bridge_add before drm_bridge_attach (v6.19)
+    F. ✔ debugfs improvements
+       1. ✔ add top-level 'bridges' file (v6.16)
+       2. ✔ show refcount and list lingering bridges (v6.19)
+ 2. ✔ handle gracefully atomic updates during bridge removal
+    A. ✔ Add drm_bridge_enter/exit() to protect device resources (v7.0)
+    B. ✔ Add drm_bridge_clear_and_put() (v7.1)
+ 3. ✕ DSI host-device driver interaction
+ 4. ✔ removing the need for the "always-disconnected" connector
+ 5. ✔ Migrate i.MX LCDIF driver to bridge-connector (v7.2)
+ 6. … DRM bridge hotplug
+    A. … Bridge hotplug management in the DRM core
+       1. ✔ bridge-connector: attach encoder to the connector (v7.2)
+       2. … drm bridge hotplug
+    B.   Device tree description
+
+---
+Luca Ceresoli (23):
+      drm/bridge: anx7625: fix bridge relinking
+      drm/bridge: anx7625: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: aux-bridge: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: cdns-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: chipone-icn6211: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: imx8*-ldb: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: imx8*-ldb: simplify and improve error logging
+      drm/bridge: imx93-pdfc: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ite-it6263: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: microchip-lvds: fix missing bridge removal
+      drm/bridge: microchip-lvds: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: nwl-dsi: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: nxp-ptn3460: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8622: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8640: fix bridge relinking
+      drm/bridge: parade-ps8640: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: parade-ps8640: replace "panel [bridge]" naming with "next bridge"
+      drm/bridge: tc358762: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: tc358764: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: tc358775: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-dlpc3433: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-sn65dsi83: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+      drm/bridge: ti-sn65dsi86: stop using devm_drm_of_get_bridge(), handle bridge refcounting
+
+ drivers/gpu/drm/bridge/analogix/anx7625.c      | 60 ++++++++++++++++++--------
+ drivers/gpu/drm/bridge/analogix/anx7625.h      |  2 +-
+ drivers/gpu/drm/bridge/aux-bridge.c            | 11 +++--
+ drivers/gpu/drm/bridge/cadence/cdns-dsi-core.c |  6 ++-
+ drivers/gpu/drm/bridge/chipone-icn6211.c       |  9 ++--
+ drivers/gpu/drm/bridge/imx/imx-ldb-helper.c    | 22 +++++-----
+ drivers/gpu/drm/bridge/imx/imx-ldb-helper.h    |  1 -
+ drivers/gpu/drm/bridge/imx/imx93-pdfc.c        |  5 +--
+ drivers/gpu/drm/bridge/ite-it6263.c            | 12 +++---
+ drivers/gpu/drm/bridge/microchip-lvds.c        | 16 +++----
+ drivers/gpu/drm/bridge/nwl-dsi.c               | 10 ++---
+ drivers/gpu/drm/bridge/nxp-ptn3460.c           | 13 +++---
+ drivers/gpu/drm/bridge/parade-ps8622.c         | 13 +++---
+ drivers/gpu/drm/bridge/parade-ps8640.c         | 59 ++++++++++++++++++-------
+ drivers/gpu/drm/bridge/tc358762.c              | 15 +++----
+ drivers/gpu/drm/bridge/tc358764.c              | 11 ++---
+ drivers/gpu/drm/bridge/tc358775.c              | 13 +++---
+ drivers/gpu/drm/bridge/ti-dlpc3433.c           | 11 ++---
+ drivers/gpu/drm/bridge/ti-sn65dsi83.c          | 16 +++----
+ drivers/gpu/drm/bridge/ti-sn65dsi86.c          | 21 ++++-----
+ 20 files changed, 177 insertions(+), 149 deletions(-)
+---
+base-commit: 6d57ffe5e2ee7faf042f39e2a802e304200f7395
+change-id: 20261112-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-9a52275fba49
+
+Best regards,
+--  
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
 
