@@ -2,151 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8392F606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:45:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B77606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aiJgBzA8;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=XWOCyTty;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CYGLEQro
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fUGCWbG4;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=cL0jtArm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=agjwdld/R6qr1OssGoBDqH1DNpa8B+S4JqxLLWoA2JY=; b=aiJgBzA8H6Nx0h
-	1d6FhzQgAaZT9K87lGIAZYu0zD4a9VSSYnl05p/fUJ/BKFUCXzk08M/AUqA7pbLx3PyTRKx2ifzLm
-	suZO0VjCVDF9/hdBGX3uPveITOmRrcyTHw3o3Va9yB6gDu7P/A/GXj4zylyGpWLwHbnNNkJ4mF9yZ
-	yNNUa1Lz9oyIsjJ3XbJjaAn1+OJS9d4GSAiK3zbJItn1MGVU0+oYP/48wloUTM0D7U4qKvqlym03j
-	pqy3YneE+UzrHVR3lsEkR/kk9ZqD/f7iYLdzX9BCcoAn/1Woa1+pNTn98V5AiBRu1VsemNq7g9D/l
-	JxUUUWsUR3WG4UgOs69A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xUQs/fLexi+5YoTIAOAXGo2gF/1AjMHqMHepEXtg6d0=; b=fUGCWbG4hzFUNZc7YKJsxssS3k
+	m8lu7cawbSMsM3zmBkFKEwh1+dDLdg44E1AXujL8ftLUaavcOMa1tH9zfyMq1flOa6vjnuyVokg23
+	FweANITk94L+G/pyy613Z/j67z880PKWMid/LlVO65EAF965e+T6I25cHGc4/YO7NLgeFmYd9gbqe
+	RX52Ux8hFuH7FS82wKGM1LYhwkSKBzTYOSNF4Oybi6ThjnsGp6Jtmjq/kX6fXaHYnt+vCdXILY8Rm
+	BPd/3sOQ/vWsPpGT+KVtDTt86d49D9eccxaFYdY+DMXtQRJydXEcVXHXfcKciXIYpKM0ulKDP6Kg0
+	cjhShuCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCjD-0000000H71L-1QNo;
-	Thu, 17 Dec 2026 14:45:07 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeCkz-0000000H7JC-0Wgu;
+	Thu, 17 Dec 2026 14:46:57 +0000
+Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCjA-0000000H70w-3n3a
+	id 1xeCkw-0000000H7IT-1Bbx
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:45:06 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHBQVk01937710
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:45:04 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	agjwdld/R6qr1OssGoBDqH1DNpa8B+S4JqxLLWoA2JY=; b=XWOCyTtyAAZGXQ9H
-	SIVv7l5Z8OpPaeM/12p0qrmUuBEvbz3lDWKWku+z3n5CElzHm5UfAJ0KTK9tzsSq
-	v0noxffEv2fkVxmnQoV7kZXxMv1d+EvM4w5dDwVvGT10hIBzrsRut0ouNsWQQQyC
-	l5GG4sXqXyN/JRv+fKtZNnbFhB3OyvyMIqM/jzYdAtp2qlryKz7hSy/8aps0o0jH
-	hg5zOa81DLqKhfAczQxovN/bUOf5A3ugaySPiFElB0/KNNvs78oO5xs6OH3dobQe
-	UrUPfPySYeV2/RQtGV1Ul5ZjGvufHzVcALBmbYljCTbtbTIH3HsEPkFuX2o7jVyl
-	LPMHGA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jm9nxt3vw-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 14:45:03 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f17334f36fso8264665ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 06:45:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797518703; x=1798123503; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=agjwdld/R6qr1OssGoBDqH1DNpa8B+S4JqxLLWoA2JY=;
-        b=CYGLEQro+beKbZnQAQujs2ubPnzhuftZiimexjOtxJSPWsAOP8cj115VhhaBmFZFlg
-         cwtqP1IbXvc73Ya163fbp2CN+ulS/lWjKpdeb7VWVfCdVbWqHaABpdHwQO71jiQ9AirW
-         Ul9cw2GkG5x+TQkN3APPwXzxVBUHDQcn4MEA2eUmAqRC9Lw/zKX4H4VRo5V7hlQnc8Rf
-         9h2zdx+01csJSlvaYbI538XBDembapeUhIZq8aWGOJILrVjrZhooqMAYAJpWXZrrtj6/
-         sGxcd67IGturhsPxB+OFL3RKmAiYwB59S8njWigO3Q0fetfxakz5bjP/GwzRzlqsn8qn
-         k+8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797518703; x=1798123503;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=agjwdld/R6qr1OssGoBDqH1DNpa8B+S4JqxLLWoA2JY=;
-        b=IXHFVEjPX3N+CYOhj2rbRrB+sQQS49gmE1YTT9b5zOxjjtdLTSKlM7wNN96vgr81a4
-         yn1OjUjLO16Me16cD1HWPGsNcpbvkAm7fn8esueTaVnMmZYLWV25vl2nAZcPdjJPZx9K
-         vgZ/V5mI/Dgq2mlFGevN0dc4DsPw6pvHhkOCxOSm2amzEAecYktM0xWlZnv4h+/Vw+yJ
-         76HidXQc7GBrRY8Iud2WjbYtZeq69Vh4eSF0+BQCrlZ2VgQ1Y+jN7GjrmfoFWfXT1gpR
-         HUKysEUAz+HGB5scN/v4C6Z+rR1rnfoonFRTeee5sSg0Waosmq+TJGKdDkTDV14Ioa47
-         C5Qw==
-X-Forwarded-Encrypted: i=1; AL+hErG8zL08dWWtTjpp5qNoxpt7G9E1tuFRuxgBGfGTgy/vN0HBnORPXZqyT5iGz+xHSt3yIYgzNWpbQ7AM9sXYuJrP@lists.infradead.org
-X-Gm-Message-State: AB4q+uGy70o4lALeo1BQEda1TkU+CWnzifZ/VXPqzT4MdspWN+7DgX9m
-	SUYnFmmwIURCVJHhpHcPJcG7EJkaThXLfTdt9qV6z38mupFbgHtvvu6Dj/neQXCklDowA24WArj
-	NOVE+UrjLV3vqJTDY8GhrXVAdLFv/RIhomAgiSvCbkpz9KYgAkdhb4m2/V6WLXwR9LdevVSqN6p
-	J9ZA==
-X-Gm-Gg: AZFdTZf62/bOZdvTTzbmCK4H3mNw1kVgG0m5fr5yL5Et4V+Z2oDbpUHLTLB2jUbl0TZ
-	430UjQmS7qPQfFUDynyvBEItQK6g/Jbry6BEUaM9vUemdzLn20unKe3yVQVlIO+QMijdA1evsX5
-	uAaMn+uYAivl5COp9N86uXtu/e9IesVt+CmZPhu5xk+4C+1jSULxHrzDE58r0NDgq9SlpNWdpgw
-	exQcZgQMDJRXubVm7QQXV7tzQIqZJPzEtNNjgAU7AQ14BSoYN5sbtIIOmOGpsTcgs+YYPfPdRtv
-	X5EMvj81QDmQdbGOiKo3r/YMOmIU/IFMWLHHzcreR8gjO/XJKtfO91yJgnIqwCJzhBpBfz++geE
-	6rHUW5/Sbyzzfu7INd3MagDg7YsyAwx7XVD3uKKbgQsI/D237Gk6/aB+pa6CJ56gWOU7uxyMujd
-	U3d9WiP3adu3o=
-X-Received: by 2002:a17:903:1a2b:b0:2f2:f9e:3abf with SMTP id d9443c01a7336-2f548a01d43mr17086205ad.13.1797518702737;
-        Thu, 17 Dec 2026 06:45:02 -0800 (PST)
-X-Received: by 2002:a17:903:1a2b:b0:2f2:f9e:3abf with SMTP id d9443c01a7336-2f548a01d43mr17085735ad.13.1797518701903;
-        Thu, 17 Dec 2026 06:45:01 -0800 (PST)
-Received: from [10.239.132.66] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ba4d97sm76182615ad.52.2026.12.17.06.44.58
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 06:45:01 -0800 (PST)
-Message-ID: <82f50c82-2be2-49bb-a448-c22c6387e2dd@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 22:44:56 +0800
+	Thu, 17 Dec 2026 14:46:55 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jnusBIYLdv9lV8zN7In3Cdoe4A1RsZKyxaOzz+s3TrqBC3n/8LEozVJjzLdXzVlVM8A1BF6QLonHUnnWUYRenQhRJiAZnBxr/nvsLqpnmv0f3MgfyDlzb9lF5ilGMAf4FkQiqJqTFdKseOI46Y95HuWo5M2YQLSyLf4v0iB/0pRNej+aKFt0uuceYnM4AiByySftw1qO7eJXLfjj0feX6ZxUX+rkW6LuxPxf3Ulo4hpytdKC5OSB0pEw9KIT6e+HnvnwBVQcg1ylH4G1ztfJ+8Oi72SV+hFMAQKbhunLnHVVZLin6zVxPi4oYoJ9hxgJP8t4y4QWzvobJ0HNybpA4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=xUQs/fLexi+5YoTIAOAXGo2gF/1AjMHqMHepEXtg6d0=;
+ b=POSBjx2SMW3EPFKoXGZQhYT9bOh2eKux+l198Knvx1tDe0yPHZ0YxiT+03I05X7RzHGz2/1HH1xwWVhzoG+XSUAdzXQN2kVTpDv6nDCq7Pie1lLn4Jh7F6ht+IGDS4v2Askk+BE6BMiWaUABw694Ep0Lc21rOf6l6CDXyMKNTnBumxu+eFDD4S06JDV3hTiqhlMJi5vEHCjvuXgciTwFxFjfofWheofC9rh1Vc8HBFyz5BM0iMqdZPb3raS1cmQFrF7TNE10yd/hBD/8VpA42CUvnrJ4g4OprF59HlaMbZX+XO6lKRJUa5LvuBS6iNYe/Q2FL2TuEgcyg8v4RfNBqQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=xUQs/fLexi+5YoTIAOAXGo2gF/1AjMHqMHepEXtg6d0=;
+ b=cL0jtArmNKFm3wXm1duYJVbJ629vxf6tPdpzoenDp2/zUhtkh0EoKhDT6w1WTqDBCrgiHCq+ZvMq/s9Clo6VoaQJI7a1jC23AYPFCspAad7wousO7etpUlfLlLGq+9R/jK3CfaRHIItWcbZS6jHSJswDdaMqlgrI7YX19pyC050P7zvT2X3VVwHAtXGW/ipkaJDcTM5NvQmhB0KNWCAmaFOqkcLyl6y+bPbsZ3CoMD3LRitnsBVY+mPX7Tz0lAQve+OTgzuVCghUTipGlEMo7hEq5CPyoT2M60Y225ZO6L5ZImBN66c2nBXAYB9uibQlKx50qArHYfdBjo5tr6ByAQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
+ (2603:10a6:150:32b::19) by PR3PR04MB7386.eurprd04.prod.outlook.com with HTTP
+ via P2P; Thu, 17 Dec 2026 14:46:45 +0000
+Received: from GV2PR04MB12318.eurprd04.prod.outlook.com
+ ([fe80::a498:2b5a:cbdb:d6fa]) by GV2PR04MB12318.eurprd04.prod.outlook.com
+ ([fe80::a498:2b5a:cbdb:d6fa%3]) with mapi id 15.21.0688.013; Thu, 17 Dec 2026
+ 14:46:45 +0000
+Date: Thu, 17 Dec 2026 16:46:40 +0200
+From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Abel Vesa <abelvesa@kernel.org>, Peng Fan <peng.fan@nxp.com>, 
+	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Frank Li <Frank.Li@nxp.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Miquel Raynal <miquel.raynal@bootlin.com>, 
+	stable@vger.kernel.org, linux-clk@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/3] clk: imx95-blk-ctl: Fix runtime PM and APB clock
+ handling on probe errors
+Message-ID: <ayPvw2ko3P6E4Ud5@vm>
+References: <20261216-imx95-blk-ctl-fixes-v2-0-18223aefa39f@oss.nxp.com>
+ <20261216-imx95-blk-ctl-fixes-v2-1-18223aefa39f@oss.nxp.com>
+ <ayLeYpNjaq0Qu3Zy@SMW015318>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayLeYpNjaq0Qu3Zy@SMW015318>
+X-ClientProxiedBy: FR2P281CA0158.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:99::11) To GV2PR04MB12318.eurprd04.prod.outlook.com
+ (2603:10a6:150:32b::19)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v11 0/5] Add Qualcomm extended CTI support
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
-        Mike Leach
- <mike.leach@arm.com>, James Clark <james.clark@linaro.org>,
-        Leo Yan <leo.yan@arm.com>,
-        Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-        coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Cc: tingwei.zhang@oss.qualcomm.com, jie.gan@oss.qualcomm.com
-References: <20261217143757.1367045-1-jinlong.mao@oss.qualcomm.com>
-Content-Language: en-US
-From: Jinlong Mao <jinlong.mao@oss.qualcomm.com>
-In-Reply-To: <20261217143757.1367045-1-jinlong.mao@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=fO2sTpae c=1 sm=1 tr=0 ts=6b23f56f cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=COk6AnOGAAAA:8 a=ZywOREiRFUGGO-y_rKIA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
- a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-ORIG-GUID: 3BaUYJxfCmPlufmtbIzdWfCRvZ3HfeRy
-X-Proofpoint-GUID: 3BaUYJxfCmPlufmtbIzdWfCRvZ3HfeRy
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX9KeTQi5J6HpD
- Frq0jyG09BUZ7jOWzKuNFefGZX0bDOp9QLm2TA9GES1xHLqpYeqvV/2elmXlWPCvKX5af7gCWeG
- sRfmBopkSUjpEq++YPXrXiy3ygBeR+K8iOQz65GVYEWexeXvJ3+24GJDKLN+S6v9kXH5lU52JRC
- P44MmEfLhDNgb64orL/Ey1jgMjgP1LvD/GluqBrJrDpQoCg2T0ot0J1yKoPUknvFbUor6cIt1xD
- as7oFJco3CkEoHqFBuyzce9H/vwYBt0XOrYtlqduOFZI/7GsxhxMcq9jBnCSBvSl1yNGSOtjrXQ
- NX9ACP9M2TaZRJpUgwssG9wf3dZ5mTMlR2zmpvu+ptL81UbcIg3DxELWqa78RRDr0Ky0Pk0umPC
- MpA9SseDzRJDPRnxynyRAsFHS8M9UwhjbzVeMXbHZ6cQ0lA8qXM9Z8ko5MRhNdwzXQYYs5Lr0OP
- Jwipc1ReGYHzrebuJzA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA1OCBTYWx0ZWRfX5oW2aKSsexv3
- DkqkQyDz1KkymkBkzUBAX8No2xrMP78Rq4J0wJpwRt3msLdB3OyUMLsKUCWAvavhjT7NprJhDDN
- 0P6DjxlA1wMpE9Wf/rrQ2HKk9ehsqL0=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 priorityscore=1501 suspectscore=0 clxscore=1015
- phishscore=0 bulkscore=0 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612170058
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: GV2PR04MB12318:EE_|PR3PR04MB7386:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: acadbf5a-2005-4474-83a9-017f9d1ccc3d
+request-id: ea4ce17d-8c07-4f63-80cf-08df5c4c923a
+X-MS-Office365-Filtering-Correlation-Id: ea4ce17d-8c07-4f63-80cf-08df5c4c923a
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|19092799006|23010399003|7416014|366016|1800799024|4143699003|11063799006|56012099006|6133799003|261009221727099003|261009220027099003|261009223027099003|261009221227099003|261009223327099003|22082099003|18002099003|261102123227099003|261026140227099003|261021121427099003|261021123027099003|261026121527099003|261022105027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: 7gyCum8PU81TqHbd6dCnuOht6O5zHRqCWXYQjNjEnIHNGOdYGscFaiSvmuM2uQg3dE0UymdDKpDRS/MncNpqNSRL6fh8PawGvkOIJy1kgm73JRj/2036jxccQEyjyaFfY07LU5VFCXxoaMF/MawqzmY6vUM9546yigg7o1Lltb71SH50ZImLTIuPcs+dbBvDes5oqBSfKr6uIYfMoWmUFE7H92T8AMSHU50Su09lIijEWF/KMkYcYkBPoRVv1d1iXToQ7RsJW4sBxJ5OgduMqXDfq64eTe+nEt63t27Y9o+bfwbxd9w9wR629YDLs5L5dHiTCTrrylwoyLrvGTYCqGAu9B9f66GpD9tVos/Eoz/tdY8gAB4hDiFdhOlmJuzpZ+d7SZjeQuLxHaiYUjOZbvYSedwsEPPAUKoR1hJQOwYDY0exeYR50AF3oRFRvwRcqbDs6qVaoEEZHkSR9kM4A+yl4Qz6n1Zx13ki0LD0ISLMstocT3h0Fs1y+PExqgUjohE5tYLTZh6LtBKE7Hah1AW3dDdvJAmMzpMjCD1OCUruOWRpKFG3+CWKGi+jrBF0i/7LKmnzoOBx/ZlJQXaSlJMWBLte222/LhmIQtY3M2yy1RN+NefUTaL4B5Sjv38ufY4LUGwdVpO6VjZPDL2M4qSHMoNSLdfpwe0JHi32HHQ=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(19092799006)(23010399003)(7416014)(366016)(1800799024)(4143699003)(11063799006)(56012099006)(6133799003)(261009221727099003)(261009220027099003)(261009223027099003)(261009221227099003)(261009223327099003)(22082099003)(18002099003)(261102123227099003)(261026140227099003)(261021121427099003)(261021123027099003)(261026121527099003)(261022105027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?dgsPM3WvrDhh0A21N5nQVbH6t+Hq7AoW7U+qilMRXqWc0SidZZaLEhLpqoNr?=
+ =?us-ascii?Q?kp1TZ8vE2TBgejR5vSgTc1Vv79EL1hhJPrR5FR7hoUT4u7VzCJ7dFC3QflxD?=
+ =?us-ascii?Q?Mb1NXbpac6sXi91RTnoW4qALwnZbEQTCjLJfIIrCCkp9fLxpWMIU81qzMw5g?=
+ =?us-ascii?Q?//T+IIzcqqg9tJBtwwDYm4RilR8gpylJzZ18mEpbOP7iKTYqvN53T7qkJ2bP?=
+ =?us-ascii?Q?qbsGbRpAl2yrMI6l4Nmv5hI/hFuCLgtX7qooS1SuUAEj7wmFV/YWU+LE6qvK?=
+ =?us-ascii?Q?GDhN9ZJ1yy3cMty9SzBZO5JKekSlGor5bI4rkvfTTfrkdbbyf+LVUopZSbCw?=
+ =?us-ascii?Q?ZGx4uHJusavDYnN9N3U+pPU816fZY16W756xF87I6XlhcsK0AtJuI3suHJdL?=
+ =?us-ascii?Q?9oNhJd3PBoNH3OEIjIhqc7toVafkT4mNQBfpetB2AOIgt9sWFsIcoMe/fQBB?=
+ =?us-ascii?Q?UvrooxS/oo25M6cFHczkPZU5WmjsrMxh7iIO6WNAJp42bnfvkCYbJs/DVcDM?=
+ =?us-ascii?Q?nJXukzZoUI2M9lDEK8+tjyBxNnDcs4e2iAK09K1D7V+VETpta45Qim2qXbcU?=
+ =?us-ascii?Q?z91y0FS+AV2pil1A6rStMlkTlpl9XbKU6xPpIz5/K5t5Cg5LNyDhy2VU5ifs?=
+ =?us-ascii?Q?EnCgMvHZsEEyRQHyB5YETWSPLn7S7rXLH4oMVx50OcJVcIM8shW1/RjYR4n8?=
+ =?us-ascii?Q?HicfBsQHnlbe4fHAzlE7omqxLwzj757Tdt2uuFMie0AEhUUIAJZqZoF3Yx2j?=
+ =?us-ascii?Q?N1hhZg6IPe59bax7z/SIAXI/j/HidDoW8Iz4qskYVwbvQSvrKZKwrYyBsBo+?=
+ =?us-ascii?Q?L+DeSvQ6bhYZoAZHjK9Rv7JV0UdnlhNoVSMlokLY8MsGPiZlAi/SOuTj39pG?=
+ =?us-ascii?Q?gLxX5bnRG6oeDw01RrHwgqLVU3Vkg53ZDAU1sASml7debOUEZKSPXBCPit1b?=
+ =?us-ascii?Q?jGI1jHPuQx8lcL8kbakYR/Ny0QWE3nAN99ZA+OzQOHFNJ+ZpafRphj50WzLF?=
+ =?us-ascii?Q?mBAXHeB52sfItC4JObO81md5H3kn4t6g6VY56Kkr8AJ1kJIUBDcJmgB5Grrz?=
+ =?us-ascii?Q?oxPC2VTtytn8OXYfgF64Ne9xsQJW+6JpDwTCN7QMhi57VpwdS9dX+OQPTJak?=
+ =?us-ascii?Q?aoK0mEpFzriCLfou6mEvoWxG+OPFESFf0jaDVLgKn5oQTLSC/z+nYxfmwUo2?=
+ =?us-ascii?Q?AL1dDM4bumiH5dnVraAahFN6uqIx/cpEjt6vSWRqZK7L3XftC9TIx83w3cNE?=
+ =?us-ascii?Q?Y4xfzc6ec7ycyovS4sMxDVbQooMMSWEH2HX1Et8BoH5flR+mZAalRoGQbnrU?=
+ =?us-ascii?Q?nxJjjshkP0aL0tnvaW1SQi2lNZyn1aMgdGxDdSckdRKvr78t3rBpcGFUm1f9?=
+ =?us-ascii?Q?7DH7eoZ97EKxIle+fNqP6jsc5O5QBFwKH0av1+LUiDqn3bhLm4867pilX0qG?=
+ =?us-ascii?Q?0ShS/TZPhqn0he3jDxrr0NLcDNvTfHt6yNUOeXTRaiXTQBNAMjUx0HKIz4Ga?=
+ =?us-ascii?Q?eL8Tb4m8onIit/HdVYy5TMyUqbDvl1q3/k8yVpOz5bSTxs5kk+pkQb6tWpCu?=
+ =?us-ascii?Q?e7dSKfxH9Q9SdlXUvGz0d2Mi0X+anYYFkrKbySa8DWy3IbdJ9R47QL5XLpLJ?=
+ =?us-ascii?Q?ZyFry+mqEc1wRttu2xaLe/QTe2DJgeFXlJNSgv+1elw9dlCL/IhnxDrhGv1a?=
+ =?us-ascii?Q?oiQjuHG+RwaY1EdW6J6P0/GELXndualzpUsZRRnBSPJu7NkIRh6Fj4ijw6DG?=
+ =?us-ascii?Q?A1q5eLLOmFC32y3Z2H55+DWyd9rK4GU=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea4ce17d-8c07-4f63-80cf-08df5c4c923a
+X-MS-Exchange-CrossTenant-AuthSource: GV2PR04MB12318.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 17 Dec 2026 14:46:45.2629
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: d3fHDhxrrhMYlq2TPcEeZFS1XU0tjE3ddoW8cKHEIyfNWogp2ttdpxkj+IwknthUx2LHlGLYGNAMQ4GBFX+xGw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PR3PR04MB7386
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_064505_060578_A952B2DE 
-X-CRM114-Status: GOOD (  27.09  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_064654_334664_A5D81E2B 
+X-CRM114-Status: GOOD (  33.55  )
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,143 +145,151 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Frank,
 
-On 12/17/2026 10:37 PM, Jinlong Mao wrote:
-> From: Mao Jinlong <jinlong.mao@oss.qualcomm.com>
->
-> The Qualcomm extended CTI is a heavily parameterized version of ARM’s
-> CSCTI. It allows a debugger to send to trigger events to a processor or to
-> send a trigger event to one or more processors when a trigger event occurs
-> on another processor on the same SoC, or even between SoCs.
->
-> Qualcomm extended CTI supports up to 128 triggers. And some of the register
-> offsets are changed.
->
-> The commands to configure CTI triggers are the same as ARM's CTI.
->
-> Changes in v10:
-> 1. rebase on top of linux-next-20260609.
-> 2. patch 1: Add a bounds check in cti_allocate_trig_con() to guard
->     against in_sigs / out_sigs exceeding nr_trig_max; carry forward
->     Reviewed-by tag from v8/v9.
-> 3. patch 2: Move __reg_addr(), cti_read/write_single_reg() helpers into
->     coresight-cti.h as static inlines; add cti_read/write_single_reg_index()
->     variants.
-> 4. patch 3: Replace the direct CLAIMSET clear-to-zero with thin wrapper
->     helpers (cti_claim_device, cti_disclaim_device_unlocked,
->     cti_clear_self_claim_tag) that early-return when is_qcom_cti is set,
->     bypassing claim operations entirely for Qualcomm CTIs. Fold qcom-cti.h
->     into coresight-cti.h
-> 5. patch 4: Add Reviewed-by tag.
-> 6. patch 5: New patch. Document the banked trigger status and integration
->     test registers added in patch 4 (triginstatus[1-3], trigoutstatus[1-3],
->     ittrigin[1-3], ittrigout[1-3], ittrigoutack[1-3], ittriginack[1-3]).
->     Also document the previously undocumented base integration test
->     registers (itctrl, itchin, itchinack, ittrigin, ittriginack, itchout,
->     itchoutack, ittrigout, ittrigoutack) introduced in kernel 5.7.
->
-> Change in v10:
-Sorry, this is changes in V11.
-> 1. Add QCOM_CTIINOUTEN_MAX to avoid creating a lot of unneeded/unused registers for ARM
-> standard CTI.
-> 2. Update kernel version in sysfs-bus-coresight-devices-cti
->
-> Link to V10 - https://lore.kernel.org/all/20260615-extended_cti-v10-0-1c1694b6d8ed@oss.qualcomm.com/
->
-> Changes in v9:
-> 1. rebase on top of linux-next-20260518.
-> 2. patch 2: Replace the "encode index into offset high bits" scheme with a cleaner
->     __reg_addr(drvdata, off, index) helper; update cti_read/write_single_reg() to
->     take separate off and index arguments; add u32 index field to cs_off_attribute
->     (moved to coresight-priv.h); drop CTI_REG_SET/GET/CLR_NR macros and
->     <linux/bitfield.h>; update commit subject accordingly.
-> 3. patch 4: Add three index-aware sysfs macros (coresight_cti_reg_index,
->     _rw_index, _wo_index); replace string-matching visibility logic with
->     cs_off_attribute.index field check;
-> Link to v8 - https://lore.kernel.org/all/20260426-extended-cti-v8-0-23b900a4902f@oss.qualcomm.com/
->
-> Changes in v8:
-> 1. Rebased on top of linux-next-20260424.
-> 2. patch 1: Use devm_bitmap_zalloc() with nr_trig_max instead of per-connection
->     signal counts; add bitmap_zalloc() for filter trigger group.
-> 3. patch 2: Add #include <linux/bitfield.h>; move CTIINOUTEN_MAX expansion
->     to patch3.
-> 4. patch 3: wrap CLAIMSET clear with CS_UNLOCK/CS_LOCK; move CTIINOUTEN_MAX
->     to 128 here with comment; fix macro alignment in qcom-cti.h.
-> 5. patch 4: Make qcom_suffix_registers[] static.
-> Link to v7 - https://lore.kernel.org/all/20260325-extended_cti-v7-0-bb406005089f@oss.qualcomm.com/
->
-> Changes in v7:
-> 1. Split the extended CTI support into smaller, logically independent
->     patches to improve reviewability.
-> 2. Removed the dual offset-array based register access used in v6 for
->     standard and Qualcomm CTIs. Register addressing is now unified through
->     a single code path by encoding the register index together with the base
->     offset and applying variant-specific translation at the final MMIO
->     access point.
-> 3. Removed ext_reg_sel, extend the CTI sysfs interface to expose banked
->     register instances on Qualcomm CTIs only. Numbered sysfs nodes are
->     hidden on standard ARM CTIs, and on Qualcomm CTIs their visibility is
->     derived from nr_trig_max (32 triggers per bank), ensuring that only
->     registers backed by hardware are exposed.
-> Link to v6 - https://lore.kernel.org/all/20251202-extended_cti-v6-0-ab68bb15c4f5@oss.qualcomm.com/
->
-> Changes in v6:
-> 1. Rename regs_idx to ext_reg_sel and add information in documentation
->     file.
-> 2. Reset CLAIMSET to zero for qcom-cti during probe.
-> 3. Retrieve idx value under spinlock.
-> 4. Use yearless copyright for qcom-cti.h.
-> Link to v5 - https://lore.kernel.org/all/20251020-extended_cti-v5-0-6f193da2d467@oss.qualcomm.com/
->
-> Changes in v5:
-> 1. Move common part in qcom-cti.h to coresight-cti.h.
-> 2. Convert trigger usage fields to dynamic bitmaps and arrays.
-> 3. Fix holes in struct cti_config to save some space.
-> 4. Revert the previous changes related to the claim tag in
->     cti_enable/disable_hw.
-> Link to v4 - https://lore.kernel.org/linux-arm-msm/20250902-extended_cti-v4-1-7677de04b416@oss.qualcomm.com/
->
-> Changes in v4:
-> 1. Read the DEVARCH registers to identify Qualcomm CTI.
-> 2. Add a reg_idx node, and refactor the coresight_cti_reg_show() and
-> coresight_cti_reg_store() functions accordingly.
-> 3. The register offsets specific to Qualcomm CTI are moved to qcom_cti.h.
-> Link to v3 - https://lore.kernel.org/linux-arm-msm/20250722081405.2947294-1-quic_jinlmao@quicinc.com/
->
-> Changes in v3:
-> 1. Rename is_extended_cti() to of_is_extended_cti().
-> 2. Add the missing 'i' when write the CTI trigger registers.
-> 3. Convert the multi-line output in sysfs to single line.
-> 4. Initialize offset arrays using designated initializer.
-> Link to V2 - https://lore.kernel.org/all/20250429071841.1158315-3-quic_jinlmao@quicinc.com/
->
-> Changes in V2:
-> 1. Add enum for compatible items.
-> 2. Move offset arrays to coresight-cti-core
->
-> Yingchao Deng (5):
->    coresight: cti: Convert trigger usage
->    coresight: cti: use __reg_addr() helper for register access
->    coresight: cti: add Qualcomm extended CTI identification and quirks
->    coresight: cti: expose banked sysfs registers for Qualcomm extended
->      CTI
->    coresight: cti: document banked and missing base CTI sysfs registers
->
->   .../testing/sysfs-bus-coresight-devices-cti   |  90 ++++++++++
->   .../hwtracing/coresight/coresight-cti-core.c  | 168 +++++++++++++-----
->   .../coresight/coresight-cti-platform.c        |  26 ++-
->   .../hwtracing/coresight/coresight-cti-sysfs.c |  89 ++++++++--
->   drivers/hwtracing/coresight/coresight-cti.h   | 127 +++++++++++--
->   drivers/hwtracing/coresight/coresight-priv.h  |   4 +-
->   6 files changed, 422 insertions(+), 82 deletions(-)
->
+On Wed, Dec 16, 2026 at 12:54:26PM -0600, Frank Li wrote:
+> On Wed, Dec 16, 2026 at 09:23:27AM +0000, Laurentiu Palcu wrote:
+> > imx95_bc_probe() prepares and enables the APB clock first, but none of
+> > its error paths release it: a failed devm_kzalloc_flex(), a failed
+> > devm_of_platform_populate() for instances without match data, and every
+> > path to the cleanup label return with the clock still prepared and
+> > enabled. The cleanup path also leaks the runtime PM usage count taken by
+> > pm_runtime_resume_and_get().
+> >
+> > The return value of pm_runtime_resume_and_get() is ignored as well. If
+> > it fails, it has already dropped the usage count, so the
+> > pm_runtime_put_sync() at the end of probe triggers a "Runtime PM usage
+> > count underflow!" warning.
+> >
+> > Dropping the usage count in the cleanup path is not enough: the runtime
+> > resume in probe takes a second APB clock enable, which is only released
+> > if the device runtime suspends again. It doesn't if runtime PM was
+> > forbidden through power/control before the driver bound, or if a child
+> > is still active, and after the failed probe the device is marked
+> > suspended without the runtime suspend callback running.
+> >
+> > Mark the device active with pm_runtime_set_active() before enabling
+> > runtime PM instead, so that the APB clock enable taken by probe is the
+> > one of the active state and the runtime resume callback doesn't run in
+> > probe. The PM domain is powered on when it is attached, and genpd sees
+> > the device as active, so it stays on while the clocks are registered, as
+> > required by commit b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous
+> > abort"). On errors, disable runtime PM before marking the device
+> > suspended and releasing the clock, so that no runtime PM callback can
+> > run in between. As runtime PM is disabled explicitly, enable it with
+> > pm_runtime_enable() instead of devm_pm_runtime_enable(), which would
+> > disable it a second time. The driver has no .remove callback and can't be
+> > unbound cleanly anyway, as it never unregisters its clocks. Release the
+> > APB clock on all other error paths as well.
+> >
+> > Fixes: 5224b189462f ("clk: imx: add i.MX95 BLK CTL clk driver")
+> > Fixes: b08217a25721 ("clk: imx95-blk-ctl: Fix synchronous abort")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+> > ---
+> >  drivers/clk/imx/clk-imx95-blk-ctl.c | 39 +++++++++++++++++++++++++++----------
+> >  1 file changed, 29 insertions(+), 10 deletions(-)
+> >
+> > diff --git a/drivers/clk/imx/clk-imx95-blk-ctl.c b/drivers/clk/imx/clk-imx95-blk-ctl.c
+> > index 84b6609343b15..c81a3cc0bde3b 100644
+> > --- a/drivers/clk/imx/clk-imx95-blk-ctl.c
+> > +++ b/drivers/clk/imx/clk-imx95-blk-ctl.c
+> > @@ -394,17 +394,29 @@ static int imx95_bc_probe(struct platform_device *pdev)
+> >  	}
+> >
+> >  	bc->pdata = of_device_get_match_data(dev);
+> > -	if (!bc->pdata)
+> > -		return devm_of_platform_populate(dev);
+> > +	if (!bc->pdata) {
+> > +		ret = devm_of_platform_populate(dev);
+> > +		if (ret)
+> > +			goto disable_apb;
+> > +
+> > +		return 0;
+> > +	}
+> >
+> >  	clk_hw_data = devm_kzalloc_flex(dev, *clk_hw_data, hws,
+> >  					bc->pdata->num_clks);
+> > -	if (!clk_hw_data)
+> > -		return -ENOMEM;
+> > +	if (!clk_hw_data) {
+> > +		ret = -ENOMEM;
+> > +		goto disable_apb;
+> > +	}
+> >
+> >  	if (bc->pdata->rpm_enabled) {
+> > -		devm_pm_runtime_enable(&pdev->dev);
+> > -		pm_runtime_resume_and_get(&pdev->dev);
+> > +		/* The APB clock enabled above belongs to the active state */
+> > +		ret = pm_runtime_set_active(dev);
+> > +		if (ret)
+> > +			goto disable_apb;
+> > +
+> > +		pm_runtime_get_noresume(dev);
+> > +		pm_runtime_enable(dev);
+> 
+> why not use devm_pm_runtime_set_active_enabled()?
+
+Because the rest of probe is unwound manually (APB clock, clk_hw
+registrations, provider), so using devm_pm_runtime_set_active_enabled()
+would run pm_runtime_disable()/set_suspended() only after the error path
+has already disabled the APB clock, i.e. the status/clock mismatch this
+patch fixes.
+
+But, provided Miguel's reply on v1 2/2, it appears the deadlock issue
+will be fixed in the clock core. So, I could either send a v3 with only
+1/3 (with remaining Sashiko comment addressed) and 3/3 or drop this
+series completely. The probe issues might be worth having upstream
+though...
+
+> 
+> Frank
+> 
+> >  	}
+> >
+> >  	clk_hw_data->num = bc->pdata->num_clks;
+> > @@ -448,10 +460,8 @@ static int imx95_bc_probe(struct platform_device *pdev)
+> >  		goto cleanup;
+> >  	}
+> >
+> > -	if (pm_runtime_enabled(bc->dev)) {
+> > -		pm_runtime_put_sync(&pdev->dev);
+> > -		clk_disable_unprepare(bc->clk_apb);
+> > -	}
+> > +	if (bc->pdata->rpm_enabled)
+> > +		pm_runtime_put_sync(dev);
+> >
+> >  	return 0;
+> >
+> > @@ -462,6 +472,15 @@ static int imx95_bc_probe(struct platform_device *pdev)
+> >  		clk_hw_unregister(hws[i]);
+> >  	}
+> >
+> > +	if (bc->pdata->rpm_enabled) {
+> > +		pm_runtime_disable(dev);
+> > +		pm_runtime_set_suspended(dev);
+> > +		pm_runtime_put_noidle(dev);
+> > +	}
+> > +
+> > +disable_apb:
+> > +	clk_disable_unprepare(bc->clk_apb);
+> > +
+> >  	return ret;
+> >  }
+> >
+> >
+> > --
+> > 2.53.0
+> >
+
+-- 
+Thanks,
+Laurentiu
 
