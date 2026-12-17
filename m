@@ -2,74 +2,177 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A79606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:00:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30C9C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:04:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1lVumrHt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzEmqDWo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nvYA7bYi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=eY8t4waI;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=aFTAaygD;
+	dkim=neutral header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HAMMzMjG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=FzOrBzQs4v1kNOjmTxKRImhZQa8d76ddR0wPoAnd+DI=; b=1lVumrHtBczQ1DuOqVXuA4HpjI
-	Rk/+3fv++xqATwh0smOalQqYS41IvRZhCEpvWbHg64GBPistpr1KKm64VgNQUxsXxjSkPUUIQNmU3
-	ERFvRjLEQRDeh7TTXd7kAd2aV76t+Ffq8mZezz8kQj7HYoKQEwOevstK0CcyFdiNf+kjDVGEbJRCG
-	N8y1ruGhj8QAxLIFaYDv3B4QFrWfgC9UcCf8nWsf8ww06rV/1+EnwQQWBlvqHQddZIX8nrRfr9Z9u
-	1mHSRgAEnVKvawhg4oSdYSguukgoayATcn+WRX6ihJ8zSZMLpW0+nLf+1YMm/s6sgJTd8vCCggyYM
-	Po5eaAog==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=; b=nvYA7bYi5HSTOz
+	EKyQB3GJLw/ISZ8jbk6jChuk0VXRF76o68q68KnkeZ4bNNk0W51tJUFAQhaJAtOMSQXzVRxGGHrLi
+	VAMdq5H0Z371g7prDR9p24A1d1rCOhkcBbPOQLxDEgrq6+dFhU6uBuD6dekARPbtSxx26DTzdGVhq
+	RQt1yJhBU6tqZpYKNdzHqGAOhnLDrnI2WYSIy+GBRlDO6QMe1XCBuJ/CimGgEO0iQXbjTyayBI52p
+	QQ0DFXAlfyi+QPA/9RC8IebV4SL5BCJ0NCHRAZrhPbhSW/PaEk4UBM8rB9RWZxvPfNv43aXwHZ4jQ
+	G/Q0jMk2Z8QIP8xf9Qtw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9Dd-0000000GUff-47uk;
-	Thu, 17 Dec 2026 11:00:17 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xe9HY-0000000GVFB-2YKv;
+	Thu, 17 Dec 2026 11:04:20 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9Dc-0000000GUfZ-42Ff
+	id 1xe9HX-0000000GVEo-182y
+	for linux-arm-kernel@bombadil.infradead.org;
+	Thu, 17 Dec 2026 11:04:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=; b=eY8t4waIgwLO6cFcfYTn3YG71m
+	Z/IfIjs8iJ4ifYfDQw9Qp0J3PI7CWfkEXQi5INEClDQmpO6VbTndQryRAtwEBolVv6gCQBj0CoYkI
+	qa+yDgSKbId9jP/XuKaKVheJe/Px2/AQ0zGuDV0N6GW6NqxGYXuMTpstjRJsCnb2jVinNt1y0HGAW
+	bUKnvSbvY/diy4KuBwc7xHstLWcsFpEe3mqYkC0xc8Sp9wiBqsa8upk94iM9TqpOn4+SDvW3qUFfY
+	he+nNWuZj/00//qnNQZYRW6I296RqSwm9RgyzQ5C7023mUOfqamvNXGgr/cDtUUIPkarL3csJQ3UY
+	EVOL6C6g==;
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xe9HT-00000007X2t-2iU2
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 11:00:17 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 064C16183A;
-	Thu, 17 Dec 2026 11:00:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63BC1F01564;
-	Thu, 17 Dec 2026 11:00:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797505215;
-	bh=FzOrBzQs4v1kNOjmTxKRImhZQa8d76ddR0wPoAnd+DI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OzEmqDWoj25mHEKL2VztfaD49LmwCSVeNT+S2Vk8fGYh6UnQGkHHGy06H9VnrqO1F
-	 tJUurih+CFhb+HWG8oIgHRJqzVsBjBo8z7L8SRzObC7reHqJfTvCiRh95w6NcqQd3i
-	 tAo6NjebqbhawEEPIMGSI2rKGL5Qdx5dwBLSZ6DXuJnS+wSIH3yJM2aqcNhx0DCgA8
-	 IYWzZUdho80GzqC6LmKgnmwAwGslJIGd+oVLxOiA8cvCWJoDyxoyv1sT+ARHr0pcu0
-	 2yZ0i7UbdBxCHWJtfE2YCwZj4xq7tXBaXhENa4QoYSAUP5+KuhnhD5FcwDOfGaw+84
-	 LswFZmCAbMB0g==
-Date: Thu, 17 Dec 2026 11:00:09 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
-	mfd@lists.linux.dev, Richard GENOUD <richard.genoud@posteo.net>
-Subject: Re: [PATCH v4 06/13] mfd: synaptics: add SL2610 system controller
- support
-Message-ID: <179689856507.50849.15386300431487629680@kernel.org>
-References: <20261204140732.31223-1-jszhang@kernel.org>
- <20261204140732.31223-7-jszhang@kernel.org>
+	Thu, 17 Dec 2026 11:04:18 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHAoLcN4008406
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 11:04:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=; b=aFTAaygD+wk/uJF/
+	Y9WC+51lLysLEUGXHGNZyANqTf04lkmkoDucNmp1jrHZFylSo4Q+2Geb1GT4PsCy
+	TA6msA210zhkCCpCymAZOdDqANzYDesUU9LYSDsyfjusCRiwzfmrLv/2KyPXrYWO
+	yUPdJRLHe1SibfSGxD68SNYwL4sKitrTYw+Kv9JtlUr6iG43AqNCnyGO9dWZrGvK
+	mg6zM69ySTrrq5Eoh+ppIzCOgmkE2dX/tQSo28/cda1m4XfX6todWS9oaDP3xff1
+	Utl/sF4+8743ywojp+03hmz0hpD5r9VXAw/3gSpqhzl+gTW6FEDIqVG7XQB7HRUv
+	Skdc3Q==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmdce8ajb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 11:04:10 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce0e35f71c4so446161a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 03:04:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797505449; cv=none;
+        d=google.com; s=arc-20260327;
+        b=emUZWgE+gOew7kXhi75FHc2FD2kkajfX3dGsj+c/4ygX0Z2tsEl8AUT8jNleBzpi0U
+         ZxHO6085C8oAkXGeU/xHi4n+pwzEBGSmCA4aiau3N3qFVNm/F2bW9YxEG8ivxjXMB+AR
+         g96b0yA4811ytBxRw7ik+JG9I7u/Uo8/BcUz7ZZmxUTam38bvWoe42P+6pyJoEyeM6fU
+         pTJInfa7dLSAFjCGk+KDwZZERab5im+RPb6YwfOjSJEA4g8ciCpOPW9PlUgU/7cBFHxO
+         KxHcRB+FiPFoekRok3JeCD74vJlqUlgDu+Iwlt8u/yTHx0a2rcP4vC7aF1DbpJTBhMAw
+         FHpg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
+        fh=Nxdk6RGWKEIFTOTt2BXXTIiSYHF4BN2IIVoDWu1Z90U=;
+        b=E68+3Uz4O1QHuihBjwOCjwBzwI3lEwauqcDv6r3fP8XnD6SZIGpr0OGaQOdDMYdJ6O
+         +qeOQQVJC0y+PoEofxpHd76/m/RE/Zhl86WoyLSHTOERdwYN+daRyFEORYz7e4rzfB0V
+         wdX+3pDBbaD9vW4xZxFDjC1mAUXjy0k6Z8wDobsEORKqNijYHzI1p/a5YMAcPTxSI+WU
+         F4Vepv3oeFOTf9bw3ycUweRaMu3n+RM4Aq8UlzcMCH2d18cFcjdgNlK8np1rkEdF3N9i
+         IzeKK1sO+rFAkBDqa2ePBrsXrKLKxT+PiZ4pzk2/wZSghyljNsqVP6V8GL64OJFvlI9V
+         P+4Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797505449; x=1798110249; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
+        b=HAMMzMjG8ErpS/guqDxNCq1kMa4oV3JRIcHqE7WH5jpZ7lOJ1APh/uH+VrcQBg/f9B
+         4ZWOZedvPvcJr/N0KWQhVrT3WFagihaDi0uN6dCZ4tCmv4ltpIaBVq3CXln3DFho99mg
+         H1fKsoVhmjDjVmI4B0Mj77RveuZp9LOO804vZhiMyOlFDlysBiGQbKdlc2h6uoGPa2//
+         aQw5mCaj3Lp0jRI7Gk6sUGQx+44mpCI29Jx4O1+ldOf/EOA6hPSXUlMES01F0I4fCWae
+         I+LqoYMegDTMRvvkl6t6PXV4HWWo6xfINSybbTlifphWzNWTIJhgcYWCzs0tv1r7Q94W
+         4M5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797505449; x=1798110249;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BdtgN/8B5JQw2sfsebtJGKC7UwnZ8lc6E1I7E9sNA+0=;
+        b=dGUBHG+NxoyOWGYGISS8QQ31unKdhTYe2+R3CiqiVgdyTSBxmBvDmx9/d0820JMeiO
+         S2xRqLNKc+dF8Y5jbE3QJk7XHfYLI8BXfDWFFXxSWg47GwhZZXhzarjMbEEptd2rYFp8
+         em4GOidIKACnkhOMYapYGYKYPVz6+AxbFlGUHXN0QWVERt4nnaL1tc8IgFx3mUUeRR3m
+         GNfa+nL+AVHPfn9ME5CVIwuiXKQMWXYSnW8LP000OrX6SJUTuGYRr5WQcbAaEeGSaETM
+         p+kh0olhT/rthl7klGKFkb/iC7sHqbMpG0Ze62syB+fwryM3ElcX0IVkaxoN3775MTu+
+         LN5w==
+X-Forwarded-Encrypted: i=1; AL+hErHB9NJlHNXTC9+GveqMgxjrdoPcTXhnBqS0Zh7bF4nMk+fp4fYqHpPoAScvmdryLEoN0yIYG/fzTchiqy+UR8Em@lists.infradead.org
+X-Gm-Message-State: AB4q+uFiKjv3mJVzUIJ9IjQuBFidNXSLPQZuVooSYSCbOqZCgTzqz8ZN
+	39sFI3ToQXVLIc1NSS8rShDgA6u6taTr61bxIS1c5bAueTqP/KM2QRDoBcSfWXCLIKL2cTaZz0G
+	o1BRR6QqJC+BNwMYZIapE08INK/W9U5kIOUCDRzUNffRYFayO5UzQKSwBMpA4KkzzJ+tHU03oN9
+	fzcCxxdc5qTGWQMqVoafKNhNulRCH8tPnwOx3N10u5LfqXMPY7RLl9
+X-Gm-Gg: AZFdTZct2Lzg04LKWFwRqKDB9LEtJRYVdIEDXhy8WR+W9wPKJtBdzHp6S5aSAAuk/EP
+	MeLqu9RGok/22Sw3bfB065nbk1WMrfl/NjC7deohVpye4WHUuG0IXiPtudiZicJa+9BnXJnjZiF
+	sBS/7xgZkqf0mr7vp0LAsc0T76eOIeA/c7M7g5m6cfdNHngyLcdLEMZtgobPqBgL0+Infd
+X-Received: by 2002:a05:6a21:8a93:b0:428:72fd:63e6 with SMTP id adf61e73a8af0-429e58fd8fbmr1718775637.4.1797505448889;
+        Thu, 17 Dec 2026 03:04:08 -0800 (PST)
+X-Received: by 2002:a05:6a21:8a93:b0:428:72fd:63e6 with SMTP id
+ adf61e73a8af0-429e58fd8fbmr1718754637.4.1797505448415; Thu, 17 Dec 2026
+ 03:04:08 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204140732.31223-7-jszhang@kernel.org>
+References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
+ <CAPx+jO8w4cBoG8Unu4fBZi-HZ14t+2gD1PpWc2hbP0yX5pjqmw@mail.gmail.com> <DNMIQF7HZ6IJ.2VVVDCVPCXM5@kernel.org>
+In-Reply-To: <DNMIQF7HZ6IJ.2VVVDCVPCXM5@kernel.org>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Thu, 17 Dec 2026 12:03:56 +0100
+X-Gm-Features: Aa3M54onpF-dFiyDy-AIWORoT_Ti4qQg5Ne7pXWyie1oi3OlACyfcwXZoXgaKxA
+Message-ID: <CAPx+jO80mWVdA_i65sb15DhrLh=2TLq7KcNEqsbbeOc2=euaKA@mail.gmail.com>
+Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
+To: Danilo Krummrich <dakr@kernel.org>
+Cc: Johan Hovold <johan@kernel.org>, Saravana Kannan <saravanak@kernel.org>,
+        "Rafael J . Wysocki" <rafael@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        driver-core@lists.linux.dev, Geert Uytterhoeven <geert@kernel.org>,
+        Brian Masney <bmasney@redhat.com>, linux-pm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=NrhE4MdJ c=1 sm=1 tr=0 ts=6b23c1aa cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8
+ a=MBQc39Y7Z1S76KaSq8cA:9 a=QEXdDO2ut3YA:10 a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-ORIG-GUID: BF6WvorAhByJaPkoskT3sF09VD89-xqJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX+kUlHqH5efiI
+ iI3zHUFBo9HTgXcJ+jlcTB5drnD1V2+a5QZGk2Pyxhjmbr8J7Mwfdwcg5roGrXhmiEa4iOQ/qXN
+ +6bDZdKBKX5KuxLtWoRdmYgLNVzo1DQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA0MiBTYWx0ZWRfX1Vp9S5c4Owr1
+ 0LJYtxzVfdjp32kAxLadANI0OiMN/o27EqCPGJOm1q2hZEnsGVGtv9E0qnoY31nErmOvper9MgV
+ jXhSAGVXjHMnVwy5Qkhhf2wmcLF42zQ2qoiKK2QeMwZ7/hu18gPSLm69+hfyrX64sMR8PPXUKJk
+ /7kuw7mm9B3eW0zTBgndixDIRpKro9OGVSs2uwn+se6WgiDvmUbeM4bsI5jSxZFXtyOCdnqh29u
+ OTeSLxcQNsuqX+YG6avdshMzNPd80O3+HWwugDILVMTIxfz8yI+SYPZrMBVidVhVW5OZzjUFnBJ
+ X4iDriDCQ8cI0bPZx4erGr52iWcF6YSbbZ/Dv7hHOicM1p/zOofQgXlbgSpO7J85FLTmMcqzqUw
+ LLWaLn0qbcMPvfHqqDluuuQeGsY9DIWMaVxXLi0BmWJZJOqwErjxillTRqkaNusaryYur1XjBX0
+ yJCt1NjcM/dyAZazxoA==
+X-Proofpoint-GUID: BF6WvorAhByJaPkoskT3sF09VD89-xqJ
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 malwarescore=0 impostorscore=0 suspectscore=0
+ lowpriorityscore=0 bulkscore=0 adultscore=0 clxscore=1015 phishscore=0
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612170042
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_110416_374706_A09943E6 
+X-CRM114-Status: GOOD (  23.86  )
+X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,182 +183,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---- checkpatch.pl (4 issues) ---
-Line 125: WARNING: DT compatible string "syna,sl2610-soc-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
-Line 126: WARNING: DT compatible string "syna,sl2610-mcu-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
-Line 127: WARNING: DT compatible string "syna,sl2610-avio-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
-Line 128: WARNING: DT compatible string "syna,sl2610-cpu-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
-----------------------------------
-
-On Fri, 04 Dec 2026, Jisheng Zhang wrote:
-
-Please review, explain or fix the Sashiko review(s).
-If this is a set, this request includes the other patches too.
-
-> Create the clock, reset and pin controller platform devices implemented
-> by each SL2610 system control block. Select the appropriate MFD cells
-> from per-block compatible data while keeping register access available
-> through the shared syscon.
+On Wed, Dec 16, 2026 at 11:42=E2=80=AFPM Danilo Krummrich <dakr@kernel.org>=
+ wrote:
 >
-> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
-> ---
->  drivers/mfd/Kconfig         | 16 +++++++
->  drivers/mfd/Makefile        |  1 +
->  drivers/mfd/sl2610-syscon.c | 84 +++++++++++++++++++++++++++++++++++++
->  3 files changed, 101 insertions(+)
->  create mode 100644 drivers/mfd/sl2610-syscon.c
+> On Wed Dec 16, 2026 at 4:31 PM CET, Ulf Hansson wrote:
+> > On Wed, Dec 9, 2026 at 2:25=E2=80=AFPM Ulf Hansson <ulf.hansson@oss.qua=
+lcomm.com> wrote:
+> >> Ulf Hansson (2):
+> >>   driver core: Fix race between sync_list flush and driver cleanup
 >
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 87ed55c155f0..687012727bb5 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -1656,6 +1656,22 @@ config MFD_SUN6I_PRCM
->  	  in the A31, A23, and A33 SoCs. Other Allwinner SoCs contain similar
->  	  hardware, but they do not use this driver.
+> I think this patch intermediately introduces a potential UAF in
+> device_links_driver_cleanup() because it introduces a path that can reach=
+ the
+> dangling entry fixed by the subsequent patch below, which seems a bit
+> unfortunate.
 >
-> +config MFD_SL2610_SYSCON
-> +	tristate "Synaptics SL2610 system controller"
-> +	depends on ARCH_BERLIN || COMPILE_TEST
-> +	depends on OF && HAS_IOMEM
-> +	select MFD_CORE
-> +	select MFD_SYSCON
-> +	help
-> +	  Support the global and control register blocks on Synaptics SL2610
-> +	  SoCs. This creates devices for the clock, reset and pin controllers
-> +	  provided by each register block.
-> +
-> +	  Say Y here to enable access to these functions on SL2610 systems.
-> +
-> +	  To compile this driver as a module, choose M here: the module will be
-> +	  called sl2610-syscon.
-> +
->  config MFD_SYSCON
->  	bool "System Controller Register R/W Based on Regmap"
->  	select REGMAP_MMIO
-> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-> index f8101d2a9ce9..7807d98c169f 100644
-> --- a/drivers/mfd/Makefile
-> +++ b/drivers/mfd/Makefile
-> @@ -239,6 +239,7 @@ sec-core-objs			:= sec-common.o sec-irq.o
->  obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
->  obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
->  obj-$(CONFIG_MFD_SEC_I2C)	+= sec-i2c.o
-> +obj-$(CONFIG_MFD_SL2610_SYSCON)	+= sl2610-syscon.o
->  obj-$(CONFIG_MFD_SYSCON)	+= syscon.o
->  obj-$(CONFIG_MFD_LM3533)	+= lm3533-core.o lm3533-ctrlbank.o
->  obj-$(CONFIG_MFD_VEXPRESS_SYSREG)	+= vexpress-sysreg.o
-> diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
-> new file mode 100644
-> index 000000000000..c6fc2955ac0d
-> --- /dev/null
-> +++ b/drivers/mfd/sl2610-syscon.c
-> @@ -0,0 +1,84 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (C) 2026 Synaptics Incorporated
-> + */
-> +
-> +#include <linux/mfd/core.h>
-> +#include <linux/module.h>
-> +#include <linux/of.h>
-> +#include <linux/platform_device.h>
-> +
-> +struct sl2610_syscon_data {
-> +	const struct mfd_cell *cells;
-> +	unsigned int num_cells;
-> +};
-> +
-> +static const struct mfd_cell sl2610_soc_cells[] = {
-> +	MFD_CELL_NAME("sl2610-soc-clk"),
-> +	MFD_CELL_NAME("sl2610-soc-reset"),
-> +	MFD_CELL_NAME("sl2610-soc-pinctrl"),
-> +};
-> +
-> +static const struct mfd_cell sl2610_mcu_cells[] = {
-> +	MFD_CELL_NAME("sl2610-mcu-clk"),
-> +	MFD_CELL_NAME("sl2610-mcu-reset"),
-> +	MFD_CELL_NAME("sl2610-mcu-pinctrl"),
-> +};
-> +
-> +static const struct mfd_cell sl2610_avio_cells[] = {
-> +	MFD_CELL_NAME("sl2610-avio-clk"),
-> +};
-> +
-> +static const struct mfd_cell sl2610_cpu_cells[] = {
-> +	MFD_CELL_NAME("sl2610-cpu-clk"),
-> +};
-> +
-> +static const struct sl2610_syscon_data sl2610_soc_data = {
-> +	.cells = sl2610_soc_cells,
-> +	.num_cells = ARRAY_SIZE(sl2610_soc_cells),
-> +};
-> +
-> +static const struct sl2610_syscon_data sl2610_mcu_data = {
-> +	.cells = sl2610_mcu_cells,
-> +	.num_cells = ARRAY_SIZE(sl2610_mcu_cells),
-> +};
-> +
-> +static const struct sl2610_syscon_data sl2610_avio_data = {
-> +	.cells = sl2610_avio_cells,
-> +	.num_cells = ARRAY_SIZE(sl2610_avio_cells),
-> +};
-> +
-> +static const struct sl2610_syscon_data sl2610_cpu_data = {
-> +	.cells = sl2610_cpu_cells,
-> +	.num_cells = ARRAY_SIZE(sl2610_cpu_cells),
-> +};
-> +
-> +static int sl2610_syscon_probe(struct platform_device *pdev)
-> +{
-> +	const struct sl2610_syscon_data *data = device_get_match_data(&pdev->dev);
-> +
-> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
-> +				    data->cells, data->num_cells, NULL, 0, NULL);
-
-This driver does essentially nothing.  Have you considered simple-mfd or
-devm_of_platform_populate() from somewhere more appropriate?
-
-> +}
-> +
-> +static const struct of_device_id sl2610_syscon_of_match[] = {
-> +	{ .compatible = "syna,sl2610-soc-syscon", .data = &sl2610_soc_data },
-> +	{ .compatible = "syna,sl2610-mcu-syscon", .data = &sl2610_mcu_data },
-> +	{ .compatible = "syna,sl2610-avio-syscon", .data = &sl2610_avio_data },
-> +	{ .compatible = "syna,sl2610-cpu-syscon", .data = &sl2610_cpu_data },
-> +	{ }
-
-As Sashiko said, we do not allow data from one registration mechanism
-(MFD) to be piped through another (OF).  Could we pass through enum
-identifiers and match on those in a switch() statement in probe()
-instead?
-
-> +};
-> +MODULE_DEVICE_TABLE(of, sl2610_syscon_of_match);
-> +
-> +static struct platform_driver sl2610_syscon_driver = {
-> +	.probe = sl2610_syscon_probe,
-> +	.driver = {
-> +		.name = "sl2610-syscon",
-> +		.of_match_table = sl2610_syscon_of_match,
-> +	},
-> +};
-> +module_platform_driver(sl2610_syscon_driver);
-> +
-> +MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
-> +MODULE_DESCRIPTION("Synaptics SL2610 system controller");
-> +MODULE_LICENSE("GPL");
-> -- 
-> 2.55.0
+> >>   driver core: Fix use-after-free for devs in the deferred_sync list
 >
+> That said, it appears to me that simply flipping the order of the two pat=
+ches
+> does the trick.
+>
+> In fact, this seems even cleaner since we now introduce the helper straig=
+ht away
+> and simply reuse it in the subsequent patch.
+>
+> > Danilo, would it be possible to pick this for v7.5? There is no need
+> > to queue this for fixes for v7.4 in my opinion.
+>
+> I applied it with the order flipped, please let me know if there are any
+> concerns with this.
 
--- 
-Lee Jones
+Makes sense to me, thanks for helping out!
+
+Kind regards
+Uffe
 
