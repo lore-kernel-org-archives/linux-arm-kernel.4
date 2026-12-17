@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F64B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:56:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB41606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y84ZPTeD;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnJBJDC8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZWxScXr/;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IUgEYjsd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=oJvAHbeeXex0zDLPUwcxlCXNJPy7OSWyXbodUNLPsXY=; b=Y84ZPTeDSgg/BX
-	xh0j94vwUyK03CPdUxBJHOpQlJIb9p4kBd2NANTCYslkRg+MsI3LJBcHFEd2yh/vV9qxI11JLnZZq
-	srDGy0AyPp2zSs2FACz98m598CHSYf4QzYA+upojIFGWClKMCrbMZRpCH/t+dxEIiNajt0mZJtZKX
-	+/xqZDS2f9y+zcJx0oPy/eGzx6Rf0CxeayBLnzWc+e4UsoZdZiOO4M+c/htk3mxzWnj6vnx7/4Lxs
-	PfQAjTZVPjeCQBrChEG8bhHl+mlnlhMwLMHDUIsRidJiBZOARshDVpph6yke78Q3Z/NCoa8/0Rxw9
-	rm54LCb2DBA27i7DUy3w==;
+	List-Owner; bh=ew1OfpINc4eumwVppcu6XX3tGmYOP/mX4dLJKpAxjWk=; b=ZWxScXr/QO5rNT
+	sfOIV91q4wKvZdSQrMwZPZ6/GvjnCtEHjtIXbi+LEInJ53StZjO5IsGockZNgMLP+SW9kJeP+CUXo
+	TeZ96jjPlUXsOpC1Q75wM13bmMWi2jjEbiabqvpzN1mJ8frooiyUOZ7yGc21wJ9JFQ9qlqJFnOMiL
+	VfIh0HCH2fDj7BZGvt/BnVrZIpjqfoqK/HG3xaSOnHK3HexJ1dGpBZPH2QWq6G+Acaf75qx2ou7lk
+	h1GDpqey6qscrdEhhFL4q6Sm5WCkeQpX3ZxXwsz03pSgGOIRcsaax/qhPDClgYG9RY95c1Zn51a3D
+	mF2dqCX94sDbENgHoqAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8DW-0000000GJhp-0O5r;
-	Thu, 17 Dec 2026 09:56:06 +0000
+	id 1xe8Dk-0000000GJmg-19cT;
+	Thu, 17 Dec 2026 09:56:20 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BP-0000000GIOi-0vOS;
-	Thu, 17 Dec 2026 09:53:56 +0000
+	id 1xe8BR-0000000GIQO-3V9j;
+	Thu, 17 Dec 2026 09:53:59 +0000
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B85261716;
-	Thu, 17 Dec 2026 10:51:02 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5787C1D0C;
+	Thu, 17 Dec 2026 10:51:05 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501063;
-	bh=TpfzHVA4QljoNLLq9uKUa4cvfX8yDEaF0vmvNbhPcKc=;
+	s=mail; t=1797501066;
+	bh=JWufEN8Ac+RVKpJYb1SNivuqOXXjA/MMif73JeBLAAc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=UnJBJDC8t3tbihMzRW0d0GniAtTnomvG66oLdm6bSzRnek3tGog+ozyt5+3MnhpJl
-	 pGmn/v/dNnPSjM68Wqq89B1Ge1IEipPJD1SH3aRzc8Wf1gElsoXCgViZtPaA9lGlxi
-	 ZIfFiFm4OTRmLiY6p06sP4nHN/UhYX018l17YBMw=
+	b=IUgEYjsd52t+S1mZr4R1Q/sDkiF/eGPpZMLwW+bmIzwGmJ3s1L8C7XwpzmXLrqB5F
+	 Bitw4Hfg8Brj2KbL63w5qSWAeL6QnMvVhe1rutI8dLZpV3M6kCwUGx+yxF0z6K2jgT
+	 0dB2p17dw9frBiACU4BMvSOSxhmEAE9rL/8ylGvo=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:30 +0100
-Subject: [PATCH v3 17/24] media: v4l2-subdev: Get state from context
+Date: Thu, 17 Dec 2026 10:53:32 +0100
+Subject: [PATCH v3 19/24] media: mc-entity: Add link_validate_context
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-17-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-19-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -73,26 +73,26 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1834;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3554;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=TpfzHVA4QljoNLLq9uKUa4cvfX8yDEaF0vmvNbhPcKc=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZ8ae45XCI3rg1pXXLbGpdE95TCYAN5BCyg
- pZXTGt8mDCJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
- PJxZD/9Uxl4wKO+2pt1PwU3n3FBN6XDkTCGI2DvqcWoWJbpCbp/KQTy2ubUj48IMSIm2SxmPUNf
- TN3gSXFqLIK7R3jn64rzsghAj1mLDsLT2bfXv0hsZvMIjM7hgkusPuAbQARUfYQCatD+4c5DMXn
- YmT/PjnWJc0TbtZQaaiUlx8eSXrZQNRdvQckeiXQU5tpYulMsfjQBH1WMihJxw21sMkYnlbmTcf
- jf/sOFm97C28QJJdsMGfibURLjdlWpqhucLWKzEx0qR/OPwXtxEIQ+oAnqCwgFeklzvm+FZuvDa
- aXwk6sEgaLBUdYqurZ7o1GIKKCpvC8a8u3kysnFVCZnRnKIw/lCtoTawxCH0WsjNd2+bid1d/SS
- in3PSNQyYpUV1ieyS4Jt7Wr0grj5jsk5kwm2BvVHMB4EnDfYE5Zhyer1PdE9O+5Jw+gyPpikHWG
- VmU5UWlsLnx35g9dq7C+5XfMXsVClvS4kEK1KwRf/UbsQzI0c3Ev0k32hQ787YenUt5E7QIb7cB
- xEJMIh4UiRm05CaCjwl8sYHZl6mPCY+F9qR4+zt9l5rcCRBe7053bi1eHGoEFwV+duh1r/sFSna
- qTwGRw0uWxGtanOg93gM5QPoUuyTPIHzDtEirOgGkf4zBYB+IVW+okCSyBHXw2pVo9Gp2tl1zG0
- nlUXEoe7rdIfIwg==
+ bh=JWufEN8Ac+RVKpJYb1SNivuqOXXjA/MMif73JeBLAAc=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZVt4kRd16bzYgYHI1VE8+YQNF4Sgxh9ezZ
+ xUaMA7P4/iJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
+ PMN7EACg/3Em2NpQJ05Wui7qNfxTy2dvCpYsGEKInoYNjstEW5xqDtyI0Iou4gs1NpjujAzFbsv
+ qhmN8C1T2NRSG9Lxt+XV3ixn/mxrkAKTtlDz2KJtVXL7XwtMXDww2QAE2g4HJSUIbAHK5tG2kwh
+ sqe0PBkwn9UBljPGWrt5YjfOU9fDk47iLa56KhhlYKrm9pAkRS2RSZuTXypAy5/0Rrzy04XV56+
+ 3kH2YterT5cnor4mQpGcW36dIDihU77sZbpLK53dcJIwc3mzPKa6crjrUI9TdwdMV5Ww1/yDj0j
+ DJlR70vTlBiHdhyQsSKEXL4jllLHZmjtW9cXYQ4VwcY2RoWO0GDoDZi6O06154Qr2Z38bzjZOxg
+ 5Dte1tvq6OmE1MlfZmHtqayeXR+qAD9Z2aR+1zM93skSwDCp8I9mn74TwohlYUN6YjBLTn6934I
+ bt5vl8UFwqA6hJuBH8e41kRS0cjvKNtNvkLK1V21F3QwNhZGz+FHXh3BZQl4BVb6Gyzi27ZgU63
+ sReU7guwad+GiXC/XKRM1/9jFqfdwselD4VZWOMBU76qbuylTsgjWjxlY7DVSkAbv04snn8eenr
+ f/NxyLJtcCr8KdJnFHIKuoNNH+6hqmkePODHskyQOlTbKkM1RLkHsdhQb2EYXYE/ptdF4duOITe
+ aX+90/r1Y91FYyQ==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015355_453439_3D3EAB85 
-X-CRM114-Status: GOOD (  12.87  )
+X-CRM114-CacheID: sfid-20261217_015358_032675_D1507617 
+X-CRM114-Status: GOOD (  12.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,51 +112,92 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The V4L2 subdev ioctl handler retrieves the correct subdev
-state inspecting the 'which' field of the ioctl argument.
-
-So far the subdev state either come from the file handle in case of
-V4L2_SUBDEV_FORMAT_TRY or from the active state stored in the subdev
-directly in case of V4L2_SUBDEV_FORMAT_ACTIVE.
-
-With the introduction of multi-contexts support, there will be a subdev
-state associated to each bound context. If we have a valid context,
-use the state from there in case of V4L2_SUBDEV_FORMAT_ACTIVE, and
-default to the subdev active state in case the context is not valid.
+Add an 'override' of the link_validate() media entity operation that
+accepts a media_device_context as second argument to allow entities
+to validate the link state in the provided media_device context.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-subdev.c | 17 ++++++++++++++---
- 1 file changed, 14 insertions(+), 3 deletions(-)
+ drivers/media/mc/mc-entity.c | 23 +++++++++++++++++++----
+ include/media/media-entity.h |  6 ++++++
+ 2 files changed, 25 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index 3f94928098de..decee0aeb6e6 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -783,9 +783,20 @@ subdev_ioctl_get_state(struct v4l2_subdev *sd, struct v4l2_subdev_fh *subdev_fh,
- 		break;
- 	}
+diff --git a/drivers/media/mc/mc-entity.c b/drivers/media/mc/mc-entity.c
+index eb94430082c2..cf413afbe9fd 100644
+--- a/drivers/media/mc/mc-entity.c
++++ b/drivers/media/mc/mc-entity.c
+@@ -888,6 +888,8 @@ __media_pipeline_start_context(struct media_pad *origin,
+ 		 * the connected sink pad to avoid duplicating checks.
+ 		 */
+ 		for_each_media_entity_data_link(entity, link) {
++			const struct media_entity_operations *ops;
++
+ 			/* Skip links unrelated to the current pad. */
+ 			if (link->sink != pad && link->source != pad)
+ 				continue;
+@@ -906,13 +908,23 @@ __media_pipeline_start_context(struct media_pad *origin,
+ 			if (link->sink != pad)
+ 				continue;
  
--	return which == V4L2_SUBDEV_FORMAT_TRY ?
--			     subdev_fh->state :
--			     v4l2_subdev_get_unlocked_active_state(sd);
-+	/*
-+	 * If which is FORMAT_TRY return the state stored in the file handle.
-+	 * If a context has been allocated because the subdev has been bound
-+	 * then return the state stored in the context. Otherwise default to the
-+	 * subdevice active state.
-+	 */
-+
-+	if (which == V4L2_SUBDEV_FORMAT_TRY)
-+		return subdev_fh->state;
-+
-+	if (subdev_fh->context)
-+		return v4l2_subdev_get_unlocked_active_state(subdev_fh->context);
-+
-+	return v4l2_subdev_get_unlocked_active_state(sd);
- }
+-			if (!entity->ops || !entity->ops->link_validate)
++			ops = entity->ops;
++			if (!ops || (!ops->link_validate &&
++				     !ops->link_validate_context))
+ 				continue;
  
- static void v4l2_subdev_copy_routes(struct v4l2_subdev_routing *routing,
+-			ret = entity->ops->link_validate(link);
++			if (mdev_context && ops->link_validate_context)
++				ret = ops->link_validate_context(link,
++								 mdev_context);
++			else
++				ret = entity->ops->link_validate(link);
++
+ 			if (ret) {
+ 				dev_dbg(mdev->dev,
+-					"Link '%s':%u -> '%s':%u failed validation: %d\n",
++					"%sink '%s':%u -> '%s':%u failed validation: %d\n",
++					(mdev_context &&
++					 ops->link_validate_context) ?
++					"Context l" : "L",
+ 					link->source->entity->name,
+ 					link->source->index,
+ 					link->sink->entity->name,
+@@ -921,7 +933,10 @@ __media_pipeline_start_context(struct media_pad *origin,
+ 			}
+ 
+ 			dev_dbg(mdev->dev,
+-				"Link '%s':%u -> '%s':%u is valid\n",
++				"%sink '%s':%u -> '%s':%u is valid\n",
++				(mdev_context &&
++				 ops->link_validate_context) ?
++				"Context l" : "L",
+ 				link->source->entity->name,
+ 				link->source->index,
+ 				link->sink->entity->name,
+diff --git a/include/media/media-entity.h b/include/media/media-entity.h
+index 7ce1e95ffbc2..101d02d5b79f 100644
+--- a/include/media/media-entity.h
++++ b/include/media/media-entity.h
+@@ -294,6 +294,10 @@ struct media_entity_context {
+  * @link_validate:	Return whether a link is valid from the entity point of
+  *			view. The media_pipeline_start() function
+  *			validates all links by calling this operation. Optional.
++ * @link_validate_context: Return whether a link is valid from the entity
++ *			context point of view. The
++ *			media_pipeline_start_context() function validates all
++ *			links calling this operation. Optional.
+  * @has_pad_interdep:	Return whether two pads of the entity are
+  *			interdependent. If two pads are interdependent they are
+  *			part of the same pipeline and enabling one of the pads
+@@ -334,6 +338,8 @@ struct media_entity_operations {
+ 			  const struct media_pad *local,
+ 			  const struct media_pad *remote, u32 flags);
+ 	int (*link_validate)(struct media_link *link);
++	int (*link_validate_context)(struct media_link *link,
++				     struct media_device_context *mdev_context);
+ 	bool (*has_pad_interdep)(struct media_entity *entity, unsigned int pad0,
+ 				 unsigned int pad1);
+ 	int (*alloc_context)(struct media_entity *entity,
 
 -- 
 2.56.1
