@@ -2,107 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78A03606A32C
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:45:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AAA1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:45:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HvgmJMgT;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E/gWsRLG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jYD2gXeg;
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=n+QZc+j+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:CC:Subject:Message-ID:Date:Content-Type:Content-Transfer-Encoding:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=; b=HvgmJMgTwvll0C
-	I7FFt+qq24XSOJ7ZKiZVcDUCtpiOMEapkhmYquMT2LZOCFvaLR0rok2XPzmBSr+Bgm8pE1dJCiDVc
-	BYf/hShT9jWMiX8ZEyJMMTVlfpbN6U8FbHpw7xZGEDNGuwNJhr90Se+1/70Npyz0ocSr1+6copxRj
-	gv7M+292detdLtTwzcK56/FJySHTMouaiH9LrudY+2eUgwAtWY9POaBYoTwl+pveT0oiRJo3fpoRc
-	H1KIsCtjxA1oF7/pBJurHCovW4NMPB8bDvnrJBp+6/le7PYdW3taxQbScfdPgHgy+zdIhSmSDg1SF
-	3JT5sbq7pAOxd/ZDfGpw==;
+	List-Owner; bh=zK+9ymJvUx2eTa3D6kNme8v0qAJYXuLGG879f1gEsto=; b=jYD2gXeg8F4J+6
+	vdAY1wQtH0d7IBoX/ylL3qx6TttDwXdXjOndp5EQMKMDBb4TPhZzEKDUeHeDRJLk8NEypWw56w7Fl
+	82AaUOlhNL7XVnAva8V6SB+FTNsUhR8Y99290ogwjspW5STSnMbPBW40BHrrq1Msy1VMu5ikMHTgV
+	t06NKoUccaF83RlYLIY3SVbuQvRVh/6nB4Igjc5Fc8eVs2JQ2NO+vJ7ZSAebyT940Rr7LOEfNE1An
+	RvGSQqTY4VhaE8QYiMJ8okQkNBomclBgnxxloplFlg8dKePDeOFtCvAhfFSnmaS3I4Y2c7H67fsnz
+	EWieh1foHY4gtPDYIulg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe83F-0000000GGQr-2Vft;
-	Thu, 17 Dec 2026 09:45:31 +0000
-Received: from mail-pg1-x52e.google.com ([2607:f8b0:4864:20::52e])
+	id 1xe83c-0000000GGUk-2HCA;
+	Thu, 17 Dec 2026 09:45:52 +0000
+Received: from esa.microchip.iphmx.com ([68.232.153.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe838-0000000GGQJ-24FE
+	id 1xe83Y-0000000GGTl-3bTZ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 09:45:26 +0000
-Received: by mail-pg1-x52e.google.com with SMTP id 41be03b00d2f7-ce1b586179dso325303a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 01:45:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797500721; x=1798105521; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
-        b=E/gWsRLGQaSEuGg7FEzmESImdVcVJzLHdE8LDqhfWFykd5BR13xEe3EwFuuhv59AIZ
-         XD4ST9VUY7/64M5weFHJTcvBOlGtetmkwBbt+vp0IRwVh30XCF9eRFylOfmMTMc+ojDG
-         DG9u28gO+P6YfLYKz7QWHtaYuOkZdyOlo48KmI8BL1xP6o5bjSKBBMsYDbUAaihBPx7j
-         G/NbvMPnHQ+McJxWr2qRYfOmOklUSu1KOQ4VEHecef2yT1CqTrUFY3/rjI7IY9jcTmnb
-         OUq9j1kMgyWAsHKpIBLZMawV6SAVIVbCggKhR3uKmpuYc/7qMc93rw0HsARSNoFF8vzA
-         I3bQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797500721; x=1798105521;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=diCSJLjckNQr7kuJJiBZf8Y+OBlv5Eu1GSxOejORq0U=;
-        b=FN6laEcSHVxQbFzbQK8dHIFbSA2zXm4/+Y92AHcEv254EtbZsrbJxmGlynJxTfjUz3
-         RF0J6vfAdqXmL9y1cVP1Qjig2s1O+Zr3eGMMILkh9TVWlFbjQ20RzcxJ0TFIsKOsYnok
-         H3kG0yiSwMOvfZOHhl1xSswRXe47MKWSPcyhfVp08qCoHaJRq5YjdIDUpFxa5M0aPPbp
-         09EvoHq/P3S1GFBVaKUbG1pJLWDMWW2i53GuevU26JDPeqmOjedX9H3408mRvDY+jFV1
-         pWzRvr0NoJfYkAn/8XT46VYGKrGQmd0Es90oD6O/aIRqwvvwoBr17V3DHVA68t1Ex0QA
-         dZ5g==
-X-Forwarded-Encrypted: i=1; AL+hErHIJxiiZnq7sH3QRJdKSD/A2WCkS+A82mMbMBJIBYDhYZHKgb5NPNJGkRlijuD9YLzu+vv28dJMmzAW/csOrOQj@lists.infradead.org
-X-Gm-Message-State: AB4q+uHGdRi4AJ5DgUvlF+VsAxpEkpC4i3fPAc1o9wvZRUL3v/XKOVgk
-	wlBqTf3Hnlk0eSMSAGDyMmIrl9x9ARjtoIvKGKJLIZBsUOBCV9Ne9k3t
-X-Gm-Gg: AZFdTZclrLSSN4gv88Yd8CzMwoZ6ePaai/V6vW45sILTXiPQ++Nyffo8ZAfd9fwUFWI
-	Q+HrBNlR0PSLDojOlzUwhdE5T6rDwSpp0UH399I6CA8+lktz60DK64areky1+3qO43uh7rpP2hg
-	qiYTI01iINIkSfG/B/paDxBAMAqxgbZ6lCHTAa/VBSQP76lucxBFTcoZy0yzmv7+g3Rz3/CgkqJ
-	rjsd71QS/5DJdtEFfMw3WZT1p+ucpMELcK+k9P11D8aAMZ1oIb8vt6P0ILVH6dgZReaYloHin6J
-	Cn7J095okVTmLC30D7WZ4FL6yZmuAeQEOCbPIMxxFvDraOBw/+5IexWyWR6acwKYRCxMHZW2I3H
-	vGrc+BQLzmA74zw7hUGD/ESEw+BdOAFSPKsd9Ldz7pFzU0Zhf0gL6fPQhxhmM0SyMogqPl+ypPr
-	dedkIKeKVUifQwoSSc27rvGbHjiobMBjpNUOlA9hFW/Ruo9QOB2zNCYBo+91v+oNq+R0tG7tHDM
-	fbvMFNdBh/BeRbrl41+Le4MZ+X27DD4fu2GWutxWcG37dFTJ1GdRkdanGbV8wQhfbw3YBtibN3A
-	aLk965eZw2TteZOJNXw7JCw97stfjI8Ry4/gEgCWUA+Uy51N79PnvAjpjBsaUPDe525CzJ4cVkT
-	FmZC9A9jgAbgE26/rh1mW02IoKiJxjUKR0St56E8ELC31wQ==
-X-Received: by 2002:a17:90b:4a87:b0:3b9:5105:634c with SMTP id 98e67ed59e1d1-3b970179edbmr699396a91.28.1797500721371;
-        Thu, 17 Dec 2026 01:45:21 -0800 (PST)
-Received: from ?IPV6:2001:fb1:d9:ff42:b9fb:663b:514f:bfcf? ([2001:fb1:d9:ff42:b9fb:663b:514f:bfcf])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef7e7sm15499506a91.13.2026.12.17.01.45.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 01:45:20 -0800 (PST)
-Message-ID: <f625f0f1-2d3c-4340-b4e4-4ca9dbefe860@gmail.com>
-Date: Thu, 17 Dec 2026 16:45:15 +0700
+	Thu, 17 Dec 2026 09:45:51 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1797500758; x=1829036758;
+  h=mime-version:content-transfer-encoding:date:message-id:
+   subject:cc:from:to:references:in-reply-to;
+  bh=nNw6xsX4xw5Gdmjrq5H4J23B1nKdObBzwcOanuVXcIU=;
+  b=n+QZc+j+UuKl2dn3iSMe7AYl908u7QkkTniHO7zndgU1lm95gMkUdoD1
+   iBzVuKl8g4ZMjfd8pelOVnuDqNSM6Meg9/pySjZnVxy9iVmFhGGC7ZFvU
+   N7dMkuAqzeFImZn6vMAtdy48fb4bR32VOAbTFsSEDOtzN5k+UXv/rE4yx
+   0uALFBQS6wWrMhY4bmlv0LXVNjZjJSbCcGgzDj+Dx5NEEFnOt5a1DVBt6
+   zozbCksZViF4CATFsS7db4rcSCNtOR6Qm9EpJzpPism/fQwmc1nQJOmxa
+   3vLhwVJFOS4lqdD/tXBesTS6QIHppyxghFQWJoTHxCqxor+27nSKLcasD
+   Q==;
+X-CSE-ConnectionGUID: RWGhlsB9QpK1Yka3fZ2heA==
+X-CSE-MsgGUID: KwVoi0CHTDO/vz33v+PgGw==
+X-IronPort-AV: E=Sophos;i="6.29,107,1794898800"; 
+   d="scan'208";a="79085558"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 17 Dec 2026 02:45:57 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.85.151) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Thu, 17 Dec 2026 02:45:47 -0700
+Received: from localhost (10.10.85.11) by chn-vm-ex03.mchp-main.com
+ (10.10.85.151) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.58 via Frontend
+ Transport; Thu, 17 Dec 2026 02:45:47 -0700
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] crypto: sun8i-ce - add hmac(sha1) and hmac(sha256)
- support on H6/H616
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Corentin Labbe <clabbe.montjoie@gmail.com>,
- Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, linux-crypto@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261216-hmac-v1-0-c8228105579b@gmail.com>
- <20261216195526.GD2008@quark>
- <d0a18e6a-f10a-442b-bf4f-fafd40d7e146@gmail.com>
- <20261217090627.GA166480@sol>
-Content-Language: en-US
-From: Woradorn Laodhanadhaworn <woradorn.laon@gmail.com>
-In-Reply-To: <20261217090627.GA166480@sol>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="UTF-8"
+Date: Thu, 17 Dec 2026 10:45:45 +0100
+Message-ID: <DNMWU2XP917S.3GNSBXD2K4VC4@microchip.com>
+Subject: Re: [PATCH net-next v3 08/10] net: sparx5: track IPv4 and IPv6 FIB
+ entries
+CC: <Steen.Hegelund@microchip.com>, <daniel.machon@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, <andrew+netdev@lunn.ch>,
+	<davem@davemloft.net>, <edumazet@kernel.org>, <kuba@kernel.org>,
+	<pabeni@redhat.com>, <willemb@google.com>, <horatiu.vultur@microchip.com>,
+	<linux-arm-kernel@lists.infradead.org>, <netdev@vger.kernel.org>
+From: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard?=
+	<jensemil.schulzostergaard@microchip.com>
+To: <netdev-bot+sashiko@kernel.org>, <jensemil.schulzostergaard@microchip.com>
+X-Mailer: aerc 0.21.0
+References: <20261215-sparx5-l3-fib-tracking-v3-8-5f6325333bea@microchip.com> <179741540011.3136.17134179689042328103@kernel.org>
+In-Reply-To: <179741540011.3136.17134179689042328103@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_014524_036857_7A0FD5D4 
-X-CRM114-Status: GOOD (  29.69  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_014549_895022_CBC4D711 
+X-CRM114-Status: GOOD (  34.23  )
+X-Spam-Score: -5.7 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,99 +89,150 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 17/12/2569 BE 16:06, Eric Biggers wrote:
-> On Thu, Dec 17, 2026 at 03:15:25PM +0700, Woradorn Laodhanadhaworn wrote:
->> On 17/12/2569 BE 02:55, Eric Biggers wrote:
->>> On Wed, Dec 16, 2026 at 06:34:24PM +0700, Woradorn Laodhanadhaworn wrote:
->>>> This series enables hardware-accelerated hmac(sha1) and hmac(sha256) on
->>>> Allwinner H6/H616 in the sun8i-ce Crypto Engine driver.
->>>
->>> Has this been tested with any specific kernel feature, with benchmark
->>> results showing that it actually improves performance over the existing
->>> optimized CPU-based code?  In almost every case this style of offload
->>> driver has actually turned out to be slower, sometimes by a lot.
->>>
->>> Also note that SHA-1 is very outdated and rarely used anymore.
->>>
->>> - Eric
->>
->> Thank you for the review and feedback.
->>
->> I ran tcrypt (mode=400, klen=20/64/80) on H618 to compare 
->> hmac-sha1-sun8i-ce against hmac-sha1-lib and 
->> hmac-sha256-sun8i-ce against hmac-sha256-lib,
->> and as you expected, the hardware offload driver is slower across all
->> tested sizes.
->>
->> I also ran tcrypt (mode=400) to compare hashes offload driver that already 
->> exist on sun8i-ce against CPU-based lib, sha*-sun8i-ce against sha*-lib, 
->> and as expected, the offload driver can't outperform CPU-based.
->>
->> Given that, I'm curious about the longer term direction. Are we actively
->> trying to phase out this style of offload driver when it can't outperform
->> CPU-based code, and how should contributors think about existing hardware
->> crypto engine like sun8i-ce going forward?
-> 
-> Most of them are actively harmful if used (slow, buggy, etc.) and should
-> just be deleted.  A lot of in-kernel code already opt outs of using
-> them.  Some of them are never used anyway, even if enabled, due to their
-> low cra_priority values, incompatible flags, or other reasons.
-> 
-> It's always been a bit of a mystery why so many drivers/crypto/ patches
-> get sent (and then accepted) without a technical justification showing a
-> benefit to an in-kernel user.
-> 
-> Perhaps you could elaborate on what led you to send these patches,
-> including with a false claim that the new algorithms are "accelerated",
-> despite them actually being slower than the pre-existing library code?
-> Was it just the lack of benchmarking, or some other reason?
-> 
+On Wed Dec 16, 2026 at 11:03 AM CET, netdev-bot+sashiko wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] In sparx5_rr_fib_event()
+>   (drivers/net/ethernet/microchip/sparx5/sparx5_router.c), a failed=E2=80=
+=A6
+> - [Low] In drivers/net/ethernet/microchip/sparx5/sparx5_router.c,
+>   sparx5_rr_fib_event() returns a bare NOTIFY_BAD when a GFP_ATOMIC=E2=80=
+=A6
+>
+> --
+>
+> net: sparx5: track IPv4 and IPv6 FIB entries
+>
+> This commit registers a FIB notifier and keeps a software copy of every
+> route in the main and local tables. Each entry is keyed by prefix, prefix
+> length and table, and holds references to the kernel fib_info or to the
+> fib6_info siblings. FIB events are moved out of atomic context onto the
+> ordered router workqueue, and no LPM rules are programmed yet.
+>
+>> diff --git a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c b/dri=
+vers/net/ethernet/microchip/sparx5/sparx5_router.c
+>> index 068bf8c71b78c..06c6ff7830dd0 100644
+>> --- a/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+>> +++ b/drivers/net/ethernet/microchip/sparx5/sparx5_router.c
+>
+> [ ... ]
+>
+>> @@ -487,6 +1078,72 @@ static int sparx5_rr_inetaddr_event_handle(struct =
+sparx5 *sparx5,
+>>  	return NOTIFY_DONE;
+>>  }
+>> =20
+>> +/* Handle fib events. Called in atomic context, with rcu_read_lock(). *=
+/
+>> +static int sparx5_rr_fib_event(struct notifier_block *nb, unsigned long=
+ event,
+>> +			       void *ptr)
+>> +{
+>
+> [ ... ]
+>
+>> +	router =3D container_of(nb, struct sparx5_router, fib_nb);
+>> +
+>> +	fib_work =3D kzalloc_obj(*fib_work, GFP_ATOMIC);
+>> +	if (!fib_work)
+>> +		return NOTIFY_BAD;
+>
+> [Severity: Low]
+> What errno does userspace get when this GFP_ATOMIC allocation fails?
+>
+> call_fib_notifiers() passes the result through notifier_to_errno().
+> NOTIFY_BAD is NOTIFY_STOP_MASK | 0x0002. Once the mask is stripped, the
+> result is NOTIFY_OK - 2, which is -EPERM.
+>
+> fib_table_insert() and fib6_add_rt2node() reject and undo the route on an=
+y
+> non-zero notifier result. So "ip route add" would fail with "Operation no=
+t
+> permitted" and no extack message, rather than -ENOMEM.
+>
+> The allocation also runs before any filtering.
+> sparx5_rr_fib_info_should_track() and sparx5_rr_fib_info_should_ignore()
+> only run later in the work item. Routes the driver never tracks can be
+> vetoed too, such as routes in other tables or IPv6 multicast and
+> link-local routes.
+>
+> The same path runs during the initial dump in register_fib_notifier().
+> fib_net_dump() returns the error directly and nothing retries it, so a
+> temporary allocation failure would make sparx5_rr_router_init() fail with
+> -EPERM.
+>
+> The err_free_work path behaves the same way when sparx5_rr_fib6_work_init=
+()
+> fails to allocate rt_arr.
+>
+> Would it be better to return notifier_from_errno(-ENOMEM) here? Could the
+> table and ignore filtering also run before the allocation?
+>
+> [Severity: Medium]
+> What happens to the tracked entry if this allocation fails for a
+> FIB_EVENT_ENTRY_DEL event? The same question applies to the rt_arr
+> allocation in sparx5_rr_fib6_work_init().
+>
+> No work is queued, so sparx5_rr_fib4_del() and sparx5_rr_fib6_del() never
+> run. The core ignores notifier errors on delete:
+>
+> net/ipv4/fib_trie.c:fib_notify_alias_delete() {
+>     ...
+> 	call_fib_entry_notifiers(net, fib_event, key, KEYLENGTH - slen,
+> 				 fa_to_notify, extack);
+>     ...
+> }
+>
+> fib6_del_route() also ignores the return value of
+> call_fib6_entry_notifiers(). The kernel removes the route anyway.
+>
+> The sparx5_rr_fib_entry then stays in fib_ht and fib_list. It keeps the
+> reference taken in sparx5_rr_fib_entry_fib4_info_set() or
+> sparx5_rr_fib_entry_fib6_info_add(). Only a later REPLACE for the same ke=
+y,
+> a dump flush, or sparx5_rr_router_deinit() releases that reference.
+>
+> Can this leak the fib_info and pin the egress netdev? fib_check_nh*() tak=
+es
+> netdev_hold() on the nexthop device. The matching netdev_put() in
+> fib_nh_common_release() only runs after fib_clntref drops to zero.
+>
+> Every main and local route is tracked, whatever its egress device. Suppos=
+e
+> a DEL is lost during a device teardown flush. Could unregister_netdevice(=
+)
+> then keep waiting for that device to become free until the sparx5 router
+> is torn down?
+>
+> NOTIFY_BAD also sets NOTIFY_STOP_MASK, so FIB notifiers registered after
+> this one would not see the DEL either.
+>
+> In the later patches of the series, the stale entry would also keep an LP=
+M
+> trap rule programmed in hardware. This code is unchanged at the end of th=
+e
+> series.
 
-Thank you for the reply and for pointing back to submitting-patches.rst.
-
-My intent was that I saw HMAC-SHA1 and HMAC-SHA256 support in the hardware
-user manual, noticed it wasn't implemented in sun8i-ce yet, and wanted to
-fill that gap. I didn't benchmark against CPU *-lib upfront. I just 
-assumed hardware support would be worth enabling, so I shouldn't have 
-called it accelerated.
-
-Best regards,
-Woradorn
-
-
-> It's probably time to add something to Documentation/ to steer people in
-> the right direction regarding drivers/crypto/.
-> 
-> It should not even be necessary though.  I mean, "Describe your changes"
-> in submitting-patches.rst already covers it:
-> 
->     "... there must be an underlying problem that motivated you to do
->     this work.  Convince the reviewer that there is a problem worth
->     fixing and that it makes sense for them to read past the first
->     paragraph."
-> 
->     "Describe user-visible impact."
-> 
->     "Quantify optimizations and trade-offs.  If you claim improvements
->     in performance, memory consumption, stack footprint, or binary size,
->     include numbers that back them up.  But also describe non-obvious
->     costs."
-> 
->     "When you submit or resubmit a patch or patch series, include the
->     complete patch description and justification for it."
-> 
-> Anything without that should not be accepted in the first place.
-> 
-> But clearly some extra explicit guidance/policy is needed here.
-> 
-> - Eric
-
+Yes, until a later REPLACE of the same key, a dump flush or the router
+deinit. It needs a GFP_ATOMIC failure on the DEL itself. mlxsw
+(mlxsw_sp_router_fib_event()) and prestera allocate their work item the
+same way and have the same behaviour on a lost DEL.
 
