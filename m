@@ -2,60 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09DC5606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:00:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16BFB606A329
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:02:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4IXnobR6;
-	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=HLGMU6BB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bklEs0ga;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=v7Kyz/V5;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=PhP4P+pV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=OfeqAWCAAbSTf7GXpQLSYaV2lEkxjWxzVzDlMwsqCJw=; b=4IXnobR663fZpuw4Za9aHKdpOJ
-	xg/cXk69npgFRQjg1e/deKdB3ICfFZ645r9o+xe+nYBtMV35osUSZH+qodGmN4CgL7oDDAzw214qz
-	nMrZWmEPTeHuVr76mg+5robQKR1QjUtY+PhgN3tsIgQxn4G5UAa5Ks4HbZvpqapJaVf0iuESQr89w
-	l9sEilIUS2RdW5naJcK2CS+fTFsRk/bkMJlp6w7DvKvu4jNZtfRX0Cw9LxHUEdSE7GEP/7gRuPbyZ
-	cXr86doq6DeZX0M7wtqGGyR1JkwqwBbWX7rineJ9NBn4+A8yqnSwoBkRf4CE/E0qDsQXORkBjMJA7
-	Lp0n6OCQ==;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=; b=bklEs0gaWaQapK6ZTbszIMm5Mb
+	Bxu+sP2MdwZ4qq9VYTgEXwxzLkEPzOqAV9vJKhzzH6L3dIHNs8yPtCNLGbupFRUPYQZpub8+pkKDO
+	qzAfgyrjRxf0UUpQv2aMzay5d9VTAc/j8iao0X/0AsxDHjucIopwTQbdI2LmbMbc24qT3hyaO08MW
+	Zb1+NLsiaXR/c7tOa+j+OvSi3HTsryAUNYZj0UYSrmZhGl4Cf9rr7nFpJV89kTH3y0UWkKsNVhxyF
+	E57MAKdlvLW57S882igU6UeeUa0+iTV3kpGHTlgLbiPJXU+AVXBFJF9PF+R532oGgqa6Wnn18mQ1u
+	YRfDuObA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeA9p-0000000GfEm-3Ja3;
-	Thu, 17 Dec 2026 12:00:25 +0000
-Received: from gloria.sntech.de ([185.11.138.130])
+	id 1xeABa-0000000GfPq-0hvA;
+	Thu, 17 Dec 2026 12:02:14 +0000
+Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeA9n-0000000GfEG-0qoT;
-	Thu, 17 Dec 2026 12:00:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
-	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
-	bh=OfeqAWCAAbSTf7GXpQLSYaV2lEkxjWxzVzDlMwsqCJw=; b=HLGMU6BBCI6zMFcDuQXmp13lSh
-	MgWcrNrpXG833uK4urYco5kBYGHitzy19kW0gcMsPTeELia2euUBKm16pPYs5kFdDoCKve3A0Pq3U
-	qALtbbUh77M2SYkBaRMhcu2z1FdJuGipvezFwIrbcXdg9+IjnrOopo4IzMP8GDL68/CPXroOQCIEa
-	wHv9kGs7aHPAhXXbRTRLNrON8BNaezxkKKewVpYNDkk708x5jLeHJlyu84/Ze6N/zZVm+Q2b60e+I
-	RJpQxWkI6yJfIyzhrxBDT5t9rtg6XoSCfFayo9aRtvHMq5bq49nMKrKxzCz1lR5D2TFYj8OxV16M1
-	WViOum8Q==;
-From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
-To: Conor Dooley <conor@kernel.org>, Arthur Saylor <me@asailor.org>
-Cc: devicetree@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, shawn.lin@rock-chips.com,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Date: Thu, 17 Dec 2026 13:00:03 +0100
-Message-ID: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
-In-Reply-To: <010001a2825a9be3-8760b29f-adc1-418d-9ef7-7b4785cb38da-000000@email.amazonses.com>
-References: <010001a2825a9be3-8760b29f-adc1-418d-9ef7-7b4785cb38da-000000@email.amazonses.com>
+	id 1xeABV-0000000GfPO-47Cp;
+	Thu, 17 Dec 2026 12:02:12 +0000
+Date: Thu, 17 Dec 2026 13:02:03 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797508925;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=v7Kyz/V5pRbeNwk2fsV2amyFoj3X9NM+hTyG2xyELqRL2lHoXokPM0WU9SY5nEJ6fS6WTS
+	NOGa9Ltmeuqh2zt+xkepyy3w6NTT1CyqseWAcm7UPK9J0L7VxdVYB1TRC3XCpQZ9Rcy3qg
+	6Nm335VqEH7Qyi+/Ty1qla6RfXYjyx3tMUJJIXA0+qz8bq00quBP/+1Hlmhvn8L22pump4
+	yrgUFr1uMELnI3r8x4NNgXvmCoG7+A+17dOxlAjDPZAPXrLFDI71erGN2uBLCkIg8RqbKa
+	rKPipWDWdDUDKQIDIfC3EPIADO/5I0bSB+CC2pCSwoWIS0SiDZzt7Sj9cO/6OA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797508925;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ppKH1p486V6f9K7NWfWBDcCQKDgTI6xTZStex7HjUdk=;
+	b=PhP4P+pVmj0mtozTjzlyk5ufqAYXS12LoAHXO4K3qebX7LazohsAnEIgcw1k88R+a/fs2L
+	WW5ecn0UT487cVCg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
+	Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>,
+	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org,
+	Thomas Gleixner <tglx@kernel.org>, x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-riscv@lists.infradead.org, linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	David Hildenbrand <david@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org
+Subject: Re: [PATCH RFC 00/10] lockdep: don't allow page faults under marked
+ locks
+Message-ID: <20261217120203.TVg4xz6O@linutronix.de>
+References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
+ <CAHk-=wiQFc7A=Eyzr0Ua82mPoDkdvh=j_PwbXp1dy+45NpUixg@mail.gmail.com>
+ <20261214-relikt-mahlt-entzug-3b9aa0297eaf@brauner>
+ <CAHk-=whAPMSs+1E=q4YWuek9JNNgh-ECNT3uV_dve9BuKetqaA@mail.gmail.com>
+ <20261214-privat-gepard-beunruhigen-2b625f5924da@brauner>
+ <CAHk-=whxFoJnzA8hTBxYnJ6DAQFz65JjunYQQe1r-rCTyJQzcg@mail.gmail.com>
+ <20261215-viermal-tonfolgen-wertbrief-c74089a9b28a@brauner>
+ <CAHk-=wiga0c0GSkx4ZEGN86BT=aE-83K9Pyy+u-==MavJuhPtQ@mail.gmail.com>
+ <20261215-degradieren-barrikaden-beflissen-1e23cab20140@brauner>
+ <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261216-verbal-kakao-unbefangen-d31537778a62@brauner>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_040023_323777_4DEFEB41 
-X-CRM114-Status: GOOD (  11.96  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_040211_312278_4D5AE316 
+X-CRM114-Status: UNSURE (   8.24  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,39 +102,21 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am Donnerstag, 17. Dezember 2026, 05:55:05 Mitteleurop=C3=A4ische Normalzei=
-t schrieb Arthur Saylor:
-> On Wed, Dec 16, 2026 at 07:05:01PM +0000, Conor Dooley wrote:
-> > Where does "NLnet" come from?
->=20
-> Hi Conor,
->=20
-> I took "NLnet" from the board's existing firmware sources. The 2023
-> XiGuaPi V3 announcement [1] describes it as a DIY board and links to
-> the 6ang996/lede repository. The post is in Chinese, but the device
-> definition [2] lists the vendor and model separately:
->=20
->     DEVICE_VENDOR :=3D NLnet
->     DEVICE_MODEL :=3D XiGuaPi
->=20
-> The V3 DTS sets the model to "NLnet XiGuaPi Board V3" [3] and includes
-> rk3568-xgp.dts, which already uses "nlnet,xgp" [4]. Both iStoreOS [5]
-> and ImmortalWrt [6] also use "NLnet" for this board.
->=20
-> I couldn't verify a connection between this board and the company
-> you mentioned.
+On 2026-12-16 17:07:32 [+0100], Christian Brauner wrote:
+> Fwiw, I've PoCed another approach that allows us to catch this at
+> compile time using clang 23's context analysis. It's quite obviously
+> limited to one compiler right now and a rather new one at that but it
+> does catch it during compilation which I find quite appealing. I guess
+> we could also do this via the script though.
 
-vendor devicetrees often just copy existing ones, without adapting
-correctly - especially as finer dt details are often overlooked.
+I was about to suggest this while started to read the thread but you did
+already. I take this as we don't proceed the lockep approach any
+further.
+While context analysis is clang only it is a bit better than what sparse
+did and generally the preferred way.
+That lockdep suggestion would be probably limited to architectures
+supporting PREEMPT_RT (due to PROVE_RAW_LOCK_NESTING) while this
+(context analysis) does not have this limitation.
 
-=46or this reason we sometimes also end up with "rockchip,$boardname"
-as compatible.
-
-I _think_ this could also be one of these cases, where just an existing
-thing was copied.
-
-
-Heiko
-
-
+Sebastian
 
