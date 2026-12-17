@@ -2,77 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB13A606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:41:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A7CD606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:45:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qLjuAWWC;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DlrY9SRM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u5bSr6YY;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=a+TQgcXo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GuEKMA81x4UirGa++no2GEZk5rPCg+6rH7R+gWi/PS4=; b=qLjuAWWCqw8xut
-	3Vff81jCYiVO+5fvMtzDV115r9dISyfXu7SeDQYB/AAXGKS8GMb3Wb3J52UdIL+l1AxohXlIH2G3W
-	Axyi1Y8DE0y7MEmS82PZsPL47Laz4U/g6tlky0pxuW2jBn8OrGuvjnHEyJXmdoldQn+AFEV2GvlQq
-	SWFGT5qqVvSiPnCuqMqFO79oTzoAeoyNea1Vk63hUoFHicn/v4RvQ6oFIMKl6pK+/BFaqbON/pCs9
-	N7SBLNjk9oOKe6dmSFuVdyJ5CYAkwpvw/kSYUgErT5GH0NOSOUKssD7iRQMK+KJZMzpjXb81e3vxu
-	U2XheWq7XuqXYeajqLlg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WcoVsNNYNE3l69VQk657dlUgBLSWf45R7quiVkoNfKs=; b=u5bSr6YYZykm7x1aE2tC0LDu1d
+	QIUh59Z7xVN8H+p26fpuadIkp8vqfETxVRwj/G317GDiJ+RI2oaM+tHuLqyyL19Jyd4tnJodbpdSo
+	GjnOGrvGMovxkh6B9bhJ+/pnVptfEZHzUv43eCum52IbYeOLn7n3MyxuAaJ2FHHrEfomNZqLqlQ+u
+	rfsUzNkAT27xqIT2xFCCxWLRnsVDuHxkbyaKvzsvixAMH3+ukbzmEYY3RaUFozPav43s/AX62+ozI
+	DkvVY+S0FLTTnPqkz5xTJwG1Db6RoRErkKKFB6AmXDOIQjOcMvh/jYFg90yBiVRgaeWpvzfK08Zfk
+	GjWm5q3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8vl-0000000GRvs-1zAw;
-	Thu, 17 Dec 2026 10:41:49 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8vc-0000000GRr5-2Kea
+	id 1xe8zJ-0000000GSZ5-13zx;
+	Thu, 17 Dec 2026 10:45:29 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xe8zA-0000000GSY6-0frH
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 10:41:47 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 0529FC072A2;
-	Thu, 17 Dec 2026 10:41:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 7ADE7604ED;
-	Thu, 17 Dec 2026 10:41:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1C7EB103C1F6E;
-	Thu, 17 Dec 2026 11:41:34 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797504097; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=GuEKMA81x4UirGa++no2GEZk5rPCg+6rH7R+gWi/PS4=;
-	b=DlrY9SRMGsrtDBoQ2gdgQGwV3ne+ra36LegVtl5T4xHUy9ix0BNmu0l2oDRbp+2UgumLVd
-	JF+LUrIsbIecPNr9YxtMJwqvpj96mEPWblMWO4K4YqlYq8FsWewqtfKi4t1jyHg9i3hgCH
-	kIh0qkfOcTmAVGqKROIRaOa7NFVXMBqllVxSh6dEsAzGmGrZE4MkwzDD1GrtoFqMiwzlLd
-	6SRcbWogyu3jxctgQNqvHuwsEuRmtuqnatI6HE2znDoVDJh4mG+9WcWv2Cz4VmdTA7btc7
-	arWEl8H1S3F/4FENxBz4sTJVx6bwe945mUDtVvoBNmQWPV9rpgIGYtGLx6cFog==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Jacky Huang <ychuang570808@gmail.com>,  Shan-Chun Hung
- <schung@nuvoton.com>,  Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-  Steam Lin <stlin2@winbond.com>,  linux-spi@vger.kernel.org,
-  linux-arm-kernel@lists.infradead.org,  linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] spi: ma35d1-qspi: reschedule during long PIO transfers
-In-Reply-To: <c352e98d-18d6-4fc2-aa06-76a31407d9f4@sirena.org.uk> (Mark
-	Brown's message of "Wed, 16 Dec 2026 12:00:55 +0000")
-References: <20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-0-e5066ad2efe3@bootlin.com>
-	<20261118-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v1-2-e5066ad2efe3@bootlin.com>
-	<179692142444.176092.15328537165369399840.b4-review@b4>
-	<e04176cd-7539-4cf6-b4a3-081c37304c80@nuvoton.com>
-	<8e654b1f-061d-413a-8c75-267687cbda63@sirena.org.uk>
-	<874icdebg9.fsf@bootlin.com>
-	<c352e98d-18d6-4fc2-aa06-76a31407d9f4@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 17 Dec 2026 11:41:34 +0100
-Message-ID: <87jyl8fau9.fsf@bootlin.com>
+	Thu, 17 Dec 2026 10:45:28 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BFF7E1476;
+	Thu, 17 Dec 2026 02:45:15 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 09F0B3F628;
+	Thu, 17 Dec 2026 02:45:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797504318; bh=EYrzFhwfU7hKD6DTbrYAr8B+7se6m/E74fCNmGZfUZs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=a+TQgcXoFtEUdJBFuNlETfaXymIf4btTiXl8OO/grdkKfIrydjp8LJEDZQo88+3dC
+	 qCHgGr487sCejGqjjhff9NVPEXSB+rdWoRSDwXay7E5Rraubtl0aLG3z0xxL+3Fl/p
+	 8SqYmVWio5Yld1K1jKLI2HL3C3PDwYNDbIIm+INg=
+Date: Thu, 17 Dec 2026 10:45:14 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, will@kernel.org,
+	linux-perf-users@vger.kernel.org, peterz@infradead.org,
+	jolsa@kernel.org, rostedt@goodmis.org
+Subject: Re: [PATCH bpf-next v4 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+Message-ID: <ayO9Omtev599-DMo@J2N7QTR9R3.cambridge.arm.com>
+References: <20261214202049.2647021-1-andrii@kernel.org>
+ <20261214202049.2647021-2-andrii@kernel.org>
+ <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_024146_223862_A95C4397 
-X-CRM114-Status: GOOD (  20.44  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_024520_279130_31D45EB7 
+X-CRM114-Status: GOOD (  24.46  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,51 +80,88 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 at 12:00:55 GMT, Mark Brown <broonie@kernel.org> wrote:
+On Thu, Dec 17, 2026 at 10:00:05AM +0000, Mark Rutland wrote:
+> On Mon, Dec 14, 2026 at 12:20:47PM -0800, Andrii Nakryiko wrote:
+> > perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> > the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> > that function's own frame record, whose saved LR is that same return
+> > address.
+> 
+> Why does perf_arch_fetch_caller_regs() do that?
+> 
+> Compare with kunwind_init_from_caller(), which does:
+> 
+> | /*
+> |  * Start an unwind from a caller.
+> |  *
+> |  * The unwind will begin at the caller of whichever function this is inlined
+> |  * into.
+> |  *
+> |  * The function which invokes this must be noinline.
+> |  */
+> | static __always_inline void
+> | kunwind_init_from_caller(struct kunwind_state *state)
+> | {
+> |         kunwind_init(state, current);
+> | 
+> |         state->common.fp = (unsigned long)__builtin_frame_address(1);
+> |         state->common.pc = (unsigned long)__builtin_return_address(0);
+> |         state->source = KUNWIND_SOURCE_CALLER;
+> | }
+> 
+> Note the use of __builtin_frame_address(1) to get the function's caller. Note
+> also that doesn't create a synthetic pt_regs. We spent quite a while
+> deliberately removing synthetic instances of struct pt_regs (e.g. removing the
+> kretprobes trampoline), so adding a new instance with
+> perf_arch_fetch_caller_regs() was a mistake.
+> 
+> From a scan I see that perf_arch_fetch_caller_regs() doesn't set regs->lr at
+> all, and it's relying on the current unwind behaviour where we skip the LR.
+> 
+> > The arm64 unwinder reports regs->pc and then unwinds from the
+> > frame record at x29, so the caller shows up twice at the top of every
+> > kernel callchain built from perf_fetch_caller_regs(): tracepoint
+> > events, software events emitted by __perf_sw_event_sched()
+> > (context-switches, cgroup-switches, cpu-migrations), and
+> > bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
+> > tp_btf and fentry/fexit programs. E.g., for a tracepoint program
+> > attached to sched_process_fork:
+> > 
+> >   __traceiter_sched_process_fork+0x44
+> >   __traceiter_sched_process_fork+0x44
+> >   kernel_clone+0x250
 
-> On Wed, Dec 16, 2026 at 12:01:26PM +0100, Miquel Raynal wrote:
->> On 11/12/2026 at 12:36:18 GMT, Mark Brown <broonie@kernel.org> wrote:
->> > On Fri, Dec 11, 2026 at 01:19:51PM +0800, Jacky Huang wrote:
->
->> >> For supported SPI-mem operations with native CS, spi_mem_exec_op()
->> >> calls the controller's ->exec_op() directly, bypassing that splitting.
->> >> With patch 1/3 applied, the driver passes the entire data phase to
->> >> nuvoton_qspi_txrx(),
->> >> so a data phase larger than 4 KiB can reach i =3D=3D 4096 and call
->> >> cond_resched().
->
->> >> Since that's the path this patch is meant to cover, I think the code =
-can
->> >> stay as is.
->
->> > You just need to pick a slightly different number (say subtract 1) her=
-e.
->
->> Are you sure about that? I tend to agree with Jacky. Regular SPI
->> transfers are not concerned by this, it is mostly to allow scheduling on
->> big spi-mem transfers (several pages, up to a block). In this path,
->> spi_split_transfers_maxsize() is not called. The only size limitation
->> that was enforced (through spi_mem_adjust_op_size()) has been dropped in
->> patch 1/3.
->
-> This is also called from _transfer_one() which will have an issue if you
-> get something like a firmware download going through the device.  It's
-> not going to be the common case, it's far more likely that a flash would
-> see large transfers, but for how simple the change would be it seems
-> reasonable.
+Looking at this again, given that arm64's unwinder skips the LR (and
+given that perf_arch_fetch_caller_regs() doesn't even sample an LR), the
+only way this can happen is if the caller of
+perf_arch_fetch_caller_regs() is passing an inconsistent value for the
+'ip' argument.
 
-Ah yes, I now see what you mean!
+Looking around, I see one callchain:
 
-Reducing by one the threshold in this helper does not work well, because
-it would lead to a double cond_resched() at the end of every spi-mem
-transfer, but I do agree that we could have one at the end of
-_transfer_one() directly (the existing one in the txrx helper would be
-kept, but never reached as you pointed out). With this approach, a big
-firmware transfer would also see those cond_resched(). A single 4kiB
-spi_transfer as well, but that is slightly less impacting, more
-readable, and anyway unavoidable. So I will go for this little change
-indeed.
+	__perf_sw_event_sched() {
+		...
+		perf_fetch_caller_regs(regs) {
+			...
+			perf_arch_fetch_caller_regs(regs, CALLER_ADDR0);
+			...
+		}
+		...
+	}
 
-Thanks,
-Miqu=C3=A8l
+In that chain, perf_fetch_caller_regs() is just 'inline' rather that
+'__always_inline' or 'noinline', so there's no guarantee as to whether
+the compiler will inline or outline that function. Consequently there's
+no guarantee which function CALLER_ADDR0 will point into, etc.
+
+To give this any chance of working, I think we have to make
+perf_fetch_caller_regs() __always_inline, do the same for
+perf_arch_fetch_caller_regs(), and leave it to
+perf_arch_fetch_caller_regs() to sample the caller IP.
+
+That's what we do for kunwind_init_from_caller() already.
+
+Can you give that a go, and see if you get a consistent trace?
+
+Mark.
 
