@@ -2,76 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21190606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:01:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC24606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oD31b3Lb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CDPA/I5+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bQmgJQlJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqOb2oJN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=dGSnJDtv0mw09BXMD+e4noBkSBBZ1nDryLx2VUnhBeI=; b=oD31b3LblKN/xnqhqRFSPPUHNI
-	nixfjtabWbMaGcKcG/YJTUHr75i+PhGsBVyWUnDhRz02m/3uNIN84BNIj6otcmjyZ4xdgOxR1+dyS
-	Ovc+t7qk87Ahe248HDUJsxt+dUPNAu2ZQkylSebamPTlR7qf69VUQWlQrcGU8NVamiMoanfBInD1R
-	NW/4mAFYCN0c5De3p8AWuvYOdyiuHc12AaC6Y1MHSSpgLNTHq5nF2EW3cTBY3YfjzDG34YDtcQ7z9
-	RIysxswzxO2zfqIw3jcmtro4tSOVWSmsZJUAKlz0CNlqLaKcPrqblFv94fWXitV89WWp1m3IoCu84
-	lrhxm6zA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BMK5YcoNRif0CqBBKI9Eu2ROHpa/LzDpPCC5aB4BYV4=; b=bQmgJQlJHtfByV
+	MnFSrj7Gjm8lq97a+3eXS8FXh4R2rYdeQC9444j6qtCInqRVwTqPZY+Zs+hqnosoDCMhKtcpHXcP9
+	MxvYvGWKnSCD9V8pZRqYn2Yr/C13KWmq51TCFa+JTq2muXzjOgOG6nG5LKaSbqCrNe/pUC5WqwI6V
+	Z9MRKctl/cZpqtkdxRIbjLAuXl+GSiYCeCl66G6R+qtkiKbjwcRFixfC6Gh47qagwXHSoShzc/li2
+	y4ZmjcpH3ghV8fWZRTABr/RWj3x7Yf6Xut4yjSl3Cnyp5gtJUZRdcfXe1e5VNX0Zi52P07pE6zr1R
+	HdzAPRf/Cc16hqOK8+sQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVhc-000000026O2-3UFB;
-	Fri, 18 Dec 2026 11:00:45 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xeVlB-000000026pe-0lLz;
+	Fri, 18 Dec 2026 11:04:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVfc-0000000267D-0NTn
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 11:00:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=dGSnJDtv0mw09BXMD+e4noBkSBBZ1nDryLx2VUnhBeI=; b=CDPA/I5+mquVCbAFDItrwuWw1e
-	g8u2fIv+TSscoSgMDE1Uhbo0eKRLvX/HUw6tGMdEfz5C7pbuQF/WnT/4ZoDH1PilwAf7+NyWIcHQe
-	Z8V5l2/3kl4p1UQzbRIzc6ayTcocm2YqoFjcRPyWpyGNIffQP5uo9+YUURt4DLh1Jk9Y=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xeVfH-005sO4-TF; Fri, 18 Dec 2026 11:58:19 +0100
-Date: Fri, 18 Dec 2026 11:58:19 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Alex Elder <elder@riscstar.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com, hkallweit1@gmail.com,
-	linux@armlinux.org.uk, richardcochran@gmail.com,
-	p.zabel@pengutronix.de, peppe.cavallaro@st.com,
-	joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
-	lorenzo.bianconi@oss.qualcomm.com, daniel@riscstar.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
- TC9564
-Message-ID: <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
-References: <20261019030129.1470307-1-elder@riscstar.com>
- <20261019030129.1470307-2-elder@riscstar.com>
- <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
- <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
+	id 1xeVjX-000000026cA-3H9N;
+	Fri, 18 Dec 2026 11:02:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0B79741847;
+	Fri, 18 Dec 2026 11:02:43 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95AE71F000DA;
+	Fri, 18 Dec 2026 11:02:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797591762;
+	bh=BMK5YcoNRif0CqBBKI9Eu2ROHpa/LzDpPCC5aB4BYV4=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=XqOb2oJNW92URosLY0BOwh7t553mWVZ4JAYfLQtr/m48rzfPNbPBLDY/OrQLAz6BR
+	 +S2a+mrgimtk/LQPKIsBv1Ljz2H+QaTdyPOaFE+uAb4NowtlZqGRssThQJz7hHhK5b
+	 xYbJqpz0/UqR/hDGUIH6fCwCT+ya8BANKdL0sJEpTpjHCJv5+Kx6IBoMTKZDW93eyZ
+	 v/tB3umPCxhasLTS3fO+RmV+TS/hz27vl6yQINNVyUKARjrNu8Jmso5rXE/Y53owaK
+	 9yzRS/uzUFS8etakUXNU4CM5855qrFyDUXlwEzPL3doPr1Sqx4SmhvX4nxDTmGXagk
+	 zYboTa29aD4EQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id BB24738FFC82;
+	Fri, 18 Dec 2026 11:02:35 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Ian Rogers <irogers@google.com>
+Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Romain Perier <romain.perier@collabora.com>, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261215224051.2181247-1-irogers@google.com>
+References: <20261215224051.2181247-1-irogers@google.com>
+Subject: Re: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner =
+ THIS_MODULE in snd_soc_card
+Message-Id: <179752753962.285774.12736892903736184188.b4-ty@b4>
+Date: Thu, 17 Dec 2026 17:12:19 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_025846_937322_ABDB4AE1 
-X-CRM114-Status: UNSURE (   9.06  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=onu6ZIFJtk+CGPxj4Qsn68YYb3zOBNh/pQUxAH+e2kk=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJVhU4f5Hu9/P7Do5NTl7Gxyv1r+yepft7D/GVa9sS52
+ THFX9v7O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRvIcM/7MvmN7P2L0v4+u0
+ eQsvx0nbnvviJqD5NqDyvmuVdOPO+GcM/71ezqn/F5ey9vGkpXfvRCaKFjZu/2fbdf652XkH4TO
+ f5rMCAA==
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,35 +81,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Anyway, should I simply omit specifying what's supported in *our*
-> binding and just inherit phy-mode from "snps,dwmac.yaml"?
+On Tue, 15 Dec 2026 14:40:51 -0800, Ian Rogers wrote:
+> ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE in snd_soc_card
 
-Seems reasonable. Make the C code fail the probe if an unsupported
-value is found.
- 
-> Otherwise, I think something more like this:
-> 
->     phy-mode:
->       enum:
->         - 10gbase-r
->         - usxgmii
->         - 2500base-x
->         - sgmii
->         - rgmii
-> 
-> (Should the rgmii option be constrained somehow?)
+Applied to
 
-Can your support all four rgmii modes? Or does this MAC have hard
-coded delays you cannot turn off?
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
+Thanks!
 
-      Andrew
+[1/1] ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE in snd_soc_card
+      https://git.kernel.org/broonie/sound/c/2350cf6a1ebe
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
 
