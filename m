@@ -2,73 +2,162 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98AAB606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:10:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE67606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:13:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GKqmQB/P;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EzbbQ2u1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I6ejn6wq;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p4gCwN5+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SOk7LiMR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=QsesEmlth2eGlhnzmBlqO1NqpBeTZHmVnO2Vbw5ZYFo=; b=GKqmQB/PUQ3qg9rEQtoK9Iaggr
-	yYdKhttVwhNSbMXyNrTY5e5Zhx1AWsLVvJTJ+OdqmBgrfCBi4ykJ1ByYe/uiLMn51aHQlMy1Kqdq9
-	4Aei22gyzh7l0jrHqWrS3iRQTtHmtq2UfKM2HZK7UfnLIbstALsC84xbMskIz6ZXSpTagIx5hjPLy
-	V32erHMezRtGCPSmoSSWIUGiNsWmzxQGf/iRqNVbfBcFKl28sCXYlxnJvJ1qJVtQzM7VZVCUOIb3A
-	SUqyfcswOd05Na/xoOYEYlTe6NDpNjl04P4nryYnwhqo4t7eiODErPAS4aNxOU6MAaBOwiWbiWXnP
-	dCWTWtKQ==;
+	bh=Vdum7kno89dgrt08OmCeLdmnRmmAyUkJEIpuiBOB7jE=; b=I6ejn6wq0PRr+V7ba4KD/LjlYy
+	W4MXJVTFXxIy+dlawc2nCK/Dzu89szrRRTaJZ7rtu4pbDXqVhIN7dfpLQEmutzLGklWEHqLdzc9MW
+	82/U6q++V85LxnqPyh3SaGDNJ4QORg9+u0NiXeWgy4uG8dPKSMx1XpGg9nmNLUBfb+IS8gwTNAG6G
+	MuK4h9l291tr1vRp6hQhVmo/4sW1kFfBQPos4DC01tpYbOIN6tWpLw3fURqyXHcwQGXXzSAX2iQb0
+	HM5AGeiOwulfqdo3IRKjdNfhIr+46yyCMbyrvWtAHOtfRQ+PKy8vZqUHBAvbAqj8TQZywUbW4jFxv
+	HNs6g1Lg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEzp-0000000HVc8-1uhS;
-	Thu, 17 Dec 2026 17:10:25 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeF2M-0000000HWGa-0Mn9;
+	Thu, 17 Dec 2026 17:13:02 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEzo-0000000HVbu-2BVG
+	id 1xeF2J-0000000HWF7-1HjF
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 17:10:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4702643E41;
-	Thu, 17 Dec 2026 17:10:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CEAF61F000D9;
-	Thu, 17 Dec 2026 17:10:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797527424;
-	bh=QsesEmlth2eGlhnzmBlqO1NqpBeTZHmVnO2Vbw5ZYFo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EzbbQ2u1PF18lnHWvAqOp6qQxaHB8E3QxDIz/pcbtCGzoOAVLhsV+FLeLLlI3Yh7w
-	 Bkq2HtfvSgZUs5PQZPyJczvBB+go6Eu0q4QE5NX9qLu0Mg5H0iPdPlvqdl7bEHbVg2
-	 UWhoe4XkBmwt2LiqqSH8Y+rRL8/4CvJ2RJ8JZwIi+kFvCyVgdopRIfew+v+X6kmPh2
-	 zh8b3moOf0Yt/99Qy5K9AkWjdcvZwFMNKwcejxsPUw2I/ohYlD2D3/U97xFoz0ga/C
-	 fFWeV4dHshzFFMAPspCj/fAOp3eeZV4G2J51gdweLXvEhJWPfXYK40ufquCoNZCh2e
-	 fs3amqdBANycA==
-Received: by pali.im (Postfix)
-	id ECC8551B; Thu, 17 Dec 2026 18:10:20 +0100 (CET)
-Date: Thu, 17 Dec 2026 18:10:20 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4] PCI: mvebu: Assert PERST# during Secondary Bus Reset
-Message-ID: <20261217171020.uiw4t7n3rphrdqxf@pali>
-References: <20261216234135.270591-1-rosenp@gmail.com>
- <20261217000035.fkonayjs2xwurggq@pali>
- <179751838585.62896.1416027327664143975.b4-reply@b4>
- <20261217150842.ggevczlhp7jvzen4@pali>
- <ayQN7aYRt60_L1ex@debian>
+	Thu, 17 Dec 2026 17:13:00 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BHH8Ric2100903
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 17:12:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=Vdum7kno89dgrt08OmCeLdmn
+	RmmAyUkJEIpuiBOB7jE=; b=p4gCwN5+DZ0A53+85qcFA5GzX/sT3PCiQewvZh/y
+	YWn+sB47iKJkeJz5ga0wFowSfYo5ELjv8S/TPV4eP7uEKbCKm48myqVvYKwmRW1q
+	LhwjyNs0k+DvjTDTd+8Xp0hUc/aegSDbXgb4jD378ldXPWwwWdZi4Du9w9FoMfpF
+	y3BxN/koRNEKSC/3zBJ/KaQWxGWIzcdeXcbCJR+5Qc0WHfnn0b3m1VaX3X0QBunM
+	MPBrH19t+KGcEWLl1AAv4sdDi8avSXv+JgyjUXZxTcMVjKo1A6Agn1quZCGfaTyk
+	nx4a+Zg5yxCJHJGNJv21+oVhySf0PBOikG+AcLYgcChoDw==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmcvehvt3-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 17:12:58 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7dd7794a8f0so124581137.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 09:12:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797527578; x=1798132378; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Vdum7kno89dgrt08OmCeLdmnRmmAyUkJEIpuiBOB7jE=;
+        b=SOk7LiMRSLgQwlLrGzdM+W0aJlOoNO7p7pYGe51AHqQITLT2Kyn0LuXFOV7mf/A6XZ
+         tOMn71q4nWGp8CQ+OGjGwanoa9GdO2gPzrjSiIFy170dxSDRybF6zFeZbki/rboJW6sB
+         6MlWQ6iTKRGifE0/yvC/fMHvKmNbUYjmdvLdWcF6iftrzztC8WvY5X/p0fuGjPJW6KSN
+         fiqwoyxWvVuUbGRpncwWBLwc/x4xlJyOdjvHS35ouGq2SrsS+2oud40Ot8Q5LUZxM1SI
+         1OX3h/aTOfM0MVrguTXfFwA1CVPnstEHs8/mR6XBgTypD336k0rtEEHVPU3oV0jHKE0v
+         RA8A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797527578; x=1798132378;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Vdum7kno89dgrt08OmCeLdmnRmmAyUkJEIpuiBOB7jE=;
+        b=MZdlsDs72GfR7dHHsS4f9ESnSFAuwOc0MzQz1zw1Om1GEbaznwkHREFsKaqw361jVz
+         /5EtWvoigDj8qoIL1SHshmALhGcyu4WnwnGm7hV2T0HdY32/qiOnAn/f2CTNG5q5DZC/
+         P3DvkD/PmV4T3J92dLqeM6lF6agdLrIvwmVISJdJ4akOfaTUn4Qty8ys8HvHZerMrJN5
+         JNj1SKJIigXaNYGN7A0MH56/K1oKIPNX3qRRE1tdoawAsjdxHAUCFW1iOE6NPsAjhnmf
+         ap2pcf2X+wzXYCTW5ORkLGQhddeUbCnNF0ezAbYl3ff9UQFcHI6OdjQBabtUYD27mJqh
+         W0bA==
+X-Forwarded-Encrypted: i=1; AL+hErEWOTCFSeztBH9PFBTFjZ0b2rdy2eVW20MYr3LIDULoY7bbzrxZfByyd8Ccjl7JWr89+u+ABxVVy9NfDQlLMwHq@lists.infradead.org
+X-Gm-Message-State: AB4q+uFnFgVwxyo2RGT6z8qUeU6opbnBFdDSUF+jKL+Uy55JEZKcTeR5
+	Ij1NlsvvGdaBUZEujHvVHfBLNF4EDQAlF2Rd60C7Te20YnCgdTYO80VE7+00eKezAPzm3y9dYZU
+	wvsJTsrhbdUKWqYXN9pP8zjaiwkfI62vPfFX+RRkckgMVBtlieLkGd33QCliGA31Wm6XcuRsLqW
+	sLHg==
+X-Gm-Gg: AZFdTZd0biU09rfmq29ovELjZtZnNYOboXDCpjuzNwUHXm5IqD8ouNfXiI+FrRLS+ly
+	9eDw87MG/lkK/KF2pXUh3QOlzb9FDnlJ/ii4/0vc8lYnvIIvaAoKDIyJRxlb/qWqehXTQfpMZZQ
+	ub16HWUunNjKFYOlomGYyTtsJPikfPHXe10hBWZXFSZ2CXz6BRWvLznklMCpV9dNYAzYcCoABLg
+	fURjiMtQ34Cp+FSXDj0mGxuJGeeLEwcljXh4ONiHTWvawzGHttPJ6iWUvpfO4ci5M2CoWK/8/6t
+	+SAQYShoCaSJbMGMdAxE547Ugrl6qqff7ga9pxfHjuUFBUQ1YQLHf0iJLbyqaO7PnziVe7sspcs
+	cGdiBNyk6r5TWTW7cyPx1M0FgIJ/H0ueOLnQj1vKymzTkCYTyU+rj6QI+Hsd4ZkCdzHImItwej/
+	c=
+X-Received: by 2002:a05:6102:1481:b0:7a1:f951:664f with SMTP id ada2fe7eead31-7dd6c356fc8mr1381719137.22.1797527577658;
+        Thu, 17 Dec 2026 09:12:57 -0800 (PST)
+X-Received: by 2002:a05:6102:1481:b0:7a1:f951:664f with SMTP id ada2fe7eead31-7dd6c356fc8mr1381653137.22.1797527577015;
+        Thu, 17 Dec 2026 09:12:57 -0800 (PST)
+Received: from localhost ([130.25.106.143])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1b24sm242464055e9.11.2026.12.17.09.12.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 09:12:56 -0800 (PST)
+Date: Thu, 17 Dec 2026 18:12:55 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Andrew Davis <afd@ti.com>,
+        Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>, netdev@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net-next v5 09/10] net: stmmac: qcom-ethqos: add Shikra
+ EMAC support
+Message-ID: <ayQYF-WF9mq2gcs_@lore-qca>
+References: <20261214-shikra_ethernet-v5-0-ea0221089a80@oss.qualcomm.com>
+ <20261214-shikra_ethernet-v5-9-ea0221089a80@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="k67b6VAZddAezzxA"
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <ayQN7aYRt60_L1ex@debian>
-User-Agent: NeoMutt/20180716
+In-Reply-To: <20261214-shikra_ethernet-v5-9-ea0221089a80@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfXwKPudVEi6uCY
+ i6a6QA04Yl4UQT79ksAN2UUb/oadGmzKmq53AdSSJA7YP38SJMGliVsNbs6JXQkn/pnQL556RHo
+ C2ANUq8MtIwTZfm5vSDhTfkrDDFenmI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDA2OCBTYWx0ZWRfX1qN9zdH6EGLK
+ 9f068NXHwaI+vcueGyL7awjRGYTeL2VesyiUTZOUreijyshTq9G0niMttx1hip9NPInKXggNFAG
+ 9z9zRowxIqyoCv2zwSfX0lJxf2uvbBU4A00hOovFbwPr8PcJ2cDPXJGlNePc0LmmtZCfKDN5dNS
+ U8NN9RcdP3uoc8iAufsqbu/A6moJz4UysGsdIxgdT8NWPNMMSB/1VLJ7ynOZYiQuzueqtJuy4Nj
+ ctY0ZZ3T7y3J7u2pf8uRpHfvhUnvuZyd9LY9UIZXPnrh+0Eybdy04SnfuDMXBpZ5Ox+qUkDqano
+ 47tx5UKPJaqLRroAzvgHSexT2sZ17iEkuZoLBEONsGC9Hpr7lfpVn3cJcpQwpkMW9Ysm9mVqwfU
+ AWLpLojCS2xDPyo8EwdaLA+cy9nt5xURwhHkakZa6XhFZ50Pm2QyUt7IIhBLZvqUt4BAfGh6noh
+ UJrRKr36ggFe93ZxZiw==
+X-Authority-Analysis: v=2.4 cv=TpNzFzXh c=1 sm=1 tr=0 ts=6b24181a cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=-f9DuFLVxWfUW0TeItQA:9 a=CjuIK1q_8ugA:10 a=G2emDI0Jf_Pwz7Czb5QA:9
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-GUID: -ceOZtdpcvrcAKY4avxIx7LmkYYycfgV
+X-Proofpoint-ORIG-GUID: -ceOZtdpcvrcAKY4avxIx7LmkYYycfgV
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-17_05,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 bulkscore=0 lowpriorityscore=0 spamscore=0 suspectscore=0
+ impostorscore=0 malwarescore=0 adultscore=0 phishscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170068
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_091259_364179_DB5FC1AF 
+X-CRM114-Status: GOOD (  26.58  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,246 +168,108 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thursday 17 December 2026 22:18:09 Manivannan Sadhasivam wrote:
-> On Thu, Dec 17, 2026 at 04:08:42PM +0100, Pali Rohár wrote:
-> > On Thursday 17 December 2026 20:09:45 Manivannan Sadhasivam wrote:
-> > > On 2026-12-17 01:00 +0100, Pali Rohár wrote:
-> > > > On Wednesday 16 December 2026 15:41:35 Rosen Penev wrote:
-> > > > > A Secondary Bus Reset of a Root Port makes the emulated bridge put the
-> > > > > link in hot reset (PCIE_CTRL_MASTER_HOT_RESET). Some devices don't reset
-> > > > > fully on a hot reset: the Marvell 88W8864 and 88W8964 Wi-Fi chips only
-> > > > > return to their boot ROM on PERST# or power-on, so once their firmware
-> > > > > has run, the driver can't be bound to them again until the board is
-> > > > > rebooted. A "bus" reset is the only reset method these devices have.
-> > > > > 
-> > > > > When the port has a reset GPIO, also assert PERST# for as long as
-> > > > > PCI_BRIDGE_CTL_BUS_RESET is set. pci_reset_secondary_bus() holds the
-> > > > > bit for 2 ms, more than the 100 us PERST# minimum (Tperst), and
-> > > > > pci_bridge_wait_for_secondary_bus() then waits for the device to come
-> > > > > back, as after any bus reset.
-> > > > > 
-> > > > > Config writes run under pci_lock, a raw spinlock, so do this only when
-> > > > > the reset GPIO can't sleep. Ports with a GPIO that can sleep, or with no
-> > > > > reset GPIO at all, keep the hot reset alone.
-> > > > > 
-> > > > > Tested on a Linksys WRT3200ACM (two 88W8964 radios, PERST# on MPP45 and
-> > > > > MPP46) by unbinding mwlwifi, resetting the device through sysfs (its only
-> > > > > reset method is "bus") and binding mwlwifi again: without this patch the
-> > > > > driver times out waiting for the boot ROM every time, with it the
-> > > > > firmware loads again every time on either radio.
-> > > > > 
-> > > > > Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> > > > > ---
-> > > > > Changes in v4:
-> > > > > - Drop the core patches ("PCI: Save Root Port state before resetting it
-> > > > >   with reset_root_port()" and "PCI: Export pci_reset_secondary_bus()"):
-> > > > >   instead of implementing reset_root_port(), drive PERST# from the
-> > > > >   emulated bridge's Secondary Bus Reset bit, since PERST# resets the
-> > > > >   device below the port rather than the port itself (Bjorn).
-> > > > > - Only use reset GPIOs that can't sleep, as config writes hold pci_lock.
-> > > > > - v3: https://lore.kernel.org/linux-pci/20261210234128.373447-1-rosenp@gmail.com
-> > > > > 
-> > > > >  drivers/pci/controller/pci-mvebu.c | 13 ++++++++++++-
-> > > > >  1 file changed, 12 insertions(+), 1 deletion(-)
-> > > > > 
-> > > > > diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/pci-mvebu.c
-> > > > > index 4e9544d61622..b08c1aa42b12 100644
-> > > > > --- a/drivers/pci/controller/pci-mvebu.c
-> > > > > +++ b/drivers/pci/controller/pci-mvebu.c
-> > > > > @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_bridge_emul *bridge,
-> > > > >  
-> > > > >  	case PCI_INTERRUPT_LINE:
-> > > > >  		if (mask & (PCI_BRIDGE_CTL_BUS_RESET << 16)) {
-> > > > > +			bool reset = new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
-> > > > >  			u32 ctrl = mvebu_readl(port, PCIE_CTRL_OFF);
-> > > > > -			if (new & (PCI_BRIDGE_CTL_BUS_RESET << 16))
-> > > > > +
-> > > > > +			if (reset)
-> > > > >  				ctrl |= PCIE_CTRL_MASTER_HOT_RESET;
-> > > > >  			else
-> > > > >  				ctrl &= ~PCIE_CTRL_MASTER_HOT_RESET;
-> > > > >  			mvebu_writel(port, ctrl, PCIE_CTRL_OFF);
-> > > > > +
-> > > > > +			/*
-> > > > > +			 * Some devices only fully reset on PERST#, so hold it
-> > > > > +			 * for as long as the Secondary Bus Reset is set. Config
-> > > > > +			 * writes run under pci_lock, so only a reset GPIO that
-> > > > > +			 * can't sleep is usable here.
-> > > > > +			 */
-> > > > > +			if (port->reset_gpio && !gpiod_cansleep(port->reset_gpio))
-> > > > > +				gpiod_set_value(port->reset_gpio, reset);
-> > > > >  		}
-> > > > >  		break;
-> > > > >  
-> > > > > -- 
-> > > > > 2.56.1
-> > > > > 
-> > > > 
-> > > > NAK.
-> > > > 
-> > > > This is mixing two completely different type resets.
-> > > > 
-> > > > PCI_BRIDGE_CTL_BUS_RESET is triggering the Hot Reset, which is Non-Fundamental Reset.
-> > > > PERST# pin is triggering the Warm Reset, which is Fundamental Reset.
-> > > > 
-> > > > The emulated bridge is implementing the PCIe Root Port and so its config
-> > > > space should conform to the PCI Bridge. It should not trigger the Warm reset.
-> > > > 
-> > > 
-> > > This is not set in stone. Technically speaking, PERST# belongs to a Root Port
-> > > though the base spec or CEM is not clear in defining it, but we do place the
-> > > PERST# signal in the Root Port devicetree nodes.
-> > 
-> > That is correct. The endpoint device is connected to the Root Port and
-> > for resetting the line from the root port (which triggers the reset of
-> > the endpoint device) there are many options how to do it: cold reset,
-> > warm reset, hot reset, function level reset, (maybe more? I do not
-> > remember now).
-> > 
-> > Warm reset is out-of-band type of reset via PERST# pin and hence it
-> > makes sense to define it as part of the Root port.
-> > 
-> > But it is not important how the Warm reset is done. Theoretically
-> > CPU/SoC could have a special register for it (not via GPIO subsystem)
-> > and it will do it via its own to pull the PERST# pin. This is for
-> > example case when using PCIe switches. They have one upstream PCIe port
-> > and N downstream PCIe ports. PERST# pin for each downstream port can be
-> > connected to CPU via GPIOs, or they can be controlled via proprietary
-> > protocol of the ports of PCIe switch. I saw already saw it that some
-> > special/extension of PCIe config space of the PCIe switch ports were
-> > used to control PERST# pin of those ports, no GPIO at all.
-> > 
-> > So how to trigger the Warm reset is the thing of the driver which
-> > controls PCIe Root port (GPIO, special thing, proprietary protocol,
-> > etc...), and if it is GPIO, it makes sense to be in device tree node.
-> > 
-> > > But I do agree with you that this is not the *best place* to handle PERST#.
-> > > Unfortunately, we do not have hooks in the PCI core to handle PERST# so far.
-> > 
-> > Maybe it should make sense to define helper function which triggers the
-> > Warm Reset on the bus from the specified root port?
-> > 
-> > Because putting things here and there, in endpoint driver and controller
-> > drive, in quirk table and other places... all this makes just a mess
-> > without any system.
-> > 
-> > Anyway, I suggested this about 6 years ago, but nobody supported my idea.
-> > Somewhere on the list should be my email with all details.
-> > 
-> > And we are returning here again.
-> > 
-> > Lets start with defining a simple API "int pci_warm_reset(struct dev*...);"
-> > which will take the root port device and if the PERST# pin is defined in
-> > DT, then it will use it for triggering PCIe Warm reset.
-> > 
-> > And drivers can start using it if they figure out that PCIe wifi card is
-> > in broken state (because of HW bugs) from which it cannot be fixed via
-> > in-band resets (like hot reset or function level reset).
-> > 
-> > Any opinion?
-> > 
-> 
-> I agree with the API design. And we do have a proper place to define the API,
-> pwrctrl framework. But the problem with controller drivers still parsing and
-> owning the PERST# GPIOs is still here. Maybe we can have a callback for such
-> controller drivers to assert/deassert PERST# from that API and use native
-> control for others. We did discuss such design during the pwrctrl rework, but I
-> deferred it due to the lack of real need.
+--k67b6VAZddAezzxA
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-What about doing it in small steps? Controller can provide callback and
-if no callback exists then try to use PERST# GPIO from DT, maybe via
-that pwrctrl framework?
+> Shikra integrates two Qualcomm ETHQOS controllers based on the Synopsys
+> GMAC IP, similar to previous platforms. Register qcom,shikra-ethqos
+> backed by a new shikra_data descriptor that enables the three NOC clocks
+> required for DMA memory access (stmmaceth, axi-noc, pcie-tile-axi-noc),
+> and the 36-bit DMA address width.
+>=20
+> Set the NOC clock rates through an OPP table to ensure proper voting of
+> the VDD_CX power domain. The stmmac core enables stmmaceth before the
+> glue driver applies the OPP vote, both at probe and on resume. The
+> glue driver selects the OPP before enabling its link and NOC clocks,
+> and releases it after disabling those clocks.
+>=20
+> Shikra's rgmii-id configuration supplies both TX and RX delays in the
+> PHY. Therefore, enable phy_managed_delays to select the DLL-bypass
+> sequence. This descriptor supports RGMII_ID; no POR table is needed
+> for that bypass operation. Other RGMII modes produce the shared probe
+> warning and are not supported by this descriptor.
+>=20
+> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 
-Later controller drivers step by step, could be cleanup and move their
-own logic PERST# logic into pwrctrl framework (or any other which would
-fit for PCI subsystem).
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
 
-But at least provide a direction or way how new drivers or new changes
-should be moved. Because right now the logic which belongs to
-endpoint/card drivers is spread across whole linux codebase and every
-one controller driver is doing PERST# thing on it own.
+> ---
+> v5: describe the OPP sequence in detail in the commit message and clarify
+> the implemented RGMII_ID support to address queries raised by Sashiko.
+>=20
+> v4: set phy_managed_delays to true for Shikra and reworded the commit
+> message to clarify concerns raised by Sashiko.
+> ---
+>  .../net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c   | 19 +++++++++++++=
+++++++
+>  1 file changed, 19 insertions(+)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
+ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> index 1da727fb8c59..0201ba2e3158 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
+> @@ -333,6 +333,24 @@ static const struct ethqos_emac_driver_data emac_v4_=
+0_0_scmi_data =3D {
+>  	.setup =3D ethqos_scmi_setup,
+>  };
+> =20
+> +static const char * const shikra_noc_clk_names[] =3D {
+> +	"stmmaceth",
+> +	"axi-noc",
+> +	"pcie-tile-axi-noc",
+> +	NULL,
+> +};
+> +
+> +static const struct ethqos_emac_driver_data shikra_data =3D {
+> +	.dma_addr_width =3D 36,
+> +	.has_emac_ge_3 =3D true,
+> +	.noc_clk_names =3D shikra_noc_clk_names,
+> +	.num_noc_clks =3D ARRAY_SIZE(shikra_noc_clk_names) - 1,
+> +	.rgmii_config_loopback_en =3D false,
+> +	.phy_managed_delays =3D true,
+> +	.dwmac4_addrs =3D &ethqos_dwmac4_addrs,
+> +	.setup =3D ethqos_hlos_setup,
+> +};
+> +
+>  static int ethqos_dll_configure(struct qcom_ethqos *ethqos)
+>  {
+>  	struct device *dev =3D &ethqos->pdev->dev;
+> @@ -1109,6 +1127,7 @@ static const struct of_device_id qcom_ethqos_match[=
+] =3D {
+>  	{ .compatible =3D "qcom,sa8255p-ethqos", .data =3D &emac_v4_0_0_scmi_da=
+ta},
+>  	{ .compatible =3D "qcom,sa8775p-ethqos", .data =3D &emac_v4_0_0_data},
+>  	{ .compatible =3D "qcom,sc8280xp-ethqos", .data =3D &emac_v3_0_0_data},
+> +	{ .compatible =3D "qcom,shikra-ethqos", .data =3D &shikra_data},
+>  	{ .compatible =3D "qcom,sm8150-ethqos", .data =3D &emac_v2_1_0_data},
+>  	{ }
+>  };
+>=20
+> --=20
+> 2.34.1
+>=20
 
-It is important to note that Warm resets and its timings are defined in
-PCIe spec, so controller drivers could be unified and do not have to
-implement each one that sleeps and retries for Warm resets (PERST# pin).
-This logic is not controller driver specific, but is generic to PCIe at
-all. The only specific thing is how to set state of PERST# pin.
+--k67b6VAZddAezzxA
+Content-Type: application/pgp-signature; name=signature.asc
 
-I was looking for my old emails and I found these:
+-----BEGIN PGP SIGNATURE-----
 
-https://lore.kernel.org/linux-pci/20211022183808.jdeo7vntnagqkg7g@pali/
-- how to extract common code from pcie controller drivers to some helper
-  functions or common pci code
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayQYFwAKCRA6cBh0uS2t
+rERDAPwLy8Wtzs/w5MUPLPY8vYylnUlm9OOzg2hczcqLEXITQwD/RRGRZn4ZPs89
+pIKjEa/r7GlbNx5z9cA34CLQDAe51QQ=
+=dxgR
+-----END PGP SIGNATURE-----
 
-https://lore.kernel.org/linux-pci/20210301171221.3d42a55i7h5ubqsb@pali/
-- doing hot reset via sysfs
-
-Some ideas from them can be still useful, even when the API was replaced
-changed (e.g. to pwrctrl).
-
-Reason why controller drivers are still parsing and owning PERST# GPIO
-is that this was not extracted into common code yet.
-
-> > > > If you have a problem with particular endpoint device, which requires
-> > > > the PERST# reset, then it is either an issue with the endpoint device or
-> > > > with endpoint driver. Afaik mwlwifi driver is not part of the linux
-> > > > kernel and when I saw it in the past it was in bad shape, so I would not
-> > > > be surprise if it does not work correctly with different types of
-> > > > resets. If there is an (HW) issue with device and the Non-fundamental
-> > > > reset is not enough, then the device driver should trigger the
-> > > > fundamental reset. And not misusing the controller driver for triggering
-> > > > the fundamental reset when non-fundamental was requested.
-> > > > 
-> > > 
-> > > FYI: Most of the controller drivers handle PERST# on their own. There is a
-> > > pwrctrl framework which is supposed to handle PERST# along with power to the
-> > > downstream devices, but most of the controller drivers parse PERST# on their
-> > > own. And since we do not have shared GPIO functionality, it becomes problematic
-> > > to use PERST# in pwrctrl drivers.
-> > > 
-> > > - Mani
-> > > 
-> > > 
-> > 
-> > So this just proves that hacking the pci-mvebu PCI_BRIDGE_CTL_BUS_RESET
-> > does not solve the reported problem at all. If the problematic endpoint
-> > device is connected to any other system (e.g. to system which uses any
-> > other controller) then the issue stay here. For example if you connect
-> > that device on x86 system, the device would not work, because on x86,
-> > triggering the PCI_BRIDGE_CTL_BUS_RESET (Hot reset) does not put the
-> > endpoint device into fundamental warm reset (which the triggering PERST#
-> > is doing).
-> > 
-> > This change here looks like an unsystematic hack for the out-of-tree
-> > mwlwifi driver or hack for the broken PCIe wifi card itself (I saw many
-> > of "not so good" wifi cards) which is not able to recover from some bad
-> > state.
-> 
-> Hmm, I agree. There is no evidence that the devices failing to recover from Hot
-> Reset can be recovered using PERST# assert+deassert. Maybe it is just this
-> device's quirky behaviour after all.
-> 
-> - Mani
-> 
-> -- 
-> மணிவண்ணன் சதாசிவம்
-
-Yes, exactly.
-
-And from my own experience, I worked with PCIe cards which were possible
-to "break" by issuing Hot Reset at some specific time. And the only
-working recover step was to do Warm Reset or Cold Reset.
-
-So I'm not surprised that people are trying to issue Warm Reset if
-something is broken. But as I said this does not belong to the PCIe Root
-port or PCIe controller driver. This is something which is a quirk for
-particular PCIe card = endpoint device.
+--k67b6VAZddAezzxA--
 
