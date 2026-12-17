@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4457F606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:04:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD233606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 13:04:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FyproMu+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idOAJRv7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=umeqmBwN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S9C8bRE/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,46 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wol7hVLGw4p7K63jnn9Sk2MLT+gF5fjbWS20nlHS3Tg=; b=FyproMu+bIFGaFf10HuSpwZ7Du
-	npox2/9VVs/oiJmycAKhBHkTjw8lPWBxvbGb28Y/SqE6T7bTyNi/1gmxyVm+kq2MQGe6foP7r7PzX
-	HAvzyH1Ly+ylZKP5nHz6ngzvDdd+f0UZya4JA/N6k1RvZkRkez7ltR25JWNL6uqrwddiPP59CtsaX
-	0c1s0/CGnZ+uMzcAxOiLL1Cx/G4pXJDM97VCU0Y/kbfQAOIwi67XVZJHTGkSpznHB5eoA9QcJ3E96
-	t+5cFjBz5jcu+V2N/q0S3f6DapsPR4kAb2c3pn86jJRyDscKdwoJgOVJbx49xYSSHnIfvqjFGotC5
-	dXC8dC4g==;
+	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=; b=umeqmBwN6Tpu61bk+8JBqCfVCG
+	JX5T4my/ZUGjofe6Ltfx7xtsXEnaXt/uMxBF5OMzVeVaF6tmaf2yDsSnrc7gbg4tTFyprQK/eetZV
+	wEZe1nd5CDeL8VqJiztHLMlytEU6DzKp1buQZOFQ3161p6n8st8F5X6XPbtyxLipQh2SK9t/YWZJa
+	1a3vBHF5Fxuaeg1OXZkRk/yMvk8K2PCAewfuPebI7C3nWKGJglevyub3IKdD0auIE/4f21C/15e0B
+	C/WBzD+6oyfDoAQnjnw7+vZqCJifg2SfLqA/bi8psQPr5ZCHaqzz0TDV8TWtokOiTvQ7G5Eq2eD4E
+	2tUI/HFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeB9q-0000000GpOM-0y3Y;
-	Thu, 17 Dec 2026 13:04:30 +0000
+	id 1xeB9x-0000000GpU5-2QoF;
+	Thu, 17 Dec 2026 13:04:37 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeB9o-0000000GpNc-3fFp;
-	Thu, 17 Dec 2026 13:04:28 +0000
+	id 1xeB9u-0000000GpRo-2b9z
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 13:04:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 1F11262562;
-	Thu, 17 Dec 2026 13:04:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0EC191F01568;
-	Thu, 17 Dec 2026 13:04:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 12AF76259A;
+	Thu, 17 Dec 2026 13:04:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5EFF21F00936;
+	Thu, 17 Dec 2026 13:04:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797512667;
-	bh=wol7hVLGw4p7K63jnn9Sk2MLT+gF5fjbWS20nlHS3Tg=;
+	s=k20260515; t=1797512673;
+	bh=TpTITuVuRRUWleDk3aLZKGuxo5LRrReR1dnlM1XJi5k=;
 	h=From:To:Cc:Subject:Date;
-	b=idOAJRv7iskZIE4JCQVipGOBT0zLbM8gjwXactKgSBFUeAt5PeBfMCVYUv/HYegVU
-	 5grGjcqA4oZnVgDQw7Z/HQKxR2nbzVHuAU3drazHCbMysZSmJnCWLS46ydgIv/d41v
-	 9loz/ZBoKTWbGtgt+4BT3r6YBgW7ZmKr7Df5qG9tw3/jjFbbPeEwsc9MKHYBwXlhtg
-	 xIbnVOKEVeF4vwJOX4PlbZORncysdkuU+CnlsQKtAHl+9gVAR5ZUja1nAXvKiXEm3w
-	 B9cgMvKGbRdI4yJGhY+cJuoHHxFYvUgR0AxJ3jNSTwvJqYg4arH6DN6eioukEqgeNa
-	 8zodB09UGfqgw==
+	b=S9C8bRE/lF9IKMIoVznklvnrA9RmgxJKWA+LF59O87AA6UbBkLfQj6WgYLOS6/DgF
+	 YGdxO4nbk9ZXPbsyTUmcjnOQFbpKTHtdD/JpYfLm2irrV9hbmPREUEwuUBDP9BvkyU
+	 REIhE3Xs/UZ3M+c42NQu+8TQ95KTn8cDj5DfLQ/0aM6LDNk+7PIlA6spoxKSw2PTM6
+	 tjF64HDLhdYU6OdEtZEcff9EdebeF1Jiq7NoRgSVHmEww4owUzjVOrcMcInABO+aEU
+	 l3+t6t0AkPXqWvxzclh0OCYdTi4pyTS1jU5+2RVj/NwYa/YeWD1QRqe5dEcTIfJZcE
+	 jvfaUd4fdwkow==
 From: Sasha Levin <sashal@kernel.org>
-To: Sebastian Reichel <sre@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Hang Nan <2122295973@qq.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH 1/2] power: supply: cpcap-battery: read the battery status without epc_sem
-Date: Thu, 17 Dec 2026 08:04:24 -0500
-Message-ID: <20261217130425.2741745-1-sashal@kernel.org>
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	Yauhen Kharuzhy <jekhor@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-rtc@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] rtc: mxc: fix recursive locking of irq_lock in the alarm interrupt
+Date: Thu, 17 Dec 2026 08:04:31 -0500
+Message-ID: <20261217130431.2742015-1-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -71,50 +79,51 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Droid 4 and other Mapphone devices, a charger event that races with
-an unbind or module unload of cpcap-battery hangs both the charger work
-and the task doing the unbind or unload.
+The interrupt handler takes rtc->irq_lock and, when the alarm has fired,
+calls mxc_rtc_irq_enable() to turn the alarm interrupt off.
+mxc_rtc_irq_enable() takes rtc->irq_lock again. This happens on every
+alarm interrupt, which also covers the update interrupts the RTC core
+emulates with the alarm, so setting a wake alarm or running hwclock is
+enough to get there.
 
-cpcap-charger lists the battery as its supplicant, so each
-power_supply_changed() on the charger runs
-cpcap_battery_external_power_changed() with the battery's epc_sem held
-for read. The callback then reads the battery status through
-power_supply_get_property(), which takes the same epc_sem for read
-again. If power_supply_unregister() has queued for the write side in
-between, the second down_read() waits behind the writer, and the
-writer waits for the first reader: both tasks hang. With lockdep
-enabled, the first charger event prints "possible recursive locking
-detected".
+On PREEMPT_RT the handler runs in a thread and irq_lock is a sleeping
+lock, so the irq thread blocks forever on a lock it holds itself. The
+RTC interrupt is never handled again and every later user of irq_lock,
+such as a read of /dev/rtc0 or arming an alarm, hangs. On other kernels
+the SoCs that use this driver (i.MX27, i.MX31) are uniprocessor, so it
+does not hang, but lockdep reports recursive locking, or DEBUG_SPINLOCK
+reports spinlock recursion when lockdep is off.
 
-Read the status with power_supply_get_property_direct(), which is meant
-for a supply reading its own properties from a callback.
+Clear the alarm interrupt enable bit directly in the handler, under the
+lock it already holds.
 
 Found with slockdep.
 
-Fixes: 9f7f7a859451 ("power_supply: serialize property access with unregister")
+Fixes: c92182ee0b5a ("drivers/rtc/rtc-mxc.c: make alarm work")
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/power/supply/cpcap-battery.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/rtc/rtc-mxc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/power/supply/cpcap-battery.c b/drivers/power/supply/cpcap-battery.c
-index da214b37aa543..2d9b30cf5285a 100644
---- a/drivers/power/supply/cpcap-battery.c
-+++ b/drivers/power/supply/cpcap-battery.c
-@@ -637,7 +637,7 @@ static void cpcap_battery_external_power_changed(struct power_supply *psy)
- {
- 	union power_supply_propval prop;
+diff --git a/drivers/rtc/rtc-mxc.c b/drivers/rtc/rtc-mxc.c
+index f91b0994b715f..c4654678774d9 100644
+--- a/drivers/rtc/rtc-mxc.c
++++ b/drivers/rtc/rtc-mxc.c
+@@ -200,7 +200,8 @@ static irqreturn_t mxc_rtc_interrupt(int irq, void *dev_id)
+ 	if (status & RTC_ALM_BIT) {
+ 		events |= (RTC_AF | RTC_IRQF);
+ 		/* RTC alarm should be one-shot */
+-		mxc_rtc_irq_enable(&pdev->dev, RTC_ALM_BIT, 0);
++		writew(readw(ioaddr + RTC_RTCIENR) & ~RTC_ALM_BIT,
++		       ioaddr + RTC_RTCIENR);
+ 	}
  
--	power_supply_get_property(psy, POWER_SUPPLY_PROP_STATUS, &prop);
-+	power_supply_get_property_direct(psy, POWER_SUPPLY_PROP_STATUS, &prop);
- }
- 
- static enum power_supply_property cpcap_battery_props[] = {
+ 	if (status & PIT_ALL_ON)
 -- 
 2.53.0
 
