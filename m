@@ -2,73 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EAEF606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 06:42:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A7EA606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 06:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=At+TuA3B;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d+OzUhRy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4TnbUt5O;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SM5Ukexv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PuQtufhGUjLsqe98fl4ewGmTjZnlrfc4IQuk25Dq93I=; b=At+TuA3BEp/QyE
-	SPal6fRMHqwBD6H3A4McwgumtFltXlTcxKSNeP+i2LQ86YnLTBjW6qKXXqhw7B9GzNmrC2w6JkBzZ
-	yvZuv/9/bI4RSUALMrGY2ztn0xBi+0iSSGQf6ns8UzPm1HYolcgZwSlTYwgrxj+atZvzXQc635enk
-	RMN5yj6YptmzeubNFKqusyzKKgVsyHbvYWhB/XOmy1cghAyGIIwtd/eeoTyskrmWZz/NfLtZtwFLG
-	Q6U1fh/J7EO/7J4ht92N4oGWylstEoHcnh0ylVODgw0K7dnbIoOf90PUTQg8e3QNDSi5a+3uQ6hg6
-	lpXZSsdIc6Pk171jRhYw==;
+	List-Owner; bh=xHWIDBigPTOlHkNcGh+loDRTfdEpQqgTogyTQ0I1F8Y=; b=4TnbUt5OXr8PjE
+	4sD66ztmlV/8qcZCa0rEScz+/Z+ClifjAfSDBoe7j+K+iF37oZwhYp/bGtjOFF9uOwoF54qr6ywwB
+	udgkA0bxUq1VV3YyxB66KosadkbGSsMGBFdKIRnd70zqQxg6LHe/tEHmMEz1nopMas2NXUw5hyImD
+	t+5TYofeeqVcpPnc3HmX9gfCG/dYhdoRoJyGletNBwqsmbViemTS7O46H1Cwx01V5e4R30xaOkfJf
+	LFCnt2sRrtbxY6P9IW/FtUs9MYO3i5jvKmLyhDRwqSW1ZRyS7sNINkFQojg9y/vr89OBRQpvh7b7z
+	seP1bASZ93aoml9hE6wQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5CW-0000000FsLs-441Z;
-	Thu, 17 Dec 2026 06:42:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xe5K3-0000000Fssg-150a;
+	Thu, 17 Dec 2026 06:50:39 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5CV-0000000FsLd-2BAm;
-	Thu, 17 Dec 2026 06:42:51 +0000
+	id 1xe5K1-0000000FssP-0nOE
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 06:50:37 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E1CBF435B8;
-	Thu, 17 Dec 2026 06:42:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E40EF1F00936;
-	Thu, 17 Dec 2026 06:42:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D7056402F5;
+	Thu, 17 Dec 2026 06:50:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A7941F00936;
+	Thu, 17 Dec 2026 06:50:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489770;
-	bh=PuQtufhGUjLsqe98fl4ewGmTjZnlrfc4IQuk25Dq93I=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=d+OzUhRyRkEr+HQhtq4xCUNhX6JIzOvevwweuBF2J6YUCcbrpsb6Wq1P+6UMe7VS7
-	 Ed2AsYmfeNgofCIVAQYZYTdEgjLouXlKKRX02lo0lcexbSSlAP2WTyZxyzPIN53l2c
-	 epAc/r5l0CZcC0U1PKTHhGJoXj+5AyLypbPkEyevxe6DX0dwMMRhIrYxnQt2M/5Q0y
-	 OHWH8xwJQJJJjNZWx9TxNqjOhZnrPQdVyLW7WISgAm8uX+XI1nCWSoUAYNlhDgVeIJ
-	 t5R9QpiAZdvqolS7WDcfgkAVToX2xtbxVR5/ZkbjaX0Gd0g/+lUd1vpRkeYYw6amOS
-	 MovyPia+KEAlw==
+	s=k20260515; t=1797490236;
+	bh=xHWIDBigPTOlHkNcGh+loDRTfdEpQqgTogyTQ0I1F8Y=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=SM5UkexvV52ABcKDkpZLyH531b53Zgokw/Zx1eUZcTSaUxUctwIDLvrsSmwj7dXzV
+	 GtwGHj8rB1RqhupX3vgDq7lvlS05SpM34cYI2PPEWDwF6NcoWCOJvPRooqFtfo09tN
+	 e2kgj5TMfNZQKYSNFFvqc1N6jqiaTROImqL/3x0p6qKXDYpTvbosDCUDGct78DrusR
+	 EQavonyrmsHI2MkVHcFnbw+YcitmQqus10jhjkzM4BXCCM3SSk/SgjFAsyhGptcslq
+	 GLpUswy7cYLteEu4on9ynr0+lUz5zGOmblzvgN7qLX/vLXVBTxKgW+UT3Vd7L8leA7
+	 muy81IfN4N6gQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Borislav Petkov <bp@alien8.de>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+Date: Thu, 17 Dec 2026 12:20:20 +0530
+Message-ID: <yq5a4iccjt8z.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 1/4] dt-bindings: clock: mediatek: Add MT6983 clock
- controllers
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
- Chun-Jie Chen <chun-jie.chen@mediatek.com>, devicetree@vger.kernel.org, 
- linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- phone-devel@vger.kernel.org, Roman Vivchar <rva333@protonmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261217-aries-clk-v2-1-812507bed2a1@yahoo.com>
-References: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
- <20261217-aries-clk-v2-1-812507bed2a1@yahoo.com>
-Date: Thu, 17 Dec 2026 07:42:47 +0100
-Message-Id: <179748976721.16237.14142335855575691752.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,62 +107,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-17 01:05 +0530, Venkat Yadlapati wrote:
-> Document the clock controllers of the MediaTek MT6983 (Dimensity 9000):
-> 
->  - apmixedsys, topckgen, vlpckgen, infracfg_ao and pericfg_ao provide
->    the PLLs, the muxes and the infrastructure and peripheral gates, like
->    on MT8186;
->  - the three imp_iic_wrap blocks gate the I2C controllers, and the two
->    ufscfg blocks hold the UFS host controller gates and resets. The
->    gates are not described by the MediaTek kernel, so only the resets
->    get indices for now;
->  - audsys gates the audio front end;
->  - camsys, the two vdecsys and the two vencsys blocks gate the camera,
->    video decoder and video encoder subsystems. They are only accessible
->    while their power domain is on, so they get their own binding, which
->    requires one.
-> 
-> Add one clock index header per block, a reset index header for
-> infracfg_ao and one for the ufscfg blocks. The display subsystems
-> (dispsys0 and dispsys1), whose clocks are registered by the mmsys driver
-> like on the other MediaTek SoCs, get a clock index header too; their
-> mmsys compatibles come with the display series.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Borislav Petkov <bp@alien8.de> writes:
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> On Wed, Dec 16, 2026 at 02:05:19PM +0530, Aneesh Kumar K.V wrote:
+>> I meant the CoCo firmware stack. As you can see from the existing x86
+>> callers that need zeroed memory, they do memset() after a
+>> private-to-shared conversion because the conversion can modify the
+>> contents.
+>
+> What CoCo firmware stack and what does that have to do with zeroed memory?
+>
 
-<form letter>
-This is an automated instruction, just in case, because many review
-tags are being ignored. If you know the process, just skip it entirely
-(please do not feel offended by me posting it here - no bad intentions
-intended, no patronizing, I just want to avoid wasted efforts). If you
-do not know the process, here is a short explanation:
+By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assists w=
+ith the
+private-to-shared conversion. The connection to zeroing is that the
+contents seen through the shared mapping need not match what the guest
+wrote through the private mapping. I guess for both SEV-SNP and TDX, if
+the allocator needs to return zero-filled memory, we need an explicit
+memset() after conversion to shared, right? Clearing the private page
+before conversion doesn't guarantee that the resulting shared mapping
+contains zeros.
 
-Please add Acked-by/Reviewed-by/Tested-by tags when posting new
-versions of patchset, under or above your Signed-off-by tag, unless
-patch changed significantly (e.g. new properties added to the DT
-bindings). Tag is "received", when provided in a message replied to you
-on the mailing list. Tools like b4 can help here ('b4 trailers -u ...').
-However, there's no need to repost patches *only* to add the tags. The
-upstream maintainer will do that for tags received on the version they
-apply.
+BTW, I am reworking the series to leave set_memory_decrypted() unchanged
+and split the series into two parts:
 
-https://elixir.bootlin.com/linux/v6.15/source/Documentation/process/submitting-patches.rst#L591
-</form letter>
+1. Add the shared-memory allocator and convert its direct users,
+   including ITS and dma-buf. Zeroing follows __GFP_ZERO.
 
-Best regards,
-Krzysztof
+2. Convert DMA and SWIOTLB allocations, including shared CMA handling,
+   pool allocation sizes, and sharing-granule alignment.
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Optimizing away multiple clears can be handled in a future series.
+
+-aneesh
 
