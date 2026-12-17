@@ -2,75 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E21606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:30:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D0C8606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MDK/q+lm;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kDSP85lE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DD2uXxhu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=KuyqY+as
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4CFWRKghRmD8QZUDF7nYoNssycKEivl/+vfVb1ipGKs=; b=MDK/q+lmRSXnui
-	24nfYCwIzXPqsxzLmaX8Nf7Ec0alWPwPMHANcHx/mhnv05WfsVepSmeHbvUaEwVREAEYLA5S/0M2i
-	9GxWSJ5xbliU6JXxZ2hhilUZUXL1J7s29bTsQp8bVkDhC2U/pvGbjdOOGdF8uJb4D7Ja16xb77dhC
-	m5xH5RxX2TLyIoe5xsZL9T5MYD48nZHFC0r/8qWtUQb7QIMHlaOl2DBmwavpWp9PC6UdHjLOETp1v
-	ATWEyiem+s13/QSd4ioBydwtQMdMWo87HV/aBJpEgI0BrF7x+0cmYXy1G6YcMjzU8tZqrCw3ci+LB
-	1Wfoc1h640yqdjxqNewg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:Subject
+	:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=26aeuz05NyM2rXbycVgRT2/bEg6HVcNzn6VTzTDa1Qg=; b=DD2uXxhugVT7xelOGf2/Y4aCBm
+	xw2K/VSBT7Rnd/jwuctk+9zElVXDAIymboHFp8uPGra/xSMVxMbUVt7mi68G739vVwUXq/hfjRgF7
+	d0VOYdCiv+7UjHgRSyILE/BO1pd7JdsLfGf698M+LN5p9BS29Q7H98AmoqfJJOXJ+LzBpXsAqM3Wc
+	m9gSYWMAhrXcEvUImMyqLaDvRC7IzWcD0ZZehfHwS+12LpX3kk3L+Rm4fEC70ubTJM1R+FcXUQNUz
+	a2eijek2cvrSmQ9ZQaSmsZO37KN757z6/ZMlau+huLwMWC6/UMVCGllu8Cga+a6gwCDQUKNtRFObv
+	VL1HV6oQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeENB-0000000HNkz-34CU;
-	Thu, 17 Dec 2026 16:30:29 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEN9-0000000HNkQ-0Ukp;
-	Thu, 17 Dec 2026 16:30:28 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 0F5644E41A06;
-	Thu, 17 Dec 2026 16:30:25 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D3A7460439;
-	Thu, 17 Dec 2026 16:30:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A5280103C1F4B;
-	Thu, 17 Dec 2026 17:30:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797525019; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=4CFWRKghRmD8QZUDF7nYoNssycKEivl/+vfVb1ipGKs=;
-	b=kDSP85lEI47YI0X1cLjo+KV6HMO+pxGaM0vq01t5kozMqkoMnDHDMEVONKtKuKmdLDalPh
-	4HpvB1+Mw50P4iM+O1qPnLqW7Y8W2YrUoSl8AezCvCS+moLAO8sgNeGL8ChMukCN5K6vPY
-	1N7q3k8//v1xqTLibTP3Fqs/0VR6fy5pdwmdWeVJkaTfGSB0v9JXFUt3Ook/bGr6bSd1sA
-	1Z36IrZQ+qKqEQ6kfyRByRWhtmL4Mk++heH5vPeuPQ8qMBPZ3Yy0+7OcwaTiFLihz5aYv/
-	NgpaMVtMJnyDJDaq3S8DYRUalYjga9oYLhOipQ/10dBPpEab+hC63ITOSY9RgQ==
-Message-ID: <5b81789a-1a8b-499b-8724-6d13bde986b6@bootlin.com>
-Date: Thu, 17 Dec 2026 17:30:12 +0100
+	id 1xeER3-0000000HON3-1Mx1;
+	Thu, 17 Dec 2026 16:34:29 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeEQz-0000000HOME-3b9y
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 16:34:28 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 26DDA143D;
+	Thu, 17 Dec 2026 08:34:22 -0800 (PST)
+Received: from [10.41.1.20] (unknown [10.41.1.20])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 030DA3F628;
+	Thu, 17 Dec 2026 08:34:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797525264; bh=1rlMEZkpH2/1BB/RZzHLqrdx3CyL4qNskxlulWjLk0I=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=KuyqY+astZb5OUcEZD3EVvc1+GT/lXR4vfDZnS1+zYtcxWNuk9ICe2agsKVLA+UaR
+	 aAadhLgUv5JX+hphy+ZsVrHzlDmdnAbaOVlipJLIyDTZo72w1RVesqnm7yM+j0QYIh
+	 KaRrTWKZTh/UfIy1MrJjurA599cU0nGnjnRhj51s=
+Message-ID: <69cc5c80-d108-426b-afe2-86e76dce6e86@arm.com>
+Date: Thu, 17 Dec 2026 17:34:21 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
-To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Roger Chen <roger.chen@rock-chips.com>
-Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- stable@vger.kernel.org
-References: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [RFC] firmware: smccc: lfa: Inventory and notification failure
+ recovery
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+References: <20261203093420.3433195-1-jiangtianfeng@linux.alibaba.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <20261203093420.3433195-1-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_083027_472975_FD69248A 
-X-CRM114-Status: GOOD (  43.86  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_083425_995141_B3C7AE99 
+X-CRM114-Status: GOOD (  65.43  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,215 +68,264 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: mark.rutland@arm.com, salman.nabi@arm.com, lpieralisi@kernel.org, linux-kernel@vger.kernel.org, sudeep.holla@kernel.org, nirmoyd@nvidia.com, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Jiangtian,
 
-On 12/15/26 13:32, Alexey Charkov wrote:
-> Stop the DMA on shutdown, so that it no longer writes to memory once
-> kexec hands that memory to the next kernel. The Rockchip glue driver has
-> no .shutdown callback and nothing else on the platform bus stops the
-> controller: received frames otherwise keep landing in buffers the old
-> kernel had posted, until the next kernel probes the device and resets
-> it. Put the shutdown logic in the stmmac core, behind a platform
-> wrapper, so that the other glue drivers can adopt it as they get tested.
+On 12/3/26 10:34, Jiangtian Feng wrote:
+> Hi Andre,
 > 
-> Don't rely on userspace taking the interface down first: "kexec -e" from
-> kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
-> the reboot syscall itself since systemd v261, as do initramfs loaders.
-> On an RK3576 board with the link up and LAN traffic flowing, the next
-> kernel then fails to unpack its initramfs ("ZSTD-compressed data is
-> corrupt") or oopses later, with frames sent after the handover found in
-> its memory.
-> 
-> Stop only the queues, the DMA and the MAC, as suspend does, and leave
-> the PHY alone: closing the interface would detach the PHY and assert its
-> reset, cutting off Wake-on-LAN through the PHY on power-off.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
-> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-> Signed-off-by: Alexey Charkov <alchark@flipper.net>
-> ---
-> Testing: on an RK3576 board. To make the problem visible, kexec with
-> --no-ifdown while another host sends frames to an unused unicast address
-> and the old kernel's interface is in promiscuous mode, then scan the new
-> kernel's RAM through /proc/kcore for frames sent after the old kernel
-> printed "Bye!". Without the fix, the next kernel failed to unpack its
-> initramfs, hung before mounting the root filesystem or oopsed, and the
-> scan found such frames in pages the old receive ring had posted. With
-> it, 5 of 5 kexecs booted with no such frames.
-> 
-> As after stmmac_suspend(), the interface stays up with NAPI disabled, so
-> a dev_close() after shutdown would disable NAPI a second time and never
-> return. Nothing in the shutdown path closes it at that point.
-> 
-> The other platform glue drivers will follow through net-next, once this
-> reaches it.
-> ---
-> Changes in v4:
-> - Stop only the queues, the DMA and the MAC in a new stmmac_shutdown(),
->   leaving the PHY alone instead of closing the interface, which drops
->   the Wake-on-LAN and adapter reset handling (Maxime)
-> - Link to v3: https://patch.msgid.link/20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net
-> 
-> Changes in v3:
-> - Use the helper in dwmac-rk only, leaving the other glue drivers to a
->   follow-up through net-next (Maxime)
-> - Point Fixes: back at the dwmac-rk driver
-> - Leave an interface alone on power-off when its PHY handles
->   Wake-on-LAN too, and check for that under RTNL (Sashiko)
-> - Drop a pending adapter reset on shutdown (Sashiko)
-> - Mention "systemctl kexec" in the commit message, as systemd issues the
->   reboot syscall itself since v261
-> - Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
-> 
-> Changes in v2:
-> - Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
->   it in every platform glue driver, calling it from the dwmac-sun8i
->   shutdown callback too (Maxime)
-> - Leave an interface armed for Wake-on-LAN alone on power-off
-> - Point Fixes: at the original driver, which every platform glue
->   inherits the problem from
-> - Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
-> ---
->  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
->  drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  1 +
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 26 ++++++++++++++++++++++
->  .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 12 ++++++++++
->  .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
->  5 files changed, 41 insertions(+)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> index 051f338bb71f..dfe87c2461bc 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
-> @@ -1810,6 +1810,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
->  
->  static struct platform_driver rk_gmac_dwmac_driver = {
->  	.probe  = rk_gmac_probe,
-> +	.shutdown = stmmac_pltfr_shutdown,
->  	.driver = {
->  		.name           = "rk_gmac-dwmac",
->  		.pm		= &stmmac_simple_pm_ops,
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> index db5d144adbc9..740aedf29fe2 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-> @@ -424,6 +424,7 @@ void stmmac_xdp_release(struct net_device *dev);
->  int stmmac_get_phy_intf_sel(phy_interface_t interface);
->  int stmmac_resume(struct device *dev);
->  int stmmac_suspend(struct device *dev);
-> +void stmmac_shutdown(struct device *dev);
->  void stmmac_dvr_remove(struct device *dev);
->  int stmmac_dvr_probe(struct device *device,
->  		     struct plat_stmmacenet_data *plat_dat,
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 033e1a1bd3b6..f02f1c400306 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -8533,6 +8533,32 @@ int stmmac_suspend(struct device *dev)
->  }
->  EXPORT_SYMBOL_GPL(stmmac_suspend);
->  
-> +/**
-> + * stmmac_shutdown - stop the DMA on shutdown
-> + * @dev: device pointer
-> + * Description: Stops the DMA, so that it no longer writes to memory once
-> + * kexec hands it to the next kernel. Leaves the PHY alone.
-> + */
-> +void stmmac_shutdown(struct device *dev)
-> +{
-> +	struct net_device *ndev = dev_get_drvdata(dev);
-> +	struct stmmac_priv *priv = netdev_priv(ndev);
-> +
-> +	rtnl_lock();
-> +	netif_device_detach(ndev);
-> +
-> +	if (netif_running(ndev)) {
-> +		mutex_lock(&priv->lock);
-> +		stmmac_disable_all_queues(priv);
-> +		stmmac_stop_all_dma(priv);
-> +		stmmac_mac_set(priv, priv->ioaddr, false);
-> +		mutex_unlock(&priv->lock);
-> +	}
-> +
-> +	rtnl_unlock();
-> +}
-> +EXPORT_SYMBOL_GPL(stmmac_shutdown);
+> I would like to discuss the recovery semantics after an LFA activation
+> and after notification setup failures. This is a design discussion only;
+> I am not proposing to transplant an existing implementation.
 
-I tried to make sense out of what sashiko is saying. It suggests it
-hangs when shutting down while the iface is down, but that doesn't
-happen.
+thanks for reaching out, and indeed I came to think about some of those 
+points as well already.
 
-It would if napi is disabled but the interface is running, a known
-problem that can happen if for example setting the MTU fails.
-
-There's been a few series for that, they were too big to go in as is,
-but I expect this'll eventually trickle down into net as well.
-
-So to me, it looks like this patch is correct but sashiko ain't happy
-because some other parts of stmmac are broken.
-
-I'd go with that, but I'm open to alternative approaches :)
-
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-
-Maxime
-
-> +
->  static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
->  {
->  	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-> index fc5c62b77588..b5cc3121de0c 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
-> @@ -913,6 +913,18 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
->  }
->  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
->  
-> +/**
-> + * stmmac_pltfr_shutdown - stop the DMA on shutdown
-> + * @pdev: pointer to the platform device
-> + * Description: Stops the DMA, so that it no longer writes to memory once
-> + * kexec hands it to the next kernel.
-> + */
-> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
-> +{
-> +	stmmac_shutdown(&pdev->dev);
-> +}
-> +EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
-> +
->  static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
->  {
->  	struct plat_stmmacenet_data *plat_dat = priv->plat;
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-> index 6e6561e29d6e..6da0f0d403d8 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
-> @@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
->  			    struct plat_stmmacenet_data *plat,
->  			    struct stmmac_resources *res);
->  void stmmac_pltfr_remove(struct platform_device *pdev);
-> +void stmmac_pltfr_shutdown(struct platform_device *pdev);
->  extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
->  
->  static inline void *get_stmmac_bsp_priv(struct device *dev)
+> 1. Activation success versus inventory refresh failure
 > 
-> ---
-> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
-> change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
+> Once LFA_ACTIVATE has completed with CALL_AGAIN clear, the firmware
+> handover has succeeded. A subsequent inventory refresh failure does not
+> make that activation unsuccessful, and CANCEL cannot roll it back.
+
+Yes, that's true. I saw this problem when staring at the flow lately, 
+and in v6 have now implemented this (see below).
+
+> The public implementation already ignores the inventory-refresh return
+> value after a completed ACTIVATE and reports activation success. An
+> earlier downstream 6.6 implementation propagated refresh_ret, which
+> could invite userspace to retry a completed activation. I think the
+> safer model is to preserve the public success behavior while marking
+> the inventory as refresh-needed, logging the refresh error and
+> recovering it independently. Success here means that the firmware
+> handover completed, not that inventory refresh succeeded. Until a
+> complete refresh succeeds, all sequence-based operations should remain
+> unavailable.
+
+Yes, this is now roughly what I have, though more naturally: Once the 
+activation succeeded, this is the error code (0) userland will see. A 
+failing re-enumeration will not change that. I at least now log the 
+error any LFA_GET_INVENTORY calls (or kmalloc's) produce afterwards, but 
+I don't do much about it (so no retries).
+In general I expect any errors during GET_INVENTORY to be very rare. 
+This should just be information forwarding, in contrast to PRIME or 
+ACTIVATE there is really no critical action involved. If that fails, it 
+fails, we report that and try not to crash. Since I now have rollback in 
+that process, we will probably see no components at all afterwards.
+
+> Does this match the intended ABI? If a special error is still preferred,
+> how should userspace distinguish "activation completed, inventory needs
+> recovery" from a real activation failure without inviting a retry?
+
+As mentioned: it really doesn't. The error will be logged in dmesg, and 
+the effect is that any firmware components from /sys/firmware/lfa will 
+have vanished. Which could also be the outcome of an normal activation: 
+if the new firmware doesn't provide an LFA agent anymore, it would fail 
+in a similar fashion.
+
+I don't really see a clean way to avoid this, and think ideas like "just 
+retry" are not really useful.
+
+> 2. Refresh recovery model
+> 
+> Before any retry can be safe, refresh itself must become fail-closed:
+> 
+> - Invalidate all old sequence IDs immediately after activation, before
+>    any GET_INFO call.
+> - Treat an error from GET_INFO, any GET_INVENTORY, allocation or node
+>    update as making the whole refresh incomplete.
+> - Invalidate all sequence IDs again on error and keep sequence-based
+>    operations blocked.
+> - Never treat partial enumeration as success, publish a success event
+>    based on it, or merely delete the "missing" nodes as if the inventory
+>    were valid.
+
+I think this is what I have now effectively, though the details differ:
+- I now first scan the SMC interface, and put all the components
+   reported in a *private* list (aka new_list). This means no list lock
+   involved. The smc writers lock is still hold, so no other users.
+- Then I go over the existing kset list (with that list_lock held),
+   updating any matching components with the flags from the new_list,
+   then removing that entry from new_list. Any components in the kset
+   list not found in new_list any more (component removed from LFA), will
+   be marked with -1 as the sequence ID. The kset list lock can now be
+   dropped again.
+- In a third step, all remaining entries in new_list (those which did
+   not exist before), will be added to the kset list.
+
+All of the above will be done with the smc writers lock held, so SMC 
+callers will either have seen the old state (before the activation 
+started), or the new state, with some components potentially marked as 
+invalid. Invalid means "gone", so we can just return -ENODEV.
+A work queue will clean those up independently, but this is more book 
+keeping, as the -1 will prevent them from being used anyway.
+
+Any failure in that process *should* now "roll back" everything, as in: 
+remove everything, coming back with an empty kset - though this is 
+admittedly not well tested. I have some better testing environment now, 
+especially for those corner cases, so will see how it holds.
+
+> A possible model then is:
+
+I brainstormed about this as well:
+
+> - Invalidate every old sequence ID before and after a failed refresh.
+
+The problem with that is you are uncertain what an invalid sequence ID 
+means. It could mean it's gone forever, or it may come back. So you 
+cannot return a good error code, and retrying is not good when it will 
+never come back. So the idea is to never expose the -1 outside of the 
+SMC lock. Any sysfs users would run into this lock, either coming in 
+before the activation starts, or after the refresh has finished, but not 
+in-between.
+
+> - Remove invalid nodes while keeping all sequence-based operations
+>    blocked.
+
+Really removing nodes is tricky from the sysfs handler, as kobject_del() 
+waits for any handlers to finish first. And messing directly with the 
+kset list is not a good idea, since the sysfs framework owns that list, 
+and some operations might fail if entries are removed behind its back.
+The solution is a lock (smc_lock), a "dead" flag (sequence ID -1), and 
+cleaning up afterwards, in an independent context (workqueue).
+
+> - Only after that cleanup completes, attempt a bounded delayed
+>    re-enumeration, for example at most three times.
+
+Why so? What do you expect to be fixed with a retry? If we are running 
+out of memory, we are doomed anyways, and retrying will probably fail as 
+well. If the SMC interface fails, we don't know why, and must assume 
+it's broken. So I don't retry the enumeration at all, I don't think the 
+spec suggests that this is a strategy to follow. And honestly I don't 
+see a good reason it should fail in the first place, as mentioned above.
+
+> - Complete the inventory and cleanup before clearing refresh-needed.
+>    If userspace needs a recovery-complete notification, should we add a
+>    documented KOBJ_CHANGE event only after a complete successful refresh?
+
+I thought about it, but at the moment don't issue a KOBJ_CHANGE after 
+re-enumeration. That event should be reserved for a change in the 
+pending status. If a component gets removed, we will receive 
+KOBJ_REMOVE, and any new components added will trigger a KOBJ_ADD. For 
+prevailing components, only a change in the pending status would trigger 
+a uevent. And I would argue that's all we really need to know. Is there 
+something else I am missing?
+
+>    That would be distinct from notifications for individual node changes.
+> - On persistent failure, remain fail-closed rather than allowing stale
+>    operations. Remove and probe rollback must synchronously cancel the
+>    delayed work.
+> 
+> This raises several questions:
+> 
+> - Should upstream attempt automatic recovery at all, or prefer an
+>    unbind/rebind recovery while remaining fail-closed?
+
+You mean to ask userland to trigger an enumeration, after an successful 
+activation? As shown above, I don't think this is necessary, we should 
+have a clean way now.
+
+> - Is a delayed-work attempt limit an acceptable policy, and who owns it?
+
+With my new scheme, this is more hygiene: invalid components are marked 
+with -1, and any sysfs handler will return -ENODEV, until the node will 
+be cleaned up. Even a successful clean might keep the node alive, if for 
+instance a shell has that directory as its current working directory, so 
+the refcount is greater than 0 still. But the attribute files will have 
+vanished, so no new actions can be triggered, and even if, the -1 will 
+make them return immediately.
+
+> - Discard old candidate snapshots on invalidation and rescan after
+>    recovery.
+
+Do you mean to start fresh with the enumeration after an activation, 
+dropping the old kobjs and creating them as new? I didn't like this, 
+because it creates weird effects where the same directory (UUID) will 
+have different inodes. If you "cd" into the (old) UUID directory, it 
+will stay there, but is disfunctional, even though a new (functioning!) 
+directory with the very same UUID has already been created and is usable 
+from other shells.
+
+> Before any automatic activation, revalidate the UUID, valid
+>    sequence ID, activation_capable, latest activation_pending and current
+>    auto_activate setting. Also clarify whether auto_activate and
+>    force_cpu_rendezvous are intentionally retained by UUID across node
+>    recreation or reset so an administrator must re-enable them.
+> 
+> A delayed retry is only best-effort recovery, not a guarantee that a
+> persistent firmware or allocation failure will eventually resolve.
+> 
+> 3. Notification allocation failure
+> 
+> The notification path can lose an update when its candidate-array
+> allocation fails. Moving a GFP_KERNEL allocation outside the list
+> spinlock can reduce that failure rate, but it cannot eliminate ENOMEM or
+> guarantee that another edge-triggered notification will arrive.
+
+Yeah, I was thinking about this as well. Two ideas:
+- Move the allocation outside the list lock. The size of the list will 
+not change when the smc writers lock is held, and we could retry anyway: 
+get the list length, allocate, take the list lock, check the length, and 
+retry if they don't match.
+- Avoid the whole pain of the direct activation trigger on a 
+notification, instead move that to userland: the interrupt/ACPI 
+notification just triggers a uevent(KOBJ_CHANGE), and a udev rule then 
+triggers the activation.
+
+And for the -ENOMEM problem: how realistic is that anyway? I don't think 
+we need to guarantee full functionality in that rare corner case, just 
+make sure that we don't crash?
+
+
+So as mentioned, I did some changes to the code in v6, which might 
+address some of your concerns.
+Happy to continue the discussion here, maybe in separate threads for the 
+different issues, to stay on focus.
+
+Thanks again for reaching out!
+Cheers,
+Andre
+
+
+
+> If a pending update must eventually be handled, would a single
+> serialized work item for rescanning be preferable to a synchronous retry
+> inside the notification callback? The budget-exhaustion, remove and
+> probe-rollback semantics would need to be defined at the same time.
+> Would that work item share the inventory recovery path, or should
+> notification retry remain a separate mechanism?
+> 
+> Three concrete cases I am trying to avoid are:
+> 
+> - A utility repeats a completed activation because the write returned
+>    an error.
+> - A delayed retry survives remove or probe rollback and runs after the
+>    resources have been destroyed.
+> - A notification is lost after an allocation failure with no later edge
+>    interrupt to recover it.
+> 
+> My current preference is to agree first on activation/refresh-needed
+> semantics and fail-closed behavior. Only after that should we discuss a
+> bounded inventory retry. A small change to the notification allocation
+> context can be reviewed independently, but it must not be presented as
+> a reliability fix.
+> 
+> Real EL3 firmware, notification and fault-injection testing has not been
+> run for these cases. Userspace activate-write retry behavior after a
+> completed activation has also not been tested.
+> 
+> Qoder, an AI coding assistant, helped analyze the public LFA code and
+> these failure paths and draft this discussion. The submitter reviewed
+> the content and is responsible for it.
 > 
 > Best regards,
-> --  
-> Alexey Charkov <alchark@flipper.net>
+> Jiangtian
 
 
