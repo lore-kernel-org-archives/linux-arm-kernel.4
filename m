@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF620606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F03B6606A329
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:51:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T45EycTe;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AqMSCsdj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ya3tv1On;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPWZeOYd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EG6nvQMclp8XoudPH7iABH1oq+1AWmOFK4ng0JaDUoQ=; b=T45EycTesXZHMb
-	sEP3kaX4a4cEux0+haHGnmL9S2HuhOQ8wXNvkc2e2YXnw7vTFxa2Rmco20pE0MXmTTUAdXMdaTp4t
-	XEir761Tx4Z5JxwOoFJzXGU4k9l37RUL9pjEmlrpSELdfyeyYSt2XhVSyJUAitlWj4lfqYAt1HjlK
-	CWVtUFvl5YooG3qWWrukB3QTgZP8uLK3XQG2xegHvt7tfn+h+s9M4K2tZX+GePaECk+Pk8FmHhj9V
-	tN06trpK02ZGcnj2gqNs5fKWSb/EBCpcO6D2iJWEryfVMCYvQELW3wrzuM/Sw08+b0ubpfqYCepSQ
-	NVdxRJMhIS5Eiz+nuCmA==;
+	List-Owner; bh=bBsIRRDay6DmoBVDBu+H2vKXOkIpnQ3CKaOwoKYZXSU=; b=ya3tv1On6uTks3
+	wDIdBGWBBNXyFmeaujupXJVNqYiDzZyQlp5XC3I2l1Gf4yKZNz6+2yXmjijwLdKbhsmZkdy0VMWb1
+	hS5Wgm/Kun6gBnY/kUsLIvssj4Cb2t7TcwbJpJAu0LIG1ZEhsfe95lqe/p1NbeAsHSOdVKE/aHeq5
+	qW1601E/knjRBywKNltqPXnW/qOVjM0BTmk2tSBGFxKiP9Mlen6FehrTBcHxXLtKQxKeMk9XrOMsw
+	99YgBGtBobPjKvrrvF9k31JuYLwxrTfxOwPqaAbUJEsQ/U/784hVb295J2Ztacd7pxM8FydzxzzcL
+	Du5FBN9KLAfBF0msVbhA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAxU-0000000Gm3r-3to3;
-	Thu, 17 Dec 2026 12:51:45 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xeAxS-0000000Gm1X-3g8Z;
+	Thu, 17 Dec 2026 12:51:42 +0000
+Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAwx-0000000GleF-01If
+	id 1xeAwu-0000000GlcK-3yXI
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 12:51:12 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so5040495e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:51:10 -0800 (PST)
+	Thu, 17 Dec 2026 12:51:11 +0000
+Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso531540f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 04:51:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797511869; x=1798116669; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797511867; x=1798116667; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EG6nvQMclp8XoudPH7iABH1oq+1AWmOFK4ng0JaDUoQ=;
-        b=AqMSCsdjPJa+GHEgNxcmNuLbweP+bhKb5bmIecNHICeEj59WNFIibBPULmR/PMHc5l
-         fynZdeKos8c1PvstKHlW1FPZF7xxEPKnODsYTT78MsJuK9Rd9pg5f0R3eiUWjKOxNW2l
-         muqXsOz4yMI+g/G9eYo7rHwcGbjmZJPtpAtHNFQ0kDGc1ckM1ne1kF3uHwD8J1IE7slr
-         gmGlTqyVHmditeHsHZ2hUrgaursOFjWinSdeiBorqX7N0q4SA3v8kBER0mu5Y2+4TIwv
-         FwTZPahdb9Zazb3mFtbblBZQm9RdR3YynhYC2ha0VJXGSlwjsfySyneKnZHFEPhtIt98
-         pX6w==
+        bh=bBsIRRDay6DmoBVDBu+H2vKXOkIpnQ3CKaOwoKYZXSU=;
+        b=hPWZeOYdiykZmEDaBY4fhKjUIJGYuVq9Z8AYQu5lZHu7uIMJ7fSAIIzr30FYYuFo6s
+         +rF8P+l7HAEnZWspv7k/ou1eB3l+wWk0B5C/IIFRbPTdqRGPdofvqafXdMk/RXKUQfwn
+         PhLUqq+hFs/oB7ZpMBuV6E5+QR1oZdG33rJw0XFFWZh7NnpTuZ268YMNnTNSlutH+pOr
+         uasopZHfxlfrZMqn0hYKFbpnSGS/mdXmfKD/xA4BI0+9NTXA8GHnTpMTUEtHF0L5SzDq
+         ag5vzOHhKOKjvunNmE5BZf2FFa3e9HjB+k/q0MjCOayNXT96DyfqMDP1+1W8ERvGI37L
+         kUKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797511869; x=1798116669;
+        d=1e100.net; s=20260707; t=1797511867; x=1798116667;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EG6nvQMclp8XoudPH7iABH1oq+1AWmOFK4ng0JaDUoQ=;
-        b=ChL3gR/L4HkTgqMO3jVYxg49rPqIeePE/ATiMZjzGpRLDoumxetEqfypHMRRBhFDPi
-         QhDaLr0lSPhnAQgj4AAlG6sh7mJ6e9vbo0VrtXj3Hp3Rl8WwCsisJtd0Fn7RQlnod143
-         8wJ4guoQZtEoN7VItEIBH1F4S3uln+KFZ0TIAPE0AbrnBgSd0AstWwqzwNT6Gnw+bmib
-         hqJ03qfQV9UculuvDxU9vJriXDEu1mOtFf0KNdmCbQxzCXzGnOhSCKZWcLKt0sztUc9v
-         X7P5GmAUbfnuzlVfbk71dXYr8pRLX4dAQfwNPSfhsD4Bd+PdL44eZj2SOhiLX7DAWNI5
-         gplQ==
-X-Forwarded-Encrypted: i=1; AL+hErHe9ulOdt90yGrMe3pbtsIUJmo6kpx0WVTiBEt7IVvjEJOCe22ikL533a1GdNhidDqpEAIxl3pckgW/AtMx3GPs@lists.infradead.org
-X-Gm-Message-State: AB4q+uErR7rgZ7+bUHSDSdJ3uRR6wJb0OhuffdOOH2ghf+PMVk7AQnU0
-	Usncv0TplyGhulWnmA4F6arO4fADVYHnNkPflsKqv8siR9L7ZVybgC31
-X-Gm-Gg: AZFdTZduqi/aL9ZoP3Kp/q2sxAAHHUm69nW8M1rDujOgsHGmz/ClKUMK8XzQLM1StkT
-	FKbno7GKkyJKs33+SeRaB1Zc1RKN6NQKi7GNYnZSysjbxizN9FZ1aY5ig5PMPwIC7WjPeikhdD1
-	wQx7sDW4ygQv/uOhuQ8hhblIlB56FlspBesTTML3dZD9HsEFxZvsgAmv50WtTlOsyC9IjdOsaWR
-	qaM8eoM8W91isvneqgHHxnMeE4XWsyTpnvD8XWxMa/mBTLWVgY2kH69HBiPpkIopR/gzv5uu/yj
-	T4YW3Pkx5dNs7EadneXYpRBlx5Y9tATOJge+VWs8JShb2sD+xy2ud8A4uqk5ozv0ksriRYt9Igo
-	x50R63YRx2xmkpWUJga5uOCwfNB2RD+snNsCTTJ/9wSdeXdN2fVzI6JsF+LPJwTHCsdlwzPlL79
-	ozohO/paOSBlanFm3IE5RMs0Pk47F9lWgQ1ZzKz8iAMl107g4SVToQ/LQVVDLCt4LbbRYz+/E9S
-	nxcjObSMHSSF1bGk888BWQFHZwCcC3NcNfoA1vbR2uunLFlHUwXmT/TiBJe7n3Cg7HoJW0eY2rD
-	7FYhTEgN6/PXjF01mQoFMwmY49Q1pB32rWz5vwNeCIBWZN/h7n8riigPddIMwrEgm7ErrSi/Qzg
-	CMJlFsd1KPKb4XEfcilgIAf8Dya0KEiB0KY/z3PaRF0cPocg5s4Z0hBkTPIB4VztI0SJa+qNmiQ
-	XCwuO3TV6AS8U=
-X-Received: by 2002:a05:600c:e544:b0:4bc:13e7:f9f with SMTP id 5b1f17b1804b1-4bd9e0cc965mr26757545e9.23.1797511868832;
-        Thu, 17 Dec 2026 04:51:08 -0800 (PST)
+        bh=bBsIRRDay6DmoBVDBu+H2vKXOkIpnQ3CKaOwoKYZXSU=;
+        b=Cj5mhf9QCOthUeRA2pcINfWJ20uN18UuFX+XXOe39p5eKWKHINvvRIWh+EkdG7owlS
+         egxcz04ErXK9svBEOlrZ4Iu8xYl/XyACVVhtVoDxZuzhzQtSTDUJkCo9WHElH2bTcga/
+         +/rDfNPLGoWjNc9IY25yuJILeGgovq81x32ZB9ijkBk5jQDaBZXwdLh6e0RmRlo5eRmm
+         R0fhuhe8A6/eHs6JoADCFKDT2tlvwZ9KaNFKKjYaTIyQpf4gTYWT6zxhW1jOvoImoaIs
+         pmL/AB6nKH+xSUkfgLa+HW+zlqTt19D3/CzCDXAyeC1w2DkCoY7BE9tb6qxeMZT4EGl7
+         Zq1g==
+X-Forwarded-Encrypted: i=1; AL+hErEqQps38EYjSLFInN5M8pRvYwnl6TC12OMufJJa0J7VB1NgQFK6qOL8kGf8kMp4XaOfa7TGJMYxNCf2ZBKfJOQl@lists.infradead.org
+X-Gm-Message-State: AB4q+uEXy9x5TcS1FhOq5i0EWAQ59VsEg2amp9p87oYNWzkE0adh+HXC
+	xZvICoLxNdRgeDaixxrR65kHaRkGCXNXKv1vfqsA7NuH25GPJ1Cx4bNlpDY/kAz8
+X-Gm-Gg: AZFdTZe8DjCJX0oioQh6GvPKtGV5hLyuOsvIRnssZ9KfDYEcAebZ/0TLyeN3jB2VGzQ
+	p5mfntYu2YNR3SlcxcMcUemffn0dgZs0GPN+jPXEcYnibExKZ/7rTrzwkYxPiI8DfA7Te3PZExQ
+	d0CYhiAcxTSw1Pm51OZZDyFbXF5piCAccJYqfdfQqavGrwg4QBmR7jW7wViUEhoNyjhq5/6ns6G
+	uSh5aNPX8oMhAWDoJ5X/xKv8l+cgtHX7pwnnheYxnFxvJviMHv9aPj7H7gDY6jD+MseetCASp+X
+	+Vtadx96ZoE2jTP3+UTR06ljKuL4ijtg8LWTz8lELoX36i/9Boy3qtobL3ZQtIjCQrxX/C6whv6
+	bHcvAFeUvfW8CFbf85OonXE1Zn2NChtFGz6gYSm2v8YjRc66VBPxjF6KieFcTeXcvF5q/4NFWHz
+	pq1vMdVcND2r1eeZ6dRpKSmwmBCc3+x/iPFq5rxCuwUMG31daalBTnig/zlLnTAVfBv93bpstx+
+	VpqwmXPJ6U30jVemLM3A5Z+Q42pTJdwartuOQXfEWNRDYvn3Zv0MAWunUpZtC/d2q7otcKZWh3N
+	Dl7m7MSgDY8WOlEG+eQe9dJ8O4X/zoxIpUHXcZ+wuMLxOvVBtVxx/OWcdFT8ZDpuz6J58qkpc/O
+	seludTD6iSDEnvBLLnK7shvL0ezDpesRkWO/tQnDKJt/WA5YN64G9RMg8ghIjrGjOicjZOF2l/d
+	ceTsz8oyV8OmI=
+X-Received: by 2002:a05:6000:240e:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4ec1fb49425mr3358004f8f.57.1797511867223;
+        Thu, 17 Dec 2026 04:51:07 -0800 (PST)
 Received: from bojack.localdomain ([187.13.215.236])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.07
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm12870195f8f.40.2026.12.17.04.51.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 04:51:08 -0800 (PST)
+        Thu, 17 Dec 2026 04:51:06 -0800 (PST)
 From: Stefano Radaelli <stefano.radaelli21@gmail.com>
 X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
 To: Frank Li <Frank.Li@nxp.com>,
@@ -103,9 +103,9 @@ Cc: pierluigi.p@variscite.com,
 	Qiu Guochang <guochang.qiu@cn.bosch.com>,
 	Shawn Guo <shawnguo@kernel.org>,
 	Antonin Godard <antonin.godard@bootlin.com>
-Subject: [PATCH v7 10/19] ARM: dts: imx6ulz: Add DART-6UL on VAR-6ULCustomBoard
-Date: Thu, 17 Dec 2026 13:50:06 +0100
-Message-ID: <004b0068cb49db65d344597d34c78e63822c2892.1797508448.git.stefano.r@variscite.com>
+Subject: [PATCH v7 09/19] ARM: dts: imx6ull: Add DART-6UL on VAR-6ULCustomBoard
+Date: Thu, 17 Dec 2026 13:50:05 +0100
+Message-ID: <54269fe4e4daee1cae1de6471e2b727bd4d92570.1797508448.git.stefano.r@variscite.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1797508448.git.stefano.r@variscite.com>
 References: <cover.1797508448.git.stefano.r@variscite.com>
@@ -113,8 +113,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_045111_084092_9FEB6661 
-X-CRM114-Status: GOOD (  16.21  )
+X-CRM114-CacheID: sfid-20261217_045109_752452_E59E2F5C 
+X-CRM114-Status: GOOD (  16.87  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -136,73 +136,71 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Stefano Radaelli <stefano.r@variscite.com>
 
-Reuse the i.MX6ULL carrier wiring for the DART-6UL with eMMC and
-microSD. Disable the peripherals absent from the i.MX6ULZ.
+Use the i.MX6ULL SNVS controller for the Ethernet PHY reset and
+RTC interrupt on the DART-6UL with eMMC and microSD.
 
 Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
 ---
 v6->v7:
- - Keep the basic DART-6UL board here. Add the VAR-SOM-6UL files with
-   the Concerto and Symphony boards.
+ - Limit this patch to the basic i.MX6ULL DART-6UL board. Handle the
+   VAR-SOM-6UL pin muxing fix separately.
 
 v5->v6:
- - Split out the i.MX6ULZ module and carrier changes. Include the DART
+ - Split out the i.MX6ULL module and carrier changes. Include the DART
    board with eMMC, microSD and WM8904 and its Makefile entry here so
-   the ULZ wrappers have a user in the same patch.
+   the ULL wrappers have a user in the same patch.
 
- arch/arm/boot/dts/nxp/imx/Makefile            |  3 +-
- .../imx/imx6ulz-var-dart-6ulcustomboard.dtsi  | 18 +++++++++++
- ...z-var-dart-emmc-sd-card-6ulcustomboard.dts | 20 ++++++++++++
- .../boot/dts/nxp/imx/imx6ulz-var-dart.dtsi    | 31 +++++++++++++++++++
- 4 files changed, 71 insertions(+), 1 deletion(-)
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
- create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
+ arch/arm/boot/dts/nxp/imx/Makefile            |  1 +
+ .../imx/imx6ull-var-dart-6ulcustomboard.dtsi  | 18 ++++++++++++++++++
+ ...l-var-dart-emmc-sd-card-6ulcustomboard.dts | 19 +++++++++++++++++++
+ .../boot/dts/nxp/imx/imx6ull-var-dart.dtsi    | 19 +++++++++++++++++++
+ 4 files changed, 57 insertions(+)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-6ulcustomboard.dtsi
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
 
 diff --git a/arch/arm/boot/dts/nxp/imx/Makefile b/arch/arm/boot/dts/nxp/imx/Makefile
-index 784b69026af2..43194d511a30 100644
+index ca8a9383ce9c..784b69026af2 100644
 --- a/arch/arm/boot/dts/nxp/imx/Makefile
 +++ b/arch/arm/boot/dts/nxp/imx/Makefile
-@@ -641,7 +641,8 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
+@@ -636,6 +636,7 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
+ 	imx6ull-tqma6ull2-mba6ulx.dtb \
+ 	imx6ull-tqma6ull2l-mba6ulx.dtb \
+ 	imx6ull-uti260b.dtb \
++	imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dtb \
+ 	imx6ull-var-som-concerto.dtb \
  	imx6ull-var-som-concerto-full.dtb \
  	imx6ulz-14x14-evk.dtb \
- 	imx6ulz-bsh-smm-m2.dtb \
--	imx6ulz-bsh-smm-m2b.dtb
-+	imx6ulz-bsh-smm-m2b.dtb \
-+	imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dtb
- 
- imx7d-colibri-emmc-aster-tdx-panel-cap-touch-7inch-parallel-dtbs := \
- 	imx7d-colibri-emmc-aster.dtb \
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-6ulcustomboard.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-6ulcustomboard.dtsi
 new file mode 100644
-index 000000000000..c2b27175e32a
+index 000000000000..bc975ffaf372
 --- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-6ulcustomboard.dtsi
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-6ulcustomboard.dtsi
 @@ -0,0 +1,18 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
++ * Variscite VAR-6ULCustomBoard for DART-6ULL
++ *
++ * Link: https://variscite.com/carrier-boards/var-6ulcustomboard/
++ *
 + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
 + */
 +
-+#include "imx6ull-var-dart-6ulcustomboard.dtsi"
++#include "imx6ul-imx6ull-var-dart-6ulcustomboard.dtsi"
 +
-+&can1 {
-+	status = "disabled";
++&iomuxc_snvs {
++	pinctrl_rtc: rtc-grp {
++		fsl,pins = <
++			MX6ULL_PAD_SNVS_TAMPER7__GPIO5_IO07	0x1b0b0
++		>;
++	};
 +};
-+
-+&fec2 {
-+	status = "disabled";
-+};
-+
-+&lcdif {
-+	status = "disabled";
-+};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
 new file mode 100644
-index 000000000000..3b541625d76d
+index 000000000000..58019e185887
 --- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart-emmc-sd-card-6ulcustomboard.dts
-@@ -0,0 +1,20 @@
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart-emmc-sd-card-6ulcustomboard.dts
+@@ -0,0 +1,19 @@
 +// SPDX-License-Identifier: GPL-2.0+
 +/*
 + * Copyright (C) 2026 Variscite Ltd. - https://www.variscite.com
@@ -210,28 +208,27 @@ index 000000000000..3b541625d76d
 +
 +/dts-v1/;
 +
-+#include "imx6ulz.dtsi"
-+#include "imx6ulz-var-dart.dtsi"
++#include "imx6ull.dtsi"
++#include "imx6ull-var-dart.dtsi"
 +#include "imx6ul-imx6ull-var-emmc.dtsi"
-+#include "imx6ulz-var-dart-6ulcustomboard.dtsi"
++#include "imx6ull-var-dart-6ulcustomboard.dtsi"
 +#include "imx6ul-imx6ull-var-dart-6ulcustomboard-sd-card.dtsi"
 +
 +/ {
-+	model = "Variscite DART-6UL with i.MX6ULZ, eMMC, SD card on VAR-6ULCustomBoard";
-+	compatible = "variscite,dart-6ul-imx6ulz-emmc-sd-card-6ulcustomboard",
-+		     "variscite,dart-6ul-imx6ulz",
-+		     "fsl,imx6ulz",
++	model = "Variscite DART-6UL with i.MX6ULL, eMMC, SD card on VAR-6ULCustomBoard";
++	compatible = "variscite,dart-6ul-imx6ull-emmc-sd-card-6ulcustomboard",
++		     "variscite,dart-6ul-imx6ull",
 +		     "fsl,imx6ull";
 +};
-diff --git a/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
 new file mode 100644
-index 000000000000..8b4fa4e77586
+index 000000000000..369d5d452913
 --- /dev/null
-+++ b/arch/arm/boot/dts/nxp/imx/imx6ulz-var-dart.dtsi
-@@ -0,0 +1,31 @@
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-var-dart.dtsi
+@@ -0,0 +1,19 @@
 +// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
 +/*
-+ * Common dtsi for Variscite DART-6ULZ
++ * Common dtsi for Variscite DART-6ULL
 + *
 + * Link: https://variscite.com/system-on-module-som/i-mx-6/i-mx-6ul/dart-6ul/
 + *
@@ -240,18 +237,6 @@ index 000000000000..8b4fa4e77586
 + */
 +
 +#include "imx6ul-imx6ull-var-dart.dtsi"
-+
-+&fec1 {
-+	status = "disabled";
-+};
-+
-+&pxp {
-+	status = "disabled";
-+};
-+
-+&tsc {
-+	status = "disabled";
-+};
 +
 +&iomuxc_snvs {
 +	pinctrl_enet1_gpio: enet1-gpio-grp {
