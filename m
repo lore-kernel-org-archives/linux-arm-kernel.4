@@ -2,80 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBFCC606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213EB60A3829
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:01:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YKrzyVqB;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=W5JoHN2I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y7EyGAax
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a1SY4IXpTBezp9Fsh79Omq3P10l62Y038tXFOpZ2rJQ=; b=YKrzyVqBO52c9w
-	49LhnjvuxlDawZcMIXawAo0dy5FcMbl75/tbhuxc9KbQEjdF92ZmgxYPhs6vdFI/MM1iFHKIuCd93
-	uTQQ2XiDs5W2sYiDcMuHnHgOUcPEXTHtNI8O7ZEjYNBC2UxzMta7c3+Ohbq1kkbedCLhFcQCJjCmw
-	2RRQRrcf9OyV8Mcdh+tDJMBvuC4wCOKNNdtouXdZFoI8tmNyrRKn7uJCpHclE9d6Php+HeAHvhPrN
-	cgy2IKnyBcAAaAEXOrxxXE+sQr6SO+JovbQl1h6Yli5M6ZFKQbBVwBy6vSQHKXmKtsW6jPmS0GCvL
-	X1akfo5JrJOwUArtr+Fw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:
+	References:In-Reply-To:To:From:Subject:Content-Transfer-Encoding:Content-Type
+	:MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4Qi2/00yTlcnVo+4wlImKa3uP462takW6DJC6XmRZ90=; b=Y7EyGAaxPxhSLG
+	L34dsKdQrMtGqUVjU02ii2kTFHnvmceLPOJkZX1bTdvUyAiAqyesoreBQzYXBlHyEMN7RrRrxIqWA
+	3jLjUw12b3o0p6KymvqXMWVcfO3nb7UnpfwhpseGuGd5IPsnIgJmDoGeiJTGn1YHPBG8lLybVw08v
+	jdn8yRM3YjVtUOy8Dn83TxhMihuYh9lqGy6I1mEnN4LcR5IOqWjrpVn4uTxTQyqe3rbayib9falUi
+	d1bfULEkQyGDecdkSkyXwtQDUxR3J6B5plxJD5SqikxR3lXU7jJc6AkoE4yd8nFwCIlS9e+0Yb9W5
+	p6yYXTu7IRlTcWbLwWcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC2D-0000000Gy17-3Tc4;
-	Thu, 17 Dec 2026 14:00:41 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeC1s-0000000Gxnd-3NRB
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:00:22 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EE71A143D;
-	Thu, 17 Dec 2026 06:00:16 -0800 (PST)
-Received: from [10.57.34.6] (unknown [10.57.34.6])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCB393F632;
-	Thu, 17 Dec 2026 06:00:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797516019; bh=Q2sBU2w0RLkZPqU+hocAWyNJj0PmCSjIES+dWDrlKkU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=W5JoHN2IcpUCACJW9QdRDRqAeu6OYjGuUFMjCSc4sNuglFP9TbICBE5/cnEIuxXq/
-	 ZjOZyUPDBydnniJWVbdHEWFUtXJbDw0kFFSCqyg1/CYC8KQfx5/VB94JtsoWprxy8u
-	 AdkrSMd6en6TZIFPNAjXzSZma2YIG86+d8xynddw=
-Message-ID: <a621e01b-829b-4f29-b2cf-6b213dfdf1f9@arm.com>
-Date: Thu, 17 Dec 2026 14:00:14 +0000
+	id 1xeC2e-0000000GyB5-46oV;
+	Thu, 17 Dec 2026 14:01:08 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeC2d-0000000GyAZ-2hOh;
+	Thu, 17 Dec 2026 14:01:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 24DC841724;
+	Thu, 17 Dec 2026 14:01:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 398521F00936;
+	Thu, 17 Dec 2026 14:01:01 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 06/12] KVM: arm64: CCA: Add Realm RTT mapping and
- invalidation helpers
-Content-Language: en-GB
-To: Steven Price <steven.price@arm.com>, kvm@vger.kernel.org,
- kvmarm@lists.linux.dev
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>,
- Will Deacon <will@kernel.org>, James Morse <james.morse@arm.com>,
- Oliver Upton <oliver.upton@linux.dev>, Zenghui Yu <yuzenghui@huawei.com>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- Joey Gouly <joey.gouly@arm.com>, Alexandru Elisei
- <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>,
- Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev,
- Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
- Gavin Shan <gshan@redhat.com>, Shanker Donthineni <sdonthineni@nvidia.com>,
- Alper Gun <alpergun@google.com>, "Aneesh Kumar K . V"
- <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>,
- Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com,
- Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Kohei Enju <enju.kohei@fujitsu.com>,
- Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
-References: <20261216161749.161009-1-steven.price@arm.com>
- <20261216161749.161009-7-steven.price@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <20261216161749.161009-7-steven.price@arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_060020_891832_D9E027C8 
-X-CRM114-Status: UNSURE (   7.30  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
+Subject: Re: [PATCH v2] PCI: rockchip-host: Fix hibernation with endpoints
+ in D0
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Igor Velkov <iav@iav.lv>
+In-Reply-To: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+References: <20261211-b4-rockchip-pcie-hib-v2-1-22ec8411a23b@iav.lv>
+Date: Thu, 17 Dec 2026 19:30:58 +0530
+Message-Id: <179751605840.62896.434814466559273117.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5938;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=dEx4xBdsSpuhtRTKHX1XYBuX+jZIE6+Fwc6AScy2rc0=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrI+sdt1yhj4W4TlrT/j6mMBzp68cJGMum7zbJu
+ rv2hBRhUmaJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCayPrHQAKCRBVnxHm/pHO
+ 9ZyBCACA+SG9hEjqzWmbIWgEastfzBp3jEFmVQyCqhiswQ8P+iKyn+/vJZ+LhJPiXVKFTr5mIBy
+ b8O5tWAC5xIJY+9r6cBWe9MDfcPNqKsencBSEooRBU2NRJKmWx4j56q1Qlc18SeL69Gn/3xB6hT
+ 2Y+j+ouU05jkIzAv1Y6lZGkGzlaPKjCW9xZQZthNRx6znXje95qsA5IQvWqlkAAH5cPsLkDL2wb
+ 1HI5U/6WKHKU1KRWjmtxk0SMp0GqKo53cKrvONFx0702rnf9Y7AuFFfgO4msVWDRcWqaE5bpC+k
+ SCAHu1ChnThJnUUPLf/sM9wBR/dYwkOFnoxjkWbE5vnK/rj+
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,41 +65,157 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, Manivannan Sadhasivam <mani@kernel.org>, linux-pci@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, Bjorn Helgaas <bhelgaas@google.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-arm-kernel@lists.infradead.org, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 16/12/2026 16:17, Steven Price wrote:
-> Add the RMI RTT creation and unmap helpers needed by CCA Realm stage-2
-> memory operations. REC exit handling and guest requested RIPAS changes
-> follow in the vCPU series.
+On 2026-12-11 03:51 +0000, Igor Velkov wrote:
+> The driver runs its suspend callback on every system sleep transition,
+> including hibernation freeze and the quiesce step of the kernel that
+> loads the image. The PCI core leaves the endpoints in D0 there, the
+> link does not enter L2 after PME_Turn_Off, and hibernation aborts:
 > 
-> Signed-off-by: Steven Price <steven.price@arm.com>
-> Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+>   rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
+>   rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
 > 
+> Outside firmware suspend, broadcast PME_Turn_Off and power the port
+> down only if pci_host_common_d3cold_possible() allows D3cold for the
+> hierarchy, and skip resume if the port stayed up. This also keeps the
+> port up across suspend-to-idle with an endpoint in D0. Firmware suspend
+> powers the port down as before, because the firmware may cut its power.
+> On restore, power the port down and bring it up as on resume, because
+> the kernel that loaded the image may have left it in any state.
+> 
+> Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+> Tested on pci/next of 7 Dec with this patch, before the firmware suspend
+> check was added (it is false on these paths), ROCK Pi 4A with a WD SN770
+> NVMe: 5 of 5 hibernation cycles restored; s2idle 10 of 10 with ASPM
+> disabled (NVMe in D3hot, port powered down) and 5 of 5 with ASPM L1
+> (NVMe left in D0, port left up), the NVMe readable after each. Deep
+> sleep does not resume on this board, so the firmware suspend path is
+> untested.
+> ---
+> Changes in v2:
+> - Broadcast PME_Turn_Off only if pci_host_common_d3cold_possible()
+>   allows D3cold, instead of dropping the freeze and thaw callbacks (Mani)
+> - Keep powering the port down on firmware suspend
+> - Keep the callbacks listed one by one, now with freeze and thaw:
+>   NOIRQ_SYSTEM_SLEEP_PM_OPS() followed by .restore_noirq trips
+>   -Woverride-init with W=1
+> - Drop the comment above the pm_ops (Mani)
+> - Say "Fix" in the subject, add the Fixes tag (Mani)
+> - Rebase onto pci/next 403f34154288
+> - Link to v1: https://lore.kernel.org/r/20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv
+> ---
+>  drivers/pci/controller/Kconfig              |  1 +
+>  drivers/pci/controller/pcie-rockchip-host.c | 42 +++++++++++++++++++++++++++--
+>  drivers/pci/controller/pcie-rockchip.h      |  1 +
+>  3 files changed, 42 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
+> index d246bbe37948..5685b501358c 100644
+> --- a/drivers/pci/controller/Kconfig
+> +++ b/drivers/pci/controller/Kconfig
+> @@ -310,6 +310,7 @@ config PCIE_ROCKCHIP_HOST
+>  	depends on OF
+>  	depends on PCI_MSI
+>  	select MFD_SYSCON
+> +	select PCI_HOST_COMMON
+>  	select PCIE_ROCKCHIP
+>  	help
+>  	  Say Y here if you want internal PCI support on Rockchip SoC.
+> diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
+> index 1e1556e436b8..285429225efd 100644
+> --- a/drivers/pci/controller/pcie-rockchip-host.c
+> +++ b/drivers/pci/controller/pcie-rockchip-host.c
+> @@ -25,8 +25,10 @@
+>  #include <linux/phy/phy.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/regulator/consumer.h>
+> +#include <linux/suspend.h>
+>  
+>  #include "../pci.h"
+> +#include "pci-host-common.h"
+>  #include "pcie-rockchip.h"
+>  
+>  static void rockchip_pcie_enable_bw_int(struct rockchip_pcie *rockchip)
+> @@ -844,8 +846,15 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
+>  static int rockchip_pcie_suspend_noirq(struct device *dev)
+>  {
+>  	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+> +	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
+> +	bool pme_capable;
+>  	int ret;
+>  
+> +	/* Keep the link up unless firmware suspend or D3cold may cut power */
+> +	if (!pm_suspend_via_firmware() &&
+> +	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
+> +		return 0;
+> +
 
-...
+Still, if the link fails to enter L2 state during s2mem or D3Cold allowed state,
+the driver should continue the power down procedure with a warning. Refer,
+dw_pcie_suspend_noirq().
 
-> +void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
-> +				  unsigned long size, bool may_block,
-> +				  enum kvm_gfn_range_filter attr_filter)
+And you are not handling wakeup from D3Cold. Which is fine, but you need to
+mention in explicitly in commit message and with a TODO comment.
+
+>  	/* disable core and cli int since we don't need to ack PME_ACK */
+>  	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
+>  			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
+> @@ -863,6 +872,8 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
+>  
+>  	regulator_disable(rockchip->vpcie0v9);
+>  
+> +	rockchip->powered_down = true;
+> +
+>  	return ret;
+>  }
+>  
+> @@ -871,6 +882,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+>  	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+>  	int err;
+>  
+> +	if (!rockchip->powered_down)
+> +		return 0;
+> +
+>  	err = regulator_enable(rockchip->vpcie0v9);
+>  	if (err) {
+>  		dev_err(dev, "fail to enable vpcie0v9 regulator\n");
+> @@ -893,6 +907,8 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+>  	rockchip_pcie_update_txcredit_mui(rockchip);
+>  	rockchip_pcie_enable_interrupts(rockchip);
+>  
+> +	rockchip->powered_down = false;
+> +
+>  	return 0;
+>  
+>  err_err_deinit_port:
+> @@ -904,6 +920,24 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
+>  	return err;
+>  }
+>  
+> +static int rockchip_pcie_restore_noirq(struct device *dev)
 > +{
+> +	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
+> +
 > +	/*
-> +	 * MMU notifier callbacks only invalidate shared mappings, which can
-> +	 * fall back to unmapping a larger block if an atomic split fails.
+> +	 * The boot kernel may have left the port in any state. Drop the PHY,
+> +	 * clock and 0.9 V references held in the image so resume starts afresh.
+> +	 */
+> +	if (!rockchip->powered_down) {
+> +		rockchip_pcie_deinit_phys(rockchip);
 
-super minor nit: With this patch from Alexandru[0] (queued for v7.5),
-guest_memfd doesn't invoke MMU notifier callbacks. We still will get the 
-invalidate callbacks for conversions.
+Don't you need to mask IRQs here? PCIE_CLIENT_INT_MASK/PCIE_CORE_INT_MASK?
 
-[0] 
-https://lore.kernel.org/all/20260903160623.315525-1-alexandru.elisei@arm.com/
+- Mani
 
 
-Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 
