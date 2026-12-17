@@ -2,105 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E876D606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:24:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 255E4606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:24:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=StFyh4Yt;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=U4ijdy1Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ycm3noYT;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Zz+Y/HHH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8FgxOUtUbPLH0XEkpZSaZh2w9GujgKzCsoXbmGv8MmI=; b=StFyh4YtlcfV7SIhCqdn0j6RnG
-	r0TTYSM7BvnKhNXrGH4PJQul55Mq2p8iB7vEwZG5pjm1PkSMj+RYHdD0QA928k0U2ia9IM8CPrXvf
-	zcb/mpykL+Vg+3L8pNFGOgYoz1iQsBKRa0VC7jRIDJP9oWzsCECSK0FhqzilYpKseooVFnEQ83D2U
-	r/8Rks4rWr5appux9JsRhMqRcnWSf0hUCBLBxcDdYBaOzkCXSiDXOs5l/aa14K8zRRAZL8crXJcuG
-	6/Hkl1wp5yuttJyiG5rrI1bYEgoQ4zpa4I+r+SPgG9ITrEF+dthMqPQD2FBfhJsNnlEaoRpSrgXAr
-	lNmWWzWw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=5wk3brpZYgZ4Trshrpo4W+wNi/o/MBel81xJGKde1Tw=; b=ycm3noYTzofGEu
+	UVwVR8TjRgAiApJIgV4aeWVwOta+bmEGyaFlRwiwN2fqR+PNvC8HgUx5hTayhyQS5/70llmLB8O51
+	N34vuFL5yqgRZn0Sevqi5Cpx6nhtX/mgSmS5xatHbPxUbw37G0dBuaiWk3Dd/yMx/mT3uHG4fqEjQ
+	aQEQ5v23cxGkQcobJB+pidUoc4i4lx4DD28KmaNAZbyIV9bLZmKJP5Xna+eMpwRLzbtBUBdzbQSJr
+	Ha30tq+kN/3vkYhooHyRz/17Y2Kpt8rz4Xoon5Zj4G06iW8nqLjBYgTTU6XYcL/u+ycwpV67TGxfK
+	SYprH+rULmax1pqEPcjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCPD-0000000H2rp-1l56;
+	id 1xeCPD-0000000H2sP-3Vpm;
 	Thu, 17 Dec 2026 14:24:27 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCOc-0000000H2PX-0ogg
+	id 1xeCOq-0000000H2ej-0iDM
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:24:02 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so5294195e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 06:23:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797517428; x=1798122228; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=8FgxOUtUbPLH0XEkpZSaZh2w9GujgKzCsoXbmGv8MmI=;
-        b=U4ijdy1YpLtBajIZAAuL5IPY1NSSgkAO4RGIBkpC56Q1r6slhkw3utCR538vK+173F
-         NNnRMfS9NVF8EqRUFLfWnosTHCY8LHs9QX5KpGLLoZVuJ34WuxLtlIrx7jraVlfPOeIv
-         Vsh59zPzUBSvTKH6ZSACwbmuWEDyzDY+VaD5g9vmuCBB1Guztq7w9cP7eAqS2EYbOj9/
-         94KZqGSx2SypWPA2lFUXbT3BBEeHC6arljSfrvCztJ3u+RmgmoQEmgEcJfM/7keAXw6k
-         IItwVx1Gi88ZhdNpSGaY2cDDjKSr/Iq/YY/AHFfVnWp9TlPDfq+8DJfeGBwaqoWl3Sib
-         Ui2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797517428; x=1798122228;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8FgxOUtUbPLH0XEkpZSaZh2w9GujgKzCsoXbmGv8MmI=;
-        b=mGj1wPiI6oqIZQm/Ly3oHGSJll52W0AZfQ8ZQc3j8t5KpkbOLG0HhgFzH4NC6dte+M
-         C3XYtLVDuXTfUgUk7geLq/vCqZa18WNcYEw7zFB1T0A7N6ej+K2ftXxXjYtr/TK6Jmap
-         IpP+6PoQHFVKjYSFsZFHnFoaW49ZgaInIXbi2HnHGdzg2Z5lfR7WrUhn7YLM2xZPmbq/
-         Cd2eJproXtAWKDSjpIqq7roSqQ0ApiZ6kOpZES15YlwZEn1BGCl6yuy5f6bBjK5EHVhE
-         u39r8VLQhQURN9kfVC7PC2ee3W2KwoJIfyYQWmlQ0EKCUOOsrikfKd/09S0CMYCnvM98
-         jjNQ==
-X-Forwarded-Encrypted: i=1; AL+hErHyUnfRychfdD936lzmyv1g1zijrZC8yyHrikbf9W1Mt24WggG9Tf9ZcQjZ2AUuS/1UFA+Mnm/a06tgNY9DMPGq@lists.infradead.org
-X-Gm-Message-State: AB4q+uFtLm+HX42aEig706m21u1xcxYG3tTRdhCfs6y2PpOR0B+gUgsN
-	8KKDYQ9Vs32cWNhk+dgBjkT5iFSdZTTc/LBNVc8DlcR9rXQ9O0To51MKUG4jfAdUbtI=
-X-Gm-Gg: AZFdTZde5PZEei/ZgyBP3c1DN+ctbDQjJXfM7FTJj/s6jeJ5J3/RK66pr+Cxz0QxUkC
-	a7IRfJ3o0ns551PO4j3cZ7b4EtTIqp+0x5zgYq2YSwCSXhnFV9cDA2CzJDy2RC1QfNE8bm7E3VY
-	lIBzIjw729dBRxU0D9wZiehBy3pJoy/F8lJtvigNIUEVnY7OKOPrFRJ3MqExBeiZ01qbKJw07lG
-	0DiYekx5+GtvcwrYZ78v5wBrRoP3B3SFaDyrYtjZhFkPJFB/3vIpPelB+fA6e4FmSSPc+C+oUNA
-	q5Q1MrJRkqD/7t9praX8g5J+M1KZomZ5mzz7r9wZ5rW5AuyjrMPH+8qQbqJsRZB1hfLdOzwgMSp
-	So2zutgaP5oXPJ3PM3Rg+3og3UC0s/qA8FXOS8j43QAagTgnHuNekoqBqbE124QjAMdq12ar6Tl
-	viyEfAz4K9yykhNBR2qRpV0smmgH8x5Nec0Rpq2oaoXQM6Ik0JKxTGOpqCEYU78+e2IoQgHTYZK
-	V4BsFPf8yq07lw90LJWqA0aTtcFy91SrBnu/j+hgpXLsbgM1nZgGLLX2ESxcKjCo4KnqBJWHSZo
-	tjAt0buZ87d6UmxhOjKqWLWyXGJ8d+rgX8sZpb/LNw==
-X-Received: by 2002:a05:600c:4e86:b0:4bd:8d8c:26cf with SMTP id 5b1f17b1804b1-4bd9e0bbaf9mr40469715e9.8.1797517428105;
-        Thu, 17 Dec 2026 06:23:48 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7ec72sm275321245e9.2.2026.12.17.06.23.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 06:23:47 -0800 (PST)
-Date: Thu, 17 Dec 2026 17:23:44 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Vincent Donnefort <vdonnefort@google.com>
-Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Quentin Perret <qperret@google.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev
-Subject: Re: [PATCH] KVM: arm64: Accept a full size pKVM fixblock
-Message-ID: <ayPwcPSm8N-ckVLg@stanley.mountain>
-References: <20261217-arm64-pkvm-fixblock-exact-pmd-rejected-v1-1-1a8976c3322f@pereq.eu>
- <ayPpBO_f140W-WF3@google.com>
+	Thu, 17 Dec 2026 14:24:15 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 85C794E419FE;
+	Thu, 17 Dec 2026 14:24:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 536A1604ED;
+	Thu, 17 Dec 2026 14:24:02 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A94A5103C1C62;
+	Thu, 17 Dec 2026 15:23:54 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797517439; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=5wk3brpZYgZ4Trshrpo4W+wNi/o/MBel81xJGKde1Tw=;
+	b=Zz+Y/HHHKqIxHU81jlbZx8whMAh13ZDorF34OWN6ffp8ZQyj1wRY1raNzKiF7Jp8AoJNnJ
+	J2OTYcLOxF5SwJCjDZ/RUr+Qny1PX5K4ZF9Hm5P2pXXpGOSBzARrreRXeMaqfwWEP6iMib
+	4z1CXPgEcOnYACNv7hZ6GEUBjYYA2P2B3WRQPoQaYhuSkS+JapQk8RDSnoX4FfZkqr2Tv8
+	d7M4iQjI7BkM8N8OrC3Z20Fs+8avNTnUV/u/Ygq/hnmlMRanVXqNd0nqjh7L00BGZsMQHL
+	G+F5R1kP11e6YrBRIXMKAH9I5yJ5lAnWlSvxmKCqNdtsUxCq+CvKL/Vn1AZy1w==
+From: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Date: Thu, 17 Dec 2026 15:21:40 +0100
+Subject: [PATCH 21/23] drm/bridge: ti-dlpc3433: stop using
+ devm_drm_of_get_bridge(), handle bridge refcounting
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayPpBO_f140W-WF3@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-21-ef065e26b301@bootlin.com>
+References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
+In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
+To: Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Jagan Teki <jagan@amarulasolutions.com>, Liu Ying <victor.liu@nxp.com>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ Manikandan Muralidharan <manikandan.m@microchip.com>, 
+ Dharma Balasubiramani <dharma.b@microchip.com>, 
+ Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ Douglas Anderson <dianders@chromium.org>
+Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_062350_299412_1A4581FB 
-X-CRM114-Status: GOOD (  14.48  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261217_062404_370341_F671E8ED 
+X-CRM114-Status: GOOD (  11.10  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,34 +94,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 01:52:04PM +0000, Vincent Donnefort wrote:
-> On Thu, Dec 17, 2026 at 01:52:37PM +0300, Dan Carpenter wrote:
-> > We want to accept a given block if the offset and size are less than
-> > or equal to the max size.  This code only accepts for less than so
-> > change the < to <=.
-> 
-> This commit message doesn't really explain the actual issue. The existing check
-> skips a memblock whose end is PMD-aligned and whose size is less than 2 *
-> PMD_SIZE.
-> 
-> The found memory is only temporarily mapped and the loop would just pick another
-> memblock. There's no real world platform where this would entirely fail.
-> 
-> So for the correctness, sure... but probably without the "Fixes:" tag.
+devm_drm_of_get_bridge() is deprecated and does not get a reference to the
+returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
+returned bridge is put by using bridge.next_bridge.
 
-The Fixes tags apply whenever there is a mistake even when it doesn't
-affect real life.  But, yeah, I left out the CC to stable because I
-couldn't test it or see any evidence of users complaining about it.
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+---
+ drivers/gpu/drm/bridge/ti-dlpc3433.c | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-regards,
-dan carpenter
+diff --git a/drivers/gpu/drm/bridge/ti-dlpc3433.c b/drivers/gpu/drm/bridge/ti-dlpc3433.c
+index a0d376b0d646..57fd9b2fc633 100644
+--- a/drivers/gpu/drm/bridge/ti-dlpc3433.c
++++ b/drivers/gpu/drm/bridge/ti-dlpc3433.c
+@@ -55,7 +55,6 @@ enum input_source {
+ struct dlpc {
+ 	struct device		*dev;
+ 	struct drm_bridge	bridge;
+-	struct drm_bridge	*next_bridge;
+ 	struct device_node	*host_node;
+ 	struct mipi_dsi_device	*dsi;
+ 	struct drm_display_mode	mode;
+@@ -244,9 +243,7 @@ static void dlpc_mode_set(struct drm_bridge *bridge,
+ static int dlpc_attach(struct drm_bridge *bridge, struct drm_encoder *encoder,
+ 		       enum drm_bridge_attach_flags flags)
+ {
+-	struct dlpc *dlpc = bridge_to_dlpc(bridge);
+-
+-	return drm_bridge_attach(encoder, dlpc->next_bridge, bridge, flags);
++	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
+ }
+ 
+ static const struct drm_bridge_funcs dlpc_bridge_funcs = {
+@@ -281,9 +278,9 @@ static int dlpc3433_parse_dt(struct dlpc *dlpc)
+ 		return dev_err_probe(dev, PTR_ERR(dlpc->vcc_flsh),
+ 				     "failed to get VCC_FLSH supply\n");
+ 
+-	dlpc->next_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
+-	if (IS_ERR(dlpc->next_bridge))
+-		return PTR_ERR(dlpc->next_bridge);
++	dlpc->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
++	if (IS_ERR(dlpc->bridge.next_bridge))
++		return PTR_ERR(dlpc->bridge.next_bridge);
+ 
+ 	endpoint = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
+ 	dlpc->dsi_lanes = of_property_count_u32_elems(endpoint, "data-lanes");
 
-Ps.  I invented the Fixes tag.  :)
+-- 
+2.56.1
+
 
