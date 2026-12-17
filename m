@@ -2,49 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81A33606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C456C606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:42:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NhMJIeEK;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DjmvvVpf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O6Duy6qT;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QOwyp/t2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JobI5kS+UBt9rJHX/aoNSkzbKtQjZ0L9vs9MuINKOZ8=; b=NhMJIeEKv3URdt
-	z7/xMw8wlY4QhdpOc7W5R/9RIMLfYJe4NwXs39Bve0sisTc+CEI5BmiTk35PAYB8kalzjjo2EVFiE
-	q/x3SPAhDnS2L3IjmzMf05/zhVz1Vk0QdfTmWGSsL77WOA6xxxnpVG7HQhHPXRbPs6ft816p2O4zw
-	kPcxPZ/7XwI3mqGQkZxMPIhK0fiYEGixKnIvKGK7LUUqUWbsz9nLjemvPzGIas94dwCVOlg8nDtoH
-	FowzKiUiww+p/pbTmNsd3x384zRBbbkH2fhalWzCE5A1x4L7uo1ijeIWpMSEH70A9TRS1H620z6Cs
-	I0ouS0WHYruo6T9GxS2A==;
+	List-Owner; bh=YhlXAqa7yFJCKdHV+561qRlR1/7sOHLh/k7wtNITU/E=; b=O6Duy6qTulMFMN
+	O6TIjPrG7rjy0zBOypq4WTkzGjOo6fkQeB60IeSGP+UCDf+3HXC4/+AS4tWUqFzEf2bUYX25CoMLm
+	pHh76jWuLWl+TG6buhPxvxb1M1hIvktwCrM+F6R4lna7Himo1HUB1AF6bkxwWMrtB1cDHgfURo/+r
+	r46FbNS4lI3WoeNtZcZdDRLF8M3VruYqiBdx87LlTAbQwMiS0lwbWK7PBgZ9IT0o8zf/B96iDdjSC
+	Nt65tVw8ti8zfM31OrjqDPQprcAQ4pqK45EQlWGac+46AdrgFa5GATDLeFuwyGIJnFXL8TfSeuzsy
+	bx6kXs+cV4buJaX0/0bA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJES-00000000Rcw-3LMi;
-	Thu, 17 Dec 2026 21:41:48 +0000
+	id 1xeJEk-00000000RwU-2pnE;
+	Thu, 17 Dec 2026 21:42:06 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJEP-00000000Ra4-00iq;
+	id 1xeJEP-00000000Ra5-1epc;
 	Thu, 17 Dec 2026 21:41:47 +0000
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C7523C6A;
-	Thu, 17 Dec 2026 22:38:50 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 59257DAB;
+	Thu, 17 Dec 2026 22:38:51 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
 	s=mail; t=1797543531;
-	bh=WOTINRgi6XrR0Z3G9tjQybLmopgajlyys80Hnv0ryrc=;
+	bh=mDxY09vD8VJqL+2vrocc/h74CbUqv6d2kRTUPEGEyBU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=DjmvvVpfTefLUAMJCF75LdAOutDGvdJ5P/PpsQldec38mvfyVzvr0uvDRM7EfYbRu
-	 e/S/s+rgQ5oBJE8SZ0T6WHNdjzSadvTAtTZGRt0q2geNIkLs/ZUpQ2Z9LX0d9tq+Gg
-	 K2fgAWeX3T16D2j49xTcZ2NqKQY46WarJ59bxMpE=
+	b=QOwyp/t2X8rnpZfxa+ohOGLaT2VNRL4JJ0+ftaOt26bE81WttuOv/0d7AOfpku2Bo
+	 BPG3/PKOmec01lLMPLA7g5nX3sIY+pMansQO1og8fWPgyt85mLweGwFN1gGQ5lSzop
+	 PCrVfIwFvJOtmZc8GRhBIdQEKas2hJ9HUWbrjBJg=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:26 +0000
-Subject: [PATCH v2 02/16] media: v4l2-device: Add struct v4l2_device.flags
+Date: Thu, 17 Dec 2026 21:41:27 +0000
+Subject: [PATCH v2 03/16] media: v4l2-async: Add devlinks between notifier
+ and async subdevices
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-2-bcabd822c335@ideasonboard.com>
+Message-Id: <20261217-rkisp1-suspend-and-resume-v2-3-bcabd822c335@ideasonboard.com>
 References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
 To: Tomasz Figa <tfiga@chromium.org>, 
@@ -58,26 +59,26 @@ Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1698;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5371;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=WOTINRgi6XrR0Z3G9tjQybLmopgajlyys80Hnv0ryrc=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcQZbNcCm1YR7v1wVRNuMNqnYlrQ1c1atXtK
- 32v1J7Oq8KJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEAAKCRDISVd6bEV1
- MmGYD/99FMa613txR94anJaD0aRhT5l+kVL7M8MFH2QBqh+ruSeiFU0wrRSryOnuIGbbRKbvN7b
- n2NZSIL4z4aDyW9U7F0f3YoGGIFHA6vRo4aacMyDmry8LXR+QCJ8o0V2ZOvIDPx+5GjH3Gv8n8Z
- /BCEq2YnAqb0VPlH7+sFwnWe9xjsqTxkFz6962XEr94+Fcp8cvXH2wdcfsEs77W1ThxSP2NzwW/
- Oh3LzSejA39c/0R2b0qYU/I+9ODlW2jNrqTADmmB/moEzpYtpA9v3lUX1TlizHx3Wb0Hz5Io2Td
- NA/ZxrgBppA6owETGx41hd1Ioo9ry0NiWtWA/UzN/p1n2RUtAVT7z6UPEJJeBfwtRl7DKHaE5ha
- CQ2okHJBTaAQbMk7uVn2vJAp/hZ0BLjflNtaN/Mn0XPTJ41Bg7ouO/QUZFkmhHr0IgO9fshHtwa
- ic7nE/rzBVo7/QDhkpJ+pAb24IFz7diJdJdpKIr5IpVUVD5HeBqlr8zq8Nd6OVg3+/p1y90G5Dx
- tTQGGZwsX2O20rcbVfgZyLLkWAebrsNCZy/3yDMJmrAhcBnILli3BaDDi38kVPoLBYUpQg6p6KI
- 5/9DW6N091GfTyrxkBh0MrKRqvbo72I/hnoKpnJkLCV4TM09a1kOPff3CV/yFAS3YXxw+4U3c8A
- FK0OYB7l+3i51sw==
+ bh=mDxY09vD8VJqL+2vrocc/h74CbUqv6d2kRTUPEGEyBU=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcQxDEu5MsfoU8bVQ3Z6jUl7d2faakDz3xzC
+ MYymx3yhjWJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEAAKCRDISVd6bEV1
+ Mqi/D/9CN+xvAraBeuEDQ2LUrYe0bdEUS09C+v7DdY4XwFVg4/zKM2rZYJRY24x/Gp1uLoBUfyG
+ Of9m9BAKNYFIpLn7ZGYg4dihwEZr0p/TmxxBTlG3UoQO5O4pugzLEVzR/Ok6fxPAhbsODFicyWv
+ qnvVRepyW5r4aAiqZNdLaSD5Zdi2PsNvMx6GIwvAHTE6jSNXr4p0J39gW77ZPc4+Gp8N3vEtCVj
+ f2B1AL4hXJ1bizLQctRVur9e1zJ8IWDYx8l4MamsHim3BXFDc5jckrylDXa5ObbmO2a04rg9YQv
+ DFVxb5DeN0ZVaeS+3ueSHocme9aPn6dksv8jTCBzNgxo8KmzG1NmLoIeX4YAQwJkIg9xydPnj7c
+ j6W5d6zry80Ke0dtBqA6y/6+N87XjOGXJFxFCzmtVQrs/gkF7ouAnCtJQK4wjVmT8G14aEnWYNz
+ hyufODwaK+ySbcxXirbc6wKcJwaYPdru6OD/2nezAB5W6BoM2IRFBGAIRf3pM+pBveNRFZ1bsVN
+ bmpejyq4U1MtepjifT9edO9UqV1tTpsdC85DTIlRDs/QWWg/1HRkv3CRfs/NAGR+zOc5vzVhzVM
+ GY3lrOE6h0Cjj8qQWM7OsxODCmNpe8neb1ClZgcYAMvdhOqTdzxNz3J5duOKaifNXutYQIq9Crs
+ qP2/NSKviyMvdcw==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_134145_195824_B6967D3F 
-X-CRM114-Status: GOOD (  13.03  )
+X-CRM114-CacheID: sfid-20261217_134145_596276_26CB736C 
+X-CRM114-Status: GOOD (  21.36  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -97,56 +98,175 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add a flags field to struct v4l2_device, along with a single flag
-value that is designed to tell v4l2-async in which direction data
-flows for this v4l2 device so that it knows how to set up device
-links between subdevices connected using the async APIs.
+When we suspend devices with a live stream running the ordering of
+the Power Management .suspend() and .resume() callbacks is important.
+We expect that the 'main' driver will stop the stream in its own
+.suspend() and restart it in .resume(), which means that it needs to
+be first to stop and last to start to ensure that the other devices
+in the pipeline are fully available when those callbacks run.
+
+To facilitate this, add device links between the async subdevices and
+their associated notifier immediately before calling .complete(). The
+new V4L2_DEVICE_FL_IS_CONSUMER flag is checked, and in that case the
+consumer and supplier of the device link are reversed.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
 Changes in v2:
 
-	- Substituted "OUTPUT" for "PRODUCER" and "INPUT" for
-	  "CONSUMER"
+	- Corrected the parameter to the recursive function call in
+	  v4l2_async_nf_remove_device_links()
+	- Don't try to create links where the supplier and consumer
+	  device are the same
+	- Added DL_FLAG_STATELESS and DL_FLAG_PM_RUNTIME
 ---
- include/media/v4l2-device.h | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ drivers/media/v4l2-core/v4l2-async.c | 112 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
 
-diff --git a/include/media/v4l2-device.h b/include/media/v4l2-device.h
-index 25f69b1b8db03d077f7570471d5c6910fcafe110..a8873ecd90ad5ddc1134fcfedee543d6b19f4698 100644
---- a/include/media/v4l2-device.h
-+++ b/include/media/v4l2-device.h
-@@ -15,6 +15,12 @@
+diff --git a/drivers/media/v4l2-core/v4l2-async.c b/drivers/media/v4l2-core/v4l2-async.c
+index 460bf3dbbb88264fa63e3808d323d26861c873f5..96ff9603b823aa2627a77158f5d503d36b8f9337 100644
+--- a/drivers/media/v4l2-core/v4l2-async.c
++++ b/drivers/media/v4l2-core/v4l2-async.c
+@@ -273,6 +273,112 @@ v4l2_async_nf_can_complete(struct v4l2_async_notifier *notifier)
+ 	return true;
+ }
  
- struct v4l2_ctrl_handler;
- 
-+/*
-+ * Set this flag if this V4L2 device is primarily a consumer rather than a
-+ * producer of data.
-+ */
-+#define V4L2_DEVICE_FL_IS_CONSUMER			BIT(0)
++static void v4l2_async_nf_remove_device_links(struct v4l2_async_notifier *notifier)
++{
++	struct v4l2_async_connection *asc;
 +
- /**
-  * struct v4l2_device - main struct to for V4L2 device drivers
-  *
-@@ -30,6 +36,9 @@ struct v4l2_ctrl_handler;
-  * @ref: Keep track of the references to this struct.
-  * @release: Release function that is called when the ref count
-  *	goes to 0.
-+ * @flags: device flags. Can be:
-+ *   %V4L2_DEVICE_FL_IS_CONSUMER - Set this flag if this V4L2 device is mainly
-+ *   a consumer rather than producer of data.
-  *
-  * Each instance of a V4L2 device should create the v4l2_device struct,
-  * either stand-alone or embedded in a larger struct.
-@@ -54,6 +63,7 @@ struct v4l2_device {
- 	struct v4l2_prio_state prio;
- 	struct kref ref;
- 	void (*release)(struct v4l2_device *v4l2_dev);
-+	u32 flags;
- };
++	list_for_each_entry(asc, &notifier->done_list, asc_entry) {
++		struct v4l2_async_notifier *subdev_notifier =
++			v4l2_async_find_subdev_notifier(asc->sd);
++		struct device *consumer, *supplier;
++		struct v4l2_device *v4l2_dev;
++
++		v4l2_dev = v4l2_async_nf_find_v4l2_dev(notifier);
++
++		if (v4l2_dev->flags & V4L2_DEVICE_FL_IS_CONSUMER) {
++			consumer = asc->sd->dev;
++			supplier = notifier_dev(notifier);
++		} else {
++			consumer = notifier_dev(notifier);
++			supplier = asc->sd->dev;
++		}
++
++		device_link_remove(consumer, supplier);
++
++		if (subdev_notifier)
++			v4l2_async_nf_remove_device_links(subdev_notifier);
++	}
++}
++
++static int __v4l2_async_nf_create_device_links(struct v4l2_async_notifier *notifier)
++{
++	struct v4l2_async_connection *asc;
++	struct device_link *link;
++	int ret;
++
++	list_for_each_entry(asc, &notifier->done_list, asc_entry) {
++		struct v4l2_async_notifier *subdev_notifier =
++			v4l2_async_find_subdev_notifier(asc->sd);
++		struct device *consumer, *supplier;
++		struct v4l2_device *v4l2_dev;
++
++		if (asc->match.type != V4L2_ASYNC_MATCH_TYPE_FWNODE)
++			continue;
++
++		/*
++		 * The following two checks shouldn't be possible, but better
++		 * safe than oopsing.
++		 */
++		if (!asc->sd) {
++			dev_err(notifier_dev(notifier),
++				"async connection with null sd\n");
++			return -EINVAL;
++		}
++
++		if (!asc->sd->dev) {
++			dev_err(notifier_dev(notifier),
++				"async connection with null device\n");
++			return -EINVAL;
++		}
++
++		v4l2_dev = v4l2_async_nf_find_v4l2_dev(notifier);
++
++		if (v4l2_dev->flags & V4L2_DEVICE_FL_IS_CONSUMER) {
++			consumer = asc->sd->dev;
++			supplier = notifier_dev(notifier);
++		} else {
++			consumer = notifier_dev(notifier);
++			supplier = asc->sd->dev;
++		}
++
++		/* An odd situation, but one observed in the wild */
++		if (consumer == supplier)
++			continue;
++
++		link = device_link_add(consumer, supplier,
++				       DL_FLAG_STATELESS | DL_FLAG_PM_RUNTIME);
++		if (!link)
++			return -EINVAL;
++
++		if (subdev_notifier) {
++			ret = __v4l2_async_nf_create_device_links(subdev_notifier);
++			if (ret) {
++				device_link_del(link);
++				return ret;
++			}
++		}
++	}
++
++	return 0;
++}
++
++static int v4l2_async_nf_create_device_links(struct v4l2_async_notifier *notifier)
++{
++	int ret;
++
++	if (!notifier->v4l2_dev) {
++		dev_err(notifier_dev(notifier),
++			"v4l2-async: tried to create devlinks for sub-notifier\n");
++		return -EINVAL;
++	}
++
++	ret = __v4l2_async_nf_create_device_links(notifier);
++	if (ret)
++		v4l2_async_nf_remove_device_links(notifier);
++
++	return ret;
++}
++
+ /*
+  * Complete the master notifier if possible. This is done when all async
+  * sub-devices have been bound; v4l2_device is also available then.
+@@ -281,6 +387,7 @@ static int
+ v4l2_async_nf_try_complete(struct v4l2_async_notifier *notifier)
+ {
+ 	struct v4l2_async_notifier *__notifier = notifier;
++	int ret;
  
- /**
+ 	/* Quick check whether there are still more sub-devices here. */
+ 	if (!list_empty(&notifier->waiting_list))
+@@ -305,6 +412,10 @@ v4l2_async_nf_try_complete(struct v4l2_async_notifier *notifier)
+ 	if (!v4l2_async_nf_can_complete(notifier))
+ 		return 0;
+ 
++	ret = v4l2_async_nf_create_device_links(notifier);
++	if (ret)
++		return ret;
++
+ 	dev_dbg(notifier_dev(__notifier), "v4l2-async: complete\n");
+ 
+ 	return v4l2_async_nf_call_complete(notifier);
+@@ -494,6 +605,7 @@ v4l2_async_nf_unbind_all_subdevs(struct v4l2_async_notifier *notifier)
+ 		if (subdev_notifier)
+ 			v4l2_async_nf_unbind_all_subdevs(subdev_notifier);
+ 
++		device_link_remove(notifier_dev(notifier), asc->sd->dev);
+ 		v4l2_async_unbind_subdev_one(notifier, asc);
+ 	}
+ 
 
 -- 
 2.43.0
