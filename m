@@ -2,114 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 215C0606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 20:54:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED568606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:07:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uPVS3uKq;
-	dkim=pass (2048-bit key) header.d=ndufresne-ca.20260707.gappssmtp.com header.i=@ndufresne-ca.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=k6ds76xa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pggt4mC3;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RwBC/y66
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=; b=uPVS3uKqBk+v4VG/fQ5ptdt4I1
-	a7qE7UQrc3bL5Cdl5MS/ghsdhIGBkfq+xJ3z80L+GgTHVblXVSsRyhBGGhOaXRUvh64y5FDpuOFJc
-	qKCWXmDi/aNNSxCO/0LDmhCbub9ZVj6jd7xLV33eZuAEc7TQCQmx24J8kgBoc7nPbaQmvorNgjpqY
-	DtXjKtkqPi1SNn1rDTSbt1SAJV0q4D6sIvtKaM5dLWGvDEvDdwogTpk7u5wj3jhz3OhxqM9kuyKcD
-	GXgLcf18MzUAMN5Z2ySoDVmPDK/59hd1i2cnnrjlHFFcoXC8YiCZLtAN0MyI9wc2+sS4Dhr5Z/wrM
-	SabNtCZA==;
+	bh=y5gs4FgTktiCy1zN5CCcD9aJ36BEeVnGEmffw+9iZss=; b=pggt4mC3WoYA4q23Jh+2yN50Fi
+	sFpvGRbEpiyCtO3NAo89/DtA4x6exTvx1RLgfOSfyWYjI5Z2JvRKBYKW/rsRMNsIujzY6KGm0MwOW
+	9+FnijQNJC4TG/cAfjPnDTrEKQF5Z55iscY6HtxxQU8f0x2qD7LyF7yGGj04AC21r//ylVRn9LbI7
+	+Y2urFkm1qQWA2JF7jIH39yae3aundjuC+6v0es0NVWeutQP6n0ZQNqJlb0KZiE3FgAC4Q1Xm4s5b
+	WvffWWMt1bZtwJ5IfgHDsQNkzoW0ZdUrA/lZOBL5+SrrcaiT3V5hXUhr8bmyeLPUih5tJL0KAiMl2
+	tAO5TALA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeIU7-00000000PKN-47xs;
-	Thu, 17 Dec 2026 20:53:56 +0000
-Received: from mail-qt1-x829.google.com ([2607:f8b0:4864:20::829])
+	id 1xeIhA-00000000Q0X-0uWK;
+	Thu, 17 Dec 2026 21:07:24 +0000
+Received: from mail-qk1-x745.google.com ([2607:f8b0:4864:20::745])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeIU5-00000000PJY-2JBy
+	id 1xeIh8-00000000PzB-1JjL
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 20:53:54 +0000
-Received: by mail-qt1-x829.google.com with SMTP id d75a77b69052e-56030093250so18564131cf.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 12:53:52 -0800 (PST)
+	Thu, 17 Dec 2026 21:07:23 +0000
+Received: by mail-qk1-x745.google.com with SMTP id af79cd13be357-94960131b4eso237883285a.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 13:07:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ndufresne-ca.20260707.gappssmtp.com; s=20260707; t=1797540831; x=1798145631; darn=lists.infradead.org;
-        h=mime-version:user-agent:content-type:autocrypt:references
-         :in-reply-to:date:cc:to:from:subject:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
-        b=k6ds76xa6TDHsnZNJkxLuVA1M3jurfT+ZpSm/+QgLMjPdrCvgZHGjwVEj8yLQisWrq
-         k1V5C9F77Z5EV4dBDS1RHhZqS4m2dfphpMDFa1qo2bLbJLF5QTguOavuS9VWNx8O2B9q
-         61/RgjvGvR2NYcfhgUMDyGKJlMPW0M9U3pUHDtpz40oNqxAsjX/onS3Vn/+NAAUDqOb0
-         r3d0EzsZrCNJNIZ5KFeJbdD2Gp6+qY7XrWOGt9Z6sqVwAoMMKr4GjFM7rbbifeoLE4XZ
-         WhV/8kYyIW7abkaHCbnN5pFOeHdSazhWG5iKl34ecpy/uVELhnm868Hdvzf3+bjdL4Ch
-         4S4g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797540831; x=1798145631;
-        h=mime-version:user-agent:content-type:autocrypt:references
-         :in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797541640; x=1798146440; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mExA4/2rzNIBfK8DjNSZU2COS8sJTj6GHJBOYZ7tGb0=;
-        b=yG0V7ml235RWq7l854ZIXqIW2BHWAQqEdCI9s+TP7aM6W0Wqs/mkx+z6I8/PHwqgKZ
-         WMwVJr16ucZLmf22pINTciopb/ckDy2MRhUnk79PcLjSANqcboxNjZInvMKZrNq4/48G
-         XneoK6j4XBkD6FmyBSNGSG6pG5EFoUepTElzS05OZRNNVOG+yuukg6Sc4n5JZfC8Lvxq
-         ypS2tIA8qdhfTBT6kAE23Yx3WgHakNlT1Wq0DN8O9ZA0ScMNsMiMbvYiELap+i9U8Gmz
-         eAuDuWglQnHcSljlpbkTWw9uUwtHmu/5Kk57YQ7ZZxjYd9SBDoKLZiQkalxb1pYMFNw6
-         98Rg==
-X-Forwarded-Encrypted: i=1; AL+hErFFUEcnpENIpy9ETk0OsJkFAxRC+n/hWvLRJy7inf1kdPrMvCspqcXNrOZRsEDpA9SA9H1hRko77NzKYrfXJ3R6@lists.infradead.org
-X-Gm-Message-State: AB4q+uEjdOP3xGyUwz9sy6H8gKBBX9Y89x3vFWYBgwZLZIOTi5b66Ucv
-	7dG4ZANR7j0NZ7NJikdJ6CFZ7JDhzMQ7wpVCyjNdFY87I1Z+Ns9dw2gZOhMKosQqUCo=
-X-Gm-Gg: AZFdTZc3M8J+QJhoNCPsY1oA28jDHJ3nOpjCyky5ovCMX6z9GvPXbTU2u0gWBMZrpJD
-	HbNcky4LuNktcHA3pMJXeTPZQ5palad7sis3M7zBN8VWdakx4DF0W+mcmguvzRnkUtAERm1MHfj
-	JI4AwW75xZ4Rr7FeGVxM4HlzSi9M3fLhNizwZMQ9ipaALmFOKFaE0jGpoR6PCSJIuAo2j/AtXla
-	woSesrOXCufYllV/zAHlH7AfBpODLX/VjAiuWXyUslTSp24RKOgNldeGjfqUj7wTSc6zkVK7rRj
-	I7hYABE/DJprkVRKsb07Z8N9QI0f5oNzORQTaFlk+Chtm5mvQEJSraiVpWpfwnYmuEL0n4TA9WA
-	YCr+UsJgcVk1Pw8Uze7Pm4G+ZJDu1hsxrHKknsh0zTAqwWEKZlnl//23kcnnmlUmENCZpW7QGCZ
-	kghsJnEfJaaYdinX/wtQG6zjWnOpkbInkiW3Vu4btBtlEk612jLsSlKRdmKQZ4TDPoG07HfKWjb
-	Mpt4GbhbQ4K5KhI9leRWfR5ywAu0YDWWyGUC2GpLJIEcvVmDI6WWJTbJ2LLwEK2iv1Lvu/i5meU
-	SV7jnE/O4wTPgm6AsPz/H0C6w+MWadUKWMF13YzjtY31bIMZ24q74A6l9TdEB/967XJHTe7xbKj
-	jUw==
-X-Received: by 2002:ac8:5e10:0:b0:560:32a4:1c65 with SMTP id d75a77b69052e-56050a34fb9mr52695511cf.33.1797540831361;
-        Thu, 17 Dec 2026 12:53:51 -0800 (PST)
-Received: from ?IPv6:2606:6d00:11:46a9::c07? ([2606:6d00:11:46a9::c07])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603dfd8a8dsm53703821cf.2.2026.12.17.12.53.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 12:53:50 -0800 (PST)
-Message-ID: <799392220c098f40d69b8a594ee1e3fa01b2737d.camel@ndufresne.ca>
-Subject: Re: [PATCH 00/13] RK3568 NPU support for the rocket accelerator
- (RFC v6)
-From: Nicolas Dufresne <nicolas@ndufresne.ca>
-To: MidG971 <midgy971@gmail.com>, linux-kernel@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, ogabbay@kernel.org,
- joro@8bytes.org, 	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- 	chaoyi.chen@rock-chips.com, xxm@rock-chips.com, gahing@gahingwoo.com
-Date: Thu, 17 Dec 2026 15:53:48 -0500
-In-Reply-To: <20261216081143.2332759-1-midgy971@gmail.com>
-References: <20261216081143.2332759-1-midgy971@gmail.com>
-Autocrypt: addr=nicolas@ndufresne.ca; prefer-encrypt=mutual;
- keydata=mDMEaCN2ixYJKwYBBAHaRw8BAQdAM0EHepTful3JOIzcPv6ekHOenE1u0vDG1gdHFrChD
- /e0J05pY29sYXMgRHVmcmVzbmUgPG5pY29sYXNAbmR1ZnJlc25lLmNhPoicBBMWCgBEAhsDBQsJCA
- cCAiICBhUKCQgLAgQWAgMBAh4HAheABQkJZfd1FiEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrjo
- CGQEACgkQ2UGUUSlgcvQlQwD/RjpU1SZYcKG6pnfnQ8ivgtTkGDRUJ8gP3fK7+XUjRNIA/iXfhXMN
- abIWxO2oCXKf3TdD7aQ4070KO6zSxIcxgNQFtDFOaWNvbGFzIER1ZnJlc25lIDxuaWNvbGFzLmR1Z
- nJlc25lQGNvbGxhYm9yYS5jb20+iJkEExYKAEECGwMFCwkIBwICIgIGFQoJCAsCBBYCAwECHgcCF4
- AWIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCaCyyxgUJCWX3dQAKCRDZQZRRKWBy9ARJAP96pFmLffZ
- smBUpkyVBfFAf+zq6BJt769R0al3kHvUKdgD9G7KAHuioxD2v6SX7idpIazjzx8b8rfzwTWyOQWHC
- AAS0LU5pY29sYXMgRHVmcmVzbmUgPG5pY29sYXMuZHVmcmVzbmVAZ21haWwuY29tPoiZBBMWCgBBF
- iEE7w1SgRXEw8IaBG8S2UGUUSlgcvQFAmibrGYCGwMFCQll93UFCwkIBwICIgIGFQoJCAsCBBYCAw
- ECHgcCF4AACgkQ2UGUUSlgcvRObgD/YnQjfi4+L8f4fI7p1pPMTwRTcaRdy6aqkKEmKsCArzQBAK8
- bRLv9QjuqsE6oQZra/RB4widZPvphs78H0P6NmpIJ
-Content-Type: multipart/signed; micalg="pgp-sha512";
-	protocol="application/pgp-signature"; boundary="=-L470+pCzWX9NLDYI6fSu"
-User-Agent: Evolution 3.62.1 (3.62.1-1.fc45) 
+        bh=y5gs4FgTktiCy1zN5CCcD9aJ36BEeVnGEmffw+9iZss=;
+        b=RwBC/y6661hfo+Mg8QNHLk027QvE3Id01vX9fz00YgPit78WYWx9hm4m3rvrCB48ep
+         0ODjQ4wBGFnAohQoJABkYGg9+G0l0EzDsGllLzY1fLPYtuiMJsDI3rsFN4JLxPY33hc7
+         eF6FpC/ocA02o4S55DYurCqOgIwSxq+X8BFlDRaTNVvqRzOL+oGYjsE0WVv378UyB/Fw
+         IbRJg4/gyziLoumIKNBp3pENKr2i+grFM3Fc6wcO3YPKY+q1NdHmknkEcIOFDq3OfOu9
+         7JhdLZtQpMCzj++6eZZBJ/j7TO1MPiI3+YMvX8J6oGbr3pXl/V+5YWfnjRvI3UMsn2Za
+         fWQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797541640; x=1798146440;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=y5gs4FgTktiCy1zN5CCcD9aJ36BEeVnGEmffw+9iZss=;
+        b=Y3MEltohg9xdPLaapUE0S6oSFibkihyqOcXjIlFMfdDFKVJ+7vU3wLanijmjWmm/DO
+         IuDCeRjSpAnmqngMxbuknylU9taWbHdhXXmGCR9Gh2L8BkiwuJYX9PtMjrVIUMz+qzgB
+         VZR9g0u40vNv66d3/JVGWVVU55Oj1G1DyF1LU7ffuBiy8bF65SiE2DixLvyXjxfQvARq
+         OehepA+qI3U1GjMRinHPqGW4hEuLWDSHtCJppA4hYHc//aOlIgWkUKI0be1A5pMK3k6w
+         mfdMhaNCiTEyxDwlgsAViLeERpBFi+EBmS5rsNlyJ3e0blVzjWXL8DjcnQk1T+KFfyMq
+         l2pw==
+X-Forwarded-Encrypted: i=1; AL+hErG3aJOuMTzKVB4YFKcZTxH5HGXnZFNQ74VzJ15IylvAA1uro08iXLhrHeHRM8D7/HgQa8+hjoGMZGBx499hCCiM@lists.infradead.org
+X-Gm-Message-State: AB4q+uGO89IX7xuBDKMWXSNxrolCQu5IYMibsmT3YQIvykQxRQt0SeSo
+	IzJbpeZpEDqVUsyB/KPlxUpYb7m/Hs5iuFJXyHAmImIlLaq94+YOVRC5ie98I8Zgd5PPrwQV4p9
+	CxHMjIl8i0A==
+X-Received: from qkbm27.prod.google.com ([2002:a05:620a:6b9b:b0:93f:3e52:b5ba])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:2a0f:b0:949:6ece:8ae8
+ with SMTP id af79cd13be357-94f135607b7mr587258485a.71.1797541638739; Thu, 17
+ Dec 2026 13:07:18 -0800 (PST)
+Date: Thu, 17 Dec 2026 16:07:18 -0500
+In-Reply-To: <20261211-stmmac-rx-mb-v15-3-ab1c157583c7@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Mime-Version: 1.0
+References: <20261211-stmmac-rx-mb-v15-0-ab1c157583c7@oss.qualcomm.com> <20261211-stmmac-rx-mb-v15-3-ab1c157583c7@oss.qualcomm.com>
+Message-ID: <willemb.b2881ccb1f6b@google.com>
+Subject: Re: [PATCH net-next v15 3/5] net: xdp: add xdp_buff_shrink_tail() helper
+From: Willem de Bruijn <willemb@google.com>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>, 
+	Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Jose Abreu <Jose.Abreu@synopsys.com>, 
+	Ong Boon Leong <boon.leong.ong@intel.com>, Simon Horman <horms@kernel.org>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Matthew Gerlach <matthew.gerlach@altera.com>, Boon Khai Ng <boon.khai.ng@altera.com>, 
+	Russell King <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>
+Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	bpf@vger.kernel.org, Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_125353_658167_2ED08277 
-X-CRM114-Status: GOOD (  23.86  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261217_130722_415083_794685C0 
+X-CRM114-Status: GOOD (  33.08  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,149 +103,289 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---=-L470+pCzWX9NLDYI6fSu
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Lorenzo Bianconi wrote:
+> Move the XDP tail-shrink logic out of bpf_xdp_adjust_tail() into
+> net/core/xdp.c so it can be shared with drivers. The frag helpers
+> (bpf_xdp_shrink_data_zc(), bpf_xdp_shrink_data() and
+> bpf_xdp_frags_shrink_tail()) move along with it and are renamed to
+> xdp_buff_shrink_data_zc(), xdp_buff_shrink_data() and
+> xdp_frags_shrink_tail().
+> 
+> Add xdp_buff_shrink_tail(), which handles the linear case too and is
+> exported with EXPORT_SYMBOL_GPL() for driver use. Unlike
+> bpf_xdp_adjust_tail(), it takes the number of bytes to remove as a
+> positive value; bpf_xdp_adjust_tail() keeps its signed offset ABI and
+> passes -offset for the shrink case. Negative offsets are rejected.
+> 
+> bpf_xdp_pull_data() keeps using the frag helper under its new name.
+> Behavior for valid offsets is unchanged.
+> 
+> This lets stmmac use the common helper to strip the Ethernet FCS from
+> the xdp_buff it accumulates for a multi-descriptor frame.
+> 
+> Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+> ---
+>  include/net/xdp.h |  3 ++
+>  net/core/filter.c | 80 +++----------------------------------------------
+>  net/core/xdp.c    | 89 +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+>  3 files changed, 96 insertions(+), 76 deletions(-)
+> 
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index 07231adfb5f8..02289028044c 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+> @@ -388,6 +388,9 @@ struct sk_buff *__xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  struct sk_buff *xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  					 struct net_device *dev);
+>  struct xdp_frame *xdpf_clone(struct xdp_frame *xdpf);
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset);
+> +bool xdp_buff_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> +			  int shrink, bool tail);
+>  
+>  static inline
+>  void xdp_convert_frame_to_buff(const struct xdp_frame *frame,
+> diff --git a/net/core/filter.c b/net/core/filter.c
+> index 88b8604133da..979a6b452fd2 100644
+> --- a/net/core/filter.c
+> +++ b/net/core/filter.c
+> @@ -4439,88 +4439,16 @@ static int bpf_xdp_frags_increase_tail(struct xdp_buff *xdp, int offset)
+>  	return 0;
+>  }
+>  
+> -static struct xdp_buff *bpf_xdp_shrink_data_zc(struct xdp_buff *xdp, int shrink,
+> -					       bool tail, bool release)
+> -{
+> -	struct xdp_buff *zc_frag = tail ? xsk_buff_get_tail(xdp) :
+> -					  xsk_buff_get_head(xdp);
+> -
+> -	if (release) {
+> -		xsk_buff_del_frag(zc_frag);
+> -	} else {
+> -		if (tail)
+> -			zc_frag->data_end -= shrink;
+> -		else
+> -			zc_frag->data += shrink;
+> -	}
+> -
+> -	return zc_frag;
+> -}
+> -
+> -static bool bpf_xdp_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> -				int shrink, bool tail)
+> -{
+> -	enum xdp_mem_type mem_type = xdp->rxq->mem.type;
+> -	bool release = skb_frag_size(frag) == shrink;
+> -	netmem_ref netmem = skb_frag_netmem(frag);
+> -	struct xdp_buff *zc_frag = NULL;
+> -
+> -	if (mem_type == MEM_TYPE_XSK_BUFF_POOL) {
+> -		netmem = 0;
+> -		zc_frag = bpf_xdp_shrink_data_zc(xdp, shrink, tail, release);
+> -	}
+> -
+> -	if (release) {
+> -		__xdp_return(netmem, mem_type, false, zc_frag);
+> -	} else {
+> -		if (!tail)
+> -			skb_frag_off_add(frag, shrink);
+> -		skb_frag_size_sub(frag, shrink);
+> -	}
+> -
+> -	return release;
+> -}
+> -
+> -static int bpf_xdp_frags_shrink_tail(struct xdp_buff *xdp, int offset)
+> -{
+> -	struct skb_shared_info *sinfo = xdp_get_shared_info_from_buff(xdp);
+> -	int i, n_frags_free = 0, len_free = 0;
+> -
+> -	if (unlikely(offset > (int)xdp_get_buff_len(xdp) - ETH_HLEN))
+> -		return -EINVAL;
+> -
+> -	for (i = sinfo->nr_frags - 1; i >= 0 && offset > 0; i--) {
+> -		skb_frag_t *frag = &sinfo->frags[i];
+> -		int shrink = min_t(int, offset, skb_frag_size(frag));
+> -
+> -		len_free += shrink;
+> -		offset -= shrink;
+> -		if (bpf_xdp_shrink_data(xdp, frag, shrink, true))
+> -			n_frags_free++;
+> -	}
+> -	sinfo->nr_frags -= n_frags_free;
+> -	sinfo->xdp_frags_size -= len_free;
+> -
+> -	if (unlikely(!sinfo->nr_frags)) {
+> -		xdp_buff_clear_frags_flag(xdp);
+> -		xdp_buff_clear_frag_pfmemalloc(xdp);
+> -		xdp->data_end -= offset;
+> -	}
 
-Hi,
+Can you take a look at this LLM observation?
 
-Le mercredi 16 d=C3=A9cembre 2026 =C3=A0 09:11 +0100, MidG971 a =C3=A9crit=
-=C2=A0:
-> From: Midgy BALON <midgy971@gmail.com>
->=20
-> RFC v6 of the RK3568 NPU support for the mainline rocket accelerator,
-> addressing the sashiko review of v5 and Chaoyi Chen's comments, rebased
-> onto v7.4-rc7 (no changes in the touched files since v7.4-rc4).
->=20
-> Patches are ordered by subsystem (dt-bindings, dts, accel driver, iommu) =
-so
-> each maintainer can pick theirs; happy to split into separate series if
-> preferred.
->=20
-> Changes since v5 (series-id 20261215104332.1959585-1-midgy971@gmail.com):
+[severity: medium, confidence: high]
+When n_frags_free > 0 and sinfo->nr_frags remains non-zero,
+sinfo->xdp_frags_truesize is left stale (still including the truesize of
+the freed tail fragment(s)).
 
-Versioning should go in the [], so [PATCH v5 00/13]. None of the tooling
-will figure-out. Also, is this really an RFC at this point?
+In xdp_build_skb_from_buff() (net/core/xdp.c:666), tsize is computed as
+`sinfo->xdp_frags_truesize ? : nr_frags * xdp->frame_sz`. Any driver
+that attaches fragments via xdp_buff_add_frag(..., truesize > 0) -- now
+including stmmac on every normal RX packet in Patch 5/5 -- will
+overcharge skb->truesize by the freed page(s) whenever a multi-frag
+frame ends with 1..4 FCS bytes in its last fragment (or when BPF shrinks
+past a fragment boundary).
 
-Nicolas
+Because skb_frag_t does not store per-fragment truesize and drivers like
+fbnic/libeth pass variable per-frag truesize (not always equal to
+rxq->frag_size), blindly subtracting n_frags_free * rxq->frag_size here
+could underflow. Either document the contract clearly (and have
+uniform-page drivers like stmmac pass truesize = 0 to
+xdp_buff_add_frag() so xdp_build_skb_from_buff() derives the exact
+post-shrink `nr_frags * xdp->frame_sz`), or handle xdp_frags_truesize
+adjustment explicitly.
 
->=20
-> - All split subject lines rejoined; checkpatch --strict clean.
-> - 08 (was 04): reset-before-detach comment shortened; carries
->   Reviewed-by: Chaoyi Chen.
-> - 09 (was 05): the attached IOMMU domain is tracked via a refcounted
->   struct rocket_vm * (attached_vm) instead of a raw iommu_domain *,
->   with the kref taken after a successful iommu_attach_group() and
->   dropped right after every iommu_detach_group() (domain switch, timeout
->   reset, core fini), clearing the pointer at the same time including the
->   error path.  This fixes a use-after-free when a client closes its DRM
->   fd while its domain is still attached to a core (sashiko Critical),
->   and the WARN_ON in rk_iommu_domain_free() from rocket_postclose.
-> - 11 (was 13): GEM create_bo reads dma_bits from the soc_data cached in
->   struct rocket_device (refcounted with the DRM device) instead of the
->   devm-allocated cores array, fixing a UAF on unbind while an fd is open.
-> - 10 (was 09): regcmd_count sanity check is scale-aware (PC_DATA_AMOUNT
->   holds ceil(n/scale)-1; on RK3568 the limit is 16 bits, not 17).
-> - 07 (was 03, folding was-10): the probe-time 1 GHz clock kick is gone
->   entirely; the compute clock rate is left to DT assigned-clocks and
->   later devfreq, and the NPU works correctly at the assigned 200 MHz.
-> - 01-04: dt-bindings first, then dts; rockchip,pmu dropped (per Jonas
->   Karlman); pd_npu in its own VD_NPU group with PCLK_NPU_PRE; CLK_NPU
->   assigned 200 MHz; vdd_npu boot-on/min-825 mV disclosed +
->   regulator-enable-ramp-delay; sram-supply and duplicate &power override
->   removed (RK3568 has no NPU SRAM rail).
-> - 13 (was 14): per Simon Xue (via Chaoyi Chen), the RK3568 v2 IOMMU
->   walkers are 32-bit for table fetches but PTEs can still carry a 40-bit
->   PA, so only the page-table allocation is constrained: GFP_DMA32 with
->   the 40-bit DMA mask kept.  Matched on the IOMMU node's own
->   "rockchip,rk3568-iommu" compatible (covers RK3566 too).
-> - 07/10/12 carry Co-developed-by + Signed-off-by of Jiaxing Hu for the
->   patches folded from his Armbian work (confirmed by him); 12 keeps
->   him as author.
-> - 06 (was 02): probe bounds check uses rdev->max_cores; soc_data cached
->   once in probe.
->=20
-> Verified on a Radxa ROCK 3B (RK3568, 8 GiB): conv2d-cal int8 maxdiff=3D1,
-> MobileNetV1 int8 top1 match class 550, maxdiff=3D1, exact=3D99.2%, ~129 m=
-s NPU
-> vs ~156 ms CPU, 0 BUS_ERROR/timeouts, and no WARN_ON on fd close.
->=20
-> Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
-> reviewed, modified and verified by the author on a ROCK 3B board; the
-> submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
-> changes are Jiaxing Hu's own work (Armbian build PR #11860).
->=20
-> Jiaxing Hu (1):
->       accel: rocket: Return the error when a job of a submit fails
->=20
-> Midgy BALON (12):
->       the remaining 12 patches (see shortlog below)
->=20
->  .../bindings/npu/rockchip,rk3588-rknn-core.yaml    | 21 ++++++-
->  arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts    | 18 +++++-
->  arch/arm64/boot/dts/rockchip/rk356x-base.dtsi      | 39 ++++++++++++
->  drivers/accel/rocket/rocket_core.c                 | 16 ++++-
->  drivers/accel/rocket/rocket_core.h                 | 22 +++++++
->  drivers/accel/rocket/rocket_device.c               | 17 ++---
->  drivers/accel/rocket/rocket_device.h               |  4 +-
->  drivers/accel/rocket/rocket_drv.c                  | 28 ++++++++-
->  drivers/accel/rocket/rocket_drv.h                  |  6 ++
->  drivers/accel/rocket/rocket_gem.c                  | 23 +++++++
->  drivers/accel/rocket/rocket_job.c                  | 72 ++++++++++++++++=
-+-----
->  drivers/iommu/rockchip-iommu.c                     | 26 ++++++++
->  12 files changed, 258 insertions(+), 34 deletions(-)
-> Midgy BALON (ceab4147f):
->       iommu: rockchip: Keep RK3568 v2 IOMMU page tables below 4 GiB
-> Jiaxing Hu (dbb7275a7):
->       accel: rocket: Return the error when a job of a submit fails
-> Midgy BALON (ed19f4456):
->       accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
-> Midgy BALON (ff68c16cc):
->       accel: rocket: Count the RK3568 command stream in single entries
-> Midgy BALON (c1ed03bd8):
->       accel: rocket: Keep the IOMMU domain attached across jobs
-> Midgy BALON (3287c91aa):
->       accel: rocket: Reset the NPU before detaching the IOMMU on timeout
-> Midgy BALON (097f1717d):
->       accel: rocket: Add RK3568 SoC support
-> Midgy BALON (daacac5f6):
->       accel: rocket: Derive DMA width and core count from match data
-> Midgy BALON (635fd3ada):
->       accel: rocket: Introduce per-SoC rocket_soc_data
-> Midgy BALON (56a11a27f):
->       arm64: dts: rockchip: rk356x: Use the RK3568 IOMMU compatible for t=
-he NPU MMU
-> Midgy BALON (90c7c7285):
->       arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
-> Midgy BALON (4b1d74b49):
->       arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
-> Midgy BALON (30ffe6f2d):
->       dt-bindings: npu: rockchip,rk3588-rknn-core: Add RK3568
->=20
-> _______________________________________________
-> Linux-rockchip mailing list
-> Linux-rockchip@lists.infradead.org
-> http://lists.infradead.org/mailman/listinfo/linux-rockchip
+> -
+> -	return 0;
+> -}
+> -
+>  BPF_CALL_2(bpf_xdp_adjust_tail, struct xdp_buff *, xdp, int, offset)
+>  {
+>  	void *data_hard_end = xdp_data_hard_end(xdp); /* use xdp->frame_sz */
+>  	void *data_end = xdp->data_end + offset;
+>  
+> -	if (unlikely(xdp_buff_has_frags(xdp))) { /* non-linear xdp buff */
+> -		if (offset < 0)
+> -			return bpf_xdp_frags_shrink_tail(xdp, -offset);
+> +	if (offset < 0)
+> +		return xdp_buff_shrink_tail(xdp, -offset);
+>  
+> +	if (unlikely(xdp_buff_has_frags(xdp))) /* non-linear xdp buff */
+>  		return bpf_xdp_frags_increase_tail(xdp, offset);
+> -	}
+>  
+>  	/* Notice that xdp_data_hard_end have reserved some tailroom */
+>  	if (unlikely(data_end > data_hard_end))
+> @@ -12851,7 +12779,7 @@ __bpf_kfunc int bpf_xdp_pull_data(struct xdp_md *x, u32 len)
+>  		xdp->data_end += shrink;
+>  		sinfo->xdp_frags_size -= shrink;
+>  		delta -= shrink;
+> -		if (bpf_xdp_shrink_data(xdp, frag, shrink, false))
+> +		if (xdp_buff_shrink_data(xdp, frag, shrink, false))
+>  			n_frags_free++;
+>  	}
+>  
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 1d679e8fd649..055931263413 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -673,6 +673,95 @@ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp)
+>  }
+>  EXPORT_SYMBOL_GPL(xdp_build_skb_from_buff);
+>  
+> +static struct xdp_buff *xdp_buff_shrink_data_zc(struct xdp_buff *xdp,
+> +						int shrink, bool tail,
+> +						bool release)
+> +{
+> +	struct xdp_buff *zc_frag = tail ? xsk_buff_get_tail(xdp) :
+> +					  xsk_buff_get_head(xdp);
+> +
+> +	if (release) {
+> +		xsk_buff_del_frag(zc_frag);
+> +	} else {
+> +		if (tail)
+> +			zc_frag->data_end -= shrink;
+> +		else
+> +			zc_frag->data += shrink;
+> +	}
+> +
+> +	return zc_frag;
+> +}
+> +
+> +bool xdp_buff_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> +			  int shrink, bool tail)
+> +{
+> +	enum xdp_mem_type mem_type = xdp->rxq->mem.type;
+> +	bool release = skb_frag_size(frag) == shrink;
+> +	netmem_ref netmem = skb_frag_netmem(frag);
+> +	struct xdp_buff *zc_frag = NULL;
+> +
+> +	if (mem_type == MEM_TYPE_XSK_BUFF_POOL) {
+> +		netmem = 0;
+> +		zc_frag = xdp_buff_shrink_data_zc(xdp, shrink, tail, release);
+> +	}
+> +
+> +	if (release) {
+> +		__xdp_return(netmem, mem_type, false, zc_frag);
+> +	} else {
+> +		if (!tail)
+> +			skb_frag_off_add(frag, shrink);
+> +		skb_frag_size_sub(frag, shrink);
+> +	}
+> +
+> +	return release;
+> +}
+> +
+> +static int xdp_frags_shrink_tail(struct xdp_buff *xdp, int offset)
+> +{
+> +	struct skb_shared_info *sinfo = xdp_get_shared_info_from_buff(xdp);
+> +	int i, n_frags_free = 0, len_free = 0;
+> +
+> +	if (unlikely(offset > (int)xdp_get_buff_len(xdp) - ETH_HLEN))
+> +		return -EINVAL;
+> +
+> +	for (i = sinfo->nr_frags - 1; i >= 0 && offset > 0; i--) {
+> +		skb_frag_t *frag = &sinfo->frags[i];
+> +		int shrink = min_t(int, offset, skb_frag_size(frag));
+> +
+> +		len_free += shrink;
+> +		offset -= shrink;
+> +		if (xdp_buff_shrink_data(xdp, frag, shrink, true))
+> +			n_frags_free++;
+> +	}
+> +	sinfo->nr_frags -= n_frags_free;
+> +	sinfo->xdp_frags_size -= len_free;
+> +
+> +	if (unlikely(!sinfo->nr_frags)) {
+> +		xdp_buff_clear_frags_flag(xdp);
+> +		xdp_buff_clear_frag_pfmemalloc(xdp);
+> +		xdp->data_end -= offset;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset)
+> +{
+> +	if (unlikely(offset < 0))
+> +		return -EINVAL;
+> +
+> +	if (unlikely(xdp_buff_has_frags(xdp))) /* non-linear xdp buff */
+> +		return xdp_frags_shrink_tail(xdp, offset);
+> +
+> +	if (unlikely(offset > xdp->data_end - xdp->data - ETH_HLEN))
+> +		return -EINVAL;
+> +
+> +	xdp->data_end = xdp->data_end - offset;
+> +
+> +	return 0;
+> +}
+> +EXPORT_SYMBOL_GPL(xdp_buff_shrink_tail);
+> +
+>  /**
+>   * xdp_copy_frags_from_zc - copy frags from XSk buff to skb
+>   * @skb: skb to copy frags to
+> 
+> -- 
+> 2.56.1
+> 
 
---=-L470+pCzWX9NLDYI6fSu
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQTvDVKBFcTDwhoEbxLZQZRRKWBy9AUCayRL3AAKCRDZQZRRKWBy
-9JGIAQDSKNzEIUcCciks/VlXLAJmhQJWf8VCR5DFSr4Xb8noaAEAzZBwMwzCH0lW
-/4kiGbjM+//bXAdD69YcHvNtpB3oowI=
-=PXI1
------END PGP SIGNATURE-----
-
---=-L470+pCzWX9NLDYI6fSu--
 
