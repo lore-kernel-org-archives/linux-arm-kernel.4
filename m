@@ -2,99 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067A3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A85606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:00:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MP1+CMAo;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=EbNtVbbs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J5snrJcy;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Ovtnf3eM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MBWkF1Y8Q9cN1JlVkF8wr3rc4yWi6QUv0GpcIS7VQWs=; b=MP1+CMAoFY5/+8
-	iBNzZMrB/AbFBsIQk86CehcGbtKqb3XAd4/SJ6lHJvKSMD5j75k1QRxuJxHL741n+uHhBesvY1Nbt
-	4TSNChDlkS6Ayqyp0Iy+Fw4EsvLfg0fOGaj71lcESndClh7RPpn9YgW7XFZQ0N3qjB7WdjkjWb25s
-	2odwa6n2SlYKWX+GTZhtDRQADESBSykgD5k/X0n9ef/Q1ulOotQrhtCju0WOnehr1kT2ydYNAzKEN
-	nhWcBfxCYCnQkURfNFDCFPcTV6M733wwpFMIa/wgVGA3kQ+N0tv/oYgn3lMURmk1ZKoZXHm9qc5Pl
-	cFMnKDjgeEuVUjUgEDoQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=M/QjhDpF+XDzVnYB26Up86RcUtaZUYoXGS1nMBD6oio=; b=J5snrJcy+Wp+r8PTP0iF/d/c7c
+	AT8UH+hY0HOWI6bVkXKZHhXEab3VRuhLJi7rYcKG0Rf3NKYN6exARFT8b3VEKgP3AUrS84dHhVLXg
+	ygcqK/+WFRxqWWr2u4hOQH4e+njtyOW3PFcP0OTq4ZNg1z5G1mwOlQjoru5fRRCjYCg/M46W/vyZv
+	4x+0kl7RGDozfGFojLYk/YUYJ6Ujpoab8870Uja0cLcz+HW+px/FWvgh987OdU1BsEDhZbaPWUfI6
+	1MLBoCSeVW5kSN5ouFE6CtA7ZWG7dtcXii0JZac7UiKsEL/7taz4ODNIKx1XAL6UniTEJC62vq//e
+	Cdb0oa8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8Ep-0000000GKNU-1uQC;
-	Thu, 17 Dec 2026 09:57:27 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BT-0000000GIRT-0Moz;
-	Thu, 17 Dec 2026 09:54:00 +0000
-Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9BE9B1F1A;
-	Thu, 17 Dec 2026 10:51:06 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501067;
-	bh=sL8DHfLw+k5eWzzECLxAXkdZV7OVNX6kash7tsV5dxQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=EbNtVbbszkUGU+2quXFnZ8MPMFtfUHC9GxXAI/rsxkx2qxGxYwUhuKF0P4SQu/7Fj
-	 fE540/zU3e+WVpSNHF/ukW5RzPiih2ymWEsR+CWi5p8BDnLGX6fAjZoCUe59It6Aok
-	 MYUdvG9K1faM/gLaCDJSakmAm7ZkP7BBNe8eETB8=
-From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:33 +0100
-Subject: [PATCH v3 20/24] media: v4l2-subdev: Validate media links with
- context
+	id 1xe8HR-0000000GLEH-1jrX;
+	Thu, 17 Dec 2026 10:00:09 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xe8HN-0000000GLDu-3p4Z
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 10:00:07 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3E1411476;
+	Thu, 17 Dec 2026 02:00:02 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6E3553F86F;
+	Thu, 17 Dec 2026 02:00:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797501604; bh=ziIOt0WcWyA8Iz7L4ZkU1FffkRpb6IjJWg8c0w98Kzk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=Ovtnf3eMvcw4v0Rz6c0fCc87uTd0owPIuDGxiE7RYKfsF6dmMOVYCAhyBPk4emQi8
+	 uq0+UjrYUSC4gh20KhzJGG0HhQXz7mqaVhhXllSwv1u4NWDxLCyG6m5H4NdS4628lZ
+	 E1yYanuiuAv4YG33KzhTlUtv6LpTnYnq4hOs4jVQ=
+Date: Thu, 17 Dec 2026 10:00:01 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Andrii Nakryiko <andrii@kernel.org>
+Cc: bpf@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	catalin.marinas@arm.com, will@kernel.org,
+	linux-perf-users@vger.kernel.org, peterz@infradead.org,
+	jolsa@kernel.org, rostedt@goodmis.org
+Subject: Re: [PATCH bpf-next v4 1/3] arm64: perf: Don't report the caller
+ twice in caller-regs callchains
+Message-ID: <ayOyoVZ84G3a5rp-@J2N7QTR9R3.cambridge.arm.com>
+References: <20261214202049.2647021-1-andrii@kernel.org>
+ <20261214202049.2647021-2-andrii@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-20-29a163b875eb@ideasonboard.com>
-References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
-In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Hans Verkuil <hverkuil@kernel.org>, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Kieran Bingham <kieran.bingham@ideasonboard.com>, 
- Jai Luthra <jai.luthra@ideasonboard.com>, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- Naushir Patuck <naush@raspberrypi.com>, 
- David Plowman <david.plowman@raspberrypi.com>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>, 
- Hans de Goede <hansg@kernel.org>, 
- Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
- Anthony McGivern <anthony.mcgivern@arm.com>, 
- Vincenzo Frascino <vincenzo.frascino@arm.com>, 
- Nayden Kanchev <nayden.kanchev@arm.com>, 
- Konstantin Babin <konstantin.babin@arm.com>, 
- Linus Walleij <linusw@kernel.org>, 
- Michael Riesch <michael.riesch@collabora.com>, 
- Nicolas Dufresne <nicolas.dufresne@collabora.com>, 
- Antoine Bouyer <antoine.bouyer@nxp.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>
-Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>, 
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=13144;
- i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=sL8DHfLw+k5eWzzECLxAXkdZV7OVNX6kash7tsV5dxQ=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZBUk921anQKZ3jCSbGrTVJGVihoAmNWa0a
- v2Lwv2Q4XaJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
- POWSD/9L66PfQk5jB4X/B5z7s5p7C6ZW7XxSTE7+h0J+BpJPc/WdF6W/B7zJBhGIa7LS7eRgXOJ
- YIMz6KbrcyffutD/HuTcg39TVaDV/Mf5l5/0Ylqn9op7QUsXdkIt6M0NHnZF8uYAMpIgE89dNNH
- wGgpYhjUzRi1smHj9wbyN76T6+dDOF7LU4Eta3nRQiLEAb1xpnGQxbQY7IoHj+r3gOw4wSsqQtj
- bnl/Qg4+71HUFq4Lw0W31QaNpkYmj0HA/gezEPvC5hPR9+KWpTF15FOwYaW4vye0ehQxEVQMV48
- janDlFydP7fWtBylWkrmaNAW8quzSlfVtuRgVM7f3UwEb6bjjqhMgqwIywQoubBFY3EbxWf+zOM
- 8sDLVD5qSj97YqGlAMrRChspAnCxI/y41/5ecSSXU/nauRloR97nSuQtnqgPl/wqQ3vfHOjlq13
- PwpVaDhL5BGJ18CLmlRNnjauoLMI0iTBtBJNxPKh6cY15ABzoAMonTS4Nqnc0qkpuucoWhXNTgm
- qvI+YeN3tVV5mu/6yNOFeax9hzObbM9BvUKrtbTrsKFM9joWbptDSzYxpf1n+EFM+XYBAwNy2nb
- 5G78IuDszHuT5RTuP0f8z5+AEXoTdQBRis2T0RxJmTlgD9IY+EmrdkePqA7w2mwTm3Z+zmNMihj
- 7l/oswU4+/typdw==
-X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
- fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214202049.2647021-2-andrii@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015359_443825_65F76E7A 
-X-CRM114-Status: GOOD (  23.48  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_020006_150891_27ED7652 
+X-CRM114-Status: GOOD (  34.14  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,359 +72,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The v4l2-subdev.c file provides an helper for subdevs to implement
-the media entity .link_validate() operation which can be used by
-subdevice drivers.
+On Mon, Dec 14, 2026 at 12:20:47PM -0800, Andrii Nakryiko wrote:
+> perf_arch_fetch_caller_regs() sets regs->pc to the return address of
+> the function it is used in (CALLER_ADDR0) and points regs->regs[29] at
+> that function's own frame record, whose saved LR is that same return
+> address.
 
-Provide an 'overload' of the v4l2_subdev_link_validate() function
-that supports contexts to be used by context-aware subdev drivers to
-implement .link_validate_context().
+Why does perf_arch_fetch_caller_regs() do that?
 
-When v4l2_subdev_link_validate() is used to validate a subdev-to-subdev
-link, propagate the media_device_context to all the call chain and
-introduce (and use) helpers to get the subdevice state from either the
-context or the subdev in case no context is available.
+Compare with kunwind_init_from_caller(), which does:
 
-Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
----
- drivers/media/v4l2-core/v4l2-subdev.c | 148 +++++++++++++++++++++++++++-------
- include/media/v4l2-subdev.h           |  33 +++++++-
- 2 files changed, 150 insertions(+), 31 deletions(-)
+| /*
+|  * Start an unwind from a caller.
+|  *
+|  * The unwind will begin at the caller of whichever function this is inlined
+|  * into.
+|  *
+|  * The function which invokes this must be noinline.
+|  */
+| static __always_inline void
+| kunwind_init_from_caller(struct kunwind_state *state)
+| {
+|         kunwind_init(state, current);
+| 
+|         state->common.fp = (unsigned long)__builtin_frame_address(1);
+|         state->common.pc = (unsigned long)__builtin_return_address(0);
+|         state->source = KUNWIND_SOURCE_CALLER;
+| }
 
-diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index decee0aeb6e6..fa0625e4de65 100644
---- a/drivers/media/v4l2-core/v4l2-subdev.c
-+++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -1548,6 +1548,71 @@ int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
- }
- EXPORT_SYMBOL_GPL(v4l2_subdev_get_fwnode_pad_1_to_1);
- 
-+/*
-+ * Retrieve the subdevice state from the media device context or,
-+ * if there is no context, use the active state from the subdevice.
-+ *
-+ * These three functions wraps the usual subdev state helpers:
-+ *
-+ * - get_unlocked
-+ * - get_locked
-+ * - lock_and_get
-+ */
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_get_unlocked_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					     struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_get_unlocked_active_state(ctx);
-+
-+	return v4l2_subdev_get_unlocked_active_state(sd);
-+}
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_get_locked_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					   struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_get_locked_active_state(ctx);
-+
-+	return v4l2_subdev_get_locked_active_state(sd);
-+}
-+
-+static struct v4l2_subdev_state *
-+v4l2_subdev_lock_and_get_state_from_mdev_ctx(struct v4l2_subdev *sd,
-+					     struct media_device_context *mdev_ctx)
-+{
-+	struct v4l2_subdev_context *ctx = NULL;
-+
-+	if (mdev_ctx) {
-+		ctx =  v4l2_subdev_context_get(mdev_ctx, sd);
-+		if (WARN_ON(!ctx))
-+			return NULL;
-+	}
-+
-+	if (ctx)
-+		return v4l2_subdev_lock_and_get_active_state(ctx);
-+
-+	return v4l2_subdev_lock_and_get_active_state(sd);
-+}
-+
- int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- 				      struct media_link *link,
- 				      struct v4l2_subdev_format *source_fmt,
-@@ -1606,8 +1671,9 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- EXPORT_SYMBOL_GPL(v4l2_subdev_link_validate_default);
- 
- static int
--v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
--				     struct v4l2_subdev_format *fmt,
-+v4l2_subdev_link_validate_get_format(struct media_pad *pad,
-+				     struct media_device_context *mdev_context,
-+				     u32 stream, struct v4l2_subdev_format *fmt,
- 				     bool states_locked)
- {
- 	struct v4l2_subdev_state *state;
-@@ -1621,9 +1687,11 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
- 	fmt->stream = stream;
- 
- 	if (states_locked)
--		state = v4l2_subdev_get_locked_active_state(sd);
-+		state = v4l2_subdev_get_locked_state_from_mdev_ctx(sd,
-+								   mdev_context);
- 	else
--		state = v4l2_subdev_lock_and_get_active_state(sd);
-+		state = v4l2_subdev_lock_and_get_state_from_mdev_ctx(sd,
-+								     mdev_context);
- 
- 	ret = v4l2_subdev_call(sd, pad, get_fmt, state, fmt);
- 
-@@ -1636,6 +1704,7 @@ v4l2_subdev_link_validate_get_format(struct media_pad *pad, u32 stream,
- #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
- 
- static void __v4l2_link_validate_get_streams(struct media_pad *pad,
-+					     struct media_device_context *mdev_context,
- 					     u64 *streams_mask,
- 					     bool states_locked)
- {
-@@ -1648,10 +1717,11 @@ static void __v4l2_link_validate_get_streams(struct media_pad *pad,
- 	*streams_mask = 0;
- 
- 	if (states_locked)
--		state = v4l2_subdev_get_locked_active_state(subdev);
-+		state = v4l2_subdev_get_locked_state_from_mdev_ctx(subdev,
-+								   mdev_context);
- 	else
--		state = v4l2_subdev_lock_and_get_active_state(subdev);
--
-+		state = v4l2_subdev_lock_and_get_state_from_mdev_ctx(subdev,
-+								     mdev_context);
- 	if (WARN_ON(!state))
- 		return;
- 
-@@ -1680,6 +1750,7 @@ static void __v4l2_link_validate_get_streams(struct media_pad *pad,
- #endif /* CONFIG_VIDEO_V4L2_SUBDEV_API */
- 
- static void v4l2_link_validate_get_streams(struct media_pad *pad,
-+					   struct media_device_context *mdev_context,
- 					   u64 *streams_mask,
- 					   bool states_locked)
- {
-@@ -1692,14 +1763,17 @@ static void v4l2_link_validate_get_streams(struct media_pad *pad,
- 	}
- 
- #if defined(CONFIG_VIDEO_V4L2_SUBDEV_API)
--	__v4l2_link_validate_get_streams(pad, streams_mask, states_locked);
-+	__v4l2_link_validate_get_streams(pad, mdev_context, streams_mask,
-+					 states_locked);
- #else
- 	/* This shouldn't happen */
- 	*streams_mask = 0;
- #endif
- }
- 
--static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states_locked)
-+static int v4l2_subdev_link_validate_locked(struct media_link *link,
-+					    struct media_device_context *mdev_context,
-+					    bool states_locked)
- {
- 	struct v4l2_subdev *sink_subdev =
- 		media_entity_to_v4l2_subdev(link->sink->entity);
-@@ -1714,8 +1788,10 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 		link->source->entity->name, link->source->index,
- 		link->sink->entity->name, link->sink->index);
- 
--	v4l2_link_validate_get_streams(link->source, &source_streams_mask, states_locked);
--	v4l2_link_validate_get_streams(link->sink, &sink_streams_mask, states_locked);
-+	v4l2_link_validate_get_streams(link->source, mdev_context,
-+				       &source_streams_mask, states_locked);
-+	v4l2_link_validate_get_streams(link->sink, mdev_context,
-+				       &sink_streams_mask, states_locked);
- 
- 	/*
- 	 * It is ok to have more source streams than sink streams as extra
-@@ -1742,7 +1818,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 			link->source->entity->name, link->source->index, stream,
- 			link->sink->entity->name, link->sink->index, stream);
- 
--		ret = v4l2_subdev_link_validate_get_format(link->source, stream,
-+		ret = v4l2_subdev_link_validate_get_format(link->source,
-+							   mdev_context, stream,
- 							   &source_fmt, states_locked);
- 		if (ret < 0) {
- 			dev_dbg(dev,
-@@ -1752,7 +1829,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 			continue;
- 		}
- 
--		ret = v4l2_subdev_link_validate_get_format(link->sink, stream,
-+		ret = v4l2_subdev_link_validate_get_format(link->sink,
-+							   mdev_context, stream,
- 							   &sink_fmt, states_locked);
- 		if (ret < 0) {
- 			dev_dbg(dev,
-@@ -1781,7 +1859,8 @@ static int v4l2_subdev_link_validate_locked(struct media_link *link, bool states
- 	return 0;
- }
- 
--int v4l2_subdev_link_validate(struct media_link *link)
-+int __v4l2_subdev_link_validate(struct media_link *link,
-+				struct media_device_context *mdev_context)
- {
- 	struct v4l2_subdev *source_sd, *sink_sd;
- 	struct v4l2_subdev_state *source_state, *sink_state;
-@@ -1804,28 +1883,35 @@ int v4l2_subdev_link_validate(struct media_link *link)
- 	if (is_media_entity_v4l2_video_device(link->source->entity)) {
- 		struct media_entity *source = link->source->entity;
- 
--		if (!source->ops || !source->ops->link_validate) {
-+		if (!source->ops ||
-+		    (mdev_context && !source->ops->link_validate_context) ||
-+		    (!mdev_context && !source->ops->link_validate)) {
- 			/*
--			 * Many existing drivers do not implement the required
--			 * .link_validate() operation for their video devices.
--			 * Print a warning to get the drivers fixed, and return
--			 * 0 to avoid breaking userspace. This should
--			 * eventually be turned into a WARN_ON() when all
--			 * drivers will have been fixed.
-+			 * Many existing drivers do not implement the correct
-+			 * .link_validate() or .link_validate_context()
-+			 * operations for their video devices. Print a warning
-+			 * to get the drivers fixed, and return 0 to avoid
-+			 * breaking userspace. This should eventually be turned
-+			 * into a WARN_ON() when all drivers will have been
-+			 * fixed.
- 			 */
--			pr_warn_once("video device '%s' does not implement .link_validate(), driver bug!\n",
-+			pr_warn_once("video device '%s' does not implement the correct .link_validate operation: driver bug!\n",
- 				     source->name);
- 			return 0;
- 		}
- 
- 		/*
- 		 * Avoid infinite loops in case a video device incorrectly uses
--		 * this helper function as its .link_validate() handler.
-+		 * this helper function as its .link_validate[_context]()
-+		 * handler.
- 		 */
--		if (WARN_ON(source->ops->link_validate == v4l2_subdev_link_validate))
-+		if (WARN_ON(source->ops->link_validate == v4l2_subdev_link_validate ||
-+			    source->ops->link_validate_context == v4l2_subdev_link_validate_context))
- 			return -EINVAL;
- 
--		return source->ops->link_validate(link);
-+		return (mdev_context && source->ops->link_validate_context) ?
-+		       source->ops->link_validate_context(link, mdev_context) :
-+		       source->ops->link_validate(link);
- 	}
- 
- 	/*
-@@ -1838,22 +1924,24 @@ int v4l2_subdev_link_validate(struct media_link *link)
- 	sink_sd = media_entity_to_v4l2_subdev(link->sink->entity);
- 	source_sd = media_entity_to_v4l2_subdev(link->source->entity);
- 
--	sink_state = v4l2_subdev_get_unlocked_active_state(sink_sd);
--	source_state = v4l2_subdev_get_unlocked_active_state(source_sd);
--
-+	sink_state = v4l2_subdev_get_unlocked_state_from_mdev_ctx(sink_sd,
-+								  mdev_context);
-+	source_state = v4l2_subdev_get_unlocked_state_from_mdev_ctx(source_sd,
-+								    mdev_context);
- 	states_locked = sink_state && source_state;
- 
- 	if (states_locked)
- 		v4l2_subdev_lock_states(sink_state, source_state);
- 
--	ret = v4l2_subdev_link_validate_locked(link, states_locked);
-+	ret = v4l2_subdev_link_validate_locked(link, mdev_context, states_locked);
- 
- 	if (states_locked)
- 		v4l2_subdev_unlock_states(sink_state, source_state);
- 
- 	return ret;
-+
- }
--EXPORT_SYMBOL_GPL(v4l2_subdev_link_validate);
-+EXPORT_SYMBOL_GPL(__v4l2_subdev_link_validate);
- 
- bool v4l2_subdev_has_pad_interdep(struct media_entity *entity,
- 				  unsigned int pad0, unsigned int pad1)
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index 08befdaadbbf..5e0021d84e28 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -1352,6 +1352,9 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
- 				      struct v4l2_subdev_format *source_fmt,
- 				      struct v4l2_subdev_format *sink_fmt);
- 
-+int __v4l2_subdev_link_validate(struct media_link *link,
-+				struct media_device_context *mdev_context);
-+
- /**
-  * v4l2_subdev_link_validate - validates a media link
-  *
-@@ -1369,7 +1372,35 @@ int v4l2_subdev_link_validate_default(struct v4l2_subdev *sd,
-  * the video devices also implement their &media_entity_ops.link_validate
-  * operation.
-  */
--int v4l2_subdev_link_validate(struct media_link *link);
-+static inline int v4l2_subdev_link_validate(struct media_link *link)
-+{
-+	return __v4l2_subdev_link_validate(link, NULL);
-+}
-+
-+/**
-+ * v4l2_subdev_link_validate_context - validates a media link in a media context
-+ *
-+ * @link: pointer to &struct media_link
-+ * @mdev_context: the media device context
-+ *
-+ * This function calls the subdev's link_validate_context ops to validate
-+ * if a media link is valid for streaming in a media device context. It also
-+ * internally calls v4l2_subdev_link_validate_default() to ensure that width,
-+ * height and the media bus pixel code are equal on both source and sink of the
-+ * link.
-+ *
-+ * The function can be used as a drop-in &media_entity_ops.link_validate_context
-+ * implementation for v4l2_subdev instances. It supports all links between
-+ * subdevs, as well as links between subdevs and video devices, provided that
-+ * the video devices also implement their
-+ * &media_entity_ops.link_validate_context operation.
-+ */
-+static inline int
-+v4l2_subdev_link_validate_context(struct media_link *link,
-+				  struct media_device_context *mdev_context)
-+{
-+	return __v4l2_subdev_link_validate(link, mdev_context);
-+}
- 
- /**
-  * v4l2_subdev_has_pad_interdep - MC has_pad_interdep implementation for subdevs
+Note the use of __builtin_frame_address(1) to get the function's caller. Note
+also that doesn't create a synthetic pt_regs. We spent quite a while
+deliberately removing synthetic instances of struct pt_regs (e.g. removing the
+kretprobes trampoline), so adding a new instance with
+perf_arch_fetch_caller_regs() was a mistake.
 
--- 
-2.56.1
+From a scan I see that perf_arch_fetch_caller_regs() doesn't set regs->lr at
+all, and it's relying on the current unwind behaviour where we skip the LR.
 
+> The arm64 unwinder reports regs->pc and then unwinds from the
+> frame record at x29, so the caller shows up twice at the top of every
+> kernel callchain built from perf_fetch_caller_regs(): tracepoint
+> events, software events emitted by __perf_sw_event_sched()
+> (context-switches, cgroup-switches, cpu-migrations), and
+> bpf_get_stack() and bpf_get_stackid() in tracepoint, raw tracepoint,
+> tp_btf and fentry/fexit programs. E.g., for a tracepoint program
+> attached to sched_process_fork:
+> 
+>   __traceiter_sched_process_fork+0x44
+>   __traceiter_sched_process_fork+0x44
+>   kernel_clone+0x250
+>   ...
+> 
+> Drop the second entry reported by the unwinder in
+> perf_callchain_kernel() if it is the same as regs->pc.
+> perf_arch_fetch_caller_regs() and the unwinder are not changed.
+> 
+> v3 [0] marked these regs with PSR_MODE_EL1t and skipped regs->pc in
+> kunwind_stack_walk(). PSR_MODE_EL1t has architectural significance and
+> can't be used as a marker, so the suggestion [1] was to filter out the
+> duplicate in perf-specific code instead.
+> 
+>   [0] https://lore.kernel.org/bpf/20261201230247.73877-2-andrii@kernel.org/
+>   [1] https://lore.kernel.org/bpf/ax7K9P47YsNEPQaO@willie-the-truck/
+> 
+> For regs saved on an exception, the first two entries are only the
+> same if the interrupted instruction is the return address saved in the
+> frame record at x29: a function that called itself from the same call
+> site, interrupted at that return address. Such a sample loses one of
+> the two identical entries.
+
+For regs taken from an exception, we skip reporting the LR, which is a distinct
+bug that's unsolvable without metadata from the compiler.
+
+> 
+> x86 had the same duplicate entry, fixed by commit 6d08340d1e35
+> ("Revert "perf/x86: Always store regs->ip in perf_callchain_kernel()"").
+> 
+> Fixes: 5b09a094f2fb ("arm64: perf: Fix callchain parse error with kernel tracepoint events")
+> Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
+> ---
+>  arch/arm64/kernel/perf_callchain.c | 19 ++++++++++++++++++-
+>  1 file changed, 18 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/kernel/perf_callchain.c b/arch/arm64/kernel/perf_callchain.c
+> index 9b7f26b128b5..ddcf6830b132 100644
+> --- a/arch/arm64/kernel/perf_callchain.c
+> +++ b/arch/arm64/kernel/perf_callchain.c
+> @@ -28,13 +28,30 @@ void perf_callchain_user(struct perf_callchain_entry_ctx *entry,
+>  	arch_stack_walk_user(callchain_trace, entry, regs);
+>  }
+>  
+> +struct kernel_callchain {
+> +	struct perf_callchain_entry_ctx *entry;
+> +	unsigned long leaf;
+> +	unsigned int nr;
+> +};
+> +
+> +static bool kernel_callchain_trace(void *data, unsigned long pc)
+> +{
+> +	struct kernel_callchain *kc = data;
+> +
+> +	if (kc->nr++ == 1 && pc == kc->leaf)
+> +		return true;
+> +	return callchain_trace(kc->entry, pc);
+> +}
+
+NAK. This is bodging over a bodge.
+
+Either we can make perf_arch_fetch_caller_regs() use __builtin_frame_address(1)
+for now, or we need to fix this properly and stop creating a synthetic pt_regs.
+
+Mark.
+
+> +
+>  void perf_callchain_kernel(struct perf_callchain_entry_ctx *entry,
+>  			   struct pt_regs *regs)
+>  {
+> +	struct kernel_callchain kc = { .entry = entry, .leaf = regs->pc };
+> +
+>  	if (perf_guest_state()) {
+>  		/* We don't support guest os callchain now */
+>  		return;
+>  	}
+>  
+> -	arch_stack_walk(callchain_trace, entry, current, regs);
+> +	arch_stack_walk(kernel_callchain_trace, &kc, current, regs);
+>  }
+> -- 
+> 2.53.1-Meta
+> 
 
