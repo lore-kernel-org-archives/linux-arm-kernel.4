@@ -2,102 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E311606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:18:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECFDE606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 12:19:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/2RlMrG;
-	dkim=pass (2048-bit key, unprotected) header.d=gondor.apana.org.au header.i=@gondor.apana.org.au header.a=rsa-sha256 header.s=h01 header.b=Ro/uHCzd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dHgmVjgV;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=araehcIO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=6OPhIZkwpe5dPprNPELtRdBbzVCsmOtkjPUIucBuqkU=; b=a/2RlMrGdBWp18l2nyIk+X39oC
-	8KmLjxVFMuQPYatuzzkzWP5GnUCC59cZ57xWCf6ChYmMb9sMKdisO4PgHrfcesyhjlH7zmvNrt7Dm
-	L2ehd9xAShMnfBC2jzg7qVNL4U7OAM9rd27lyo7A09RZi6eaFKKJL5s93vJBnMMiqtGwmeFCDg7sB
-	TNkJ/0xDwDxwmAsMlNODtW9m6yIw7OkAgQX2UKHxND4rbOFzKL4uOnHvLux2UhcDVJUIFRRkEDwCY
-	gXe87+K1eSaniojxi/b2a6PigYSHea4CKU0/AMNlTmaMl6ZqJo1U3DDwmphaQoXrP2kHsLU89zAfn
-	0svrEyyw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:CC:From:References:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=L2t8AapWvULS7WTFqitt/B676LgMbfjN8XNVNduxto8=; b=dHgmVjgVANJL3z
+	BpAKD2+117+f078ToTn0F2+dazOc8P6YEPxyg9RWMYkAG00wMNabDbYNOzWZ216PgGViB7/68GCr5
+	fCKmu30fUGWZRTbUqnaVhS0uILE6izdshnlea6GMSZv0/y0MABnkGtXwA0n13F0KgS0XXEfKTibnn
+	D5ZnfjrAo9A2KC2ZgijpAVgLGJY6IFqbB81K7mK1020ORpxZQka4L49Cb0dGLo3JnjNK/NYQ+s4qb
+	FBh1RjmggIZmPiAbQXPdpIjAJEVKcH/XL9X4AjpPWyrgD3bcaE40nWEqOGPaKnbcRYWKlAKftU8eH
+	HKZlwxhI22KW2OsPohcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAR2-0000000GhMU-3vnI;
-	Thu, 17 Dec 2026 12:18:12 +0000
-Received: from abb.hmeau.com ([180.181.231.80])
+	id 1xeASJ-0000000GhXA-1Y3k;
+	Thu, 17 Dec 2026 12:19:31 +0000
+Received: from canpmsgout06.his.huawei.com ([113.46.200.221])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAQz-0000000GhLt-0cq0
+	id 1xeASD-0000000GhVj-37xi
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 12:18:11 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=gondor.apana.org.au; s=h01; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:cc:to:subject:message-id:date:
-	from:content-type:reply-to; bh=6OPhIZkwpe5dPprNPELtRdBbzVCsmOtkjPUIucBuqkU=; 
-	b=Ro/uHCzd0U24BySeKXISNzyWFlJRDoI4lMkYglXxEzfOsb5SIiB1ltN1vnKZmGM6Mjw+H0W1Rm9
-	vnhr9MnOadQUaEdgejdU2nVJ/fKZ45dAZWT1YVJFeiAUUcWCszPJF2C2ZyqMJG8sGrEAQEpbKVdAs
-	aDITOXKNDhiFRYB5UAt+eQfSDnvpOj7b+27w3LDfIYHaYVBFm9f3E/3C69maZPTiLKzOw/4FML++c
-	5l9hkQdj6t+GkO7+8dH1gVx5KLKJmUUxea0DllJtMBXWRU3Dh35omNK2+jyvY6iEdS6H3S/IbWQog
-	JqDHzohA2yWe1fUvspICyrFABflrpPvKIIYQ==;
-Received: from loth.rohan.me.apana.org.au ([192.168.167.2])
-	by formenos.hmeau.com with smtp (Exim 4.98.2 #2 (Debian))
-	id 1xeAQd-0000000AK8m-3lnb;
-	Thu, 17 Dec 2026 20:17:49 +0800
-Received: by loth.rohan.me.apana.org.au (sSMTP sendmail emulation); Thu, 17 Dec 2026 20:17:47 +0800
-Date: Thu, 17 Dec 2026 20:17:47 +0800
-From: Herbert Xu <herbert@gondor.apana.org.au>
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"David S. Miller" <davem@davemloft.net>,
-	Horia =?utf-8?Q?Geant=C4=83?= <horia.geanta@nxp.com>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Ashish Kalra <ashish.kalra@amd.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Billy Tsai <billy_tsai@aspeedtech.com>,
-	Brijesh Singh <brijesh.singh@amd.com>,
-	Bulent Abali <abali@us.ibm.com>,
-	Changwei Zou <changwei.zou@canonical.com>,
-	Dan Streetman <ddstreet@ieee.org>,
-	Dhananjay Phadke <dphadke@linux.microsoft.com>,
-	Evgeniy Polyakov <johnpol@2ka.mipt.ru>,
-	Gary R Hook <gary.hook@amd.com>, Haren Myneni <haren@us.ibm.com>,
-	Joel Stanley <joel@jms.id.au>,
-	Johnny Huang <johnny_huang@aspeedtech.com>,
-	Kim Phillips <kim.phillips@freescale.com>,
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-	linux-aspeed@lists.ozlabs.org, linux-crypto@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Neal Liu <neal_liu@aspeedtech.com>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	Pankaj Gupta <pankaj.gupta@nxp.com>,
-	Paul Louvel <paul.louvel@bootlin.com>,
-	Robert Jennings <rcj@linux.vnet.ibm.com>,
-	Ryan Chen <ryan_chen@aspeedtech.com>,
-	Sahil Malhotra <sahil.malhotra@nxp.com>,
-	Seth Jennings <sjenning@linux.vnet.ibm.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Tan Siewert <tan.siewert@9elements.com>,
-	Thara Gopinath <thara.gopinath@linaro.org>,
-	Thomas Huth <thuth@redhat.com>,
-	Tom Lendacky <thomas.lendacky@amd.com>,
-	Tudor Ambarus <tudor-dan.ambarus@nxp.com>
-Subject: Re: [PATCH 00/12] crypto: Fix DMA mapping, bounds, and error-path
- issues (batch 2)
-Message-ID: <ayPS6xjKrGW-QSng@gondor.apana.org.au>
-References: <20261211171522.144882-1-lee@kernel.org>
+	Thu, 17 Dec 2026 12:19:29 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=L2t8AapWvULS7WTFqitt/B676LgMbfjN8XNVNduxto8=;
+	b=araehcIO3L3n/E7Njuq4D+Swetpr1KXxTvm7Yn0ispyiNaE7aWZBrJLoBrYdO4Tzm+gBqEEfw
+	6EFMYhID0J+nj84UA8XmYEqp+gmFkAIwW+qkrafbkdLmcQ00eM6x0AcZ0EjpeIwHK+um8+UblE4
+	zYrJh+sM9meIzfSwsKwO3Ko=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout06.his.huawei.com (SkyGuard) with ESMTPS id 4jqqY836DGzRhR3;
+	Thu, 17 Dec 2026 20:17:32 +0800 (CST)
+Received: from kwepemo100012.china.huawei.com (unknown [7.202.195.139])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2F2244057D;
+	Thu, 17 Dec 2026 20:19:06 +0800 (CST)
+Received: from [10.67.120.222] (10.67.120.222) by
+ kwepemo100012.china.huawei.com (7.202.195.139) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Thu, 17 Dec 2026 20:19:05 +0800
+Message-ID: <1428aa66-76bc-460e-8766-7fda1cd4a5b6@huawei.com>
+Date: Thu, 17 Dec 2026 20:19:05 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211171522.144882-1-lee@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] arm_mpam: Use fsleep() for the NRDY wait
+To: Ben Horgan <ben.horgan@arm.com>, Jinjie Ruan <ruanjinjie@huawei.com>,
+	<james.morse@arm.com>, <reinette.chatre@intel.com>, <fenghuay@nvidia.com>,
+	<jic23@kernel.org>, <tan.shaopeng@jp.fujitsu.com>, <catalin.marinas@arm.com>,
+	<linux-arm-kernel@lists.infradead.org>
+References: <20261217091236.1288224-1-ruanjinjie@huawei.com>
+ <36a24fea-d68a-40c1-9156-212f81e9eae5@arm.com>
+From: wuyifan <wuyifan50@huawei.com>
+CC: Yifan Wu <wuyifan50@huawei.com>
+In-Reply-To: <36a24fea-d68a-40c1-9156-212f81e9eae5@arm.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemo100012.china.huawei.com (7.202.195.139)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_041809_199313_5209D970 
-X-CRM114-Status: GOOD (  12.12  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_041926_839951_2BF898E0 
+X-CRM114-Status: GOOD (  17.02  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,96 +78,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 05:14:07PM +0000, Lee Jones wrote:
-> These issues were reported by Sashiko.
-> 
-> This second crypto batch fixes twelve DMA-mapping, bounds-checking,
-> buffer-lifetime, and error-unwind bugs across crypto drivers.
-> 
-> Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-> Cc: "David S. Miller" <davem@davemloft.net>
-> Cc: "Horia Geantă" <horia.geanta@nxp.com>
-> Cc: "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>
-> Cc: Andrew Jeffery <andrew@codeconstruct.com.au>
-> Cc: Ashish Kalra <ashish.kalra@amd.com>
-> Cc: Bartosz Golaszewski <brgl@kernel.org>
-> Cc: Billy Tsai <billy_tsai@aspeedtech.com>
-> Cc: Brijesh Singh <brijesh.singh@amd.com>
-> Cc: Bulent Abali <abali@us.ibm.com>
-> Cc: Changwei Zou <changwei.zou@canonical.com>
-> Cc: Dan Streetman <ddstreet@ieee.org>
-> Cc: Dhananjay Phadke <dphadke@linux.microsoft.com>
-> Cc: Evgeniy Polyakov <johnpol@2ka.mipt.ru>
-> Cc: Gary R Hook <gary.hook@amd.com>
-> Cc: Haren Myneni <haren@us.ibm.com>
-> Cc: Herbert Xu <herbert@gondor.apana.org.au>
-> Cc: Joel Stanley <joel@jms.id.au>
-> Cc: Johnny Huang <johnny_huang@aspeedtech.com>
-> Cc: Kim Phillips <kim.phillips@freescale.com>
-> Cc: linux-arm-kernel@lists.infradead.org
-> Cc: linux-arm-msm@vger.kernel.org
-> Cc: linux-aspeed@lists.ozlabs.org
-> Cc: linux-crypto@vger.kernel.org
-> Cc: linuxppc-dev@lists.ozlabs.org
-> Cc: Madhavan Srinivasan <maddy@linux.ibm.com>
-> Cc: Michael Ellerman <mpe@ellerman.id.au>
-> Cc: Neal Liu <neal_liu@aspeedtech.com>
-> Cc: Nicholas Piggin <npiggin@gmail.com>
-> Cc: Pankaj Gupta <pankaj.gupta@nxp.com>
-> Cc: Paul Louvel <paul.louvel@bootlin.com>
-> Cc: Robert Jennings <rcj@linux.vnet.ibm.com>
-> Cc: Ryan Chen <ryan_chen@aspeedtech.com>
-> Cc: Sahil Malhotra <sahil.malhotra@nxp.com>
-> Cc: Seth Jennings <sjenning@linux.vnet.ibm.com>
-> Cc: Shrikanth Hegde <sshegde@linux.ibm.com>
-> Cc: Tan Siewert <tan.siewert@9elements.com>
-> Cc: Thara Gopinath <thara.gopinath@linaro.org>
-> Cc: Thomas Huth <thuth@redhat.com>
-> Cc: Tom Lendacky <thomas.lendacky@amd.com>
-> Cc: Tudor Ambarus <tudor-dan.ambarus@nxp.com>
-> 
-> Lee Jones (12):
->   crypto: caam - Check sg_nents_for_len() errors in rsa_edesc_alloc()
->   crypto: aspeed - Use software fallback when cryptlen exceeds DMA
->     buffer size
->   crypto: qce - Do not free unallocated dst_tbl on CCM decrypt error
->     path
->   crypto: nx - Account for hdrsize when sizing compress() bounce output
->   crypto: nx - Avoid 32-bit unsigned overflow in decompress() input
->     check
->   crypto: ccp - Validate firmware-returned blob lengths before
->     copy_to_user()
->   crypto: talitos - Include eptr upper bits in
->     unmap_single_talitos_ptr()
->   crypto: talitos - Check dma_mapping_error() in talitos_edesc_alloc()
->   crypto: talitos - Check dma_mapping_error() in AEAD setkey handlers
->   crypto: talitos - Check dma_map_sg() return values in ipsec_esp()
->   crypto: talitos - Check dma_map_sg() return values in
->     common_nonsnoop()
->   crypto: talitos - Sync SEC1 bounce buffer for CPU before reading
-> 
->  drivers/crypto/aspeed/aspeed-hace-crypto.c |   3 +-
->  drivers/crypto/caam/caampkc.c              |   5 +
->  drivers/crypto/ccp/sev-dev.c               |  30 +++++-
->  drivers/crypto/nx/nx-842.c                 |   5 +-
->  drivers/crypto/qce/aead.c                  |   2 +-
->  drivers/crypto/talitos.c                   | 101 ++++++++++++++++++---
->  6 files changed, 124 insertions(+), 22 deletions(-)
-> 
-> -- 
-> 2.56.1.987.g2ec0ab4260-goog
+Hi Ben,
 
-All applied.  Thanks.
--- 
-Email: Herbert Xu <herbert@gondor.apana.org.au>
-Home Page: http://gondor.apana.org.au/~herbert/
-PGP Key: http://gondor.apana.org.au/~herbert/pubkey.txt
+On 12/17/2026 7:30 PM, Ben Horgan wrote:
+> Hi Jinjie,
+>
+> On 17/12/2026 09:12, Jinjie Ruan wrote:
+>> From: Yifan Wu <wuyifan50@huawei.com>
+>>
+>> mpam_msmon_read() waits out the interval an MSC needs before a
+>> not-ready counter can be read again. The interval is converted with
+>> usecs_to_jiffies() and slept with schedule_timeout_uninterruptible().
+>> usecs_to_jiffies() rounds a sub-jiffie interval up to one jiffie, so
+>> an interval of tens of microseconds results in a wait of at least
+>> one jiffie, 4ms with HZ=250.
+>
+> I see, that's not ideal.
+>
+>> A control group's mondata file is served by reading the monitor
+>> counters of every monitor group below it, and each read that reports
+> I don't think there is any need to go into resctrl details here. Each monitor read uses a separate delay because we are
+> allowing for monitors to be reused.
+Yes, for sure. This is to emphasize that the above issue
+is particularly pronounced in the control groups of multiple
+monitoring groups, especially after the introduction of additional
+monitoring groups by narrow partid. For details, see
+https://lore.kernel.org/all/20261214125548.532139-1-ruanjinjie@huawei.com/
+>> 'not ready' pays this jiffie-granular wait as part of the same
+>> userspace read. The file read takes tens to hundreds of times longer
+>> than the interval the MSC needs.
+> Have you measured this?
+For example, in the control group of one hundred monitoring groups, the
+cumulative delay is one hundred times the delay of a single monitoring
+group. The error caused by low-precision delay becomes unacceptable.
+>> fsleep() sleeps for at least the requested interval with hrtimer
+>> granularity,
+> This is only true for intermediate length sleeps. For short sleeps fsleep() uses a busy wait and for longer sleeps the
+> same jiffies based method is used.
+>
+> The body of the commit message should message that fsleep() will be used for the NRDY as in general the commit message
+> body should stand alone without needing to refer to the subject line.
+Thanks for your feedback. The commit message will be fixed.
+> The patch itself looks good.
+>
+> Thanks,
+>
+> Ben
+>
+> and is uninterruptible on every path.
+
+Best Regards
+
+Yifan
+
 
