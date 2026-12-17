@@ -2,111 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F8B4606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 10:53:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56A79606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:00:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QmGK2/0S;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=PP2YQlum
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1lVumrHt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OzEmqDWo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=; b=QmGK2/0Suj90lO
-	GXwbBLasGgjk/7c1IqiDjR2jg3LMk+9gX5CozuW33YbQHY2pqrYwRf5cGWG0JlhkG5SyXCxkulsoZ
-	q8Zdq/FlVUf+rfgxrb2v0nZ3VpVlSokWooEUWBNTm1wLOGEeIwMXM6+i+4CZGE9BLyNW36qT6gTfD
-	jfG/swIbyMQFe395z9m4K9qChxSjX4s8AtwlRUXu88bhEOGYWDXz2GhEa+7onzHVNV5TbxG/qoCMo
-	4QPvE7mCK0lVdSUhW8tBktgBBBfbOqDsQwMrOgrZ/MesswN/Hhx5HQZnLSy4nAO8AlZweBYIyVP2N
-	F6ADezhNwojIeMKADqIA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=FzOrBzQs4v1kNOjmTxKRImhZQa8d76ddR0wPoAnd+DI=; b=1lVumrHtBczQ1DuOqVXuA4HpjI
+	Rk/+3fv++xqATwh0smOalQqYS41IvRZhCEpvWbHg64GBPistpr1KKm64VgNQUxsXxjSkPUUIQNmU3
+	ERFvRjLEQRDeh7TTXd7kAd2aV76t+Ffq8mZezz8kQj7HYoKQEwOevstK0CcyFdiNf+kjDVGEbJRCG
+	N8y1ruGhj8QAxLIFaYDv3B4QFrWfgC9UcCf8nWsf8ww06rV/1+EnwQQWBlvqHQddZIX8nrRfr9Z9u
+	1mHSRgAEnVKvawhg4oSdYSguukgoayATcn+WRX6ihJ8zSZMLpW0+nLf+1YMm/s6sgJTd8vCCggyYM
+	Po5eaAog==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe97M-0000000GTsW-2NYC;
-	Thu, 17 Dec 2026 10:53:48 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xe9Dd-0000000GUff-47uk;
+	Thu, 17 Dec 2026 11:00:17 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe96r-0000000GTWx-1S0G
+	id 1xe9Dc-0000000GUfZ-42Ff
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 10:53:18 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso662793f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 02:53:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797504795; x=1798109595; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
-        b=PP2YQlumb4z+24f0SFqDYH+QuBuDYz1CSCeo783urZFyWiIbjg4hyiu7XLdodZma7A
-         dRLHgjIVvik4faLwlb4k+foBLuEmq3H1LFfyALhCsyeoKtcyW4QyCEhFZGB0ge/HJZO1
-         XGQcCke4RT0198HDMsaP36aaOC4WeDa/ljjEy+aX5Jz+MpnhcSHmVIyi8Ad2MwOwapMV
-         5eJZPxUBk4ImqlgNyt2fbAcpmz5UeX397CLbHG+6eF0Ddvawde8y4IWAZ9rAAeNN0XCF
-         UH789mDG9f9rmsb/EDd4BLtbx4dJvHx/mpoHzNFXSRjwunMw16d8Z05IJtUTs+dvk6Jb
-         j6Lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797504795; x=1798109595;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PUq6guSf1vW0N104vzSKDGIDyA/kry5/yXLUcweHSW0=;
-        b=izGaPR25MpsIJVlARo9EqewbbrvFcopvaCKkz6CPu+6g4TWPKFFYzCXWvEVfXXyVXI
-         my9kkmc99bNWkO1UuhV6xs81cpDqhTHNl4/Is0A3nL7+vcaxZPdX/WRYkpCTy/zeDHrf
-         noA9Ik7V8sa6RyRn+vHntbKSBQg4hyortGqFOje58OVexi62R2H5/XbfKFIy9XbgFQIX
-         EgsTwk7pb5BFXa1NzQn3yTK1mgmU7ijloS4WcRhrIBNVbGwAyoYSx09zjGLaLTZAifsH
-         gRAiacb+8w9kfJpN8Z0dKH1mAtvZWPXsa45/tYvu5sjPASyDMxpnBXYXOATapEBqQcVG
-         Ynsg==
-X-Forwarded-Encrypted: i=1; AL+hErEF+Jbawm40lIUPbTh4X3//ZcUBHuYCJIjT+vcEZmM5BPb8gaGnKCUEEDC6xwnSwOJrhX7RcJ04IfHw+2AFWkuY@lists.infradead.org
-X-Gm-Message-State: AB4q+uHY0qHo+/umMbSHEbzaANQdT4Cx35G5WxqAoQQOH3e7Taa1KW4S
-	KlV/zBOKcgWNm53u+XZtEizvdTXPfbZX29BGSm2jGRipchAuxJi1BxYaI+1XgTVnTVo=
-X-Gm-Gg: AZFdTZdxjQm64rsMb5bwqBqBwmWBv6kdQmO6rV5LhMOj3xMqqLfMNN6dpjwYWZrn2jr
-	qkg0qjHXExov183Pp7oLyvHStYKXFYz9tVFBEsJ8qUsSXhbILhhJ2cFOkkk4nVFGf5lCPq8e9Aa
-	822F458IfTDBM6RsyllRHDhZfGXhCNsZ9kO9wJnDb6PVv78bQO8xrr2IG4PsQxFHFcqJlXwMJej
-	C7sSg5InrRRR2tHH8LPMjRr72ABfxmQDDjGIRpQIvOEa1UaTrPo/vBVJOyARWh9iGrWDznQBH14
-	mDn7DfHW+UI9o4mtnfqMmX6tp6mqP0HRm1+rVx1OTZOSdBI0vPzRCsfCbSAllr4CDfA7Ft+XMuv
-	LfxOaTcLelAYYDgXWenny78Pkik372rSkbzKMeNmKz0tbroobplQ4jQO2FdPB3q7V0a2kQP2pOd
-	omQ+z6xGwCKv4B95j9RI2F2NQwsJC1yoBeRrBaZ9blRGXBrzFvnhkIH//oVoDtKe/pxvwf3peG5
-	LAH9T++N+hrR6rf9BpL1RU89eZT6RPR3/8I+jqHXgECITaAfUAIk7pvAh/d9QnbM7hSABMmgNgi
-	8R6TD3JtqeXiV/dGSykk9PIsQBFEA5d2HuRA6hdLOsmD+zE=
-X-Received: by 2002:a5d:584f:0:b0:4e8:eba7:5058 with SMTP id ffacd0b85a97d-4eb83caac73mr6465376f8f.9.1797504795290;
-        Thu, 17 Dec 2026 02:53:15 -0800 (PST)
-Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c41d11dsm14343606f8f.44.2026.12.17.02.53.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 02:53:15 -0800 (PST)
-From: Valerio Setti <vsetti@baylibre.com>
-Date: Thu, 17 Dec 2026 11:53:06 +0100
-Subject: [PATCH 2/2] ASoC: meson: audin: extend regmap range to 1KB
+	Thu, 17 Dec 2026 11:00:17 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 064C16183A;
+	Thu, 17 Dec 2026 11:00:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D63BC1F01564;
+	Thu, 17 Dec 2026 11:00:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797505215;
+	bh=FzOrBzQs4v1kNOjmTxKRImhZQa8d76ddR0wPoAnd+DI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OzEmqDWoj25mHEKL2VztfaD49LmwCSVeNT+S2Vk8fGYh6UnQGkHHGy06H9VnrqO1F
+	 tJUurih+CFhb+HWG8oIgHRJqzVsBjBo8z7L8SRzObC7reHqJfTvCiRh95w6NcqQd3i
+	 tAo6NjebqbhawEEPIMGSI2rKGL5Qdx5dwBLSZ6DXuJnS+wSIH3yJM2aqcNhx0DCgA8
+	 IYWzZUdho80GzqC6LmKgnmwAwGslJIGd+oVLxOiA8cvCWJoDyxoyv1sT+ARHr0pcu0
+	 2yZ0i7UbdBxCHWJtfE2YCwZj4xq7tXBaXhENa4QoYSAUP5+KuhnhD5FcwDOfGaw+84
+	 LswFZmCAbMB0g==
+Date: Thu, 17 Dec 2026 11:00:09 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jisheng Zhang <jszhang@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org,
+	mfd@lists.linux.dev, Richard GENOUD <richard.genoud@posteo.net>
+Subject: Re: [PATCH v4 06/13] mfd: synaptics: add SL2610 system controller
+ support
+Message-ID: <179689856507.50849.15386300431487629680@kernel.org>
+References: <20261204140732.31223-1-jszhang@kernel.org>
+ <20261204140732.31223-7-jszhang@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-audin-increase-reg-range-v1-2-701446172a8a@baylibre.com>
-References: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-In-Reply-To: <20261217-audin-increase-reg-range-v1-0-701446172a8a@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Valerio Setti <vsetti@baylibre.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=794; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=V9svkmtDyJTnSsALPbwQ0CEJP6wkT2WjfU1nQnajcnE=;
- b=kA0DAAoW3kuTbdE6AQAByyZiAGsjvxigHEUE2wwoUSxO/I+sd5b5CAFahDBZ/SxvHtaUFZYmR
- Yh1BAAWCgAdFiEEBJfe+3B1JuEzYMlw3kuTbdE6AQAFAmsjvxgACgkQ3kuTbdE6AQDHEAEA7oh5
- U9b6qoGEhGvD77bE5gBIWbqC250H1OI2FjWw/JQBAKrldYJeWaGk2TAKEwU9U7GxhyYyr0dZUfb
- EC1V5CeAC
-X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
- fpr=0497DEFB707526E13360C970DE4B936DD13A0100
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_025317_425807_22F087E3 
-X-CRM114-Status: GOOD (  12.43  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204140732.31223-7-jszhang@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,39 +80,182 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Following an offline discussion with Amlogic engineers, it turned out that
-AUDIN actually takes the full 1KB range. Extend 'max_register' to match
-the full block.
+--- checkpatch.pl (4 issues) ---
+Line 125: WARNING: DT compatible string "syna,sl2610-soc-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+Line 126: WARNING: DT compatible string "syna,sl2610-mcu-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+Line 127: WARNING: DT compatible string "syna,sl2610-avio-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+Line 128: WARNING: DT compatible string "syna,sl2610-cpu-syscon" appears un-documented -- check ./Documentation/devicetree/bindings/
+----------------------------------
 
-Fixes: c8874647313b ("ASoC: meson: add AUDIN driver")
-Signed-off-by: Valerio Setti <vsetti@baylibre.com>
----
- sound/soc/meson/audin.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+On Fri, 04 Dec 2026, Jisheng Zhang wrote:
 
-diff --git a/sound/soc/meson/audin.c b/sound/soc/meson/audin.c
-index 808e7d4fd31a..88532dccd976 100644
---- a/sound/soc/meson/audin.c
-+++ b/sound/soc/meson/audin.c
-@@ -120,7 +120,7 @@ static const struct regmap_config audin_regmap_cfg = {
- 	.reg_bits	= 32,
- 	.val_bits	= 32,
- 	.reg_stride	= 4,
--	.max_register	= 0x148,
-+	.max_register	= 0x3fc,
- };
- 
- static int audin_probe(struct platform_device *pdev)
+Please review, explain or fix the Sashiko review(s).
+If this is a set, this request includes the other patches too.
+
+> Create the clock, reset and pin controller platform devices implemented
+> by each SL2610 system control block. Select the appropriate MFD cells
+> from per-block compatible data while keeping register access available
+> through the shared syscon.
+>
+> Signed-off-by: Jisheng Zhang <jszhang@kernel.org>
+> ---
+>  drivers/mfd/Kconfig         | 16 +++++++
+>  drivers/mfd/Makefile        |  1 +
+>  drivers/mfd/sl2610-syscon.c | 84 +++++++++++++++++++++++++++++++++++++
+>  3 files changed, 101 insertions(+)
+>  create mode 100644 drivers/mfd/sl2610-syscon.c
+>
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..687012727bb5 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -1656,6 +1656,22 @@ config MFD_SUN6I_PRCM
+>  	  in the A31, A23, and A33 SoCs. Other Allwinner SoCs contain similar
+>  	  hardware, but they do not use this driver.
+>
+> +config MFD_SL2610_SYSCON
+> +	tristate "Synaptics SL2610 system controller"
+> +	depends on ARCH_BERLIN || COMPILE_TEST
+> +	depends on OF && HAS_IOMEM
+> +	select MFD_CORE
+> +	select MFD_SYSCON
+> +	help
+> +	  Support the global and control register blocks on Synaptics SL2610
+> +	  SoCs. This creates devices for the clock, reset and pin controllers
+> +	  provided by each register block.
+> +
+> +	  Say Y here to enable access to these functions on SL2610 systems.
+> +
+> +	  To compile this driver as a module, choose M here: the module will be
+> +	  called sl2610-syscon.
+> +
+>  config MFD_SYSCON
+>  	bool "System Controller Register R/W Based on Regmap"
+>  	select REGMAP_MMIO
+> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+> index f8101d2a9ce9..7807d98c169f 100644
+> --- a/drivers/mfd/Makefile
+> +++ b/drivers/mfd/Makefile
+> @@ -239,6 +239,7 @@ sec-core-objs			:= sec-common.o sec-irq.o
+>  obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
+>  obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
+>  obj-$(CONFIG_MFD_SEC_I2C)	+= sec-i2c.o
+> +obj-$(CONFIG_MFD_SL2610_SYSCON)	+= sl2610-syscon.o
+>  obj-$(CONFIG_MFD_SYSCON)	+= syscon.o
+>  obj-$(CONFIG_MFD_LM3533)	+= lm3533-core.o lm3533-ctrlbank.o
+>  obj-$(CONFIG_MFD_VEXPRESS_SYSREG)	+= vexpress-sysreg.o
+> diff --git a/drivers/mfd/sl2610-syscon.c b/drivers/mfd/sl2610-syscon.c
+> new file mode 100644
+> index 000000000000..c6fc2955ac0d
+> --- /dev/null
+> +++ b/drivers/mfd/sl2610-syscon.c
+> @@ -0,0 +1,84 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (C) 2026 Synaptics Incorporated
+> + */
+> +
+> +#include <linux/mfd/core.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +
+> +struct sl2610_syscon_data {
+> +	const struct mfd_cell *cells;
+> +	unsigned int num_cells;
+> +};
+> +
+> +static const struct mfd_cell sl2610_soc_cells[] = {
+> +	MFD_CELL_NAME("sl2610-soc-clk"),
+> +	MFD_CELL_NAME("sl2610-soc-reset"),
+> +	MFD_CELL_NAME("sl2610-soc-pinctrl"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_mcu_cells[] = {
+> +	MFD_CELL_NAME("sl2610-mcu-clk"),
+> +	MFD_CELL_NAME("sl2610-mcu-reset"),
+> +	MFD_CELL_NAME("sl2610-mcu-pinctrl"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_avio_cells[] = {
+> +	MFD_CELL_NAME("sl2610-avio-clk"),
+> +};
+> +
+> +static const struct mfd_cell sl2610_cpu_cells[] = {
+> +	MFD_CELL_NAME("sl2610-cpu-clk"),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_soc_data = {
+> +	.cells = sl2610_soc_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_soc_cells),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_mcu_data = {
+> +	.cells = sl2610_mcu_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_mcu_cells),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_avio_data = {
+> +	.cells = sl2610_avio_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_avio_cells),
+> +};
+> +
+> +static const struct sl2610_syscon_data sl2610_cpu_data = {
+> +	.cells = sl2610_cpu_cells,
+> +	.num_cells = ARRAY_SIZE(sl2610_cpu_cells),
+> +};
+> +
+> +static int sl2610_syscon_probe(struct platform_device *pdev)
+> +{
+> +	const struct sl2610_syscon_data *data = device_get_match_data(&pdev->dev);
+> +
+> +	return devm_mfd_add_devices(&pdev->dev, PLATFORM_DEVID_AUTO,
+> +				    data->cells, data->num_cells, NULL, 0, NULL);
+
+This driver does essentially nothing.  Have you considered simple-mfd or
+devm_of_platform_populate() from somewhere more appropriate?
+
+> +}
+> +
+> +static const struct of_device_id sl2610_syscon_of_match[] = {
+> +	{ .compatible = "syna,sl2610-soc-syscon", .data = &sl2610_soc_data },
+> +	{ .compatible = "syna,sl2610-mcu-syscon", .data = &sl2610_mcu_data },
+> +	{ .compatible = "syna,sl2610-avio-syscon", .data = &sl2610_avio_data },
+> +	{ .compatible = "syna,sl2610-cpu-syscon", .data = &sl2610_cpu_data },
+> +	{ }
+
+As Sashiko said, we do not allow data from one registration mechanism
+(MFD) to be piped through another (OF).  Could we pass through enum
+identifiers and match on those in a switch() statement in probe()
+instead?
+
+> +};
+> +MODULE_DEVICE_TABLE(of, sl2610_syscon_of_match);
+> +
+> +static struct platform_driver sl2610_syscon_driver = {
+> +	.probe = sl2610_syscon_probe,
+> +	.driver = {
+> +		.name = "sl2610-syscon",
+> +		.of_match_table = sl2610_syscon_of_match,
+> +	},
+> +};
+> +module_platform_driver(sl2610_syscon_driver);
+> +
+> +MODULE_AUTHOR("Jisheng Zhang <jszhang@kernel.org>");
+> +MODULE_DESCRIPTION("Synaptics SL2610 system controller");
+> +MODULE_LICENSE("GPL");
+> -- 
+> 2.55.0
+>
 
 -- 
-2.47.3
-
+Lee Jones
 
