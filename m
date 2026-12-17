@@ -2,58 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A62606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:44:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CA4A606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 11:45:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GkljcQfx;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=BhCQww9l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mt4iGwMy;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=T3lhMteI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jYt4JT/E1acnMenWk0xz47qPWobnAJcPgpa1pPC16ZA=; b=GkljcQfxZfeSJw
-	Xv2+4c4Kcxz8FnOmxgVXyICiPpTNOt9KR642p03L2KIg5nNIiA8MAKudMijlOapar2clOEhn2v9tP
-	wicPkJKYbkZDsRucPspgYR2hm7vyc6el9W2Zn3HuNQQZ/ZHgUvydBjuU8s35wrFDvSVdLnhlf5zKI
-	89Ghe+V8TUq+DM9wVVRE17QQXJZG6wegjsxIkn1k18HGsl9YQF9lcTk+KTpbSYvp0p48EeISu9aSc
-	IBZzemFdr13M3b7DHWKVXWNcWzI3tjrEpD1JTHk4R3mOKFFRoNVligzZ0lYsYS9Tg/1Moi1IgmCkK
-	BKN2ugHjXNllvDaHhz+Q==;
+	List-Owner; bh=4Fl6hSYdRmHxioKQXy0aWHcOLOz30ocAsYfDdFxc0RU=; b=Mt4iGwMyheHPwg
+	DmdJd5kYu2ArmHMi0C7nW8w6Hg6c5hzoWf3h8FC5XVh9FtFyLyLb6UtFiwt5Fy2kGt2VuVbOVnr69
+	dwKLHk/h51nwvf7nUACTDwTg4KIY1vcKIC0imqmkHMdw7rRYM4SaizqGNNvv8DtKesyNytJjIEjiP
+	l0WaCMDY4JJqn/yJ7Inu4K37ayRMq6Xg9+8wG9IQrptBEQejEOI2f98i5AKnjJ9PYYA0qaRBrKOOv
+	UrsP8pVc4BT7RhCI4AJ1bkhUvB/XILyXPTl2TxgJa3SyfGEn6zOtmhCULxeY47HLG38Q6D021DzTp
+	NSVD9EKwLZtn75BSKtpQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9un-0000000Gdaw-3sDH;
+	id 1xe9un-0000000Gdam-3UPv;
 	Thu, 17 Dec 2026 11:44:53 +0000
 Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe9uh-0000000GdWh-32kA
+	id 1xe9uh-0000000GdWV-0Xks
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 11:44:49 +0000
+	Thu, 17 Dec 2026 11:44:48 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id AD264C072A0;
-	Thu, 17 Dec 2026 11:45:03 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E27C1C072A2;
+	Thu, 17 Dec 2026 11:45:01 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2E52A604ED;
-	Thu, 17 Dec 2026 11:44:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id CB53A103C1197;
-	Thu, 17 Dec 2026 12:44:43 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 6222C604ED;
+	Thu, 17 Dec 2026 11:44:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1F253103C116F;
+	Thu, 17 Dec 2026 12:44:42 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797507885; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797507883; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=jYt4JT/E1acnMenWk0xz47qPWobnAJcPgpa1pPC16ZA=;
-	b=BhCQww9laiyVtv11UbDC/Qe8fsUvq8bDe8YJi+xuTNBlQoa+5Lz8zl6zKARbh/+b0yYKQG
-	Evt/D2HzpkRQEQq1giaVY+q/4XVSzwL67bvXZpfY1J7r8uKqDeAw6veZanpo0mXrMkF+RW
-	SMGs3QDJrticru+oczcZ2LwfGKxqigY/SzPb57ln28C6qLy/vPztae8RuQo/Ho7ANLZa3/
-	srallSfLTLhXWD4BgTzX1bz4+yy6c8FalIDB7zw86BPD1fnExHmQbmJ15MWQJjwmbjieYQ
-	tMDZPHU4gJtZjMY/ippiXjmqaYcmGafpOUFnArJdXLxAVxbTA32lyXPhFqKgBg==
+	bh=4Fl6hSYdRmHxioKQXy0aWHcOLOz30ocAsYfDdFxc0RU=;
+	b=T3lhMteIKaSmJzdLs4Ui5/NV+qskVCFurXN1KSZpq1oO5HCysGNbN55ObhgaoSFS6JCLsJ
+	INFwajy49F/fow5ISreiPoJQ51RSLkSTKBUHb/Dx4RgSdvIPyZGUAZ+t0xxkByH07ylGWo
+	B6R51RwnfqYlJQS1eOKFJDmz2gnOaCM6GNAigLmddGHPlhcOFtyKpLgZZEqCKvc8nyOtXp
+	ZPvhx8W+GrWFCIlMpvc6dQKkQbpWou/zD0YKi5SN5y+vHcq8LC51Y+CtWVyEQXrVin9sn3
+	OaLlA6/CZQtA3kZuUDCyLGFH5Rq8OPNDA6Xan+79hfvIS/595r3b6HMjySuiZw==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Thu, 17 Dec 2026 12:44:31 +0100
-Subject: [PATCH v2 2/3] spi: ma35d1-qspi: Reschedule during long PIO
- transfers
+Date: Thu, 17 Dec 2026 12:44:30 +0100
+Subject: [PATCH v2 1/3] spi: ma35d1-qspi: Drop a pure software limitation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-2-49a7b573eb40@bootlin.com>
+Message-Id: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-1-49a7b573eb40@bootlin.com>
 References: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-0-49a7b573eb40@bootlin.com>
 In-Reply-To: <20261217-winbond-upstreaming-ma35d1-qspi-cont-read-fix-v2-0-49a7b573eb40@bootlin.com>
 To: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
@@ -65,8 +64,8 @@ Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
 X-Mailer: b4 0.14.3
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_034447_918151_2D5CAD9A 
-X-CRM114-Status: GOOD (  12.00  )
+X-CRM114-CacheID: sfid-20261217_034447_323692_4CAC4FE5 
+X-CRM114-Status: GOOD (  11.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,52 +85,60 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver performs every transfer byte by byte in PIO mode, polling the
-FIFO status between each byte. Transfers can be long: spi-mem operations
-may span an entire block, and regular SPI messages larger than 4 KiB are
-split into 4 KiB chunks that are handled back to back without yielding
-until the whole message completes (eg. a firmware upload).
+The controller has no documented limit when it comes to the amount of
+data it can read in a single operation. The current limit is purely
+software and prevents continuous reads. Some of the limits may be kept
+for use with the normal SPI API, but do not make any sense in the
+context of an optimized implementation for use with SPI memories.
 
-On kernels without involuntary preemption, nothing would yield in
-between. Add a reschedule point every 4 KiB in the data loop for long
-spi-mem transfers, and one at the end of each full-size regular
-transfer.
+To make sure there was no problem with my approach, I wrote a test tool
+(link below) and ran a hundred tests over dozens of blocks.
 
+Link: https://lore.kernel.org/linux-mtd/20261030144108.2211604-1-miquel.raynal@bootlin.com/T/#u
 Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- drivers/spi/spi-ma35d1-qspi.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ drivers/spi/spi-ma35d1-qspi.c | 13 -------------
+ 1 file changed, 13 deletions(-)
 
 diff --git a/drivers/spi/spi-ma35d1-qspi.c b/drivers/spi/spi-ma35d1-qspi.c
-index 1ec631afa403..fcbd18163d22 100644
+index 0644bb2990b8..1ec631afa403 100644
 --- a/drivers/spi/spi-ma35d1-qspi.c
 +++ b/drivers/spi/spi-ma35d1-qspi.c
-@@ -328,6 +328,9 @@ static int nuvoton_qspi_txrx(struct nuvoton_qspi *qspi, const void *txbuf,
- 		val = nuvoton_qspi_read(qspi, NUVOTON_QSPI_RX_OFFSET);
- 		if (rxbuf)
- 			nuvoton_qspi_rx_byte(rxbuf, i, val);
-+
-+		if (i && !(i % NUVOTON_QSPI_MAX_TRANSFER_SIZE))
-+			cond_resched();
- 	}
+@@ -295,9 +295,6 @@ static int nuvoton_qspi_txrx(struct nuvoton_qspi *qspi, const void *txbuf,
+ 	if (!len)
+ 		return 0;
  
- 	ret = nuvoton_qspi_wait_ready(qspi);
-@@ -598,8 +601,13 @@ static int nuvoton_qspi_transfer_one(struct spi_controller *ctlr,
- 
- 	ret = nuvoton_qspi_txrx(qspi, xfer->tx_buf, xfer->rx_buf,
- 				xfer->len);
-+	if (ret)
-+		return ret;
- 
--	return ret;
-+	if (xfer->len == NUVOTON_QSPI_MAX_TRANSFER_SIZE)
-+		cond_resched();
-+
-+	return 0;
+-	if (len > NUVOTON_QSPI_MAX_TRANSFER_SIZE)
+-		return -EMSGSIZE;
+-
+ 	ret = nuvoton_qspi_reset_fifo(qspi);
+ 	if (ret) {
+ 		dev_err(qspi->dev, "FIFO reset timed out\n");
+@@ -386,15 +383,6 @@ static size_t nuvoton_qspi_max_message_size(struct spi_device *spi)
+ 	return NUVOTON_QSPI_MAX_MESSAGE_SIZE;
  }
  
- static int nuvoton_qspi_probe(struct platform_device *pdev)
+-static int nuvoton_qspi_mem_adjust_op_size(struct spi_mem *mem,
+-					   struct spi_mem_op *op)
+-{
+-	if (op->data.nbytes > NUVOTON_QSPI_MAX_TRANSFER_SIZE)
+-		op->data.nbytes = NUVOTON_QSPI_MAX_TRANSFER_SIZE;
+-
+-	return 0;
+-}
+-
+ static bool nuvoton_qspi_mem_supports_op(struct spi_mem *mem,
+ 					 const struct spi_mem_op *op)
+ {
+@@ -560,7 +548,6 @@ static int nuvoton_qspi_mem_exec_op(struct spi_mem *mem,
+ }
+ 
+ static const struct spi_controller_mem_ops nuvoton_qspi_mem_ops = {
+-	.adjust_op_size = nuvoton_qspi_mem_adjust_op_size,
+ 	.supports_op = nuvoton_qspi_mem_supports_op,
+ 	.exec_op = nuvoton_qspi_mem_exec_op,
+ };
 
 -- 
 2.56.1
