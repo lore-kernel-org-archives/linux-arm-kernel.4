@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5C60606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:55:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F64B606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 09:56:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xWmfE4Q+;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=wOeoe/6e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y84ZPTeD;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=UnJBJDC8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EpRdVBHc1hNbe+5ef4JExFs2uEIzU7TsBpg0ZyzoxB0=; b=xWmfE4Q+pWg82t
-	vuLW4YGhUC3vJVuSSitV+6f5xdcRCIephjF6iNSXYiiPyEbiw8fqF0iJVq+LYL3B++u3OnIN6jRS6
-	Km0jD8jinme9T1WulFWACtTIpFcNiaEyFqi7MmnPR1UxekXBZ82TV/74uShnsavJeey7kCt0tKFfP
-	lUr/HO6UoGi4ZACi/Odnk93HsamWaio8G2FHsU5oyk2FKHu8upbgv13ivcEBa0LG2b0g1peazsG4D
-	zmaSjjMiT6bXQCwq8mbngGkaxGyyVECz+5bjY/RHtCpKShGheSUoWRbHQQh4RmgiOFRfIHvtikN55
-	4LCV20quNhiwKeQfTXyA==;
+	List-Owner; bh=oJvAHbeeXex0zDLPUwcxlCXNJPy7OSWyXbodUNLPsXY=; b=Y84ZPTeDSgg/BX
+	xh0j94vwUyK03CPdUxBJHOpQlJIb9p4kBd2NANTCYslkRg+MsI3LJBcHFEd2yh/vV9qxI11JLnZZq
+	srDGy0AyPp2zSs2FACz98m598CHSYf4QzYA+upojIFGWClKMCrbMZRpCH/t+dxEIiNajt0mZJtZKX
+	+/xqZDS2f9y+zcJx0oPy/eGzx6Rf0CxeayBLnzWc+e4UsoZdZiOO4M+c/htk3mxzWnj6vnx7/4Lxs
+	PfQAjTZVPjeCQBrChEG8bhHl+mlnlhMwLMHDUIsRidJiBZOARshDVpph6yke78Q3Z/NCoa8/0Rxw9
+	rm54LCb2DBA27i7DUy3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8DE-0000000GJch-1jfb;
-	Thu, 17 Dec 2026 09:55:50 +0000
+	id 1xe8DW-0000000GJhp-0O5r;
+	Thu, 17 Dec 2026 09:56:06 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe8BM-0000000GILc-2eZT;
-	Thu, 17 Dec 2026 09:53:54 +0000
+	id 1xe8BP-0000000GIOi-0vOS;
+	Thu, 17 Dec 2026 09:53:56 +0000
 Received: from [192.168.1.7] (unknown [93.65.100.155])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 278FD269;
-	Thu, 17 Dec 2026 10:51:00 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id B85261716;
+	Thu, 17 Dec 2026 10:51:02 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797501061;
-	bh=c4r2CfwasX1D8fiPjhgi90HrA0OSWvn2o1xBfYqa3AQ=;
+	s=mail; t=1797501063;
+	bh=TpfzHVA4QljoNLLq9uKUa4cvfX8yDEaF0vmvNbhPcKc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=wOeoe/6enSbfa0Qe6PAB4m4QcQzA3CZNpFlgO5SY8O82lmnRl4UD4Z4UIi6LUIMQh
-	 17I+xqsrYKWgQUn9YPuEnYdP67UUWraHr/7fC3Uwc24voTPmc1RU0mH/IuGLUc7bdS
-	 4xJZ1UgTAqQmjOgKeEM/ieObqnWZoB3iXOOvZp3I=
+	b=UnJBJDC8t3tbihMzRW0d0GniAtTnomvG66oLdm6bSzRnek3tGog+ozyt5+3MnhpJl
+	 pGmn/v/dNnPSjM68Wqq89B1Ge1IEipPJD1SH3aRzc8Wf1gElsoXCgViZtPaA9lGlxi
+	 ZIfFiFm4OTRmLiY6p06sP4nHN/UhYX018l17YBMw=
 From: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Date: Thu, 17 Dec 2026 10:53:28 +0100
-Subject: [PATCH v3 15/24] media: v4l2_subdev: Introduce default context
+Date: Thu, 17 Dec 2026 10:53:30 +0100
+Subject: [PATCH v3 17/24] media: v4l2-subdev: Get state from context
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-multicontext-v3-15-29a163b875eb@ideasonboard.com>
+Message-Id: <20261217-multicontext-v3-17-29a163b875eb@ideasonboard.com>
 References: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 In-Reply-To: <20261217-multicontext-v3-0-29a163b875eb@ideasonboard.com>
 To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
@@ -73,26 +73,26 @@ Cc: Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
  linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
  linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5691;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1834;
  i=jacopo.mondi@ideasonboard.com; h=from:subject:message-id;
- bh=c4r2CfwasX1D8fiPjhgi90HrA0OSWvn2o1xBfYqa3AQ=;
- b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EY/vNFthwjV5AEJtWEs3EhSXaXlO3TCIaTl
- /PdwlLM4yGJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGAAKCRByNAaPFqFW
- POdlD/9KFdT1tqWNWKlEHbIGj0Q8HhFc5L8TAJW03F/Wnyg8XVwSECU7YXVFRnG2Vo0SNcv4Z33
- nnK/5rWV7VB3fogzu886OVf6yc9YLaS2g6iKkL0hpvS3ac4Doyjx8pGq2aqg1fxu6c0eh/LaA0j
- BjDPdMMa/09qjz6alQkJhxCKipFHNskAm9KxGEZRgwVQ+68yP+FPJtHLVF6CSf/QNBmDQLt0xgF
- Gd9hfAkteNCLY60fYIH+yNLitB/Og7rmqu1+8isLUYRl7jtH2a5djALL4GRNUG6BvI9AcUYg8WN
- tx09eN8tkyggLLRPQKgtq9IuexXjBtn3GC5OjdEzfdyi/nhCGcZahSoyFjxz8f8WRppBbEslg+K
- IVu8sKvdREz4E+63VyLBm33449+teTyYfGhY4ifLvCu3ZJKLqbFRBVV6AcMLylSvL8UOQYxRecI
- ZfIgzr/S/u3cxCTrvvFvBM82wzuwhbYlQvE2ZyYTebYx9s+wK5IPG0GNzgDld0JBaOysmtXUUYJ
- pxmWQsjogAYRD9i4U6DM/4VeKLHkkPollLE2ootHfl6eMSIwRR6bCRObFH8O5YK4DGBnKnfyICm
- pkVVDm5KkSjJYfVNQ/d/nVRrm0+iSyUPx8o2H01y3RU8x5OdFzq4njBuQbppPFvkvZ8ZIe+HJLH
- O8vFHpV+WCbmibA==
+ bh=TpfzHVA4QljoNLLq9uKUa4cvfX8yDEaF0vmvNbhPcKc=;
+ b=owEBbQKS/ZANAwAKAXI0Bo8WoVY8AcsmYgBrI7EZ8ae45XCI3rg1pXXLbGpdE95TCYAN5BCyg
+ pZXTGt8mDCJAjMEAAEKAB0WIQS1xD1IgJogio9YOMByNAaPFqFWPAUCayOxGQAKCRByNAaPFqFW
+ PJxZD/9Uxl4wKO+2pt1PwU3n3FBN6XDkTCGI2DvqcWoWJbpCbp/KQTy2ubUj48IMSIm2SxmPUNf
+ TN3gSXFqLIK7R3jn64rzsghAj1mLDsLT2bfXv0hsZvMIjM7hgkusPuAbQARUfYQCatD+4c5DMXn
+ YmT/PjnWJc0TbtZQaaiUlx8eSXrZQNRdvQckeiXQU5tpYulMsfjQBH1WMihJxw21sMkYnlbmTcf
+ jf/sOFm97C28QJJdsMGfibURLjdlWpqhucLWKzEx0qR/OPwXtxEIQ+oAnqCwgFeklzvm+FZuvDa
+ aXwk6sEgaLBUdYqurZ7o1GIKKCpvC8a8u3kysnFVCZnRnKIw/lCtoTawxCH0WsjNd2+bid1d/SS
+ in3PSNQyYpUV1ieyS4Jt7Wr0grj5jsk5kwm2BvVHMB4EnDfYE5Zhyer1PdE9O+5Jw+gyPpikHWG
+ VmU5UWlsLnx35g9dq7C+5XfMXsVClvS4kEK1KwRf/UbsQzI0c3Ev0k32hQ787YenUt5E7QIb7cB
+ xEJMIh4UiRm05CaCjwl8sYHZl6mPCY+F9qR4+zt9l5rcCRBe7053bi1eHGoEFwV+duh1r/sFSna
+ qTwGRw0uWxGtanOg93gM5QPoUuyTPIHzDtEirOgGkf4zBYB+IVW+okCSyBHXw2pVo9Gp2tl1zG0
+ nlUXEoe7rdIfIwg==
 X-Developer-Key: i=jacopo.mondi@ideasonboard.com; a=openpgp;
  fpr=72392EDC88144A65C701EA9BA5826A2587AD026B
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_015353_031331_203640C9 
-X-CRM114-Status: GOOD (  18.81  )
+X-CRM114-CacheID: sfid-20261217_015355_453439_3D3EAB85 
+X-CRM114-Status: GOOD (  12.87  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,170 +112,51 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce a default context for v4l2 subdvice.
+The V4L2 subdev ioctl handler retrieves the correct subdev
+state inspecting the 'which' field of the ioctl argument.
 
-Drivers ported to use multi-context support that used to work with a
-non-context aware userspace (which doesn't call VIDIOC_SUBDEV_BIND_CONTEXT)
-shall continue to work even if they are context aware.
+So far the subdev state either come from the file handle in case of
+V4L2_SUBDEV_FORMAT_TRY or from the active state stored in the subdev
+directly in case of V4L2_SUBDEV_FORMAT_ACTIVE.
 
-Provide a default context in the v4l2 subdev and bind it to the media
-device default context when the subdevice is fully registered by
-providing a v4l2_subdev_registered() function.
-
-Release the context when the subdevice gets unregistered by the core,
-providing a v4l2_subdev_unregistered() helper.
+With the introduction of multi-contexts support, there will be a subdev
+state associated to each bound context. If we have a valid context,
+use the state from there in case of V4L2_SUBDEV_FORMAT_ACTIVE, and
+default to the subdev active state in case the context is not valid.
 
 Signed-off-by: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
 ---
- drivers/media/v4l2-core/v4l2-device.c | 11 +++-----
- drivers/media/v4l2-core/v4l2-subdev.c | 50 +++++++++++++++++++++++++++++++++++
- include/media/v4l2-subdev.h           | 29 ++++++++++++++++++++
- 3 files changed, 83 insertions(+), 7 deletions(-)
+ drivers/media/v4l2-core/v4l2-subdev.c | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/v4l2-core/v4l2-device.c b/drivers/media/v4l2-core/v4l2-device.c
-index 67e3073de132..c22f01f04760 100644
---- a/drivers/media/v4l2-core/v4l2-device.c
-+++ b/drivers/media/v4l2-core/v4l2-device.c
-@@ -146,11 +146,9 @@ int __v4l2_device_register_subdev(struct v4l2_device *v4l2_dev,
- 	}
- #endif
- 
--	if (sd->internal_ops && sd->internal_ops->registered) {
--		err = sd->internal_ops->registered(sd);
--		if (err)
--			goto error_unregister;
--	}
-+	err = v4l2_subdev_registered(sd);
-+	if (err)
-+		goto error_unregister;
- 
- 	sd->owner = module;
- 
-@@ -274,8 +272,7 @@ void v4l2_device_unregister_subdev(struct v4l2_subdev *sd)
- 	list_del(&sd->list);
- 	spin_unlock(&v4l2_dev->lock);
- 
--	if (sd->internal_ops && sd->internal_ops->unregistered)
--		sd->internal_ops->unregistered(sd);
-+	v4l2_subdev_unregistered(sd);
- 	sd->v4l2_dev = NULL;
- 
- #if defined(CONFIG_MEDIA_CONTROLLER)
 diff --git a/drivers/media/v4l2-core/v4l2-subdev.c b/drivers/media/v4l2-core/v4l2-subdev.c
-index a8733566ab81..971606c3f468 100644
+index 3f94928098de..decee0aeb6e6 100644
 --- a/drivers/media/v4l2-core/v4l2-subdev.c
 +++ b/drivers/media/v4l2-core/v4l2-subdev.c
-@@ -1359,6 +1359,56 @@ const struct v4l2_file_operations v4l2_subdev_fops = {
- 	.poll = subdev_poll,
- };
+@@ -783,9 +783,20 @@ subdev_ioctl_get_state(struct v4l2_subdev *sd, struct v4l2_subdev_fh *subdev_fh,
+ 		break;
+ 	}
  
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+static int v4l2_subdev_register_default_context(struct v4l2_subdev *sd)
-+{
-+	struct media_device_context *mdev_context;
+-	return which == V4L2_SUBDEV_FORMAT_TRY ?
+-			     subdev_fh->state :
+-			     v4l2_subdev_get_unlocked_active_state(sd);
++	/*
++	 * If which is FORMAT_TRY return the state stored in the file handle.
++	 * If a context has been allocated because the subdev has been bound
++	 * then return the state stored in the context. Otherwise default to the
++	 * subdevice active state.
++	 */
 +
-+	/* If the driver does not support contexts, return here. */
-+	if (!sd->entity.ops || !sd->entity.ops->alloc_context ||
-+	    !sd->entity.ops->destroy_context)
-+		return 0;
++	if (which == V4L2_SUBDEV_FORMAT_TRY)
++		return subdev_fh->state;
 +
-+	mdev_context = sd->entity.graph_obj.mdev->default_context;
-+	return subdev_do_bind_context(sd, &sd->default_context, mdev_context);
-+}
-+#endif /* CONFIG_MEDIA_CONTROLLER */
++	if (subdev_fh->context)
++		return v4l2_subdev_get_unlocked_active_state(subdev_fh->context);
 +
-+int v4l2_subdev_registered(struct v4l2_subdev *sd)
-+{
-+	int ret;
-+
-+#ifdef CONFIG_MEDIA_CONTROLLER
-+	ret = v4l2_subdev_register_default_context(sd);
-+	if (ret)
-+		return ret;
-+#endif /* CONFIG_MEDIA_CONTROLLER */
-+
-+	if (sd->internal_ops && sd->internal_ops->registered) {
-+		ret = sd->internal_ops->registered(sd);
-+		if (ret)
-+			goto err_registered;
-+	}
-+
-+	return 0;
-+
-+err_registered:
-+	if (sd->default_context)
-+		v4l2_subdev_context_put(sd->default_context);
-+	return ret;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_registered);
-+
-+void v4l2_subdev_unregistered(struct v4l2_subdev *sd)
-+{
-+	if (sd->default_context)
-+		v4l2_subdev_context_put(sd->default_context);
-+
-+	if (sd->internal_ops && sd->internal_ops->unregistered)
-+		sd->internal_ops->unregistered(sd);
-+}
-+EXPORT_SYMBOL_GPL(v4l2_subdev_unregistered);
-+
- #ifdef CONFIG_MEDIA_CONTROLLER
- 
- int v4l2_subdev_get_fwnode_pad_1_to_1(struct media_entity *entity,
-diff --git a/include/media/v4l2-subdev.h b/include/media/v4l2-subdev.h
-index b82d01f4f64e..624c09cfaaba 100644
---- a/include/media/v4l2-subdev.h
-+++ b/include/media/v4l2-subdev.h
-@@ -1130,6 +1130,10 @@ struct v4l2_subdev_platform_data {
-  * @active_state: Active state for the subdev (NULL for subdevs tracking the
-  *		  state internally). Initialized by calling
-  *		  v4l2_subdev_init_finalize().
-+ * @default_context: Default context for the subdev, allows to operate
-+ *		     context-aware drivers with a context-unaware userspace.
-+ *		     It is initialized when the subdev is registered in
-+ *		     v4l2_subdev_registered().
-  * @enabled_pads: Bitmask of enabled pads used by v4l2_subdev_enable_streams()
-  *		  and v4l2_subdev_disable_streams() helper functions for
-  *		  fallback cases.
-@@ -1182,6 +1186,7 @@ struct v4l2_subdev {
- 	 * doesn't support it.
- 	 */
- 	struct v4l2_subdev_state *active_state;
-+	struct v4l2_subdev_context *default_context;
- 	u64 enabled_pads;
- 	bool s_stream_enabled;
- };
-@@ -1287,6 +1292,30 @@ static inline void *v4l2_get_subdev_hostdata(const struct v4l2_subdev *sd)
- 	return sd->host_priv;
++	return v4l2_subdev_get_unlocked_active_state(sd);
  }
  
-+/**
-+ * v4l2_subdev_registered - Subdevice registered notification
-+ *
-+ * @sd: The subdevice that has been registered
-+ *
-+ * Notify that a subdevice has been registered by the core. This function wraps
-+ * a call to sd->internal_ops->registered (if available) and instantiates the
-+ * default v4l2 subdevice context.
-+ *
-+ * Returns 0 on success, a negative error code otherwise.
-+ */
-+int v4l2_subdev_registered(struct v4l2_subdev *sd);
-+
-+/**
-+ * v4l2_subdev_unregistered - Subdevice unregistered notification
-+ *
-+ * @sd: The subdevice that has been unregistered
-+ *
-+ * Notify that a subdevice has been unregistered by the core. This function
-+ * wraps a call to sd->internal_ops->unregistered (if available) and deletes
-+ * the default v4l2 subdevice context.
-+ */
-+void v4l2_subdev_unregistered(struct v4l2_subdev *sd);
-+
- #ifdef CONFIG_MEDIA_CONTROLLER
- 
- /**
+ static void v4l2_subdev_copy_routes(struct v4l2_subdev_routing *routing,
 
 -- 
 2.56.1
