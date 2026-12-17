@@ -2,73 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C25B8606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4E21606A323
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 16:30:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2nIX4kjW;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TBUDu9BR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MDK/q+lm;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kDSP85lE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=; b=2nIX4kjWiyxZDO
-	UlOrTJzROMh8WWvZj7tD6dzJr3109vYSZTI+2/yZU1zdbZqJn9HS+28cRkjvDbVoCjLRHyd0hhWk3
-	02HBnfkNf8Re+NjFEninB9rY0ejyTlLDWhCxdV7vzK3PSNnnqkXGmPjB+CiDTyMpKEcDniydA6aCR
-	vKnMAghfOUREGdCtgisNe9DIWooF2Pzvcycm2AcfGZSQEeWLz0CxoFkRCmnGYiSywRt7tQaaZVApr
-	qRsiqes0EG4kl+dwblUibpH/Jo91/q5xPboChAIGmp4SRnpCyOAo4JjUg70pLhJYAIQNfFrT7Py7F
-	0+rRMavxWuYj48jjvRxA==;
+	List-Owner; bh=4CFWRKghRmD8QZUDF7nYoNssycKEivl/+vfVb1ipGKs=; b=MDK/q+lmRSXnui
+	24nfYCwIzXPqsxzLmaX8Nf7Ec0alWPwPMHANcHx/mhnv05WfsVepSmeHbvUaEwVREAEYLA5S/0M2i
+	9GxWSJ5xbliU6JXxZ2hhilUZUXL1J7s29bTsQp8bVkDhC2U/pvGbjdOOGdF8uJb4D7Ja16xb77dhC
+	m5xH5RxX2TLyIoe5xsZL9T5MYD48nZHFC0r/8qWtUQb7QIMHlaOl2DBmwavpWp9PC6UdHjLOETp1v
+	ATWEyiem+s13/QSd4ioBydwtQMdMWo87HV/aBJpEgI0BrF7x+0cmYXy1G6YcMjzU8tZqrCw3ci+LB
+	1Wfoc1h640yqdjxqNewg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEKN-0000000HNK0-3azB;
-	Thu, 17 Dec 2026 16:27:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeENB-0000000HNkz-34CU;
+	Thu, 17 Dec 2026 16:30:29 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEKM-0000000HNJV-15Mk
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:27:34 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6AF6A6060C;
-	Thu, 17 Dec 2026 16:27:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A79AC1F000DB;
-	Thu, 17 Dec 2026 16:27:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524853;
-	bh=wRY8S65yQtl1dyToZvJ7cE2zPL5YztsXGXr8tppKcN4=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=TBUDu9BR9ssngCm6ZsA32SG5nIqiDXrfPsVQLvwMuI94m7LTTmubaagYTJmbMaKdn
-	 6vmPoG/JsFkaLoXLQbgE1JyDz83o8frAj6SKvnCAQPItPz0XL1xfxaVPWXbNqdQf9S
-	 ZLNAwHG7jsVF/vtvOk+4zIeyfblmF9a3BgxxAltuzyyMtPDfxF8wxAukDCxePEIQLp
-	 w8BKZzYjSyPYDF9uI1TmsunjHyDJgPIdkkjw1dUYKI8cYo9J3EBOBwSJDFMw/1TSkJ
-	 Z5HwzIt8whk1B9sTRWs5uQZhM4C/DioG0JetOeX//nFSFkNHYHHbdc5RRQFqUOt6LD
-	 n/UWw7JBt4RAw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 5/5] thermal/drivers/imx91: Return -EAGAIN when disabled in imx91_tmu_get_temp()
-Date: Thu, 17 Dec 2026 16:25:34 +0000
-Message-ID: <20261217162622.3203486-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261217162622.3203486-1-lee@kernel.org>
-References: <20261217162622.3203486-1-lee@kernel.org>
+	id 1xeEN9-0000000HNkQ-0Ukp;
+	Thu, 17 Dec 2026 16:30:28 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0F5644E41A06;
+	Thu, 17 Dec 2026 16:30:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D3A7460439;
+	Thu, 17 Dec 2026 16:30:24 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A5280103C1F4B;
+	Thu, 17 Dec 2026 17:30:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797525019; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=4CFWRKghRmD8QZUDF7nYoNssycKEivl/+vfVb1ipGKs=;
+	b=kDSP85lEI47YI0X1cLjo+KV6HMO+pxGaM0vq01t5kozMqkoMnDHDMEVONKtKuKmdLDalPh
+	4HpvB1+Mw50P4iM+O1qPnLqW7Y8W2YrUoSl8AezCvCS+moLAO8sgNeGL8ChMukCN5K6vPY
+	1N7q3k8//v1xqTLibTP3Fqs/0VR6fy5pdwmdWeVJkaTfGSB0v9JXFUt3Ook/bGr6bSd1sA
+	1Z36IrZQ+qKqEQ6kfyRByRWhtmL4Mk++heH5vPeuPQ8qMBPZ3Yy0+7OcwaTiFLihz5aYv/
+	NgpaMVtMJnyDJDaq3S8DYRUalYjga9oYLhOipQ/10dBPpEab+hC63ITOSY9RgQ==
+Message-ID: <5b81789a-1a8b-499b-8724-6d13bde986b6@bootlin.com>
+Date: Thu, 17 Dec 2026 17:30:12 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+To: Alexey Charkov <alchark@flipper.net>, Heiko Stuebner <heiko@sntech.de>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Roger Chen <roger.chen@rock-chips.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ stable@vger.kernel.org
+References: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_083027_472975_FD69248A 
+X-CRM114-Status: GOOD (  43.86  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,91 +81,214 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
-is stopped and its runtime PM reference is dropped, allowing
-imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
-reads via thermal_zone_get_temp() (which does not check tz->mode) then
-access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
-external abort or stale data.  The same stale read can occur during the
-brief registration window before thermal_of_zone_register() enables the
-zone.
+Hi,
 
-Track the current thermal device mode in struct imx91_tmu (initialised
-to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
-imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
-whenever the zone is not enabled.  Because change_mode() and get_temp()
-are serialised under the thermal zone lock and imx91_tmu_change_mode()
-already holds a runtime PM reference while enabled, no additional
-runtime PM calls are needed in imx91_tmu_get_temp().
+On 12/15/26 13:32, Alexey Charkov wrote:
+> Stop the DMA on shutdown, so that it no longer writes to memory once
+> kexec hands that memory to the next kernel. The Rockchip glue driver has
+> no .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Put the shutdown logic in the stmmac core, behind a platform
+> wrapper, so that the other glue drivers can adopt it as they get tested.
+> 
+> Don't rely on userspace taking the interface down first: "kexec -e" from
+> kexec-tools does, unless given --no-ifdown, but "systemctl kexec" issues
+> the reboot syscall itself since systemd v261, as do initramfs loaders.
+> On an RK3576 board with the link up and LAN traffic flowing, the next
+> kernel then fails to unpack its initramfs ("ZSTD-compressed data is
+> corrupt") or oopses later, with frames sent after the handover found in
+> its memory.
+> 
+> Stop only the queues, the DMA and the MAC, as suspend does, and leave
+> the PHY alone: closing the interface would detach the PHY and assert its
+> reset, cutting off Wake-on-LAN through the PHY on power-off.
+> 
+> Cc: stable@vger.kernel.org
+> Fixes: 7ad269ea1a2b ("GMAC: add driver for Rockchip RK3288 SoCs integrated GMAC")
+> Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Alexey Charkov <alchark@flipper.net>
+> ---
+> Testing: on an RK3576 board. To make the problem visible, kexec with
+> --no-ifdown while another host sends frames to an unused unicast address
+> and the old kernel's interface is in promiscuous mode, then scan the new
+> kernel's RAM through /proc/kcore for frames sent after the old kernel
+> printed "Bye!". Without the fix, the next kernel failed to unpack its
+> initramfs, hung before mounting the root filesystem or oopsed, and the
+> scan found such frames in pages the old receive ring had posted. With
+> it, 5 of 5 kexecs booted with no such frames.
+> 
+> As after stmmac_suspend(), the interface stays up with NAPI disabled, so
+> a dev_close() after shutdown would disable NAPI a second time and never
+> return. Nothing in the shutdown path closes it at that point.
+> 
+> The other platform glue drivers will follow through net-next, once this
+> reaches it.
+> ---
+> Changes in v4:
+> - Stop only the queues, the DMA and the MAC in a new stmmac_shutdown(),
+>   leaving the PHY alone instead of closing the interface, which drops
+>   the Wake-on-LAN and adapter reset handling (Maxime)
+> - Link to v3: https://patch.msgid.link/20261211-rk-dwmac-shutdown-v3-1-0e4fe3cf0bbe@flipper.net
+> 
+> Changes in v3:
+> - Use the helper in dwmac-rk only, leaving the other glue drivers to a
+>   follow-up through net-next (Maxime)
+> - Point Fixes: back at the dwmac-rk driver
+> - Leave an interface alone on power-off when its PHY handles
+>   Wake-on-LAN too, and check for that under RTNL (Sashiko)
+> - Drop a pending adapter reset on shutdown (Sashiko)
+> - Mention "systemctl kexec" in the commit message, as systemd issues the
+>   reboot syscall itself since v261
+> - Link to v2: https://patch.msgid.link/20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net
+> 
+> Changes in v2:
+> - Move the shutdown hook into a stmmac_pltfr_shutdown() helper and use
+>   it in every platform glue driver, calling it from the dwmac-sun8i
+>   shutdown callback too (Maxime)
+> - Leave an interface armed for Wake-on-LAN alone on power-off
+> - Point Fixes: at the original driver, which every platform glue
+>   inherits the problem from
+> - Link to v1: https://patch.msgid.link/20261209-rk-dwmac-shutdown-v1-1-e06b63196d3f@flipper.net
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c     |  1 +
+>  drivers/net/ethernet/stmicro/stmmac/stmmac.h       |  1 +
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c  | 26 ++++++++++++++++++++++
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.c  | 12 ++++++++++
+>  .../net/ethernet/stmicro/stmmac/stmmac_platform.h  |  1 +
+>  5 files changed, 41 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> index 051f338bb71f..dfe87c2461bc 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-rk.c
+> @@ -1810,6 +1810,7 @@ MODULE_DEVICE_TABLE(of, rk_gmac_dwmac_match);
+>  
+>  static struct platform_driver rk_gmac_dwmac_driver = {
+>  	.probe  = rk_gmac_probe,
+> +	.shutdown = stmmac_pltfr_shutdown,
+>  	.driver = {
+>  		.name           = "rk_gmac-dwmac",
+>  		.pm		= &stmmac_simple_pm_ops,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> index db5d144adbc9..740aedf29fe2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+> @@ -424,6 +424,7 @@ void stmmac_xdp_release(struct net_device *dev);
+>  int stmmac_get_phy_intf_sel(phy_interface_t interface);
+>  int stmmac_resume(struct device *dev);
+>  int stmmac_suspend(struct device *dev);
+> +void stmmac_shutdown(struct device *dev);
+>  void stmmac_dvr_remove(struct device *dev);
+>  int stmmac_dvr_probe(struct device *device,
+>  		     struct plat_stmmacenet_data *plat_dat,
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 033e1a1bd3b6..f02f1c400306 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -8533,6 +8533,32 @@ int stmmac_suspend(struct device *dev)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_suspend);
+>  
+> +/**
+> + * stmmac_shutdown - stop the DMA on shutdown
+> + * @dev: device pointer
+> + * Description: Stops the DMA, so that it no longer writes to memory once
+> + * kexec hands it to the next kernel. Leaves the PHY alone.
+> + */
+> +void stmmac_shutdown(struct device *dev)
+> +{
+> +	struct net_device *ndev = dev_get_drvdata(dev);
+> +	struct stmmac_priv *priv = netdev_priv(ndev);
+> +
+> +	rtnl_lock();
+> +	netif_device_detach(ndev);
+> +
+> +	if (netif_running(ndev)) {
+> +		mutex_lock(&priv->lock);
+> +		stmmac_disable_all_queues(priv);
+> +		stmmac_stop_all_dma(priv);
+> +		stmmac_mac_set(priv, priv->ioaddr, false);
+> +		mutex_unlock(&priv->lock);
+> +	}
+> +
+> +	rtnl_unlock();
+> +}
+> +EXPORT_SYMBOL_GPL(stmmac_shutdown);
 
-Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
-Cc: stable@vger.kernel.org
-Suggested-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+I tried to make sense out of what sashiko is saying. It suggests it
+hangs when shutting down while the iface is down, but that doesn't
+happen.
 
-v2 => v3:
- - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
-   Li, add Suggested-by, and describe disabled-zone clock gating
-   accurately in the commit message
- - Rebase onto latest linux-next
+It would if napi is disabled but the interface is running, a known
+problem that can happen if for example setting the MTU fails.
 
-v1 => v2:
- - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
-   thermal zone is disabled
+There's been a few series for that, they were too big to go in as is,
+but I expect this'll eventually trickle down into net as well.
 
- drivers/thermal/imx91_thermal.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+So to me, it looks like this patch is correct but sashiko ain't happy
+because some other parts of stmmac are broken.
 
-diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 081e9f812886..b5d3d5850a1d 100644
---- a/drivers/thermal/imx91_thermal.c
-+++ b/drivers/thermal/imx91_thermal.c
-@@ -78,6 +78,7 @@ struct imx91_tmu {
- 	struct clk *clk;
- 	struct device *dev;
- 	struct thermal_zone_device *tzd;
-+	enum thermal_device_mode mode;
- };
- 
- static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
-@@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
- 	s16 data;
- 
-+	if (tmu->mode != THERMAL_DEVICE_ENABLED)
-+		return -EAGAIN;
-+
- 	/* DATA0 is 16bit signed number */
- 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
- 	*temp = imx91_tmu_to_mcelsius(data);
-@@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
- 		pm_runtime_put(tmu->dev);
- 	}
- 
-+	tmu->mode = mode;
-+
- 	return 0;
- }
- 
-@@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	tmu->dev = dev;
-+	tmu->mode = THERMAL_DEVICE_DISABLED;
- 
- 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(tmu->base))
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+I'd go with that, but I'm open to alternative approaches :)
+
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+
+Maxime
+
+> +
+>  static void stmmac_reset_rx_queue(struct stmmac_priv *priv, u32 queue)
+>  {
+>  	struct stmmac_rx_queue *rx_q = &priv->dma_conf.rx_queue[queue];
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> index fc5c62b77588..b5cc3121de0c 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.c
+> @@ -913,6 +913,18 @@ void stmmac_pltfr_remove(struct platform_device *pdev)
+>  }
+>  EXPORT_SYMBOL_GPL(stmmac_pltfr_remove);
+>  
+> +/**
+> + * stmmac_pltfr_shutdown - stop the DMA on shutdown
+> + * @pdev: pointer to the platform device
+> + * Description: Stops the DMA, so that it no longer writes to memory once
+> + * kexec hands it to the next kernel.
+> + */
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev)
+> +{
+> +	stmmac_shutdown(&pdev->dev);
+> +}
+> +EXPORT_SYMBOL_GPL(stmmac_pltfr_shutdown);
+> +
+>  static int stmmac_bus_clks_config(struct stmmac_priv *priv, bool enabled)
+>  {
+>  	struct plat_stmmacenet_data *plat_dat = priv->plat;
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+> index 6e6561e29d6e..6da0f0d403d8 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_platform.h
+> @@ -27,6 +27,7 @@ int devm_stmmac_pltfr_probe(struct platform_device *pdev,
+>  			    struct plat_stmmacenet_data *plat,
+>  			    struct stmmac_resources *res);
+>  void stmmac_pltfr_remove(struct platform_device *pdev);
+> +void stmmac_pltfr_shutdown(struct platform_device *pdev);
+>  extern const struct dev_pm_ops stmmac_pltfr_pm_ops;
+>  
+>  static inline void *get_stmmac_bsp_priv(struct device *dev)
+> 
+> ---
+> base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+> change-id: 20261209-rk-dwmac-shutdown-3bca0400cf51
+> 
+> Best regards,
+> --  
+> Alexey Charkov <alchark@flipper.net>
 
 
