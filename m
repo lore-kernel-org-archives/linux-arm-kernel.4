@@ -2,83 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F01A606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611E7606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 21:51:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sTf5LF68;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=qn+yB5UI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YMJ8teHe;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=A3jlRmKq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yEpHSr8Q7nGxvAEps0rdWkEu+y0AIx6AfGFFgj4acKI=; b=sTf5LF688S4svL
-	f6NspaTnqDijBe6aL+D3V+QpmmkxRj3+M6xCgL12wRY4M4xgrhdabmebwOJfMccSJR6RnG6m+K/Hg
-	svnPJRi+iOR6FbG/j9iJ2oM1kzcBzpeaWnJYRFfNiMpJuok0dj8g0jfUCiWUM4ww66dJc4BRzZ6TO
-	RoHpcDpNL2WetIRnn8IU3SikWCa6AKCBE3i787nAOdm/wOxO2mNQz71D1Iw76Z5+zSDD6mVkz/O73
-	lwZNP93eIrPzh+NHrXaiD9CiY8nfxV1qQU/Bq29JuKQcTWIGV40JnV71evvtAGrMs2aGV7evs0bDD
-	9zODjL7RaczYAYEBZMpw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=; b=YMJ8teHemVoZ+WIbcU4Oll9Emc
+	8l8FSRCUPdkNozzkkTHm5Jc/5TcyQr3AQ6LAiFSZzhmyz2L7w2IwEX/T8prUSv0k0xTM2uKl5dBhw
+	OJPOqr/vr+ANenpqLgb0vfeME9nyJ0okpQ0DvJsm93mn2DJQK37m8jyi3ekXRwgBZ/N5NwsuhisZk
+	wme3FRiPe8ZdQO0Iw/Jdr59PPS26OKGmwfbC8Gm2FwXFPmnwf1j4PkVjiBIF3Tru9trOlBMtpCpEN
+	xOnQf060P8Y4hukKttN19M6xupYBbYqSt/SX3Kzx8TGb9Lr2FeEBHUC4lgxKlsxOwwCNdiecidpZh
+	iFtYMmCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJHD-00000000TIp-0afr;
-	Thu, 17 Dec 2026 21:44:39 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xeJOC-00000000TwL-1iCE;
+	Thu, 17 Dec 2026 21:51:52 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeJEV-00000000RgF-1ZAe;
-	Thu, 17 Dec 2026 21:41:56 +0000
-Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 010C12813;
-	Thu, 17 Dec 2026 22:38:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797543538;
-	bh=XojUXG/VYbqtlU7fx21CXSiLnu6ScIq1xcOVmw6nl60=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=qn+yB5UIqQbXW/wAUELuaY6bREACQZhBDXhwbztWtp6KTbcTngW4bGqorvpFI8cBF
-	 K0s6lav3ctXCg/y830UCsO/LXzz3yzPwgzwLKrYZNUtgZIqZhulB43Hzccsz6kBza0
-	 pJmH2f7GMEWWm3m5pwTHI+sgKj6yQ1RoVwt8Azek=
-From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Thu, 17 Dec 2026 21:41:39 +0000
-Subject: [PATCH v2 15/16] media: rkisp1: Expose startup and shutdown
- functions
+	id 1xeJO9-00000000Tvv-1zTw;
+	Thu, 17 Dec 2026 21:51:50 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=Irc4u5I64bnhbq+e2BZRpBdWSWqrfg69Mq1DI5h5KMw=; b=A3jlRmKq78VYtVXoYOpuAosmR7
+	0dWPDcTjPM2WTDPeSQp2zGrH6i4NJDC1OH4oLgZ21IwMs7ZzgYOUQecNpo1LU2krKqPTeeCFjKNbl
+	wpCPSEvNUTPCrwPoVcA8pfMKww2BVmI4J2OO/eSBxpDZXXf+MF9KrB5iKZzyHM90Jo+YaN2CG3b3j
+	IvVzFRT44NMQ1TZmqcipjJ1lA45xL45r4bbFXfbfPkrJ8VUYifEbXcu65ZzMPYqGZb1JCqre8glYL
+	DjVXpHVduK8+Vv39SFyplri1HFyxl3dtJ7lPrXfOkR8N6I3L6ERnUTM/HckBbnGcmsKOIiAU3LVev
+	lHLBokPw==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Freimut Diener <f.diener@pengutronix.de>, wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
+Date: Thu, 17 Dec 2026 22:51:40 +0100
+Message-ID: <iCFGN2_mQBaEzxSldAuyBg@sntech.de>
+In-Reply-To: <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <877bh8t9qe.fsf@pengutronix.de>
+ <CAGb2v64D0pmteRMzrZwYkHHHA-5+fY1kSDU__tT=DFTbMzFP4g@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-rkisp1-suspend-and-resume-v2-15-bcabd822c335@ideasonboard.com>
-References: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
-In-Reply-To: <20261217-rkisp1-suspend-and-resume-v2-0-bcabd822c335@ideasonboard.com>
-To: Tomasz Figa <tfiga@chromium.org>, 
- Marek Szyprowski <m.szyprowski@samsung.com>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Dafna Hirschfeld <dafna@fastmail.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Daniel Scally <dan.scally@ideasonboard.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6563;
- i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=XojUXG/VYbqtlU7fx21CXSiLnu6ScIq1xcOVmw6nl60=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJFcTtgI9maC3DT0mozi1IipTmPE3WLccxEqgf
- XeslTjwp8KJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayRXEwAKCRDISVd6bEV1
- MtaEEACDkQVWDvrplZn3X7bghj6DiX6ENRuP31DMgZhpBLmvaxmsyNBjeZ9bWyBk07sJw2tqRlO
- aF9dsPTabJYyvcNuicssOr/cgNusCnvW4S0Q1ZP7YcSiWa8Pu1WRFnYDxgKdPlUV1DT3LBf6CAj
- 5KH1eyw6nqj/uiaJLFMD129/t7gCuwsB6C+BRCxWchEd+VHHTfBURwvLy/OrxMOl9zFX5X0UJXo
- HgEOmRpAaNidGpmwBNnDrMyR0o6UyIYkUU4DsJBuclQ++z9zVE8gUyxaW+G4t88GS2C/pW8KvWs
- zclvs5CDQdOoZVEbu/zWRngM/XiGd0PyXVebiYTCYLLwLPFCk0S/UcGBTuAbgQOaiYwiaS/oux7
- amk+DpPjA633eb/TFTHvwNAi0NRJAQIeEalXRdKcdJ0DoM9+cV7PnVOfxpX2K/qr0kK0ljd+QKD
- +vQwTi8B7zqO0Ko5hLSG85HdBKVasJsGJUNGBWZFwAS8yTnVNRiGSVkE9StT67yNWN+J2YpelgJ
- O2AC7idD3JvuTE2Dzf4sugK5h/P30c+1gY368Mz2kfYtV9wmB+U8sIbxAUnkoJZ1SC+aC766ZEz
- M/3GaGLCrRusCfrg27iv9S9oj+4aZVTnpauhHR5KsFvSIi2YTz89QreOxsyq1lWL1BCVaDvBs6h
- Dh4YPmci1ho3qWg==
-X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
- fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_134151_995664_752A0CC9 
-X-CRM114-Status: GOOD (  14.81  )
+X-CRM114-CacheID: sfid-20261217_135149_633819_9344D285 
+X-CRM114-Status: GOOD (  24.25  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,168 +71,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Expose the startup and shutdown functions throughout the module so
-that they can be called from different source files to the one that
-they are defined in - this is in preparation for the runtime resume
-and suspend operations being updated to accommodate hibernation and
-suspension with an active stream.
+Am Donnerstag, 17. Dezember 2026, 13:32:44 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Chen-Yu Tsai:
+> On Thu, Dec 17, 2026 at 7:41=E2=80=AFPM Freimut Diener <f.diener@pengutro=
+nix.de> wrote:
+> >
+> > On Mi, Dez 16, 2026 at 04:19:10 +0800, Chen-Yu Tsai wrote:
+> > > On Wed, Dec 16, 2026 at 4:04=E2=80=AFPM Freimut Diener <f.diener@peng=
+utronix.de> wrote:
+> > >>
+> > >> Would it make sense to demote the console message to info level while
+> > >> retaining the warning for DMA channel acquisition failures?
+> > >>
+> > >> [...]
+> > >
+> > > I would go further and also demote the DMA channel failure message to
+> > > info level. There are platforms with dw-abp-uart that should have DMA
+> > > but don't have it wired up due to reasons (*cough* RK3399). It doesn't
+> > > impact actual usage so it shouldn't alarm the user.
+> >
+> > Regarding the second warning, if the RK3399 example refers to the
+> > PL330 limitations discussed in 2021 [1], I wonder whether a change
+> > along the lines of my 8250_dw patch could address this case as well.
+>=20
+> It is, but I think ordering is the issue. If the UARTs came up and
+> hogged all the DMA channels, then the sound driver wouldn't probe.
+>=20
+> > With a firmware-independent way to check for named DMA mappings via
+> > a DMAengine API extension, as discussed with Andy [2], we could avoid
+> > the warning on systems without DMA mappings while retaining it for
+> > failures to acquire described channels.
+>=20
+> (CC-ing DMA engine folks)
+>=20
+> Seems like a good idea to me. For many peripherals DMA helps lower CPU
+> usage, but is otherwise not critical. UART, I2C, SPI are among these.
+> On the other hand sound drivers almost must have DMA to be practical.
 
-Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
----
-Changes in v2:
+the pl080 (and the now removed) s3c2443 dma driver can/could multiplex
+its dma channels i.e. just give a dma-request a free one.
 
-        - None
----
- .../media/platform/rockchip/rkisp1/rkisp1-capture.c  | 14 ++++++++++----
- .../media/platform/rockchip/rkisp1/rkisp1-common.h   |  9 +++++++++
- .../media/platform/rockchip/rkisp1/rkisp1-params.c   |  9 +++++++--
- .../media/platform/rockchip/rkisp1/rkisp1-stats.c    | 20 +++++++++++---------
- 4 files changed, 37 insertions(+), 15 deletions(-)
+This topic of not enough dma channels came up multiple times in the
+past already, and I remember someone saying that nobody so far needed
+that multiplexing on the pl330, so it wasn't implemented there.
+See the comment at the top of amba-pl08x.c
 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-index 3204f5afe3bbf1a5de88d57b50a120e716b1345b..3e199814a50f4042624393ee28bbf3b6485e5844 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-capture.c
-@@ -953,8 +953,8 @@ static int rkisp1_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
--				      enum vb2_buffer_state state)
-+void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
-+			       enum vb2_buffer_state state)
- {
- 	struct rkisp1_buffer *buf;
- 
-@@ -1061,7 +1061,7 @@ static void rkisp1_cap_stream_disable(struct rkisp1_capture *cap)
-  * rkisp1_pipeline_stream_enable() and disable the DMA engine.
-  * Should be called before video_device_pipeline_stop()
-  */
--static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
-+void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
- 	__must_hold(&cap->rkisp1->stream_lock)
- {
- 	struct rkisp1_device *rkisp1 = cap->rkisp1;
-@@ -1077,7 +1077,7 @@ static void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap)
-  * Enable the DMA Engine and call s_stream(true) through the pipeline.
-  * Should be called after video_device_pipeline_start()
-  */
--static int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
-+int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap)
- 	__must_hold(&cap->rkisp1->stream_lock)
- {
- 	struct rkisp1_device *rkisp1 = cap->rkisp1;
-@@ -1173,6 +1173,12 @@ rkisp1_vb2_start_streaming(struct vb2_queue *queue, unsigned int count)
- 	return ret;
- }
- 
-+bool rkisp1_vb2_is_streaming(struct rkisp1_capture *cap)
-+{
-+	return vb2_is_streaming(&cap->vnode.buf_queue) &&
-+	       vb2_start_streaming_called(&cap->vnode.buf_queue);
-+}
-+
- static const struct vb2_ops rkisp1_vb2_ops = {
- 	.queue_setup = rkisp1_vb2_queue_setup,
- 	.buf_init = rkisp1_vb2_buf_init,
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h b/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-index 90942b22df313d83d9722cc550f01758cda9fa27..8f379a783da1fa97a330a7ec547354eb936cfadd 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-common.h
-@@ -691,6 +691,15 @@ void rkisp1_stats_unregister(struct rkisp1_device *rkisp1);
- int rkisp1_params_register(struct rkisp1_device *rkisp1);
- void rkisp1_params_unregister(struct rkisp1_device *rkisp1);
- 
-+/* suspend / resume handling helpers */
-+bool rkisp1_vb2_is_streaming(struct rkisp1_capture *cap);
-+void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats);
-+void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params);
-+void rkisp1_return_all_buffers(struct rkisp1_capture *cap,
-+			       enum vb2_buffer_state state);
-+int rkisp1_pipeline_stream_enable(struct rkisp1_capture *cap);
-+void rkisp1_pipeline_stream_disable(struct rkisp1_capture *cap);
-+
- #if IS_ENABLED(CONFIG_DEBUG_FS)
- void rkisp1_debug_init(struct rkisp1_device *rkisp1);
- void rkisp1_debug_cleanup(struct rkisp1_device *rkisp1);
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-index cc42b5afbf65a9a992323c40cff1a6fe2d8b61e4..1f08b57e616159a389411e13f9217c4f4fcddd57 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
-@@ -2761,9 +2761,8 @@ static int rkisp1_params_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
-+void rkisp1_params_vb2_return_buffers(struct rkisp1_params *params)
- {
--	struct rkisp1_params *params = vq->drv_priv;
- 	struct rkisp1_params_buffer *buf;
- 	LIST_HEAD(tmp_list);
- 
-@@ -2778,7 +2777,13 @@ static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
- 
- 	list_for_each_entry(buf, &tmp_list, queue)
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
-+}
-+
-+static void rkisp1_params_vb2_stop_streaming(struct vb2_queue *vq)
-+{
-+	struct rkisp1_params *params = vq->drv_priv;
- 
-+	rkisp1_params_vb2_return_buffers(params);
- 	params->enabled_blocks = 0;
- }
- 
-diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-index fba95a1786be0d6782829a5604d41893dda8e826..c476310b401b39c3bf1784fcc6b521421192877f 100644
---- a/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-+++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-stats.c
-@@ -128,23 +128,25 @@ static int rkisp1_stats_vb2_buf_prepare(struct vb2_buffer *vb)
- 	return 0;
- }
- 
--static void rkisp1_stats_vb2_stop_streaming(struct vb2_queue *vq)
-+void rkisp1_stats_vb2_return_all_buffers(struct rkisp1_stats *stats)
- {
--	struct rkisp1_stats *stats = vq->drv_priv;
--	struct rkisp1_buffer *buf;
--	unsigned int i;
-+	struct rkisp1_buffer *buf, *tmp;
- 
- 	guard(spinlock_irq)(&stats->lock);
--	for (i = 0; i < RKISP1_ISP_STATS_REQ_BUFS_MAX; i++) {
--		if (list_empty(&stats->stat))
--			break;
--		buf = list_first_entry(&stats->stat,
--				       struct rkisp1_buffer, queue);
-+
-+	list_for_each_entry_safe(buf, tmp, &stats->stat, queue) {
- 		list_del(&buf->queue);
- 		vb2_buffer_done(&buf->vb.vb2_buf, VB2_BUF_STATE_ERROR);
- 	}
- }
- 
-+static void rkisp1_stats_vb2_stop_streaming(struct vb2_queue *vq)
-+{
-+	struct rkisp1_stats *stats = vq->drv_priv;
-+
-+	rkisp1_stats_vb2_return_all_buffers(stats);
-+}
-+
- static const struct vb2_ops rkisp1_stats_vb2_ops = {
- 	.queue_setup = rkisp1_stats_vb2_queue_setup,
- 	.buf_queue = rkisp1_stats_vb2_buf_queue,
 
--- 
-2.43.0
+Heiko
+
 
 
