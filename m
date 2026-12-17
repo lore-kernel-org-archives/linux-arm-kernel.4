@@ -2,72 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC36E606A329
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:26:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63425606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:28:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BLWD65Az;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BP/hJJgR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yeJQFQWL;
+	dkim=pass (2048-bit key) header.d=geekplace.eu header.i=@geekplace.eu header.a=rsa-sha256 header.s=202612 header.b=KK9e2x/q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=; b=BLWD65AzzRnWHTmGOdrY/Wr+BD
-	ZH+Mdd1PGJV2Hj/YYAydprIDtpdW5zERfin/cvTFsp8aEGzXOjD/0ycEV62FOuVjeg2WGS60vpwBv
-	3HFuO4qA1IVd0ri2JGL/f5ExTpuXaiA4Uz8Q8O7g27RyR91TJGG4KXJg+r0rln7cTjI2hFp4kDpGJ
-	Ou3i7WU5QU8xvtWUvBS0XFwJfmTuDmfHgp2C/rxbeTraSlDI+6qwOFjmdFay+nnWFdqzDucnLtHqd
-	YhLY2yrPfBiQYphfUq6KGigWh7PuXqbhZ5CxuSpAoXW+MO7/UgFOxmbj33KJ1eiwjT52/8iECBjf/
-	DH4SsXpg==;
+	bh=qvyYTtolG2QTcr8zzig2l5WSdGV83vYXY63yheHQfT4=; b=yeJQFQWLKQQGU9Ek9QwV9L1lIU
+	s2hxGzGtNW7LK+WLL5Gr6i6CZXy4oYPkDShrVBa5xxtyvYrZrr4KUfHFY5vpGm7IDYgKh5NSsxhQI
+	mk2G7esrkIVyuzStJ/SfEl3Z4xuokof7gYBoDayrEO15rM1NVsaOqy8R8tOy/4Z/3yegIsNTbqUrs
+	FytodDsnm4DMaRCbusCT1HlTKpqqs0pm/Na5el0pGKUPhupsL5ds74WR08QdtrVxqvDlj1twZ36hY
+	CzmknbutnHuWl3aUZQIfT+9bkwdhnBTxW7Agl7MSTe7V2fjEa12mPJBoLLQNTuZa4D6MWByAhkeMq
+	wOXqNUMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCR7-0000000H3fk-3FHv;
-	Thu, 17 Dec 2026 14:26:26 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeCSd-0000000H3uI-0M4W;
+	Thu, 17 Dec 2026 14:27:59 +0000
+Received: from zulu.geekplace.eu ([5.45.100.158])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCR6-0000000H3fH-1wIF
+	id 1xeCSY-0000000H3sF-3bNZ
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:26:24 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 991D9626E2;
-	Thu, 17 Dec 2026 14:26:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03B981F01564;
-	Thu, 17 Dec 2026 14:26:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797517583;
-	bh=ka2+Gf1dKoQldSqZjx9EVHNrn362VTR0Cs1PoxskQzI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BP/hJJgRAmMnzdlsn2n+fmQaUsXcDEBUJzHIYlwSjq7rDQ5a5CHETfJQvH6DaTyB/
-	 Y0h0r0IBkb9IQPiqnQnterG2j8dF63fWrs7CCAWI8i1Ezw62GNK90C8r2edDCcOPde
-	 mxLqiXd6d6aU8JdEbJVvndWWnBXRYQFOjjj9euxtdcM15fAWSRSjhP0Qa4b3/v5tnz
-	 yLPVNzG1zHyjG/jeQcqPxGD8/CW0B1GRiaogYid5bMLAqafbcOfrWTWtwJyroocQLv
-	 axTUvQxVgA4G7XxvDs3VildQzAoHJwoRpAdde7uEPJa45nq+AMyotjAak4t+y66hzz
-	 YiZofw4O4e1/Q==
-Date: Thu, 17 Dec 2026 08:26:21 -0600
-From: Rob Herring <robh@kernel.org>
-To: Suraj Gupta <suraj.gupta2@amd.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, git@amd.com
-Subject: Re: [PATCH net-next v6 2/5] dt-bindings: net: xlnx,xxv-ethernet: Add
- Xilinx XXV 10G/25G Ethernet
-Message-ID: <20261217142621.GA4026176-robh@kernel.org>
-References: <20261217072114.3620317-1-suraj.gupta2@amd.com>
- <20261217072114.3620317-3-suraj.gupta2@amd.com>
+	Thu, 17 Dec 2026 14:27:57 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=geekplace.eu;
+	s=202612; t=1797517665;
+	bh=qvyYTtolG2QTcr8zzig2l5WSdGV83vYXY63yheHQfT4=;
+	h=From:Date:Subject:To:Cc:From;
+	b=KK9e2x/qe3fp1QG/Iyc5J+FFaygdXkZtYaRVEYaP2+X3Tk3/R6Vc6I9+UBG8QgW1s
+	 RdfCseq1sYQmZ6TiLpgU8f2RY849c3zN4p4RNdyw+tAYxCXBucQkJwreW8gHYt4SbA
+	 0r1al06QkdT8mcs/wZbk9L7SQdBx3loSlnQCS3hzVwUtDKEZsfzIhPViCp32f3Rom+
+	 Lzv3oC5EjvEkTqtqohrH06+kF0E6ufHKaZSq1vZIU9RIVZKRqJ2js7/xY8FsosNIkC
+	 nQfP/k9ukN07LHbuvQwGbVTG3dFwiHI+1UU/Ftpfgkz8afa78m/gsV0VBd1jXTmP3U
+	 HV3jiMSgzS4NQ==
+Received: from neo-pc.sch (unknown [IPv6:2001:4090:a245:86a3:34fb:50ff:feac:591b])
+	by zulu.geekplace.eu (Postfix) with ESMTPSA id A4FEB4A002E;
+	Thu, 17 Dec 2026 15:27:45 +0100 (CET)
+From: Florian Schmaus <flo@geekplace.eu>
+Date: Thu, 17 Dec 2026 15:27:34 +0100
+Subject: [PATCH] ARM: module: Use generic cmp_int() instead of custom
+ cmp_3way()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217072114.3620317-3-suraj.gupta2@amd.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261217-arm-cmp-int-v1-1-866d3d138019@geekplace.eu>
+X-B4-Tracking: v=1; b=H4sIAFbxI2sC/yXMTQ5AMBBA4avIrE1iKvF3FbGoGoxESYtIxN0Vy
+ 2/x3gWenbCHKrrA8SFeFhtAcQRm1HZglC4YVKIyUpSjdjOaeUWxG5ZlmikqWs6ph1Csjns5v1v
+ d/PZ7O7HZ3gXc9wMCXF0KbwAAAA==
+X-Change-ID: 20261217-arm-cmp-int-9936218be71f
+To: Russell King <linux@armlinux.org.uk>
+Cc: Paul Walmsley <pjw@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Florian Schmaus <flo@geekplace.eu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1868; i=flo@geekplace.eu;
+ h=from:subject:message-id; bh=hD+Ifng+JncaUtU1HAsfdAXuIExH8QGCdZN4JyUxFbM=;
+ b=owGbwMvMwMWoZLn8xddWhSDG02pJDNnKHxMlREIzdNTFV1o0VH3nmvOhT3FmcfeR/8kqP/RWR
+ vGuFbnSybiehYGRi2GmmCLL9FLW+VaKdx5mP/m9DmYQKxPIFGmRBgYgYGHgy03MKzXSMdIz1TbU
+ MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUks
+ szc1NDUwt3YwdjQxdnF0NzZxcTdycHF2NjIwtHc1dLdxMLUyNDEyNGLg4BWCuebWI/X/2z4Z7ZQ
+ ezuwym/JytcclgQ9qkFce7XM/H3kmse/2MZffW8iMBCT/k5s1+x7brIH/9O/fVSVMlrr5j1y3Yc
+ C8r3S7v7He9WTMt0pYG3WppehihFRP0tP8yz+nsx1c+/q7c4nqbl4VdWt/GNrTGt+naqw0Lv0nu
+ +8Z+tWW/lrDXnr9xR2fubLyz5Ywv85Hdh9Z6cV5zllh1zG99vJqlSOc+6/1HFbwOCxYHb+GfKVR
+ f6Jj2KdxdY80Ng7KuunOd/ecYd9cWR4v2cuWeadjZMdtIQed2S0Rvkfeq6apX7X8Lpx77z8iucu
+ LaxK0XQo9t/qN16s3i+QGvp+vLmNpF6O2413/lXapbZjXTi2veTx0B
+X-Developer-Key: i=flo@geekplace.eu; a=openpgp;
+ fpr=1357B01865B2503C18453D208CAC2A9678548E35
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_062755_367313_1548262A 
+X-CRM114-Status: GOOD (  10.18  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,204 +86,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 12:51:11PM +0530, Suraj Gupta wrote:
-> The XXV Ethernet IP integrates a 10G/25G Ethernet MAC with an in-core
-> PCS/PMA driving a high-speed serial transceiver. Its data is moved by an
-> external AXI DMA or MCDMA controller referenced through dmas/dma-names.
-> 
-> Add the "xlnx,xxv-ethernet-1.0" compatible with the 10gbase-r and
-> 25gbase-r phy-modes, the rx_core/drp/s_axi clocks and an optional "ref"
-> clock for the GT reference, for boards where Linux manages it.
-> 
-> The statistics counters are an optional build option of the IP and,
-> unlike the 1G MAC, no register reports whether they are present, so add
-> "xlnx,has-statistics-counters". Require "xlnx,rxmem", which the driver
-> needs to bound the MTU.
-> 
-> The subsystem has no MDIO bus and its PCS is in-core, so disallow
-> phy-handle (and its deprecated spellings), pcs-handle and fixed-link,
-> and constrain managed to in-band-status.
-> 
-> Signed-off-by: Suraj Gupta <suraj.gupta2@amd.com>
-> ---
->  .../bindings/net/xlnx,xxv-ethernet.yaml       | 148 ++++++++++++++++++
->  MAINTAINERS                                   |   1 +
->  2 files changed, 149 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
-> new file mode 100644
-> index 000000000000..0f969f480f63
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/xlnx,xxv-ethernet.yaml
-> @@ -0,0 +1,148 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/xlnx,xxv-ethernet.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Xilinx XXV 10G/25G Ethernet Subsystem
-> +
-> +maintainers:
-> +  - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-> +  - Suraj Gupta <suraj.gupta2@amd.com>
-> +
-> +description:
-> +  The Xilinx XXV Ethernet Subsystem implements a 10G/25G Ethernet MAC with an
-> +  in-core PCS/PMA driving a high-speed serial transceiver. It supports the
-> +  10GBASE-R and 25GBASE-R line rates, with 25G operation following the 25G
-> +  Ethernet Consortium specification. Because the PCS/PMA is integrated into
-> +  the IP, the subsystem has no MDIO bus master and is not managed through an
-> +  external MDIO PHY; link state is read from the MAC's own status registers.
-> +  As there is no PHY to manage, the link is always managed in-band.
-> +  Any SFP module management (e.g. I2C) is handled by separate IP outside this
-> +  binding. Its payload is moved by an external AXI DMA (or multichannel DMA)
-> +  controller referenced through the "dmas" property.
-> +
-> +properties:
-> +  compatible:
-> +    const: xlnx,xxv-ethernet-1.0
+The module-plts.c file defines a custom cmp_3way() macro to perform
+3-way comparisons during relocation sorting.
 
-Where does 1.0 come from?
+Instead of maintaining our own implementation, use the generic
+cmp_int() macro provided by the already included <linux/sort.h>. This
+removes redundant code and relies on standard kernel interfaces.
 
-Maybe I asked, but I'll keep asking if this patch doesn't answer the 
-question.
+This is similar to commit 3e17a4b443bb ("riscv: module: Use generic
+cmp_int() instead of custom cmp_3way()").
 
-> +
-> +  reg:
-> +    maxItems: 1
-> +    description: MAC control and status register space.
-> +
-> +  clocks:
-> +    minItems: 3
-> +    items:
-> +      - description: RX AXI4-Stream clock.
-> +      - description: GT helper (dclk) stable clock.
-> +      - description: AXI4-Lite register clock.
-> +      - description: GT transceiver reference clock (refclk).
-> +
-> +  clock-names:
-> +    minItems: 3
-> +    items:
-> +      - const: rx_core
-> +      - const: drp
-> +      - const: s_axi
-> +      - const: ref
-> +
-> +  phy-mode:
-> +    enum:
-> +      - 10gbase-r
-> +      - 25gbase-r
-> +
-> +  # The subsystem has no MDIO bus master and its PCS is in-core, so neither
-> +  # an external PHY nor an external PCS can be attached. phy and phy-device
-> +  # are the deprecated spellings of phy-handle. The link state always comes
-> +  # from the in-core PCS, so a fixed link cannot be described either.
-> +  phy-handle: false
-> +  phy: false
-> +  phy-device: false
-> +  pcs-handle: false
-> +  fixed-link: false
-> +
-> +  managed:
-> +    const: in-band-status
-> +
-> +  xlnx,rxmem:
-> +    description:
-> +      Size in bytes of the Rx/Tx packet buffer memory built into the IP. It is
-> +      fixed by the hardware design and bounds the largest frame (jumbo MTU) the
-> +      device can accept.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +
-> +  xlnx,has-statistics-counters:
-> +    description:
-> +      The statistics counters are an optional part of the IP, selected by the
-> +      "Include Statistics Counters" build option, and the subsystem does not
-> +      advertise whether they were included. Present when the design was built
-> +      with them, in which case the driver reports the MAC counters through
-> +      ethtool and ndo_get_stats64.
-> +    type: boolean
+Signed-off-by: Florian Schmaus <flo@geekplace.eu>
+---
+This follows up on Paul's request when applying the equivalent riscv
+change [1]. LoongArch was already converted in commit 4b5b0b79d1f8
+("LoongArch: Use generic cmp_int() instead of custom cmp_3way()").
 
-vendor properties go after common properties.
+[1] https://lore.kernel.org/all/f0796b8a-ffc5-234e-bb9e-79e8deedf908@kernel.org/
+---
+ arch/arm/kernel/module-plts.c | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-> +
-> +  dmas:
-> +    minItems: 2
-> +    maxItems: 32
-> +    description:
-> +      TX and RX DMA channel phandles, one per entry in "dma-names".
-> +
-> +  dma-names:
-> +    minItems: 2
-> +    maxItems: 32
-> +    items:
-> +      pattern: "^[tr]x_chan([0-9]|1[0-5])$"
-> +    allOf:
-> +      - contains:
-> +          const: tx_chan0
-> +      - contains:
-> +          const: rx_chan0
-> +    description:
-> +      Should be "tx_chan0", "tx_chan1" ... "tx_chan15" for DMA Tx channel and
-> +      "rx_chan0", "rx_chan1" ... "rx_chan15" for DMA Rx channel. The first
-> +      Tx/Rx channel pair ("tx_chan0" and "rx_chan0") is always required. There
-> +      is one name per entry in "dmas", in the same order.
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - clock-names
-> +  - phy-mode
-> +  - xlnx,rxmem
-> +  - dmas
-> +  - dma-names
-> +
-> +allOf:
-> +  - $ref: /schemas/net/ethernet-controller.yaml#
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  # Single AXI DMA channel pair
-> +  - |
-> +    ethernet@80000000 {
-> +        compatible = "xlnx,xxv-ethernet-1.0";
-> +        reg = <0x80000000 0x10000>;
-> +        clock-names = "rx_core", "drp", "s_axi";
-> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
-> +        dma-names = "tx_chan0", "rx_chan0";
-> +        dmas = <&axi_dma 0>, <&axi_dma 1>;
-> +        phy-mode = "25gbase-r";
-> +        managed = "in-band-status";
-> +        xlnx,rxmem = <0x8000>;
-> +        xlnx,has-statistics-counters;
-> +    };
-> +  # Multichannel DMA (MCDMA) with multiple Tx/Rx channels
-> +  - |
-> +    ethernet@80010000 {
-> +        compatible = "xlnx,xxv-ethernet-1.0";
-> +        reg = <0x80010000 0x10000>;
-> +        clock-names = "rx_core", "drp", "s_axi";
-> +        clocks = <&rx_clk>, <&drp_clk>, <&axi_clk>;
-> +        dma-names = "tx_chan0", "tx_chan1", "rx_chan0", "rx_chan1";
-> +        dmas = <&axi_mcdma 0>, <&axi_mcdma 1>,
-> +               <&axi_mcdma 16>, <&axi_mcdma 17>;
-> +        phy-mode = "10gbase-r";
-> +        managed = "in-band-status";
-> +        xlnx,rxmem = <0x8000>;
-> +    };
+diff --git a/arch/arm/kernel/module-plts.c b/arch/arm/kernel/module-plts.c
+index b5338fe59706..b15b29a5db42 100644
+--- a/arch/arm/kernel/module-plts.c
++++ b/arch/arm/kernel/module-plts.c
+@@ -94,17 +94,15 @@ u32 get_module_plt(struct module *mod, unsigned long loc, Elf32_Addr val)
+ 	return (u32)&plt->ldr[idx];
+ }
+ 
+-#define cmp_3way(a,b)	((a) < (b) ? -1 : (a) > (b))
+-
+ static int cmp_rel(const void *a, const void *b)
+ {
+ 	const Elf32_Rel *x = a, *y = b;
+ 	int i;
+ 
+ 	/* sort by type and symbol index */
+-	i = cmp_3way(ELF32_R_TYPE(x->r_info), ELF32_R_TYPE(y->r_info));
++	i = cmp_int(ELF32_R_TYPE(x->r_info), ELF32_R_TYPE(y->r_info));
+ 	if (i == 0)
+-		i = cmp_3way(ELF32_R_SYM(x->r_info), ELF32_R_SYM(y->r_info));
++		i = cmp_int(ELF32_R_SYM(x->r_info), ELF32_R_SYM(y->r_info));
+ 	return i;
+ }
+ 
 
-One example is enough.
+---
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
+change-id: 20261217-arm-cmp-int-9936218be71f
 
-Rob
+Best regards,
+--  
+Florian Schmaus <flo@geekplace.eu>
+
 
