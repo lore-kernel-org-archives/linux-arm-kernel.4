@@ -2,90 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4201606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:49:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 818BE606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 17:50:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AODgyGc0;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=Yy8f3S19
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kx7nyMqv;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=IEVQD4X9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UVZNzHftLD9bKinsybk6OYRomsAoi5H6aLMKPI8CCJ0=; b=AODgyGc0P9zjTp
-	8c9Vxa065z1K863gLicTPFlFGrrfyS8g+oHGQVpEUYuegRr6pEn/lFZ4ZyD1CBQzj+7qQVMlshAkw
-	UZKWcZD2ABi1+paPZtNTPlJWgIuK9s41ejXHCoLMTB8mkBOaXNBTL4KuX9OaBuOTf2oaWjLD/QOBs
-	CPWzEastBYCbuLJ6+JlkN8suTWVWIb1fwYb84lnM7hENVKjX1RLrFl+1GwxN0+PjDaOCWlDdBQt78
-	O4lA1B/yuoagkBJUiOAmbCITY61POvaquTuiTBcpqAxkrXOL5thABFVyXbypOcb/6cDG1tKEX+VZX
-	xoC2MTMFb5CJ6Ol4mvzw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=dDZCqcc8xgJiUGsuT/PhU8y4jp6OTGPezxJ+GC4JgIg=; b=kx7nyMqvWV9z45UCVmBPSUdliS
+	bIxf+tT78M6RKgS/Lj0TlYw1dQ3MYDRoYKEQqs7U7BHlldQmK9S3AKgWQKiamPtA8XKB1N3e32W6E
+	4ilOAdE5fRqSfN07f1nJI9TnfxoQC+Tws75OuSBLlALbQZOKLMKvylzakUzFhCOmHcQ16vc278X0k
+	DaGo1WT45g1Q0ufHuh/4VjgDcnll0Ku7ONm+bgW6nkNn80QvqfkM1kPw4SnOeMd9T9kXydls9Sauq
+	YpYyDf1G6FO0RErfI3aNrK48UMbgtzFiJKKUF3PPk29lokklhi3imwvD64UhqAsQHR07DOxeQjJ7e
+	IWQsQAGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEgc-0000000HQxt-3u1w;
-	Thu, 17 Dec 2026 16:50:34 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeEgY-0000000HQrg-1ktQ
+	id 1xeFcC-0000000Haeh-23zr;
+	Thu, 17 Dec 2026 17:50:04 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeFcA-0000000Hae3-1H6Y
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 16:50:32 +0000
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CB3F6269;
-	Thu, 17 Dec 2026 17:47:37 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797526059;
-	bh=+P+kLrwiUquX9ucZzfm7Z8Dh4bPSCQELy+aDWZa0gCE=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=Yy8f3S19CDgFFNbp7JkKeIxDi6td8Z0R2NewVcZtXArzBHgxC8XGj5vrgLKSl510Y
-	 JDeM8oG5a9IIvDUlUE4QI/onpxeBeRaK9jDA+RYYVyMeLvFrD3ahXI8FV3UG+kgEl0
-	 3JqdsiS2TyaHYrRNVxHDIMt7DcwGfCb4muW69QGA=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Thu, 17 Dec 2026 18:49:56 +0200
-Subject: [PATCH v7 08/10] drm/tidss: Add support for AM62P display
- subsystem
+	Thu, 17 Dec 2026 17:50:03 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C3248143D;
+	Thu, 17 Dec 2026 09:49:58 -0800 (PST)
+Received: from e132581.arm.com (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0B37A3F628;
+	Thu, 17 Dec 2026 09:49:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797529801; bh=kmTiZMNs38WVfqwaO80pZ4WABMPlWDx8F0tQsXKIdqU=;
+	h=From:Date:Subject:To:Cc:From;
+	b=IEVQD4X9TiHnEZ4qtREVmNHL7/4oi1P4MwQBhwMaQhB52/Gn9l74FV7a1sp0QzTMD
+	 9oVi+AkfhfOhffGEZfkTwFRSiFlLf1X3WovSkkfVDZip2Acxi94SxLDVH4zElC7hlj
+	 rXgwg2RGz4yqmj1M0bozpg5lvvHD+oBzcFN0tqyA=
+From: Leo Yan <leo.yan@arm.com>
+Date: Thu, 17 Dec 2026 17:49:53 +0000
+Subject: [PATCH v2] coresight: trbe: Enable runtime PM before registering
+ sinks
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-beagley-ai-display-v7-8-cc226a0642d0@ideasonboard.com>
-References: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-In-Reply-To: <20261217-beagley-ai-display-v7-0-cc226a0642d0@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1532;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=Ocah2BgPgDTYFVFQFk4MgwMlSCb4uMmkx2EYyG4SZBU=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrJBLGM9664v/A5ML7xr/EM5uZ2Las/juXbV1wK
- yQR1zBf4PmJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayQSxgAKCRD6PaqMvJYe
- 9W1+EACTy0PLduVr1/lyH+q4ixOGhlVUvNYmRdcBv6C9XG79ILExANp66N+3Gg8UmjMtx30Aznf
- xcgQl1JqhhIo5P1wykLjO8C3kk8GekSh4FWcpTysU7BOGt4P2EmXJm1cTz8wtiyhU/ysHXIT/n6
- oamDqyp22WEkio9tD2ZKOFQwf91PbBcAAvirHZXzk8R2Jhr50d/52ElsXfA/GVTuqllQ6u4zBPI
- vCB012XByWGfjVdLKXxlaaZl40yqWHBECAxM0FvzYxG0ZN8Zow7b4AKSei6atg1rDmJ+hG1TDSl
- 76Y6z4/RIC4IKi0LGjIrJDliaST9zAhUFYBmSgxtAHnSl8RD4lgDX2zs6tGlT5YiTOdQLrLKd6n
- dUFSDBTS61quUEFHmiXxqy3lcWK6I9+kpKq5IRsLZ8t2FfujqdgHJnWHkrowYqr1XqQzx4JoNOV
- DKjhYxQBRQQeBDQZdVfxmYtYyAJfVRvkBIASZqw5A327BZD4p22D9VZeY7Q02LAPDRaVRoxS8Fj
- zYjzx1o/ix5oWPqME6H/lNGw//gRzB1B9x2VJbLoWJFzl6I7//GA/n8csJG0H4KT8zvHnS826Ht
- FcKICC+y9I82QExDyh7fKj/V8yKEf4+6ntulmaFefRfI+G75ztMXPlHl/MXbhf7Raz59ye7JWme
- FLHfONePpQi7QdA==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+Message-Id: <20261217-coresight_fix_pm_runtime_regression-v2-1-6369dab60f2d@arm.com>
+X-B4-Tracking: v=1; b=H4sIAMAgJGsC/5WNSw6CMBCGr0JmbQ0tUtSV9zCkKTiFWZSSKRIN6
+ d0t3MDl9z83iMiEEe7FBowrRQpTBnUqoB/tNKCgV2ZQpdJSyUb0gTHSMC7G0cfM3vB7WsijYRy
+ ys/dFXWlpK3srS3eFvDQz5vDx8mwzjxSXwN/jdJW7+t/+KoUUrra6ujRd3Tn9sOzPffDQppR+0
+ ROYA9QAAAA=
+X-Change-ID: 20261217-coresight_fix_pm_runtime_regression-5361a3a900f8
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
+ Mike Leach <mike.leach@arm.com>, James Clark <james.clark@linaro.org>, 
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
+ Ulf Hansson <ulfh@kernel.org>, 
+ Yuanfang Zhang <yuanfang.zhang@oss.qualcomm.com>
+Cc: coresight@lists.linaro.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Leo Yan <leo.yan@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797529799; l=1959;
+ i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
+ bh=kmTiZMNs38WVfqwaO80pZ4WABMPlWDx8F0tQsXKIdqU=;
+ b=JVmylX4Dsm1pkriKoy/Gi2tzUJWILyqtVfMWSfwEl91/pJfQCTxnvuj/pFv+ebesELiCQo0Mx
+ bnxRmGCbMz/DzLE2fT4/N/iorVvXft4f7/hV1+v5GjuHkNAPvyEJfy5
+X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
+ pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_085030_617873_023B67CC 
-X-CRM114-Status: GOOD (  11.32  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261217_095002_457897_E49B736A 
+X-CRM114-Status: UNSURE (   9.79  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,41 +93,59 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Swamil Jain <s-jain1@ti.com>
+The TRBE driver registers with runtime PM disabled. When builds a trace
+path, coresight_get_ref() calls pm_runtime_resume_and_get() on that
+device. The call can return error, causing path setup to fail.
 
-The DSS controller on TI's AM62P SoC features two instances of the TI
-DSS. Each DSS instance supports two video ports, similar to the DSS
-controller found on the TI AM62X SoC. This allows three independent
-video streams to be supported: OLDI, DPI, and DSI.
+Mark the TRBE platform device active and enable runtime PM before
+registering the sinks to acquire its runtime PM reference.
 
-Since the DSS instances on AM62P are architecturally similar to those
-on the AM62X DSS controller, the existing dispc_am625_feats
-configuration can be reused for the AM62P DSS support.
+The devm helper automatically disables runtime PM and marks the device
+suspended on probe failure or driver removal.
 
-This commit adds the necessary device tree compatibility entry for
-"ti,am62p-dss" in the tidss driver, pointing to dispc_am625_feats,
-thereby enabling DSS support on AM62P devices.
-
-Signed-off-by: Swamil Jain <s-jain1@ti.com>
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Fixes: 8e3ac058be1b ("coresight: handle runtime PM resume failures")
+Reviewed-by: James Clark <james.clark@linaro.org>
+Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- drivers/gpu/drm/tidss/tidss_drv.c | 1 +
- 1 file changed, 1 insertion(+)
+Changes in v2:
+- s/so acquire/to acquire/ (James).
+- Link to v1: https://lore.kernel.org/r/20261217-coresight_fix_pm_runtime_regression-v1-1-f5a6347b5bf6@arm.com
+---
+ drivers/hwtracing/coresight/coresight-trbe.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
-index a16101fb9ad9..9aa463b81b86 100644
---- a/drivers/gpu/drm/tidss/tidss_drv.c
-+++ b/drivers/gpu/drm/tidss/tidss_drv.c
-@@ -268,6 +268,7 @@ static const struct of_device_id tidss_of_table[] = {
- 	{ .compatible = "ti,am625-dss", .data = &dispc_am625_feats, },
- 	{ .compatible = "ti,am62a7-dss", .data = &dispc_am625_feats, },
- 	{ .compatible = "ti,am62l-dss", .data = &dispc_am62l_feats, },
-+	{ .compatible = "ti,am62p-dss", .data = &dispc_am625_feats, },
- 	{ .compatible = "ti,am65x-dss", .data = &dispc_am65x_feats, },
- 	{ .compatible = "ti,j721e-dss", .data = &dispc_j721e_feats, },
- 	{ }
+diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
+index eca8e13a97447b46a4b383049aacb3fa7ad3c329..46ff526181c9f96e02c73b6771988029aaa9f9e1 100644
+--- a/drivers/hwtracing/coresight/coresight-trbe.c
++++ b/drivers/hwtracing/coresight/coresight-trbe.c
+@@ -18,6 +18,7 @@
+ #include <asm/barrier.h>
+ #include <asm/cpufeature.h>
+ #include <linux/kvm_host.h>
++#include <linux/pm_runtime.h>
+ #include <linux/vmalloc.h>
+ 
+ #include "coresight-self-hosted-trace.h"
+@@ -1593,6 +1594,12 @@ static int arm_trbe_device_probe(struct platform_device *pdev)
+ 
+ 	dev_set_drvdata(dev, drvdata);
+ 	drvdata->pdev = pdev;
++
++	/* Enable runtime PM as required by coresight_get_ref() */
++	ret = devm_pm_runtime_set_active_enabled(dev);
++	if (ret)
++		return ret;
++
+ 	ret = arm_trbe_probe_irq(pdev, drvdata);
+ 	if (ret)
+ 		return ret;
 
+---
+base-commit: c6ce787f576b493595a65dfd80e74955fbb0d118
+change-id: 20261217-coresight_fix_pm_runtime_regression-5361a3a900f8
+
+Best regards,
 -- 
-2.53.0
+Leo Yan <leo.yan@arm.com>
 
 
