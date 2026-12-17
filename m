@@ -2,68 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EE49606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 00:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4084D606A6BC
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 00:08:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e/PTgpbT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZMUnKwzT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HeAnBNy7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lmd93A4b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	Cc:To:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=joNlf8ObQvYdg8krs2LWExtp/grR7XUuIqRL/MlPB5c=; b=e/PTgpbTVQejk12fMZvMIj4IBU
-	E/giVlxa8sASoZk8Gbm73Gv7pr8hojbzYATGa4iHkWJepMs3AfFTUJPYg8qy2eZaID6Ul8s5vi7sL
-	s7LsV1+QSFmVUbact86fxQYlgVmya0glj4mnVLcl8VdMnW5ebkEIpm9h6+7wSV++S7a199hANn+jd
-	ZRI/MUjAWpYkWxelIbSwi+uNIVRWHPTLoOkVsH+3W/UplDGFUx9o3oe4CKc+iSVkG0KKpMztpBj7L
-	W9P7XFY0Djl/TAohj/JB/lm/EeEjSPGHjptFY+u9Phed9KDuZpJyxFDG20wZQO7Qrlfa6VYr/2WLi
-	C/fu8p7Q==;
+	bh=g9ja4IVb8XWZFB6M/cSuAQGH+b+Sh70jal3JJaoUNok=; b=HeAnBNy7TRoUIaZCyT/3bUiItz
+	O2IE2e1dc1QeQFamKQVp13OGlJs7Ae0ASu33BKubM2vrM1JQQKod9J8I79WQPGi1HvKAvh2211oq9
+	wyQCdz4RvubOfvBSg06DC5z3osTzdJpR6aCHI9T7AzHbntorH4LEv6E4HMGH7SW8y+et+MZFZN9oh
+	BlUWaEydWch8zvUfa3ob5bgFMgf2lEeGsXV7HOcsnnuI9nhwUE1yzai2AJa+BYnhO/QZVSHIAaX1s
+	ysivsToSRlzLsN2k1d7A09pv0hNejpUJSU34fCvO5c7TjsPsn8BZL2j5ye8PCsGhgWbD8vRL7fAdV
+	4cU2SuRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdyvI-0000000FLvw-2Gwm;
-	Thu, 17 Dec 2026 00:00:40 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xdz37-0000000FMGZ-15v8;
+	Thu, 17 Dec 2026 00:08:45 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdyvH-0000000FLvq-2ld1
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 00:00:39 +0000
+	id 1xdz35-0000000FMFj-3kVi;
+	Thu, 17 Dec 2026 00:08:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C112160CA2;
-	Thu, 17 Dec 2026 00:00:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E3DC1F01564;
-	Thu, 17 Dec 2026 00:00:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B3CC404F1;
+	Thu, 17 Dec 2026 00:08:43 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797466123;
+	b=0AUJTAAWz5ED45SlcH+BoINutBOjnkxqMh2yVF/iztAZO+iirB8+iG6QvkU+wLkejAVT
+	 WCmvQ5XL7KzR1HXN9XDVTX9ZzBcKgHNnWYXa6YA5zGwuGsN4Bjx++CXDJkl0zhhXmAOeV
+	 C0WBJLCZ9nCsL8J2sLbT2i2ds9iWXwCwhdHHymkdx6e3AX20fzUOLyd7iwSqbGbRPqDUX
+	 oi2pErhf9G9Ot7fMf6Nv+sjB02EvQY9tetHSH0eDk/0xcbhMVO7SZvUWrkqaF/+rzeeni
+	 rkUWPMSnLajKDSVS7aBzrgMmmyYZYmhlp9rOXb40+UXqc/q4t2CII4TS2KR85tgT6Gw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797466123;
+	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=g9ja4IVb8XWZFB6M/cSuAQGH+b+Sh70jal3JJaoUNok=;
+	b=FosnJYBew4PMwZIZmQMccSpoNMYC6OOp0U1l/Jhq/iZm6jOsYPCM845pFdYHSn7Yladl
+	 gFUTVHqcq3t+GalEmw6be7DyudKCq7cME70bWwRjKCvb/2zmAY10qXvwMZdrtptHqg6A7
+	 xygSKvwbBG0CVCGLhQXftiH+ryQP/FrMFs0pMiN9wgmNDh9CGpeXy1iKsvn+B2Hchzw0R
+	 2Umsgi+6/OV5fXF6kddjtuc4picFajjr+Mr7tbgXGgqp9tNWMvzsT3rVJeATx98vF7CFy
+	 n74XNEgwOiDmjiG9ARkynRoyDv+vmoBKJl7+73zghh7MobJnEE3UH7xFRAinxxIhj0g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A5C831F01566;
+	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797465638;
-	bh=joNlf8ObQvYdg8krs2LWExtp/grR7XUuIqRL/MlPB5c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZMUnKwzTybbmVi5EOtcGCkxh8jtCOUI+stFhGtV/gdZCGATCgb57oRJE+EMOHiEaw
-	 VIlfunL7nDzAgSU5UYXtsPc9EuMblsvj8ztQtdgssL/rLG7Qh9j8paWPWgT9Qd9ItA
-	 9+8GqTR2ch1tiS4liBkXT9yymwo+gYATRFyQiKM3rCrulgNhCxokw+qX097dLgdKiU
-	 W/1OV+ly3k7ABcko9HQwuiYRsYvL+xo60OYVgzQ3GbF8a8PKPU5APJ+8SMRTXPW/cL
-	 6vwkcBc8ak9ffn0dvaKjXXB8h9xk3hXv7bwZIKQxm9jWESb8xntxqiDRoornB13j88
-	 F5Ut7hE26O6FA==
-Received: by pali.im (Postfix)
-	id 19C9B82F; Thu, 17 Dec 2026 01:00:35 +0100 (CET)
-Date: Thu, 17 Dec 2026 01:00:35 +0100
-From: Pali =?utf-8?B?Um9ow6Fy?= <pali@kernel.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Rob Herring <robh@kernel.org>,
-	linux-pci@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v4] PCI: mvebu: Assert PERST# during Secondary Bus Reset
-Message-ID: <20261217000035.fkonayjs2xwurggq@pali>
-References: <20261216234135.270591-1-rosenp@gmail.com>
+	s=k20260515; t=1797466123;
+	bh=g9ja4IVb8XWZFB6M/cSuAQGH+b+Sh70jal3JJaoUNok=;
+	h=From:To:Cc:Subject:Date:Reply-To;
+	b=Lmd93A4bhOfsPlWbACUVc9ziSYIXYcU4UT82KgMEXoELBPJWufU0wztSa2ZunzTAV
+	 sPEXVuY1AMqWnio2Je2PtvI6Y6QAms1XCKiVQPsWsrN0GKw8YjkHZFxShjii8cU406
+	 323yJltsIAUYPJgjYrESeVy2KlxSDdjWc3kUbuz9RWHs+6/1bXTdv3dOrLADlGjisW
+	 GWk8ljEuGX37G0QkSyRbII+RG9TLLugLH7soW2kZZX07P05mMpXle8Kk74CIwZeKqu
+	 GS1F/FGfEzf+7nQ9GhLSAjUDSKKAPxsIUTEs0KqwFRrZD8wwH9toEnBJpYfu1liczP
+	 p/QdCGU3fRWXw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05646549A3;
+	Thu, 17 Dec 2026 00:08:42 +0000 (UTC)
+From: Ilia Snezhkov via B4 Relay <devnull+iasnezhkov.gmail.com@kernel.org>
+To: lgirdwood@gmail.com, broonie@kernel.org
+Cc: perex@perex.cz, tiwai@suse.com, matthias.bgg@gmail.com, 
+ angelogioacchino.delregno@collabora.com, linux-sound@vger.kernel.org, 
+ linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
+ stable@vger.kernel.org
+Subject: [PATCH 0/2] ASoC: mediatek: mtk-btcvsd: fix NULL dma_area deref
+ and close IRQ race
+Date: Thu, 17 Dec 2026 00:08:41 +0000
+Message-Id: <20261217000841.23794-1-iasnezhkov@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216234135.270591-1-rosenp@gmail.com>
-User-Agent: NeoMutt/20180716
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797466121; l=1407;
+ i=iasnezhkov@gmail.com; s=mindone2026; h=from:subject:message-id;
+ bh=RAXfm6Z6VL9hsaGK4T26034sm0Dkr7HG3EvodJ4vCuI=;
+ b=f252dRW6ZU59HzSaaYOiiUvcoBSf1ilWYccLpteJvxh/D/233fuO+6zCLxBgZYJH9qBAtey6e
+ 51K2ZWHiUf2Dw++glQKv5DdcCROW6Tp/uoXzEiboeCb0sShIgpLNJmg
+X-Developer-Key: i=iasnezhkov@gmail.com; a=ed25519;
+ pk=hQgXfiWi4ukk2jh4BHu1vRVhg9BUivo//AFp50AKMag=
+X-Endpoint-Received: by B4 Relay for iasnezhkov@gmail.com/mindone2026 with
+ auth_id=1643
+X-Original-From: Ilia Snezhkov <iasnezhkov@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,110 +107,49 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: iasnezhkov@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wednesday 16 December 2026 15:41:35 Rosen Penev wrote:
-> A Secondary Bus Reset of a Root Port makes the emulated bridge put the
-> link in hot reset (PCIE_CTRL_MASTER_HOT_RESET). Some devices don't reset
-> fully on a hot reset: the Marvell 88W8864 and 88W8964 Wi-Fi chips only
-> return to their boot ROM on PERST# or power-on, so once their firmware
-> has run, the driver can't be bound to them again until the board is
-> rebooted. A "bus" reset is the only reset method these devices have.
-> 
-> When the port has a reset GPIO, also assert PERST# for as long as
-> PCI_BRIDGE_CTL_BUS_RESET is set. pci_reset_secondary_bus() holds the
-> bit for 2 ms, more than the 100 us PERST# minimum (Tperst), and
-> pci_bridge_wait_for_secondary_bus() then waits for the device to come
-> back, as after any bus reset.
-> 
-> Config writes run under pci_lock, a raw spinlock, so do this only when
-> the reset GPIO can't sleep. Ports with a GPIO that can sleep, or with no
-> reset GPIO at all, keep the hot reset alone.
-> 
-> Tested on a Linksys WRT3200ACM (two 88W8964 radios, PERST# on MPP45 and
-> MPP46) by unbinding mwlwifi, resetting the device through sysfs (its only
-> reset method is "bus") and binding mwlwifi again: without this patch the
-> driver times out waiting for the boot ROM every time, with it the
-> firmware loads again every time on either radio.
-> 
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> ---
-> Changes in v4:
-> - Drop the core patches ("PCI: Save Root Port state before resetting it
->   with reset_root_port()" and "PCI: Export pci_reset_secondary_bus()"):
->   instead of implementing reset_root_port(), drive PERST# from the
->   emulated bridge's Secondary Bus Reset bit, since PERST# resets the
->   device below the port rather than the port itself (Bjorn).
-> - Only use reset GPIOs that can't sleep, as config writes hold pci_lock.
-> - v3: https://lore.kernel.org/linux-pci/20261210234128.373447-1-rosenp@gmail.com
-> 
->  drivers/pci/controller/pci-mvebu.c | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/controller/pci-mvebu.c b/drivers/pci/controller/pci-mvebu.c
-> index 4e9544d61622..b08c1aa42b12 100644
-> --- a/drivers/pci/controller/pci-mvebu.c
-> +++ b/drivers/pci/controller/pci-mvebu.c
-> @@ -775,12 +775,23 @@ mvebu_pci_bridge_emul_base_conf_write(struct pci_bridge_emul *bridge,
->  
->  	case PCI_INTERRUPT_LINE:
->  		if (mask & (PCI_BRIDGE_CTL_BUS_RESET << 16)) {
-> +			bool reset = new & (PCI_BRIDGE_CTL_BUS_RESET << 16);
->  			u32 ctrl = mvebu_readl(port, PCIE_CTRL_OFF);
-> -			if (new & (PCI_BRIDGE_CTL_BUS_RESET << 16))
-> +
-> +			if (reset)
->  				ctrl |= PCIE_CTRL_MASTER_HOT_RESET;
->  			else
->  				ctrl &= ~PCIE_CTRL_MASTER_HOT_RESET;
->  			mvebu_writel(port, ctrl, PCIE_CTRL_OFF);
-> +
-> +			/*
-> +			 * Some devices only fully reset on PERST#, so hold it
-> +			 * for as long as the Secondary Bus Reset is set. Config
-> +			 * writes run under pci_lock, so only a reset GPIO that
-> +			 * can't sleep is usable here.
-> +			 */
-> +			if (port->reset_gpio && !gpiod_cansleep(port->reset_gpio))
-> +				gpiod_set_value(port->reset_gpio, reset);
->  		}
->  		break;
->  
-> -- 
-> 2.56.1
-> 
+This two-patch series fixes two kernel crash bugs in
+sound/soc/mediatek/common/mtk-btcvsd.c encountered during live Bluetooth
+SCO voice calls on MediaTek MT6789:
 
-NAK.
+1. Back the PCM runtime with a managed SNDRV_DMA_TYPE_VMALLOC buffer via
+   .pcm_construct and drop the misleading SNDRV_PCM_INFO_MMAP flag so
+   ALSA core's fill_silence() no longer dereferences a NULL
+   runtime->dma_area when userspace configures silence_size > 0 or
+   submits a NULL writei buffer.
+2. Call synchronize_irq(bt->irq_id) in mtk_pcm_btcvsd_close() before
+   clearing bt_stream->substream so closing one stream while the peer
+   stream remains active cannot race with an in-flight ISR calling
+   snd_pcm_period_elapsed().
 
-This is mixing two completely different type resets.
+Testing note: Reproduced the NULL pointer dereference panic during live
+Bluetooth SCO voice calls on MT6789 (Linux 6.18 GKI with out-of-tree
+mtk_btcvsd derived from mainline mtk-btcvsd.c), then verified full
+duplex BT SCO voice calls and call teardown with both fixes applied.
 
-PCI_BRIDGE_CTL_BUS_RESET is triggering the Hot Reset, which is Non-Fundamental Reset.
-PERST# pin is triggering the Warm Reset, which is Fundamental Reset.
+Found and drafted with an AI coding assistant while bringing up MT6789.
 
-The emulated bridge is implementing the PCIe Root Port and so its config
-space should conform to the PCI Bridge. It should not trigger the Warm reset.
+Ilia Snezhkov (2):
+  ASoC: mediatek: mtk-btcvsd: back PCM runtime with managed vmalloc
+    buffer
+  ASoC: mediatek: mtk-btcvsd: synchronize IRQ before clearing substream
+    on close
 
-If you have a problem with particular endpoint device, which requires
-the PERST# reset, then it is either an issue with the endpoint device or
-with endpoint driver. Afaik mwlwifi driver is not part of the linux
-kernel and when I saw it in the past it was in bad shape, so I would not
-be surprise if it does not work correctly with different types of
-resets. If there is an (HW) issue with device and the Non-fundamental
-reset is not enough, then the device driver should trigger the
-fundamental reset. And not misusing the controller driver for triggering
-the fundamental reset when non-fundamental was requested.
+ sound/soc/mediatek/common/mtk-btcvsd.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-When only only controller driver changes what the non-fundamental reset
-will do, then it means that this issue would be present with also all
-other controller drivers.
+-- 
+2.54.0 (Apple Git-157)
 
-This emulated bridge should do the same thing as any other real HW
-bridge which conforms to the PCIe Root spec.
+
+
 
