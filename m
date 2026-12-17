@@ -2,109 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5216606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 05:52:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3076B606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 06:00:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2LxHRwXP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=miAisoYj;
-	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=hau9Covi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ZgyTJ+g;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=T15kNjlP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=; b=2LxHRwXP9hDLgVsExlWJSzDB7e
-	58qmtpbRLlErHtd93VV2els5KCfxJ9VVXT+QW/yowYXDJ3sKB8iWNYI6z5EYHHuYP0Ow5kfcwVnN7
-	X31v7AJu9zqMefhOEEevg4fVZTAVDVsXQmxjIO6/ZX10NhCReN7s5Q7feJowvHl3zg+JCKyRUfa3y
-	QwNALTUYJ26oLySX10Bzil6l1GBrw/ajiQ+3YrU763zXgILxNPvbwrNBwyqiBgfqmlxl+EC7zkYPL
-	91latFGbjCDbbuhvZ1n5mOwwhtMer9MaHkn/p687UBbo9JEH1x9iCQAAz02d6tcckgETMQIbu+3tk
-	/P2dSQpQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=; b=4ZgyTJ+gI1ObWL
+	oBbrxqRTGYE+V2myMFmiljNV7Tgq1xEfthHqvDj9pJiqtuh4CDKjI+8CfCJfwa1rvFS7oyjnDozVU
+	kZEqnLDf90zADAvSKFKgC0iBG4OvCrSooFDS44NQGySCyRTls3eVQxxSbeEK+/fDfHf+mofzLEVXp
+	NtaVK+7jEGf/bzyMEOSJ1kYUQfWq1q+MReTNrw/QqFa1LQGv84uV5+mtzoyxZjeVyprI76CSNvf4E
+	bgQFILYRyFSRG4W3d1rah+3P78N0JYIARiQj+jkvItifQ7laa5gIk4Fk+xsavkM/mT1nzLkvrjR6Z
+	JQlsE/xkjO/UfxmyX06w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4Pj-0000000Foy2-0hDf;
-	Thu, 17 Dec 2026 05:52:27 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xe4XB-0000000FpSA-44Ax;
+	Thu, 17 Dec 2026 06:00:09 +0000
+Received: from mail-qt1-x834.google.com ([2607:f8b0:4864:20::834])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4Ph-0000000Foxt-2YlV;
-	Thu, 17 Dec 2026 05:52:25 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=; b=miAisoYjGIOflUhqa1A9QTe+p2
-	RcE3YfO4aPauYobnDCEJ1auAmm0F9d7okzOz27BgQsK0/IUEH0iTCONDKwlEo/Eer765Njk7h+/5K
-	7BNcp3K3nYH9M9db1za5cmIRg0GnRF1URIpTj4NBmOH+zotT4ubNIXUKTrdJclERaVoFEDVDonwbe
-	CmIwvRSYAYDH3CSZwgm3O5iRdTV0uegTAnZ/rTGBCM1B+9KQMUrzzTYsiuk9Mj+SBhdtqtBlH7zKh
-	EVWWXaMA3Fqu6VH4QviDswHCeDWMjV7H1AHBuQoWpIzcDSGt3+yas4wzzNXedC0lSOKqo9G1nnOdx
-	NH6UhPSQ==;
-Received: from mail.alien8.de ([65.109.113.108])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe4Pe-00000007Ir1-0vxl;
-	Thu, 17 Dec 2026 05:52:24 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id B565D40E00C2;
-	Thu, 17 Dec 2026 05:52:19 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
-	header.d=alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kg5eABapL_Mp; Thu, 17 Dec 2026 05:52:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797486736; bh=cdx4rdOzTkPEv+mWblpTgo+i1cqde0EmoJc2SZ6iNUo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=hau9CoviBpCxaJ3XWGDptfKR9UeDj0zjUSuK4/NlIGTlsEy5ZYtvUH7nsv0WBBRBw
-	 T0uCVQ1bqjxJD+bjWOYIBBCNOluRwn4cR71HlrnlrmtFFc7Vu56MpKGVH+stnA/OHb
-	 M2/2vza5EA2/4SN1X5dBdejJHmc7Xs5tSvSLBtNygPm7nxt3tyGlN2Ij9S+XKyacVa
-	 vNMWRi1Tm10ZTwf2QGqAfTFZi5xNepZBEfT8L1Qqcn4zkdVJlqXQaRLiSQK22XZT6A
-	 WQ0LBSeDVAW8kjLU5P4FixP7rdowJzK7dsUwTzMaHa42zLzN8juDMo6S8pTlMHY5Mv
-	 NTXTy3WV1fZ6uf7g8vhA9otPz9jzxV2CIPp7lkq2Hs12EBCK/zr/jqhUWeFFoXcJld
-	 m/QvcYgU86bfKg9/GDDxrySPxIo442Qohy/tqLtIsqzSHHa16abzJGMjAktssTAloz
-	 sOhgr8V7iZMPzxxRXx8G3DEUe9YtN9rqVYa9wMhJJvQLzA3nozGpzhy0KnwS7xWtuS
-	 dvPGOJ9uSkmnLjsP0gdawjtiKAZZ2pA/BhTUYm7+FuiMmXJqJVOJAO0HsI2+IvFrZ4
-	 VaiYij8949yiR3PoWpSt9bhMoPOtGEO1Fdolv/AP4q7qwP5A7uLoRFGNYdjHKtjir/
-	 vp1X4jzm/hxnR8LgiTkYRt9g=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 7D37F40E01B4;
-	Thu, 17 Dec 2026 05:51:36 +0000 (UTC)
-Date: Wed, 16 Dec 2026 21:51:33 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: Ian Rogers <irogers@google.com>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org,
-	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org,
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com,
-	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
-	linux-arm-kernel@lists.infradead.org, pjw@kernel.org,
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr,
-	linux-riscv@lists.infradead.org, hca@linux.ibm.com,
-	gor@linux.ibm.com, agordeev@linux.ibm.com,
-	borntraeger@linux.ibm.com, svens@linux.ibm.com,
-	linux-s390@vger.kernel.org, luis.augenstein@tngtech.com,
-	maximilian.huber@tngtech.com, gregkh@linuxfoundation.org,
-	arnd@arndb.de, linux-arch@vger.kernel.org, shuah@kernel.org,
-	linux-kselftest@vger.kernel.org, acme@kernel.org,
-	namhyung@kernel.org, linux-perf-users@vger.kernel.org,
-	wnliu@google.com, dylanbhatch@google.com
-Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space
- unwinding
-Message-ID: <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
-References: <20261217054630.1711222-1-irogers@google.com>
+	id 1xe4X8-0000000FpRT-2ai6
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 17 Dec 2026 06:00:08 +0000
+Received: by mail-qt1-x834.google.com with SMTP id d75a77b69052e-560369c1dbbso180311cf.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 16 Dec 2026 22:00:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797487204; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZWPzzZCNq2iaR7Mv7Lk5G4kz+hyUG1kOguI0TSUEgRnB7dXQCddLtFMWClVksyweNp
+         iDmB1IMnNIkMhLvSYGnnxO3tDFczIiQxtKIIFx3S3+TY+aSQGBLcVpNVxID7MWgfLanL
+         lL2bdvt7kvwDNU7wVWzo/Usvc25GsYUaOyzApQA7TGVe+OCBwG1SfOfgqwHfeMHHVH1W
+         V5XmW5AX/9zVTD1fhNH2SHcREWokYUWCt0p+3J5qPVSH0A9kfDY4ijwubwKeTJo5SOpw
+         ek8drfQU3wS+xk52JbXcdTvjyPPtVZAdGrKN0zlR2KBH7qy0LEWdu2IJYO4kKlfGJ5U8
+         pkog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
+        fh=mJ4OTsjgKR4ETBgSEdCyOQ6Spj8VNXiLOTIq70tFjrA=;
+        b=S7ySzhxU00xQ701koQXYQmb948KyBNTnYmJvqSOyj+nJ8ySObA50eLDB+omEtPXOY3
+         TmNsBJRQgie/Ahs/LNfIJUJ43MSqvFyxYunu+t91U+l5QOL3DHVl0qvcNKiMpBqYEkfN
+         OBLpuwSft3DGPP4mjeAjZ7U48Mls53I/KSZnOklv3fCCXGJ+8AaK1dFT5R5hUq1y92qy
+         CnqLBYQfgNfuUYH0KJyE1R1WgT0AJflVNUqiIGu5akngCgM0sARA4jmE+EFXR0VTgCQ4
+         rD4u+9Tb+RBZ91JHoQFbB//t5xyN2pCmqNBmnmRNt7YD2TJfZ8E/TlOuPfJHVCuiITVW
+         hKXA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797487204; x=1798092004; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
+        b=T15kNjlP+Y0CwMHGaASKmRXf8CUeNGoFfkeezuPLjkIWOWF+eWSc3bPAaRMAG7Odq/
+         AeLiYq9jJIOH0BKCiSElrclmZle01JQ632AaWD/IWbaLm4lkIpdDP7da/A0uZ9LCjFsM
+         Gepg+DjPcp18+Md4bAllKAb6zOzYbkHASSgRSq7w8GXHqyYtWHtnGTR/XdVzHlcAbe37
+         k3SW1KmWKtDBjjA/cg14pRAltb86gXkBth9n4tGPHyb2ae/HQ18CEFziI6z8wf33Zq3v
+         hIHcEMtwf0h/v8erws+1FsVTTVNk/Gqh2X0xdr9zdUQT16WRLhLqMW24Q4HWrvLHPQHB
+         UVuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797487204; x=1798092004;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=J9D21saxpngxtKhTBayNTCdk9dx7ug5S/cW9+bFnvoc=;
+        b=0HQsEgH8HrVRzyUWkxXkGt2mcAoi4tPV3/vcxUbN7Z6vMAjaGFfnm0iE3gw5YN4fOD
+         pDFgjcJTDxrXp8Yuvh3wjxJLInlKAYZTXizVUXYtWYiHEI730SGkMUvNYuCCnQ4gTDCu
+         xhRwldvjISe/4yXASFq5nQyEkYVy5WFdCeEP8Jg6ZOvYXrXjyrn4oorBxzBY0N2jiIJF
+         Ko9aMJAlcHADlg4EThSq4uSFvTCDVbK6AndNsNX0liGHUwVg3wZBVBhqRbYxUgdurgRe
+         y8h61kY91PX6ILmKXtBI+F+hIXfwaaM2kfwK2DVRAvhocFRofrk2OJRvlT/Tvh3T/QYj
+         4brw==
+X-Forwarded-Encrypted: i=1; AL+hErGDyq7+ffNFtc228m3+UCBdGXfjh/zwQTB6BwMuIwHTtdMd1PKBjSvaH1euDzJ2BJ798P2k9kbHxsHFJ9zCgeAE@lists.infradead.org
+X-Gm-Message-State: AB4q+uFo3hg5x5mZ/Dqb4ot7MSJOGay3zKM5j8rpDzBi4254EQ10ABb3
+	EYGmlUz+vOCS06zyyndDOBmbckDSwv6Peeoqb7plKkIeVwvkHkZteDZGyx2wbgKlBqOFu0d0mLJ
+	QV+mPaj7OGa5RTR4MxH9FW0UnI9mRUIzbk8dfjtBt
+X-Gm-Gg: AZFdTZf6/w1XR7Q+jQ9KvyfqkOdBMXtnYYIsUH872df7ylbCHwGukUWa3zZeo4hDUDP
+	Cv86u6CN7yCZ85F/rAOwIlcY9v6Zkir31RU8OCAMRuwl8Z73R7UlRXN5mhOnSVFNqIUveDlPezE
+	tAbmzS9xCYhYoQk3flXIq5rE/xoupq89LWb5oWKcOarpR+ZGYmBj+FQsy4liAywl22LXlEKIAUZ
+	O5gxwMdTrTXVEnJrENWQddUjBEaSaU/T8qSq86kYmqspJDysREO21+Vmx0m8A9SFZ3BBncrruPt
+	W83tQizB3VlrC4Zeepb/agCvgEcpQMCYah4njp2xf5pRnfb8Llv33Ad1iGoYElZWWVu/qftX4bi
+	jJ5i/V4oWE7Vjq1rhZZKMkE/voih6ZhwOSh0S4Z5Yate5hSnKMF8Q4ghyAg==
+X-Received: by 2002:a05:622a:410a:b0:560:2907:1a61 with SMTP id
+ d75a77b69052e-5604af6eecdmr7323851cf.31.1797487203609; Wed, 16 Dec 2026
+ 22:00:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261217054630.1711222-1-irogers@google.com>
+References: <20261217054630.1711222-1-irogers@google.com> <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+In-Reply-To: <20261217055133.GEayN4ZdkTCAC1MWe_@fat_crate.local>
+From: Ian Rogers <irogers@google.com>
+Date: Wed, 16 Dec 2026 21:59:52 -0800
+X-Gm-Features: Aa3M54pbfH-qHn3TWg_3psMmlg-B3dGPjeE1zSB75wh8o4wIjuRaQELFJ8zBVEE
+Message-ID: <CAP-5=fUxp5agPgMuumbrLWMpNMTJ=0ZTpnMgUjajGhr_rXQiBg@mail.gmail.com>
+Subject: Re: [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+To: Borislav Petkov <bp@alien8.de>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+	jremus@linux.ibm.com, rostedt@goodmis.org, jpoimboe@kernel.org, 
+	peterz@infradead.org, mingo@redhat.com, tglx@kernel.org, 
+	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, 
+	catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, 
+	linux-arm-kernel@lists.infradead.org, pjw@kernel.org, palmer@dabbelt.com, 
+	aou@eecs.berkeley.edu, alex@ghiti.fr, linux-riscv@lists.infradead.org, 
+	hca@linux.ibm.com, gor@linux.ibm.com, agordeev@linux.ibm.com, 
+	borntraeger@linux.ibm.com, svens@linux.ibm.com, linux-s390@vger.kernel.org, 
+	luis.augenstein@tngtech.com, maximilian.huber@tngtech.com, 
+	gregkh@linuxfoundation.org, arnd@arndb.de, linux-arch@vger.kernel.org, 
+	shuah@kernel.org, linux-kselftest@vger.kernel.org, acme@kernel.org, 
+	namhyung@kernel.org, linux-perf-users@vger.kernel.org, wnliu@google.com, 
+	dylanbhatch@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_055222_416461_7AC4D7A5 
-X-CRM114-Status: UNSURE (   7.63  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261216_220006_678346_50FD8A66 
+X-CRM114-Status: GOOD (  15.43  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,47 +129,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
-> Overview
-> ========
+On Wed, Dec 16, 2026 at 9:52=E2=80=AFPM Borislav Petkov <bp@alien8.de> wrot=
+e:
+>
+> On Wed, Dec 16, 2026 at 09:46:15PM -0800, Ian Rogers wrote:
+> > Overview
+> > =3D=3D=3D=3D=3D=3D=3D=3D
+>
+> C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI u=
+ser-space unwinding
+> C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI u=
+ser-space unwinding
+> C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI u=
+ser-space unwinding
+>
+> Stop spamming!
+>
+> You're sending a new version every day!
 
-C Dec 14 Ian Rogers [RFC PATCH v4 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
-C Dec 15 Ian Rogers [RFC PATCH v5 00/16] unwind_user: Minimal DWARF CFI user-space unwinding
-C Dec 16 Ian Rogers [RFC PATCH v6 00/15] unwind_user: Minimal DWARF CFI user-space unwinding
+This follows up on today's SFrame meeting and was requested by those
+attending. I'm happy to drop you from future emails.
 
-Stop spamming!
+> From: Documentation/process/submitting-patches.rst
 
-You're sending a new version every day!
+You are quoting guidance on resubmitting the same series or pinging
+reviewers about the same series. This isn't the same series as made
+clear in the cover letter. Indeed, your quote above shows a differing
+number of patches. Anyway, don't let the content of a series of
+changes get in the way of wanting to shout at somebody on LKML. You
+may want to watch the youtube talks from LPC on AI code review where
+the expectation of slower feedback was called out as being
+unreasonable.
 
-From: Documentation/process/submitting-patches.rst
+Thanks,
+Ian
 
-Don't get discouraged - or impatient
-------------------------------------
-
-After you have submitted your change, be patient and wait.  Reviewers are
-busy people and may not get to your patch right away.
-
-Once upon a time, patches used to disappear into the void without comment,
-but the development process works more smoothly than that now.  You should
-receive comments within a week or so; if that does not happen, make sure
-that you have sent your patches to the right place.  Wait for a minimum of
-						     ^^^^^^^^^^^^^^^^^^^^^
-
-one week before resubmitting or pinging reviewers - possibly longer during
-^^^^^^^^
-
-busy times like merge windows.
-
--- 
-Regards/Gruss,
-    Boris.
-
-https://people.kernel.org/tglx/notes-about-netiquette
+> Don't get discouraged - or impatient
+> ------------------------------------
+>
+> After you have submitted your change, be patient and wait.  Reviewers are
+> busy people and may not get to your patch right away.
+>
+> Once upon a time, patches used to disappear into the void without comment=
+,
+> but the development process works more smoothly than that now.  You shoul=
+d
+> receive comments within a week or so; if that does not happen, make sure
+> that you have sent your patches to the right place.  Wait for a minimum o=
+f
+>                                                      ^^^^^^^^^^^^^^^^^^^^=
+^
+>
+> one week before resubmitting or pinging reviewers - possibly longer durin=
+g
+> ^^^^^^^^
+>
+> busy times like merge windows.
+>
+> --
+> Regards/Gruss,
+>     Boris.
+>
+> https://people.kernel.org/tglx/notes-about-netiquette
 
