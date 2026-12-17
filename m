@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0FE606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43FF2606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 17 Dec 2026 14:23:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bGZoTlcR;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=cjtJ0N/E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mHnuPmfO;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=F32Lulwp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8bpr5PQp7vtgEJsgitbkrrycwaj+ciVNNj2a4b6Fl68=; b=bGZoTlcRZACOh+
-	vYRmVCGBL3CLcAT1pMPzN63sOM+mjiBXm2dotpcaL9Z1k9p4iGGrDxKRKBJdH8TqP1GkusT39A2rp
-	HCdbHWf0y8RiXcyfCbUIcHSsPrDNc3HJjSll0GgWmDxWIl6Phb5pO14xbL292Vl/7/DrVUuH5gDHw
-	/JkGw+rxWdJl6OGygZXdq9Zi/tzFtWmSGYWsDeiOaS0QPoo1tHWvsjYdi3Au1X5hHkTahZS30Rv3Q
-	Az91HHqRy10D+IgphWO12NYnvjj6SCHRC44B+3IrkmlKSci5aj50I9nDwkac5MZavt/TKsEzmAi/B
-	Rnofo+49Cs1XBZIXgNQw==;
+	List-Owner; bh=mhShA8Hxz/vWPegjUT7OqD1M9tJHHZU8Ka3yx4MavCk=; b=mHnuPmfOEekr3s
+	wbG9StmJ/w12qa+9OX0iMTD5kkIQzfIC4uNHnGMNQ7ikwSso59WqHAEF9YoG9cz0y75gb9JNt5ynm
+	L/jPwV0GTI90yOOcqUvS/ONe3vxn880vxV1H4Nd1ac3bVuxBk07ZI9NC+8dLZBv7Vu5xy2YdO4vaL
+	jtvLUC9AkK9JdhvG447hx48lsieC/DrdWvShb1F7CkOKfAdSvFXisupJyS51/6CjqGuX+/01o0DER
+	Cg25Y7jhO1kPpcOWHc4tXO/KhkN/EushcE7QpNjAHlaQ97DWxGvSBdzVzU/2slJ+qfC1JMmPYNR6r
+	sAyvuPA+7wVWVxHYz9Sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCOB-0000000H22n-2pUE;
-	Thu, 17 Dec 2026 14:23:23 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xeCOX-0000000H2KL-0cOt;
+	Thu, 17 Dec 2026 14:23:45 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeCNo-0000000H1nJ-0EN5
+	id 1xeCNy-0000000H1v3-2yGm
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 17 Dec 2026 14:23:08 +0000
+	Thu, 17 Dec 2026 14:23:22 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 6C5B04E419FF;
-	Thu, 17 Dec 2026 14:22:58 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 87028C072A5;
+	Thu, 17 Dec 2026 14:23:26 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 3917A604ED;
-	Thu, 17 Dec 2026 14:22:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D5055103C1249;
-	Thu, 17 Dec 2026 15:22:48 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id EA31C6088F;
+	Thu, 17 Dec 2026 14:23:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 18687103C1EC7;
+	Thu, 17 Dec 2026 15:22:56 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797517372; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797517382; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=8bpr5PQp7vtgEJsgitbkrrycwaj+ciVNNj2a4b6Fl68=;
-	b=cjtJ0N/EGjTXT+pJFk7Ou8ckXJmlYveySL61ki61axD9wcCWT8Zb/Vn10LcZIlctDgaKHS
-	HL8btdKZzgNQfkivdsy5nvc9c/oY1bzbg9aw/GKyshitmppWzo1M+jI2egy2a0bv73g213
-	Bv1DWyYvc9kN1OnFfG/1WyfdfXZPrDB9Poml4plq71p3bYzWR4ApngbnHkiwhJUPaw+dtR
-	UERKXRbPNa8S3jx0zWUzhZ9JwybDfQgN+5n6eCv0lkyfEUu3zinIQiHdlrDXfUnD3hOZcO
-	PmkSmLUREr0M270CJLla95t29DYU+lRoxtT+ZDlRS4MQA/oknKYI9ZnJ/aKoMQ==
+	bh=mhShA8Hxz/vWPegjUT7OqD1M9tJHHZU8Ka3yx4MavCk=;
+	b=F32LulwpfLiMVFqQm1UlfqS0uY+qQfm05SUZ6sJdc9BtqE5yX6PwjDabWujW76iJNsU3UM
+	4GJz6a/Rpkjbs9n8jLVLQUUhIBdFuE8ET6D2XdqmFGQOfxfpFcFapYL3xLDApw5Qq+6EFv
+	47PsXmFLq98Lv3a4DI/l2ldwllN/QVcQ/nBeS4vPFc6YVdAY7lFFPjvxHcQtxqBAFbUVPR
+	q377XtpbCIm86przBeRtcorbTSRyECdE0NOwAVR/cyVJJ89zF6vd1iYPhxqqGCVu9wiGuC
+	o86181RWsxBvDlgMC9s4fwm/duBDwh8HAwXGU7sjl/s5QANbAd1sqGesSYUpJQ==
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Date: Thu, 17 Dec 2026 15:21:31 +0100
-Subject: [PATCH 12/23] drm/bridge: nwl-dsi: stop using
+Date: Thu, 17 Dec 2026 15:21:32 +0100
+Subject: [PATCH 13/23] drm/bridge: nxp-ptn3460: stop using
  devm_drm_of_get_bridge(), handle bridge refcounting
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-12-ef065e26b301@bootlin.com>
+Message-Id: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-13-ef065e26b301@bootlin.com>
 References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
 To: Andrzej Hajda <andrzej.hajda@intel.com>, 
@@ -81,8 +81,8 @@ Cc: Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>,
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_062300_274473_3C3715F7 
-X-CRM114-Status: GOOD (  10.95  )
+X-CRM114-CacheID: sfid-20261217_062311_524335_D656B4D8 
+X-CRM114-Status: GOOD (  12.93  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,37 +104,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 devm_drm_of_get_bridge() is deprecated and does not get a reference to the
 returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
-returned bridge is put, which can be done simply using a cleanup action
-because the bridge pointer is just a local variable.
+returned bridge is put by using bridge.next_bridge.
+
+This allows to remove the @panel_bridge field, whose name is obsolete
+because the panel bridge abstraction is now gone.
 
 Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 ---
- drivers/gpu/drm/bridge/nwl-dsi.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/gpu/drm/bridge/nxp-ptn3460.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/gpu/drm/bridge/nwl-dsi.c b/drivers/gpu/drm/bridge/nwl-dsi.c
-index f748908d09e0..86171fc3abbf 100644
---- a/drivers/gpu/drm/bridge/nwl-dsi.c
-+++ b/drivers/gpu/drm/bridge/nwl-dsi.c
-@@ -919,13 +919,13 @@ static int nwl_dsi_bridge_attach(struct drm_bridge *bridge,
- 				 enum drm_bridge_attach_flags flags)
- {
- 	struct nwl_dsi *dsi = bridge_to_dsi(bridge);
+diff --git a/drivers/gpu/drm/bridge/nxp-ptn3460.c b/drivers/gpu/drm/bridge/nxp-ptn3460.c
+index be6a06130ba9..e1a883389eb6 100644
+--- a/drivers/gpu/drm/bridge/nxp-ptn3460.c
++++ b/drivers/gpu/drm/bridge/nxp-ptn3460.c
+@@ -28,7 +28,6 @@ struct ptn3460_bridge {
+ 	struct drm_connector connector;
+ 	struct i2c_client *client;
+ 	struct drm_bridge bridge;
 -	struct drm_bridge *panel_bridge;
+ 	struct gpio_desc *gpio_pd_n;
+ 	struct gpio_desc *gpio_rst_n;
+ 	u32 edid_emulation;
+@@ -223,7 +222,7 @@ static int ptn3460_bridge_attach(struct drm_bridge *bridge,
+ 	int ret;
  
--	panel_bridge = devm_drm_of_get_bridge(dsi->dev, dsi->dev->of_node, 1, 0);
+ 	/* Let this driver create connector if requested */
+-	ret = drm_bridge_attach(encoder, ptn_bridge->panel_bridge,
++	ret = drm_bridge_attach(encoder, bridge->next_bridge,
+ 				bridge, flags | DRM_BRIDGE_ATTACH_NO_CONNECTOR);
+ 	if (ret < 0)
+ 		return ret;
+@@ -263,7 +262,7 @@ static int ptn3460_probe(struct i2c_client *client)
+ {
+ 	struct device *dev = &client->dev;
+ 	struct ptn3460_bridge *ptn_bridge;
+-	struct drm_bridge *panel_bridge;
++	struct drm_bridge *next_bridge;
+ 	int ret;
+ 
+ 	ptn_bridge = devm_drm_bridge_alloc(dev, struct ptn3460_bridge, bridge,
+@@ -271,11 +270,11 @@ static int ptn3460_probe(struct i2c_client *client)
+ 	if (IS_ERR(ptn_bridge))
+ 		return PTR_ERR(ptn_bridge);
+ 
+-	panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 0, 0);
 -	if (IS_ERR(panel_bridge))
 -		return PTR_ERR(panel_bridge);
-+	struct drm_bridge *next_bridge __free(drm_bridge_put) =
-+		of_drm_get_bridge_by_endpoint(dsi->dev->of_node, 1, 0);
++	next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 0, 0);
 +	if (IS_ERR(next_bridge))
 +		return PTR_ERR(next_bridge);
  
--	return drm_bridge_attach(encoder, panel_bridge, bridge, flags);
-+	return drm_bridge_attach(encoder, next_bridge, bridge, flags);
- }
+-	ptn_bridge->panel_bridge = panel_bridge;
++	ptn_bridge->bridge.next_bridge = next_bridge;
+ 	ptn_bridge->client = client;
  
- static u32 *nwl_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+ 	ptn_bridge->gpio_pd_n = devm_gpiod_get(&client->dev, "powerdown",
 
 -- 
 2.56.1
