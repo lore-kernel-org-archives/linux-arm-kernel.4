@@ -2,104 +2,142 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D3A2606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 02:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFC11606A6AA
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 03:04:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MistS1QD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RIwqgDLh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E+bz80fl;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xNNr8ovL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-Id:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BXgaNURNtTcR2WmCJat1nb2iF3Zx7O5xw+S47YFgfPQ=; b=MistS1QDKf4d23n/MTGv+gk86s
-	WB1U9T2DCAANiDPhC5kXomjLaAPtTcGETucqWnv2c0dWwwf6wsMeVJ7BubVzmIGfJmZvxYL8ZcmWp
-	3r54sjLFm4Fwyi/QdmPuhHWy+IFUo+RxivCX5TYLCTsZz/52r2Ubg/k6bSR9C96TURHv6UJ1xLuw+
-	1wEUs6UUdwXyB5fdYT3hc9eY/J9fVVytShWnYo3Q1OJ0tIvOirt1UlTRm+jJj/LHhTgqU99gUKvpb
-	80HjKcB+g4dvht52lQ4OpCwdCL9TDOM7z341gHER8lwGmuMS2J6ecdODrpkVgsa05mIMyTpwRdsYh
-	cUVbEUiw==;
+	bh=ALWglF1iDsagnRISn03rbIsfAN8TjF0BPu3rtjqzDHU=; b=E+bz80fl0E8iY8oeuuGSM5LEq3
+	+O7Na9cHHFlv/NW5T7APWIkXIdDVWZK6ucAtvDgfkgUq8F8LtWblUKV1PuMxZqUKxeJTheWBnELAK
+	zuXL9GCLxlkV7i8TtReIac8KihELeGp3o1+R54BFnvuiT+8/qgBWAdZGm1yDXswh5CFSDZQiHec85
+	/LBtN7cJaB8doOeyed62xSZ8L32vALLq2WNWc//OGZaUcjJwtiSi/oNzSdsUK20klM9VMQ6XTFupG
+	aCdAAPDVONmrHm0aiCOXGfpuZi1cAVE19ajPgr04qkDdaRdM7pvDb4rgYWdwQzuGBxYjBoOcXwAFC
+	aN5/pNlw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeO7b-000000013wn-1jIC;
-	Fri, 18 Dec 2026 02:55:03 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeOG5-000000014gy-3ZDk;
+	Fri, 18 Dec 2026 03:03:49 +0000
+Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeO7Z-000000013v4-2CrA;
-	Fri, 18 Dec 2026 02:55:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A96A061353;
-	Fri, 18 Dec 2026 02:55:00 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797562500;
-	b=TDLGQ44T/WCF1XCLk9n7RHaHfEij587tamR7kZBTq/WAruo9/Cg4379XptAdXBRnKzoy
-	 aLbp4tnqvGBJZVRbamhFgQxneZAF1pkK8UapvLhWDTancBmYlrxxuW8Z5xtOnSesL6efU
-	 ZKXZMp6QoXw3+IpACPG29dQKQJtHHL2y3k9s8Kc12crAepNc5AVwa1i8KBrodQHmNA4+u
-	 t/4htAyeIvTMv7XSM68UzKDeMQv/EWzq/xeM0G4on6lQAuBqXi12Y4kGvQuDDF21Qd8mr
-	 e4IDO1EVXBImdyFJKjEuZxhJsLAs0KcGDJ1/DpSYDCIuGuMSClZ57La2IF93Sax7lDA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797562500;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BXgaNURNtTcR2WmCJat1nb2iF3Zx7O5xw+S47YFgfPQ=;
-	b=XmZWfFHyWET/XrWI/cf0XQm55u1ohIWIroYYiwa7cZKKWUnf7w1zlrFhplAID0lOTmJT
-	 SQ1fT15AonKl08dg+FHdqDATfVmHKdH6TqTk4w0IzwkGFqQ0aJfJSyvkqlzY937eIGBYO
-	 PyniIO875WKKxGE9+aUiDoqiLn/mcTP3gMmJCMXNoMkMrHZvJjxtEzLMekbWJT6/vjw1A
-	 kGQ/Q2M947gdSaj6F4xFsdoDQLixVIWiuNfnEk46VP6IJ2STjBrUPjqAvqCh9DZUY4ft+
-	 Mt9eLIkzoA9kLclWW5lNzngrFmYgJOUSiOKK3my4kDAunKojseHSPzQ43M/NHSZOO0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 96CE11F000DA;
-	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797562500;
-	bh=BXgaNURNtTcR2WmCJat1nb2iF3Zx7O5xw+S47YFgfPQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=RIwqgDLhVqvsxzLnjGVxIHGXasppKND5hg59Sw2q3XAS1N0JDBM50CtjFJ01kSdr0
-	 LXQtGdHqizc7GDrYRoD9QzN/UNtx0ipvOK950KsVmXah/Gn1GpqZfrdYjjLjKZC1ug
-	 IlYujzFquhgHdBTMHmjv+JKz32uGcoyM/evucCNHkpLBbEb+ijmsr+/6/SbOKFvToL
-	 IXecE9jKTROwbOi0BkKzG4qQ5pcFk8Wa/FbdUoVUBqh9lSUUPZZHm16kbVTEU/gnSL
-	 5Qn+fUa70ZK+mTfSKcO/b+P1kHSXDYXTy8JCZ95A2PPFTT6j/qZKB5KyjCojC8BT27
-	 zzNkN+Rxf1j9Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2121C422B9;
-	Fri, 18 Dec 2026 02:54:59 +0000 (UTC)
-From: Minase Ray via B4 Relay <devnull+nemu1.2500.o.o.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 11:54:59 +0900
-Subject: [PATCH v2 1/3] pinctrl: mediatek: mt7623: Fix pull settings of
- some MSDC pins
+	id 1xeOG2-000000014gS-2q8A
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 03:03:48 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qXr+LqKq3BKYAdB3wOaEnwdUvN810MaLVRtji1OIJEdS+hQufZIgywRJayUlBzonKuLWdo91ertdz62D5DE+lM8qoI7AKZnL/+oeVceN36Bsx0p7aIlC07XasaPabtC7qXArxBFi6N51PttTn73wDXVTx+2U5iASSXvJQyXLihm5ln3Uh4dU397XA/AaX5cZWlctvaKOZDR0flTnTik5dJZqz28qdQn5wve6kavs/P/uLN2aICdUTj/KYD/zuvx7dnBDc0LCu31Gua1OIju/2DiNhJ6BXgqH2sKZg0j8Z1K2xSl0ReeJtmjjhbj1tXuDYUK0CPyfUs86VQDzBmoBwQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ALWglF1iDsagnRISn03rbIsfAN8TjF0BPu3rtjqzDHU=;
+ b=ApJlgbGhTOUhG1OBnFQvMC1P/dryy6Wjt2tAoDLDTGQil1uPeYDHxpDdZe82KTLGHnGLMBSVHtK2+vNXm9TOosCWTnbZrYgDZA75qYJ32HbbfW9wGRZ1UYTrkjHIuEfC7qPSTKm/I09GeWYAAAR4oTQZDTzkAyZQ6Le/tNOcjri2oivbGB9EmrsxRGAQtVeT2AiUAsXPniILmpCSWi44IuqZJCdlXGq/mK2RHAUC/RQkPU5wGftvTuJrN13+54eBviVec4KGqCPQ/mCrwyS3gGUd1d9mnyJ6NXvOfzQx2XQ3IrQ0dHMf/QmOh3A1hFRodXFMwCpyplBl2Yvl/OuPwA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ALWglF1iDsagnRISn03rbIsfAN8TjF0BPu3rtjqzDHU=;
+ b=xNNr8ovLlcD6+/nZIVCE++YAxiBEzEHW7cAGgyIfqerL+6XpD1j2lfkdGIYgbiFyXAeCvwrjhlzdMTGQZLiv//bA5maAQrgScA9E6twBRjcBqXa8NL8/gldw1vfcjE7d2GR19CGr34+NYaT52PKUVaN9qxHeMNKWYJkTWPPCMErnv37pDzqiJYxywHiobso/12jARGnGXloL6wItaMvgFF5ymdPYCDb3y5X2YZoxyJ9538EGBCKXRPWyS0/Rr/TybrneUtMgLR+Qy3fpl0iVJ13+FxEQKc3kAv66dBAAIDvr4otor+vW/c808QwXsevbwk3rXJjKTRQB8IdDcfZlUQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+ by BR0PR04MB494131.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 03:03:40 +0000
+Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
+ ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
+ 03:03:40 +0000
+From: wei.fang@oss.nxp.com
+To: xiaoning.wang@nxp.com,
+	claudiu.manoil@nxp.com,
+	vladimir.oltean@nxp.com,
+	andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	chleroy@kernel.org,
+	richardcochran@gmail.com,
+	andrew+netdev@lunn.ch
+Cc: wei.fang@nxp.com,
+	imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v5 net-next 00/14] net: enetc: refactor NTMP table handling and add generic helpers
+Date: Fri, 18 Dec 2026 11:08:27 +0800
+Message-Id: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
+X-Mailer: git-send-email 2.34.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SG2P153CA0024.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c7::11)
+ To VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-mt7623-sort-pull-tables-v2-1-c82592633af8@gmail.com>
-References: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
-In-Reply-To: <20261218-mt7623-sort-pull-tables-v2-0-c82592633af8@gmail.com>
-To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Minase Ray <nemu1.2500.o.o@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797562498; l=5535;
- i=nemu1.2500.o.o@gmail.com; s=20261215; h=from:subject:message-id;
- bh=j8OyEXJv9r9nYj/55vj8bLWjkKggys2TNIEqXexBb9Y=;
- b=vXkkUMThFhU6AEkXDV8PsDU7zZ1BW/f+B2awSL+uog8f/KbCmbwqPM+tXW46OtE7drDHoMWGU
- kX5hY2/6vlLCZhoBkjhwIqaJK5EFRZ1KEhCN5mbNlmJq+Nf9x3uxWUd
-X-Developer-Key: i=nemu1.2500.o.o@gmail.com; a=ed25519;
- pk=9wd0CUTSeF6wZ8XfZxKudI3ko8o+Fe2XFmlv3pc3Q4M=
-X-Endpoint-Received: by B4 Relay for nemu1.2500.o.o@gmail.com/20261215 with
- auth_id=1884
-X-Original-From: Minase Ray <nemu1.2500.o.o@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|BR0PR04MB494131:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 4626d4c7-115f-48d5-8e06-6f4f2a0fdc51
+request-id: 6705b93b-6362-4dd2-7c3e-08df5cb3841a
+X-MS-Office365-Filtering-Correlation-Id: 6705b93b-6362-4dd2-7c3e-08df5cb3841a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|19092799006|376014|7416014|23010399003|1800799024|921020|10067099003|6133799003|11063799006|18002099003|56012099006|261028144727099003|261009223027099003|261026140227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|261026121527099003|261102123227099003|3023799007;
+X-Microsoft-Antispam-Message-Info: XmA5O8059JywTTVYa7YJHMTnJxTY5OLtxZB7wZrOyQ/2wtudj5rum72uecSHSJ2jYlDval8rv5Kmmf1AcWyVJpNsKoKGwPNzkeZ619KkJsAD9WP7Jzb1rz0pUgu4C34i1YcdLlQkEIrBuMDUN4UsYOWptVu0y9ffqGH3sDguPc6bkF7Mvxv6IdIYHDlhuVlsjF/Vs/YcZqrIqp3Y4FkrXQeREAeIl8bAlzknK3kz6hr5Lp4iNv1+TkSMhbBZfgJIyRZoNgYwg9/fz1+yfym6yH2pIB0wUNb+84+PctbhCYeRFkNG//VhWbbQOvG/h0y/0bQ9oWO7NqyGJv2AUgh3F2F06y+054R44Zv/jBp0x/ymQAfCfXv1FqY69ZXsyvjazR8jY8DYwVFRBTyNkK1fN1nxmM9tnKR0I/o7A+mo1dmofQrU9trE3lCizquJ54+nSjkvVkot+YwcRe7+Tip1D31QgvDm/gRBL8Dq3nOAwm2NPMMntigOQUxiF14PLnhYC6P0yDa1yWl3MQ6j5ggKQCgjJ0ppwyBBAjjBId3l39SZo2Xy9fChTihPikLK4JEqreh+fhKnRpUcTQ9UIBcEz1fZ4f1sHOS1oPic9oGY7rpmpPNxnqw//Wb/lqnyKy0U4m5sD+k5huKHk/9vWYoZmfd0sANNNB6jDLGbZ10/kis=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(19092799006)(376014)(7416014)(23010399003)(1800799024)(921020)(10067099003)(6133799003)(11063799006)(18002099003)(56012099006)(261028144727099003)(261009223027099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(261026121527099003)(261102123227099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?S3XJYb5XGAyDmoUUwB4nhcNMaSVflrjlEAE4mUH9GkuNBqynP7/O0IZEZz9P?=
+ =?us-ascii?Q?SO4Uw5s3rM7tgkd5RMUT60n3XVp0qOqOedKjM42XtBfAQGHEntE/xgCqvWkI?=
+ =?us-ascii?Q?r0BUN5i5K+1WHamVz9Mk/eOM6mxLacBk52ofMV76iPKLtENZxotKArnuruah?=
+ =?us-ascii?Q?VIIiUGt5N/yesB+OCmMmipcITMPuYBxJqcQobUXOrh2/q8zVWg4v3Z8qkiBm?=
+ =?us-ascii?Q?XN1a2ehN56Bx8z6htfGKWsiUcjnVV3J/mdOC6VOAuNwp9TSbuYgR4EFSBFyO?=
+ =?us-ascii?Q?94/PeVYNFQzDDEtOWU+Fu9mzUZ+jC8p1mnBReUh/ZCrFVGDu0hxlibvL8KY7?=
+ =?us-ascii?Q?pVijbBIDQqRJ6QHEsFt3hulCmLCw8cfidWdY/TiG9o4uehozedQpisFG1GEm?=
+ =?us-ascii?Q?gMoESjig3R5JJmR6oPG1iLVDVcbiU9ypgIry198xHqzZu3w0LT30gnk/wxo+?=
+ =?us-ascii?Q?u3VGiKtwgL9nSq3yjH8KISdF5KNKPEJWdmwuEY9ADf0gc3VP7ppaR9h+Tw0V?=
+ =?us-ascii?Q?1y4nSEPRf+bf5qsb8WACS5RJquahsh5Pw0K4dypXyWzEFd5zWQmyng+r5CKI?=
+ =?us-ascii?Q?F7q/5fFxrEP6LwdZ8wgg1c9Q9oZ7QD6nQ6rF23033AejQkYXbfmz6F7Zi//u?=
+ =?us-ascii?Q?z6YLlsI+k58xncFfIM0aBCJRcNp1wwGviZYc5ToHR1iVx+ih+VKYMcm4g0gL?=
+ =?us-ascii?Q?wklaUWg3tAnN2ZvDD7Y7qGagqsngYc+pdAtKYeYkZ1LzReYZe1VSOHaJ8Olt?=
+ =?us-ascii?Q?0OMtuCo4B41bXoxGjtWERLv8ughUQCrJ5lv/sbPzIgga1dAXwi90VdrAtNTT?=
+ =?us-ascii?Q?TEApXAXVkjwNaAWTkFqHbzVdspqX/2NuAbgCxse70nPk62QlWHwAv6SzVlX+?=
+ =?us-ascii?Q?yrkRr7qf3AD3BrZXLj8t7+M7O5G7d7HtBwDn7Anxao35W52FenuRd3jglYfI?=
+ =?us-ascii?Q?GBVDtuI2lpbden+oiOJzCbWWIIKtyvCsrz0A6oOzQFYzt6OP33dSMcmA4PkF?=
+ =?us-ascii?Q?wOQS6tIVlxt1KJOJ4e/rhjgoGjW0Beflbl9HBJIoA4uWPXCQwRd6Tj6r+qmX?=
+ =?us-ascii?Q?R6QpPJf8TvG/bcc6tLee1uNH1Iq6Els3QocPTz0LCZfCTpT7CXwOT3k47fpk?=
+ =?us-ascii?Q?dGlMbcOI9FoFqEPxDYCqHlALcG1V0orcBWeSEap0D8Th5xRRlsy6q+EnpiqY?=
+ =?us-ascii?Q?gZ3ejxjicvmreIqYJDAQHskNNfWq+NNQs0TekWSnogBuobxLqkBxX6Nx9dkF?=
+ =?us-ascii?Q?miewASPxbydytaj3kZxB1rB3EoaiFuF4EXiLUHfvkHTiQxuK4+OcOKQ6k7ON?=
+ =?us-ascii?Q?5XtpDSurbAX+6vk242bolRFOSwaNW56xQnwryE00lPxC6uXbsnIb9EiPQBEM?=
+ =?us-ascii?Q?0HKAeREBh+3F0rSJWn7T6wHJJxO6/i3iIf8LwnbND/j9iFe+q8m88WkCcEnQ?=
+ =?us-ascii?Q?5r1QWAFx3zj3SMK8dL3PXPHhlxS953RTf0PrFA192wJlYzMoKldQVpaUrWav?=
+ =?us-ascii?Q?h5i9f+8HRkdeKl5F9SqcD6NEHTtxKDa96W2x4acTGtTmopvBkzGi8Hbb3FQu?=
+ =?us-ascii?Q?JSmMcCZLKzANcxR2CKP8DVCA2uJb6lysD4ILe7G4Vy0u5ZU11Ob4onNR5Uu3?=
+ =?us-ascii?Q?mtd+YsnCT44ojxpWQtdAQR1kCovVCflbyk59ny8YeODJDaGB7ufavdPYW77n?=
+ =?us-ascii?Q?VUEDQAff5J03Qp+jjuIlqo1SIO/22A1zfr6PZ0uVsmcyZvbbW3SBoLWb46tn?=
+ =?us-ascii?Q?e90crA5zDqdaKOYMy4LOGsaaXLBH6WwkBtPkhFYLwwTVORh5rRnE?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6705b93b-6362-4dd2-7c3e-08df5cb3841a
+X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 03:03:39.9241
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2csEIXE90NyDlB/g2NvA26YMU94Z5za3ttXehELjvSwTFWyYXWWXV4nPpF/nUxYQbT7ayvY8Naf0ZdBcE+ego91ezS1So9f68Zp44DK79ulFD5FpuQ6MwJDnmwNJtcg2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB494131
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_190346_758003_BA9DFD24 
+X-CRM114-Status: UNSURE (   7.58  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,136 +147,82 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: nemu1.2500.o.o@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
 	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Minase Ray <nemu1.2500.o.o@gmail.com>
+From: Wei Fang <wei.fang@nxp.com>
 
-Some entries of the PUPD, R1 and R0 tables point to the bits of another
-pin or to another register:
+This series refactors the NTMP infrastructure to improve maintainability
+and future-proof the driver.
 
-- Pin 110 (MSDC1_DAT3) uses register 0xc60 instead of 0xd60.
-- Pin 108 (MSDC1_DAT1) uses the bits of pin 109, with PUPD and R0
-  swapped, and pin 109 (MSDC1_DAT2) uses the bits of pin 108.
-- Pins 88 and 89 (MSDC2_DAT1 and DAT2) have the same problem in
-  register 0xdc0.
-- The R0 bit of pin 257 (MSDC0E_DAT0) is 5, which is the R1 bit of
-  pin 256. It should be 2.
+1. Introduce a public enum ntmp_tbl_id and an indexed tbl_ver array,
+   removing per-table version fields and redundant arguments.
+2. Add generic ntmp_add_entry_by_id() and ntmp_update_entry_by_id()
+   helpers that encapsulate common add/update boilerplate.
+3. Provide ntmp_add_entry_by_key() for tables that allocate IDs in
+   hardware, reducing duplicated logic across IPFT, FDBT and VFT.
+4. Implement ntmp_query_entry_by_id() as a unified query path,
+   eliminating per-table query duplication.
+5. Convert specific table update functions (ECT, FDBT, ETT, BPT) to use
+   the generic update helper.
+6. Decouple logical configuration structs from hardware wire format for
+   MAFT, IPFT, FDBT, VFT, ETT and BPT tables. New version-agnostic
+   *_entry_data structs use native CPU types; wire structures are moved
+   to ntmp_private.h and accessed via ntmp_tbl_ops callbacks.
+7. Add kernel-doc for ntmp_delete_entry_by_id() to keep documentation
+   consistent.
+8. Register table specific ops in ntmp_table_ops() and expose helper
+   getters (ntmp_get_*_ops()).
+9. Update callers throughout the driver to work with the logical config
+   structs and generic helpers, simplifying code paths and reducing
+   boilerplate.
 
-Each of these pins has its PUPD, R1 and R0 bits next to each other,
-followed by its SMT bit. The SMT table of this driver has these
-positions for the pins above, for example bits 7, 11 and 15 of 0xd60
-for pins 108 to 110, and so does the datasheet, where MSDC0E is called
-MSDC3. Correct the entries to match.
+These changes make NTMP table code easier to extend for future hardware
+revisions, improve code reuse, and provide clearer documentation.
 
-The entries of pins 88, 89 and 257 are used by the lookup today, so a
-pull setting on one of these pins changes the bits of its neighbour.
-The entries of pins 108 to 110 cannot be found by the lookup at the
-moment, because the tables are not sorted by pin number. Fix them
-before the tables are sorted, so that the sort does not make the wrong
-bits take effect. The Sashiko AI review of an earlier version of the
-sort pointed out the wrong register of pin 110.
-
-No device tree in the kernel uses this driver, as mt7623.dtsi binds to
-the MT2701 driver. The bug was not seen on a real board.
-
-Found by code inspection with the help of Claude Code, which also
-drafted the fix and this message. Only compile tested.
-
-Fixes: e7507f57a93a ("pinctrl: mediatek: add MT7623 pinctrl driver based on generic pinctrl binding")
-Link: https://sashiko.dev/#/patchset/20261218-mt7623-sort-pull-tables-v1-1-972332186dcd@gmail.com?part=1
-Link: https://cdn.hackaday.io/files/1598986841076032/MT7623N_Public_Datasheet_for_Development_Board_v1.1.pdf # MT7623N datasheet, pages 208, 212 and 220
-Signed-off-by: Minase Ray <nemu1.2500.o.o@gmail.com>
 ---
- drivers/pinctrl/mediatek/pinctrl-mt7623.c | 32 +++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+v5 changes:
+1. Rename NTMP_TBL_MAX_ID to NTMP_TBL_ID_NUM and improve its kernel-doc
+2. Rebase patch 4 due to merge conflict
+v4 link: https://lore.kernel.org/imx/20261215091831.3522881-1-wei.fang@oss.nxp.com/
+v3 link: https://lore.kernel.org/imx/20261211061817.597311-1-wei.fang@oss.nxp.com/
+v2 link: https://lore.kernel.org/imx/20261207075107.1711731-1-wei.fang@oss.nxp.com/
+vl link: https://lore.kernel.org/imx/20261204071410.692071-1-wei.fang@oss.nxp.com/
+---
 
-diff --git a/drivers/pinctrl/mediatek/pinctrl-mt7623.c b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
-index 26fa489db..bb8abefd6 100644
---- a/drivers/pinctrl/mediatek/pinctrl-mt7623.c
-+++ b/drivers/pinctrl/mediatek/pinctrl-mt7623.c
-@@ -288,15 +288,15 @@ static const struct mtk_pin_field_calc mt7623_pin_pupd_range[] = {
- 	PIN_FIELD16(105, 105, 0xd40, 0x10, 8, 1),
- 	PIN_FIELD16(106, 106, 0xd30, 0x10, 8, 1),
- 	PIN_FIELD16(107, 107, 0xd60, 0x10, 0, 1),
--	PIN_FIELD16(108, 108, 0xd60, 0x10, 10, 1),
--	PIN_FIELD16(109, 109, 0xd60, 0x10, 4, 1),
--	PIN_FIELD16(110, 110, 0xc60, 0x10, 12, 1),
-+	PIN_FIELD16(108, 108, 0xd60, 0x10, 4, 1),
-+	PIN_FIELD16(109, 109, 0xd60, 0x10, 8, 1),
-+	PIN_FIELD16(110, 110, 0xd60, 0x10, 12, 1),
- 	/* MSDC1 */
- 	PIN_FIELD16(85, 85, 0xda0, 0x10, 8, 1),
- 	PIN_FIELD16(86, 86, 0xd90, 0x10, 8, 1),
- 	PIN_FIELD16(87, 87, 0xdc0, 0x10, 0, 1),
--	PIN_FIELD16(88, 88, 0xdc0, 0x10, 10, 1),
--	PIN_FIELD16(89, 89, 0xdc0, 0x10, 4, 1),
-+	PIN_FIELD16(88, 88, 0xdc0, 0x10, 4, 1),
-+	PIN_FIELD16(89, 89, 0xdc0, 0x10, 8, 1),
- 	PIN_FIELD16(90, 90, 0xdc0, 0x10, 12, 1),
- 	/* MSDC0E */
- 	PIN_FIELD16(249, 249, 0x140, 0x10, 0, 1),
-@@ -330,15 +330,15 @@ static const struct mtk_pin_field_calc mt7623_pin_r1_range[] = {
- 	PIN_FIELD16(105, 105, 0xd40, 0x10, 9, 1),
- 	PIN_FIELD16(106, 106, 0xd30, 0x10, 9, 1),
- 	PIN_FIELD16(107, 107, 0xd60, 0x10, 1, 1),
--	PIN_FIELD16(108, 108, 0xd60, 0x10, 9, 1),
--	PIN_FIELD16(109, 109, 0xd60, 0x10, 5, 1),
--	PIN_FIELD16(110, 110, 0xc60, 0x10, 13, 1),
-+	PIN_FIELD16(108, 108, 0xd60, 0x10, 5, 1),
-+	PIN_FIELD16(109, 109, 0xd60, 0x10, 9, 1),
-+	PIN_FIELD16(110, 110, 0xd60, 0x10, 13, 1),
- 	/* MSDC2 */
- 	PIN_FIELD16(85, 85, 0xda0, 0x10, 9, 1),
- 	PIN_FIELD16(86, 86, 0xd90, 0x10, 9, 1),
- 	PIN_FIELD16(87, 87, 0xdc0, 0x10, 1, 1),
--	PIN_FIELD16(88, 88, 0xdc0, 0x10, 9, 1),
--	PIN_FIELD16(89, 89, 0xdc0, 0x10, 5, 1),
-+	PIN_FIELD16(88, 88, 0xdc0, 0x10, 5, 1),
-+	PIN_FIELD16(89, 89, 0xdc0, 0x10, 9, 1),
- 	PIN_FIELD16(90, 90, 0xdc0, 0x10, 13, 1),
- 	/* MSDC0E */
- 	PIN_FIELD16(249, 249, 0x140, 0x10, 1, 1),
-@@ -372,15 +372,15 @@ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
- 	PIN_FIELD16(105, 105, 0xd40, 0x10, 10, 1),
- 	PIN_FIELD16(106, 106, 0xd30, 0x10, 10, 1),
- 	PIN_FIELD16(107, 107, 0xd60, 0x10, 2, 1),
--	PIN_FIELD16(108, 108, 0xd60, 0x10, 8, 1),
--	PIN_FIELD16(109, 109, 0xd60, 0x10, 6, 1),
--	PIN_FIELD16(110, 110, 0xc60, 0x10, 14, 1),
-+	PIN_FIELD16(108, 108, 0xd60, 0x10, 6, 1),
-+	PIN_FIELD16(109, 109, 0xd60, 0x10, 10, 1),
-+	PIN_FIELD16(110, 110, 0xd60, 0x10, 14, 1),
- 	/* MSDC2 */
- 	PIN_FIELD16(85, 85, 0xda0, 0x10, 10, 1),
- 	PIN_FIELD16(86, 86, 0xd90, 0x10, 10, 1),
- 	PIN_FIELD16(87, 87, 0xdc0, 0x10, 2, 1),
--	PIN_FIELD16(88, 88, 0xdc0, 0x10, 8, 1),
--	PIN_FIELD16(89, 89, 0xdc0, 0x10, 6, 1),
-+	PIN_FIELD16(88, 88, 0xdc0, 0x10, 6, 1),
-+	PIN_FIELD16(89, 89, 0xdc0, 0x10, 10, 1),
- 	PIN_FIELD16(90, 90, 0xdc0, 0x10, 14, 1),
- 	/* MSDC0E */
- 	PIN_FIELD16(249, 249, 0x140, 0x10, 2, 1),
-@@ -391,7 +391,7 @@ static const struct mtk_pin_field_calc mt7623_pin_r0_range[] = {
- 	PIN_FIELD16(254, 254, 0xf40, 0x10, 14, 1),
- 	PIN_FIELD16(255, 255, 0xf40, 0x10, 10, 1),
- 	PIN_FIELD16(256, 256, 0xf40, 0x10, 6, 1),
--	PIN_FIELD16(257, 257, 0xf40, 0x10, 5, 1),
-+	PIN_FIELD16(257, 257, 0xf40, 0x10, 2, 1),
- 	PIN_FIELD16(258, 258, 0xcb0, 0x10, 10, 1),
- 	PIN_FIELD16(259, 259, 0xc90, 0x10, 10, 1),
- 	PIN_FIELD16(261, 261, 0x140, 0x10, 10, 1),
+Wei Fang (14):
+  net: enetc: use an ID-indexed array to track NTMP table versions
+  net: enetc: decouple MAFT logical config from hardware wire format
+  net: enetc: decouple IPFT logical config from hardware wire format
+  net: enetc: decouple FDBT logical config from hardware wire format
+  net: enetc: decouple VFT logical config from hardware wire format
+  net: enetc: decouple ETT logical config from hardware wire format
+  net: enetc: decouple BPT logical config from hardware wire format
+  net: enetc: add generic ntmp_add_entry_by_id() helper
+  net: enetc: simplify callers of ntmp_query_entry_by_id()
+  net: enetc: add kernel-doc for ntmp_delete_entry_by_id()
+  net: enetc: share NTMP add and update handling by entry ID
+  net: enetc: convert ntmp_ect_update_entry() to the generic update
+    helper
+  net: enetc: add a generic helper to add an NTMP entry by key
+  net: enetc: convert the RSST to the generic NTMP entry helpers
+
+ drivers/net/dsa/netc/netc_main.c              |  233 ++-
+ drivers/net/dsa/netc/netc_ptp.c               |   28 +-
+ drivers/net/dsa/netc/netc_switch.h            |    9 +-
+ .../ethernet/freescale/enetc/enetc4_debugfs.c |   10 +-
+ .../net/ethernet/freescale/enetc/enetc4_pf.c  |   19 +-
+ drivers/net/ethernet/freescale/enetc/ntmp.c   | 1256 ++++++++++-------
+ .../ethernet/freescale/enetc/ntmp_private.h   |  149 +-
+ include/linux/fsl/ntmp.h                      |  215 ++-
+ 8 files changed, 1137 insertions(+), 782 deletions(-)
 
 -- 
-2.53.0
-
+2.34.1
 
 
