@@ -2,62 +2,155 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC75606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:22:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1882606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:23:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g50HaHMs;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=Eszca1cr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qi/vyPDB;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LVRRnhYC;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BuwV6fAu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CqTdETu9YaCElDLmXgHvXEtP1h0cGg+4GcNUkqhlPuE=; b=g50HaHMsznAqaX
-	cTTjEHChd8NnQt7Z0+Y/eHCu/Y7McY+NpNEBxiM0xpMNGK5jIqc68dtyABUX0Sd5E082HDv/DzpiV
-	gtmAn399iV74lSbAxR/hSBSrRa5tWAWE4r0yccoXfMuHepWPT1tX3uEVDcSqZetQBeMPExRQJ9vbx
-	FUlULBkIVdF7DHwdQiIYt+KBQn1Y6pRrZej4huodCrtw4PCq3D6WQ7J9lI36axzHLETr+hFfX6Bnr
-	CuH8r/Xs+9+icbxEqsnCKb8p3hYwsB6S9nTJixL0ZtWRDRPmUT4Vs7gqgHJwArvDX3jzG1PJOZMO8
-	V0xS793B/XZTE8pY9F9w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XvdkgkRlJK8QxzRJVXZClty4MuZUP+WjSeSKR1RWDto=; b=qi/vyPDBrXoHDtcH1e0iO21lXI
+	f05QnhfzAkOtS/4WPHfvwsq/KauSKyleMjOPMmW7XLLDeK4e+BhEJQtqxFqKkhsXqvWXxUw5H+60d
+	MfPIPn+kf0fD0Vb+RZJd38gv46rFkPEr67Mfh54cuQG0Mq/KdF/10dSwdkMU/7HGzulSZAwwmFrTH
+	aVoHegqc9e0fhAxISyTX57ERaNDLvVwyG59hTpdmNgcw5f8VUSGsliiUqutDqFoviuTAevJYkbHgf
+	W5uXDnt0Cfn9khBKzpf9YTfqRNd9tdU29FE+HI2RhvONTTIPhkeSS66XqSOynBgULUKsY3ahOWu3B
+	d8KoEuHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTED-00000001a66-0NTr;
-	Fri, 18 Dec 2026 08:22:13 +0000
-Received: from mail-24418.protonmail.ch ([109.224.244.18])
+	id 1xeTFg-00000001abs-31RM;
+	Fri, 18 Dec 2026 08:23:44 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTE7-00000001a26-1YZu
+	id 1xeTFe-00000001aak-0ItD
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 08:22:11 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797582124; x=1797841324;
-	bh=CqTdETu9YaCElDLmXgHvXEtP1h0cGg+4GcNUkqhlPuE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=Eszca1cr4tbKh6X+7w5cAaZizVVoUhYh0chCMj8vCX7r2gO9VVJjkdJ8t6S5+56J0
-	 lA8YHx8jQdc70JuqQMmRGHiym0daF8dX3YUzltYnlYqcc9dKE0R8DEnbl9CbCwv4xZ
-	 jFUFdqDollJvAX6h3JPVlB+dCaEjA9plyfoQllTiSUZowF3SEapr7ZdEw/+0Bqw3dV
-	 c36CEgtYIxyHX3TynpIAQxKkVJRdN2ohCP1R98FQ0ti8Zv+96IMSpylHY3wfAjcu1m
-	 Y7T4X97sMPkaYrRz+omEyFrPqjG0gzTsX2D+tr7vFdre9bW/QNWPrsUUf3ISs6xd7v
-	 Do/VN+f9vYhUw==
-Date: Fri, 18 Dec 2026 08:21:57 +0000
-To: jimmie.lin@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 6/6] arm64: dts: mediatek: add Motorola Moto Pad 2026 (sycamore)
-Message-ID: <CejFbWhpjH3QKWnF2a8xYnxwopFXoE77HV2Re8RigZxpfTd4CRxaNmNrHuZEJwwpmMjZyj6YxkI4t8wTrQBBgDRnKB13ng1kQ9477ICICj0=@protonmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: f885858750fe89dd3b2c869690c3c402b1790dc9
+	Fri, 18 Dec 2026 08:23:44 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q7TG3189171
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 08:23:41 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=XvdkgkRlJK8QxzRJVXZClty4
+	MuZUP+WjSeSKR1RWDto=; b=LVRRnhYC8TPFoTB9HW8rfEIulySn+jSmqyIRotpq
+	J+d4gWysCrWbMBlWBqIRPPjsbyYqGjyx6CAe0Jh8yY4rOIrCFdcPgiOXCmLJ/S3d
+	uS4eTE1QJhiCdM/tIseYnJAMzNeLreYjtVAihQYla2CqFTON60RtSLqg/y4n7WLl
+	LcBHP2fuSGqVupmYTAgXZI44MkG9+Hlf42mt5tB/0ClvH91VenuKiZHYz64Bzo7U
+	SMRoh4+X8MFu7WkmNC8WpsRA+9pZ5sK3t7LG7OtDuBmA3k9uSGoIGHIHuRhxst58
+	0cV601f3OFI/StA93eBldXqs8rukiwooFvcpDKiwjgteIw==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmm3138uk-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 08:23:41 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-94e82c0d587so304492385a.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 00:23:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797582220; x=1798187020; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XvdkgkRlJK8QxzRJVXZClty4MuZUP+WjSeSKR1RWDto=;
+        b=BuwV6fAukJY/4uAD3Jaix8zH/5HCeHlMZB/mQ0kHkmjushzqe3dv+1hmJxQUD12AnY
+         j12DzVpI7sKeGxw3Q8xDHScNmlLS4qAAT16eAWpadxf9XZSOWyO83WXK7NUTBBzxB4LM
+         2dTdgRRUvHuSTias349sbVXjuTgrqStXhkf154hT275p01YMpZomVVoh9oXDDNCz5Qb5
+         H592fUHPf055G3uvJa8NhpvhbmrK2l8T+AYXiBjhw5P2UNfBlRKla6z2tsQ6/pDRi5og
+         KVOqszridFsk1Z+ENwwrZu3lGSQAisGgaLgqpkJIK63ZOOhHnvaGMI7WoRRZ5MGwHtB2
+         d2vA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797582220; x=1798187020;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XvdkgkRlJK8QxzRJVXZClty4MuZUP+WjSeSKR1RWDto=;
+        b=I4n6UfYiQAVZHSHBbpxUgyJWbDGQN6O1i7J4UBN6p4mNULbMRnMpvLgTMj/h9M6gWT
+         UZE3/uWQs0r+OfkbfoawUAKCdXCrnOmXM9xN5ax5e9eUvDAtBR5ROS214AkjOQHOPs49
+         1+jIsOFR66KxUihUOMnT/aZAjgYBx7osEw/UgnB/b6U0mvv+QvCMDwGQfd5P1kjNPRXc
+         gLeyBPcamGN+gT7FCyBB4vJN/x8I2rN7vT+KxtJlKMNHRfU1KBcqk+8IwJUr0g1xZznO
+         cSNLEdTVXlFY1BRBBHExi42qm2u3CeJAgeXQL59Mb4/AHnrENSU+jV+9zG/7XoaLm42o
+         69Zg==
+X-Forwarded-Encrypted: i=1; AL+hErEQyoCxiLj9arKO38oqkyF8u8zISoJ6CY7L9RNXICY5dR0r6qkNZ+7GjdxClgA1gB8nZiQNCRgSxA07QX/MkNqg@lists.infradead.org
+X-Gm-Message-State: AB4q+uFiZXunyo6Bpzv8Pxj8jVwLYIXrYLf0RjWOlJPLFX6rjXMYh3BJ
+	N2jP1rJ0n5pZSbJ574x44q6aV9qqX8R8XNw/Vnn8E4me8UUMDJsbIYc8bH0Zv/kLhG9dp5yetm3
+	BfZDTmWK9GLGoTP2sgVmkN9UISD3PEspSqMCMpaCFqRo86vlvMYt2iGI32kNVc6DjG5Rihw+PPy
+	muyA==
+X-Gm-Gg: AZFdTZf+H3DWIoMKzP5BZIHueFcMaIIzqr5Jb0Kf1P/Zm6076l231FDg0A4nvar7eJx
+	MLu5E+Akde1d9SfMVYDUVdYOumX2WTahOfHq5aGhT579VHn2UgZ0p5qTnkNPG8NCLViOruS4piH
+	GtH3vDusIJQELmG28ELDQY93ba+FtjKQuFU+6nQU9DXm/do7Rlldc8XF2O/zv78ciEeEN7vZxCs
+	o3+4cdY4l8rcssPyka4i3ffLA4maW+zPJeNX5FuWItLr7zbCOyv2otAffGG4n15yceXuHMFf1cb
+	6cRnHAU3w5aiitnP1T9+bSrTjB9x/OxgZmXI0X7H5mi+qfsfgUgl33hpN7XDmMvmPWSuQHD8XAV
+	644cdVhlljMnaX0QfMLmZ6gBCR6T0wYZpvnnurYfzVBntHZuuKWhdL1App+sNOBr7g/klk79EbR
+	8=
+X-Received: by 2002:a05:620a:4448:b0:94c:998a:1214 with SMTP id af79cd13be357-94f13364708mr839432985a.75.1797582220367;
+        Fri, 18 Dec 2026 00:23:40 -0800 (PST)
+X-Received: by 2002:a05:620a:4448:b0:94c:998a:1214 with SMTP id af79cd13be357-94f13364708mr839425085a.75.1797582219706;
+        Fri, 18 Dec 2026 00:23:39 -0800 (PST)
+Received: from oss.qualcomm.com ([188.27.161.160])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec982a2dcbsm7436836f8f.57.2026.12.18.00.23.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 00:23:38 -0800 (PST)
+Date: Fri, 18 Dec 2026 10:23:36 +0200
+From: Abel Vesa <abel.vesa@oss.qualcomm.com>
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Srinivas Kandagatla <srini@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org
+Subject: Re: [PATCH v2 4/5] arm64: dts: qcom: sc8180x: Add the SLPI
+Message-ID: <bix4mmkbhwdfbxugu3ijaimijmgokm5lka7edplkeqfyh4xpiv@jogi7uwx5b77>
+References: <20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com>
+ <20261217-sdm845-slpi-v2-4-f1c3ef227739@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261217-sdm845-slpi-v2-4-f1c3ef227739@oss.qualcomm.com>
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX51VOTZd2fXay
+ CFfVo0r98ainmB0ZlT20D7eoSZsQoeA9TriWbXF2LjpAKOTRcmwwQNvEZNhgmm5GTkkwqBUWr6C
+ LLyx603mKCjmFW0ZOePc4QDm3Ch0c1w=
+X-Proofpoint-GUID: 4iyGTlptp75wjoFOXiFjpe19GVGFwsPT
+X-Authority-Analysis: v=2.4 cv=AqR7T+9P c=1 sm=1 tr=0 ts=6b24ed8d cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=bAt6GvX9gEzK4Qdt/lkjMw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=2EMTYWiyvM6wCbhyeOsA:9 a=CjuIK1q_8ugA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAzMyBTYWx0ZWRfX/TnrW2MMsERk
+ TIAo02LTT9dFOHFQ6YHt4kHB+r9F2C2fSZdZ98iXqy90rc5NBtT5R5txewJWMBA08rbHPUHezVS
+ ad9LNqhW5+R+QIGiFpZgfauxzXpTUc56BERUkKjj3Kqe5p0eUckvGwQIbitqoL1S41cDXdZ17Zo
+ Qt1brKMqQMVistsARXx8fmu5WTnsNjzAIrNzDYGAuHMejsGOvA2dFEHRzPkKAEA1TDtBRUCKAw7
+ reqfhI83QeZsg2tdz263zoyaUis+m5ceIbNZHS4IVvJkCdc2y5jRGjHt9D3l6THWrTs54iz6clp
+ l8VOpj8cMa4mLtSpYV4/creM6QvhYoB4s0K0x9MUgy4HK+TpWMjjyd0ARr9e7vueuPJ1A8I2Lwe
+ ZtZZJh1I+nJc7OvB9fGaHaRLJkjboU/pJHuSc8SwRKtu6DuN9LhLpRUEu/9vASeL8+LqBVyG03a
+ 7HuQW2+3YgNd+9EJVJQ==
+X-Proofpoint-ORIG-GUID: 4iyGTlptp75wjoFOXiFjpe19GVGFwsPT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ bulkscore=0 priorityscore=1501 spamscore=0 phishscore=0 lowpriorityscore=0
+ clxscore=1015 impostorscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180033
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_002210_452500_89C62B7A 
-X-CRM114-Status: GOOD (  12.38  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261218_002343_000425_C5DF407E 
+X-CRM114-Status: GOOD (  11.31  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,67 +161,19 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
-l+jimmie.lin.gmail.com@kernel.org> wrote:
+On 26-12-17 21:45:32, Dmitry Baryshkov wrote:
+> The SC8180X DT describes the ADSP, CDSP and modem, but not the SLPI,
+> which runs the sensors stack. Add its remoteproc node together with the
+> SMP2P, GLINK and fastrpc compute banks on streams 0x5a1-0x5a3.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
->=20
-> Add the initial board devicetree for the Motorola Moto Pad 2026
-> (XT2575), an MT6835 tablet with 8 GiB of RAM manufactured by Lenovo
-> under the codename "sycamore".
->=20
-> Describes the board and its memory node. The bootloader updates the
-> memory node at boot with the detected DRAM layout.
->=20
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-> ---
-
-...
-
-> diff --git a/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts b/ar=
-ch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
-> new file mode 100644
-> index 000000000000..1856789602ef
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
-> @@ -0,0 +1,22 @@
-> +// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +/*
-> + * Motorola Moto Pad (2026) (XT2575, Lenovo codename "sycamore").
-
-codename is already included in the filename.
-
-> + *
-> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-> + */
-> +
-> +/dts-v1/;
-> +
-> +#include "mt6835.dtsi"
-> +
-> +/ {
-> +=09model =3D "Motorola Moto Pad (2026) (XT2575)";
-> +=09compatible =3D "lenovo,sycamore", "mediatek,mt6835";
-> +=09chassis-type =3D "tablet";
-> +
-> +=09/* 8 GiB. This node is updated by the bootloader at boot. */
-
-Does this device have only one variant with 8 GiB?
-
-> +=09memory@40000000 {
-> +=09=09device_type =3D "memory";
-> +=09=09reg =3D <0 0x40000000 2 0>;
-> +=09};
-> +};
-
-Best regards,
-Roman
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 
