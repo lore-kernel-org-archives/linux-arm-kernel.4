@@ -2,66 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C36606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93788606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PKkOfUel;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch/9rfSk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VnI+Mu+I;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WiWLlG78
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=B5KlmXhpf8kjvUNg9xZBGNRlenEgEhuoAccBJvH7gXg=; b=PKkOfUelj/bnu5NOwNiIn/j3Od
-	p4BG8GO5EAPqxGe5oe/4KD+owkXAnYw5Qye+do+NcnsGRwvOm9jmjY16c8D55VehfAYvdq3SjzVTo
-	x4BzFXScL1ZyZXpmHsjiz3F1TiPreo29aT2Hm/xVqejaooe0oohXfB4G2jweDkRDNFBm4UKVZT9xX
-	TnBVUH7fk5YvXfLf83LKh7K3BS2PBJOoH3my4ejHn6Kjf5m03PlqkydfpNEo/SRPZVvJHEBsIECUl
-	BudEsc+3v8Ge4ZS/dBKQ1ZF/d8PeeMHpOMVW8p/+giUdDxIJKhon7WEqLN/NXaJ0wSBJsTwZDw8jm
-	rwsBWXFg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
+	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=S77pZyn8LZ982Wl7Ka8I7+uAwcQ8dvKoCuXMtF3PiSE=; b=VnI+Mu+IChmi3N
+	xD9WhBrrvSBKtxv/TBTpMGldDw+UjlgN/zUCjLKFCzXBl2FEy78dEQT6pTybm75NifqnMYLm+zVJi
+	FBRtTc5F3KViEAB1OXC8WKQ7gdFtC+slr1FbNzZgqI7iMatb2W6c5XvfsT1SkK4wdbtBcvn1HZe5q
+	MXky1rklojrktlDYjPHSHF6ryV0lZmRebuDEQn8N3DivBm5Q+desWgRVHuRPnrbM3RBf2IaqUSF0g
+	08TOIOzz45Vb3vtaixtBy+sHhYOoLODizkPjQ8j3q9kzTsIA1Uv3UoccsZBY3QlJHQTShbRegGsJ+
+	LbBKvCTbIfgDTWCqcB9Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeMUD-00000000utK-0Ti9;
-	Fri, 18 Dec 2026 01:10:17 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeMfv-00000000wAp-0bCD;
+	Fri, 18 Dec 2026 01:22:23 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeMUC-00000000usV-0U3r
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 01:10:16 +0000
+	id 1xeMfs-00000000wA4-3bLh;
+	Fri, 18 Dec 2026 01:22:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D843640BB2;
-	Fri, 18 Dec 2026 01:10:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4BB91F000DC;
-	Fri, 18 Dec 2026 01:10:14 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 46DC645A28;
+	Fri, 18 Dec 2026 01:22:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797556940;
+	b=W7jSsRoDZ5VKmKkIEHiiMf99tOSdE/DqM4UutnxDblOZ08p9xn1WVTR4nH2WLymhJ+AA
+	 2d+IsvWas4FumxvSeUMfl+5+hoYkPI9Mhsh+MEflUAsuLX03EMX3CkpEHjY1q6yqWcwbY
+	 eBmDc6qUzbMiRgOuW/DAAmM8Qf+wb2Knn5xspzzndc3B2JtejyZO8G8kHGQ7aD3p3U6by
+	 u4IkgT4E50oVpfenQ7Tg+DLm3ctR46FPDtyjT1ytoTknbhKHcBV820Qb8WSnOPsag1rLf
+	 Uju4ScEuHCwbtgJyo8eHVyVT25491FDp9V543auWnu9C3Jk/uWwA8hP2wE+gzLmskRQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797556940;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=S77pZyn8LZ982Wl7Ka8I7+uAwcQ8dvKoCuXMtF3PiSE=;
+	b=iiH7tLoxxbOD+4FtAOe6ogbzQuzEMHt4v+/CdvfkKOEGlEf+4T54z8CsL3tqPkbiZ705
+	 fpwSq7E8wzN1aSDRkGbbfzmn7Orrze1J/aQFc7q9oskFydQF3SijOdlyKhA9AT2Vjhl83
+	 kY15wuVkIJQy2PAwQ9ubgNoQXfrjJsa4VQcpPuTCRv3sKa7FBlrbOEV/WDHMqmpafIOdH
+	 cJCL6jJA11cNsxbInaruzywZGZTFC6RD+nBwPqW7BFLiJWq2TXGKYKwq4jh5M+NcUKYiX
+	 73A/98b7KaewE9UPDhjq3RBNKSKsYF8NuZj0pjSV7jFlYgnqMCsoQqutgV0f2lABqkQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8F5781F000DA;
+	Fri, 18 Dec 2026 01:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797556215;
-	bh=B5KlmXhpf8kjvUNg9xZBGNRlenEgEhuoAccBJvH7gXg=;
-	h=From:To:Cc:Subject:Date;
-	b=ch/9rfSkJ1+4/QMeF6aMcX8ypffL1srj6veUQpvL5S7LHjIqhsDEib0UOnBVXjcBk
-	 56cpsNz82u/kZTQMz8f+8pddepP6PAgx3Maf/uzmN0ZGCJFnd+gD9RcV3EC8/3L79L
-	 w3k3cqyO18K1yAmDdjQDK7xw2ypf1ME//zz9WfI1YSBigP4Qf8NrHn8mb/wIJb7nZs
-	 S1jRuKlJta/6KKnF1RUZNIWVc02055I9lvTwY7E15kCsLqJBEwjn0TNbRAYc9PSTtd
-	 i1v4ixBKxT+eGpS2V6iMzmYqNh3jfMbvmgut7lUp7jWyxjJap2E4so612Tfh4Pu/Z5
-	 D51AITCdnfBSQ==
-From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shenwei Wang <shenwei.wang@nxp.com>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] gpio: imx-scu: mark the chip as sleeping
-Date: Thu, 17 Dec 2026 20:10:13 -0500
-Message-ID: <20261218011013.1668682-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797556940;
+	bh=S77pZyn8LZ982Wl7Ka8I7+uAwcQ8dvKoCuXMtF3PiSE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=WiWLlG78NplGr73w4k2mVYitcBW8mbkLwHGbA9g2220lIH3wZnUke7FAWtE7MsKPc
+	 KPepOlySVMMwFhBAcJpjDgLqetvjRrF+YsPOdB3c7g6LRUdMpDa8msWusc3hfBLkM2
+	 PHzKM4TohpWSVI/8TfWBg5gizwpSvqz/M7f6lwxLTN65lJUwrPEIk9MyXoCk7FOEep
+	 c9ca4BezJKhW8Q8H7VihbuU3rUJnVZOPG8aKokglElNWpxoKxJaLa4c3bAhu5zFSwA
+	 44hoAR382IPel7jU4bzfDprwgJCNN08SzIylGJdlhbIZBbva0E7oH7nhkF42nPcteZ
+	 a1+W2DoCTR5hw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1E89C42258;
+	Fri, 18 Dec 2026 01:22:19 +0000 (UTC)
+From: Rudraksha Gupta via B4 Relay <devnull+guptarud.gmail.com@kernel.org>
+Date: Thu, 17 Dec 2026 17:22:18 -0800
+Subject: [PATCH RESEND v2 1/2] arm64: dts: rockchip: Enable the EG25-G
+ modem on the Pinephone Pro
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+Message-Id: <20261217-ppp_connectivity-v2-1-4bcfd79647b2@gmail.com>
+References: <20261217-ppp_connectivity-v2-0-4bcfd79647b2@gmail.com>
+In-Reply-To: <20261217-ppp_connectivity-v2-0-4bcfd79647b2@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
+ Lee Jones <lee@kernel.org>, Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney@redhat.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Rudraksha Gupta <guptarud@gmail.com>, linux-clk@vger.kernel.org, 
+ mfd@lists.linux.dev, Martijn Braam <martijn@brixit.nl>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797556938; l=3686;
+ i=guptarud@gmail.com; s=20240916; h=from:subject:message-id;
+ bh=Ocrtyf1wo3+NKV0p1GRWX4kkD5TalL6QNeZIyLQEiAo=;
+ b=s/uWcgzMGh84DbsD0jNbuu0gKlvO4jG1mIS3HQ+Tr73OThhzzfNucBsQGWbnCB4rHFaie40CK
+ Gp2zBfX1F7ODp1BufHR9aRoSIbnIfWqK8I5miXdKQtx5n+grw2iog6K
+X-Developer-Key: i=guptarud@gmail.com; a=ed25519;
+ pk=ETrudRugWAtOpr0OhRiheQ1lXM4Kk4KGFnBySlKDi2I=
+X-Endpoint-Received: by B4 Relay for guptarud@gmail.com/20240916 with
+ auth_id=211
+X-Original-From: Rudraksha Gupta <guptarud@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,6 +110,7 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: guptarud@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -80,49 +120,146 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The get and set callbacks of gpio-imx-scu take a mutex and access the
-line through imx_sc_misc_get_control() and imx_sc_misc_set_control().
-Those call imx_scu_call_rpc(), which takes the SCU IPC mutex and waits
-for the firmware's reply. The chip does not set can_sleep, so
-gpiod_cansleep() is false for its lines and consumers may use them in
-atomic context.
+From: Martijn Braam <martijn@brixit.nl>
 
-leds-gpio is one such consumer: for a line that cannot sleep it installs
-a non-blocking brightness_set callback, and the LED core calls it from a
-timer callback for the timer and heartbeat triggers. An LED on one of
-these lines with such a trigger then sleeps in atomic context each time
-it toggles. The GPIO aggregator likewise calls the line accessors under
-a spinlock with interrupts disabled when none of its lines can sleep,
-and the *_atomic attributes of gpio-virtuser call them from hard
-interrupt context.
+The Quectel EG25-G modem is soldered to the board. It sits on the USB 2.0
+host controller behind u2phy1, with uart3 as its AT command port, and
+draws from two switched rails: vcc_4g_5v off the RK818 boost, and vcc_4g
+off vcc_sys.
 
-Set can_sleep. leds-gpio then uses a blocking callback run from a work
-item, the aggregator uses its mutex and gpio-virtuser refuses the atomic
-attributes. The only in-tree user of these lines, the fixed regulator on
-the imx8dxl EVK, switches its line through the regulator core with
-gpiod_set_value_cansleep() and is not affected.
+Neither rail supplies anything but the modem, which has to stay powered
+for the board to work as a phone, so both are always-on.
 
-Found while looking for other instances of a report from slockdep.
+The modem itself has no binding and no in-kernel driver, so it is not
+described here; its control lines are driven from userspace.
 
-Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
-Signed-off-by: Sasha Levin <sashal@kernel.org>
+Based on work by Martijn Braam, Kamil Trzciński, Ondrej Jirman and Dang
+Huynh.
+
+Signed-off-by: Martijn Braam <martijn@brixit.nl>
+Signed-off-by: Rudraksha Gupta <guptarud@gmail.com>
 ---
- drivers/gpio/gpio-imx-scu.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../boot/dts/rockchip/rk3399-pinephone-pro.dts     | 69 ++++++++++++++++++++++
+ 1 file changed, 69 insertions(+)
 
-diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
-index fee133c6812bf..ec65a21909259 100644
---- a/drivers/gpio/gpio-imx-scu.c
-+++ b/drivers/gpio/gpio-imx-scu.c
-@@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
- 	gc->parent = dev;
- 	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
- 	gc->label = dev_name(dev);
-+	gc->can_sleep = true;
- 	gc->get = imx_scu_gpio_get;
- 	gc->set = imx_scu_gpio_set;
- 	gc->get_direction = imx_scu_gpio_get_direction;
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts b/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts
+index 8d26bd9b7500..8d2b6a46b39d 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3399-pinephone-pro.dts
+@@ -134,6 +134,32 @@ vcca1v8_s3: regulator-vcc1v8-s3 {
+ 		regulator-boot-on;
+ 	};
+ 
++	vcc_4g: regulator-vcc-4g {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio4 RK_PC7 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vcc_4g_en>;
++		regulator-name = "vcc_4g";
++		regulator-min-microvolt = <3800000>;
++		regulator-max-microvolt = <3800000>;
++		vin-supply = <&vcc_sys>;
++		regulator-always-on;
++	};
++
++	vcc_4g_5v: regulator-vcc-4g-5v {
++		compatible = "regulator-fixed";
++		enable-active-high;
++		gpio = <&gpio1 RK_PC7 GPIO_ACTIVE_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&vcc_4g_5v_en>;
++		regulator-name = "vcc_4g_5v";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		vin-supply = <&vcc5v0_sys>;
++		regulator-always-on;
++	};
++
+ 	vcc1v8_codec: regulator-vcc1v8-codec {
+ 		compatible = "regulator-fixed";
+ 		enable-active-high;
+@@ -264,6 +290,7 @@ rk818: pmic@1c {
+ 		system-power-controller;
+ 		wakeup-source;
+ 
++		boost-supply = <&vcc_sys>;
+ 		vcc1-supply = <&vcc_sys>;
+ 		vcc2-supply = <&vcc_sys>;
+ 		vcc3-supply = <&vcc_sys>;
+@@ -318,6 +345,17 @@ regulator-state-mem {
+ 				};
+ 			};
+ 
++			vcc5v0_sys: DCDC_BOOST {
++				regulator-name = "vcc5v0_sys";
++				regulator-always-on;
++				regulator-boot-on;
++				regulator-min-microvolt = <5000000>;
++				regulator-max-microvolt = <5000000>;
++				regulator-state-mem {
++					regulator-on-in-suspend;
++				};
++			};
++
+ 			vcca3v0_codec: LDO_REG1 {
+ 				regulator-name = "vcca3v0_codec";
+ 				regulator-min-microvolt = <3000000>;
+@@ -702,6 +740,16 @@ blue_led_pin: blue-led-pin {
+ 		};
+ 	};
+ 
++	modem {
++		vcc_4g_5v_en: vcc-4g-5v-en-pin {
++			rockchip,pins = <1 RK_PC7 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		vcc_4g_en: vcc-4g-en-pin {
++			rockchip,pins = <4 RK_PC7 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
+ 	pmic {
+ 		pmic_int_l: pmic-int-l {
+ 			rockchip,pins = <1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_up>;
+@@ -827,6 +875,15 @@ &tsadc {
+ 	status = "okay";
+ };
+ 
++&u2phy1 {
++	status = "okay";
++};
++
++&u2phy1_host {
++	phy-supply = <&vcc5v0_sys>;
++	status = "okay";
++};
++
+ &uart0 {
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&uart0_xfer &uart0_cts &uart0_rts>;
+@@ -852,6 +909,18 @@ &uart2 {
+ 	status = "okay";
+ };
+ 
++&uart3 {
++	status = "okay";
++};
++
++&usb_host1_ehci {
++	status = "okay";
++};
++
++&usb_host1_ohci {
++	status = "okay";
++};
++
+ &vopb {
+ 	status = "okay";
+ 	assigned-clocks = <&cru DCLK_VOP0_DIV>, <&cru DCLK_VOP0>,
+
 -- 
-2.53.0
+2.56.1
+
 
 
