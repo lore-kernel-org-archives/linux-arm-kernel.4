@@ -2,108 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B97D606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 20:16:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F63606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 20:30:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Lme1sv6c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQpNiRrU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=guDCIOur;
+	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=JN2le6NU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=; b=Lme1sv6cnryxdOoQB1vpAbwFcp
-	1wgA8JujMUYSEESx9bBrsOWr8leKhwWV0TQAa7K1eiZewM9QN5gFSVgimw/cJrk6272h9Jtwy5S35
-	TjsagulQlzZEuDcaWcilkpq+9TW8JAQSDMmcdOGBH7JKpTcbzdxqmhtFu/YliZ4WXLhciaynRKyhQ
-	7PniyOEoM0MLl/YDtbnmgIFLrxEe+5xZjiAMl0K1xMaSrocu2KgMs48Rkf7d5avrtNjZnTQbOiVNY
-	Q/78cntVtkhgw+pPHVZyqmRy+AnJxdlj0Xleu6dXRxiNgXHYK8U+kBbxoBgOV3tEmLuQFghwi7Tyo
-	rWlId2wg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=cv84hkbRu0CPCUNmzbhnfm7lU9GxW8wyQ9JCOSYqCbc=; b=guDCIOur/J6Q3n
+	6raeLWoRCrJPCSR32l6FdLmbYoIHEvLs9QvA86qU5VswGomfO0mnRaEj4NfUgUUMZX/Y55RKTYgLm
+	u+ctMnLh/+eaTuSt77NvfRpyRdswlOV4fAkwOgalo6+bOpJsLSM7MjQO6bPyj5PMt7yAGsOX9ud5c
+	odw8tmBl/xSEJyMCpONOmkpu5xeQRsZvAJNdBLr4MMsMrRTquhMMQEpBiwnptTstakMcXWQvVzK1k
+	8eXN/l9cowUs1TFrS8OggQCqPqdPid+Css1AJid7wmQZE40i9n+VIQ+xJdYwnYZAqaW8elIJHjhwe
+	Vw2Pe8CC6uCle9AHXSgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeeNB-00000003bbd-0WyW;
-	Fri, 18 Dec 2026 20:16:13 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeeao-00000003cVJ-0BLs;
+	Fri, 18 Dec 2026 20:30:18 +0000
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeeNA-00000003bbT-15AD;
-	Fri, 18 Dec 2026 20:16:12 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5C8E3441D0;
-	Fri, 18 Dec 2026 20:16:11 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797624971;
-	b=TsFHYqY7MDDxCVJpWCh2FlRFM0Lzf5JN6syj9IAImkgSjv6QNqIkvejVueXCvmGIGRRS
-	 teIMvf0jTU1zo0iHoSPHbXKgEaI8Phy9WGX0VF0x4rXD0OWeNiX7gdS6bnVXvovr/hvv2
-	 O11IGDkrbhaAnrHB2bi9EdB8gk0R8A09ln9hEXjAI0hRUCEOjjRbBkFHjm7DdTNpyUqGR
-	 fQMl37Dl9rOWG8Hs+2Y0vV/GfexoMntYMDtHtfBjX6bwGANI76lVcOEaPQFMmqpurznPQ
-	 V9MR2a1GLReEGEkDPX0Y2m2Ca8MgDIJrvcJZt5JHy9e9jY3r2njtX1t4/AzDSbfb3hg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797624971;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
-	b=3nsr+w7oH8e5EFJmWQzMPmhFlK7zoxHyIKbOsc0NnarL931a63aIzg9voGIQ30uA7voy
-	 EVqUPHiHEwZKCmZFd/jF35DbTdUUCs1JRawjqrCqUDg8dtDqTGBldbwfuvul0AaR0nqsa
-	 6wa/IHfH7S3jmMa0s81lvwYfAbGU3/je9lN4EeOSIGir7/P9a6mPMM+J9yIW4mZD4j2LM
-	 ipVT7d3JyEWkHEUXmlf8WsWJK4SLXMu3250GSdYNKJgGEFL7pdGfH2q+BE/duJ4SNNv9f
-	 86glLMqiUqTAiUVTcY+ZCj59Flk/mGzljTpiskACkiIk1g0CFAND0lq3DwWUWCDXzBQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 98C601F000D9;
-	Fri, 18 Dec 2026 20:16:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797624971;
-	bh=h05UR0R4o8p9lIzJ6HEXpL83m2O3a3WJCBqENtdtDW0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=iQpNiRrU4VtIdRNefrXp4++QdGthVDSiZa91JGMIzapUJCB2BEJykXT2gEsHMvxYP
-	 6Wc3LJKtaN2CFPVESwCWXuJAS794gNld5rDvgvMzty8RTc8pu05B8qEDv2fiVwG2AK
-	 mShndYEbnLWOJdv1hVhsJFdEW5+EdU9Pvujie5gQMtEoFKoxtkLB/4Z4zupZkqrKXr
-	 PVx6qMT1DOgYEJaFqjRzDMZbKboURGTTg1d6ezsdf31uWynskmjmHipIwo1pJ+DHgd
-	 ms2MC5md93ntpMUJzv0UQe+fAJHpew2MgU1WqWPwKLPhlYXzfSnbsbrDbZRIHwuvM+
-	 RDPhBWA9TVX4g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EF0B0554BD;
-	Fri, 18 Dec 2026 20:16:09 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 15:16:10 -0500
-Subject: [PATCH mt76] wifi: mt76: mt792x: queue at most one USB reset per
- binding
+	id 1xeeaf-00000003cQ5-2bDf
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 20:30:12 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f52b18e6d0so11858065ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 12:30:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=t0.technology; s=google; t=1797625809; x=1798230609; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cv84hkbRu0CPCUNmzbhnfm7lU9GxW8wyQ9JCOSYqCbc=;
+        b=JN2le6NUu39AIj8pttZBWo70PSvmbaNy9pC+4tokdgXhH35j8G6/KAiyYk0BqeDccq
+         o/6/02jyKGLsJ1U+94YtH/RGZ4QXiZsJRNYzfbYqA9fUYff3q83TExVc8AuXIsRg8faE
+         HOwOJ/Z/QREriBNbfphcFK/0j6i0MW3wVDh5VSgETSkN90z4e+jOSFuuiVYshA6O7Fvg
+         DsdEInMOmnwovtGCuL3W7wKo2btgyafaAoWJ5hOPVouU1J6h7C3wpPVVSZ/7KxfuFB/g
+         uw7Ogp1Ahklv1lEQsGSu0iBsWjY+daXAHE7ChObcAL0hdIXZMSy7D8XwMttUbFea1pci
+         qaiw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797625809; x=1798230609;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cv84hkbRu0CPCUNmzbhnfm7lU9GxW8wyQ9JCOSYqCbc=;
+        b=IGUgqjRpbJA/ozl9CzYE4eJQvu6fMLc9J1ZNvBGXyzPbIZDZ/WQ399/2ceI/FoJnt/
+         NJkUs3h1ABSqkHtLtHH7LjFzZ8nHkenUOVXzA2ncKuO1S1SceVI+bqpNVNRCESXCTeId
+         HUul8UuVtiwwt2SuFKLJd90dWccnXWXzlkzSumLTpwe90ysh0wSG2ETurkphecooQgME
+         bwpEMIj9DnctOcFZjM5/EjMv8C67DnNo6p8LlmOiSse1d3qWS8OPA9CsnPWmZpKWONWN
+         ilhZRKgEEtSHSzjQs91Bre+hTTQMUDPO/4zEvEhhZ37WsirYxsdOCx8N1Ti/oCQgo3C5
+         Kp9g==
+X-Forwarded-Encrypted: i=1; AL+hErFcgPMPHcANcu7t8VAmk7S9+mfH+s3QEQnxs+2HTRknDBLWI1ARE81K679ZfNEnVgj4rI+ahy0L0cUGKYQ4w6/x@lists.infradead.org
+X-Gm-Message-State: AB4q+uEsu4rsaaLyRsblUq9Jketl1FhiBP4hMh3jTX7f7Aez/jzQHipG
+	5qw568Y3Kj52ZC7dvzX3FX9OkDGcmZWO3Y+Gt8j+EPpRhARz89E9nZlUCG34//XUz4A=
+X-Gm-Gg: AZFdTZfzX4CfJKrR1XaOpp57NEvH+PT0dQ497fyWsQ5cSMajdRycMWcVOXftTNaVXSR
+	jSa88yeYdEI0UIE3FlUWOIsZvVYivgzMF2UWnpXUfX8pK6LqriF8cExG1WLHoMKJWIKSR+WNcQp
+	Pptkz92aMowWQIlCVahPNnAzgdxBGD4WHW5rDXcpmjrwZGrHX8kD7FYMbEMWzpVR0MCcFT2rP3m
+	hqrG+tXxrvRdF7EQsP16am+vxAqR+ZxavyEa6oxlCrE+dW0LHTuihRMdIvu5Q7gKdMxYO1fOBxJ
+	WuykZ3ZYHG5UwFOVpc6ev67yL7YyM7r9IaUKL+99kF8Ij2SIufxwKaakuE8c8Vt0Q6vWyNYvDwL
+	Cpyne1NGg3nh2vnD6k4X+uORQPFh7WUDHQK7zyRK+Ivo05vSaRDMhGZvJFBcl/NsFAunx2UNqEq
+	ItwVptw3MGCBW6+128Z9UakETfXCJnlmVCrXeqL4XfIMOwnzwSZeqH/6uTn7+T41+aIa84oSymQ
+	7TsVG6e4x4TakdBqLbRIsWnMx6dUbwPgEpakIGTZhxPxl7KV164kdqsfryjNHmPucAHCaDr7S10
+	Eet7weMvIZ8MD8GvZCb/QeCfgC8LGrunBSH2nvVInSPbAdDs9nNs4P2sd5h40EwpUDx/gsbhTrZ
+	fLRqoxKkIrnkJtw==
+X-Received: by 2002:a17:903:1a83:b0:2f4:992b:dbcf with SMTP id d9443c01a7336-2f5492754c8mr57402905ad.52.1797625808991;
+        Fri, 18 Dec 2026 12:30:08 -0800 (PST)
+Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28897025ad.22.2026.12.18.12.30.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 12:30:08 -0800 (PST)
+From: Graeme Smecher <gsmecher@t0.technology>
+To: netdev@vger.kernel.org
+Cc: bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	Magnus Karlsson <magnus.karlsson@intel.com>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	intel-wired-lan@lists.osuosl.org,
+	Joshua Washington <joshwash@google.com>,
+	Harshitha Ramamurthy <hramamurthy@google.com>,
+	Gerhard Engleder <gerhard@engleder-embedded.com>,
+	Alexander Lobakin <aleksander.lobakin@intel.com>,
+	Dima Ruinskiy <dima.ruinskiy@intel.com>,
+	Jacob Keller <jacob.e.keller@intel.com>,
+	Jeroen de Borst <jeroendb@google.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Praveen Kaligineedi <pkaligineedi@google.com>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	MD Danish Anwar <danishanwar@ti.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Meghana Malladi <m-malladi@ti.com>,
+	David Carlier <devnexen@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ankit Garg <nktgrg@google.com>,
+	Jordan Rhee <jordanrhee@google.com>,
+	Philippe Schenker <philippe.schenker@impulsing.ch>
+Subject: [PATCH net v3 7/9] tsnep: free the frame copy when XSK zero-copy XDP_TX fails
+Date: Fri, 18 Dec 2026 13:30:01 -0700
+Message-ID: <20261218202953.3275-18-gsmecher@t0.technology>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261218202953.3275-11-gsmecher@t0.technology>
+References: <20261218202953.3275-11-gsmecher@t0.technology>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-32b7c47a-v1-1-2c556564de70@proton.me>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvICJxep+ZfjQ1rhlMCeNG4L47
- +u2xzu428Ekqxicqx2yvNX0ORegUwXpFuaroI6FgWtuianD6HBUW7Dh6JPzAWNwXE8d90Q9lGz
- JMun2W17gsfoWhr+1V7xLWr83OI4PCzplZnoAAAA=
-X-Change-ID: 20261218-b4-disp-32b7c47a-ba420f829119
-To: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Bianconi <lorenzo@kernel.org>
-Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Shayne Chen <shayne.chen@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- linux-mediatek@lists.infradead.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797624969; l=6582;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=0sy7K27S9dRfRdm8mHen43mkwL3QWB87O8+0ToleyVo=;
- b=+L73ixKcEeeLTMAkCHYdkgtdIbFdVNzMyQWGUkCTW8c34SDkIX68zqJTfJmxnbpq+sLHkrjfe
- fK1debFL7Z1Bb2mmkdc4to7KWtZHLSOSWta7zk4SqxATwVlNiazygDF
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_123010_119651_86692CAB 
+X-CRM114-Status: GOOD (  10.44  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,154 +144,45 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new page
+and releases the original. If tsnep_xdp_xmit_frame_ring() then fails,
+the copy is leaked. Free it.
 
-mt792xu_reset_work() sets usb_reset_pending back to 0 after it queues
-the USB reset, so a later mt792xu_queue_usb_reset() in the same binding
-queues the work again. The chip reset's bus check makes two such calls
-when its vendor request times out. If the work runs again while the USB
-core is resetting the device, it queues that reset once more. Unbinding
-does not cancel that reset. The device is reset a second time right
-after its new probe, and so is the Bluetooth function of a combo device.
+Compile-tested only.
 
-Leave the flag set until the next probe, and in the teardown, set it
-before the work is disabled. Both callers of mt792xu_queue_usb_reset()
-mark the bus hung first, and every later register access and MCU
-command of the binding then returns at once. With or without this
-patch, a reset that the USB core drops leaves the binding hung until
-an unbind or a replug.
-
-Fixes: d23353688dd0 ("wifi: mt76: mt792x: add common USB transport reset helpers")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+Fixes: 3fc2333933fd ("tsnep: Add XDP socket zero-copy RX support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Aleksandr Loktionov <aleksandr.loktionov@intel.com>
+Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
 ---
-Test setup: a software model of the MT7921U (raw_gadget on dummy_hcd),
-under KASAN and lockdep. The mt76 directory is from the mt76 tree
-(github.com/nbd168/wireless, branch mt76) at 5b05cc15b1f4. It is built
-as modules, with and without this patch, for a 7.4-rc5 kernel from
-wireless-next at cf8d283d5db6.
+ drivers/net/ethernet/engleder/tsnep_main.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-By reading, the window on the unpatched tree is narrow: the work has
-to run between the bus check's two calls, which are a few instructions
-and one dev_warn() apart. So the runs use two lab delays, the same in
-both trees. One is 1.5 s in mt792xu_reset_on_bus_error(), between the
-failed bus check and its own call; it widens that window. The other is
-2 s at the start of mt7921u_disconnect(), so that the second run of
-the work comes before the unbind disables it. The 2 s delay stands in
-for btusb's disconnect on a combo device. The driver stays bound to
-the model for 15 s. Then the model stops answering the next chip-id
-read, all ten tries of it. A chip reset is started through debugfs at
-once. That read is the chip reset's bus check. The run goes on
-for 60 s after the chip reset is started, about 57 s after the bus
-check's vendor request times out.
-
-  unpatched, with the delays:
-    the work runs again while the first reset is in progress: two
-    queued resets, two device resets, two probes. The second reset
-    starts as the probe that the first reset caused returns, 0.03 s
-    after that probe began; no kernel report
-
-  with this patch, with the delays:
-    one queued reset, one device reset, one probe, and no reset in the
-    50 s after that probe; no kernel report
-
-  control, the model answers every request, both trees with the
-  delays:
-    the bus check passes, no reset is queued, the chip reset ends the
-    same way in both trees; no kernel report
-
-  unpatched, without the delays:
-    one queued reset, one device reset, one probe (the window was not
-    hit in this run); no kernel report
-
-The same run, with the same delays, on top of v1 of the
-mt792x-usb -EPROTO series as posted [1], without this patch: two
-resets, as above. No kernel report.
-
-The USB core skips a queued reset while the interface is unbinding or
-unbound. The second reset is not skipped: it runs after the first
-reset, once the driver is bound again.
-
-How the USB core drops the reset (by reading, not run):
-__usb_queue_reset_device() skips the reset when
-usb_lock_device_for_reset() fails: -EBUSY after 1 s without the
-device lock, -EHOSTUNREACH for a suspended device, -EINTR for an
-interface that is being unbound. A system sleep that starts right
-after the work ran is one way for that to happen: the work is on a
-freezable workqueue, and the USB core's reset work is not. Nothing asks
-for the reset again, with or without this patch, because every register
-access and MCU command of the binding stops at the hung bus first.
-
-In the mt76 tree, commit bc015c3f6723 ("wifi: mt76: mt792x: disable
-the USB reset work before the device is freed") already stops a request
-that fails after mt792xu_reset_work_cleanup() from queueing the work.
-This patch is on top of that commit. In the teardown, this patch sets
-the flag before the work is disabled, instead of clearing it after, so
-nothing clears the flag for the rest of the binding.
-
-The Fixes tag names the commit that added the clear in
-mt792xu_reset_work(). At that commit, nothing queued the work. The
-bus check's two calls came with e137e5fd245c ("wifi: mt76: mt792x: stop
-USB register access after bus hang"), which made a vendor request that
-times out queue the reset.
-
-Not tested: a real adapter, mt7925u (the code is common to both), a
-32-bit kernel, and a second interface of the device (the 2 s delay
-stands in for btusb's disconnect).
-
-[1] https://lore.kernel.org/all/20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me/
----
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 32ab9139527d..024d0989caa8 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -28,10 +28,14 @@ static void mt792xu_reset_work(struct work_struct *work)
- 		container_of(work, struct mt792x_dev, usb_reset_work);
- 	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
+diff --git a/drivers/net/ethernet/engleder/tsnep_main.c b/drivers/net/ethernet/engleder/tsnep_main.c
+index 5db04e209dc67..d25e6d7cd1ee5 100644
+--- a/drivers/net/ethernet/engleder/tsnep_main.c
++++ b/drivers/net/ethernet/engleder/tsnep_main.c
+@@ -755,6 +755,10 @@ static bool tsnep_xdp_xmit_back(struct tsnep_adapter *adapter,
  
-+	/* usb_reset_pending stays set: the device is reset at most once for
-+	 * each binding. The USB core does not cancel the interface's reset
-+	 * when the driver is unbound, so a second request could reset the
-+	 * device that is probed next. The next probe starts with the flag
-+	 * clear.
-+	 */
- 	if (usb_intf && usb_get_intfdata(usb_intf) == dev)
- 		usb_queue_reset_device(usb_intf);
--
--	atomic_set(&dev->usb_reset_pending, 0);
+ 	__netif_tx_unlock(tx_nq);
+ 
++	/* With zero-copy, xdpf is a copy: free it */
++	if (!xmit && zc)
++		xdp_return_frame(xdpf);
++
+ 	return xmit;
  }
  
- static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
-@@ -115,8 +119,8 @@ void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
- 	/* Every caller is tearing the device down. A control request that
- 	 * fails from here on must not queue the work again.
- 	 */
-+	atomic_set(&dev->usb_reset_pending, 1);
- 	disable_work_sync(&dev->usb_reset_work);
--	atomic_set(&dev->usb_reset_pending, 0);
- }
- EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
- 
-
----
-base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
-change-id: 20261218-b4-disp-32b7c47a-ba420f829119
-
-Best regards,
---  
-Bryam Vargas <hexlabsecurity@proton.me>
-
+-- 
+2.47.3
 
 
