@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54816606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBD88606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:23:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YbwpvQU9;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=Dpu/8909
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OXArAw/x;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=AqDNjrE/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PCBmFKnZEWdPWbmA93hjcmTEDQFpdXV+O7QnAJtbpjI=; b=YbwpvQU9lUTdcp
-	YiTeR/xDpxoa0kMZwYLReyt+aG+xbUDCYHb7iS24yQdrNURd8705v6sgctqYteSSwUZIeH5mZgljh
-	YG/tq14pKnhz/FRnM4X6WrmJs3cosqEX899AtKVA55p+8rpUUgrOoUBFqTEgG+T7mmDo/N3AuG2VD
-	JX6sgOQ/R/QxxLlGPL4TtfREB7+cijPvn+esvKVnHApN1ZrVZ49iXpFLjLEfAwlgpcXHQXNsIMmPY
-	3sPcYAMa7JthQvyZrsuXzHdvSxPkILRCsHOX0LtOcKc6kQhmf4tzBjEHTmmSpRKn5E7wBj/BpBTmZ
-	4sZZLOE2CYlSENDCDRtA==;
+	List-Owner; bh=VeDE/B8Yk0lA+2uKIMcfIgduYEGlEII9Kq4U3E+GSCc=; b=OXArAw/xTb5Pmn
+	NOR9Y2mhWuBUQTB39K8rdLDRmoOJ2S+SjBjsJWQ++sEoInCVKXinlltI1sNME+Tbvj2drR/Nqg+2+
+	Wvhu/2HfFdXHKbo2o/zWAHgYGQBkK/SxBBGKLzhF4CuYhzUmW/ZKr0TmBd+w9XxzySzLMFi2AlSho
+	qT0G54zIl8Ip5TIutHp/aQxwW+ape1g94srkv17opwepOzLdTR39sbsyXVWVQYCEndMm+Cwwc5E8v
+	qbmZomX86JWItsxs1F2EG6oS5wGsCeWV1geumx4nuMsfU3PmSXPXLpBxRsYsPL1m8M78GN4n4k6LM
+	cHrnkrFtbDeR1oJDALIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW33-000000028uf-37IT;
+	id 1xeW33-000000028v6-46rX;
 	Fri, 18 Dec 2026 11:22:53 +0000
 Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW1j-000000028cQ-30Ji
+	id 1xeW1v-000000028gN-3YX8
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 11:21:47 +0000
-Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so15713005e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 03:21:31 -0800 (PST)
+	Fri, 18 Dec 2026 11:21:49 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bd882d75dcso4636675e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 03:21:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797592890; x=1798197690; darn=lists.infradead.org;
+        d=pereq.eu; s=google; t=1797592902; x=1798197702; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PCBmFKnZEWdPWbmA93hjcmTEDQFpdXV+O7QnAJtbpjI=;
-        b=Dpu/8909y5mzoUDvL+PvokVMUvZfXQ4VRvrvCVttvDDFtHI1Fs72vjoAciPgM4BQj1
-         0qIPQHvED2FolukO2/yc3OyJzMCNn5depGC0kEkEk+dZPCUTMN2iqKq9FCGRsinMRkfH
-         Mthgiki65z4C0Zs9V8z8OebrwkfbMREaiah3P6hF8z8UglRh8dJGCC0Ycpf2C5UWRiYB
-         vWB7R8Vfd0xAzmuaqWTzPHRCbihN0u6I7ZeH0GoSDdoYjtcyoD3nPm4KQTBDo4Mx/KHO
-         CDlbHC7aGQZnX1WW91W7grig121M1JkisPBw/Zp9Z2H89viqxFZQXqXPIIBX5ACHI91V
-         dcOQ==
+        bh=VeDE/B8Yk0lA+2uKIMcfIgduYEGlEII9Kq4U3E+GSCc=;
+        b=AqDNjrE/GW7vBw5LS3iwDjD/27x329PJOllN+UJdCrqsGDLAqtNuXMCMLh4us3olU9
+         6Ng/WBR1pjP+4vzHiZRwTU/2mLRvR8P95Ggxtqk8wbUL0Nw6WHRl/vq0UJiGf8wLNCUo
+         qGjL9eXMUcznftzScUcApus5QYy01jC4+bjdZgBhKh3jgox/Y1QXHPHI3UvTVJruRCLR
+         ru+U80+mCk5Kwps4gBfd+Ng3gf7fSdlJ3aTrkx5yx+dPYE4ppTUwb/lOzkh6puJHGhTn
+         +QS1WD7Qnv9lCNNrejCPJpy3MCQLqf7uRNDpbzlmzoVUht0y02VMZPD5dOd2czmCTg5D
+         svPQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592890; x=1798197690;
+        d=1e100.net; s=20260707; t=1797592902; x=1798197702;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PCBmFKnZEWdPWbmA93hjcmTEDQFpdXV+O7QnAJtbpjI=;
-        b=ywviPnIUocY4634HKYE72JyCsPgxKPocooRwnE34Hbb4V6hhgAXm3ZvYPBmlq/mVzQ
-         n6Sb2LRGsTch4HIFWcL8w0WM4R27aNoN6YQpWOBgwKmyi5o5S1Wp+CitULUAgGsA5dJR
-         S081RX+Cchnoiw30+lnlgurHfWNwjjObtfGEm3UybGxugrX0qHh6hAFoPWRxv+/Qxkt9
-         G//bN1z8quZZq5q0YoBu+Hw3P0vahcbXgTSMUof0L0Iu5c233wonPpe9rDq+yIzpi3Dt
-         o1bhdXH019t5iYsrKHnzXgu4mC+TJ6fMcOntQOPfZM0P4aTC9N2q5QP7TX72ENUmyTlV
-         qFsg==
-X-Forwarded-Encrypted: i=1; AL+hErHdvGi09hnMbhmlHa3E69DDvQ6ChsZ6A31P2MltvjBBLQGmF+sQwtUKWUWOfAMC1C9dOtJZWUwkpXq88JHD/XHH@lists.infradead.org
-X-Gm-Message-State: AB4q+uGQSdqROZowRx+d8KIqpkib7WbJcSJwVRUgm9PVxcay5dmaWDOl
-	3EEMe+Stv3885dfWlqcR81H/sHpLJFgRcFSMp5c7TqM+35lqFxPx+0avT3g18NmdlWc=
-X-Gm-Gg: AZFdTZeiyx26NDlHN1aCGcUAmzYJpk+zrg/duYLXUsPTRmHyJol6f2SIniTm3yfSBwL
-	yy8KZgJPJT8ynAD7AwaEnhxxizTpgLE8uLwdaYSTA7FgN+gfHa+J3YDY5NNMwFhIlDWbA+OMujd
-	YUTVJUIisnh1mu3eu+Mi8amGgEoJ38HrZYy99CKXxsJfW3fcIneIl2BmmdmmV1aRKWO6ov7ouLH
-	QVWNsOY+wHWYG0roU8Pqu22lL+t0QFKCCp/N2OdY5BCCL1jo8IBQx1OblGwZrEXWl4M3+nR21cw
-	IpMp/FmOZxgl91JWhZAP2JcynX/0ceIzH7h6/x5Xelv7/d+PZag5iTHXvireQAI67s9Y1BXwwef
-	JSNQHCE+qkLK6FLKv4NTgMTlNiCiYj8uyfuFo9DMFoCV+itLLARTg9kfsIJDpY/GZYUXVClL+y/
-	7BqwnerQ02vXU/B/1D+kxeJq2w59yzwD3/SRAFBNfZmsUSgq4t8lqtQK8xT2M90kIpC86O0aCqT
-	3O1nYJvwHTinjm14wO5/FakpY0I+L5i3VeXV2rjKxALdJRmEFHOA4aZCQ+r8mLqWd7lPMm/Fjoa
-	2e+OwV1yoFGQvF9lpZTfT3SfA6WvAQ+PqHYJ0XE4aw==
-X-Received: by 2002:a05:600d:c:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bd9e0cea28mr72702445e9.19.1797592889718;
-        Fri, 18 Dec 2026 03:21:29 -0800 (PST)
+        bh=VeDE/B8Yk0lA+2uKIMcfIgduYEGlEII9Kq4U3E+GSCc=;
+        b=Ve0W0Le+1l1+OvAgYxV9zPd4VxtS1TeS8v2ru4RBEaG20o9ckOOpDkCDNIDW6S1eQ9
+         mUEE6VyC/uLe+F0nYyEWvUJzE4aTFb1Fb2Ntw27tH7H6KDN3/zqZy34smRcvWFY9cvBB
+         i1AmrTjcpQ6A5kFHIduIypgE1xNibN/YZqZu8OR+s8RekomY4dZ0gmksYfu+lUFRzgdf
+         Nx5Kp1ZUUbz9lG7ii7kTAU2QbaayqrHX1cl4VwtL2EDdNReuHnvAvANdeZseUmBJjnhQ
+         KKWSUFiEUKTMHb1FwRPWn6EPoU/+xkL0YpRrQi/cRK2tgHZqbpiRBcoNgTfeblfiK9Oy
+         vVpA==
+X-Forwarded-Encrypted: i=1; AL+hErF9Pz13qsCoECE4qm5MFuMonPuINCjKre8AV3SLBL7KlDrvLio3ALA42YDNoOb5viVrhrApMfP68id8ZNZ0zYm4@lists.infradead.org
+X-Gm-Message-State: AB4q+uFYFNStuYcJMly2/vCY4L9nSe0UGglE4v3tXlyNFTMio3YH8iWG
+	B/C5U8U1XMVrEZiMWWWenY+WhW1Ftjnhn56QyAq2ECmbZHNWC7DJfrC5cTGhI9OPPc8=
+X-Gm-Gg: AZFdTZeWenbDu2OIPaiInla4xjKsO/1whDGhHV48yk69rXZZqItdbrApl3LDwXI8HAM
+	rFp9mJRZJl2Z/LgKHRqCjUnRLHI8U2Uab1kNP68p6UtrSBezMQO7NgLxT550jas+bne20k1Kaet
+	xIo7ut6wc/Mj4loEK0u5zwk4Ag37fDzJ6AtbMmgzX06hp84rS6zIixvKkyIs9L60XPNOwPx8y9O
+	LiNRTH9lx4Ub6007PM+41MDuCX5HbzNbCFte9BNy2AeSo9ICrNUgTI+K/GGj6Fgk59JzV7Mu5gL
+	YIkoUSbwxyBI3VOXAmDLz+hCar19gwldMkIo09/F9znXOjOa8Yw8V+ECJJa2ZFC1HtKep420QVT
+	9oLh20N5mVcb7c+dDip0Pp9DxQaeq/amokosq9sa8QOWSjz4YJaaqm9wqI7DFsYeVys7gr9enx5
+	UNAwr33srBvoCNXKof6i252AT88wIyXiPwCDrLokhlxAMkysnSBrqRIyPXzdU6eN6xY7YnLs2zn
+	CXYblAedeOzSY7Y+ve46k2yIJUUtvr3sGD0uNQRfZuTE6ZB3B/LJcGfvj5x7UzowiLBRaRIyYfH
+	BWSC0SiPkI+MLuY51AWZ4Xcn1fGLfmAlSHzsfAiU5g==
+X-Received: by 2002:a05:600c:2d2:b0:4bd:912e:4f43 with SMTP id 5b1f17b1804b1-4bd98fec4a5mr103954215e9.4.1797592901809;
+        Fri, 18 Dec 2026 03:21:41 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eba2ea9c6asm12307982f8f.18.2026.12.18.03.21.28
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm20240493f8f.7.2026.12.18.03.21.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:21:29 -0800 (PST)
+        Fri, 18 Dec 2026 03:21:41 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 18 Dec 2026 14:21:03 +0300
-Subject: [PATCH 1/5] KVM: arm64: vgic-its: Reset ->vgic_its_base on error
- path
+Date: Fri, 18 Dec 2026 14:21:07 +0300
+Subject: [PATCH 5/5] KVM: arm64: vgic-v5: Read the VM id after the init
+ check when saving ISTs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vgic-setup-v1-1-b4fac7ab895f@pereq.eu>
+Message-Id: <20261218-vgic-setup-v1-5-b4fac7ab895f@pereq.eu>
 References: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 In-Reply-To: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -102,8 +102,8 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_032137_510009_0873C99A 
-X-CRM114-Status: GOOD (  10.83  )
+X-CRM114-CacheID: sfid-20261218_032143_971772_97F9369C 
+X-CRM114-Status: GOOD (  12.96  )
 X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,29 +123,47 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The ->vgic_its_base address is supposed to be VGIC_ADDR_UNDEF until
-we have a usable ITS device.  Reset it back to VGIC_ADDR_UNDEF if there
-was an error during setup.
+This is a correctness fix and not a real life fix.
 
-Fixes: 30e1b684f0af ("KVM: arm/arm64: Register ITS iodev when setting base address")
+The vgic_v5_irs_save_ists() function has a race condition because it
+reads the VM id before it takes kvm->lock and config_lock and checks
+vgic_initialized().  A VMM could race KVM_GET_DEVICE_ATTR against
+setting KVM_DEV_ARM_VGIC_CTRL_INIT.  The vm_id would be read as 0xffff,
+but then the other thread finishes the init and vgic_initialized()
+returns true.
+
+A VMM which does this gets what it deserves.  But the bug is also easy
+to fix by only reading the vm_id after the vgic_initialized() check has
+passed.
+
+Fixes: f9846846c4df ("KVM: arm64: gic-v5: Implement save/restore mechanisms for ISTs")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- arch/arm64/kvm/vgic/vgic-its.c | 2 ++
- 1 file changed, 2 insertions(+)
+ arch/arm64/kvm/vgic/vgic-v5.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-its.c b/arch/arm64/kvm/vgic/vgic-its.c
-index fb6be8d74f21..68727c091db5 100644
---- a/arch/arm64/kvm/vgic/vgic-its.c
-+++ b/arch/arm64/kvm/vgic/vgic-its.c
-@@ -1905,6 +1905,8 @@ static int vgic_register_its_iodev(struct kvm *kvm, struct vgic_its *its,
- 	iodev->its = its;
- 	ret = kvm_io_bus_register_dev(kvm, KVM_MMIO_BUS, iodev->base_addr,
- 				      KVM_VGIC_V3_ITS_SIZE, &iodev->dev);
-+	if (ret)
-+		its->vgic_its_base = VGIC_ADDR_UNDEF;
- out:
- 	mutex_unlock(&kvm->slots_lock);
+diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
+index 91810fbd99af..a7604256fe80 100644
+--- a/arch/arm64/kvm/vgic/vgic-v5.c
++++ b/arch/arm64/kvm/vgic/vgic-v5.c
+@@ -1388,7 +1388,7 @@ static int vgic_v5_validate_ist_attr(struct kvm *kvm,
+ int vgic_v5_irs_save_ists(struct kvm *kvm, struct kvm_device_attr *attr)
+ {
+ 	struct kvm_vgic_v5_ist ist_attr;
+-	u16 vm_id = vgic_v5_vm_id(kvm);
++	u16 vm_id;
+ 	u32 statusr;
+ 	int ret = 0;
  
+@@ -1406,6 +1406,8 @@ int vgic_v5_irs_save_ists(struct kvm *kvm, struct kvm_device_attr *attr)
+ 		goto out_unlock;
+ 	}
+ 
++	vm_id = vgic_v5_vm_id(kvm);
++
+ 	ret = vgic_v5_copy_ist_attr(attr, &ist_attr);
+ 	if (ret)
+ 		goto out_unlock;
 
 -- 
 2.53.0
