@@ -2,64 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF6B606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:55:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0B54606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A9IfNoo9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W9m5lCaZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tEHkTnrf;
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BsIcEdTf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:References:In-Reply-To:Subject:CC:To:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=s3BZ9lOMeKdYWDVu9zm+/KBMIm1oUGtU3RHAYWUQBgo=; b=A9IfNoo9svIXgZ
-	9rJ4floMUAkkVjnLMYW0ZyBNqcKN4dfdgPYM7MQkJMVfFnl/C9vtxJt1i5rTuYFfelNRL1/cNL6QV
-	u75qCG80OibOjpHRcH05ZHVgCABN/qb1s0tiMQFZHIQ3vmusiMRWEYfN+MguEx38iKHKPOXMVTg5/
-	TraV2iHn/4AwOHwJvVpMSn4apXXXFDKseHZ7yyozYxEREZHMxAMzlg/gd1xnzx8OM0heMaT5xE3lw
-	FArg/7lTxKnpDfexjUUBZvjrMl0hxTmGD+hIrAnp18L19NgQRR0sXQcilg5NrzVTWS6VbGiqetiv3
-	iV/VizgTRUZNOUAbaA3Q==;
+	List-Owner; bh=BNr9Zs39v7MykjttJozyDZ5g9LPgS33JrGNbMU5enew=; b=tEHkTnrfejY34J
+	EDgbzAhVSlNKpyDShfolMRT1vonJAoj4MBojDEYSYxhk3bv7UXcCbdO3QgCU4b/NnaVvY3k4eo8CL
+	mUYUnwJN5U1X/QGLIjpJLD/2efTTaPkxiedsKJD9/v2tSmLVSFohTWp80cR1O1iWog5IlEqPawex2
+	Xz9msirLEsAUX7rVykjbrqsLh7WnONJo0gAFodXvMbHBuXOIJ3Nw8KmC7h9OfuH9V+QQ8a4cA6lnq
+	OjzExAvIGqmTiZizB054lKub7ZqBxLdndralKldVDxlXYpTApymsgdJa9jGZRjwc85LnLJiWLtXI6
+	VJsKKkKvhuyZ4lGqeiRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaIG-000000030d8-2PqZ;
-	Fri, 18 Dec 2026 15:54:52 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeaJI-000000030pr-38sU;
+	Fri, 18 Dec 2026 15:55:56 +0000
+Received: from smtprelay0013.hostedemail.com ([216.40.44.13] helo=relay.hostedemail.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaIF-000000030cV-12ok
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 15:54:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 967566204C;
-	Fri, 18 Dec 2026 15:54:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394C01F000DB;
-	Fri, 18 Dec 2026 15:54:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797609290;
-	bh=s3BZ9lOMeKdYWDVu9zm+/KBMIm1oUGtU3RHAYWUQBgo=;
-	h=Date:From:To:CC:Subject:In-Reply-To:References;
-	b=W9m5lCaZfKaIWqGZVdxUpi1sIhmh00QnUJaPspkfxTCctamgwayHsZacIoVutdKiK
-	 tlxVV6ldAuMLL93CdCzJErcSF0tygrSGaw3s8G2hc8F4FJiDj9KVBwuC8y0MVmqcUj
-	 Hjh1VH12u9BzO5p9CM1AbYKENRLVFUiC1edquHDR4lWVnDNN+1NfKYOeagPmTkFUyo
-	 JEBUGSCtnFcMbyFndmJilwTYIW3jvzC4SwedbYnfJAqQxhnKEVqLC7qxOBZOhaN8FJ
-	 dhpPtM/zwLiu5YbbZfBOtGekXgecr1qJkGVWB9foNElEnbmvpgHkAA6LPHuec3i+zK
-	 /6NUgSYc/IF5A==
-Date: Fri, 18 Dec 2026 07:54:50 -0800
-From: Kees Cook <kees@kernel.org>
-To: Will Deacon <will@kernel.org>
-CC: Oleg Nesterov <oleg@redhat.com>, Zhao Gongyi <zhaogongyi@bytedance.com>,
- catalin.marinas@arm.com, mark.rutland@arm.com, ruanjinjie@huawei.com,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v2=5D_arm64=3A_ptrace=3A_don=27t_w?=
- =?US-ASCII?Q?arn_on_missing_siginfo_in_a_group-stop?=
-User-Agent: K-9 Mail for Android
-In-Reply-To: <avcQv3CPk4uxPl70@willie-the-truck>
-References: <20261023110710.10145-1-zhaogongyi@bytedance.com> <attf9KALBQyOGyco@redhat.com> <aus7mMS4tXAzPCSi@willie-the-truck> <avHN-qWRu--arO8a@redhat.com> <avcQv3CPk4uxPl70@willie-the-truck>
-Message-ID: <9C2678CA-2441-486C-A369-F1A61F567709@kernel.org>
+	id 1xeaJG-000000030pR-1d0d;
+	Fri, 18 Dec 2026 15:55:55 +0000
+Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id D5CDF1C4213;
+	Fri, 18 Dec 2026 15:55:51 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 70F9B2002D;
+	Fri, 18 Dec 2026 15:55:49 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:55:48 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: sashiko-bot@kernel.org
+Cc: sashiko-reviews@lists.linux.dev, "Torra Sowmya" <sowmyatorra@gmail.com>,
+ linux-trace-kernel@vger.kernel.org, kuba@kernel.org,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] wifi: mt7601u: remove unused trace events
+Message-ID: <20261218105548.20ea5256@gandalf.local.home>
+In-Reply-To: <sashiko-outbox-276864@kernel.org>
+References: <20261218065156.5637-1-sowmyatorra@gmail.com>
+	<sashiko-outbox-276864@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Queue-Id: 70F9B2002D
+X-Stat-Signature: 5pe91u6jumgywpjw1px4u81oujrw1xir
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_SANE_2 autolearn=unavailable
+	autolearn_force=no version=4.0.1
+X-Rspamd-Server: rspamout03
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+xKPk72FCrs8H0KpIH5JMmzNgkWnrPnX0=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=BNr9Zs39v7MykjttJozyDZ5g9LPgS33JrGNbMU5enew=; b=BsIcEdTfuEmlu6vdBuZKMNk+kbfDVllMkoUiy6rnxOgsyrnE/D3UYRz+eyDmdwsFRCJdXq/Cj6zvLktyoAo4187BGUkSggy/iRkcxw0bZtntViQzdYPjjTiP5IR5XmYNlE2oAghdbyVnSVlKTceeRndVND1VCd42EWfJiicrBk0=
+X-HE-Tag: 1797609349-975018
+X-HE-Meta: U2FsdGVkX1++95LN8s3VQ0g7Eb8L1gqSTwMmNP/fMk0k8g7lOWN4bQcobJEhXlKg7PCS2M1zBGsMIJAHVKFBfnN3tfmpdHwQEsYajIqrw58XlkT8ERNswaibBv7j66ZH2BrS/QfNet0a1kkIns8v638TIPjhLG2oNrq8NIkLvDVRn3tvdpZ8OlI7bLOAeVh2mGpfR+5czksXiYbvrk0j49JJK3aogCzrQRY+AA2whLoxe1sMJqAw0s5kSUAmET0pdkWT6nJu3EkFdToUK5lIa9tVO3cQwlUZfQ9m/emLegANGcLyjkXNKa/LoKu84AnDIkoMcfx6jsVhkdPQ2JqR3KjLY8RQzZMO
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_075554_524716_AEF4EA40 
+X-CRM114-Status: GOOD (  10.84  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,49 +77,29 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 13, 2026 at 01:29:35PM +0000, Will Deacon wrote:
-> On Mon, Nov 09, 2026 at 02:43:22PM +0100, Oleg Nesterov wrote:
-> > To me the problem looks minor (security wise)=2E Yes, a malicious debu=
-gger can
-> > fool seccomp=2E So what? What is the real problem from the scurity per=
-spective?
->=20
-> I think the security rationale probably goes back to a5cd110cb836
-> ("arm64/ptrace: run seccomp after ptrace") so you'd need to ask Kees!
+On Fri, 18 Dec 2026 07:02:42 +0000
+sashiko-bot@kernel.org wrote:
 
-Hello! :) The tracer is usually inside the sandbox, too=2E If a filter all=
-ows
-ptrace(), any process in there can fork a child, trace it, and change
-the child's syscall after seccomp has let it through=2E The filter then
-doesn't stop anything=2E Before v4=2E8, sandboxes had to forbid ptrace() f=
-or
-that reason=2E
+> [Severity: Low]
+> Should the Fixes: tag be dropped here?  Removing unused trace events is a
+> cleanup rather than a bug fix, and carrying a Fixes: tag in wireless
+> queues the patch for automated -stable backporting.  Commit c869f77d6abb
+> ("add mt7601u driver") is already referenced in the commit message body.
 
-Since then, they don't: Docker's default profile allows ptrace() from
-v4=2E8 on, and names the x86 version of this fix as the reason[1]=2E It al=
-so
-checks the first argument of clone() and socket(), which is what a tracer
-could still change on arm64, so containers could get around those checks=
-=2E
+Sashiko needs to be updated because tracepoints take up memory when
+compiled in and never used. On small memory systems, this makes a
+difference. Individually they may not take up much, but as a whole they do.
 
-(Our own docs still have the warning from before v4=2E8=2E I'll send a fix=
-=2E)
+I personally recommend adding the Fixes tag for removing of unused
+tracepoints because it tells you where they started wasting memory. If a
+subsystem doesn't want the Fixes tag then they are free to remove it. But
+as the tracing maintainer, I strongly suggest keeping it.
 
-[1] https://github=2Ecom/moby/moby/commit/1124543ca8071074a537a15db251af46=
-a5189907
+Soon I'll be removing the UT=1 make option which triggers a warning when
+there are unused tracepoints and make it warn on all builds.
 
--Kees
-
---=20
-Kees Cook
-
---=20
-Kees Cook
+-- Steve
 
