@@ -2,99 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A00C606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 17:06:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99BE6606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 17:09:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=q9cGbkwG;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=DGSGFgDB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g4Jx6+bF;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lxQFsLNB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=fJh9jPBYlV/kgku2zZOJJGQX6mKQWPTQUk0/WZTWVF8=; b=q9cGbkwGHFOEePQTjL5Tbwc/2G
-	udREUGDcZUNxCG3slCm6J13Sxdk8oSkZD9JuRVHnxcNBWyZtc4cA4MhH8obKbVdY1CIKY7wDjQCN/
-	G0RtcRUr4cj7uRDduH/Y/hCuuHpTHtbRuAdCE6uAs2KPXmCjojcIgd/a42gV12OD3kx+v5ARWVI2G
-	VP++jIx+6whJ1L378IeFpoclOJxv/ZejNxSHgOSCUQcAcEyZ9FZ5hzgQxaXr8AkseYhw60Vb61g79
-	B89CmDgzmC+NMaEbZ1t9tqCjIm7dnhdSc+07JKkUeijdUJzc73OnvUfZVJU1YmAuZXcs/aZMT+loy
-	FQgG7q0Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=llIJ3KkO+3x7Zjd9M5g+Q1qRBr94RZTnGefU3yK4/8o=; b=g4Jx6+bF0LuA7w
+	YVdXiI8CNdPKXbRksLjs9jgoFxYCS17vwHV0fkpBNcjPx76eCL0zzIC8rmPnxhKDqxiKcK1gfLFgS
+	W/vZw0ICH8Ti6ISoDH99jVkvkLkYTh5inmbF2hhe3s3fsZ2xo8BZOTgUk5ZvfLQt3S5faYP4VHbPf
+	pcUZ7bPy3efYoh76CwF6vLSMh48qR6M/HNa9M0gOw2R9ftyjG7NYK/CQ5SGvmE00E37LOZm59zosX
+	DMkPhw8VVggYz2Xn7eBdWwXoEnHFPDt1EVpGcnj3xW2XU52+TV84FxTR6uPZgZLShiihyY/X3v7H+
+	0o2mCNIAK/EZnAsjl6RQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xebPJ-00000003Ezk-27Si;
-	Fri, 18 Dec 2026 17:06:13 +0000
-Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
+	id 1xebSK-00000003FKN-0lME;
+	Fri, 18 Dec 2026 17:09:20 +0000
+Received: from mail-pl1-x62e.google.com ([2607:f8b0:4864:20::62e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xebPG-00000003Eyr-1rRo
+	id 1xebSH-00000003FIV-08O7
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 17:06:12 +0000
-Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1bd2ee5cfbdso3022215c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 09:06:09 -0800 (PST)
+	Fri, 18 Dec 2026 17:09:19 +0000
+Received: by mail-pl1-x62e.google.com with SMTP id d9443c01a7336-2f52b18e736so14523895ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 09:09:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797613755; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Ox2bzUplEfVUlcmr7jPapdYOSQchZd64xFwGjhKH1eE5kWsNugpRMFNFTe52WkcYF2
+         0dDrkWt6g8QTFLVp+anoo2H4hhGGtBUbTc+FHq2bU5YxKW5R+IvvUeCxJqTOqGgDsN/N
+         ktOeXdxIndKu+6Ug0TEP4a9GhwU9l1usTkC8C9I3/02yjN19SVYx5dtafYbzaTVt7NSS
+         hHS8BU7gwkj9XRKLm33D5k5wp59912o8aiK+1QL3x3UdpxtkEtPbzRWvuM8V0DtHzc6x
+         NcRfYC/TnnEBziliwGFioywuo6hxlP8BH3e6ZcMB8HJ0zlncDHh2X8YqrKrSQgfGo/SK
+         jKMw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=llIJ3KkO+3x7Zjd9M5g+Q1qRBr94RZTnGefU3yK4/8o=;
+        fh=CeTsCJvMEWE92D+qFvC+vAv4MYVst5sn/i8/M7BLAHI=;
+        b=P7rmGcRRtFRMtlG5OM4Q4741BFrs25cZbRixyENbo73O+dz3YhWx668LoYKL5dXqfJ
+         9xBd62ZRhDGzql4XfdokPuJbB3Gpc0iZU/n0188ADDR6ydGy7aEibdxgwaBAi/RLk681
+         h51084jtex4K9yI1BpW6vpJhFxkMbYEXsk3BfjB6cYpTLYtiXb0PUc4kZvJCw7998YBc
+         lnLM3EFDpN48c5j6dBwFHjitYHG1yX9hPPs7R1zy1vilIziGcGb+QktgA6Xw6jtp7uAo
+         DtNg+C6HesxGEPiufK9mK2Ffxyy5mBB3mx1en98GhpXJp10feG01XCmn6/BstBNRNn2p
+         eeNg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797613569; x=1798218369; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fJh9jPBYlV/kgku2zZOJJGQX6mKQWPTQUk0/WZTWVF8=;
-        b=DGSGFgDBw6nWRVxziQfs7YhbB2D1b6vb5ByWmnNh2kdADCiIIoqPpyEDLm/ZFAwBbv
-         bRpRhE35nGgiRER+Njdv/zwu12fWGZYu4WK8wbpz74vtLK3iXF5Y8o2RxmHa1rhXBELm
-         fx/XIJZaIaMaWdLuBz+zeoHLTY42/YuOoMTKY=
+        d=gmail.com; s=20260707; t=1797613755; x=1798218555; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=llIJ3KkO+3x7Zjd9M5g+Q1qRBr94RZTnGefU3yK4/8o=;
+        b=lxQFsLNBGWQfd/p0If4ATgrmxYMsj5f8689W4nksBBQe1aKE+vUyoGToJ/z08pgNrc
+         xCPEFgBlvT8TodMrz4yK/x6EV3klrYFD5C4OjrOeczcfyacnosWdvrT6HtJl99aBTDOT
+         jp+VUCc7+aQHYt28D4Rzp7Hcub3wHe3B4GZWInQ3atD5Y4CRNknY+Uu7lXXD9X2CDugV
+         Wr1+CVCFDieeIjFYN7I9bT7cWm5iPKnU9hOltHcVf+A7x+8mQNRrMUgo19Vcx3mHo3hO
+         BeFkA9R++zrYhdOvArndzczR9GnzmQgIZdI1D8PrQPBJc7E1C/zNOqOrrV0YKcXJD0La
+         /NjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797613569; x=1798218369;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fJh9jPBYlV/kgku2zZOJJGQX6mKQWPTQUk0/WZTWVF8=;
-        b=YamX721b78nsdyzo0usbLN3VusZUFOCYwGWQ4rv0kC7ZZ41+M8I7U7Uf2h13IiW0iR
-         gXDWEAVGp9tpFzzqWHHt2tIIDKA54MzjZEykIpykWvGX69VDygyl1si98xL7l/70grtU
-         r0CBjlhz3J5EPhCcfyPWg9/MEi7cX3tpHDZvXwiq6ARbHdfcGl8RdfGAahZmeM4wb7uS
-         cvSLkC012d/T7w2igxy6heW+F5ZZD8L+eboVVWDS5n24wsH2Aq81u2ZEPGJnyb9pv0lO
-         GEYH53S3HY4nVE2d/n66fx5ty6zJ5ZHX/fwOaGf04QUZF2b3u1ztkZ4V1i7p4TDS1UaQ
-         p9Ng==
-X-Forwarded-Encrypted: i=1; AL+hErH0mqgOilczHcZR/5hrTF1y0JozbwmwovHwlaIGXybjfM5Te3c+s8ZRtQv89a/wBN/D4roaL/koG3qXg9jHtJOI@lists.infradead.org
-X-Gm-Message-State: AB4q+uE+Mrxk79L2RRzIJj8le8KJINQKLqXgGrF9qCotuL5aKmHku0Ws
-	MdYEAVY6l0v336Dmt/KLTwf35rt9PtfTFj52qK1qlbfi7kNpho/nA3DTrLlUeid23A==
-X-Gm-Gg: AZFdTZfMFKOOkcav6pgW0Hdo00vPiI9Jhdwmhj83HM0pDoz0Yy1WUOYmnCIaDjFPDGH
-	sCQTPsp5yeSIgUoHH1R+G1tMqUxuFnfoOOy7cCHE22ROFW9U1XNjekKi+RGeVyqwRFbAmdDl6er
-	FoatR4nyyAKCXNoV1pwM13VXcevcb98yl4n5MnErgMgTOSJNg+RqW38LjYJC6kdyZ+hRW26s0CZ
-	1UDw7e/sZjAeJFyWdUm1tGJ6kVwfugsw+r7jQz1UxxPJv6+Rwh3Euf+WuhvcqhJZ+xS+L8a7NQ5
-	Ip/0ec0YkvNnT3orbv2Iu/CTTCPXn6AIfqkApC238jjAJ4SciW95xjwuckOQd/7rFRG8cOexM/h
-	JqH54eKeeSfo2PJZWSD+ZbdEA/Cca2RxyHPb1N+QvJHgAvIAPqBgcmleeMXj0HZ1/6NuLbLriHP
-	kOx/aiLSOZ5u7wdlnUtH6hkJ5qlfT/6G23kO3dVIhe5dnKW4gZ1I9qNxnEeJnOgK7xQCo/+lyyo
-	ddF+BLT58gFx1sjIZO8NhCKfp/zFtcTly6DpuRK+wVWPZNahErN/GOvejmWd4qvWKkZwPanq/HJ
-	TgFPdJ1JaQnU3sys2Qa0ICIzufWLJYP8MGEq96Jq6RKXmR0gW41hxZX+AXNB65l69zN2ResbZvZ
-	O9D6dquKPcxA0bA==
-X-Received: by 2002:a05:7023:c9d0:10b0:1bb:8e57:ef0d with SMTP id a92af1059eb24-1bc0a40ceb9mr6027305c88.8.1797613568977;
-        Fri, 18 Dec 2026 09:06:08 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:e8a:679b:13ee:ac57])
-        by smtp.gmail.com with UTF8SMTPSA id a92af1059eb24-1b7841bdb5csm27383161c88.9.2026.12.18.09.06.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 09:06:08 -0800 (PST)
-Date: Fri, 18 Dec 2026 09:06:06 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	google-soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MAINTAINERS: add google-soc mailing list
-Message-ID: <ayVn_tMn2vUQ8Z0C@google.com>
-References: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+        d=1e100.net; s=20260707; t=1797613755; x=1798218555;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=llIJ3KkO+3x7Zjd9M5g+Q1qRBr94RZTnGefU3yK4/8o=;
+        b=Kc03vryKcwoH6TFGTKVDhw1OfCP3WeinF+JMAfdUEjlCDmuWsR4rdK2em/SaGanKcj
+         wzBLtStwfEWtJ1hhOrkzqKMvdPn3SFRiFJf4wl+DE1JYVWxMFN7yTT3IhMFbgI2Vtm1E
+         MdBxMFqJkUqTSLu5Vgnrp4U39d2lTinBh1vMc3IEVl6vLnEBVPpXoPRDTd+r6+4Gz9eo
+         UVk60z/Xq9B+DMIMqw0g1SYB3WRliXabX+3Pm/wxCazF9KQbKsVyk7K2h3rOYwASTYPp
+         vLN2TdArH//v9a3aamWaZkLTvXy6CoR/IRlVCsWCRO4VFaYVjVtPlQ30CBcg9yxfzX4F
+         stMQ==
+X-Forwarded-Encrypted: i=1; AL+hErEPqyxUJqU7QPV9Lq6YOFk0ojhCTHOiAEuevEu0PFQ/h48x43FEZkFAHCsYv0FZ+NhzWFo/OjARORxt565Ds/Ho@lists.infradead.org
+X-Gm-Message-State: AB4q+uHu4VOrRCNn2b64Zwr5WvmNK1UmMDV99UjFKzDlsuq0bOWVVTVy
+	QLhHj/hC8dlEM/gsqLI7fawSO0qi0KkNbUXE86ofTeVdvbPMWPkXnsjFeQLlBpTQzQK7GHTM959
+	cLtp/oQWjXEtTLtJ5JwwRhUsO4DuwCgw=
+X-Gm-Gg: AZFdTZcKSDNBDYfZu1Sn+iG9MGI1VHZ/POtll53LS2qt533pug+KWOUuac7Y+/fognK
+	0RCjs9QFCu0SDpBqn24VbOJ0xnALG87mcm7p5ntYKuAsyKzZCNorXpmHNEG1xguQNyVgv1R0Zn7
+	ZM8v+5lRoTisShrC4Izj5u/RJ92YK80bLX2ZCP85PzIzENDjmOjjcMSg7eS5GOJbgIkYhyCn8Iu
+	ldSVGHhHNr9KmXOGGtAYmYFkuECFExpsx5+T4O/WFVlHAXQBsOMb3mzthkvgpLRSrXT/2zK/ZRd
+	BRgwhrN75FLeR/YEiii7lgiUtPcoQ9AyJFsYXkaNo1LTsGYjUttih3cc+x7Jhd+7ThK8ojdDuIQ
+	0m27UyqehVCdQSRAEOxmGmV1iodNMMXXSvV4O+eYNa/Ji1P8806AhQJzvhChlzcMTvLxTKmm9SF
+	HeI+C152k9nZXMTiKUbli7LmqnKWFciIvCxB6wKDLEaOwtq+uFY7k2oxNakuE+Hsi+hE0y+dM=
+X-Received: by 2002:a17:903:2a8e:b0:2f0:45a7:5d10 with SMTP id
+ d9443c01a7336-2f548897a44mr54228685ad.8.1797613755399; Fri, 18 Dec 2026
+ 09:09:15 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org>
+References: <20261218100350.1485761-1-stefano.r@variscite.com> <ayVVE-caCJdOhiLk@SMW015318>
+In-Reply-To: <ayVVE-caCJdOhiLk@SMW015318>
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+Date: Fri, 18 Dec 2026 18:08:58 +0100
+X-Gm-Features: Aa3M54oNpRpOsTz5wFpQxjir3dWqkHBzpm6AZDG-LBfhBmEY9q2JnEa6F9Y8ZdM
+Message-ID: <CAK+owogFSL_JbW=-YuEfF+XWbALa8EV+XbUOfOyRL-595cQwZA@mail.gmail.com>
+Subject: Re: [PATCH v1 1/1] arm64: dts: imx95-var-dart-sonata: Fix TPM reset
+ GPIO polarity
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Frank Li <Frank.Li@nxp.com>, linux-kernel@vger.kernel.org, 
+	devicetree@vger.kernel.org, imx@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, pierluigi.p@variscite.com, 
+	natasha.k@variscite.com, Stefano Radaelli <stefano.r@variscite.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_090610_518707_B849EA73 
-X-CRM114-Status: GOOD (  19.80  )
-X-Spam-Score: -3.0 (---)
+X-CRM114-CacheID: sfid-20261218_090918_544558_A9F90DA4 
+X-CRM114-Status: UNSURE (   8.84  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,66 +125,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 03:46:45PM +0000, André Draszik wrote:
-> A dedicated mailing list for Google Tensor SoC development is now
-> available at google-soc@lists.linux.dev, archived at
-> https://lore.kernel.org/google-soc.
-> 
-> Add google-soc@lists.linux.dev to the GOOGLE TENSOR SoC SUPPORT entry
-> alongside the existing lists.
-> 
-> Signed-off-by: André Draszik <andre.draszik@linaro.org>
-> ---
->  MAINTAINERS | 1 +
->  1 file changed, 1 insertion(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 08f70fe7acaa..409e4e1b0fe7 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -11595,6 +11595,7 @@ GOOGLE TENSOR SoC SUPPORT
->  M:	Peter Griffin <peter.griffin@linaro.org>
->  R:	André Draszik <andre.draszik@linaro.org>
->  R:	Tudor Ambarus <tudor.ambarus@linaro.org>
-> +L:	google-soc@lists.linux.dev
->  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
->  L:	linux-samsung-soc@vger.kernel.org
+On Fri, Dec 18, 2026 at 4:45=E2=80=AFPM Frank Li <Frank.li@oss.nxp.com> wro=
+te:
 
-Since we'll have two soc lists (Samsung and Google), does that mean it
-doesn't really matter if Google SoC stuff all goes to both, even though
-there's a pretty distinct line between "Tensor built on Samsung designs"
-and "Tensor built on Google designs" SoCs (and therefore drivers, DTs,
-etc)?
+>
+> Is it critical for v7.5?
+>
+> Frank
+>
 
-As a developer of "Google SoC" stuff, I don't care -- I probably want to
-see both. But I wonder if a developer/maintainer of "Samsung SoC" stuff
-would think differently about the non-Samsung-Tensor work.
+Hi Frank,
 
-Or maybe I'm thinking too hard. Information overload is the default, and
-everyone always has to apply their own filtering (manual or automated)
-regardless.
+Yes, please. This fixes a regression introduced in v7.4 by
+commit 95ae1ad34565 ("tpm: tis_i2c: Deassert optional reset line
+before probing").
 
-If we did care though, I suppose we'd want to split the MAINTAINERS
-entries.
+Without this fix, the TPM is held in reset and fails to probe,
+making it completely unusable on the DART-MX95 with the Sonata
+carrier board.
 
-Brian
-
->  S:	Maintained
-> 
-> ---
-> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> change-id: 20261218-google-soc-list-dd95a929a40f
-> 
-> Best regards,
-> --  
-> André Draszik <andre.draszik@linaro.org>
-> 
+Thanks,
+Stefano
 
