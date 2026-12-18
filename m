@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70EA8606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E8C9606A332
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n/6uHhlA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MA6UdKmo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qePIK/lA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EsEaDfUG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=npO3w6N39UzOd9TRiX6XNLvX/OJtKOW11YNfdd1RsO0=; b=n/6uHhlAPJd3fpHAgE6M+Rq3rh
-	t8yIea3ZY0ndXI52sjmuh5z/tL5I5U1rhOUO2FfS/2IBKAHu29cWqjjgizwToJoMoA3rmrObez0xL
-	RWS6bxP5dMd+7nbWvpeXcPDn+uA377+QMqtcWTIASP1zhhUwK6iwqYcn9TLq6WzF0aLDYOz0KKzDn
-	V+5M/YqKlvyyC4cXGMSawX/aOKeLA+Ht8Be8QmX1AoD1HDZQ/Is5yyFVvZ6mgIyRmYrBrigrhZNx5
-	WASZyFT5CQTMnyhe8yVSyMkwOnnOktEUp7B+xRS8gAYqUxubyU2BGQzWSyNEhwiB/jnjriMLRjjIE
-	idXEownw==;
+	bh=lzeeb70JU/58PSgvF/r+GHDnfSGjY3n1L2eFgdyU3gM=; b=qePIK/lAdHCKrGYEZEuyf4Nxyo
+	E6+IFMr3P4fP2RCEy5tANHrktXtBq1Ydwn0/ZwYOsL/OsRL0BiDnF56qNuSTIp8nEOuncPnVHz3L1
+	UyDUQYnr79G184F+2G7DLGaE+cBsbLYuoOy+8KbvHeHSptlt7ZmeCJ3V6QcpJiyC+yqWkeCW29NrQ
+	UtFsi7Zoo51Ix0Fqij/DaGgLgV5nU+/0yGmrwOJ72sOWt2MJv5XnJvlMbBvOSQJI7qw3klQQWCl9A
+	RA+TxXRjy0ToAkIjJZ1QWShu1Se6jQFbiW9Q22O+Qp+Kf9uzwqoVmbFvZiEPZOYJunR7KSkkukeAm
+	dwA4Rq4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYK9-00000002e3A-1yya;
-	Fri, 18 Dec 2026 13:48:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeYK8-00000002e0S-0sVG;
+	Fri, 18 Dec 2026 13:48:40 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJZ-00000002dWr-2uTD;
-	Fri, 18 Dec 2026 13:48:05 +0000
+	id 1xeYJX-00000002dTL-2MMH;
+	Fri, 18 Dec 2026 13:48:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 69665404FF;
-	Fri, 18 Dec 2026 13:48:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E736B414FD;
+	Fri, 18 Dec 2026 13:48:02 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797601685;
-	b=UMO/lABeIQbNKRAYrXVnPVv2RSHG6yjF1YkkKnTbQ2y/+d8tikptlS9W/d7rnSMnJXdC
-	 QeSpxdKa70ZqdDVZ7R+GI74xtF1jlSF8uuQZ61Q9yWEaFAIfC5fyJgu0i+4WkLrEwJQN6
-	 zYdDIjnANl6b0pWY+UU0id+4bp3JrgnSZQiWUJ//AoepkFaiLNnZnoO0QfNxmVqFMIzw7
-	 xRQfH54+cp/+Qz3X2uVdmkN8pCI0bilivFWwOg3jSFXwF6rawEmtym6XhxG26zkXkVIGQ
-	 EJTFsBtsi8cfyAN0aEZUhw+lMiqOtQbkPX/8y9aFO9VIxunWI6KdwpISjQcoNyz1J8w==
+	t=1797601682;
+	b=eviEM00IQpGsr3atxG/CCl2JFvRRGeoANgsEbFTM77UYh7EIkxrzYkm06rtsRSuabB8w
+	 xr7LFxB/lcJHLH+fhhO9M6EGK2y9Edc0ETkHQ5i77Ek7AepZ6zcvqnPunVCVBDt0p49H9
+	 0FDfelpCsY+VV551HsyVgY/am54Bc5LZwjeKP/vJ7SKDNc/4Zbj7Z2kaY+690pcgcbKQj
+	 rZ1ZPwRZ/7RRN/opGrdTRuYZi5jRiwi/xLXmahl29BKIeCIyI1P+HyhJxokW4iwGlyB24
+	 aq5GUdhh6f/40M1E3OMxhXfGVwAmvb8V7cWJ5fbV233D0u/tnaCe16ME1wZhmtHxZVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601685;
+	c=relaxed/relaxed; t=1797601682;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=npO3w6N39UzOd9TRiX6XNLvX/OJtKOW11YNfdd1RsO0=;
-	b=HQGaiDZ5QIVAlegyBayEJrNuUs5eXLFYzcRkwvzzwUQstxOfSNBFTOs1zayc2hjGvEvf
-	 v0aox7bd1VljKr331NAXRLZyokI/tZEJL0N1pDqmCMRUgSTaIO4TSQ68IjPTj2qreMYPs
-	 XO/Xpz6nCPIqBZgD/pe3nLFG5f6IlevCfr0+HbBw8O0uYP+y28GKLGEVWzyqcT4OPx5sI
-	 De2vv5cr9N0G+D+1yD8rGEK3yx6CnAwTkY1bxIazWbNQ8Q8HFkcPq6u81aTBBV5q3/Ecb
-	 xSiXjVybLMgPRuwAjhSPKkXev7xZufllXnUIBHCo7QSZicjY1kxFfh/f5Fx1r9CgqWg==
+	bh=lzeeb70JU/58PSgvF/r+GHDnfSGjY3n1L2eFgdyU3gM=;
+	b=dOL3tieKDiQPMCrlH78BNo7Hiv8W4LQFvrLPqvofLRrNyv8cwJvEIQC9nuXnu2RkPLsw
+	 zLVtj6ha22T7ErYdIrcob9ke/qfCtZV8HBBt1TGcdNsXJ8mCO90BEu86Iae80zNugGHTm
+	 PxRFc1WJeLvlqJrYRc7+il6cZ4+T2QQfBDN/gIlbvtUwBLWRzi6UbQkWEWbBCCF5h7dIZ
+	 RKPiuWgyHuCjS0t9TxgFNb3klUNy1k9wmVNRmqQIYaOreCYWQfAtZDwA367n6FcKQOxXh
+	 zK0n4nNnZSkryu4ENNz6ZV1TUTABXsdM6qVa+aQnjOCzTtd77gr1kRYRydtSvO2Io2g==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A471B1F00AF7;
-	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9E4571F00AE8;
+	Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601685;
-	bh=npO3w6N39UzOd9TRiX6XNLvX/OJtKOW11YNfdd1RsO0=;
+	s=k20260515; t=1797601682;
+	bh=lzeeb70JU/58PSgvF/r+GHDnfSGjY3n1L2eFgdyU3gM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=MA6UdKmoU/37HY+hjjZDHBZlmdwS1lHbXVI/Mq2/5Qqe5xpWAy9uMKSpnNpB/GwBy
-	 BPQkcpg0JHKBViVO6D5SD2YkMznTm9GI9qOFDG+RRHqi7sG3dHLAU/jCgayIyB398i
-	 jgFhrzo1+twScgvMO/qKNrpPbup0V6CWgN14zu8SInzN32899+ED0JMsEiyXV+YN00
-	 tC7eTYON0IYZVcpOA75dz14W3da5MkNK75VD9nsmOmRUMcp7vG1O1rXRQxiNnft4Ju
-	 cAcP6oHVFzm+JlALsuiGFK+As87nRYb2u7g5hIpuBSse00oJJ7+cNdRZJhvJ66N7Xd
-	 zheKrBD/eTCeA==
+	b=EsEaDfUGTp+Z7cmk01ERE0fEi8MotE0mR0apiwMxAoZc+/iIAgDj4I8tPLaupMr/f
+	 74glNiiJTn37oU3MqSnvmTtDZH9NHUlPyfH5jGZ9ykOJhUXWT08wTcxL6b4jmgqNOx
+	 qLcOZjrbfwahEKL/ywHZW1BQqckXGcvSm39dmS9jZYNTZRM7Xkhs8bab8xdYan47u+
+	 62104Xmz6aKYyORB1eg6FD2Z27mmJE4ngMA1eunSGcS0MS88je0NktF32tRX0Cs8YV
+	 ySoRkgybXMHE89vG8Doli1ZXq6kFAu2UH47BADN3gIZ5CGfoxqYe/RGWBCzR59gXpD
+	 wZc1UdFU8pHyg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 20C8355333;
-	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 0508F55322;
+	Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:48:04 +0000
-Subject: [PATCH 13/20] drm/meson: add OSD blend block
+Date: Fri, 18 Dec 2026 13:47:59 +0000
+Subject: [PATCH 08/20] drm/meson: add common VPU block definitions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-meson-vpu-pipeline-v1-13-f693ed1dc1d9@amlogic.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-8-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -93,11 +93,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=3758;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=9907;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=kjKWCxW27KrW9JlsnLh15FGIlABBtmgrNYceWo6TScc=;
- b=rA3WCiWarnthLVhNRFaiopWreWj/E5OM1aiiD41JU6oZ5wBRkE04PIJF91+LaGmfD1DeII9K3
- IWQEoxhJh5fA5n6YoPFkqg0vQlC3pY9m5L/zfkLAYcsv28dZ9QkpWqD
+ bh=jweEnTh8TBYb28JGyh+nKjK3z6XBLjEvDlQTLKoGIzg=;
+ b=aAm0WP/JYwj4s0vWTViRGz2Pxsk7X8P8Kj9epYVzZuNxXHO4tAmfmDns5QzFlWgsxNX2OveQw
+ CZIWSCA1bRFD4RCkRh+Miw/MKTYiNXU2gjllgkXkvgq269Hw+pO9ktx
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -115,122 +115,275 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: ao.xu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UPPERCASE_50_75,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Ao Xu <ao.xu@amlogic.com>
 
-Introduce the OSD blending hardware block.
+Add common definitions shared by the Meson VPU hardware blocks.
 
-Move OSDBLEND initialization and hardware configuration into a dedicated
-block implementation.
+Provide register field definitions, format mappings and common hardware
+configuration macros used by OSD and video blocks.
 
-Separate OSD blending from the VPP preblend and postblend processing
-stages.
+Keep these definitions separate from the block implementations to avoid
+duplicating hardware definitions across individual modules.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/blocks/meson_osd_blend.c | 87 ++++++++++++++++++++++++++
- 1 file changed, 87 insertions(+)
+ drivers/gpu/drm/meson/blocks/meson_block_common.h | 240 ++++++++++++++++++++++
+ 1 file changed, 240 insertions(+)
 
-diff --git a/drivers/gpu/drm/meson/blocks/meson_osd_blend.c b/drivers/gpu/drm/meson/blocks/meson_osd_blend.c
+diff --git a/drivers/gpu/drm/meson/blocks/meson_block_common.h b/drivers/gpu/drm/meson/blocks/meson_block_common.h
 new file mode 100644
-index 000000000000..b0db08848212
+index 000000000000..745271caa130
 --- /dev/null
-+++ b/drivers/gpu/drm/meson/blocks/meson_osd_blend.c
-@@ -0,0 +1,87 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+#include <linux/array_size.h>
-+#include <linux/soc/amlogic/meson-canvas.h>
++++ b/drivers/gpu/drm/meson/blocks/meson_block_common.h
+@@ -0,0 +1,240 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++#ifndef __MESON_BLOCK_COMMON_H
++#define __MESON_BLOCK_COMMON_H
 +
-+#include <drm/drm_framebuffer.h>
-+#include <drm/drm_fb_dma_helper.h>
-+#include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_print.h>
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/bitops.h>
++#include <linux/types.h>
 +
-+#include "meson_block_common.h"
++#include <drm/drm_fourcc.h>
 +
-+static int meson_osd_blend_init(struct meson_vpu_block *block,
-+				 struct meson_vpu_pipeline *pipe)
-+{
-+	struct meson_rdma_channel *channel = pipe->rdma_handle;
-+	u32 val = (u32)VIU_OSD_BLEND_REORDER(0, 1) |
-+		  (u32)VIU_OSD_BLEND_REORDER(1, 0) |
-+		  (u32)VIU_OSD_BLEND_REORDER(2, 0) |
-+		  (u32)VIU_OSD_BLEND_REORDER(3, 0) |
-+		  (u32)VIU_OSD_BLEND_DIN_EN(1) |
-+		  (u32)VIU_OSD_BLEND1_DIN3_BYPASS_TO_DOUT1 |
-+		  (u32)VIU_OSD_BLEND1_DOUT_BYPASS_TO_BLEND2 |
-+		  (u32)VIU_OSD_BLEND_DIN0_BYPASS_TO_DOUT0 |
-+		  (u32)VIU_OSD_BLEND_BLEN2_PREMULT_EN(1) |
-+		  (u32)VIU_OSD_BLEND_HOLD_LINES(4);
++#include "meson_block.h"
++#include "meson_pipeline.h"
++#include "meson_rdma.h"
++#include "meson_registers.h"
++#include "meson_viu.h"
 +
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_CTRL, val);
++#define OSD1_MALI_ORDER_ABGR				\
++	(FIELD_PREP(VIU_OSD1_MALI_AFBCD_A_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_A) |		\
++	 FIELD_PREP(VIU_OSD1_MALI_AFBCD_B_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_B) |		\
++	 FIELD_PREP(VIU_OSD1_MALI_AFBCD_G_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_G) |		\
++	 FIELD_PREP(VIU_OSD1_MALI_AFBCD_R_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_R))
 +
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_DUMMY_DATA0, 0);
-+	return 0;
-+}
++#define OSD1_MALI_ORDER_ARGB				\
++	(FIELD_PREP(VIU_OSD1_MALI_AFBCD_A_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_A) |		\
++	 FIELD_PREP(VIU_OSD1_MALI_AFBCD_B_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_R) |		\
++	 FIELD_PREP(VIU_OSD1_MALI_AFBCD_G_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_G) |		\
++	 FIELD_PREP(VIU_OSD1_MALI_AFBCD_R_REORDER,	\
++		    VIU_OSD1_MALI_REORDER_B))
 +
-+static void meson_osd_blend_enable(struct meson_vpu_block *block,
-+				   struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	meson_osd_blend_init(block, pipe_st->pipeline);
-+}
++#define MESON_MOD_AFBC_VALID_BITS (AFBC_FORMAT_MOD_BLOCK_SIZE_16x16 |	\
++				   AFBC_FORMAT_MOD_BLOCK_SIZE_32x8 |	\
++				   AFBC_FORMAT_MOD_YTR |		\
++				   AFBC_FORMAT_MOD_SPARSE |		\
++				   AFBC_FORMAT_MOD_SPLIT)
 +
-+static void meson_osd_blend_disable(struct meson_vpu_block *block,
-+				    struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
++#define MESON_G12A_AFBCD_OUT_ADDR	0x1000000
 +
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_CTRL, 0);
-+}
-+
-+static void meson_osd_blend_setup(struct meson_vpu_block *block,
-+				  struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
-+	struct meson_vpu_plane_info *plane_info = &pipe_st->plane_info[0];
-+	uint32_t osd_blend_din0_scope_h;
-+	uint32_t  osd_blend_din0_scope_v;
-+	uint32_t osd_blend0_size;
-+	uint32_t osd_blend1_size;
-+	u32 dst_y, dst_h;
-+
-+	if (plane_info->interlace) {
-+		dst_y = plane_info->dst_y >> 1;
-+		dst_h = plane_info->dst_h >> 1;
-+	} else {
-+		dst_y = plane_info->dst_y;
-+		dst_h = plane_info->dst_h;
-+	}
-+
-+	osd_blend_din0_scope_h = ((plane_info->dst_x + plane_info->dst_w - 1) << 16) |
-+				  plane_info->dst_x;
-+	osd_blend_din0_scope_v = ((dst_y + dst_h - 1) << 16) | dst_y;
-+
-+
-+	osd_blend0_size = (dst_h << 16) | plane_info->dst_w;
-+	osd_blend1_size = (dst_h << 16) | plane_info->dst_w;
-+
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_DIN0_SCOPE_H, osd_blend_din0_scope_h);
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_DIN0_SCOPE_V, osd_blend_din0_scope_v);
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_BLEND0_SIZE, osd_blend0_size);
-+	meson_rdma_write_register(channel, VIU_OSD_BLEND_BLEND1_SIZE, osd_blend1_size);
-+}
-+
-+/* vpp blend operation for g12a/g12b/sm1 */
-+const struct meson_vpu_block_ops meson_osd_blend_ops = {
-+	.init_block = meson_osd_blend_init,
-+	.enable_block = meson_osd_blend_enable,
-+	.disable_block = meson_osd_blend_disable,
-+	.setup_block = meson_osd_blend_setup,
++/* Amlogic G12A Mali AFBC Decoder supported formats */
++enum {
++	MAFBC_FMT_RGB565 = 0,
++	MAFBC_FMT_RGBA5551,
++	MAFBC_FMT_RGBA1010102,
++	MAFBC_FMT_YUV420_10B,
++	MAFBC_FMT_RGB888,
++	MAFBC_FMT_RGBA8888,
++	MAFBC_FMT_RGBA4444,
++	MAFBC_FMT_R8,
++	MAFBC_FMT_RG88,
++	MAFBC_FMT_YUV420_8B,
++	MAFBC_FMT_YUV422_8B = 11,
++	MAFBC_FMT_YUV422_10B = 14,
 +};
++
++/* VD1_IF0_GEN_REG */
++#define VD_URGENT_CHROMA		BIT(28)
++#define VD_URGENT_LUMA			BIT(27)
++#define VD_HOLD_LINES(lines)		FIELD_PREP(GENMASK(24, 19), lines)
++#define VD_DEMUX_MODE_RGB		BIT(16)
++#define VD_BYTES_PER_PIXEL(val)		FIELD_PREP(GENMASK(15, 14), val)
++#define VD_CHRO_RPT_LASTL_CTRL		BIT(6)
++#define VD_LITTLE_ENDIAN		BIT(4)
++#define VD_SEPARATE_EN			BIT(1)
++#define VD_ENABLE			BIT(0)
++
++/* VD1_IF0_CANVAS0 */
++#define CANVAS_ADDR2(addr)		FIELD_PREP(GENMASK(23, 16), addr)
++#define CANVAS_ADDR1(addr)		FIELD_PREP(GENMASK(15, 8), addr)
++#define CANVAS_ADDR0(addr)		FIELD_PREP(GENMASK(7, 0), addr)
++
++/* VD1_IF0_LUMA_X0 VD1_IF0_CHROMA_X0 */
++#define VD_X_START(value)		FIELD_PREP(GENMASK(14, 0), value)
++#define VD_X_END(value)			FIELD_PREP(GENMASK(30, 16), value)
++
++/* VD1_IF0_LUMA_Y0 VD1_IF0_CHROMA_Y0 */
++#define VD_Y_START(value)		FIELD_PREP(GENMASK(12, 0), value)
++#define VD_Y_END(value)			FIELD_PREP(GENMASK(28, 16), value)
++
++/* VD1_IF0_GEN_REG2 */
++#define VD_COLOR_MAP(value)		FIELD_PREP(GENMASK(1, 0), value)
++
++/* VIU_VD1_FMT_CTRL */
++#define VD_HORZ_Y_C_RATIO(value)	FIELD_PREP(GENMASK(22, 21), value)
++#define VD_HORZ_FMT_EN			BIT(20)
++#define VD_VERT_RPT_LINE0		BIT(16)
++#define VD_VERT_INITIAL_PHASE(value)	FIELD_PREP(GENMASK(11, 8), value)
++#define VD_VERT_PHASE_STEP(value)	FIELD_PREP(GENMASK(7, 1), value)
++#define VD_VERT_FMT_EN			BIT(0)
++
++/* VPP_POSTBLEND_VD1_H_START_END */
++#define VD_H_END(value)			FIELD_PREP(GENMASK(11, 0), value)
++#define VD_H_START(value)		FIELD_PREP(GENMASK(27, 16), \
++						   ((value) & GENMASK(13, 0)))
++
++/* VPP_POSTBLEND_VD1_V_START_END */
++#define VD_V_END(value)			FIELD_PREP(GENMASK(11, 0), value)
++#define VD_V_START(value)		FIELD_PREP(GENMASK(27, 16), value)
++
++/* VPP_BLEND_VD2_V_START_END */
++#define VD2_V_END(value)		FIELD_PREP(GENMASK(11, 0), value)
++#define VD2_V_START(value)		FIELD_PREP(GENMASK(27, 16), value)
++
++/* VIU_VD1_FMT_W */
++#define VD_V_WIDTH(value)		FIELD_PREP(GENMASK(11, 0), value)
++#define VD_H_WIDTH(value)		FIELD_PREP(GENMASK(27, 16), value)
++
++/* VPP_HSC_REGION12_STARTP VPP_HSC_REGION34_STARTP */
++#define VD_REGION24_START(value)	FIELD_PREP(GENMASK(11, 0), value)
++#define VD_REGION13_END(value)		FIELD_PREP(GENMASK(27, 16), value)
++
++/* AFBC_ENABLE */
++#define AFBC_DEC_ENABLE			BIT(8)
++#define AFBC_FRM_START			BIT(0)
++
++/* AFBC_MODE */
++#define AFBC_HORZ_SKIP_UV(value)	FIELD_PREP(GENMASK(1, 0), value)
++#define AFBC_VERT_SKIP_UV(value)	FIELD_PREP(GENMASK(3, 2), value)
++#define AFBC_HORZ_SKIP_Y(value)		FIELD_PREP(GENMASK(5, 4), value)
++#define AFBC_VERT_SKIP_Y(value)		FIELD_PREP(GENMASK(7, 6), value)
++#define AFBC_COMPBITS_YUV(value)	FIELD_PREP(GENMASK(13, 8), value)
++#define AFBC_COMPBITS_8BIT		0
++#define AFBC_COMPBITS_10BIT		(2 | (2 << 2) | (2 << 4))
++#define AFBC_BURST_LEN(value)		FIELD_PREP(GENMASK(15, 14), value)
++#define AFBC_HOLD_LINE_NUM(value)	FIELD_PREP(GENMASK(22, 16), value)
++#define AFBC_MIF_URGENT(value)		FIELD_PREP(GENMASK(25, 24), value)
++#define AFBC_REV_MODE(value)		FIELD_PREP(GENMASK(27, 26), value)
++#define AFBC_BLK_MEM_MODE		BIT(28)
++#define AFBC_SCATTER_MODE		BIT(29)
++#define AFBC_SOFT_RESET			BIT(31)
++
++/* AFBC_SIZE_IN */
++#define AFBC_HSIZE_IN(value)		FIELD_PREP(GENMASK(28, 16), value)
++#define AFBC_VSIZE_IN(value)		FIELD_PREP(GENMASK(12, 0), value)
++
++/* AFBC_DEC_DEF_COLOR */
++#define AFBC_DEF_COLOR_Y(value)		FIELD_PREP(GENMASK(29, 20), value)
++#define AFBC_DEF_COLOR_U(value)		FIELD_PREP(GENMASK(19, 10), value)
++#define AFBC_DEF_COLOR_V(value)		FIELD_PREP(GENMASK(9, 0), value)
++
++/* AFBC_CONV_CTRL */
++#define AFBC_CONV_LBUF_LEN(value)	FIELD_PREP(GENMASK(11, 0), value)
++
++/* AFBC_LBUF_DEPTH */
++#define AFBC_DEC_LBUF_DEPTH(value)	FIELD_PREP(GENMASK(27, 16), value)
++#define AFBC_MIF_LBUF_DEPTH(value)	FIELD_PREP(GENMASK(11, 0), value)
++
++/* AFBC_OUT_XSCOPE/AFBC_SIZE_OUT */
++#define AFBC_HSIZE_OUT(value)		FIELD_PREP(GENMASK(28, 16), value)
++#define AFBC_VSIZE_OUT(value)		FIELD_PREP(GENMASK(12, 0), value)
++#define AFBC_OUT_HORZ_BGN(value)	FIELD_PREP(GENMASK(28, 16), value)
++#define AFBC_OUT_HORZ_END(value)	FIELD_PREP(GENMASK(12, 0), value)
++
++/* AFBC_OUT_YSCOPE */
++#define AFBC_OUT_VERT_BGN(value)	FIELD_PREP(GENMASK(28, 16), value)
++#define AFBC_OUT_VERT_END(value)	FIELD_PREP(GENMASK(12, 0), value)
++
++/* AFBC_VD_CFMT_CTRL */
++#define AFBC_HORZ_RPT_PIXEL0		BIT(23)
++#define AFBC_HORZ_Y_C_RATIO(value)	FIELD_PREP(GENMASK(22, 21), value)
++#define AFBC_HORZ_FMT_EN		BIT(20)
++#define AFBC_VERT_RPT_LINE0		BIT(16)
++#define AFBC_VERT_INITIAL_PHASE(value)	FIELD_PREP(GENMASK(11, 8), value)
++#define AFBC_VERT_PHASE_STEP(value)	FIELD_PREP(GENMASK(7, 1), value)
++#define AFBC_VERT_FMT_EN		BIT(0)
++
++/* AFBC_VD_CFMT_W */
++#define AFBC_VD_V_WIDTH(value)		FIELD_PREP(GENMASK(11, 0), value)
++#define AFBC_VD_H_WIDTH(value)		FIELD_PREP(GENMASK(27, 16), value)
++
++/* AFBC_MIF_HOR_SCOPE */
++#define AFBC_MIF_BLK_BGN_H(value)	FIELD_PREP(GENMASK(25, 16), value)
++#define AFBC_MIF_BLK_END_H(value)	FIELD_PREP(GENMASK(9, 0), value)
++
++/* AFBC_MIF_VER_SCOPE */
++#define AFBC_MIF_BLK_BGN_V(value)	FIELD_PREP(GENMASK(27, 16), value)
++#define AFBC_MIF_BLK_END_V(value)	FIELD_PREP(GENMASK(11, 0), value)
++
++/* AFBC_PIXEL_HOR_SCOPE */
++#define AFBC_DEC_PIXEL_BGN_H(value)	FIELD_PREP(GENMASK(28, 16), \
++						   ((value) & GENMASK(12, 0)))
++#define AFBC_DEC_PIXEL_END_H(value)	FIELD_PREP(GENMASK(12, 0), value)
++
++/* AFBC_PIXEL_VER_SCOPE */
++#define AFBC_DEC_PIXEL_BGN_V(value)	FIELD_PREP(GENMASK(28, 16), value)
++#define AFBC_DEC_PIXEL_END_V(value)	FIELD_PREP(GENMASK(12, 0), value)
++
++/* AFBC_VD_CFMT_H */
++#define AFBC_VD_HEIGHT(value)		FIELD_PREP(GENMASK(12, 0), value)
++
++/* OSD_VSC_INI_PHASE */
++#define VSC_INI_PHASE_BOT(bottom)	FIELD_PREP(GENMASK(31, 16), bottom)
++#define VSC_INI_PHASE_TOP(top)		FIELD_PREP(GENMASK(15, 0), top)
++
++/* OSD_HSC_CTRL0 */
++#define HSC_BANK_LENGTH(value)		FIELD_PREP(GENMASK(2, 0), value)
++#define HSC_INI_RCV_NUM0(value)		FIELD_PREP(GENMASK(6, 3), value)
++#define HSC_RPT_P0_NUM0(value)		FIELD_PREP(GENMASK(9, 8), value)
++#define HSC_HORIZ_SCALER_EN		BIT(22)
++
++/* VPP_OSD_VSC_PHASE_STEP */
++/* VPP_OSD_HSC_PHASE_STEP */
++#define SC_PHASE_STEP(value)		FIELD_PREP(GENMASK(27, 0), value)
++
++/* OSD_SCI_WH_M1 */
++#define SCI_WH_M1_W(w)			FIELD_PREP(GENMASK(28, 16), w)
++#define SCI_WH_M1_H(h)			FIELD_PREP(GENMASK(12, 0), h)
++
++/* OSD_SCO_H_START_END */
++/* OSD_SCO_V_START_END */
++#define SCO_HV_START(start)		FIELD_PREP(GENMASK(27, 16), start)
++#define SCO_HV_END(end)			FIELD_PREP(GENMASK(11, 0), end)
++
++/* OSD_VSC_CTRL0 */
++#define VSC_BANK_LEN(value)		FIELD_PREP(GENMASK(2, 0), value)
++#define VSC_TOP_INI_RCV_NUM(value)	FIELD_PREP(GENMASK(6, 3), value)
++#define VSC_TOP_RPT_L0_NUM(value)	FIELD_PREP(GENMASK(9, 8), value)
++#define VSC_BOT_INI_RCV_NUM(value)	FIELD_PREP(GENMASK(14, 11), value)
++#define VSC_BOT_RPT_L0_NUM(value)	FIELD_PREP(GENMASK(17, 16), value)
++#define VSC_PROG_INTERLACE		BIT(23)
++#define VSC_VERTICAL_SCALER_EN		BIT(24)
++
++/* OSD_SC_CTRL0 */
++#define SC_CTRL0_PATH_EN		BIT(3)
++#define SC_CTRL0_SEL_OSD1		BIT(2)
++
++#define OSD1_AFBCD_RGB32	0x15
++
++static inline int64_t fixed16_to_int(int64_t value)
++{
++	return value >> 16;
++}
++
++#endif /* __MESON_BLOCK_COMMON_H */
 
 -- 
 2.53.0
