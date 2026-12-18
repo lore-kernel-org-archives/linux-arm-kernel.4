@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2551606A6A8
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:05:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2596606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=btGU1BIc;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WpPbSzmq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=puJ52LSQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gvRWOdfY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,36 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wSYW/5sYRNYlufwuQ3eeF7mnHU1ZUc7N3iwG7rGRU+A=; b=btGU1BIcGXm0YqCPKsYdk3fzx9
-	SdMwnpoOd+CyVwyu4v/cMGOM7QufYnUw7efOXEwYHAWA2TIY/+sda6fz74SLghfoZiEx1RN6owJM/
-	oq94bS5Q7u3TmkbrlRuvODoqymqwVqjp/MalA0utUkjvknN/z7W6Ulokb7GBOvlGVZjLFVVZAB6d5
-	y/LUoAn44e2gXFc7SUjVgmZvhtwimSFjqgmp3MAp5Ur771B8m3Xr7w5afeJUv19I+axHRlUg5gUlc
-	gs894QY947IbbuKX5AdYyyOeebsx25WxHDTW+qnys8xMoVqSHhL3d3vAqK30b0WH00dDLDCvC5Jph
-	m1c++Kdw==;
+	bh=S+oEbgJTNQu1frmxr6PspHg49r4qirZ1oEEI+ObSIZs=; b=puJ52LSQihTqH0uiC6vOR2Rg5E
+	NJNrXmnAK/JXG9KIvkzHHVMW3HhQghHv/5RmtuCVo00QbCnxfilxdfSY17ghSO3HxBcqi36MiXsdJ
+	Wv9dRQjEu8lIZr0/xhOF9VFZ2UcMDI7K4wOQJAdCVcNJ0tA9RJW2FSoccaoiEgfgSzuAOWdykWYbC
+	ihpA7PWvsd5Kr6MkMUBpdXFT4dP2U9WjGqjnq4KNjTrwmiBzsP1UczdxEdd1KIgABdJTf0Yz/GPzu
+	1GlMpse65EYQMTQ6AUWoNxKx1sfcTu/JmFK7NLHHbGhMJCb4yDzhkomNO56urKMT7OdAxpfsMvIgt
+	r1eVNglA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXdn-00000002VSY-3UTU;
-	Fri, 18 Dec 2026 13:04:55 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeXeF-00000002Vet-4AbJ;
+	Fri, 18 Dec 2026 13:05:23 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXdh-00000002VR0-3l5M;
-	Fri, 18 Dec 2026 13:04:54 +0000
+	id 1xeXeA-00000002VdL-1Tgy;
+	Fri, 18 Dec 2026 13:05:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 20411628AB;
-	Fri, 18 Dec 2026 13:04:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 55BF91F000DE;
-	Fri, 18 Dec 2026 13:04:47 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id C456162891;
+	Fri, 18 Dec 2026 13:05:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 82ED01F000D9;
+	Fri, 18 Dec 2026 13:05:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797599088;
-	bh=wSYW/5sYRNYlufwuQ3eeF7mnHU1ZUc7N3iwG7rGRU+A=;
+	s=k20260515; t=1797599117;
+	bh=S+oEbgJTNQu1frmxr6PspHg49r4qirZ1oEEI+ObSIZs=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WpPbSzmqoPZm1FBo+3voKkhH7ObUOJOwC3LHxgEHBFATfoS0dnnUG/1vwYnvI8DMx
-	 EnA91OeuLoM3OUOpSwfs6wIsm5o8NV0MFSi+5v+4jpwHKaYz5KljiMaUNQ0AZHjCIb
-	 T3BXLi1eoOq+Q3f2rUSwER7ACFbMTLpreygxtZTxvZ1eQMJ1O1D8RHNjAhrjlPwC1r
-	 IfeUU5Xrg5ADrUWCz9z9kz/3tXMcNVaXAtVzX+346kOwJ/rkeq+4B3V5Mb7h4X/69U
-	 Z/gW/toEFm32bZQ6XIQUFdSOvdLN7r9B0WHS2yQAwZDxpXhY1QGNaQmzxxBv5r6pzY
-	 /5t5MVEI1pZrg==
-Date: Fri, 18 Dec 2026 14:04:44 +0100
+	b=gvRWOdfYEZSps8hb0kd5FVin05cOLoXcMqVRswbdig4elhkNB8rxEPjdTHDwjI1Va
+	 NneBKlY0qUjHpE0FvmwN10UHKZqo+QDxy6d7LVdUyNBE9UvmG0ASYJnz2Yi+HEVGoJ
+	 NcVSd6wpb+QD7dHaQLntdca7Mnw8UvNjj3jE2NwKlq9xWsb5jgskCpjIlASyzYHmjC
+	 3IFf563H0OsTtbxB45veUm0bLY88aNnlik/0120/Rr32SF3uWG2URMjH9ribOnmcpl
+	 Vc4SxCNPKYIgTmlH3WS29+LMQ7G0fMZ3+Ks37yXxdWzUxQpWPnvdZpZ6LiUzEKh7R3
+	 lPY+mFk+RxYqQ==
+Date: Fri, 18 Dec 2026 14:05:14 +0100
 From: Bartosz Golaszewski <brgl@kernel.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>, 
@@ -65,17 +65,16 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
 	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org, Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
-	Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: Re: [PATCH v3 01/23] soc: qcom: socinfo: Add SoC ID for SM7550
-Message-ID: <4xqcpe2i2hdzdo7cjgg6mspvrufc274s2i4hwa47tfd2nvq4l3@tajycms2b2t2>
+	linux-mmc@vger.kernel.org, Abel Vesa <abel.vesa@oss.qualcomm.com>
+Subject: Re: [PATCH v3 02/23] soc: qcom: pd-mapper: Add support for Camano
+Message-ID: <cr7alhvbal5uftkbyevawjkert42jjzoqdhh2b2d3v6fflu4ci@lujw3wpbcymx>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-1-33971f121835@inferno0230.in>
+ <20261218-sm7550-soc-id-v1-v3-2-33971f121835@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-1-33971f121835@inferno0230.in>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-2-33971f121835@inferno0230.in>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,13 +92,15 @@ X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 12:24:58PM +0000, Aditya Choudhury wrote:
-> Add SoC ID for Qualcomm SM7550 which represents the Camano platform.
+On Fri, Dec 18, 2026 at 12:24:59PM +0000, Aditya Choudhury wrote:
+> Add support for the Qualcomm Camano SoC to the protection domain mapper.
 > 
-> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> It has the same exact protection domain configuration as SM8550 SoC,
+> so reuse that.
+> 
 > Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
 > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> 
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
