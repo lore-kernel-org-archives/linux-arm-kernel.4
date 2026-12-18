@@ -2,66 +2,125 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ADC60A2609
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:01:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6868E60A2613
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:01:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gnjBQC28;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBogrRkZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fOo/fqI2;
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=a9w42sBf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=UlvhDW/aFN9YkoqOLXmMX6Rw7yr+ly8cyALtsOO2bKk=; b=gnjBQC28MdTf637pKV1keNWUxq
-	OFDcmEeoW2rxTW+JCaFQ/Cesf2CbATbEzn9pqLmtc4FFS67l/DwoJQag4wuubl3OkjRL5axSBcyxN
-	EENvSnCUpi+mo49tP+mGOGjwsE4KaPFRXXlUkHcMTxZSZho+FQezLQrlgmX+PNEiaWwoHTWKaFcFj
-	caPKRxnUaS/zsx0gKHAXjH1/Jxu1gIoFr3cpEuG9cSNzqSJtqei8REtRfYm9xYKvdjXqv9clkGls5
-	wNkEOYmpEjItdMs+Z06uVMkOpkng8sN3D76YKpQjNYYPC6eO1hNvPM4Eq6aimleqWPHgOnEQvhfI0
-	jIBINEoQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=yWKNi2jizW8pEe/fUDwvG78sml5TdGbKpZzpR754H5g=; b=fOo/fqI2LtML2p
+	WpViOiakdhmLLtnscWcFmXgK7GDVAtwkZDKAg1DwFXZ/C9awVAi4dEgk4REePiy0AxvsQE8p1O2qk
+	SX6/WpAHRxQv8vMCQJXXkVwEiffgkcIHAn3NaVwsokDMshsb0StTtXnypSQutWQrd2DtD1DUMcLX1
+	Z21klTbBe73st+x/DOBGYwH+1S5viyZC+Tt0yk6VAf4Y0mWhJjLYLIcal1PNJ6X4tlQRSh8ODaaeo
+	UzIxceWHLaOSN0MI83laxcj1As/4g1/qjkWLftdeo44K6hflgt4rICDE9qnahschUwgCfrIoBijQ1
+	fWYJRI+YZFLZDWn28fRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXa5-00000002UYd-3gVl;
-	Fri, 18 Dec 2026 13:01:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeXaD-00000002UbC-0mWh;
+	Fri, 18 Dec 2026 13:01:13 +0000
+Received: from sonic305-20.consmr.mail.sg3.yahoo.com ([106.10.241.83])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXa1-00000002UWq-00Zt
+	id 1xeXa2-00000002UVg-2HzO
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 13:01:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B4F34581D;
-	Fri, 18 Dec 2026 13:01:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5864B1F000E8;
-	Fri, 18 Dec 2026 13:00:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598860;
-	bh=UlvhDW/aFN9YkoqOLXmMX6Rw7yr+ly8cyALtsOO2bKk=;
-	h=From:To:Cc:Subject:Date;
-	b=fBogrRkZfzHw3MEhRftCx58QZVGm3a8W10MGxuBh8BQyEmpttqn5MjSfrbtgKhY5a
-	 FUCaC93J0D2Nj74TttN5eS+kP+lTy/7zbZzWP0T1GDeXluAyTmGxh757GeQYBJSUWY
-	 dMUU3FvXnB6ju2OdS1n0Ik6Q+IuSbR5QnQJo7GKYZtfOnle9g7yuH/F2eHb3YxyvOK
-	 PKwsqzUufwodXacGlrvz2kpaZZ6s8FBBLdh7iDQlFnLY32XnJXTdOu8l3ue4APR1Oc
-	 ag0qyP9+JhMN/ibrxNj5gCpmaekRrnBiwRxYFnhB+Mc4Xfmh2Y0BtN3mkU89YAxFQh
-	 cUdywb33UtZUw==
-From: Sasha Levin <sashal@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shenwei Wang <shenwei.wang@nxp.com>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] gpio: imx-scu: mark the chip as sleeping
-Date: Fri, 18 Dec 2026 08:00:58 -0500
-Message-ID: <20261218130058.2898738-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	Fri, 18 Dec 2026 13:01:09 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598855; bh=yWKNi2jizW8pEe/fUDwvG78sml5TdGbKpZzpR754H5g=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=a9w42sBffbgqrAZM3fZ4rp0Lp/rI78D4vm4okmUQpSTF57T9HvKgb25IKNEKMRy+/1+cCr9TBub
+ dbjoSaQPioayeJB9hUw2k42OIcSUIkmkyGJZA6P5rKrLVaWAFCuUbb5nH1QPSTjroYuILASsnlVoO
+ Z7xSvOIZFEln4sB3O9HZVXOyQ+vLlh+7Zg523O+LfY6Q8oAPKIiUw+3kOMt8ho6ZGwU3q+ynRhrnL
+ GJ/63ziAIknrKnyJmSqwTQw4qdD1BD1+KdFGyKAZ58+Mjgd9zE1xsrIAyR2/rHouhEHBMnl/ka9K+
+ j5+URYSAwHmGdF0wvwth5bpp24HCguN4rrlQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797598855; bh=ZIUGlkukEr+daHHY6rJ8DQesaghvJGsEJGphV+rbs4v=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=UfU7mdMFnIJbIIj/z5kFWPYH3Gh
+ 1r0Bd5dyi4USZxRwaf0NCe7ILsNwBhgVO/n6KiTTnaKvO1a5fShJfTmM1d7+y6nm5fs2Ary+DUtHW
+ y0CI7Kjp1RW2a8n5evv33cBPPcgFHvVeZ76dBtVKrZQgt57w15Xm7UHzylT1f6ZKJavfN1b1masEu
+ 32ESjH/lcv7Pg0dqRiofezdFyyAD1Ru+nCK1Ooq4xU2RzrM5ljSdnWMsBA9sj0Nq1ezHMzjAtmdC/
+ 2zrqwpxTGBiMcXk9In9XVVckvP5BEqvVv0KkXEQLE689lpP53ua6jYv/G0FLyEe+xdHnaI2YwWBwe
+ xR7C4OQ==
+X-YMail-OSG: V1q_4TIVM1nFC3jnhbs.7er5_3jhozVAwqUObbteYCfrCkOD8rn16AUwMj1ZdnT
+ HoSdyL_5y4X7cWc97kPdcBmQ25nvvvcVP4hRf5HG6geuBDvcCwpW_Myu7t3PglII9j.38SBVwPWg
+ vZqGpxv1703Up9wXOPEYS7vEZ7wgTiDT35B7rr_.Fwhg.t75AXoFy2UrbKoS8sUvHaCy9H5uLYMr
+ rrPnS1Gm6hFO3S_NZtZjZ.exdoFI76768icynGkRRjdEKxtOAnFQqc9x0DRn6r9FdjlPYJgJWqKq
+ kUE9FPgb7jL7lI_gaJBei7WAvGRNryu0KgrutcK8Rj4t.i_OA_3gGHy1VXM7.LePMfvXsCNTUZk6
+ y61zUcDmkYvBV1vTej.l9xjhtTPKoXWH4PNf98HSztJO.YFMQh.lDhPhpmgRA.t1xDbO568IeoxF
+ YhAVmW5RdO1rUvSyD1f0Qvu0PLDR9sAm5sMtRjNscmBXoH95x76d6fEQA9DqDKZL.206fXQBxHH7
+ kRoduiYSwzwysDez2Ol04c9RwjRqhxMQKFOOtkWGW7F3GYBuIOZL81HsigtiOIO_KEKTfiPkN.oP
+ tSjOtxoJCDxCY6zH9HJoI.M8h_du3AOE1fOKSVIPGKyvE.6.InOEvvNAUZ8M_V0r67Vmkf1Ye2m6
+ 8YvhwFAfwIQKJJ.f6i3_4yPEwZuQLnnCWjnZaOolaH76BmFtpKoUKWpMgt1ya4XxXzCBuLq_BEK8
+ l4E7eKLHcHG2AjyH.LKSDEcgPsn5rEewCesXjzP.7RxnQQYMWnlTsteLsJbO73SaBdaxirKjeW10
+ 1diom_oXFWx88sOj8b5v6jLXgXK4qPpOBqGf30olYtUp.LhFS2S5PPzSTLD6ZZVkJwXVZ4JhrbSW
+ 9miVtsFtMrM.i0ySG9tyS9Dqcin7ZVDlRuTxE8mQbtWfg7EBfXHRMa2jF4_G1HSTfdqogC7Topd5
+ vhUbbi1pwzUzQUAnkz.41TdNsuhMMckGMykZMv.RxMETN2okDHB9kTIwpZpuzbwIdmj0UUmrqz9l
+ ph9802emaccGsaCLbovcmQsMOyNKwZe6ejo0p1AxQHOWT8j2bCMesuuZtr3tFTZVEF7YqiiT6OXT
+ xERX9J2e3hsmdGuhDgDAr1ITQ9kOOJAK6G_Iycq0CwLWyNgBCjmUXhdk5rhHst.CCenPUyeEOg0M
+ 3935Rn7jRA_n8cJgsbwspIXZb0dupLmGkN7JiV_RTtXSWsmUCEc3lC_FRpJRoph2l8kUEGm8eMr7
+ ODIB3MWwtLvYrUPOucz19hOgm7fqBaWxFeuBbx6pBA1zS.1A.RPnk1jqZYiIXsZ58yjuam4hDSYX
+ GVE3sOFofa3IIS8d9SCP6s7kdcW2r1fbOPRAL5HlRgCx_0nzcayU_V8y7T5fQdRYA_9HunJ1nHR5
+ YLU2Ux7GPRXSXeXaTimNJTw6G31eu9tol2SPuNGvu7FLNkX8KfJgjT9YHjQ4aUYexk.bI.tUfjPc
+ cO1x15u2KFERaEePt0ZRbjQz7ZiQ8DPtJ0ZDVBI_VcZ6lZlJ1WO8OMhMT74uSFCDWH.WA1PnMR.P
+ PfuEnsaQUv8gywK38XtDsH37XXodRuwd2g1MpQmD6GJLur5myD8Mr0jvoWxA3z.NXPhqQj7KOrfD
+ nyk2MaScGELnKPpMCAv4D_a.blODwpryPF3occvogBizWmb0spHMD.0JAnlStJ.Sq02odMnDpKTH
+ uXDUwafV9mEqH6Kpl27lNJl5Cw.bfb32lfBM68jBd9WHmrRk1a5rBnWpcimDCxL.NLZwu1nH6Y6G
+ 3uM362w445U0HlNsc2S_aU9k_bjE1jxfFNqJBisiLbHln27bv4R2ZFQ5jtlP5952ja9bohdm0aRr
+ 4v.xPtfcpzFIstYNo28h8cxsJf4jWkaW2TwPOl33DgkOsraq0F40HOrrDfaV6M8Tj.3iVlWaamiU
+ j8Qz8Ta3p62CpGHNF9v3Qf34lLaXtVCPr4rhnmAGOjHeQX7KbeShf9jBHsvFYaP2sJ8E5nVaYWNQ
+ tt9x68iMnxc3MsslDDIHjsi.3bLFp80du9wd4I2WqjMYpu4iLX5pybrAHreBSJJibGvUdn1G8qEe
+ KUj.AWuLfdERKOVaUOoNgJfKUY5DzpnGclAA_9YL_n8Mw8bsozAJ61kWWM4FOwyNsdnREmOOlX8c
+ qss_eudXiuwssCnZlXcetG1RpqmjNpswYkiTSEi39KGcq7EpMfHrGteF6INKAIYwt39Ic6ePYxt_
+ mxPBNdRA6YdZT.nL0w31u.C32oj3pEQ--
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: cf06be6d-af27-42c9-b46b-443f88d14813
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic305.consmr.mail.sg3.yahoo.com with HTTP; Fri, 18 Dec 2026 13:00:55 +0000
+Received: by hermes--production-bf1-8768df57c-4wzwx (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 92902d05fc8287b1c0cfceaebc67332e;
+          Fri, 18 Dec 2026 13:00:52 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Sebastian Reichel <sre@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Chunfeng Yun <chunfeng.yun@mediatek.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Lee Jones <lee@kernel.org>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	Badhri Jagan Sridharan <badhri@google.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-usb@vger.kernel.org,
+	mfd@lists.linux.dev,
+	linux-iio@vger.kernel.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH v2 04/12] dt-bindings: mfd: Add MediaTek MT6375 SubPMIC
+Date: Fri, 18 Dec 2026 18:30:38 +0530
+Message-ID: <20261218-aries-mt6375-v2-04-reply-1@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218-taupe-chimera-of-recreation-d858ae@quoll>
+References: <20261213-aries-mt6375-v2-0-622da5156ad6@yahoo.com> <20261213-aries-mt6375-v2-4-622da5156ad6@yahoo.com> <20261218-taupe-chimera-of-recreation-d858ae@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_050103_004909_4F2D28D4 
+X-CRM114-Status: GOOD (  12.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,47 +131,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-imx_scu_gpio_get() and imx_scu_gpio_set() take a mutex and call
-imx_sc_misc_get_control() and imx_sc_misc_set_control(), which take
-another mutex in imx_scu_call_rpc() and wait for the firmware's reply.
-The chip does not set can_sleep, so gpiolib treats it as safe to use in
-atomic context.
+Hi Krzysztof,
 
-Set can_sleep so gpiolib knows the chip sleeps.
+On Fri, Dec 18, 2026 at 09:24:53AM +0100, Krzysztof Kozlowski wrote:
+>> +  interrupt-controller: true
+>> +
+>> +  "#interrupt-cells":
+>> +    const: 1
+>
+> Why do you need to represent internal device routing - like ADC channels
+> and interrupts in DT? We don't do this for I2C devices.
 
-Found while looking for other instances of a report from slockdep.
+No good reason. Nothing outside the MT6375 uses its interrupts; only its
+own charger and TCPC functions do. I modelled this on the MT6370 binding,
+which does the same, but I see that isn't the way to go for a new one.
 
-Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-v2: shorter commit message, no code change.
-v1: https://lore.kernel.org/all/20261218011013.1668682-1-sashal@kernel.org/
+In v3 I'll drop interrupt-controller and #interrupt-cells. The MFD driver
+will hand each function its interrupts as named resources from its
+regmap-irq domain, so the charger and tcpc nodes lose their interrupts
+properties as well.
 
- drivers/gpio/gpio-imx-scu.c | 1 +
- 1 file changed, 1 insertion(+)
+>> +      "#io-channel-cells":
+>> +        const: 1
+>
+> No resources here, so this should be folded into the parent node.
 
-diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
-index fee133c6812bf..ec65a21909259 100644
---- a/drivers/gpio/gpio-imx-scu.c
-+++ b/drivers/gpio/gpio-imx-scu.c
-@@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
- 	gc->parent = dev;
- 	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
- 	gc->label = dev_name(dev);
-+	gc->can_sleep = true;
- 	gc->get = imx_scu_gpio_get;
- 	gc->set = imx_scu_gpio_set;
- 	gc->get_direction = imx_scu_gpio_get_direction;
--- 
-2.53.0
+OK. #io-channel-cells moves to the PMIC node and the adc node goes away.
+The PMIC stays an IIO provider because the board's external charger reads
+the charger input voltage from it.
 
+>> +  gauge:
+>
+> fuel-gauge
+
+Will rename it.
+
+The charger, fuel-gauge and tcpc nodes stay. They carry their own
+properties (monitored-battery and the OTG VBUS regulator, the shunt and
+thermistor data, the USB-C connector). Please tell me if you'd rather see
+those folded into the parent as well.
+
+Thanks,
+Venkat
 
