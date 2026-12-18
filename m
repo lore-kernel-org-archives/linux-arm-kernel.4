@@ -2,112 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C6D1606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC391606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:14:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3D2Sy6MK;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=IthB3tgr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MB3Rldis;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5zJPQu8W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:In-Reply-To:References:Message-Id:MIME-Version:Subject:
-	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=; b=3D2Sy6MKy34wFZ
-	yL9vKfkWD2ug+KiH450t/7A1wB+hWKYpIbzPnUzooEk6f7UkPMkkv4yjYA+Je+hd3fIC9rx3Qvrl1
-	SgdOTRMkvhDYOx5Q1ZHooONYECIdWvpxR4Qxff0laaYB23ZXHcnZFqkh09iOtDY95JxGTV1BMnq7V
-	B5iK4H4zqz8ElOE7HJ4PsXqWsucJAVwUutmT4duikeK4052Mfym60wKp9kEkDDnv/gBaeJSqYBi6J
-	fY+uyQrRfPV06En0A3GhZKNx1d4h9KSdin3uGY328lDReFZPW1Bhu4azI+fk0EyLP2Xn4T2yX3BmN
-	XnNKeQSsdLgXIxJlCWJQ==;
+	List-Owner; bh=GvOi5fXTYJh96QQJekAqjl4aymUF2VVIOg+K3SNF6GA=; b=MB3RldisXCgG2T
+	TWalk1Ia9I2Ti/vxalH6qDyfZf7ezMPXr2fG0d96f3McZkCcV9rEtPnd4F9jOs8KTBjSvAQXJNUAE
+	H04bnQiO6HmalgC8gqvD2nb6NmqDbQAhgCQDsok58TIxYY/NUQy1Nc+25LKJcTxOT3Pf9s48dDkYW
+	kGQGabVok3napR0x48mPcF5dBakQzR1ic8Q7u1ns3W5EFHr+APfZ1qzVYaoXlmguddAs0YW6cPliS
+	hyjI7F1XX4NRx5AUgBhArZWfBURMD40DZIvlFsZ1hYBd74Rmd36UOGM8hXtFxHjOaRDpYBaaKj4OT
+	KEH7yebfiZMpkGngWTuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeU0y-00000001kqz-3IgC;
-	Fri, 18 Dec 2026 09:12:37 +0000
-Received: from us-smtp-delivery-124.mimecast.com ([170.10.133.124])
+	id 1xeU2Q-00000001lSY-3fyf;
+	Fri, 18 Dec 2026 09:14:06 +0000
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeU0n-00000001klH-2edV
+	id 1xeU2M-00000001lQO-1eMw
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 09:12:32 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797585144;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=;
-	b=IthB3tgrRm8C1RhUWPkilidQ71+mAEiBL3y+MSpu6WU5IZMJxk5LaX5Jsit987Zeez9MBp
-	/9jEXb+58o5HWgPBj0mg3cggV0YZTC1DPn4r5jwT+FWiCu/2IkIbUe6jDCNkrZYPoJZBWY
-	kzuEBl38AZEkMRQZICXrwAXIA2XfDAA=
-Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com
- [209.85.210.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-128-0YM91NjlNFaftSakchKdDg-1; Fri, 18 Dec 2026 09:12:23 +0000
-X-MC-Unique: 0YM91NjlNFaftSakchKdDg-1
-X-Mimecast-MFC-AGG-ID: 0YM91NjlNFaftSakchKdDg_1797585142
-Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e0d2faaaccso1277506b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 01:12:23 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797585142; x=1798189942;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6ZWdYv+Z2bm8fuAP5zs4aWQWrAolhutLAfic/aI0VZM=;
-        b=fR1FrleIsBAfMYSMEy+PO0DzRFHWA3uUYffzeAprxzxsQ+wQbNCrR5cOt3qBK3xxKO
-         WSr02JQoTCH4eFep+i92CBqXXUs3diXCREMbCv7C0rkFxeDPBk4H8w+SyyUzs/LsLQ/T
-         o9Zd95CYf+CqYVT0nlJPZbJDjkyezDNQOt4kWv1mLUz44wkrj30WfDF0I/3Tc2PtEnYS
-         bFbxgwLjxFPthiQ7tpW0RkcmKv60f1HXKoce1FKHA3286S1ajjG3Nu6+3ZA1tXrSl+35
-         dxx9uhU4FE9zuCJ7WX8kk3p+cGTrhMZarPpT/HZvHWm2nGes8dUKz8T90Wx9EAMnpwED
-         y1Tg==
-X-Gm-Message-State: AB4q+uEbmRn/KeYPvdGZc8cWXrQwJ5qxZHp5rRN40F1uRG1JLvOosPWB
-	+yUj2RNPo0yhvWgzvWfiDwtuRDfRJQfzvwbo9W6EQmNbDyO+AbAXzYkd/nSYSRGm0LC6cZ44NOR
-	+9MSdrv+q0CgXmA3IzH2NZhfg9XiohzSQ6Jz00QoFOABFeYvfZXXvEylaGbUFgnJsk4LoWRuL4H
-	9/
-X-Gm-Gg: AZFdTZegT1miBCo2jJ+4KJHk4y+0aSyxkwYUjL4W3hnfV9x2H9sITjG7129BuH3mWwg
-	1l4oqLozbzu3dwxW80uW+hti3X7+ocjbTQ0JRav+YBAKQy8tB5OZ6TYRpxz5k8V4ctfn1W3bdWg
-	2UlHoEq5rybFDMemWQhbIt3qo+xxZoP9a12y4R2lfjwG6alZgoLDd67vrXgBv+aiLaM1MGmz9SX
-	5tVFY68uhEarnZKvGkdqwLx7MK6bhmI6Vbkz9gJ6NRl7mBjk+sCOPrlKQJGeWNwuVAcDtoYq3+o
-	wmJsi5RUeUnPOZhdSn2Im5QGbhslNMkRP6KNqmgpCMMHOQIpmtWE0+qYiRIbQuDKSkINskW/D6j
-	Yl/wfZB8Wgr3EBTRHF3xDXzfOkFRbjVj1iX/YTZOjB3O+KNFZOMlSBR0+6RWOagTP1AHRI5xauL
-	xRoHD01dI=
-X-Received: by 2002:a05:6a00:2e92:b0:8ef:1d06:75d2 with SMTP id d2e1a72fcca58-8f2123b417bmr3554638b3a.47.1797585141954;
-        Fri, 18 Dec 2026 01:12:21 -0800 (PST)
-X-Received: by 2002:a05:6a00:2e92:b0:8ef:1d06:75d2 with SMTP id d2e1a72fcca58-8f2123b417bmr3554604b3a.47.1797585141401;
-        Fri, 18 Dec 2026 01:12:21 -0800 (PST)
-Received: from [127.0.0.1] ([2401:4900:1cc4:f16a:5ac:de56:d230:4043])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2f7dsm10661122b3a.29.2026.12.18.01.12.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 01:12:20 -0800 (PST)
-From: Mukesh Pilaniya <mpilaniy@redhat.com>
-Date: Fri, 18 Dec 2026 14:41:48 +0530
-Subject: [PATCH v4 3/3] arm64: kexec_file: support zstd zboot images
+	Fri, 18 Dec 2026 09:14:06 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=GvOi5fXTYJh96QQJekAqjl4aymUF2VVIOg+K3SNF6GA=;
+	b=5zJPQu8WnPlkp91KOOBOy1j4kAJQl1imG6BeOX/cxQZkxCjHDghCLLVRN+njJ7h/HuuWvLOUm
+	KOS2/poFOfEjTHmdpkQZfUoFUVocSgyMcWbgh0QYAWwKuxLUNod+yp3Cmr38CuRUf4nLV3hPaHu
+	1s0ebF2SKMJAshxp3m7QC04=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jrMNw1flhznTc0;
+	Fri, 18 Dec 2026 17:12:16 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id C92ED40563;
+	Fri, 18 Dec 2026 17:13:54 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 17:13:54 +0800
+Message-ID: <ce83ebe7-2fcc-471b-aa64-d23f0d1c1b41@huawei.com>
+Date: Fri, 18 Dec 2026 17:13:53 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-zboot-loader-v4-3-40c431cd185c@redhat.com>
-References: <20261218-zboot-loader-v4-0-40c431cd185c@redhat.com>
-In-Reply-To: <20261218-zboot-loader-v4-0-40c431cd185c@redhat.com>
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Baoquan He <baoquan.he@linux.dev>, Mike Rapoport <rppt@kernel.org>, 
- Pasha Tatashin <tatashin@kernel.org>, Pratyush Yadav <pratyush@kernel.org>, 
- Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
- Chris Down <chris@chrisdown.name>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- kexec@lists.infradead.org, Mukesh Pilaniya <mpilaniy@redhat.com>, 
- linux-doc@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: JiAsqyArtgFWKpLL-wAd49skT5jju7kgM4wyZ7jtRS4_1797585142
-X-Mimecast-Originator: redhat.com
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 2/2] arm_mpam: Save and restore the MSC state
+ across system sleep
+To: Ping Li <leeonion.muyu@gmail.com>, Ben Horgan <ben.horgan@arm.com>
+CC: James Morse <james.morse@arm.com>, Reinette Chatre
+	<reinette.chatre@intel.com>, Fenghua Yu <fenghuay@nvidia.com>, Gavin Shan
+	<gshan@redhat.com>, Jonathan Cameron <jic23@kernel.org>, Catalin Marinas
+	<catalin.marinas@arm.com>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261218085534.3024647-1-leeonion.muyu@gmail.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261218085534.3024647-1-leeonion.muyu@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_011225_998197_35B41D0F 
-X-CRM114-Status: GOOD (  26.65  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261218_011404_478829_7278CA6C 
+X-CRM114-Status: GOOD (  17.41  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,257 +79,69 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A CONFIG_KERNEL_ZSTD build packages the Image as a zstd rather than a
-gzip zboot payload. Recognise zstd (and the legacy zstd22 name) and
-decompress it with the in-kernel zstd decompressor, taking the size from
-the frame header or, for older images, the trailing word. Payloads that
-are not a plain zstd frame are rejected.
+⚠
+*[ThunderAI | 批量停止] *已处理 25 封邮件后停止邮件处理：超出了 AI
+服务提供商的速率限制或配额。请稍后重试。
+⋮
+×忽略
 
-Signed-off-by: Mukesh Pilaniya <mpilaniy@redhat.com>
----
- arch/arm64/kernel/kexec_zboot.c | 125 +++++++++++++++++++++++++++++++++++-----
- kernel/Kconfig.kexec            |   1 +
- 2 files changed, 110 insertions(+), 16 deletions(-)
 
-diff --git a/arch/arm64/kernel/kexec_zboot.c b/arch/arm64/kernel/kexec_zboot.c
-index e7b4315d4594..2fc3c9ff0880 100644
---- a/arch/arm64/kernel/kexec_zboot.c
-+++ b/arch/arm64/kernel/kexec_zboot.c
-@@ -1,10 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0
- /*
-  * Kexec loader for EFI zboot images (vmlinuz.efi): a signed PE/COFF wrapper
-- * around a gzip-compressed arm64 Image. Verify the signature over the whole
-- * file, decompress the payload, and load the Image with the arm64 Image
-- * loader. zlib is used directly as the lib/decompress_* helpers are __init
-- * only.
-+ * around a compressed arm64 Image. Verify the signature over the whole file,
-+ * decompress the payload, and load the Image with the arm64 Image loader.
-+ * zlib/zstd are used directly as the lib/decompress_* helpers are __init only.
-  */
- 
- #define pr_fmt(fmt)	"kexec_file(zboot): " fmt
-@@ -23,6 +22,7 @@
- #include <linux/unaligned.h>
- #include <linux/vmalloc.h>
- #include <linux/zlib.h>
-+#include <linux/zstd.h>
- 
- #include <asm/image.h>
- 
-@@ -33,7 +33,7 @@ struct arm64_zboot_header {
- 	__le32	payload_offset;
- 	__le32	payload_size;
- 	__le64	load_size;		/* decompressed Image size */
--	char	compression_type[32];	/* "gzip" */
-+	char	compression_type[32];	/* "gzip" or "zstd" */
- 	__le32	linux_magic;		/* LINUX_PE_MAGIC */
- 	__le32	pe_header_offset;
- };
-@@ -47,16 +47,23 @@ static_assert(sizeof(struct arm64_zboot_header) == 0x40);
- /* Sanity bound on the decompressed Image size. */
- #define ZBOOT_MAX_IMAGE_SIZE	SZ_1G
- 
-+enum zboot_comp {
-+	ZBOOT_COMP_GZIP,
-+	ZBOOT_COMP_ZSTD,
-+};
-+
- /* Kept alive until the loaded segments have been copied. */
- struct arm64_zboot_loader_data {
- 	void *image_buf;
- };
- 
--/* Validate the header and locate the gzip payload. */
-+/* Validate the header and locate the payload. */
- static int zboot_parse(const char *buf, unsigned long len,
--		       const u8 **payload, unsigned long *payload_len)
-+		       const u8 **payload, unsigned long *payload_len,
-+		       enum zboot_comp *comp)
- {
- 	const struct arm64_zboot_header *h = (const void *)buf;
-+	enum zboot_comp c;
- 	u32 off, size;
- 
- 	if (!buf || len < sizeof(*h))
-@@ -69,27 +76,37 @@ static int zboot_parse(const char *buf, unsigned long len,
- 	    le32_to_cpu(h->pe_header_offset) >= len)
- 		return -ENOEXEC;
- 
--	if (strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
-+	if (!strncmp(h->compression_type, "gzip", sizeof(h->compression_type)))
-+		c = ZBOOT_COMP_GZIP;
-+	/* Pre-0b2c29fb68f8 kernels recorded "zstd22"; the layout is the same. */
-+	else if (!strncmp(h->compression_type, "zstd", sizeof(h->compression_type)) ||
-+		 !strncmp(h->compression_type, "zstd22", sizeof(h->compression_type)))
-+		c = ZBOOT_COMP_ZSTD;
-+	else
- 		return -ENOEXEC;
- 
- 	off = le32_to_cpu(h->payload_offset);
- 	size = le32_to_cpu(h->payload_size);
- 
--	/* Payload (with gzip framing) must lie within the file. */
--	if (off < sizeof(*h) || off > len || size > len - off ||
--	    size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN)
-+	/* The payload must lie within the file. */
-+	if (off < sizeof(*h) || off > len || size > len - off)
-+		return -ENOEXEC;
-+	if (c == ZBOOT_COMP_GZIP ? size < GZIP_HEADER_LEN + GZIP_TRAILER_LEN
-+				 : size < 8)
- 		return -ENOEXEC;
- 
- 	if (payload) {
- 		*payload = (const u8 *)buf + off;
- 		*payload_len = size;
- 	}
-+	if (comp)
-+		*comp = c;
- 	return 0;
- }
- 
- static int zboot_probe(const char *kernel_buf, unsigned long kernel_len)
- {
--	return zboot_parse(kernel_buf, kernel_len, NULL, NULL);
-+	return zboot_parse(kernel_buf, kernel_len, NULL, NULL, NULL);
- }
- 
- /* Inflate a gzip stream into a pre-sized buffer and check its CRC. */
-@@ -164,6 +181,68 @@ static int zboot_gunzip(const u8 *in, unsigned long in_len,
- 	return 0;
- }
- 
-+/* Decompress one zstd frame; it carries its own integrity checksum. */
-+static int zboot_unzstd(const u8 *in, unsigned long in_len,
-+			void *out, unsigned long out_len)
-+{
-+	zstd_dctx *dctx;
-+	void *workspace;
-+	size_t wslen, rc;
-+	int ret = -EIO;
-+
-+	wslen = zstd_dctx_workspace_bound();
-+	workspace = vmalloc(wslen);
-+	if (!workspace)
-+		return -ENOMEM;
-+
-+	dctx = zstd_init_dctx(workspace, wslen);
-+	if (dctx) {
-+		rc = zstd_decompress_dctx(dctx, out, out_len, in, in_len);
-+		if (!zstd_is_error(rc) && rc == out_len)
-+			ret = 0;
-+	}
-+
-+	vfree(workspace);
-+	return ret;
-+}
-+
-+/*
-+ * Older images (pre-9bb15b6bedd5) append the uncompressed size after the
-+ * frame instead of recording it in the frame header.
-+ */
-+static int zboot_zstd_isize(const u8 *payload, unsigned long payload_len,
-+			    const u8 *buf_end, u32 *isize)
-+{
-+	zstd_frame_header hdr;
-+	size_t rc;
-+
-+	rc = zstd_get_frame_header(&hdr, payload, payload_len);
-+	if (rc)
-+		return -EINVAL;
-+	/* hdr is only valid on success, and must be a plain frame. */
-+	if (hdr.frameType != ZSTD_frame)
-+		return -EINVAL;
-+
-+	/* zstd_decompress_dctx() also accepts trailing frames. */
-+	rc = zstd_find_frame_compressed_size(payload, payload_len);
-+	if (zstd_is_error(rc) || rc != payload_len)
-+		return -EINVAL;
-+
-+	if (hdr.frameContentSize != ZSTD_CONTENTSIZE_UNKNOWN) {
-+		if (!hdr.frameContentSize ||
-+		    hdr.frameContentSize > ZBOOT_MAX_IMAGE_SIZE)
-+			return -EINVAL;
-+		*isize = hdr.frameContentSize;
-+		return 0;
-+	}
-+
-+	if (buf_end - payload < payload_len + sizeof(*isize))
-+		return -EINVAL;
-+
-+	*isize = get_unaligned_le32(payload + payload_len);
-+	return 0;
-+}
-+
- static void *zboot_load(struct kimage *image,
- 			char *kernel, unsigned long kernel_len,
- 			char *initrd, unsigned long initrd_len,
-@@ -173,17 +252,28 @@ static void *zboot_load(struct kimage *image,
- 	struct arm64_image_header *h;
- 	const u8 *payload;
- 	unsigned long payload_len;
-+	enum zboot_comp comp;
- 	void *image_buf, *ret;
- 	u64 image_size, text_offset, memsz;
- 	u32 isize;
- 	int rc;
- 
--	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len);
-+	rc = zboot_parse(kernel, kernel_len, &payload, &payload_len, &comp);
- 	if (rc)
- 		return ERR_PTR(rc);
- 
--	/* The gzip trailer's last 4 bytes hold the uncompressed size. */
--	isize = get_unaligned_le32(payload + payload_len - 4);
-+	if (comp == ZBOOT_COMP_GZIP) {
-+		/* The gzip trailer's last 4 bytes hold the uncompressed size. */
-+		isize = get_unaligned_le32(payload + payload_len - 4);
-+	} else {
-+		rc = zboot_zstd_isize(payload, payload_len,
-+				      kernel + kernel_len, &isize);
-+		if (rc) {
-+			pr_err("zstd payload has no recorded size\n");
-+			return ERR_PTR(rc);
-+		}
-+	}
-+
- 	if (isize < sizeof(struct arm64_image_header) ||
- 	    isize > ZBOOT_MAX_IMAGE_SIZE) {
- 		pr_err("Implausible decompressed size %u\n", isize);
-@@ -194,7 +284,10 @@ static void *zboot_load(struct kimage *image,
- 	if (!image_buf)
- 		return ERR_PTR(-ENOMEM);
- 
--	rc = zboot_gunzip(payload, payload_len, image_buf, isize);
-+	if (comp == ZBOOT_COMP_GZIP)
-+		rc = zboot_gunzip(payload, payload_len, image_buf, isize);
-+	else
-+		rc = zboot_unzstd(payload, payload_len, image_buf, isize);
- 	if (rc) {
- 		pr_err("Failed to decompress payload: %d\n", rc);
- 		goto err_free_buf;
-diff --git a/kernel/Kconfig.kexec b/kernel/Kconfig.kexec
-index 7c88bfb63e92..95993a09dfe3 100644
---- a/kernel/Kconfig.kexec
-+++ b/kernel/Kconfig.kexec
-@@ -129,6 +129,7 @@ config KEXEC_ZBOOT
- 	depends on KEXEC_FILE
- 	select CRC32
- 	select ZLIB_INFLATE
-+	select ZSTD_DECOMPRESS
- 	help
- 	  Enable loading EFI zboot images with kexec_file_load(). The
- 	  signature is verified over the whole PE/COFF wrapper and the
+在 2026/12/18 16:55, Ping Li 写道:
+> Hi Jinjie, Hi Ben,
 
--- 
-Git-155)
+Hi Ping.
+
+> 
+> On 26/11/2026 20:56, Jinjie Ruan wrote:
+>> Save the state from the driver's system sleep callbacks, which run
+>> while the MSC is still accessible, and restore it from the matching
+>> resume callbacks; hibernation runs the same pair. The cpuhp
+>> callbacks leave a suspended MSC alone, so the saved monitor state is
+>> not overwritten by a second save as the secondary CPUs go offline.
+> 
+> This covers exactly the case I described: the MSCs accessible from the
+> boot CPU cannot rely on the cpuhp callbacks to save and restore their
+> state across system sleep. Using the PM callbacks, together with the
+> pm_suspended checks to avoid the second cpuhp save/restore, looks good
+> to me.
+
+You are right, we also consider the boot cpu cannot offline issue, this
+patch is also based on our similar needs.
+
+> 
+> The handling of monitor reads and configuration writes during system
+> sleep also looks appropriate. From code review, I have no objections
+> and the series fits my use case, so there is no need for a separate
+> series from me.
+> 
+> I don't have a suitable environment for board-level suspend/resume
+> testing in the near term. Once I have one, I'd be happy to run
+> suspend/resume stress tests and check both configuration enforcement
+> and monitor continuity.
+
+I did some validation on QEMU using cold reset and Suspend-to-Disk, and
+the functionality works as expected. Really looking forward to your
+testing on real hardware—I'll also be running some related tests on
+actual hardware soon.
+
+> 
+> Thanks for the patches, and Ben for pointing me at them.
+
+Thank you for the attention and review of this patch.
+
+Thanks,
+Jinjie
+
+> 
+> Thanks,
+> Ping
 
 
