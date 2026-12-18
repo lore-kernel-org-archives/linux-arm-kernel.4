@@ -2,69 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE017606A696
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:43:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79BB606A691
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:45:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rWoumjzy;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=H4hTOSSZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GWfTbLAp;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HNEEKg1q;
+	dkim=temperror header.d=ronetix.at header.i=@ronetix.at header.a=rsa-sha256 header.s=dkim header.b=gTw570zO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=RCHYEN8LcRBzeMkDMXqDAP3ZeNUeRkuWfOc2KZvtDSY=; b=rWoumjzyxlA08S5K1Fep4RU2iZ
-	88mdN4HGM67urfjs9nrk0xRHWYIW8JAmza1dYtwCJvQ4Bm2G+cWLiGyQ6lVvpFn/Qmaiu+RI0fal7
-	iOZK93WUGlkdM+IILjm8jWH3KuBCmtw2L901U2Y7IXUaU3smCaZN1f4N0Is3U4pIyZ10mk8rv7l0p
-	K1EtKDeWB/5yD6s2fc+gvAi1gRXivCXhKerWfw9kHe7YKwb4hLJabvsJANBGl4G7yxPQ51sJmgNwI
-	fhMidU4wNGcFkRH3XyhnvPFr0nL9voGot70euoq+REDMcTAgmK1CUkEVFGg51u4oL/8TPp5aRLXLL
-	5jhmSCbg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4G3QUEqfk4mTvzYPVM16qQztpZQTJnYbMgXbtRTlugQ=; b=GWfTbLApY7KtMO
+	QR4m2/MkdTMiqcOuDZd3Y5qMGRztE89gzzxbQtmCtTMB8Pqo/iiT/jLrgFAFj5/vN4dAQ3RVN5Y2u
+	SyrqzIcDFxxWpaO5MHzCArp16eD9/gYdLKll/zWhb7fIfCb8RdiL3mt4Q2Ek7TU0FmgZ0IXGzBWkr
+	rQ8stMeJfyvGdiQzf6vkvGS5xhaKQboMTldr4Ebf6lSuDmKpwzx7rFr9IkfX+xOJxqZ51lldAe5Ng
+	AfBrWqxrzD1PMCsJQ1Zirka9XxVHjTCgum7fKXle/KUlJsMwkVGT/v7wEx0zSObYcOSwk6XL2sBgm
+	WtDt/mbrJixzEtlbKUZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXJM-00000002RX3-3Rzj;
-	Fri, 18 Dec 2026 12:43:48 +0000
-Received: from smtp.cixtech.com ([140.207.15.114])
+	id 1xeXKf-00000002RkQ-3BZc;
+	Fri, 18 Dec 2026 12:45:09 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXJB-00000002RVS-31wm
+	id 1xeXKc-00000002Rjh-0XIX
+	for linux-arm-kernel@bombadil.infradead.org;
+	Fri, 18 Dec 2026 12:45:08 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=4G3QUEqfk4mTvzYPVM16qQztpZQTJnYbMgXbtRTlugQ=; b=HNEEKg1qous4W/aAGXPbXKGbLX
+	oYvGOfB8EuE7qEOBQlJxzm+mVSU3GOfGNx4kQljwDnhh2xq91mHB/M1kE+58xAjAh2EbcnmTddaZP
+	1AWsvsyRcPCWImLWvksopCYRxdj4ZEqAVa8eC4KCwuTlgJxJZCMd9CP7y/LAGwa1hZbOjzcVQSx6s
+	qLfWgoYAcpvye7iYobTtYrKg81uBa+3KoGXdEjMbSai0J7GtQK/hmb+d6KelugdUZc2csi6qOZv8d
+	uSS8mm37tqPLu0przNtDLr7ESlV/5JXB0VmKROHiCAn0FFo88YD+ri84o9Cyxk8UdVDUvOOO8FqRG
+	QbadU7Pg==;
+Received: from sxb1nlsmtp02-01.prod.sxb1.secureserver.net ([92.204.71.145])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeXKY-00000008Zsk-0chK
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 12:43:46 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797597913;
-	bh=RCHYEN8LcRBzeMkDMXqDAP3ZeNUeRkuWfOc2KZvtDSY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=H4hTOSSZYw1qhuATtlHBkAQe3Sr+A7SZGex/1lrH20XL7EPQVgqc3/Jr20tn4pVBE
-	 NPSlR8i1Sw9GC5HMPfDOVz/pEJs5edtYyq32xUE8i3jk+vEpDIRKuX9F8WeZOqzkUb
-	 oqo9fuI3uPp0HFSC3qFOxa61u3qEXOVJFx/3Ga+rZBTHMKOELFwQD4gttgwKWSrDRX
-	 Mz0hDwyrMKsneY/Mo1dVcN8JGCzxtMnHNDOwNiwCPWPMjtRg/cuy5pa6A2smFYkmYa
-	 PHQllV0+YCYHSubYMoN3dj+TuVm/Xvyqp05t5qtzmNevU5r0GsmF+csk48SPEW9+6B
-	 kHdQ57+1SDSTQ==
-Date: Fri, 18 Dec 2026 20:42:55 +0800
-From: Gary Yang <gary.yang@cixtech.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com,
-	liviu.dudau@arm.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, fugang.duan@cixtech.com,
-	daniel.almeida@collabora.com, aliceryhl@google.com,
-	p.zabel@pengutronix.de, daniel@fooishbar.org, akash.goel@arm.com,
-	karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v6 5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
-Message-ID: <ayUqT35vCO0mxnt2@gary-System-Product-Name>
-References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
- <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
+	Fri, 18 Dec 2026 12:45:04 +0000
+Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
+	by : HOSTING RELAY : with ESMTPS
+	id eTqwxzovawhKoeTqwxmyaE; Fri, 18 Dec 2026 09:02:14 +0000
+X-SECURESERVER-ACCT: 92.205.29.231
+X-CMAE-Analysis: v=2.4 cv=GvjXaU1C c=1 sm=1 tr=0 ts=6b24f696
+ a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
+ a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=omAdKuHtAAAA:8 a=f_1Hhn_br0H7o-mPaeQA:9
+ a=Wyy67VPNOpuJSy-1e4v5:22
+Received: from mailcow.ronetix.at (unknown [78.142.71.97])
+	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 0BF72CC637;
+	Fri, 18 Dec 2026 10:02:14 +0100 (CET)
+Authentication-Results: 231.29.205.92.host.secureserver.net;
+	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
+Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 402D817918;
+	Fri, 18 Dec 2026 10:02:13 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
+	t=1797584533; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=4G3QUEqfk4mTvzYPVM16qQztpZQTJnYbMgXbtRTlugQ=;
+	b=gTw570zOm0xATtTBDMAu/Ixtj56T1FXwJuXJ6YM7BqT72y6Ua/gzYUW6+Zrg61GDPKbsJJ
+	wbcuZk0lVeS4amJ2SkoywDEHeD7Me9PlTKRFvhN9a/tCDh+5pQpX8nq1H0evHBkIp5jD0A
+	mA3v6IYOwDR7w3oQSNh6r/obZtQyl5PYeL/2hd5pdAB+JDd/XokOyBmpo+BEaijvMJMxWC
+	P/edMAHiiHKQpZObRiboEX0J2P0rrbsrp1fxxJe5xhL3zGkddSiy8+FZ+cSkPeMYL2Vsao
+	estqAIbJEn9Ah9jjEBmSj00KCceErTG89WByQIE9cR72zVn6SH+Q0y7QOV7nGA==
+From: Ilko Iliev <iliev@ronetix.at>
+To: Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: kernel@pengutronix.de,
+	festevam@gmail.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Ilko Iliev <iliev@ronetix.at>
+Subject: [PATCH v2 2/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
+Date: Fri, 18 Dec 2026 10:01:55 +0100
+Message-ID: <20261218090155.931001-3-iliev@ronetix.at>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218090155.931001-1-iliev@ronetix.at>
+References: <20261218090155.931001-1-iliev@ronetix.at>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261218113245.3008548-6-cunyuan.liu@cixtech.com>
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CMAE-Envelope: MS4xfPjHdt/wKOZWNMs/d7GEj+ACVrGIetStATVka85LcvwOYMA02o4lij5bibTOHe/vD2ek+042lnAs5sh2DJxj0hkoY4gRea4UhfY6CL4ETllHJ9vNdRLN
+ 8h2/0VPA4p+l3AliBJN+lQWz/Oj9XEwyr37PrA2F/C796ShRSacZ7/uSZU+hzU/2PLQts9BkJaB4CdZpNy5Prvwcj+Ij3lKpeoivYHXGPACan0oOGPE27zwk
+ BJw3dGRmjGWJHvEvpMnzlYHlQWxRxuf3IOiv0BvHe+BLfH+nlCZ8D4Z9amnKQ0WKEfnWiKo+BMTQ3/bN8x3tQ3EGQXFN3RknsjeOqsBKEoztLc4UF5RE54gm
+ FbNYVjrbxxD+vrlDV5HoGcCA1LUbtafMccJ1+rhQO05EvxjljHN+iZBSIAgniwVDeiuEDXIlbHXPGruQkPixNxJK/LBfySZoOGk7Y/2bn0871ChOXhxe/mYr
+ pVAMQJSh8P8Gr+Z30A7EErfYROCSoY9h4kzr+19m+cDqbapH4KiHRa6rURFKASgw8VShL/7HEEOyYa+QUDt5Fp3NOK2dgBMDs1xLKA==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_044339_111177_0CE7B0C0 
-X-CRM114-Status: GOOD (  12.35  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_124502_174679_B69826F4 
+X-CRM114-Status: GOOD (  16.83  )
+X-Spam-Score: 3.8 (+++)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,73 +111,610 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-18 19:32, Cunyuan Liu wrote:
+Add the Ronetix RNX-iMX93-SMARC system on module and the Ronetix
+RNX-SMARC-CARRIER board.
 
-> Add the Sky1 Mali GPU node with its registers, interrupts, clocks,
-> external reset and GPU power domain.
-> 
-> Keep the node disabled in the SoC file and enable it on Orion O6.
-> 
-> Signed-off-by: Cunyuan Liu <cunyuan.liu@cixtech.com>
+The module has:
+ - NXP i.MX93 SoC, revision A1 or newer
+ - 2 GB LPDDR4X
+ - eMMC
+ - PCA9451A PMIC
+ - two KSZ9131 Gigabit Ethernet PHYs
+ - PCAL6416 GPIO expander
+ - USB 2.0 hub
+ - optional AP6275S Wi-Fi and Bluetooth module
 
-Reviewed-by: Gary Yang <gary.yang@cixtech.com>
+Enable the debug UART, eMMC, SD card, both Ethernet ports, USB, the
+heartbeat LED and the RTC of the carrier board. Wi-Fi, Bluetooth, audio,
+display and camera are not described yet.
 
-> ---
->  arch/arm64/boot/dts/cix/sky1-orion-o6.dts |  4 ++++
->  arch/arm64/boot/dts/cix/sky1.dtsi         | 16 ++++++++++++++++
->  2 files changed, 20 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-> index e39c87774c12..853c9c6f202c 100644
-> --- a/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-> +++ b/arch/arm64/boot/dts/cix/sky1-orion-o6.dts
-> @@ -52,6 +52,10 @@ &fch_gpio3 {
->  	status = "okay";
->  };
->  
-> +&gpu {
-> +	status = "okay";
-> +};
-> +
->  &iomuxc {
->  	pinctrl-names = "default";
->  	pinctrl-0 = <&pinctrl_hog>;
-> diff --git a/arch/arm64/boot/dts/cix/sky1.dtsi b/arch/arm64/boot/dts/cix/sky1.dtsi
-> index 0a820f45feb9..d5d347964ad7 100644
-> --- a/arch/arm64/boot/dts/cix/sky1.dtsi
-> +++ b/arch/arm64/boot/dts/cix/sky1.dtsi
-> @@ -762,6 +762,22 @@ ppi_partition1: interrupt-partition-1 {
->  			};
->  		};
->  
-> +		gpu: gpu@15010000 {
-> +			compatible = "cix,sky1-mali", "arm,mali-valhall-csf";
-> +			reg = <0x0 0x15010000 0x0 0x480000>;
-> +			interrupts = <GIC_SPI 237 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 238 IRQ_TYPE_LEVEL_HIGH 0>,
-> +				     <GIC_SPI 239 IRQ_TYPE_LEVEL_HIGH 0>;
-> +			interrupt-names = "job", "mmu", "gpu";
-> +			clocks = <&scmi_clk CLK_TREE_GPU_CLK_CORE>,
-> +				 <&scmi_clk CLK_TREE_GPU_CLK_STACKS>;
-> +			clock-names = "core", "stacks";
-> +			resets = <&s5_syscon SKY1_GPU_RESET_N>;
-> +			power-domains = <&smc_devpd SKY1_PD_GPU>;
-> +
-> +			status = "disabled";
-> +		};
-> +
->  		s5_syscon: syscon@16000000 {
->  			compatible = "cix,sky1-s5-system-control", "syscon";
->  			reg = <0x0 0x16000000 0x0 0x1000>;
-> -- 
-> 2.53.0
-> 
+Both KSZ9131 PHYs share one reset line (GPIO2_IO29). U-Boot resets
+both PHYs once in board_init(), before any Ethernet controller is
+probed, and leaves them out of reset. The line is not described here,
+so that neither MAC driver resets the PHY of the other one.
+
+Signed-off-by: Ilko Iliev <iliev@ronetix.at>
+---
+ arch/arm64/boot/dts/freescale/Makefile        |   2 +
+ .../dts/freescale/imx93-rnx-smarc-carrier.dts | 215 ++++++++++++
+ .../boot/dts/freescale/imx93-rnx-smarc.dtsi   | 325 ++++++++++++++++++
+ 3 files changed, 542 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
+ create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
+
+diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
+index a86861e3d8019..e317138aad4d9 100644
+--- a/arch/arm64/boot/dts/freescale/Makefile
++++ b/arch/arm64/boot/dts/freescale/Makefile
+@@ -1030,6 +1030,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx93-phyboard-segin-peb-eval-01.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx93-phyboard-segin-peb-wlbt-05.dtb
+ dtb-$(CONFIG_ARCH_MXC) += imx93-phycore-rpmsg.dtb
+ 
++dtb-$(CONFIG_ARCH_MXC) += imx93-rnx-smarc-carrier.dtb
++
+ dtb-$(CONFIG_ARCH_MXC) += imx93-toradex-osm-dev.dtb
+ 
+ dtb-$(CONFIG_ARCH_MXC) += imx93-tqma9352-mba91xxca.dtb
+diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
+new file mode 100644
+index 0000000000000..2462871e4ca10
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
+@@ -0,0 +1,215 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2022 NXP
++ * Copyright 2026 Ronetix GmbH
++ */
++
++/dts-v1/;
++
++#include "imx93-rnx-smarc.dtsi"
++
++/ {
++	model = "Ronetix RNX-iMX93-SMARC on RNX-SMARC-CARRIER";
++	compatible = "ronetix,imx93-smarc-carrier", "ronetix,imx93-smarc",
++		     "fsl,imx93";
++
++	aliases {
++		ethernet0 = &fec;
++		ethernet1 = &eqos;
++		gpio0 = &gpio1;
++		gpio1 = &gpio2;
++		gpio2 = &gpio3;
++		gpio3 = &gpio4;
++		i2c0 = &lpi2c1;
++		i2c1 = &lpi2c2;
++		mmc0 = &usdhc1;
++		mmc1 = &usdhc2;
++		rtc0 = &isl1208;
++		rtc1 = &bbnsm_rtc;
++		serial0 = &lpuart1;
++	};
++
++	chosen {
++		stdout-path = &lpuart1;
++	};
++
++	reg_usbotg1_vbus: regulator-usbotg1-vbus {
++		compatible = "regulator-fixed";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_reg_usbotg1_vbus>;
++		regulator-name = "USB0_VBUS";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		gpio = <&gpio4 28 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	reg_usbotg2_vbus: regulator-usbotg2-vbus {
++		compatible = "regulator-fixed";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_reg_usbotg2_vbus>;
++		regulator-name = "USB1_VBUS";
++		regulator-min-microvolt = <5000000>;
++		regulator-max-microvolt = <5000000>;
++		gpio = <&gpio4 29 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	reg_usdhc2_vmmc: regulator-usdhc2 {
++		compatible = "regulator-fixed";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
++		regulator-name = "VSD_3V3";
++		regulator-min-microvolt = <3300000>;
++		regulator-max-microvolt = <3300000>;
++		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
++		off-on-delay-us = <12000>;
++		enable-active-high;
++		bootph-pre-ram;
++		bootph-some-ram;
++	};
++};
++
++&lpi2c1 {
++	clock-frequency = <400000>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_lpi2c1>;
++	status = "okay";
++
++	isl1208: rtc@6f {
++		compatible = "isil,isl1208";
++		reg = <0x6f>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_rtc>;
++		interrupt-parent = <&gpio2>;
++		interrupts = <18 IRQ_TYPE_EDGE_FALLING>;
++	};
++};
++
++/* Console */
++&lpuart1 {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_uart1>;
++	bootph-pre-ram;
++	bootph-some-ram;
++	status = "okay";
++};
++
++&usbotg1 {
++	dr_mode = "otg";
++	disable-over-current;
++	vbus-supply = <&reg_usbotg1_vbus>;
++	status = "okay";
++};
++
++&usbotg2 {
++	vbus-supply = <&reg_usbotg2_vbus>;
++};
++
++/* SD card */
++&usdhc2 {
++	pinctrl-names = "default", "state_100mhz", "state_200mhz";
++	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
++	pinctrl-1 = <&pinctrl_usdhc2_100mhz>, <&pinctrl_usdhc2_gpio>;
++	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_gpio>;
++	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
++	vmmc-supply = <&reg_usdhc2_vmmc>;
++	bus-width = <4>;
++	no-mmc;
++	no-sdio;
++	bootph-pre-ram;
++	bootph-some-ram;
++	status = "okay";
++};
++
++&iomuxc {
++	pinctrl_lpi2c1: lpi2c1grp {
++		fsl,pins = <
++			MX93_PAD_I2C1_SCL__LPI2C1_SCL		0x40000b9e
++			MX93_PAD_I2C1_SDA__LPI2C1_SDA		0x40000b9e
++		>;
++	};
++
++	pinctrl_reg_usbotg1_vbus: regusbotg1vbusgrp {
++		fsl,pins = <
++			MX93_PAD_CCM_CLKO3__GPIO4_IO28		0x31e
++		>;
++	};
++
++	pinctrl_reg_usbotg2_vbus: regusbotg2vbusgrp {
++		fsl,pins = <
++			MX93_PAD_CCM_CLKO4__GPIO4_IO29		0x31e
++		>;
++	};
++
++	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
++		fsl,pins = <
++			MX93_PAD_SD2_RESET_B__GPIO3_IO07	0x31e
++		>;
++		bootph-pre-ram;
++	};
++
++	pinctrl_rtc: rtcgrp {
++		fsl,pins = <
++			MX93_PAD_GPIO_IO18__GPIO2_IO18		0x31e
++		>;
++	};
++
++	pinctrl_uart1: uart1grp {
++		fsl,pins = <
++			MX93_PAD_UART1_RXD__LPUART1_RX		0x31e
++			MX93_PAD_UART1_TXD__LPUART1_TX		0x31e
++		>;
++		bootph-pre-ram;
++		bootph-some-ram;
++	};
++
++	/* need to config the SION for data and cmd pad, refer to ERR052021 */
++	pinctrl_usdhc2: usdhc2grp {
++		fsl,pins = <
++			MX93_PAD_SD2_CLK__USDHC2_CLK		0x1582
++			MX93_PAD_SD2_CMD__USDHC2_CMD		0x40001382
++			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x40001382
++			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x40001382
++			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x40001382
++			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x40001382
++			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
++		>;
++		bootph-pre-ram;
++		bootph-some-ram;
++	};
++
++	/* need to config the SION for data and cmd pad, refer to ERR052021 */
++	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
++		fsl,pins = <
++			MX93_PAD_SD2_CLK__USDHC2_CLK		0x158e
++			MX93_PAD_SD2_CMD__USDHC2_CMD		0x4000138e
++			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x4000138e
++			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x4000138e
++			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x4000138e
++			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x4000138e
++			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
++		>;
++	};
++
++	/* need to config the SION for data and cmd pad, refer to ERR052021 */
++	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
++		fsl,pins = <
++			MX93_PAD_SD2_CLK__USDHC2_CLK		0x15fe
++			MX93_PAD_SD2_CMD__USDHC2_CMD		0x400013fe
++			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x400013fe
++			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x400013fe
++			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x400013fe
++			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x400013fe
++			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
++		>;
++	};
++
++	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
++		fsl,pins = <
++			MX93_PAD_SD2_CD_B__GPIO3_IO00		0x31e
++		>;
++		bootph-pre-ram;
++		bootph-some-ram;
++	};
++};
+diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
+new file mode 100644
+index 0000000000000..611ab24fd1e09
+--- /dev/null
++++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
+@@ -0,0 +1,325 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * Copyright 2022 NXP
++ * Copyright 2026 Ronetix GmbH
++ *
++ * Product homepage:
++ * https://ronetix.at/product/rnx-imx93-smarc-som-with-nxp-i-mx93-in-smarc-form-factor/
++ */
++
++#include <dt-bindings/leds/common.h>
++#include "imx93.dtsi"
++
++/ {
++	model = "Ronetix RNX-iMX93-SMARC SoM";
++	compatible = "ronetix,imx93-smarc", "fsl,imx93";
++
++	leds {
++		compatible = "gpio-leds";
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_leds>;
++
++		led-0 {
++			color = <LED_COLOR_ID_GREEN>;
++			function = LED_FUNCTION_HEARTBEAT;
++			gpios = <&gpio2 28 GPIO_ACTIVE_HIGH>;
++			linux,default-trigger = "heartbeat";
++		};
++	};
++
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		linux,cma {
++			compatible = "shared-dma-pool";
++			reusable;
++			alloc-ranges = <0 0x80000000 0 0x40000000>;
++			size = <0 0x10000000>;
++			linux,cma-default;
++		};
++	};
++};
++
++&eqos {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_eqos>;
++	phy-mode = "rgmii-id";
++	phy-handle = <&ethphy1>;
++	status = "okay";
++
++	mdio {
++		compatible = "snps,dwmac-mdio";
++		#address-cells = <1>;
++		#size-cells = <0>;
++		clock-frequency = <5000000>;
++
++		ethphy1: ethernet-phy@1 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <1>;
++		};
++	};
++};
++
++&fec {
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_fec>;
++	phy-mode = "rgmii-id";
++	phy-handle = <&ethphy2>;
++	fsl,magic-packet;
++	status = "okay";
++
++	mdio {
++		#address-cells = <1>;
++		#size-cells = <0>;
++		clock-frequency = <5000000>;
++
++		ethphy2: ethernet-phy@2 {
++			compatible = "ethernet-phy-ieee802.3-c22";
++			reg = <2>;
++		};
++	};
++};
++
++&lpi2c2 {
++	clock-frequency = <400000>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&pinctrl_lpi2c2>;
++	bootph-pre-ram;
++	bootph-some-ram;
++	status = "okay";
++
++	pcal6416: gpio@20 {
++		compatible = "nxp,pcal6416";
++		reg = <0x20>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&pinctrl_pcal6416>;
++		gpio-controller;
++		#gpio-cells = <2>;
++		interrupt-controller;
++		#interrupt-cells = <2>;
++		interrupt-parent = <&gpio3>;
++		interrupts = <27 IRQ_TYPE_LEVEL_LOW>;
++	};
++
++	pmic@25 {
++		compatible = "nxp,pca9451a";
++		reg = <0x25>;
++		interrupt-parent = <&pcal6416>;
++		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
++		bootph-pre-ram;
++		bootph-some-ram;
++
++		regulators {
++			bootph-pre-ram;
++			bootph-some-ram;
++
++			buck1: BUCK1 {
++				regulator-name = "VDD_SOC";
++				regulator-min-microvolt = <610000>;
++				regulator-max-microvolt = <950000>;
++				regulator-boot-on;
++				regulator-always-on;
++				regulator-ramp-delay = <3125>;
++			};
++
++			/* LPDDR4X VDDQ, 25 mV above nominal for signal margin */
++			buck2: BUCK2 {
++				regulator-name = "VDDQ_0V6";
++				regulator-min-microvolt = <625000>;
++				regulator-max-microvolt = <625000>;
++				regulator-boot-on;
++				regulator-always-on;
++				regulator-ramp-delay = <3125>;
++			};
++
++			buck4: BUCK4 {
++				regulator-name = "VDD_3V3";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			buck5: BUCK5 {
++				regulator-name = "VDD_1V8";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			/* LPDDR4X VDD2, 50 mV above nominal for signal margin */
++			buck6: BUCK6 {
++				regulator-name = "NVCC_DRAM_1V1";
++				regulator-min-microvolt = <1150000>;
++				regulator-max-microvolt = <1150000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			ldo1: LDO1 {
++				regulator-name = "NVCC_BBSM_1V8";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			ldo4: LDO4 {
++				regulator-name = "VDD_ANA_0V8";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <800000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			ldo5: LDO5 {
++				regulator-name = "NVCC_SD2";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++		};
++	};
++};
++
++/* On-module USB2514B hub */
++&usbotg2 {
++	dr_mode = "host";
++	disable-over-current;
++	status = "okay";
++};
++
++/* eMMC */
++&usdhc1 {
++	pinctrl-names = "default", "state_100mhz", "state_200mhz";
++	pinctrl-0 = <&pinctrl_usdhc1>;
++	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
++	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
++	bus-width = <8>;
++	non-removable;
++	bootph-pre-ram;
++	bootph-some-ram;
++	status = "okay";
++};
++
++&wdog3 {
++	status = "okay";
++};
++
++&iomuxc {
++	pinctrl_eqos: eqosgrp {
++		fsl,pins = <
++			MX93_PAD_ENET1_MDC__ENET_QOS_MDC			0x57e
++			MX93_PAD_ENET1_MDIO__ENET_QOS_MDIO			0x57e
++			MX93_PAD_ENET1_RD0__ENET_QOS_RGMII_RD0			0x57e
++			MX93_PAD_ENET1_RD1__ENET_QOS_RGMII_RD1			0x57e
++			MX93_PAD_ENET1_RD2__ENET_QOS_RGMII_RD2			0x57e
++			MX93_PAD_ENET1_RD3__ENET_QOS_RGMII_RD3			0x57e
++			MX93_PAD_ENET1_RXC__CCM_ENET_QOS_CLOCK_GENERATE_RX_CLK	0x5fe
++			MX93_PAD_ENET1_RX_CTL__ENET_QOS_RGMII_RX_CTL		0x57e
++			MX93_PAD_ENET1_TD0__ENET_QOS_RGMII_TD0			0x57e
++			MX93_PAD_ENET1_TD1__ENET_QOS_RGMII_TD1			0x57e
++			MX93_PAD_ENET1_TD2__ENET_QOS_RGMII_TD2			0x57e
++			MX93_PAD_ENET1_TD3__ENET_QOS_RGMII_TD3			0x57e
++			MX93_PAD_ENET1_TXC__CCM_ENET_QOS_CLOCK_GENERATE_TX_CLK	0x5fe
++			MX93_PAD_ENET1_TX_CTL__ENET_QOS_RGMII_TX_CTL		0x57e
++		>;
++	};
++
++	pinctrl_fec: fecgrp {
++		fsl,pins = <
++			MX93_PAD_ENET2_MDC__ENET1_MDC			0x57e
++			MX93_PAD_ENET2_MDIO__ENET1_MDIO			0x57e
++			MX93_PAD_ENET2_RD0__ENET1_RGMII_RD0		0x57e
++			MX93_PAD_ENET2_RD1__ENET1_RGMII_RD1		0x57e
++			MX93_PAD_ENET2_RD2__ENET1_RGMII_RD2		0x57e
++			MX93_PAD_ENET2_RD3__ENET1_RGMII_RD3		0x57e
++			MX93_PAD_ENET2_RXC__ENET1_RGMII_RXC		0x5fe
++			MX93_PAD_ENET2_RX_CTL__ENET1_RGMII_RX_CTL	0x57e
++			MX93_PAD_ENET2_TD0__ENET1_RGMII_TD0		0x57e
++			MX93_PAD_ENET2_TD1__ENET1_RGMII_TD1		0x57e
++			MX93_PAD_ENET2_TD2__ENET1_RGMII_TD2		0x57e
++			MX93_PAD_ENET2_TD3__ENET1_RGMII_TD3		0x57e
++			MX93_PAD_ENET2_TXC__ENET1_RGMII_TXC		0x5fe
++			MX93_PAD_ENET2_TX_CTL__ENET1_RGMII_TX_CTL	0x57e
++		>;
++	};
++
++	pinctrl_leds: ledsgrp {
++		fsl,pins = <
++			MX93_PAD_GPIO_IO28__GPIO2_IO28		0x31e
++		>;
++	};
++
++	pinctrl_lpi2c2: lpi2c2grp {
++		fsl,pins = <
++			MX93_PAD_I2C2_SCL__LPI2C2_SCL		0x40000b9e
++			MX93_PAD_I2C2_SDA__LPI2C2_SDA		0x40000b9e
++		>;
++		bootph-pre-ram;
++		bootph-some-ram;
++	};
++
++	pinctrl_pcal6416: pcal6416grp {
++		fsl,pins = <
++			MX93_PAD_CCM_CLKO2__GPIO3_IO27		0x31e
++		>;
++	};
++
++	/* need to config the SION for data and cmd pad, refer to ERR052021 */
++	pinctrl_usdhc1: usdhc1grp {
++		fsl,pins = <
++			MX93_PAD_SD1_CLK__USDHC1_CLK		0x1582
++			MX93_PAD_SD1_CMD__USDHC1_CMD		0x40001382
++			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x40001382
++			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x40001382
++			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x40001382
++			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x40001382
++			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x40001382
++			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x40001382
++			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x40001382
++			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x40001382
++			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x1582
++		>;
++		bootph-pre-ram;
++		bootph-some-ram;
++	};
++
++	/* need to config the SION for data and cmd pad, refer to ERR052021 */
++	pinctrl_usdhc1_100mhz: usdhc1-100mhzgrp {
++		fsl,pins = <
++			MX93_PAD_SD1_CLK__USDHC1_CLK		0x158e
++			MX93_PAD_SD1_CMD__USDHC1_CMD		0x4000138e
++			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x4000138e
++			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x4000138e
++			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x4000138e
++			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x4000138e
++			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x4000138e
++			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x4000138e
++			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x4000138e
++			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x4000138e
++			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x158e
++		>;
++	};
++
++	/* need to config the SION for data and cmd pad, refer to ERR052021 */
++	pinctrl_usdhc1_200mhz: usdhc1-200mhzgrp {
++		fsl,pins = <
++			MX93_PAD_SD1_CLK__USDHC1_CLK		0x15fe
++			MX93_PAD_SD1_CMD__USDHC1_CMD		0x400013fe
++			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x400013fe
++			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x400013fe
++			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x400013fe
++			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x400013fe
++			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x400013fe
++			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x400013fe
++			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x400013fe
++			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x400013fe
++			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x15fe
++		>;
++	};
++};
+-- 
+2.53.0
+
 
