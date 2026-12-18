@@ -2,66 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51984606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:57:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21190606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:01:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVSHzd2g;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FXHsVwyC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oD31b3Lb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=CDPA/I5+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sp2WC0MmcufZEHunp48TxwaWPjuFcEkgsv3ZUJfIWN8=; b=lVSHzd2g+K8UW6
-	0fx6R9ZiS12yTfhsPBWDW4vHm2H0Xpe0VlSaObj6hP5rsYi0f37EfHZ/SH3k/SEZ/5a0OCiDymAMB
-	z69O27ma9RaufjPHMb+m6C4ptgFqJS/UJVWSNHQegLqPcSvSdoSzA/tDbJbFLCtgeTbrk5uQh7Wkh
-	FvVbwrsFM4T8Xrsd9ALd+UIGE5to5QlrEMPguUY6eprtIsoUltWfAx638ryKThijgucRHwn+z0Lej
-	5uPK4+A0znlAFm06psiO+vTW8QmlX6lCpkc47JBXhVkR0pPDxvmqEZ0TKbkSk7qGCeAGwv2E/mwgY
-	HGIXhqL9exhblUDKPVFg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=dGSnJDtv0mw09BXMD+e4noBkSBBZ1nDryLx2VUnhBeI=; b=oD31b3LblKN/xnqhqRFSPPUHNI
+	nixfjtabWbMaGcKcG/YJTUHr75i+PhGsBVyWUnDhRz02m/3uNIN84BNIj6otcmjyZ4xdgOxR1+dyS
+	Ovc+t7qk87Ahe248HDUJsxt+dUPNAu2ZQkylSebamPTlR7qf69VUQWlQrcGU8NVamiMoanfBInD1R
+	NW/4mAFYCN0c5De3p8AWuvYOdyiuHc12AaC6Y1MHSSpgLNTHq5nF2EW3cTBY3YfjzDG34YDtcQ7z9
+	RIysxswzxO2zfqIw3jcmtro4tSOVWSmsZJUAKlz0CNlqLaKcPrqblFv94fWXitV89WWp1m3IoCu84
+	lrhxm6zA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVdg-000000025j9-297H;
-	Fri, 18 Dec 2026 10:56:40 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVcm-000000025cO-3KFk;
-	Fri, 18 Dec 2026 10:55:55 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 913F31A00;
-	Fri, 18 Dec 2026 02:55:36 -0800 (PST)
-Received: from e123648.arm.com (unknown [10.57.1.203])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9D6BF3F86F;
-	Fri, 18 Dec 2026 02:55:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797591339; bh=homJk+ODD5Wa7PlJQzPDTXLCsefkZcoRFel1U4vrMAs=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=FXHsVwyCZqFz0g/84qD6wWPcijzFPoi5EWh62+1nGt71npdapMzLqNqiJoLyxxFtN
-	 YR0rSj3+s1FhwmnbUj5kPt+AYKmEwpCkpqyt5nG+DcHZvUuLuAlb5+uGSchBrO1p5b
-	 2yMqsAdSQg//8X5FqDlbCALMuXn+Throsdg7N3PU=
-From: Lukasz Luba <lukasz.luba@arm.com>
-To: linux-kernel@vger.kernel.org,
-	Heiko Stuebner <heiko@sntech.de>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Lukasz Luba <lukasz.luba@arm.com>
-Subject: [PATCH 2/2] arm64: dts: rockchip: Update RK3588 CPU dynamic power coefficients
-Date: Fri, 18 Dec 2026 10:55:18 +0000
-Message-Id: <20261218105518.767161-2-lukasz.luba@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261218105518.767161-1-lukasz.luba@arm.com>
-References: <20261218105518.767161-1-lukasz.luba@arm.com>
+	id 1xeVhc-000000026O2-3UFB;
+	Fri, 18 Dec 2026 11:00:45 +0000
+Received: from vps0.lunn.ch ([156.67.10.101])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeVfc-0000000267D-0NTn
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 11:00:28 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=dGSnJDtv0mw09BXMD+e4noBkSBBZ1nDryLx2VUnhBeI=; b=CDPA/I5+mquVCbAFDItrwuWw1e
+	g8u2fIv+TSscoSgMDE1Uhbo0eKRLvX/HUw6tGMdEfz5C7pbuQF/WnT/4ZoDH1PilwAf7+NyWIcHQe
+	Z8V5l2/3kl4p1UQzbRIzc6ayTcocm2YqoFjcRPyWpyGNIffQP5uo9+YUURt4DLh1Jk9Y=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xeVfH-005sO4-TF; Fri, 18 Dec 2026 11:58:19 +0100
+Date: Fri, 18 Dec 2026 11:58:19 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alex Elder <elder@riscstar.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, hkallweit1@gmail.com,
+	linux@armlinux.org.uk, richardcochran@gmail.com,
+	p.zabel@pengutronix.de, peppe.cavallaro@st.com,
+	joabreu@synopsys.com, mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com, daniel@riscstar.com,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next 1/5] dt-bindings: net: add support for Toshiba
+ TC9564
+Message-ID: <7e2b7331-8b50-4e69-b3a8-5c01127d26d8@lunn.ch>
+References: <20261019030129.1470307-1-elder@riscstar.com>
+ <20261019030129.1470307-2-elder@riscstar.com>
+ <7ea35e21-aa5d-4ded-ae4d-fb88d072cdad@lunn.ch>
+ <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <5738c671-c72c-4bbd-99b1-47369dfd2b73@riscstar.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_025544_980354_9508C225 
-X-CRM114-Status: GOOD (  12.56  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261218_025846_937322_ABDB4AE1 
+X-CRM114-Status: UNSURE (   9.06  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,177 +82,35 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With the revised CPU capacities, the energy model assigns a lower
-cost to the lowest Cortex-A76 OPP than to the lowest Cortex-A55 OPP.
-As a result, even a light periodic task spends most of its runtime
-on the Cortex-A76 CPUs.
+> Anyway, should I simply omit specifying what's supported in *our*
+> binding and just inherit phy-mode from "snps,dwmac.yaml"?
 
-Estimate the coefficients from two sweeps of the 19 CPU OPPs across
-the three frequency domains. Pin one busy rt-app worker to one CPU
-per domain in turn. At each fixed OPP, subtract idle board input
-power from active input power. Fit P = C * V^2 * f by least squares
-through the origin, pooling the two Cortex-A76 domains.
-
-The fitted values are 150.2 for the Cortex-A55 and 576.2 for the
-Cortex-A76. Round these to 150 and 576 respectively. The input
-power measurements include shared platform and regulator losses,
-so the coefficients are estimates for this workload.
-
-Compare predicted power at the nominal OPP voltages and frequencies
-with measured power above idle. Average the two sweeps at each OPP
-and give each domain and frequency pair equal weight. This gives
-5 points for the Cortex-A55 and 14 for the two Cortex-A76 domains.
-
-The root mean square error (RMSE) is computed on the data used for
-the ordinary least squares (OLS) fit. NRMSE is RMSE divided by the
-mean measured power above idle for each CPU type, expressed as a
-percentage.
-
-  CPU type     Model       Coefficient   RMSE (mW)   NRMSE
-  Cortex-A55   original            228       79.84   57.42%
-  Cortex-A55   OLS              150.19        4.36    3.14%
-  Cortex-A55   proposed            150        4.37    3.14%
-  Cortex-A76   original            416      251.25   30.99%
-  Cortex-A76   OLS              576.20       39.65    4.89%
-  Cortex-A76   proposed            576       39.65    4.89%
-
-Tests on a ROCK 5B+ used an power meter and a single unpinned
-SCHED_OTHER rt-app task with EAS enabled and the schedutil governor.
-Both configurations used CPU capacities of 298 for the Cortex-A55 and
-1024 for the Cortex-A76.
-
-The requested duty cycle is the configured run time divided by the period.
-Calibration was fixed at 137 ns.
-
-Each entry averages 10 six-second runs using the middle five
-seconds of each run. The order of duty cycles varied across rounds.
-Each configuration ran in a separate boot. The idle baseline was
-the median of ten idle windows after excluding the initial window
-on each boot.
-
-The table shows mean board power above idle for the original
-coefficients (228/416) and the proposed coefficients (150/576).
-
-  Duty cycle   Current (mW)    New (mW)     Saving
-         10%           26.1        10.0      61.7%
-         20%           46.8        19.0      59.4%
-         30%           67.7        41.7      38.4%
-         40%           89.5        89.9      -0.4%
-         50%          107.0       108.6      -1.5%
-         60%          121.9       122.7      -0.7%
-         80%          104.4       107.2      -2.7%
-
-At 10-30% requested duty cycle, mean power above idle falls from
-46.9 mW to 23.6 mW, a reduction of 49.7%.
-
-Use the following rt-app configuration for a 20% duty cycle.
-For the other duty cycles, set "run" to 1010 times the requested
-percentage in microseconds.
-
-  {
-    "global": {
-      "duration": 6, "calibration": 137,
-      "default_policy": "SCHED_OTHER",
-      "logdir": ".", "log_basename": "smoke"
-    },
-    "tasks": {
-      "worker": {
-        "loop": -1, "run": 20200,
-        "timer": { "ref": "unique", "period": 101000 }
-      }
-    }
-  }
-
-Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
----
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-index bf43018c738e..a8eb28fabfaa 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-@@ -104,7 +104,7 @@ cpu_l0: cpu@0 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <128>;
- 			next-level-cache = <&l2_cache_l0>;
--			dynamic-power-coefficient = <228>;
-+			dynamic-power-coefficient = <150>;
- 			#cooling-cells = <2>;
- 		};
+Seems reasonable. Make the C code fail the probe if an unsupported
+value is found.
  
-@@ -123,7 +123,7 @@ cpu_l1: cpu@100 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <128>;
- 			next-level-cache = <&l2_cache_l1>;
--			dynamic-power-coefficient = <228>;
-+			dynamic-power-coefficient = <150>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -142,7 +142,7 @@ cpu_l2: cpu@200 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <128>;
- 			next-level-cache = <&l2_cache_l2>;
--			dynamic-power-coefficient = <228>;
-+			dynamic-power-coefficient = <150>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -161,7 +161,7 @@ cpu_l3: cpu@300 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <128>;
- 			next-level-cache = <&l2_cache_l3>;
--			dynamic-power-coefficient = <228>;
-+			dynamic-power-coefficient = <150>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -180,7 +180,7 @@ cpu_b0: cpu@400 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <256>;
- 			next-level-cache = <&l2_cache_b0>;
--			dynamic-power-coefficient = <416>;
-+			dynamic-power-coefficient = <576>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -199,7 +199,7 @@ cpu_b1: cpu@500 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <256>;
- 			next-level-cache = <&l2_cache_b1>;
--			dynamic-power-coefficient = <416>;
-+			dynamic-power-coefficient = <576>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -218,7 +218,7 @@ cpu_b2: cpu@600 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <256>;
- 			next-level-cache = <&l2_cache_b2>;
--			dynamic-power-coefficient = <416>;
-+			dynamic-power-coefficient = <576>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -237,7 +237,7 @@ cpu_b3: cpu@700 {
- 			d-cache-line-size = <64>;
- 			d-cache-sets = <256>;
- 			next-level-cache = <&l2_cache_b3>;
--			dynamic-power-coefficient = <416>;
-+			dynamic-power-coefficient = <576>;
- 			#cooling-cells = <2>;
- 		};
- 
--- 
-2.34.1
+> Otherwise, I think something more like this:
+> 
+>     phy-mode:
+>       enum:
+>         - 10gbase-r
+>         - usxgmii
+>         - 2500base-x
+>         - sgmii
+>         - rgmii
+> 
+> (Should the rgmii option be constrained somehow?)
 
+Can your support all four rgmii modes? Or does this MAC have hard
+coded delays you cannot turn off?
+
+https://elixir.bootlin.com/linux/v6.15/source/Documentation/devicetree/bindings/net/ethernet-controller.yaml#L287
+
+      Andrew
 
