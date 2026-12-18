@@ -2,110 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD14606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE59606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:21:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i15xYMIE;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTu/AxG5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BhXpKgwN;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JxGDREuj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=; b=i15xYMIE64120BzpjUlhblUEXd
-	9qGW2e0/uRPI7vClrRsXlWuNfyJ3AuE09b0ybsPX3gSqHri+rMp0+vawoBJOcx0w6d39TNktDJDJg
-	BZnC4tcD4bUw6vB/U8fb0NgiFW8xAvl7jJ1Nk1MIQ7QK8FywLwG309gOO8I+/PaauYzU4bIUT2S5s
-	9q6Q3JUYbOEynX3203Jl+hvqf+s0IBm5QliK1PUuJqDSJkPYxQrDxQG/IOxjpSFf7KaI+lTnb2KvH
-	p0FEXXLBedt8wdGod5vI8Z+vbfvNtrNUPd9+0Ad5hFd9MJScbTJ+Sh52JWzAPjIKvGXLzWM//SIyZ
-	aH2LhN5Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=pC66qeZrV4iAXVnLl6tZAI8Gka33YH1Q56onGp1UP7s=; b=BhXpKgwNBLNz4p
+	i0nv2DhwbaHGixGFWz3IPLxeNJ55GiM7oHV6ut0p0XaFTsGOYhbw/+foZrogKywx5b5FWErqmG+qB
+	056FfEtq9u10aaRT54b0ZzJk1jcCDg5hd6BFr3GoeQ1UeFTjI8ST/LvqPRvICJF4S3hPRHX99dqMg
+	yJjiFNE0eGHjU6lQO9HgVgiXt4zvYM7ImtAi+CmLuYZygLaSu/32CmfsmvaoLgfUXCSRizRx5vaiW
+	Q/LBD75QR6wmcrDlMAadRJzwnKFarUom0Dd577hPSAchdzwzEzz+KJugXq3g4Ds9unFfTcVsvE4Fm
+	CJWcQ1MnhbQFm9F1HKbA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJV-00000002dRr-0wXS;
-	Fri, 18 Dec 2026 13:48:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeZmH-00000002tRV-1k6V;
+	Fri, 18 Dec 2026 15:21:49 +0000
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJS-00000002dR0-3bkH;
-	Fri, 18 Dec 2026 13:47:59 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6868B42ABA;
-	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797601678;
-	b=w/NP00FhOY+7u0wOwXGbqrzojgAMWdYPkrOcFPwMg9/zUAZwULYBjS9K/RBAF6TFiQs+
-	 VD9FWV9l3d7BZUnRpuz9RM5rQl4mui+tuBSElqYCxzuxN4zfQqxZZhwtpVpG5T+pcz928
-	 VcWfz6e2KwEmauCaquOlNBw26o82Apmy69h7bS82Wi65WXTujkmNzIrHi2RwCLGgI8EqT
-	 RbsmFkMRgfZDKf5oAT4fplFLoRDFiUS/IWkw+3Xc8VUAp9X+wMJiC4zjxMaIXm9WvZomv
-	 yIumAx2nAicOoduUGw2ykPQDuXYwQCmkaA6aqvuluLlHHy36pppD4WqLYtj7CPCg7uA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601678;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
-	b=eMNk9q5y71V3p5K0cuVmO3Yv8rngcD9wDho9fDyZJA1ski6nuLpEinPMZA6Lj1cbphoS
-	 xwZ624wsjcBKDqPPeA+IimJ+Gy9NJFiqeWZqecuDWiyFvgz36rYoEbAm7dce9ki050drw
-	 +3Uev62GMoQtuCOfQRpL5Z3w6xqxZhmNLFxwzB+BQBTj8slVZ66F3kx6BbSklrRzRj9Bt
-	 nR/8BlBUui6yZ3eqW0b+xwz3mSV7ewCbSH6+KixKIJm7wSIk155tvH+UIe/Zs2YyMT6bd
-	 Wam3viZlrqCjoWg3KBzvHGG29QtTsaPQFlITPOCnqI9J8Frw+JywYlwI6hW5WjhnW8w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DB8E1F000DD;
-	Fri, 18 Dec 2026 13:47:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601678;
-	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=XTu/AxG5jAKjtIdGgqRMhg2s8w8iPM/541D6YlCYjcWzKziIXSnL6GWHO0EvMzhu0
-	 kSO+fqeVyNYaJ+9anL7Yjqq2CIEO/VfFmoLp7/CtTtErR88oBGcpzNo8ejUu2txu6e
-	 BS4xDsYnDRzJdOsRqQUWdj9CbEpHhPqGqOS3Xq4PErP+LGW4AUEKq4MafH2zYBeITh
-	 lsI0egKzQsjD0c1Xiqv+WPV1JNf+OU3DDMQF2rOIFUv2iNabiNHemq5G3KKw6KspgX
-	 tVFOWC0yPKjExWMZdBch+EGMYkmmv2xPAXQ1ITA3U3bo9nkq7PaIKAc/CyR5G/c55h
-	 h+cHfcznvw68g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EB33A55307;
-	Fri, 18 Dec 2026 13:47:56 +0000 (UTC)
-From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Subject: [PATCH 00/20] (no cover subject)
-Date: Fri, 18 Dec 2026 13:47:51 +0000
-Message-Id: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+	id 1xeZmF-00000002tQy-0Ip2
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 15:21:48 +0000
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so17069465e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:21:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797607305; x=1798212105; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pC66qeZrV4iAXVnLl6tZAI8Gka33YH1Q56onGp1UP7s=;
+        b=JxGDREujYD6F0shX2AuynoFZwHuglPug+pEXOBpGYum2vK/3Vfi+hbo9CF3A+6Hs2z
+         pUfiuubzQ4A+S8rsd8iszEOanH/0BoQHytJ+steJTjzIKxEjmBsxYPBi+95jr9Bifb6H
+         qoAUq7pJRz+VxZXMXIX6qBMRoA5nl+PA5jH2Se+s90gSz1zRIg/ezYA46N3Jkzsxe+4j
+         zmJ2nuQ4BVzxu5SM6C4ZBCFRe9nIPVIZgigJg154/bCKUD2X0oc31/Dbmok8OebHYraD
+         S5gLycdfUHC3/x4RkYL6K51OwckCDKMPsRtt/mCBcZYynTq4bse069/sC+qTOX10dU7b
+         5JWw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797607305; x=1798212105;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pC66qeZrV4iAXVnLl6tZAI8Gka33YH1Q56onGp1UP7s=;
+        b=0UreE99T90lV5td/kcGMZDkgTeGsTNUJa9QBIal6Xvzz8diVE5YNnIj4FwmFNgvmzl
+         +RRfwOKwLLB3eRy55MByxxWWMQg02S9aIY86YujyGlzqKKlPa3H11NN8Vm7k7CGbM7iA
+         m1yDMeoDcjcB6G69zPVNebwq//hKsYyewgk225tNjoOfsSZKN+HDB0XHBztvNVsqiHDR
+         Wmto4W9aiq1HnHb+zsqH2eH6644UU5WcEikGxRGihih5xSI8sJuhhvC/b7nn14rV2omR
+         GZ1JDoiUEjIIaesGqGO52iQE1fxlN7qhUFBElheriPnte8hrTenTFesRI8Wn6pdWQKqN
+         1FGw==
+X-Forwarded-Encrypted: i=1; AL+hErHFc/CDSnxFrWYIhRrwrfnhn1bNn1b5ktg/N8EfNPmd00zi2rT2SiLbqWyPjHKszCbiXmdZt/GWT7nk9bQOn7Rh@lists.infradead.org
+X-Gm-Message-State: AB4q+uEuIscMno1nc41QbRuk/6b0cO4K1neHjp7C+V5b3ISgfskMATCY
+	RrOi8kGBP5L4uExyLF7GbDxV+3ACdAz/MPcVndC4GQ9oIANtCYmJsUQEz2QPUHzjGFg=
+X-Gm-Gg: AZFdTZfhWDg28S3fdMu2ttfRc6dOHSqvSheXCGuxHedkyvcQbeLMfKUVFf3It1dSj7c
+	zJXRkAz67UQCvAXhfycHcgB5QCGI/ZAaNPxw7R+vxHUei2j44bsH8dkyA0ZsyPQEWOOkjP8hq2O
+	yCRRRQScyeM4vSvxstntrWW2Sqg9UcCtrG8swxrpTy0ySxmg90T/RDH4f4J5prBqzghFfgqbOiI
+	+sF3fsl9giyQOemkeqDBck/lNMxfqXiinKl+zWtxKy14DY2eWNUvlse9P8qrxmu8o37oGqvip4+
+	BYSSBNE9WpfVkpMtB4od4Et4r/NbCePFXsUaPtlDtAErKyJ3PAAOTEek24IrJzHv63yvpd/Dt9H
+	ahKdH35FmGzwtVq5fMNAnXgD57GqcsvBqeubKP6CpOE2DQJVBHXE8H8RZM175xPssRlNWYkMruu
+	NgtvEca6MCpoDfGavmCUiEOOpRhBtR1ZDjWG2I1Mgr2F4TCUn/aN0/Y6oDy8oBCvrXVvMuzMk9Z
+	/UQt7tWkENKARBLrGTkPDjXAXRUr/SmlM8MlSUimL0LRt6ZgR/z0OH1t06kWsFLT2MFKZtm96hZ
+	CCinwhFOyeSoTzxlwmz32H7CMtafFziICRh0RxJzlZ7Sxwy0gmnrvDGnkxhW
+X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr79732975e9.28.1797607305138;
+        Fri, 18 Dec 2026 07:21:45 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm1731265e9.3.2026.12.18.07.21.43
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 07:21:44 -0800 (PST)
+Message-ID: <6528ab06-81d4-4970-863c-726b53faaa63@linaro.org>
+Date: Fri, 18 Dec 2026 17:21:42 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAIc5JWsC/yXMQQqDMBBG4avIrB1oEijSq5Qu2uS3jmgMmSqCe
- HdjXX6L9zZSZIHSo9ooYxGVKRaYuiLfveMXLKGY7M3ejTUNj9Ap8pJmTpIwSAS7JiA4671xjkq
- YMlpZ/9Pn67LOnx7+d55o3w+aB3zedgAAAA==
-X-Change-ID: 20261218-meson-vpu-pipeline-38ded32cc133
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=5741;
- i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=k6Q00ULYotd9h5Sf1PzzTO7E9Sg6+j7LKiSBqoZJ/CU=;
- b=DCbaY9mmg3q2f8yjEA28WdfU08u9GtNetS5o+cGJSLiYXAQLBR4heUl1VhdnqJzSNrt5txRYv
- ujDbikJcIXHCF5t2VStMAwfqGEu9GcrcJJZFgKcXk0eskPGOatren/a
-X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
- pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
-X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
- auth_id=1920
-X-Original-From: Ao Xu <ao.xu@amlogic.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+ <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
+ <0d7109ec56bbbdf465c28b032f89f11e22de96a3.camel@linaro.org>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <0d7109ec56bbbdf465c28b032f89f11e22de96a3.camel@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_072147_143419_8434889D 
+X-CRM114-Status: UNSURE (   5.61  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,150 +118,19 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: ao.xu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series refactors the Amlogic Meson DRM driver to introduce a
-block-based VPU pipeline framework.
-
-The existing driver handles VPU hardware configuration across several
-large source files, including meson_plane.c, meson_overlay.c,
-meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
-variations are spread across these files, making the driver increasingly
-difficult to maintain and extend to newer SoCs.
-
-The goal of this series is to separate hardware block implementations
-from pipeline management and SoC-specific hardware descriptions,
-while preserving the existing DRM atomic interfaces.
-
-Design overview
-
-The new framework introduces four main components:
-
-1. RDMA
-   The RDMA implementation is refactored to provide a more generic and
-   maintainable register update mechanism.
-
-   RDMA provides the register update mechanism used by the VPU pipeline
-   to synchronize hardware configuration changes with vblank.
-
-2. VPU blocks
-
-   Each hardware block is represented by a common descriptor and
-   operation interface.
-
-   Individual blocks implement their own initialization, atomic
-   checking, configuration, enable and disable operations.
-
-   The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
-   OSD blend, Video MIF, Video AFBC, Video scaler and VPP
-   preblend/postblend.
-
-3. VPU pipeline
-
-   A pipeline describes how hardware blocks are organized and
-   coordinated for a display pipeline.
-
-   The framework manages block initialization, pipeline state,
-   atomic checking and hardware updates.
-
-   Block configuration is performed according to the pipeline
-   topology, keeping the hardware programming sequence independent
-   of the DRM plane and CRTC implementations.
-
-4. SoC-specific descriptions
-
-   Hardware capabilities, register offsets and pipeline topology
-   are described through SoC-specific data structures.
-
-   This separates SoC variations from common block implementations
-   and provides a foundation for supporting additional Meson SoCs.
-
-DRM integration
-
-The final patches integrate the framework into the existing DRM driver.
-
-Plane atomic operations populate the pipeline state with framebuffer,
-source/destination geometry and blending information.
-
-The CRTC manages the pipeline state through its atomic state lifecycle
-and triggers pipeline atomic checking and hardware updates during
-atomic commits.
-
-The legacy plane and overlay hardware programming paths are replaced
-by the corresponding VPU block implementations.
-
-This refactoring aims to improve code organization, reduce
-SoC-specific conditionals in common hardware paths and make future
-hardware extensions easier to maintain.
-
-Comments and suggestions are welcome.
-
-Signed-off-by: Ao Xu <ao.xu@amlogic.com>
----
-Ao Xu (20):
-      dt-bindings: display: meson-vpu: allow RDMA interrupt
-      drm/meson: Add RDMA channel management
-      drm/meson: Add RDMA register buffer management
-      drm/meson: Add RDMA channel hardware configuration
-      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
-      drm/meson: introduce VPU block definitions
-      drm/meson: introduce VPU pipeline definitions
-      drm/meson: add common VPU block definitions
-      drm/meson: introduce VPU pipeline framework
-      drm/meson: add OSD MIF block
-      drm/meson: add OSD AFBC block
-      drm/meson: add OSD scaler block
-      drm/meson: add OSD blend block
-      drm/meson: add video MIF block
-      drm/meson: add video AFBC block
-      drm/meson: add video scaler block
-      drm/meson: add VPP blend blocks
-      drm/meson: describe SoC-specific VPU pipelines
-      drm/meson: integrate VPU pipeline with planes
-      drm/meson: integrate VPU pipeline with CRTC
-
- .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
- arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
- drivers/gpu/drm/meson/Makefile                     |  10 +-
- drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
- drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
- drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
- drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
- drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
- drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
- drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
- drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
- drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
- drivers/gpu/drm/meson/meson_block.h                | 135 ++++
- drivers/gpu/drm/meson/meson_crtc.c                 | 736 ++++----------------
- drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
- drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
- drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
- drivers/gpu/drm/meson/meson_overlay.c              | 738 ++-------------------
- drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
- drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
- drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
- drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++
- drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
- drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
- drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
- 26 files changed, 3906 insertions(+), 1915 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261218-meson-vpu-pipeline-38ded32cc133
-
-Best regards,
---  
-Ao Xu <ao.xu@amlogic.com>
 
 
+On 12/18/26 3:57 PM, André Draszik wrote:
+> I'd like to keep patch 7 simple with FALL[0] armed for v5.
+
+sounds good.
 
