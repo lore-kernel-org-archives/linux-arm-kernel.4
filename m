@@ -2,133 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451AA606A6AC
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C9D606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:54:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aOYFNn3I;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=D6B1c7ah
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hSxrD9+V;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XEDjKSrj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RRRwCQUrq6DJ6WUlDCDsTUA1lhOEBGdaJNASYT6ULX4=; b=aOYFNn3I0srYU2TvPB2LUp3KPQ
-	y238SqdA0futdiKrzxmfaBd3euP+0XHY82tJu+XPafKVzjmIekrvuaHXppnP6WMO78N5DBHGW+P0G
-	1eZeWOPziRC+4ro4J5+4Q96CTINilafXnwk/B+rCJVxHLcrjY6BBX7EsWlaTdR47Him1niDSSZoQ7
-	DgSdsoX0xMDndm0H5zszO6M16dhBW+yKp1bGxwRGi3zmwcy22ZWWbWxXhqKLAHO9lDX1LysJYCbQ8
-	SU/crzuKCojc59WbIFzdwtc7DjtIhii+W1vPJft5VUlOMokyHi2LcnLGUSxmPUN+rX0PRTsK0NGkx
-	Xk14CNIA==;
+	bh=KN2DMbCYnYrs6ClC/K+2k/AqFN65/qiL6E9tyYPaADg=; b=hSxrD9+VDpKZmWgkDDtJJvGW32
+	WqwX2SAv19VjRvZ4l+WA/3hMPyiSUdp6+TADKJwWCAQSNwC3b3ft4npJSq5lzYLzKqXoOUQ2S3LMQ
+	rgfbJqV/si8woHPwlkszbjEpLSVdT+6q6jZP+RBULOQ7hM1DTklff8i+XPX9da9sHVbZmmoNfuWTI
+	xl9JyN/jySAe31ZeLLdliVqX1HsNLNuufy/IH+yp7c0G8t2AeRpwe9xJs/JeWYhzCXWw7kICgz6M7
+	bDHlXp1YMxe+WOzf2OZP4a/GmiYEwNoReLTJxOy/DcEAKbuQ0LXjUmwU3c0ba7JMs0955iSbeA39g
+	FwozzK/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXRC-00000002SXt-2pBI;
-	Fri, 18 Dec 2026 12:51:54 +0000
-Received: from mail-francesouthazon11011050.outbound.protection.outlook.com ([40.107.130.50] helo=MRWPR03CU001.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXR8-00000002SX0-2XPG
+	id 1xeXTj-00000002Srl-2YGM;
+	Fri, 18 Dec 2026 12:54:31 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeXTZ-00000002SqT-2aRM
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 12:51:53 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=d7Da1NZdjo6SiFBFcni2yIjmpcxF8EWOalLoQSTGzhu+x9QozUSlpppjsrbzXJ8u0iMZzOijY9I4zSXkNoUqTvNAbvScxHGovYUTJPquk/Z5VA2VCVDE1Gm0j7rbCMj1Dnm6H20K5bbRDV+8zxPmMs11uRri+nJqYA/6RRrEtVCs0jjOi86Lctr6FLmRwUH2R7Q0/QTnS8rlyDQddSFFwAOD6EWkWiHFpEaaVPVx12b5TYyBraw2E1uaA/HdSk27TA6UCKPzH4LFyJKOZcme/UFkBUdRlgneZoAiwRFodeyLtfNDteeaqQmVYvHfSw5WjjFtGvqU44OFcUBXJImZFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=RRRwCQUrq6DJ6WUlDCDsTUA1lhOEBGdaJNASYT6ULX4=;
- b=ZTnnwJYP9DA9b1z+8a0nY6N3TKpXeHjMNoJInSkijMGDr1oByQWpJeeNF2mxeUxscL0fmu9RqUkLw0HcIN2lobNFIrlP2bbCbBeDzRcE28xn1M5crlAQ9viHPIFKGxsWSP7JZJmwB7fz4JVOhcpkl5z16t+jzTZXZ7lZiHbiVAwhuKhyE6DpuCBC49gKsJHi4RcohxnRCyGFEq4zE+2fbMNk0dkA7GjR67QOT+2clG7Bv4fnG1GbLjP9QJWoIcFj9O7jYZZaNJ3MW3+dNPYTFObEiPHJ2Vc46Zu1HbZGN2xDCnlRZEhYmZwL+71nzyuzpE7K9wl9c1kxi28LUJlcCQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=RRRwCQUrq6DJ6WUlDCDsTUA1lhOEBGdaJNASYT6ULX4=;
- b=D6B1c7ahImTDlJ3O41OJkvczvv/3bXS7MObL86LNoJ+XZNvdJwLDzVJzHTc/3QY4zZaDG+9qjWbo+ITi3+az3YMtS3F5DZw9920n9QdarBvCdu+gUNIX73WxWfSfyVL8C9+y7wVtYFVYZngZu60XsSzwIvdWTJBaX/kYKehKAxbKj4QkdYdxUIgGZJRoWQF60KbvNKy+Q+1xRZltKryq7xppW63eBPFRbwZGexa5RZeoj3AYb7+Rj20ksG8SwgPJIOSSjVASh0sLvQiaQQJbk+D42DqqLMg2hxsBbVFwJcq4E/bg5PNDRmkfS2ux/BnZj0gE0AmzPCmuf3P7mun9jA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB10736.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 12:51:45 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 12:51:45 +0000
-Date: Fri, 18 Dec 2026 06:51:36 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Sasha Levin <sashal@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shenwei Wang <shenwei.wang@nxp.com>, linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] gpio: imx-scu: mark the chip as sleeping
-Message-ID: <ayUsWN1ZNG4yEAv7@SMW015318>
-References: <20261218011013.1668682-1-sashal@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218011013.1668682-1-sashal@kernel.org>
-X-ClientProxiedBy: CPBP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::9)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	Fri, 18 Dec 2026 12:54:30 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 472861A00
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 04:54:17 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B53F63F86F
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 04:54:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797598460; bh=hn1AQ7UlBozQ3gdo4vLHreat7Me/V84HsWjzD/xPn+4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=XEDjKSrjIzP0Y5dsjM6hmkMU7LjRitnWdG0pN27ty4s7FOeKF1ila4tnLZl6NiXEG
+	 9+KVHyZG90CqglI2G4fWBmJ+IQbnrdwzURQiS0xo1R7uuFUPlqYT4Eh5A/up05HE5x
+	 Tt2da6mKrJj920oc8GXRkFJrZqIHiDZtkJkG9DbQ=
+Date: Fri, 18 Dec 2026 12:53:59 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Cunyuan Liu <cunyuan.liu@cixtech.com>
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
+	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
+	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
+Subject: Re: [PATCH v6 0/5] Add initial Mali GPU support for CIX Sky1
+Message-ID: <ayUs546xRPkxUBbM@e142607>
+References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB10736:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f893dfa2-6ffc-4328-985e-d2f2eaaf08a0
-request-id: df14a5e5-8dcc-4817-325f-08df5d05ac10
-X-MS-Office365-Filtering-Correlation-Id: df14a5e5-8dcc-4817-325f-08df5d05ac10
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|56012099006|11063799006|6133799003|18002099003|22082099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261022105027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: +VEovmP9zQb4P0T/6eT1O+tesldSePqeOrBN+PT2GbohL8loigehTY//VxHHLs/4qhA5C/re5UtZYJeuUFV7smbGrbdvcoyGKqctihlZ/PQLFhKxXVcqIAllnN5uk7UC3UefLmlvUKW2bvFhbPuQotqbOSx7kbZKM8KeNkwHWIYDAiQz8LnIaddNsVBpYMXQsL6j2e8LWOmIZAJKYM7vU9PXxjB4mNhdfrE3R4SeQ2UGTpwMylBGWg2QRXk++3JQwZG1MJdzU4s6KJGAEsyah/d972ZyXzGej4Gbw0bnVSkUHNmbbbQUB0q3cAEdxbZaFokjeb9nuKODF4ixJPSAjlD1gMJt5GKkkdp1haI+45XEPt0nisFLadN3gzCGljJ8czX1tpzxy26AAu7noz6A/mySpZOFntPmEZqTFPxnxlIctdgIWG+V+zen8CWyDadwvBlRX3sIfzjkrVbcjToUFDVB2ljxSD814FxqFM+4b9OCIGuPq568g+w2VDJUufFUa076jjucBYr137w6y40ChpNULQNb112LvLRfo3JXA8Rkt+Sy6Do9TyncNwPF8uRV4J67FgV4mvvBWuguynderORp1pSCAT5SAX0DNQJKmav5paKQtnEc6gRPFP5PTMPoHYpGnSpCPEtee4jSbeu0MVAPRtl34x5X/RyigPJGM6E=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?EB/d4W3YPRi+VCJvYcMcJMcXhW4Flyw26dVozTx2x6lcoE3euiMpb38JbI1C?=
- =?us-ascii?Q?ieRiQNwTOmKr4zhhAjxBWMcfeUgf+8LT7BhkGIUVyI+q5fep3kF5xTHibGo3?=
- =?us-ascii?Q?puCGnh66Jr8sxqdtKJJJJuF1SvFvhWBJfUflR02BaV4TlAUSzlwmxgfirmVD?=
- =?us-ascii?Q?6Gg+Y05eARLAARG8zMaRN+6aGjbCdrGroll6nNHsSl+llgCDlWvi5PtoWGk5?=
- =?us-ascii?Q?h5auTSJZ/Fogh/ONJ6waeKsJpYAOkApknyHLUNhWr5gEq1B0umrYEWPwaq/F?=
- =?us-ascii?Q?GLBL81hyZU44jhyFIx8b7lvdcewNunjfZRBWz1gr+m1jI2fTiSzbSwSWGMQK?=
- =?us-ascii?Q?KG6GERsMieRcXOhDfJKF7lBhRGSjS9AZ6oTpkGt5UjEN+8uDfj1u+4hzxVrl?=
- =?us-ascii?Q?ZBDKSGjCV+6AF7Kj09waTg8Y0SucAefG2wTx/PNijVneegbVmhjiKRSI8km2?=
- =?us-ascii?Q?B3EHnqZ0iI4/gPm5pY27t0qcw8zMEAgKlJKHrUD+luOlnDMGQu7IubB27w2j?=
- =?us-ascii?Q?Qxq6mD3g425/tIh01qUd3d6/mGRdprpjT4dH9DEZ+K6GZ8jNz2IAO9syWAm0?=
- =?us-ascii?Q?tHiF5uyKCa/zmrHMQwZ5FlUtMyzEo5AT1Oxv34MTJ1Yoi3d8CtQpMpi7q5Qn?=
- =?us-ascii?Q?kV3Ekg1ZzvIvJgKovir7iG8jnZUIgWj42Mw/sksSlpOuYYXlUvs7Er72jqtF?=
- =?us-ascii?Q?cUb4vGr11HwbKNK5+qlp86e63ApvHUt+i4hdOKqW2qv0MXyiXtbN6EsSfoVZ?=
- =?us-ascii?Q?HhzRTkBoBrVOJ66lD4JBmqJkYqxQlFH3x5b4xAr2fLsOJ+k+ZPd8IX3nwHJR?=
- =?us-ascii?Q?TkgcqDAQ6BbHFwGN+YzdaW+8tOKhOddU16RnccGoY3EabZ0UayCL3d6HVjIX?=
- =?us-ascii?Q?wWrrFRpFhrC/4OgRK1H+WxYlCxPgR/zRXQ9O1sIYSQwd6Qw5wf3KhzcCfHu1?=
- =?us-ascii?Q?RbEg7Oi4XgO6EG+GI6ehvzp0EzDYZ3V2VqFZjeYWfmwxQ6SNZHz8IJGlGpQs?=
- =?us-ascii?Q?weqqnsle1M0pX+UQ5Y5EZElESwp5bYwGtw6EIbzJyzhOl7pF/83m/9ZvmxzJ?=
- =?us-ascii?Q?FT4H+YpHkgEcE1dtykpSYVV/Wst7PJP99UtF6f3puGzKcXHpAEf3xGMglLCf?=
- =?us-ascii?Q?ga1hGrFVavYNXDR68+xzLrF2ecO73lQGWKT3UAP6NucC06EFaDy61mZQzRkh?=
- =?us-ascii?Q?6ObZDt2XudH/zIliqqDK0eXI53bZEuAa3xSsyrJHwgaaFmk3zCEPlQb6gPBW?=
- =?us-ascii?Q?PhuN1gwAujGq38ybiA/MiZNIoKCqDH6u0NOyshLfcUUioLbxkM+DoI7QQO5e?=
- =?us-ascii?Q?E8zSHFdfKyBtJGlT5hkiYzN4cNS2WA8kesMRpPGZ1kTWFc1QSd2V+V+w+HpE?=
- =?us-ascii?Q?mNlnvhJBUdd26b3K+u+sMx3mYk0U9Wck+wtZIWaOKke1t8S49ODbAGq8Yz/e?=
- =?us-ascii?Q?xZZYKkkVJ8WE7I43/hGudC6RQa8zORR4c1jqqJL95iRFuPvhdXSG7fM22ML/?=
- =?us-ascii?Q?dslHFzYSsY+ACKr2zUw3l8hk4T2MgMLVhs0h8q4clYYBVTnqoENDJwfOKb2A?=
- =?us-ascii?Q?qijik5RXheF9/FBWfvrJlbOWcBUzpL5EAD7gOAe+0TxLUM/yiqAExakB+650?=
- =?us-ascii?Q?oMW47AZ02aD988u6jKYy0EjEF6jzZKISJFsEjPfJn5SUblgclA9x4ppNgDAu?=
- =?us-ascii?Q?YQNP9eEKAd95M0dHeV++wvy9hmgEyh1AIgAq4bbczSqTDEetV55CzI0c3hiB?=
- =?us-ascii?Q?vtufL7fcOkCJInw3tvSNnS4Oiv2PZOjC5d6J2usNTW75RBjqJk3E?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: df14a5e5-8dcc-4817-325f-08df5d05ac10
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:51:45.5792
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: M3roYl1iPiKeBpswSRiNgJKnxhi6lLtZxohpv+gu2IFbDsMc0kVJVqzFxqQR0vLtJ5ny2kutfoTz0+o0y/vhM4GgJi42Fzw/nQtOYOebu9b+i2uSzIHSDa31pFoP6zi1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10736
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_045151_265992_D8FCBAA1 
-X-CRM114-Status: GOOD (  21.77  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261218_045424_868797_74546815 
+X-CRM114-Status: GOOD (  29.75  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -139,62 +76,149 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 08:10:13PM -0500, Sasha Levin wrote:
-> The get and set callbacks of gpio-imx-scu take a mutex and access the
-> line through imx_sc_misc_get_control() and imx_sc_misc_set_control().
-> Those call imx_scu_call_rpc(), which takes the SCU IPC mutex and waits
-> for the firmware's reply. The chip does not set can_sleep, so
-> gpiod_cansleep() is false for its lines and consumers may use them in
-> atomic context.
->
-> leds-gpio is one such consumer: for a line that cannot sleep it installs
-> a non-blocking brightness_set callback, and the LED core calls it from a
-> timer callback for the timer and heartbeat triggers. An LED on one of
-> these lines with such a trigger then sleeps in atomic context each time
-> it toggles. The GPIO aggregator likewise calls the line accessors under
-> a spinlock with interrupts disabled when none of its lines can sleep,
-> and the *_atomic attributes of gpio-virtuser call them from hard
-> interrupt context.
->
-> Set can_sleep. leds-gpio then uses a blocking callback run from a work
-> item, the aggregator uses its mutex and gpio-virtuser refuses the atomic
-> attributes. The only in-tree user of these lines, the fixed regulator on
-> the imx8dxl EVK, switches its line through the regulator core with
-> gpiod_set_value_cansleep() and is not affected.
->
-> Found while looking for other instances of a report from slockdep.
->
-> Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
+On Fri, Dec 18, 2026 at 07:32:40PM +0800, Cunyuan Liu wrote:
+> This series adds initial support for the Mali GPU on CIX Sky1 and
+> enables it on the Radxa Orion O6 board.
+> 
+> The series is based on drm-misc-next (commit 215a33db8347).
+> 
+> The GPU requires an external reset before the driver accesses the
+> hardware. Add optional reset support to Panthor to perform this
+> reset after enabling clocks in panthor_device_resume().
+> 
+> This initial version keeps the PM firmware default clock settings and
+> disables devfreq via struct panthor_soc_data. It does not read firmware
+> OPPs or request a performance level. The clocks remain provided by
+> SCMI. On the tested board, the core clock is 1000 MHz. No devfreq
+> governor or GPU cooling device is registered in this configuration.
+> 
+> On Sky1, devices on the MMHUB bus (such as the display controller)
+> cannot access the system-level cache (SLC). Without special handling,
+> GPU display output is corrupted. Following Will Deacon's feedback on v4,
+> drop the io-pgtable-arm PBHA patch and instead disable system-level
+> cache allocation inside Panthor for Sky1:
+>   - Add sysc_never_alloc to struct panthor_soc_data and enable it
+>     for cix,sky1-mali.
+>   - Program all SYSC_ALLOC registers to NEVER_ALLOC before L2 power-on
+>     in panthor_gpu_l2_power_on(), keeping GPU L2 caching enabled while
+>     avoiding SLC allocation.
+> 
+> With the arm,sysc-alloc property removed from DT, the Sky1 binding
+> patch matches v2 again and Conor Dooley's Acked-by is restored.
+> 
+> The series contains five patches:
+> [1/5] drm/panthor: Add optional external reset support
+> [2/5] drm/panthor: Support disabling system cache allocation
+> [3/5] dt-bindings: gpu: Add CIX Sky1 Mali support
+> [4/5] drm/panthor: Add CIX Sky1 compatible
+> [5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Pushed the whole series to drm-misc-next.
 
+Best regards,
+Liviu
 
->  drivers/gpio/gpio-imx-scu.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
-> index fee133c6812bf..ec65a21909259 100644
-> --- a/drivers/gpio/gpio-imx-scu.c
-> +++ b/drivers/gpio/gpio-imx-scu.c
-> @@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
->  	gc->parent = dev;
->  	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
->  	gc->label = dev_name(dev);
-> +	gc->can_sleep = true;
->  	gc->get = imx_scu_gpio_get;
->  	gc->set = imx_scu_gpio_set;
->  	gc->get_direction = imx_scu_gpio_get_direction;
-> --
+> 
+> Tested on Radxa Orion O6:
+>   - Driver probe and offscreen rendering with pixel readback
+>   - SYSC_ALLOC register readback (0x22222222 across SYSC_ALLOC0..7)
+>   - kmscube and glmark2 at 1080p (using local Komeda display support)
+>   - Runtime suspend and resume (including post-resume SYSC_ALLOC check)
+> 
+> Changes in v6:
+>   - Address Liviu Dudau's review comments on patch 2/5:
+>     - Rename sysc_alloc_disabled to sysc_never_alloc and sync patch 4/5.
+>     - Move GPU_SYSC_ALLOC_COUNT before GPU_SYSC_ALLOC(n) and drop extra
+>       spacing after #define.
+>     - Drop drm_err_once() and <drm/drm_print.h> from panthor_hw.h.
+>   - Collect Reviewed-by tags from Liviu Dudau on patches 1, 2 and 4.
+> 
+> Changes in v5:
+>   - Drop the io-pgtable-arm PBHA patch and PBHA PTE tagging following
+>     Will Deacon's feedback on v4.
+>   - Configure all SYSC_ALLOC registers to NEVER_ALLOC before L2
+>     power-on when sysc_alloc_disabled is set in struct panthor_soc_data
+>     (enabled for cix,sky1-mali).
+>   - Apply the optional external reset on every panthor_device_resume()
+>     instead of only during initial probe, so the GPU recovers cleanly
+>     across system suspend/resume.
+> 
+> Changes in v4:
+>   - Rebase onto drm-misc-next and use devfreq_disabled in
+>     panthor_soc_data instead of the v3 no-OPP fallback patch.
+>   - Drop the arm,sysc-alloc DT binding and SYSC_ALLOC policy register
+>     support.
+>   - Add PBHA support to io-pgtable-arm and bypass the SLC for imported
+>     dma-bufs on Sky1 via SYSC_PBHA_OVERRIDE3 and PBHA=15.
+>   - Restore the v2 Sky1 dt-bindings patch and Conor Dooley's Acked-by.
+> 
+> Changes in v3:
+>   - Split optional reset, no-OPP operation and system-cache support into
+>     separate patches, as suggested by Liviu Dudau.
+>   - Move system-cache policies to DT and use separate read/write values,
+>     as suggested by Liviu Dudau and Daniel Stone.
+>   - Drop Conor Dooley's Acked-by because the Sky1 binding added
+>     arm,sysc-alloc.
+> 
+> Changes in v2:
+>   - Use devm_reset_control_get_optional_exclusive() unconditionally,
+>     remove the redundant NULL check before reset_control_reset(), and
+>     drop needs_external_reset, as suggested by Philipp Zabel.
+>   - Add Conor Dooley's Acked-by to the then-unchanged binding patch.
+> 
+> Link to v5:
+> https://lore.kernel.org/all/20261216123226.1848422-1-cunyuan.liu@cixtech.com/
+> Link to v4:
+> https://lore.kernel.org/all/20261208094420.1363742-1-cunyuan.liu@cixtech.com/
+> Link to v3:
+> https://lore.kernel.org/all/20261119123850.2994625-1-cunyuan.liu@cixtech.com/
+> Link to v2:
+> https://lore.kernel.org/all/20261109120902.125242-1-cunyuan.liu@cixtech.com/
+> Link to v1:
+> https://lore.kernel.org/all/20261106104735.1651267-1-cunyuan.liu@cixtech.com/
+> 
+> 
+> Best regards,
+> Cunyuan
+> 
+> Cunyuan Liu (5):
+>   drm/panthor: Add optional external reset support
+>   drm/panthor: Support disabling system cache allocation
+>   dt-bindings: gpu: Add CIX Sky1 Mali support
+>   drm/panthor: Add CIX Sky1 compatible
+>   arm64: dts: cix: Add GPU support for Sky1 Orion O6
+> 
+>  .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
+>  arch/arm64/boot/dts/cix/sky1-orion-o6.dts     |  4 ++
+>  arch/arm64/boot/dts/cix/sky1.dtsi             | 16 ++++++
+>  drivers/gpu/drm/panthor/panthor_device.c      | 11 ++++
+>  drivers/gpu/drm/panthor/panthor_device.h      | 11 ++++
+>  drivers/gpu/drm/panthor/panthor_drv.c         |  6 +++
+>  drivers/gpu/drm/panthor/panthor_gpu.c         | 15 ++++++
+>  drivers/gpu/drm/panthor/panthor_gpu_regs.h    | 12 +++++
+>  drivers/gpu/drm/panthor/panthor_hw.h          | 23 +++++++++
+>  9 files changed, 149 insertions(+)
+> 
+> 
+> base-commit: 215a33db83473a5e9826301b7648084d1568092d
+> -- 
 > 2.53.0
->
->
+> 
+
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
 
