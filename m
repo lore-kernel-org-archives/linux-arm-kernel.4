@@ -2,136 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AE1606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:38:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1833D606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:39:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R2ILN7UX;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZL/v1TtI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Psnw0941;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=CL27OGkw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=; b=R2ILN7UXjBHdmx
-	JoFr+LpC0/2hVPFqOxXukGgN67kH0nW8g9nsKjZtFd20pfLfyiVoRM4N/jfr88+ylNISD/QXXEWsh
-	1M0VnFNdcQykWT3sFCoi4QajroBeqJ1hprD3ZHmCBgkwBSqyL7NQe03trUkIPtlV5+RmjNrukto+0
-	W+HDM+ruet7pj4tlaKo4nhY3+TmRDrzzZyWWdisg13Wxn42K/GgOF/pX1qccvB/uXYxL1WVVYk735
-	8hCpUnMusJwvrRj+BpHWj5J6xJEWARpw8v4nPPhcIaH1L9bA5tqCnssOC6xZbc7kQniN3lM3DH24b
-	rwSihSyyOFfCIuD95MjQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=; b=Psnw09412REPgUzhc+7k4kmmkr
+	/u74rQWtZ7BidEgghqqCT31ahFS8t1atyirIi5kQ8sO500XhhEeHUwfdybGPPJlIBdwOYV2ecMtNF
+	YgPAcpm5KxBgty66G36bZqgjOI5oOvyPSVh98o7Cr8MujEWOroUiHATzSAmW3XHXML3KbGK0ijjWy
+	y6nw3AjqyMwCs7p7KxnomzX5DlXptVmmEg5mkzsJmNxQGLUbF0GjnpIlARKfhI88lyDX0hdb0tIS/
+	+bqb1cWN8n60HmW+l21+dpXgGF64MXblrnchmjB/PHePZzMFIH4BuLF7pSBxnnDAR1H7hXBVUlWWU
+	BUm60bow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegan-00000003jsY-2z6B;
-	Fri, 18 Dec 2026 22:38:25 +0000
-Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
+	id 1xegcC-00000003k01-3tDS;
+	Fri, 18 Dec 2026 22:39:52 +0000
+Received: from mgamail.intel.com ([192.198.163.19])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegak-00000003jrG-48T0
+	id 1xegc8-00000003jzd-12tU
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 22:38:24 +0000
-Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c50aaad19fbso287717566b.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 14:38:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797633501; cv=none;
-        d=google.com; s=arc-20260327;
-        b=BgwiKLRpPuoAqlef6SlfA9YnIoiohihPeMYiA3BWwMkIf01u2gWbE7b/EjWHkc4WGY
-         ebjiRAO5BPlQuXk+hJ9CdUy7dHRNmP/fmcRsq00APhqfwSlJ6KxoL9lAGhnqI7J3sSYD
-         MN740BLDW6Jrv1u8R1t6kvXuvzgwZr1HSAVXqtvaYPGwY4SLwWyCIFNZJ+G9EAjeeKZv
-         1cF7HAs+8u8fRjSpT+igwqWYqj+jlwMBQa7fpfDgXP+dL6uJ3VznvTvz/T4YnSIqJe+H
-         RacnTofbQxc5T/n4gobIFOsCWGtnLZXLskQAInkQOy6xw3ySdLoqgB6DFcPc+16fxN+l
-         fuUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-        fh=RR82+VwF0Zou/OePMwNV+4s6k2Xr5Lz7nxdp6a1jiAk=;
-        b=jZXaB/F1Ut3Dv7fDUiGCjdcA9InukHICWBM25H7C7TABUBFV02y7WjGOC1uMxi9n0o
-         qLULfuxXKfj6Q2rWAKL7toXEGCsWIRiAWt1haxLvGbF+n586QNYaC+tqOoC3XmQnZZkF
-         EzVujKg6xhzOV0dVaSBcORcIoZOGqd7/IstEsSEJjAcn533NoNBW08s0HEJI2+FMAR1q
-         PHxi4c4+iSTASE0bXXFE0fDO/1Iu1bG3JyvnTz+xk7CtMPCpe1nZAcOkn3SzphBkGX4v
-         tyDx+qVZjZFlQOyVTzmxCoz1i55MKr9ocxxpVNzvLhQuLcXdB15gYH7nqZbix8jlG395
-         p3yg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Fri, 18 Dec 2026 22:39:51 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797633501; x=1798238301; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-        b=ZL/v1TtIzsUAxzJbEAiW11srkTjy7dajFSMwSR2jHuw2ZrRiosGpRN0N9If3tqB99q
-         LXKnbu0XMETgX4eSdhYBkfJyMBOqt0T+aga2Wtbrapz1Ztvs4e7mZkWzyNwvcLLy+jMd
-         4+1hIEDSA/Hyl9yghXFfiq7WCwCiouNJc27cNdF+OdNp1IH3DA4tp7SygZQQqEeu5dty
-         l68jkWAlo31JVmjfG6ritqDsweio1/sILxLpAgQ14AU9cPXE1Rj3+yH/7Ya9dLkEdK9A
-         nfbHIZ9xpslXZCHSEAW9ybiAlBJ0j9RzMhlSMCBPvZBPjwkkzTrVlQweJLLo3qtDOxJd
-         BYSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797633501; x=1798238301;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
-        b=oAfAdwEHHlYJLfxZgwVH+CXLSmgEh0Jtqk/htBfwfQYSYrrtO1FKeiNS0FKmy3uwJl
-         Wywskb6SwmTX4SrwAcDg0X8Ch6QVjexIpgtJ7rYosahd91NPaZkXHXSFYAPWov90nfpK
-         2KIMaEpyrTrBeNleWJjcxVPt37S0Y0zfRcVSK+PrlhRfVgTE6TKO+ihshtqttMq/hA8m
-         MwpTiSjdDYyt0wkTt5v67875rHNdvQkDotTqc/VemdqB32kYoGYrMYhl+Z1Uu2s538ip
-         BzXjPKARwEtpmnEBByZAwMJ23/zJuyxSSFUcOMfkWO/2VTmI8PHWLTk1yKlu2rxn9spZ
-         UxMg==
-X-Forwarded-Encrypted: i=1; AL+hErGfAtqkLbOUyAvC3kcMYZxHJeiBUCNVUYNbKp28jqq1kVMQiOQiInedG2H2po63o/iVojfWi4gizDfmFNjvb3j+@lists.infradead.org
-X-Gm-Message-State: AB4q+uGS9jYpwhBeX1aw2irE6rPauaxDYIWnrPqVVURn8NxzD8dwhpjp
-	qO0S5WsV1Tij8JTdh+5RhBwwiCNkgVOIAD0svp16GfjZH1FXaoh7xaUl1LN/W9GE4DstNSNguUi
-	h/Sr49W6c7Q4Zq645NQ34wcuoRNPNBvHCyMJ1wrZG
-X-Gm-Gg: AZFdTZdZX2EcoOvXqkux+NSiBvNJAPsYNfQtZGeQhUQWP9x5C1DjoI0tJ5cTvB1md9l
-	Vt90kSKH0hp0U065edJlm5l6RoPAhVLW65QJ3iAb/WxnK8c/L0a/fhmHC6z6npQ3tUeRFfqo9Gr
-	BmNRSIM3l1YRYS7AegksKCpBJYzLGLn0JZT/DAzzXm/+NPpxexSmW6TT69zLIyCizV8oriO8PKR
-	+M8mLgGgLDOtfCGwwE5ZwYuCcqKj4mgeOKswArcW70UaXGfH7gSSySwEuFQDbKnjtAC3SG2ImyG
-	/ryBn7tA4RD91lHx6lW0/CvR6TcFr1rOIcj9jHyNs7tPUIHCoGXixlQcqD2l0wZ1OSEIw0pMez2
-	822Xqb5ifcZ9ai++ly6mpHHIeFmPgJJAb0u270no3v0/a079/xBcAb6jNkSPsePlkHoLbvwyqW9
-	TFi2WSqecEVP0p
-X-Received: by 2002:a17:907:2d87:b0:c52:bd88:642d with SMTP id
- a640c23a62f3a-c56bfb6d85fmr291381666b.22.1797633500459; Fri, 18 Dec 2026
- 14:38:20 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797633588; x=1829169588;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=PJu8sl7znbShiD3LwVYoSU1FWoqz74hVePSAUA7TgX4=;
+  b=CL27OGkwD7E/sWC1hzxiiLY7Y1gVdsqjj4vn5yE1PoQoqPdTKTRsRiI4
+   44mvM6soMriIava9+SFkk1+Ofca+nV7THVQBx7gxcg+idNaxpjQNmxV7w
+   ODrESw7iZ0zCchrFOPaAYbNqdVDyiaep2IqkZM7dqYEC7XOy6HDTeR9Yj
+   g+lHa3zUNPgvhBcQRbWwcAbEexVvv8I7AMHlRQMJ91z0kj7mUgJ6K0rYE
+   leyWAOpggvMsyhmB7Qj/Vq+qxfLwG3i/e9LjpDVE4XSPgW4dD2j7CKLNc
+   Ug5FeM42M7XycFgjC6FE3qEm7KtxTzF0lgpQMzWgj6ZWrV/7XF4XLVz5f
+   w==;
+X-CSE-ConnectionGUID: z6xjmIWXS1yM0REFwHpm8Q==
+X-CSE-MsgGUID: n/Nx1AhCRkm88gE2dnKxZg==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6821695"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6821695"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:46 -0800
+X-CSE-ConnectionGUID: yANeGqmERW2R4TB1GH19KA==
+X-CSE-MsgGUID: YQZbLXBKQFODnPv51GloVQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18386959"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:39:41 -0800
+Date: Sat, 19 Dec 2026 00:39:39 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 07/18] iio: adc: s2mpg10-meter: add external shunt
+ channels
+Message-ID: <ayW2K0EplbgpHMwB@ashevche-desk.local>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261218202953.3275-11-gsmecher@t0.technology>
- <20261218202953.3275-17-gsmecher@t0.technology> <CALuQH+WiGZtmxGAJfgr7duP9QFwOq1wDYZnmXUfzsH0VM7j0mA@mail.gmail.com>
- <2ec54eb0-c01f-4ee9-810e-99cd4ee3eb4d@t0.technology>
-In-Reply-To: <2ec54eb0-c01f-4ee9-810e-99cd4ee3eb4d@t0.technology>
-From: Joshua Washington <joshwash@google.com>
-Date: Fri, 18 Dec 2026 14:38:08 -0800
-X-Gm-Features: Aa3M54p6g9ZKUF1CdR8Q0ygWBUIW7eA_H8ATJyLv1tuP87dJonVE7QMAqatzpyE
-Message-ID: <CALuQH+XfxgszxL6DtGekQtCace0cs=HamAEKLo4TixjxMQoETg@mail.gmail.com>
-Subject: Re: [PATCH net v3 6/9] gve: free the frame copy when XSK zero-copy
- XDP_TX fails
-To: Graeme Smecher <gsmecher@t0.technology>
-Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
-	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
-	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
-	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
-	Harshitha Ramamurthy <hramamurthy@google.com>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Dima Ruinskiy <dima.ruinskiy@intel.com>, 
-	Jacob Keller <jacob.e.keller@intel.com>, Jeroen de Borst <jeroendb@google.com>, 
-	Kurt Kanzenbach <kurt@linutronix.de>, Praveen Kaligineedi <pkaligineedi@google.com>, 
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, MD Danish Anwar <danishanwar@ti.com>, 
-	Roger Quadros <rogerq@kernel.org>, Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>, 
-	linux-arm-kernel@lists.infradead.org, Lorenzo Bianconi <lorenzo@kernel.org>, 
-	Ankit Garg <nktgrg@google.com>, Jordan Rhee <jordanrhee@google.com>, 
-	Philippe Schenker <philippe.schenker@impulsing.ch>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-7-662d53412758@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_143823_078494_FAEAA642 
-X-CRM114-Status: GOOD (  23.51  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261218_143949_647323_804226BB 
+X-CRM114-Status: GOOD (  20.18  )
+X-Spam-Score: -5.3 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -142,72 +101,157 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-24.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 1:22=E2=80=AFPM Graeme Smecher <gsmecher@t0.technol=
-ogy> wrote:
->
-> Hi Joshua,
->
-> On 2026-12-18 13:40, Joshua Washington wrote:
-> > On Fri, Dec 18, 2026 at 12:30=E2=80=AFPM Graeme Smecher <gsmecher@t0.te=
-chnology> wrote:
-> >>
-> >> xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new pa=
-ge
-> >> and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
-> >> copy is leaked. Free it.
-> >>
-> >> Compile-tested only.
-> >>
-> >> Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path =
-for AF_XDP zero-copy")
-> >> Cc: stable@vger.kernel.org
-> >> Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
-> >> ---
-> >>   drivers/net/ethernet/google/gve/gve_rx_dqo.c | 4 ++++
-> >>   1 file changed, 4 insertions(+)
-> >>
-> >> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/ne=
-t/ethernet/google/gve/gve_rx_dqo.c
-> >> index b4dbfb1ba39b0..d40aa660325ea 100644
-> >> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> >> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
-> >> @@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, =
-struct gve_rx_ring *rx,
-> >>          err =3D gve_xdp_xmit_one_dqo(priv, tx, xdpf);
-> >>          spin_unlock(&tx->dqo_tx.xdp_lock);
-> >>
-> >> +       /* With zero-copy, xdpf is a copy: free it */
-> >> +       if (unlikely(err) && xdpf->mem_type =3D=3D MEM_TYPE_PAGE_ORDER=
-0)
-> >
-> > I think using the mem type here is a bit fragile. It is mostly
-> > coincidence that DQ RDA uses MEM_TYPE_PAGE_POOL in the XDP_TX path
-> > when XSK ZC is disabled. I see that using `rx->xsk_pool` directly has
-> > its own problems, as pointed out by Sashiko in v1. I have some fixes
-> > prepared for those synchronization issues, but for the time being,
-> > perhaps a bool (e.g., is_zc) passed to gve_xdp_tx_dqo would be a bit
-> > cleaner?
->
-> You're right. tsnep already does this, and both gve and icssg should do
-> the same. I'll switch over in v4. Are your synchronization fixes coming
-> soon (and should I wait for them?)
+On Thu, Dec 17, 2026 at 10:34:08PM +0000, André Draszik wrote:
+> Add support for the three external shunt-sensed rails described in
+> devicetree via channel@[1-3] and shunt-resistor-micro-ohms, exposing
+> their power, current and VSEN_P bus voltage channels.
+> 
+> The datasheet gives a 5.4 V / 4095 bus-voltage LSB and a maximum shunt
+> voltage of at least 30 mV, without printing the shunt or power LSB. Use
+> a 32.5 mV / 4095 shunt LSB (matching the downstream driver and fuel
+> gauge load-step measurements on Pixel 6/6 Pro) and the measured 3-bit
+> right shift between I*V and the 21-bit power register.
+> 
+> Whenever an external rail is measured, enable all three EXT_CH_EN bits:
+> with only a single bit set, external load steps read 12-13 % lower and
+> idle readings shift upward on Pixel 6/6 Pro.
 
-Yes, the synchronization fixes are coming soon (there are actually two
-series of GVE XDP fixes in the works), but you shouldn't wait for
-them. Since this is already out for review and is touching some of the
-same code, I'm waiting for it to be merged before sending anything up.
+...
 
--- Josh
+>  #define S2MPG10_METER_ADC_MAX			4095
+> +#define S2MPG10_METER_VSHUNT_FS_UV		32500
 
->
-> best,
-> Graeme
+_uV
+
+>  #define S2MPG10_METER_VBUS_FS_UV		5400000
+
+_uV
+
+> +#define S2MPG10_METER_EXT_POWER_SHIFT		3
+
+...
+
+>  	ret = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL1,
+> -				S2MPG10_METER_CTRL1_METER_EN);
+> +				S2MPG10_METER_CTRL1_METER_EN |
+> +				S2MPG10_METER_CTRL1_EXT_METER_EN);
+> +
+> +	r = regmap_clear_bits(st->regmap, S2MPG10_METER_CTRL2,
+> +			      S2MPG10_METER_CTRL2_EXT_CH_EN);
+> +	if (!ret)
+> +		ret = r;
+> +
+>  	r = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1, zero,
+>  			      sizeof(zero));
+> +	if (!ret)
+> +		ret = r;
+>  
+> -	return ret ?: r;
+> +	return ret;
+
+Unneeded churn. Prepare the used pattern in the previous patch. Or am I
+mistaken and this code is in tree already like this?
+
+...
+
+> +{
+> +	unsigned int idx = reg - S2MPG10_METER_EXT1;
+> +	u64 num_i, num_p, den;
+> +	u32 shunt;
+> +	int ret;
+> +
+> +	ret = fwnode_property_read_u32(child, "shunt-resistor-micro-ohms",
+> +				       &shunt);
+> +	if (ret || !shunt)
+> +		return dev_err_probe(st->dev, ret ?: -EINVAL,
+> +				     "invalid shunt for channel %#x\n", reg);
+
+> +	num_i = (u64)S2MPG10_METER_VSHUNT_FS_UV * PICO;
+
+You can avoid casting and make these nicer.
+
+	u64 vshunt_uV = S2MPG10_METER_VSHUNT_FS_UV;
+	u64 div = S2MPG10_METER_ADC_MAX; // find a better name
+
+> +	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i,
+> +						    (u64)S2MPG10_METER_ADC_MAX *
+> +						    shunt);
+> +
+> +	num_p = ((u64)S2MPG10_METER_VSHUNT_FS_UV * S2MPG10_METER_VBUS_FS_UV *
+> +		 MICRO) << S2MPG10_METER_EXT_POWER_SHIFT;
+> +	den = (u64)S2MPG10_METER_ADC_MAX * S2MPG10_METER_ADC_MAX * shunt;
+
+	num_i = vshunt_uV * PICO;
+	r->current_lsb_pa = DIV64_U64_ROUND_CLOSEST(num_i, div * shunt);
+
+	num_p = (vshunt_uV * S2MPG10_METER_VBUS_FS_UV * MICRO) <<
+		S2MPG10_METER_EXT_POWER_SHIFT;
+	den = div * div * shunt;
+
+> +	r->power_lsb_pw = DIV64_U64_ROUND_CLOSEST(num_p, den);
+> +
+> +	r->id = reg;
+> +	r->muxsel = S2MPG10_METER_MUXSEL_EXT_FIRST + idx;
+> +	r->label = s2mpg10_meter_ext_names[idx];
+> +
+> +	return 0;
+> +}
+
+...
+
+> -		idx = s2mpg10_meter_find_input_idx(reg);
+> -		if (idx < 0)
+> -			return dev_err_probe(dev, -EINVAL,
+> -					     "invalid input %#x\n", reg);
+> +		if (reg >= S2MPG10_METER_EXT1 &&
+> +		    reg <= S2MPG10_METER_EXT3) {
+> +			unsigned int idx = reg - S2MPG10_METER_EXT1;
+> +
+> +			r = &ext[idx];
+> +			if (r->muxsel)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "duplicate channel %#x\n",
+> +						     reg);
+> +
+> +			ret = s2mpg10_meter_init_ext_rail(st, child, r, reg);
+> +			if (ret)
+> +				return ret;
+> +		} else {
+> +			int idx = s2mpg10_meter_find_input_idx(reg);
+> +
+> +			if (idx < 0)
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "invalid input %#x\n",
+> +						     reg);
+> +
+> +			if (seen_int & BIT_ULL(idx))
+> +				return dev_err_probe(dev, -EINVAL,
+> +						     "duplicate channel %#x\n",
+> +						     reg);
+> +			seen_int |= BIT_ULL(idx);
+>  
+> -		if (seen_int & BIT_ULL(idx))
+> -			return dev_err_probe(dev, -EINVAL,
+> -					     "duplicate channel %#x\n", reg);
+> -		seen_int |= BIT_ULL(idx);
+> +			r = &st->rails[idx];
+> +		}
+>  
+> -		r = &st->rails[idx];
+
+So the above means that from the start you need to move the body of one of this
+branches to a helper.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
 
