@@ -2,88 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1366606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 06:30:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1993606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 06:31:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qkCLIQ0N;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJ03GaW/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oku4pbRs;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=deMgeZme
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Date:Subject:To:
-	Content-Transfer-Encoding:References:Mime-Version:Message-Id:Cc:Content-Type:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vhmR3wDKgxlecoCpzC+tCv702YAb9GPWQtMInpyKXU4=; b=qkCLIQ0Nzi9uZu
-	VOufT25w5kmJ0Baa/rD5gcPm4MCAElXmZIrU3XwbWWPzRzZKTLW2+EdxsAJNQzSNYPgkhn7hbVlXw
-	Bm+JhbBYb3CEp38RJbbtvhCU/fc/EVcLsFPX93Yfxa+L5A9ORZreySRrwbe/xuDGm5DeTeeHHho+w
-	LvoTsfpdnhrZClpr8oxUkccoQoi4d2hwpLDqYmrJIRRTB1sOsvGDMQX1YOsEvO/4O4kmkdhmtDPyt
-	9/FdGVp3Fz754I9lLCMTJNh6ob1C8ZQnpwJIsg72vXlJddRXUJxqk2B5+5h7/2p1LFvSLU0BGIsi6
-	F9L1UQnF/ftMdNiG0Lkg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=hynRMyAvSB/WbCNcTm5HV3MyILBle6f+o8mKSDifsYE=; b=oku4pbRsN6/tZZeI6g61KXJNsC
+	Kwa6lDxL9IiV2+bVc3pPrbUwN3A+5XBcElcspG/t/tpAFHRMFy4jaYVDO2m9uVHO19OX0ost59FGr
+	b3AY9GxrYB/MkqBTDcMpwsw4VxjWJ+iH3oFCafS758Mgo+N89s2eNRCbZPwVgq1R0U4HBjHyLtDhb
+	nckXoWX1m1HEVSREcH3b/6hIhWnAf6GlZhrn8f0/KDnNnxH2xOue3GBHsGQJya3xyUpwyFWKUM/5y
+	ySWLxn1NKxukQv09pux0OLn+i79X3T1wRp2CfcsAA/lIC4ZkGFUyvvXsQEJrKsV7UIfDoXDTs2+tL
+	L5Vkub/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRTw-00000001Knf-2Lc9;
-	Fri, 18 Dec 2026 06:30:21 +0000
-Received: from va-1-115.ptr.blmpb.com ([209.127.230.115])
+	id 1xeRUk-00000001L1X-2vmL;
+	Fri, 18 Dec 2026 06:31:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRTp-00000001Km2-0Cst
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 06:30:19 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797575402; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=vhmR3wDKgxlecoCpzC+tCv702YAb9GPWQtMInpyKXU4=;
- b=dJ03GaW/eEPTbtGHtDNtDqmYafuNDUsBILSeMbQFzJNXmkeE4562YfaVZfUuk1H9LJ/nru
- DLnDaChtWfXQe4R4ABPkPRkUwCR7/Rvhk+/+MwK6pGB9uxAt5yZnFAYTXDarakbXLynHTd
- I52hR133U0Wd47KDfx1XEuMagdvfuuZd2Amq25Xw5eKCNw3gfD/bXO+h5MQcw8U8FiQno4
- +yhWU/DsZm6P6SLVsijphMjZFnWJN2PK20KsG4Tqic9X30LvI6ojqYMa97GfhxJ9QQS7Op
- fWn5kMHqbgyQ9pwfU1UfhGkj6P+q3LPPfGCp0kpKAV1LKbUOe9E19Rb+P1K4XQ==
-From: "Rui Qi" <qirui.001@bytedance.com>
-X-Lms-Return-Path: <lba+26b24d2e7+3d424f+lists.infradead.org+qirui.001@bytedance.com>
-X-Original-From: Rui Qi <qirui.001@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-User-Agent: Mozilla Thunderbird
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
-	"Catalin Marinas" <catalin.marinas@arm.com>, 
-	"Will Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, 
-	"Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
-	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
-	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
-	"Borislav Petkov" <bp@alien8.de>, 
-	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
-	"H . Peter Anvin" <hpa@zytor.com>, "Tony Luck" <tony.luck@intel.com>, 
-	"Hanjun Guo" <guohanjun@huawei.com>, 
-	"Mauro Carvalho Chehab" <mchehab@kernel.org>, 
-	"Shuai Xue" <xueshuai@linux.alibaba.com>, "Len Brown" <lenb@kernel.org>, 
-	"Chengwen Feng" <fengchengwen@huawei.com>, 
-	"Jonathan Cameron" <jic23@kernel.org>, 
-	"Punit Agrawal" <punit.agrawal@oss.qualcomm.com>, 
-	"Osama Abdelkader" <osama.abdelkader@gmail.com>, 
-	"mrigendrachaubey" <mrigendra.chaubey@gmail.com>, 
-	"Peixin Xie" <peixin.xie@linux.spacemit.com>, 
-	"Vivian Wang" <wangruikang@iscas.ac.cn>, 
-	"Lorenzo Pieralisi" <lpieralisi@kernel.org>, 
-	"Ricardo Neri" <ricardo.neri-calderon@linux.intel.com>, 
-	"Dexuan Cui" <dexuan@kernel.org>, "Dave Jiang" <dave.jiang@intel.com>, 
-	"Fabio M . De Francesco" <fabio.m.de.francesco@linux.intel.com>, 
-	"Breno Leitao" <leitao@debian.org>, 
-	"Terry Bowman" <terry.bowman@amd.com>, "Dan Williams" <djbw@kernel.org>, 
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
-	<linux-riscv@lists.infradead.org>, <linux-acpi@vger.kernel.org>
-Message-Id: <76d3673e-5ead-4c8d-82a3-f73ea2a71aea@bytedance.com>
+	id 1xeRUi-00000001L12-2HEB;
+	Fri, 18 Dec 2026 06:31:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id A314E60051;
+	Fri, 18 Dec 2026 06:31:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94C161F000D9;
+	Fri, 18 Dec 2026 06:31:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797575467;
+	bh=hynRMyAvSB/WbCNcTm5HV3MyILBle6f+o8mKSDifsYE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=deMgeZmeDdZ3d2qxeC/yipKvcSiMY3AFxag2Iiz+FteepRnPS3AjaHifczCiFZPvF
+	 AbbwUPQjXl/XlrGQrSu1x6iCKoNGnWRd9kWrV/aoOTPUwJ2j955Wz2v2O7sfK1UErG
+	 KrsH4pTAUH9+/V/JmnV8b2TpLGoiNPo+mA0EayHyl2pyJmCxyOxrz6DTVGO9H2Y2tI
+	 RbvIwrL4MazV4lvWSeqKRKO4FmTB5nfuTKKHjCL5HMSIfORjK2mpSYsyM54GrAxv2B
+	 fpIxJ5hautL5rzeiFhE/VjiMOxfncLIytND1xFeMHPE3hatspWXts1QN2AjKMg45d2
+	 zVqo/VicbtgKQ==
+Date: Fri, 18 Dec 2026 07:31:04 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+Cc: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Stanimir Varbanov <svarbanov@suse.de>, 
+	Andrea della Porta <andrea.porta@suse.com>, Stefan Wahren <wahrenst@gmx.net>, 
+	Phil Elwell <phil@raspberrypi.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, linux-hwmon@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+	Ching-Chun Huang <jserv@ccns.ncku.edu.tw>, Chia-Ping Tsai <chia7712@gmail.com>, yphbchou0911@gmail.com
+Subject: Re: [PATCH v3 1/4] dt-bindings: hwmon: Add Raspberry Pi RP1 ADC
+Message-ID: <20261218-truthful-infallible-bustard-0afbb7@quoll>
+References: <20261214165301.24998-1-cheng-yang.chou@linux.dev>
+ <20261214165301.24998-2-cheng-yang.chou@linux.dev>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261022115218.1937861-1-qirui.001@bytedance.com> <20261212000604.1124127-1-rathodpriyank@google.com>
-Content-Transfer-Encoding: 7bit
-To: "Priyank Rathod" <rathodpriyank@google.com>
-Subject: Re: [PATCH] ACPI: APEI: GHES: Cache EFI memory attributes
-Date: Fri, 18 Dec 2026 14:29:22 +0800
-In-Reply-To: <20261212000604.1124127-1-rathodpriyank@google.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_223013_465777_0AD97386 
-X-CRM114-Status: UNSURE (   9.92  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214165301.24998-2-cheng-yang.chou@linux.dev>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -94,47 +73,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/12/26 8:06 AM, Priyank Rathod wrote:
-> initializing `*end = 0` on lookup failure would keep the helper contract
-> clean for callers
+On Tue, Dec 15, 2026 at 12:52:52AM +0800, Cheng-Yang Chou wrote:
+> From: Stanimir Varbanov <svarbanov@suse.de>
+> 
+> Add a binding for the ADC in the Raspberry Pi RP1 I/O controller, a
+> 12-bit SAR ADC with four external inputs and an internal temperature
+> sensor. The binding also describes the ADC interrupt and DMA request,
+> which a polling driver does not need.
+> 
+> What the external inputs connect to depends on the board, so the
+> binding includes #io-channel-cells, which lets a board describe devices
+> that consume them. The hwmon driver added next does not provide these
+> channels to other drivers, but an IIO driver could, without a change to
+> the binding.
+> 
+> Signed-off-by: Stanimir Varbanov <svarbanov@suse.de>
+> Signed-off-by: Cheng-Yang Chou <cheng-yang.chou@linux.dev>
+> ---
+>  .../bindings/hwmon/raspberrypi,rp1-adc.yaml   | 66 +++++++++++++++++++
+>  MAINTAINERS                                   |  7 ++
+>  2 files changed, 73 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/hwmon/raspberrypi,rp1-adc.yaml
 
-Hi Priyank,
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-On the riscv hunk: correct, arch_apei_get_mem_attribute() is not
-upstream on riscv yet; it comes from a separate "RISC-V: Enable ACPI
-APEI support" series still in flight. The core of this patch
-(arm64 + x86 + ghes.c) is self-contained on mainline, so v2 drops the
-riscv hunk here and folds the 2-arg definition into that riscv series
-instead.
+Best regards,
+Krzysztof
 
-On *end on lookup failure: agreed the helper should always write *end so
-callers need not special-case "was it written". But 0 is the wrong
-value. On a failed EFI lookup the function still returns a usable
-prot (the PROT_DEVICE_nGnRnE fallthrough on arm64) and
-ghes_copy_tofrom_phys()
-applies it to the current kernel page, so *end = 0 ("prot valid nowhere")
-contradicts that. The loop consumes one kernel page per fixmap and
-re-queries
-at each page boundary, so bounding *end at the current page end is the
-maximal
-value that never carries the cached prot into the next page.
-
-v2 will set
-
-*end = (addr & PAGE_MASK) + PAGE_SIZE;
-
-on the arm64 failure path, which is correct on all page sizes and lets
-the "if (prot_end <= paddr) prot_end = paddr + PAGE_SIZE;" fallback in
-ghes_copy_tofrom_phys() be dropped entirely. x86 and riscv already
-write *end unconditionally, so only arm64 changes.
-
-Rui Qi
 
