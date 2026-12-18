@@ -2,115 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2944606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:26:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAE1E606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:28:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ldcPXUy9;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j9M655Lm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ya/GqHAK;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=N81mHxbQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GJxuWYyGely77uClLML4V8Zves7Poc4V5b/RREKpmEo=; b=ldcPXUy9D6fyVZby6ikWhHz5iQ
-	zGzLVOGeRWQ28SO+9sotQEHDk6UohQKk2YQkyf/UuDvGN2g/uqONiPsSAZCROJmV3pYoEbpWZdb2J
-	yk882SxH+IcL3u0S8o3wJ3NozXXKksdvd3b2FqHmE+AsR0IVZ/fzVIBKgaiT7ZEbNFqPK3oMoKcJc
-	+D5X83mIUJWHrdegxeaf2g1+lkzOuUpsAbR07BRkYzQ97Hj0l3B/RFcooNNlhMnkMgyB69HZZ//QG
-	DXp4s86szAHtlr0qutmKY3NpVFIb0pASpVBwNJrBhHwv96tDF5p8aX73DJpcnmAExKsDEuhkACQEv
-	71S8cE6w==;
+	bh=EZjuXza/GbYUnZtLe7Nk0zrRSMmxWdRcaLSCiav5AME=; b=ya/GqHAKB+tyFrbk61Vr34gKZF
+	a8AXbzu3eMY4m5hNHltS31j+E6v/I7vWYBILluvFe5/zWR7mFVO2ICW6qMf/oOM/5zfV6pQwiLibq
+	3VXo12E7MExZFqDYr6SawWIjhBYo2qPzR+SzKc/oui3qsIgEg3UxQY4KC9LUNtj4lVsUgvZE6N/bc
+	JzWTVfVyARJmRDguX71MqmGKZrGxMQ/u0JIFJE4piKZrKN290gAxSBUue7uVibVvWIgCmHReExC1r
+	hKqgpTJLMzgpl5Ir5ouagcDBMbQCNU3MytdVJCda5pN2jf1l7er8xRI7s0N5n9cnz1c6pXN3EAmsg
+	/Cy3M7IA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW6P-000000029mC-0WXC;
-	Fri, 18 Dec 2026 11:26:21 +0000
-Received: from mail-oi2-x09.google.com ([2607:f8b0:4864:32::9])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW6M-000000029lY-2wWF
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 11:26:19 +0000
-Received: by mail-oi2-x09.google.com with SMTP id 5614622812f47-580350eb90aso760158b6e.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 03:26:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797593177; cv=none;
-        d=google.com; s=arc-20260327;
-        b=dmKymptS1xpoFDPR2YzgbBVsEUNbguywBm21TUt0jo83p7Hh9Um5+slKo34/YSPPmc
-         lDQtw6s9gm9TsA4aTdmTW/Mw8j7hp8lJPgGwxhW/vJbIcce17IhtpPjR6o8ezq2YoD9d
-         8wcNHWkchwHr87FvM6O1+ZNdXVyBFdrNOVEFqzxMBPtNCBU1iQZxf90zOBwbyGSY1afK
-         9JoVTmc56giwaJDQmXoHk/6wWjQdTWfWmIZgweLywITDXYhxlyLkymnEUqXVQZlQLfVH
-         QnRQzJg5jYQ3U+PDboqhkm/y9U2KQf2y8BSfEQMmJFbZroD6EDVUSwShthyXpPFPr8Xx
-         n3FQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=GJxuWYyGely77uClLML4V8Zves7Poc4V5b/RREKpmEo=;
-        fh=//meK5rv+LhDERf84W58eKLGNc9InGQEFYcZIsggmcs=;
-        b=jiEl/wGAlvqnxpzNtLSV5v7QfhvsremyukCLQO/0vN7+f57I9UkZnEOq8dnRVUeA7Y
-         mL0q/iDbX7MWComp3+Dy8zMow1bSsgoTtZLhi26jIAOCjelaTKMYWhDJM26ftfccYxeB
-         9EpbuoLGqa0730Mq12fez9J5CgKNflYy7EmEy1wyQWXB5y2h1baeb0FtGjjBySDp5HGN
-         4U0Hw8DMtaFiETnALoYFG4DXeymgkdrtaEqIN+ymeeF3lEhSkHaDa6cTYRS1wDa/R2Iv
-         pbgh5DN296kt3RBC6VJNnoxoXwerChtD2124O7q8l2iaCt1QUZjlggcyxcU4TMmHw8LF
-         nU0w==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797593177; x=1798197977; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=GJxuWYyGely77uClLML4V8Zves7Poc4V5b/RREKpmEo=;
-        b=j9M655LmVDS8cfTwuLww6TP924mhfpNSYHgFAMsM+yKX0Jw0b7GOJQ/WbUWwRlWtkX
-         p0+kK5DqP35ZHf/YKv4EJdJfi0ZJ/ijj9/Zv6Z1ocazkF+IqRh7DHqUbQ9LOARm5P6+2
-         SfC15I11yPBbIzQNRT06mQx3dAZ29/LR10ncfE/omc1vXcNUyt51QQjanFNRuEHYE0i8
-         1Mux4BFD5g98XpL7ZoZuxanv7PIjCM8bDvU9HN6mJ2ELllYlIeEUNXDosL+4bBleDGzB
-         dmj7UfbOH+5aEkctYQPktDkAlm8T3n3QmPZ/lcnOln5+H1wg0OD7ukjr7IGxvCxbFmuH
-         9HbQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797593177; x=1798197977;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=GJxuWYyGely77uClLML4V8Zves7Poc4V5b/RREKpmEo=;
-        b=wdq12bF17yKMHGVyjQNtMBGXepvRIPdC9G9Zf4s2FtNXFga+APcnNnhYFd1JVlE+FB
-         bOPkO6U0lrFevrmcWjKH9uQ6HihDISjB956cUfeWN4Pl2aL2YBVJnru+B9ZThqs+CA5u
-         NEuDTB0kMx/TujYH7wM39WOVLqyw4BP9qxmu4GGJ/7o+szSy3gCRjvzTJH6n9Ckmu4WN
-         wZ/cXCftj8/Jp2nEaaheBNKvE7of0p+ZwwaOtMS2q2BCuZwce3yFa/5Mj/1T9cPh35PC
-         +blI4c+ny82wfx6lcvesBfX7AvZZiCiuCDBHdCAp36EOWzYCYuhowoOiddm5K6aqAOmV
-         XsiA==
-X-Forwarded-Encrypted: i=1; AL+hErHpOwzo5vgqfczmrCF57ZaVkGVHmAEvQkmy+XghvD7kDlnoeLq7ixDcJ+GZTDWqtOmM7udJh/s9E8ezvDBr9FKk@lists.infradead.org
-X-Gm-Message-State: AB4q+uGN/6cFxbHhcf35vJgW1/eCdkPpB+/UdiWyWMUukVhGuercBKPu
-	2fvl/fTyTR9eqk5NfK/RowknLL/o+tqB6kmLk7OR/ATl+moQPXrNzsFt1xYBnuLdKaFG7O+Y1ze
-	CenwpMr+JArvrmjRgVbWd5LhkSzsl3yw=
-X-Gm-Gg: AZFdTZcv0nwotxQrE0XJl9gJc2okY6/2GycoJSiruT5QWJyIWfDUGO2TvbVyciE3m32
-	2HSyuK2QHL20Y6DSfakdsL0cQK7+EeaWkxfKe43EhFrvdVjdEB7ck1/iZoYW0E91fearbB7aR63
-	8EZEiPnUziLQjOF+SGpcp63EO0AwRAqvb2plB+OrVADjsnAWSI2uilXCt/xHxd1B2WbyR2SUMPi
-	cpInPauTsgrSlGQBSuI3VliKu6IhlHb9Zo+gYaYxkmJTLaEMz+EJyr3qepirXaMdBBx8Sy9x5y6
-	smHwNLOWHZvz9MRlb+83ll43CB8giwdEB0zt995rI/HeMDXNxsDg/pj4YEjWeQsgLat81ntheRT
-	F+TfAgpDrNOaa7jHp5WFY9z3jaEN9DfP5+pwahCppr4ccDmI7EeS8hy1hKnCMHqxMtwOEruOdSO
-	2X60MAm2TvU8Y0NIzR1j/cL1Jgqk/IioNxFrt67bM51EkK8GmqczWD1Gxg/zJbC11Fm7p7KWLU
-X-Received: by 2002:a05:6808:2388:b0:53b:87e5:8c95 with SMTP id
- 5614622812f47-583c05caf74mr1356640b6e.37.1797593177294; Fri, 18 Dec 2026
- 03:26:17 -0800 (PST)
+	id 1xeW8q-00000002AHr-2Z1d;
+	Fri, 18 Dec 2026 11:28:52 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeW8k-00000002AFp-1q12;
+	Fri, 18 Dec 2026 11:28:50 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id F1000143D;
+	Fri, 18 Dec 2026 03:28:40 -0800 (PST)
+Received: from pluto (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 43A1C3F632;
+	Fri, 18 Dec 2026 03:28:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797593323; bh=RocN15QCzx66f9wPpZJJEXoR7/r1a3J2QWH96Lngclc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=N81mHxbQdQJ4bmnKYRZ0/9zX0PPaU8STw47FcYDcFNRUA5iyAPZyn2mNpMol6Z27y
+	 7YuLKYzGktLcCCrraiGP8GYzBxjgkytlWOlysK+puo26GAMn/wXaBGp97QxxBZoGUX
+	 oWLUVi/QZE6+gUvz8E8FI9NZANAXuC6CDkX0A0pM=
+Date: Fri, 18 Dec 2026 11:28:35 +0000
+From: Cristian Marussi <cristian.marussi@arm.com>
+To: Sasha Levin <sashal@kernel.org>
+Cc: Cristian Marussi <cristian.marussi@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>, Lucas Tanure <tanure@linux.com>,
+	arm-scmi@vger.kernel.org, linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [REGRESSION] linux-next: SCMI clocks missing on RK3576 and
+ RK3568 since next-20261126
+Message-ID: <ayUY49nfszyvFZlX@pluto>
+References: <20261213173925.1577264-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261120103753.56194-1-dennylin0707@gmail.com>
-In-Reply-To: <20261120103753.56194-1-dennylin0707@gmail.com>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Fri, 18 Dec 2026 03:26:06 -0800
-X-Gm-Features: Aa3M54qnNCDzzyD9H8Yi_eurV05N-dCthFAWzw60Nh16sIi52o1JDev8j2d5iTs
-Message-ID: <CAGEkeHcrskQrb9hcZdggMoWBTwz0sXnN+i8ScnAVtUN2qLDXfw@mail.gmail.com>
-Subject: Re: [PATCH v2] dmaengine: qcom: hidma: avoid world-writable channel
- sysfs files
-To: okaya@kernel.org, vkoul@kernel.org
-Cc: Frank.Li@kernel.org, andy.shevchenko@gmail.com, 
-	linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Frank Li <Frank.Li@nxp.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261213173925.1577264-1-sashal@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_032618_754316_DE711C3C 
-X-CRM114-Status: UNSURE (   8.22  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261218_032846_568518_2ECCB831 
+X-CRM114-Status: GOOD (  21.78  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,24 +72,92 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 20, 2026 at 2:38 AM Hungyu Lin <dennylin0707@gmail.com> wrote:
-> hidma_mgmt_init_sys() creates the per-channel priority and weight
-> attributes with S_IRUGO | S_IWUGO, so any local user can write them.
-> A write stores the new value and calls hidma_mgmt_setup(), which
-> programs it into the channel's QoS register.
+On Sun, Dec 13, 2026 at 12:39:25PM -0500, Sasha Levin wrote:
+> Hi Cristian, Sudeep,
 
-Vinod, gentle ping. This has Frank's Reviewed-by, and it still applies
-to next-20261217.
+Hi Sasha,
 
-Could this be picked up?
+just spotted this mail of yours now somehow...
 
-Thanks,
-Hungyu
+> 
+> Since next-20261126 cpufreq does not register on two of the Rockchip
+> boards in KernelCI, rk3576-rock-4d (BL31 v2.12.0) and rk3568-rock3a:
+> 
+>   cpufreq: cpufreq_policy_online: ->get() failed
+>   [once per CPU]
+>   cpufreq-dt cpufreq-dt: failed register driver: -19
+> 
+> On the rk3568 panfrost also reports "clock rate = 0" for its SCMI clock,
+> it was 594000000. next-20261125 and mainline are fine on both boards,
+> and so is rk3588-rock-5b, which runs BL31 v2.15.0.
+> 
+> This looks like the Amlogic report [1] again. TF-A's drivers/scmi-msg
+> reports clock protocol 2.0 up to v2.13, but its CLOCK_ATTRIBUTES reply
+> has no clock_enable_latency:
+> 
+>   #define SCMI_PROTOCOL_VERSION_CLOCK	0x20000U
+> 
+>   struct scmi_clock_attributes_p2a {
+>   	int32_t status;
+>   	uint32_t attributes;
+>   	char clock_name[SCMI_CLOCK_NAME_LENGTH_MAX];
+>   };
+> 
+> v2.14 reports 3.0 and has the field. With 5b07c36129e7 ("firmware: arm:
+> scmi: Add centralized detection of truncated replies") a 20 byte reply
+> to the 24 byte request is an error, so CLOCK_ATTRIBUTES fails for every
+> clock, clk-scmi registers none of them and the consumers get a NULL clk.
+> 37032253839a ("firmware: arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with
+> missing latency") only matches "AMLOGIC", and the vendor here is:
+> 
+>   arm-scmi arm-scmi.0.auto: SCMI Protocol v2.0 'rockchip:' Firmware version 0x0
+
+Yes that was the fear a bunch of vendors using a buggy and unversioned
+FW (0x0) notr only AMLOGIC...
+
+> 
+> I don't have the boards, so I have not seen the "Truncated reply" line
+> itself, and I can't tell what the rk3568 firmware is built from. This is
+> from the KernelCI logs and the TF-A source.
+> 
+> Without cpufreq the rock-4d takes 23 seconds instead of 7 from /init to
+> the first module probes.
+
+I may have some rockchip to try, I'll give it a try next days...
+
+> 
+> As this is the upstream scmi-msg code, other firmware built on TF-A
+> v2.13 or older should reply the same way, whatever vendor string it has.
+> 
+
+The problem in all of this is that the FW is NOT versioned in a way that
+is visible to the SCMI stack, so we can only apply Quirks by Vendor string...
+...or just use a catch all NULL vendor string for anybody, that would mean,
+though that the quirk itself is meaningless and we allow any current and
+future FW to just be out of spec...(unless we consider now 0x0 the buggy
+version for these vendors and believe future FW release will fix the bug and
+the versioning...based on experience I am not so much of a believer regarding
+FW matters :P)
+
+> next-20261211, rk3576-rock-4d:
+> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d61849c4b872ff69a2/log.txt.gz
+> mainline, rk3576-rock-4d:
+> https://files.kernelci.org/baseline-nfs-arm64-6b1e1c961849c4b8720b1282/log.txt.gz
+> next-20261211, rk3568-rock3a:
+> https://files.kernelci.org/baseline-arm64-pengutronix-6b1c67381849c4b872ff6c6f/log.txt.gz
+> next-20261211, rk3588-rock-5b:
+> https://files.kernelci.org/baseline-nfs-arm64-6b1c66d71849c4b872ff69a5/log.txt.gz
+> 
+> [1] https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
+> 
+
+Thanks for the report,
+Cristian
 
