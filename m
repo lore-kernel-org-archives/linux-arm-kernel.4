@@ -2,69 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9302606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 06:23:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1366606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 06:30:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C1Y3kCdF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZtrRw7bb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qkCLIQ0N;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=dJ03GaW/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=52lqrl/q8U7FhZCSnGQ9ckrmb7WU5xEP1pOfE8r6Z8k=; b=C1Y3kCdFJW9t26NffUA/fBGeSR
-	u2ws882PU151jmJBHxPvnajppPgFT8c9xWQEbZtWRa7xyYW9u9buPWkaHt4cpqf5tXkVcnQSVW9TI
-	kftwJnue82xW4m21oZCm/HOmAuARCyAHHjhmQdqKDmgUwgc94okuZwIwomA0jhb6k1WX/SWwKfhNp
-	8z4ifEyGUakTIfX8xaJDg2xi6FXJk5XdIWBAlb6C8vxfFWoccElpUpiNpBHRCJ/AJMme93SDfm2ir
-	KtZeFXErUrLLc/s0bjYp/8XD/oc3cPxglbYMYKxUe88nQ4rFQ5046jhzCy61yLGQNJByU+EXo6ZVC
-	rnHJN8Qg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Date:Subject:To:
+	Content-Transfer-Encoding:References:Mime-Version:Message-Id:Cc:Content-Type:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vhmR3wDKgxlecoCpzC+tCv702YAb9GPWQtMInpyKXU4=; b=qkCLIQ0Nzi9uZu
+	VOufT25w5kmJ0Baa/rD5gcPm4MCAElXmZIrU3XwbWWPzRzZKTLW2+EdxsAJNQzSNYPgkhn7hbVlXw
+	Bm+JhbBYb3CEp38RJbbtvhCU/fc/EVcLsFPX93Yfxa+L5A9ORZreySRrwbe/xuDGm5DeTeeHHho+w
+	LvoTsfpdnhrZClpr8oxUkccoQoi4d2hwpLDqYmrJIRRTB1sOsvGDMQX1YOsEvO/4O4kmkdhmtDPyt
+	9/FdGVp3Fz754I9lLCMTJNh6ob1C8ZQnpwJIsg72vXlJddRXUJxqk2B5+5h7/2p1LFvSLU0BGIsi6
+	F9L1UQnF/ftMdNiG0Lkg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRMm-00000001JwX-2gOP;
-	Fri, 18 Dec 2026 06:22:56 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeRTw-00000001Knf-2Lc9;
+	Fri, 18 Dec 2026 06:30:21 +0000
+Received: from va-1-115.ptr.blmpb.com ([209.127.230.115])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRMl-00000001JwM-2emc
+	id 1xeRTp-00000001Km2-0Cst
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 06:22:55 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 55A2344259;
-	Fri, 18 Dec 2026 06:22:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 569C81F000DA;
-	Fri, 18 Dec 2026 06:22:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797574975;
-	bh=52lqrl/q8U7FhZCSnGQ9ckrmb7WU5xEP1pOfE8r6Z8k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZtrRw7bbOCDvyY8qxjiQrmCY9XaKwTboNcP8g0Oo45857ngjsK/Y9kN4f5ddDops6
-	 rxN+Hxp14wZ0PwGSPA92nQUKTwPosJ0mSYd8HCoAtV8sK5z4aN+pawWE7ndwkdOKGK
-	 /wpWYj1Cry1j0NK7Q+6qp2ms6w4HpY66+Bn+k8eKPr/SegcYdMo4a6GB/2wAHWU/Ly
-	 UYoZkVwosRX3m0ZYLVfbwaNDWR/ccFM2xezVb12dBID38rqaqffGR4Fg2SeQtnHo+l
-	 wO6IuiDgjfujvRXf20KAr63X/N23QGyZI91ew531hSsgf3Pb3x4+SDfUu2b4N1rYSC
-	 /Fk9Y3vyFQ1Sw==
-Date: Fri, 18 Dec 2026 07:22:51 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	linux-sunxi@lists.linux.dev, Rob Herring <robh@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Alan Stern <stern@rowland.harvard.edu>, Samuel Holland <samuel@sholland.org>, 
-	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
-	Chen-Yu Tsai <wens@kernel.org>, Daniel Golle <daniel@makrotopia.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, linux-usb@vger.kernel.org
-Subject: Re: [PATCH v3 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and OHCI
-Message-ID: <20261218-thundering-automatic-sheep-e2ae79@quoll>
-References: <20261213013127.3204917-1-alastair@d-silva.org>
- <20261213013127.3204917-2-alastair@d-silva.org>
+	Fri, 18 Dec 2026 06:30:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797575402; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=vhmR3wDKgxlecoCpzC+tCv702YAb9GPWQtMInpyKXU4=;
+ b=dJ03GaW/eEPTbtGHtDNtDqmYafuNDUsBILSeMbQFzJNXmkeE4562YfaVZfUuk1H9LJ/nru
+ DLnDaChtWfXQe4R4ABPkPRkUwCR7/Rvhk+/+MwK6pGB9uxAt5yZnFAYTXDarakbXLynHTd
+ I52hR133U0Wd47KDfx1XEuMagdvfuuZd2Amq25Xw5eKCNw3gfD/bXO+h5MQcw8U8FiQno4
+ +yhWU/DsZm6P6SLVsijphMjZFnWJN2PK20KsG4Tqic9X30LvI6ojqYMa97GfhxJ9QQS7Op
+ fWn5kMHqbgyQ9pwfU1UfhGkj6P+q3LPPfGCp0kpKAV1LKbUOe9E19Rb+P1K4XQ==
+From: "Rui Qi" <qirui.001@bytedance.com>
+X-Lms-Return-Path: <lba+26b24d2e7+3d424f+lists.infradead.org+qirui.001@bytedance.com>
+X-Original-From: Rui Qi <qirui.001@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>, 
+	"Catalin Marinas" <catalin.marinas@arm.com>, 
+	"Will Deacon" <will@kernel.org>, "Mark Rutland" <mark.rutland@arm.com>, 
+	"Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>, 
+	"Albert Ou" <aou@eecs.berkeley.edu>, "Alexandre Ghiti" <alex@ghiti.fr>, 
+	"Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>, 
+	"Borislav Petkov" <bp@alien8.de>, 
+	"Dave Hansen" <dave.hansen@linux.intel.com>, <x86@kernel.org>, 
+	"H . Peter Anvin" <hpa@zytor.com>, "Tony Luck" <tony.luck@intel.com>, 
+	"Hanjun Guo" <guohanjun@huawei.com>, 
+	"Mauro Carvalho Chehab" <mchehab@kernel.org>, 
+	"Shuai Xue" <xueshuai@linux.alibaba.com>, "Len Brown" <lenb@kernel.org>, 
+	"Chengwen Feng" <fengchengwen@huawei.com>, 
+	"Jonathan Cameron" <jic23@kernel.org>, 
+	"Punit Agrawal" <punit.agrawal@oss.qualcomm.com>, 
+	"Osama Abdelkader" <osama.abdelkader@gmail.com>, 
+	"mrigendrachaubey" <mrigendra.chaubey@gmail.com>, 
+	"Peixin Xie" <peixin.xie@linux.spacemit.com>, 
+	"Vivian Wang" <wangruikang@iscas.ac.cn>, 
+	"Lorenzo Pieralisi" <lpieralisi@kernel.org>, 
+	"Ricardo Neri" <ricardo.neri-calderon@linux.intel.com>, 
+	"Dexuan Cui" <dexuan@kernel.org>, "Dave Jiang" <dave.jiang@intel.com>, 
+	"Fabio M . De Francesco" <fabio.m.de.francesco@linux.intel.com>, 
+	"Breno Leitao" <leitao@debian.org>, 
+	"Terry Bowman" <terry.bowman@amd.com>, "Dan Williams" <djbw@kernel.org>, 
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>, 
+	<linux-riscv@lists.infradead.org>, <linux-acpi@vger.kernel.org>
+Message-Id: <76d3673e-5ead-4c8d-82a3-f73ea2a71aea@bytedance.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261213013127.3204917-2-alastair@d-silva.org>
+Mime-Version: 1.0
+References: <20261022115218.1937861-1-qirui.001@bytedance.com> <20261212000604.1124127-1-rathodpriyank@google.com>
+Content-Transfer-Encoding: 7bit
+To: "Priyank Rathod" <rathodpriyank@google.com>
+Subject: Re: [PATCH] ACPI: APEI: GHES: Cache EFI memory attributes
+Date: Fri, 18 Dec 2026 14:29:22 +0800
+In-Reply-To: <20261212000604.1124127-1-rathodpriyank@google.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_223013_465777_0AD97386 
+X-CRM114-Status: UNSURE (   9.92  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,39 +94,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 12/12/26 8:06 AM, Priyank Rathod wrote:
+> initializing `*end = 0` on lookup failure would keep the helper contract
+> clean for callers
 
-On Sun, 13 Dec 2026 12:31:20 +1100, Alastair D'Silva wrote:
-> Add dedicated schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
-> controllers.
-> 
-> The A733 EHCI controller requires five clocks (USB subsystem AHB,
-> companion OHCI AHB, EHCI AHB, companion OHCI 12 MHz, and MSI-Lite2 MBUS
-> DMA) and two resets. The OHCI controller requires four clocks and one
-> reset.
-> 
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../usb/allwinner,sun60i-a733-ehci.yaml       | 77 +++++++++++++++++++
->  .../usb/allwinner,sun60i-a733-ohci.yaml       | 72 +++++++++++++++++
->  2 files changed, 149 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
->  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> 
+Hi Priyank,
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+On the riscv hunk: correct, arch_apei_get_mem_attribute() is not
+upstream on riscv yet; it comes from a separate "RISC-V: Enable ACPI
+APEI support" series still in flight. The core of this patch
+(arm64 + x86 + ghes.c) is self-contained on mainline, so v2 drops the
+riscv hunk here and folds the 2-arg definition into that riscv series
+instead.
 
-Best regards,
-Krzysztof
+On *end on lookup failure: agreed the helper should always write *end so
+callers need not special-case "was it written". But 0 is the wrong
+value. On a failed EFI lookup the function still returns a usable
+prot (the PROT_DEVICE_nGnRnE fallthrough on arm64) and
+ghes_copy_tofrom_phys()
+applies it to the current kernel page, so *end = 0 ("prot valid nowhere")
+contradicts that. The loop consumes one kernel page per fixmap and
+re-queries
+at each page boundary, so bounding *end at the current page end is the
+maximal
+value that never carries the cached prot into the next page.
 
+v2 will set
 
+*end = (addr & PAGE_MASK) + PAGE_SIZE;
 
+on the arm64 failure path, which is correct on all page sizes and lets
+the "if (prot_end <= paddr) prot_end = paddr + PAGE_SIZE;" fallback in
+ghes_copy_tofrom_phys() be dropped entirely. x86 and riscv already
+write *end unconditionally, so only arm64 changes.
 
+Rui Qi
 
