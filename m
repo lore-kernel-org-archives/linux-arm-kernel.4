@@ -2,73 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56B57606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD887606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 18:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aHeWraiI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLEoiojl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ij8646Wi;
+	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=xMobrSjLYCopeEfva/4mHS0NddLBE5Vc0ls2uih/PEE=; b=aHeWraiI+TBOdATs9LbSI95V6i
-	/K/VCEz9WCVQxRCKRwXfF70EHjPyteJ2HgcRo8LeWIRWIVeqCPdILvt+n6NfTbR1Zx03YoKxFgAoT
-	4nztKOYmM+pQfBjl8Xuan0YOfP6SsR02hBIUZE4747nn8kwBgWOGxpbSULqnqoSAU9mZrf8TbbaxK
-	DfmTC2yYpLSgfi57Zwr1Dyu4ahRMqAB9KT3++9hkm68bjpSyToObnQk+6WKfhXTXqp0JZkTNRwn57
-	hEWEXBkQhfJHUCmQR1HBOrxMSRV9eDgmT7wKJ1SKNzclcsDzv+a2OWYF1x95xf3yqBSAzkiyoZqhy
-	0Yklbb7A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=on/P2y0P2uSAETY1psYak54A6Sih9jGNhtLy+S9uBaI=; b=ij8646Wibn3kok
+	6k2exPH8MFDk9hc+lQd5WcXVIaX8MAAFoi5hZqFKWP050/b5OO7IITlHxDcFgUoqyPuyDKx493ooi
+	sSeOwoe9mxVpmR3O4rTWBpwsSO1FYLupKlWBzuWuFKPtSY/EvhKX4ytwLpkKqUioUcsR6v7ywFlGc
+	53OrdicG+CJ330CK5tVCANGlYyycn4ut/5rA4qaEb1xIToFiLsv4Md4UEtZV2jFYHgyaecDysCS1Q
+	Lo4Fsg8i6q1zevLP4u3sq3zByaIQbKhEjU5jK6qJ4FrtNGQEznyYWq+Q8pPV024JQvqzdgws0gurx
+	Vk8oAOnFh9wKTNAsNyAw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecwd-00000003QRp-1gqK;
-	Fri, 18 Dec 2026 18:44:43 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xecyX-00000003QmB-2yPD;
+	Fri, 18 Dec 2026 18:46:41 +0000
+Received: from mail.alien8.de ([65.109.113.108])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecwc-00000003QQy-09xa;
-	Fri, 18 Dec 2026 18:44:42 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7BBCC40AFF;
-	Fri, 18 Dec 2026 18:44:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A3E1F000D9;
-	Fri, 18 Dec 2026 18:44:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619481;
-	bh=xMobrSjLYCopeEfva/4mHS0NddLBE5Vc0ls2uih/PEE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RLEoiojl6QuKaf8w9/glsGUV14kmwdEg4Ujf+m1gcAfGWW8/EhF2LG50zUY4DTq2B
-	 g0fVl7N/IlAJAZC5FG7KutYLYZr9sTyh49t2cE6KLUEerFrC8XPKhT/uIDYAcDr3vF
-	 KPPV+zH/9amp5HujQCLxScUFrDjnhTG9hxycEeG27Vgqb1wi7eSiwQxO0aCWnEzscV
-	 brBSLDT413F4sdxxPN8m/HsVEofcEum+Q9KOCUrokn+a/unApd0wv9H0mkPeLc1rSH
-	 kCeiAYZcsDDy8B1sprPJfaggyEUiFi91YEIgm955aTVXJWXNFvbphbRviOufVpW4xz
-	 gKdGWiKPvt9bw==
-Date: Fri, 18 Dec 2026 18:44:36 +0000
-From: Conor Dooley <conor@kernel.org>
-To: ao.xu@amlogic.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/5] dt-bindings: display: meson-vpu: allow RDMA interrupt
-Message-ID: <20261218-untimed-program-83de1e814a4e@spud>
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
- <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
+	id 1xecyU-00000003QlP-2f0g
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 18:46:40 +0000
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB71A40E00C2;
+	Fri, 18 Dec 2026 18:46:35 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
+	with ESMTP id kz_bqBqb6V_i; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1797619592; bh=YhXQh4C3ups0WAttcX/G1osdpeoHG3FxzNZPQ1tWEng=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=k1HSVaGjWBI58CYBpaPs/Y21aX0qEXbBNeoCeHT5F3Lc5GfDL9YE1InTEuLRtj/Lf
+	 iuIxcFOvLvAom6HvlUqz0iXMnvp9LbCMaeK5uWxLPMs1jhTwWGpjdMrazPKGNCx2J9
+	 YvyY03snNcY9CbF1aFCGspUfqgudGj8ehPtifZkj9rjM/DqGmCBl5jK1M4Lr2AxIDU
+	 tgPiyP+Tm061LSHKh3ZToIRAHkQhGwahx4JPGX9lpFT88bO3t1sMM3NRXCX7jGwmN2
+	 sTMw6OEFEEhxuLk6eSdhiFFw3Gj5fXPaLTT+jgqOlC1EezrXHw6RodgHLfI7XJ2swW
+	 GrlIKKRQKwp6JOoQr4NQE5FhZcDHdd/dAvDm59llCJcQtaIJbfC7xAoLyWjGZUaUXw
+	 YV466U7d+EpaPo/gwCr808Fs8G9aJWj+YgArA5yzsdoWhIHOTjCYeVkTGPjb/P0kms
+	 16y88yJ1QdDW9WHKIcnHOCC45PckLnThE7wzX1gX7merXqNQndNPgCnI9ynlZ1mx45
+	 Ys/lUyoi6DVfveIdIflY7ic/ASIJy4Y/S5OqTCzy9cwv0sjXxAIprSKzg81la/XfQ7
+	 gBAsk7mvt79kXKlHPL02WnQ9TnOLWaeJrGwXqHH/rIaolB7VFJ4oEbYh3C6rviLRWk
+	 Lth1qBlTa7PUVA6H9pyTrHWs=
+Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
+	(No client certificate requested)
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9AA2540E01B4;
+	Fri, 18 Dec 2026 18:45:48 +0000 (UTC)
+Date: Fri, 18 Dec 2026 10:45:45 -0800
+From: Borislav Petkov <bp@alien8.de>
+To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
+	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+	linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
+	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+Message-ID: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <yq5a4iccjt8z.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="TobaypPxrBR3Lg7b"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
+In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_104638_862245_95853192 
+X-CRM114-Status: UNSURE (   8.42  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.7 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,30 +121,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---TobaypPxrBR3Lg7b
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
+> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assis=
+ts with the
+> private-to-shared conversion.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+No entity like that on SEV. Only for some special handling.
 
---TobaypPxrBR3Lg7b
-Content-Type: application/pgp-signature; name=signature.asc
+> The connection to zeroing is that the contents seen through the shared
+> mapping need not match what the guest wrote through the private mapping=
+.
 
------BEGIN PGP SIGNATURE-----
+I get the feeling you're making assumptions without looking at everyone e=
+lse
+and imposing some of your rules on them. Stop it already.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV/FAAKCRB4tDGHoIJi
-0vaAAQCF4dJ/NSyDNzFg6DQa77Hef4Dybi3p0cok6m69j81aQwD/QGtDdv8pwBIQ
-X4LtmGYD5D3DAhvL2OazSv7rsB5jQg8=
-=oWMs
------END PGP SIGNATURE-----
+--=20
+Regards/Gruss,
+    Boris.
 
---TobaypPxrBR3Lg7b--
+https://people.kernel.org/tglx/notes-about-netiquette
 
