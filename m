@@ -2,61 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66119606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:02:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A002606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:04:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OY8TtcqD;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=qYEgNSQ/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vL2CS5FQ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lFA0pLGs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=; b=OY8TtcqD6Ge6im
-	a5gUBXAhnyWzFhTtpmW4cX8CF0kedG2v2isB1tj4ItNJyu6f+UURj2ySvkBJiMH4MlKKl7ArMk90t
-	u2Jy6kKwM87TwOy1JVxBYMxZdDeDrO8RzQ0RNXrMw2IEfrQYmnJjvmX3H0T60XgLRYEIp/W0qTygp
-	t42Sg7OyIBYKMXQ4GExyMyK4/ho1AIM6zxf4KFNtOpAoedioYl2DveGS1R+uUKF+vCUFt0iJBBWwz
-	hkmzQ+B55EAhf2XaFEYQPHQx37C5C96P3BYBOLRIU9dXUy7+D1h6/tTNxaLz2FiaUzh2+iqsUvgi4
-	GnhCY73lNSQGqzZENRGA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=OlRzHD1GlqPG08DgtdypBSBN4+H7ygeoiZPRhNCOgHM=; b=vL2CS5FQCWYfYj4ikXs3WdYD6F
+	4l+JcU8j+5q9aLJ5sL5bVY3kAvgQ1OY3d6ln5xZmT1ISx9DyL0hBmTDC9d1v0JtfoW4VJRhsJZkjj
+	K9NgtgD5dD7aroTTGtOD4JZOEv4sZBKD09E2vqkl5f9ZsmuL/Wv327+sBgeIR23pUU5gBLSGDcf0w
+	1S3om93/j9E4MNB5vDRb0IOLsAVGvTzHpj3fIRqGf8Oj55jkzNQbLwQE71rcLiip+3vxhDUemPqrW
+	2FaO2UNvZ5Z1JU5LSFyWeD+IyLWjaAtMPFfRcAXMFo8K4CzKFeUCtblwezjdFusf69Xjxde7Jzt4P
+	aW8mw//Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUmd-00000001wRi-02YE;
-	Fri, 18 Dec 2026 10:01:51 +0000
-Received: from mail-24417.protonmail.ch ([109.224.244.17])
+	id 1xeUoy-00000001wuQ-0ld0;
+	Fri, 18 Dec 2026 10:04:16 +0000
+Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUmY-00000001wO1-2pMe;
-	Fri, 18 Dec 2026 10:01:48 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797588102; x=1797847302;
-	bh=AlB5aIzh9Doxfscei+q+OImG1ElmP86SUXolwUVFuBU=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=qYEgNSQ/Jjz7Jd1G/5e9PGrzx7TfPIl8bilDGNk3SdYI4HMHdDGC4wvt2LNm5nTpm
-	 pC2CVkatWsjv2DcXl4UyvKMfTttgM68lC7hj4vHC5HcOKMg5IVVJGozcXhuqw/UN9G
-	 nqIEG/Y6ncPop8JyS1Ixk7xS6EoYuOzab4EGx6cmxL8Rcio+vq3Qp95kodILzBJCO+
-	 Vc6i41Fu+Hdm5Orh0cAPYJOxnHAzZRp0x4py7Rc9Ms8CQoL3N8wTZMOIBZSdbsB+22
-	 gHNciOF76d3Z4CCoitcGb6bIaounZHg5bxIakrdxdzKo4M2790b7k+adzFdPy8TvTS
-	 XDjXd6eUAVAKg==
-Date: Fri, 18 Dec 2026 10:01:39 +0000
-To: venkat.yadlapati@yahoo.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Alexander Letuchiy <asalde.le1@gmail.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, phone-devel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] pinctrl: mediatek: Add MT6983 pin controller driver
-Message-ID: <eW9bTjNiEGpn7ZOa0rVBfGUX5iS6jIlbFSBHKP5N4RFmW7l5og39QARRxYPqdY-N5LI5BaVb-mIlvdLly9HEoBuPot0jXod63XA8SmXqyGY=@protonmail.com>
-In-Reply-To: <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com> <20261213-aries-pinctrl-v2-3-73445c27e3f6@yahoo.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 74d1eb9f3c3a6c159f6d054748bb646226d68443
+	id 1xeUov-00000001wte-0iZU
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 10:04:15 +0000
+Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so289092f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 02:04:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797588251; x=1798193051; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OlRzHD1GlqPG08DgtdypBSBN4+H7ygeoiZPRhNCOgHM=;
+        b=lFA0pLGsE3Mjmg+P0EA8w+JQDgKeFMdNzTUS6R9/xqfMLhizEHCSVNGTrOz2t5mcU/
+         1j/NSO7eFmrHgXkv9wkpbcFVQjxlXjYcCye/oWPILuZyrm8T0tmny8z9uB/Fea4C3CCg
+         qlTLsixFZ7Fm9UYMVsyyhSKD+qfSbyijUvUbPo4WDzdXrxQWrAKpzfGHQQHlDLO/aW81
+         mQZ8+6h1a23K0P+9R/5p3frAlF5nJx9V3np7h9jNd7Fjw5PemRMxbkfqyVWhZjoLAhxY
+         BM84XTgT1TiBUa39aTbD0n0ozwCi56ohgrgFvu/9DCc7Q0g0MWapzrYkoAg2FV3FZ450
+         gFyg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588251; x=1798193051;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OlRzHD1GlqPG08DgtdypBSBN4+H7ygeoiZPRhNCOgHM=;
+        b=IUhUPY04SgE/g66Hv9TTYPhYeVkE4piQLhA/pQUjjHdkn/ZUR1qqfn02roxClE0AkE
+         BVYd7FBD8nZ8t8HKUyvMXw+oyMhzDoXziiP5sF77Fu1w6K2P/sT6krv6yeKp8F5Q3h+Q
+         mbal0bx4I2/lgUXHu+AdTHg3og2nw1CyTDtTSx4kUWlMduMdaC/aFJmBSdurUQS5TZoT
+         +RxOCn7b3GnMBRxpVFSkS9JZH3Y1kDpxwrfd76TQRz96ru1hMKbqSSaemlIrS8SdpxWY
+         heJMIZ+/1tbfr3fYDn6WQ2r5fgkd+hFkBQYb0Ag19rx3hZlMaqAG0xvcMK+Um4JiZ3TU
+         xxbA==
+X-Forwarded-Encrypted: i=1; AL+hErGoYOaobRp9xFJYJdAQXJTiC8NQQuZ09VNnaPJclZWIuDcgIOmZCwQQm2ekuTiJZI29dP2fz0ZeBl8B82vTkq6h@lists.infradead.org
+X-Gm-Message-State: AB4q+uHNDFFjpUhhEye9w8UZZEpQM0LfVu3aGFOpysouVsWQaOh823GJ
+	bCGQcridaYtj+/a08MaWX4NFE7XUOi/NVUvkjz/wm88NFeo15w5p1uuo
+X-Gm-Gg: AZFdTZdLNOo9nrz3c+rqz66j8AWNi6YNZGvUwquRs21Yksd4oIIhoBKleFTL5W6W3qw
+	gB0RR5QnBj/afDp1Tp3M8z2C/lh41htPDDSfxlRA3EFuGKr+V9fZNzt7dO9kRwTlNd6CFMyQDE3
+	Bdy0QcCy1f/IDloZVVK4fst+i3HTzA7c3n94kUwoEV1gb+AWxe8iAcyEWfU0XJ+mzMaul2cccRc
+	yoK9v40E5mz1Vtmp6LC6a+LcqUA6Xo9kTFUP8+dPZdd2xS5MXW6nYSgxGKzc+ec3mJw7iJF8pDw
+	78pTCBC2yA8WG2KFQknDPmeYjj5yoXvgiS79J+/TPqBUi5+qm4CY1SNs3fm7kOQ8zVIOi49PYCL
+	pV+1IrSilW8XYDc5cEubCWo+ohQVBl4b+H2Ji5C11l/HjkQqMM5gQXNiuVO1dDEvLdk1Bl5EiiD
+	7oGJVBUhgL2n5etgW3QrixmKvWuiNDcFfputuvhzNbLYKX190B3acg33MbFWr1/gaZHi1WnwZ6l
+	qDjNMzOHc1EqY49FvyJb4nYcCvitaVnSAlzOYRDl/lhVKwlq/QibFcfejenw5V1E95jcWm5AtbJ
+	SAn28q4b+5PPUXL3cBhO+8fE8btJQs+ssPdu8jkVAjuUnE0FCWI7kU/yLcty9m2wwC27EL8crpX
+	7VaZd8n/SP6CcEv64hzTRpF+dL0uMRUrbMjekm2yT2Vp2hckXyfuzhJsaOiv3Gc9DMX30jeFCqB
+	7Bsx4ks2jBk1g=
+X-Received: by 2002:a05:6000:3109:b0:498:364d:7509 with SMTP id ffacd0b85a97d-4eb856ac340mr10906194f8f.24.1797588250771;
+        Fri, 18 Dec 2026 02:04:10 -0800 (PST)
+Received: from bojack.localdomain ([187.13.215.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e6c73sm19799427f8f.53.2026.12.18.02.04.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 02:04:10 -0800 (PST)
+From: Stefano Radaelli <stefano.radaelli21@gmail.com>
+X-Google-Original-From: Stefano Radaelli <stefano.r@variscite.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Cc: pierluigi.p@variscite.com,
+	natasha.k@variscite.com,
+	Stefano Radaelli <stefano.r@variscite.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH v1 1/1] arm64: dts: imx95-var-dart-sonata: Fix TPM reset GPIO polarity
+Date: Fri, 18 Dec 2026 11:03:50 +0100
+Message-ID: <20261218100350.1485761-1-stefano.r@variscite.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_020146_881684_7441BD8B 
-X-CRM114-Status: GOOD (  16.85  )
-X-Spam-Score: -2.5 (--)
+X-CRM114-CacheID: sfid-20261218_020413_854684_27C56291 
+X-CRM114-Status: GOOD (  12.38  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,89 +111,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sunday, December 13th, 2026 at 6:51 PM, Venkat Yadlapati via B4 Relay <d=
-evnull+venkat.yadlapati.yahoo.com@kernel.org> wrote:
+From: Stefano Radaelli <stefano.r@variscite.com>
 
-> From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
->=20
-> Add the pin controller driver for the MediaTek MT6983 (Dimensity 9000):
-> 234 pins configured through thirteen IO configuration groups, with
-> PU/PD and PUPD/R1/R0 bias, RSEL pull resistance selection and advanced
-> drive strength, and 245 external interrupts in five EINT blocks.
->=20
-> The pin, function and EINT tables are based on the MediaTek downstream
-> driver, with the register tables merged into ranges.
+The reset input of the ST33KTPM2XI2C TPM on the Sonata carrier
+board is active low, but its reset GPIO is described as active high.
 
-If you're referring to vendor downstream driver, please use a Link tag.
+Since commit 95ae1ad34565 ("tpm: tis_i2c: Deassert optional reset line
+before probing"), the TPM driver deasserts the reset line before
+accessing the device. With the incorrect polarity, this drives the
+reset line low, keeping the TPM in reset and causing probe to fail.
 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> ---
+Mark the reset GPIO as active low to properly release the TPM
+from reset.
 
-Few comments below, I didn't check the pin or register tables since
-I can't verify them, but from a quick look the rest seems fine.
+Fixes: 7122bf640f67 ("arm64: dts: imx95-var-dart-sonata: add TPM reset GPIO")
+Co-developed-by: Natalia Kovalenko <natasha.k@variscite.com>
+Signed-off-by: Natalia Kovalenko <natasha.k@variscite.com>
+Signed-off-by: Stefano Radaelli <stefano.r@variscite.com>
+---
+ arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-...
+diff --git a/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts b/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts
+index ed3e2e1b995c..549f1e9b1c5c 100644
+--- a/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts
++++ b/arch/arm64/boot/dts/freescale/imx95-var-dart-sonata.dts
+@@ -302,7 +302,7 @@ st33ktpm2xi2c: tpm@2e {
+ 		compatible = "st,st33ktpm2xi2c", "tcg,tpm-tis-i2c";
+ 		reg = <0x2e>;
+ 		label = "tpm";
+-		reset-gpios = <&pca9534 0 GPIO_ACTIVE_HIGH>;
++		reset-gpios = <&pca9534 0 GPIO_ACTIVE_LOW>;
+ 	};
+ };
+ 
+-- 
+2.47.3
 
-> +static struct platform_driver mt6983_pinctrl_driver =3D {
-> +=09.driver =3D {
-> +=09=09.name =3D "mt6983-pinctrl",
-> +=09=09.of_match_table =3D mt6983_pinctrl_of_match,
-> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
-> +=09},
-> +=09.probe =3D mtk_paris_pinctrl_probe,
-> +};
-> +
-> +static int __init mt6983_pinctrl_init(void)
-> +{
-> +=09return platform_driver_register(&mt6983_pinctrl_driver);
-> +}
-> +arch_initcall(mt6983_pinctrl_init);
-
-Perhaps use module_platform_driver like mt8163?
-
-> +MODULE_DESCRIPTION("MediaTek MT6983 Pinctrl Driver");
-> +MODULE_LICENSE("GPL");
-> diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h b/drivers/pinc=
-trl/mediatek/pinctrl-mtk-mt6983.h
-> new file mode 100644
-> index 000000000000..9eb625f08976
-> --- /dev/null
-> +++ b/drivers/pinctrl/mediatek/pinctrl-mtk-mt6983.h
-> @@ -0,0 +1,2921 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +/*
-> + * Copyright (C) 2021 MediaTek Inc.
-> + * Copyright (C) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-> + *
-> + * Author: Light Hsieh <light.hsieh@mediatek.com>
-> + */
-> +
-> +#ifndef __PINCTRL_MTK_MT6983_H
-> +#define __PINCTRL_MTK_MT6983_H
-> +
-> +#include "pinctrl-paris.h"
-> +
-> +#define EINT_INVALID_BASE 0xff
-> +
-> +#define MTK_PIN_VEINT(_number)=09=09=09\
-> +=09MTK_PIN(=09=09=09=09\
-> +=09=09_number, "veint" #_number,=09\
-> +=09=09MTK_EINT_FUNCTION(0, _number),=09\
-> +=09=09DRV_GRP4,=09=09=09\
-
-DRV_FIXED, it's not a real GPIO.
-
-> +=09=09MTK_FUNCTION(0, NULL)=09=09\
-> +=09)
-
-Best regards,
-Roman
 
