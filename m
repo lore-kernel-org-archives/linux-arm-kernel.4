@@ -2,147 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 796A3606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 02:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAD5E606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 02:26:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LXTW2ODA;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QRbwp52g;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z86dp30v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NaAGwgog;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=SN0L8AOc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=J9w/h+F/VOGZawA49iQZx7jCS2EHxXlcr6htLw+1cNo=; b=LXTW2ODAKPmk90+8Lwbj7yTnDf
-	uK7mLY4dx++n3NGps8+i/CC+mUNnbJPBXYdahdHlSe3NriHNv6aqgkan647+eHxsYQ6+WMB9i0KUj
-	Z1h8NMaZGvDS1JCoMbgjKscghc9EjcNqQ8K+2CfxnGVXzYAu5vYkwWi0DRKpoqVdt5JTEh/gGtOsB
-	+yTMeE2ILPCbk6LODCwEjCKX7Jj2ZA78JPntnuVimPWF8WV/wZVnjhQ6cZoFbsm2xt+Mma+1IAhBA
-	Ypqwh6WM9zpHaw3pJGiOwL6T8zF9OET8yRYlXGDtkltsq8CBjzZiWpZPGo85RBuKiAsCVknYmwON/
-	4796x62A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=vKVUlaJNrXs77qFWocUygNhIzI1zqdpW8pNt43UHDug=; b=NaAGwgog/diUUD
+	E8r7eNQzTvt5j4ye1jpR3+WXyVVVt/oq6wYAD4A71slMMTarS1+zJ3wacI8zmznrxJaL4wix+yApm
+	5HhoKeqXX9b1xR8s/c2zhek7AOFqTiEtI29BZHVohx5IUxz3P4QFS2I8jr1tTDL6VyDQufLJUoEV2
+	2WOG1gTxy4VLXqoUY/ZdDRhty41zYHQEm0nJpLlH6eMFZt+Dty03LXb2C7uhpo72dA2s62hwYwoEc
+	IBeoHalTOB16Py3zWa1LGVv0J2ZlRxmziF4LkWZaNkxG8jTufU7hwcKFuNgGEMrd/o79/tLpP97uO
+	wSruv2+Zpz+tVTDSY1dQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNR4-000000010He-3oKd;
-	Fri, 18 Dec 2026 02:11:06 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xeNfX-0000000116G-15nt;
+	Fri, 18 Dec 2026 02:26:03 +0000
+Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNR1-000000010HC-3EGG
+	id 1xeNfU-0000000115O-20ek
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 02:11:05 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI1utOp710059
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 02:11:03 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=J9w/h+F/VOGZawA49iQZx7jC
-	S2EHxXlcr6htLw+1cNo=; b=QRbwp52g6Q6V7rmKapBK6/V3M6hTz8ONCPYj8kP6
-	1Pm4ITlqhURpEgrxRljWDq8jvUwy6PneuqJTZW1XqGBKeaSqfmLf3JSQETmi+eDI
-	WbkEVvA1vMLcL/QlmMyi8KcJtZYtjyNolPr15k6L3AYFo/xzA4fukVaMFTiZ1e/E
-	jF9vNs5l1d+dVmsv3PNCZlG08JXKa4vWb+2TroSYFhpt6qRZT74/98Ny+h63G5Cv
-	ja9gekq/rZZuO839RNgz6gmcC3tc3r+pcN9YPYwd8Yx3XN0uLbnPnUW/FH/H3NLn
-	Q4k3kPoQGqSA87upr/SADYlGt/cYL9EEPznSADJ6qIRCGw==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmum5816j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 02:11:03 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-383ec96a7deso1895631eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 18:11:02 -0800 (PST)
+	Fri, 18 Dec 2026 02:26:02 +0000
+Received: by mail-ot1-x334.google.com with SMTP id 46e09a7af769-85a5455bd3cso813576a34.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 18:25:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797560755; cv=none;
+        d=google.com; s=arc-20260327;
+        b=m4LG6P8ut/pkf9H1Hj0xQc/qkPUzFa34appFqBWy+vLgJ91OtJAA0Jvby/TftV/3yc
+         25ELlsC9pS1Ckqriml0R7F0eNB46wm5Gt1n5w6KdbwdVNr5VEf5Lh7b8U8I5gAFBZiuI
+         4f+qD1GldKKAt475bAO1P0oIRYpw1MsjcOGNVXTjUkVuz9a1bqia2MXyCMr0qOgKgvU/
+         tjlPBK+hyhdVSJFhUH8QzSqOSebBbotD2tJP8XOIF2wjYCE9SNpEkywvqX9aYWbyIL2b
+         GmIm+07StjUdWUuMhLEagGw+tZ/9u2rFJj/2Y7TTYlsr0tnONHGaplIM0NMCcF4VRTeK
+         A02g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=vKVUlaJNrXs77qFWocUygNhIzI1zqdpW8pNt43UHDug=;
+        fh=z9lPTgCW/55cu6B25emZ8U6gwU7CKYktyT7gAZ3FoN4=;
+        b=hPhxlafuzVXSfhteV4J4uPZjqonLfR1aUZXXdKeXdtk8TohpiVRrw5xseYA6z+tixF
+         OFsB9b7ffAE7g7e7tEITMehpvti3w9fb7y6LMCeJGFaIq7ipS1HgWXvNbCzAZa009cSw
+         fMER209P0HxXpBjgWIDEWcJcJs7ZReVpV0qypHT7xnLoiTvkRCdJ0YSJloD8Qd/30x8P
+         AjFbzkYcTw+GR68c/HH2qMBqZw7Ua+u40ETS3Ra9flvI8KoOv5MQa73VrjRVhMDPYTlf
+         0To+zM/NAjA5O9A9vmXak9gdXkD6JXpgREuPqFdwOvtzfrk1ZtjKeRgEZyIQ1k5AY0Eg
+         lboQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797559862; x=1798164662; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=bytedance.com; s=google; t=1797560755; x=1798165555; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=J9w/h+F/VOGZawA49iQZx7jCS2EHxXlcr6htLw+1cNo=;
-        b=Z86dp30vabojdWTue3m9rv+/rjD9nTe/PYHZfXBDWERr7qoNXslJ+ADwiFcWJhJuVz
-         4YSO0NejfhFp8AmHxi9rFRd0wuQHhy6b53UHv0+tenzlaIzCfz8m7UYxc0OyG0ocwcl1
-         vKaMBjIA4WAnKfZJ5Ufo4zaCCdudPMRORl0bHX7Fk0dM1oIpLZlVA3bO22ic1SiQl3fk
-         h/L3Mk4/6zT31R2RJOXab5UEhQoSHFaIbdJgvgg/GFRQTuaDPGiz1NmBPD0ZQSQRoPZw
-         8jYSzOKEXysO0+bjVuNewOG5F5K7JarJ5Um6vkmkWWfPJLZ9hkHsGv7wUgOHkPI1KxiK
-         OJ6A==
+        bh=vKVUlaJNrXs77qFWocUygNhIzI1zqdpW8pNt43UHDug=;
+        b=SN0L8AOcoim6b5lsU9mCvOXog5EKFt70mi3942vgi8DBnisDNZR4RsjgZeEg3J+EYw
+         FV5kHRAnPrsmQWcuvGRVoxTzl0KoNiMfsbqpI5EluPaCfm6XV7R+jvfr8LQP9TywLSzf
+         x+0iqw0ssmqrQSUUgbOIWszZz8TwGfEK19Pxe5vy3sES9kC6b9tuty2u1i7TacHLlSkZ
+         3aIF+uxohrM2XqT7/282Y8r9C2gBhObdOfWnWGpI6hvVdH8qLxyWM+5kMLKVVS5z8xTP
+         eq5zK87mDk5G0IoPS+v69ApJ3LlDtoFSKqH9X+q3enILk0wtS7fgjjAFRp4FI9wjVF0I
+         3v0w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559862; x=1798164662;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797560755; x=1798165555;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=J9w/h+F/VOGZawA49iQZx7jCS2EHxXlcr6htLw+1cNo=;
-        b=tmVeqg73GQgWa5VEBKYsp9SiLwr0IhSHLSmN0VTOjiWIbGFjh88zD/5Ptio8lNtQCT
-         fdbkLTdMIMq6finlh0UZJ7RKRHW9IXH9QUcis/r5pmNgd0e2Z6ZRiMugo0I30YZ1R+Fs
-         IwBMtApyM3JBY76duoWjw3NT2xC6AXmpt84EbNmPUbPCkrM02815mThJaeG41vlAfspH
-         SpWRfQNUBeWCyw+Iz7yYWMzJfsU7et92IVa1hOFq9IznSdZhRD2iR2SoiZ8wxpYIhYb3
-         UZCugWOuumvfCRCAn77hn+cMerYnhdylpkjB+CldYPWEZ04tdJxIBvJ5nNkRrIZE4ZTv
-         +gPw==
-X-Forwarded-Encrypted: i=1; AL+hErGYVctaibgIbG7DKJiDHWIwEyYTBKRYoC9sk+bue0VEKqeYV0iba57b0hiKTvSA79To2bAifgoqJ0+xECNC27qv@lists.infradead.org
-X-Gm-Message-State: AB4q+uEL2TdddMxCgCFU2U3qJMtOPl7K4Ln8Xhqa467pAtatP4HGHW2x
-	ZOgJy2LoEqE03PUtkeperwv1KmFQpxQEE2DfV+RzqSQfKzX0O+X/XwaMFVqkJ7/SzkIUmfNQbRg
-	G+MRpQWsyrAAWnsUX4jLHibneRcdCwUzl1wTSb3u4wfY3hek/uVpEjZ7ooD1ufCErwbF14UT18Y
-	xtQA==
-X-Gm-Gg: AZFdTZevHzgCUH5BEarNKaNXUkiwUODkTjTKfYi5ktVau1AfX6izzojOrsILyvGvjmU
-	KeXqmKvKUrRokYoM0bfXJmGS+s1T7SXT9MLDom6hMjk05SXEEIHqjFAeq6YpqBe659CyrCVFwoq
-	Lq1dyOiitAt0F+d56QwrRtgedKjt3A+a7HBuxxANgItx9sU5hhR8GWGA1d6AY7CNn/lUkI7uwCF
-	k1M8g5OOegztTj5/5bLicZmTerp29iW/Iq75pp9dO4TPXB7UY1hj+kbrNu7A8AFVg68b8/VIhhh
-	4e+2x8FBZrYytTzT2dOs65Wsrvm13uZF3nzyiFFwv/BuzR9KeMGZhON+oYNQ1DXpGI2d0YkUz9C
-	A4B94raNC/LxbVNccWyKFhr+MO61gG5LOubhGQGBZhEw70k4ZNTiEzs3Lk6FV3sqvCrcdfnnt2W
-	T12gJAVjg0wZBYY61ohMomcBSKqNAULAkx
-X-Received: by 2002:a05:7300:f60b:b0:389:f672:a6af with SMTP id 5a478bee46e88-38a726a8166mr4532202eec.25.1797559862255;
-        Thu, 17 Dec 2026 18:11:02 -0800 (PST)
-X-Received: by 2002:a05:7300:f60b:b0:389:f672:a6af with SMTP id 5a478bee46e88-38a726a8166mr4532170eec.25.1797559861665;
-        Thu, 17 Dec 2026 18:11:01 -0800 (PST)
-Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a5e9da03bsm14722764eec.3.2026.12.17.18.10.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 18:11:01 -0800 (PST)
-Date: Thu, 17 Dec 2026 18:10:58 -0800
-From: Peter Chen <peter.chen@oss.qualcomm.com>
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, Frank.Li@nxp.com,
-        s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
-        linux-usb@vger.kernel.org, imx@lists.linux.dev,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-        jun.li@nxp.com, advaitd@mechasystems.com
-Subject: Re: [PATCH v3] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Message-ID: <aySWMp653s5Pm9Kh@hu-petche-lv.qualcomm.com>
-References: <20261216095703.1215657-1-xu.yang_2@oss.nxp.com>
- <ayOIvMlXvHi7H371@hu-petche-lv.qualcomm.com>
- <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
+        bh=vKVUlaJNrXs77qFWocUygNhIzI1zqdpW8pNt43UHDug=;
+        b=1+QiXdY2lRXwlNSGj0Qdi7HzdyXabRmlLhutVP8pfaBex6MR3b9EW9VYK2UApeGh/B
+         pGaaJsyl5SPMssOcsdSU7n7HAqc1YYCCWlTQ9W+m2Jbe2zSKXhaMvxCfTBG81w6jtk4B
+         8oIH2I5n/VXRAFLDAMAPT1W+13wsxOVny/c/SJhER8N8YI/1kdPM+i8zlv3wyVgXnd3Z
+         tGDFPN8sPrutpPJf2XepE6d5eKbT6U4/9DRtReFMYRVAhdkSx3JcUB9lrMX61gLyoKj5
+         xMZlv1gJ+1sHbNfEm8FMT+LLK8DrUkHelNxyWK3WHikpi7Pfk8S3aXS3X2Bs8aVKgEfn
+         eCNQ==
+X-Forwarded-Encrypted: i=1; AL+hErHzp16FQsBVVQVpfrdM0dbPrcbaEHgC/lbvFoqwjo3qpaoNa94JuqMn5uqou2p/Cy5nWiVwZhZj8ns52UIUhREQ@lists.infradead.org
+X-Gm-Message-State: AB4q+uGc8ybKNOmXcVyk1psLBTMeOevqnwMjfj/QoBzi7lw4gjqYjwUZ
+	Cz5fWuCUp7y+NCaDtNRh32IDLA9mV9BQN9IbSRw6Oc6Fc7Up6gyfYjUxwRP9FxYPm3pxJkIoml9
+	64n7teQe1pJQMysdzDEKxdSRs3t9VYfSyfXtTs7nzkg==
+X-Gm-Gg: AZFdTZdv/A4U6lVOj1Jz0/fyFmkBIHBM6YxEpaJxW54hz8dtfnVs/Fwy3U1T7KgILNH
+	khKWf/rAjcJKHBEG/PM9BQg8gGm+6NUy3ca2oWNTDUM2f5DCU6h0JS1vdevZs/Sl8FNWDAwdXBQ
+	+bo97pjy8LUv1HGyhwIhOCKY4YyC2oJhwLwfv8UFUV5LlQFbEC5weqziSOW5/+nAnXApExJTIcE
+	Zh8pUysxU2uTaKg8X7cI29T1tTj7r504JGXl2jDeyqKlgUEPvWi8sjTuW/32jf1S8YmvOeGzJKp
+	q18lF+oVQ++2kP+hP5RTbclpLsiz/V8mcJl/3Zr8uCkfK/7GMpgvkYK8CyCE05gBS2bjiWbGAZn
+	fgL33ly+qwhp/W/zzZArLwrZbbYtkCZzvSpQ5YqlS1YQ/9Q0nJMvbbMyHDQ+3dvPr
+X-Received: by 2002:a05:6830:2648:b0:866:1217:168c with SMTP id
+ 46e09a7af769-86630408d93mr3656506a34.11.1797560754511; Thu, 17 Dec 2026
+ 18:25:54 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5ttyqb7m7d4d6k5dlqodyyfyyfc5wf2xxa6obz3656ctjqajgp@kmojzuiojitr>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDAwOCBTYWx0ZWRfX4Xuoj5W+PWNL
- RgQKG3y0GUFrYZJdf4QNJi0tH8HmioOwHFVkyM3qZVGD1moi1Q5HIFYHfgo4WwZOnfTQkxKr6G2
- 7YsJKs8ZxjkDNAX4zxzXq8MOzzCueF9gaaBS7m7LDC3L4E9VYGNLj5dGSzdZpa1Xl8xzSrm+nrs
- B8dStFM+dQFChKQJ8U0frO8YezavWEV6s38+8Z2VDF16e8jpSrf31X/OplPpusBUd99sfGDYSqd
- eQV5JZJ+LbfbRguz+xMjdp7YDS52VnOgIE8K5tqJf9BAeh9w0cBBPTRkZVvvYZC7lNWAEm6kYWa
- GUdIJMuJs1WgHm/9XS1DhhZxqk7lsrEFnomFEgjJ8ae6BWKLxSfVydhbSTxK4/Gn+n5T5E/8fwp
- AD40kU60LpB3VKl//rAjQAy+Zxw/V6M9Tm9tlsLSL4TTp7qH4upIjKI5Jw9vCvbvrgq+Z1cwO2Y
- vH5lyqqbSDe9p7lny6w==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDAwOCBTYWx0ZWRfX1sawgmOlIs0X
- SA1A5mFJc/oTkSJAJSEcA+V9UK1CEl3UWJXJ79+u0GuH7KsMXPMasSeP9WP3OoQmIVQL1uN/lu5
- aW1WdAQZHdncSl2c0Ze9mb/13B0WqoA=
-X-Proofpoint-ORIG-GUID: UzfSanWQlgD7PS_PcoffxjY_DKBQ1xax
-X-Authority-Analysis: v=2.4 cv=MKT1C8Zl c=1 sm=1 tr=0 ts=6b249637 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=hEdfcAjkDTFuX0a5:21 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=8AirrxEcAAAA:8 a=6lb1Hac2r3ysAUP6TZ4A:9 a=CjuIK1q_8ugA:10
- a=scEy_gLbYbu1JhEsrz4S:22 a=ST-jHhOKWsTCqRlWije3:22
-X-Proofpoint-GUID: UzfSanWQlgD7PS_PcoffxjY_DKBQ1xax
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_07,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 adultscore=0 bulkscore=0 spamscore=0
- clxscore=1015 suspectscore=0 phishscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180008
+References: <cover.1797449633.git.babu.moger@amd.com>
+In-Reply-To: <cover.1797449633.git.babu.moger@amd.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Fri, 18 Dec 2026 10:25:43 +0800
+X-Gm-Features: Aa3M54pwpAKtxq7C2o7H1vVfVGXddxJFJa5VvmbcY1Lpjb93oC7Lnf4gL8hoEYU
+Message-ID: <CAEEQ3wkUHoo6XKvyGG=aE9sumOD5AB_8jH7=PvuuJG+q2JGQ6Q@mail.gmail.com>
+Subject: Re: [External] [PATCH v8 00/20] x86,fs/resctrl: Add kernel-mode
+ (e.g., PLZA) support to the resctrl subsystem
+To: Babu Moger <babu.moger@amd.com>
+Cc: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com, 
+	bp@alien8.de, corbet@lwn.net, skhan@linuxfoundation.org, 
+	rdunlap@infradead.org, x86@kernel.org, Dave.Martin@arm.com, 
+	james.morse@arm.com, fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
+	kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org, 
+	dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com, 
+	luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com, 
+	ewanhai-oc@zhaoxin.com, nikunj@amd.com, ricardo.neri-calderon@linux.intel.com, 
+	ashish.kalra@amd.com, peterz@infradead.org, thomas.lendacky@amd.com, 
+	superm1@kernel.org, kim.phillips@amd.com, prsampat@amd.com, 
+	prathyushi.nangia@amd.com, darwi@linutronix.de, linux-doc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	eranian@google.com, peternewman@google.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_181103_890884_0E9EF6EE 
-X-CRM114-Status: GOOD (  34.91  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261217_182600_589083_B244DBC0 
+X-CRM114-Status: GOOD (  44.90  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,75 +130,466 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 26-12-17 19:18:33, Xu Yang wrote:
-> Hi Peter,
-> 
-> On Wed, Dec 16, 2026 at 11:01:16PM -0800, Peter Chen wrote:
-> > On 26-12-16 17:57:03, Xu Yang wrote:
-> > > From: Xu Yang <xu.yang_2@nxp.com>
-> > > 
-> > > When the host controller loses power during system suspend, the port
-> > > state is not retained. After power is restored, the port starts in the
-> > > Disconnected (RxDetect) state instead of its previous Enabled (U3)
-> > > state.
-> > > 
-> > > After the controller is switched back to host mode, testing on an i.MX8/9
-> > > SoC shows that it takes about 2 ms for the port to leave RxDetect and
-> > > enter Polling.
-> > 
-> > It may depends on controller's status. I think the state machine is at
-> > Polling after it has run (RUN_STOP = 1) and there is a USB3 device on
-> > the port.
-> 
-> After restoring PRTCAPDIR to host mode, I observed that the port remained
-> in the Disconnected (RxDetect) state instead of transitioning to Polling
-> within 2 ms, even though HCRST and RUN_STOP had been set to 1.
+Hi Babu,
 
-It is strange that the xHCI register bits HCRST & RUN_STOP are 1 without
-software intervention, especially it is from power loss. I dumped the
-related registers at qcom platform for power loss situation:
+On Thu, Dec 17, 2026 at 3:34=E2=80=AFAM Babu Moger <babu.moger@amd.com> wro=
+te:
+>
+>
+> Hi All,
+>
+> This series adds support for AMD's Privilege-Level Zero Association (PLZA=
+),
+> which allows the CPU to use a different CLOSID and/or RMID than the ones =
+it
+> uses in user mode while executing in kernel mode.
+>
+> The implementation is integrated through a generic kernel mode ("kmode")
+> framework in fs/resctrl, enabling future architectures to support similar
+> functionality without requiring changes to the core resctrl code. The
+> intent is to provide a common infrastructure that architecture-specific
+> implementations can hook into, minimizing future resctrl core
+> modifications.
+>
+> The features are documented in:
+>
+>    AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
+>    Publication # 69193 Revision 1.00, Issue Date March 2026
+>
+> available at https://bugzilla.kernel.org/show_bug.cgi?id=3D206537
+>
+> The patches are based on top of commit (tip/master):
+>
+>   7e22d14989b0 Merge branch into tip/master: 'x86/tdx'
+>
+> Any feedback is appreciated.
+>
+> Background
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> When memory bandwidth associated with a CLOSID is aggressively throttled,
+> and a task with that CLOSID moves into kernel mode, the kernel operations
+> are also aggressively throttled. This can stall forward progress and
+> eventually degrade overall system performance.
+>
+> Privilege-Level Zero Association (PLZA) allows the user to specify a CLOS=
+ID
+> and/or RMID for execution at Privilege Level Zero. When PLZA is enabled o=
+n
+> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
+> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR_ASSO=
+C.
+>
+> Here is the generic scenario:
+>
+> While ago, a customer reported significant increase in softirq CPU
+> utilization was observed on AMD  systems when memory bandwidth limits
+> were applied using PQoS. A network-intensive online workload was running
+> alongside a bandwidth-limited offline workload. Softirq utilization
+> increased from approximately 10% to 30%.
+>
 
-[before fsleep] USBCMD=0x00000004 HCRST=0 RUN_STOP=0 USBSTS=0x00000011 HCH=1 CNR=0
+Could the increase in softirq CPU utilization you mentioned be due to
+RX softirqs running on the same CPUs as the bandwidth-limited offline
+workload? If they run in the
+context of an offline task, packet processing can inherit that task=E2=80=
+=99s
+bandwidth limit and take longer. In practice, deployments that pin
+online and offline workloads to
+separate CPUs typically keep RX processing for the online workload on
+the online CPUs. With that setup, I=E2=80=99d expect this kind of throttlin=
+g
+to go away and the benefit of PLZA
+in this case to be limited. What do you think?
 
-> 
-> I confirmed with Synopsys support that this approximately 2 ms delay is
-> caused by negotiation between the USB controller and PHY, potentially
-> involving power and clock initialization.
-> 
-> If HCRST and RUN_STOP are set to 1 during this period, the USB3 device
-> will not exit the suspended state because it expects either a GoToU0 or
-> a Warm Reset.
-
-I suspect imx8/imx9's controller and phy's power are not really lost,
-otherwise the link should be at disconnection state during system suspend.
-
-> > 
-> > It makes all vendor's dwc3 controllers wait 2ms after power loss, and the xhci_resume()
-> > will do full reset later, the reason for waiting port status to leave from
-> > RxDetect may not convince me. Thinh, what's your opinion?
-> 
-> Yes, it will apply to all. The issue is timing-dependent and not always reproducible
-> due to the relatively short ~2 ms window. It is easily reproducible on i.MX8MP, but
-> on i.MX95, I can only reproduce it by deliberately adjusting the timing.
-> 
-> Based on my discussion with Synopsys support, it seems that the same behavior applies
-> to other DWC3 controllers. However, I'm fine with limiting the change to i.MX SoCs if
-> needed.
-> 
-
-Like above, I still suspect it is i.mx USB specific power state requires
-this timing, besides, if there is no device on the port, you may not need
-this delay.
-
--- 
+Apart from this softirq case, have you seen any other workloads that
+benefit substantially from PLZA?
 
 Thanks,
-Peter Chen
+Yunhui
+
+
+> We identified this as a priority inversion issue, where the
+> bandwidth-limited offline workload negatively impacted the performance
+> of the higher-priority online workload. The issue was resolved by
+> applying the same maximum memory bandwidth limit to both workloads.
+>
+> Design
+> =3D=3D=3D=3D=3D=3D
+>
+> A new sysfs file, info/kernel_mode, selects the kernel mode for resource
+> allocation and monitoring of kernel work and, when the mode needs one, th=
+e
+> resource group that backs it. Reads list the supported modes, with the
+> active mode in square brackets. Writes use the same line without the
+> brackets. Look at the thread below for design discussion.
+> https://lore.kernel.org/lkml/14a8ad0a-e842-4268-871a-0762f1169e03@intel.c=
+om/
+> https://lore.kernel.org/lkml/e4c95002-ae8a-48d0-bedd-772db58b937e@intel.c=
+om/
+>
+> Two kernel modes are exposed:
+>
+> - inherit_user: kernel work uses the allocation and monitoring
+>   associations of the user task on whose behalf it runs. It takes no
+>   parameters.
+>
+> - global_enable_per_cpu: kernel work uses the allocation and/or
+>   monitoring association of a backing CTRL_MON or MON group. ctrl=3D and
+>   mon=3D select assign or inherit for each. group=3D names the group and
+>   must be the last parameter, because a group name may contain ';'.
+>
+>   When mon=3Dassign, a CTRL_MON group is shown as <CTRL_MON>// and a MON
+>   group as <CTRL_MON>/<MON>/. When mon=3Dinherit, or monitoring is
+>   unsupported, a CTRL_MON group is shown as <CTRL_MON>/.
+>
+>   An omitted ctrl=3D, mon=3D, or group=3D keeps the value shown in
+>   info/kernel_mode while global_enable_per_cpu is active. While it is
+>   not active, an omitted parameter takes the default: assign where the
+>   platform supports it, and the default CTRL_MON group. The resulting
+>   configuration is validated before it replaces the active one, so a
+>   rejected write, such as one leaving both ctrl and mon as inherit or
+>   one selecting a MON group with mon=3Dinherit, leaves the current
+>   association in place. The CTRL_MON group, or the parent of a MON group,
+>   must be in shareable mode only when ctrl=3Dassign, as only then is the
+>   CLOSID shared between kernel work and the tasks of the group.
+>
+> Per-rdtgroup files kmode_cpus and kmode_cpus_list scope the association
+> to a subset of online CPUs. They are visible only on the group that
+> backs the active association. A write enables the association on CPUs
+> added to the mask and disables it on CPUs removed from the mask. An
+> empty mask disables the association on every currently online CPU. A
+> new global_enable_per_cpu association sets the mask to every online
+> CPU. A CPU that comes online later joins the association, including
+> after a narrowed or empty mask. A CPU that goes offline is removed from
+> the mask and returned to the default configuration.
+>
+> A group that backs the association, or a control group whose monitor
+> group does, cannot change mode, including entering pseudo-lock setup.
+> Reparenting a backing monitor group is rejected. The backing group
+> cannot be renamed until the association is cleared. Removing the backing
+> group, or unmounting resctrl, deactivates the mode and restores
+> inherit_user.
+>
+> The arch hook, resctrl_arch_configure_kmode_global(), keeps the
+> fs/resctrl layer arch-neutral. enable=3Dfalse disables the mode on the
+> given CPUs and still writes the same CLOSID, RMID, and per-ID enables,
+> which is what the PLZA domain rule requires. It does not by itself
+> switch the active mode back to inherit_user.
+>
+> resctrl_set_kmode_support() lets architecture code register each extra
+> mode during resctrl initialization. inherit_user is registered by
+> default. On AMD, PLZA registers global_enable_per_cpu when the feature
+> is available and the platform can allocate or monitor.
+>
+> Only AMD PLZA is wired up here; Intel and ARM can add their own support
+> later by implementing the hooks.
+>
+> Examples
+> =3D=3D=3D=3D=3D=3D=3D=3D
+>
+> (See Documentation/filesystems/resctrl.rst, "kernel_mode", "kmode_cpus",
+> and "Examples on working with kernel_mode", for the full UAPI.)
+>
+>   # Mount resctrl
+>   # mount -t resctrl resctrl /sys/fs/resctrl
+>   # cd /sys/fs/resctrl
+>
+>   # Read the supported modes.  The active mode is bracketed for display
+>   # only; do not include brackets when writing. While inherit_user is
+>   # active, the global_enable_per_cpu line lists the default values.
+>   # cat info/kernel_mode
+>   [inherit_user]
+>   global_enable_per_cpu:ctrl=3Dassign;mon=3Dassign;group=3D//
+>
+>   # Create a CTRL_MON group and back kernel-mode allocation with it.
+>   # mon=3Dinherit, so the group is shown as <CTRL_MON>/.
+>   # mkdir ctrl1
+>   # echo "global_enable_per_cpu:ctrl=3Dassign;mon=3Dinherit;group=3Dctrl1=
+/" \
+>           > info/kernel_mode
+>   # cat info/kernel_mode
+>   inherit_user
+>   [global_enable_per_cpu:ctrl=3Dassign;mon=3Dinherit;group=3Dctrl1/]
+>
+>   # kmode_cpus and kmode_cpus_list are visible only on the backing group.
+>   # ls ctrl1/kmode_cpus*
+>   ctrl1/kmode_cpus  ctrl1/kmode_cpus_list
+>
+>   # Restrict the association to a CPU subset. The association is enabled
+>   # on CPUs added to the mask and disabled on CPUs removed from it.
+>   # echo 0-3 > ctrl1/kmode_cpus_list
+>   # cat ctrl1/kmode_cpus
+>   f
+>   # cat ctrl1/kmode_cpus_list
+>   0-3
+>
+>   # Move the mode to a monitor group. ctrl=3D is omitted, so it keeps the
+>   # active ctrl=3Dassign. A monitor group requires mon=3Dassign.
+>   # mkdir ctrl1/mon_groups/mon1
+>   # echo "global_enable_per_cpu:mon=3Dassign;group=3Dctrl1/mon1/" \
+>           > info/kernel_mode
+>   # cat info/kernel_mode
+>   inherit_user
+>   [global_enable_per_cpu:ctrl=3Dassign;mon=3Dassign;group=3Dctrl1/mon1/]
+>
+>   # A configuration that is not valid for the active group is rejected
+>   # and the active configuration is unchanged.
+>   # echo "global_enable_per_cpu:mon=3Dinherit" > info/kernel_mode
+>   bash: echo: write error: Invalid argument
+>   # cat info/last_cmd_status
+>   A monitor group requires mon=3Dassign parameter
+>
+>   # Return to inherit_user. The inactive global_enable_per_cpu line
+>   # shows the defaults again.
+>   # echo "inherit_user" > info/kernel_mode
+>   # cat info/kernel_mode
+>   [inherit_user]
+>   global_enable_per_cpu:ctrl=3Dassign;mon=3Dassign;group=3D//
+>
+> Tested on AMD with PLZA; builds on x86 without PLZA and does not expose
+> global_enable_per_cpu unless the feature is available.
+>
+> Layout
+> =3D=3D=3D=3D=3D=3D
+>
+>   01-03  x86: PLZA CPU feature, command-line option, and MSR definitions.
+>   04-07  fs/resctrl: kernel mode enum, arch hook, kmode state, and
+>          resctrl_set_kmode_support().
+>   08     x86/resctrl: register global_enable_per_cpu when PLZA is
+>          available.
+>   09     fs/resctrl: document last_cmd_status under a top-level info
+>          section.
+>   10     fs/resctrl: info/kernel_mode read interface.
+>   11     fs/resctrl: hidden rdtgroup files.
+>   12     fs/resctrl: per-rdtgroup kmode_cpus/kmode_cpus_list.
+>   13     fs/resctrl: CPU hotplug for the active association.
+>   14     x86/resctrl: reset the PLZA association when a CPU comes online,
+>          which also clears it across kexec.
+>   15     fs/resctrl: deactivate the association when a group is removed.
+>   16     fs/resctrl: info/kernel_mode write interface.
+>   17     fs/resctrl: reject mode changes and reparenting while a group
+>          backs the association.
+>   18     fs/resctrl: show or hide kmode_cpus on the backing group.
+>   19     fs/resctrl: kmode_cpus/kmode_cpus_list writes.
+>   20     fs/resctrl: documentation and examples.
+>
+> Changelog
+> =3D=3D=3D=3D=3D=3D=3D=3D=3D
+> v8:
+>   - Rebase onto tip/master 7e22d14989b0 ("Merge branch into tip/master:
+>     'x86/tdx'").
+>   - Updated the changelogs and code comments in most of the patches based
+>     on the feedback from Reinette. Use "kernel mode" and
+>     "global_enable_per_cpu" consistently instead of "global per-CPU" and
+>     drop the "association and transition" wording.
+>   - Patch 1: Dropped the Reviewed-by and Acked-by tags because the commit
+>     message has changed. Please confirm if it is ok to restore them.
+>   - Patch 3: Rename MSR_IA32_PQR_PLZA_ASSOC to MSR_AMD64_PQR_PLZA_ASSOC
+>     and update all of its references.
+>   - Patch 4: Address the sashiko feedback and document
+>     @RESCTRL_KMODE_LAST.
+>     https://sashiko.dev/#/patchset/cover.1794437052.git.babu.moger%40amd.=
+com?part=3D4
+>   - Patch 6: Add cpu_mask to struct resctrl_kmode_cfg and update the
+>     kmode_state comments.
+>   - Patch 10: Simplify the kernel_mode show handler now that rdtgrp is
+>     never NULL.
+>   - Patch 12: Move the CPU mask to struct resctrl_kmode_cfg and add the
+>     rdtgroup_backs_kmode_global() helper. Document the hidden file
+>     synchronization and report an error in last_cmd_status when the group
+>     does not back the mode.
+>   - Patch 13: Reset the kernel mode configuration of a CPU going offline
+>     with the new resctrl_reset_kmode_global(), and use
+>     resctrl_kmode::cpu_mask instead of rdtgroup::kmode_cpu_mask.
+>   - Patch 14: New patch. Split the kexec reset of
+>     MSR_AMD64_PQR_PLZA_ASSOC out of the hotplug patch as requested in
+>     review.
+>   - Patch 15: Deactivate the mode through rdtgroup_backs_kmode_global()
+>     and reset all online CPUs. Restore the default inherit_user state and
+>     document the removal behavior.
+>   - Patch 16: Significant rework, may need at least one more revision.
+>     Omitted parameters keep their active values. Represent an unsupported
+>     feature with a NULL pointer. Parse group=3D with str_has_prefix() and
+>     the other parameters with strsep() and strim(). Apply the shareable
+>     mode requirement only when ctrl=3Dassign. Report a configuration with
+>     neither ctrl=3D nor mon=3D assigned with a message that names the
+>     requirement. Reactivate without deactivating first when the backing
+>     group is unchanged, and return early when the configuration is
+>     unchanged. Return -EOPNOTSUPP when the requested kernel mode is not
+>     available.
+>   - Patch 17: Reword the reason for rejecting mode changes so it does not
+>     depend on the shareable mode requirement, and apply the checks only
+>     when global_enable_per_cpu is active.
+>   - Patch 18: Rename the helper to rdtgroup_kmode_global_files_show() and
+>     explain in the changelog why the files are specific to
+>     global_enable_per_cpu and why they are created hidden.
+>   - Patch 19: Use resctrl_kmode.cpu_mask and
+>     rdtgroup_backs_kmode_global(), and fix the kernel-doc.
+>   - Patch 20: Add an example that moves the mode to a monitor group with
+>     ctrl=3D omitted, an example of a rejected configuration, and describe
+>     the default values listed while inherit_user is active.
+>
+> v7:
+>   - Used "CLOSID and/or RMID association" throughout the series because
+>     feature operates on the MSR_IA32_PQR_PLZA_ASSOC association register.
+>     The association concept is already known in the resctrl subsystem.
+>     Please let me know if you see a better alternative.
+>   - Rebase onto tip/master c6279551a44c ("Merge branch into tip/master:
+>     'x86/sev'").
+>   - Document last_cmd_status in a new "Top level files" section of the
+>     info directory, before kernel_mode.
+>   - info/kernel_mode includes the monitor component of group=3D only when
+>     mon=3Dassign. A CTRL_MON group then reads as <CTRL_MON>//. When
+>     mon=3Dinherit, or monitoring is unsupported, it reads as <CTRL_MON>/.
+>   - An omitted ctrl=3D, mon=3D, or group=3D selects the defaults (assign
+>     where the platform supports it, and the default CTRL_MON group).
+>     A partial write restores the omitted fields and programs every
+>     online CPU.
+>   - Reject ctrl=3Dinherit together with mon=3Dinherit. With both enables
+>     clear, CPL0 keeps the user task's IDs, which is inherit_user.
+>   - group=3D is the last parameter, so a group name may contain ';'.
+>   - Drop resctrl_kmode_switch(). Deactivation restores inherit_user
+>     and the default ctrl and mon values.
+>   - Move kmode_cpus visibility to after activation and deactivation,
+>     and move the mode-change and reparent checks to after the
+>     kernel_mode write interface.
+>   - Clear MSR_IA32_PQR_PLZA_ASSOC from clear_closid_rmid() so a kexec
+>     boot does not keep a previous kernel's PLZA state.
+>
+> v6:
+>   - Addressed all the comments as discussed in v5. Anything missing
+>     is not intentional. Please feel free to comment on any mistake.
+>   - Rename assign_global_enable_per_cpu to global_enable_per_cpu and
+>     describe the interface as a kernel mode rather than a policy.
+>   - Flatten kernel mode state into resctrl_kmode. The arch hook is
+>     resctrl_arch_configure_kmode_global().
+>   - An omitted ctrl=3D, mon=3D, or group=3D keeps the value shown by read=
+ing
+>     info/kernel_mode. inherit_user takes no parameters.
+>     ctrl=3Dinherit;mon=3Dinherit remains global_enable_per_cpu.
+>   - Selecting a new global_enable_per_cpu association sets that group's
+>     kmode_cpus to every online CPU. A CPU that comes online later joins
+>     the association even if user space had removed it from the mask.
+>   - kmode_cpus files are created hidden and shown only while the group
+>     backs the active association.
+>   - A monitor group requires mon=3Dassign. Removing a control group
+>     detaches a child that backs the association before the parent's
+>     CLOSID is freed.
+>   - Reject a mode change when the group or one of its monitor groups
+>     backs the association.
+>   - Split kmode_cpus visibility and the mode-change rejection into
+>     their own patches.
+>   - Use the parsing similar to ctrlmondata.c:parse_line(),
+>     ctrlmondata.c:resctrl_io_alloc_parse_line(),
+>     monitor.c:resctrl_parse_mbm_assignment().
+>   - Re-wrote the changelog as a feature and not as a bug-fix.
+>   - Remove implementation details in function headers.
+>
+> v5:
+>   - Collapse the two v4 global-assign modes into a single
+>     assign_global_enable_per_cpu policy with ctrl=3D and mon=3D options.
+>   - Use "association" terminology consistently in code, errors, and
+>     documentation.
+>   - Register assign_global_enable_per_cpu once during x86 resource
+>     discovery when PLZA is available.
+>   - Reject mon=3Dinherit when group=3D selects a monitor group.
+>   - Split hidden-file support, deactivation-on-teardown, and PLZA mode
+>     registration into separate patches for easier review.
+>   - Fix msr_pqr_plza_assoc truncation on 32-bit systems by using u64.
+>   - Refresh documentation and add a readable end-to-end example walkthrou=
+gh.
+>   - Block pseudo-lock setup on kernel-mode-associated groups.
+>   - Reject mode changes and rename while a group backs the active
+>     association.
+>
+> v4:
+>   - Reorder and split the series into 15 patches: separate read-only
+>     info/kernel_mode display from the write path; add hotplug support
+>     when a CPU comes online; add an end-to-end documentation/examples
+>     patch.
+>   - Introduced resctrl_set_kmode_support() so architecture code can
+>     register supported kernel-mode policies during resctrl initialization=
+.
+>   - info/kernel_mode write: validate group type; run fail paths before
+>     tearing down the active association so errors retain the old state.
+>   - kmode_cpus / kmode_cpus_list: writable with incremental enable/disabl=
+e
+>     deltas; empty masks allowed; offline CPUs rejected.
+>   - Hotplug: newly online CPUs are added to the associated group's
+>     kmode_cpu_mask and programmed when assign_global_enable_per_cpu is
+>     active.
+>
+> v3:
+>   - Generalise the layer beyond AMD: rename "PLZA mode" to "kernel mode"
+>     (kmode) in code, sysfs, and Documentation.
+>   - Reset the association when the associated rdtgroup is removed,
+>     instead of leaving stale state.
+>
+> v2:
+>   - Similar to RFC with a new proposal; interface names were not final.
+>   - Separated Global Bandwidth Enforcement (GLBE) from PLZA; this series
+>     only adds PLZA support.
+>   - Used "kmode" instead of "PLZA" in the generic layer.
+>
+> Previous versions:
+> v7: https://lore.kernel.org/lkml/cover.1794437052.git.babu.moger@amd.com/
+> v6: https://lore.kernel.org/lkml/cover.1790867441.git.babu.moger@amd.com/
+> v5: https://lore.kernel.org/lkml/cover.1787772750.git.babu.moger@amd.com/
+> v4: https://lore.kernel.org/lkml/cover.1783461016.git.babu.moger@amd.com/
+> v3: https://lore.kernel.org/lkml/cover.1777591496.git.babu.moger@amd.com/
+> v2: https://lore.kernel.org/lkml/cover.1773347820.git.babu.moger@amd.com/
+> v1: https://lore.kernel.org/lkml/cover.1769029977.git.babu.moger@amd.com/
+>
+>
+> Babu Moger (20):
+>   x86/cpufeatures: Support Privilege Level Zero Association (PLZA)
+>   x86/resctrl: Add PLZA support to command-line options
+>   x86/resctrl: Add PLZA MSR definition and field layout
+>   fs/resctrl: Introduce kernel mode enum
+>   arm,x86,fs/resctrl: Introduce arch hook to program global per-CPU
+>     kernel mode
+>   fs/resctrl: Introduce data structures for kernel mode configuration
+>   fs/resctrl: Introduce resctrl_set_kmode_support() to register
+>     supported modes
+>   x86/resctrl: Register RESCTRL_GLOBAL_ENABLE_PER_CPU when PLZA is
+>     available
+>   fs/resctrl: Rearrange top-level files in info directory
+>   fs/resctrl: Add interface to display kernel mode status
+>   fs/resctrl: Add support for hidden resource group files
+>   fs/resctrl: Introduce kmode_cpus/kmode_cpus_list per rdtgroup
+>   fs/resctrl: Add CPU hotplug support for kernel mode
+>   x86/resctrl: Reset kernel mode configuration when a CPU comes online
+>   fs/resctrl: Deactivate kernel mode when the backing group is removed
+>   fs/resctrl: Extend info/kernel_mode to configure the kernel mode
+>   fs/resctrl: Reject mode changes for groups backing kernel mode
+>   fs/resctrl: Control visibility of global_enable_per_cpu group files
+>   fs/resctrl: Allow userspace to write kmode_cpus/kmode_cpus_list
+>   fs/resctrl: Add kernel mode documentation and examples
+>
+>  .../admin-guide/kernel-parameters.txt         |   2 +-
+>  Documentation/filesystems/resctrl.rst         | 281 ++++++-
+>  arch/x86/include/asm/cpufeatures.h            |   1 +
+>  arch/x86/include/asm/msr-index.h              |   1 +
+>  arch/x86/kernel/cpu/resctrl/core.c            |   9 +
+>  arch/x86/kernel/cpu/resctrl/ctrlmondata.c     |  38 +
+>  arch/x86/kernel/cpu/resctrl/internal.h        |  49 ++
+>  arch/x86/kernel/cpu/scattered.c               |   1 +
+>  drivers/resctrl/mpam_resctrl.c                |   7 +
+>  fs/resctrl/internal.h                         |  34 +
+>  fs/resctrl/rdtgroup.c                         | 736 ++++++++++++++++++
+>  include/linux/resctrl.h                       |  64 ++
+>  12 files changed, 1211 insertions(+), 12 deletions(-)
+>
+> --
+> 2.43.0
+>
+>
 
