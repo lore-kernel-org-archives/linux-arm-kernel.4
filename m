@@ -2,142 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D677606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 07:47:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 941ED606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 07:48:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kZ6RZeEy;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jmZX7/ol;
-	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jmZX7/ol
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=miip58qV;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=htFC9uvF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:In-Reply-To:
-	From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=; b=kZ6RZeEySESn8AV9x4sJAfUVoE
-	YQ1oQZxxNdgd46hq82pwgQWktwHTU31bQylyK4N+gl0QUmqow/nKxBI0Eq1rS2uOOZgHScqiB9Z7N
-	9rPuzj2lb1/VlEM9aIm6RoJCxrGKRJP0k1+4E7WneiZ2+k3T6sgEN8cW85oEIpnq87qnvXngXPnMp
-	Dtk7Lxk3dZCtRqaVixgwNZeslLgrpQUv1b1Qvt52mDTuzoKlzyQMWtGcCu3tOTX5r6eLJ2wwfmiv5
-	6I3z48AhDjy6axzimNszLo9PDgXyHrU8CxBmYPr1hSeYvmVUuTQQBNbmZ4XUwHoOalXsYWxQ7P4ON
-	Ybi+fyWg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=; b=miip58qVvCIR5i
+	JH/xDqk7tTntu90DTj3IbyA15LdXn7MMJEu7QPhmkS8ViQYA3tWpbD3O07RM7A8zVksPSiNQ6x/ln
+	AoJEomZt+uIr54aarMc6lXPYtmRlOdLrNRZ5U2ysRx/KblnUbEtSEHEEQudt7dAWRnkOChQygUSv2
+	/VyzJsthrkuLp8NEU+Wk7YMneMrQX3TxZqGTqTbrwJ1AbCvhSoZW85770E7orlSmAZeyBbS8hUkze
+	g+m22vKz27FGQ71iIg05g4zrrzjLsF2Qrs+5VJbRoWxXNrhAMRZJh/1P963P/PV0eNhXF8OEIRQ9K
+	9BQt+LjLgA7EDBDQUUZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSgM-00000001Uup-0K7B;
-	Fri, 18 Dec 2026 07:47:24 +0000
-Received: from smtp-out1.suse.de ([195.135.223.130])
+	id 1xeShH-00000001V3K-2jpv;
+	Fri, 18 Dec 2026 07:48:17 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSgJ-00000001Utx-0hB3
+	id 1xeSgb-00000001UvM-1Nj7
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 07:47:12 +0000
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 4D4EC21F88;
-	Fri, 18 Dec 2026 07:47:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797580028; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
-	b=jmZX7/olEVs+E5ghEJkUjmC7jJBb7HccPxexeSDvhbePpWkHmISMb8srWq0nYnXvLGdTDE
-	uqrwv++HY4cyE4pzMwTZR6WAcWLYG+zn0NkMUDC5zZaDrEKOlnoj3p03GQl8RJD2eoRN14
-	FCaT0HNOk22wAn710CTacy4tDAByZRw=
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
-	t=1797580028; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
-	b=jmZX7/olEVs+E5ghEJkUjmC7jJBb7HccPxexeSDvhbePpWkHmISMb8srWq0nYnXvLGdTDE
-	uqrwv++HY4cyE4pzMwTZR6WAcWLYG+zn0NkMUDC5zZaDrEKOlnoj3p03GQl8RJD2eoRN14
-	FCaT0HNOk22wAn710CTacy4tDAByZRw=
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC0241348F;
-	Fri, 18 Dec 2026 07:47:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id CGD0KfvkJGv3bwAAD6G6ig
-	(envelope-from <jgross@suse.com>); Fri, 18 Dec 2026 07:47:07 +0000
-Message-ID: <ee91754f-709e-4c4b-98bd-8a473c19d341@suse.com>
-Date: Fri, 18 Dec 2026 08:47:07 +0100
+	Fri, 18 Dec 2026 07:47:31 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-49412eb1474so1025967f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 23:47:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797580044; x=1798184844; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+        b=htFC9uvFZuIGToHPL2f163gyERpu5V1pnwz+NQ06T5C2FraWIzEcoOAdl2TdTFlWNr
+         ABJkaWNTvJHrGMRNcS4f9otJI0qfW0lGCkYSs0OPr/K3mFNBMxntaiDRQV4a5AopYj57
+         3xIufzEI2XSO2yFQBG0q6joEYsovoAESfzlt2jBWGp8P4jlWpDmwydASwank+Z27aK8k
+         h8qu3O4wNwwBr88nlKxhMvqROrs7Y7uD/YC94n0TFuUqwjnx+Pyh7yo2WbYrtZVQe7et
+         MSc1m5Hmc45BgkJtUvouK6tIBabot/KwUDn73DCt3OQaBtvcDS4JofbRSt5BsSkiqt9+
+         O3jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797580044; x=1798184844;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BI5QetyV0G0rgMFne1EdSRfotPfA05LnhSF8v0ksRKo=;
+        b=XMrsFOeh+Smnw2LqHZtuNgi0b5xqORYStGNJiZu+Kcn6Zk/C+ncBBoLzRSgNiDqHwE
+         pkPbrLCJojGjb2/UTNB48UCfP1RJRIaBB5lmJXyDUafVWQcgr7PXBhj/N54lGsncVBTn
+         ESGpPBzhqHjkKsPNyqqQqVt7ax9Rhk41q6EAYspF8ooNwLgOAuNuJE6FgimuHS04MInk
+         pSF7Uc9cWEUF9LWYqXX4yQZo7DesXEYgAav6V/wa2gR9gNq9/jYGDdmA9FOCMeG8zR6V
+         7S8QVb6KwQbqUdZCwMy6vhPw+G24vxPlCfLNM+wIwP0Q+P01eiqKJN9IxKxTaM0zLrYp
+         uACw==
+X-Forwarded-Encrypted: i=1; AL+hErH4AZJS6QTeXwU15a0pZVM+jQKJ+rHa0pcl7ZbHklbz/lDL0iXqF3kSF+5/99Jo9HvalrREAr7fwoqhqjetWxA0@lists.infradead.org
+X-Gm-Message-State: AB4q+uGhpgiYBpdn5RiUGSjUCEBi4lvsKL3wohtT2OZ2rUsd9KETbx8k
+	GwU2JlsgGlkqHwK/mj1OWIgt+SyPMxWsSCdM10lAT9b4tbaOUWi5vAQZz+IrIp4Y6IQ=
+X-Gm-Gg: AZFdTZfzbNyYLG41ERV7OF79YjZ70Ju/dUIff4TJRUhj03ow3QrDx3Q1SWms4H+iWhr
+	nFVKKXFjkOibSX7oLoMsZ/0zF4yFhLDaYh530LT+bMiit9wU7Cok7YozNcrsZHqkOwQI0Z/A9H9
+	MNIx13mIEc4BsvhryI+hZJhp7NOqyKeuYvmGuzicyN7q0GkUKo3NA+9tZf920hTDxNSHqg4qaz5
+	KkpZSrDtkGSxLfT6PwrXEL3/yPlLYbsj67A1DkCVLjqJ5Gzd7PAhToU92uMpibHGLmnits2ej92
+	TyO1bjwITukb4zm8ydfSkGn3SAHPNbZsQ/xYJPgXyyHhhN0PlXCrGM/yBvcnl6J10Tu1wmeVvPQ
+	P77OBRG4dPmScQ3H6nFj9nV7oYYswbB0S+oDI7ml8WieHjPxSJBlBKNKjfUSrykO8tGG0+mkRvc
+	hk5IrPVq9FbUKnlTAy44nRgsdZjrN0EVeRpPgdReyOoAHj1embOkmaw+OQ+rRt+Jec5F4rY8wEC
+	ym80rqogafupjPDcSEqL+7MlkrRPOS5B46fpn0mHEifxj4+FV9CYzxZSFIAtudZNjvapUr3od91
+	jhqiDkdSuWo282Rdf7DqYC1MkB9g4gV2ZfPNppxtHpP47c8mD6FXgDFX6hOI
+X-Received: by 2002:a05:6000:4210:b0:4a6:d298:832e with SMTP id ffacd0b85a97d-4ed71b4aafamr1449042f8f.45.1797580044441;
+        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c6a1sm17971534f8f.23.2026.12.17.23.47.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 17 Dec 2026 23:47:24 -0800 (PST)
+Message-ID: <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
+Date: Fri, 18 Dec 2026 09:47:22 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/grant-table: fix resource leak in gnttab_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, sstabellini@kernel.org,
- linux@armlinux.org.uk, boris.ostrovsky@oracle.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, oleksandr_tyshchenko@epam.com
-Cc: xen-devel@lists.xenproject.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261117084325.1241735-1-haoxiang_li2024@163.com>
+Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
 Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117084325.1241735-1-haoxiang_li2024@163.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------PjOFq9CgGqKUKEyxLLEIUI0y"
-X-Spamd-Result: default: False [-9.86 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	NEURAL_SPAM_LONG(3.43)[0.979];
-	BAYES_HAM(-3.00)[100.00%];
-	SIGNED_PGP(-2.00)[];
-	MIME_BASE64_TEXT_BOGUS(1.00)[];
-	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
-	NEURAL_HAM_SHORT(-0.20)[-0.998];
-	MIME_BASE64_TEXT(0.10)[];
-	XM_UA_NO_VERSION(0.01)[];
-	DKIM_SIGNED(0.00)[suse.com:s=susede1];
-	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
-	FREEMAIL_TO(0.00)[163.com,kernel.org,armlinux.org.uk,oracle.com,redhat.com,alien8.de,linux.intel.com,zytor.com,epam.com];
-	RCPT_COUNT_TWELVE(0.00)[14];
-	ARC_NA(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FREEMAIL_ENVRCPT(0.00)[163.com];
-	RCVD_TLS_ALL(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	HAS_ATTACHMENT(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
-X-Spam-Score: -9.86
-X-Spam-Level: 
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_234711_512062_049E1B6C 
-X-CRM114-Status: GOOD (  10.56  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261217_234730_383380_57BEAFDE 
+X-CRM114-Status: GOOD (  12.30  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,91 +116,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------PjOFq9CgGqKUKEyxLLEIUI0y
-Content-Type: multipart/mixed; boundary="------------czCct6Q8ugltWh45qwwJNAO4";
- protected-headers="v1"; hp="clear"
-Message-ID: <ee91754f-709e-4c4b-98bd-8a473c19d341@suse.com>
-Date: Fri, 18 Dec 2026 08:47:07 +0100
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] xen/grant-table: fix resource leak in gnttab_init()
-To: Haoxiang Li <haoxiang_li2024@163.com>, sstabellini@kernel.org,
- linux@armlinux.org.uk, boris.ostrovsky@oracle.com, tglx@kernel.org,
- mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
- hpa@zytor.com, oleksandr_tyshchenko@epam.com
-Cc: xen-devel@lists.xenproject.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261117084325.1241735-1-haoxiang_li2024@163.com>
-Content-Language: en-US
-From: Juergen Gross <jgross@suse.com>
-Autocrypt: addr=jgross@suse.com; keydata=
- xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
- ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
- dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
- NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
- XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
- AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
- CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
- mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
- G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
- kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
- Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
- RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
- vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
- sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
- aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
- w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
- auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
- 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
- fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
- HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
- QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
- ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
-In-Reply-To: <20261117084325.1241735-1-haoxiang_li2024@163.com>
 
---------------czCct6Q8ugltWh45qwwJNAO4
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: base64
+> probes colder than ~10 °C is untested). Give slot 7 the hot trip's
+> hysteresis, and unused slots 0 K so their falling comparators do not
+> wrap to the highest code. The thermal core has no callback for a
+> changed hysteresis, so a new hysteresis of the hot trip takes effect
+> the next time the thresholds are programmed.
 
-T24gMTcuMTEuMjYgMDk6NDMsIEhhb3hpYW5nIExpIHdyb3RlOg0KPiBGb3IgeDg2IFBWIGd1
-ZXN0cywgYXJjaF9nbnR0YWJfaW5pdCgpIGFsbG9jYXRlcyB2aXJ0dWFsIGFkZHJlc3MgYXJl
-YXMNCj4gYW5kIFBURSBwb2ludGVyIGFycmF5cyBmb3IgdGhlIHNoYXJlZCBhbmQgc3RhdHVz
-IGZyYW1lcy4gVGhlc2UNCj4gcmVzb3VyY2VzIGFyZSBub3QgcmVsZWFzZWQgaWYgdGhlIHN1
-YnNlcXVlbnQgZ250dGFiX3NldHVwKCkgY2FsbCBmYWlscy4NCj4gDQo+IEFkZCBhcmNoX2du
-dHRhYl9mcmVlKCkgYW5kIGNhbGwgaXQgb24gdGhpcyBmYWlsdXJlIHBhdGggYmVmb3JlIHRo
-ZQ0KPiBleGlzdGluZyBjbGVhbnVwLiBQcm92aWRlIGFuIGVtcHR5IGltcGxlbWVudGF0aW9u
-IGZvciBBUk0sIHdoaWNoDQo+IGlzIGFsc28gdXNlZCBieSBBUk02NC4NCj4gDQo+IEZpeGVz
-OiAxNjJlMzcxNzEyNzYgKCJ4ODYveGVuOiBzYWZlbHkgbWFwIGFuZCB1bm1hcCBncmFudCBm
-cmFtZXMgd2hlbiBpbiBhdG9taWMgY29udGV4dCIpDQo+IFNpZ25lZC1vZmYtYnk6IEhhb3hp
-YW5nIExpIDxoYW94aWFuZ19saTIwMjRAMTYzLmNvbT4NClJldmlld2VkLWJ5OiBKdWVyZ2Vu
-IEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdlbg0K
+The hysteresis of DT trips is read-only in sysfs (thermal_of only sets
+THERMAL_TRIP_FLAG_RW_TEMP), so the last sentence doesn't apply here and
+could go. Nit: FALL7 ends up at hot - hyst, the only falling comparator
+inside the operating range. That's harmless today (INTEN bit 7 is clear,
+and pending doesn't latch for disabled sources), but parking it like
+slot 0 (hysteresis[7] = threshold[7]) would make every slot follow the
+same rule, and would matter if bit 7 is ever set for THERM_TRIP.
 
---------------czCct6Q8ugltWh45qwwJNAO4--
+cut
 
---------------PjOFq9CgGqKUKEyxLLEIUI0y
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
+> RISE[0] enabled. If any threshold, hysteresis or interrupt-enable IPC
+> fails, roll back via acpm_tmu_restore_hw_state() (clearing INTEN first
 
------BEGIN PGP SIGNATURE-----
+I wouldn't do the rollback:
+1/ thermal_zone_set_trips returns void, the core does it at best effort.
+There's no other driver doing a rollback.
+2/ the core has already recorded the new window when .set_trips() fails,
+so rolling back to the old one doesn't match the core either. If a
+recovery is needed then it is better suited in the thermal core.
+3/ firmware IPC failures are exceptional, I doubt retrying would fix
+anything.
+4/ it is unrelated to the storm, the threshold/inten path was already
+partial on IPC failure before this series
 
-wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsk5PsFAwAAAAAACgkQsN6d1ii/Ey+U
-Fgf/d1XZgN8xiqBdwF3R2b2s1nY4PfMDv3/T9excIxczJH6h/soCE7J1lAG6PzPEodTCfxqewaXY
-qU07tQaBIkGJCG7Ku9FDpKSRyh7NXRohkdyks4FdJfXk/Hl3P0BC+liWWlbrMxxMH2R+Nk1MSicp
-T0ey4acPz+8oncFAGeIGZyzVgUQkPsuUk3rr5sLHAMNdzxYsPw9TMzT6Zu+V0/Kd06yhUkTKWFoS
-nKipUIh4h17mYzgRXabwA7MVJzfbsA0E0KOX5/Z/KQFfl/+8Iyx+ie6Dhx91KnrpZ62GEZEsqM06
-ZGBKESRBHGXFxKSb0HeSuEyhB8QE1gFK15bqN0zOLg==
-=j7IF
------END PGP SIGNATURE-----
+I'd drop the rollback, has_hw_state, the INTEN-first ordering and the
+threshold/hysteresis copies, and keep the v3 error handling
 
---------------PjOFq9CgGqKUKEyxLLEIUI0y--
+Cheers,
+ta
 
