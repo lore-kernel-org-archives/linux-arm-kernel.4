@@ -2,104 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2C16606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:08:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19C36606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:10:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cuaro2m7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dcEC4Tgu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PKkOfUel;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ch/9rfSk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:Reply-To:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:To:In-Reply-To:References:Message-Id:Content-Type:
-	MIME-Version:Subject:Date:From:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KpPXYKaH4omVXhDoifj7LraZKUsw/zrYlwGZqJ7+Ido=; b=cuaro2m7PX/U5Z8naduKNKERed
-	WpnYot32c1vubwBoPZT4BYPv0FOkxUdIj8WcCLt/neNxAVKONdxBlrNMbCj2NJ9AVI4pD6xDVHONP
-	5P3kCtSokN+6bcnukerpApS+gtpfWVX/xB7L9s7rbu2yjOcldxeTa3h0woBSlGAiNWCn5fRr5qnEl
-	bWwQxAklcjHFcBx6RgUHRu0M8divojiiHW2VJwFiV844wZTT4T+tQmVt2VVeDWFYBm53Xgh/ZwSQe
-	Rpvbb4fVMzZt0EhWp6kfbBqVXSCtVJ81+3QcceeZ9erQULJEMoCgaJS5RCBGJPPAdbBHMQVwRuz+c
-	dWWTyt/Q==;
+	bh=B5KlmXhpf8kjvUNg9xZBGNRlenEgEhuoAccBJvH7gXg=; b=PKkOfUelj/bnu5NOwNiIn/j3Od
+	p4BG8GO5EAPqxGe5oe/4KD+owkXAnYw5Qye+do+NcnsGRwvOm9jmjY16c8D55VehfAYvdq3SjzVTo
+	x4BzFXScL1ZyZXpmHsjiz3F1TiPreo29aT2Hm/xVqejaooe0oohXfB4G2jweDkRDNFBm4UKVZT9xX
+	TnBVUH7fk5YvXfLf83LKh7K3BS2PBJOoH3my4ejHn6Kjf5m03PlqkydfpNEo/SRPZVvJHEBsIECUl
+	BudEsc+3v8Ge4ZS/dBKQ1ZF/d8PeeMHpOMVW8p/+giUdDxIJKhon7WEqLN/NXaJ0wSBJsTwZDw8jm
+	rwsBWXFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeMSq-00000000uYJ-2srT;
-	Fri, 18 Dec 2026 01:08:53 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeMUD-00000000utK-0Ti9;
+	Fri, 18 Dec 2026 01:10:17 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeMSa-00000000uNa-14Jr;
-	Fri, 18 Dec 2026 01:08:36 +0000
+	id 1xeMUC-00000000usV-0U3r
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 01:10:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D2AEB61517;
-	Fri, 18 Dec 2026 01:08:34 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797556114;
-	b=pv5hapUY8PJcOESRzHKv7NGRheEWr0f5XSB2WRceA0CqTUb87fe9NYrHJa42PHB0LYba
-	 aofhcjnRXn4B1uRxGSbSiC2FBwPKjzmmjoXruRpoLGUQl4wvUk/Z4Ifgho5Tt6VgZ8wXv
-	 bduGoggwjMN/MsM1oxJu7vpUsR0d1s6EOQJY9sXG7TKrERGV8LU6tquqN9yBoTEUC2yAN
-	 DcaB/QflAlfFCBgs1257Ak1dw94FhphKyWgx+kkfdACUxDkjPVCzwxMe3ZH9VH9Q7T7qk
-	 ySecD1OSQEsYo+a/G/3CdUTAhJhGnsKc/TfQk1Og+XY+9CycB3F4FjbaOFDyGR4uvLw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797556114;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KpPXYKaH4omVXhDoifj7LraZKUsw/zrYlwGZqJ7+Ido=;
-	b=N7wLiKyq+Pv8nDmmxvUr2l4N1A3L27d8k7TIa2cgU7JmJ3lfDT0iXgPdZn0pXubgk3yO
-	 Eh7Iom2p6IVkRYTI50Vlvp9mTkeNgBPmtZGTfDgS/VbO3Tg4vbnRbjFG+9w7R/nuEF433
-	 VOcNTd5xOQybsUJvStso8med4qjV5pJeZ39LM6ILlkXrGguTW2kSQdah1KZKLqTuldFbA
-	 46IqWrQ1xFhF6G9qg6QmF31RZFRz+1m71VaER1Ewfa6GZh8yEka6UJL2xfQQKZxWrePQ3
-	 fNdeP0gTighk92/aJCbSxNl55m1nTv9oe7WRST4iJVVzf4T4YZbXAB7yggCx6rlYNJQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3B9E81F00AEB;
-	Fri, 18 Dec 2026 01:08:33 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D843640BB2;
+	Fri, 18 Dec 2026 01:10:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B4BB91F000DC;
+	Fri, 18 Dec 2026 01:10:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797556114;
-	bh=KpPXYKaH4omVXhDoifj7LraZKUsw/zrYlwGZqJ7+Ido=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dcEC4TguD6o1/W+vquNUKwyXGopchRIQ0aM0U4REYw8cWGBm0LjS6QJLxLJtZxntF
-	 Bc9iULe7k/TFxNEe+SaV9gwjzZS3pZ86KpRxgN5mAHIEH2eDiEJbc2VxnWO55ovPic
-	 SBk9e5+R89/JaqqkcB4FhmFB++WyjRFfzKwHlCnhmNFgYWK3a2SEmvwfqi96oG23Ve
-	 dWQHALZ0YXsMtdNtPCAW2QMwA41h793godbRVEsIh42ysHWH+BdwyKmZm1R07ohWN9
-	 GJY+zMOcDLIvB8h/z4x0deT3oexncp9JqneLjEKUYSi34Qn7Y77sN584hEjTolj3nk
-	 flv6ShapsiAeA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BC318412FB;
-	Fri, 18 Dec 2026 01:08:32 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Fri, 18 Dec 2026 01:08:26 +0000
-Subject: [PATCH v3 1/2] PCI: rockchip-host: Fix hibernation with endpoints
- in D0
+	s=k20260515; t=1797556215;
+	bh=B5KlmXhpf8kjvUNg9xZBGNRlenEgEhuoAccBJvH7gXg=;
+	h=From:To:Cc:Subject:Date;
+	b=ch/9rfSkJ1+4/QMeF6aMcX8ypffL1srj6veUQpvL5S7LHjIqhsDEib0UOnBVXjcBk
+	 56cpsNz82u/kZTQMz8f+8pddepP6PAgx3Maf/uzmN0ZGCJFnd+gD9RcV3EC8/3L79L
+	 w3k3cqyO18K1yAmDdjQDK7xw2ypf1ME//zz9WfI1YSBigP4Qf8NrHn8mb/wIJb7nZs
+	 S1jRuKlJta/6KKnF1RUZNIWVc02055I9lvTwY7E15kCsLqJBEwjn0TNbRAYc9PSTtd
+	 i1v4ixBKxT+eGpS2V6iMzmYqNh3jfMbvmgut7lUp7jWyxjJap2E4so612Tfh4Pu/Z5
+	 D51AITCdnfBSQ==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] gpio: imx-scu: mark the chip as sleeping
+Date: Thu, 17 Dec 2026 20:10:13 -0500
+Message-ID: <20261218011013.1668682-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-rockchip-pcie-hib-v3-1-07d30efb6636@iav.lv>
-References: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
-In-Reply-To: <20261218-b4-rockchip-pcie-hib-v3-0-07d30efb6636@iav.lv>
-To: Shawn Lin <shawn.lin@rock-chips.com>, 
- Manivannan Sadhasivam <mani@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7239; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=3LBt4fjMulqH+E9/0gAorxp7kTGB9RMqVjv/hDIJ7Ok=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkq7X23Kuu+zdP2fXSCL+fTiYRcL/sTj3+sqnVY+nyiy
- o547u0bO0pZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEOrcx/FN1367Wulqmg/nx
- CqanfftPN9krzNVa9+FUjmXBgu0VKYkMf0UKo517hLTyDgm9CdR784DJzE1oS1lqv/P5zgey+ea
- z+AA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,222 +71,58 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
-Cc: Rob Herring <robh@kernel.org>, Heiko Stuebner <heiko@sntech.de>, linux-pci@vger.kernel.org, Brian Norris <briannorris@chromium.org>, linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+The get and set callbacks of gpio-imx-scu take a mutex and access the
+line through imx_sc_misc_get_control() and imx_sc_misc_set_control().
+Those call imx_scu_call_rpc(), which takes the SCU IPC mutex and waits
+for the firmware's reply. The chip does not set can_sleep, so
+gpiod_cansleep() is false for its lines and consumers may use them in
+atomic context.
 
-The driver runs its suspend callback on every system sleep transition,
-including hibernation freeze and the quiesce step of the kernel that
-loads the image. The PCI core leaves the endpoints in D0 there, the
-link does not enter L2 after PME_Turn_Off, and hibernation aborts:
+leds-gpio is one such consumer: for a line that cannot sleep it installs
+a non-blocking brightness_set callback, and the LED core calls it from a
+timer callback for the timer and heartbeat triggers. An LED on one of
+these lines with such a trigger then sleeps in atomic context each time
+it toggles. The GPIO aggregator likewise calls the line accessors under
+a spinlock with interrupts disabled when none of its lines can sleep,
+and the *_atomic attributes of gpio-virtuser call them from hard
+interrupt context.
 
-  rockchip-pcie f8000000.pcie: PCIe link enter L2 timeout!
-  rockchip-pcie f8000000.pcie: PM: failed to freeze noirq: error -110
+Set can_sleep. leds-gpio then uses a blocking callback run from a work
+item, the aggregator uses its mutex and gpio-virtuser refuses the atomic
+attributes. The only in-tree user of these lines, the fixed regulator on
+the imx8dxl EVK, switches its line through the regulator core with
+gpiod_set_value_cansleep() and is not affected.
 
-Outside firmware suspend, broadcast PME_Turn_Off and power the port
-down only if pci_host_common_d3cold_possible() allows D3cold for the
-hierarchy, and skip resume if the port stayed up. This also keeps the
-port up across suspend-to-idle with an endpoint in D0. Firmware suspend
-powers the port down as before, because the firmware may cut its power.
-On restore, power the port down unless the driver already has, and bring
-it up as on resume: the kernel that loaded the image may have left the
-PHY, clocks and 0.9 V supply in another state. Mask the parent
-interrupt of the chained INTx handler while the port is down:
-suspend_device_irqs() does not disable it, the handler reads controller
-registers, and on GICv3 disable_irq() masks only with
-IRQ_DISABLE_UNLAZY. Do nothing on suspend if the port is already down.
+Found while looking for other instances of a report from slockdep.
 
-Wakeup from D3cold is not handled.
-
-Fixes: 013dd3d5e183 ("PCI: rockchip: Add system PM support")
-Signed-off-by: Igor Velkov <iav@iav.lv>
+Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
+Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
- drivers/pci/controller/Kconfig              |  1 +
- drivers/pci/controller/pcie-rockchip-host.c | 73 +++++++++++++++++++++++++----
- drivers/pci/controller/pcie-rockchip.h      |  2 +
- 3 files changed, 68 insertions(+), 8 deletions(-)
+ drivers/gpio/gpio-imx-scu.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/pci/controller/Kconfig b/drivers/pci/controller/Kconfig
-index d246bbe37948..5685b501358c 100644
---- a/drivers/pci/controller/Kconfig
-+++ b/drivers/pci/controller/Kconfig
-@@ -310,6 +310,7 @@ config PCIE_ROCKCHIP_HOST
- 	depends on OF
- 	depends on PCI_MSI
- 	select MFD_SYSCON
-+	select PCI_HOST_COMMON
- 	select PCIE_ROCKCHIP
- 	help
- 	  Say Y here if you want internal PCI support on Rockchip SoC.
-diff --git a/drivers/pci/controller/pcie-rockchip-host.c b/drivers/pci/controller/pcie-rockchip-host.c
-index 1e1556e436b8..bc55c50dc381 100644
---- a/drivers/pci/controller/pcie-rockchip-host.c
-+++ b/drivers/pci/controller/pcie-rockchip-host.c
-@@ -25,8 +25,10 @@
- #include <linux/phy/phy.h>
- #include <linux/platform_device.h>
- #include <linux/regulator/consumer.h>
-+#include <linux/suspend.h>
- 
- #include "../pci.h"
-+#include "pci-host-common.h"
- #include "pcie-rockchip.h"
- 
- static void rockchip_pcie_enable_bw_int(struct rockchip_pcie *rockchip)
-@@ -535,6 +537,9 @@ static int rockchip_pcie_setup_irq(struct rockchip_pcie *rockchip)
- 	irq_set_chained_handler_and_data(irq,
- 					 rockchip_pcie_intx_handler,
- 					 rockchip);
-+	/* The chained handler ignores a lazy disable: make disable_irq() mask */
-+	irq_set_status_flags(irq, IRQ_DISABLE_UNLAZY);
-+	rockchip->legacy_irq = irq;
- 
- 	irq = platform_get_irq_byname(pdev, "client");
- 	if (irq < 0)
-@@ -841,11 +846,43 @@ static int rockchip_pcie_wait_l2(struct rockchip_pcie *rockchip)
- 	return 0;
- }
- 
-+static void rockchip_pcie_power_down(struct rockchip_pcie *rockchip)
-+{
-+	/*
-+	 * suspend_device_irqs() skips the chained INTx handler, which reads
-+	 * controller registers: mask its parent until the port is up again.
-+	 */
-+	disable_irq(rockchip->legacy_irq);
-+
-+	rockchip_pcie_deinit_phys(rockchip);
-+
-+	rockchip_pcie_disable_clocks(rockchip);
-+
-+	regulator_disable(rockchip->vpcie0v9);
-+
-+	rockchip->powered_down = true;
-+}
-+
- static int rockchip_pcie_suspend_noirq(struct device *dev)
- {
- 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-+	struct pci_host_bridge *bridge = pci_host_bridge_from_priv(rockchip);
-+	bool pme_capable = false;
- 	int ret;
- 
-+	if (rockchip->powered_down)
-+		return 0;
-+
-+	/* Power down only on firmware suspend or when D3cold is allowed */
-+	if (!pm_suspend_via_firmware() &&
-+	    !pci_host_common_d3cold_possible(bridge, &pme_capable))
-+		return 0;
-+
-+	/*
-+	 * TODO: pme_capable means a wakeup-enabled device can signal PME from
-+	 * D3cold; wakeup from D3cold is not handled.
-+	 */
-+
- 	/* disable core and cli int since we don't need to ack PME_ACK */
- 	rockchip_pcie_write(rockchip, (PCIE_CLIENT_INT_CLI << 16) |
- 			    PCIE_CLIENT_INT_CLI, PCIE_CLIENT_INT_MASK);
-@@ -857,13 +894,9 @@ static int rockchip_pcie_suspend_noirq(struct device *dev)
- 		return ret;
- 	}
- 
--	rockchip_pcie_deinit_phys(rockchip);
-+	rockchip_pcie_power_down(rockchip);
- 
--	rockchip_pcie_disable_clocks(rockchip);
--
--	regulator_disable(rockchip->vpcie0v9);
--
--	return ret;
-+	return 0;
- }
- 
- static int rockchip_pcie_resume_noirq(struct device *dev)
-@@ -871,6 +904,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
- 	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
- 	int err;
- 
-+	if (!rockchip->powered_down)
-+		return 0;
-+
- 	err = regulator_enable(rockchip->vpcie0v9);
- 	if (err) {
- 		dev_err(dev, "fail to enable vpcie0v9 regulator\n");
-@@ -893,6 +929,9 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
- 	rockchip_pcie_update_txcredit_mui(rockchip);
- 	rockchip_pcie_enable_interrupts(rockchip);
- 
-+	rockchip->powered_down = false;
-+	enable_irq(rockchip->legacy_irq);
-+
- 	return 0;
- 
- err_err_deinit_port:
-@@ -904,6 +943,20 @@ static int rockchip_pcie_resume_noirq(struct device *dev)
- 	return err;
- }
- 
-+static int rockchip_pcie_restore_noirq(struct device *dev)
-+{
-+	struct rockchip_pcie *rockchip = dev_get_drvdata(dev);
-+
-+	/*
-+	 * The port may be in any state. Drop the PHY, clock and 0.9 V
-+	 * references the driver holds so that resume starts afresh.
-+	 */
-+	if (!rockchip->powered_down)
-+		rockchip_pcie_power_down(rockchip);
-+
-+	return rockchip_pcie_resume_noirq(dev);
-+}
-+
- static int rockchip_pcie_probe(struct platform_device *pdev)
- {
- 	struct rockchip_pcie *rockchip;
-@@ -1012,8 +1065,12 @@ static void rockchip_pcie_remove(struct platform_device *pdev)
- }
- 
- static const struct dev_pm_ops rockchip_pcie_pm_ops = {
--	NOIRQ_SYSTEM_SLEEP_PM_OPS(rockchip_pcie_suspend_noirq,
--				  rockchip_pcie_resume_noirq)
-+	.suspend_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
-+	.resume_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
-+	.freeze_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
-+	.thaw_noirq = pm_sleep_ptr(rockchip_pcie_resume_noirq),
-+	.poweroff_noirq = pm_sleep_ptr(rockchip_pcie_suspend_noirq),
-+	.restore_noirq = pm_sleep_ptr(rockchip_pcie_restore_noirq),
- };
- 
- static const struct of_device_id rockchip_pcie_of_match[] = {
-diff --git a/drivers/pci/controller/pcie-rockchip.h b/drivers/pci/controller/pcie-rockchip.h
-index b5da15601b58..b9ba882d73bc 100644
---- a/drivers/pci/controller/pcie-rockchip.h
-+++ b/drivers/pci/controller/pcie-rockchip.h
-@@ -320,10 +320,12 @@ struct rockchip_pcie {
- 	int	link_gen;
- 	struct	device *dev;
- 	struct	irq_domain *irq_domain;
-+	int	legacy_irq;	/* parent IRQ of the chained INTx handler */
- 	int     offset;
- 	void    __iomem *msg_region;
- 	phys_addr_t msg_bus_addr;
- 	bool is_rc;
-+	bool powered_down;
- 	struct resource *mem_res;
- };
- 
-
+diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
+index fee133c6812bf..ec65a21909259 100644
+--- a/drivers/gpio/gpio-imx-scu.c
++++ b/drivers/gpio/gpio-imx-scu.c
+@@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
+ 	gc->parent = dev;
+ 	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
+ 	gc->label = dev_name(dev);
++	gc->can_sleep = true;
+ 	gc->get = imx_scu_gpio_get;
+ 	gc->set = imx_scu_gpio_set;
+ 	gc->get_direction = imx_scu_gpio_get_direction;
 -- 
 2.53.0
-
 
 
