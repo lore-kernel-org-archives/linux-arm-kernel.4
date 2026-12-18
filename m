@@ -2,91 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B16606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FD14606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hDrj+Fg/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i15xYMIE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTu/AxG5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
-	Cc:Subject:To:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=; b=hDrj+Fg/pvfUpk7XvCBjCodk99
-	Pxth5t8Plj32mMeIfMWZiPQpVjemEB6LYSj/9GHV5jhFqH+L3u2XmeMmdgO59CkkzrHoSoLQ91wfd
-	vKAtY9vqABwT0I6NhbGtXFcTMeWQdpVbmuzjDLqGPUEl9BlQZx1+mbuV4b8Wg0plRt8hFI+YRsjq7
-	mOMSmTaFV8YGtKGZ6lbGexWbEkR2cyVx8QKXUkNQdSiz/aT9y8frzG6xBNGRu98bKk2VnqPwfsHSo
-	ara0BmBDxCJ2HLRBbwqpUEOcYMsFgyvwrsf/0RhAkMhVxueiI/gVvrqrn+kTC0LKYauFSBkjlpACs
-	YEN/7qFA==;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=; b=i15xYMIE64120BzpjUlhblUEXd
+	9qGW2e0/uRPI7vClrRsXlWuNfyJ3AuE09b0ybsPX3gSqHri+rMp0+vawoBJOcx0w6d39TNktDJDJg
+	BZnC4tcD4bUw6vB/U8fb0NgiFW8xAvl7jJ1Nk1MIQ7QK8FywLwG309gOO8I+/PaauYzU4bIUT2S5s
+	9q6Q3JUYbOEynX3203Jl+hvqf+s0IBm5QliK1PUuJqDSJkPYxQrDxQG/IOxjpSFf7KaI+lTnb2KvH
+	p0FEXXLBedt8wdGod5vI8Z+vbfvNtrNUPd9+0Ad5hFd9MJScbTJ+Sh52JWzAPjIKvGXLzWM//SIyZ
+	aH2LhN5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZVm-00000002rIV-1dVo;
-	Fri, 18 Dec 2026 15:04:46 +0000
+	id 1xeYJV-00000002dRr-0wXS;
+	Fri, 18 Dec 2026 13:48:01 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZVl-00000002rHJ-0zwe;
-	Fri, 18 Dec 2026 15:04:45 +0000
+	id 1xeYJS-00000002dR0-3bkH;
+	Fri, 18 Dec 2026 13:47:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id A8C0241AEA;
-	Fri, 18 Dec 2026 15:04:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07F61F000DD;
-	Fri, 18 Dec 2026 15:04:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6868B42ABA;
+	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797601678;
+	b=w/NP00FhOY+7u0wOwXGbqrzojgAMWdYPkrOcFPwMg9/zUAZwULYBjS9K/RBAF6TFiQs+
+	 VD9FWV9l3d7BZUnRpuz9RM5rQl4mui+tuBSElqYCxzuxN4zfQqxZZhwtpVpG5T+pcz928
+	 VcWfz6e2KwEmauCaquOlNBw26o82Apmy69h7bS82Wi65WXTujkmNzIrHi2RwCLGgI8EqT
+	 RbsmFkMRgfZDKf5oAT4fplFLoRDFiUS/IWkw+3Xc8VUAp9X+wMJiC4zjxMaIXm9WvZomv
+	 yIumAx2nAicOoduUGw2ykPQDuXYwQCmkaA6aqvuluLlHHy36pppD4WqLYtj7CPCg7uA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797601678;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	b=eMNk9q5y71V3p5K0cuVmO3Yv8rngcD9wDho9fDyZJA1ski6nuLpEinPMZA6Lj1cbphoS
+	 xwZ624wsjcBKDqPPeA+IimJ+Gy9NJFiqeWZqecuDWiyFvgz36rYoEbAm7dce9ki050drw
+	 +3Uev62GMoQtuCOfQRpL5Z3w6xqxZhmNLFxwzB+BQBTj8slVZ66F3kx6BbSklrRzRj9Bt
+	 nR/8BlBUui6yZ3eqW0b+xwz3mSV7ewCbSH6+KixKIJm7wSIk155tvH+UIe/Zs2YyMT6bd
+	 Wam3viZlrqCjoWg3KBzvHGG29QtTsaPQFlITPOCnqI9J8Frw+JywYlwI6hW5WjhnW8w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DB8E1F000DD;
+	Fri, 18 Dec 2026 13:47:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797606284;
-	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=KxD513KPfg3/BpfWt2hKAiFRSSnQYWrewr3nGt+tJKUFfGI+0/WG6RwAuPxkglzL1
-	 myvk4/aet4UP2m25KTIx/IuWTb5PjXJuDbfq1pL5rpk/SXAuM++hplzybWUAyqNLZz
-	 dMAggleRF9uafEdjdzsws1Q+wGyzzQoCToJDEonlBjvHXCsHxcTS1wjq8j7H6Pcu/J
-	 sB2vjZI20DlGDMeVR0Pp6mns6tMh2yXFTxUTWIu4zhRNBV/dYK1FO9DpQq1rlBWtMj
-	 bay/VDy3QrD3IowDB10pHUwnHrFEJmaEONyjCJMCbSToHVe/St1+0dQ/ajRiQdbCya
-	 C0uIs0Ul1V3GA==
+	s=k20260515; t=1797601678;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XTu/AxG5jAKjtIdGgqRMhg2s8w8iPM/541D6YlCYjcWzKziIXSnL6GWHO0EvMzhu0
+	 kSO+fqeVyNYaJ+9anL7Yjqq2CIEO/VfFmoLp7/CtTtErR88oBGcpzNo8ejUu2txu6e
+	 BS4xDsYnDRzJdOsRqQUWdj9CbEpHhPqGqOS3Xq4PErP+LGW4AUEKq4MafH2zYBeITh
+	 lsI0egKzQsjD0c1Xiqv+WPV1JNf+OU3DDMQF2rOIFUv2iNabiNHemq5G3KKw6KspgX
+	 tVFOWC0yPKjExWMZdBch+EGMYkmmv2xPAXQ1ITA3U3bo9nkq7PaIKAc/CyR5G/c55h
+	 h+cHfcznvw68g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EB33A55307;
+	Fri, 18 Dec 2026 13:47:56 +0000 (UTC)
+From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
+Subject: [PATCH 00/20] (no cover subject)
+Date: Fri, 18 Dec 2026 13:47:51 +0000
+Message-Id: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Fri, 18 Dec 2026 16:04:40 +0100
-Message-Id: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-In-Reply-To: <87ld5mc329.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIc5JWsC/yXMQQqDMBBG4avIrB1oEijSq5Qu2uS3jmgMmSqCe
+ HdjXX6L9zZSZIHSo9ooYxGVKRaYuiLfveMXLKGY7M3ejTUNj9Ap8pJmTpIwSAS7JiA4671xjkq
+ YMlpZ/9Pn67LOnx7+d55o3w+aB3zedgAAAA==
+X-Change-ID: 20261218-meson-vpu-pipeline-38ded32cc133
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=5741;
+ i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
+ bh=k6Q00ULYotd9h5Sf1PzzTO7E9Sg6+j7LKiSBqoZJ/CU=;
+ b=DCbaY9mmg3q2f8yjEA28WdfU08u9GtNetS5o+cGJSLiYXAQLBR4heUl1VhdnqJzSNrt5txRYv
+ ujDbikJcIXHCF5t2VStMAwfqGEu9GcrcJJZFgKcXk0eskPGOatren/a
+X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
+ pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
+X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
+ auth_id=1920
+X-Original-From: Ao Xu <ao.xu@amlogic.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,85 +115,150 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ao.xu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+This series refactors the Amlogic Meson DRM driver to introduce a
+block-based VPU pipeline framework.
 
-On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
-> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
->
->> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
->>>> That being said, there is another angle to this: mode bits. At the
->>>> moment, spi-nor just conflate both phases into the dummy phase,
->>>> assuming they are only used for xip, which we don't support or ever
->>>> intent to support. *But* the jedec standard says the controller
->>>> shall tristate their output during dummy cycles, so they are not
->>>> just wait states but also a turnaround time for bidirectional signal
->>>> lines (so you don't have two drivers on one signal line). So if a
->>>> controller will tristate it's output the (conflated) mode bits might
->>>> sample as random values. Thus I think we must not conflate the mode
->>>> cycles and the dummy cycles. During mode cycles the controller has
->>>> to drive a known value on the bus; that is also what the standard
->>>> says. If you prepare such a large series, I think it makes sense to
->>>> then have both a ncycles for dummy and ncycles for the mode. For
->>>> both, buswidth and dtr should be ignored. If I read the standard
->>>> correct, it assumes the mode bit width follows the bit width of the
->>>> address phase.
->>>
->>> There are no users of those mode bits, so I didn't plan to describe use
->>> them. But if we ever have such a need, the conversion will be much
->>> easier than today. I am also not aware of any mode bits in SPI NAND at
->>> this stage.
->>
->> Even if there are no users of the mode bits, they actively has to be
->> driven as either 0 or 1. While during the dummy cycles the IO lines
->> has to be tristate. Yes, we probably don't do this today either -
->> maybe some controllers do some magic - but that doesn't mean it is
->> correct. Thus we need do distinguish between the dummy cycles and
->> the mode cycles.
->
-> Yes, but maybe not now? I honestly don't think controllers today make
-> any use of it, because it is too easy to just turn the lines tristate
-> sometimes during the dummy phase. If we ever need this, we can add a
-> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
-> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
-> SFDP data.
->
-> But at this stage I would like to spare myself the need to think about
-> those other possible use cases. It's already quite complex to stop using
-> bytes, bus width and DTR information everywhere without breaking all
-> those controller drivers. Let's not extend this 70-patch series with a
-> feature nobody uses today?
+The existing driver handles VPU hardware configuration across several
+large source files, including meson_plane.c, meson_overlay.c,
+meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
+variations are spread across these files, making the driver increasingly
+difficult to maintain and extend to newer SoCs.
 
-If I look at the NXP fspi driver (just because I know that driver),
-I see that it's actually wrong and it uses the dummy bits for
-everything. Honestly, not surprising as there are no mode cycles
-available. I don't expect you to fix all the drivers, but at least
-lay the ground work so that drivers can be fixed. I.e. split the
-dummy cycles into dummy cycles and mode cycles. The spi-nor already
-reads that from SFDP.
+The goal of this series is to separate hardware block implementations
+from pipeline management and SoC-specific hardware descriptions,
+while preserving the existing DRM atomic interfaces.
 
--michael
+Design overview
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
-Content-Type: application/pgp-signature; name="signature.asc"
+The new framework introduces four main components:
 
------BEGIN PGP SIGNATURE-----
+1. RDMA
+   The RDMA implementation is refactored to provide a more generic and
+   maintainable register update mechanism.
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayVLiBIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h1ggF+KRqXmc9f73gQKrEOWiw+gVQYdOHjUHAQ
-zXCKbYyGjAEFmm4zwKL0Emps5d7t418iAYChYXaf1ThtiQwEzL5EYpVweGo2zMRI
-fa4s3egBVXlw8HkpimNVkwYu52KMz1l2EfE=
-=qysw
------END PGP SIGNATURE-----
+   RDMA provides the register update mechanism used by the VPU pipeline
+   to synchronize hardware configuration changes with vblank.
 
---a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2--
+2. VPU blocks
+
+   Each hardware block is represented by a common descriptor and
+   operation interface.
+
+   Individual blocks implement their own initialization, atomic
+   checking, configuration, enable and disable operations.
+
+   The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
+   OSD blend, Video MIF, Video AFBC, Video scaler and VPP
+   preblend/postblend.
+
+3. VPU pipeline
+
+   A pipeline describes how hardware blocks are organized and
+   coordinated for a display pipeline.
+
+   The framework manages block initialization, pipeline state,
+   atomic checking and hardware updates.
+
+   Block configuration is performed according to the pipeline
+   topology, keeping the hardware programming sequence independent
+   of the DRM plane and CRTC implementations.
+
+4. SoC-specific descriptions
+
+   Hardware capabilities, register offsets and pipeline topology
+   are described through SoC-specific data structures.
+
+   This separates SoC variations from common block implementations
+   and provides a foundation for supporting additional Meson SoCs.
+
+DRM integration
+
+The final patches integrate the framework into the existing DRM driver.
+
+Plane atomic operations populate the pipeline state with framebuffer,
+source/destination geometry and blending information.
+
+The CRTC manages the pipeline state through its atomic state lifecycle
+and triggers pipeline atomic checking and hardware updates during
+atomic commits.
+
+The legacy plane and overlay hardware programming paths are replaced
+by the corresponding VPU block implementations.
+
+This refactoring aims to improve code organization, reduce
+SoC-specific conditionals in common hardware paths and make future
+hardware extensions easier to maintain.
+
+Comments and suggestions are welcome.
+
+Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+---
+Ao Xu (20):
+      dt-bindings: display: meson-vpu: allow RDMA interrupt
+      drm/meson: Add RDMA channel management
+      drm/meson: Add RDMA register buffer management
+      drm/meson: Add RDMA channel hardware configuration
+      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+      drm/meson: introduce VPU block definitions
+      drm/meson: introduce VPU pipeline definitions
+      drm/meson: add common VPU block definitions
+      drm/meson: introduce VPU pipeline framework
+      drm/meson: add OSD MIF block
+      drm/meson: add OSD AFBC block
+      drm/meson: add OSD scaler block
+      drm/meson: add OSD blend block
+      drm/meson: add video MIF block
+      drm/meson: add video AFBC block
+      drm/meson: add video scaler block
+      drm/meson: add VPP blend blocks
+      drm/meson: describe SoC-specific VPU pipelines
+      drm/meson: integrate VPU pipeline with planes
+      drm/meson: integrate VPU pipeline with CRTC
+
+ .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+ drivers/gpu/drm/meson/Makefile                     |  10 +-
+ drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
+ drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
+ drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
+ drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
+ drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
+ drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
+ drivers/gpu/drm/meson/meson_block.h                | 135 ++++
+ drivers/gpu/drm/meson/meson_crtc.c                 | 736 ++++----------------
+ drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
+ drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
+ drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
+ drivers/gpu/drm/meson/meson_overlay.c              | 738 ++-------------------
+ drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
+ drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
+ drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
+ drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++
+ drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+ drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
+ drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
+ 26 files changed, 3906 insertions(+), 1915 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-meson-vpu-pipeline-38ded32cc133
+
+Best regards,
+--  
+Ao Xu <ao.xu@amlogic.com>
+
+
 
