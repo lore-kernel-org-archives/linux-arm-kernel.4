@@ -2,111 +2,142 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98103606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 07:35:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D677606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 07:47:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wAE8TgIJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gv+ddLwt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kZ6RZeEy;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jmZX7/ol;
+	dkim=pass (1024-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=susede1 header.b=jmZX7/ol
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:In-Reply-To:
+	From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7T+gNt2+rWQBrRrRhNHvEClXvnLqhaFi02CplRuSq5Y=; b=wAE8TgIJLJmD7uib1pMQJOxxUN
-	hTKXMPliv4hiw9giMdhQQbfZe9NRDy659tHM9YKHQeJCAa/4WfHjnuUTgjh5pvgFp5jRjNPFCkqde
-	hBEAKRcMcAOWGZsLrUR63Esz7jU2uMnzdVFBeMaxfaSqV5tzlODhgx5p/ozxhoLaw929V11uk46RD
-	O12YpDgqZYoPrARmPokTFGthEzCq3crLo+uaHH+tVEP2qvTmAeyhDPP7B1BmTjcdoGI/oPmqKsn48
-	o6oG1Gh205JefXFpS6jmbt5GGI+Yex5jkiB4sIfOlkVJsFuwL1DZKPwt6VtUaivD+mncZk5FWSfn9
-	aHluBppA==;
+	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=; b=kZ6RZeEySESn8AV9x4sJAfUVoE
+	YQ1oQZxxNdgd46hq82pwgQWktwHTU31bQylyK4N+gl0QUmqow/nKxBI0Eq1rS2uOOZgHScqiB9Z7N
+	9rPuzj2lb1/VlEM9aIm6RoJCxrGKRJP0k1+4E7WneiZ2+k3T6sgEN8cW85oEIpnq87qnvXngXPnMp
+	Dtk7Lxk3dZCtRqaVixgwNZeslLgrpQUv1b1Qvt52mDTuzoKlzyQMWtGcCu3tOTX5r6eLJ2wwfmiv5
+	6I3z48AhDjy6axzimNszLo9PDgXyHrU8CxBmYPr1hSeYvmVUuTQQBNbmZ4XUwHoOalXsYWxQ7P4ON
+	Ybi+fyWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSUq-00000001Twr-28Cl;
-	Fri, 18 Dec 2026 07:35:20 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeSgM-00000001Uup-0K7B;
+	Fri, 18 Dec 2026 07:47:24 +0000
+Received: from smtp-out1.suse.de ([195.135.223.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSUS-00000001TtT-46W4;
-	Fri, 18 Dec 2026 07:35:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B70AD43A36;
-	Fri, 18 Dec 2026 07:34:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797579296;
-	b=1L3+6xdDqq20wqIvVExvMtM5Vdy4rmWfq30rdqkXzavKij9Af3ozftQ/O7bBLZVBryvm
-	 x99pPVcK2J3P7LmTsuMvxBCLO5dOGc2X8smTJ8nO+lCEtkIgj66gsW86lBLGATe1B1pQa
-	 7f11PU8OTAqxvCvxsXDirY0UK1vRADC/CyrcYJ8zs6j5e13fn42b88WcnJkN2YMOcNyXr
-	 TSA5WIACiPxUy7wipXQD3im/ahbbBnrjAS4YzEMH4W94eBQr+q8tk6iBpb8eWjqDRNfGP
-	 E7fdt2B1AWwtGrWLNLlixY8dMNwrS/wclTsWlE0sZ48WRz3IOW0rfqtbVNxg6diUGhA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797579296;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7T+gNt2+rWQBrRrRhNHvEClXvnLqhaFi02CplRuSq5Y=;
-	b=pGCOtL4SWT3k5vLeqvaZ8AWC2wpXR3qn8Hcne2jGu/gRy4xl3ErCrJ3k4Ehcu+zGxgMh
-	 IGYBl2HDTdA27SidMSO+DD97rFquPIYRP9XuAZS3j+Jh3GSvUC3eNGXqCugJh5iAC7Py9
-	 Yrt8YfH5AlIVh2lIpI2irt7to3XVuNTRS5lDp0hGOqZBPArVcu/Uoo+p38tcRFJn+2ctU
-	 RD4FDNXw+SqgaX6UaMvvDFe4bBpde3W7t2HcgHurBEz7NEdHmVjCVaTurcSrwcVlOMa3x
-	 MSSlXltxnIQIzOIMaOuJil8fL4o2sJ7s8wR4YKoCaM/tx+wAfNLvbtoiSolMW9K+/bQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	id 1xeSgJ-00000001Utx-0hB3
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 07:47:12 +0000
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D684B1F000DA;
-	Fri, 18 Dec 2026 07:34:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797579296;
-	bh=7T+gNt2+rWQBrRrRhNHvEClXvnLqhaFi02CplRuSq5Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gv+ddLwtPIXa+Wn0bNa+9oxTRp4m5vljRZhKgNE9G8MPztllgePCF0ytczBGwH7CS
-	 Y8wgRVH7GcYg7CMU2st2SpmK2GgELIhx4aDjcU0udF02ExQ6NoLA1DF9gNQ1uN3vXN
-	 dtYQ7wXrYhbpKwWm80OuL3oAcSVfI3VYsN0qRgiapQJa37/cBjn8k4QYXlfggMBfWP
-	 WDCgfu8JCiKOvCdH9KBxLV5xImWdIDIbad+mJz+D/dKRjISIS8YqhsLCJ3w7k0cuCA
-	 inet3O5ycSAG+8hR6D5NIEawyjyvqeD4h5Wzi/QSE9PgPG7PucAkMhcFEh4SlK7UVU
-	 8x5+h6a26tu5Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6585049671;
-	Fri, 18 Dec 2026 07:34:55 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 02:34:55 -0500
-Subject: [PATCH mt76 1/2] wifi: mt76: mt7921, mt7925: do not fail a
- scheduled scan stop
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 4D4EC21F88;
+	Fri, 18 Dec 2026 07:47:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797580028; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
+	b=jmZX7/olEVs+E5ghEJkUjmC7jJBb7HccPxexeSDvhbePpWkHmISMb8srWq0nYnXvLGdTDE
+	uqrwv++HY4cyE4pzMwTZR6WAcWLYG+zn0NkMUDC5zZaDrEKOlnoj3p03GQl8RJD2eoRN14
+	FCaT0HNOk22wAn710CTacy4tDAByZRw=
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.com; s=susede1;
+	t=1797580028; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
+	bh=KialAAnZ3sLaV4f7tOexxL9TjpytCX4kSNM9EA8h9KE=;
+	b=jmZX7/olEVs+E5ghEJkUjmC7jJBb7HccPxexeSDvhbePpWkHmISMb8srWq0nYnXvLGdTDE
+	uqrwv++HY4cyE4pzMwTZR6WAcWLYG+zn0NkMUDC5zZaDrEKOlnoj3p03GQl8RJD2eoRN14
+	FCaT0HNOk22wAn710CTacy4tDAByZRw=
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BC0241348F;
+	Fri, 18 Dec 2026 07:47:07 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id CGD0KfvkJGv3bwAAD6G6ig
+	(envelope-from <jgross@suse.com>); Fri, 18 Dec 2026 07:47:07 +0000
+Message-ID: <ee91754f-709e-4c4b-98bd-8a473c19d341@suse.com>
+Date: Fri, 18 Dec 2026 08:47:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-4fdc6d7c-v1-1-1cd87a461e15@proton.me>
-References: <20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me>
-In-Reply-To: <20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>
-Cc: Leon Yen <leon.yen@mediatek.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-kernel@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>, 
- Soul Huang <Soul.Huang@mediatek.com>, linux-mediatek@lists.infradead.org, 
- Nelson Yu <nelson.yu@mediatek.com>, 
- Johannes Berg <johannes@sipsolutions.net>, 
- Matthias Brugger <matthias.bgg@gmail.com>, Rong Yan <rong.yan@mediatek.com>, 
- linux-wireless@vger.kernel.org, Deren Wu <deren.wu@mediatek.com>, 
- linux-arm-kernel@lists.infradead.org, Hao Zhang <hao.zhang@mediatek.com>, 
- Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
- Quan Zhou <quan.zhou@mediatek.com>, Sean Wang <sean.wang@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797579294; l=7969;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=xyVjRVAmEdZT4id8vNnOC1x9wyB362aT7RGf9kphCqY=;
- b=82L1rd6oGynRCTXvm2OLdlnUQnDAduXxeGnOIuEYV24x/ZqbBfgWeDuOcVnbZpB8WGSiu+O3X
- YRDJXxZScNZAJhv9vvP54vdKN26QW97/I/rTex9HJEpiso7xl9x9Dfa
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/grant-table: fix resource leak in gnttab_init()
+To: Haoxiang Li <haoxiang_li2024@163.com>, sstabellini@kernel.org,
+ linux@armlinux.org.uk, boris.ostrovsky@oracle.com, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, oleksandr_tyshchenko@epam.com
+Cc: xen-devel@lists.xenproject.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261117084325.1241735-1-haoxiang_li2024@163.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261117084325.1241735-1-haoxiang_li2024@163.com>
+Content-Type: multipart/signed; micalg=pgp-sha256;
+ protocol="application/pgp-signature";
+ boundary="------------PjOFq9CgGqKUKEyxLLEIUI0y"
+X-Spamd-Result: default: False [-9.86 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	NEURAL_SPAM_LONG(3.43)[0.979];
+	BAYES_HAM(-3.00)[100.00%];
+	SIGNED_PGP(-2.00)[];
+	MIME_BASE64_TEXT_BOGUS(1.00)[];
+	MIME_GOOD(-0.20)[multipart/signed,multipart/mixed,text/plain];
+	NEURAL_HAM_SHORT(-0.20)[-0.998];
+	MIME_BASE64_TEXT(0.10)[];
+	XM_UA_NO_VERSION(0.01)[];
+	DKIM_SIGNED(0.00)[suse.com:s=susede1];
+	MIME_TRACE(0.00)[0:+,1:+,2:+,3:~];
+	FREEMAIL_TO(0.00)[163.com,kernel.org,armlinux.org.uk,oracle.com,redhat.com,alien8.de,linux.intel.com,zytor.com,epam.com];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[163.com];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MID_RHS_MATCH_FROM(0.00)[];
+	HAS_ATTACHMENT(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
+X-Spam-Score: -9.86
+X-Spam-Level: 
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_234711_512062_049E1B6C 
+X-CRM114-Status: GOOD (  10.56  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,195 +147,92 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
+--------------PjOFq9CgGqKUKEyxLLEIUI0y
+Content-Type: multipart/mixed; boundary="------------czCct6Q8ugltWh45qwwJNAO4";
+ protected-headers="v1"; hp="clear"
+Message-ID: <ee91754f-709e-4c4b-98bd-8a473c19d341@suse.com>
+Date: Fri, 18 Dec 2026 08:47:07 +0100
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] xen/grant-table: fix resource leak in gnttab_init()
+To: Haoxiang Li <haoxiang_li2024@163.com>, sstabellini@kernel.org,
+ linux@armlinux.org.uk, boris.ostrovsky@oracle.com, tglx@kernel.org,
+ mingo@redhat.com, bp@alien8.de, dave.hansen@linux.intel.com, x86@kernel.org,
+ hpa@zytor.com, oleksandr_tyshchenko@epam.com
+Cc: xen-devel@lists.xenproject.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261117084325.1241735-1-haoxiang_li2024@163.com>
+Content-Language: en-US
+From: Juergen Gross <jgross@suse.com>
+Autocrypt: addr=jgross@suse.com; keydata=
+ xsBNBFOMcBYBCACgGjqjoGvbEouQZw/ToiBg9W98AlM2QHV+iNHsEs7kxWhKMjrioyspZKOB
+ ycWxw3ie3j9uvg9EOB3aN4xiTv4qbnGiTr3oJhkB1gsb6ToJQZ8uxGq2kaV2KL9650I1SJve
+ dYm8Of8Zd621lSmoKOwlNClALZNew72NjJLEzTalU1OdT7/i1TXkH09XSSI8mEQ/ouNcMvIJ
+ NwQpd369y9bfIhWUiVXEK7MlRgUG6MvIj6Y3Am/BBLUVbDa4+gmzDC9ezlZkTZG2t14zWPvx
+ XP3FAp2pkW0xqG7/377qptDmrk42GlSKN4z76ELnLxussxc7I2hx18NUcbP8+uty4bMxABEB
+ AAHNH0p1ZXJnZW4gR3Jvc3MgPGpncm9zc0BzdXNlLmNvbT7CwHkEEwECACMFAlOMcK8CGwMH
+ CwkIBwMCAQYVCAIJCgsEFgIDAQIeAQIXgAAKCRCw3p3WKL8TL8eZB/9G0juS/kDY9LhEXseh
+ mE9U+iA1VsLhgDqVbsOtZ/S14LRFHczNd/Lqkn7souCSoyWsBs3/wO+OjPvxf7m+Ef+sMtr0
+ G5lCWEWa9wa0IXx5HRPW/ScL+e4AVUbL7rurYMfwCzco+7TfjhMEOkC+va5gzi1KrErgNRHH
+ kg3PhlnRY0Udyqx++UYkAsN4TQuEhNN32MvN0Np3WlBJOgKcuXpIElmMM5f1BBzJSKBkW0Jc
+ Wy3h2Wy912vHKpPV/Xv7ZwVJ27v7KcuZcErtptDevAljxJtE7aJG6WiBzm+v9EswyWxwMCIO
+ RoVBYuiocc51872tRGywc03xaQydB+9R7BHPzsBNBFOMcBYBCADLMfoA44MwGOB9YT1V4KCy
+ vAfd7E0BTfaAurbG+Olacciz3yd09QOmejFZC6AnoykydyvTFLAWYcSCdISMr88COmmCbJzn
+ sHAogjexXiif6ANUUlHpjxlHCCcELmZUzomNDnEOTxZFeWMTFF9Rf2k2F0Tl4E5kmsNGgtSa
+ aMO0rNZoOEiD/7UfPP3dfh8JCQ1VtUUsQtT1sxos8Eb/HmriJhnaTZ7Hp3jtgTVkV0ybpgFg
+ w6WMaRkrBh17mV0z2ajjmabB7SJxcouSkR0hcpNl4oM74d2/VqoW4BxxxOD1FcNCObCELfIS
+ auZx+XT6s+CE7Qi/c44ibBMR7hyjdzWbABEBAAHCwF8EGAECAAkFAlOMcBYCGwwACgkQsN6d
+ 1ii/Ey9D+Af/WFr3q+bg/8v5tCknCtn92d5lyYTBNt7xgWzDZX8G6/pngzKyWfedArllp0Pn
+ fgIXtMNV+3t8Li1Tg843EXkP7+2+CQ98MB8XvvPLYAfW8nNDV85TyVgWlldNcgdv7nn1Sq8g
+ HwB2BHdIAkYce3hEoDQXt/mKlgEGsLpzJcnLKimtPXQQy9TxUaLBe9PInPd+Ohix0XOlY+Uk
+ QFEx50Ki3rSDl2Zt2tnkNYKUCvTJq7jvOlaPd6d/W0tZqpyy7KVay+K4aMobDsodB3dvEAs6
+ ScCnh03dDAFgIq5nsB11j3KPKdVoPlfucX2c7kGNH+LUMbzqV6beIENfNexkOfxHfw==
+In-Reply-To: <20261117084325.1241735-1-haoxiang_li2024@163.com>
 
-mt7921_stop_sched_scan() and mt7925_stop_sched_scan() return the error
-from their MCU command. cfg80211 then keeps the scheduled scan request,
-and mac80211 keeps its pointer to the interface, until a later stop
-works: mt76 never reports the stop itself. cfg80211 refuses a new
-scheduled scan. If the stop fails when the interface is closed, the
-WARN_ON in cfg80211_netdev_notifier_call() fires. Once that interface
-is deleted, a later stop reads freed memory (KASAN: use-after-free in
-ieee80211_request_sched_scan_stop()). The command fails when the
-device is unplugged, when a transfer fails or the bus is hung, and on
-mt7925 when the firmware does not answer.
+--------------czCct6Q8ugltWh45qwwJNAO4
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: base64
 
-Send the command and return 0 whatever it returns, as wlcore, brcmfmac
-and wil6210 do. A device that still works and missed the command may
-go on scanning; cfg80211 ignores its results.
+T24gMTcuMTEuMjYgMDk6NDMsIEhhb3hpYW5nIExpIHdyb3RlOg0KPiBGb3IgeDg2IFBWIGd1
+ZXN0cywgYXJjaF9nbnR0YWJfaW5pdCgpIGFsbG9jYXRlcyB2aXJ0dWFsIGFkZHJlc3MgYXJl
+YXMNCj4gYW5kIFBURSBwb2ludGVyIGFycmF5cyBmb3IgdGhlIHNoYXJlZCBhbmQgc3RhdHVz
+IGZyYW1lcy4gVGhlc2UNCj4gcmVzb3VyY2VzIGFyZSBub3QgcmVsZWFzZWQgaWYgdGhlIHN1
+YnNlcXVlbnQgZ250dGFiX3NldHVwKCkgY2FsbCBmYWlscy4NCj4gDQo+IEFkZCBhcmNoX2du
+dHRhYl9mcmVlKCkgYW5kIGNhbGwgaXQgb24gdGhpcyBmYWlsdXJlIHBhdGggYmVmb3JlIHRo
+ZQ0KPiBleGlzdGluZyBjbGVhbnVwLiBQcm92aWRlIGFuIGVtcHR5IGltcGxlbWVudGF0aW9u
+IGZvciBBUk0sIHdoaWNoDQo+IGlzIGFsc28gdXNlZCBieSBBUk02NC4NCj4gDQo+IEZpeGVz
+OiAxNjJlMzcxNzEyNzYgKCJ4ODYveGVuOiBzYWZlbHkgbWFwIGFuZCB1bm1hcCBncmFudCBm
+cmFtZXMgd2hlbiBpbiBhdG9taWMgY29udGV4dCIpDQo+IFNpZ25lZC1vZmYtYnk6IEhhb3hp
+YW5nIExpIDxoYW94aWFuZ19saTIwMjRAMTYzLmNvbT4NClJldmlld2VkLWJ5OiBKdWVyZ2Vu
+IEdyb3NzIDxqZ3Jvc3NAc3VzZS5jb20+DQoNCg0KSnVlcmdlbg0K
 
-Fixes: 29f9d8b08b8c ("mt76: mt7921: introduce schedule scan support")
-Fixes: c948b5da6bbe ("wifi: mt76: mt7925: add Mediatek Wi-Fi7 driver for mt7925 chips")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-Run on software models of the MT7921U and the MT7925U (lab copies of
-raw_gadget and dummy_hcd) under KASAN and lockdep. I built
-drivers/net/wireless/mediatek/mt76 from the mt76 tree at 5b05cc15b1f4
-as modules, with and without the patch, for a 7.4-rc5 kernel made
-from wireless-next at cf8d283d5db6. "Before" is the tree as it is;
-"after" is the tree with this patch. A scheduled scan is started with
-"iw dev <if> scan sched_start interval 5000". The first value in each
-result is what the stop op returned.
+--------------czCct6Q8ugltWh45qwwJNAO4--
 
-mt7921u:
+--------------PjOFq9CgGqKUKEyxLLEIUI0y
+Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
+Content-Description: OpenPGP digital signature
+Content-Disposition: attachment; filename="OpenPGP_signature.asc"
 
-  Unplug, 5 s after the start.
-    before:  -19. Two WARNINGs after the "USB disconnect" line:
-               net/wireless/core.c:1905 at
-               cfg80211_netdev_notifier_call
-               net/mac80211/driver-ops.h:333 at
-               ieee80211_request_sched_scan_stop
-             The second comes when cfg80211 tries the stop again,
-             for an interface that the driver no longer has
-    after:   0. No kernel report
+-----BEGIN PGP SIGNATURE-----
 
-  Hung bus. The model stops answering vendor requests. The control
-  timeout marks the bus hung, and the driver resets the USB device.
-  The reset closes the interface.
-    before:  -5. The same two WARNINGs
-    after:   0. The reset runs, a new interface comes up, no kernel
-             report
+wsB5BAABCAAjFiEEhRJncuj2BJSl0Jf3sN6d1ii/Ey8FAmsk5PsFAwAAAAAACgkQsN6d1ii/Ey+U
+Fgf/d1XZgN8xiqBdwF3R2b2s1nY4PfMDv3/T9excIxczJH6h/soCE7J1lAG6PzPEodTCfxqewaXY
+qU07tQaBIkGJCG7Ku9FDpKSRyh7NXRohkdyks4FdJfXk/Hl3P0BC+liWWlbrMxxMH2R+Nk1MSicp
+T0ey4acPz+8oncFAGeIGZyzVgUQkPsuUk3rr5sLHAMNdzxYsPw9TMzT6Zu+V0/Kd06yhUkTKWFoS
+nKipUIh4h17mYzgRXabwA7MVJzfbsA0E0KOX5/Z/KQFfl/+8Iyx+ie6Dhx91KnrpZ62GEZEsqM06
+ZGBKESRBHGXFxKSb0HeSuEyhB8QE1gFK15bqN0zOLg==
+=j7IF
+-----END PGP SIGNATURE-----
 
-  One failed transfer. A modified dummy_hcd fails one transfer on
-  the command endpoint with -EPROTO. Then
-  "iw dev <if> scan sched_stop" and the same sched_start again.
-    before:  -71, and sched_stop fails with it. The second
-             sched_start fails with -EINPROGRESS, and the driver's
-             start op is not called
-    after:   0, and sched_stop returns 0. The second sched_start
-             returns 0, and the model gets the request and the
-             enable command again
-
-  The read of freed memory. A monitor interface is added and brought
-  up alongside the station interface, and the scheduled scan runs on
-  the station interface. dummy_hcd fails every transfer on the
-  command endpoint with -EPROTO. Then "ip link set <if> down",
-  "iw dev <if> del" and "iw dev <mon> scan sched_stop".
-    before:  -71 on link down, and the two WARNINGs. At the
-             sched_stop, 5 ms after free_netdev() for the station
-             interface:
-               BUG: KASAN: use-after-free in
-               ieee80211_request_sched_scan_stop+0x6e7/0x7b0
-               Read of size 8 at addr ffff8881138e15a8 by task iw/2917
-                ieee80211_request_sched_scan_stop
-                cfg80211_stop_sched_scan_req
-                nl80211_stop_sched_scan
-             The address is in the freed net_device, 2024 bytes
-             into mac80211's data for that interface
-    after:   0 on link down. No kernel report. The sched_stop fails
-             with -ENOENT: no request is left
-
-  A device that answers. sched_stop, the same sched_start again,
-  then rmmod with the scan running.
-    before and after:  every command returns 0, no kernel report
-
-mt7925u:
-
-  Unplug, 5 s after the start.
-    before:  -19. The same two WARNINGs
-    after:   0. No kernel report
-
-  No answer. The model is set not to answer the command that stops
-  the scheduled scan. Then "ip link set <if> down", which sends it.
-    before:  "Message 00020016 (seq 5) timeout", and -110 after
-             3.0 s. The same two WARNINGs
-    after:   the same line, and 0 after 3.0 s. No kernel report
-  In both runs, the timeout queues a chip reset, and the reset loads
-  the firmware again.
-
-  A device that answers, with the patch only: sched_stop, the same
-  sched_start again and rmmod return 0, no kernel report.
-
-The read of freed memory was not run on mt7925u. The read is in
-mac80211, the same for both drivers.
-
-By inspection, not run: if a request is still listed when the wiphy
-goes away, it is leaked. wiphy_unregister() does not free it.
-
-What the patch gives up. After a failed stop on a device that still
-answers (one bad transfer, -ENOMEM), the firmware may go on with its
-scheduled scan while cfg80211 has no request. cfg80211 then ignores
-the result events: cfg80211_sched_scan_results() finds no request.
-The next sched_start sends a new request and a new enable command.
-The models send no scan results, so I did not measure what the
-firmware does there. User space also no longer gets the error from
-NL80211_CMD_STOP_SCHED_SCAN, and cannot try the stop again: the
-request is gone, so a second stop fails with -ENOENT.
-
-On mt7921, 0 from the stop never meant that the firmware had stopped:
-mt76_connac_mcu_sched_scan_enable() does not wait for an answer, and
-it clears MT76_HW_SCHED_SCANNING before it sends the command. mt7925
-waits for the answer, and when none comes it queues a chip reset.
-
-Each case was run once. Not run: a system sleep with a scheduled scan
-running. Not tested: a real adapter, and PCIe and SDIO (mt7921e,
-mt7921s and mt7925e use the same two stop ops).
----
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 8 +++++---
- drivers/net/wireless/mediatek/mt76/mt7925/main.c | 8 +++++---
- 2 files changed, 10 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 2cdaeece5b36..0a137685d18e 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -1182,13 +1182,15 @@ mt7921_stop_sched_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 	struct mt76_phy *mphy = hw->priv;
--	int err;
- 
- 	mt792x_mutex_acquire(dev);
--	err = mt76_connac_mcu_sched_scan_enable(mphy, vif, false);
-+	mt76_connac_mcu_sched_scan_enable(mphy, vif, false);
- 	mt792x_mutex_release(dev);
- 
--	return err;
-+	/* The driver does not report the stop later, so an error here would
-+	 * leave the scan active for cfg80211 and mac80211.
-+	 */
-+	return 0;
- }
- 
- static int
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/main.c b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-index d422ec6dd41e..7fe0fcee02d8 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/main.c
-@@ -2518,14 +2518,16 @@ mt7925_stop_sched_scan(struct ieee80211_hw *hw, struct ieee80211_vif *vif)
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 	struct mt76_phy *mphy = hw->priv;
--	int err;
- 
- 	mt792x_mutex_acquire(dev);
--	err = mt7925_mcu_sched_scan_enable(mphy, vif, false);
-+	mt7925_mcu_sched_scan_enable(mphy, vif, false);
- 	mt7925_sched_scan_dev_release(dev, vif);
- 	mt792x_mutex_release(dev);
- 
--	return err;
-+	/* The driver does not report the stop later, so an error here would
-+	 * leave the scan active for cfg80211 and mac80211.
-+	 */
-+	return 0;
- }
- 
- static int
-
--- 
-2.56.1
-
-
+--------------PjOFq9CgGqKUKEyxLLEIUI0y--
 
