@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24085606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84566606A6B5
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:44:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=llPS6c1b;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kSHEAnZs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GXGW6Pbf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNBsIwmH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,55 +14,67 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HO83rjysna2V8d+5FyO2rNiwwWxnZeBfB7/kSf99kD8=; b=llPS6c1bgOT0V1pH1iVas2pfVY
-	rqavETD6ElNfJW61nk7adZh33urVfYEhov81+Z5kGqgcGmKz/Cdm7a9Qg/btUsQnMclvqkdcrveqL
-	b+NT0+BUxhpCVBbfNouM6RnEprbF94IQWMtyysNWZMBGk/CV75MoO0Fl+xxgZRnjqqwvmEUt537X9
-	Eppxe1Nwn3ajJnkxCuf8C/PqK+zMZSiwZYVPjEDyaLtT4uLRvDgMMbn/Vq/FT2M1MGzfZ5BXZ4xr2
-	RWQXdtXswVjsy/eAJflYSAaOzblRw/pel6Hkih9SEcmlOt0xAdcaVrYY82UVbkdXAUuyvhhznJzFc
-	T7JMlqlg==;
+	bh=ED6UJwUz7MZwRyAdMP4QB4GFjpPVOokuZeAAx61iV+M=; b=GXGW6PbfpVgWrdzv5L+siYPkmw
+	mAHoKiHWEde6yIh0Z3NzyXns4pNMpXCqafMy0amG4dmnW7vYskqot7x0BxcRPqfSM464XvXJrC2Eu
+	yVKfdTI3pdcpRqEAFYBgZ7jmMA1Ho3UlaOFDIltplnJv0WdCkIGUNV/IptDRarT84dapHNJquu/aQ
+	aQ41KIN7j2lwNDWei5y/vBK6ffVYTbQSglJtFEwHMjycaVQz1oTd6d3DQ0oUfrvu0wUrO0MDwMipb
+	ctFs+dAz9E4cN9Gy3OITYe4JdQG0CjvfDxpOAVs3Wxp9gWYC8Cps+O+z28+AeoRX5Y99s8sXTkMe0
+	646QO4PA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTZI-00000001eqS-2mxB;
-	Fri, 18 Dec 2026 08:44:03 +0000
+	id 1xeTZt-00000001f9p-2QWi;
+	Fri, 18 Dec 2026 08:44:37 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTZF-00000001enI-0QNA;
+	id 1xeTZF-00000001enh-239N;
 	Fri, 18 Dec 2026 08:43:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2F58D605D2;
+	by tor.source.kernel.org (Postfix) with ESMTP id A888062337;
 	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 347F41F000DA;
-	Fri, 18 Dec 2026 08:43:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 547401F000DE;
+	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797583435;
-	bh=HO83rjysna2V8d+5FyO2rNiwwWxnZeBfB7/kSf99kD8=;
+	s=k20260515; t=1797583436;
+	bh=ED6UJwUz7MZwRyAdMP4QB4GFjpPVOokuZeAAx61iV+M=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kSHEAnZsIZov/783VCOSYYfOauxFx74dwd5U5k/0YqGJXiPduLuM0h0L/qgakGSpk
-	 5A9SB7AIP8lJcfg8kLdWYrx4vevWc8ArU24vHVU67Jz4ZRO3TsT/kp3b8vOVf5Jtfy
-	 0wInoT8Wm5G6P1KRzOCk0r2V2CRYS7K5+U5i9Y/xc9lBk9S0zzlr3oUE3yW9T4g+rp
-	 WkbByAkR4yBVjf4wRcGmh6JK4S1K1isyenR0rszwwVFs/neaEg2kJ7NmqHcGZZbZyE
-	 yUwZeps27zNI5no3Wgv1ggPAozqgnKA1zP8Q4KTsF60DaRppwLrSJpoum+1xH5yvX3
-	 aLqJE2dejGIrA==
+	b=SNBsIwmH3NGrkcvrYMSmtha98gr9qAoZ4plRbkuXIzx9CdQPLaSwazW8w0aMj4pif
+	 fosiOUYbKbnI+UfIfYLUD22k4PXGOZ6efdy4Bx53vRw67tW8mMlzbULCsZUBI7QLtL
+	 6AVXGz19yIuDSjnmbEhu/+C3MKY3LAeO4fQGtcHqLcuBqZCN+tUgQWmnb0Mk/Mg4ee
+	 02hYAQa0DqKZZFVMkEOnTrJVMKCUdLzoJ6/LsKxFqJpQaemePEeOKeBnYYcXL2VU7R
+	 qHfDRUseb5JCr09nAKm/RHPuenlbD9a1HwXTNYY9tR1qg2nxJSKBHgkf9O/EfuJDak
+	 Rag4ZiUIgcBSQ==
 Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Cc: Alexander Letuchiy <asalde.le1@gmail.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, linux-mediatek@lists.infradead.org, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, phone-devel@vger.kernel.org, devicetree@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, Sean Wang <sean.wang@kernel.org>, 
-	linux-gpio@vger.kernel.org, Rob Herring <robh@kernel.org>, 
-	linux-arm-kernel@lists.infradead.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH v2 1/3] dt-bindings: pinctrl: mediatek,mt6895-pinctrl:
- Add MT6983
-Message-ID: <20261218-accelerated-tasteful-boobook-f5191f@quoll>
-References: <20261213-aries-pinctrl-v2-0-73445c27e3f6@yahoo.com>
- <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, linux-kernel@vger.kernel.org, 
+	Robin Murphy <robin.murphy@arm.com>, Ulf Hansson <ulfh@kernel.org>, 
+	Robert Marko <robimarko@gmail.com>, linux-usb@vger.kernel.org, Conor Dooley <conor+dt@kernel.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, Guru Das Srinagesh <linux@gurudas.dev>, 
+	Vinod Koul <vkoul@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, linux-mmc@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+	Bartosz Golaszewski <brgl@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring <robh@kernel.org>, 
+	Srinivas Kandagatla <srini@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Will Deacon <will@kernel.org>, linux-phy@lists.infradead.org, Zhang Rui <rui.zhang@intel.com>, 
+	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	linux-crypto@vger.kernel.org, Frank Li <Frank.Li@kernel.org>, iommu@lists.linux.dev, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, Lukasz Luba <lukasz.luba@arm.com>, 
+	Jassi Brar <jassisinghbrar@gmail.com>, Georgi Djakov <djakov@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	Amit Kucheria <amitk@kernel.org>, linux-pm@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>
+Subject: Re: [PATCH v2 12/22] dt-bindings: soc: qcom: qcom,pmic-glink:
+ document Camano compatible
+Message-ID: <20261218-quizzical-muskox-of-tranquility-50c2f2@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-12-05cf157bf454@inferno0230.in>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-aries-pinctrl-v2-1-73445c27e3f6@yahoo.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-12-05cf157bf454@inferno0230.in>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,19 +94,14 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sun, 13 Dec 2026 22:20:39 +0530, Venkat Yadlapati wrote:
-> The MT6983 (Dimensity 9000) pin controller has the same register layout
-> as the MT6895 one: the same thirteen IO configuration groups and five
-> EINT blocks, with the same names, and the same pin configuration
-> properties.
+On Mon, 14 Dec 2026 11:06:30 +0000, Aditya Choudhury wrote:
+> Document the Camano compatible used to describe the pmic glink on this
+> SoC.
 > 
-> Add its compatible to the MT6895 binding. The MT6983 has fewer GPIOs,
-> 234 plus 11 virtual EINT pins, so limit its gpio-line-names to 245.
-> 
-> Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 > ---
->  .../bindings/pinctrl/mediatek,mt6895-pinctrl.yaml   | 21 +++++++++++++++++----
->  1 file changed, 17 insertions(+), 4 deletions(-)
+>  Documentation/devicetree/bindings/soc/qcom/qcom,pmic-glink.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
