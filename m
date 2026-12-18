@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCC60606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D471606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oqU7ibyf;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=LaekEtiv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BLU6p7Y2;
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=LYm/2yTT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Omdsuo1R5XSyAIraimZ6AdB2lZ8KGNlAqTetF2RD8Pc=; b=oqU7ibyfUloozl
-	gggAg3V/KzQUHFgbWk4YUPtSdt6T2KSRXK9bM8/N3JQAzUU//kYCpn9pCSSeKkKXtdaQVCjI/M884
-	Re4yx6fnEHreIgvHVHjqkzDp06Epaes7XUxkvvBfSpkYCA8dKxFaM3KfEzLVsSsnnJWvpSZzpjEEY
-	sn/oylOmKk49SyNHTKgKx9wWyg5oneOcniMpdBvuCJkmxPKaKTGIsKIB7tb+B8K5FUaO6eqHTLq6D
-	Mty+LiQgv728BPtuSAqFkYTpIB2vR3i7ZcI08ujhL22LT7xAEk6WGi7G5mR3RX2ACQV5my/7Q4GgH
-	0mdtU0PSfD/0azvtxskw==;
+	List-Owner; bh=eeXxs2yttyCoLbZ90Kff5tTXiE34q5+CYcD+3x6Si2Y=; b=BLU6p7Y2y4zKks
+	+qIyOdoUhzU88wtntoAswvs76IuBfdyzsI9b2VTZUQGqvrEGQGIAWf5p9sf313ZfTp+Um3kMoIoTk
+	DlJz1upDjbHoGnlaQwe3g4Jl9/RJSJwo/qmjfVShjZHG2Tavi09iM81nxa9DwQHpZR1YcSMDFE6ZX
+	daXMtD3bwLEXeNiNbK/XwE5tIIfTTTZ55fZVreq+64gzEL+/ZKIGf2qU2AJEsP1JJQGNidUrYXfpC
+	eTh5xOOHm3hKTw+TbwhT0VKzCDts3t6rxSKW7xWHcanoNIzhk8StAIktATID5u8wjRTtMsdQipzBv
+	1ovJ25lPKDCqHr1PuJug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW33-000000028uF-2362;
-	Fri, 18 Dec 2026 11:22:53 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xeW34-000000028vQ-0p85;
+	Fri, 18 Dec 2026 11:22:54 +0000
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeW1m-000000028d0-3aZW
+	id 1xeW1s-000000028fY-3zvw
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 11:21:47 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4ebc89fc808so1227747f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 03:21:34 -0800 (PST)
+	Fri, 18 Dec 2026 11:21:49 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so1433764f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 03:21:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1797592893; x=1798197693; darn=lists.infradead.org;
+        d=pereq.eu; s=google; t=1797592899; x=1798197699; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Omdsuo1R5XSyAIraimZ6AdB2lZ8KGNlAqTetF2RD8Pc=;
-        b=LaekEtivygdobXDU7JEFe4+qeYOI7V2aXdbA51dl/JcgVgLM9mhGVF+7SBpZ2KxinK
-         uN9svT8UJ5rrVWdbiH7Qlx/HqPV0izu6K9wepmbMymatBb15eVvHNrPKpKxdrSewypYr
-         Bq/2LvFqfQ/+byh3zQGKPu3VpbmyKn5N3MMfIw5plAyGf5OHAOFjY28/2EH+MFg2bq5/
-         33LmP1j26iyoUlJk18GmkRDojbNS1l+zXE9f3ibk8I98XIJN1jESvM9myTtrPHrhXbRe
-         /Yw+YkZMYaVHUMnjIPjuwmRTzKdAIh2X39s/yssSpPWjkWssAM0fQ+aeIUHZTN1jwCp7
-         OLIA==
+        bh=eeXxs2yttyCoLbZ90Kff5tTXiE34q5+CYcD+3x6Si2Y=;
+        b=LYm/2yTTRfrz8ScWhx9+RBL6Of6m+9E4w3AuupNTSerJebim2NVHmf+eUnyp62jRHI
+         dfAm35nNLfN5lJVONXJO04/vgPz7lWqiuL5xulxB5ViXaiouPpF36u6p3b5sJErMYEuE
+         YvSYfEbWnCMe7tAoAK8ETw9LPhdOIMvFohpGwiaLOMv/OKkD1tBo5VOHp9rRm4c8pBmq
+         g5LriVwMXTfzzXn44nbH/6FKVBG6+tDTvspTz+mScK4oB/nFWW6irPJjL1bWun1urTKi
+         jkTFmr+MB+0ViZfU/Xy5wRWtbQ7i9hxu+K04Z0gRcY8IIM6xXTRjgvRwOA31aebWer7A
+         /4aA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797592893; x=1798197693;
+        d=1e100.net; s=20260707; t=1797592899; x=1798197699;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Omdsuo1R5XSyAIraimZ6AdB2lZ8KGNlAqTetF2RD8Pc=;
-        b=JX6QCO1ac4g7js17q6AkW9DDJki5+dSt3qo2PJWKN1KTRtDIcyRgiNCztKW8ve4Wx6
-         DYSFDOKw4olISNH8jqM9X1AgP2jGREaLxpg+yZbhI2Wjdu+XbG3Dm8Weitf4lFXsY3iz
-         AWOw7IuWeOnqgpMr2qb6vfYA9xHXxX2yzi60VIGgGjlQQc0xF8Xj5hWySuuCYnNUBgyz
-         ACmIlYZ4h1hjXo6pWmoaaffhBe/44ogV3sKWhg7Ai1A/UV9MWZNKPQZ/eE0gJXxJ0aOm
-         zZrw5pcpLz5GFopuG9xTyXQFJguzbUCBhcSdiITsT8eYtwP7G9JFqHTVHV60M11vewQ0
-         +Ttw==
-X-Forwarded-Encrypted: i=1; AL+hErEwe9WPK6m/EfRxG1g6FVfyFqj6cyTD1uFCxZ7mROawa3a2bm7Rj0MEM3UcWWO5qBR9Vgil+D1OGZJEn0y033zG@lists.infradead.org
-X-Gm-Message-State: AB4q+uHSIfsTfDe9vWcdtMQvCh9gC32/hCCZmG9DWQiTTO4o/b2YiEL0
-	tEhM+oOoHVHAeSlxQ4ZpjIhxvCvUIcSonrfda9b4rl+y5dnZdd+SIsCfYx8r4cxstg4=
-X-Gm-Gg: AZFdTZfxf1cjisPaionLuJJrIK+vGuM5lRXSFEQbZ49U0asOEeAJ+NUskUZTc2k6w9e
-	ibiwPSwkcopqKty40gsEjBC2EBkhECkwhi74dSaoDQDBgYq4Bnv56jB9T1z9mT/mptCET0D84KO
-	LZ+y5XVX0g66suTGsGDCW1mzFx7spP8QhwmplmrojmM2sFH5BdB//wSbcF+kffoYLctowDh+h/j
-	RH33sGLPe/XlKXYVzjt3aW4/8bnOfvYActBP9CIHtpxKhpMy8kWSydUz8W7eHLfHlwVUMJcRL9n
-	lp2mNSTfcfmAWG1kcbe2fAKpTFR9NDzb0PIzdWFBvuRBQfD7w9t4oYkehhzDfeDwutav8MGlszq
-	kjDWqifjl7wZ+TkiNjvQAiYpHN4PmJ0MDkUhRjJKrXRTo12HJZ/bckYbxXVexa66PUSx75UXDS0
-	WRIhooNH54jZ5T8QAQvEIE0wQfvrT2qMij24WNFnRIZrybOvy9nY2WnYnzrs5fiWK61KZ+w5cLA
-	0kXnzypWfcwkXyAZoZ60dom+Ol43PKg8T/lBb2g57T25PwcwyKvHQYdLTIsA3qtqnoRgTIaE3yW
-	9T6ShU5Yh+qejrq5LaHeC8fFnuK6aMSZmtxUwKbGQQ==
-X-Received: by 2002:a05:6000:2307:b0:4ed:b3d4:4b4c with SMTP id ffacd0b85a97d-4edb3d44bdbmr1980497f8f.5.1797592892799;
-        Fri, 18 Dec 2026 03:21:32 -0800 (PST)
+        bh=eeXxs2yttyCoLbZ90Kff5tTXiE34q5+CYcD+3x6Si2Y=;
+        b=A+QoyN1Dce5IjOGcs9bc1O+lirGpXKZh9K6rH/o6wJtbFUSGJXerRvGRO3ZCqm1YJt
+         1vp0/KRHpQekUtTWbo3cSPzRsa1g6OuzSHHamEgOHxmqx/BJeudKVbUtCAbx49t0MmjD
+         3oCcv7kT9G4Yz13/c8RTtYgWSTQ2/nPZnr7f+rvEgj+gJb/s/GiftQdHn+lpcVxRRMw3
+         m/gY6ZmRI2PCMJc1TFZOrenz5ggbDqNIBTK3acBCw0n9UUCQtolSXzuDBlRL+rAUBrkS
+         Zcw0P/3vWHK73uL58rzM7t4NBWlPt3HoFsxss+Wq7AZqKP5rOHm8PFLIuyR8SNbxlvmv
+         Wzeg==
+X-Forwarded-Encrypted: i=1; AL+hErGpQyq/9/j0gYTRejMtgjQ8Fv+DrWU3LPnhwUOnM4OMFaF2rO0BtYDciebZfzJa7o6GEGQ9qr7jCtutF1Y/seYs@lists.infradead.org
+X-Gm-Message-State: AB4q+uH/PE3+ZYII2rhQdAjrkiwjqqOI0dxnuxPpnjfp5IRlInfNKbj1
+	Eenx1xO/CW/3ygX7+hsHTA/MKXKWrXk3ByBcro9U6b400hNNULaCgeeu3jSKUlPlcQg=
+X-Gm-Gg: AZFdTZcsp6dGX9ytq1i9gvu0zniXKOC4BSdBV3TreIYGplFmAVxV2ATniq6PdPSkH1i
+	RaF01VurqO32F3JHRFlOGjeJZE9bFnA9cUX7wGQNfKSNHPjRuKuTpTOAt0fD7eI2irrU//3NDgM
+	vm9zTi6MCs9wb/2bOrQSNtBrM/mq5FFKSx/ZQjn67gMj6dhiGFHCrCxtIx3DyecV6HQPSPzSTEd
+	cGtMYXMUi0BBSAVOUirhrMYIA+/ay8d4BBpy8BDdMy6vZ2h2ABnnuemOo09Kiqc+I1obRRUz9CA
+	ZVkpNIGdESsmIa+5SNaaDZt0fpyCVO64dc2FiF0eQKLseSKUrUkPWeDxK1XQ+2tY+NGaD14VEBw
+	l7i/AeNUxn/8wk0h4yARigw+UVNaLRETWQWjviXsT54MWpE5yVDG/Ty6Xp9L4biakckkdWVPI8X
+	kKN/+SP4NejyVc6JzdM12PXVeGCY6qIAZvKAeqRz5yCm+upj/0BScQDcEt5kfLceVEO/MNNNQGU
+	6BdDA6XWE/jQpPhXBlieh8iV7tmirp1X214OAEQrTfwTRDaRb/Wo12aSh1QE+mBRaaWtC6Hozoi
+	6UeNVM9KHX2meeAKea1h+He6aYzw8den87IROH3PPiMhc0N4eTVW8legkgVURy8=
+X-Received: by 2002:a05:6000:45ca:b0:4ec:278:9e1f with SMTP id ffacd0b85a97d-4ec1df53df8mr6600235f8f.12.1797592898865;
+        Fri, 18 Dec 2026 03:21:38 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:2be5:31ba:2a22:f6a6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb6d1e21fbsm14758960f8f.47.2026.12.18.03.21.31
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eba2ea9c6asm12308885f8f.18.2026.12.18.03.21.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 03:21:32 -0800 (PST)
+        Fri, 18 Dec 2026 03:21:38 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Fri, 18 Dec 2026 14:21:04 +0300
-Subject: [PATCH 2/5] KVM: arm64: vgic: Don't lower max_vcpus when
- kvm_vgic_create() fails
+Date: Fri, 18 Dec 2026 14:21:06 +0300
+Subject: [PATCH 4/5] KVM: arm64: selftests: Update the mixed REDIST_REGION
+ and REDIST test
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-vgic-setup-v1-2-b4fac7ab895f@pereq.eu>
+Message-Id: <20261218-vgic-setup-v1-4-b4fac7ab895f@pereq.eu>
 References: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 In-Reply-To: <20261218-vgic-setup-v1-0-b4fac7ab895f@pereq.eu>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, 
@@ -102,8 +102,9 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_032137_514066_C7578165 
-X-CRM114-Status: GOOD (  14.02  )
+X-CRM114-CacheID: sfid-20261218_032141_646778_F3ACDD75 
+X-CRM114-Status: UNSURE (   9.97  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,80 +124,34 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kvm_vgic_create() function updates kvm->max_vcpus at the start
-of the function but doesn't reset it back to the original value on
-any error paths.
+This selftest checks for bugs where we mix the old
+KVM_VGIC_V3_ADDR_TYPE_REDIST and new KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION
+redistributors.  It registers a REDIST region first followed by a
+REDIST_REGION, but it uses index 0, which is rejected by the index check,
+not the mixing check.  Add a REDIST_REGION with index 1.
 
-I'm going to go out on a limb here and say that I suspect most VMMs
-will give up if KVM_CREATE_DEVICE fails instead of continuing to try
-use the bogus VM.  Thus, this has very limited impact on real life.
-However our internal model is a special kind of stupid and will keep
-doing stuff.  ;)
-
-Delay setting the ->max_vcpus until the end of the function.
-
-Fixes: 3caa2d8c3b2d ("arm/arm64: KVM: make the maximum number of vCPUs a per-VM value")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
 ---
- arch/arm64/kvm/vgic/vgic-init.c | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ tools/testing/selftests/kvm/arm64/vgic_init.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-init.c b/arch/arm64/kvm/vgic/vgic-init.c
-index 7050e274b742..4af558a20751 100644
---- a/arch/arm64/kvm/vgic/vgic-init.c
-+++ b/arch/arm64/kvm/vgic/vgic-init.c
-@@ -72,6 +72,7 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
- {
- 	struct kvm_vcpu *vcpu;
- 	unsigned long i;
-+	int max_vcpus;
- 	int ret;
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_init.c b/tools/testing/selftests/kvm/arm64/vgic_init.c
+index 5752ddedbaf8..fbf79032d619 100644
+--- a/tools/testing/selftests/kvm/arm64/vgic_init.c
++++ b/tools/testing/selftests/kvm/arm64/vgic_init.c
+@@ -237,6 +237,12 @@ static void subtest_dist_rdist(struct vm_gic *v)
+ 					    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
+ 		TEST_ASSERT(ret && errno == EINVAL,
+ 			    "attempt to mix GICv3 REDIST and REDIST_REGION");
++
++		addr = REDIST_REGION_ATTR_ADDR(NR_VCPUS, 0x100000, 0, 1);
++		ret = __kvm_device_attr_set(v->gic_fd, KVM_DEV_ARM_VGIC_GRP_ADDR,
++					    KVM_VGIC_V3_ADDR_TYPE_REDIST_REGION, &addr);
++		TEST_ASSERT(ret && errno == EINVAL,
++			    "attempt to mix GICv3 REDIST and REDIST_REGION index 1");
+ 	}
  
  	/*
-@@ -130,15 +131,16 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
- 		goto out_unlock;
- 	ret = 0;
- 
-+	max_vcpus = kvm->max_vcpus;
- 	switch (type) {
- 	case KVM_DEV_TYPE_ARM_VGIC_V2:
--		kvm->max_vcpus = VGIC_V2_MAX_CPUS;
-+		max_vcpus = VGIC_V2_MAX_CPUS;
- 		break;
- 	case KVM_DEV_TYPE_ARM_VGIC_V3:
--		kvm->max_vcpus = VGIC_V3_MAX_CPUS;
-+		max_vcpus = VGIC_V3_MAX_CPUS;
- 		break;
- 	case KVM_DEV_TYPE_ARM_VGIC_V5:
--		kvm->max_vcpus = kvm_vgic_global_state.max_gicv5_vcpus;
-+		max_vcpus = kvm_vgic_global_state.max_gicv5_vcpus;
- 		break;
- 	}
- 
-@@ -149,13 +151,13 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
- 	 * creates them.
- 	 */
- 	kvm_for_each_vcpu(i, vcpu, kvm) {
--		if (vcpu->vcpu_id >= kvm->max_vcpus) {
-+		if (vcpu->vcpu_id >= max_vcpus) {
- 			ret = -E2BIG;
- 			goto out_unlock;
- 		}
- 	}
- 
--	if (atomic_read(&kvm->online_vcpus) > kvm->max_vcpus) {
-+	if (atomic_read(&kvm->online_vcpus) > max_vcpus) {
- 		ret = -E2BIG;
- 		goto out_unlock;
- 	}
-@@ -219,6 +221,7 @@ int kvm_vgic_create(struct kvm *kvm, u32 type)
- 		kvm_timer_init_vm(kvm);
- 	}
- 
-+	kvm->max_vcpus = max_vcpus;
- 	goto out_unlock;
- 
- out_free_private_irqs:
 
 -- 
 2.53.0
