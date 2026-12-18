@@ -2,115 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD887606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 18:46:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC5D606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 18:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ij8646Wi;
-	dkim=fail reason="signature verification failed" (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=k1HSVaGj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W8Yt0SIS;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vzxlGcva
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	In-Reply-To:Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=on/P2y0P2uSAETY1psYak54A6Sih9jGNhtLy+S9uBaI=; b=ij8646Wibn3kok
-	6k2exPH8MFDk9hc+lQd5WcXVIaX8MAAFoi5hZqFKWP050/b5OO7IITlHxDcFgUoqyPuyDKx493ooi
-	sSeOwoe9mxVpmR3O4rTWBpwsSO1FYLupKlWBzuWuFKPtSY/EvhKX4ytwLpkKqUioUcsR6v7ywFlGc
-	53OrdicG+CJ330CK5tVCANGlYyycn4ut/5rA4qaEb1xIToFiLsv4Md4UEtZV2jFYHgyaecDysCS1Q
-	Lo4Fsg8i6q1zevLP4u3sq3zByaIQbKhEjU5jK6qJ4FrtNGQEznyYWq+Q8pPV024JQvqzdgws0gurx
-	Vk8oAOnFh9wKTNAsNyAw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
+	From:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=frQ/meRpKvePV6eO4IXo9aZXkU9Rd3BmgB7oe4an+wc=; b=W8Yt0SISPB8KsgHByAnvMuYzNs
+	HFjkoyy/NoKz0TVCZg42aac0e9VStpeRqrSt+JoqGzx6opTCTcSfZDnAt4UqA0xGIwSnFPO2Kjdya
+	WqucGpUTErNJ7T7/Zo0kj7+/1NMFWSEkFzhnLZ9NLKIdUaqQSOMcF+QcvWbs3ixAJu4ILjxl2AgAA
+	eMKxc1XMVaJZwcqRsraTEyfWtp2TDoatuSgI8Dx7dZ7PtJWlg5nQZotOKtufAczE6xAp/7vzstfo1
+	A8osTfvLCHAHmgZ5B/abkOXcXEXZp/vTOCIH+GTgUW9LvmMg8NZqfg8OVKl+pYEQdMeLaACpr7VLJ
+	kJpuLojw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecyX-00000003QmB-2yPD;
-	Fri, 18 Dec 2026 18:46:41 +0000
-Received: from mail.alien8.de ([65.109.113.108])
+	id 1xed0a-00000003R6u-3wYe;
+	Fri, 18 Dec 2026 18:48:48 +0000
+Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecyU-00000003QlP-2f0g
+	id 1xed0X-00000003R68-2dbM
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 18:46:40 +0000
-Received: from localhost (localhost.localdomain [127.0.0.1])
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id BB71A40E00C2;
-	Fri, 18 Dec 2026 18:46:35 +0000 (UTC)
-X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
-Received: from mail.alien8.de ([127.0.0.1])
-	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10026)
-	with ESMTP id kz_bqBqb6V_i; Fri, 18 Dec 2026 18:46:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
-	t=1797619592; bh=YhXQh4C3ups0WAttcX/G1osdpeoHG3FxzNZPQ1tWEng=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=k1HSVaGjWBI58CYBpaPs/Y21aX0qEXbBNeoCeHT5F3Lc5GfDL9YE1InTEuLRtj/Lf
-	 iuIxcFOvLvAom6HvlUqz0iXMnvp9LbCMaeK5uWxLPMs1jhTwWGpjdMrazPKGNCx2J9
-	 YvyY03snNcY9CbF1aFCGspUfqgudGj8ehPtifZkj9rjM/DqGmCBl5jK1M4Lr2AxIDU
-	 tgPiyP+Tm061LSHKh3ZToIRAHkQhGwahx4JPGX9lpFT88bO3t1sMM3NRXCX7jGwmN2
-	 sTMw6OEFEEhxuLk6eSdhiFFw3Gj5fXPaLTT+jgqOlC1EezrXHw6RodgHLfI7XJ2swW
-	 GrlIKKRQKwp6JOoQr4NQE5FhZcDHdd/dAvDm59llCJcQtaIJbfC7xAoLyWjGZUaUXw
-	 YV466U7d+EpaPo/gwCr808Fs8G9aJWj+YgArA5yzsdoWhIHOTjCYeVkTGPjb/P0kms
-	 16y88yJ1QdDW9WHKIcnHOCC45PckLnThE7wzX1gX7merXqNQndNPgCnI9ynlZ1mx45
-	 Ys/lUyoi6DVfveIdIflY7ic/ASIJy4Y/S5OqTCzy9cwv0sjXxAIprSKzg81la/XfQ7
-	 gBAsk7mvt79kXKlHPL02WnQ9TnOLWaeJrGwXqHH/rIaolB7VFJ4oEbYh3C6rviLRWk
-	 Lth1qBlTa7PUVA6H9pyTrHWs=
-Received: from stx.tnic (unknown [IPv6:2600:1700:38ca:c00::1b])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature ECDSA (P-256) server-digest SHA256)
-	(No client certificate requested)
-	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTPSA id 9AA2540E01B4;
-	Fri, 18 Dec 2026 18:45:48 +0000 (UTC)
-Date: Fri, 18 Dec 2026 10:45:45 -0800
-From: Borislav Petkov <bp@alien8.de>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
-	Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
+	Fri, 18 Dec 2026 18:48:47 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=pNR3ELccF+lO5ySS2GY/+IJEKhX70I4q/pybQjJN3Oe+LwsYnRCh+CXIO+RsNp19sJv62p3JDT+gFChlGFJarhrDNks5/9wFVb9NWMT2zEkv09UBdA9qt0kiZ2PBstL9nQnEkxLgB0Oss2B4Qz0JlPK8omQ5CFZWj/3RShY71b0yedfYZSG3Yl61WcyqcNcPScZmgS7Ni++SXj8vxtuZApbC0+mwc6gqEUgxx6z7sZ5O+aopUN/iIe/dAU9+F5Ew1kC9jSMTOFxh04zEQKq7NLEDpq2ezue3uUcsUd8M5XeM1qhekp4QML7rs4n198sQ5KepvNOd5NNketJgyk8s2g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=frQ/meRpKvePV6eO4IXo9aZXkU9Rd3BmgB7oe4an+wc=;
+ b=Do9E2dXudz2egeNCZ3mPDSMY7IlwMrmloK4c4Ed80Z+QIkSfh/wNX76NJKzJNU8hR/Dq+imZZda0j1BDqAn/AHph3VuZh+fIbjcSLZgrw72mh/Bns1NTKlo8kaJy83rfUKs+KhQY3t4JZ6ILWhNrNVCwaXKg8TTN06Q0Jr2v1iW2TqjnptklqRqs5ebWSii9gXfPMC5YuPpwf+VQ6LT8VzcITHe8a/hXUGbsmaqMtNkqISsBMAjotv3bKCjC4X484rRMTFIQvvR+zf1V+th1AidqFa57n8vc2dq/mP7UHwLgQuBz/8OMZSYkDDu0Pq8D5uBhgkBUkHqZuYK5rZHSDg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=frQ/meRpKvePV6eO4IXo9aZXkU9Rd3BmgB7oe4an+wc=;
+ b=vzxlGcvaK8VMwvOqi/z/aOxpPXBc4LgUcXgT6BYtTBdgarh+FcBMpVa3iAoVLS75RwZeSVYaZ9R3VBuP2uUJLq+tk7CgWePss/XWMdQqz4icKx3PTBjTq7Nu29qBgxmoyVrQJmVIkQjQsac+s1TRX/0NULC5diH7BS92suOs9rg=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by DS0PR12MB8502.namprd12.prod.outlook.com (2603:10b6:8:15b::16) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 18:48:37 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 18:48:37 +0000
+Message-ID: <7190b9fd-b47c-430f-96fc-8c39f28324ea@amd.com>
+Date: Fri, 18 Dec 2026 12:48:33 -0600
+User-Agent: Mozilla Thunderbird
+From: Babu Moger <babu.moger@amd.com>
+Subject: Re: [PATCH v8 03/20] x86/resctrl: Add PLZA MSR definition and field
+ layout
+To: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com,
+ bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
+ fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
+ ewanhai-oc@zhaoxin.com, nikunj@amd.com,
+ ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
+ peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
+ kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
+ darwi@linutronix.de, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ eranian@google.com, peternewman@google.com
+References: <cover.1797449633.git.babu.moger@amd.com>
+ <5fd23f0fc64a286df3ce12a0a53adb8e2cb32b6f.1797449633.git.babu.moger@amd.com>
+Content-Language: en-US
+In-Reply-To: <5fd23f0fc64a286df3ce12a0a53adb8e2cb32b6f.1797449633.git.babu.moger@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DS1PR07CA0027.namprd07.prod.outlook.com
+ (2603:10b6:8:44d::15) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <yq5a4iccjt8z.fsf@kernel.org>
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|DS0PR12MB8502:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1e502baf-8fe5-4cb8-9da7-08df5d378670
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|18002099003|22082099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|56012099006|4143699003|11063799006|3023799007;
+X-Microsoft-Antispam-Message-Info: QBjAuh+8Ywl8dMNeM50pQCyUfzFs1J2biVeu+Tvr6GIe2capFhGnsI5WNzKJCkeAGq4FsI1dDLZgWi6jGxJvfs3biHie7XD28tezHyoHFGVoOdTWaUUO2p3CowL8imoTB/cWDD6M/zzInKkJfV40NwKnkFdBYL7eoyx2LAL0Mgx2mNRYaj41PNOT5nj87rFwXLcDd5hY4KLciird1sc2m1laSQ7PZgIM2jTYLGEhmwHpwPsr/9CYcExFucQlmbJQGIEFot0Oe+lhQhfLGOyaUS6K/VU81E/Q+eJ2VG4NS3lMVyy3WnyGZjYlJM+6ZlhYkXO1wHt+/UKw0UlGUUYolWR0Zr0puyv1b6pM8IZbuftt1z70u+xJ27SUp5UwqfpuiLIlwsgttL3q2blz+Wk0AsKG7GLgJGkCea8SJ7DOYCIIie+KJtWXAjagp6VovaHMz5pgSkT4j2Yl3Lc3HB0yU7bP/nw5//lbFBhEDHpDKBnlueX7kKdGj84XOd5GoDOqwmvlIPMyF4FvxotpGHNYjM6hZaU4pRRVqn4xtsPYANpPWQuXWV9DKptDCXgGwkerZ2SDljeltj0ggy12gwNkPHnjcaAVuml9L7I34unQ8bA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnBGRmlpL2FzTHYvYUsyQlRPZDN6ZE56emhtWGhGSzdCU2s2VWNINE9GMnJG?=
+ =?utf-8?B?elFDbmNqNnZQNnlGSVZsbW14RXlady82a2pyRmlvV1BwYm5ZUnhhVEplMm9p?=
+ =?utf-8?B?UHd6SWtIaG1nYkd2ZHBxRXYyU1JXSEhpSE5tZWNwMHJ3ejdKanR1MmxvaVZo?=
+ =?utf-8?B?bXRmSllQb2RYSkV2OVdrU0V6VG53TmlCeTltdXJRcUJpSmR3RDNMSWFWcHVF?=
+ =?utf-8?B?Yk5TbS9zRVdyanZzVUF2ZTV1TW1hOUhWOEJjWkdCVHVLMWRuMXBPNHdobHhp?=
+ =?utf-8?B?VWlxYjQ5Zit0bGNKZ3pkOEsrakR2ZG9wTFFrOUU3MTFSOEthQjhoay9PWHhk?=
+ =?utf-8?B?UEROSXVodnhvd3FSTllJLzUvclM3ejJZSE1Sd3Jxd0lTRzd6RklZWVpPUE1x?=
+ =?utf-8?B?UWE4NU1tNDlWMGkvV1ZpVnN3cDdPYWV1TGcwVG4xaVNwYjYrWlRBTllneklC?=
+ =?utf-8?B?ak1HT0FjUFBnOVJyRnpVcEpYRXJkL3VGTnljY0lsM3YxTXBhekllNXNHaTlT?=
+ =?utf-8?B?enJ5N2dCMHVYMWEvbnRLYVBQN01TL2puREg4TVUvY1p0bUdPSURhWTJWWmNI?=
+ =?utf-8?B?cmtRcGpmVkR1TkxtSzEvUldjL0tzUURCWEU1RW85bkVHaGNCeEg1Z3ZiY3dn?=
+ =?utf-8?B?Q2J2cDBsMFZDdk5pbXR1Sk94QzlYYnBkRWtORm5wZHczZ0dkK1dIRDUzNjJq?=
+ =?utf-8?B?OW9TaEpEYTIzSWVhdjdqTit6MnRBRm5EdzJBM1FrcDR5eFd5aUJteEw5TThP?=
+ =?utf-8?B?ZE0yVTdFVWVpeDAzRStPdmxOMnM1eTk0R2ZUUzBFbENkTFYwTy9pREpkcXpo?=
+ =?utf-8?B?VTRNR0d3M3dTU1B1YWJsbDFuSDFwRDNGd1F2bElsbnJEZzMwQzRFalJoOWI0?=
+ =?utf-8?B?YnREQmRXN0I0Ymo5RXdXTGVoY1dGMGF3TGFIRkdmTEwvZU5ZU2NJcHh4NUJt?=
+ =?utf-8?B?SUxicWpFUmRqbEFZQkFDUm0vM1QzazNBK3RnazJUL0hsclBGY0VIVGovV3lt?=
+ =?utf-8?B?QWlpOVV0OUZlZVovN0cwMXFTYTRUemNJSk1udkY3N01zUmZGeG5aYTREc2VW?=
+ =?utf-8?B?VDVjZnZIMC9jZng4T2IxRi9ZakF4VGtyZjBxUEI4Y3dadStnK2VtZGRLMWtL?=
+ =?utf-8?B?MWZsQlFhZi8yWFk2bTM0VW1BV05reXFxUzlBdG43L2FDUDhpV0R3MEJ0MDI4?=
+ =?utf-8?B?Z3ZyRDhOVnp3UTZhWE1KT0RaazI4YjlELytMMjFwMmMwaDFRS01MWFlQMC9V?=
+ =?utf-8?B?b2orVmY1Y3JMdTFVRU1XbUlVMjU5UUQxR2xCVGJqOEdmOG8yQTUweG5zL25H?=
+ =?utf-8?B?WGFRakJIdTM5K2tPUXJzM0hzSEhXMkRLenFCNmJ4STJ6TXpTOTk3cTVjVEtO?=
+ =?utf-8?B?cjFRSExiQkdpd0o2bXBGRmFXL2o2STN2K3pPNGxFTUN0TGk5SU5DSGhQUEcz?=
+ =?utf-8?B?eDZFbVJhSnYwRyszVXpaWFRsK3lnWUZTc01idmJwMEx5TGYvSVJCTUZkZlY3?=
+ =?utf-8?B?SXdiaDkzUEUyOStZTDBlT3piTXc2eHJWdStkc2tZMlpDWi92WG50cGRZQ01C?=
+ =?utf-8?B?VXdlaktYclJ0bmRObzhhSHJxVlpWdk0yNDBCZHpNTDRydVB1WjF4M0tMZlJE?=
+ =?utf-8?B?QytVeGVZQ3V5NFFKeW5ROFRyVUt2L0lQM0Jyb3pCQjVwYy9qOXlRakRsWFFV?=
+ =?utf-8?B?ZGZ3VmxlVStlVURDOXJuWTY1MlVFMHFscnRsd0FrMFZYWkhhM3Qvb2trMy9D?=
+ =?utf-8?B?cjI5SzZOTXdYN2VKcHVuWDZON3hJTXpZUWZYRUl5REpxWmh2ZVg5VkNkaWtL?=
+ =?utf-8?B?dnRKQlg2ZUU4TEp2a1JlWTNuTUVhNEpBbjR2bzBVOHpIQ3IrVDI3Q1NVWGJH?=
+ =?utf-8?B?UzMwRUN3T0prV3U1MGNyWlpzU21yVEJMNWF4YW1HNEoxd0dzd2V3ck9Kc3dQ?=
+ =?utf-8?B?RXhSOFp2ZmUzRzVMZHU4d2FwZGRia1BXb0JHRTdJSFdlK0wvUWZyNFBFcjBF?=
+ =?utf-8?B?NGF4MVhWbGhZWllQRFpQOG96OVJqclFrbmZQY2lnL29hWGE1dmtPcEhVZVlm?=
+ =?utf-8?B?ZnJFT1NGK3UxMnVjeVE2MmJrM2JIcDVRUlpaWGdYMC81U2UxNzloU0FCbVJJ?=
+ =?utf-8?B?ODl2WVBEM1ZiaEhxREQ5anpwM1czUmkwa0pyekVKelN3ZjJoNGMyRTg5QUFQ?=
+ =?utf-8?B?Z3Y2T2JkeFppOURlR1BLbUYyM3dTbG1LMDJsdFdSdmt5eTUxcTY3YkZJV2lo?=
+ =?utf-8?B?MkZMM2RGVGhlRHcvNW1Xd3ZqcFpYbnU3UUpuVlVJeGp6U3k4QitVVGhQVXFV?=
+ =?utf-8?Q?Anzr61O1YDmvW1t7V6?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e502baf-8fe5-4cb8-9da7-08df5d378670
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:48:37.1926
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: k3nVPxImKialn4Lk54fklRk3EQWdXxC/1XD/whkHy8JJupYhHYPQfPv0XZLRogLm
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8502
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_104638_862245_95853192 
-X-CRM114-Status: UNSURE (   8.42  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.7 (-)
+X-CRM114-CacheID: sfid-20261218_104845_757456_38CD6398 
+X-CRM114-Status: GOOD (  28.82  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,31 +160,203 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
-> By =E2=80=9CCoCo firmware stack=E2=80=9D, I meant the entity that assis=
-ts with the
-> private-to-shared conversion.
 
-No entity like that on SEV. Only for some special handling.
+On 12/16/26 13:33, Babu Moger wrote:
+> Privilege Level Zero Association (PLZA) enables a CPU to use a different
+> CLOSID and/or RMID when executing in kernel mode than those used in user
+> mode.
+> 
+> PLZA is programmed per-CPU through MSR_AMD64_PQR_PLZA_ASSOC, which contains
+> the kernel mode CLOSID and RMID, an enable bit for each, and a bit that
+> enables PLZA on the CPU. All fields except the PLZA enable bit must be
+> programmed identically on every CPU in a domain.
+> 
+> Make the register and its field layout available in preparation for resctrl
+> support of PLZA.
+> 
+> Signed-off-by: Babu Moger <babu.moger@amd.com>
+> ---
+> v8: Rename MSR_IA32_PQR_PLZA_ASSOC to MSR_AMD64_PQR_PLZA_ASSOC and all its
+>      references.
+> 
+> v7: Updated changelog(Reinette) with minor changes.
+>      Minor code comment update.
+> 
+> v6: Updated the code comments to match general format (members first and
+>      details after).
+>      changelog update.
+> 
+> v5: Sashiko reported:
+>      https://sashiko.dev/#/patchset/cover.1783461016.git.babu.moger%40amd.com?part=3
+>      Fix the union truncate issue on 32 bit systems by using u64.
+>      Updated the changelog and code comments.
+> 
+> v4: Re-wrote the changelog and code comment.
+> 
+> v3: No code changes. Patch order changed. Improved changelog.
+> 
+> v2: No changes. Just rebasing on top of the latest tip branch.
+> ---
+>   arch/x86/include/asm/msr-index.h       |  1 +
+>   arch/x86/kernel/cpu/resctrl/internal.h | 49 ++++++++++++++++++++++++++
+>   2 files changed, 50 insertions(+)
+> 
+> diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
+> index 82182af9140f..406b5bac26f8 100644
+> --- a/arch/x86/include/asm/msr-index.h
+> +++ b/arch/x86/include/asm/msr-index.h
+> @@ -1308,6 +1308,7 @@
+>   /* - AMD: */
+>   #define MSR_AMD64_MBA_BW_BASE		0xc0000200
+>   #define MSR_AMD64_SMBA_BW_BASE		0xc0000280
+> +#define MSR_AMD64_PQR_PLZA_ASSOC	0xc00003fc
+>   #define MSR_AMD64_L3_QOS_ABMC_CFG	0xc00003fd
+>   #define MSR_AMD64_L3_QOS_EXT_CFG	0xc00003ff
+>   #define MSR_AMD64_EVT_CFG_BASE		0xc0000400
+> diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
+> index 729ba81e7c19..90f7107056b8 100644
+> --- a/arch/x86/kernel/cpu/resctrl/internal.h
+> +++ b/arch/x86/kernel/cpu/resctrl/internal.h
+> @@ -228,6 +228,55 @@ union l3_qos_abmc_cfg {
+>   	unsigned long full;
+>   };
+>   
+> +/*
+> + * Privilege Level Zero Association (PLZA) is configured via
+> + * MSR_AMD64_PQR_PLZA_ASSOC.
+> + *
+> + * @rmid		: RMID programmed for PLZA.
+> + * @reserved1		: Reserved.
+> + * @rmid_en		: Enable RMID for PLZA.
+> + * @closid		: CLOSID programmed for PLZA.
+> + * @reserved2		: Reserved.
+> + * @closid_en		: Enable CLOSID for PLZA.
+> + * @reserved3		: Reserved.
+> + * @plza_en		: Enable PLZA. When enabled, PLZA applies to the
+> + *			  given CPU.
+> + *
+> + * MSR_AMD64_PQR_PLZA_ASSOC must be programmed on every CPU in a QoS
+> + * domain. Each domain supports a single PLZA CLOSID and/or RMID, and all
+> + * the fields except @plza_en must be programmed identically in a domain
+> + * to ensure consistent behavior.
+> + *
+> + * CLOSID and RMID selections are controlled independently. When PLZA is
+> + * enabled (@plza_en = 1), CPL0 uses CLOSID and RMID values from
+> + * MSR_AMD64_PQR_PLZA_ASSOC depending on the corresponding enable bits.
+> + * When PLZA is disabled (@plza_en = 0), the CLOSID and RMID are always
+> + * taken from MSR_IA32_PQR_ASSOC regardless of privilege level.
+> + *
+> + * - @rmid_en = 1: use the RMID from MSR_AMD64_PQR_PLZA_ASSOC if @plza_en = 1.
+> + * - @rmid_en = 0: use the RMID from MSR_IA32_PQR_ASSOC.
+> + * - @closid_en = 1: use the CLOSID from MSR_AMD64_PQR_PLZA_ASSOC if @plza_en = 1.
+> + * - @closid_en = 0: use the CLOSID from MSR_IA32_PQR_ASSOC.
+> + *
+> + * This allows PLZA to override only RMID, only CLOSID, or both. If both
+> + * @rmid_en and @closid_en are clear, the effective behavior is the same as
+> + * when PLZA is disabled, with RMID and CLOSID used from MSR_IA32_PQR_ASSOC
+> + * irrespective of privilege level.
+> + */
+> +union msr_pqr_plza_assoc {
+> +	struct {
+> +		u64	rmid		:12,
+> +			reserved1	:19,
+> +			rmid_en		: 1,
+> +			closid		: 4,
+> +			reserved2	:11,
+> +			closid_en	: 1,
+> +			reserved3	:15,
+> +			plza_en		: 1;
+> +	} split;
+> +	u64	full;
+> +};
+> +
+>   void rdt_ctrl_update(void *arg);
+>   
+>   int rdt_get_l3_mon_config(struct rdt_resource *r);
 
-> The connection to zeroing is that the contents seen through the shared
-> mapping need not match what the guest wrote through the private mapping=
-.
+I'm not sure if I missed these comments in earlier versions.
 
-I get the feeling you're making assumptions without looking at everyone e=
-lse
-and imposing some of your rules on them. Stop it already.
+Sashiko reported:
+https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=3
 
---=20
-Regards/Gruss,
-    Boris.
+commit 3719170a0db5ac13ad50b7c570cb1a6e59850273
+Author: Babu Moger <babu.moger@amd.com>
 
-https://people.kernel.org/tglx/notes-about-netiquette
+x86/resctrl: Add PLZA MSR definition and field layout
+
+This commit defines MSR_AMD64_PQR_PLZA_ASSOC and its bitfield layout in
+union msr_pqr_plza_assoc for AMD Privilege Level Zero Association (PLZA)
+support.
+
+> diff --git a/arch/x86/kernel/cpu/resctrl/internal.h 
+b/arch/x86/kernel/cpu/resctrl/internal.h
+> index 729ba81e7c19d..90f7107056b85 100644
+> --- a/arch/x86/kernel/cpu/resctrl/internal.h
+> +++ b/arch/x86/kernel/cpu/resctrl/internal.h
+> @@ -228,6 +228,55 @@ union l3_qos_abmc_cfg {
+
+[ ... ]
+
+> +union msr_pqr_plza_assoc {
+> +	struct {
+> +		u64	rmid		:12,
+> +			reserved1	:19,
+> +			rmid_en		: 1,
+> +			closid		: 4,
+> +			reserved2	:11,
+> +			closid_en	: 1,
+> +			reserved3	:15,
+> +			plza_en		: 1;
+> +	} split;
+> +	u64	full;
+> +};
+
+Can the 4-bit split.closid field silently truncate CLOSIDs >= 16?
+
+__rdt_get_mem_config_amd() and rdt_get_cache_alloc_cfg() enumerate
+num_closid from CPUID without capping it to 16.  On platforms where
+closids_supported() exceeds 16 (such as AMD MBA with rdt=!l3cat),
+control groups can be created with closid >= 16.
+
+When such a group is selected for kernel mode, assigning the u32 closid
+to split.closid drops the upper bits (programming CLOSID 16 as CLOSID 0)
+while resctrl reports the intended group as active.
+
+Should split.closid be widened if the MSR allows it, or should resctrl
+cap or reject CLOSIDs >= 16 when PLZA is used, similar to 84b4b620af7d
+("x86/resctrl: Correct ABMC counter ID field width")?
+
+======================================================================
+
+We know that the currently supported CLOSID and RMID widths are 4 bits 
+and 12 bits, respectively.
+
+The specification allows CLOSID and RMID widths to increase to 16 bits 
+and 32 bits, respectively.
+
+COS_WIDTH is calculated as ceil(log2(1 + CPUID 
+Fn0000_0010_EDX_x1[MAX_COS])).
+RMID_WIDTH is calculated as ceil(log2(1 + CPUID 
+Fn0000_000F_EBX_x0[MAX_RMID])).
+
+However, the MSR layout provides only 15 bits for CLOSID and 31 bits for 
+RMID.
+
+It seems the best option is to expand the CLOSID field to 15 bits and 
+the RMID field to 31 bits. I can make those changes.
+
+Should we also cap num_closid at 15 bits and num_rmid at 31 bits during 
+when enabling PLZA from arch side?
+
+Thanks,
+Babu
+
 
