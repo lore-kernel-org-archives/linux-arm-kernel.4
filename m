@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20D73606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38380606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qEU9bZU3;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=uWwTJpZe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a9z/a0+K;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DxmwtJ1D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9D6qHLbGLjHosAlvqu32u8iff4FflNOL4/LofgP1JJ4=; b=qEU9bZU3BO6ElT
-	tS3EgQ5Bno1ppjQ3W/r6oOf3TOzGx+TI3bHRW8uBoFkB0l1UKlsbVBdncZ5+Y+eRDd0cwcz/IiFbU
-	xbzfT/uni050TdzOiWHCOgNroxf8FnVjrfsXZXpCDWsKvC0NoyYiaNIFvVqzfiMhDI9JZmXNASlcm
-	nr2GfHKSfinmKM+1DEXQsHXskJtazjNaVLfPKSMYwWMGPEgNhYp9eJB3ZnkJzbggMGwZz1FgQ5PKz
-	omziuAxnMiYp0Lt1yHBiC83Zu/hrTon4pDMzUKZwbuD3vQPbiinCY9BeP7w8UfAy27zOwuqmUFt4Y
-	sB1MZ6Myc5Zt6169EY8Q==;
+	List-Owner; bh=qAjxbZOyE7TYExYELNiXXM04Q75P3Rg0OKPwOcu6xh4=; b=a9z/a0+Kh6Uk0T
+	xKESmy+it8N72S+iNTaAa19bhvibWJnC5WRa/7EbKyRzNC0MsC2yydWvpBp3A27AzDyxGZsOy9BTm
+	RXtRn5cbMtry2+v6rArTDYy5zxDNOhWiu0LEcR73hZ+f3cY8urv9MYDzfxQKcoCqm/iTcj1ngk9td
+	I4pFfAMDilZSGvloemr9SNJ8KBmQUnxcvOIIKYiTlPQRqwLBT/UCOsfX8mel+sfEgFQWTdIo/7V6f
+	EqBOFdtZsqPsWts0c7sgmw0onPcbtOY5kEqcB9QBUsfqc6G+D1CjG1f50Jas4ZzeJNZVS0ZJkB8Ax
+	2KFnYzPLO4sXNJRFRNvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUEz-00000001nVe-231N;
-	Fri, 18 Dec 2026 09:27:05 +0000
+	id 1xeUF0-00000001nXo-3U0c;
+	Fri, 18 Dec 2026 09:27:06 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUEh-00000001nHm-1ASj;
+	id 1xeUEi-00000001nJK-34Kq;
 	Fri, 18 Dec 2026 09:26:54 +0000
 Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 1D667145C;
-	Fri, 18 Dec 2026 10:23:54 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 9CD881CE5;
+	Fri, 18 Dec 2026 10:23:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797585834;
-	bh=PDCqZrsIRYFYAfOSAnr5nCVXVWBTzMIyRipy1T6meHQ=;
+	s=mail; t=1797585836;
+	bh=83tRbL9cPBVtjjlWtWjm5UxrwZeN43BI4uYdlCdGINY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=uWwTJpZeJrreOCk9nZ6Y65CB5ylzFlR++WRTlHBI0ye+a7Agja9KcYTDpuiIOVqOk
-	 mwj/0x08XSXbN/K/qxU15JS8trY0VrbME3C5iQ49Bj3svStjGgLbMf7Eh5Paay4Caz
-	 N+JWsVIl1M0vvq4LN8+GT39ZKBLTZlsR9ZmfBQ9Y=
+	b=DxmwtJ1DtJZKOmiAyj025z2FIwmUGJ/KQtItIlZq9HJi4oferAYr5wwFyvSDS0NEN
+	 IB0F9k8gP7owbjG+Jq+SNjmaWCGgalbH+fvid5C6sAwRZtse1NiixmVMGmN0IoJNe9
+	 swL0ryLmy13jBxlZguuWhIrouckVKyySHA0SLaSs=
 From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Fri, 18 Dec 2026 09:26:19 +0000
-Subject: [PATCH v2 2/7] media: v4l2-isp: Hold v4l2-isp data in central
- struct
+Date: Fri, 18 Dec 2026 09:26:21 +0000
+Subject: [PATCH v2 4/7] media: v4l2-isp: Use centrally-held data in
+ framework
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-v4l2-isp-resume-v2-2-f0b5fb6c22ca@ideasonboard.com>
+Message-Id: <20261218-v4l2-isp-resume-v2-4-f0b5fb6c22ca@ideasonboard.com>
 References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
 In-Reply-To: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
 To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
@@ -62,26 +62,26 @@ Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  Daniel Scally <dan.scally@ideasonboard.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6162;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10537;
  i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=PDCqZrsIRYFYAfOSAnr5nCVXVWBTzMIyRipy1T6meHQ=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJPxRZRwu8uJyd4usNI9PJFle2z0Nyj5/7gH3U
- cgVHdA5blCJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayT8UQAKCRDISVd6bEV1
- MvDZD/41omFGTTfpcWPAdmukXolqO9h+Ji/WI85rkOIzN6RI5OhFugHSaekJFwESjmKzztzwxp1
- E/dRlNIG2IGFSx5ZrgJTeAs5fAfyPBJJof15/6jlMiF695PHZ/IuZGG5+zMWXxAmDOQzNKGlIlt
- vBKHEjOBuZYZtB3bC50kw5OOyXZ9jHC0QWwwCcsKEl5nchLCv5me6ln+1C5PIBJPlnys1tZemUV
- gqwyb5yjn3FyhS2Bna2nbTY3wMxfJMq6bCuWxLzom5JRw7t+A5kyb0nsW53K5mzeml8y6HW5XL5
- QPoX+WIlujrtIvfm+oeTuwMFob4lumtEYwXkH5r/IeerrImTuarxJTt9Qe34zNHqUwbsknNhJ+P
- GoTsQhA3ZMejI6oBG9CAveTZPN4tD6gwusdHhZAeK9kg+da7RjKnkLXEuUdvaDfINMw+JN8ZlbY
- 0S8Nol9YNrXd9XnRRxjaNZRfnTHcpKUFpvVeGWeMNxmaf277zAZ0WE/42HEhYFn39umLRnBVFin
- ZmCOWnfF2XIxmhM/tHFcwyuduVFJDWu5H9dzq9Jm4AkyjfaK/bzKCBKDY/n4i3gLzM5oWiENpTD
- oNzEax5GdmAHACZMaZRyB8N7mhAPJFCXTVugNMWrFM79x7FhunpcKm24VE3dTyUtg7YbBgNLqa2
- IFNOBsH3rL9iWiQ==
+ bh=83tRbL9cPBVtjjlWtWjm5UxrwZeN43BI4uYdlCdGINY=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJPxR+i2yxne63LJZxdboNGViOymPwomkqWDP/
+ E6Kzfgu+laJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayT8UQAKCRDISVd6bEV1
+ MoYsEACM8xBEzqePz8yD3467fg9MaYQV3c1bCjXFd85WO/tKrZo+CNsQHvAMTdk3OFLEE/QmWrC
+ Wm9A3NOQNGkNzoGCInD2MN17MDauX2AiGWNYwlA3yv490bt7eS1dPRi0kT1QXByleq51HbBc4X3
+ akhpPqv3Iq1Aim0zyzF2kZE4CkDpVx9BLFPA6pofJZUeS2E2nsgDiupb8qOXyJTn9qenkuGJdVT
+ xX2kFeyckD6FjCqGhic6Y5dOQfRMJ0Bjd/0NyO+9yiBncKyLNoG29Q2gYihlMRV2Z1kPq/cvAYi
+ Qa5qF7hQNrqCcBMVVI2sQJSrbmWsLv73/FM4PJMsj518Y06MA3NfgTJY09+oJYaCrO006QZHZr8
+ Wx0Xt70HXskwA6KiRK2f0ODDCf8X9nGb3J0ogWCux0EGfSosdWfoM9XiaoLJwuybep8gE+bDCAd
+ 9oF+euha8uAwGg6tmslUe3IesSgzrfi6SiikS/NV925l8p3LGwvcQZMEb+P8Xiii1z/85Ip+ecW
+ MZ//ul56AySePAvjprtUkqdEaPkcW+5Cq4BPTfb3g+E8zqrI6JsYvHUs235fpR/Skrr9P1IZfGr
+ 5uRGt4YgM9/2EEP23vtCNIIu0GlbR4RF7oC1GmrotHchBPoHmkAs3cDzrhijUu1guW3bxxKWeOu
+ uameqaLj4aIv1JA==
 X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
  fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_012647_790839_73CB1688 
-X-CRM114-Status: GOOD (  23.52  )
+X-CRM114-CacheID: sfid-20261218_012652_480665_DDCE75D5 
+X-CRM114-Status: GOOD (  18.56  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,10 +101,8 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hold v4l2-isp related data in a new struct v4l2_isp to facilitate the
-easier use of driver-defined data in v4l2-isp itself. Provide a
-function to validate the driver's definition of data to make sure that
-we have everything that we need.
+Update the framework's APIs to use the centrally held data rather
+than require users to pass data in to each function call.
 
 Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
 ---
@@ -112,159 +110,230 @@ Changes in v2:
 
         - None
 ---
- drivers/media/v4l2-core/v4l2-isp.c | 41 ++++++++++++++++++++
- include/media/v4l2-isp.h           | 79 ++++++++++++++++++++++++++++----------
- 2 files changed, 99 insertions(+), 21 deletions(-)
+ drivers/media/platform/amlogic/c3/isp/c3-isp-params.c |  9 +++------
+ drivers/media/platform/arm/mali-c55/mali-c55-params.c |  8 ++------
+ drivers/media/platform/dreamchip/rppx1/rpp_params.c   |  7 ++-----
+ .../media/platform/rockchip/rkisp1/rkisp1-params.c    |  9 +++------
+ drivers/media/v4l2-core/v4l2-isp.c                    | 19 +++++++++----------
+ include/media/v4l2-isp.h                              | 18 ++++++------------
+ 6 files changed, 25 insertions(+), 45 deletions(-)
 
+diff --git a/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c b/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+index 25f6a7d9bad9d61d641690f43faceaae0f938da5..f0b330520f97ad3bb701de3aed35670158508829 100644
+--- a/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
++++ b/drivers/media/platform/amlogic/c3/isp/c3-isp-params.c
+@@ -809,8 +809,7 @@ static int c3_isp_params_vb2_buf_prepare(struct vb2_buffer *vb)
+ 	struct c3_isp_params_cfg *cfg = buf->cfg;
+ 	int ret;
+ 
+-	ret = v4l2_isp_params_validate_buffer_size(params->isp->dev, vb,
+-						   params->vfmt.fmt.meta.buffersize);
++	ret = v4l2_isp_params_validate_buffer_size(&params->v4l2_isp, vb);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -820,10 +819,8 @@ static int c3_isp_params_vb2_buf_prepare(struct vb2_buffer *vb)
+ 	 */
+ 	memcpy(cfg, usr_cfg, payload_size);
+ 
+-	return v4l2_isp_params_validate_buffer(params->isp->dev, vb,
+-					(struct v4l2_isp_params_buffer *)cfg,
+-					c3_isp_params_block_types_info,
+-					ARRAY_SIZE(c3_isp_params_block_types_info));
++	return v4l2_isp_params_validate_buffer(&params->v4l2_isp, vb,
++					(struct v4l2_isp_params_buffer *)cfg);
+ }
+ 
+ static int c3_isp_params_vb2_buf_init(struct vb2_buffer *vb)
+diff --git a/drivers/media/platform/arm/mali-c55/mali-c55-params.c b/drivers/media/platform/arm/mali-c55/mali-c55-params.c
+index 6fb3d8f537bc53fbe2d734aa10af0c9246066d3b..07e02ca4daec025fd014d798da2684c729ffc18a 100644
+--- a/drivers/media/platform/arm/mali-c55/mali-c55-params.c
++++ b/drivers/media/platform/arm/mali-c55/mali-c55-params.c
+@@ -707,14 +707,12 @@ static int mali_c55_params_buf_prepare(struct vb2_buffer *vb)
+ 	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
+ 	struct mali_c55_params_buf *buf = to_mali_c55_params_buf(vbuf);
+ 	struct v4l2_isp_params_buffer *config = vb2_plane_vaddr(vb, 0);
+-	struct mali_c55 *mali_c55 = params->mali_c55;
+ 	int ret;
+ 
+ 	if (!config)
+ 		return -EFAULT;
+ 
+-	ret = v4l2_isp_params_validate_buffer_size(mali_c55->dev, vb,
+-			v4l2_isp_buffer_size(MALI_C55_PARAMS_MAX_SIZE));
++	ret = v4l2_isp_params_validate_buffer_size(&params->v4l2_isp, vb);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -726,9 +724,7 @@ static int mali_c55_params_buf_prepare(struct vb2_buffer *vb)
+ 
+ 	memcpy(buf->config, config, v4l2_isp_buffer_size(MALI_C55_PARAMS_MAX_SIZE));
+ 
+-	return v4l2_isp_params_validate_buffer(mali_c55->dev, vb, buf->config,
+-					       mali_c55_params_block_types_info,
+-					       ARRAY_SIZE(mali_c55_params_block_types_info));
++	return v4l2_isp_params_validate_buffer(&params->v4l2_isp, vb, buf->config);
+ }
+ 
+ static void mali_c55_params_buf_queue(struct vb2_buffer *vb)
+diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+index 9576705b286716736e1ce5e54bffd55c3122a0c9..1e6758462127bfd72b580dc76d2b20cd085d906f 100644
+--- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
++++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+@@ -57,16 +57,13 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+ 	size_t block_offset;
+ 	int ret;
+ 
+-	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb,
+-				v4l2_isp_buffer_size(RPPX1_PARAMS_MAX_SIZE));
++	ret = v4l2_isp_params_validate_buffer_size(&rpp->isp, vb);
+ 	if (ret)
+ 		return ret;
+ 
+ 	cfg = vb2_plane_vaddr(&vbuf->vb2_buf, 0);
+ 
+-	ret = v4l2_isp_params_validate_buffer(rpp->dev, vb, cfg,
+-					      rppx1_ext_params_blocks_info,
+-					      ARRAY_SIZE(rppx1_ext_params_blocks_info));
++	ret = v4l2_isp_params_validate_buffer(&rpp->isp, vb, cfg);
+ 	if (ret)
+ 		return ret;
+ 
+diff --git a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
+index 756332d8bd154c3175ad5d563f6e5cf615f42499..8974c520d1879f3f0f642819a41984f6ac3ee01d 100644
+--- a/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
++++ b/drivers/media/platform/rockchip/rkisp1/rkisp1-params.c
+@@ -2735,8 +2735,7 @@ static int rkisp1_params_prepare_ext_params(struct rkisp1_params *params,
+ 		vb2_plane_vaddr(&vbuf->vb2_buf, 0);
+ 	int ret;
+ 
+-	ret = v4l2_isp_params_validate_buffer_size(params->rkisp1->dev, vb,
+-						   params->metafmt->buffersize);
++	ret = v4l2_isp_params_validate_buffer_size(&params->v4l2_isp, vb);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -2746,10 +2745,8 @@ static int rkisp1_params_prepare_ext_params(struct rkisp1_params *params,
+ 	 */
+ 	memcpy(cfg, usr_cfg, payload_size);
+ 
+-	return v4l2_isp_params_validate_buffer(params->rkisp1->dev, vb,
+-				(struct v4l2_isp_params_buffer *)cfg,
+-				rkisp1_ext_params_block_types_info,
+-				ARRAY_SIZE(rkisp1_ext_params_block_types_info));
++	return v4l2_isp_params_validate_buffer(&params->v4l2_isp, vb,
++				(struct v4l2_isp_params_buffer *)cfg);
+ }
+ 
+ static int rkisp1_params_vb2_buf_prepare(struct vb2_buffer *vb)
 diff --git a/drivers/media/v4l2-core/v4l2-isp.c b/drivers/media/v4l2-core/v4l2-isp.c
-index 8e6c2ef326aaa63e00332bcdac8ebdf6da059f44..a979c0690d19d9956a45657561b510546b3aa8c2 100644
+index a979c0690d19d9956a45657561b510546b3aa8c2..925632e1037db18f0948ceb0ce7c652e167516c9 100644
 --- a/drivers/media/v4l2-core/v4l2-isp.c
 +++ b/drivers/media/v4l2-core/v4l2-isp.c
-@@ -13,6 +13,47 @@
+@@ -54,15 +54,15 @@ int v4l2_isp_validate(struct v4l2_isp *isp)
+ }
+ EXPORT_SYMBOL_GPL(v4l2_isp_validate);
  
- #include <media/videobuf2-core.h>
+-int v4l2_isp_params_validate_buffer_size(struct device *dev,
+-					 struct vb2_buffer *vb,
+-					 size_t max_size)
++int v4l2_isp_params_validate_buffer_size(struct v4l2_isp *isp,
++					 struct vb2_buffer *vb)
+ {
+ 	size_t header_size = offsetof(struct v4l2_isp_params_buffer, data);
+ 	size_t payload_size = vb2_get_plane_payload(vb, 0);
++	struct device *dev = isp->dev;
  
-+int v4l2_isp_validate(struct v4l2_isp *isp)
-+{
-+	/* We require a device pointer for debugging purposes */
-+	if (!isp->dev)
-+		return -EINVAL;
-+
-+	/*
-+	 * We need to know how big the data member of the params buffer can get
-+	 */
-+	if (!isp->params.max_size) {
-+		dev_err(isp->dev, "Missing parameters buffer size data\n");
-+		return -EINVAL;
-+	}
-+
-+	/* We need to know how many block types there are */
-+	if (!isp->params.num_block_types) {
-+		dev_err(isp->dev, "Missing number of block types\n");
-+		return -EINVAL;
-+	}
-+
-+	/* We need a pointer to some &struct v4l2_isp_params_block_type_info */
-+	if (!isp->params.types_info) {
-+		dev_err(isp->dev, "Missing block types info pointer\n");
-+		return -EINVAL;
-+	}
-+
-+	/*
-+	 * A block type with a size of zero is inherently invalid, so let's
-+	 * catch that early.
-+	 */
-+	for (unsigned int i = 0; i < isp->params.num_block_types; i++) {
-+		if (!isp->params.types_info[i].size) {
-+			dev_err(isp->dev, "Found block type info with 0 size\n");
-+			return -EINVAL;
-+		}
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_isp_validate);
-+
- int v4l2_isp_params_validate_buffer_size(struct device *dev,
- 					 struct vb2_buffer *vb,
- 					 size_t max_size)
+ 	/* Payload size can't be greater than the destination buffer size */
+-	if (payload_size > max_size) {
++	if (payload_size > isp->params.max_size) {
+ 		dev_dbg(dev, "Payload size is too large: %zu\n", payload_size);
+ 		return -EINVAL;
+ 	}
+@@ -77,13 +77,12 @@ int v4l2_isp_params_validate_buffer_size(struct device *dev,
+ }
+ EXPORT_SYMBOL_GPL(v4l2_isp_params_validate_buffer_size);
+ 
+-int v4l2_isp_params_validate_buffer(struct device *dev, struct vb2_buffer *vb,
+-				    const struct v4l2_isp_params_buffer *buffer,
+-				    const struct v4l2_isp_params_block_type_info *type_info,
+-				    size_t num_block_types)
++int v4l2_isp_params_validate_buffer(struct v4l2_isp *isp, struct vb2_buffer *vb,
++				    const struct v4l2_isp_params_buffer *buffer)
+ {
+ 	size_t header_size = offsetof(struct v4l2_isp_params_buffer, data);
+ 	size_t payload_size = vb2_get_plane_payload(vb, 0);
++	struct device *dev = isp->dev;
+ 	size_t block_offset = 0;
+ 	size_t buffer_size;
+ 
+@@ -118,7 +117,7 @@ int v4l2_isp_params_validate_buffer(struct device *dev, struct vb2_buffer *vb,
+ 		block = (const struct v4l2_isp_params_block_header *)
+ 			(buffer->data + block_offset);
+ 
+-		if (block->type >= num_block_types) {
++		if (block->type >= isp->params.num_block_types) {
+ 			dev_dbg(dev,
+ 				"Invalid block type %u at offset %zu\n",
+ 				block->type, block_offset);
+@@ -147,7 +146,7 @@ int v4l2_isp_params_validate_buffer(struct device *dev, struct vb2_buffer *vb,
+ 		 * with data that a later kernel, once it implements the type,
+ 		 * would validate and possibly reject.
+ 		 */
+-		info = &type_info[block->type];
++		info = &isp->params.types_info[block->type];
+ 		if (!info->size) {
+ 			dev_dbg(dev, "Unsupported block type %u at offset %zu\n",
+ 				block->type, block_offset);
 diff --git a/include/media/v4l2-isp.h b/include/media/v4l2-isp.h
-index 7a54cf98c79af7a621fdc1f7098690ec7ccaa267..dc3e612ef79ea510ec1535f483fc16c6ec3d4569 100644
+index dc3e612ef79ea510ec1535f483fc16c6ec3d4569..b758d9b0e7f5c29cd8c4197f4a4a86cf3e5334fc 100644
 --- a/include/media/v4l2-isp.h
 +++ b/include/media/v4l2-isp.h
-@@ -31,27 +31,6 @@ struct vb2_buffer;
- #define v4l2_isp_buffer_size(max_size)			\
- 	(offsetof(struct v4l2_isp_buffer, data) + (max_size))
+@@ -91,9 +91,8 @@ int v4l2_isp_validate(struct v4l2_isp *isp);
  
--/**
-- * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
+ /**
+  * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
 - * @dev: the driver's device pointer
-- * @vb: the videobuf2 buffer
++ * @isp: the driver's &struct v4l2_isp pointer
+  * @vb: the videobuf2 buffer
 - * @max_size: the maximum allowed buffer size
-- *
-- * This function performs validation of the size of a V4L2 ISP parameters buffer
-- * before the driver can access the actual data buffer content.
-- *
-- * After the sizes validation, drivers should copy the buffer content to a
-- * kernel-only memory area to prevent userspace from modifying it,
-- * before completing validation using v4l2_isp_params_validate_buffer().
-- *
-- * The @vb buffer as received from the vb2 .buf_prepare() operation is checked
-- * against @max_size and it's validated to be large enough to accommodate at
-- * least one ISP configuration block.
-- */
+  *
+  * This function performs validation of the size of a V4L2 ISP parameters buffer
+  * before the driver can access the actual data buffer content.
+@@ -106,17 +105,14 @@ int v4l2_isp_validate(struct v4l2_isp *isp);
+  * against @max_size and it's validated to be large enough to accommodate at
+  * least one ISP configuration block.
+  */
 -int v4l2_isp_params_validate_buffer_size(struct device *dev,
 -					 struct vb2_buffer *vb,
 -					 size_t max_size);
--
- /**
-  * struct v4l2_isp_params_block_type_info - V4L2 ISP params per-block-type info
-  * @size: the block type expected size
-@@ -73,6 +52,64 @@ struct v4l2_isp_params_block_type_info {
- 			      const struct v4l2_isp_block_header *block);
- };
++int v4l2_isp_params_validate_buffer_size(struct v4l2_isp *isp,
++					 struct vb2_buffer *vb);
  
-+/**
-+ * struct v4l2_isp - V4L2 ISP processing structure
-+ * @dev: pointer to the &struct device associated with the ISP
-+ * @params: sub-struct holding data related to the V4L2 ISP parameters
-+ * @params.types_info: pointer to array of params block information structs
-+ * @params.num_block_types: number of possible params block types
-+ * @params.max_size: maximum size in bytes of the data member of
-+ *		     &struct v4l2_isp_params_buffer
-+ *
-+ * The V4L2 ISP framework is designed to ease validation of parameter and
-+ * statistic buffers queued to ISP device drivers. This struct holds references
-+ * to driver-defined information designed to facilitate easy validation in a
-+ * central source file. The intention is for an instance of the struct to be
-+ * embedded within a driver specific struct and populated before validation and
-+ * use through the v4l2-isp framework.
-+ */
-+struct v4l2_isp {
-+	struct device *dev;
-+
-+	struct {
-+		const struct v4l2_isp_params_block_type_info *types_info;
-+		size_t num_block_types;
-+		size_t max_size;
-+	} params;
-+};
-+
-+/**
-+ * v4l2_isp_validate - Set up a &struct v4l2_isp properly
-+ * @isp: pointer to the &struct v4l2_isp to initialise
-+ *
-+ * This function validates that the members of @isp have been populated with
-+ * information sufficient to allow it to be used with the v4l2-isp framework.
-+ *
-+ * @return int
-+ */
-+int v4l2_isp_validate(struct v4l2_isp *isp);
-+
-+/**
-+ * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
-+ * @dev: the driver's device pointer
-+ * @vb: the videobuf2 buffer
-+ * @max_size: the maximum allowed buffer size
-+ *
-+ * This function performs validation of the size of a V4L2 ISP parameters buffer
-+ * before the driver can access the actual data buffer content.
-+ *
-+ * After the sizes validation, drivers should copy the buffer content to a
-+ * kernel-only memory area to prevent userspace from modifying it,
-+ * before completing validation using v4l2_isp_params_validate_buffer().
-+ *
-+ * The @vb buffer as received from the vb2 .buf_prepare() operation is checked
-+ * against @max_size and it's validated to be large enough to accommodate at
-+ * least one ISP configuration block.
-+ */
-+int v4l2_isp_params_validate_buffer_size(struct device *dev,
-+					 struct vb2_buffer *vb,
-+					 size_t max_size);
-+
  /**
   * v4l2_isp_params_validate_buffer - Validate a V4L2 ISP parameters buffer
-  * @dev: the driver's device pointer
+- * @dev: the driver's device pointer
++ * @isp: the driver's &struct v4l2_isp pointer
+  * @vb: the videobuf2 buffer
+  * @buffer: the V4L2 ISP parameters buffer
+- * @type_info: the array of per-block-type validation info
+- * @num_block_types: the number of block types in the type_info array
+  *
+  * This function completes the validation of a V4L2 ISP parameters buffer,
+  * verifying each configuration block correctness before the driver can use
+@@ -129,10 +125,8 @@ int v4l2_isp_params_validate_buffer_size(struct device *dev,
+  * to prevent userspace from modifying its content after it has been submitted
+  * to the driver, and then call this function to complete validation.
+  */
+-int v4l2_isp_params_validate_buffer(struct device *dev, struct vb2_buffer *vb,
+-				    const struct v4l2_isp_params_buffer *buffer,
+-				    const struct v4l2_isp_params_block_type_info *type_info,
+-				    size_t num_block_types);
++int v4l2_isp_params_validate_buffer(struct v4l2_isp *isp, struct vb2_buffer *vb,
++				    const struct v4l2_isp_params_buffer *buffer);
+ 
+ /**
+  * struct v4l2_isp_stats_block_type_info - V4L2 ISP stats per-block-type info
 
 -- 
 2.43.0
