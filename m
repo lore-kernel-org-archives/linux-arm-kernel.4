@@ -2,75 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DC24606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFB8606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bQmgJQlJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XqOb2oJN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fGaWbUYM;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=L1JUmaLI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BMK5YcoNRif0CqBBKI9Eu2ROHpa/LzDpPCC5aB4BYV4=; b=bQmgJQlJHtfByV
-	MnFSrj7Gjm8lq97a+3eXS8FXh4R2rYdeQC9444j6qtCInqRVwTqPZY+Zs+hqnosoDCMhKtcpHXcP9
-	MxvYvGWKnSCD9V8pZRqYn2Yr/C13KWmq51TCFa+JTq2muXzjOgOG6nG5LKaSbqCrNe/pUC5WqwI6V
-	Z9MRKctl/cZpqtkdxRIbjLAuXl+GSiYCeCl66G6R+qtkiKbjwcRFixfC6Gh47qagwXHSoShzc/li2
-	y4ZmjcpH3ghV8fWZRTABr/RWj3x7Yf6Xut4yjSl3Cnyp5gtJUZRdcfXe1e5VNX0Zi52P07pE6zr1R
-	HdzAPRf/Cc16hqOK8+sQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GAzTaEqSbd7Z1pu0bDJ8PgP8h1ilbZmgNcNOPtqWCWw=; b=fGaWbUYMi0aMw772gPuSyFNocw
+	/L2JyeFHvIMMPYVeV+RgkjriUcqK1b2pL4FXFacCSQaGROKzudtGvkfFHBmkg/7O7TWtvPeYs80B2
+	UjAV8cQ2HbgTG6U5KlgDKC/sRgOIdho/NpuO35NkBKkXHr8tdIvEsWXvuKdME5W8l642kADHekd86
+	ZKbnM0xE/HxJi1hfFxN2DYXV8QNEOr+YF/gRQQKo7NXzDhilOz60jiDzE882WunGi/V456M6J4emH
+	wsGmnc9bOWm/f1McAuAWvBGtNUItNtXUuk1w3Anx0LmVtZi3jKAv/16dnhH88WpxcFktQu28lYIkP
+	dttjt1Ag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVlB-000000026pe-0lLz;
-	Fri, 18 Dec 2026 11:04:25 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xeVl6-000000026nQ-01r5;
+	Fri, 18 Dec 2026 11:04:20 +0000
+Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVjX-000000026cA-3H9N;
-	Fri, 18 Dec 2026 11:02:44 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 0B79741847;
-	Fri, 18 Dec 2026 11:02:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95AE71F000DA;
-	Fri, 18 Dec 2026 11:02:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797591762;
-	bh=BMK5YcoNRif0CqBBKI9Eu2ROHpa/LzDpPCC5aB4BYV4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XqOb2oJNW92URosLY0BOwh7t553mWVZ4JAYfLQtr/m48rzfPNbPBLDY/OrQLAz6BR
-	 +S2a+mrgimtk/LQPKIsBv1Ljz2H+QaTdyPOaFE+uAb4NowtlZqGRssThQJz7hHhK5b
-	 xYbJqpz0/UqR/hDGUIH6fCwCT+ya8BANKdL0sJEpTpjHCJv5+Kx6IBoMTKZDW93eyZ
-	 v/tB3umPCxhasLTS3fO+RmV+TS/hz27vl6yQINNVyUKARjrNu8Jmso5rXE/Y53owaK
-	 9yzRS/uzUFS8etakUXNU4CM5855qrFyDUXlwEzPL3doPr1Sqx4SmhvX4nxDTmGXagk
-	 zYboTa29aD4EQ==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id BB24738FFC82;
-	Fri, 18 Dec 2026 11:02:35 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Liam Girdwood <lgirdwood@gmail.com>, Ian Rogers <irogers@google.com>
-Cc: Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Heiko Stuebner <heiko@sntech.de>, 
- Romain Perier <romain.perier@collabora.com>, linux-sound@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261215224051.2181247-1-irogers@google.com>
-References: <20261215224051.2181247-1-irogers@google.com>
-Subject: Re: [PATCH] ASoC: rockchip: rk3288-hdmi-analog: Set .owner =
- THIS_MODULE in snd_soc_card
-Message-Id: <179752753962.285774.12736892903736184188.b4-ty@b4>
-Date: Thu, 17 Dec 2026 17:12:19 +0000
+	id 1xeVio-000000026XZ-0vNL
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 11:02:11 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=GAzT
+	aEqSbd7Z1pu0bDJ8PgP8h1ilbZmgNcNOPtqWCWw=; b=L1JUmaLIrmek6YM2ZF8I
+	54lxr9EUjvze6CMpxEh6fmK0QhdfzOYrDrzn1G9FWR3XUzktas18oLyfg5x3EF3/
+	a4Zv6Hq/VVuiCvq6MJZCwReGdRz3LvQzB/l8ENAF8Xa/bxhFGiXXZBcTsmRtX50z
+	M71uI42VjFFlCk9pX5NU6s82W3kRojgqWbt1e2L5ILuGalONfIfuP5U8xkGx8rDK
+	UihgPVoGplU3O38CtA7YBBPEbhUS1YlOuXswyNyB/mGlh3VafxOHNpdlAfjmaNPJ
+	k3PJr4QslJXlSHuWJFsNnhWiUMcmVHdgPGWzGP8o0cCEoc26lFSopzn0HEiNTFMz
+	/w==
+Received: (qmail 272074 invoked from network); 18 Dec 2026 12:01:54 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 12:01:54 +0100
+X-UD-Smtp-Session: l3s3148p1@J9CWb+ZiVKQujnuQ
+Date: Fri, 18 Dec 2026 12:01:53 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Marcus Folkesson <marcus.folkesson@gmail.com>
+Cc: Michael Hennerich <michael.hennerich@analog.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v13 1/8] i2c: core: add callback to change bus frequency
+Message-ID: <ayUSoTEMwQutk5xz@shikoro>
+References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
+ <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
+ <ayGwnoIZA94appxy@shikoro>
+ <ayUPzwC-HyvIcDFu@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1168; i=broonie@kernel.org;
- h=from:subject:message-id; bh=onu6ZIFJtk+CGPxj4Qsn68YYb3zOBNh/pQUxAH+e2kk=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJVhU4f5Hu9/P7Do5NTl7Gxyv1r+yepft7D/GVa9sS52
- THFX9v7O0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRvIcM/7MvmN7P2L0v4+u0
- eQsvx0nbnvviJqD5NqDyvmuVdOPO+GcM/71ezqn/F5ey9vGkpXfvRCaKFjZu/2fbdf652XkH4TO
- f5rMCAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayUPzwC-HyvIcDFu@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_030200_846692_C08145ED 
+X-CRM114-Status: GOOD (  19.48  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -81,43 +77,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 15 Dec 2026 14:40:51 -0800, Ian Rogers wrote:
-> ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE in snd_soc_card
+On Fri, Dec 18, 2026 at 11:49:51AM +0100, Marcus Folkesson wrote:
+> On Tue, Dec 15, 2026 at 10:26:54PM +0100, Wolfram Sang wrote:
+> > > +	u32 clock_Hz;			/* bus clock speed */
+> > 
+> > If the comment needs to explain the variable, then the variable name can
+> > probably be improved. I think this is the case here. 'clock' can mean a
+> > lot of things, what about 'bus_speed_hz'? I know that DT uses
+> > 'clock-frequency' but I was never happy with that name. It sadly was
+> > already defined back then. I also understand that this rename will be
+> > quite intrusive to your patches because some local variables later are
+> > also named "clock". But I think it will make maintenance in the future
+> > easier.
+> 
+> Just to be sure before I start with the renaming;
+> Is bus_speed_Hz with capital H is okay for this subsystem or do you prefer
+> _hz?
 
-Applied to
+I personally prefer _hz but if there is a tree-wide movement to _Hz, I
+will not object.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/1] ASoC: rockchip: rk3288-hdmi-analog: Set .owner = THIS_MODULE in snd_soc_card
-      https://git.kernel.org/broonie/sound/c/2350cf6a1ebe
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+I am soon finished reviewing patch 3, and that should be all for this
+series, then.
 
 
