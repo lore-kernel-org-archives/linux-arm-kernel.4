@@ -2,139 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D4EF606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 00:21:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D6A1606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 00:37:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PS3aB7ZB;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=SPdzX+OY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DvEEvEk/;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LYEJrtep
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/w45DaUijxEtEFcNHwMY47LaDZFt3AicB6/JVyFMGQI=; b=PS3aB7ZB02nioL
-	n7QBRBYnvrkE9P6vDVU95EOtWCUQlkFWguJh/AnqNspd21SJ58I2AmXzyvXHAmhUZhvKt4RedJqA/
-	mB8D9q0pFIsp0MD7xu052NSUvG8k3r7bGBlfyOg253nP7h/Oyqnw/eR+fqYBW8lOUPY8r3LlMj4gw
-	N46aJ8jqQXyFXJLEs3oj/3yKp5nOo5PyltxKPAVIbe7RcloNieHd8pwJjef56yPMoOnBvYXdHJDvv
-	EAEq+uCaIttYOiqYEoZ6ccdTWjJqfnoMF5ExSgB+JydY1wTqoFQ6DnVDGN1GRtm3YHEpm1UrWYsYn
-	QrLAJe7CZcTQHD97Lbzw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=rlRDHOujDWkuxB9cYODeFdILd/sZo6y9rHuGjJ6Jzao=; b=DvEEvEk/VNUPhqEPXqNjs3UiE3
+	T3gPDGeem7bePLHhgI71WZiatOaRX3o//pF/s91k0L/c7dNINwO9D41faeT2gCxYxC4vShCm4NHva
+	GhFbcCnGG7Oa6iqoX+e4asmXtBGrWjP/AV2tKDKsQa+IxFUDnVLAzvt8IxCNviYIx4TyIwldqjo7q
+	NNmB+ngGnTZRGezuTQrTa9SaQO5e4bCGR7PEi40Kbj991pf79fSRl7JW8I5GCYFvoN9IyDHXNT/wr
+	aS3V6B6M0w6NLllZRTknVlTfvAtgUATIORZQzm7Pu6ucdc83sXtGfbfVatAYo1Ba3vgdQfD/Zp9rf
+	jhPL7BMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeLis-00000000pvL-214k;
-	Fri, 18 Dec 2026 00:21:22 +0000
-Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
+	id 1xeLyK-00000000rSa-3WFL;
+	Fri, 18 Dec 2026 00:37:20 +0000
+Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeLio-00000000puL-18R6;
-	Fri, 18 Dec 2026 00:21:20 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jDW9LhNpCGjY73lxTFv2Wt4cTe+guMQQ2sJ3M71+5b1Fckik8R6zO9gxbRGPLAP5vuxGZ7o2PLP3JfMkHApCHF5R8nRk94lU8dB5nJlcglo6G2eKbmmLz8GTi68pEkbgyril+WU+PnFK1F5fVVUJ8RUId7ORHJS70owaQ/pTs6A4bDDjLfhybeHeMhamkf3a03l+41UOmfsWnW3kn3fMX3uexNcu3QlAVIe3Ab39pz+s7iaJofO73/+f0co2F4jxcMFFpmSvjb7vl955OfcQktb26/d3kMhO76A+DdeHatRAjuG2Iy4YwNtAKw2HZ9ll7FVbK2bZ9jfGKDuB5NvYqQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/w45DaUijxEtEFcNHwMY47LaDZFt3AicB6/JVyFMGQI=;
- b=tdHaftGNST5hNaZp+bwodnRguBUfkkYGLPBXl+ufs+yS+XT5MB8ilYyENyOrvdqgxuzF7vnTU5FGixqj5gZD2+g/ul7jG/fQRx03G13ad+HNfdla/Ggjj5cmOpSFV7FQFxf1N42clDJcNYJoVLYkAutmyhhseF2asGcGvqxnW2r462p1r5zEoxjCqGe298nOgkNutsyabQJ/FS6DVdm0UOVGioRQ9xWLgucXVnaE3bUvhJi6vymocLO3MOcGy/aOnmDE/700EFO2T3881WVxVUrBVIajKNGkK0G6rd9nxHLb0AefYwSvuVTFxMO1NPtREFTtjSWBj7c8B5ieV/up8Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/w45DaUijxEtEFcNHwMY47LaDZFt3AicB6/JVyFMGQI=;
- b=SPdzX+OYqIz3EbGUQEPGU/aKn9lpMhX0hGW9B5Z/oqOsS9v1GPyySKbtk6w4M5wslBulE9ozHEtz/3RzqJ0CoFUw2DVQBFeiG6SmSbHeDVhugMr6bQVo6Em6Ip20oCMcJaEHRdPolWH3yTlF7+15dGs1x4LigNRRuID1wxL4xAg4K57y+qYxqQNr8F7g8TIE8XeyAbcNNAJ8shbZaq2zdnNBr5NGlCoQWOAhJ62t/BU+PLsPjlFi9hxi2l8Ziw63QHT6gO8d8Lb4DMHT8WxUhU4JNsSYzDj5QmgYncUVpH+kjnHrtXqOrPz9sXoQEI+BhYFk8FkLlAMan1OK0cE77g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by MN2PR12MB4318.namprd12.prod.outlook.com (2603:10b6:208:1d8::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Fri, 18 Dec
- 2026 00:21:09 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Fri, 18 Dec 2026
- 00:21:09 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: Trevor Wu <trevor.wu@mediatek.com>,
-	Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	id 1xeLyH-00000000rRy-2awF
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 00:37:19 +0000
+Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-387486ad5abso2358878eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 17 Dec 2026 16:37:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797554237; x=1798159037; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rlRDHOujDWkuxB9cYODeFdILd/sZo6y9rHuGjJ6Jzao=;
+        b=LYEJrtepA2x2eiSoFPcbwdcSUrNbOX2NKTehPf7Gh89B0sWYfWXuF8nk04tnnMzXsf
+         0l7e3IQKw2qYcmrCbQzH9W3GzVYMwthPqr3DC04HLIqyhMzAHQhkuXcNkjmz8ake4tDO
+         GTsEVQ/iQ2O6uNWcbf+GoXxWSZd08sGMZt4AkrpoQnCCSfGacI6QTZHBtDY1ejRBoR2b
+         7/y1mMdK362uylo1w/p4/X7BssJwhE8Ak70AdB8wE4ylwFI3PAftY6BZKlzH3Mbsf0f0
+         qrYHn3+R6GpEpuQ54lFsshv7+Gnn4QP0KSHv9xTsrcVPF08JS5UEdZvv+J/3k/c4n7Lq
+         34Vw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797554237; x=1798159037;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rlRDHOujDWkuxB9cYODeFdILd/sZo6y9rHuGjJ6Jzao=;
+        b=ph3x9ezlssFKfXkaa522m9FBgE6987FGQsPmJwn5nS3kfP14Hd9/QZGy3jajxXG8x4
+         dxJC4mG+CEhJlSoSOFJL/qIaiPPtJ0RG48wgVe3tgbuy+b6rH6HCrWPvPFVBAZ2QgM31
+         Sa63rs29HtTbGsNlrKCQMv49EFZ4HBL7+/MC6PpmaHE+X27Tj8qUcY+kvcqD9NdRuvGq
+         M2ZQyWNpvv/YXIw135tc0fhIfzVazRbqZY0Ue9XgxOCnJdSCju0ag4YIVt82wDZPS9V6
+         3/sejIKyxipQLW7Dzfbrky7oIP9UMgImjotqIYEn5IxiiwAmh0GeNDI/Vosf1Gj6WTYm
+         /qAA==
+X-Forwarded-Encrypted: i=1; AL+hErFMOe6MIxOTwrozhvZNOq/wb/ROGEC5kYtTwhfodMEAu2B325kdzbmguxc+1DdMbDUTWkqpxG9oeUTDZMszQVSJ@lists.infradead.org
+X-Gm-Message-State: AB4q+uElKOCkuxDCUgdLlElLDZDndFR1vNiKivhBhztkNT/LTa2Xg3Q7
+	QYQKYSf5tJW0kbvEq4gFM92RhESolt7eeieuA/1srETqpdHe4//3+EzFfEnC8w==
+X-Gm-Gg: AZFdTZfNUb3D3MMIZPJiyi3HIT+THNVeMv4DFeQqVjiC0wkAdlYs8QlMuUKo2MJZI7b
+	UqoZnTrE0q7T2/oSgqTMKWto3abS6hwLBKyoMhpkBMV9s1LBBQ2J4CDnXQ7DPib5usOJtQ0gduc
+	oNAwfrY9hzA+YsfHu1tBWbQLYwZWsGlnDUcq/DSWDqBzu5ZGJUf9d5sSUGWt/zgL2k5maTN+GuY
+	jlDhYiItqC7CFfFIwIn+cCSQCLMhPWoiJbzLWX/ZBn44plXYrpo9bBzW761a21uQQL21xnstEun
+	DWgMVW9YfxW4NiUuuedeRfHGy+HuesKs3vcbwFmBdfbJVT5PwXEtjCsfUaw72kl2RMQyBHfWyXR
+	5w108Girc01bI/+uYfNsf5fHH0UWdq/VH9w3CfuG+sB4pFOAJXuNpR4a4v4zOwbxfanBO/6dNlX
+	iVI2QmoLM/Viz08Ig5tWCOxxv02OCLrw9z0i/pzWMZ3wwQTGJBXheN59sZJpqzbgrDdTcazkkY8
+	QWRErl+jr4siZ29hXZ4DHFT5R70YpZCAI2mEnAt9RVWT0VnbakXORrVTkt3meK4LG5twppR1/lO
+	fUz2yFbXxA/Hf4f8fkec9VvpTAWhwl9E7zXOWmrHiR6VH3xd8SeH/yalOJEtifR96rJ0mShTTGV
+	hg/qam+4ETue+Vwh2befMUkmY1zsVj5FzB2LSoAEMXmLLmw==
+X-Received: by 2002:a05:7300:549:b0:374:ba43:ae2e with SMTP id 5a478bee46e88-38a84d610a0mr440198eec.14.1797554236625;
+        Thu, 17 Dec 2026 16:37:16 -0800 (PST)
+Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a800:cdd0:2452:deb8:b338:9ba9])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a414b0710sm22736104eec.0.2026.12.17.16.37.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 16:37:15 -0800 (PST)
+From: Fabio Estevam <festevam@gmail.com>
+To: Frank.Li@nxp.com
+Cc: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
-Date: Thu, 17 Dec 2026 16:21:05 -0800
-Message-ID: <20261218002105.1141753-1-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <CAKr_iV7VU=uwkZMZ5f9c=431DvgAd5yRMwSfpec3tqj44tEc4g@mail.gmail.com>
-References: <CAKr_iV7VU=uwkZMZ5f9c=431DvgAd5yRMwSfpec3tqj44tEc4g@mail.gmail.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SJ0PR13CA0135.namprd13.prod.outlook.com
- (2603:10b6:a03:2c6::20) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	Fabio Estevam <festevam@gmail.com>
+Subject: [PATCH] arm64: dts: imx93: Remove unused DSI address cells
+Date: Thu, 17 Dec 2026 21:37:08 -0300
+Message-ID: <20261218003708.208822-1-festevam@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|MN2PR12MB4318:EE_
-X-MS-Office365-Filtering-Correlation-Id: e400cfa3-1f70-4fcd-c918-08df5c9cd06c
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|5023799004|11063799006|56012099006|6133799003|3023799007|22082099003|18002099003|261021121427099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261022075727099003|10067099003|261102123227099003;
-X-Microsoft-Antispam-Message-Info: PHMhNoBC39bcKE0cGwIwuKmzhHsDtOYZ94BE6/lzfFO3s0mcGq3urMQbD8VC1nhjV2sEf9wJJsAWoBdfDF84iptV3TR4LbngzvlAyqBFCmc5fxGv5VO0BVWOmtNFBWaPWTbYhP4yB8arFAeqBDk6zhoMt2GhKGD88TkIWVzyGVE5GwFcmxE0eePq9UYD1XjyUi5DcszljqpEbTikhJxHzKsc+VHZcP1F2WmJjb1lRiqvBuE8pFysO0+rarsEcVQb/tTVvg4I0L7I60C2zEDEpCYbq+j7MvTDWZ24mvTbXXsSmNtPpN2N742yYiJQp0GdterdiSucmNx18EeUSgSyDQYOsOadtE9KrIGvpD0hdgLoEX3xZHacIVT+7MK6cSxMKX65dvAq7+MmVZtAcvK53uTGJ0XmsB4hEekuyGhk6QtuADLsvblk8mnm5N0vW6aX1MGuV00/Nff1YRQdigk+dqgFsx4XOsgEsJmD4jf0YUlWvUAhVr9rHSKWd8dz8mN4htQHfDrKu8a0twcGs9ZE5DLBON0/IuVlm9JvnEAbEu8czsdqh408lBtka9OV5A71bHvEFsozgEKAZf9PHunWTVLLjMyCK/jInYiK1yX85wykg5u6c6ojPibz5r1O79mFSs6cq/tuWUG5RytTsInrEM/XEqW19ZIwY09C9aa5snU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(5023799004)(11063799006)(56012099006)(6133799003)(3023799007)(22082099003)(18002099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261022075727099003)(10067099003)(261102123227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UsDDGV1leeNaDDenwcDFv9OW8b77bX3nXDFvglbLfqBma6VI1J5p62ox8Ig2?=
- =?us-ascii?Q?RrJQVAu9YOEg9+P8JK82yt7S3X5xI5XChGgnD6aXWIPeCl2PcC3z1am3cgzn?=
- =?us-ascii?Q?C4kGdxfNhlzVe29mpJDj+b37fkzH7FAMaSac0ecaIrs93UnvWHztoO2MrD1M?=
- =?us-ascii?Q?wk9VL8q/I62/TXq+AjYgeYQp/r+iCvGi6Le9A4Oo8kOsexVV8abuwXTjsXcT?=
- =?us-ascii?Q?5rnpdabwJbLU6/+nUiPJbY4GGKqN4oHVS4+g/8q9nIxusRHx5J2UMmrBI4e/?=
- =?us-ascii?Q?XCE1sVVydB37xduqZ1LsBpoUrrWWhN0Kmk2HVSAxSIicfrNj96s55jgRxJVV?=
- =?us-ascii?Q?4Cx/zTIjd5k7sc2GU4qAyQN4sv2lS8p9Acd2HwIsbO2NaezW5q2H8xyuz5l/?=
- =?us-ascii?Q?gn1VG1oTbtdMXAWphQx+xU3UGvCGh8SSRabVclKszUz4vAlAkgxDmJEFU2MX?=
- =?us-ascii?Q?icjORYZpNwkD3aBVek7X2nr2JsqTs73sVgorIAcqI1Jv9VKZ5X/7zw7YX7vZ?=
- =?us-ascii?Q?XShMuq2426igi/xC7fWWbXYcVUidsSm7oUuLSZfIgmmuaXWNzGNaorcxRo0j?=
- =?us-ascii?Q?TwzqHkPhNe2ppCI5XIIoySuuBAxZuDdA5FgJj66QQ86D8em5Mh3ot73LhFvB?=
- =?us-ascii?Q?BWI5tZRvXpnoptRWBnaDX+ExtYJ2lrWz70WK5z3OV7YlWbLWHpz67VUWATu7?=
- =?us-ascii?Q?egyJap8PeeLwKowtkgMIGaIb2Aax9sOpB01nr80t76TKhGjJX8KotklobYCP?=
- =?us-ascii?Q?zz0J7unJp5++0Gte2BWVSaSBnzq0axpD3pex/eWa3s3JapkT+CbrLvlBevJ/?=
- =?us-ascii?Q?1FHzKUmuYZF08Hv2hIibeFP/4lQmJGWSUZyOhXuewSsRcSUucXOWebCxlypf?=
- =?us-ascii?Q?ZzOkgV8MmDj3KgnI7YNr2d+3bqz9154r93Bg3Vdfh/iJMu9s9f3qQcpEM5/i?=
- =?us-ascii?Q?fuBsQk5hhk1COroLaawjRW1vXKDjwOezSKeTXyOwOP2ItB/SCmwQ+pIBLqgP?=
- =?us-ascii?Q?c/C8ipQp48W2aj8JTRg0Uef0gDL3ohqV1z00F83nze7fdAppuW56Nq4Apbz2?=
- =?us-ascii?Q?uU3qpjGXwEKynGvdG/9tc4yBXN2v2QixynM9bWnYPJd9LNNEaAQL36cFs4kn?=
- =?us-ascii?Q?t1rBNLxqSxM1a+r9TwGqAfP+jSCjh7hjmHQj0PejnVx12mJSuV8/7DBeR0oG?=
- =?us-ascii?Q?nKofv9EB1bGKKa9yDhLrm2nh2+fOo9iMARnakN2OEitM15UR+YAq54X2TZjz?=
- =?us-ascii?Q?w9iOifssjMZpREHigD70HyF8JXCqzF69Gq9Yf9NontYyawO0Rh/UiTrDIJqK?=
- =?us-ascii?Q?B1TUfGfPlseI1WpLTrwZVx1YbQ2lN2p1G8QB+t7BoaRK1zhDuHy+SxzYz6NJ?=
- =?us-ascii?Q?jRAuUOD8YS3E6CRdxFRLOqeKMj9dwJ5pC8uCR2l++19Nx3VGGXS3V3clmrVh?=
- =?us-ascii?Q?A7ebkYlBuUpwNKwmi8iXVvehDzTq01hdlsj2AprDzhiRALpvPhdt02iJ+N1j?=
- =?us-ascii?Q?WBCedRm1YuTDIYz6FdyKdFn3Fad7rF0v9qcdiWwPO7fB0SVOuXpoIlW+kUPj?=
- =?us-ascii?Q?bYOlTMdlphVcFhT6w79Nzf+X1tBSUA/pmZf+ZY4psJlTiHaJCVNocrMofLOS?=
- =?us-ascii?Q?XDC+Yf44IvghOSJ11aNR6HoaufKSwi8kpOsrXdGFs+l4ticLwbj2gb2jf4O5?=
- =?us-ascii?Q?OMMt//bj88LcCOlH8kZ9lzsVj/51kYd7XEEBEQAYqAeopQqmc+25vBOOXUkq?=
- =?us-ascii?Q?+ZbhDg3KsQ=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e400cfa3-1f70-4fcd-c918-08df5c9cd06c
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 00:21:09.3883
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: dJDFx7nHjjpPVHT9AEhnQZDptwwQvekn+3WkZ7sefbxQ6WQxHzPA/2DZcDF5AuJwQDwj1z55QiXPGoOkNkowgg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MN2PR12MB4318
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_162118_330004_14706E49 
-X-CRM114-Status: GOOD (  19.15  )
-X-Spam-Score: -3.1 (---)
+X-CRM114-CacheID: sfid-20261217_163717_663255_E827A69E 
+X-CRM114-Status: UNSURE (   8.61  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.9 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,59 +104,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Akari,
+The i.MX93 DSI controller has no directly attached DSI peripheral,
+so its address and size cells trigger avoid_unnecessary_addr_size
+warnings when building i.MX93 DTBs with W=1:
 
-Both links point to commits of mine in a downstream tree, written
-against an earlier version of this driver, so let me answer for those
-two. I repeated both tests today on a board with a CS42L43 and four
-CS35L56 on one link. The kernel was a downstream one, since the board
-needs platform code that is not upstream yet, but with the same PCM
-formats, the same AFE routes and the same DAI pin allocation as the
-applied series.
+Warning (avoid_unnecessary_addr_size): /soc@0/dsi@4ae10000: 
+unnecessary #address-cells/#size-cells without "ranges", "dma-ranges"
+or child "reg" or "ranges" property
 
-On Thu, Dec 17, 2026 at 12:39 AM Akari Tsuyukusa <akkun11.open@gmail.com> wrote:
-> 2. What about S32_LE?
->
-> NVIDIA reports that S32_LE causes severe distortion [2].
-> Have you tested it on your hardware?
+Remove the cell properties from the controller. Keep the cells in
+the ports node, where they describe the graph port numbers.
 
-It still fails on this board. S16_LE and S24_LE play clean on the
-speakers and on the jack. With S32_LE the left channel is distorted and
-the right channel is very quiet, on both outputs.
+Fixes: 892f06a07df4 ("arm64: dts: freescale: imx93: Add MIPI DSI controller node")
+Signed-off-by: Fabio Estevam <festevam@gmail.com>
+---
+ arch/arm64/boot/dts/freescale/imx93.dtsi | 2 --
+ 1 file changed, 2 deletions(-)
 
-The AFE is not the cause, and [2] is not the right fix. The SoundWire
-DAIs of these codecs declare S16_LE and S24_LE only
-(CS42L43_SDW_FORMATS, CS35L56_RX_FORMATS), while the front ends offer
-S32_LE, and the machine driver does not limit the front end to what
-the back end supports. That also explains why S32_LE was clean on
-boards with RT1320 amplifiers, which do declare it.
+diff --git a/arch/arm64/boot/dts/freescale/imx93.dtsi b/arch/arm64/boot/dts/freescale/imx93.dtsi
+index 1123e372eb79..2ae41c5534de 100644
+--- a/arch/arm64/boot/dts/freescale/imx93.dtsi
++++ b/arch/arm64/boot/dts/freescale/imx93.dtsi
+@@ -70,8 +70,6 @@ dsi: dsi@4ae10000 {
+ 			clock-names = "pclk", "pix", "phy_cfg", "phy_ref";
+ 			fsl,media-blk-ctrl = <&media_blk_ctrl>;
+ 			power-domains = <&media_blk_ctrl 0>;
+-			#address-cells = <1>;
+-			#size-cells = <0>;
+ 			status = "disabled";
+ 
+ 			ports {
+-- 
+2.43.0
 
-With dpcm_merged_format set on the front end links, the PCMs on this
-board offer S16_LE and S24_LE only and S32_LE is refused, on the
-speakers and on the jack. I will send that as a patch on top of the
-applied series.
-
-> 3. What about jack playback routing?
->
-> NVIDIA reports that the current DP allocation breaks jack playback on
-> single-link systems [3].
-
-This one needs no kernel change any more. [3] worked around an earlier
-version where the jack stream had to end on DP5. With the pin
-allocation of the applied series the jack is on DP2 on this board, and
-it plays on both channels once user space selects the route, either
-DL1 -> PDI5 -> DP2 or DL1 -> PDI2 -> DP2. A profile that always sends
-PDI5 to DP5 fails to open the jack PCM here, so the fix belongs in the
-UCM configuration. I will update the pending alsa-ucm-conf change.
-
-Regards,
-David
 
