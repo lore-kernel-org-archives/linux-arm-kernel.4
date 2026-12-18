@@ -2,137 +2,153 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5217D606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:36:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CD5606A687
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:38:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rtn5EJAK;
-	dkim=pass (2048-bit key) header.d=t0.technology header.i=@t0.technology header.a=rsa-sha256 header.s=google header.b=WJPq7m/7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=429FdjlQ;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDdsRSsu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=z0bZtZuCn3qH0E69L7f4tXb5F4LWRCafaoMHpwaXEN4=; b=rtn5EJAKwetnUIBCNAqazyYWC2
-	vq0Pkz8Qv9+QtaSULogLdlhsc/x0m5nfjMmp8Kr1HAjZfI6yFRtaRaAsm5iji0hhpSF3R9jJyf10o
-	UI9TG1AXnpdxIsIHleil+31zS59xrV7RbstksshJ5tU/iIlHrSWd4AFmAIqNjddQIvyIjTrj3rewT
-	RSvwyo5h9tvLprau4IYB0/BW9EQJlGffPq1xZsDI46fJFP1IWQG2ku5hASHsW6r+U+76cbqD4aqTU
-	LZ3ZUU/d0r9Z3v260n2qKaP34vAFnMuVNSpyeQ47x3j/SUmImDWLINcBsgNdG+KQmJEgswGu6m37A
-	Pkriumag==;
+	bh=4+dKvNFJX0GY/AifZoxXz3WI8PYBxSM1b8HTg0NlIBQ=; b=429FdjlQNgadVVLSwTkDYIRCNu
+	+PNw/yhISfgXnCw1NMdXhvjlQfCBiqJTqS20kC6robLk7kkE7zvhWOGv8m8nWjbFWmK5X3Ar9lg87
+	KtY3lK+6hkrtyJH2mnsEiJ2ysg64DnhcEpoxaYOiyJOdJV9ji+w8ovskkmkbx8XImbYFcQAPyNmuF
+	k/aicwG9KU3Q3UX7D0kwGgqZ5gL/7aDrAwy7L1pRDDdAqIwprgJRdmVQ0mbzAmis0msU9FKSG9zTe
+	HRBAsMBFaPL9zNjmYndNwG62/pQ/b+rdHUj1HbK89tF0XrncwnXZvSYhfwrcOpfLZ3nwZL63Kajpq
+	8hMfZtCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeeab-00000003cOc-0LtW;
-	Fri, 18 Dec 2026 20:30:05 +0000
-Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
+	id 1xeff1-00000003gsS-16h1;
+	Fri, 18 Dec 2026 21:38:43 +0000
+Received: from mail-westus3azlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c107::1] helo=PH8PR06CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeeaX-00000003cNI-3a7F
+	id 1xefex-00000003grd-1Y4S
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 20:30:03 +0000
-Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f0213202fdso12389605ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 12:30:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=t0.technology; s=google; t=1797625800; x=1798230600; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=z0bZtZuCn3qH0E69L7f4tXb5F4LWRCafaoMHpwaXEN4=;
-        b=WJPq7m/7jdeKHjr6e5RiqyES5KuhUMt4KXK+tKvWeBYOIWXMi2L1u8gkQm2EdGqPow
-         xx6GIuLVYW3b6TY/6M4n2GlkfrGK4ITrGJgds9upQjrmPM2LiP4CcbvcIVaX0XgOpGj+
-         quBUb04d+0jXbEPNrOZn4FxdsKpFAK2Bt2ULtzNQmiRlXI9cRN0WGjPLD1RvPUzeBdGj
-         SwY7fp+EmfRsWuj6wwSqGshgnulJecX+FX9VT/1URwlAYi+++STYGPKjGSZZBYffWcEU
-         qtO1sCqqA0X4ajH4OXX+8BejRYheoeDfXOV+QlysLXUOV4waM7zQRSErEpOiJG/tqKvk
-         r52g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797625800; x=1798230600;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=z0bZtZuCn3qH0E69L7f4tXb5F4LWRCafaoMHpwaXEN4=;
-        b=harL6o6BRS4ABcwbw4O7/WLW0sFgf1y2+P1zMdNN8/+R3/4O5KhPDlhUcmoRrsGoKt
-         lPP4HXHpuxc3MljkJCjhVvCiZzlGHaIGfWX7KThjmvULZfcd0RWe78zPSyzytsmWcsf/
-         GI5oni1N+BIVjwItC+bDhvSDnwfX+WSOYxqiRW7qyCDhH/3yXuFcpxIynQF3vYuPOiyL
-         YxfHfKSqhITI0gaH4cptCe8yJewoEXF6AbMBqc5uVKI03BL//Qiwvb73DNG6QoUe5YbT
-         cq6n9dan2lUb32vcluVAlSBRIEw9ROOcQovia2x4LKEkZ4eZaLTSBNzPNRWQ8kirHRL+
-         cClA==
-X-Forwarded-Encrypted: i=1; AL+hErH4RXHENLDOQRbEPfrbXSJumwiXSgqDUtGdx3qkRqEj6PCg9iP0H3dC2GsWnEg0M+v3ZyXEBLlWfgJDKVNKwuRT@lists.infradead.org
-X-Gm-Message-State: AB4q+uEej9hQ5D/xmSqd8tS3QQV87PEs59Kxpy7M4khHNyhSDEWua1Xz
-	wBK//IE1Id+Ot1GtPi/i7KuleAiiQwBls5bXki/KXwx87Qa3dFQTYcU9xFOKiI9yweQ=
-X-Gm-Gg: AZFdTZcpO/EW7Em8K69zom4UjoT7vhrGoyOYKBI1Bml/isp4RWYaAZzhia2QfQm6NqL
-	8dskvcERhVsN4nPVc8AnfF0rwHMy7qwpu+vum3dDOemC99otbI6HGRhry10A2pXllFJZqQeH3xW
-	BWbVPEpF4sJdzdJXcNlQrzY71F0agu807/VDvujDh7vaw96RakGpzpurZ46mVSwel8+vyoKunUp
-	UcoSXalb/K1VRbWcOVuCa9wUZoGr8TotHMt88JMmu2VrBWE7KdOafCZ0Fo/UzFxzgJl7jyTJLfU
-	zRQHMh+ylWMdF2bnblGonTyKm19yn0zEVbSTUJXT3AqbX3uSwr+Gab5G95wSWsSZBoVgMPFh0Nr
-	ya87ybDGZgqVFvV2ST8IzoMAyhrOH/DxnwAdi7t+OjJI/uR/UIs5naYhYWus3upAF4mLZT+YISM
-	QaIqW/QkcvbH8mbptqZzLcObt+t5Ik92Hioi3KIqqyuSkbDv86tFN9YETbkjubcuSGHUmc6cexA
-	P8N0DpqZw3GEHc6vdSuT8zfjqp8VS/Zc6wN/D+fUm9u3kFVr7OdopW/eyDFAn+co+pjyMFoXFxZ
-	p/P04zJK8waX+N1mFn+PZJZGyNUIZcSyyZYypkloD80k2TrKNoj/vLZQCWotTI4mutA2uhGOmbA
-	V1fBQQbYK3NHAYg==
-X-Received: by 2002:a17:903:41c8:b0:2e4:adb3:c776 with SMTP id d9443c01a7336-2f548a2ed5fmr66789155ad.24.1797625800334;
-        Fri, 18 Dec 2026 12:30:00 -0800 (PST)
-Received: from spillway.. (d75-157-214-184.bchsia.telus.net. [75.157.214.184])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f56332eeedsm28897025ad.22.2026.12.18.12.29.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 12:29:59 -0800 (PST)
-From: Graeme Smecher <gsmecher@t0.technology>
-To: netdev@vger.kernel.org
-Cc: bpf@vger.kernel.org,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	Magnus Karlsson <magnus.karlsson@intel.com>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	=?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	intel-wired-lan@lists.osuosl.org,
-	Joshua Washington <joshwash@google.com>,
-	Harshitha Ramamurthy <hramamurthy@google.com>,
-	Gerhard Engleder <gerhard@engleder-embedded.com>,
-	Alexander Lobakin <aleksander.lobakin@intel.com>,
-	Dima Ruinskiy <dima.ruinskiy@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jeroen de Borst <jeroendb@google.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Praveen Kaligineedi <pkaligineedi@google.com>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	MD Danish Anwar <danishanwar@ti.com>,
-	Roger Quadros <rogerq@kernel.org>,
-	Meghana Malladi <m-malladi@ti.com>,
-	David Carlier <devnexen@gmail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ankit Garg <nktgrg@google.com>,
-	Jordan Rhee <jordanrhee@google.com>,
-	Philippe Schenker <philippe.schenker@impulsing.ch>
-Subject: [PATCH net v3 0/9] xsk: fix leaks and Tx cleanup with zero-copy XDP_TX
-Date: Fri, 18 Dec 2026 13:29:54 -0700
-Message-ID: <20261218202953.3275-11-gsmecher@t0.technology>
-X-Mailer: git-send-email 2.47.3
+	Fri, 18 Dec 2026 21:38:41 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kqozffLEXJHzFbmOEM3FKNLGgyr5GmRI2NzFvEwg8dxsYeHrX62HfkFVBsFJogR5w9znnapPrxR9jubdhrIeDA0RWgTGqDlQ+YgZOOFqAuXTP2W7mTVKVH9U5s8tqnNibSvlERgNOZX50UygEpnccBrJw1Y8JrGakHn9Ox7LiUz8GpwBZlIfYyUKyAO8O1onWwuD0Effqa9bt9CxE7LNcI6idNtuibhn0o+8s5DfqTj7WaLZ+hp7zyTiiq616EYzxRhLmlcOhVIOmalh4XP55DDA9bRcsEIPLfycILy0I9ZXaTkbSmBNKr4bNlP93NN6f0cWrDTgLxlN4TO7Op6hbg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=4+dKvNFJX0GY/AifZoxXz3WI8PYBxSM1b8HTg0NlIBQ=;
+ b=i3NCStS6yvt6M8byA/ZcKfXYUBibpuV18jKXAuBcELtYlXlTSyVfweaxqO72Z9Nk5sDGeIL5yJOG+ZpP1srFH1/SwoTVd8GAtXD05YeKZIfVa39/u0cZHN0y0xvLOtwIZLuF0fnZhKJCkGPklymZ16Sm8tdnB8GukT66NTrKE1iNI60wfLInOybQAM3tAMkBX6F/1NUYB5Uwm95I/K1jwzbPwEKT0oOC9MMK7ASA9DeMn6VmTkkZa3UoU7PD4CWpOfQNMbGFvFMIl56SyIV9sXlW7918Om5lSo1syDEn6Ds4A7Harwaiofp3ssiBimgDwDvTYFcDPV4qde9DxG3T5w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=4+dKvNFJX0GY/AifZoxXz3WI8PYBxSM1b8HTg0NlIBQ=;
+ b=VDdsRSsuUCsXECmafd70b/uu5oM82Pgp7TVHrJnID8ktd60t/oQ01CPRubBH1+fguUmuVJa+mtcw+uPiScA8om27RBkFQ4PEKgju9HOxis0xlmYNlImDj5/COLTzewy/exc25PEc2OAzkYvl4RD4P+2sU9cKncgQbTa3LTEziUQ=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by DS0PR12MB9447.namprd12.prod.outlook.com (2603:10b6:8:1b4::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
+ 2026 21:38:33 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 21:38:32 +0000
+Message-ID: <1f6f776c-8d49-4dc1-8542-f3624066aa64@amd.com>
+Date: Fri, 18 Dec 2026 15:38:28 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 17/20] fs/resctrl: Reject mode changes for groups
+ backing kernel mode
+To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
+ reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
+ fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
+ ewanhai-oc@zhaoxin.com, nikunj@amd.com,
+ ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
+ peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
+ kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
+ darwi@linutronix.de, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ eranian@google.com, peternewman@google.com
+References: <cover.1797449633.git.babu.moger@amd.com>
+ <4556fbf2acbdfcaa601ac91bf0fced3085f3c57b.1797449633.git.babu.moger@amd.com>
+Content-Language: en-US
+From: "Moger, Babu" <bmoger@amd.com>
+In-Reply-To: <4556fbf2acbdfcaa601ac91bf0fced3085f3c57b.1797449633.git.babu.moger@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: DS7PR06CA0018.namprd06.prod.outlook.com (2603:10b6:8:2a::9)
+ To BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|DS0PR12MB9447:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9d21dcc8-26a8-48e1-e162-08df5d4f437c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|11063799006|56012099006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|260925021911599003|261022075727099003|261021121427099003|260925022911599003|260925021311599003|261102123227099003|261026121527099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: vH7pTzoopnJ2Y1S1MuDJvAcELbFEX37gr5cavFnUDU4H3clBVhnMuk3YciVk1/wt2Knnb/RCH3VqmAQ0RZnUAqp6+kDAsAjFOFQp9/QAG9oCRtXdNiLDIoY978Vea5xGyvNhg7X+NY8twpDL+1jGy9saKYodnrpnzNIhapihYL5OUcR2aWg3VXVUa8t+t5Xbv4yfucBBewGJyfumtr0M+QOhmMHIuPS5gx7UiONGndjXz92GwM8cBRjaMbdEEzCculctH65OaW5bCuUzEecsjyD8+xotgEKqxeGxrSn+i2LS9WwtasZRx1dyXeiZ0Z2v4+XqMJ8bm+YIyPZx4vVz1uXDDj3MRU7xRlvyqo41aBPR34bPq10knOvVe1nQRr+TyX2xqX50NpopcgzkqtkJBwSDDNQ5DTtmyv5hUXHcQrwgksi89dKjQY1YiFEi4Nmx4r4CBrFiMnL9SDBmVGhZ8fMhaHbGVYUhel6kqBdhoaREYltSO/ozlrogDHL/G6JnzBcjt4qrTwaHOm5/VaeZUF60uu9y7/tz20ETGkeRNiAQe4DBPDQuP7eQp83MgdCxGDZQayCIeSJx69yjBYFWYYnmUdpoh9cNkC/h9ZY+jxA=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(260925021911599003)(261022075727099003)(261021121427099003)(260925022911599003)(260925021311599003)(261102123227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cVIrcy8vd1JvR0NMWmVSMHArQ0VjUHdTdWJQelhEbjExa3pZYW1hbVVENW1v?=
+ =?utf-8?B?aW9zK1dFU2FFUzBOQi93d1Myd1hkdTFLWEttcmNsand1QlgzTCtGOGp6Nm02?=
+ =?utf-8?B?NWhoeXZZWmg2WVcwNHp2VExlT3NXVndaZFNBdkhBbnoyNDJjdWZPM3FmN2tH?=
+ =?utf-8?B?Z25GOGFua3FnWTZlUU1KemZHY215Nnh0VEN3TDJWdVdZU2lxc2JtUEFqQ0dN?=
+ =?utf-8?B?MU1KVURXQ2Nqdm8wQ1N3WnhMeHNTQmxMclhRQjhUSVhtOW1PZHNhQ0J3Qnln?=
+ =?utf-8?B?SFl3MWl5MnVJSkE0d0tpbWc0anZDdWhVY29nSkgwUWJXbS9aYzlXQTJJWG5T?=
+ =?utf-8?B?emJCeDRRZCtOb1pTMkpVYm1zS21mTEs2MEhKZHFVZFRSRTNUTUpFUGpHdFha?=
+ =?utf-8?B?ZWVYNWJTZGV4NGwwV1hTYThGZ3FpblNheDVWNE1GSDNjODRTQ2JwT2xvSjhm?=
+ =?utf-8?B?MXJTYkpSaURoRTUwV2l3WTRNZ0c5cTZuOFZ5c1Zmb0dIeVZpeFkwQ3dDd3ds?=
+ =?utf-8?B?RlNabFFiWlpaWFYzSVViOVlPbTVGc1g4NWEzcGJwY3BrQmZodmlUa296REpZ?=
+ =?utf-8?B?MzBrSWNrWHpkNFJ5NE9ST0RBTEpBYkV6S253UUQ3NjhtekRRM3V3MkwwSWVa?=
+ =?utf-8?B?VE9NYlpyMEg4bFUzZzFWOEhIVC9qbmNEZWFLTXBoYnJSRnBuZE03eGZvbHBX?=
+ =?utf-8?B?VjljaGhGRTE1Z2hxS1ZHYTZkNStQM2xaVmVYRDlVcTNKN2RzNWpUSG9yRG5p?=
+ =?utf-8?B?dDBRTEowZTV4bk1OaHdFTkMwSkdLWnJaVnprSFJwRjNZL0F3ZGY3UE1GRTha?=
+ =?utf-8?B?TUo2dWcxQzdWYW5ONitheko2S1F3aGRiZDFCNzMzQVdGWCs5ZGNESkc5OGlM?=
+ =?utf-8?B?V2paQ08xZkx2b0F3U3NicW45ZWo4b1JBdnhjcHhtTGdkVFZPZzBDNkx6a2Zt?=
+ =?utf-8?B?dXlUQ1pGUDZHdkpqWXBPNllPWnpucE1XcW5KSlFET0h5d3BKVDFZVmRwdFgx?=
+ =?utf-8?B?MjY0OUZKb05hOEFWZ1RKM3FtRmhHSytNazJxeE44dGpjY1hoVE1mYk1OaHhj?=
+ =?utf-8?B?bXUvNmhwcVhrVHVKTGkyZFR3TzlSSzRscjl0MHJneitKcU9vbnZ4NFVCMkZv?=
+ =?utf-8?B?MVN0ekhycGtqYmFtRUNKeXdwaEhhWDVFUTJybm8wTThjRUZQdEtIN3pqL3Y1?=
+ =?utf-8?B?TmZiZ0V3WDBTWlVLSTFHSzZBdmI4dFUrVUt3WFJ0eXVldlZwcGJwNXFjTUpP?=
+ =?utf-8?B?bDRtdUV3bmtsQ25CcVQ0K2orWEtlVU5SL1JWMlJEeVBVOC9CazhsWlYrV09S?=
+ =?utf-8?B?M21VM3JEckV4dnBqdDNtSEV5NWdvYytTcklhbHBBNW9PamRzeEdSd3MzSTV3?=
+ =?utf-8?B?bVNFSGV0VFV4TVdDVmZ4UHdud2xPRXJ1N0N5QXZ5dlF1am9hMGtLcEIrbkx5?=
+ =?utf-8?B?UWJVa3I5czZRcVlKSVFKdXBvYnA1bWk5S3FYVkloOHplV0xHQk53Z1lnU2NP?=
+ =?utf-8?B?K0FVN0RhS1loSklNWTJra1cwZXlhckVBVnJ5eXVjdzBGVHlrWjhXdkFLa3B3?=
+ =?utf-8?B?NzFQczNaVjhPTENLTm5xK1l2Z1pLSFIvS2tMUGx3Skxqc0lhd2RzekpYN1Zw?=
+ =?utf-8?B?TGZOVzhFV0I2QUMyVjZqVXcwY2wyR21xaHp2VExMZmxtL1FkdzFObTY2ZkFH?=
+ =?utf-8?B?Qk5FVEg5end4Sm9Hd1NlY1UxNU5XTUJFd1Z4ZTlLd2pFZkh4SHowQnFrU2Rn?=
+ =?utf-8?B?V040b3l2RmVncHVLS08yLzlMTEhNQ21tbUlLM0RkNldSTzRxQTZVTjRkZmtX?=
+ =?utf-8?B?c3RzWi9HVllmbVF4Z1BuNDFhWmR4TXRCSmFCUjBEMTRZMEdWSUZWWHhobUhX?=
+ =?utf-8?B?eTU1T1NLUHdSZmcwanNpdU1COHZjZkJXd3JtMDhpcW45L201QVI2S2hmcXoz?=
+ =?utf-8?B?KzIxbFIySWQvL3ViZmpyWUJ2eXQ3QnkvVXFtc0w2REt2d3pSaGZUS0Rqbzgv?=
+ =?utf-8?B?SHhHeTlWcUZkNk9BNHVBS3FteGVwZHNXK0lRc3g5OTJKd05oeHQwYWhhTjhH?=
+ =?utf-8?B?UHJqdnF0ZEYrY2pCdUdzbitlM1AxYkFyOHI0N3hCMVpDODRUYzEyeGloVWNF?=
+ =?utf-8?B?VFJxVlFrOTkrK1JORkJHSnQ4L3hHOVBNMXh3WFlzK3BOc05lQjltMGlmRmF3?=
+ =?utf-8?B?K09aSU1QWkl5Q0pHR2wxVC9qSmpjeldtdk5EOWt3YUkwaU9pVUdjQzZEQm15?=
+ =?utf-8?B?VWFDTE1MbHVOWVFwQmJiYytWNGVKc2xWdFVSNTRZTFJOZjg5NVhGcG93MDla?=
+ =?utf-8?Q?/UyQ9RWihLO+J1JtGY?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9d21dcc8-26a8-48e1-e162-08df5d4f437c
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:38:32.7159
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: cL0mc4yO8KLGmvsz8qs+1Acm0IBPZ+C4JNVmhvm4MRTjoxszY89Y2uWB9kTdsx0M
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9447
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_123001_954547_4FD3B320 
-X-CRM114-Status: GOOD (  13.54  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_133840_325648_E098AD5B 
+X-CRM114-Status: GOOD (  28.94  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -143,80 +159,217 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On XDP_TX, xdp_convert_buff_to_frame() copies AF_XDP zero-copy buffs into
-new pages. Several drivers leak the copy if it can't be queued (patches 2
-and 4-8). Patch 1 fixes a related double free in i40e. Patches 3 and 9
-fix the cleanup of XDP frames on Tx rings with an AF_XDP socket.
-
-The ixgbe leak was reproduced on an X520 with unmodified 7.3.4, and is
-gone with its patch applied. Patch 9 was tested on an X520. The other
-patches are compile-tested only.
-
-ice needs a similar cleanup fix, but also a lock: ndo_xdp_xmit and the NAPI
-can use the same ring on different CPUs. ixgbe has that race too, so I will
-send those fixes as a separate series. i40e looks to have it as well, but I
-don't have the hardware to test a fix.
-
-The icssg leak (patch 8) is separate from the DMA address bug fixed by David
-Carlier's patch. They can be applied in any order:
-https://lore.kernel.org/all/20260625063121.24746-1-devnexen@gmail.com/
-
-AI assisted (Opus 5.5).
-
-v3:
- - Patch 3: fix the kernel-doc of the return value (netdev CI).
- - Patch 9: publish next_to_use with release semantics, so the cleanup
-   sees next_to_watch of frames sent from another CPU, and clear
-   next_to_watch when a frame is done (Sashiko).
- - Cc Lorenzo, Ankit, Jordan and Philippe, whom I missed in v2.
- - Add Aleksandr's Reviewed-by to patches 1, 2 and 7.
-
-v2:
- - Target net, and Cc the maintainers, whom I missed in v1.
- - Drop the redirect leak fix, as Maciej already posted one (Alexei).
- - Drop the igc leak fix, as Paul Moses already posted one.
- - Split the frag copy out, to be sent after these land (Alexei).
- - Patch 1: new, split out of the i40e leak fix (Sashiko).
- - Patch 8: new, the same leak in icssg.
- - Patch 9: new, the same kind of cleanup bug in ixgbe (also reported by
-   Alexei). His ice Rx buffer length bug will be fixed separately.
- - Patch 6 (gve): check the type of the frame, not rx->xsk_pool (Sashiko).
-
-v2: https://lore.kernel.org/all/20261217184316.28888-11-gsmecher@t0.technology/
-v1: https://lore.kernel.org/all/20261216185622.5655-1-gsmecher@t0.technology/
-
-Graeme Smecher (9):
-  i40e: fix double free when mapping an XDP frame fails
-  i40e: free the frame copy when XSK zero-copy XDP_TX fails
-  i40e: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-  ixgbe: free the frame copy when XSK zero-copy XDP_TX fails
-  igb: free the frame copy when XSK zero-copy XDP_TX fails
-  gve: free the frame copy when XSK zero-copy XDP_TX fails
-  tsnep: free the frame copy when XSK zero-copy XDP_TX fails
-  net: ti: icssg: free the frame copy when XSK zero-copy XDP_TX fails
-  ixgbe: fix cleanup of multi-buffer XDP frames on AF_XDP Tx rings
-
- drivers/net/ethernet/engleder/tsnep_main.c    |  4 +
- drivers/net/ethernet/google/gve/gve_rx_dqo.c  |  4 +
- drivers/net/ethernet/intel/i40e/i40e_txrx.c   | 12 ++-
- drivers/net/ethernet/intel/i40e/i40e_xsk.c    | 71 ++++++++------
- drivers/net/ethernet/intel/igb/igb_main.c     | 12 ++-
- drivers/net/ethernet/intel/ixgbe/ixgbe_main.c |  3 +-
- drivers/net/ethernet/intel/ixgbe/ixgbe_xsk.c  | 93 +++++++++++--------
- drivers/net/ethernet/ti/icssg/icssg_common.c  |  3 +
- 8 files changed, 129 insertions(+), 73 deletions(-)
 
 
-base-commit: 484e57d2728ce26614e362891e2567e84245eab3
--- 
-2.47.3
+On 12/16/2026 1:33 PM, Babu Moger wrote:
+> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
+> CLOSID and/or RMID of its backing resource group. Since the CLOSID and RMID
+> are shared with the group's tasks, the backing group must remain shareable
+> while kernel mode is active.
+> 
+> Reject mode changes for a group backing the active kernel mode and for the
+> parent of a backing monitor group.
+> 
+> Also reject reparenting a backing monitor group, as it would change the
+> monitor group's parent and implicitly modify the active kernel mode
+> configuration.
+> 
+> Signed-off-by: Babu Moger <babu.moger@amd.com>
+> ---
+> v8: Rewrite the reason for rejecting mode changes so it does not depend on
+>      the shareable mode requirement.
+>      Use rdtgroup_backs_kmode_global() so the checks apply only when
+>      RESCTRL_GLOBAL_ENABLE_PER_CPU is active.
+> 
+> v7: Changelog update.
+>      Moved the patch after the kernel_mode modify interface.
+>      Added code comments to justify reparenting.
+> 
+> v6: New patch to fix sashiko feedback.
+>      https://sashiko.dev/#/patchset/cover.1787772750.git.babu.moger%40amd.com
+> ---
+>   fs/resctrl/rdtgroup.c | 37 +++++++++++++++++++++++++++++++++++++
+>   1 file changed, 37 insertions(+)
+> 
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index ef41ab887481..e2c9b38f9bb3 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+> @@ -2046,6 +2046,24 @@ static bool rdtgroup_mode_test_exclusive(struct rdtgroup *rdtgrp)
+>   	return true;
+>   }
+>   
+> +/* True when @rdtgrp or one of its monitor groups backs the kernel mode. */
+> +static bool rdtgroup_has_kmode_global(struct rdtgroup *rdtgrp)
+> +{
+> +	struct rdtgroup *child;
+> +
+> +	if (rdtgroup_backs_kmode_global(rdtgrp))
+> +		return true;
+> +
+> +	if (rdtgrp->type != RDTCTRL_GROUP)
+> +		return false;
+> +
+> +	list_for_each_entry(child, &rdtgrp->mon.crdtgrp_list, mon.crdtgrp_list)
+> +		if (rdtgroup_backs_kmode_global(child))
+> +			return true;
+> +
+> +	return false;
+> +}
+> +
+>   /*
+>    * rdtgroup_mode_write - Modify the resource group's mode
+>    */
+> @@ -2086,6 +2104,12 @@ static ssize_t rdtgroup_mode_write(struct kernfs_open_file *of,
+>   		goto out;
+>   	}
+>   
+> +	if (rdtgroup_has_kmode_global(rdtgrp)) {
+> +		rdt_last_cmd_puts("Cannot change mode for kernel mode backing group\n");
+> +		ret = -EINVAL;
+> +		goto out;
+> +	}
+> +
+>   	if (!strcmp(buf, "shareable")) {
+>   		if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
+>   			ret = rdtgroup_locksetup_exit(rdtgrp);
+> @@ -4974,6 +4998,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
+>   		goto out;
+>   	}
+>   
+> +	/*
+> +	 * Changing the parent of a group backing the active kernel mode changes
+> +	 * the effective CLOSID and/or RMID configuration applied to kernel work.
+> +	 * Reject such moves and require kernel mode to be reconfigured explicitly
+> +	 * instead.
+> +	 */
+> +	if (rdtgroup_backs_kmode_global(rdtgrp) &&
+> +	    rdtgrp->mon.parent != new_prdtgrp) {
+> +		rdt_last_cmd_puts("Cannot move a group that backs kernel mode\n");
+> +		ret = -EPERM;
+> +		goto out;
+> +	}
+> +
+>   	/*
+>   	 * Allocate the cpumask for use in mongrp_reparent() to avoid the
+>   	 * possibility of failing to allocate it after kernfs_rename() has
+
+
+Sashiko reported:
+
+https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=17
+
+commit bb11566fff24dcfe49ee6a9ef20bd6ef111bbbab
+Author: Babu Moger <babu.moger@amd.com>
+
+fs/resctrl: Reject mode changes for groups backing kernel mode
+
+This patch adds rdtgroup_has_kmode_global() to reject mode changes for
+groups backing active RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode (and the
+parents of backing monitor groups), and rejects reparenting a backing
+monitor group in rdtgroup_rename().
+
+ > The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
+ > CLOSID and/or RMID of its backing resource group. Since the CLOSID 
+and RMID
+ > are shared with the group's tasks, the backing group must remain 
+shareable
+ > while kernel mode is active.
+
+Does this rationale match resctrl_kmode_global_validate() and
+rdtgroup_mode_write()?
+
+resctrl_kmode_global_validate() skips the RDT_MODE_SHAREABLE check when
+ctrl=inherit, allowing an exclusive group to back
+RESCTRL_GLOBAL_ENABLE_PER_CPU under ctrl=inherit;mon=assign.
+
+rdtgroup_mode_write() then rejects every mode change with -EINVAL
+regardless of resctrl_kmode.ctrl or the target mode, blocking even an
+exclusive-to-shareable switch and making the allowed state depend on
+configuration order.
+
+Documentation/filesystems/resctrl.rst also documents only the
+ctrl=assign shareable-mode rule and omits the new -EINVAL rejection on
+mode writes and -EPERM rejection on reparenting a backing monitor group.
+
+ > diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+ > index ef41ab887481a..e2c9b38f9bb3a 100644
+ > --- a/fs/resctrl/rdtgroup.c
+ > +++ b/fs/resctrl/rdtgroup.c
+
+[ ... ]
+
+ > @@ -2086,6 +2104,12 @@ static ssize_t rdtgroup_mode_write(struct 
+kernfs_open_file *of,
+ >  		goto out;
+ >  	}
+ >
+ > +	if (rdtgroup_has_kmode_global(rdtgrp)) {
+ > +		rdt_last_cmd_puts("Cannot change mode for kernel mode backing 
+group\n");
+ > +		ret = -EINVAL;
+ > +		goto out;
+ > +	}
+ > +
+ >  	if (!strcmp(buf, "shareable")) {
+ >  		if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
+ >  			ret = rdtgroup_locksetup_exit(rdtgrp);
+
+Can rdtgroup_schemata_write() still change the mode of a group backing
+kernel mode?
+
+Because resctrl_kmode_global_validate() skips the mode check when
+ctrl=inherit, a group in RDT_MODE_PSEUDO_LOCKSETUP can back
+RESCTRL_GLOBAL_ENABLE_PER_CPU under ctrl=inherit;mon=assign.
+
+Writing a valid CBM to its schemata file then calls
+rdtgroup_schemata_write() -> rdtgroup_pseudo_lock_create(), which
+transitions rdtgrp->mode to RDT_MODE_PSEUDO_LOCKED and frees
+rdtgrp->closid while the group still backs active kernel mode.
+
+Rejecting RDT_MODE_PSEUDO_LOCKSETUP and RDT_MODE_PSEUDO_LOCKED groups in
+resctrl_kmode_global_validate() regardless of ctrl_inherit would close
+this bypass.
+
+Can removing a pseudo-locksetup or pseudo-locked backing group trigger a
+use-after-free on resctrl_kmode.rdtgrp and program a freed RMID?
+
+When a group in RDT_MODE_PSEUDO_LOCKSETUP or RDT_MODE_PSEUDO_LOCKED
+backs RESCTRL_GLOBAL_ENABLE_PER_CPU under ctrl=inherit;mon=assign,
+mon=assign programs an RMID that rdtgroup_locksetup_enter() already
+released with free_rmid().
+
+Removing the group with rmdir takes rdtgroup_rmdir() ->
+rdtgroup_ctrl_remove(), skipping rdtgroup_kmode_global_deactivate().
+rdtgroup_kn_put() then frees rdtgrp while resctrl_kmode.rdtgrp still
+points to it, causing a use-after-free on info/kernel_mode reads.
+
+======================================================================
+
+I think blocking the pseudo-locked group in 
+resctrl_kmode_global_validate() should address all these issues.
+
+Something like this in patch 16:
+
+static int resctrl_kmode_global_validate(struct rdtgroup *rdtgrp,
+					 enum kmode_state *ctrl,
+					 enum kmode_state *mon)
+{
+if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP ||
+      rdtgrp->mode == RDT_MODE_PSEUDO_LOCKED) {
+      rdt_last_cmd_puts("Pseudo-locked group cannot back kernel mode\n");
+		return -EINVAL;
+}
+
+Thanks
+Babu
 
 
