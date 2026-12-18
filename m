@@ -2,168 +2,159 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A087606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:06:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874EF606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:07:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HbLvXh9m;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=VMWqEV6Z;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hyX4CMCQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hdrLRsOw;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RYUd1aKi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YlWdBaXf
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4CpUWDIh7BEamSWZhGLyGGlM9+ZmMHruJSpaxQ8mbAI=; b=HbLvXh9mowNNYO
-	asqYVS1YMnInO9VyE4yVSS7Q3cLH+wrCWv7j4WZYAMYlhqZ5H61zz1h+bJD5qyqtu98u2+LZhKp3c
-	4qaZBP99AqVlbvS0qoShBt24o1Cj+q7vSS7CyohGUqxnt6jiVwSkXzqcbC+JcIovvAvwA3PWrPh7m
-	yxlz0CMe77V6GBsp6uSeVckw7BUMAdtWHGbvrERQnTz2g76YwaMubrTfWAbZ+Fxby5QBzJQAA6San
-	TtRsoxEpouQq5FtHWoukjaNbJfAE3NzOOVFxbx1X8j1XmzbjzjNamAR76bX7GfPJkIBaNbia5H1aq
-	czE3tI/hPSKD+laOSeXg==;
+	List-Owner; bh=VCAN4TSp5XUeyFKMxID3f/jftKArYyQVWUENnXbpNsg=; b=hdrLRsOwj5Se3r
+	HF4CHSFbEKhb7ofb5+GoEvorOB6+7JT0Jqy7ODDY/9Doc0M89CcQy4+aOhlyjs5Iwp+fzmBKV+lOJ
+	WR0QgtsbBfXeqLNbjbT5QSQklvrlQtfdUAf9P6UrjsR/oNLL4YxjcV1KDmAYax0JmGqhZNBaUk3LB
+	6/betMrkyaXQMfm6lsXTA2LkxvzL8ejPTUzA3gFe/V/na3SiosFglscrH62TyX9QhrIs7uuXh4LSQ
+	PS/y4tZ0uul66HoqtzaOS7DdyMfzXB76jkStA8E2rF4nxiKr7m9TP8LtTucQlaj0wbbhYsGp0zusK
+	dDB1WEkMP45QCV+XWxjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUqy-00000001xWk-3oGc;
-	Fri, 18 Dec 2026 10:06:20 +0000
+	id 1xeUrk-00000001xvH-43ab;
+	Fri, 18 Dec 2026 10:07:08 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUqV-00000001xJz-0E7V
+	id 1xeUrb-00000001xq8-2ZD4
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 10:06:02 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7Q7p3479558
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 10:05:50 GMT
+	Fri, 18 Dec 2026 10:07:03 +0000
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PvtK1844573
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 10:06:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	4CpUWDIh7BEamSWZhGLyGGlM9+ZmMHruJSpaxQ8mbAI=; b=VMWqEV6ZwrXO6u+Y
-	uQ0kROTxo3h85leIoPsOrWGYLIPIF/S8Du8gYL3hiWUzyDxyN39KVniSWnIlY+Vc
-	Ga4ieAod6PIz/F9L1aZdb9iHWeho9iBD/B1kb2sdwj2GfNC0EoFsZpBlpq0ClOu+
-	3GW4/Ye/dxbvRpmrq6N1i/iT0w7Sj5meDJsfX8xyTwbf9ENN6ssVfWJTsw/3yQRK
-	m7YumJpA3+zmm6KR1XPrl977edCKbqiVrR3wIkhcyzVabLHYT5FT3dRKBGl/hA94
-	IbjUEKQmeeIAeOB9TWFdJAhXh6GQaDPaQGFhqdM00iY0V/5h0PAXNFcrkB4O/afa
-	Q+Vo2g==
-Received: from mail-ua1-f70.google.com (mail-ua1-f70.google.com [209.85.222.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmp7hb46a-1
+	VCAN4TSp5XUeyFKMxID3f/jftKArYyQVWUENnXbpNsg=; b=RYUd1aKiJrQjgBsh
+	7c9ppEklY8mIEvdD2bZn2OL2QibfosfnfO9gVFZpVvaMm+fLfKi/J4SPQ901zoNp
+	deiQjBlQdRqUxXAh7WsfX82rMAemqU/CUsxIPve1MeZYhKl1IphPwXqYxNkxYnkx
+	hrGCMgGZ8mvUZZDIKUxg70BAYfLHNhiZe5tOewARqikIBNSxn868wcS/xw/bBZoF
+	/vfYWOOr2ZgOa7LSJ7V+LIXn/UUquaO4V91YeX17+OjdXQZEgAPd8id4FXCmb5Dn
+	L5+N/8wjl13YtYmmAKQ+pNpNSl74l4svd8LLGN4u/U5NoA4By65zZ1vYmhEbsB4D
+	WPnbDQ==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0x1f-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 10:05:50 +0000 (GMT)
-Received: by mail-ua1-f70.google.com with SMTP id a1e0cc1a2514c-9a181365765so1140233241.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 02:05:49 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 10:06:58 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94f7c41163fso19082285a.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 02:06:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797588349; x=1798193149; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4CpUWDIh7BEamSWZhGLyGGlM9+ZmMHruJSpaxQ8mbAI=;
-        b=hyX4CMCQmy4tzcJXRsMr/DaYKDgukb/4DWXQmSRbSmUmJUXo0XKmlasUPaga6rQTRY
-         AL/IQVhrXiqqh/BQwvL7ZDIQtNQbhhei6nf/+mESa5nmcdQAepVUOz9bKdAqWLeoc0MR
-         Z9xk/TyzOyQCi3K9857bY5cFZsgxwrBPahwjQKhGd/kX1Q9N/On/B2UL5efJ6C78pkns
-         ww2JBmaBv4rINi8FYUADyM471It7lYK7shMELbrOOezfUaJMBd/Ms8ORcZe5Mm1IKQcN
-         lv7lZIaQb0WGvRV3GFtwjFnEXn0be/62fpXDaI882W4/mQyUyb5vPSKEsejTCZFppeQo
-         lZ0w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588349; x=1798193149;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797588418; x=1798193218; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=4CpUWDIh7BEamSWZhGLyGGlM9+ZmMHruJSpaxQ8mbAI=;
-        b=OT675jjh4fizSULk/kIpSPrrhgeJ9oM20STtnxKc+C9VB6dJQTIemS3MnqUBJORRcl
-         /Al+/A+w7BN82aQ2ozsBoe7we1NWDJ8sWM1DG1s9xgUkg9ee30P/Z0zBHSQk0UTjDc8Q
-         qe5M7fHv4l6cU5XM2izUvEQZt+rXmY/AfUvLMUCNoK60RpPoTWURJqeg63TGS22hGgR6
-         pLb181K8zYua/LSni1edlRer/SWRY66LDWo9pwhrUN6UErsqJuJiSWqDLRU3r8izQo44
-         zbWmc00YV5N54YCZtzAF4MnQ0n1L6WUt0IJEp/3KSf37Or7OAiwmXWyEFQhTTNbrkOcI
-         UcrA==
-X-Forwarded-Encrypted: i=1; AL+hErFU3rFhPQWvsrImbgtvecHbA6wZzEOl/Z8cuAmsMI+iDsCFLpe3/uWOITUdeeN0fv7NV1MS5f9KStWQNfxIgr50@lists.infradead.org
-X-Gm-Message-State: AB4q+uFt7e4woXNnbNm9mUV5J7uaHaqMiQbIJ7fbb7eow69UMAvrYjQ7
-	s0ot0A6Bs9ebR5H/aH+1mzgEwDbRckNg/WKWEb6nf5dq2zMc4JitzSg5w3pWwpcaUxo8iOobf5S
-	o4GjuYnTrwvAKY9f4okQfMHViH3HBUe963nvmPv2Bt/kfUWHQepCmMoivvY3yjsWgNS7K1T5mkw
-	zfQQ==
-X-Gm-Gg: AZFdTZcynStfOdaeSVgL7t/fnu6UWAM6QugWeCGIDrSX+HcdXi4/6KHhRYxVVV0XEH3
-	6appTjGuD/uLa1q0uZKB1FnpInzXg1Jg0LRlZHTBxHi35ifJ/PbK0Le7GW7pmOlewiSif4rBXEj
-	CyERzhMagYFwzqWcXIgukoVig9oUt2IWZ4uBlFjaFt6UXZxRBJQXkds5cLeJNcShgvk/BWSkFF3
-	OsRa8zakOevKaSOov8rS0eshqnsYD4J+xRohS8vuBpTCkZ68O//iPdIax1U5gR8tBSsDPxqCwG0
-	icJNR+Nxzc8QGNiiD0JLgCNi1Y7je/OrIbY+RkJK0JDYsm7DNzwt5CQlYsWzWaIhjIMljo0PGUG
-	ACv5tUmFg7s1m3d9ONoSTt+wpyaMGSiux0D7vVMJX0WyBicvxEf6fx7Gpt22TAIGt2x1Hi+qVzC
-	Y=
-X-Received: by 2002:a05:6102:8644:10b0:7db:806c:39de with SMTP id ada2fe7eead31-7dd7d0fe6a4mr408463137.25.1797588349233;
-        Fri, 18 Dec 2026 02:05:49 -0800 (PST)
-X-Received: by 2002:a05:6102:8644:10b0:7db:806c:39de with SMTP id ada2fe7eead31-7dd7d0fe6a4mr408452137.25.1797588348705;
-        Fri, 18 Dec 2026 02:05:48 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec0681b1f9sm10452962f8f.55.2026.12.18.02.05.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 02:05:47 -0800 (PST)
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:05:38 +0100
-Subject: [PATCH net-next v16 2/5] net: stmmac: remove software VLAN tag
- stripping
+        bh=VCAN4TSp5XUeyFKMxID3f/jftKArYyQVWUENnXbpNsg=;
+        b=YlWdBaXfN7z6ccnySZEBz1li8i/iXcCQh6cWIBptOhfIcYDMHHf4Gs2vG7ij+MY7S+
+         FxIzphQWJ3Au4SvwmkgC+nmOrGnZ8z2tWHyaei0/SGBKIauMd0sv+lcAnnX2IHKlu226
+         K05irN6+VbizRtI277VPsaLlBN3lppLNJ+u7ZKXSkcCKtiv8I5fCyPk1Aq1OxruJL5EJ
+         zre0KzZvscUJGwngQ01ubT9dPHRHU21czhuJ3hAxDcvjjW6QTWqxSy3x1QyzGN8PdOUg
+         Qk+PnTOlUWJH7YVyHghfUx525fWnIhy1oPqYGng9BBjInnAuFjDlPs/JS1MthU682TCY
+         ibNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797588418; x=1798193218;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=VCAN4TSp5XUeyFKMxID3f/jftKArYyQVWUENnXbpNsg=;
+        b=lDi6WrnDUO9/mQ8GnjiGpN6FfLiWjdMd5GpmPSehr7xANx+BSwYXiZgjXpkSQppH+n
+         etow6OVtoveFBbwGnHPOihsejWKKdSCpxMhHdSWPoY/ArQhgZlUD2r8jxxB4G20u/vs8
+         QUgs0HHcftQrxr+4VUTNF4Kj20vNRdZFqL2ug0J0toUGsFfN7JwhBsAQq3MDT3zb5Idi
+         COcm8flT3TX50ETjOHkNPzAr2QZPBCJL6ocDGQ8dbT1jfzAaVgJBqHedxFomV9DO5J/F
+         WrKe4ZCY8PmkkT+KKMQgevTYetY+q56v/0k9w9bR2S/gBVeC7XcU3e+m6LIr0EXSBM/R
+         TmjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGt6nndnUx9uzooV0yWWmaWv51NrIjwVTVi6gtrbuctJmNIwPxqfQCXGFuOXB3DZTMN+jv5+riPLdYlPIQZwt6r@lists.infradead.org
+X-Gm-Message-State: AB4q+uGpRRBuHcnfAZTu/WxwFCZ3yd6/+BL/laqQ3Dq52EoaigMsuycQ
+	LHTc5OaAZ/qSjIUDOSwzp5VIEqLzkMR44zy30G2Or1LufxmMIzynibARi/T7cnddPuF3Ijcpa2G
+	Ait8MUgZ1amVYSEvT0ezzOrWrEyJ6N67+AgMEKsdO0kyn8f06109zCMBiMNbTP4nBgza0R/e2tL
+	+RHhzVm5q8Jw==
+X-Gm-Gg: AZFdTZdJ7cC6eTumSbjItjwegqsELrNy6CRnfytnVUZ6PPXzyA8k7JfAehQbFDRNhti
+	J5WzJ+Om0Rklbk7g4lIzO+VN2Azow5ZtsctkT4gA2BjHPqLgD9FbwmLH69y8K6UCrBo6fUEOaNp
+	d5Fc/p7nUZSyIkUCwX5pyXcYLo017Yq3OMokAjRmhR6QCeIMK3UA/VdnohlEVf3LB5bljRljN/c
+	3v2lxoaVihjWdNpHOdph5tScc9llPfVcivB9kQD8BQOUBZKc/f93ib3LEWPE21eHN1y9uCBs0Y1
+	mxgC85vNnUiivBqMD/DsPO99KFdD13UVH4jUePeW47bcARU9auNX0BcnOnO/XZKOOrZjQELHWR7
+	1+1oTZk53RDVlB63FTGcQFsQKVM4i5I1DVXFdN5nrs9RjZnLpQh0dTbjrchz8/1XAAUen9v+UJz
+	Vy+BWcXg==
+X-Received: by 2002:a05:620a:8e89:b0:94b:65:7b8 with SMTP id af79cd13be357-94f129af5b1mr758048385a.3.1797588417878;
+        Fri, 18 Dec 2026 02:06:57 -0800 (PST)
+X-Received: by 2002:a05:620a:8e89:b0:94b:65:7b8 with SMTP id af79cd13be357-94f129af5b1mr758045085a.3.1797588417401;
+        Fri, 18 Dec 2026 02:06:57 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8063e01b8sm3880194a12.29.2026.12.18.02.06.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 02:06:56 -0800 (PST)
+Message-ID: <f9d32bf5-e349-47e6-bb6c-8c3149d67de6@oss.qualcomm.com>
+Date: Fri, 18 Dec 2026 11:06:52 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/5] arm64: dts: qcom: sdm845: Describe the SLPI
+ fastrpc compute banks
+To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Rob Clark <robin.clark@oss.qualcomm.com>,
+        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>,
+        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
+        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org
+References: <20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com>
+ <20261217-sdm845-slpi-v2-2-f1c3ef227739@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261217-sdm845-slpi-v2-2-f1c3ef227739@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-stmmac-rx-mb-v16-2-7b4c8bcc18c3@oss.qualcomm.com>
-References: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
-In-Reply-To: <20261218-stmmac-rx-mb-v16-0-7b4c8bcc18c3@oss.qualcomm.com>
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Alexei Starovoitov <ast@kernel.org>,
-        Daniel Borkmann <daniel@iogearbox.net>,
-        Jesper Dangaard Brouer <hawk@kernel.org>,
-        John Fastabend <john.fastabend@gmail.com>,
-        Stanislav Fomichev <sdf@fomichev.me>,
-        Jose Abreu <Jose.Abreu@synopsys.com>,
-        Ong Boon Leong <boon.leong.ong@intel.com>,
-        Simon Horman <horms@kernel.org>, Andrii Nakryiko <andrii@kernel.org>,
-        Eduard Zingerman <eddyz87@gmail.com>,
-        Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-        Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-        Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>,
-        Emil Tsalapatis <emil@etsalapatis.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        Matthew Gerlach <matthew.gerlach@altera.com>,
-        Boon Khai Ng <boon.khai.ng@altera.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Willem de Bruijn <willemb@google.com>
-Cc: netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        bpf@vger.kernel.org, Peilin He <he.peilin@zte.com.cn>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX1W41MlWAcTns
- t9Q2BLsqcat6GRlaNdzJljPzSf42ZjburRkFNhxTLmkdosAeBSwGzn1nK0DGYsGrsbFMV+CRuLe
- peZf3e3/AU4cUgrFaYDrayRMfGjsvZwisYhTaJeeXm4Bn8CVl+KhUJn2AiM5clhAtTyiMAgNd5F
- r8rV8LuRc464AnwqIxrLFuj73YoXv3hT1YLlDWuz5H2PzGYaNTae/AWfun1KmcxDEsD25Vxk2xF
- TGZeuGBBqpCJipkSj/1yPOoX1X3gNfbO1LjsUS2SyG3f6Uzc5JhHR7loeICHvrAQZx6we4sKnYc
- YnQvFwS86Ah+kAuTGfIPlcP6FzNw+80qO0ziKGl/xK3VijMCK59twWo8pJN/YvXwgtRwd0ehPxF
- 2JNnh/rJQpALeKa7ZNF+Qd4njiXtRtglcqHjTOJnil/vtQouKXZSnuYnJKAJvdrzvsJ4L28yhY2
- 70yOQTjnngk6Y33RX3g==
-X-Proofpoint-ORIG-GUID: tSNoOBgOA6iFYGWByczSKIq5qMVGHERn
-X-Authority-Analysis: v=2.4 cv=VOVIDNPX c=1 sm=1 tr=0 ts=6b25057e cx=c_pps
- a=R6oCqFB+Yf/t2GF8e0/dFg==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
+X-Proofpoint-GUID: PJcKk_MeR3ayc7s8YtwBTecWJeRHBDxw
+X-Proofpoint-ORIG-GUID: PJcKk_MeR3ayc7s8YtwBTecWJeRHBDxw
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXwPf/7XPEUzPl
+ F+P4xOcqBMSdB0YGSK7W0OWu28CXctuGa/N0rMZvXUDqXAOlGCqJClUUkYZH/F2aD9O+WujF0xJ
+ qQwuUlzTAjJuVUqlVtqjlS+kzwehKOSga+deUGuGOGhI2sXbnXQc8hCUjrtnLAYf85F1jKG/Wm7
+ uj8T//QAO7ZrbAIW5nQOhNU6ysNpUrYki2/byVgVXJxjcsSZNiO5DJYhiAebC6wbVYLBJFU1UWs
+ E4tEugm25YS2YdhsWDmiWloxnP2PjpZW7HoO6XiJJEAUTbKqi417rHyK/I1d1Pa7qN38dRjCJLY
+ DrqM6h5qnR8a4GT3Aa46StM6DSPZ5YuPrXZ0Bm2MWGRgM7YnB3aEh7DcctvjZFXWLOuPvFvW5pi
+ NrjdQmt96n/nfr/eOquHGxfFl3neUUchTdrVNP0nVk29nXYxgWrgOt5T1t1Ef0JqDtMrGYnuArJ
+ kOko1KjNFFf4ev8nmjQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX8P5yVM9Nd11V
+ KMHoYltcsTbHTydruCNBx31pZdqS/J61CrZUqPvppcuqISsb6W1tDdcg/kkMtVsV2cmwSbHcquL
+ Gn5yVRSykStgADfNRp9t9j9i2AWzjAI=
+X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b2505c2 cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=P-IC7800AAAA:8 a=1RTuLK3dAAAA:8 a=EUspDBNiAAAA:8 a=AA4CLL-RMoXmXhCD7T8A:9
- a=QEXdDO2ut3YA:10 a=TD8TdBvy0hsOASGTdmB-:22 a=d3PnA9EDa4IxuAV0gXij:22
- a=kRpfLKi8w9umh8uBmg1i:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX8GMinL0ZpBa6
- FD1YwjvzXvtizFdo9v0d28WYI9XSL7TzIE4q4sLRNR9O3hug7dkAftW05HnMiATV7jfEfDKcnH4
- 8WHUVek7vGxQvygl9QRWWxt4t3jzvP8=
-X-Proofpoint-GUID: tSNoOBgOA6iFYGWByczSKIq5qMVGHERn
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=EUspDBNiAAAA:8 a=iBGRMNwyvt7ilxkz2F0A:9 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 bulkscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- malwarescore=0 lowpriorityscore=0 clxscore=1015 phishscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180040
+ lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
+ impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
+ malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612180040
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_020554_031405_9849E5A6 
-X-CRM114-Status: GOOD (  25.53  )
+X-CRM114-CacheID: sfid-20261218_020700_372603_7B5FBFC9 
+X-CRM114-Status: GOOD (  12.98  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -175,298 +166,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The software VLAN stripping logic in stmmac_rx_vlan() was originally
-introduced in 2014 by 'commit b93819854d6e ("stmmac: Add vlan rx for
-better GRO performance.")' as a workaround to improve GRO performance,
-since at that time GRO could not handle frames with VLAN tags. However,
-this limitation was resolved in 2015 by 'commit 66e5133f19e9 ("vlan: Add
-GRO support for non hardware accelerated vlan")', which added GRO support
-for non-hardware-accelerated VLAN frames. Keeping a software fallback
-path for VLAN stripping is no longer necessary and only adds complexity.
+On 12/17/26 8:45 PM, Dmitry Baryshkov wrote:
+> The SLPI fastrpc node has a single compute bank with session ID 0 and
+> no iommus, so its sessions go out on the SLPI's default stream 0x7a0.
+> That stream is owned by the hypervisor and only reaches memory assigned
+> to SSC_Q6: any buffer outside the fastrpc reserved pool is a fatal SMMU
+> fault that resets the SoC.
+> 
+> The SLPI has compute banks on streams 0x7a1-0x7a3, selected by session
+> IDs 1-3, the same layout as later SoCs. Describe them instead.
+> 
+> The fastrpc driver uses the reserved pool only for session 0, so drop
+> it together with the VMIDs it was shared with, instead of handing 16 MiB
+> to the remote VMs for nothing.
+> 
+> This depends on the SMMU driver offsetting the SLPI stream IOVAs.
+> 
+> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> ---
 
-After removing it, VLAN tags remain in the packet, so
-stmmac_has_ip_ethertype() has to keep recognising IPv4/IPv6 behind a
-single in-payload VLAN tag. On RX the helper runs after eth_type_trans(),
-which has already pulled the Ethernet header, so walk the tag chain with
-skb_mac_offset() instead of __vlan_get_protocol(), which assumes the MAC
-header still sits at skb->data. On TX the helper still runs before the
-header is pulled.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Base the RX checksum decision on the core's RX VLAN offload capability
-using stmmac_rx_8021q_offload() rather than on the runtime-mutable
-hw_vlan_en, and make the tolerated L2 depth explicit:
-- on RX, trust the checksum engine to have parsed a single in-payload
-  C-tag only on cores that cannot strip VLAN tags in hardware
-  (VLAN_ETH_HLEN). Cores with RX VLAN offload always keep the ETH_HLEN
-  limit, so a tag still present is rejected; when rxvlan offload is
-  disabled on such a core, tagged frames fall back to software checksum;
-- in-payload S-tags are always rejected, as only an S-tag that the
-  hardware stripped (and whose type is reported through
-  get_rx_vlan_proto) is known to have been parsed by the checksum engine;
-- on TX keep the old ETH_HLEN limit, so DSA-tagged frames that the
-  checksum engine ignores (see commit c2945c435c99 ("net: stmmac:
-  Prevent DSA tags from breaking COE")) remain excluded from hardware
-  checksum and TSO.
-
-This intentionally changes the advertised features:
-- dwmac100/dwmac1000 no longer advertise NETIF_F_HW_VLAN_CTAG_RX;
-  they have no hardware VLAN stripping.
-- On xmac cores NETIF_F_HW_VLAN_CTAG_RX is advertised only when the
-  VLAN ops provide .set_hw_vlan_mode and .rx_hw_vlan, so DWXLGMAC no
-  longer falsely advertises RX VLAN offload.
-- NETIF_F_HW_VLAN_STAG_RX is advertised only on cores that provide
-  hardware RX VLAN offload and whose descriptor ops report the stripped
-  tag protocol (get_rx_vlan_proto), i.e. DWXGMAC. DWXLGMAC loses it
-  because it has no RX VLAN offload, while cores without
-  get_rx_vlan_proto report stripped S-tags as C-tags.
-
-The DWXLGMAC mis-advertisement was introduced by 'commit 534df0c1724b
-("net: stmmac: dwxgmac2: Add support for HW-accelerated VLAN stripping"),
-which widened the RX VLAN offload gate from GMAC4 to all xmac cores but
-only added .rx_hw_vlan to dwxgmac210_vlan_ops. DWXLGMAC is also
-DWMAC_CORE_XGMAC, and dwxlgmac2_vlan_ops has no .rx_hw_vlan, so it ended
-up advertising RX VLAN offload while neither hardware nor software
-stripped the tag. Tag the fix accordingly.
-
-stmmac_phylink_setup() used to enable EEE RX clock stop only when no
-VLAN feature was advertised. Since NETIF_F_HW_VLAN_CTAG_RX was set
-unconditionally whenever CONFIG_VLAN_8021Q is enabled, that check
-effectively meant !IS_ENABLED(CONFIG_VLAN_8021Q). With this patch
-dwmac1000 and DWXLGMAC without vlhash/vlins may advertise no VLAN
-feature at all, which would allow the PHY to stop RXC in LPI. The MAC
-needs RXC for some register accesses, e.g. the address and filter
-registers written by stmmac_set_rx_mode(), which runs with bottom halves
-disabled and cannot use phylink_rx_clk_stop_block(). Test
-CONFIG_VLAN_8021Q directly instead, so the EEE RX clock-stop policy is
-unchanged by this patch.
-
-Fixes: 534df0c1724b ("net: stmmac: dwxgmac2: Add support for HW-accelerated VLAN stripping")
-Suggested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Co-developed-by: Peilin He <he.peilin@zte.com.cn>
-Signed-off-by: Peilin He <he.peilin@zte.com.cn>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
----
- drivers/net/ethernet/stmicro/stmmac/stmmac.h      | 12 +++
- drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 94 +++++++++--------------
- 2 files changed, 47 insertions(+), 59 deletions(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-index db5d144adbc9..34add81e8b5a 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
-@@ -477,4 +477,16 @@ static inline int stmmac_selftest_get_count(struct stmmac_priv *priv)
- }
- #endif /* CONFIG_STMMAC_SELFTESTS */
- 
-+static inline bool stmmac_rx_8021q_offload(struct stmmac_priv *priv)
-+{
-+	return priv->hw->vlan && priv->hw->vlan->set_hw_vlan_mode &&
-+	       priv->hw->vlan->rx_hw_vlan;
-+}
-+
-+static inline bool stmmac_rx_8021ad_offload(struct stmmac_priv *priv)
-+{
-+	return stmmac_rx_8021q_offload(priv) &&
-+	       priv->hw->desc->get_rx_vlan_proto;
-+}
-+
- #endif /* __STMMAC_H__ */
-diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-index 889e3975fe1c..602fbc6e3e57 100644
---- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-@@ -1418,10 +1418,12 @@ static int stmmac_phylink_setup(struct stmmac_priv *priv)
- 	config->mac_requires_rxc = true;
- 
- 	/* Disable EEE RX clock stop to ensure VLAN register access works
--	 * correctly.
-+	 * correctly. Some register accesses, e.g. from ndo_set_rx_mode(),
-+	 * need RXC and cannot block clock stop, so keep the RX clock running
-+	 * whenever VLAN support is enabled.
- 	 */
- 	if (!(priv->plat->flags & STMMAC_FLAG_RX_CLK_RUNS_IN_LPI) &&
--	    !(priv->dev->features & NETIF_F_VLAN_FEATURES))
-+	    !IS_ENABLED(CONFIG_VLAN_8021Q))
- 		config->eee_rx_clk_stop_enable = true;
- 
- 	/* Set the default transmit clock stop bit based on the platform glue */
-@@ -4887,7 +4889,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
- 
- /**
-  * stmmac_has_ip_ethertype() - Check if packet has IP ethertype
-+ * @priv: driver private structure
-  * @skb: socket buffer to check
-+ * @xmit: transmit path
-  *
-  * Check if a packet has an ethertype that will trigger the IP header checks
-  * and IP/TCP checksum engine of the stmmac core.
-@@ -4895,16 +4899,26 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
-  * Return: true if the ethertype can trigger the checksum engine, false
-  * otherwise
-  */
--static bool stmmac_has_ip_ethertype(struct sk_buff *skb)
-+static bool stmmac_has_ip_ethertype(struct stmmac_priv *priv,
-+				    struct sk_buff *skb, bool xmit)
- {
--	int depth = 0;
--	__be16 proto;
-+	__be16 proto, h_proto = eth_header_parse_protocol(skb);
-+	int max_l2_hlen, depth = 0;
-+
-+	/* An S-tag still in the payload may not have been parsed by the
-+	 * checksum engine; only trust it when the hardware stripped it, in
-+	 * which case h_proto is no longer ETH_P_8021AD.
-+	 */
-+	if (h_proto == htons(ETH_P_8021AD))
-+		return false;
- 
--	proto = __vlan_get_protocol(skb, eth_header_parse_protocol(skb),
--				    &depth);
-+	proto = vlan_get_protocol_offset_inline(skb, h_proto,
-+						skb_mac_offset(skb), &depth);
- 
--	return (depth <= ETH_HLEN) &&
--		(proto == htons(ETH_P_IP) || proto == htons(ETH_P_IPV6));
-+	max_l2_hlen = xmit || stmmac_rx_8021q_offload(priv) ? ETH_HLEN
-+							    : VLAN_ETH_HLEN;
-+	return depth <= max_l2_hlen &&
-+	       (proto == htons(ETH_P_IP) || proto == htons(ETH_P_IPV6));
- }
- 
- /**
-@@ -5161,7 +5175,7 @@ static netdev_features_t stmmac_features_check(struct sk_buff *skb,
- 	 * harmonize_features() in net/core/dev.c
- 	 */
- 	if (priv->plat->tx_queues_cfg[queue].coe_unsupported ||
--	    !stmmac_has_ip_ethertype(skb))
-+	    !stmmac_has_ip_ethertype(priv, skb, true))
- 		features &= ~(NETIF_F_IP_CSUM | NETIF_F_IPV6_CSUM);
- 
- 	if (skb_is_gso(skb)) {
-@@ -5183,37 +5197,6 @@ static netdev_features_t stmmac_features_check(struct sk_buff *skb,
- 	return vlan_features_check(skb, features);
- }
- 
--static int stmmac_rx_vlan(struct net_device *dev, struct sk_buff *skb)
--{
--	struct vlan_ethhdr *veth;
--
--	if (!pskb_may_pull(skb, ETH_HLEN))
--		return -EINVAL;
--
--	veth = skb_vlan_eth_hdr(skb);
--	if ((veth->h_vlan_proto == htons(ETH_P_8021Q) &&
--	     dev->features & NETIF_F_HW_VLAN_CTAG_RX) ||
--	    (veth->h_vlan_proto == htons(ETH_P_8021AD) &&
--	     dev->features & NETIF_F_HW_VLAN_STAG_RX)) {
--		__be16 vlan_proto = veth->h_vlan_proto;
--		u8 meta_len = skb_metadata_len(skb);
--		u16 vlanid;
--
--		/* pop the vlan tag */
--		if (!pskb_may_pull(skb, VLAN_ETH_HLEN))
--			return -EINVAL;
--
--		veth = skb_vlan_eth_hdr(skb);
--		vlanid = ntohs(veth->h_vlan_TCI);
--		memmove(skb->data - meta_len + VLAN_HLEN,
--			skb->data - meta_len, meta_len + ETH_ALEN * 2);
--		skb_pull(skb, VLAN_HLEN);
--		__vlan_hwaccel_put_tag(skb, vlan_proto, vlanid);
--	}
--
--	return 0;
--}
--
- static bool stmmac_rx_need_ic(struct stmmac_priv *priv,
- 			      struct stmmac_rx_queue *rx_q, u32 queue)
- {
-@@ -5634,15 +5617,11 @@ static void stmmac_dispatch_skb_zc(struct stmmac_priv *priv, u32 queue,
- 	if (priv->hw->hw_vlan_en) {
- 		/* MAC level stripping. */
- 		stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
--	} else if (stmmac_rx_vlan(priv->dev, skb)) {
--		dev_kfree_skb_any(skb);
--		priv->xstats.rx_dropped++;
--		return;
- 	}
- 
- 	skb->protocol = eth_type_trans(skb, priv->dev);
- 
--	if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
-+	if (unlikely(!coe) || !stmmac_has_ip_ethertype(priv, skb, false) ||
- 	    (status & csum_none))
- 		skb_checksum_none_assert(skb);
- 	else
-@@ -6150,15 +6129,12 @@ static int stmmac_rx(struct stmmac_priv *priv, int limit, u32 queue)
- 		if (priv->hw->hw_vlan_en) {
- 			/* MAC level stripping. */
- 			stmmac_rx_hw_vlan(priv, priv->hw, p, skb);
--		} else if (stmmac_rx_vlan(priv->dev, skb)) {
--			dev_kfree_skb_any(skb);
--			rx_dropped++;
--			goto next;
- 		}
- 
- 		skb->protocol = eth_type_trans(skb, priv->dev);
- 
--		if (unlikely(!coe) || !stmmac_has_ip_ethertype(skb) ||
-+		if (unlikely(!coe) ||
-+		    !stmmac_has_ip_ethertype(priv, skb, false) ||
- 		    (status & csum_none))
- 			skb_checksum_none_assert(skb);
- 		else
-@@ -6446,7 +6422,7 @@ static netdev_features_t stmmac_fix_features(struct net_device *dev,
- 	if (priv->plat->bugged_jumbo && (dev->mtu > ETH_DATA_LEN))
- 		features &= ~NETIF_F_CSUM_MASK;
- 
--	if (priv->plat->core_type == DWMAC_CORE_XGMAC) {
-+	if (stmmac_rx_8021ad_offload(priv)) {
- 		if (features & NETIF_F_HW_VLAN_CTAG_RX)
- 			features |= NETIF_F_HW_VLAN_STAG_RX;
- 		else
-@@ -6479,7 +6455,7 @@ static int stmmac_set_features(struct net_device *netdev,
- 			stmmac_enable_sph(priv, priv->ioaddr, sph_en, chan);
- 	}
- 
--	if (features & NETIF_F_HW_VLAN_CTAG_RX)
-+	if (features & (NETIF_F_HW_VLAN_CTAG_RX | NETIF_F_HW_VLAN_STAG_RX))
- 		priv->hw->hw_vlan_en = true;
- 	else
- 		priv->hw->hw_vlan_en = false;
-@@ -8269,15 +8245,15 @@ static int __stmmac_dvr_probe(struct device *device,
- 	ndev->features |= ndev->hw_features | NETIF_F_HIGHDMA;
- 	ndev->watchdog_timeo = msecs_to_jiffies(watchdog);
- #ifdef STMMAC_VLAN_TAG_USED
--	/* Both mac100 and gmac support receive VLAN tag detection */
--	ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
--	if (priv->plat->core_type == DWMAC_CORE_XGMAC)
--		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
--
--	if (dwmac_is_xmac(priv->plat->core_type)) {
-+	if (stmmac_rx_8021q_offload(priv)) {
-+		ndev->features |= NETIF_F_HW_VLAN_CTAG_RX;
- 		ndev->hw_features |= NETIF_F_HW_VLAN_CTAG_RX;
- 		priv->hw->hw_vlan_en = true;
- 	}
-+
-+	if (stmmac_rx_8021ad_offload(priv))
-+		ndev->features |= NETIF_F_HW_VLAN_STAG_RX;
-+
- 	if (priv->dma_cap.vlhash) {
- 		ndev->features |= NETIF_F_HW_VLAN_CTAG_FILTER;
- 		if (priv->plat->core_type == DWMAC_CORE_XGMAC)
-
--- 
-2.56.1
-
+Konrad
 
