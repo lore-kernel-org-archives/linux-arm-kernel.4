@@ -2,70 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AFB8606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:04:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19022606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 11:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fGaWbUYM;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=L1JUmaLI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EDLUnm3P;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=H0IUKzFy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GAzTaEqSbd7Z1pu0bDJ8PgP8h1ilbZmgNcNOPtqWCWw=; b=fGaWbUYMi0aMw772gPuSyFNocw
-	/L2JyeFHvIMMPYVeV+RgkjriUcqK1b2pL4FXFacCSQaGROKzudtGvkfFHBmkg/7O7TWtvPeYs80B2
-	UjAV8cQ2HbgTG6U5KlgDKC/sRgOIdho/NpuO35NkBKkXHr8tdIvEsWXvuKdME5W8l642kADHekd86
-	ZKbnM0xE/HxJi1hfFxN2DYXV8QNEOr+YF/gRQQKo7NXzDhilOz60jiDzE882WunGi/V456M6J4emH
-	wsGmnc9bOWm/f1McAuAWvBGtNUItNtXUuk1w3Anx0LmVtZi3jKAv/16dnhH88WpxcFktQu28lYIkP
-	dttjt1Ag==;
+	bh=gcCXEnQNTuDbFoNf0r+UmgprpCz/0dxngy65yAUqSM0=; b=EDLUnm3Py9h4Xalr6aGn6mrZwj
+	LqaicAAZ1jOBYxc/Y8dHQmT0u57RH4PXkIWjZoVJL6I4Jn2ZV120p54UWu/KCLt20GQHQ9FoFmr8N
+	oYOx8nnHSGXCeA0DxEeSh6pr7gkw2vlvzX+WEpcxfeJhmJyz52ANu5mkTGIceyYyiWBWLARqkDqdA
+	Kd+F3nUr4PDOxxrUgjGw8sHbWZ/5V5p7EfFLKbMMpcFqh7QL/PbvO6Ulinuq+IZiDhtzS7+FtFxzN
+	679WVaWAOiTsymYWjKPsxmnO//E7MDPBhEd010v6rkz/fx6K+rf71hQKFN6jW8xFXN2CFuaEtnxVU
+	q36pFMJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVl6-000000026nQ-01r5;
-	Fri, 18 Dec 2026 11:04:20 +0000
-Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
+	id 1xeW0j-000000028AD-1tJL;
+	Fri, 18 Dec 2026 11:20:29 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVio-000000026XZ-0vNL
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 11:02:11 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=GAzT
-	aEqSbd7Z1pu0bDJ8PgP8h1ilbZmgNcNOPtqWCWw=; b=L1JUmaLIrmek6YM2ZF8I
-	54lxr9EUjvze6CMpxEh6fmK0QhdfzOYrDrzn1G9FWR3XUzktas18oLyfg5x3EF3/
-	a4Zv6Hq/VVuiCvq6MJZCwReGdRz3LvQzB/l8ENAF8Xa/bxhFGiXXZBcTsmRtX50z
-	M71uI42VjFFlCk9pX5NU6s82W3kRojgqWbt1e2L5ILuGalONfIfuP5U8xkGx8rDK
-	UihgPVoGplU3O38CtA7YBBPEbhUS1YlOuXswyNyB/mGlh3VafxOHNpdlAfjmaNPJ
-	k3PJr4QslJXlSHuWJFsNnhWiUMcmVHdgPGWzGP8o0cCEoc26lFSopzn0HEiNTFMz
-	/w==
-Received: (qmail 272074 invoked from network); 18 Dec 2026 12:01:54 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 12:01:54 +0100
-X-UD-Smtp-Session: l3s3148p1@J9CWb+ZiVKQujnuQ
-Date: Fri, 18 Dec 2026 12:01:53 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Marcus Folkesson <marcus.folkesson@gmail.com>
-Cc: Michael Hennerich <michael.hennerich@analog.com>,
-	Bartosz Golaszewski <brgl@bgdev.pl>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v13 1/8] i2c: core: add callback to change bus frequency
-Message-ID: <ayUSoTEMwQutk5xz@shikoro>
-References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
- <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
- <ayGwnoIZA94appxy@shikoro>
- <ayUPzwC-HyvIcDFu@gmail.com>
+	id 1xeVys-0000000281i-0KVu;
+	Fri, 18 Dec 2026 11:18:58 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=gcCXEnQNTuDbFoNf0r+UmgprpCz/0dxngy65yAUqSM0=; b=H0IUKzFygGkWkzVJdLO7ASTwfj
+	YDJIaODh25tkDm5J+P6rf3oQpKKQkg7f3X4RXhuvhJ7DU2hBs6+wLNBGSGi4U6N5fuLYi7YrbbvI2
+	ohMUJ5xyq7H5gZp4b5Fs5qy/ZQFT0kZjYMrukWXl0C80xHwj0i8MaH1fo9UuPNwx61tWOiIl50txO
+	MWi5ywPzFt4G7tUQlbLrM1R0Q7Mlwj5tlMLgHMyrmV/gWk+5GohRID9ywUIX39NYB+xOly0ruc7Z5
+	vrzQqJs8Pk0nz9P3ZqX0Cc4/8GvsD1+gutFooOQJ3gePEkN3jVoDoF0mnxY7sAxZ93dhlBPAPlpq3
+	SOmsEtng==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Jonas Karlman <jonas@kwiboo.se>, Midgy BALON <midgy971@gmail.com>,
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Oded Gabbay <ogabbay@kernel.org>, Joerg Roedel <joro@8bytes.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Simon Xue <xxm@rock-chips.com>,
+ Jiaxing Hu <gahing@gahingwoo.com>
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page tables below
+ 4 GiB
+Date: Fri, 18 Dec 2026 12:18:16 +0100
+Message-ID: <V6ZesB4FTjmLuOPm_l4JjQ@sntech.de>
+In-Reply-To: <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <f1f4ddfb-8ae7-47f2-a50a-4855b2d59b3a@kwiboo.se>
+ <fd4e087a-982e-414f-89b0-96505ca2878a@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayUPzwC-HyvIcDFu@gmail.com>
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_030200_846692_C08145ED 
-X-CRM114-Status: GOOD (  19.48  )
+X-CRM114-CacheID: sfid-20261218_031834_973517_A0F91F9B 
+X-CRM114-Status: GOOD (  39.99  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,34 +73,177 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 11:49:51AM +0100, Marcus Folkesson wrote:
-> On Tue, Dec 15, 2026 at 10:26:54PM +0100, Wolfram Sang wrote:
-> > > +	u32 clock_Hz;			/* bus clock speed */
-> > 
-> > If the comment needs to explain the variable, then the variable name can
-> > probably be improved. I think this is the case here. 'clock' can mean a
-> > lot of things, what about 'bus_speed_hz'? I know that DT uses
-> > 'clock-frequency' but I was never happy with that name. It sadly was
-> > already defined back then. I also understand that this rename will be
-> > quite intrusive to your patches because some local variables later are
-> > also named "clock". But I think it will make maintenance in the future
-> > easier.
-> 
-> Just to be sure before I start with the renaming;
-> Is bus_speed_Hz with capital H is okay for this subsystem or do you prefer
-> _hz?
+Am Freitag, 18. Dezember 2026, 11:22:47 Mitteleurop=C3=A4ische Normalzeit s=
+chrieb Chaoyi Chen:
+> Hi Jonas, Midgy,
+>=20
+> On 12/18/2026 6:00 PM, Jonas Karlman wrote:
+> > Hi again,
+> >=20
+> > On 12/18/2026 10:26 AM, Jonas Karlman wrote:
+> >> Hi Midgy,
+> >>
+> >> On 12/17/2026 1:17 AM, Midgy BALON wrote:
+> >>> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
+> >>> bus, so the page tables themselves must live below 4 GiB; with the
+> >>> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
+> >>> with more than 4 GiB of RAM and the first translation faults (BUS_ERR=
+OR).
+> >>> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the tab=
+le
+> >>> allocation and the DMA mask need constraining.
+> >>
+> >> Is this correct?, I recall [1] that rk356x incorporate two IOMMU
+> >> revisions. One that does not have this limitation (i.e. VOP) and a
+> >> different revision that have this limitation (i.e. NPU).
+> >>
+> >> If I recall correctly there was no issues to use DTE/PT in >4 GiB for
+> >> VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
+> >=20
+> > I just run a video decoding test on my 8 GiB RK3568 and the VPU IOMMU
+> > does not seem to have the issue you describe here.
+> >=20
+> >   IOMMU			DMA addr	DTE reg
+> >   fe043e00 (VOP)	0x1_05a1_6000	0x05a16101
+> >   fdea0800 (VPU)	0x1_059f_d000	0x059fd101
+> >=20
+> > Fluster video decoding test suites all come back as expected, e.g.
+> > JVT-AVC_V1 (129/135) so all IOMMUs does not seem to be affected by the
+> > limitation.
+> >=20
+> > A new compatible for the IOMMUs that have the 32-bit DTE limit should
+> > likely be added, and current rockchip,rk3568-iommu should stay as-is.
+> >=20
+>=20
+> It appears that only the IOMMUs for the NPU and ISP are unique (i.e. vers=
+ion 1.0).
+> The IOMMUs for the VOP/VPU and other components are the same[2].
+>=20
+> So, yes, it is necessary to add a new compatible.
 
-I personally prefer _hz but if there is a tree-wide movement to _Hz, I
-will not object.
+But then I guess it isn't necessary to limit all iommus of the rk3568
+to that? I.e. this patch right now assigns this constraint to all rk3568
+iommus.
 
-I am soon finished reviewing patch 3, and that should be all for this
-series, then.
+I guess the "most interesting" part will be the naming here, as we'll
+need two iommu types.
+
+@Chaoyi is the "v1", v2" part of the Rockchip-naming of the iommu block?
+If so, I guess all the already used iommus on rk3568 are of the 40bit v2
+type, so the way forward would be to introduce a new
+"rockchip,rk3568-iommu-v1" compatible for the "old" ones.
+
+A reasoning then being:
+"Most IOMMUs on the RK3568 use the newer v2-type of the IOMMU block,
+ while a few still use the older v1 type with 32bit address mask"
+
+
+Heiko
+
+
+>=20
+> [2]: https://lore.kernel.org/all/5663593b-2c53-4632-ad2c-db9efa8e9ab2@roc=
+k-chips.com/
+>=20
+>=20
+> > Regards,
+> > Jonas
+> >=20
+> >>
+> >> The rockchip,rk3568-iommu compatible is for the revision that support
+> >> 40-bit DTE/PT. What you likely want is to add a new compatible to
+> >> describe the iommu revision that has the limitation you describe here.
+> >>
+> >> [1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9e=
+fa8e9ab2@rock-chips.com/
+> >>
+> >> Regards,
+> >> Jonas
+> >>
+> >>>
+> >>> Select the ops through the match table instead of overriding them in
+> >>> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as=
+ a
+> >>> fallback compatible, so an of_device_is_compatible() check in probe
+> >>> would downgrade those SoCs to the RK3568 ops as well.  List
+> >>> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
+> >>> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 =
+and
+> >>> a 32-bit DMA mask): of_match_device() picks the highest-specificity
+> >>> compatible, so each SoC gets the right ops.  Matching on the IOMMU
+> >>> node's own compatible also covers RK3566 boards, which share the
+> >>> rk356x device tree nodes.
+> >>>
+> >>> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all avail=
+able memory for IOMMU v2")
+> >>> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> >>> ---
+> >>>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
+> >>>  1 file changed, 27 insertions(+), 1 deletion(-)
+> >>>
+> >>> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-=
+iommu.c
+> >>> index 1fa3110b1..53f74fbec 100644
+> >>> --- a/drivers/iommu/rockchip-iommu.c
+> >>> +++ b/drivers/iommu/rockchip-iommu.c
+> >>> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 =
+=3D {
+> >>>  	.gfp_flags =3D 0,
+> >>>  };
+> >>> =20
+> >>> +/*
+> >>> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+> >>> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the=
+ DMA
+> >>> + * mask is kept at 32 bits for the same reason.  The PTEs themselves=
+ can
+> >>> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+> >>> + */
+> >>> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 =3D {
+> >>> +	.pt_address =3D &rk_dte_pt_address_v2,
+> >>> +	.mk_dtentries =3D &rk_mk_dte_v2,
+> >>> +	.mk_ptentries =3D &rk_mk_pte_v2,
+> >>> +	.dma_bit_mask =3D DMA_BIT_MASK(32),
+> >>> +	.gfp_flags =3D GFP_DMA32,
+> >>> +};
+> >>> +
+> >>>  static const struct of_device_id rk_iommu_dt_ids[] =3D {
+> >>>  	{	.compatible =3D "rockchip,iommu",
+> >>>  		.data =3D &iommu_data_ops_v1,
+> >>>  	},
+> >>> -	{	.compatible =3D "rockchip,rk3568-iommu",
+> >>> +	/*
+> >>> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallba=
+ck
+> >>> +	 * compatible.  of_match_device() picks the highest-specificity
+> >>> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+> >>> +	 * them on the plain v2 ops.
+> >>> +	 */
+> >>> +	{	.compatible =3D "rockchip,rk3576-iommu",
+> >>>  		.data =3D &iommu_data_ops_v2,
+> >>>  	},
+> >>> +	{	.compatible =3D "rockchip,rk3588-iommu",
+> >>> +		.data =3D &iommu_data_ops_v2,
+> >>> +	},
+> >>> +	{	.compatible =3D "rockchip,rk3568-iommu",
+> >>> +		.data =3D &iommu_data_ops_v2_rk3568,
+> >>> +	},
+> >>>  	{ /* sentinel */ }
+> >>>  };
+> >>> =20
+> >=20
+>=20
+>=20
+
+
+
 
 
