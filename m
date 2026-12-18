@@ -2,68 +2,136 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5352606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04AE1606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:38:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NY7lOgP3;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oz3XAfHy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R2ILN7UX;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZL/v1TtI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:Subject
-	:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=nZxV9oQV95dW7D/LreioGeGARL7DBS+DpG9lvScmvic=; b=NY7lOgP3OazS4BY7Naw4BlNkI6
-	gMtNJ04ibvQWU+jeI3TsRnijJobVtKcJ5mR9ZR3rkK1Maj0hZy/JbHAabqVfiyA//Iq0yu8tsgVne
-	5Nhyd68LgnkOpaGZ1M+N8nA9qjL6qhxlpDNtMl5nReT7n6UmELjZcns3R46sY4DvH8V5x2Fs3zz9B
-	rSZVmjVREECqHBGNJ0vjKfUEPr8xwa0DkgaJWVLlfEpXCPinqE0wyD/7fTn7Spx0J+GvjFPGiJQEo
-	wKCu0toDiwqEbYzya51LvRxVF/V6PL+NCU3swvSLU5W224OFis7BIwgAqoa2AAHfWVqc40DspiB84
-	BeNhzCEQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=; b=R2ILN7UXjBHdmx
+	JoFr+LpC0/2hVPFqOxXukGgN67kH0nW8g9nsKjZtFd20pfLfyiVoRM4N/jfr88+ylNISD/QXXEWsh
+	1M0VnFNdcQykWT3sFCoi4QajroBeqJ1hprD3ZHmCBgkwBSqyL7NQe03trUkIPtlV5+RmjNrukto+0
+	W+HDM+ruet7pj4tlaKo4nhY3+TmRDrzzZyWWdisg13Wxn42K/GgOF/pX1qccvB/uXYxL1WVVYk735
+	8hCpUnMusJwvrRj+BpHWj5J6xJEWARpw8v4nPPhcIaH1L9bA5tqCnssOC6xZbc7kQniN3lM3DH24b
+	rwSihSyyOFfCIuD95MjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegWj-00000003jZB-0tj1;
-	Fri, 18 Dec 2026 22:34:13 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegWg-00000003jXe-1QpZ
+	id 1xegan-00000003jsY-2z6B;
+	Fri, 18 Dec 2026 22:38:25 +0000
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xegak-00000003jrG-48T0
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 22:34:12 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE66A150C;
-	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
-Received: from [10.20.1.47] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6110B3F628;
-	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797633246; bh=zDzR/wfrTImzBiuUU/LE4XI0jbXvfXXsfyW3uQw0bjs=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=oz3XAfHyT32FZ/v7ok9cmPHm7A4S15Dy9X3TeYQkPUM6A+oxXQrriJ/5REESks9JJ
-	 343vELh7zS3zpdlArWfLaePFV6bCNIgn2F6aXZZH373Hb7U6owE6l8ouCy9+05H/Sn
-	 xK/ndhmoW1I+oQo3n238r8tkFvLcoG44BWkuI1jU=
-Message-ID: <041cb774-0677-4738-91e3-78c6ccc8ab66@arm.com>
-Date: Fri, 18 Dec 2026 23:34:01 +0100
+	Fri, 18 Dec 2026 22:38:24 +0000
+Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c50aaad19fbso287717566b.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 14:38:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797633501; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BgwiKLRpPuoAqlef6SlfA9YnIoiohihPeMYiA3BWwMkIf01u2gWbE7b/EjWHkc4WGY
+         ebjiRAO5BPlQuXk+hJ9CdUy7dHRNmP/fmcRsq00APhqfwSlJ6KxoL9lAGhnqI7J3sSYD
+         MN740BLDW6Jrv1u8R1t6kvXuvzgwZr1HSAVXqtvaYPGwY4SLwWyCIFNZJ+G9EAjeeKZv
+         1cF7HAs+8u8fRjSpT+igwqWYqj+jlwMBQa7fpfDgXP+dL6uJ3VznvTvz/T4YnSIqJe+H
+         RacnTofbQxc5T/n4gobIFOsCWGtnLZXLskQAInkQOy6xw3ySdLoqgB6DFcPc+16fxN+l
+         fuUQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
+        fh=RR82+VwF0Zou/OePMwNV+4s6k2Xr5Lz7nxdp6a1jiAk=;
+        b=jZXaB/F1Ut3Dv7fDUiGCjdcA9InukHICWBM25H7C7TABUBFV02y7WjGOC1uMxi9n0o
+         qLULfuxXKfj6Q2rWAKL7toXEGCsWIRiAWt1haxLvGbF+n586QNYaC+tqOoC3XmQnZZkF
+         EzVujKg6xhzOV0dVaSBcORcIoZOGqd7/IstEsSEJjAcn533NoNBW08s0HEJI2+FMAR1q
+         PHxi4c4+iSTASE0bXXFE0fDO/1Iu1bG3JyvnTz+xk7CtMPCpe1nZAcOkn3SzphBkGX4v
+         tyDx+qVZjZFlQOyVTzmxCoz1i55MKr9ocxxpVNzvLhQuLcXdB15gYH7nqZbix8jlG395
+         p3yg==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797633501; x=1798238301; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
+        b=ZL/v1TtIzsUAxzJbEAiW11srkTjy7dajFSMwSR2jHuw2ZrRiosGpRN0N9If3tqB99q
+         LXKnbu0XMETgX4eSdhYBkfJyMBOqt0T+aga2Wtbrapz1Ztvs4e7mZkWzyNwvcLLy+jMd
+         4+1hIEDSA/Hyl9yghXFfiq7WCwCiouNJc27cNdF+OdNp1IH3DA4tp7SygZQQqEeu5dty
+         l68jkWAlo31JVmjfG6ritqDsweio1/sILxLpAgQ14AU9cPXE1Rj3+yH/7Ya9dLkEdK9A
+         nfbHIZ9xpslXZCHSEAW9ybiAlBJ0j9RzMhlSMCBPvZBPjwkkzTrVlQweJLLo3qtDOxJd
+         BYSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797633501; x=1798238301;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7TkCL2Fp/TbYHA73/aPIR9cIr8rstoZLLkto75tSJMk=;
+        b=oAfAdwEHHlYJLfxZgwVH+CXLSmgEh0Jtqk/htBfwfQYSYrrtO1FKeiNS0FKmy3uwJl
+         Wywskb6SwmTX4SrwAcDg0X8Ch6QVjexIpgtJ7rYosahd91NPaZkXHXSFYAPWov90nfpK
+         2KIMaEpyrTrBeNleWJjcxVPt37S0Y0zfRcVSK+PrlhRfVgTE6TKO+ihshtqttMq/hA8m
+         MwpTiSjdDYyt0wkTt5v67875rHNdvQkDotTqc/VemdqB32kYoGYrMYhl+Z1Uu2s538ip
+         BzXjPKARwEtpmnEBByZAwMJ23/zJuyxSSFUcOMfkWO/2VTmI8PHWLTk1yKlu2rxn9spZ
+         UxMg==
+X-Forwarded-Encrypted: i=1; AL+hErGfAtqkLbOUyAvC3kcMYZxHJeiBUCNVUYNbKp28jqq1kVMQiOQiInedG2H2po63o/iVojfWi4gizDfmFNjvb3j+@lists.infradead.org
+X-Gm-Message-State: AB4q+uGS9jYpwhBeX1aw2irE6rPauaxDYIWnrPqVVURn8NxzD8dwhpjp
+	qO0S5WsV1Tij8JTdh+5RhBwwiCNkgVOIAD0svp16GfjZH1FXaoh7xaUl1LN/W9GE4DstNSNguUi
+	h/Sr49W6c7Q4Zq645NQ34wcuoRNPNBvHCyMJ1wrZG
+X-Gm-Gg: AZFdTZdZX2EcoOvXqkux+NSiBvNJAPsYNfQtZGeQhUQWP9x5C1DjoI0tJ5cTvB1md9l
+	Vt90kSKH0hp0U065edJlm5l6RoPAhVLW65QJ3iAb/WxnK8c/L0a/fhmHC6z6npQ3tUeRFfqo9Gr
+	BmNRSIM3l1YRYS7AegksKCpBJYzLGLn0JZT/DAzzXm/+NPpxexSmW6TT69zLIyCizV8oriO8PKR
+	+M8mLgGgLDOtfCGwwE5ZwYuCcqKj4mgeOKswArcW70UaXGfH7gSSySwEuFQDbKnjtAC3SG2ImyG
+	/ryBn7tA4RD91lHx6lW0/CvR6TcFr1rOIcj9jHyNs7tPUIHCoGXixlQcqD2l0wZ1OSEIw0pMez2
+	822Xqb5ifcZ9ai++ly6mpHHIeFmPgJJAb0u270no3v0/a079/xBcAb6jNkSPsePlkHoLbvwyqW9
+	TFi2WSqecEVP0p
+X-Received: by 2002:a17:907:2d87:b0:c52:bd88:642d with SMTP id
+ a640c23a62f3a-c56bfb6d85fmr291381666b.22.1797633500459; Fri, 18 Dec 2026
+ 14:38:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/8] firmware: smccc: Add support for Live Firmware
- Activation (LFA)
-To: Mark Rutland <mark.rutland@arm.com>
-References: <20260918141112.2115555-1-andre.przywara@arm.com>
- <20260918141112.2115555-3-andre.przywara@arm.com>
- <aq1XmaBemuGybxp2@J2N7QTR9R3> <0c2c5cec-3e16-49a4-b304-ddd75de4cb19@arm.com>
- <as5EvNM9IUkGe6Lk@J2N7QTR9R3.cambridge.arm.com>
- <cf0ccb1c-42fd-409e-ba77-3837d5c905d4@arm.com>
- <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
-Content-Language: en-GB
-From: Andre Przywara <andre.przywara@arm.com>
-In-Reply-To: <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261218202953.3275-11-gsmecher@t0.technology>
+ <20261218202953.3275-17-gsmecher@t0.technology> <CALuQH+WiGZtmxGAJfgr7duP9QFwOq1wDYZnmXUfzsH0VM7j0mA@mail.gmail.com>
+ <2ec54eb0-c01f-4ee9-810e-99cd4ee3eb4d@t0.technology>
+In-Reply-To: <2ec54eb0-c01f-4ee9-810e-99cd4ee3eb4d@t0.technology>
+From: Joshua Washington <joshwash@google.com>
+Date: Fri, 18 Dec 2026 14:38:08 -0800
+X-Gm-Features: Aa3M54p6g9ZKUF1CdR8Q0ygWBUIW7eA_H8ATJyLv1tuP87dJonVE7QMAqatzpyE
+Message-ID: <CALuQH+XfxgszxL6DtGekQtCace0cs=HamAEKLo4TixjxMQoETg@mail.gmail.com>
+Subject: Re: [PATCH net v3 6/9] gve: free the frame copy when XSK zero-copy
+ XDP_TX fails
+To: Graeme Smecher <gsmecher@t0.technology>
+Cc: netdev@vger.kernel.org, bpf@vger.kernel.org, 
+	Daniel Borkmann <daniel@iogearbox.net>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Alexei Starovoitov <ast@kernel.org>, Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, Magnus Karlsson <magnus.karlsson@intel.com>, 
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>, 
+	Tony Nguyen <anthony.l.nguyen@intel.com>, Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, intel-wired-lan@lists.osuosl.org, 
+	Harshitha Ramamurthy <hramamurthy@google.com>, Gerhard Engleder <gerhard@engleder-embedded.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Dima Ruinskiy <dima.ruinskiy@intel.com>, 
+	Jacob Keller <jacob.e.keller@intel.com>, Jeroen de Borst <jeroendb@google.com>, 
+	Kurt Kanzenbach <kurt@linutronix.de>, Praveen Kaligineedi <pkaligineedi@google.com>, 
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>, MD Danish Anwar <danishanwar@ti.com>, 
+	Roger Quadros <rogerq@kernel.org>, Meghana Malladi <m-malladi@ti.com>, David Carlier <devnexen@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, Lorenzo Bianconi <lorenzo@kernel.org>, 
+	Ankit Garg <nktgrg@google.com>, Jordan Rhee <jordanrhee@google.com>, 
+	Philippe Schenker <philippe.schenker@impulsing.ch>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_143410_668033_8F1AAB5C 
-X-CRM114-Status: GOOD (  46.88  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261218_143823_078494_FAEAA642 
+X-CRM114-Status: GOOD (  23.51  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,165 +141,73 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Cc: Conor Dooley <conor+dt@kernel.org>, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>, Salman Nabi <salman.nabi@arm.com>, Rob Herring <robh@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-kernel@vger.kernel.org, Varun Wadekar <vwadekar@nvidia.com>, Sudeep Holla <sudeep.holla@kernel.org>, devicetree@vger.kernel.org, vsethi@nvidia.com, Nirmoy Das <nirmoyd@nvidia.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-24.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mark,
+On Fri, Dec 18, 2026 at 1:22=E2=80=AFPM Graeme Smecher <gsmecher@t0.technol=
+ogy> wrote:
+>
+> Hi Joshua,
+>
+> On 2026-12-18 13:40, Joshua Washington wrote:
+> > On Fri, Dec 18, 2026 at 12:30=E2=80=AFPM Graeme Smecher <gsmecher@t0.te=
+chnology> wrote:
+> >>
+> >> xdp_convert_buff_to_frame() copies an XSK zero-copy buff into a new pa=
+ge
+> >> and releases the original. If gve_xdp_xmit_one_dqo() then fails, the
+> >> copy is leaked. Free it.
+> >>
+> >> Compile-tested only.
+> >>
+> >> Fixes: c1fffc5d66a7 ("gve: implement DQO RX datapath and control path =
+for AF_XDP zero-copy")
+> >> Cc: stable@vger.kernel.org
+> >> Signed-off-by: Graeme Smecher <gsmecher@t0.technology>
+> >> ---
+> >>   drivers/net/ethernet/google/gve/gve_rx_dqo.c | 4 ++++
+> >>   1 file changed, 4 insertions(+)
+> >>
+> >> diff --git a/drivers/net/ethernet/google/gve/gve_rx_dqo.c b/drivers/ne=
+t/ethernet/google/gve/gve_rx_dqo.c
+> >> index b4dbfb1ba39b0..d40aa660325ea 100644
+> >> --- a/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> >> +++ b/drivers/net/ethernet/google/gve/gve_rx_dqo.c
+> >> @@ -669,6 +669,10 @@ static int gve_xdp_tx_dqo(struct gve_priv *priv, =
+struct gve_rx_ring *rx,
+> >>          err =3D gve_xdp_xmit_one_dqo(priv, tx, xdpf);
+> >>          spin_unlock(&tx->dqo_tx.xdp_lock);
+> >>
+> >> +       /* With zero-copy, xdpf is a copy: free it */
+> >> +       if (unlikely(err) && xdpf->mem_type =3D=3D MEM_TYPE_PAGE_ORDER=
+0)
+> >
+> > I think using the mem type here is a bit fragile. It is mostly
+> > coincidence that DQ RDA uses MEM_TYPE_PAGE_POOL in the XDP_TX path
+> > when XSK ZC is disabled. I see that using `rx->xsk_pool` directly has
+> > its own problems, as pointed out by Sashiko in v1. I have some fixes
+> > prepared for those synchronization issues, but for the time being,
+> > perhaps a bool (e.g., is_zc) passed to gve_xdp_tx_dqo would be a bit
+> > cleaner?
+>
+> You're right. tsnep already does this, and both gve and icssg should do
+> the same. I'll switch over in v4. Are your synchronization fixes coming
+> soon (and should I wait for them?)
 
-sorry, just saw that I never answered to that mail ...
+Yes, the synchronization fixes are coming soon (there are actually two
+series of GVE XDP fixes in the works), but you shouldn't wait for
+them. Since this is already out for review and is touching some of the
+same code, I'm waiting for it to be merged before sending anything up.
 
-On 10/16/26 20:13, Mark Rutland wrote:
-> On Fri, Oct 16, 2026 at 06:42:52PM +0100, Andre Przywara wrote:
->> On 10/13/26 16:48, Mark Rutland wrote:
->>> On Mon, Sep 21, 2026 at 05:25:25PM +0200, Andre Przywara wrote:
->>>> On 9/18/26 17:24, Mark Rutland wrote:
->>>>> On Fri, Sep 18, 2026 at 04:11:05PM +0200, Andre Przywara wrote:
->>>>>> From: Salman Nabi <salman.nabi@arm.com>
->>>>>>
->>>>>> The Arm Live Firmware Activation (LFA) is a specification [1] to describe
->>>>>> activating firmware components without a reboot. Those components
->>>>>> (like TF-A's BL31, EDK-II, TF-RMM, secure paylods) would be updated the
->>>>>> usual way: via fwupd, FF-A or other secure storage methods, or via some
->>>>>> IMPDEF Out-Of-Bound method. The user can then activate this new firmware,
->>>>>> at system runtime, without requiring a reboot.
->>>>>> The specification covers the SMCCC interface to list and query available
->>>>>> components and eventually trigger the activation.
->>>>>
->>>>> It'd be helpful to have a few basic concepts covered here or in the
->>>>> code. For example, I have no idea what a "rendezvous" is, and it's not
->>>>> at all obvious from the code.
->>>>
->>>> OK, I can give a brief summary of the concepts, but I guess doing this a top
->>>> comment in the source file is more useful than here in the commit message?
->>>
->>>   From my PoV, even placing that in the cover letter would be fine. The
->>> key thing is just to get enough context to be able to review this
->>> without having to ingest the entire LFA spec.
->>>
->>> In particular with "rendezvous", I have no idea why the admin should
->>> have any choice at all, and without some context I can't tell if there's
->>> some sensible use-case I'm missing.
->>
->> The admin should indeed not have a say, and if the firmware component
->> requires rendezvous, it will always be used.
->> But for firmware that claims to not need any rendezvous, we default to using
->> it anyway, because it's the safest way to guarantee continuity for the
->> kernel. We don't know which firmware services might be affected, and if they
->> respond with something like -EAGAIN or just block for a longer period during
->> the activation. The kernel seems to rely on the firmware services (TRNG,
->> SoC-ID, SCMI, ...) replying, once they have been initialised, so them
->> suddenly returning an (even transient) error will probably confuse the
->> drivers.
->> So the safe way to do this is to send all cores into the firmware
->> regardless, there they cannot do any harm.
->>
->> Now as users asked for it on the list, if the admin knows exactly that this
->> firmware component does not provide any services to the kernel (say some fan
->> controller), they can override this policy and allow a single CPU to trigger
->> the activation. This was meant as a compromise to keep the kernel side sane,
->> but still allow less disruptive updates. The idea would be that some user
->> space component sets this attribute at boot time, if it matches some UUID
->> that is known to be safe.
-> 
-> I don't think it's a good idea to leave this up to the admin. The admin
-> has no idea what the kernel will depend upon (especially as this can
-> change over time), and if they get it wrong, everything is broken.
-> 
-> If LFA permits arbitrary firmware components to enter a transiently
-> broken state, then the LFA design sounds broken.
+-- Josh
 
- From the firmware side "CPU rendezvous optional" has two angles:
-- The firmware does not care about (re-)initialising on every core. This 
-is not true for SMP aware firmwares like RMM or BL31, but some "fan 
-controller firmware" surely doesn't care, it doesn't even touch the APs.
-- The firmware might not provide any direct services to the non-secure 
-host OS at all (a BMC, for instance), so a temporary unavailability 
-doesn't matter.
-
-This is the spec's point of view, so I wouldn't call this broken per se: 
-there are legit cases where a given firmware really doesn't need a CPU 
-rendezvous.
-
-There is of course the case where the firmware provides services, via 
-SMCCC or the likes of SCMI, which means it either delays any replies, or 
-it responds with something like -EBUSY, or even -EOPNOTSUP.
-As we don't know that for sure, and I don't think the kernel's SMCCC 
-users can cope with temporary unavailability, the first version of this 
-patch always forced CPU rendezvous, regardless of what each component 
-reported in this regard.
-
-In off-list feedback engineers from a partner reported that CPU 
-rendezvous on high-core-count machines takes too long, and the firmware 
-they want to live-activate is in the BMC category. So they really wanted 
-to skip CPU rendezvous, and after all the spec offers this possibility. 
-That's why I introduced the default-on "force_cpu_rendezvous" knob, to 
-be turned off on a per-case base.
-Out of the box this would give the safe behaviour, but allows 
-optimisation when really needed. The firmware's UUID should be enough to 
-identify those cases.
-This is meant either for embedded systems or tightly controlled 
-machines, for instance at a cloud provider.
-
-> You said someone asked for this on the list; can you shre a link?
-
-I looked everywhere, but this came very early, between the RFC and v1, 
-and was off list, I think even in a video call, not by email at all.
-
-Maybe people reading this and having an interest in that use case can 
-come forward here, and argue for their case?
-
-> [...]
-> 
->>>>>> +static const char *get_image_name(const struct fw_image *image)
->>>>>> +{
->>>>>> +	if (image->image_name && image->image_name[0] != '\0')
->>>>>> +		return image->image_name;
->>>>>> +
->>>>>> +	return kobject_name(&image->kobj);
->>>>>> +}
->>>>>
->>>>> As before, please just use the UUID.
->>>>>
->>>>> I *assume* that we cannot have more than one image for a given
->>>>> component, and hence we cannot have two entries for the same UUID? Is
->>>>> that mandated by the LFA spec?
->>>>
->>>> The LFA spec speaks about "firmware components" as its area of interest, by
->>>> design all the real firmware *image* related parts, for instance how the
->>>> firmware update image lands on the system, is left implementation defined.
->>>> So yes, each firmware component, identified by its UUID, appears only once
->>>> in the system, by design.
->>>
->>> Ok; does the spec *clearly* mandate that?
->>
->> Well, there is only one logical bit (somewhat confusingly named "activation
->> pending") to say whether an update image has been provided for a specific
->> component or not. If someone pushes another image, it would replace the
->> already "pending" one (depending on firmware policy).
-> 
-> My concern here was more that each UUID appears only once. Where I said
-> "image" above, please read that as "component".
-> 
-> Does the spec clearly mandate that each component UUID shows up at most
-> once?
-
-I cannot find an implicit requirement for that, but the word "unique" in 
-UUID, and the fact that the other properties do not provide any way to 
-clearly identify a component otherwise makes this a given for me.
-I can try to get this clarified, and ideally a sentence to that effect 
-added, but cannot say how quickly this would happen.
-
-Cheers,
-Andre
-
-> I know it's "obvious", but people WILL get this sort of thing wrong
-> unless it's in black-and-white in the spec.
-
-
+>
+> best,
+> Graeme
 
