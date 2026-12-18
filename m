@@ -2,73 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC391606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 202FB606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:14:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MB3Rldis;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5zJPQu8W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fpjri+nB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=YYX5yGjk;
+	dkim=temperror header.d=ronetix.at header.i=@ronetix.at header.a=rsa-sha256 header.s=dkim header.b=NjzRg2bs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GvOi5fXTYJh96QQJekAqjl4aymUF2VVIOg+K3SNF6GA=; b=MB3RldisXCgG2T
-	TWalk1Ia9I2Ti/vxalH6qDyfZf7ezMPXr2fG0d96f3McZkCcV9rEtPnd4F9jOs8KTBjSvAQXJNUAE
-	H04bnQiO6HmalgC8gqvD2nb6NmqDbQAhgCQDsok58TIxYY/NUQy1Nc+25LKJcTxOT3Pf9s48dDkYW
-	kGQGabVok3napR0x48mPcF5dBakQzR1ic8Q7u1ns3W5EFHr+APfZ1qzVYaoXlmguddAs0YW6cPliS
-	hyjI7F1XX4NRx5AUgBhArZWfBURMD40DZIvlFsZ1hYBd74Rmd36UOGM8hXtFxHjOaRDpYBaaKj4OT
-	KEH7yebfiZMpkGngWTuQ==;
+	List-Owner; bh=/QZCRezmTKBCPgRzGTYVvC5uMx8E4QpLTlgkblShFI0=; b=Fpjri+nBf4zAig
+	th9qMc+9sLtO9deVqIqubsEUahX8urilcP+R7lsSdfZ+1chqVLD6hSufpvEndkt61KIp/kGD/W3JE
+	ahQK0jd98YV286NOnnFbo81K1ndgyWMJKRPPlE2GQRXMjrIjzr5qFihakunIkNaSIzh8/mZCSB2fx
+	gjPkv2+455f265Qd8KInNFJkBsKLzbu8Au8QXAZ2ujCKKgenR1un/OVPypX4/nXjo14Gpeqfp1IsM
+	GAY/DwibD+PCcxl0n9ciIDaVHNth12an097hblfQRf63A0aBRC4mefSh3sfnoKxSpEcNFeataR1ax
+	7dsJrgZkDvP1noaHuZmg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeU2Q-00000001lSY-3fyf;
-	Fri, 18 Dec 2026 09:14:06 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xeU2u-00000001lWv-0DDd;
+	Fri, 18 Dec 2026 09:14:36 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeU2M-00000001lQO-1eMw
+	id 1xeU2t-00000001lWm-0LMR
+	for linux-arm-kernel@bombadil.infradead.org;
+	Fri, 18 Dec 2026 09:14:35 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=/QZCRezmTKBCPgRzGTYVvC5uMx8E4QpLTlgkblShFI0=; b=YYX5yGjktHosnD4mz6A5Lk3fy4
+	2jep083CFWVWVyPoN+8DiDrSIMR87HzBiBboC1hkgdCk9sVV8zbOR+4KylIlDHaEI0U2uyVhVgpfU
+	T9/AZdH0yBbBvpeeiybEaPe+bzmzQ+9TDj6tDIsqHOGSdd0kkYIlpoMq0Wh6YKQlb98dGnlF9URn5
+	4hnabT6iGALncDyo99bJmu4T+/9LM10jMBrO4rIsIQN13J/t6y8iz6tobddD9eCvIp8vsIVRGNWh7
+	ZHTbrHpe/xCsEOxZccgp2evcNSqeZMQSAn5o7iPFuOVpG87N+q65y7E3AEAJtIpBkV0kq6Cu2rQfl
+	g9Ieg2dw==;
+Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net ([92.204.71.231])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeU2p-00000008NRR-3nNJ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 09:14:06 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=GvOi5fXTYJh96QQJekAqjl4aymUF2VVIOg+K3SNF6GA=;
-	b=5zJPQu8WnPlkp91KOOBOy1j4kAJQl1imG6BeOX/cxQZkxCjHDghCLLVRN+njJ7h/HuuWvLOUm
-	KOS2/poFOfEjTHmdpkQZfUoFUVocSgyMcWbgh0QYAWwKuxLUNod+yp3Cmr38CuRUf4nLV3hPaHu
-	1s0ebF2SKMJAshxp3m7QC04=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jrMNw1flhznTc0;
-	Fri, 18 Dec 2026 17:12:16 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C92ED40563;
-	Fri, 18 Dec 2026 17:13:54 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 17:13:54 +0800
-Message-ID: <ce83ebe7-2fcc-471b-aa64-d23f0d1c1b41@huawei.com>
-Date: Fri, 18 Dec 2026 17:13:53 +0800
+	Fri, 18 Dec 2026 09:14:33 +0000
+Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
+	by : HOSTING RELAY : with ESMTPS
+	id eTqvxbeGHVYepeTqvxdvzO; Fri, 18 Dec 2026 09:02:14 +0000
+X-SECURESERVER-ACCT: 92.205.29.231
+X-CMAE-Analysis: v=2.4 cv=d6tgWhjE c=1 sm=1 tr=0 ts=6b24f696
+ a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
+ a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=XYAwZIGsAAAA:8 a=Nq2OQvaBfuekitrF2qoA:9
+ a=E8ToXWR_bxluHZ7gmE-Z:22
+Received: from mailcow.ronetix.at (unknown [78.142.71.97])
+	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 889E0CC646;
+	Fri, 18 Dec 2026 10:02:13 +0100 (CET)
+Authentication-Results: 231.29.205.92.host.secureserver.net;
+	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
+Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7ACA317903;
+	Fri, 18 Dec 2026 10:02:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
+	t=1797584532; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=/QZCRezmTKBCPgRzGTYVvC5uMx8E4QpLTlgkblShFI0=;
+	b=NjzRg2bsIaiC5djGvza9Fiqx5x5PGPlvaCeHMtzg2ge4bpKm8ucoOeyDrHyOQlzfWrKwBO
+	Dlc1Gf7L8UEhtzLt3QRGztzsQ3wCVDRUD/lk8Jdgz+iJnrxm9diVo/tx7/jE5J2Clsrqyl
+	CwPADth5ClJyeMMs9RX3ztxEZBBdbLQYO7nMCVYCTi9vDh/Sx0iKjDdXYD2ccAc/2w9GN0
+	/8h0L/YTDwF34CClxGgv8Z4hTNixUTeLgIiqn54fnX8nVpa9Tb51k+bVtoMJLfHbRb4qnt
+	BtNO2fZ7M2rB+ubiAGSKXoOrteYi3XxPk5oqYK1m2k7XsoUdBqJ92WSPnaghUg==
+From: Ilko Iliev <iliev@ronetix.at>
+To: Frank.Li@nxp.com,
+	s.hauer@pengutronix.de,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org
+Cc: kernel@pengutronix.de,
+	festevam@gmail.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Ilko Iliev <iliev@ronetix.at>,
+	Conor Dooley <conor.dooley@microchip.com>
+Subject: [PATCH v2 1/2] dt-bindings: arm: fsl: Add Ronetix RNX-iMX93-SMARC
+Date: Fri, 18 Dec 2026 10:01:54 +0100
+Message-ID: <20261218090155.931001-2-iliev@ronetix.at>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261218090155.931001-1-iliev@ronetix.at>
+References: <20261218090155.931001-1-iliev@ronetix.at>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v2 2/2] arm_mpam: Save and restore the MSC state
- across system sleep
-To: Ping Li <leeonion.muyu@gmail.com>, Ben Horgan <ben.horgan@arm.com>
-CC: James Morse <james.morse@arm.com>, Reinette Chatre
-	<reinette.chatre@intel.com>, Fenghua Yu <fenghuay@nvidia.com>, Gavin Shan
-	<gshan@redhat.com>, Jonathan Cameron <jic23@kernel.org>, Catalin Marinas
-	<catalin.marinas@arm.com>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>
-References: <20261218085534.3024647-1-leeonion.muyu@gmail.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261218085534.3024647-1-leeonion.muyu@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+X-Last-TLS-Session-Version: TLSv1.3
+X-CMAE-Envelope: MS4xfO9E2UFUiWqRMmiBtPkm9sFdP36D3PuWagTptBp+XIW6BUnyJ+dWen/9KUG0CeCVlogYOOnrZAZ/F1NsCmww8AS6p8BNX3QR5WqwoDUd2wwxy8V+Qcfc
+ 7efoS5C065ejO3+r4CLXfpJezzOJLGYxKVlEP0t8K2oZRx8Kb0Qymbnz7Go7MDfUdIhZt0CWFDZeuH4KRBVzT8c1SZSArWUr/E/bJwInDUN1Rc/fxdswUo9H
+ yJlcZKtxuFiBlDlcAmwLtRBL92/pH2SZ3kUmKNqHZBZ26gfRVjJTuhOJcyObIgk0nV3zhuS1HVxxbL2+xC+j3f+6ruWSBHLvBRYEotNSEbe23tZSTn2UB8FD
+ i2Jm/L50+CWMAS7gEVtaIiziTuSDXaDVEqmbkxkSJ3ayYg5gNMGo/4zagDTpCtxf4gCUURgqSkWNCqNV4jZACbJnIyy6gvT1Xbh7Qj2Rjw5UV5B09Pjisd2W
+ AqEQrhO5yNTAw7JTtCPqk4EwkU7IgJk1JbwF0K2HADd4Z89v3simUlZeVRjbE0VI5MkaFgLvyYB/37yS7C+SuFTLnus2TARHAZ4GWOQiu94pK+qt4ZEYFt9C
+ 8w8=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_011404_478829_7278CA6C 
-X-CRM114-Status: GOOD (  17.41  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261218_091432_008854_6B2470E4 
+X-CRM114-Status: UNSURE (   9.50  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: 3.8 (+++)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,69 +114,41 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-⚠
-*[ThunderAI | 批量停止] *已处理 25 封邮件后停止邮件处理：超出了 AI
-服务提供商的速率限制或配额。请稍后重试。
-⋮
-×忽略
+Add compatible strings for the Ronetix RNX-iMX93-SMARC, a SMARC system
+on module with the NXP i.MX93 SoC, and for the module on the Ronetix
+RNX-SMARC-CARRIER board.
 
+Signed-off-by: Ilko Iliev <iliev@ronetix.at>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+---
+ Documentation/devicetree/bindings/arm/fsl.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-在 2026/12/18 16:55, Ping Li 写道:
-> Hi Jinjie, Hi Ben,
-
-Hi Ping.
-
-> 
-> On 26/11/2026 20:56, Jinjie Ruan wrote:
->> Save the state from the driver's system sleep callbacks, which run
->> while the MSC is still accessible, and restore it from the matching
->> resume callbacks; hibernation runs the same pair. The cpuhp
->> callbacks leave a suspended MSC alone, so the saved monitor state is
->> not overwritten by a second save as the secondary CPUs go offline.
-> 
-> This covers exactly the case I described: the MSCs accessible from the
-> boot CPU cannot rely on the cpuhp callbacks to save and restore their
-> state across system sleep. Using the PM callbacks, together with the
-> pm_suspended checks to avoid the second cpuhp save/restore, looks good
-> to me.
-
-You are right, we also consider the boot cpu cannot offline issue, this
-patch is also based on our similar needs.
-
-> 
-> The handling of monitor reads and configuration writes during system
-> sleep also looks appropriate. From code review, I have no objections
-> and the series fits my use case, so there is no need for a separate
-> series from me.
-> 
-> I don't have a suitable environment for board-level suspend/resume
-> testing in the near term. Once I have one, I'd be happy to run
-> suspend/resume stress tests and check both configuration enforcement
-> and monitor continuity.
-
-I did some validation on QEMU using cold reset and Suspend-to-Disk, and
-the functionality works as expected. Really looking forward to your
-testing on real hardware—I'll also be running some related tests on
-actual hardware soon.
-
-> 
-> Thanks for the patches, and Ben for pointing me at them.
-
-Thank you for the attention and review of this patch.
-
-Thanks,
-Jinjie
-
-> 
-> Thanks,
-> Ping
+diff --git a/Documentation/devicetree/bindings/arm/fsl.yaml b/Documentation/devicetree/bindings/arm/fsl.yaml
+index ec0ef6d1f7721..b4dd473794c2e 100644
+--- a/Documentation/devicetree/bindings/arm/fsl.yaml
++++ b/Documentation/devicetree/bindings/arm/fsl.yaml
+@@ -1790,6 +1790,12 @@ properties:
+           - const: kontron,imx93-osm-s    # Kontron OSM-S i.MX93 SoM
+           - const: fsl,imx93
+ 
++      - description: Ronetix RNX-iMX93-SMARC SoM based boards
++        items:
++          - const: ronetix,imx93-smarc-carrier # RNX-iMX93-SMARC on RNX-SMARC-CARRIER
++          - const: ronetix,imx93-smarc         # RNX-iMX93-SMARC SoM
++          - const: fsl,imx93
++
+       - description:
+           TQMa95xxLA is a series of SOM featuring NXP i.MX95 SoC variants,
+           designed to be soldered on different carrier boards.
+-- 
+2.53.0
 
 
