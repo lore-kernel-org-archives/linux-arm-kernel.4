@@ -2,74 +2,168 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE1A606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:05:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E45CD606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:05:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=auni729O;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tW/ZsLNK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=39YYl1Zk;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=TETiROHi;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PAAL3j3z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/Ad126rKwAQzyuJw+Y1lGwJkJySMSjBSvEEdFG1fU1Y=; b=auni729OGZP4LsSi1taHop2Bmr
-	8Bvbe1CgIrYNZA0Ui3jJ+/pYVsvrPjfSFV/Vro4yuj2Z2HylhgFVvgjhoLr1KMUT6LK8A+hhGITNf
-	1j0SLJlQChGg8NfQZS9xbtQ2iQB6/jbCOfb+i+wC1EC6Nqvt57X9c9H/NToH2hkBqTqZlAUgCAWm1
-	yJ2Xkw3IdH2qpfk+HZvcAglV5HHUfo0tCdVwdolRdMkdAA84SYFtnjyMmpL3mkAs4FpMLcT6A6eeH
-	ZbRmgvYo92bPQrQ8SVDsZvKVcyjWq4FQXxS8+uFr3Qd8j1BT0DnSxnT2II8NVmSBT2yaHVwShA+lP
-	0lBP+XPQ==;
+	bh=wxuxyKD8RetN/IMtzNWR3TCHEB4XcFZUW/lrqOzsFgk=; b=39YYl1ZkevSh5Qf7Rc/rML5Meo
+	OU+P9k8DwpRg8hgZtAOpWJ1LIi+UqySOhHiN1RzpCt/cJ8lq/ziJl3lvvtyXA9y3iiIuQK4bs6aUF
+	NWFMP54X97FckxiMJmggBt+eZv/7wkbyFanKsPSW1pj+SmxDesRmerhgGbCLRL5hd8QXDjNk3N+y8
+	cEYXCl4C8LpEX8OzHEy/IFU4zgnIXfd79FTU49VAlDKbVdcRLEZr3EIzce9NBl98jPFX7eUqaBzxl
+	uAvjhNvBWBMwHuQcQCTInt+f6MnHeGA0VJG1fFLCifYCfm5YC792ql8yECtlMuAKVQordvyAXTZbX
+	fVDdKMhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYa6-00000002iQB-1LFO;
-	Fri, 18 Dec 2026 14:05:10 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYa4-00000002iMx-0L0J
+	id 1xeYaJ-00000002iWB-06mv;
+	Fri, 18 Dec 2026 14:05:23 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeYaF-00000002iTP-1C4K
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 14:05:09 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 823A51476;
-	Fri, 18 Dec 2026 06:04:59 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4DF953F632;
-	Fri, 18 Dec 2026 06:04:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797602702; bh=FYUOtxE57CruB1KGuB2DAhVroXrf9dITqsk68B208IU=;
-	h=From:To:Cc:Subject:Date:From;
-	b=tW/ZsLNKX3M8s3IsaJcSEqqMTYwB09ps9HlRIUlqgj1g+fm9g8EUr6+mNFkICAnN4
-	 JRitC0nn2PlCbD9L3SGbQ+Oj4OiFL17T7otuFqOQAD1VZarELCXLAxqWy85+Edl/wx
-	 pXN3VyiOOaAbzmn5x5XfmBdWYzXF6qIf1+sGXMB0=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>
-Cc: nd@arm.com,
-	Jia He <justin.he@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run
-Date: Fri, 18 Dec 2026 14:04:34 +0000
-Message-Id: <20261218140434.2101122-1-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
+	Fri, 18 Dec 2026 14:05:21 +0000
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfmY83235484
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 14:05:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=wxuxyKD8RetN/IMtzNWR3T
+	CHEB4XcFZUW/lrqOzsFgk=; b=TETiROHiGFKaE3/1m1sK5+lVGn/bP33rYRefeH
+	R0M4mH/u9ScgqAckS8NT45+sbzDm0YH3jWzzNqVqwP9QIco4adBnoAFuKlPuewY+
+	sY+pTZIgC6b61PuALd99xBTdBkrH3Irr6wJ6Cppz1YzbIVSnNT8obpKjIGji880f
+	Z3m30neuEb+0baW0F/9XSoONpnaB4UcBIquFHg55Adi0OApAY03mCilk3faGsdnR
+	QTuzl3f119oHIqEgFGOrnSp6k3xBoiFZcVfW9tMYeV+JlYVPMzVW8QXBz3jyS6O6
+	CAzhhlMmcUopPs9TzAxNCmY/hYaKQeH6qnpwATYbSJtW1Xuw==
+Received: from mail-vs1-f71.google.com (mail-vs1-f71.google.com [209.85.217.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn2rygwmq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 14:05:18 +0000 (GMT)
+Received: by mail-vs1-f71.google.com with SMTP id ada2fe7eead31-7dd75cad546so283953137.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 06:05:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797602717; x=1798207517; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=wxuxyKD8RetN/IMtzNWR3TCHEB4XcFZUW/lrqOzsFgk=;
+        b=PAAL3j3zujwKJFQ3l6ue8ZVlmJcE17HD5eZh2FgGIqODktE9DJDE8+0PTMczVFLTLe
+         ZJc0CuvUXSLlmO4ZZ8Xb1s5m/wruEk9W0OooHpwanyUr+rYSYJx6sIuB4IW/SpUko+m5
+         S6pmVGsyATRDl4EfM/+ls0f/h1ivdQnALosGL6IVorj0iW2inxRm1Z3orvEJFnXsMgQi
+         r/L/F/Et2Dj3KO18lFCuBBC2RHR4XtG3jiKszjhAKgLqokRXmKr83ZreYFGUWAulYM98
+         gWYxNKEQdJ9Tc0OrDuwY+Ii/DmTZvIa6mJ2sBOf6W7/Gu3XiHYZG2Q2c+4pXn+iptFs2
+         9w+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797602717; x=1798207517;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=wxuxyKD8RetN/IMtzNWR3TCHEB4XcFZUW/lrqOzsFgk=;
+        b=1UZtTb9B4TQuQgM3uKy4SV/fOmVLb33nCvw5ZceBxUPg5owY69R3mqBtpBiWYqEsn/
+         +Up6liyMHs8v9JjAORjD33Wt0zjO0mQM20OiVGY9L7df90LEMfbuAgRXSGw1S22y+ztr
+         bMrlhUff595RdZvyvs++8ygTpfsIwlzJwV/ax9FVhLLf+zIwOI4goWijchEVKtpKZ8PE
+         pGOOh8qySSNFZ2R8+ggHdJd1KV0ci9+QnOr0fd28uG4Qgck7wCr9nQYQt6HCiOL58c0S
+         tXk0QP7pOnWI/uKuY5+0lyv0IcJ3Gq2hRVWaJER7z6IAnM2qgtOQqxelIA/iM3fEQLQV
+         +RjA==
+X-Forwarded-Encrypted: i=1; AL+hErEnmxBDv9wdA6eRrpIsXB/wkIojjmWHcxHdfLY3Aey9fYP7+1C7K6I2wK+W9OWiKroBwde+tH2UYpHMd5MeYTK5@lists.infradead.org
+X-Gm-Message-State: AB4q+uFVfWlWl6TI6isGiR2/JU918KYOuEPGwcUdRfeQo7NSh3+C+a6h
+	PHMo07aQoeP+xSYFHo2GTqk9JETWjnO1PyDz3Z9F+t1aYILyCqbd1zPZNvfhsm2mezOGiq/xBEy
+	iEwupfgbClclZ+/pL587fVvnEfbk00/0jC47H25B2AtCEuOKX70DYeSN9bnO10QkNVA5B5iUlzt
+	8vUA==
+X-Gm-Gg: AZFdTZdvDYiaeaxN/oAO7QjbqKRt/SOw6DCPYObfHLxJ2oeY/qAkyNIoFZH//VkU+As
+	3KI4gGpT9oVi5dR8S26AX0IzBGR83UTSu2Ne05Gj5nTL360w+m5mtP518MVD/vyfiPpChfRd7Ad
+	OpVcd/T9OhIwmXP9jREFxqUNUlYPuQaRrYa8H9eP2UXbHVDIRun5mDC47+8YWkJzwHycEQCdeVg
+	HEWHAxbHdzmTiTzBJ7wnq8LYMUsC1zxvIzzzJdHhUrzFiCQ663emfPw1OtINnVVdgweZQ1SvnWY
+	zhyHNBjw/Do2aZ5Q7phXmICfYdm/elRz8svLqQY67sX63iHAg8J19v97uVd9+JYzMUumDUm17HH
+	L5JqMcZz7Lf9MxCENanFXDnrn5xnVhnBeHc+mbKFxAsGRzT9TQPg9clSwMjsaBmxKrybPYlhm5g
+	qhLzG0zhWyy5GaoZ8vC5Ghkp43yiCvyoSuzfwM5Q77CsyJpXHVpOdEJsdqC1tAYqIIH8TqQzBy
+X-Received: by 2002:a05:6102:162b:b0:7dd:7e4d:92f6 with SMTP id ada2fe7eead31-7dd7e4d9433mr681638137.23.1797602716971;
+        Fri, 18 Dec 2026 06:05:16 -0800 (PST)
+X-Received: by 2002:a05:6102:162b:b0:7dd:7e4d:92f6 with SMTP id ada2fe7eead31-7dd7e4d9433mr681558137.23.1797602716409;
+        Fri, 18 Dec 2026 06:05:16 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm20403041fa.20.2026.12.18.06.05.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 06:05:13 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: [PATCH 0/8] media: add CI for V4L2 M2M decoders
+Date: Fri, 18 Dec 2026 16:04:47 +0200
+Message-Id: <20261218-media-ci-base-v1-0-61d2f4bc3964@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAIA9JWsC/3WQ3U6EMBCFX4X02kmmLS0tr2L2oj9TrFpYKRCTz
+ b67yJLohV6e5Hznm8yNVZozVdY3NzbTlmuexj3wp4aFFzcOBDnumQkUmguuoVDMDkIG7yoBqui
+ llNo417Gduc6U8uex93x55Lr6VwrL98jZmOlj3UXLo/bj6ZvDgtxCqcVYa2Afg/A+hbcKWiqFy
+ vjgPPYbZ78vPEnBu4PYUQ0bjWsFGaxPZD2GpP6jUEGec4WBRg7H+dCh6HRMFCyafhN/y8zpGOD
+ q5gLkUJjWEncoT9XxozCVkpe+SSStVwkVYmtsjIZIGu9aF3lrA8mIhqc2OXa5378Awwp1rpgBA
+ AA=
+X-Change-ID: 20261216-media-ci-base-05db33368aa7
+To: Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+        Valentine Burley <valentine.burley@collabora.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stanimir Varbanov <stanimir.varbanov@linaro.org>,
+        Heiko Stuebner <heiko@sntech.de>
+Cc: Daniel Stone <daniels@collabora.com>, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org,
+        linux-rockchip@lists.infradead.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=9695;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=uRHvFRXxVrPtGTQExBxUxWEQKytDKzPwyFOf5xiHqs0=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJT2Ps5K8su3b80GkBxpzW3Zm2sl29kHIfyiLb
+ 2NZUs7zvEyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayU9jwAKCRCLPIo+Aiko
+ 1WRMCACuWW1I3eEnwy4vGciNG0FOBvGD9f9PJOIU8PubBfaq54o8IcA5hiw+IJDw6RqCaN0Wg2H
+ TXQ1n7OXtfUlPIkylbaftelPuqwjZTn8mkPVKXuWv0XPR+rfU70WAx2tXP9lwjQUN42c15bOlMq
+ uxZpC/GBzeF87lrnteXhmpkBzsaQVEeOwzMRrzX+2DTz7b7blfzw72egX96CSb1wszWkvciqx7H
+ R6LvclRg/1jt+TyhfRF2jBWo7IXY0QBVyDhAxaAEECv8SAg71wX0mxqH28I8pd33zSrHBJJqcAP
+ 6xG1pgO5SPNp1SHklfHENUhmQZlTYMvsQGiPK12jE16Rdxul
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-GUID: kacHGJJkP5hEgjK-u2xpwMA4JQ56qww_
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX22aKzcW5b7en
+ +m8TN76NdWUU+JbUzknuOh5n8eko91jctE0MlyVsypfYXUjYmfCDcldksYbinksrE4a5SlmROy7
+ mjQYw2kY9uEj/J3FcMS7tqmDLBfV4cCFr+YBPdPYRJiSsidPMueALC33Mk33kfNDUtlG3E5yZF1
+ 1q8ckTApogSg2KzSNvcMS046IN78et5TRNhmGyQmlY4GBZpzQXQIPywhBLqr18dSujC8tf/7Woz
+ 5aDmJq8VPtDzixL3069yvzAU/uBqJMwSWRPkgAevw/OOglaFM4ck9SgVNZT6nU9hwlNmHmkXMFd
+ ff++X1DkaQGJleQrYBncBn3M5KrBPVw4gnu5XUOQfDoMmb0kLjhk8T0iJ5CqNkYCMY0G8vWEujA
+ /Rn5G7lYzidiiQFJVhcKEPjRaQTix+DdN12oc6v3UhUqmYOrHciMyC2JuBiGvTJO2jplJ58Z0E3
+ Tj/n5WZrSX85SSfSCew==
+X-Proofpoint-ORIG-GUID: kacHGJJkP5hEgjK-u2xpwMA4JQ56qww_
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1NSBTYWx0ZWRfX1w6W9tKfcPUv
+ WdEUgUa/SY8sN7FG3vGDAlQmE8N3BDcWhaGOGx8qgu48vdYW/Twz5Dl2ANgtnf0v94+Aykc4m7w
+ qnYvp839GSIUP65fr5JBUtCwBYPrSoQ=
+X-Authority-Analysis: v=2.4 cv=B+EsQ+tM c=1 sm=1 tr=0 ts=6b253d9e cx=c_pps
+ a=P2rfLEam3zuxRRdjJWA2cw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=e5mUnYsNAAAA:8
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=K54USakIv08DUFsc5NIA:9 a=QEXdDO2ut3YA:10
+ a=ODZdjJIeia2B_SHc_B0f:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 malwarescore=0 phishscore=0 lowpriorityscore=0 impostorscore=0
+ spamscore=0 clxscore=1015 priorityscore=1501 adultscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180055
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_060508_611700_41B407D1 
-X-CRM114-Status: GOOD (  16.31  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261218_060519_607811_5CA8313E 
+X-CRM114-Status: GOOD (  22.54  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,275 +174,181 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Extend nv_pre_fault_memory_test with two cases before the first KVM_RUN:
+V4L2 M2M decoder drivers have no automated testing on real hardware, so
+their regressions are found by hand, if at all. DRM has been running IGT
+on boards in the freedesktop.org farms for a while through
+drivers/gpu/drm/ci. This series does the same for the media decoders: it
+adds drivers/media/ci, which builds the kernel, boots it on boards in the
+Collabora, Qualcomm and CI-tron farms and runs the fluster conformance
+suites through GStreamer and FFmpeg, with deqp-runner comparing the
+results against expectations kept in the tree.
 
-- KVM_PRE_FAULT_MEMORY with a pending SIGALRM (including before SVE
-  finalisation), checking that -EINTR leaves range.gpa and range.size
-  unchanged and the vCPU usable afterwards.
-- KVM_SET_VCPU_EVENTS injecting an SEA on a 32-bit EL1 vCPU, checking
-  that the AArch32 data abort is committed instead of dropped under VHE
-  or nVHE, and that all-zero events remain a no-op on a separate vCPU.
+Each stateful decoder has two jobs, one for GStreamer and one for FFmpeg.
+Both fail the pipeline on an unexpected result, a firmware crash or an
+IOMMU fault, except for FFmpeg on db410c, db820c and sc7180: there the
+firmware crashes at random or too many results still change from run to
+run. Stateless decoders only run through GStreamer.
 
-Suggested-by: Fuad Tabba <fuad.tabba@linux.dev>
-Signed-off-by: Jia He <justin.he@arm.com>
+The series depends on four other series, which the expectations were
+recorded with:
+
+- "media: iris: fix decoder firmware crashes and stalls" [1]: without it
+  an iris firmware crash or stall breaks every test after it. v1 crashes
+  the firmware on some 10-bit HEVC vectors under FFmpeg, so v2 is needed.
+- "arm64: qcom: msm8996: vote CX for the video codec" [2], which makes
+  the venus core clock on db820c reach its full rate with a matching CX
+  corner.
+- "clk: qcom: several fixes for stability on MSM8996/98 platforms" [3],
+  already in linux-next through the Qualcomm tree, without which db820c
+  is not stable enough to run the suites.
+- "media: venus: fix stale deferred buffers and add G_PARM to the
+  decoder" [4], whose deferred-buffer fix keeps the venus jobs from
+  hitting vb2 warnings and oopses when streams stop.
+
+The series is ordered as follows:
+
+- The CI itself and its documentation.
+- The boards, one per patch: iris (sm8350, sm8650, qrb2210-rb1), Hantro
+  G1 and rkvdec (rk3288) and venus (db410c, db820c, sc7180).
+
+Every hardware job was run four times in
+https://gitlab.freedesktop.org/lumag/media-kernel/-/pipelines/1825055.
+The two GStreamer flakes it found on sm8350 are now in the expectations.
+The sm8650 and db820c jobs failed there only because of a lockdep splat
+during boot, with no unexpected decoding results.
+
+I have added myself as the maintainer of the media CI, but I would be
+happy to co-maintain it with the main CI engineers.
+
+[1] https://lore.kernel.org/all/20261218-iris-gen1-fixes-v2-0-5eaaf1d8b652@oss.qualcomm.com/
+[2] https://lore.kernel.org/all/20261217-fix-8996-venus-v1-0-f84dc98cad59@oss.qualcomm.com/
+[3] https://lore.kernel.org/all/20261019-msm8998-fix-clocks-v1-0-370949e4d8a0@oss.qualcomm.com/
+[4] https://lore.kernel.org/all/20261218-venus-g-parm-v1-0-17d9e7dda228@oss.qualcomm.com/
+
 ---
-Tested on:
-- Neoverse-N2 (VHE, SVE): EL1 -EINTR hit; pre-finalisation SVE -EINTR
-  window missed (skipped).
-- QEMU TCG (VHE and nVHE, AArch32 EL1, SVE): EL1 -EINTR, pre-finalisation
-  SVE -EINTR, and 32-bit SEA all hit and pass.
-Based on kvmarm-fixes-7.4-4.
+Dmitry Baryshkov (8):
+      media: ci: add fluster conformance testing for V4L2 M2M decoders
+      Documentation: media: document the V4L2 decoder CI
+      media: ci: test iris on sm8350-hdk
+      media: ci: test iris on sm8650-hdk
+      media: ci: test Hantro G1 and rkvdec on rk3288-veyron-jaq
+      media: ci: test iris on qrb2210-rb1
+      media: ci: test venus on db410c and db820c
+      media: ci: test venus on sc7180
 
- .../kvm/arm64/nv_pre_fault_memory_test.c      | 198 +++++++++++++++++-
- 1 file changed, 197 insertions(+), 1 deletion(-)
+ .../driver-api/media/automated-testing.rst         | 122 +++++
+ Documentation/driver-api/media/index.rst           |   1 +
+ MAINTAINERS                                        |   8 +
+ drivers/media/ci/arm.config                        |  16 +
+ drivers/media/ci/arm64.config                      |  74 +++
+ drivers/media/ci/build.sh                          |  98 ++++
+ drivers/media/ci/build.yml                         | 140 +++++
+ drivers/media/ci/container.yml                     | 196 +++++++
+ drivers/media/ci/container/build-fluster.sh        |  76 +++
+ drivers/media/ci/container/build-gstreamer.sh      |  95 ++++
+ drivers/media/ci/fluster_kmsg.py                   |  75 +++
+ drivers/media/ci/fluster_runner.sh                 | 193 +++++++
+ drivers/media/ci/gitlab-ci.yml                     | 372 +++++++++++++
+ drivers/media/ci/hooks/qcom-iris.sh                |  29 +
+ drivers/media/ci/hooks/qcom-venus.sh               |   7 +
+ drivers/media/ci/image-tags.yml                    |  21 +
+ drivers/media/ci/lava-submit.sh                    | 117 ++++
+ drivers/media/ci/suites/fluster-msm8916.toml       |  13 +
+ drivers/media/ci/suites/fluster-msm8996.toml       |  17 +
+ drivers/media/ci/suites/fluster-qcm2290-gen1.toml  |  13 +
+ drivers/media/ci/suites/fluster-qcm2290-gen2.toml  |  13 +
+ drivers/media/ci/suites/fluster-rk3288-g1.toml     |   9 +
+ drivers/media/ci/suites/fluster-rk3288-vdec.toml   |   7 +
+ drivers/media/ci/suites/fluster-sc7180-venus.toml  |  17 +
+ drivers/media/ci/suites/fluster-sm8350.toml        |  13 +
+ drivers/media/ci/suites/fluster-sm8650.toml        |  14 +
+ drivers/media/ci/test.yml                          | 306 +++++++++++
+ .../media/ci/xfails/hantro-vpu-g1-rk3288-fails.txt |  86 +++
+ .../xfails/qcom-iris-ar50lt-gen1-qcm2290-fails.txt | 473 +++++++++++++++++
+ .../qcom-iris-ar50lt-gen1-qcm2290-flakes.txt       |  17 +
+ .../xfails/qcom-iris-ar50lt-gen1-qcm2290-skips.txt |  14 +
+ .../xfails/qcom-iris-ar50lt-gen2-qcm2290-fails.txt | 395 ++++++++++++++
+ .../qcom-iris-ar50lt-gen2-qcm2290-flakes.txt       |  17 +
+ .../ci/xfails/qcom-iris-vpu20-p4-sm8350-fails.txt  | 298 +++++++++++
+ .../ci/xfails/qcom-iris-vpu20-p4-sm8350-flakes.txt |  77 +++
+ .../ci/xfails/qcom-iris-vpu20-p4-sm8350-skips.txt  |  21 +
+ .../ci/xfails/qcom-iris-vpu33-p4-sm8650-fails.txt  | 284 ++++++++++
+ .../ci/xfails/qcom-iris-vpu33-p4-sm8650-flakes.txt | 129 +++++
+ .../ci/xfails/qcom-iris-vpu33-p4-sm8650-skips.txt  |  60 +++
+ .../ci/xfails/qcom-venus-v1.8-msm8916-fails.txt    | 259 +++++++++
+ .../ci/xfails/qcom-venus-v1.8-msm8916-flakes.txt   |  31 ++
+ .../ci/xfails/qcom-venus-v1.8-msm8916-skips.txt    |  21 +
+ .../ci/xfails/qcom-venus-v4.2-msm8996-fails.txt    | 365 +++++++++++++
+ .../ci/xfails/qcom-venus-v4.2-msm8996-flakes.txt   |  98 ++++
+ .../ci/xfails/qcom-venus-v4.2-msm8996-skips.txt    |  21 +
+ .../ci/xfails/qcom-venus-v5.4-sc7180-fails.txt     | 587 +++++++++++++++++++++
+ .../ci/xfails/qcom-venus-v5.4-sc7180-flakes.txt    | 315 +++++++++++
+ .../media/ci/xfails/rkvdec-vdec-rk3288-fails.txt   |  10 +
+ 48 files changed, 5640 insertions(+)
+---
+base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
+change-id: 20261216-media-ci-base-05db33368aa7
+prerequisite-change-id: 20261019-msm8998-fix-clocks-6355058bcab0:v1
+prerequisite-patch-id: eed6bda66f070257be14a25c0f686d6b8a16a6d5
+prerequisite-patch-id: 47f2f5e6a2faa745975f96e0c12b3846017f3694
+prerequisite-patch-id: edf604c59d7cafc28ade115bc6d78a49e4065388
+prerequisite-patch-id: 32d783a247a7074bd64292b4e12f00ed56e9e72f
+prerequisite-patch-id: 356a9df1ffe9b5e93e2d8bcacfa0880a8c1d9fb1
+prerequisite-patch-id: 04ca93e1a752d82e908a350ea218b8160b3608ea
+prerequisite-patch-id: f6dea2606c36d559b45b78eefb55cb0d5d91d71c
+prerequisite-patch-id: 886f0939cf9926ea26e0f45efc5276f15a36957a
+prerequisite-patch-id: 958cc4163ed1a576c5ef870882f0d110f9994fb5
+prerequisite-patch-id: b7eb8ae735b1bdbba02862bc76ecd57cce6bc942
+prerequisite-change-id: 20261217-fix-8996-venus-3c9bfe9b0cf5:v1
+prerequisite-patch-id: 8355cf89fb2ae8573bd03b405927fb75875642cc
+prerequisite-patch-id: 68eb467b49e70bcbecdefa7a9b30d96bf835372b
+prerequisite-patch-id: 1bd425a1c3bdbed1c298c0e5ed27a9a7c77e3ee6
+prerequisite-patch-id: c6f092f967cfb40cc6f04a072b73ca0f32ce78d2
+prerequisite-patch-id: c0e9ceb1f8509e3cfb0944e69ec89f13f660383e
+prerequisite-patch-id: dc63c5082420d901935945211083cc9debfee91d
+prerequisite-patch-id: f77101e461f394b27ac436855ae19a22ce5188b9
+prerequisite-change-id: 20261205-iris-gen1-fixes-70276dfec908:v2
+prerequisite-patch-id: ae1109a67ca47e49535037c3480e470e4ffa0828
+prerequisite-patch-id: a6f460d99e02b120f459c892256891bba797be3c
+prerequisite-patch-id: c9a8d21cdd13ac15501a46b6e3853d6540491bf9
+prerequisite-patch-id: 4a063884051020d510b6ee6b3ae5468b34939fe2
+prerequisite-patch-id: 966b687c59d5da304dd53a6997bfd3d4e758fd1c
+prerequisite-patch-id: 21cfd212754b86d40c159bffe626adc36a2b2f79
+prerequisite-patch-id: 48ad18b8f7bccac0e791642ecc92faa0f549a9d6
+prerequisite-patch-id: 5ccb196f1ae71a9ac0d8e729989c3dd77e40bc64
+prerequisite-patch-id: fb12f270063e44f43a88bc9ebbad81dd43113437
+prerequisite-patch-id: 0ed59576aa4ff5538feb98c55e60af6d61f75972
+prerequisite-patch-id: 6244db182cdc1b74c7d8cb058a6eaf76b663079e
+prerequisite-patch-id: ea1bf5cda00a2eae45b802da82be895568f76908
+prerequisite-patch-id: d92da75989dc95d67503f5af791c143dfab63255
+prerequisite-patch-id: 53ca60cdb9707a49c90c9f6d6c65c54399cc778e
+prerequisite-patch-id: 64391f09af2960f7e95ba01e2075d8adbb05174f
+prerequisite-patch-id: d1b7d395b566ae26a915e2a2a7d44c34c744ec19
+prerequisite-patch-id: 2472df36c2e40606cc50d18c6c86587dc9807b6f
+prerequisite-patch-id: 977b3bb30bf2c4970aea7d324121ebb84189f9f3
+prerequisite-patch-id: e574bf2591de34004cfde5b743cdc3215de5ade6
+prerequisite-patch-id: 4e2b2d811bcb4014f943deecda5fbe04daddbbfa
+prerequisite-patch-id: d7b61e259222a9cfbd36bc0b2416e800220d3521
+prerequisite-patch-id: 844246024aab22adeef9e64e495a20647478503d
+prerequisite-patch-id: e3dddf14d00d6b80557f40db159f8b7d4195d1c1
+prerequisite-patch-id: 00aba5bfdb54b608ff74c0d5dfa05539efc96626
+prerequisite-patch-id: 2da1c115d9e9436b7b6767c868b30c5ea245703d
+prerequisite-patch-id: 9706ba86475e6be25109813a514817744c033854
+prerequisite-change-id: 20261218-venus-g-parm-ea02849e1a03:v1
+prerequisite-patch-id: b1f3665c947f3b157ed6dc1e6f5a73f01707b59c
+prerequisite-patch-id: 9888b44910fc67ec36b25e2f85ae773e1c4276e4
 
-diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-index 00a669897df7..b8aa625dab8e 100644
---- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-+++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
-@@ -6,6 +6,8 @@
-  */
- #include <pthread.h>
- #include <sched.h>
-+#include <signal.h>
-+#include <sys/time.h>
- 
- #include "kvm_syscalls.h"
- #include "kvm_util.h"
-@@ -20,6 +22,14 @@
- #define TEST_MEM_SIZE		SZ_2M
- #define TEST_MEM_GPA		SZ_1G
- 
-+#define PSR_AA32_MODE_MASK	0x0000001f
-+#define PSR_AA32_MODE_SVC	0x00000013
-+#define PSR_AA32_MODE_ABT	0x00000017
-+#define COMPAT_LR_ABT		20
-+#define AA32_DABT_VECT_OFFSET	0x10
-+#define AA32_DABT_RET_OFFSET	8
-+#define DFSR_FSC_EXTABT_NLPAE	0x08
-+
- static void guest_el1_touch_and_done(void)
- {
- 	u64 offset;
-@@ -464,20 +474,206 @@ static void test_pre_first_run_set_events(void)
- 	kvm_vm_free(vm);
- }
- 
-+static void sigalrm_handler(int sig)
-+{
-+}
-+
-+static int pre_fault_with_sigalrm(struct kvm_vcpu *vcpu,
-+				  struct kvm_pre_fault_memory *range,
-+				  unsigned long delay_us, int *err_out)
-+{
-+	struct itimerval it = { .it_value = { .tv_usec = delay_us } };
-+	struct itimerval zero = { };
-+	int ret;
-+
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &it, NULL), "setitimer failed");
-+	ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, range);
-+	*err_out = errno;
-+	TEST_ASSERT(!setitimer(ITIMER_REAL, &zero, NULL), "setitimer failed");
-+	return ret;
-+}
-+
-+static void test_pre_first_run_prefault_eintr(void)
-+{
-+	struct sigaction sa = { .sa_handler = sigalrm_handler };
-+	struct sigaction old_sa;
-+	size_t page_size = getpagesize();
-+	sigset_t sigset, old_mask;
-+	bool got_eintr = false;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	int i, ret, err;
-+
-+	pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY with pending signal\n");
-+	sigemptyset(&sa.sa_mask);
-+	TEST_ASSERT(!sigaction(SIGALRM, &sa, &old_sa), "sigaction failed");
-+
-+	sigemptyset(&sigset);
-+	sigaddset(&sigset, SIGALRM);
-+	TEST_ASSERT(!pthread_sigmask(SIG_UNBLOCK, &sigset, &old_mask),
-+		    "pthread_sigmask failed");
-+
-+	for (i = 0; i < 64; i++) {
-+		struct kvm_pre_fault_memory range = {
-+			.gpa = TEST_MEM_GPA,
-+			.size = TEST_MEM_SIZE,
-+		};
-+
-+		vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
-+		ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
-+
-+		if (ret == -1) {
-+			if (err == EAGAIN) {
-+				kvm_vm_free(vm);
-+				continue;
-+			}
-+
-+			TEST_ASSERT(err == EINTR,
-+				    "Expected -EINTR, got ret=%d errno=%d", ret, err);
-+			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
-+			TEST_ASSERT_EQ(range.size, TEST_MEM_SIZE);
-+			got_eintr = true;
-+
-+			pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+			vcpu_run(vcpu);
-+			expect_ucall_done(vcpu);
-+			kvm_vm_free(vm);
-+			break;
-+		}
-+
-+		TEST_ASSERT(!ret, "Expected 0 from KVM_PRE_FAULT_MEMORY, got ret=%d", ret);
-+		TEST_ASSERT(range.size < TEST_MEM_SIZE, "Expected pre-fault progress");
-+		kvm_vm_free(vm);
-+	}
-+
-+	if (!got_eintr)
-+		pr_info("Did not hit EL1 -EINTR window, skipping check\n");
-+
-+	if (kvm_check_cap(KVM_CAP_ARM_SVE)) {
-+		int feature = KVM_ARM_VCPU_SVE;
-+		bool got_sve_eintr = false;
-+
-+		pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY -EINTR before SVE finalisation\n");
-+		vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
-+
-+		/* Unfinalised SVE returns -EPERM, so -EINTR proves early signal check. */
-+		for (i = 0; i < 512; i++) {
-+			struct kvm_pre_fault_memory range = {
-+				.gpa = TEST_MEM_GPA,
-+				.size = page_size,
-+			};
-+
-+			ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
-+			TEST_ASSERT(ret == -1 && (err == EINTR || err == EPERM),
-+				    "Expected -EINTR or -EPERM, got ret=%d errno=%d",
-+				    ret, err);
-+			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
-+			TEST_ASSERT_EQ(range.size, page_size);
-+			if (err == EINTR) {
-+				got_sve_eintr = true;
-+				break;
-+			}
-+		}
-+
-+		if (!got_sve_eintr)
-+			pr_info("Did not hit SVE -EINTR window, skipping check\n");
-+
-+		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
-+		pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
-+		vcpu_run(vcpu);
-+		expect_ucall_done(vcpu);
-+		kvm_vm_free(vm);
-+	}
-+
-+	TEST_ASSERT(!pthread_sigmask(SIG_SETMASK, &old_mask, NULL), "pthread_sigmask failed");
-+	TEST_ASSERT(!sigaction(SIGALRM, &old_sa, NULL), "sigaction failed");
-+}
-+
-+static struct kvm_vm *setup_32bit_vcpu(struct kvm_vcpu **vcpu_out)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	vm = vm_create_barebones();
-+	vm_ioctl(vm, KVM_ARM_PREFERRED_TARGET, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_EL1_32BIT);
-+
-+	vcpu = __vm_vcpu_add(vm, 0);
-+	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
-+
-+	*vcpu_out = vcpu;
-+	return vm;
-+}
-+
-+static void test_pre_first_run_set_events_32bit(void)
-+{
-+	const u64 orig_pc = 0x1000;
-+	const u64 vbar = 0x2000;
-+	struct kvm_vcpu_events events = { };
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+
-+	pr_info("Testing pre-first-run KVM_SET_VCPU_EVENTS on 32-bit EL1 vCPU\n");
-+
-+	vm = setup_32bit_vcpu(&vcpu);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
-+	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1), vbar);
-+
-+	events.exception.ext_dabt_pending = 1;
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_ABT);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)),
-+		       vbar + AA32_DABT_VECT_OFFSET);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[COMPAT_LR_ABT])),
-+		       orig_pc + AA32_DABT_RET_OFFSET);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(spsr[KVM_SPSR_ABT])) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_SVC);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL1)),
-+		       DFSR_FSC_EXTABT_NLPAE);
-+
-+	kvm_vm_free(vm);
-+
-+	/* Separate vCPU: all-zero events leave state intact and STD_BMAP writable. */
-+	vm = setup_32bit_vcpu(&vcpu);
-+	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
-+
-+	memset(&events, 0, sizeof(events));
-+	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
-+
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
-+		       PSR_AA32_MODE_SVC);
-+	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)), orig_pc);
-+	TEST_ASSERT(vcpu_get_reg(vcpu, KVM_REG_ARM_STD_BMAP) != 0,
-+		    "Expected non-zero KVM_REG_ARM_STD_BMAP");
-+	vcpu_set_reg(vcpu, KVM_REG_ARM_STD_BMAP, 0);
-+
-+	kvm_vm_free(vm);
-+}
-+
- int main(void)
- {
- 	bool has_prefault = kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY);
-+	bool has_el1_32bit = kvm_check_cap(KVM_CAP_ARM_EL1_32BIT);
- 	bool has_el2 = test_supports_el2();
- 
--	TEST_REQUIRE(has_prefault || has_el2);
-+	TEST_REQUIRE(has_prefault || has_el1_32bit || has_el2);
- 
- 	if (has_prefault) {
- 		test_pre_first_run_el1();
-+		test_pre_first_run_prefault_eintr();
- 		test_thread_handoff(false);
- 	} else {
- 		pr_info("KVM_CAP_PRE_FAULT_MEMORY not supported, skipping pre-fault tests\n");
- 	}
- 
-+	if (has_el1_32bit)
-+		test_pre_first_run_set_events_32bit();
-+	else
-+		pr_info("AArch32 EL1 not supported, skipping 32-bit SEA test\n");
-+
- 	if (!has_el2) {
- 		pr_info("EL2 not supported, skipping nested tests\n");
- 		return 0;
-
-base-commit: 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc
--- 
-2.34.1
+Best regards,
+--  
+With best wishes
+Dmitry
 
 
