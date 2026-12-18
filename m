@@ -2,105 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79BB606A691
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:45:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D90E606A689
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:50:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GWfTbLAp;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HNEEKg1q;
-	dkim=temperror header.d=ronetix.at header.i=@ronetix.at header.a=rsa-sha256 header.s=dkim header.b=gTw570zO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c11TC58h;
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Rf7Pzeg3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=4G3QUEqfk4mTvzYPVM16qQztpZQTJnYbMgXbtRTlugQ=; b=GWfTbLApY7KtMO
-	QR4m2/MkdTMiqcOuDZd3Y5qMGRztE89gzzxbQtmCtTMB8Pqo/iiT/jLrgFAFj5/vN4dAQ3RVN5Y2u
-	SyrqzIcDFxxWpaO5MHzCArp16eD9/gYdLKll/zWhb7fIfCb8RdiL3mt4Q2Ek7TU0FmgZ0IXGzBWkr
-	rQ8stMeJfyvGdiQzf6vkvGS5xhaKQboMTldr4Ebf6lSuDmKpwzx7rFr9IkfX+xOJxqZ51lldAe5Ng
-	AfBrWqxrzD1PMCsJQ1Zirka9XxVHjTCgum7fKXle/KUlJsMwkVGT/v7wEx0zSObYcOSwk6XL2sBgm
-	WtDt/mbrJixzEtlbKUZA==;
+	List-Owner; bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=; b=c11TC58hVnIfsL
+	zDbLkX7uIHy/Rdya4nossJw/DE27cseWmnGXJ12dSh1YUo2+MyuX91QcK50yVdIcP4g+mI5+oQGl/
+	Nkh2K4O5Wn1+wANJHvlaamO++JWjphjfx/A4tgtD1jGQwYooifJh5TDv8jJKGyK3HKpRl9qiYEY/6
+	qzmD/XP/hHnDBM/PabSqVLmmfHe9htRDxhSzh+J+opMFGeMHSpBPumPeCRjI4r3eifRRtH8hdA8Gc
+	+OI4sGSZOCWBcDm77bWO8TAHLtuiMn+JB9kSVYlh7yvCLBlLLDmW2RinneookoorrjIJle71fhVZH
+	Ftki83bG7UJwOTjugrqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXKf-00000002RkQ-3BZc;
-	Fri, 18 Dec 2026 12:45:09 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xeXPv-00000002SO0-1fms;
+	Fri, 18 Dec 2026 12:50:35 +0000
+Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXKc-00000002Rjh-0XIX
-	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 18 Dec 2026 12:45:08 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=4G3QUEqfk4mTvzYPVM16qQztpZQTJnYbMgXbtRTlugQ=; b=HNEEKg1qous4W/aAGXPbXKGbLX
-	oYvGOfB8EuE7qEOBQlJxzm+mVSU3GOfGNx4kQljwDnhh2xq91mHB/M1kE+58xAjAh2EbcnmTddaZP
-	1AWsvsyRcPCWImLWvksopCYRxdj4ZEqAVa8eC4KCwuTlgJxJZCMd9CP7y/LAGwa1hZbOjzcVQSx6s
-	qLfWgoYAcpvye7iYobTtYrKg81uBa+3KoGXdEjMbSai0J7GtQK/hmb+d6KelugdUZc2csi6qOZv8d
-	uSS8mm37tqPLu0przNtDLr7ESlV/5JXB0VmKROHiCAn0FFo88YD+ri84o9Cyxk8UdVDUvOOO8FqRG
-	QbadU7Pg==;
-Received: from sxb1nlsmtp02-01.prod.sxb1.secureserver.net ([92.204.71.145])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXKY-00000008Zsk-0chK
+	id 1xeXPj-00000002SMS-3Dy4
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 12:45:04 +0000
-Received: from 231.29.205.92.host.secureserver.net ([92.205.29.231])
-	by : HOSTING RELAY : with ESMTPS
-	id eTqwxzovawhKoeTqwxmyaE; Fri, 18 Dec 2026 09:02:14 +0000
-X-SECURESERVER-ACCT: 92.205.29.231
-X-CMAE-Analysis: v=2.4 cv=GvjXaU1C c=1 sm=1 tr=0 ts=6b24f696
- a=LII3X3R592Ck8OAKyCFUZw==:117 a=LII3X3R592Ck8OAKyCFUZw==:17
- a=pUM-KoujPXoA:10 a=zPMjwnpXkM0A:10 a=omAdKuHtAAAA:8 a=f_1Hhn_br0H7o-mPaeQA:9
- a=Wyy67VPNOpuJSy-1e4v5:22
-Received: from mailcow.ronetix.at (unknown [78.142.71.97])
-	by 231.29.205.92.host.secureserver.net (Postfix) with ESMTPSA id 0BF72CC637;
-	Fri, 18 Dec 2026 10:02:14 +0100 (CET)
-Authentication-Results: 231.29.205.92.host.secureserver.net;
-	spf=pass (sender IP is 78.142.71.97) smtp.mailfrom=iliev@ronetix.at smtp.helo=mailcow.ronetix.at
-Received-SPF: pass (231.29.205.92.host.secureserver.net: connection is authenticated)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 402D817918;
-	Fri, 18 Dec 2026 10:02:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ronetix.at; s=dkim;
-	t=1797584533; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=4G3QUEqfk4mTvzYPVM16qQztpZQTJnYbMgXbtRTlugQ=;
-	b=gTw570zOm0xATtTBDMAu/Ixtj56T1FXwJuXJ6YM7BqT72y6Ua/gzYUW6+Zrg61GDPKbsJJ
-	wbcuZk0lVeS4amJ2SkoywDEHeD7Me9PlTKRFvhN9a/tCDh+5pQpX8nq1H0evHBkIp5jD0A
-	mA3v6IYOwDR7w3oQSNh6r/obZtQyl5PYeL/2hd5pdAB+JDd/XokOyBmpo+BEaijvMJMxWC
-	P/edMAHiiHKQpZObRiboEX0J2P0rrbsrp1fxxJe5xhL3zGkddSiy8+FZ+cSkPeMYL2Vsao
-	estqAIbJEn9Ah9jjEBmSj00KCceErTG89WByQIE9cR72zVn6SH+Q0y7QOV7nGA==
-From: Ilko Iliev <iliev@ronetix.at>
-To: Frank.Li@nxp.com,
-	s.hauer@pengutronix.de,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org
-Cc: kernel@pengutronix.de,
-	festevam@gmail.com,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
+	Fri, 18 Dec 2026 12:50:25 +0000
+Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1107164a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 04:50:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797598222; x=1798203022; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
+        b=Rf7Pzeg35cc3mTzdJrJvmJI/XGtfFgPwNCZ8Bd/J3+xsKNWKXvyVlhXbATj0mOfqgW
+         s8Vh/WP5Bojz7gqorN7Fp/08I71vF/rcpKsJe0sk/dJ2AgrcztDnMVDuaMzTdCcaBWck
+         57B3exyoalrNawTtHd/scEX/b1v0yemqX28LWpKogR8Ofo8s0QcGBh1f+8IaxBLp6BDP
+         Vy9VDMQ53FUWlidiyaNnbQQ07+KiVlt11Poh7UMBRmHWa8IUPIIhrG72SwGR8VuUtmTQ
+         vQg+3n4SXeeg7lkGzS5SxZQxSxnePsk1lzxbrGTPJWlsBoTBei4X8L1wkLZ6auZSaiT0
+         KUWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598222; x=1798203022;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
+        b=KjlRXyBAP9wWgJPsm3+mu/k1ctWKKsYq+vAhHOz1zPgwvXeFR+vGYeBwAas2tsPjFy
+         DqnFIr5VKgFntdrCMIVM22+8OBQVAQ5P4EfSt1iyihM2KP951ByyFFlCoMZJ2aBhySP0
+         hjieP6djgz94/nquD4eS6sR8/y3cO4tiZpbHgLy2skYa23GS4DU3E7tBr3DCKudbM80L
+         UfI+mUG8ayFDyLYrox+HFFIK2gMIxNyYUlWnvj6fB3S5JPyyeeKPLCY3vnfZvpEuzTOL
+         6Ggw2IXKpqme7mFBHjuP6A0SkWCC7XCKb44rVX+imQwIpCZOzMopjEXaH2fEBmR9rfXO
+         Rh4Q==
+X-Forwarded-Encrypted: i=1; AL+hErF0WT14ygcXPemR1qm+/qSmCd6uNrhS6NP488fMN/3FXtsY9gblCge6w/Xxwx9e9+IXiPcDKbFyWNmJZevm6pGX@lists.infradead.org
+X-Gm-Message-State: AB4q+uHahH7LD5g3NuFR4eNGztJdDt4rzx1vwdaP8wdlM2LE0GH064MO
+	rewmWCeoTfhpBxwFbRTwv/7iQUg0gr5GCI7M66kkpZQkn2f9L9JDplwYQsQ5aVbYfw==
+X-Gm-Gg: AZFdTZeOV6GTzYMRl1IetaX+aHHlohkzAUejB3Mb8OTw1m2ADIb5A0UPmtsrHwTResK
+	ZXGTveds71W9R7NwlhS3V54HDQm45gAK+utY4SybL0XG/NltTDiBH7Y8wvNOT2K5l+Dp/4btWLU
+	pgmelq6elhJF31RaogCvm8DTNxRoOmaWRYsR186rFyh9ljJgnrhc56xQ1vj6wKXvp1qsv3EnehJ
+	317YT1QkKj4lHJkTEOODxgWiUwlpg0OT1aMrKyt83c9Mh2bHCkJv3COlU+cIcZYzZtTH8WN3dPN
+	/D5xSo7/YVOyxQXNCjbD5yOOBNGjodzgPSWpU4RTyUQZ7MxTkrYnmwqEJVQK4ZK7RcXXPxhCNp5
+	+w3CN/xbr8+PE+h3UY0U5LXwP4/wOEWFVUtuVTG+S5A2lKZ/AwIfGwShycIckB9G/GmmgLP5vdt
+	3TD1sb2uKuP+HlmmW+H4sM+wQA7oDRdCOz4oyI9/RwoaGJtxarPZmKWl1716Cv+HUSDjl5SOyoF
+	2PPKv+IFzaVqiBBGVSYpRqw0zgNSUV8PhxxdbYA5cbNKfulcVUtzmiiIj4Txr1ocj5iyJc5Do7a
+	FlzNWYi6l7pr1KNqMLbr+ciKZZCIWfwTRhdksLHiPquY9GA9BreiEFe/JJR+CObR+hH9n2QUupX
+	wHxuYVKawaXF56ASL2vOb/h29qoKqBuZ3L02FkCpf
+X-Received: by 2002:a17:90b:254d:b0:3b9:31c9:2505 with SMTP id 98e67ed59e1d1-3b98f476e00mr1880366a91.0.1797598222146;
+        Fri, 18 Dec 2026 04:50:22 -0800 (PST)
+Received: from cantal.lan ([58.136.231.126])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2ff0sm10998290b3a.30.2026.12.18.04.50.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 04:50:21 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Chen-Yu Tsai <wenst@chromium.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Will Deacon <will@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Ilko Iliev <iliev@ronetix.at>
-Subject: [PATCH v2 2/2] arm64: dts: freescale: Add Ronetix RNX-iMX93-SMARC
-Date: Fri, 18 Dec 2026 10:01:55 +0100
-Message-ID: <20261218090155.931001-3-iliev@ronetix.at>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261218090155.931001-1-iliev@ronetix.at>
-References: <20261218090155.931001-1-iliev@ronetix.at>
+	linux-gpio@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] gpio: shared-proxy: make the module built-in if building the onboard USB hub
+Date: Fri, 18 Dec 2026 19:50:17 +0700
+Message-ID: <20261218125017.1683808-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
+References: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CMAE-Envelope: MS4xfPjHdt/wKOZWNMs/d7GEj+ACVrGIetStATVka85LcvwOYMA02o4lij5bibTOHe/vD2ek+042lnAs5sh2DJxj0hkoY4gRea4UhfY6CL4ETllHJ9vNdRLN
- 8h2/0VPA4p+l3AliBJN+lQWz/Oj9XEwyr37PrA2F/C796ShRSacZ7/uSZU+hzU/2PLQts9BkJaB4CdZpNy5Prvwcj+Ij3lKpeoivYHXGPACan0oOGPE27zwk
- BJw3dGRmjGWJHvEvpMnzlYHlQWxRxuf3IOiv0BvHe+BLfH+nlCZ8D4Z9amnKQ0WKEfnWiKo+BMTQ3/bN8x3tQ3EGQXFN3RknsjeOqsBKEoztLc4UF5RE54gm
- FbNYVjrbxxD+vrlDV5HoGcCA1LUbtafMccJ1+rhQO05EvxjljHN+iZBSIAgniwVDeiuEDXIlbHXPGruQkPixNxJK/LBfySZoOGk7Y/2bn0871ChOXhxe/mYr
- pVAMQJSh8P8Gr+Z30A7EErfYROCSoY9h4kzr+19m+cDqbapH4KiHRa6rURFKASgw8VShL/7HEEOyYa+QUDt5Fp3NOK2dgBMDs1xLKA==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_124502_174679_B69826F4 
-X-CRM114-Status: GOOD (  16.83  )
-X-Spam-Score: 3.8 (+++)
+X-CRM114-CacheID: sfid-20261218_045023_856417_BC8B2ADC 
+X-CRM114-Status: UNSURE (   9.87  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,610 +113,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the Ronetix RNX-iMX93-SMARC system on module and the Ronetix
-RNX-SMARC-CARRIER board.
+On Fri, Dec 18, 2026 at 11:11:12 +0100, Bartosz Golaszewski wrote:
+> Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
 
-The module has:
- - NXP i.MX93 SoC, revision A1 or newer
- - 2 GB LPDDR4X
- - eMMC
- - PCA9451A PMIC
- - two KSZ9131 Gigabit Ethernet PHYs
- - PCAL6416 GPIO expander
- - USB 2.0 hub
- - optional AP6275S Wi-Fi and Bluetooth module
+Hi Bart,
 
-Enable the debug UART, eMMC, SD card, both Ethernet ports, USB, the
-heartbeat LED and the RTC of the carrier board. Wi-Fi, Bluetooth, audio,
-display and camera are not described yet.
+This deals with the problem when USB_ONBOARD_DEV=y. It doesn't change
+what happens when USB_ONBOARD_DEV=m. I tested that configuration on a
+BeagleY-AI and it turns out that it boots fine. This is because udev
+loads modules in sysfs path order, and on this board the sysfs path of
+the gpio-shared-proxy device comes before that of the onboard_usb_dev
+device.
 
-Both KSZ9131 PHYs share one reset line (GPIO2_IO29). U-Boot resets
-both PHYs once in board_init(), before any Ethernet controller is
-probed, and leaves them out of reset. The line is not described here,
-so that neither MAC driver resets the PHY of the other one.
-
-Signed-off-by: Ilko Iliev <iliev@ronetix.at>
----
- arch/arm64/boot/dts/freescale/Makefile        |   2 +
- .../dts/freescale/imx93-rnx-smarc-carrier.dts | 215 ++++++++++++
- .../boot/dts/freescale/imx93-rnx-smarc.dtsi   | 325 ++++++++++++++++++
- 3 files changed, 542 insertions(+)
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
- create mode 100644 arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-
-diff --git a/arch/arm64/boot/dts/freescale/Makefile b/arch/arm64/boot/dts/freescale/Makefile
-index a86861e3d8019..e317138aad4d9 100644
---- a/arch/arm64/boot/dts/freescale/Makefile
-+++ b/arch/arm64/boot/dts/freescale/Makefile
-@@ -1030,6 +1030,8 @@ dtb-$(CONFIG_ARCH_MXC) += imx93-phyboard-segin-peb-eval-01.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx93-phyboard-segin-peb-wlbt-05.dtb
- dtb-$(CONFIG_ARCH_MXC) += imx93-phycore-rpmsg.dtb
- 
-+dtb-$(CONFIG_ARCH_MXC) += imx93-rnx-smarc-carrier.dtb
-+
- dtb-$(CONFIG_ARCH_MXC) += imx93-toradex-osm-dev.dtb
- 
- dtb-$(CONFIG_ARCH_MXC) += imx93-tqma9352-mba91xxca.dtb
-diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
-new file mode 100644
-index 0000000000000..2462871e4ca10
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc-carrier.dts
-@@ -0,0 +1,215 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright 2022 NXP
-+ * Copyright 2026 Ronetix GmbH
-+ */
-+
-+/dts-v1/;
-+
-+#include "imx93-rnx-smarc.dtsi"
-+
-+/ {
-+	model = "Ronetix RNX-iMX93-SMARC on RNX-SMARC-CARRIER";
-+	compatible = "ronetix,imx93-smarc-carrier", "ronetix,imx93-smarc",
-+		     "fsl,imx93";
-+
-+	aliases {
-+		ethernet0 = &fec;
-+		ethernet1 = &eqos;
-+		gpio0 = &gpio1;
-+		gpio1 = &gpio2;
-+		gpio2 = &gpio3;
-+		gpio3 = &gpio4;
-+		i2c0 = &lpi2c1;
-+		i2c1 = &lpi2c2;
-+		mmc0 = &usdhc1;
-+		mmc1 = &usdhc2;
-+		rtc0 = &isl1208;
-+		rtc1 = &bbnsm_rtc;
-+		serial0 = &lpuart1;
-+	};
-+
-+	chosen {
-+		stdout-path = &lpuart1;
-+	};
-+
-+	reg_usbotg1_vbus: regulator-usbotg1-vbus {
-+		compatible = "regulator-fixed";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_reg_usbotg1_vbus>;
-+		regulator-name = "USB0_VBUS";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpio = <&gpio4 28 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reg_usbotg2_vbus: regulator-usbotg2-vbus {
-+		compatible = "regulator-fixed";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_reg_usbotg2_vbus>;
-+		regulator-name = "USB1_VBUS";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		gpio = <&gpio4 29 GPIO_ACTIVE_HIGH>;
-+		enable-active-high;
-+	};
-+
-+	reg_usdhc2_vmmc: regulator-usdhc2 {
-+		compatible = "regulator-fixed";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_reg_usdhc2_vmmc>;
-+		regulator-name = "VSD_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		gpio = <&gpio3 7 GPIO_ACTIVE_HIGH>;
-+		off-on-delay-us = <12000>;
-+		enable-active-high;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+	};
-+};
-+
-+&lpi2c1 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_lpi2c1>;
-+	status = "okay";
-+
-+	isl1208: rtc@6f {
-+		compatible = "isil,isl1208";
-+		reg = <0x6f>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_rtc>;
-+		interrupt-parent = <&gpio2>;
-+		interrupts = <18 IRQ_TYPE_EDGE_FALLING>;
-+	};
-+};
-+
-+/* Console */
-+&lpuart1 {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_uart1>;
-+	bootph-pre-ram;
-+	bootph-some-ram;
-+	status = "okay";
-+};
-+
-+&usbotg1 {
-+	dr_mode = "otg";
-+	disable-over-current;
-+	vbus-supply = <&reg_usbotg1_vbus>;
-+	status = "okay";
-+};
-+
-+&usbotg2 {
-+	vbus-supply = <&reg_usbotg2_vbus>;
-+};
-+
-+/* SD card */
-+&usdhc2 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	pinctrl-0 = <&pinctrl_usdhc2>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-1 = <&pinctrl_usdhc2_100mhz>, <&pinctrl_usdhc2_gpio>;
-+	pinctrl-2 = <&pinctrl_usdhc2_200mhz>, <&pinctrl_usdhc2_gpio>;
-+	cd-gpios = <&gpio3 0 GPIO_ACTIVE_LOW>;
-+	vmmc-supply = <&reg_usdhc2_vmmc>;
-+	bus-width = <4>;
-+	no-mmc;
-+	no-sdio;
-+	bootph-pre-ram;
-+	bootph-some-ram;
-+	status = "okay";
-+};
-+
-+&iomuxc {
-+	pinctrl_lpi2c1: lpi2c1grp {
-+		fsl,pins = <
-+			MX93_PAD_I2C1_SCL__LPI2C1_SCL		0x40000b9e
-+			MX93_PAD_I2C1_SDA__LPI2C1_SDA		0x40000b9e
-+		>;
-+	};
-+
-+	pinctrl_reg_usbotg1_vbus: regusbotg1vbusgrp {
-+		fsl,pins = <
-+			MX93_PAD_CCM_CLKO3__GPIO4_IO28		0x31e
-+		>;
-+	};
-+
-+	pinctrl_reg_usbotg2_vbus: regusbotg2vbusgrp {
-+		fsl,pins = <
-+			MX93_PAD_CCM_CLKO4__GPIO4_IO29		0x31e
-+		>;
-+	};
-+
-+	pinctrl_reg_usdhc2_vmmc: regusdhc2vmmcgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_RESET_B__GPIO3_IO07	0x31e
-+		>;
-+		bootph-pre-ram;
-+	};
-+
-+	pinctrl_rtc: rtcgrp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO18__GPIO2_IO18		0x31e
-+		>;
-+	};
-+
-+	pinctrl_uart1: uart1grp {
-+		fsl,pins = <
-+			MX93_PAD_UART1_RXD__LPUART1_RX		0x31e
-+			MX93_PAD_UART1_TXD__LPUART1_TX		0x31e
-+		>;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc2: usdhc2grp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CLK__USDHC2_CLK		0x1582
-+			MX93_PAD_SD2_CMD__USDHC2_CMD		0x40001382
-+			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x40001382
-+			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x40001382
-+			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x40001382
-+			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x40001382
-+			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
-+		>;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc2_100mhz: usdhc2-100mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CLK__USDHC2_CLK		0x158e
-+			MX93_PAD_SD2_CMD__USDHC2_CMD		0x4000138e
-+			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x4000138e
-+			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x4000138e
-+			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x4000138e
-+			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x4000138e
-+			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc2_200mhz: usdhc2-200mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CLK__USDHC2_CLK		0x15fe
-+			MX93_PAD_SD2_CMD__USDHC2_CMD		0x400013fe
-+			MX93_PAD_SD2_DATA0__USDHC2_DATA0	0x400013fe
-+			MX93_PAD_SD2_DATA1__USDHC2_DATA1	0x400013fe
-+			MX93_PAD_SD2_DATA2__USDHC2_DATA2	0x400013fe
-+			MX93_PAD_SD2_DATA3__USDHC2_DATA3	0x400013fe
-+			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
-+		>;
-+	};
-+
-+	pinctrl_usdhc2_gpio: usdhc2gpiogrp {
-+		fsl,pins = <
-+			MX93_PAD_SD2_CD_B__GPIO3_IO00		0x31e
-+		>;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+	};
-+};
-diff --git a/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-new file mode 100644
-index 0000000000000..611ab24fd1e09
---- /dev/null
-+++ b/arch/arm64/boot/dts/freescale/imx93-rnx-smarc.dtsi
-@@ -0,0 +1,325 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright 2022 NXP
-+ * Copyright 2026 Ronetix GmbH
-+ *
-+ * Product homepage:
-+ * https://ronetix.at/product/rnx-imx93-smarc-som-with-nxp-i-mx93-in-smarc-form-factor/
-+ */
-+
-+#include <dt-bindings/leds/common.h>
-+#include "imx93.dtsi"
-+
-+/ {
-+	model = "Ronetix RNX-iMX93-SMARC SoM";
-+	compatible = "ronetix,imx93-smarc", "fsl,imx93";
-+
-+	leds {
-+		compatible = "gpio-leds";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_leds>;
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_HEARTBEAT;
-+			gpios = <&gpio2 28 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "heartbeat";
-+		};
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			alloc-ranges = <0 0x80000000 0 0x40000000>;
-+			size = <0 0x10000000>;
-+			linux,cma-default;
-+		};
-+	};
-+};
-+
-+&eqos {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_eqos>;
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ethphy1>;
-+	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		clock-frequency = <5000000>;
-+
-+		ethphy1: ethernet-phy@1 {
-+			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <1>;
-+		};
-+	};
-+};
-+
-+&fec {
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_fec>;
-+	phy-mode = "rgmii-id";
-+	phy-handle = <&ethphy2>;
-+	fsl,magic-packet;
-+	status = "okay";
-+
-+	mdio {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+		clock-frequency = <5000000>;
-+
-+		ethphy2: ethernet-phy@2 {
-+			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <2>;
-+		};
-+	};
-+};
-+
-+&lpi2c2 {
-+	clock-frequency = <400000>;
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&pinctrl_lpi2c2>;
-+	bootph-pre-ram;
-+	bootph-some-ram;
-+	status = "okay";
-+
-+	pcal6416: gpio@20 {
-+		compatible = "nxp,pcal6416";
-+		reg = <0x20>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&pinctrl_pcal6416>;
-+		gpio-controller;
-+		#gpio-cells = <2>;
-+		interrupt-controller;
-+		#interrupt-cells = <2>;
-+		interrupt-parent = <&gpio3>;
-+		interrupts = <27 IRQ_TYPE_LEVEL_LOW>;
-+	};
-+
-+	pmic@25 {
-+		compatible = "nxp,pca9451a";
-+		reg = <0x25>;
-+		interrupt-parent = <&pcal6416>;
-+		interrupts = <0 IRQ_TYPE_LEVEL_LOW>;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+
-+		regulators {
-+			bootph-pre-ram;
-+			bootph-some-ram;
-+
-+			buck1: BUCK1 {
-+				regulator-name = "VDD_SOC";
-+				regulator-min-microvolt = <610000>;
-+				regulator-max-microvolt = <950000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+				regulator-ramp-delay = <3125>;
-+			};
-+
-+			/* LPDDR4X VDDQ, 25 mV above nominal for signal margin */
-+			buck2: BUCK2 {
-+				regulator-name = "VDDQ_0V6";
-+				regulator-min-microvolt = <625000>;
-+				regulator-max-microvolt = <625000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+				regulator-ramp-delay = <3125>;
-+			};
-+
-+			buck4: BUCK4 {
-+				regulator-name = "VDD_3V3";
-+				regulator-min-microvolt = <3300000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			buck5: BUCK5 {
-+				regulator-name = "VDD_1V8";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			/* LPDDR4X VDD2, 50 mV above nominal for signal margin */
-+			buck6: BUCK6 {
-+				regulator-name = "NVCC_DRAM_1V1";
-+				regulator-min-microvolt = <1150000>;
-+				regulator-max-microvolt = <1150000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo1: LDO1 {
-+				regulator-name = "NVCC_BBSM_1V8";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <1800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo4: LDO4 {
-+				regulator-name = "VDD_ANA_0V8";
-+				regulator-min-microvolt = <800000>;
-+				regulator-max-microvolt = <800000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+
-+			ldo5: LDO5 {
-+				regulator-name = "NVCC_SD2";
-+				regulator-min-microvolt = <1800000>;
-+				regulator-max-microvolt = <3300000>;
-+				regulator-boot-on;
-+				regulator-always-on;
-+			};
-+		};
-+	};
-+};
-+
-+/* On-module USB2514B hub */
-+&usbotg2 {
-+	dr_mode = "host";
-+	disable-over-current;
-+	status = "okay";
-+};
-+
-+/* eMMC */
-+&usdhc1 {
-+	pinctrl-names = "default", "state_100mhz", "state_200mhz";
-+	pinctrl-0 = <&pinctrl_usdhc1>;
-+	pinctrl-1 = <&pinctrl_usdhc1_100mhz>;
-+	pinctrl-2 = <&pinctrl_usdhc1_200mhz>;
-+	bus-width = <8>;
-+	non-removable;
-+	bootph-pre-ram;
-+	bootph-some-ram;
-+	status = "okay";
-+};
-+
-+&wdog3 {
-+	status = "okay";
-+};
-+
-+&iomuxc {
-+	pinctrl_eqos: eqosgrp {
-+		fsl,pins = <
-+			MX93_PAD_ENET1_MDC__ENET_QOS_MDC			0x57e
-+			MX93_PAD_ENET1_MDIO__ENET_QOS_MDIO			0x57e
-+			MX93_PAD_ENET1_RD0__ENET_QOS_RGMII_RD0			0x57e
-+			MX93_PAD_ENET1_RD1__ENET_QOS_RGMII_RD1			0x57e
-+			MX93_PAD_ENET1_RD2__ENET_QOS_RGMII_RD2			0x57e
-+			MX93_PAD_ENET1_RD3__ENET_QOS_RGMII_RD3			0x57e
-+			MX93_PAD_ENET1_RXC__CCM_ENET_QOS_CLOCK_GENERATE_RX_CLK	0x5fe
-+			MX93_PAD_ENET1_RX_CTL__ENET_QOS_RGMII_RX_CTL		0x57e
-+			MX93_PAD_ENET1_TD0__ENET_QOS_RGMII_TD0			0x57e
-+			MX93_PAD_ENET1_TD1__ENET_QOS_RGMII_TD1			0x57e
-+			MX93_PAD_ENET1_TD2__ENET_QOS_RGMII_TD2			0x57e
-+			MX93_PAD_ENET1_TD3__ENET_QOS_RGMII_TD3			0x57e
-+			MX93_PAD_ENET1_TXC__CCM_ENET_QOS_CLOCK_GENERATE_TX_CLK	0x5fe
-+			MX93_PAD_ENET1_TX_CTL__ENET_QOS_RGMII_TX_CTL		0x57e
-+		>;
-+	};
-+
-+	pinctrl_fec: fecgrp {
-+		fsl,pins = <
-+			MX93_PAD_ENET2_MDC__ENET1_MDC			0x57e
-+			MX93_PAD_ENET2_MDIO__ENET1_MDIO			0x57e
-+			MX93_PAD_ENET2_RD0__ENET1_RGMII_RD0		0x57e
-+			MX93_PAD_ENET2_RD1__ENET1_RGMII_RD1		0x57e
-+			MX93_PAD_ENET2_RD2__ENET1_RGMII_RD2		0x57e
-+			MX93_PAD_ENET2_RD3__ENET1_RGMII_RD3		0x57e
-+			MX93_PAD_ENET2_RXC__ENET1_RGMII_RXC		0x5fe
-+			MX93_PAD_ENET2_RX_CTL__ENET1_RGMII_RX_CTL	0x57e
-+			MX93_PAD_ENET2_TD0__ENET1_RGMII_TD0		0x57e
-+			MX93_PAD_ENET2_TD1__ENET1_RGMII_TD1		0x57e
-+			MX93_PAD_ENET2_TD2__ENET1_RGMII_TD2		0x57e
-+			MX93_PAD_ENET2_TD3__ENET1_RGMII_TD3		0x57e
-+			MX93_PAD_ENET2_TXC__ENET1_RGMII_TXC		0x5fe
-+			MX93_PAD_ENET2_TX_CTL__ENET1_RGMII_TX_CTL	0x57e
-+		>;
-+	};
-+
-+	pinctrl_leds: ledsgrp {
-+		fsl,pins = <
-+			MX93_PAD_GPIO_IO28__GPIO2_IO28		0x31e
-+		>;
-+	};
-+
-+	pinctrl_lpi2c2: lpi2c2grp {
-+		fsl,pins = <
-+			MX93_PAD_I2C2_SCL__LPI2C2_SCL		0x40000b9e
-+			MX93_PAD_I2C2_SDA__LPI2C2_SDA		0x40000b9e
-+		>;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+	};
-+
-+	pinctrl_pcal6416: pcal6416grp {
-+		fsl,pins = <
-+			MX93_PAD_CCM_CLKO2__GPIO3_IO27		0x31e
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc1: usdhc1grp {
-+		fsl,pins = <
-+			MX93_PAD_SD1_CLK__USDHC1_CLK		0x1582
-+			MX93_PAD_SD1_CMD__USDHC1_CMD		0x40001382
-+			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x40001382
-+			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x40001382
-+			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x40001382
-+			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x40001382
-+			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x40001382
-+			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x40001382
-+			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x40001382
-+			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x40001382
-+			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x1582
-+		>;
-+		bootph-pre-ram;
-+		bootph-some-ram;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc1_100mhz: usdhc1-100mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD1_CLK__USDHC1_CLK		0x158e
-+			MX93_PAD_SD1_CMD__USDHC1_CMD		0x4000138e
-+			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x4000138e
-+			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x4000138e
-+			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x4000138e
-+			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x4000138e
-+			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x4000138e
-+			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x4000138e
-+			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x4000138e
-+			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x4000138e
-+			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x158e
-+		>;
-+	};
-+
-+	/* need to config the SION for data and cmd pad, refer to ERR052021 */
-+	pinctrl_usdhc1_200mhz: usdhc1-200mhzgrp {
-+		fsl,pins = <
-+			MX93_PAD_SD1_CLK__USDHC1_CLK		0x15fe
-+			MX93_PAD_SD1_CMD__USDHC1_CMD		0x400013fe
-+			MX93_PAD_SD1_DATA0__USDHC1_DATA0	0x400013fe
-+			MX93_PAD_SD1_DATA1__USDHC1_DATA1	0x400013fe
-+			MX93_PAD_SD1_DATA2__USDHC1_DATA2	0x400013fe
-+			MX93_PAD_SD1_DATA3__USDHC1_DATA3	0x400013fe
-+			MX93_PAD_SD1_DATA4__USDHC1_DATA4	0x400013fe
-+			MX93_PAD_SD1_DATA5__USDHC1_DATA5	0x400013fe
-+			MX93_PAD_SD1_DATA6__USDHC1_DATA6	0x400013fe
-+			MX93_PAD_SD1_DATA7__USDHC1_DATA7	0x400013fe
-+			MX93_PAD_SD1_STROBE__USDHC1_STROBE	0x15fe
-+		>;
-+	};
-+};
--- 
-2.53.0
-
+James
 
