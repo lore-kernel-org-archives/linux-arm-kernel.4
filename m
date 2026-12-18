@@ -2,102 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEBF1606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 19:06:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDCC606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 19:07:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f2DyLCZu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=N4dvMSuk;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=RzD8NhbS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MbzDA28h;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Srl7yAg3;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=mprL6KOu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=; b=f2DyLCZue/01E3
-	P4Gmvc8ycg/CpEhPUi+UEkyv6bUuH99DwMQ1uDylYUXNN5nJVf54VLn7//a4blWnzTHpjRsZqV/bh
-	6fdQdPOUCBd9vh/q7dnPIwudgd1kn8eWnLx4yMDT0sqYP0mVJQ8ZAL1V6OvK+FmZpok796977hzd7
-	Po4PMPWTp6N1sRbePFgIoJ4t2kLXitNo8BLGecRmINLuq+QKZ856CGErNR4IC3pTGeNWx9MOkmmj3
-	0mqUFrRBpsn44bEpQomoLXY+AmJboQOJgQGBOhH3BH+ZCXdL1N98OVbsC+008BqyZ72KHoGBtip3l
-	I3r+7U65gWwrcrhOdsFQ==;
+	List-Owner; bh=bSrE6FJQeQP+GiDh45TgwzLq4HBiElNLUJya9/NzH3k=; b=MbzDA28hZ30l6X
+	ev1OKiZ6eMy0sQymXccleXpDy+gLsCr6uNt7JZWz55Q9CTflyKMlq+CNS5vlM8D410SBi9yowkx9S
+	NWrT1PAG/z+h+dg5ySfU3xOptAPRHU+JKaZSahHsuG++47dBPndzsUNeA3YxunFUUQFDoUY00lYIH
+	hLvFbPmKu4IB+zwFba55lfCEXuF8jlsYkxJgWALiBZH5YPWpJ6+5RgfULmTM5fd9Humg12cVyP8AH
+	KTduEuvYKUd0BeZzAkv4ufGyoH7AoL8kEup+TV3p8uGQUDR6ZLVRiO32MZXMF+Zaj4npzwQbhwxpU
+	WXDKqilxfKbDviQ30gkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xedHx-00000003UDt-33Gs;
-	Fri, 18 Dec 2026 19:06:45 +0000
+	id 1xedI8-00000003UKe-1tN8;
+	Fri, 18 Dec 2026 19:06:56 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xedGp-00000003TIQ-3FwK
+	id 1xedGn-00000003TFi-0n0i
 	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 18 Dec 2026 19:05:36 +0000
+	Fri, 18 Dec 2026 19:05:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=; b=N4dvMSukEJhYAc1o7VSYzlGDgu
-	zIeLNRmKjSG0dXRyrzWgxhnGeGMJwoZs9vxEfPDhgJfjQcn65Il9yty7Kf3t7La0S7qPaZzkibSJv
-	E6IdP6/a+IiP8nBsaFkXH3KdNR++WefSTDUp02/0CuNFNiaserltyjMFadkTMoZDbDL8WDvCLm6CL
-	rtvE9V2JWbGdr1+78fS/Z2LMkk90Gceuih5AAbN2kvj55m/EBCYD+832bvBtjjv9aUXdVueErSHjg
-	AdwspaKLdlMmAPs48v7+VZ6zPas4AUmGqzOjl9wdt/UwB3G5VSybudM/TAGz/ZWRcVvB6qper7fmv
-	ePJ9JS8Q==;
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	bh=bSrE6FJQeQP+GiDh45TgwzLq4HBiElNLUJya9/NzH3k=; b=Srl7yAg30y6asVOxZoDhx20xKA
+	uKrYkX3oOZS+5TwgFikGiqhkGkqQfcFLDIJQnm+RhT6FdZpJXGcgtceUBpm4Cl9IFbwBOSERHwstT
+	/yINJUnxXTRx7nTV76kPmE4nwlpG90j4I3VE7UIA1J8atsSUR5zA+ZbwYZSPYXa/yfxbcBiwsF5Vq
+	ustmMvCsYWSyqrc19V1INj5ebIop4r3Wc8DK+CScuLown8dWULkOgLpBTIb12LAnrB1EujhFsxJ5A
+	4hLgR/D4dfpGcymouQQL8BUGMrTL5e1UI7LT95Pvqjo9h/IJ6zpmDVs9WMsDsOXTucT07tUTo4T8O
+	2OZpLTyQ==;
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xedGn-00000008wIA-0kBE
+	id 1xedGk-00000008wFg-1rKW
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 19:05:34 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4eb1151b3easo1620219f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 11:05:32 -0800 (PST)
+	Fri, 18 Dec 2026 19:05:32 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so7022265e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 11:05:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797620732; x=1798225532; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797620729; x=1798225529; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=;
-        b=RzD8NhbS/ZMerjrvlHp2E21otaUd1/Zxa1nz7MeUFX0wqp0xvmHFGEblVZAk/+k8JJ
-         mx2wTyBSl/11hNbzqq3UXr0a+9IiGOprs7r0IDcZZGHlWvbv6EmuDWsln0iBcXhV3Dvh
-         /ccZTJNu0jqcLOsyt4oc3tx7wO0cSczFbJV001kbMCc8eBHnzg2cDJLpfSmsB2h7TMHg
-         KFhnebEsVAnLd8+SBk4UNzdNrlDz4n7pHq8icDN/ThRWsZzzRD+c8RovzyKEAwaxDpDd
-         aDJRr5zLQDyMOIhqqr0l1EB1fQvxDhgOr7rdhrePuxFxxZ9t7WFUvLfyFU1OgR0So/kK
-         ENMQ==
+        bh=bSrE6FJQeQP+GiDh45TgwzLq4HBiElNLUJya9/NzH3k=;
+        b=mprL6KOuXZNFvEjBSRJvMCmkllPH0qqw1s1mPJv5jDgd7E+Vm3StZDIxOXXZcA35Pm
+         GGUG/4Fq4ODDCrzicxCxRsxGiYMQp8WFCPJx06z2NId0412U7Hp2UQiboa5icYYuofQc
+         jw9pXGmTlAgVAVEFPiQLEkpw2hjmi21qnYxnjJmC2J2+8hZDmdZpqIrh9ERqPaQ3dr+0
+         GAvFn4arFa1nxWuykz6xfbYot/xUwL8TCcxBeGKvN8H0TCGk1iJkgZHK6X2V+ReAvlIA
+         +Rdc+/rqFKVvXfB2I2BFtCX3xi2uUdPb5VEeWVtz0klc3h0dcNNvgDw0hEkPG979in6e
+         hMHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797620732; x=1798225532;
+        d=1e100.net; s=20260707; t=1797620729; x=1798225529;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mnXpcB0OYRQRZnj3O/uGUNxXz8h8vmQ1z8XutOZOjHM=;
-        b=vMhQ1pXQ5+dxfA8nTsXTEu7peJ4GA1SnlH/BwkxI1QAKRc6iwxQWOTbypzYuurVp77
-         tFNPEQktmt7vQqk+nMySiObtwsSj3cowIL7yUZg9pJFzsrVX/1HdNfUqwfm1PEhGBYZ5
-         4F6MjomCHRK454rQs+FRW/H0nzk9bJp151wZgglxxRn3fKR3U9yZ+iZK/t0ZIFCGZA5+
-         hf0IcFrJgGFwhdQmnpRjVh2U0i+EpA4GIlo3Kh/wBhCYdDzV5e5AnT3G7nVYOLnljIXI
-         epZ3/cdt3HjMCmivVPD5fPIxxOPdA5N01q6UqFLGYnsaMFo+HGJJWK7qWCl18NwIw7om
-         icFg==
-X-Forwarded-Encrypted: i=1; AL+hErGHYoKi3NCmWkkjAnxxZymHpoI8LDEsfvidlC2JGeIW4ccn9EYyYYRsG6DukAkXlUOQ9jsPP6tiQL9g3DvRPhK3@lists.infradead.org
-X-Gm-Message-State: AB4q+uHYkXp45ho2Z6JrKXe+PkaISTLnpNqJ3OnII23R+xuqAjottoTy
-	ukIgIql2dIkWct4sp52bgpRm4yoxgtP7tO0hqDGbp1T6sZH/HhnSTJXg7bYFoZLzoyE=
-X-Gm-Gg: AZFdTZcasdhbxtqcqI0tuuEb7vw4FgJPzKDC8poj1V0nFuQnbK8xeEpYvSExx0IZHs1
-	ueEWu9tG6zBtWGG3GrBq5P8vDm84iAHlhp/MX3oaqwKNo9ZO7ROEScUbXbxk6AlKTHo/NmXvqBW
-	67Dna0aglu+T/SUAME5M7UePl2ONi1bXHB0YJwKCs4hHhAu+ybfpGBCxVxGE/iUBzdBoVaZYrkP
-	SoQti/Z1KMBmFqXhnXrthMykO5EuttMed9OsNoehd7UPDybwTCkZAijxzcvUn29njm7QOIYGnqY
-	Hw/XyqZkd9L5v5JzuW3Avl48lN52sbPFYwhk6j1IgjeLB3U9o43cyGMy2aS1FDFYKGYsk1d+VtS
-	varqK5HtKbmhRrLBvyDYa5gNHZYQ3RCzpMaw5cRYDkrsZTG7fRt34J3zP/UhBCkI6KGboHAFwwE
-	gnaHw/F8QjfYPBCMCFL4uVXGxtptBUJ6NFHqlZeTTY4F7hkMBwa8QQkyuzfa0tqbWSDir9SOJ2D
-	VsAdfa3XyVOSMQdesGY74q3exuT10OT+DlUV4tiL962lniLgdeFZfUX2DfDMui2Os3HjSq1/fvg
-	ShBTflLohwTzJEhlOUqlIEoDYBn94EbkTAhMcVPZgxSUlcPx/1F+brQwaj9+jrlPkC60ozAjser
-	Qw/+LrJvNDhgY5Wc=
-X-Received: by 2002:a05:6000:4545:b0:48e:412:3813 with SMTP id ffacd0b85a97d-4ec1df53f8fmr8627355f8f.20.1797620731845;
-        Fri, 18 Dec 2026 11:05:31 -0800 (PST)
+        bh=bSrE6FJQeQP+GiDh45TgwzLq4HBiElNLUJya9/NzH3k=;
+        b=Y2NBefEDKUtRgFCwVp5Y1waAApRTmPgBjFSbH5oh/IfRi9ok+aAip3M1g1OYk4SnJ1
+         mbNWJ4CUCSyI2QJtcDMsIEAxuQfeHldy/dYtECZEcQJVX1XhYmBZEV59cog3L7lNYCiU
+         54nG+4r1kPB8URe+i6+weFPU3nRkz6AfnW3lq0SHkUcwe60q4+ELX8KWwGMGHsnaMBTY
+         jgcvL7l47iVfgvheImsaO1mqbhVKafMkt8PPss/d28NOnSU+4cnI2M4esBLTKj8PBFii
+         dy+uhshsli11O5bcGLF2KfKaIjPAymAPs0nAneq2TpvFPrfAq3tCcnlYxEzG2BplM0DA
+         VY0A==
+X-Forwarded-Encrypted: i=1; AL+hErESyDTxMyzr+Z/TTs5YxUb1//qL63oLBMHOMmMpqc8TemMZ6EwKbl/c97mMpAs42aYAKQVX7lTXctys7EfH+cer@lists.infradead.org
+X-Gm-Message-State: AB4q+uGe9lGB8kcstiVrzZq7IGUkA5IQFjM6DENEeEGomNYTftbpmBxn
+	7iaNwASqrXhZk1ZlXmALMCqoa61GPg/oRXqIN2ElP2onGHp5AiigUcVfsH9Ck/Guu44=
+X-Gm-Gg: AZFdTZf6LExOCZoHNWq/K2UnEFsQtLa+1MaLIgQHv747TRUFFMPkBijrKucPscmTOjw
+	rzcjd/zB+FQz7vsf8TdkgUuCJFRhLjTF52w2hYJVrWGybe0dykZLnh8Vkf+wQrk0pb7Od0g45Yc
+	hAu9GonNgpywXc5+fUSS2LjWKKprgGrEw2SuPRBa35/FefVEwbg8R4muhD0bTVfXPIXVTglcy4P
+	YdJm+CPuHvu8cZxcC6xgthWsJIRJ6R0oKxL5REQIkuVV5EdxWg9Xg0eyArvZQz+kW4V1UskJeee
+	t4QscJr0AFPjTOSePXzUeYxEqgYL0Z8WMxZ274yDCJ5l61IYM/ETUITbngeUVUA47bSe+wK17cC
+	b6BOoPtjoVhLY2eajZI0Dfx8wDeGXvEITCmkeYUHoVascv5BE7cP2HEMBlK+GbhIW8voxoQ8Dfb
+	EIxN0vChhDqiU68+VAeGBglyUhRzY17+eXY9i7QX4JpUwn637+QMekRKoZQfcz02DBSJ7rQrBV6
+	2xFBCS242QrkCHiqZmBkILK9Jt94aa4j0ZxYXBLANWJlv8Yg72X2zwSuaaFXhGjkan/W3JoaBfn
+	P28nfmPEqHopQz6JPx/DM1QFGPOAboK/eR8s88mU9ctV0JAXwiFRuwbRX2NTughN7z6UlA==
+X-Received: by 2002:a05:600c:502c:b0:4bd:895e:519d with SMTP id 5b1f17b1804b1-4bdaddfe684mr16931615e9.17.1797620728737;
+        Fri, 18 Dec 2026 11:05:28 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm23469479f8f.39.2026.12.18.11.05.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2b7314sm14030015e9.7.2026.12.18.11.05.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 11:05:31 -0800 (PST)
+        Fri, 18 Dec 2026 11:05:28 -0800 (PST)
 From: Jerome Brunet <jbrunet@baylibre.com>
-Date: Fri, 18 Dec 2026 20:05:15 +0100
-Subject: [PATCH 9/9] clk: warn about pass-through clocks with recalc_rate()
+Date: Fri, 18 Dec 2026 20:05:13 +0100
+Subject: [PATCH 7/9] clk: rockchip: cpu: add determine_rate() to the cpu
+ clock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-clk-ccf-range-fixups-v1-9-3c515a04a7f4@baylibre.com>
+Message-Id: <20261218-clk-ccf-range-fixups-v1-7-3c515a04a7f4@baylibre.com>
 References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
 In-Reply-To: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -120,17 +120,17 @@ Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
  linux-amlogic@lists.infradead.org, linux-doc@vger.kernel.org, 
  Jerome Brunet <jbrunet@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2326; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=yBVJujqMS0npfA6ycbE4Jyb9JSZLdp4C16ddfSKQdgI=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmqza9Xir1ffqlytszZnqaLy8tPlBpIBdeEqi1dnPv75
- Ptk7aptHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZhIgQcjw5IsvUpJ+YlWhusL
- bHW+MZ+oDqqWKDMvu9NpzcS0yLPWiuG/O0NZRPHCJs3Pn9gT2KflLN+Sk/akKOzIinnBzDo7vr3
- gAwA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1539; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=WWSmcLDESHGyjm1rpQAuJqXiymdnRFO0zy7bPPGMyTI=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmqza+eHXqrIrPzl03q3wCduoepq4vy1dljOWemFMVrc
+ 5wp1hPrKGVhEONikBVTZKnhrhZ/J6n1ZdZ0ndswc1iZQIYwcHEKwEQUZzD8r9u0+3igyqrPdu45
+ C8N4L/imnNvUnfL08rqfs4quFL7I3cfIsGv/9CrO/pqFAre0jhyy6E9wuF4olnhp9bSnlTqH8qr
+ 4WAE=
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_190533_237250_31D247C4 
-X-CRM114-Status: GOOD (  14.33  )
+X-CRM114-CacheID: sfid-20261218_190530_354286_0515EC74 
+X-CRM114-Status: GOOD (  13.93  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,54 +150,41 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The framework handles a clock that has CLK_SET_RATE_PARENT and no
-determine_rate() as a pass-through clock: it sends rate requests to the
-parent without change. This is correct only if the clock runs at the
-rate of its parent. A clock with recalc_rate() does not guarantee this.
+The cpu clock has recalc_rate() and, with a rate table,
+CLK_SET_RATE_PARENT, but no determine_rate(). The framework handles such
+a clock as a pass-through clock and sends rate requests to the parent
+without change. This is correct only if the clock runs at the rate of
+its parent, and the framework cannot know this from recalc_rate().
 
-Give a warning when such a clock is registered, and add the rule to the
-documentation. The framework still registers the clock for now.
+The clock uses the core divider only while it runs from the alternate
+parent, and the rate notifier sets it back to 1 after the PLL rate
+change. Thus the rate to request from the PLL is the rate requested from
+the clock. Use clk_hw_determine_rate_no_reparent().
 
 Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
 ---
- Documentation/driver-api/clk.rst | 7 +++++++
- drivers/clk/clk.c                | 5 +++++
- 2 files changed, 12 insertions(+)
+ drivers/clk/rockchip/clk-cpu.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/Documentation/driver-api/clk.rst b/Documentation/driver-api/clk.rst
-index 294ead519bbf..f7d21b1296da 100644
---- a/Documentation/driver-api/clk.rst
-+++ b/Documentation/driver-api/clk.rst
-@@ -199,6 +199,13 @@ optional or must be evaluated on a case-by-case basis.
-    |.init           |      |             |               |             |      |
-    +----------------+------+-------------+---------------+-------------+------+
+diff --git a/drivers/clk/rockchip/clk-cpu.c b/drivers/clk/rockchip/clk-cpu.c
+index 8abefb17e853..1ae1a129ed6c 100644
+--- a/drivers/clk/rockchip/clk-cpu.c
++++ b/drivers/clk/rockchip/clk-cpu.c
+@@ -91,8 +91,14 @@ static unsigned long rockchip_cpuclk_recalc_rate(struct clk_hw *hw,
+ 	return parent_rate / (clksel0 + 1);
+ }
  
-+A clock without ``.recalc_rate`` runs at the rate of its parent, and a
-+rate request made to it is passed unchanged to the parent if the clock
-+has ``CLK_SET_RATE_PARENT``.  A clock that implements ``.recalc_rate``
-+may run at another rate, so it must also implement ``.determine_rate``
-+to use ``CLK_SET_RATE_PARENT``: only that callback can tell which parent
-+rate gives the rate asked for.
-+
- Finally, register your clock at run-time with a hardware-specific
- registration function.  This function simply populates struct clk_foo's
- data and then passes the common struct clk parameters to the framework
-diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-index e33f99c29f9b..e21057e036d2 100644
---- a/drivers/clk/clk.c
-+++ b/drivers/clk/clk.c
-@@ -4094,6 +4094,11 @@ static int __clk_core_init(struct clk_core *core)
- 		goto out;
- 	}
++/*
++ * The core divider only slows the clock down while it runs from the alternate
++ * parent: a rate change leaves it at 1, so the rate to ask of the parent is
++ * the rate asked of this clock.
++ */
+ static const struct clk_ops rockchip_cpuclk_ops = {
+ 	.recalc_rate = rockchip_cpuclk_recalc_rate,
++	.determine_rate = clk_hw_determine_rate_no_reparent,
+ };
  
-+	if (core->ops->recalc_rate && !core->ops->determine_rate &&
-+	    (core->flags & CLK_SET_RATE_PARENT))
-+		pr_warn("%s: %s must implement .determine_rate to use CLK_SET_RATE_PARENT with .recalc_rate\n",
-+			__func__, core->name);
-+
- 	if (core->ops->set_parent && !core->ops->get_parent) {
- 		pr_err("%s: %s must implement .get_parent & .set_parent\n",
- 		       __func__, core->name);
+ static void rockchip_cpuclk_set_dividers(struct rockchip_cpuclk *cpuclk,
 
 -- 
 2.53.0
