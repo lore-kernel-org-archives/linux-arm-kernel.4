@@ -2,100 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13655606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:58:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D6E606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z+M3rppF;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hQR+qbkQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nIr5ta0f;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yq+4V7OD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=h3lKYrAav2yeb5ExDpxLLdINVbW8OKQxEwnqWuTj5iw=; b=Z+M3rppFSf+l7YYoXKthieyVQ/
-	JxLXyv7ACppcfeFmymTSjDn/fKh4pm0FSxDJf4ssdtQHUJmC8pHPreebD20Oe6a36NJtA5mcB4RzO
-	Ke3DlxsNWbES2WjDGUleV3pM8zFU2bufNMp9092yHi4bTHPu9VH19bpJ+4yJ5a8slJ5rWXk6gIC/k
-	iRb4z4lL14ksYz3h94IiKLOdoqj1TXN+6jzsCq7kB59KvbYyWuB89PcU1y+uj/0D/p5zvZCZVxoMH
-	SjoojHeq2t67vHs0yOv2MBr+PI7pEaxpNHDGQVp9slG+GHjNK9wgb0OOCb29+79yKD3W6UyqlW/Dj
-	eydVh/jw==;
+	bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=; b=nIr5ta0fzQCDHynzWCh62ZJYjY
+	zf+pL946mNOXqmIpPXTVSOwBR2mzkoqGsb24YSie+l/vcmU3ra9zEPUDcl+bjWpGrol7UZIlLHwb7
+	4wCI7z4piZe6evbddl62PjEW2T2PZgErO+iLiX6F8hihfJOAt8NqkY9qi+51fw9TvxaIjHUdj1yaG
+	TOR5LA+Thi/Dvv5O541poPKiGiI6uVzhhgBDR3HqIjx9gAIUJPEuIPF9O0zyQa1YvZsaPSbOh0Bag
+	ZzMu4ELz6lfWRDvcbe1MqQTwH/ZFwLyP8zoIJvcSqrHWcRisGws3B7nmubHszLY8g2UJZN8lqgBMx
+	1mFA9WrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZPC-00000002qU2-48cj;
-	Fri, 18 Dec 2026 14:57:58 +0000
-Received: from mail-pj1-x1031.google.com ([2607:f8b0:4864:20::1031])
+	id 1xeZVL-00000002r7a-2wuc;
+	Fri, 18 Dec 2026 15:04:19 +0000
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZP9-00000002qTK-12HY
+	id 1xeZVH-00000002r6D-1Qg7
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 14:57:56 +0000
-Received: by mail-pj1-x1031.google.com with SMTP id 98e67ed59e1d1-3b59eb092f9so595991a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 06:57:54 -0800 (PST)
+	Fri, 18 Dec 2026 15:04:17 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so556836f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:04:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797605874; x=1798210674; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797606253; x=1798211053; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=h3lKYrAav2yeb5ExDpxLLdINVbW8OKQxEwnqWuTj5iw=;
-        b=hQR+qbkQE255Y3awzogFtW3/1VJoi702RvUpQaPlrKcOFK/GRWhCmwWqH79h+wiA1Z
-         Vc2mchw5eAPertd/kgWF5YI1H+n+8OlitGVp6cL8z9jTyHey1QSOs6DPZcdpkjRAYkH2
-         rFMXqk8WFI9h9SimYDmgZVeduLrrpvpdu4EIrUaDaH/UHWcH2Pac84Ugj41MgSVAy3gC
-         50qzqcGtXRPDRhI80vWlY6DITMbtm3pvRzP3QT5jjQNRIykn9Ku7pMpnOeq5BOL4yH+3
-         Rjc2pIATe1S5GFNvgiAlv2bunL/IVsQnvmkWES6o7gxkHfesQvAZgwDibpoFLlPssJ96
-         szsw==
+        bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
+        b=yq+4V7ODTLRReevdC3E4W7RnTnNg4RsLuCddzUOlYLk3W2JVGNAbAg2GLz/Dut7kSW
+         zbFetW3HBiy7fWKh8OtRPVrAeZ1NWkobvmjST0GRF2nyzvLg5XGfv7EBpSjgDqubfQLH
+         Od3nWGOiyEdBubuxMSOVO/BlIRPtdYKvCQ/ZAb5mu8OXP8o4ddX+3M1khJZNxskhMY30
+         X81opEABLEk8L2QEvEkY7HCyu8dCuA4FSzeXtgFJMeA3GhKN/tMyRSTxHZH6vUzG3kXF
+         fVtWxHMrCmaNK2d/JhIAbGOqVccg7HOexv8+gcEcFhYO++aQk5+gGnF4w9FF0Eil96cR
+         JMbw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797605874; x=1798210674;
+        d=1e100.net; s=20260707; t=1797606253; x=1798211053;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=h3lKYrAav2yeb5ExDpxLLdINVbW8OKQxEwnqWuTj5iw=;
-        b=HoSWyywGMv27hbDVOndlmDsRFMLctkCsptyd5lzrpkZVV23zZFAS1aR+lzkM9N5m+O
-         vmNnNkPCZD76hhhKtaV0tIuZ5l6YW/9KRqzqFgSR5Plk+OzkRgeGPWFHDrMt1eHQXgFZ
-         1vpM4bfpuDpG5JNGHM1q3V+25rqRqGn+375xkih+pETtDby7/wd9wxnviQVftzmXT79g
-         mQWdItFGrHShn8hUEZmIHo1VddbBGJtypBBXDPvLtTBlnsNw3fMrLS7eAugfMQUQLR0f
-         7mNd068Ig2dVUQFAARU0uK++fzZ9d1Vip4xlSxdQCye9S96cjMN9jNjYtHtKYM4Jx8eN
-         M1XQ==
-X-Forwarded-Encrypted: i=1; AL+hErEt2F7XPXHKQg4qIiP9iCyWHsNZvs1P8b9vw8eQA7jE3opw1UhXmy1vDm30QL4u1sP+Mcvysp1KS0+aVjC8yiom@lists.infradead.org
-X-Gm-Message-State: AB4q+uFI0eYe098Mn1LEXqupJ0uoDO1pB2wZ3lwfs7m+YWcjPwFuz151
-	k7CXnZPgm/F/q2oZVXkrz+HN7UVPRS8GTjBMnWKYo8hW5I1e7RQ/4qEk
-X-Gm-Gg: AZFdTZfqYKqMBpw31KMzjldKNTxSSLekQXdF557qXC0h2eqz2O/JWBOtKi9m5I4am7p
-	H0ao2andqA6qnSGZvNzVOCzOCl6jAtAoXZvUwJ4Zci4a/jt3wZ0NMe9s4PwWQ0U2WgedIgqNeU+
-	HKjoQR8+VljgKs2gP4XDzGmuJTWKpNDJceyeQgAnXtYW2TEmuZVsLJfZzdVkL7VfrbHsyFVu3Lk
-	N7Zg9aCd9JLJKfTCYfqTJslYUb1bhFnrcLIvJcoF5ef2AmlXZHE52FJgknC3/b4K0J3ypL1AKa6
-	Z2wV4Dp2TYUykP2CaY0IjpZMc/RjNCohMDG0LBO3wxCUnIIh+jytGrNdrBA8myG/fEI4L8qjU2R
-	Y+rA87jJOzeysMvl/JARxhcN5BuAe1BG5pum9wihGsyvtbbkYqmmOdPBJniAI9Av1y5ogL7zCh9
-	XKBz26tfu7DQ4FvJ4nUoaQBzjLZOtlojbbVodTaFAipPnD2WRTUof8nQ2v0pCetywi+5koxzQCk
-	BVHykp+L34TI4YDdJE8gZkLwWcAMtnq+Xeqp6K4La8iHo5jf4AoFOJqV9lFZiDYjaJ+58PbwJMS
-	lMWO0G1MraZHMhUZxSwm8oNkkSid8672WQ24RTA4v3BMQ5QnVL99+XrXliHt5fnIcD9D112y79D
-	oYKfaMO8VhHGOeNx8jx4AhmuSLqPFXEpOGDXu6PlrWf5uFV1cXE/VdPMZ5X6S/2m5
-X-Received: by 2002:a17:90b:1a82:b0:3a9:79b4:d85 with SMTP id 98e67ed59e1d1-3b9a65c51c4mr73068a91.32.1797605873635;
-        Fri, 18 Dec 2026 06:57:53 -0800 (PST)
-Received: from NV-9MNJ414.nvidia.com (2001-b011-2019-19df-e520-541d-525d-362e.dynamic-ip6.hinet.net. [2001:b011:2019:19df:e520:541d:525d:362e])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f01bef44e6sm9555382b3a.9.2026.12.18.06.57.50
+        bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
+        b=hLVNflJ/cglm5fdBi3dd4B5lbXibRrufER/YTKhATNuJJ0hKfbDpMlYgaxfw/VBdrn
+         3OfKN8APCEc4JfW37WeCgwLat0t3MhjLMH44xTFs0fNhujFG/3Z10cY2uz6jm1b1MhjL
+         1lC57S5wOW2vA0DLXlfcXpWKPBubwYCHemAhr1p3KhZrDeODZaj1ht60+OOivBiJouzI
+         feTIjsQgGz7TD++/ZqWTUIk/UzJceSNxwdRYbmp4d4oGKCHsLMmWWYknwjZHDThjpVEk
+         NGuljt9z3Hnc9b9tRxd/XPk8eOsmKiU2GlDxJ49Lxfrs1A1XNYjFYq+OzzFfjNuCO77O
+         w+0g==
+X-Forwarded-Encrypted: i=1; AL+hErGHnzX+3BS0VoArFNN/fSkktMMrMuGoRGa+yd8nvkJjB46/lCly2OpHUrpNAv9m39t1v84m4zIuVNngi2XQBQU2@lists.infradead.org
+X-Gm-Message-State: AB4q+uEqkK4WJH3ryfgIk5ETZ5aWJc1yePi3KIa3THesr8EcUXo03zxp
+	ZrMRjw5gmdzrlIhj74/EV3NmZj/cNPPLd5xoTd1X+b37k+bbPkrTCb7F
+X-Gm-Gg: AZFdTZePw7+f9bP3k8bCU9GscdALO2aH5JdIYFPwz5wb3hQks3RCxi9RpC3uhkKGC5/
+	ZDUYZiU6kMBbBSIBj1KC7f0zWrGsBwre5rD6c7v2R97c7xqKZy6ix+RTFAfKPnKlrEJwYHNd6jf
+	LKLHInBTCQ4vwP7EAO015/i9Vzenpt2ZFJlCZpwcyOUExxNb6HCnaRFHbgc6Fy7yFvM2e8KZrBt
+	yP6FmV9JLpOmLq4QQHkb6Ha2oSextMY+IrMEYpvGcghbaLetANPxOF7zJGCUi6g4eHLUsysj0mw
+	yu47WDWOMTy2kT8Dbw0tRHBc4iTEKcgzMbNea+vgHgPBC9V3Gg5i6usbEYJglhuz/m8nXuAhmQm
+	6gxmAI6h2Sup8Ulp0Y8VnkHROd9Q/MSCtPTL7Ceoi6NXucF+VS1moa7JHqE/bH7M5cK5O9wF2KZ
+	FtXygHHlI/m8o1WyfIDwtxAoBonDAxX4xYer5IWhsznXXWeVHtzyNWm/5ym2FeVXx3Fzt7z8LEL
+	w7uVUKcnrl6d2Y+9YZM1ExkUxWDkP3gA73SKLwOaqBWHuBKc/Fowj5GzGy7VEWwMBBe/KR7Oj1S
+	N53gjoFjBUtgQv0y5TceNMM2Ua16FDgjSpi1qjR/a8VYbHHfYJEBFx90qgzYY1PqgvQIwkiZ3B4
+	FZmKcfg5soO7j+E80IC9Z
+X-Received: by 2002:a05:6000:18a6:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4ee5041daeemr379477f8f.2.1797606252805;
+        Fri, 18 Dec 2026 07:04:12 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm18806074f8f.42.2026.12.18.07.04.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:57:53 -0800 (PST)
-From: Yiwei Lin <s921975628@gmail.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>,
-	Siddharth Vadapalli <s-vadapalli@ti.com>,
-	Aksh Garg <a-garg7@ti.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
+        Fri, 18 Dec 2026 07:04:12 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>,
 	Rob Herring <robh@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-pci@vger.kernel.org,
-	linux-omap@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] PCI: j721e: Fix runtime PM usage counter underflow in ctrl_init
-Date: Fri, 18 Dec 2026 22:57:47 +0800
-Message-Id: <20261218145747.13760-1-s921975628@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Ondrej Jirman <megi@xff.cz>,
+	Jimmy Hon <honyuenkwun@gmail.com>,
+	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Vladimir Bely <vlwwwwww@gmail.com>
+Subject: [PATCH] arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus
+Date: Fri, 18 Dec 2026 18:04:10 +0300
+Message-ID: <20261218150410.104673-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_065755_283008_3E7A9E50 
-X-CRM114-Status: GOOD (  11.09  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261218_070415_395923_97D7E0FD 
+X-CRM114-Status: GOOD (  14.52  )
+X-Spam-Score: -0.6 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,77 +106,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,
+	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-j721e_pcie_ctrl_init() drops the runtime PM reference before programming
-the strap settings and takes it back afterwards. The error paths in
-between return without retaking it, so the caller's put underflows the
-usage counter.
+On the Orange Pi 5 Plus (verified against official Xunlong schematics
+V1.1 and V1.3.1, sheets 08.RTC/FAN and 11.RK3588_OSC/PLL/PMUIO), the
+HYM8563 RTC interrupt signal RTC_INT_L is routed to GPIO0_C6_u (RK_PC6,
+ball T29, 3.3V PMUIO2 domain) with an external 10K pull-up (R229) to
+VCC_3V3_S3.
 
-Retake the reference on these error paths.
+GPIO0_B0_z (RK_PB0, ball L30, 1.8V PMUIO1 domain) is actually connected
+to WIFI_WAKE_HOST_H_1.8V on the M.2 E-Key slot, not to the RTC.  Using
+RK_PB0 with &pcfg_pull_none was copied from the Orange Pi 5
+(rk3588s-orangepi-5.dtsi).
 
-Fixes: f842d3313ba1 ("PCI: j721e: Fix programming sequence of "strap" settings")
-Signed-off-by: Yiwei Lin <s921975628@gmail.com>
+When GPIO0_B0 rests low, binding the level-low HYM8563 interrupt to it
+causes a continuous interrupt storm (~4,700 RTC IRQ/s and ~28,500 I2C
+IRQ/s on fec80000.i2c), keeping the threaded IRQ handler in D state and
+raising the idle load average by ~1.0.
+
+Fix the hym8563 interrupt and pinctrl nodes to use RK_PC6 with
+&pcfg_pull_up (matching usbc0_int on the same PMUIO2 domain and the
+hardware schematic), which also frees GPIO0_B0 for Wi-Fi wake.
+
+Tested on an Orange Pi 5 Plus running Linux 6.18.67: idle HYM8563
+interrupts drop from ~4,700/s to 0, GPIO0_B0 becomes unclaimed, and
+scheduling an RTC wakealarm fires exactly 1 interrupt on GPIO0_C6
+before returning to idle.
+
+Fixes: 236d225e1ee7 ("arm64: dts: rockchip: Add board device tree for rk3588-orangepi-5-plus")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
 ---
-Found with a Coccinelle script that checks runtime PM get/put balance on
-error paths. The patch was prepared with the help of an AI coding
-assistant (Claude).
+ arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
- drivers/pci/controller/cadence/pci-j721e.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/pci/controller/cadence/pci-j721e.c b/drivers/pci/controller/cadence/pci-j721e.c
-index ae29ab4194d41..78bfd5f843f32 100644
---- a/drivers/pci/controller/cadence/pci-j721e.c
-+++ b/drivers/pci/controller/cadence/pci-j721e.c
-@@ -302,25 +302,25 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 	ret = pm_runtime_put_sync(dev);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to power off PCIe Controller\n");
--		return ret;
-+		goto err_get;
- 	}
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
+index 1459866..572b892 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
+@@ -189,7 +189,7 @@
  
- 	ret = j721e_pcie_set_mode(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set pci mode\n");
--		return ret;
-+		goto err_get;
- 	}
+ &hym8563 {
+ 	interrupt-parent = <&gpio0>;
+-	interrupts = <RK_PB0 IRQ_TYPE_LEVEL_LOW>;
++	interrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;
+ 	pinctrl-names = "default";
+ 	pinctrl-0 = <&hym8563_int>;
+ };
+@@ -298,7 +298,7 @@
  
- 	ret = j721e_pcie_set_link_speed(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set link speed\n");
--		return ret;
-+		goto err_get;
- 	}
+ 	hym8563 {
+ 		hym8563_int: hym8563-int {
+-			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
++			rockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
+ 		};
+ 	};
  
- 	ret = j721e_pcie_set_lane_count(pcie, syscon, offset);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to set num-lanes\n");
--		return ret;
-+		goto err_get;
- 	}
- 
- 	ret = pm_runtime_get_sync(dev);
-@@ -336,6 +336,10 @@ static int j721e_pcie_ctrl_init(struct j721e_pcie *pcie)
- 		return 0;
- 
- 	return j721e_enable_acspcie_refclk(pcie, syscon);
-+
-+err_get:
-+	pm_runtime_get_noresume(dev);
-+	return ret;
- }
- 
- static int cdns_ti_pcie_config_read(struct pci_bus *bus, unsigned int devfn,
--- 
-2.34.1
-
 
