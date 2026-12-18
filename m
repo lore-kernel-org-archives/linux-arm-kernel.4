@@ -2,100 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FBAC606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:29:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5317A606A688
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:30:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZYUMZk+L;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=JLzC7cwv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LCk8ycVm;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=gWVwszXl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=qIyVW4diuLKF7Ky/CDg1uZggjJy0XEfg6jbXg7hGj0s=; b=ZYUMZk+LOvDhlH
-	k/1LQgMfjqn17tsHcHtpq0Ld4ZlZNlxBGPFyqF8MMwGycoagr+iCN6zLP8LTCOm520Mfy7h0GIRkd
-	I0Fj4qpD268yS4Az+vA1XV2zqE97gicXtxiFY+WRsMaZhmUsZ8JUjgZ+DyVcPAWvHZ6ZyJad45Q6R
-	PuZScdZwtrldvDdi+0y3fBfc7uXBq7JH1ojPq7kBjfn3GuC3ZwOyGeZXiQhsl+h0CcQeitqogfY6s
-	Molc38gLVtrvk5VcUyKLUf+H52DBcV/P0+HxuCfA7PJy81dwbbCNoZnEIOdQBH/rxYLYDy33diw9j
-	SFEGD1CN8bPRrl2q0eWg==;
+	List-Owner; bh=W3wgak/Am/+halDMqFoyseCnST4Kd5RoU4GTPQZfibw=; b=LCk8ycVmaUmQbc
+	u4VYRpNKRRcGBnC9yz5Pe77lb3YcICNBeASssH1FAJ7B6A/sZmjSap8E8etx3RYg0xh+sz8jr+Fba
+	AfS0SAwGhZ92JC8Pfd4lsU3XD0UizzBp/4Pypt/to3YdHMPfqTEZK578KcbqFFEV95Jb/hEiFl/hS
+	LQsCpezdiCvxiSCm11sqsYl+dWNZeNZuoopDUbp6CJq7McfZuDqOxFVlJV6CDUz7XauZnhqBXSwvD
+	IjZdGqjkXl9M9r7FG4G7/OCnZiUXcrh8/AY3o5GSc7ET8kyIGwix24ftPvgYteBDnU2NfXCkxET66
+	iI73Z9d0eG6JUUsCRDqA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZtz-00000002vJt-3COp;
-	Fri, 18 Dec 2026 15:29:47 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xeZu8-00000002vN4-147o;
+	Fri, 18 Dec 2026 15:29:56 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZtw-00000002vIi-0Y4H
+	id 1xeZtx-00000002vJA-3Ysy
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 15:29:46 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso15862165e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:29:43 -0800 (PST)
+	Fri, 18 Dec 2026 15:29:47 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4ed8035aad4so446341f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:29:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797607782; x=1798212582; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797607784; x=1798212584; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qIyVW4diuLKF7Ky/CDg1uZggjJy0XEfg6jbXg7hGj0s=;
-        b=JLzC7cwvPBzfbk0ceViGY8yUaiCmUKgJflyaXQAocQ403cmrBWg5t5wxcYn1eVeXB0
-         V5xSu6IY6c4xWqxQBiSZvblPpH0ZwDGCAlcg8hWbUotbf5987Gk9zVBXy3ivV/R/758d
-         Wq0vIxGiBaU550d+GJlTd+lPTZB4GTJ/EzQnmG7PbWgRogi2aUDUISB1Z76U1HtQzzRb
-         WArtE9gaMMA2OcSgt+kWpIthsplGy7YDz4hHdOy8OU6jXjfMb0sF1RGph3fEUuJCj7FZ
-         pKafmzcQmMB+UcGNn3KDgkknKWu9hEDlvqOpi2+QCcfx9y55BOShSsLyGVhNYD68RNIZ
-         RtFQ==
+        bh=W3wgak/Am/+halDMqFoyseCnST4Kd5RoU4GTPQZfibw=;
+        b=gWVwszXlge6yWZi05DfanGMJ6GHIPtfwBAWwNJgGBSOyB6VbMwArhFvyEz7xgQBbmu
+         yfh98HoupFoeJpKbtGOtRYLtwMjy7uBi0JL04gGbzhS2svZ4q6huHCwRW7CLmLF0cc7M
+         K6R+zP+1qIwLN97QACAuxCtVsCUh7e8Jh5/BcZQEXaNz5PwmxlDmXO/8xMiIPeLTgaCT
+         sCqBZnPd9725nBC/no/d6LiBy2NzMCgCgDw4lT5qh+R+SUkgU8Km0yYPMZP77mxkLLcb
+         HmYmsbNZ+gRIvKS8E9Xb41GqyiWneI4/wpGoUcvLUrTOVIk3hmt/kKzELEdCU+3kaJT3
+         hSkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607782; x=1798212582;
+        d=1e100.net; s=20260707; t=1797607784; x=1798212584;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qIyVW4diuLKF7Ky/CDg1uZggjJy0XEfg6jbXg7hGj0s=;
-        b=a6fqPAGl60QscgVw3rCstXAmFCbovulSbqD8s6dVuGCuR9GU6lvpJfTFtVBwu8bpHa
-         6giAJnlZ6EDpErHjzAGhiEvQwHHuEyPnC+LN9Sf+SAQb/rDyaBsX0RDNTY/QW9D3Lz9t
-         E5SvXFToozYgmqrhtvx/KcATVyGhk3D86Mo093WEY6UVy4J3Yttkpw1aVsHVE6sqNSHB
-         b0J/IY3tzSo7PPr5QDi8k1f5UGJr/MaADSamDh4AAJh/qpl4bFmcZvL1NMWBg5F36fVT
-         IRswRQZ96HUTEFIYrbQrm1wSA93lYSa4M3YqPkmQ3i5JUm0LgoLz5ttyuCJqKwI9/Nxa
-         FRmQ==
-X-Forwarded-Encrypted: i=1; AL+hErExMeZpsuVcSBdBIDyTcB5nUQv1JfDTvL4WaUp2EuR6mTeD17UMvAE3gCn0fZXxaQEIrSwwW9mbU7xf4KqeEk4t@lists.infradead.org
-X-Gm-Message-State: AB4q+uHhag3rkCjhCfI4ViImRf+o7jKGMer+iggpR/XXKw0iEB4Jz+ic
-	7pamLaw3Flym5DZIwFCnzL0/4pDGaIY5STQc65kofcfROA2Z8Fc54J9BgJSMDFUn71I=
-X-Gm-Gg: AZFdTZeY7x7XSArMRJHciW4ONBe3vqsqzUIAJeLGAYZ78C/TxvlbBMZYD164oUhd3p6
-	zxhJHKUwnuX3UDeZv6qLCwFnvi8Fxdhmt2X0COGQw261NBqjdDGAHJUk0gMsihG41axdr6HDRIn
-	aSBad8TBcWL8a3w6v0nAsZ7Im/NM6kgNWYdrU/J3zmtVVrEUWOKZFbMUu8LqPfBcZ6DFrfmjlAv
-	evDZjCAYu3aKL4eoSb8MAsbjxgGdg3mhIntKQ5VkP1qcRxMHJ5p2i9nMnSHNaWCnkYbvcZWKV3s
-	lWxSDynzasojGoP2iQ8sLoyGt4Ev0bVrrtN9Q71qndPQRcxUtOTPKP/dmnGEhKYgPBw1+KVx9Vc
-	D9Lpm9VV2Yhk+m90c0r7nnFozwCkXVKlU3OEcLa3J5nN/OEPBF8mb2ezbyh1x7h9QTS/8RyRxk+
-	mTboJyz+dupclkKUYS8cQSaEBjjyPVmj2ivmZxd6ISRnIsPt8owsnH3Z1jaiF/xJW6IO8ZukuEF
-	P3VroQQIKD3xRzwZgahOnWqnwebGBMEph0DPctvMFtd32Zb6NuoWIS7nmll1m93boK6463uOqks
-	MPn1R2tbLzDgiWsF/siTuDlQs1UwmK64D9wy3LWgal1n7NYYrmYvQhnnnR2Ykxa29DJBaDUxSLz
-	moXzUv4iZCVcCJD18W8FJLUAIMdqJ3yxOmz+qdw==
-X-Received: by 2002:a05:600d:1b:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdaeb07a81mr119615e9.20.1797607782229;
-        Fri, 18 Dec 2026 07:29:42 -0800 (PST)
+        bh=W3wgak/Am/+halDMqFoyseCnST4Kd5RoU4GTPQZfibw=;
+        b=YyIB+A25x8nU1gULF16LyigAqRWK6cfMtj6qz4SUzBusqsFhD2Q3cT9M/3rzu65fBc
+         Gwgr3Lwbp5AQw0ysBGxAAw9/Byo6TesWGGzPtPdEhPApqz5FjAlXcB0lG44446MBUeZq
+         zvmD0IUgAkgTlK8U8D5SjZif01H3UdKMlYROBm/Zxc3k7MUGnF8v0yB39/FHsSdMWftD
+         YYjQunqL4/EBSlfbnEcN7sFQQAcwmjEtuFudzEBRjf4aIq7k74GV8s23eWBzVVu1mCcw
+         IIztHuy4c+HHhmfoKVqOPdBcbJKSWk/wpD1e8sS/L/hfJHljVswfcVLUxN2jqDCS1Yd5
+         +a1A==
+X-Forwarded-Encrypted: i=1; AL+hErEPWyCqepZvBzHEJ5GlMKq9pESMpRTKktswvJX2OzRTdSFxTrbBtV3IGCFE729hyzIrcyWack9UgEvNqmi3dYal@lists.infradead.org
+X-Gm-Message-State: AB4q+uHNAmUkqtq1uvySOTobAXwGl3B9tdItnrHfoGV2AFM9tu5uLlGI
+	/26CivILdfn7w5eXyZQGOW6lFoRVqyIHcMxF8pZzJShQ1VRJli0Ul4wZ8Zqaqw74t4s=
+X-Gm-Gg: AZFdTZeUhl3C14Fd5ArGLb7mKPb05FfCvHvKq9GPdRHY/BibEp06eLjgpvjMk87c1j9
+	yxnnvye3q56RRHBN6oV4OlzluO9/jKcogPZFiacPnT93kaZMldMvSGnX0VQrmZLnbOmV577fGYw
+	W83DTdCCo/NeQhSzLfGqLIGO3+75gML1faEBpXzX0qjiSGq+SDP3/ajGDpScohFJC5OrwSmkeLb
+	eVXxljGyNugc3hIQdAgnKik1LpZQoajNSQcfHtR+YXffoblnSp25+iAQIni8N5N/QGGo+SheifM
+	k53FJJo8vu2kqzj6jNoS4uR73SzMibmzCGM29c0W9Z73MaGTamOMOaUL0k/XUaNfSCHQ/NSnh6O
+	Vs7jsbkcA0NthwA7PiIyMrt0OfdWXTWncQUU+9qnJ62l/sjMd9CxkA16/46wxGdQEU0JyzCG9d5
+	2WFChQeGndP6afDtqfcl+ypBwzg79qFPR9htSRo6DgnLkwLV+hMwsDMrjql1qvEE67XKIjImF3w
+	Z/HGYwHZt0Zagjtc93/a5p7C654/i4B/dNhNqIGWi1cdpk36msWadNDV6WTgdbTFTMqp2MFNV08
+	Ez+9o9xAmqAW5ihKk386zIXL+gzQJ0rhW+P+3Q+7J3XjT/x3Tr0yZQCMognSKcFtKR0iVCdJ9LN
+	Hyr0BlODVVfzSqKx7JGR5aUI5xjmeY5IM03fZBw==
+X-Received: by 2002:a05:6000:24c8:b0:4ad:2699:74ec with SMTP id ffacd0b85a97d-4ec1d6a6415mr11987441f8f.39.1797607784113;
+        Fri, 18 Dec 2026 07:29:44 -0800 (PST)
 Received: from localhost (p200300f65f125a0810b4c1c0c6828348.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:10b4:c1c0:c682:8348])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm3554515e9.0.2026.12.18.07.29.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327725sm20619088f8f.33.2026.12.18.07.29.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:29:41 -0800 (PST)
+        Fri, 18 Dec 2026 07:29:43 -0800 (PST)
 From: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
 To: Guenter Roeck <linux@roeck-us.net>
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-hwmon@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH 16/20] hwmon: (raspberrypi-pmic) Use designated initializer for platform_device_id array
-Date: Fri, 18 Dec 2026 16:28:12 +0100
-Message-ID: <764917b01705fbc4ae8814068c06a598bcd13fb9.1797606280.git.u.kleine-koenig@baylibre.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>,
+	arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-hwmon@vger.kernel.org
+Subject: [PATCH 17/20] hwmon: (scmi-hwmon) Use designated initializer for scmi_device_id array
+Date: Fri, 18 Dec 2026 16:28:13 +0100
+Message-ID: <465e71d967635938985b331d9ccb0f137ed7c780.1797606280.git.u.kleine-koenig@baylibre.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
 References: <cover.1797606280.git.u.kleine-koenig@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-X-Developer-Signature: v=1; a=openpgp-sha256; l=779; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=C/HMbM3dKlASUymQsc3nkW34XRW1zBdXVo1lpE9we1M=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrJVEzboy9leiQ0q/UNxa6Yw3Qzb0UUyvtvi4X9 Ym6Qh57uFGJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayVRMwAKCRCPgPtYfRL+ TmkBCACohFjWj2/H/u29epR2h+vB1v3z2eqcH/ACDO6Q9dJu1RPwlxtBHAS7rbJcgvj3V5sZItq kJhrxlSdKazbiWJ8O85n9qJhSfZHnMo22A38VDUksIUEO4IJZzFU0OsYLNoraT2bfON/IoCfDlT YcP1ZB5Hg00YCkQxRK9Jwflt+IwUOSreN6OdPCAFyvRUiHiDU/nNYKwFYur6aj0yVyw+tuPmYmI Kk91VkMhBzE3dpxdhfVR9muzC5UEQBfer2lvyXksQe9wEhZwUB3ur+pn1KpO9wSGC2aZ38Q8MI5 G4mm+3ODwMoTUbjoTQyT8ggLdvLQtFrTL9k13l4h7U/IKf6e
+X-Developer-Signature: v=1; a=openpgp-sha256; l=755; i=u.kleine-koenig@baylibre.com; h=from:subject:message-id; bh=d03GCXzwCyltT5P+rpQCdA6X1yt6ZK3q1mbBsUMFFxY=; b=owEBbQGS/pANAwAKAY+A+1h9Ev5OAcsmYgBrJVE2FcESIMnwbpaI3M+hjiW/2LxVACFKWvKej lWfsEZUxACJATMEAAEKAB0WIQQ/gaxpOnoeWYmt/tOPgPtYfRL+TgUCayVRNgAKCRCPgPtYfRL+ Tgc6B/935p2j4INdMEipTLj6U6kbCrJZCeaJ2fRswXCC893nxwCIBzgH42IpNT7dxkz5fS4iBwM WSfsM2Bm5tco+32kBVfbzxCqwZzLT/JWf5xbIMv2RCidj7/a9GJWRpjDloLqB16WFCwjaYUqFzS 5k4oGxQneDNdTXbCxcgEh++MfLEc6EZm77UZdfNESrVI49xA3ZwIaXWoP+hkQySD5DxlSA6nO3V gCDWCpKyEq9EPrSNEF1DdjAX9tJpAoLZlMCQ7Tp507hWZnlRLIqbzypwHhtw4GoN3jy/XT+u6xi 7KtV8ppeN00wU3eRTkYI4uNRxeMLzqBP+RQ8zVuuqeou/UQp
 X-Developer-Key: i=u.kleine-koenig@baylibre.com; a=openpgp; fpr=0D2511F322BFAB1C1580266BE2DCDD9132669BD6
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_072944_187093_A231B64D 
-X-CRM114-Status: GOOD (  13.96  )
+X-CRM114-CacheID: sfid-20261218_072945_921739_ED4698FE 
+X-CRM114-Status: GOOD (  12.76  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,22 +120,25 @@ struct definition.
 
 Signed-off-by: Uwe Kleine-König <u.kleine-koenig@baylibre.com>
 ---
- drivers/hwmon/raspberrypi-pmic-hwmon.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/hwmon/scmi-hwmon.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/hwmon/raspberrypi-pmic-hwmon.c b/drivers/hwmon/raspberrypi-pmic-hwmon.c
-index dd9ab7a7e74e..d0304d6fbcb0 100644
---- a/drivers/hwmon/raspberrypi-pmic-hwmon.c
-+++ b/drivers/hwmon/raspberrypi-pmic-hwmon.c
-@@ -279,7 +279,7 @@ static int rpi_pmic_probe(struct platform_device *pdev)
+diff --git a/drivers/hwmon/scmi-hwmon.c b/drivers/hwmon/scmi-hwmon.c
+index 9762b296e3cf..f4937dca354c 100644
+--- a/drivers/hwmon/scmi-hwmon.c
++++ b/drivers/hwmon/scmi-hwmon.c
+@@ -370,7 +370,10 @@ static int scmi_hwmon_probe(struct scmi_device *sdev)
  }
  
- static const struct platform_device_id rpi_pmic_id[] = {
--	{ "raspberrypi-pmic-hwmon", },
-+	{ .name = "raspberrypi-pmic-hwmon" },
- 	{ }
+ static const struct scmi_device_id scmi_id_table[] = {
+-	{ SCMI_PROTOCOL_SENSOR, "hwmon" },
++	{
++		.protocol_id = SCMI_PROTOCOL_SENSOR,
++		.name = "hwmon",
++	},
+ 	{ },
  };
- MODULE_DEVICE_TABLE(platform, rpi_pmic_id);
+ MODULE_DEVICE_TABLE(scmi, scmi_id_table);
 -- 
 2.53.0
 
