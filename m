@@ -2,64 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AC7606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 17:37:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1EB606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 17:41:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yhCSsfbh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R3V7Dine
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=taKmrX5l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OphrfgCz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9Xp9AK2YsHR6hCwLjw7guWSkkshXhe6KCIlBt1NnzFA=; b=yhCSsfbh0Ml1ueS5dLByTV04KU
-	q0V8m61ZQgnU/SdPNqZ/NFj1PxGsQ2nthlfFlxWZ0TdEcVQRygUhnerDGcZ67INaSY7XVOLgTGiGU
-	pGgNZSg4SKFex7/L1DeaNjmpsvsljChuThWMkm2R9l4B6r3LdSpMW3CLqA7J7Wax2/GbBAEucx+jA
-	0as2eJyxdSRt922am4x4vrdNbDt4U5aagK+zyjznmiMp77Cv3faNIFRIdnBIuJDRUloJL7B9B3Roz
-	56MQR9wSoN62sGZh5ecSN6+L3wR3UV4ktb5pWkTv7bjUVLbkbShCBMfM/ErHLN2rXzjWtJiY+6hL3
-	G0vJK1iA==;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=; b=taKmrX5laG2xt3MyHKToDCXgGx
+	Fw9aNpXccq/BwrSxhs/GpYeS8kkvmGh8SRQbyi3kkyLwUz8w/QVOOHveBW+wC8MvI3EMRGHW1mhDi
+	ju9QtBu1k8Cp96fZAaJH1NmjrVwjVnvkMMPT3IdA1qGZO7lodJsvLf+4OpvN+60aD1JQdE5/iTm/q
+	DdeRtOrmQlzW86KPgNxXJtpTMTVFwd1L+qimD+3tRo2bauS6IReDU1pzLSj+ncRNwV/9yPsWUVnEw
+	sTkGOK94odzxGfnznXb60kRnFlcIr51PnknAw1TExsHSxeVfludWGZpCRPphX1x3ki1kn2NItrBQT
+	fYkUClmA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xebtg-00000003HhM-2Oxl;
-	Fri, 18 Dec 2026 17:37:36 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xebxi-00000003IMR-1mmD;
+	Fri, 18 Dec 2026 17:41:46 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xebte-00000003HhC-2Klg
+	id 1xebxf-00000003ILu-3pHn
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 17:37:34 +0000
+	Fri, 18 Dec 2026 17:41:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A7D7B613F1;
-	Fri, 18 Dec 2026 17:37:33 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 60BCD1F000D9;
-	Fri, 18 Dec 2026 17:37:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EEEFF605CB;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A7CCE1F000D9;
+	Fri, 18 Dec 2026 17:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797615453;
-	bh=9Xp9AK2YsHR6hCwLjw7guWSkkshXhe6KCIlBt1NnzFA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=R3V7DineVu5P33vF3eNOf3JMuFCfo2W4eDKgXNa4tDVXuQsX2w4CG3AKxMuhhVvuI
-	 sBFt2w4LY4UjgxcsKiHf73iwZJi45A4+FMUK6bycRVMNZUyZsbX9q7fuLe0/GRw2aI
-	 KAN2AGamTc4S/DjL8x7NxiOF1bUpX25hZqPrtK26V2IqVl7YB7LXcWvyiAP4PeEHmZ
-	 BCA2+iifDPQRRTdMIkJMoDsa9A+IzdnaNYtmaWuBtFv00bNoM12z2VHtNABYonNqI7
-	 CpIBQIHNKHUG7fNrfMbv0y3Qi+cfZv4G8qL0xFRvYg4AUtTaHYHFBzvuGs1QxcRpVk
-	 Aj/XHM+cY7fpA==
-Date: Fri, 18 Dec 2026 09:37:33 -0800
+	s=k20260515; t=1797615702;
+	bh=E3vg5aGPBwj1nUB8An9OmkdgZBKubSTcZMc4tt/pIGQ=;
+	h=Date:From:To:Cc:Subject;
+	b=OphrfgCzo/DzH9N0FsDSW7jePkXunQ+HUfhSynORRrBY+tHHYcWF3oVW0JBn0xDVO
+	 Tn49za22smJw7fqtkt7oxKCU3PxcjFJKxsmHRsJ64Lx6Ex57m6zTaGWqcT3D0ce3ev
+	 YBNEFts1I/4O8DB/NLt8Um7fXXdKRyDIbrariRLpU8caBJx6yHxNnPQmWFkcfgV1XL
+	 kGCQhWYxKAYQwTAzK8cDNXUxW3EeFUssGIeKpA04QaKyKcX5tocj3O+oHeEN44CUY1
+	 dPsHElZB58ljmUAmk/2ZYOyppNj8phfySCFUKGeeN7xve2kX7+Cva9Q9g4qMfvq+oD
+	 eDkigl5cyctfA==
+Date: Fri, 18 Dec 2026 09:41:42 -0800
 From: Kees Cook <kees@kernel.org>
 To: Wei-chung Hsu <weihsu@google.com>
-Cc: Russell King <linux@armlinux.org.uk>, Oleg Nesterov <oleg@redhat.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	arnd@kernel.org
-Subject: Re: [PATCH] ARM: ptrace: return -ENOSYS for user-issued syscall(-1)
- when traced
-Message-ID: <1797546499.250ce2131ecbbea3@kernel.org>
-References: <20261209223459.3959288-1-weihsu@google.com>
- <CAAaw+0XPrRagpm0uHx=Lo5hL9VK6kYpnyt=-3_BDeXvLe5jJDQ@mail.gmail.com>
+Cc: Shuah Khan <shuah@kernel.org>, Russell King <linux@armlinux.org.uk>,
+	Arnd Bergmann <arnd@arndb.de>, linux-arm-kernel@lists.infradead.org,
+	linux-hardening@vger.kernel.org,
+	Andy Lutomirski <luto@amacapital.net>,
+	Will Drewry <wad@chromium.org>, linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org
+Subject: [PATCH] selftests/seccomp: Test a traced syscall(-1) on arm32
+Message-ID: <20261217224244.1431528-1-kees@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAAaw+0XPrRagpm0uHx=Lo5hL9VK6kYpnyt=-3_BDeXvLe5jJDQ@mail.gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,37 +69,88 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 02:13:41PM -0800, Wei-chung Hsu wrote:
-> Gentle ping on this patch (+Cc Kees and Arnd since they were missed on
-> the original send):
+negative_ENOSYS skips 32-bit ARM, also under a tracer or a seccomp filter,
+so nothing notices that a traced syscall(-1) returns its first argument
+there, and not -ENOSYS.
 
-Thanks for the Cc! This looks right to me, it's what arm64 does in
-el0_svc_common(). And I think it was me who broke this:
+Run that part on ARM too. What remains skipped still raises SIGILL: any
+negative syscall that is not traced, and negative ones other than -1. Give
+the latter a test of its own, and have both say why they get skipped.
 
-Fixes: ad75b51459ae ("ARM: 7579/1: arch/allow a scno of -1 to not cause a SIGILL")
+Tested on 32-bit ARM in QEMU, where both variants of the traced test fail
+now, and pass if syscall_trace_enter() sets -ENOSYS first.
 
-I had an LLM try it on mainline, with an emulated i.MX6 board. Without the
-patch, syscall(-1, 42) returns 42, both with a seccomp filter that allows
-it and under a tracer that only looks. With the patch, it's -ENOSYS.
-Filters that return an errno or kill, and tracers that skip an ordinary
-syscall, work as before.
+Written with an LLM's help.
 
-One more change that's maybe worth a line in the commit log: a tracer that
-turns a syscall(-1) into a real syscall now has to set r0 itself, since
-the first argument is gone. arm64 is like that too, so that's fine with me.
+Signed-off-by: Kees Cook <kees@kernel.org>
+---
+Both variants of TRACE_syscall.negative_ENOSYS fail on arm32 until
+Wei-chung Hsu's fix[1] is in, so this should follow it landing.
 
-No need to resend for me. You can add the Fixes tag and a Cc: stable when
-you put it into the patch tracker.
+[1] https://lore.kernel.org/all/20261209223459.3959288-1-weihsu@google.com/
 
--Kees
+ tools/testing/selftests/seccomp/seccomp_bpf.c | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
 
--- 
-Kees Cook
+diff --git a/tools/testing/selftests/seccomp/seccomp_bpf.c b/tools/testing/selftests/seccomp/seccomp_bpf.c
+index 66bb53bad93bc..32f17197f0222 100644
+--- a/tools/testing/selftests/seccomp/seccomp_bpf.c
++++ b/tools/testing/selftests/seccomp/seccomp_bpf.c
+@@ -2234,27 +2234,38 @@ FIXTURE_TEARDOWN(TRACE_syscall)
+ 	teardown_trace_fixture(_metadata, self->tracer);
+ }
+ 
++static void expect_ENOSYS(struct __test_metadata *_metadata, long nr)
++{
++	errno = 0;
++	EXPECT_EQ(-1, syscall(nr));
++	EXPECT_EQ(errno, ENOSYS);
++}
++
+ TEST(negative_ENOSYS)
+ {
+ #if defined(__arm__)
+-	SKIP(return, "arm32 does not support calling syscall -1");
++	SKIP(return, "arm32 raises SIGILL for untraced negative syscalls");
+ #endif
+ 	/*
+ 	 * There should be no difference between an "internal" skip
+ 	 * and userspace asking for syscall "-1".
+ 	 */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-1));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -1);
+ 	/* And no difference for "still not valid but not -1". */
+-	errno = 0;
+-	EXPECT_EQ(-1, syscall(-101));
+-	EXPECT_EQ(errno, ENOSYS);
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, negative_ENOSYS)
+ {
+-	negative_ENOSYS(_metadata);
++	expect_ENOSYS(_metadata, -1);
++}
++
++TEST_F(TRACE_syscall, other_negative_ENOSYS)
++{
++#if defined(__arm__)
++	SKIP(return, "arm32 raises SIGILL for negative syscalls other than -1");
++#endif
++	expect_ENOSYS(_metadata, -101);
+ }
+ 
+ TEST_F(TRACE_syscall, syscall_allowed)
+
+base-commit: db76e4b3b62c3466ba829ce49da26324be6ae1f2
 
