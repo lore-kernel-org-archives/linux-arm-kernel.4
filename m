@@ -2,101 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1390E606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:54:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64ED4606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:55:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TgJKC513;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=dc/VLyaP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4w2r0VBu;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=LzJd/Do7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; b=TgJKC513RoD5LVrYdKuaxRTI+v
-	HONiMyj3J0NJXzUr54WGzXMa8ksPtodxaucbZVdVOUCoPNQYMleAqWuJORG68R/PIS/Fyg4Jrk2/+
-	orfp+EzS4ObiEgOjrMrzUlfYCBNSZ5Wq2Cky21/L3bfSWtXNe/v98KZy9jSRREJ0pyZKoUTJv+gyE
-	klDm77hxEtJVXB56W4/HnrLYK6rffdbNB5H2ttuR7MLZQMMScRxb7i3gLFCpTax9epbzNxDujp/Os
-	KJeclf/TlfvNl21+KG5VoRkH2D4TBq3RnXxEHG5fM7k6GGf4U+B4axGhqCjally5pvUgu4PTxBbiy
-	Yk0ll73w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=W1lXAZqzgtQ5zHrr2FDEMpH7U52Arygdi//0lfdcS9c=; b=4w2r0VBu/lp73W
+	q0dZU0dYxn0dVyGkl6wTmKikaJOqnFU5Ys2HJbRKJLWr/2VzBsL825yQwGfugi2gKChcP196d8mSz
+	Q7tBuphGvpv/ChAa8QmKySuLqRVCpnUeH8ML0Zi0cIee8ftnGNRg42r8yFimbxYijmK2gPEZB2ZzR
+	YVtPHiw0hhft0OUj4t2WVRq/zwIWCSFd/uRwvh+AJDhyoc+VCyO7O9QXr09PPrEXXn1xRdmaLLJDG
+	CiNu5MuFQSFMuxtJUgubXcVkv6yl3EUkFHb4o1hGklcA1zwIg7d1A5LUqkmwCr+weFO6NuXhfetoN
+	C+9EHPkKl16hmEG+biqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUeu-00000001tnk-0kPQ;
-	Fri, 18 Dec 2026 09:53:52 +0000
-Received: from sender-of-o51.zoho.in ([103.117.158.51])
+	id 1xeUgG-00000001uA5-3I1Y;
+	Fri, 18 Dec 2026 09:55:16 +0000
+Received: from mail-43100.protonmail.ch ([185.70.43.100])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUej-00000001tkk-46gy;
-	Fri, 18 Dec 2026 09:53:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797587580; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=JfSwQaemBMCklntx+CaWoJDRvwgLXQCTiqSm6MFybf38mqJDdt7uBIZO6uBA0hXIQfdeRj9sejUV646cflEPbRAI8eJytwKb+JFdk3Msnzp1i7CeItleUPGdh2WlqUr59QHchl2yL6oLxTK6EERidlzASvjCJM3ekJpMH2qokss=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797587580; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; 
-	b=GJ4/xddNPEmNe+UYy/ykMEH/k9ac2S1E5oEJq9KSEROyQWeow3qruRiMHVEp4KY7EW77mqa89r+K1RrTLfYEJWTVeopYMr0xdiLgmuHq+b1gurJkfZBtKVMNFwyRGrvkQ7L+i/gvy1IOnqSE/hksqZxkpODWUGBVFanMfKuL47Q=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=dc/VLyaPofppOIwNRaRnYH41JH81iqzY5c2sSubZF1p3YUALvsj5i6MOteB5xoqz52ZM7TnPykUlXD4j4opQmc/eLaBoRkEmxpHT5nJ1V31T399gxqBzyCVPtxbmCmwzfUaxfxkCryKuTvhQZR7V3aUzafd7aogAdHQYPjJ88yo=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=5IIIvv6vMCwXTGUknMrGzwjuZo1Cc/BCvGa7ZP1Kczk=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797587577949750.4349189749543;
-	Fri, 18 Dec 2026 15:22:57 +0530 (IST)
-Date: Fri, 18 Dec 2026 09:52:49 +0000
-From: Aditya Choudhury <mail@inferno0230.in>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 14/22] dt-bindings: usb: qcom,snps-dwc3: Add Camano
- compatible
-Message-ID: <ayUCca1J2XC93gQS@inferno0230.in>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-14-05cf157bf454@inferno0230.in>
- <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
+	id 1xeUgA-00000001u7H-0Dsk
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 09:55:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797587704; x=1797846904;
+	bh=W1lXAZqzgtQ5zHrr2FDEMpH7U52Arygdi//0lfdcS9c=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=LzJd/Do7wEjZqI8IYVL7YsUqzZFd+GXij3IXa2TCAN0qeAsTmG/2LLUkiTMeVPo5r
+	 Mi/UYw5xA1vfvlrsMdeaJQ/83ItK5yMReL9xfbpdsR7sL/LCq8viqkjLPbhGYck4gq
+	 Ot8P4JnoFdc/NBogC24fQMMYLYUUSXhChWrxVh0b+rQ2eqo+oYKcUVCuSMbkK8o6ud
+	 V7EDiAnMN3rpM8h7dBS2KPfOWrxlDlxVbe9wkG//Nlnx51qmwp6YJ3D8dxDfwiv1me
+	 GCXXY5cQDwKNZOoM0xr3UeRdYtVe06VUDNgT5wYn/ko1+qSQbrESQPafAhzyXF+xY5
+	 5ZPCWsmSQuWow==
+Date: Fri, 18 Dec 2026 09:54:59 +0000
+To: jimmie.lin@gmail.com
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@kernel.org>, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 2/3] pinctrl: mediatek: add MT6835 pinctrl driver
+Message-ID: <-lpBAJCRI0_N6ClqJIl1uvgWQYsIas-dB4HAyVzIq5-Agaj5WI3KHGW7R2VP9DxCfTXzVueEFMnQNM2HgxuNc4QUfim98Up0R8JNCfUxaS8=@protonmail.com>
+In-Reply-To: <20261217-mt6835-pinctrl-v1-2-d20dbbb65f03@gmail.com>
+References: <20261217-mt6835-pinctrl-v1-0-d20dbbb65f03@gmail.com> <20261217-mt6835-pinctrl-v1-2-d20dbbb65f03@gmail.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 6a9dab163d6d02c0181e45aaec6d5bfaf3fe48a9
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261218-cobra-of-therapeutic-chivalry-51d71e@quoll>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.557.5
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_015342_534328_964433D4 
-X-CRM114-Status: GOOD (  16.99  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_015510_382269_0E6BAD12 
+X-CRM114-Status: GOOD (  26.75  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,64 +68,155 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 09:46:37AM +0100, Krzysztof Kozlowski wrote:
-> On Mon, Dec 14, 2026 at 11:06:32AM +0000, Aditya Choudhury wrote:
-> > Document the Camano dwc3 compatible.
-> > 
-> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> > ---
-> >  Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml | 3 +++
-> >  1 file changed, 3 insertions(+)
-> > 
-> > diff --git a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
-> > index dcc60562c585..a12eba900895 100644
-> > --- a/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
-> > +++ b/Documentation/devicetree/bindings/usb/qcom,snps-dwc3.yaml
-> > @@ -24,6 +24,7 @@ properties:
-> >    compatible:
-> >      items:
-> >        - enum:
-> > +          - qcom,camano-dwc3
-> >            - qcom,eliza-dwc3
-> >            - qcom,glymur-dwc3
-> >            - qcom,glymur-dwc3-mp
-> > @@ -364,6 +365,7 @@ allOf:
-> >          compatible:
-> >            contains:
-> >              enum:
-> > +              - qcom,camano-dwc3
-> >                - qcom,eliza-dwc3
-> >                - qcom,milos-dwc3
-> >                - qcom,nord-dwc3
-> > @@ -550,6 +552,7 @@ allOf:
-> >          compatible:
-> >            contains:
-> >              enum:
-> > +              - qcom,camano-dwc3
-> >                - qcom,glymur-dwc3
-> 
-> You have more instances with difference in interrupts?
-> 
-I'm not sure I get the question. If you mean other USB instances with
-different interrupts (like the USB 2.0 only ones this block was
-relaxed for), then no, Camano only has the one controller. It's a
-USB 3 capable one, the Nord CE 4 just doesn't wire up the SS lanes,
-so the board caps it at high-speed.
+On Thursday, December 17th, 2026 at 7:23 AM, Haipeng Lin via B4 Relay <devn=
+ull+jimmie.lin.gmail.com@kernel.org> wrote:
 
-I put it here because its interrupts are the same as Milos: dwc_usb3,
-pwr_event, dp_hs_phy_irq, dm_hs_phy_irq and ss_phy_irq. Downstream
-has no hs_phy_irq for it, so the sm8550 block didn't fit.
+> From: Haipeng Lin <jimmie.lin@gmail.com>
+>=20
+> Add a paris-based pin controller driver with EINT support for the
+> MediaTek MT6835 SoC.
+>=20
+> A LLM-generated script was used to convert from MediaTek's downstream
+> MT6835 driver and devicetree in Motorola's kernel-mtk tree [1]. The
+> license and MediaTek attribution are retained from the source.
+>
+> These sources provided the register field tables, pin descriptors, and
+> EINT mappings. Then the following changes were made for upstreaming:
+> - Assign mainline drive groups from each pin's DRV field width:
+>   3-bit fields use DRV_GRP4 (2-16 mA), 2-bit fields on GPIO79-84 use
+>   DRV_GRP2 (2-8 mA), and GPIO159 (no DRV field) uses DRV_FIXED.
+> - Omit PINCTRL_PIN_REG_SR. The vendor table aliases SR to the DIR
+>   range, which would toggle pin direction on slew-rate requests, and
+>   no dedicated slew-rate register table is present.
+> - Omit the vendor-only enhanced-drive (EH) table.
+> - Keep RSEL support on I2C pins GPIO127-146 using raw
+>   MTK_PULL_SET_RSEL_* values (no SI-unit ohm mapping is published).
 
-> Best regards,
-> Krzysztof
-> 
-Best Regards,
-Aditya Choudhury
+A large part of this should go under --- or to the cover letter. This is
+not v2 over vendor driver. You can say something like:
+
+'This driver is based on MediaTek's downstream [1], but uses proper
+drive strength groups, removes broken SR table, *other things*'.
+
+> EINTs 193-212 have no physical pins and carry internal block interrupts
+> (such as EINT 209 for SPMI PMIC requests). Following MT6878, they are
+> represented as pins with a single unnamed function so the common code
+> treats them as virtual GPIOs and skips pin configuration.
+>=20
+> [1] https://github.com/MotorolaMobilityLLC/kernel-mtk/tree/MMI-W1WEOS36.4=
+8-22-3-3-4-9/drivers/pinctrl/mediatek
+>=20
+> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+> ---
+>  drivers/pinctrl/mediatek/Kconfig              |   12 +
+>  drivers/pinctrl/mediatek/Makefile             |    1 +
+>  drivers/pinctrl/mediatek/pinctrl-mt6835.c     |  943 +++++++++++
+>  drivers/pinctrl/mediatek/pinctrl-mtk-mt6835.h | 2135 +++++++++++++++++++=
+++++++
+>  4 files changed, 3091 insertions(+)
+>=20
+> diff --git a/drivers/pinctrl/mediatek/Kconfig b/drivers/pinctrl/mediatek/=
+Kconfig
+> index 912d782fb6a5..71affa550c64 100644
+> --- a/drivers/pinctrl/mediatek/Kconfig
+> +++ b/drivers/pinctrl/mediatek/Kconfig
+> @@ -173,6 +173,18 @@ config PINCTRL_MT6797
+>  =09default ARM64 && ARCH_MEDIATEK
+>  =09select PINCTRL_MTK_PARIS
+>=20
+> +config PINCTRL_MT6835
+> +=09tristate "MediaTek MT6835 pin control"
+> +=09depends on OF
+> +=09depends on ARM64 || COMPILE_TEST
+> +=09default ARM64 && ARCH_MEDIATEK
+> +=09select PINCTRL_MTK_PARIS
+> +=09help
+> +=09  Say yes here to support the pin controller and GPIO driver on
+> +=09  the MediaTek MT6835 SoC, including pin multiplexing, pin
+> +=09  configuration, and EINT interrupt support. If built as a module,
+> +=09  it will be called pinctrl-mt6835.
+> +
+>  config PINCTRL_MT6858
+>  =09tristate "MediaTek MT6858 pin control"
+>  =09depends on OF
+> diff --git a/drivers/pinctrl/mediatek/Makefile b/drivers/pinctrl/mediatek=
+/Makefile
+> index 9982866359af..f25b27035ed3 100644
+> --- a/drivers/pinctrl/mediatek/Makefile
+> +++ b/drivers/pinctrl/mediatek/Makefile
+> @@ -23,6 +23,7 @@ obj-$(CONFIG_PINCTRL_MT6765)=09=09+=3D pinctrl-mt6765.o
+>  obj-$(CONFIG_PINCTRL_MT6779)=09=09+=3D pinctrl-mt6779.o
+>  obj-$(CONFIG_PINCTRL_MT6795)=09=09+=3D pinctrl-mt6795.o
+>  obj-$(CONFIG_PINCTRL_MT6797)=09=09+=3D pinctrl-mt6797.o
+> +obj-$(CONFIG_PINCTRL_MT6835)=09=09+=3D pinctrl-mt6835.o
+>  obj-$(CONFIG_PINCTRL_MT6858)=09=09+=3D pinctrl-mt6858.o
+>  obj-$(CONFIG_PINCTRL_MT6878)=09=09+=3D pinctrl-mt6878.o
+>  obj-$(CONFIG_PINCTRL_MT6893)=09=09+=3D pinctrl-mt6893.o
+> diff --git a/drivers/pinctrl/mediatek/pinctrl-mt6835.c b/drivers/pinctrl/=
+mediatek/pinctrl-mt6835.c
+> new file mode 100644
+> index 000000000000..c40c05abd928
+> --- /dev/null
+> +++ b/drivers/pinctrl/mediatek/pinctrl-mt6835.c
+> @@ -0,0 +1,943 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (C) 2022 MediaTek Inc.
+> + * Author: Will Shiu <Will.Shiu@mediatek.com>
+> + * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
+> + *
+> + * MediaTek MT6835 pin controller.
+> + *
+> + * Register layout from MediaTek's MT6835 vendor driver.
+
+No need to reference downstream drivers.
+
+> The pin
+> + * configuration registers are spread over these bases (reg-names order)=
+:
+> + *   base      0x10005000
+> + *   lm        0x11b10000
+> + *   rb        0x11c40000
+> + *   bl        0x11d10000
+> + *   bm        0x11d30000
+> + *   br        0x11d40000
+> + *   lt        0x11e30000
+> + *   rm        0x11eb0000
+> + *   rt        0x11ec0000
+> + * The i_base argument of PIN_FIELD_BASE() indexes this list.
+> + */
+> +
+
+...
+
+> +static struct platform_driver mt6835_pinctrl_driver =3D {
+> +=09.driver =3D {
+> +=09=09.name =3D "mt6835-pinctrl",
+> +=09=09.of_match_table =3D mt6835_pinctrl_of_match,
+> +=09=09.pm =3D pm_sleep_ptr(&mtk_paris_pinctrl_pm_ops),
+> +=09},
+> +=09.probe =3D mtk_paris_pinctrl_probe,
+> +};
+> +
+> +static int __init mt6835_pinctrl_init(void)
+> +{
+> +=09return platform_driver_register(&mt6835_pinctrl_driver);
+> +}
+> +arch_initcall(mt6835_pinctrl_init);
+
+Perhaps use module_platform_driver like mt8163?
+
+I didn't check the pin or register tables since I can't verify them,
+but from a quick look the rest seems fine.
+
+Best regards,
+Roman
 
