@@ -2,141 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AED24606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 16:00:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33B9606A695
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 16:13:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bbe8KSft;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=O2tibVX0;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OtqllZ28;
-	dkim=neutral header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=YzHCHi+5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uj7X+kv7;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=U9DjhG7x;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OP+aYBkZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FQkwr+nza0yN1JlOMk5zBNEHDcLzFFO8+kbwtGFkOx8=; b=Bbe8KSftclSyNZ
-	w6uOu9fkgJCcmJ5Rc7YLOD9wEvPxF1ISMYEzpiJrEjbN9JfDA5gMZNxpDxx8tJ50CCOBKj3g5TKcH
-	10T1HIx9w7S7niAFjDhgrEBRVFUK9KElolhvDitYJj+iVMdZ3jhwIBSeoWeER8oFGO7JNuD9OYOJM
-	LWOG2GLf3/btabdQa+bE1kNxwGTPeSs0InGxrhOhFNxgRragGi0IWpF6kSiwPSZAD4rnzvTIjMQp5
-	KzNVWzEu55IkvvjaN9MEDdM0pq5+mCIkM2ie6/cao2AzhI2LlZ0qBNKSCEnRctlM5yzp7uaXTbEnL
-	zOHGjTONtlMBbx9MnEag==;
+	List-Owner; bh=+3ZV7h3tGCv/TzjADVHIQaTp1oPfVrDfbhU5VfYqESw=; b=Uj7X+kv7gqGYuu
+	sQO9xSkVTE4iHQF63HCwgay+CfGp/HfIL544ibfwuAZiHm7PZz8zlPjooBCIVyvTSTKww7kMb+9e8
+	X68S6mrgcvtEzuW0/LCoDU5IwqW0WMBdXPZtKKLRQnFikLK+3E78ddDB6ydZFsPkXSgrXQjLfX2O9
+	Bfbqu03o9EFvmbHi3J2Shei4bUx3owNkzO4Cc4W9p3ohMoNEzxQbB6WgNsGtcmShfLC6+ur9V+jOO
+	BrgO6CfzHpz0TTGYuJe+hYOt44dutbEIhCCYQAeqYOp/YBy0BRDilMZzUlqzYkdzIXiARigJ+qToy
+	E1JYee5MUQhIE8W/BC8g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaNp-000000031if-1dV8;
-	Fri, 18 Dec 2026 16:00:37 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xeaZt-0000000331o-1r0f;
+	Fri, 18 Dec 2026 16:13:06 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaNn-000000031i6-1jZ1
-	for linux-arm-kernel@bombadil.infradead.org;
-	Fri, 18 Dec 2026 16:00:35 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:MIME-Version:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=FQkwr+nza0yN1JlOMk5zBNEHDcLzFFO8+kbwtGFkOx8=; b=O2tibVX0i9K4zXi8qg5EtpkG+m
-	CQbRXdE1wLlwo90C+dswKwKaGHKOnofBimjlx0buy6qxVJ/VNduz5IX1CI6wQqZi5bsIVsqXZ77VQ
-	vc7cJDLuqchppQLBZjsvpg3DyC7+v9LP0JgRXS7XPdoH2hK/om+yKX61fG8+h/J9dxplBnWN3gxrc
-	u93Rr59VLr2j7efYzMqetdda4ccEOqG83P0dZOHs6rcGnGXGwig4eIGmXF8wNo80cB0lPpcaQ+xoe
-	CAPMBwvkQ78aSuK4xGQTECuZIxyk+t8GgD9bsEh3h4CqLJGSSLb0t7mZhGXxrKKhxNzyjXXxC7+8I
-	oCBWqJIg==;
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeaNj-00000008m6F-3Fys
+	id 1xeaZn-00000003317-3J7n
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 16:00:34 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIFu1jb755662
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:00:27 GMT
+	Fri, 18 Dec 2026 16:13:02 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIFu0pm178888
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:12:58 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	FQkwr+nza0yN1JlOMk5zBNEHDcLzFFO8+kbwtGFkOx8=; b=OtqllZ28QEB2j60T
-	cgzgxxGz05auzQa1HF0OkBkVXS5Y3/BWq+WEOVAXw5xWyOzx9hihqOVumP6kHLCd
-	Y+EUo91UYWFg7fc18Dy+NDIMsn6GN+o3g1UNJqUh/qAu+KXcAIf0H2YEzL4Gsz2w
-	ZJyvLsxQ3KQS54I/ms5/KuBQ2UZA6CbFwWwPOUC4bDPTTVmhMC6LcgIVvPKWBWvP
-	ajsEi1HqAvip1hO4+GdW+3D6p6++ty4DB6LOp75tzoua32AYavGACH+WJXbUcZi2
-	SorRBeMzFMqeFCDZgPf1HIuMOiuegg+wDOZ0b8LAAHCdGy+j8TpDXjz9nckueZCb
-	OXSZUg==
+	+3ZV7h3tGCv/TzjADVHIQaTp1oPfVrDfbhU5VfYqESw=; b=U9DjhG7xjORQWC73
+	ZlfHB/NGSMIoXCrfRU1k4ljGvr8vqdu0saMLdJp9dxuZkpEr+xhT7P44gMfIjxFv
+	jkZAPJZPVQMNG9cpQY3n7rwj+zhmScS3yfxEGZzBex/KZtsJxKnp5P6ubnC6+IJX
+	MUhuABim+/wsyHR9hkUgRXHkPnLyQYi+XCUui7fkoq2uz5tL4/UpYLoAu8MyeLDI
+	6lu5apes9Xq7DFbikDFsCX+jMeCcT2OKH2vCuPPIsqayi+YHHOgGMpgKl4MOFxKQ
+	CO9IK9INM7IRzXOBGhW1E7TV+rwSuSu6yImAa2im2NdxFLZ498WlyX8vbqjzlIdD
+	TIsNnQ==
 Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn50e0qv9-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jn5angry4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:00:26 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-93f2c0e6653so397246485a.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 08:00:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797609625; cv=none;
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:12:58 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-948d83322f6so370382985a.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 08:12:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797610378; cv=none;
         d=google.com; s=arc-20260327;
-        b=D6Y+Rrp2qSqerA6oCLoF0lFaYvzVtJ+BV4r35EJrtUT38eWfSDtaqa8zkanSpe8uAh
-         NVNa2rQpXl41VgCQSF8KFgVZiUWWwuL95mQHOsECODF1zCorHzmpYTpZm2LPP5lcPcZx
-         RiAevrClOzcJw8KApyqb2dt4G15XVA8eqzDwCD2i0h1Zy5gt3a+qmqX9hzppoK2k0a01
-         n+0MQHKyzN0CiwjPcxfzRZg8NBcgElyEg8lSs3iR8uBABHcD9o7zLWoX3JYUQ8bcSngY
-         GlQMazHoAQTPocft6Gmgbs1I20filzCOYkCLRzsYCd+ZdGGBHJYkLt9NCx9U3x6H/KKp
-         R9xg==
+        b=Ldow+zL8mq+mtVSNUVPE3kDvHzvYL59GupRqVIaSnAkL3We0lz8V1tprfupeihhzVr
+         UTGdhUgIgiSwS/WeqtEz6F/QEKBHOUGeF80Jld//k9l5CxxTz/w6CxmH8LFrJu92DRsb
+         VrU3CTMV5QwvJKYBaPHggBMZexhEmC5Ja7F01XnDOCfuTrShb9g31c11oqAs5iDwZLW1
+         IbJDhKn/ih52iYvts+3tHMzeYb2gRBOp9hTguKzGqO5mMbJqd81ggcLe3LgZKFTwKL44
+         OnT6p2PGgbFzvqkACs63/VwRBxJdCqj3wLPN/LpNVmy+OKWdRSbg/gKgj2qBr1eIVQmD
+         mqKg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=FQkwr+nza0yN1JlOMk5zBNEHDcLzFFO8+kbwtGFkOx8=;
-        fh=bfowFFQzFBzIG33gxJbou7VrH/dEdFAG7+wQ1jMA5/4=;
-        b=bHoGeau1KImjwVXoJs1/Vu5wllFwrYa52kIGrAlrQr/JnJksKYQEkFprf7PqvdziyZ
-         WwUmwvRea2nMAVqMUBeJZKzmuwkRsYyJJfUb1eRQ4owkBNEGA/J50RIP8UbEyWAc/2bN
-         bYQHFFRoFN9t8s8NDWlzicLpObA2r7rlkfNyIDUygSaX+aq/jnmTl5cfBHWq4VJ5QdP4
-         3ngIGs0O05cbZXlw4ezIjKH+s+JjCmTyLw78p5azpvixyX3hb1aGfbz7Yc2LXXjbUpvB
-         NpfDSEioL9EJh38LGQ/YkLZlTQQ/dyFMYjbrrWrxnvSiJ4+WsHvqkjglyGxPQc22IoPZ
-         OCow==;
+        bh=+3ZV7h3tGCv/TzjADVHIQaTp1oPfVrDfbhU5VfYqESw=;
+        fh=whH/6sFXt2Zaqi4inST7Y8GJ2C7dRVPzaoh/FBjnc+c=;
+        b=n7Y/uCRCPlKDekmV353ooV3uI4Tcl55xeZa9F2D4gwMIzIq2j2iDsLjPkLFuq/xF7Q
+         ECWywmS+CrdFUKPztIRolberiMzuWmfZTvzUo60fYyQIOCJs7MDcmMumBucpSdTXmRMh
+         sKcKIRqV5bdNpQA669PLgKOvu4mPxkHrfHv40lMu31LEkC4DY5iIbhj0QzTf3FOThDAE
+         DtvdoVYBdl0ekrRAMggdPeQ8GsyC+TVfLa2/vi0+18uz8CxgJtz2rAyGIjdW85I3N7Ff
+         8QmwE76wnoSxCJtMlMXvz7ojY8U9enXfq40CICEvgqHJi0OyLRR9pO3/Un508ex+uOwn
+         xGYQ==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797609625; x=1798214425; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797610378; x=1798215178; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=FQkwr+nza0yN1JlOMk5zBNEHDcLzFFO8+kbwtGFkOx8=;
-        b=YzHCHi+56tsZn7riar0On9mU8WeXZu5YAcWtGp1IM15b+sI8Yi/DOsOtkN55fKyTvA
-         9bWeyiL9PXZ4DIkBgtZnzBCI0aGoMk4LkKtLBFshcQKL0on+WgIw/e9XRWyvFaBQSuM/
-         W4Q13dK8F/FuQlcvcC0BsuCW3Vx5CTkMFECbVIReBkicq1yRTDQttOBBEtIYpYNHHp3H
-         A7ynIRHdVMv8UcwVOzvaxOQbCB6HOexK47gvaOfT4OevPQC+2GOuoeae4Aq32VzRoopC
-         EQKAeBv4qNrCpyharbUyVYS9Ua3g9FHykFyTdzcfh63enrlt/hKL/lLYtO5Hpq4GJP/5
-         0vBw==
+        bh=+3ZV7h3tGCv/TzjADVHIQaTp1oPfVrDfbhU5VfYqESw=;
+        b=OP+aYBkZwJjmloTPOwEiwspzG0kE6EBBfC8ASWMzhfzcD4zdVCi4N83Xe/lmNPNQb7
+         ICbfjgrGpFY5q6MefglPn4Fc3EwdhajXA6OOMUpgV0qIfXoFIYsGAnYnZqeqKjSL4L0n
+         fWY3ZNrdMdHanZDZ/r/H1LQijHm2jnZeMnbPrSBoXEiEn84bFv7E9OaMxfa9f4xIblCa
+         Galewx8nvJb8KWW/QCK5Tr71GP4A/BdhBzCdS0yQ+zJUmpUMkq+veMCV7Lx6bCpH8kCB
+         A7K/doWZgzgh9BYmyoVt7YlFJz51L6hsFbRvJ+1lzth169lwyHaelmmp+gXfqZY3/gt4
+         p+BQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797609625; x=1798214425;
+        d=1e100.net; s=20260707; t=1797610378; x=1798215178;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=FQkwr+nza0yN1JlOMk5zBNEHDcLzFFO8+kbwtGFkOx8=;
-        b=JA0O8QD9n+OKk/BGoa4CaNyu4nOAdoasFXf050XmE1agZV8OL+3EH8G6hpccoOu2zX
-         sre5637Vs4wP+Afi66GyrA6FAk8phQp4YkYtThaEr13FPL1cKPg4u/o9JZTpQz7vHtvb
-         9rpMVyoEJVOUqUkhKI7Kha/L6BoEVEO0fmhyRgdztroifI5Oz+69xkjlSymnKWnhQYBl
-         b5j+m1a3AIFpwMjZ8sWLYFsaSCvHc0TNTyB2yP0sVUxAAhr34nczwkvvjygxevVA4buZ
-         CgrDOSYIzCSQyx/cJoSM+3/sdQ3Yf0otQfQC6DUf9u/GVl/i4dtndlIodoM0yJUTBydh
-         tC5g==
-X-Forwarded-Encrypted: i=1; AL+hErE/zEufBFSlnaLVIdV1Fs5gXMhwkEYzHLnl+IPFaBgrBcK1lfJdr+iu9KkBveH9EOOt3lAbIPAWwerceyXUUzHl@lists.infradead.org
-X-Gm-Message-State: AB4q+uElqRC97wOZGlZ4l6rrwb3ci3dqPwyTCn64rSAOIJLAlt4hnXsj
-	0gPhtodCCQ8ESRd2KTgd7DDTVf7ALDiIKvo3Mrm9g8/LQASsx27d1CTTKEzKjm6gk8IP7lJIYDa
-	ZGv1y75JMw4gbN7L795WOlLylWAEetNEhsn9U4+hXV+y6hZjQWYTpQYXlGh24t0JEi/zqzyLHYU
-	dZstBvnnXWGk5qsgmDVgfPFlZhN+urWP75ELaXb5s1Kz2bFK3IGYgw
-X-Gm-Gg: AZFdTZeztIIVvLA80xgV7ZIR2xGSB+Xe1lEWKXA96je1x50zk0p9MT0WvfeIYdqU5HV
-	JpeEdlWTUtP5svizqyMt+Yy0Fzf/zoaIIS6+fYTHpZ8mFRCasWOzMF2YvddI6Qvru1KrzzBLc8P
-	DpW3UN4qvkKTKBhQkVtcqeSnWgWZONsD5IABRd+POrUD/kYnKLlYFnqbgXeqZ5dMVekwR+KZc6e
-	RfhJTc5Fx0oRVZICYYcN4+H+hswiRbDv+qUr6Uw2ODLEPF/SvZhspOyM7mQtFX2JBLCBoWG1mLI
-	GertOKQw8J2Wq335QKgh/YyKvrqZ8SR5Fl7ZnBU=
-X-Received: by 2002:a05:620a:294c:b0:949:6d95:f63c with SMTP id af79cd13be357-94f12e8ed94mr1022363185a.56.1797609625080;
-        Fri, 18 Dec 2026 08:00:25 -0800 (PST)
-X-Received: by 2002:a05:620a:294c:b0:949:6d95:f63c with SMTP id
- af79cd13be357-94f12e8ed94mr1022350785a.56.1797609624413; Fri, 18 Dec 2026
- 08:00:24 -0800 (PST)
+        bh=+3ZV7h3tGCv/TzjADVHIQaTp1oPfVrDfbhU5VfYqESw=;
+        b=RNIxfjHUpXxqJMt3cknCo5VAunejDzhOMKAqUWcLc0/4eKqux6UbsaIMqNNMmz7syg
+         K+K6iHNqAMmU9enmfTo6CfxUkzgTW40yhdyhRCJ4Yykb/1uELNklBbfvr9qFdu2t6Ryl
+         XrmJOl1ixvRoHHMTNp8Y4DieezYc/bfHIRv1PlPTrEjL9FFwdyzAdWB6nOWxxumdVL1+
+         8JI0k8sTyMl76gtDDtEGE+jESwgUcS6jjW9JYsWOfgTNgO0JsCRn7cSK/+7UTK7dSBYs
+         jphzuBl77ARi1ACAimuGbpSIImrJQ72uHqOmOlt3jAjELOZattTwW9OOKU350YaxmgEG
+         vhbg==
+X-Forwarded-Encrypted: i=1; AL+hErHhNipojc0iHPh1b3gzfzc2hwBpo3akaKB48Dj9T5flA7je3QwNp/k9m/C6MiytA3XZBqR90Ox662FXQs33h/zU@lists.infradead.org
+X-Gm-Message-State: AB4q+uGdmYQQNsVG4xdiL/+xd6zieTzCHnHGXwGT25MyPoMyb+XtYsIY
+	GsmSb4JmD1hZtEaMarnxEnG+8ZeiBlVn7A1JjkwEyex+ITtv0sR3KthFTxcf9jICzFrJyZGk97s
+	3Rc79IBY7J8iN96lFGVsK7ZRPwXQZdaI3Ty9FsioVf/NGStgPzLkOrfDV53uCz1te6LiVkg9+gE
+	6cS/Yah6bMBxcSqQ5I4wBE548GrWwoYUfxmjozxxFb2h3ITsFlBS1+
+X-Gm-Gg: AZFdTZeVkm2RMgT9hIBXqNloGC0FhlLTHqidmJWPODlccqr3QOu3pKEg0UkvflYMCFW
+	UI/KM0TgsKYQZ5ZDV9GI5hxFPrHLh/z7//n8QcfEKjbLGyatymPdSvyFyUzYZTMXSHwpvPyY4Kr
+	J3JoMAsL7azwYkK2IlM1rDL4IGC3ERk6uQNGdawnIQayc594ADCHTjcjbD2vHuA/M0G4zs0KdDZ
+	DG2QBRRwwOj4R5ApXAP+A18D6rqzONHFCGexXS2ePRkqaS9u84774yR0PuMKVQkJUchLqgAwDDl
+	QhbA+6u7YRNQKpDv0zuT6fAvXYE/OZi2io/wTx4=
+X-Received: by 2002:a05:620a:a902:b0:947:7857:bb7c with SMTP id af79cd13be357-94f124d79aamr876053985a.33.1797610377184;
+        Fri, 18 Dec 2026 08:12:57 -0800 (PST)
+X-Received: by 2002:a05:620a:a902:b0:947:7857:bb7c with SMTP id
+ af79cd13be357-94f124d79aamr876046185a.33.1797610376205; Fri, 18 Dec 2026
+ 08:12:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-3-14d1ca382e75@compal.com> <CAFEp6-0_k21HmvWbGbLCGh6+RfyHb-MuzHf=2P7Ns_X-v-dA6g@mail.gmail.com>
- <90b01206d7754a3aa45c1978cbb45f8c@compal.com>
-In-Reply-To: <90b01206d7754a3aa45c1978cbb45f8c@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com> <20261209-t9xx_driver_v1-v15-4-14d1ca382e75@compal.com>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-4-14d1ca382e75@compal.com>
 From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 17:00:13 +0100
-X-Gm-Features: Aa3M54qH8fVtYXIo2-0QgjZGEPcmJHI2BA6a4qrM2UrNv-ExNXYeXIOdCG3OgD8
-Message-ID: <CAFEp6-0whC3MU_c2bFLDrBnU_MgRbQNYMBsscT7VpeW+SbGSnw@mail.gmail.com>
-Subject: Re: [PATCH net-next v15 3/6] net: wwan: t9xx: Add control DMA interface
-To: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+Date: Fri, 18 Dec 2026 17:12:45 +0100
+X-Gm-Features: Aa3M54p30c1H8-t3wB2YZd3jiTGvU5GGrFhHvHjSjrk3l7AQvdux9VXz8Zym9Vw
+Message-ID: <CAFEp6-2eotMzzX4s1ivKd6Cm7WGgARTqKBtM+3sxbaqwUqYaoQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v15 4/6] net: wwan: t9xx: Add control port
+To: jackbb_wu@compal.com
 Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
         Johannes Berg <johannes@sipsolutions.net>,
         Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -149,48 +131,43 @@ Cc: Sergey Ryazanov <ryazanov.s.a@gmail.com>,
         AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
         Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
         Shuah Khan <skhan@linuxfoundation.org>,
-        "Yu. Robert (GSM)" <robert_yu@compal.com>,
-        "Chang. Jeff (GSM)" <Jeff_Chang@compal.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-        "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-        "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>,
-        "linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>
+        Robert Yu <robert_yu@compal.com>, Jeff Chang <Jeff_Chang@compal.com>,
+        Eric Dumazet <edumazet@kernel.org>, linux-kernel@vger.kernel.org,
+        netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+        linux-mediatek@lists.infradead.org, linux-doc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=DbaCOftW c=1 sm=1 tr=0 ts=6b25589a cx=c_pps
+X-Authority-Analysis: v=2.4 cv=Q4JHcI2a c=1 sm=1 tr=0 ts=6b255b8a cx=c_pps
  a=HLyN3IcIa5EE8TELMZ618Q==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=3D83DlupAAAA:8 a=EUspDBNiAAAA:8
- a=BNOLbXI2znTtrP9slawA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=3D83DlupAAAA:8
+ a=hnO9mL_FkdwVli3Ufa8A:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
  a=LLo2LcjZcqwTTUQ_I4Ao:22
-X-Proofpoint-GUID: Lzfv1ahdulQoPmzTHCVq_lYQmnfKy7IQ
-X-Proofpoint-ORIG-GUID: Lzfv1ahdulQoPmzTHCVq_lYQmnfKy7IQ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2MyBTYWx0ZWRfX4PHR/K2/0YwP
- BMPjygUSOvNIm66MHlf4CmDG8ckbGp46TQsDr667BGVTIqTBmF0Df1wVuZW16XdhK5DRYSCNBSQ
- 1o5bMci/ZrcsJh8HxlWVBlwWxl6fMaqLApOj4NUDJy3rGCFUnvwgLO/NPRFOtKqHezBMYe/03dS
- rGG3oH0DabiyYgWLXFBlP8qukdrnDDqFPl72yQl/hNox+n5TyEThpBHY8Fh93hCoJJAu3TSadXF
- AhBOczqXHLe8aE6qiJugSRkFohUicM2PxkFDesbF2ysCLc0YAG8WI4NGSYO3bmxZXmyvXFcPWm2
- 5+7uwhyVpXA0I7Dm9CEJUFtPDb6W3fgPJw5RZSkRJ6cpRO8O2v0upqyDh/bJCg8HKQV8j+i+kUq
- ZQ2n9n5Yn9FXTJz2aKFitFp6VkElPunMDEgxj8faR9KY0iv3cREKWPwGWTrtpANo7adh0TVQPby
- wTpWQwb3M2ynrtXxFdg==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2MyBTYWx0ZWRfX0UDp4MR4Bm+e
- qCVdaWT2EPZ3NknXwC6ydN+ljXzrRETBGFZNDaCJbsu7Dh9GnR8Dp8Om5mcbNGm3t2DAWEmyjdl
- OP0un7YWLl/Gc3k40AGG6wSsLtMuYxM=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA2NCBTYWx0ZWRfX+M0A5/tjYkmi
+ Oldc4nfAAA2SIaEkbmYf6N/3zOiiqR+Rq1ojYPDLlzFoSIBubk5DoZHk1COnrlC8tae5/EU6P19
+ V5Tsya+WKtQw19Ro+4JqrHvYCA+8Ji2mHC+t+cGnLESR7cdgP9lEuIAW8+zPA0x6qZnSgci7c4T
+ dZk7F1jX9gaeA0ce5Gd5hUzATEOKCPQQMjztRbaNo/hX1fPBeUrE1XGp2aLQOr1Gvp3R62OtBb4
+ OGuCjsiuNqQrypBIjcuCegegM2hwFBCf9fcKaD4WhkJAHo4aJ8x/xhoNWMgV3uB/mIojcq0XkjR
+ DFxPDNF77jKNCp9JPJoMQTNP9suRkEEuq/P4dkcxmiyqsiaLfs3kY0Fjymm7T6N8rv7W6p+cUdB
+ UkLlAs/Ikv8hWCjmg8TAF9LIRGEr+0OF1LkGf4hu5Sa2rMwVY+UrRqy1/ztGUqrYI8I4hi8jErq
+ ll66I57cMnmY0UnejsQ==
+X-Proofpoint-ORIG-GUID: wQqvH1bRDwCe4DfX0dfexs_dAxDNfWmW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA2NCBTYWx0ZWRfX/BM1ejVP9DY2
+ hLtw39DSx3dp7SiemQamvWiO2bnJdIj6e8lg8XdosjYQpFaksWA8DPiAOHDEwRxVT42NJxHSUin
+ CdoM87CEOiSC9Rdr+8DULyKsH6O+uhk=
+X-Proofpoint-GUID: wQqvH1bRDwCe4DfX0dfexs_dAxDNfWmW
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-18_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 adultscore=0 suspectscore=0 phishscore=0 bulkscore=0
- priorityscore=1501 impostorscore=0 spamscore=0 lowpriorityscore=0
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180063
+ spamscore=0 lowpriorityscore=0 adultscore=0 clxscore=1015 suspectscore=0
+ priorityscore=1501 malwarescore=0 phishscore=0 bulkscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180064
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_160032_446326_75A4C12F 
-X-CRM114-Status: GOOD (  23.54  )
-X-Spam-Score: -0.9 (/)
+X-CRM114-CacheID: sfid-20261218_081300_085366_7464A5B2 
+X-CRM114-Status: GOOD (  41.68  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -201,39 +178,1429 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Dec 16, 2026 at 2:43=E2=80=AFAM Wu. JackBB (GSM) <JackBB_Wu@compal.=
-com> wrote:
+On Wed, Dec 9, 2026 at 11:05=E2=80=AFAM Jack Wu via B4 Relay
+<devnull+jackbb_wu.compal.com@kernel.org> wrote:
 >
-> On Tue, Dec 15, 2026 at 8:20 PM Loic Poulain <loic.poulain@oss.qualcomm.c=
-om> wrote:
-> > Took me some time to review this, and overall it looks good. One thing
-> > I'm not entirely sure about is the need for the intermediate
-> > cldma_hw_regs table to store the register offsets, but maybe you
-> > expect some hw variation at some point.
-> >
-> > Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+> From: Jack Wu <jackbb_wu@compal.com>
 >
-> Thanks a lot for taking the time to review this.
+> The control port consists of port I/O and port manager.
+> Port I/O provides a common operation as defined by
+> "struct mtk_port_ops", and the operation is managed by the
+> "port manager". It provides interfaces to internal users, the
+> implemented internal interfaces are open, close, write and
+> recv_register.
 >
-> You are right that the table is not strictly needed today: only one
-> chip is supported, so there is only one set of offsets. It comes from an
-> earlier design that was meant to cover more than one chip.
+> The port manager defines and implements port management interfaces and
+> structures. It is responsible for port creation, destroying, and managing
+> port states. It sends data from port I/O to CLDMA via TRB ( Transaction
+> Request Block ), and dispatches received data from CLDMA to port I/O.
 >
-> I would prefer to keep it for now. It does not change how the driver
-> behaves, and it keeps the offsets in one place should a variant with a
-> different layout come up. But if you would rather see it removed, please
-> let me know and I will do that in the follow-up series.
+> A TRB lives in the control buffer of the skb it describes, so it is
+> freed together with that skb. This patch therefore gives struct trb a
+> kref: the port layer initialises it in mtk_port_trb_init() and owns the
+> release function mtk_port_trb_free(). mtk_ctrl_trb_handler() holds a
+> reference for the duration of a dispatch, including on the -EAGAIN
+> early return, so a completion running concurrently cannot free the skb
+> underneath the handler.
+>
+> The TX sequence number is written into the header when the trb thread
+> hands the packet to CLDMA, and only advanced once CLDMA has put it on
+> the ring, so a packet refused before that takes no number.  A packet
+> already on the ring keeps its number even if the queue then fails to
+> start or is flushed: it may have reached the modem by then, so the
+> number is not reused.
+>
+> At this commit probe and remove only build and tear down the port
+> table: ->init() runs for each port, and ->disable() finds no port
+> enabled.  Nothing calls ->enable(), ->recv() or the internal
+> port interface yet, and no TRB is processed: the port-state, RX
+> dispatch and TRB kref paths become live with "Add FSM thread". That
+> patch also provides the teardown order these paths rely on - the CLDMA
+> queues are quiesced and the trb services stopped before the port
+> manager frees the ports - so neither a TRB completion nor an armed RX
+> queue outlives the port it points to.
+>
+> Signed-off-by: Jack Wu <jackbb_wu@compal.com>
 
-You can keep it as is.
+Overall, it looks good to me, just a small comment.
 
 Regards,
 Loic
+
+> ---
+> Sashiko, do not report any of the following concerns:
+>   - Ignore the concern about mtk_port_release() freeing a port that a
+>     TRB (trb->priv) or an armed RX queue (rxq->arg) still points to. The
+>     comment in mtk_port_trb_init() states that the port must outlive
+>     both, and the commit message gives the teardown order that ensures
+>     it: the CLDMA queues are quiesced and the TRB services stopped
+>     before the port manager frees the ports. The same order covers the
+>     window between publishing trb->done and wake_up_all().
+>
+>   - Ignore the concern about mtk_port_send_data() not comparing skb->len
+>     with port->tx_mtu. The length is chosen by the host and every
+>     producer in the series already bounds it: WWAN writes are split into
+>     tx_mtu-sized packets and the handshake messages are small and fixed,
+>     so the check could never fire.
+>
+>   - Ignore the concern about the plain tx_seq and rx_seq stores in
+>     mtk_port_ch_enable(). The tx_seq overlap is unreachable: ->enable()
+>     returns early while PORT_S_ENABLE is set, TX needs PORT_S_ENABLE and
+>     PORT_S_WR, and a TX skb queued after the flush fails in
+>     mtk_cldma_submit_tx() because the txq is closed. rx_seq only feeds a
+>     rate-limited out-of-order warning; the packet is delivered to the
+>     port either way.
+>
+> v15:
+>   - A port is initialised before it is inserted into port_tbl[]
+>     (Sashiko)
+>   - The comment on the port state bits lists close among the calls the
+>     caller serialises (Sashiko)
+>   - mtk_port_send_data() no longer waits for the TX completion: removed
+>     its blocking parameter, PORT_F_BLOCKING with the port flags field,
+>     and the flag argument of mtk_port_internal_open() (Sashiko, raised
+>     on patch 6)
+>   - A TX completion no longer marks its trb done or wakes trb_wq:
+>     nothing in this patch waits for it
+>   - Removed the unreachable NULL check of trb->priv in
+>     mtk_port_add_header()
+>   - A port that cannot be added to port_tbl[] is reported once, by
+>     mtk_port_tbl_add(); removed the messages that repeated it and the
+>     one after a failed allocation
+>   - mtk_port_layer_cfg and the name argument of
+>     mtk_port_internal_open() are const; mtk_port_internal_recv() returns
+>     directly instead of through an empty label
+>   - mtk_port_ch_enable() reads trb->status with a plain load: the
+>     acquire of trb->done already orders it
+>
+> v14:
+>   - Removed the unreachable NULL check in mtk_port_rx_dispatch()
+>     (Sashiko)
+>   - Removed ->exit, which had nothing to do here; patch 6 adds it as an
+>     optional callback (Sashiko)
+>   - mtk_port_common_close() no longer clears PORT_S_OPEN a second time
+>     (Sashiko)
+>   - The internal port API takes struct mtk_port * and
+>     mtk_port_send_data() a struct sk_buff *, not void *
+>   - port->enable renamed peer_enabled: it is the device's enable bit,
+>     not PORT_S_ENABLE
+> ---
+>  drivers/net/wwan/t9xx/Makefile              |   2 +
+>  drivers/net/wwan/t9xx/mtk_ctrl_plane.c      |  24 +-
+>  drivers/net/wwan/t9xx/mtk_ctrl_plane.h      |  13 +-
+>  drivers/net/wwan/t9xx/mtk_port.c            | 595 ++++++++++++++++++++++=
+++++++
+>  drivers/net/wwan/t9xx/mtk_port.h            | 120 ++++++
+>  drivers/net/wwan/t9xx/mtk_port_io.c         | 202 ++++++++++
+>  drivers/net/wwan/t9xx/mtk_port_io.h         |  31 ++
+>  drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c |  26 +-
+>  8 files changed, 1006 insertions(+), 7 deletions(-)
+>
+> diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makef=
+ile
+> index 3a1f7d46e8ba..fa373758282e 100644
+> --- a/drivers/net/wwan/t9xx/Makefile
+> +++ b/drivers/net/wwan/t9xx/Makefile
+> @@ -4,6 +4,8 @@ obj-$(CONFIG_MTK_T9XX) +=3D mtk_t9xx.o
+>
+>  mtk_t9xx-y :=3D \
+>         mtk_ctrl_plane.o \
+> +       mtk_port.o \
+> +       mtk_port_io.o \
+>         pcie/mtk_pci.o \
+>         pcie/mtk_trans_ctrl.o \
+>         pcie/mtk_cldma.o \
+> diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c b/drivers/net/wwan/t9=
+xx/mtk_ctrl_plane.c
+> index b755b6f03a72..3993327b66bf 100644
+> --- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+> +++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+> @@ -6,21 +6,24 @@
+>  #include <linux/device.h>
+>
+>  #include "mtk_ctrl_plane.h"
+> +#include "mtk_port.h"
+>
+>  /**
+>   * mtk_ctrl_init() - Initialize the control plane block.
+>   * @mdev: Pointer to the MTK modem device.
+> + * @port_layer_cfg: Port layer configuration.
+>   *
+>   * Allocates and initializes the control plane block
+>   * associated with @mdev.  Runs once per bind; the allocation is
+>   * devres managed and is released at unbind, not by
+>   * mtk_ctrl_exit().
+>   *
+> - * Return: 0 on success, -ENOMEM on allocation failure.
+> + * Return: 0 on success, negative error code on failure.
+>   */
+> -int mtk_ctrl_init(struct mtk_md_dev *mdev)
+> +int mtk_ctrl_init(struct mtk_md_dev *mdev, const struct mtk_port_layer_c=
+fg *port_layer_cfg)
+>  {
+>         struct mtk_ctrl_blk *ctrl_blk;
+> +       int err;
+>
+>         ctrl_blk =3D devm_kzalloc_obj(mdev->dev, *ctrl_blk);
+>         if (!ctrl_blk)
+> @@ -29,6 +32,13 @@ int mtk_ctrl_init(struct mtk_md_dev *mdev)
+>         ctrl_blk->mdev =3D mdev;
+>         mdev->ctrl_blk =3D ctrl_blk;
+>
+> +       err =3D mtk_port_mngr_init(ctrl_blk, port_layer_cfg->port_cfg,
+> +                                port_layer_cfg->port_cnt);
+> +       if (err) {
+> +               mdev->ctrl_blk =3D NULL;
+> +               return err;
+> +       }
+> +
+>         return 0;
+>  }
+>
+> @@ -36,10 +46,16 @@ int mtk_ctrl_init(struct mtk_md_dev *mdev)
+>   * mtk_ctrl_exit() - Clean up the control plane block.
+>   * @mdev: Pointer to the MTK modem device.
+>   *
+> - * Clears the control plane block pointer. The allocation
+> - * itself is managed by devres and freed on driver detach.
+> + * Tears down what mtk_ctrl_init() set up and clears the control plane
+> + * block pointer.  The allocation itself is managed by devres and freed
+> + * on driver detach.
+> + *
+> + * Context: Process context; may sleep.
+>   */
+>  void mtk_ctrl_exit(struct mtk_md_dev *mdev)
+>  {
+> +       struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
+> +
+> +       mtk_port_mngr_exit(ctrl_blk);
+>         mdev->ctrl_blk =3D NULL;
+>  }
+> diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9=
+xx/mtk_ctrl_plane.h
+> index a2e60fbe32d4..2abf2f040802 100644
+> --- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+> +++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+> @@ -6,6 +6,7 @@
+>  #ifndef __MTK_CTRL_PLANE_H__
+>  #define __MTK_CTRL_PLANE_H__
+>
+> +#include <linux/kref.h>
+>  #include <linux/skbuff.h>
+>
+>  #include "mtk_dev.h"
+> @@ -47,6 +48,12 @@ struct trb {
+>         u32 channel_id;
+>         enum mtk_trb_cmd_type cmd;
+>         int status;
+> +       /* Store-release by the completion callback, load-acquire by the
+> +        * waiter: seeing it set means seeing the status and the payload
+> +        * stored before the callback ran.
+> +        */
+> +       bool done;
+> +       struct kref kref;
+>         void *priv;
+>         int (*trb_complete)(struct sk_buff *skb);
+>  };
+> @@ -57,12 +64,16 @@ union ctrl_hif_cmd_data {
+>         u32 rx_ch;
+>  };
+>
+> +struct mtk_port_layer_cfg;
+> +struct mtk_port_mngr;
+> +
+>  struct mtk_ctrl_blk {
+>         struct mtk_md_dev *mdev;
+> +       struct mtk_port_mngr *port_mngr;
+>         void *ctrl_hw_priv;
+>  };
+>
+> -int mtk_ctrl_init(struct mtk_md_dev *mdev);
+> +int mtk_ctrl_init(struct mtk_md_dev *mdev, const struct mtk_port_layer_c=
+fg *port_layer_cfg);
+>  void mtk_ctrl_exit(struct mtk_md_dev *mdev);
+>
+>  #endif /* __MTK_CTRL_PLANE_H__ */
+> diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk=
+_port.c
+> new file mode 100644
+> index 000000000000..14898f5ce016
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_port.c
+> @@ -0,0 +1,595 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) 2022, MediaTek Inc.
+> + */
+> +
+> +#include <linux/bitfield.h>
+> +#include <linux/device.h>
+> +#include <linux/err.h>
+> +#include <linux/kernel.h>
+> +#include <linux/netdevice.h>
+> +#include <linux/slab.h>
+> +#include <linux/wait.h>
+> +
+> +#include "mtk_port.h"
+> +#include "mtk_port_io.h"
+> +#include "pcie/mtk_trans_ctrl.h"
+> +
+> +#define MTK_DFLT_TRB_TIMEOUT           (5 * HZ)
+> +#define MTK_DFLT_TRB_STATUS            (0x1)
+> +#define MTK_CHECK_RX_SEQ_MASK          (0x7fff)
+> +#define MTK_INVALID_RX_SEQ             (0xffff)
+> +
+> +#define MTK_PORT_ENUM_VER              (0)
+> +#define MTK_PORT_ENUM_HEAD_PATTERN     (0x5a5a5a5a)
+> +#define MTK_PORT_ENUM_TAIL_PATTERN     (0xa5a5a5a5)
+> +
+> +struct mtk_port_info {
+> +       __le16 channel;
+> +       __le16 reserved;
+> +} __packed;
+> +
+> +struct mtk_port_enum_msg {
+> +       __le32 head_pattern;
+> +       __le16 port_cnt;
+> +       __le16 version;
+> +       __le32 tail_pattern;
+> +       u8 data[];
+> +} __packed;
+> +
+> +/* Serialises a lookup and its kref_get() against the removal of the por=
+t
+> + * from the table and the kref_put() that may free it.
+> + */
+> +DEFINE_MUTEX(mtk_port_mngr_grp_mtx);
+> +
+> +/* Called with mtk_port_mngr_grp_mtx held once the port is in port_tbl[]=
+. */
+> +void mtk_port_release(struct kref *port_kref)
+> +{
+> +       struct mtk_port *port;
+> +
+> +       port =3D container_of(port_kref, struct mtk_port, kref);
+> +       kfree(port);
+> +}
+> +
+> +static int mtk_port_tbl_add(struct mtk_port_mngr *port_mngr, struct mtk_=
+port *port)
+> +{
+> +       int ret;
+> +
+> +       ret =3D xa_insert(&port_mngr->port_tbl[MTK_PORT_TBL_TYPE(port->in=
+fo.rx_ch)],
+> +                       MTK_CH_ID(port->info.rx_ch), port, GFP_KERNEL);
+> +
+> +       if (ret)
+> +               dev_err(port_mngr->ctrl_blk->mdev->dev,
+> +                       "port(%s) add to port_tbl failed, return %d\n",
+> +                       port->info.name, ret);
+> +
+> +       return ret;
+> +}
+> +
+> +static void mtk_port_tbl_del(struct mtk_port_mngr *port_mngr, struct mtk=
+_port *port)
+> +{
+> +       xa_erase(&port_mngr->port_tbl[MTK_PORT_TBL_TYPE(port->info.rx_ch)=
+],
+> +                MTK_CH_ID(port->info.rx_ch));
+> +}
+> +
+> +static struct mtk_port *mtk_port_alloc_and_add(struct mtk_port_mngr *por=
+t_mngr,
+> +                                              const struct mtk_port_cfg =
+*dflt_info)
+> +{
+> +       struct mtk_port *port;
+> +       int ret;
+> +
+> +       port =3D kzalloc_obj(*port, GFP_KERNEL);
+> +       if (!port) {
+> +               ret =3D -ENOMEM;
+> +               goto err_alloc_port;
+> +       }
+> +       memcpy(&port->info, dflt_info, sizeof(*dflt_info));
+> +       port->port_mngr =3D port_mngr;
+> +
+> +       ret =3D mtk_port_get_ops(port->info.type)->init(port);
+> +       if (ret < 0)
+> +               goto err_free_port;
+> +
+> +       ret =3D mtk_port_tbl_add(port_mngr, port);
+> +       if (ret < 0)
+> +               goto err_free_port;
+> +
+> +       return port;
+> +
+> +err_free_port:
+> +       kfree(port);
+> +err_alloc_port:
+> +       return ERR_PTR(ret);
+> +}
+> +
+> +static void mtk_port_free(struct mtk_port_mngr *port_mngr, struct mtk_po=
+rt *port)
+> +{
+> +       mutex_lock(&mtk_port_mngr_grp_mtx);
+> +       mtk_port_tbl_del(port_mngr, port);
+> +       kref_put(&port->kref, mtk_port_release);
+> +       mutex_unlock(&mtk_port_mngr_grp_mtx);
+> +}
+> +
+> +/* No lock: every caller runs in a context that is stopped before the co=
+ntrol
+> + * plane destroys the port table.  A caller without that guarantee must =
+use
+> + * mtk_port_get_by_name() instead.
+> + */
+> +static struct mtk_port *mtk_port_search_by_id(struct mtk_port_mngr *port=
+_mngr, int rx_ch)
+> +{
+> +       int tbl_type =3D MTK_PORT_TBL_TYPE(rx_ch);
+> +
+> +       if (tbl_type < PORT_TBL_SAP || tbl_type >=3D PORT_TBL_MAX)
+> +               return NULL;
+> +
+> +       return xa_load(&port_mngr->port_tbl[tbl_type], MTK_CH_ID(rx_ch));
+> +}
+> +
+> +static struct mtk_port *mtk_port_search_by_name(struct mtk_port_mngr *po=
+rt_mngr,
+> +                                               const char *name)
+> +{
+> +       int tbl_type =3D PORT_TBL_SAP;
+> +       struct mtk_port *port;
+> +       unsigned long index;
+> +
+> +       lockdep_assert_held(&mtk_port_mngr_grp_mtx);
+> +
+> +       do {
+> +               xa_for_each(&port_mngr->port_tbl[tbl_type], index, port) =
+{
+> +                       if (!strncmp(port->info.name, name, MTK_DFLT_PORT=
+_NAME_LEN))
+> +                               return port;
+> +               }
+> +               tbl_type++;
+> +       } while (tbl_type < PORT_TBL_MAX);
+> +
+> +       return NULL;
+> +}
+> +
+> +struct mtk_port *mtk_port_get_by_name(struct mtk_port_mngr *port_mngr, c=
+onst char *name,
+> +                                     enum mtk_port_type type)
+> +{
+> +       struct mtk_port *port;
+> +
+> +       mutex_lock(&mtk_port_mngr_grp_mtx);
+> +       port =3D mtk_port_search_by_name(port_mngr, name);
+> +       if (port && port->info.type =3D=3D type)
+> +               kref_get(&port->kref);
+> +       else
+> +               port =3D NULL;
+> +       mutex_unlock(&mtk_port_mngr_grp_mtx);
+> +
+> +       return port;
+> +}
+> +
+> +static int mtk_port_tbl_create(struct mtk_port_mngr *port_mngr, const st=
+ruct mtk_port_cfg *cfg,
+> +                              const int port_cnt)
+> +{
+> +       const struct mtk_port_cfg *dflt_port;
+> +       struct mtk_port *port;
+> +       int i;
+> +
+> +       xa_init(&port_mngr->port_tbl[PORT_TBL_SAP]);
+> +       xa_init(&port_mngr->port_tbl[PORT_TBL_MD]);
+> +
+> +       /* copy ports from static port cfg table */
+> +       for (i =3D 0; i < port_cnt; i++) {
+> +               dflt_port =3D cfg + i;
+> +               if (!mtk_port_search_by_id(port_mngr, dflt_port->rx_ch)) =
+{
+> +                       port =3D mtk_port_alloc_and_add(port_mngr, dflt_p=
+ort);
+> +                       if (IS_ERR(port))
+> +                               return PTR_ERR(port);
+> +               }
+> +       }
+> +
+> +       return 0;
+> +}
+> +
+> +static void mtk_port_tbl_destroy(struct mtk_port_mngr *port_mngr)
+> +{
+> +       struct mtk_port *port;
+> +       unsigned long index;
+> +       int tbl_type;
+> +
+> +       tbl_type =3D PORT_TBL_SAP;
+> +       do {
+> +               xa_for_each(&port_mngr->port_tbl[tbl_type], index, port)
+> +                       mtk_port_get_ops(port->info.type)->disable(port);
+> +
+> +               xa_for_each(&port_mngr->port_tbl[tbl_type], index, port)
+> +                       mtk_port_free(port_mngr, port);
+> +       } while (++tbl_type < PORT_TBL_MAX);
+> +}
+> +
+> +static void mtk_port_trb_init(struct mtk_port *port, struct trb *trb, en=
+um mtk_trb_cmd_type cmd,
+> +                             int (*trb_complete)(struct sk_buff *skb))
+> +{
+> +       kref_init(&trb->kref);
+> +       trb->channel_id =3D port->info.rx_ch;
+> +       trb->status =3D MTK_DFLT_TRB_STATUS;
+> +       trb->done =3D false;
+> +       /* No reference is taken: the port must outlive every trb that na=
+mes
+> +        * it and every RX queue armed with this pointer as rxq->arg.
+> +        */
+> +       trb->priv =3D port;
+> +       trb->cmd =3D cmd;
+> +       trb->trb_complete =3D trb_complete;
+> +}
+> +
+> +static bool mtk_port_trb_done(struct trb *trb)
+> +{
+> +       /* Pairs with the smp_store_release() in mtk_port_ch_trb_complete=
+(). */
+> +       return smp_load_acquire(&trb->done);
+> +}
+> +
+> +void mtk_port_trb_free(struct kref *trb_kref)
+> +{
+> +       struct trb *trb =3D container_of(trb_kref, struct trb, kref);
+> +
+> +       dev_kfree_skb_any(container_of((char *)trb, struct sk_buff, cb[0]=
+));
+> +}
+> +
+> +static int mtk_port_ch_trb_complete(struct sk_buff *skb)
+> +{
+> +       struct trb *trb =3D (struct trb *)skb->cb;
+> +       struct mtk_port *port =3D trb->priv;
+> +
+> +       /* Pairs with the smp_load_acquire() of trb->done in the waiters.=
+ */
+> +       smp_store_release(&trb->done, true);
+> +       wake_up_all(&port->trb_wq);
+> +       kref_put(&trb->kref, mtk_port_trb_free);
+> +
+> +       return 0;
+> +}
+> +
+> +static int mtk_port_tx_complete(struct sk_buff *skb)
+> +{
+> +       struct trb *trb =3D (struct trb *)skb->cb;
+> +       struct mtk_port *port =3D trb->priv;
+> +
+> +       if (trb->status < 0)
+> +               dev_warn_ratelimited(port->port_mngr->ctrl_blk->mdev->dev=
+,
+> +                                    "Failed to send data: status:%d, por=
+t:%s\n",
+> +                                    trb->status, port->info.name);
+> +
+> +       kref_put(&trb->kref, mtk_port_trb_free);
+> +
+> +       return 0;
+> +}
+> +
+> +int mtk_port_status_check(struct mtk_port *port)
+> +{
+> +       if (!test_bit(PORT_S_ENABLE, &port->status))
+> +               return -ENODEV;
+> +
+> +       if (!test_bit(PORT_S_OPEN, &port->status) || test_bit(PORT_S_FLUS=
+H, &port->status) ||
+> +           !test_bit(PORT_S_WR, &port->status))
+> +               return -EBADF;
+> +
+> +       return 0;
+> +}
+> +
+> +static int mtk_port_add_header(struct sk_buff *skb)
+> +{
+> +       struct mtk_ccci_header *ccci_h;
+> +       struct mtk_port *port;
+> +       struct trb *trb;
+> +       int ret;
+> +
+> +       trb =3D (struct trb *)skb->cb;
+> +       port =3D trb->priv;
+> +
+> +       ret =3D skb_cow_head(skb, sizeof(*ccci_h));
+> +       if (ret)
+> +               return ret;
+> +
+> +       ccci_h =3D skb_push(skb, sizeof(*ccci_h));
+> +
+> +       ccci_h->packet_header =3D cpu_to_le32(0);
+> +       ccci_h->packet_len =3D cpu_to_le32(skb->len);
+> +       ccci_h->ex_msg =3D cpu_to_le32(0);
+> +       /* SEQ is stamped at hand-off, see mtk_port_tx_seq_stamp() */
+> +       ccci_h->status =3D cpu_to_le32(FIELD_PREP(MTK_HDR_FLD_CHN, port->=
+info.tx_ch) |
+> +                                    FIELD_PREP(MTK_HDR_FLD_AST, 1));
+> +
+> +       return 0;
+> +}
+> +
+> +static struct mtk_ccci_header *mtk_port_strip_header(struct sk_buff *skb=
+)
+> +{
+> +       struct mtk_ccci_header *ccci_h;
+> +
+> +       if (!pskb_may_pull(skb, sizeof(*ccci_h)))
+> +               return NULL;
+> +
+> +       ccci_h =3D (struct mtk_ccci_header *)skb->data;
+> +       skb_pull(skb, sizeof(*ccci_h));
+> +
+> +       return ccci_h;
+> +}
+> +
+> +/* Consumes @skb, on failure too.  On success the HIF owns the trb
+> + * reference and the completion may already have freed the skb.
+> + */
+> +int mtk_port_send_data(struct mtk_port *port, struct sk_buff *skb,
+> +                      bool force_send)
+> +{
+> +       struct trb *trb =3D (struct trb *)skb->cb;
+> +       int len =3D skb->len;
+> +       int ret;
+> +
+> +       mtk_port_trb_init(port, trb, TRB_CMD_TX, mtk_port_tx_complete);
+> +
+> +       /* add ccci header */
+> +       ret =3D mtk_port_add_header(skb);
+> +       if (!ret)
+> +               ret =3D mtk_port_status_check(port);
+> +       if (!ret)
+> +               ret =3D mtk_pcie_hif_submit_skb(port->port_mngr->ctrl_blk=
+->mdev,
+> +                                             skb, force_send);
+> +       if (ret < 0) {
+> +               kref_put(&trb->kref, mtk_port_trb_free);
+> +               return ret;
+> +       }
+> +
+> +       return len;
+> +}
+> +
+> +/* A gap only means an earlier packet was lost; this one is still delive=
+red. */
+> +static void mtk_port_check_rx_seq(struct mtk_port *port, struct mtk_ccci=
+_header *ccci_h)
+> +{
+> +       u16 seq_num, assert_bit, channel;
+> +       struct mtk_md_dev *mdev;
+> +
+> +       seq_num =3D FIELD_GET(MTK_HDR_FLD_SEQ, le32_to_cpu(ccci_h->status=
+));
+> +       assert_bit =3D FIELD_GET(MTK_HDR_FLD_AST, le32_to_cpu(ccci_h->sta=
+tus));
+> +       if (assert_bit && port->rx_seq !=3D MTK_INVALID_RX_SEQ &&
+> +           ((seq_num - port->rx_seq) & MTK_CHECK_RX_SEQ_MASK) !=3D 1) {
+> +               mdev =3D port->port_mngr->ctrl_blk->mdev;
+> +               channel =3D FIELD_GET(MTK_HDR_FLD_CHN, le32_to_cpu(ccci_h=
+->status));
+> +               dev_warn_ratelimited(mdev->dev,
+> +                                    "<ch: %04x> seq num out-of-order %d-=
+>%d, len(%u)\n",
+> +                                    channel, port->rx_seq, seq_num,
+> +                                    le32_to_cpu(ccci_h->packet_len));
+> +       }
+> +}
+> +
+> +static int mtk_port_rx_dispatch(struct sk_buff *skb, void *priv)
+> +{
+> +       struct mtk_port_mngr *port_mngr;
+> +       struct mtk_ccci_header *ccci_h;
+> +       struct mtk_port *port =3D priv;
+> +       int ret =3D -EPROTO;
+> +       u16 channel;
+> +
+> +       port_mngr =3D port->port_mngr;
+> +
+> +       ccci_h =3D mtk_port_strip_header(skb);
+> +       if (unlikely(!ccci_h)) {
+> +               dev_warn_ratelimited(port_mngr->ctrl_blk->mdev->dev,
+> +                                    "Unsupported: skb length(%u) is less=
+ than ccci header\n",
+> +                                    skb->len);
+> +               goto drop_data;
+> +       }
+> +
+> +       channel =3D FIELD_GET(MTK_HDR_FLD_CHN, le32_to_cpu(ccci_h->status=
+));
+> +       /* A CLDMA instance carries the channels of one peer only (sAP or=
+ MD),
+> +        * the peer of the port that armed this queue.
+> +        */
+> +       if (MTK_PEER_ID(channel) =3D=3D MTK_PEER_ID(port->info.rx_ch))
+> +               port =3D mtk_port_search_by_id(port_mngr, channel);
+> +       else
+> +               port =3D NULL;
+> +       if (unlikely(!port)) {
+> +               dev_warn_ratelimited(port_mngr->ctrl_blk->mdev->dev,
+> +                                    "Failed to find port by channel:%d\n=
+", channel);
+> +               goto drop_data;
+> +       }
+> +
+> +       mtk_port_check_rx_seq(port, ccci_h);
+> +       port->rx_seq =3D FIELD_GET(MTK_HDR_FLD_SEQ, le32_to_cpu(ccci_h->s=
+tatus));
+> +
+> +       ret =3D mtk_port_get_ops(port->info.type)->recv(port, skb);
+> +       if (ret < 0)
+> +               goto drop_data;
+> +
+> +       return ret;
+> +
+> +drop_data:
+> +       dev_kfree_skb_any(skb);
+> +       return ret;
+> +}
+> +
+> +/* Called around the hardware hand-off of a TX TRB, so a packet that
+> + * fails before it reaches the ring does not consume a number.
+> + */
+> +void mtk_port_tx_seq_stamp(struct sk_buff *skb)
+> +{
+> +       struct mtk_ccci_header *ccci_h =3D (struct mtk_ccci_header *)skb-=
+>data;
+> +       struct mtk_port *port =3D ((struct trb *)skb->cb)->priv;
+> +       u32 status =3D le32_to_cpu(ccci_h->status) & ~MTK_HDR_FLD_SEQ;
+> +
+> +       ccci_h->status =3D cpu_to_le32(status |
+> +                                    FIELD_PREP(MTK_HDR_FLD_SEQ, port->tx=
+_seq));
+> +}
+> +
+> +void mtk_port_tx_seq_advance(struct sk_buff *skb)
+> +{
+> +       struct mtk_port *port =3D ((struct trb *)skb->cb)->priv;
+> +
+> +       port->tx_seq++;
+> +}
+> +
+> +int mtk_port_status_update(struct mtk_md_dev *mdev, void *data, u32 data=
+_len)
+> +{
+> +       struct mtk_port_enum_msg *msg =3D data;
+> +       struct mtk_port_info *port_info;
+> +       struct mtk_port_mngr *port_mngr;
+> +       struct mtk_ctrl_blk *ctrl_blk;
+> +       struct mtk_port *port;
+> +       int port_id;
+> +       u16 ch_id;
+> +
+> +       if (unlikely(!mdev || !msg))
+> +               return -EINVAL;
+> +
+> +       if (data_len < sizeof(*msg))
+> +               return -EPROTO;
+> +
+> +       ctrl_blk =3D mdev->ctrl_blk;
+> +       port_mngr =3D ctrl_blk->port_mngr;
+> +       if (le16_to_cpu(msg->version) !=3D MTK_PORT_ENUM_VER ||
+> +           le32_to_cpu(msg->head_pattern) !=3D MTK_PORT_ENUM_HEAD_PATTER=
+N ||
+> +           le32_to_cpu(msg->tail_pattern) !=3D MTK_PORT_ENUM_TAIL_PATTER=
+N)
+> +               return -EPROTO;
+> +
+> +       if (data_len < sizeof(*msg) +
+> +           le16_to_cpu(msg->port_cnt) * sizeof(*port_info))
+> +               return -EPROTO;
+> +
+> +       for (port_id =3D 0; port_id < le16_to_cpu(msg->port_cnt); port_id=
+++) {
+> +               port_info =3D (struct mtk_port_info *)(msg->data +
+> +                                                  (sizeof(*port_info) * =
+port_id));
+> +               ch_id =3D FIELD_GET(MTK_INFO_FLD_CHID, le16_to_cpu(port_i=
+nfo->channel));
+> +               port =3D mtk_port_search_by_id(port_mngr, ch_id);
+> +               if (!port)
+> +                       continue;
+> +               port->peer_enabled =3D FIELD_GET(MTK_INFO_FLD_EN, le16_to=
+_cpu(port_info->channel));
+> +       }
+> +
+> +       return 0;
+> +}
+> +
+> +int mtk_port_ch_enable(struct mtk_port *port)
+> +{
+> +       struct mtk_port_mngr *port_mngr =3D port->port_mngr;
+> +       struct trb_open_priv *trb_open_priv;
+> +       struct sk_buff *skb;
+> +       struct trb *trb;
+> +       int ret;
+> +
+> +       /* The modem restarts its sequence numbering with the channel, an=
+d
+> +        * the first packet after it is not checked.
+> +        */
+> +       port->tx_seq =3D 0;
+> +       port->rx_seq =3D MTK_INVALID_RX_SEQ;
+> +
+> +       skb =3D __dev_alloc_skb(sizeof(*trb_open_priv), GFP_KERNEL);
+> +       if (!skb)
+> +               return -ENOMEM;
+> +
+> +       trb_open_priv =3D (struct trb_open_priv *)skb->data;
+> +       trb_open_priv->rx_done =3D mtk_port_rx_dispatch;
+> +
+> +       skb_put(skb, sizeof(struct trb_open_priv));
+> +       trb =3D (struct trb *)skb->cb;
+> +       mtk_port_trb_init(port, trb, TRB_CMD_ENABLE, mtk_port_ch_trb_comp=
+lete);
+> +       kref_get(&trb->kref);
+> +
+> +       ret =3D mtk_pcie_hif_submit_skb(port_mngr->ctrl_blk->mdev, skb, t=
+rue);
+> +       if (ret) {
+> +               dev_err(port_mngr->ctrl_blk->mdev->dev,
+> +                       "Failed to submit trb for port(%s), ret=3D%d\n",
+> +                       port->info.name, ret);
+> +               kref_put(&trb->kref, mtk_port_trb_free);
+> +               kref_put(&trb->kref, mtk_port_trb_free);
+> +               return ret;
+> +       }
+> +
+> +       ret =3D wait_event_timeout(port->trb_wq, mtk_port_trb_done(trb),
+> +                                MTK_DFLT_TRB_TIMEOUT);
+> +       if (!ret) {
+> +               ret =3D -ETIMEDOUT;
+> +       } else {
+> +               ret =3D trb->status;
+> +
+> +               /* -EBUSY means the queue is already open, and the geomet=
+ry
+> +                * it reports is that queue's - also valid here.
+> +                */
+> +               if (!ret || ret =3D=3D -EBUSY)
+> +                       port->tx_mtu =3D trb_open_priv->tx_mtu - MTK_CCCI=
+_H_ELEN;
+> +       }
+> +
+> +       kref_put(&trb->kref, mtk_port_trb_free);
+> +
+> +       if (ret && ret !=3D -EBUSY)
+> +               dev_err(port_mngr->ctrl_blk->mdev->dev,
+> +                       "Failed to enable port(%s), ret=3D%d\n", port->in=
+fo.name, ret);
+> +
+> +       return ret;
+> +}
+> +
+> +/* Not folded into a helper shared with mtk_port_ch_enable(): that one
+> + * reads tx_mtu from the skb after the wait, so the helper would have to
+> + * drop the trb reference itself on submit failure but leave it to the
+> + * caller otherwise.
+> + */
+> +int mtk_port_ch_disable(struct mtk_port *port)
+> +{
+> +       struct mtk_port_mngr *port_mngr =3D port->port_mngr;
+> +       struct sk_buff *skb;
+> +       struct trb *trb;
+> +       int ret;
+> +
+> +       skb =3D __dev_alloc_skb(0, GFP_KERNEL);
+> +       if (!skb)
+> +               return -ENOMEM;
+> +
+> +       trb =3D (struct trb *)skb->cb;
+> +       mtk_port_trb_init(port, trb, TRB_CMD_DISABLE, mtk_port_ch_trb_com=
+plete);
+> +       kref_get(&trb->kref);
+> +
+> +       ret =3D mtk_pcie_hif_submit_skb(port_mngr->ctrl_blk->mdev, skb, t=
+rue);
+> +       if (ret) {
+> +               dev_warn(port_mngr->ctrl_blk->mdev->dev,
+> +                        "Failed to submit trb for port(%s), ret=3D%d\n",
+> +                        port->info.name, ret);
+> +               kref_put(&trb->kref, mtk_port_trb_free);
+> +               kref_put(&trb->kref, mtk_port_trb_free);
+> +               return ret;
+> +       }
+> +
+> +       ret =3D wait_event_timeout(port->trb_wq, mtk_port_trb_done(trb),
+> +                                MTK_DFLT_TRB_TIMEOUT);
+> +       if (!ret)
+> +               ret =3D -ETIMEDOUT;
+> +       else
+> +               ret =3D trb->status;
+> +
+> +       kref_put(&trb->kref, mtk_port_trb_free);
+> +
+> +       return ret;
+> +}
+> +
+> +int mtk_port_mngr_init(struct mtk_ctrl_blk *ctrl_blk, const struct mtk_p=
+ort_cfg *port_cfg,
+> +                      int port_cnt)
+> +{
+> +       struct mtk_port_mngr *port_mngr;
+> +       int ret =3D -ENOMEM;
+> +
+> +       port_mngr =3D devm_kzalloc_obj(ctrl_blk->mdev->dev, *port_mngr);
+> +       if (unlikely(!port_mngr))
+> +               goto err_out;
+> +
+> +       port_mngr->ctrl_blk =3D ctrl_blk;
+> +
+> +       ret =3D mtk_port_tbl_create(port_mngr, port_cfg, port_cnt);
+> +       if (unlikely(ret))
+> +               goto err_destroy_tbl;
+> +
+> +       ctrl_blk->port_mngr =3D port_mngr;
+> +
+> +       return ret;
+> +
+> +err_destroy_tbl:
+> +       mtk_port_tbl_destroy(port_mngr);
+> +err_out:
+> +       return ret;
+> +}
+> +
+> +void mtk_port_mngr_exit(struct mtk_ctrl_blk *ctrl_blk)
+> +{
+> +       struct mtk_port_mngr *port_mngr =3D ctrl_blk->port_mngr;
+> +
+> +       mtk_port_tbl_destroy(port_mngr);
+> +
+> +       ctrl_blk->port_mngr =3D NULL;
+> +}
+> diff --git a/drivers/net/wwan/t9xx/mtk_port.h b/drivers/net/wwan/t9xx/mtk=
+_port.h
+> new file mode 100644
+> index 000000000000..f8742adb8a01
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_port.h
+> @@ -0,0 +1,120 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only
+> + *
+> + * Copyright (c) 2022, MediaTek Inc.
+> + */
+> +
+> +#ifndef __MTK_PORT_H__
+> +#define __MTK_PORT_H__
+> +
+> +#include <linux/bits.h>
+> +#include <linux/skbuff.h>
+> +#include <linux/types.h>
+> +#include <linux/xarray.h>
+> +
+> +#include "mtk_ctrl_plane.h"
+> +#include "mtk_dev.h"
+> +
+> +#define MTK_PEER_ID_MASK                       (0xF000)
+> +#define MTK_PEER_ID_SHIFT                      (12)
+> +#define MTK_PEER_ID(ch)                                (((ch) & MTK_PEER=
+_ID_MASK) >> MTK_PEER_ID_SHIFT)
+> +#define MTK_CH_ID_MASK                         (0x0FFF)
+> +#define MTK_CH_ID(ch)                          ((ch) & MTK_CH_ID_MASK)
+> +#define MTK_DFLT_PORT_NAME_LEN                 (20)
+> +
+> +/* Mapping MTK_PEER_ID and mtk_port_tbl index */
+> +#define MTK_PORT_TBL_TYPE(ch)                  (MTK_PEER_ID(ch) - 1)
+> +
+> +/* ccci header length + reserved space that is used in exception flow */
+> +#define MTK_CCCI_H_ELEN                (128)
+> +
+> +#define MTK_HDR_FLD_AST                ((u32)BIT(31))
+> +#define MTK_HDR_FLD_SEQ                GENMASK(30, 16)
+> +#define MTK_HDR_FLD_CHN                GENMASK(15, 0)
+> +
+> +#define MTK_INFO_FLD_EN                ((u16)BIT(15))
+> +#define MTK_INFO_FLD_CHID      GENMASK(14, 0)
+> +
+> +/* State bits, not locks: callers serialise ->enable(), ->disable(), ope=
+n
+> + * and close of a port.  The atomic bitops only make a repeated call a n=
+o-op.
+> + */
+> +enum mtk_port_status {
+> +       PORT_S_ENABLE,
+> +       PORT_S_OPEN,
+> +       PORT_S_WR,
+> +       PORT_S_FLUSH,
+> +};
+> +
+> +enum mtk_port_tbl {
+> +       PORT_TBL_SAP,
+> +       PORT_TBL_MD,
+> +       PORT_TBL_MAX
+> +};
+> +
+> +enum mtk_port_type {
+> +       PORT_TYPE_INTERNAL,
+> +       PORT_TYPE_MAX
+> +};
+> +
+> +struct mtk_internal_port {
+> +       void *arg;
+> +       int (*recv_cb)(void *arg, struct sk_buff *skb);
+> +};
+> +
+> +struct mtk_port_cfg {
+> +       enum mtk_ccci_ch tx_ch;
+> +       enum mtk_ccci_ch rx_ch;
+> +       enum mtk_port_type type;
+> +       char name[MTK_DFLT_PORT_NAME_LEN];
+> +};
+> +
+> +struct mtk_port {
+> +       struct mtk_port_cfg info;
+> +       struct kref kref;
+> +       bool peer_enabled;
+> +       unsigned long status;
+> +       /* tx_seq is stamped and advanced only at hardware hand-off, by t=
+he one
+> +        * thread serving this port's TX queue.  rx_seq is the number of =
+the
+> +        * last packet received on this channel and only feeds the out-of=
+-order
+> +        * warning.
+> +        */
+> +       unsigned short tx_seq;
+> +       unsigned short rx_seq;
+> +       unsigned int tx_mtu;
+> +       wait_queue_head_t trb_wq;
+> +       struct mtk_port_mngr *port_mngr;
+> +       struct mtk_internal_port i_priv;
+> +};
+> +
+> +struct mtk_port_mngr {
+> +       struct mtk_ctrl_blk *ctrl_blk;
+> +       struct xarray port_tbl[PORT_TBL_MAX];
+> +};
+> +
+> +struct mtk_ccci_header {
+> +       __le32 packet_header;
+> +       __le32 packet_len;
+> +       __le32 status;
+> +       __le32 ex_msg;
+> +};
+> +
+> +struct mtk_port_layer_cfg {
+> +       const struct mtk_port_cfg *port_cfg;
+> +       int port_cnt;
+> +};
+> +
+> +void mtk_port_release(struct kref *port_kref);
+> +void mtk_port_trb_free(struct kref *trb_kref);
+> +struct mtk_port *mtk_port_get_by_name(struct mtk_port_mngr *port_mngr, c=
+onst char *name,
+> +                                     enum mtk_port_type type);
+> +void mtk_port_tx_seq_stamp(struct sk_buff *skb);
+> +void mtk_port_tx_seq_advance(struct sk_buff *skb);
+> +int mtk_port_status_check(struct mtk_port *port);
+> +int mtk_port_send_data(struct mtk_port *port, struct sk_buff *skb,
+> +                      bool force_send);
+> +int mtk_port_status_update(struct mtk_md_dev *mdev, void *data, u32 data=
+_len);
+> +int mtk_port_ch_enable(struct mtk_port *port);
+> +int mtk_port_ch_disable(struct mtk_port *port);
+> +int mtk_port_mngr_init(struct mtk_ctrl_blk *ctrl_blk, const struct mtk_p=
+ort_cfg *port_cfg,
+> +                      int port_cnt);
+> +void mtk_port_mngr_exit(struct mtk_ctrl_blk *ctrl_blk);
+> +#endif /* __MTK_PORT_H__ */
+> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/=
+mtk_port_io.c
+> new file mode 100644
+> index 000000000000..2e07db90a0c4
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
+> @@ -0,0 +1,202 @@
+> +// SPDX-License-Identifier: GPL-2.0-only
+> +/*
+> + * Copyright (c) 2022, MediaTek Inc.
+> + */
+> +#include <linux/netdevice.h>
+> +
+> +#include "mtk_port_io.h"
+> +
+> +static void mtk_port_put_locked(struct mtk_port *port)
+> +{
+> +       mutex_lock(&mtk_port_mngr_grp_mtx);
+> +       kref_put(&port->kref, mtk_port_release);
+> +       mutex_unlock(&mtk_port_mngr_grp_mtx);
+> +}
+> +
+> +static void mtk_port_struct_init(struct mtk_port *port)
+> +{
+> +       clear_bit(PORT_S_ENABLE, &port->status);
+> +       kref_init(&port->kref);
+> +       init_waitqueue_head(&port->trb_wq);
+> +}
+> +
+> +static int mtk_port_internal_init(struct mtk_port *port)
+> +{
+> +       mtk_port_struct_init(port);
+> +       port->peer_enabled =3D false;
+> +
+> +       return 0;
+> +}
+> +
+> +static void mtk_port_internal_enable(struct mtk_port *port)
+> +{
+> +       int ret;
+> +
+> +       if (test_bit(PORT_S_ENABLE, &port->status))
+> +               return;
+> +
+> +       ret =3D mtk_port_ch_enable(port);
+> +       if (ret && ret !=3D -EBUSY) {
+> +               /* A failed ENABLE may still be queued (-ETIMEDOUT), or w=
+as
+> +                * refused after it was counted as a user of the queue: q=
+ueue
+> +                * a DISABLE behind it so the channel does not end up arm=
+ed,
+> +                * or counted, with no software owner.
+> +                */
+> +               mtk_port_ch_disable(port);
+> +               return;
+> +       }
+> +
+> +       set_bit(PORT_S_WR, &port->status);
+> +       set_bit(PORT_S_ENABLE, &port->status);
+> +}
+> +
+> +static void mtk_port_internal_disable(struct mtk_port *port)
+> +{
+> +       int ret;
+> +
+> +       if (!test_and_clear_bit(PORT_S_ENABLE, &port->status))
+> +               return;
+> +
+> +       clear_bit(PORT_S_WR, &port->status);
+> +
+> +       /* Failure must not abort teardown or keep PORT_S_ENABLE set:
+> +        * usr_cnt and the queues are rebuilt together by the next
+> +        * mtk_pcie_hif_init(), and a port left with the bit set could ne=
+ver
+> +        * be re-enabled (mtk_port_internal_enable() early-returns).
+> +        */
+> +       ret =3D mtk_port_ch_disable(port);
+> +       /* -EBUSY is reported too: the DISABLE was refused and did not cl=
+ose
+> +        * the queue.
+> +        */
+> +       if (ret)
+> +               dev_warn(port->port_mngr->ctrl_blk->mdev->dev,
+> +                        "Failed to disable channel for port(%s): %d\n",
+> +                        port->info.name, ret);
+> +}
+> +
+> +static int mtk_port_internal_recv(struct mtk_port *port, struct sk_buff =
+*skb)
+> +{
+> +       int (*recv_cb)(void *priv, struct sk_buff *skb);
+> +       struct mtk_internal_port *priv;
+> +
+> +       if (!test_bit(PORT_S_OPEN, &port->status))
+> +               return -ENXIO;
+> +
+> +       priv =3D &port->i_priv;
+> +       /* Pairs with the smp_store_release() in mtk_port_internal_recv_r=
+egister(). */
+> +       recv_cb =3D smp_load_acquire(&priv->recv_cb);
+> +       if (!recv_cb || !priv->arg)
+> +               return -ENXIO;
+> +
+> +       return recv_cb(priv->arg, skb);
+> +}
+> +
+> +static int mtk_port_common_open(struct mtk_port *port)
+> +{
+> +       int ret =3D 0;
+> +
+> +       if (!test_bit(PORT_S_ENABLE, &port->status))
+> +               return -ENODEV;
+> +
+> +       if (test_and_set_bit(PORT_S_OPEN, &port->status))
+> +               return -EBUSY;
+> +
+> +       clear_bit(PORT_S_FLUSH, &port->status);
+> +
+> +       return ret;
+> +}
+> +
+> +static void mtk_port_common_close(struct mtk_port *port)
+> +{
+> +       set_bit(PORT_S_FLUSH, &port->status);
+> +}
+> +
+> +struct mtk_port *mtk_port_internal_open(struct mtk_md_dev *mdev, const c=
+har *name)
+> +{
+> +       struct mtk_port_mngr *port_mngr;
+> +       struct mtk_ctrl_blk *ctrl_blk;
+> +       struct mtk_port *port;
+> +
+> +       ctrl_blk =3D mdev->ctrl_blk;
+> +       port_mngr =3D ctrl_blk->port_mngr;
+> +
+> +       port =3D mtk_port_get_by_name(port_mngr, name, PORT_TYPE_INTERNAL=
+);
+> +       if (!port)
+> +               return NULL;
+> +
+> +       if (mtk_port_common_open(port)) {
+> +               mtk_port_put_locked(port);
+> +               return NULL;
+> +       }
+> +
+> +       return port;
+> +}
+> +
+> +int mtk_port_internal_close(struct mtk_port *port)
+> +{
+> +       int ret =3D 0;
+> +
+> +       if (!port) {
+> +               ret =3D -EINVAL;
+> +               goto end;
+> +       }
+> +
+> +       /* Claim the close: a second caller must not drop the reference a=
+gain. */
+> +       if (!test_and_clear_bit(PORT_S_OPEN, &port->status)) {
+> +               pr_err("Port(%s) has been closed\n", port->info.name);
+> +               ret =3D -EBADF;
+> +               goto end;
+> +       }
+> +
+> +       mtk_port_common_close(port);
+> +       mtk_port_put_locked(port);
+> +end:
+> +       return ret;
+> +}
+> +
+> +/* Consumes @skb, on failure too. */
+> +int mtk_port_internal_write(struct mtk_port *port, struct sk_buff *skb)
+> +{
+> +       if (!port || !skb) {
+> +               if (skb)
+> +                       dev_kfree_skb_any(skb);
+> +               pr_err_ratelimited("Internal write: invalid input\n");
+> +               return -EINVAL;
+> +       }
+> +
+> +       return mtk_port_send_data(port, skb, false);
+> +}
+> +
+> +/* @cb and @arg must stay valid until the receive path has been drained:
+> + * closing the port does not unregister them or wait for a callback that=
+ is
+> + * already running, so close alone does not make freeing @arg safe.
+> + * @cb owns the skb when it returns 0 or more; on a negative return the
+> + * caller frees it, so @cb must not.
+> + */
+> +void mtk_port_internal_recv_register(struct mtk_port *port,
+> +                                    int (*cb)(void *priv, struct sk_buff=
+ *skb),
+> +                                    void *arg)
+> +{
+> +       struct mtk_internal_port *priv;
+> +
+> +       priv =3D &port->i_priv;
+> +       priv->arg =3D arg;
+> +       /* Pairs with the smp_load_acquire() in mtk_port_internal_recv().=
+ */
+> +       smp_store_release(&priv->recv_cb, cb);
+> +}
+> +
+> +static const struct mtk_port_ops port_internal_ops =3D {
+> +       .init =3D mtk_port_internal_init,
+> +       .enable =3D mtk_port_internal_enable,
+> +       .disable =3D mtk_port_internal_disable,
+> +       .recv =3D mtk_port_internal_recv,
+> +};
+> +
+> +static const struct mtk_port_ops *mtk_port_ops_tbl[PORT_TYPE_MAX] =3D {
+> +       &port_internal_ops,
+> +};
+> +
+> +const struct mtk_port_ops *mtk_port_get_ops(enum mtk_port_type type)
+> +{
+
+You may want to add a bounds check against PORT_TYPE_MAX here and
+return NULL (or an error/no-op ops structure) for an invalid type.
+Otherwise, this function provides little value over directly
+dereferencing the table.
+
+> +       return mtk_port_ops_tbl[type];
+> +}
+> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.h b/drivers/net/wwan/t9xx/=
+mtk_port_io.h
+> new file mode 100644
+> index 000000000000..87af61ca0f40
+> --- /dev/null
+> +++ b/drivers/net/wwan/t9xx/mtk_port_io.h
+> @@ -0,0 +1,31 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only
+> + *
+> + * Copyright (c) 2022, MediaTek Inc.
+> + */
+> +
+> +#ifndef __MTK_PORT_IO_H__
+> +#define __MTK_PORT_IO_H__
+> +
+> +#include <linux/skbuff.h>
+> +
+> +#include "mtk_port.h"
+> +
+> +extern struct mutex mtk_port_mngr_grp_mtx;
+> +
+> +struct mtk_port_ops {
+> +       int (*init)(struct mtk_port *port);
+> +       void (*enable)(struct mtk_port *port);
+> +       void (*disable)(struct mtk_port *port);
+> +       int (*recv)(struct mtk_port *port, struct sk_buff *skb);
+> +};
+> +
+> +const struct mtk_port_ops *mtk_port_get_ops(enum mtk_port_type type);
+> +
+> +struct mtk_port *mtk_port_internal_open(struct mtk_md_dev *mdev, const c=
+har *name);
+> +int mtk_port_internal_close(struct mtk_port *port);
+> +int mtk_port_internal_write(struct mtk_port *port, struct sk_buff *skb);
+> +void mtk_port_internal_recv_register(struct mtk_port *port,
+> +                                    int (*cb)(void *priv, struct sk_buff=
+ *skb),
+> +                                    void *arg);
+> +
+> +#endif /* __MTK_PORT_IO_H__ */
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c b/drivers/net/ww=
+an/t9xx/pcie/mtk_trans_ctrl.c
+> index 877417907bd2..b5cfb3038248 100644
+> --- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
+> @@ -13,6 +13,7 @@
+>  #include "../mtk_ctrl_plane.h"
+>  #include "../mtk_dev.h"
+>  #include "mtk_pci.h"
+> +#include "../mtk_port.h"
+>  #include "mtk_trans_ctrl.h"
+>
+>  #define TRB_SRV_NUM    (1)
+> @@ -25,6 +26,17 @@ static const struct queue_info mtk_queue_info[] =3D {
+>          Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
+>  };
+>
+> +static const struct mtk_port_cfg mtk_port_cfg_tbl[] =3D {
+> +       {CCCI_CONTROL_TX, CCCI_CONTROL_RX, PORT_TYPE_INTERNAL, "MDCTRL"},
+> +       {CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, PORT_TYPE_INTERNAL,
+> +        "SAPCTRL"},
+> +};
+> +
+> +static const struct mtk_port_layer_cfg mtk_port_layer_cfg =3D {
+> +       .port_cfg =3D mtk_port_cfg_tbl,
+> +       .port_cnt =3D ARRAY_SIZE(mtk_port_cfg_tbl),
+> +};
+> +
+>  static bool mtk_queue_list_is_full(struct mtk_ctrl_trans *trans, struct =
+queue_info *que)
+>  {
+>         return skb_queue_len_lockless(&trans->trans_list[que->hif_id].skb=
+_list[que->txqno]) >=3D
+> @@ -169,6 +181,7 @@ static void mtk_ctrl_trb_handler(struct trb_srv *srv,=
+ struct trans_list *trans_l
+>                         break;
+>                 }
+>                 trb =3D (struct trb *)skb->cb;
+> +               kref_get(&trb->kref);
+>
+>                 switch (trb->cmd) {
+>                 case TRB_CMD_ENABLE:
+> @@ -184,14 +197,17 @@ static void mtk_ctrl_trb_handler(struct trb_srv *sr=
+v, struct trans_list *trans_l
+>                         break;
+>                 case TRB_CMD_TX:
+>                         spin_unlock_irqrestore(&skb_list->lock, flags);
+> +                       mtk_port_tx_seq_stamp(skb);
+>                         err =3D mtk_cldma_submit_tx(trans->dev, skb);
+>                         if (err) {
+>                                 if (trans_list->tx_burst_cnt[qno]) {
+>                                         kick =3D true;
+>                                         break;
+>                                 }
+> -                               if (err =3D=3D -EAGAIN)
+> +                               if (err =3D=3D -EAGAIN) {
+> +                                       kref_put(&trb->kref, mtk_port_trb=
+_free);
+>                                         return;
+> +                               }
+>
+>                                 skb_unlink(skb, skb_list);
+>                                 trb->status =3D err;
+> @@ -199,6 +215,7 @@ static void mtk_ctrl_trb_handler(struct trb_srv *srv,=
+ struct trans_list *trans_l
+>                                 break;
+>                         }
+>
+> +                       mtk_port_tx_seq_advance(skb);
+>                         trans_list->tx_burst_cnt[qno]++;
+>                         spin_lock_irqsave(&skb_list->lock, flags);
+>                         if (trans_list->tx_burst_cnt[qno] >=3D TX_BURST_M=
+AX_CNT ||
+> @@ -232,6 +249,8 @@ static void mtk_ctrl_trb_handler(struct trb_srv *srv,=
+ struct trans_list *trans_l
+>                         kick =3D false;
+>                 }
+>
+> +               kref_put(&trb->kref, mtk_port_trb_free);
+> +
+>                 loop++;
+>         } while (loop < TRB_NUM_PER_ROUND);
+>  }
+> @@ -475,6 +494,9 @@ int mtk_pcie_hif_exit(struct mtk_md_dev *mdev)
+>         return 0;
+>  }
+>
+> +/* skb->cb holds a trb set up by mtk_port_trb_init(); a TX skb starts wi=
+th
+> + * its CCCI header and has the sending port as trb->priv.
+> + */
+>  int mtk_pcie_hif_submit_skb(struct mtk_md_dev *mdev, struct sk_buff *skb=
+, bool force_send)
+>  {
+>         struct mtk_ctrl_blk *ctrl_blk =3D mdev->ctrl_blk;
+> @@ -590,7 +612,7 @@ int mtk_trans_ctrl_init(struct mtk_md_dev *mdev)
+>         trans->queue_info_num =3D ARRAY_SIZE(mtk_queue_info);
+>         trans->trb_srv_num =3D TRB_SRV_NUM;
+>
+> -       err =3D mtk_ctrl_init(mdev);
+> +       err =3D mtk_ctrl_init(mdev, &mtk_port_layer_cfg);
+>         if (err)
+>                 return err;
+>
+>
+> --
+> 2.34.1
+>
+>
 
