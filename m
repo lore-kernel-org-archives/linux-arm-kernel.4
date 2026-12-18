@@ -2,154 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C185D606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:17:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4286606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:29:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GZognwO4;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N/fJNsom
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m0VEXcvE;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IigPoYWH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YLcv1jM7HmxAMZTuLFKT5b48vhDlsVeHHLWQ/PImobA=; b=GZognwO43l5qf8Zqj0uNGLZkth
-	xAgeefyCeP8bH4b6raJo3Fb09QiTC7490dlnZq6A84W6LgSEBXSr8CgWjTsMCKQZDcAxwWs+cS66m
-	Hlaos1dIURnKWw8BaxXdA2KMoszseEoB9/YhuDcE8exsvaMzveQZ4F5E3cYZ7V3nEzWnr89FE5+Ns
-	4ggJYnPQkl4UeltYowwVzY/pRAMHTa6Xve/ug4L9DyfNAD+z79N0p0wf3Hp5GJyrAI8FruXNqEVXe
-	+Hwnq1kXcb0cq+kSqS33j3NegSD30WbSwvVHBMNjFknLGp054h+dlKOIgZCsG4Z1AV3UqIPsrlboX
-	69y8mYxw==;
+	bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=; b=m0VEXcvEVEp5iyLhV2o+IioiGr
+	T+Z0XVQepKUs3qcvr/AWqAjFzXMh3LPikj7A2sMkQ5D0hOxov1SRuCe712IVv6YuLQxDNUIcLYQyX
+	R3JcAmoCEsbCMf1CxOAcBnGZKZN5Eiw131bs4n/zkR7ZP4iMZX53goCtvMaER31BfHtdcv0Db8KaO
+	dDds65L4zvZnKn0/EsQMta169VpmJb783hB+cwv12NrlYM30w3fEKOFtv3sYzk2ch47VL0212YJeR
+	bL7RNu4DeNXalqeChnYHS0dti/M0PkCOS250EokGkA5AdOYDvg7t09E+IlOStEdmbbZyDnT6nOss5
+	ba1+ExPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegG1-00000003iWd-2xsq;
-	Fri, 18 Dec 2026 22:16:57 +0000
-Received: from mail-eastus2azlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c110::3] helo=BN8PR05CU002.outbound.protection.outlook.com)
+	id 1xegS7-00000003jBO-3bZV;
+	Fri, 18 Dec 2026 22:29:27 +0000
+Received: from mgamail.intel.com ([198.175.65.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegFy-00000003iWC-0di4
+	id 1xegS5-00000003jB1-0Ada
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 22:16:56 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=HzrboJRhVCuHmrRsxY7xJODY982a8KEv+YPQksNS/1geM7kkPoJeq6/uUBmzkgYHqlYkH7ppD71yXF1maQDCRCN0E0uNBOpYtTTEcAOInOmVtizb4Et86XcIY14lujr0YsRqZuPqu/n8H1g74AxWYB7N+NBrUsMIDpTHqDkK6mRuYVduoikPg7GkfdNQ6NetU47YMGq5P/rOXLHnF/WghBF/WXfcFoKBDsFUH/NMw0G0gxiOLto7W9qbi8W7v4Gu8+7Qe9pesmycGUt9s6soHQPWmgdIh0W0Mg3Uw5D9rk4mO0e9zlsnv98TwNXYpQDEF5dwg/1mKB9mXQDZVgK+mg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YLcv1jM7HmxAMZTuLFKT5b48vhDlsVeHHLWQ/PImobA=;
- b=ku60YsWI0GmjAdQDIZFgfnZl0AUXL9prGd09pb1gDG4rBm2re5miZMnOhKJNYK38KvvB4C9D75Lg9PZ0AWU0F2Durvq/yFkw7oZ4yF1+z0cggjNlOxnZudEZDLoAB9f1LrxAGg3J+pDkd5Adq/bVowYSw6knju7D87Cf5AvH5e8ijZTADzXzsvUzRlVKCf2CMGR14yxrkjN+W1liXeQDvwFueRheQsMw2IGRGFSZTvITH5kFO4UniQA8KtRMkXC5RRBJOBjWO51ZasTVTaY64c24Q/14NYDV/SDXu8w/AfreR/VyxTzpgoerUcxPdQPM2QGC49SfYs/DAynsjt0v+A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YLcv1jM7HmxAMZTuLFKT5b48vhDlsVeHHLWQ/PImobA=;
- b=N/fJNsomKgD8FMpuanxSJfKiRZaEsEUBQXuWmzg05mtZ+asobBv3XaquqwsjSD/sN+f8q0WDXrLuIn5130mxz9QLUjXo02yjN0T7S3mEbs6ZQi3/Yr3LcnAe/8iTosnF3xKvaS9ptDLTpIoW4Z9lZipkCq5F5hOPhhovdEFkuKg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by SJ2PR12MB8717.namprd12.prod.outlook.com (2603:10b6:a03:53d::12) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Fri, 18 Dec
- 2026 22:16:43 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 22:16:43 +0000
-Message-ID: <f7806eed-97a0-4889-b4bd-67259ed799db@amd.com>
-Date: Fri, 18 Dec 2026 16:16:39 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 18/20] fs/resctrl: Control visibility of
- global_enable_per_cpu group files
-To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
- ewanhai-oc@zhaoxin.com, nikunj@amd.com,
- ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
- peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
- kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
- darwi@linutronix.de, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- eranian@google.com, peternewman@google.com
-References: <cover.1797449633.git.babu.moger@amd.com>
- <b82d2e1592da52e3cbaa09427d7b545c4b36e7e7.1797449633.git.babu.moger@amd.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <b82d2e1592da52e3cbaa09427d7b545c4b36e7e7.1797449633.git.babu.moger@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SA0PR11CA0170.namprd11.prod.outlook.com
- (2603:10b6:806:1bb::25) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	Fri, 18 Dec 2026 22:29:26 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797632965; x=1829168965;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=78wkNDHy9utVe9shHSaPnUGCs2cB0y6OOhVEMuEnXhk=;
+  b=IigPoYWHwYsiUpvqyss+uOORiRq403x34Yraou/oXk1auiK1lFUMAtob
+   vfPQH/30PMJa37OC9y+nq4x1YLGo8QaZC5CNRBVbjiq0V2d2h89hzCV/+
+   zZXsJtyPwYz1cw7hA9XcJAPyvUCX/dxCB6aYhrqIhlRHPRGW+alRlHdX5
+   e7cgGx6vDzw7RoXyn6X4dZ34y/qfo4nit+pmULihHLxVCpFNTfyulDWUf
+   NyFYbMARHsL3mYfe2ch47A5PTSDEILKY8wlvHOkzCzof9aSMGLryx4VZE
+   vcnLgb5WX+/HtkjIGQxSxNKV4TeAp646L7n4qUOAXr5ljs8Jy6S6KwSN6
+   w==;
+X-CSE-ConnectionGUID: Ln7vWUsdSoO2l4Fyli+CPg==
+X-CSE-MsgGUID: ugEgpmPdQdODm/+mOvmIHA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12000"; a="6818987"
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="6818987"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:16 -0800
+X-CSE-ConnectionGUID: jvsP97W+Qv6BksXfwEbpbA==
+X-CSE-MsgGUID: hLvKXZ9BQLeD2GoAkFUFEA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,114,1794902400"; 
+   d="scan'208";a="18142815"
+Received: from amilburn-desk.amilburn-desk (HELO localhost) ([10.245.244.193])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 18 Dec 2026 14:29:11 -0800
+Date: Sat, 19 Dec 2026 00:29:04 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 06/18] iio: adc: add Samsung S2MPG10 power meter driver
+Message-ID: <ayWzsNSw3ZC36dxa@ashevche-desk.local>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+ <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SJ2PR12MB8717:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0e7fe974-aba8-4ac1-2ec7-08df5d5498f4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|1800799024|23010399003|376014|366016|56012099006|11063799006|5023799004|4143699003|6133799003|261009223027099003|261102123227099003|18002099003|22082099003|260925021311599003|260925021911599003|261026121527099003|261026140227099003|261028144727099003|260925022911599003|261022105027099003|261021121427099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: W12iBfFq8d4hH6/zZ3Bn1/1KvcWxA1xo7AgDNlWBX/OElMhY097KyTUBY8FYMYLky8GHpx/Kw1/q0DpzEaIwPPiMrxKAXKjOxSbr2N4yy9pSCcw78L98jYq3DNBNOw0aVQbpI6BDB6+rHUeYkLXfrgiKkyzG2Y+UpX/8WAbhJ0J2sOk6W3kuxYPk0qC5vd7p+5U3iJiAIndnXFhmjXbBkBUGumUNQkHtKrb9vIBwws48Mck/4D2IQ1ZC2evcCtjsa65T3AX/iPjizy4k35nNR5PmlW5Tsdr9fDXCxsoROBlvUOfp1cEOd2bw5YfyukQz+ckzMhPI2tm9uzQVIOBSd13YmBEtwxIOiDWSI0jj+kiWlwp2rU/1CUaGsuY9lwKJOZenBu5SoUjtaGNgDaZA8n0PfokKUHd8vBNjH4RJrS49ibd9v/hIMMnwTANQK9Np+KIuLllbZoaWOOXrUTOAXMYvHHVU04SFLrzzn2BrycwrmObWnBhfNudoRjGVbolIq5RjRXUaQ6k1szIoz/z6Ffvi2vPwZP0AtrLyd8OfvqCu5lKoatXbRaHNq5PVtVoJM2LDm6bh1uwL9mP0ryy1GAaCBpnGxPdQGiwIn/sdH/U=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(23010399003)(376014)(366016)(56012099006)(11063799006)(5023799004)(4143699003)(6133799003)(261009223027099003)(261102123227099003)(18002099003)(22082099003)(260925021311599003)(260925021911599003)(261026121527099003)(261026140227099003)(261028144727099003)(260925022911599003)(261022105027099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?WEhJSlI2SXZ0QUVTY2VkUCtxTWtrcEFLeDdEZEg3a0IzRFlDZmdsd1pwVjZs?=
- =?utf-8?B?ejNvYmVycS8wKytRaUdjQTB1TnNMZ054U2liUTJUSlVpc3kzUWxTOG9uNTFZ?=
- =?utf-8?B?R2NFKythRERNeDJuRHFTL2hlZkJabEdlREVBbERnWlo2cEZld0Y4K01wZFh3?=
- =?utf-8?B?MW0vUURLUEFKOWp0TzVMK1Y0U2h2V3hvUFBtUFBhYVAyTUFjOUpYMXBJVVc1?=
- =?utf-8?B?VlBxclQ5V0UyM2VmL0VvdS8vUjR2SUYzb0FRK095OVI0dGEvV0pPZXNVMTdt?=
- =?utf-8?B?R3hZanFERmo5SXVYckhNcVRtQzV3MFRYR3JiLzZGUUdZRHpZVEdpa2RIaThG?=
- =?utf-8?B?WHp5aXpqQzVSK1d5SmJzMk5Ub0liSVZaZjlrRWwvQ2pKYVUyWXkzRnJ5VkJB?=
- =?utf-8?B?QjF4RUJwTHB4Y3g4eW11Ly9tMk1oYUNVUEE4c3hpTmtDRXY3RjZkdXhUa21q?=
- =?utf-8?B?OTc1ZjUvb0h3QjIzSXI3cTltWlhBN1ozTnJQZlZvWjRxQW9tdDVua2VHMnJM?=
- =?utf-8?B?ckd2ZFhPUGplVVFibExzTFhTeTdVaEIxTVdOS0UvRmR3MFpTY0g4K0hvd3d5?=
- =?utf-8?B?WVNON2s3ZVQ5Zjl4WXZ3V3dXNVYyZDFXN1lQTjFwcTlLcFg5MzFkbDRaTno1?=
- =?utf-8?B?NVR3N3lWZWU1ZzZNOHRVOEF5L2hvL3BwR1FRMWFydGM3bmtjdWNNMU41V0Uw?=
- =?utf-8?B?b0JLWVQ2RVhaSnFKWFkyZk5zRnErb2VLUUZXaUY5TjFnRjNVMjJ4QUs1RnNC?=
- =?utf-8?B?SWVLSWx4WjlZR0ZrV3VCZmpzOGs4d1doaTlTMTRpNHJwQjVNQzB6M3ZJRzNo?=
- =?utf-8?B?MEhSUTJrNE9iRVh5aU54T1hmUldXNkhCM3BUZFpDMksyaDZrRFB5cUF6V2xx?=
- =?utf-8?B?V1NuUGpzNkFDYzRJQ1E5bHhVTHBtbjM5b2VWTUpiQmxLRkc4cWdMTHY0OEYv?=
- =?utf-8?B?U2hBVkhFQjFqSTRyVVJzb0lRdzNLVS9qWGlTZ3JkZExOTW5KN1IvYVAwbDZF?=
- =?utf-8?B?V05XZFhPZ1NkN05PZ1hGK2RIRCt2ODRtanhzWHk3UGxwTXBOWHpmdC9leE8r?=
- =?utf-8?B?YmJZb3Ezdk5mY0cvTmdEcUR6U1FWRG1iQ25Ya2c2WlFkakJrNytwU0QzVHZ1?=
- =?utf-8?B?VnpKS2kyWHpCRUNnYjdLR251by9HYUwzdGZ1bUxHdURlamI1NU4wamNqdm93?=
- =?utf-8?B?dXNOaWg0TnFQYkR2Vnkrbjh1YXJ1R0U1WktpRXhhdEhWNTAzOHlBaG9NdVNn?=
- =?utf-8?B?VFNOb0dPNmdCYmpBTmd4bytDb0htNEdLcjFLbmtzcTRMZ2dVbE9EZDA2ZTY0?=
- =?utf-8?B?M0RPSFZHa3RsanZDZHpSRHVuKy9vMGwwWGNiMXhYNkE5NWwrMmk5dHNLQUJy?=
- =?utf-8?B?NXloMDd1dURIOHRWT1NldCsvT0F5N3BqZVVUTjhkeTNpMm9rSW1QeHB3WGJk?=
- =?utf-8?B?MlozVWVCREplQ2FieHlnVWVZM0thTU5zS1dZNy9KMU00S2JaWjRoZUJ0RVdj?=
- =?utf-8?B?cGN2Sk1NdVdKRnFQVkNMZVpkZzgxYjhScy9mKzVlRTlBeXczamE5YldVYk5K?=
- =?utf-8?B?WkNEOWVnOVVQSGVRR0h0YVlpeVZnSG5wQXdNd3ZiRUVjOHJEWCszcFEvYTR0?=
- =?utf-8?B?cmh4Zk1SaFB6SStVN3ZUdVhya2xxU29NWEM0MytTY25oWDB6eTFESDF0cnI4?=
- =?utf-8?B?SVFkQW5zdFNhdjZkTC9QRWdpMHZYMjd0TE1UTm0vSFdaQWR2Ui9KK2JzTTF5?=
- =?utf-8?B?bWJJNEhKdEQrSVFHek1BRzF3SzZNeWlKNEhIbHVIVGVOZ1AyeGE0S2FnUGkr?=
- =?utf-8?B?SHNMSU9ETG9KQi9nblRyNE9WeG9wVE1pNVRPWndnY05BbEhNaVZvWGJBQ1Jj?=
- =?utf-8?B?K1Uza0lBdmQ0UEVtdlNOd3BlTmVPZi8zMHN0SXZvWHAxckFNVGxHQ3NKVE5h?=
- =?utf-8?B?SmpzKzUzWCtpanRaREg2RHVrVU1nM1NTcWtBNkYwNE90MjRPemVDaENENEVB?=
- =?utf-8?B?M3U5L2V6aDJOZWZVZEM3Mm8xYVhDaGdDWUlienJOamx0M29MSkRqMms0WnNM?=
- =?utf-8?B?QjVuV2wxUzZ1N0NnVlYwendYb29vbGk5SUU5clpUOHpPS2NEVXBERTdpdzVr?=
- =?utf-8?B?SUh6a3VmZ2NTSEw4VjdXdFI5Q2pabGNhc1RvUHdieU5CRnBuK1JkN3JmNUlu?=
- =?utf-8?B?b1Fjczc2VFk0U0N5VHZsNGdPM0o5MW1LSGl2bTRMSUM5d0grT1gwaExDWVJu?=
- =?utf-8?B?R1pnVmRkV2hNR050SWxuWE9jd3JncldKOWxYWlQ4VHFQWUVLcWxlaitQanYy?=
- =?utf-8?Q?LYe4HKnHOtaY31wVA7?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0e7fe974-aba8-4ac1-2ec7-08df5d5498f4
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:16:43.6487
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9685JwT/4gJ5JwY5Xz7IG4aHmwiQVVLbdu4Nb8ZIbWVcBZL0xpSWaJkHu52qhzR2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8717
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_141654_547544_7265E078 
-X-CRM114-Status: GOOD (  26.61  )
-X-Spam-Score: -3.0 (---)
+X-CRM114-CacheID: sfid-20261218_142925_150943_C2656783 
+X-CRM114-Status: GOOD (  24.23  )
+X-Spam-Score: -5.3 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -160,237 +100,340 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Thu, Dec 17, 2026 at 10:34:07PM +0000, André Draszik wrote:
+> Add an initial IIO driver for the Samsung S2MPG10 PMIC power meter.
+> 
+> This initial version supports single-shot power and current readings
+> for all S2MPG10 buck converter and LDO outputs, as well as the battery
+> voltage (VBAT), using slot 0 and stopping the meter while idle.
+> Optional devicetree channel nodes can override rail labels, and
+> fwnode_xlate exposes the channels to in-kernel consumers such as
+> iio-hwmon.
 
+...
 
-On 12/16/2026 1:33 PM, Babu Moger wrote:
-> The kmode_cpus and kmode_cpus_list files are specific to the
-> global_enable_per_cpu kernel mode. User space uses them to enable and
-> disable the mode per-CPU. A resource group can be assigned to the
-> global_enable_per_cpu kernel mode only after it is created, via a separate
-> resctrl file, so the files are created in a hidden state when an rdtgroup
-> is created.
-> 
-> Introduce rdtgroup_kmode_global_files_show() to control the visibility of
-> these files for individual resource groups. Show the files only for the
-> group backing the active global_enable_per_cpu kernel mode and hide them
-> for all other groups.
-> 
-> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-> Signed-off-by: Babu Moger <babu.moger@amd.com>
-> ---
-> v8: Rename the helper to rdtgroup_kmode_global_files_show() to match
->      its struct rdtgroup parameter and fix the function comment.
->      Add context to the changelog on why the files are specific to the
->      global_enable_per_cpu kernel mode and why they are created hidden.
->      Use "global_enable_per_cpu" instead of "global per-CPU" in the
->      subject and changelog.
-> 
-> v7: Updated the prototype rdtgroup_kmode_global_files_show().
->      Moved the patch after both rdtgroup_kmode_global_activate() and
->      rdtgroup_kmode_global_deactivate() is Introduced, so the change is
->      symmetrical.
->      Updated the changelog.
-> 
-> v6: Helper named for the global per-CPU files instead of unhiding every
->      hidden file on the group.
->      https://lore.kernel.org/lkml/34aa4824-810b-4c81-8188-f2f37e1dc277@intel.com/
-> ---
->   fs/resctrl/rdtgroup.c | 20 ++++++++++++++++++++
->   1 file changed, 20 insertions(+)
-> 
-> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-> index e2c9b38f9bb3..b1918bf6beec 100644
-> --- a/fs/resctrl/rdtgroup.c
-> +++ b/fs/resctrl/rdtgroup.c
-> @@ -1169,6 +1169,24 @@ static int resctrl_kernel_mode_show(struct kernfs_open_file *of,
->   	return 0;
->   }
->   
-> +/* Show or hide kmode_cpus and kmode_cpus_list on @rdtgrp. */
-> +static void rdtgroup_kmode_global_files_show(struct rdtgroup *rdtgrp, bool show)
-> +{
-> +	struct kernfs_node *kn_file;
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/build_bug.h>
+> +#include <linux/cleanup.h>
+> +#include <linux/delay.h>
+> +#include <linux/device.h>
+
+> +#include <linux/device-id/of.h>
+
+No, this should come with bus header (platform_device.h in this case).
+
+> +#include <linux/errno.h>
+> +#include <linux/lockdep.h>
+> +#include <linux/math64.h>
+
+> +#include <linux/mfd/samsung/s2mpg10.h>
+
+It's not generic either (since you grouped the rest, makes sense to place it
+after iio but before DT).
+
+> +#include <linux/module.h>
+> +#include <linux/mutex.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/property.h>
+> +#include <linux/regmap.h>
+> +#include <linux/string.h>
+> +#include <linux/sysfs.h>
+> +#include <linux/types.h>
+> +#include <linux/unaligned.h>
+> +#include <linux/units.h>
+
+> +#include <asm/byteorder.h>
 > +
-> +	kn_file = kernfs_find_and_get(rdtgrp->kn, "kmode_cpus");
-> +	if (kn_file) {
-> +		kernfs_show(kn_file, show);
-> +		kernfs_put(kn_file);
+> +#include <linux/iio/iio.h>
+> +
+> +#include <dt-bindings/iio/adc/samsung,s2mpg10-meter.h>
+
+...
+
+> +#define S2MPG10_METER_VBUS_FS_UV		5400000
+
+_uV
+
+...
+
+> +struct s2mpg10_meter {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+
+So, are the duplicates? Otherwise add a comment explaining why 'dev' is here.
+
+> +	struct s2mpg10_meter_rail *rails;
+> +	unsigned int num_rails;
+> +	struct s2mpg10_meter_volt volts[S2MPG10_METER_MAX_VOLTS];
+> +	unsigned int num_volts;
+> +	/* Protects hardware register sequences and @shutdown */
+> +	struct mutex lock;
+> +	bool shutdown;
+> +};
+
+...
+
+> +static int s2mpg10_meter_start(struct s2mpg10_meter *st,
+> +			       const struct s2mpg10_meter_slot *slots,
+> +			       unsigned int num_slots)
+> +{
+> +	u8 mux[S2MPG10_METER_NUM_SLOTS] = { };
+> +	unsigned int ctrl1;
+> +	__le16 bucken_le;
+> +	u8 lpf_mode = 0;
+> +	u16 bucken = 0;
+> +	int ret;
+> +
+> +	lockdep_assert_held(&st->lock);
+
+Also use __must_hold(). Entire IIO has it enabled.
+Ditto for other locked functions.
+
+> +	for (unsigned int s = 0; s < num_slots; s++) {
+> +		u8 muxsel = slots[s].muxsel;
+> +
+> +		mux[s] = muxsel;
+> +		if (slots[s].lpf_current)
+> +			lpf_mode |= BIT(s);
+> +
+> +		if (muxsel >= S2MPG10_METER_MUXSEL_BUCK_FIRST &&
+> +		    muxsel <= S2MPG10_METER_MUXSEL_BUCK_LAST)
+> +			bucken |= BIT(muxsel - S2MPG10_METER_MUXSEL_BUCK_FIRST);
 > +	}
 > +
-> +	kn_file = kernfs_find_and_get(rdtgrp->kn, "kmode_cpus_list");
-> +	if (kn_file) {
-> +		kernfs_show(kn_file, show);
-> +		kernfs_put(kn_file);
+> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0, mux,
+> +				sizeof(mux));
+
+Wrap on logical borders
+
+	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_MUXSEL0,
+				mux, sizeof(mux));
+
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	ret = regmap_write(st->regmap, S2MPG10_METER_CTRL4, lpf_mode);
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	bucken_le = cpu_to_le16(bucken);
+> +	ret = regmap_bulk_write(st->regmap, S2MPG10_METER_BUCKEN1,
+> +				&bucken_le, sizeof(bucken_le));
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	/* Never write CTRL1 whole: preserve NTC_SAMP_RATE bits */
+> +	ctrl1 = FIELD_PREP(S2MPG10_METER_CTRL1_INT_SAMP_RATE,
+> +			   S2MPG10_METER_INT_RATE_DEFAULT) |
+> +		S2MPG10_METER_CTRL1_METER_EN;
+> +	ret = regmap_update_bits(st->regmap, S2MPG10_METER_CTRL1,
+> +				 S2MPG10_METER_CTRL1_INT_SAMP_RATE |
+> +				 S2MPG10_METER_CTRL1_METER_EN, ctrl1);
+> +	if (ret)
+> +		goto err_stop;
+> +
+> +	fsleep(S2MPG10_METER_INT_SETTLE_DEFAULT_US);
+> +	return 0;
+> +
+> +err_stop:
+> +	s2mpg10_meter_stop(st);
+> +	return ret;
+> +}
+
+...
+
+> +static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
+> +				     struct iio_chan_spec const *chan, int *val)
+> +{
+> +	struct s2mpg10_meter_slot slot = {
+> +		.muxsel = chan->type == IIO_VOLTAGE ?
+> +			  st->volts[chan->address].muxsel :
+> +			  st->rails[chan->address].muxsel,
+> +		.lpf_current = chan->type != IIO_POWER,
+
+Not sure if this is anyhow better than plain assignments done separately
+(before calling guard()() below).
+
+> +	};
+> +	u8 buf[S2MPG10_METER_LPF_BYTES];
+> +	int ret, stop_ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	if (st->shutdown)
+> +		return -ESHUTDOWN;
+> +
+> +	ret = s2mpg10_meter_start(st, &slot, 1);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
+> +			       buf, sizeof(buf));
+> +	if (!ret)
+> +		*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
+> +
+> +	stop_ret = s2mpg10_meter_stop(st);
+> +
+> +	return ret ?: stop_ret;
+
+I would refactor this as
+
+	ret = regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
+			       buf, sizeof(buf));
+	if (ret) {
+		s2mpg10_meter_stop(st);
+		return ret;
+	}
+
+	*val = get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
+	return s2mpg10_meter_stop(st);
+
+> +}
+
+...
+
+> +static int s2mpg10_meter_read_raw(struct iio_dev *indio_dev,
+> +				  struct iio_chan_spec const *chan,
+> +				  int *val, int *val2, long mask)
+> +{
+> +	struct s2mpg10_meter *st = iio_priv(indio_dev);
+> +	const struct s2mpg10_meter_rail *r;
+> +	u32 rem;
+> +	int ret;
+> +
+> +	switch (mask) {
+> +	case IIO_CHAN_INFO_RAW:
+> +		ret = s2mpg10_meter_read_single(st, chan, val);
+> +		return ret ?: IIO_VAL_INT;
+
+Spell if normally.
+
+> +	case IIO_CHAN_INFO_SCALE:
+> +		switch (chan->type) {
+> +		case IIO_VOLTAGE:
+> +			*val = S2MPG10_METER_VOLTAGE_FS_MV;
+> +			*val2 = S2MPG10_METER_ADC_MAX;
+> +			return IIO_VAL_FRACTIONAL;
+> +		case IIO_POWER:
+> +			r = &st->rails[chan->address];
+> +			*val = div_u64_rem(r->power_lsb_pw, NANO, &rem);
+> +			*val2 = rem;
+> +			return IIO_VAL_INT_PLUS_NANO;
+> +		case IIO_CURRENT:
+> +			r = &st->rails[chan->address];
+> +			*val = div_u64_rem(r->current_lsb_pa, NANO, &rem);
+> +			*val2 = rem;
+> +			return IIO_VAL_INT_PLUS_NANO;
+> +		default:
+> +			return -EINVAL;
+> +		}
+> +	default:
+> +		return -EINVAL;
 > +	}
 > +}
+
+...
+
+> +	for (unsigned int i = 0; i < indio_dev->num_channels; i++) {
+> +		const struct iio_chan_spec *chan = &indio_dev->channels[i];
 > +
->   /*
->    * resctrl_kmode_global_online_cpu() - Enable kernel mode on @cpu
->    * @cpu: CPU that has just been brought online
-> @@ -1227,6 +1245,7 @@ static void rdtgroup_kmode_global_deactivate(struct rdtgroup *rdtgrp)
->   
->   	resctrl_reset_kmode_global(cpu_online_mask);
->   	cpumask_clear(&resctrl_kmode.cpu_mask);
-> +	rdtgroup_kmode_global_files_show(rdtgrp, false);
->   
->   	resctrl_kmode.active = RESCTRL_INHERIT_USER;
->   	resctrl_kmode.rdtgrp = &rdtgroup_default;
-> @@ -1255,6 +1274,7 @@ static void rdtgroup_kmode_global_activate(struct rdtgroup *rdtgrp,
->   
->   	cpumask_copy(&resctrl_kmode.cpu_mask, cpu_online_mask);
->   	resctrl_configure_kmode_global(&resctrl_kmode.cpu_mask, rdtgrp, true);
-> +	rdtgroup_kmode_global_files_show(rdtgrp, true);
->   }
->   
->   static int resctrl_kmode_parse_state(char *val, enum kmode_state *state)
+> +		if (chan->type == type && chan->channel >= 0 &&
+> +		    (u64)chan->channel == iiospec->args[1])
 
-Sashiko reported:
+Why casting?
 
-https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=18
+> +			return i;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
 
-commit bc0dc0c33db1969ee6c8b178f67f3b5acc5ef9bf
-Author: Babu Moger <babu.moger@amd.com>
+...
 
-fs/resctrl: Control visibility of global_enable_per_cpu group files
+> +	st->rails = devm_kzalloc_objs(dev, *st->rails,
+> +				      ARRAY_SIZE(s2mpg10_meter_inputs));
+> +	if (!st->rails)
+> +		return -ENOMEM;
+> +
+> +	for (unsigned int i = 0; i < ARRAY_SIZE(s2mpg10_meter_inputs); i++) {
+> +		st->rails[i] = (struct s2mpg10_meter_rail) {
+> +			.label = s2mpg10_meter_inputs[i].name,
+> +			.current_lsb_pa = s2mpg10_meter_inputs[i].current_lsb_pa,
+> +			.power_lsb_pw = s2mpg10_meter_inputs[i].power_lsb_pw,
+> +			.id = s2mpg10_meter_inputs[i].id,
+> +			.muxsel = s2mpg10_meter_inputs[i].muxsel,
+> +		};
+> +	}
+> +	st->num_rails = ARRAY_SIZE(s2mpg10_meter_inputs);
 
-This commit adds rdtgroup_kmode_global_files_show() to unhide the
-kmode_cpus and kmode_cpus_list files when a resource group is activated
-for global_enable_per_cpu kernel mode, and hide them again when that
-mode is deactivated.
+Can you assign this first and
 
- > diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
- > index e2c9b38f9bb3a..b1918bf6beecc 100644
- > --- a/fs/resctrl/rdtgroup.c
- > +++ b/fs/resctrl/rdtgroup.c
- > @@ -1169,6 +1169,24 @@ static int resctrl_kernel_mode_show(struct 
-kernfs_open_file *of,
- >  	return 0;
- >  }
- >
- > +/* Show or hide kmode_cpus and kmode_cpus_list on @rdtgrp. */
- > +static void rdtgroup_kmode_global_files_show(struct rdtgroup 
-*rdtgrp, bool show)
- > +{
- > +	struct kernfs_node *kn_file;
- > +
- > +	kn_file = kernfs_find_and_get(rdtgrp->kn, "kmode_cpus");
- > +	if (kn_file) {
- > +		kernfs_show(kn_file, show);
- > +		kernfs_put(kn_file);
- > +	}
- > +
- > +	kn_file = kernfs_find_and_get(rdtgrp->kn, "kmode_cpus_list");
- > +	if (kn_file) {
- > +		kernfs_show(kn_file, show);
- > +		kernfs_put(kn_file);
- > +	}
- > +}
- > +
- >  /*
- >   * resctrl_kmode_global_online_cpu() - Enable kernel mode on @cpu
- >   * @cpu: CPU that has just been brought online
+	st->rails = devm_kzalloc_objs(dev, *st->rails, st->num_rails);
 
-Can hiding and re-showing kmode_cpus or kmode_cpus_list with 
-kernfs_show() race with kernfs_unbreak_active_protection() in 
-rdtgroup_kn_put()?
+?
 
-rdtgroup_kmode_cpus_show() calls rdtgroup_kn_lock_live(), which drops
-kn->active via kernfs_break_active_protection() before taking
-rdtgroup_mutex.  rdtgroup_kn_unlock() -> rdtgroup_kn_put() then restores
-kn->active after dropping rdtgroup_mutex.
+...
 
-Because active protection is broken, kernfs_show(kn, false) can 
-deactivate the node and drain immediately.  A subsequent kernfs_show(kn, 
-true) on the same group can then observe kn->active == 
-KN_DEACTIVATED_BIAS + 1:
+> +	device_for_each_child_node_scoped(dev, child) {
+> +		struct s2mpg10_meter_rail *r;
+> +		int idx, ret;
+> +		u32 reg;
+> +
+> +		ret = fwnode_property_read_u32(child, "reg", &reg);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to read channel reg\n");
+> +
+> +		idx = s2mpg10_meter_find_input_idx(reg);
+> +		if (idx < 0)
+> +			return dev_err_probe(dev, -EINVAL,
 
-CPU0 (read kmode_cpus)            CPU1 (write info/kernel_mode)
-kernfs_seq_start()
-   kernfs_get_active_of()
-rdtgroup_kmode_cpus_show()
-   rdtgroup_kn_lock_live()
-     kernfs_break_active_protection()
-                                   rdtgroup_kmode_global_deactivate()
-                                     kernfs_show(kn, false)
-                                       kn->active = KN_DEACTIVATED_BIAS
-                                       kernfs_drain()  /* returns */
-   rdtgroup_kn_unlock()
-     mutex_unlock(&rdtgroup_mutex)
-     kernfs_unbreak_active_protection()
-       atomic_inc(&kn->active)  /* KN_DEACTIVATED_BIAS + 1 */
-                                   rdtgroup_kmode_global_activate()
-                                     kernfs_show(kn, true)
-                                       kernfs_activate_one()
-                                         <-- WARN_ON_ONCE
-kernfs_seq_stop()
-   kernfs_put_active_of()
+I tend to use ECHRNG here.
 
-This triggers WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS)
-in fs/kernfs/dir.c:kernfs_activate_one().
-==================================================================
+> +					     "invalid input %#x\n", reg);
 
-It looks like the hide/show approach may introduce some complications. I 
-am not sure how best to resolve them.
+> +		if (seen_int & BIT_ULL(idx))
 
-Is this issue significant enough to address?
+You wanted test_and_set_bit() from bitops.h.
 
-An alternative is to dynamically create and remove kmode_cpus and 
-kmode_cpus_list in the backing group when global_enable_per_cpu is 
-enabled or disabled, instead of pre-creating hidden files and toggling 
-their visibility.
+> +			return dev_err_probe(dev, -EINVAL,
 
-Any other alternative?
+EEXIST
 
-==================================================================
+> +					     "duplicate channel %#x\n", reg);
+> +		seen_int |= BIT_ULL(idx);
+> +
+> +		r = &st->rails[idx];
+> +		if (fwnode_property_present(child, "label")) {
+> +			ret = fwnode_property_read_string(child, "label",
+> +							  &r->label);
+> +			if (ret)
+> +				return dev_err_probe(dev, ret,
+> +						     "invalid label for channel %#x\n",
+> +						     reg);
+> +		}
+> +	}
 
- > @@ -1227,6 +1245,7 @@ static void 
-rdtgroup_kmode_global_deactivate(struct rdtgroup *rdtgrp)
- >
- >  	resctrl_reset_kmode_global(cpu_online_mask);
- >  	cpumask_clear(&resctrl_kmode.cpu_mask);
- > +	rdtgroup_kmode_global_files_show(rdtgrp, false);
- >
- >  	resctrl_kmode.active = RESCTRL_INHERIT_USER;
- >  	resctrl_kmode.rdtgrp = &rdtgroup_default;
+...
 
-Does removing a pseudo-locksetup or pseudo-locked group while it backs
-global_enable_per_cpu leave resctrl_kmode.rdtgrp dangling?
+> +	st->dev = dev;
 
-resctrl_kmode_global_validate() only checks rdtgrp->mode !=
-RDT_MODE_SHAREABLE when !ctrl_inherit, so writing
-global_enable_per_cpu:ctrl=inherit;mon=assign;group=G/ to info/kernel_mode
-accepts a group in RDT_MODE_PSEUDO_LOCKSETUP or RDT_MODE_PSEUDO_LOCKED.
+So, 'dev' is a dup. You can derive it from regmap.
 
-When G is removed with rmdir, rdtgroup_rmdir() calls rdtgroup_ctrl_remove()
-directly for those modes, bypassing rdtgroup_rmdir_ctrl() and its
-rdtgroup_kmode_global_deactivate() call.
+> +	st->regmap = regmap;
 
-Once G and G->kn are freed, a subsequent write to info/kernel_mode or
-unmount passes the freed resctrl_kmode.rdtgrp here and dereferences
-rdtgrp->kn in rdtgroup_kmode_global_files_show(), and reading
-info/kernel_mode hits the same use-after-free in resctrl_kmode_group_path().
+-- 
+With Best Regards,
+Andy Shevchenko
 
-In addition, rdtgroup_locksetup_enter() frees rdtgrp->mon.rmid via
-free_rmid(), so mon=assign programs a freed RMID into hardware.
 
-Rejecting pseudo-locksetup and pseudo-locked groups in
-resctrl_kmode_global_validate() regardless of ctrl_inherit would avoid 
-both problems.
-
-======================================================================
-
-Again, rejecting the RDT_MODE_PSEUDO_LOCKSETUP and 
-RDT_MODE_PSEUDO_LOCKED group unconditionally (before the ctrl_inherit 
-check), should resolve this issue (Patch 16).
-
-Thanks
-Babu
 
