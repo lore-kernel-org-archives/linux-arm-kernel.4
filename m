@@ -2,179 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76B44606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:21:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF69E606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:29:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jmUQaUV+;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=p2PlX+Ve;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=MdReLjyC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vsac0dTk;
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=UEphRBK+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=w9mNu3sU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=; b=jmUQaUV+MgCzlV
-	KB4/jRintkvx0P3a72uv3oSAKD8TLZB9nbiPbgp//BMaZD2hBUlBVX6oG+iSMI543dbKNJCwJFhhs
-	LdX6fB+6W5Y4pyQjTyW1qX5YNQvA07cvvucanagm6uUWV/TATn6pHp9iN8csAnL6GiyOHYacElMC2
-	6t/NDfRTfeMFMBazweF5vKpDLySrWu4IUkNbFYSFmnFEvUHMX9BRr9l3H7o9umaz+5tQa/q5mjZhk
-	clD2Yl0u9+vj03XF/2qsaZ8Z08sBj2UQK6acNFDY5OzAvgzKNB/pzc8uj08RU17AoCpqTE62rvBmb
-	RIN+/qG6OmPNiAu/8tHg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2O+u2Nne+t93rmdZoSUq4dAmVOX63YJ1oEbmSj2qAEM=; b=Vsac0dTkuA114E70AWLUz2qMek
+	z9sn5Oym85fZWNw5X9sn0J1uuuL3xD4bIJq9X2L+ZqEkTAFYnNXM5ru8RDJ+agMqhfvDip7mYvVjz
+	ysxKKvhmH7L6BgI+4bhmXlngMCYSHttApYsc/Q9LoWp1bxQJNsSOwZCO/ScAH2R4w1at2ggIlovW5
+	hKYJ0IdCDJ5aj+oJmop+eP6h1jVzv6AQWlubgXOz9aX4fFoU4TSV5frbOOcZlpxBuhn0k4bA53kKb
+	ssfJzdl3Ju78Vrcx+deNrxwJs2e1CD34H74TzWgjv1kRc47E3qBGnb9DhuyrujxhLutLUrOvmOIW6
+	Uh6kNjnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXtQ-00000002YdT-0UtK;
-	Fri, 18 Dec 2026 13:21:04 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xeY1I-00000002b01-3mUm;
+	Fri, 18 Dec 2026 13:29:12 +0000
+Received: from fout-a8-smtp.messagingengine.com ([103.168.172.151])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXtN-00000002Ycj-3oe7
+	id 1xeY1G-00000002ayx-1RYT
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 13:21:03 +0000
-Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BIBfdFW471313
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 13:21:01 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=; b=p2PlX+VeIaqGn4YX
-	/6QsyPCMX7Sj4LmJJawSLvUImVC49CJ3NyFV7nuLJEINBUjWqj14Q33ZdyDX/RBF
-	Ak3yu4N7PzcM+71jYB6GwN8D8EjD6SsKZ8I5JNcqLKHahp3o659mt61XTKcdvwk+
-	APfpy4TTIXcEUfKndLFSOJlU4rDdJvuvL7Ae28ZHowG0FYIGCbVfzDCXdxUWrGFV
-	bK5fXJPLq2C1YUJ7PZtGSqtdN2zk0KU+QX7ezVQhawwhPboA9xj+0UoMfgjAfusV
-	cZoZsS/3O7D13xHT0CHXSFkO+v5qDBGkVNWYZ4w+xcKVT8vlcvHylRrjMCf3mmQY
-	J/kJ+w==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmwjpa4vn-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 13:21:01 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f1a4053a0eso84881e0c.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 05:21:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797600060; x=1798204860; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-        b=MdReLjyCY4DftsR82H3059KCbb1ve/RgLiDIHazBbXBEK+6zG0tNlsRXq19H7TsCt0
-         riXBRx23bWy8l3QQ4XPfxicUKNS5rUB89FLWfK+4q+rtCZ+rcRe1dhNG8qCaD4LTbEqW
-         zkyw2gxPqS0BvURNQOZT/NsoeyLBANPXdCTrCsEU/TyFE1OVcj47WuikmfhlJl2Q7vZL
-         8Mq85EfS6/mnbApJD6f3s9AiBhz+gZKA4k526yKgW9KZmAtHUuNmisl+GSA9/OUzQntg
-         Vg7U3NZcvZE0mj67ielREmOmLFuEhTZabCzG/KDPLZkoLm/iZb3j2YOGcUYrK1gIHbbS
-         qLwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797600060; x=1798204860;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uoGMYMW1hkGBWDgTYFrEByOkwfI5GbTTrQ2BSHLOAv0=;
-        b=Xkz6KPZAZN0rCxfomjyJC+mF/sfMFCSzdexCoVCIcNupciW+UldGqsniyMcmuQU9Ky
-         eIYKTAMrKzBtinPax4T+G39wd5CHEwYHDSb9jjPiqXs5QMqCBrFR4n53KKHsFHOMpXT4
-         SERWuklhtjkQflJP8muQn48ronP86FmkkJqx6nHjlQznhUzu5oCQy6JL/eQwUvGknQz/
-         Wd2662A4opWISsRBD/3MATWF5O/lx+HeyBvg28f62tLK3kJiNf64UKLD5XvdfVCXSfrf
-         ByqdcaIPQd0+RjX6GJn089QMubzEfeq4jEv43Wg//idjtzavZwf3rvuIA0cwR/FsBIOV
-         40Cg==
-X-Forwarded-Encrypted: i=1; AL+hErEOq2AA7szQDPIRS/VRtnTtvQALFwuMUTTt3JIHBRlXWHVLOmGaC4KXWss8MI8V44EEqNhJ6//0U6RhC+9qPt/R@lists.infradead.org
-X-Gm-Message-State: AB4q+uHE6v360RPODgUP4Md0m6IB7nP+SDztMXzjewevP5m1j18/6Y+E
-	TWqeKh1ulF+hBpwBrXx4hv3IDE1SnXglpu9aYyXYq7excZbKjFI+5a76aw7Mh9VCJH2K0lmy2pq
-	jTxrAS4G2p/Y7nTlYbJo86ei/tbpz46F66rX4vSmS85/F3J+VNmiseN4yuZMJTTBwMb1w+6sLNd
-	qaeg==
-X-Gm-Gg: AZFdTZd4+BErvqWwN/aY7V5iKVS1+CFOHN2rq12tLKzM9Rlp79YMeStmjaQKewG7JeW
-	dwVg1cykIp5u6rYDMLKe49x8QbJUdlbJDz3ezewMf3+pIGgZqZihrA3DONDBy9UkGg8fVgFKRNb
-	/WwAOm0lkesOcZb2HFFe7FaqBP9cNIQ6TbZC/wFrleehmsuYMnkt7l68b8cN6NFkXA79iAqVsnH
-	vOmncrd4mTK9KQCYpqsazqvZzASNUVW++nYuAEc7ohizlTXussiRvdN0JlFq4tqIsNdy0H4Ksre
-	DYULFaYu9BJ7z6tvuCtjMCqtPyMq3ycajd44lN96x3imA3TPyDQpJUmzzerzq+ErBAwx9p3TuTc
-	6T0Qqz9dKZivTRR46skccUnvsn3+FI5siGDJjBZYsYhAPsuEtyvs2q8aO5D8JWFB7eXjusgdMFT
-	co8u2X8Q==
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2786891e0c.5.1797600060222;
-        Fri, 18 Dec 2026 05:21:00 -0800 (PST)
-X-Received: by 2002:a05:6122:e004:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1bfb8ed05mr2786860e0c.5.1797600059679;
-        Fri, 18 Dec 2026 05:20:59 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670cadeb9sm267971466b.7.2026.12.18.05.20.53
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 05:20:58 -0800 (PST)
-Message-ID: <b44270da-035a-4ac3-b589-ffc420f2c682@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 14:20:53 +0100
+	Fri, 18 Dec 2026 13:29:12 +0000
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailfout.phl.internal (Postfix) with ESMTP id 6631CEC0282
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 08:29:04 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-04.internal (MEProxy); Fri, 18 Dec 2026 08:29:04 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797600544;
+	 x=1797686944; bh=2O+u2Nne+t93rmdZoSUq4dAmVOX63YJ1oEbmSj2qAEM=; b=
+	UEphRBK+dbSeVPgZw80ACl197ZqkUkOcZ/NwdXDQ/2mXRpxnKwogFz0vQ7jJYMEh
+	G/o9ohjR984RTv53U0P6d2xyjp1jaVkmTJgUYBGfB1gRrskO1+lzDrGCFDvXLYw+
+	q2egKQQ3QdyqFCibmMsiRrljeu5fYtxT1fKyad/Mqk8f2XqAWQCgnSXyHf/1sh0m
+	LmeukziZVM4pXptLmCeMloSPFXohSql4nvo9rZw8O2sPsxucFxWh6ISh8/G+oiRE
+	lGlg6Ui+KcXQ6cM5Y0nvb62xyowCF1EqH/wAeT9zlaSJh9KPPeR9qAsxMPdGYuce
+	ZKKflMK/DT9wNCAns1MzQA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797600544; x=
+	1797686944; bh=2O+u2Nne+t93rmdZoSUq4dAmVOX63YJ1oEbmSj2qAEM=; b=w
+	9mNu3sUU5urbyXhWf2Ul/PFIQJc94pz3pFHytn5Dl4wG6lc/77fv+4RcXfoj+qRu
+	WKxovaRcv4iUxh01rvPDuTdF26s0vdJMqURwf0OxQcCEx84mNspkw8bZVEQofAvF
+	rQKhJTknmGDqJMOpCskO3EE3WPyaNt7ijUetH+0BefAuPQuqgOtoD4OS4fhK9o19
+	BJgnsV4aEYp82havuvRXZIsX8M9uq+cwUAnwyjT0Gj5+ezZthdBTQ5JMfdNcqjm8
+	AOX/Ik6wRiY5xeO/meiNf2Tr/dF2LduXKa3bldvgy8tDzlIiu7+7cju+SmybDgHv
+	KZYWRjbzyL6e8p/Mc8UFg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797600544; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm3:rsa-sha256:j3DTL81WrZXmOt7AIw6p0vgxXu6rer+iirdCu07SqaC6cdz
+	ovLYQjVJsLId+K5mNJ9PTS4f3HAeHvqPHhr/P7IFFm+bWCfUA+hmVRj4fywqZPH0
+	2H6tNUG6gjpd4BBe16TJIVXZ+2DtiBPwb6xE99HngqjBW7+Oq6iRDc/wBZQ8Dywn
+	h7IZxWbJoOj6XxZF1ABQRBzIt4CFoTrRFg+ECiAny7KDKvMypEE18Vlcd+ytj2sQ
+	N6weXPT+H9Y51DSFs08v9/ZSB5h3cygnWEHXwLd4wKs6pCHPmRfgaKayFhaL30pH
+	7bMS2LUOiEf/XqpaQErujpw9ZeRmpk3ADL0reFw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:kinc9vk9G9o+NX6n+QsGi1WI1uhntffPtgrD4V2LxGM=:bWsZ3Y5fBeY/1HhHZOmPlKATZs5oEBtb6jSZLlLn7tg=;
+X-ME-Sender: <xms:HzUlazrR0x3vm_iQHtJHjtu2nZNMlyNbrPyO8X6UEpL8krb3h0z75Q>
+    <xme:HzUla-GkTGJuxUqehCrQR_UILBBOaxO7xBhP_WgqDnULYIh2WQXDbLIldfDTSIHxO
+    f-QJGR-BQqIBgYchDI8Gb1oOQjCQewY0DE7cG4_zGrsx_VuMqwanwd0>
+X-ME-Received: <xmr:HzUla__JEzXXSVOc-FDUl8roruXXVdyLtslXzya_FLx7_Zjbx0UturdNwgFdG9bWgA0T9YIvtZklsMi_IisLonU1M_fRSDA>
+X-ME-Proxy-Cause: dmFkZTFXTT5tsP3lF+s3YpWYtgHIoHMU+ZH2rUjZIZzwbFL5lQw4dkndLFKWIvP+XKnRce
+    Fd1OXuGFGO3f8BdG5WAcryDRPSneUMuuI1xaC2x8YKVt6xTcr41Q2NlJbyPlcdiqfmQ6h5
+    WYobtne42/T1Qn2kySeEvFcdCByYDKghZn0nNwlEM9iB8ve5wO7o7clR5aAPkMGAtwGBb+
+    c41zmwl2qon1tpmGMCXILp9MamWSMmx+DkgxgG+vrL2UmLnpgq2lFKykvXKuwyhX5hJlhn
+    +gz/4RnnCfuqZs4rWQ+gN9ujRDAI/vU4uoI/QejBf62E7BXta4LgvMzXXpvRZp8x37eka9
+    AmOnW7cxQwDyMl5eQ3V+fGTHYc/Xk7PuAZPG6Zgj1z+0pOJl2bBn0RuK7zTgu44HhE9boT
+    kkwE5d/kaagcyPVXzVZDt2/oEPL6bD8ct9NKXc6oACD2yuADIApqAJ+yRpUBDrIqYJQzvx
+    Y5k1Ryc24tvmB20htsgnOSRD0AJ8J4Ad/YYQUi0K1zGF3uCt6W13J14eSVFVf8ke17LEUT
+    l+f4If7gHFUW4ibeBe63oV5LNy4s+zWmnxIdRKydiVyPEUBhMdYF0SbZT1XOhB5lAv+asz
+    krQeH83+QlPkb/Yz5UONc3Wq8g0YXJEVvOaXuxxVkcbbIqV9mzl75o/6OyRg
+X-ME-Proxy: <xmx:HzUlazTrjRAA7VYuJ06oMwVu5jlTMapGa178d5-_AI3bXooOOtusIQ>
+    <xmx:HzUla8rnWJS4OW_LNyMEvX_ZY8Ct_2FzoZHM60qbENUDCUZODv0Iyw>
+    <xmx:HzUla4OMBZh34EjBncfS_ak3HEA9zKqspqLNzoWXIo46UUVkIOhi8A>
+    <xmx:HzUla6wNsO32Lw3-hoJtFvzjSYi4qtwtrria2vImUv8vhDbkL-ligA>
+    <xmx:IDUla_ueIgTdNoKfnyVoMrEjPAdfgT7zP4TWFYtwbZGoXc-BIF9nAo8z>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 08:29:03 -0500 (EST)
+Date: Fri, 18 Dec 2026 14:29:00 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+To: Daniel Scally <dan.scally@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Jacopo Mondi <jacopo.mondi@ideasonboard.com>,
+	Keke Li <keke.li@amlogic.com>,
+	Dafna Hirschfeld <dafna@fastmail.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Heiko Stuebner <heiko@sntech.de>, linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 1/7] media: rppx1: Drop max_size param from
+ rppx1_params()
+Message-ID: <20261218132900.GJ1104229@ragnatech.se>
+References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
+ <20261218-v4l2-isp-resume-v2-1-f0b5fb6c22ca@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 23/23] arm64: dts: qcom: Add OnePlus Nord CE 4
-To: Aditya Choudhury <mail@inferno0230.in>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Jassi Brar <jassisinghbrar@gmail.com>,
-        Srinivas Kandagatla
- <srini@kernel.org>,
-        Amit Kucheria <amitk@kernel.org>,
-        Thara Gopinath <thara.gopinath@gmail.com>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@kernel.org>,
-        Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>,
-        Robert Marko <robimarko@gmail.com>,
-        Guru Das Srinagesh <linux@gurudas.dev>,
-        Viresh Kumar <viresh.kumar@linaro.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Krzysztof Kozlowski
- <krzk@kernel.org>,
-        Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-        linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-        linux-mmc@vger.kernel.org
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX2rHZM3ynPyeG
- 3LsqADHMucsH2cyZgqPliGQTKshQCFppD1mJAi/7ZXT99OEga/EZc2CSC87cFC5cI0YOLjqHY1F
- XneO0lGi6jADPpuHXP7By9lwQcj11sA=
-X-Proofpoint-GUID: wY0e9yHFOqqjumHtOvHqzbGuTHLU7GIS
-X-Proofpoint-ORIG-GUID: wY0e9yHFOqqjumHtOvHqzbGuTHLU7GIS
-X-Authority-Analysis: v=2.4 cv=XuJvqlF9 c=1 sm=1 tr=0 ts=6b25333d cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
- a=EUspDBNiAAAA:8 a=nBubgT0UH4RciWPBCZAA:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA1MyBTYWx0ZWRfX9w4qwGDkHDi1
- JkBrS4OinSU8YxGRd9tO7H+mLGWtDm9/i091KGAlFwEqGIHHCLnviObnRB403J61yWREQ+7OwkX
- u4N3OZBA+gykJcqkVJJyJUXEsPSD7zxiiilIGXdCLzBTqZ1M9snQZkrmpBcd9MUTSsiWdd9iIqj
- Juv85sV6k9OCbrMPPggfXWJ5eelsd8jO44n1wl7ijgOruu48vMVTX+U4/91G7GODqCxhwgAlAhB
- QWaZ9YEFx00jSF1v+erY0u0EM9wOIfBREUjECXBTrc2LevszHU7KBp4uu5Jw+viM/Jz1B3pyUvS
- G1sMJsVbcAG0ZE/B3WXe/jDzRkhNkV5vwOA6IGTMi+Ik4T4YJf//AxOUwB3VdHrH+bDrNjKO82H
- KVf254rt4AVxkuDuTqg22mE+HP8hC9lcocWiyoGggmvviDJ5zotH7etkuSa603mL/I0L3wIuIIm
- TlVQJbDzKuhavkucRiQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 malwarescore=0
- phishscore=0 suspectscore=0 spamscore=0 impostorscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612180053
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261218-v4l2-isp-resume-v2-1-f0b5fb6c22ca@ideasonboard.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_052101_962175_84BA59E8 
-X-CRM114-Status: GOOD (  10.42  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261218_052910_597360_6E9B6B01 
+X-CRM114-Status: GOOD (  26.97  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -185,19 +141,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/18/26 1:25 PM, Aditya Choudhury wrote:
-> Add a devicetree for the OnePlus Nord CE 4 (CPH2613, codename benz)
-> smartphone, which is based on the Camano/SM7550 SoC.
+Hi Daniel,
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Thanks for your work.
 
-Konrad
+On 2026-12-18 09:26:18 +0000, Daniel Scally wrote:
+> The maximum size of the buffer is currently passed in from the caller
+> but is available in rppx1-config.h. Include the header and drop the
+> parameter from the function.
+> 
+> Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+> ---
+> 
+> I hope this change is ok; I'm not familiar with future plans for the
+> library driver, but it looks like the parameters max size should be
+> the same for any user of the library and that not parametising it is
+> ok.
+
+I think so too,
+
+Reviewed-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+
+> 
+> ---
+> 
+> Changes in v2:
+> 
+> 	- None
+> ---
+>  drivers/media/platform/dreamchip/rppx1/rpp_params.c | 7 +++++--
+>  drivers/media/platform/renesas/rcar-isp/core-io.c   | 3 +--
+>  include/media/rppx1.h                               | 2 +-
+>  3 files changed, 7 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+> index 44b0c2e673b772771a7941ee594e4593251bf454..e8d27cef8832af247579b39aec15cbf2b67f09a4 100644
+> --- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+> +++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
+> @@ -5,6 +5,8 @@
+>   * Copyright (C) 2026 Ragnatech AB
+>   */
+>  
+> +#include <linux/media/dreamchip/rppx1-config.h>
+> +
+>  #include <media/v4l2-isp.h>
+>  #include <media/videobuf2-v4l2.h>
+>  
+> @@ -37,7 +39,7 @@ rppx1_ext_params_blocks_info[] = {
+>  	RPPX1_PARAMS_BLOCK_INFO(GA_MV, ga),
+>  };
+>  
+> -int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+> +int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+>  		 rppx1_reg_write write, void *priv)
+>  {
+>  	struct vb2_v4l2_buffer *vbuf = to_vb2_v4l2_buffer(vb);
+> @@ -45,7 +47,8 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+>  	size_t block_offset;
+>  	int ret;
+>  
+> -	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb, max_size);
+> +	ret = v4l2_isp_params_validate_buffer_size(rpp->dev, vb,
+> +				v4l2_isp_buffer_size(RPPX1_PARAMS_MAX_SIZE));
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> index b60b91f43d42deed16c8feb3526bbb77a43b5b96..5eea8c721a25a01cc6c01ab49fef001ae2065a6b 100644
+> --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
+> +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> @@ -536,8 +536,7 @@ static int risp_io_params_buffer_prepare(struct vb2_buffer *vb)
+>  	desc.count = 0;
+>  
+>  	/* Fill params body. */
+> -	ret = rppx1_params(io->core->rpp, vb, io->format.fmt.meta.buffersize,
+> -			   risp_conf_dma_prepare, &desc);
+> +	ret = rppx1_params(io->core->rpp, vb, risp_conf_dma_prepare, &desc);
+>  	if (ret)
+>  		return ret;
+>  
+> diff --git a/include/media/rppx1.h b/include/media/rppx1.h
+> index 2e761046db384a8dd17b1c66bb62c5ac14dec9a9..bb5f91f3174df5e29988a4ec3fb1d29f9db01ca6 100644
+> --- a/include/media/rppx1.h
+> +++ b/include/media/rppx1.h
+> @@ -28,7 +28,7 @@ int rppx1_stop(struct rppx1 *rpp);
+>  bool rppx1_interrupt(struct rppx1 *rpp, u32 *isc);
+>  
+>  typedef int (*rppx1_reg_write)(void *priv, u32 offset, u32 value);
+> -int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
+> +int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb,
+>  		 rppx1_reg_write write, void *priv);
+>  
+>  void rppx1_stats_fill_isr(struct rppx1 *rpp, u32 isc, void *buf);
+> 
+> -- 
+> 2.43.0
+> 
+
+-- 
+Kind Regards,
+Niklas Söderlund
 
