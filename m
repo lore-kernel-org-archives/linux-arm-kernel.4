@@ -2,106 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D90E606A689
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 451AA606A6AC
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:52:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c11TC58h;
-	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Rf7Pzeg3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aOYFNn3I;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=D6B1c7ah
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=; b=c11TC58hVnIfsL
-	zDbLkX7uIHy/Rdya4nossJw/DE27cseWmnGXJ12dSh1YUo2+MyuX91QcK50yVdIcP4g+mI5+oQGl/
-	Nkh2K4O5Wn1+wANJHvlaamO++JWjphjfx/A4tgtD1jGQwYooifJh5TDv8jJKGyK3HKpRl9qiYEY/6
-	qzmD/XP/hHnDBM/PabSqVLmmfHe9htRDxhSzh+J+opMFGeMHSpBPumPeCRjI4r3eifRRtH8hdA8Gc
-	+OI4sGSZOCWBcDm77bWO8TAHLtuiMn+JB9kSVYlh7yvCLBlLLDmW2RinneookoorrjIJle71fhVZH
-	Ftki83bG7UJwOTjugrqQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
+	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RRRwCQUrq6DJ6WUlDCDsTUA1lhOEBGdaJNASYT6ULX4=; b=aOYFNn3I0srYU2TvPB2LUp3KPQ
+	y238SqdA0futdiKrzxmfaBd3euP+0XHY82tJu+XPafKVzjmIekrvuaHXppnP6WMO78N5DBHGW+P0G
+	1eZeWOPziRC+4ro4J5+4Q96CTINilafXnwk/B+rCJVxHLcrjY6BBX7EsWlaTdR47Him1niDSSZoQ7
+	DgSdsoX0xMDndm0H5zszO6M16dhBW+yKp1bGxwRGi3zmwcy22ZWWbWxXhqKLAHO9lDX1LysJYCbQ8
+	SU/crzuKCojc59WbIFzdwtc7DjtIhii+W1vPJft5VUlOMokyHi2LcnLGUSxmPUN+rX0PRTsK0NGkx
+	Xk14CNIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXPv-00000002SO0-1fms;
-	Fri, 18 Dec 2026 12:50:35 +0000
-Received: from mail-pj1-x102e.google.com ([2607:f8b0:4864:20::102e])
+	id 1xeXRC-00000002SXt-2pBI;
+	Fri, 18 Dec 2026 12:51:54 +0000
+Received: from mail-francesouthazon11011050.outbound.protection.outlook.com ([40.107.130.50] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXPj-00000002SMS-3Dy4
+	id 1xeXR8-00000002SX0-2XPG
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 12:50:25 +0000
-Received: by mail-pj1-x102e.google.com with SMTP id 98e67ed59e1d1-3b4021b572dso1107164a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 04:50:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1797598222; x=1798203022; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
-        b=Rf7Pzeg35cc3mTzdJrJvmJI/XGtfFgPwNCZ8Bd/J3+xsKNWKXvyVlhXbATj0mOfqgW
-         s8Vh/WP5Bojz7gqorN7Fp/08I71vF/rcpKsJe0sk/dJ2AgrcztDnMVDuaMzTdCcaBWck
-         57B3exyoalrNawTtHd/scEX/b1v0yemqX28LWpKogR8Ofo8s0QcGBh1f+8IaxBLp6BDP
-         Vy9VDMQ53FUWlidiyaNnbQQ07+KiVlt11Poh7UMBRmHWa8IUPIIhrG72SwGR8VuUtmTQ
-         vQg+3n4SXeeg7lkGzS5SxZQxSxnePsk1lzxbrGTPJWlsBoTBei4X8L1wkLZ6auZSaiT0
-         KUWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797598222; x=1798203022;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rwy9fF6C+QU+Qf/B94vC2DwCwkL0gcMMqTYDk0iXBpk=;
-        b=KjlRXyBAP9wWgJPsm3+mu/k1ctWKKsYq+vAhHOz1zPgwvXeFR+vGYeBwAas2tsPjFy
-         DqnFIr5VKgFntdrCMIVM22+8OBQVAQ5P4EfSt1iyihM2KP951ByyFFlCoMZJ2aBhySP0
-         hjieP6djgz94/nquD4eS6sR8/y3cO4tiZpbHgLy2skYa23GS4DU3E7tBr3DCKudbM80L
-         UfI+mUG8ayFDyLYrox+HFFIK2gMIxNyYUlWnvj6fB3S5JPyyeeKPLCY3vnfZvpEuzTOL
-         6Ggw2IXKpqme7mFBHjuP6A0SkWCC7XCKb44rVX+imQwIpCZOzMopjEXaH2fEBmR9rfXO
-         Rh4Q==
-X-Forwarded-Encrypted: i=1; AL+hErF0WT14ygcXPemR1qm+/qSmCd6uNrhS6NP488fMN/3FXtsY9gblCge6w/Xxwx9e9+IXiPcDKbFyWNmJZevm6pGX@lists.infradead.org
-X-Gm-Message-State: AB4q+uHahH7LD5g3NuFR4eNGztJdDt4rzx1vwdaP8wdlM2LE0GH064MO
-	rewmWCeoTfhpBxwFbRTwv/7iQUg0gr5GCI7M66kkpZQkn2f9L9JDplwYQsQ5aVbYfw==
-X-Gm-Gg: AZFdTZeOV6GTzYMRl1IetaX+aHHlohkzAUejB3Mb8OTw1m2ADIb5A0UPmtsrHwTResK
-	ZXGTveds71W9R7NwlhS3V54HDQm45gAK+utY4SybL0XG/NltTDiBH7Y8wvNOT2K5l+Dp/4btWLU
-	pgmelq6elhJF31RaogCvm8DTNxRoOmaWRYsR186rFyh9ljJgnrhc56xQ1vj6wKXvp1qsv3EnehJ
-	317YT1QkKj4lHJkTEOODxgWiUwlpg0OT1aMrKyt83c9Mh2bHCkJv3COlU+cIcZYzZtTH8WN3dPN
-	/D5xSo7/YVOyxQXNCjbD5yOOBNGjodzgPSWpU4RTyUQZ7MxTkrYnmwqEJVQK4ZK7RcXXPxhCNp5
-	+w3CN/xbr8+PE+h3UY0U5LXwP4/wOEWFVUtuVTG+S5A2lKZ/AwIfGwShycIckB9G/GmmgLP5vdt
-	3TD1sb2uKuP+HlmmW+H4sM+wQA7oDRdCOz4oyI9/RwoaGJtxarPZmKWl1716Cv+HUSDjl5SOyoF
-	2PPKv+IFzaVqiBBGVSYpRqw0zgNSUV8PhxxdbYA5cbNKfulcVUtzmiiIj4Txr1ocj5iyJc5Do7a
-	FlzNWYi6l7pr1KNqMLbr+ciKZZCIWfwTRhdksLHiPquY9GA9BreiEFe/JJR+CObR+hH9n2QUupX
-	wHxuYVKawaXF56ASL2vOb/h29qoKqBuZ3L02FkCpf
-X-Received: by 2002:a17:90b:254d:b0:3b9:31c9:2505 with SMTP id 98e67ed59e1d1-3b98f476e00mr1880366a91.0.1797598222146;
-        Fri, 18 Dec 2026 04:50:22 -0800 (PST)
-Received: from cantal.lan ([58.136.231.126])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79be2ff0sm10998290b3a.30.2026.12.18.04.50.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 04:50:21 -0800 (PST)
-From: James Clark <jjc@jclark.com>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+	Fri, 18 Dec 2026 12:51:53 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=d7Da1NZdjo6SiFBFcni2yIjmpcxF8EWOalLoQSTGzhu+x9QozUSlpppjsrbzXJ8u0iMZzOijY9I4zSXkNoUqTvNAbvScxHGovYUTJPquk/Z5VA2VCVDE1Gm0j7rbCMj1Dnm6H20K5bbRDV+8zxPmMs11uRri+nJqYA/6RRrEtVCs0jjOi86Lctr6FLmRwUH2R7Q0/QTnS8rlyDQddSFFwAOD6EWkWiHFpEaaVPVx12b5TYyBraw2E1uaA/HdSk27TA6UCKPzH4LFyJKOZcme/UFkBUdRlgneZoAiwRFodeyLtfNDteeaqQmVYvHfSw5WjjFtGvqU44OFcUBXJImZFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RRRwCQUrq6DJ6WUlDCDsTUA1lhOEBGdaJNASYT6ULX4=;
+ b=ZTnnwJYP9DA9b1z+8a0nY6N3TKpXeHjMNoJInSkijMGDr1oByQWpJeeNF2mxeUxscL0fmu9RqUkLw0HcIN2lobNFIrlP2bbCbBeDzRcE28xn1M5crlAQ9viHPIFKGxsWSP7JZJmwB7fz4JVOhcpkl5z16t+jzTZXZ7lZiHbiVAwhuKhyE6DpuCBC49gKsJHi4RcohxnRCyGFEq4zE+2fbMNk0dkA7GjR67QOT+2clG7Bv4fnG1GbLjP9QJWoIcFj9O7jYZZaNJ3MW3+dNPYTFObEiPHJ2Vc46Zu1HbZGN2xDCnlRZEhYmZwL+71nzyuzpE7K9wl9c1kxi28LUJlcCQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RRRwCQUrq6DJ6WUlDCDsTUA1lhOEBGdaJNASYT6ULX4=;
+ b=D6B1c7ahImTDlJ3O41OJkvczvv/3bXS7MObL86LNoJ+XZNvdJwLDzVJzHTc/3QY4zZaDG+9qjWbo+ITi3+az3YMtS3F5DZw9920n9QdarBvCdu+gUNIX73WxWfSfyVL8C9+y7wVtYFVYZngZu60XsSzwIvdWTJBaX/kYKehKAxbKj4QkdYdxUIgGZJRoWQF60KbvNKy+Q+1xRZltKryq7xppW63eBPFRbwZGexa5RZeoj3AYb7+Rj20ksG8SwgPJIOSSjVASh0sLvQiaQQJbk+D42DqqLMg2hxsBbVFwJcq4E/bg5PNDRmkfS2ux/BnZj0gE0AmzPCmuf3P7mun9jA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI0PR04MB10736.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
+ 2026 12:51:45 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
+ 12:51:45 +0000
+Date: Fri, 18 Dec 2026 06:51:36 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Sasha Levin <sashal@kernel.org>
 Cc: Linus Walleij <linusw@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Chen-Yu Tsai <wenst@chromium.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Will Deacon <will@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] gpio: shared-proxy: make the module built-in if building the onboard USB hub
-Date: Fri, 18 Dec 2026 19:50:17 +0700
-Message-ID: <20261218125017.1683808-1-jjc@jclark.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
-References: <20261218-gpio-shared-proxy-kconfig-usb-onboard-v2-1-f0ded4d5c1dd@oss.qualcomm.com>
+	Bartosz Golaszewski <brgl@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>, linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] gpio: imx-scu: mark the chip as sleeping
+Message-ID: <ayUsWN1ZNG4yEAv7@SMW015318>
+References: <20261218011013.1668682-1-sashal@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261218011013.1668682-1-sashal@kernel.org>
+X-ClientProxiedBy: CPBP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB10736:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: f893dfa2-6ffc-4328-985e-d2f2eaaf08a0
+request-id: df14a5e5-8dcc-4817-325f-08df5d05ac10
+X-MS-Office365-Filtering-Correlation-Id: df14a5e5-8dcc-4817-325f-08df5d05ac10
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|56012099006|11063799006|6133799003|18002099003|22082099003|261021121427099003|261028144727099003|261026121527099003|261026140227099003|261009223027099003|261022105027099003|261102123227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: +VEovmP9zQb4P0T/6eT1O+tesldSePqeOrBN+PT2GbohL8loigehTY//VxHHLs/4qhA5C/re5UtZYJeuUFV7smbGrbdvcoyGKqctihlZ/PQLFhKxXVcqIAllnN5uk7UC3UefLmlvUKW2bvFhbPuQotqbOSx7kbZKM8KeNkwHWIYDAiQz8LnIaddNsVBpYMXQsL6j2e8LWOmIZAJKYM7vU9PXxjB4mNhdfrE3R4SeQ2UGTpwMylBGWg2QRXk++3JQwZG1MJdzU4s6KJGAEsyah/d972ZyXzGej4Gbw0bnVSkUHNmbbbQUB0q3cAEdxbZaFokjeb9nuKODF4ixJPSAjlD1gMJt5GKkkdp1haI+45XEPt0nisFLadN3gzCGljJ8czX1tpzxy26AAu7noz6A/mySpZOFntPmEZqTFPxnxlIctdgIWG+V+zen8CWyDadwvBlRX3sIfzjkrVbcjToUFDVB2ljxSD814FxqFM+4b9OCIGuPq568g+w2VDJUufFUa076jjucBYr137w6y40ChpNULQNb112LvLRfo3JXA8Rkt+Sy6Do9TyncNwPF8uRV4J67FgV4mvvBWuguynderORp1pSCAT5SAX0DNQJKmav5paKQtnEc6gRPFP5PTMPoHYpGnSpCPEtee4jSbeu0MVAPRtl34x5X/RyigPJGM6E=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(56012099006)(11063799006)(6133799003)(18002099003)(22082099003)(261021121427099003)(261028144727099003)(261026121527099003)(261026140227099003)(261009223027099003)(261022105027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?EB/d4W3YPRi+VCJvYcMcJMcXhW4Flyw26dVozTx2x6lcoE3euiMpb38JbI1C?=
+ =?us-ascii?Q?ieRiQNwTOmKr4zhhAjxBWMcfeUgf+8LT7BhkGIUVyI+q5fep3kF5xTHibGo3?=
+ =?us-ascii?Q?puCGnh66Jr8sxqdtKJJJJuF1SvFvhWBJfUflR02BaV4TlAUSzlwmxgfirmVD?=
+ =?us-ascii?Q?6Gg+Y05eARLAARG8zMaRN+6aGjbCdrGroll6nNHsSl+llgCDlWvi5PtoWGk5?=
+ =?us-ascii?Q?h5auTSJZ/Fogh/ONJ6waeKsJpYAOkApknyHLUNhWr5gEq1B0umrYEWPwaq/F?=
+ =?us-ascii?Q?GLBL81hyZU44jhyFIx8b7lvdcewNunjfZRBWz1gr+m1jI2fTiSzbSwSWGMQK?=
+ =?us-ascii?Q?KG6GERsMieRcXOhDfJKF7lBhRGSjS9AZ6oTpkGt5UjEN+8uDfj1u+4hzxVrl?=
+ =?us-ascii?Q?ZBDKSGjCV+6AF7Kj09waTg8Y0SucAefG2wTx/PNijVneegbVmhjiKRSI8km2?=
+ =?us-ascii?Q?B3EHnqZ0iI4/gPm5pY27t0qcw8zMEAgKlJKHrUD+luOlnDMGQu7IubB27w2j?=
+ =?us-ascii?Q?Qxq6mD3g425/tIh01qUd3d6/mGRdprpjT4dH9DEZ+K6GZ8jNz2IAO9syWAm0?=
+ =?us-ascii?Q?tHiF5uyKCa/zmrHMQwZ5FlUtMyzEo5AT1Oxv34MTJ1Yoi3d8CtQpMpi7q5Qn?=
+ =?us-ascii?Q?kV3Ekg1ZzvIvJgKovir7iG8jnZUIgWj42Mw/sksSlpOuYYXlUvs7Er72jqtF?=
+ =?us-ascii?Q?cUb4vGr11HwbKNK5+qlp86e63ApvHUt+i4hdOKqW2qv0MXyiXtbN6EsSfoVZ?=
+ =?us-ascii?Q?HhzRTkBoBrVOJ66lD4JBmqJkYqxQlFH3x5b4xAr2fLsOJ+k+ZPd8IX3nwHJR?=
+ =?us-ascii?Q?TkgcqDAQ6BbHFwGN+YzdaW+8tOKhOddU16RnccGoY3EabZ0UayCL3d6HVjIX?=
+ =?us-ascii?Q?wWrrFRpFhrC/4OgRK1H+WxYlCxPgR/zRXQ9O1sIYSQwd6Qw5wf3KhzcCfHu1?=
+ =?us-ascii?Q?RbEg7Oi4XgO6EG+GI6ehvzp0EzDYZ3V2VqFZjeYWfmwxQ6SNZHz8IJGlGpQs?=
+ =?us-ascii?Q?weqqnsle1M0pX+UQ5Y5EZElESwp5bYwGtw6EIbzJyzhOl7pF/83m/9ZvmxzJ?=
+ =?us-ascii?Q?FT4H+YpHkgEcE1dtykpSYVV/Wst7PJP99UtF6f3puGzKcXHpAEf3xGMglLCf?=
+ =?us-ascii?Q?ga1hGrFVavYNXDR68+xzLrF2ecO73lQGWKT3UAP6NucC06EFaDy61mZQzRkh?=
+ =?us-ascii?Q?6ObZDt2XudH/zIliqqDK0eXI53bZEuAa3xSsyrJHwgaaFmk3zCEPlQb6gPBW?=
+ =?us-ascii?Q?PhuN1gwAujGq38ybiA/MiZNIoKCqDH6u0NOyshLfcUUioLbxkM+DoI7QQO5e?=
+ =?us-ascii?Q?E8zSHFdfKyBtJGlT5hkiYzN4cNS2WA8kesMRpPGZ1kTWFc1QSd2V+V+w+HpE?=
+ =?us-ascii?Q?mNlnvhJBUdd26b3K+u+sMx3mYk0U9Wck+wtZIWaOKke1t8S49ODbAGq8Yz/e?=
+ =?us-ascii?Q?xZZYKkkVJ8WE7I43/hGudC6RQa8zORR4c1jqqJL95iRFuPvhdXSG7fM22ML/?=
+ =?us-ascii?Q?dslHFzYSsY+ACKr2zUw3l8hk4T2MgMLVhs0h8q4clYYBVTnqoENDJwfOKb2A?=
+ =?us-ascii?Q?qijik5RXheF9/FBWfvrJlbOWcBUzpL5EAD7gOAe+0TxLUM/yiqAExakB+650?=
+ =?us-ascii?Q?oMW47AZ02aD988u6jKYy0EjEF6jzZKISJFsEjPfJn5SUblgclA9x4ppNgDAu?=
+ =?us-ascii?Q?YQNP9eEKAd95M0dHeV++wvy9hmgEyh1AIgAq4bbczSqTDEetV55CzI0c3hiB?=
+ =?us-ascii?Q?vtufL7fcOkCJInw3tvSNnS4Oiv2PZOjC5d6J2usNTW75RBjqJk3E?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: df14a5e5-8dcc-4817-325f-08df5d05ac10
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 12:51:45.5792
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: M3roYl1iPiKeBpswSRiNgJKnxhi6lLtZxohpv+gu2IFbDsMc0kVJVqzFxqQR0vLtJ5ny2kutfoTz0+o0y/vhM4GgJi42Fzw/nQtOYOebu9b+i2uSzIHSDa31pFoP6zi1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB10736
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_045023_856417_BC8B2ADC 
-X-CRM114-Status: UNSURE (   9.87  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261218_045151_265992_D8FCBAA1 
+X-CRM114-Status: GOOD (  21.77  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,24 +139,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 11:11:12 +0100, Bartosz Golaszewski wrote:
-> Configure gpio-shared-proxy built-in if the onboard USB hub is enabled.
+On Thu, Dec 17, 2026 at 08:10:13PM -0500, Sasha Levin wrote:
+> The get and set callbacks of gpio-imx-scu take a mutex and access the
+> line through imx_sc_misc_get_control() and imx_sc_misc_set_control().
+> Those call imx_scu_call_rpc(), which takes the SCU IPC mutex and waits
+> for the firmware's reply. The chip does not set can_sleep, so
+> gpiod_cansleep() is false for its lines and consumers may use them in
+> atomic context.
+>
+> leds-gpio is one such consumer: for a line that cannot sleep it installs
+> a non-blocking brightness_set callback, and the LED core calls it from a
+> timer callback for the timer and heartbeat triggers. An LED on one of
+> these lines with such a trigger then sleeps in atomic context each time
+> it toggles. The GPIO aggregator likewise calls the line accessors under
+> a spinlock with interrupts disabled when none of its lines can sleep,
+> and the *_atomic attributes of gpio-virtuser call them from hard
+> interrupt context.
+>
+> Set can_sleep. leds-gpio then uses a blocking callback run from a work
+> item, the aggregator uses its mutex and gpio-virtuser refuses the atomic
+> attributes. The only in-tree user of these lines, the fixed regulator on
+> the imx8dxl EVK, switches its line through the regulator core with
+> gpiod_set_value_cansleep() and is not affected.
+>
+> Found while looking for other instances of a report from slockdep.
+>
+> Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
 
-Hi Bart,
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-This deals with the problem when USB_ONBOARD_DEV=y. It doesn't change
-what happens when USB_ONBOARD_DEV=m. I tested that configuration on a
-BeagleY-AI and it turns out that it boots fine. This is because udev
-loads modules in sysfs path order, and on this board the sysfs path of
-the gpio-shared-proxy device comes before that of the onboard_usb_dev
-device.
 
-James
+>  drivers/gpio/gpio-imx-scu.c | 1 +
+>  1 file changed, 1 insertion(+)
+>
+> diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
+> index fee133c6812bf..ec65a21909259 100644
+> --- a/drivers/gpio/gpio-imx-scu.c
+> +++ b/drivers/gpio/gpio-imx-scu.c
+> @@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
+>  	gc->parent = dev;
+>  	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
+>  	gc->label = dev_name(dev);
+> +	gc->can_sleep = true;
+>  	gc->get = imx_scu_gpio_get;
+>  	gc->set = imx_scu_gpio_set;
+>  	gc->get_direction = imx_scu_gpio_get_direction;
+> --
+> 2.53.0
+>
+>
 
