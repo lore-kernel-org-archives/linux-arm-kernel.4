@@ -2,147 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4728606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:33:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E87A8606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:36:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w2WQ0Ro+;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pFqTWn5+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VUp7IIC4;
+	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=T4xBf17j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=esPqGTaKAaX+nx95oCH2j6LW+Gs/eTfCtJc626d3iEo=; b=w2WQ0Ro+90lK0BrREn7D19HkXQ
-	TRDyuAi9rJfdfPTRjKdeiR2qyIk1W/XYaPlqqOdQbcDsv808Do9D314W3i4HFo4PiDGwG51D8bgVX
-	V5hesw3IFHlOe7EXSm6j0RsOUdEEqUG+mXmLAKbk7qJ+6UEIrU5PSlfxC8aXpV1hx8tIaqCVRTbZ3
-	HNKiZbG+nLUfEriCkPuHMq+y79uTmBAmy5eC35uULPQZovOnymx0NBjPQMR25egq7sGEaao/NAOPe
-	04OibF62lTlLhYIcw8s/Tdv4742qyFuNnYwr/kDXpo/11EFZgBQUD2WpVyLvP4kRe2E5ihuo0+A2B
-	5mnELEjA==;
+	bh=2G+syLnUdnhhKrzH4xynJEIk2uklShJYvgCKEtWOeGQ=; b=VUp7IIC4qEiEW6+owcKK/rGejk
+	7HZLnav34QwFmy53Gsb4eBFWHaC8g2c06AUorJk8Ff1L+kohRQZlo44POdCkj5lIJ+KMnM49pNox+
+	22wNbBCD5JO+HPEcinCBsmbU36i5/ql4Imnk+lCBWCscpLh67riMGKTLVP//kl5yLToAsA9Z5XDGv
+	gt7ONvrrglLRXYl4sLkhaZGEmmHdWIaaqSPSvfNEuXfOa/co+wdO9HLxT0oNYzGLH1qZjkad2vuAx
+	p3grzeZKI2/ujjJGnlvxK23hpbK3rnhAz4/vVjNB7BhnEfp6xP/YDfcGvkbf6mC/wYuLvlZpaViCe
+	Wc+PrDWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTP0-00000001d6A-2NlL;
-	Fri, 18 Dec 2026 08:33:22 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+	id 1xeTRo-00000001df4-4ATp;
+	Fri, 18 Dec 2026 08:36:17 +0000
+Received: from zeus03.de ([194.117.254.33] helo=mail.zeus03.de)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeTOw-00000001d2d-2ljF
+	id 1xeTRh-00000001ddm-3f7q
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 08:33:19 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ksbW1fHgyi7IzWmcDBPYrzR2/C0P2BY/5fq0s53+s3k4yVwUOjndcGGyfOPnJ2UMxIyDzimprD3jtnXIFoT133H/S/GZF65XeoBA83Y48+AY5rF3Yk5yUiO4L/Csxc9y88q8d2/LNxbJiVHOvjGFEj+ZV5/XytzfBnYVuwvekUqTbJC3mVHT+QyC7pqlQlKKx33AN6n86HzLgSc456Y3kJ3Is2lx3irhQ4eD2C7wopc3CsEMJUT31RNKpSiT23VWT2vz3K474F0aLFoBoKCj9LTlRTIPL0G8LocKaVNBqtX/akM3p1hI3WmGFvdILpHAdfWsOJ5wD5LtLtXn3WKoUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=esPqGTaKAaX+nx95oCH2j6LW+Gs/eTfCtJc626d3iEo=;
- b=Y2Kk3BSg/iARKPNz+F8eKvMmplMw0zWN6p1s6QtXRC3tc7/WT5kbk/IROI+4mNWBgh6xKLg+lfqhm9hZIgmSvUkVZr4YTlx5k3iItOj8cHDrIA7ZFLeTASmxBK+B8/jdGC7Mxz+gWrZr92Sjf80OLC3WEjiTvdHAFIaotpqhClpdr/ZytlpA+mGj96lFM13QKl5mGANcIo8ZZWb/prLx3O8bZ55qLGCR3qn/lJ8h+EXVOd+DB2xLmGuFMjysVpQMz369OSLGUgK9CR/VDSCNiImmPdK41nSH2hJw0LF5VeMA5Qi555l3gk0jY89q2fVvXfijHjqPHBqhwmNuuitrBA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=esPqGTaKAaX+nx95oCH2j6LW+Gs/eTfCtJc626d3iEo=;
- b=pFqTWn5+3hCrpZBmILpOf8QbQcPjgH65blcWm8urP4w8qays96uxkI8G8y7hh4lXiGXc09HYjVOM7A448B4KUjBY5zNRA85os9rRDy8DtNC3UFKybtKbuX6tzXbIv7T9mBQ0LoQdrgQhjDrlXrWsh2Sk4iubRgVuPX94sqEhDWG6w3j4p0zXbEznQoORMxHNsQHsjqrmABbVDc8iLeC88A5zSqi6HGqWqXnDu95evwR3qcji7py53SYSa2cT1bf42aVXfxjMxosBk71YWC0BDOhlph4h5Boam2OPK2CdjGVvlCZQkaygYkBOIXw6Oi1mBxmRlW38gwTaRXy1cUDElA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DU4PR04MB12327.eurprd04.prod.outlook.com (2603:10a6:10:631::12)
- by AMDPR04MB11618.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 08:33:13 +0000
-Received: from DU4PR04MB12327.eurprd04.prod.outlook.com
- ([fe80::7dca:7a16:4167:a139]) by DU4PR04MB12327.eurprd04.prod.outlook.com
- ([fe80::7dca:7a16:4167:a139%7]) with mapi id 15.21.0709.015; Fri, 18 Dec 2026
- 08:33:13 +0000
-Date: Fri, 18 Dec 2026 10:33:07 +0200
-From: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
-To: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, Jonas Karlman <jonas@kwiboo.se>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	=?utf-8?B?TsOtY29sYXMgRi4gUi4gQS4=?= Prado <nfraprado@collabora.com>, Jagan Teki <jagan@amarulasolutions.com>, 
-	Liu Ying <victor.liu@nxp.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Manikandan Muralidharan <manikandan.m@microchip.com>, 
-	Dharma Balasubiramani <dharma.b@microchip.com>, Hari Prasath Gujulan Elango <hari.prasathge@microchip.com>, 
-	Dmitry Baryshkov <lumag@kernel.org>, Douglas Anderson <dianders@chromium.org>, 
-	Hui Pu <Hui.Pu@gehealthcare.com>, Ian Ray <ian.ray@gehealthcare.com>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 06/23] drm/bridge: imx8*-ldb: stop using
- devm_drm_of_get_bridge(), handle bridge refcounting
-Message-ID: <ayTvdAouDDYq0HVw@vm>
-References: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-0-ef065e26b301@bootlin.com>
- <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-6-ef065e26b301@bootlin.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217-drm-panel_bridge-remove-devm_drm_of_get_bridge-1-v1-6-ef065e26b301@bootlin.com>
-X-ClientProxiedBy: FR2P281CA0158.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:99::11) To DU4PR04MB12327.eurprd04.prod.outlook.com
- (2603:10a6:10:631::12)
+	Fri, 18 Dec 2026 08:36:12 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	sang-engineering.com; h=date:from:to:cc:subject:message-id
+	:references:mime-version:content-type:in-reply-to; s=k1; bh=2G+s
+	yLnUdnhhKrzH4xynJEIk2uklShJYvgCKEtWOeGQ=; b=T4xBf17jp6bfn9x6kqKo
+	JELfveTu89x2tr1jNztKFQviUkkyAt2EQwDk1W0tVux7BkoOMOE4tYeix9JjDQYL
+	Kr9nFSc52o755jOdNqaUV0apFGewVIjNpLASy/7AGuqeS/E4O3cwCJtHkk5eCpi1
+	08tUEEXf0GGOgmJ2b57hFA4vXWaXEdtxL4fh8DUaD3J5Nn7Zm35I5hvpBx0zDEf0
+	yzGkJcFIiebfvBPWmMX3urBKNvSxiuVRwxSKvK5HQxBVFIpF56fyp9zOWvwScjaE
+	tgRTQp0fLp6O9gIgefPk8/Q8TXYfY2FeRJtLNGMCYYl9zd2bbhCDEFxDMQultHKM
+	nA==
+Received: (qmail 218466 invoked from network); 18 Dec 2026 09:36:05 +0100
+Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 18 Dec 2026 09:36:05 +0100
+X-UD-Smtp-Session: l3s3148p1@1GQcZuRiqrwujnuQ
+Date: Fri, 18 Dec 2026 09:36:05 +0100
+From: Wolfram Sang <wsa+renesas@sang-engineering.com>
+To: Marcus Folkesson <marcus.folkesson@gmail.com>
+Cc: Michael Hennerich <michael.hennerich@analog.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v13 0/8] I2C Mux per channel bus speed
+Message-ID: <ayTwdT_tktKzde8a@shikoro>
+References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: DU4PR04MB12327:EE_|AMDPR04MB11618:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 57dceca8-a64a-4440-821f-fecff150c993
-request-id: d2f271e2-6d46-4844-e43a-08df5ce18df7
-X-MS-Office365-Filtering-Correlation-Id: d2f271e2-6d46-4844-e43a-08df5ce18df7
-X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|19092799006|376014|366016|23010399003|22082099003|18002099003|10067099003|56012099006|261009223027099003|4143699003|11063799006|261026121527099003;
-X-Microsoft-Antispam-Message-Info: AdCFcy0IcpqXIhjeLf53p94fo+G99Yyiur9rjb4G9qQGYq4ccWPFx+n385x8gYi/DXEN/zdPnEgl9bhFSbdFjQGUGpJwkuKhdv5h9tyxBlvGxe3+IgsNEs2Ebi4gS6RMA7HQBEg3VZEI7SduM9Arb4KkFnBRfXK6+ubP8ocr6UiRJj/e5tK9Z5XzWZpes7zNW9JkTAy4BLEQ26ZaFJC6sg9L5YstO66VjlnYSA1NpfCRo1Ulcw4OY7dvUoeGX/yXD7xzi5MtGEOJIZ+xiPGTE2fKJgakr0B3SO9IuBJNd1bzN1sfqVZKNX7GxjGd5at8ftvoIogAqjveS0Rt9XWSyRHvpze4447Azh+NY93Z3exspKBIJUVO7cc2JxmEjGKt4s4XdiL4CVB4nfOUOGzlACkEwFkvdoU6LxXcAjwuRuKlDV94Sz10jApKdo0Lgr6VO+6toCdA/8WLx06r1eCwkTAZrFGc0ZrcdyBjKN/0LIb5gMKPqmccoIFAmvYyT69bWDmJo+8hGqnqc6Ym1N7vVOFsy/sp8qrenfV9YJY9lxMnrkIfLe+HfCib6LORGXRJLjxwxaf1nyDkd0KWciYyHSjm2IvdWF+KORjp3euswBZi7hxUEuZ6+VMCVi8xWj5GfeA5oZi6cKulP1aUuTlBux7UpCNi6HbgqVf4p0r94D8=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(19092799006)(376014)(366016)(23010399003)(22082099003)(18002099003)(10067099003)(56012099006)(261009223027099003)(4143699003)(11063799006)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?/aYf+bNEoJcVH4EpDjgyO8CKsdcDWqHVuJq/tg+OXCAFd0gpeqwNk6h1H7F+?=
- =?us-ascii?Q?5LJ8jg7lfNQDPp0XMCn+WM4pafPL+bOO/PDf0p8RObD3lhLyr5FDI3sh38OX?=
- =?us-ascii?Q?R4j6YOoQTfDcvAS+2Yermpsu9MP9jioMOuyZkfFXDt294gjmlTOvJupSt1JS?=
- =?us-ascii?Q?GBUMUl+b/vqmWR+Q76JiDPgjcn2WKBwP3LlPXtQFEjT3u1f7nQLXr2BeDNxT?=
- =?us-ascii?Q?5h0o5OZImyG24EIlJkUs5NxEWht42zRpTPMptpqF5PsfVJBbtJ0tju6qYhkh?=
- =?us-ascii?Q?Om9X/Tx1a8LOyIKsdf1iPuwf4XwbY4UcFhrf3ttO8C/TnHdBFmDJOrBeBGP6?=
- =?us-ascii?Q?1zdbJAZgGlDcOVWDDpVNhTC9TwzCx+8i2omTlDc5IrHne3At2GZPaAt+8pYt?=
- =?us-ascii?Q?iFFnMrQ/u57thtG33F2OxnRaZkUNlBx+zxi6zQw5Mbm8PYHY065BKkrXnm0p?=
- =?us-ascii?Q?3xNMP9f2Rd9/DhbaNZ7hH7UhFDF4OeaDdpMvRstRIBGEcdnS5L8CPMVev7g/?=
- =?us-ascii?Q?STJjMzeEnYSk/zeOMdPqcauR6YPcUUcWMS/GewN2ZoNJCBbCS6nbhdC/6T6H?=
- =?us-ascii?Q?PSJSr6kjjXuufkfby3uG1TAALFgtvyNLcwbg6tgmkuo3OhFxU0rikgvKc401?=
- =?us-ascii?Q?ESW9Yv0Jh2x/1Q/5QwDiHRFAyUaZZTxsnVBkv1FwzNS634mSn75I6c8vA/V0?=
- =?us-ascii?Q?KO89ERufkHCdwY3S4AUhAtb0rZ4fc8mlzin3jJ3lhKNzDfinyvyC5bAZN3Vb?=
- =?us-ascii?Q?pO20+T+7mZj6ruuTPU5JbRwP6Jyo8nn1/TUHWsy4LlU6nkBBWmTaAY9Sj7xo?=
- =?us-ascii?Q?gm+2NTkSY3zUOaNmsRoYLdxrhgYvee6JNX0v6atLKufV3ZDBmprigQboige1?=
- =?us-ascii?Q?Q9Koll9qmuIMPMxM7i5U7eprhUl5GqqrxPAThrz4LiQK+C1uCE5FiQL7EG0L?=
- =?us-ascii?Q?uIgX/K73ZqdLW516i49oS7XoIEr0qnWmfS7cPJAXfl5AJ6cyoP5zxeSQJoLd?=
- =?us-ascii?Q?5L7yUqZPGMN2MQhA3Dv6hvPc7gQb1YVYcOMhTbvO5eygwSfp6LsyXJ11WUAg?=
- =?us-ascii?Q?ZnftRgGehQ1p/z7pQSg8u/PFVNDDwweoz7zomSoBKaBvmZW7oZUMc4ySz0G7?=
- =?us-ascii?Q?M+xVqoFZcWlpKJRrs6uTkv+DNxa+JvSiSNvxcSddPdQfwPywoPTYm8H2TKx2?=
- =?us-ascii?Q?z7ghwy0p9av5o/tW7/RwQbgb1H9KbpLOQtO8h9X/RIr48iZEkAkBjzjjQA3a?=
- =?us-ascii?Q?JchUgnrHJKToLj7EZKZjhAA+zf7Sw9UAzuNcHA3hbQA/vuiQwIkVdpp3a2+7?=
- =?us-ascii?Q?A2iqx58laU2NRaTkwh/cVJdiMMvYVxlbZt2+o/Y3Hlofp839XvnVPVDOIv0V?=
- =?us-ascii?Q?86WFdpDeY1Bu9+pJtsBpO2HXhK38zNxVXtdn6B6X4Txw2RTzCsCKv/7jMk12?=
- =?us-ascii?Q?rO99xvj4UBmfF6ISMVM2fziEiyv9K9z5MP+0fHirDjAxSJ59b5OmJcEyyWKx?=
- =?us-ascii?Q?llOh13e/2ib8oKdV82caUc46rIMli+ezbWWCGcWMtvTHJfTCrZaZ5Ive+r9d?=
- =?us-ascii?Q?c9xpPcziChXq5nogJg7aGw0GCbNj+Otm3gyfxNeWuAUGfMsK8KdjCFnk/+qO?=
- =?us-ascii?Q?Bpv8YXY47U+gtklidJWA0l/nxsZmFR1ckWfGGbETV+UkOovDa9k4Uh4VLzWS?=
- =?us-ascii?Q?adWArh2w1mCb4EvMrKqkkiJUQ/iiSMOwa0ThA1VZKDSQTLhnJ8AXDeE+rvHd?=
- =?us-ascii?Q?d3JGaKyl/4Uy66mGahN/i2YYYLx5R98=3D?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d2f271e2-6d46-4844-e43a-08df5ce18df7
-X-MS-Exchange-CrossTenant-AuthSource: DU4PR04MB12327.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 08:33:13.1145
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ZVd2XtfsIVZ7y0KnQVvS0FPVXVM0SOhw0cZzlGIQE70/eShY4GWb4fJNw6bpkKeHqFJPIUdJTQ4y8SVJnpHMsg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMDPR04MB11618
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_003318_704600_5C7FA141 
-X-CRM114-Status: UNSURE (   7.09  )
+X-CRM114-CacheID: sfid-20261218_003610_840224_32E98C37 
+X-CRM114-Status: UNSURE (   6.20  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.0 (/)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,25 +75,18 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Luca,
 
-On Thu, Dec 17, 2026 at 03:21:25PM +0100, Luca Ceresoli wrote:
-> devm_drm_of_get_bridge() is deprecated and does not get a reference to the
-> returned bridge. Switch to of_drm_get_bridge_by_endpoint() and ensure the
-> returned bridge is put by using bridge.next_bridge.
-> 
-> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+> This patchset has been used and tested heavily the last months
+> on a custom board based on a da850 (DaVinci) platform.
 
-Reviewed-by: Laurentiu Palcu <laurentiu.palcu@oss.nxp.com>
+I assume the drivers you changes (ltc and pca) have also been used in
+this setup?
 
--- 
-Thanks,
-Laurentiu
 
