@@ -2,152 +2,127 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91CD5606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8D2F606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:51:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=429FdjlQ;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VDdsRSsu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tMN6gtoE;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=ZpLFtruI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:References:In-Reply-To:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4+dKvNFJX0GY/AifZoxXz3WI8PYBxSM1b8HTg0NlIBQ=; b=429FdjlQNgadVVLSwTkDYIRCNu
-	+PNw/yhISfgXnCw1NMdXhvjlQfCBiqJTqS20kC6robLk7kkE7zvhWOGv8m8nWjbFWmK5X3Ar9lg87
-	KtY3lK+6hkrtyJH2mnsEiJ2ysg64DnhcEpoxaYOiyJOdJV9ji+w8ovskkmkbx8XImbYFcQAPyNmuF
-	k/aicwG9KU3Q3UX7D0kwGgqZ5gL/7aDrAwy7L1pRDDdAqIwprgJRdmVQ0mbzAmis0msU9FKSG9zTe
-	HRBAsMBFaPL9zNjmYndNwG62/pQ/b+rdHUj1HbK89tF0XrncwnXZvSYhfwrcOpfLZ3nwZL63Kajpq
-	8hMfZtCw==;
+	bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=; b=tMN6gtoEgd3uAr9GjX2TLpK5Y9
+	a9+WoOEwIEa7sWH4228c1ViHTkpzaeC38s9QxKgRTNd9cHXE2SWuvR4gRVRAIVvg8oJnJat5zE2ia
+	NxaFmU7HfQK49K8TELJjDkW53HcizLcEDUrHbFxd0MbpC+1IHrk8fTHsb1SjJn00I6D/eqcqPXGuw
+	eqFsB1Tu/zO/uRIuDbqxYPOqEW9wlfKw0JdoarV6joQ+L0Avxsf/Bpom6n1jVmV1ue3rTWJ6Llib0
+	gGJHI97zDel8VFDKGqW0TM0aiwkRXCvmHa/TcTh2dePtJxO1/fiHWQ3HCplD0aOFzbPaZc3654ZRC
+	OwzRppQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeff1-00000003gsS-16h1;
-	Fri, 18 Dec 2026 21:38:43 +0000
-Received: from mail-westus3azlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c107::1] helo=PH8PR06CU001.outbound.protection.outlook.com)
+	id 1xefr0-00000003hXg-1zYw;
+	Fri, 18 Dec 2026 21:51:06 +0000
+Received: from mail-ej2-x04.google.com ([2a00:1450:4864:34::4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xefex-00000003grd-1Y4S
+	id 1xefqx-00000003hX6-0mxO
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 21:38:41 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kqozffLEXJHzFbmOEM3FKNLGgyr5GmRI2NzFvEwg8dxsYeHrX62HfkFVBsFJogR5w9znnapPrxR9jubdhrIeDA0RWgTGqDlQ+YgZOOFqAuXTP2W7mTVKVH9U5s8tqnNibSvlERgNOZX50UygEpnccBrJw1Y8JrGakHn9Ox7LiUz8GpwBZlIfYyUKyAO8O1onWwuD0Effqa9bt9CxE7LNcI6idNtuibhn0o+8s5DfqTj7WaLZ+hp7zyTiiq616EYzxRhLmlcOhVIOmalh4XP55DDA9bRcsEIPLfycILy0I9ZXaTkbSmBNKr4bNlP93NN6f0cWrDTgLxlN4TO7Op6hbg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4+dKvNFJX0GY/AifZoxXz3WI8PYBxSM1b8HTg0NlIBQ=;
- b=i3NCStS6yvt6M8byA/ZcKfXYUBibpuV18jKXAuBcELtYlXlTSyVfweaxqO72Z9Nk5sDGeIL5yJOG+ZpP1srFH1/SwoTVd8GAtXD05YeKZIfVa39/u0cZHN0y0xvLOtwIZLuF0fnZhKJCkGPklymZ16Sm8tdnB8GukT66NTrKE1iNI60wfLInOybQAM3tAMkBX6F/1NUYB5Uwm95I/K1jwzbPwEKT0oOC9MMK7ASA9DeMn6VmTkkZa3UoU7PD4CWpOfQNMbGFvFMIl56SyIV9sXlW7918Om5lSo1syDEn6Ds4A7Harwaiofp3ssiBimgDwDvTYFcDPV4qde9DxG3T5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4+dKvNFJX0GY/AifZoxXz3WI8PYBxSM1b8HTg0NlIBQ=;
- b=VDdsRSsuUCsXECmafd70b/uu5oM82Pgp7TVHrJnID8ktd60t/oQ01CPRubBH1+fguUmuVJa+mtcw+uPiScA8om27RBkFQ4PEKgju9HOxis0xlmYNlImDj5/COLTzewy/exc25PEc2OAzkYvl4RD4P+2sU9cKncgQbTa3LTEziUQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by DS0PR12MB9447.namprd12.prod.outlook.com (2603:10b6:8:1b4::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 21:38:33 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 21:38:32 +0000
-Message-ID: <1f6f776c-8d49-4dc1-8542-f3624066aa64@amd.com>
-Date: Fri, 18 Dec 2026 15:38:28 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 17/20] fs/resctrl: Reject mode changes for groups
- backing kernel mode
-To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
- ewanhai-oc@zhaoxin.com, nikunj@amd.com,
- ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
- peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
- kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
- darwi@linutronix.de, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- eranian@google.com, peternewman@google.com
-References: <cover.1797449633.git.babu.moger@amd.com>
- <4556fbf2acbdfcaa601ac91bf0fced3085f3c57b.1797449633.git.babu.moger@amd.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <4556fbf2acbdfcaa601ac91bf0fced3085f3c57b.1797449633.git.babu.moger@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DS7PR06CA0018.namprd06.prod.outlook.com (2603:10b6:8:2a::9)
- To BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+	Fri, 18 Dec 2026 21:51:05 +0000
+Received: by mail-ej2-x04.google.com with SMTP id a640c23a62f3a-c56c71256a6so50054866b.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 13:51:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797630661; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fUMF9uftpLGfFV7g+pllnEwmKMrkN8Jq+aCWhGPbhiTgjNX5rRUURfBurKMYFjffrG
+         WBRFE9rwli6RhqfQv+68k9jX98Pbzg0dcDIzlD5dlCqeTsLGCLVk0P6UuQiNrx/2rUQm
+         +Oioee3KqwMd2ef6BqrXNOryWPB9HwRw0tfhP904n0qb+AmJ8jQEal3QYhr5Pt+CdEyF
+         oNlrP9xeibJ70FnZGekn3b82PzHyEDjMcJo2Vx6rkY/p2K45xEazmT4pJ+hHg4dgUWBE
+         3Q/UniePLFnhhgme2Dfs0eTpsmAvTYE8BpHPusLGQGuRJJMj//6iB7y/XX7Q9q9t96ku
+         Ax5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+        fh=Tc8CFVNCtlS/rRHRnnA3TGFwBDzZ9buhlCYPzd0TFbQ=;
+        b=OpO07HHEkEVHxNT6GsIroITzRxmlzBU4LOHmU9HVYYx6RpnMnnee5dQT0g7ds8JV8G
+         pZgj+h7dOIp6tYlW/wwUsGCpuIKqBPQdncwfsyJpxA+vc7dtxmte6UPfSNwv1vP4pYwH
+         OWpw5UlPl799sB8ee5QCbkA3etwng/3uXd/VA531qQIpywokAo8ciZDhdKKSfyYohdUy
+         gXj1wzxw/jYFRdE2QbWINA18q2CYs1R/W0Cbby7WBMPlI61Mh/VmXy7jwhSlS6YkralY
+         vQTcSj5aYBFs1qF6hVxBk8P3GOpgvjHuNh8AMG04KdjXJAe8t9+j2l5FRMnUJua7Y2k2
+         OTFA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1797630661; x=1798235461; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+        b=ZpLFtruIMSIt9BQtDzm68/rFsJ0kLlCWym4ukHulxj3DLzGNb+c/lABGErXi9CNYQ9
+         Yesfl1L8U2Qd8fExrMUJWtdsCNQsuzCMLeiVZbOg80VKzZRSbQFPlyB3Hs6qBssr5H29
+         cqW3+XvSQ4haPM1v6m2g5EJ6uV4zqan0HKSIU=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797630661; x=1798235461;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=FZ6LpJKKOvURb8txQZDo7WBjT4xedU3z8mlouKlmnqM=;
+        b=i5UuMz9t3sveWxiOwoBh4Dyvgz+RVkGTQPVjMEhQkw0g5cG+Qo+hSNjyKQ7rPg00pi
+         gXFBzSjrUr3zfMhmieNc/5gVDz3ugFnGxpHvStRXqC6v10LvUj0XJnSNbMMU35zr6KGU
+         KISXkSfX/hq0ndFbConEc8yJOU5sGU2GDx/biN5MuLtt8mUorrxmep4gzKiJNlvI1/o9
+         yGv3BjkuXkYwKs9v2JasIPFS8K3ofxIR9WJ5hh6ZI75R3W7iX/shh1YVgLcLxzCI5Cuv
+         7w3LdZssIlOGgeNxLjO2zRW1wXajS7kp5YgCt090D3/o+WsOOSzMdUpdAriAm7cFwXg/
+         7lMg==
+X-Forwarded-Encrypted: i=1; AL+hErEBvSpEZ7HQoxdfooWOSKvwUMbjqqsGhKI6iDltwilts2R4B6uNYLqXukvUMLshzu+/GKckJgMQMT0AwRQjXYA6@lists.infradead.org
+X-Gm-Message-State: AB4q+uHlWL/74JSJlNAJke0m/OxKiW2qIzvdf4yKpQ1eKL90RJCtvn1l
+	61uJrfrXPiVd3gQ1HV9v2E/SAhU7Ux3iMApZ0TkiXPT6mvJv28T+A8l3e+RG3lxqCRYL4nD+Pyk
+	vOVexP1MD3R58Fk88hyS7tqXDjhQJGZ3CcGfPZ/WG
+X-Gm-Gg: AZFdTZdc6C7WJC1OtnSkVIdZnW+xRDAsrctldtQBjQlIvIClRIQXS90ImHOgNX6vMVr
+	igrsTDaY07FhakZkuorrvJpZ6NwusYjh+gwCsZw3yaGHMfCap3ArGUw9zIB2eqMmVIA8/o9Jg8/
+	6hfk8IShx5MzKKKN0GsZvMfkD+xW6QsWHtGZZCc70mggUTZRmLnI7d8NEzd+w5ZO/LmP2Ai1cJl
+	fX91Lok084Spb6SZZtEyvCkVShsvXODlBaYKBCgs5tiYs/I2tCLi3CdVqJ3o6AcNPFrq7WrBdXr
+	wdhZ0kdSRFh664SnFrketgy/25ePjYYV8aXoeSsoOxqOqPkTBLjX7nbLn6AqxtqIx926bttcY58
+	woeBiWgwLt5lvTY7HbuebVFe/dXjBw190VDi8xXqq1/8ZAB69gQS11SQmQihBSzw+pdnwLrLcr2
+	h0qVLaJgO5YDghKtyNLXi51yqVV2gnwgKo1EA3Xg==
+X-Received: by 2002:a17:907:519f:b0:c4d:28ba:f221 with SMTP id
+ a640c23a62f3a-c56a374d79amr481636766b.42.1797630660932; Fri, 18 Dec 2026
+ 13:51:00 -0800 (PST)
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Fri, 18 Dec 2026 15:50:58 -0600
+Received: from 415065739583 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 10:38:22 -0600
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|DS0PR12MB9447:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9d21dcc8-26a8-48e1-e162-08df5d4f437c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|376014|7416014|366016|23010399003|11063799006|56012099006|4143699003|6133799003|261009223027099003|3023799007|18002099003|22082099003|260925021911599003|261022075727099003|261021121427099003|260925022911599003|260925021311599003|261102123227099003|261026121527099003|261022105027099003|261028144727099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: vH7pTzoopnJ2Y1S1MuDJvAcELbFEX37gr5cavFnUDU4H3clBVhnMuk3YciVk1/wt2Knnb/RCH3VqmAQ0RZnUAqp6+kDAsAjFOFQp9/QAG9oCRtXdNiLDIoY978Vea5xGyvNhg7X+NY8twpDL+1jGy9saKYodnrpnzNIhapihYL5OUcR2aWg3VXVUa8t+t5Xbv4yfucBBewGJyfumtr0M+QOhmMHIuPS5gx7UiONGndjXz92GwM8cBRjaMbdEEzCculctH65OaW5bCuUzEecsjyD8+xotgEKqxeGxrSn+i2LS9WwtasZRx1dyXeiZ0Z2v4+XqMJ8bm+YIyPZx4vVz1uXDDj3MRU7xRlvyqo41aBPR34bPq10knOvVe1nQRr+TyX2xqX50NpopcgzkqtkJBwSDDNQ5DTtmyv5hUXHcQrwgksi89dKjQY1YiFEi4Nmx4r4CBrFiMnL9SDBmVGhZ8fMhaHbGVYUhel6kqBdhoaREYltSO/ozlrogDHL/G6JnzBcjt4qrTwaHOm5/VaeZUF60uu9y7/tz20ETGkeRNiAQe4DBPDQuP7eQp83MgdCxGDZQayCIeSJx69yjBYFWYYnmUdpoh9cNkC/h9ZY+jxA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(366016)(23010399003)(11063799006)(56012099006)(4143699003)(6133799003)(261009223027099003)(3023799007)(18002099003)(22082099003)(260925021911599003)(261022075727099003)(261021121427099003)(260925022911599003)(260925021311599003)(261102123227099003)(261026121527099003)(261022105027099003)(261028144727099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cVIrcy8vd1JvR0NMWmVSMHArQ0VjUHdTdWJQelhEbjExa3pZYW1hbVVENW1v?=
- =?utf-8?B?aW9zK1dFU2FFUzBOQi93d1Myd1hkdTFLWEttcmNsand1QlgzTCtGOGp6Nm02?=
- =?utf-8?B?NWhoeXZZWmg2WVcwNHp2VExlT3NXVndaZFNBdkhBbnoyNDJjdWZPM3FmN2tH?=
- =?utf-8?B?Z25GOGFua3FnWTZlUU1KemZHY215Nnh0VEN3TDJWdVdZU2lxc2JtUEFqQ0dN?=
- =?utf-8?B?MU1KVURXQ2Nqdm8wQ1N3WnhMeHNTQmxMclhRQjhUSVhtOW1PZHNhQ0J3Qnln?=
- =?utf-8?B?SFl3MWl5MnVJSkE0d0tpbWc0anZDdWhVY29nSkgwUWJXbS9aYzlXQTJJWG5T?=
- =?utf-8?B?emJCeDRRZCtOb1pTMkpVYm1zS21mTEs2MEhKZHFVZFRSRTNUTUpFUGpHdFha?=
- =?utf-8?B?ZWVYNWJTZGV4NGwwV1hTYThGZ3FpblNheDVWNE1GSDNjODRTQ2JwT2xvSjhm?=
- =?utf-8?B?MXJTYkpSaURoRTUwV2l3WTRNZ0c5cTZuOFZ5c1Zmb0dIeVZpeFkwQ3dDd3ds?=
- =?utf-8?B?RlNabFFiWlpaWFYzSVViOVlPbTVGc1g4NWEzcGJwY3BrQmZodmlUa296REpZ?=
- =?utf-8?B?MzBrSWNrWHpkNFJ5NE9ST0RBTEpBYkV6S253UUQ3NjhtekRRM3V3MkwwSWVa?=
- =?utf-8?B?VE9NYlpyMEg4bFUzZzFWOEhIVC9qbmNEZWFLTXBoYnJSRnBuZE03eGZvbHBX?=
- =?utf-8?B?VjljaGhGRTE1Z2hxS1ZHYTZkNStQM2xaVmVYRDlVcTNKN2RzNWpUSG9yRG5p?=
- =?utf-8?B?dDBRTEowZTV4bk1OaHdFTkMwSkdLWnJaVnprSFJwRjNZL0F3ZGY3UE1GRTha?=
- =?utf-8?B?TUo2dWcxQzdWYW5ONitheko2S1F3aGRiZDFCNzMzQVdGWCs5ZGNESkc5OGlM?=
- =?utf-8?B?V2paQ08xZkx2b0F3U3NicW45ZWo4b1JBdnhjcHhtTGdkVFZPZzBDNkx6a2Zt?=
- =?utf-8?B?dXlUQ1pGUDZHdkpqWXBPNllPWnpucE1XcW5KSlFET0h5d3BKVDFZVmRwdFgx?=
- =?utf-8?B?MjY0OUZKb05hOEFWZ1RKM3FtRmhHSytNazJxeE44dGpjY1hoVE1mYk1OaHhj?=
- =?utf-8?B?bXUvNmhwcVhrVHVKTGkyZFR3TzlSSzRscjl0MHJneitKcU9vbnZ4NFVCMkZv?=
- =?utf-8?B?MVN0ekhycGtqYmFtRUNKeXdwaEhhWDVFUTJybm8wTThjRUZQdEtIN3pqL3Y1?=
- =?utf-8?B?TmZiZ0V3WDBTWlVLSTFHSzZBdmI4dFUrVUt3WFJ0eXVldlZwcGJwNXFjTUpP?=
- =?utf-8?B?bDRtdUV3bmtsQ25CcVQ0K2orWEtlVU5SL1JWMlJEeVBVOC9CazhsWlYrV09S?=
- =?utf-8?B?M21VM3JEckV4dnBqdDNtSEV5NWdvYytTcklhbHBBNW9PamRzeEdSd3MzSTV3?=
- =?utf-8?B?bVNFSGV0VFV4TVdDVmZ4UHdud2xPRXJ1N0N5QXZ5dlF1am9hMGtLcEIrbkx5?=
- =?utf-8?B?UWJVa3I5czZRcVlKSVFKdXBvYnA1bWk5S3FYVkloOHplV0xHQk53Z1lnU2NP?=
- =?utf-8?B?K0FVN0RhS1loSklNWTJra1cwZXlhckVBVnJ5eXVjdzBGVHlrWjhXdkFLa3B3?=
- =?utf-8?B?NzFQczNaVjhPTENLTm5xK1l2Z1pLSFIvS2tMUGx3Skxqc0lhd2RzekpYN1Zw?=
- =?utf-8?B?TGZOVzhFV0I2QUMyVjZqVXcwY2wyR21xaHp2VExMZmxtL1FkdzFObTY2ZkFH?=
- =?utf-8?B?Qk5FVEg5end4Sm9Hd1NlY1UxNU5XTUJFd1Z4ZTlLd2pFZkh4SHowQnFrU2Rn?=
- =?utf-8?B?V040b3l2RmVncHVLS08yLzlMTEhNQ21tbUlLM0RkNldSTzRxQTZVTjRkZmtX?=
- =?utf-8?B?c3RzWi9HVllmbVF4Z1BuNDFhWmR4TXRCSmFCUjBEMTRZMEdWSUZWWHhobUhX?=
- =?utf-8?B?eTU1T1NLUHdSZmcwanNpdU1COHZjZkJXd3JtMDhpcW45L201QVI2S2hmcXoz?=
- =?utf-8?B?KzIxbFIySWQvL3ViZmpyWUJ2eXQ3QnkvVXFtc0w2REt2d3pSaGZUS0Rqbzgv?=
- =?utf-8?B?SHhHeTlWcUZkNk9BNHVBS3FteGVwZHNXK0lRc3g5OTJKd05oeHQwYWhhTjhH?=
- =?utf-8?B?UHJqdnF0ZEYrY2pCdUdzbitlM1AxYkFyOHI0N3hCMVpDODRUYzEyeGloVWNF?=
- =?utf-8?B?VFJxVlFrOTkrK1JORkJHSnQ4L3hHOVBNMXh3WFlzK3BOc05lQjltMGlmRmF3?=
- =?utf-8?B?K09aSU1QWkl5Q0pHR2wxVC9qSmpjeldtdk5EOWt3YUkwaU9pVUdjQzZEQm15?=
- =?utf-8?B?VWFDTE1MbHVOWVFwQmJiYytWNGVKc2xWdFVSNTRZTFJOZjg5NVhGcG93MDla?=
- =?utf-8?Q?/UyQ9RWihLO+J1JtGY?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9d21dcc8-26a8-48e1-e162-08df5d4f437c
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:38:32.7159
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: cL0mc4yO8KLGmvsz8qs+1Acm0IBPZ+C4JNVmhvm4MRTjoxszY89Y2uWB9kTdsx0M
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB9447
+In-Reply-To: <20261113130858.RFC.v2.2.I5cd8aab4380bc4cfd302c4e4708af58c43370715@changeid>
+References: <20261113210918.356261-1-dianders@chromium.org> <20261113130858.RFC.v2.2.I5cd8aab4380bc4cfd302c4e4708af58c43370715@changeid>
+From: Simon Glass <sjg@chromium.org>
+Date: Fri, 18 Dec 2026 15:50:58 -0600
+X-Gm-Features: Aa3M54q3DV_jKi5-CgcnWQULi7ZUOnorToDPh007IHvPH032sxAVjHAE3IyfswI
+Message-ID: <CAFLszTh4v9zSwuLivm+QKWADWH5YhUxpLZoZSOSknWpAimbYXw@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 2/5] kbuild: fit: Support selecting DTBs and config
+ properties from a file
+To: dianders@chromium.org
+Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	Julius Werner <jwerner@chromium.org>, Michal Simek <michal.simek@amd.com>, 
+	=?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Simon Glass <sjg@chromium.org>, 
+	Peter Griffin <peter.griffin@linaro.org>, linux-kbuild@vger.kernel.org, 
+	Tudor Ambarus <tudor.ambarus@linaro.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
+	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Jonathan Corbet <corbet@lwn.net>, 
+	Josh Poimboeuf <jpoimboe@kernel.org>, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
+	Manuel Ebner <manuelebnerli@mailbox.org>, Marco Elver <elver@google.com>, 
+	Mark Rutland <mark.rutland@arm.com>, Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, 
+	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, linux-doc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_133840_325648_E098AD5B 
-X-CRM114-Status: GOOD (  28.94  )
+X-CRM114-CacheID: sfid-20261218_135103_635805_E5ED5A92 
+X-CRM114-Status: GOOD (  27.85  )
 X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -159,217 +134,128 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Douglas,
 
+On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+> kbuild: fit: Support selecting DTBs and config properties from a file
+>
+> Allow passing `FIT_CONFIG=<path>` on the make command line (relative to
+> either `$(srctree)` or `arch/$(SRCARCH)/boot/dts/`) when building
+> `image.fit` to select which DTBs are built and included in the FIT image
+> and to optionally set properties or subnodes on each
+> `/configurations/conf-N` node.
+>
+> The `.fitconfig` file uses standard INI syntax parsed by Python's
+> `configparser` module:
+> - `#` starts a comment.
+> - Each `[<dtb-name>.dtb]` section header specifies a `.dtb` filename
+>   (relative to the directory containing the `.fitconfig` file), starting
+>   a new FIT configuration entry.
+> - Optional `<prop> = <value>` lines inside a section set or override
+>   properties on that `/configurations/conf-N` node, or on a child
+>   subnode when `<subnode>/<prop> = <value>` is used (for example, adding
+>   a `match-1` subnode with board/SoC matching properties per [1]).
+>   Unquoted integer literals (such as `0x070406` or `123`) are written as
+>   32-bit integer cells; all other values (including values enclosed in
+> [...]
+>
+>  Documentation/kbuild/kbuild.rst |   7 +++
+>  arch/arm64/Makefile             |   3 +-
+>  scripts/Makefile.dtbs           |   9 ++++
+>  scripts/Makefile.lib            |  25 +++++++++
+>  scripts/make_fit.py             | 117 +++++++++++++++++++++++++++++++++++-----
+>  5 files changed, 146 insertions(+), 15 deletions(-)
 
-On 12/16/2026 1:33 PM, Babu Moger wrote:
-> The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
-> CLOSID and/or RMID of its backing resource group. Since the CLOSID and RMID
-> are shared with the group's tasks, the backing group must remain shareable
-> while kernel mode is active.
-> 
-> Reject mode changes for a group backing the active kernel mode and for the
-> parent of a backing monitor group.
-> 
-> Also reject reparenting a backing monitor group, as it would change the
-> monitor group's parent and implicitly modify the active kernel mode
-> configuration.
-> 
-> Signed-off-by: Babu Moger <babu.moger@amd.com>
-> ---
-> v8: Rewrite the reason for rejecting mode changes so it does not depend on
->      the shareable mode requirement.
->      Use rdtgroup_backs_kmode_global() so the checks apply only when
->      RESCTRL_GLOBAL_ENABLE_PER_CPU is active.
-> 
-> v7: Changelog update.
->      Moved the patch after the kernel_mode modify interface.
->      Added code comments to justify reparenting.
-> 
-> v6: New patch to fix sashiko feedback.
->      https://sashiko.dev/#/patchset/cover.1787772750.git.babu.moger%40amd.com
-> ---
->   fs/resctrl/rdtgroup.c | 37 +++++++++++++++++++++++++++++++++++++
->   1 file changed, 37 insertions(+)
-> 
-> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-> index ef41ab887481..e2c9b38f9bb3 100644
-> --- a/fs/resctrl/rdtgroup.c
-> +++ b/fs/resctrl/rdtgroup.c
-> @@ -2046,6 +2046,24 @@ static bool rdtgroup_mode_test_exclusive(struct rdtgroup *rdtgrp)
->   	return true;
->   }
->   
-> +/* True when @rdtgrp or one of its monitor groups backs the kernel mode. */
-> +static bool rdtgroup_has_kmode_global(struct rdtgroup *rdtgrp)
-> +{
-> +	struct rdtgroup *child;
-> +
-> +	if (rdtgroup_backs_kmode_global(rdtgrp))
-> +		return true;
-> +
-> +	if (rdtgrp->type != RDTCTRL_GROUP)
-> +		return false;
-> +
-> +	list_for_each_entry(child, &rdtgrp->mon.crdtgrp_list, mon.crdtgrp_list)
-> +		if (rdtgroup_backs_kmode_global(child))
-> +			return true;
-> +
-> +	return false;
-> +}
-> +
->   /*
->    * rdtgroup_mode_write - Modify the resource group's mode
->    */
-> @@ -2086,6 +2104,12 @@ static ssize_t rdtgroup_mode_write(struct kernfs_open_file *of,
->   		goto out;
->   	}
->   
-> +	if (rdtgroup_has_kmode_global(rdtgrp)) {
-> +		rdt_last_cmd_puts("Cannot change mode for kernel mode backing group\n");
-> +		ret = -EINVAL;
-> +		goto out;
-> +	}
-> +
->   	if (!strcmp(buf, "shareable")) {
->   		if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
->   			ret = rdtgroup_locksetup_exit(rdtgrp);
-> @@ -4974,6 +4998,19 @@ static int rdtgroup_rename(struct kernfs_node *kn,
->   		goto out;
->   	}
->   
-> +	/*
-> +	 * Changing the parent of a group backing the active kernel mode changes
-> +	 * the effective CLOSID and/or RMID configuration applied to kernel work.
-> +	 * Reject such moves and require kernel mode to be reconfigured explicitly
-> +	 * instead.
-> +	 */
-> +	if (rdtgroup_backs_kmode_global(rdtgrp) &&
-> +	    rdtgrp->mon.parent != new_prdtgrp) {
-> +		rdt_last_cmd_puts("Cannot move a group that backs kernel mode\n");
-> +		ret = -EPERM;
-> +		goto out;
-> +	}
-> +
->   	/*
->   	 * Allocate the cpumask for use in mongrp_reparent() to avoid the
->   	 * possibility of failing to allocate it after kernfs_rename() has
+> diff --git a/Documentation/kbuild/kbuild.rst b/Documentation/kbuild/kbuild.rst
+> @@ -376,3 +376,10 @@ FIT_DECOMPOSE_DTBS
+> +FIT_CONFIG
+> +----------
+> +Path to a ``.fitconfig`` configuration file (relative to ``$(srctree)`` or
+> +``arch/$(SRCARCH)/boot/dts/``) selecting which DTBs to build and include in
+> +``image.fit`` and optionally setting properties or subnodes on each
+> +``/configurations/conf-N`` node.
 
+This doesn't describe the file format, which is only explained in the
+commit message and the parse_config() docstring. People writing a
+.fitconfig file will look in Documentation/ for it, so please can you
+document the syntax here, or in a separate file referenced from here?
+That means the section names, the 'key = value' lines, the
+'subnode/prop' form and the integer/string rules.
 
-Sashiko reported:
+> diff --git a/scripts/Makefile.dtbs b/scripts/Makefile.dtbs
+> @@ -5,6 +5,15 @@ all-dtb := $(dtb-y) $(dtb-)
+> +ifdef FIT_CONFIG_FILE
+> +ifneq ($(filter arch/$(SRCARCH)/boot/dts%, $(obj)),)
+> +dtb-y := $(filter $(all-dtb), \
+> +	$(patsubst $(obj)/%, %, $(filter $(obj)/%, $(FIT_CONFIG_DTBS))))
+> +endif
+> +endif
 
-https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=17
+Since all-dtb includes $(dtb-), this also builds DTBs for platforms
+that are disabled in Kconfig. For example,
+FIT_CONFIG=qcom/sc7180-trogdor.fitconfig with ARCH_QCOM=n puts the
+trogdor DTBs in a FIT with a kernel which cannot boot them. Is that
+intended?
 
-commit bb11566fff24dcfe49ee6a9ef20bd6ef111bbbab
-Author: Babu Moger <babu.moger@amd.com>
+Also, this filter silently drops a section name with a typo, so the
+first sign of the mistake is a FileNotFoundError traceback from
+make_fit.py. It would be worth having make_fit.py check that every DTB
+in the config is present, with a clear message if one is missing.
 
-fs/resctrl: Reject mode changes for groups backing kernel mode
+> diff --git a/scripts/make_fit.py b/scripts/make_fit.py
+> @@ -160,6 +177,49 @@ def write_ramdisk(fsw, data, args):
+> +    if len(val) >= 2 and val.startswith('"') and val.endswith('"'):
+> +        fsw.property_string(name, val[1:-1])
+> +        return
+> +    try:
+> +        fsw.property_u32(name, int(val, 0))
+> +    except ValueError:
+> +        fsw.property_string(name, val)
 
-This patch adds rdtgroup_has_kmode_global() to reject mode changes for
-groups backing active RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode (and the
-parents of backing monitor groups), and rejects reparenting a backing
-monitor group in rdtgroup_rename().
+The typing here is loose, and anything that doesn't match silently
+becomes a string. The commit message says 'compatible' can be
+overridden, but a stringlist such as this one starts and ends with a
+double quote:
 
- > The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs kernel work with the
- > CLOSID and/or RMID of its backing resource group. Since the CLOSID 
-and RMID
- > are shared with the group's tasks, the backing group must remain 
-shareable
- > while kernel mode is active.
+    compatible = "x,y", "x,z"
 
-Does this rationale match resctrl_kmode_global_validate() and
-rdtgroup_mode_write()?
+so it is written as the single string 'x,y", "x,z' instead. Also,
+configparser does not strip inline comments by default, so
+'match-1/board-id = 0x070406 # blazer' silently becomes a string
+property rather than a u32. In the other direction, a value over 32
+bits or a negative one gets past the ValueError check, and I believe
+it then fails with a struct.error traceback.
 
-resctrl_kmode_global_validate() skips the RDT_MODE_SHAREABLE check when
-ctrl=inherit, allowing an exclusive group to back
-RESCTRL_GLOBAL_ENABLE_PER_CPU under ctrl=inherit;mon=assign.
+It would be worth using dts syntax for the values instead, i.e. "a",
+"b" for strings and <0x070406> for cells, and rejecting anything else.
+That matches what people already write in the .dts files next to the
+.fitconfig file, makes the typing explicit and allows multi-cell
+values. What do you think?
 
-rdtgroup_mode_write() then rejects every mode change with -EINVAL
-regardless of resctrl_kmode.ctrl or the target mode, blocking even an
-exclusive-to-shareable switch and making the allowed state depend on
-configuration order.
+> diff --git a/scripts/make_fit.py b/scripts/make_fit.py
+> @@ -170,20 +230,35 @@ def finish_fit(fsw, entries, has_ramdisk=False):
+> +                for pname, pval in props.items():
+> +                    if '/' in pname:
+> +                        subnode, subprop = pname.split('/', 1)
+> +                        subnodes[subnode][subprop] = pval
+> +                    else:
+> +                        write_prop(fsw, pname, pval)
+>                  fsw.property('fdt', bytes(''.join(f'fdt-{x}\x00' for x in files), "ascii"))
+>                  fsw.property_string('kernel', 'kernel')
 
-Documentation/filesystems/resctrl.rst also documents only the
-ctrl=assign shareable-mode rule and omits the new -EINVAL rejection on
-mode writes and -EPERM rejection on reparenting a backing monitor group.
+If the .fitconfig file sets 'fdt', 'kernel' or 'ramdisk', the property
+is written twice in the same node, which makes the FIT invalid.
+Similarly, 'a/b/c = 1' creates a subnode 'a' containing a property
+called 'b/c'. Please can you reject these with a clear error?
 
- > diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
- > index ef41ab887481a..e2c9b38f9bb3a 100644
- > --- a/fs/resctrl/rdtgroup.c
- > +++ b/fs/resctrl/rdtgroup.c
-
-[ ... ]
-
- > @@ -2086,6 +2104,12 @@ static ssize_t rdtgroup_mode_write(struct 
-kernfs_open_file *of,
- >  		goto out;
- >  	}
- >
- > +	if (rdtgroup_has_kmode_global(rdtgrp)) {
- > +		rdt_last_cmd_puts("Cannot change mode for kernel mode backing 
-group\n");
- > +		ret = -EINVAL;
- > +		goto out;
- > +	}
- > +
- >  	if (!strcmp(buf, "shareable")) {
- >  		if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP) {
- >  			ret = rdtgroup_locksetup_exit(rdtgrp);
-
-Can rdtgroup_schemata_write() still change the mode of a group backing
-kernel mode?
-
-Because resctrl_kmode_global_validate() skips the mode check when
-ctrl=inherit, a group in RDT_MODE_PSEUDO_LOCKSETUP can back
-RESCTRL_GLOBAL_ENABLE_PER_CPU under ctrl=inherit;mon=assign.
-
-Writing a valid CBM to its schemata file then calls
-rdtgroup_schemata_write() -> rdtgroup_pseudo_lock_create(), which
-transitions rdtgrp->mode to RDT_MODE_PSEUDO_LOCKED and frees
-rdtgrp->closid while the group still backs active kernel mode.
-
-Rejecting RDT_MODE_PSEUDO_LOCKSETUP and RDT_MODE_PSEUDO_LOCKED groups in
-resctrl_kmode_global_validate() regardless of ctrl_inherit would close
-this bypass.
-
-Can removing a pseudo-locksetup or pseudo-locked backing group trigger a
-use-after-free on resctrl_kmode.rdtgrp and program a freed RMID?
-
-When a group in RDT_MODE_PSEUDO_LOCKSETUP or RDT_MODE_PSEUDO_LOCKED
-backs RESCTRL_GLOBAL_ENABLE_PER_CPU under ctrl=inherit;mon=assign,
-mon=assign programs an RMID that rdtgroup_locksetup_enter() already
-released with free_rmid().
-
-Removing the group with rmdir takes rdtgroup_rmdir() ->
-rdtgroup_ctrl_remove(), skipping rdtgroup_kmode_global_deactivate().
-rdtgroup_kn_put() then frees rdtgrp while resctrl_kmode.rdtgrp still
-points to it, causing a use-after-free on info/kernel_mode reads.
-
-======================================================================
-
-I think blocking the pseudo-locked group in 
-resctrl_kmode_global_validate() should address all these issues.
-
-Something like this in patch 16:
-
-static int resctrl_kmode_global_validate(struct rdtgroup *rdtgrp,
-					 enum kmode_state *ctrl,
-					 enum kmode_state *mon)
-{
-if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP ||
-      rdtgrp->mode == RDT_MODE_PSEUDO_LOCKED) {
-      rdt_last_cmd_puts("Pseudo-locked group cannot back kernel mode\n");
-		return -EINVAL;
-}
-
-Thanks
-Babu
-
+Regards,
+Simon
 
