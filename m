@@ -2,68 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0927A606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:06:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE2A1606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:10:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fTD13+c2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XqBqvZG6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZicGu25z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IhKM7Xu/7SAy3rSTVw0g3osGIKrvEZsRgDm7k3xZXAk=; b=fTD13+c2MXIOZm
-	OKwMWd/kAofkbNTlBQ8ZSnSRwUpWCes4FXAMsCk+L2nbQjVEaRfxSMEb1vHUAGRMo1bKmdNyC2l8L
-	CcH6Tz1Is0NRe4EUQd3OwdTg0KmqbdrVpYSMefm4thAK8ey0JP2r6jGhJ3fmOPKfo97peT0JAhbVY
-	tUf52qrAYxb2oD+poGyZSth2LsXXC4UDN+eEqZJaVR2XZjkN9WVSlbah8w6iaBbWV/wOZW3WW8mA8
-	5+SMY+iT0+6wNYHyEkZvmiV6KuHaakTlnZIPYYJM92ZTwPOoP/hA7sysGw2SIDAlhIJPBwghfI+Dc
-	j64J6qpWUutyJ81CIYIQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GnoK2uz288NOva/98QQTjDILOnjayyXcPdLj9f3QxeM=; b=XqBqvZG6g0kRRO4kfxjioD/mhn
+	cX6c6I9R2V92sBfJV08Ykv7ZVrdNjy+8WQyq65yGxF1pd2LTV7gKIQIFNCmDwGE2PYG2Rt5vjBhch
+	8BhYKa3FLwhFWZkfukMsuEFKjXp+LbGxjP+8sGjwC45F/+U04oMLTFD+NaSnL9vYyBGGJn7dYW/Ke
+	C88GdUZswRjGEkZYyOeLpGoWq/pPJCHdjeiADPqwfu3bT4l7IeG+N0UIBFh29JJMWZ0p5VIugJ+Gb
+	Xb8P00jOezkCmEZRio50yzW59liFocLa6ugf/tYIEkCU5fZnyxf9Wnoy1zIk6NTBf8NrMd3VshBUq
+	9mNQzlng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSyt-00000001XML-3qAb;
-	Fri, 18 Dec 2026 08:06:23 +0000
-Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
+	id 1xeT2R-00000001Y4s-3U42;
+	Fri, 18 Dec 2026 08:10:03 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSyc-00000001XDH-3eBP;
-	Fri, 18 Dec 2026 08:06:07 +0000
-Received: from [127.0.1.1] (10.18.11.241) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
- 2026 00:06:03 -0800
-From: Ao Xu <ao.xu@amlogic.com>
-Date: Fri, 18 Dec 2026 08:05:53 +0000
-Subject: [PATCH 2/5] drm/meson: Add RDMA channel management
+	id 1xeT2N-00000001Y1s-3mz5;
+	Fri, 18 Dec 2026 08:10:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 65BC840182;
+	Fri, 18 Dec 2026 08:09:59 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797581399;
+	b=Zghocmc33qNI7AwAtOsv/UNGisAS0dQXEoTwKfsLIqZogAFE8c+/9DpB6/5ft+6/Tzzz
+	 QILkdsnao2Z/7Bh1rahOMcmKnTfMMa6hPp6ICf/mCxdkySbgDZHaLow879jlNg4HbpDJn
+	 4Mp6vuo30A09rh4FHi9wlC9hLY2PdNdcFUP16k2nduM2FHGaVHdzyHlwhN8+z/qvHpp0D
+	 +P51uWaIgwmU5x/+XIrZD58Qp5fmM6WBVXD2JWdc43x8AZ2xiycH9daK0pPumR0xqttHl
+	 TV6Uk2bipeF8DPshbSwr4mPIsMGlWs/YFrifdRPqFakmlMIgEO1Yy6exRvhhPvuN9uw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797581399;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=GnoK2uz288NOva/98QQTjDILOnjayyXcPdLj9f3QxeM=;
+	b=rsHlSkZbQWgkdtCJIMS6OHsh6ZVdG7OFcpxp+Mn1Dodz30MDdWI2S1XeyiKAkLAR2ZUW
+	 jKfLYaaJ1DFVNQ6Rmk3DIpcyLTtRodrEGlqxpPblo4F74D7w2emxhUvYG4DlxAFQrZ6jH
+	 7jeN35bPdm/Do2lEPHvwjoSr0X4XgH3R8g7TtCz06a1hoZBM6FE3zIu+huUoYiUIxIThM
+	 P6qjeNM4Sop4egdDDXqPEJQV+ih/EOSxFDv9TCmUkamhc6kIS95mmVbt4PQAZ07mwF2ZG
+	 V0fRw/9NLczyqasbRWyDuLx+aZdTjuXKu0+ZZNdEe5FpM5UtN8PANdLayrjPu81twJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AC73D1F000E4;
+	Fri, 18 Dec 2026 08:09:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797581399;
+	bh=GnoK2uz288NOva/98QQTjDILOnjayyXcPdLj9f3QxeM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ZicGu25zW4tElui4UGuPf0BitVLcYYzYZoEOIA+TjGDY4UwbRQZRPu7LXL/qNYyQC
+	 dBRei9x/t7gT0PZ3YBUIW12+SP+0nJB/X12r6XX5YlXoEd65tzf85FZ3sg8pbXiOMs
+	 8p36a/j84ALbargxgfWiqVWGnLU9+wHMvW3XT1Q/dLyvAwTMR9VcM4D1mvO8prZKo6
+	 3pVLGEvz31uN/5JNrdy0ZXzuAlStCY9Ix9r/nZR+2b+UtJLGy0ntcIAuqjFHID+3Lq
+	 2QeIJV4Bg1k9xmJrdEM4pwNLeE/AikBANnQW4uzPvULj6WLc3QazSn+TGfF2eOVhq/
+	 x8FeYqfY/ARHQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3D49D4967F;
+	Fri, 18 Dec 2026 08:09:58 +0000 (UTC)
+From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
+Date: Fri, 18 Dec 2026 08:09:54 +0000
+Subject: [PATCH 1/5] dt-bindings: display: meson-vpu: allow RDMA interrupt
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261218-meson-rdma-v1-2-012a28c1b3fd@amlogic.com>
-References: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
-In-Reply-To: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-CC: <dri-devel@lists.freedesktop.org>, <linux-amlogic@lists.infradead.org>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, Ao Xu
-	<ao.xu@amlogic.com>
+Message-Id: <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
+References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
+In-Reply-To: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581156; l=9196;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581396; l=1465;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=mSSexzjfiS0ff2UwV10wyHA/wMEBFdmDdfC2Pypm7KA=;
- b=Djlu2ZYkYLeKzatIuSjLeDmXiO1feFM2yNzKBEGuwCqaAJQqGyb/6V4NeEUli8NecRnUvMLlu
- 7o6gr+qTR63AbgHPNZaSJWSxemrsAMVVY68Z+1BDEJ6AVz1CxN9FcK6
+ bh=+2LoB5LUnbi4MzZhRHp8I0NprjD9eIoOnf1aLW0y+PA=;
+ b=5sTSeDprLoXeptG7P7dswj8QH3vKXEXNl99NG1OLJsE9dH0oD04YfpHJVNuHu9TZaWl7vwpVN
+ Iy4Rjb6rCdbDlFvBQPO/yW0gtSxPEFROfMuEKiP02y9NMU9TT5yUJCR
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_000606_936493_B0EB66FE 
-X-CRM114-Status: GOOD (  20.13  )
-X-Spam-Score: -1.1 (-)
+X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
+ auth_id=1920
+X-Original-From: Ao Xu <ao.xu@amlogic.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,363 +113,59 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ao.xu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Introduce an RDMA channel management framework for the Meson VPU.
+From: Ao Xu <ao.xu@amlogic.com>
 
-Add an RDMA device to manage multiple hardware channels, including
-channel allocation, registration and unregistration.
+The Amlogic VPU embeds a Register DMA (RDMA) that can replay register
+writes on VSYNC events. On GX and G12 SoCs, the RDMA completion
+interrupt is a separate GIC SPI (SPI 89) in addition to the existing
+VENC VSYNC interrupt (SPI 3).
 
-Initialize the RDMA manager and request the RDMA interrupt.Also provide
-a callback mechanism to notify clients when an RDMA channel completes
-its execution.
+The current binding restricts the VPU node to a single interrupt.
+Relax the constraint to allow one or two interrupts, with the second
+being the RDMA interrupt, and add interrupt-names so thedriver can
+look up the RDMA interrupt by name. Existing DTS files that only
+specify the VSYNC interrupt remain valid.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/meson_drv.h  |   2 +
- drivers/gpu/drm/meson/meson_rdma.c | 252 +++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/meson/meson_rdma.h |  25 +++-
- 3 files changed, 278 insertions(+), 1 deletion(-)
+ .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
-index fcb5487b8950..5436d43d965b 100644
---- a/drivers/gpu/drm/meson/meson_drv.h
-+++ b/drivers/gpu/drm/meson/meson_drv.h
-@@ -16,6 +16,7 @@ struct drm_device;
- struct drm_plane;
- struct meson_drm;
- struct meson_afbcd_ops;
-+struct meson_rdma_dev;
+diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+index 3ae45db85ea7..808b00dbe226 100644
+--- a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
++++ b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
+@@ -75,7 +75,16 @@ properties:
+       - const: hhi
  
- enum vpu_compatible {
- 	VPU_COMPATIBLE_GXBB = 0,
-@@ -75,6 +76,7 @@ struct meson_drm {
- 	struct regmap *hhi;
- 	int vsync_irq;
+   interrupts:
+-    maxItems: 1
++    minItems: 1
++    items:
++      - description: VENC VSYNC interrupt
++      - description: RDMA interrupt
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - const: vsync
++      - const: rdma
  
-+	struct meson_rdma_dev *rdma_dev;
- 	struct meson_canvas *canvas;
- 	u8 canvas_id_osd[2];
- 	u8 canvas_id_vd1_0;
-diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/meson_rdma.c
-index 130382178c63..853df0aea9f6 100644
---- a/drivers/gpu/drm/meson/meson_rdma.c
-+++ b/drivers/gpu/drm/meson/meson_rdma.c
-@@ -6,6 +6,8 @@
- 
- #include <linux/bitfield.h>
- #include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
-+#include <linux/platform_device.h>
- 
- #include "meson_drv.h"
- #include "meson_registers.h"
-@@ -20,6 +22,256 @@
-  */
- 
- #define RDMA_DESC_SIZE	(sizeof(uint32_t) * 2)
-+#define MAX_RDMA_CHANNELS 8
-+#define RDMA_BUFFER_SIZE (16 * SZ_4K)
-+#define RDMA_BUFFER_NUM 2
-+
-+enum meson_rdma_state {
-+	RDMA_IDLE = 0,
-+	RDMA_PENDING,
-+	RDMA_RUNNING,
-+};
-+
-+struct rdma_entry {
-+	u32 reg;
-+	u32 val;
-+};
-+
-+struct meson_rdma_buf {
-+	struct rdma_entry *entry;
-+	dma_addr_t dma_addr;
-+	u32 write_ptr;
-+	u32 max_entries;
-+	struct xarray reg_map;
-+};
-+
-+struct meson_rdma_channel {
-+	struct meson_rdma_dev *rdma_dev;
-+	int id;
-+
-+	struct meson_rdma_buf buf[RDMA_BUFFER_NUM];
-+	int active;
-+	int pending;
-+
-+	enum meson_rdma_state state;
-+	spinlock_t lock;
-+
-+	/*
-+	 * Completion callback is invoked from IRQ context.
-+	 */
-+	void (*done_cb)(void *data);
-+	void *cb_data;
-+};
-+
-+struct meson_rdma_dev {
-+	struct device *dev;
-+	void __iomem *base;
-+	int irq;
-+	/* Serializes RMW updates to shared RDMA control registers. */
-+	spinlock_t reg_lock;
-+
-+	struct meson_rdma_channel *channels[MAX_RDMA_CHANNELS];
-+	DECLARE_BITMAP(channel_bitmap, MAX_RDMA_CHANNELS);
-+};
-+/*
-+ * Channel allocation only happens during driver
-+ * initialization and is not expected to be called
-+ * concurrently.
-+ */
-+struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm *priv)
-+{
-+	struct meson_rdma_channel *ch;
-+	int i, id;
-+	struct meson_rdma_dev *rdma_dev = priv->rdma_dev;
-+
-+	id = find_next_zero_bit(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS, 0);
-+	if (id >= MAX_RDMA_CHANNELS)
-+		return ERR_PTR(-ENOSPC);
-+
-+	ch = kzalloc_obj(*ch, GFP_KERNEL);
-+	if (!ch)
-+		return ERR_PTR(-ENOMEM);
-+
-+	set_bit(id, rdma_dev->channel_bitmap);
-+	spin_lock_init(&ch->lock);
-+
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		xa_init(&ch->buf[i].reg_map);
-+		ch->buf[i].entry = dma_alloc_coherent(rdma_dev->dev,
-+						      RDMA_BUFFER_SIZE,
-+						      &ch->buf[i].dma_addr,
-+						      GFP_KERNEL);
-+		if (!ch->buf[i].entry)
-+			goto err;
-+		ch->buf[i].max_entries = RDMA_BUFFER_SIZE / sizeof(struct rdma_entry);
-+	}
-+
-+	ch->id = id;
-+	ch->pending = 1;
-+	ch->active = 0;
-+	ch->rdma_dev = rdma_dev;
-+
-+	rdma_dev->channels[id] = ch;
-+
-+	return ch;
-+
-+err:
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		if (ch->buf[i].entry)
-+			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-+					  ch->buf[i].entry,
-+					  ch->buf[i].dma_addr);
-+		xa_destroy(&ch->buf[i].reg_map);
-+	}
-+	clear_bit(id, rdma_dev->channel_bitmap);
-+	kfree(ch);
-+	return ERR_PTR(-ENOMEM);
-+}
-+
-+void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
-+{
-+	int i;
-+	struct meson_rdma_dev *rdma_dev;
-+
-+	if (!ch)
-+		return;
-+
-+	rdma_dev = ch->rdma_dev;
-+
-+	meson_rdma_channel_stop(ch);
-+	synchronize_irq(rdma_dev->irq);
-+	rdma_dev->channels[ch->id] = NULL;
-+
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		xa_destroy(&ch->buf[i].reg_map);
-+		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-+				  ch->buf[i].entry, ch->buf[i].dma_addr);
-+	}
-+
-+	clear_bit(ch->id, rdma_dev->channel_bitmap);
-+	kfree(ch);
-+}
-+
-+void meson_rdma_channel_set_callback(struct meson_rdma_channel *ch,
-+		void (*cb)(void *),
-+		void *data)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ch->lock, flags);
-+	ch->done_cb = cb;
-+	ch->cb_data = data;
-+	spin_unlock_irqrestore(&ch->lock, flags);
-+}
-+
-+static irqreturn_t meson_rdma_irq(int irq, void *data)
-+{
-+	struct meson_rdma_dev *rdma = data;
-+	struct meson_rdma_channel *ch;
-+	void (*done_cb)(void *data);
-+	void *cb_data;
-+	unsigned long flags;
-+	u32 status, ch_mask;
-+	int id;
-+
-+	status = readl(rdma->base + _REG(RDMA_STATUS));
-+	ch_mask = (status >> 24) & 0xff;
-+	if (!ch_mask)
-+		return IRQ_NONE;
-+
-+	while (ch_mask) {
-+		id = __ffs(ch_mask);
-+		ch_mask &= ch_mask - 1;
-+
-+		if (id >= MAX_RDMA_CHANNELS ||
-+		    !test_bit(id, rdma->channel_bitmap))
-+			continue;
-+
-+		ch = rdma->channels[id];
-+		if (!ch)
-+			continue;
-+
-+		spin_lock_irqsave(&ch->lock, flags);
-+		/* Stop and acknowledge before publishing IDLE. */
-+		meson_rdma_channel_stop_locked(ch);
-+		if (ch->state == RDMA_RUNNING) {
-+			ch->state = RDMA_IDLE;
-+			done_cb = ch->done_cb;
-+			cb_data = ch->cb_data;
-+		} else {
-+			done_cb = NULL;
-+			cb_data = NULL;
-+		}
-+		spin_unlock_irqrestore(&ch->lock, flags);
-+
-+		if (done_cb)
-+			done_cb(cb_data);
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+int meson_rdma_manager_init(struct meson_drm *priv)
-+{
-+	int ret;
-+	struct meson_rdma_dev *rdma_dev;
-+	struct device *dev = priv->dev;
-+	struct platform_device *pdev = to_platform_device(dev);
-+
-+	rdma_dev = devm_kzalloc(dev, sizeof(*rdma_dev), GFP_KERNEL);
-+	if (!rdma_dev)
-+		return -ENOMEM;
-+
-+	spin_lock_init(&rdma_dev->reg_lock);
-+	bitmap_zero(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS);
-+
-+	/*
-+	 * Hardware channel 0 is reserved by VPU RDMA controller.
-+	 */
-+	set_bit(0, rdma_dev->channel_bitmap);
-+	rdma_dev->base = priv->io_base;
-+	rdma_dev->dev = dev;
-+
-+	ret = platform_get_irq_byname(pdev, "rdma");
-+	if (ret < 0)
-+		return ret;
-+	rdma_dev->irq = ret;
-+
-+	writel_relaxed(RDMA_CTRL_SW_RESET,
-+		       priv->io_base + _REG(RDMA_CTRL));
-+	writel_relaxed(RDMA_DEFAULT_CONFIG |
-+		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
-+		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
-+		       priv->io_base + _REG(RDMA_CTRL));
-+
-+	ret = devm_request_irq(dev, rdma_dev->irq, meson_rdma_irq,
-+					IRQF_SHARED, "meson-rdma", rdma_dev);
-+	if (ret)
-+		return ret;
-+
-+	priv->rdma_dev = rdma_dev;
-+
-+	return 0;
-+}
-+
-+void meson_rdma_manager_remove(struct meson_drm *priv)
-+{
-+	int i;
-+	struct meson_rdma_dev *rdma_dev = priv->rdma_dev;
-+
-+	if (!rdma_dev)
-+		return;
-+
-+	for (i = 0; i < MAX_RDMA_CHANNELS; i++)
-+		meson_rdma_channel_unregister(rdma_dev->channels[i]);
-+
-+	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
-+	priv->rdma_dev = NULL;
-+}
-+
-+void meson_rdma_channel_stop(struct meson_rdma_channel *ch)
-+{
-+}
- 
- int meson_rdma_init(struct meson_drm *priv)
- {
-diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/meson_rdma.h
-index 3870bff7b47f..ffcf720ac718 100644
---- a/drivers/gpu/drm/meson/meson_rdma.h
-+++ b/drivers/gpu/drm/meson/meson_rdma.h
-@@ -7,7 +7,21 @@
- #ifndef __MESON_RDMA_H
- #define __MESON_RDMA_H
- 
--#include "meson_drv.h"
-+#include <linux/types.h>
-+
-+struct meson_drm;
-+struct meson_rdma_channel;
-+
-+enum meson_rdma_trigger_type {
-+	MESON_RDMA_TRIGGER_VIU1_VSYNC,
-+	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
-+	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
-+	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
-+	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
-+	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
-+	MESON_RDMA_TRIGGER_DI_POST_IRQ,
-+	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
-+};
- 
- int meson_rdma_init(struct meson_drm *priv);
- void meson_rdma_free(struct meson_drm *priv);
-@@ -18,4 +32,13 @@ void meson_rdma_stop(struct meson_drm *priv);
- void meson_rdma_writel_sync(struct meson_drm *priv, uint32_t val, uint32_t reg);
- void meson_rdma_flush(struct meson_drm *priv);
- 
-+void meson_rdma_channel_stop(struct meson_rdma_channel *ch);
-+
-+void meson_rdma_channel_set_callback(struct meson_rdma_channel *ch,
-+				     void (*cb)(void *), void *data);
-+struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm *priv);
-+void meson_rdma_channel_unregister(struct meson_rdma_channel *ch);
-+int meson_rdma_manager_init(struct meson_drm *priv);
-+void meson_rdma_manager_remove(struct meson_drm *priv);
-+
- #endif /* __MESON_RDMA_H */
+   amlogic,canvas:
+     description: should point to a canvas provider node
 
 -- 
 2.53.0
+
 
 
