@@ -2,54 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98371606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:27:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 655EE606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:27:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SSWBXXBO;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=RqEzyVOo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GdKO2EcY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=QyG6D+C4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WkbFZqUp8qWA2Q9v5iSeF0MsDnq2RTqO5eF9JleiUns=; b=SSWBXXBOWZA3Wl
-	FgzV7oSTYH3J9uwQfk6q+q+VjiUBmrQdENzpWX3JNwNYzDnMAWPJ4PTSd0pyakUOtKKOWWFGqgDvs
-	JrupC6mi+3uDFq88DeaQi+kdSoTEh8DCllQLyGhP2dXAB9ukOKQ9dD6+bYlZw+TBt2XY+Whl3VEX9
-	R63qGh9lG0ugqU0tUhn73+eqagJ52gQa+FwKZVkOsDYhomM5iZBZiBj59Y56rwzVvLw/p5EiTmUw7
-	MwHSSavcvlHhLdNoUh3St8YVYxyPvrNLhn48p+NVFnFf1p0gJ0gz5R6sxlX/ExFhUaQ0cDIsbOAjY
-	ksBV7KRXslAZlGUh54+Q==;
+	List-Owner; bh=dkCKyGEBqSpg5P+zlfzj0c72Ni7m0nn1HDoK9MhaJ3Q=; b=GdKO2EcYKZejL/
+	vo/NSwogFgBugLa3o8lWxlrEPMG1+r75Y7knMPnyNAdsPtvENbyh+lT51mztU7DE+VRLP15DAKyxq
+	Byf+JIeca9txhsZwBoWiL7/dUhnQ8zCcNda2Eaq4aRteQHUI92oHWhoroC61WX591C9mxSOq9u5dZ
+	0z6ZdTuuRFT3oCnlT8rhc+jkgKQ4yi/3OFTf/vCyC4cSAruVA6Mp+vhutao0sPGIBnCMr79SP4boE
+	mr6XIKoSmRclSZYOBGmgcZDuk5kDodEPGHPFbQuSyxZkRei3fc1KJAdXuC1Q7/Mb8OGaMze00sZYD
+	TCdbXktJJQ/62SU7m7Hw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeX3F-00000002NrL-3zui;
-	Fri, 18 Dec 2026 12:27:09 +0000
+	id 1xeX3G-00000002Nrd-0KKP;
+	Fri, 18 Dec 2026 12:27:12 +0000
 Received: from sender-of-o51.zoho.in ([103.117.158.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeX26-00000002N8C-3TcN;
+	id 1xeX29-00000002N96-1xE8;
 	Fri, 18 Dec 2026 12:26:05 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797596728; cv=none; 
+ARC-Seal: i=1; a=rsa-sha256; t=1797596730; cv=none; 
 	d=zohomail.in; s=zohoarc; 
-	b=bBQ7K0UNlulAjXSFs2CKmx75k4A3loekS9eJmetH8LtoBNATAUA/NjDFfy39x0iNzpb1sRvch4VRZ3L9Q8dUUMJfWdB3u1klvmzpXXav3w1qUiRb1BjavC0yscC/KOLtMyQ06obPbS5OCvAcgkDgJKVz0WlnXyz9UV5XI2GVyQ8=
+	b=U54FWBZDsIpv8wD+x1HiubiLKr18Jm41Dfsjerwb+M28N55ZElbke/sPrmnnk31W54khxVzih/QTrCm4VUMOgaVTguqcu2KOtBwxb33OfcWgkJhqMp6y9keheRujBE88MapTDNc+NDktepCZL5wbG1zUyoJ8fLCamIokyQe+gUU=
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797596728; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=WkbFZqUp8qWA2Q9v5iSeF0MsDnq2RTqO5eF9JleiUns=; 
-	b=C6J4nm3UyRcH+ESts2q8QEXKcqUAWSVWGgYgonknWIi885lS9Wpjm++WJU6kVf984T3SvRtQUPDn6oTIHmBPOnQmTffWk7TT//yGJEBL9JQDmSSOud5eLXKp5TjReQPJhAFGJ0lb8bi+aft0jNvLTX827N2G8cJkHoEFVwEH4Eg=
+	t=1797596730; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=dkCKyGEBqSpg5P+zlfzj0c72Ni7m0nn1HDoK9MhaJ3Q=; 
+	b=YGH1HKzPvMHZa6q/Hagx9P/9FtkzRq4fP7ni8e4A2Y/Z1ZpndJtOWSQN28LbGtZCYcf0i9+y/ymbQbY9LJDXAVFCG5xj3Dfqh/mxy2B+mtgEbhHruV6nMKiF5r3708LApaUw8uBB14ohXW41GUIAnXNZf0sdCaxA2wn2GfzmY4E=
 ARC-Authentication-Results: i=1; mx.zohomail.in;
 	dkim=pass  header.i=inferno0230.in;
 	spf=pass  smtp.mailfrom=mail@inferno0230.in;
 	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=RqEzyVOonmeap04i3wGKj90sAD6QYTdURW5K6TWS9IuGMzLlEPLUwj/HbnnZET3dzxZ5nvRY/uc1qgMmbWRjFkvfB/rtFJT0k/QxepPv7RnG8ryWk4t3EWsbRXNn72qVWTOJQN0J3xoXpAfTqKrfxoehaBM5bxqfEqWGXESQLxs=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=WkbFZqUp8qWA2Q9v5iSeF0MsDnq2RTqO5eF9JleiUns=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797596725950758.6606799383657;
-	Fri, 18 Dec 2026 17:55:25 +0530 (IST)
+DKIM-Signature: a=rsa-sha256; b=QyG6D+C4TktUX/PqoorkXQBCJWFAvQTu829czyyfnA5engz/oFNfWoRZ5BO/6rbYka7AUkYEN7nqFfmZ6i/FipejMGUIfmKq1VKzDx2Z0BAER1+U/30qu+6BzXmoWTANj7OhFpYNlgsv6B1LhZdCyvrbP4iKWfsgg4jJeV/KBSE=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=dkCKyGEBqSpg5P+zlfzj0c72Ni7m0nn1HDoK9MhaJ3Q=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797596727623619.0096008324493;
+	Fri, 18 Dec 2026 17:55:27 +0530 (IST)
 From: Aditya Choudhury <mail@inferno0230.in>
-Date: Fri, 18 Dec 2026 12:25:04 +0000
-Subject: [PATCH v3 07/23] dt-bindings: mailbox: qcom-ipcc: document the
- Camano Inter-Processor Communication Controller
+Date: Fri, 18 Dec 2026 12:25:05 +0000
+Subject: [PATCH v3 08/23] dt-bindings: nvmem: qfprom: Add Camano compatible
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-sm7550-soc-id-v1-v3-7-33971f121835@inferno0230.in>
+Message-Id: <20261218-sm7550-soc-id-v1-v3-8-33971f121835@inferno0230.in>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
 In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -80,13 +79,13 @@ Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
  linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org, 
  linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
  linux-mmc@vger.kernel.org, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
  Aditya Choudhury <mail@inferno0230.in>
 X-Mailer: b4 0.15.2
 X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_042602_245994_72759AB0 
-X-CRM114-Status: UNSURE (   7.33  )
+X-CRM114-CacheID: sfid-20261218_042602_261844_AD7BF1AA 
+X-CRM114-Status: UNSURE (   7.57  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -106,26 +105,26 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Document the Inter-Processor Communication Controller on the Camano SoC.
+Document compatible string for the QFPROM on Camano platform.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
 ---
- Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml | 1 +
+ Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml b/Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml
-index a378fe8c7148..7040a0103f25 100644
---- a/Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml
-+++ b/Documentation/devicetree/bindings/mailbox/qcom-ipcc.yaml
-@@ -24,6 +24,7 @@ properties:
-   compatible:
-     items:
+diff --git a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+index 864291025564..ad71e0061a03 100644
+--- a/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
++++ b/Documentation/devicetree/bindings/nvmem/qcom,qfprom.yaml
+@@ -19,6 +19,7 @@ properties:
        - enum:
-+          - qcom,camano-ipcc
-           - qcom,eliza-ipcc
-           - qcom,glymur-ipcc
-           - qcom,hawi-ipcc
+           - qcom,apq8064-qfprom
+           - qcom,apq8084-qfprom
++          - qcom,camano-qfprom
+           - qcom,glymur-qfprom
+           - qcom,hawi-qfprom
+           - qcom,ipq5018-qfprom
 
 -- 
 2.56.1
