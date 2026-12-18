@@ -2,63 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD2D606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 07:58:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C126D606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 08:06:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hzN6ksRv;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=M4Xxk3AT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pt8R6mvo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LD6aYDinEf6MqN59LkUELe7i7Ld9TR4DS5VMGPhHdak=; b=hzN6ksRvSp0qfn
-	+7qoiCuxK+n9uAvIS1XVMBzgKHW7hLGFlE154KEIObYMN18WrfCRDWfMrV8OsuTUm88zfqNjAXEeZ
-	tV6BLLUS1n+MPhQzwZ69MBS+4APuDIJqyvzFb9W36h7n4VLIv14E3lNSX+m64cqkFPLrszik0gvgO
-	/phfxtzFIirR2R48n30dJ/q0q9vSVnWPli5/CcDdTj29oq4ZytiKdt48FN2ZQty98nmIY5z1SaAMR
-	IG4lAeOKirszVpx3eO+ZmxDFO0C25YM95KGSCjEEk0S3kkGWPsfK6B9fv0FZvg94+Zynr+S1E8o1E
-	kha/Bpga8/QVUqzhulCw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/6s89k3/Og5181zfoZ0WWdhBARn8HCAPzp+axFmMNnE=; b=Pt8R6mvoHbRa+BVgex75ePvXfs
+	JxWPno8ZND7yj2I7sEZyAsVO/NL2AFXYmCKnGzg8+uSKL8Qt9EXE3Fzfc8pE3yYaczvTEH4kKMDMH
+	urK6l9n9IkxDkWGLZ3yWWEOJfztogHE4HxIfHzR7LiOWpglvpnLEyQK4OBR7C2QpqTvEF4MUL3aY/
+	gw8sQBbVJoWWm5YYhBREDKkVuIUuTwoWmx8pgwuIaqTbvCpTNmMCWejLdcfuhi9oH3cC0Rgi/rNkD
+	8cEd11u7HelYIrkCLnBsAmAm+GrV3hrXTv/LnciQbrdq7Q+cM2zeavsmQ3+4FM42OYOI/BZJuALlW
+	Lmsp0Ufg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSrI-00000001W9w-3Dh0;
-	Fri, 18 Dec 2026 07:58:32 +0000
-Received: from mail-244123.protonmail.ch ([109.224.244.123])
+	id 1xeSyb-00000001XCS-1pwT;
+	Fri, 18 Dec 2026 08:06:05 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeSqn-00000001VvB-188Y
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 07:58:03 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797580678; x=1797839878;
-	bh=LD6aYDinEf6MqN59LkUELe7i7Ld9TR4DS5VMGPhHdak=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=M4Xxk3ATudDzegRK05k6SZgGJHugFrG5+uFLSSYDucWy5lgSsoMljAyMA/EQ1eszl
-	 U+/ylSQxZ9NgUAoN0yS1i3r/d3JzNxXSGQ2EAWdmNEJdROE/3qKfPFDe1h0LNOEJvl
-	 Uh2GACJEhZ9abrAf6TpNBSC/XebEViFRAbsyKqdh879EztlnbWZ0a9E6T+6HyYsLQ7
-	 vCzBvUhmE4G28ox+khshrXpQTvG8u/+9pNp93HnXUZ7dFqN3GsxqNjNgHmKda45po4
-	 5K526+67J9GZLyC21Ft/P/iAbWpCE++KKaXwNTxAwnp+z14tXgbfrwe4IeSWmPF9ZA
-	 cuN7yQOKrbtLA==
-Date: Fri, 18 Dec 2026 07:57:55 +0000
-To: jimmie.lin@gmail.com
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 2/6] dt-bindings: watchdog: mediatek,mtk-wdt: add MT6835
-Message-ID: <dhHmoLFjapmhQ9HW9YvTPWCKTGpjKVBtBVTDV21s-fy2tAmNwUG9c3rDXclkPHh2hXDNsHS88hCIpZ55FWvcekaz1SBKc4lk4mXY6ru1gZw=@protonmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 98321d140986cc1af2c86b703ca2a666d4e7dfb0
+	id 1xeSyZ-00000001XBi-1REt;
+	Fri, 18 Dec 2026 08:06:04 +0000
+Received: from [127.0.1.1] (10.18.11.241) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 00:05:57 -0800
+From: Ao Xu <ao.xu@amlogic.com>
+Subject: [PATCH 0/5] drm/meson: Add RDMA channel support
+Date: Fri, 18 Dec 2026 08:05:51 +0000
+Message-ID: <20261218-meson-rdma-v1-0-012a28c1b3fd@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAF/pJGsC/x2MQQqAIBAAvyJ7TmiVIvpKdDBdaw9qKEQg/j3pO
+ AMzFQplpgKrqJDp4cIpdsBBgL1MPEmy6wxqVDMqXGSgkqLMLhjpu9BoSU8HQg/uTJ7ff7btrX2
+ tCXKhXAAAAA==
+X-Change-ID: 20261218-meson-rdma-f12131ce35b1
+To: Neil Armstrong <neil.armstrong@linaro.org>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+CC: <dri-devel@lists.freedesktop.org>, <linux-amlogic@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>, Ao Xu
+	<ao.xu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797581156; l=1482;
+ i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
+ bh=pB0iKC48pPIDWuevnewzTBJxODyAIevXk5kCir5nXiI=;
+ b=x2xw0L2P8vpmODR3tsOOjCWOEVmJNCj1J2l57sCyhbVgVKFtfQjJLtR8MikUBe0JfnezqQ9bG
+ TgfYlLx/iQ3CUZ4G3MAqZDBNw7qj5knmfO2nFvW8flfD0ZFmLbIlzUw
+X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
+ pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_235801_750451_DE11289D 
-X-CRM114-Status: UNSURE (   6.59  )
+X-CRM114-CacheID: sfid-20261218_000603_423713_9A5CB165 
+X-CRM114-Status: UNSURE (   8.15  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.5 (--)
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,28 +78,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnul=
-l+jimmie.lin.gmail.com@kernel.org> wrote:
+Hi all,
 
-> From: Haipeng Lin <jimmie.lin@gmail.com>
->
-> Add a standalone compatible string for the MediaTek MT6835 (Dimensity
-> 6300) TOPRGU watchdog.
->
-> MediaTek's downstream kernel does not define a TOPRGU reset table for
-> MT6835, so we do not fall back to mediatek,mt6589-wdt because that
-> compatible implies MT6589's TOPRGU reset lines.
->
-> Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
-> ---
+This series adds RDMA (Register DMA) channel management support for the
+Amlogic Meson VPU driver, along with the necessary device tree bindings
+and DTS updates.
 
-Reviewed-by: Roman Vivchar <rva333@protonmail.com>
+The Amlogic VPU embeds a Register DMA engine that can replay register
+writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
+is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
+interrupt (SPI 3). The current binding restricts the VPU node to a single
+interrupt, and the driver has no infrastructure to manage RDMA channels.
+
+Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+---
+Ao Xu (5):
+      dt-bindings: display: meson-vpu: allow RDMA interrupt
+      drm/meson: Add RDMA channel management
+      drm/meson: Add RDMA register buffer management
+      drm/meson: Add RDMA channel hardware configuration
+      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+
+ .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+ drivers/gpu/drm/meson/meson_drv.h                  |   2 +
+ drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
+ drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+ 6 files changed, 652 insertions(+), 4 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-meson-rdma-f12131ce35b1
+
+Best regards,
+-- 
+Ao Xu <ao.xu@amlogic.com>
+
 
