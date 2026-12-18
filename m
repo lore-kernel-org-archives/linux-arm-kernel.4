@@ -2,100 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6D6E606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B16606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:04:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nIr5ta0f;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yq+4V7OD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hDrj+Fg/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KxD513KP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
+	Cc:Subject:To:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=; b=nIr5ta0fzQCDHynzWCh62ZJYjY
-	zf+pL946mNOXqmIpPXTVSOwBR2mzkoqGsb24YSie+l/vcmU3ra9zEPUDcl+bjWpGrol7UZIlLHwb7
-	4wCI7z4piZe6evbddl62PjEW2T2PZgErO+iLiX6F8hihfJOAt8NqkY9qi+51fw9TvxaIjHUdj1yaG
-	TOR5LA+Thi/Dvv5O541poPKiGiI6uVzhhgBDR3HqIjx9gAIUJPEuIPF9O0zyQa1YvZsaPSbOh0Bag
-	ZzMu4ELz6lfWRDvcbe1MqQTwH/ZFwLyP8zoIJvcSqrHWcRisGws3B7nmubHszLY8g2UJZN8lqgBMx
-	1mFA9WrQ==;
+	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=; b=hDrj+Fg/pvfUpk7XvCBjCodk99
+	Pxth5t8Plj32mMeIfMWZiPQpVjemEB6LYSj/9GHV5jhFqH+L3u2XmeMmdgO59CkkzrHoSoLQ91wfd
+	vKAtY9vqABwT0I6NhbGtXFcTMeWQdpVbmuzjDLqGPUEl9BlQZx1+mbuV4b8Wg0plRt8hFI+YRsjq7
+	mOMSmTaFV8YGtKGZ6lbGexWbEkR2cyVx8QKXUkNQdSiz/aT9y8frzG6xBNGRu98bKk2VnqPwfsHSo
+	ara0BmBDxCJ2HLRBbwqpUEOcYMsFgyvwrsf/0RhAkMhVxueiI/gVvrqrn+kTC0LKYauFSBkjlpACs
+	YEN/7qFA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZVL-00000002r7a-2wuc;
-	Fri, 18 Dec 2026 15:04:19 +0000
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+	id 1xeZVm-00000002rIV-1dVo;
+	Fri, 18 Dec 2026 15:04:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZVH-00000002r6D-1Qg7
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 15:04:17 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so556836f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:04:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797606253; x=1798211053; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
-        b=yq+4V7ODTLRReevdC3E4W7RnTnNg4RsLuCddzUOlYLk3W2JVGNAbAg2GLz/Dut7kSW
-         zbFetW3HBiy7fWKh8OtRPVrAeZ1NWkobvmjST0GRF2nyzvLg5XGfv7EBpSjgDqubfQLH
-         Od3nWGOiyEdBubuxMSOVO/BlIRPtdYKvCQ/ZAb5mu8OXP8o4ddX+3M1khJZNxskhMY30
-         X81opEABLEk8L2QEvEkY7HCyu8dCuA4FSzeXtgFJMeA3GhKN/tMyRSTxHZH6vUzG3kXF
-         fVtWxHMrCmaNK2d/JhIAbGOqVccg7HOexv8+gcEcFhYO++aQk5+gGnF4w9FF0Eil96cR
-         JMbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797606253; x=1798211053;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NKAPGnsFY/LW/f9eCi4buBMIOadTpQNpypuzgUp454k=;
-        b=hLVNflJ/cglm5fdBi3dd4B5lbXibRrufER/YTKhATNuJJ0hKfbDpMlYgaxfw/VBdrn
-         3OfKN8APCEc4JfW37WeCgwLat0t3MhjLMH44xTFs0fNhujFG/3Z10cY2uz6jm1b1MhjL
-         1lC57S5wOW2vA0DLXlfcXpWKPBubwYCHemAhr1p3KhZrDeODZaj1ht60+OOivBiJouzI
-         feTIjsQgGz7TD++/ZqWTUIk/UzJceSNxwdRYbmp4d4oGKCHsLMmWWYknwjZHDThjpVEk
-         NGuljt9z3Hnc9b9tRxd/XPk8eOsmKiU2GlDxJ49Lxfrs1A1XNYjFYq+OzzFfjNuCO77O
-         w+0g==
-X-Forwarded-Encrypted: i=1; AL+hErGHnzX+3BS0VoArFNN/fSkktMMrMuGoRGa+yd8nvkJjB46/lCly2OpHUrpNAv9m39t1v84m4zIuVNngi2XQBQU2@lists.infradead.org
-X-Gm-Message-State: AB4q+uEqkK4WJH3ryfgIk5ETZ5aWJc1yePi3KIa3THesr8EcUXo03zxp
-	ZrMRjw5gmdzrlIhj74/EV3NmZj/cNPPLd5xoTd1X+b37k+bbPkrTCb7F
-X-Gm-Gg: AZFdTZePw7+f9bP3k8bCU9GscdALO2aH5JdIYFPwz5wb3hQks3RCxi9RpC3uhkKGC5/
-	ZDUYZiU6kMBbBSIBj1KC7f0zWrGsBwre5rD6c7v2R97c7xqKZy6ix+RTFAfKPnKlrEJwYHNd6jf
-	LKLHInBTCQ4vwP7EAO015/i9Vzenpt2ZFJlCZpwcyOUExxNb6HCnaRFHbgc6Fy7yFvM2e8KZrBt
-	yP6FmV9JLpOmLq4QQHkb6Ha2oSextMY+IrMEYpvGcghbaLetANPxOF7zJGCUi6g4eHLUsysj0mw
-	yu47WDWOMTy2kT8Dbw0tRHBc4iTEKcgzMbNea+vgHgPBC9V3Gg5i6usbEYJglhuz/m8nXuAhmQm
-	6gxmAI6h2Sup8Ulp0Y8VnkHROd9Q/MSCtPTL7Ceoi6NXucF+VS1moa7JHqE/bH7M5cK5O9wF2KZ
-	FtXygHHlI/m8o1WyfIDwtxAoBonDAxX4xYer5IWhsznXXWeVHtzyNWm/5ym2FeVXx3Fzt7z8LEL
-	w7uVUKcnrl6d2Y+9YZM1ExkUxWDkP3gA73SKLwOaqBWHuBKc/Fowj5GzGy7VEWwMBBe/KR7Oj1S
-	N53gjoFjBUtgQv0y5TceNMM2Ua16FDgjSpi1qjR/a8VYbHHfYJEBFx90qgzYY1PqgvQIwkiZ3B4
-	FZmKcfg5soO7j+E80IC9Z
-X-Received: by 2002:a05:6000:18a6:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4ee5041daeemr379477f8f.2.1797606252805;
-        Fri, 18 Dec 2026 07:04:12 -0800 (PST)
-Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283edsm18806074f8f.42.2026.12.18.07.04.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 07:04:12 -0800 (PST)
-From: Vladimir Bely <vlwwwwww@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Ondrej Jirman <megi@xff.cz>,
-	Jimmy Hon <honyuenkwun@gmail.com>,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Vladimir Bely <vlwwwwww@gmail.com>
-Subject: [PATCH] arm64: dts: rockchip: Fix hym8563 interrupt pin on Orange Pi 5 Plus
-Date: Fri, 18 Dec 2026 18:04:10 +0300
-Message-ID: <20261218150410.104673-1-vlwwwwww@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	id 1xeZVl-00000002rHJ-0zwe;
+	Fri, 18 Dec 2026 15:04:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id A8C0241AEA;
+	Fri, 18 Dec 2026 15:04:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D07F61F000DD;
+	Fri, 18 Dec 2026 15:04:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797606284;
+	bh=iOeKbCMfIZ6BTzor+Q0Xy4huvjc1/iLo5tmbduewgxE=;
+	h=Date:To:Subject:Cc:From:References:In-Reply-To;
+	b=KxD513KPfg3/BpfWt2hKAiFRSSnQYWrewr3nGt+tJKUFfGI+0/WG6RwAuPxkglzL1
+	 myvk4/aet4UP2m25KTIx/IuWTb5PjXJuDbfq1pL5rpk/SXAuM++hplzybWUAyqNLZz
+	 dMAggleRF9uafEdjdzsws1Q+wGyzzQoCToJDEonlBjvHXCsHxcTS1wjq8j7H6Pcu/J
+	 sB2vjZI20DlGDMeVR0Pp6mns6tMh2yXFTxUTWIu4zhRNBV/dYK1FO9DpQq1rlBWtMj
+	 bay/VDy3QrD3IowDB10pHUwnHrFEJmaEONyjCJMCbSToHVe/St1+0dQ/ajRiQdbCya
+	 C0uIs0Ul1V3GA==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_070415_395923_97D7E0FD 
-X-CRM114-Status: GOOD (  14.52  )
-X-Spam-Score: -0.6 (/)
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Fri, 18 Dec 2026 16:04:40 +0100
+Message-Id: <DNNY8STV3M9W.7BO68LKN6R56@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
+ <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
+ <conor.dooley@microchip.com>, "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
+ <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
+ Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
+ <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
+ "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+ "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+ <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
+ <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+From: "Michael Walle" <mwalle@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
+In-Reply-To: <87ld5mc329.fsf@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,67 +97,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FROM_LOCAL_NOVOWEL,HEADER_FROM_DIFFERENT_DOMAINS,
-	HK_RANDOM_FROM,INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the Orange Pi 5 Plus (verified against official Xunlong schematics
-V1.1 and V1.3.1, sheets 08.RTC/FAN and 11.RK3588_OSC/PLL/PMUIO), the
-HYM8563 RTC interrupt signal RTC_INT_L is routed to GPIO0_C6_u (RK_PC6,
-ball T29, 3.3V PMUIO2 domain) with an external 10K pull-up (R229) to
-VCC_3V3_S3.
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-GPIO0_B0_z (RK_PB0, ball L30, 1.8V PMUIO1 domain) is actually connected
-to WIFI_WAKE_HOST_H_1.8V on the M.2 E-Key slot, not to the RTC.  Using
-RK_PB0 with &pcfg_pull_none was copied from the Orange Pi 5
-(rk3588s-orangepi-5.dtsi).
+On Fri Dec 18, 2026 at 11:10 AM CET, Miquel Raynal wrote:
+> On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+>
+>> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>>> That being said, there is another angle to this: mode bits. At the
+>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>>> assuming they are only used for xip, which we don't support or ever
+>>>> intent to support. *But* the jedec standard says the controller
+>>>> shall tristate their output during dummy cycles, so they are not
+>>>> just wait states but also a turnaround time for bidirectional signal
+>>>> lines (so you don't have two drivers on one signal line). So if a
+>>>> controller will tristate it's output the (conflated) mode bits might
+>>>> sample as random values. Thus I think we must not conflate the mode
+>>>> cycles and the dummy cycles. During mode cycles the controller has
+>>>> to drive a known value on the bus; that is also what the standard
+>>>> says. If you prepare such a large series, I think it makes sense to
+>>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>>> both, buswidth and dtr should be ignored. If I read the standard
+>>>> correct, it assumes the mode bit width follows the bit width of the
+>>>> address phase.
+>>>
+>>> There are no users of those mode bits, so I didn't plan to describe use
+>>> them. But if we ever have such a need, the conversion will be much
+>>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>>> this stage.
+>>
+>> Even if there are no users of the mode bits, they actively has to be
+>> driven as either 0 or 1. While during the dummy cycles the IO lines
+>> has to be tristate. Yes, we probably don't do this today either -
+>> maybe some controllers do some magic - but that doesn't mean it is
+>> correct. Thus we need do distinguish between the dummy cycles and
+>> the mode cycles.
+>
+> Yes, but maybe not now? I honestly don't think controllers today make
+> any use of it, because it is too easy to just turn the lines tristate
+> sometimes during the dummy phase. If we ever need this, we can add a
+> spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+> 'ncycles' in the dummy structure and fill those fields based on SPI NOR
+> SFDP data.
+>
+> But at this stage I would like to spare myself the need to think about
+> those other possible use cases. It's already quite complex to stop using
+> bytes, bus width and DTR information everywhere without breaking all
+> those controller drivers. Let's not extend this 70-patch series with a
+> feature nobody uses today?
 
-When GPIO0_B0 rests low, binding the level-low HYM8563 interrupt to it
-causes a continuous interrupt storm (~4,700 RTC IRQ/s and ~28,500 I2C
-IRQ/s on fec80000.i2c), keeping the threaded IRQ handler in D state and
-raising the idle load average by ~1.0.
+If I look at the NXP fspi driver (just because I know that driver),
+I see that it's actually wrong and it uses the dummy bits for
+everything. Honestly, not surprising as there are no mode cycles
+available. I don't expect you to fix all the drivers, but at least
+lay the ground work so that drivers can be fixed. I.e. split the
+dummy cycles into dummy cycles and mode cycles. The spi-nor already
+reads that from SFDP.
 
-Fix the hym8563 interrupt and pinctrl nodes to use RK_PC6 with
-&pcfg_pull_up (matching usbc0_int on the same PMUIO2 domain and the
-hardware schematic), which also frees GPIO0_B0 for Wi-Fi wake.
+-michael
 
-Tested on an Orange Pi 5 Plus running Linux 6.18.67: idle HYM8563
-interrupts drop from ~4,700/s to 0, GPIO0_B0 becomes unclaimed, and
-scheduling an RTC wakealarm fires exactly 1 interrupt on GPIO0_C6
-before returning to idle.
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2
+Content-Type: application/pgp-signature; name="signature.asc"
 
-Fixes: 236d225e1ee7 ("arm64: dts: rockchip: Add board device tree for rk3588-orangepi-5-plus")
-Cc: stable@vger.kernel.org
-Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
----
- arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+-----BEGIN PGP SIGNATURE-----
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
-index 1459866..572b892 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-orangepi-5-plus.dts
-@@ -189,7 +189,7 @@
- 
- &hym8563 {
- 	interrupt-parent = <&gpio0>;
--	interrupts = <RK_PB0 IRQ_TYPE_LEVEL_LOW>;
-+	interrupts = <RK_PC6 IRQ_TYPE_LEVEL_LOW>;
- 	pinctrl-names = "default";
- 	pinctrl-0 = <&hym8563_int>;
- };
-@@ -298,7 +298,7 @@
- 
- 	hym8563 {
- 		hym8563_int: hym8563-int {
--			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
-+			rockchip,pins = <0 RK_PC6 RK_FUNC_GPIO &pcfg_pull_up>;
- 		};
- 	};
- 
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCayVLiBIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/h1ggF+KRqXmc9f73gQKrEOWiw+gVQYdOHjUHAQ
+zXCKbYyGjAEFmm4zwKL0Emps5d7t418iAYChYXaf1ThtiQwEzL5EYpVweGo2zMRI
+fa4s3egBVXlw8HkpimNVkwYu52KMz1l2EfE=
+=qysw
+-----END PGP SIGNATURE-----
+
+--a29f96cb8642ad2eb00b6138b6a08baf4c8fd21c60c4c26a64a2115398f2--
 
