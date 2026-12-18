@@ -2,101 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC2D4606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:01:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DE1A606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:05:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p4zUmT7T;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FsCgPX/g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=auni729O;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=tW/ZsLNK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UPE7KbInjUo1cJauyFH9j44D9EVgrUBKZZnH3O5cS5g=; b=p4zUmT7TnMxrG6
-	FfMK7Xl5pMWv2dix2FJ95nAd0rKMmVnhnzMuhdhCtWEQ91zdG8aHors1ZoA7XBcHCAsgsrJV9OLGS
-	hM/Jg8ZppllXJaUkTtSgq2LBmIHK46/bULewWUK+lZbDIkhwjhxi7o17kSTf/RWqfDiJw+inCoBSb
-	X69cepjx85CVl3Rt9Lyp/PrumA7gHxI2+6n+ToJS5Yoa89HNwhqEA50oa9XDLGp74zzjYLmZGoqFw
-	q6Mp0qHY8OyHaVNvfLn1HFS+x9+3B+6+6tMb8uD3i2CILSxXsYPKYrAGLzcq0Bd5apjRzpscBw+lc
-	aS9CHrPoZjMjYAJjjcFA==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/Ad126rKwAQzyuJw+Y1lGwJkJySMSjBSvEEdFG1fU1Y=; b=auni729OGZP4LsSi1taHop2Bmr
+	8Bvbe1CgIrYNZA0Ui3jJ+/pYVsvrPjfSFV/Vro4yuj2Z2HylhgFVvgjhoLr1KMUT6LK8A+hhGITNf
+	1j0SLJlQChGg8NfQZS9xbtQ2iQB6/jbCOfb+i+wC1EC6Nqvt57X9c9H/NToH2hkBqTqZlAUgCAWm1
+	yJ2Xkw3IdH2qpfk+HZvcAglV5HHUfo0tCdVwdolRdMkdAA84SYFtnjyMmpL3mkAs4FpMLcT6A6eeH
+	ZbRmgvYo92bPQrQ8SVDsZvKVcyjWq4FQXxS8+uFr3Qd8j1BT0DnSxnT2II8NVmSBT2yaHVwShA+lP
+	0lBP+XPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYWW-00000002hWl-32bS;
-	Fri, 18 Dec 2026 14:01:28 +0000
-Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYWL-00000002hSB-21xK
+	id 1xeYa6-00000002iQB-1LFO;
+	Fri, 18 Dec 2026 14:05:10 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeYa4-00000002iMx-0L0J
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 14:01:18 +0000
-Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-3282db206d3so4888364eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 06:01:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797602476; x=1798207276; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UPE7KbInjUo1cJauyFH9j44D9EVgrUBKZZnH3O5cS5g=;
-        b=FsCgPX/gFFhC4I+sBE6liIcchXyQBuwm7VBdSyWKEZEwBAmeOF86q+/g2Kqn7UDX55
-         oUSgmvQ1qf14nEpSnv8REpiBVYRs9RXNNNSx8+TMcWsXPQnEg3cYk2ush9dpsUKRwiCD
-         4tn5MORQtT155WOL42+L4gM/NbbKfOqeIHvn3X41QcJba/Y6j6FNlxBy9HmCShvC6QQw
-         UdO2jPsQnK/RDTxqguMHAXsKUTUDUJcP+PARBaVpXYARUDpRCUWWI3XpmpOIDoY/iDP5
-         oAuH7J6PAr5xEb8IcHoAiSDYdefQKFt7t0FLN+IEEWk+x6/kaOV1zg0okz/dg4KCEHte
-         00RA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797602476; x=1798207276;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UPE7KbInjUo1cJauyFH9j44D9EVgrUBKZZnH3O5cS5g=;
-        b=WW+a/tV9dqaw1mLVKpIWjb5B2BT3UiOBpI3IQgxIyeuHtC//nR5eQ0rDr38WqDiDWo
-         RuFfvEb6+B0ZavSzMPSg6vkyumN5Ehm+/xHFEpOH9rOUJd45kR3+/64B3FwCMDFua4m5
-         w378ISeormtkgIVPkbHZ0HP77uRriPlffo2/A3bzgX3VMyYnaZJF1RMta+n8NM4meIaN
-         AIfN264P32vYWTW+DJYdIB78YVebnn9HRCQhd8e/9a676vv7uiEoipW8UPov25yQFT1j
-         dpqg2o/cAOwESRpQZnlsZKZzVHO71TdWacW49G3pS6dKerCJmi9agQgtNxiRzQMuw7+Q
-         /aWQ==
-X-Forwarded-Encrypted: i=1; AL+hErEZOVKHpM73SuypQzTiJAVvnZ+6NMWNvKtBHMcnsAJZjeUsIFXK6Cv/2NdDtUsxP3q3vEn97z6kj3V5rZ7T2/Tw@lists.infradead.org
-X-Gm-Message-State: AB4q+uEvTpBy4Sm5XrukRiLhmjg4LwOUpMJPyER2+AFCXxR/ufIZ5+wJ
-	0f3ge/CfTym9Y8NVlXbGLOEjxeVHkvchxs9u6Z4ZgBTSKGPRTLRNyAoU
-X-Gm-Gg: AZFdTZeh/OTe7VQQGb7If/mpHKVt9KsJL0TBiVNHGQUmXmFuNbfgFEwgntBrjxwwc55
-	JT7TAv2Nfg5UP4tr6Uebk8bkDdZ9dlDtbUlqrS2pO1c3PHQTQ7dZsAhnfdfjf8WvI53B08hmYEI
-	Jx3iHN2/iYmdbyP9fDiUYx9cEvEhf5U0GLAWczaXrV3zmDOGFudsx0IvosXzy8zb7ntjPuutQWk
-	eW30NV4vSmziIZ1AIhed9xX5yNgNTfdLAEbf+DkWWmK0LaQ/rsL6wkG31qayVr0LvUveZ8YPyvr
-	iKRc+earOOPx84riJlWVq51nRwD/bmwW2ct0MKRSoiCn0MqTtRaUDVArB/y+lzdPw1iJOMc/ay/
-	QnJ0EChwUoLgkRp5oG1PjBZ+1LS8cTad10bNVGckjZXhbwCB4I8FacFVdBkt4yG85R1deyFnrqs
-	ZcuNxxJpkmU3d1rhCn8Ap6oQeJMiXyb2A5zs/IcuutjsEmQSFlzCvLeNQJm9Ua+C9TZpBKZXYD1
-	Yd6Vs2o1Lz1FIiwfaTiRttPriwGeuD5AbzfGofjFyOXr9YY+uXMIQ+mqhqC6yjWrgV8mBpy6ikw
-	P3+YHjnMksm+0qkbrxz38iEvPtZG/XwwTWu8fzRIBAN0KKwrur9ZCD2mcOdSUqUR2D5nyiFxLmr
-	NRmR0DuvL8TQzXSP00GzQ3BxGSnWkjrxUiXesXzMe/i53
-X-Received: by 2002:a05:7300:a2c5:b0:38a:45de:f6d6 with SMTP id 5a478bee46e88-38a725f2b25mr6978600eec.19.1797602476373;
-        Fri, 18 Dec 2026 06:01:16 -0800 (PST)
-Received: from fabio-X870-EAGLE-WIFI7.tail2bb604.ts.net ([2804:1b3:a801:4013:6475:f87e:217f:a218])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm32284403eec.1.2026.12.18.06.01.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 06:01:15 -0800 (PST)
-From: Fabio Estevam <festevam@gmail.com>
-To: Frank.Li@nxp.com
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	imx@lists.linux.dev,
+	Fri, 18 Dec 2026 14:05:09 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 823A51476;
+	Fri, 18 Dec 2026 06:04:59 -0800 (PST)
+Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4DF953F632;
+	Fri, 18 Dec 2026 06:04:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797602702; bh=FYUOtxE57CruB1KGuB2DAhVroXrf9dITqsk68B208IU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=tW/ZsLNKX3M8s3IsaJcSEqqMTYwB09ps9HlRIUlqgj1g+fm9g8EUr6+mNFkICAnN4
+	 JRitC0nn2PlCbD9L3SGbQ+Oj4OiFL17T7otuFqOQAD1VZarELCXLAxqWy85+Edl/wx
+	 pXN3VyiOOaAbzmn5x5XfmBdWYzXF6qIf1+sGXMB0=
+From: Jia He <justin.he@arm.com>
+To: Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>
+Cc: nd@arm.com,
+	Jia He <justin.he@arm.com>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Shuah Khan <shuah@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	alexander.stein@ew.tq-group.com,
-	maudspierings@gocontroll.com,
-	Fabio Estevam <festevam@gmail.com>
-Subject: [PATCH 4/4] arm64: dts: imx8mp-tx8p: Target existing Moduline display endpoints
-Date: Fri, 18 Dec 2026 11:00:54 -0300
-Message-ID: <20261218140054.34765-4-festevam@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261218140054.34765-1-festevam@gmail.com>
-References: <20261218140054.34765-1-festevam@gmail.com>
+	kvmarm@lists.linux.dev,
+	kvm@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] KVM: selftests: arm64: Test pre-fault -EINTR and 32-bit EL1 SEA before first run
+Date: Fri, 18 Dec 2026 14:04:34 +0000
+Message-Id: <20261218140434.2101122-1-justin.he@arm.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_060117_528970_DF6423B4 
-X-CRM114-Status: GOOD (  10.28  )
-X-Spam-Score: -0.9 (/)
+X-CRM114-CacheID: sfid-20261218_060508_611700_41B407D1 
+X-CRM114-Status: GOOD (  16.31  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,75 +80,275 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Both Moduline display overlays repeat port@1 without its reg
-property. DTC reports unit_address_vs_reg when compiling the
-overlays with W=1:
+Extend nv_pre_fault_memory_test with two cases before the first KVM_RUN:
 
-Warning (unit_address_vs_reg): /fragment@4/overlay/ports/port@1: node
-has a unit name, but no reg or ranges property
+- KVM_PRE_FAULT_MEMORY with a pending SIGALRM (including before SVE
+  finalisation), checking that -EINTR leaves range.gpa and range.size
+  unchanged and the vCPU usable afterwards.
+- KVM_SET_VCPU_EVENTS injecting an SEA on a 32-bit EL1 vCPU, checking
+  that the AArch32 data abort is committed instead of dropped under VHE
+  or nVHE, and that all-zero events remain a no-op on a separate vCPU.
 
-Target the existing LDB and DSI endpoints directly and set the
-panel-specific endpoint properties there.
-
-Signed-off-by: Fabio Estevam <festevam@gmail.com>
+Suggested-by: Fuad Tabba <fuad.tabba@linux.dev>
+Signed-off-by: Jia He <justin.he@arm.com>
 ---
- ...-tx8p-ml81-moduline-display-106-av101hdt-a10.dtso | 10 +++-------
- ...-tx8p-ml81-moduline-display-106-av123z7m-n17.dtso | 12 ++++--------
- 2 files changed, 7 insertions(+), 15 deletions(-)
+Tested on:
+- Neoverse-N2 (VHE, SVE): EL1 -EINTR hit; pre-finalisation SVE -EINTR
+  window missed (skipped).
+- QEMU TCG (VHE and nVHE, AArch32 EL1, SVE): EL1 -EINTR, pre-finalisation
+  SVE -EINTR, and 32-bit SEA all hit and pass.
+Based on kvmarm-fixes-7.4-4.
 
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av101hdt-a10.dtso b/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av101hdt-a10.dtso
-index 23e4bf64b28b..85d12f952b78 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av101hdt-a10.dtso
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av101hdt-a10.dtso
-@@ -84,14 +84,10 @@ &lvds_bridge {
- 	/* IMX8MP_VIDEO_PLL1 = IMX8MP_CLK_MEDIA_DISP2_PIX * 2 * 7 */
- 	assigned-clock-rates = <0>, <1054620000>;
- 	status = "okay";
-+};
+ .../kvm/arm64/nv_pre_fault_memory_test.c      | 198 +++++++++++++++++-
+ 1 file changed, 197 insertions(+), 1 deletion(-)
+
+diff --git a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
+index 00a669897df7..b8aa625dab8e 100644
+--- a/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
++++ b/tools/testing/selftests/kvm/arm64/nv_pre_fault_memory_test.c
+@@ -6,6 +6,8 @@
+  */
+ #include <pthread.h>
+ #include <sched.h>
++#include <signal.h>
++#include <sys/time.h>
  
--	ports {
--		port@1 {
--			ldb_lvds_ch0: endpoint {
--				remote-endpoint = <&panel_lvds_in>;
--			};
--		};
--	};
-+&ldb_lvds_ch0 {
-+	remote-endpoint = <&panel_lvds_in>;
- };
+ #include "kvm_syscalls.h"
+ #include "kvm_util.h"
+@@ -20,6 +22,14 @@
+ #define TEST_MEM_SIZE		SZ_2M
+ #define TEST_MEM_GPA		SZ_1G
  
- &usb_dwc3_1 {
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av123z7m-n17.dtso b/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av123z7m-n17.dtso
-index 0b969c8c04db..ec3c2421c3ed 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av123z7m-n17.dtso
-+++ b/arch/arm64/boot/dts/freescale/imx8mp-tx8p-ml81-moduline-display-106-av123z7m-n17.dtso
-@@ -144,13 +144,9 @@ &mipi_dsi {
- 	samsung,burst-clock-frequency = <535000000>;
- 	samsung,esc-clock-frequency = <12000000>;
- 	status = "okay";
-+};
++#define PSR_AA32_MODE_MASK	0x0000001f
++#define PSR_AA32_MODE_SVC	0x00000013
++#define PSR_AA32_MODE_ABT	0x00000017
++#define COMPAT_LR_ABT		20
++#define AA32_DABT_VECT_OFFSET	0x10
++#define AA32_DABT_RET_OFFSET	8
++#define DFSR_FSC_EXTABT_NLPAE	0x08
++
+ static void guest_el1_touch_and_done(void)
+ {
+ 	u64 offset;
+@@ -464,20 +474,206 @@ static void test_pre_first_run_set_events(void)
+ 	kvm_vm_free(vm);
+ }
  
--	ports {
--		port@1 {
--			mipi_dsi_out: endpoint {
--				data-lanes = <1 2 3 4>;
--				remote-endpoint = < &dsi_lvds_bridge_in>;
--			};
--		};
--	};
-+&mipi_dsi_out {
-+	data-lanes = <1 2 3 4>;
-+	remote-endpoint = <&dsi_lvds_bridge_in>;
- };
++static void sigalrm_handler(int sig)
++{
++}
++
++static int pre_fault_with_sigalrm(struct kvm_vcpu *vcpu,
++				  struct kvm_pre_fault_memory *range,
++				  unsigned long delay_us, int *err_out)
++{
++	struct itimerval it = { .it_value = { .tv_usec = delay_us } };
++	struct itimerval zero = { };
++	int ret;
++
++	TEST_ASSERT(!setitimer(ITIMER_REAL, &it, NULL), "setitimer failed");
++	ret = __vcpu_ioctl(vcpu, KVM_PRE_FAULT_MEMORY, range);
++	*err_out = errno;
++	TEST_ASSERT(!setitimer(ITIMER_REAL, &zero, NULL), "setitimer failed");
++	return ret;
++}
++
++static void test_pre_first_run_prefault_eintr(void)
++{
++	struct sigaction sa = { .sa_handler = sigalrm_handler };
++	struct sigaction old_sa;
++	size_t page_size = getpagesize();
++	sigset_t sigset, old_mask;
++	bool got_eintr = false;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	int i, ret, err;
++
++	pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY with pending signal\n");
++	sigemptyset(&sa.sa_mask);
++	TEST_ASSERT(!sigaction(SIGALRM, &sa, &old_sa), "sigaction failed");
++
++	sigemptyset(&sigset);
++	sigaddset(&sigset, SIGALRM);
++	TEST_ASSERT(!pthread_sigmask(SIG_UNBLOCK, &sigset, &old_mask),
++		    "pthread_sigmask failed");
++
++	for (i = 0; i < 64; i++) {
++		struct kvm_pre_fault_memory range = {
++			.gpa = TEST_MEM_GPA,
++			.size = TEST_MEM_SIZE,
++		};
++
++		vm = setup_test_vm(false, false, guest_el1_touch_and_done, &vcpu);
++		ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
++
++		if (ret == -1) {
++			if (err == EAGAIN) {
++				kvm_vm_free(vm);
++				continue;
++			}
++
++			TEST_ASSERT(err == EINTR,
++				    "Expected -EINTR, got ret=%d errno=%d", ret, err);
++			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
++			TEST_ASSERT_EQ(range.size, TEST_MEM_SIZE);
++			got_eintr = true;
++
++			pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
++			vcpu_run(vcpu);
++			expect_ucall_done(vcpu);
++			kvm_vm_free(vm);
++			break;
++		}
++
++		TEST_ASSERT(!ret, "Expected 0 from KVM_PRE_FAULT_MEMORY, got ret=%d", ret);
++		TEST_ASSERT(range.size < TEST_MEM_SIZE, "Expected pre-fault progress");
++		kvm_vm_free(vm);
++	}
++
++	if (!got_eintr)
++		pr_info("Did not hit EL1 -EINTR window, skipping check\n");
++
++	if (kvm_check_cap(KVM_CAP_ARM_SVE)) {
++		int feature = KVM_ARM_VCPU_SVE;
++		bool got_sve_eintr = false;
++
++		pr_info("Testing pre-first-run KVM_PRE_FAULT_MEMORY -EINTR before SVE finalisation\n");
++		vm = setup_test_vm(false, true, guest_el1_touch_and_done, &vcpu);
++
++		/* Unfinalised SVE returns -EPERM, so -EINTR proves early signal check. */
++		for (i = 0; i < 512; i++) {
++			struct kvm_pre_fault_memory range = {
++				.gpa = TEST_MEM_GPA,
++				.size = page_size,
++			};
++
++			ret = pre_fault_with_sigalrm(vcpu, &range, 1UL << (i % 12), &err);
++			TEST_ASSERT(ret == -1 && (err == EINTR || err == EPERM),
++				    "Expected -EINTR or -EPERM, got ret=%d errno=%d",
++				    ret, err);
++			TEST_ASSERT_EQ(range.gpa, TEST_MEM_GPA);
++			TEST_ASSERT_EQ(range.size, page_size);
++			if (err == EINTR) {
++				got_sve_eintr = true;
++				break;
++			}
++		}
++
++		if (!got_sve_eintr)
++			pr_info("Did not hit SVE -EINTR window, skipping check\n");
++
++		vcpu_ioctl(vcpu, KVM_ARM_VCPU_FINALIZE, &feature);
++		pre_fault(vcpu, TEST_MEM_GPA, TEST_MEM_SIZE);
++		vcpu_run(vcpu);
++		expect_ucall_done(vcpu);
++		kvm_vm_free(vm);
++	}
++
++	TEST_ASSERT(!pthread_sigmask(SIG_SETMASK, &old_mask, NULL), "pthread_sigmask failed");
++	TEST_ASSERT(!sigaction(SIGALRM, &old_sa, NULL), "sigaction failed");
++}
++
++static struct kvm_vm *setup_32bit_vcpu(struct kvm_vcpu **vcpu_out)
++{
++	struct kvm_vcpu_init init;
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++
++	vm = vm_create_barebones();
++	vm_ioctl(vm, KVM_ARM_PREFERRED_TARGET, &init);
++	init.features[0] |= BIT(KVM_ARM_VCPU_EL1_32BIT);
++
++	vcpu = __vm_vcpu_add(vm, 0);
++	vcpu_ioctl(vcpu, KVM_ARM_VCPU_INIT, &init);
++
++	*vcpu_out = vcpu;
++	return vm;
++}
++
++static void test_pre_first_run_set_events_32bit(void)
++{
++	const u64 orig_pc = 0x1000;
++	const u64 vbar = 0x2000;
++	struct kvm_vcpu_events events = { };
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++
++	pr_info("Testing pre-first-run KVM_SET_VCPU_EVENTS on 32-bit EL1 vCPU\n");
++
++	vm = setup_32bit_vcpu(&vcpu);
++	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
++	vcpu_set_reg(vcpu, KVM_ARM64_SYS_REG(SYS_VBAR_EL1), vbar);
++
++	events.exception.ext_dabt_pending = 1;
++	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
++
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
++		       PSR_AA32_MODE_ABT);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)),
++		       vbar + AA32_DABT_VECT_OFFSET);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.regs[COMPAT_LR_ABT])),
++		       orig_pc + AA32_DABT_RET_OFFSET);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(spsr[KVM_SPSR_ABT])) & PSR_AA32_MODE_MASK,
++		       PSR_AA32_MODE_SVC);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, KVM_ARM64_SYS_REG(SYS_ESR_EL1)),
++		       DFSR_FSC_EXTABT_NLPAE);
++
++	kvm_vm_free(vm);
++
++	/* Separate vCPU: all-zero events leave state intact and STD_BMAP writable. */
++	vm = setup_32bit_vcpu(&vcpu);
++	vcpu_set_reg(vcpu, ARM64_CORE_REG(regs.pc), orig_pc);
++
++	memset(&events, 0, sizeof(events));
++	vcpu_ioctl(vcpu, KVM_SET_VCPU_EVENTS, &events);
++
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pstate)) & PSR_AA32_MODE_MASK,
++		       PSR_AA32_MODE_SVC);
++	TEST_ASSERT_EQ(vcpu_get_reg(vcpu, ARM64_CORE_REG(regs.pc)), orig_pc);
++	TEST_ASSERT(vcpu_get_reg(vcpu, KVM_REG_ARM_STD_BMAP) != 0,
++		    "Expected non-zero KVM_REG_ARM_STD_BMAP");
++	vcpu_set_reg(vcpu, KVM_REG_ARM_STD_BMAP, 0);
++
++	kvm_vm_free(vm);
++}
++
+ int main(void)
+ {
+ 	bool has_prefault = kvm_check_cap(KVM_CAP_PRE_FAULT_MEMORY);
++	bool has_el1_32bit = kvm_check_cap(KVM_CAP_ARM_EL1_32BIT);
+ 	bool has_el2 = test_supports_el2();
+ 
+-	TEST_REQUIRE(has_prefault || has_el2);
++	TEST_REQUIRE(has_prefault || has_el1_32bit || has_el2);
+ 
+ 	if (has_prefault) {
+ 		test_pre_first_run_el1();
++		test_pre_first_run_prefault_eintr();
+ 		test_thread_handoff(false);
+ 	} else {
+ 		pr_info("KVM_CAP_PRE_FAULT_MEMORY not supported, skipping pre-fault tests\n");
+ 	}
+ 
++	if (has_el1_32bit)
++		test_pre_first_run_set_events_32bit();
++	else
++		pr_info("AArch32 EL1 not supported, skipping 32-bit SEA test\n");
++
+ 	if (!has_el2) {
+ 		pr_info("EL2 not supported, skipping nested tests\n");
+ 		return 0;
+
+base-commit: 7cf596e390fba9539a7473e2e2caaf35a1c1cfcc
 -- 
-2.43.0
+2.34.1
 
 
