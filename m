@@ -2,109 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6520606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:05:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23CC6606A697
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:11:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mmgLagfR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R5WSQgfU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uRR/mTiK;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=CcmxyvhT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9H0mkRJyMqzRIKoXisfhIhkW0t5eQF1jMu8x9ZleC70=; b=mmgLagfR5h8vatkDmRH7udF/2Q
-	yLpVKa1kI5R9icnbWHg5IlIgmqNq04a4cQY7ZdifhH40IbQh0YVTZZ9jWy/7qnN3388/i7sltczCA
-	Wxt9+npLRhmRrAvyrE5Cj/hjQBF9c4CuD8RoXOYvOypDa+pQRJSWZZK8r2hg749FVmYxsKh6/jxg8
-	PL9L3Kyw470pxnCCFAktrj2es4NVTet9KWTotO5o6nvP6gbFzQx5IWCPJNxRphDZxemhHoxdP3pk3
-	suBnBYVY9HHYIJK1jUYdJrVdQ77wWBEKlFZMh+xTA16pZnckRYpf8OE/Ca5Rv+w+kr+kHZbBg8gjl
-	TtPMF7Ig==;
+	bh=ZFHNu8j7z+FKPBeTuEZmpdGFO05eYDbVAYZ3BeKVakM=; b=uRR/mTiK8X7GUISyZ+Lq1SN1rX
+	GrI4Cs5E9wjoinlApo5rRDK+wJw7Su1j3GuBn6nxY+JtRHCBEtIH8bu+OVwYjbbtsVl85hCIYpfjg
+	6khVahuDvpn2NZ+68gcVaxv/JQHd0vHDDqKWIcXcTl5ZtqjnDc0RD1NWaZQA9Vw5vD78zfJWYT9bP
+	rpY9qvc3h1U+jopbhWwOnMRar9pK6We7c+ClLcIjmuxTHMg5e8ocaQCNJmqgnfhwH7bHNfj3h7Zyo
+	EoYfg0ekyP61ZHfpkdqVx6Tg6+wTBwhdaJ9v6F7aHxjIFOor/UwwSZi8Ike/4qauRbJZu9/ax87hQ
+	m+2kTx6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xef96-00000003fDI-1r3M;
-	Fri, 18 Dec 2026 21:05:44 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xefE8-00000003fWY-0PTT;
+	Fri, 18 Dec 2026 21:10:56 +0000
+Received: from mail-eastusazlp17011000f.outbound.protection.outlook.com ([2a01:111:f403:c100::f] helo=BL2PR02CU003.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xef8d-00000003exR-2Nfk;
-	Fri, 18 Dec 2026 21:05:15 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E983E4583D;
-	Fri, 18 Dec 2026 21:05:14 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797627914;
-	b=fmXmpgNfsCJb3brMaS4ejLEUQTiBAAlvO/pV/NjZTLxL3nEpIeuLGE2nWFDgflXYABjr
-	 ZrfdNqpRyjwMCdBePyJeYxMhArDcFaAZNP97x1EOIph2lPgXZhdvJKGtqYK0M4yL65Fwv
-	 RcaSsBWTMNiu89K7HpXgMi+pdvt8zVvzi9liCRDtrggc0U/lHKjM0kYvyvhI2XZhYlh0P
-	 UqSzAwdLef/KNK2xrh4cuj09A7GQYbtSRAn2TbLtR4w1FDK+pBHqj3mUEnBPODiN85XBu
-	 LCoShElTVAOTgrxv1yJY9PlSbUBooelR+g8qRuTTgsq8Nf2rO3MzH6OV8OsF6Lcs0/A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797627914;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=9H0mkRJyMqzRIKoXisfhIhkW0t5eQF1jMu8x9ZleC70=;
-	b=AY2kD+S7Qdnyh39+rxWlCA7bf/5MKAVwrxKFMHmysnPacJ2poL0ooa7DaqPGxQsnVL/K
-	 w/DadpQAzN1zR7ShtjPa3d9Vd+wDzf+aSqt1NiW4VtJfoexrBNY1NqlEQH2BST2bFnUXA
-	 ytLy8pccw9RAgUwBIyaln4EXafT2TEyy/ByyV6wCFaALw+PTmnFjwVF1zo0b59A5Q88Zo
-	 n09oQTpZe7AfMgsKZtdrd1NRbz5+sb7RL69TuKblILrqtsQAZT2tE7eS/zZawGFGLX7jn
-	 rTDzZ9q5galyGPap64yBWxVGWVF4ssj/++zhpQHUgrRWkrRnaS+4YICdBCLsm0ub3hw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CDE51F000DB;
-	Fri, 18 Dec 2026 21:05:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797627914;
-	bh=9H0mkRJyMqzRIKoXisfhIhkW0t5eQF1jMu8x9ZleC70=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=R5WSQgfUegyXzuny4wwwIoVfxDpMANDpztcy4VtMDp/bmqMn035VvGFsihYA/KGb0
-	 TKfUORmcBn7Up5yL4j5EWJzPTHxlvOGLtax7/nQHmoIUF4LED3B2qSV05FjwjoWMvj
-	 6Dr4iKbIyviiZk2vHrXVdEm+tBUg9FN5X03oWx2v45xJHeA0oosHvbdRhRm7G46qXT
-	 G36M+/uyiwQAtPrQ65dAbgtrgAmxQzKpu2D485fQm9EcV7FH1HetYhIBJ07xWHYn+U
-	 eVULAxAJDNy1oGBjWiMLUrfim/6Nc+U9Bs34uBOR/zVcl2PCN4KrEcyF6E88XYgG0i
-	 yVXNbsv/HVpVA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 018C8554E8;
-	Fri, 18 Dec 2026 21:05:12 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Fri, 18 Dec 2026 16:05:11 -0500
-Subject: [PATCH mt76 v2 1/3] wifi: mt76: mt792x: limit the USB device
- resets
+	id 1xefE4-00000003fWB-1A4r
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 21:10:54 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=yIpO3h5ot3zuUr6x0e2gjo5LoHAhDa0jnDHHYDXrFSv3qCvN8Wl4DyqhSIwlD1+F1SJl1S0JbnIfWKDicSMi99yZUmaBp+0+tAEnV1UTg/lCstbMFvh9pBjiW4av6WO62yiHT2C2noQLU6lDoCJ+H/Rf6x16lCbkh9k0JH5MDMCnj5b73R4Dv46kY7XfSlIuAq0S3+VeKTgIBILoK/Gb3IDGcx2XyMC0VdlqQUQZzo8MkPKS9Erik14KBzJuVQQyIWgBz8nkpw9DwpePEOM9Yyi7Slf0BnBqKHOaHarCWI3xQa+Yqa9r5MoK7oU3uP7m+FUUXpwRblPH78Z57kxpxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZFHNu8j7z+FKPBeTuEZmpdGFO05eYDbVAYZ3BeKVakM=;
+ b=iqCacvv8/4eDPpX/4PRO6Hg2+F6p6A4nc5HQ6jEEpGsLEn2iPYYg3NBa4dgsV5M+9or76MJwNUoE173gYytzfuNxxa8C6u38kB5hbXn69m9wkkbL3zjdJDjK5PfGsJagjNSodp1ylSU14lo41mVdRAlABMd3qcLXgn0xAyiYvZ/3BFOb8XmJTA2oHoqbwmHXDZcoBaHYkbB34wA50tUFFoqusOBP0mnUG7vCPVN+XZUZitIWF9T8B6YseNVqYy6O6ZrTtLNZ4Uc7nhgY6kbe3BxyMr/RIk8bdRt7Urb5duaZgQuQmgpEebJGB5g+ZD4vYFm4jp2ua2rVhvPk5RdXAw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZFHNu8j7z+FKPBeTuEZmpdGFO05eYDbVAYZ3BeKVakM=;
+ b=CcmxyvhTu72Lv0AXYW6RhNTP4J6ZL8jq2suD9KQ4DvacC2RpzUF4CHy1Nd3z9WezW63/TBsklx9YHOHbY0Hq2kuGZW4sxxraFHG0Bs51fh6v7SFc4EPQLN5s39DbxEyME5ZMI0Kl58wEWaGQALfUSvKrCxoL2rC5yTtRV50PjxM=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by LV3PR12MB9402.namprd12.prod.outlook.com (2603:10b6:408:213::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Fri, 18 Dec
+ 2026 21:10:43 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
+ 21:10:43 +0000
+Message-ID: <a2fdf194-684a-4df7-949a-aa5a853df0ce@amd.com>
+Date: Fri, 18 Dec 2026 15:10:39 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 16/20] fs/resctrl: Extend info/kernel_mode to configure
+ the kernel mode
+To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
+ reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
+Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
+ x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
+ fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
+ ewanhai-oc@zhaoxin.com, nikunj@amd.com,
+ ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
+ peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
+ kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
+ darwi@linutronix.de, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ eranian@google.com, peternewman@google.com
+References: <cover.1797449633.git.babu.moger@amd.com>
+ <abbcb6e1ee21e2e6e47802774bad2ba1ed3d9fad.1797449633.git.babu.moger@amd.com>
+Content-Language: en-US
+From: "Moger, Babu" <bmoger@amd.com>
+In-Reply-To: <abbcb6e1ee21e2e6e47802774bad2ba1ed3d9fad.1797449633.git.babu.moger@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: SA9PR13CA0077.namprd13.prod.outlook.com
+ (2603:10b6:806:23::22) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-disp-a80ea67b-v2-1-1153167fdeba@proton.me>
-References: <20261218-b4-disp-a80ea67b-v2-0-1153167fdeba@proton.me>
-In-Reply-To: <20261218-b4-disp-a80ea67b-v2-0-1153167fdeba@proton.me>
-To: Lorenzo Bianconi <lorenzo@kernel.org>, 
- Ryder Lee <ryder.lee@mediatek.com>, Felix Fietkau <nbd@nbd.name>
-Cc: linux-usb@vger.kernel.org, WangYuli <wangyuli@uniontech.com>, 
- Rong Yan <rong.yan@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
- Shayne Chen <shayne.chen@mediatek.com>, Deren Wu <deren.wu@mediatek.com>, 
- linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Xu Rao <raoxu@uniontech.com>, Hao Zhang <hao.zhang@mediatek.com>, 
- Nelson Yu <nelson.yu@mediatek.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797627910; l=25172;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=jcnZwdrmzKLPzeLUcsx5ZO1cHM4U761Cnv53KFrJlJY=;
- b=b0V8nEU6dFSHzS/yVSJorUM9jYQiPpxwdmNw7RuuqfNzHPesyYKzDZMa91EWE0feq7ksBV5cV
- SPYCxwL4WeGCYBFJzUXpotADGhmtGDY9Ve7Czpt0lwqhbxXHgZrzkEC
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|LV3PR12MB9402:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0470e4b2-bc27-4f5b-d4a9-08df5d4b6096
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|366016|23010399003|7416014|376014|56012099006|4143699003|11063799006|5023799004|6133799003|3023799007|18002099003|22082099003|260925022911599003|260925021911599003|260925021311599003|261026121527099003|261026140227099003|261009223027099003|261102123227099003|261022075727099003|261028144727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info: IDORsRg+X5S4zdUpc9W3F65elseD0NsFSWqR7EdgNfe5245NMehUzpLBv0Spz6ipY+wl8LvOD/Gbi5u1qbPDaM6hNzCviTWoL5gwmq60HN0D0nX01zHrDXw8FFzYsyvnebuKgCESn+AHAcjXjIAKwQBYhpkChqBiwcx+r5Ld2RGvRga5JcNtYOT4Zv4ghmtGKOf7JixBX1vY8nlximCTDa5ZroL9VbUK3rzgzUiKdpgRwsUwdGhVuLAuw9FGjtINucjnfl45zS5uMlrVzXAECJRN29JtJ+flYhUMwAmmD6DIRz8Fhf7AzAo+rnNyi1N4y2OfsfoV/IPuJ0H6pO0DR19knCqECJQInSnFEYO8jo+90t61A4tt7UYNQJ1yJHUpRj+0Cr06EcCLwdnvzkkQyJun8p0dVRhfOTBtw1iQRuYwsjsfiuXcvwPjNaj/EeCYozX4FfgLBX+sPzrz3STmuwXONfbpIFmze3ai/0o6NDjELlpLJNUXc6KN2khmrqvPWMVvrUXK4IF62hgV8J2fx1X/2ocxrSxKHTEbwNoghLV0MFGPU5kYYvyDgYQCjAXQ4FKTW8SXA7PoED57wU8gc1i/m+sMi+JhuO25VKkTV1o=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(7416014)(376014)(56012099006)(4143699003)(11063799006)(5023799004)(6133799003)(3023799007)(18002099003)(22082099003)(260925022911599003)(260925021911599003)(260925021311599003)(261026121527099003)(261026140227099003)(261009223027099003)(261102123227099003)(261022075727099003)(261028144727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?K1BUeHlRMFRyd0F5N09vd3RsWEMzTDViL0Z0S0MvRXIxejd3eDV5UDd3ckRw?=
+ =?utf-8?B?em44OU5YdzVWbk4rWlBQYVQwU1RWUSs1LzEvS0lwUkNmY1A5dzRva2JCSVQy?=
+ =?utf-8?B?WEN0eTdheU5iNktXZFlOQ3hvWWRUVFlldEUyWVd0c0NoRHNJdlhHamhDRGZl?=
+ =?utf-8?B?akhsaHd0ZXoxSjA1Y3pMKythaVo3SG9IMmx0NTJaOFp6cFo2WW8wL2t5cm9H?=
+ =?utf-8?B?TXNHdFBRbUh4cC8zNnNFK1Z3Z1ZYd1I2WGI2b2VDRzY3aTVJMVdxQzlNYnk3?=
+ =?utf-8?B?MkxuYitJMW4yZ082K1VvS3JFM3RaL09EVUtyUTdEbUdxaTNGaElac1JETFdW?=
+ =?utf-8?B?WkQ5blJxbkkvYXdwQ0tkeFZMOXBSdGg4OEZaUFZsNi80bE81ajBVd3V2b2Qx?=
+ =?utf-8?B?VEtzYlU0Nm5WTm9tYUozTUtBSmFLSjZPS1VEbXorVEFQbVI1MjFpbExUdGxO?=
+ =?utf-8?B?UldEMWd6Tm5aNjR4c1hQdXlJK0RaY1ordnNGVVdLa2xkaTlDZ0FYNDM2dHhZ?=
+ =?utf-8?B?WDVwT2ZmTWM1cVNJdmRGVzVDUDhHWm9JRWZLdzhuNnordDBUeGdFSDdaWFpV?=
+ =?utf-8?B?U3BTNWxSQmdUNzc3ZXdTMTl3L3dTK2RKL2l4bFFYVDIrdExWVWJzQlVCNUJW?=
+ =?utf-8?B?R0pMNjZFcW41YjJ1blM4dTlmSXNySjlNdHhRdzFwZm9kSVZMTXpwelJ4MjJR?=
+ =?utf-8?B?bnNvY2wyNmFxbzdsRE1HMmFjNkFBMW9aNTQ1WEtmcEZrZTQ2RTM1UDRDYStR?=
+ =?utf-8?B?YStIZmlXSkJoT2VtQ1I1TFNaRE5SQllyenFCOEFiYkZFc21OaWtKbkZrelhR?=
+ =?utf-8?B?SUxsT1JqL0tCT0RGZTJ4QzZQelZYYkxLMndvY3R3c2RyUlFHaGlJMnZ6RVpH?=
+ =?utf-8?B?UHV5b24wVDNCRUpzOFdvL0N3bFdFVzBSSUtDUmpCbTg2TGdSSU5MZE1RY09I?=
+ =?utf-8?B?ZmtmT2RmWWxSZ1NXU0E1UGtLWnQ0d2tDM2N5WEppUXZoNnRiNEx3cVNMUkw5?=
+ =?utf-8?B?ZFB4OW9XYUVKWHNMMUQ4ZElvZEEyRDIrOWhMQmF5UkdCSEhHRGtsUUVFZldm?=
+ =?utf-8?B?dmp2Q1JPcFhaMllNT0orQVVQa0JaNkFJUUYxQm9pZitWQnZlNGtMOTBIOE04?=
+ =?utf-8?B?N0NFSENlcU9aMGJoU3ZPN1N2NFVIenJVeURnWmpRSmxQd0JVb1NIdHhlTVEy?=
+ =?utf-8?B?ejJRK1ZjRmVZTFA0YW5HU3NKcmNjNmZUY3hiekhoVll3ZFNaUlZDd3Vaa0ZY?=
+ =?utf-8?B?QjdCSm9pbSttWnR5emRJSXRPUlExUkFOaGpoUnZ0ZmJXdXlCeTBKU1F6ai8x?=
+ =?utf-8?B?U1g1cUZxWHE4aGg1WUpyeVRiYVJkZ0ovV2RVUm5rb1BmRlBsTm5WL2ZucVN6?=
+ =?utf-8?B?cGN1N29DNUFTbEJ6TlBnT2Q4QkhCaHZEZlBrelQ0L1d2TWl4cGNiN1dnVkFn?=
+ =?utf-8?B?ZGVCVVphY2h1cWM0TXNuZFhjRXcvMFRaRFUyWHVDK09ad0QwN2xvY1V2YXlB?=
+ =?utf-8?B?eVFYU0ZmejREUnlaQmtpRkJHQlE5V1dUV3pESVd4emNubml1eTVXQktjbVVz?=
+ =?utf-8?B?d0M0U0JxUE1CL1JQUUFpelRWcUdPam9DQjcybnRtbmFvSWFzQXVhN3BrdHVt?=
+ =?utf-8?B?Wmd4WDg3N09NeUEvSHdyKytReTFCV1hyek4zb2dWcC9pNlNkOXdDVlBlSzFh?=
+ =?utf-8?B?QTRpQ2s4T21Tbnk1eGYwVURpK2poVGJWeU5POE14clRLK2NOWHNFOW4xTU40?=
+ =?utf-8?B?WXBDMWRJbTZucDAxTnVZUGM1MGVwNjZ4a2l2RWdSbjJzWExQR2N0SmxnaFNC?=
+ =?utf-8?B?ejNKbWl5VDZtYTc1RnJaT3BZWkhTTWdHSDRlK09Mbi9JOWxXYzNGTUltM0lj?=
+ =?utf-8?B?RDlNdDk3WW9CQU1RZ2JqbVoxRUxUSWRXZTNUMFFhZU9zUGcreXNSRlFkeGZQ?=
+ =?utf-8?B?U0dtcG5oZXQ2UVp0K3pBTGJpUjBhMmJrREI2NlZFSzluSW85NE5ocGtuVE95?=
+ =?utf-8?B?bTZGMi9xS1FGZURueVIyWFdReVl2NzRJaU1SelNFWHVRcUN3M0NVSDlEaXhR?=
+ =?utf-8?B?RDJaUHUweVZzK1lMeHNHSmdJVU9VREpub29LT0YwRmNtcjc5TjVQN0UxV3Q4?=
+ =?utf-8?B?ek5FWTRNcXdEdm93eFJRZkJ3OGJvdzZPVWE3T3FtY2tsSlluUGZ6Z3ZDOVVw?=
+ =?utf-8?B?MUNZU3hrQnlXYi9sWGpHYWlzKzR3RXRPOVlDdGx0T1k0S0lKZkdENC8wNUoz?=
+ =?utf-8?B?ZTIvTlNlZU92YjV2U1ZHcSt3VVQ0TXJQdTZId2lNZ2FxbzFwTGRpL2hnak5U?=
+ =?utf-8?Q?LdpwitLn3FDpXYpskv?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0470e4b2-bc27-4f5b-d4a9-08df5d4b6096
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 21:10:43.6188
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: ppNfDsg4zyg5VlkkJMWCVptlZ5tJ3b9/20OvsrnxBDtSJXpQUC7jhl6OV0KioONX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV3PR12MB9402
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_131052_410466_3DCE02C7 
+X-CRM114-Status: GOOD (  35.17  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,635 +159,609 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
 
-mt792x-usb resets the USB device when its control path stops answering.
-A fault that comes back after each probe gets a reset each time, with
-no limit, and each one resets the Bluetooth function of a combo device.
 
-Count the resets that the driver asks for, in a record that outlives
-the unbind, keyed by the USB device's name. Ask for each one at least
-1 s after the error, and not before the device has been bound for 10 s
-(60 s for the third). At the next error after three resets, give up
-1 s later: print one line and close the interfaces, unless the device
-is gone or unbound by then.
+On 12/16/2026 1:33 PM, Babu Moger wrote:
+> The resctrl file info/kernel_mode lists the supported kernel modes and the
+> active kernel mode configuration. Allow user space to select the kernel
+> mode and its configuration through the same file.
+> 
+> Add write support to info/kernel_mode. Accept "inherit_user" without
+> parameters and "global_enable_per_cpu" with optional "ctrl", "mon" and
+> "group" parameters. The ctrl and mon parameters select whether the CLOSID
+> and/or RMID of the group is assigned to kernel work, while group selects
+> the resource group providing them.
+> 
+> Keep the value shown in info/kernel_mode for a parameter that is not
+> written when global_enable_per_cpu is already active. Use the default
+> otherwise: assign for ctrl= and mon=, and the default group for group=.
+> Validate the configuration before replacing the active one so that a
+> rejected write leaves the active configuration unchanged.
+> 
+> Require the CTRL_MON group, or the parent of a MON group, to be in
+> shareable mode only when the CLOSID is assigned to kernel work. The CLOSID
+> is then used by kernel work as well as by the group's tasks, so it must be
+> shareable.
+> 
+> Document the interface in Documentation/filesystems/resctrl.rst.
+> 
+> Signed-off-by: Babu Moger <babu.moger@amd.com>
+> ---
+> v8: Quite a bit of changes. May need at least one more revision.
+>      Rewrite the changelog to describe the interface.
+>      Keep omitted parameters at their active values.
+>      Represent an unsupported feature with a NULL pointer.
+>      Parse group= with str_has_prefix() and the other parameters with
+>      strsep() and strim().
+>      Apply the shareable mode requirement only when ctrl=assign.
+>      Report a configuration with neither ctrl= nor mon= assigned with a
+>      message that names the requirement.
+>      Reactivate without deactivating first when the backing group is
+>      unchanged, and return early when the configuration is unchanged.
+>      Initialize the configuration from resctrl_kmode without checking
+>      whether the mode is active.
+>      Return -EOPNOTSUPP when the requested kernel mode is not available.
+>      Document the omitted-parameter behavior and the shareable mode
+>      requirement.
+> 
+> v7: Refactored rdtgroup_kmode_global_activate and rdtgroup_kmode_global_deactivate().
+>      Removed resctrl_kmode_switch().
+>      Refactored resctrl_kmode_parse_group().
+>      Handled the "group=" as the last parameter.
+> 
+> v6: Use flattened resctrl_kmode and global_enable_per_cpu. Omitted
+>      parameters keep the values shown by reading the file. Drop the
+>      ctrl=inherit;mon=inherit no-op. Parse options with strsep(), as the
+>      other resctrl writers do, and split validation out of the write path.
+>      https://lore.kernel.org/lkml/3bc39dd7-b7b0-4203-a493-0bd872fdc644@intel.com/
+> 
+> v5: Adapt to the resctrl_kcfg caps and active split. Accept
+>      assign_global_enable_per_cpu:ctrl=;mon=;group=<ctrl>/<mon>/ writes.
+>      Treat both ctrl=inherit and mon=inherit as a no-op. Use group=// for
+>      the default control group. Show associated kmode files through
+>      resctrl_hidden_files_set_visible().
+>      Added kmode check in rdtgroup_locksetup_enter(), rdtgroup_mode_write()
+>      and rdtgroup_rename().
+>      Simplify kernel-doc for write and activate helpers.
+> 
+> v4: Validate input before tearing down the active association so failures
+>      retain the previous association. Allow assign_mon on CTRL_MON and MON
+>      groups; require a control group when control assignment is inherit.
+> 
+> v3: New patch to make info/kernel_mode writable.
+> ---
+>   Documentation/filesystems/resctrl.rst |  51 +++++
+>   fs/resctrl/rdtgroup.c                 | 295 +++++++++++++++++++++++++-
+>   2 files changed, 345 insertions(+), 1 deletion(-)
+> 
+> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
+> index a3bd42c84111..e6231aded406 100644
+> --- a/Documentation/filesystems/resctrl.rst
+> +++ b/Documentation/filesystems/resctrl.rst
+> @@ -606,6 +606,57 @@ The top level of the "info" directory contains the following file(s):
+>   		[inherit_user]
+>   		global_enable_per_cpu:ctrl=assign;mon=assign;group=//
+>   
+> +	Writes use the same line format as reads, without square brackets and
+> +	with a trailing newline. Errors are reported in "info/last_cmd_status".
+> +
+> +	"inherit_user":
+> +		Written without parameters.
+> +
+> +	"global_enable_per_cpu":
+> +		"ctrl=", "mon=", and "group=" are optional.
+> +
+> +		An omitted "ctrl=", "mon=", or "group=" defaults to "assign"
+> +		for "ctrl=" and "mon=", and "//" for "group=".
+> +
+> +		When "global_enable_per_cpu" is already active, an omitted parameter
+> +		retains its current value from "info/kernel_mode". Retained values must
+> +		still be valid for the new configuration.
+> +
+> +		For example, with "ctrl=inherit;mon=assign" active, writing
+> +		"global_enable_per_cpu:mon=inherit" is rejected because both "ctrl" and
+> +		"mon" would inherit.
+> +
+> +		If "mon=inherit", or monitoring is unsupported, "group=" must
+> +		reference a CTRL_MON group.
+> +
+> +		At least one of the supported "ctrl=" and "mon=" must be "assign".
+> +
+> +		A MON group requires "mon=assign".
+> +
+> +		"group=" must be the last parameter. When "ctrl=assign", the
+> +		CTRL_MON group, or the parent of a MON group, must be in
+> +		shareable mode.
+> +
+> +		Selecting a new kernel mode, parameter, or group replaces the active
+> +		mode and updates "kmode_cpus" to include all online CPUs.
+> +
+> +		Empty values are rejected.
+> +
+> +		Example::
+> +
+> +			# mkdir ctrl1
+> +			# echo "global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1//" \
+> +				> info/kernel_mode
+> +
+> +			# cat info/kernel_mode
+> +			inherit_user
+> +			[global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1//]
+> +
+> +			# echo "inherit_user" > info/kernel_mode
+> +			# cat info/kernel_mode
+> +			[inherit_user]
+> +			global_enable_per_cpu:ctrl=assign;mon=assign;group=//
+> +
+>   Resource alloc and monitor groups
+>   =================================
+>   
+> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+> index c6af9c3c9bc5..ef41ab887481 100644
+> --- a/fs/resctrl/rdtgroup.c
+> +++ b/fs/resctrl/rdtgroup.c
+> @@ -449,8 +449,10 @@ static void resctrl_configure_kmode_global(const struct cpumask *mask,
+>   					   bool enable)
+>   {
+>   	resctrl_arch_configure_kmode_global(mask, rdtgrp->closid,
+> +					    resctrl_arch_alloc_capable() &&
+>   					    resctrl_kmode.ctrl == KMODE_ASSIGN,
+>   					    rdtgrp->mon.rmid,
+> +					    resctrl_arch_mon_capable() &&
+>   					    resctrl_kmode.mon == KMODE_ASSIGN,
+>   					    enable);
+>   }
+> @@ -1232,6 +1234,296 @@ static void rdtgroup_kmode_global_deactivate(struct rdtgroup *rdtgrp)
+>   	resctrl_kmode.mon = KMODE_ASSIGN;
+>   }
+>   
+> +/*
+> + * rdtgroup_kmode_global_activate() - Activate global kernel mode
+> + * @rdtgrp:	Resctrl group to back the kernel mode.
+> + * @ctrl:	Whether the CLOSID of @rdtgrp is assigned to kernel work.
+> + * @mon:	Whether the RMID of @rdtgrp is assigned to kernel work.
+> + *
+> + * Make RESCTRL_GLOBAL_ENABLE_PER_CPU the active kernel mode backed by
+> + * @rdtgrp, program it on every online CPU, and record the online CPUs as the
+> + * CPUs on which the mode is enabled.
+> + */
+> +static void rdtgroup_kmode_global_activate(struct rdtgroup *rdtgrp,
+> +					   enum kmode_state ctrl,
+> +					   enum kmode_state mon)
+> +{
+> +	resctrl_kmode.active = RESCTRL_GLOBAL_ENABLE_PER_CPU;
+> +	resctrl_kmode.ctrl = ctrl;
+> +	resctrl_kmode.mon = mon;
+> +	resctrl_kmode.rdtgrp = rdtgrp;
+> +
+> +	cpumask_copy(&resctrl_kmode.cpu_mask, cpu_online_mask);
+> +	resctrl_configure_kmode_global(&resctrl_kmode.cpu_mask, rdtgrp, true);
+> +}
+> +
+> +static int resctrl_kmode_parse_state(char *val, enum kmode_state *state)
+> +{
+> +	if (!strcmp(val, "assign")) {
+> +		*state = KMODE_ASSIGN;
+> +		return 0;
+> +	}
+> +	if (!strcmp(val, "inherit")) {
+> +		*state = KMODE_INHERIT;
+> +		return 0;
+> +	}
+> +	return -EINVAL;
+> +}
+> +
+> +/*
+> + * Find the resource group named by @group, "<CTRL_MON>/" or
+> + * "<CTRL_MON>/<MON>/". An empty <CTRL_MON> selects the default group. An
+> + * empty or missing <MON> selects the <CTRL_MON> group itself.
+> + */
+> +static int resctrl_kmode_parse_group(char *group, struct rdtgroup **rdtgrp)
+> +{
+> +	struct rdtgroup *rdtg, *parent = &rdtgroup_default;
+> +	char *ctrl, *mon;
+> +	size_t len;
+> +
+> +	len = strlen(group);
+> +	if (!len || group[len - 1] != '/') {
+> +		rdt_last_cmd_puts("Group must be <CTRL_MON>/ or <CTRL_MON>/<MON>/\n");
+> +		return -EINVAL;
+> +	}
+> +	group[len - 1] = '\0';
+> +
+> +	ctrl = strsep(&group, "/");
+> +	mon = strsep(&group, "/");
+> +	if (group) {
+> +		rdt_last_cmd_puts("Group must be <CTRL_MON>/ or <CTRL_MON>/<MON>/\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	if (ctrl[0] != '\0') {
+> +		parent = NULL;
+> +		list_for_each_entry(rdtg, &rdt_all_groups, rdtgroup_list) {
+> +			if (!strcmp(rdt_kn_name(rdtg->kn), ctrl)) {
+> +				parent = rdtg;
+> +				break;
+> +			}
+> +		}
+> +	}
+> +	if (!parent)
+> +		goto not_found;
+> +
+> +	if (!mon || mon[0] == '\0') {
+> +		*rdtgrp = parent;
+> +		return 0;
+> +	}
+> +
+> +	list_for_each_entry(rdtg, &parent->mon.crdtgrp_list, mon.crdtgrp_list) {
+> +		if (!strcmp(rdt_kn_name(rdtg->kn), mon)) {
+> +			*rdtgrp = rdtg;
+> +			return 0;
+> +		}
+> +	}
+> +
+> +not_found:
+> +	rdt_last_cmd_puts("Group not found\n");
+> +	return -EINVAL;
+> +}
+> +
+> +static int resctrl_kmode_parse_parameters(char *params, enum kmode_state *ctrl,
+> +					  enum kmode_state *mon,
+> +					  struct rdtgroup **rdtgrp)
+> +{
+> +	char *key, *tok;
+> +	size_t len;
+> +
+> +	while (params) {
+> +		params = skip_spaces(params);
+> +
+> +		/* group= is the last parameter and its value may contain ';'. */
+> +		len = str_has_prefix(params, "group=");
+> +		if (len)
+> +			return resctrl_kmode_parse_group(params + len, rdtgrp);
+> +
+> +		tok = strsep(&params, ";");
+> +		key = strim(strsep(&tok, "="));
+> +		/* Skip a blank segment, such as a trailing ';' or no parameters. */
+> +		if (!tok && key[0] == '\0')
+> +			continue;
+> +		/* A parameter needs a non-empty key followed by '=' and a value. */
+> +		if (!tok || key[0] == '\0') {
+> +			rdt_last_cmd_puts("Kernel mode parameter must be <key>=<value>\n");
+> +			return -EINVAL;
+> +		}
+> +
+> +		tok = strim(tok);
+> +
+> +		if (!strcmp(key, "ctrl")) {
+> +			if (!ctrl) {
+> +				rdt_last_cmd_puts("ctrl= is not supported\n");
+> +				return -EINVAL;
+> +			}
+> +			if (resctrl_kmode_parse_state(tok, ctrl)) {
+> +				rdt_last_cmd_puts("Invalid ctrl= parameter\n");
+> +				return -EINVAL;
+> +			}
+> +		} else if (!strcmp(key, "mon")) {
+> +			if (!mon) {
+> +				rdt_last_cmd_puts("mon= is not supported\n");
+> +				return -EINVAL;
+> +			}
+> +			if (resctrl_kmode_parse_state(tok, mon)) {
+> +				rdt_last_cmd_puts("Invalid mon= parameter\n");
+> +				return -EINVAL;
+> +			}
+> +		} else {
+> +			rdt_last_cmd_puts("Unsupported kernel mode parameter\n");
+> +			return -EINVAL;
+> +		}
+> +	}
+> +	return 0;
+> +}
+> +
+> +/*
+> + * Validate the configuration of RESCTRL_GLOBAL_ENABLE_PER_CPU. @ctrl and
+> + * @mon are NULL for a feature the system does not support.
+> + */
+> +static int resctrl_kmode_global_validate(struct rdtgroup *rdtgrp,
+> +					 enum kmode_state *ctrl,
+> +					 enum kmode_state *mon)
+> +{
+> +	bool ctrl_inherit = !ctrl || *ctrl == KMODE_INHERIT;
+> +	bool mon_inherit = !mon || *mon == KMODE_INHERIT;
+> +
+> +	if (mon_inherit && rdtgrp->type == RDTMON_GROUP) {
+> +		rdt_last_cmd_puts("A monitor group requires mon=assign parameter\n");
+> +		return -EINVAL;
+> +	}
+> +	/*
+> +	 * The CLOSID is shared with the tasks of the control group only when
+> +	 * it is assigned, so the group mode matters only then.
+> +	 */
+> +	if (!ctrl_inherit && rdtgrp->mode != RDT_MODE_SHAREABLE) {
+> +		rdt_last_cmd_puts("The group is not in shareable mode\n");
+> +		return -EINVAL;
+> +	}
+> +	if (!ctrl_inherit && rdtgrp->type == RDTMON_GROUP &&
+> +	    rdtgrp->mon.parent->mode != RDT_MODE_SHAREABLE) {
+> +		rdt_last_cmd_puts("The parent group is not in shareable mode\n");
+> +		return -EINVAL;
+> +	}
+> +	if (ctrl_inherit && mon_inherit) {
+> +		rdt_last_cmd_puts("At least one supported ctrl= or mon= must be assign\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+> +/**
+> + * resctrl_kernel_mode_write() - Set the active kernel mode
+> + * @of:		kernfs open file
+> + * @buf:	Kernel mode line written by user space
+> + * @nbytes:	length of @buf
+> + * @off:	unused
+> + *
+> + * Return: @nbytes on success, negative errno on error.
+> + */
+> +static ssize_t resctrl_kernel_mode_write(struct kernfs_open_file *of,
+> +					 char *buf, size_t nbytes, loff_t off)
+> +{
+> +	enum kmode_state ctrl_state, mon_state;
+> +	enum kmode_state *ctrl = NULL, *mon = NULL;
+> +	enum resctrl_kernel_mode mode;
+> +	char *mode_str, *params;
+> +	struct rdtgroup *rdtgrp;
+> +	int ret = 0;
+> +
+> +	if (!info_kn_lock(of->kn))
+> +		return -ENOENT;
+> +
+> +	rdt_last_cmd_clear();
+> +
+> +	if (nbytes == 0 || buf[nbytes - 1] != '\n') {
+> +		rdt_last_cmd_puts("kernel_mode: Invalid input\n");
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +	buf[nbytes - 1] = '\0';
+> +
+> +	mode_str = strsep(&buf, ":");
+> +	mode_str = strim(mode_str);
+> +	params = buf;
+> +
+> +	for (mode = 0; mode < RESCTRL_NUM_KERNEL_MODES; mode++) {
+> +		if (!strcmp(mode_str, resctrl_kmode_str[mode]))
+> +			break;
+> +	}
+> +	if (mode == RESCTRL_NUM_KERNEL_MODES) {
+> +		rdt_last_cmd_puts("Unknown kernel mode\n");
+> +		ret = -EINVAL;
+> +		goto out_unlock;
+> +	}
+> +	if (!test_bit(mode, resctrl_kmode.supported)) {
+> +		rdt_last_cmd_puts("Kernel mode not available\n");
+> +		ret = -EOPNOTSUPP;
+> +		goto out_unlock;
+> +	}
+> +
+> +	if (mode == RESCTRL_INHERIT_USER) {
+> +		/* "inherit_user" does not support parameters */
+> +		if (params && strim(params)[0] != '\0') {
+> +			rdt_last_cmd_puts("Unsupported parameter\n");
+> +			ret = -EINVAL;
+> +			goto out_unlock;
+> +		}
+> +		if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU)
+> +			rdtgroup_kmode_global_deactivate(resctrl_kmode.rdtgrp);
+> +		goto out_unlock;
+> +	}
+> +
+> +	/*
+> +	 * Parameters that are not written keep the values of the active
+> +	 * RESCTRL_GLOBAL_ENABLE_PER_CPU configuration. resctrl_kmode holds
+> +	 * the defaults while RESCTRL_GLOBAL_ENABLE_PER_CPU is not active.
+> +	 */
+> +	ctrl_state = resctrl_kmode.ctrl;
+> +	mon_state = resctrl_kmode.mon;
+> +	rdtgrp = resctrl_kmode.rdtgrp;
+> +
+> +	/*
+> +	 * Only the features the system supports have a state. The state of an
+> +	 * unsupported feature is NULL and cannot be set by user space.
+> +	 */
+> +	if (resctrl_arch_alloc_capable())
+> +		ctrl = &ctrl_state;
+> +	if (resctrl_arch_mon_capable())
+> +		mon = &mon_state;
+> +
+> +	if (params) {
+> +		ret = resctrl_kmode_parse_parameters(params, ctrl, mon, &rdtgrp);
+> +		if (ret)
+> +			goto out_unlock;
+> +	}
+> +
+> +	ret = resctrl_kmode_global_validate(rdtgrp, ctrl, mon);
+> +	if (ret)
+> +		goto out_unlock;
+> +
+> +	if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU &&
+> +	    resctrl_kmode.rdtgrp == rdtgrp &&
+> +	    resctrl_kmode.ctrl == ctrl_state && resctrl_kmode.mon == mon_state)
+> +		goto out_unlock;
+> +
+> +	/*
+> +	 * Activating reprograms every online CPU. Deactivate first only when
+> +	 * the backing group changes.
+> +	 */
+> +	if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU &&
+> +	    resctrl_kmode.rdtgrp != rdtgrp)
+> +		rdtgroup_kmode_global_deactivate(resctrl_kmode.rdtgrp);
+> +
+> +	rdtgroup_kmode_global_activate(rdtgrp, ctrl_state, mon_state);
+> +
+> +out_unlock:
+> +	info_kn_unlock(of->kn);
+> +	return ret ?: nbytes;
+> +}
+> +
+>   void *rdt_kn_parent_priv(struct kernfs_node *kn)
+>   {
+>   	/*
+> @@ -2219,9 +2511,10 @@ static struct rftype res_common_files[] = {
+>   	},
+>   	{
+>   		.name		= "kernel_mode",
+> -		.mode		= 0444,
+> +		.mode		= 0644,
+>   		.kf_ops		= &rdtgroup_kf_single_ops,
+>   		.seq_show	= resctrl_kernel_mode_show,
+> +		.write		= resctrl_kernel_mode_write,
+>   		.fflags		= RFTYPE_TOP_INFO,
+>   	},
+>   	{
 
-The count starts from zero at an error 10 minutes or more after the
-last reset request, when mt792x-usb is unloaded, and when the USB core
-removes the device while no reset asked for by the driver is still to
-be counted. Each teardown disables the reset work first.
+Sashiko reported:
 
-Fixes: 161596f033e8 ("wifi: mt76: mt7921u: escalate broken USB transport to device reset")
-Fixes: e137e5fd245c ("wifi: mt76: mt792x: stop USB register access after bus hang")
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
-Test setup as in the cover letter. "Before" is the mt76 tree at
-5b05cc15b1f4; "after" adds the fix this series is on top of, the
-series, and the two other fixes named in the cover letter. A "test
-build" is "after" with one change of v2 undone. Results marked (v1)
-are the "before" results of v1's notes, not run again.
+https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=16
 
-The MT7921U model stops answering vendor requests at the same
-register read after every SET_CONFIGURATION, so every binding ends in
-a control timeout and a USB reset:
+commit 436b88cbb973bb050f676d20dd5f51a3d5cd0e82
+Author: Babu Moger <babu.moger@amd.com>
 
-  before (v1):  58 resets in 240 s, and they keep coming
-  after:        resets 19.5 s, 10.0 s and 61.1 s after each bind (the
-                first error 18.4 s after the first bind), then "USB
-                transport access failed (-110) after 3 device resets,
-                giving up; replug the device to try again", once. No
-                reset in the next 180 s
+fs/resctrl: Extend info/kernel_mode to configure the kernel mode
 
-With -EPROTO on the command endpoint after every probe (3/3), the
-same with -71: resets 10.0 s, 10.4 s and 62.6 s after each bind (the
-timer wheel can make the 60 s wait up to 4 s longer). In all runs of
-"after" on this model, each reset was asked for at least 1.004 s
-after its error, and each give-up line came 1.005 s to 1.062 s after
-the error that gave up.
+This commit adds write support to info/kernel_mode so user space can
+select inherit_user or global_enable_per_cpu with optional ctrl, mon,
+and group parameters, and documents the interface.
 
-The give-up with an interface up: the interface is down 14 ms after
-the line and stays registered; a scan then gives "Network is down",
-and "ip link set up" gives "Input/output error". No kernel report
-there, nor with a scan in flight (it returns 16 ms after the line), a
-scheduled scan running, two system sleeps (pm_test "devices") after
-the line, an unplug 20 ms after it (the next plug works, with no
-line), or rmmod 1 ms after it, while the close holds the RTNL. With
-the error that gives up in a resume: mac80211's two WARNINGs for
-hardware that does not come back (ieee80211_reconfig() and
-drv_stop()), then the line once, after tasks are thawed; no reset.
+ > diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
+ > index c6af9c3c9bc5a..ef41ab887481a 100644
+ > --- a/fs/resctrl/rdtgroup.c
+ > +++ b/fs/resctrl/rdtgroup.c
 
-An unplug can end a transfer with -EPROTO before the USB core sees
-it. So the give-up waits 1 s after the error, as a reset does, and
-then does nothing for a device that is gone. With the model unplugged
-200 ms after the error that gives up: no line, the reset work closes
-no interface, and the next plug works. v1, and a test build that
-gives up at once: the line and the close about 1 ms after the error.
+[ ... ]
 
-On the MT7925U model, with -EPROTO on a vendor request in each
-binding: three resets, then the line once, 1.04 s after the fourth
-error. After a replug, a new error gets a reset 1.04 s after it. With
-the unplug 200 ms after the error that gives up: no line, no run of
-the reset work, and a scan on the next plug ends.
+ > +static int resctrl_kmode_global_validate(struct rdtgroup *rdtgrp,
+ > +					 enum kmode_state *ctrl,
+ > +					 enum kmode_state *mon)
+ > +{
+ > +	bool ctrl_inherit = !ctrl || *ctrl == KMODE_INHERIT;
+ > +	bool mon_inherit = !mon || *mon == KMODE_INHERIT;
+ > +
+ > +	if (mon_inherit && rdtgrp->type == RDTMON_GROUP) {
+ > +		rdt_last_cmd_puts("A monitor group requires mon=assign parameter\n");
+ > +		return -EINVAL;
+ > +	}
+ > +	/*
+ > +	 * The CLOSID is shared with the tasks of the control group only when
+ > +	 * it is assigned, so the group mode matters only then.
+ > +	 */
+ > +	if (!ctrl_inherit && rdtgrp->mode != RDT_MODE_SHAREABLE) {
+ > +		rdt_last_cmd_puts("The group is not in shareable mode\n");
+ > +		return -EINVAL;
+ > +	}
 
-What clears the count. An unplug and a plug after the give-up: three
-resets again (10.2 s, 10.4 s and 61.1 s after each bind), then the
-line. It is cleared too when the interface was unbound in sysfs
-before the unplug (the next reset 10.3 s after the bind, no line),
-and when the host controller is bound again (the same name and
-address; three resets, then the line). mt792x-usb unloaded and loaded
-again: the next reset 10.2 s after the bind. 10 minutes from the last
-reset request: with two resets counted, an error 540 s after the
-third bind gets the third reset, and the next error gives the line.
-An error at 660 s instead gets a reset 1.01 s after it, and the next
-binding's reset waits until 10.1 s after its bind, as after one reset.
+As reported by Reinette Chatre on v7 [1], does skipping the mode check
+when ctrl_inherit is true allow a pseudo-locksetup or pseudo-locked
+group to back global_enable_per_cpu?
 
-Unbind and bind in sysfs do not clear it (by reading). In the run the
-model still does not answer after the give-up (a rebind does not
-configure it again): the new probe's first vendor request times out,
-the probe fails with -5, no reset. No line either: the give-up waits
-1 s, and the probe's error path cancels it; v1 printed the line here.
-With three resets counted and 610 s of work before the unbind and
-bind, the next error (626 s after the last request) gets a reset.
+When a CTRL_MON group enters RDT_MODE_PSEUDO_LOCKSETUP,
+rdtgroup_locksetup_enter() frees its RMID via free_rmid().  Writing
+global_enable_per_cpu:ctrl=inherit;mon=assign;group=<grp>// therefore
+programs a freed RMID into hardware on all online CPUs.
 
-When a reset fails, the USB core removes the device and enumerates it
-again. With the model enumerated again at each reset, v1 cleared the
-count there: 21 resets in 240 s, no line (v1's notes; the same with a
-test build of v2 that clears it at every removal). v2 keeps the count
-while a reset that the driver asked for is still to be counted: three
-resets, each with a new address, then the line, and no reset in the
-next 180 s. One error only, healed by the new enumeration: one reset,
-then 200 frames.
+Removing that group with rmdir also takes rdtgroup_ctrl_remove() in
+rdtgroup_rmdir(), bypassing rdtgroup_rmdir_ctrl() and
+rdtgroup_kmode_global_deactivate().  rdtgroup_kn_put() then frees
+rdtgrp while resctrl_kmode.rdtgrp still points to it, causing a
+use-after-free on later reads of info/kernel_mode.
 
-An unplug after the driver asked for the reset, and before the reset
-unbinds the driver, is not counted: the teardown sees that the device
-is gone and does not count the request. In the run, the driver asks
-for the third reset while a test module holds the USB device lock for
-6 s. The model is unplugged 100 ms later and plugged in again 5 s after
-that. The reset does not run (the USB core's lock call returns -19),
-and the next error gets a reset 10.0 s after the bind. A test build
-without that step: the line at that error, no reset.
+==================================================================
 
-An unplug while the USB core's reset runs, after the driver's
-disconnect has returned, is seen by no binding. Unplugged 200 ms
-after the third reset began and plugged in again 5 s or 70 s later,
-the device keeps the count: the line at its first error, no reset.
-The line then asks for a replug that was just done; the next replug
-starts from zero. The test build that clears the count at every
-removal: a reset at that error.
+Again rejecting the RDT_MODE_PSEUDO_LOCKSETUP and RDT_MODE_PSEUDO_LOCKED 
+group unconditionally (before the ctrl_inherit check), should resolve 
+this issue.
 
-While a reset waits, the bus stays marked hung, up to about a minute.
-The third reset due in a 50 s system sleep, the interface up: no
-reset in the sleep, the two WARNINGs named above at the resume, then
-the reset once when tasks are thawed, and a new interface.
+Something like this in patch 16:
 
-v2's disconnects disable the reset work first. v1's disabled it only
-after they waited for their own works [1], so a reset that came due
-then was asked for, dropped by the USB core and counted. In the run,
-the interface is unbound in sysfs 9.9 s after the bind, just before
-its reset is due at 10 s (a lab delay of 0.8 s comes before
-mt7921u_disconnect() waits for the scan work). It is then bound again,
-and the error comes after every probe. v1: the USB core drops that
-reset (-4), and the line comes after two resets. v2: no reset asked
-for in the unbind, the line after three. mt7925u: by reading. The
-probe error paths now disable the reset work before they free the
-queues; by reading that is not a fix, as the work waits at least 1 s.
+static int resctrl_kmode_global_validate(struct rdtgroup *rdtgrp,
+					 enum kmode_state *ctrl,
+					 enum kmode_state *mon)
+{
+if (rdtgrp->mode == RDT_MODE_PSEUDO_LOCKSETUP ||
+      rdtgrp->mode == RDT_MODE_PSEUDO_LOCKED) {
+      rdt_last_cmd_puts("Pseudo-locked group cannot back kernel mode\n");
+		return -EINVAL;
+}
 
-No kernel report in a plain run (plug, up, a scan, 200 frames, down,
-up, unplug). On both models, no BUG, KASAN or lockdep report, and
-lockdep was still on at the end of each run. No WARNING either,
-except mac80211's two in the three MT7921U runs where a resume meets
-a hung bus (two above, one in 2/3's notes).
+===========================================================================
 
-Why a record outside struct mt792x_dev: the driver has no pre_reset
-and post_reset, so each reset unbinds it. With them, a count in struct
-mt792x_dev would survive a reset that works, but not one that fails:
-the USB core then removes the device. r8152 has both, and clears its
-count at a register access that works; every probe here has such
-accesses, so a success cannot clear the count. The record, keyed by
-the device's name, follows iwlwifi's restart_data_list. Where three,
-60 s and 10 minutes (v1's 600 s) come from: as in v1's notes. The
-record is cleared, not freed, at the removal: when the USB device's
-own driver is unbound in sysfs, the notifier runs while a binding can
-still point to the record. Records, one for each device name, are
-freed when mt792x-usb is unloaded.
+[ ... ]
 
-What the limit costs, and where it does not hold, by reading except
-where a run above shows it:
+ > +	/*
+ > +	 * Activating reprograms every online CPU. Deactivate first only when
+ > +	 * the backing group changes.
+ > +	 */
+ > +	if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU &&
+ > +	    resctrl_kmode.rdtgrp != rdtgrp)
+ > +		rdtgroup_kmode_global_deactivate(resctrl_kmode.rdtgrp);
+ > +
+ > +	rdtgroup_kmode_global_activate(rdtgrp, ctrl_state, mon_state);
 
-  - A device that each reset heals is given up on if it fails four
-    times, each less than 10 minutes after the request before it.
-    One error after 15 s of work: the reset 1.06 s after it, 200
-    frames on the new interface, no line.
-  - Each reset waits at least 1 s, and until the device has been
-    bound for 10 s (60 s for the third), while the unpatched tree
-    resets at once. Each data transfer that fails meanwhile gives a
-    "tx urb failed" line.
-  - The count is of requests: one that the USB core drops is still
-    counted, for example one made just before the USB device's own
-    driver is unbound in sysfs [1]. The work makes none if it finds
-    the interface being unbound or the device gone.
-  - A device that stays dead after a reset keeps the count across a
-    replug. One that drops off the bus by itself starts from zero
-    each time: no limit, but each reset waits for 10 s of binding.
-  - The USB core sends no removal for a device with no driver of its
-    own bound (the "usb" driver unbound in sysfs, or usbip-host): the
-    record keeps its count for the next device of that name.
-  - Unloading mt7921u alone does not clear the count. A device that
-    comes back under another name, for example on the USB 2 bus after
-    a SuperSpeed reset, gets a new record. If the record cannot be
-    allocated, the resets are spaced out but not counted.
+Does skipping rdtgroup_kmode_global_deactivate() when only ctrl or mon
+changes violate the resctrl_arch_configure_kmode_global() contract?
 
-Not tested: this patch on a real adapter. A 32-bit kernel. A station
-that is associated at the give-up (the model cannot associate).
-WoWLAN.
+include/linux/resctrl.h requires disabling the active configuration on
+every enabled CPU before assign_ctrl or assign_mon changes.  On AMD
+PLZA, all MSR_AMD64_PQR_PLZA_ASSOC fields except plza_en must match
+across CPUs in a QoS domain.
 
-Changes in v2: in the cover letter (the lines that start with 1/3).
-v1: https://lore.kernel.org/all/20261218-b4-disp-1d164c1d-v1-1-3e4a4e9c9e3a@proton.me/
+When user space changes ctrl= or mon= on the same backing group,
+rdtgroup_kmode_global_activate() reprograms CPUs with enable=true
+without first clearing plza_en, leaving CPUs in the same domain with
+mismatched closid_en/rmid_en fields while the IPIs run.
 
-[1] https://sashiko.dev/#/patchset/20261218-b4-disp-1d164c1d-v1-0-3e4a4e9c9e3a@proton.me?part=1
----
- drivers/net/wireless/mediatek/mt76/mt7921/usb.c |   9 +-
- drivers/net/wireless/mediatek/mt76/mt7925/usb.c |   8 +-
- drivers/net/wireless/mediatek/mt76/mt792x.h     |   6 +-
- drivers/net/wireless/mediatek/mt76/mt792x_usb.c | 269 ++++++++++++++++++++++--
- 4 files changed, 275 insertions(+), 17 deletions(-)
+[1] https://lore.kernel.org/r/ce00e87d-26cb-4ad0-b745-29d8b3542637@intel.com
+==================================================================
 
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-index eb1038925ee5..1e74c63c9910 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/usb.c
-@@ -253,8 +253,8 @@ static int mt7921u_probe(struct usb_interface *usb_intf,
- 	return 0;
- 
- error:
--	mt76u_queues_deinit(&dev->mt76);
- 	mt792xu_reset_work_cleanup(dev);
-+	mt76u_queues_deinit(&dev->mt76);
- 
- 	usb_set_intfdata(usb_intf, NULL);
- 
-@@ -339,6 +339,13 @@ static void mt7921u_disconnect(struct usb_interface *usb_intf)
- 	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
- 
- 	if (dev) {
-+		/* The USB reset work may still be waiting to run. Disable it
-+		 * before the teardown: once the driver has given up, it would
-+		 * close the interfaces, and the reset record must not change
-+		 * after the cleanup has read the device's state.
-+		 */
-+		mt792xu_reset_work_cleanup(dev);
-+
- 		/* Same steps as PCIe and SDIO on removal. Reject unsolicited
- 		 * MCU events, then stop the work and the timer that earlier
- 		 * events armed. Free the scan events still queued.
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-index f1dffb5dddac..8c17f2f6331c 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7925/usb.c
-@@ -269,8 +269,8 @@ static int mt7925u_probe(struct usb_interface *usb_intf,
- 	return 0;
- 
- error:
--	mt76u_queues_deinit(&dev->mt76);
- 	mt792xu_reset_work_cleanup(dev);
-+	mt76u_queues_deinit(&dev->mt76);
- 
- 	usb_set_intfdata(usb_intf, NULL);
- 
-@@ -370,6 +370,12 @@ static void mt7925u_disconnect(struct usb_interface *usb_intf)
- 	 * to go before it rather than after mt76_unregister_device() as on PCI.
- 	 */
- 	if (dev) {
-+		/* The USB reset work may still be waiting to run. Disable it
-+		 * before the teardown: once the driver has given up, it would
-+		 * close the interfaces, and the reset record must not change
-+		 * after the cleanup has read the device's state.
-+		 */
-+		mt792xu_reset_work_cleanup(dev);
- 		cancel_work_sync(&dev->nan_deferred_work);
- 		cancel_work_sync(&dev->clear_airtime_work);
- 	}
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x.h b/drivers/net/wireless/mediatek/mt76/mt792x.h
-index 2ece85a0022b..97a77c88095b 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x.h
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x.h
-@@ -453,8 +453,12 @@ struct mt792x_dev {
- 	wait_queue_head_t wait;
- 
- 	struct work_struct init_work;
--	struct work_struct usb_reset_work;
-+	struct delayed_work usb_reset_work;
-+	u64 usb_probe_jiffies;
-+	struct mt792xu_reset_rec *usb_reset_rec;
- 	atomic_t usb_reset_pending;
-+	int usb_reset_err;
-+	bool usb_reset_stop;
- 
- 	u8 fw_debug;
- 	u8 fw_features;
-diff --git a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-index 024d0989caa8..9a3ef25c26b6 100644
---- a/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt792x_usb.c
-@@ -4,8 +4,16 @@
-  * Author: Lorenzo Bianconi <lorenzo@kernel.org>
+Yes. We need to disable kernel mode before reprogramming when ctrl= or 
+mon= changes on the same group in resctrl_kernel_mode_write() to keep 
+consustant hardware state.
+
+resctrl_kernel_mode_write()
+
+{
+..
+
+
+/*
+  * Deactivate first when the backing group changes. If only ctrl= or
+  * mon= changed on the same group, disable the active configuration on
+  * enabled CPUs before reprogramming so fields stay consistent across
+  * the QoS domain.
   */
- 
-+#include <linux/jiffies.h>
- #include <linux/kernel.h>
-+#include <linux/list.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/notifier.h>
-+#include <linux/rtnetlink.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/timekeeping.h>
- #include <linux/usb.h>
- 
- #include "mt792x.h"
-@@ -13,6 +21,135 @@
- 
- #define MT792X_USB_TX_TIMEOUT_LIMIT	50000
- #define MT792X_USB_UDMA_IDLE_TIMEOUT	1000
-+#define MT792X_USB_RESET_OK_TIME	600	/* s */
-+
-+/* How long the device must have been bound before the next USB reset,
-+ * indexed by the number of resets counted. After the last one the driver
-+ * stops resetting the device.
-+ */
-+static const unsigned long mt792xu_reset_wait[] = {
-+	10 * HZ, 10 * HZ, 60 * HZ,
-+};
-+
-+/* A USB reset unbinds the driver and probes the device again, so the
-+ * resets are counted here, in a record keyed by the name of the USB
-+ * device. The record is cleared when the USB core reports the device
-+ * removed, unless this driver asked for a reset that no probe has
-+ * followed yet: a reset that fails makes the USB core enumerate the
-+ * device again, and the next probe counts it. Records are freed when
-+ * the module is unloaded: there is one per device name.
-+ */
-+struct mt792xu_reset_rec {
-+	struct list_head list;
-+	time64_t reset_time;
-+	unsigned int count;
-+	bool issued;
-+	char name[];
-+};
-+
-+static LIST_HEAD(mt792xu_reset_recs);
-+static DEFINE_MUTEX(mt792xu_reset_lock);
-+
-+static struct mt792xu_reset_rec *mt792xu_reset_rec_find(const char *name)
-+{
-+	struct mt792xu_reset_rec *rec;
-+
-+	list_for_each_entry(rec, &mt792xu_reset_recs, list) {
-+		if (!strcmp(rec->name, name))
-+			return rec;
-+	}
-+
-+	return NULL;
-+}
-+
-+static struct mt792xu_reset_rec *mt792xu_reset_rec_get(struct usb_device *udev)
-+{
-+	const char *name = dev_name(&udev->dev);
-+	struct mt792xu_reset_rec *rec, *new;
-+	size_t len = strlen(name) + 1;
-+
-+	/* Allocated before the lock is taken: nothing waits for memory
-+	 * under it.
-+	 */
-+	new = kzalloc(struct_size(new, name, len), GFP_KERNEL);
-+
-+	mutex_lock(&mt792xu_reset_lock);
-+
-+	rec = mt792xu_reset_rec_find(name);
-+	if (!rec && new) {
-+		memcpy(new->name, name, len);
-+		list_add(&new->list, &mt792xu_reset_recs);
-+		rec = new;
-+		new = NULL;
-+	}
-+
-+	/* This driver asked for a reset that no probe has followed yet: the
-+	 * next probe counts it. A stuck device can take a long time to be
-+	 * enumerated again. The count is forgotten at the first error that
-+	 * comes MT792X_USB_RESET_OK_TIME or more after the request. A
-+	 * request that the USB core dropped counts the same way.
-+	 */
-+	if (rec && rec->issued) {
-+		rec->issued = false;
-+		if (rec->count < ARRAY_SIZE(mt792xu_reset_wait))
-+			rec->count++;
-+	}
-+
-+	mutex_unlock(&mt792xu_reset_lock);
-+
-+	kfree(new);
-+
-+	return rec;
-+}
-+
-+static int mt792xu_usb_notify(struct notifier_block *nb, unsigned long action,
-+			      void *data)
-+{
-+	struct usb_device *udev = data;
-+	struct mt792xu_reset_rec *rec;
-+
-+	if (action != USB_DEVICE_REMOVE)
-+		return NOTIFY_DONE;
-+
-+	/* The next device bound under this name starts from zero, unless a
-+	 * reset asked for by this driver is still to be counted.
-+	 */
-+	mutex_lock(&mt792xu_reset_lock);
-+	rec = mt792xu_reset_rec_find(dev_name(&udev->dev));
-+	if (rec && !rec->issued)
-+		rec->count = 0;
-+	mutex_unlock(&mt792xu_reset_lock);
-+
-+	return NOTIFY_OK;
-+}
-+
-+static struct notifier_block mt792xu_usb_nb = {
-+	.notifier_call = mt792xu_usb_notify,
-+};
-+
-+static unsigned int mt792xu_reset_count(struct mt792x_dev *dev)
-+{
-+	struct mt792xu_reset_rec *rec = dev->usb_reset_rec;
-+	unsigned int count;
-+
-+	if (!rec)
-+		return 0;
-+
-+	mutex_lock(&mt792xu_reset_lock);
-+
-+	/* An error MT792X_USB_RESET_OK_TIME or more after the last reset was
-+	 * asked for is a new failure: the earlier resets are forgotten. Time
-+	 * asleep counts.
-+	 */
-+	if (ktime_get_boottime_seconds() - rec->reset_time >=
-+	    MT792X_USB_RESET_OK_TIME)
-+		rec->count = 0;
-+	count = rec->count;
-+
-+	mutex_unlock(&mt792xu_reset_lock);
-+
-+	return count;
-+}
- 
- static int mt792xu_read32(struct mt76_dev *dev, u32 addr, void *buf)
- {
-@@ -25,32 +162,95 @@ static int mt792xu_read32(struct mt76_dev *dev, u32 addr, void *buf)
- static void mt792xu_reset_work(struct work_struct *work)
- {
- 	struct mt792x_dev *dev =
--		container_of(work, struct mt792x_dev, usb_reset_work);
-+		container_of(work, struct mt792x_dev, usb_reset_work.work);
- 	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
- 
- 	/* usb_reset_pending stays set: the device is reset at most once for
- 	 * each binding. The USB core does not cancel the interface's reset
- 	 * when the driver is unbound, so a second request could reset the
--	 * device that is probed next. The next probe starts with the flag
--	 * clear.
-+	 * device that is probed next. Once the driver has given up, it
-+	 * prints that and closes the interfaces instead, but only for a
-+	 * device that is still attached; closing them also ends a scan in
-+	 * flight.
- 	 */
--	if (usb_intf && usb_get_intfdata(usb_intf) == dev)
-+	if (dev->usb_reset_stop) {
-+		if (interface_to_usbdev(usb_intf)->state ==
-+		    USB_STATE_NOTATTACHED)
-+			return;
-+
-+		dev_err(dev->mt76.dev,
-+			"USB transport access failed (%d) after %u device resets, giving up; replug the device to try again\n",
-+			dev->usb_reset_err,
-+			(unsigned int)ARRAY_SIZE(mt792xu_reset_wait));
-+		rtnl_lock();
-+		cfg80211_shutdown_all_interfaces(mt76_hw(dev)->wiphy);
-+		rtnl_unlock();
-+		return;
-+	}
-+
-+	if (usb_intf && usb_get_intfdata(usb_intf) == dev &&
-+	    usb_intf->condition != USB_INTERFACE_UNBINDING &&
-+	    usb_intf->condition != USB_INTERFACE_UNBOUND &&
-+	    interface_to_usbdev(usb_intf)->state != USB_STATE_NOTATTACHED) {
-+		if (dev->usb_reset_rec) {
-+			mutex_lock(&mt792xu_reset_lock);
-+			dev->usb_reset_rec->reset_time =
-+				ktime_get_boottime_seconds();
-+			dev->usb_reset_rec->issued = true;
-+			mutex_unlock(&mt792xu_reset_lock);
-+		}
-+		dev_warn(dev->mt76.dev,
-+			 "USB transport access failed (%d), queueing device reset\n",
-+			 dev->usb_reset_err);
- 		usb_queue_reset_device(usb_intf);
-+	}
- }
- 
- static void mt792xu_queue_usb_reset(struct mt792x_dev *dev, int err)
- {
-+	u64 up = get_jiffies_64() - dev->usb_probe_jiffies;
-+	unsigned long delay = 0;
-+	unsigned int count;
-+
-+	might_sleep();
-+
-+	if (atomic_xchg(&dev->usb_reset_pending, 1))
-+		return;
-+
-+	dev->usb_reset_err = err;
-+
-+	/* A USB reset probes the device again. If the error comes back each
-+	 * time, wait before each reset, longest before the last, and then
-+	 * stop. usb_reset_pending stays set, so the driver asks for the reset,
-+	 * or gives up, once.
-+	 */
-+	count = mt792xu_reset_count(dev);
-+	if (count >= ARRAY_SIZE(mt792xu_reset_wait)) {
-+		/* Close the interfaces from the work: this caller may hold
-+		 * the wiphy lock or the device mutex.
-+		 */
-+		dev->usb_reset_stop = true;
-+		queue_delayed_work(system_freezable_wq, &dev->usb_reset_work,
-+				   HZ);
-+		return;
-+	}
-+
-+	if (up < mt792xu_reset_wait[count])
-+		delay = mt792xu_reset_wait[count] - up;
-+
-+	/* An unplug can show up as a failed transfer before the USB core
-+	 * sees it. Wait at least a second, so that the disconnect cancels
-+	 * the work first.
-+	 */
-+	delay = max_t(unsigned long, delay, HZ);
-+
- 	/* Use the freezable workqueue so that the reset does not run during
- 	 * a system sleep: a suspended device is not reset, and until the
- 	 * resume is over, the PM core holds the locks that the reset and its
--	 * unbind need. queue_work() fails once the teardown has disabled
--	 * the work.
-+	 * unbind need. queue_delayed_work() fails once the teardown has
-+	 * disabled the work.
- 	 */
--	if (!atomic_xchg(&dev->usb_reset_pending, 1) &&
--	    queue_work(system_freezable_wq, &dev->usb_reset_work))
--		dev_warn(dev->mt76.dev,
--			 "USB transport access failed (%d), queueing device reset\n",
--			 err);
-+	queue_delayed_work(system_freezable_wq, &dev->usb_reset_work, delay);
- }
- 
- static u32 mt792xu_bus_hung_rr(struct mt76_dev *mdev, u32 offset)
-@@ -108,7 +308,13 @@ static void mt792xu_ctrl_timeout(struct mt76_dev *mdev, int err)
- 
- void mt792xu_reset_work_init(struct mt792x_dev *dev)
- {
--	INIT_WORK(&dev->usb_reset_work, mt792xu_reset_work);
-+	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
-+
-+	INIT_DELAYED_WORK(&dev->usb_reset_work, mt792xu_reset_work);
-+	dev->usb_probe_jiffies = get_jiffies_64();
-+	/* Without the record the resets are not counted, only spaced out. */
-+	dev->usb_reset_rec =
-+		mt792xu_reset_rec_get(interface_to_usbdev(usb_intf));
- 	atomic_set(&dev->usb_reset_pending, 0);
- 	dev->mt76.usb.ctrl_timeout = mt792xu_ctrl_timeout;
- }
-@@ -116,11 +322,23 @@ EXPORT_SYMBOL_GPL(mt792xu_reset_work_init);
- 
- void mt792xu_reset_work_cleanup(struct mt792x_dev *dev)
- {
-+	struct usb_interface *usb_intf = to_usb_interface(dev->mt76.dev);
-+
- 	/* Every caller is tearing the device down. A control request that
- 	 * fails from here on must not queue the work again.
- 	 */
- 	atomic_set(&dev->usb_reset_pending, 1);
--	disable_work_sync(&dev->usb_reset_work);
-+	disable_delayed_work_sync(&dev->usb_reset_work);
-+
-+	/* An unplugged device: a reset asked for just before is not counted,
-+	 * so the device plugged in next starts from zero.
-+	 */
-+	if (dev->usb_reset_rec &&
-+	    interface_to_usbdev(usb_intf)->state == USB_STATE_NOTATTACHED) {
-+		mutex_lock(&mt792xu_reset_lock);
-+		dev->usb_reset_rec->issued = false;
-+		mutex_unlock(&mt792xu_reset_lock);
-+	}
- }
- EXPORT_SYMBOL_GPL(mt792xu_reset_work_cleanup);
- 
-@@ -513,6 +731,9 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- {
- 	struct mt792x_dev *dev = usb_get_intfdata(usb_intf);
- 
-+	/* The callers have disabled the USB reset work:
-+	 * mt792xu_reset_work_cleanup().
-+	 */
- 	if (!dev)
- 		return;
- 
-@@ -531,7 +752,6 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- 
- 	cancel_work_sync(&dev->init_work);
- 	mt76_worker_disable(&dev->mt76.tx_worker);
--	mt792xu_reset_work_cleanup(dev);
- 
- 	/* Even if the init work did not run, probe has submitted the RX
- 	 * URBs, so the queues have to be torn down.
-@@ -559,6 +779,27 @@ void mt792xu_disconnect(struct usb_interface *usb_intf)
- }
- EXPORT_SYMBOL_GPL(mt792xu_disconnect);
- 
-+static int __init mt792xu_init(void)
-+{
-+	usb_register_notify(&mt792xu_usb_nb);
-+
-+	return 0;
-+}
-+module_init(mt792xu_init);
-+
-+static void __exit mt792xu_exit(void)
-+{
-+	struct mt792xu_reset_rec *rec, *tmp;
-+
-+	usb_unregister_notify(&mt792xu_usb_nb);
-+
-+	list_for_each_entry_safe(rec, tmp, &mt792xu_reset_recs, list) {
-+		list_del(&rec->list);
-+		kfree(rec);
-+	}
-+}
-+module_exit(mt792xu_exit);
-+
- MODULE_DESCRIPTION("MediaTek MT792x USB helpers");
- MODULE_LICENSE("Dual BSD/GPL");
- MODULE_AUTHOR("Lorenzo Bianconi <lorenzo@kernel.org>");
+if (resctrl_kmode.active == RESCTRL_GLOBAL_ENABLE_PER_CPU) {
+	if (resctrl_kmode.rdtgrp != rdtgrp)
+		rdtgroup_kmode_global_deactivate(resctrl_kmode.rdtgrp);
+	else if (!cpumask_empty(&resctrl_kmode.cpu_mask))
+		resctrl_configure_kmode_global(&resctrl_kmode.cpu_mask,
+						       rdtgrp, false);
+}
 
--- 
-2.56.1
+rdtgroup_kmode_global_activate(rdtgrp, ctrl_state, mon_state);
+..
 
+}
 
+Thanks
+Babu
 
