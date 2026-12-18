@@ -2,142 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5CB7606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 03:05:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163E8606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 03:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GQqkOmxs;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BSfPfsy0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MRJ/yz91;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=fzGjESje
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:References:In-Reply-To:Message-Id:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:CC:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=; b=GQqkOmxs8Lh3si
-	cHnab9S/7J5uL+u0HXvgeBJkTNEVnmSVTaKzZrM33OiuqZOKYlkY3YXIaX7Z94Otegsav6zYEL8cj
-	pEuVF0I22n4goZTplrJui3j7/HFq0IKHjeFM7yCjmYlH68tADlGR1oXW1k159LwaZjoeZ5qlRj4uM
-	xOb70ZNC3P8R2rPCgzcq91DXSkXv1Auxurfj6wfTZE80XznBL0kzWaxa/4cbvftmok+FOkPRW+/bI
-	Nt5gBIgFzmH7YS2YAoD4yrKq7jAhaqkH7FOS4oBDcBphmQBi7acUn8fPJMYfdij8f5iEQ7z9MNVQj
-	e/1BAlUl1PYUlqXJWOAA==;
+	List-Owner; bh=Fp3mV4sqmFQFiq6BF7lWr60/4+ydlsixNUnm7Wra+0k=; b=MRJ/yz91XGK5Iu
+	gVTA5TkFaNlvTtKWiJo1D1SfjRE1q/mWiFluvv7nJE1spyUncBbiurFSXFrki5U49OZWCnDXLJxLH
+	bGYXstKJBs3xOz3IkwDerNDu/zbQVnp/7pG41EufIZyI1MX9YhlrZ27g0UdMg1PlCY6xDCdrKdfNv
+	brlvkQLz0jM8mWWmyeDA0eQmiWh5N/W5v1Ny7JELlpG3e3zMwxxctO176Q2phOGZ/I6MQEwSDUV8G
+	k5up9CBnmA/Au+0rug78ZRoUcfeMYm2jsavvtY53plY50Jq+qHlEX1acDLNHnFhJ72hfcK4aWEIU+
+	ibz+Z2dy9UVRqoCLQpCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeOHv-000000015mc-1Yvm;
-	Fri, 18 Dec 2026 03:05:43 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+	id 1xeOYC-000000016u0-0zL1;
+	Fri, 18 Dec 2026 03:22:32 +0000
+Received: from canpmsgout01.his.huawei.com ([113.46.200.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeOHV-000000015Wc-3ZdJ
+	id 1xeOY4-000000016tK-3n2V
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 03:05:30 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Ld+VOIHxAt9hryam2CW0AbVaLQsI50p0ES+utVudz84lEdHltaC70g369imGNr6QC/jTL8YMzEq8Mr2LAYnJe/uwRaLrRggYnq0lRAn2FQtlpgVCfFzBZPQ3WpNsZLzHm8ZgVVWDHQYePBi5YpuZ1klCjjLniv+5XXIDXWnDfZSISnDsNkP/DMD/KiSQICL63GQgzzKSfRHuuvzgJ5mqXv6OJ0HGRflhOWxPFvnX6UfDoxhtKVuZBkQpBXruEooCPN8cJnmyjFC3t2K6MlDyjmIf22WQWheZlhPVs9ra9Eutr9NKUK7IjyW3bfGD3kHrQX+OIZ7H92Uwv474HOFjIA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
- b=HXCJXAsrNNjXpVitZflK+K0wIatCpyJ8t2Xd0ZnIjTy5MT55f7syotzM3jwqWcJqPVz0jF/EJsDHr8VRTj1rABv6+fRXX+1W16VRHMN8xTsXydrqTmwSPuvOS/qDxUN1VfnfOVQKxaGIGUaSJ4hkWOtPKUSz0chGzRvp3LSERL24PP4MZutDqr5Df26reOJTn+Mo9LZNPsS4nN201Ui7gatY7jGsNuRYaZlLxPP+tY0n2YEZQVp7TSiFmFhzcyiPhPPeB9s8i84KS9RWv2mR7PdDF53KyaGbsp8pEo2vYPwsAwIj/lZxSJtozGhtBJ3HNFou9WUFJxVEefjD7m+IRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JpOOtXYPHOF+3YMGJXNgO9/G1LM8T/KhXARtOhzMnRI=;
- b=BSfPfsy0uFNGTLtncuLzjCkgg88q6TCYCxbAGeq9DovhII165c81/VRRKPaOZsSpZnrOvZ9oXr2Ke4t2U/TVgq2Jcb+tAI7mv6msDxZqbpRnsx6xokYGGQQTRF2Q6kE4QnOYqnlz9R+4agjy+KEtu3jYiybYcGGoIhUr7vLjTpzO5AA+Q7IzcW5eYWH6N7i14Dy2cL2GIOi4J8u/sguSmhRiIZLk3p8fSXUIibid8DWZt6ScPlvHkU/cK/AeEyA+e0l2/M8lXlH385uHpL57NpHNziiq0T8Gni4FB/dHhiAix8mJLpKFRRy0qc/qe4m6Y/rFN5V4IQL/XY+tQeXnEw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
- by DB9PR04MB11658.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 03:05:12 +0000
-Received: from VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74]) by VE1PR04MB7216.eurprd04.prod.outlook.com
- ([fe80::a9a5:cf83:dbe8:1f74%6]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 03:05:12 +0000
-From: wei.fang@oss.nxp.com
-To: xiaoning.wang@nxp.com,
-	claudiu.manoil@nxp.com,
-	vladimir.oltean@nxp.com,
-	andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	chleroy@kernel.org,
-	richardcochran@gmail.com,
-	andrew+netdev@lunn.ch
-Cc: wei.fang@nxp.com,
-	imx@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v5 net-next 14/14] net: enetc: convert the RSST to the generic NTMP entry helpers
-Date: Fri, 18 Dec 2026 11:08:41 +0800
-Message-Id: <20261218030841.2664848-15-wei.fang@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
-References: <20261218030841.2664848-1-wei.fang@oss.nxp.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: SG2P153CA0008.APCP153.PROD.OUTLOOK.COM (2603:1096::18) To
- VE1PR04MB7216.eurprd04.prod.outlook.com (2603:10a6:800:1b0::22)
+	Fri, 18 Dec 2026 03:22:29 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=Fp3mV4sqmFQFiq6BF7lWr60/4+ydlsixNUnm7Wra+0k=;
+	b=fzGjESje1klmw2ftCbF387AK5YReW110pv7/w/OdRYjjiTdUwagfLgIh+5II94qnl6nkPeuRk
+	0Lsy5fEPAk+lpoIZgrGbPqNtEVbGdCUaErsLiTzs/dwhVqOFpCosFdaeulw1vCtWnsr1qbXP+Sb
+	jQBRj3EaAvR69y0vqoxx0X0=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jrCbY20QQz1T4HL;
+	Fri, 18 Dec 2026 11:20:57 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 9FB754057F;
+	Fri, 18 Dec 2026 11:22:19 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 18 Dec
+ 2026 11:22:18 +0800
+Message-ID: <00a2eba7-0630-4e4c-8d76-1eeba57dff57@huawei.com>
+Date: Fri, 18 Dec 2026 11:22:18 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: VE1PR04MB7216:EE_|DB9PR04MB11658:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 3d9ab8fa-e1f3-4b14-a5be-6c02cef01804
-request-id: b6ea3046-b55a-4e5a-ecd5-08df5cb3bb50
-X-MS-Office365-Filtering-Correlation-Id: b6ea3046-b55a-4e5a-ecd5-08df5cb3bb50
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|19092799006|1800799024|7416014|376014|261028144727099003|22082099003|921020|18002099003|10067099003|261102130727099003|261009223027099003|261026140227099003|261021123027099003|261021121427099003|261026121527099003|261022075727099003|261102123227099003|261022105027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info: rN6hVb9Degy9ZAFtSp8MM8hy2U+WbfT8KWGQJ83/STj9I2G3xu6J208cEXVga9ak7C1e47I/lDi55pKPm5QKdwY/WjP6SE0MUbIrLsgfH9xFJElmIjViOErLx9MUS/8VH6o7HXcWz+nkRXYBjZTQ5LRtSeZtWhFQi5ywsitpFogD/vx7qMUf3BL07bRuh6j352LMHgIqxARgRltGdsTTS/fp4fHRO8S4gaYQy1nu1wpE8CLJf2vNvrA6yhjioSxuk9ANMWw1xk+RzQr8/f1dVrfNT7spcaW9vBLFmgMKvGvFz+krVkUZAZvJOFL6CRxS5M2MdmCmYBf/R2K+VBn/2pAicFAOozuYQtMg4tg/J0a9NyKQoADaljdqxdgnT3A+QjJd8yMciaH9pwTaseAUndr0/yNJrJCRiw8O3wIiQqOIZUDNa+c2PY8QXHlqRrhuigWuOtV9T4jM4YnJH5HJwtVmCm4eZUa3aWE4TzAV0hgkWC4uTu/UsME8wRjgsW3GogjxS9LbIFjH5lQVUzJQsDnqapy6hWck6YA7Npd89hMsas0mfXmCt0xgWzLNRACRZo9mTAbU4Ak8nQkJWQc/EfRZCllNF7Zkf5p1UvvbB9183GCgC3s2wUpa3FsZEi8i1dRUGFZ2dsKdiDDQctYCzxn9ONkMr//DmBtpfilKP2QyRWcPtfCWWs7UXjL6L1AgrpxChwH9Obc0/mg6RHQDsQ==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(1800799024)(7416014)(376014)(261028144727099003)(22082099003)(921020)(18002099003)(10067099003)(261102130727099003)(261009223027099003)(261026140227099003)(261021123027099003)(261021121427099003)(261026121527099003)(261022075727099003)(261102123227099003)(261022105027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?u6d8RXRP+DfN2oK6gf1MAfNhgc/joDbvN/aSki4XLJiR95SB5/PfVN1JtMiW?=
- =?us-ascii?Q?Gecx9YNrxPoy4OVd4FaFf2s7rPelDcEoEv6LSj4pwuw984wWbE9xj5/nrCBK?=
- =?us-ascii?Q?ATzcD/G2Yhu+OStzFS2pFJM6K16BW2rjioLi1B/wzyqZ7YWqSZ23NnGJ+MBt?=
- =?us-ascii?Q?t08RJPiPPGfvekA5aJDPEt6qTHsNgfYIXax6z6Kt+KUeRdj+iRicq1k9/yZ/?=
- =?us-ascii?Q?GnBm3Ok338/orTQ0tUoftV8Ms/PCR1EVxZe74dD/Az2nFN8HLk06v8PyryTp?=
- =?us-ascii?Q?8++JMhP/1R0wGuhl76+yMpfGYpZHXvGa/0nQxhXri0KBJt/JSHUcyQRoHCR8?=
- =?us-ascii?Q?OnI0MWc6du1pSXt1CN4tQemumJhP/aYx2M/ShRTn51Z7wVdOqkwsM5KhRAzC?=
- =?us-ascii?Q?MPoiHLAzdIebqekdhR9KKchZxgfB5OGozZBJIF1FNjDfPoogJwBqqSCQmUn3?=
- =?us-ascii?Q?B+2Og7rlnJvIZDnuiw/g3zONrhuBqgmzAcfm5EbwnVLTzTZdKFPysXyNLq5h?=
- =?us-ascii?Q?4+2j7PaUy1k/XT0srk+G7yoacVtZA4VVjsSKhS16OUiHekT8iJpgQVYiO/JE?=
- =?us-ascii?Q?h2eu1HxuyDLsj1abmJ1cF3pZWWxtYQLEdO5z3kR2z/yyrzX4VTnlilnRuTBj?=
- =?us-ascii?Q?wfPrXTvlU/C+qZ4GMuvM1MDSSvbc+XQya3r0Lw9cLpZlcvJmRKmvPvuwT0Of?=
- =?us-ascii?Q?xm+1P8fCEENSGMVUsMqKn/ALF+eMrC+lzRgJKYiDIGhrN3iyxlidLpU8vTkZ?=
- =?us-ascii?Q?6N6wW47gdjutQq3lAOuNmHh5BzmisXKsTZWJzAz/KsZ0FxmWyo1aLs9QgqKq?=
- =?us-ascii?Q?LxAScZvY2YN043N7JqEqOCnWasmo/X20y025C+rzCe+v+jpRUzDIoh4HLeOk?=
- =?us-ascii?Q?Fx9yz+P0UMOmi9NBGUBWPAQDogC8FkgHFFVClFEIzKPeO4KaOf/I1M32evsK?=
- =?us-ascii?Q?Af7Ujtw9f4RdbEGgscsSG5avFPOY8a/M4fevH7CpPZiEHYAC3BMyrPp1/bbq?=
- =?us-ascii?Q?f+2ev++P9xp8bZ3xSuw/WJ6M4drs3zeXmh5U+zKpxJ4uwFXU5th1aDpxyq0Z?=
- =?us-ascii?Q?a2Ez7U2g8DQZwJ6G/JZlECEnBZ87+nTrCnJ8T4VntvLSe/uHaUxIE6hSKJAF?=
- =?us-ascii?Q?4/sOUxyARqlaZZ/aRLZU9OgdTBbsExfgwLeQHB1YAdMnTvf2FoN09qQbDnUp?=
- =?us-ascii?Q?NJC1oRVRTbb9QBs5Mj+f+Zo1xDHwdWw0dKxgMGcdeB6k2BNGsj76brw0gIiF?=
- =?us-ascii?Q?Vo+UfSvgEJv8zn1QNMXwLsXHcYDUQVo1bTFL7rjndeYLzkUgBBi0GEfkpCHC?=
- =?us-ascii?Q?ZCCFna+K9XwleQo2ha2ysp0S46ZxYDaV5Xja/FRaNN094mnc7SVegzT9nabO?=
- =?us-ascii?Q?hpCxKy/A3sR6pYwOeneMZmW/1fPv40P9MBxwVrRWuqqfnbljK0Y0IC8YHepF?=
- =?us-ascii?Q?jYAVu16Kp9V6m4t/sDs9hbF0f5Lp7XuYXJVxcrrqz1/+vLv3+T6QNnUSMUZr?=
- =?us-ascii?Q?LL0T8uh3TDr5x7o6VJBgN2qCGRT/ywiEqMQ2vQsi4VR9CGtVB10TjG0CDFyL?=
- =?us-ascii?Q?BjhBdbp1wDanGSdH/DZVmsEiczVn0y4wpCFuKbwLTugzAP6VvaRhBeBosIDV?=
- =?us-ascii?Q?nGayJ3Mn/kCczen1XCPG0draLlCELmjKWn0suV5E0WS5jsfmkVD2Z3/zIaab?=
- =?us-ascii?Q?5V/tF2SKc/30NUSLNi8kaVxukGGuY4R2vrShTOYOeDWYWdSJmMkKhYGzKtzf?=
- =?us-ascii?Q?wPecyG/sQQKxIpfX7t864sU0h4BpN4uy4K2fmNXCGEVMu9ygkD2I?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b6ea3046-b55a-4e5a-ecd5-08df5cb3bb50
-X-MS-Exchange-CrossTenant-AuthSource: VE1PR04MB7216.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 03:05:12.4327
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 6ya7ng87bMykVxWGOYxga3b3du75sjecv0XZXuTXaG1NWnDqNbseYY0IJp7R2zT8pQOmtcnkiKv9mDAcAiXdds7JHs/7mMYRsk4UXuN2U74ApeSRytrK6ldZjaDbL9BM
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB11658
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH] arm_mpam: Share error IRQ actions among MSCs
+To: <clarke.li@hj-micro.com>, <james.morse@arm.com>, <ben.horgan@arm.com>,
+	<andre.przywara@arm.com>
+CC: <reinette.chatre@intel.com>, <fenghuay@nvidia.com>,
+	<srivathsa.rao@oss.qualcomm.com>, <jonathan.cameron@oss.qualcomm.com>,
+	<gshan@redhat.com>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+References: <20261126020029.686144-1-clarke.li@hj-micro.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261126020029.686144-1-clarke.li@hj-micro.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_190517_968364_2B19B90E 
-X-CRM114-Status: GOOD (  18.62  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261217_192226_034631_0A4CD1B7 
+X-CRM114-Status: GOOD (  38.59  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -148,194 +78,333 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Wei Fang <wei.fang@nxp.com>
+Hi Hongnan, could the following patch solve your problem?
 
-The RSS table (RSST) still open-codes its own CBDR sequences for the
-update and query operations, duplicating the logic that is now
-provided by the generic ntmp_update_entry_by_id() and
-ntmp_query_entry_by_id() helpers.
-
-Add a set of table ops for the RSST, moving the packing of the group
-values into the request buffer and the unpacking of the queried
-groups into ntmp_rsst_pack_v0() and ntmp_rsst_unpack_v0(), and
-register them in ntmp_table_ops(). With the ops in place, convert
-ntmp_rsst_update_entry() and ntmp_rsst_query_entry() into thin
-wrappers around the generic helpers.
-
-Signed-off-by: Wei Fang <wei.fang@nxp.com>
----
- drivers/net/ethernet/freescale/enetc/ntmp.c | 114 +++++++++-----------
- 1 file changed, 51 insertions(+), 63 deletions(-)
-
-diff --git a/drivers/net/ethernet/freescale/enetc/ntmp.c b/drivers/net/ethernet/freescale/enetc/ntmp.c
-index 5d45de0f32550..6fc86c98eaf1d 100644
---- a/drivers/net/ethernet/freescale/enetc/ntmp.c
-+++ b/drivers/net/ethernet/freescale/enetc/ntmp.c
-@@ -347,6 +347,45 @@ static const struct ntmp_tbl_ops *ntmp_get_maft_ops(u8 version)
- 	}
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 27abf60f4d67..ba8386d4c06a 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -2959,30 +2959,19 @@ static irqreturn_t mpam_ppi_handler(int irq,
+void *dev_id)
+ 	return __mpam_irq_handler(irq, msc);
  }
- 
-+static void ntmp_rsst_pack_v0(const void *entry, void *buf, int access_method)
-+{
-+	struct rsst_req_update *req = buf;
-+	const u32 *table = entry;
-+
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		req->groups[i] = (u8)(table[i]);
-+}
-+
-+static void ntmp_rsst_unpack_v0(const void *buf, void *entry, bool only_eid)
-+{
-+	const u8 *group = buf;
-+	u32 *table = entry;
-+
-+	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM);
-+	for (int i = 0; i < RSST_ENTRY_NUM; i++)
-+		table[i] = group[i];
-+}
-+
-+static const struct ntmp_tbl_ops rsst_ops_v0 = {
-+	.req_ua_len = sizeof(struct ntmp_req_by_eid) +
-+		      RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.resp_query_len = NTMP_ENTRY_ID_SIZE +
-+			  RSST_CFGE_DATA_SIZE(RSST_ENTRY_NUM) +
-+			  RSST_STSE_DATA_SIZE(RSST_ENTRY_NUM),
-+	.pack = ntmp_rsst_pack_v0,
-+	.unpack = ntmp_rsst_unpack_v0,
-+};
-+
-+static const struct ntmp_tbl_ops *ntmp_get_rsst_ops(u8 version)
-+{
-+	switch (version) {
-+	case NTMP_TBL_V(0):
-+		return &rsst_ops_v0;
-+	default:
-+		return NULL;
-+	}
-+}
-+
- static void ntmp_ipft_pack_v0(const void *entry, void *buf, int access_method)
+
+-/*
+- * MMIO based MSC accesses must run in non-preemptible context, as they
+- * might have affinity requirements to check.
+- * MPAM-Fb based MSC accesses must NOT run in hard-IRQ context, as they
+- * can sleep.
+- * So split the IRQ handling up, depending on the MSC access type.
+- */
+-static irqreturn_t mpam_shared_hard_irq(int irq, void *dev_id)
++/* MMIO based MSC accesses must run in non-preemptible context. */
++static irqreturn_t mpam_mmio_irq_handler(int irq, void *dev_id)
  {
- 	const struct ipft_entry_data *e = entry;
-@@ -670,6 +709,8 @@ static const struct ntmp_tbl_ops *ntmp_table_ops(int tbl_id, u8 version)
- 	switch (tbl_id) {
- 	case NTMP_MAFT_ID:
- 		return ntmp_get_maft_ops(version);
-+	case NTMP_RSST_ID:
-+		return ntmp_get_rsst_ops(version);
- 	case NTMP_IPFT_ID:
- 		return ntmp_get_ipft_ops(version);
- 	case NTMP_FDBT_ID:
-@@ -881,7 +922,8 @@ static int ntmp_query_entry_by_id(struct ntmp_user *user, int tbl_id,
- 	}
- 
- 	/* For a few tables, the first field of their response data is not
--	 * entry_id, so skip the entry ID check.
-+	 * entry_id or the table only has one entry, so skip the entry ID
-+	 * check.
- 	 */
- 	if (!compare_eid)
- 		goto unpack_resp_data;
-@@ -997,82 +1039,28 @@ EXPORT_SYMBOL_GPL(ntmp_maft_delete_entry);
- int ntmp_rsst_update_entry(struct ntmp_user *user, const u32 *table,
- 			   int count)
- {
--	struct rsst_req_update *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
-+	u16 ua = NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU;
- 
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = struct_size(req, groups, count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
+ 	struct mpam_msc *msc = dev_id;
+
+-	if (msc->iface == MPAM_IFACE_MMIO)
+-		return __mpam_irq_handler(irq, msc);
 -
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(&req->rbe, user->tbl_ver[NTMP_RSST_ID], 0,
--			  NTMP_GEN_UA_CFGEU | NTMP_GEN_UA_STSEU, 0);
--	for (i = 0; i < count; i++)
--		req->groups[i] = (u8)(table[i]);
--
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(swcbd.size, 0),
--			      NTMP_RSST_ID, NTMP_CMD_UPDATE, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err)
--		dev_err(user->dev, "Failed to update RSST entry, err: %pe\n",
--			ERR_PTR(err));
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	return ntmp_update_entry_by_id(user, NTMP_RSST_ID, 0,
-+				       (const void *)table, ua, 0);
+-	return IRQ_WAKE_THREAD;
++	return __mpam_irq_handler(irq, msc);
  }
- EXPORT_SYMBOL_GPL(ntmp_rsst_update_entry);
- 
- int ntmp_rsst_query_entry(struct ntmp_user *user, u32 *table, int count)
+
+-static irqreturn_t mpam_shared_thread_irq(int irq, void *dev_id)
++/* MPAM-Fb based MSC accesses can sleep, so run them in a thread. */
++static irqreturn_t mpam_fb_thread_irq(int irq, void *dev_id)
  {
--	struct ntmp_req_by_eid *req;
--	struct netc_swcbd swcbd;
--	struct netc_cbdr *cbdr;
--	union netc_cbd cbd;
--	int err, i;
--	u8 *group;
+ 	struct mpam_msc *msc = dev_id;
+
+-	if (msc->iface == MPAM_IFACE_MMIO)
+-		return IRQ_HANDLED;
 -
- 	if (count != RSST_ENTRY_NUM)
- 		/* HW only takes in a full 64 entry table */
- 		return -EINVAL;
- 
--	swcbd.size = NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count) +
--		     RSST_CFGE_DATA_SIZE(count);
--	err = ntmp_alloc_data_mem(user->dev, &swcbd, (void **)&req);
--	if (err)
--		return err;
--
--	/* Set the request data buffer */
--	ntmp_fill_crd_eid(req, user->tbl_ver[NTMP_RSST_ID], 0, 0, 0);
--	ntmp_fill_request_hdr(&cbd, swcbd.dma, NTMP_LEN(sizeof(*req), swcbd.size),
--			      NTMP_RSST_ID, NTMP_CMD_QUERY, NTMP_AM_ENTRY_ID);
--
--	ntmp_select_and_lock_cbdr(user, &cbdr);
--	err = netc_xmit_ntmp_cmd(cbdr, &cbd, &swcbd);
--	if (err) {
--		dev_err(user->dev, "Failed to query RSST entry, err: %pe\n",
--			ERR_PTR(err));
--		goto unlock_cbdr;
--	}
--
--	group = (u8 *)req;
--	group += NTMP_ENTRY_ID_SIZE + RSST_STSE_DATA_SIZE(count);
--	for (i = 0; i < count; i++)
--		table[i] = group[i];
--
--unlock_cbdr:
--	ntmp_unlock_cbdr(cbdr);
--
--	return err;
-+	/* RSS table only has one entry, so setting compare_eid to true is
-+	 * meaningless, so set it to false.
-+	 */
-+	return ntmp_query_entry_by_id(user, NTMP_RSST_ID, 0, (void *)table,
-+				      0, false);
+ 	return __mpam_irq_handler(irq, msc);
  }
- EXPORT_SYMBOL_GPL(ntmp_rsst_query_entry);
- 
+
+@@ -3018,10 +3007,17 @@ static int mpam_register_irqs(void)
+ 			smp_call_function_many(&msc->accessibility,
+ 					       &_enable_percpu_irq, &irq,
+ 					       true);
++		} else if (msc->iface == MPAM_IFACE_MMIO) {
++			err = devm_request_irq(&msc->pdev->dev, irq,
++					       &mpam_mmio_irq_handler,
++					       IRQF_SHARED,
++					       "mpam:msc:error", msc);
++			if (err)
++				return err;
+ 		} else {
+ 			err = devm_request_threaded_irq(&msc->pdev->dev, irq,
+-							&mpam_shared_hard_irq,
+-							&mpam_shared_thread_irq,
++							NULL,
++							&mpam_fb_thread_irq,
+ 							IRQF_SHARED | IRQF_ONESHOT,
+ 							"mpam:msc:error", msc);
+ 			if (err)
 -- 
-2.34.1
+2.43.0
+
+
+在 2026/11/26 10:00, clarke.li@hj-micro.com 写道:
+> From: Hongnan Li <clarke.li@hj-micro.com>
+> 
+> On our arm64 platform, 128 L3 cache MSCs share one error interrupt. The
+> MPAM driver registers an IRQF_SHARED | IRQF_ONESHOT action for each MSC.
+> On this 64-bit system the IRQ core has 64 ONESHOT thread-mask bits per
+> IRQ, so registering the 65th MSC fails with -EBUSY and MPAM does not
+> initialize:
+> 
+>   mpam_msc.195: error -EBUSY: request_irq(58) ...
+>   mpam_enable_once: Failed to register irqs: -16
+>   mpam_disable: MPAM disabled due to Failed to enable.
+> 
+> MSC 195 is the device identifier in the log; it was the 65th MSC
+> requesting this shared IRQ.
+> 
+> Register one action per shared Linux IRQ and dispatch it across the MSCs
+> protected by the existing SRCU list. Process MMIO MSCs in the hard
+> handler and firmware-backed MSCs in the thread. Preserve the ONESHOT
+> masking required by firmware accesses and release the shared actions
+> after disabling the MSC interrupt sources.
+> 
+> On the test platform, running a kernel based on Linux 7.4-rc4, MPAM
+> initialized and /proc/interrupts showed one MPAM action for the IRQ
+> shared by 128 MSCs. Basic resctrl L3 allocation and occupancy monitoring
+> also worked.
+> 
+> An error was injected into one of the MSCs sharing that IRQ. The driver
+> reported the expected MSC and error, disabled MPAM, and released the
+> shared IRQ actions. No IRQ storm or kernel warning was observed in this
+> test. Error-path testing has so far covered one MMIO MSC; firmware-backed
+> MSCs and all teardown scenarios have not yet been tested.
+> 
+> 
+> Fixes: 453654684a0d ("arm_mpam: change MPAM-Fb error IRQ to use a threaded IRQ handler")
+> Signed-off-by: Hongnan Li <clarke.li@hj-micro.com>
+> ---
+> We could not find a limit on the number of MSCs sharing an interrupt in
+> either the MPAM MSC specification or the MPAM ACPI specification.
+> 
+> Should the driver support platforms where more than 64 MSCs share an
+> interrupt? If so, does grouping the MSCs under one IRQ action look like
+> a reasonable approach?
+> 
+>  drivers/resctrl/mpam_devices.c  | 125 +++++++++++++++++++++++++-------
+>  drivers/resctrl/mpam_internal.h |   1 +
+>  2 files changed, 100 insertions(+), 26 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+> index 27abf60f4d67..e0f14f33868e 100644
+> --- a/drivers/resctrl/mpam_devices.c
+> +++ b/drivers/resctrl/mpam_devices.c
+> @@ -2959,49 +2959,124 @@ static irqreturn_t mpam_ppi_handler(int irq, void *dev_id)
+>  	return __mpam_irq_handler(irq, msc);
+>  }
+> 
+> +/* One action per shared Linux IRQ, regardless of the number of MSCs. */
+> +struct mpam_shared_irq {
+> +	struct list_head list;
+> +	int irq;
+> +	bool requested;
+> +	bool has_fb;
+> +	atomic_t hard_handled;
+> +};
+> +
+> +static LIST_HEAD(mpam_shared_irqs);
+> +
+>  /*
+> - * MMIO based MSC accesses must run in non-preemptible context, as they
+> - * might have affinity requirements to check.
+> - * MPAM-Fb based MSC accesses must NOT run in hard-IRQ context, as they
+> - * can sleep.
+> - * So split the IRQ handling up, depending on the MSC access type.
+> + * The MSC list is protected by SRCU, including during device removal.
+> + * MMIO accesses must run in hard IRQ context for the CPU affinity check;
+> + * firmware accesses must run in the thread because they can sleep.
+>   */
+>  static irqreturn_t mpam_shared_hard_irq(int irq, void *dev_id)
+>  {
+> -	struct mpam_msc *msc = dev_id;
+> +	struct mpam_shared_irq *shared = dev_id;
+> +	struct mpam_msc *msc;
+> +	irqreturn_t ret = IRQ_NONE;
+> +
+> +	guard(srcu)(&mpam_srcu);
+> +	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+> +				 srcu_read_lock_held(&mpam_srcu)) {
+> +		if (msc->error_shared_irq != irq || msc->iface != MPAM_IFACE_MMIO)
+> +			continue;
+> +		if (__mpam_irq_handler(irq, msc) == IRQ_HANDLED)
+> +			ret = IRQ_HANDLED;
+> +	}
+> 
+> -	if (msc->iface == MPAM_IFACE_MMIO)
+> -		return __mpam_irq_handler(irq, msc);
+> +	if (!shared->has_fb)
+> +		return ret;
+> 
+> +	/* Preserve hard IRQ handling for the threaded spurious-IRQ accounting. */
+> +	if (ret == IRQ_HANDLED)
+> +		atomic_set(&shared->hard_handled, 1);
+>  	return IRQ_WAKE_THREAD;
+>  }
+> 
+>  static irqreturn_t mpam_shared_thread_irq(int irq, void *dev_id)
+>  {
+> -	struct mpam_msc *msc = dev_id;
+> +	struct mpam_shared_irq *shared = dev_id;
+> +	struct mpam_msc *msc;
+> +	irqreturn_t ret = IRQ_RETVAL(atomic_xchg(&shared->hard_handled, 0));
+> 
+> -	if (msc->iface == MPAM_IFACE_MMIO)
+> -		return IRQ_HANDLED;
+> +	guard(srcu)(&mpam_srcu);
+> +	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+> +				 srcu_read_lock_held(&mpam_srcu)) {
+> +		if (msc->error_shared_irq != irq || msc->iface == MPAM_IFACE_MMIO)
+> +			continue;
+> +		if (__mpam_irq_handler(irq, msc) == IRQ_HANDLED)
+> +			ret = IRQ_HANDLED;
+> +	}
+> 
+> -	return __mpam_irq_handler(irq, msc);
+> +	return ret;
+> +}
+> +
+> +static int mpam_add_shared_irq(struct mpam_msc *msc, int irq)
+> +{
+> +	struct mpam_shared_irq *shared;
+> +
+> +	list_for_each_entry(shared, &mpam_shared_irqs, list) {
+> +		if (shared->irq == irq)
+> +			goto found;
+> +	}
+> +
+> +	shared = kzalloc_obj(*shared);
+> +	if (!shared)
+> +		return -ENOMEM;
+> +	shared->irq = irq;
+> +	list_add_tail(&shared->list, &mpam_shared_irqs);
+> +
+> +found:
+> +	msc->error_shared_irq = irq;
+> +	if (msc->iface != MPAM_IFACE_MMIO)
+> +		shared->has_fb = true;
+> +	return 0;
+>  }
+> 
+>  static int mpam_register_irqs(void)
+>  {
+> -	int err, irq;
+> +	struct mpam_shared_irq *shared;
+>  	struct mpam_msc *msc;
+> +	int err, irq;
+> 
+>  	lockdep_assert_cpus_held();
+> +	lockdep_assert_held(&mpam_list_lock);
+> 
+>  	guard(srcu)(&mpam_srcu);
+> +	/* Complete every group before any shared IRQ can invoke its handler. */
+> +	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+> +				 srcu_read_lock_held(&mpam_srcu)) {
+> +		irq = platform_get_irq_byname_optional(msc->pdev, "error");
+> +		if (irq <= 0 || irq_is_percpu(irq))
+> +			continue;
+> +		err = mpam_add_shared_irq(msc, irq);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+> +	list_for_each_entry(shared, &mpam_shared_irqs, list) {
+> +		err = request_threaded_irq(shared->irq, mpam_shared_hard_irq,
+> +					   mpam_shared_thread_irq,
+> +					   IRQF_SHARED | IRQF_ONESHOT,
+> +					   "mpam:msc:error", shared);
+> +		if (err)
+> +			return err;
+> +		shared->requested = true;
+> +	}
+> +
+>  	list_for_each_entry_srcu(msc, &mpam_all_msc, all_msc_list,
+>  				 srcu_read_lock_held(&mpam_srcu)) {
+>  		irq = platform_get_irq_byname_optional(msc->pdev, "error");
+>  		if (irq <= 0)
+>  			continue;
+> 
+> -		/* The MPAM spec says the interrupt can be SPI, PPI or LPI */
+> -		/* We anticipate sharing the interrupt with other MSCs */
+> +		/* The MPAM spec says the interrupt can be SPI, PPI or LPI. */
+>  		if (irq_is_percpu(irq)) {
+>  			if (msc->iface != MPAM_IFACE_MMIO) {
+>  				dev_err(&msc->pdev->dev,
+> @@ -3018,14 +3093,6 @@ static int mpam_register_irqs(void)
+>  			smp_call_function_many(&msc->accessibility,
+>  					       &_enable_percpu_irq, &irq,
+>  					       true);
+> -		} else {
+> -			err = devm_request_threaded_irq(&msc->pdev->dev, irq,
+> -							&mpam_shared_hard_irq,
+> -							&mpam_shared_thread_irq,
+> -							IRQF_SHARED | IRQF_ONESHOT,
+> -							"mpam:msc:error", msc);
+> -			if (err)
+> -				return err;
+>  		}
+> 
+>  		guard(mutex)(&msc->error_irq_lock);
+> @@ -3041,8 +3108,9 @@ static int mpam_register_irqs(void)
+> 
+>  static void mpam_unregister_irqs(void)
+>  {
+> -	int irq;
+> +	struct mpam_shared_irq *shared, *tmp;
+>  	struct mpam_msc *msc;
+> +	int irq;
+> 
+>  	guard(cpus_read_lock)();
+>  	guard(srcu)(&mpam_srcu);
+> @@ -3062,13 +3130,18 @@ static void mpam_unregister_irqs(void)
+>  			if (irq_is_percpu(irq)) {
+>  				msc->reenable_error_ppi = 0;
+>  				free_percpu_irq(irq, msc->error_dev_id);
+> -			} else {
+> -				devm_free_irq(&msc->pdev->dev, irq, msc);
+>  			}
+>  			msc->error_irq_req = false;
+>  		}
+>  		mutex_unlock(&msc->error_irq_lock);
+>  	}
+> +
+> +	list_for_each_entry_safe(shared, tmp, &mpam_shared_irqs, list) {
+> +		if (shared->requested)
+> +			free_irq(shared->irq, shared);
+> +		list_del(&shared->list);
+> +		kfree(shared);
+> +	}
+>  }
+> 
+>  static void __destroy_component_cfg(struct mpam_component *comp)
+> diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+> index 1f86cc158100..698632ee7859 100644
+> --- a/drivers/resctrl/mpam_internal.h
+> +++ b/drivers/resctrl/mpam_internal.h
+> @@ -83,6 +83,7 @@ struct mpam_msc {
+>  	bool			has_extd_esr;
+> 
+>  	int				reenable_error_ppi;
+> +	int				error_shared_irq;
+>  	struct mpam_msc * __percpu	*error_dev_id;
+> 
+>  	atomic_t		online_refs;
+> --
+> 2.43.0
 
 
