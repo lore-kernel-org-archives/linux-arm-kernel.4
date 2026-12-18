@@ -2,109 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6B5C606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 05:02:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B78A606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 05:24:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MpBcGee9;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNG4tVrb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l8ORUXAz;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=JNdMI0T5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=D60tHa95T9H5IdpIKGc4HTAgngzt/5Ggxrg1mWuNq+Y=; b=MpBcGee9Kf39q0f+L35rM8P8in
-	aKQ9vAKOv4nlUWlen6uLGzV1rN+mzo/2FOp9NN59xLst4Q6j0nbkPOk3HGIoUt6wEilpwPKQrcRft
-	z4ybfCMRcLALsOW5LM0//+cN77Ek08OqkwUM6v9S+STaqeCwOgWK1gB+cWT6fyT+2HSGv68RRNn/7
-	HiQhxd2iDFVmLkunLmsjMjRQscO22PxigCoSmqU6/ady5ULIgqXiAquhzWrsJtwNpRsX/m0VFWBzN
-	71tTsKxdemPwskQqRw88KXneQiXEZbQ9zMaVhd4OWzN3qftK0IpZv+AZlz/E4shQ4etigVZsCEoxI
-	uUTH/5Vg==;
+	bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=; b=l8ORUXAzWOzO7yKRhKh1oN+7wV
+	2inIXoHNrXZtoshK8hBB+Bf955yAKhuOFme/fuHi3shmhFAxEdstm7IMLcEohY9D36QD79kYxEfVN
+	igYTm4KX67F4w9bTOiMEVVhw2uA37eH2h/A+fZnxHtqKdqMZdDD/2PBzybKCcbmIrJufvXpw1YuXu
+	XjebtPebNhT8U4Jg+ynn3gUAcXwvpMVnhV7p/aPAS2U76uJpR6agYUrY9T1yPTff5ziLvniMxQE1Y
+	PkCou5NFvMD6ytSnn8dvbhhoIRVJcCKMjXrJZVVBGY5EJdaW+88hXkdBMeZiQ9U6Ab2uN0rZpNAm/
+	4j1rmPsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeQ7J-00000001D3n-2rlb;
-	Fri, 18 Dec 2026 05:02:53 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xeQSW-00000001Dxz-3QN2;
+	Fri, 18 Dec 2026 05:24:48 +0000
+Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeQ6r-00000001Cb5-0wsh;
-	Fri, 18 Dec 2026 05:02:25 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ED57D45923;
-	Fri, 18 Dec 2026 05:02:24 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797570144;
-	b=zpu1NHzEfqp7Oo7CEIZmPZdQToYSkfCN8SK9smchJ7ONGfftba2hhAdeeyjpqPQJAjU6
-	 qgpIgjFBOYRqxiqEhFrE90vuVORyG60QrAZPK9RGXNEmMwjm9/R1Y+lNUTN81A4ZDoMFH
-	 UIUR+eYCiqjL3CO73aoroZf67k+AFnxv3Lk3ocxPvvqW5FG+YgEbUNOBi581GPVzRo+tW
-	 9VV4tOJYj3/R5UCPEBV3mW3Dq4IApZ1ahLS6TjY5cZi6EsA5zolMrgFAmnJE8IRNUzSxd
-	 102DSqPkbMjcNjakRIJwmBnhUr/RyIr7qY2+ynD2kkR2DuaZ0MhjCTRylNvOG574t0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797570144;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=D60tHa95T9H5IdpIKGc4HTAgngzt/5Ggxrg1mWuNq+Y=;
-	b=AgXB4GttQY9t+NMep08YsY67wWKI6cna4mV8TlPrvk8WbsQCC3Og5LkFwSu2uLowMqwX
-	 641Fe2yjKJSX+QDm0ah/JWGlmnwRgZ2vlX7P6Dan5EPeXlTz56RA33tWRkYTc+1h1LLNp
-	 VZdsm+AHTtYoOQVcbT07HsHbRCpEiSmI0dm6sRJqaOAlLGPiNSVv+8FzfgnU2d+Sho9ei
-	 A9A+tdREknD+PRP/MNCaA4KdV3pojnsseNW6+0VkJToNfp0SiDR2IH7z+IiGMstvOwd76
-	 EegQAVTj0NguhYCiiutcdC0jC/c90ScbqQl/0AryrvyeQAPj2E8Ma4vuWKhVZcuVoBQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 82B4C1F000D9;
-	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797570144;
-	bh=D60tHa95T9H5IdpIKGc4HTAgngzt/5Ggxrg1mWuNq+Y=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=cNG4tVrbULI7cNX35GKWDHMltc8tXmXRDex8muNXRs3LVFssu4UhSJOYQOcia2vOS
-	 pFWrzf+na4xSQbO1iNo6rgiQHbTNBBm2qIgwZO3bATEsGIF0zDui4a4I+YBFT9lhDf
-	 p7L95fJ7aPmwLE0wJWg1OJ0F9Rlv9Vu5NUS42LpVhAXLnYsSUHnAEYhG91ZVTeuUFs
-	 745+1PZiIcYYkwOALcLwGMwxeLnneamTn9YlHofnkjaGEI3Sr55ZYnRfv29typDbMp
-	 qHQb+WyLZ1OaVBnMX//s501LHrum7/4nJh/Wqg6aH/KZJwZT8iq7GIdCSZqTQuHvfO
-	 3OZ691/dlHsaw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CC490495EF;
-	Fri, 18 Dec 2026 05:02:22 +0000 (UTC)
-From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
-Date: Fri, 18 Dec 2026 00:02:11 -0500
-Subject: [PATCH 5/6] arm64: dts: mediatek: add MT6835 SoC
+	id 1xeQST-00000001Dxa-2tY1
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 05:24:47 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=e+0hgh9xaH95qAhf/Xdylcoe3cnQfFTWmV1UZqyr3EyY7VcaEhB3sJJ2RDlrPIJtzQcfALWVTWTsjjB5TAjkaetHbJDwLmiXUZaE3R2u/pIQtjw041rKX/AWQyVEVANE2BcjDQWJUraircVgYhH6e54diy7x5Xk4CSn5iP7RQUsFa2THijKhupZ+GGCWo5jfgZNOgUSmsSeOHXYQgWd9kyn6WKy6PZRwYaC7Ee+YQ3hZVDXmPkGVg5CH1Up/ZWIljG0+8wMHhR/vB9d3YmQRObxwmr8xWx4p9xQD0memi/xSuvCPAmOV1i5SHjoPJvqiWWv/RGCgc/GX96bKhNdawQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+ b=kWaR6orm15wgpcVZaniUiR+1S+MjtxHaTyoXZmHynstiAT4DFRY7bbprkjP2e/SEtL2CodAlQ3LCqrU9PhDShVYjB/Wo10/1kOkBbadIT+IvZJoJrDexnarMVa4w3JV+x1Y+CjaUFwNmu5TWw/Gy1iYj2ciUa0AvFbe12bGHiZ6BOP8OF1mnB/GeFaW3xnrUWCg2Dp8GeEqoAuQ5k0l+51UfcIzXqa7K2EdncujRAg69fhG26vJ+y67rVf8W79DnorLUmTc9/w8wQf5whYROjh+BBZIkPIq37l5DbKZBpG1qQRI7xg08w9zQXvfehxypECvls/7NIqwAfJxi035yEg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=biiGtEUZ5k7M9igzoUjEinccnTsFomQinakls6MfOVQ=;
+ b=JNdMI0T5WWZXLsdC+FY/wTIQKnarngb9gP4gB/iqlQMtyZ8w7IP/86W9a6N/arrvIp5tQGIZ6P9iT3sXdoJiujV3iLJMVr1AYRtV72df2TBEq0yam3L5HooyWpNcSRgqVOjxU2SeWipD2AkdzZVCF0eYJpxPHVHfdTP1XRPIGWk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS4PR12MB740486.namprd12.prod.outlook.com (2603:10b6:8:4be::21)
+ by DS7PR12MB6166.namprd12.prod.outlook.com (2603:10b6:8:99::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
+ 2026 05:24:33 +0000
+Received: from DS4PR12MB740486.namprd12.prod.outlook.com
+ ([fe80::7c61:8be6:5f57:543]) by DS4PR12MB740486.namprd12.prod.outlook.com
+ ([fe80::7c61:8be6:5f57:543%2]) with mapi id 15.21.0731.010; Fri, 18 Dec 2026
+ 05:24:33 +0000
+Message-ID: <5772e533-8237-4a9e-bf1c-f30141935782@amd.com>
+Date: Fri, 18 Dec 2026 10:54:23 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v5 1/8] dt-bindings: net: add Xilinx TSN Endpoint
+ Ethernet MAC
+To: Rob Herring <robh@kernel.org>, Srinivas Neeli <srinivas.neeli@amd.com>
+Cc: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Michal Simek <michal.simek@amd.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Eric Dumazet <edumazet@kernel.org>, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rt-devel@lists.linux.dev,
+ git@amd.com, neelisrinivas18@gmail.com
+References: <20261216-patches_v2_external-v5-0-94be9c41fec7@amd.com>
+ <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+ <20261217153430.GA177601-robh@kernel.org>
+Content-Language: en-US
+From: "Neeli, Srinivas" <srneeli@amd.com>
+In-Reply-To: <20261217153430.GA177601-robh@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0016.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:177::14) To DS4PR12MB740486.namprd12.prod.outlook.com
+ (2603:10b6:8:4be::21)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-b4-mt6835-minimal-v1-5-3020a777e8e6@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Sean Wang <sean.wang@mediatek.com>, 
- Wim Van Sebroeck <wim@linux-watchdog.org>, 
- Guenter Roeck <linux@roeck-us.net>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Thomas Gleixner <tglx@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- linux-watchdog@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570141; l=12343;
- i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
- bh=33/tI2B3L8n5QaTaKz4i98OlQk8C4d/Nigru+blHeAA=;
- b=9kEAvXn2NDpmU0WwYqTBeFxbTe8myQC+sDbzgnV2s2aTosbH6F+4h4MIWplhX2eG6TnWWddW4
- TUGk4lXebEoD8uUVY/jnuvbznJ72evY9WO5lqub9X4K2gSDubdhmkyb
-X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
- pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
-X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
- auth_id=1164
-X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS4PR12MB740486:EE_|DS7PR12MB6166:EE_
+X-MS-Office365-Filtering-Correlation-Id: abe54424-1e20-4dac-bff9-08df5cc732b1
+X-LD-Processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261022105027099003|261022075727099003|261026140227099003|261028144727099003|261026121527099003|6133799003|56012099006|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info: cMXuczpxBB3NHhLkW9jg64jc7ZRFtZXInABwl1JnHu+DOnms7B1qMnoDaajDoyvGan3SZbTuI1dq6Fkf+Q8TNO2cDPp7a3aNaxa7Ap6gf30eUMPZnS/AHH3SkHjSf1KC6kXmjSbANUthofELeyi+wQ1JkL0MVUoxRjq1dXgPbmAt6DTybMdz1SU3JBs4wTh/DmbV/N7gS9iUgPR/pgM/s8vqcqU6pAwvtUBkdDL9DDxDzJZOvkwp25GaqC9fDyIZPwOw5laii/fszgytwE3PmUNSsU0F7Ln1PzOhp89tIZ1JQ0vUGP6EEIFmaj0k7s5GQwNwNe3gFZDmZrAg78wcDNUrqAM/6EO0NvEUDnQqokP22CFMHrOk/yHzGLgJKB1qFbIi7BOjTHUZfC7zJ+SVAB4M65KCZ02Va0HwIvfrcWxrZUO3a7rxztC4DrceBQ/1qHc/PMa4i2yEsYxWew+wdq61aNaubVzqMzys0ylV8kiM7250/Lwz/x2opnQEw4wH8kuG39bbTkPHHN+9eVSYYJoVtkIK5aVVP9NVM5GKqOVM8SoxNrbLS2fnxMRshilatN+1ff9750wKcxGSSjsaEiODqk9kzBURjPBmNg0i9zg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB740486.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261022105027099003)(261022075727099003)(261026140227099003)(261028144727099003)(261026121527099003)(6133799003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MFhzMnAwTkdPUmtvSVM1VHM0Q3BVOGNkOXNjcVBsOUFVQUplZnFQNkNTalg1?=
+ =?utf-8?B?dU1wRTJoTi9EdDNQSUE0Lzg4RzdqU2VFczI1bm91dXU1NENuRzVEdjdja1FZ?=
+ =?utf-8?B?MzVmU0gyTXNSRTIwTkF0TjZXN2g0QTZLV2FPM1pVTG1WOVN5dnA4VFBDdHFX?=
+ =?utf-8?B?RTRQZGdqK1VXQkM0cDg0UjFQRFR2MzBnSTErUlJaSjI0L2t3cWFJaWpYMTZB?=
+ =?utf-8?B?bTZvUzF6cEk5aHBXZ0N1a1pxV1dFODk5Z0x0V3dzSUQxdVBHQkFLSFhKd1VF?=
+ =?utf-8?B?VFBVMFcraUFHSmlPeUNFZjNrYUJ6QjJRRUtBYTFrUFNiUnhjTHF5SzRiVXd3?=
+ =?utf-8?B?QkM5VSszTzBFdFB3SWZyYi9vR0pPaXpIK2haaTUvZ09NbERRVHhIZkJkZklG?=
+ =?utf-8?B?enJ1ODFhQXhkMmVpdzdHa2U2M2p2dDhiRDFNTkFvcWl3T0cxNFFiMytCNjJK?=
+ =?utf-8?B?SnlqVXd5LzlxQ2QvTWRRdWtUVFlBTzg2OVovSi9IamNKZE80LzlaZlE0UWJK?=
+ =?utf-8?B?b01WU2pSb0RvZWFESTgwT2ZTbjRNVnZTSnNZTXNNYU1mbEc0Z3Z2VVNia1E4?=
+ =?utf-8?B?ZlFKSkIyWkpxbzRyT2dnYjV6V0xmdHo0RnpQampMdWtiYXZlYjk1M3B3cUhY?=
+ =?utf-8?B?dC9FRTNuTUFOdEMzWGFOQ21lZkNsNitzeWR5T1Vsa1d6MlhiQjFQU1hoUXZx?=
+ =?utf-8?B?c2tFMS9FM0liN1lmTjRvOExtejFseHlmWDdKT3hDd3ZJalF0cmpsTHVxdjRr?=
+ =?utf-8?B?Zk5HR21abXZqWW41c2J2MUQxNFY3TVVuSVZEUVFESTExZld6TzZNTnVQQjJt?=
+ =?utf-8?B?S3VGTXhJSC9DSTJEdGxjTFZwRmY1UW5jSVVxWHhRRmhoWDN1MEl1bTBNczlT?=
+ =?utf-8?B?MUs1ekVHdkx1RU1Kd1AvQ01PcndDZGlGQnR2c0tSVGplUFBMcW9raFk3S3R1?=
+ =?utf-8?B?V21XUGVzSnQ1WStQcjZRZlRVRENWNjYvSFBRc1ZQUFMwa1NGQ1VkQ2JqZ0t4?=
+ =?utf-8?B?dEp4VWpBRFpZR0hvNXErYUVmT1VZV0VpYVFxR0tLTmtrVHU5and2N2hkSEFQ?=
+ =?utf-8?B?ZzdrTzFjVGtzOXZTRXVURDRiekhtUEk1Q0xua0pRZTZpRWhXV0tOQ1g5MDU2?=
+ =?utf-8?B?b21sMldEKzJIZks5ZjJxanhodVNqY3RZY2YzSlQ4UmozS3NYYkIyRjdPTlQ0?=
+ =?utf-8?B?V0k5SFdSdEtObWRRY1dZUEhTSDBVejZXeHNLaER1RU5rZHVrUG4yQVFaalVY?=
+ =?utf-8?B?ckhHMklNKzFVb1M4QS9uWjFXWlpSY1d5YWhqTzVMUzdTZ1YzOE9LaXZVS21U?=
+ =?utf-8?B?YTNDeEFNSmdVUzR0eHcyOWo2OTVwUXdoZlRNMzVKTzRuM1BTOUdpeUk4RXVT?=
+ =?utf-8?B?RnlBRXhmWUt6REpnUHZvQTZzNWxYTitlZ0FKWUFTNllSeEQ5WU1Jc28zd0dv?=
+ =?utf-8?B?Z3MxUXJvODM4ZXFhZU9sYzBMUGFKZG9oQlVHNng3ZWliekJPSDQrbGFyWjdL?=
+ =?utf-8?B?dWFTMGhIRzYwNy9rbElCcG1YQ2pXZXRtNTVVcG1ZRzZvcjk5K3JKaTFnVncw?=
+ =?utf-8?B?K1VSb2xLOUtCSWV4b3FLVk5zY2pVbWhwMUgrZUVMZEFHRWpDMnhQZzlUcnA5?=
+ =?utf-8?B?eENxUU5HZkZmdEZaQUh3R0ZCK0JXRm9lUlZPVEd5QS9OMXpPTWp0bDg2S2dm?=
+ =?utf-8?B?RjZETjF2Y1lIVExUS01HeFVZOUxDQlJkK2dvZjdyaVRpdFRCUVQrZlV1WXE5?=
+ =?utf-8?B?VEtQNVBlTlR5Z2c4UGZ2dWNZOGNmK1J1QnNXS3ZwYWtTVTcyanAwOFN4VDk5?=
+ =?utf-8?B?RUsrNk5BVmR1dWtjQkFzS3IvMTJXRFdEcGZvYlBIYTZxNVNUTFlmM0NqbkpY?=
+ =?utf-8?B?TElqSnVodi9lYzRiRWx2STZLbTRPVmxNWWtRMms4NDVMMk5vWjZLTGNSTW15?=
+ =?utf-8?B?ME1pZStQdmJneFpYSUFQUkVoVTBGbnBZemV0dnlJZG1iMjM3S2VUTXVuVjND?=
+ =?utf-8?B?cnNHMnBXWkFnN1lUMWV3andxMFcvOVIrNFF0aERQQWh3N0tFeWcyY29nY3BV?=
+ =?utf-8?B?aERlMTZoUzZYT0pQQVdncTllL1lCV3ZGeUVEUWJETWxuaTRXdkpkdHJrWWt1?=
+ =?utf-8?B?YzEwdXBSdStxdlNKSWpZbWErRi9yZDBxcjExMWRqd2syY1JNMERsaVJEVlNQ?=
+ =?utf-8?B?WThWcmxTT1l3TnZ1Z1Y5MHB0TDlXQ045L2l2Zyt0Qjd0VjUvdUZKeXRoeDh4?=
+ =?utf-8?B?ekxqU2pRc3BqeVFZN1k1RitJM1dmN0dmbkpyc3FPQXZBVFhuVDB6WGtCNTF1?=
+ =?utf-8?B?UFNoUHVCWlJzVzlKSy9rT3I1RUhIcGRRbHl6dVBHN2hBU25UWTJFUT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: abe54424-1e20-4dac-bff9-08df5cc732b1
+X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB740486.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 05:24:33.2065
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: fBKJvztGfAvZVErd6hChVCyS3TacOLTd78Oh3CnN8+MriSyijBt788OvHReKV9cr
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS7PR12MB6166
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261217_212445_806505_69E18E7D 
+X-CRM114-Status: GOOD (  27.46  )
+X-Spam-Score: -3.1 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,484 +159,367 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jimmie.lin@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Haipeng Lin <jimmie.lin@gmail.com>
+Hi Rob,
 
-Add the initial devicetree for the MediaTek MT6835 (Dimensity 6300, also
-sold as MT8755), an octa-core SoC with six Cortex-A55 and two Cortex-A76
-cores in a single DynamIQ cluster.
+On 12/17/2026 9:04 PM, Rob Herring wrote:
+> On Wed, Dec 16, 2026 at 11:30:58PM +0530, Srinivas Neeli wrote:
+>> Add a binding for the Xilinx TSN Endpoint Ethernet MAC IP. The
+>> top-level node describes the IP wrapper, which owns the six shared
+>> IP clocks and the xlnx,num-priorities parameter, and has two
+>> children:
+>>
+>>    - xlnx,tsn-ep-mac: the endpoint MAC, owning the host-side DMA
+>>      channels (dmas / dma-names / tx-queues-config).
+>>
+>>    - xlnx,tsn-switch: the three-port Ethernet switch covering the
+>>      switch fabric and the two per-MAC register windows. The MDIO
+>>      controller and PTP block of each MAC sit at fixed offsets inside
+>>      that MAC's window. Each external ethernet-port node holds its
+>>      MAC's interrupts and an mdio child for its MDIO bus, and references
+>>      its PHY through phy-handle. The PTP timer interrupt is shared by
+>>      the switch and stays on the switch node.
+>>
+>> Co-developed-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> Signed-off-by: Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> Signed-off-by: Srinivas Neeli <srinivas.neeli@amd.com>
+>>
+>> ---
+>> Changes in v5:
+>> - Move the MDIO bus and the PTP RX, PTP TX and MAC interrupts of each
+>>    MAC into the matching ethernet-port node. Keep the PTP timer interrupt
+>>    on the switch node. The MAC register windows stay on the switch node,
+>>    as reg in a DSA port node is the port number.
+> I don't understand why the MAC is split up like this. I assume there was
+> some reason, but no link to v4 here.
+Sorry, I missed including the v4 link to the binding patch.
 
-This describes the blocks supported by existing mainline drivers:
-- CPUs, cache hierarchy, capacities, and cpufreq-hw performance domains
-  (MCUPM firmware populates the frequency tables in SRAM at the same
-  offsets as MT8192: 650 MHz - 2.0 GHz on A55, 700 MHz - 2.6 GHz on
-  A76). Cache geometry was read from CCSIDR_EL1 on every core (private
-  per-core L2, shared 1 MiB L3).
-- PSCI core-off (0x10000) and cluster-off (0x1010001) idle states and
-  the system timer used as the broadcast timer.
-- GICv3 with per-cluster PPI partitions for the A55 and A76 PMUs.
-- Architected timer (firmware sets CNTFRQ_EL0 to 13 MHz on all cores).
-- TOPRGU watchdog.
+   During the v4 review, Andrew suggested moving the MDIO controller and
+   PTP block, which are per-MAC resources, from the switch node to their
+   respective MAC port nodes [1].
 
-Addresses, interrupts, CPU capacities, and idle latencies follow
-MediaTek's downstream mt6835.dts [1] and were verified on hardware.
+   Accordingly, in v5, we moved each MAC's MDIO bus, PTP RX and PTP TX
+   interrupts, and MAC interrupt to the corresponding ethernet-port node.
+   The PTP timer interrupt is shared by the switch and therefore remains
+   in the switch node.
 
-[1] https://github.com/MotorolaMobilityLLC/kernel-mtk/blob/MMI-W1WEOS36.48-22-3-3-4-9/arch/arm64/boot/dts/mediatek/mt6835.dts
+   However, the MAC register regions remain in the switch node because
+   the reg property of a DSA port node represents the port number, as
+   defined in dsa-port.yaml. Consequently, the MAC register regions
+   continue to be described using the mac1 and mac2 entries in the switch
+   node's reg and reg-names properties.
 
-Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+   I will also combine the port 1 and port 2 schemas in v6, as suggested.
 
----
-The watchdog node depends on "watchdog: mediatek: add MT6835" (patch 3
-of this series) for mtk_wdt to probe, in order for the Motorola Moto
-Pad (2026) to stay booted for longer than 31 s (LK set watchdog)
----
- arch/arm64/boot/dts/mediatek/mt6835.dtsi | 426 +++++++++++++++++++++++++++++++
- 1 file changed, 426 insertions(+)
+   [1] 
+https://lore.kernel.org/all/ff25f481-3ea3-441c-826e-75c22b47fac3@lunn.ch/
 
-diff --git a/arch/arm64/boot/dts/mediatek/mt6835.dtsi b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
-new file mode 100644
-index 000000000000..a3e57f5e4df7
---- /dev/null
-+++ b/arch/arm64/boot/dts/mediatek/mt6835.dtsi
-@@ -0,0 +1,426 @@
-+// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+/*
-+ * MediaTek MT6835 (Dimensity 6300, also sold as MT8755) SoC.
-+ *
-+ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
-+ */
-+
-+#include <dt-bindings/interrupt-controller/arm-gic.h>
-+#include <dt-bindings/interrupt-controller/irq.h>
-+
-+/ {
-+	compatible = "mediatek,mt6835";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	cpus {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		cpu0: cpu@0 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x000>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_0>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_0: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu1: cpu@100 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x100>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_1>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_1: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu2: cpu@200 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x200>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_2>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_2: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu3: cpu@300 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x300>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_3>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_3: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu4: cpu@400 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x400>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_4>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_4: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu5: cpu@500 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a55";
-+			reg = <0x500>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <383>;
-+			cpu-idle-states = <&cpu_off_l &cluster_off_l>;
-+			i-cache-size = <32768>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <128>;
-+			d-cache-size = <32768>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <128>;
-+			next-level-cache = <&l2_5>;
-+			performance-domains = <&performance 0>;
-+			#cooling-cells = <2>;
-+
-+			l2_5: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <131072>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu6: cpu@600 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a76";
-+			reg = <0x600>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_6>;
-+			performance-domains = <&performance 1>;
-+			#cooling-cells = <2>;
-+
-+			l2_6: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		cpu7: cpu@700 {
-+			device_type = "cpu";
-+			compatible = "arm,cortex-a76";
-+			reg = <0x700>;
-+			enable-method = "psci";
-+			capacity-dmips-mhz = <1024>;
-+			cpu-idle-states = <&cpu_off_b &cluster_off_b>;
-+			i-cache-size = <65536>;
-+			i-cache-line-size = <64>;
-+			i-cache-sets = <256>;
-+			d-cache-size = <65536>;
-+			d-cache-line-size = <64>;
-+			d-cache-sets = <256>;
-+			next-level-cache = <&l2_7>;
-+			performance-domains = <&performance 1>;
-+			#cooling-cells = <2>;
-+
-+			l2_7: l2-cache {
-+				compatible = "cache";
-+				cache-level = <2>;
-+				cache-size = <262144>;
-+				cache-line-size = <64>;
-+				cache-sets = <512>;
-+				cache-unified;
-+				next-level-cache = <&l3_0>;
-+			};
-+		};
-+
-+		l3_0: l3-cache {
-+			compatible = "cache";
-+			cache-level = <3>;
-+			cache-size = <1048576>;
-+			cache-line-size = <64>;
-+			cache-sets = <1024>;
-+			cache-unified;
-+		};
-+
-+		cpu-map {
-+			cluster0 {
-+				core0 {
-+					cpu = <&cpu0>;
-+				};
-+
-+				core1 {
-+					cpu = <&cpu1>;
-+				};
-+
-+				core2 {
-+					cpu = <&cpu2>;
-+				};
-+
-+				core3 {
-+					cpu = <&cpu3>;
-+				};
-+
-+				core4 {
-+					cpu = <&cpu4>;
-+				};
-+
-+				core5 {
-+					cpu = <&cpu5>;
-+				};
-+
-+				core6 {
-+					cpu = <&cpu6>;
-+				};
-+
-+				core7 {
-+					cpu = <&cpu7>;
-+				};
-+			};
-+		};
-+
-+		/*
-+		 * PSCI core-off and cluster-off idle states. Deeper MCUSYS and
-+		 * system states also involve the SPM and are omitted here.
-+		 */
-+		idle-states {
-+			entry-method = "psci";
-+
-+			cpu_off_l: cpu-off-l {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x00010000>;
-+				local-timer-stop;
-+				entry-latency-us = <50>;
-+				exit-latency-us = <100>;
-+				min-residency-us = <1600>;
-+			};
-+
-+			cpu_off_b: cpu-off-b {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x00010000>;
-+				local-timer-stop;
-+				entry-latency-us = <50>;
-+				exit-latency-us = <100>;
-+				min-residency-us = <1400>;
-+			};
-+
-+			cluster_off_l: cluster-off-l {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x01010001>;
-+				local-timer-stop;
-+				entry-latency-us = <100>;
-+				exit-latency-us = <250>;
-+				min-residency-us = <2100>;
-+			};
-+
-+			cluster_off_b: cluster-off-b {
-+				compatible = "arm,idle-state";
-+				arm,psci-suspend-param = <0x01010001>;
-+				local-timer-stop;
-+				entry-latency-us = <100>;
-+				exit-latency-us = <250>;
-+				min-residency-us = <1900>;
-+			};
-+		};
-+	};
-+
-+	clk13m: fixed-factor-clock-13m {
-+		compatible = "fixed-factor-clock";
-+		#clock-cells = <0>;
-+		clocks = <&clk26m>;
-+		clock-div = <2>;
-+		clock-mult = <1>;
-+		clock-output-names = "clk13m";
-+	};
-+
-+	clk26m: oscillator-26m {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <26000000>;
-+		clock-output-names = "clk26m";
-+	};
-+
-+	pmu-a55 {
-+		compatible = "arm,cortex-a55-pmu";
-+		interrupt-parent = <&gic>;
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster0>;
-+	};
-+
-+	pmu-a76 {
-+		compatible = "arm,cortex-a76-pmu";
-+		interrupt-parent = <&gic>;
-+		interrupts = <GIC_PPI 7 IRQ_TYPE_LEVEL_HIGH &ppi_cluster1>;
-+	};
-+
-+	psci {
-+		compatible = "arm,psci-1.0";
-+		method = "smc";
-+	};
-+
-+	soc {
-+		compatible = "simple-bus";
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/*
-+		 * CPU DVFS is managed by the MCUPM firmware started by the
-+		 * bootloader; its frequency tables live in this SRAM.
-+		 */
-+		performance: performance-controller@11bc10 {
-+			compatible = "mediatek,cpufreq-hw";
-+			reg = <0 0x0011bc10 0 0x120>, <0 0x0011bd30 0 0x120>;
-+			#performance-domain-cells = <1>;
-+		};
-+
-+		gic: interrupt-controller@c000000 {
-+			compatible = "arm,gic-v3";
-+			reg = <0 0x0c000000 0 0x40000>,
-+			      <0 0x0c040000 0 0x200000>;
-+			#interrupt-cells = <4>;
-+			#redistributor-regions = <1>;
-+			interrupt-parent = <&gic>;
-+			interrupt-controller;
-+			interrupts = <GIC_PPI 9 IRQ_TYPE_LEVEL_HIGH 0>;
-+
-+			ppi-partitions {
-+				ppi_cluster0: interrupt-partition-0 {
-+					affinity = <&cpu0 &cpu1 &cpu2 &cpu3 &cpu4 &cpu5>;
-+				};
-+
-+				ppi_cluster1: interrupt-partition-1 {
-+					affinity = <&cpu6 &cpu7>;
-+				};
-+			};
-+		};
-+
-+		watchdog: watchdog@1c007000 {
-+			compatible = "mediatek,mt6835-wdt";
-+			reg = <0 0x1c007000 0 0x100>;
-+		};
-+
-+		/* Broadcast timer when CPUs enter idle states with local-timer-stop. */
-+		systimer: timer@1c011000 {
-+			compatible = "mediatek,mt6835-timer", "mediatek,mt6765-timer";
-+			reg = <0 0x1c011000 0 0x1000>;
-+			interrupts = <GIC_SPI 249 IRQ_TYPE_LEVEL_HIGH 0>;
-+			clocks = <&clk13m>;
-+		};
-+	};
-+
-+	timer {
-+		compatible = "arm,armv8-timer";
-+		interrupts = <GIC_PPI 13 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 14 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 11 IRQ_TYPE_LEVEL_HIGH 0>,
-+			     <GIC_PPI 10 IRQ_TYPE_LEVEL_HIGH 0>;
-+	};
-+};
-
--- 
-2.56.1
-
+Thanks
+Neeli Srinivas
+>
+>> - Reference dsa-port.yaml from each ethernet-port node so the added port
+>>    properties are validated.
+>>
+>> Changes in v4:
+>> - Bound the queueN children from above as well as below. Each
+>>    xlnx,num-priorities branch now narrows patternProperties to
+>>    "^queue[0-N-1]$" and sets additionalProperties: false, so a device tree
+>>    that describes more queues than the IP has priorities is rejected at
+>>    dt_binding_check and the offending nodes are named. The driver keeps its
+>>    own check, since a device tree is not required to have been validated.
+>> - Clarify that each priority queue must use a distinct TX channel listed
+>>    in dma-names. The driver rejects two queues mapped to the same channel.
+>> - Add the optional xlnx,max-learning-entries switch property for the
+>>    per-port MAX_LEARNING_ENTRIES IP parameter (256 to 1920, default 1920).
+>>
+>> Changes in v3:
+>> - Rename ports to ethernet-ports and port@0..2 to ethernet-port@0..2, the
+>>    preferred names for a new binding.
+>> - Require reg on the CPU ethernet-port@0. dsa_switch_parse_ports_of() reads reg
+>>    from every port before classifying it, so a DT that omits reg on the CPU port
+>>    passes dt_binding_check but fails switch registration.
+>> - Pin reg to the unit address on the external ports. Replace the shared
+>>    ^port@[1-2]$ subschema with literal ethernet-port@1 (reg const 1) and
+>>    ethernet-port@2 (reg const 2), so the node name and reg value can no longer
+>>    disagree and each MAC/MDIO binds to the intended port.
+>> - Require queue0 in tx-queues-config. An empty node, or one without queue0,
+>>    is now rejected at dt_binding_check. The logical queue index is dense from
+>>    0, so queue0 is always present. The driver validates the full queue set.
+>> - Add contains rules to dma-names so a TX-only or RX-only list no longer
+>>    validates. At least one tx_chan and one rx_chan are required.
+>> - Tie the queueN children to xlnx,num-priorities. tx-queues-config now
+>>    requires queue0 and queue1, which hold for every allowed value, and for
+>>    each value 3 to 8 the schema requires queue0 through queueN-1. A device
+>>    tree with fewer queues than the IP has priorities is rejected at
+>>    dt_binding_check.
+>>
+>> Changes in v2:
+>> - Describe only the Bridged Endpoint configuration. The IP has so far been
+>>    simulated only as a bridged endpoint, so the binding and driver describe
+>>    that configuration alone. Support for an Endpoint-only design will be added
+>>    once that IP variant is simulated.
+>> - Rename ep-mac@ to ethernet@ and mdio-mac1/mdio-mac2 to mdio-1/mdio-2, and
+>>    anchor the node names (^ethernet@[0-9a-f]+$, ^switch@[0-9a-f]+$), per
+>>    ethernet-controller.yaml and mdio.yaml.
+>> - Cap TX at 8 and RX at 8 channels. The IP exposes 8 priorities, so it
+>>    drives at most 8 TX and 8 RX MCDMA channels. dma-names lists both
+>>    directions, so its combined maxItems is 16 (8 TX + 8 RX). V1 allowed up
+>>    to 16 per direction, which the hardware cannot use.
+>> - Set additionalProperties: false on tx-queues-config and its queue nodes.
+>> - Drop reg from the wrapper node. It has no registers of its own, ranges
+>>    already describes the child windows.
+>> - Add minItems: 7 to the switch interrupts to match interrupt-names.
+>> - Use a ^(ethernet-)?ports$ container with additionalProperties: false and its
+>>    own #address-cells/#size-cells, and require either ports or ethernet-ports.
+>> - Require ethernet on the CPU port@0.
+>> - Add reg (enum [1, 2]) on the external port@[1-2] ports and require reg,
+>>    phy-mode and phy-handle. MAC1 and MAC2 use gmii/rgmii/rgmii-id.
+>> - Require port@0, port@1 and port@2. The IP is a fixed three-port bridged
+>>    design (port@0 CPU, port@1 MAC1, port@2 MAC2), so a device tree missing
+>>    any of them cannot describe working hardware.
+>> - Add #address-cells and #size-cells (both const 1) on the wrapper node,
+>>    which the child ethernet@/switch@ windows need now that reg is dropped,
+>>    and set unevaluatedProperties: false on the endpoint node.
+>> ---
+>>   .../net/xlnx,tsn-endpoint-ethernet-mac.yaml        | 557 +++++++++++++++++++++
+>>   MAINTAINERS                                        |   7 +
+>>   2 files changed, 564 insertions(+)
+>>
+>> diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+>> new file mode 100644
+>> index 000000000000..a2f6ee5c351b
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+>> @@ -0,0 +1,557 @@
+>> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/net/xlnx,tsn-endpoint-ethernet-mac.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: Xilinx TSN Endpoint Ethernet MAC
+>> +
+>> +description:
+>> +  TSN Endpoint Ethernet MAC IP implements IEEE 802.1 Time-Sensitive
+>> +  Networking (TSN) standards and provides low-latency network connectivity
+>> +  in the Bridged Endpoint configuration. The IP integrates a three-port
+>> +  switch, with two ports connected to the external network and one port
+>> +  connected to an internal endpoint. It also supports GMII/RGMII interfaces
+>> +  for connection to an external PHY, enabling full-duplex operation at
+>> +  100 Mb/s and 1 Gb/s speeds.
+>> +
+>> +maintainers:
+>> +  - Srinivas Neeli <srinivas.neeli@amd.com>
+>> +  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+>> +
+>> +properties:
+>> +  compatible:
+>> +    const: xlnx,tsn-endpoint-ethernet-mac-3.0
+>> +
+>> +  clocks:
+>> +    items:
+>> +      - description: GTX clock for transmitter logic and RTC
+>> +      - description: GTX 90-degree phase shifted clock for RGMII
+>> +      - description: Host RX FIFO clock
+>> +      - description: Host TX FIFO clock
+>> +      - description: Reference clock for IDELAY control
+>> +      - description: AXI-Lite register interface clock
+>> +
+>> +  clock-names:
+>> +    items:
+>> +      - const: gtx
+>> +      - const: gtx90
+>> +      - const: host_rxfifo
+>> +      - const: host_txfifo
+>> +      - const: ref
+>> +      - const: s_axi
+>> +
+>> +  ranges: true
+>> +
+>> +  '#address-cells':
+>> +    const: 1
+>> +
+>> +  '#size-cells':
+>> +    const: 1
+>> +
+>> +  xlnx,num-priorities:
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +    minimum: 2
+>> +    maximum: 8
+>> +    description:
+>> +      Number of traffic classes (priorities) configured in the IP.
+>> +      This is an IP configuration parameter that determines the number of
+>> +      priority queues available for QoS scheduling. Traffic classes map to
+>> +      IEEE 802.1Q priority levels (0-7).
+>> +
+>> +patternProperties:
+>> +  "^ethernet@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/ethernet-controller.yaml#
+>> +    unevaluatedProperties: false
+>> +    description:
+>> +      Endpoint MAC sub-node. Provides the host-side data path through the
+>> +      DMA channels described by its dmas / dma-names.
+>> +    properties:
+>> +      compatible:
+>> +        const: xlnx,tsn-ep-mac
+>> +
+>> +      reg:
+>> +        maxItems: 1
+>> +
+>> +      dmas:
+>> +        minItems: 2
+>> +        maxItems: 16
+>> +
+>> +      dma-names:
+>> +        minItems: 2
+>> +        maxItems: 16
+>> +        items:
+>> +          pattern: "^(tx|rx)_chan[0-7]$"
+>> +        allOf:
+>> +          - contains:
+>> +              pattern: "^tx_chan[0-7]$"
+>> +          - contains:
+>> +              pattern: "^rx_chan[0-7]$"
+>> +        description: |
+>> +          Names matching the entries in 'dmas', one per DMA channel and in
+>> +          the same order. TX channel names use "tx_chan<N>" and RX channel
+>> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
+>> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
+>> +          "rx_chan0", "rx_chan1", ....
+>> +
+>> +      tx-queues-config:
+>> +        type: object
+>> +        additionalProperties: false
+>> +        description:
+>> +          TX queue configuration node that maps IP priority queues to
+>> +          DMA TX channels. The TSN IP supports multiple priority queues for
+>> +          QoS scheduling. Each priority queue must be described exactly
+>> +          once and map to a distinct TX channel listed in dma-names. Two
+>> +          queues must not use the same TX channel. The mapping need not
+>> +          follow the channel numbering. For example, queue0 with
+>> +          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
+>> +          for data transfer.
+>> +
+>> +        patternProperties:
+>> +          "^queue[0-7]$":
+>> +            type: object
+>> +            additionalProperties: false
+>> +
+>> +            description:
+>> +              Each subnode represents a priority queue. The
+>> +              xlnx,dma-channel-num property specifies which DMA TX channel
+>> +              (tx_chan0 to tx_chan7) is connected to this queue for
+>> +              transmitting packets.
+>> +            properties:
+>> +              xlnx,dma-channel-num:
+>> +                $ref: /schemas/types.yaml#/definitions/uint32
+>> +                description:
+>> +                  DMA channel that transmits this priority queue, given as
+>> +                  the N of the tx_chanN entry in dma-names.
+>> +                minimum: 0
+>> +                maximum: 7
+>> +
+>> +            required:
+>> +              - xlnx,dma-channel-num
+>> +
+>> +        required:
+>> +          - queue0
+>> +          - queue1
+>> +
+>> +    required:
+>> +      - compatible
+>> +      - reg
+>> +      - dmas
+>> +      - dma-names
+>> +      - tx-queues-config
+>> +
+>> +  "^switch@[0-9a-f]+$":
+>> +    type: object
+>> +    $ref: /schemas/net/dsa/dsa.yaml#
+>> +    unevaluatedProperties: false
+>> +    description:
+>> +      Three-port Ethernet switch sub-node. Contains the switch fabric
+>> +      register window and the two per-MAC register windows. Each per-MAC
+>> +      window houses an MDIO controller and a PTP register block at fixed
+>> +      offsets.
+>> +
+>> +    properties:
+>> +      compatible:
+>> +        const: xlnx,tsn-switch
+>> +
+>> +      reg:
+>> +        items:
+>> +          - description: Switch fabric register window
+>> +          - description: MAC1 register window (includes MDIO and PTP)
+>> +          - description: MAC2 register window (includes MDIO and PTP)
+>> +
+>> +      reg-names:
+>> +        items:
+>> +          - const: switch
+>> +          - const: mac1
+>> +          - const: mac2
+>> +
+>> +      interrupts:
+>> +        maxItems: 1
+>> +
+>> +      interrupt-names:
+>> +        items:
+>> +          - const: ptp_timer
+>> +
+>> +      xlnx,max-learning-entries:
+>> +        $ref: /schemas/types.yaml#/definitions/uint32
+>> +        minimum: 256
+>> +        maximum: 1920
+>> +        default: 1920
+>> +        description:
+>> +          Maximum number of addresses the hardware address learning engine
+>> +          can learn on each network port (MAC1 and MAC2). This is the
+>> +          MAX_LEARNING_ENTRIES IP configuration parameter, and no register
+>> +          reports it. The endpoint port does not take part in hardware
+>> +          address learning.
+>> +
+>> +      ethernet-ports:
+>> +        type: object
+>> +        additionalProperties: false
+>> +
+>> +        properties:
+>> +          '#address-cells':
+>> +            const: 1
+>> +
+>> +          '#size-cells':
+>> +            const: 0
+>> +
+>> +          ethernet-port@0:
+>> +            type: object
+>> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+>> +            unevaluatedProperties: false
+>> +            description:
+>> +              CPU port. Wired internally to the endpoint MAC sibling.
+>> +
+>> +            properties:
+>> +              reg:
+>> +                const: 0
+>> +
+>> +              phy-mode:
+>> +                const: internal
+>> +
+>> +            required:
+>> +              - reg
+>> +              - ethernet
+>> +
+>> +          ethernet-port@1:
+> port 1 and 2 look like the same schema other than reg. Please combine
+> them.
+>
+> Rob
 
 
