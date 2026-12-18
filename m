@@ -2,128 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C81FD606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 04:58:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0577D606A31D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 05:02:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0UOzMQTt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXnqsUmb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=idJgTPDp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCHUdXZ7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zrKSeXugpIfo4J3BNiPWLCnHyTUa606y+21Npya2owA=; b=0UOzMQTt6u2Fgl
-	ETXt8sNhkIx0LpLyr+avC8DSNEyPWk5kDQaqNivz5pMv+4ubQMqaC4IKH9LpChG4jIlwkf3g0z5cK
-	9UkPLTzb+WhsFk7fVJfxvD663CCNuW9VK+YuQ7zIOIOn0guHFcxH0reIHQhxtyoEQZUxiZvs8sEKA
-	tauS82S5ZG8lSHEzDRp0xssJOsanh6a+fYJYx5VXD7gyNmYhHyFaJHo/OxjT9nmkxsEDmqKz57ry6
-	vbAe7vSKiB9ZQoIewXMwLbFyl0M2KGC4EeVPr3aFt4kT3CzKVUqMIdlSv4SwfZIjyXvAyGvqvvch4
-	oKzUW6mC2jp1uciy50+Q==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TI2pivau6pNrDPKEmOGXyuPYzFq4/kvd3ZCsORYTFTo=; b=idJgTPDpfWPmrMKS1TR9ZDgNij
+	xIN2sJugEd0BIjXzjO5ec//G4LoZ6jzLrkt7sH7bw1CUBcQW9MKCxVm+PtQeYsg0SdybCAm71MiYo
+	Yf9JadpQvYxmfn8BL7ynl8is6d3ymDKE7BtUglE3Zo48czBVDo4lZYHrt9x+Pd1QwwtQLY6YD0Ns4
+	k474egnCLjXgfrayaSFXZrM107mhowia/f/CLeSWyNLRxY3xASLosMeBn9/3xXer5PZQOMzsg8DF6
+	cMHm1v/N6A0PfvEW/ALL4k6uaopC3ITaCS0Gv9iboMbSp2VEgK24oXHwyLwRVb3X8dEXU7tQl7M5M
+	AQ8V9G6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeQ2v-00000001CKU-1M4Q;
-	Fri, 18 Dec 2026 04:58:21 +0000
+	id 1xeQ6r-00000001CcJ-3pv3;
+	Fri, 18 Dec 2026 05:02:25 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeQ2t-00000001CKO-41Tx
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 04:58:20 +0000
+	id 1xeQ6q-00000001CaK-2DJR;
+	Fri, 18 Dec 2026 05:02:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A51D7443B6;
-	Fri, 18 Dec 2026 04:58:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 87E2D1F000D9;
-	Fri, 18 Dec 2026 04:58:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 430A845A10;
+	Fri, 18 Dec 2026 05:02:24 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797570144;
+	b=vGE+Fz6FAf4Y5WF35c6MBYjuVxOtfPSbKGRqMduI0lt8g472Z3SC84VRpzij+9ny4XSM
+	 4Y8PFp0Dawdye7qCMnEdSx1s2WxWeDHYRx7/RhE0wk/m1J9RmA4EZKm4WwIGyW0voMWsm
+	 vWadn+XvtNV1WPk/01/Mi58O2p4d1mossvykHr8GIFidXJd2zZMSSXfZbJOoQJIr+Jcf0
+	 eFdQAS0jMFwT3bGtA97JIBeIQdOiy0p1MVbNgbgDVG+rm6wZU5zi+byx3sWR9oa0MjWs7
+	 cMPe9vCGGFgZKx+lVfK+W36JHsdqukoiw96EEBlIfhANzMm4LkRMhYUE55UTGe9nEDg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797570144;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=TI2pivau6pNrDPKEmOGXyuPYzFq4/kvd3ZCsORYTFTo=;
+	b=bAjqY75KNoNVxIPZuZ3LeTPILCSnmbeVa4TlqhXagLfumLXi9LqsxiUTUXu8HkwGTUGs
+	 F5RwEGHI+ysIu4R3KuAZIysg3ZNefGG18bjvvPUUJJ/iTj3Gu1Kxh41a+9hCiukgJ0lvs
+	 mvfuJIzAyuCXPRJvmQhq8YnNu4K7yIXZfZ5c8avBIGxoayFmuY76BnBSj5e/W2cYvqdR4
+	 ZBaNeRYMIitDbLyqqexZcJCtB7wf9jYYzKHSwUmLms5JFDItNji5rMRmHlhAXsdnCA+8n
+	 Oc/LY92/w+Pc+IdnsKNjPiAOgxBQ8iGfEIfoCPWKuDlAhJ5vm8bmzM5glMLDBT1zvGw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 87C071F000DA;
+	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797569899;
-	bh=zrKSeXugpIfo4J3BNiPWLCnHyTUa606y+21Npya2owA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fXnqsUmbMmfGha6Av3q8r1L1moLES7k66XrL/PovQtz2V4jCKjpt9CsM5Kw8K8JJ/
-	 p44nthxPZgkL4oVvs2FEDl16grrUtc+L+PLj1uZHIJ89z5h4fFvDPnjsHjiCVfvsK9
-	 WZS5m5KBAmNskQG6Zz3OTEiJj9h11xlFQIuE3zAnvHvwBTzeS9/l7FJonf7cRt6NmT
-	 FwJe9ORCSac/M0u8f5+O2JIaema2f6x5GJPjsFbkY2YC+JlEazWg0i6oQoxhXCsOba
-	 0HbiO8QEoP/HBjQ0GnTIOP3m5X3GTY+9rRI2HFGcTf6aKv+2yvYpsOQ22COJEv2Do7
-	 l/qP/BV4oEeKQ==
-Message-ID: <ee1eeb32-e564-4c11-aa3b-bed9cdba0d13@kernel.org>
-Date: Fri, 18 Dec 2026 05:58:06 +0100
+	s=k20260515; t=1797570144;
+	bh=TI2pivau6pNrDPKEmOGXyuPYzFq4/kvd3ZCsORYTFTo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=FCHUdXZ7eZkbOfOHJos3jj2sSlQQd/cEWWgpSpvN3HYQkfKKb3/i4TksRS7fiF/Wg
+	 wQioUlfau6MxoAMd/yd+cbtJZ8CdvWXkLF80l5smijyBPchuLav+DiMngrbSdSMqod
+	 68fAaCIdRoNP4HHOuikKQgSruWzgOXS2C8qWRi4lxuPAijhYXq0+Qya5HpasQNDggN
+	 ZtZg8Zdv1bV0JAm4VcWMFqgp2MMtcdSK6YcFadF7k2KLc6mbBTgsYlma6fQe3TYcRO
+	 8MAgRSh4kYcwkGb3X8f5HcGFRV2uSnPVMnrZYl4O3DLfsmiDjd5H4aIKRVZ7kf3Qrv
+	 OSzXVj5HACyKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0CF64495F3;
+	Fri, 18 Dec 2026 05:02:23 +0000 (UTC)
+From: Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org>
+Date: Fri, 18 Dec 2026 00:02:12 -0500
+Subject: [PATCH 6/6] arm64: dts: mediatek: add Motorola Moto Pad 2026
+ (sycamore)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 5/6] dt-bindings: cache: Add qcom,nord-l2-cache binding
-To: Yin Li <yin.li@oss.qualcomm.com>
-Cc: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
- Shanker Donthineni <sdonthineni@nvidia.com>, Ben Horgan
- <ben.horgan@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
- Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
- <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
- Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
- Abel Vesa <abelvesa@kernel.org>, Andre Przywara <andre.przywara@arm.com>,
- Drew Fustini <fustini@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>, trilok.soni@oss.qualcomm.com,
- aiqun.yu@oss.qualcomm.com, ganapatrao.kulkarni@oss.qualcomm.com,
- Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
- Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
- linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
- devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
-References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
- <20261214-mpam-resctrl-dt-knp-support-v6-5-d66399ede171@oss.qualcomm.com>
- <20261215-petite-garrulous-capybara-bc37c1@quoll>
- <495dddbc-8dde-4722-bcf8-e635716876e2@oss.qualcomm.com>
- <1d476e43-c8c6-42d6-b128-da8a248a935c@kernel.org>
- <9ebb75b2-826c-4fbd-8393-743f35a4c91e@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <9ebb75b2-826c-4fbd-8393-743f35a4c91e@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261218-b4-mt6835-minimal-v1-6-3020a777e8e6@gmail.com>
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Sean Wang <sean.wang@mediatek.com>, 
+ Wim Van Sebroeck <wim@linux-watchdog.org>, 
+ Guenter Roeck <linux@roeck-us.net>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Thomas Gleixner <tglx@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ linux-watchdog@vger.kernel.org, Haipeng Lin <jimmie.lin@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797570141; l=2039;
+ i=jimmie.lin@gmail.com; s=20261011; h=from:subject:message-id;
+ bh=f26xWelbtUutd260Y8RYRcyoZGZzgb4lUBUjHaGNzFo=;
+ b=TC0WQPHzeWIBXrjglBVe14Pm5FESJwvVqWn7Zq4snT3PzvLvzo74830Ll1BcDl6EyzbraU/hv
+ Iv0SjRCdx6XAA28zpnyjbGRaor+fXCNYa9dJP+Qp8zt0VJErdwfqANW
+X-Developer-Key: i=jimmie.lin@gmail.com; a=ed25519;
+ pk=3KDRF1RQ/9A7ZUVTdRVEZnVrGltdmq1bRocsOYeXezI=
+X-Endpoint-Received: by B4 Relay for jimmie.lin@gmail.com/20261011 with
+ auth_id=1164
+X-Original-From: Haipeng Lin <jimmie.lin@gmail.com>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -134,72 +115,74 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jimmie.lin@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 18/12/2026 03:32, Yin Li wrote:
-> 
-> 
-> On 12/16/2026 3:35 PM, Krzysztof Kozlowski wrote:
->> On 15/12/2026 08:03, Yin Li wrote:
->>>>> +        msc@0 {
->>>>> +            compatible = "arm,mpam-msc";
->>>>> +            reg = <0x0 0x2000>;
->>>>
->>>> So the same address space as parent meaning it is not a separate device.
->>>>
->>>> No need for child node at all.
->>>>
->>>
->>> Hi Krzysztof,
->>>
->>> On Nord, the MSC is a hardware sub-block of the L2 cache, and that
->>> window contains only MSC registers.
->>
->> How exactly can it be sub-block, if parent has no address space, but
->> child does?
->>
-> 
-> Hi Krzysztof, Rob
-> 
-> Sorry for the slow reply. We've been discussing how best to describe
-> the L2 cache and its MSC in DT.
-> 
-> This series supports both cache and memory-controller MSCs. For Nord,
-> the MSC is integrated into the L2 cache. Describing it as a child of
-> the cache makes it clear which cache it controls and distinguishes it
-> from a standalone memory-controller MSC. Combining the two into a
-> single node would no longer explicitly show that the MSC is a
-> sub-block of the L2 cache.
-> 
-> In an earlier revision, we moved the MSC onto the MMIO bus and used an
-> arm,mpam-device phandle to reference the cache. Rob suggested moving the
-> L2 cache node to the root, giving it a specific compatible, and keeping
-> the MSC as its child. That's how we arrived at the current layout.
-> 
-> http://shc-kerarch-hyd:8080/kernel_archive/CAL_JsqKqqL5e=6x55y6vvFX6fhEHoDQqCb0XSznzBzMUfuBLVw@mail.gmail.com/
+From: Haipeng Lin <jimmie.lin@gmail.com>
 
-That's some odd domain you use.
+Add the initial board devicetree for the Motorola Moto Pad 2026
+(XT2575), an MT6835 tablet with 8 GiB of RAM manufactured by Lenovo
+under the codename "sycamore".
 
-> 
-> On Nord, each L2 cache has a single MSC and no separate MMIO window
-> of its own, so the parent and child reg properties in v6 do describe
-> the same window. Arm's MPAM Hardware Guide [1] gives a useful contrast:
-> the CMN-700 system-level cache is split into slices, one per HN-F, and
-> each HN-F has its own independently programmed MPAM registers. This
-> illustrates the value of the parent-child model: when several MSCs
-> serve one logical cache, each child can describe its own register
-> window, while the parent identifies the cache they all serve.
+Describes the board and its memory node. The bootloader updates the
+memory node at boot with the detected DRAM layout.
 
-But you do not have this case. I do not understand how other device with
-different hardware and  programming interface is a reason for this binding.
-> 
-Best regards,
-Krzysztof
+Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
+---
+ arch/arm64/boot/dts/mediatek/Makefile              |  1 +
+ .../boot/dts/mediatek/mt6835-lenovo-sycamore.dts   | 22 ++++++++++++++++++++++
+ 2 files changed, 23 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/mediatek/Makefile b/arch/arm64/boot/dts/mediatek/Makefile
+index a86fb313b1a9..fd33d1de83c7 100644
+--- a/arch/arm64/boot/dts/mediatek/Makefile
++++ b/arch/arm64/boot/dts/mediatek/Makefile
+@@ -6,6 +6,7 @@ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6795-sony-xperia-m5.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-evb.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt6797-x20-dev.dtb
++dtb-$(CONFIG_ARCH_MEDIATEK) += mt6835-lenovo-sycamore.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt7622-rfb1.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt7622-bananapi-bpi-r64.dtb
+ dtb-$(CONFIG_ARCH_MEDIATEK) += mt7981b-cudy-wr3000-v1.dtb
+diff --git a/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts b/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
+new file mode 100644
+index 000000000000..1856789602ef
+--- /dev/null
++++ b/arch/arm64/boot/dts/mediatek/mt6835-lenovo-sycamore.dts
+@@ -0,0 +1,22 @@
++// SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++/*
++ * Motorola Moto Pad (2026) (XT2575, Lenovo codename "sycamore").
++ *
++ * Copyright (c) 2026 Haipeng Lin <jimmie.lin@gmail.com>
++ */
++
++/dts-v1/;
++
++#include "mt6835.dtsi"
++
++/ {
++	model = "Motorola Moto Pad (2026) (XT2575)";
++	compatible = "lenovo,sycamore", "mediatek,mt6835";
++	chassis-type = "tablet";
++
++	/* 8 GiB. This node is updated by the bootloader at boot. */
++	memory@40000000 {
++		device_type = "memory";
++		reg = <0 0x40000000 2 0>;
++	};
++};
+
+-- 
+2.56.1
+
+
 
