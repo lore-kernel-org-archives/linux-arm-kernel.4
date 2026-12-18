@@ -2,70 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3C9D606A680
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 12:54:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79ADC60A2609
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 13:01:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hSxrD9+V;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=XEDjKSrj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gnjBQC28;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fBogrRkZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KN2DMbCYnYrs6ClC/K+2k/AqFN65/qiL6E9tyYPaADg=; b=hSxrD9+VDpKZmWgkDDtJJvGW32
-	WqwX2SAv19VjRvZ4l+WA/3hMPyiSUdp6+TADKJwWCAQSNwC3b3ft4npJSq5lzYLzKqXoOUQ2S3LMQ
-	rgfbJqV/si8woHPwlkszbjEpLSVdT+6q6jZP+RBULOQ7hM1DTklff8i+XPX9da9sHVbZmmoNfuWTI
-	xl9JyN/jySAe31ZeLLdliVqX1HsNLNuufy/IH+yp7c0G8t2AeRpwe9xJs/JeWYhzCXWw7kICgz6M7
-	bDHlXp1YMxe+WOzf2OZP4a/GmiYEwNoReLTJxOy/DcEAKbuQ0LXjUmwU3c0ba7JMs0955iSbeA39g
-	FwozzK/A==;
+	bh=UlvhDW/aFN9YkoqOLXmMX6Rw7yr+ly8cyALtsOO2bKk=; b=gnjBQC28MdTf637pKV1keNWUxq
+	OFDcmEeoW2rxTW+JCaFQ/Cesf2CbATbEzn9pqLmtc4FFS67l/DwoJQag4wuubl3OkjRL5axSBcyxN
+	EENvSnCUpi+mo49tP+mGOGjwsE4KaPFRXXlUkHcMTxZSZho+FQezLQrlgmX+PNEiaWwoHTWKaFcFj
+	caPKRxnUaS/zsx0gKHAXjH1/Jxu1gIoFr3cpEuG9cSNzqSJtqei8REtRfYm9xYKvdjXqv9clkGls5
+	wNkEOYmpEjItdMs+Z06uVMkOpkng8sN3D76YKpQjNYYPC6eO1hNvPM4Eq6aimleqWPHgOnEQvhfI0
+	jIBINEoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXTj-00000002Srl-2YGM;
-	Fri, 18 Dec 2026 12:54:31 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeXTZ-00000002SqT-2aRM
+	id 1xeXa5-00000002UYd-3gVl;
+	Fri, 18 Dec 2026 13:01:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeXa1-00000002UWq-00Zt
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 12:54:30 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 472861A00
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 04:54:17 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id B53F63F86F
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 04:54:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797598460; bh=hn1AQ7UlBozQ3gdo4vLHreat7Me/V84HsWjzD/xPn+4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=XEDjKSrjIzP0Y5dsjM6hmkMU7LjRitnWdG0pN27ty4s7FOeKF1ila4tnLZl6NiXEG
-	 9+KVHyZG90CqglI2G4fWBmJ+IQbnrdwzURQiS0xo1R7uuFUPlqYT4Eh5A/up05HE5x
-	 Tt2da6mKrJj920oc8GXRkFJrZqIHiDZtkJkG9DbQ=
-Date: Fri, 18 Dec 2026 12:53:59 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Cunyuan Liu <cunyuan.liu@cixtech.com>
-Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
-	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
-	aliceryhl@google.com, p.zabel@pengutronix.de, daniel@fooishbar.org,
-	akash.goel@arm.com, karunika.choo@arm.com, lukas.zapolskas@arm.com,
-	chris.diamand@arm.com, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com, robin.wang@cixtech.com
-Subject: Re: [PATCH v6 0/5] Add initial Mali GPU support for CIX Sky1
-Message-ID: <ayUs546xRPkxUBbM@e142607>
-References: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
+	Fri, 18 Dec 2026 13:01:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7B4F34581D;
+	Fri, 18 Dec 2026 13:01:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5864B1F000E8;
+	Fri, 18 Dec 2026 13:00:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797598860;
+	bh=UlvhDW/aFN9YkoqOLXmMX6Rw7yr+ly8cyALtsOO2bKk=;
+	h=From:To:Cc:Subject:Date;
+	b=fBogrRkZfzHw3MEhRftCx58QZVGm3a8W10MGxuBh8BQyEmpttqn5MjSfrbtgKhY5a
+	 FUCaC93J0D2Nj74TttN5eS+kP+lTy/7zbZzWP0T1GDeXluAyTmGxh757GeQYBJSUWY
+	 dMUU3FvXnB6ju2OdS1n0Ik6Q+IuSbR5QnQJo7GKYZtfOnle9g7yuH/F2eHb3YxyvOK
+	 PKwsqzUufwodXacGlrvz2kpaZZ6s8FBBLdh7iDQlFnLY32XnJXTdOu8l3ue4APR1Oc
+	 ag0qyP9+JhMN/ibrxNj5gCpmaekRrnBiwRxYFnhB+Mc4Xfmh2Y0BtN3mkU89YAxFQh
+	 cUdywb33UtZUw==
+From: Sasha Levin <sashal@kernel.org>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	linux-gpio@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v2] gpio: imx-scu: mark the chip as sleeping
+Date: Fri, 18 Dec 2026 08:00:58 -0500
+Message-ID: <20261218130058.2898738-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261218113245.3008548-1-cunyuan.liu@cixtech.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_045424_868797_74546815 
-X-CRM114-Status: GOOD (  29.75  )
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,149 +72,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 18, 2026 at 07:32:40PM +0800, Cunyuan Liu wrote:
-> This series adds initial support for the Mali GPU on CIX Sky1 and
-> enables it on the Radxa Orion O6 board.
-> 
-> The series is based on drm-misc-next (commit 215a33db8347).
-> 
-> The GPU requires an external reset before the driver accesses the
-> hardware. Add optional reset support to Panthor to perform this
-> reset after enabling clocks in panthor_device_resume().
-> 
-> This initial version keeps the PM firmware default clock settings and
-> disables devfreq via struct panthor_soc_data. It does not read firmware
-> OPPs or request a performance level. The clocks remain provided by
-> SCMI. On the tested board, the core clock is 1000 MHz. No devfreq
-> governor or GPU cooling device is registered in this configuration.
-> 
-> On Sky1, devices on the MMHUB bus (such as the display controller)
-> cannot access the system-level cache (SLC). Without special handling,
-> GPU display output is corrupted. Following Will Deacon's feedback on v4,
-> drop the io-pgtable-arm PBHA patch and instead disable system-level
-> cache allocation inside Panthor for Sky1:
->   - Add sysc_never_alloc to struct panthor_soc_data and enable it
->     for cix,sky1-mali.
->   - Program all SYSC_ALLOC registers to NEVER_ALLOC before L2 power-on
->     in panthor_gpu_l2_power_on(), keeping GPU L2 caching enabled while
->     avoiding SLC allocation.
-> 
-> With the arm,sysc-alloc property removed from DT, the Sky1 binding
-> patch matches v2 again and Conor Dooley's Acked-by is restored.
-> 
-> The series contains five patches:
-> [1/5] drm/panthor: Add optional external reset support
-> [2/5] drm/panthor: Support disabling system cache allocation
-> [3/5] dt-bindings: gpu: Add CIX Sky1 Mali support
-> [4/5] drm/panthor: Add CIX Sky1 compatible
-> [5/5] arm64: dts: cix: Add GPU support for Sky1 Orion O6
+imx_scu_gpio_get() and imx_scu_gpio_set() take a mutex and call
+imx_sc_misc_get_control() and imx_sc_misc_set_control(), which take
+another mutex in imx_scu_call_rpc() and wait for the firmware's reply.
+The chip does not set can_sleep, so gpiolib treats it as safe to use in
+atomic context.
 
-Pushed the whole series to drm-misc-next.
+Set can_sleep so gpiolib knows the chip sleeps.
 
-Best regards,
-Liviu
+Found while looking for other instances of a report from slockdep.
 
-> 
-> Tested on Radxa Orion O6:
->   - Driver probe and offscreen rendering with pixel readback
->   - SYSC_ALLOC register readback (0x22222222 across SYSC_ALLOC0..7)
->   - kmscube and glmark2 at 1080p (using local Komeda display support)
->   - Runtime suspend and resume (including post-resume SYSC_ALLOC check)
-> 
-> Changes in v6:
->   - Address Liviu Dudau's review comments on patch 2/5:
->     - Rename sysc_alloc_disabled to sysc_never_alloc and sync patch 4/5.
->     - Move GPU_SYSC_ALLOC_COUNT before GPU_SYSC_ALLOC(n) and drop extra
->       spacing after #define.
->     - Drop drm_err_once() and <drm/drm_print.h> from panthor_hw.h.
->   - Collect Reviewed-by tags from Liviu Dudau on patches 1, 2 and 4.
-> 
-> Changes in v5:
->   - Drop the io-pgtable-arm PBHA patch and PBHA PTE tagging following
->     Will Deacon's feedback on v4.
->   - Configure all SYSC_ALLOC registers to NEVER_ALLOC before L2
->     power-on when sysc_alloc_disabled is set in struct panthor_soc_data
->     (enabled for cix,sky1-mali).
->   - Apply the optional external reset on every panthor_device_resume()
->     instead of only during initial probe, so the GPU recovers cleanly
->     across system suspend/resume.
-> 
-> Changes in v4:
->   - Rebase onto drm-misc-next and use devfreq_disabled in
->     panthor_soc_data instead of the v3 no-OPP fallback patch.
->   - Drop the arm,sysc-alloc DT binding and SYSC_ALLOC policy register
->     support.
->   - Add PBHA support to io-pgtable-arm and bypass the SLC for imported
->     dma-bufs on Sky1 via SYSC_PBHA_OVERRIDE3 and PBHA=15.
->   - Restore the v2 Sky1 dt-bindings patch and Conor Dooley's Acked-by.
-> 
-> Changes in v3:
->   - Split optional reset, no-OPP operation and system-cache support into
->     separate patches, as suggested by Liviu Dudau.
->   - Move system-cache policies to DT and use separate read/write values,
->     as suggested by Liviu Dudau and Daniel Stone.
->   - Drop Conor Dooley's Acked-by because the Sky1 binding added
->     arm,sysc-alloc.
-> 
-> Changes in v2:
->   - Use devm_reset_control_get_optional_exclusive() unconditionally,
->     remove the redundant NULL check before reset_control_reset(), and
->     drop needs_external_reset, as suggested by Philipp Zabel.
->   - Add Conor Dooley's Acked-by to the then-unchanged binding patch.
-> 
-> Link to v5:
-> https://lore.kernel.org/all/20261216123226.1848422-1-cunyuan.liu@cixtech.com/
-> Link to v4:
-> https://lore.kernel.org/all/20261208094420.1363742-1-cunyuan.liu@cixtech.com/
-> Link to v3:
-> https://lore.kernel.org/all/20261119123850.2994625-1-cunyuan.liu@cixtech.com/
-> Link to v2:
-> https://lore.kernel.org/all/20261109120902.125242-1-cunyuan.liu@cixtech.com/
-> Link to v1:
-> https://lore.kernel.org/all/20261106104735.1651267-1-cunyuan.liu@cixtech.com/
-> 
-> 
-> Best regards,
-> Cunyuan
-> 
-> Cunyuan Liu (5):
->   drm/panthor: Add optional external reset support
->   drm/panthor: Support disabling system cache allocation
->   dt-bindings: gpu: Add CIX Sky1 Mali support
->   drm/panthor: Add CIX Sky1 compatible
->   arm64: dts: cix: Add GPU support for Sky1 Orion O6
-> 
->  .../bindings/gpu/arm,mali-valhall-csf.yaml    | 51 +++++++++++++++++++
->  arch/arm64/boot/dts/cix/sky1-orion-o6.dts     |  4 ++
->  arch/arm64/boot/dts/cix/sky1.dtsi             | 16 ++++++
->  drivers/gpu/drm/panthor/panthor_device.c      | 11 ++++
->  drivers/gpu/drm/panthor/panthor_device.h      | 11 ++++
->  drivers/gpu/drm/panthor/panthor_drv.c         |  6 +++
->  drivers/gpu/drm/panthor/panthor_gpu.c         | 15 ++++++
->  drivers/gpu/drm/panthor/panthor_gpu_regs.h    | 12 +++++
->  drivers/gpu/drm/panthor/panthor_hw.h          | 23 +++++++++
->  9 files changed, 149 insertions(+)
-> 
-> 
-> base-commit: 215a33db83473a5e9826301b7648084d1568092d
-> -- 
-> 2.53.0
-> 
+Fixes: 0bd459ddf9e4 ("gpio: imx-scu: add imx-scu GPIO driver")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+v2: shorter commit message, no code change.
+v1: https://lore.kernel.org/all/20261218011013.1668682-1-sashal@kernel.org/
 
+ drivers/gpio/gpio-imx-scu.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/gpio/gpio-imx-scu.c b/drivers/gpio/gpio-imx-scu.c
+index fee133c6812bf..ec65a21909259 100644
+--- a/drivers/gpio/gpio-imx-scu.c
++++ b/drivers/gpio/gpio-imx-scu.c
+@@ -101,6 +101,7 @@ static int imx_scu_gpio_probe(struct platform_device *pdev)
+ 	gc->parent = dev;
+ 	gc->ngpio = ARRAY_SIZE(scu_rsrc_arr);
+ 	gc->label = dev_name(dev);
++	gc->can_sleep = true;
+ 	gc->get = imx_scu_gpio_get;
+ 	gc->set = imx_scu_gpio_set;
+ 	gc->get_direction = imx_scu_gpio_get_direction;
 -- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+2.53.0
+
 
