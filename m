@@ -2,154 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A06606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:31:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5352606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 22:34:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Nq1bvWYr;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=cdHYDAX9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NY7lOgP3;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=oz3XAfHy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Cc:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:Subject
+	:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=E217XyyriQarIIYLVAf8DHx87XUXK6KrZbzBnUVVwlQ=; b=Nq1bvWYr5raW4GLeQim+Efpzcv
-	b/gcFLr5754R4FlKILgB9tfaqtsn0wCNpKgwrpViakPZ5Z5N0x/iNMWGWG2jiUT324zX+2VI0nxcz
-	jaxWetnQDDgz+52DYMfz+IxLFgw4b3yp6GsySRe60tz70irnGsODUnBw64wAYF6YFHZthLXzw1CIr
-	ZQJWQXLaxnN1J6Ap+4nMWnQtOipI0UPg30SJOAMndb2BBdEYsvMtB7PgQZ+baGz1HwDLXF8qGgRwJ
-	IogiSoZEPH8f3NYOytTjFPwcbZr+qCCcZ9QZ71uCCFz1ZlsvAq8dMIyPPMUAhQTn9DtaIsoHvBgbL
-	DRD0mxgQ==;
+	bh=nZxV9oQV95dW7D/LreioGeGARL7DBS+DpG9lvScmvic=; b=NY7lOgP3OazS4BY7Naw4BlNkI6
+	gMtNJ04ibvQWU+jeI3TsRnijJobVtKcJ5mR9ZR3rkK1Maj0hZy/JbHAabqVfiyA//Iq0yu8tsgVne
+	5Nhyd68LgnkOpaGZ1M+N8nA9qjL6qhxlpDNtMl5nReT7n6UmELjZcns3R46sY4DvH8V5x2Fs3zz9B
+	rSZVmjVREECqHBGNJ0vjKfUEPr8xwa0DkgaJWVLlfEpXCPinqE0wyD/7fTn7Spx0J+GvjFPGiJQEo
+	wKCu0toDiwqEbYzya51LvRxVF/V6PL+NCU3swvSLU5W224OFis7BIwgAqoa2AAHfWVqc40DspiB84
+	BeNhzCEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegTl-00000003jJC-2hra;
-	Fri, 18 Dec 2026 22:31:09 +0000
-Received: from mail-westusazon11012039.outbound.protection.outlook.com ([52.101.43.39] helo=SJ2PR03CU001.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xegTh-00000003jIY-0CpE
+	id 1xegWj-00000003jZB-0tj1;
+	Fri, 18 Dec 2026 22:34:13 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xegWg-00000003jXe-1QpZ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 22:31:09 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Z4Efp9jkmvavMBhEk0QXQmHKHSHxOoYZy4T6qApWuOh6M1KW0ZOXruJGyGCrUnbYJva6OF3piPx3Rm6xuqWayF1EwB2yWjqH+745K966s+1RSRwVnY9B/pl72TQ6MC5fv4UqVUxLBdBkNX+9KdZ6V13sand3anHJAOCK3Bf1fonxEYerJzKtF+PpR33zmqSExVHeLF61KNObwuQ5iCVTcVFJIW/qE1vmZ/WfMzrO/e9y44nwLuZUdbj/JzwGLgMVYO6WzuA019OXenaR8YSGm75xfHiGOuuzOX7v3QQ4xEOxh9GI3rF7wgfYklejk2VrXXzvzxPOszxCp2PCnLNH4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E217XyyriQarIIYLVAf8DHx87XUXK6KrZbzBnUVVwlQ=;
- b=CVIoKBhJOFlIaC9IjS3ePQWfkqKpiGepOIx3klLX0otEGAzJK/n5/NHbIq+lI15b+imrUAwcgsSKLNsTFWYnysM800WkmnTd38p7jOZVDShIvHpbr7I6xJGzmpBtXTD8VG9oyGtFtyxNU2MuEcFi0cd3QMW0s4SBk59Y36dUGBCvdTlEiCTcIu4SwGNJf9Qfp1mUUiXwXShFmBKzs9gbGoLLHX0/ojuqACaXPEfbg9YmnqHx9x/7Q0ja27Tbuf7453kwYmhEQI+DdwQ43ScJz35k0kUewekMz75GjnohJ867+Y0gtw1ZapeGTukZtoLbDqBilVF9vsx2a7ZEMIVZ2g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E217XyyriQarIIYLVAf8DHx87XUXK6KrZbzBnUVVwlQ=;
- b=cdHYDAX9Ttscb2lHPOKvjEAuGaKMV4Kcd0w9ga3kFfgVLQjdR26sZsuua7nGrYnVWKxXbbMWu7zxhXGonQTcLlYqZIYZqzdj1ePLiolfMy4tzsa2AzQehnrmDIgHsIJQZx7+ifuvln6P7Jekhq2sLJuw25M3aaRGbQe4m295lvM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by IA0PPF89A593F05.namprd12.prod.outlook.com (2603:10b6:20f:fc04::bd8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Fri, 18 Dec
- 2026 22:30:54 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 22:30:54 +0000
-Message-ID: <7b909f80-a35f-4fdf-af9d-f59e4475fc86@amd.com>
-Date: Fri, 18 Dec 2026 16:30:45 -0600
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v8 19/20] fs/resctrl: Allow userspace to write
- kmode_cpus/kmode_cpus_list
-To: Babu Moger <babu.moger@amd.com>, tony.luck@intel.com,
- reinette.chatre@intel.com, ben.horgan@arm.com, bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
- ewanhai-oc@zhaoxin.com, nikunj@amd.com,
- ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
- peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
- kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
- darwi@linutronix.de, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- eranian@google.com, peternewman@google.com
-References: <cover.1797449633.git.babu.moger@amd.com>
- <64a70852cbbf43541109410c71103e0128acb070.1797449633.git.babu.moger@amd.com>
-Content-Language: en-US
-From: "Moger, Babu" <bmoger@amd.com>
-In-Reply-To: <64a70852cbbf43541109410c71103e0128acb070.1797449633.git.babu.moger@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DS1PR04CA0013.namprd04.prod.outlook.com
- (2603:10b6:8:44f::18) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	Fri, 18 Dec 2026 22:34:12 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DE66A150C;
+	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
+Received: from [10.20.1.47] (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6110B3F628;
+	Fri, 18 Dec 2026 14:34:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797633246; bh=zDzR/wfrTImzBiuUU/LE4XI0jbXvfXXsfyW3uQw0bjs=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=oz3XAfHyT32FZ/v7ok9cmPHm7A4S15Dy9X3TeYQkPUM6A+oxXQrriJ/5REESks9JJ
+	 343vELh7zS3zpdlArWfLaePFV6bCNIgn2F6aXZZH373Hb7U6owE6l8ouCy9+05H/Sn
+	 xK/ndhmoW1I+oQo3n238r8tkFvLcoG44BWkuI1jU=
+Message-ID: <041cb774-0677-4738-91e3-78c6ccc8ab66@arm.com>
+Date: Fri, 18 Dec 2026 23:34:01 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|IA0PPF89A593F05:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0a9e2e9d-6d15-45d6-e9cc-08df5d569110
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|18002099003|22082099003|261102123227099003|10067099003|260925021311599003|260925021911599003|260925022911599003|261026121527099003|261028144727099003|261022105027099003|261022075727099003|261021121427099003|261021123027099003|261026140227099003|261009223027099003|6133799003|11063799006|5023799004|4143699003|56012099006|3023799007;
-X-Microsoft-Antispam-Message-Info: 6KAoxbehgvv7IbDFHgyXNM94XA+15CMqKvqACXoCVs6U1EmEh0qnfTXyM/bhMNXrwAsPpdnt1atlz6GZL6DlWPRswRAU/fQsgaGGWYtYpBBeQBDsgC3cZ2FBmZ7b27g+33ksfobEfydX5KVTFhBcKq8aE/Tivk/23WOY2pb4Pg+ewHmwKk42ImLz69tHZUVH75ke3KK+TaV+sZjIUVR5RbfAp0DKDadnB5KZFEIcAF8WlQlcg2k50Vdz15kpL70C7JhESvHh8IR9P82Z2NF1rxAmCIAkUqy4lJOTybyEDHLBL0A8VQw7gMLtDivvTkK8OAFeJh1J+nLekvp5OEwkcxGlL80iwhB05tPnRuHM6oxCtFWQ0JMD2hQuAh2lEpIxwxW8rD+E0tJNB33J5sDOANEu6lN70ekqb5KG9/N5f/yLGuJaBEfooSbGM8dEwkSPqQLOQdezIP2w5ncGytYPHGJSrTQnetSYfgYTwNG9jlNEhnCRYLq7UENi/S4KzwxD/dKB1LB8+NOcaQ7NdHJwX+L8HUvMQUGcj3LzzKOuN1nbL0LonAa3+QLKG3xf97/mW7moWNhERsmCLLK+u4k1Tufm3FYh1rEu9wp3xeQNG3Q=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(18002099003)(22082099003)(261102123227099003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(261026121527099003)(261028144727099003)(261022105027099003)(261022075727099003)(261021121427099003)(261021123027099003)(261026140227099003)(261009223027099003)(6133799003)(11063799006)(5023799004)(4143699003)(56012099006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?YVpxZC9UR2Z4OGRjWENEMVNFZ1k0dCtURTYzanZpbDVmSjRyUmpzOHVFd1Vp?=
- =?utf-8?B?WXRvOHh5UjJVSEVobzJjU0dzUThIRms5MEtyT0hjZ3hFbHQ4RVBpVWFTeWIw?=
- =?utf-8?B?Ulp1UDJTK084d2dXTi9ad0ovSHBuM29nbkhrOUhaSGlXVStkM0JKRmthNHpa?=
- =?utf-8?B?L1VVaDJTUXlJUHdxMENJVkpRakpycHJEaUVjQVNmeWpQbUszdzJLQzgvQ0p0?=
- =?utf-8?B?UUtOOXYwcmFyYWlIWXV4WGlPdVVOYlZaZ1pBRUtzanJVWCtEOXovenJTazNE?=
- =?utf-8?B?ZEVmZCtMQjhqSy9WWForYTMvK1F1NTJIbU1pOUVVZ1hUbjlrT2FIbHJiTXF6?=
- =?utf-8?B?dHgveFBXTE9DV3J6Z0c4WDB3cVRTeEhON3JtMzA2aTdoR2RocEdreUJPVUVw?=
- =?utf-8?B?eTAybTBNVGRyalJVbDRqbG9FL3ZBMmNqczdiWERGbHV6QWVEeVMzYXdGaUlE?=
- =?utf-8?B?MzdxZU9TQXRuVEdJeUk4NXhBVG9aMzFRUkp3eFZFempKc1VwVDl3ZDJUZjNW?=
- =?utf-8?B?QVp6WVE4UVBSbTlObUEwc05yRXMraWVjSEUxUGVVSkFxWHVKTGM0R3BJMVQ5?=
- =?utf-8?B?bHlNd2lQN0VwcXNZSGVhN3RxWkRKb1Jwdjc5MHE1ZzRYRm0xMVV2MXJOb0FB?=
- =?utf-8?B?QzM3djZuNWZZS2s5VTVBV0pYMlFyeEhBRnBMMDdXbko0YWJIRVFtVjdGZ2RQ?=
- =?utf-8?B?UitVUHFVWFQ2SkI1MDlnVEtYUzViT3R2ZGJvQXdJV3ErRlh0L1ZmRVBLSWNC?=
- =?utf-8?B?Zm1WUy9haXpkZnM1NzVub3J0UytKL1pIT1gxc0orbUFVZWhBc2lINElIdzUy?=
- =?utf-8?B?S3dBL09GcjkySnVlc0crMFJGNEs5SDB0YW45VUJabFRSblEyaUZ0c1MyaTgy?=
- =?utf-8?B?Uys0TmMreTBFVzV6RjlIWG85L1dpUmlyMnpqMnBzVlU0SEFyQ1RseVdUSHhW?=
- =?utf-8?B?T2RqSU5jKytQUzB1YUg0WmdxUTFjODN6YzdvT0pIT0tiRWhpanltZzRIV1lt?=
- =?utf-8?B?YUJFZ0Y1dkVaV09zMzdiaXlyRk13aU5EWU5XbjY3ZDhtOUtPT2pnaFZhZEdN?=
- =?utf-8?B?ck1ZUFF4Mng2YWd5N2ttWTdSQml0T1RHVnUvUTJCUEFUQVBOaUVrb2dMVVBj?=
- =?utf-8?B?dnYxYytOVXhXSkZ1OWtGNXZpZ1lKY2pSVkNsa0xjWFpOMDlxaWJRR21lR29G?=
- =?utf-8?B?Zmc0RURXTEFvWW1oWUs5eE5HZWc2QU5HcmMyL21QMld4eDJmdkZPUVB0UmZR?=
- =?utf-8?B?Mm5MYzFERnl5VmpZbmFiSGhVZ2R1RDY1dy93bTduWGJCMGtzeFNOdmNUeTQ2?=
- =?utf-8?B?U0tlTHRvSHM5WUltVmZrdnk0K0RlMm5RM28rZGx5VGtFMk9CWC9UZEVVNHk3?=
- =?utf-8?B?RlUyaTNXTnpsSG5ycHhYaUhmL1Z5Ty9MVGowZ0xPNDkraVdtV1lGMHk1V2x4?=
- =?utf-8?B?cVVSZmdJcThTdTMrdTJtemYrdE1tT1FydjB1cFF3NWk4Vlp6WjN5ZU9zcXdj?=
- =?utf-8?B?R3RIeGVLeWdvODJscUV1azRtMFZ1MkFSSDErNWdYZW5DRTg3eW1LU0pWNFk2?=
- =?utf-8?B?VDFEbVJNZmx0N1hmMENKWU13NEhiTFI1Z3lwelk3R1dkaWl4NXRuTFBqTXdl?=
- =?utf-8?B?RTI4aFMxcTVVSnh1YVJEblRmaU1adjNhVENFbGY4VDMxdWpFcm96b2lxWVNC?=
- =?utf-8?B?OVlhcUtvanBLNkJ5RWV6RUp2RUpxNTBlUEQ2RDVqM0ljU3FOZHdYQmYzSjVB?=
- =?utf-8?B?dVBjWmxhZEJsTURpa1g2Rmh3TnZKVmg5L3l4VzVIVm1wRllhRjRnU09ha3U1?=
- =?utf-8?B?NHVXdHoxVmZlNGNXem5KOThMMEZtWlJCNko2YndkMXBWVDlxUlZHZEQ4eHp2?=
- =?utf-8?B?cmFzazRzV256YmtDVkt2VFB2aEFGeHd0ZThvSllzaHc2Vi9jRG1ZRVNOdHFC?=
- =?utf-8?B?RWNNRzlMYUJCeFZPaGkxTGNYaDZYcFpqd1hMSUcwc1V0bmNRTlRyaFU1a3k4?=
- =?utf-8?B?UW9pZ0hHdnFYcU5qWWRBQ21VLzIwSnBId2VCKzhNQVNqWGRlQmhrWVpkL3h0?=
- =?utf-8?B?TExwYVdmY0dYcEFyV2NYd21XVzFVZnNONENLQzc1Q0xUQXNrMnZ5ZkgyTzZP?=
- =?utf-8?B?ZmVsUkhxNlkxTENsQ0VrZVhEZTV1RGVLMVUrMXBjLytYZkEvNkhQWWgySEVC?=
- =?utf-8?B?eEV0cXRxaFowZWpZV1RZVW5BUmFQa0I1c3l4c01IVk9vYkhPMGdzT3BUQlNU?=
- =?utf-8?B?Y3pOTHN6QlZGVXAvNHQxQklBbEdzN2N2OWgrSHQvZGs4Vk9oVC8rb1JTdm5F?=
- =?utf-8?Q?nnvYdBrsKR1O+FseDX?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0a9e2e9d-6d15-45d6-e9cc-08df5d569110
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 22:30:54.0412
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: yW2nRTiUidLaNt2VEXZpRIe0ZBw19NU/pSi3LfkILhoXzpi7G0J1SB/P8/UTKiLk
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PPF89A593F05
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/8] firmware: smccc: Add support for Live Firmware
+ Activation (LFA)
+To: Mark Rutland <mark.rutland@arm.com>
+References: <20260918141112.2115555-1-andre.przywara@arm.com>
+ <20260918141112.2115555-3-andre.przywara@arm.com>
+ <aq1XmaBemuGybxp2@J2N7QTR9R3> <0c2c5cec-3e16-49a4-b304-ddd75de4cb19@arm.com>
+ <as5EvNM9IUkGe6Lk@J2N7QTR9R3.cambridge.arm.com>
+ <cf0ccb1c-42fd-409e-ba77-3837d5c905d4@arm.com>
+ <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
+Content-Language: en-GB
+From: Andre Przywara <andre.przywara@arm.com>
+In-Reply-To: <atJpPoYAsUECh7p0@J2N7QTR9R3.cambridge.arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_143105_168237_2FC71817 
-X-CRM114-Status: GOOD (  34.92  )
-X-Spam-Score: -3.0 (---)
+X-CRM114-CacheID: sfid-20261218_143410_668033_8F1AAB5C 
+X-CRM114-Status: GOOD (  46.88  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,336 +73,165 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Cc: Conor Dooley <conor+dt@kernel.org>, Trilok Soni <trilokkumar.soni@oss.qualcomm.com>, Salman Nabi <salman.nabi@arm.com>, Rob Herring <robh@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, linux-kernel@vger.kernel.org, Varun Wadekar <vwadekar@nvidia.com>, Sudeep Holla <sudeep.holla@kernel.org>, devicetree@vger.kernel.org, vsethi@nvidia.com, Nirmoy Das <nirmoyd@nvidia.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, linux-arm-kernel@lists.infradead.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-6.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Mark,
 
+sorry, just saw that I never answered to that mail ...
 
-On 12/16/2026 1:33 PM, Babu Moger wrote:
-> The global_enable_per_cpu kernel mode runs kernel work with the CLOSID
-> and/or RMID of its backing resource group. The mode is enabled on a per-CPU
-> basis, and kmode_cpus and kmode_cpus_list show the CPUs on which the mode
-> is enabled.
+On 10/16/26 20:13, Mark Rutland wrote:
+> On Fri, Oct 16, 2026 at 06:42:52PM +0100, Andre Przywara wrote:
+>> On 10/13/26 16:48, Mark Rutland wrote:
+>>> On Mon, Sep 21, 2026 at 05:25:25PM +0200, Andre Przywara wrote:
+>>>> On 9/18/26 17:24, Mark Rutland wrote:
+>>>>> On Fri, Sep 18, 2026 at 04:11:05PM +0200, Andre Przywara wrote:
+>>>>>> From: Salman Nabi <salman.nabi@arm.com>
+>>>>>>
+>>>>>> The Arm Live Firmware Activation (LFA) is a specification [1] to describe
+>>>>>> activating firmware components without a reboot. Those components
+>>>>>> (like TF-A's BL31, EDK-II, TF-RMM, secure paylods) would be updated the
+>>>>>> usual way: via fwupd, FF-A or other secure storage methods, or via some
+>>>>>> IMPDEF Out-Of-Bound method. The user can then activate this new firmware,
+>>>>>> at system runtime, without requiring a reboot.
+>>>>>> The specification covers the SMCCC interface to list and query available
+>>>>>> components and eventually trigger the activation.
+>>>>>
+>>>>> It'd be helpful to have a few basic concepts covered here or in the
+>>>>> code. For example, I have no idea what a "rendezvous" is, and it's not
+>>>>> at all obvious from the code.
+>>>>
+>>>> OK, I can give a brief summary of the concepts, but I guess doing this a top
+>>>> comment in the source file is more useful than here in the commit message?
+>>>
+>>>   From my PoV, even placing that in the cover letter would be fine. The
+>>> key thing is just to get enough context to be able to review this
+>>> without having to ingest the entire LFA spec.
+>>>
+>>> In particular with "rendezvous", I have no idea why the admin should
+>>> have any choice at all, and without some context I can't tell if there's
+>>> some sensible use-case I'm missing.
+>>
+>> The admin should indeed not have a say, and if the firmware component
+>> requires rendezvous, it will always be used.
+>> But for firmware that claims to not need any rendezvous, we default to using
+>> it anyway, because it's the safest way to guarantee continuity for the
+>> kernel. We don't know which firmware services might be affected, and if they
+>> respond with something like -EAGAIN or just block for a longer period during
+>> the activation. The kernel seems to rely on the firmware services (TRNG,
+>> SoC-ID, SCMI, ...) replying, once they have been initialised, so them
+>> suddenly returning an (even transient) error will probably confuse the
+>> drivers.
+>> So the safe way to do this is to send all cores into the firmware
+>> regardless, there they cannot do any harm.
+>>
+>> Now as users asked for it on the list, if the admin knows exactly that this
+>> firmware component does not provide any services to the kernel (say some fan
+>> controller), they can override this policy and allow a single CPU to trigger
+>> the activation. This was meant as a compromise to keep the kernel side sane,
+>> but still allow less disruptive updates. The idea would be that some user
+>> space component sets this attribute at boot time, if it matches some UUID
+>> that is known to be safe.
 > 
-> Add write support so user space can change the CPUs on which the
-> global_enable_per_cpu kernel mode is enabled.
+> I don't think it's a good idea to leave this up to the admin. The admin
+> has no idea what the kernel will depend upon (especially as this can
+> change over time), and if they get it wrong, everything is broken.
 > 
-> Document the interface in Documentation/filesystems/resctrl.rst.
+> If LFA permits arbitrary firmware components to enter a transiently
+> broken state, then the LFA design sounds broken.
+
+ From the firmware side "CPU rendezvous optional" has two angles:
+- The firmware does not care about (re-)initialising on every core. This 
+is not true for SMP aware firmwares like RMM or BL31, but some "fan 
+controller firmware" surely doesn't care, it doesn't even touch the APs.
+- The firmware might not provide any direct services to the non-secure 
+host OS at all (a BMC, for instance), so a temporary unavailability 
+doesn't matter.
+
+This is the spec's point of view, so I wouldn't call this broken per se: 
+there are legit cases where a given firmware really doesn't need a CPU 
+rendezvous.
+
+There is of course the case where the firmware provides services, via 
+SMCCC or the likes of SCMI, which means it either delays any replies, or 
+it responds with something like -EBUSY, or even -EOPNOTSUP.
+As we don't know that for sure, and I don't think the kernel's SMCCC 
+users can cope with temporary unavailability, the first version of this 
+patch always forced CPU rendezvous, regardless of what each component 
+reported in this regard.
+
+In off-list feedback engineers from a partner reported that CPU 
+rendezvous on high-core-count machines takes too long, and the firmware 
+they want to live-activate is in the BMC category. So they really wanted 
+to skip CPU rendezvous, and after all the spec offers this possibility. 
+That's why I introduced the default-on "force_cpu_rendezvous" knob, to 
+be turned off on a per-case base.
+Out of the box this would give the safe behaviour, but allows 
+optimisation when really needed. The firmware's UUID should be enough to 
+identify those cases.
+This is meant either for embedded systems or tightly controlled 
+machines, for instance at a cloud provider.
+
+> You said someone asked for this on the list; can you shre a link?
+
+I looked everywhere, but this came very early, between the RFC and v1, 
+and was off list, I think even in a video call, not by email at all.
+
+Maybe people reading this and having an interest in that use case can 
+come forward here, and argue for their case?
+
+> [...]
 > 
-> Signed-off-by: Babu Moger <babu.moger@amd.com>
-> ---
-> v8: Use "global_enable_per_cpu" instead of "global per-CPU" in the
->      documentation and the last_cmd_status message.
->      Use rdtgroup_backs_kmode_global() to check the backing group.
->      Fix the kernel-doc to not imply rdtgroup::cpu_mask.
->      Use "kernel mode" consistently.
->      Use resctrl_kmode.cpu_mask, which replaced rdtgroup::kmode_cpu_mask.
->      Reword the changelog.
+>>>>>> +static const char *get_image_name(const struct fw_image *image)
+>>>>>> +{
+>>>>>> +	if (image->image_name && image->image_name[0] != '\0')
+>>>>>> +		return image->image_name;
+>>>>>> +
+>>>>>> +	return kobject_name(&image->kobj);
+>>>>>> +}
+>>>>>
+>>>>> As before, please just use the UUID.
+>>>>>
+>>>>> I *assume* that we cannot have more than one image for a given
+>>>>> component, and hence we cannot have two entries for the same UUID? Is
+>>>>> that mandated by the LFA spec?
+>>>>
+>>>> The LFA spec speaks about "firmware components" as its area of interest, by
+>>>> design all the real firmware *image* related parts, for instance how the
+>>>> firmware update image lands on the system, is left implementation defined.
+>>>> So yes, each firmware component, identified by its UUID, appears only once
+>>>> in the system, by design.
+>>>
+>>> Ok; does the spec *clearly* mandate that?
+>>
+>> Well, there is only one logical bit (somewhat confusingly named "activation
+>> pending") to say whether an update image has been provided for a specific
+>> component or not. If someone pushes another image, it would replace the
+>> already "pending" one (depending on firmware policy).
 > 
-> v7: Changelog update.
->      Last_cmd_status message update to keep the messages consistant.
->      Minor changes to handle resctrl_kmode data structure changes.
+> My concern here was more that each UUID appears only once. Where I said
+> "image" above, please read that as "component".
 > 
-> v6: Use flattened resctrl_kmode and global_enable_per_cpu.
->      Fix the sashiko reported issue.
->      https://sashiko.dev/#/patchset/cover.1787772750.git.babu.moger%40amd.com?part=15
->      Update the changelog.
-> 
-> v5: Adapt to the resctrl_kcfg caps and active split. Use
->      resctrl_kcfg.active.ctrl_mode and mon_mode in kmode_cpus_write().
->      Use full ctrl=/mon= syntax in the kmode_cpus example.
-> 
-> v4: Empty masks are now allowed and updated masks are in rdtgroup->kmode_cpu_mask.
->      Updated the changelog.
-> 
-> v3: New patch to add "kmode_cpus" and "kmode_cpus_list" to support
->      kernel_modes.
-> ---
->   Documentation/filesystems/resctrl.rst |  30 +++++++
->   fs/resctrl/rdtgroup.c                 | 108 +++++++++++++++++++++++++-
->   2 files changed, 136 insertions(+), 2 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-> index e6231aded406..e2d60e387ae1 100644
-> --- a/Documentation/filesystems/resctrl.rst
-> +++ b/Documentation/filesystems/resctrl.rst
-> @@ -725,6 +725,36 @@ All groups contain the following files:
->   "cpus_list":
->   	Just like "cpus", only using ranges of CPUs instead of bitmasks.
->   
-> +"kmode_cpus":
-> +	Accessible only within the resource group backing the active
-> +	global_enable_per_cpu kernel mode (see "info/kernel_mode").
-> +
-> +	Bitmask of the logical CPUs on which the global_enable_per_cpu kernel
-> +	mode is enabled. When kernel mode is activated through
-> +	info/kernel_mode, every currently online CPU is included. CPUs that
-> +	come online later are automatically added to the group.
-> +
-> +	Writing a mask replaces the CPU mask. The mode is enabled on CPUs
-> +	added to the mask and disabled on CPUs removed from it. An empty mask
-> +	disables the mode on all currently online CPUs. CPUs that come online
-> +	later are still automatically added to the group. The mask must
-> +	contain only online CPUs; masks naming offline CPUs are rejected.
-> +	Errors are reported in "info/last_cmd_status".
-> +	Example::
-> +
-> +	  # mkdir ctrl1
-> +	  # echo "global_enable_per_cpu:ctrl=assign;mon=assign;group=ctrl1//" \
-> +	        > info/kernel_mode
-> +	  # echo 0-3 > ctrl1/kmode_cpus_list
-> +	  # cat ctrl1/kmode_cpus
-> +	  f
-> +	  # cat ctrl1/kmode_cpus_list
-> +	  0-3
-> +
-> +"kmode_cpus_list":
-> +	Just like "kmode_cpus", only using ranges of CPUs instead of bitmasks.
-> +	Writable with the same semantics and restrictions as "kmode_cpus".
-> +
->   
->   When control is enabled all CTRL_MON groups will also contain:
->   
-> diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-> index b1918bf6beec..d28b0bf6845a 100644
-> --- a/fs/resctrl/rdtgroup.c
-> +++ b/fs/resctrl/rdtgroup.c
-> @@ -457,6 +457,108 @@ static void resctrl_configure_kmode_global(const struct cpumask *mask,
->   					    enable);
->   }
->   
-> +/**
-> + * kmode_cpus_write() - Set the CPUs on which the kernel mode is enabled
-> + * @rdtgrp:	Resctrl group backing the active kernel mode.
-> + * @newmask:	New CPUs on which the kernel mode is enabled.
-> + * @tmpmask:	Caller-allocated scratch cpumask used to compute the
-> + *		incremental enable/disable deltas.
-> + *
-> + * Enable the kernel mode on CPUs added to the mask and disable it on
-> + * CPUs removed from the mask.
-> + */
-> +static void kmode_cpus_write(struct rdtgroup *rdtgrp,
-> +			     cpumask_var_t newmask, cpumask_var_t tmpmask)
-> +{
-> +	/* CPUs dropped from the mask: old & ~newmask. */
-> +	cpumask_andnot(tmpmask, &resctrl_kmode.cpu_mask, newmask);
-> +	if (!cpumask_empty(tmpmask))
-> +		resctrl_configure_kmode_global(tmpmask, rdtgrp, false);
-> +
-> +	/* CPUs newly added: newmask & ~old. */
-> +	cpumask_andnot(tmpmask, newmask, &resctrl_kmode.cpu_mask);
-> +	if (!cpumask_empty(tmpmask))
-> +		resctrl_configure_kmode_global(tmpmask, rdtgrp, true);
-> +
-> +	cpumask_copy(&resctrl_kmode.cpu_mask, newmask);
-> +}
-> +
-> +/**
-> + * rdtgroup_kmode_cpus_write() - Write kmode_cpus or kmode_cpus_list
-> + * @of: kernfs open file
-> + * @buf: CPU bitmask or list from userspace
-> + * @nbytes: length of @buf
-> + * @off: unused
-> + *
-> + * Set the CPUs on which the kernel mode backed by this group is enabled.
-> + *
-> + * Return: @nbytes on success, negative errno on error.
-> + */
-> +static ssize_t rdtgroup_kmode_cpus_write(struct kernfs_open_file *of,
-> +					 char *buf, size_t nbytes, loff_t off)
-> +{
-> +	cpumask_var_t tmpmask = CPUMASK_VAR_NULL, newmask = CPUMASK_VAR_NULL;
-> +	struct rdtgroup *rdtgrp;
-> +	int ret;
-> +
-> +	rdtgrp = rdtgroup_kn_lock_live(of->kn);
-> +	if (!rdtgrp) {
-> +		ret = -ENOENT;
-> +		goto out_unlock;
-> +	}
-> +
-> +	if (!buf) {
-> +		rdt_last_cmd_printf("%s: Invalid input\n",
-> +				    is_cpu_list(of) ? "kmode_cpus_list" :
-> +						      "kmode_cpus");
-> +		ret = -EINVAL;
-> +		goto out_unlock;
-> +	}
-> +
-> +	if (!zalloc_cpumask_var(&tmpmask, GFP_KERNEL) ||
-> +	    !zalloc_cpumask_var(&newmask, GFP_KERNEL)) {
-> +		rdt_last_cmd_printf("%s: Kernel allocation failure\n",
-> +				    is_cpu_list(of) ? "kmode_cpus_list" :
-> +						      "kmode_cpus");
-> +		ret = -ENOMEM;
-> +		goto out_free;
-> +	}
-> +
-> +	if (!rdtgroup_backs_kmode_global(rdtgrp)) {
-> +		rdt_last_cmd_puts("Group is not backing the global_enable_per_cpu kernel mode\n");
-> +		ret = -EINVAL;
-> +		goto out_free;
-> +	}
-> +
-> +	if (is_cpu_list(of))
-> +		ret = cpulist_parse(buf, newmask);
-> +	else
-> +		ret = cpumask_parse(buf, newmask);
-> +
-> +	if (ret) {
-> +		rdt_last_cmd_puts("Bad CPU list/mask\n");
-> +		goto out_free;
-> +	}
-> +
-> +	/* The kernel mode is only enabled on online CPUs. */
-> +	cpumask_andnot(tmpmask, newmask, cpu_online_mask);
-> +	if (!cpumask_empty(tmpmask)) {
-> +		rdt_last_cmd_puts("Can only assign online CPUs\n");
-> +		ret = -EINVAL;
-> +		goto out_free;
-> +	}
-> +
-> +	kmode_cpus_write(rdtgrp, newmask, tmpmask);
-> +
-> +out_free:
-> +	free_cpumask_var(tmpmask);
-> +	free_cpumask_var(newmask);
-> +out_unlock:
-> +	rdtgroup_kn_unlock(of->kn);
-> +
-> +	return ret ?: nbytes;
-> +}
-> +
->   /*
->    * resctrl_reset_kmode_global() - Reset the kernel mode configuration of CPUs
->    * @mask:	CPUs to reset.
-> @@ -2738,17 +2840,19 @@ static struct rftype res_common_files[] = {
->   	},
->   	{
->   		.name		= "kmode_cpus",
-> -		.mode		= 0444,
-> +		.mode		= 0644,
->   		.hidden		= true,
->   		.kf_ops		= &rdtgroup_kf_single_ops,
-> +		.write		= rdtgroup_kmode_cpus_write,
->   		.seq_show	= rdtgroup_kmode_cpus_show,
->   		.fflags		= RFTYPE_BASE,
->   	},
->   	{
->   		.name		= "kmode_cpus_list",
-> -		.mode		= 0444,
-> +		.mode		= 0644,
->   		.hidden		= true,
->   		.kf_ops		= &rdtgroup_kf_single_ops,
-> +		.write		= rdtgroup_kmode_cpus_write,
->   		.seq_show	= rdtgroup_kmode_cpus_show,
->   		.flags		= RFTYPE_FLAGS_CPUS_LIST,
->   		.fflags		= RFTYPE_BASE,
+> Does the spec clearly mandate that each component UUID shows up at most
+> once?
 
-Sashiko reported:
-https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=19
+I cannot find an implicit requirement for that, but the word "unique" in 
+UUID, and the fact that the other properties do not provide any way to 
+clearly identify a component otherwise makes this a given for me.
+I can try to get this clarified, and ideally a sentence to that effect 
+added, but cannot say how quickly this would happen.
 
-commit 3c2e16148e2e7572834b8ede7b5c1bef31814742
-Author: Babu Moger <babu.moger@amd.com>
+Cheers,
+Andre
 
-fs/resctrl: Allow userspace to write kmode_cpus/kmode_cpus_list
+> I know it's "obvious", but people WILL get this sort of thing wrong
+> unless it's in black-and-white in the spec.
 
-This commit adds write support for the kmode_cpus and kmode_cpus_list
-files in resctrl so userspace can change which online CPUs have the
-global_enable_per_cpu kernel mode enabled, and documents the interface.
 
- > diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
- > index b1918bf6beecc..d28b0bf6845a4 100644
- > --- a/fs/resctrl/rdtgroup.c
- > +++ b/fs/resctrl/rdtgroup.c
- > @@ -457,6 +457,108 @@ static void 
-resctrl_configure_kmode_global(const struct cpumask *mask,
-
-[ ... ]
-
- > +	if (!zalloc_cpumask_var(&tmpmask, GFP_KERNEL) ||
- > +	    !zalloc_cpumask_var(&newmask, GFP_KERNEL)) {
- > +		rdt_last_cmd_printf("%s: Kernel allocation failure\n",
- > +				    is_cpu_list(of) ? "kmode_cpus_list" :
- > +						      "kmode_cpus");
- > +		ret = -ENOMEM;
- > +		goto out_free;
- > +	}
- > +
- > +	if (!rdtgroup_backs_kmode_global(rdtgrp)) {
- > +		rdt_last_cmd_puts("Group is not backing the global_enable_per_cpu 
-kernel mode\n");
- > +		ret = -EINVAL;
- > +		goto out_free;
- > +	}
-
-Should this return -ENOENT instead of -EINVAL when the group no longer
-backs global_enable_per_cpu?
-
-rdtgroup_kmode_cpus_show() returns -ENOENT for the same check and
-last_cmd_status message, matching open() on a hidden file and writes to 
-a deleted group.  Returning -EINVAL conflates a deactivated backing 
-group with malformed CPU mask input.
-
-Checking rdtgroup_backs_kmode_global() before allocating tmpmask and
-newmask would also avoid unnecessary allocations on that path.
-
-=====================================================================
-
-Will move the following check before the cpumask allocations.
-Also return -ENOENT.
-
-rdtgroup_kmode_cpus_write() (
-...
-
-if (!rdtgroup_backs_kmode_global(rdtgrp)) {
-	rdt_last_cmd_puts("Group is not backing the global_enable_per_cpu 
-kernel mode\n");
-		ret = -ENOENT;
-		goto out_unlock;
-  	}
-
-}
-
-==================================================================
-
-[ ... ]
-
- > +	kmode_cpus_write(rdtgrp, newmask, tmpmask);
-
-Can this path program hardware with a freed RMID and leave
-resctrl_kmode.rdtgrp dangling if rdtgrp is in a pseudo-locked mode?
-
-resctrl_kmode_global_validate() only checks rdtgrp->mode !=
-RDT_MODE_SHAREABLE when !ctrl_inherit, so a CTRL_MON group in
-RDT_MODE_PSEUDO_LOCKSETUP or RDT_MODE_PSEUDO_LOCKED can back
-global_enable_per_cpu with ctrl=inherit;mon=assign.
-
-rdtgroup_locksetup_enter() frees that group's RMID via free_rmid(), so
-kmode_cpus_write() -> resctrl_configure_kmode_global() configures 
-hardware with a freed rdtgrp->mon.rmid.
-
-When the group is later removed, rdtgroup_rmdir() calls
-rdtgroup_ctrl_remove() instead of rdtgroup_rmdir_ctrl(), bypassing
-rdtgroup_kmode_global_deactivate().  This frees rdtgrp while
-resctrl_kmode.rdtgrp still points to it, causing a use-after-free.
-
-Rejecting RDT_MODE_PSEUDO_LOCKSETUP and RDT_MODE_PSEUDO_LOCKED in
-resctrl_kmode_global_validate() regardless of ctrl_inherit would prevent
-both issues.
-======================================================================
-
-Again, rejecting the RDT_MODE_PSEUDO_LOCKSETUP and
-RDT_MODE_PSEUDO_LOCKED group unconditionally (before the ctrl_inherit
-check), should resolve this issue (Patch 16 in 
-resctrl_kmode_global_validate()).
-
-Thanks
-Babu
 
