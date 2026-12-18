@@ -2,53 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9870606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD653606A331
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:55:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hs7gbz9A;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NFALtgOX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v88EOk82;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HUeYzo9o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e/690bgeIoGdWQRqNX+tRYu4E3wlp/ERRnKW8e7HYLU=; b=Hs7gbz9AFLfF6D
-	4sAR4MGu6B34yPPZ6+qpCprGJG4Xw0UakKHdksz439jCxS1jeJG2piB06pjDW2/uMuU/t32vmxQPc
-	v1K/K4kLv79ZvscnPuW7inHbSnYHDZ1su/bC5kLGQxQcs3RCRSUy9UHlhO6DR7S4gK+DpNmFgJeyj
-	MOHFm9gnxKKUmyChrf6C5zL2DeLjAa+Dn3DZD9c46zvJNAr36FgIumzuxQkLql/jTAqVEGCx0b+tt
-	Zq2eVdi8WMa+s08/0sLhHR1XLS4T3pwIrGOL5MuH5YVt6vizLO+l/KEKkpKSdRGAcYYqn+n8rWoht
-	EOFyZZzfeCmmdQlEoNlw==;
+	List-Owner; bh=G0IGDANGwmc2Aito2pTa6vgHPI4JgYYWbWTZR3+zS94=; b=v88EOk82sQLuMD
+	uAWmpj4J0VTxCrn/1NdprPQfM2T7aUTZGtwdlWlKLawpJJIQUWMzbweU0SwsK8EeiIw+AErGwo8Oq
+	tStQt9SocnixLaqtMgpK84P0O3L3IF+/6F4GiN34QJN6siKxfjvXNLsu+9FFYhDXQoyW6+mXj6HBa
+	PhMzHTKyogpQNfX13VR2UYgI4ca0fkFTqoC7Kh60x7Gr3UVYrspMWQwZ8xOsL4waUFP6omEJViYCV
+	L/mjLNG0TwrzZ9Z7dkI8C1l5Q06q8xjwQLk9REszXs47xMqxLF3Ao6XqWFhCe6Qg+GMYMk53o37L+
+	BGOIl57nqSkyFjJnsdBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZMO-00000002pUF-0MIX;
-	Fri, 18 Dec 2026 14:55:04 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeZMN-00000002pRy-0NIW;
+	Fri, 18 Dec 2026 14:55:03 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZMM-00000002pR2-12dM
+	id 1xeZML-00000002pQg-39gZ
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 14:55:02 +0000
+	Fri, 18 Dec 2026 14:55:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 42A3C628C1;
-	Fri, 18 Dec 2026 14:55:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E84691F00AEA;
+	by sea.source.kernel.org (Postfix) with ESMTP id C39734091D;
+	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A57C71F000DD;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797605701;
-	bh=e/690bgeIoGdWQRqNX+tRYu4E3wlp/ERRnKW8e7HYLU=;
+	s=k20260515; t=1797605700;
+	bh=G0IGDANGwmc2Aito2pTa6vgHPI4JgYYWbWTZR3+zS94=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NFALtgOXJikrPBtA3Ukx6syO7IEnz0Dc5uGK5z6/cbZ4WNkJ9KzjhEVJRbLEAJ8F4
-	 lWlmF5SQxstcmVz+vFnzgv2Dbn9judU+79BIpJEDC8DlaxFXBxIx8SwaAkBPpJAunC
-	 or5JJnmxxurPIQaS35iMwdRegm9i0wz/7R+aX9tdhDPyxwyYZSIIzdVHsl0T2qNxMd
-	 h04MzEGwQhzLlXkf/Q9rRFhv18ccN/uFs74RmQ4Tu5r1ecka6TcT0FN6MCglGxBwA9
-	 dR7qm6S/IVcYMJ5hnlIlMAeEFinrlZq9ibi1dK94IU+DSGBa1iujs/n5G6B9Y7zIZm
-	 GVbhlswFIlvwg==
+	b=HUeYzo9ob+Ghz65Jicae7O6DBeDSTvZnhBlP+LHhKEXpjzy4C4WlkN+fIBEcAKwKo
+	 uVkBUBlNLdRcBnkznt2xK/fMcKtxrpdko5bzNfrI187Ple/6BqtHblEZPdb2J9r+KE
+	 +S8gaW8VcvOO+hAta2+gWJGHJtay0VZ3Vsan6tStJ3w5RPg7er4VUOtIQlPN36L0WJ
+	 HWbhch9CmRMTDEJWo2w6wc+mATpeHSQMw5WbpOu6sPqBEaFasum22L84nn0f32gSqy
+	 VHBKYV2E99Tw0In2Doqmgv2sDOXvo5sfOnjxpeBp0glh4/qJ3OcbXOhWXkm9pshyhI
+	 irYecQZpBj3KA==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xeZMJ-0000000DBAg-0jna;
-	Fri, 18 Dec 2026 14:54:59 +0000
+	id 1xeZMI-0000000DBAg-39dU;
+	Fri, 18 Dec 2026 14:54:58 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
@@ -61,9 +61,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Sascha Bischoff <sascha.bischoff@arm.com>,
 	Jia He <justin.he@arm.com>
-Subject: [PATCH 6/8] KVM: arm64: Use KVM_REQ_UNBLOCK as WFI exit method
-Date: Fri, 18 Dec 2026 14:54:52 +0000
-Message-ID: <20261218145455.3631025-7-maz@kernel.org>
+Subject: [PATCH 4/8] KVM: arm64: vgic: use a common KVM_REQ_RELOAD_GIC request
+Date: Fri, 18 Dec 2026 14:54:50 +0000
+Message-ID: <20261218145455.3631025-5-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
@@ -92,88 +92,106 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sascha Bischoff <sascha.bischoff@arm.com>
+THere is no reason to use two different requests for reloading GICv4
+and GICv5: the two are mutually exclusive on a given system, and it
+makes some sense to have a common infrastructure for simialr needs.
 
-The common halt loop consumes KVM_REQ_UNBLOCK when a vCPU is blocked.
-The request can also arrive after a vCPU has left the halt loop, or
-while it is running. In those cases arm64 leaves the request pending,
-so each pass through the run loop finds work that it cannot clear.
+Kill KVM_REQ_RELOAD_GICv5, rename KVM_REQ_RELOAD_GICv4 to RELOAD_GIC,
+and use that everywhere.
 
-Consume KVM_REQ_UNBLOCK in the normal arm64 request path as well. The
-halt loop still consumes it when the vCPU is blocked, while a running
-vCPU can now make progress after receiving the request.
-
-This can be further used to guarantee that we wake-up from WFI when
-is it necessary to reload the state after enabling the vgic.
-
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/kvm/arm.c       |  3 +++
- arch/arm64/kvm/vgic/vgic.c | 23 +++++++++++++++++++++++
- arch/arm64/kvm/vgic/vgic.h |  1 +
- 3 files changed, 27 insertions(+)
+ arch/arm64/include/asm/kvm_host.h  |  3 +--
+ arch/arm64/kvm/arm.c               | 25 +++++++++++++------------
+ arch/arm64/kvm/vgic/vgic-irs-v5.c  |  3 +--
+ arch/arm64/kvm/vgic/vgic-mmio-v3.c |  2 +-
+ 4 files changed, 16 insertions(+), 17 deletions(-)
 
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index 9e5a717188679..468cc2427c2f2 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -53,7 +53,7 @@
+ #define KVM_REQ_IRQ_PENDING		KVM_ARCH_REQ(1)
+ #define KVM_REQ_VCPU_RESET		KVM_ARCH_REQ(2)
+ #define KVM_REQ_RECORD_STEAL		KVM_ARCH_REQ(3)
+-#define KVM_REQ_RELOAD_GICv4		KVM_ARCH_REQ(4)
++#define KVM_REQ_RELOAD_GIC		KVM_ARCH_REQ(4)
+ #define KVM_REQ_RELOAD_PMU		KVM_ARCH_REQ(5)
+ #define KVM_REQ_SUSPEND			KVM_ARCH_REQ(6)
+ #define KVM_REQ_RESYNC_PMU_EL0		KVM_ARCH_REQ(7)
+@@ -61,7 +61,6 @@
+ #define KVM_REQ_GUEST_HYP_IRQ_PENDING	KVM_ARCH_REQ(9)
+ #define KVM_REQ_MAP_L1_VNCR_EL2		KVM_ARCH_REQ(10)
+ #define KVM_REQ_VGIC_PROCESS_UPDATE	KVM_ARCH_REQ(11)
+-#define KVM_REQ_RELOAD_GICv5		KVM_ARCH_REQ(12)
+ 
+ /* Bit indices for kvm_arch::flags */
+ enum {
 diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
-index ad3a22eee2046..b33e9ef0e862a 100644
+index b46af9cb35ab4..ad3a22eee2046 100644
 --- a/arch/arm64/kvm/arm.c
 +++ b/arch/arm64/kvm/arm.c
-@@ -1264,6 +1264,9 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
- 		if (kvm_test_request(KVM_REQ_VM_DEAD, vcpu))
- 			return -EIO;
+@@ -1283,19 +1283,20 @@ static int check_vcpu_requests(struct kvm_vcpu *vcpu)
+ 		if (kvm_check_request(KVM_REQ_RECORD_STEAL, vcpu))
+ 			kvm_update_stolen_time(vcpu);
  
-+		/* The halt path consumes this when blocked. Clear it otherwise. */
-+		kvm_check_request(KVM_REQ_UNBLOCK, vcpu);
-+
- 		if (kvm_check_request(KVM_REQ_SLEEP, vcpu))
- 			kvm_vcpu_sleep(vcpu);
+-		if (kvm_check_request(KVM_REQ_RELOAD_GICv4, vcpu)) {
+-			/* The distributor enable bits were changed */
++		if (kvm_check_request(KVM_REQ_RELOAD_GIC, vcpu)) {
++			/* The distributor/IRS enable bits were changed */
+ 			preempt_disable();
+-			vgic_v4_put(vcpu);
+-			vgic_v4_load(vcpu);
+-			preempt_enable();
+-		}
+-
+-		if (kvm_check_request(KVM_REQ_RELOAD_GICv5, vcpu)) {
+-			/* The IRS enable bit was changed */
+-			preempt_disable();
+-			vgic_v5_put(vcpu);
+-			vgic_v5_load(vcpu);
++			switch (vcpu->kvm->arch.vgic.vgic_model) {
++			case KVM_DEV_TYPE_ARM_VGIC_V3:
++				vgic_v4_put(vcpu);
++				vgic_v4_load(vcpu);
++				break;
++			case KVM_DEV_TYPE_ARM_VGIC_V5:
++				vgic_v5_put(vcpu);
++				vgic_v5_load(vcpu);
++				break;
++			default:
++			}
+ 			preempt_enable();
+ 		}
  
-diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
-index 39042f0878791..a234bb2fc3f23 100644
---- a/arch/arm64/kvm/vgic/vgic.c
-+++ b/arch/arm64/kvm/vgic/vgic.c
-@@ -1274,6 +1274,29 @@ void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
- 	}
- }
+diff --git a/arch/arm64/kvm/vgic/vgic-irs-v5.c b/arch/arm64/kvm/vgic/vgic-irs-v5.c
+index f73349c02656c..c3ad009db85b2 100644
+--- a/arch/arm64/kvm/vgic/vgic-irs-v5.c
++++ b/arch/arm64/kvm/vgic/vgic-irs-v5.c
+@@ -186,8 +186,7 @@ static void vgic_v5_mmio_write_irs_misc(struct kvm_vcpu *vcpu, gpa_t addr,
  
-+void __vgic_reload(struct kvm *kvm)
-+{
-+	const struct vgic_dist *vgic = &kvm->arch.vgic;
-+	unsigned int request = KVM_REQ_RELOAD_GIC;
-+
-+	/*
-+	 * On enable, queue reload without a kick, then broadcast UNBLOCK
-+	 * once so WFI'd vCPUs leave the halt loop before reloading.  On
-+	 * disable, reload alone is sufficient.
-+	 */
-+	if (vgic->enabled) {
-+		struct kvm_vcpu *vcpu;
-+		unsigned long i;
-+
-+		kvm_for_each_vcpu(i, vcpu, kvm)
-+			kvm_make_request(KVM_REQ_RELOAD_GIC, vcpu);
-+
-+		request = KVM_REQ_UNBLOCK;
-+	}
-+
-+	kvm_make_all_cpus_request(kvm, request);
-+}
-+
- int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu)
- {
- 	struct vgic_cpu *vgic_cpu = &vcpu->arch.vgic_cpu;
-diff --git a/arch/arm64/kvm/vgic/vgic.h b/arch/arm64/kvm/vgic/vgic.h
-index 4668c2aaafb63..093a51ea50b25 100644
---- a/arch/arm64/kvm/vgic/vgic.h
-+++ b/arch/arm64/kvm/vgic/vgic.h
-@@ -539,6 +539,7 @@ void vgic_its_debug_destroy(struct kvm_device *dev);
+ 			/* Reload other vCPUs on an edge */
+ 			if (was_enabled != !!(val & GICV5_IRS_CR0_IRSEN))
+-				kvm_make_all_cpus_request(vcpu->kvm,
+-							  KVM_REQ_RELOAD_GICv5);
++				kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_RELOAD_GIC);
+ 		}
+ 		return;
+ 	case GICV5_IRS_CR1:
+diff --git a/arch/arm64/kvm/vgic/vgic-mmio-v3.c b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+index 02292f8e0b431..a3ab7090159fc 100644
+--- a/arch/arm64/kvm/vgic/vgic-mmio-v3.c
++++ b/arch/arm64/kvm/vgic/vgic-mmio-v3.c
+@@ -154,7 +154,7 @@ static void vgic_mmio_write_v3_misc(struct kvm_vcpu *vcpu,
  
- void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi);
- void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi);
-+void __vgic_reload(struct kvm *kvm);
+ 		if (vgic_supports_direct_sgis(vcpu->kvm) &&
+ 		    was_enabled != dist->enabled)
+-			kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_RELOAD_GICv4);
++			kvm_make_all_cpus_request(vcpu->kvm, KVM_REQ_RELOAD_GIC);
+ 		else if (!was_enabled && dist->enabled)
+ 			vgic_kick_vcpus(vcpu->kvm);
  
- #define kvm_vgic_load(v)	__vgic_load(v, false);
- #define kvm_vgic_put(v)		__vgic_put(v, false);
 -- 
 2.47.3
 
