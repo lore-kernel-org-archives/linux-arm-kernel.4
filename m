@@ -2,112 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35DD4606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:39:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 504F3606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:41:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QG15rURf;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=pp7OKhUJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VXF8mKJG;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=u9AC+VIq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=; b=QG15rURfPk671s
-	1FQhciVlsHOzgpuTkRZ81Sr/xHsVT8cKFaQxuenO5PiVSRg01B5ut5RNihiJhJOuK4S4YAcVqU67/
-	lMTordO8JsOrhsbBUCbh23oFmVFRPh9ILjt6bhRApZ9NBY4isQYwW/WVQ3r/AyklKkry16lIMllPr
-	6+1Yn3PGuBiF+XDH9mNd6ssQbsPYXe511PggUqs3mhvHE+RXkVviB9jQt7RUouhfnm3vKpXE0kCdt
-	41TNStQJXN8Yzo2phb2bbn/1kGYefuE3yAF10cv3i/87HEawECps33GO5nXJoWEOoffi5SiHJxPLo
-	8c+3vySydrq/dnXY4dSg==;
+	List-Owner; bh=FtUq7MWReh2Ah2zM/NDsZ5pNFSdq49fiRx/w2Hvt9K4=; b=VXF8mKJGnaLZTD
+	CDjxLllScrFXl+kTpHsdl8YBKyL+T5ZfxRh+UYkdoPVxAfW11gontjych/7XWGSvzANIwCz7NXWhD
+	QaRmmtGBQEfdJuvUIn1KIsRkvCu/qWwLsEGuL15w9DastCsDuTu56uqtkNXXaSCCzZ8Fbk5WCkty/
+	ekQ/Oow/FKY5Dt5pnZgfoKzlTw3NnjRjnAc9YIgXVHYynz5T5cvrNV6KjM9vRl9Mdktbsv8co2PYs
+	MeRCKpbCOr11ntVFRqkyNSuzfr8MUv36W6ILRZCnBCKmINVb3ssszAQERkH/TeS8MNAc2cDI/8rSb
+	jEELs7yvPaSCVpznNoEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUQf-00000001ruE-0mbQ;
-	Fri, 18 Dec 2026 09:39:09 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUQQ-00000001rsC-3WVb
+	id 1xeUSy-00000001sHo-3nrw;
+	Fri, 18 Dec 2026 09:41:32 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeUSt-00000001sHM-3zUp
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 09:39:01 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd86ee2b3cso12824115e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 01:38:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797586733; x=1798191533; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-        b=pp7OKhUJdLDLMdD8zUbcfLHR3DiZKfI+X5DyNXjrRFh/ql4OyGS/4SYrzFgSEe94bm
-         sUxwyg1XBMt6i5oCcjInIQYMrNkN377zYHJQvztw696rsEOpF8y5iNmCK0qGX98pMhqd
-         rR0Mo+zVMG3dd4ph12TWwv03ntzhCZ2DpTwUZYi0C5iHAz/7vhLH+xkuJr3tUA9OkdeP
-         I5E5Ejr+6083/W4nvF25JacxVa1zMQZRFWHJccF7ErVugBCJrb/6UKwfx7YiesyRkeeY
-         Wf9J5yTdmwsLZYzjeC1BmP6GOYmxUhDkJqARRA0YYOAtPmhEOPOApco/FIyCLfvEwhWh
-         8tnw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797586733; x=1798191533;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5eBLxkJEqt6RQlx/cO2I4dk5Y7916rS0SdiMzGBndpA=;
-        b=Dou6ji+K45ZOXGNobiYjzZvYJq8dChlPycBPrjBKmwC2yQ1ieZScjjtOf7Skifs2ks
-         bw3EbkXLFIRPxkfG+cYgO0bpqqMuHOJvrupr16Ti01c0GY3fGuasooq+OKrq6tFWbGee
-         vcRa1hxCxc8OXJ6FBxidSf/HPldMAkWFD8M2/d93+2JUV6LeK0yxZ0J8qxjy4hPsgU/k
-         JTZ0wkFTT31OxQD9qpq37bqKrC5eXV8IrN6lqnpFGBU7WfXWractf8Lp3ijgJGd1Pyl0
-         QUo5Szy85dgS/vkOZLOmDMDgrEDzVEsxLxWzeq+DfPLDrXqoUtQdR/BEU+ZU3hP9YzWf
-         4ANA==
-X-Forwarded-Encrypted: i=1; AL+hErErJ5er27KovpDE7uhRKFfUcWfBaqeIggFwT26i4Qrj2ZgrQPUcqzr0xmhRUKHkXoBegR0dZMaQbngzHSnLBKuD@lists.infradead.org
-X-Gm-Message-State: AB4q+uEsExt1wpgyT9fNDN+VsRRX1Bdstnn+MVUBWZwQufSiVO2CxwBV
-	RuEOdmEgwUjXqD9eopdjzfio4ATtxowjW8g1WG5pfy3i+nFRZY/X+/H5tNhkcITCbgw=
-X-Gm-Gg: AZFdTZf2ijccA6UFBABB7Tc6wxZ0P5UmprU1g2nxs0RL2GEmI/77dogFgmO4S/6ht8+
-	oXVeAuj2vaFOps23wDFkf/bT57YNyv1JO5He500vzuetFAum/giHagv2D24wzvrEI4jjb9saUaZ
-	/61qdVHfxhH3uTIln0XjHiYlHnCK6UF8o1CxGhGAmLMobYPG4qU0fsO5WtTIwiM5pHmSVhY0Zdg
-	+fp7dI1wq3h36EGAsHKR7BGj9pPMD25lOAU9ne2VxgORLv+JpHGH+RbYBxAY0wtD975UE4wIFbv
-	0GEmKDMbN75YIhpTqCHzk8xv0GKSW9JXjKppfhCOvjGS/siBC+vEvWIQ9bA/4TePas137ZS3mAG
-	WKIpBuqIPGn3fyVRXpx2OMwN58f25DX+KxKao9yxFqDTO0RZL19gzs04z1IGGq4pezfjB/FSNOi
-	kv2nvfx3xnC5JhT1aIFFxk29gOlflQcQIhC7hppM7xtJWMSa47Mwmky/rq94C7oUcqwQENjUoL9
-	wWY/Dji1iMoQZPmvwsyl5eTJRL/5CHPxVhiknSfeTAZoNlbQz1Ak3YbM+ztGMMtJ7Iv7JFRRtUI
-	xvKZWQdR/WHYI6rjSGGKLZyo7k5rfD/A02nhcH+lrzmpYD1kEV8ZvKyFqP8L
-X-Received: by 2002:a05:600c:83c8:b0:4bd:83a7:2ff4 with SMTP id 5b1f17b1804b1-4bd9e0efe8emr75484255e9.11.1797586732792;
-        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8c775a68sm282535875e9.9.2026.12.18.01.38.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 01:38:52 -0800 (PST)
-Message-ID: <ac7bddf8-e57c-4e2a-a4e5-0d7db5906520@linaro.org>
-Date: Fri, 18 Dec 2026 11:38:50 +0200
+	Fri, 18 Dec 2026 09:41:30 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B1AC7143D;
+	Fri, 18 Dec 2026 01:41:23 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.81.85])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0FFC73F632;
+	Fri, 18 Dec 2026 01:41:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797586886; bh=MElMjVr7vvgml1359Cq612TdTwkB6bAJdx0KoU8HkUI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=u9AC+VIqivC7F1CkbAgpDR+L6DImmeg8TE8LajmvASIXFRVZxpM04xNkc8NvbZQiH
+	 AporG65Umc0IiKyGe6LZHA3LH3SciXFXEEZcwmUyAzk+4z/Wsc+xB4PuulmQP8cHMQ
+	 w4yn4aQoCD194Yw3WMQgpV7+u2JUPLA8klnQ0aLI=
+Message-ID: <ce804404-6f9b-400c-b959-801a627ff52c@arm.com>
+Date: Fri, 18 Dec 2026 09:41:23 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 7/7] thermal/drivers/samsung: acpm-tmu: honour low if
- unpolled
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH] arm_mpam: Clean up monitor after CSU NRDY probe
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>,
+ James Morse <james.morse@arm.com>
+Cc: Reinette Chatre <reinette.chatre@intel.com>,
+ Fenghua Yu <fenghuay@nvidia.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261218034814.71152-1-jiangtianfeng@linux.alibaba.com>
 Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-7-46402d9fa4d8@linaro.org>
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <20261218034814.71152-1-jiangtianfeng@linux.alibaba.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_013859_360334_D6AA42AD 
-X-CRM114-Status: UNSURE (   8.73  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_014128_079119_57735E20 
+X-CRM114-Status: GOOD (  24.62  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,38 +71,105 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Jiangtian,
 
-> Arm FALL[0] only if low >= 0 and the zone is not polled
-> (next.unpolled = !thermal_zone_is_polled(tz)). Store fall_low inside
-> struct acpm_tmu_hw_state (-INT_MAX while parked) so the rollback path in
-> acpm_tmu_update_thresholds() keeps it synchronized with the programmed
-> hysteresis. Keep FALL[0] parked otherwise, which leaves behaviour under
-> load unchanged.
+On 18/12/2026 03:48, Jiangtian Feng wrote:
+> mpam_ris_hw_probe_csu_nrdy() selects monitor 0, changes its filter and
+> enables it to test whether NRDY is hardware managed.  The monitor is left
+> enabled with the probe filter after a successful probe, and MMIO errors
+> after the enable write can also return without cleanup.
+> 
+> A later real read can otherwise encounter the leftover configuration and
+> NRDY state instead of starting from a clean monitor configuration.
 
-With the rollback gone (see my reply to the previous patch), I'd
-update sensor->hw from next even when an IPC fails. The core has
-already recorded the new window by then, and the IRQ filter should
-compare against it: otherwise a failed set_interrupt_enable() after
-FALL[0] was armed leaves fall_low at -INT_MAX in the cache, and the
-cooling that FALL[0] then reports gets dropped.
+I don't see any real problem. If the mpam_read/write_monsel_reg() calls fail then a problem has happened in the MPAM-Fb
+transport and MPAM will be in the process of being disabled and so worrying about the state we're leaving a monitor in
+seems mute as we likely can't even change its state anymore. Am I missing something?
 
-> - Earlier next-20261202 draft with counters added: 5 of 5 cool-downs
->   restored the window 1 K below FALL[0], and user-space thresholds gave
->   12-16 TMU interrupts/s while the zone stayed at 44-46 °C (1079 of
->   1090 were dropped FALL[0]), each costing one READ_TEMP.
-Correctness beats silence :). It's probably acceptable. An alternative
-is to have a driver "soft poll". While unpolled with low >= 0, a delayed
-worker calls thermal_zone_device_update() every P ms instead of arming
-FALL[0]. Do you think it is worth it?
+Thanks,
 
-Cheers,
-ta
+Ben
+
+> 
+> Clear the filter and disable the monitor on every exit after the enable
+> write.  Preserve the original MMIO error or the hardware-managed result.
+> Also clarify that only hardware-managed NRDY requires the firmware timeout.
+> 
+> Qoder, an AI coding assistant, helped identify and validate the probe
+> cleanup.  The source-derived checks are not runtime or hardware validation.
+> Cleanup is best-effort and preserves any original MMIO error.
+> 
+> Fixes: ccad6001be5c38426ccf45790c411467ad3c03c6 ("arm_mpam: Improve check for whether or not NRDY is hardware managed")
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>  drivers/resctrl/mpam_devices.c | 24 +++++++++++++++---------
+>  1 file changed, 15 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+> index 27abf60f4d67..61f2e853c55e 100644
+> --- a/drivers/resctrl/mpam_devices.c
+> +++ b/drivers/resctrl/mpam_devices.c
+> @@ -928,29 +928,35 @@ static int mpam_ris_hw_probe_csu_nrdy(struct mpam_msc_ris *ris)
+>  		return ret;
+>  	ret = mpam_write_monsel_reg(msc, CFG_CSU_CTL, ctl_val);
+>  	if (ret)
+> -		return ret;
+> +		goto out_cleanup;
+>  
+>  	ret = _mpam_write_monsel_reg(msc, MSMON_CSU, MSMON___NRDY);
+>  	if (ret)
+> -		return ret;
+> +		goto out_cleanup;
+>  	ret = _mpam_read_monsel_reg(msc, MSMON_CSU, &now);
+>  	if (ret)
+> -		return ret;
+> +		goto out_cleanup;
+>  	can_set = now & MSMON___NRDY;
+>  
+>  	ret = _mpam_write_monsel_reg(msc, MSMON_CSU, 0);
+>  	if (ret)
+> -		return ret;
+> +		goto out_cleanup;
+>  	/* Configuration change to try and coax hardware into setting nrdy */
+>  	ret = mpam_write_monsel_reg(msc, CFG_CSU_FLT, 0x1);
+>  	if (ret)
+> -		return ret;
+> +		goto out_cleanup;
+>  	ret = _mpam_read_monsel_reg(msc, MSMON_CSU, &now);
+>  	if (ret)
+> -		return ret;
+> +		goto out_cleanup;
+>  	can_clear = !(now & MSMON___NRDY);
+> +	ret = (!can_set || !can_clear);
+> +
+> +out_cleanup:
+> +	/* Do not leave the probe monitor enabled with a stale filter. */
+> +	mpam_write_monsel_reg(msc, CFG_CSU_FLT, 0);
+> +	mpam_write_monsel_reg(msc, CFG_CSU_CTL, 0);
+>  
+> -	return (!can_set || !can_clear);
+> +	return ret;
+>  }
+>  
+>  static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+> @@ -1096,8 +1102,8 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+>  				hw_managed = err;
+>  
+>  				/*
+> -				 * Accept the missing firmware property if NRDY appears
+> -				 * un-implemented.
+> +				 * A missing NRDY timeout is an error only when
+> +				 * NRDY is hardware managed.
+>  				 */
+>  				if (fw_has_nrdy_err && hw_managed)
+>  					dev_err_once(dev, "Counters are not usable because not-ready timeout was not provided by firmware.");
+
 
