@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1539B606A31D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 06:33:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7D2606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 06:33:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JB/uRgRs;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D8xkY34G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L8K2o8Jv;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KTF89JOd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Subject:Cc:To:
@@ -14,62 +14,62 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dAxylB7x9cXdzZYHoDA452cjYY8WEPNdcylQk37+LZk=; b=JB/uRgRsG6VGhWL1YYr2ggf0Ib
-	wS/ZmcuyEU8eaWi2ydP6rUrz/ga1Ked5gJa8+qBuQKwWSgAosExMg/qgw82db1AW0bxsRl/qwDzly
-	QZEKwB52LS5Vxb4gbugkiS9FBwN6vZ4JEAx24x8Stn0t1fwJmkey7ViWqrh2K+Xw/ikj9/DTIuOjj
-	Hi0EIAYXAHtO+cFcgOIZa0Oy7Np5VCBPeLpBI+1sqeHQd4+jiXAkn9cfl3VxcmggQN6Ua+0XeFGET
-	O+DswdH5d+2aeeatf17IacoPw5V0qAwwT8amV8vyRK+R9PTS9B5AN2iRnT9fHuDg2Kwmf0KkrvMcu
-	ykVoAnaQ==;
+	bh=WcI+L4oF/jEbo2JHqtFke1C0nN3wUpfiv+Rs+nmOk9M=; b=L8K2o8JvlbxFw7gEDER9DZua+p
+	AKtf32Ff6paAwfERSlwOBmUHVdsz61KIjBcVoXQcHWWnc+qrfXF7g4PIaDMhh+Mjy6bvLIb7Rwi8W
+	MZ3IvXiCMeYLPVpGadT5tBBh4mUEIljP2fpZscpBaope5FMcwReJVW7O2CXimctA+WwT8m9lwaDAC
+	iWjikkd4Wla3VOpdh3epg+Ge9K7HTIa/Mhb+kwjeUQZ9uHVdO0W9oJ4w6PWzVozuyAaWz9VteIwSD
+	NBJc9mbZIRniurbBYSw6REsVC6v2WHzW+C8dY4+g76Kca0adMj0ZaWGKR/YwDhRXVAFrsYyQrAMke
+	Kke+jP8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRX0-00000001LRp-2wc1;
-	Fri, 18 Dec 2026 06:33:30 +0000
+	id 1xeRX9-00000001LXV-3Xnt;
+	Fri, 18 Dec 2026 06:33:39 +0000
 Received: from mgamail.intel.com ([198.175.65.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeRWx-00000001LQD-3PKY
+	id 1xeRX0-00000001LQD-0vcq
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 06:33:30 +0000
+	Fri, 18 Dec 2026 06:33:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797575608; x=1829111608;
+  t=1797575610; x=1829111610;
   h=date:from:to:cc:subject:message-id;
-  bh=dAxylB7x9cXdzZYHoDA452cjYY8WEPNdcylQk37+LZk=;
-  b=D8xkY34GW/daQ4qZKiYiR8g782bXJ/j0iUnc3okAn+RX/2jj1GN74+c0
-   pHcXGU+ODSa1Oq1JYNdpjAmuHrLZshq5NuG8/suv0vwTx5Qkn0mrf3gdx
-   Sf2+/NGykYEZCWZiFT0Hak3t+eKQPd4cUM3EJ7aa3LTwamI3kHuTJx5wg
-   j0R26+RHyowvY654S2YMVtkvkmZhrxtoSQMEpZZm3gCn5U2NJpbMiw5m5
-   G2ed9lOgjyljD/NfOi4dlmKXMNlVyPN8xnULbVzEarUiANfWXlieNp06d
-   7quxZ/hVtS4t1xX/0TqiKbTkYKgB6Pde/WJX9uGRc8tBszwkSGwq6UFPq
-   w==;
-X-CSE-ConnectionGUID: 1fOiWDnbTTK0mL3Lfwp3hQ==
-X-CSE-MsgGUID: ONh5XfTsQIekDIOpztaivA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6618546"
+  bh=WcI+L4oF/jEbo2JHqtFke1C0nN3wUpfiv+Rs+nmOk9M=;
+  b=KTF89JOdcXJKfW+B0LTIhv2LXgbOgmn97uVbaFIA7gqbs5sSb15tvZyf
+   fVReG4MmpTdUE24IjH1snPQZFQQSlaI082xyBDZRTb60QTgpkCAspcWUj
+   36oJVOdZO24O20p3xJnrFX5tDLnkn9WtX2HHhBEJebpxjfHE77AgTtgLg
+   c8RAiIDFT5/iG9uHDFZA+aaYi/j7ierfrOf4rJO93ELqvBM+Sw1h+qMc/
+   0/4eEQ/xe72w70mR5UXsGN/e2TFg+469N5tt1drQIvOOhg5ysnjSDlQ8g
+   Uk/w0wkYm/A4uAWAw/BkXagKpFF7LmBhvIKkXLYsmQK9M2aUqUUBFULiq
+   Q==;
+X-CSE-ConnectionGUID: Que+FnbpQTmEwAfaxhf8Ag==
+X-CSE-MsgGUID: chhGvh7eTsSJd4HOM5+9sw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11999"; a="6618550"
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6618546"
+   d="scan'208";a="6618550"
 Received: from fmviesa010.fm.intel.com ([10.60.135.150])
   by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 17 Dec 2026 22:33:27 -0800
-X-CSE-ConnectionGUID: wlD8YspRSjq9NhkKNP0hCA==
-X-CSE-MsgGUID: bby38xm4RYCRIweidpaBuQ==
+X-CSE-ConnectionGUID: pqEpvtGcSgmWvq60QUG0sg==
+X-CSE-MsgGUID: rCIIdMgCTTueQY3ictOYpg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="18674825"
+   d="scan'208";a="18674828"
 Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
   by fmviesa010.fm.intel.com with ESMTP; 17 Dec 2026 22:33:25 -0800
 Received: from kbuild by 3622045badba with local (Exim 4.98.2)
 	(envelope-from <lkp@intel.com>)
-	id 1xeRWs-00000000PkX-41BY;
-	Fri, 18 Dec 2026 06:33:22 +0000
-Date: Fri, 18 Dec 2026 14:32:49 +0800
+	id 1xeRWt-00000000Pke-0OFK;
+	Fri, 18 Dec 2026 06:33:23 +0000
+Date: Fri, 18 Dec 2026 14:33:14 +0800
 From: kernel test robot <lkp@intel.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
 Cc: linux-arm-kernel@lists.infradead.org, arm@kernel.org
-Subject: [soc:chleroy:fsl-driver] BUILD SUCCESS
- dad67106b0653d804241bf0f90a1a23c7cdf18ed
-Message-ID: <20261218143249.vJWawQTl-lkp@intel.com>
+Subject: [soc:pza:reset-drivers] BUILD SUCCESS
+ b2098946f4c319abf6ddbb5dea434f94cf040961
+Message-ID: <20261218143314.o1l3s2GN-lkp@intel.com>
 User-Agent: s-nail v14.9.25
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_223328_017636_656F7C98 
-X-CRM114-Status: UNSURE (   4.54  )
+X-CRM114-CacheID: sfid-20261217_223330_375158_7F8FF66D 
+X-CRM114-Status: UNSURE (   4.76  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -5.4 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -90,12 +90,12 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 X-Archived-By: <archiver.kernel.org>
 
-tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git chleroy/fsl-driver
-branch HEAD: dad67106b0653d804241bf0f90a1a23c7cdf18ed  soc: fsl: qbman: flush qm_set_memory() on Arm64 as well
+tree/branch: https://git.kernel.org/pub/scm/linux/kernel/git/soc/soc.git pza/reset-drivers
+branch HEAD: b2098946f4c319abf6ddbb5dea434f94cf040961  reset: imx8mp-audiomix: select REGMAP_MMIO
 
-elapsed time: 1715m
+elapsed time: 1710m
 
-configs tested: 1083
+configs tested: 1079
 configs skipped: 22
 
 The following configs have been built successfully.
@@ -189,7 +189,6 @@ arm                 clps711x_defconfig    clang-19
 arm                          defconfig    gcc-16.2.0
 arm                   exynos_defconfig    gcc-16.2.0
 arm                     hisi_defconfig    clang-24
-arm                imx_v4_v5_defconfig    gcc-16.2.0
 arm                imx_v6_v7_defconfig    clang-19
 arm               integrator_defconfig    clang-24
 arm               jornada720_defconfig    clang-24
@@ -246,8 +245,6 @@ arm          randconfig-r2310-20261218    gcc-11.5.0 sparse
 arm                  s3c6400_defconfig    clang-17
 arm                    sama5_defconfig    clang-24
 arm                  socfpga_defconfig    clang-24
-arm                spear13xx_defconfig    gcc-16.2.0
-arm                    stm32_defconfig    gcc-16.2.0
 arm                    u8500_defconfig    clang-17
 arm                 vexpress_defconfig    clang-24
 arm                  wpcm450_defconfig    clang-24
@@ -705,7 +702,6 @@ powerpc               arches_defconfig    gcc-16.2.0
 powerpc               cm5200_defconfig    clang-17
 powerpc                eiger_defconfig    clang-17
 powerpc                 fsp2_defconfig    clang-24
-powerpc                 fsp2_defconfig    gcc-16.2.0
 powerpc             gamecube_defconfig    gcc-16.2.0
 powerpc              kmeter1_defconfig    gcc-16.2.0
 powerpc            lite5200b_defconfig    clang-17
@@ -713,6 +709,7 @@ powerpc               mgcoge_defconfig    clang-17
 powerpc            motionpro_defconfig    gcc-16.2.0
 powerpc              mpc5200_defconfig    gcc-16.2.0
 powerpc          mpc836x_rdk_defconfig    clang-24
+powerpc           mpc885_ads_defconfig    clang-17
 powerpc           mpc885_ads_defconfig    gcc-16.2.0
 powerpc             mvme5100_defconfig    gcc-16.2.0
 powerpc              powernv_defconfig    clang-24
@@ -892,7 +889,6 @@ sh                        allmodconfig    gcc-16.2.0
 sh                         allnoconfig    clang-19
 sh                        allyesconfig    clang-24
 sh                  ap325rxa_defconfig    clang-24
-sh                  ap325rxa_defconfig    gcc-16.2.0
 sh                           defconfig    gcc-14
 sh                 dreamcast_defconfig    clang-24
 sh                 edosk7705_defconfig    gcc-16.2.0
