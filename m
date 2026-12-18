@@ -2,159 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3DC1606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:07:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1D90606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:10:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rYvrUjBZ;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Gk1zfOxg;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Jy8rh+GU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LZ5xyaCg;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zOM7xuP/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zfJcdh4Q2cRVBGm4mLrpxxFXTuzcF2FSJb3aCFZ8Lfc=; b=rYvrUjBZuMkZiQ
-	BwS5aUB7Ag0xdx9TF+mVH91yCmOPuf1dcLr8VNJzEkYrfdUyFdTAfV8bsfVDJ21yDhO/ip2NU40f1
-	VgFl7NXc+Y2C30kFhOR0do3SsN0yd+g/A4aGe/hwgA3HBAGiiPQbY81TxSVMD06ndBZQKZD57Qqy/
-	7hCUSzgpwZUAgMNHeonI+Oierx/arXCc05Tx+KSbrRXfprsnB4uLqYqJgdmmVIF9ksT2LeljeUNZr
-	WscQc9mqOtpxbY29vChpsbAYg0vvrAFpcT9ouShH3s3Ux1vlJsI2hlM5p6kQvyJz4nLfzQaOnfpln
-	qg0hTjwdFuaJxsC4N4gw==;
+	List-Owner; bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=; b=LZ5xyaCgVQoq+p
+	kZwovjFLqAH5HsX8wx6XScUS6c+WqsS5SpIIrskWAaHl2IIylraYLAr0gAsxSng3DUXxGbBXp171e
+	OJliaLcnSe+3g0pKAWJTF4tKEbdX4J/mSbxoHjECQKZ0XhjGYPeezfuhQHRCeKKV/QEdB12Yeaxk2
+	S+9tx1O79x/VpeGT8xz9jvZXRLlfXhhG5lCI9TY3NlTy0PWWrJOWaf2xyBrGEnwYoZS3ulcKdWrZi
+	3YyxcL9FigZ081yNBwQd2D1b3b5oOHpTBADdBBBo4urz/o2LV7zI5DOYxQPoakg8EvUKcSf+rARoZ
+	LQRkwD81F865Tb6V6exg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUrk-00000001xux-3C02;
-	Fri, 18 Dec 2026 10:07:08 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xeUv4-00000001yqW-3sFp;
+	Fri, 18 Dec 2026 10:10:35 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUqz-00000001xXN-46aU
+	id 1xeUuz-00000001yoI-117a
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 10:06:29 +0000
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BI7PsdG1844289
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 10:06:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	zfJcdh4Q2cRVBGm4mLrpxxFXTuzcF2FSJb3aCFZ8Lfc=; b=Gk1zfOxgAPj9cRBO
-	OfW2R5mIOhQDTxkEH/13rxVAfCZlZKtLPDUeIGc7nUerCeSkSPypqggJqqYTLTFf
-	Bru/rLnFFIatkf6yi+Z1tXsbY0x1B1P+yUepOJfVC1n5z5EHYwTTAH9WwNyvPVbx
-	q7Hi+o+F/UYmakUIKABinYzVyIACGSow+S9GLA3/x0RTwgiGSwuvdT7oO0qp1KNR
-	XYLzVvQ5CBrVe+AT771scYR9yZIXQ4rvGh7vCobhtk1uTLUmVdpc5WaF45MKWUvP
-	NG2b5zUOrcMlTFEagwspKPn3HIgIAQjwNSbbh0+iyLA7K+6K7PJPxdePRmIK5WMK
-	dOzC/Q==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jmyfp0wxr-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 10:06:20 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94b08c7a969so47804485a.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 02:06:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797588380; x=1798193180; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zfJcdh4Q2cRVBGm4mLrpxxFXTuzcF2FSJb3aCFZ8Lfc=;
-        b=Jy8rh+GUhziLGPkIEThoz6a2tmGZ9uPHmJBMYCSgHpHqbHc726Jm1JqG6VjTouohEK
-         U5v5UGZzjc417j+1AP2bMvg3HiuAskEYVD8lhkEh86Bcqvv6Hpady1WwpL8ziY2GLH8u
-         S4E2MCNNU7XnlJKgxbFyvDfUhrHEiZZu0+SIeIIoYRbaetI+0Utm/Jdgxiyjux/QgMBX
-         jG6TUQBYyg43PJWvtFWLmn55Tt0qGCS6xILPqA0+WiJjm7nwFUb29O9g7VzmVXDztmOM
-         KlUm71MHwZGGjflfyt+Fq7dJz3FwO/eKfpYBHV3ByOQcPo5wPFtfS0m1Wp1g5p6lw3fa
-         OPIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797588380; x=1798193180;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zfJcdh4Q2cRVBGm4mLrpxxFXTuzcF2FSJb3aCFZ8Lfc=;
-        b=Zky6mlh2GiddJbiTBfG7hod1ENLcM4xsbrPpDP8aRFOykMxqVn+UR3UVbsTwH2ZoGS
-         l4IuiVif6rAEoVd7LyRrP6bNfM/zU3rDPC1NVqFe6bptREqJIyXp0fgfkiQ/UFERc9+w
-         CDomJfDEQ0NtGc+lK6alCwE5gs2jTiO/z69WtGaoqikkoHUWgpMz/M+sjp9t7DtUtaTs
-         fYNcm7diZ1H/oceySZeqZoiV+ICyRs9xhgEbp+GX/yiUindsn9aLN3V8yZzOv4CRClPr
-         +n4IEJ3xJZE6znovZBw6R8SuzPStOh6bcBboIjbuCOVLM5/Xn3O2zt1TaMamSmyV8VOT
-         rCZg==
-X-Forwarded-Encrypted: i=1; AL+hErE4aD1ZSn26QidwUAXuR44KAG3g7V6y4MxD+g/dQdcQNoIwPSTeprZ9ISP6XbQRWJs++T74kkf2ZA5Fzdd5ZotW@lists.infradead.org
-X-Gm-Message-State: AB4q+uHZbmKg3l4ZnpnaVcPqNNL97HSzaOXr7c5vZSY6QQoV4W7ha0LP
-	0y92qR4zQfVjDjIhjLhDuE5u7SfoFWerU9jf8lhzqUbsDRVGnwYTEeidolHCx5XWFhLwr2doNNo
-	LOZMbiI4EJcWW34UuAK+zy4PiZRQKw005Sn6Zi9+61hOjJcGYHcXUMoKnBrY+ACc9CeHJtzT5JX
-	/7dw==
-X-Gm-Gg: AZFdTZfNAc+uVEqjABvzASMeaGvfi8ZNR2SfM94uUdVUIZhSxDqCOITtPnaO0wv1YKf
-	YCF4O9yJ7AXnYx2DaIS0xvTF+HkDsRl50DglvGBmAgRodR6mOJc0/1GsEq2C4/zlM6LTW2qwNgp
-	s8PzOBuSvuB2bDRnSH53er2fROFLSZhENmz5Op1vM0iumZD0ZhdCqK63ooUSZp9yzs6q81hx5EG
-	TIMk2H8jqpAe95z1S/9Y/WAC9JlVMTRLDsafDWiX3R0FgtijPnXBBa7RevOjTK8R4Trcq6HAyt+
-	FFnMOQfYj9IQ4jeyHBcJ50r56lLi9NbVjJqTH4umO8Svzns/jMYfSWKdnWpklSXUf1UOjdPZZbr
-	cCuqpVqMibzQT8koVtiX/qEabvClTORJ4aWZ3n+ewtvKy07PyiqSUsgJ/v7tN4afY+q+QpXWsWz
-	YDBkgDnQ==
-X-Received: by 2002:a05:620a:a196:10b0:94e:6396:45 with SMTP id af79cd13be357-94f12f8619cmr781556785a.5.1797588379776;
-        Fri, 18 Dec 2026 02:06:19 -0800 (PST)
-X-Received: by 2002:a05:620a:a196:10b0:94e:6396:45 with SMTP id af79cd13be357-94f12f8619cmr781553085a.5.1797588379266;
-        Fri, 18 Dec 2026 02:06:19 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670eb4d93sm251622666b.48.2026.12.18.02.06.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 02:06:18 -0800 (PST)
-Message-ID: <5fcefaa9-a2da-4f6b-8121-4db7704099ed@oss.qualcomm.com>
-Date: Fri, 18 Dec 2026 11:06:15 +0100
+	Fri, 18 Dec 2026 10:10:33 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id A9C5F4E41A14;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 76D266054E;
+	Fri, 18 Dec 2026 10:10:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 87D9F103C1D10;
+	Fri, 18 Dec 2026 11:10:07 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797588624; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IX2IVU5cAyc5UR+kd4D9W0s60PbI5+RVTVLiypLOkJg=;
+	b=zOM7xuP/RlIKIgI6guCrE2HV7zawueUrSbp0r1OaEtPSASEhkv/+1oYMR5hpkBdwE9BC6R
+	RdVvszd7qOCx6WsdcTzmcFFHAlHhurV/V74xmNoC8KXaMWVoiOrzPUOHJfA6k6kGRU58oE
+	ibOSrqqrBnxBXMA2YYxRg+TeZzIAVH0JOTdGIZueCxhsmsc11A2zEGgPP6ZwmJ0xiBYf/S
+	1D6htqiOkDrEj0OnNt2nXoViPCpW3YbBH0yJlg/oQVi6qv9SykwsbTyaMBmxBECJ0kDfOI
+	Y+e8k+SJb8AL9LHAg73gju8MYU7glIx7cMrurtr2Ltps4OwIT9eLQDW1TOruvA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: "Michael Walle" <mwalle@kernel.org>
+Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
+ <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
+ Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
+ <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
+ Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
+  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
+ <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
+ Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
+ <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
+  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
+  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
+  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
+  <linux-riscv@lists.infradead.org>,
+  <linux-stm32@st-md-mailman.stormreply.com>,
+  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
+  <linux-trace-kernel@vger.kernel.org>,
+  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> (Michael Walle's message
+	of "Fri, 18 Dec 2026 10:56:53 +0100")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
+	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Fri, 18 Dec 2026 11:10:06 +0100
+Message-ID: <87ld5mc329.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/5] arm64: dts: qcom: sc8180x-primus: Enable the SLPI
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Bhupesh Sharma <bhupesh.sharma@linaro.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
-        Ekansh Gupta <ekansh.gupta@oss.qualcomm.com>, iommu@lists.linux.dev,
-        linux-arm-msm@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-        devicetree@vger.kernel.org, linux-remoteproc@vger.kernel.org
-References: <20261217-sdm845-slpi-v2-0-f1c3ef227739@oss.qualcomm.com>
- <20261217-sdm845-slpi-v2-5-f1c3ef227739@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261217-sdm845-slpi-v2-5-f1c3ef227739@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-GUID: 5k6Pf-CUP67Czew3ucquYbQhtYXJyc_J
-X-Proofpoint-ORIG-GUID: 5k6Pf-CUP67Czew3ucquYbQhtYXJyc_J
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfXwK8/HJLlrxeZ
- y4MZIoqVxwALY3+wVBnF3QTodxKffRj8Ko5E8Wj19YY1ZaHDVVCheidalDrqVoT4BaKaR4Uk7CI
- DMXenNXx6cJK+MX1B5hA83jIcq2R24OY2v578sLeAbmVHi1eTuF16Ncw3qf+n4KfCaObGey3TZY
- wo7VqNhh4S2LMzRFUiO0nfDR+cVKBtx1dsvBMaNnC8MQ9TignT0CnhXdmUwc7Jgav7GUdPmJadT
- 15uQRBAbKeX7y5rEwEgY/AhfKtIWhO9FNYNzXOL3Zi8yBzScdy9Z2bVyLzkIzyrfEqbNUzQOW5I
- 3zb0jWrk9ggUvRPrliOkHqsdg3cNm+Xn1ugc8XSzPcQV1OWrt05MBhopysRQfqufqkear1X8F/2
- 2X8ZgLda6bSz+6JAfENU84mdagTvEUBG4Riy/DY+GfPMaszsG3zZpHqqXJKhyw9/9u+oSJUmibL
- pdrAPJXBculghR4tc6A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE4MDA0MCBTYWx0ZWRfX4YgPsQyfPmJZ
- QBhKjS2jOcMKRSEX8H9KKBKOiJZX/HHb5FagkzzgOyW6w+ZEh2qkxcGKP0wjKVX2YMKzJnjZEN1
- IyXb4hSd9Cbb0gGo7zcKR2SBkXykNs0=
-X-Authority-Analysis: v=2.4 cv=U60Hnuru c=1 sm=1 tr=0 ts=6b25059c cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=V3JOME3gzvYMhgVGtCQA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-18_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 phishscore=0 priorityscore=1501 spamscore=0
- impostorscore=0 suspectscore=0 bulkscore=0 adultscore=0 clxscore=1015
- malwarescore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612180040
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_020622_190315_17DB9A11 
-X-CRM114-Status: GOOD (  16.76  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261218_021029_589300_F703BEE1 
+X-CRM114-Status: GOOD (  21.32  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -165,40 +106,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 8:45 PM, Dmitry Baryshkov wrote:
-> Enable the SLPI on Primus. It needs a memory carveout, but the firmware
-> is relocatable and the Windows packages only ask for a 20 MiB region
-> with 1 MiB alignment, so place it in the free space after the GPU
-> region.
-> 
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/sc8180x-primus.dts | 12 ++++++++++++
->  1 file changed, 12 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-> index 2311c5fb44e4..d6c09e351d4a 100644
-> --- a/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-> +++ b/arch/arm64/boot/dts/qcom/sc8180x-primus.dts
-> @@ -162,6 +162,11 @@ gpu_mem: gpu-region@98a00000 {
->  			no-map;
->  		};
->  
-> +		slpi_mem: slpi-region@98c00000 {
-> +			reg = <0x0 0x98c00000 0x0 0x1400000>;
+On 18/12/2026 at 10:56:53 +01, "Michael Walle" <mwalle@kernel.org> wrote:
 
-The reference memory map suggests base=0x9730_0000 size=20MiB
+> On Fri Dec 18, 2026 at 10:26 AM CET, Miquel Raynal wrote:
+>>> That being said, there is another angle to this: mode bits. At the
+>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> assuming they are only used for xip, which we don't support or ever
+>>> intent to support. *But* the jedec standard says the controller
+>>> shall tristate their output during dummy cycles, so they are not
+>>> just wait states but also a turnaround time for bidirectional signal
+>>> lines (so you don't have two drivers on one signal line). So if a
+>>> controller will tristate it's output the (conflated) mode bits might
+>>> sample as random values. Thus I think we must not conflate the mode
+>>> cycles and the dummy cycles. During mode cycles the controller has
+>>> to drive a known value on the bus; that is also what the standard
+>>> says. If you prepare such a large series, I think it makes sense to
+>>> then have both a ncycles for dummy and ncycles for the mode. For
+>>> both, buswidth and dtr should be ignored. If I read the standard
+>>> correct, it assumes the mode bit width follows the bit width of the
+>>> address phase.
+>>
+>> There are no users of those mode bits, so I didn't plan to describe use
+>> them. But if we ever have such a need, the conversion will be much
+>> easier than today. I am also not aware of any mode bits in SPI NAND at
+>> this stage.
+>
+> Even if there are no users of the mode bits, they actively has to be
+> driven as either 0 or 1. While during the dummy cycles the IO lines
+> has to be tristate. Yes, we probably don't do this today either -
+> maybe some controllers do some magic - but that doesn't mean it is
+> correct. Thus we need do distinguish between the dummy cycles and
+> the mode cycles.
 
-But since you say it's relocatable, can we just make it dynamically
-allocated?
+Yes, but maybe not now? I honestly don't think controllers today make
+any use of it, because it is too easy to just turn the lines tristate
+sometimes during the dummy phase. If we ever need this, we can add a
+spi-mem capability 'mode-bits' and add a second field 'nmodes' next to
+'ncycles' in the dummy structure and fill those fields based on SPI NOR
+SFDP data.
 
-Konrad
+But at this stage I would like to spare myself the need to think about
+those other possible use cases. It's already quite complex to stop using
+bytes, bus width and DTR information everywhere without breaking all
+those controller drivers. Let's not extend this 70-patch series with a
+feature nobody uses today?
+
+Thanks,
+Miqu=C3=A8l
 
