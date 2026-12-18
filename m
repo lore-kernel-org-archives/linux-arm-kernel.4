@@ -2,44 +2,43 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A164606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51984606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 10:57:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JMATnYEv;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ifzcXWXf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVSHzd2g;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FXHsVwyC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=k/89aZZtC2MJbjcYeUJTYmb3EOA1FgoX1qNT0oLFu30=; b=JMATnYEvXoV12nFp3oYxC273qD
-	33Z1rXyBaoOgwzqG77KrNt3gXd2cj4I/znne9qyru5LphR+12dGHZNbst3s8AD8cFF4LWLWahX9az
-	ohYy0+4kDDa/Wa9kVDiOkkWlnrXGQ04W7xH6X2+0vsqsoFuRVUdNquiflctYGDF+7Jd+rltsJ99N/
-	qLbne5OJzlCZbCjnogtxwxKK/lhYXd02HuKTyDWJRcjojK4xSEM/vjzD9r9SzrEhcDlhI0drTOEXA
-	UPV4cxXn0VeTWmI19BA7gzyUqh/CTP4ZpTVMvgYq26pX/VnfGfuX4B6Av3JMLpTFxxTP8s6RnFBb0
-	97klfwIA==;
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=sp2WC0MmcufZEHunp48TxwaWPjuFcEkgsv3ZUJfIWN8=; b=lVSHzd2g+K8UW6
+	0fx6R9ZiS12yTfhsPBWDW4vHm2H0Xpe0VlSaObj6hP5rsYi0f37EfHZ/SH3k/SEZ/5a0OCiDymAMB
+	z69O27ma9RaufjPHMb+m6C4ptgFqJS/UJVWSNHQegLqPcSvSdoSzA/tDbJbFLCtgeTbrk5uQh7Wkh
+	FvVbwrsFM4T8Xrsd9ALd+UIGE5to5QlrEMPguUY6eprtIsoUltWfAx638ryKThijgucRHwn+z0Lej
+	5uPK4+A0znlAFm06psiO+vTW8QmlX6lCpkc47JBXhVkR0pPDxvmqEZ0TKbkSk7qGCeAGwv2E/mwgY
+	HGIXhqL9exhblUDKPVFg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVdg-000000025jD-2nym;
+	id 1xeVdg-000000025j9-297H;
 	Fri, 18 Dec 2026 10:56:40 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeVcm-000000025cK-38ik;
+	id 1xeVcm-000000025cO-3KFk;
 	Fri, 18 Dec 2026 10:55:55 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8AF901476;
-	Fri, 18 Dec 2026 02:55:34 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 913F31A00;
+	Fri, 18 Dec 2026 02:55:36 -0800 (PST)
 Received: from e123648.arm.com (unknown [10.57.1.203])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 96FBC3F86F;
-	Fri, 18 Dec 2026 02:55:35 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9D6BF3F86F;
+	Fri, 18 Dec 2026 02:55:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797591337; bh=i00C46A21kIh28Ukrd90uY0dxiLCyqEy6EMTxEeuDzg=;
-	h=From:To:Cc:Subject:Date:From;
-	b=ifzcXWXflSv3EmAZxMCmxL2U8Ns+hN/YGQfoEZoA1Re3a3hFDCwoCZTg/GawWdh8b
-	 7KhfOn9hJQchO5T6csgG2x95ZaBPK3XDfy+/ZSdPKT6YnnajJJMJKujT44Ubnqnva0
-	 YDQXY30oXVDBtg3yD0OSQEyF+bxcy/zt+QFsQrUY=
+	t=1797591339; bh=homJk+ODD5Wa7PlJQzPDTXLCsefkZcoRFel1U4vrMAs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=FXHsVwyCZqFz0g/84qD6wWPcijzFPoi5EWh62+1nGt71npdapMzLqNqiJoLyxxFtN
+	 YR0rSj3+s1FhwmnbUj5kPt+AYKmEwpCkpqyt5nG+DcHZvUuLuAlb5+uGSchBrO1p5b
+	 2yMqsAdSQg//8X5FqDlbCALMuXn+Throsdg7N3PU=
 From: Lukasz Luba <lukasz.luba@arm.com>
 To: linux-kernel@vger.kernel.org,
 	Heiko Stuebner <heiko@sntech.de>
@@ -50,17 +49,18 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	Lukasz Luba <lukasz.luba@arm.com>
-Subject: [PATCH 1/2] arm64: dts: rockchip: Adjust RK3588 Cortex-A55 CPU capacity
-Date: Fri, 18 Dec 2026 10:55:17 +0000
-Message-Id: <20261218105518.767161-1-lukasz.luba@arm.com>
+Subject: [PATCH 2/2] arm64: dts: rockchip: Update RK3588 CPU dynamic power coefficients
+Date: Fri, 18 Dec 2026 10:55:18 +0000
+Message-Id: <20261218105518.767161-2-lukasz.luba@arm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261218105518.767161-1-lukasz.luba@arm.com>
+References: <20261218105518.767161-1-lukasz.luba@arm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_025544_967426_B24979D1 
-X-CRM114-Status: UNSURE (   9.45  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261218_025544_980354_9508C225 
+X-CRM114-Status: GOOD (  12.56  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -80,77 +80,168 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3588 describes the Cortex-A55 and Cortex-A76 CPUs with relative
-capacities of 530 and 1024. With maximum frequencies of 1.8 GHz and
-2.4 GHz, Linux reports capacities of 397 and 1024 on a ROCK 5B+.
+With the revised CPU capacities, the energy model assigns a lower
+cost to the lowest Cortex-A76 OPP than to the lowest Cortex-A55 OPP.
+As a result, even a light periodic task spends most of its runtime
+on the Cortex-A76 CPUs.
 
-At their highest requested OPPs, the Cortex-A55 completed about
-9.60 million rt-app loops per second and the Cortex-A76 about
-33.0 million. This gives a relative throughput of 298 on a scale
-of 1024. Account for the nominal maximum frequency ratio when
-converting that result to capacity-dmips-mhz.
+Estimate the coefficients from two sweeps of the 19 CPU OPPs across
+the three frequency domains. Pin one busy rt-app worker to one CPU
+per domain in turn. At each fixed OPP, subtract idle board input
+power from active input power. Fit P = C * V^2 * f by least squares
+through the origin, pooling the two Cortex-A76 domains.
 
-  298 * 2400 / 1800 = 397.3
+The fitted values are 150.2 for the Cortex-A55 and 576.2 for the
+Cortex-A76. Round these to 150 and 576 respectively. The input
+power measurements include shared platform and regulator losses,
+so the coefficients are estimates for this workload.
 
-Use 398 for all four Cortex-A55 CPUs so that integer normalization
-yields 298. Leave the Cortex-A76 reference value unchanged.
+Compare predicted power at the nominal OPP voltages and frequencies
+with measured power above idle. Average the two sweeps at each OPP
+and give each domain and frequency pair equal weight. This gives
+5 points for the Cortex-A55 and 14 for the two Cortex-A76 domains.
 
-Pin the same periodic rt-app workload to each CPU type in turn.
-The table shows mean PELT util_avg over three runs per CPU type
-before and after changing the Cortex-A55 capacity.
+The root mean square error (RMSE) is computed on the data used for
+the ordinary least squares (OLS) fit. NRMSE is RMSE divided by the
+mean measured power above idle for each CPU type, expressed as a
+percentage.
 
-  CPU type       Before    After
-  Cortex-A55       31.3     21.9
-  Cortex-A76       21.3     21.3
+  CPU type     Model       Coefficient   RMSE (mW)   NRMSE
+  Cortex-A55   original            228       79.84   57.42%
+  Cortex-A55   OLS              150.19        4.36    3.14%
+  Cortex-A55   proposed            150        4.37    3.14%
+  Cortex-A76   original            416      251.25   30.99%
+  Cortex-A76   OLS              576.20       39.65    4.89%
+  Cortex-A76   proposed            576       39.65    4.89%
 
-The new capacity estimate derives more accurate utilization when
-the task migrates to different micro-archictecture CPU.
+Tests on a ROCK 5B+ used an power meter and a single unpinned
+SCHED_OTHER rt-app task with EAS enabled and the schedutil governor.
+Both configurations used CPU capacities of 298 for the Cortex-A55 and
+1024 for the Cortex-A76.
+
+The requested duty cycle is the configured run time divided by the period.
+Calibration was fixed at 137 ns.
+
+Each entry averages 10 six-second runs using the middle five
+seconds of each run. The order of duty cycles varied across rounds.
+Each configuration ran in a separate boot. The idle baseline was
+the median of ten idle windows after excluding the initial window
+on each boot.
+
+The table shows mean board power above idle for the original
+coefficients (228/416) and the proposed coefficients (150/576).
+
+  Duty cycle   Current (mW)    New (mW)     Saving
+         10%           26.1        10.0      61.7%
+         20%           46.8        19.0      59.4%
+         30%           67.7        41.7      38.4%
+         40%           89.5        89.9      -0.4%
+         50%          107.0       108.6      -1.5%
+         60%          121.9       122.7      -0.7%
+         80%          104.4       107.2      -2.7%
+
+At 10-30% requested duty cycle, mean power above idle falls from
+46.9 mW to 23.6 mW, a reduction of 49.7%.
+
+Use the following rt-app configuration for a 20% duty cycle.
+For the other duty cycles, set "run" to 1010 times the requested
+percentage in microseconds.
+
+  {
+    "global": {
+      "duration": 6, "calibration": 137,
+      "default_policy": "SCHED_OTHER",
+      "logdir": ".", "log_basename": "smoke"
+    },
+    "tasks": {
+      "worker": {
+        "loop": -1, "run": 20200,
+        "timer": { "ref": "unique", "period": 101000 }
+      }
+    }
+  }
 
 Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-index dd1c2a79fb0a..bf43018c738e 100644
+index bf43018c738e..a8eb28fabfaa 100644
 --- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
 +++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
-@@ -94,7 +94,7 @@ cpu_l0: cpu@0 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x0>;
- 			enable-method = "psci";
--			capacity-dmips-mhz = <530>;
-+			capacity-dmips-mhz = <398>;
- 			clocks = <&scmi_clk SCMI_CLK_CPUL>;
- 			cpu-idle-states = <&CPU_SLEEP>;
- 			i-cache-size = <32768>;
-@@ -113,7 +113,7 @@ cpu_l1: cpu@100 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x100>;
- 			enable-method = "psci";
--			capacity-dmips-mhz = <530>;
-+			capacity-dmips-mhz = <398>;
- 			clocks = <&scmi_clk SCMI_CLK_CPUL>;
- 			cpu-idle-states = <&CPU_SLEEP>;
- 			i-cache-size = <32768>;
-@@ -132,7 +132,7 @@ cpu_l2: cpu@200 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x200>;
- 			enable-method = "psci";
--			capacity-dmips-mhz = <530>;
-+			capacity-dmips-mhz = <398>;
- 			clocks = <&scmi_clk SCMI_CLK_CPUL>;
- 			cpu-idle-states = <&CPU_SLEEP>;
- 			i-cache-size = <32768>;
-@@ -151,7 +151,7 @@ cpu_l3: cpu@300 {
- 			compatible = "arm,cortex-a55";
- 			reg = <0x300>;
- 			enable-method = "psci";
--			capacity-dmips-mhz = <530>;
-+			capacity-dmips-mhz = <398>;
- 			clocks = <&scmi_clk SCMI_CLK_CPUL>;
- 			cpu-idle-states = <&CPU_SLEEP>;
- 			i-cache-size = <32768>;
+@@ -104,7 +104,7 @@ cpu_l0: cpu@0 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l0>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -123,7 +123,7 @@ cpu_l1: cpu@100 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l1>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -142,7 +142,7 @@ cpu_l2: cpu@200 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l2>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -161,7 +161,7 @@ cpu_l3: cpu@300 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <128>;
+ 			next-level-cache = <&l2_cache_l3>;
+-			dynamic-power-coefficient = <228>;
++			dynamic-power-coefficient = <150>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -180,7 +180,7 @@ cpu_b0: cpu@400 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b0>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -199,7 +199,7 @@ cpu_b1: cpu@500 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b1>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -218,7 +218,7 @@ cpu_b2: cpu@600 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b2>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -237,7 +237,7 @@ cpu_b3: cpu@700 {
+ 			d-cache-line-size = <64>;
+ 			d-cache-sets = <256>;
+ 			next-level-cache = <&l2_cache_b3>;
+-			dynamic-power-coefficient = <416>;
++			dynamic-power-coefficient = <576>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
 -- 
 2.34.1
 
