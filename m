@@ -2,86 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E48A606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:27:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29CDA606A680
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:27:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FN+fe1zr;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=IOkJS4wS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qxGnVa+/;
+	dkim=pass (2048-bit key) header.d=kwiboo.se header.i=@kwiboo.se header.a=rsa-sha256 header.s=fe-e1b5cab7be header.b=cRvpflEJ;
+	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=LI0pH0cr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=oT0MwW5puc/iWqflB6+to5zgXTT0co116m4ElxQ3Tb0=; b=FN+fe1zrbLj9ed
-	gUxpBf5aVXiI/8/Qx6XQ/l50PmO/3jwC5i0+22SDLpd0UhCe3s44h3tKJ327uiV3tJBtmgfiRpS0B
-	HeNnS6mq6esbFQdWY7wf/aCjd4ulPNu7UPojG7S6SQr+OeY3ia5aotN9nYhJ5D/mVLYQQCYkTZopJ
-	wWtwYkGP/FgwA88q46wKKkNSzp3+jKsanM6Hll+A+y0G/xj2He3ulsTQITm3M1p4t44tb1gKPblpU
-	9xFC7mkvvihX88ht9wlyfCkzbIAOVpPK4kr4edMVgP/xRbAjtibkDFwOXvD3JDFOs7HP9sFOmL1e/
-	+IDQiSdz9keklXKQkWUQ==;
+	List-Owner; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=; b=qxGnVa+/WTL/49
+	MJRWIvCWsIS4qQPFd9kEhlPQEYYOTUecgJ88YxwwLlNF1Dz0Kr0OdY0RXy/LHKnjCN563nFQISYaK
+	F7NfsdXaAj9jigDOH2V4GGzXdL6UumP/mQffclfspLJHWsvUf3JeKD8TjyuTwI12RqsProTmwx1mn
+	w+cNbUOpGnwslgqC4vy2m5Ezk+nmLqroyg7JQnem/xVJSbffEoZlsuYuw7Z1dREdX8SRE1ejGMJAX
+	Abff+R8KJYeIW57zbXG1XEeKUiuIxZivyFvDq1wneFGL9SWheKKBToSEZAlNkyM2qu4U18L1LZNIL
+	3UEB4PaMsEylg+IBYnGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUFH-00000001npV-1bR4;
-	Fri, 18 Dec 2026 09:27:23 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xeUFT-00000001o7S-1RaA;
+	Fri, 18 Dec 2026 09:27:35 +0000
+Received: from smtp.forwardemail.net ([121.127.44.66])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUEp-00000001nNh-2pmv;
-	Fri, 18 Dec 2026 09:27:01 +0000
-Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 2DD8B1F39;
-	Fri, 18 Dec 2026 10:23:57 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797585837;
-	bh=z2RFIP4Wc7Vitbm3zOkK1nNOOLdZjXvRLKqytRnyYFY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=IOkJS4wSkNj+BYK7iJuaV6YVtSafxfR3FTxET8DX5P++fwy/uxUnCRjUHFBGxYpXE
-	 iKqrDTACLdM08QDy9eESyD6TUCuJ/xJozgWU+nA0QqAhF2hezRT56sSwb8jxWRs8L/
-	 +mV7uwfGxqHRif7sbM2DEIAZ99PoZ6rvFqel5cLI=
-From: Daniel Scally <dan.scally@ideasonboard.com>
-Date: Fri, 18 Dec 2026 09:26:23 +0000
-Subject: [PATCH v2 6/7] media: v4l2-isp: Introduce "reset buffer" concept
+	id 1xeUEt-00000001nOQ-2MLb
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 09:27:07 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kwiboo.se;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
+ Content-Language: References: Cc: To: Subject: MIME-Version: Date:
+ Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-e1b5cab7be;
+ t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
+ b=cRvpflEJ1fkb6RPYDjrEwRqwwojVjZmrd1XuoX7LF56dHlyIRlVrZq3AS64otODB+TRH4JSN8
+ Blj4etQ0uhouTjMvHvkc3P9E1b10MktgClAEyjJHtrjNPfEWO1bGk8OmXzUB0t66Vrvx5pcg6e9
+ zcn80nUzlvI5yFX3WFQa5b1w+pHWsm/efj5uDx/yuLeYxARCMa5JWHgeCpkfHFeWrySH21pV4tm
+ f+0W18Ct5RDaKEVyjUvL6gAuzxBeB0VEPtZDh4GoG1PSSFoZvKEj9N9s8/WKDK8KhLRPtMhUBC8
+ tz0JCWNrQRVI/fwU2DcmjW9HCtD4oWiLuwusK9O8qyJw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
+ h=Content-Transfer-Encoding: Content-Type: In-Reply-To: From:
+ Content-Language: References: Cc: To: Subject: MIME-Version: Date:
+ Message-ID: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
+ t=1797586014; bh=ZSFI3RsS3aePQEGWM6QZdCptE8Zx/90iR/sQQO+o8Tc=;
+ b=LI0pH0crwDOkIZqabnW7X+YsRiRZnxHxFpCg97Ei4ejVPIr8/xPxC+JVgsGukOXxciVnWNZRW
+ np4MY7Lmtq1mqY+9VWPS0pY5PdAD8j28LSzD5tRkVpRD9bkYXYf5Nc8wxhDoECtm52RhdUrxKtN
+ FrU46nyODqnzxMuTANk9VTc=
+CFBL-Feedback-ID: 6b24fc59683c95212928beb6:ded536d64ad2593630f0bb370a1e3045
+CFBL-Address: abuse@forwardemail.net; report=arf
+X-Forward-Email-ID: 6b24fc59683c95212928beb6
+X-Forward-Email-Sender: rfc822; jonas@kwiboo.se, smtp.forwardemail.net,
+ 121.127.44.66
+X-Forward-Email-Version: 2.19.56
+X-Forward-Email-Website: https://forwardemail.net
+X-Complaints-To: abuse@forwardemail.net
+X-Report-Abuse: abuse@forwardemail.net
+X-Report-Abuse-To: abuse@forwardemail.net
+Message-ID: <8e786f4f-b64f-4d0a-b365-5411c681bfe4@kwiboo.se>
+Date: Fri, 18 Dec 2026 10:26:45 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v8 13/13] iommu: rockchip: Keep RK3568 v2 IOMMU page
+ tables below 4 GiB
+To: Midgy BALON <midgy971@gmail.com>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+ Heiko Stuebner <heiko@sntech.de>, Oded Gabbay <ogabbay@kernel.org>,
+ Joerg Roedel <joro@8bytes.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+ Simon Xue <xxm@rock-chips.com>, Jiaxing Hu <gahing@gahingwoo.com>
+References: <20261216095343.2504526-1-midgy971@gmail.com>
+ <20261217001735.3242899-1-midgy971@gmail.com>
+ <20261217001735.3242899-14-midgy971@gmail.com>
+Content-Language: en-US
+From: Jonas Karlman <jonas@kwiboo.se>
+In-Reply-To: <20261217001735.3242899-14-midgy971@gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-v4l2-isp-resume-v2-6-f0b5fb6c22ca@ideasonboard.com>
-References: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
-In-Reply-To: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
-To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
- Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, 
- Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
- Dafna Hirschfeld <dafna@fastmail.com>, 
- Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Heiko Stuebner <heiko@sntech.de>
-Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- Daniel Scally <dan.scally@ideasonboard.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8087;
- i=dan.scally@ideasonboard.com; h=from:subject:message-id;
- bh=z2RFIP4Wc7Vitbm3zOkK1nNOOLdZjXvRLKqytRnyYFY=;
- b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJPxS8PdMIbhwzj6BXCm9mJWU0BahONimpuzhh
- nmFUQBMmNWJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayT8UgAKCRDISVd6bEV1
- Msy1D/4qlCLM/9OZReMTADWXmkMSKp+01eduzFpsOBPJdeZhUmBQU5bxvHaoahLq+mSTRHLW9Y/
- ggBURBH1ZNsh9kAcT4c6F4/yyIawOxoSwlDySI4TiEoLXSMKxunLPYos4vrAs3z0oE+qSvpt/wK
- vb9+5lpsPiRwTxsZi4oqX4/ukdKZb2Pjf83ivQ0TzdFezG8pL0d+0o7YXv0wlqwrDx7MxH/oYwY
- 2OggzyGCig7NdiI8dGMOcS394mGdV6kVm1zS1kZrSyqe0CmIOtPjDmT69v32MJ+hAB7nO03vCiC
- 0lpSxIVkJYmT65pD2QTnXRvifDIwE+LtcGm4RYXWO0TumBQtrwDoSjfNziMJ8jUx1W5eAcxiG5L
- rnsAqu/SZjifJp3HLNXv9CIrC2Ul/BHm+6t/311RaGDNQOoIRXOCVscnS4f1UxXE0WF4umM9MDX
- TWk3BVHGK4g5lgTDhWsy8QJ/nZmQD4rMT+Wf5OsolXP528AggXtATr+aac+hPL4kG0OVhHy0saU
- ik0prdfXYwz4EsMbioyGc9lD2SbtDHANY51qSG6ndFc9+2SFCTy9zrD4rZd8IjRzaSnLKoUGWI4
- pVxMDnVKozj3+xJdhswciitLomT2O1WfsGLtl53cugeuVUxkUxSNACZRcuYAx0A/cRGqJhLR8/3
- HpWWx5xZfX0g99w==
-X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
- fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_012655_944957_E5CE0A69 
-X-CRM114-Status: GOOD (  29.80  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261218_012700_162313_1E016571 
+X-CRM114-Status: GOOD (  25.79  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,204 +95,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The extensible parameters format defined in the v4l2-isp framework
-is designed to allow userspace to pass a truncated buffer of params
-for an ISP, which need not include all of its available configuration
-settings. This allows heavy configuration like lens shading tables to
-be passed by userspace to the driver a single time, and subsequent
-per-frame buffers to be much lighter. This is problematic in the case
-of suspend or hibernate and resume, in which scenario the hardware
-will lose all settings, but userspace has no way of knowing that they
-need to be re-applied.
+Hi Midgy,
 
-Introduce the concept of a "reset buffer" to v4l2-isp. When a driver
-initialises the reset buffer through the v4l2-isp framework, each
-block will be copied to a VB2Q-independent instance of a
-v4l2_isp_params_buffer. An existing copy of the same block that was
-already written to the reset buffer will be overwritten. This leaves
-us with a copy of the last-seen version of each parameters block.
+On 12/17/2026 1:17 AM, Midgy BALON wrote:
+> On RK3568 the v2 IOMMU page walkers fetch the DTE/PT through a 32-bit
+> bus, so the page tables themselves must live below 4 GiB; with the
+> generic v2 ops (no GFP_DMA32) they are allocated above 4 GiB on boards
+> with more than 4 GiB of RAM and the first translation faults (BUS_ERROR).
+> The PTEs can still carry a 40-bit PA (per Simon Xue), so only the table
+> allocation and the DMA mask need constraining.
 
-The intention with using the existing v4l2_isp_params_buffer is to
-facilitate a driver easily using the normal function to apply a
-params buffer to also apply the reset buffer on device reset.
+Is this correct?, I recall [1] that rk356x incorporate two IOMMU
+revisions. One that does not have this limitation (i.e. VOP) and a
+different revision that have this limitation (i.e. NPU).
 
-Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
----
-Changes in v2:
+If I recall correctly there was no issues to use DTE/PT in >4 GiB for
+VOP, are you seeing this issue with the VOP IOMMU or only NPU IOMMU?
 
-        - Dropped the flag to signify that a block should be stored
-	  and re-applied. Now all blocks are stored unconditionally
-	  provided the reset buffer was initialised. The effect is
-	  that the "last seen" version of each block is recorded.
----
- Documentation/userspace-api/media/v4l/v4l2-isp.rst | 19 +++++++
- drivers/media/v4l2-core/v4l2-isp.c                 | 65 ++++++++++++++++++++++
- include/media/v4l2-isp.h                           | 15 +++++
- 3 files changed, 99 insertions(+)
+The rockchip,rk3568-iommu compatible is for the revision that support
+40-bit DTE/PT. What you likely want is to add a new compatible to
+describe the iommu revision that has the limitation you describe here.
 
-diff --git a/Documentation/userspace-api/media/v4l/v4l2-isp.rst b/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-index 8a3f05b5e85fd335e68e349234e2cfe5e7e83099..6bd72c7741816676d22a3197ae72ae6796973a5f 100644
---- a/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-+++ b/Documentation/userspace-api/media/v4l/v4l2-isp.rst
-@@ -56,6 +56,25 @@ returns an error.
- Extension to the parameters format can be implemented by adding new blocks
- definition without invalidating the existing ones.
- 
-+ISP Reset buffers
-+-----------------
-+The parameters buffer format described by :c:type:`v4l2_isp_params_buffer`
-+allows intentionally for userspace to pass a truncated buffer of parameters for
-+an ISP which does not need to include all of its available configuration
-+settings. This allows heavy configuration like lens shading tables to be passed
-+by userspace a single time, and subsequent per-frame buffers to be much lighter.
-+
-+In the case of a suspend or hibernate action followed by a system resume this
-+presents a problem. The hardware will have lost all settings, but userspace has
-+no way of knowing that they were lost and need to be re-applied.
-+
-+The V4L2 ISP framework includes the concept of a "reset buffer". As part of the
-+validation process, the framework will store the "last-seen" instance of each
-+configuration block type in an instance of v4l2_isp_params_buffer. Drivers can
-+then simply re-apply that "reset buffer" using their normal configuration
-+function when resuming from hibernation with an active stream
-+
-+
- ISP statistics
- ==============
- 
-diff --git a/drivers/media/v4l2-core/v4l2-isp.c b/drivers/media/v4l2-core/v4l2-isp.c
-index 925632e1037db18f0948ceb0ce7c652e167516c9..303af7e6be90718212a0534a6a39ef865658d3dc 100644
---- a/drivers/media/v4l2-core/v4l2-isp.c
-+++ b/drivers/media/v4l2-core/v4l2-isp.c
-@@ -54,6 +54,69 @@ int v4l2_isp_validate(struct v4l2_isp *isp)
- }
- EXPORT_SYMBOL_GPL(v4l2_isp_validate);
- 
-+int v4l2_isp_params_init_reset_buf(struct v4l2_isp *isp)
-+{
-+	isp->params.reset_buf = devm_kzalloc(isp->dev, isp->params.max_size,
-+					     GFP_KERNEL);
-+	if (!isp->params.reset_buf)
-+		return -ENOMEM;
-+
-+	isp->params.reset_buf->version = V4L2_ISP_PARAMS_VERSION_V0;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(v4l2_isp_params_init_reset_buf);
-+
-+static void v4l2_isp_params_update_reset_buf(struct v4l2_isp *isp,
-+					     const struct v4l2_isp_params_block_header *block,
-+					     const struct v4l2_isp_params_block_type_info *info)
-+{
-+	struct v4l2_isp_params_buffer *buffer = isp->params.reset_buf;
-+	struct v4l2_isp_params_block_header *new_block;
-+	struct v4l2_isp_params_block_header *old_block;
-+
-+	/*
-+	 * If the reset buffer was never initialised then the driver didn't ask
-+	 * us to handle this and we can just do nothing.
-+	 */
-+	if (!buffer) {
-+		dev_dbg(isp->dev, "Reset buffer is not initialised\n");
-+		return;
-+	}
-+
-+	v4l2_isp_params_for_each_block(buffer, old_block) {
-+		if (old_block->type != block->type)
-+			continue;
-+
-+		memcpy(old_block, block, block->size);
-+		return;
-+	}
-+
-+	/*
-+	 * If we didn't find an existing stored copy for the given block type
-+	 * then we simply add it to the end of the array.
-+	 */
-+	new_block = (struct v4l2_isp_params_block_header *)
-+		&buffer->data[buffer->data_size];
-+
-+	/*
-+	 * This looks awkward! We're memcpy()ing with block->size but setting
-+	 * new_block->size with info->size. The reason is that the source buffer
-+	 * might have only contained the block header rather than a full block.
-+	 * In that case, we need to only memcpy() the amount of space that it
-+	 * actually used in the source buffer.
-+	 *
-+	 * In future though userspace might queue a buffer with a full block for
-+	 * the same block type. If we only reserved here enough space for the
-+	 * header then things would need to be rearranged in the reset buffer.
-+	 * Much easier to just reserve enough space for the full block right
-+	 * away.
-+	 */
-+	memcpy(new_block, block, block->size);
-+	new_block->size = info->size;
-+	buffer->data_size += new_block->size;
-+}
-+
- int v4l2_isp_params_validate_buffer_size(struct v4l2_isp *isp,
- 					 struct vb2_buffer *vb)
- {
-@@ -170,6 +233,8 @@ int v4l2_isp_params_validate_buffer(struct v4l2_isp *isp, struct vb2_buffer *vb,
- 		if (info->block_validate && info->block_validate(dev, block))
- 			return -EINVAL;
- 
-+		v4l2_isp_params_update_reset_buf(isp, block, info);
-+
- 		block_offset += block->size;
- 		buffer_size -= block->size;
- 	}
-diff --git a/include/media/v4l2-isp.h b/include/media/v4l2-isp.h
-index 5f13651b53d3c06fc676b32826daa68ad77b5cf6..4cd1f088f030e524553f4962c44a398ee27eb4eb 100644
---- a/include/media/v4l2-isp.h
-+++ b/include/media/v4l2-isp.h
-@@ -72,6 +72,8 @@ struct v4l2_isp_params_block_type_info {
-  * @dev: pointer to the &struct device associated with the ISP
-  * @params: sub-struct holding data related to the V4L2 ISP parameters
-  * @params.types_info: pointer to array of params block information structs
-+ * @params.reset_buf: pointer to a buffer containing a copy of any block
-+ *		      flagged as needing re-application on device reset
-  * @params.num_block_types: number of possible params block types
-  * @params.max_size: maximum size in bytes of the data member of
-  *		     &struct v4l2_isp_params_buffer
-@@ -88,6 +90,7 @@ struct v4l2_isp {
- 
- 	struct {
- 		const struct v4l2_isp_params_block_type_info *types_info;
-+		struct v4l2_isp_params_buffer *reset_buf;
- 		size_t num_block_types;
- 		size_t max_size;
- 	} params;
-@@ -104,6 +107,18 @@ struct v4l2_isp {
-  */
- int v4l2_isp_validate(struct v4l2_isp *isp);
- 
-+/**
-+ * v4l2_isp_params_init_reset_buf - Init a buffer to store device reset data
-+ * @isp: pointer to the &struct v4l2_isp to allocate the buffer for
-+ *
-+ * This function allocates memory for &struct v4l2_isp.params.reset_buf, which
-+ * is intended to be populated with the "last seen" copy of each parameter block
-+ * queued by userspace.
-+ *
-+ * @return 0 on success, -ENOMEM on failure
-+ */
-+int v4l2_isp_params_init_reset_buf(struct v4l2_isp *isp);
-+
- /**
-  * v4l2_isp_params_validate_buffer_size - Validate a V4L2 ISP buffer sizes
-  * @isp: the driver's &struct v4l2_isp pointer
+[1] http://lore.kernel.org/linux-rockchip/5663593b-2c53-4632-ad2c-db9efa8e9ab2@rock-chips.com/
 
--- 
-2.43.0
+Regards,
+Jonas
+
+> 
+> Select the ops through the match table instead of overriding them in
+> probe: the RK3576 and RK3588 DT nodes list "rockchip,rk3568-iommu" as a
+> fallback compatible, so an of_device_is_compatible() check in probe
+> would downgrade those SoCs to the RK3568 ops as well.  List
+> "rockchip,rk3576-iommu" and "rockchip,rk3588-iommu" explicitly (plain
+> v2 ops) alongside "rockchip,rk3568-iommu" (RK3568 variant: GFP_DMA32 and
+> a 32-bit DMA mask): of_match_device() picks the highest-specificity
+> compatible, so each SoC gets the right ops.  Matching on the IOMMU
+> node's own compatible also covers RK3566 boards, which share the
+> rk356x device tree nodes.
+> 
+> Fixes: 2a7e6400f72b ("iommu: rockchip: Allocate tables from all available memory for IOMMU v2")
+> Signed-off-by: Midgy BALON <midgy971@gmail.com>
+> ---
+>  drivers/iommu/rockchip-iommu.c | 28 +++++++++++++++++++++++++++-
+>  1 file changed, 27 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iommu/rockchip-iommu.c b/drivers/iommu/rockchip-iommu.c
+> index 1fa3110b1..53f74fbec 100644
+> --- a/drivers/iommu/rockchip-iommu.c
+> +++ b/drivers/iommu/rockchip-iommu.c
+> @@ -1370,13 +1370,39 @@ static struct rk_iommu_ops iommu_data_ops_v2 = {
+>  	.gfp_flags = 0,
+>  };
+>  
+> +/*
+> + * RK3568 variant: the page walkers fetch the DTE/PT through a 32-bit
+> + * bus, so the page tables must live below 4 GiB (GFP_DMA32) and the DMA
+> + * mask is kept at 32 bits for the same reason.  The PTEs themselves can
+> + * still carry a 40-bit PA (see rk_mk_pte_v2).
+> + */
+> +static struct rk_iommu_ops iommu_data_ops_v2_rk3568 = {
+> +	.pt_address = &rk_dte_pt_address_v2,
+> +	.mk_dtentries = &rk_mk_dte_v2,
+> +	.mk_ptentries = &rk_mk_pte_v2,
+> +	.dma_bit_mask = DMA_BIT_MASK(32),
+> +	.gfp_flags = GFP_DMA32,
+> +};
+> +
+>  static const struct of_device_id rk_iommu_dt_ids[] = {
+>  	{	.compatible = "rockchip,iommu",
+>  		.data = &iommu_data_ops_v1,
+>  	},
+> -	{	.compatible = "rockchip,rk3568-iommu",
+> +	/*
+> +	 * The RK3576/RK3588 nodes list "rockchip,rk3568-iommu" as a fallback
+> +	 * compatible.  of_match_device() picks the highest-specificity
+> +	 * match, so listing the SoC-specific compatibles explicitly keeps
+> +	 * them on the plain v2 ops.
+> +	 */
+> +	{	.compatible = "rockchip,rk3576-iommu",
+>  		.data = &iommu_data_ops_v2,
+>  	},
+> +	{	.compatible = "rockchip,rk3588-iommu",
+> +		.data = &iommu_data_ops_v2,
+> +	},
+> +	{	.compatible = "rockchip,rk3568-iommu",
+> +		.data = &iommu_data_ops_v2_rk3568,
+> +	},
+>  	{ /* sentinel */ }
+>  };
+>  
 
 
