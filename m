@@ -2,154 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BC5D606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 18:48:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8461D606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 18:51:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W8Yt0SIS;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=vzxlGcva
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zZTFE09r;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nNtr5H41
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
-	From:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=frQ/meRpKvePV6eO4IXo9aZXkU9Rd3BmgB7oe4an+wc=; b=W8Yt0SISPB8KsgHByAnvMuYzNs
-	HFjkoyy/NoKz0TVCZg42aac0e9VStpeRqrSt+JoqGzx6opTCTcSfZDnAt4UqA0xGIwSnFPO2Kjdya
-	WqucGpUTErNJ7T7/Zo0kj7+/1NMFWSEkFzhnLZ9NLKIdUaqQSOMcF+QcvWbs3ixAJu4ILjxl2AgAA
-	eMKxc1XMVaJZwcqRsraTEyfWtp2TDoatuSgI8Dx7dZ7PtJWlg5nQZotOKtufAczE6xAp/7vzstfo1
-	A8osTfvLCHAHmgZ5B/abkOXcXEXZp/vTOCIH+GTgUW9LvmMg8NZqfg8OVKl+pYEQdMeLaACpr7VLJ
-	kJpuLojw==;
+	bh=EaRwEIWkA6K/+jO4cboJWjiRm2oiPwaX8vjCWAuB2q8=; b=zZTFE09rCt53hAiDeVqD4vR7fR
+	BpVO8U8QBwezc6G4Lr4h8Nbw3kLk+ndBpDlRglOVxtX24yVD6MGs6tyr3oiemv3WohrgHRzLqtJzl
+	kW8r6pGSBRr9TPiLmY4r5qZVQw5RwgA9NTPYP5Ppp5PWTJ4G/FLuTmpP2FUhcALg5H6daDUnD0AbH
+	Af7CDREvoLwbAUBYsmRWiwYVwOyIl6mr7vOJLpe0ghyecPNAasID1j8EfmFFF1EvGkUfm9Sh+3lha
+	4piKwe2nAxk5zRyUGrNjU3n7ddt14fD2WI1fkfpEgJsDhAPb4QJiNjUKAAR9gdgnW1OnycQRAgfO4
+	VDMrrj9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xed0a-00000003R6u-3wYe;
-	Fri, 18 Dec 2026 18:48:48 +0000
-Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
+	id 1xed3V-00000003RQj-1XTh;
+	Fri, 18 Dec 2026 18:51:49 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xed0X-00000003R68-2dbM
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 18:48:47 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=pNR3ELccF+lO5ySS2GY/+IJEKhX70I4q/pybQjJN3Oe+LwsYnRCh+CXIO+RsNp19sJv62p3JDT+gFChlGFJarhrDNks5/9wFVb9NWMT2zEkv09UBdA9qt0kiZ2PBstL9nQnEkxLgB0Oss2B4Qz0JlPK8omQ5CFZWj/3RShY71b0yedfYZSG3Yl61WcyqcNcPScZmgS7Ni++SXj8vxtuZApbC0+mwc6gqEUgxx6z7sZ5O+aopUN/iIe/dAU9+F5Ew1kC9jSMTOFxh04zEQKq7NLEDpq2ezue3uUcsUd8M5XeM1qhekp4QML7rs4n198sQ5KepvNOd5NNketJgyk8s2g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=frQ/meRpKvePV6eO4IXo9aZXkU9Rd3BmgB7oe4an+wc=;
- b=Do9E2dXudz2egeNCZ3mPDSMY7IlwMrmloK4c4Ed80Z+QIkSfh/wNX76NJKzJNU8hR/Dq+imZZda0j1BDqAn/AHph3VuZh+fIbjcSLZgrw72mh/Bns1NTKlo8kaJy83rfUKs+KhQY3t4JZ6ILWhNrNVCwaXKg8TTN06Q0Jr2v1iW2TqjnptklqRqs5ebWSii9gXfPMC5YuPpwf+VQ6LT8VzcITHe8a/hXUGbsmaqMtNkqISsBMAjotv3bKCjC4X484rRMTFIQvvR+zf1V+th1AidqFa57n8vc2dq/mP7UHwLgQuBz/8OMZSYkDDu0Pq8D5uBhgkBUkHqZuYK5rZHSDg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=frQ/meRpKvePV6eO4IXo9aZXkU9Rd3BmgB7oe4an+wc=;
- b=vzxlGcvaK8VMwvOqi/z/aOxpPXBc4LgUcXgT6BYtTBdgarh+FcBMpVa3iAoVLS75RwZeSVYaZ9R3VBuP2uUJLq+tk7CgWePss/XWMdQqz4icKx3PTBjTq7Nu29qBgxmoyVrQJmVIkQjQsac+s1TRX/0NULC5diH7BS92suOs9rg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
- by DS0PR12MB8502.namprd12.prod.outlook.com (2603:10b6:8:15b::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.10; Fri, 18 Dec
- 2026 18:48:37 +0000
-Received: from BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
- ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0731.009; Fri, 18 Dec 2026
- 18:48:37 +0000
-Message-ID: <7190b9fd-b47c-430f-96fc-8c39f28324ea@amd.com>
-Date: Fri, 18 Dec 2026 12:48:33 -0600
-User-Agent: Mozilla Thunderbird
-From: Babu Moger <babu.moger@amd.com>
-Subject: Re: [PATCH v8 03/20] x86/resctrl: Add PLZA MSR definition and field
- layout
-To: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com,
- bp@alien8.de
-Cc: corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org,
- x86@kernel.org, Dave.Martin@arm.com, james.morse@arm.com,
- fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
- dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
- kmehltretter@gmail.com, arnd@arndb.de, rppt@kernel.org,
- dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
- luiz.capitulino@linux.dev, seanjc@google.com, binbin.wu@linux.intel.com,
- ewanhai-oc@zhaoxin.com, nikunj@amd.com,
- ricardo.neri-calderon@linux.intel.com, ashish.kalra@amd.com,
- peterz@infradead.org, thomas.lendacky@amd.com, superm1@kernel.org,
- kim.phillips@amd.com, prsampat@amd.com, prathyushi.nangia@amd.com,
- darwi@linutronix.de, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- eranian@google.com, peternewman@google.com
-References: <cover.1797449633.git.babu.moger@amd.com>
- <5fd23f0fc64a286df3ce12a0a53adb8e2cb32b6f.1797449633.git.babu.moger@amd.com>
-Content-Language: en-US
-In-Reply-To: <5fd23f0fc64a286df3ce12a0a53adb8e2cb32b6f.1797449633.git.babu.moger@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: DS1PR07CA0027.namprd07.prod.outlook.com
- (2603:10b6:8:44d::15) To BL1PR12MB5320.namprd12.prod.outlook.com
- (2603:10b6:208:314::17)
+	id 1xed3T-00000003RQ3-0h02;
+	Fri, 18 Dec 2026 18:51:47 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 71A86414DA;
+	Fri, 18 Dec 2026 18:51:46 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797619906;
+	b=gRm34VVT44UgVhyGByaEF/KRnr/165wIGw712APp5ZbV9i1UrXnVZXpzSecj7EV98CTZ
+	 xDK6bcJpqbC3zgWkSWNRC0L1umZsBVHlfC/yV/TohmkEBJRmcwOpkX/b6hRhSRlnenOI+
+	 RkVhYwgBaDkZv8kZDPutU+gEArfOX4E+3zX6r807fESmGmHa9nPx9I+Ba8TusrTSyb/JP
+	 Xdzxypv/At31HDJZu0/omH5UR37rUkhlhE/rLhHGxPOf/Jp8spIZlGmbTr/odKSL/uw5m
+	 ob3Q5i7xusCMSZcoWipXRSCELtxvHh6mbyJfm6tGXgFFZraufHvoRe0OU/5WQDUdESg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797619906;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=EaRwEIWkA6K/+jO4cboJWjiRm2oiPwaX8vjCWAuB2q8=;
+	b=gj8P2M2iTlhyHWGKfEh7w7i2Ds9fuRgPahrTqV0rnTlZQQnsdUMByFAWgfPyehfYQW7/
+	 kNY7+qY/enZLneUVvyTXjXiQdkWK4qJE+MNwxELCzQpW5Ori5FBcxI8JLuSuO3iXmzxyB
+	 gjRrmw3F5D+5n8GI6EynyvJR6NwYUNYbCRw3+7vDgfHKqUmjUZ3ynsPwe6E9/VBhUGHP2
+	 F5KntCdsDVhvV9VOKu1zz9Xf4FrTg9ZtPWj2v/3nAlT2ZzbQIPTm8bLgFYvjEzqTv6huN
+	 aQWZTV8MVrafMgGvx8x5qEJfnET6+Ki/dxvA1ySbgY8GHTCbPgCVUGvwqBb0WFXH1Ow==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A9C4E1F000D9;
+	Fri, 18 Dec 2026 18:51:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797619906;
+	bh=EaRwEIWkA6K/+jO4cboJWjiRm2oiPwaX8vjCWAuB2q8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=nNtr5H41fQb4oKaRfCKSa7DWiE7x8QPrUpMcA3x13j41BfYUGJMfihe8n9H31aWI1
+	 nfzX6K9O3yP5bSlUR4T8X4lbKdIamGpu3uBpD5lqCfnlFOYam22HNd1J33aPEOd27P
+	 4M2tcr/BYElMWJA8rWcxbUCGzuzWZat8IWLBJnQ62UoFwBusHQk3rUkG3zpxqRM3gG
+	 KPASgis5H1i9Xc+u9j90w9wdsnuJw+brz2FK5ViaCHsV7pvw9DO5BJU67vRrh9x1Zx
+	 ZiIkhlKAi7tSUaNeVS/2AZUcZId38RW5fEZrmjnm0gW5Txq5sSFGgZdhRxLGPOwSGD
+	 un0SlN1EvaW2g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0CBB955477;
+	Fri, 18 Dec 2026 18:51:45 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Subject: [PATCH mt76 v2 0/2] wifi: mt76: do not fail a scheduled scan stop
+Date: Fri, 18 Dec 2026 13:51:43 -0500
+Message-Id: <20261218-b4-disp-2d130fbf-v2-0-a7e077da80eb@proton.me>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|DS0PR12MB8502:EE_
-X-MS-Office365-Filtering-Correlation-Id: 1e502baf-8fe5-4cb8-9da7-08df5d378670
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|7416014|376014|18002099003|22082099003|10067099003|260925022911599003|260925021911599003|260925021311599003|261022105027099003|261022075727099003|261026121527099003|261026140227099003|261028144727099003|261021121427099003|261102123227099003|261009223027099003|56012099006|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: QBjAuh+8Ywl8dMNeM50pQCyUfzFs1J2biVeu+Tvr6GIe2capFhGnsI5WNzKJCkeAGq4FsI1dDLZgWi6jGxJvfs3biHie7XD28tezHyoHFGVoOdTWaUUO2p3CowL8imoTB/cWDD6M/zzInKkJfV40NwKnkFdBYL7eoyx2LAL0Mgx2mNRYaj41PNOT5nj87rFwXLcDd5hY4KLciird1sc2m1laSQ7PZgIM2jTYLGEhmwHpwPsr/9CYcExFucQlmbJQGIEFot0Oe+lhQhfLGOyaUS6K/VU81E/Q+eJ2VG4NS3lMVyy3WnyGZjYlJM+6ZlhYkXO1wHt+/UKw0UlGUUYolWR0Zr0puyv1b6pM8IZbuftt1z70u+xJ27SUp5UwqfpuiLIlwsgttL3q2blz+Wk0AsKG7GLgJGkCea8SJ7DOYCIIie+KJtWXAjagp6VovaHMz5pgSkT4j2Yl3Lc3HB0yU7bP/nw5//lbFBhEDHpDKBnlueX7kKdGj84XOd5GoDOqwmvlIPMyF4FvxotpGHNYjM6hZaU4pRRVqn4xtsPYANpPWQuXWV9DKptDCXgGwkerZ2SDljeltj0ggy12gwNkPHnjcaAVuml9L7I34unQ8bA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(261022105027099003)(261022075727099003)(261026121527099003)(261026140227099003)(261028144727099003)(261021121427099003)(261102123227099003)(261009223027099003)(56012099006)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cnBGRmlpL2FzTHYvYUsyQlRPZDN6ZE56emhtWGhGSzdCU2s2VWNINE9GMnJG?=
- =?utf-8?B?elFDbmNqNnZQNnlGSVZsbW14RXlady82a2pyRmlvV1BwYm5ZUnhhVEplMm9p?=
- =?utf-8?B?UHd6SWtIaG1nYkd2ZHBxRXYyU1JXSEhpSE5tZWNwMHJ3ejdKanR1MmxvaVZo?=
- =?utf-8?B?bXRmSllQb2RYSkV2OVdrU0V6VG53TmlCeTltdXJRcUJpSmR3RDNMSWFWcHVF?=
- =?utf-8?B?Yk5TbS9zRVdyanZzVUF2ZTV1TW1hOUhWOEJjWkdCVHVLMWRuMXBPNHdobHhp?=
- =?utf-8?B?VWlxYjQ5Zit0bGNKZ3pkOEsrakR2ZG9wTFFrOUU3MTFSOEthQjhoay9PWHhk?=
- =?utf-8?B?UEROSXVodnhvd3FSTllJLzUvclM3ejJZSE1Sd3Jxd0lTRzd6RklZWVpPUE1x?=
- =?utf-8?B?UWE4NU1tNDlWMGkvV1ZpVnN3cDdPYWV1TGcwVG4xaVNwYjYrWlRBTllneklC?=
- =?utf-8?B?ak1HT0FjUFBnOVJyRnpVcEpYRXJkL3VGTnljY0lsM3YxTXBhekllNXNHaTlT?=
- =?utf-8?B?enJ5N2dCMHVYMWEvbnRLYVBQN01TL2puREg4TVUvY1p0bUdPSURhWTJWWmNI?=
- =?utf-8?B?cmtRcGpmVkR1TkxtSzEvUldjL0tzUURCWEU1RW85bkVHaGNCeEg1Z3ZiY3dn?=
- =?utf-8?B?Q2J2cDBsMFZDdk5pbXR1Sk94QzlYYnBkRWtORm5wZHczZ0dkK1dIRDUzNjJq?=
- =?utf-8?B?OW9TaEpEYTIzSWVhdjdqTit6MnRBRm5EdzJBM1FrcDR5eFd5aUJteEw5TThP?=
- =?utf-8?B?ZE0yVTdFVWVpeDAzRStPdmxOMnM1eTk0R2ZUUzBFbENkTFYwTy9pREpkcXpo?=
- =?utf-8?B?VTRNR0d3M3dTU1B1YWJsbDFuSDFwRDNGd1F2bElsbnJEZzMwQzRFalJoOWI0?=
- =?utf-8?B?YnREQmRXN0I0Ymo5RXdXTGVoY1dGMGF3TGFIRkdmTEwvZU5ZU2NJcHh4NUJt?=
- =?utf-8?B?SUxicWpFUmRqbEFZQkFDUm0vM1QzazNBK3RnazJUL0hsclBGY0VIVGovV3lt?=
- =?utf-8?B?QWlpOVV0OUZlZVovN0cwMXFTYTRUemNJSk1udkY3N01zUmZGeG5aYTREc2VW?=
- =?utf-8?B?VDVjZnZIMC9jZng4T2IxRi9ZakF4VGtyZjBxUEI4Y3dadStnK2VtZGRLMWtL?=
- =?utf-8?B?MWZsQlFhZi8yWFk2bTM0VW1BV05reXFxUzlBdG43L2FDUDhpV0R3MEJ0MDI4?=
- =?utf-8?B?Z3ZyRDhOVnp3UTZhWE1KT0RaazI4YjlELytMMjFwMmMwaDFRS01MWFlQMC9V?=
- =?utf-8?B?b2orVmY1Y3JMdTFVRU1XbUlVMjU5UUQxR2xCVGJqOEdmOG8yQTUweG5zL25H?=
- =?utf-8?B?WGFRakJIdTM5K2tPUXJzM0hzSEhXMkRLenFCNmJ4STJ6TXpTOTk3cTVjVEtO?=
- =?utf-8?B?cjFRSExiQkdpd0o2bXBGRmFXL2o2STN2K3pPNGxFTUN0TGk5SU5DSGhQUEcz?=
- =?utf-8?B?eDZFbVJhSnYwRyszVXpaWFRsK3lnWUZTc01idmJwMEx5TGYvSVJCTUZkZlY3?=
- =?utf-8?B?SXdiaDkzUEUyOStZTDBlT3piTXc2eHJWdStkc2tZMlpDWi92WG50cGRZQ01C?=
- =?utf-8?B?VXdlaktYclJ0bmRObzhhSHJxVlpWdk0yNDBCZHpNTDRydVB1WjF4M0tMZlJE?=
- =?utf-8?B?QytVeGVZQ3V5NFFKeW5ROFRyVUt2L0lQM0Jyb3pCQjVwYy9qOXlRakRsWFFV?=
- =?utf-8?B?ZGZ3VmxlVStlVURDOXJuWTY1MlVFMHFscnRsd0FrMFZYWkhhM3Qvb2trMy9D?=
- =?utf-8?B?cjI5SzZOTXdYN2VKcHVuWDZON3hJTXpZUWZYRUl5REpxWmh2ZVg5VkNkaWtL?=
- =?utf-8?B?dnRKQlg2ZUU4TEp2a1JlWTNuTUVhNEpBbjR2bzBVOHpIQ3IrVDI3Q1NVWGJH?=
- =?utf-8?B?UzMwRUN3T0prV3U1MGNyWlpzU21yVEJMNWF4YW1HNEoxd0dzd2V3ck9Kc3dQ?=
- =?utf-8?B?RXhSOFp2ZmUzRzVMZHU4d2FwZGRia1BXb0JHRTdJSFdlK0wvUWZyNFBFcjBF?=
- =?utf-8?B?NGF4MVhWbGhZWllQRFpQOG96OVJqclFrbmZQY2lnL29hWGE1dmtPcEhVZVlm?=
- =?utf-8?B?ZnJFT1NGK3UxMnVjeVE2MmJrM2JIcDVRUlpaWGdYMC81U2UxNzloU0FCbVJJ?=
- =?utf-8?B?ODl2WVBEM1ZiaEhxREQ5anpwM1czUmkwa0pyekVKelN3ZjJoNGMyRTg5QUFQ?=
- =?utf-8?B?Z3Y2T2JkeFppOURlR1BLbUYyM3dTbG1LMDJsdFdSdmt5eTUxcTY3YkZJV2lo?=
- =?utf-8?B?MkZMM2RGVGhlRHcvNW1Xd3ZqcFpYbnU3UUpuVlVJeGp6U3k4QitVVGhQVXFV?=
- =?utf-8?Q?Anzr61O1YDmvW1t7V6?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1e502baf-8fe5-4cb8-9da7-08df5d378670
-X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 18:48:37.1926
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: k3nVPxImKialn4Lk54fklRk3EQWdXxC/1XD/whkHy8JJupYhHYPQfPv0XZLRogLm
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB8502
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_104845_757456_38CD6398 
-X-CRM114-Status: GOOD (  28.82  )
-X-Spam-Score: -3.0 (---)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMQQrCMBAAv1L27EKyqTH6FfHQJBtdwVqyVQqlf
+ zfqcQZmVlCuwgqnboXKb1F5jg1o10G6DeOVUXJjIEPekg0Ye8yiE1K2zpRY0AVnwtGXPqQ9tGy
+ qXGT5Lc/wmA8eLn+rr3jnNH9vsG0f40eHA3oAAAA=
+X-Change-ID: 20261218-b4-disp-2d130fbf-3830896f48c5
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: Nelson Yu <nelson.yu@mediatek.com>, 
+ Soul Huang <Soul.Huang@mediatek.com>, linux-kernel@vger.kernel.org, 
+ Shayne Chen <shayne.chen@mediatek.com>, Quan Zhou <quan.zhou@mediatek.com>, 
+ linux-mediatek@lists.infradead.org, Leon Yen <leon.yen@mediatek.com>, 
+ linux-wireless@vger.kernel.org, Deren Wu <deren.wu@mediatek.com>, 
+ linux-arm-kernel@lists.infradead.org, Sean Wang <sean.wang@mediatek.com>, 
+ Hao Zhang <hao.zhang@mediatek.com>, Rong Yan <rong.yan@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ Johannes Berg <johannes@sipsolutions.net>, 
+ Mingyen Hsieh <mingyen.hsieh@mediatek.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797619904; l=4467;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=COKqJI0ZuCmPQ+0DyZo+tcQrT/HF/w7ow+ZFh6LOa8o=;
+ b=hmwvBOq6LluB3foUMDSf+kvA5RcYBkz4XLMr8lDgTBRoFEqoQPFb1ZnHRWqOsCyydZu+Sqnmi
+ f46/Po70G/pBBPhmeoXIO8KfjXly/q9yRaf4IRIa9qZ1I18QT0DZ62g
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -159,204 +117,108 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: hexlabsecurity@proton.me
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The scheduled scan stop ops of mt7921, mt7925 and mt7615 return the
+error from their MCU command. After an error, cfg80211 sends no stopped
+event and keeps the scheduled scan request, and mac80211 keeps its
+pointer to the interface. 37e3308cb2b6 let the op return an error "to
+solve races with sched_scan_stop", so that cfg80211 does not send the
+event. cfg80211 and mac80211 keep their state until the stop is
+reported or a later stop works. mt76 never reports a stop.
 
-On 12/16/26 13:33, Babu Moger wrote:
-> Privilege Level Zero Association (PLZA) enables a CPU to use a different
-> CLOSID and/or RMID when executing in kernel mode than those used in user
-> mode.
-> 
-> PLZA is programmed per-CPU through MSR_AMD64_PQR_PLZA_ASSOC, which contains
-> the kernel mode CLOSID and RMID, an enable bit for each, and a bit that
-> enables PLZA on the CPU. All fields except the PLZA enable bit must be
-> programmed identically on every CPU in a domain.
-> 
-> Make the register and its field layout available in preparation for resctrl
-> support of PLZA.
-> 
-> Signed-off-by: Babu Moger <babu.moger@amd.com>
-> ---
-> v8: Rename MSR_IA32_PQR_PLZA_ASSOC to MSR_AMD64_PQR_PLZA_ASSOC and all its
->      references.
-> 
-> v7: Updated changelog(Reinette) with minor changes.
->      Minor code comment update.
-> 
-> v6: Updated the code comments to match general format (members first and
->      details after).
->      changelog update.
-> 
-> v5: Sashiko reported:
->      https://sashiko.dev/#/patchset/cover.1783461016.git.babu.moger%40amd.com?part=3
->      Fix the union truncate issue on 32 bit systems by using u64.
->      Updated the changelog and code comments.
-> 
-> v4: Re-wrote the changelog and code comment.
-> 
-> v3: No code changes. Patch order changed. Improved changelog.
-> 
-> v2: No changes. Just rebasing on top of the latest tip branch.
-> ---
->   arch/x86/include/asm/msr-index.h       |  1 +
->   arch/x86/kernel/cpu/resctrl/internal.h | 49 ++++++++++++++++++++++++++
->   2 files changed, 50 insertions(+)
-> 
-> diff --git a/arch/x86/include/asm/msr-index.h b/arch/x86/include/asm/msr-index.h
-> index 82182af9140f..406b5bac26f8 100644
-> --- a/arch/x86/include/asm/msr-index.h
-> +++ b/arch/x86/include/asm/msr-index.h
-> @@ -1308,6 +1308,7 @@
->   /* - AMD: */
->   #define MSR_AMD64_MBA_BW_BASE		0xc0000200
->   #define MSR_AMD64_SMBA_BW_BASE		0xc0000280
-> +#define MSR_AMD64_PQR_PLZA_ASSOC	0xc00003fc
->   #define MSR_AMD64_L3_QOS_ABMC_CFG	0xc00003fd
->   #define MSR_AMD64_L3_QOS_EXT_CFG	0xc00003ff
->   #define MSR_AMD64_EVT_CFG_BASE		0xc0000400
-> diff --git a/arch/x86/kernel/cpu/resctrl/internal.h b/arch/x86/kernel/cpu/resctrl/internal.h
-> index 729ba81e7c19..90f7107056b8 100644
-> --- a/arch/x86/kernel/cpu/resctrl/internal.h
-> +++ b/arch/x86/kernel/cpu/resctrl/internal.h
-> @@ -228,6 +228,55 @@ union l3_qos_abmc_cfg {
->   	unsigned long full;
->   };
->   
-> +/*
-> + * Privilege Level Zero Association (PLZA) is configured via
-> + * MSR_AMD64_PQR_PLZA_ASSOC.
-> + *
-> + * @rmid		: RMID programmed for PLZA.
-> + * @reserved1		: Reserved.
-> + * @rmid_en		: Enable RMID for PLZA.
-> + * @closid		: CLOSID programmed for PLZA.
-> + * @reserved2		: Reserved.
-> + * @closid_en		: Enable CLOSID for PLZA.
-> + * @reserved3		: Reserved.
-> + * @plza_en		: Enable PLZA. When enabled, PLZA applies to the
-> + *			  given CPU.
-> + *
-> + * MSR_AMD64_PQR_PLZA_ASSOC must be programmed on every CPU in a QoS
-> + * domain. Each domain supports a single PLZA CLOSID and/or RMID, and all
-> + * the fields except @plza_en must be programmed identically in a domain
-> + * to ensure consistent behavior.
-> + *
-> + * CLOSID and RMID selections are controlled independently. When PLZA is
-> + * enabled (@plza_en = 1), CPL0 uses CLOSID and RMID values from
-> + * MSR_AMD64_PQR_PLZA_ASSOC depending on the corresponding enable bits.
-> + * When PLZA is disabled (@plza_en = 0), the CLOSID and RMID are always
-> + * taken from MSR_IA32_PQR_ASSOC regardless of privilege level.
-> + *
-> + * - @rmid_en = 1: use the RMID from MSR_AMD64_PQR_PLZA_ASSOC if @plza_en = 1.
-> + * - @rmid_en = 0: use the RMID from MSR_IA32_PQR_ASSOC.
-> + * - @closid_en = 1: use the CLOSID from MSR_AMD64_PQR_PLZA_ASSOC if @plza_en = 1.
-> + * - @closid_en = 0: use the CLOSID from MSR_IA32_PQR_ASSOC.
-> + *
-> + * This allows PLZA to override only RMID, only CLOSID, or both. If both
-> + * @rmid_en and @closid_en are clear, the effective behavior is the same as
-> + * when PLZA is disabled, with RMID and CLOSID used from MSR_IA32_PQR_ASSOC
-> + * irrespective of privilege level.
-> + */
-> +union msr_pqr_plza_assoc {
-> +	struct {
-> +		u64	rmid		:12,
-> +			reserved1	:19,
-> +			rmid_en		: 1,
-> +			closid		: 4,
-> +			reserved2	:11,
-> +			closid_en	: 1,
-> +			reserved3	:15,
-> +			plza_en		: 1;
-> +	} split;
-> +	u64	full;
-> +};
-> +
->   void rdt_ctrl_update(void *arg);
->   
->   int rdt_get_l3_mon_config(struct rdt_resource *r);
+On the mt76 tree at 5b05cc15b1f4, the runs in 1/2 show:
 
-I'm not sure if I missed these comments in earlier versions.
+  - when the interface is closed, the WARN_ON at
+    net/wireless/core.c:1905 (cfg80211_netdev_notifier_call). Seen
+    with the device unplugged, with its bus hung, with -EPROTO on the
+    command endpoint, and on mt7925u with a stop command that gets no
+    answer
+  - no new scheduled scan: the next sched_start fails with
+    -EINPROGRESS
+  - a read of freed memory. The interface is deleted while mac80211
+    still points to it. A stop requested on another interface of the
+    same wiphy then reads it:
+    "BUG: KASAN: use-after-free in ieee80211_request_sched_scan_stop"
 
-Sashiko reported:
-https://sashiko.dev/#/patchset/cover.1797449633.git.babu.moger%40amd.com?part=3
+Setting up the read needs CAP_NET_ADMIN and a stop that fails while
+the device stays bound. After an unplug or a USB reset the wiphy is
+gone, and the read cannot follow. By inspection, not run: once the
+request and the pointer are stale, other code reads through them too.
+ieee80211_scan_rx() reads through the pointer for a received probe
+response, and nl80211_prep_sched_scan_msg() reads through the request
+for a results event.
 
-commit 3719170a0db5ac13ad50b7c570cb1a6e59850273
-Author: Babu Moger <babu.moger@amd.com>
+  1/2  mt7921 and mt7925: send the stop command and return 0
+       whatever it returns; on mt7925, also clear
+       MT76_HW_SCHED_SCANNING. Its notes have the before and after
+       results
+  2/2  the same change for mt7615, whose stop op runs only on the
+       MT7663 with its offload firmware. By inspection: I have no
+       software model of that device. Built, not run
 
-x86/resctrl: Add PLZA MSR definition and field layout
+Other drivers already do this. brcmfmac, wil6210, mwifiex, wlcore and
+ath6kl never return an error from their stop command. iwlmvm returns 0
+for a device that is off. That return came in with 90ea15c1148b, for
+RFKILL; that commit's message describes a warning and the same refusal
+of a new scan.
 
-This commit defines MSR_AMD64_PQR_PLZA_ASSOC and its bitfield layout in
-union msr_pqr_plza_assoc for AMD Privilege Level Zero Association (PLZA)
-support.
+The kernel-doc of sched_scan_stop in include/net/cfg80211.h says that
+the op "must stop the scheduled scan" before it returns. With the
+series, the op also returns 0 when a device that still works did not
+get the command. 1/2's notes say what happens then.
 
-> diff --git a/arch/x86/kernel/cpu/resctrl/internal.h 
-b/arch/x86/kernel/cpu/resctrl/internal.h
-> index 729ba81e7c19d..90f7107056b85 100644
-> --- a/arch/x86/kernel/cpu/resctrl/internal.h
-> +++ b/arch/x86/kernel/cpu/resctrl/internal.h
-> @@ -228,6 +228,55 @@ union l3_qos_abmc_cfg {
+The series changes only mt76. cfg80211 and mac80211 still keep the
+request and the pointer after any driver's stop op returns an error.
 
-[ ... ]
+Tested with software models of the MT7921U and the MT7925U (raw_gadget
+on dummy_hcd), under KASAN and lockdep. I built the mt76 directory of
+the mt76 tree (github.com/nbd168/wireless, branch mt76) at
+5b05cc15b1f4 as modules, with and without the patches, for a 7.4-rc5
+kernel made from wireless-next at cf8d283d5db6. cfg80211 and mac80211
+are from wireless-next. W=1 and sparse on the mt76 directory print no
+warning with or without the patches.
 
-> +union msr_pqr_plza_assoc {
-> +	struct {
-> +		u64	rmid		:12,
-> +			reserved1	:19,
-> +			rmid_en		: 1,
-> +			closid		: 4,
-> +			reserved2	:11,
-> +			closid_en	: 1,
-> +			reserved3	:15,
-> +			plza_en		: 1;
-> +	} split;
-> +	u64	full;
-> +};
+Not tested: a real adapter, PCIe, SDIO, mt7615 and mt7663.
 
-Can the 4-bit split.closid field silently truncate CLOSIDs >= 16?
+v2:
+ - 1/2: mt7925 also clears MT76_HW_SCHED_SCANNING in the stop op.
+   mt7925_mcu_sched_scan_enable() changes the bit only after it
+   allocates the command. So in v1, a failed allocation in the stop
+   left the bit set. mt792x_pm_power_save_work() does not put the
+   device to sleep while that bit is set. The review bot pointed this
+   out on v1 [1]. 1/2's notes have the runs.
+ - 1/2: the list of cases in which the stop command fails moved from
+   the commit message to the notes.
+ - 2/2: unchanged.
+v1: https://lore.kernel.org/all/20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me/
 
-__rdt_get_mem_config_amd() and rdt_get_cache_alloc_cfg() enumerate
-num_closid from CPUID without capping it to 16.  On platforms where
-closids_supported() exceeds 16 (such as AMD MBA with rdt=!l3cat),
-control groups can be created with closid >= 16.
+[1] https://sashiko.dev/#/patchset/20261218-b4-disp-4fdc6d7c-v1-0-1cd87a461e15@proton.me?part=1
 
-When such a group is selected for kernel mode, assigning the u32 closid
-to split.closid drops the upper bits (programming CLOSID 16 as CLOSID 0)
-while resctrl reports the intended group as active.
+---
+Bryam Vargas (2):
+      wifi: mt76: mt7921, mt7925: do not fail a scheduled scan stop
+      wifi: mt76: mt7615: do not fail a scheduled scan stop
 
-Should split.closid be widened if the MSR allows it, or should resctrl
-cap or reject CLOSIDs >= 16 when PLZA is used, similar to 84b4b620af7d
-("x86/resctrl: Correct ABMC counter ID field width")?
+ drivers/net/wireless/mediatek/mt76/mt7615/main.c |  8 +++++---
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c |  8 +++++---
+ drivers/net/wireless/mediatek/mt76/mt7925/main.c | 10 +++++++---
+ 3 files changed, 17 insertions(+), 9 deletions(-)
+---
+base-commit: 5b05cc15b1f4ca4dd7f0da47e94cc44f897455a5
+change-id: 20261218-b4-disp-2d130fbf-3830896f48c5
 
-======================================================================
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
 
-We know that the currently supported CLOSID and RMID widths are 4 bits 
-and 12 bits, respectively.
-
-The specification allows CLOSID and RMID widths to increase to 16 bits 
-and 32 bits, respectively.
-
-COS_WIDTH is calculated as ceil(log2(1 + CPUID 
-Fn0000_0010_EDX_x1[MAX_COS])).
-RMID_WIDTH is calculated as ceil(log2(1 + CPUID 
-Fn0000_000F_EBX_x0[MAX_RMID])).
-
-However, the MSR layout provides only 15 bits for CLOSID and 31 bits for 
-RMID.
-
-It seems the best option is to expand the CLOSID field to 15 bits and 
-the RMID field to 31 bits. I can make those changes.
-
-Should we also cap num_closid at 15 bits and num_rmid at 31 bits during 
-when enabling PLZA from arch side?
-
-Thanks,
-Babu
 
 
