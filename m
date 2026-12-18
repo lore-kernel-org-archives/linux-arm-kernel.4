@@ -2,156 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 203FB606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AAE6606A6BF
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JxunARd6;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Xt3WRuxL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z+qVXZ95;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=MWSuOT7R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
-	In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:
-	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=kQkeY2+XXkd47jQHXGLSeyedMom20Twph9ZDFWGo+js=; b=JxunARd6S8dZ4tLeuUVOfICDoQ
-	uzR5eQ7vcePVOw7AOhHApKO4+BSQSGGVJApEC30BLlOiALrRyLXrBz8Ck7NazTjunrzD6JVgCH/TO
-	Z1LmZwwvf7o1EAQ8X4EZiVu7MoRUY+rgo6BSqGDLVN1v1FN+uFMwE80a92t+mEtNEpyuqCMng+w29
-	/yFBX9M8Q4iRMPlqoJwM6MnQTjylx5dE8OoPFrxxp0maWSa9MC5u8is/QdeCyUB4qoIYg85ji3IC4
-	F7wWgP+On/FnaWuH/p7aMJQBv/K7rhs59VRvC/D/5pnh8tYipBNZaeTTvG5lMS80irVd/GpYoMz8b
-	OKW38jEQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ZdCCkBSfVH57bhX0QGACfazJxSNscT+EWybN++eBq30=; b=z+qVXZ95qSeDMB
+	JwmuU6YJR7LLIDiaymqcHol3SpDSPDMQzBtbQhFOwEGVeqIk+XJkxuJUjsm9sYV3sJrMBW4c2OVsv
+	vmNG87gRjvvbM4FD9j6wzkglWhGSbRLa1yuI1QHhVeF+Dzo3Qt2oxsdHCXW1Foy91F/WFCLKt1Kyz
+	mgr7miKYaDYbzKgIwH9mdOe+6K2I9sdYFXWkeT5gIuLmYYdSApeEZZyW6ixJ7GDYGysLbkVoiREep
+	qU/HIlydS1cMBcLqUJfk2t5YHVhqQiiYDIYZQYWh7c+zLaxhF0AlPOEH4zDSAaAHJR9GlMoUbHUD0
+	2W1lh/mzG6PKtd31QvJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNCr-00000000yfx-3bF5;
+	id 1xeNCr-00000000yeg-104k;
 	Fri, 18 Dec 2026 01:56:25 +0000
-Received: from mail-francecentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c20a::7] helo=PA4PR04CU001.outbound.protection.outlook.com)
+Received: from relay.smtp-ext.broadcom.com ([192.19.144.207])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNCg-00000000yWU-27za
+	id 1xeNCa-00000000ySW-0rTy
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 18 Dec 2026 01:56:15 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dPt3uyIAluLct0LRL6lVXYGwCr9HCcbvqynRj5ywP2j3xdxTNT0eL/oqEJVbGrMTNvQaEjEoSf5zNRWRKrAwfB2xr+g38b1eYrO0XLmVWoDtxZkbII4xSo8UE3tVsoK97O/nkD9uXbmxqaw4i1svWODfiLUk9rXNtP5TleABgJ71axvazBNdqXkwWerNJi48ay6WSC6In4Tfmv0kHbYCaTe64QX1Deaxa9xawIohX/LQISy2k1zTOmyKEGWoeDzRZoeq5ZtnZLX9HjIHfkXYv6viPvRwGnVQTzkdNhWPT0qZ64fBR3t65oKa5nQqVisQxssY+BhBgjshjeJqJYsZkQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kQkeY2+XXkd47jQHXGLSeyedMom20Twph9ZDFWGo+js=;
- b=uAOuHmlIevpI7Cq679HhIAXBzN6hLtJzlycK/y6jRDC1C8yyrSLynOb7ybeihi/KZ2kd70AbR0SnJlDlMnZRmpYzzwXwDLmBI+QvPKF8WA3QRHTGkvduZXF07AHHORL2HJnKrYNrR4MwQcb7uZESHUZA53CXXoXr2wtyGFPXdNUGzyBHb8u803HAso4CV3wS3/1DT6uSHzUkGp1rA6qS7pGycfmlQQEKvxFUJnZagox595Ng9uuKpRXwxLTYIrRGReLRyCjx3s2WlIvrTJIpr5bmPVrE9DPDgaKz39+sQAxzuh7FcOSn87TpGoZ7PcQKCu5zvrrisDf/FvLCDoyPMQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=kQkeY2+XXkd47jQHXGLSeyedMom20Twph9ZDFWGo+js=;
- b=Xt3WRuxLbNbyZ8ysCNYo8y5C/c0BO+Aq3icTFdM6ufMWtqpqcgCdH1CVNvqYHxmr3p97AZ6rW4LihutZ8KdEOWDDENBp8A3m7aodQ/TfeRc+syepRaNOiOcjRYR6Lvyi95kagjAjFxyI/N+c5GwHSz8PdlEUGFOhOTihAaMeS4LmmfUhasy1GMEfc4WJkt4+Au8xRku3bXTRHid4wJmqaSCsoLymAuVsKeXDyqDdWaUPDvfvQQhcQLE4WI/PJ5ZnjqSGHDC9NF6eMdqDjN0gU6+JofmpHjTNIME7glLZ90nX8vnJ5BHioHf2pwaPACFtXViC+yxa/zSJeUWjEoVZCA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB8PR04MB6667.eurprd04.prod.outlook.com (2603:10a6:10:10e::22)
- by AS1PR04MB9239.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 01:56:05 +0000
-Received: from DB8PR04MB6667.eurprd04.prod.outlook.com
- ([fe80::e1b:d361:7aba:6960]) by DB8PR04MB6667.eurprd04.prod.outlook.com
- ([fe80::e1b:d361:7aba:6960%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 01:56:05 +0000
-From: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Date: Fri, 18 Dec 2026 10:00:52 +0800
-Subject: [PATCH v7 6/6] media: imx8-isi: Enable RAW10/12/14 output LSB
- alignment on i.MX952
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-isi_imx952_v6-v7-6-f745c3c4864d@oss.nxp.com>
-References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
-In-Reply-To: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797559248; l=4092;
- i=guoniu.zhou@oss.nxp.com; s=20250815; h=from:subject:message-id;
- bh=EKSiTTYuAZYSYyzrmq3awTo64anI9PcUp4WnwWambO4=;
- b=Z0JRJQbdvdJzV5/Yo41/vN78VG0BLOWKprCIl51aYRoc+zPFYjkcqXYJwGqXf2JL0q4/d722w
- tnfqZlcWPwyAWgbvRBsAZEAh1ux9+/7qwQiZbLlTi6B2G7/13Bp1le7
-X-Developer-Key: i=guoniu.zhou@oss.nxp.com; a=ed25519;
- pk=MM+/XICg5S78/gs+f9wtGP6yIvkyjTdZwfaxXeu5rlo=
-X-ClientProxiedBy: SI1PR02CA0054.apcprd02.prod.outlook.com
- (2603:1096:4:1f5::13) To DB8PR04MB6667.eurprd04.prod.outlook.com
- (2603:10a6:10:10e::22)
+Received: from mail-lvn-it-01.broadcom.com (mail-lvn-it-01.lvn.broadcom.net [10.36.132.253])
+	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 28F76C003E14;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 28F76C003E14
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=broadcom.com;
+	s=dkimrelay; t=1797558966;
+	bh=TgpMN7HNrJNXThlfHz6yqHYoM5D3aJv4MC7D+e1Kzgg=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=MWSuOT7Rwm9/l67k02Va/TI3QzJcHYUMUcFiW0mYnOUvKwomi9gVxzdWCKd+etQ6Y
+	 aE5mDt9Xfg0PZGxbP1F3ZzZEhXCjp1mgvoejOIymAWNXcrJMPet63BkNRxe+wasBgh
+	 dKGV6Libw88cC8u/WrWbbY5PTozmVxg7Kpspbq7k=
+Received: from lvnvdb8054.lvn.broadcom.net (lvnvdb8054.lvn.broadcom.net [10.17.214.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id D6B9BA8A;
+	Thu, 17 Dec 2026 17:56:05 -0800 (PST)
+From: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	jitendra.vegiraju@broadcom.com,
+	richardcochran@gmail.com,
+	linux@armlinux.org.uk,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	bcm-kernel-feedback-list@broadcom.com,
+	bpf@vger.kernel.org,
+	horms@kernel.org,
+	florian.fainelli@broadcom.com,
+	quic_abchauha@quicinc.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com
+Subject: [PATCH net-next v10 1/4] net: stmmac: Add DW25GMAC support in stmmac core driver
+Date: Thu, 17 Dec 2026 17:55:57 -0800
+Message-ID: <20261218015600.162555-2-jitendra.vegiraju@broadcom.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR04MB6667:EE_|AS1PR04MB9239:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 74787f64-a8d7-49fe-a173-6368bc8e194a
-request-id: 47794d65-ea00-40d6-26eb-08df5caa13c5
-X-MS-Office365-Filtering-Correlation-Id: 47794d65-ea00-40d6-26eb-08df5caa13c5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|7416014|18002099003|22082099003|921020|10067099003|261026121527099003|261026140227099003|261022105027099003|261022113327099003|261022075727099003|261028144727099003|261021123027099003|261021121427099003|261021135927099003|261102123227099003|261009223027099003|56012099006|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: +mZdcDAOetPwfRr6WnBF0noQhAWtEPOSBZiQyHy3r+yg6m4VtSSkeEn07mU9bb9TrcMBUEPSl6qJA4LMxpXd1s3ObU6wFIjjiqRUVA+pVGa4DmtturareyzgMSECOLyqLzx05tUq94wFj6GL6INyr+bDBsyX96G4GBNSbaHxUraaNLSugsJIz8jwXpmJ2GRZ0zVBUO6lnRT3MRUGFfZzvt1xwBWCRzIe3Y5/4tHOYnOMtJ+N2/1Ul6IVDegiyG1Up9ebMKAruX41FTNNSx5yHkOv4B0boSe+tepViOl3NvBNRtnZ0IVzXht/vl2rUKULcUbNzii3ii18PhPKYDWz30ilnUSRAWF25B5esAj1pjhT4lQPC/Vv09cT6gzeRZWYNGJOBaLQ+ppI9eaYQ36xwhM/lnMVmjImvc2TPmOxd7M5gOq6dvtff6TxgrH1HbaZSRufp6+IQfkz6c8j5OwpX7SnyhXqOZ/LzDg9aUDGvr6Ec6QuoHSX4cY/IEXlmM6PJqaG/UJIsMYyEoUx9n4pUPffxLG50tthK78ghK54GTG13fj/UWgonJvT8WEmPgoi4KlTRB/+FINDsAVmXDASszbTKpuXqGHfll3XI64ee9qFQnQGg08fnqr1ckvalmnkKlsLF+sKYrMUNx/Z6yr0Mvhj8Z8ai2pICY5Y4eokNsmd/2vrSmREZfGiNK4wVq2E6FhnhjB6xFETVavOQD9lIQ==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(7416014)(18002099003)(22082099003)(921020)(10067099003)(261026121527099003)(261026140227099003)(261022105027099003)(261022113327099003)(261022075727099003)(261028144727099003)(261021123027099003)(261021121427099003)(261021135927099003)(261102123227099003)(261009223027099003)(56012099006)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VGJaNmQxOUZjVXQwUHVkZ2JBSFZqU3h1RUNpcklXNW0xNS9ZUGFhYmJ2RkR2?=
- =?utf-8?B?dm5ZZmVtMEpuS2hpVUtrdjNyM2xscHJDS1cycWExSndmZkpKWWEvUmM0a01J?=
- =?utf-8?B?MVc2SVVoanhINXgydlZqVUdyL04zbmlvdkFxVW1WdVVuWnprR1FvdmFNbjBX?=
- =?utf-8?B?TDR2VDJLaGFXUXNoVFhjSk9qbC9PU2VLMFJDOVVuNlpxbFBFS01RVFNwcGFO?=
- =?utf-8?B?M05pYWo2MjcybE55cTRxY3Y5OWwzckxZS0VyVWlSNWpBc3MwVkhPRXVwNHcz?=
- =?utf-8?B?a0JqbjJINmlROVR2bXJBWlJYOEdJbjNDSUhBc2UzTHZFRWxBS090bkJ6U2tB?=
- =?utf-8?B?emMyYmU5UzY2ZWZKaW91UEpGZ3FRRjhkTlZOcGRneC9vOHUvUmRDMHZEMHBL?=
- =?utf-8?B?eGhEcGgySW5iN2ZpU0lrR05vVUNuWWh6aVBBdEZmRjA1MGdEazB3Z0VSVEdj?=
- =?utf-8?B?aDBFaFdMbDZ4Z3lqNWcxcDFLWFNHUms3Q1dVR3E0OVZMRWNJcVE3TVNTdFFh?=
- =?utf-8?B?ZHI4djd4ejBSU3o5VUo5TS9lOW1Fc2dzdktkd01kZkZ3TlEyTEZxc0MzOW9N?=
- =?utf-8?B?V0Z5RGlFUE9BQUZ1Z3V6MTAvTTFZdTIwMzJ4U1VGS3VwQlpNR0h1U2xZMXRP?=
- =?utf-8?B?bmlmamgzVEw2VGFveXI3d2YxaFg4OGh1RGoxUFc2VGZXZGI5cGVDNnlLOHhL?=
- =?utf-8?B?NTdqY0JsSFlXYjZwTXBHSk43aDFNMGpKbVlqaVRKaW1zNnRDSGVXd2VHVFRE?=
- =?utf-8?B?akttZzg5MUhuczlQb1BpTE9UbEtEdUxxQm1vR1hiMWk1S0RmeTYxUDQwbkZH?=
- =?utf-8?B?T3NneHhuR1lrL3FWMHZiaXZoVU5XVjFnZU16Zmh4Tmg0Z2ZRSUJ4RWRGaUNl?=
- =?utf-8?B?WHBNYlMvOGhUOXNkamkrTCtsVEcwaTVvQ2lSU3p6UmdNZFNHMXV4eWZ1WWRU?=
- =?utf-8?B?MUV2eStJdERDTm45WHMzd3p2Q2M2RXdXWnRHOGVWZG1jRVVtWnNKMTFRRElw?=
- =?utf-8?B?KzlwZEJka1N5emdsS1pLY3RxcFpvMjZsMWxJcFh0QVN0RTlWd3puVHZrTHFM?=
- =?utf-8?B?YXhqeVZuYzhwY1A0VFMyMTJSUWJRayt0dkZGWEUvRFRIWVRXMzN1OVI3WjJX?=
- =?utf-8?B?eWluOXhjdGFnV0ZQZGR1ZzRHcUZJalQ0bmpUMm4rNVYrc0pmbURKVjZodmty?=
- =?utf-8?B?Q25CcW13NWMyNnI4OFN0VUcrTmtFdnBTdVdLR2FtYzJYKzg1QW5ST2Y2MEQz?=
- =?utf-8?B?cWwvOGg0amNJTm10V09HVFRyOC85bUNjZDJVMGNqRFNqbEE4ZFR5S2x3ZWNy?=
- =?utf-8?B?bUNNeWtMQ1pTeUV2RWF6OHA5cGttQ09vMmtHUWZURVdiQXhRM21vVGx4S3pw?=
- =?utf-8?B?R3RpSmU4c3o1MDVZdW1DQWFmTTNwdEhIMnpsL0EybkpZWDJPWFRLaFRMZElH?=
- =?utf-8?B?Q0JCa1U0Y1ZRMjk2cFFTaS9NNWV3K25tRlI1azczYUdTSExjN3VCdUVBY3dr?=
- =?utf-8?B?QW8vUHZnbzFsN2hyOWw0YWxwRzk0MGJFSVlrN0NHQm1jR1RocUZ1cE1PQW1m?=
- =?utf-8?B?MU11blVkZ2tXQnFZR1VWLzJpN3RyNTlGTm9SVGRWbHFlVEdPL2FOVHB0THo3?=
- =?utf-8?B?R1A5WW1WR2dlY1NwTHhRb2RsVWxCUHlJcUFVMEVWNWk0Q243NjdEalkrLzI4?=
- =?utf-8?B?SGc0d0xRR3llVTdNaW9NM1IvU0tzV2NQUTUxamVCelorT2s2U2NTS0Z3ZnBt?=
- =?utf-8?B?eFN0Q2I2eDQvNVRQNHFUWHNNU2lyT3ZhL21telAyTVp0cFFaMGtGend6S0JC?=
- =?utf-8?B?eFo5QUxDR05MT0FMdmVmQi9aNFZSVkc0TTQxa1JRRm5DRC8xYXArYUcremlp?=
- =?utf-8?B?SGN6WUhJREw2czJvSGxyS2ZrYjBDZlJEYmR1VjYzY0Nya1R4aXVRZnVpUXlu?=
- =?utf-8?B?cmNrWXhwQ1l5aUE5bzJoV1dreDZrVkNkaW5LdjYvQ3phYy8rVFUvVVoya0Ez?=
- =?utf-8?B?cXZTTTB0OGttNFdnOEFjeGVjemN2SWJVUzlWZVFxQ2RxMGwzUFlhbm9UUlB0?=
- =?utf-8?B?Tyt1c3lKYkdFTFlSekhGQ1Mybm1uYzZWVjFOYVg3N0krUXlsVGdPb1A4dXZC?=
- =?utf-8?B?YlRKaHVYRERROCtNcFBjS2NCUDVMbTljZVl3cUZQMEl0WGFYT3R0dTlBbjRa?=
- =?utf-8?B?WlV6NUxVVHh0RmFiWjVPYm84MmFFRWMvTVZmSnRoZmJCclZHWXJreTljM2RF?=
- =?utf-8?B?TzArcDNUL2dublNzVVNWTDl1c1YzOGk1ZERzVW5sNk5ESFRrUGI2UWtvZXB1?=
- =?utf-8?B?TlBCSWw0bWtlT1UrWmNjdkUzcTlpbWRUTi9jYkxZQ0dSTW5kSGtNdVJKVVpy?=
- =?utf-8?Q?+fis2FaEqKZ+x22PZ31EXTmGjYPu9nKlz2GlQ?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 47794d65-ea00-40d6-26eb-08df5caa13c5
-X-MS-Exchange-CrossTenant-AuthSource: DB8PR04MB6667.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 01:56:05.8258
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OG/qJSpJO0+8fqWGrlSao9RSYvm1kM1yS3MgBEa3Bz2s+9cwbNV9ged5sxP/k7j05s1w3OxlC91sOCfHeo1Sjq0fXp9TjGm/IVaY2/xBqOHiVsBAl9xd01hlBDEhcDhK
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS1PR04MB9239
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_175614_570999_D7CFD71C 
-X-CRM114-Status: GOOD (  17.86  )
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261217_175608_458337_D54EECEC 
+X-CRM114-Status: GOOD (  24.61  )
+X-Spam-Score: -3.8 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -162,110 +96,652 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Before i.MX952, the ISI RAW10/12/14 output formats are always
-MSB-aligned, which is not compatible with the V4L2 RAW format
-definition that requires LSB alignment.
+From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 
-From i.MX952 onwards, the ISI introduces CHNL_CTRL_RAW_OUT_LSB_ALIGN
-to select whether RAW10/12/14 outputs are MSB or LSB aligned. Enable
-it so the driver produces correct V4L2-compatible LSB-aligned output.
+The DW25GMAC introduced a new DMA architecture called Hyper-DMA (HDMA) for
+virtualization scalability. This is realized by decoupling physical DMA
+channels(PDMA) from potentially large number of virtual DMA channels(VDMA).
+The VDMAs provide software abstraction to driver that map to PDMAs for
+frame transmission and reception.
+Since DW25GMAC is built on XGMAC core, majority of XGMAC core driver
+infrastrutcure can be reused. A new device_id version number (0x55) is
+allocated for 25gMAC.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
+To add support for the HDMA in 25GMAC, a new instance of dma_ops,
+dw25gmac400_dma_ops is introduced.
+To support the current needs, a simple one-to-one mapping of dw25gmac's
+logical VDMA (channel) to TC to PDMAs is used. Most of the other dma
+operation functions in existing dwxgmac2_dma.c file are reused whereever
+applicable.
+Added setup function for DW25GMAC's stmmac_hwif_entry in stmmac core.
+
+Signed-off-by: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 ---
-Changes in v7:
-- Restore this as a standalone RAW alignment patch.
-- Use the renamed RAW output helper for RAW16 fallback (Laurent).
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   2 +-
+ drivers/net/ethernet/stmicro/stmmac/common.h  |   5 +
+ .../net/ethernet/stmicro/stmmac/dw25gmac.c    | 198 ++++++++++++++++++
+ .../net/ethernet/stmicro/stmmac/dw25gmac.h    |  92 ++++++++
+ .../net/ethernet/stmicro/stmmac/dwxgmac2.h    |   1 +
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  59 ++++--
+ .../ethernet/stmicro/stmmac/dwxgmac2_dma.c    |  51 +++++
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |   1 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h  |   1 +
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c |  11 +-
+ 10 files changed, 397 insertions(+), 24 deletions(-)
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
 
-Changes in v4:
-- Split RAW_IN_MSB_ALIGN into a separate preceding patch
-- Split RAW format table and RAW14 changes into separate preceding patches
-- Move isi_out_raw_shifted() to regs.h in the preceding workaround patch
-- Rewrite commit message
-
-Changes in v3:
-- Use CHNL_IMG_CTRL_FORMAT_MASK instead of the removed per-platform format_mask (Laurent)
-- Derive raw_out_lsb from the model field instead of dedicated platform data (Laurent)
-- Clarify the CHNL_IMG_CTRL_FORMAT_RAW14 comment: the format is
-  documented on i.MX{8ULP,91,93,95,952} but only used on i.MX952
-- Update the mxc_isi_channel_set_output_format() comment wording
-- Rewrite commit message
-- Add Reviewed-by tag from Frank
----
- drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c  | 23 ++++++++++++++++++++--
- .../media/platform/nxp/imx8-isi/imx8-isi-regs.h    |  1 +
- 2 files changed, 22 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-index ddaf9b452663..eee59e36e6ca 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-hw.c
-@@ -303,6 +303,11 @@ static void mxc_isi_channel_set_panic_threshold(struct mxc_isi_pipe *pipe)
- 	mxc_isi_write(pipe, CHNL_OUT_BUF_CTRL, val);
- }
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Makefile b/drivers/net/ethernet/stmicro/stmmac/Makefile
+index b16a456b730e..e0a41307dd0a 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Makefile
++++ b/drivers/net/ethernet/stmicro/stmmac/Makefile
+@@ -6,7 +6,7 @@ stmmac-objs:= stmmac_main.o stmmac_ethtool.o stmmac_mdio.o ring_mode.o	\
+ 	      mmc_core.o stmmac_hwtstamp.o stmmac_ptp.o dwmac4_descs.o	\
+ 	      dwmac4_dma.o dwmac4_lib.o dwmac4_core.o dwmac5.o hwif.o \
+ 	      stmmac_tc.o dwxgmac2_core.o dwxgmac2_dma.o dwxgmac2_descs.o \
+-	      stmmac_xdp.o stmmac_est.o stmmac_fpe.o stmmac_vlan.o \
++	      stmmac_xdp.o stmmac_est.o stmmac_fpe.o stmmac_vlan.o dw25gmac.o \
+ 	      stmmac_pcs.o $(stmmac-y)
  
-+static bool isi_raw_out_lsb(const struct mxc_isi_pipe *pipe)
+ stmmac-$(CONFIG_STMMAC_SELFTESTS) += stmmac_selftests.o
+diff --git a/drivers/net/ethernet/stmicro/stmmac/common.h b/drivers/net/ethernet/stmicro/stmmac/common.h
+index 17cc0dc7e79d..2316d7807b79 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/common.h
++++ b/drivers/net/ethernet/stmicro/stmmac/common.h
+@@ -42,8 +42,11 @@
+ #define DWXGMAC_CORE_2_20	0x22
+ #define DWXLGMAC_CORE_2_00	0x20
+ 
++#define DW25GMAC_CORE_4_00	0x40
++
+ /* Device ID */
+ #define DWXGMAC_ID		0x76
++#define DW25GMAC_ID		0x55
+ #define DWXLGMAC_ID		0x27
+ 
+ static inline bool dwmac_is_xmac(enum dwmac_core_type core_type)
+@@ -607,6 +610,7 @@ struct mac_link {
+ 		u32 speed2500;
+ 		u32 speed5000;
+ 		u32 speed10000;
++		u32 speed25000;
+ 	} xgmii;
+ 	struct {
+ 		u32 speed25000;
+@@ -668,6 +672,7 @@ int dwmac100_setup(struct stmmac_priv *priv);
+ int dwmac1000_setup(struct stmmac_priv *priv);
+ int dwmac4_setup(struct stmmac_priv *priv);
+ int dwxgmac2_setup(struct stmmac_priv *priv);
++int dw25gmac_setup(struct stmmac_priv *priv);
+ int dwxlgmac2_setup(struct stmmac_priv *priv);
+ 
+ void stmmac_set_mac_addr(void __iomem *ioaddr, const u8 addr[6],
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+new file mode 100644
+index 000000000000..e5485aec8448
+--- /dev/null
++++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+@@ -0,0 +1,198 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2024-2026 Broadcom Corporation
++ */
++#include "stmmac.h"
++#include "dwxgmac2.h"
++#include "dw25gmac.h"
++
++u32 dw25gmac_decode_vdma_count(u32 regval)
 +{
-+	return pipe->isi->pdata->model == MXC_ISI_IMX952;
++	/* compressed encoding for vdma count */
++	if (regval < 16) /* Direct mapping */
++		return regval + 1;
++	else if (regval < 20) /* 20, 24, 28, 32 */
++		return 20 + (regval - 16) * 4;
++	else if (regval < 24) /* 40, 48, 56, 64 */
++		return 40 + (regval - 20) * 8;
++	else if (regval < 28) /* 80, 96, 112, 128 */
++		return 80 + (regval - 24) * 16;
++	else  /* not defined */
++		return 0;
 +}
 +
- static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
- 					enum mxc_isi_input_id input,
- 					unsigned int vc,
-@@ -362,8 +367,18 @@ static void mxc_isi_channel_set_control(struct mxc_isi_pipe *pipe,
- 	 * that unconditionally aligns data to the MSB. Configure the ISI to
- 	 * select MSB-aligned data.
- 	 */
--	if (pipe->isi->pdata->model == MXC_ISI_IMX95)
-+	if (pipe->isi->pdata->model == MXC_ISI_IMX95 ||
-+	    pipe->isi->pdata->model == MXC_ISI_IMX952) {
- 		val |= CHNL_CTRL_RAW_IN_MSB_ALIGN;
++static int rd_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, int *value)
++{
++	u32 reg_val = 0;
++	int ret;
++
++	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
++	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
++	reg_val |= XXVGMAC_CMD_TYPE | XXVGMAC_OB;
++	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
++	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
++				 !(reg_val & XXVGMAC_OB), 100, 10000);
++	if (ret) {
++		pr_err("dw25gmac indirect read timedout on channel %d", channel);
++		return ret;
++	}
++	*value = readl(ioaddr + XXVGMAC_DMA_CH_IND_DATA);
++	return ret;
++}
++
++static int wr_dma_ch_ind(void __iomem *ioaddr, u8 mode, u32 channel, u32 val)
++{
++	u32 reg_val = 0;
++	int ret;
++
++	writel(val, ioaddr + XXVGMAC_DMA_CH_IND_DATA);
++	reg_val |= FIELD_PREP(XXVGMAC_MODE_SELECT, mode);
++	reg_val |= FIELD_PREP(XXVGMAC_ADDR_OFFSET, channel);
++	reg_val |= XXVGMAC_OB;
++	writel(reg_val, ioaddr + XXVGMAC_DMA_CH_IND_CONTROL);
++	ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL, reg_val,
++				 !(reg_val & XXVGMAC_OB), 100, 10000);
++	if (ret)
++		pr_err("dw25gmac indirect write timedout on channel %d", channel);
++	return ret;
++}
++
++void dw25gmac_dma_init(void __iomem *ioaddr,
++		       struct stmmac_dma_cfg *dma_cfg)
++{
++	u32 tx_pdmas, rx_pdmas;
++	u32 hw_cap;
++	u32 value;
++	int ret;
++	u32 i;
++
++	value = readl(ioaddr + XGMAC_DMA_SYSBUS_MODE);
++	value &= ~(XGMAC_AAL | XGMAC_EAME);
++	if (dma_cfg->aal)
++		value |= XGMAC_AAL;
++	if (dma_cfg->eame)
++		value |= XGMAC_EAME;
++	writel(value, ioaddr + XGMAC_DMA_SYSBUS_MODE);
++
++	/* Get PDMA counts from HW */
++	hw_cap = readl(ioaddr + XGMAC_HW_FEATURE2);
++	tx_pdmas = FIELD_GET(XGMAC_HWFEAT_TXQCNT, hw_cap) + 1;
++	rx_pdmas = FIELD_GET(XGMAC_HWFEAT_RXQCNT, hw_cap) + 1;
++
++	/* Initialize all PDMAs with burst length fields */
++	for (i = 0; i < tx_pdmas; i++) {
++		ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, &value);
++		if (ret)
++			continue;
++		value &= ~(XXVGMAC_TXPBL | XXVGMAC_TPBLX8_MODE);
++		if (dma_cfg->pblx8)
++			value |= XXVGMAC_TPBLX8_MODE;
++		value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
++		wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, i, value);
 +	}
 +
-+	/*
-+	 * Starting with i.MX952, the ISI can output RAW10/12/14 formats with
-+	 * selectable alignment. Use LSB alignment to produce RAW formats that
-+	 * match the V4L2 representation.
++	for (i = 0; i < rx_pdmas; i++) {
++		ret = rd_dma_ch_ind(ioaddr, MODE_RXEXTCFG, i, &value);
++		if (ret)
++			continue;
++		value &= ~(XXVGMAC_RXPBL | XXVGMAC_RPBLX8_MODE);
++		if (dma_cfg->pblx8)
++			value |= XXVGMAC_RPBLX8_MODE;
++		value |= FIELD_PREP(XXVGMAC_RXPBL, dma_cfg->pbl);
++		wr_dma_ch_ind(ioaddr, MODE_RXEXTCFG, i, value);
++	}
++}
++
++void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
++			       void __iomem *ioaddr,
++			       struct stmmac_dma_cfg *dma_cfg,
++			       dma_addr_t dma_addr, u32 chan)
++{
++	u32 value;
++	int ret;
++	u32 tc;
++
++	/* Descriptor cache size and prefetch threshold size */
++	ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
++	if (ret)
++		return;
++	value &= ~XXVGMAC_TXDCSZ;
++	value |= FIELD_PREP(XXVGMAC_TXDCSZ,
++			    XXVGMAC_TXDCSZ_256BYTES);
++	value &= ~XXVGMAC_TDPS;
++	value |= FIELD_PREP(XXVGMAC_TDPS, XXVGMAC_TDPS_HALF);
++	ret = wr_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, value);
++	if (ret)
++		return;
++
++	/* Use one-to-one mapping between VDMA, TC, and PDMA. */
++	tc = chan;
++
++	/* 1-to-1 PDMA to TC mapping */
++	ret = rd_dma_ch_ind(ioaddr, MODE_TXEXTCFG, chan, &value);
++	if (ret)
++		return;
++	value &= ~XXVGMAC_TP2TCMP;
++	value |= FIELD_PREP(XXVGMAC_TP2TCMP, tc);
++	ret = wr_dma_ch_ind(ioaddr, MODE_TXEXTCFG, chan, value);
++	if (ret)
++		return;
++
++	/* 1-to-1 VDMA to TC mapping */
++	value = readl(ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
++	value &= ~XXVGMAC_TVDMA2TCMP;
++	value |= FIELD_PREP(XXVGMAC_TVDMA2TCMP, tc);
++	writel(value, ioaddr + XGMAC_DMA_CH_TX_CONTROL(chan));
++
++	writel(upper_32_bits(dma_addr),
++	       ioaddr + XGMAC_DMA_CH_TxDESC_HADDR(chan));
++	writel(lower_32_bits(dma_addr),
++	       ioaddr + XGMAC_DMA_CH_TxDESC_LADDR(chan));
++}
++
++void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
++			       void __iomem *ioaddr,
++			       struct stmmac_dma_cfg *dma_cfg,
++			       dma_addr_t dma_addr, u32 chan)
++{
++	u32 value;
++	int ret;
++	u32 tc;
++
++	/* Descriptor cache size and prefetch threshold size */
++	ret = rd_dma_ch_ind(ioaddr, MODE_RXDESCCTRL, chan, &value);
++	if (ret)
++		return;
++	value &= ~XXVGMAC_RXDCSZ;
++	value |= FIELD_PREP(XXVGMAC_RXDCSZ,
++			    XXVGMAC_RXDCSZ_256BYTES);
++	value &= ~XXVGMAC_RDPS;
++	value |= FIELD_PREP(XXVGMAC_RDPS, XXVGMAC_RDPS_HALF);
++	ret = wr_dma_ch_ind(ioaddr, MODE_RXDESCCTRL, chan, value);
++	if (ret)
++		return;
++
++	/* Use one-to-one mapping between VDMA, TC, and PDMA. */
++	tc = chan;
++
++	/* 1-to-1 PDMA to TC mapping */
++	ret = rd_dma_ch_ind(ioaddr, MODE_RXEXTCFG, chan, &value);
++	if (ret)
++		return;
++	value &= ~XXVGMAC_RP2TCMP;
++	value |= FIELD_PREP(XXVGMAC_RP2TCMP, tc);
++	ret = wr_dma_ch_ind(ioaddr, MODE_RXEXTCFG, chan, value);
++	if (ret)
++		return;
++
++	/* 1-to-1 VDMA to TC mapping */
++	value = readl(ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
++	value &= ~XXVGMAC_RVDMA2TCMP;
++	value |= FIELD_PREP(XXVGMAC_RVDMA2TCMP, tc);
++	writel(value, ioaddr + XGMAC_DMA_CH_RX_CONTROL(chan));
++
++	writel(upper_32_bits(dma_addr),
++	       ioaddr + XGMAC_DMA_CH_RxDESC_HADDR(chan));
++	writel(lower_32_bits(dma_addr),
++	       ioaddr + XGMAC_DMA_CH_RxDESC_LADDR(chan));
++}
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+new file mode 100644
+index 000000000000..b2eee66f04d5
+--- /dev/null
++++ b/drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+@@ -0,0 +1,92 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/* Copyright (c) 2024-2026 Broadcom Corporation
++ * DW25GMAC definitions.
++ */
++#ifndef __STMMAC_DW25GMAC_H__
++#define __STMMAC_DW25GMAC_H__
++
++/* Hardware features */
++#define XXVGMAC_HWFEAT_VDMA_RXCNT	GENMASK(16, 12)
++#define XXVGMAC_HWFEAT_VDMA_TXCNT	GENMASK(22, 18)
++
++/* DMA Indirect Registers*/
++#define XXVGMAC_DMA_CH_IND_CONTROL	0x00003080
++#define XXVGMAC_MODE_SELECT		GENMASK(27, 24)
++enum dma_ch_ind_modes {
++	MODE_TXEXTCFG	 = 0x0,	  /* Tx Extended Config */
++	MODE_RXEXTCFG	 = 0x1,	  /* Rx Extended Config */
++	MODE_TXDBGSTS	 = 0x2,	  /* Tx Debug Status */
++	MODE_RXDBGSTS	 = 0x3,	  /* Rx Debug Status */
++	MODE_TXDESCCTRL	 = 0x4,	  /* Tx Descriptor control */
++	MODE_RXDESCCTRL	 = 0x5,	  /* Rx Descriptor control */
++};
++
++#define XXVGMAC_ADDR_OFFSET		GENMASK(14, 8)
++#define XXVGMAC_AUTO_INCR		GENMASK(5, 4)
++#define XXVGMAC_CMD_TYPE		BIT(1)
++#define XXVGMAC_OB			BIT(0)
++#define XXVGMAC_DMA_CH_IND_DATA		0x00003084
++
++/* TX Config definitions */
++#define XXVGMAC_TXPBL			GENMASK(29, 24)
++#define XXVGMAC_TPBLX8_MODE		BIT(19)
++#define XXVGMAC_TP2TCMP			GENMASK(18, 16)
++#define XXVGMAC_ORRQ			GENMASK(13, 8)
++
++/* RX Config definitions */
++#define XXVGMAC_RXPBL			GENMASK(29, 24)
++#define XXVGMAC_RPBLX8_MODE		BIT(19)
++#define XXVGMAC_RP2TCMP			GENMASK(18, 16)
++#define XXVGMAC_OWRQ			GENMASK(13, 8)
++
++/* Tx Descriptor control */
++#define XXVGMAC_TXDCSZ			GENMASK(2, 0)
++#define XXVGMAC_TXDCSZ_0BYTES		0
++#define XXVGMAC_TXDCSZ_64BYTES		1
++#define XXVGMAC_TXDCSZ_128BYTES		2
++#define XXVGMAC_TXDCSZ_256BYTES		3
++#define XXVGMAC_TDPS			GENMASK(5, 3)
++#define XXVGMAC_TDPS_ZERO		0
++#define XXVGMAC_TDPS_1_8TH		1
++#define XXVGMAC_TDPS_1_4TH		2
++#define XXVGMAC_TDPS_HALF		3
++#define XXVGMAC_TDPS_3_4TH		4
++
++/* Rx Descriptor control */
++#define XXVGMAC_RXDCSZ			GENMASK(2, 0)
++#define XXVGMAC_RXDCSZ_0BYTES		0
++#define XXVGMAC_RXDCSZ_64BYTES		1
++#define XXVGMAC_RXDCSZ_128BYTES		2
++#define XXVGMAC_RXDCSZ_256BYTES		3
++#define XXVGMAC_RDPS			GENMASK(5, 3)
++#define XXVGMAC_RDPS_ZERO		0
++#define XXVGMAC_RDPS_1_8TH		1
++#define XXVGMAC_RDPS_1_4TH		2
++#define XXVGMAC_RDPS_HALF		3
++#define XXVGMAC_RDPS_3_4TH		4
++
++/* DWCXG_DMA_CH(#i) Registers*/
++#define XXVGMAC_DSL			GENMASK(20, 18)
++#define XXVGMAC_MSS			GENMASK(13, 0)
++#define XXVGMAC_TFSEL			GENMASK(30, 29)
++#define XXVGMAC_TQOS			GENMASK(27, 24)
++#define XXVGMAC_IPBL			BIT(15)
++#define XXVGMAC_TVDMA2TCMP		GENMASK(6, 4)
++#define XXVGMAC_RPF			BIT(31)
++#define XXVGMAC_RVDMA2TCMP		GENMASK(30, 28)
++#define XXVGMAC_RQOS			GENMASK(27, 24)
++
++u32 dw25gmac_decode_vdma_count(u32 regval);
++
++void dw25gmac_dma_init(void __iomem *ioaddr,
++		       struct stmmac_dma_cfg *dma_cfg);
++
++void dw25gmac_dma_init_tx_chan(struct stmmac_priv *priv,
++			       void __iomem *ioaddr,
++			       struct stmmac_dma_cfg *dma_cfg,
++			       dma_addr_t dma_addr, u32 chan);
++void dw25gmac_dma_init_rx_chan(struct stmmac_priv *priv,
++			       void __iomem *ioaddr,
++			       struct stmmac_dma_cfg *dma_cfg,
++			       dma_addr_t dma_addr, u32 chan);
++#endif /* __STMMAC_DW25GMAC_H__ */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+index 1fd501728b18..a815064f5146 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+@@ -17,6 +17,7 @@
+ #define XGMAC_CONFIG_SS_OFF		29
+ #define XGMAC_CONFIG_SS_MASK		GENMASK(31, 29)
+ #define XGMAC_CONFIG_SS_10000		(0x0 << XGMAC_CONFIG_SS_OFF)
++#define XGMAC_CONFIG_SS_25000		(0x1 << XGMAC_CONFIG_SS_OFF)
+ #define XGMAC_CONFIG_SS_2500_GMII	(0x2 << XGMAC_CONFIG_SS_OFF)
+ #define XGMAC_CONFIG_SS_1000_GMII	(0x3 << XGMAC_CONFIG_SS_OFF)
+ #define XGMAC_CONFIG_SS_100_MII		(0x4 << XGMAC_CONFIG_SS_OFF)
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+index 58d1099cc682..b950b638bd67 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_core.c
+@@ -14,6 +14,7 @@
+ #include "stmmac_vlan.h"
+ #include "dwxlgmac2.h"
+ #include "dwxgmac2.h"
++#include "dw25gmac.h"
+ 
+ static void dwxgmac2_core_init(struct mac_device_info *hw,
+ 			       struct net_device *dev)
+@@ -1524,11 +1525,11 @@ const struct stmmac_ops dwxlgmac2_ops = {
+ 	.fpe_map_preemption_class = dwxgmac3_fpe_map_preemption_class,
+ };
+ 
+-int dwxgmac2_setup(struct stmmac_priv *priv)
++static void dwxgmac2_common_setup(struct stmmac_priv *priv, const char *mac_name)
+ {
+ 	struct mac_device_info *mac = priv->hw;
+ 
+-	dev_info(priv->device, "\tXGMAC2\n");
++	dev_info(priv->device, "\t%s\n", mac_name);
+ 
+ 	priv->dev->priv_flags |= IFF_UNICAST_FLT;
+ 	mac->pcsr = priv->ioaddr;
+@@ -1539,6 +1540,19 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
+ 	if (mac->multicast_filter_bins)
+ 		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
+ 
++	mac->mii.addr = XGMAC_MDIO_ADDR;
++	mac->mii.data = XGMAC_MDIO_DATA;
++	mac->mii.addr_mask = GENMASK_U32(20, 16);
++	mac->mii.reg_mask = GENMASK_U32(15, 0);
++	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
++}
++
++int dwxgmac2_setup(struct stmmac_priv *priv)
++{
++	struct mac_device_info *mac = priv->hw;
++
++	dwxgmac2_common_setup(priv, "XGMAC2");
++
+ 	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+ 			 MAC_10 | MAC_100 | MAC_1000FD |
+ 			 MAC_2500FD | MAC_5000FD | MAC_10000FD;
+@@ -1552,30 +1566,37 @@ int dwxgmac2_setup(struct stmmac_priv *priv)
+ 	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
+ 	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
+ 
+-	mac->mii.addr = XGMAC_MDIO_ADDR;
+-	mac->mii.data = XGMAC_MDIO_DATA;
+-	mac->mii.addr_mask = GENMASK_U32(20, 16);
+-	mac->mii.reg_mask = GENMASK_U32(15, 0);
+-	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
+ 	mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
+ 
+ 	return 0;
+ }
+ 
+-int dwxlgmac2_setup(struct stmmac_priv *priv)
++int dw25gmac_setup(struct stmmac_priv *priv)
+ {
+ 	struct mac_device_info *mac = priv->hw;
+ 
+-	dev_info(priv->device, "\tXLGMAC\n");
++	dwxgmac2_common_setup(priv, "DW25GMAC");
+ 
+-	priv->dev->priv_flags |= IFF_UNICAST_FLT;
+-	mac->pcsr = priv->ioaddr;
+-	mac->multicast_filter_bins = priv->plat->multicast_filter_bins;
+-	mac->unicast_filter_entries = priv->plat->unicast_filter_entries;
+-	mac->mcast_bits_log2 = 0;
++	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
++			 MAC_1000FD | MAC_2500FD | MAC_5000FD |
++			 MAC_10000FD | MAC_25000FD;
++	mac->link.duplex = 0;
++	mac->link.speed1000 = XGMAC_CONFIG_SS_1000_GMII;
++	mac->link.speed2500 = XGMAC_CONFIG_SS_2500_GMII;
++	mac->link.xgmii.speed2500 = XGMAC_CONFIG_SS_2500;
++	mac->link.xgmii.speed5000 = XGMAC_CONFIG_SS_5000;
++	mac->link.xgmii.speed10000 = XGMAC_CONFIG_SS_10000;
++	mac->link.xgmii.speed25000 = XGMAC_CONFIG_SS_25000;
++	mac->link.speed_mask = XGMAC_CONFIG_SS_MASK;
+ 
+-	if (mac->multicast_filter_bins)
+-		mac->mcast_bits_log2 = ilog2(mac->multicast_filter_bins);
++	return 0;
++}
++
++int dwxlgmac2_setup(struct stmmac_priv *priv)
++{
++	struct mac_device_info *mac = priv->hw;
++
++	dwxgmac2_common_setup(priv, "XLGMAC");
+ 
+ 	mac->link.caps = MAC_ASYM_PAUSE | MAC_SYM_PAUSE |
+ 			 MAC_1000FD | MAC_2500FD | MAC_5000FD |
+@@ -1592,11 +1613,5 @@ int dwxlgmac2_setup(struct stmmac_priv *priv)
+ 	mac->link.xlgmii.speed100000 = XLGMAC_CONFIG_SS_100G;
+ 	mac->link.speed_mask = XLGMAC_CONFIG_SS;
+ 
+-	mac->mii.addr = XGMAC_MDIO_ADDR;
+-	mac->mii.data = XGMAC_MDIO_DATA;
+-	mac->mii.addr_mask = GENMASK_U32(20, 16);
+-	mac->mii.reg_mask = GENMASK_U32(15, 0);
+-	mac->mii.clk_csr_mask = GENMASK_U32(21, 19);
+-
+ 	return 0;
+ }
+diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
+index 0a6e82a155c0..078e7c1c58ca 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
++++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c
+@@ -7,6 +7,7 @@
+ #include <linux/iopoll.h>
+ #include "stmmac.h"
+ #include "dwxgmac2.h"
++#include "dw25gmac.h"
+ 
+ static int dwxgmac2_dma_reset(void __iomem *ioaddr)
+ {
+@@ -480,6 +481,26 @@ static int dwxgmac2_get_hw_feature(void __iomem *ioaddr,
+ 	return 0;
+ }
+ 
++static int dw25gmac_get_hw_feature(void __iomem *ioaddr,
++				   struct dma_features *dma_cap)
++{
++	u32 hw_cap;
++	int ret;
++
++	ret = dwxgmac2_get_hw_feature(ioaddr, dma_cap);
++
++	/* For DW25GMAC VDMA channel count is channel count */
++	hw_cap = readl(ioaddr + XGMAC_HW_FEATURE2);
++	dma_cap->number_tx_channel =
++		dw25gmac_decode_vdma_count(FIELD_GET(XXVGMAC_HWFEAT_VDMA_TXCNT,
++						     hw_cap));
++	dma_cap->number_rx_channel =
++		dw25gmac_decode_vdma_count(FIELD_GET(XXVGMAC_HWFEAT_VDMA_RXCNT,
++						     hw_cap));
++
++	return ret;
++}
++
+ static void dwxgmac2_rx_watchdog(struct stmmac_priv *priv, void __iomem *ioaddr,
+ 				 u32 riwt, u32 queue)
+ {
+@@ -621,3 +642,33 @@ const struct stmmac_dma_ops dwxgmac210_dma_ops = {
+ 	.enable_sph = dwxgmac2_enable_sph,
+ 	.enable_tbs = dwxgmac2_enable_tbs,
+ };
++
++const struct stmmac_dma_ops dw25gmac400_dma_ops = {
++	.reset = dwxgmac2_dma_reset,
++	.init = dw25gmac_dma_init,
++	.init_chan = dwxgmac2_dma_init_chan,
++	.init_rx_chan = dw25gmac_dma_init_rx_chan,
++	.init_tx_chan = dw25gmac_dma_init_tx_chan,
++	.axi = dwxgmac2_dma_axi,
++	.dump_regs = dwxgmac2_dma_dump_regs,
++	.dma_rx_mode = dwxgmac2_dma_rx_mode,
++	.dma_tx_mode = dwxgmac2_dma_tx_mode,
++	.enable_dma_irq = dwxgmac2_enable_dma_irq,
++	.disable_dma_irq = dwxgmac2_disable_dma_irq,
++	.start_tx = dwxgmac2_dma_start_tx,
++	.stop_tx = dwxgmac2_dma_stop_tx,
++	.start_rx = dwxgmac2_dma_start_rx,
++	.stop_rx = dwxgmac2_dma_stop_rx,
++	.dma_interrupt = dwxgmac2_dma_interrupt,
++	.get_hw_feature = dw25gmac_get_hw_feature,
++	.rx_watchdog = dwxgmac2_rx_watchdog,
++	.set_rx_ring_len = dwxgmac2_set_rx_ring_len,
++	.set_tx_ring_len = dwxgmac2_set_tx_ring_len,
++	.set_rx_tail_ptr = dwxgmac2_set_rx_tail_ptr,
++	.set_tx_tail_ptr = dwxgmac2_set_tx_tail_ptr,
++	.enable_tso = dwxgmac2_enable_tso,
++	.qmode = dwxgmac2_qmode,
++	.set_bfsize = dwxgmac2_set_bfsize,
++	.enable_sph = dwxgmac2_enable_sph,
++	.enable_tbs = dwxgmac2_enable_tbs,
++};
+diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.h b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+index 6895ae21f918..758eaac63b49 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/hwif.h
++++ b/drivers/net/ethernet/stmicro/stmmac/hwif.h
+@@ -693,6 +693,7 @@ extern const struct stmmac_dma_ops dwmac410_dma_ops;
+ extern const struct stmmac_ops dwmac510_ops;
+ extern const struct stmmac_tc_ops dwmac4_tc_ops;
+ extern const struct stmmac_tc_ops dwmac510_tc_ops;
++extern const struct stmmac_dma_ops dw25gmac400_dma_ops;
+ 
+ #define GMAC_VERSION		0x00000020	/* GMAC CORE Version */
+ #define GMAC4_VERSION		0x00000110	/* GMAC4+ CORE Version */
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac.h b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+index db5d144adbc9..00d9602fe9f9 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac.h
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac.h
+@@ -317,6 +317,7 @@ struct stmmac_priv {
+ 	struct stmmac_counters mmc;
+ 	int hw_cap_support;
+ 	int synopsys_id;
++	u32 dev_id;
+ 	u32 msg_enable;
+ 	/* Our MAC Wake-on-Lan options */
+ 	int wolopts;
+diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+index 033e1a1bd3b6..8c1d60f64208 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
++++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+@@ -53,6 +53,7 @@
+ #include "stmmac_xdp.h"
+ #include <linux/reset.h>
+ #include <linux/of_mdio.h>
++#include <linux/acpi.h>
+ #include "dwmac1000.h"
+ #include "dwxgmac2.h"
+ #include "hwif.h"
+@@ -1405,6 +1406,7 @@ static int stmmac_init_phy(struct net_device *dev)
+ static int stmmac_phylink_setup(struct stmmac_priv *priv)
+ {
+ 	struct phylink_config *config;
++	struct fwnode_handle *fwnode;
+ 	struct phylink_pcs *pcs;
+ 	struct phylink *phylink;
+ 
+@@ -1494,7 +1496,14 @@ static int stmmac_phylink_setup(struct stmmac_priv *priv)
+ 			config->wol_mac_support |= WAKE_MAGIC;
+ 	}
+ 
+-	phylink = phylink_create(config, dev_fwnode(priv->device),
++	/* On platforms supporting acpi, when a software node is added
++	 * to describe fixed-link node, the software node becomes
++	 * secondary node to acpi fwnode.
 +	 */
-+	if (isi_raw_out_lsb(pipe))
-+		val |= CHNL_CTRL_RAW_OUT_LSB_ALIGN;
- 
- 	mxc_isi_write(pipe, CHNL_CTRL, val);
- 
-@@ -424,7 +439,11 @@ void mxc_isi_channel_set_output_format(struct mxc_isi_pipe *pipe,
- 	/* set outbuf format */
- 	dev_dbg(pipe->isi->dev, "output format %p4cc", &format->pixelformat);
- 
--	fmt = isi_out_raw_default_msb(info->isi_out_format)
-+	/*
-+	 * Use RAW16 on older platforms to preserve the V4L2 RAW data layout.
-+	 * i.MX952 and later can use native RAW10/12/14 formats directly.
-+	 */
-+	fmt = !isi_raw_out_lsb(pipe) && isi_out_raw_default_msb(info->isi_out_format)
- 	    ? CHNL_IMG_CTRL_FORMAT_RAW16
- 	    : info->isi_out_format;
- 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-index d8684bfd9ce2..62fa9bce9e4d 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-regs.h
-@@ -20,6 +20,7 @@
- #define CHNL_CTRL_CHAIN_BUF_NO_CHAIN				0
- #define CHNL_CTRL_CHAIN_BUF_2_CHAIN				1
- #define CHNL_CTRL_SW_RST					BIT(24)
-+#define CHNL_CTRL_RAW_OUT_LSB_ALIGN				BIT(23)	/* i.MX952 */
- #define CHNL_CTRL_RAW_IN_MSB_ALIGN				BIT(22)	/* i.MX{91,93,95,952} */
- /*
-  * CHNL_CTRL_BLANK_PXL: i.MX8{QM,QXP} only
-
++	fwnode = dev_fwnode(priv->device);
++	if (is_acpi_device_node(fwnode) && is_software_node(fwnode->secondary))
++		fwnode = fwnode->secondary;
++	phylink = phylink_create(config, fwnode,
+ 				 priv->plat->phy_interface,
+ 				 &stmmac_phylink_mac_ops);
+ 	if (IS_ERR(phylink))
 -- 
-2.34.1
+2.43.0
 
 
