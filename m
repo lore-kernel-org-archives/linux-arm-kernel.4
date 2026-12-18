@@ -2,67 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF160606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:38:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D8D606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=raVtfUds;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sKE+j0hR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zOiDQ8jx;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCXl5FCP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g83nuba6GUFfRDKlQDi0xz86qg6iTKMBkf7zp0/kpDU=; b=raVtfUdsx5Dc4j
-	TODEyDzOrJwfC3kAXPFuhXNaXutZWP3Pb8FVLTBXViYVvVwbx05HexEdPyFa11h/4cyYXKW9prArR
-	WqqGvOn5IClT0CfkTaT3S3yQ8aIFCtL+7aB3iuNB0Cf7j4ZvkAWCXH/WuF0losMqg2dKnMj3KpI97
-	73S3l+hnjU/Dy016p0w+rLqWRmCC7HjQOH66tT3Ivh62B//D7PjCsjFt69kC/liIzRS3cgMSERC5H
-	ZeDQSrGQgNkwmWga/R0y/oZE8k+4tm5Gzt5cj1jbVtJpHZ8PgLC+sWvLf5C4QmPBs6gGPtrf4dSyE
-	wHl/ee+EiO0n0j+B8zRg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=; b=zOiDQ8jx+h+f+GAM+m4iZ56QjO
+	Ry6jpRFADDK3lkn9x+Un5ypif3GQCSJe7ox+6ZJthjTnmGrNfA63hMB06fthmBfF+0ElRbLJdPlxY
+	jFZgDKtPDLZGvw8WXIzXqx1E+AJQQlifesXv37VNNKsfsxibQjleY2qX0PVPHGCo/FFRtuqM2bxGc
+	zXAgY//wVskUMdQkGdbblSolWy9ThSiFoCjUXul8Wf8cvepaoXH0xgul2UvO5+GDvA4zUyz51w1Ch
+	1GRQLrkFLWlwN9Lon8V7pV2PqVw6+cx3COuGJ19rURkOz1SqsjVUqpCBJCNBK2BthZqVd8D162VhY
+	jpWV8uaA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xea2Z-00000002we7-48p1;
-	Fri, 18 Dec 2026 15:38:40 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xea1j-00000002wEK-0wAy
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 15:37:50 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7FD491A00;
-	Fri, 18 Dec 2026 07:37:43 -0800 (PST)
-Received: from e133894.arm.com (e133894.arm.com [10.2.80.62])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9F7DE3F86F;
-	Fri, 18 Dec 2026 07:37:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797608266; bh=qGen6QiA/DKayAYV48hTvLnFQ5xewg/PBY+wexG7S9c=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=sKE+j0hRZhp3ghSkiW3Srcp0grQik+RY+cnBET3r6bfF8IN5N+iQa3/LODyPBwkJc
-	 LvSKVd+M6KWs9oFQ8A5xD1TByaqQcqeBJxDW8AnL6fdYAA3klOKkszc7IwAS4PXnWM
-	 0SNt9uvIA44PGkHrwfVKe30imghMR1CsiFiV6eq4=
-From: Sascha Bischoff <sascha.bischoff@arm.com>
-Date: Fri, 18 Dec 2026 15:36:58 +0000
-Subject: [PATCH v2 08/10] KVM: arm64: gic-v5: Gate VPE selection control on
- virtual 1ofN
+	id 1xeYK8-00000002e1i-2k0i;
+	Fri, 18 Dec 2026 13:48:40 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeYJY-00000002dUR-1NUX;
+	Fri, 18 Dec 2026 13:48:04 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BA5CB62840;
+	Fri, 18 Dec 2026 13:48:03 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797601683;
+	b=3jZoGb7Rt8wEurUZoqXnbLGA2JiN4vLGDNxlr1r5hMgj4s81YZTAhh8icNyIDw7hQf6Y
+	 5qcQ09V05atowYFV7KIcysQwsgG3yKws2WzMzfKu3xbv9N8neo53Xe0h+HK6ZLnWpEWby
+	 O2RE1V2dGqqHV/rbr7KcG8ZDLGXcRX6qnaNPb+z9vEUxGmoaM+zB0AkplsQE7c7+bFTje
+	 57cPo7GJNEOeUfUhuqw5693g5a6C+K1elZmh3ZOM2GhjDb075/lQYlN/QWUmMiFqTIrab
+	 pnp8YKkRxkY0M7t4o2sNKkBdFLTwFPYE0NHaHx8FSvK9oBsGRfK1OB8htXoPTm7Roag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797601683;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
+	b=ni+D0gtHMDA4KOwVFrcZQ0aPCAdknzSCbD3LdIac94rx5IeDUTw8/nVa+68MgvLpVbEY
+	 yaGfNa9EjmnDC8AKnjbZhnNhvNAzfnDrXK5LVS7+W3EBqkgdoMYuIV8jilCxwab2qN8/o
+	 dPffcJ0R/kGOgFAaIdvNcasvkcdvvzNk0MA+LLtB1NGbQjDAQ+6rNKZMVAVDlcIjYG2NH
+	 jQNdl3e7YndHOSIHDx9nB5c2kc9v+0WbPGSr/D8Dh4/m3kie9W1Fcb1wagy2RSpeUs+ma
+	 Dv3v6qcsFtktlifYT22E4UfZoJ4HBRaZzGqWQh2LzxqmqgJsEgqsjryvJ79hlQFsLRg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C5F11F00AFB;
+	Fri, 18 Dec 2026 13:48:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797601683;
+	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=dCXl5FCPSQQmvgpfS20EI/jYDKvy5PyMa/ipgbc5Sn2rZbHUGy28thUnSzm+3k8ii
+	 Gpz9Ob35AMizsm6AHi9tqxz3aF1rIweHpUrz+08UY3NBI1szl28XhZPHX68qzpWmrQ
+	 xis14708eLqRB7parSIVS3+MP0VEqaSo2Pt75Fg2pv5sJw41qLGzjPckdfz81ejCEp
+	 BuvPk6hnFoY95esMXGAPfs8a2smqIvn786eKg1o2NkDAtxOfG1fzk4Uj86OjOCQ6bK
+	 aXDR4eoKX272eyQhwx6lKnvV4+xAqzWMcwXd55mjd6+/DONrpwwaKK1nl0XSBZlOyl
+	 z53u7zlqRA6xA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8C1D95533A;
+	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
+From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
+Date: Fri, 18 Dec 2026 13:48:06 +0000
+Subject: [PATCH 15/20] drm/meson: add video AFBC block
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-kvm-vgicv5-fixes-v2-8-99358ca7fa6b@arm.com>
-References: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
-In-Reply-To: <20261218-kvm-vgicv5-fixes-v2-0-99358ca7fa6b@arm.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
- Steffen Eiden <seiden@linux.ibm.com>, 
- Suzuki K Poulose <suzuki.poulose@arm.com>, 
- Zenghui Yu <yuzenghui@huawei.com>, kvmarm@lists.linux.dev, 
- kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Sascha Bischoff <sascha.bischoff@arm.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-15-f693ed1dc1d9@amlogic.com>
+References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_073749_175490_00E9F563 
-X-CRM114-Status: GOOD (  13.60  )
-X-Spam-Score: -4.4 (----)
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=6366;
+ i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
+ bh=II0emWBLyT8siZXEShAjtyx+xC1wFPe9YbGGpt8+fW0=;
+ b=69u7slsIqFiJV+bxrOaK36gTp1EZzaASuObfMMdrQoV5BvlXuXKpwabxIiCEjlUzC74jgZyeJ
+ ENBqdnR4kOmC+Yos+VtddNuGXLzEC0WfUcDpwuFYZrz9FXFdFpjXq3h
+X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
+ pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
+X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
+ auth_id=1920
+X-Original-From: Ao Xu <ao.xu@amlogic.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,6 +113,7 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: ao.xu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -81,79 +123,207 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When setting up a VPE, KVM sets IRS_VPE_CR0.DPS to disable virtual
-1ofN selection before programming the doorbell. The write is
-unconditional, even on an IRS where virtual 1ofN is unavailable,
-and hence routing is already targeted and DPS is RES0.
+From: Ao Xu <ao.xu@amlogic.com>
 
-Cache the host IRS_IDR0 and check VIRT_ONE_N before writing DPS.
-Only wait for the operation to complete if we issued the write.
+Introduce the video AFBC decoder block.
 
-Fixes: d749533c006d4 ("KVM: arm64: gic-v5: Implement VPE IRS MMIO Ops")
-Reported-by: Fuad Tabba <fuad.tabba@linux.dev>
-Closes: https://lore.kernel.org/r/CA+EHjTxyzmrs_MmyR+mgd2i3o+WsCJXUDeFYMazx90HcMsRpcw@mail.gmail.com
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+Move video AFBC initialization, enable, disable and configuration
+operations into a dedicated block implementation.
+
+Separate video AFBC handling from the video memory interface and
+scaler implementations.
+
+Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- arch/arm64/kvm/vgic/vgic-v5.c | 16 +++++++++-------
- include/kvm/arm_vgic.h        |  1 +
- 2 files changed, 10 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/meson/blocks/meson_video_afbc.c | 177 ++++++++++++++++++++++++
+ 1 file changed, 177 insertions(+)
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v5.c b/arch/arm64/kvm/vgic/vgic-v5.c
-index 605b910e130b7..427a0d3ae7024 100644
---- a/arch/arm64/kvm/vgic/vgic-v5.c
-+++ b/arch/arm64/kvm/vgic/vgic-v5.c
-@@ -85,6 +85,7 @@ static void vgic_v5_irs_cache_id_regs(const struct gic_kvm_info *info)
- 	irs_caps.irs_base = info->gicv5_irs.base;
- 	irs_caps.non_coherent = info->gicv5_irs.non_coherent;
- 
-+	irs_caps.idr0 = irs_readl_relaxed(GICV5_IRS_IDR0);
- 	irs_caps.idr2 = irs_readl_relaxed(GICV5_IRS_IDR2);
- 	irs_caps.idr3 = irs_readl_relaxed(GICV5_IRS_IDR3);
- 	irs_caps.idr4 = irs_readl_relaxed(GICV5_IRS_IDR4);
-@@ -359,7 +360,7 @@ static int vgic_v5_irs_set_up_vpe(u16 vm_id, u16 vpe_id,
- 				  irq_hw_number_t db_hwirq)
- {
- 	u64 vmap_vper, dbr, selr;
--	u32 statusr, cr0;
-+	u32 statusr;
- 	int ret;
- 
- 	lockdep_assert_held(&vgic_v5_irs_lock);
-@@ -393,13 +394,14 @@ static int vgic_v5_irs_set_up_vpe(u16 vm_id, u16 vpe_id,
- 	if (!FIELD_GET(GICV5_IRS_VPE_STATUSR_V, statusr))
- 		return -EINVAL;
- 
--	/* Set targeted only routing (disable 1ofN vPE selection) */
--	cr0 = GICV5_IRS_VPE_CR0_DPS;
--	irs_writel_relaxed(cr0, GICV5_IRS_VPE_CR0);
-+	if (irs_caps.idr0 & GICV5_IRS_IDR0_VIRT_ONE_N) {
-+		/* Disable 1ofN selection for this VPE. */
-+		irs_writel_relaxed(GICV5_IRS_VPE_CR0_DPS, GICV5_IRS_VPE_CR0);
- 
--	ret = vgic_v5_irs_wait_for_vpe_op();
--	if (ret)
--		return ret;
-+		ret = vgic_v5_irs_wait_for_vpe_op();
-+		if (ret)
-+			return ret;
+diff --git a/drivers/gpu/drm/meson/blocks/meson_video_afbc.c b/drivers/gpu/drm/meson/blocks/meson_video_afbc.c
+new file mode 100644
+index 000000000000..41a8d57c16a2
+--- /dev/null
++++ b/drivers/gpu/drm/meson/blocks/meson_video_afbc.c
+@@ -0,0 +1,177 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++#include <linux/array_size.h>
++#include <linux/soc/amlogic/meson-canvas.h>
++
++#include <drm/drm_framebuffer.h>
++#include <drm/drm_fb_dma_helper.h>
++#include <drm/drm_gem_atomic_helper.h>
++#include <drm/drm_gem_dma_helper.h>
++#include <drm/drm_print.h>
++
++#include "meson_block_common.h"
++
++static int meson_vd_afbc_init(struct meson_vpu_block *block,
++			       struct meson_vpu_pipeline *pipe)
++{
++	/* No software resources need to be allocated for this decoder. */
++	return 0;
++}
++
++static void meson_vd_afbc_enable(struct meson_vpu_block *block,
++				 struct meson_vpu_pipeline_state *pipe_st)
++{
++	/* setup_block programs the decoder enable and frame configuration. */
++}
++
++static void meson_vd_afbc_disable(struct meson_vpu_block *block,
++				  struct meson_vpu_pipeline_state *pipe_st)
++{
++	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
++
++	meson_rdma_write_register(channel, AFBC_ENABLE, 0);
++}
++
++static void meson_vd_afbc_setup(struct meson_vpu_block *block,
++				struct meson_vpu_pipeline_state *pipe_st)
++{
++	struct meson_rdma_channel *rdma_channel;
++	struct drm_framebuffer *fb;
++	struct drm_gem_dma_object *gem;
++	bool vd_afbc = false;
++	u32 vd_afbc_mode, vd_afbc_en, vd_afbc_conv_ctrl, vd_afbc_dec_def_color;
++	u32 vd_afbc_vd_cfmt_ctrl;
++	u32 vd_afbc_head_addr, vd_afbc_body_addr;
++	u32 vd_addr, vd_stride, vd_height;
++	struct meson_vpu_plane_info *info = &pipe_st->plane_info[1];
++
++	rdma_channel = pipe_st->pipeline->rdma_handle;
++
++	fb = info->fb;
++
++	if ((fb->modifier & DRM_FORMAT_MOD_AMLOGIC_FBC(0, 0)) ==
++			    DRM_FORMAT_MOD_AMLOGIC_FBC(0, 0)) {
++		vd_afbc = true;
++
++		vd_afbc_mode = AFBC_MIF_URGENT(3) |
++					  AFBC_HOLD_LINE_NUM(8) |
++					  AFBC_BURST_LEN(2);
++
++		if (fb->modifier & DRM_FORMAT_MOD_AMLOGIC_FBC(0,
++						AMLOGIC_FBC_OPTION_MEM_SAVING))
++			vd_afbc_mode |= AFBC_BLK_MEM_MODE;
++
++		if ((fb->modifier & __fourcc_mod_amlogic_layout_mask) ==
++				AMLOGIC_FBC_LAYOUT_SCATTER)
++			vd_afbc_mode |= AFBC_SCATTER_MODE;
++
++		vd_afbc_en = 0x1600 | AFBC_DEC_ENABLE;
++
++		vd_afbc_conv_ctrl = AFBC_CONV_LBUF_LEN(256);
++
++		vd_afbc_dec_def_color = AFBC_DEF_COLOR_Y(1023);
++
++		/* 420: horizontal / 2, vertical / 4 */
++		vd_afbc_vd_cfmt_ctrl = AFBC_HORZ_RPT_PIXEL0 |
++						  AFBC_HORZ_Y_C_RATIO(1) |
++						  AFBC_HORZ_FMT_EN |
++						  AFBC_VERT_RPT_LINE0 |
++						  AFBC_VERT_INITIAL_PHASE(12) |
++						  AFBC_VERT_PHASE_STEP(8) |
++						  AFBC_VERT_FMT_EN;
++
++		switch (fb->format->format) {
++		/* AFBC Only formats */
++		case DRM_FORMAT_YUV420_10BIT:
++			vd_afbc_mode |=
++				AFBC_COMPBITS_YUV(AFBC_COMPBITS_10BIT);
++			vd_afbc_dec_def_color |=
++					AFBC_DEF_COLOR_U(512) |
++					AFBC_DEF_COLOR_V(512);
++			break;
++		case DRM_FORMAT_YUV420_8BIT:
++			vd_afbc_dec_def_color |=
++					AFBC_DEF_COLOR_U(128) |
++					AFBC_DEF_COLOR_V(128);
++			break;
++		}
 +	}
- 
- 	/*
- 	 * The VPE has not yet run. Therefore, make sure that all interrupts
-diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
-index e4084613b3e24..02921824b005c 100644
---- a/include/kvm/arm_vgic.h
-+++ b/include/kvm/arm_vgic.h
-@@ -144,6 +144,7 @@ struct vgic_v5_irs_caps {
- 	void __iomem	*irs_base;
- 
- 	/* Raw host IRS ID registers */
-+	u32		idr0;
- 	u32		idr2;
- 	u32		idr3;
- 	u32		idr4;
++
++	if (vd_afbc) {
++		gem = drm_fb_dma_get_gem_obj(fb, 0);
++		vd_addr = gem->dma_addr + fb->offsets[0];
++		vd_stride = fb->pitches[0];
++		vd_height =
++			drm_format_info_plane_height(fb->format,
++						     fb->height, 0);
++		if (vd_afbc_mode & AFBC_SCATTER_MODE) {
++			/*
++			 * In Scatter mode, the header contains the physical
++			 * body content layout, thus the body content
++			 * size isn't needed.
++			 */
++			vd_afbc_head_addr = vd_addr >> 4;
++			vd_afbc_body_addr = 0;
++		} else {
++			/* Default mode is 4k per superblock */
++			unsigned long block_size = 4096;
++			unsigned long body_size;
++
++			/* 8bit mem saving mode is 3072bytes per superblock */
++			if (vd_afbc_mode & AFBC_BLK_MEM_MODE)
++				block_size = 3072;
++
++			body_size = (ALIGN(vd_stride, 64) / 64) *
++				    (ALIGN(vd_height, 32) / 32) *
++				    block_size;
++
++			vd_afbc_body_addr = vd_addr >> 4;
++			/* Header is after body content */
++			vd_afbc_head_addr = (vd_addr + body_size) >> 4;
++		}
++	}
++
++	if (vd_afbc) {
++		meson_rdma_write_register(rdma_channel, AFBC_ENABLE,
++					  vd_afbc_en);
++		if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A))
++			meson_rdma_write_register(rdma_channel,
++						  VD1_AFBCD0_MISC_CTRL,
++						  VD1_AXI_SEL_AFBC |
++						  AFBC_VD1_SEL);
++		if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB))
++			meson_rdma_write_register_bits(rdma_channel,
++						       VIU_CTRL0_AFBC_TO_VD1,
++						       VIU_CTRL0_AFBC_TO_VD1,
++						       VIU_MISC_CTRL0);
++	} else {
++		meson_rdma_write_register(rdma_channel, AFBC_ENABLE, 0);
++		if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A))
++			meson_rdma_write_register(rdma_channel,
++						  VD1_AFBCD0_MISC_CTRL, 0);
++		if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB))
++			meson_rdma_write_register_bits(rdma_channel,
++						       VIU_CTRL0_AFBC_TO_VD1,
++						       0, VIU_MISC_CTRL0);
++		return;
++	}
++
++	meson_rdma_write_register(rdma_channel, AFBC_HEAD_BADDR,
++				  vd_afbc_head_addr);
++	meson_rdma_write_register(rdma_channel, AFBC_BODY_BADDR,
++				  vd_afbc_body_addr);
++	meson_rdma_write_register(rdma_channel, AFBC_MODE, vd_afbc_mode);
++	meson_rdma_write_register(rdma_channel, AFBC_DEC_DEF_COLOR,
++				  vd_afbc_dec_def_color);
++	meson_rdma_write_register(rdma_channel, AFBC_CONV_CTRL,
++				  vd_afbc_conv_ctrl);
++	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_CTRL,
++				  vd_afbc_vd_cfmt_ctrl);
++}
++
++/* vd scaler operation for g12a/g12b/sm1 */
++const struct meson_vpu_block_ops meson_vd_afbc_ops = {
++	.init_block = meson_vd_afbc_init,
++	.enable_block = meson_vd_afbc_enable,
++	.disable_block = meson_vd_afbc_disable,
++	.setup_block = meson_vd_afbc_setup,
++};
 
 -- 
-2.34.1
+2.53.0
+
 
 
