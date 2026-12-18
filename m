@@ -2,97 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F38C606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:26:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C7A606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 09:27:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=5EhAxE0A;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g35JONmm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YqUfM1xl;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=ciwnGzJp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=; b=5EhAxE0ArVQrQ8
-	pRI30vwn5CagTXK2w6VLMnTAry7hAnD/pnS+elyPCPliclwqRh5lM3t57916EgNGpAsTrj607JRRi
-	/jt4rSWOReHflgHnIwvfQTJWMQjXtigMN67f+BBb+MGdKrJ5fYfoyGwN6h/1/5qQ+2V6RFtXu5EeB
-	wRHWTNypAQdcmuFd5aYYiwTlqAkDIOcG9n5hB5hZRtm2DFqNPp3LthKBSDIK33eQ8H8Z4hZ6RSBl2
-	CHL/8DwJgErrS2iOP6nWyZX/tuapOl0vgUk4q7UBz07mcftZQhl87rM8ypQMTO2F9/ZltCxzLH286
-	fmhaseqRuWCm3sZfWSnQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vusJZLx20DYxM+ficg5P7w9CgYKa9ANp/9Ex3x2ilUI=; b=YqUfM1xlz9C5xQkETJCRvqzQvi
+	d/aH68NiZHxjZhh0uvUwB8SYcdH/rjh+yVkY4D6FUoeTxGvVqGuMfrJqktpNrelY66P+mQSlcNlZ3
+	iixle26wJQPxUYTMpiH8kwNlFTMzrk7ZMZVr5PhrdTv3bNvJMy8Z+hmaEBA5B+gc2EFW1OIS/nmft
+	9wERu/M+nuM3VKr5vIIhJ8DAyk9Pl/mKenjjdumRWcBfXdT/uMJqcjYiiSmzW5tnjCgR+2ECUzQHw
+	U94emhbINoesk3yI2T/KIchOgI/h9JunQ3b1dgDeQiSMICZECYnJdo0++v/iZFxexnLtlEOSE+NLG
+	1ay9b+7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUEe-00000001nGh-1pt5;
-	Fri, 18 Dec 2026 09:26:44 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xeUEx-00000001nTp-3mqK;
+	Fri, 18 Dec 2026 09:27:03 +0000
+Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeUEb-00000001nFF-0I9M;
-	Fri, 18 Dec 2026 09:26:42 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 8B36D1A1B07;
-	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 51B2D6054E;
-	Fri, 18 Dec 2026 09:26:38 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D761B103C11C5;
-	Fri, 18 Dec 2026 10:26:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797585995; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=JR9lRlol3RJvZschoMKK9n9MGkh5EaCjG9UuSS+K20I=;
-	b=g35JONmmLGyVRNFG7gzcyzeNyJ3+VaCfSEXxk7YnlXM6krIUh3Fo0XvohKqS0lH05smTbM
-	GBzzLITEpQSqiKMZC7BO85w+6qt2GVlHRD4mYitJBJCEIAozjS/XWlaPxmW4PzGszB6n0X
-	mzLY/qBHzNLBbp7JRP3cAog29GnmVjNNCe8EK3xUWyGgUXC88rVvpu0Tw/o3nh4qLflYo0
-	e6u2qCfi1Fg4W1HftdKHA7Cg42t1qBfz/omxYMrUbC9ieQDVh2KUbRlkbaTCTs7XGfCk/s
-	pEheyKnckxIOjEqH/yQFqhWRvuDEWlkZ581/wBcKcyv1MfnC05AQcKxjaaviIA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: "Michael Walle" <mwalle@kernel.org>
-Cc: "Mark Brown" <broonie@kernel.org>,  "Liang Yang"
- <liang.yang@amlogic.com>,  "Feng Chen" <feng.chen@amlogic.com>,  "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>,  "Han Xu" <han.xu@nxp.com>,  "Conor
- Dooley" <conor.dooley@microchip.com>,  "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>,  "Daire McNamara"
- <daire.mcnamara@microchip.com>,  "Haibo Chen" <haibo.chen@nxp.com>,  "Jyan
- Chou" <jyanchou@realtek.com>,  "Yu-Chun Lin" <eleanor.lin@realtek.com>,
-  "Maxime Coquelin" <mcoquelin.stm32@gmail.com>,  "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>,  "Pratyush Yadav" <pratyush@kernel.org>,
-  "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,  "Richard Weinberger"
- <richard@nod.at>,  "Vignesh Raghavendra" <vigneshr@ti.com>,  "Tudor
- Ambarus" <tudor.ambarus@linaro.org>,  "Steven Rostedt"
- <rostedt@goodmis.org>,  "Masami Hiramatsu" <mhiramat@kernel.org>,
-  "Mathieu Desnoyers" <mathieu.desnoyers@efficios.com>,  "Nicolas Ferre"
- <nicolas.ferre@microchip.com>,  "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>,  "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>,  "Matthias Brugger" <matthias.bgg@gmail.com>,
-  "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
-  "Yogesh Gaur" <yogeshgaur.83@gmail.com>,  "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  "Michal Simek" <michal.simek@amd.com>,  "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>,  "Alvin Zhou"
- <alvinzhou@mxic.com.tw>,  "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> (Michael Walle's message
-	of "Fri, 18 Dec 2026 10:16:36 +0100")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Fri, 18 Dec 2026 10:26:18 +0100
-Message-ID: <87qzffaqit.fsf@bootlin.com>
+	id 1xeUEf-00000001nGc-3EiT;
+	Fri, 18 Dec 2026 09:26:53 +0000
+Received: from [127.0.1.1] (chfd-03-b2-v4wan-176392-cust229.vm15.cable.virginm.net [82.19.20.230])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 7FF1573E;
+	Fri, 18 Dec 2026 10:23:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1797585833;
+	bh=SKifWqK3fQhNk4mgkIlqcw2SK/YScw1dGylSNtsRcw0=;
+	h=From:Subject:Date:To:Cc:From;
+	b=ciwnGzJp8pTlK68gaJcwpsfFfToNgcgzg5xcxs+609gf7PkXJFoV5sIZf+11f/vCl
+	 5NRyxAOgRhICy4PO3Yn3CMUG5S6WlpVvlEywd6unQUde+HAT3jkIGZ9zAA31GUM+9L
+	 kDtquu1HYWrO/yR/+0blGZT23rPNw0pNLoySHAi0=
+From: Daniel Scally <dan.scally@ideasonboard.com>
+Subject: [PATCH v2 0/7] Introduce v4l2-isp reset buffers
+Date: Fri, 18 Dec 2026 09:26:17 +0000
+Message-Id: <20261218-v4l2-isp-resume-v2-0-f0b5fb6c22ca@ideasonboard.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADn8JGsC/2XPTW6DMBAF4KsgrzvVjDEEWPUeVRZjPG6slp/Yg
+ BJF3L0u6aJSF148S/P0vYdKEoMk1RUPFWULKUxjDvqlUP2Fxw+B4HJWGnVNWCJs5ktDSDNESes
+ gYMizO5XkvG5Uvpqj+HA7Gt/Pzxzluubi5fmpLCeBfhqGsHRF5aStsO2RCa0VS1KzqViYK0Gp0
+ ZOzpuyt+gvKvoOjG4if2UKQ1jTL6IDz+4WdnPFl03DLNXWbVj+YS0jLFO/H2o0OzdFEaP4N2wg
+ QsGaxTe91a/AtOOE0jXbi6F7zAHXe9/0bnEhzrkIBAAA=
+X-Change-ID: 20261030-v4l2-isp-resume-41fad731df28
+To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
+ Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
+ =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, 
+ Jacopo Mondi <jacopo.mondi@ideasonboard.com>, Keke Li <keke.li@amlogic.com>, 
+ Dafna Hirschfeld <dafna@fastmail.com>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ Heiko Stuebner <heiko@sntech.de>
+Cc: linux-media@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ Daniel Scally <dan.scally@ideasonboard.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4573;
+ i=dan.scally@ideasonboard.com; h=from:subject:message-id;
+ bh=SKifWqK3fQhNk4mgkIlqcw2SK/YScw1dGylSNtsRcw0=;
+ b=owEBbQKS/ZANAwAKAchJV3psRXUyAcsmYgBrJPxDHHruWMg7/fFNKSAPcyhQcUV/+YOKn+koC
+ BCo6f5LFzWJAjMEAAEKAB0WIQQqyuwyDnZdb+mxmm/ISVd6bEV1MgUCayT8QwAKCRDISVd6bEV1
+ MhJmEAChrMGhqZo8KxTSMuhJ4dTDiU4t157RjsMMc447B6d8Xt3waU+H0FRzwZlkEEtesoCsnPC
+ oqasIf1uU6oGnPiDWGYKYaH99myeDAW3090gv+97AE5Tmx+unj0zQNGHjME98u5c7PrN/30BlR5
+ /+KmqowVCAlJfvb88MYs1sAqNOPVW8H4CVUYHLcXusdpBTeDkSwcJHyf1xui7Q5V/CdiMD9KWLe
+ +uEeTHfkIKYVwISJufBZy+cWfuS/EloTjR2FAratUMHBtbrvdG5R45bA04e4AqjhjG2App4TuWf
+ wGzyzOQmugmUmeZtpzZovqpAelKjyzohXe+dGM6EF//orMdu+7DBL5B/2tSX9+Qf89rfqCIAoY5
+ mqrkXrrI9vD3LEyA2uinKydV0GGUUo9TWnZI38dr9+krW6HEOBS+lQoiau0tcUYL5Wn/vkNMK0E
+ BXpyUKlyUsdRlO9iiYzriZoTXTezGJyR4CBMHquWJiCBzOxYNrNFQyHngdUlf2HTHcZLWeWGpgI
+ PJBjoAF+9O0HRe97pGoPkVnludKdN+fXRPJ5PTkE9F4W2REXqwPJY6+XyLvTUhfuNcT/3+ykNa/
+ 2TMDQSOIJ6BiMJ4eH8Z6zik8arPlUG0J1jXsHS6wkQII+AkxTg0D+3FeJNs0XVzdvZdApq20yx2
+ MskAexR5JjKPyMA==
+X-Developer-Key: i=dan.scally@ideasonboard.com; a=openpgp;
+ fpr=EEC699ACA1B7CB5D31330C0BBD501C2A3546CCF6
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_012641_270589_9ABBD3C5 
-X-CRM114-Status: GOOD (  23.29  )
+X-CRM114-CacheID: sfid-20261218_012645_976999_040996DA 
+X-CRM114-Status: GOOD (  17.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,67 +97,101 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Michael,
+The V4L2 generic ISP parameters buffers described in
+Documentation/driver-api/media/v4l2-isp.rst has a problem in that if
+a driver using the parameters format is running a stream and the
+device is suspended to RAM and later resumed, userspace will not tend
+to reconfigure it with _all_ of the possible parameter blocks. The
+format allows only a subset to be populated into the buffer queued to
+the driver and this is the common practice in libcamera. The effect
+will be that a resumed device will have lost any configuration that
+tends to be sent only a single time at the start of a stream, for
+example lens shading table settings.
 
-On 18/12/2026 at 10:16:36 +01, "Michael Walle" <mwalle@kernel.org> wrote:
+This series performs some preliminary cleanup and then adds the "reset
+buffer" concept to v4l2-isp. This is a mechanism through which the
+v4l2-isp framework will store the "last seen" version of each block
+into a buffer allocated for the purpose when it validates the block. 
 
-> On Fri Nov 27, 2026 at 3:22 PM CET, Miquel Raynal wrote:
->> SPI NOR SFDP data gives dummy cycles. SPI NAND devices express the dummy
->> phase using cycles as well. Those numbers are converted to bytes, then
->> passed to the spi and spi-mem controller drivers. A non-negligible
->> amount of those controller drivers convert bytes into cycles before
->> programming the registers.
->>
->> When the conversions are lossless, it is not a big deal, just time
->> spent. However these silent conversions sometimes hide bugs and
->> sometimes also prevent using certain chips/configurations, as recently
->> reported on Macronix 1-1-8 chips requiring 20 cycles. Not all
->> controllers can do that, but the ones that can, would anyway reject
->> those chips.
->
-> Did you read the past discussion [1] about this? I'd like to re-ask
-> the question if we need the dummy bus width and dtr properties at
-> all. I'm still convinced you only need the number of (full!) clock
-> cycles between the address and data phase. The standard says that
-> the controller shall tristate it's outputs during these cycles. If
-> I'm understanding your last reply here correct, you're about to go
-> into that direction, right?
+The last patch in the series updates the rkisp1 driver to use the
+v4l2-isp reset buffer to reapply that saved configuration on resume.
 
-Yes that's exactly what I'm doing. Getting rid of dummy.nbytes,
-dummy.buswidth and dummy.dtr. They will all be replaced by
-dummy.ncycles. And that's why it's becoming such a big series: all
-controller drivers are impacted. But I must say, I truly like the way it
-looks, because it removes a lot of useless churns in most drivers.
+The series originally allowed userspace to flag blocks as needing to
+be stored and reapplied. An alternative approach was to have the
+driver make that decision instead, but in this version all blocks are
+stored and reapplied unconditionally.
 
-> That being said, there is another angle to this: mode bits. At the
-> moment, spi-nor just conflate both phases into the dummy phase,
-> assuming they are only used for xip, which we don't support or ever
-> intent to support. *But* the jedec standard says the controller
-> shall tristate their output during dummy cycles, so they are not
-> just wait states but also a turnaround time for bidirectional signal
-> lines (so you don't have two drivers on one signal line). So if a
-> controller will tristate it's output the (conflated) mode bits might
-> sample as random values. Thus I think we must not conflate the mode
-> cycles and the dummy cycles. During mode cycles the controller has
-> to drive a known value on the bus; that is also what the standard
-> says. If you prepare such a large series, I think it makes sense to
-> then have both a ncycles for dummy and ncycles for the mode. For
-> both, buswidth and dtr should be ignored. If I read the standard
-> correct, it assumes the mode bit width follows the bit width of the
-> address phase.
+Please note that the changes for the C3 and Dreamchip are only compile
+tested.
 
-There are no users of those mode bits, so I didn't plan to describe use
-them. But if we ever have such a need, the conversion will be much
-easier than today. I am also not aware of any mode bits in SPI NAND at
-this stage.
+Thanks
+Dan
 
-Cheers,
-Miqu=C3=A8l
+Signed-off-by: Daniel Scally <dan.scally@ideasonboard.com>
+---
+Changes in v2:
+- After discussion with Laurent, dropped the idea of flagging blocks
+  as needing to be re-applied and simply stored them unconditionally
+  in the v4l2-isp validation stage.
+- Otherwise the only changes are minor tidying and re-organisation
+- Link to v1: https://lore.kernel.org/r/20261104-v4l2-isp-resume-v1-0-06aeb8cf2940@ideasonboard.com
+
+---
+Daniel Scally (7):
+      media: rppx1: Drop max_size param from rppx1_params()
+      media: v4l2-isp: Hold v4l2-isp data in central struct
+      media: v4l2-isp: Update users to initialise and validate new struct
+      media: v4l2-isp: Use centrally-held data in framework
+      media: v4l2-isp: Add v4l2_isp_params_for_each_block()
+      media: v4l2-isp: Introduce "reset buffer" concept
+      media: rkisp1: Re-apply v4l2-isp reset buffer on resume
+
+ Documentation/userspace-api/media/v4l/v4l2-isp.rst |  19 ++++
+ .../media/platform/amlogic/c3/isp/c3-isp-common.h  |   2 +
+ .../media/platform/amlogic/c3/isp/c3-isp-params.c  |  28 +++--
+ .../media/platform/arm/mali-c55/mali-c55-common.h  |   1 +
+ .../media/platform/arm/mali-c55/mali-c55-params.c  |  28 ++---
+ .../media/platform/dreamchip/rppx1/rpp_params.c    |  30 +++--
+ drivers/media/platform/dreamchip/rppx1/rppx1.c     |   8 ++
+ drivers/media/platform/dreamchip/rppx1/rppx1.h     |   5 +
+ drivers/media/platform/renesas/rcar-isp/core-io.c  |   3 +-
+ .../media/platform/rockchip/rkisp1/rkisp1-common.h |   3 +
+ .../media/platform/rockchip/rkisp1/rkisp1-params.c |  61 ++++++----
+ drivers/media/v4l2-core/v4l2-isp.c                 | 125 +++++++++++++++++++--
+ include/media/rppx1.h                              |   2 +-
+ include/media/v4l2-isp.h                           | 109 ++++++++++++++----
+ 14 files changed, 328 insertions(+), 96 deletions(-)
+---
+base-commit: 5de9509c0a10bbeb1e6a45aeaa5e0e60f1db43cb
+change-id: 20261030-v4l2-isp-resume-41fad731df28
+prerequisite-change-id: 20261028-rkisp1-suspend-and-resume-7d4f388a9a61:v2
+prerequisite-patch-id: 8f6b499ef7898229c5b02e987822dd676a0cfd74
+prerequisite-patch-id: 5903cefc6f7f5b956c03477e2005939fa8646d2a
+prerequisite-patch-id: fa31561f1f5f198a8c489a47161c103a25e3cac2
+prerequisite-patch-id: 3b9425028cd62b60b3dc3dbd2fc3b5a8912a1fb4
+prerequisite-patch-id: 771f986e2754383e7b5a920b25bf1609dc96f0b4
+prerequisite-patch-id: 79c95d6375d662a4f75cccd8650b3fab05e4e66c
+prerequisite-patch-id: e2ff2463db4934e707afbf0a239270d26dbf8189
+prerequisite-patch-id: 5a923b7606f7cc60fd6b75be2d73231470043bcb
+prerequisite-patch-id: fb80748a1a24316cdd77481b60936f716fd0aa71
+prerequisite-patch-id: 1450f7d1f4b1a41e7ce65ea6d2fbd450d3a198ad
+prerequisite-patch-id: d1d2ba9927536b110f7fbc0c68698d08afb74c27
+prerequisite-patch-id: c2ae6f91cb9662307f90070523945ee03a79c4c3
+prerequisite-patch-id: 87b425bde44fe889367a93302629dc011a3ec88a
+prerequisite-patch-id: 25e4c9ee767dc61406adcf1e1463796a79832795
+prerequisite-patch-id: 82388f762700dbcf39fdc43e6ba56c1feb55733a
+prerequisite-patch-id: 03b3fb16d99b95d0d2397c56a4a46024a2dd5559
+
+Best regards,
+-- 
+Daniel Scally <dan.scally@ideasonboard.com>
+
 
