@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B718B606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC8DC606A32F
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 21:51:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e4H3wAIV;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=j8tT0lCm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=haqlpn6E;
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=Q8I8och9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
@@ -14,93 +14,93 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=; b=e4H3wAIVq1cdDlIvnbnPKdwchC
-	GYVf4drVPhaPjaf0CKohEbCS6PR7PH73No1Sp8vcBW7X/ulHeae4yhS9p2hNvLN/qig1XFquV8GYY
-	/WxaJCqGc8/SEWqLROnoECERtBYNNFO49mRx2L4yJ400aItkj1PBHWGiD51dBdeMy20S4KjWST+tj
-	SWf3yCBJh+bUOUpmQu2kzzxGa+ahEWgCQOqVYy3uRT+VH+31dtdGmX9rFMrSk2i+Q52O+PpI6ylbx
-	qP1Vk755pBt6tjr2VCgZYVmU8SzUfoO/0coOATpMlMJd7cqDKyCkJ5djGpAi5tujnpcl25KFkMrlV
-	VqHr9wiQ==;
+	bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=; b=haqlpn6EedGqlyn9lO7i+8Pi1/
+	K4QAEIxv7Xm0usyVHMKfnClaGQDBNGuJss9B1msFchi7R4b86p642e9CaKvVi7e7lubhqTGVXsrsg
+	KfL0I9sj16ob+jcF5lFkXEFeXNsFIebuhGImTI8yfT/+0HjoNaAfUagwLDlhvvMH44J8sL5v/hhmH
+	Ln7LH+fEQigU51lWKS8fKywBoz+Ll3Qruq3wQkVUx8NmgY1xr9S4QfNK17w25BTUVyXdugvJggelv
+	2zGunuOGxSjQK4UQmubzynXfVJBrzBnXPSfknd0xE2jManL2AMvjC+yOgil4DrdaTWKnhpBktxTuP
+	dBngaZ4w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xefrO-00000003hcu-4BiB;
-	Fri, 18 Dec 2026 21:51:31 +0000
-Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+	id 1xefrO-00000003hck-3mek;
+	Fri, 18 Dec 2026 21:51:30 +0000
+Received: from mail-ej1-x636.google.com ([2a00:1450:4864:20::636])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xefrG-00000003ha7-2LLA
+	id 1xefrB-00000003hYt-1I60
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 21:51:29 +0000
-Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6bc91681ccbso3024032a12.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 13:51:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797630680; cv=none;
+	Fri, 18 Dec 2026 21:51:21 +0000
+Received: by mail-ej1-x636.google.com with SMTP id a640c23a62f3a-c516a574bffso425185666b.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 13:51:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797630675; cv=none;
         d=google.com; s=arc-20260327;
-        b=BJf7A4e4sMm4CY2KKrxyPdtK2YRzf5raiWfiL9XKwGVMa3rA4Q3BWfKx23uq6VKchd
-         voujy4NkAAtXsZbOC5Yqq0lCdz4FsRzyJtK5wI1QWbboVgRQnNl8+QfFeQIqvrwB5whH
-         49BHcnjffVn/l0uYa3WwoPNombTvbPNTBJFsiOTlCKHta09+8j3uslxt6+bPBp20q533
-         LdGOcNF7jxLllA2zMzDVr+OfUZrlt/tBlOWncF4NxpGh4XBGPbUnn/GJdiZBuldu1tTA
-         m7H1OjkTUJinasTz6nnrEDs8rYzUp5cfDPSQ+VTpiVdytZXj1/CXpi709harioCO4KpP
-         32lw==
+        b=XDNvrec2DwKifNfLPFIvbKsl+Dp9PVW6AbIG/MHUWs9lStCFb6Kpsp1dX9SHhJAWBx
+         +94Y/wB1NV2wpzE63lhCZ7D0yy7713/YSrURrfLn/X9v121pzj2cwOxzhF1LMJX9r6ea
+         s8ClMqN+NaB4v8p96yoNbO3kFQTHSrVpZe8mdJlpTKUmc9HTqTlV1jGih01Fk5OU0/W9
+         xpKiEZwYYuwjPQCLnjkhzeUQhUBjtAqrFIasR3btG5FL6EOUxEP7U7E8E5bch7KWoP+y
+         aU1mKEdMDZfnmue+2YrRMY6jptL60WD6O9RUgLAeiJVmiN5IRxQqDI2xEXGG2C0u7Ift
+         tXpQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:references:in-reply-to
          :mime-version:dkim-signature;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        fh=aclV5Qm48RA3bZ8xc/MJ6uZ8d9PlY6OnUo2mzuuYEVQ=;
-        b=htq8nvQTwcHIBiyqhcQmAffgxgKTIkR7ZPY+SpziD2k1I6KIdLIwcud1qepEJtsP0j
-         4DnHfHc2gEhhAgex+Ckc39/B+2gi7kBH7M9QyptTKuibqQhdBA1gvIXLp22yUlRi0VT1
-         7zDIDZ9Gtr8uMZxSoqAqrB6zlPkqYg4x+C5gEQQtS9ZG+l+fqnnaJCldfYuMkScqNfMO
-         z5wyQiju1XxXI0NIhaJpnz4mRzETawJH8/sU3IY0COPUbDkOKswZGaop8stH6CDbkxwx
-         71ZDU/k/hnj/jHhpaCKAMOOg8/GKYrE1bNo3LuoHWPGQba2Ty6V1foZXFC75lu8LuCQW
-         9B9g==;
+        bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
+        fh=VzFizwIPilWAI9An1yecyfmsvdRbRFIUJQ8UDE6/vEQ=;
+        b=FKFy08pUsK46wNhfwN2+F6EBpD+uHHJ3WRyhLLSlhgPXnqcSG7LzT7cpYlqysMfPpK
+         HsBU3aU8aUqmFXYtz643eoWOeml9pXy/0gZHYcNvkW9kGJqKrc4zv/QJY2abfbYaM0YZ
+         dKO1DRmpYuDXrMu0WP6cTSA/alnO7ISxd+A/8L/sCNjgnAb1TxQyRbzz5hf22LNlfKkI
+         J+LAOueTtW9kA2h1A+UIlzOEgjBTV23xblX3AsZEoKHLC9DQkjW4bd2Myp4HNAXCHJ+p
+         goq5yfqUWMpkH6OI7gk3IUYqzVSlEb4/g7FPh26M6XgS9i76EThD8tQ12AOwf9KX3CTe
+         J+nQ==;
         darn=lists.infradead.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797630680; x=1798235480; darn=lists.infradead.org;
+        d=chromium.org; s=google; t=1797630675; x=1798235475; darn=lists.infradead.org;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=j8tT0lCmI0YubeYSX6WrjktPSWBwbiCT066cjXibGXM042E31hfqtAqC108N6yZU7m
-         HaqFgnSdHwtq+PWDDY71nzh9neygFxTwFi+bwQ/1OjMwtJo8YG9HmbhIJKE8Yz4+BRzt
-         e2+tAKLKI0gnKcGfDS4cbMEeDHfPc+/4RXD0w=
+        bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
+        b=Q8I8och95knpwhLAjXgL2+WmqI5EUxUcsV2Bsxq2y9axcCLUZOiYVaF2p0+2YlRqvh
+         OMQktYAb7iSfRleEmmMvHBKBO3clSHjmVLzvZc3VcGLfYpEjeoMLm/UM3qBsFDJgDkjD
+         LeCYGCRRxVNLMNUoASaKOOzhfOYarRCEcJCqg=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797630680; x=1798235480;
+        d=1e100.net; s=20260707; t=1797630675; x=1798235475;
         h=content-type:cc:to:subject:message-id:date:from:references
          :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=SHv45oXBiAXK0z00H6dj/B96+avl9aoMUTslbfmjw/c=;
-        b=lxPKBk0v5hhrpFXuMpVscxBa2XtA15gG8eyMtoJNua0KcJyFsy0NRZjKaVfHZr2I4V
-         7NAwm2JIddXw3Z2yJ4m1H8c+zMKfNMD+D1oKQNtYIabOaXD5cpXDBHYJ4+ow5HMLKIgp
-         EPupjnyFU7ZQnO0io412m9+NnXRD90ZlBMyJT+67FyyiAHKqzxo1KW9kRJYEMa3dQOvb
-         XLjKSKRJAafsqTqW0Qmo1XD4vrHZCmMDY4p7+CPJ1amDHavlk79r+Ii8KQ14X9plyYYA
-         R0nSPz1GKcrslXdqB93XImuONQg9Zqxd9PYnnwM7XdfN8yd71vkLVFn3wxwMNID/QiiL
-         Ps4g==
-X-Forwarded-Encrypted: i=1; AL+hErE9gDGgpuold1D4kbFAUftIgzFdExDgRj2VKblj1wfv8/JTtnwdT3PLD8D2bb3843HHbktDhBIPa98Lh9J5g+FJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFz8CKOM7ATbsMAl1fgt6DAWQNPW0FK6SQFLsOMAJwS/5MjJ4gg
-	Kc73DQ9vz++MUsDI/L/LUq/U3JNuww8PXfP8yzMrHmKBSWTqJlI+nMEnw6QJETACTiO5SiD2Clw
-	wnxO1ZWk6h73f5vd4lB6yYqLsX3eLJbi+JNOvwjGR
-X-Gm-Gg: AZFdTZcXV3PPT+d5nvmMwOrOMcE3g3cfJrz8xL2+xA3lIh54BNgOpQPBMyp4pEqG5DT
-	rDyLDuENPGFY+OjxgA+kUn/KdZPLbgPNKG53nHLCdtqoVLV8dJ6zRwujHL+FrqHjjO5B6ubQuRJ
-	9Q8ftWqflBhzN4RzWYsxbX57o3/2leVc+3nmMA6hSihiIaM49YXbzlC2qwFWcMTYHgr/aek2c5s
-	PJxlqHBWeuryNp85bAhDIhcqEXxNNDrUy1vnrLqesrXVRy1HU/YOJKLatG+3hSVMvtWNdCQYrqC
-	6vQtFXq8kHz98VAS2FfVuTITw/Mmj2cOm5IPjGAXMY1mJDC2ohhHOgIuT2v7ipMw6+Q2qeE4mYC
-	X3HTSN40+LCcF3qQQaHU/2dLFip+DeUrYgK2o6cDrOj9nIxsJTVRmVs1SA0UNMvHxeiFwW5SgWw
-	xa2hddPuRN8ZSt7Arw
-X-Received: by 2002:a05:6402:c11b:b0:6c6:b09a:ac8c with SMTP id
- 4fb4d7f45d1cf-6cb36444920mr3313398a12.39.1797630680488; Fri, 18 Dec 2026
- 13:51:20 -0800 (PST)
+        bh=giswN13Pz8P9y0+brYidVJOk3u3aJ8WPhoK7W8X/PD8=;
+        b=e5tR7DE5+oZzCfo9CvI6bmctCd9ligOYlRrbPZ6rkUMzhYjyodPwiWakqvJjfK6Hj6
+         kP2TbUUpV+r27267pmX7/ykvHN06+NMytpQE/E8wqGSYGwWAUSgG7DoyuV32tl5NLfGU
+         ajrlqlywzM7nc8XlMl6ivNqLWn6P0EtOMru8PuJjpvbmCCENUlknmsD2zUKLPQbhFtA6
+         8d5vHrP5tbSM5Q7Oz8oB5GM7LgUkAsoU4CnYkin4V0pUfMbi00VHaTWOboPsmXFJ2L9u
+         b5YRPmtyZCM1Fozk/dLrgw0tX5aTjzlU1fZLXQQ2LHxSZB2bbdhTHuEiKuP5chlHMOLO
+         ftNA==
+X-Forwarded-Encrypted: i=1; AL+hErFvu00GoMsmbpd4YQ3R+jttpdNyJbehTA+2Vj+U1lXPLSndT4jUKQaQ0T3ByT51wAx7Y66n7afYShUkmbg3xboU@lists.infradead.org
+X-Gm-Message-State: AB4q+uG4eSOV5pTJRxl1mm0uiMZ2ywIC7uhiIh09S28MfWXK2amHvzxV
+	u2SbD6FfqtDHGKN+HHgCMUgAbUB8TomBL7trfum4SyVge4rP5Im/TNp0djmOGaj+P9wj66chZUK
+	yoM2InZIjFaEdN/sxT/YbTv/0ZnyZbV0Mfh07jAIf
+X-Gm-Gg: AZFdTZffBKpRmKB1Qnq4zLy1J4VDw5ZvYEWE4fVuOSA3GkhcfDshcBwJuAmujbF3tqD
+	j5lAJc27wN7Xr00WKczB6Tn3TEdgk646xp5MQIbrNtBdu/uIVrJt3xDIksnwcmYaN4be99ocml8
+	dM2bXsl450YrLw776++hRaaoi+x8QRb9xRG3eM4+VLgbEpNO09GISXe7V2Tb+W1h/kUJFBxlM3A
+	eU1+38uTfvdFpfPn67ho2EDgB7V6imHjzP+4M7vbfDKWMQUztxtWUYMeLZiKs6otlc/RuAPy/s+
+	mUJMmPhkIBbogedjRuEReU++dRJLdZjoExqusw/M8uSG0L+YuVHy6cUq4tHl5ujo6y9LgTxqNjL
+	BlpZ9XK2yBtCrojn2s1UIKWs8mwzDwfwEifm8pym9fSSABj4n/mvduPp7HjxRbaVsFIM+V8LDaI
+	RQiBRFU0Uk76UF2+GkR/KjOc9xKIS/7B/43gXo/g==
+X-Received: by 2002:a17:906:c106:b0:c55:a19e:e2b9 with SMTP id
+ a640c23a62f3a-c56a35bce69mr456937066b.24.1797630675454; Fri, 18 Dec 2026
+ 13:51:15 -0800 (PST)
 Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Fri, 18 Dec 2026 16:51:18 -0500
+ HTTPREST; Fri, 18 Dec 2026 21:51:13 +0000
 Received: from 415065739583 named unknown by gmailapi.google.com with
- HTTPREST; Thu, 17 Dec 2026 15:01:27 -0800
+ HTTPREST; Thu, 17 Dec 2026 08:38:25 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261113210918.356261-1-dianders@chromium.org>
-References: <20261113210918.356261-1-dianders@chromium.org>
+In-Reply-To: <20261113130858.RFC.v2.4.Idfb669fd6c518bc86e45d8555f159c0ec611a6f9@changeid>
+References: <20261113210918.356261-1-dianders@chromium.org> <20261113130858.RFC.v2.4.Idfb669fd6c518bc86e45d8555f159c0ec611a6f9@changeid>
 From: Simon Glass <sjg@chromium.org>
-Date: Fri, 18 Dec 2026 16:51:18 -0500
-X-Gm-Features: Aa3M54pW3FO-g-bCz6J0XlLRi3pq81TLmfKe8aK6PK2bLkpjm7Y3c-2r5ROsBZs
-Message-ID: <CAFLszTi_C+dJY6j4CF2ermA033PFBW6jMNGoYe2vstziiXLOjg@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/5] arm64: Add FIT configurations for
- sc7180-trogdor and google,lga
+Date: Fri, 18 Dec 2026 21:51:13 +0000
+X-Gm-Features: Aa3M54pYs2Wo9Lb8fBpi97R8VyOcL_yGBc5ydsXWpqojevc9Sc1ZEVamfxGo-Ps
+Message-ID: <CAFLszTgqXhQwCWbj9pqtPJG6nm+fa8CVPH2-p-6UhBMS_cn1TQ@mail.gmail.com>
+Subject: Re: [RFC PATCH v2 4/5] arm64: dts: google: lga: Add lga.fitconfig FIT
+ configuration file
 To: dianders@chromium.org
 Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>, 
 	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
@@ -113,20 +113,11 @@ Cc: Devicetree-compiler@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Will Deacon <will@kernel.org>, Nathan Chancellor <nathan@kernel.org>, Devicetree@vger.kernel.org, 
 	Catalin Marinas <catalin.marinas@arm.com>, Nicolas Schier <nsc@kernel.org>, linux-kernel@vger.kernel.org, 
 	Saravana Kannan <saravanak@kernel.org>, Brian Norris <briannorris@chromium.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Bjorn Andersson <andersson@kernel.org>, David Sterba <dsterba@suse.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Josh Poimboeuf <jpoimboe@kernel.org>, 
-	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Manuel Ebner <manuelebnerli@mailbox.org>, 
-	Marco Elver <elver@google.com>, Mark Rutland <mark.rutland@arm.com>, 
-	Mauro Carvalho Chehab <mchehab+huawei@kernel.org>, Nick Terrell <terrelln@fb.com>, 
-	"Peter Zijlstra (Intel)" <peterz@infradead.org>, Randy Dunlap <rdunlap@infradead.org>, Rong Xu <xur@google.com>, 
-	Shuah Khan <skhan@linuxfoundation.org>, cros-qcom-dts-watchers@chromium.org, 
-	linux-doc@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	workflows@vger.kernel.org
+	linux-samsung-soc@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_135122_620208_0B349B4F 
-X-CRM114-Status: GOOD (  12.20  )
+X-CRM114-CacheID: sfid-20261218_135119_046795_5C1D8936 
+X-CRM114-Status: GOOD (  15.50  )
 X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,37 +129,72 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Doug,
+Hi Douglas,
 
 On 2026-11-13T21:09:09, Douglas Anderson <dianders@chromium.org> wrote:
+> arm64: dts: google: lga: Add lga.fitconfig FIT configuration file
+>
+> Add a FIT configuration file (`lga.fitconfig`) listing the Google Tensor
+> G5 (LGA) Pixel 10 family boards (`lga-blazer.dtb`, `lga-frankel.dtb`,
+> and `lga-mustang.dtb`) along with board and SoC ID/revision metadata in
+> each configuration's `match-1` subnode [1], allowing the LGA FIT image
+> to be built with:
+>
+>   make \
+>     FIT_CONFIG=google/lga.fitconfig \
+>     FIT_COMPRESSION=none \
+>     FIT_FACTOR_DTBS=1 \
+>     FDTFACTOR_ARGS="--strip-local-fixups --single-base-dtb" \
+>     image.fit
+>
+> NOTE: At the moment, Pixel 10 doesn't directly boot from a FIT
+> image. However, packaging scripts will be able to take an image as
+> built above and convert it into a format that the bootloader can
+> handle.
+>
+> [...]
+>
+>  arch/arm64/boot/dts/google/lga.fitconfig | 22 ++++++++++++++++++++++
+>  1 file changed, 22 insertions(+)
 
-> 1. It uses a checked-in `.fitconfig` configuration file alongside the
->    `.dts` files to select which DTBs belong in the FIT image and to
->    associate metadata with each board's configuration in
->    `scripts/make_fit.py` [1].
+>     make \
+>       FIT_CONFIG=google/lga.fitconfig \
+>       FIT_COMPRESSION=none \
 
-Thanks for reworking this - it is a lot smaller and simpler than v1.
+Patch 3 says that fdtfactor handles compressed FDT nodes, so why is
+FIT_COMPRESSION=none needed here? If the Pixel packaging scripts can't
+cope with compressed images (the kernel or the overlays), please can
+you say so in the commit message?
 
-On v1 you said the list would need to be updated in parallel with the
-Makefile but you didn't see a significantly better way to do it, and
-that you wanted the list to limit which DTBs get compiled. Both are
-fair, but the trogdor file shows the cost: it holds nothing but the 47
-section headers already listed in qcom/Makefile, so a new trogdor
-board added to the Makefile is silently left out of the FIT unless
-someone also updates the .fitconfig file. Since you are reworking the
-format for v3 anyway (the dtb-dir section), perhaps a section name
-could be a glob such as 'sc7180-trogdor-*.dtb' ? That still limits
-what is compiled, since the filter in Makefile.dtbs can take the same
-pattern with % in place of * and match it against all-dtb. A family
-with no per-board metadata then needs only one line, and lga can still
-use one section per board. What do you think?
+> diff --git a/arch/arm64/boot/dts/google/lga.fitconfig b/arch/arm64/boot/dts/google/lga.fitconfig
+> @@ -0,0 +1,22 @@
+> +[lga-blazer.dtb]
+> +match-1/compatible = google,board-id
+> +match-1/board-id = 0x070406
+> +match-1/board-rev = 0x010000
+> +match-1/soc-id = 0x0005
+> +match-1/soc-rev = 0x010000
+
+The match-node text in [1] leaves each scheme for the vendor that owns
+the prefix to define and document. That covers the properties and
+their encoding, how the bootloader compares them (exact match, mask,
+minimum revision) and how the scheme combines with the configuration's
+compatible string. As far as I can tell, 'google,board-id' is not
+documented anywhere in this series, so the numbers are magic. It isn't
+clear how 0x070406 breaks down, or whether board-rev = 0x010000
+matches only that revision or that revision and later. That matters
+when someone adds a new board or a second revision of one. Please can
+you document the scheme, even if only as a comment block at the top of
+this file? A short document elsewhere, linked from here, would also
+work and would let other packaging tools rely on it.
 
 Regards,
 Simon
