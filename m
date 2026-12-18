@@ -2,108 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D8D606A32E
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:42:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AED2606A32E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:42:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zOiDQ8jx;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dCXl5FCP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gxspNBjL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mmiSZr38
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=; b=zOiDQ8jx+h+f+GAM+m4iZ56QjO
-	Ry6jpRFADDK3lkn9x+Un5ypif3GQCSJe7ox+6ZJthjTnmGrNfA63hMB06fthmBfF+0ElRbLJdPlxY
-	jFZgDKtPDLZGvw8WXIzXqx1E+AJQQlifesXv37VNNKsfsxibQjleY2qX0PVPHGCo/FFRtuqM2bxGc
-	zXAgY//wVskUMdQkGdbblSolWy9ThSiFoCjUXul8Wf8cvepaoXH0xgul2UvO5+GDvA4zUyz51w1Ch
-	1GRQLrkFLWlwN9Lon8V7pV2PqVw6+cx3COuGJ19rURkOz1SqsjVUqpCBJCNBK2BthZqVd8D162VhY
-	jpWV8uaA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=HiZnn+//AXAxUoJQQPsf4xnswcFFqFhw1lyM81fkPu4=; b=gxspNBjLJxZg+0
+	WOhpF66fzGpn4SrGATKCiw5xlazWzxTiwZEA5Z2aQpI24J3eNJM1XqOMiHO1RoNvlq2kwLYi4Qnea
+	mtErjDlln1Xvy9MVAEPWQux9t4YEvctpNZgH0XzdQGbVStPhL3W8Wpqork5n2hu9x26Ym/m+2ueeW
+	XKGMGD9Cx0km5J7+8K2h9btwJhSeN0BW/W1u8XcGcMgQyKH/Y/tliILlaSjCU7+MsCSxDM25p6jNT
+	bz2CWUHJggq2Gf03WYR7C6+p8XatkbYc4DgXJBw0iDlqswQLHtnSUrZsvST0J/Te7fBYYza+8OPsk
+	0xYVHkoafNnVML4Jh08A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYK8-00000002e1i-2k0i;
-	Fri, 18 Dec 2026 13:48:40 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xea6I-00000002xXl-1wdp;
+	Fri, 18 Dec 2026 15:42:30 +0000
+Received: from mail-ej1-x633.google.com ([2a00:1450:4864:20::633])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJY-00000002dUR-1NUX;
-	Fri, 18 Dec 2026 13:48:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BA5CB62840;
-	Fri, 18 Dec 2026 13:48:03 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797601683;
-	b=3jZoGb7Rt8wEurUZoqXnbLGA2JiN4vLGDNxlr1r5hMgj4s81YZTAhh8icNyIDw7hQf6Y
-	 5qcQ09V05atowYFV7KIcysQwsgG3yKws2WzMzfKu3xbv9N8neo53Xe0h+HK6ZLnWpEWby
-	 O2RE1V2dGqqHV/rbr7KcG8ZDLGXcRX6qnaNPb+z9vEUxGmoaM+zB0AkplsQE7c7+bFTje
-	 57cPo7GJNEOeUfUhuqw5693g5a6C+K1elZmh3ZOM2GhjDb075/lQYlN/QWUmMiFqTIrab
-	 pnp8YKkRxkY0M7t4o2sNKkBdFLTwFPYE0NHaHx8FSvK9oBsGRfK1OB8htXoPTm7Roag==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601683;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
-	b=ni+D0gtHMDA4KOwVFrcZQ0aPCAdknzSCbD3LdIac94rx5IeDUTw8/nVa+68MgvLpVbEY
-	 yaGfNa9EjmnDC8AKnjbZhnNhvNAzfnDrXK5LVS7+W3EBqkgdoMYuIV8jilCxwab2qN8/o
-	 dPffcJ0R/kGOgFAaIdvNcasvkcdvvzNk0MA+LLtB1NGbQjDAQ+6rNKZMVAVDlcIjYG2NH
-	 jQNdl3e7YndHOSIHDx9nB5c2kc9v+0WbPGSr/D8Dh4/m3kie9W1Fcb1wagy2RSpeUs+ma
-	 Dv3v6qcsFtktlifYT22E4UfZoJ4HBRaZzGqWQh2LzxqmqgJsEgqsjryvJ79hlQFsLRg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0C5F11F00AFB;
-	Fri, 18 Dec 2026 13:48:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601683;
-	bh=iQulGNfy9a2ekaLe2GaisP+f1tgFX2xUDX/DMpvgWec=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dCXl5FCPSQQmvgpfS20EI/jYDKvy5PyMa/ipgbc5Sn2rZbHUGy28thUnSzm+3k8ii
-	 Gpz9Ob35AMizsm6AHi9tqxz3aF1rIweHpUrz+08UY3NBI1szl28XhZPHX68qzpWmrQ
-	 xis14708eLqRB7parSIVS3+MP0VEqaSo2Pt75Fg2pv5sJw41qLGzjPckdfz81ejCEp
-	 BuvPk6hnFoY95esMXGAPfs8a2smqIvn786eKg1o2NkDAtxOfG1fzk4Uj86OjOCQ6bK
-	 aXDR4eoKX272eyQhwx6lKnvV4+xAqzWMcwXd55mjd6+/DONrpwwaKK1nl0XSBZlOyl
-	 z53u7zlqRA6xA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8C1D95533A;
-	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
-From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:48:06 +0000
-Subject: [PATCH 15/20] drm/meson: add video AFBC block
+	id 1xea6F-00000002xWa-3dJp
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 18 Dec 2026 15:42:29 +0000
+Received: by mail-ej1-x633.google.com with SMTP id a640c23a62f3a-c55e81a5ecbso369423466b.3
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:42:27 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797608546; x=1798213346; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HiZnn+//AXAxUoJQQPsf4xnswcFFqFhw1lyM81fkPu4=;
+        b=mmiSZr38mFffCz/bNToj85MgKi/it7hm6bUWOW2e43n41VTbiQ5C0llvnykLcFUjQf
+         eyK+orzVWDsAL4442WupPyBzzRnYqhB1Cb1KH3qJwzEtYkFxdV+2j3p/eMEvVMi632zT
+         WOb0LLN8dtlYxDVrJ93nmOAe8XPiK+eEoOQxbxXHz+6SKLF0LPjf80qjsESP8jWkiQXm
+         8Kqh3bddXpZO3I1W1j09tHiXI9IoPJkR1VWDBd4EIWimBi5MYj+i69UMRH0CyS47/Ipb
+         KlQZsME1LuKY40BcLKgxBbDaSWjKkq6pW23LC7YKAvKjol+qBnE2sp6vD+EWXRWzROaY
+         7oQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797608546; x=1798213346;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HiZnn+//AXAxUoJQQPsf4xnswcFFqFhw1lyM81fkPu4=;
+        b=WgsPRXVn+hbfQOHOK8i0FLKigA8ZGD8HRbtToUi6X7TANPC9TQ5F0qpmDiUXPaczOK
+         YcBpFMFqJRbVHbUsWn0MEk8kvIG3KxTnD8Xt4W6b8lapXsB2UG2sTDqnSRgEccorRPR1
+         kwRxTWzyIqmb8VzuMMCRjFqatVQdWQUzDd6gTw0ZwQ4k7KHv7N/8PG3/OGtTbIV7k/tY
+         mPuONH8tJ8hGgzNpCslAoy1IOW6D19BEXyIQX9o2La15sADEVoWAUh3w/LTMAT7E4f9Z
+         xMPpt659L7PWoFL8zkgH0N+sDfUB8SqNYzySs5tMJ5b6qx1hxQ9OzW4WxDZ76l2bRFGX
+         WmzQ==
+X-Forwarded-Encrypted: i=1; AL+hErGdbbwS36zuEfhG4zz5UyM49cgNnGpItGJoGYo2Al2LKFPscfNOY3WdnHtuMdSb+2H1icp8I3jdglMweH+IOZxO@lists.infradead.org
+X-Gm-Message-State: AB4q+uHRKvNRg8eACVUNX2P85FewjefOmCuv2EBXIsQ5zwKtmlr5rO8J
+	XSdBXJoei2UBlTuVhYWqeOqhJkaLfsqLZqt87Mybrz9JJioX5f4q/s71
+X-Gm-Gg: AZFdTZfZ3dY92d6Xpao9pGm4L1gqL6sBUZHWLzj2j3j/Z82yWAVlO69HXc2IFkU+APT
+	UmqDjZcTYBg7YWB3M/63S5CvKzCxxWpQUyxiEpEevSgXZlXZPFcq2eFsCa9ZCPRrUFz5lgZP16S
+	yfQKePZRLpECPHf6hqJydV+aoFsQ3ZhsnLIzMCODFyH52FRHuldsaYRa3f5AXcRK6ieiGbiAAUc
+	h0XwoFzSKlFNZS7+emdKfKCsWVczSUYF8b223zCeXYcwLvGgkZoo8XrPnxh1aRB9X3ksUAFCXBs
+	UP3bYT1TygCrV/jePANRtnzygwyivQ0WDU3BMquqNRTI9pcfk1YcWr1wcM9n/0NLwvQ5YeTpvSR
+	mlCckrUkkSJTlSUMiF9CUiPvccYgA6YULkfmfKQHvoj3CMoHldea80JWUM8f18EJrnXm3x3ltOJ
+	OgpC8ygJ4GVAkiaEgKYk6O+Ag+Mfgm8ioRNBc3AJIEUhcEX0lJ24AHz5OnINcq6RVPVNhf05S56
+	Tta9kgqXw87X/D+74QlQiB4IgflmSOgVroQhfoqWd1nnOZcJmTqGvI5l3rp0gn1M0B1BytRp1J+
+	oolYWlyrCogh26/K+8Xg5rwhqN7bRh2Ll9gV0msn9h/DSIzTRTYd+arihV30GsGSW2USivxH6+y
+	Z
+X-Received: by 2002:a17:907:8e88:b0:c55:5eb6:7ee8 with SMTP id a640c23a62f3a-c56a37692fbmr468749566b.42.1797608545699;
+        Fri, 18 Dec 2026 07:42:25 -0800 (PST)
+Received: from kordpc.lan ([80.248.138.39])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c578e59b47fsm47778066b.32.2026.12.18.07.42.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 07:42:25 -0800 (PST)
+From: Kordian Chmielewski <kudzo51@gmail.com>
+To: Florian Fainelli <florian.fainelli@broadcom.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: William Zhang <william.zhang@broadcom.com>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
+	bcm-kernel-feedback-list@broadcom.com,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 2/2] arm64: dts: broadcom: bcmbca: bcm4908: Add DT for TP-Link Archer AX11000 v1
+Date: Fri, 18 Dec 2026 16:42:17 +0100
+Message-ID: <20261218154217.559880-3-kudzo51@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261218154217.559880-1-kudzo51@gmail.com>
+References: <20261218154217.559880-1-kudzo51@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261218-meson-vpu-pipeline-v1-15-f693ed1dc1d9@amlogic.com>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=6366;
- i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=II0emWBLyT8siZXEShAjtyx+xC1wFPe9YbGGpt8+fW0=;
- b=69u7slsIqFiJV+bxrOaK36gTp1EZzaASuObfMMdrQoV5BvlXuXKpwabxIiCEjlUzC74jgZyeJ
- ENBqdnR4kOmC+Yos+VtddNuGXLzEC0WfUcDpwuFYZrz9FXFdFpjXq3h
-X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
- pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
-X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
- auth_id=1920
-X-Original-From: Ao Xu <ao.xu@amlogic.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_074228_314963_496B8E90 
+X-CRM114-Status: GOOD (  15.94  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,217 +108,167 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: ao.xu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ao Xu <ao.xu@amlogic.com>
+The TP-Link Archer AX11000 v1 is a router based on the BCM4908, with 1 GiB
+of RAM and 512 MiB of NAND. Describe its buttons, its USB ports, the four
+LAN sockets on the SoC's switch, and the bootloader and firmware
+partitions of its NAND.
 
-Introduce the video AFBC decoder block.
+As on the Archer AX6000 v1, the case numbers these LAN sockets in the
+opposite order to the switch ports: socket 1 is port 3.
 
-Move video AFBC initialization, enable, disable and configuration
-operations into a dedicated block implementation.
+Port 7 of the switch is left out for the same reason as on the
+AX6000 v1: the crossbar can connect it to the SerDes, which leads to the
+2.5G WAN PHY, or to the RGMII pins of the BCM53134, and bcm_sf2 cannot
+route the SerDes yet.
 
-Separate video AFBC handling from the video memory interface and
-scaler implementations.
-
-Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+Signed-off-by: Kordian Chmielewski <kudzo51@gmail.com>
 ---
- drivers/gpu/drm/meson/blocks/meson_video_afbc.c | 177 ++++++++++++++++++++++++
- 1 file changed, 177 insertions(+)
+ arch/arm64/boot/dts/broadcom/bcmbca/Makefile  |   1 +
+ .../bcm4908-tplink-archer-ax11000-v1.dts      | 113 ++++++++++++++++++
+ 2 files changed, 114 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
 
-diff --git a/drivers/gpu/drm/meson/blocks/meson_video_afbc.c b/drivers/gpu/drm/meson/blocks/meson_video_afbc.c
+diff --git a/arch/arm64/boot/dts/broadcom/bcmbca/Makefile b/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
+index 2fe00776b59f..44baa7023e97 100644
+--- a/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
++++ b/arch/arm64/boot/dts/broadcom/bcmbca/Makefile
+@@ -5,6 +5,7 @@ dtb-$(CONFIG_ARCH_BCMBCA) += \
+ 				bcm4906-zyxel-ex3510b.dtb \
+ 				bcm4908-asus-gt-ac5300.dtb \
+ 				bcm4908-netgear-raxe500.dtb \
++				bcm4908-tplink-archer-ax11000-v1.dtb \
+ 				bcm4908-tplink-archer-ax6000-v1.dtb \
+ 				bcm94908.dtb \
+ 				bcm4912-asus-gt-ax6000.dtb \
+diff --git a/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts b/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
 new file mode 100644
-index 000000000000..41a8d57c16a2
+index 000000000000..98d51737f918
 --- /dev/null
-+++ b/drivers/gpu/drm/meson/blocks/meson_video_afbc.c
-@@ -0,0 +1,177 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+#include <linux/array_size.h>
-+#include <linux/soc/amlogic/meson-canvas.h>
++++ b/arch/arm64/boot/dts/broadcom/bcmbca/bcm4908-tplink-archer-ax11000-v1.dts
+@@ -0,0 +1,113 @@
++// SPDX-License-Identifier: GPL-2.0-or-later OR MIT
 +
-+#include <drm/drm_framebuffer.h>
-+#include <drm/drm_fb_dma_helper.h>
-+#include <drm/drm_gem_atomic_helper.h>
-+#include <drm/drm_gem_dma_helper.h>
-+#include <drm/drm_print.h>
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
 +
-+#include "meson_block_common.h"
++#include "bcm4908.dtsi"
 +
-+static int meson_vd_afbc_init(struct meson_vpu_block *block,
-+			       struct meson_vpu_pipeline *pipe)
-+{
-+	/* No software resources need to be allocated for this decoder. */
-+	return 0;
-+}
++/ {
++	compatible = "tplink,archer-ax11000-v1", "brcm,bcm4908", "brcm,bcmbca";
++	model = "TP-Link Archer AX11000 v1";
 +
-+static void meson_vd_afbc_enable(struct meson_vpu_block *block,
-+				 struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	/* setup_block programs the decoder enable and frame configuration. */
-+}
++	memory@0 {
++		device_type = "memory";
++		reg = <0x00 0x00 0x00 0x40000000>;
++	};
 +
-+static void meson_vd_afbc_disable(struct meson_vpu_block *block,
-+				  struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *channel = pipe_st->pipeline->rdma_handle;
++	gpio-keys-polled {
++		compatible = "gpio-keys-polled";
++		poll-interval = <100>;
 +
-+	meson_rdma_write_register(channel, AFBC_ENABLE, 0);
-+}
++		key-led {
++			label = "LED";
++			linux,code = <KEY_LIGHTS_TOGGLE>;
++			gpios = <&gpio0 22 GPIO_ACTIVE_LOW>;
++		};
 +
-+static void meson_vd_afbc_setup(struct meson_vpu_block *block,
-+				struct meson_vpu_pipeline_state *pipe_st)
-+{
-+	struct meson_rdma_channel *rdma_channel;
-+	struct drm_framebuffer *fb;
-+	struct drm_gem_dma_object *gem;
-+	bool vd_afbc = false;
-+	u32 vd_afbc_mode, vd_afbc_en, vd_afbc_conv_ctrl, vd_afbc_dec_def_color;
-+	u32 vd_afbc_vd_cfmt_ctrl;
-+	u32 vd_afbc_head_addr, vd_afbc_body_addr;
-+	u32 vd_addr, vd_stride, vd_height;
-+	struct meson_vpu_plane_info *info = &pipe_st->plane_info[1];
++		key-wps {
++			label = "WPS";
++			linux,code = <KEY_WPS_BUTTON>;
++			gpios = <&gpio0 23 GPIO_ACTIVE_LOW>;
++		};
 +
-+	rdma_channel = pipe_st->pipeline->rdma_handle;
++		key-restart {
++			label = "Reset";
++			linux,code = <KEY_RESTART>;
++			gpios = <&gpio0 26 GPIO_ACTIVE_LOW>;
++		};
 +
-+	fb = info->fb;
-+
-+	if ((fb->modifier & DRM_FORMAT_MOD_AMLOGIC_FBC(0, 0)) ==
-+			    DRM_FORMAT_MOD_AMLOGIC_FBC(0, 0)) {
-+		vd_afbc = true;
-+
-+		vd_afbc_mode = AFBC_MIF_URGENT(3) |
-+					  AFBC_HOLD_LINE_NUM(8) |
-+					  AFBC_BURST_LEN(2);
-+
-+		if (fb->modifier & DRM_FORMAT_MOD_AMLOGIC_FBC(0,
-+						AMLOGIC_FBC_OPTION_MEM_SAVING))
-+			vd_afbc_mode |= AFBC_BLK_MEM_MODE;
-+
-+		if ((fb->modifier & __fourcc_mod_amlogic_layout_mask) ==
-+				AMLOGIC_FBC_LAYOUT_SCATTER)
-+			vd_afbc_mode |= AFBC_SCATTER_MODE;
-+
-+		vd_afbc_en = 0x1600 | AFBC_DEC_ENABLE;
-+
-+		vd_afbc_conv_ctrl = AFBC_CONV_LBUF_LEN(256);
-+
-+		vd_afbc_dec_def_color = AFBC_DEF_COLOR_Y(1023);
-+
-+		/* 420: horizontal / 2, vertical / 4 */
-+		vd_afbc_vd_cfmt_ctrl = AFBC_HORZ_RPT_PIXEL0 |
-+						  AFBC_HORZ_Y_C_RATIO(1) |
-+						  AFBC_HORZ_FMT_EN |
-+						  AFBC_VERT_RPT_LINE0 |
-+						  AFBC_VERT_INITIAL_PHASE(12) |
-+						  AFBC_VERT_PHASE_STEP(8) |
-+						  AFBC_VERT_FMT_EN;
-+
-+		switch (fb->format->format) {
-+		/* AFBC Only formats */
-+		case DRM_FORMAT_YUV420_10BIT:
-+			vd_afbc_mode |=
-+				AFBC_COMPBITS_YUV(AFBC_COMPBITS_10BIT);
-+			vd_afbc_dec_def_color |=
-+					AFBC_DEF_COLOR_U(512) |
-+					AFBC_DEF_COLOR_V(512);
-+			break;
-+		case DRM_FORMAT_YUV420_8BIT:
-+			vd_afbc_dec_def_color |=
-+					AFBC_DEF_COLOR_U(128) |
-+					AFBC_DEF_COLOR_V(128);
-+			break;
-+		}
-+	}
-+
-+	if (vd_afbc) {
-+		gem = drm_fb_dma_get_gem_obj(fb, 0);
-+		vd_addr = gem->dma_addr + fb->offsets[0];
-+		vd_stride = fb->pitches[0];
-+		vd_height =
-+			drm_format_info_plane_height(fb->format,
-+						     fb->height, 0);
-+		if (vd_afbc_mode & AFBC_SCATTER_MODE) {
-+			/*
-+			 * In Scatter mode, the header contains the physical
-+			 * body content layout, thus the body content
-+			 * size isn't needed.
-+			 */
-+			vd_afbc_head_addr = vd_addr >> 4;
-+			vd_afbc_body_addr = 0;
-+		} else {
-+			/* Default mode is 4k per superblock */
-+			unsigned long block_size = 4096;
-+			unsigned long body_size;
-+
-+			/* 8bit mem saving mode is 3072bytes per superblock */
-+			if (vd_afbc_mode & AFBC_BLK_MEM_MODE)
-+				block_size = 3072;
-+
-+			body_size = (ALIGN(vd_stride, 64) / 64) *
-+				    (ALIGN(vd_height, 32) / 32) *
-+				    block_size;
-+
-+			vd_afbc_body_addr = vd_addr >> 4;
-+			/* Header is after body content */
-+			vd_afbc_head_addr = (vd_addr + body_size) >> 4;
-+		}
-+	}
-+
-+	if (vd_afbc) {
-+		meson_rdma_write_register(rdma_channel, AFBC_ENABLE,
-+					  vd_afbc_en);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A))
-+			meson_rdma_write_register(rdma_channel,
-+						  VD1_AFBCD0_MISC_CTRL,
-+						  VD1_AXI_SEL_AFBC |
-+						  AFBC_VD1_SEL);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB))
-+			meson_rdma_write_register_bits(rdma_channel,
-+						       VIU_CTRL0_AFBC_TO_VD1,
-+						       VIU_CTRL0_AFBC_TO_VD1,
-+						       VIU_MISC_CTRL0);
-+	} else {
-+		meson_rdma_write_register(rdma_channel, AFBC_ENABLE, 0);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_G12A))
-+			meson_rdma_write_register(rdma_channel,
-+						  VD1_AFBCD0_MISC_CTRL, 0);
-+		if (block->variant->caps & BIT(CAP_VPP_BLEND_GXBB))
-+			meson_rdma_write_register_bits(rdma_channel,
-+						       VIU_CTRL0_AFBC_TO_VD1,
-+						       0, VIU_MISC_CTRL0);
-+		return;
-+	}
-+
-+	meson_rdma_write_register(rdma_channel, AFBC_HEAD_BADDR,
-+				  vd_afbc_head_addr);
-+	meson_rdma_write_register(rdma_channel, AFBC_BODY_BADDR,
-+				  vd_afbc_body_addr);
-+	meson_rdma_write_register(rdma_channel, AFBC_MODE, vd_afbc_mode);
-+	meson_rdma_write_register(rdma_channel, AFBC_DEC_DEF_COLOR,
-+				  vd_afbc_dec_def_color);
-+	meson_rdma_write_register(rdma_channel, AFBC_CONV_CTRL,
-+				  vd_afbc_conv_ctrl);
-+	meson_rdma_write_register(rdma_channel, AFBC_VD_CFMT_CTRL,
-+				  vd_afbc_vd_cfmt_ctrl);
-+}
-+
-+/* vd scaler operation for g12a/g12b/sm1 */
-+const struct meson_vpu_block_ops meson_vd_afbc_ops = {
-+	.init_block = meson_vd_afbc_init,
-+	.enable_block = meson_vd_afbc_enable,
-+	.disable_block = meson_vd_afbc_disable,
-+	.setup_block = meson_vd_afbc_setup,
++		key-wifi {
++			label = "WiFi";
++			linux,code = <KEY_RFKILL>;
++			gpios = <&gpio0 30 GPIO_ACTIVE_LOW>;
++		};
++	};
 +};
-
++
++&usb_phy {
++	brcm,ioc = <1>;
++	brcm,ipp = <1>;
++	status = "okay";
++};
++
++&ehci {
++	status = "okay";
++};
++
++&ohci {
++	status = "okay";
++};
++
++&xhci {
++	status = "okay";
++};
++
++&ports {
++	port@0 {
++		label = "lan4";
++	};
++
++	port@1 {
++		label = "lan3";
++	};
++
++	port@2 {
++		label = "lan2";
++	};
++
++	port@3 {
++		label = "lan1";
++	};
++};
++
++&nand_controller {
++	status = "okay";
++};
++
++&nandcs {
++	nand-ecc-strength = <4>;
++	nand-ecc-step-size = <512>;
++	nand-on-flash-bbt;
++
++	partitions {
++		compatible = "brcm,bcm4908-partitions";
++		#address-cells = <1>;
++		#size-cells = <1>;
++
++		partition@0 {
++			label = "cferom";
++			reg = <0x0 0x100000>;
++			read-only;
++		};
++
++		partition@100000 {
++			compatible = "brcm,bcm4908-firmware";
++			reg = <0x100000 0xf900000>;
++		};
++
++		partition@fa00000 {
++			compatible = "brcm,bcm4908-firmware";
++			reg = <0xfa00000 0xf900000>;
++		};
++	};
++};
 -- 
-2.53.0
-
+2.56.1
 
 
