@@ -2,52 +2,52 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73482606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C64606A331
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 14:55:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uLQj647e;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkZ3ToxF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Du8HC8w5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LcQZ5Se9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LF2jZRUatpF/QvmV1zzbJat/9rTC5RgRuxZjCPqDaB8=; b=uLQj647ePL+dTa
-	Eq+rJ95zfIjHCud8JscT6PIrBOdCjHzOPvjqWmZHU6XD4RZMQb/4ZMn2qUe1wCeL0l8/2+8+bPEhX
-	iXFyb+7szTaw5ftYTbsu4hBJSKqKr2NIl279dWpTWQWCeeFuJBET7Gtip1zk5JrxNkoBZCLhic6UR
-	R1aDx2C77zPEr61bZzBn5Hx3dS1f8PmheR/0qjLL1o2YUg5hTm/tAclB8ZabgWMrnyIMLb8K6X3Pg
-	GU/aB2ORIx4pZv93Vj58rj3AHoV5/5ND33GPVIDGybeuIumJx4+LiXRF7lyhu+E4CV0jpiq6gK90g
-	bdgWX2Q7nn3JlhyUFTHQ==;
+	List-Owner; bh=Jc8A7fDfc0rhiAhUFgozHB6B3+7vSV5k1IWPkf2MyEo=; b=Du8HC8w5OX0wmE
+	HQUtZkZ99cAZ0QpLZnHAZ0bTykbo0Oa0MSYJXV1Z8hsdohHlGO3P61qb5Mt38soxaXH4WMm4X4jXS
+	GvNgor0COIPBEYpXK7ND4TKyLNTXLTzLt5Tqe9/HVh6uE/u4R4SwPNwMmFkBiPcZUQk3xVSX1Wc2g
+	U5thSQOtodjcFxgObLsQrRLipTxzWymNv5p9J9zcHbgLrswnc8y4NKxS2B/RQxJndDP8dlMJEPZg/
+	PrsE8BlVxsjANfmf50JLv42D12kcImjDVgMfmTV3MXapvnJ2zkWnlD/4i1wBEaCysN0WPXcG5Tbo3
+	M3dEsPS7k68CyVBnDCjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZMM-00000002pRq-3oig;
+	id 1xeZMN-00000002pT9-3Cyn;
 	Fri, 18 Dec 2026 14:55:03 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZML-00000002pQj-39hP
+	id 1xeZML-00000002pQr-3US0
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 18 Dec 2026 14:55:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C509B4419C;
+	by tor.source.kernel.org (Postfix) with ESMTP id EC13B62109;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A70C31F000DE;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3F4E1F000DB;
 	Fri, 18 Dec 2026 14:55:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797605700;
-	bh=LF2jZRUatpF/QvmV1zzbJat/9rTC5RgRuxZjCPqDaB8=;
+	bh=Jc8A7fDfc0rhiAhUFgozHB6B3+7vSV5k1IWPkf2MyEo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DkZ3ToxF0ZwITq9dUlGNQ9bIt8Ozz7YEtvk+7CA7BRiKzRYVr4ZPX1mdm5gKfpZZ8
-	 wtKHKYvDW3v7KO+RenId6deW3TAZoiO3fJCEzqd+/9Fw44THtxKkfwqAt6z5WAoHKv
-	 6Iin23tvAI7aXkJ4zvhQO9Fd66bFsYYI0FdSmlY1apC+IpRd+voOOLfo6YkrZXm+91
-	 N5b2MCpZ77fDaNf69t6DB067KH8Dk3TpVi2+wfPx25BgOSwGiBB4UZqDOt5RsXNaPF
-	 ha9Qc7+MfvMQsZjY+Xwn2WK3EidKW+3WJFel2Osql7SGYe4L/lZkB/1w1WPACZPF/L
-	 BFTGdEQ2JEW0g==
+	b=LcQZ5Se9V2t1qzYri5+rOT1jTniynwZJzrQX7WcVVgpKdXvo2B3BQjsR3UlWQY55M
+	 9j+/Kx6Kssr+A0lMry2+n8i6s49uYh68pDpxYfIZwOwuEbVfCXYP6IqJpasVictKMu
+	 AlAodXDV6K8sFAaq/Rt71TyZ4xDCvf1/RRR7ny5qtDfeHCDzmE6qLN73HJpmoHN/IY
+	 CRpxByWpIMu1OwJEPEKc0I08PbXu4Iqsr02GRX6gmX/tiA9vY3xgf3kIEwUtJLDm/g
+	 sHjVr3OsW+5QIwnOr/2mOEaSz39r+4IRWR2hclGMpXVooifS3w/1UUGgU2Xh5yM2D0
+	 GI1OSmJWAyUrw==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=valley-girl.lan)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xeZMI-0000000DBAg-0NZD;
+	id 1xeZMI-0000000DBAg-1Lv3;
 	Fri, 18 Dec 2026 14:54:58 +0000
 From: Marc Zyngier <maz@kernel.org>
 To: kvmarm@lists.linux.dev,
@@ -61,9 +61,9 @@ Cc: Steffen Eiden <seiden@linux.ibm.com>,
 	Fuad Tabba <fuad.tabba@linux.dev>,
 	Sascha Bischoff <sascha.bischoff@arm.com>,
 	Jia He <justin.he@arm.com>
-Subject: [PATCH 1/8] KVM: arm64: Move timer PPI unmasking to GICv3 load on GICv5 hosts
-Date: Fri, 18 Dec 2026 14:54:47 +0000
-Message-ID: <20261218145455.3631025-2-maz@kernel.org>
+Subject: [PATCH 2/8] KVM: arm64: Disentangle vgic_{put,load}()'s handling of WFI
+Date: Fri, 18 Dec 2026 14:54:48 +0000
+Message-ID: <20261218145455.3631025-3-maz@kernel.org>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261218145455.3631025-1-maz@kernel.org>
 References: <20261218145455.3631025-1-maz@kernel.org>
@@ -92,90 +92,146 @@ X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sascha Bischoff <sascha.bischoff@arm.com>
+Our handling of WFI is amazingly complicated, with hacks all over
+the place to deal with the fact that we always end-up loading and
+saving the state at least *twice*, due to the way the schedule()
+call nests inside the WFI handler.
 
-KVM masks host delivery of the timer PPIs when it loads a vCPU on a
-vGICv5 platform so that the timers can signal the guest directly using
-DVI. It unmasks the PPIs when putting the vCPU, which can take the IRQ
-descriptor lock while the scheduler holds the runqueue lock. Lockdep
-can combine this with the opposite dependency from a device IRQ's
-affinity notifier because the two descriptors share a lock class.
+Move most of that handling into the vgic_put and vgic_load phases,
+with some added documentation to explain the state machine. This will
+allow some nice cleanups down the line.
 
-The guest's hardware timers are already disabled in timer_save_state()
-and the host uses a separate PPI for its timer. Therefore, we can
-leave the guest timer PPIs masked on vGICv5 put.
-
-A GICv3 guest on the same host needs its timer PPIs enabled for host
-delivery, and thus we unmask them again when entering a vGICv3-based
-guest. The existing Active update leaves the Enable bit alone, so
-unmask each PPI after restoring its Active state on GICv3 vCPU load.
-This removes the timer descriptor lock acquisition from schedule-out.
-
-Fixes: 9491c63b6cd7 ("KVM: arm64: gic-v5: Enlighten arch timer for GICv5")
-Reported-by: Jia He <justin.he@arm.com>
-Link: https://lore.kernel.org/all/AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com/
-Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
 Signed-off-by: Marc Zyngier <maz@kernel.org>
 ---
- arch/arm64/kvm/arch_timer.c | 36 ++++++++++++++++++++++++------------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ arch/arm64/kvm/arm.c          | 12 ++++--------
+ arch/arm64/kvm/vgic/vgic-v4.c |  3 ---
+ arch/arm64/kvm/vgic/vgic.c    | 28 ++++++++++++++++++++++++++--
+ arch/arm64/kvm/vgic/vgic.h    |  6 ++++++
+ include/kvm/arm_vgic.h        |  3 ---
+ 5 files changed, 36 insertions(+), 16 deletions(-)
 
-diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-index b2c5ba499aa5a..93111161b7d39 100644
---- a/arch/arm64/kvm/arch_timer.c
-+++ b/arch/arm64/kvm/arch_timer.c
-@@ -948,12 +948,6 @@ void kvm_timer_vcpu_put(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index a6d6c39a10f07..b46af9cb35ab4 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1206,18 +1206,14 @@ void kvm_vcpu_wfi(struct kvm_vcpu *vcpu)
+ 	 * For the same reason, we want to tell GICv4 that we need
+ 	 * doorbells to be signalled, should an interrupt become pending.
+ 	 */
+-	preempt_disable();
+-	vcpu_set_flag(vcpu, IN_WFI);
+-	kvm_vgic_put(vcpu);
+-	preempt_enable();
++	scoped_guard(preempt)
++		__vgic_put(vcpu, true);
  
- 	if (kvm_vcpu_is_blocking(vcpu))
- 		kvm_timer_blocking(vcpu);
--
--	if (vgic_is_v5(vcpu->kvm)) {
--		set_timer_irq_phys_active(map.direct_vtimer, false);
--		if (map.direct_ptimer)
--			set_timer_irq_phys_active(map.direct_ptimer, false);
--	}
+ 	kvm_vcpu_halt(vcpu);
+ 	vcpu_clear_flag(vcpu, IN_WFIT);
+ 
+-	preempt_disable();
+-	vcpu_clear_flag(vcpu, IN_WFI);
+-	kvm_vgic_load(vcpu);
+-	preempt_enable();
++	scoped_guard(preempt)
++		__vgic_load(vcpu, true);
  }
  
- void kvm_timer_sync_nested(struct kvm_vcpu *vcpu)
-@@ -1293,14 +1287,32 @@ static int timer_irq_set_vcpu_affinity(struct irq_data *d, void *vcpu)
- static int timer_irq_set_irqchip_state(struct irq_data *d,
- 				       enum irqchip_irq_state which, bool val)
- {
--	bool passthrough = which != IRQCHIP_STATE_ACTIVE ||
--		!irqd_is_forwarded_to_vcpu(d) ||
--		(kvm_vgic_global_state.type == VGIC_V5 &&
--		 vgic_is_v3(kvm_get_running_vcpu()->kvm));
--
--	if (passthrough)
-+	if (which != IRQCHIP_STATE_ACTIVE || !irqd_is_forwarded_to_vcpu(d))
- 		return irq_chip_set_parent_state(d, which, val);
+ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
+diff --git a/arch/arm64/kvm/vgic/vgic-v4.c b/arch/arm64/kvm/vgic/vgic-v4.c
+index 1b7623f098e2f..a2672af98885f 100644
+--- a/arch/arm64/kvm/vgic/vgic-v4.c
++++ b/arch/arm64/kvm/vgic/vgic-v4.c
+@@ -376,9 +376,6 @@ int vgic_v4_load(struct kvm_vcpu *vcpu)
+ 	if (!vgic_supports_direct_irqs(vcpu->kvm) || vpe->resident)
+ 		return 0;
  
-+	if (kvm_vgic_global_state.type == VGIC_V5 &&
-+	    vgic_is_v3(kvm_get_running_vcpu()->kvm)) {
-+		int ret;
-+
-+		/*
-+		 * A GICv5 guest may have left the PPI disabled on
-+		 * this CPU. Set its Active bit to val before setting
-+		 * the enable bit (unmask) so the host can receive
-+		 * timer interrupts for the GICv3 guest.
-+		 */
-+		ret = irq_chip_set_parent_state(d, which, val);
-+		if (ret)
-+			return ret;
-+
-+		irq_chip_unmask_parent(d);
-+		return 0;
-+	}
-+
+-	if (vcpu_get_flag(vcpu, IN_WFI))
+-		return 0;
+-
+ 	/*
+ 	 * Before making the VPE resident, make sure the redistributor
+ 	 * corresponding to our current CPU expects us here. See the
+diff --git a/arch/arm64/kvm/vgic/vgic.c b/arch/arm64/kvm/vgic/vgic.c
+index 58397881e5f31..39042f0878791 100644
+--- a/arch/arm64/kvm/vgic/vgic.c
++++ b/arch/arm64/kvm/vgic/vgic.c
+@@ -1194,10 +1194,22 @@ void kvm_vgic_flush_hwstate(struct kvm_vcpu *vcpu)
+ 		vgic_v4_commit(vcpu);
+ }
+ 
+-void kvm_vgic_load(struct kvm_vcpu *vcpu)
++void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi)
+ {
+ 	const struct vgic_dist *dist = &vcpu->kvm->arch.vgic;
+ 
 +	/*
-+	 * Use the IRQ mask to emulate Active for the remaining
-+	 * forwarded timers. This also suppresses host delivery for
-+	 * timers using DVI on GICv5.
++	 *	InW	ExW	What
++	 *	0	0	load (standard load)
++	 *	0	1	???? (not in WFI, but exiting WFI???)
++	 *	1	0	skip (load from s.i while unblocking)
++	 *	1	1	load (load from becoming resident in WFI)
 +	 */
- 	if (val)
- 		irq_chip_mask_parent(d);
- 	else
++	if (vcpu_get_flag(vcpu, IN_WFI) && !exiting_wfi)
++		return;
++	if (exiting_wfi)
++		vcpu_clear_flag(vcpu, IN_WFI);
++
+ 	if (unlikely(!irqchip_in_kernel(vcpu->kvm) || !vgic_initialized(vcpu->kvm))) {
+ 		if (has_vhe() && static_branch_unlikely(&kvm_vgic_global_state.gicv3_cpuif))
+ 			__vgic_v3_activate_traps(&vcpu->arch.vgic_cpu.vgic_v3);
+@@ -1222,10 +1234,22 @@ void kvm_vgic_load(struct kvm_vcpu *vcpu)
+ 	}
+ }
+ 
+-void kvm_vgic_put(struct kvm_vcpu *vcpu)
++void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi)
+ {
+ 	const struct vgic_dist *dist = &vcpu->kvm->arch.vgic;
+ 
++	/*
++	 *	InW	EnW	What
++	 *	0	0	save (standard put)
++	 *	0	1	save (put from becoming non-resident in WFI)
++	 *	1	0	skip (put from s.o. while blocking)
++	 *	1	1	???? (in WFI, but entering WFI???)
++	 */
++	if (vcpu_get_flag(vcpu, IN_WFI) && !entering_wfi)
++		return;
++	if (entering_wfi)
++		vcpu_set_flag(vcpu, IN_WFI);
++
+ 	if (unlikely(!irqchip_in_kernel(vcpu->kvm) || !vgic_initialized(vcpu->kvm))) {
+ 		if (has_vhe() && static_branch_unlikely(&kvm_vgic_global_state.gicv3_cpuif))
+ 			__vgic_v3_deactivate_traps(&vcpu->arch.vgic_cpu.vgic_v3);
+diff --git a/arch/arm64/kvm/vgic/vgic.h b/arch/arm64/kvm/vgic/vgic.h
+index 71c481ddd98d6..4668c2aaafb63 100644
+--- a/arch/arm64/kvm/vgic/vgic.h
++++ b/arch/arm64/kvm/vgic/vgic.h
+@@ -537,4 +537,10 @@ static inline bool vgic_supports_direct_irqs(struct kvm *kvm)
+ int vgic_its_debug_init(struct kvm_device *dev);
+ void vgic_its_debug_destroy(struct kvm_device *dev);
+ 
++void __vgic_load(struct kvm_vcpu *vcpu, bool exiting_wfi);
++void __vgic_put(struct kvm_vcpu *vcpu, bool entering_wfi);
++
++#define kvm_vgic_load(v)	__vgic_load(v, false);
++#define kvm_vgic_put(v)		__vgic_put(v, false);
++
+ #endif
+diff --git a/include/kvm/arm_vgic.h b/include/kvm/arm_vgic.h
+index 4b2c41917b77c..1df138895ed8b 100644
+--- a/include/kvm/arm_vgic.h
++++ b/include/kvm/arm_vgic.h
+@@ -706,9 +706,6 @@ bool kvm_vgic_map_is_active(struct kvm_vcpu *vcpu, unsigned int vintid);
+ 
+ int kvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu);
+ 
+-void kvm_vgic_load(struct kvm_vcpu *vcpu);
+-void kvm_vgic_put(struct kvm_vcpu *vcpu);
+-
+ u16 vgic_v3_get_eisr(struct kvm_vcpu *vcpu);
+ u16 vgic_v3_get_elrsr(struct kvm_vcpu *vcpu);
+ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu);
 -- 
 2.47.3
 
