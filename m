@@ -2,158 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A12F606A68C
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:56:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87882606A6BB
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 01:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZAtt+Iyb;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=LNOBzFoU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iFBFSPei;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=dkimrelay header.b=jNtyaxlt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
-	In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:
-	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uVgCD/g+vxKKIKywtDNm/X1sosQg2B5HwQgIkq+yIYI=; b=ZAtt+IybWXCpKRpUPZU7ivySK9
-	VyboFt78WsBtinzHPPRY1nWPW0ObbzQ1l6HF8+wWVrH9rjapxrvK1nnl8k5YxNTCqZnt3AoxMUM1d
-	zOehDoJko46FYnw3V2hzv90J2FOB+nFRQRTsG5sNjuk0iRxa+A2XGDx34f1zLmPmmpqi7AnaETCz3
-	UjQCOutsUEFkqBNo1fnZhsVQAvetjjx//KyEnuCrbpNV7NbR6uQcyMuNZnpuU9K1gZP8SM34BP+F9
-	F9ObY2idkOjMIjgdWzFn+ajObyaplrjiqmBFFr7FmXDU7JB7F4bgiUGVgkzRpjIXW5rRcc4KiajLG
-	ftq9DlNA==;
+	bh=/Bv1ZWq6SFpPDf5WPaQMuk2uLcfzvpxWS9dyso+jcck=; b=iFBFSPei0I83E1clZ7jeoW8Gnl
+	ye8/2Boasizlsl9hPcqVT+KNuLBA97IrZChp1VrI5w849BGaNEw6jwMetAbJtKPOFMfX5gRZzAD++
+	nJwI/aYTAw7oCHU/LpbEZ507q40uqtv3fH9YSry8WddohaDNxeW6zSlBrdMmBfmeATeeXEUw5pU7h
+	HG9jKyvblwBwoIiiIx6MZXjwFlKhpEfH08YhxnrQHhLe5cPAYK6a8j7osnzNSaEKsFhmpdCwfGEcL
+	Wyt5nALAPbJV+CRNjpkhEeetwCFlegDKflpH0mCI3qeLHMJFAv4W3tmiVcd6Q3uZObeTNgVABkCOn
+	PGk2gWjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNCW-00000000yPp-0PsL;
-	Fri, 18 Dec 2026 01:56:04 +0000
-Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
+	id 1xeNCq-00000000ydY-1j0K;
+	Fri, 18 Dec 2026 01:56:24 +0000
+Received: from relay.smtp-ext.broadcom.com ([192.19.144.205])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNCQ-00000000yMQ-2EGs
+	id 1xeNCa-00000000ySV-1QcO
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 01:56:03 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Voxb/osTTOAsiboMn8TnJe/dOEGsTdq9YcIOsDISqJI6XAcnZ9mnx8r6U2J8itGNHkcXZVXFjrBgotEt9bOdyWAHp+Y6qSdT8s+36YtlDPTtL+NVGs33fAC5DfeJeXE4JzmCnI8ZPJmG5UfdpB6CdK0LAnnUUkdS7xD7oYKQLj3tIHyNtxgG8/N2ckDfmPERi0vO0WPjbC0AveMAZcMF8v2Z0vtqBhw6vVs88B5rrYJN23j5kdXAXniNUlP7GIXRh6HMRy5A77kbQT6cNhjS6zoNCg2l+Svyd3OB71KhwMAkbZSmvXy1UWWsBOKlCk4OB3OhLTM9Zwv0Qzkn4UyK7w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=uVgCD/g+vxKKIKywtDNm/X1sosQg2B5HwQgIkq+yIYI=;
- b=Wj5RZjaDSraXB6HUuwhkFoW1rQpEBq/v3rfv/IKD0MObKEzaxDx1jVco9Io5WPrFd08I8BevTNsQscB/RtuZApmWDyFoNcOuw95MIMc+7a2M17SL9VI7OYfvkmU4kqSIC8E+lH7GekoWxIt1+zspuLYtpogq5RipPTYpAPrcNbJSjZHp4tBFVJflaI0oNTqrQEK9fievE3Mh0SFcLPA7kX3mOOCmIDYfGGeQCODhOTAC5B9rCpg1zGyGob9OBB2WZQd0Rmm9Jvptq4SEzhNe7zckC88vI6zvm+99qd21dZ49c8HMhs/nc5vN3HC4DvdwK9FfY3I2iWXapAyYAjRFOg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=uVgCD/g+vxKKIKywtDNm/X1sosQg2B5HwQgIkq+yIYI=;
- b=LNOBzFoUZN1V4f6WzAk9PvBnE4+73CueMZvi6dIkFwfXsAVsoc2uUKkhKYFlWO8zvS4krKyX3xR/K0ifZl1Cyed3JKu7omUYzCgpU5GSlx2/a+qGHXqWZxPGz5w77jOMzRVqGNC8mV9hVGNClGgq36DsVcrepwkWzvfCS0wQThmziLGIXf9/qwSDAxIGBQZoscz8kq7O31ac179wzYEXre2tIaHvTIRYSDAYTFhnhdlhuWOoRnLnhbemw3SlAN1kqYdiEQrzAu7Ro/HMCNiFPebA/QQ56MXlbMWDpqu9/5a++ONmt2t6VMFi3yvg+gsyPjwQvXgTBH1mXgmmbsNsPQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from DB8PR04MB6667.eurprd04.prod.outlook.com (2603:10a6:10:10e::22)
- by AM9PR04MB8825.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 01:55:54 +0000
-Received: from DB8PR04MB6667.eurprd04.prod.outlook.com
- ([fe80::e1b:d361:7aba:6960]) by DB8PR04MB6667.eurprd04.prod.outlook.com
- ([fe80::e1b:d361:7aba:6960%5]) with mapi id 15.21.0731.005; Fri, 18 Dec 2026
- 01:55:54 +0000
-From: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
-Date: Fri, 18 Dec 2026 10:00:50 +0800
-Subject: [PATCH v7 4/6] media: dt-bindings: nxp,imx8-isi: Add i.MX952 ISI
- compatible string
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-isi_imx952_v6-v7-4-f745c3c4864d@oss.nxp.com>
-References: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
-In-Reply-To: <20261218-isi_imx952_v6-v7-0-f745c3c4864d@oss.nxp.com>
-To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
- Frank Li <Frank.Li@nxp.com>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Loic Poulain <loic.poulain@oss.qualcomm.com>
-Cc: linux-media@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- devicetree@vger.kernel.org, Guoniu Zhou <guoniu.zhou@oss.nxp.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797559248; l=1620;
- i=guoniu.zhou@oss.nxp.com; s=20250815; h=from:subject:message-id;
- bh=hM7YNo+QahG2i8+Ibiv45XBkWtXGy+XAQaAAxvA2TIE=;
- b=/4vR0l45OvGoyZF22WdjyByfykpdEOwRj1dkiNg0Zvq4REvxGJLV5d/uuEAChDdeIbIN8HFeR
- DfwvbOsEPwFAEdgSHYNsQ8yMwqDxB8MA/b/0jKYl+kmvzUDqEIUPyyb
-X-Developer-Key: i=guoniu.zhou@oss.nxp.com; a=ed25519;
- pk=MM+/XICg5S78/gs+f9wtGP6yIvkyjTdZwfaxXeu5rlo=
-X-ClientProxiedBy: SIAPR03CA0011.apcprd03.prod.outlook.com
- (2603:1096:4:289::21) To DB8PR04MB6667.eurprd04.prod.outlook.com
- (2603:10a6:10:10e::22)
+	Fri, 18 Dec 2026 01:56:13 +0000
+Received: from mail-lvn-it-01.broadcom.com (mail-lvn-it-01.lvn.broadcom.net [10.36.132.253])
+	by relay.smtp-ext.broadcom.com (Postfix) with ESMTP id 1D292C003AB4;
+	Thu, 17 Dec 2026 17:56:06 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 relay.smtp-ext.broadcom.com 1D292C003AB4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=broadcom.com;
+	s=dkimrelay; t=1797558966;
+	bh=EpBPwhjp5lhlp7O0u5PZeLu64l80EeauXhol1ebZehE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=jNtyaxltB1ropW13RJdmRUhb2gxrqhM9c7bGXd8+90FELo3r6sufMWztnWsfYFahl
+	 8UrJfhNj6BEGSOmIzhpc6sufCKtxEzN4uEssSOGktvcHCZ0WaeB5JAfLS657NDj9ik
+	 L3b1nAGQ9rzlqqPN0Ep4uYxcOHve9K2pQfsXSTHQ=
+Received: from lvnvdb8054.lvn.broadcom.net (lvnvdb8054.lvn.broadcom.net [10.17.214.29])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail-lvn-it-01.broadcom.com (Postfix) with ESMTPSA id C8254A83;
+	Thu, 17 Dec 2026 17:56:05 -0800 (PST)
+From: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+To: netdev@vger.kernel.org
+Cc: maxime.chevallier@bootlin.com,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	jitendra.vegiraju@broadcom.com,
+	richardcochran@gmail.com,
+	linux@armlinux.org.uk,
+	ast@kernel.org,
+	daniel@iogearbox.net,
+	hawk@kernel.org,
+	john.fastabend@gmail.com,
+	sdf@fomichev.me,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	bcm-kernel-feedback-list@broadcom.com,
+	bpf@vger.kernel.org,
+	horms@kernel.org,
+	florian.fainelli@broadcom.com,
+	quic_abchauha@quicinc.com,
+	mohd.anwar@oss.qualcomm.com,
+	lorenzo.bianconi@oss.qualcomm.com
+Subject: [PATCH net-next v10 0/4] net: stmmac: Add PCI driver support for BCM8958x
+Date: Thu, 17 Dec 2026 17:55:56 -0800
+Message-ID: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: DB8PR04MB6667:EE_|AM9PR04MB8825:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 46e5d2f5-d551-42cb-81a0-ac0768ea3959
-request-id: 5b78f4a0-7dec-4042-fac5-08df5caa0cf4
-X-MS-Office365-Filtering-Correlation-Id: 5b78f4a0-7dec-4042-fac5-08df5caa0cf4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|376014|7416014|19092799006|1800799024|56012099006|11063799006|261009223027099003|921020|22082099003|18002099003|261102123227099003|261022105027099003|261028144727099003|261026140227099003|261026121527099003|261021121427099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: Z43z1H/pgpMEyaZ7h0KVJhTvgMKnbk3QtKiMybUJlnS2GMJFeQdFiTd4MJFS5vbSh4Q7R0WlUmSolOS4p2cM5TUIfe1wtb/sTsKjqFSP84Mko64qZDbInEE3M8L3nUmu8Loj5eCGyFthBPVluFCfAhZeAahPLwYgSmyt/jJ08BXMplcib8VNzsuN/KAotK9QL3fatFl49at0CG2UaDb8JpHe8yz6fMTL0wShJ8TYDmX4C/vILJ8sr5lJ8MEH2vNjXj53KwGI+EGFcgimKY+R1VnDsAeJ0Gtf5cKn/eKl40rt/VGUqVn4iqxo+kmlLNGzU1mC3U6hvwttJueXcRardcp3KpCbaCssvd0G2YpMGo0GDCzdR14W5JrRU9lYzXT52UgyljscJXDxR/3uw5BW96qb+y/t6e83NfxvbrtznxjNoToFtU6388gOo14tpIpGR2WhO4Ii2H7F4plWVmsyZYMh/PN1nIZtzpuyCFFMsAXHnSZojWfcI5rjYHqMQ2rOP4WR45wog+urTKYZaZmy4xnzjChk/A3QU0jXBdv7J7SS49BDKSxTmwuHVUnFfvM4kXsWsodaPYV9ww0JK+VPZ0CsEGURVLQ+UK7KS6h7lxWArjXE9zR9rsbpJ5rGmaf5z1vyKGEujexjE9Bc8Ru/kHa9OqRjJAyrqNwd4eMMNZJ3o0Hg9pMauDBMftb0szNKMdbd3Ho6p63HpzFoh6fD5Q==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(19092799006)(1800799024)(56012099006)(11063799006)(261009223027099003)(921020)(22082099003)(18002099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026140227099003)(261026121527099003)(261021121427099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OUYvaUkrNllPNWEyZTJDZlFpTjZ1UGVSMXFxbWhoYjJsU3lENlZQT1BsRUo4?=
- =?utf-8?B?SDZ6M3VVb2JVeTNoRDBSbkp0VFdKTVN1N2I2YStHOGFtd1M2bndBWlVqb2ZP?=
- =?utf-8?B?SFgzRHFkQVY3aG9nWE9QYUZxeXp3c25BdSticmNUQitKdFNiK0s1RTZvSFl0?=
- =?utf-8?B?amdJVzgzVXY0OEhRTDd0am12cHVmVXhqWlVrOGxhaHdDYjgveVgzTnIrdExx?=
- =?utf-8?B?UzZHLzNqQTZXODRiVkh4ejlvK0pxb05EVEY1NVFwTDJSb29GTHdpS09xSWh6?=
- =?utf-8?B?MDJiRkxQTitFWHhFeEtCK0ZkZzRaUk1tQWxDYzZCM1RGTWllWnduNzVpNGNa?=
- =?utf-8?B?M1ZMVmluUWMrUGtEVU5RM3dMZ1B1ZVBCcGNFRHZWaGdlVEQ2RGFLWXN0ejMz?=
- =?utf-8?B?a3p6ckhtZDUvYW5VejZldnQ5RkZwODYzTk8zMHBNeHA0UkxUclFaaXdtZDdv?=
- =?utf-8?B?V1RhS3U1V3g0cThKSUk3amgxeXF3ZmdWVUlkUFBkSHNoYlBIQy9LaE01eWdH?=
- =?utf-8?B?SXlGa3hNb0NpM1ZYdDJHblNFdVhteTBJYWxIUkRVV2ZncEtDdHV3WWhIZit0?=
- =?utf-8?B?VzFOUHFzbTVPYTJGY1N0d2diVWRlZU5UMEtRUTNzazlSWks5MU93VDJiTnlU?=
- =?utf-8?B?MytFaVk4dzRNUzQydnlEbEtMTm1BWDZjR0x1VERYR0hGRTdaSmZ5bHJzRHBx?=
- =?utf-8?B?eVg3SGV0a0pua0ZDakxCcUFVOGY0M093ZTM0QUxPN3h6dVBZTVZIVmlEbXBo?=
- =?utf-8?B?K2VqeXE2dmI2clprRHhHYzYwWnNxejhYc0M2Rk1MWWFNL2VhS0ZqOWF1OUYw?=
- =?utf-8?B?VXJJWE9yRHRCQXJzaG5aYmxDSko3VUxnZXJZUEk2UzF5b2prYk9EZmNteC9R?=
- =?utf-8?B?U29uckNQWlVzR2JaOXN0ODJpZVlOT29ObXhKYXVVL0x1cVE5OGZsaFkyb1BQ?=
- =?utf-8?B?UmlkS2VVT3R6WngvVVRHQ1VNZmFNL0laTTNOb2M3bmEzUU9YdldlZGF0OENs?=
- =?utf-8?B?V05sNUtYN1U5NGFKVHNrMCtKZlRXdXFPUjdrRGp5YnNOTVlHT1pPV1I2WVh3?=
- =?utf-8?B?VUU0Rm1rdm9EYVVDMkluaFNFZFhMekowWXNJTkEzVm9mWWlSZWtKb011VjZw?=
- =?utf-8?B?UHRxRUdCUXRLSnQ4TGpEZFRCc25XbDZ4ejNNbDYzT2pDSHNSUFM5UWhsU2RC?=
- =?utf-8?B?eW9MMThVYmRPTXBKZDFLanliVnRTTm1FeVVEOWQ1b1B3RE1zOVZub2F4OWVT?=
- =?utf-8?B?bUpyY2VsWmRJOGYwSUROZXJnSWwwQk4zV1Q2R29LSG5zSnNEdEtQcVFmQnlz?=
- =?utf-8?B?WXhBY251cTFJVVMyenRNY01XQkpEaERRc1YyUUFHZmoyTmZ2RFJVQXVQanov?=
- =?utf-8?B?c0VTN1QwL3I3M29qdVZDdWZnS1EyWXR6bGhFNDJDMjd6VFIxSzNCK1pJU2hl?=
- =?utf-8?B?Ni9QYldUbEZjM20xSXRoTjNYdHFsdjdtVU5mV2gvLytLS1F1dWhxSVJyLzBu?=
- =?utf-8?B?eW5FR0dsZXdUaitGT1ZYeUJjQTJuL3JyM0lPSVJyMnN6S09SN2s2K1pKYjUv?=
- =?utf-8?B?YkFlNHVCbjF0VWw3Yi8vRnBPckJQSzI5VEJYVXlNR3puN20zeVFjeXFiRExs?=
- =?utf-8?B?WGtMUm9UL2RFNGxhazNzWkU1ZGpLY2FlNTRCdm93M1JUYUxOZXo1Qm5CaWJX?=
- =?utf-8?B?dWY4K3lSU21mYXNNelo4b0U2Ulc1N1lIeVlNOHdlTDZJUTF5eW5pV0RBdXdx?=
- =?utf-8?B?bzJsSTNoclNvUC80ZjFHTFRSWjh4YS9CN0NUS0hoSkQ2RUJWRFlYeStFYW1F?=
- =?utf-8?B?Q0tWYUs0NlVsY29HRGRtRS93emhmZFZtY3J1MkNsdXJPRjhPdkI5QzlMSmJu?=
- =?utf-8?B?N3pwK0dYbjNtVHJ1QVJSdCtnczhrWmhmUjBsQzd6bG4vVExKTTdyZTdVdE4r?=
- =?utf-8?B?Wmp4R3I4Vk4vQzRBTUV3c01vQzc2NWx5aVJtaEt6UDlzU2pJemwxQTU1STRM?=
- =?utf-8?B?ek94OStGSXcrTEw3Vkh6V2ZGbDM0VHhnSCtIUlNoMzlVamlITmk2OHpCUC9U?=
- =?utf-8?B?bU8rUTJ4UXB5MW9HbmFIa1hoMVBGNlY0T1hCTVUxNW0vM2FlVnI0ajNLeUFv?=
- =?utf-8?B?KzFpN1JYbVpWOUMxZUhDYUNkcjZqR2t5T3FCS292RGNNM0hyWlJGY0ZpUkRm?=
- =?utf-8?B?SzQzNmEwVkFLMDNhRXVxcHIwMjFKYU9NL0xnVjdGOWU5eERvL3NUb0w3UVQx?=
- =?utf-8?B?dkQrVzhwemFDRG5nNnNST0Q4YXhGelJ6WXZVRmlhaS9sU0ErUTlBdTMvbkxo?=
- =?utf-8?B?Yk9KQWpCMDBNMkRtejFub3I5RUVMeldCaTNqaUdubzBwWEkwT1pTZnNnaGsx?=
- =?utf-8?Q?2r4zLbe6txEJgXALAKT2/0UXrT3DkhaxsjPvq?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5b78f4a0-7dec-4042-fac5-08df5caa0cf4
-X-MS-Exchange-CrossTenant-AuthSource: DB8PR04MB6667.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 01:55:54.4571
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: ih1TBqMXZCNqSbVstRxwNWkroVmVWrvTL5/+wwaOFZSMtknq4VP5p2KsTeIfXgEBYZBSZNUnaFh6DdAkaGgvD0/k5B/vI1YE65XuaEqqtZ1vm8ReXcJjxvCLYanGga6d
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB8825
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_175558_591023_E87EDE06 
-X-CRM114-Status: UNSURE (   7.11  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.0 (/)
+X-CRM114-CacheID: sfid-20261217_175608_534398_38F09D55 
+X-CRM114-Status: GOOD (  24.76  )
+X-Spam-Score: -5.4 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -164,63 +95,237 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The i.MX952 ISI is a minor silicon revision of the i.MX95 ISI,
-primarily addressing RAW data alignment. The core functionality
-remains identical, so the i.MX952 ISI uses a fallback compatible
-string to fsl,imx95-isi.
+From: Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Guoniu Zhou <guoniu.zhou@oss.nxp.com>
----
-Changes in v3:
-- Add Reviewed-by/Acked-by tag from Frank, Laurent and Dooley
+This patchset adds basic PCI ethernet device driver support for Broadcom
+BCM8958x Automotive Ethernet switch SoC devices.
 
-Changes in v2:
-- Use fallback compatible fsl,imx95-isi for imx952 (Frank, Conor Dooley)
----
- .../devicetree/bindings/media/nxp,imx8-isi.yaml        | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+This SoC device has PCIe ethernet MAC attached to an integrated ethernet
+switch using XGMII interface. The PCIe ethernet controller is presented to
+the Linux host as PCI network device.
+Management of integrated ethernet switch on this SoC is not handled via
+the PCIe interface.
 
-diff --git a/Documentation/devicetree/bindings/media/nxp,imx8-isi.yaml b/Documentation/devicetree/bindings/media/nxp,imx8-isi.yaml
-index 279c9cd3034a..d0a99f00a45e 100644
---- a/Documentation/devicetree/bindings/media/nxp,imx8-isi.yaml
-+++ b/Documentation/devicetree/bindings/media/nxp,imx8-isi.yaml
-@@ -18,13 +18,17 @@ description: |
- 
- properties:
-   compatible:
--    enum:
--      - fsl,imx8mn-isi
--      - fsl,imx8mp-isi
--      - fsl,imx8ulp-isi
--      - fsl,imx91-isi
--      - fsl,imx93-isi
--      - fsl,imx95-isi
-+    oneOf:
-+      - enum:
-+          - fsl,imx8mn-isi
-+          - fsl,imx8mp-isi
-+          - fsl,imx8ulp-isi
-+          - fsl,imx91-isi
-+          - fsl,imx93-isi
-+          - fsl,imx95-isi
-+      - items:
-+          - const: fsl,imx952-isi
-+          - const: fsl,imx95-isi
- 
-   reg:
-     maxItems: 1
+The following block diagram gives an overview of the application.
+             +=================================+
+             |       Host CPU/Linux            |
+             +=================================+
+                        || PCIe
+                        ||
+        +==========================================+
+        |           +--------------+               |
+        |           | PCIE Endpoint|               |
+        |           | Ethernet     |               |
+        |           | Controller   |               |
+        |           |   DMA        |               |
+        |           +--------------+               |
+        |           |   MAC        |   BCM8958X    |
+        |           +--------------+   SoC         |
+        |               || XGMII                   |
+        |               ||                         |
+        |           +--------------+               |
+        |           | Ethernet     |               |
+        |           | switch       |               |
+        |           +--------------+               |
+        |             || || || ||                  |
+        +==========================================+
+                      || || || || More external interfaces
+
+The MAC block on BCM8958x is based on Synopsis XGMAC 4.00a core. This
+MAC IP introduces new DMA architecture called Hyper-DMA for virtualization
+scalability.
+
+Driver functionality specific to new MAC (DW25GMAC) is implemented in
+new file dw25gmac.c.
+
+v9->v10:
+   Patch1:
+       Drop the new core_type for D25GMAC idea as DW25GMAC is actually
+       XGMAC with different DMA operations (Russell King). 
+       Added logic to wait for the hardware to clear the XXVGMAC_OB bit
+       with indirect read/write operations using readl_poll_timeout()
+       function (Jakub Kicinski).
+   Patch2:
+       By dropping new core_type all the core_type, special case handling
+       issues identified by AI review are eliminated (Jakub Kicinski).
+       Added option to override synopsis device_id in glue driver's setup.
+   Patch3:
+       Dynamically allocate software node per device (Jakub Kicinski).
+   Patch4:
+       Replaced spaces with tab in Makefile. Changed mailing list entry tag
+       from R: to L: (Jakub Kicinski)
+
+v8->v9:
+   Patch1:
+       Merged patch1 and patch2 to avoid patchwork warning (Simon Horman)
+   Patch2:
+       Patch3 from v8.
+   Patch3:
+       Merged patch4 and patch5 from v8 (Russell King).
+       Addressed review comments from Russell King.
+       Removed redundant initialization of zero-initialized variables.
+       Allocate sequential interrupt vectors for per channel interrupts.
+       Remove device id based setup function in glue driver as currently
+       a single device id is supported.
+   Patch4:
+       Following the recent upstream patch, removed "depends on STMMAC_ETH"
+       statment in Kconfig.
+   https://lore.kernel.org/netdev/20260402213629.1996133-1-jitendra.vegiraju@broadcom.com/
+
+v7->v8:
+   Addressed review comments from v7.
+   Patch2:
+       Add a helper function with common code for three setup functions
+       in dwxgmac2_core.c (Russell King).
+   Patch4:
+       Use stmmac_plat_dat_alloc() to allocate memory for
+       :plat_stmmacenet_data: (Russell King).
+       Changed few bool variable initialization to bool types in
+       dwxgmac_brcm_default_data().
+   Patch5:
+       Make use of plat->init, plat->exit handlers to cleanup
+       probe function error handling path (Russell King).
+       Use managed API to free irq vectors.
+   https://lore.kernel.org/netdev/20260320211921.1202058-1-jitendra.vegiraju@broadcom.com/
+
+v6->v7:
+   Minor changes to v6 patchset adapting to recent changes net-next.
+   Patch1:
+       Make use of the core_type variable for MAC core identification.
+       Define enum value DWMAC_CORE_25GMAC and discard previous proposal to
+       add new variables in struct plat_stmmacenet_data.
+   Patch2:
+       Updated patch to latest net-next branch code base.
+   Patch3:
+       Modified hwif entry matching to use core_type DWMAC_CORE_25GMAC.
+   Patch4:
+       Adapted glue driver to match recent stmmac core changes.
+       Changed susped/resume functionality to use common framework.
+   https://lore.kernel.org/netdev/20260313222206.778760-1-jitendra.vegiraju@broadcom.com/
+v5->v6:
+   Change summary to address comments/suggestions by Serge Semin.
+   Patch1:
+     Removed the complexity of hdma mapping in previous patch series and
+     use static DMA mapping.
+     Renamed plat_stmmacenet_data::snps_dev_id as dev_id and moved to
+     the beginning of the struct.
+   Patch2:
+     Added dw25gmac_get_hw_feature() for dw25gmac.
+     Use static one-to-one VDMA-TC-PDMA mapping.
+   Patch4:
+     Remove usage of plat_stmmacenet_data::msi_*_vec variables for
+     interrupt vector initialization.
+     Change phy_interface type to XGMII.
+     Cleanup unused macros.
+   https://lore.kernel.org/netdev/20241018205332.525595-1-jitendra.vegiraju@broadcom.com/
+
+v4->v5:
+   Summary of changes in this patch series:
+   As suggested by Serge Semin, defined common setup function for dw25gmac.
+   To accommodate early adopter DW25GMAC used in BCM8958x device, provide
+   a mechanism to override snps_id and snps_dev_id used for driver entry
+   matching in hwif.c
+
+   Patch1:
+     Added plat_stmmacenet_data::snps_id,snps_dev_id fields - Serge Semin
+   Patch2:
+     Define common setup function for dw25gmac_setup() - Serge Semin
+     Support DW25GMAC IPs with varying VDMA/PDMA count - Abhishek Chauhan
+     Allocate and initialize hdma mapping configuration data dynamically
+     based on device's VDMA/PDMA feature capabilities in dw25gmac_setup().
+     Spelling errors in commit log, lower case 0x for hex -Amit Singh Tomar
+   Patch3:
+     Glue support in hwif.c for DW25GMAC in hwif.c - Serge Semin
+     Provide an option to override snps_id and snps_dev_id when the device
+     reports version info not conformant with driver's expectations as is
+     the case with BCM8958x device. - Serge Semin
+   Patch4:
+     Remove setup function in the glue driver - Serge Semin
+     Remove unnecessary calls pci_enable_device() and pci_set_master()
+     in dwxgmac_brcm_pci_resume() - Jakub Kicinski
+     Merge variable definitions to single line - Amit Singh Tomar
+    https://lore.kernel.org/netdev/20240904054815.1341712-1-jitendra.vegiraju@broadcom.com/
+   
+v3->v4:
+   Based on Serge's questions, received a confirmation from Synopsys that
+   the MAC IP is indeed the new 25GMAC design.
+   Renamed all references of XGMAC4 to 25GMAC.
+   The patch series is rearranged slightly as follows.
+   Patch1 (new): Define HDMA mapping data structure in kernel's stmmac.h
+   Patch2 (v3 Patch1): Adds dma_ops for dw25gmac in stmmac core
+       Renamed new files dwxgmac4.* to dw25gmac.* - Serge Semin
+       Defined new Synopsis version and device id macros for DW25GMAC.
+       Converted bit operations to FIELD_PREP macros - Russell King
+       Moved hwif.h to this patch, Sparse flagged warning - Simon Horman
+       Defined macros for hardcoded values TDPS etc - Serge Semin
+       Read number of PDMAs/VDMAs from hardware - Serge Semin
+   Patch3 (v3 Patch2): Hooks in hardware interface handling for dw25gmac
+       Resolved user_version quirks questions - Serge, Russell, Andrew
+       Added new stmmac_hw entry for DW25GMAC. - Serge
+       Added logic to override synopsis_dev_id by glue driver.
+   Patch4 (v3 Patch3): Adds PCI driver for BCM8958x device
+       Define bitmmap macros for hardcoded values - Andrew Lunn
+       Added per device software node - Andrew Lunn
+   Patch5(new/split): Adds BCM8958x driver to build system
+   https://lore.kernel.org/netdev/20240814221818.2612484-1-jitendra.vegiraju@broadcom.com/
+
+v2->v3:
+   Addressed v2 comments from Andrew, Jakub, Russel and Simon.
+   Based on suggestion by Russel and Andrew, added software node to create
+   phylink in fixed-link mode.
+   Moved dwxgmac4 specific functions to new files dwxgmac4.c and dwxgmac4.h
+   in stmmac core module.
+   Reorganized the code to use the existing glue logic support for xgmac in
+   hwif.c and override ops functions for dwxgmac4 specific functions.
+   The patch is split into three parts.
+     Patch#1 Adds dma_ops for dwxgmac4 in stmmac core
+     Patch#2 Hooks in the hardware interface handling for dwxgmac4
+     Patch#3 Adds PCI driver for BCM8958x device
+   https://lore.kernel.org/netdev/20240802031822.1862030-1-jitendra.vegiraju@broadcom.com/
+
+v1->v2:
+   Minor fixes to address coding style issues.
+   Sent v2 too soon by mistake, without waiting for review comments.
+   Received feedback on this version.
+   https://lore.kernel.org/netdev/20240511015924.41457-1-jitendra.vegiraju@broadcom.com/
+
+v1:  
+   https://lore.kernel.org/netdev/20240510000331.154486-1-jitendra.vegiraju@broadcom.com/
+
+Jitendra Vegiraju (4):
+  Add DW25GMAC support in stmmac core driver
+  Integrate dw25gmac into hwif handling
+  Add PCI driver support for BCM8958x
+  Add BCM8958x driver to build system
+
+ MAINTAINERS                                   |   8 +
+ drivers/net/ethernet/stmicro/stmmac/Kconfig   |  11 +
+ drivers/net/ethernet/stmicro/stmmac/Makefile  |   3 +-
+ drivers/net/ethernet/stmicro/stmmac/common.h  |   5 +
+ .../net/ethernet/stmicro/stmmac/dw25gmac.c    | 198 +++++++++
+ .../net/ethernet/stmicro/stmmac/dw25gmac.h    |  92 ++++
+ .../net/ethernet/stmicro/stmmac/dwmac-brcm.c  | 420 ++++++++++++++++++
+ .../net/ethernet/stmicro/stmmac/dwxgmac2.h    |   1 +
+ .../ethernet/stmicro/stmmac/dwxgmac2_core.c   |  59 ++-
+ .../ethernet/stmicro/stmmac/dwxgmac2_dma.c    |  51 +++
+ drivers/net/ethernet/stmicro/stmmac/hwif.c    |  26 +-
+ drivers/net/ethernet/stmicro/stmmac/hwif.h    |   1 +
+ drivers/net/ethernet/stmicro/stmmac/stmmac.h  |   1 +
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c |  11 +-
+ 14 files changed, 861 insertions(+), 26 deletions(-)
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.c
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dw25gmac.h
+ create mode 100644 drivers/net/ethernet/stmicro/stmmac/dwmac-brcm.c
 
 -- 
-2.34.1
+2.43.0
 
 
