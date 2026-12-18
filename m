@@ -2,112 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE59606A699
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:21:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C61606A68E
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 18 Dec 2026 15:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BhXpKgwN;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JxGDREuj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bZf2h557;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=A5PMY+So
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pC66qeZrV4iAXVnLl6tZAI8Gka33YH1Q56onGp1UP7s=; b=BhXpKgwNBLNz4p
-	i0nv2DhwbaHGixGFWz3IPLxeNJ55GiM7oHV6ut0p0XaFTsGOYhbw/+foZrogKywx5b5FWErqmG+qB
-	056FfEtq9u10aaRT54b0ZzJk1jcCDg5hd6BFr3GoeQ1UeFTjI8ST/LvqPRvICJF4S3hPRHX99dqMg
-	yJjiFNE0eGHjU6lQO9HgVgiXt4zvYM7ImtAi+CmLuYZygLaSu/32CmfsmvaoLgfUXCSRizRx5vaiW
-	Q/LBD75QR6wmcrDlMAadRJzwnKFarUom0Dd577hPSAchdzwzEzz+KJugXq3g4Ds9unFfTcVsvE4Fm
-	CJWcQ1MnhbQFm9F1HKbA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=0RrVif/gOW2+NiwJqwS/PROOUAUQ5T+DotVlMWMpIAk=; b=bZf2h557XosNsWtt7LR5SW8KtV
+	mw2ylAuE9I8wHM0nT66TUHV3cILOlDV+luHHQIaK2c/LyuI9SIEYBJeAyIhWEsigfVKjlyvDqc4zs
+	yXNFJVuSctboBUNWVTFDpptK2Xiibkfs3fT0LF4l1nfMoEF5yWhjA4Zwg1HjfJKO2aLJzirzgGTOO
+	+74oZoPFyYv4X2GRx/SUzPhlYRKR6kRKpmY/XPytNHJvBLbTB0+brlBTJn7YuXzg7HEsoDTrs1ldw
+	fljGeZ7WYLYqS3sFtxGE1ahjUIVfgr9l3W2Y00aVDY+Ket4Cjoxj6jXER5zrUNTe9N8F4YYizy2G9
+	9R5Pv77A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZmH-00000002tRV-1k6V;
-	Fri, 18 Dec 2026 15:21:49 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xeZsN-00000002v5Q-0AZ8;
+	Fri, 18 Dec 2026 15:28:07 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeZmF-00000002tQy-0Ip2
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 18 Dec 2026 15:21:48 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so17069465e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 07:21:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797607305; x=1798212105; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pC66qeZrV4iAXVnLl6tZAI8Gka33YH1Q56onGp1UP7s=;
-        b=JxGDREujYD6F0shX2AuynoFZwHuglPug+pEXOBpGYum2vK/3Vfi+hbo9CF3A+6Hs2z
-         pUfiuubzQ4A+S8rsd8iszEOanH/0BoQHytJ+steJTjzIKxEjmBsxYPBi+95jr9Bifb6H
-         qoAUq7pJRz+VxZXMXIX6qBMRoA5nl+PA5jH2Se+s90gSz1zRIg/ezYA46N3Jkzsxe+4j
-         zmJ2nuQ4BVzxu5SM6C4ZBCFRe9nIPVIZgigJg154/bCKUD2X0oc31/Dbmok8OebHYraD
-         S5gLycdfUHC3/x4RkYL6K51OwckCDKMPsRtt/mCBcZYynTq4bse069/sC+qTOX10dU7b
-         5JWw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797607305; x=1798212105;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pC66qeZrV4iAXVnLl6tZAI8Gka33YH1Q56onGp1UP7s=;
-        b=0UreE99T90lV5td/kcGMZDkgTeGsTNUJa9QBIal6Xvzz8diVE5YNnIj4FwmFNgvmzl
-         +RRfwOKwLLB3eRy55MByxxWWMQg02S9aIY86YujyGlzqKKlPa3H11NN8Vm7k7CGbM7iA
-         m1yDMeoDcjcB6G69zPVNebwq//hKsYyewgk225tNjoOfsSZKN+HDB0XHBztvNVsqiHDR
-         Wmto4W9aiq1HnHb+zsqH2eH6644UU5WcEikGxRGihih5xSI8sJuhhvC/b7nn14rV2omR
-         GZ1JDoiUEjIIaesGqGO52iQE1fxlN7qhUFBElheriPnte8hrTenTFesRI8Wn6pdWQKqN
-         1FGw==
-X-Forwarded-Encrypted: i=1; AL+hErHFc/CDSnxFrWYIhRrwrfnhn1bNn1b5ktg/N8EfNPmd00zi2rT2SiLbqWyPjHKszCbiXmdZt/GWT7nk9bQOn7Rh@lists.infradead.org
-X-Gm-Message-State: AB4q+uEuIscMno1nc41QbRuk/6b0cO4K1neHjp7C+V5b3ISgfskMATCY
-	RrOi8kGBP5L4uExyLF7GbDxV+3ACdAz/MPcVndC4GQ9oIANtCYmJsUQEz2QPUHzjGFg=
-X-Gm-Gg: AZFdTZfhWDg28S3fdMu2ttfRc6dOHSqvSheXCGuxHedkyvcQbeLMfKUVFf3It1dSj7c
-	zJXRkAz67UQCvAXhfycHcgB5QCGI/ZAaNPxw7R+vxHUei2j44bsH8dkyA0ZsyPQEWOOkjP8hq2O
-	yCRRRQScyeM4vSvxstntrWW2Sqg9UcCtrG8swxrpTy0ySxmg90T/RDH4f4J5prBqzghFfgqbOiI
-	+sF3fsl9giyQOemkeqDBck/lNMxfqXiinKl+zWtxKy14DY2eWNUvlse9P8qrxmu8o37oGqvip4+
-	BYSSBNE9WpfVkpMtB4od4Et4r/NbCePFXsUaPtlDtAErKyJ3PAAOTEek24IrJzHv63yvpd/Dt9H
-	ahKdH35FmGzwtVq5fMNAnXgD57GqcsvBqeubKP6CpOE2DQJVBHXE8H8RZM175xPssRlNWYkMruu
-	NgtvEca6MCpoDfGavmCUiEOOpRhBtR1ZDjWG2I1Mgr2F4TCUn/aN0/Y6oDy8oBCvrXVvMuzMk9Z
-	/UQt7tWkENKARBLrGTkPDjXAXRUr/SmlM8MlSUimL0LRt6ZgR/z0OH1t06kWsFLT2MFKZtm96hZ
-	CCinwhFOyeSoTzxlwmz32H7CMtafFziICRh0RxJzlZ7Sxwy0gmnrvDGnkxhW
-X-Received: by 2002:a05:600c:e551:b0:4bd:8449:7903 with SMTP id 5b1f17b1804b1-4bd9e0dabf2mr79732975e9.28.1797607305138;
-        Fri, 18 Dec 2026 07:21:45 -0800 (PST)
-Received: from [10.11.12.111] ([79.115.63.240])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e934bsm1731265e9.3.2026.12.18.07.21.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 07:21:44 -0800 (PST)
-Message-ID: <6528ab06-81d4-4970-863c-726b53faaa63@linaro.org>
-Date: Fri, 18 Dec 2026 17:21:42 +0200
+	id 1xeZsJ-00000002v4J-2Jeq;
+	Fri, 18 Dec 2026 15:28:05 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797607679;
+	bh=qrRVkJIRhVoFQOCk+h3CjGWeJ3hdBgbaIKPCZujtSjI=;
+	h=From:Date:Subject:To:Cc:From;
+	b=A5PMY+So/hcT/ABMnw4eLubA0Ac4v9lqvkG+VsdEPNWylZp7sGPPo1yL1mhfXVR/X
+	 wg/oyU8VMY6UaRFG3tc8t1hyDQA28b9+bYIAAxGGTLseUg92MUMbKS+NwVYDJRPvDv
+	 cvAOICUtZPo4eXj6QXeCEAETsbDBPUXKgUcVgZ+XCt6ZnmOT/dgBltvIHj8Reh7d6D
+	 MdYmvP8iuCezqZHR08SmXNIuzMnk9w6W/hgPc0HITi/LV6gF5JPfbbpLZx+8W1CMLQ
+	 aHO2xCaZ8jbi/FOU0+PivdDGPb24tjTS4qIj+sTcVzPo/6cg57wr04HPOu2oJSxwiP
+	 Oh17hiNVbmHOQ==
+Received: from johnny.home (unknown [100.64.1.83])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: aferraris)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E3E6A17E02F2;
+	Fri, 18 Dec 2026 16:27:58 +0100 (CET)
+From: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+Date: Fri, 18 Dec 2026 16:27:53 +0100
+Subject: [PATCH] clk: mediatek: mt8196-topckgen: fix DSP parent clock name
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 6/7] thermal/drivers/samsung: acpm-tmu: fix IRQ storm
-To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Alim Akhtar <alim.akhtar@samsung.com>,
- Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
- Juan Yescas <jyescas@google.com>, kernel-team@android.com,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable+noautosel@kernel.org
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
- <20261215-b4-acpm-tmu-irq-storm-v4-6-46402d9fa4d8@linaro.org>
- <a5645267-475d-4a78-886b-8d4b26f6d6a1@linaro.org>
- <0d7109ec56bbbdf465c28b032f89f11e22de96a3.camel@linaro.org>
-Content-Language: en-US
-From: Tudor Ambarus <tudor.ambarus@linaro.org>
-In-Reply-To: <0d7109ec56bbbdf465c28b032f89f11e22de96a3.camel@linaro.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-fix-topckgen-osc-v1-1-8edb8192624b@collabora.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0ML3bTMCt2S/ILk7PTUPN384mTdNKNUSxODRNOUFMMkJaC2gqJUoBq
+ wkdGxEH5xaVJWanIJyByl2loAG2cHT3QAAAA=
+X-Change-ID: 20261218-fix-topckgen-osc-f2e940a5dd1b
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ =?utf-8?q?N=C3=ADcolas_F=2E_R=2E_A=2E_Prado?= <nfraprado@collabora.com>, 
+ Laura Nao <laura.nao@collabora.com>
+Cc: linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ kernel@collabora.com, Arnaud Ferraris <arnaud.ferraris@collabora.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1061;
+ i=arnaud.ferraris@collabora.com; h=from:subject:message-id;
+ bh=qrRVkJIRhVoFQOCk+h3CjGWeJ3hdBgbaIKPCZujtSjI=;
+ b=owEBbQKS/ZANAwAIAdPrtZZruZGWAcsmYgBrJVD+lKLXiqRgajhs54LoH20NxX8FlkQqRe1aJ
+ yzLvx9qTA2JAjMEAAEIAB0WIQR5bbOT3D/0AiK26iLT67WWa7mRlgUCayVQ/gAKCRDT67WWa7mR
+ lnbzEACdQdLTyGEdmAxNnUujX8YoqVD4ruG23IKYsimMsUkzLqE3Jx1IGKLol85X4naXE2XZgCk
+ B/ml/e26/zp9d7B7/v3D0H3jVoi+s2hhNlYyyX8k39iBhB9LGf2Y/E5quZnjHdLhVe5S8VkeI3i
+ kjc9CisXcoq4DwuUx1Xow7EJxlxlGvAmxpPYYLGe6S43dGsAwOnvHv93neMdlgV9v7DD5pfUALV
+ VOiDqTEqLKdFsRvkC7KPVKRahYHanw8SpQHw86Xv0w03ptnjL6GUe7vG0RTLZHbEA9hR7aLsij4
+ ce8gQZ+UfGiQVe+aO4E2gRyWpQLYYqdMGvj5BWbaJeYpHrb3zUmzenZTZJskNLLTvmKadZEYdRp
+ DO+FUCsFN15vHLxzZyef9lI12m81hfHwvNq7EBIIpEqrC9WFLAlS43mIcWHT0lpwGrqiBqgFSQ1
+ XxY+D4V3HVOVcU0IrDYJUMsREfdvEUfpmRIBoNTau07kZMLcmeyAkbR0aKCbpNEwqmJ/i/C1REo
+ SLSy4OlOyXiikdooLnhHk4WDxS/8WdvtOZONc70fEh8WdXk2tkcqhW318MneqUlSC+LxLnRv0Qc
+ nPx0710J0cdYpO421TfeVI0wzdDPEIz2rwMwOL4QVf13u5JdbGZLLcdCPBFnpVINGd3UdL5KWFf
+ xBD+YNjHSpzLmwA==
+X-Developer-Key: i=arnaud.ferraris@collabora.com; a=openpgp;
+ fpr=796DB393DC3FF40222B6EA22D3EBB5966BB99196
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_072147_143419_8434889D 
-X-CRM114-Status: UNSURE (   5.61  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261218_072804_666725_F253DAE9 
+X-CRM114-Status: GOOD (  10.26  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,18 +98,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The last entry in dsp_parents[] refer to a non-existent clock ("osc"),
+which only exists in downstream drivers as a fixed 1:1 divider of
+"ulposc". Fix this by directly using "ulposc" here.
 
+Fixes: 895ab0134d64 ("clk: mediatek: Add MT8196 topckgen clock support")
+Signed-off-by: Arnaud Ferraris <arnaud.ferraris@collabora.com>
+---
+ drivers/clk/mediatek/clk-mt8196-topckgen.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-On 12/18/26 3:57 PM, André Draszik wrote:
-> I'd like to keep patch 7 simple with FALL[0] armed for v5.
+diff --git a/drivers/clk/mediatek/clk-mt8196-topckgen.c b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+index 6ace11ef6b69..a5436e97d793 100644
+--- a/drivers/clk/mediatek/clk-mt8196-topckgen.c
++++ b/drivers/clk/mediatek/clk-mt8196-topckgen.c
+@@ -382,7 +382,7 @@ static const char * const dsp_parents[] = {
+ 	"univpll_d6_d2",
+ 	"osc_d2",
+ 	"univpll_d5",
+-	"osc"
++	"ulposc"
+ };
+ 
+ static const char * const mfg_ref_parents[] = {
 
-sounds good.
+---
+base-commit: 93204efc930bd7e1d6c4ac323e77b7d1bd856023
+change-id: 20261218-fix-topckgen-osc-f2e940a5dd1b
+
+Best regards,
+--  
+Arnaud Ferraris <arnaud.ferraris@collabora.com>
+
 
