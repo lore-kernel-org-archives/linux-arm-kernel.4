@@ -2,108 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9895C606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:10:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBB1606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:16:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N6bRK/es;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kAYylyCL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BzGwqcYy;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz/d8IC7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ddfWH9aNGKSWj3DKGa0vr2gouiwKtvj0dgl9C2hG+5c=; b=N6bRK/esHi6MSJ
-	h8MgxUXURSdNewUvN4dFm4mLzn8NezMmzi3WbhUF7/nRtun892QWUczg+pFTsof4czkxQcRWRnB5f
-	hzCMsNYRUFdLVjQx454rq3q2W2/Z+bwBhJuk0VpOp05gXFrpG5gwVGL1AyOEHr+ZG+8c32rRcN/Z0
-	6iJLFIUK6xsFVyqPsJSJTaj0I/jMToGXOOFvxt73AurNT7Lrz0xyKJzHQPO6aNfQAVmTxWgWSkAV5
-	nM+ITtbCXSpsaYHN4FFQm6nWKyUIJijj+9OIhG5xWEuhZWp9hWzPdgzV9EJilq0dLtnfcb3oO+zub
-	XOSjcgpeKm9itOZqyHvA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=L51oT3pMPcV7UNlWOR0I/QwEgH1ICuyCi0YhOkPF9OA=; b=BzGwqcYyRGC4lZuNbpeVZP4Jvb
+	A+FdHFTGOKxxwjQyeKYAylY+101coW+TRdtf9GwKgjtRz3Ivx9U6QKrAulfuaxb/TNdh4C1WyFe5e
+	r7+oi6RrT4QUDoRWOi3ValTgVxFm97X5mqOTGaLIqrMINjbqfX32bg4uFEsKLmv14ftWdd/kCm9Sc
+	RgYck1ZKvHpg6hFp40zXfPPAWKH6aWOToGLVn6bslFkdIrNgEVK7dzwON2OkWruQxC85eZBC0Ee81
+	SQkPVoKGfMqwn2duhfTIRj3XrthZkYihcev82yRPeEd+uINtRKAPheE54ZcXFDuj4Gb1rKQy5wMAW
+	tZlya/tA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xexx0-00000005A0N-2iP0;
-	Sat, 19 Dec 2026 17:10:30 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+	id 1xey2F-00000005AOY-2A5k;
+	Sat, 19 Dec 2026 17:15:55 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xexwt-000000059yL-1bbY
+	id 1xey2C-00000005AOB-0FA2
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 17:10:24 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4eeb3dfef6fso506353f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 09:10:22 -0800 (PST)
+	Sat, 19 Dec 2026 17:15:53 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so16823015e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 09:15:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797700221; x=1798305021; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ddfWH9aNGKSWj3DKGa0vr2gouiwKtvj0dgl9C2hG+5c=;
-        b=kAYylyCLK76ddBEbabqutBSsfcYN2WVhkbq4Tgkw4Vcr+xuK9I2BJiFuYpCaZHowVN
-         aAzLhs7K51A0bLQwuU80VKnb525yHi7LWP/KT8kJ0e9m107gPG9vdply9iT3ufmkJgLJ
-         ZO/CMIhZwV7sUb42FmWPI5kcvaBgvEUszhM0h41zJDTv1fXFWDDyX4gSnESTsmnMNdxA
-         LvyC9wesf1VwWfDL9hahifQvLyzK1SurXEmOou75lqeABFU+D08yeEbbeng3Kw7fKJ5x
-         PIZGA3Dlc6PoK/5G+cnnS0V+0LdvfR8VRqJe6uQBRNCcnnTu15WW+mUVFm6YwtvgFo6R
-         xzeA==
+        d=gmail.com; s=20260707; t=1797700550; x=1798305350; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=L51oT3pMPcV7UNlWOR0I/QwEgH1ICuyCi0YhOkPF9OA=;
+        b=iz/d8IC7ItJO1q57FzBD+7aAsNXDQc2jptauHLUK+xImh4AIrmU5sZvliyBsuGMO9R
+         5HWEcKRH4W5jsGoKVfg+bD7EGTI+EiWrS9xfA4GHt/zH4wXlHaR+l2Fe3dHF/nvBjsZ1
+         8hihs2QXm3adQixsxFkWldMvtBAoRF2FwdCz19O7qwkDiS9fjYyzXGuEvobJpWUJtPES
+         yXm8JlByY4ODis/HBGHJJz10Nug5GKhO3o2sMwW6s5GanUiNFF+69c/z4xGp0MsFdAWd
+         4Kg/7c65hRV8SvP7rewR8aNAel8WPcp5JqOYkTRM95kz+5PaxP8GIK3VkMkealG0wwgA
+         GUGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797700221; x=1798305021;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ddfWH9aNGKSWj3DKGa0vr2gouiwKtvj0dgl9C2hG+5c=;
-        b=DhLHaeLs6QlcVBNzNci73Qa5s9XJMh41fDG6yzOW8tPbWQUAn3pnM9l15FfJiZRt0u
-         UGsf9NHeyK0Rw5HksmArS21ncfYIZfEfA+q1lV3URMOeeTEy7M7lG5mzjf/bz+Lbr/Dj
-         OcyvEgshH46j0wDDa6i8Sil959DCBSltyEps4BW5Aw41DJqLqguNS8fYJC0/szXpor7J
-         7ehQczEHz4upIfgwduo2HTHAVqBdqCxdkKU9WWBdjG3gcas3oDXqqbaiOYB/ln8lMdfq
-         vCoLHfBJYCOeCLmbF77fQHPj6sfyOXFqhPCXn8M2mKu9kr5PJ76q5lYNCfnPPajavq6K
-         om7Q==
-X-Forwarded-Encrypted: i=1; AL+hErH8hDtlTldtzmkDDmRXD+kKUyg0GlyFfHjOGaPquhHuenDL9TF1/IPtMVmHT8bMqOR6At26G16O9ELxZPayow5D@lists.infradead.org
-X-Gm-Message-State: AB4q+uFiUxpCHr0lAo5t0m89NLdaCC2c2h3JDJc/PbaOK5RKNzssHvJp
-	mcw+209RwvW/OTbbmd/Uz1zjLs/GhzmGoBHwrqjOW11FbgZ7tiVJEXPC
-X-Gm-Gg: AZFdTZcVjrKMUPfS5F7t8Cl9x+hSSBKTVB5fqPCudB7dmX7bXUmfdQb1NpB1IWfor/K
-	qMXGYQoCCLxnEje9m8deVWPaPooBkh7YTyRcGOSwnAGIeNyYJWkPdAmYqDhSliysHn/uOHp2Kcw
-	s4h9EtBcu9WhoR/NOb9K9E1+jijBTV0zq/k0q9dSHf9VRcViPDyboOLszNko8+4cLQp42ML5axA
-	PpFq7wfQ70PlsAY4TEqtTkPO3ukLRH6V7s8gvn8nvraKimD5FnitG/RC3aRhnnY/RQIaeuPjl+l
-	yE3HRBaQXh7HXeqeUavfPQxjzDHQtZVxsZEiHDu3a+2V1RAfcMipHO7DIHPb9kQ1D5bDFGByj6R
-	dhNt+veP48zZe1w45EaBSt4+gg0DZ88jt0Ce+2CFfln2C8v1/5FQ9zEDgBPptOVoMW9WYLXGF0t
-	eavGLmNPU94gUjas8oxwFZ1A8zJ+4w78XvZEqqu4fCx6zLagpxR5CAlF/AGy5N5dTN/PQqAv3qs
-	NjxWyEkE9bsS2GNcBTXpvtbxWxEJo9b3XJnLVtsVtKe9crN+X/i/xisFnFPVv2pbTZWf7IucKdg
-	vNY1/Rd5inCGIRUGU7TOXGgor/Zp8dVJPkPG3H9TzfiSBifeqtOrgckBdJq6zk+ujr25TJus
-X-Received: by 2002:a5d:59c2:0:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4eee4158328mr3762326f8f.31.1797700221322;
-        Sat, 19 Dec 2026 09:10:21 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797700550; x=1798305350;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=L51oT3pMPcV7UNlWOR0I/QwEgH1ICuyCi0YhOkPF9OA=;
+        b=IpzRjW2cTxdejL0l60K9D4c1PmZpXNP9LRZ7MrwhTH8yA1pN6VEY9j6xA3ybIrkaUf
+         CKbI5kXzpJEWaLtlaU+quf7aiz41uFKok6CcHrAhhl0eZb6ZMTlimHEeVfBxDJbtDhiZ
+         +aY3XI/Q+hfDbP+6u1tIljJh/Ibgv2OJX8eMdZGGBD/Wm+JBOzV/d581bQtgcY/E8SZX
+         hh+m2x5e9+qGlyKGecaLPf4wVvyjD94f9GBmm8lab0aNjP0TAOlGNCcLBl9jt6YQiF7Y
+         0g43ZG4etEfJQTT8+0wR7Y8f7wyDF6laYmaGurKfRRsetpcf43lZV83gR+/gFf423zST
+         AN2A==
+X-Forwarded-Encrypted: i=1; AL+hErE8mIFCJ83epPRYbFnBsEY0qPb6/SPJ0U7nZkSiOJGEl8r7iWyh+U4JCDzmppoKCkK24b3MdJLddgzAh0+KGG6V@lists.infradead.org
+X-Gm-Message-State: AB4q+uFeIBUpI0WwjG7cCt4oigELuSwSLiYiZRgFo/ndkKb4MGiLGKti
+	WrAISFgzVYPJk9igAAg+40VUUgIAVbkgAF9gIVspqHH1e1bKy4p6jjlvC/SVDTnQ
+X-Gm-Gg: AZFdTZc+2qbhpw/Rw0Kpuuq5cKlKwUvrfPSdEN6vj6vC1nN1Kp42DtABRTes9aqlXon
+	Wi+atQv8Xjp7HZWRJSmuirouUWEHemnE7U9aEJTZnuonb8v90bCPshmzzqyFPeDhPbzTJppF+hL
+	W0knNU2vOkjl+hTnYL2ScfB4yRj9oLtwwYe1vlVO8Kodpf3BkfAfa834l5r82YNRY3YH2A3n2q8
+	g9CqUANuXAXxbNHLUs9ohExwN4KE4Ga2ARoNBhMSSOcGazidQHBKYZT470vzqID5kBfMUQiZo35
+	rkcD8Dlb+MNb6a3tXlpHzEJxdCLpgU0myisqdNCb/nOdlssQ7sqYx+oWfNVlFkcwHvrdvX2bJDT
+	fya932jKMVBgaMQtXezp1PT6K6qbSGYCV/GCj5G7zpwKq4umQ5f+Bg+9XojnJ8OMq6UIVWdL9KH
+	f2xGV6woWklGfK/0GBhOIeg6LZflTKAUVAQTQn4tKUtootynZev26V/KwgHo79spGlAqYyzS/wS
+	gypNVz1Q/8SI9h5Ta4lsK/1esEqbW6zAEh4Vl0NYaD3uBM4UyQ/mD9J1BWORKg/Ltf9r35kOlD0
+	SazGijalvmjIf+hFMkY6PX8wJiWqmXhDrWGmoOilyFDHIRWgXuEYrqEp/8mD5swDk/iBkIn8
+X-Received: by 2002:a05:600c:a010:b0:4bd:83e3:2db4 with SMTP id 5b1f17b1804b1-4bdb2557865mr36902055e9.18.1797700549859;
+        Sat, 19 Dec 2026 09:15:49 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm4523365f8f.22.2026.12.19.09.10.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm38174735e9.4.2026.12.19.09.15.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:10:20 -0800 (PST)
+        Sat, 19 Dec 2026 09:15:49 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
 	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Michal Piekos <michal.piekos@mmpsystems.pl>,
-	Alex Studer <alex@studer.dev>,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	linux-can@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 1/2] clk: sunxi-ng: d1: reparent CPUX during PLL changes
-Date: Sat, 19 Dec 2026 18:10:14 +0100
-Message-ID: <20261219171015.1332043-2-angelo.compagnucci@gmail.com>
+Subject: [PATCH can-next] can: sun4i_can: add system suspend and resume
+Date: Sat, 19 Dec 2026 18:15:47 +0100
+Message-ID: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
-References: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_091023_440849_CE13BF3E 
-X-CRM114-Status: GOOD (  18.50  )
-X-Spam-Score: -1.1 (-)
+X-CRM114-CacheID: sfid-20261219_091552_162462_ED414064 
+X-CRM114-Status: GOOD (  16.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,83 +103,115 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The cpux clock of the T113 Cortex-A7 cores runs from PLL_CPUX, but
-nothing moves it off the PLL while the PLL changes rate. Only the
-RISC-V clock of the D1 has a mux notifier.
+The driver has no PM callbacks. If the interface is up during a system
+suspend, the controller keeps running with its clock on, and nothing
+stops the network queue.
 
-The T113 user manual (3.3.4.1, "Configuring the Frequency of
-PLL_CPUX") gives these steps to change PLL_CPUX:
-1. Switch the CPU clock to PLL_PERI(1X).
-2. Change N and P.
-3. Write the Lock Enable bit (29) to 0, then to 1.
-4. Wait for the Lock bit (28).
-5. Switch the CPU clock back to PLL_CPUX.
+Add suspend and resume callbacks:
+- on suspend, stop the queue, put the controller in reset mode, gate
+  its clock and assert its reset. Any frame still waiting in the TX
+  buffer is dropped.
+- on resume, release the reset, enable the clock and start the
+  controller again with the same bit timing.
 
-Add the same notifiers as the other sunxi-ng drivers:
-- a PLL notifier that re-locks PLL_CPUX after a rate change.
-- a mux notifier that moves cpux to PLL_PERI(1X) during the change.
-
-Register the PLL notifier first, so the CPUs only go back to a locked
-PLL, as done for the H616 in commit 0ec5e7572ddc ("clk: sunxi-ng: h616:
-register CPU PLL notifier before mux notifier").
-
-No device tree has a CPU OPP table for the T113 yet, so cpufreq never
-changes PLL_CPUX today. This is needed before one is added.
+An interface that is down is left alone: it is already off.
 
 Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 ---
- drivers/clk/sunxi-ng/ccu-sun20i-d1.c | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ drivers/net/can/sun4i_can.c | 66 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
 
-diff --git a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
-index e83d4fd40240f..a69eaaba6c3b2 100644
---- a/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
-+++ b/drivers/clk/sunxi-ng/ccu-sun20i-d1.c
-@@ -1342,6 +1342,19 @@ static struct ccu_mux_nb sun20i_d1_riscv_nb = {
- 	.bypass_index   = 4, /* index of pll-periph0 */
- };
+diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
+index 7765f4ef6ac89..227d0e7bac98a 100644
+--- a/drivers/net/can/sun4i_can.c
++++ b/drivers/net/can/sun4i_can.c
+@@ -911,10 +911,76 @@ static int sun4ican_probe(struct platform_device *pdev)
+ 	return err;
+ }
  
-+static struct ccu_mux_nb sun20i_d1_cpux_nb = {
-+	.common		= &cpux_clk.common,
-+	.cm		= &cpux_clk.mux,
-+	.delay_us	= 1, /* manual doesn't really say */
-+	.bypass_index	= 4, /* PLL_PERI(1X), as recommended by manual */
-+};
++static int sun4ican_suspend(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct sun4ican_priv *priv = netdev_priv(dev);
 +
-+static struct ccu_pll_nb sun20i_d1_pll_cpux_nb = {
-+	.common		= &pll_cpux_clk.common,
-+	.enable		= BIT(29), /* LOCK_ENABLE */
-+	.lock		= BIT(28),
-+};
++	if (!netif_running(dev))
++		return 0;
 +
- static int sun20i_d1_ccu_probe(struct platform_device *pdev)
- {
- 	void __iomem *reg;
-@@ -1389,7 +1402,15 @@ static int sun20i_d1_ccu_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
--	/* Reparent CPU during PLL CPUX rate changes */
-+	/*
-+	 * Re-lock PLL CPUX after any rate changes. Must be registered before
-+	 * the mux notifiers, so the CPUs go back to a locked PLL.
-+	 */
-+	ccu_pll_notifier_register(&sun20i_d1_pll_cpux_nb);
++	netif_stop_queue(dev);
++	netif_device_detach(dev);
 +
-+	/* Reparent the CPUs during PLL CPUX rate changes */
-+	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
-+				  &sun20i_d1_cpux_nb);
- 	ccu_mux_notifier_register(pll_cpux_clk.common.hw.clk,
- 				  &sun20i_d1_riscv_nb);
- 
++	sun4i_can_stop(dev);
++	clk_disable_unprepare(priv->clk);
++	reset_control_assert(priv->reset);
++
++	/* A frame still in the TX buffer is lost */
++	can_free_echo_skb(dev, 0, NULL);
++
++	priv->can.state = CAN_STATE_SLEEPING;
++
++	return 0;
++}
++
++static int sun4ican_resume(struct device *device)
++{
++	struct net_device *dev = dev_get_drvdata(device);
++	struct sun4ican_priv *priv = netdev_priv(dev);
++	int err;
++
++	if (!netif_running(dev))
++		return 0;
++
++	err = reset_control_deassert(priv->reset);
++	if (err) {
++		netdev_err(dev, "could not deassert CAN reset\n");
++		return err;
++	}
++
++	err = clk_prepare_enable(priv->clk);
++	if (err) {
++		netdev_err(dev, "could not enable CAN peripheral clock\n");
++		goto exit_clock;
++	}
++
++	err = sun4i_can_start(dev);
++	if (err) {
++		netdev_err(dev, "could not start CAN peripheral\n");
++		goto exit_can_start;
++	}
++
++	netif_device_attach(dev);
++	netif_start_queue(dev);
++
++	return 0;
++
++exit_can_start:
++	clk_disable_unprepare(priv->clk);
++exit_clock:
++	reset_control_assert(priv->reset);
++	return err;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(sun4ican_pm_ops, sun4ican_suspend,
++				sun4ican_resume);
++
+ static struct platform_driver sun4i_can_driver = {
+ 	.driver = {
+ 		.name = DRV_NAME,
+ 		.of_match_table = sun4ican_of_match,
++		.pm = pm_sleep_ptr(&sun4ican_pm_ops),
+ 	},
+ 	.probe = sun4ican_probe,
+ 	.remove = sun4ican_remove,
+
+base-commit: 018bd271a2e3edce570ac5f9f36f2ada7ba3c1c1
 -- 
 2.53.0
 
