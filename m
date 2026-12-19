@@ -2,61 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8510B606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 00:41:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 849A2606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 01:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UUWMKRXh;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=n1wZ3tod
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m6FZL7O/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L6DkVCJb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=F3NdrjfaAto6zBuMO34I4noB4CCXJ744ZCcBnunrPWE=; b=UUWMKRXhdW412/
-	B2OFpAGWWz/ZmzVoYJ3jXghNihyMUMfz1196lPJ6/ClqeqFLDPHwgluEVCM1NveO1d9GHrZbKAg6X
-	wldBT/cDb4Xx/hlmdqrabBE9bIXKBZKRl4HFkaxACA0eIa6zr/CxSSYti7daPTRl9ITdLYlBXCUn4
-	OP+o3xvPY53yIf6PvwqW2VgOCZs5h+KPvLdN5iPIga9WFh7iZwup1XfabxMJBVCKXoQKJNyoJALIu
-	kM2Vtgh5DYUrgyrgj6HriKa7QJnCYVn8shmz6srzuJs4MCaEj0KMUM5x+Fqrc+D1K2+5OhbgAJWbH
-	a8bNmlfFqtVHUkZZgFMA==;
+	List-Owner; bh=b3AeE/Ncqw3+2IzoRR1tQHCgv9AQW0bMp1idvZyS7zg=; b=m6FZL7O/mWKQec
+	P7o9aGQtcclWrPVEZcG/aOp5Poi3uzGPf0lz9aZxfvYmXq1Ft1d8pZted7ZEaLNQEHptMyGBlKdIS
+	yGNlpFJV7JTqLm6Ja35ADfW3rAXYpG2UDfq5z5yWFfbcF2NlKhBt9wSRex2wfuixDba0HSVdIJV+n
+	4ycOlC73NTQEGT1lTZ0SEj4Hf94WCUU69PeBBeXpUx98aUYLe9skv6t2fhBg4cms2KGB+BkVPyJ8G
+	DYE1HEM56I45C1D66ePS0q14hg5SLqru0fqg7KaiiQS3+3QLPRK4ANkV0dW7qW3uys6QNqiFT+vcS
+	Ftyid+2UjhgOJQPUfL+g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeiVT-00000003qkz-1thI;
-	Sat, 19 Dec 2026 00:41:03 +0000
-Received: from mail-106121.protonmail.ch ([79.135.106.121])
+	id 1xeixc-00000003rap-2Ozm;
+	Sat, 19 Dec 2026 01:10:08 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeiVO-00000003qk7-2wXf;
-	Sat, 19 Dec 2026 00:41:02 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797640848; x=1797900048;
-	bh=F3NdrjfaAto6zBuMO34I4noB4CCXJ744ZCcBnunrPWE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=n1wZ3todA1e8INEpLAWwi+6BWVZIGqbcgxXX4A20Pk3Avm7sDKhlEqfTLGgSfSdsK
-	 CBh5530M36wspydOCvaF06zgMqFcrugMjSzkj5NEhx8KcCbASt4vtUoqj8UK5Ju1N2
-	 FEr8RzFoQBZsVObMKiqUjAvVK5vvyT2Vn8NLW/QqnMhFQVKjG9uQGihF07+bpc5p30
-	 KEEgAZj2SLbYXUuRjTlThaUNs9a1vuodBSVTLnZOP9zjL5zkOPIgiQU9lx22Y0kg+X
-	 STjT78sfMgM7lCbLq75IAF1lU2NvjmrpWZgMH0e0M9DW06GjweR7A2nB3pYEVYXkxq
-	 Js8NaRsVZJTCQ==
-Date: Sat, 19 Dec 2026 00:40:43 +0000
-To: Haipeng Lin <jimmie.lin@gmail.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto Pad 2026 (sycamore)
-Message-ID: <J4KznNfoXZqlq8TaP8EtFQe5R24p9Bop7ioXXUJ-4_U0ALppcZ7bsIZSfTkQGm-9GTGBrHKHdLB4qg5h3yyJdnsPDVCwi-8hYupDVyTBIBc=@protonmail.com>
-In-Reply-To: <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com> <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com> <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 12d0cedeadef667b210a1668be5bf8483239c3e6
+	id 1xeixa-00000003rab-1ugt;
+	Sat, 19 Dec 2026 01:10:06 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id D646342E4D;
+	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B52351F000DD;
+	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797642605;
+	bh=b3AeE/Ncqw3+2IzoRR1tQHCgv9AQW0bMp1idvZyS7zg=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=L6DkVCJbwWAoGjTjUUiPVfM5wti/nCyGrYnHbChwXUDzrVGr1MfwSw3efZaBtUIGR
+	 mbLQYxWNjM2MxB3cDp+h12n8xzDDJrEOHEDCa+lHRCLKCQqbuQGNVWVLZVrs6y9qNU
+	 IGQohAbfHM+AKYWxqxPWoZkblsXdFd9T49kne5e8eKo3Vqx221814GjpC/CxJK9YPH
+	 a7L0xM2qH9e+Mqlt84uhVgR9aC+rYyoS7BOf2Z4pywOZ61kfqreJDNhNQWZVCZONJ2
+	 tYw8qEDAHBRMSG6lcV+37I/5SdHltqBTL4p9pGgPpkjH6kc36WYxi/8i3+109VjhO0
+	 R6POYlrGLKmRg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC9A39301AA;
+	Sat, 19 Dec 2026 01:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_164101_252147_5A9B7EB5 
-X-CRM114-Status: GOOD (  15.64  )
-X-Spam-Score: -2.5 (--)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] net: wwan: core: don't expose ports before their
+ driver
+ is ready
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179764260450.2068621.3675309070125198940.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 01:10:04 +0000
+References: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+In-Reply-To: <20261210-wwan-port-ready-v3-1-4ae398d98bc1@oss.qualcomm.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: ryazanov.s.a@gmail.com, johannes@sipsolutions.net, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ stephan@gerhold.net, chandrashekar.devegowda@intel.com,
+ haijun.liu@mediatek.com, ricardo.martinez@linux.intel.com,
+ gregkh@linuxfoundation.org, netdev@vger.kernel.org,
+ linux-remoteproc@vger.kernel.org, linux-usb@vger.kernel.org,
+ stable@vger.kernel.org, sashiko-bot@kernel.org, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,44 +77,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Saturday, December 19th, 2026 at 2:11 AM, Haipeng Lin <jimmie.lin@gmail.=
-com> wrote:
+Hello:
 
-...
+This patch was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-> > That's an interesting way to test things. I wonder if simplefb works
-> > for this (unless you have a command mode panel).
+On Thu, 10 Dec 2026 16:59:19 +0100 you wrote:
+> Since it was added, wwan_create_port() registers the port device, so the
+> port can be opened and started before the function returns. Port drivers
+> only store the returned port pointer after that, and their RX and TX
+> completion paths read it from that field. A port opened in this window
+> can complete a transfer while the field is still NULL, e.g. in
+> mhi_wwan_ctrl:
+> 
 > [...]
->=20
-> Thanks for the suggestion. The panel is in video mode so simplefb does
-> work, but needs a non-upstreamable patch. LK reserves the framebuffer
-> as an ordinary reserved-memory region that arm64 refuses to ioremap(),
-> and LK halts if the DTB adds a nomap reserved-memory node overlapping
-> its own. So there's a hack early-boot patch to read the range LK passes
-> in /chosen (atag,videolfb-*) and mark it no-map before the linear map
-> is built. All of this is of course not needed when there's a display
-> driver but that will come as a later series.
->=20
-> The interesting "headless" way to test probably is a remnant from my
-> frustration where LK kept halting until a specific set of things were
-> in the DTB and so on, so I asked a LLM work it overnight autonomously
-> by booting blind and catching the device at preloader to read the LK
-> logs, and flash a new boot image to keep trying.
->=20
-> In hindsight, many of these quirks probably were already known, just
-> not to me :-)
 
-Yeah that's pretty typical for LK, and it tends to get even worse on
-newer SoCs it seems. This SoC is not really new, so replacing LK might
-be an option.
+Here is the summary with links:
+  - [v3] net: wwan: core: don't expose ports before their driver is ready
+    https://git.kernel.org/netdev/net-next/c/30c32ed49bb6
 
-Best regards,
-Roman
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
 
