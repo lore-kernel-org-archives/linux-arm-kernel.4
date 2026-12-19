@@ -2,112 +2,126 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A4C606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 01:19:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1AA4606A6B1
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 01:25:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GH6HXzxO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gTZi6Bkz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VCp172Kb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jiDMOFwbWObJhFQsASKWyvM0gnmZhzZ/vp7pavTJT4o=; b=GH6HXzxON3rt0OPD9l99SSPieB
-	G76BxuNbtrnH6qiYFcKLOtdwseI+ydw9nHky6Q8mtDX98paTUwYBIupMlRPeR1BdHg6deki5IOvcI
-	6JaSCM+VwMX/SVn4zaaVkIj+KUb/fWxCIIoO68UaKJSjLM6tMmcBT2IQ4GXoMJYa9omSBIC3e7p1/
-	leb3Z0hUUu4QGjvZ+3sqFJOU9B03sTSXRc8+0Pu95/URohv+Vdnllo/COtL61oO8rGPHNwQSp4RFV
-	rvxk33WlHdAvQm7gF++ZD4emArbhW4QB7uwA3TjRVaVkz90O6YTw8Qo1sb3mb5jQgGBKWu7zW0BIS
-	GOZefqcA==;
+	bh=VYz0S6xAH7AJcGD8jpEAabHyyY1SfvjMAPo9WS+1a3Y=; b=VCp172KbLthpELHMfe325gOzhE
+	Pol/GWNau/AHsQo6cjzKJ2mW7Ronlsi1QmCcURg5CO9X85FEreT0Uyw16WKj+25mVNLm6LSw4A7nJ
+	8kasPr1Wh14+4k81C/LAQ1KRSFMUYqplExbLrHx0VWeKRaBL2aVD+yb5KN7Kj6J3g1g4MjCcq999e
+	mLDx47aounod0fbr7rK7PBTK5WoPsPMHuaLtpCdSAgWIl/MORBMqxKiXU+hm4iB+sI2G+IxnvNm4i
+	Y5m17OiNlDo2bwxJojxBOAZFKOxvdZuRmjZYTA482X8gihz5rkVQ6Dr9LlnDuCj86gywvBYNk4Gq5
+	l3UpOLhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xej67-00000003sTr-0GhN;
-	Sat, 19 Dec 2026 01:18:57 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xejCl-00000003t9F-42eV;
+	Sat, 19 Dec 2026 01:25:49 +0000
+Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef21.compal.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xej5A-00000003sDO-2Z3k;
-	Sat, 19 Dec 2026 01:17:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1775F40B1A;
-	Sat, 19 Dec 2026 01:17:56 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797643076;
-	b=2OGX/W31l1hkLw/WgUG3IiJ/K13UVPzGdcgDXaLvhjqVcCUNoBef5diMxD6k44A/hTIU
-	 n0LwyEio8hhITRaNUsbHhqa8LA/dJPgOkp4IjxyUh93/JL1GOfO3CMw7BsBe8Uv9PVRDO
-	 GE/8/bi6FFytu/z7ow5phKNvCdgG5tnkVPHgrr7ZnhDSQrqOc3nRX7m/DQHoTcodu5WQo
-	 8iCEACFCKB8SycNDH3LbhjGRItZWOrfv8soFR2P4qctQLLPaNkt+Bt0yHX63HgAO8cQdy
-	 08ttItuHOFB5YebDVixmevpDbH3FQ8gjBsIrdufraFCG2wPOYZmOd/PTlYNNANOhqAA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797643076;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jiDMOFwbWObJhFQsASKWyvM0gnmZhzZ/vp7pavTJT4o=;
-	b=fEevxai/OqmHFniIdssEzG1BlV7fk+MZWtfu5Tooz/1JHNJcVeYDjKHLqyjMxVismBRB
-	 cNoFnkMV/+FBnfsOS9lbtM6z3teT1a3EDNn4HD8w/wxEd2FOccby0KzZN758vCE9TWO0K
-	 M9FF04+o02lmVzaGzHbQj6Tb/LbIwSUuHN/c3k5P8fXDQ7X+wDya1B9Gh+C7EQ3eKTKpj
-	 b28XNz56uAyVYfEQDeODFblR88dAnU62D2s4Q7jpWTJz4iPGRZ0C58hAl4cEgApZd6Ilh
-	 cjb3hJR2sMLlgy3tdC0kziiE4AWWMTTCLoeeZd8SoEDxxRJ6gLeygFHEk64q45q8yCA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 572981F000DB;
-	Sat, 19 Dec 2026 01:17:55 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797643075;
-	bh=jiDMOFwbWObJhFQsASKWyvM0gnmZhzZ/vp7pavTJT4o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gTZi6BkzEePU07T2NRzSsXT6jqNw0Gg+QvjQkp7xe6uDFZvDf4XA7ezydRZHbr4zb
-	 W3WAREu5PPEC0FQbJ49mylopREO8PmMa4/r4YP90wFOOGhL36H9plC6d1W7YFrUle/
-	 MMGrbygRhM9kd/NlN38enO5N3BSTUG1R3bT47Zs2mHNve3+opwn1zmAObCBONVwE+m
-	 VT7YNzrD18/OPv2bCPTncFlBfrNXQYI+obTqhi0ESi5aeKou8Srqpl1BULIJjdx8F8
-	 9jlCZ3tw3jpJ6dJ3czZ9LLWCx42vbr5MvGWkoA50L2eDvD1/tHZW9o4GVejs7aqlIj
-	 Xu7A6A2nTUaJw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DF75755651;
-	Sat, 19 Dec 2026 01:17:54 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sat, 19 Dec 2026 01:17:51 +0000
-Subject: [PATCH v3 2/2] PCI: meson: Add system suspend/resume support
+	id 1xejCf-00000003t8N-3UHB;
+	Sat, 19 Dec 2026 01:25:44 +0000
+X-UUID: 189fdaf6fb4b11f1b2470fb4f881575f-20261219
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:c4085589-ec5f-4f39-940b-acb226f70001,IP:0,U
+	RL:0,TC:0,Content:8,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:8
+X-CID-META: VersionHash:291e20b,CLOUDID:15ac2022-bdbe-4947-90a2-b6d10ffcbddc,B
+	ulkID:nil,BulkQuantity:0,SF:80|81|82|83|102|110|111|160|836|865|888|898,TC
+	:-5,Content:4|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,
+	QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0
+	,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 189fdaf6fb4b11f1b2470fb4f881575f-20261219
+Received: from sdmg11.sdbg.compal.com [(10.113.168.9)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1169503110; Sat, 19 Dec 2026 09:25:37 +0800
+X-UUID: 170c48e6fb4b11f1907ca11d1ee29896-20261219
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:c7383fe7-fdf0-4728-9d99-a75132fb25bd,IP:0,U
+	RL:0,TC:0,Content:8,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:8
+X-CID-META: VersionHash:e276073,CLOUDID:ef70945d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:80|81|82|83|102|110|111|160|836|865|
+	888|898,TC:-5,Content:4|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 170c48e6fb4b11f1907ca11d1ee29896-20261219
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg11.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 294989204; Sat, 19 Dec 2026 09:25:35 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
+ Sat, 19 Dec 2026 09:25:33 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Sat, 19 Dec 2026 09:25:33 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: Re: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Topic: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Index: AQHdj1fXMRbGeR8rZEKFIg45kUcvwA==
+Date: Sat, 19 Dec 2026 01:25:33 +0000
+Message-ID: <4e54025ee70546f39babd5004ef03f1c@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>,<CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>
+In-Reply-To: <CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30390.003
+x-tm-as-result: No-10--16.674900-8.000000
+x-tmase-matchedrid: Sx6Z8sZ1/uwuv++HU7VXryRFbfQbCufdN0X64jGy2dZa78hB0x+Gafm6
+	7EKzKVWWHe/Upp/4ecRWx+lQLjBH24dBoDXHz1XDbSejuH+Mi13XvIoYXRYB//JgeLgc7Ld81ce
+	Cw4FpPpxbAuDCdcVqK57Q3w3hnTf7Ywef5ftd8uGR56oPlJMEz/7PK9VtALVRLZI5AxSlq/tWe/
+	UTGfVMWKsazu5EVGQPqwe7HwIedywBLl2cytNh0D0a7hCWhLg9vZc1RlmploCNYN8w7dbL+QJmk
+	j1SAkweoli4ZoiOHT/uW6lJEClulnxICyjuOwjnizfBJLTC23DpAuB7xNymfQ==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--16.674900-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30390.003
+x-tm-snts-smtp: 2BCB264B16D11103B0DCCEEF530CA828DD2685A9B4B290D6E7C2DE44A82C9E7D2000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-pci-meson-suspend-v3-2-f4496cfb7be6@iav.lv>
-References: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv>
-In-Reply-To: <20261219-b4-pci-meson-suspend-v3-0-f4496cfb7be6@iav.lv>
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Andrew Murray <amurray@thegoodpenguin.co.uk>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5484; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=IUUXt9TjbA5EgjYlQXXGLllPoUIFjA6rj0Fma14Mj2M=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmqtx1fhQoJf1dZEz874te76xwNiotFtS6lbH5YLC/vc
- UmbJWF+RykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZhIQyDDf++DfT6cOw/VX+rh
- efy+LIs3NtQpTei5JGMKd3OD7M2SrYwMr1YbdGvsm3GsO/mAfP6MvVVMH8/oPnoZfP3sRq79bv9
- cGAA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_172542_847252_3102A9DC 
+X-CRM114-Status: GOOD (  13.71  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,166 +131,31 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
-
-On SM1 the controller sits in the PCIE power domain, which genpd
-switches off in the noirq suspend phase.  The driver has no PM
-callbacks, so the controller comes back unprogrammed and the first
-config access to the Root Port after resume hangs the CPU.  On
-ODROID-HC4 (ASM1061 SATA behind the port) s2idle never returns.
-
-Add noirq PM callbacks that call dw_pcie_suspend_noirq() and
-dw_pcie_resume_noirq(): suspend broadcasts PME_Turn_Off and waits for
-L2 if the link is up, then calls .deinit; resume calls .init, programs
-the Root Complex, MSI and iATU registers and restarts the link.
-
-Set suspend_poweroff when the controller is attached to a PM domain, as
-on SM1, so that suspend enters L2 even when D3cold is not possible.
-Without one (G12A, G12B, AXG) suspend takes an active link down only
-when D3cold is possible; that is not tested there.  When
-suspend_poweroff is set, also set broken_l1ss_resume, so that
-pci_suspend_retains_context() returns false and nvme shuts the drive
-down instead of leaving it in D0 across a suspend that takes the link
-down.
-
-Pass force to dw_pcie_suspend_noirq() in freeze_noirq, as qcom does
-("PCI: qcom: Power the controller down when hibernating").  Without
-suspend_poweroff, freeze otherwise returns early, pci->suspended stays
-clear, and restore_noirq skips .init after the image is loaded.
-
-Send PME_Turn_Off through the apps_pm_xmt_turnoff bit of PCIE_CFG0
-in a .pme_turn_off callback, so that no outbound iATU window is needed
-for the Msg TLP.  Bit 12 is apps_pm_xmt_turnoff in the description of
-this wrapper in the Amlogic A311D (G12B) datasheet, where bit 7 is the
-app_ltssm_enable the driver already uses.  I have no AXG documentation,
-so the bit is not confirmed there.
-
-Tested on ODROID-HC4: s2idle, suspend-to-RAM and hibernation.
-
-Fixes: 1f8607d59763 ("arm64: dts: meson-g12a: Add PCIe node")
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/pci/controller/dwc/pci-meson.c | 56 ++++++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
-
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index ddd9d703c279..68776b346408 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -26,6 +26,7 @@
- /* PCIe specific config registers */
- #define PCIE_CFG0			0x0
- #define APP_LTSSM_ENABLE		BIT(7)
-+#define APPS_PM_XMT_TURNOFF		BIT(12)
- 
- #define PCIE_CFG_STATUS12		0x30
- #define IS_SMLH_LINK_UP(x)		((x) & (1 << 6))
-@@ -368,6 +369,8 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
- 	}
- 
- 	pp->bridge->ops = &meson_pci_ops;
-+	/* With suspend_poweroff, endpoints are always reset in suspend */
-+	pp->bridge->broken_l1ss_resume = pp->suspend_poweroff;
- 
- 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
- 
-@@ -382,9 +385,24 @@ static void meson_pcie_host_deinit(struct dw_pcie_rp *pp)
- 	meson_pcie_power_off(mp);
- }
- 
-+static int meson_pcie_pme_turn_off(struct dw_pcie_rp *pp)
-+{
-+	struct meson_pcie *mp = to_meson_pcie(to_dw_pcie_from_pp(pp));
-+	u32 val;
-+
-+	val = meson_cfg_readl(mp, PCIE_CFG0);
-+	meson_cfg_writel(mp, val | APPS_PM_XMT_TURNOFF, PCIE_CFG0);
-+	/* Keep the set and the clear from arriving back to back */
-+	meson_cfg_readl(mp, PCIE_CFG0);
-+	meson_cfg_writel(mp, val, PCIE_CFG0);
-+
-+	return 0;
-+}
-+
- static const struct dw_pcie_host_ops meson_pcie_host_ops = {
- 	.init = meson_pcie_host_init,
- 	.deinit = meson_pcie_host_deinit,
-+	.pme_turn_off = meson_pcie_pme_turn_off,
- };
- 
- static const struct dw_pcie_ops dw_pcie_ops = {
-@@ -410,6 +428,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-+	/* Genpd switches the controller's power domain off in suspend */
-+	pci->pp.suspend_poweroff = !!dev->pm_domain;
-+
- 	mp->phy = devm_phy_get(dev, "pcie");
- 	if (IS_ERR(mp->phy)) {
- 		dev_err(dev, "get phy failed, %pe\n", mp->phy);
-@@ -458,6 +479,40 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	dw_pcie_host_deinit(&mp->pci.pp);
- }
- 
-+static int meson_pcie_suspend_noirq(struct device *dev)
-+{
-+	struct meson_pcie *mp = dev_get_drvdata(dev);
-+
-+	return dw_pcie_suspend_noirq(&mp->pci, false);
-+}
-+
-+static int meson_pcie_resume_noirq(struct device *dev)
-+{
-+	struct meson_pcie *mp = dev_get_drvdata(dev);
-+
-+	return dw_pcie_resume_noirq(&mp->pci);
-+}
-+
-+/*
-+ * Stop the controller even when D3cold is not possible, so that the
-+ * hibernation image never holds a running controller.
-+ */
-+static int meson_pcie_freeze_noirq(struct device *dev)
-+{
-+	struct meson_pcie *mp = dev_get_drvdata(dev);
-+
-+	return dw_pcie_suspend_noirq(&mp->pci, true);
-+}
-+
-+static const struct dev_pm_ops meson_pcie_pm_ops = {
-+	.suspend_noirq = pm_sleep_ptr(meson_pcie_suspend_noirq),
-+	.resume_noirq = pm_sleep_ptr(meson_pcie_resume_noirq),
-+	.freeze_noirq = pm_sleep_ptr(meson_pcie_freeze_noirq),
-+	.thaw_noirq = pm_sleep_ptr(meson_pcie_resume_noirq),
-+	.poweroff_noirq = pm_sleep_ptr(meson_pcie_suspend_noirq),
-+	.restore_noirq = pm_sleep_ptr(meson_pcie_resume_noirq),
-+};
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-@@ -475,6 +530,7 @@ static struct platform_driver meson_pcie_driver = {
- 	.driver = {
- 		.name = "meson-pcie",
- 		.of_match_table = meson_pcie_of_match,
-+		.pm = pm_sleep_ptr(&meson_pcie_pm_ops),
- 	},
- };
- 
-
--- 
-2.53.0
-
-
+T24gU2F0LCBEZWMgMTksIDIwMjYgYXQgMTI6NDUgQU0sIExvaWMgUG91bGFpbg0KPGxvaWMucG91
+bGFpbkBvc3MucXVhbGNvbW0uY29tPiB3cm90ZToNCj4NCj4gVGhlIGNvbW1pdCBtZXNzYWdlIGlz
+IHVudXN1YWxseSBkZXRhaWxlZCBhYm91dCBpbXBsZW1lbnRhdGlvbiBkZXRhaWxzLA0KPiBmYWls
+dXJlIHNjZW5hcmlvcywgYW5kIGxpbWl0YXRpb25zLiBNb3N0IG9mIHRoZXNlIGRldGFpbHMgYmVs
+b25nIGluDQo+IHRoZSBjb2RlIHJhdGhlciB0aGFuIHRoZSBjb21taXQgbWVzc2FnZS4gUGxlYXNl
+IGtlZXAgdGhlIGNvbW1pdA0KPiBtZXNzYWdlIGNvbmNpc2UgYW5kIGZvY3VzZWQgb24gZXhwbGFp
+bmluZyB0aGUgcHVycG9zZSBhbmQgaGlnaC1sZXZlbA0KPiBjaGFuZ2VzIG9mIHRoZSBwYXRjaC4g
+SW4gaXRzIGN1cnJlbnQgZm9ybSwgaXQgcmVhZHMgbW9yZSBsaWtlIGFuDQo+IGFnZ3JlZ2F0aW9u
+IG9mIExMTS1nZW5lcmF0ZWQgYW5hbHlzaXMuDQo+DQo+IFJlZ2FyZHMsDQo+IExvaWMNCg0KU29y
+cnksIEkgYW0gc3RpbGwgZ2V0dGluZyB1c2VkIHRvIHdvcmtpbmcgd2l0aCBTYXNoaWtvLg0KDQpJ
+bml0aWFsbHksIEkgd2FudGVkIFNhc2hpa28gdG8gcmVhZCB0aGUgY29tbWl0IG1lc3NhZ2Ugc28g
+dGhhdCBpdCBjb3VsZA0Kd2FpdmUgY2VydGFpbiBmYWxzZS1wb3NpdGl2ZSBjb25jZXJucy4gSG93
+ZXZlciwgc3RhcnRpbmcgZnJvbSBWMTQsIEkNCmxlYXJuZWQgdGhhdCB0aGUgYXBwcm9wcmlhdGUg
+d2F5IHRvIHByb3ZpZGUgdGhpcyBpbmZvcm1hdGlvbiBpcyB0byBwdXQNCml0IGluIHRoZSAiU2Fz
+aGlrbywgZG8gbm90IHJlcG9ydCBhbnkgb2YgdGhlIGZvbGxvd2luZyBjb25jZXJuczoiDQpzZWN0
+aW9uLg0KDQpJIGFzc3VtZSBJIHNob3VsZCBhZGRyZXNzIHRoaXMgaW4gVjE2IGJ5IG1vdmluZyBh
+bGwgdGhlIGluZm9ybWF0aW9uDQppbnRlbmRlZCBmb3IgU2FzaGlrbyBpbnRvIHRoYXQgc2VjdGlv
+biBhbmQga2VlcGluZyB0aGUgY29tbWl0IG1lc3NhZ2UNCmNvbmNpc2UuIElzIHRoYXQgY29ycmVj
+dD8NCg0KVGhhbmtzLg==
 
