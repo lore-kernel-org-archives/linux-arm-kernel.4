@@ -2,95 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF51606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 22:21:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D93606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 22:40:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bczgwKkr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uh5h9Ven;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IEX2YXOV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/f+TA4Sa9ZhP7PsmxvZX58vcvx9XTARMHeH+x7ItcTA=; b=bczgwKkrv4U1mg
-	3IXX1qqPRPJQXN7Kev66kWDOKNpJ8pI0PLfyuvgtob+89lb1Ff/7KdgW3pqggM5xwBLX7wB69wiB9
-	qkNtmBYTkGd6ykPa4kxsxXtVtrUZ4/gzmyluDFJGDufqVmdg8fpaQ4+TCQRGqOzSUDL5IItPOpvzL
-	GLzxNbG36mIN8/gEraj3NIeL2/lUGrjqS/JX0RDa+EQ+sMJMP7Usms57nP9V6PWowi82l0qH6m3iZ
-	Q4n1LqT7gDYRqoehPfHDpXcnsjyN/e+1CrqxW1aC+KTt9qq+Qb/N96BZZ+fGV2iWOM0GaHUbFrNdO
-	MAzQ0Eg+WTQEWGq9Q9FA==;
+	List-Owner; bh=5TKrpxHSeLI1FU9fQSi6jqkMhdNrQhPG/RZPjektzQ8=; b=Uh5h9Ven8Pd4mK
+	qt2DEG6zvD9zgDOrLqmmPjg+yefF1NlCdGwtOSqiQFL0XUFsPpRUQHs7uKhjtYWET8fstBb9G7AQc
+	kFS5tOakcuUepsxvW1tXeIENSsn0zvbCeB81MioY5idWqXKe+uSwS2nv9qLcNqdtuGXtiIi+wfWw0
+	3QeBuFq3gtTBWDzdpNEiRzxwlMPvKGzdp8Csmf+UQnU1teG6fyBlufLi86jzNhOg2h1SwOuE5wufY
+	MPxD9p5GN2pQyXRN1IDjtGQ5J+ZnQqSlk9SjvkapAhAaR6sVwxmGmDhYZZv1ZNObMadgwu/iwXRaY
+	JjQGbO+2oBPUSbCgvhLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf2nM-00000005Mms-49YR;
-	Sat, 19 Dec 2026 22:20:52 +0000
-Received: from linkmauve.fr ([82.65.109.163])
+	id 1xf368-00000005O0U-3ZLA;
+	Sat, 19 Dec 2026 22:40:16 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf2nJ-00000005MlE-2KI2;
-	Sat, 19 Dec 2026 22:20:51 +0000
-Received: by linkmauve.fr (Postfix, from userid 1000)
-	id D67ED72DB7C9; Sat, 19 Dec 2026 23:20:44 +0100 (CET)
-From: Link Mauve <linkmauve@linkmauve.fr>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Link Mauve <linkmauve@linkmauve.fr>,
-	Sasha Finkelstein <k@chaosmail.tech>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Sven Peter <sven@kernel.org>,
-	Janne Grunau <j@jannau.net>,
-	Neal Gompa <neal@gompa.dev>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Vladimir Zapolskiy <vz@mleia.com>,
-	=?UTF-8?q?Andr=C3=A9=20Draszik?= <andre.draszik@linaro.org>,
-	Orson Zhai <orsonzhai@gmail.com>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Kalyani Akula <kalyani.akula@amd.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	Johan Hovold <johan@kernel.org>,
-	Ronald Claveau <linux-kernel-dev@aliel.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	asahi@lists.linux.dev,
-	imx@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	rust-for-linux@vger.kernel.org
-Subject: [PATCH v8 1/3] firmware: meson: pass a const buffer to meson_sm_call_write()
-Date: Sat, 19 Dec 2026 23:20:36 +0100
-Message-ID: <20261219222040.1846187-2-linkmauve@linkmauve.fr>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
-References: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
+	id 1xf366-00000005O0N-3MZw
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 19 Dec 2026 22:40:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C666A600B1;
+	Sat, 19 Dec 2026 22:40:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A9A11F000D9;
+	Sat, 19 Dec 2026 22:40:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797720013;
+	bh=5TKrpxHSeLI1FU9fQSi6jqkMhdNrQhPG/RZPjektzQ8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IEX2YXOVhmycRGopx4sRDXivwhLycw5ZVtxfmBM5pViSImujzPkxcok9ht2fc7U00
+	 /4j65KeQxhm7dtb6FhGWiMvzB4NKiCfAYimGCkHLEKlJWUg7/PDt5x3tnmfTpTuMJp
+	 mpHdK+3G1ztj2Z0OLLp6PmacRRtHIh+jLadFfW2/o4GGemXBFutKAI2kVlboAhcIDE
+	 vqCgDGPBEDl04a+Ll/RrBs8mToYCLkoCUAmhaJRTQwneIGdyhRsNQaVKXiVgoaemsJ
+	 r6sX85EilN+xYZr2FSxCZWDDRi0xs3wumi4r6J8kX63C2xVFlc+stHbFeVgy3b7wMX
+	 CQeRZcHJ/adJQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FB3B39D237B;
+	Sat, 19 Dec 2026 22:40:13 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_142049_896060_71C80218 
-X-CRM114-Status: GOOD (  10.36  )
-X-Spam-Score: -1.9 (-)
+Subject: Re: [PATCH net-next v3 0/3] net: stmmac: preliminary RXC gating fixes
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179772001200.2503627.4323425345801176872.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 22:40:12 +0000
+References: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
+In-Reply-To: <20261215-stmmac-rxc-clock-fix-p0-v3-0-1abd8c0394ad@oss.qualcomm.com>
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, wens@kernel.org,
+ jernej.skrabec@gmail.com, samuel@sholland.org, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -101,73 +72,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This was found while introducing the new nvmem-provider reg_write_const
-callback in meson_sm_call_write()’s only user, in meson-efuse.
+Hello:
 
-Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
----
- drivers/firmware/meson/meson_sm.c       | 2 +-
- drivers/nvmem/meson-efuse.c             | 4 ++--
- include/linux/firmware/meson/meson_sm.h | 2 +-
- 3 files changed, 4 insertions(+), 4 deletions(-)
+This series was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-diff --git a/drivers/firmware/meson/meson_sm.c b/drivers/firmware/meson/meson_sm.c
-index 36ef089f7146..2c73a22ca2af 100644
---- a/drivers/firmware/meson/meson_sm.c
-+++ b/drivers/firmware/meson/meson_sm.c
-@@ -197,7 +197,7 @@ EXPORT_SYMBOL(meson_sm_call_read);
-  *
-  * Return:	size of sent data on success, a negative value on error
-  */
--int meson_sm_call_write(struct meson_sm_firmware *fw, void *buffer,
-+int meson_sm_call_write(struct meson_sm_firmware *fw, const void *buffer,
- 			unsigned int size, unsigned int cmd_index, u32 arg0,
- 			u32 arg1, u32 arg2, u32 arg3, u32 arg4)
- {
-diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
-index c4e457c5ccc0..5da72651ee05 100644
---- a/drivers/nvmem/meson-efuse.c
-+++ b/drivers/nvmem/meson-efuse.c
-@@ -20,7 +20,7 @@ static int meson_efuse_read(void *context, unsigned int offset,
- 	struct meson_sm_firmware *fw = context;
- 	int ret;
- 
--	ret = meson_sm_call_read(fw, (u8 *)val, bytes, SM_EFUSE_READ, offset,
-+	ret = meson_sm_call_read(fw, val, bytes, SM_EFUSE_READ, offset,
- 				 bytes, 0, 0, 0);
- 	if (ret < 0)
- 		return ret;
-@@ -36,7 +36,7 @@ static int meson_efuse_write(void *context, unsigned int offset,
- 	struct meson_sm_firmware *fw = context;
- 	int ret;
- 
--	ret = meson_sm_call_write(fw, (u8 *)val, bytes, SM_EFUSE_WRITE, offset,
-+	ret = meson_sm_call_write(fw, val, bytes, SM_EFUSE_WRITE, offset,
- 				  bytes, 0, 0, 0);
- 	if (ret < 0)
- 		return ret;
-diff --git a/include/linux/firmware/meson/meson_sm.h b/include/linux/firmware/meson/meson_sm.h
-index 3b90b49d0552..e7fb8b8561ed 100644
---- a/include/linux/firmware/meson/meson_sm.h
-+++ b/include/linux/firmware/meson/meson_sm.h
-@@ -22,7 +22,7 @@ struct meson_sm_firmware;
- 
- int meson_sm_call(struct meson_sm_firmware *fw, unsigned int cmd_index,
- 		  s32 *ret, u32 arg0, u32 arg1, u32 arg2, u32 arg3, u32 arg4);
--int meson_sm_call_write(struct meson_sm_firmware *fw, void *buffer,
-+int meson_sm_call_write(struct meson_sm_firmware *fw, const void *buffer,
- 			unsigned int b_size, unsigned int cmd_index, u32 arg0,
- 			u32 arg1, u32 arg2, u32 arg3, u32 arg4);
- int meson_sm_call_read(struct meson_sm_firmware *fw, void *buffer,
+On Tue, 15 Dec 2026 11:46:00 +0100 you wrote:
+> This is a preliminary series to fix MAC/DMA registers configuration
+> while RXC clock is gated. Please note EST and PTP configurations
+> are not fixed yet.
+> 
+> ---
+> Changes in v3:
+> - Fix possible race between stmmac_suspend() and
+>   stmmac_set_rx_mode_async()
+> - Rely on stmmac_set_rx_mode() in stmmac selftests
+> - Move selftest changes in a dedicated patch
+> - Link to v2: https://lore.kernel.org/netdev/20261210-stmmac-rxc-clock-fix-p0-v2-0-eded2a70d723@oss.qualcomm.com/
+> 
+> [...]
+
+Here is the summary with links:
+  - [net-next,v3,1/3] net: stmmac: implement ndo_set_rx_mode_async callback
+    https://git.kernel.org/netdev/net-next/c/c8d543d9c844
+  - [net-next,v3,2/3] net: stmmac: selftests: program the RX filter synchronously
+    https://git.kernel.org/netdev/net-next/c/71683ce84c3e
+  - [net-next,v3,3/3] net: stmmac: keep RXC running while accessing VLAN registers
+    https://git.kernel.org/netdev/net-next/c/d9033222bd50
+
+You are awesome, thank you!
 -- 
-2.56.1
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
 
