@@ -2,146 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDFD5606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 04:39:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6D41606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 04:56:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=be/KbFlg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=e/BdmopE;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vkH6CK0D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hMs6MBKV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLF3oZk6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=O2Us9/NFuX2BUBpuD+lgu/Cpb33G8nfVZbmzGDye7L0=; b=be/KbFlgGhiHow
-	jj29n2MhlosMU6cLk0Ze8m6B7nEvkpflNGIV4kdmRhXcoU3JHAN5YU2QW3WVPbT4k6TKeul38Twun
-	cZo3sfqinz5+cEJgMy7Itj16YfuBKCVti7I/6dh6MwXXH9byaI3IxOtLrRMhdrgcUumfjX+ZunOzj
-	ACabtXWp5R5bdp1apBwySSlTkeOJd83PvAr3kDB0CB9agCd7f6fYdyPIcDAaUUMuqEBSLEIVAtYsL
-	gmC/vqvC8Mjq1BxWxlFIzO8oy3w6OzOxc6tBoR9m0ueXdoexx7iWERdeSpNuA9zM+Ho837rRmvKh6
-	ff/lhTDH7C6sASD22OAQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=KE+F+mZm0upYL2IEQ4TbRuOYAS24qnHCwsQOxiVjGuE=; b=hMs6MBKVQOXmzt7N9a9xibTg9q
+	02Rdy2PN3eg54SH2XKOj7rc07VYEOSAeDZeGgfRei1NFo/BmN69EOFLjATe2BA4YWaMBWi/ndnPn5
+	IXmbnbF/ZuBsctgCU1afMg7D24ctkjOGECy3BtjjiF79UvVl0IWREjzHbPhVxGvyL8GRtjwIB0Yyi
+	tfDxfdVL2aIs8m1OqiMjpexGy8OBOUCpRQTxe8DYQhTR3yVYZbOn6mJypsZsI9LQPNYiAStYi/Nkg
+	Vyqo10nivVuf+KAQuMjZDEcnXe0xElPusoliirrXJC1Mfqe31WEXxmhNUuO/10NrvrwnFBKPVNsXH
+	0EpJsbvA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xemDr-00000004341-1BRC;
-	Sat, 19 Dec 2026 04:39:08 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xemUo-0000000442X-0B2H;
+	Sat, 19 Dec 2026 04:56:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xem8Q-000000041Ph-3aaT
-	for linux-arm-kernel@bombadil.infradead.org;
-	Sat, 19 Dec 2026 04:33:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=O2Us9/NFuX2BUBpuD+lgu/Cpb33G8nfVZbmzGDye7L0=; b=e/BdmopEKRJA4QgrVvNwIC7VCF
-	k5caCjAgPPwoklDIxJfpSUwAjEl3DMFMVR97wFIGDbAsbEB5f8CzO6/MdhTWZ6srRu2Ft58xOU2Qt
-	08XWPF5jVbuTXf/NQ7x+a0CIvZZcz5nP0Tn2cVwTDMZuU6Lqcw0bbrqDSip2IecsLnzKoEuzeJ1vU
-	yx2TEcLmOg0Svs7bJJwDxn1+X+cgp7q3E+/JyMGGDMShsPh4N282l/W3V6uQEzHIJ8ZWjJFs0l82F
-	cCSkAVmp3HkWTV31C/y4PoaLPj5UgQExu8w8vmSgILzGDhvZcOjsx9qhmqNX4B223iWMystwKqHz8
-	r04opNNQ==;
-Received: from mail-ot1-x32d.google.com ([2607:f8b0:4864:20::32d])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xem8M-00000009EjW-254r
+	id 1xemUl-0000000442P-1kIh
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 04:33:29 +0000
-Received: by mail-ot1-x32d.google.com with SMTP id 46e09a7af769-86588998470so1727768a34.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 20:33:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797654804; x=1798259604; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=O2Us9/NFuX2BUBpuD+lgu/Cpb33G8nfVZbmzGDye7L0=;
-        b=vkH6CK0Db++WAkBm6zKfM9vKQr6qzDO86TujvN+Xm8+ZJ5AluNTiKHyDsvLH+lqfNp
-         GThnmWE/gLqbpu4lbnz/Jiicix+JhaSqA7ZIa7sXIJds3WG6CFZ0Qf3F/mN5p3Vndyvw
-         3H/LQnhXSiqBYs18SCXA2eE6nFfm+uCB4k4vWC0Z0mB02og4RLA/6NdWsUZRFqAdUgfi
-         J9soXGGwsahwBY13UTGzUgu8jQwcrSwjgF3COsZxeEpOlih3fcE+zwX8DH7TVvV3wd/5
-         2lTgAvKMqrqC5U6fN5AtIh2KSrjuTpsrFYo4Tr7tDSX3HSeUL7d0tasqDl1TqfMT/kTm
-         BTVQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797654804; x=1798259604;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=O2Us9/NFuX2BUBpuD+lgu/Cpb33G8nfVZbmzGDye7L0=;
-        b=MQPtY0Gf/7ZUk+7gBOp+FhwniKZS2gvftc35zePKau1OqNYP85QiOZUShgWiL5ZPjn
-         DNacbqRaw5RdXVFj/f3GUhiK2kJkc0Ib79oZfcD15C+/VN+LBHyYnfW4f05l5rQEbqU8
-         QdXaORpqpE1hfmrby7HX5h7D0V82jX4Hl+hXvFz+oUG4T7rH4snDtRp4R/zGlX+7dS5A
-         RBRKHtWlVFrJO9yzibjC4xupTolMw6vaYpPhNT2LvJ348FR6zy8KDjHeSZVmZQ48mtm4
-         wyfdLNPpS2LN1gKFDR49psW5LI527j2eu+++hxN4iUA5sHVeEUo+d1IF5CPSVi+vyymR
-         X48g==
-X-Forwarded-Encrypted: i=1; AL+hErF+TmVb/4y4T/vk8IY5KFuv6hPKlgUCwykpVRxhvVbRnA5NCFfuOZ8Hpnj/dKy4yWbnkoT7ri6j4+MH9UOGAKAv@lists.infradead.org
-X-Gm-Message-State: AB4q+uEVIOYGbJm5uItVqrZbvJ6c4YUw9e4Nhr7XFkI4WilCf3bxbqy5
-	oLDKhYKM+ps14Ha93y2OTNXz1jCTzgOTd+1FDLovneZ0yW5P9Z3oN+M/
-X-Gm-Gg: AZFdTZerl3VlerJGClJuAAZPK1uCZvMEpMrRz/dGEPHOyqGWkP5ZLrDOqsKXJyqJNcm
-	gvbDpcK1I6Rc+nQEf8BOXFiKjOe6/9Xbl/S4TVd8QNo8HHLJjwIzo7EIzKCCZwR6IeS8ihAKBGv
-	+5qJn2xifjSzF3bSdeYgt2/SM7WiHxJKcruJU2nJUtLzcozh0iTi2PNTHCHF+yoPuD5w0L5aB2b
-	r3lBggJVHDpDE2M8NP6FQEvdwWbLZEgSObnZM5Z2Y0L6IEXjM4qLzYkb76Z1LNnvHLIbvN0mKgE
-	we8oNlpvuKbsUcrG3VLY2deChV1Pq9YL25ly08Q/C9r7b7d6jMS6PjA8AkggjjwKcdnJubJkrO9
-	m6qwGU6U5C0g7tFKzQSiHZMiKDxU/F2U7A3HH5u3UxcOTplKIMpSqbXU+B00+3/85h9KJI/bgNz
-	6qVrcajb7eC18DPAwg7lr/BqcJ+Ow8VhsUz2uI3u+CeZXnl7+0mn+4pukrej7BnSH9l7n1VVeQ3
-	S0ZpdacfqhxZxSdTKbKLNI+BAKrd4vIIkWOySbQRCSUVnq87h/T1VoEK1n4d22U/wNd1ZYz+4sG
-	gwcpcIgwrlCWlqox/TZ0/Tw3iLpyM43r4x/X4Iqko9NsTp3wNXGsJhXLK3mFvJ8LxbL9AGyFMUb
-	AE6KIR32Wa2hpePR/ASfJKWpWsmiHB5MdbeuBi2IF9tWhzH85O7QsvXlqBEY4jK9KzmDx9DDVAV
-	tkJPy44QIZ0rsFGeHgSgKXBcWAcz1+M0tTqpdOlOo2Ye7UY6vNBwUROGDBe6A7Rv93zFfK35ecA
-	r8b
-X-Received: by 2002:a05:6820:1999:b0:71e:a4:3257 with SMTP id 006d021491bc7-72ecc848d79mr335990eaf.56.1797654804233;
-        Fri, 18 Dec 2026 20:33:24 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b81985csm798154fac.16.2026.12.18.20.33.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:33:23 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 18 Dec 2026 21:32:59 -0700
-Subject: [PATCH v18 09/15] serial: 8250_omap: serialize RX DMA completion
- and flushing
+	Sat, 19 Dec 2026 04:56:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B922544666;
+	Sat, 19 Dec 2026 04:56:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 978341F000D9;
+	Sat, 19 Dec 2026 04:56:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797656194;
+	bh=KE+F+mZm0upYL2IEQ4TbRuOYAS24qnHCwsQOxiVjGuE=;
+	h=Date:From:To:Cc:Subject;
+	b=QLF3oZk6PqH8RWAnXJ5vYUr72r5Kf2eToGdo+J74ygmruyCoT2GVO9lzDQpJbwqQl
+	 gBNjWVeQ4DAPpkrTe2uztXC11RLGOGN3evCrEbVqgC1F0ClzA8SuXiXcoudW89jpfq
+	 67QhMMWiUYstiPzClc8UWiRp9/nX1tBl8275KSza3WZtaXxV4E7YezZuabxfCsmyAv
+	 gxa5tcbwCcUvxr+/L8DghDFdG4WCDTNOqD6obgj9o9Ycu6gswrokiK+SA+An8dHM0R
+	 DwLzeIrdHPDGdeP/XqgwYL/FPLqHsrNxUwMhZRbD2bVMvM1iCeN1O7XfY6QkolCYGQ
+	 8Qf0k57q9yp1Q==
+Date: Fri, 18 Dec 2026 20:56:34 -0800
+From: Kees Cook <kees@kernel.org>
+To: Nathan Chancellor <nathan@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Nicolas Schier <nsc@kernel.org>, Marco Elver <elver@google.com>,
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
+	linux-hardening@vger.kernel.org,
+	Mark Rutland <mark.rutland@arm.com>,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Andrey Konovalov <andreyknvl@gmail.com>,
+	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	kasan-dev@googlegroups.com, linux-kbuild@vger.kernel.org
+Subject: [PATCH v2] ubsan: Allow individual sanitizers to trap
+Message-ID: <20261219013417.3965790-1-kees@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-submit-serial-8250-dma-cancel-v1-v18-9-02f62c3f636f@gmail.com>
-References: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
-In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- John Keeping <jkeeping@inmusicbrands.com>, 
- "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
- Lino Sanfilippo <l.sanfilippo@kunbus.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
- Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, linux-mediatek@lists.infradead.org, 
- linux-rpi-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_043326_657971_3D6C7128 
-X-CRM114-Status: GOOD (  28.08  )
-X-Spam-Score: 0.1 (/)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,597 +79,337 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When runtime suspend flushes RX concurrently with the DMA callback,
-both can account the same transfer and insert its bytes into the flip
-buffer. The callback holds the port lock, while runtime suspend relies
-on a private RX DMA lock that the callback no longer takes.
+Enabling sanitizers for a given workload tends to be a progressive
+effort across each kind of misbehavior, and have different coverage
+properties. In particular, I'd like to have bounds checks trap without
+losing the warnings about shifts, but the only choices are to trap on
+shifts too, or not to enforce neither.
 
-Use the port lock for completion, submission and all flushes, and remove
-the now redundant RX DMA lock. During runtime suspend, try the lock
-before resetting the UART or changing its wakeup state: a port-lock
-holder may already be waiting for this PM transition. If the port is
-busy, leave the hardware active and queue a delayed autosuspend attempt.
-With a zero delay, returning -EBUSY alone does not schedule a retry.
-Request autosuspend without advancing last_busy, so retrying does not
-restart the entire idle delay. Cancel a pending retry on successful
-suspend or resume and drain the work before unregistering the port.
+Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
+UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
+while the others keep warning:
 
-Keep the bounded reset poll under the lock so the IRQ handler cannot
-rearm RX while reset is in progress. Log a timeout after unlocking.
-Ignore callbacks for transfers already consumed by a flush. Do not
-restart the receiver while throttled or transmitting half duplex.
-Apply the same check on timeout, unthrottle and RS-485 turnaround.
-Restore the receive interrupts if suspend consumed the transfer
-whose callback would have enabled them. Recheck throttle state at
-startup: hangup can clear the tty flag without calling unthrottle.
-Only mask RX for the configured flow-control modes. Once throttled,
-request unthrottle even if the mode changes. Allow RX recovery as
-soon as startup enables the receiver, independently of TX readiness.
-Keep a permanent RX stop separate from temporary masking for throttle,
-overrun backoff or half-duplex TX. Drain the backoff work on shutdown.
+	# CONFIG_UBSAN_TRAP is not set
+	CONFIG_UBSAN_BOUNDS=y
+	CONFIG_UBSAN_BOUNDS_TRAP=y
+	CONFIG_UBSAN_SHIFT=y
 
-Fixes: 789898416749 ("serial: 8250: 8250_omap: Move locking out from __dma_rx_do_complete()")
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+UBSAN_TRAP=y still means that everything traps, and hides the new
+options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
+unavailable with COMPILE_TEST, so allmodconfig is built as before. They
+need -fsanitize-trap=, which means Clang, or GCC 13 or later.
+
+The other sanitizers get no such option: UBSAN_UNREACHABLE already
+panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
+UBSAN_INTEGER_WRAP is still marked BROKEN.
+
+Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
+which enables the decoding of Clang's traps on x86 and arm64. Enable the
+trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
+about that option, and keep debug.config from trapping.
+
+Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
+lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
+a module that trips one sanitizer at a time. Each option makes only its
+own sanitizer trap. (Only Clang emitted an enum check, and
+UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
+from LKDTM.
+
+Written with an LLM's help.
+
+Suggested-by: Nathan Chancellor <nathan@kernel.org>
+Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
+Signed-off-by: Kees Cook <kees@kernel.org>
 ---
- drivers/tty/serial/8250/8250_bcm2835aux.c |   4 +-
- drivers/tty/serial/8250/8250_core.c       |  28 ++++--
- drivers/tty/serial/8250/8250_fsl.c        |   2 +-
- drivers/tty/serial/8250/8250_mxpcie.c     |   2 +-
- drivers/tty/serial/8250/8250_omap.c       | 155 ++++++++++++++++++++----------
- drivers/tty/serial/8250/8250_port.c       |  11 ++-
- include/linux/serial_8250.h               |   1 +
- 7 files changed, 133 insertions(+), 70 deletions(-)
+v2:
+- Give each sanitizer an option to trap, instead of one to warn despite
+  UBSAN_TRAP (Nathan Chancellor)
+- Say who wants this (me), and why :)
+v1: https://lore.kernel.org/all/20261217110524.2799846-1-kees@kernel.org/
 
-diff --git a/drivers/tty/serial/8250/8250_bcm2835aux.c b/drivers/tty/serial/8250/8250_bcm2835aux.c
-index 74c5c521c567..45e3e3782491 100644
---- a/drivers/tty/serial/8250/8250_bcm2835aux.c
-+++ b/drivers/tty/serial/8250/8250_bcm2835aux.c
-@@ -113,7 +113,7 @@ static void bcm2835aux_set_autoflow(struct uart_port *port, tcflag_t cflag,
- 		/* Restore the throttle state lost in startup/resume/rs485 paths */
- 		if (bcm2835aux_tty_throttled(port)) {
- 			/* let the FIFO fill up and de-assert RTS in hardware */
--			port->ops->stop_rx(port);
-+			serial8250_mask_rx(up_to_u8250p(port));
- 			/* reclaim an RTS lowered by software flow control */
- 			if ((cflag & CBAUD) != B0)
- 				port->mctrl |= TIOCM_RTS;
-@@ -162,7 +162,7 @@ static void bcm2835aux_throttle(struct uart_port *port)
- {
- 	guard(uart_port_lock_irqsave)(port);
+ arch/arm64/kernel/debug-monitors.c |  2 +-
+ arch/arm64/kernel/traps.c          |  2 +-
+ arch/x86/kernel/traps.c            |  2 +-
+ drivers/misc/lkdtm/bugs.c          | 24 ++++++-----
+ include/linux/ubsan.h              |  2 +-
+ kernel/configs/debug.config        |  4 ++
+ lib/Kconfig.ubsan                  | 67 +++++++++++++++++++++++++++++-
+ lib/ubsan.c                        |  2 +-
+ scripts/Makefile.ubsan             |  7 ++++
+ 9 files changed, 95 insertions(+), 17 deletions(-)
+
+diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
+index e271fbac5f827..e6fe7ee6645ed 100644
+--- a/arch/arm64/kernel/debug-monitors.c
++++ b/arch/arm64/kernel/debug-monitors.c
+@@ -219,7 +219,7 @@ static int call_el1_break_hook(struct pt_regs *regs, unsigned long esr)
+ 		(esr_brk_comment(esr) & ~KASAN_BRK_MASK) == KASAN_BRK_IMM)
+ 		return kasan_brk_handler(regs, esr);
  
--	port->ops->stop_rx(port);
-+	serial8250_mask_rx(up_to_u8250p(port));
+-	if (IS_ENABLED(CONFIG_UBSAN_TRAP) && esr_is_ubsan_brk(esr))
++	if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP) && esr_is_ubsan_brk(esr))
+ 		return ubsan_brk_handler(regs, esr);
+ 
+ 	if (IS_ENABLED(CONFIG_KGDB)) {
+diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
+index d6391ab20db38..05519f75606ee 100644
+--- a/arch/arm64/kernel/traps.c
++++ b/arch/arm64/kernel/traps.c
+@@ -1096,7 +1096,7 @@ int kasan_brk_handler(struct pt_regs *regs, unsigned long esr)
  }
- 
- static void bcm2835aux_unthrottle(struct uart_port *port)
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index 2f01b34974a7..da816468d0d6 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -753,6 +753,12 @@ static void serial_8250_overrun_backoff_work(struct work_struct *work)
- 						 overrun_backoff);
- 
- 	guard(uart_port_lock_irqsave)(&up->port);
-+	if ((up->port.flags & UPF_DEAD) || !up->port.state ||
-+	    up->rx_stopped || up->rx_throttled ||
-+	    (up->dma && up->dma->shutting_down) ||
-+	    (up->em485 && !up->em485->tx_stopped &&
-+	     !(up->port.rs485.flags & SER_RS485_RX_DURING_TX)))
-+		return;
- 	up->ier |= UART_IER_RLSI | UART_IER_RDI;
- 	serial_out(up, UART_IER, up->ier);
- }
-@@ -787,6 +793,8 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	uart->tx_loadsz		= up->tx_loadsz;
- 	uart->capabilities	= up->capabilities;
- 	uart->port.throttle	= up->port.throttle;
-+	uart->rx_throttled	= false;
-+	uart->rx_stopped	= true;
- 	uart->port.unthrottle	= up->port.unthrottle;
- 	uart->port.rs485_config	= up->port.rs485_config;
- 	uart->port.rs485_supported = up->port.rs485_supported;
-@@ -866,6 +874,16 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	if (up->dl_write)
- 		uart->dl_write = up->dl_write;
- 
-+	/* Initialise interrupt backoff work if required */
-+	if (up->overrun_backoff_time_ms > 0) {
-+		uart->overrun_backoff_time_ms =
-+			up->overrun_backoff_time_ms;
-+		INIT_DELAYED_WORK(&uart->overrun_backoff,
-+				serial_8250_overrun_backoff_work);
-+	} else {
-+		uart->overrun_backoff_time_ms = 0;
-+	}
-+
- 	/* Check the type (again)! It might have changed by the port.type assignment above. */
- 	if (uart->port.type != PORT_8250_CIR) {
- 		if (uart_console_registered(&uart->port))
-@@ -891,16 +909,6 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	if (!uart->lsr_save_mask)
- 		uart->lsr_save_mask = LSR_SAVE_FLAGS;	/* Use default LSR mask */
- 
--	/* Initialise interrupt backoff work if required */
--	if (up->overrun_backoff_time_ms > 0) {
--		uart->overrun_backoff_time_ms =
--			up->overrun_backoff_time_ms;
--		INIT_DELAYED_WORK(&uart->overrun_backoff,
--				serial_8250_overrun_backoff_work);
--	} else {
--		uart->overrun_backoff_time_ms = 0;
--	}
--
- 	return 0;
- }
- 
-diff --git a/drivers/tty/serial/8250/8250_fsl.c b/drivers/tty/serial/8250/8250_fsl.c
-index 3578d70594ed..b2c261b7941f 100644
---- a/drivers/tty/serial/8250/8250_fsl.c
-+++ b/drivers/tty/serial/8250/8250_fsl.c
-@@ -74,7 +74,7 @@ int fsl8250_handle_irq(struct uart_port *port)
- 
- 		up->ier = serial_port_in(port, UART_IER);
- 		if (up->ier & (UART_IER_RLSI | UART_IER_RDI)) {
--			port->ops->stop_rx(port);
-+			serial8250_mask_rx(up);
- 		} else {
- 			/* Keep restarting the timer until
- 			 * the input overrun subsides.
-diff --git a/drivers/tty/serial/8250/8250_mxpcie.c b/drivers/tty/serial/8250/8250_mxpcie.c
-index 3b2c3e7b034e..52e4b6b74078 100644
---- a/drivers/tty/serial/8250/8250_mxpcie.c
-+++ b/drivers/tty/serial/8250/8250_mxpcie.c
-@@ -319,7 +319,7 @@ static void mxpcie8250_throttle(struct uart_port *port)
- {
- 	guard(uart_port_lock_irqsave)(port);
- 
--	port->ops->stop_rx(port);
-+	serial8250_mask_rx(up_to_u8250p(port));
- }
- 
- static void mxpcie8250_unthrottle(struct uart_port *port)
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index 3039773b1b30..dbbba5af69f8 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -146,10 +146,9 @@ struct omap8250_priv {
- 	u32 calc_latency;
- 	struct pm_qos_request pm_qos_request;
- 	struct work_struct qos_work;
-+	struct delayed_work suspend_retry_work;
- 	struct uart_8250_dma omap8250_dma;
--	spinlock_t rx_dma_lock;
- 	bool rx_dma_broken;
--	bool throttled;
- 
- 	struct pinctrl *pinctrl;
- 	struct pinctrl_state *pinctrl_wakeup;
-@@ -630,6 +629,15 @@ static void omap8250_uart_qos_work(struct work_struct *work)
- 	cpu_latency_qos_update_request(&priv->pm_qos_request, priv->latency);
- }
- 
-+static void omap8250_retry_autosuspend(struct work_struct *work)
-+{
-+	struct omap8250_priv *priv;
-+
-+	priv = container_of(to_delayed_work(work), struct omap8250_priv, suspend_retry_work);
-+	/* Retrying a contended suspend is not new device activity. */
-+	__pm_runtime_suspend(priv->uport->port.dev, RPM_AUTO);
-+}
-+
- #ifdef CONFIG_SERIAL_8250_DMA
- static int omap_8250_dma_handle_irq(struct uart_port *port);
  #endif
-@@ -694,7 +702,8 @@ static irqreturn_t omap8250_irq(int irq, void *dev_id)
- 		uart_port_lock(port);
- 		up->ier = serial_port_in(port, UART_IER);
- 		if (up->ier & (UART_IER_RLSI | UART_IER_RDI)) {
--			port->ops->stop_rx(port);
-+			up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
-+			serial_out(up, UART_IER, up->ier);
- 		} else {
- 			/* Keep restarting the timer until
- 			 * the input overrun subsides.
-@@ -713,11 +722,30 @@ static irqreturn_t omap8250_irq(int irq, void *dev_id)
- 	return IRQ_RETVAL(ret);
+ 
+-#ifdef CONFIG_UBSAN_TRAP
++#ifdef CONFIG_UBSAN_ANY_TRAP
+ int ubsan_brk_handler(struct pt_regs *regs, unsigned long esr)
+ {
+ 	die(report_ubsan_failure(esr & UBSAN_BRK_MASK), regs, esr);
+diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
+index 30aa8369957e9..c25e04b71bcba 100644
+--- a/arch/x86/kernel/traps.c
++++ b/arch/x86/kernel/traps.c
+@@ -448,7 +448,7 @@ noinstr bool handle_bug(struct pt_regs *regs)
+ 		break;
+ 
+ 	case BUG_UD1_UBSAN:
+-		if (IS_ENABLED(CONFIG_UBSAN_TRAP)) {
++		if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP)) {
+ 			pr_crit("%s at %pS\n",
+ 				report_ubsan_failure(ud_imm),
+ 				(void *)regs->ip);
+diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
+index 7c799fef89a89..fc0d162dda1f8 100644
+--- a/drivers/misc/lkdtm/bugs.c
++++ b/drivers/misc/lkdtm/bugs.c
+@@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
+ 	ignored = value;
  }
  
-+static bool omap_8250_rx_blocked(struct uart_8250_port *p)
++static void pr_expected_bounds_config(void)
 +{
-+	return p->rx_throttled || p->rx_stopped ||
-+	       (p->dma && p->dma->shutting_down) ||
-+	       (p->em485 && !p->em485->tx_stopped &&
-+		!(p->port.rs485.flags & SER_RS485_RX_DURING_TX));
++	if (!IS_ENABLED(CONFIG_UBSAN_BOUNDS))
++		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++	else if (IS_ENABLED(CONFIG_UBSAN_TRAP) ||
++		 !IS_ENABLED(CONFIG_CC_HAS_SANITIZE_TRAP))
++		pr_expected_config(CONFIG_UBSAN_TRAP);
++	else
++		pr_expected_config(CONFIG_UBSAN_BOUNDS_TRAP);
 +}
 +
-+static void omap_8250_enable_rx(struct uart_8250_port *up)
-+{
-+	lockdep_assert_held_once(&up->port.lock);
-+	if (omap_8250_rx_blocked(up))
-+		return;
-+
-+	up->ier |= UART_IER_RLSI | UART_IER_RDI;
-+	serial_out(up, UART_IER, up->ier);
-+}
-+
- static int omap_8250_startup(struct uart_port *port)
- {
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 	struct omap8250_priv *priv = port->private_data;
- 	struct uart_8250_dma *dma = &priv->omap8250_dma;
-+	struct tty_struct *tty;
- 	int ret;
- 
- 	/* ISR and runtime PM need the uport; probe sets it only after registration */
-@@ -749,11 +777,21 @@ static int omap_8250_startup(struct uart_port *port)
- 		up->dma = NULL;
- 	}
- 
--	/* Synchronize UART_IER access against the console. */
-+	/* Hangup can clear TTY_THROTTLED without calling unthrottle(). */
-+	tty = tty_port_tty_get(&port->state->port);
- 	scoped_guard(uart_port_lock_irq, port) {
--		up->ier = UART_IER_RLSI | UART_IER_RDI;
-+		up->rx_stopped = false;
-+		up->rx_throttled = tty && tty_throttled(tty) &&
-+			((C_CRTSCTS(tty) && (port->status & UPSTAT_AUTORTS)) ||
-+			 (I_IXOFF(tty) && (port->status & UPSTAT_AUTOXOFF)));
-+		if (up->rx_throttled)
-+			port->status |= UPSTAT_SYNC_FIFO;
-+		else
-+			port->status &= ~UPSTAT_SYNC_FIFO;
-+		up->ier = omap_8250_rx_blocked(up) ? 0 : UART_IER_RLSI | UART_IER_RDI;
- 		serial_out(up, UART_IER, up->ier);
- 	}
-+	tty_kref_put(tty);
- 
- 	/* Enable module level wake up */
- 	priv->wer = OMAP_UART_WER_MOD_WKUP;
-@@ -797,6 +835,7 @@ static void omap_8250_shutdown(struct uart_port *port)
- 				up->dma->rx_running = 0;
- 		}
- 		up->ier = 0;
-+		port->status &= ~UPSTAT_SYNC_FIFO;
- 		serial_out(up, UART_IER, 0);
- 	}
- 
-@@ -821,29 +860,34 @@ static void omap_8250_shutdown(struct uart_port *port)
- 
- static void omap_8250_throttle(struct uart_port *port)
- {
--	struct omap8250_priv *priv = port->private_data;
-+	struct uart_8250_port *up = up_to_u8250p(port);
- 
--	guard(serial8250_rpm)(up_to_u8250p(port));
-+	guard(serial8250_rpm)(up);
- 	guard(uart_port_lock_irqsave)(port);
- 
--	port->ops->stop_rx(port);
--	priv->throttled = true;
-+	/* Pair unthrottle even if the flow control mode changes meanwhile. */
-+	port->status |= UPSTAT_SYNC_FIFO;
-+	up->rx_throttled = true;
-+	up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
-+	serial_out(up, UART_IER, up->ier);
+ /* Intentionally using unannotated flex array definition. */
+ struct array_bounds_flex_array {
+ 	int one;
+@@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
+ 	kfree(not_checked);
+ 	kfree(checked);
+ 	pr_err("FAIL: survived array bounds overflow!\n");
+-	if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+-		pr_expected_config(CONFIG_UBSAN_TRAP);
+-	else
+-		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++	pr_expected_bounds_config();
  }
  
- static void omap_8250_unthrottle(struct uart_port *port)
- {
--	struct omap8250_priv *priv = port->private_data;
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 
- 	guard(serial8250_rpm)(up);
- 	/* Synchronize UART_IER access against the console. */
- 	guard(uart_port_lock_irqsave)(port);
- 
--	priv->throttled = false;
-+	port->status &= ~UPSTAT_SYNC_FIFO;
-+	up->rx_throttled = false;
-+	if (omap_8250_rx_blocked(up))
-+		return;
-+	/* rx_dma() may mask RX again to wait for a pending completion. */
-+	omap_8250_enable_rx(up);
- 	if (up->dma)
- 		up->dma->rx_dma(up);
--	up->ier |= UART_IER_RLSI | UART_IER_RDI;
--	serial_out(up, UART_IER, up->ier);
- }
- 
- static int omap8250_rs485_config(struct uart_port *port,
-@@ -931,7 +975,6 @@ static int omap8250_rs485_config(struct uart_port *port,
- #ifdef CONFIG_SERIAL_8250_DMA
- static int omap_8250_rx_dma(struct uart_8250_port *p);
- 
--/* Must be called while priv->rx_dma_lock is held */
- static void __dma_rx_do_complete(struct uart_8250_port *p)
- {
- 	struct uart_8250_dma    *dma = p->dma;
-@@ -944,6 +987,8 @@ static void __dma_rx_do_complete(struct uart_8250_port *p)
- 	int			ret;
- 	u32			reg;
- 
-+	lockdep_assert_held_once(&p->port.lock);
-+
- 	if (!dma->rx_running)
- 		goto out;
- 
-@@ -999,7 +1044,7 @@ static void __dma_rx_complete(void *param)
- 
- 	/* Synchronize UART_IER access against the console. */
- 	guard(uart_port_lock_irqsave)(&p->port);
--	if (dma->shutting_down)
-+	if (dma->shutting_down || !dma->rx_running)
- 		return;
- 
- 	/*
-@@ -1011,11 +1056,7 @@ static void __dma_rx_complete(void *param)
- 		return;
- 
- 	__dma_rx_do_complete(p);
--	if (priv->throttled)
--		return;
--
--	p->ier |= UART_IER_RLSI | UART_IER_RDI;
--	serial_out(p, UART_IER, p->ier);
-+	omap_8250_enable_rx(p);
- 	if (!(priv->habit & UART_HAS_EFR2))
- 		omap_8250_rx_dma(p);
- }
-@@ -1025,15 +1066,12 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
- 	struct omap8250_priv	*priv = p->port.private_data;
- 	struct uart_8250_dma	*dma = p->dma;
- 	struct dma_tx_state     state;
--	unsigned long		flags;
- 	int ret;
- 
--	spin_lock_irqsave(&priv->rx_dma_lock, flags);
-+	lockdep_assert_held_once(&p->port.lock);
- 
--	if (!dma->rx_running) {
--		spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
-+	if (!dma->rx_running)
- 		return;
--	}
- 
- 	ret = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
- 	if (ret == DMA_IN_PROGRESS) {
-@@ -1042,29 +1080,26 @@ static void omap_8250_rx_dma_flush(struct uart_8250_port *p)
- 			priv->rx_dma_broken = true;
- 	}
- 	__dma_rx_do_complete(p);
--	spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
-+	if (!(priv->habit & UART_HAS_EFR2))
-+		omap_8250_enable_rx(p);
- }
- 
- static int omap_8250_rx_dma(struct uart_8250_port *p)
- {
- 	struct omap8250_priv		*priv = p->port.private_data;
- 	struct uart_8250_dma            *dma = p->dma;
--	int				err = 0;
- 	struct dma_async_tx_descriptor  *desc;
--	unsigned long			flags;
- 	u32				reg;
- 
- 	/* Port locked to synchronize UART_IER access against the console. */
- 	lockdep_assert_held_once(&p->port.lock);
- 
--	if (dma->shutting_down)
-+	if (omap_8250_rx_blocked(p))
- 		return 0;
- 
- 	if (priv->rx_dma_broken)
- 		return -EINVAL;
- 
--	spin_lock_irqsave(&priv->rx_dma_lock, flags);
--
- 	if (dma->rx_running) {
- 		enum dma_status state;
- 
-@@ -1077,16 +1112,14 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
- 			p->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
- 			serial_out(p, UART_IER, p->ier);
- 		}
--		goto out;
-+		return 0;
- 	}
- 
- 	desc = dmaengine_prep_slave_single(dma->rxchan, dma->rx_addr,
- 					   dma->rx_size, DMA_DEV_TO_MEM,
- 					   DMA_PREP_INTERRUPT | DMA_CTRL_ACK);
--	if (!desc) {
--		err = -EBUSY;
--		goto out;
--	}
-+	if (!desc)
-+		return -EBUSY;
- 
- 	dma->rx_running = 1;
- 	dmaengine_desc_set_callback(desc, __dma_rx_complete, NULL, p);
-@@ -1105,9 +1138,7 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
- 	}
- 
- 	dma_async_issue_pending(dma->rxchan);
--out:
--	spin_unlock_irqrestore(&priv->rx_dma_lock, flags);
--	return err;
-+	return 0;
- }
- 
- static int omap_8250_tx_dma(struct uart_8250_port *p);
-@@ -1288,8 +1319,7 @@ static void am654_8250_handle_rx_dma(struct uart_8250_port *up, u8 iir,
- 		omap_8250_rx_dma_flush(up);
- 		serial_in(up, UART_IIR);
- 		serial_out(up, UART_OMAP_EFR2, 0x0);
--		up->ier |= UART_IER_RLSI | UART_IER_RDI;
--		serial_out(up, UART_IER, up->ier);
-+		omap_8250_enable_rx(up);
- 	} else {
- 		am654_8250_handle_uart_errors(up, iir, status);
- 	}
-@@ -1525,8 +1555,7 @@ static int omap8250_probe(struct platform_device *pdev)
- 	priv->calc_latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
- 	cpu_latency_qos_add_request(&priv->pm_qos_request, priv->latency);
- 	INIT_WORK(&priv->qos_work, omap8250_uart_qos_work);
--
--	spin_lock_init(&priv->rx_dma_lock);
-+	INIT_DELAYED_WORK(&priv->suspend_retry_work, omap8250_retry_autosuspend);
- 
- 	platform_set_drvdata(pdev, priv);
- 
-@@ -1618,6 +1647,7 @@ static int omap8250_probe(struct platform_device *pdev)
- 
- 	return 0;
- err:
-+	disable_delayed_work_sync(&priv->suspend_retry_work);
- 	dev_pm_clear_wake_irq(&pdev->dev);
- 	pm_runtime_put_sync(&pdev->dev);
- 	flush_work(&priv->qos_work);
-@@ -1631,6 +1661,7 @@ static void omap8250_remove(struct platform_device *pdev)
- 	struct omap8250_priv *priv = platform_get_drvdata(pdev);
- 	int err;
- 
-+	disable_delayed_work_sync(&priv->suspend_retry_work);
- 	err = pm_runtime_resume_and_get(&pdev->dev);
- 	if (err)
- 		dev_err(&pdev->dev, "Failed to resume hardware\n");
-@@ -1772,25 +1803,30 @@ static int omap8250_soft_reset(struct device *dev)
- 		syss = uart_read(priv, UART_OMAP_SYSS);
- 	} while (--timeout && !(syss & OMAP_UART_SYSS_RESETDONE));
- 
--	if (!timeout) {
--		dev_err(dev, "timed out waiting for reset done\n");
--		return -ETIMEDOUT;
--	}
--
--	return 0;
-+	return timeout ? 0 : -ETIMEDOUT;
- }
- 
- static int omap8250_runtime_suspend(struct device *dev)
- {
- 	struct omap8250_priv *priv = dev_get_drvdata(dev);
- 	struct uart_8250_port *up = priv->uport;
-+	bool flush_rx = up && up->dma && up->dma->rxchan;
-+	unsigned long flags;
-+	int ret = 0;
-+
-+	/* A port-lock holder may be waiting for this PM transition. */
-+	if (flush_rx && !uart_port_trylock_irqsave(&up->port, &flags)) {
-+		/* With zero autosuspend delay, -EBUSY alone does not arm a retry. */
-+		if (pm_runtime_enabled(dev))
-+			queue_delayed_work(system_freezable_wq, &priv->suspend_retry_work, 1);
-+		return -EBUSY;
-+	}
- 
-+	/* RX completion must not rearm the channel between reset and flush. */
- 	if (priv->habit & UART_ERRATA_CLOCK_DISABLE) {
--		int ret;
--
- 		ret = omap8250_soft_reset(dev);
- 		if (ret)
--			return ret;
-+			goto out_unlock;
- 
- 		if (up) {
- 			/* Restore to UART mode after reset (for wakeup) */
-@@ -1800,9 +1836,20 @@ static int omap8250_runtime_suspend(struct device *dev)
- 		}
- 	}
- 
--	if (up && up->dma && up->dma->rxchan)
-+	if (flush_rx && up->dma->rx_running) {
- 		omap_8250_rx_dma_flush(up);
-+		/* The flush consumed the completion that would unmask RX. */
-+		omap_8250_enable_rx(up);
-+	}
-+out_unlock:
-+	if (flush_rx)
-+		uart_port_unlock_irqrestore(&up->port, flags);
-+	if (ret) {
-+		dev_err(dev, "timed out waiting for reset done\n");
-+		return ret;
-+	}
- 
-+	cancel_delayed_work(&priv->suspend_retry_work);
- 	priv->latency = PM_QOS_CPU_LATENCY_DEFAULT_VALUE;
- 	schedule_work(&priv->qos_work);
- 	atomic_set(&priv->active, 0);
-@@ -1815,6 +1862,8 @@ static int omap8250_runtime_resume(struct device *dev)
- 	struct omap8250_priv *priv = dev_get_drvdata(dev);
- 	struct uart_8250_port *up = priv->uport;
- 
-+	cancel_delayed_work(&priv->suspend_retry_work);
-+
- 	/* Did the hardware wake to a device IO interrupt before a wakeirq? */
- 	if (atomic_read(&priv->active))
- 		return 0;
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 6c16a7854907..40b831fd1d0c 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1311,7 +1311,7 @@ void serial8250_em485_stop_tx(struct uart_8250_port *p, bool toggle_ier)
- 	serial8250_out_MCR(p, mcr);
- 
- 	/* Idle reconfiguration sets RTS only; no TX disabled the receiver. */
--	if (toggle_ier && p->em485->tx_stopped)
-+	if (toggle_ier && (!p->em485 || p->em485->tx_stopped))
- 		return;
- 
- 	/*
-@@ -1333,7 +1333,8 @@ void serial8250_em485_stop_tx(struct uart_8250_port *p, bool toggle_ier)
- 			 */
- 			lockdep_assert_held_once(&p->port.lock);
- 
--			p->ier |= UART_IER_RLSI | UART_IER_RDI;
-+			if (!p->rx_stopped && !p->rx_throttled)
-+				p->ier |= UART_IER_RLSI | UART_IER_RDI;
- 			serial_port_out(&p->port, UART_IER, p->ier);
- 		}
- 	}
-@@ -2615,8 +2616,10 @@ static void serial8250_shutdown(struct uart_port *port)
- 	struct uart_8250_em485 *em485 = up->em485;
- 
- 	guard(serial8250_rpm)(up);
--	scoped_guard(uart_port_lock_irqsave, port)
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		up->rx_stopped = true;
- 		serial8250_quiesce_tx(up);
-+	}
- 
- 	if (em485) {
- 		/* tx_shutdown freezes active_timer until the final drain. */
-@@ -2628,6 +2631,8 @@ static void serial8250_shutdown(struct uart_port *port)
- 		port->shutdown(port);
+ struct lkdtm_cb_fam {
+@@ -502,10 +510,8 @@ static void lkdtm_FAM_BOUNDS(void)
+ 	if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
+ 		pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by\n",
+ 			lkdtm_kernel_info);
+-	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+-		pr_expected_config(CONFIG_UBSAN_TRAP);
  	else
- 		serial8250_do_shutdown(port);
-+	if (up->overrun_backoff_time_ms)
-+		cancel_delayed_work_sync(&up->overrun_backoff);
+-		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++		pr_expected_bounds_config();
+ }
  
- 	guard(uart_port_lock_irqsave)(port);
- 	serial8250_rpm_put_tx(up);
-diff --git a/include/linux/serial_8250.h b/include/linux/serial_8250.h
-index 9c0418436b37..585c39daf01b 100644
---- a/include/linux/serial_8250.h
-+++ b/include/linux/serial_8250.h
-@@ -134,6 +134,7 @@ struct uart_8250_port {
- 	unsigned char		cur_iotype;	/* Running I/O type */
- 	unsigned int		rpm_tx_active;
- 	bool			tx_shutdown;	/* TX stopped across shutdown */
-+	bool			rx_throttled;	/* Keep RX off on RS-485 turnaround */
- 	bool			rx_stopped;	/* Preserve an explicit stop_rx() request */
- 	unsigned char		canary;		/* non-zero during system sleep
- 						 *   if no_console_suspend
+ struct lkdtm_extra {
+@@ -577,10 +583,8 @@ static void lkdtm_PTR_BOUNDS(void)
+ 	if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
+ 		pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by_ptr\n",
+ 			lkdtm_kernel_info);
+-	else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
+-		pr_expected_config(CONFIG_UBSAN_TRAP);
+ 	else
+-		pr_expected_config(CONFIG_UBSAN_BOUNDS);
++		pr_expected_bounds_config();
+ }
+ 
+ static void lkdtm_CORRUPT_LIST_ADD(void)
+diff --git a/include/linux/ubsan.h b/include/linux/ubsan.h
+index 3ab8d38aedb8d..e0c787b226930 100644
+--- a/include/linux/ubsan.h
++++ b/include/linux/ubsan.h
+@@ -2,7 +2,7 @@
+ #ifndef _LINUX_UBSAN_H
+ #define _LINUX_UBSAN_H
+ 
+-#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
++#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
+ const char *report_ubsan_failure(u32 check_type);
+ #else
+ static inline const char *report_ubsan_failure(u32 check_type)
+diff --git a/kernel/configs/debug.config b/kernel/configs/debug.config
+index ac878669c1936..7ec68d2cfefed 100644
+--- a/kernel/configs/debug.config
++++ b/kernel/configs/debug.config
+@@ -27,7 +27,11 @@ CONFIG_SECTION_MISMATCH_WARN_ONLY=y
+ # Generic Kernel Debugging Instruments
+ #
+ # CONFIG_UBSAN_ALIGNMENT is not set
++# CONFIG_UBSAN_BOOL_TRAP is not set
++# CONFIG_UBSAN_BOUNDS_TRAP is not set
+ # CONFIG_UBSAN_DIV_ZERO is not set
++# CONFIG_UBSAN_ENUM_TRAP is not set
++# CONFIG_UBSAN_SHIFT_TRAP is not set
+ # CONFIG_UBSAN_TRAP is not set
+ CONFIG_DEBUG_FS=y
+ CONFIG_DEBUG_FS_ALLOW_ALL=y
+diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
+index 1ecaae7064d2a..d20084927943e 100644
+--- a/lib/Kconfig.ubsan
++++ b/lib/Kconfig.ubsan
+@@ -13,9 +13,16 @@ menuconfig UBSAN
+ 
+ if UBSAN
+ 
++config UBSAN_ANY_TRAP
++	bool
++	help
++	  Selected by UBSAN_TRAP and by the options that make a single
++	  Sanitizer trap, to build the code that reports which one failed.
++
+ config UBSAN_TRAP
+ 	bool "Abort on Sanitizer warnings (smaller kernel but less verbose)"
+ 	depends on !COMPILE_TEST
++	select UBSAN_ANY_TRAP
+ 	help
+ 	  Building kernels with Sanitizer features enabled tends to grow
+ 	  the kernel size by around 5%, due to adding all the debugging
+@@ -35,6 +42,16 @@ config UBSAN_TRAP
+ 	  out the details of a UBSAN violation. It makes the kernel log
+ 	  output less useful for bug reports.
+ 
++	  This option makes every enabled Sanitizer trap. To have only some
++	  of them trap, say N here and enable their own options, such as
++	  UBSAN_BOUNDS_TRAP. Those need Clang, or GCC 13 or later.
++
++config CC_HAS_SANITIZE_TRAP
++	def_bool $(cc-option,-fsanitize-trap=undefined)
++	help
++	  The -fsanitize-trap= option chooses which Sanitizers trap. GCC
++	  before version 13 can only make all of them trap, or none.
++
+ config CC_HAS_UBSAN_BOUNDS_STRICT
+ 	def_bool $(cc-option,-fsanitize=bounds-strict)
+ 	help
+@@ -78,13 +95,14 @@ config UBSAN_ARRAY_BOUNDS
+ 	  the correct options in Makefile.ubsan.
+ 
+ config UBSAN_LOCAL_BOUNDS
+-	def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
++	def_bool UBSAN_ARRAY_BOUNDS && (UBSAN_TRAP || UBSAN_BOUNDS_TRAP)
+ 	help
+ 	  This option enables Clang's -fsanitize=local-bounds which traps
+ 	  when an access through a pointer that is derived from an object
+ 	  of a statically-known size, where an added offset (which may not
+ 	  be known statically) is out-of-bounds. Since this option is
+-	  trap-only, it depends on CONFIG_UBSAN_TRAP.
++	  trap-only, it depends on CONFIG_UBSAN_TRAP or
++	  CONFIG_UBSAN_BOUNDS_TRAP.
+ 
+ config UBSAN_SHIFT
+ 	bool "Perform checking for bit-shift overflows"
+@@ -160,6 +178,51 @@ config UBSAN_ALIGNMENT
+ 	  Enabling this option on architectures that support unaligned
+ 	  accesses may produce a lot of false positives.
+ 
++if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
++
++config UBSAN_BOUNDS_TRAP
++	bool "Abort on out of bounds array indexes"
++	depends on UBSAN_BOUNDS
++	select UBSAN_ANY_TRAP
++	help
++	  Trap on an out of bounds array index, instead of warning and then
++	  performing the access. With Clang, this also enables
++	  UBSAN_LOCAL_BOUNDS. See UBSAN_TRAP for the trade-offs.
++
++config UBSAN_SHIFT_TRAP
++	bool "Abort on bit-shift overflows"
++	depends on UBSAN_SHIFT
++	select UBSAN_ANY_TRAP
++	help
++	  Trap on a bit-shift overflow, instead of warning. See UBSAN_TRAP
++	  for the trade-offs.
++
++config UBSAN_DIV_ZERO_TRAP
++	bool "Abort on integer divide-by-zero"
++	depends on UBSAN_DIV_ZERO
++	select UBSAN_ANY_TRAP
++	help
++	  Trap on an integer division by zero, instead of warning. See
++	  UBSAN_TRAP for the trade-offs.
++
++config UBSAN_BOOL_TRAP
++	bool "Abort on non-boolean values used as boolean"
++	depends on UBSAN_BOOL
++	select UBSAN_ANY_TRAP
++	help
++	  Trap on loading a boolean that is neither 0 nor 1, instead of
++	  warning. See UBSAN_TRAP for the trade-offs.
++
++config UBSAN_ENUM_TRAP
++	bool "Abort on out of bounds enum values"
++	depends on UBSAN_ENUM
++	select UBSAN_ANY_TRAP
++	help
++	  Trap on loading a value outside the range of its enum, instead of
++	  warning. See UBSAN_TRAP for the trade-offs.
++
++endif	# if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
++
+ config TEST_UBSAN
+ 	tristate "Module for testing for undefined behavior detection"
+ 	depends on m
+diff --git a/lib/ubsan.c b/lib/ubsan.c
+index 456e3dd8f4ea8..05bbc0ad795dc 100644
+--- a/lib/ubsan.c
++++ b/lib/ubsan.c
+@@ -19,7 +19,7 @@
+ 
+ #include "ubsan.h"
+ 
+-#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
++#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
+ /*
+  * Only include matches for UBSAN checks that are actually compiled in.
+  * The mappings of struct SanitizerKind (the -fsanitize=xxx args) to
+diff --git a/scripts/Makefile.ubsan b/scripts/Makefile.ubsan
+index 734a102e6b561..de8cdd69920ac 100644
+--- a/scripts/Makefile.ubsan
++++ b/scripts/Makefile.ubsan
+@@ -15,6 +15,13 @@ ubsan-cflags-$(CONFIG_UBSAN_BOOL)		+= -fsanitize=bool
+ ubsan-cflags-$(CONFIG_UBSAN_ENUM)		+= -fsanitize=enum
+ ubsan-cflags-$(CONFIG_UBSAN_TRAP)		+= $(CFLAGS_UBSAN_TRAP)
+ 
++# Without UBSAN_TRAP, each sanitizer can be made to trap on its own.
++ubsan-cflags-$(CONFIG_UBSAN_BOUNDS_TRAP)	+= -fsanitize-trap=bounds
++ubsan-cflags-$(CONFIG_UBSAN_SHIFT_TRAP)		+= -fsanitize-trap=shift
++ubsan-cflags-$(CONFIG_UBSAN_DIV_ZERO_TRAP)	+= -fsanitize-trap=integer-divide-by-zero
++ubsan-cflags-$(CONFIG_UBSAN_BOOL_TRAP)		+= -fsanitize-trap=bool
++ubsan-cflags-$(CONFIG_UBSAN_ENUM_TRAP)		+= -fsanitize-trap=enum
++
+ export CFLAGS_UBSAN := $(ubsan-cflags-y)
+ 
+ ubsan-integer-wrap-cflags-$(CONFIG_UBSAN_INTEGER_WRAP)     +=	\
 
--- 
-2.53.0
-
+base-commit: f9a8dc781b306222ea9e46d9128d067befdded7b
 
