@@ -2,147 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F569606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 18:02:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A504606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 19:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oRLqxJhl;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cEf4zQrd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WjFVXa50;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=akrx4J+R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=CqQMyGZJs2KnsmqlQfpD5r6+RgiQUMO6o3SaKwskCsI=; b=oRLqxJhlCsRauVLnV2zljxwlyS
-	L8j5UqnFy+x7O1eYhGDpqMTKXQop8sIt3Sa5RkwcE6mSKaM2OpETEeBupBMbPYNxd55qdgby8lmp5
-	aA86Zc4v8MbZVfSkubgKnQrhBkc/gbIk1R8R3WR40D4vOIuVNxy+wYs9FUBjNLJMmNp1ryMztssO0
-	QzT9FHSkDpADekBOnxAX2Z3NfySeTy+X1p0SBVYyQ0o7vWVZmdJwo2foSnKPF29XsRJsdxRDw/Vt3
-	D0SxbjSZq1gFRSUlO8E8b5n8ZCPRtBdMe7qlx0hmYCaITQoCe7+lWCqgstCjD+QuPkHLfyhvMt4n8
-	HIBILy1g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=TWSi5WgHEUaGkDjwgV62nrudfTZCIG5WHFxT/GM+7kA=; b=WjFVXa50LBvtqz
+	Rvg9OVIRlIFd/BNU4hemZz/CAtDtSAHk51YZcebihGfBH077pue54f9PiUlg7qDRFzNJ/dBggWkQR
+	UmtOY1W19y20Z6+Sx+XN2f5/mJA6fCqbHPpjueTT97kfsoixInRJlPVUY797CISm8LmLlwbUQt8mh
+	vdBdM6T2XTbiP0sGJogAUUFzZib/azO8qHJilnogBb+Mv13FQZnv1G6RI7ZZOi41DnMuU5Myiofwz
+	0WMjX4Ue2P48hK5oF4bmB63zM50AYQ5M/FMe5TxDCHgWMDeoe+wOePxP7vguoP/X8v8TGmpCHu3W2
+	0e5zkPOhfljWtg0VpB4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeylX-00000005DL0-3lTf;
-	Sat, 19 Dec 2026 18:02:43 +0000
-Received: from mail-southcentralusazolkn190130000.outbound.protection.outlook.com ([2a01:111:f403:d10e::] helo=SA9PR02CU001.outbound.protection.outlook.com)
+	id 1xezom-00000005GHI-38XW;
+	Sat, 19 Dec 2026 19:10:08 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeylQ-00000005DIY-3H2G
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 18:02:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Al8Vus81rTP3IhbPE+Df8YiFDBnTTN7S/5LurqIOQKWRRK5eS08RdiolJJeIcB63b+uIBkoEw2l9DXURbeANWax6hNZyi3HQ2U6sku57HSVWMZeEW/s23AmX/MP2KH9heEQ6TJJqfhutgIFJ5kreK48xxrB4Epgm/01kBcCpkgkMHjTgNnMBPv2BD7wtA7NVrAHwG3uSePLkFDxTkLxRERO5K3yxnMDLc0vWghXYCiUKl6oByNGKey2bIUQ0e2dkNnN6Qxf+I2BLCIWAtG/9i3E9+hhGEUgxcSi7lHDn08O+Jl5QVsucfKtJYryVj+H/EftffsVehArlVLXkfeyUUQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=CqQMyGZJs2KnsmqlQfpD5r6+RgiQUMO6o3SaKwskCsI=;
- b=I7vnvPnh4Uv/TC5Uh0iF7TltXNx1sIIQ1TFuw0pK9QHoacqolERCfc/T85mKLs6zgfVK1XhLPLwiOyZUeIazP31wgrrA+oFw4YMteP+M5u+rgoL9ovE9jlmUOra0NtzXN8uhW9UVNcAEKpoAn3kwyBKnoXchRenkIyzLq01lOA+1+1bJ7BHIzGhp30ufv9pO+zj8dMsQPEEI/7ymBm/e0oa8sNbjKfDZ2/IAb85mar3I800wB3rLs6JX3US5LTHDJFVBtbxUn8SDK0KkxTVOGwYz1UTdSWDJAunXXgiwzKW/JG9m5OX5MMpgREUEm03znBwusUEyBstrcumqoCEvZQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=CqQMyGZJs2KnsmqlQfpD5r6+RgiQUMO6o3SaKwskCsI=;
- b=cEf4zQrdahczJXwdm/R2g1YyrL9eo1XRNBKVkVW14mHjfXAgMxslMvf7TkPOisAClHzyM+xYaI7fsGCdpPhrGh0MSWTcnqNDdFDG+TaAMhAJU4pkYRhduTeMy6c7Tcty7otuH/ErEUyxvD/+r/tggk7PJGtQkqMiGlbtNGt5SxT8+Z3wlwaNQYtxYi70hy0S7BNJQjmd2yz809s5rrmSV/GLL16m3yoXUBHbjwnsR89xmDYI6wzLF5uKjITp/lULDx04NLnJWYXQYgvWIwfAuGkIFDMztdfcfRadLfnTfWwDjbAksFtbJ1OHClrKXii8nd9x/+SP6vdhm+LCTHJfcg==
-Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
- by SA3PR02MB9327.namprd02.prod.outlook.com (2603:10b6:806:31d::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sat, 19 Dec
- 2026 18:02:34 +0000
-Received: from MN2PR02MB6863.namprd02.prod.outlook.com
- ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
- ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0709.015; Sat, 19 Dec 2026
- 18:02:34 +0000
-From: Michael Kelley <mhklinux@outlook.com>
-To: Kameron Carr <kameroncarr@linux.microsoft.com>, Haiyang Zhang
-	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
-	<decui@microsoft.com>, Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
-	<will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, Mukesh R
-	<mrathor@linux.microsoft.com>
-CC: "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2 2/2] arm64: hyperv: Handle hypercall timeouts in CCA
- Realms
-Thread-Topic: [PATCH v2 2/2] arm64: hyperv: Handle hypercall timeouts in CCA
- Realms
-Thread-Index: AQHdjCJsr0bx2p+wmUiICLQRWISysLdkrfmA
-Date: Sat, 19 Dec 2026 18:02:34 +0000
-Message-ID: <MN2PR02MB6863EE77E5D8F8CEE5E65231D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
-References: <20261214-hv-rsi-hypercall-timeout-v2-0-872d382a3fe4@linux.microsoft.com>
- <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
-In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|SA3PR02MB9327:EE_
-x-ms-office365-filtering-correlation-id: 5121363f-3663-40f6-bcfb-08df5dfa4277
-x-microsoft-antispam: BCL:0;ARA:14566002|51005399006|16051099003|15080799012|8060799015|19110799012|13091999003|8062599012|31061999003|25010399006|24021099003|37011999003|41001999006|40105399003|440099028|3412199025|102099032;
-x-microsoft-antispam-message-info: =?us-ascii?Q?f5VZqacc9CrrUbrh+Md4pdbNbBl7u/bPGyBpjxSNqPEZNbLr4pjI1NFVH1O6?=
- =?us-ascii?Q?bbxVD3ugagMeqbkWRinnd2Nnq4HJlGlNAvVgDVx0izHdBxD3RfzNstbTFyce?=
- =?us-ascii?Q?yk1goVXp097dqsFfP4XEG7SX0a3DAnTSvRg7yQPI+v5/CpWObCZdpbPK8AP3?=
- =?us-ascii?Q?MxB6W3uDa7OVFJ/fMMlDb11TrfnW08vRV8q9cgD42tTPLUTzE1noT1z9qlwS?=
- =?us-ascii?Q?uwb14uDeF+5yrAwyypiigUkKznP08X/PSiYmQthbN5UchTWm+4WofUk5eUZW?=
- =?us-ascii?Q?qhRjwjbNaL2y21tPuOeKgql8asi6W0wenciAo8Tn1VUxxm1PTpCnafTGx+ny?=
- =?us-ascii?Q?vNl3PfddU1jgt3gB5gbnkOY3uc4lcS59BKqRMEBB4CxbsQYn2uYEgJN5LHGS?=
- =?us-ascii?Q?5Ai8s31mYI9lgtEVFStN57yF8mTFaeJgtjvjm5ACiLIzCmS7tXq8as5LFwxQ?=
- =?us-ascii?Q?G05VOE/4+IL5qOto3TZq01VpBoU6eyeZhkFaTyTIp/nOIiqtD1VmzLMrbSd9?=
- =?us-ascii?Q?xjbjfX9/fGCyW+i1YFJgLXqg+NRf4kVVBf+oFccPsSNM9VIHrIK6VZx3BRGt?=
- =?us-ascii?Q?xCf4QiIEYT/Ja+PiuyjEL95eDxZuxsYxR9iYKzJuEaXVAZeK4LkLMgAgDEMF?=
- =?us-ascii?Q?iIS8DG5UptYWson9ZUSQKx2tgo3BCaKt/GwXLyH2AUiFCCrELCXY0QnBfn/v?=
- =?us-ascii?Q?SzgDRFRiitgNHYGepzVfNfnyP+s+CwoouR5kztbd8fgk6Uv8qf0lnmtd/glI?=
- =?us-ascii?Q?v08ieamdDjSditgJEz98hFUNNQjpAQ1O+EzqZfMtLWHDVUGuKYWEAzn0nFj/?=
- =?us-ascii?Q?DwTrdmupMD40odRRleoQ2ueQdvY0bkKSmCrYLDvCKF7uV4MAO1Ntb7uFzX3J?=
- =?us-ascii?Q?ZSV8je4/ZKZeb8qFz8WlNwH98ZWhTCLkMFDREc7xGhTs0LZQxncoRtKa+PQu?=
- =?us-ascii?Q?kp+z8auqdw+4L90k+Psv8UpmzKbvrYGAbAok9niMe2YBye6IYonN5dLZnkXX?=
- =?us-ascii?Q?ojlnjg7s6DRnfyGFZCL0932P9TP4jZMv3uPqJZ326/pcloYOC9v19OEjfARj?=
- =?us-ascii?Q?iGKcg/Cs?=
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?xgYY/F+eCF6g58ZBEjDEOSwmqKJzgyHC1wsFBiRXRRoU8gz6SjX5ocjSciLl?=
- =?us-ascii?Q?898pgJC0jI25WI4XXovcf2KMdh5DaSLaEBi2twGwJ7Gjs5hXo8gnwobYmIwT?=
- =?us-ascii?Q?WOlKbZOgWepFyEJ74TUam1a8XF3z6p93uxmXb0ujFdN2p3MnLDCBUbFj6mZB?=
- =?us-ascii?Q?S9GPQ4X8BkeuHgylUAS5sc6I7Psur39blsJwiDsfTVZ5mBQpoKqNXokGaGZs?=
- =?us-ascii?Q?l17dfr3zjJEMGcZ3FoPAFul3m755yXje9YqPtyrmK34g1hAbBx2Z2Q+o30lh?=
- =?us-ascii?Q?SzU4XTMYdEwMMyekEq3bRJKg3dNPz/onJHX52vN7F2IMGfKiYHajPH6W6J9O?=
- =?us-ascii?Q?9w12vlsr39AHYru1ws2IK1SwfEecKs8vObjCeLLaSFDCYY38wQZdVAZfBj9N?=
- =?us-ascii?Q?DiFw9+eAoaybe+cduhWD+FxkD4Aoo3sVVRCCkPofnMR5aaoLMcwAE3UyaizD?=
- =?us-ascii?Q?PcCg9BJ8QNeKvp4bnfvA7SrWZiC9MCiKJA1c29zk/fksNbZoiHyON2RhPlNv?=
- =?us-ascii?Q?WxrgoUrvEDbPpKYB0RxzS45500RwHkA92PAc9tptVMRECU1wajlzpUzEJR6Q?=
- =?us-ascii?Q?v+bJ/aBklmsAILzb8ZeNGCV0JT2Wsu6cUzPkXdEK53uR40wwzVpzXs5CdbsS?=
- =?us-ascii?Q?Vqj0hTvhZM4bRaspRWMvhANHXGmIu3r+yIgVFkEYvyPywi1w/jAFjiDDg0WU?=
- =?us-ascii?Q?veMu6g3gKVTdsBCZlzLRFJ4zyVr1h/9dm9k5bfLUT7Qd1xmpBMJ8rKp8eJNB?=
- =?us-ascii?Q?bscY5lvp0xNrGWVtGXNlGj/ojisws8fI9oj5mKG33a9VQb7RBuGYzTCJmQXS?=
- =?us-ascii?Q?gPGLg831sL3MQS2kmVtMQGjBPrPawpYYIbDf8DPCKGY6BSKS+RH1/IIlg+9Z?=
- =?us-ascii?Q?QgLmiBwe1wnWCEjXGY/yvhpSJ/PTYZBYeVcvISJtf7ZoUysiTf5x5QqCk+0L?=
- =?us-ascii?Q?y1v5JTovFYdaGIbkYQ7pzrvkGbVLYZBFA8Afc51NdDmI2NiG4QRzd4VwWZhq?=
- =?us-ascii?Q?pDgygi5ILQfNWCGbnK0o5V78FZw0iSREw2L7TJxSGQanCOmJevo61Z8r3dHg?=
- =?us-ascii?Q?LkU5TqRgq8PtCNADiOfRyMzS5qfzasK9UtCPRo3qyhMtMuDdF5NVA+4fOI8F?=
- =?us-ascii?Q?54zLeh2pQZH8Zy2tWx4YwLkAwcLkeLMpUy1uf2pOdcpeFLJp/695cF23mWP5?=
- =?us-ascii?Q?k3QrDTLK7PjBueKwYrBscJGBRr/CuEoPep6+w1/gtfVgPImUB8Sqh1OaBkOG?=
- =?us-ascii?Q?SUT7gkL8S3PYuk1lOCE2xsJ3KxwCSipMvs8YNJgKPaZwcOFctqpL7ns2MlOA?=
- =?us-ascii?Q?iStyViFpdyjMkeA4RJL5TE4Cs4tAAYWzTvy9gWh3LTCKyMywESFYKGOG18VM?=
- =?us-ascii?Q?KL4S2Q4=3D?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	id 1xezok-00000005GH5-45w1;
+	Sat, 19 Dec 2026 19:10:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1E5CD416A7;
+	Sat, 19 Dec 2026 19:10:06 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F39971F000DA;
+	Sat, 19 Dec 2026 19:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797707406;
+	bh=TWSi5WgHEUaGkDjwgV62nrudfTZCIG5WHFxT/GM+7kA=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=akrx4J+RYVWbHDbTJJkIGAFrdZ+9D21lGmZ7x9ayQIYuonDxyyOeiLCc4lNynCt3M
+	 C4KJncwKdjLse6dt5kRYQAIJuOR+FLwmM8E5h5fXaaANrkaX896JhR/HVWLY0A352x
+	 cLTHdnrkA7C2Lci/HhKtOfkmIbXsQYTxr1jr+uNWaNwVyxg6Ys6Equm9vKlqJkDbiS
+	 M7nMYDfg5Tbje5ogiWEKgy3S3RswtfpwuSl8A4YwaroQLlgW9+bX1YUR0XgiCLoM1P
+	 xDNVpGAJ/36PfQH9JKyFpZKc/GjRKUoLfbCo2+aEHit0mn22RAlN7y6gzGY43K6z8Y
+	 gwutD/VXtm9XA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9D1139D0C3A;
+	Sat, 19 Dec 2026 19:10:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5121363f-3663-40f6-bcfb-08df5dfa4277
-X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 18:02:34.7655
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR02MB9327
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_100236_820197_AAF4A0B4 
-X-CRM114-Status: GOOD (  23.95  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179770740476.2441635.1640233862733791018.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 19:10:04 +0000
+References: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+In-Reply-To: <20261215-rk-dwmac-shutdown-v4-1-4e05195c1c07@flipper.net>
+To: Alexey Charkov <alchark@flipper.net>
+Cc: heiko@sntech.de, maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ roger.chen@rock-chips.com, linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com, stable@vger.kernel.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,95 +72,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Kameron Carr <kameroncarr@linux.microsoft.com> Sent: Monday, December=
- 14, 2026 3:25 PM
->=20
-> Typically when a hypercall runs for too long, Hyper-V returns to the
-> guest without advancing the guest's program counter. The guest
-> re-executes the hypercall after handling any pending interrupts, and the
-> hypercall continues where it left off.
->=20
-> This is not possible in CoCo VMs, where Hyper-V cannot control the
-> guest's program counter. Hyper-V instead returns HV_STATUS_TIMEOUT, and
-> the guest must reissue the hypercall. Currently, hv_rsi_host_call()
-> returns the timeout to its caller as an error which could result in a
-> BUG_ON(), etc.
->=20
-> Make hv_rsi_host_call() implement the same timeout handling logic as TDX
-> and SEV-SNP hypercalls. Interrupts must be disabled, because the caller
-> is using the CPU's rsi_host_call structure.
->=20
-> Suggested-by: Michael Kelley <mhklinux@outlook.com>
-> Suggested-by: Mukesh R <mrathor@linux.microsoft.com>
-> Signed-off-by: Kameron Carr <kameroncarr@linux.microsoft.com>
+Hello:
 
-As discussed with Mukesh's patches, I don't think the Sashiko issue
-with looping with interrupts disabled needs attention. The Sashiko
-issue about whether gprs[2] and larger must be refreshed in the
-timeout loop is really a question to ask the Hyper-V team. My
-guess is that not doing the refresh (as you have in this patch)
-works fine.
+This patch was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
+On Tue, 15 Dec 2026 16:32:26 +0400 you wrote:
+> Stop the DMA on shutdown, so that it no longer writes to memory once
+> kexec hands that memory to the next kernel. The Rockchip glue driver has
+> no .shutdown callback and nothing else on the platform bus stops the
+> controller: received frames otherwise keep landing in buffers the old
+> kernel had posted, until the next kernel probes the device and resets
+> it. Put the shutdown logic in the stmmac core, behind a platform
+> wrapper, so that the other glue drivers can adopt it as they get tested.
+> 
+> [...]
 
-> ---
->  arch/arm64/hyperv/hv_core.c | 25 ++++++++++++++++++++++---
->  1 file changed, 22 insertions(+), 3 deletions(-)
->=20
-> diff --git a/arch/arm64/hyperv/hv_core.c b/arch/arm64/hyperv/hv_core.c
-> index b8eff75..f041a2f 100644
-> --- a/arch/arm64/hyperv/hv_core.c
-> +++ b/arch/arm64/hyperv/hv_core.c
-> @@ -29,16 +29,35 @@
->   * Must be called with interrupts disabled, so that @hostcall cannot be
->   * reused by an interrupt handler on this CPU.
->   *
-> + * Hyper-V may return HV_STATUS_TIMEOUT, then the hypercall must be
-> + * reissued.
-> + *
->   * Return: the hypercall status
->   */
->  static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
->  {
-> +	u64 control =3D hostcall->gprs[1];
-> +	u64 status;
-> +
->  	lockdep_assert_irqs_disabled();
->=20
-> -	if (rsi_host_call(virt_to_phys(hostcall)) !=3D RSI_SUCCESS)
-> -		return HV_STATUS_INVALID_HYPERCALL_INPUT;
-> +	for (;;) {
-> +		if (rsi_host_call(virt_to_phys(hostcall)) !=3D RSI_SUCCESS)
-> +			return HV_STATUS_INVALID_HYPERCALL_INPUT;
->=20
-> -	return hostcall->gprs[0];
-> +		status =3D hostcall->gprs[0];
-> +		if (!hv_result_timeout(status))
-> +			return status;
-> +
-> +		if (hv_repcount(control)) {
-> +			control &=3D ~HV_HYPERCALL_REP_START_MASK;
-> +			control |=3D (u64)hv_repcomp(status) <<
-> +				   HV_HYPERCALL_REP_START_OFFSET;
-> +		}
-> +
-> +		hostcall->gprs[0] =3D HV_FUNC_ID;
-> +		hostcall->gprs[1] =3D control;
-> +	}
->  }
->=20
->  /*
->=20
-> --
-> 2.45.4
->=20
+Here is the summary with links:
+  - [net,v4] net: stmmac: dwmac-rk: Stop the DMA on shutdown
+    https://git.kernel.org/netdev/net/c/cad0165f760f
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
 
