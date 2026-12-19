@@ -2,83 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A918A606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 00:06:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55ACB606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 00:12:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bowPSu66;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LiANH9JI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wOlIBzFG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iYXfTV45
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=; b=bowPSu66K6Xbb2EpZdixIorWYB
-	V/DZqP8dLrf0KEuC97lIYktjGYPpFyDUQchEx8JeuYiPio1rQ+jjvENoEBA9lWvvMJ8HizD8fcs7g
-	aTm5GEnP666rMhfeD2dsrLCnUPxeRxfFTB90EJGWSWsHI/Szvn/XAx5G1UacqoHliECR59N69OB0S
-	WywnCBjg0WkGXcWV/PD2TMCC+1ctwDiv7CTUAZGd66tJWHelSl1YBDVzS66nm6o2awYG+kSEPZXgn
-	KhNci2eisAyImxw1NgoUn/Pk3e3wQ2IdzD7O2+CODx95NNDMyzqb6Y4gHVxKjfxnH4fZvUr2gX/1f
-	lUrD9CKg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=; b=wOlIBzFG/37THh
+	ev14HsKSTkTkz2mlrfy6hZqXWZOKABnCVWtqyAgQULAvhrzUKf8YgD72UWU3+E3iQYmcNqgDbggAV
+	2qxc2bJeOrQ8SiBps1rg+EJ7zvqMmt/LXvPmkXjNXKY0VmYdGce9oJv8D/eb2QZOVRKAHn5Zj+c01
+	BjAxw1tg0yE9IMbBydEbd7o0Cvhw6vpiPwkWbbOO1o829vgTzKaLIBRTQAqS5qh19UTBWum+VFl9n
+	Jd3osa+yYKxjYvwwCF+BfQKyxFKqvAMUZBYuMWHiWMNtb1+Zsues4DsNEzkr/JTv2e1vbQKKETdOc
+	WQOBIlxnFI7IQgl+WfNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xehxl-00000003ngN-0B6G;
-	Sat, 19 Dec 2026 00:06:13 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xei3G-00000003o0t-2sGO;
+	Sat, 19 Dec 2026 00:11:54 +0000
+Received: from mail-qt1-x82e.google.com ([2607:f8b0:4864:20::82e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xehxj-00000003ngH-2qC8
+	id 1xei3D-00000003o08-2d71
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 00:06:11 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C614A41152;
-	Sat, 19 Dec 2026 00:06:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 17FC41F000D9;
-	Sat, 19 Dec 2026 00:06:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797638770;
-	bh=KI/2B1uQ5a4134z0TfmhQQajP92Eo2VNQXFeCYYx/vU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LiANH9JInQpMmxEVQ+FkOsTphZWBSzxf+QKtMpGVfyCkcouGayEKrX3VVZl/08Aop
-	 MGTifJkODORG5GgjeO5hggwn59an1QKc/+FQvSgIVaSgsywADa7VEdYZ5wEpnXWtpD
-	 JVMd15rkxMuVXv/X2F52PnFf07WU5e6zOjgvHrhxYZ6TYIzP8h7Jon+dGqOHSgadIy
-	 1CSfkQCk5TmzTbLsRefZ4cEcYVYXiYRVebBfNaA5T/321vBV6s4Ulq0aH535asGdMl
-	 PMATWBA83Bk5lI4NdGLCeRFJH7GHG/yYNejwQ4/UKnPwndF/k71hkjQTs3fhkVBBgU
-	 qtS3+d73CL2Qg==
-Date: Fri, 18 Dec 2026 17:06:02 -0700
-From: Nathan Chancellor <nathan@kernel.org>
-To: Kees Cook <kees@kernel.org>
-Cc: Marco Elver <elver@google.com>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Mostafa Saleh <smostafa@google.com>,
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev,
-	linux-hardening@vger.kernel.org, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Andrey Konovalov <andreyknvl@gmail.com>,
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com,
-	linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH] ubsan: Allow sanitizers to warn when UBSAN_TRAP is
- enabled
-Message-ID: <20261219000602.GB1622007@ax162>
-References: <20261217110524.2799846-1-kees@kernel.org>
+	Sat, 19 Dec 2026 00:11:53 +0000
+Received: by mail-qt1-x82e.google.com with SMTP id d75a77b69052e-55fd54d5d91so22378891cf.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:11:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797639110; x=1798243910; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+        b=iYXfTV45nvi51faj3Ev/cPqiJfqYHc7GIqaxoFWcy4bz7Rj1sI51ucCG9mvlhA0cx5
+         KJg/yh9KTmuK1/lj3u1sPwDNvd7MZgc/ccTAdFxHbh4aelI0VItGsMMt8YekCrQEAfCj
+         Bi6mFW74tl2pF18ndOZ2xcNBiiJCjJahMjuuCMUy7DoFcdSXyJOwCitHoQ72t+noD4xv
+         4Je60thiW5xFk7XK6gXCZqlTsqvgQPFxAYkULPpSec3JFQ0nOZy+/Gsm3XCmNQMBXPjR
+         GVQrP8DsFLtLU9KHJjPabKIvi2bn8kkXzFrYXrS3kCgUxCT/TOTuiflhoV2/Lf2qRSz9
+         BznQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797639110; x=1798243910;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
+        b=mOSWn4qegCf+ZhhmrCOJhJYJcVC0m5avbHTiFODlH0/dN0VQ1hoPYxrQcY77yNGmB6
+         FAcdPvWSGqtSnb+/SxDH4FPxPQ0UeN4MY1dMj7iW59XBqBAs7WUOtkjojwsK+y1DuQmp
+         Mln3X64j4/lj4eZ8RG37fS4Hy46Z6L7zFtoBzp/DY98nRwnWGB1LK2aFEeR/x087Xvig
+         Ee1ILM82BGmpCEmlgEvNrQzsXvgIBSUM026hdSW+vVOZ9OdUxoMfdTGgjh1R7KRSmZ5+
+         /DxktRhsbkNpA+lC9YtLZ7gsW9WyaDqcs5RufKckxvoIbe1uPWDHzOWjwuPl5fiVWZt7
+         4+Zw==
+X-Forwarded-Encrypted: i=1; AL+hErHusQzM2Iz9FNXExQ1EKDFbDsngX4cpyixaF7MiQrBJ2npkO+WfbdgfisfAcnl7H+l+WbJX9l+33ZT9Pcw2U5yI@lists.infradead.org
+X-Gm-Message-State: AB4q+uHrO4NjTeaLMxzZiwbrD37faVVVf72aXC7Ys6Rm49wtZU1NwnzK
+	utqmjAVaDjPMzZChbzDuS/raIDFznrrDU0w+J4fU0hVyTehg+0xDREK5
+X-Gm-Gg: AZFdTZfKY9nmImwJSooazVTx37Tp5adWj99EVNTnnxCB1PF2PVFhHIALQUaZVmn/0nZ
+	qGvnogMWjlgppLXSmOvcXfMArnIyBwGkUabfn49UcyUaGovdXqPI7DF8Oy+0kUIY4i+OXciPRqq
+	P0D5y9xf8durqWO8VmBPASQDWsB7V/ec13Y00hsCeoIFiquxy8X6+WVnaG00wX8IBDJNZSmkG/p
+	+CKaCPMgJ0dQprL3Fv5TTsJ2iYuaR6+/Ig047AMJ90vS+DR80Bdk4bNk0p3xnwWQ0LUz+AcZWtc
+	7jhxsNYzoJ0ubIEuUrBvqR1Dh/8t21lj3MbLzn4HXo8OtJZvL9BfPRJ3iPkVDIsPsamMmGcdWtW
+	btLckxsSgSTB4U0LKkfvvdw4daWMaETcDANneSj0ljmbBQcc3LrOlJH4sNPrmZYIyBqKhSMqdvB
+	honAcAWckPaBxBDGGwczeGMGUJ7epgHg1ia2nMOcF0Yy6D3SPY7LzD/Ur04kvqc+zuqJsulkCuW
+	2zIHE9SqE9bINdbotBi2wm9/REoxQHyhiKJ+MVy2u56Ru1C/NadL2EOfScAoCMZtPASKM1yHYQ3
+	0ugRdNGQKzKPareV1hVH3HdayQKngwtVbpAT1uRWjlr0W/hvL0Cp9wwEcR27B41dNUALw/PkYZu
+	ytjv9WRkmVoxigSK8hrpXai0FjmjuX5I1sjtTfTo5q2PM9IASZDAtiYiaCyUXqbqm4igd39aEPg
+	etSoppG6+MJpojTg4qdERAI20pNKmVivHifwhu2zPJ
+X-Received: by 2002:a05:622a:1390:b0:560:3c3e:3453 with SMTP id d75a77b69052e-5606a63cb90mr4014641cf.72.1797639109689;
+        Fri, 18 Dec 2026 16:11:49 -0800 (PST)
+Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66bfb4sm1444861cf.19.2026.12.18.16.11.47
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 18 Dec 2026 16:11:48 -0800 (PST)
+Message-ID: <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
+Date: Fri, 18 Dec 2026 19:11:47 -0500
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261217110524.2799846-1-kees@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto
+ Pad 2026 (sycamore)
+To: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
+ <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck
+ <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
+ <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ linux-watchdog@vger.kernel.org
+References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
+ <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
+Content-Language: en-US
+From: Haipeng Lin <jimmie.lin@gmail.com>
+In-Reply-To: <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_161151_689460_AA056E3C 
+X-CRM114-Status: GOOD (  22.40  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,85 +115,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Kees,
+Hi,
 
-On Fri, Dec 18, 2026 at 10:13:01AM -0800, Kees Cook wrote:
-> UBSAN_TRAP applies to every enabled sanitizer. A kernel that wants
-> out-of-bounds array accesses to trap therefore has to either trap on
-> every other sanitizer too, or give up their warnings by disabling them.
-> Bit-shift overflows, for example, are often harmless, but are still
-> worth knowing about.
+On 12/18/26 2:52 AM, Roman Vivchar wrote:
+> Hi,
+> 
+> On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
+> 
+...
+> ...
+> 
+>> Bootloader notes:
+>> Lenovo's build of MediaTek LK refuses to boot unless the DTB provides
+>> certain nodes it expects (SCP, VCP, empty emicen/emimpu/emiisu nodes,
+>> and /product_region). Because those do not describe mainline kernel
+>> hardware, they are kept out of this series and merged at test time with
+>> fdtoverlay [4], alongside a minimal placeholder dtbo overlay for LK's
+>> dtbo partition (details in [5]).
+> 
+> If you want to stop LK from polluting dtb (with, say, their downstream
+> properties or android cmdline parameters) you can replace it or shim
+> with uniLoader or U-Boot. It should provide better experience than dtbo.
 
-I am just curious, is this something that people have actually
-requested? I find the position a little odd but I guess I can see the
-value in being able to treat some sanitizers as errors and others as
-warnings.
+Thanks for the tip!
 
-I wonder if it would be better/more intuitive to add separate trapping
-symbols than ones that downgrade to warning. As it stands, this is sort
-of the equivalent of
+> 
+>> Testing:
+>> This tablet has no accessible UART and the minimal series has no USB or
+>> display, so the series was tested headless with a small initramfs that
+>> checks at 50 s uptime that:
+>> - all 8 CPUs are online;
+>> - systimer is the broadcast timer;
+>> - both clusters enter the PSCI idle states;
+>> - cpufreq exposes both cluster policies;
+>> - mtk-wdt is bound;
+>> - both PMUs are registered;
+>> - sysfs cache topology matches the DT.
+>> Then it reboots the (originally Android) tablet into fastboot at 70 s
+>> on pass, or later on failure. It was observed that the tablet rebooted
+>> into fastboot at 70 s confirming all checks passed (and mtk-wdt was
+>> correct or the watchdog set up by LK would have restarted the device at
+>> ~31 s).
+> 
+> That's an interesting way to test things. I wonder if simplefb works
+> for this (unless you have a command mode panel).
+[...]
 
-  -Wall -Werror -Wno-error=... -Wno-error=...
+Thanks for the suggestion. The panel is in video mode so simplefb does
+work, but needs a non-upstreamable patch. LK reserves the framebuffer
+as an ordinary reserved-memory region that arm64 refuses to ioremap(),
+and LK halts if the DTB adds a nomap reserved-memory node overlapping
+its own. So there's a hack early-boot patch to read the range LK passes
+in /chosen (atag,videolfb-*) and mark it no-map before the linear map 
+is built. All of this is of course not needed when there's a display
+driver but that will come as a later series.
 
-to default to errors but turn certain diagnostics back into warnings,
-which seems like a riskier/less maintainable scheme vs.
+The interesting "headless" way to test probably is a remnant from my
+frustration where LK kept halting until a specific set of things were
+in the DTB and so on, so I asked a LLM work it overnight autonomously
+by booting blind and catching the device at preloader to read the LK 
+logs, and flash a new boot image to keep trying.
 
-  -Wall -Werror=... -Werror=...
+In hindsight, many of these quirks probably were already known, just
+not to me :-)
 
-Because then you could just recommend people turn on
-CONFIG_UBSAN_BOUNDS_TRAP than having to turn on CONFIG_UBSAN_TRAP then
-enable all the other WARN options for whatever other sanitizers they
-have enabled. I see it more like the global CONFIG_WERROR vs.
-CONFIG_DRM_WERROR. CONFIG_DRM_I915_WERROR, CONFIG_DRM_AMDGPU_WERROR,
-etc.
+Best regards,
+Haipeng
 
-If that does not work for some reason, it should probably be called out
-somewhere.
-
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..c36bd64d11687 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -35,6 +35,14 @@ config UBSAN_TRAP
->  	  out the details of a UBSAN violation. It makes the kernel log
->  	  output less useful for bug reports.
->  
-> +	  Sanitizers that should only warn can be chosen one by one with
-> +	  their UBSAN_*_WARN options.
-> +
-> +config UBSAN_WARN
-> +	def_bool !UBSAN_TRAP
-> +	help
-> +	  At least one sanitizer warns instead of trapping.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->  	def_bool $(cc-option,-fsanitize=bounds-strict)
->  	help
-> @@ -65,6 +73,16 @@ config UBSAN_BOUNDS
->  	  to the {str,mem}*cpy() family of functions (that is addressed
->  	  by CONFIG_FORTIFY_SOURCE).
->  
-> +config UBSAN_BOUNDS_WARN
-> +	bool "Warn about array index overflows instead of trapping"
-> +	depends on UBSAN_BOUNDS && UBSAN_TRAP
-
-All of the WARN symbols depend on UBSAN_TRAP. Placing them under an
-
-  if UBSAN_TRAP
-  ...
-  endif
-
-section would help clean that up, although I do realize that would
-change the order of the items (but maybe that's still okay?)
-
--- 
-Cheers,
-Nathan
 
