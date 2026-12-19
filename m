@@ -2,113 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC5AD606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 06:30:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B413606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 07:02:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z9bGogG1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JMjexmqG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N2JAesxg;
+	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=P8li8ZUG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=c99mots2W1qtYbjGRXISztXQgoebVEHpwWAJ7j05UhE=; b=Z9bGogG1sjiKHfLVIMB7Hba6Bu
-	B4Kovi9PlBc15P+UCkGSvT4AV13Sz0oFHixYrZB92z3G1iEcSJ0JTFLJmXMc6bHY7KGVfJuxoQUHl
-	g5cG2/35R3y5KAwvTwbMSZlG51D5ZpodFHS7TxmxGnAAr4tK7+ZWOJI6NrJwAjb0nMK6bxJnfOfTJ
-	m+FKM/cMPa1y6tcmU7zvIzJnfmxG9Y349iCHLrg+zuaY/v9Wkxkzem4cI4DgM3FAe+cHSrrBvgjMb
-	FhvuA/9GbjYfLhqkcEf0erT2u88EmtXYcRw7arjQK9vTNt/Iqkaz+bM8rL3Gzo69EqECAoos49OAs
-	eJII21kQ==;
+	bh=cJoAK3gtbljnXNixdnju+Famhdxkq1tRwN71AAD+Qtk=; b=N2JAesxgwRHP+wgUmY1r+eb5fw
+	zViRdY4uH4s7dKIMWPVpZG0e08YL3cYt7AuLBagDR+WQZEYCzs6UlJGjrp+p8wfBIvGvHeWo2XGXS
+	V/dTiy2uGN74XYsDE5+cQmuYDukogDF6M6HGsj0wLRYUV251BQWZVyltgLGjQ/CQ0drj7WvpuddlH
+	BRkZ7cvrHIPRuZfiJvenUvtnYBqJQtz8uT9y1zW5YTeB4Sv1Mxk0VVqH9WtDZKITfMaHaKBg28kT9
+	FxX/FVBM8D+ZGqhYrtiwWz4K12oZY8yoIINS9eTCy8TDwHZ91HRrS3bK1Wm7aVvh4Xy8CvqeQ65Jn
+	nV6zTizA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xenx4-00000004Dg6-0oz0;
-	Sat, 19 Dec 2026 06:29:54 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeoSF-00000004Fvv-1rZ2;
+	Sat, 19 Dec 2026 07:02:07 +0000
+Received: from mail-pf1-x42a.google.com ([2607:f8b0:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xenx1-00000004Dfi-17ix;
-	Sat, 19 Dec 2026 06:29:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 67A8360F9E;
-	Sat, 19 Dec 2026 06:29:50 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797661790;
-	b=jKkMcpRVfw/zC4fTcQMC7ZhlzX2j0u1/Ie32KhaXxfTk/j1BWq0cSl9BeWkxS4fM9fM9
-	 LvjC4a55UkN6MAaaALXVnBmDN9vtj9DhOQUsJn11t9yBo+N0kqHEqBTTMKs3NmGL3rbIm
-	 Y25r1u5wMGzyXkIIPgjy0SyI1SyGk3Ly6S4JJTW0xtIOK1YjwdhN1k1HMLt6gZSJ0Lhmc
-	 yodIeZW5DCRsemDZoWzW1SAvrHrIx0vucbyus5EyF87VqWVkF/519x3PQv9I7w042d+X7
-	 gBo92W/yxtvRFTPYmkUEmo5pwuB/NCldbcPf7QfvJ6wBYAnhAz3piY6245h4+YPaIkw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797661790;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=c99mots2W1qtYbjGRXISztXQgoebVEHpwWAJ7j05UhE=;
-	b=uLvCs/LY4cEwTIawyAfzVDP3QK52mfTuyEORwsM1wVlQ89ebKfU3F/AvmbSzn182sMt7
-	 q4SL2BaFZKCUAI5zsK9K5x1HPeuxHMjs+1TqyiP6ioMusaj81sko7Tg2WRBBiM6l+Q1EM
-	 mn7zOK8/oloh18kxWSEnE3SpKpoIPUUNWGmcCqMLB5YlprqNP2mKIwUlFy23SS8TA9Pbt
-	 B6rMnIXDTf56lMvueDtWr8O6n2m4dQ0G7Xcuy1QywvsBtJQBRrWOyccZuRP3ASIG2iF5c
-	 k8dZMsOdllm9BmkyJghdtxBRjmFMNTY+07A6Nuyco6Os7Qb8ee8H/lLTQQIjRMYcTmg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 83D471F000D9;
-	Sat, 19 Dec 2026 06:29:49 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797661790;
-	bh=c99mots2W1qtYbjGRXISztXQgoebVEHpwWAJ7j05UhE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=JMjexmqGAcS5xRy9ifDdkpn1QprYNSQaxR0gKoJoOivpEhEdFQeSqaWFNHjDvgO86
-	 XeXHu8nU7BEfIli/VF24zyQrv2cLDPYkdfY4rxuBHaawHVFsPN/+qB+iO3obsnJ5TL
-	 Q7YLYwrVVrvshAV/5FdMr5mt4VU+MN6xuVNLTxRFvX77hadCdvHUsiJFzz67NoZ1oI
-	 N4Ig+TTKTG0pBfQl5h5RqbU0idGkQ1GW08b02zKfCDiRoKZnDtZys4gx0hH3R4iVLI
-	 +anCtbMvqqDY1uCjArOXzyc79hlbaZDYuzNJ4wkNpNT+vUkGIOacKJgoXyeGKr/Lj4
-	 S5vnkBy+3jjZg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 16B12556F5;
-	Sat, 19 Dec 2026 06:29:49 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Sat, 19 Dec 2026 06:29:42 +0000
-Subject: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
+	id 1xeoSD-00000004FvH-1EBI
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 19 Dec 2026 07:02:06 +0000
+Received: by mail-pf1-x42a.google.com with SMTP id d2e1a72fcca58-8eeedbd7ae3so1153891b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 23:02:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=wkennington.com; s=google; t=1797663724; x=1798268524; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cJoAK3gtbljnXNixdnju+Famhdxkq1tRwN71AAD+Qtk=;
+        b=P8li8ZUGfZ1iQKo3mHXMiRFdbNwVRQ4DVSYb5ypJ6eZb+hpPpMR+KR4z5gw0L5IjMY
+         qtNF12nIH0HefMLp1K7C0Q7YSTC4FQafUuf2qSUoq6IWAWW0Al/kr4+iJImtNxUn1ODk
+         gIK1523FQFmZrp/80bu8SUqKANJ1Au3rbYnOiJ42cHBn9Hd2XNuIxkHnv0p1zaF/Glmf
+         t+X/PoSu1CNTFToMZ+gP2gz9kMrIZ77HqWhFE7UDg8fCv//jP5KeZ2sxsVwYPKN5vfvh
+         2QFju9sqllOiZRJzKkQg5T7IpKV2Mhd/fRY8wfJdhILnbwZbv7eRphGNDVP+who7Y5FW
+         LVsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797663724; x=1798268524;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cJoAK3gtbljnXNixdnju+Famhdxkq1tRwN71AAD+Qtk=;
+        b=m7tLf2ZR7OvWxnngSXGDpMrzg4Jh2eVrQtxTp21pVHKcBurR0B/YBdMvMddVYc54HJ
+         ScQpD9zJ8JGyNYZ788AaTlt/N/pZY+kKhQ9o0fUOeTHJsT9FKlqf1rkUY+nsSQWIdLXU
+         K3dbZJoTP9IvBy4iUGumUwpuRFpnqEZInZIKhsJpQy1x0p3x/zTjWO6hLxaBm7qKbzpM
+         T2iYpCfGOowHWUBQbgoo5vWa6q2BeuQI8oMTfJRzfKkIszXmvsTIK36006t0f3rsy5vM
+         H5gqADfdPa3Knj2WFvJmPUxFRLbcYlZ4OiOLWcuoaUbgyn1JF+UKqqvb0sQft/BsBP2O
+         Xgxw==
+X-Forwarded-Encrypted: i=1; AL+hErEjD7iRsBejpZboIHLOF4TWb2d5NtHfDHcltfXGBsLcQhb8quakJ8UrdJnWu+DzdPs/LOK7ZSPfGvBy/+I+EznL@lists.infradead.org
+X-Gm-Message-State: AB4q+uEJhY0P3A+hug0t1lSYB4yFqkbRPp8gfgRrwYCacfeqgjbcCNlN
+	TvXnlnkog1qaCeygZhp+oevcxYi4jDHeLFMfGECJa008sM6Tz7a+VfjzcgwPc3RND7g=
+X-Gm-Gg: AZFdTZfJQlibAH9kwAKMjHJSKsXxrYt/kQqQ1MBGi5HeGEyrZa4sFVjeHaOeq8KPYaA
+	I2XbzLV0j3qD958f7LeNQSbGLjs1gaQ8qUVAoZfZxvkHpTpkPRjOfEsayvuAhvk7RJu8RcwWjY9
+	2bo8BgfeoVmyMYbCE2RyYA8mTzumYzmDCAMirscNjyo4WUmm4yFoN6r716JFA8y95MIwNLPQjr7
+	PRxYih08AUARON4VeEG8oVYri/MZsJD7cgSE11oV6JYXvwWYM5Rp0weVPvLgvNNhEynQdYqYT+W
+	/6Ifyo/GfCXAJ0CJ/x8o5bcyzg6qOl7K5c1Kw4qimmfc92j56kpX8xeZkJMYDcC7VhGIVRsmuEA
+	EpWVB/w5onsvIoap3T9G+QWll+ze13cxV7rGE3RYO591OKjh9o/UR/EXYXgLkvFHcRgQJVYJZtX
+	04VzTEJqf1kowsyDfeIDpS0bOwzd5HtjEJGAjkBF94M2y9YBOsWADjeWv72pA8MLNIYMbfWNizl
+	oASRUS2FGewpzti65SM3qvzSeyesyMk/LAn0Z5qEVCbynrwpL92SJsH1iTbhAq8xwr4CKLOmsEa
+	qecqg9KMVUAMdBm8y2dEUWlA5PuFXt6eWu5S84Z72yCXK2ZwEi2/gnmdoSNvXvJzkpi/YfpafLu
+	Z0xsw3EVr4/U0rn2AOSxKT9VL0HTeZVgS360=
+X-Received: by 2002:a17:90a:1c09:b0:3b9:bf24:88ed with SMTP id 98e67ed59e1d1-3b9bf248be8mr121729a91.40.1797663724464;
+        Fri, 18 Dec 2026 23:02:04 -0800 (PST)
+Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce41d156767sm816216a12.21.2026.12.18.23.02.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 23:02:04 -0800 (PST)
+From: "William A. Kennington III" <william@wkennington.com>
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+	Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>
+Cc: Ryan Chen <ryan_chen@aspeedtech.com>,
+	Billy Tsai <billy_tsai@aspeedtech.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] reset: aspeed: Add dummy read after reset deassert
+Date: Sat, 19 Dec 2026 07:02:03 +0000
+Message-ID: <20261219070203.2229126-1-william@wkennington.com>
+X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MQQ5AMBBA0avIrE2iRamriEXLYBZKOiIScXeN5
- Vv8/4BQZBLosgciXSy8hwSVZzCuLiyEPCWDLrRRWln0FR4j40ayBww4n4LekitNQ21tLKTwiDT
- z/U/74X0/NFNKyWQAAAA=
-X-Change-ID: 20261219-b4-pci-meson-n-fts-b9ea367e8569
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org, 
- Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3845; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=qqjujkx2gY1HOiWjW3A0vjKQtmUGw5AzKlZnsTQTNNI=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlqKtH3dv75nW4zVfm4xJTMxZ6Rxvvb/ad9Wq8eKzPh4
- J/tNoeyOkpZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEtCQZGebOYjv2b7KpUbuW
- mXSkxdobuXWLVivFaJ3iP5s+Oa3oUSAjw6rEO53d2p95DKYzu5jYXt9u5OaQXRsTzujBUX9/+j9
- XBgA=
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_230205_334092_EDFFB6BD 
+X-CRM114-Status: GOOD (  10.15  )
+X-Spam-Score: 1.2 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,7 +102,6 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
@@ -128,105 +111,37 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+aspeed_reset_deassert() clears AST2700 SCU reset bits via a posted
+writel() without reading back the SCU reset control register. Under
+arm64 Device-nGnRE, posted writes to distinct peripheral slaves are not
+ordered against each other without a readback from the first slave, so
+immediate MMIO writes to a newly deasserted peripheral (such as
+ftgmac100 MAC register writes) can arrive while the peripheral is still
+exiting reset and be dropped.
 
-The driver leaves N_FTS, the number of Fast Training Sequences the Root
-Port needs to get out of L0s, at the hardware default of 44.  On
-ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-SATA ports, loses the ASM1061 after 2 to 17 rounds, until it gets PERST#.
-Since v6.18 the ASPM core turns both states on by default on devicetree
-platforms if both ends of the link support them.
+Add a dummy readl(reg_offset) before returning from
+aspeed_reset_deassert() so reset deassertion completes before returning.
 
-More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-maximum, as pcie-dw-rockchip does.
-
-255 FTS take about 2 us at 5 GT/s, but the Root Port advertises an L0s
-exit latency of 512 ns to 1 us.  Advertise 2 us to 4 us, which is what
-the RK3568 Root Port reports, so that the ASPM core leaves L0s off for an
-endpoint that accepts less.  The ASM1061 accepts at most 1 us, so
-ODROID-HC4 now runs with L1 only.
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
+Fixes: 9c50f99c1353 ("reset: aspeed: register AST2700 reset auxiliary bus device")
+Signed-off-by: William A. Kennington III <william@wkennington.com>
 ---
-This is the N_FTS change that the cover letter of the meson PCIe suspend
-series v3 mentions; it does not depend on that series.
+ drivers/reset/reset-aspeed.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-The 1700 rounds with 255 were run with L0s on and the old latency.  With
-this patch L0s stays off on ODROID-HC4: 200 rebinds, then 3 s2idle, 5
-suspend-to-RAM and 3 hibernation cycles (on top of the suspend series),
-no loss and no error in AER.
-
-With L0s on, the Root Port logged a Replay Timer Timeout in every round I
-checked, with N_FTS 44, 128, 192 and 255, and with 255 mostly a replay
-number rollover too; with L1 alone there was none.  I do not know which
-end of the link is at fault.
-
-Tested on one board with one endpoint, at 5 GT/s only.  I have no G12A,
-G12B or AXG board to try it on.  If you have one and see a device drop
-off the link with ASPM on, please try this patch.
-
-Yue, which N_FTS does Amlogic recommend for this controller?
----
- drivers/pci/controller/dwc/pci-meson.c | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
-
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fcfdd032d925..37d3a6780b93 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -287,6 +287,22 @@ static void meson_set_max_rd_req_size(struct meson_pcie *mp, int size)
- 	dw_pcie_writel_dbi(pci, offset + PCI_EXP_DEVCTL, val);
- }
- 
-+static void meson_set_l0s_exit_latency(struct meson_pcie *mp)
-+{
-+	struct dw_pcie *pci = &mp->pci;
-+	u8 offset = dw_pcie_get_pcie_cap(pci);
-+	u32 val;
-+
-+	dw_pcie_dbi_ro_wr_en(pci);
-+
-+	/* 2us to 4us: 255 FTS take 2us at 5 GT/s */
-+	val = dw_pcie_readl_dbi(pci, offset + PCI_EXP_LNKCAP);
-+	FIELD_MODIFY(PCI_EXP_LNKCAP_L0SEL, &val, 0x6);
-+	dw_pcie_writel_dbi(pci, offset + PCI_EXP_LNKCAP, val);
-+
-+	dw_pcie_dbi_ro_wr_dis(pci);
-+}
-+
- static int meson_pcie_start_link(struct dw_pcie *pci)
- {
- 	struct meson_pcie *mp = to_meson_pcie(pci);
-@@ -346,6 +362,7 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
- 	pp->bridge->ops = &meson_pci_ops;
- 
- 	meson_set_max_rd_req_size(mp, MAX_READ_REQ_SIZE);
-+	meson_set_l0s_exit_latency(mp);
+diff --git a/drivers/reset/reset-aspeed.c b/drivers/reset/reset-aspeed.c
+index 1cb65f02fde45..b525475ed4aeb 100644
+--- a/drivers/reset/reset-aspeed.c
++++ b/drivers/reset/reset-aspeed.c
+@@ -182,6 +182,8 @@ static int aspeed_reset_deassert(struct reset_controller_dev *rcdev, unsigned lo
+ 		guard(spinlock_irqsave)(&rc->lock);
+ 		writel(readl(reg_offset) | rc->info->signal[id].bit, reg_offset);
+ 	}
++	/* Dummy read to ensure the reset clear transfer completes */
++	readl(reg_offset);
  
  	return 0;
  }
-@@ -373,6 +390,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci = &mp->pci;
- 	pci->dev = dev;
- 	pci->ops = &dw_pcie_ops;
-+	/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-+	pci->n_fts[0] = 255; /* Gen1 */
-+	pci->n_fts[1] = 255; /* Gen2 */
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-
----
-base-commit: 42afe1f0e3020f9235be74e308c649a25470ac51
-change-id: 20261219-b4-pci-meson-n-fts-b9ea367e8569
-
-Best regards,
 -- 
-Igor Velkov <iav@iav.lv>
-
+2.98.0.rc2.307.g244b56dba8-goog
 
 
