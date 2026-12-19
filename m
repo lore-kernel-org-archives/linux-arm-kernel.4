@@ -2,110 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 901D2606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 15:06:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CAA1F606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 15:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mq8EuzDT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OwKXdDrs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nV7BQQzf;
+	dkim=pass (2048-bit key) header.d=toke.dk header.i=@toke.dk header.a=rsa-sha256 header.s=20161023 header.b=CzQG9G4S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wUMSnJCZ/y49xxOM2IfkKzKKb/VlA1oG7l27QE54AKo=; b=mq8EuzDTipMj7VG7+x4DdTo9hg
-	XYGj1Ywo9qEdxocTCift5JygRhoOpiqwdqTHBd05eYScrFUWZAHESMI8wHLy9iW5TvCAIIK+jOfsT
-	k5DURb6rWuNt9rd8SuVFNm80ni6o2zUbB6KQT3tBgvi7bNRFUthSuB3kZMrete6XqvMC38fzTWJ+V
-	d+FVyoK3nHli1f2Se19/gtxg80Hnl/4Sw677RHhl2log030I7HsrEfaDnik9BOmRmYMFdOf4R3rk5
-	2HwVgc2mM5omk6/UxMRY5wAfJyHJDee7vDGNTTRROxSNAzc6/Ioxz9vTAnwSwb8rN4YwPhbY3Oxtp
-	+ZxSL/cQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=x3Mb2E71YdLFBxi5NF061Q1o51rNHV3CI3RtDWRWDZc=; b=nV7BQQzf0WW4Pu
+	WQsWXKw60mGMcobGit3gudmCy3JeWVjVBlC0v56ikbB2aXB31Aryru8Qv8wn45oLeMi9OzzWYOQVM
+	jRboftwayQj0ryMyyHuU+BO5DQrILSDu1k03ig2s1cp7k3t8sUK5wooMyu2wBtcAZ+1i/Ugxvriqa
+	juH902fK0jOJ2Bm79nu2kfkH0CzGfZhkv4AHGpIheRw8InwemUQu0GLedPNOal8z2weCKGFCDiDU7
+	a0h5EJ6Swp26n6+28cI8S4DcEeX3q3kyZZ7hiTqdIeWBuhuNzW2EqKiJfFZAIpwN5m3pk2WJQthnv
+	NfEnuZd6o4i9U9USCx8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xew0u-000000050bt-3Y7L;
-	Sat, 19 Dec 2026 15:06:25 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xewDm-000000051Tr-1Aju;
+	Sat, 19 Dec 2026 15:19:42 +0000
+Received: from mail.toke.dk ([45.145.95.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xew0Y-000000050Vy-2PAt;
-	Sat, 19 Dec 2026 15:06:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AF21860F30;
-	Sat, 19 Dec 2026 15:06:01 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797692761;
-	b=nQWYNz8HQ39GW7EV5PFWvRSsQ6guZz8M3hmrMs/ofQg/X/R/J3EoT0vLHzghyEmegaaE
-	 fOJwVHBpnmgxBxMjkpxD/IzIpQ6ul+5WuCTpRe9nW9F5jIpzVGlGIEi7WwEUUys3lDts7
-	 sgDzL7RzeT6N6ukI44K43Hc5L3rtjgAoyOS/GpJ6sn2ZIZVfvP1/UZ1Oh6zU/KqG+v3e0
-	 Jflxg21N8rQ43OoonhQihNteqrVjc1qcCi6ftSmESZjYs0lFDFUthViiKAzNFsDxOUeW/
-	 CnO0u2UrUJ9IfDXL2UdhFSNrf4EbZwKbbsHOWI/6z3f+UPfxCeS/M73+m7hBCSbQFHg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797692761;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=wUMSnJCZ/y49xxOM2IfkKzKKb/VlA1oG7l27QE54AKo=;
-	b=BlQMd4Volq9JEMlSw52/hHLGGLOKX+m8/AbgNC3j94QvIOVBgz1adN86i5C8x3tKxIqs
-	 kMVayh6/fw9gEd0dM98urD08UVJC0NHPRBBg3E9IJQrMEwsdQu9HQNDPiXEc6pzw//g1m
-	 af7sOzKsL9pSKIZIADldRC1XHQUftdyNA/HqjzlEYhxHe+4TqEktzYscT+5Fj3UqVfo5W
-	 Y4BsI1aV8fRUfyP4ZLYMb3VPHGI4dXxNiDXMh9znKjjQmu8drFhWKy5ARnDI7zkkieYkb
-	 CCjBgaddYsz9Xwyy8XOZG3FYbENeut/AG7a4Wshgcx4o2NcJgjwh68oo/e7cfeUqKCQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5BEBB1F000DC;
-	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797692761;
-	bh=wUMSnJCZ/y49xxOM2IfkKzKKb/VlA1oG7l27QE54AKo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OwKXdDrs8R+leipLUlWuNIg3BfiYq1ULhZyUqJpdy3V/0aF2kkno78g0XOQfNYbWG
-	 MXFnraFk+0EXUYKPKSFLKElXUUwGy1JGpycQA3qPNz9ALo19b9hlcUwjkaFAkeZ/0d
-	 ssAfBpkSbRgzmc+09DybeGnrVEz6Ubyri+tsPpFTE1bg6ihfCX6iQEMglzx6NtcQCC
-	 7F4ntVEFVtywe96D6XFnC/OOZ+5unALX9h6X1vTTvP8CUf376xL1c4Em9WwrA0Gbey
-	 zTcASn62WZJdjYWPhheq798OKhUM+2R1gUBRjeIY+8Q/9UIymf27sJrpzDCM1YEDQZ
-	 a79+72N4s8SCg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id D8B2F55903;
-	Sat, 19 Dec 2026 15:05:59 +0000 (UTC)
-From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
-Date: Sat, 19 Dec 2026 17:04:58 +0200
-Subject: [PATCH 2/4] dt-bindings: iio: adc: mediatek,mt2701-auxadc: add
- mt6768
+	id 1xewDh-000000051Sb-2TdN;
+	Sat, 19 Dec 2026 15:19:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=toke.dk; s=20161023;
+	t=1797693570; bh=KsxwJWFWV28rMQRT7cQmYCPKH0jBrNAirvyjexnDw84=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=CzQG9G4SBFXFlxUMrh7KIve9/WDgSR8nlLuCosXtyHQ21QJxQrrRTrozACP1QsqzY
+	 DgdOiB8mqexBoy7az9N6rM6eShuExzjLy6K5jurpnROVhi+7LtS0FDBbBsIjj8Uc3G
+	 EAbqDK/1qEbKdiMlfXD8v5J8ktbxDeRV5952/NvDDcRcjLXDYWbihzSTrAwyw125k9
+	 fLp6l58YQ35n3NOC39Yp27cIWtKglIE5exrkR6sD+bK4gn4xy8EBUyF5xkyZa1zO+N
+	 W7qyniekCqPha9QhhlEQ7tOrGqHZKCh8Ao+wkcekxg5szsiqO8JlwzIXL5rtT6s7S9
+	 eBi2Q31am+omw==
+From: Toke =?utf-8?Q?H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>
+To: Benjamin Koerner <bk@simonwunderlich.de>, Felix Fietkau <nbd@nbd.name>,
+ Lorenzo Bianconi <lorenzo@kernel.org>, Ryder Lee <ryder.lee@mediatek.com>,
+ Shayne Chen <shayne.chen@mediatek.com>, Sean Wang
+ <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jeff
+ Johnson <jjohnson@kernel.org>, Loic Poulain
+ <loic.poulain@oss.qualcomm.com>, Johannes Berg <johannes@sipsolutions.net>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ ath10k@lists.infradead.org, ath11k@lists.infradead.org,
+ sw@simonwunderlich.de, se@simonwunderlich.de, Benjamin Koerner
+ <bk@simonwunderlich.de>
+Subject: Re: [PATCH mt76-next v3 1/2] wifi: make ath spectrum capture format
+ reusable
+In-Reply-To: <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
+References: <20261217-spectrum-scan-v3-0-b34bea961cd2@simonwunderlich.de>
+ <20261217-spectrum-scan-v3-1-b34bea961cd2@simonwunderlich.de>
+Date: Sat, 19 Dec 2026 16:19:29 +0100
+X-Clacks-Overhead: GNU Terry Pratchett
+Message-ID: <87a4m1cn7i.fsf@toke.dk>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261219-6768-adc-v1-2-6f05e5eb6d37@protonmail.com>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Zhiyong Tao <zhiyong.tao@mediatek.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=966;
- i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
- bh=AaXBoF77QZkuNGvn5XzDWSJw9Ye8diSKfmSAQ3lZsgY=;
- b=cYNmdGqPmXrMA7QWC+esDBtbFAWzysvyRqfY35Z3ZjXTynxXJQfmdZWuCf8p9zhSI4iNyRSbm
- UAH6bx1ol4fChpcc7X5pYmggWcOpkkJYZKAB7ag2Hi/6YKszUEQOXRJ
-X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
- pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
-X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
- auth_id=777
-X-Original-From: Roman Vivchar <rva333@protonmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_071938_083737_4974EFD1 
+X-CRM114-Status: UNSURE (   7.15  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,45 +75,38 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: rva333@protonmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Roman Vivchar <rva333@protonmail.com>
+Benjamin Koerner <bk@simonwunderlich.de> writes:
 
-Add a compatible string for mt6768 auxadc that is compatible with
-mt6765 IP.
+> To be able to reuse the TLV-based spectrum capture format used for the
+> spectral scan feature of ath wifi driver family, move definitions to a
+> common header file and replace ath-specific naming.
+>
+> Generated with following coccinelle semantic patch:
+>
+> 	@@
+> 	@@
+> 	- struct fft_sample_tlv
+> 	+ struct spectrum_capture_tlv
+> 	@@
+> 	@@
+> 	- enum ath_fft_sample_type
+> 	+ enum spectrum_capture_type
+>
+> Moving the enum and struct definitions into their own header file was
+> added on top manually.
+>
+> No functional changes.
+>
+> Signed-off-by: Benjamin Koerner <bk@simonwunderlich.de>
 
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
----
- Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-index 7ca7a8cdce51..a5533643ed8a 100644
---- a/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/mediatek,mt2701-auxadc.yaml
-@@ -28,6 +28,10 @@ properties:
-           - mediatek,mt7622-auxadc
-           - mediatek,mt7986-auxadc
-           - mediatek,mt8173-auxadc
-+      - items:
-+          - enum:
-+              - mediatek,mt6768-auxadc
-+          - const: mediatek,mt6765-auxadc
-       - items:
-           - enum:
-               - mediatek,mt7623-auxadc
-
--- 
-2.56.1
-
-
+Acked-by: Toke H=C3=B8iland-J=C3=B8rgensen <toke@toke.dk>
 
