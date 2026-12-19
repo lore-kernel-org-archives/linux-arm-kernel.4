@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 503F5606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 09:35:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E0AD606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 09:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YJV/cYyh;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=oQHecChB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vxp95fzv;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=HN0Rq+st
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,49 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nogojK0YKLmvuuCrLC405j26Iz811XNjZTolSrxLXxQ=; b=YJV/cYyhA3YPFQLSn1LGGXEeAB
-	c7pNUsJ5xBUNiRXb8BXjx5Cknml68sDQpJGuTc8OMxBuxPowp/76T5T9H9jD9RZObtbLagfz+eBGa
-	PJYUKvpxoWjPrvBjMDhgIS7QuV5Obimw60jpcA8eRNmMehb525/BUJ6C3Rz4QKICUQrSfws2fOiUc
-	EHpP2ICoB40+S1Iip/F2ZC0953p2s1ZDKP1Dli/kUfb2uSDGLby91V/li+Ar9H2SRqsduK+y7KwUk
-	bG7vCoTpSZS6uJGAP2K5FMsyqx+/7N60k9n/0w+yf6C2/3yFisQaoNaXcthv+7YLKpPnrOofKN/a0
-	qJhVEB8g==;
+	bh=iziDFt1rAA2Famy+z325t/FhpEm/zlvHE4tSOfIIXMw=; b=Vxp95fzv8HGnLgvMOIrXk/rKu9
+	ER93wsEmeC4Am32PjbVoJkqtIY8twmGNvqbBGHz4fFWsfgFXt3fSjdvyC4jX/ePHV6YPS3QIzDzzI
+	Ib1/IN/2Yrw6J7c/8+Leljh29sWA64u3UZ3HbVdhlCzfcRfZYznoP017W/5OaHb4T3mI4lfBkon35
+	CW+8tex/RsMMOA+x2/DT/dCXNtsypCJhqkb9s6Kr7/cQWZHYeJ7z4r5Ag9FMki0ApV6gg1tBwSYJP
+	KshZy+A3Fs/6xR675xbXkCqPBf9p3aTFJbyeDru2udFFhhjVMLqtW9Iahi65N6SZUr1sOf11zpS98
+	oil2TIPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeqqV-00000004WUo-2cEv;
-	Sat, 19 Dec 2026 09:35:19 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xeqqS-00000004WOD-27Mr;
+	Sat, 19 Dec 2026 09:35:16 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeqq7-00000004W6i-0lym;
-	Sat, 19 Dec 2026 09:34:58 +0000
-X-UUID: 6e8f3e22fb8f11f1a36277631523a8d6-20261219
+	id 1xeqpz-00000004W2t-1G4D;
+	Sat, 19 Dec 2026 09:34:50 +0000
+X-UUID: 6b9bb0b0fb8f11f1a170bf5142e12a73-20261219
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=nogojK0YKLmvuuCrLC405j26Iz811XNjZTolSrxLXxQ=;
-	b=oQHecChBkk4UH/NdVYE2O7IYnoG2SNchXU2ZCWmjtR2SiBnx0Gb6+RKzpivPY8yVYV/XQ9Ha67OgJADxBKgp2nk+e8mpbwz0FEgeUnvcoLiYQM3PHjAYIKJ7BhFfeYDeLoG1vFN2e26jK4i8qx64JjhYVqiIE/IRhzn4a6O8nxY=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=iziDFt1rAA2Famy+z325t/FhpEm/zlvHE4tSOfIIXMw=;
+	b=HN0Rq+stkZAnRp8hEvyJxXVhozQfLAUsFKTGMEcp2mS0K41C6A5DHGpSe01SpW5pXJD30R5mWhjH2423+Uj8HOq8WYpgn9xBnUwbZKExUURXoZ9qSpbfaYeE+8wrOlNBFXHLg4cf6TtsBYp59kXPWnJNRGO4Vcu5KHgs4eXI61U=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:dd666058-953a-4ffb-b0b6-d62a66e919bd,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
-	:release,TS:-5
-X-CID-META: VersionHash:d36851b,CLOUDID:2f62a354-9102-4070-9a67-1b2d072c6e82,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
-	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
-	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
-	0
+X-CID-O-INFO: VERSION:1.3.22,REQID:9b686987-0979-4d78-8132-109aaf78d640,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:eb61a354-9102-4070-9a67-1b2d072c6e82,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 6e8f3e22fb8f11f1a36277631523a8d6-20261219
-Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw01.mediatek.com
+X-UUID: 6b9bb0b0fb8f11f1a170bf5142e12a73-20261219
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 2144721355; Sat, 19 Dec 2026 02:34:47 -0700
+	with ESMTP id 2084405554; Sat, 19 Dec 2026 02:34:42 -0700
 Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sat, 19 Dec 2026 17:34:45 +0800
+ 15.2.2562.56; Sat, 19 Dec 2026 17:34:40 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:43 +0800
+ 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:38 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
@@ -77,9 +76,9 @@ To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-mediatek@lists.infradead.org>
 CC: Sakari Ailus <sakari.ailus@linux.intel.com>
-Subject: [PATCH v11 11/14] media: mediatek: vcodec: support 36bit iova address
-Date: Sat, 19 Dec 2026 17:34:20 +0800
-Message-ID: <20261219093423.2468448-12-kyrie.wu@mediatek.com>
+Subject: [PATCH v11 08/14] media: dt-bindings: mediatek,vcodec-subdev-decoder: Add MT8196
+Date: Sat, 19 Dec 2026 17:34:17 +0800
+Message-ID: <20261219093423.2468448-9-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
 References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
@@ -89,8 +88,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_013456_933240_EFF24409 
-X-CRM114-Status: GOOD (  11.05  )
+X-CRM114-CacheID: sfid-20261219_013447_361723_5CFF0F45 
+X-CRM114-Status: GOOD (  12.16  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,31 +109,110 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Need to set dma mask to support 36bit iova address for decoder
-hardware can use 36bit address to decode for mt8196.
+Compared to previous ICs, the MT8196 supports a 10-bit decoder
+and has a decoding capability of 4K@120fps. It also supports
+36-bit DRAM IOVA address and Video Power Control to optimize
+bandwidth and voltage usage.
+
+MT8196 uses VCP to run the decoder firmware, so require mediatek,vcp
+for MT8196 and move the mediatek,scp requirement into the condition
+for the existing SoCs.
 
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+Acked-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 ---
- .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c  | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../media/mediatek,vcodec-subdev-decoder.yaml | 57 ++++++++++++++++++-
+ 1 file changed, 56 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-index 25adf181c..0296b39d9 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-@@ -388,6 +388,13 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 		return -ENODEV;
- 	}
- 	dma_set_max_seg_size(&pdev->dev, UINT_MAX);
-+	if (dev->chip_name == MTK_VDEC_MT8196) {
-+		ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(36));
-+		if (ret) {
-+			dev_err(&pdev->dev, "Failed to enable 36-bit DMA: %d\n", ret);
-+			return ret;
-+		}
-+	}
+diff --git a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
+index 6033ecffd..90722552d 100644
+--- a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
++++ b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
+@@ -64,6 +64,7 @@ description: |
+   it doesn't have a dedicated interrupt.
  
- 	dev->fw_handler = mtk_vcodec_fw_select(dev, DECODER, dev->fw_init);
- 	if (IS_ERR(dev->fw_handler))
+   The used video decoding pipeline architecture across various Mediatek SoC:
++    MT8196: LAT + Core
+     MT8195: LAT-SoC + LAT + Core
+     MT8192: LAT + Core
+     MT8188: LAT + Core
+@@ -76,6 +77,7 @@ properties:
+       - mediatek,mt8186-vcodec-dec
+       - mediatek,mt8188-vcodec-dec
+       - mediatek,mt8195-vcodec-dec
++      - mediatek,mt8196-vcodec-dec
+ 
+   reg:
+     minItems: 1
+@@ -96,6 +98,11 @@ properties:
+       The node of system control processor (SCP), using
+       the remoteproc & rpmsg framework.
+ 
++  mediatek,vcp:
++    $ref: /schemas/types.yaml#/definitions/phandle
++    description: Phandle to the Video Companion Processor (VCP) that runs the
++      video decoder firmware.
++
+   "#address-cells":
+     const: 2
+ 
+@@ -192,9 +199,57 @@ required:
+   - compatible
+   - reg
+   - iommus
+-  - mediatek,scp
+   - ranges
+ 
++allOf:
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: mediatek,mt8196-vcodec-dec
++
++    then:
++      required:
++        - mediatek,vcp
++
++      properties:
++        mediatek,scp: false
++
++      patternProperties:
++        '^video-codec@[0-9a-f]+$':
++          properties:
++            compatible:
++              enum:
++                - mediatek,mtk-vcodec-core
++                - mediatek,mtk-vcodec-lat
++
++            clocks:
++              maxItems: 4
++
++            clock-names:
++              items:
++                - const: sel
++                - const: vdec
++                - const: lat
++                - const: top
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - mediatek,mt8192-vcodec-dec
++              - mediatek,mt8186-vcodec-dec
++              - mediatek,mt8188-vcodec-dec
++              - mediatek,mt8195-vcodec-dec
++
++    then:
++      required:
++        - mediatek,scp
++
++      properties:
++        mediatek,vcp: false
++
+ additionalProperties: false
+ 
+ examples:
 
