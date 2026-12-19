@@ -2,77 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1FB6606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:10:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88CD0606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:10:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QQXixRs7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GnWxaMEY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ecEJVjQt;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oEgG1BnQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4jb9XaUbxIKp3wzzVRVoTqfLe5I61a60bJBtzenjfDE=; b=QQXixRs7MrYjqEY1+rm6oLSoi1
-	ZPqGX18249Qdb9l2t2TI4igM+U2iaGP4czPMnk8s1QLUoNyafEG4iIkRWq8BV04tOdNnf8op1kw0Y
-	V+hv5v4xnfxbWxVli0xfANIjeFOQLlGkKWd/HdBDDTwyl2rAGwx6S53+RRd19x+TwEmoolSAUn9iT
-	wRqpGUWM7/fd4+zgIVLm8JxBgTVak8TCeyY9hTclyYlArhEF56wZArQ7riUq5YlQEL0j8wq+tjOvq
-	HI/gFQc33eWEUqLqH//Wbn9XbbRf3mH+Ol6C2jVhxJfviW1sFoxRbQ0gKpDDAkiv+Z1T7fl13N9OS
-	RdGNudqw==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=; b=ecEJVjQtE0CV+u
+	H7nLg3pC7umPhuMxOU27nZTMUaCd+m6bBW9IFci1tFVBCCWm46ycLXtSTy2tj6puHPyqU1yjrzLXp
+	gHVkWjbxfGaJRz9JTKxoH4AodgwtIVryABQg6rMGnVmCF4s62E6CRORAUX/AOIt486zlWfMTBsIe8
+	OM0T1/pochnHGHjJwgWdAyvTs/sSquN0MK08TbY+D+juNVK0gI2ntSnmaXu0lCVOFUmMQVv7CTBRt
+	kO3VwJfUVdnI7iezWUstjUMML+BICCVXx0Iwxmv/1q1qvWaoBJUwT3O91OQFYW+eDR5kSp1YBaXh7
+	D9In08yGug0Y0sknZvYg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xexwu-000000059yj-28Ek;
-	Sat, 19 Dec 2026 17:10:24 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xexx0-00000005A0Y-38lv;
+	Sat, 19 Dec 2026 17:10:30 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xexwq-000000059y1-3tiE
+	id 1xexww-000000059yx-2rgW
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 17:10:23 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4ef523ef9aeso247973f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 09:10:20 -0800 (PST)
+	Sat, 19 Dec 2026 17:10:28 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4a358881793so1896368f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 09:10:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797700219; x=1798305019; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4jb9XaUbxIKp3wzzVRVoTqfLe5I61a60bJBtzenjfDE=;
-        b=GnWxaMEYdCyofSQp3uYR/ODXtNzqoIEOAMBtamjtQgf05SoYFDeRyKwk1uHQhZ0kpR
-         7cWYj/lAFsOPbnqZUwReuQqZIf5URkSG0WIFW+4ZVnxByiBtr79nr6idpqQddyZqZt3o
-         oQGAv9bRw6+soMTFeTGB8/WKDwChDMgUZYOCFsyxJuWPxLKhE1hIj78PhFW08fIWlPjn
-         RqFCj3n1UPJT9sAdjvx17YNrQPe/LvBg6dlVFkRyuT9dUvF5WVjSO85YYuyFpTDiJK0n
-         ceB6D/XHdbSxMuwG0+gQq6E/Zrw51CWdqkWbCn4jSDjuTxD37LPPaEXkSJzkLYz5AQYa
-         PTFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797700219; x=1798305019;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797700225; x=1798305025; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4jb9XaUbxIKp3wzzVRVoTqfLe5I61a60bJBtzenjfDE=;
-        b=Ky/9Nzwq82oWFy3amcQEtiC9aL1hNB98uLREmSjnm81ZOEeGcPYT9ni84zlEb1a0FW
-         KvOhJnJFbJWX256ZXaQ/StYBORseKFpNL9vRm8GgShKsoYLvIcBRFofGtY3PsCotnvVF
-         mgc6krUGBrmCHAbzxz2dsIoaeRk5aCqpwPJsbv4YhRkGsjUTAyw1pasqzWJ64sx5Sn0v
-         3hJVg/KB9aCyq+I8hI6nxLX2VANmsa2mhbVvLimBKV3CjrNAEocHIMljMcOW3WU4nCJV
-         PPeMbxgLer2E4mOh8A/XQbGuz5lTnfeKwOtgERaaj1WHZWuPr6PdRg0vv5+09XuYdquq
-         tHpQ==
-X-Forwarded-Encrypted: i=1; AL+hErE6Y70GcB7KpkMMkNaWiNHFV12GESwRevZbm7DpMF1jFnrL13UqgOnEi7772+yiAWOPG7nJE0m6WX2uT+JCvnw3@lists.infradead.org
-X-Gm-Message-State: AB4q+uEoN3MKhXne2+ulwnj2SegfvwehpzmGsCItNFwtGZgOQZg10OZ2
-	PKEbEttly4q0+WULAkIrXpOWmjbbI4SEjkgxGAM6qed0SVm9YY27du7Z
-X-Gm-Gg: AZFdTZfu+MYXoKD/mZDg5xhjXTJV9Vz9TGGZmn/n4LJB2R7uAwviJPdfsGm0XHkhjBF
-	TG1QUKEm/ZPy8XkKySREYax4CW85eSVdt17jBdMMBq2ZeH9nU+LWdlE2pv+iQoxsEAvOndsdV4H
-	uitfbHWgJk44TN4lnNmytb5yBdSGs6puWj8xx08YDCHkuxGyE3oDfRyngBmqNnMkaE2MevNBqdx
-	tYMPcb94Qq14mACIIgbex6xgUpS+j++5MHVFEp1J/vvGI/wrVQOIeNzpg14xvSDkdXChPIjX/6J
-	US0HVj18GfcVTPrpyIGC6ZOmozAJZrEfFtpMaRkNBXvbelZEDC6+vCMv6J+iuS7metbL6ALzovj
-	oW0GEbzQ1O/oi1umTZXcHF4pbb+J715+ygn12qvWiefA3xuUNOBVPvrvJc3Hedkrc8ltUsM+hnF
-	/sXvhh2IEWhKuMiOt9LwnkQesJUQBTbrpBh3lsPbzFdudx2pIoUxSZpDQM65rSuDAcBOPIfRt2D
-	LXnLBW1Q6EuOGTMg+gvZ3rmOFOetCqolWMKNGo+3Wah5WUZsYDZrmLsEJjl8ErBrA5vt0u9nAcM
-	17Xw0o59MW8AhyAsofuZV8m/JObrrTXqvYbfzwPiC4HxgnH0RpAO1pRo1PVkLFRcvQPk1+oNjzk
-	wO1qFOokOXv4B8ty0Rg==
-X-Received: by 2002:a05:6000:604:b0:4ec:a2b6:1211 with SMTP id ffacd0b85a97d-4eee32f1c1bmr3782166f8f.18.1797700218817;
-        Sat, 19 Dec 2026 09:10:18 -0800 (PST)
+        bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
+        b=oEgG1BnQS+4Z48UMq08H6ttiC1WD5GwPd9GB8OYOAKx3YCcdm39kSjFMdfiTVFvuxp
+         IQYApq/c3FTwk6Kbr5z1SLryNPV5Plz5IZ/5exZHIRmpeYYSdqBfUHzYSeoFgk01L212
+         40zD+HmCOnaWcZm7zHK2nYbWMIeHokvOFK0CfkNyjebKjFO03/1IGh5bDYtszG+oWDzI
+         m4kPFpQUne4+J7SW/VFOyHr9Eb+782wmLQ7r3PMHXdaNLWTaIAvrUb6DjZFNguC+MHCw
+         b5aIg2DDwE5i5l0A299dL+A3Hr3KrUKrQiYnRsic/d57JENB5FppzPq2LTmbuq2rSzkE
+         sz+A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797700225; x=1798305025;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=swwTy2S9zexZNVfNqQpLJIi8e08WXcGvD0JSNLQjeRE=;
+        b=2AR3suE3Nzxhvd4R35oeTqC6fg8FUx1OPDh5qGsxWxfpO6j0tx2lgIxUHsjJAtIoeF
+         NbY8Xm5M94SoqqpFOxVaqVz0dY4WKUApVhOWbvjpWPDZIfe/xHfHsLL+UEpVaQU5MZYT
+         SlMD36DqctDbx+FEsBxdkN2zIhna0d9NyM17v9i6PLmFPPvPaNF9yQ1rHdCcmgYXT4XG
+         369/ZmmPuGEqwkSzyh3bugCabRCFD/xes/p8w0CO9I43hzuuK7UXjWVpom3btIQFXWoh
+         xG8R+z0B5jkWHMGmRznfORKU/KiIQsNFiJnQ9HSOLR+Ma5juTDiyDaLIpFQj71TIyLcH
+         xnIw==
+X-Forwarded-Encrypted: i=1; AL+hErEn6hXg2uMnT1tE9MkrrJCdOV1iaPEXN+V7LwpshkXyP9+Vy1scvV0yqybs9/QjuzfGA9wa0zEHKFjPnUD8aEqR@lists.infradead.org
+X-Gm-Message-State: AB4q+uGfdoil/T24pztvJ4Y6bwMzjyw2f3/RGyJ9PZKJ3hM0YBBpxFEL
+	QaxV8aCAajSZM+SQXBI+Rwi/3V487KDjcLXpOGuH+WUMLx0kiF1XgTts
+X-Gm-Gg: AZFdTZcuPSG8A+yJ4oZfMHMl1US6+wG+PmEk9QdoUduulKzouh1klLTSxu9p9PmS4b/
+	DDIUwHmqkkBKpoMEzZa3yErcRuT84Pd+j8ucFMqmK9MFu2E/178AaS+fQmUjiiVnYkw0qrnl5sQ
+	ndVGRMX/fiYUro9UqlNm+9TJQLigT0wkTsCT/V28i1DzUQm3KCAq99JffQqdm4VnU1RoefPSid5
+	0m1oq+WlytXgBiD6UCiRT26tdgWLmScmVfkwUYlOyBQiCZxO3dsMTSspi7PHWp6pr1GI8yx32Nd
+	IF3lZROfKcN7PoFu7rBlYiDvXrExE+RipM2Cmb8dBa6AEWDd1S1gPyQ3+Jhe+fPJ5ozc+ztfDbo
+	8y30Nh54cQOQ1pd+S8Vs4kTQ6WWItenKAs+j/zBLKBGz5noeMEQLHUqi2p2nTnePcjgi2/knASV
+	COtFxqznu3chXZwxBLRruaoQVoOYKTYMcQr3ZHnOmkowUZByCD6zaqhXbkm4Dwe+z7YekANJRkq
+	yxCUAVx0YdrVPcPbGIKpdTxdfo+Nc4X3V/zWhqVSngC93h0811311t1IlTpSKrD+Cl2+5V7vhFi
+	F7SB7pdoTVd/65chM26W/P2VL0ezstpWFDhhMykF4+EhJR+025WFWmjsh2lQvFP8D/Ffxs1e
+X-Received: by 2002:a05:6000:25c1:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4eee1ccc6femr3581875f8f.31.1797700224642;
+        Sat, 19 Dec 2026 09:10:24 -0800 (PST)
 Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm4523365f8f.22.2026.12.19.09.10.16
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419895sm4523365f8f.22.2026.12.19.09.10.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:10:18 -0800 (PST)
+        Sat, 19 Dec 2026 09:10:23 -0800 (PST)
 From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
 To: Chen-Yu Tsai <wens@kernel.org>,
 	Jernej Skrabec <jernej.skrabec@gmail.com>,
@@ -92,16 +91,18 @@ Cc: Brian Masney <bmasney+clk@redhat.com>,
 	linux-sunxi@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v2 0/2] ARM: allwinner: t113s: Add CPU frequency scaling
-Date: Sat, 19 Dec 2026 18:10:13 +0100
-Message-ID: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
+Subject: [PATCH v2 2/2] ARM: dts: allwinner: t113s: Add CPU OPP table
+Date: Sat, 19 Dec 2026 18:10:15 +0100
+Message-ID: <20261219171015.1332043-3-angelo.compagnucci@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
+References: <20261219171015.1332043-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_091021_451209_5D8CD315 
-X-CRM114-Status: GOOD (  11.83  )
+X-CRM114-CacheID: sfid-20261219_091026_783693_40A36785 
+X-CRM114-Status: GOOD (  13.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -113,45 +114,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T113-S3 dtsi has CPU cooling maps but no OPP table, so cpufreq
-does not run. This series adds the OPP table.
+The T113-S3 dtsi has CPU cooling maps but no OPP table. So cpufreq
+does not run, and the thermal zone has nothing to throttle.
 
-The first patch is new in v2. The D1 CCU driver has no notifiers for
-the Cortex-A7 cpux clock: cpufreq would change PLL_CPUX while the
-CPUs run from it. The patch moves cpux to PLL_PERI(1X) during the
-change and waits for the PLL to lock again, as the T113 user manual
-asks. The OPP table must not be applied without it.
+Add an OPP table from 480 MHz to 1104 MHz.
 
-Changes in v2:
-- New patch "clk: sunxi-ng: d1: reparent CPUX during PLL changes".
-  The Sashiko review of v1 found the missing notifiers.
-- "ARM: dts: allwinner: t113s: Add CPU OPP table" is unchanged.
+The table stops at 1104 MHz:
 
-Both patches were tested together on a T113-S3 board at a fixed
-0.9 V: 1 hour with the maximum frequency changed at random every
-5 to 55 ms between the five OPPs (30020 changes), with md5sum and
-gzip checksum loops on both cores. No errors.
+- The datasheet gives no maximum CPU frequency.
+- U-Boot already runs the CPU at 1008 MHz on all T113 boards.
+- 1104 MHz is the highest frequency tested: 1 hour of load on
+  both cores at a fixed 0.9 V, with no errors.
+- 1200 MHz is not stable at 0.9 V: the same test gives data
+  errors.
 
-Link to v1: https://lore.kernel.org/all/20261218194924.2943690-1-angelo.compagnucci@gmail.com/
+VDD-CORE also supplies the rest of the SoC. The datasheet gives
+0.85 V to 0.99 V for it, 0.95 V typical. Boards in mainline use a
+fixed 0.88 V or 0.9 V regulator. So each OPP asks for the typical
+0.95 V, but accepts the whole datasheet range. Only the 1104 MHz OPP
+needs at least 0.9 V, the lowest voltage tested at that frequency.
 
-Angelo Compagnucci (2):
-  clk: sunxi-ng: d1: reparent CPUX during PLL changes
-  ARM: dts: allwinner: t113s: Add CPU OPP table
+Tested on a T113-S3 board only.
 
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
  arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
- drivers/clk/sunxi-ng/ccu-sun20i-d1.c         | 23 +++++++++++-
- 2 files changed, 59 insertions(+), 1 deletion(-)
+ 1 file changed, 37 insertions(+)
 
-
-base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
+diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
+index 3ca0897353bec..766c1b4557dd9 100644
+--- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
++++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
+@@ -21,6 +21,7 @@ cpu0: cpu@0 {
+ 			reg = <0>;
+ 			clocks = <&ccu CLK_CPUX>;
+ 			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
+ 			#cooling-cells = <2>;
+ 		};
+ 
+@@ -30,10 +31,46 @@ cpu1: cpu@1 {
+ 			reg = <1>;
+ 			clocks = <&ccu CLK_CPUX>;
+ 			clock-names = "cpu";
++			operating-points-v2 = <&cpu_opp_table>;
+ 			#cooling-cells = <2>;
+ 		};
+ 	};
+ 
++	cpu_opp_table: opp-table-cpu {
++		compatible = "operating-points-v2";
++		opp-shared;
++
++		opp-480000000 {
++			opp-hz = /bits/ 64 <480000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-720000000 {
++			opp-hz = /bits/ 64 <720000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-912000000 {
++			opp-hz = /bits/ 64 <912000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-1008000000 {
++			opp-hz = /bits/ 64 <1008000000>;
++			opp-microvolt = <950000 850000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++
++		opp-1104000000 {
++			opp-hz = /bits/ 64 <1104000000>;
++			opp-microvolt = <950000 900000 990000>;
++			clock-latency-ns = <244144>; /* 8 32k periods */
++		};
++	};
++
+ 	gic: interrupt-controller@1c81000 {
+ 		compatible = "arm,gic-400";
+ 		reg = <0x03021000 0x1000>,
 -- 
 2.53.0
 
