@@ -2,146 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FED3606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 04:39:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD8E6606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 04:39:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZVO1WV1U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=nHlSko6U;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aBuKlEsP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WrFCRQ9N;
+	dkim=pass (2048-bit key, unprotected) header.d=lvkasz.us header.i=@lvkasz.us header.a=rsa-sha256 header.s=fm1 header.b=KLG6e/nF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=vkRHcaE+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=bZFgF+3iPeohmqq/9/wO2oKHSEMjsyYfFZAqjmgkiIw=; b=ZVO1WV1UCTIJ2n
-	xJdXbDPd3rgmrkpW+dB+pUrbo6B+FC+DSyupDFUBXybQgs+TrcOd1Z7EwYa/AdE/awqRRiDHoy0Nb
-	HCD7bo55YrAYSuoNB6DCRlP5sQJeqcHKYFW6UqFz30yG/L6fCYn+dfPs+COxTWyEVtbpZwDwAb2Rl
-	isdrMl3hoM8Uq+ktVXZZGV6U+NDS9L9WL/URgcEYJuFXxcXBjzmzRvBsgZX1oOASuM8+OP+JipX3r
-	oQ+dtDElRZolEDVDI19aP1tZg33vu4R6OEd1b6unVddfjwVg09lmrDHPdz5WylH3xUG0ljjkVvuNU
-	il4bqNUcmZykfk/AZEDQ==;
+	List-Owner; bh=MMJk+tU6IzXD89FkZz0IJGnFbWTfwTje+JgDug7LH7I=; b=WrFCRQ9NdCfY5Q
+	z96CGqyIUB2PPa5SrQF5jbNrMTATewtXtbjyKQu9foncHlb7wijHCnNf7QuM7UlR6ncgloh4Gs/k8
+	PA5hwve2rC5vXqdzXaNubYsPk0rAvFKB0QnLIvQXQvAp5wqMBFv+0mj8kQWJyEVMljsj2yK7qzEk6
+	DcNDAJ/iiMGPFoXvDLhFN78Yu+e01FpchpWASWkFODvrV+hmI8LYZLn66yFB1pyOM0P08rGRWEwak
+	HC4pj/ERceg9JC/XVg1laUTujS65WTQiCzsrwAACFMZW/mhQQhOyub8287Y31AfNVainDGFZdGSj7
+	Y4g6GE7FiNnPX0GGtCng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xemDj-00000004313-0Tdw;
-	Sat, 19 Dec 2026 04:38:59 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xemDt-0000000437e-205W;
+	Sat, 19 Dec 2026 04:39:09 +0000
+Received: from flow-b5-smtp.messagingengine.com ([202.12.124.140])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xem8R-000000041Q8-1s4Y
-	for linux-arm-kernel@bombadil.infradead.org;
-	Sat, 19 Dec 2026 04:33:42 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
-	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=bZFgF+3iPeohmqq/9/wO2oKHSEMjsyYfFZAqjmgkiIw=; b=nHlSko6Us8Quij59iHt1a+EC/C
-	pmRxyPef8/sQDJGnE8j+gsWp0DCu+1jdpOB2Y/kwTGICYm16H/B1WWQ6qWY0zRP8u0GZ7oKzNotvR
-	dCn4kzy0hNEFSbOWt3N10+qA2mEDGDAYoAfwizzexE2k4YBWJpPpNwEyOpwa7mHaRx69qxnCo14xK
-	x3G0uEtiOaMk2sdB8LOpgANkIC6NIoHgBKW5Ti+4shkYYXEJ8eBkz96g3jXpWcen9Ruqj5Cyi0aVw
-	bKGhEoP7u2amg8T5O/DhdPvnrOBwuA0K3d5M6609/ttK4YqRFLOk2ZJhIUoqAwsNkRaW8jy4iXrJh
-	HltcRIkA==;
-Received: from mail-oa1-x30.google.com ([2001:4860:4864:20::30])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xem8O-00000009EkY-1ZY0
+	id 1xemB3-0000000424d-1QA7
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 04:33:30 +0000
-Received: by mail-oa1-x30.google.com with SMTP id 586e51a60fabf-483d290f398so1312007fac.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 20:33:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797654806; x=1798259606; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bZFgF+3iPeohmqq/9/wO2oKHSEMjsyYfFZAqjmgkiIw=;
-        b=aBuKlEsP5u2h7BSl8Kp9Q4gEllBqXBjkpAk83L7xZv1f5dMXL8zj6WvCQjIP7jpNrf
-         XCVUyVyw7KGxMqtvaVfR3gYVo4IgcT6doKcgxVqZjFHyrqo8TFC81c6MAE2lGfqb56we
-         DgUqzMaq6N7EKlDPjltmAe1d9Fn+oS2q1Y7GFuCbTg7DaemuQEjWSWBbTLJJC89gyEWN
-         rsKsZwbMIS8ilgpebaU1K/w7zOo4cR58MUGabub0o71jnKBKHyoVgaPQQ/JdpH7wqr1p
-         KtW7Jzphy3LMCX5E8EnPVLLdW1SsDV6HznpxGGgwhm5ySe2L4V0NUSEOju7wOT0+JtXx
-         rQZg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797654806; x=1798259606;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bZFgF+3iPeohmqq/9/wO2oKHSEMjsyYfFZAqjmgkiIw=;
-        b=iJPBiZRmCJfQJE5003feqlbtS0fZjr1ktGZC7NjAru4OL43S2QEjboeMGB5Q06CPfS
-         G54ZmRE/2A6WMokIw/M6H/vvadFqGaz84wD00kPX7SzlY12N3UoWWiBY4iT47UJ5KTEr
-         zYIQkWOOmKr8T2VBtyt4++9zwWIzX/4fdvjzsNdMoDDAfYxVvvUpdVvXLSlJdd4fpwZs
-         qM6605j1R//DNxvingsoMHG3u4IdlLz/nJI9cW4SLkpT7baRhgqGWWsBJ9D7e2+BChfF
-         Cn1akHyf2lHl63JNkGRDF3LA8n08nkksCmerd3qmsZosCSighylU4zyEYtGS3Q3TlNJN
-         u31A==
-X-Forwarded-Encrypted: i=1; AL+hErGSR0/F9nt1oBdTMXGED1W3qZCVGacJK9HtBXdMH6sHhJjb/Qbe30kRH6E4EALf+wGUpKXlR7XAgv2otc11O/t2@lists.infradead.org
-X-Gm-Message-State: AB4q+uE0G2D8B70k+eXWpT5p9txMNo8v2TwJsvKgGvRe0Nv4WOQdbE+n
-	yFYtB9L1xhs3wRxAdWKRm8UzF7cRoFduf62KcK/ZFhHE4KxzUrbLCwG/
-X-Gm-Gg: AZFdTZeH0twSxwMq3riFGGc2mVUTZ+2mlcd4KiOt6AFktrqe/5SHqanUhxenawlsoE4
-	Cc4KplZ5iMpuZUiSWa/Gah/cN1Pc7CkNGC/ZIS2x8iLsKWzK+4ry6PIX4giCkZBhPgCTWA/luIH
-	D/FDoIvN7d1fN1IGHdyftmKoYH2GF4ANxkcdATceysGcZ60nWFL5k7K6UZQu3IVzu7QgLnsZ9/5
-	//igTjiS23H6aLCkUj0gsvCrsVjFRbpbgL9cYFHsab/vY8KEqdN3ZNEbbeIebKOGLUGF9UAAHZE
-	pQyL9GF//PMjv76uhtWFdfuLhyyt8qY63p+rYJ9Mt6HZXYmXWbqsD3ntWkKulN25wORVyuey8/5
-	gfqW8HvGpTpC7nFGgDmRNFkVZiBUP2CiznlTWuw7+8v7+Pqkn1JiOLk1uBYqoxcJe/t8CoxZ3wv
-	1YRxzIAUAjnTVqZA/32r1EqCuq816jjcXxFdSkA8BsJNFTQwfBBCe7/unyHm8BNdRKp3vVJLhAV
-	UtZpW6vJnlbU3eM8HzCY8O9RHlLEUygPU9BVkw5pQTTYjz4CHdviF8itvuuvm3/obXlRZUHsEa1
-	fUSPgrxPGVwxy617yWTa/oIdkLOmbePlaLZ/EsofoKhar4dgIqdZ7YTOAysgEX2SazU5zGnbQIy
-	x3c2HEiZzg4G+cOw/CGuRUEpP/QsgO4ueke8hvGFzsHfkBtgsKg5b7UHc70lg1uIRGazWUFLy7F
-	q0kv/wyRFTBzaA6Ta9bYez29g3Sc2lpDwil0xzxPKQS+LgSxswadZ9MCG3PdleWdNXEX3qW1z/q
-	oZd
-X-Received: by 2002:a05:6871:3856:b0:485:d31b:7764 with SMTP id 586e51a60fabf-5121f6e9e78mr460257fac.34.1797654806139;
-        Fri, 18 Dec 2026 20:33:26 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-5120b81985csm798154fac.16.2026.12.18.20.33.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 20:33:25 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Fri, 18 Dec 2026 21:33:00 -0700
-Subject: [PATCH v18 10/15] serial: 8250_omap: quiesce DMA IRQ handling
- before shutdown
+	Sat, 19 Dec 2026 04:36:17 +0000
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id C2317130062D
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 23:36:12 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Fri, 18 Dec 2026 23:36:12 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lvkasz.us; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797654971;
+	 x=1797658571; bh=MMJk+tU6IzXD89FkZz0IJGnFbWTfwTje+JgDug7LH7I=; b=
+	KLG6e/nFu15ZZnojydm+RsNQcOv79A1N/r/4jwbgwzZAq6Q+u+2eRMhFWJacKKyz
+	ePafslnW3sOSHkAY0wkKJx+T6S0XHBfWTh6dRa9QX09naWkXKTYK/1mtfvAd/FqM
+	fgp27hPQCbAZfxs8V8jxWQK9nAbUX5fDwSB9OqXSCWZgIgsm5YebQ77wKLTYbn0A
+	PBHKH6fnj4BWNy1dLkAl8wHbUk59MmMIoo2bMYoN8HsWhB2MI8/Vs4qr+4NTPOmc
+	vUCwExdw2QJAPdMUUj4HZ0lGe3831P7XVq+NDJIjlvRIxkwnf2zSybNART1x3AY8
+	kYrkSqYBbHvFLWP9oziKZg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797654971; x=
+	1797658571; bh=MMJk+tU6IzXD89FkZz0IJGnFbWTfwTje+JgDug7LH7I=; b=v
+	kRHcaE+1F+d9icZnEJTpZxkN/1cBui8yZdj5jNMkqSzTHYP0vI/rke3stfiZuYXO
+	wBH2Eq54PQqx940ueDKLeoxr/clNoDup26wtneAIHY1eproNEiw8ALObscLfonh5
+	vvR8So1/ZlG3hmGWhguQFUcIFJg7+UIMBH8wbhfWdsT6a/SedPjUvlaxTn1IdZ75
+	+HaK4bCLzUjgcZnlZHgAxETWPbWfIs1PgejfO9P3ytzrQLHWp0t/lM1v5rsBpc26
+	XgEsG27o0IId4DgVJCsnGkm5eguZflWxip/UoeqHakgXIfL8+uIhUi+dIT4P+4I/
+	PTW7aYZ0A9Q9W6hbg8k+g==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=lvkasz.us a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797654971; d=lvkasz.us;
+	mf=PGtlcm5lbEBsdmthc3oudXM+;
+	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+	s=fm1:rsa-sha256:aQVhWauUpAl+GyCgLc9iGHcAoCh7BDo6wtwCd/0yXQqz1Ik
+	dZkVOgH96ZCv8Rxm4KfOcG5XMlhEeXxCDKmY1RDsOGi5+I3sOavZI5e37GVtEAoJ
+	Z+Bg54Q5VHs/cbOKKKhMUWsMznPsMY5SFV0BeEc64CYYJxINr00ORf/8J+nzjfaI
+	X4SMzuftpOcLgno4KU361T/KYgbw6vw/fkPoK3X9vftSsoBStIYECMaYd9dupXkR
+	eu+HDnDi+BGxf0SfidGZIvyPdGOg5ZBJVeSj4vJcJHVkkwdku0CvaK9p+mdVN0Xs
+	Stj8hhFDj4ulGrcG+OCVXw5WjDg/u6Osfgql9iA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:YMWkKnSys2shXppEsVngUluFh6r4gse4HSXhdaPiITA=:tlD7BCXak8VMv8q040w+eM4OFEpQ1QxE46s9RLkigXs=;
+X-ME-Sender: <xms:uwkma9NH13flUg0PIAuN6LDaN1W2QiUuwbjp5R7XD0dpPgiuJuVsUg>
+    <xme:uwkma8WmleLD03_X99FDZ_uNK8fGXhi-qhfy6njaI3k2Bm0YvYVeVifWqgIqJ4kc_
+    GGPzqk22un2ufjg_djgEY7yON3O11N2u5ydSytQWgMV5xu_MHAqEaQp>
+X-ME-Received: <xmr:uwkmawuR5MNU3_22VBc8EJptQf52db8lQCmtcPukMfPlqqeMPqKk20WkvN3XX2xaFIIm5uSmAR1ko3-47hgi7tD0ho0l3ubl>
+X-ME-Proxy-Cause: dmFkZTFPyiZGL1oS9VZ7O/tQLj8YL1P/4zifEdDipB5P38zpxRQplRw2H60PChXXm0Wka4
+    MoW1NK3Ntb4kQZ2YpC4f4oompOpvGWmTCYblaUbax/A4DTYLx9YgJCF6m/lgDnNDfZxxpW
+    QAyQcS1/MP+NrhZRYYjGP4KrOJWdlPvgWpQ2zfkhpKwwBgny5AvbNJ94adWVDNulOrDjW3
+    8cSXzVaxBSS+g+ZjyYC0qlru8J25VcODbmOSBfy8NZac9K2FGIHwLvJJG99Nxb6TwOPnLS
+    xVQwrFZjJIQFO7/k9V6FVlKzDKAyePNZ9MKqZJRnoQx0FFGd+hQXB+IBIWnt2tBPCmxYjE
+    VzS7UHa6WngUwWVfn72OmYJEti3sHe5QNvpCxn+AHOPAsu332S5qrnZmreKWHczdFtMNC0
+    Jd00FLkSdapu6+1OkgwDAXppggY5wVa+ilGRlDHUkf1fe/Nt4NzhBzcpgQIPSpsB9PAFrs
+    sUgl1s8NQFxzva9xRtB+bvce94jxS7XOMrxCizXCsV8tW+2eY6DKGFz89wmztpefP0ePdf
+    l/iiBboJDwr/QE3qJ3mMP4IDvuW75XmCSsrZCXsk8MC1mfLEnkZwUXZdSfgKfMsmfoKXQF
+    daxI2t1GGzFfHZ8mMW8+JXFlNfdmhpkHxVs9KJueWWjNjrUEPIDFWChVFewQ
+X-ME-Proxy: <xmx:uwkma324-omETjwegnF1BXHl_R6ctWQzeRCl1cxDlAM092Ld90gczA>
+    <xmx:uwkmax57gydFSc99rNdC_rM1-wF3LXhBnuMK6yyyDBRtt9S45h4PCw>
+    <xmx:uwkma-WDp5KxxQZF2Dxd5pXQcA3WCZ8FsraYlpSoHntonBdNEwFugw>
+    <xmx:uwkma5jrGbOUopUsw1LGy-38s18SW6xtyY5c4IJOE84gIODUDeoAQg>
+    <xmx:uwkma0EGMvbZHQqcEY92Ackn2Na7xE512a81Jp8-rkgB9tsmRFpHsV8a>
+Feedback-ID: id3904a92:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Fri,
+ 18 Dec 2026 23:36:08 -0500 (EST)
+From: =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+Date: Sat, 19 Dec 2026 05:35:33 +0100
+Subject: [PATCH v2 2/2] arm64: dts: exynos: add initial support for Samsung
+ Galaxy A6
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-submit-serial-8250-dma-cancel-v1-v18-10-02f62c3f636f@gmail.com>
-References: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
-In-Reply-To: <20261218-submit-serial-8250-dma-cancel-v1-v18-0-02f62c3f636f@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- John Keeping <jkeeping@inmusicbrands.com>, 
- "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
- Lino Sanfilippo <l.sanfilippo@kunbus.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
- Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, linux-mediatek@lists.infradead.org, 
- linux-rpi-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-a6lte-dts-v2-2-04e02f8673b3@lvkasz.us>
+References: <20261219-a6lte-dts-v2-0-04e02f8673b3@lvkasz.us>
+In-Reply-To: <20261219-a6lte-dts-v2-0-04e02f8673b3@lvkasz.us>
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Kees Cook <kees@kernel.org>, 
+ Tony Luck <tony.luck@intel.com>, 
+ "Guilherme G. Piccoli" <gpiccoli@igalia.com>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?=C5=81ukasz_Lebiedzi=C5=84ski?= <kernel@lvkasz.us>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797654956; l=14238;
+ i=kernel@lvkasz.us; s=20260902; h=from:subject:message-id;
+ bh=tlD7BCXak8VMv8q040w+eM4OFEpQ1QxE46s9RLkigXs=;
+ b=qaimJmyH+f22rLlZmauQIIuM3wb+AzvgQ0oaBuQPfcRvoelDbfMmUBQBSdWCCevjoytPJJK1N
+ 7CvGdRL58X7BE5BcLvtVQwEQCs6MGcGqGpdfxtC/keSpPAUZjfonnWu
+X-Developer-Key: i=kernel@lvkasz.us; a=ed25519;
+ pk=QC8jK7n/1I5DKDJZLvjBgYuzA6b9N27+TADQB8+iFFA=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_043328_428297_24FD7738 
-X-CRM114-Status: GOOD (  16.54  )
-X-Spam-Score: 0.1 (/)
+X-CRM114-CacheID: sfid-20261218_203616_607880_5D4B76FA 
+X-CRM114-Status: GOOD (  14.10  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -152,74 +141,581 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A pending UART interrupt can re-enable receive interrupts or restore
-TIMEOUT_BEHAVE after shutdown clears IER and EFR2. Draining the IRQ
-before releasing DMA resources does not undo those register writes.
+Add initial devicetree support for Samsung Galaxy A6
+(codename: a6lte), an Exynos7870 device.
 
-The shutdown gate already blocks new DMA submissions. Check it in
-the IRQ handler under the port lock as well, before processing RX
-or changing the interrupt mask.
+The display is handled via a simple-framebuffer set up by the
+bootloader.
 
-Clear EFR2 after draining the IRQ so an in-flight handler cannot restore
-TIMEOUT_BEHAVE after shutdown has cleared it. This also waits for the PIO
-timeout workaround, which updates EFR2 outside the port lock.
+The Wi-Fi reset line is controlled by the mmc-pwrseq node only. Listing
+the same GPIO again in the wifi node is not needed and triggers a
+warning from the shared GPIO proxy, as well as a deferred probe of the
+pwrseq.
 
-Fixes: 9e91597f2423 ("serial: 8250_omap: provide complete custom startup & shutdown callbacks")
-Fixes: c26389f998a8 ("serial: 8250: 8250_omap: Add DMA support for UARTs on K3 SoCs")
-Closes: https://lore.kernel.org/r/sashiko-outbox-206203@kernel.org/
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Łukasz Lebiedziński <kernel@lvkasz.us>
 ---
- drivers/tty/serial/8250/8250_omap.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ arch/arm64/boot/dts/exynos/Makefile             |   1 +
+ arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts | 531 ++++++++++++++++++++++++
+ 2 files changed, 532 insertions(+)
 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index dbbba5af69f8..e1fc84cebfb1 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -820,8 +820,6 @@ static void omap_8250_shutdown(struct uart_port *port)
- 	flush_work(&priv->qos_work);
- 
- 	serial_out(up, UART_OMAP_WER, 0);
--	if (priv->habit & UART_HAS_EFR2)
--		serial_out(up, UART_OMAP_EFR2, 0x0);
- 
- 	/* Synchronize UART_IER access against the console. */
- 	scoped_guard(uart_port_lock_irq, port) {
-@@ -839,8 +837,11 @@ static void omap_8250_shutdown(struct uart_port *port)
- 		serial_out(up, UART_IER, 0);
- 	}
- 
-+	/* An in-flight handler may still be using up->dma. */
- 	disable_irq(port->irq);
- 
-+	if (priv->habit & UART_HAS_EFR2)
-+		serial_out(up, UART_OMAP_EFR2, 0x0);
- 	/* Discarding RX bypasses the normal end-of-transfer unmask. */
- 	if (priv->habit & UART_HAS_RHR_IT_DIS)
- 		serial_out(up, UART_OMAP_IER2, serial_in(up, UART_OMAP_IER2) &
-@@ -1344,6 +1345,11 @@ static int omap_8250_dma_handle_irq(struct uart_port *port)
- 
- 	uart_port_lock(port);
- 
-+	if (up->dma->shutting_down) {
-+		uart_port_unlock(port);
-+		return IRQ_HANDLED;
-+	}
+diff --git a/arch/arm64/boot/dts/exynos/Makefile b/arch/arm64/boot/dts/exynos/Makefile
+index 7534b773d28f..0adfc11bfbde 100644
+--- a/arch/arm64/boot/dts/exynos/Makefile
++++ b/arch/arm64/boot/dts/exynos/Makefile
+@@ -8,6 +8,7 @@ dtb-$(CONFIG_ARCH_EXYNOS) += \
+ 	exynos5433-tm2e.dtb		\
+ 	exynos7-espresso.dtb		\
+ 	exynos7870-a2corelte.dtb	\
++	exynos7870-a6lte.dtb		\
+ 	exynos7870-j5y17lte.dtb		\
+ 	exynos7870-j6lte.dtb		\
+ 	exynos7870-j7xelte.dtb		\
+diff --git a/arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts b/arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts
+new file mode 100644
+index 000000000000..f9402265194b
+--- /dev/null
++++ b/arch/arm64/boot/dts/exynos/exynos7870-a6lte.dts
+@@ -0,0 +1,531 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Samsung Galaxy A6 (a6lte) device tree source
++ *
++ * Copyright (c) 2018 Samsung Electronics Co., Ltd.
++ * Copyright (c) 2026 Łukasz Lebiedziński <kernel@lvkasz.us>
++ */
 +
- 	status = serial_port_in(port, UART_LSR);
- 
- 	if ((iir & 0x3f) != UART_IIR_THRI) {
++/dts-v1/;
++#include "exynos7870.dtsi"
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/input/input.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++
++/ {
++	model = "Samsung Galaxy A6";
++	compatible = "samsung,a6lte", "samsung,exynos7870";
++	chassis-type = "handset";
++
++	aliases {
++		mmc0 = &mmc0;
++		mmc1 = &mmc1;
++		mmc2 = &mmc2;
++		serial0 = &serial0;
++		serial1 = &serial1;
++		serial2 = &serial2;
++	};
++
++	chosen {
++		ranges;
++		#address-cells = <2>;
++		#size-cells = <1>;
++
++		stdout-path = &serial2;
++
++		framebuffer@67000000 {
++			compatible = "simple-framebuffer";
++			reg = <0x0 0x67000000 (720 * 1480 * 4)>;
++			width = <720>;
++			height = <1480>;
++			stride = <(720 * 4)>;
++			format = "a8r8g8b8";
++		};
++	};
++
++	gpio-keys {
++		compatible = "gpio-keys";
++		label = "GPIO Keys";
++
++		pinctrl-0 = <&key_power &key_voldown &key_volup>;
++		pinctrl-names = "default";
++
++		key-power {
++			label = "Power Key";
++			gpios = <&gpa0 0 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_POWER>;
++		};
++
++		key-voldown {
++			label = "Volume Down Key";
++			gpios = <&gpa2 1 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEDOWN>;
++		};
++
++		key-volup {
++			label = "Volume Up Key";
++			gpios = <&gpa2 0 GPIO_ACTIVE_LOW>;
++			linux,code = <KEY_VOLUMEUP>;
++		};
++	};
++
++	memory@40000000 {
++		device_type = "memory";
++		reg = <0x0 0x40000000 0x3d800000>,
++		      <0x0 0x80000000 0x80000000>;
++	};
++
++	pwrseq_mmc1: pwrseq-mmc1 {
++		compatible = "mmc-pwrseq-simple";
++		reset-gpios = <&gpd3 6 GPIO_ACTIVE_LOW>;
++	};
++
++	/* mmc2: vmmc */
++	vdd_fixed_mmc2: regulator-fixed-mmc2 {
++		compatible = "regulator-fixed";
++		regulator-name = "vdd_fixed_mmc2";
++		regulator-max-microvolt = <2800000>;
++		regulator-min-microvolt = <2800000>;
++		gpio = <&gpc0 0 GPIO_ACTIVE_HIGH>;
++		enable-active-high;
++	};
++
++	reserved-memory {
++		ranges;
++		#address-cells = <2>;
++		#size-cells = <1>;
++
++		ramoops@46e00000 {
++			compatible = "ramoops";
++			reg = <0x0 0x46e00000 0x8000>;
++			console-size = <0x4000>;
++			pmsg-size = <0x4000>;
++		};
++
++		framebuffer@67000000 {
++			reg = <0x0 0x67000000 (720 * 1480 * 4)>;
++			no-map;
++		};
++	};
++
++	vibrator {
++		compatible = "regulator-haptic";
++		haptic-supply = <&vdd_ldo32>;
++		min-microvolt = <3300000>;
++		max-microvolt = <3300000>;
++	};
++};
++
++&gpu {
++	status = "okay";
++};
++
++&hsi2c0 {
++	#address-cells = <1>;
++	#size-cells = <0>;
++
++	status = "okay";
++
++	pmic@66 {
++		compatible = "samsung,s2mpu05-pmic";
++		reg = <0x66>;
++		interrupt-parent = <&gpa0>;
++		interrupts = <2 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&pmic_irq>;
++		pinctrl-names = "default";
++
++		regulators {
++			vdd_buck1: buck1 {
++				regulator-name = "vdd_buck1";
++				regulator-min-microvolt = <500000>;
++				regulator-max-microvolt = <1300000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_buck2: buck2 {
++				regulator-name = "vdd_buck2";
++				regulator-min-microvolt = <500000>;
++				regulator-max-microvolt = <1300000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_buck3: buck3 {
++				regulator-name = "vdd_buck3";
++				regulator-min-microvolt = <500000>;
++				regulator-max-microvolt = <1300000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_buck4: buck4 {
++				regulator-name = "vdd_buck4";
++				regulator-min-microvolt = <1200000>;
++				regulator-max-microvolt = <1500000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_buck5: buck5 {
++				regulator-name = "vdd_buck5";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <2100000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo1: ldo1 {
++				regulator-name = "vdd_ldo1";
++				regulator-min-microvolt = <650000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			/* mmc2: vqmmc */
++			vdd_ldo2: ldo2 {
++				regulator-name = "vdd_ldo2";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			vdd_ldo3: ldo3 {
++				regulator-name = "vdd_ldo3";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <2375000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo4: ldo4 {
++				regulator-name = "vdd_ldo4";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo5: ldo5 {
++				regulator-name = "vdd_ldo5";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo6: ldo6 {
++				regulator-name = "vdd_ldo6";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo7: ldo7 {
++				regulator-name = "vdd_ldo7";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <2375000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			/* usbdrd: vdd33 */
++			vdd_ldo8: ldo8 {
++				regulator-name = "vdd_ldo8";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <3375000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			vdd_ldo9: ldo9 {
++				regulator-name = "vdd_ldo9";
++				regulator-min-microvolt = <650000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo10: ldo10 {
++				regulator-name = "vdd_ldo10";
++				regulator-min-microvolt = <650000>;
++				regulator-max-microvolt = <1350000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo25: ldo25 {
++				regulator-name = "vdd_ldo25";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <2375000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			/* mmc0: vmmc */
++			vdd_ldo26: ldo26 {
++				regulator-name = "vdd_ldo26";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <3375000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			/* mmc0: vqmmc */
++			vdd_ldo27: ldo27 {
++				regulator-name = "vdd_ldo27";
++				regulator-min-microvolt = <800000>;
++				regulator-max-microvolt = <2375000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			vdd_ldo29: ldo29 {
++				regulator-name = "vdd_ldo29";
++				regulator-min-microvolt = <3000000>;
++				regulator-max-microvolt = <3000000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo30: ldo30 {
++				regulator-name = "vdd_ldo30";
++				regulator-min-microvolt = <1800000>;
++				regulator-max-microvolt = <1800000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			vdd_ldo31: ldo31 {
++				regulator-name = "vdd_ldo31";
++				regulator-min-microvolt = <2800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++				regulator-always-on;
++			};
++
++			/* vibrator: haptic */
++			vdd_ldo32: ldo32 {
++				regulator-name = "vdd_ldo32";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			vdd_ldo33: ldo33 {
++				regulator-name = "vdd_ldo33";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++				regulator-ramp-delay = <12000>;
++			};
++
++			/* touchscreen: vcca */
++			vdd_ldo34: ldo34 {
++				regulator-name = "vdd_ldo34";
++				regulator-min-microvolt = <3300000>;
++				regulator-max-microvolt = <3300000>;
++			};
++
++			/* touchscreen: vdd */
++			vdd_ldo35: ldo35 {
++				regulator-name = "vdd_ldo35";
++				regulator-min-microvolt = <2800000>;
++				regulator-max-microvolt = <2800000>;
++				regulator-ramp-delay = <12000>;
++				regulator-boot-on;
++			};
++		};
++	};
++};
++
++&i2c6 {
++	samsung,i2c-sda-delay = <100>;
++	samsung,i2c-max-bus-freq = <400000>;
++
++	status = "okay";
++
++	touchscreen@20 {
++		compatible = "zinitix,bt532";
++		reg = <0x20>;
++		interrupt-parent = <&gpa0>;
++		interrupts = <6 IRQ_TYPE_LEVEL_LOW>;
++
++		pinctrl-0 = <&touch_irq>;
++		pinctrl-names = "default";
++
++		touchscreen-size-x = <720>;
++		touchscreen-size-y = <1480>;
++
++		vcca-supply = <&vdd_ldo34>;
++		vdd-supply = <&vdd_ldo35>;
++	};
++};
++
++&mmc0 {
++	pinctrl-0 = <&sd0_clk &sd0_cmd &sd0_rdqs &sd0_bus1 &sd0_bus4 &sd0_bus8>;
++	pinctrl-names = "default";
++
++	vmmc-supply = <&vdd_ldo26>;
++	vqmmc-supply = <&vdd_ldo27>;
++
++	bus-width = <8>;
++	fifo-depth = <64>;
++	non-removable;
++
++	samsung,dw-mshc-ciu-div = <3>;
++	samsung,dw-mshc-sdr-timing = <0 4>;
++	samsung,dw-mshc-ddr-timing = <2 4>;
++
++	status = "okay";
++};
++
++&mmc1 {
++	#address-cells = <1>;
++	#size-cells = <0>;
++
++	pinctrl-0 = <&sd1_clk &sd1_cmd &sd1_bus1 &sd1_bus4>;
++	pinctrl-names = "default";
++
++	mmc-pwrseq = <&pwrseq_mmc1>;
++
++	bus-width = <4>;
++	fifo-depth = <64>;
++	non-removable;
++	cap-sd-highspeed;
++	cap-sdio-irq;
++
++	samsung,dw-mshc-ciu-div = <3>;
++	samsung,dw-mshc-sdr-timing = <0 3>;
++	samsung,dw-mshc-ddr-timing = <1 2>;
++
++	status = "okay";
++
++	wifi@1 {
++		compatible = "brcm,bcm43456-fmac", "brcm,bcm4329-fmac";
++		reg = <0x1>;
++		interrupt-parent = <&gpa2>;
++		interrupts = <2 IRQ_TYPE_LEVEL_LOW>;
++		interrupt-names = "host-wake";
++	};
++};
++
++&mmc2 {
++	pinctrl-0 = <&sd2_clk &sd2_cmd &sd2_bus1 &sd2_bus4 &dwmmc2_irq>;
++	pinctrl-names = "default";
++
++	vmmc-supply = <&vdd_fixed_mmc2>;
++	vqmmc-supply = <&vdd_ldo2>;
++
++	bus-width = <4>;
++	card-detect-delay = <200>;
++	fifo-depth = <64>;
++	samsung,dw-mshc-ciu-div = <3>;
++	samsung,dw-mshc-sdr-timing = <0 3>;
++	samsung,dw-mshc-ddr-timing = <1 2>;
++	sd-uhs-sdr50;
++	sd-uhs-sdr104;
++	broken-cd;
++	disable-wp;
++
++	status = "okay";
++};
++
++&oscclk {
++	clock-frequency = <26000000>;
++};
++
++&pinctrl_alive {
++	dwmmc2_irq: dwmmc2-irq-pins {
++		samsung,pins = "gpa0-1";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <EXYNOS5433_PIN_DRV_FAST_SR1>;
++	};
++
++	key_power: key-power-pins {
++		samsung,pins = "gpa0-0";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <EXYNOS5433_PIN_DRV_FAST_SR1>;
++	};
++
++	key_voldown: key-voldown-pins {
++		samsung,pins = "gpa2-1";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <EXYNOS5433_PIN_DRV_FAST_SR1>;
++	};
++
++	key_volup: key-volup-pins {
++		samsung,pins = "gpa2-0";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <EXYNOS5433_PIN_DRV_FAST_SR1>;
++	};
++
++	pmic_irq: pmic-irq-pins {
++		samsung,pins = "gpa0-2";
++		samsung,pin-pud = <EXYNOS_PIN_PULL_UP>;
++		samsung,pin-drv = <EXYNOS5433_PIN_DRV_FAST_SR4>;
++	};
++
++	touch_irq: touch-irq-pins {
++		samsung,pins = "gpa0-6";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_EINT>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-drv = <EXYNOS5433_PIN_DRV_FAST_SR1>;
++	};
++};
++
++&pinctrl_top {
++	bt_enable: bt-enable-pins {
++		samsung,pins = "gpd4-0";
++		samsung,pin-function = <EXYNOS_PIN_FUNC_OUTPUT>;
++		samsung,pin-con-pdn = <EXYNOS_PIN_PDN_PREV>;
++		samsung,pin-pud-pdn = <EXYNOS_PIN_PULL_NONE>;
++		samsung,pin-pud = <EXYNOS_PIN_PULL_DOWN>;
++	};
++};
++
++&serial1 {
++	status = "okay";
++
++	bluetooth {
++		compatible = "brcm,bcm4345c5";
++
++		interrupt-parent = <&gpa1>;
++		interrupts = <6 IRQ_TYPE_EDGE_RISING>;
++		interrupt-names = "host-wakeup";
++
++		pinctrl-0 = <&bt_btwake &bt_hostwake &bt_enable>;
++		pinctrl-names = "default";
++
++		device-wakeup-gpios = <&gpa1 2 GPIO_ACTIVE_HIGH>;
++		shutdown-gpios = <&gpd4 0 GPIO_ACTIVE_HIGH>;
++
++		max-speed = <3000000>;
++	};
++};
++
++&serial2 {
++	status = "okay";
++};
++
++&usbdrd {
++	vdd33-supply = <&vdd_ldo8>;
++
++	status = "okay";
++};
 
 -- 
-2.53.0
+2.56.1
 
 
