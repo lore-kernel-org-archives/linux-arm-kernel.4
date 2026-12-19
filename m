@@ -2,32 +2,33 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B17B606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B7F606A334
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 22:21:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vy0dbmP4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SHuU2524
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ch/JCFb9R0ICRmBJLXnb4/cEv/klv/I5RMo7ui9sW2Y=; b=vy0dbmP4puPEwr
-	verQ11ioUNJuzMsyxelgpEkYWQBlJk4986jtbgJtUPr1d2s6CJJ8fJiE2DtgllFhgcSQv6VMx/WCP
-	BhHC+oZ45vfnuhQwnmHMMFF8XUxBf1zOXnMNMqRVD8AGxlZXZNzHFShMehBIDjmBYUj8rxYI/OGxn
-	ERp0BIFnfgAmkWJtZp80u8j23ZMvIZDux3dOmbUBV43MEq5q89xyaDiciODO2MzZ4Z8/mFA+L/7OB
-	4t3UZGdybOK3SYOCsJF2Hpdnfc+EljsFsx8e1jRyabf2pOLqd0muEbYBTJG9bOp/rf3AbBGgjMHoa
-	OKVN8MzjCnEki8IFmuJg==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WJcEz/CqwXWhN+A2aAi2LouyMIny502fO2Ewm7lb5xE=; b=SHuU2524IdVVNCX5ELroxCLzDw
+	odq+hXVGDwnADaHnvgA38yWcl1cBwyPSk8HLdjO0yuzHDX60grIajZhbsDJNNARoqrhABjFAFKl69
+	OBTM7y2X/PISuD4rzeUqIU2BTZemIEdxBKoWGtIgEZc9KzTg7hOMd8H4L6ieLHH7nvKfWPMb8f9JX
+	SLeC5yY/HLCoPLZ9yr7CKcicYb3779YTd9YerobuEAoIo+uKZPik3hrQFosklRdbjbBVyDOc2NfL2
+	PL1+vK4oXRf3N/XObnvoErnPuhnrI3IqNAzKYU5l4QFy397i+5jOox8KxYXj8zODMtllyyYVuRLvJ
+	6YNecWHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf2ne-00000005MtT-39H7;
-	Sat, 19 Dec 2026 22:21:10 +0000
+	id 1xf2nN-00000005Mn0-17WO;
+	Sat, 19 Dec 2026 22:20:53 +0000
 Received: from linkmauve.fr ([82.65.109.163])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf2nJ-00000005MlF-2Oml;
-	Sat, 19 Dec 2026 22:20:52 +0000
+	id 1xf2nJ-00000005MlD-2Co3;
+	Sat, 19 Dec 2026 22:20:51 +0000
 Received: by linkmauve.fr (Postfix, from userid 1000)
-	id 9A7B472DB7CC; Sat, 19 Dec 2026 23:20:45 +0100 (CET)
+	id F0D3E72DB7C6; Sat, 19 Dec 2026 23:20:43 +0100 (CET)
 From: Link Mauve <linkmauve@linkmauve.fr>
 To: Srinivas Kandagatla <srini@kernel.org>
 Cc: Link Mauve <linkmauve@linkmauve.fr>,
@@ -77,18 +78,17 @@ Cc: Link Mauve <linkmauve@linkmauve.fr>,
 	linux-arm-msm@vger.kernel.org,
 	linux-stm32@st-md-mailman.stormreply.com,
 	rust-for-linux@vger.kernel.org
-Subject: [PATCH v8 2/3] nvmem: core: deprecate reg_write callback with reg_write_const
-Date: Sat, 19 Dec 2026 23:20:37 +0100
-Message-ID: <20261219222040.1846187-3-linkmauve@linkmauve.fr>
+Subject: [PATCH v8 0/3] nvmem: migrate to const void * in reg_write
+Date: Sat, 19 Dec 2026 23:20:35 +0100
+Message-ID: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
-References: <20261219222040.1846187-1-linkmauve@linkmauve.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_142049_897225_ECF736C8 
-X-CRM114-Status: GOOD (  17.73  )
+X-CRM114-CacheID: sfid-20261219_142049_721201_134A55C2 
+X-CRM114-Status: GOOD (  16.60  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,10 +100,10 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
@@ -113,138 +113,112 @@ by the callback.
 
 This was found while drafting the nvmem-provider Rust abstraction.
 
-Signed-off-by: Link Mauve <linkmauve@linkmauve.fr>
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
----
- drivers/nvmem/core.c           | 24 ++++++++++++++++--------
- drivers/nvmem/internals.h      |  1 +
- include/linux/nvmem-provider.h |  6 +++++-
- 3 files changed, 22 insertions(+), 9 deletions(-)
+Thanks to the guidance of Andy Shevchenko, this now introduces a new
+callback and deprecates the existing one, with the goal of renaming the
+new one into the old one once no user remains in the kernel.
 
-diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 0da4c509ad40..dbb5d6987bbf 100644
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@ -67,14 +67,17 @@ static int nvmem_access_chunk(struct nvmem_device *nvmem,
- 		return ops->reg_read(nvmem->priv, offset, val, bytes);
- 	}
- 
--	if (!ops->reg_write)
-+	if (!ops->reg_write && !ops->reg_write_const)
- 		return -EOPNOTSUPP;
- 
- 	ret = gpiod_set_value_cansleep(nvmem->wp_gpio, 0);
- 	if (ret)
- 		return ret;
- 
--	wr_ok = ops->reg_write(nvmem->priv, offset, val, bytes);
-+	if (ops->reg_write_const)
-+		wr_ok = ops->reg_write_const(nvmem->priv, offset, val, bytes);
-+	else
-+		wr_ok = ops->reg_write(nvmem->priv, offset, val, bytes);
- 
- 	ret = gpiod_set_value_cansleep(nvmem->wp_gpio, 1);
- 	if (ret)
-@@ -305,7 +308,7 @@ static umode_t nvmem_bin_attr_get_umode(struct nvmem_device *nvmem)
- 	if (!nvmem->read_only)
- 		mode |= 0200;
- 
--	if (!ops->reg_write)
-+	if (!ops->reg_write && !ops->reg_write_const)
- 		mode &= ~0200;
- 
- 	if (!ops->reg_read)
-@@ -347,13 +350,13 @@ static umode_t nvmem_attr_is_visible(struct kobject *kobj,
- 		return 0;
- 
- 	/*
--	 * If the device has no .reg_write operation, do not allow
--	 * configuration as read-write.
-+	 * If the device has no .reg_write or .reg_write_const operation, do
-+	 * not allow configuration as read-write.
- 	 * If the device is set as read-only by configuration, it
- 	 * can be forced into read-write mode using the 'force_ro'
- 	 * attribute.
- 	 */
--	if (attr == &dev_attr_force_ro.attr && !ops->reg_write)
-+	if (attr == &dev_attr_force_ro.attr && !ops->reg_write && !ops->reg_write_const)
- 		return 0;	/* Attribute not visible */
- 
- 	return attr->mode;
-@@ -971,7 +974,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	if (!config->dev)
- 		return ERR_PTR(-EINVAL);
- 
--	if (!config->reg_read && !config->reg_write)
-+	if (!config->reg_read && !config->reg_write && !config->reg_write_const)
- 		return ERR_PTR(-EINVAL);
- 
- 	nvmem = kzalloc_obj(*nvmem);
-@@ -1027,6 +1030,7 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 
- 	ops->reg_read = config->reg_read;
- 	ops->reg_write = config->reg_write;
-+	ops->reg_write_const = config->reg_write_const;
- 
- 	nvmem->owner = config->owner;
- 	if (!nvmem->owner && config->dev->driver)
-@@ -1061,8 +1065,12 @@ struct nvmem_device *nvmem_register(const struct nvmem_config *config)
- 	if (rval)
- 		goto err_put_device;
- 
-+	if (ops->reg_write)
-+		dev_warn(&nvmem->dev, "Usage of reg_write in nvmem is deprecated, please "
-+		                      "migrate to reg_write_const.\n");
-+
- 	nvmem->read_only = device_property_present(config->dev, "read-only") ||
--			   config->read_only || !ops->reg_write;
-+			   config->read_only || (!ops->reg_write && !ops->reg_write_const);
- 
- #ifdef CONFIG_NVMEM_SYSFS
- 	nvmem->dev.groups = nvmem_dev_groups;
-diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
-index b461ec6a0e86..f531a62dc22b 100644
---- a/drivers/nvmem/internals.h
-+++ b/drivers/nvmem/internals.h
-@@ -13,6 +13,7 @@
- struct nvmem_operations {
- 	nvmem_reg_read_t	reg_read;
- 	nvmem_reg_write_t	reg_write;
-+	nvmem_reg_write_const_t	reg_write_const;
- };
- 
- struct nvmem_device {
-diff --git a/include/linux/nvmem-provider.h b/include/linux/nvmem-provider.h
-index 6063fe5b7784..e944530999b4 100644
---- a/include/linux/nvmem-provider.h
-+++ b/include/linux/nvmem-provider.h
-@@ -20,6 +20,8 @@ typedef int (*nvmem_reg_read_t)(void *priv, unsigned int offset,
- 				void *val, size_t bytes);
- typedef int (*nvmem_reg_write_t)(void *priv, unsigned int offset,
- 				 void *val, size_t bytes);
-+typedef int (*nvmem_reg_write_const_t)(void *priv, unsigned int offset,
-+				       const void *val, size_t bytes);
- /* used for vendor specific post processing of cell data */
- typedef int (*nvmem_cell_post_process_t)(void *priv, const char *id, int index,
- 					 unsigned int offset, void *buf,
-@@ -93,7 +95,8 @@ struct nvmem_cell_info {
-  * @root_only:	Device is accessibly to root only.
-  * @of_node:	If given, this will be used instead of the parent's of_node.
-  * @reg_read:	Callback to read data; return zero if successful.
-- * @reg_write:	Callback to write data; return zero if successful.
-+ * @reg_write:	**DEPRECATED** - please use reg_write_const instead.
-+ * @reg_write_const:	Callback to write data; return zero if successful.
-  * @size:	Device size.
-  * @word_size:	Minimum read/write access granularity.
-  * @stride:	Minimum read/write access stride.
-@@ -128,6 +131,7 @@ struct nvmem_config {
- 	struct device_node	*of_node;
- 	nvmem_reg_read_t	reg_read;
- 	nvmem_reg_write_t	reg_write;
-+	nvmem_reg_write_const_t	reg_write_const;
- 	int	size;
- 	int	word_size;
- 	int	stride;
+Changes since v7:
+- Link to v7:
+  https://lore.kernel.org/rust-for-linux/20261012195213.875403-1-linkmauve@linkmauve.fr/T/
+- Rebase on top of linux-next 20261218, which had a few changes in
+  core.c, as well as in the imx-ocotp-scu and sprd-efuse drivers,
+  hopefully in time for 7.5 this time.
+
+Changes since v6:
+- Link to v6:
+  https://lore.kernel.org/rust-for-linux/20260920111000.2404131-1-linkmauve@linkmauve.fr/T/
+- Rebase on top of linux-next 20261012, which had a few changes in
+  core.c.
+- Drop the fourth patch, the COMPILE_TEST fix, since it was unreviewed
+  and can go into its own series.
+- Fix a potential bug found by a bot, in the reported name of the
+  dev_warn().
+- Add the collected Reviewed-by tag.
+
+Changes since v5:
+- Link to v5:
+  https://lore.kernel.org/rust-for-linux/20260804135940.2378737-1-linkmauve@linkmauve.fr/T/
+- Add a dev_warn() when registering a nvmem driver with a deprecated
+  reg_write callback.
+- Add a fourth patch enabling COMPILE_TEST on three more nvmem drivers,
+  which forgot to depend on that config.
+- Remove a few unneeded (void *) and (const void *) casts in core.c.
+
+Changes since v4:
+- Link to v4:
+  https://lore.kernel.org/rust-for-linux/20260726131724.15299-1-linkmauve@linkmauve.fr/T/
+- Rebase on top of linux-next 20260803, the previous series didn’t apply
+  any more due to changes in core.c.
+- Also convert the at24, at25, eeprom_93xx46 and m24lr drivers to the
+  new reg_write_const callback, these were missed because they got moved
+  to the nvmem directory in linux-next between v3 and v4.
+
+Changes since v3:
+- Link to v3:
+  https://lore.kernel.org/rust-for-linux/20260716142415.28718-1-linkmauve@linkmauve.fr/T/
+- Drop Apple SPMI patch, which had already been independently included
+  in linux-next as 7089170e1df160f5f8fb395bc5aa2e2697b4e896.
+- Reword the cover letter’s subject.
+- Reorder the meson firmware patch before the other ones, so that every
+  commit is always working correctly.
+
+Changes since v2:
+- Link to v2:
+  https://lore.kernel.org/rust-for-linux/aljAqBNVXV1aVJqx@luna/T/
+- Rebase on top of linux-next/master.
+- Fix logic error which made all devices read-only.
+- Remove a blanket cast of function pointers to void * in
+  apple-spmi-nvmem (patch 3).
+- Also fix constness of write buffer in firmware: meson, which is used
+  exclusively by meson-efuse (patch 4).
+- Re-review all changes to make sure the passed types are more correct
+  than they were before.
+- Actually test with COMPILE_TEST, which I forgot to enable before…
+
+Changes since v1:
+- Link to v1:
+  https://lore.kernel.org/rust-for-linux/20260715175229.24672-1-linkmauve@linkmauve.fr/
+- Removed all changes to other subsystems than nvmem.
+- Added a new reg_write_const callback instead of changing the exisitng
+  reg_write.
+- Deprecated the existing reg_write callback, it will get removed once
+  all users in the kernel will be done migrating to the new one.
+
+Link Mauve (3):
+  firmware: meson: pass a const buffer to meson_sm_call_write()
+  nvmem: core: deprecate reg_write callback with reg_write_const
+  nvmem: make all reg_write callbacks take const void *
+
+ drivers/firmware/meson/meson_sm.c       |  2 +-
+ drivers/nvmem/apple-spmi-nvmem.c        |  4 ++--
+ drivers/nvmem/at24.c                    |  6 +++---
+ drivers/nvmem/at25.c                    |  4 ++--
+ drivers/nvmem/bcm-ocotp.c               |  8 ++++----
+ drivers/nvmem/core.c                    | 24 ++++++++++++++++--------
+ drivers/nvmem/eeprom_93xx46.c           |  6 +++---
+ drivers/nvmem/imx-ocotp-scu.c           |  6 +++---
+ drivers/nvmem/imx-ocotp.c               |  6 +++---
+ drivers/nvmem/internals.h               |  1 +
+ drivers/nvmem/lan9662-otpc.c            |  6 +++---
+ drivers/nvmem/lpc18xx_eeprom.c          |  6 +++---
+ drivers/nvmem/m24lr.c                   |  4 ++--
+ drivers/nvmem/max77759-nvmem.c          |  4 ++--
+ drivers/nvmem/meson-efuse.c             |  8 ++++----
+ drivers/nvmem/qcom-spmi-sdam.c          |  6 +++---
+ drivers/nvmem/qfprom.c                  |  6 +++---
+ drivers/nvmem/rave-sp-eeprom.c          |  6 +++---
+ drivers/nvmem/snvs_lpgpr.c              |  4 ++--
+ drivers/nvmem/sprd-efuse.c              |  4 ++--
+ drivers/nvmem/stm32-bsec-optee-ta.c     |  2 +-
+ drivers/nvmem/stm32-bsec-optee-ta.h     |  4 ++--
+ drivers/nvmem/stm32-romem.c             | 10 +++++-----
+ drivers/nvmem/zynqmp_nvmem.c            |  6 +++---
+ include/linux/firmware/meson/meson_sm.h |  2 +-
+ include/linux/nvmem-provider.h          |  6 +++++-
+ 26 files changed, 82 insertions(+), 69 deletions(-)
+
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
 2.56.1
 
