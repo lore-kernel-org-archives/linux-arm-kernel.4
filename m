@@ -2,93 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F48606A331
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 09:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79FBA606A6B6
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 09:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=j6zpYI7y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ePrC9+md;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=R1nnwCf9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UA8FkxdgjWvM1KVaOTUKbcBEtY5RYeS7KgbHAgt4458=; b=j6zpYI7ypaYFDB
-	f4V8M1H7zbbetWwUTaJlHcRJqPMO2N5HTygfdhJTT7aqOtC0EGG1+80Ng1lpaUpWjLPqr2GYFvHZL
-	8SNNn1MeBls4A/I1rcvy2abq7bpvuP6vMk9Rb9h/qpdBKCV2nTxMTzt1B8z6rjRz5fsUS9sKerXMe
-	Sva6036vdgR6awL707pVtqwzSGLJG4MfQEWS+GTCe1tIUf1U5WtmYa56DwYEoBRJ22pWGyqLJzu2J
-	fC9FyX0SsC88hMBaL8ZbXUvxi8v3Sdj6A2jXowndwxy5oZKyIO8WMZSg0A8JzvxVoO3NTyYzIHk9E
-	V/E5LEF3Y/iN+WM4IeSQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GewawEfJfJit/Feb2VRElevr97nnki3pU4VFqdGiss8=; b=ePrC9+mdzj4TdaJKtndNwjpEx0
+	Tdc8L0aSY4IP67xxCTyjluqQFBDKYNJvpdrYStfJ0rr7lke+VFSkDIuTtdqHuyEhks8OO5CTL4pea
+	D7izVceD6dfPZ51pV7DAT52bQ9Ru5BfOW21i6dxQyat3ENa9qxTYTDdYVogoThUAKwFp7JQEqauf8
+	o2bqBtFuJIeKoRyfCNckxcLi8nIE1vNb+eFL7yJ3G72mbfgMnrgSez5ID/muMMobN1Hn8VxHbczVE
+	y3wkL5c6H9j4NktnjgNjCARXkCCbpDJ0SqZmf998gHzYMWPDzBRfsT9JVcYZHyzU9NVsRl0Dho5R2
+	nqg3HUsA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeqlU-00000004VMC-459S;
-	Sat, 19 Dec 2026 09:30:09 +0000
-Received: from mail-wr1-f41.google.com ([209.85.221.41])
+	id 1xeqpp-00000004Vsf-40HF;
+	Sat, 19 Dec 2026 09:34:37 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeqlM-00000004VIO-1K3g
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 09:30:01 +0000
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4ef23c94113so90503f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 01:29:59 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797672598; x=1798277398;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UA8FkxdgjWvM1KVaOTUKbcBEtY5RYeS7KgbHAgt4458=;
-        b=c9kzdLYK9kTbie8N7O+nWIO6wZKtx9jVngANNrp3VE3RmLBcEF7ZcUNFj38bORfPYz
-         e1XDZH2NwRRE39ZBd6TGc+D8pMfPPuEE4pG0Q2m4l6hFPjnWN/ww2T2WzN6JeHXKO1Ai
-         TShZW0prJqNj0BBg85Luka1r2Dp5hrHzJfNZj3g9u6jwB2MgaU+urzKHlriYv1lwKnyi
-         GioqACUTJtfG/GzR7Lo2RLsaQusPGPAJS1N0a6jAFaHwLATLBbGf4R7jMg8vKHXAH0I6
-         SJXZjn7Cg+POGy/Oy09k69stTqfsfCNLcaYTdKRUVch4wezNsyr611KQyQH7f1SiqYe1
-         m9ZA==
-X-Forwarded-Encrypted: i=1; AL+hErHQam0lf2vwImln9bGfF6gVAUku5u9xkW+6/LP6fTmkWHE5hZVqNDpWo5amZ4sp0zpu7ug2IpnispQGsrbjcyN4@lists.infradead.org
-X-Gm-Message-State: AB4q+uE5HpSOU5YEkUQWEmNsUf+td/tNBJbSFupiyenpGJCgo3XwVPSI
-	wV6amubud90JYvdeACZJaB2F0pEcqq1IBuay2NKhc0pleDCg0d0yRJqO
-X-Gm-Gg: AZFdTZdbayMjta8aQwrqKUcMjwPLnBZCsz+Z/j9iDVdokz9Y8c1yjHm0/kGxOnH9pj7
-	es3n/rORzv3uVoWtaaSXfU5ZItko3kEDpionV1Jo+4PeHPkQQhyosfWChWL7v17I1WyHrzCa/65
-	mQ9QHs5wnchbTyE7whEOwXagX6WTbY9pNxmrkNDF8uRwHZbyzomdzRJTX5K1v9cSpLnpGb57jIw
-	lTFXLXEZQKb1gzIw3KdfJ85B8FwXFQHUlGMhJfKpRwg8zdxsJyVfVDB6DJ/3e1Png1MN7X4qq9h
-	b+WxNGFnZK2/CMGDjVppCb1Fu9/+pjqr7Ug605DTFeXUMryhbzsvYW1EW5aKU2qVB4JDs3pzjiq
-	88x8/JHVRPPjNW3ZygbdR0IKG6SkP3q4t+e9JmToYfxs85040Lfum4idC7RtRNSygGrxJqWqX9O
-	2aOmUCQddwHsIEuCCQvCby3Q9vX+MfZXuFN7BLaZlq5919b/osU2OT0R+zjCwYVLHUuI8HHuHF0
-	DFv36qNc9UA1qcoQzGE328YGlaMw+yOhco4j8at0OKo4S15JyHDSW+int98jK6g8Y7S++r+oFRK
-	HfOYmSNZurryOSFiXw4f6u3R7TzawRdqunRYeySAM2nIOuGgZ79ckZy2TaABpoKrONERHwGhLMQ
-	x+TsaWTNP9jAIQ9Y0KFhCRB2UCo6uGh+xIBLfhIHgGQ96/Q==
-X-Received: by 2002:a5d:5f4e:0:b0:4e0:24a1:6428 with SMTP id ffacd0b85a97d-4ee5383e049mr4904386f8f.26.1797672598331;
-        Sat, 19 Dec 2026 01:29:58 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1419f78sm2595105f8f.31.2026.12.19.01.29.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 01:29:57 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jian Hu <jian.hu@amlogic.com>,
-	Chuan Liu <chuan.liu@amlogic.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT v3 11/11] clk: meson: g12a: enable rate setting for vid_pll_div
-Date: Sat, 19 Dec 2026 09:29:54 +0000
-Message-ID: <20261219092954.916158-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
-References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr> <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
+	id 1xeqpn-00000004VrI-0hTG;
+	Sat, 19 Dec 2026 09:34:36 +0000
+X-UUID: 6488cecafb8f11f1a36277631523a8d6-20261219
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=GewawEfJfJit/Feb2VRElevr97nnki3pU4VFqdGiss8=;
+	b=R1nnwCf9QwuOcW5/YxWZQsp1y9HRxpMZJnegBaK3+Uzrhj6phKKb+D40rRkhR9pB2NwqMr3KWNBvNyTJqj1CbZWPEnJukLUWSGcOvmeUwNPQjHK26LBwA/R8qHo7Ldscd/C29lgBRAEhHamD8nIDYLVqPFyPIj9SFZRd6Krn6u8=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:39deb346-527b-4d97-b658-5c063fccdfe0,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:5f4e975d-015b-4567-a751-877975c3a545,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|136|160|836|865|888|898,TC:-5,Conten
+	t:0|15|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:ni
+	l,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:
+	0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 6488cecafb8f11f1a36277631523a8d6-20261219
+Received: from mtkmbs11n2.mediatek.inc [(172.21.101.187)] by mailgw01.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 290276870; Sat, 19 Dec 2026 02:34:31 -0700
+Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Sat, 19 Dec 2026 17:34:28 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Sat, 19 Dec 2026 17:34:26 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
+	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
+ Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Kyrie Wu <kyrie.wu@mediatek.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Ricardo Ribalda
+	<ribalda@chromium.org>, Kees Cook <kees@kernel.org>, Hans Verkuil
+	<hverkuil+cisco@kernel.org>, Fei Shao <fshao@chromium.org>, Haoxiang Li
+	<haoxiang_li2024@163.com>, Chen-Yu Tsai <wenst@chromium.org>, Laurent
+ Pinchart <laurent.pinchart+renesas@ideasonboard.com>, Tomasz Figa
+	<tfiga@chromium.org>, Philipp Zabel <p.zabel@pengutronix.de>, Benjamin
+ Gaignard <benjamin.gaignard@collabora.com>, Qianfeng Rong
+	<rongqianfeng@vivo.com>, Irui Wang <irui.wang@mediatek.com>, Jacopo Mondi
+	<jacopo.mondi@ideasonboard.com>, Fan Wu <fanwu01@zju.edu.cn>,
+	<linux-media@vger.kernel.org>, <devicetree@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-mediatek@lists.infradead.org>
+CC: Sakari Ailus <sakari.ailus@linux.intel.com>
+Subject: [PATCH v11 01/14] media: mediatek: vcodec: support vcp architecture
+Date: Sat, 19 Dec 2026 17:34:10 +0800
+Message-ID: <20261219093423.2468448-2-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
+References: <20261219093423.2468448-1-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_013000_380453_78B4DFE5 
-X-CRM114-Status: GOOD (  14.74  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261219_013435_210810_795BDD16 
+X-CRM114-Status: GOOD (  12.87  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,60 +102,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ronald,
+Some platforms expose the video codec through the VCP coprocessor.
+Use the VCP architecture when the VCP coprocessor is found.
 
-On 17/12/26 19:24, Ronald Claveau wrote:
-> Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
-> disabled and its "hdmi_pll" parent is enabled.
+Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
+---
+ drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h  | 1 +
+ .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c      | 3 +++
+ 2 files changed, 4 insertions(+)
 
-I tested v3 on a Khadas VIM3 (G12B, A311D), on a4b9f7723cd9 with
-Jian's meson_refactor_n v4. DRM_MESON is built in, and the monitor runs
-1920x1080@60 (pixel clock 154.19 MHz).
-
-With this patch the screen goes black at boot. It is the High item
-from sashiko: at "clk: Disabling unused clocks", CLK_OPS_PARENT_ENABLE
-on vid_pll_div makes the core enable and then disable the hdmi_pll
-chain. The enable does nothing, because the PLL already runs. The
-disable drops the count to 0, and meson_clk_pll_disable() puts the PLL
-in reset. CLK_IGNORE_UNUSED on hdmi_pll_dco does not stop this.
-
-What I see:
-- One second after the unused clocks are disabled:
-  "[CRTC:44:meson_crtc] vblank wait timed out", then "flip_done timed
-  out" every 10 s. User space comes up after about 9 minutes.
-- clk-measure: encp, enci, hdmi_tx_pixel and vid_pll_div_out read 0 Hz.
-- clk_summary: hdmi_pll_dco hardware enable is N.
-
-With clk_ignore_unused, the picture stays. With only
-CLK_OPS_PARENT_ENABLE removed from g12a_vid_pll_div, the picture also
-stays, hdmi_pll_dco stays enabled, and encp measures 154.19 MHz.
-
-I think it depends on the order. Here the DRM driver sets the mode
-before the unused clocks are disabled. If meson-drm is a module, it
-programs the PLL again after that, which may be why it works on your
-VIM1. 06/11 adds the same flag to gxbb_vid_pll_div, so GXBB/GXL with
-DRM_MESON=y may show the same. I have no GX board to check.
-
-vid_pll_div has no gate, so the parent enable/disable during the
-unused walk does nothing useful for it. If the flag is needed for the
-set_rate sequence, maybe the parent can be enabled only there, until
-the DRM driver holds a reference on the clock.
-
-Also from sashiko: the commit message says gxbb_vid_pll_div, but this
-patch changes g12a_vid_pll_div.
-
-About the DRM part you dropped from v3: Neil suggested that my T7
-display series should follow your work. Do you plan to post the
-meson_vclk.c conversion as its own series? I would like to base on it,
-and I can test it on the VIM3.
-
-Thanks,
-Lucas
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
+index 300363a40..c1642fb09 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw.h
+@@ -14,6 +14,7 @@ struct mtk_vcodec_enc_dev;
+ enum mtk_vcodec_fw_type {
+ 	VPU,
+ 	SCP,
++	VCP,
+ };
+ 
+ enum mtk_vcodec_fw_use {
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+index b4648ff6d..da051e8cb 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
+@@ -379,6 +379,9 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
+ 	} else if (!of_property_read_u32(pdev->dev.of_node, "mediatek,scp",
+ 					 &rproc_phandle)) {
+ 		fw_type = SCP;
++	} else if (!of_property_read_u32(pdev->dev.of_node, "mediatek,vcp",
++					 &rproc_phandle)) {
++		fw_type = VCP;
+ 	} else {
+ 		dev_dbg(&pdev->dev, "Could not get vdec IPI device");
+ 		return -ENODEV;
 
