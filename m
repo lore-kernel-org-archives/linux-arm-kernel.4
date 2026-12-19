@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 481BB606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 07:51:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A86606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 07:52:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GQAX2McI;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=RYnNALX6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k1URNsDg;
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=rEiwPF8d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,104 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=az3dzf/orN2SZI0UzlXlxHa4b65yy89JT66QaGWSkLE=; b=GQAX2McIGvDg1miakqlUGhjtke
-	cW045jcBoAR8seryFxaoSLgXHgLF0Ka7rQt/TeiCmITgYMrRlIKHN5o55NWnaHI1VLXCBOig1c4lq
-	Eyq+86PPGn/X648tC+ehrtEw+MkKVJahttw05+5kcfn58I0vFBPCGSjqtHSpozertXsDn6qsw3H/M
-	TQfZaI9GnmvwNNh/yW3ybt2hvXpbTejbcSVM2zHFp3s9L7O8IKDtNPjw0O75mxwphKX8YLu5Q9NJr
-	gtIFwOrdxMhMW0ux3FTNrh4AyL1BD0jLRhsGLgUyyRalG59UgV4vclldoYT0rv/BeXyqL7IYtmu9k
-	9mwKb7lQ==;
+	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=; b=k1URNsDgHe9Hx0PFeoapxSMyJU
+	UQ08+/OJPvrUJ5/r5YxffyoHJ5Y666vZGJ/RE2UbC4h3owQ77MPHOlmnTPalEU1R0KowuVL31k1cD
+	60fkr9S+twqVZ1Rx4J7IRPfA5gARbLisdN6Fz1f8waTpR8H2bQOXY32u9M93WNZ5+9yQ81lsFaOpj
+	e7qfrRRP+3nTHa/Z80DCO3ZnpliSFzIJQoetxq/WeDAbMhopa7choymxXb1puBukaiKH5L50vX50v
+	9IcV/EnZhYIQK6sUYT+wACQEAMElnLS3ehnxGSFGpl2yyKwVjbu0QUMI7RmnCWn0PnNy0q4lrCZmx
+	L6EX35iA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepDp-00000004KVW-0Yku;
-	Sat, 19 Dec 2026 07:51:17 +0000
-Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
+	id 1xepEz-00000004Kge-267V;
+	Sat, 19 Dec 2026 07:52:29 +0000
+Received: from out28-99.mail.aliyun.com ([115.124.28.99])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xepDl-00000004KUr-2hlL
+	id 1xepEv-00000004KeU-28q0
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 07:51:15 +0000
-Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-4ed3146c1c5so903523f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 23:51:12 -0800 (PST)
+	Sat, 19 Dec 2026 07:52:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797666671; x=1798271471; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=az3dzf/orN2SZI0UzlXlxHa4b65yy89JT66QaGWSkLE=;
-        b=RYnNALX6jZMf7yEWwUpUUG+IeVbgxudYPVNRyMrTCsjuScV17dA4G2iX/ODVX2Y6Er
-         wVpk4LOklNi1uY2J3BUWNgS8gsCM3f/u+YNqZY3lkiWtOgliXRtAfWFMtYZ7wiwGH8Ve
-         HffE9zQMW3ZKN99zoYNsOQpMjgXtlmfW03blY=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797666671; x=1798271471;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=az3dzf/orN2SZI0UzlXlxHa4b65yy89JT66QaGWSkLE=;
-        b=eUbnCf7r371EV+Um9iGkgBQbjqH5VJCjMopUtYxinUIP+lyCRhuuCBLdfg9H3tv97S
-         qjgcsYc3sxImIBg4jOj0D1qqEaJGyS6ieTK2/OYMV5nekU3FA7Y6/DS6YDtOGE/xq4ZU
-         Zn6aYhc9Si9puZVQ8+jdR/5gTLIAOR9azR0fHmvwTrQqCPz9huD+u87dlfDKrosM3LE3
-         7BL6Tniev79zAACUT0DM+tZ5mcL/pX7gAF8Qt2HMa0XWGLcqOZE95IV1V//C9QZ9d3ux
-         2WxBckKPfLdGmxEaJ32ZoH/9YCkk//Jmjzv5cBUD/hB1ieYy5TMjEJc3uByYBmovCsFx
-         bigg==
-X-Forwarded-Encrypted: i=1; AL+hErFhRQBIZWCeMoHwteNBmg+XT4OkquVdbt9Cc4YbwCIWgEdT5iwQ1q/0aUkfqyh+eaQ6Ucz1JFfzfoJBt8F3kfch@lists.infradead.org
-X-Gm-Message-State: AB4q+uHZIYKN1qHNa+KkImzl+W7HqE//usbnDoSUq9piSiIjbf9Hxk6P
-	A5OjSF0ylkSLGyzz17kc2va+PMj72O7xaK1vWqY2q0e6I39+Z05qLM04w6Y0/L5fvCwh64JCJgv
-	OWe+Adu8=
-X-Gm-Gg: AZFdTZcGUbNYtuUqFIacGD85klZ1UJhaTPDrAYVhR6N/dq3ZOB1uGyCQRFY3uHTsm9p
-	TYJuGa2JDkuai7SS7lXT7MsPVFVg28dr0TlIY5yQj9qrzF2Dc2Y7JzTc7vICK3Po1ePcWCwsIC4
-	S3aG/NWj3CZzt3mr5CpLirH8WHRiJmLy4fVxmwHijbKAM96yeBLQyR20E9x8WeSCouzQBGJz5Zv
-	6bZjiKYuyBbljHXZ/PxBgiOPIQU+YvnxeTCvh3SrzmYcwR9SyJW7zg4tOHtv2jVwWG3XdX3tmJL
-	dzgwrWxZtneY5Q3WMEc0JCeuXcu8kODG1mP1FdbJmWwQhTPHVqMW+9UDARVkDhBUJ+ahwVK7cCi
-	5+gxL2UTjyTyI9D6quycr7tYT/1TyZg+NfERt0EaCjAoo5qIM+SICfWaIKeCSXUmw8x4D1nX2OG
-	dlACbGL9XIkarkc2OhAxHxmNIbLc40tg78vtO4PNWFyXw4QU+4JjaAvyAZBpbyXRlrLV/QBfSgq
-	nunQ8qrxfF/FiQyLLXriL95SK3uIajKilZU9916zG/hcQ9gjgxzzK+o1h5zvzQgq6+AdO1sd/ss
-	iqznG7FeYUweFJYVnOkymMvryFZheSmVwyHvgtLCfZyTQNntZCPB1Hp57Jg0PB+OWn5Pf1i7WPG
-	nEVaahGUyZC9mpL8uPQaHWx4/G7hY6gEuJS2xblQ+2sSTSzMiIya7Dod0nM0hpexWOh067fq063
-	qpoM3IjLqBAo9k4WGegP2hdlhudjcbBto2t8inrEf/wrdVwXHK4Pr7gwgnF20yM4XCB2b/8Fk=
-X-Received: by 2002:a5d:6584:0:b0:4ba:18fa:1187 with SMTP id ffacd0b85a97d-4eee37bf69cmr1088134f8f.46.1797666671161;
-        Fri, 18 Dec 2026 23:51:11 -0800 (PST)
-Received: from dario-ThinkPad-P14s-Gen-5.homenet.telecomitalia.it (host-79-50-119-237.retail.telecomitalia.it. [79.50.119.237])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0346sm2245301f8f.42.2026.12.18.23.50.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 23:51:10 -0800 (PST)
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-To: Frank Li <Frank.Li@nxp.com>
-Cc: coresight@lists.linaro.org,
-	regressions@lists.linux.dev,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org,
-	Mike Leach <mike.leach@arm.com>,
-	Leo Yan <leo.yan@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com,
-	Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com,
-	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Conor Dooley <conor+dt@kernel.org>,
+	d=xiaopeng.com; s=default;
+	t=1797666735; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=RWmeykbmD/Exg70DbskPdsCG5ktLEeJzrnflsXnXFV4=;
+	b=rEiwPF8dFnBIJTsGLMEvJ0LO5avbJvo6wrRREsgxm0FNiG8NRHzPp4w8VtVg3MHFJ8zVDPIK2gjCRoJYbGS2YNARkqnMnBpja2WLlT9kxOmqj4epO+GU1oCQ85P2gUdLExYKRnjMMsoVTE4EGjb/j6dib0TslB6xKt05OE8MYnw=
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07436259|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.696177-0.0122956-0.291527;FP=10380776729856458392|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kRTQmH7_1797666732;
+Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kRTQmH7_1797666732 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Sat, 19 Dec 2026 15:52:13 +0800
+From: Liu Chao <liuc63@xiaopeng.com>
+To: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>,
-	devicetree@vger.kernel.org,
+	Peng Fan <peng.fan@nxp.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the ETM nodes
-Date: Sat, 19 Dec 2026 08:50:48 +0100
-Message-ID: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
-X-Mailer: git-send-email 2.43.0
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org,
+	Lin Qiaojie <linqj@xiaopeng.com>
+Subject: [PATCH] firmware: imx: sm-misc: bound the reset reason index from the firmware
+Date: Sat, 19 Dec 2026 15:52:12 +0800
+Message-ID: <20261219075212.1046407-1-liuc63@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_235113_794963_840AADB5 
-X-CRM114-Status: GOOD (  13.90  )
+X-CRM114-CacheID: sfid-20261218_235226_887948_7045F577 
+X-CRM114-Status: GOOD (  14.81  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,93 +74,129 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With CPU0 powered down, a read of the peripheral ID registers of the
-ETMs blocks until CPU0 is powered up again.
+scmi_imx_misc_get_reason() prints the name of the reset reason that the
+firmware reports:
 
-Since commit 65705b18162b ("cpuidle: psci: Move initialization a bit
-earlier in the boot sequence") CPU0 may already be in cpu-pd-wait when
-the AMBA bus reads them. The boot then stalls or hangs until the
-watchdog resets the board.
+    rst = (const char **)of_machine_get_match_data(allowlist);
+    ...
+    dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
+             system ? "SYS" : "LM", rst[boot.reason],
 
-Provide the peripheral ID in the device tree, as it was before commit
-ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm
-nodes"), so that the registers are no longer read at boot.
+The reason is an eight bit value that comes from the secure firmware, and
+the two tables behind the match data have 32 entries each, one per reason
+that the SoC defines.  A reason value of 32 or above reads the name past
+the end of the table, up to 224 entries beyond it.
 
-The ETM driver, when enabled, still binds to the nodes.
+Keep the size of the table next to the table itself, and report a reason
+that does not fit as unknown.
 
-Fixes: ba345b77fae7 ("arm64: dts: imx8mp: remove arm,primecell-periphid at etm nodes")
-Closes: https://lore.kernel.org/all/20261030171910.2822677-1-dario.binacchi@amarulasolutions.com/
-Signed-off-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Fixes: c17216c1a922 ("firmware: imx: sm-misc: Print boot/shutdown reasons")
+Cc: stable@vger.kernel.org
+Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 ---
-The boot stalls since v7.4-rc1, so this is meant for v7.4.
+ drivers/firmware/imx/sm-misc.c | 45 +++++++++++++++++++++++++++-------
+ 1 file changed, 36 insertions(+), 9 deletions(-)
 
-Tested on an i.MX8MP Dual (Engicam i.Core MX8M Plus) with v7.4-rc7
-and the ETM driver built in. 29 stalls in 50 boots without the patch,
-0 in 200 with it.
-
-This patch covers the boot only. A read of any other debug register
-of the Cortex-A53 cores from CPU1 with CPU0 in cpu-pd-wait still
-blocks. The probe of the ETM driver does such reads for etm1. It did
-not stall in the boots above, where it runs right after the probe of
-etm0.
-
-Frank, Peng, is this dependence on the power of CPU0 expected? I found
-nothing in the errata (IMX8MP_1P33A rev. 2.1).
-
-Changes in v2:
-- Add the Fixes tag.
-- Drop the statement that the probe of the ETM driver does not stall
-  and report the tests done on it.
-
- arch/arm64/boot/dts/freescale/imx8mp.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/freescale/imx8mp.dtsi b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-index bec64cbb3634..96d49defdd9b 100644
---- a/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-+++ b/arch/arm64/boot/dts/freescale/imx8mp.dtsi
-@@ -415,6 +415,7 @@ soc: soc@0 {
- 		etm0: etm@28440000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28440000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_0>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -431,6 +432,7 @@ etm0_out_port: endpoint {
- 		etm1: etm@28540000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28540000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_1>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -447,6 +449,7 @@ etm1_out_port: endpoint {
- 		etm2: etm@28640000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28640000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_2>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
-@@ -463,6 +466,7 @@ etm2_out_port: endpoint {
- 		etm3: etm@28740000 {
- 			compatible = "arm,coresight-etm4x", "arm,primecell";
- 			reg = <0x28740000 0x1000>;
-+			arm,primecell-periphid = <0xbb95d>;
- 			cpu = <&A53_3>;
- 			clocks = <&clk IMX8MP_CLK_MAIN_AXI>;
- 			clock-names = "apb_pclk";
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-branch: imx8mp-etm-periphid
-
+diff --git a/drivers/firmware/imx/sm-misc.c b/drivers/firmware/imx/sm-misc.c
+index fb8d7bdb5b08..af210cd238f0 100644
+--- a/drivers/firmware/imx/sm-misc.c
++++ b/drivers/firmware/imx/sm-misc.c
+@@ -34,10 +34,25 @@ static const char * const rst_imx94[] = {
+ 	"sm_err", "fusa_sreco", "pmic", "unused", "unused", "unused", "por",
+ };
+ 
++struct rst_reason_map {
++	const char * const *names;
++	size_t count;
++};
++
++static const struct rst_reason_map rst_imx95_map = {
++	.names = rst_imx95,
++	.count = ARRAY_SIZE(rst_imx95),
++};
++
++static const struct rst_reason_map rst_imx94_map = {
++	.names = rst_imx94,
++	.count = ARRAY_SIZE(rst_imx94),
++};
++
+ static const struct of_device_id allowlist[] = {
+-	{ .compatible = "fsl,imx952", .data = rst_imx95 },
+-	{ .compatible = "fsl,imx95", .data = rst_imx95 },
+-	{ .compatible = "fsl,imx94", .data = rst_imx94 },
++	{ .compatible = "fsl,imx952", .data = &rst_imx95_map },
++	{ .compatible = "fsl,imx95", .data = &rst_imx95_map },
++	{ .compatible = "fsl,imx94", .data = &rst_imx94_map },
+ 	{ /* Sentinel */ }
+ };
+ 
+@@ -101,28 +116,38 @@ static void scmi_imx_misc_put(void *p)
+ 	debugfs_remove((struct dentry *)p);
+ }
+ 
++static const char *rst_reason_name(const struct rst_reason_map *rst, u8 reason)
++{
++	if (reason >= rst->count)
++		return "unknown";
++
++	return rst->names[reason];
++}
++
+ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
+ {
+ 	struct scmi_imx_misc_reset_reason boot, shutdown;
+-	const char **rst;
++	const struct rst_reason_map *rst;
+ 	bool system = true;
+ 	int ret;
+ 
+ 	if (!of_machine_device_match(allowlist))
+ 		return 0;
+ 
+-	rst = (const char **)of_machine_get_match_data(allowlist);
++	rst = (const struct rst_reason_map *)of_machine_get_match_data(allowlist);
+ 
+ 	ret = imx_misc_ctrl_ops->misc_reset_reason(ph, system, &boot, &shutdown, NULL);
+ 	if (!ret) {
+ 		if (boot.valid)
+ 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[boot.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, boot.reason),
+ 				 boot.orig_valid ? boot.origin : -1,
+ 				 boot.err_valid ? boot.errid : -1);
+ 		if (shutdown.valid)
+ 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[shutdown.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, shutdown.reason),
+ 				 shutdown.orig_valid ? shutdown.origin : -1,
+ 				 shutdown.err_valid ? shutdown.errid : -1);
+ 	} else {
+@@ -134,12 +159,14 @@ static int scmi_imx_misc_get_reason(struct scmi_device *sdev)
+ 	if (!ret) {
+ 		if (boot.valid)
+ 			dev_info(&sdev->dev, "%s Boot reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[boot.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, boot.reason),
+ 				 boot.orig_valid ? boot.origin : -1,
+ 				 boot.err_valid ? boot.errid : -1);
+ 		if (shutdown.valid)
+ 			dev_info(&sdev->dev, "%s shutdown reason: %s, origin: %d, errid: %d\n",
+-				 system ? "SYS" : "LM", rst[shutdown.reason],
++				 system ? "SYS" : "LM",
++				 rst_reason_name(rst, shutdown.reason),
+ 				 shutdown.orig_valid ? shutdown.origin : -1,
+ 				 shutdown.err_valid ? shutdown.errid : -1);
+ 	} else {
 -- 
-2.43.0
+2.50.1
 
 
