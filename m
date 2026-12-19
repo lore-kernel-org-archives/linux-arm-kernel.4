@@ -2,85 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A237606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 05:30:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1AAB606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 05:30:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SgUzFsCH;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BdbHMAgV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jc0bsgUP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0wu9S8XB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EAuTJHLBp4dzWwfiTUePZ4rMDHaoWzWYvjfZyv9x4Rs=; b=SgUzFsCH4ij11z
-	rnAckjzIzIab0P7xf9pM2Xoo6QyYQf6jopNVzQiB4YcKjbbL21HeOg922keEGjX0M7oASSY8KW7Zh
-	+NpU85grlx27t6akLATAiPthEtvUvFwGXp0z6rUQECUvEK4chgnv4YMeP2ZmTypUQtJ6s1Ipf4Hl5
-	ESbEkD5L/NbR0pcIHHn8/keFfhSsY+BsmoiMfqHBJ7KPc9IQMxx2dagAOSmvb6NE023tdZ5WcPGp5
-	J/SAUqr6nzb9zQGaRlM/izSGRiTbMbZ6s3guPrPz+QQfqBYTbvl74xzGm0Wm7/FyvyNObAs1Rzm1G
-	oIMcGJrhkxiiZ4Fmro6A==;
+	List-Owner; bh=95m+XULWvYVdHT7N+NKxegyKiGGgMcgI26U4qmGyvgY=; b=jc0bsgUPWv08yI
+	4sKlAr8fKeJvPeZTK0/YYBa6OcS1JyXPQqvYq8tI/Ap0nLE+eeKMVS1zG0pP7rCfX066Z/DMyB/zr
+	hRiQqEQZTg3EeGbHj1SmaHyAoQhhHNcNE6HrSnaq8rtahKoTnDjEvu0QFEOnxO8gnHBfk5/J1q58D
+	LbtEddim6NQoxFbhP6m6Dzlp/RVnsNUnseXUK8+t31bJZgBbui47IGwqmwRlSAqUw2IEKf50/SJLj
+	IuYAIkRU8KQ+TQrJ496YByGGmctGs14P77eUhMbHlwBQw54gqy09tAwfcbbTgqeXQSeyG1N46ajwp
+	Miz1CKZzhEsRkD/89hxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xen1W-000000045p8-1LNs;
-	Sat, 19 Dec 2026 05:30:26 +0000
+	id 1xen1i-000000045u9-11y7;
+	Sat, 19 Dec 2026 05:30:38 +0000
 Received: from mail-oo2-x0b.google.com ([2607:f8b0:4864:31::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xen1F-000000045fN-1EZd
+	id 1xen1K-000000045iP-1MNi
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 05:30:10 +0000
-Received: by mail-oo2-x0b.google.com with SMTP id 006d021491bc7-71baaabbbb1so863480eaf.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 21:30:09 -0800 (PST)
+	Sat, 19 Dec 2026 05:30:16 +0000
+Received: by mail-oo2-x0b.google.com with SMTP id 006d021491bc7-71baaabbbb1so863499eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 21:30:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797658208; x=1798263008; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797658213; x=1798263013; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EAuTJHLBp4dzWwfiTUePZ4rMDHaoWzWYvjfZyv9x4Rs=;
-        b=BdbHMAgVkktNJU3JxGZw/jwdzUkPTkeNeiNJIGBEXzSL4hM+4ZXoBUFzNFm5UyLiOF
-         L2nVnVfBOjKt2DjtMD+kyk8WzHbDxD5z+4aMQwnBNsCjb7z5YxFQwjQYmjdK2uCKuoQe
-         FV4LksW1nYQeFRf4iqbB5l/ebToqh/EyLD7T/eKA+26t0bjH2UC7ecSOHMjvr5S83i6g
-         NAtEDM+1vr74O0H174qzzG9MeIiN7K05U05fc1z6BEuG/nUVkaZI53+DhL3Rmw7v90TP
-         gTiZq7rPMtSjy0khPkKV6Hs7DKuLQ7cTppCd3f6RGhXiicVuLDiGsvEVr6C/BUtCCvLS
-         U/7w==
+        bh=95m+XULWvYVdHT7N+NKxegyKiGGgMcgI26U4qmGyvgY=;
+        b=0wu9S8XBTtf3+lHlFjb29jecllhOLxjEWKDKU971jsmkAm9uHRTTeAQJzsNLiOEmqQ
+         dAy1Z+v78YoVLSWTwfDABQiE2yH8SVkFyXNtyf0cnwTPoJmO39c+QxGAmkBaa/LwKQti
+         V7kAhLISRVSPE2uY7aL3iS3OKumrRvTPBEwi1CXbytTkqsYLymlxVkaR6MLoCCLjLGJe
+         SgJ3S17nIE9XtgXK+8UwqNRMF2ZTrJqhNxxTICEj7r3XCxUnbFohdz9kim1VkI6MoGhE
+         tL17jzIaYhcQ2bcjYutovd/b5CEoIQ3J9pD0nSTBbU8kJD+DtZ+4UVFT8DOwuuNVyh5b
+         j5/A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797658208; x=1798263008;
+        d=1e100.net; s=20260707; t=1797658213; x=1798263013;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=EAuTJHLBp4dzWwfiTUePZ4rMDHaoWzWYvjfZyv9x4Rs=;
-        b=CsyE8EAXX1Q3H9FMNLg4hYv8LheeXUQpt6++4V+CyK13D45hM1aXy4L4gxnEO4fNzS
-         nlmvw9EOSLOJj3JGPKoO9JCrgbkuxvXacBG0bGIsHAILlpb1c2NmTX2x1pNtbVdXxE5b
-         GqosAH4uBgg94HFOJYJecESo8id3yxzBCDlx/mSik8QYVoK8px83qXhXNKtCrXm3OnLH
-         jLEyrrOVt7t8yMWn9piL2J7yIpkbW4utxK52sTeEqBBXvUhywUzw3t78G/egaDBmnpfT
-         QBgx7WWvwCrfBFK/DeudyQKIvzm24CLAruabBAP4fqqlzbrJ1GXD2RMxQl2rxqH+vhpT
-         m/Vg==
-X-Forwarded-Encrypted: i=1; AL+hErHC58HvFrQjiiu/0JhorMbEvz6XeO4tMlASd2llcmvbas1B/+t0Ze6znAvIZZncmsJWEfLrdQ94inK3L84b7k70@lists.infradead.org
-X-Gm-Message-State: AB4q+uFfBepd/hQ4sHZDxLYMq/SU3U59fYh511fWdPwoNhplypkVa0Pg
-	Xp9FBHiO+I2v7lohHCtuGkFPEQY4XajQxeDjZw4+v6qSv5cwxy18qyi5
-X-Gm-Gg: AZFdTZecc3YR4/zrk32GGTUX+A9asudbl29iiOQf1MYTpMap4gwbmdE7zPM0X4x30IM
-	YlQ4MhXbeK2U2WWqPwcpsz3Nx+bOFGPixFNrBb/PJL2BMl6t9CYzVya/+4SR/11gEbeVrZ2MIK/
-	OIgtpSYtSGftHJ+iX/50y4daxFAHogPVV2eaGJGft0GU5uuyjeUuMBGYtbPFv5dz8BCqg6T/1Aw
-	qLy2ka4B05+Lyr5v/8aHpFZefZLmzHRMspfG+HyfPysBSXedlorrUl7nJHzACTB6Y69kcxjgtQp
-	K6XMDaeCbfQ7oCTnVXwRpCK3KpT9vDTCtt3RY/d/rWsGZT8nMhff7RNZThVYVp4JKRddoeXg53O
-	wT+tqUSTw7E/hXOLJzn9prnMF8d8ZnUGalaUCtfVogLtHrXFxHdQkevtARSR4Ajp07mVPidz3m0
-	ymgEp4ztqWtvFIBtnsfphfd8VcLWd37q5GvUm2NuLv0b70xDrSR5Zv6O0nc4Dm4Y4ajoVt6V68G
-	6spNYYj8T1gy1+fhOQlvtwRyoHaLcIUfC+TVQCi4HDK7JCMFE/cwdFvLchWcXpxDOZFMolno43i
-	qo6o49hG4Ug9YKMfj7YrndXrcvi2ZVA/yf4Q16+AOI9t6A==
-X-Received: by 2002:a05:6820:1356:b0:71a:e7ba:8aef with SMTP id 006d021491bc7-72ebd12d446mr398410eaf.13.1797658208576;
-        Fri, 18 Dec 2026 21:30:08 -0800 (PST)
+        bh=95m+XULWvYVdHT7N+NKxegyKiGGgMcgI26U4qmGyvgY=;
+        b=A8tOvrJIfN6FBO978i8Aeb+FIjiFzOnvc/JQEFKmESGl4YiyhrQlaG7eMMup55ydED
+         3taaOiQeTkx8hi4ZxjhMVPKD21Z2/tDgbdS+6cZEcmwFjWvTQJ79n49WcC04YNgdo8Bx
+         fdBqt56CuysltIsxhc/PpgGgXUm2V8RrXQkAzNeqwzDg1hb7CDryOiJ3+ZVTcttfarSF
+         tjWSBKGoI9wYdoyPsInp1VgQ5/ER+s3FLKDi1wsQ27ictT34vrOMLfVzueDn+GWRAezP
+         vfpS4SK12cceBMThrBJfOXFb4TAUV8W72BezZE+Kf2F+LTgvWr7NMIi+qzUwejG1taPb
+         XBJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFrEq7BZ3Ea9+xL1a/3WoCnAgaynRBHH64ohpKTQVqk1O8yjZd3byrywIrSGl+DSpaQVX7RhLkxZkmXA+CnP8ny@lists.infradead.org
+X-Gm-Message-State: AB4q+uExD41/ZBDivLVHLRaO/HFqTLGOPsyyXEw31PbUCVOHZCoCgBoR
+	MvRGGgKOgRV5u5M0/eKEPH4FtDBnFyOvoAKXLDjtuAf0MfVleadw2k4Q
+X-Gm-Gg: AZFdTZephryBVHJJii8qtOT/3PpVA1d1jC2w51WGOvoqYW7bpUN0AzDVU1ZxjgSHLXR
+	NO0/DGDYF8Hka+vwqmwHIDD23Iu+vf7O4f70YPishZeRsWf9U0U1ewPICimu7uM98u16TtDoRhn
+	uYDNjirghEXS/gMTfBWUtuYajo/RaO6RyBh+UoHPYNc0MyxeeN6/ori8uEdFntWQbowL4LJRTWb
+	hjAWz20jFD5FpMLcaH1Oj2GjwbapTMuXIuH8GQ8VXBPBYJlByidQn7ZNjbETDQs9mtIdSjkZbJK
+	NKLKfUWaTH6YPQ04AFJ6Gknci7rWYisb66IERM6uUkl3OroeFK8umRTDEuHJj9Uo4nZyFQohd27
+	KBsUMO2APpRdr2nF9Cwjz/IypUId2Fz++hif1hatmTbdHwV/M3HTOsQRk8PNoE+iDsfMeNPsOH5
+	iG6hKyDXZZco6V7RxudauOXUwtEkZf/j5Mo05i00sK0YAcEiREjBA6IkR3s3RzlYCay9BwyaoAK
+	l0F/Add9o2r+vdWfxDdxRazydFMY5wHbvd3E7UpwLXgo12Fze0egyZs/jJiDGV8WmnI3avdOcCD
+	+suwRwxdoZUaovgM3EiKCZMndx23PPV3pE+cAPe0q7N0hA==
+X-Received: by 2002:a05:6820:2d09:b0:72f:5928:e2fa with SMTP id 006d021491bc7-72f59291b7fmr115849eaf.38.1797658213550;
+        Fri, 18 Dec 2026 21:30:13 -0800 (PST)
 Received: from [192.168.18.164] ([2600:8804:5716:d800::3b6e])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e5827905fsm817844eaf.0.2026.12.18.21.30.06
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e5827905fsm817844eaf.0.2026.12.18.21.30.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 21:30:08 -0800 (PST)
+        Fri, 18 Dec 2026 21:30:12 -0800 (PST)
 From: Ryan Brue <ryanbrue.dev@gmail.com>
-Date: Fri, 18 Dec 2026 23:29:58 -0600
-Subject: [PATCH 2/4] wifi: mt76: mt7663s: park the TX worker across suspend
+Date: Fri, 18 Dec 2026 23:30:00 -0600
+Subject: [PATCH 4/4] wifi: mt76: mt7663s: re-enable the stat worker on
+ resume
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-2-096e614051a9@gmail.com>
+Message-Id: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-4-096e614051a9@gmail.com>
 References: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
 In-Reply-To: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
 To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
@@ -93,16 +94,17 @@ Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  Ryan Brue <ryanbrue.dev@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658200; l=2062;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797658200; l=1108;
  i=ryanbrue.dev@gmail.com; s=20260906; h=from:subject:message-id;
- bh=IVZlCbmujJGQqUuAcJaehYMvnLIig3+M9MhUx9M8p3E=;
- b=JttQUdY83oZgcSMvNPEioJyZ3L9x6N2UCRLCJGc8my8opPVdVxc+ky2MyFTEf5Uzzw+oVPc7P
- +42ldA6kbhKAZ8YvIJfSlLkt5iUPuxlvW/z4cD9QucS1Hxd0uzUpZKS
+ bh=/eVtvAwUgb6Xu2GtiCHb0vlhhrfbh+GzShuPgxUXVIA=;
+ b=M5KnmTnvrXndZCZzfhTaDnh/64/Qo8ZDIMTIVuQbsiKl2FlrFw1zt4JlbRKMZMgmzEOy3ZCsl
+ dKELO4RDjKJB9Bqclu/f0hd6qRK67ae5ZSzms8GbkCCUCjDqEWV/sNA
 X-Developer-Key: i=ryanbrue.dev@gmail.com; a=ed25519;
  pk=KsUvVaP//v/2q+ZBuacc7cLbsyEYn+AD71Sn28oZWKo=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_213009_391131_31EF9719 
-X-CRM114-Status: GOOD (  13.31  )
+X-CRM114-CacheID: sfid-20261218_213014_401725_E1F9E915 
+X-CRM114-Status: UNSURE (   9.72  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,71 +120,32 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-During a WoWLAN suspend the TX worker keeps running and takes the chip
-back from the firmware. Every MCU command in mt7615_resume() then times
-out after 20 s, and the resume hangs. Park the worker across suspend, as
-the mt7615 PCIe driver does.
+mt7663s_suspend() parks the stat worker, but mt7663s_resume() never
+unparks it. After a resume TX status data is no longer processed, and the
+next suspend warns in kthread_park(). Unpark it, as mt7921s does.
 
-Fixes: a66cbdd6573d ("mt76: mt7615: introduce mt7663s support")
+Fixes: 92184eae1d5a ("wifi: mt76: mt7921s: fix workqueue problem causes STA association fail")
 Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 ---
- drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-index 51cfd5951cc5..3b40c4be089b 100644
+index 3b40c4be089b..1423d00b1fdb 100644
 --- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
 +++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-@@ -201,20 +201,21 @@ static int mt7663s_suspend(struct device *dev)
- 	struct mt7615_dev *mdev = sdio_get_drvdata(func);
- 	int err;
- 
-+	/* The TX worker would take the chip back from the firmware. */
-+	mt76_worker_disable(&mdev->mt76.tx_worker);
-+
- 	if (!test_bit(MT76_STATE_SUSPEND, &mdev->mphy.state) &&
- 	    mt7615_firmware_offload(mdev)) {
--		int err;
--
- 		err = mt76_connac_mcu_set_hif_suspend(&mdev->mt76, true, true);
- 		if (err < 0)
--			return err;
-+			goto restore_tx_worker;
- 	}
- 
- 	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
- 
- 	err = mt7615_mcu_set_fw_ctrl(mdev);
- 	if (err)
--		return err;
-+		goto restore_tx_worker;
- 
- 	mt76_worker_disable(&mdev->mt76.sdio.txrx_worker);
- 	mt76_worker_disable(&mdev->mt76.sdio.status_worker);
-@@ -226,6 +227,11 @@ static int mt7663s_suspend(struct device *dev)
- 	mt76_tx_status_check(&mdev->mt76, true);
- 
- 	return 0;
-+
-+restore_tx_worker:
-+	mt76_worker_enable(&mdev->mt76.tx_worker);
-+
-+	return err;
- }
- 
- static int mt7663s_resume(struct device *dev)
-@@ -239,6 +245,7 @@ static int mt7663s_resume(struct device *dev)
+@@ -243,6 +243,7 @@ static int mt7663s_resume(struct device *dev)
+ 	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
+ 	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
  	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
++	mt76_worker_enable(&mdev->mt76.sdio.stat_worker);
  
  	err = mt7615_mcu_set_drv_ctrl(mdev);
-+	mt76_worker_enable(&mdev->mt76.tx_worker);
- 	if (err)
- 		return err;
- 
+ 	mt76_worker_enable(&mdev->mt76.tx_worker);
 
 -- 
 2.56.1
