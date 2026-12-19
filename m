@@ -2,83 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EB75606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 12:02:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2769606A699
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 12:05:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0RKcJ91Z;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wqn6ld/p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I5PLaD7h;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FajCA4dH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kp6WD9CM/mTW8g4XuTE/bJhSP2f00BSgDpLp5nU41oM=; b=0RKcJ91ZixdekBbc3On5RS61OF
-	baiw/iz5bP6tR9d2qHhHuQUp/b/JqGEsQQ5fu6B2P8M/B1vjvDHJAHdInoxYwcpITDfjiesfZc8E4
-	SCRtsIF2p4NPiPkiK8dTVC2c/gY+QExa//Im1Z4Mi3CHewkrEHDwvheBUj357R9yLXifPMpcBzQR+
-	Fve26WtKweoLlqYBIpTt2aIlKhW/Qr2EmtIla28AV7n/581pPpO+bBbE11eDUEMi5w0bmMDPfFGI/
-	QwvQ+8DjfgnyAGcH7DjFYOa4QVW79hLaVYxk3Wi75qjW/vEMv583oj5bPQKE4l1fe9H/KTzwaotoU
-	viZBv3Bg==;
+	bh=yVPnI5nDyOtZzGqwUXLuJUzDqAVS6fmva2KrtL8VL6c=; b=I5PLaD7hX/JUcPy4cOeas6MQf5
+	+tHenypvu1lQ2H9qg/DkfgnN8pT9TtWGZzs+mXVDdmDpA2VmS8ewNwvUwjQBzv2s7Qhhxszhrczk4
+	bc/0cfjuNtqcx0QjXsRKkidLqE8DtUJG5kgJUMaEJ9TjjCecdHihb4DSQbeb9Xx/XNgbDRppefPAm
+	UUTpxgpTA0ST7MC2QDvFc6KCJDhjNm8Ub0h9gRrvl4RAoRE7FAHUsIWglE+oIbVBF7a34DYeiAFci
+	m4R+qN+bL4xy+P4yi12NHcXvkre7NZbhI7EOGW02ITvGTNEhkSk3oF5dtXM1HHM90eSipdQPWpxOD
+	U2AwV8bw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xet9D-00000004lFn-16YA;
-	Sat, 19 Dec 2026 12:02:47 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xetBa-00000004lQT-0oME;
+	Sat, 19 Dec 2026 12:05:14 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xet9B-00000004lFg-3l7a
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 12:02:46 +0000
+	id 1xetBY-00000004lQK-2DR7;
+	Sat, 19 Dec 2026 12:05:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3E70260214;
-	Sat, 19 Dec 2026 12:02:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E68171F000D9;
-	Sat, 19 Dec 2026 12:02:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id A470060214;
+	Sat, 19 Dec 2026 12:05:11 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02A91F000D9;
+	Sat, 19 Dec 2026 12:05:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797681764;
-	bh=kp6WD9CM/mTW8g4XuTE/bJhSP2f00BSgDpLp5nU41oM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Wqn6ld/pTh929mnH0MkN3OmnQV1aAZPIGQhCsCNlo9WscBieqpoJGlok+l4Y4jw4m
-	 7Gl8ylmp2IoN1mtaOARXU/lwbhNTAxO00sm925i4H4l1L9d9pCWN8PvgVZdda53vNi
-	 8AVsWa/IZlqPNUEcNe5H+49vRUpgGub4Xgh+kPtbwWuk4iMR14Xh9sYVmp82az/xAK
-	 hq42X4gORTjgPt5cAaEi2yt9+tcaj08mLFUqov2CCzX4V1fVw0A+d2o4uVVFAnHdRL
-	 J2WUUQEp8SQYH1ze6jQzJT1ad9AWw1duWFwxrlWo1d62rgsB38l85gCJL/1E8kh5VJ
-	 ioddFHkwct/BQ==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xet98-0000000DUts-3F92;
-	Sat, 19 Dec 2026 12:02:42 +0000
-Date: Sat, 19 Dec 2026 12:06:40 +0000
-Message-ID: <87zeu1mq3z.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	Oliver Upton <oupton@kernel.org>,
-	Sascha Bischoff <sascha.bischoff@arm.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Fuad Tabba <tabba@google.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	nd@arm.com
-Subject: Re: [PATCH 0/8] KVM: arm64: vgic: Rework WFI entry/exit (and a bit more)
-In-Reply-To: <20261219040123.4181308-1-justin.he@arm.com>
-References: <20261218145455.3631025-1-maz@kernel.org>
-	<20261219040123.4181308-1-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1797681911;
+	bh=yVPnI5nDyOtZzGqwUXLuJUzDqAVS6fmva2KrtL8VL6c=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=FajCA4dHegnihxIt9UsV2J3ck8e1M5dqn0UkmkLSpZ5Tll/3LPP6MLYXGrLm6NfGm
+	 C5WfIUVk6FVniFO6sQBXSbgh3/IiEQ6Hg8HJgIJUFKGzhNirvoMG++6hMvwGfrcxQX
+	 sTNPISdXZ8c+mXo52MUFFrNWuVGNEHp8KQGH4miS627kUbc1HczkX6y1b3nNkQY7Yc
+	 b+KvagcqOcVlj1Zrz8qclz5LL6o0G+R7OeAFBkX+H/FFzD7+0nDEXKlwMtXMbPm2Bh
+	 uxREdn8WGEsjAcKsFB57NfMUadmj+QaQq4CCfbHvHbE/qTKt7xEuqM3SIhnIBEMesM
+	 bpa6n7kt6qMqA==
+Date: Sat, 19 Dec 2026 13:05:09 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Deren Wu <deren.wu@mediatek.com>,
+	Wang Zhao <wang.zhao@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH 4/4] wifi: mt76: mt7663s: re-enable the stat worker on
+ resume
+Message-ID: <ayZy9Tu-5w2Cd1CY@lore-desk>
+References: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
+ <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-4-096e614051a9@gmail.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, oupton@kernel.org, sascha.bischoff@arm.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, tabba@google.com, seiden@linux.ibm.com, nd@arm.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="LtkpPEIptphO9hW/"
+Content-Disposition: inline
+In-Reply-To: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-4-096e614051a9@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,75 +79,58 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 19 Dec 2026 04:01:23 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> Hi Marc,
-> 
-> I gave this series a spin on a GICv4.1 host and the GICv5 FVP with
-> PROVE_LOCKING. The suspend signal issue and the GICv5 WFI hang from the
-> earlier branch are both gone, and the lockdep, timer, and WFI wakeup
-> tests all pass.
-> 
-> Tested-by: Jia He <justin.he@arm.com>
-> 
-> Here is the reworked GICv4.1 WFI selftest.
+--LtkpPEIptphO9hW/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Ah, thanks a lot for that, this looks great. One comment below.
+> mt7663s_suspend() parks the stat worker, but mt7663s_resume() never
+> unparks it. After a resume TX status data is no longer processed, and the
+> next suspend warns in kthread_park(). Unpark it, as mt7921s does.
+>=20
+> Fixes: 92184eae1d5a ("wifi: mt76: mt7921s: fix workqueue problem causes S=
+TA association fail")
+> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 
-[...]
+Reviewed-by:  Lorenzo Bianconi <lorenzo@kernel.org>
 
-> +		/* Enable direct vSGIs with Group 1 disabled */
-> +		ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
-> +		val = (ctlr & ~GICD_CTLR_ENABLE_SS_G1) | GICD_CTLR_nASSGIreq;
-> +		writel(val, GICD_BASE_GVA + GICD_CTLR);
-> +		val = readl(GICD_BASE_GVA + GICD_CTLR);
-> +		GUEST_ASSERT((val & GICD_CTLR_nASSGIreq) &&
-> +			     !(val & GICD_CTLR_ENABLE_SS_G1));
+> ---
+>  drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/n=
+et/wireless/mediatek/mt76/mt7615/sdio.c
+> index 3b40c4be089b..1423d00b1fdb 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
+> @@ -243,6 +243,7 @@ static int mt7663s_resume(struct device *dev)
+>  	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
+>  	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
+>  	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
+> +	mt76_worker_enable(&mdev->mt76.sdio.stat_worker);
+> =20
+>  	err =3D mt7615_mcu_set_drv_ctrl(mdev);
+>  	mt76_worker_enable(&mdev->mt76.tx_worker);
+>=20
+> --=20
+> 2.56.1
+>=20
 
-This works today, but will start failing once I fix another collection
-of vgic bugs. The main issue is that the emulated distributor doesn't
-distinguish between the G0 and G1 enable bits at all. Once G1 is
-enabled, G0 is as well, and G0 cannot be enabled on its own. G0 also
-never appears to be enabled (the bit is always 0...).
+--LtkpPEIptphO9hW/
+Content-Type: application/pgp-signature; name=signature.asc
 
-Since gicv3_dist_init() enables both G0 and G1 (using the G1 and G1A
-bits, which only works by accident), a "fixed" distributor would fail
-to set nASSIreq, as G0 is still enabled (I've seen this test failing
-with my current set of fixes for this issue).
+-----BEGIN PGP SIGNATURE-----
 
-With the following change, this works both in the current and the
-fixed configuration. I'll apply that directly, no need to resend.
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayZy9QAKCRA6cBh0uS2t
+rMNoAQDhTIAXvhqe041vVz3gE0f5L4smkAlMnAyBqPUJvIeI1AD/Ud1BELR9EtRF
+GUxq0mNLDLf37ZOlc0R7OD13npw2KgU=
+=+APx
+-----END PGP SIGNATURE-----
 
-Thanks,
-
-	M.
-
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c b/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-index 3b83f75af7abe..c058dab25cd50 100644
---- a/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v4_wfi.c
-@@ -56,11 +56,12 @@ static void guest_code(void)
- 
- 		/* Enable direct vSGIs with Group 1 disabled */
- 		ctlr = readl(GICD_BASE_GVA + GICD_CTLR);
--		val = (ctlr & ~GICD_CTLR_ENABLE_SS_G1) | GICD_CTLR_nASSGIreq;
-+		val = ctlr & ~(GICD_CTLR_ENABLE_SS_G1 | GICD_CTLR_ENABLE_SS_G0);
-+		val |= GICD_CTLR_nASSGIreq;
- 		writel(val, GICD_BASE_GVA + GICD_CTLR);
- 		val = readl(GICD_BASE_GVA + GICD_CTLR);
- 		GUEST_ASSERT((val & GICD_CTLR_nASSGIreq) &&
--			     !(val & GICD_CTLR_ENABLE_SS_G1));
-+			     !(val & (GICD_CTLR_ENABLE_SS_G1 | GICD_CTLR_ENABLE_SS_G0)));
- 
- 		WRITE_ONCE(stage, 2);
- 		GUEST_SYNC(SYNC_DIST_DISABLED);
-
--- 
-Jazz isn't dead. It just smells funny.
+--LtkpPEIptphO9hW/--
 
