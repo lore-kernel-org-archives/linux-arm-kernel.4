@@ -2,65 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF35F606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7059606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eQFx3IkJ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZDE8gDq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vhGcuFDl;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=G5yYUaZL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OYVE+wtKaXWmnnxZRF7S9C/s5EnE9ImtJqf51OOlAY4=; b=eQFx3IkJ1lcTES
-	5WAWx9zlcTaFa99wrq6CImK1VIlLUPX+Yv4P5LomLYgOGplTKBeGva/jAZ2VOpEKBlamKan0ynEDf
-	WO5TTKHnnI87RnwAe0OHASpEDFnED3OsLxJ0O1TDkioWQSgzqEIoatis2HrqpbHhHoES9QEz5AZCg
-	MLh4eCs6zQNYVJR4vuHfCqdmMVa5c0xw1azVLqbDv5cXDpzAl9o4rmrJtpRatZb9IUjtFmR1M7LNs
-	OFLmD+Irl8V1IHuO88joKjrKeMxIGUlgPNAp4HlEaKQYRgsixJQ7/esSnHIiS/H0rwl5/PYxfRON/
-	FI44t8lBjXn1qGyCm80Q==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=; b=vhGcuFDlNQrlr+ov7MZWlpIX+E
+	MtoH8wPMey1zsJWAuH8lTenYab0ZVdeyqIVfQYQXZW4Q3CGGFqr/COim67DtaPGfQEwBbLyrX0Wep
+	bi+A+Aek78Po14HLn/gkPKm4PIzZpqwizC/M+IrdxUY4fImFAwKScPYh1o9qhC4toIa3mwhR2ZBGR
+	k7sgQavnZdPUGw/zHLksVfw7k340w0XtH3QP4JlKfbI9HexzxAk2+UgnRfzOCXMcxDAJTToMKoVJp
+	UrNwdkfJLmhnu0Zz3uPh2xDSxbG/xDTbEo30I6PLvJB46TJvoYzJbtZblGjxGJ84lSQXsbYAUc0xU
+	JgRlS2ng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xey6M-00000005AZA-3zqz;
-	Sat, 19 Dec 2026 17:20:10 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xey9y-00000005Auh-2QZT;
+	Sat, 19 Dec 2026 17:23:55 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xey6K-00000005AYu-2zjl;
-	Sat, 19 Dec 2026 17:20:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C5E0660AAB;
-	Sat, 19 Dec 2026 17:20:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799EE1F000D9;
-	Sat, 19 Dec 2026 17:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797700807;
-	bh=OYVE+wtKaXWmnnxZRF7S9C/s5EnE9ImtJqf51OOlAY4=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hZDE8gDqRHV9pjs/oSRLVBkSlrsa+up4kY8HxAcT2504LfQ3pbvto8OjUGRv9Isy3
-	 5VMLfFPIOfuM/zTEvvGNNbvAsJ/4cqakKUXVVQljAY4ood6tRpexUQuy02fQ4Tk+bL
-	 4GIA8MN3OtKTlLv85FhN/LYdSUiHDzEGbDO7KrS4Eq21zcBn3eT1pv51Tnp5ejZ//I
-	 oiAOkdaEIQzB8LoumK6xOYoSlPa+gjcxGqCH3UatblXiYbTgujRLyfiD/KLxEvyshs
-	 d2BuxCW24x3aOymJ8XR4ImHCDJHJX3TCy6xjbupX5f8iK/zfvq86Ir9m8xMuWnLChq
-	 5nzYF8U4AebDg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCEF39D0C2F;
-	Sat, 19 Dec 2026 17:20:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	id 1xey9u-00000005Au9-2QJa
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 19 Dec 2026 17:23:53 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 1DBA02001FC;
+	Sat, 19 Dec 2026 18:23:41 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797701027;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
+	b=G5yYUaZLV4FOkSPOPYWgUfgq60Ze4mcDO1TiEUzbcP2lJeV4CSVYvrnuRNyIc3BAyjSHde
+	33Db6CLVsCkJtcA+NGgeycYVq/LNqSspSL/VQ2RQheT6nh6XRo3/CxvtQE6eHtBTmCInDQ
+	ncUYObzp91jxFjtcBn7v94Y9LDfNSHTC8rDtof2ZEW9TMLtA3w8kqIdwn1AkZpyn0cGbem
+	Ct4yFCV6ZSftVjWLwV59nQvdS1B2m8m+6uBW8E5UmA0f5SOileF3kVfUjbNCM+IY4QkhUF
+	ecXpL/9DEjJv2F+bvVQIW9C4scKkyLzh7yhtVLVCjhTOHDaCVDaOcFeMNyeKkQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797701027; a=rsa-sha256;
+	cv=none;
+	b=VJZK4mDPLUSN56EBbjyEwM54JaL5Bfquho09lWIePBahF/X5l9LhC7PLdcyY8EcGLMAHUn
+	C28vWIrz+gf3gxnl9OReCU3ilQE4aZ9aQELcVc9lsrxVAvecFYupYdaKSQkeR8+TttLCjc
+	jDOT4s+SU86ftNJqD5D73jfZbTnhHYQbyZP9U3l9aE0WExbmVD3gVVCBxD7m02SxkSgu48
+	pp2fX5pZqYYQq/VFltEvtvRYmGiqFr2dvNPZ6Dhir6Dc+N/C7NuCs1gwOQnbG4Qv/pQR58
+	GIo0ArdLqD+6WCYiPSipj/w0Nw4SMN2qL/lnNuUp/XuX6jTLb5VN7KGnQmDdtw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797701027;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=0HE9MAVJzr5OH44j6B4omG0WN36XpY//ftQnodekkpw=;
+	b=KhVO7FqcB6JE+4xiQAhq4V+O+z3ynZCmWuHGCgXKdAB4CbYiBtV2BLoxXPux6+xQ0TcBGt
+	AkaOxgkL+/p9A07MYdvfDVMyypNr58+rhiYbVRL6l5Zd1s5wAuSxk4ndBb8LoqLZv1vWAV
+	4DyMo1qmsg6dddocYDxDGWcZ0KO+dwnXNwiRFMvFWFAA0jeAuZQb1MxunJ4cEIIOmeFPz5
+	WW2AmB5NuS6EuIIGayNUaD9lC7smtWP1uSUr4MPLDY7FUX4fS09nKQoGvID0b6e2NuwIhC
+	Ptx0WitGFvGVvWP+VcGPmIrSuCtPGz179eW7GJs6H8qtpxsjdCExmWTGcBX0sQ==
+Date: Sat, 19 Dec 2026 18:23:29 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, linux-can@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+Message-ID: <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net 0/3] net: airoha: NPU/PPE IRQ, device-link,
- and stats lifetime fixes
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179770080625.2405585.10797044199794714740.git-patchwork-notify@kernel.org>
-Date: Sat, 19 Dec 2026 17:20:06 +0000
-References: <20261211014852.2956651-1-yyh94306@gmail.com>
-In-Reply-To: <20261211014852.2956651-1-yyh94306@gmail.com>
-To: Yanghan Ye <yyh94306@gmail.com>
-Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- netdev@vger.kernel.org
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fwhhwwjggz6a7574"
+Content-Disposition: inline
+In-Reply-To: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_092351_677452_489AC886 
+X-CRM114-Status: GOOD (  24.44  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,47 +94,92 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
 
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+--fwhhwwjggz6a7574
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+MIME-Version: 1.0
 
-On Thu, 10 Dec 2026 17:48:49 -0800 you wrote:
-> This 3-patch series fixes three bugs in the Airoha EN7581/AN7583 NPU
-> and PPE offload path:
-> 
-> 1. Mask REG_IRQ_STATUS with NPU_IRQ_RX_MASK(q) in
->    airoha_npu_wlan_irq_status_get() so one WLAN RX ring handler does not
->    acknowledge the other ring's pending interrupt bit.
-> 2. Switch offload consumer device links in airoha_npu_get() and
->    airoha_ppe_get_dev() to DL_FLAG_AUTOREMOVE_CONSUMER so consumer unbind
->    or probe failure tears down the managed dependency.
-> 3. Release npu->stats with devm_iounmap() at the start of
->    airoha_npu_ppe_deinit() so Ethernet teardown/reprobe does not leave
->    orphaned mappings on npu->dev.
-> 
-> [...]
+Thanks for you contribution!
 
-Here is the summary with links:
-  - [net,1/3] net: airoha: npu: acknowledge only the requested WLAN RX IRQ
-    https://git.kernel.org/netdev/net/c/7dd7820c6071
-  - [net,2/3] net: airoha: autoremove offload provider device links on consumer unbind
-    https://git.kernel.org/netdev/net/c/f3c90fdda1ea
-  - [net,3/3] net: airoha: npu: release PPE statistics mapping on deinit
-    https://git.kernel.org/netdev/net/c/2a4f53590464
+On 19.12.2026 18:15:47, Angelo Compagnucci wrote:
+> The driver has no PM callbacks. If the interface is up during a system
+> suspend, the controller keeps running with its clock on, and nothing
+> stops the network queue.
+>
+> Add suspend and resume callbacks:
+> - on suspend, stop the queue, put the controller in reset mode, gate
+>   its clock and assert its reset. Any frame still waiting in the TX
+>   buffer is dropped.
+> - on resume, release the reset, enable the clock and start the
+>   controller again with the same bit timing.
+>
+> An interface that is down is left alone: it is already off.
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Can you tell us, how you've tested the patch?
 
+> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+> ---
+>  drivers/net/can/sun4i_can.c | 66 +++++++++++++++++++++++++++++++++++++
+>  1 file changed, 66 insertions(+)
+>
+> diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
+> index 7765f4ef6ac89..227d0e7bac98a 100644
+> --- a/drivers/net/can/sun4i_can.c
+> +++ b/drivers/net/can/sun4i_can.c
+> @@ -911,10 +911,76 @@ static int sun4ican_probe(struct platform_device *p=
+dev)
+>  	return err;
+>  }
+>
+> +static int sun4ican_suspend(struct device *device)
+> +{
+> +	struct net_device *dev =3D dev_get_drvdata(device);
+> +	struct sun4ican_priv *priv =3D netdev_priv(dev);
+> +
+> +	if (!netif_running(dev))
+> +		return 0;
+> +
+> +	netif_stop_queue(dev);
+> +	netif_device_detach(dev);
+> +
+> +	sun4i_can_stop(dev);
+> +	clk_disable_unprepare(priv->clk);
+> +	reset_control_assert(priv->reset);
+> +
+> +	/* A frame still in the TX buffer is lost */
+> +	can_free_echo_skb(dev, 0, NULL);
 
+Can you use can_flush_echo_skb()?
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--fwhhwwjggz6a7574
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaya9iwAKCRDMOmT6rpmt
+0kCbAQDH6nOD1m+iyW+mNQg+tMahfesimzOjdAfpNRF7M3XXtQEA9BtRnSj+/O9H
+gDOxQYLtl4c/XJyGfClvksHVbKOdZws=
+=7acG
+-----END PGP SIGNATURE-----
+
+--fwhhwwjggz6a7574--
 
