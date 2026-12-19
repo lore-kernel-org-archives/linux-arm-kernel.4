@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA850606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 18:02:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F569606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 18:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1i+fLcM3;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=KUD7DP2m
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oRLqxJhl;
+	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=cEf4zQrd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ENfjPfvobMFbM6iLJqhZEFuCrB410yGMxA3e43GrWfM=; b=1i+fLcM3LHEvjCxKYfSdFonT/0
-	F3jcDy9dKqpNajE7XKJOYpCvkpAPD3oETHse/Tpa182NwUiDUYQTDkiP6SX8imM5XZzb09+IhONcs
-	ZAclSoLkPcO4CzGus5sEuVn3aoweO1tmovFtIz93opKc26iyFdLpXAggmJZrbXx5GBIduhvkqrHo5
-	MWZQnp8BESHv3t662/7NvxwAY3g9x4WBGQoilOHGtklG3A5QcYZ85C49d3gsa3H26P3Y0fjtlNp2/
-	4/yKG+5CBR9whU3snv+rn/ZP2mVF7+WWHq6bDA6RQuMj2K6/Q+B7lICvYLWLmq3UZ6x5voMJFhw91
-	ywNT76DA==;
+	bh=CqQMyGZJs2KnsmqlQfpD5r6+RgiQUMO6o3SaKwskCsI=; b=oRLqxJhlCsRauVLnV2zljxwlyS
+	L8j5UqnFy+x7O1eYhGDpqMTKXQop8sIt3Sa5RkwcE6mSKaM2OpETEeBupBMbPYNxd55qdgby8lmp5
+	aA86Zc4v8MbZVfSkubgKnQrhBkc/gbIk1R8R3WR40D4vOIuVNxy+wYs9FUBjNLJMmNp1ryMztssO0
+	QzT9FHSkDpADekBOnxAX2Z3NfySeTy+X1p0SBVYyQ0o7vWVZmdJwo2foSnKPF29XsRJsdxRDw/Vt3
+	D0SxbjSZq1gFRSUlO8E8b5n8ZCPRtBdMe7qlx0hmYCaITQoCe7+lWCqgstCjD+QuPkHLfyhvMt4n8
+	HIBILy1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeyl7-00000005DB0-2T3o;
-	Sat, 19 Dec 2026 18:02:17 +0000
+	id 1xeylX-00000005DL0-3lTf;
+	Sat, 19 Dec 2026 18:02:43 +0000
 Received: from mail-southcentralusazolkn190130000.outbound.protection.outlook.com ([2a01:111:f403:d10e::] helo=SA9PR02CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeyl4-00000005DAC-1Y9l
+	id 1xeylQ-00000005DIY-3H2G
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 18:02:15 +0000
+	Sat, 19 Dec 2026 18:02:37 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kesGJOC5N7nwfJzo/ggfAogoZPPE5XXVIevKGlHx/98k7zcS5A075kvITJCfKIbVKB4P6B++EIaHx3p/umYK2Yqm+QeKfh9T+sCzdYL5gUpGU5w79m+5XJ4tS9cmP3QKTVAUFKojliJyhznlr2LEAckP7/l0NLdmUtqhW7EjwZ0ngPMyAgfwUgRiV6u4lh/13rn/zv8hqKUACiG6GRLdfRSKVTgYdEGXRInXd8AQICXqZ6hZyrjkXVB/QEXov60bmFJUMViL44aBhkmaCK9knu17YLu2f5VCY/xuZmPvYq0YvlUc6YKl57kit5kJx0KizRtG49yYu6xNQaxdbL/spg==
+ b=Al8Vus81rTP3IhbPE+Df8YiFDBnTTN7S/5LurqIOQKWRRK5eS08RdiolJJeIcB63b+uIBkoEw2l9DXURbeANWax6hNZyi3HQ2U6sku57HSVWMZeEW/s23AmX/MP2KH9heEQ6TJJqfhutgIFJ5kreK48xxrB4Epgm/01kBcCpkgkMHjTgNnMBPv2BD7wtA7NVrAHwG3uSePLkFDxTkLxRERO5K3yxnMDLc0vWghXYCiUKl6oByNGKey2bIUQ0e2dkNnN6Qxf+I2BLCIWAtG/9i3E9+hhGEUgxcSi7lHDn08O+Jl5QVsucfKtJYryVj+H/EftffsVehArlVLXkfeyUUQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ENfjPfvobMFbM6iLJqhZEFuCrB410yGMxA3e43GrWfM=;
- b=mi4+LeqvtTYysJavom0rbaeKEQRnG1xA4SWmPOmPtrNTaVLBPQta5VcWkUCG+DhH0AvTuaVwQDzR4c0OVIy0Hs8puQkQcZBBTAhBlXqGKzZ06kHpdqBZXEWWXoG4kmHNAxkmPTZa+PV5k3MLu2ECzHsY2pt18mdAdkd7jOit6bzXfVz4B2+5PeN58h4s7nUO3ZK2VuDyahO0nelA799VdZ78pfx4mOL/cor5jAlmlV0xapBcOfqodrPxoR4HlztmKvxwgKsw/cV/rUrgnb42Lz4lLdKalroX4IfD2RGYOPCkUdPTABYjqck5GElYxjcHiyJG/92Z5/DiIQePJAcO/A==
+ bh=CqQMyGZJs2KnsmqlQfpD5r6+RgiQUMO6o3SaKwskCsI=;
+ b=I7vnvPnh4Uv/TC5Uh0iF7TltXNx1sIIQ1TFuw0pK9QHoacqolERCfc/T85mKLs6zgfVK1XhLPLwiOyZUeIazP31wgrrA+oFw4YMteP+M5u+rgoL9ovE9jlmUOra0NtzXN8uhW9UVNcAEKpoAn3kwyBKnoXchRenkIyzLq01lOA+1+1bJ7BHIzGhp30ufv9pO+zj8dMsQPEEI/7ymBm/e0oa8sNbjKfDZ2/IAb85mar3I800wB3rLs6JX3US5LTHDJFVBtbxUn8SDK0KkxTVOGwYz1UTdSWDJAunXXgiwzKW/JG9m5OX5MMpgREUEm03znBwusUEyBstrcumqoCEvZQ==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
  dkim=none; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
  s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ENfjPfvobMFbM6iLJqhZEFuCrB410yGMxA3e43GrWfM=;
- b=KUD7DP2mOCfdVy3qFWoQ1N17re/Fw9B8EsohirjGyOsWKPyfNnZN4QviPWbRGtNX+CMZKhNbNyMfWzoIdymeSD6ZMvNTfp2gVSJvQXjQdfUOla2l4jZfSGPFW4azigTz2QyhXMWIlPcbAsItmfU7Pi5ZeUIz8bIMKn0s2mREAoIrGxbaOU5aum6r5TuTrhG3TrEZ5ta/PECOK2nMmP5a1AtnWh1S2cx1Od7MJbbmLvfauPxwhvF6ZGRhEa3yX4Ih8eLn/NLYAYNH9BJ8YYc22Rta22XBdASz9cOtmGlbfYKrdm/tIntDuLGhWc1lJzqhdRKME3EOX7bq69Hcc3aF+A==
+ bh=CqQMyGZJs2KnsmqlQfpD5r6+RgiQUMO6o3SaKwskCsI=;
+ b=cEf4zQrdahczJXwdm/R2g1YyrL9eo1XRNBKVkVW14mHjfXAgMxslMvf7TkPOisAClHzyM+xYaI7fsGCdpPhrGh0MSWTcnqNDdFDG+TaAMhAJU4pkYRhduTeMy6c7Tcty7otuH/ErEUyxvD/+r/tggk7PJGtQkqMiGlbtNGt5SxT8+Z3wlwaNQYtxYi70hy0S7BNJQjmd2yz809s5rrmSV/GLL16m3yoXUBHbjwnsR89xmDYI6wzLF5uKjITp/lULDx04NLnJWYXQYgvWIwfAuGkIFDMztdfcfRadLfnTfWwDjbAksFtbJ1OHClrKXii8nd9x/+SP6vdhm+LCTHJfcg==
 Received: from MN2PR02MB6863.namprd02.prod.outlook.com (2603:10b6:208:1d7::20)
  by SA3PR02MB9327.namprd02.prod.outlook.com (2603:10b6:806:31d::22) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Sat, 19 Dec
- 2026 18:02:12 +0000
+ 2026 18:02:34 +0000
 Received: from MN2PR02MB6863.namprd02.prod.outlook.com
  ([fe80::da67:fd0f:d96d:ac53]) by MN2PR02MB6863.namprd02.prod.outlook.com
  ([fe80::da67:fd0f:d96d:ac53%4]) with mapi id 15.21.0709.015; Sat, 19 Dec 2026
- 18:02:12 +0000
+ 18:02:34 +0000
 From: Michael Kelley <mhklinux@outlook.com>
 To: Kameron Carr <kameroncarr@linux.microsoft.com>, Haiyang Zhang
 	<haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, Dexuan Cui
@@ -62,67 +62,68 @@ CC: "linux-hyperv@vger.kernel.org" <linux-hyperv@vger.kernel.org>,
 	"linux-arm-kernel@lists.infradead.org"
 	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
 	<linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v2 1/2] arm64: hyperv: Use a single helper for all
- hypercalls in CCA Realms
-Thread-Topic: [PATCH v2 1/2] arm64: hyperv: Use a single helper for all
- hypercalls in CCA Realms
-Thread-Index: AQHdjCJqZcGYaY5Bc020GGDuG8B8L7dkrd6Q
-Date: Sat, 19 Dec 2026 18:02:12 +0000
-Message-ID: <MN2PR02MB6863A309B2C8A58E40895E72D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
+Subject: RE: [PATCH v2 2/2] arm64: hyperv: Handle hypercall timeouts in CCA
+ Realms
+Thread-Topic: [PATCH v2 2/2] arm64: hyperv: Handle hypercall timeouts in CCA
+ Realms
+Thread-Index: AQHdjCJsr0bx2p+wmUiICLQRWISysLdkrfmA
+Date: Sat, 19 Dec 2026 18:02:34 +0000
+Message-ID: <MN2PR02MB6863EE77E5D8F8CEE5E65231D45B2@MN2PR02MB6863.namprd02.prod.outlook.com>
 References: <20261214-hv-rsi-hypercall-timeout-v2-0-872d382a3fe4@linux.microsoft.com>
- <20261214-hv-rsi-hypercall-timeout-v2-1-872d382a3fe4@linux.microsoft.com>
-In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v2-1-872d382a3fe4@linux.microsoft.com>
+ <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
+In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
 Accept-Language: en-US
 Content-Language: en-US
 X-MS-Has-Attach: 
 X-MS-TNEF-Correlator: 
 x-ms-publictraffictype: Email
 x-ms-traffictypediagnostic: MN2PR02MB6863:EE_|SA3PR02MB9327:EE_
-x-ms-office365-filtering-correlation-id: f80b4ee0-e2db-4a74-ee8c-08df5dfa351b
-x-microsoft-antispam: BCL:0;ARA:14566002|51005399006|15080799012|8060799015|19110799012|13091999003|8062599012|31061999003|25010399006|24021099003|37011999003|41001999006|40105399003|440099028|3412199025|102099032;
-x-microsoft-antispam-message-info: =?us-ascii?Q?9NBVtoz9qSUmZuZYBh/zF0CIgtX8D/Wb3xVgZYFdZYR73++5xjvYNiZnKfH4?=
- =?us-ascii?Q?AF8SfludvTxJoNomglwjSirax21Ivdw6xPFlJvBN6ASvgvVrlIVRgNYKt/MM?=
- =?us-ascii?Q?qiEZDau/SSyr94YUe2coxbFBHF1Pj4OoKhexE7QhCgfaARdshPMKh/RXJ6s8?=
- =?us-ascii?Q?cdMs3t1ghUriH6Q9X0WsCx/8g/Fk71/XW1mL1PChSRWVvcT6BdTAAOkaKAq3?=
- =?us-ascii?Q?WDOzjDHLTMJVaV8bQUobfCFepwjFGgZ3KXHuYo2Kq+XszRfrA1nonQ/LQdb2?=
- =?us-ascii?Q?2ftsxDLWYiVvHEUws0OvL1NR7LdevIimsgUOEnhqrdfs90mJ+Y1/I+Yo51J0?=
- =?us-ascii?Q?AObIz5SIz/CrBFSggcLx3nDhnIoDL2AGlbuFVGjX0B6f+SpkIoD+b0wWAqKl?=
- =?us-ascii?Q?ZTCf0ZZ5TwMbF4H+DWlT7ze5efSm34rJw9tfxcPg8TcYTo/X3cgcfI/BiHeE?=
- =?us-ascii?Q?6pataBoSgvYESqNCDxOqSN0aeGHZmGTDjy4FHmr6dysSh+ShGBB6zPmzM0ti?=
- =?us-ascii?Q?HPewSVvRr6KjoDih8u/doFUv/M6reFN45sEckQWLxW+00wLLmDqN05SlhXKc?=
- =?us-ascii?Q?54mwysvpXiYjj9Lp+WzljZkHsFNWS2BOotkts50v+7K4453VM7+DQ/DQrLXt?=
- =?us-ascii?Q?f6jGrKQ6xDwrKBpaVgV/MXCblDI/FNpBvtxpkCxJosKjI6jQwt7cC9zuZuog?=
- =?us-ascii?Q?NS/JzdyWoeWZ6YIlFswplk5LS3CLt53sTzKdGZXZnRkl3vYMyAj7sXc1kaB/?=
- =?us-ascii?Q?qVLFfp1Be4wtne7dRl//mMOS/Fy3+a4hp/w2ne90f1eaxLbY7lVFxSdnR3rd?=
- =?us-ascii?Q?nJQzR4T6HRWQBwxhtV/HDFndeMkFDS4AV1XaEwOXszyOeusdcdWWhxvVTYx6?=
- =?us-ascii?Q?UdIB3QUBkj3Qa+UlQ58dqPXp3TJKOcASJeoEefB1Wtc1Y5INoKqx5trbjfqo?=
- =?us-ascii?Q?5n6YS1FuZFmtrNeDQz3YN0TLqvkRZxGVUn+BdE2oxa/a99yTZxIa2ZPU55Rt?=
- =?us-ascii?Q?I+7RU10CaH+AJW6UulblfI10Ng=3D=3D?=
+x-ms-office365-filtering-correlation-id: 5121363f-3663-40f6-bcfb-08df5dfa4277
+x-microsoft-antispam: BCL:0;ARA:14566002|51005399006|16051099003|15080799012|8060799015|19110799012|13091999003|8062599012|31061999003|25010399006|24021099003|37011999003|41001999006|40105399003|440099028|3412199025|102099032;
+x-microsoft-antispam-message-info: =?us-ascii?Q?f5VZqacc9CrrUbrh+Md4pdbNbBl7u/bPGyBpjxSNqPEZNbLr4pjI1NFVH1O6?=
+ =?us-ascii?Q?bbxVD3ugagMeqbkWRinnd2Nnq4HJlGlNAvVgDVx0izHdBxD3RfzNstbTFyce?=
+ =?us-ascii?Q?yk1goVXp097dqsFfP4XEG7SX0a3DAnTSvRg7yQPI+v5/CpWObCZdpbPK8AP3?=
+ =?us-ascii?Q?MxB6W3uDa7OVFJ/fMMlDb11TrfnW08vRV8q9cgD42tTPLUTzE1noT1z9qlwS?=
+ =?us-ascii?Q?uwb14uDeF+5yrAwyypiigUkKznP08X/PSiYmQthbN5UchTWm+4WofUk5eUZW?=
+ =?us-ascii?Q?qhRjwjbNaL2y21tPuOeKgql8asi6W0wenciAo8Tn1VUxxm1PTpCnafTGx+ny?=
+ =?us-ascii?Q?vNl3PfddU1jgt3gB5gbnkOY3uc4lcS59BKqRMEBB4CxbsQYn2uYEgJN5LHGS?=
+ =?us-ascii?Q?5Ai8s31mYI9lgtEVFStN57yF8mTFaeJgtjvjm5ACiLIzCmS7tXq8as5LFwxQ?=
+ =?us-ascii?Q?G05VOE/4+IL5qOto3TZq01VpBoU6eyeZhkFaTyTIp/nOIiqtD1VmzLMrbSd9?=
+ =?us-ascii?Q?xjbjfX9/fGCyW+i1YFJgLXqg+NRf4kVVBf+oFccPsSNM9VIHrIK6VZx3BRGt?=
+ =?us-ascii?Q?xCf4QiIEYT/Ja+PiuyjEL95eDxZuxsYxR9iYKzJuEaXVAZeK4LkLMgAgDEMF?=
+ =?us-ascii?Q?iIS8DG5UptYWson9ZUSQKx2tgo3BCaKt/GwXLyH2AUiFCCrELCXY0QnBfn/v?=
+ =?us-ascii?Q?SzgDRFRiitgNHYGepzVfNfnyP+s+CwoouR5kztbd8fgk6Uv8qf0lnmtd/glI?=
+ =?us-ascii?Q?v08ieamdDjSditgJEz98hFUNNQjpAQ1O+EzqZfMtLWHDVUGuKYWEAzn0nFj/?=
+ =?us-ascii?Q?DwTrdmupMD40odRRleoQ2ueQdvY0bkKSmCrYLDvCKF7uV4MAO1Ntb7uFzX3J?=
+ =?us-ascii?Q?ZSV8je4/ZKZeb8qFz8WlNwH98ZWhTCLkMFDREc7xGhTs0LZQxncoRtKa+PQu?=
+ =?us-ascii?Q?kp+z8auqdw+4L90k+Psv8UpmzKbvrYGAbAok9niMe2YBye6IYonN5dLZnkXX?=
+ =?us-ascii?Q?ojlnjg7s6DRnfyGFZCL0932P9TP4jZMv3uPqJZ326/pcloYOC9v19OEjfARj?=
+ =?us-ascii?Q?iGKcg/Cs?=
 x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?i+rnp43B9kJcNWfnWAMYKFx+8q4VDwWbY5o0Bh7RLnvflTDvWnQp4CsQoTqV?=
- =?us-ascii?Q?wnhs5WeK+565pe0naIzI9xLeQ9OKa7DBXK97MRnIFbDOrFbbe7tOgvdG7MbP?=
- =?us-ascii?Q?ipOvdDduysug8NU4kOPA4fiKw146PVokRwWg51PZOWwSL9Qq1XfSkkYG1zUC?=
- =?us-ascii?Q?qlFWzii5RP7echNbP97a94IKiSTLafbBF0JJSTGfYgLAAsCZgW2mGbDlrWMw?=
- =?us-ascii?Q?ynXWVMyf7HN9HQA8/oaORlQVT4ETxCF0JOYwY4mb06wlHz+kPCif+qfNG2Ns?=
- =?us-ascii?Q?GwbGnag7aBDZzR6iZt7uJzGEb1X6O6/RAOsQf+CI2UmrOVnxzCUWqj6HD53M?=
- =?us-ascii?Q?pOcRmOvEZp5hyGiHylJdNscYdSYd40hZqp+KKEvMk/16HsxTZ3KX/KJTrYIY?=
- =?us-ascii?Q?wewYRGCc2bZMfs8RLUjZ8Z90f5MNGHSmxEKx5L8Y9Sq4Klw9HLeatqLHhfXR?=
- =?us-ascii?Q?4jCcuE5Hpbx2IG9uHyQDRiBEiotb7sp6W5cbGYbgXPH083ekpWk76s72mBKY?=
- =?us-ascii?Q?+JOULCyhJkwsbgP3bh0wlJH+DpR0qLJDMMmIyfjiQW8mTt/bdbiWrKfUSAYA?=
- =?us-ascii?Q?d0K5yEuUxfmNQ9XpQD6yJUmXc2MUbqG/KESoNZNsNLOkXn2AcHVNmb8aw0UT?=
- =?us-ascii?Q?IcNUHlL5SckH7ZNoo9EDCGP0ULtd+DRy29kgcWQZiL7nRL7kFm7Q649CppAt?=
- =?us-ascii?Q?yrhnuYgom36IpxQD7cdXn7fOcL4IRKIGs3kj5RM3nsaQ7Qc3htniI2hEcZzB?=
- =?us-ascii?Q?vJdOWml4UcofGIKiI9Rh8v6IuRGGadp5qcG/FugN2NTexNhdPzmKF1/sicyl?=
- =?us-ascii?Q?tH+WoDb6+uKoDAv93dldKkMunBvQcftm2D6kL6b2O2xXGcE8Vh6Rfnkj3z8N?=
- =?us-ascii?Q?TZKWuGDnX/PrWW3cZWFFbgTSvRBgvtrUCxmhvpREciaMtTskr6xLRSd9O53e?=
- =?us-ascii?Q?vGd1IYFJEGd5AmdpAdqgNX54ui63+zlxS/b/nRas/rlOIfzHsJ0+CUa6Iw/t?=
- =?us-ascii?Q?uQZbz6meGikpDbmsQQG+6+M/x/deWdoGpQN5dWkdIQWyGkeqcQibRtMa/aH5?=
- =?us-ascii?Q?BkhezpG2OJFU+DeoUEBnfv0LzsHpJF8u/CVQSt2znOdh1WkKdoHn3B1XMDcq?=
- =?us-ascii?Q?ccGcx+IdH+wyj8WFm63Z8AmeUfKRkVKYyQXrBUkMFE2QfT9kyIKLPYdWR0Jj?=
- =?us-ascii?Q?sjIvv/w310MwCpS5S63OmGJdxikMsquXVfmwG/dBDEeUX9QDpXL3iZqnRMw9?=
- =?us-ascii?Q?OlLocaCVgCvAFVTjJq37wlycgxip8zZyysF01BGTx9JGoybmkzBx3KlS6b94?=
- =?us-ascii?Q?13cpO2Nwd4x4WKanL+NnYQ5fof2jmPfDKj/O69g01CJykfwXFs7CyR1XUYG2?=
- =?us-ascii?Q?J5cJg0s=3D?=
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?xgYY/F+eCF6g58ZBEjDEOSwmqKJzgyHC1wsFBiRXRRoU8gz6SjX5ocjSciLl?=
+ =?us-ascii?Q?898pgJC0jI25WI4XXovcf2KMdh5DaSLaEBi2twGwJ7Gjs5hXo8gnwobYmIwT?=
+ =?us-ascii?Q?WOlKbZOgWepFyEJ74TUam1a8XF3z6p93uxmXb0ujFdN2p3MnLDCBUbFj6mZB?=
+ =?us-ascii?Q?S9GPQ4X8BkeuHgylUAS5sc6I7Psur39blsJwiDsfTVZ5mBQpoKqNXokGaGZs?=
+ =?us-ascii?Q?l17dfr3zjJEMGcZ3FoPAFul3m755yXje9YqPtyrmK34g1hAbBx2Z2Q+o30lh?=
+ =?us-ascii?Q?SzU4XTMYdEwMMyekEq3bRJKg3dNPz/onJHX52vN7F2IMGfKiYHajPH6W6J9O?=
+ =?us-ascii?Q?9w12vlsr39AHYru1ws2IK1SwfEecKs8vObjCeLLaSFDCYY38wQZdVAZfBj9N?=
+ =?us-ascii?Q?DiFw9+eAoaybe+cduhWD+FxkD4Aoo3sVVRCCkPofnMR5aaoLMcwAE3UyaizD?=
+ =?us-ascii?Q?PcCg9BJ8QNeKvp4bnfvA7SrWZiC9MCiKJA1c29zk/fksNbZoiHyON2RhPlNv?=
+ =?us-ascii?Q?WxrgoUrvEDbPpKYB0RxzS45500RwHkA92PAc9tptVMRECU1wajlzpUzEJR6Q?=
+ =?us-ascii?Q?v+bJ/aBklmsAILzb8ZeNGCV0JT2Wsu6cUzPkXdEK53uR40wwzVpzXs5CdbsS?=
+ =?us-ascii?Q?Vqj0hTvhZM4bRaspRWMvhANHXGmIu3r+yIgVFkEYvyPywi1w/jAFjiDDg0WU?=
+ =?us-ascii?Q?veMu6g3gKVTdsBCZlzLRFJ4zyVr1h/9dm9k5bfLUT7Qd1xmpBMJ8rKp8eJNB?=
+ =?us-ascii?Q?bscY5lvp0xNrGWVtGXNlGj/ojisws8fI9oj5mKG33a9VQb7RBuGYzTCJmQXS?=
+ =?us-ascii?Q?gPGLg831sL3MQS2kmVtMQGjBPrPawpYYIbDf8DPCKGY6BSKS+RH1/IIlg+9Z?=
+ =?us-ascii?Q?QgLmiBwe1wnWCEjXGY/yvhpSJ/PTYZBYeVcvISJtf7ZoUysiTf5x5QqCk+0L?=
+ =?us-ascii?Q?y1v5JTovFYdaGIbkYQ7pzrvkGbVLYZBFA8Afc51NdDmI2NiG4QRzd4VwWZhq?=
+ =?us-ascii?Q?pDgygi5ILQfNWCGbnK0o5V78FZw0iSREw2L7TJxSGQanCOmJevo61Z8r3dHg?=
+ =?us-ascii?Q?LkU5TqRgq8PtCNADiOfRyMzS5qfzasK9UtCPRo3qyhMtMuDdF5NVA+4fOI8F?=
+ =?us-ascii?Q?54zLeh2pQZH8Zy2tWx4YwLkAwcLkeLMpUy1uf2pOdcpeFLJp/695cF23mWP5?=
+ =?us-ascii?Q?k3QrDTLK7PjBueKwYrBscJGBRr/CuEoPep6+w1/gtfVgPImUB8Sqh1OaBkOG?=
+ =?us-ascii?Q?SUT7gkL8S3PYuk1lOCE2xsJ3KxwCSipMvs8YNJgKPaZwcOFctqpL7ns2MlOA?=
+ =?us-ascii?Q?iStyViFpdyjMkeA4RJL5TE4Cs4tAAYWzTvy9gWh3LTCKyMywESFYKGOG18VM?=
+ =?us-ascii?Q?KL4S2Q4=3D?=
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
@@ -131,16 +132,16 @@ X-OriginatorOrg: outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
 X-MS-Exchange-CrossTenant-AuthSource: MN2PR02MB6863.namprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg: 00000000-0000-0000-0000-000000000000
-X-MS-Exchange-CrossTenant-Network-Message-Id: f80b4ee0-e2db-4a74-ee8c-08df5dfa351b
-X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 18:02:12.3669
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5121363f-3663-40f6-bcfb-08df5dfa4277
+X-MS-Exchange-CrossTenant-originalarrivaltime: 19 Dec 2026 18:02:34.7655
  (UTC)
 X-MS-Exchange-CrossTenant-fromentityheader: Hosted
 X-MS-Exchange-CrossTenant-id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
 X-MS-Exchange-CrossTenant-rms-persistedconsumerorg: 00000000-0000-0000-0000-000000000000
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR02MB9327
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_100214_445350_0FD3EB0B 
-X-CRM114-Status: GOOD (  21.56  )
+X-CRM114-CacheID: sfid-20261219_100236_820197_AAF4A0B4 
+X-CRM114-Status: GOOD (  23.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -163,98 +164,81 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 From: Kameron Carr <kameroncarr@linux.microsoft.com> Sent: Monday, December=
  14, 2026 3:25 PM
 >=20
-> Consolidate all Hyper-V RSI hypercalls through a single helper function.
-> This will allow the next patch to add timeout handling logic in a single
-> place.
+> Typically when a hypercall runs for too long, Hyper-V returns to the
+> guest without advancing the guest's program counter. The guest
+> re-executes the hypercall after handling any pending interrupts, and the
+> hypercall continues where it left off.
 >=20
-> No functional change intended.
+> This is not possible in CoCo VMs, where Hyper-V cannot control the
+> guest's program counter. Hyper-V instead returns HV_STATUS_TIMEOUT, and
+> the guest must reissue the hypercall. Currently, hv_rsi_host_call()
+> returns the timeout to its caller as an error which could result in a
+> BUG_ON(), etc.
 >=20
+> Make hv_rsi_host_call() implement the same timeout handling logic as TDX
+> and SEV-SNP hypercalls. Interrupts must be disabled, because the caller
+> is using the CPU's rsi_host_call structure.
+>=20
+> Suggested-by: Michael Kelley <mhklinux@outlook.com>
 > Suggested-by: Mukesh R <mrathor@linux.microsoft.com>
 > Signed-off-by: Kameron Carr <kameroncarr@linux.microsoft.com>
+
+As discussed with Mukesh's patches, I don't think the Sashiko issue
+with looping with interrupts disabled needs attention. The Sashiko
+issue about whether gprs[2] and larger must be refreshed in the
+timeout loop is really a question to ask the Hyper-V team. My
+guess is that not doing the refresh (as you have in this patch)
+works fine.
 
 Reviewed-by: Michael Kelley <mhklinux@outlook.com>
 
 > ---
->  arch/arm64/hyperv/hv_core.c | 42 +++++++++++++++++++++++++++------------=
----
->  1 file changed, 27 insertions(+), 15 deletions(-)
+>  arch/arm64/hyperv/hv_core.c | 25 ++++++++++++++++++++++---
+>  1 file changed, 22 insertions(+), 3 deletions(-)
 >=20
 > diff --git a/arch/arm64/hyperv/hv_core.c b/arch/arm64/hyperv/hv_core.c
-> index 2f6fc14..b8eff75 100644
+> index b8eff75..f041a2f 100644
 > --- a/arch/arm64/hyperv/hv_core.c
 > +++ b/arch/arm64/hyperv/hv_core.c
-> @@ -19,6 +19,28 @@
->  #include <hyperv/hvhdk.h>
->  #include <asm/mshyperv.h>
+> @@ -29,16 +29,35 @@
+>   * Must be called with interrupts disabled, so that @hostcall cannot be
+>   * reused by an interrupt handler on this CPU.
+>   *
+> + * Hyper-V may return HV_STATUS_TIMEOUT, then the hypercall must be
+> + * reissued.
+> + *
+>   * Return: the hypercall status
+>   */
+>  static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
+>  {
+> +	u64 control =3D hostcall->gprs[1];
+> +	u64 status;
+> +
+>  	lockdep_assert_irqs_disabled();
 >=20
-> +/*
-> + * hv_rsi_host_call - Invoke a hypercall from a Realm using
-> + * RSI_HOST_CALL
-> + *
-> + * @hostcall: This CPU's entry in hv_hostcall_array, holding the
-> + * hypercall registers. Updated with the registers returned by Hyper-V.
-> + *
-> + * Must be called with interrupts disabled, so that @hostcall cannot be
-> + * reused by an interrupt handler on this CPU.
-> + *
-> + * Return: the hypercall status
-> + */
-> +static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
-> +{
-> +	lockdep_assert_irqs_disabled();
+> -	if (rsi_host_call(virt_to_phys(hostcall)) !=3D RSI_SUCCESS)
+> -		return HV_STATUS_INVALID_HYPERCALL_INPUT;
+> +	for (;;) {
+> +		if (rsi_host_call(virt_to_phys(hostcall)) !=3D RSI_SUCCESS)
+> +			return HV_STATUS_INVALID_HYPERCALL_INPUT;
+>=20
+> -	return hostcall->gprs[0];
+> +		status =3D hostcall->gprs[0];
+> +		if (!hv_result_timeout(status))
+> +			return status;
 > +
-> +	if (rsi_host_call(virt_to_phys(hostcall)) !=3D RSI_SUCCESS)
-> +		return HV_STATUS_INVALID_HYPERCALL_INPUT;
+> +		if (hv_repcount(control)) {
+> +			control &=3D ~HV_HYPERCALL_REP_START_MASK;
+> +			control |=3D (u64)hv_repcomp(status) <<
+> +				   HV_HYPERCALL_REP_START_OFFSET;
+> +		}
 > +
-> +	return hostcall->gprs[0];
-> +}
-> +
+> +		hostcall->gprs[0] =3D HV_FUNC_ID;
+> +		hostcall->gprs[1] =3D control;
+> +	}
+>  }
+>=20
 >  /*
->   * hv_do_rsi_hypercall - Helper function to invoke a hypercall from a
->   * Realm world using the RSI interface.
-> @@ -40,10 +62,7 @@ static u64 hv_do_rsi_hypercall(u64 control, u64 input1=
-, u64 input2)
->  	hostcall->gprs[2] =3D input1;
->  	hostcall->gprs[3] =3D input2;
->=20
-> -	if (rsi_host_call(virt_to_phys(hostcall)) =3D=3D RSI_SUCCESS)
-> -		ret =3D hostcall->gprs[0];
-> -	else
-> -		ret =3D HV_STATUS_INVALID_HYPERCALL_INPUT;
-> +	ret =3D hv_rsi_host_call(hostcall);
->=20
->  	local_irq_restore(flags);
->  	return ret;
-> @@ -134,10 +153,7 @@ void hv_set_vpreg(u32 msr, u64 value)
->  		hostcall->gprs[4] =3D msr;
->  		hostcall->gprs[6] =3D value;
->=20
-> -		if (rsi_host_call(virt_to_phys(hostcall)) =3D=3D RSI_SUCCESS)
-> -			status =3D hostcall->gprs[0];
-> -		else
-> -			status =3D HV_STATUS_INVALID_HYPERCALL_INPUT;
-> +		status =3D hv_rsi_host_call(hostcall);
->  		local_irq_restore(flags);
->  	} else {
->  		arm_smccc_1_1_hvc(HV_FUNC_ID,
-> @@ -186,13 +202,9 @@ void hv_get_vpreg_128(u32 msr, struct hv_get_vp_regi=
-sters_output *result)
->  		hostcall->gprs[3] =3D HV_VP_INDEX_SELF;
->  		hostcall->gprs[4] =3D msr;
->=20
-> -		if (rsi_host_call(virt_to_phys(hostcall)) =3D=3D RSI_SUCCESS) {
-> -			status =3D hostcall->gprs[0];
-> -			result->as64.low =3D hostcall->gprs[6];
-> -			result->as64.high =3D hostcall->gprs[7];
-> -		} else {
-> -			status =3D HV_STATUS_INVALID_HYPERCALL_INPUT;
-> -		}
-> +		status =3D hv_rsi_host_call(hostcall);
-> +		result->as64.low =3D hostcall->gprs[6];
-> +		result->as64.high =3D hostcall->gprs[7];
->  		local_irq_restore(flags);
->  	} else {
->  		args.a0 =3D HV_FUNC_ID;
 >=20
 > --
 > 2.45.4
