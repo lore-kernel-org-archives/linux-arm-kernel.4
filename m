@@ -2,97 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CBB1606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:16:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF35F606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 17:20:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BzGwqcYy;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iz/d8IC7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eQFx3IkJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hZDE8gDq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=L51oT3pMPcV7UNlWOR0I/QwEgH1ICuyCi0YhOkPF9OA=; b=BzGwqcYyRGC4lZuNbpeVZP4Jvb
-	A+FdHFTGOKxxwjQyeKYAylY+101coW+TRdtf9GwKgjtRz3Ivx9U6QKrAulfuaxb/TNdh4C1WyFe5e
-	r7+oi6RrT4QUDoRWOi3ValTgVxFm97X5mqOTGaLIqrMINjbqfX32bg4uFEsKLmv14ftWdd/kCm9Sc
-	RgYck1ZKvHpg6hFp40zXfPPAWKH6aWOToGLVn6bslFkdIrNgEVK7dzwON2OkWruQxC85eZBC0Ee81
-	SQkPVoKGfMqwn2duhfTIRj3XrthZkYihcev82yRPeEd+uINtRKAPheE54ZcXFDuj4Gb1rKQy5wMAW
-	tZlya/tA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OYVE+wtKaXWmnnxZRF7S9C/s5EnE9ImtJqf51OOlAY4=; b=eQFx3IkJ1lcTES
+	5WAWx9zlcTaFa99wrq6CImK1VIlLUPX+Yv4P5LomLYgOGplTKBeGva/jAZ2VOpEKBlamKan0ynEDf
+	WO5TTKHnnI87RnwAe0OHASpEDFnED3OsLxJ0O1TDkioWQSgzqEIoatis2HrqpbHhHoES9QEz5AZCg
+	MLh4eCs6zQNYVJR4vuHfCqdmMVa5c0xw1azVLqbDv5cXDpzAl9o4rmrJtpRatZb9IUjtFmR1M7LNs
+	OFLmD+Irl8V1IHuO88joKjrKeMxIGUlgPNAp4HlEaKQYRgsixJQ7/esSnHIiS/H0rwl5/PYxfRON/
+	FI44t8lBjXn1qGyCm80Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xey2F-00000005AOY-2A5k;
-	Sat, 19 Dec 2026 17:15:55 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xey6M-00000005AZA-3zqz;
+	Sat, 19 Dec 2026 17:20:10 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xey2C-00000005AOB-0FA2
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 17:15:53 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so16823015e9.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 09:15:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797700550; x=1798305350; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L51oT3pMPcV7UNlWOR0I/QwEgH1ICuyCi0YhOkPF9OA=;
-        b=iz/d8IC7ItJO1q57FzBD+7aAsNXDQc2jptauHLUK+xImh4AIrmU5sZvliyBsuGMO9R
-         5HWEcKRH4W5jsGoKVfg+bD7EGTI+EiWrS9xfA4GHt/zH4wXlHaR+l2Fe3dHF/nvBjsZ1
-         8hihs2QXm3adQixsxFkWldMvtBAoRF2FwdCz19O7qwkDiS9fjYyzXGuEvobJpWUJtPES
-         yXm8JlByY4ODis/HBGHJJz10Nug5GKhO3o2sMwW6s5GanUiNFF+69c/z4xGp0MsFdAWd
-         4Kg/7c65hRV8SvP7rewR8aNAel8WPcp5JqOYkTRM95kz+5PaxP8GIK3VkMkealG0wwgA
-         GUGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797700550; x=1798305350;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L51oT3pMPcV7UNlWOR0I/QwEgH1ICuyCi0YhOkPF9OA=;
-        b=IpzRjW2cTxdejL0l60K9D4c1PmZpXNP9LRZ7MrwhTH8yA1pN6VEY9j6xA3ybIrkaUf
-         CKbI5kXzpJEWaLtlaU+quf7aiz41uFKok6CcHrAhhl0eZb6ZMTlimHEeVfBxDJbtDhiZ
-         +aY3XI/Q+hfDbP+6u1tIljJh/Ibgv2OJX8eMdZGGBD/Wm+JBOzV/d581bQtgcY/E8SZX
-         hh+m2x5e9+qGlyKGecaLPf4wVvyjD94f9GBmm8lab0aNjP0TAOlGNCcLBl9jt6YQiF7Y
-         0g43ZG4etEfJQTT8+0wR7Y8f7wyDF6laYmaGurKfRRsetpcf43lZV83gR+/gFf423zST
-         AN2A==
-X-Forwarded-Encrypted: i=1; AL+hErE8mIFCJ83epPRYbFnBsEY0qPb6/SPJ0U7nZkSiOJGEl8r7iWyh+U4JCDzmppoKCkK24b3MdJLddgzAh0+KGG6V@lists.infradead.org
-X-Gm-Message-State: AB4q+uFeIBUpI0WwjG7cCt4oigELuSwSLiYiZRgFo/ndkKb4MGiLGKti
-	WrAISFgzVYPJk9igAAg+40VUUgIAVbkgAF9gIVspqHH1e1bKy4p6jjlvC/SVDTnQ
-X-Gm-Gg: AZFdTZc+2qbhpw/Rw0Kpuuq5cKlKwUvrfPSdEN6vj6vC1nN1Kp42DtABRTes9aqlXon
-	Wi+atQv8Xjp7HZWRJSmuirouUWEHemnE7U9aEJTZnuonb8v90bCPshmzzqyFPeDhPbzTJppF+hL
-	W0knNU2vOkjl+hTnYL2ScfB4yRj9oLtwwYe1vlVO8Kodpf3BkfAfa834l5r82YNRY3YH2A3n2q8
-	g9CqUANuXAXxbNHLUs9ohExwN4KE4Ga2ARoNBhMSSOcGazidQHBKYZT470vzqID5kBfMUQiZo35
-	rkcD8Dlb+MNb6a3tXlpHzEJxdCLpgU0myisqdNCb/nOdlssQ7sqYx+oWfNVlFkcwHvrdvX2bJDT
-	fya932jKMVBgaMQtXezp1PT6K6qbSGYCV/GCj5G7zpwKq4umQ5f+Bg+9XojnJ8OMq6UIVWdL9KH
-	f2xGV6woWklGfK/0GBhOIeg6LZflTKAUVAQTQn4tKUtootynZev26V/KwgHo79spGlAqYyzS/wS
-	gypNVz1Q/8SI9h5Ta4lsK/1esEqbW6zAEh4Vl0NYaD3uBM4UyQ/mD9J1BWORKg/Ltf9r35kOlD0
-	SazGijalvmjIf+hFMkY6PX8wJiWqmXhDrWGmoOilyFDHIRWgXuEYrqEp/8mD5swDk/iBkIn8
-X-Received: by 2002:a05:600c:a010:b0:4bd:83e3:2db4 with SMTP id 5b1f17b1804b1-4bdb2557865mr36902055e9.18.1797700549859;
-        Sat, 19 Dec 2026 09:15:49 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb4d445bdsm38174735e9.4.2026.12.19.09.15.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 09:15:49 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>,
-	Vincent Mailhol <mailhol@kernel.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-can@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH can-next] can: sun4i_can: add system suspend and resume
-Date: Sat, 19 Dec 2026 18:15:47 +0100
-Message-ID: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	id 1xey6K-00000005AYu-2zjl;
+	Sat, 19 Dec 2026 17:20:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C5E0660AAB;
+	Sat, 19 Dec 2026 17:20:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 799EE1F000D9;
+	Sat, 19 Dec 2026 17:20:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797700807;
+	bh=OYVE+wtKaXWmnnxZRF7S9C/s5EnE9ImtJqf51OOlAY4=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=hZDE8gDqRHV9pjs/oSRLVBkSlrsa+up4kY8HxAcT2504LfQ3pbvto8OjUGRv9Isy3
+	 5VMLfFPIOfuM/zTEvvGNNbvAsJ/4cqakKUXVVQljAY4ood6tRpexUQuy02fQ4Tk+bL
+	 4GIA8MN3OtKTlLv85FhN/LYdSUiHDzEGbDO7KrS4Eq21zcBn3eT1pv51Tnp5ejZ//I
+	 oiAOkdaEIQzB8LoumK6xOYoSlPa+gjcxGqCH3UatblXiYbTgujRLyfiD/KLxEvyshs
+	 d2BuxCW24x3aOymJ8XR4ImHCDJHJX3TCy6xjbupX5f8iK/zfvq86Ir9m8xMuWnLChq
+	 5nzYF8U4AebDg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 6FCEF39D0C2F;
+	Sat, 19 Dec 2026 17:20:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_091552_162462_ED414064 
-X-CRM114-Status: GOOD (  16.53  )
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH net 0/3] net: airoha: NPU/PPE IRQ, device-link,
+ and stats lifetime fixes
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179770080625.2405585.10797044199794714740.git-patchwork-notify@kernel.org>
+Date: Sat, 19 Dec 2026 17:20:06 +0000
+References: <20261211014852.2956651-1-yyh94306@gmail.com>
+In-Reply-To: <20261211014852.2956651-1-yyh94306@gmail.com>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: lorenzo@kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
+ netdev@vger.kernel.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,116 +71,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver has no PM callbacks. If the interface is up during a system
-suspend, the controller keeps running with its clock on, and nothing
-stops the network queue.
+Hello:
 
-Add suspend and resume callbacks:
-- on suspend, stop the queue, put the controller in reset mode, gate
-  its clock and assert its reset. Any frame still waiting in the TX
-  buffer is dropped.
-- on resume, release the reset, enable the clock and start the
-  controller again with the same bit timing.
+This series was applied to netdev/net.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
 
-An interface that is down is left alone: it is already off.
+On Thu, 10 Dec 2026 17:48:49 -0800 you wrote:
+> This 3-patch series fixes three bugs in the Airoha EN7581/AN7583 NPU
+> and PPE offload path:
+> 
+> 1. Mask REG_IRQ_STATUS with NPU_IRQ_RX_MASK(q) in
+>    airoha_npu_wlan_irq_status_get() so one WLAN RX ring handler does not
+>    acknowledge the other ring's pending interrupt bit.
+> 2. Switch offload consumer device links in airoha_npu_get() and
+>    airoha_ppe_get_dev() to DL_FLAG_AUTOREMOVE_CONSUMER so consumer unbind
+>    or probe failure tears down the managed dependency.
+> 3. Release npu->stats with devm_iounmap() at the start of
+>    airoha_npu_ppe_deinit() so Ethernet teardown/reprobe does not leave
+>    orphaned mappings on npu->dev.
+> 
+> [...]
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- drivers/net/can/sun4i_can.c | 66 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
+Here is the summary with links:
+  - [net,1/3] net: airoha: npu: acknowledge only the requested WLAN RX IRQ
+    https://git.kernel.org/netdev/net/c/7dd7820c6071
+  - [net,2/3] net: airoha: autoremove offload provider device links on consumer unbind
+    https://git.kernel.org/netdev/net/c/f3c90fdda1ea
+  - [net,3/3] net: airoha: npu: release PPE statistics mapping on deinit
+    https://git.kernel.org/netdev/net/c/2a4f53590464
 
-diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
-index 7765f4ef6ac89..227d0e7bac98a 100644
---- a/drivers/net/can/sun4i_can.c
-+++ b/drivers/net/can/sun4i_can.c
-@@ -911,10 +911,76 @@ static int sun4ican_probe(struct platform_device *pdev)
- 	return err;
- }
- 
-+static int sun4ican_suspend(struct device *device)
-+{
-+	struct net_device *dev = dev_get_drvdata(device);
-+	struct sun4ican_priv *priv = netdev_priv(dev);
-+
-+	if (!netif_running(dev))
-+		return 0;
-+
-+	netif_stop_queue(dev);
-+	netif_device_detach(dev);
-+
-+	sun4i_can_stop(dev);
-+	clk_disable_unprepare(priv->clk);
-+	reset_control_assert(priv->reset);
-+
-+	/* A frame still in the TX buffer is lost */
-+	can_free_echo_skb(dev, 0, NULL);
-+
-+	priv->can.state = CAN_STATE_SLEEPING;
-+
-+	return 0;
-+}
-+
-+static int sun4ican_resume(struct device *device)
-+{
-+	struct net_device *dev = dev_get_drvdata(device);
-+	struct sun4ican_priv *priv = netdev_priv(dev);
-+	int err;
-+
-+	if (!netif_running(dev))
-+		return 0;
-+
-+	err = reset_control_deassert(priv->reset);
-+	if (err) {
-+		netdev_err(dev, "could not deassert CAN reset\n");
-+		return err;
-+	}
-+
-+	err = clk_prepare_enable(priv->clk);
-+	if (err) {
-+		netdev_err(dev, "could not enable CAN peripheral clock\n");
-+		goto exit_clock;
-+	}
-+
-+	err = sun4i_can_start(dev);
-+	if (err) {
-+		netdev_err(dev, "could not start CAN peripheral\n");
-+		goto exit_can_start;
-+	}
-+
-+	netif_device_attach(dev);
-+	netif_start_queue(dev);
-+
-+	return 0;
-+
-+exit_can_start:
-+	clk_disable_unprepare(priv->clk);
-+exit_clock:
-+	reset_control_assert(priv->reset);
-+	return err;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(sun4ican_pm_ops, sun4ican_suspend,
-+				sun4ican_resume);
-+
- static struct platform_driver sun4i_can_driver = {
- 	.driver = {
- 		.name = DRV_NAME,
- 		.of_match_table = sun4ican_of_match,
-+		.pm = pm_sleep_ptr(&sun4ican_pm_ops),
- 	},
- 	.probe = sun4ican_probe,
- 	.remove = sun4ican_remove,
-
-base-commit: 018bd271a2e3edce570ac5f9f36f2ada7ba3c1c1
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
 
