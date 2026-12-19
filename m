@@ -2,108 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55ACB606A32D
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 00:12:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6081606A32D
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 00:35:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wOlIBzFG;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iYXfTV45
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=drJ8yMcu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B9+KNNv3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=; b=wOlIBzFG/37THh
-	ev14HsKSTkTkz2mlrfy6hZqXWZOKABnCVWtqyAgQULAvhrzUKf8YgD72UWU3+E3iQYmcNqgDbggAV
-	2qxc2bJeOrQ8SiBps1rg+EJ7zvqMmt/LXvPmkXjNXKY0VmYdGce9oJv8D/eb2QZOVRKAHn5Zj+c01
-	BjAxw1tg0yE9IMbBydEbd7o0Cvhw6vpiPwkWbbOO1o829vgTzKaLIBRTQAqS5qh19UTBWum+VFl9n
-	Jd3osa+yYKxjYvwwCF+BfQKyxFKqvAMUZBYuMWHiWMNtb1+Zsues4DsNEzkr/JTv2e1vbQKKETdOc
-	WQOBIlxnFI7IQgl+WfNg==;
+	List-Owner; bh=/fDlBcslp8GbsbVIWH70ZSuBKkaWco+/lYE0YumLBes=; b=drJ8yMcuRSx5LE
+	tcHA0AUzNMO17haa0RtoNmA0F7TBiJZLn4UA/4YZrvPm2+1nLkOr08i68RxChTl00BA+/sCYHgiaV
+	zckdbL5pt260ZJH3b8uMtmyXtHS7Fw+fk886zNB5lR/gn9MKmnIs4KCR++kOo4142e4OqbNzaEAsS
+	X9tXAUwBKRXH6Mp7djnSTPB3ojx3RreOKvG5m9YpAz8LPaZEAF+DmlQp8zuPMZ/Ir4J2pXiuzEVt7
+	AEoIPVTPFRahBFf+aZi1ELSM5y7Fabu/eGnUOEvFQe7VYRc3jtsiyztRQ/HG6pXuA4XY3scS7iZeo
+	kzFonC5aNCr8l3u/SgEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xei3G-00000003o0t-2sGO;
-	Sat, 19 Dec 2026 00:11:54 +0000
-Received: from mail-qt1-x82e.google.com ([2607:f8b0:4864:20::82e])
+	id 1xeiPd-00000003qTE-2zLe;
+	Sat, 19 Dec 2026 00:35:01 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xei3D-00000003o08-2d71
+	id 1xeiPa-00000003qS8-3NCM
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 00:11:53 +0000
-Received: by mail-qt1-x82e.google.com with SMTP id d75a77b69052e-55fd54d5d91so22378891cf.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:11:50 -0800 (PST)
+	Sat, 19 Dec 2026 00:35:00 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so735262f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 18 Dec 2026 16:34:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797639110; x=1798243910; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
-        b=iYXfTV45nvi51faj3Ev/cPqiJfqYHc7GIqaxoFWcy4bz7Rj1sI51ucCG9mvlhA0cx5
-         KJg/yh9KTmuK1/lj3u1sPwDNvd7MZgc/ccTAdFxHbh4aelI0VItGsMMt8YekCrQEAfCj
-         Bi6mFW74tl2pF18ndOZ2xcNBiiJCjJahMjuuCMUy7DoFcdSXyJOwCitHoQ72t+noD4xv
-         4Je60thiW5xFk7XK6gXCZqlTsqvgQPFxAYkULPpSec3JFQ0nOZy+/Gsm3XCmNQMBXPjR
-         GVQrP8DsFLtLU9KHJjPabKIvi2bn8kkXzFrYXrS3kCgUxCT/TOTuiflhoV2/Lf2qRSz9
-         BznQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797639110; x=1798243910;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797640496; x=1798245296; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jsif6vuRDuKPcatbn/NJ73XoEwznnhCJxbegcVl1V8w=;
-        b=mOSWn4qegCf+ZhhmrCOJhJYJcVC0m5avbHTiFODlH0/dN0VQ1hoPYxrQcY77yNGmB6
-         FAcdPvWSGqtSnb+/SxDH4FPxPQ0UeN4MY1dMj7iW59XBqBAs7WUOtkjojwsK+y1DuQmp
-         Mln3X64j4/lj4eZ8RG37fS4Hy46Z6L7zFtoBzp/DY98nRwnWGB1LK2aFEeR/x087Xvig
-         Ee1ILM82BGmpCEmlgEvNrQzsXvgIBSUM026hdSW+vVOZ9OdUxoMfdTGgjh1R7KRSmZ5+
-         /DxktRhsbkNpA+lC9YtLZ7gsW9WyaDqcs5RufKckxvoIbe1uPWDHzOWjwuPl5fiVWZt7
-         4+Zw==
-X-Forwarded-Encrypted: i=1; AL+hErHusQzM2Iz9FNXExQ1EKDFbDsngX4cpyixaF7MiQrBJ2npkO+WfbdgfisfAcnl7H+l+WbJX9l+33ZT9Pcw2U5yI@lists.infradead.org
-X-Gm-Message-State: AB4q+uHrO4NjTeaLMxzZiwbrD37faVVVf72aXC7Ys6Rm49wtZU1NwnzK
-	utqmjAVaDjPMzZChbzDuS/raIDFznrrDU0w+J4fU0hVyTehg+0xDREK5
-X-Gm-Gg: AZFdTZfKY9nmImwJSooazVTx37Tp5adWj99EVNTnnxCB1PF2PVFhHIALQUaZVmn/0nZ
-	qGvnogMWjlgppLXSmOvcXfMArnIyBwGkUabfn49UcyUaGovdXqPI7DF8Oy+0kUIY4i+OXciPRqq
-	P0D5y9xf8durqWO8VmBPASQDWsB7V/ec13Y00hsCeoIFiquxy8X6+WVnaG00wX8IBDJNZSmkG/p
-	+CKaCPMgJ0dQprL3Fv5TTsJ2iYuaR6+/Ig047AMJ90vS+DR80Bdk4bNk0p3xnwWQ0LUz+AcZWtc
-	7jhxsNYzoJ0ubIEuUrBvqR1Dh/8t21lj3MbLzn4HXo8OtJZvL9BfPRJ3iPkVDIsPsamMmGcdWtW
-	btLckxsSgSTB4U0LKkfvvdw4daWMaETcDANneSj0ljmbBQcc3LrOlJH4sNPrmZYIyBqKhSMqdvB
-	honAcAWckPaBxBDGGwczeGMGUJ7epgHg1ia2nMOcF0Yy6D3SPY7LzD/Ur04kvqc+zuqJsulkCuW
-	2zIHE9SqE9bINdbotBi2wm9/REoxQHyhiKJ+MVy2u56Ru1C/NadL2EOfScAoCMZtPASKM1yHYQ3
-	0ugRdNGQKzKPareV1hVH3HdayQKngwtVbpAT1uRWjlr0W/hvL0Cp9wwEcR27B41dNUALw/PkYZu
-	ytjv9WRkmVoxigSK8hrpXai0FjmjuX5I1sjtTfTo5q2PM9IASZDAtiYiaCyUXqbqm4igd39aEPg
-	etSoppG6+MJpojTg4qdERAI20pNKmVivHifwhu2zPJ
-X-Received: by 2002:a05:622a:1390:b0:560:3c3e:3453 with SMTP id d75a77b69052e-5606a63cb90mr4014641cf.72.1797639109689;
-        Fri, 18 Dec 2026 16:11:49 -0800 (PST)
-Received: from [10.110.1.132] (pool-108-26-173-186.bstnma.fios.verizon.net. [108.26.173.186])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5606a66bfb4sm1444861cf.19.2026.12.18.16.11.47
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 18 Dec 2026 16:11:48 -0800 (PST)
-Message-ID: <a9a96817-cd7e-4e33-aa98-c434373901b0@gmail.com>
-Date: Fri, 18 Dec 2026 19:11:47 -0500
+        bh=/fDlBcslp8GbsbVIWH70ZSuBKkaWco+/lYE0YumLBes=;
+        b=B9+KNNv3Z+Z3whtps/ic+5BnhjHZxBW5wKUT2XSDIBVIytQ0ptRLQt+wiPVEKEgOLv
+         5HSIeMGj88hlubF1pNvo5gB4bUSBZc0Yi8sYT0L6OXkX8CxGt3lRo9m18jyWoSJ8zYLF
+         2NB9ZBSXrU3wSLswsFHPy0uKqZYVdr/b5Om6Kb3x7BCSQhB+qxhmCWj3hJ5VJaiv2ayB
+         OFV6kJvnOcwJ8HESwV00YcY/MjLyNRDqJaGh8rX8Wqj9CsqSFEF2qAmwZWKyj+phoxu7
+         HamZstBzzMEOUawDcmaefkuu8k7QbWhtvkusi7rCd3M3cQGtzE8pYY0Jckqcv3GgGhLc
+         uocA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797640496; x=1798245296;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/fDlBcslp8GbsbVIWH70ZSuBKkaWco+/lYE0YumLBes=;
+        b=W7vMRxGlLdUnAQ7edC/xcs0hyA9b/GNWDqmT0CF04/Erj+I+a5OlQIgZgrcks9xvLF
+         KNP4RQfdqxmMngqQRAm9EBPnwLcY/QJaDoj4z5OGTxkf21d3JHRGXdz5fef4dGFh+GkZ
+         L8oOiewuAtWm+LpxyKSCJdyPl4zgt3WkQoRyZG/nlxCHmVSBUwG0gyLnCNLSEwlfOVz5
+         IhHfxcmzueIBRKJgpUBS8rTmuf5RT6M6m5c4LxnujCWfCp1ct5Im07v+vCovsZOULhJ9
+         RygKM9WJEYUc2a1V9qlkRPnOCw4k3J8hMquBO4RwdnVmvDpKGGtFwaUTRWGvGd/ZnP6z
+         JRYQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+k8Dq8hQceRaIZsKiczhr7QrWAwn7UNiDXNulXDFP5vP1Ui226VWRrrGLbW9gnZgBjJzSNIA0pklkI5gZFCaG@lists.infradead.org
+X-Gm-Message-State: AB4q+uHLJ/0zoO/+ap90l4VwcKkE756Grw6JgMmgLJaanoz7OWKmZrnj
+	7oObGP9PzzMYU9Q5gxhyTsSSIhnDXwGpCsdJFJV64Mh3wZEfgS+Cj9uP
+X-Gm-Gg: AZFdTZfXbNsiGpf024u8Jk088Q4rYME8ot10Ui+9UrLbZ8VaFeQtwXlSVtcID+jIz2B
+	xVKObmGYJv/M+7hBp4+OaJX4mVtoGlRFvdLciSzAhfDM+6PN8UjTtNxpXmwddc0immyBMa+b8RD
+	Ryf3VBzAdurGu9L/T566vYUE+/ywzvmupDIqw6d2ugLSluBoK54IWe9blEyDSPCZIyOcsWJT8Es
+	teb8NAAY2TFTigEO65Ki7R3Pha1zO02lWgyJscGMhBfp+dHxsin5c0SBwsE//5gWxKpzoQsH7xj
+	FQYmya65etAIsha6UsV+6evWanLgzA7LyHX7qn4QJJaRiTAeIHg/d6DQ+YfH0gkCnheJAsNqdoP
+	Ea4dxLXIcjBGkPybiFtEbz5jBktGflHCvzbwCl5yAbfRibYMSeX/NXjjFTffsNJFaqtYczi8lQf
+	JdBflP6Q+Ft9xmMuVS5Bui8XrmeR25CLD6p6ebNpTUTSEItXhp+JjY+/TFZZHP0Q+rw8XAyXzu3
+	de8gVdxeY6qOt5K3yixbIGvywvYus2V0wGvyArXFg3xNwg79qHJWGX9a1bZ292DB6S6o/Tn9Gu6
+	EcxDC9c32DmvxxBWIZHrsaFzBOdastqDlFkZoA8/4hSKPHxm1uJ3CbeFcHCpSL68F2rK/1OJh2J
+	4bLkFBhXLwFM0E0fLHOH94GUO4336Hn3MeKv6Rp712HzxkO61/JtwkTR9D/9Z8Lh7yNPCmrGNh9
+	vrf88dH0qzWcTyNyiD6lBtdx1xTUsqGbstZDMbhNhtMeCoxQ==
+X-Received: by 2002:a05:6000:220b:b0:4e9:a85b:f00e with SMTP id ffacd0b85a97d-4eee2b3b47bmr119039f8f.21.1797640496298;
+        Fri, 18 Dec 2026 16:34:56 -0800 (PST)
+Received: from localhost.localdomain (2a02-1810-ac22-8200-58c9-5e0d-cb04-ac57.ip6.access.telenet.be. [2a02:1810:ac22:8200:58c9:5e0d:cb04:ac57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eedaad6e5asm342814f8f.0.2026.12.18.16.34.55
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Fri, 18 Dec 2026 16:34:55 -0800 (PST)
+From: Kevin Vranken <kevinvranken@gmail.com>
+To: Daniel Golle <daniel@makrotopia.org>
+Cc: Detlev Casanova <detlev.casanova@collabora.com>,
+	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	David Heidelberg <david@ixit.cz>,
+	Christian Hewitt <christianshewitt@gmail.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Diederik de Haas <diederik@cknow-tech.com>,
+	Dang Huynh <dang.huynh@mainlining.org>,
+	Piotr Oniszczuk <piotr.oniszczuk@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 0/5] media: rockchip: rkvdec: add support for the VDPU346 variant
+Date: Sat, 19 Dec 2026 01:34:35 +0100
+Message-ID: <20261219003435.42273-1-kevinvranken@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <cover.1795279680.git.daniel@makrotopia.org>
+References: <cover.1795279680.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/6] arm64: dts: mediatek: add MT6835 and Motorola Moto
- Pad 2026 (sycamore)
-To: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Sean Wang <sean.wang@mediatek.com>, Wim Van Sebroeck
- <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner
- <tglx@kernel.org>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-watchdog@vger.kernel.org
-References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
- <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
-Content-Language: en-US
-From: Haipeng Lin <jimmie.lin@gmail.com>
-In-Reply-To: <uVxkJ1daXO59Ijfx6RkVn1sB0MmJF5gIKpwDC-XbWAtZykHkui4Y-WvagOhKJrIg11DdJM2aNlfqVYFHfabZYm4-JXYpF6ev4nngi9wBhB8=@protonmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261218_161151_689460_AA056E3C 
-X-CRM114-Status: GOOD (  22.40  )
+X-CRM114-CacheID: sfid-20261218_163458_899008_802055F1 
+X-CRM114-Status: GOOD (  13.57  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,79 +122,77 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=no
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Daniel,
 
-On 12/18/26 2:52 AM, Roman Vivchar wrote:
-> Hi,
-> 
-> On Friday, December 18th, 2026 at 7:02 AM, Haipeng Lin via B4 Relay <devnull+jimmie.lin.gmail.com@kernel.org> wrote:
-> 
-...
-> ...
-> 
->> Bootloader notes:
->> Lenovo's build of MediaTek LK refuses to boot unless the DTB provides
->> certain nodes it expects (SCP, VCP, empty emicen/emimpu/emiisu nodes,
->> and /product_region). Because those do not describe mainline kernel
->> hardware, they are kept out of this series and merged at test time with
->> fdtoverlay [4], alongside a minimal placeholder dtbo overlay for LK's
->> dtbo partition (details in [5]).
-> 
-> If you want to stop LK from polluting dtb (with, say, their downstream
-> properties or android cmdline parameters) you can replace it or shim
-> with uniLoader or U-Boot. It should provide better experience than dtbo.
+On Sat, 21 Nov 2026 16:55:40 +0000, Daniel Golle wrote:
+> Fluster on a NanoPi R5C (RK3568B2), GStreamer 1.28.7 v4l2sl decoders:
+>
+>   JCT-VC-HEVC_V1   142/147
+>   JVT-AVC_V1       129/135
+>   JVT-FR-EXT        65/69
 
-Thanks for the tip!
+I get the same scores on an RK3566. The board is a Miniloong Pocket 1
+handheld. The kernel is 7.1.2 with v6 applied, plus "media: rkvdec:
+Handle interrupts without a current context" v2 [1], and the vdec runs
+at the rates from patch 5. The decoders were GStreamer 1.28.10
+v4l2codecs, through fluster's V4L2SL pipelines, with the Hantro G1
+decoder unbound.
 
-> 
->> Testing:
->> This tablet has no accessible UART and the minimal series has no USB or
->> display, so the series was tested headless with a small initramfs that
->> checks at 50 s uptime that:
->> - all 8 CPUs are online;
->> - systimer is the broadcast timer;
->> - both clusters enter the PSCI idle states;
->> - cpufreq exposes both cluster policies;
->> - mtk-wdt is bound;
->> - both PMUs are registered;
->> - sysfs cache topology matches the DT.
->> Then it reboots the (originally Android) tablet into fastboot at 70 s
->> on pass, or later on failure. It was observed that the tablet rebooted
->> into fastboot at 70 s confirming all checks passed (and mtk-wdt was
->> correct or the watchdog set up by LK would have restarted the device at
->> ~31 s).
-> 
-> That's an interesting way to test things. I wonder if simplefb works
-> for this (unless you have a command mode panel).
-[...]
+  JCT-VC-HEVC_V1   142/147
+  JVT-AVC_V1       129/135
+  JVT-FR-EXT        65/69
 
-Thanks for the suggestion. The panel is in video mode so simplefb does
-work, but needs a non-upstreamable patch. LK reserves the framebuffer
-as an ordinary reserved-memory region that arm64 refuses to ioremap(),
-and LK halts if the DTB adds a nomap reserved-memory node overlapping
-its own. So there's a hack early-boot patch to read the range LK passes
-in /chosen (atag,videolfb-*) and mark it no-map before the linear map 
-is built. All of this is of course not needed when there's a display
-driver but that will come as a later series.
+The failing vectors are the ones you list, in all three suites, and
+all the Main10 vectors pass. FREH10-1 and FREH10-2 also ran past the
+timeout here; with a longer one they pass, in about 150 s each. The
+kernel logged no decoder or IOMMU errors during these runs.
 
-The interesting "headless" way to test probably is a remnant from my
-frustration where LK kept halting until a specific set of things were
-in the DTB and so on, so I asked a LLM work it overnight autonomously
-by booting blind and catching the device at preloader to read the LK 
-logs, and flash a new boot image to keep trying.
+For comparison, v3 on the same unit gave 80/135 on JVT-AVC_V1 (through
+FFmpeg). Luma was bit-exact, and chroma was off by a few levels from the
+first inter frames onward. With v6 that is gone, which fits your read
+cache explanation.
 
-In hindsight, many of these quirks probably were already known, just
-not to me :-)
+Two things from runs through FFmpeg (Kwiboo's v4l2-request-n8.1,
+b57fbbe5), in case they are useful:
 
-Best regards,
-Haipeng
+- On JVT-AVC_V1 FFmpeg matches GStreamer, 129/135, and the Hantro G1
+  gives the same through FFmpeg. In JVT-FR-EXT, freh12_b and
+  FRExt4_Panasonic_B fail on VDPU346 through FFmpeg. They pass through
+  GStreamer, and on the G1 through FFmpeg. Both are interlaced, so this
+  looks like FFmpeg's interlaced path on this decoder rather than the
+  driver.
 
+- HEVC through FFmpeg decodes wrongly, as your cover letter says. I
+  tried Detlev's WIP sps_st_rps patch, which leaves out LT RPS. The
+  decode errors went through the error path, and with [1] applied the
+  kernel logged this 33 times:
+
+  WARNING: drivers/iommu/iommu.c:2257 at iommu_detach_device+0x88/0xa0, CPU#0: irq/32-fdf80100/13914
+  Call trace:
+   iommu_detach_device+0x88/0xa0 (P)
+   vdpu381_irq_handler+0xec/0x100
+   rkvdec_irq_handler+0x30/0x40
+   irq_thread_fn+0x24/0xa0
+   irq_thread+0x17c/0x2a0
+   kthread+0x104/0x110
+   ret_from_fork+0x10/0x20
+
+  Each was followed by "rk_iommu fdf80800.iommu: FORCE_RESET command
+  timed out". The decoder recovered every time. On v3, without [1], a
+  decode error hung the unit: there was no oops, and the console showed
+  "Frame processing timed out!" every 136 ms until it stopped.
+
+Tested-by: Kevin Vranken <kevinvranken@gmail.com> # RK3566 (Miniloong Pocket 1)
+
+Thanks for picking the series up.
+
+[1] https://lore.kernel.org/r/20261026124808.642373-1-a.kazinsky@ideco.ru
 
