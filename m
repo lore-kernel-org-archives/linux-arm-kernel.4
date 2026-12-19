@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291C2606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 23:30:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7770606A69A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 23:38:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c6RYRC0E;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f3lUmuYo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3ZW5HCo7;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCASYIgW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,53 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=e57WXYGvxvgH4XQbx/RMCYD3hiZXkbXUR8Ah3lkytx4=; b=c6RYRC0E1KcraCV3xQ6wcCpKsS
-	8nzCOmDH2kAUm2oXG1ZNQ8ZzuCj8VWI0dqqraDGF7U8OXsSbUjQaU+5bFqBWRrf7JIi0NirIpsB29
-	OPwfVn2wJUoVlb/zJWKRmOzXD/k3yqnT11StB23EbfUVJF+7Irad6RwdXgO1Jg3grqk3S8UUDzayK
-	PH3X2LAntLjkbGzoPFI499ZlcfaeA03qBAheDfufVbKSYE7eC7IvO8BooBgA4GnpHapNSRfZhQRH5
-	yzQo6/Fv0nKndmItQFvOqmT94P+12jQdW+BWJfqrOVHmO8a9hFs+8NiqBp2MYIJNIgS5r1HLKgRO2
-	uVsx5XMg==;
+	bh=tPDIGrGJgcs6mjeZlzyGg1wBaGHZYUNKcHi4xjgLJPM=; b=3ZW5HCo7B/dYwDhGQsqI6LineU
+	+DJuLbA6aCXeWV99egSmGMfquHN3jI7zTADy4tIFC24SkeY2+9Se2pP1MdOuf9MBqvdlMWCR4S2TX
+	1Gty93jiwgfoA384b0Dj8lyK3X73b8MkVNTMUU0UD1CoazJhz/qCzr1OYDzfamhPFV72vXQfAyyse
+	dnYBPq4cKYemMZRtx1UpUWbLyzmY8TqgwPHF/u6ZWzMUXeYKWO7BqlomGveRvSd6zPskMylO4eW7a
+	jol9JfZXosmpSAuTF24AfRe034tZUN1uJkLT2ALep7ZmTHrleHEeJtnn1Pt/jGRWiUCBsD0aVjHBA
+	esfA6zpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf3sB-00000005Qyt-0RBp;
-	Sat, 19 Dec 2026 23:29:55 +0000
+	id 1xf3zy-00000005Rbr-0JeP;
+	Sat, 19 Dec 2026 23:37:58 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf3s2-00000005Qx5-3MDZ
+	id 1xf3zx-00000005Rbj-0a1q
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 23:29:46 +0000
+	Sat, 19 Dec 2026 23:37:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 29820612CD;
-	Sat, 19 Dec 2026 23:29:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA7C51F000D9;
-	Sat, 19 Dec 2026 23:29:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 399E26018B;
+	Sat, 19 Dec 2026 23:37:56 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D53031F000DA;
+	Sat, 19 Dec 2026 23:37:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797722986;
-	bh=e57WXYGvxvgH4XQbx/RMCYD3hiZXkbXUR8Ah3lkytx4=;
+	s=k20260515; t=1797723475;
+	bh=tPDIGrGJgcs6mjeZlzyGg1wBaGHZYUNKcHi4xjgLJPM=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f3lUmuYomIskPk9cw0q0/0yrMC0fEz7R5inbAIUedU4JBkHcACUIKY4zTgPO0Yl3r
-	 GmT8y1j1opHnwRIatNjzZHg210dSOeaZGyldp0vDs6dYbn6dieVZTopzCjDbZKuYOo
-	 ViR0MDfovJPdDdW2GlokRJdB8sgNHTWO0eopV6Kq42UudbD6blxhb7r8ZMepMdhzJb
-	 dVJNc/RHSpKHPmjb+D7C5rMFMKXLR3qJah02Xa5yW71g2KUeLXXd1S4PTuAlJdUi/n
-	 TTBoOOFQJ34PufbZjmO9sDZF+Ik3EdxTEAVzz1u2jG4QqhUVExOoYPnFit6RXhaA+r
-	 /CqEo+Ki7dCHg==
-Subject: Re: [PATCH net-next v11 3/3] net: ti: icssg-prueth: Add ethtool ops
- for Frame Preemption MAC Merge
+	b=NCASYIgWh6awIAv6RrFtAg0rF2ILAMUITsnWZnk0iox5u8ffNhU++DNSEdZg0ujZi
+	 K6STaFJFIeua6FZeDXTCj5xNPr1UArsAgW1vU7heWHhRardOVmUL3jJNNrv6urvRBr
+	 ZS7fzzHm5eNfLLhKV2NNJwUTi+ymxYZPr9Y6LNm1uKBs2HZPcKUz5xAFgKvIMKcGET
+	 7QyYHO+zbHE5/Q7FIy0Fth44s/5GRahEsLPOAHM+WLbpwnWJy1ipw8jev/vKH8hAfI
+	 jZ84LRG+l1hdK4GzzPkbJNwbTR4Uleifjrq34xGTME3hEbwRaPQxwccXeJI4gyhLMN
+	 ppvElag/lw0Dg==
+Subject: Re: [PATCH net-next v5 1/2] dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
 From: netdev-bot+sashiko@kernel.org
-To: m-malladi@ti.com
-Cc: icheng@nvidia.com, marco.crivellari@suse.com, kees+treewide@kernel.org,
- laixiangwu@cmss.chinamobile.com, arnd@arndb.de, horms@kernel.org, afd@ti.com,
- parvathi@couthit.com, haokexin@gmail.com, linux@armlinux.org.uk,
- vladimir.oltean@nxp.com, rogerq@kernel.org, danishanwar@ti.com,
- pabeni@redhat.com, kuba@kernel.org, edumazet@kernel.org, davem@davemloft.net,
- andrew+netdev@lunn.ch, linux-arm-kernel@lists.infradead.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org, srk@ti.com,
- vigneshr@ti.com
-Date: Sat, 19 Dec 2026 23:29:44 +0000
-Message-ID: <179772298434.3147.14103037347528933286@kernel.org>
-In-Reply-To: <20261216160344.166468-4-m-malladi@ti.com>
-References: <20261216160344.166468-4-m-malladi@ti.com>
-X-sashiko-severity: Medium
+To: wafgo01@gmail.com
+Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ florian.fainelli@broadcom.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, hjf3108@gmail.com, rajashekar.hudumula@broadcom.com,
+ william.zhang@broadcom.com, anand.gore@broadcom.com, kursad.oney@broadcom.com,
+ rafal@milecki.pl, linux@armlinux.org.uk,
+ bcm-kernel-feedback-list@broadcom.com, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Date: Sat, 19 Dec 2026 23:37:54 +0000
+Message-ID: <179772347445.3147.5448177477576820600@kernel.org>
+In-Reply-To: <20261216214012.273316-2-wafgo01@gmail.com>
+References: <20261216214012.273316-2-wafgo01@gmail.com>
+X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -82,462 +81,78 @@ X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 11 potential
-issue(s) to consider.
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Critical: 0 · High: 0 · Medium: 9 · Low: 2
+Low priority / nit picks for your consideration:
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] Adding .get_mm makes __ethtool_dev_mm_supported() true on non-
-  SR1 ICSSG, so stats_prepare_data() now accepts…
-- [Medium] When emac_set_mm() runs with the link down, it updates
-  iet->mac_verify_configure and iet->fpe_enabled.
-- [Medium] The new disable-before-re-enable guard in emac_set_mm() (`if
-  (iet->fpe_active && cfg->tx_enabled) icssg_config_ietfpe(ndev,…
-- [Medium] emac_set_mm() runs under rtnl plus iet->fpe_lock.
-- [Medium] emac_set_mm() runs the whole MAC Merge verify handshake
-  synchronously while holding rtnl (the ethtool netlink set path takes…
-- [Medium] emac_set_mm() stores the user's ethtool tx_min_frag_size,
-  which is the minimum size of non-final fragments this port transmits…
-- [Medium] net: ti: icssg-prueth: emac_set_mm() fails netlink on verify
-  failure
-- [Medium] net: ti: icssg: persisted fpe_enabled breaks
-  emac_tc_setup_mqprio()
-- [Medium] net: ti: icssg: emac_set_mm() leaves mutated iet state on
-  firmware error
-- [Low] The commit message does not mention that this patch changes
-  emac_get_rmon_stats() (drivers/net/ethernet/ti/icssg/icssg_ethtool.c,…
-- [Low] net: ti: icssg-prueth: emac_set_mm() ignores FPE disable return
-  value
+- [Low] The new binding
+  Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml…
 
 --
 
-net: ti: icssg-prueth: Add ethtool ops for Frame Preemption MAC Merge
+dt-bindings: net: Add Broadcom BCMBCA SYSTEMPORT
 
-This patch adds .get_mm(), .set_mm() and .get_mm_stats() ethtool ops to
-the ICSSG driver, plus new PA stats registers for the preemption
-counters. It removes the MAC Merge PA counters from ethtool -S. It also
-makes emac_get_rmon_stats() return early for pMAC requests.
+This adds a new binding for the SYSTEMPORT Ethernet controller in the
+BCM47622 SoC, which is also used in BCM6755. It shares the UniMAC with
+brcm,systemport but has a different DMA engine, so it gets its own
+compatible.
 
-> diff --git a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
-> index b715af21d23ac..beb5f0e823587 100644
-> --- a/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
-> +++ b/drivers/net/ethernet/ti/icssg/icssg_ethtool.c
+> diff --git a/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
+> new file mode 100644
+> index 0000000000000..e42f324454502
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/brcm,bcm47622-systemport.yaml
 
 [ ... ]
 
-> @@ -189,6 +192,13 @@ static void emac_get_rmon_stats(struct net_device *ndev,
->  {
->  	struct prueth_emac *emac = netdev_priv(ndev);
->  
-> +	/* ICSSG has a single set of MIIG counters (eMAC side only).
-> +	 * pMAC RMON counters are not separately tracked, so leave
-> +	 * stats at zero for PMAC requests.
-> +	 */
-> +	if (rmon_stats->src == ETHTOOL_MAC_STATS_SRC_PMAC)
-> +		return;
+> +description:
+> +  SYSTEMPORT Ethernet controller in the BCM47622 SoC. BCM6755 is a
+> +  variant of BCM47622 with the same block and uses the same compatible.
+> +  Not compatible with brcm,systemport, the DMA engine is different.
+> +
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +
+> +properties:
+> +  compatible:
+> +    const: brcm,bcm47622-systemport
 
 [Severity: Low]
-This changes what users see from the RMON group, but the commit message
-doesn't mention it. The reasoning is only in the v10->v11 changelog,
-which is dropped when the patch is applied.
+Should BCM6755 have its own SoC-specific compatible here, with
+brcm,bcm47622-systemport as the fallback?
 
-Once .get_mm is wired up, ethtool -S --groups rmon --src pmac reaches the
-driver for the first time. stats_prepare_data() only rejects EMAC and
-PMAC sources when __ethtool_dev_mm_supported() is false. That request now
-returns no RMON data.
+The description tells BCM6755 users to use the BCM47622 compatible. The
+single const leaves no room for a pair like this:
 
-Could the commit message describe this change?
+    compatible = "brcm,bcm6755-systemport", "brcm,bcm47622-systemport";
 
-The comment also says the stats are left "at zero". However,
-stats_prepare_data() does this before calling the driver:
+Documentation/devicetree/bindings/writing-bindings.rst says:
 
-net/ethtool/stats.c:stats_prepare_data() {
-    ...
-	memset(&data->stats, 0xff, sizeof(data->stats));
-    ...
-}
+    DO use a SoC-specific compatible for all SoC devices, followed by a
+    fallback if appropriate.
 
-So the pMAC counters stay ETHTOOL_STAT_NOT_SET and are left out of the
-reply. They are not reported as zero. Should the comment say that?
+Neither the commit message nor the binding says that BCM47622 and BCM6755
+are the same die. That is the usual reason a shared compatible is accepted.
 
-Also, the core calls get_rmon_stats() once with the requested source and
-does not aggregate eMAC and pMAC by itself. ethtool_aggregate_rmon_stats()
-is an opt-in helper. Without the early return, a pMAC request would have
-returned a copy of the eMAC counters rather than a double-counted
-aggregate.
+The binding also has no per-instance properties for queue counts,
+interrupt-router wiring or WoL presence. That leaves the compatible as
+the only way to tell the two integrations apart. The driver later in the
+series matches only "brcm,bcm47622-systemport".
 
-[Severity: Medium]
-With .get_mm implemented, __ethtool_dev_mm_supported() is true on non-SR1
-ICSSG, so ETHTOOL_MAC_STATS_SRC_EMAC is now accepted for the RMON group.
-Only PMAC returns early here, so SRC_AGGREGATE and SRC_EMAC both get the
-same MIIG counters.
+If the BCM6755 integration later turns out to differ, can the driver tell
+the two SoCs apart without changing the DT ABI?
 
-When an MM layer is supported, the uAPI in include/uapi/linux/ethtool.h
-defines the two differently:
-
- * @ETHTOOL_MAC_STATS_SRC_AGGREGATE:
- *	if device supports a MAC merge layer, this retrieves the aggregate
- *	statistics of the eMAC and pMAC. ...
- * @ETHTOOL_MAC_STATS_SRC_EMAC:
- *	if device supports a MM layer, this retrieves the eMAC statistics.
-
-Can both sources be correct while preemptible traffic is flowing?
-
-If the MIIG counters are port-wide, SRC_EMAC over-reports. The MIIG block
-has an rx_smd_frags counter, which suggests it sees preemptible traffic.
-If they are eMAC-only, as the new comment says, SRC_AGGREGATE
-under-reports.
-
-The am65-cpsw driver from the same vendor has the same limitation. Its
-am65_cpsw_get_eth_mac_stats() reports only for the aggregate source:
-
-	if (s->src != ETHTOOL_MAC_STATS_SRC_AGGREGATE)
-		return;
-
-Would that approach work here, unless the hardware can provide the split?
+One option is to add "brcm,bcm6755-systemport" with the BCM47622 fallback.
+Another is to state in the description that BCM6755 uses the same silicon.
 
 > +
->  	*ranges = emac_rmon_ranges;
->  
->  	rmon_stats->undersize_pkts = emac_get_stat_by_name(emac, "rx_bucket1_frames") -
-> @@ -294,6 +304,134 @@ static int emac_set_per_queue_coalesce(struct net_device *ndev, u32 queue,
-
-[ ... ]
-
-> +static int emac_set_mm(struct net_device *ndev, struct ethtool_mm_cfg *cfg,
-> +		       struct netlink_ext_ack *extack)
-> +{
-
-[ ... ]
-
-> +	/*
-> +	 * ethtool_mm_frag_size_min_to_add() validates that tx_min_frag_size
-> +	 * is one of the four IEEE 802.3 valid values (60, 124, 188, 252 bytes).
-> +	 * The firmware DRAM register PRE_EMPTION_ADD_FRAG_SIZE_LOCAL expects a
-> +	 * byte count including FCS, not the 0..3 addFragSize encoding, so
-> +	 * add_frag_size is used here only for input validation and not stored.
-> +	 */
-> +	err = ethtool_mm_frag_size_min_to_add(cfg->tx_min_frag_size,
-> +					      &add_frag_size, extack);
-> +	if (err)
-> +		return err;
-> +
-> +	mutex_lock(&iet->fpe_lock);
-> +	iet->verify_time_ms = cfg->verify_time;
-> +	iet->tx_min_frag_size = cfg->tx_min_frag_size;
-
-[Severity: Medium]
-If icssg_config_ietfpe() fails, the four fields written here stay
-changed while set_mm returns an error. That covers firmware command
-failures as well as verify failures. Examples are
-icssg_set_port_state() timing out with -ETIMEDOUT, or
-PRE_EMPTION_ACTIVE_TX not reading back 1 and giving -EIO. The fallback
-path in icssg_config_ietfpe() then clears fpe_active and turns
-preemption off in the firmware.
-
-emac_get_mm() then reports the new tx_enabled, verify_enabled,
-verify_time and tx_min_frag_size as if they were in effect. No
-ETHTOOL_MSG_MM_NTF is sent, because the request failed.
-
-A retry is the bigger problem. ethnl_set_mm() first reads the current
-state through get_mm, and only calls the driver if something differs:
-
-	if (!mod)
-		return 0;
-
-Suppose the user repeats the same ethtool --set-mm command, say after a
-transient firmware error or after enabling MM on the partner. The
-command succeeds without ever reaching emac_set_mm(). FPE stays
-inactive until the user turns tx-enabled off and on again.
-
-Should emac_set_mm() restore the previous values before returning an
-error? If verify failures end up returning 0 instead, would the
-firmware command failures still need that rollback?
-
-[Severity: Medium]
-Is PRE_EMPTION_ADD_FRAG_SIZE_LOCAL the right register for the TX minimum
-fragment size?
-
-icssg_config_ietfpe() writes only this register:
-
-	writew(iet->tx_min_frag_size + ETH_FCS_LEN,
-	       config + PRE_EMPTION_ADD_FRAG_SIZE_LOCAL);
-
-icssg_switch_map.h describes the two registers like this:
-
-/* Non Final Fragment Size supported by Link Partner */
-#define PRE_EMPTION_ADD_FRAG_SIZE_REMOTE                   0x05A4
-
-/* Non Final Fragment Size supported by Firmware */
-#define PRE_EMPTION_ADD_FRAG_SIZE_LOCAL                    0x05A6
-
-The ethtool tx_min_frag_size is the minimum size of non-final fragments
-this port sends. It normally reflects the link partner's addFragSize,
-which matches the REMOTE description. The driver never writes REMOTE.
-
-Suppose the firmware sizes the fragments it sends from REMOTE, or from
-the larger of the two. Then would ethtool --set-mm tx-min-frag-size have
-no effect on TX, while get_mm() reports a value that isn't applied?
-
-A partner that needs 124, 188 or 252 byte fragments could then receive
-smaller ones and count assembly errors.
-
-Before this patch tx_min_frag_size was always ETH_ZLEN, so users could
-not see which register was used. Could someone with the ICSSG firmware
-documentation confirm which register controls TX fragmentation?
-
-> +	iet->fpe_enabled = cfg->tx_enabled;
-> +	iet->mac_verify_configure = cfg->verify_enabled;
-> +	/* If FPE is active and being re-enabled, disable first so the firmware
-> +	 * processes a clean enable with the updated settings. Without this, a
-> +	 * repeated PREMPT_TX_ENABLE may be ignored and the verify handshake
-> +	 * would time out, tearing down working FPE.
-> +	 */
-> +	if (iet->fpe_active && cfg->tx_enabled)
-> +		icssg_config_ietfpe(ndev, false);
-
-[Severity: Medium]
-This is the first place that sets iet->fpe_enabled to true, and per the
-commit message it stays true when verification fails. Was the mqprio
-offload path checked for that state?
-
-Take fpe_enabled true and fpe_active false, for example after
-verify-enabled on against a partner without MAC Merge support. Then
-emac_tc_setup_mqprio() calls icssg_iet_change_preemptible_tcs(), and
-both early returns there are skipped:
-
-	if (!iet->fpe_enabled && !iet->preemptible_tcs) {
-	...
-	if (iet->fpe_active) {
-	...
-	ret = icssg_config_ietfpe(emac->ndev, iet->fpe_enabled);
-
-So adding any offloaded mqprio qdisc, even one with no preemptible TCs,
-re-runs the verify handshake under rtnl against the same partner. When
-it fails again, emac_tc_setup_mqprio() clears preemptible_tcs, calls
-netdev_reset_tc() and returns the error. The qdisc can't be created at
-all.
-
-Removing an offloaded mqprio (num_tc == 0) takes the same path and
-tries to enable FPE during teardown.
-
-Before this patch fpe_enabled was never set, so none of this could be
-reached. am65_cpsw_setup_mqprio() and enetc_setup_tc_mqprio() don't fail
-mqprio setup when MAC Merge verification doesn't succeed.
-
-Should a verify failure be able to fail the mqprio offload? Or should
-icssg_iet_change_preemptible_tcs() only update the preempt mask here,
-and leave FPE activation to set_mm and link-up?
-
-[Severity: Low]
-The return value of the disable call is dropped. If
-icssg_set_port_state() times out on ICSSG_EMAC_PORT_PREMPT_TX_DISABLE,
-the firmware never acknowledged the R30 command:
-
-	ret = read_poll_timeout(emac_r30_is_done, done, done == 1,
-				1000, 10000, false, emac);
-
-emac_set_mm() still goes on to call icssg_config_ietfpe(ndev, true).
-That sends PREMPT_TX_ENABLE while the disable may still be pending in
-the firmware. With verify enabled, it can then wait in
-icssg_iet_verify_wait() for up to 3 * verify_time_ms with rtnl and
-fpe_lock held.
-
-If the enable also fails, the error is logged and reported as a MAC
-Merge verification failure, and verify_status can end up FAILED. The
-real cause was the firmware not completing the disable.
-
-Should emac_set_mm() check the result of the disable step and return
-it without attempting the enable?
-
-[Severity: Medium]
-This guard treats fpe_active as meaning "the firmware last received
-PREMPT_TX_ENABLE without a DISABLE". Can those two differ after a link
-flap?
-
-On link-down, emac_mac_link_down() sends only ICSSG_EMAC_PORT_DISABLE.
-icssg_qos_link_state_update() then clears the DRAM bytes and the flag,
-but never sends ICSSG_EMAC_PORT_PREMPT_TX_DISABLE:
-
-		writeb(0, config + PRE_EMPTION_ENABLE_TX);
-		writeb(0, config + PRE_EMPTION_ENABLE_VERIFY);
-		iet->fpe_active = false;
-
-On link-up the call chain is:
-
-emac_mac_link_up()
-  icssg_qos_link_state_update()
-    icssg_iet_change_preemptible_tcs()
-      icssg_config_ietfpe(emac->ndev, iet->fpe_enabled)
-
-At that point fpe_active is false and fpe_enabled is true. A second
-PREMPT_TX_ENABLE goes out with no disable before it.
-
-If ICSSG_EMAC_PORT_DISABLE doesn't reset the firmware's preempt TX state,
-this is the failure the comment describes. Verify would time out, the
-code would jump to disable_tx, and FPE would stay inactive after every
-link flap while fpe_enabled is still true. Is that possible here?
-
-> +	err = icssg_config_ietfpe(ndev, cfg->tx_enabled);
-
-[Severity: Medium]
-What does get_mm report if this runs while the link is down?
-
-icssg_config_ietfpe() returns 0 before it touches verify_status:
-
-	if (!READ_ONCE(emac->link)) {
-		netdev_dbg(ndev, "cannot change IET/FPE state when interface is down\n");
-		return 0;
-	}
-
-By then mac_verify_configure has already been updated above.
-emac_get_mm() then reports the new verify_enabled next to the old
-verify_status.
-
-For example, after probe icssg_qos_init() sets verify_status to
-ICSSG_IETFPE_STATE_DISABLED and the link is down. Running
-ethtool --set-mm ethX verify-enabled on tx-enabled on returns 0. Then
-ethtool --show-mm shows verify-enabled on with verify-status DISABLED.
-
-The reverse case also happens. If the link goes down while verify is
-configured, icssg_qos_link_state_update() sets INITIAL. If verify is then
-turned off with the link still down, get_mm reports verify_enabled false
-with verify_status INITIAL.
-
-The link-down handler sets the status from mac_verify_configure:
-
-		iet->verify_status = iet->mac_verify_configure ?
-			ICSSG_IETFPE_STATE_INITIAL : ICSSG_IETFPE_STATE_DISABLED;
-
-Should the link-down path in emac_set_mm() or icssg_config_ietfpe() do
-the same, so the two paths agree? Right now the state only corrects
-itself at the next link-up.
-
-[Severity: Medium]
-Is the READ_ONCE(emac->link) check in icssg_config_ietfpe() enough to
-serialize this against phylink link transitions?
-
-emac_mac_link_down() and emac_mac_link_up() run from phylink_resolve().
-They hold phy->lock and pl->state_mutex, but neither rtnl nor fpe_lock.
-They update emac->link and send port commands before
-icssg_qos_link_state_update() takes fpe_lock.
-
-For link-down:
-
-emac_set_mm()                       phylink_resolve()
-  mutex_lock(&iet->fpe_lock)
-  icssg_config_ietfpe()
-    READ_ONCE(emac->link) == 1
-                                      emac_mac_link_down()
-                                        WRITE_ONCE(emac->link, 0)
-                                        icssg_set_port_state(ICSSG_EMAC_PORT_DISABLE)
-                                        icssg_qos_link_state_update()
-                                          waits on fpe_lock
-    icssg_set_port_state(PREMPT_TX_ENABLE)
-    icssg_iet_verify_wait()
-      polls up to 3 * verify_time_ms
-
-In this case set_mm sends PREMPT_TX_ENABLE to a disabled port and
-returns -ETIMEDOUT or -EIO to userspace. Meanwhile the rest of link-down
-processing waits on fpe_lock for up to about 384 ms. That includes
-netif_tx_stop_all_queues() and prueth_cleanup_tx_ts().
-
-For link-up, emac_mac_link_up() sets link = 1 before
-icssg_config_set_speed() and ICSSG_EMAC_PORT_FORWARD. set_mm can send
-PREMPT_TX_ENABLE inside that window. If PRE_EMPTION_ACTIVE_TX then reads
-1, fpe_active becomes true. The later icssg_iet_change_preemptible_tcs()
-only reprograms the queue mask and does not send ENABLE again after
-FORWARD.
-
-The v11 changelog says the phydev->lock in emac_set_mm() is no longer
-needed after the phylink migration. But phylink_resolve() in this tree
-still takes it around mac_link_up/down:
-
-	if (phy)
-		mutex_lock(&phy->lock);
-	mutex_lock(&pl->state_mutex);
-
-So the removed lock was what serialized set_mm against these callbacks,
-in the same phy->lock then fpe_lock order. What serializes them now?
-
-> +	mutex_unlock(&iet->fpe_lock);
-
-[Severity: Medium]
-The whole verify handshake runs synchronously here while rtnl and
-fpe_lock are held. icssg_iet_verify_wait() does:
-
-	delay_us = iet->verify_time_ms * 1000;
-	timeout_us = delay_us * ICSSG_IET_VERIFY_ATTEMPTS;
-
-	ret = readb_poll_timeout(config + PRE_EMPTION_VERIFY_STATUS,
-
-With a 128 ms verify_time this can sleep for up to 384 ms. The new
-disable-before-enable step adds another firmware command round trip
-under the same locks.
-
-The earlier patch "net: ti: icssg-prueth: Migrate from phylib to
-phylink" justifies the synchronous design. It says mac_link_up "runs
-under phylink->state_mutex, not phydev->lock, so the verify handshake
-does not block PHY management".
-
-In this tree, phylink_resolve() takes phy->lock before state_mutex and
-before it calls mac_link_up/down. Those callbacks then wait on fpe_lock
-in icssg_qos_link_state_update().
-
-Suppose set_mm is sleeping in the verify poll because the partner doesn't
-answer. Wouldn't phylink_resolve() then hold phydev->lock while it waits
-for fpe_lock, stalling the PHY state machine? Every other rtnl user would
-be waiting as well.
-
-emac_get_mm() also runs under rtnl and takes fpe_lock. Can userspace ever
-see ETHTOOL_MM_VERIFY_STATUS_VERIFYING?
-
-> +
-> +	return err;
-> +}
-
-[Severity: Medium]
-Should a failed verify handshake make set_mm return an error?
-
-When the link is up and the partner doesn't answer or rejects verify,
-icssg_iet_verify_wait() sets verify_status to ICSSG_IETFPE_STATE_FAILED
-and returns -ETIMEDOUT or -EIO. icssg_config_ietfpe() clears fpe_active
-and passes the error up, and emac_set_mm() returns it to userspace.
-
-The commit message says fpe_enabled is the administrative state, and
-that fpe_active and verify_status carry the operational result. That
-matches Documentation/networking/ethtool-netlink.rst, where
-ETHTOOL_A_MM_TX_ENABLED is the administrative setting and
-ETHTOOL_A_MM_TX_ACTIVE can stay false when verification fails. But the
-request itself still fails here.
-
-In the core, ethnl_set_mm() ends with:
-
-	ret = dev->ethtool_ops->set_mm(dev, &cfg, extack);
-	return ret < 0 ? ret : 1;
-
-So ethnl_default_set_doit() takes its error path and never sends
-ETHTOOL_MSG_MM_NTF. The driver has still changed tx_enabled,
-verify_enabled, verify_time and tx_min_frag_size. Listeners therefore
-no longer match what get_mm reports.
-
-am65_cpsw_set_mm() and ethtool_mmsv_set_mm() return 0 in this case and
-let get_mm report verify-status FAILED with tx-active off. The
-manual_failed_verification() case in the ethtool_mm.sh selftest sets up
-exactly this situation. On ICSSG, the --set-mm step there would report
-an error.
-
-Could emac_set_mm() return 0 once the configuration is accepted, and
-leave the verify result to get_mm?
+> +  reg:
+> +    maxItems: 1
 
 [ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216160344.166468-1-m-malladi%40ti.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216214012.273316-1-wafgo01%40gmail.com
 
