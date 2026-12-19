@@ -2,70 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2769606A699
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 12:05:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE8F60A2603
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 12:05:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I5PLaD7h;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FajCA4dH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UtVaSNYS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CukD3vOW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yVPnI5nDyOtZzGqwUXLuJUzDqAVS6fmva2KrtL8VL6c=; b=I5PLaD7hX/JUcPy4cOeas6MQf5
-	+tHenypvu1lQ2H9qg/DkfgnN8pT9TtWGZzs+mXVDdmDpA2VmS8ewNwvUwjQBzv2s7Qhhxszhrczk4
-	bc/0cfjuNtqcx0QjXsRKkidLqE8DtUJG5kgJUMaEJ9TjjCecdHihb4DSQbeb9Xx/XNgbDRppefPAm
-	UUTpxgpTA0ST7MC2QDvFc6KCJDhjNm8Ub0h9gRrvl4RAoRE7FAHUsIWglE+oIbVBF7a34DYeiAFci
-	m4R+qN+bL4xy+P4yi12NHcXvkre7NZbhI7EOGW02ITvGTNEhkSk3oF5dtXM1HHM90eSipdQPWpxOD
-	U2AwV8bw==;
+	bh=A7jhmSNhXaV2zJCVeK2aH5x39kJ7gXpO3OwoRRrFGXg=; b=UtVaSNYSVVxxCqKHykvZ0Tu6vy
+	d1SdDccGD6rWsWlK6Twgz1t2O6d6/Snb2KDY2I5oyaj10lIoOa5LnaIGGWPWVL6WxUH42B2OWYxL0
+	m2URJPVjOpe8R94KVe1bbl6jW/1Xvs6mPweE/LmQfPXWuVDIw5jEOGaX2Q9RTeUbF7quZTmUge2Zh
+	R6FSZaGRukEhuT6gM3MGILJ4+mHJ3ymiABfd3c7jBaXiYiPjkYqSSIBQ5D7MrWqoFP1zqkbUMHccA
+	2RUFq5zYu8N9LX2zpM7g1i6AL/rRioKY23nYjrb50V6STmN0bU1KD82709rLyWz01JLzOG5HEmK0a
+	8B3BcBXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xetBa-00000004lQT-0oME;
-	Sat, 19 Dec 2026 12:05:14 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xetBm-00000004lUc-3nNK;
+	Sat, 19 Dec 2026 12:05:27 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xetBY-00000004lQK-2DR7;
-	Sat, 19 Dec 2026 12:05:12 +0000
+	id 1xetBg-00000004lSO-3Ts1;
+	Sat, 19 Dec 2026 12:05:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id A470060214;
-	Sat, 19 Dec 2026 12:05:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D02A91F000D9;
-	Sat, 19 Dec 2026 12:05:10 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B20AF609CE;
+	Sat, 19 Dec 2026 12:05:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797681919;
+	b=GvxpSDx0VbOM4YHIwG8QLj/Z1Ug4i7H/4sv8/Yu00mRPZ4Nyb4AS6caZ/dB8FY9LB0in
+	 hWHdXSrvk1zseueIWZa96fnOCeY6uxJiV4in+odDk2yqR6cp0ORPUUle//J1XkGS4G/kQ
+	 dsEF23I0Aj9898HZ/DDI+HarNpX/0kIgVFGoUT4ea8cPxRVVaz6sy38ffVEjnrt+2OZU2
+	 Pnw2VGKa61Mt8NMpkkocLfBnlA9VeGNbba29MIU3cYM3cDEjWJHYm89r6IfUwA7ScSgWC
+	 081/LtN7uw6KjN3BEw5g42TjD2gxBK2Wh7i50On7phpRzvxdJ49Ls9/g5FOaUxQfzrQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797681919;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=A7jhmSNhXaV2zJCVeK2aH5x39kJ7gXpO3OwoRRrFGXg=;
+	b=d5k5Jy3MInWyGxx5VNlUOeaBE1PLRPY+A0ZS7rUv2eQ8dqSUYsmfkWWRGszoeOjl6zSs
+	 j91me5ISFd6d27mHjJt2jAdovxWErDoz0cZXw2oV+HXeeYtdH8AQZ2xTLXWs7s13MD180
+	 DJ1y5z7WIQfHQziffT/mP7X5PTDO6NpjHF6psrO+iA9E8oVkhYn/9UGEHESd/yf4fS9Fj
+	 1jRo5bwDiAi8T+ii4PFrI3m2+btPipWwiUflh4sxWuGDW7oq64Z6rwVJFuuPMEi0S4py3
+	 qlgShAswjOk3jnRctFrqbF/91uuin6atgTqiVTFE/TiaxAajJzQGmF/qPkTMjp+i+pA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A86681F000D9;
+	Sat, 19 Dec 2026 12:05:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797681911;
-	bh=yVPnI5nDyOtZzGqwUXLuJUzDqAVS6fmva2KrtL8VL6c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FajCA4dHegnihxIt9UsV2J3ck8e1M5dqn0UkmkLSpZ5Tll/3LPP6MLYXGrLm6NfGm
-	 C5WfIUVk6FVniFO6sQBXSbgh3/IiEQ6Hg8HJgIJUFKGzhNirvoMG++6hMvwGfrcxQX
-	 sTNPISdXZ8c+mXo52MUFFrNWuVGNEHp8KQGH4miS627kUbc1HczkX6y1b3nNkQY7Yc
-	 b+KvagcqOcVlj1Zrz8qclz5LL6o0G+R7OeAFBkX+H/FFzD7+0nDEXKlwMtXMbPm2Bh
-	 uxREdn8WGEsjAcKsFB57NfMUadmj+QaQq4CCfbHvHbE/qTKt7xEuqM3SIhnIBEMesM
-	 bpa6n7kt6qMqA==
-Date: Sat, 19 Dec 2026 13:05:09 +0100
-From: Lorenzo Bianconi <lorenzo@kernel.org>
-To: Ryan Brue <ryanbrue.dev@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Deren Wu <deren.wu@mediatek.com>,
-	Wang Zhao <wang.zhao@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 4/4] wifi: mt76: mt7663s: re-enable the stat worker on
- resume
-Message-ID: <ayZy9Tu-5w2Cd1CY@lore-desk>
-References: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-0-096e614051a9@gmail.com>
- <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-4-096e614051a9@gmail.com>
+	s=k20260515; t=1797681919;
+	bh=A7jhmSNhXaV2zJCVeK2aH5x39kJ7gXpO3OwoRRrFGXg=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=CukD3vOWb+nyfNtz9ZRMOnPTMIQ4nRpgpDqSq9naAcboKXOaWyFdE9OweBPnGdurB
+	 lMoJ6SNpuKgEIQ3VjgRCHf78c2LhjgxZsTPgeqFswSLPs/UDNXq+Ot6GN41AkyYmI4
+	 n8Fujv1im0AuywaHBTMT5GnG+pZdUjsMl6Mxga+vhJ/AeWtHjwr6Y6UJ4bcJZiKgBp
+	 DzxeUJZfRl8iOQfxmz+moxkoupGCN/3ZIsFyKojR4I6WAgMh/3BTotuQzn8OvSU/ol
+	 8Rg06iuVl4wEoFesD8XcczHAyscMnPOxjAwZiwnuw1E6jlg0B2wE0Jd55aQhL5dW2Z
+	 c58MApP9EvzCA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05FD555867;
+	Sat, 19 Dec 2026 12:05:18 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Subject: [PATCH net v2 0/8] net: ethernet: mtk_eth_soc: balance resources
+ and teardown
+Date: Sat, 19 Dec 2026 12:05:09 +0000
+Message-Id: <20261219-mtk-eth-resource-fixes-v2-0-0723d5df86db@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="LtkpPEIptphO9hW/"
-Content-Disposition: inline
-In-Reply-To: <20261218-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v1-4-096e614051a9@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WNQQ6CMBBFr0Jm7RjaFEVX3MOwgDqFUaGmLURDu
+ LulunX53595fwFPjsnDOVvA0cye7RiD3GXwdGT4lboLjBSg/kI/tTfSIWKASHTfjB0hXzcgc3k
+ QUigcwh0p9BjP7eQ0YVKhUSW1jWkllcftuWcfrHun+VmkpZ+i+KeYBeZIBZUqOsxJ5VU3NPzYa
+ ztAva7rB6czUQ7TAAAA
+X-Change-ID: 20261214-mtk-eth-resource-fixes-f48ebafb2e87
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>
+Cc: Frank Wunderlich <frank-w@public-files.de>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
+ Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
+ Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797681915; l=2489;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=QZ2EFxh0Tp0ZRYVJ1/QHI21KcKzfbRU4makIH+RwOMI=;
+ b=g73Na2+j0lv1P35nLhI0qboazfKRoxlsJREJLc8pkTpklfp9Ro6wgDfiu05IeFAEcBXmEM49l
+ IGnCZYU/pG0A0IFuNVZw688ms3lXV9Y3xfNv3ewtNmeSSmEMt0ZQRqK
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,62 +124,68 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---LtkpPEIptphO9hW/
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Fix resource ownership and teardown in mtk_eth_soc after feedback
+on v1. The first three patches retain their earlier fixes. Patch 2
+also documents its stable prerequisite and the removal path. Five
+follow-up fixes address reset work, multi-MAC removal, XDP
+program lifetime and TX ownership.
 
-> mt7663s_suspend() parks the stat worker, but mt7663s_resume() never
-> unparks it. After a resume TX status data is no longer processed, and the
-> next suspend warns in kthread_park(). Unpark it, as mt7921s does.
->=20
-> Fixes: 92184eae1d5a ("wifi: mt76: mt7921s: fix workqueue problem causes S=
-TA association fail")
-> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
+An AI review agent identified the races and open failure. OpenAI
+Codex (GPT-6) assisted with the fixes, host reproducer, kernel
+tests and this changelog. QEMU used real BPF links on two
+synthetic MACs, plus KUnit with real workqueues and lockdep.
+The shared ring and fault paths were also checked with host
+stubs. MIPS, arm64, x86 allmodconfig and allyesconfig compile,
+and sparse reports the same warnings as the baseline.
 
-Reviewed-by:  Lorenzo Bianconi <lorenzo@kernel.org>
+The WE826-T2 has a NETSYS v1 frame engine. Its RAM kernel was
+used for repeated remove and rebind with traffic on the DSA
+ports. The native XDP changes apply to NETSYS v2/v3 and had
+no matching hardware for a performance or WED client test.
+Kernel selftests did not exercise these driver paths.
 
-> ---
->  drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/n=
-et/wireless/mediatek/mt76/mt7615/sdio.c
-> index 3b40c4be089b..1423d00b1fdb 100644
-> --- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-> +++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
-> @@ -243,6 +243,7 @@ static int mt7663s_resume(struct device *dev)
->  	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
->  	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
->  	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
-> +	mt76_worker_enable(&mdev->mt76.sdio.stat_worker);
-> =20
->  	err =3D mt7615_mcu_set_drv_ctrl(mdev);
->  	mt76_worker_enable(&mdev->mt76.tx_worker);
->=20
-> --=20
-> 2.56.1
->=20
+Patch 2 retains the Tested-by from Piotr Kubik, whose report
+covered the same recovery change.
 
---LtkpPEIptphO9hW/
-Content-Type: application/pgp-signature; name=signature.asc
+Changes in v2:
+- Clarify the stable prerequisite for DMA ownership tracking.
+- Drain reset work before unregistering the frame engine.
+- Close all MACs before the first ndo_uninit.
+- Remove XDP stop/reopen and scope the XDP program to each MAC.
+- Gate TX and XDP redirect on the MAC's DMA ownership.
+- Link to v1: https://lore.kernel.org/r/20261215-mtk-eth-resource-fixes-v1-0-e5e84e87f940@gmail.com
 
------BEGIN PGP SIGNATURE-----
+---
+Gleb Pesin (8):
+      net: ethernet: mtk_eth_soc: allocate DSA metadata before starting DMA
+      net: ethernet: mtk_eth_soc: track DMA ownership per MAC
+      net: ethernet: mtk_eth_soc: disable clocks on MT7628 reset failure
+      net: ethernet: mtk_eth_soc: drain reset work before teardown
+      net: ethernet: mtk_eth_soc: unregister MACs together on removal
+      net: ethernet: mtk_eth_soc: update XDP without reopening the MAC
+      net: ethernet: mtk_eth_soc: keep XDP programs per MAC
+      net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayZy9QAKCRA6cBh0uS2t
-rMNoAQDhTIAXvhqe041vVz3gE0f5L4smkAlMnAyBqPUJvIeI1AD/Ud1BELR9EtRF
-GUxq0mNLDLf37ZOlc0R7OD13npw2KgU=
-=+APx
------END PGP SIGNATURE-----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 184 +++++++++++++++-------------
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |   6 +-
+ 2 files changed, 100 insertions(+), 90 deletions(-)
+---
+base-commit: f35ff5412227ea4c0bd0a6f59a5d865ed55a4835
+change-id: 20261214-mtk-eth-resource-fixes-f48ebafb2e87
 
---LtkpPEIptphO9hW/--
+Best regards,
+--  
+Gleb Pesin <dormancygrace@gmail.com>
+
+
 
