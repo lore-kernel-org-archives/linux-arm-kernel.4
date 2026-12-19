@@ -2,59 +2,42 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45B9E606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 11:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B9AC606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 11:32:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sE8TkPLB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=XBYm4jHm;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=FBiI/+JK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yIwEI7BF;
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=b8UASrA3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=dCgKk0lawPi6kt6BvHPbkEjQ7TLiaBRN9UzaNQQbgPo=; b=sE8TkPLBixZilVrHOBIfI8/+vD
-	uOiO2T9hDpdMzVZXq99xF8ImTr7/CNdUFUFpaErZvmzbqP5hQshw+M+AZP7U3u75qZtpiAnhvUcsa
-	lMJDRcXkrZhX3GYARP6ad7Oymc7VfUUSz5Dgc/DkaRVOY9LF9GzwhPYSc4Y1NXfleylihnZxMZwr+
-	5QdDmR65MXnSjRivaqS+wPWjPv84EXsRfD3CbLxy6/4E2ExUfxU834cya5aq8iUzBOuYAXMwaYjyS
-	NEf8OLR1IkyjFwgpXaHTJRFQaTJoc5sori0GcJJ8EMQd+zRC1Vy8I2Jd6pV2zcZIB9tPFuGy26dVA
-	sU7VMnPg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=SvGIYmguTCbL8eXjG7WukrbeIIUSYNGB1aRB1fD44Xw=; b=yIwEI7BFSarg2w
+	p6MfQAqD1wku1v1e33RhkUW0oPPOj/tppWnesL+mRH7wc3jliV9CNHpbC9YRUBRx6v4y1o9j7tRMO
+	O5r4oSg6B9/WiIzaUEnK13+ywUDUpwhvw9Y1VcDH1Ea8qGEJ/SkyraUbMT/1J/woUBLQFvkCNIwd2
+	unuzc7PYyHoQIWITO96XBt3YvUiOBEJY2T0QcEZ6iNibX1LhMDvx+Ev0DaPwrsLMlDOnQx3AUkkLP
+	RiMDlie1AE+XFzAJl8G3cdA2dsBRsav3NBbU+MukEObW8hkXbqJSyN7qIt+DKjxiyaFVqljBheH1T
+	ZIncwhS0Kh/gs98nSsyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xesfJ-00000004gHG-2pYj;
-	Sat, 19 Dec 2026 11:31:53 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xesfD-00000004gFL-2zPB
-	for linux-arm-kernel@bombadil.infradead.org;
-	Sat, 19 Dec 2026 11:31:47 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:Content-Type:Content-ID:
-	Content-Description:In-Reply-To:References;
-	bh=dCgKk0lawPi6kt6BvHPbkEjQ7TLiaBRN9UzaNQQbgPo=; b=XBYm4jHmI9j734NjEqC1xuIZJF
-	XXfcDspa+1x9yx63zxjtbLi4eVlu37kwY2717M1Cdcd2KSwIdpfEdOrY7LuIS7siNkbtq+ywcq2Vm
-	e4w7F6s2jlYlVBgfkwZOf57Jr7d08+YwaB5jftcIuc68fpRRwx7o6kGmtCMg0cpqcZXa4uXcuWCU0
-	zoODhlHNwMKzIq54+/3/msEG+wFVAPs8d/BE5gOd2yp7TSj386g84SmACE4xPCRqWTi/UCpVz0p1a
-	5pYQFNtinInuA+c5ar1ofwTQ6akDHOIzu8XPSUQUAHwEhoA2fDtFRmE4uL7DKb3Qu1/PakcCz30s8
-	4/6zT7Mw==;
+	id 1xesfY-00000004gOG-44ua;
+	Sat, 19 Dec 2026 11:32:09 +0000
 Received: from smtp.cixtech.com ([140.207.15.114])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xesf8-0000000ApPx-1nlM
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xesfL-00000004gGv-31TP
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 11:31:46 +0000
+	Sat, 19 Dec 2026 11:31:58 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797679996;
-	bh=dCgKk0lawPi6kt6BvHPbkEjQ7TLiaBRN9UzaNQQbgPo=;
-	h=From:To:Cc:Subject:Date:From;
-	b=FBiI/+JKTUmApOMBALfVKfhEgD85Bj5w+RwRSrp3PbZyKf6vjsTtC7SeROuwaSKHJ
-	 J7+9gGuWr3bQq1uQDcX9eeZY6FY1a7sOPXzWA2hsT6tdT8YXjSJBH3XBrWpVhM7oeZ
-	 f0lc2W1n3TflBV+nFlhwLyGocTOqEvQ94Uwp7X7pPIQiDPjmqz7pkiD7XRXd+S3bkY
-	 NemYXlRbNCKgVGKKjTbR+U0gmGEvSNYha1WPHvJpMsEZKxl6nBGry4ZLAatTB/yxWp
-	 jrkjLxbX1i+Tnis6xDRcmK92UghIpmk5dGZFJ5GyECIF25dGa/tuenvVqes8f8hrq1
-	 AGYA9LlkdQjJg==
+	s=smtp-int; t=1797680029;
+	bh=SvGIYmguTCbL8eXjG7WukrbeIIUSYNGB1aRB1fD44Xw=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=b8UASrA3GX6trOZo5Iy0vniWYmxrQM8GwcpALYrNGNeQg4wA2ahvcGYSOuFOmkVAl
+	 H6FIwG9L3yoN8Msd5L5WkUk79YxyeXb/qFutoPfMydhy8x/na+Uhr7tqpF8KvUlJ83
+	 vo/9gb92rXSQLR9K28fW+a/8pxGjw7fqyyetCOREMdPLvRzz5PlNJ+qZkmhmpwcZ00
+	 Aw4eY00/FGDGSoJA3+vHxllOebmI+jnbzaOAZjptBXd8+bwj5vCHO36pRZ5ghaUWom
+	 FRIcLtHvvn5mVgn/WL5P0P0QnTh8p2tutewMGcIJFaxJ43vE8+FW73ihAt9+x4y42/
+	 0/3Srjvb3Sc4w==
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -69,17 +52,18 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com,
 	joakim.zhang@cixtech.com
-Subject: [PATCH v9 00/15] dmaengine: arm-dma350: Add slave support and Sky1 integration
-Date: Sat, 19 Dec 2026 19:30:57 +0800
-Message-ID: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
+Subject: [PATCH v9 03/15] dmaengine: arm-dma350: Check DMA mask setup errors
+Date: Sat, 19 Dec 2026 19:31:00 +0800
+Message-ID: <20261219113112.2900649-4-Jelly.Jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
+References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_113142_690209_B8D55EAD 
-X-CRM114-Status: UNSURE (   7.97  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261219_033155_984431_9B864C08 
+X-CRM114-Status: GOOD (  11.23  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,94 +75,42 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+The controller's address width is used to configure its DMA mask. If
+dma_set_mask_and_coherent() fails, continuing probe leaves the device
+registered with an unsupported DMA address configuration.
 
-This series adds scatter-gather and cyclic peripheral transfers to the
-Arm DMA-350 driver and describes the CIX Sky1 clock/reset integration.
-The companion AUDSS v6 interrupt-path series builds on these changes.
+Check the return value and fail probe before allocating DMA resources.
 
-Patches 1-7 cover managed registration, trigger selection, DMA masks,
-coherency, IRQ/termination and queued-status handling. The queued lookup
-is opt-in: existing virt-dma users retain issued-only lookup semantics.
-Patches 8-9 isolate include ordering and scoped locking. Patches 10-13
-add command storage, peripheral configuration, slave SG and cyclic
-transfers. The final two patches describe and handle integration clocks
-and the optional reset.
+Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
+---
+ drivers/dma/arm-dma350.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Prepared descriptors retain an embedded configuration snapshot and own
-the mapping of the peripheral endpoint selected by the prep direction.
-DMA API address translation is retained. Hardware links advance SG
-segments, with empty bridge commands distinguishing payload loading
-from execution. Only the final payload raises DONE. Residue combines
-a unique phase tag, the incrementing memory-side address and cached
-suffix lengths, without pausing the channel or reading size counters.
-Addresses describe issued bus requests, not completed data accesses;
-zero residue alone does not complete a cookie. Peripheral-controlled
-lengths are rejected. Cyclic transfers use bounded coherent rings,
-honor DMA_PREP_INTERRUPT and require the buffer and its one-past end
-to stay in one 4 GiB address window.
-
-Changes since v8:
-- Keep vchan_find_desc() issued-only and add an opt-in queued lookup for
-  DMA-350, avoiding changes to other drivers' active-hardware assumptions.
-- Wait for both ENABLECMD and STOPCMD to clear before reclaiming resources.
-  After an initial 10 ms warning threshold, continue sleepable polling;
-  an unresponsive channel can block synchronous termination indefinitely.
-- Avoid locking quiet shared-IRQ channels and re-read pending status under
-  the channel lock. Clear stale status at resource allocation/release.
-- Pair command allocation and release, use kzalloc_flex(), bound command
-  counts, and move coherent pools to individual channels.
-- Embed configuration snapshots and validate/map only the peripheral side
-  selected by the prep callback. Report burst and command-count limits.
-- Retain hardware SG continuation and max_sg_burst=256. Use empty
-  bridge commands and unique low-word phase tags to separate loading
-  from execution. Sample memory-side byte progress instead of pairing
-  link and size registers; reject peripheral-controlled lengths.
-- Keep cyclic length validation in DMA-350: existing BCM2835 SPI clients
-  use a zero period without period interrupts, so enforcing these checks
-  in the common helper would change their behavior. Honor period interrupt
-  flags and derive cyclic position from one memory-side address word
-  in a validated 4 GiB window, without a coherent-ring scan, cached
-  residue fallback or concurrent result-field writes.
-- Collect Frank's include-order review.
-- Remove the unrelated blank-line insertions identified in review.
-
-Previous version:
-https://lore.kernel.org/all/20261214105632.1938335-1-jelly.jia@cixtech.com/
-
-Jelly Jia (15):
-  dmaengine: arm-dma350: Use managed device registration
-  dmaengine: arm-dma350: Fix source trigger bit
-  dmaengine: arm-dma350: Check DMA mask setup errors
-  dmaengine: arm-dma350: Initialize channel coherency
-  dmaengine: arm-dma350: Serialize IRQ and termination state
-  dmaengine: virt-dma: Add an opt-in queued descriptor lookup
-  dmaengine: arm-dma350: Track descriptor byte lengths explicitly
-  dmaengine: arm-dma350: Order includes
-  dmaengine: arm-dma350: Use scoped channel locking
-  dmaengine: arm-dma350: Add linked-command pool infrastructure
-  dmaengine: arm-dma350: Configure peripheral transfers
-  dmaengine: arm-dma350: Add slave scatter-gather transfers
-  dmaengine: arm-dma350: Add cyclic transfers
-  dt-bindings: dma: arm,dma-350: Describe the CIX Sky1 integration
-  dmaengine: arm-dma350: Support integration clocks and resets
-
- .../devicetree/bindings/dma/arm,dma-350.yaml  |  30 +-
- drivers/dma/arm-dma350.c                      | 965 ++++++++++++++++--
- drivers/dma/virt-dma.c                        |  24 +
- drivers/dma/virt-dma.h                        |   2 +
- 4 files changed, 921 insertions(+), 100 deletions(-)
-
-
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 27c19c279901a28c88a13d9f913f1252e31faed3..8f114608675407a0ea776164d3922c33b94bb643 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -553,7 +553,9 @@ static int d350_probe(struct platform_device *pdev)
+ 	dw = 1 << FIELD_GET(DMA_CFG_DATA_WIDTH, reg);
+ 	aw = FIELD_GET(DMA_CFG_ADDR_WIDTH, reg) + 1;
+ 
+-	dma_set_mask_and_coherent(dev, DMA_BIT_MASK(aw));
++	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(aw));
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to set DMA mask\n");
+ 	coherent = device_get_dma_attr(dev) == DEV_DMA_COHERENT;
+ 
+ 	dmac = devm_kzalloc(dev, struct_size(dmac, channels, nchan), GFP_KERNEL);
 -- 
 2.54.0
 
