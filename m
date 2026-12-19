@@ -2,104 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19DD0606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 22:42:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23902606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 23:10:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lAGmSe98;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RHR84PFb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ukMTucOa;
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=rvKa7n5r
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LAna1SuTvJRmFL4YwKhU6nD08tmuHiG7Ms0d98VkKzY=; b=lAGmSe98aTUJAU
-	BRcd3iNqQjYd7JiPtVvcItgFCZcFi0JMEeC4a8w2p+gqlqqsEaJVXYnOwLRqKgwFoVa+sTfwbzZGw
-	jIMjqB0dkuSlOTMr4oSTzFr3o88sFTEid7S1xeVBBo7RJ5kX6X+0VWNIs9Xqq9E+35nhoAHp+Z/sk
-	UP3GzXNgKO9EuzfVGruh02yLQw16js99Ec0avAV3Hze1ugScRSKqI3SJDXhIu2ci+EX6IX7QSEvb+
-	IW2VagS8sIkHqyUfuHVS4lvORo3RksSH2YZ6YdN1539O/YKdQF+aCMicaiidIKDHKN7eWFVTZhPeq
-	vRFia3PuaWLEfxYw3egw==;
+	List-Owner; bh=Ovov4jcsjctdr3ubNXaulyZTkxcA2bT2tFjoRGN+DFc=; b=ukMTucOaMjDJYZ
+	UU0JWJZcjBB0LLfHvSL12UfI2ZpC5Ea0WVqwMwpJpUjusnEiyP/LZVRj1zsiC0HERAF75Gau9l/Ec
+	BwoxF1gE2os2C/7VE2SqfWhW1XIlfqu3OBwDOoUYoYqvHMtszGrsXOIIsGC6unUdrQ2d5+h2/0Y4O
+	qrwhNskVM1GK+pi9PUba9Fay8/HzF7nSaE0Z9havDd3iffEIDB85JOOBH3sX392vyk+k3Ywc/l951
+	T2U6wvh332bKN2y/E1L62CKF1nFSAFeHQloa/fO+pyNmQcqaDudgVo6fsrfrEFcJQbX6VJDEC6qYq
+	E/dMO31j4aQVB4kViuWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf38B-00000005OVc-0F62;
-	Sat, 19 Dec 2026 22:42:23 +0000
-Received: from mail-oa1-x2e.google.com ([2001:4860:4864:20::2e])
+	id 1xf3Yx-00000005QCk-3hlh;
+	Sat, 19 Dec 2026 23:10:03 +0000
+Received: from sonic-euwe1-0017.asd.mail.yahoo.com ([34.2.82.16] helo=sonic.asd.mail.yahoo.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf382-00000005OQ4-0OHp
+	id 1xf3Yu-00000005QBc-1DPB
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 22:42:16 +0000
-Received: by mail-oa1-x2e.google.com with SMTP id 586e51a60fabf-50a68a295c2so2141125fac.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 14:42:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797720133; x=1798324933; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LAna1SuTvJRmFL4YwKhU6nD08tmuHiG7Ms0d98VkKzY=;
-        b=RHR84PFb4QiQkwxklAMkkrTfmu1Rev2jAEYRJMpsBUp/OVbImbXN1DrmKx4hn8yPMR
-         Ft1SSgbbutVQBkkznra1tuC/MPK6m/SVvB1LfX6RDtCKQzOhHWy6IsW5hXzH8gqSmxcA
-         xoTn8WpHCfhxyqArCQ8uwfhRDgDKlPpas4sx+gWqVihyWOhJW0oMdIZFMVd88KIcXe3n
-         OqEw9cFX6aqzu4zkXFDNRDN39I9jly8yDDeGeGPVgoYiasYzO11cyvvIGitsgsO7FVjX
-         beljilFTfmHL3U44DiQFfeJg1PCvOVyf2FmsFq5HrqtvpvgQfY/H/JXoGU+pNdiKI2KD
-         y4jQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797720133; x=1798324933;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LAna1SuTvJRmFL4YwKhU6nD08tmuHiG7Ms0d98VkKzY=;
-        b=Jzfj+gt0S585/CJBuuOMrKkhWGwzyq1W26/E4eSuMkuXO0lxIJqwl2gN2a+LJpNHyG
-         Tg2bzVto6W9z1ftvHdKJnwCOEh1qDq9/oZ9rXRTwXy3qSOM2fmvwTEYtz6/7r/8284uL
-         Pjixk5Vt+AL6n/WpUMuFdBCsorWIFqwUgwkktutUGpSa4f5zVh3dUzCIILMWe84AW5Cb
-         qIGuyDyiSXCy6tnPcY1eAIcUR4o0krY9vJ4E7hbK181ID3rb7oLhSm1RSI5/RAq6nbUi
-         Cyb5u5v414dcRw0a1vc6Q9gakW3hnGxLUnTIz5QCD1EFWOZghJUwzUMN1qzzG08synHN
-         3ejg==
-X-Forwarded-Encrypted: i=1; AL+hErEcHxbCE9jV4H4g4fCt8HcrfR0bUeuM364obe4zZKFBIdoJyMm1fLbaM3lGJuZfGiPWnmbfczIj2g1bhY6AoUQl@lists.infradead.org
-X-Gm-Message-State: AB4q+uF2HkBWuSqoXQbkhaun12CuvLOnFakp0ysvhhcpXWdNRzwhJZ4n
-	71XJeqdQ70qrwSCrt1xBY1MWXcKYL+JRh5LebqvmmEDQF2CHG3zjNkYC
-X-Gm-Gg: AZFdTZdc891h7CkltVEyrItp3DrIPE4W2JS7uGPAN6H+u9Jfnqdx/UFpVkyaZUThv+c
-	JYYgsvzoUyaK5Pzv3dBKHpX0QOwyM5NJsgQ6QRrL114XI4b+4fEOSiQKaS2832D3RHMXZhSYjoW
-	+bCailjiqJvYAnXfy6K36ovXQaq9/Y5x3Mn6jCGuF3XWryum7755/4M2PGuNPIOXPVq/7Ps2h1M
-	wZFn/uaj5GrSig/Mrukz5WEEKQl539CQKpZoGmlHv9NY8GkHS+M8pNgYI1WRj8f1RV1VGGD4LXk
-	2jOq4GUmL3/b4GIjXWauZE4UI1pPxjLpz54aFBEpiEhrMOvrAA3UgxNrvCFzTQHkEzvEKmRjNhH
-	LRF4nmzAiHei3n9yBkzqlQtdO0j4ijR42JEu4nnFyWJb4v4m5IkvhK1XBtNQdh03qrYVcmHnqhz
-	al+BeCtmxzIkQ+Deaa2WD8Q6T3RsVctnus5lRYyyy+oOu/vkpQcpwy0kaDXX1zMKCY2bSnC0L17
-	gHzuurI088DeEQrBSUtMKa/dO5lqmDdr8VeWpfoL0KfV+pAfZTrTxtZ3/7AbxA6KsaKqKArRWN9
-	QufrZvD3K7oazMGj5nrcsdY4RFF/biQVVXL5AQ2GV76mTFhwMbPD2wqkLluJ/ZwuTTvELFP/YzP
-	vFeotpj/sS+Fjz64GfAcwUy2Ccqas2N7v7+x/It8eOrKVbfuJebwa+0+u9qO048rr1HOOyV0o9+
-	phvWusCy4jgXYZF5RQhE9Ecmzo72uKpsLft6h4pU7PNWCJfp31xEwOO30R7ooMsg6nIBdBVhGuO
-	6te
-X-Received: by 2002:a05:6870:d150:b0:4a7:455a:b186 with SMTP id 586e51a60fabf-5121f6e662fmr2176822fac.26.1797720133311;
-        Sat, 19 Dec 2026 14:42:13 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-512792fa4dfsm2298937fac.2.2026.12.19.14.42.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 14:42:12 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 15:41:53 -0700
-Subject: [PATCH v5 22/25] i2c: cadence: Keep master transfers out of
- pending clock changes
+	Sat, 19 Dec 2026 23:10:02 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048;
+ t=1797721797; bh=Ovov4jcsjctdr3ubNXaulyZTkxcA2bT2tFjoRGN+DFc=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=rvKa7n5rrItpUL/7JFs0dSHibGuDg16jilMcTlDY/f0pQcJCBbTuIK9tBKaUedPVmHd23p4XYL4
+ 0szh0Pv1s+4pfq0EdKambjK8+sy+N1e10XkU6tsvTwZUFqzI2/DWOjcDNZVu0ePJ+3ZLKnr3eh8pC
+ INUaTYKFY++Az2gQ6SrYCVq4quQ82A9l+hp9zCMG0WEoL9RLQsb9Na0OlLF0XUcetfOSHOqYbMSa5
+ tnlfkkuZZm3VK5SLndkJ8TLqDwhexJq5Kl3lCqDMjbCyUYRtXU2vo2T6X1i8k6/LEvIx9otFemVbR
+ qwzqqPGIFYvwtPdJ5X0jfKSIqjzQEllEJOCg==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797721797; bh=hdcwKtYYw/jDTf29Zclxn/hKVlvS8fkb2cgD33FHBsZ=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=CpSVf7Pj86I6a3us1s7OOfcGHVH
+ hz0TZL4YrykUkPT2gurgRaFuSMN93rdvzxb4/KRr/wMNezNf1vekj7yI1Rcy4AmIvPig0YJCfPvKO
+ voPMUGkuJI/CfXA5n0QReHv+MsmH6eK06h2MjyDdwFc6T+4sk8MAGbxNWJNmFkmgQkQPy8uMUUsZm
+ ZegYsL1SUs5JA/Dq1smIQEwU7sKBkjbqxO28RZVcKREIOnZmyrp+qR+PEIpo7GxoTxjxp1+z4UWpb
+ BGB9BtZhZCJWoWzBON1UE0gsslssqezUdvR3wfu1gL6V/u+9ZnL3NuJ/V1OYNNPQEXn8zsJcRCmGK
+ gKWpWlg==
+X-YMail-OSG: BWnSuFwVM1l2RpD4yfI_V8965__ZFH4F.Av.VsdOscobU7Y6Ms84.2_Z_Euneea
+ ViQigrwCY8_4sWhKCWg6nhuOgCcIbxA3Hhs9bAYb87oijbWtfJJYbGEXwP7aKZr1uAfeS8JUyvsf
+ fQY6270QnvexYqeltedXFmzOlgIv8yBfJSKSoIjwTDJtJvi4q8qvMpF6J_DYI8yz1j6UN_UO9hvf
+ obekn6sEX_ONXQ9Y1CgkwArNgDmTYKxt2SlvJjuBgUfpI2yMxshpGOkGy1howSrWDbnufhbJ612U
+ JlMwhLn8HkvNKK5WdG37sk4w4AZ.6aTsHP1WyGfscu..oR6VH1TBZjENbBQlYD23UNHy.jMLr1fu
+ TIul5WBX8YwsHNNPVxIbFyKub_qzwGRQxCWVfciXZSa6V7W8dkWKVO6B4c9khglv46OcgUlwLWaF
+ jRfnKQiGfnk7FAOjkDQaNH7tex_xOGY.TipXOJsAh4GEUfxNwCoXUWHwZ39HCNOIKGcFrfa2jMzj
+ ieESNDvAoL6OBTEzafYioSkJklMhwmjZOsy3v3ZuPWa.rXX.eGnEHs.nfIX.lF18WZ5FDXcN2c24
+ ijuHT2dE0jFuIhRADFkTX5ONqxfV_DWiscyx_b0Tq7dQQsCKYmFmMUfIr1.BZQm.Bno2ik2.1uS3
+ 7GPC5IbNprkMPXe6_MCMeGBSFtVHd3yOA5waFqfUCUDsW8xeNsIHR59TN4Qxh0wBRQftqh.1UIPh
+ PDB89ORrMr1bClz5fH24qecKUOZowV5l7438nxIsXYio.tN_RBNYwmelHn3ZtuB7i2Ro2.rrtAmt
+ 3tkhePKrX7UE.qN85k5k8WX0HlDxIruliBBXMMfXiVqE0sNjBOoR_JJIM6Fg_y_Cg_lt_mZxmuEl
+ oUZoLdV6jtX1uzZietMr0y95zLj5pFUMoyuQZ1K7zsRCfvbuAVGMy8HPdk9PwaGnSUCQzTQ845KG
+ KVool1z0sb6ZCrzcalmrPgkHLc8IxoyXm_HSQBFiqEluNpPulw_OhxuSwa4bre9CXRJE_hdkFCYN
+ IVT2V5muACkqU66MF7dAaqt9nq7HXk_qQ71lEB1pQq7gloWJhAgSeBlBEP_hLwtFgmzaBfG0qUEm
+ NCSEOpSTwLpj07rs5SPlA6eg2oD65rIlV6j7mhcpAcNurIzvoivK87dzCRcUK3WnGdDkztEjuI_N
+ 8IncNrUTPRx1WIDeqhXj86H5UIo9vv4tjhK9a3rGxKJOQUiu1T0cM5a0XY5KzweohEFast9PoTGz
+ XiT46OVYh_aK1NECcfrobOBn4Q10cEkbdxvRFN_vbZOVnbxu.HAtNHY4ieTdCw4Qq8ygDWOIUSIS
+ tBmhv8ZBw9xnh_0VI_73FVrHsGo2wsuv38KtPiuk1CTfQ4VVFFhUo8MRov.ETMEFFaDzF3W56pOJ
+ HSb8pEkMyobyvI5qjdTclj0tc3g3Ujjl6v0mPvKZTeShnrZ33UHdrQTMmBlZz7pJGcvzV03uMT9k
+ 63knCYnQY8NPoJ1Y8uN3.9d7F5ityNsXEddIa92W3OOCHXq2aRIFjD4T9FTlT8YHMnkeIbTtIVkZ
+ L_pVjaLBGDj34FQyHTwVhW1EEuC4yTuWjFgosp6gx30eXwtMfokQdpD4VCOHivTG6HsxBKbAH83U
+ 9hGWXv7BKq17Ki4TTO38N31oQyjEzpC4sCu3B7EqRcoxDCO5Ke416zUiVoeumZjEuq6ADDAxcqu2
+ CvKglrKkl5K69d46CxVcUK5NoAsanzC1Y3g7o2rO2WZNqz0LJf4LYL4qTslCpDXUtrezWebajkPH
+ 9s5XTem5cLvoxoOkXPEztxGfxG2HgjtjsyYdRSuJ3OZppFdHp8Vo8vwXBybRKtHBgWVZDaD.6kX2
+ 1xjAV6HZzmKV55aeBebnKBAA_3wgeSQovmoPLI1t9UBlnldOv1QACCjIxSFIzPYji5ZyHceAtN0U
+ 44XbZkO2Oo1eJqC9_cyF6EikyEZcwTJHyHVktcFv0NcD20TZ82Z6WyciYelfZPtr6gV_OQcpryl1
+ 8RknPkbsNpPKtRW8cJiUR
+X-Sonic-MF: <tomasz.unger@yahoo.pl>
+X-Sonic-ID: b980b002-97d5-4ac4-ab16-42cada558a10
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-105 with HTTP; Sat, 19 Dec 2026 23:09:57 +0000
+Received: from dip109.lsn.ir2.yahoo.com ([87.248.99.118])
+          by hello (SMTP) with SMTP ID 933fd49440e12c88c22408b76dff2636;
+          Sat, 19 Dec 2026 23:09:51 +0000 (UTC)
+From: Tomasz Unger <tomasz.unger@yahoo.pl>
+To: Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Stefan Wahren <wahrenst@gmx.net>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Umang Jain <uajain@igalia.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] platform/raspberrypi: vchiq: Stop kthreads on vchiq_platform_init() failure
+Date: Sun, 20 Dec 2026 00:09:48 +0100
+Message-ID: <20261219230948.41655-1-tomasz.unger@yahoo.pl>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731@yahoo.pl>
+References: <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731@yahoo.pl>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-clk-parent-abort-v1-v5-22-7134c0b13e45@gmail.com>
-References: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
-In-Reply-To: <20261219-submit-clk-parent-abort-v1-v5-0-7134c0b13e45@gmail.com>
-To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>
-Cc: linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Michal Simek <michal.simek@amd.com>, Andi Shyti <andi.shyti@kernel.org>, 
- Wolfram Sang <wsa@kernel.org>, 
- Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>, 
- linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_144214_177802_B42B362F 
-X-CRM114-Status: GOOD (  17.52  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261219_151000_492865_FFD7D31C 
+X-CRM114-Status: UNSURE (   5.64  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,115 +112,26 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-If a master transfer starts after PRE, POST or ABORT can update the
-dividers during the transfer. For example, PRE can cache dividers
-while the clock is gated. A transfer can then resume the controller
-and set HOLD while ABORT is updating the same control register.
+Hi Florian, Stefan,
 
-Check for a pending clock change under the same lock that PRE uses
-to check for active transfers. Return -EAGAIN from both master paths
-so the I2C core can retry. Release the reservation on a failed PRE or
-after the matching POST or ABORT finishes updating the dividers.
+Gentle ping on this one. It fixes a use-after-free when
+vchiq_platform_init() fails during probe.
 
-This relies on the clock core completing preparations even when a
-parent change is vetoed or the rate stays unchanged. A missed
-completion would leave all later transfers returning -EAGAIN.
+v2 uses a forward declaration instead of moving the functions, as
+Stefan suggested on v1. It still applies cleanly to the current
+stblinux drivers/next.
 
-Fixes: df8eb5691c48 ("i2c: Add driver for Cadence I2C controller")
-Cc: Michal Simek <michal.simek@amd.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>
-Cc: Wolfram Sang <wsa@kernel.org>
-Cc: Shubhrajyoti Datta <shubhrajyoti.datta@xilinx.com>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-i2c@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/i2c/busses/i2c-cadence.c | 24 ++++++++++++++++++------
- 1 file changed, 18 insertions(+), 6 deletions(-)
+Florian, could you pick it up if it looks good to you? I am happy to
+send a new version if anything needs changing.
 
-diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
-index 1751b1ec4bdb..a44e0f8cf82d 100644
---- a/drivers/i2c/busses/i2c-cadence.c
-+++ b/drivers/i2c/busses/i2c-cadence.c
-@@ -184,6 +184,7 @@ enum cdns_i2c_slave_state {
-  * @clk_guard:		Clock change that reserved the controller
-  * @clk_lock:		Serializes divider updates with clock gating and restore
-  * @clk_users:		Clock enables held by runtime PM and atomic transfers
-+ * @clk_change_pending:	Clock change waiting for POST or ABORT
-  * @xfer_active:		Master transfer in progress
-  * @reset:		Reset control for the device
-  * @quirks:		flag for broken hold bit usage in r1p10
-@@ -218,6 +219,7 @@ struct cdns_i2c {
- 	struct clk_notifier_guard clk_guard;
- 	raw_spinlock_t clk_lock;
- 	unsigned int clk_users;
-+	bool clk_change_pending;
- 	bool xfer_active;
- 	struct reset_control *reset;
- 	u32 quirks;
-@@ -317,7 +319,7 @@ static int cdns_i2c_begin_xfer(struct cdns_i2c *id)
- {
- 	guard(raw_spinlock_irqsave)(&id->clk_lock);
- 
--	if (id->xfer_active)
-+	if (id->clk_change_pending || id->xfer_active)
- 		return -EAGAIN;
- 
- 	id->xfer_active = true;
-@@ -1441,6 +1443,7 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 			if (id->xfer_active ||
- 			    !clk_notifier_prepare(&id->clk_guard, ndata))
- 				return NOTIFY_STOP;
-+			id->clk_change_pending = true;
- 		}
- 
- 		if (input_clk > ndata->old_rate)
-@@ -1448,6 +1451,8 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 		else
- 			ret = cdns_i2c_calc_divs(&fscl, input_clk, &div_a, &div_b);
- 		if (ret) {
-+			scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
-+				id->clk_change_pending = false;
- 			clk_notifier_complete(&id->clk_guard, ndata);
- 			dev_warn(id->adap.dev.parent,
- 					"clock rate change rejected\n");
-@@ -1457,14 +1462,21 @@ static int cdns_i2c_clk_notifier_cb(struct notifier_block *nb, unsigned long
- 		return NOTIFY_OK;
- 	}
- 	case POST_RATE_CHANGE:
--		if (clk_notifier_complete(&id->clk_guard, ndata) ||
--		    !clk_notifier_is_prepared(&id->clk_guard, ndata))
-+		if (clk_notifier_complete(&id->clk_guard, ndata)) {
- 			cdns_i2c_setclk(ndata->new_rate, id);
-+			scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
-+				id->clk_change_pending = false;
-+		} else if (!clk_notifier_is_prepared(&id->clk_guard, ndata)) {
-+			cdns_i2c_setclk(ndata->new_rate, id);
-+		}
- 		return NOTIFY_OK;
- 	case ABORT_RATE_CHANGE:
--		if (clk_notifier_complete(&id->clk_guard, ndata) &&
--		    ndata->new_rate > ndata->old_rate)
--			cdns_i2c_setclk(ndata->old_rate, id);
-+		if (clk_notifier_complete(&id->clk_guard, ndata)) {
-+			if (ndata->new_rate > ndata->old_rate)
-+				cdns_i2c_setclk(ndata->old_rate, id);
-+			scoped_guard(raw_spinlock_irqsave, &id->clk_lock)
-+				id->clk_change_pending = false;
-+		}
- 		return NOTIFY_OK;
- 	default:
- 		return NOTIFY_DONE;
-
--- 
-2.53.0
-
+Thanks,
+Tomasz
 
