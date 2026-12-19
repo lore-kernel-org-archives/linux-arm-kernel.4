@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF854606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 15:37:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C637D606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 15:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x29oVd/v;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TNcwTDTA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dau+coDh;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Al0b2qud
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,56 +14,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MLvYK00HmbkkoO31srCjKjmyEiaB5Zf+AxxWvvs9W/U=; b=x29oVd/vjuq/QE5VAJ77/KyKd3
-	1TMa6GMRD2zHq+z5Xcgvt9C46DQWb1VBw288nryB7+jSKqnSZqMAY4qusdMQEjYZpYTKRMLHBXnQo
-	uu4bnFNYHSGYRQxNWqq0qzhclMGfZE82dA5e+8sbo/jVAcfh5a9yNDsCdzHK57XUHQOFH+rzpbECx
-	q2mEPi2pm4NO6fZ3WiKljfaHpJqDNMDd2dUs8rVIpXaq9bd/1U9aTF9P2OyEaPjdAT5frlaW+NJ3x
-	sbNsmAQQetw2TtbY1TM/XbX289oHO4LrbVgQ+Q5WrYuQRnxAcjr+ZfnXOlfVrsAqIVcsi7OpVmpHr
-	8aE69Eng==;
+	bh=2opnhJzBw278prkIaZa/qG7h1Umh782WmhwGHvKL+Yw=; b=Dau+coDhJf1eaPZs64X/Riyi+q
+	PsW7IwVBpuMhOcsYs1VUmvyZSRGP4L/4676Ebg0kaPyRf1DvE/orx/ruC976XPzXDHMZJYMB0Ey0L
+	M+P/9Tm9ajvkTxmKld1FKPcwEurM4G1bTKEayDcDuB1ZKrpw0Ihr2janOoSvMu/7nj6CGjSddJT67
+	LAoB3+lrOaWhzNw1mYO/fqXyNgvmdJVJaqqcIrBX+XrsyLzS+XWfmzRoZ8c9jKoaEboy3DiaaBHCH
+	mnP1RzxWpDbuXevsAeFrF37pzYOsZbFswD/J2YKTO9iQexu+jaLVe1EYaYD8IPQs7YO05dKEEchax
+	tgwKAvXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewV0-00000005332-3GiG;
-	Sat, 19 Dec 2026 15:37:31 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xewki-0000000542F-2cHD;
+	Sat, 19 Dec 2026 15:53:45 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xewUz-0000000532j-1BXC
+	id 1xewkh-00000005422-2U6d
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 15:37:29 +0000
+	Sat, 19 Dec 2026 15:53:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B0A01441C0;
-	Sat, 19 Dec 2026 15:37:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1806C1F000D9;
-	Sat, 19 Dec 2026 15:37:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B54C26189E;
+	Sat, 19 Dec 2026 15:53:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3F5D1F000DB;
+	Sat, 19 Dec 2026 15:53:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797694648;
-	bh=MLvYK00HmbkkoO31srCjKjmyEiaB5Zf+AxxWvvs9W/U=;
+	s=k20260515; t=1797695622;
+	bh=2opnhJzBw278prkIaZa/qG7h1Umh782WmhwGHvKL+Yw=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TNcwTDTAMIbA40//WzT5ZP1bCI4B3jRfJOaRcGGGBaz6QfSsGS+EbHUZJ6x8dz0HK
-	 P/qoLUWahEzFQh5lAAFMp5ygA3oqpcahBRhxeYmZmsPMDkvGyZRncTIhWfk/karWq8
-	 KNaFoPY/O9F42JaCsUuyEEj6Knt09hN/jUqQypXrT6yRgvYaE4RFDqDVfgqSmrFqhu
-	 d81fEF2HIcuLAZvxBF5XyWNl6KnjtxpPg1mdVgs0Vk+4x0R+qgL6eXpTtWWu6VxOUX
-	 wDL0jb9VONhUApkqCVXxHhhcPTTH4znoB8d7v6l2h9vmREf8PMpKN71DBKj/BeSRZv
-	 AjpTy6J2fTJ4Q==
-Date: Sat, 19 Dec 2026 16:37:26 +0100
+	b=Al0b2qudlMf5GwBor6+7XZYB7u8l4iQ83D2BsqKiwiGtw+O/fM9DSFX5VthGTb8/b
+	 pV0w2nVctoSDCd05hamfhWpj7joenYFYjMtytQtlxsqrjg5B6eclfoVDJuDbocJnCT
+	 7v7H4j41Vsix+qZoXJaBo1f1s1WpENL9NwKHyQsggm0VEgK8AaoHQ3qJGM24GzgwiC
+	 8Ju8qF5diQugIqJBs2Uk+G+EwDZ5DYoFefTGoc4PA+zlfZBFekaG87aaYwdCn+7v73
+	 QLAHpsfTccQpWwktuYJ70O1SuAuxtSkLhT3gw7KBB5OYaOXe3y+x9hi49Fkoc+DdhH
+	 jP8LcBoUyReLQ==
+Date: Sat, 19 Dec 2026 16:53:39 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Vamshi Gajjela <vamshigajjela@google.com>
-Cc: linux-kernel@vger.kernel.org, Doug Anderson <dianders@chromium.org>, 
-	Stephen Boyd <sboyd@kernel.org>, Abel Vesa <abelvesa@kernel.org>, devicetree@vger.kernel.org, 
-	=?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>, linux-samsung-soc@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
-	linux-arm-kernel@lists.infradead.org, google-soc@lists.linux.dev, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Jim Wylder <jwylder@google.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, Rob Herring <robh@kernel.org>
-Subject: Re: [PATCH v3 1/2] dt-bindings: spmi: Add Google LGA SPMI controller
-Message-ID: <20261219-immortal-successful-swine-dc8b55@quoll>
-References: <20261216094143.440240-1-vamshigajjela@google.com>
- <20261216094143.440240-2-vamshigajjela@google.com>
+To: James Hilliard <james.hilliard1@gmail.com>
+Cc: Jiri Slaby <jirislaby@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Christian Marangi <ansuelsmth@gmail.com>, Ilpo =?utf-8?B?SsOkcnZpbmVu?= <ilpo.jarvinen@linux.intel.com>, 
+	Benjamin Larsson <benjamin.larsson@genexis.eu>, Conor Dooley <conor+dt@kernel.org>, linux-serial@vger.kernel.org, 
+	devicetree@vger.kernel.org, Angelo Compagnucci <angelo.compagnucci@gmail.com>, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, linux-sunxi@lists.linux.dev, 
+	Samuel Holland <samuel@sholland.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH v15 10/12] dt-bindings: serial: snps-dw-apb-uart: add
+ Allwinner D1
+Message-ID: <20261219-vivid-evasive-meerkat-f78f7a@quoll>
+References: <20261217-submit-h616-uart-fifo-v1-v15-0-61903c94db4a@gmail.com>
+ <20261217-submit-h616-uart-fifo-v1-v15-10-61903c94db4a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261216094143.440240-2-vamshigajjela@google.com>
+In-Reply-To: <20261217-submit-h616-uart-fifo-v1-v15-10-61903c94db4a@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,30 +85,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Wed, 16 Dec 2026 15:11:42 +0530, Vamshi Gajjela wrote:
-> Document the device tree bindings for the SmartDV Technologies MIPI SPMI
-> master controller integrated in Google Tensor SoCs starting with the G5
-> generation (codename: laguna, canonically written as "lga").
+On Thu, 17 Dec 2026 11:58:41 -0700, James Hilliard wrote:
+> Allwinner D1 uses the same receive trigger encoding across its six UARTs,
+> but their FIFO capacities differ: UART0 has 64-byte transmit and receive
+> FIFOs, while UART1 through UART5 have 256-byte FIFOs.
 > 
-> Signed-off-by: Vamshi Gajjela <vamshigajjela@google.com>
+> Each UART reports its FIFO depth in the FIFO Clock Control register,
+> as on A523. The D1 and T113-S3 register maps omit the A523 RS485
+> control and address match registers at 0xc0 and 0xc4, so sharing the
+> FIFO depth field does not imply compatibility with A523.
+> 
+> Add a compatible for the D1 integration, also used by D1s, T113 and
+> R528, with snps,dw-apb-uart as a fallback.
+> 
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 > ---
-> Changes in v3 (dropped Krzysztof's Reviewed-by for re-review):
-> - Make "resets" optional (not required): Tensor G5 has two instances of
->   this controller IP: one exposes a reset line to the AP, while the
->   other has its reset managed internally by firmware. In v2 I had focused
->   on the AP-reset-exposed instance when marking "resets" required.
-> - Add optional "interrupts" and "power-domains" properties.
-> - Update example node to spmi@3a1b0000 (reg = <0x3a1b0000 0x200>) and
->   include interrupts, clocks, resets, and power-domains.
-> - Also list google,lga-spmi.yaml under "GOOGLE TENSOR SoC SUPPORT" in
->   MAINTAINERS while keeping "SMARTDV SPMI CONTROLLER DRIVER".
+>  Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
->  .../bindings/spmi/google,lga-spmi.yaml        | 68 +++++++++++++++++++
->  MAINTAINERS                                   |  7 ++
->  2 files changed, 75 insertions(+)
-> [...]
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
