@@ -2,62 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09455606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 14:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CCA3606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 15:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wMmbjg5M;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lgtPAuKl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xqIQFmw2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HxKzgcBl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3/sF0tsD0E4rhZ/P7uzFkZK2xxmfaGcTcETeZo3kS3g=; b=wMmbjg5Muu9P1eNxurDFnsp/sE
-	Q9Y6sL/a2+z5G4c/rxc1pvOOpEOYWs3IjNiV1jmpEx300Exq+2m3w0RVrUDzevoR6M0o7voGNyryM
-	IWKxyeQLbw8YMRXUQR+FK6rboW0hqBzyWvUNVdsWe8XzRaBw09hcLxBMN1hKrgLR6rpv4dOWIGQeK
-	8jA7oYS7b2Vo3ZOQeIGjgh/IrA7Av297n+u8WTq3Ek860ddFRIe25pIODKQcR4b/HYwhQgsmU/oOZ
-	3csG0XVMgpcvKRW6x67Zcrem+gNJLbaonlXr/KB4vA6VpCYqfLur/xMdn+qTNgNjBotNQJ1mp112D
-	VcmSFWmg==;
+	bh=/48EWTN0oOig7niPeB7lgluko+x+uCGK2VjR6ahdIAY=; b=xqIQFmw2YTeV6mJyjq5vVGiLe5
+	44KOddeJAzWkBkAMUUsJ5N6704RrjMJ7RiojFAQm4FFwSYpjurADhA3dIJPw97ihK2YnJyS+NlmPp
+	z5//VYSz19ZfBlduB32KVcTa5HRmX9BBl8VjOCWgq6aTxdPK5ZWG5ynngjf/NRUM2iuRlQvwUL4JX
+	gmFFGUcNfUpylSxxkxrCLNAqdB/LMCu+W9MlJ9nw57+N9fPhk145s4rmBbMjd/e6Pp0ilCj6LJbXb
+	BCjsAuvGvuVaV3iQT8N5ROmqHAsfrwAguFnRcjxiwNCIuimL7oIiA4wU1E3Q6LCUpSOi9WWWJdpkW
+	reQewDEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevVj-00000004xgg-3kH5;
-	Sat, 19 Dec 2026 14:34:11 +0000
+	id 1xew0Y-000000050W4-0Olw;
+	Sat, 19 Dec 2026 15:06:02 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xevVi-00000004xgX-1ddP
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 14:34:10 +0000
+	id 1xew0X-000000050Vr-1w2W;
+	Sat, 19 Dec 2026 15:06:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE08240A84;
-	Sat, 19 Dec 2026 14:34:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 02EAA1F000D9;
-	Sat, 19 Dec 2026 14:34:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id DF7E2415BF;
+	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797692760;
+	b=kNCSymzEGbKlhehJS1G6un3WAEsatTZBl0vld3mnTijn7Quph0nIuVwtI9P8Ls5cWA+H
+	 jxdo2HRlU+APcvvXNnnHwDzdaWq3QlgmTFpntTYTfi9y5HILGlBqKNI/ZOOi3iv8zjMMd
+	 TGdrXvhLX4JX2a9lMN03ZS/t8kVIbjRlts/fuWnYuDI73oFuPAbkf/LtOwkXP9yVeDXB2
+	 VeM2Vu1z8Hj0tgMMkWjAv0ptYUI9NSzszc5hwwTNEZOIIHtbjfBmGskIlLZAZoA89F/yX
+	 zxcGkTR4oVlsELTuwrvWYFgXrZDYwv2191IhYgHBKkn620VvbdZNQucVN2rTH7CSkbA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797692760;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=/48EWTN0oOig7niPeB7lgluko+x+uCGK2VjR6ahdIAY=;
+	b=SAi2pcSuWTkaO79F3vv18fNWq992z18f+F03CJCsozUXmnLVs3UKCryiW9QeYDT+TosQ
+	 MhL3w3aBNSx3Rrg4bpZlbtlWoH0UnjGujVzwV0iixFZfPXHkYdnqaopbzpPaAZyt6KRbB
+	 HYNE7vROUW3yL9FHH0ragrQKlL4NRTnlnNOG56eiXVPB1fyUDE/uCuHmb1dDD1FxZfTL2
+	 1dTQHl16EBj2q2FhSD7qGT4ltx6LLzMqXcE2deZD535YOGeioqkiTNWMQWszBEhhp4mYb
+	 Gjs/3BnFO6AGa5gDakEZEoSTFvq0KHSuPHBn/dz9642wLz0Hv8G2Iiod74XOuG8I9/g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0DF1A1F000D9;
+	Sat, 19 Dec 2026 15:06:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797690849;
-	bh=3/sF0tsD0E4rhZ/P7uzFkZK2xxmfaGcTcETeZo3kS3g=;
-	h=From:To:Cc:Subject:Date;
-	b=lgtPAuKlJRMFisAHINHCDTYCKxCK+o7Zv7/OkV+ssuuTz9pUUDJGXuQAAVrqvvmsq
-	 mprjR9uRBEtLpgdc6lySxdCw9S+zFcCPquUDvQTaHwL7hv3D1KWHJxHDgX8/HI1D22
-	 M8b9s+Ymu62JdZm9Ldz6tQfppQFVP+YraJjIui2kqfUCmerpFFT+LZpfjp7jlyrdgc
-	 9sy55WbSKf3bEADbDUU4l8rJlXW7FL/ZFYHw3LGlvDuCu24hJFtH7QvHwyF6ocGzJ6
-	 deDdXCZApfBP2uZIUGzuJF7VKb5zQC9gDZA1mp4zsjVIHCmYEq7nwmoBEaLmxQJKoC
-	 Ab+jE8xnL4OlQ==
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-To: soc@kernel.org,
-	arm@kernel.org
-Cc: nicolas.ferre@microchip.com,
-	conor@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	claudiu.beznea@tuxon.dev
-Subject: [GIT PULL] Microchip ARM64 device tree updates for v7.5
-Date: Sat, 19 Dec 2026 16:34:05 +0200
-Message-ID: <20261219143405.223666-1-claudiu.beznea@kernel.org>
-X-Mailer: git-send-email 2.43.0
+	s=k20260515; t=1797692760;
+	bh=/48EWTN0oOig7niPeB7lgluko+x+uCGK2VjR6ahdIAY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=HxKzgcBlcfhEC/BsVGE6wkDK1Re924mbZYo4EvFb5WxSmvZV+TddDA5VtjtKbIW5L
+	 eN9ua/pj7wJ/eKbN8PnokGw2YeAwbAHNkvxOvsh0KNxWECnPM7rL5abiXVm1GqI56x
+	 YK9MNhgUHgsrpxzlmmdHYRShit3t6QohphA8TzCwM1ajcaoJt7+RpOgja5n0QCZgLO
+	 HkpQI2CiALp/1E4jXgli8SRcXSltkgo/J509hpX71j8HScwqEVYPp4Cxtorqo24WsR
+	 B2ZcT8HNgBwfOBPCvfOemBrcRae53Sb2ZhLfWKZQeTgffv+NbZizt8P44Pl5LXrcBF
+	 nQcwsOW3VIXKw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6286B558FF;
+	Sat, 19 Dec 2026 15:05:59 +0000 (UTC)
+From: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>
+Subject: [PATCH 0/4] iio: adc: mt6577_auxadc: modernize driver, add efuse
+ calibration and mt6768
+Date: Sat, 19 Dec 2026 17:04:56 +0200
+Message-Id: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeRWSfkgHZ5lWhhNtW0sNCKIHr3r
+ JYf/OdcECkwRajFBYEOjrz4BJUJcJP1I0nukwFzNApVIU1hSml7JwfSaDFXttIVpHwNNPD5XTX
+ t77h3M7nt3cN9P2qjv5ZsAAAA
+X-Change-ID: 20261217-6768-adc-fe52a201a959
+To: Jonathan Cameron <jic23@kernel.org>, 
+ David Lechner <dlechner@baylibre.com>, 
+ =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
+ Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Zhiyong Tao <zhiyong.tao@mediatek.com>
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Roman Vivchar <rva333@protonmail.com>, 
+ Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797692758; l=1196;
+ i=rva333@protonmail.com; s=20260510; h=from:subject:message-id;
+ bh=66PtIHGWlhSeqYVv9aQlQEfbFPBB1wFtXMHptgL4XmY=;
+ b=VwgM93QVjeJG/zMjY9tyTaTIAdH2YsdWxr3gcC7sl5VjCh3fuYmRfAPY3yz5NqAe9Cj7bHKdI
+ bk1g7pbtU7uCtjGz1a3E09uHwaMtiWTj9OBF+sYcGCWEWto9EC1719s
+X-Developer-Key: i=rva333@protonmail.com; a=ed25519;
+ pk=zww/nWjBGoQ4POXCG0BV6fx2iuXK6jx77rsKPA5YK5Y=
+X-Endpoint-Received: by B4 Relay for rva333@protonmail.com/20260510 with
+ auth_id=777
+X-Original-From: Roman Vivchar <rva333@protonmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,49 +118,46 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: rva333@protonmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,INCLUDES_PULL_REQUEST,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
+This patch series refactors mt6577 auxadc driver to use modern kernel
+APIs like devm_* and guard(). It also adds calibration for mt6765-compatible
+AuxADCs for better results. While thermal driver already has calibration,
+it applies only to SoC-wide thermal. MediaTek boards routinely have
+external board NTCs connected to this ADC. This change helps to provide
+better thermal reporting on such boards.
 
-  Linux 7.4-rc1 (2026-11-01 13:26:31 -0800)
+Tested on Xiaomi Redmi Note 9 and Realme C3.
 
-are available in the Git repository at:
+Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+---
+Ben Grisdale (2):
+      dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add support for calibration
+      iio: adc: mt6577_auxadc: Add efuse calibration support
 
-  https://git.kernel.org/pub/scm/linux/kernel/git/at91/linux.git tags/microchip-dt64-7.5
+Roman Vivchar (2):
+      dt-bindings: iio: adc: mediatek,mt2701-auxadc: add mt6768
+      iio: adc: mt6577_auxadc: convert driver to modern APIs
 
-for you to fetch changes up to f1ac0d69c4a25dbe4eac162d6114faa5b620fe7f:
+ .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml   |  22 ++++-
+ drivers/iio/adc/mt6577_auxadc.c                    | 110 +++++++++++++++------
+ 2 files changed, 103 insertions(+), 29 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261217-6768-adc-fe52a201a959
 
-  arm64: dts: microchip: lan969x: add fan controller (2026-12-13 15:52:45 +0200)
+Best regards,
+--  
+Roman Vivchar <rva333@protonmail.com>
 
-----------------------------------------------------------------
-Microchip ARM64 device tree updates for v7.5
 
-This update includes:
-- cleanups for the Microchip SparX-5 device trees
-- fan controller support for the Microchip LAN9691 SoC
-
-----------------------------------------------------------------
-Rob Herring (Arm) (4):
-      arm64: dts: microchip: sparx5: Fix spi-mux mux control
-      arm64: dts: microchip: sparx5: Drop SPI "reg-shift"
-      arm64: dts: microchip: sparx5: Disable switch nodes by default
-      arm64: dts: microchip: sparx5: Correct switch "reg-names" entry "devices"
-
-Robert Marko (1):
-      arm64: dts: microchip: lan969x: add fan controller
-
- arch/arm64/boot/dts/microchip/lan9691.dtsi             | 7 +++++++
- arch/arm64/boot/dts/microchip/lan9696-ev23x71a.dts     | 8 +++++++-
- arch/arm64/boot/dts/microchip/sparx5.dtsi              | 5 +++--
- arch/arm64/boot/dts/microchip/sparx5_pcb125.dts        | 2 +-
- arch/arm64/boot/dts/microchip/sparx5_pcb134_board.dtsi | 2 ++
- arch/arm64/boot/dts/microchip/sparx5_pcb135_board.dtsi | 2 ++
- 6 files changed, 22 insertions(+), 4 deletions(-)
 
