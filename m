@@ -2,83 +2,167 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EF7606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 12:38:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9663F606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 19 Dec 2026 12:52:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=txFT8l2G;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k7Mggy3n
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nRkqbadi;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=jicOvzhK;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z5ruGq8H
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=; b=txFT8l2GhAqDhj/IU4m7GZujX8
-	LH4ddptfFh0G2D4kTtwum7UZieKTmvNnI8rsENHUeqt6WIM5Kx4YllcmBmn0s8eADjT82ptSH8xXk
-	tSwS+UHW9C/RQcu0vrCv8P8A+/5Cpn2i1LJs8PPbr9YHEKT7zAY1cYq66WMj871CiVLGyPouSBIEs
-	2IJRSq0IWyeh+YlqLw4Ijaa14EmcOS2KY8CD232Xf622cJ+UWQch639b04ayCXnS3600VYW1Nwkpf
-	fKGFtBLkPyP1F4LkrBDm4aUPr01HenlEoulBpZiDmKGiOUGE5aTNeeBrW2EOfbSAwNR6fF+KSvEak
-	DGwyvVbQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=loGDcaIK3hNL0d9I/GLcsYhBN84MOUOMCDAFUy/7jLI=; b=nRkqbadibWS2vY
+	4wTOUag0SDSAko8wCFrNggyS8DNDIkAuZ4ddZoanyuX66HCvl4eO8/r74kqvX6FoSVKqHsqb+YmCK
+	BkQPwI8TBidpLKhJyWlkjKY3aVLqtUmZgNV2u+kX0YdCG5fPxIRFcnq7NUSroiA5iwmMjdvGnVbwY
+	PdH6bPBBcVXWWOUJJl4UUtons4nedb5MAKU70oocdhgp/wZnyq1dC5S+P2XYgXnhsQAfT9b1AN4bA
+	usrTsidBrjHLXqor7JaW7egM9tf5yTXpjW7/Z6hXj6mm8SZR5+avkFS1EAv6bjewGQp8+NdFF+MID
+	wqGGVywqgW8MBfPUbfnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xethr-00000004oUc-2CXa;
-	Sat, 19 Dec 2026 12:38:35 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xesxD-00000004joa-3wrA;
+	Sat, 19 Dec 2026 11:50:23 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xethp-00000004oUN-2s10
+	id 1xeswN-00000004jK8-2ROy
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 19 Dec 2026 12:38:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C6392602CC;
-	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5969A1F000D9;
-	Sat, 19 Dec 2026 12:38:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797683912;
-	bh=MAH5FED98J+1dbSTiE3ffLKTWEgBqVr5cassdfPRO7M=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=k7Mggy3nK7jfF1zsKZ1r4w/MXCMwgnYZV676eceVGDrguGH+4ZqjbPKTRwch2H1N6
-	 w90yc1rqGPRNGqiIZLbIfWI7TOTle+tFpbtjT3sbSiFw1RWvmATFmCuo0nFiWJGtkt
-	 POy/jPsu9fdL8EhAFn9AjHEbLeIiObANzPxVLBj/jXC1TYtltSd9BA0yZwCmlFSuk9
-	 jWscHK8RP+qntCjf3E0s/DKwsGvYVLBMfN4sXxMvsnn4ghhrPwV75oQITW6bAsxfja
-	 9I5PmNLYqoQosWJ1amsEPFOyD3k/Mpl985slLZtDZpcU+V8m1LBM8hZ3N8NjoGuqa0
-	 8BoVgIdJxkcYg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xethm-0000000DVRS-1O3o;
-	Sat, 19 Dec 2026 12:38:30 +0000
-Date: Sat, 19 Dec 2026 12:42:27 +0000
-Message-ID: <87y09lmogc.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kajetan Puchalski <kajetan.puchalski@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KVM: arm64: nv: Sanitize CPTR_EL2
-In-Reply-To: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-References: <20261218161620.1059050-2-kajetan.puchalski@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Sat, 19 Dec 2026 11:49:34 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BJ6tmEb3004125
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 11:49:31 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	loGDcaIK3hNL0d9I/GLcsYhBN84MOUOMCDAFUy/7jLI=; b=jicOvzhK0gpkxFFG
+	vv83OGHhQbHQgIHGuKHHuEm6CEwM3+FJ8Y49+/mjjMPD+XrK6cCjDq9zK32++5nW
+	3ZtVoenjfqnSVuHF1AOWbW0YbU2+XXsjogGp67WsUQf5P8FKUDbPxyD4Mm5rfBuv
+	iS7InFGhcTTIncrRRoyjAYHjWzk9nzck8c67NmRVulYmS1IUoycSaHaeMH+RSiyz
+	XK28ialkACGkWLJ8nuBZfP7uidswNkNcwF1NqQJaSsvm3W4u8B1IWTW/2+08R40R
+	eF6RWTb2OhCyC/l0UMutl2DtxNDl08b6B+TyFiRV7qwf8MhMSGPlEtoZMnPIkdfC
+	7PLbzg==
+Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jnk79rm4k-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 11:49:31 +0000 (GMT)
+Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-949b0d3232fso516574585a.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 03:49:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797680970; x=1798285770; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=loGDcaIK3hNL0d9I/GLcsYhBN84MOUOMCDAFUy/7jLI=;
+        b=Z5ruGq8HArKx3pK+1kF/6Z15f0mvpnNK9BH0Vq3FjP6luM+uyK5JM2rh/elRPr9uc3
+         bHeqGXg+MAbYq7MVERSflRw+r+nLRfaIJcBqYanFekGoQ+2TEtX0rcKg5LHJNb66eOPA
+         21DjNKUdBlrt/dUUht1gFqqBjtmnVnaUjfDUOog7xACNOtI07gBcmQtuAlMylMTmSpD+
+         MjsFFeNrrcKVL7UXFjISHSC+ps7dYbUgbh1A6YhGoOihA+3UDL0ImgovSybrOLD+ltvT
+         V7paaT3mUsx58DY/WZyvYd4ThTFXZtbo7dC76qSKh3kdyK3KMqI5m784HMQnnr0/AoIC
+         L7Gw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797680970; x=1798285770;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=loGDcaIK3hNL0d9I/GLcsYhBN84MOUOMCDAFUy/7jLI=;
+        b=esXkxxeNu2vtoS4fWRk3nbukaXAO/nnrxH7QBb7UqJnPhXkHTFhQf8I/+AZu/JmSJ4
+         A0u4NDM+9ksC+cZNOaSCmx3l1wND6wxT2z0AmRW7UP9UJKjvUixCsAI5fDP8dC4kLCaa
+         W1F1TRupFkW/+lgeV6oAy1dCw7uu1fDo5HwhDbGbFMPmp8JW1yNqLC7yKDb86EkUHLol
+         jyt9DXQyfiLUte6x9fHQ2PRWzYTGSYYl+gA+n/Uc9YOIHYHumwe9l9b/OOH9+u5z4bg+
+         CrNKt9qQPXr6BOWwf7sP9ew8NXKzvWgxFoUUt8QA+ebHFfn/1NwJfhqpthfLyEFeOzaY
+         PGQA==
+X-Forwarded-Encrypted: i=1; AL+hErH7ByLB2IEXjdhviV6xob43xohcVNGlXnJfbQLROTUPBycUwDHa5+FOvilhtrCRCdAIWupnlQrYSbZlZr0m8yTu@lists.infradead.org
+X-Gm-Message-State: AB4q+uGxCSVS27iH5iGWyU+BdWHhMmlra1okf3iBSpeoSKRm11mE7GBh
+	MPmHEhtIdlsSQlO0A7WNJY3L0vHQhMbgOE15dbPuxIs+e7QAzI4bRVuBwm9OYIOjCZ+8ai+6q2j
+	trE3ETq0U682GJGSEBLNsAmPkxhglmeuUgpU8MoRE619C/qYZQHsTpCqYlq2AekDTxO2TJG0hKa
+	1knA==
+X-Gm-Gg: AZFdTZcx49b+ZCv56cna5B0HN9JoIXvk9vi0KyD1sQswrpSsVpkDizyIgQE8sUGHUCv
+	FPrMghXyA/DbZPryZypmvmpDkWTGlm+VehJajwKh51GweEJ6uWN9DOJ9DBYcEVatBhtfWagy+0k
+	KSSqft9bKGbQAGqTUD1p5S8JK1Af19atwEBKkey25IhAttRn901nSb9aBfKckOOZ7Yge3kY2vo9
+	k+OX1HO4S9fJ9dmVFHr6n6i+oTxZbfzSQjEH8PF749C4ZPetxQ/hFDAUKz4Rg35nIyg2zgAW/sk
+	bThSKW1jnhSgBXcDqr51pMYyd7KQjBkGt4DK6xTYsXJ3GshT+x/TXpLabMqoBWUs9v6TScpynwI
+	YgtFgC0JG2Lz4vt59kFDT3bLH9QH2w6aM+fbygxLt9mgU8qa6ri46KJ1j/CiRkrsujB71wwIYFE
+	2GC4IaggAAbUQhQTI2sQrwQfk64yvJ/2GG1NGd+Qz2+kdYFGwpU2/7aLAGXINaZXc//pCbe7Hj
+X-Received: by 2002:a05:620a:408e:b0:94a:60b0:c36c with SMTP id af79cd13be357-951ded580c2mr250671085a.77.1797680969879;
+        Sat, 19 Dec 2026 03:49:29 -0800 (PST)
+X-Received: by 2002:a05:620a:408e:b0:94a:60b0:c36c with SMTP id af79cd13be357-951ded580c2mr250666285a.77.1797680969356;
+        Sat, 19 Dec 2026 03:49:29 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4ada20a5sm4242891fa.7.2026.12.19.03.49.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 03:49:26 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Date: Sat, 19 Dec 2026 13:48:57 +0200
+Subject: [PATCH v2 10/18] iommu/qcom: handle the SMMU global register space
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: kajetan.puchalski@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261219-msm8974-iommu-upstream-v2-10-12882002dc07@oss.qualcomm.com>
+References: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
+In-Reply-To: <20261219-msm8974-iommu-upstream-v2-0-12882002dc07@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        "Joerg Roedel (AMD)" <joro@8bytes.org>,
+        Alex Williamson <alex@shazbot.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Ulf Hansson <ulfh@kernel.org>, Luca Weiss <luca.weiss@fairphone.com>
+Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+        linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+        linux-clk@vger.kernel.org,
+        =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4044;
+ i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
+ bh=91Se8dVJx4rt8aAMs7OpVDBJHmBY8lh4kHkfijC/hyo=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrJm8sHLjkfsSuaKhJVz6wAfrtKZvG4V5YdnW+E
+ wqnZpnbEgqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayZvLAAKCRCLPIo+Aiko
+ 1b9dB/0Yh2jxCXZq9Nu2sPsWJVEtLsysNGwvH8d2U9sOP0iEhgcbo+HoLr0B4I//R89LF+J44B+
+ v4maDwOERUs3kl3OphTBkV9yYGUH+VAhgdAt7e0Cgxh9n2loGIS97BLzvoH64xlQQrjDxh73bYw
+ /ZPpTzMlVmzD8N5oFLYVzE9ClggOhfk30QgWhp7VzeJukvnvK07sTzH8MLIR7gx5jiUSzoUIgN4
+ iMt3+ijqnOgJcx04jRC/aYo4fRsxqnOloD/OQ2jv+tLcLKsrVIMWObLDNNDe5mVgvJLwv84/yMj
+ G6hD0KLOXYm/QGhDInqpIXEweOuy1LnbzUqmC3ViZAsKJvr5
+X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
+ fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE5MDA0NiBTYWx0ZWRfX4ofh7a3r/G4g
+ YsLAMtlyFqIVS3oxNzbOzpVGQyagjlkASAghzCny9ToAiUX+ENwiUistKMy043Ij6G6vF7M2yTP
+ MgT395z/5uU1jWPtaRF/G4y2p2p/cEA=
+X-Proofpoint-GUID: b7R3W4UhPDvX5eZUbrXgAZ1UjxX0z14P
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE5MDA0NiBTYWx0ZWRfX8rHpLPxFA9FR
+ j+veyGfTZkadW4JdcH/UkaMn37siFe/oe+V5Rs5xf7Bz12pJ3xQxAWoW+g0cs51IzLDgsUMzsrD
+ mtcLVcl6SrpnbKA5Cd2Y2nOXnmaSwDrpZ+ELoluUb/GwxL9AK067xUoaau9D3ZghTRrnmhwrHuz
+ y4pIMRWBfgyz+2fxaziqVC7c6x4AKtRTpf6WwVDyJvtS4d6ssXtcKLj3rHHWxaULjcT9VOURIR7
+ EipFkrPi/9DhrEmZD0SSF4LQrkdR6QnzuIjw1kPw/wzmV34AI53Q/1WSR80tS92uv4LoQOvRNej
+ Q3LSf77i5gNtZU/dMXidlCVEYosUn9aMr6o6oqW7jC1uJoKFLhHVqQANMs91Fz6+ufy7/T62n1j
+ DsXENPl7njz2HWABe6BxtPBpCsm9vczTKSypAcNT27W1s/OoBkHerxsL4YYlCJaVJyV91lC/kRf
+ 2+FIg7gSRi6Y2Ya5LKA==
+X-Authority-Analysis: v=2.4 cv=ULJIjyfy c=1 sm=1 tr=0 ts=6b266f4b cx=c_pps
+ a=50t2pK5VMbmlHzFWWp8p/g==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=pGLkceISAAAA:8
+ a=EUspDBNiAAAA:8 a=sZGz_C5cgmtgAgCna-IA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=IoWCM6iH3mJn3m4BftBB:22
+X-Proofpoint-ORIG-GUID: b7R3W4UhPDvX5eZUbrXgAZ1UjxX0z14P
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-19_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 spamscore=0 bulkscore=0 suspectscore=0
+ malwarescore=0 priorityscore=1501 phishscore=0 adultscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612190046
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_034931_827571_9D1BE73A 
+X-CRM114-Status: GOOD (  24.43  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,204 +173,101 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 18 Dec 2026 16:16:20 +0000,
-Kajetan Puchalski <kajetan.puchalski@arm.com> wrote:
-> 
-> Accesses to CPTR_EL2 are not RES0/RES1 sanitised, meaning that e.g. a
-> guest writing to a field which should be RES0 due to a particular
-> feature not being exposed by the host can observe the write taking
-> effect as if the feature was exposed. Specifically, on a system with
-> FEAT_AMUv1 implemented on the host but not exposed by KVM, the guest can
-> still use CPTR_EL2.TAM and receive vEL2 traps of AMU register accesses
-> instead of receiving injected undefined register exceptions.
-> 
-> Move CPTR_EL2 to sanitised regs, apply the correct RES0 and RES1 masks
-> depending on the VHE layout, and apply the masks in the
-> vcpu_[read|write]_sys_reg fast path to ensure correct guest behaviour.
-> 
-> Fixes: e19d533126ac ("KVM: arm64: nv: Add trap description for CPTR_EL2")
-> Signed-off-by: Kajetan Puchalski <kajetan.puchalski@arm.com>
-> ---
-> 
-> Since v1: https://lore.kernel.org/kvmarm/20261217164615.1019886-2-kajetan.puchalski@arm.com/
-> 
-> * Reworked RES mask construction to use the proper FEAT_MAP machinery
-> * Included applying the mask in vcpu_read_sys_reg
-> 
-> ---
->  arch/arm64/include/asm/kvm_arm.h  |  1 +
->  arch/arm64/include/asm/kvm_host.h |  2 +-
->  arch/arm64/kvm/config.c           | 35 +++++++++++++++++++++++++++++++
->  arch/arm64/kvm/nested.c           |  4 ++++
->  arch/arm64/kvm/sys_regs.c         |  4 +++-
->  5 files changed, 44 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_arm.h b/arch/arm64/include/asm/kvm_arm.h
-> index ba0062849be9..6eea4da2ccd5 100644
-> --- a/arch/arm64/include/asm/kvm_arm.h
-> +++ b/arch/arm64/include/asm/kvm_arm.h
-> @@ -218,6 +218,7 @@
->  				 GENMASK(19, 14) |	\
->  				 BIT(11))
->  
-> +#define CPTR_VHE_EL2_RES1	0
->  #define CPTR_VHE_EL2_RES0	(GENMASK(63, 32) |	\
->  				 GENMASK(27, 26) |	\
->  				 GENMASK(23, 22) |	\
+On msm8974 the OS has to access the SMMU global register space: even
+the TZ-managed instances expose OS-writable implementation-defined
+registers in it. The driver only knows about the msm8916-style "SMMU
+local" region in resource 0.
 
-Ah, I should have been clearer: what needs to happen is that you
-replace all this hardcoded crap with a proper definition of the
-register in arch/arm64/tools/sysreg, and propagate all the changes
-everywhere. It would obviously be a prefix to this patch.
+For instances with a per-instance configuration, treat resource 0 as
+the global register space and require it. Never perform the
+SMMU_INTR_SEL_NS write on such instances - offset 0x2000 from the global
+base is the implementation-defined MICRO_MMU_CTRL halt request register
+on this IP, not the interrupt select of the separate msm8916-style local
+region.
 
-Again, TCR_EL2 is a reasonable model for this.
+Do not clear the FSR of the context banks at probe time on such
+instances either: they sit in MMSS power domains which may well be off
+at that point, and an access to an unpowered register block stalls the
+bus. Skipping the clear is safe and preferable to powering the domain
+up for it. Safe, because a collapsed context bank has no active logic:
+it can neither latch a fault nor assert its interrupt, so the window
+the probe-time clear protects against on msm8916 does not exist while
+the domain is off, and the first runtime resume fully reprograms the
+context bank - including the FSR - before translation is enabled, so
+any fault state the bootloader left behind is wiped before it could
+matter. Preferable, because taking a runtime PM reference just for the
+clear would be a power cycle with no lasting effect (the cleared state
+is lost again when the domain collapses after the put), and the
+get/put pair is actively harmful for the MDP instance: at IOMMU probe
+time the display is still scanning out from bootloader-configured
+state with no kernel driver holding the MDSS GDSC, so the final put
+would power the scanout domain off mid-boot. The same treatment
+already exists for the TZ-secured contexts, which skip the clear for
+banks the OS cannot reach.
 
-> diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
-> index 97332ffcb130..9e403a65246f 100644
-> --- a/arch/arm64/include/asm/kvm_host.h
-> +++ b/arch/arm64/include/asm/kvm_host.h
-> @@ -596,7 +596,6 @@ enum vcpu_sysreg {
->  
->  	/* EL2 registers */
->  	ACTLR_EL2,	/* Auxiliary Control Register (EL2) */
-> -	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
->  	HACR_EL2,	/* Hypervisor Auxiliary Control Register */
->  	TTBR0_EL2,	/* Translation Table Base Register 0 (EL2) */
->  	TTBR1_EL2,	/* Translation Table Base Register 1 (EL2) */
-> @@ -624,6 +623,7 @@ enum vcpu_sysreg {
->  
->  	/* Anything from this can be RES0/RES1 sanitised */
->  	MARKER(__SANITISED_REG_START__),
-> +	CPTR_EL2,	/* Architectural Feature Trap Register (EL2) */
->  	SCTLR_EL2,	/* System Control Register (EL2) */
->  	TCR2_EL2,	/* Extended Translation Control Register (EL2) */
->  	SCTLR2_EL2,	/* System Control Register 2 (EL2) */
-> diff --git a/arch/arm64/kvm/config.c b/arch/arm64/kvm/config.c
-> index adaf26ab93b8..f7a07119e481 100644
-> --- a/arch/arm64/kvm/config.c
-> +++ b/arch/arm64/kvm/config.c
-> @@ -1295,6 +1295,33 @@ static const struct reg_bits_to_feat_map mdcr_el2_feat_map[] = {
->  static const DECLARE_FEAT_MAP(mdcr_el2_desc, MDCR_EL2,
->  			      mdcr_el2_feat_map, FEAT_AA64EL2);
->  
-> +static const struct reg_bits_to_feat_map vhe_cptr_el2_feat_map[] = {
-> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPACR_EL1_FPEN, FEAT_AA64EL2),
-> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-> +	NEEDS_FEAT(CPACR_EL1_E0POE, FEAT_S1POE),
-> +	NEEDS_FEAT(CPACR_EL1_TTA, FEAT_TRC_SR),
-> +	NEEDS_FEAT(CPACR_EL1_SMEN, FEAT_SME),
-> +	NEEDS_FEAT(CPACR_EL1_ZEN, FEAT_SVE),
-> +	FORCE_RES0(CPTR_VHE_EL2_RES0),
-> +	FORCE_RES1(CPTR_VHE_EL2_RES1),
-> +};
-> +
-> +static const DECLARE_FEAT_MAP(vhe_cptr_el2_desc, CPTR_VHE_EL2,
-> +			      vhe_cptr_el2_feat_map, FEAT_AA64EL2);
-> +
-> +static const struct reg_bits_to_feat_map cptr_el2_feat_map[] = {
-> +	NEEDS_FEAT(CPTR_EL2_TCPAC | CPTR_EL2_TFP, FEAT_AA64EL2),
-> +	NEEDS_FEAT(CPTR_EL2_TAM, FEAT_AMUv1),
-> +	NEEDS_FEAT(CPTR_EL2_TTA, FEAT_TRC_SR),
-> +	NEEDS_FEAT_FLAG(CPTR_EL2_TSM, AS_RES1, FEAT_SME),
-> +	NEEDS_FEAT_FLAG(CPTR_EL2_TZ, AS_RES1, FEAT_SVE),
-> +	FORCE_RES0(CPTR_NVHE_EL2_RES0),
-> +	FORCE_RES1(CPTR_NVHE_EL2_RES1),
-> +};
-> +
-> +static const DECLARE_FEAT_MAP(cptr_el2_desc, CPTR_NVHE_EL2,
-> +			      cptr_el2_feat_map, FEAT_AA64EL2);
-> +
->  static const struct reg_bits_to_feat_map vtcr_el2_feat_map[] = {
->  	NEEDS_FEAT(VTCR_EL2_HDBSS, FEAT_HDBSS),
->  	NEEDS_FEAT(VTCR_EL2_HAFT, FEAT_HAFT),
-> @@ -1446,6 +1473,8 @@ void __init check_feature_map(void)
->  	check_reg_desc(&sctlr_el1_desc);
->  	check_reg_desc(&sctlr_el2_desc);
->  	check_reg_desc(&mdcr_el2_desc);
-> +	check_reg_desc(&vhe_cptr_el2_desc);
-> +	check_reg_desc(&cptr_el2_desc);
->  	check_reg_desc(&vtcr_el2_desc);
->  	check_reg_desc(&ich_hfgrtr_desc);
->  	check_reg_desc(&ich_hfgwtr_desc);
-> @@ -1713,6 +1742,12 @@ struct resx get_reg_fixed_bits(struct kvm *kvm, enum vcpu_sysreg reg)
->  	case ICH_HFGITR_EL2:
->  		resx = compute_reg_resx_bits(kvm, &ich_hfgitr_desc, 0, 0);
->  		break;
-> +	case CPTR_EL2:
-> +		if (kvm_has_feat(kvm, FEAT_E2H0))
-> +			resx = compute_reg_resx_bits(kvm, &cptr_el2_desc, 0, 0);
-> +		else
-> +			resx = compute_reg_resx_bits(kvm, &vhe_cptr_el2_desc, 0, 0);
-> +		break;
->  	default:
->  		WARN_ON_ONCE(1);
->  		resx = (typeof(resx)){};
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28..12c8b81e3f58 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2112,6 +2112,10 @@ int kvm_init_nv_sysregs(struct kvm_vcpu *vcpu)
->  	resx = get_reg_fixed_bits(kvm, MDCR_EL2);
->  	set_sysreg_masks(kvm, MDCR_EL2, resx);
->  
-> +	/* CPTR_EL2 */
-> +	resx = get_reg_fixed_bits(kvm, CPTR_EL2);
-> +	set_sysreg_masks(kvm, CPTR_EL2, resx);
-> +
->  	/* CNTHCTL_EL2 */
->  	resx.res0 = GENMASK(63, 20);
->  	resx.res1 = 0;
-> diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-> index c7d91138a6d4..93cddbd8166f 100644
-> --- a/arch/arm64/kvm/sys_regs.c
-> +++ b/arch/arm64/kvm/sys_regs.c
-> @@ -345,7 +345,8 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
->  			return val;
->  		case CPTR_EL2:
->  			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
-> -				return read_sysreg_el1(SYS_CPACR);
-> +				return kvm_vcpu_apply_reg_masks(
-> +					vcpu, reg, read_sysreg_el1(SYS_CPACR));
+Tested-by: Michał Szczepaniak <m.szczepaniak.000@gmail.com> # Motorola Moto X 2014 (MSM8974PRO-AC)
+Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+---
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 21 ++++++++++++++++-----
+ 1 file changed, 16 insertions(+), 5 deletions(-)
 
-Huh. Splitting lines like this is unreadable. If you find this is too
-long, use an intermediate variable. Something like this:
-
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 205657f4ba0e5..3a76347555897 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -344,10 +344,12 @@ u64 vcpu_read_sys_reg(const struct kvm_vcpu *vcpu, enum vcpu_sysreg reg)
- 			}
- 			return val;
- 		case CPTR_EL2:
--			if (cpus_have_final_cap(ARM64_HAS_NV2P1))
--				return read_sysreg_el1(SYS_CPACR);
--			else
--				return __vcpu_sys_reg(vcpu, reg);
-+			if (cpus_have_final_cap(ARM64_HAS_NV2P1)) {
-+				val = read_sysreg_el1(SYS_CPACR);
-+				return kvm_vcpu_apply_reg_masks(vcpu, reg, val);
-+			}
-+
-+			return __vcpu_sys_reg(vcpu, reg);
- 		default:
- 			WARN_ON_ONCE(1);
- 		}
-
-which I find far mode readable.
-
-Thanks,
-
-	M.
+diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+index 38a4f493d290..61e2695c96a1 100644
+--- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
++++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
+@@ -58,6 +58,7 @@ struct qcom_iommu_dev {
+ 	const struct qcom_iommu_cfg *cfg;
+ 	struct clk_bulk_data clks[CLK_NUM];
+ 	void __iomem		*local_base;
++	void __iomem		*global_base;
+ 	u32			 sec_id;
+ 	u8			 max_asid;
+ 	struct qcom_iommu_ctx	*ctxs[];   /* indexed by asid */
+@@ -793,9 +794,10 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
+ 		ctx->secured_ctx = true;
+ 
+ 	/* clear IRQs before registering fault handler, just in case the
+-	 * boot-loader left us a surprise:
++	 * boot-loader left us a surprise.  Instances with a power domain
++	 * may not be accessible yet; they are reset at first resume.
+ 	 */
+-	if (!ctx->secured_ctx) {
++	if (!ctx->secured_ctx && !qcom_iommu->cfg) {
+ 		ret = pm_runtime_resume_and_get(dev->parent);
+ 		if (ret)
+ 			return ret;
+@@ -888,9 +890,18 @@ static int qcom_iommu_device_probe(struct platform_device *pdev)
+ 
+ 	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
+ 	if (res) {
+-		qcom_iommu->local_base = devm_ioremap_resource(dev, res);
+-		if (IS_ERR(qcom_iommu->local_base))
+-			return PTR_ERR(qcom_iommu->local_base);
++		if (qcom_iommu->cfg) {
++			qcom_iommu->global_base = devm_ioremap_resource(dev, res);
++			if (IS_ERR(qcom_iommu->global_base))
++				return PTR_ERR(qcom_iommu->global_base);
++		} else {
++			qcom_iommu->local_base = devm_ioremap_resource(dev, res);
++			if (IS_ERR(qcom_iommu->local_base))
++				return PTR_ERR(qcom_iommu->local_base);
++		}
++	} else if (qcom_iommu->cfg) {
++		return dev_err_probe(dev, -EINVAL,
++				     "missing global register space\n");
+ 	}
+ 
+ 	clk = devm_clk_get(dev, "iface");
 
 -- 
-Jazz isn't dead. It just smells funny.
+2.47.3
+
 
