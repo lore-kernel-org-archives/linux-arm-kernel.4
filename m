@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D828606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:33:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987F1606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:35:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cF5Mu1BZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMoXF3XZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XmEEx5Qr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5xRPHo3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,56 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9bHDfERf6a+42cAgHfBDIhW1GDc0zpLrcMr5fNk12YE=; b=cF5Mu1BZRW0S0STO6HtTeB/zlA
-	IBaZxnzOoTq93AaWkDsf87YoJGQnXCN+T75M2LpirJD1PgJX1QoW37yoIdfFfrjRXzCH9H6ek6jsr
-	C24hNuUGMX5E41MFb1dQ0MakGzpDPKeT+/i1YuEEgJJIZB9+aSVk3afTLDIZTJoM4peqyh16+rQxP
-	pisky6e0TTc3cM+A3LrS5Uhzc5JFo7dWxMkbwUFL9K/mGCRbVYKXJUYELkXe4pPmaIYxwMW3e7ucq
-	m4m2ejOpDagG5O9PcAd0JNyyauB0k4V8hcLfWLaMYvYnUE/RAmaqrN3WmAOvZ9LPebCMs6D5aCpvB
-	SCzy/Iug==;
+	bh=b0WfRPPN+fYTdB49eDAJ1XnccrtRca+KUw0uN8hof18=; b=XmEEx5QrshCsp1/SYa7ZQhomTS
+	V0nrF+WkG2H+TcfZptyDEJq2gk41A/T/LTizR+xG+LxCTBhNhFkfOXLTZu+jWOshpZlAglKJ9Yq2I
+	E5mH7W4tgNNpleh47kiCv5QotAsUv3cl7G8JKutqDw9VjWwwQubGFdnHf52xDvaqsLcEGm4RITqHV
+	HG/svRWvtv3lGog3/6JdG8Fqcuy5rnw0H9VLgWYHjEZ1FR+kQObQSRXFupT7IezM+mNhrZ50hBkCN
+	AIqxHb6qAV9vUQ8JEPIfjkHdgfo/H32HmO70nmVJ2jXGzAgeV03mGaniK8j3cmdvZSJeA5A3hQIe4
+	9K9tL1GA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Cz-00000005VZl-3eGJ;
-	Sun, 20 Dec 2026 00:55:29 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xf578-00000005UYO-1fuT;
+	Sun, 20 Dec 2026 00:49:26 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Cp-00000005VXX-1JTw
+	id 1xf56z-00000005UWA-2YXG
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 00:55:19 +0000
+	Sun, 20 Dec 2026 00:49:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id C2ED140DA9;
-	Sun, 20 Dec 2026 00:55:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F22A1F000DE;
-	Sun, 20 Dec 2026 00:55:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2243C40E15;
+	Sun, 20 Dec 2026 00:49:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D15B1F000D9;
+	Sun, 20 Dec 2026 00:49:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728118;
-	bh=9bHDfERf6a+42cAgHfBDIhW1GDc0zpLrcMr5fNk12YE=;
+	s=k20260515; t=1797727757;
+	bh=b0WfRPPN+fYTdB49eDAJ1XnccrtRca+KUw0uN8hof18=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=hMoXF3XZm4W2KxH+nmmavdlIjGDA8zh0QLLxebj0CbLgRJqwlrEzy3vCXomHyHhlr
-	 nivr/gxBjK9p6GfNEpfGbBoQ/JCcg/o+CeJ3BnFyENjbqLKZPoT9rVKfkbTToyQ7jB
-	 kNCXY0yUuHPHmMVd0I4IGYQq1QFvg0XaxS+TWUmnKsZv/ln8Pp7jz3BfxjmdvMtb3K
-	 /64HYSU4JcRuAyWZh8wWnNrKZFcDhb5iXTx00rknlKwb4lArEkRHpDdpe8jHHwEkTH
-	 FXFf6Mw2J4zEWTQCwLjpGTGc1sj1eYZdZBZlxbBSTvaa/MMk4fZ3pYdUATSzAV3Ag5
-	 f+X4Vx3SlWJdA==
-Subject: Re: [PATCH net-next v6 03/10] dt-bindings: net: qcom,ethqos: add
- qcom,shikra-ethqos compatible
+	b=l5xRPHo35MWAXhdR1w5FIKMFRyrMvKvuNroARg7GrHe9ALlW4Tzd1F2D0xc5KOkSN
+	 Lgjckgub4lU73/NEBjPUqmWLpIB80wtSx2vmob6V1X7XtD9eOUeWl7VepqSPpH5QNg
+	 PmkkfieOruPxVJA9kgO6UQ/qtdxTfTXqZ0J00FgJlNufJ9l4qVWx0/PrKRml3bZg7t
+	 QCNYO3XCoF/nhZpPeff9NmtkraLXky3rByBx6gvpBhCim040lGw50my3V4jcq05h7h
+	 psAZVeKG1fIrWUPAgFoZolX9Z4zwssMWeiG7gSASzx2u2Xi4XEsf5VUNwAWkUVBQGp
+	 SexU5sfsdH7dw==
+Subject: Re: [PATCH net-next v10 2/4] net: stmmac: Integrate dw25gmac into
+ hwif handling
 From: netdev-bot+sashiko@kernel.org
-To: mohd.anwar@oss.qualcomm.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
- linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
- konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
- joabreu@synopsys.com, maxime.chevallier@bootlin.com,
- mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+To: jitendra.vegiraju@broadcom.com
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, richardcochran@gmail.com, linux@armlinux.org.uk,
+ ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, linux-kernel@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:55:16 +0000
-Message-ID: <179772811690.3147.2054847470034709769@kernel.org>
-In-Reply-To: <20261218-shikra_ethernet-v6-3-c0f7e076b0b3@oss.qualcomm.com>
-References: <20261218-shikra_ethernet-v6-3-c0f7e076b0b3@oss.qualcomm.com>
-X-sashiko-severity: Medium
+ linux-arm-kernel@lists.infradead.org, bcm-kernel-feedback-list@broadcom.com,
+ bpf@vger.kernel.org, horms@kernel.org, florian.fainelli@broadcom.com,
+ quic_abchauha@quicinc.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com
+Date: Sun, 20 Dec 2026 00:49:14 +0000
+Message-ID: <179772775495.3147.14847531777332930099@kernel.org>
+In-Reply-To: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
+X-sashiko-severity: High
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
@@ -85,10 +85,10 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 7 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
+Critical: 0 · High: 2 · Medium: 4 · Low: 1
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -96,189 +96,280 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] The Shikra branch of qcom,ethqos.yaml requires `pcie-tile-axi-
-  noc` (clock index 5) on every qcom,shikra-ethqos node.
-- [Low] In Documentation/devicetree/bindings/net/qcom,ethqos.yaml the
-  patch declares `operating-points-v2` and `opp-table` under the top-…
-- [Low] The commit message says "Shikra's EMAC supports RGMII only".
-- [Low] For EMAC0, the operating-points-v2 description in
-  qcom,ethqos.yaml (lines 86-89) asks for three separate OPP rates:…
+- [High] net: stmmac: dw25gmac_dma_init_tx_chan() sleeps in hardirq
+  stmmac_tx_err()
+- [High] net: stmmac: dw25gmac_dma_init() omits XGMAC_INTM_MODE1 for
+  multi-MSI
+- [Medium] The DW25GMAC hwif entry added by this patch makes
+  dw25gmac_setup() reachable during probe, and that function programs…
+- [Medium] net: stmmac: unlocked concurrent indirect DMA access in
+  dw25gmac
+- [Medium] net: stmmac: dw25gmac_dma_init() ignores dma_cfg->txpbl and
+  rxpbl
+- [Medium] net: stmmac: dw25gmac_dma_init_{tx,rx}_chan() drops timeout
+  before ring setup
+- [Low] The new DW25GMAC entry in stmmac_hw[] (hwif.c) pairs `.vlan =
+  &dwxgmac210_vlan_ops` with `.setup = dw25gmac_setup`.
 
 --
 
-dt-bindings: net: qcom,ethqos: add qcom,shikra-ethqos compatible
+net: stmmac: Integrate dw25gmac into hwif handling
 
-This patch adds the qcom,shikra-ethqos compatible to the qcom,ethqos and
-snps,dwmac bindings. Shikra needs six clocks, including two NOC access
-clocks, plus operating-points-v2 and power-domains, and a new if/else
-block in allOf enforces this. Existing compatibles stay limited to four
-clocks.
+This adds a DW25GMAC entry to the stmmac_hw[] table in hwif.c. It also
+stores the hardware dev_id in priv->dev_id before mac_setup runs, so a
+glue driver can override it for early adopter DW25GMAC IP that doesn't
+report the new dev_id.
 
-> diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
-> index ef520f8105773..3dd2bda1af514 100644
-> --- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
-> +++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> index 8d26b43ab2a6a..f381fdb1e58ae 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
+> @@ -287,6 +287,27 @@ static const struct stmmac_hwif_entry {
+>  		.mmc = &dwxgmac_mmc_ops,
+>  		.est = &dwmac510_est_ops,
+>  		.setup = dwxlgmac2_setup,
+> +	}, {
+> +		.core_type = DWMAC_CORE_XGMAC,
+> +		.min_id = DW25GMAC_CORE_4_00,
+> +		.dev_id = DW25GMAC_ID,
+> +		.regs = {
+> +			.ptp_off = PTP_XGMAC_OFFSET,
+> +			.mmc_off = MMC_XGMAC_OFFSET,
+> +			.est_off = EST_XGMAC_OFFSET,
+> +		},
+> +		.desc = &dwxgmac210_desc_ops,
+> +		.dma = &dw25gmac400_dma_ops,
+> +		.mac = &dwxgmac210_ops,
+> +		.vlan = &dwxgmac210_vlan_ops,
 
-[ ... ]
+[Severity: High]
+With multi-MSI enabled, does dw25gmac_dma_init() need to set the DMA
+interrupt mode the way dwxgmac2_dma_init() does?
 
-> @@ -81,6 +83,14 @@ properties:
->        - const: cpu-mac
->        - const: mac-mem
->  
-> +  operating-points-v2:
-> +    description: |
-> +      For Shikra, the OPP table specifies the rates for the NOC access
-> +      clocks in "stmmaceth", "axi-noc", "pcie-tile-axi-noc" order.
+dwxgmac2_dma_init() has this:
 
-[Severity: Low]
-For EMAC0, this description asks for three separate OPP rates. Can these
-clocks actually run at different rates?
+    if (dma_cfg->multi_msi_en) {
+        value = readl(ioaddr + XGMAC_DMA_MODE);
+        value = u32_replace_bits(value, XGMAC_INTM_MODE1,
+                                 XGMAC_INTM_MASK);
+        writel(value, ioaddr + XGMAC_DMA_MODE);
+    }
 
-In drivers/clk/qcom/gcc-shikra.c, gcc_emac0_axi_clk,
-gcc_emac0_axi_sys_noc_clk and gcc_pcie_tile_axi_sys_noc_clk are all
-branches of gcc_emac0_axi_clk_src. None of them has its own divider, and
-all of them pass rate requests up to the parent:
+dw25gmac_dma_init() never writes XGMAC_DMA_MODE, and
+dw25gmac400_dma_ops reuses dwxgmac2_dma_reset(), so INTM is left at
+its reset value of 0. In that mode every per-channel TX/RX
+completion also asserts the common sbd_intr_o line.
 
-	.name = "gcc_emac0_axi_clk",
-	.parent_hws = (const struct clk_hw*[]) {
-		&gcc_emac0_axi_clk_src.clkr.hw,
-	},
-	.num_parents = 1,
-	.flags = CLK_SET_RATE_PARENT,
+stmmac_main.c sets dma_cfg->multi_msi_en for STMMAC_FLAG_MULTI_MSI_EN,
+and stmmac_request_irq_multi_msi() puts stmmac_mac_interrupt() on
+the common line. That handler only deals with MAC level events, so
+under traffic it is entered for every DMA completion and finds
+nothing to do. That is a lot of spurious interrupts on the datapath
+and undermines the point of the per-queue vectors.
 
-The driver later in the series uses dev_pm_opp_config_clks_simple(),
-which calls clk_set_rate() on each clock in turn. If so, every call
-reprograms the same RCG and the last value wins.
+The BCM8958x glue later in the series sets STMMAC_FLAG_MULTI_MSI_EN,
+so it hits this on every packet.
 
-A DT that gives these three clocks different opp-hz values would pass
-validation. The hardware would then run at a rate other than the one the
-selected OPP, and its required-opps VDD_CX vote, describes.
-
-Should the description state that the three values must match, or
-document the shared parent?
-
-> +
-> +  opp-table:
-> +    type: object
-> +
-
-[ ... ]
-
-> @@ -95,6 +105,32 @@ required:
->    - clock-names
->    - reg-names
->  
-> +allOf:
-> +  - $ref: snps,dwmac.yaml#
-> +
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: qcom,shikra-ethqos
-> +    then:
-> +      properties:
-> +        clocks:
-> +          minItems: 6
-> +        clock-names:
-> +          minItems: 6
+Does DW25GMAC have the INTM field at the same place in
+XGMAC_DMA_MODE? If so, can the same block be added to
+dw25gmac_dma_init()?
 
 [Severity: Medium]
-This makes pcie-tile-axi-noc mandatory on every qcom,shikra-ethqos node.
-Is that right for both EMAC instances?
+If an indirect channel access times out, does the descriptor ring
+base still get programmed?
 
-Shikra seems to have two EMACs, each with its own AXI RCG
-(gcc_emac0_axi_clk_src and gcc_emac1_axi_clk_src) and its own GDSC.
-There is only one PCIe-tile NOC branch, though, and its parent is EMAC0's
-RCG:
+dw25gmac_dma_init_tx_chan() and dw25gmac_dma_init_rx_chan() return
+void. Each does four rd_dma_ch_ind()/wr_dma_ch_ind() calls and
+returns early on any error, for example:
 
-drivers/clk/qcom/gcc-shikra.c:
-	.name = "gcc_pcie_tile_axi_sys_noc_clk",
-	.parent_hws = (const struct clk_hw*[]) {
-		&gcc_emac0_axi_clk_src.clkr.hw,
-	},
-	.num_parents = 1,
-	.flags = CLK_SET_RATE_PARENT,
+    ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
+    if (ret)
+        return;
 
-The commit message says:
+That skips the XGMAC_DMA_CH_TxDESC_HADDR/LADDR(chan) writes, or the
+RxDESC ones, at the end of the function, and the caller can't tell.
+stmmac_init_dma_engine(), stmmac_enable_rx_queue(),
+stmmac_enable_tx_queue(), stmmac_xdp_open() and stmmac_tx_err() all
+go on to set the tail pointer and start DMA.
 
-  The three clocks under the EMAC RCG gate DMA NOC access.
+After a DMA reset, the channel is left with the reset value of the
+descriptor base, presumably 0, and DMA is started on it. The AF_XDP
+pool path is worse. stmmac_disable_tx_queue() frees the old ring and
+stmmac_enable_tx_queue() allocates a new one before calling
+stmmac_init_tx_chan(). On a timeout the hardware still points at the
+freed coherent ring when stmmac_start_tx_dma() runs, and the RX side
+has the same problem.
 
-Does that hold for EMAC1? Its stmmaceth and axi-noc clocks come from
-gcc_emac1_axi_clk_src, but pcie-tile-axi-noc comes from EMAC0's RCG.
+This only happens on an indirect access timeout, but when it does the
+result is DMA into memory the driver no longer owns. Should the
+descriptor base writes happen regardless of the indirect accesses
+failing, or should the failure be propagated, which would mean
+changing init_tx_chan/init_rx_chan to return int?
 
-In "net: stmmac: qcom-ethqos: add Shikra EMAC support", every instance
-registers stmmaceth, axi-noc and pcie-tile-axi-noc through
-dev_pm_opp_config_clks_simple(). An OPP set on EMAC1 would then go
-through:
+[Severity: Medium]
+This entry activates dw25gmac_dma_init(). Should it honour
+dma_cfg->txpbl and dma_cfg->rxpbl?
 
-ethqos_clks_config(true)
-  qcom_ethqos_set_opp()
-    dev_pm_opp_set_opp()
-      clk_set_rate() on pcie-tile-axi-noc
-        -> gcc_emac0_axi_clk_src reprogrammed
+dw25gmac_dma_init() programs dma_cfg->pbl into both burst fields:
 
-If the two OPP tables give different rates, could EMAC1 probing or
-resuming retune EMAC0's AXI/NOC RCG while EMAC0 DMA is running?
+    value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
+    ...
+    value |= FIELD_PREP(XXVGMAC_RXPBL, dma_cfg->pbl);
 
-The binding has no per-instance way to describe this shared parent. I
-could not tell from the tree whether EMAC1 needs the PCIe-tile path at
-all.
+struct stmmac_dma_cfg in include/linux/stmmac.h documents txpbl and
+rxpbl as separate limits, with pbl substituted only when they are
+zero. The other DMA backends follow that, for example
+dwxgmac2_dma_init_rx_chan() and dwxgmac2_dma_init_tx_chan() use
+rxpbl ?: pbl and txpbl ?: pbl.
 
-> +          contains:
-> +            const: rgmii
+stmmac_platform.c parses snps,txpbl and snps,rxpbl from DT into those
+fields, and defaults pbl to DEFAULT_DMA_PBL when snps,pbl is absent.
+A DW25GMAC described in DT with snps,txpbl or snps,rxpbl silently
+gets pbl in both directions instead. A glue driver that sets only
+txpbl and rxpbl and leaves pbl at 0 gets a burst limit of 0.
+
+It also no longer matches stmmac_set_gso_features(), which decides
+TSO eligibility from dma_cfg->txpbl ?: dma_cfg->pbl being at least 4
+and assumes that is what the hardware was programmed with.
+
+The BCM8958x glue later in the series only sets pbl, so it is not
+affected.
+
+Can dw25gmac_dma_init() use dma_cfg->txpbl ?: dma_cfg->pbl and
+dma_cfg->rxpbl ?: dma_cfg->pbl like the other backends?
+
+[Severity: Medium]
+With this entry, is anything serializing access to the indirect
+channel registers?
+
+rd_dma_ch_ind() and wr_dma_ch_ind() in dw25gmac.c each do a
+multi-step sequence on the single device-wide pair
+XXVGMAC_DMA_CH_IND_CONTROL and XXVGMAC_DMA_CH_IND_DATA: write DATA
+(for a write), write CONTROL with the mode and channel, poll for
+XXVGMAC_OB to clear, then read DATA (for a read). No lock is held.
+
+dw25gmac_dma_init_tx_chan() and dw25gmac_dma_init_rx_chan() use
+them, and both can run concurrently at runtime:
+
+- With STMMAC_FLAG_MULTI_MSI_EN, stmmac_msi_intr_tx() is a separate
+  IRQ per TX channel. Two channels taking tx_hard_error at the same
+  time run stmmac_tx_err() -> stmmac_init_tx_chan() on two CPUs.
+
+- stmmac_xdp_enable_pool() and stmmac_xdp_disable_pool() only stop
+  the target queue, then call stmmac_enable_rx_queue() and
+  stmmac_enable_tx_queue() in process context. A TX hard error IRQ on
+  another queue can run stmmac_tx_err() in the middle of that, on
+  another CPU or by interrupting the same one.
+
+If two sequences interleave, one side's CONTROL or DATA write lands
+inside the other's transaction. The descriptor cache size, prefetch
+threshold or TC mapping gets programmed into the wrong channel, or a
+read returns another channel's value. Nothing reports it.
+
+Since one of the callers is a hardirq handler, this seems to need an
+IRQ-safe spinlock around each indirect transaction, which also means
+the poll inside has to be the atomic variant. Is there a reason it is
+safe as is, or would you add a lock for the indirect pair?
+
+[Severity: High]
+With this entry, the TX error recovery path can now reach
+dw25gmac_dma_init_tx_chan(). Doesn't that run in hardirq context?
+
+dwxgmac2_dma_interrupt() returns tx_hard_error on XGMAC_TPS or
+XGMAC_FBE. stmmac_interrupt() (through stmmac_dma_interrupt()) and
+stmmac_msi_intr_tx() both handle that by calling stmmac_tx_err()
+directly from the IRQ handler. stmmac_tx_err() then calls
+stmmac_init_tx_chan(), which is dw25gmac_dma_init_tx_chan() for this
+entry.
+
+dw25gmac_dma_init_tx_chan() does four indirect accesses through
+rd_dma_ch_ind() and wr_dma_ch_ind() in dw25gmac.c. Both helpers poll
+with a sleeping poll:
+
+    ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL,
+                             reg_val, !(reg_val & XXVGMAC_OB),
+                             100, 10000);
+
+The non-zero sleep_us makes poll_timeout_us() call might_sleep_if(),
+and usleep_range() whenever XXVGMAC_OB is still set on the first read.
+On a DW25GMAC, any TX hard error then sleeps in hardirq. That is a
+scheduling while atomic bug, and CONFIG_DEBUG_ATOMIC_SLEEP will warn
+even when the first read succeeds.
+
+Can these helpers use readl_poll_timeout_atomic()? Or is the indirect
+access slow enough that the recovery needs to be deferred out of the
+IRQ handler for this core?
 
 [Severity: Low]
-The commit message says "Shikra's EMAC supports RGMII only", and this
-contains: const: rgmii is how the binding enforces it, by ruling out
-"phyaux". Other in-tree hardware descriptions seem to disagree.
-Documentation/devicetree/bindings/clock/qcom,shikra-gcc.yaml lists these
-GCC inputs:
+This entry uses dwxgmac210_vlan_ops, which has the hardware tag filter
+callbacks. Should dw25gmac_setup() also set mac->num_vlan?
 
-      - description: EMAC0 sgmiiphy mac rclk source
-      - description: EMAC0 sgmiiphy mac tclk source
-      - description: EMAC1 sgmiiphy mac rclk source
-      - description: EMAC1 sgmiiphy mac tclk source
+dwxgmac2_setup() in dwxgmac2_core.c does this:
 
-gcc-shikra.c also implements gcc_emac{0,1}_cc_sgmiiphy_{rx,tx}_clk
-phy-mux clocks and gcc_emac{0,1}_phy_aux_clk. That is the same layout
-sa8775p uses for SGMII ethqos with "phyaux" and phys = <&serdes>.
+    mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
 
-If the silicon can do SGMII, does this exclude a valid phyaux/SerDes
-configuration?
+dw25gmac_setup() has no such call. num_vlan therefore stays 0 from
+devm_kzalloc_obj() in stmmac_hwif_init().
 
-If it really is RGMII-only, the Shikra branch still accepts phys,
-phy-names = "serdes" and any phy-mode. Should those be constrained too?
+stmmac_vlan_rx_add_vid(), stmmac_vlan_rx_kill_vid() and
+stmmac_vlan_restore() in stmmac_main.c all gate the perfect filter path
+on this field:
 
-> +      required:
-> +        - operating-points-v2
-> +        - power-domains
-> +    else:
-> +      properties:
-> +        clocks:
-> +          maxItems: 4
-> +        clock-names:
-> +          maxItems: 4
+    if (priv->hw->num_vlan) {
+        ret = stmmac_add_hw_vlan_rx_fltr(priv, ndev, priv->hw, proto, vid);
 
-[Severity: Low]
-operating-points-v2 and opp-table are added under the top-level
-properties, so every compatible now accepts them. Only the description
-text limits them to Shikra.
+Take a DW25GMAC probed through this entry with no plat->mac_setup. Its
+VLAN tag filter table is never programmed, and filtering falls back to
+the hash filter only.
 
-Before this patch, unevaluatedProperties: false rejected both properties
-on every ethqos compatible, and snps,dwmac.yaml does not define them.
+The BCM8958x glue later in the series sets mac->num_vlan = BRCM_MAX_VLANS
+itself, so it doesn't hit this. Other DW25GMAC integrations that use the
+generic setup path would.
 
-This else branch only caps clocks and clock-names. Should it also set
-operating-points-v2: false and opp-table: false? Otherwise qcs404,
-qcs615, sa8775p, qcs8300, sc8280xp and sm8150 nodes with an OPP table
-pass dtbs_check.
+> +		.hwtimestamp = &stmmac_ptp,
+> +		.ptp = &stmmac_ptp_clock_ops,
+> +		.mode = NULL,
+> +		.tc = &dwmac510_tc_ops,
+> +		.mmc = &dwxgmac_mmc_ops,
+> +		.est = &dwmac510_est_ops,
+> +		.setup = dw25gmac_setup,
 
-The commit message says existing compatibles "retain their four-clock
-layout", but it does not mention this loosening.
+[Severity: Medium]
+With this entry, probe can now reach dw25gmac_setup(). Will a 25G link
+then be programmed as 10G?
 
-> +
->  unevaluatedProperties: false
+dw25gmac_setup() in dwxgmac2_core.c puts the 25G encoding in the xgmii
+field:
+
+    mac->link.xgmii.speed25000 = XGMAC_CONFIG_SS_25000;
+
+The only reader of a 25G speed value is stmmac_mac_link_up() in
+stmmac_main.c, and it reads the xlgmii field:
+
+    case SPEED_25000:
+        ctrl |= priv->hw->link.xlgmii.speed25000;
+        break;
+
+For DW25GMAC, link.xlgmii.speed25000 is never set, so it stays 0.
+link.caps includes MAC_25000FD, so phylink can resolve SPEED_25000, for
+example on 25GBASE-R. stmmac_mac_link_up() then clears the SS bits and
+writes back 0, which is XGMAC_CONFIG_SS_10000. The MAC runs at 10G while
+the link is at 25G, and no warning is printed.
+
+The in-series BCM8958x glue uses mac_setup and limits the link to 10G,
+so it avoids this. A platform with a real 25G DW25GMAC on this generic
+path would hit it.
+
+Should dw25gmac_setup() set link.xlgmii.speed25000 instead? The other
+option is for stmmac_mac_link_up() to pick the field based on the
+interface.
+
+> +		.quirks = NULL,
+>  	},
+>  };
+
+[ ... ]
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218015600.162555-1-jitendra.vegiraju%40broadcom.com
 
