@@ -2,71 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0894606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:58:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D76AB606A325
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 08:44:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lpPiNkj/;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=T7tICZhs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gveG4h1P;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TzqyYDMS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+Umkt+daQDdy97sLHDu+pquXuRSQqG+0Fs4BcEG/3ro=; b=lpPiNkj/aLIaIH
-	maMxoqpoTQU4U33vu6aA5aqFx6E47kgsjr1MUA1cGb/dCCdT9xWDz9YXY8tx1OpZRgPZBIknthCok
-	jhPebCF03wbrfajgXPxkd2i9chwYd8FV74DgSZ1DSTG3/ZU7Z+rNOT5tJ0y7lu4nKHTHYc6i26iMJ
-	19gVkwpJ/I1LHjfUs7/z5TA28PU8DTJjq0BAyJYANIKQOjDU+OaSWHrzqCVl7TxfSY1G70TaOIu8F
-	v8TbbAgxAxTTDrcMA7j8qUrrTu/di9nOIRq7D+GJVM+oHjgs3ysAU3SruUtJq2oTJo+nn7H57D6U3
-	HZvLbfyidtgL+G7CEieQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=; b=gveG4h1P4yLfW5LqWXUEn3Mzgr
+	/zW+jzO/apdbtiGGJg+DIIrh+vlNs3o5KQyKdGB37216WierBq7gigFEe8GofDWW3ywm6mWcV+IXG
+	qdIZ0fJFbzrr5pfaJ5t+ho3H/JGlgN7yHe0Y8oQYlb47C5uPutZu57j7RCOZcwSdq5L+9xKM4vWSY
+	cirPA1AF428yjOD/JeFawgpnzPuU/t6CaGCCrzxcB5qryUESXo7GROg/CzpKUreSYCJ2FYMhhZmmP
+	yqzuUXm3FL+V9lbId5nDDk+rrIzMeM0PSf5F/OejBDam3PzdB7TlYN4mBYqETSkUIiGd9TsRSwzSh
+	9oqL+6eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBoB-00000005q4A-3AEC;
-	Sun, 20 Dec 2026 07:58:19 +0000
-Received: from mail-m16023653153.xmail.ntesmail.com ([160.236.53.153])
+	id 1xfCWw-00000005sLE-2HXX;
+	Sun, 20 Dec 2026 08:44:34 +0000
+Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBo7-00000005q3d-2PDZ;
-	Sun, 20 Dec 2026 07:58:17 +0000
-Received: from [172.16.12.90] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 718f9a55a;
-	Sun, 20 Dec 2026 15:58:11 +0800 (GMT+08:00)
-Message-ID: <e7cb57d0-08c7-4d54-a31c-866340b7a774@rock-chips.com>
-Date: Sun, 20 Dec 2026 15:58:08 +0800
+	id 1xfCWt-00000005sKL-1FWy
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 20 Dec 2026 08:44:32 +0000
+Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4ecbcb9b17fso1929562f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 00:44:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797756269; x=1798361069; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
+        b=TzqyYDMSiNPcazz5lQFhDzQ2K9mPiAmPWv9NbsysvshwxSxbaLIi+F8xOqm5Z/H2jS
+         JzydlhWiZGoLb2FnoQFOX/0N18Ynw/uXaPeIgqZ5ffj1ITnnBtCQ/ttul6bAhTKNOwGe
+         FDWt26meYrbRyGa0KZnRjL43pIXPjhaPQoY7O0CUhTOoGkm5+pTyFOxpxSXiqj3s0lsK
+         tfD2VaOCaYgZ5Ko6Mo0CkWP9tl9UOKspyi7KplUOebmSTiGLEQyMfZKeKJxR8omW6rHf
+         rPLU5ZGUPYVV0cMs6gHaEbBh+DTFRQwpmiYihDqfj72IFz4MxMgbmIk8Yf0yToHH1ypm
+         kIlA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797756269; x=1798361069;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=qQ8zicxcHUP/y5mj47DQVJmDBMGT2ja4fqzcEt0uTFE=;
+        b=SLyxZMcQwSVlVJfll3dAKmi3cUFU407z7Vt3aYYjOFLungybHXdGFbq3gs725HPbAs
+         yHqoKOJp9hvWTCH2hsgVl4HYIopQ6klqf6oG3vKT/TYbtFm2WAx4nbtQyeQJDMIF0IoY
+         GAZSioPD4wK1epMEsagyy3Zud8xwgD1+cg3CjDfiwWdGW9VQ3SQ2vHP8Egh4K1twmhBh
+         6Af8YZZd2tQlnM6ChHmZ4w+ZMwPkCSWaZr6ugFwldkoecoSLbvS2wbTkmxMTOaPtqtwJ
+         ch+1akKVs9xgk2aNogx8llJfnywndnSBAY2Sq5YFW9658ygvK4TGZiLwz5dd34wF5/ct
+         IKjA==
+X-Forwarded-Encrypted: i=1; AL+hErEMcRrAH4eygxSIKvlrUWa73cgrZTyzZcMrj6zhKijv7H8XzdpwJkvdL1sHBcixhSAnFNjuThnXZBoUO8xNhOiO@lists.infradead.org
+X-Gm-Message-State: AB4q+uETvsbBvQwdFRBBdahnfqQMp5ZmUYR4akJESP8KyQbnVw7Js3p1
+	jtab7IxHW5h+XYwkqSPv4yDhwZJ8f03rSjE8rLFMTfgp7QK/kWKTdVbP
+X-Gm-Gg: AZFdTZcUHihtOtUEt1TLjy3hPDQgK66fRgNZM5Yrg7WhVIKhAD5Cvf7Th2jfXzaLg4+
+	d30lOR3M5T9+s/2RjKY4joWXjEm/QEFAc8t2lp0qKgoyGb4DUKawNU5hEN+0CpPZOG961vvGrd0
+	j0/romz+mvbyQff/t+J8SzGcRGMUbgewhTvbZ8uxWKEGDPlmOfmcd2eZ61E/aSNfN8SCUPHiovd
+	Issy0Dbg1i8sCKKSmLuwtW0G/AefZuuoMmXnyD5ZSo7YxhR0WiFT5vb7QGJXT5YauqIgxIa5kf4
+	zKbVvZq9m+Bi8wkPrtQKTKoMf0zNEJW4qWuq9p8RHWCzW35N42WD5KZu3tmuTp70JgMpBgDpA0f
+	keqR9yZY55n7UznPC5eSAuMI5uvbjddE9beELcaCGZ9hHowYSPmOjOg+TZwv/NM38p3mzV2BInu
+	4bVtzA2GFbBLDkrU+jjq/uuDciZGFzRn5n9RHQ9q9thz8x/thX80hoWXeSuzFdPJYEf1jahrny0
+	YL++xDwB48FnyN5F3hisamPJ8eTXaBKyosoK33y7/PUfJFGBYt5Y7znJRLR4ffYDEoeBEjWnzNv
+	qwjc9sI0mz78HHk0Rr8CJjELJ/CBNsBmWLpKSVAFGRKqfF4DDVlN0fANmKQCFTz7TqDZNnKF
+X-Received: by 2002:a05:6000:4a0a:b0:4ed:ae18:d4c3 with SMTP id ffacd0b85a97d-4eee4625afemr6436921f8f.43.1797756268674;
+        Sun, 20 Dec 2026 00:44:28 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef902c4529sm4703466f8f.28.2026.12.20.00.44.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 00:44:28 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Marc Kleine-Budde <mkl@pengutronix.de>,
+	Vincent Mailhol <mailhol@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	linux-can@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH can-next v2 0/2] can: sun4i_can: add system suspend and resume
+Date: Sun, 20 Dec 2026 09:44:24 +0100
+Message-ID: <20261220084426.3333841-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
-To: Alexey Charkov <alchark@flipper.net>, Chaoyi Chen <kernel@airkyi.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
- <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
- Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
- <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
- <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa292754e1b03a7kunm4c35cdd82f0576
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSBlNVkpKQ00aSxkdGhlLT1YVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=T7tICZhsEd6fFZJ5iI4XPlvbBaW9T5oLawgC41SrQkXnw+DBt4MX7XdNFYsWQZH0y+P4hJH0iI7lgpqH5kizERZg+PEQjAR919Bw079+23FcXouk3BkSYnV5eiZoEjfAUkkCXy11N9hfe0YaKIEMTnP9QkVwC9MnEwXbUueARxs=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=+Umkt+daQDdy97sLHDu+pquXuRSQqG+0Fs4BcEG/3ro=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_235816_355701_14100D52 
-X-CRM114-Status: GOOD (  23.53  )
+X-CRM114-CacheID: sfid-20261220_004431_427452_31FBD8C6 
+X-CRM114-Status: UNSURE (   8.42  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,119 +104,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Alexey,
+The sun4i_can driver has no PM callbacks. This series adds system
+suspend and resume.
 
-On 12/20/2026 12:44 PM, Alexey Charkov wrote:
-> Hi Chaoyi,
-> 
-> On Sat, Dec 19, 2026 at 11:34 AM Chaoyi Chen <kernel@airkyi.com> wrote:
->>
->> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>
->> HDMI and DP generally require an accurate pixel clock, otherwise it
->> may cause display glitches.
->>
->> Let's check it in vop2_crtc_atomic_check().
->>
->> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->> ---
->> Changes in v2:
->> - Relax the frequency tolerance to 0.5%(Alexey).
->> - Try to get real frequency of dclk(sashiko).
->> - Use drm_dbg() instead of drm_warn()(sashiko).
->> ---
->>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++++++++
->>  1 file changed, 59 insertions(+)
->>
->> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->> index c7e68981707d..75389b190af5 100644
->> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->> @@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
->>         return 0;
->>  }
->>
->> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
->> +                                      struct drm_crtc *crtc,
->> +                                      struct drm_atomic_commit *state,
->> +                                      struct drm_crtc_state *crtc_state)
->> +{
->> +       struct vop2 *vop2 = vp->vop2;
->> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
->> +       struct drm_encoder *encoder;
->> +       long request_rate = 0, round_rate;
->> +
->> +       if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_state))
->> +               return 0;
->> +
->> +       if (vcstate->output_type != DRM_MODE_CONNECTOR_HDMIA &&
->> +           vcstate->output_type != DRM_MODE_CONNECTOR_DisplayPort)
->> +               return 0;
-> 
-> Does the same logic apply to eDP, too, especially given that it can
-> drive a regular DP connector via an onboard adapter, as I believe some
-> Cherry carrier board does?
->
+Patch 1 exports can_flush_echo_skb(). The driver uses it to drop the
+frame still waiting in its TX buffer, and to count it.
 
-Yes, that could be the case. @Damon may know more details.
+Patch 2 adds the callbacks.
 
->> +       /*
->> +        * When the HDMI PLL is available, we assumed that any frequencies can be obtained.
->> +        * Otherwise, use the system CRU and check if the frequency is available.
->> +        */
->> +       if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
-> 
-> Can we also check the link type, so that the logic doesn't break once
-> FRL is introduced, which uses the PHY PLL for the link clock instead
-> of the pixel clock?
-> 
+Changes v1 -> v2:
+- new patch 1: export can_flush_echo_skb() [Marc Kleine-Budde]
+- patch 2: fix the races found by the Sashiko review
+- patch 2: keep the bus-off state across a suspend
 
-I've considered this problem. Maybe we could add some logic in
-vop2_hdmi_phy_get_parent(). But this may involve some details,
-so I think it would be better to revisit this when we add FRL support.
+Angelo Compagnucci (2):
+  can: dev: export can_flush_echo_skb()
+  can: sun4i_can: add system suspend and resume
 
->> +               struct clk *pll_hdmiphy;
->> +
->> +               pll_hdmiphy = vop2_hdmi_phy_get_parent(vop2, crtc, state, crtc_state);
->> +               if (pll_hdmiphy)
->> +                       return 0;
->> +       }
->> +
->> +       drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder_mask) {
->> +               struct rockchip_encoder *rkencoder = to_rockchip_encoder(encoder);
->> +
->> +               request_rate = vop2->ops->get_dclk_rate(vp, rkencoder->crtc_endpoint_id,
->> +                                                       crtc_state);
->> +       }
->> +
->> +       if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
->> +               request_rate *= 2;
->> +
->> +       if (!request_rate)
->> +               return -EINVAL;
->> +
->> +       round_rate = clk_round_rate(vp->dclk, request_rate);
->> +       if (round_rate < 0)
->> +               return -EINVAL;
->> +       if (abs(round_rate - request_rate) > request_rate / 200) {
-> 
-> Can this truncating division misfire for any non-round rates? It's
-> perhaps unlikely, but swapping the expression around to make the 200 a
-> multiplier instead of a divisor might be good regardless, given that
-> this only runs on AArch64 and thus won't overflow the long type.
-> 
-
-It makes sense. Multiplier is also faster than divisor.
+ drivers/net/can/dev/skb.c   |  1 +
+ drivers/net/can/sun4i_can.c | 73 +++++++++++++++++++++++++++++++++++++
+ 2 files changed, 74 insertions(+)
 
 -- 
-Best, 
-Chaoyi
+2.53.0
+
 
