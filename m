@@ -2,68 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A0C606A338
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:41:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A85F606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:42:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZI3ZA8d8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L97LjiSe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LLVFxXQM;
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=QKQ74voi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=m9etsPeDD4JV6600f6Qm0LVfG+qdZDnLaSGTSCZsqKE=; b=ZI3ZA8d8VqSUQD
-	iuHzYO2S1u7ThHlTAKMu0AOrIrl9RqsbO4Z4lSh0C0cnqnBadtIVcsjsdcJql9p/ZHix5p4rRNP2q
-	/0WtJ4tMbnlQzkKhDoQfwD4lDnNLM3Hw9WLIPwhFg4biiF1NoxQgm+lS+K6TSeK+aMIXwxaBa0hDM
-	4HFxfKeBJpymzqy7SmhYkRwkvT36daQe8JSUuNtJTz26qaP8kiO8aJt+1ohndW49SkwkDY5EaYKyk
-	1OuHFeQWSFS6eeUUq1nxLmJVmonoae+euNEPLFR/4lqlgu4mysuraHj9lj12gflvU+Qs2Nm5445mQ
-	lG9m6iBbzjhYddXuhpMw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=; b=LLVFxXQMVIWujk8ha9GfLNxtLm
+	FA8UIPpS9blwIl1EiQw4T94BsZgLm2JDvS8Ns8lxEio6kpeziylhOew5skHiiwv9HmFJXiRa9TugZ
+	EuB5ogO+aDuEvuM/lcvpBmTgsuhCnXvZZIrjjiI2AICyLVb+x6bKWXrlqx9eGYnf8cS454hGyz0hs
+	DA01WZ4p3NBLfowHQ0ocQKZqCWGAGCK3ortyU2mVhB6XcfTDXR50cG5sYq5x8dofGJTPEhyae1wUV
+	dPKpj3on3R124bb7epZc6/z+9rxUtrhOaKY/UnOdf/WORr7Uj5rNXNd3fmgq+U8jc8OequIpvFl+w
+	Js7tR/Kw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5v8-00000005ZsS-3Jn6;
-	Sun, 20 Dec 2026 01:41:07 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xf5wA-00000005a3P-3BhZ;
+	Sun, 20 Dec 2026 01:42:10 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5v6-00000005ZsA-33Mz
+	id 1xf5w6-00000005a1i-3T0U
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 01:41:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1EF63414DC;
-	Sun, 20 Dec 2026 01:41:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 009F71F000D9;
-	Sun, 20 Dec 2026 01:41:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797730864;
-	bh=m9etsPeDD4JV6600f6Qm0LVfG+qdZDnLaSGTSCZsqKE=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=L97LjiSewj+fJB+67eIKo9wjPfYXLPL6HwDyJtEaSQ9ZMjbeXNBdVtDHGyfepYNNf
-	 H1eEP8i2+yCW/sSER2KezsY5KQseNuWkC4mTTbzjNqgrHidx8F7aDLcEwHo+VKsUmr
-	 wBuj9rlbOWwJpy9KRRDvamsKRNCgmcXnWNHqBntK5zxmM4sLBcTX1udTaTtIwUt7bQ
-	 tFIp8AOs8vTVJ16v3xsXoiOeeFrTTr8tHLgBriVbf+PO+Q/tNznIBiMc2tvlYJ8kSs
-	 LNl82Hoh0w4pOdLRMCMv03uoCnbEw9skpt9qKH2OA5V6ZdF38y/CmvXki+Flyp7wu8
-	 qLurCcXUK9HGA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id E9DA739D5FDB;
-	Sun, 20 Dec 2026 01:41:03 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	Sun, 20 Dec 2026 01:42:09 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 0DC9F2016D9;
+	Sun, 20 Dec 2026 02:41:55 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797730915;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
+	b=QKQ74voic0ld49BIqjmttpYP1kqpVCyMJ/tLQ8WoiImKCQ8AXQX9iaFfXPOLveoqvlVkS5
+	jOGCuUwB9Omnv8g9dYZWUZhHf+y5/AYHlZy1FdTtY8GH6BTJ73TxXZgz3saEp6kRpTKfD2
+	D1sM2ALrq+UxqoB+slKrDDiljfeo+cvrkWQDxx6lnZ7BUH6wsM+Kaz/q1gawUaHvNzAK29
+	ARXIEVbX0MbGHigexfaHKl1K8xibMnO0FUIiGlD7dWjiznHsQlw7TRNBmylb+Pz2LSvMFH
+	H5RnxlljSY6jlyUE0RZEnbz3RugMH+y7MnSzH5Cq9A0QPpwtA8Ncd5+ZTqEajg==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797730915; a=rsa-sha256;
+	cv=none;
+	b=AtqdlSh4kOjM3UColV9dADWf1Bj91zFHFC0hRo/oN+WEuR7/qRm65jB3CbuqRbIMj8Yq6v
+	o6k2xv7VcLLgPrsN1oeMpwgFiYl3sRXEWJfBdm2YutghNm06wAfk+PRpDhqcUwGcN01moe
+	S/52OJyFdbT2YZkRB4mRjzDjSjCgZapVrM4R8/biL3e7lW5aXD37TUrzU9ofBEVMcIAhjq
+	fJqC5u26LAQEAo7+fBOOMnxxiJ4OO+Br23T/PSxWyPNZ48dzsCxTOE9U9hroTjdBFQYph6
+	6AiGBsLsHX5Bb/QXbQ74lhSwi3Gnpq/Nh3Wlscznmu7Lkfny4D/uT886DihLcA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797730915;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=4L0rDuQAfHi5K7zNxM3stHUEL4Urm/XlpLvRLw3JjwM=;
+	b=SY8/xCQG+sdkzCNw6yQm4H++UJKKKDYBa9m1srP710/RwVNwmvPN21Zkes++qAqM7fSAO+
+	m6AN4gDCTMLKxMVg3ZZMqmOcgt4QpMyFFF+A4rCKxov/Y1FBsDDcv4U4XHUN1MRc09RirR
+	SCW4PCAcVo2eDB1Qgq5zqvsZVUQqhz1PHkg/InQTmMWW1fZG8fzOye9RRDWabfAixrC/Y7
+	jSFYEg/st2K3fxbyNrkL9mjqsPK3ZexptOJW+/VBTgDRGC4MswVQ36b6iRCNiE0yEVZFp2
+	HiNQEaXniXJ6TUQEpMO07uGylayr2JFKWfdumuDUhc5qVjxnuFBnNOPhuzfeDg==
+Date: Sun, 20 Dec 2026 02:41:54 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Cc: Vincent Mailhol <mailhol@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, linux-can@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+Message-ID: <20261220-horned-durable-cassowary-58b049-mkl@pengutronix.de>
+References: <20261219171547.1341911-1-angelo.compagnucci@gmail.com>
+ <20261219-satisfied-wolf-of-popularity-9b3b94-mkl@pengutronix.de>
+ <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v3 00/10] net: sparx5: track FIB entries and trap
- them to the CPU
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179773086253.2565756.12763807255141576253.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 01:41:02 +0000
-References: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-In-Reply-To: <20261215-sparx5-l3-fib-tracking-v3-0-5f6325333bea@microchip.com>
-To: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard_=3Cjensemil=2Eschulzostergaard=40?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?microchip=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: Steen.Hegelund@microchip.com, daniel.machon@microchip.com,
- UNGLinuxDriver@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
- horatiu.vultur@microchip.com, linux-arm-kernel@lists.infradead.org,
- netdev@vger.kernel.org
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="hk572u37u6226bnh"
+Content-Disposition: inline
+In-Reply-To: <20261219173924.1383605-1-angelo.compagnucci@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_174207_192823_259E76FF 
+X-CRM114-Status: GOOD (  25.29  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,54 +96,85 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
 
-This series was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
+--hk572u37u6226bnh
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH can-next] can: sun4i_can: add system suspend and resume
+MIME-Version: 1.0
 
-On Tue, 15 Dec 2026 10:10:01 +0100 you wrote:
-> This is the second series adding L3 unicast routing offload for IPv4 and
-> IPv6 to Sparx5 and LAN969x. This series adds the LPM VCAP, tracks every
-> route of the main and local tables, and gives each one an LPM rule that
-> traps to the CPU. The kernel still routes every frame, but the hardware
-> now holds a rule for every prefix it has room for, which the later
-> series turn into forwarding rules.
-> 
-> [...]
+On 19.12.2026 18:39:24, Angelo Compagnucci wrote:
+> On 19.12.2026 18:23, Marc Kleine-Budde wrote:
+> > Can you tell us, how you've tested the patch?
+>
+> On an Allwinner T113-S3 board, with a USBtin (MCP2515) on a PC as the
+> other node, at 500 kbit/s. The kernel is v7.4-rc7 with this patch. The
+> board only has s2idle, and the SoC RTC alarm wakes it after 8 s.
+>
+> - Frames in both directions before and after resume. After resume the
+>   controller is ERROR-ACTIVE with both error counters at 0.
+> - I wrote 0 to the interrupt enable register before suspend. After
+>   resume it reads 0x7f, so resume ran sun4i_can_start().
+> - A frame sent by the PC while the board sleeps is received after
+>   resume: the PC retransmits it until the controller ACKs it again.
+> - With the interface down, suspend and resume leave it down, and it
+>   comes up and works afterwards.
+> - Suspend and resume also work with a flooded bus (about 1900 frames/s
+>   and 120 errors/s, from a missing termination).
+>
+> I didn't test suspend with a frame waiting in the TX buffer.
+>
+> >> +	/* A frame still in the TX buffer is lost */
+> >> +	can_free_echo_skb(dev, 0, NULL);
+> >
+> > Can you use can_flush_echo_skb()?
+>
+> Yes, it fits better: it also counts the frame as dropped. It isn't
+> exported, though: only the CAN core uses it. Is it OK to export it in
+> a first patch, and use it here?
 
-Here is the summary with links:
-  - [net-next,v3,01/10] net: microchip: vcap: fix rule move for rules of coprime size
-    https://git.kernel.org/netdev/net-next/c/5892225f6325
-  - [net-next,v3,02/10] net: microchip: vcap: rate limit the messages of a full VCAP
-    https://git.kernel.org/netdev/net-next/c/c421884d2f12
-  - [net-next,v3,03/10] net: microchip: vcap: index rule ids with an xarray
-    https://git.kernel.org/netdev/net-next/c/dabb04455037
-  - [net-next,v3,04/10] net: microchip: vcap: add lpm vcap to autogen vcap api
-    https://git.kernel.org/netdev/net-next/c/b695c91c45d1
-  - [net-next,v3,05/10] net: microchip: vcap: make vcap actionset decoding type_id aware
-    https://git.kernel.org/netdev/net-next/c/9e6bfdebd5ac
-  - [net-next,v3,06/10] net: microchip: vcap: add vcap_val_add_rule() and LPM debugfs output
-    https://git.kernel.org/netdev/net-next/c/065a36a8d4f8
-  - [net-next,v3,07/10] net: sparx5: vcap: add lpm vcap implementation
-    https://git.kernel.org/netdev/net-next/c/48236d0a7bdd
-  - [net-next,v3,08/10] net: sparx5: track IPv4 and IPv6 FIB entries
-    https://git.kernel.org/netdev/net-next/c/2b3a141884d4
-  - [net-next,v3,09/10] net: sparx5: trap tracked FIB entries to the CPU
-    https://git.kernel.org/netdev/net-next/c/00f7c496e0f7
-  - [net-next,v3,10/10] net: sparx5: report the offload state of trapped routes
-    https://git.kernel.org/netdev/net-next/c/5af7ba8efcd7
+Yes. A separate patch is the way to go here!
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+> The Sashiko review also points at races with the IRQ handler,
+> restart_work and a running xmit. I'd cover them the way close does:
+> disable the IRQ, cancel restart_work and use netif_tx_disable(). Is
+> that the right approach?
 
+Probably yes. I haven't done any suspend/resume handlers since sashiko
+finds all the races :/
 
+FYI:
+The bus-off restart handler races with the close callback, too. It
+probably needs rework in the CAN framework and in all drivers, too.
+That's on my todo list.
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--hk572u37u6226bnh
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaycyXgAKCRDMOmT6rpmt
+0o3vAP0ZhwyIXbMFe3tlUk9yOSr8ylKTPVdrz+z6Uh4AfuId2AD/SQbnAWr4D3qZ
+3t8fsf0MS5F5CPnd+qdRL80yTL2YCgg=
+=VZyp
+-----END PGP SIGNATURE-----
+
+--hk572u37u6226bnh--
 
