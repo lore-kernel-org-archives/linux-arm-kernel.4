@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F6B606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 14:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5D8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 14:40:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qHJJsZZ0;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vY92fgvC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tIMMt4rG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M0GjlDUA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ZqpKFRajPk09/jOZfbmydyxd4jtVhA0Lha978jo6q0c=; b=qHJJsZZ0coJus4
-	Q5T1FXMszh3HC5qsgXv2RS7+Yf0a6RnowKmSpm9USyqkgu8LOm+NIEOFVPPlPVETVgm+/Lu0L7/3R
-	X+QYd3BQ95hixaaQTjn/ezw7QHpxr1Vt09zn8J8iHSMqVs5FKaTbwu7Y9cpVSgtYVCahO8ckly0Cq
-	RVjgHDvNjJAVZXvyQaftZUWBYZSQGyPFfbDXDcYD1LtRXhTpNbcF8SrWk38ryW2yKt8L87f1fZ69B
-	xh+YTnFhW1FQ3bnlfF/f7UhoQkze0ikzM38CsiBBhiYC1fAMeos5dVv8qBA0XUFvjIE9ukNyHwOg3
-	586ivgXK3RmoL9DV7k3g==;
+	List-Owner; bh=/goigR/dW/aWiAcYWRi1dKRErbqex++nqgtZe8QMzjA=; b=tIMMt4rGg4n+ft
+	OWL12zhJCgFZbkd+F5/ooTH1juHttT52SDCm5MK0ZjP9nyUS2TH1w3/NpOD7YBUQweqW0JP3SxviW
+	DleeXfrqz75N5srVAhyfgWPxF8RiTOTTITvELQlJ7CQsUIpdZROaw1bjS231cdZm+YLDVA8eyQNz3
+	oI4jGJQew1EaMy8jaMh6oHagpWHBKNNgkXxCLCXuIoylSDTacoSJjsxDLXwevzpV9sAfpaEiXVtau
+	mJsCeqzMRS0bK718nul21+KL1giTZPFKB9utMzOCw+mG24B1k5CDFIrY2s+szmGp5a1CRG8xHcoNi
+	IZYYCWH8KWGfDTPFdnjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfI4z-00000006LMa-396w;
-	Sun, 20 Dec 2026 14:40:05 +0000
-Received: from mail-ua1-x92b.google.com ([2607:f8b0:4864:20::92b])
+	id 1xfI5J-00000006LXS-43BB;
+	Sun, 20 Dec 2026 14:40:25 +0000
+Received: from mail-vk1-xa2a.google.com ([2607:f8b0:4864:20::a2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfI4q-00000006LI3-0BvE
+	id 1xfI4t-00000006LIs-0QHm
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 14:40:04 +0000
-Received: by mail-ua1-x92b.google.com with SMTP id a1e0cc1a2514c-9a36a4e133eso319393241.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 06:39:55 -0800 (PST)
+	Sun, 20 Dec 2026 14:40:05 +0000
+Received: by mail-vk1-xa2a.google.com with SMTP id 71dfb90a1353d-5f17c2d9918so1992517e0c.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 06:39:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797777595; x=1798382395; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797777598; x=1798382398; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ZqpKFRajPk09/jOZfbmydyxd4jtVhA0Lha978jo6q0c=;
-        b=vY92fgvCsnzr2qJ75MMnwQXRsuk54PhSHOCI5mTQPAst/JpaI5q6DP4NZpy2arkzhQ
-         7k3fK/sP2lnNuw4kU2aalHK1FfHTw8LJ6hwEDZMzJ+V9Ou10L4jfld87ggiiQl61OmTJ
-         icZvypHAhbQVpE2tREMgcObazxGzHQmTVVdpr8zxMAZgKzQomjlWscFukCD6i32zpPjX
-         adcf1r30CFvomiXTVUSRSHDE5o2NgVZh8PEwrVI9e06sALjA/3YhcJkgN0t9dSHhTExM
-         AVeWTBnjW8JI868TdPRXcZl+PANulK5SRIFiJGe/wwGLhmXPyYUW/edVjFvvFKGcLvhK
-         nipg==
+        bh=/goigR/dW/aWiAcYWRi1dKRErbqex++nqgtZe8QMzjA=;
+        b=M0GjlDUAu8hXTwHdUIHIpckydr1BNdOYxv25V8kPHxwMYKcyknoQp88wpsxyd+q3MB
+         n07qQTlsx5GSJc0BXKlOSzRqCklEBMLENrb8T9MT4xgQiS88E1mC3Um64x3VM8sMbh01
+         NxYhPi3OVAX9ZxrU+t6/Y6LVPGRJI4Xi2sRBw8k1lr5/A9QZpbChQ3+DbI+8/wGqP8r5
+         E99H7jhAQvu6RZBb17AlwZeQiQtN+8lFlJHRMElHS5+59FAXiDk1XwIXQY2jb6eR2q5a
+         XBvbCpXLyeV2Hw3kcy3tp7zhmiqJpINc33MlwZ8UJc0gwBcLf8k1C3DLT/wltJJXmuK9
+         Iegw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797777595; x=1798382395;
+        d=1e100.net; s=20260707; t=1797777598; x=1798382398;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZqpKFRajPk09/jOZfbmydyxd4jtVhA0Lha978jo6q0c=;
-        b=eGfykQWfyg3DEDU76REv+vUcXaCbF9FgRE7baHmEVKfd6TdpNT74CEy14WwCKupANZ
-         fg6FceTR4hm54Vk9euBLaJIMz6fepCRaOaTWpQkxLV8wVUl9pD2Z0rOrTmXbMaHZoxup
-         ZXE7wD9UvKuT9heuTrd8rwoAVpjmspAl8WbiMD1fui/ElvJ9Ses1kJQNE9bb6axreuAo
-         E3uw/J+IQhyC6rUp3XqsaOITZesYUHvckOJ7BzZKn5XE2pl/uPBAEDabnsEngPuMOpne
-         WN/fhhFUFt/mSSw5SU7NWe6N2qlOhVJnFUQlxRDQqElRgcSH1fd+MNROgVQi8nVpSlpa
-         CZ/A==
-X-Forwarded-Encrypted: i=1; AL+hErGAZzLktUnxtJPOuZytfG6ZPIgE+q1bHO552j99rPi1hLv5MLJrMfiAG75GWu0hzC/McKXvtayF8EWgdFsGofNP@lists.infradead.org
-X-Gm-Message-State: AB4q+uEP5NdD66KganxU0gSIDfwoerGJ65s1orLNND4Si91iUHxewSrY
-	cz+V4bHWG8j5JTqLDMRS68vYQTT2ce3fQ3/yylGJ9CdSh5vnT68jtDTV
-X-Gm-Gg: AZFdTZeZM72IrrUaESKGdIjJkU5A7rRUw9+BwyPGGZAG0yQQHp6Pvb82wY8n21BDZJV
-	0u8WpP8csZ0mNl0CFgGzbhs3k+ew/SLhsUgbRfW4EYjbCHTYAi/nC+sUnwTBGqirvc7U+R1aZ7K
-	VdsEHEPPTLUUQbam3d1EgkYrmeeaUghUbynXRrrBWbCHcpLareWCp+633AI8UPB1DZCtYuVu0m6
-	Vogt5DISH0ShF0a+i0zCEluWgdLxQUMYEX59qu6ffHwjlJiHCRqNtVlA5vUEJzqAWSUXPOHjKKz
-	E4+Wa8K4K2aAq2r2qMWaI8f237/40Mgku5cF1gY1OuN9/keN7siHCyZ1BDmIfu/YzeMIzH7KLt1
-	SxNgqkv7PULbeT1J+Yc1wKnWfSrpQgTtI6wzE0FdspYQQUls+i/ZsVpLZr3jUAGc7kz1/zyX/uq
-	gQ11GFkJ+fDZKKuQpyPAPyU2ytU9IgHz6Fd3vkFWF654SYK4q38cF+YIHg8YpMf6v17OaZEq2Ym
-	EVHmJLPOhQykr6TpBWtiQ9yrx1zRywKl9LtVCbTGAD1zP7Xt0a9WbdbdDKcqBjzKw9nQ1Z9+im7
-	2WX9Uhhw+LKqXo0peCLvlN7v4GcfjYk4X51euWac8YSBwCEBtiVeFd1pJzGCBofRP/YxGr/pqyt
-	5hvwB+4v26FtaNqBKHx2bXK9GLy6AZWjPOP+ShobH1dpqlBMhOxwUPQ2CQZDdHKuY4lnrnPLA2t
-	7AAXnp48VGM+ks1vN6zTSx/ryhi3r25/F1pKNNVgtCJBE=
-X-Received: by 2002:a05:6122:d0f:b0:5f0:5036:2fe3 with SMTP id 71dfb90a1353d-5f1d886d813mr1686858e0c.1.1797777594742;
-        Sun, 20 Dec 2026 06:39:54 -0800 (PST)
+        bh=/goigR/dW/aWiAcYWRi1dKRErbqex++nqgtZe8QMzjA=;
+        b=uOjokNxCbIqhF0RcNf8YATYq6Cipq8ZDABiZPo/V8nIf1dVprlhYuu7OzLuNHnAgED
+         VokB+uEph4BISXH9qKrEFh5ZjkuYUOtc0Z0jCDGBrGUBWGoBD+TeLvVcGo1ML8JplkW4
+         NPxz5yUtECJj10BYGYf44o4sSPBS9fqxrVHJvhTADDkNtWZcPHrnXa6Wr8m7T6D9MIbh
+         AsJYA+njrPbQz9VSLRorp0bnBYdNL5lSwq1/xP0CnzyFsh7d2uVbUvZc43rpTrUkbLMb
+         jeVNLhk4aUq5LUqdV9+fJ4EySmDuyYNMvDj+S8x5Fue3GsCb2tEZLriXoSvcVmSNrU/W
+         SJ2Q==
+X-Forwarded-Encrypted: i=1; AL+hErFPS7DBnaCJDGcKTN2P5O1nZxcjh8eJvclpHWH/ZmatMEuAQPphFUIerIEI7ezmRajJbnb+havaA6slMS55HXeB@lists.infradead.org
+X-Gm-Message-State: AB4q+uEC2TdCUyuLVOWk4k2FOd3RRgTnEg72pZ3KJCkf+qd+Vmnm0cwp
+	GY3Tyb9DGJt6lLZ1vwUPQZCQCGvV98U4GEIWbcRsLNrea/uTABVldtZH
+X-Gm-Gg: AZFdTZeTb6cfAaBfKfxSQcNdpJmHH55L379rlaKjolPFDxzwmnHdjdCnV7gMlaMNy4i
+	MhXC7WNZK9/vsCbiB9D8vlRPux4DcBPRkQjc/xlvKe/Yej7rNuU+wTsQ4Pk+PHBgO46yhrEF4AP
+	1DoVvWoota5l8JJvjWtJCfuVWOa6cBOe0fLlHZhRWns1PtNequV8Du/qmh4lH1BoVy4SfBS67BI
+	AgxGVnp2LALJ2PB0PdUvCDP+8drSMfB+nR8Zknxk5pQamvGnfjquaZAC4QI+/nvSztxpp+QTjri
+	pkD42HDGxu4XJdate7hSVR3bj2p5WEzYOqslbMqV6gIdyyK9mYkR9iZp5153PBaA0bW6/YUW9qz
+	FDRDnX3ei6SVWl8gLLroQuURcjj5Hic+9x8SDP7KWmO2g79VwrbR3elq2qNExcC0IDK4VfH5IvL
+	Ivkt3tjRSTUfbo4d6nXgWmh/DAcPoVXJ2qJ+3Q+E/mOYFT+BahwBVO11j6SkK1WVE8dh91zNWdJ
+	ZfL46u+WLGHgUtZjKYvsigLBxF50OZbcdljgmeuexDzkfhVJmnotXR2zXx5M0BRHicq0zKNTh5Z
+	ZUy+VjuELE+LSHHrV9nisO4iYP0BUpqBTiWLj1G8HHv0x7ijKc2fzrok1e7iX4HJ+D60I7NxdH2
+	mievWx4G4LbzLcOkMhtR9OKUMuysVXbTEcmljY77I5RtXzgs6EY2wHtPiSK/xIiREJXwJD7IUYh
+	LBSN8oGWqM5QI+1L3LgF36SxE=
+X-Received: by 2002:a05:6122:2c2a:b0:5f0:45ac:37df with SMTP id 71dfb90a1353d-5f1d4b38d64mr1029538e0c.4.1797777597697;
+        Sun, 20 Dec 2026 06:39:57 -0800 (PST)
 Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8f50f86sm1095160e0c.1.2026.12.20.06.39.54
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d8f50f86sm1095160e0c.1.2026.12.20.06.39.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 06:39:54 -0800 (PST)
+        Sun, 20 Dec 2026 06:39:57 -0800 (PST)
 From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 To: Frank Li <Frank.Li@nxp.com>,
 	Sascha Hauer <s.hauer@pengutronix.de>
@@ -84,9 +84,9 @@ Cc: Russell King <linux@armlinux.org.uk>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH 3/6] ARM: imx: anatop: bail out if of_iomap() fails
-Date: Sun, 20 Dec 2026 14:39:23 +0000
-Message-ID: <20261220143926.15706-4-davemadmaxxx@gmail.com>
+Subject: [PATCH 4/6] ARM: imx: cpu-imx5: return early if of_iomap() fails
+Date: Sun, 20 Dec 2026 14:39:24 +0000
+Message-ID: <20261220143926.15706-5-davemadmaxxx@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220143926.15706-1-davemadmaxxx@gmail.com>
 References: <20261220143926.15706-1-davemadmaxxx@gmail.com>
@@ -94,8 +94,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_063956_096617_02CA4C0A 
-X-CRM114-Status: GOOD (  13.01  )
+X-CRM114-CacheID: sfid-20261220_063959_260018_BAEC28F1 
+X-CRM114-Status: GOOD (  11.43  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -115,59 +115,32 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In imx_init_revision_from_anatop(), if either of_iomap() call for
-anatop_base or src_base fails and returns NULL, WARN_ON() only logs a
-warning and execution continues directly into readl_relaxed(), causing
-a NULL pointer dereference.
+In imx5_read_srev_reg(), if of_iomap() fails and returns NULL,
+WARN_ON(!iim_base) only logs a warning and execution continues into
+readl(iim_base + IIM_SREV), causing a NULL pointer dereference.
 
-Release the device node reference and return early if anatop_base fails
-to map, and skip reading SRC_SBMR2 if src_base fails to map.
+Return ~0U when of_iomap() fails so callers fall through to
+IMX_CHIP_REVISION_UNKNOWN without dereferencing a NULL pointer.
 
 Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
 ---
- arch/arm/mach-imx/anatop.c | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ arch/arm/mach-imx/cpu-imx5.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm/mach-imx/anatop.c b/arch/arm/mach-imx/anatop.c
-index 7bb47eb3f..dc162f7e6 100644
---- a/arch/arm/mach-imx/anatop.c
-+++ b/arch/arm/mach-imx/anatop.c
-@@ -102,7 +102,10 @@ void __init imx_init_revision_from_anatop(void)
+diff --git a/arch/arm/mach-imx/cpu-imx5.c b/arch/arm/mach-imx/cpu-imx5.c
+index a67c89bf1..00b85a78f 100644
+--- a/arch/arm/mach-imx/cpu-imx5.c
++++ b/arch/arm/mach-imx/cpu-imx5.c
+@@ -29,7 +29,8 @@ static u32 imx5_read_srev_reg(const char *compat)
+ 	np = of_find_compatible_node(NULL, NULL, compat);
+ 	iim_base = of_iomap(np, 0);
+ 	of_node_put(np);
+-	WARN_ON(!iim_base);
++	if (WARN_ON(!iim_base))
++		return ~0U;
  
- 	np = of_find_compatible_node(NULL, NULL, "fsl,imx6q-anatop");
- 	anatop_base = of_iomap(np, 0);
--	WARN_ON(!anatop_base);
-+	if (WARN_ON(!anatop_base)) {
-+		of_node_put(np);
-+		return;
-+	}
- 	if (of_device_is_compatible(np, "fsl,imx6sl-anatop"))
- 		offset = ANADIG_DIGPROG_IMX6SL;
- 	if (of_device_is_compatible(np, "fsl,imx7d-anatop"))
-@@ -138,14 +141,15 @@ void __init imx_init_revision_from_anatop(void)
- 						     "fsl,imx6ul-src");
- 			src_base = of_iomap(src_np, 0);
- 			of_node_put(src_np);
--			WARN_ON(!src_base);
--			sbmr2 = readl_relaxed(src_base + SRC_SBMR2);
--			iounmap(src_base);
--
--			/* src_sbmr2 bit 6 is to identify if it is i.MX6ULZ */
--			if (sbmr2 & (1 << 6)) {
--				digprog &= ~(0xff << 16);
--				digprog |= (MXC_CPU_IMX6ULZ << 16);
-+			if (!WARN_ON(!src_base)) {
-+				sbmr2 = readl_relaxed(src_base + SRC_SBMR2);
-+				iounmap(src_base);
-+
-+				/* src_sbmr2 bit 6 is to identify if it is i.MX6ULZ */
-+				if (sbmr2 & (1 << 6)) {
-+					digprog &= ~(0xff << 16);
-+					digprog |= (MXC_CPU_IMX6ULZ << 16);
-+				}
- 			}
- 		}
- 	}
+ 	srev = readl(iim_base + IIM_SREV) & 0xff;
+ 
 -- 
 2.43.0
 
