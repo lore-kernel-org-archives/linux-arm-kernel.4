@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06EE9606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 13:26:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D66CE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 13:26:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n/8E4Imm;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sh/FBg9Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4eWBPn3P;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AECozTbZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,87 +14,89 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ier4+oavDIsnHaA5D6zBhpmitC8SDN9Kq45zILV8Teo=; b=n/8E4ImmmDPuDoPbEbqkcMLJyv
-	Ht0JUrUg1CGSqRTj6JfabetpWFMxClRNFgg2EHElsXoJ0AZk7CKDfWmhw6exeTIXdsCHADSd1eSU9
-	1DYRxF0nFf5IaBxCZp1Ls/j+tSgM1ANvnp+wvFynCovozx68N/ARgVVDYZ+wakkrG+mEWve/+PbeQ
-	3rVZHe+oVCp7STqneUOte8bc2O7hye/EQ7QJB4PKfuYryi1A5hIgiVHCD7WZnhb9ixwnA5IEOxWnq
-	eaVfL6jg1meSKZTqpI0iRhJLD2NZUAmpGrPDdB08t1HTQ2uKNt9qBAn17Y9/F2o0qoKGYDgfCeuaP
-	u23OuNOg==;
+	bh=kIiAjIuVaFwqgJDmze3GOyZzjIR98x+2e9+/0MDgNhU=; b=4eWBPn3PWKWpFTrDPfpHjU8tnI
+	jE9QUo+gHUA2/U+p0fbTXaQw+h3U4sJV55H4rjMZLo43OeUN+YKKI3SbqQXLflrajfLNhUYRRmle1
+	YhMKWAIybCLwT2RK8XdUorAJjfZETo0L4XMTr0nYy/+kY1WWBi3ocwYpoXS5B4kDZZneauklm3a3H
+	WKpbV7BjbsUwRprGBuwu7Ygd5BF+aqo7l3hwHMfRAS21jKAfQ30dlyI99JvKctTL3LrCNebT3DQaY
+	lPjU40twkbxQPH04jf9pdNYFCoSx1Qj2hAHh/slpBKEponp+xzrHwHxk3OXJanqS4WEa+94TqOMYi
+	cbm1Jyxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfGsA-00000006E36-1fF9;
-	Sun, 20 Dec 2026 13:22:46 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfGvW-00000006Enj-0OaB;
+	Sun, 20 Dec 2026 13:26:14 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfGs8-00000006E1E-0wdA;
-	Sun, 20 Dec 2026 13:22:44 +0000
+	id 1xfGvV-00000006Emw-0kVC;
+	Sun, 20 Dec 2026 13:26:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 36FFA61238;
-	Sun, 20 Dec 2026 13:22:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E7FDB44003;
+	Sun, 20 Dec 2026 13:26:12 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797772962;
-	b=ZphK+xk/umfn+uA42Z0mj9mCd9QL+aLFnfwzi423fCZT6+Bp2ZT2CC6ODpw6+2oEjEUp
-	 8jnW+YK/23RS68qiPJHpINe9/AoM5YYfM9F0DjEP8TOCCtd9TPDOXecgnOy8Mkrqe09M+
-	 rC6BJFaC9QJQEvaytbLg1R/InydnFBKjUmzgYDOR4/qOm3gg6Y7fWew6K4gYDZXNxbymh
-	 OEkP9s3qveubRknZhDNm1gbgy/0E/Gzdo+wzRcU1s8W0pGy1TM9kXPVZYKEWp4k/MEFdB
-	 ounQoDLkFo3vtqYhwD3iXm+r33keBph8BIuwZslyya1QFPqy0TZkeUtABWZ5ztCmrmg==
+	t=1797773172;
+	b=G9tqtbKSArZwEYheoPsDf93keoA35e1KIHAVn9MjiBEvjQ20jpPyORZrzkuuvaNDy4VH
+	 W9m1c1VCg8hySqh1mBJqZ0Y60erXKmZUek75HdSE77BPKmRY9nf1oeqodo0IM7dhtq6QJ
+	 khctKbqXMxskuSlPma/KvecvIhvMaGHM/vrDtDVispeliPRuex08h/3ARmaO5hnhXwAbW
+	 f77xPmVpX5tABDUSo4EHr3g+sFv1c5WITCT6vhgAXxNWCLFW16sK1PvGuvQ3pA95GOuaY
+	 c1a+aCpkwWlkIso0GB6kea6sLbrf+DMXaVWVz2XGeleY2/dpP9Fucy47yOcvmfW/DGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797772962;
+	c=relaxed/relaxed; t=1797773172;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ier4+oavDIsnHaA5D6zBhpmitC8SDN9Kq45zILV8Teo=;
-	b=n+CxNmVP4rdRjDkk5tY5PEZjOulaXLB/pbKnAhx/0GM2PN7OwsCRJ6opumT9RZpJiu95
-	 1uSxyG5+X3zYZMtWOZSGJ5FXSguLPKTzAl8rd3pEXIQrlAqJul1S+iSCDnAtkeD+NiwKM
-	 OCf5cpNCPEXoB6P7VHQOCbvnLnm9zE+SO9ogUn+IJlCL9aoLPyd02MoLPYsN9oBGmNmsZ
-	 KpWRpMQ3GXbN+ZrOsllRWe732Es5s/Jnz61Ao/0SD5J2bfkRX3C5FmxoMz9XMo9Wlf2wU
-	 74zQ9HUnTZk8Z9e4aRizX05Mq6JwBfsG3+w3OHqSqJ1nkiPtcifKv8EEQSPu0nQso+w==
+	bh=kIiAjIuVaFwqgJDmze3GOyZzjIR98x+2e9+/0MDgNhU=;
+	b=uP801QutZkqeXKhZUl8Xrbq61a5cNNH5NwQwkFUoraGTI352zdxExBFLltz9+OvlzhU/
+	 WcERpko12osxGEo/AvgVbtoqqtWWEWvBS3Lxub/OuyCLnPSvf4Y7gAIFTGZp/XWPXqEdw
+	 i80jZRHt6Lt8nYa05k/YpfnzpYLDd377/fkhwxxYT5tQzMAScuavTufxVqyCAaFeHZWv2
+	 qNPDI1hmK+E2YLpXB7EHMCinu6JPGcaWIF76WjCB+Vy2FvkGg35qO/hAik8n4yU5K0QAX
+	 RFhF9zjO5a+wUmLuxykxAPsLnBTe580l2cIcZOoM1DDgQZbhl6O+3smdvGJgLOeCTag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 679CE1F000DA;
-	Sun, 20 Dec 2026 13:22:42 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0C65F1F000DA;
+	Sun, 20 Dec 2026 13:26:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797772962;
-	bh=ier4+oavDIsnHaA5D6zBhpmitC8SDN9Kq45zILV8Teo=;
+	s=k20260515; t=1797773172;
+	bh=kIiAjIuVaFwqgJDmze3GOyZzjIR98x+2e9+/0MDgNhU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Sh/FBg9ZBmShlHkjtqy3LFofk9TPlJE7oS4eyW7RPuLZYOuDV/PhxkS2KpOFzowx2
-	 8KF/tLEdSVnkkzdz3hOEb/V7Qgd0iP0jxP4hvGxgZjdgXMVWQ1YTLNLtE/GhM/hE27
-	 i2+HGvzyjw/v8JnyfmNqvtaKgR0jC2b/EX9GhJRMBvCZezPZKqF/xXIiMSgfV+J2kw
-	 BY5ouzIlI1Q96N8H32S6Tpb9S7lad/jFz/teyV2o8cJtLxLjHhzLQ0EmkdyJ9fQMzP
-	 zuEuJ+IMtj6rH8I7CC8Jxi/mkOPtAUXxIMneHBPc3vkpt+/dmuCl7FX5eJMo00tUHc
-	 C47lWrsOZqsFA==
+	b=AECozTbZ4mSmY6HPANXDjXoz2+QHYlleV6TbmIZjEa+QtfHIk5NFSiRaP2z/YvHT4
+	 0nY/XAL/rtWtbPTUeD221PV2r60/GBattf560bG7ZQzd/ie6ChH51X5TReZRc6g64M
+	 b0Ubjkkvr3xvXhEJH8cRHNO/Q/MAax34dtyLawNatlqyym/JVP7xiv3/Z/K9ixeDJ0
+	 hcfQ8hxy79bRpy/VjEOklK6NQEGIBlwy1sxQoxFsrW5AS2CL8DPRKJ5n+khidhr/bs
+	 /DojoMfZVjME1RS9I4dlroTau4P6r2I3v9/OEBqCgPUsu1beWW4FtfbKgjNPlA/i+4
+	 XysDY0Burt7gA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E749855CC7;
-	Sun, 20 Dec 2026 13:22:41 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8CF9C55CCF;
+	Sun, 20 Dec 2026 13:26:11 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 13:22:39 +0000
-Subject: [PATCH 1/2] soc: amlogic: meson-gx-socinfo: Add SC2 and S905X4
+Date: Sun, 20 Dec 2026 13:26:09 +0000
+Subject: [PATCH 1/2] dt-bindings: phy: amlogic,g12a-usb2-phy: Add SC2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
-References: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
-In-Reply-To: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>
+Message-Id: <20261220-sc2-phy-v1-1-302c33ba949c@gmail.com>
+References: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
+In-Reply-To: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
 Cc: Kevin Hilman <khilman@baylibre.com>, 
  Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797772960; l=1003;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797773170; l=826;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=bushgg75THjJhrIEXysTPF87zV9h7uLtHZqMGktZpXU=;
- b=xfN1xKl0I8s8HSo8UDU2tvWVoxyJD0pcw7iKD3B25sDwGJW1bg5pcwz5aH7pC3daMylZVAoWR
- 7B65gK3kRmcBXEt/paZgygbqfVlJrMUpWapZ9AjIYd95wEHv3WIQPg4
+ bh=m3yetHzdkNHs2hfk7fJI9je6IuRQP12ZcEedVpKgYOM=;
+ b=G/a0WhIbtNd+uFzAFA4bjpXonaWV1mtLSBtfAtMeXEbe/adLsOb/MR3wIFTwl+0jOWw/gxXQs
+ Nx0ULeT+UvLDWp469bj+nuPV9+s6dFetsCszfBHnnefYaw+MyWgxn6S
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
@@ -122,34 +124,26 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mayank Raut <msingh2127@gmail.com>
 
-Add the SC2 SoC family (major id 0x32) and its S905X4 package
-(package id 0x2), as reported by the chip: "Revision 32:d (2:a)".
+Add a compatible for the USB2 PHY of the Amlogic SC2 (S905X4) SoC. It is
+the G12A PHY with a different PLL DCO clock selection.
 
 Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
- drivers/soc/amlogic/meson-gx-socinfo.c | 2 ++
- 1 file changed, 2 insertions(+)
+ Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/soc/amlogic/meson-gx-socinfo.c b/drivers/soc/amlogic/meson-gx-socinfo.c
-index c20f685e56f9..5e85690c60a6 100644
---- a/drivers/soc/amlogic/meson-gx-socinfo.c
-+++ b/drivers/soc/amlogic/meson-gx-socinfo.c
-@@ -41,6 +41,7 @@ static const struct meson_gx_soc_id {
- 	{ "G12B", 0x29 },
- 	{ "SM1", 0x2b },
- 	{ "A1", 0x2c },
-+	{ "SC2", 0x32 },
- 	{ "T7", 0x36 },
- 	{ "S4", 0x37 },
- 	{ "A5", 0x3c },
-@@ -84,6 +85,7 @@ static const struct meson_gx_package_id {
- 	{ "S905X3", 0x2b, 0x10, 0x3f },
- 	{ "S905D3", 0x2b, 0x30, 0x3f },
- 	{ "A113L", 0x2c, 0x0, 0xf8 },
-+	{ "S905X4", 0x32, 0x2, 0xf },
- 	{ "S805X2", 0x37, 0x2, 0xf },
- 	{ "S905Y4", 0x37, 0x3, 0xf },
- 	{ "C308L", 0x3d, 0x1, 0xf },
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
+index 54058d2e6053..267d1a23a4ba 100644
+--- a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
+@@ -16,6 +16,7 @@ properties:
+       - amlogic,g12a-usb2-phy
+       - amlogic,a1-usb2-phy
+       - amlogic,s4-usb2-phy
++      - amlogic,sc2-usb2-phy
+ 
+   reg:
+     maxItems: 1
 
 -- 
 2.43.0
