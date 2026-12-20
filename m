@@ -2,111 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B011606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 09:05:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6BB9606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 09:05:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3YS63JB6;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xLCnGDea
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UtCuEGPf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lq8KxIGr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=; b=3YS63JB6KYd6traHWUABjFpqCW
-	UjfVwrcTRgrHzmKzEVPoLaewIEtxL3CspMRAjRD5pATFHuH4v/ItSBltDvlUWkbdpI+/mykOa9tWm
-	KG6wKHbnwpw30WqBjMVg/0rrSwJzM6JoaievepTcxGZDKE8byVJbZhMcX/Ps4xa39bWmOLnu1oXQQ
-	lylxCgakkrD0+lu+JtUR3dPHWYvUcd2sO1O5EUDpLShd+UmH57boym26HzhcMxBGPD91DVkUoAJlk
-	+MG3gu4sniQc6QStcVF826BE+FXwdqnJJ4kX2bZna5lx8qMvgAYlxEg20g/M8hjzgpaN/gbiA7loj
-	dKOwIwAw==;
+	bh=i/+0RLnkFNvOdTONHrPIfGuLvmHDQP3t5/Y0gbHJFyc=; b=UtCuEGPf7/fq1TMQ/7g4fgPFEQ
+	D2EoHARwHWLCZPTf0GcTaZH+mjrcYBd1C6Wt9gocC0Z5iDrd7ZvWNsEa+6l2Uv/rWl4Ss1qbiTcRp
+	k7ZqZN3cp+RRhYuWEwvGcdxbF2IKwV8utKfKYTd8e3za51Rk+TFU0s+9znQcprya3OL2DdS+BFBHi
+	nzqdrxjW0hwU4ZOvMrMJECbHkqaL5YwDD4zC124S93+OFX87fX9Y/3SEx04XBcgc2FtIfqHlruI/W
+	ns0Qe1pWid9H+UvWtbLfOpo3ybp6BnC1F+nGAgFEwyjQ9f2fXV/+ZrNcLv5LaAyJUqigTYXC2sq7W
+	tyetDH6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfCqj-00000005svT-2SqV;
-	Sun, 20 Dec 2026 09:05:01 +0000
-Received: from mail-yx1-xb12f.google.com ([2607:f8b0:4864:20::b12f])
+	id 1xfCr2-00000005sy1-3sFR;
+	Sun, 20 Dec 2026 09:05:20 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfCqh-00000005sug-0wor
+	id 1xfCr1-00000005sxH-2M4Q
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 09:05:00 +0000
-Received: by mail-yx1-xb12f.google.com with SMTP id 956f58d0204a3-681e3bfaee2so405752d50.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 01:04:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797757497; cv=none;
-        d=google.com; s=arc-20260327;
-        b=j4x7bN1qOwJEks9i+bsq+E1CU/b6Ds6PQLnDSpB/YMdRa2Q0Mg51Lgu3Jm0u2V47+L
-         LuSRbmlvR0b43yFDstlnPcGgMCeRoUH9q6YBYnIhbAFUTx4FTInE2OgrRxnpUOLUib/M
-         4XRjfnUH8IzgPo/fm0bb9Slhrhnfc5CRIkgaEyh1R76VVJoYPMvYve3RvcQEy4PUjJtT
-         l0HJgmiztg/RUwpUaI3wwt/r/HbF4LelPnbbH1/6+FPDX56cdo6xsvwMUMdoMeu/+an7
-         Q9O2OLnTmLQI7FIplwTVHO1XjtrFgA1BmVf7VHPVeLNweLwHc4siO110glK97QB7t1/M
-         CoWg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-        fh=RcEm+iWVqUJE/HlDpt9cRf9LxxEBulb1XPWEYEXSffg=;
-        b=kT5+vlHcPFSTVqLmGVBdzNvABsPcxHXW2JKSOrkeuAbTL5azHL8HVDqgkomZZIDmPk
-         E8L3HzI77Yxz9dJ0qawGdqtD+49y9tO7LVs8THni4YgWtqNHCU3V867Cf2z4EYC3pn9F
-         MJlCCmkFot2imhCATz2fr8CgMKvQkhBnN1cB9s4YvHDXKbRzU/glzNj3ZmTb2Ulps+bt
-         ua/Vw+wyU1xfLIzMovEQsOJZffd5ON20kQSjrGPqmpkLeur9msBUacQhlQsJPCFr7R07
-         uxvnTmHx0EtWMkc6Z4hHvpoHROtRUd/dFDHxOOzsNEOzkD8RKbDhg2aIIxutxp8PujlR
-         Yw7Q==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797757497; x=1798362297; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-        b=xLCnGDeaMkGuH6I8YiBFeczEzhFCIOv2toJIfBGKs6jbv5d2eGn4IltHv2I4oWclLe
-         wacatLJl/7bUV1kb2A6Mxn1TMKIGcwd5pMxHOAELJhYyUoXHrs6gs7I65FKxCv8733nN
-         3IA+q+voz2vUbsbw2yKceey5RhBUhPfr0EnPDN52jmjQjpBpq7JH6xetQH/kaiDrxKcN
-         goKFr9MrB/KjcaD9bnml/NNgotSmhIzVvIeKY/kf0wjZjy7ScMuCwunTbD++dyEA1CVd
-         yy14CGVUs19bqVung47wIkoaVUkDPUtcDSwy+FQYN73xlz+VFNqhGhGHVBYm8itxCu2n
-         KlrQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797757497; x=1798362297;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=91rKra1gjZzI9du10sLno6XtKBkhmvh9q8LvIxD1+ng=;
-        b=rP4Pv0qe3MtQY9O9apeEP/eWPshX58uT3jyElu94C4ohfwfddYZXyhTzz/JXUFcgMk
-         nCMkOXtQ5t9FJqvkkD13FEcE7lwbZ1Yl816jQ+4fwkdFklc/HXbdSb+RKX0UXkDuh4eU
-         JpomGXPvFItJVIZDVbTz/YpKExkOa1qB3KGE9MdepP5sIV8Z8/fjmWXPeC1uAD/xKvZH
-         5k6K5ZNJ1L05oOkby6go27Fnr7psXGVls1LDhY/JbcyuBnv9kVVDRezUVkV1ybUQG8cF
-         1jka2vjiLyRamXHdrlmmqHWvXru6uXkOyJOwgtroVjz7MXZ5lTNpKmXYrJ7bn5iSOoF6
-         camw==
-X-Forwarded-Encrypted: i=1; AL+hErF6y/RlgnHZMYrt6ozO4IL4yJm7pUoq1ULEeHCy07QxANjDvDARGsInmZwx6eHoaFqCDI41Epaj9kQosyloST80@lists.infradead.org
-X-Gm-Message-State: AB4q+uEOf/rItnBNiHO4QqfNXQn+Mh4gsccZgmEdnTJr0rYcvNx3zJTp
-	5ocUxQIgDlw18BKJPTPrxscN7w2qJ8jYsITNIV3773DsIxAFsNOTSoa+jNmB0Mnx+d9Qj8PwZJQ
-	GNcYBaNX7cfujO1oqpEkeQg2KDZNyK/IJzEC3
-X-Gm-Gg: AZFdTZekuI1SvqKwhNNwIoeL8wZQYmkrtWXoWW2L2s1XpGQPmuxz0TKLF7Qdi8s2KLS
-	/h+fmIHPPU2vIivho4edNYj5Q1n030gwOq27eFWRnOBx+o+/YP+DTL81djNBeZ7rMGBZPRRCieG
-	ofNNO5LiEloNPcJ/mAn0btKkVYOizgXdsYUJjjxrtQhLVyUWxcbIjHv1LMAlwYrj6XwC4IVi9FE
-	sKoxqO68EluZ5qBuGAIUvffBLu/SKwpp30IeFhkCqMGuTk+d0No44uQ/zix+dmBL7z5kM8yAlWH
-	UasI8TFWjs0chAdpElXrNJvt9bDrcsyRAhEu5ihpUIZT/AnafiScRwdQTLnEnXQ6wCG68cfv7kU
-	loaSWn4DZLV6Tf6FYYwDSwQMYM595PbbspAzdfyTvRJF0CK2Vp8AwSsOB
-X-Received: by 2002:a05:690e:1181:b0:681:e3ba:e9e2 with SMTP id
- 956f58d0204a3-681e3baebf0mr792405d50.51.1797757497308; Sun, 20 Dec 2026
- 01:04:57 -0800 (PST)
-Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
- Sun, 20 Dec 2026 01:04:56 -0800
+	Sun, 20 Dec 2026 09:05:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 47E4D413C8;
+	Sun, 20 Dec 2026 09:05:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797757519;
+	b=XNMddDMnaM2nApcX1iaV+X4wpSoRyQeUT3dmQN1uN5q/3CPCf1Hl80+HKjccna/mlbDA
+	 MlXVvllJ8QE5OD1u6cSXvicmchoWGYSg52/lYeBb0HD1Y5OlEbEGBuOXSC3+AJ16yLwXH
+	 A6ggg6sh0ZmQ1qswl5KbMw2rrdn90er4Uu/XrIK9feXkZ6HM5nImKZG+evYFRwExYrkew
+	 Mf9FIbzcWBjLiUFm/4vWWLg7JIHj3fAWcIhIUuT6Rq0evOzDta4Bb2oF8X63DGMIZQ0R+
+	 1FycAU0vY4hV1aFD5m6sn1Joe08RF3srZCB62sqU2uqo7CxDKXBUk5H2kK6vFpxDkZA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797757519;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=i/+0RLnkFNvOdTONHrPIfGuLvmHDQP3t5/Y0gbHJFyc=;
+	b=gyng8+1E7IErqUu5OJWtXr3rLjVL1mDcwK9wc/gu89iHvURRINhfIYEkPev6mxpPlmUE
+	 V1mRJRGQvpWYYW8Q6ArjzmpAFDU7BvpNMFvnkekQn/sxDxbNZWwnJIojjyx9byNioITgL
+	 YNum8jsZOaRzJwtpnmEkS0p2yOSqZUifWPDGzNMvefZd3RJ58k+JoNZQMu4HeAFh8ch2x
+	 cJrfOAWrPn6MSKVeJI8ABjgVkHDNmDi3Q+nZNNCGRssepltYBuM45VZxoEOFWzJ8zH4QI
+	 iXgGsUcRSBmbq2iOMfAzBQ5j1B1w5T9wkCX4Dx300ENKx/6z416kcpNvlcJaUoeuC7Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D5ED1F000DB;
+	Sun, 20 Dec 2026 09:05:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797757519;
+	bh=i/+0RLnkFNvOdTONHrPIfGuLvmHDQP3t5/Y0gbHJFyc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Lq8KxIGrJpuv2Om7Rel03m4CjUxHJKZZt/Rwrd7BOxAwSZzLRuKA7H5cCgu3a7QR8
+	 cFMMHcxh02Lm2h7oF8GHlabGD8SAKfLpi9FZPheDLlThVbwZ3wNGcloiuzxMnBV25d
+	 J0nc8OUs7NwCmuwSoEgExaReeDVINnPoNTtONfX/H9HT4onfwf8tI5a5jc0LzWCL+X
+	 R0OLbFTEnJEWlz3cdSygJAqTFuN4EZEQutzQgSCvp76fwXh+jgDJ/5MHV36dIOz+bi
+	 dTOJkwc2yxamkof3Rf66dvJFsZiZsfMqeAuqA8g4f3qPD0KDceco8kq1QdOHnYh7ez
+	 orUu4X0Km4APg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1A4DF55BF7;
+	Sun, 20 Dec 2026 09:05:18 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 09:05:18 +0000
+Subject: [PATCH 2/3] dt-bindings: clock: exynos7: Add MCT, AUD UART and
+ SRAM clock IDs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: dongdong Cao <dongdongcao84@gmail.com>
-Date: Sun, 20 Dec 2026 01:04:56 -0800
-X-Gm-Features: Aa3M54pULeUvFjrAKKmAwU0t9rhXxNxKM0Fpf-ko_eJlQOKchdJnR5RRiD5qd9Q
-Message-ID: <CAL-Ay8j_r5vp64GYgB5KHMkxJTS46PDvephfdfr39TZr3fR+Mw@mail.gmail.com>
-Subject: [PATCH] media: staging: sunxi: cedrus: Drop shadowed sps declaration
-To: mripard@kernel.org, paulk@sys-base.io
-Cc: mchehab@kernel.org, gregkh@linuxfoundation.org, wens@kernel.org, 
-	jernej.skrabec@gmail.com, samuel@sholland.org, linux-media@vger.kernel.org, 
-	linux-staging@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_010459_299182_A87FE41A 
-X-CRM114-Status: UNSURE (   8.01  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-clk-exynos7-peric-mct-aud-v1-2-a3b2fd8d6c1c@gmail.com>
+References: <20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com>
+In-Reply-To: <20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com>
+To: krzk@kernel.org, bmasney+clk@redhat.com, sboyd@kernel.org, 
+ jbrunet+clk@baylibre.com, s.nawrocki@samsung.com, cw00.choi@samsung.com, 
+ robh@kernel.org, peter.griffin@linaro.org, conor+dt@kernel.org
+Cc: devicetree@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-samsung-soc@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797757516; l=1109;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=XWQ4icKm3O5g0U2shQOwkVxr/HQtkCLoLngD0tiiqXE=;
+ b=gBmmJvo3lK7gnxArHNt6pyyb/OVpHNh752xBOg/Ee9nFKHdXt2C1+JXpCUG102D4Kv/HZPxrd
+ HT+IfdipmsSDpZ/0UCwbugoi/qpvnjNqpD5zlDmKygRR8qpkP0GFLBL
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,45 +110,55 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jiangtianyou189@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: minyu_c <dongdongcao84@gmail.com>
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-cedrus_write_frame_list() already initializes sps from run->h264.sps.
-Reuse that pointer when computing the motion vector buffer size instead
-of declaring another sps with the same initializer in the inner block.
+Append identifiers for the PERIS MCT gate, the AUD UART bus and serial
+clocks and the audio SRAM controller. LPASS needs the SRAM clock
+alongside the existing audio DMA clock for reset. Keep all previously
+published IDs unchanged.
 
-This removes the Sparse -Wshadow warning. Rebuilding drivers/staging/
-with C=1 CF=-Wshadow on x86-64 confirmed the warning was gone.
-
-OpenAI Codex helped identify the warning, remove the redundant declaration,
-run the build checks and draft this commit message.
-
-Signed-off-by: minyu_c <dongdongcao84@gmail.com>
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/staging/media/sunxi/cedrus/cedrus_h264.c | 1 -
- 1 file changed, 1 deletion(-)
+ include/dt-bindings/clock/exynos7-clk.h | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-index fc54d99..e3d5b27 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_h264.c
-@@ -140,7 +140,6 @@ static int cedrus_write_frame_list(struct cedrus_ctx *ctx,
- 	output_buf->codec.h264.position = position;
+diff --git a/include/dt-bindings/clock/exynos7-clk.h b/include/dt-bindings/clock/exynos7-clk.h
+index fce33c7..4ebc899 100644
+--- a/include/dt-bindings/clock/exynos7-clk.h
++++ b/include/dt-bindings/clock/exynos7-clk.h
+@@ -125,7 +125,8 @@
+ #define PCLK_WDT			3
+ #define PCLK_TMU			4
+ #define SCLK_TMU			5
+-#define PERIS_NR_CLK			6
++#define PCLK_MCT			6
++#define PERIS_NR_CLK			7
+ 
+ /* FSYS0 */
+ #define ACLK_MMC2			1
+@@ -200,5 +201,8 @@
+ #define PCLK_I2S			3
+ #define PCLK_PCM			4
+ #define ACLK_ADMA			5
+-#define AUD_NR_CLK			6
++#define PCLK_UART			6
++#define SCLK_UART			7
++#define ACLK_SRAMC			8
++#define AUD_NR_CLK			9
+ #endif /* _DT_BINDINGS_CLOCK_EXYNOS7_H */
 
- 	if (!output_buf->codec.h264.mv_col_buf_size) {
--		const struct v4l2_ctrl_h264_sps *sps = run->h264.sps;
- 		unsigned int field_size;
-
- 		field_size = DIV_ROUND_UP(ctx->src_fmt.width, 16) *
 -- 
-2.53.0
+2.56.1
+
+
 
