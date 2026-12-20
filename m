@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1A81606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE834606A335
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 12:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xRBd1uE7;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0yqcTmnB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gB8wUxAG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7YcNQhA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Cptf74hsCzLX7E8NJI9HFE9iCR60oTm1IPy4QUg4yr0=; b=xRBd1uE72f3PW+
-	8Uz8jwEfwBooIIG0X1chpS6IhcMQqEAdyQ6mICAqXc37NeFHwdtINpmtV60cof1b87dr15cBSH+Yr
-	BkEnSfm3SmV7k3T+lRdsfT2A7V7IICdSbhc6rnvp9VgzOlUJpkj9PeSb/j7V+3UVKZE45cRCstPYD
-	KIf1YM8UeqAxCFNsi4xEfsVzSOASGSHyfZrZsYgxcOVh/tvcSAjvZRwXRUDxe70qC5YaN7kNHGIu7
-	r2ydOfdvnfHmmshLwvtDG3xxW0Ipsf4qBysNbUAV/2venVHpiMV4nCiPDMfY7hI4vfgXYsVV9nQLN
-	o7ztngg6AbkrQmFVe85w==;
+	List-Owner; bh=qQzkr7saW6oIG8+MKl2B/qyVlACLrxYURPSEZFmrmfk=; b=gB8wUxAGe5OD8F
+	DT0pHMiVqHozpyjupVl/c1h609J2dEuBC8SfzN/SFARXxY6UGX8ED+hY5csAJoMad3e6BnqWa7kzc
+	FuaMsvfSKDI+e2qvGKngdlpBvDfDPkMpSr8pGqRSA2JLOnjEjf+XEJ8BDX2WkSmkqu2NP1RSHK1SL
+	geTEfHWcsX4rKF0CNEI9tQ9Z5H8VJVwdQS16fj/reFcYElwPZwqEW4R3fGFckJn0E2C4Q/owwtETs
+	exQ7/t2npoMirobKkX5vbC1M0GHO1tV2TFC6QxJXMztn+5h7sgAYB1fk53kKgLTJiLaFkOPO3euBB
+	KbbSGj7uuabxdny+os1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfFwE-000000069Qt-2LuJ;
+	id 1xfFwE-000000069RZ-3MaY;
 	Sun, 20 Dec 2026 12:22:54 +0000
-Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfFw6-000000069Mi-38F0
+	id 1xfFwA-000000069O6-0Bcp
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 12:22:49 +0000
-Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4ef23c94113so544100f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 04:22:46 -0800 (PST)
+	Sun, 20 Dec 2026 12:22:51 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so20123025e9.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 04:22:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797769365; x=1798374165; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797769368; x=1798374168; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Cptf74hsCzLX7E8NJI9HFE9iCR60oTm1IPy4QUg4yr0=;
-        b=0yqcTmnB2JGcv7ACevjmc/242RW9AOiWJbWdBYAZvs5qFu/1V5Y1vd7hiLJijqxeAg
-         n8zfHGvCQnpotHMDsTd69gXZz5eV0b3f/ObCy0SPiPkm0j2FLCNvE0zkRb/ftFFeOn+q
-         ImjyZuDGIsk5l9TnCeLF7Z5VoxVrXfb+pAlWG9tPnChxPuPuHkesA2HgkDAZQ3GkiMOn
-         fspBLNKLLDe+gOEuFfHUszIoHHbJpQu7RdjAiq2DioRMPUWMC9QfqcrJYTa9TdJ1sXcq
-         NohSkbVnloe45XrYOHz9nuh0xYrddRSv+dBWpO39e6AnjNZ/Xw9VDkoTkNppw3+rZn1y
-         U0DA==
+        bh=qQzkr7saW6oIG8+MKl2B/qyVlACLrxYURPSEZFmrmfk=;
+        b=Q7YcNQhAllShXeO2KNaKb4MoptzYkOLPaytlsa/SVreYzrk3/b78TLxsPn6ZInqy57
+         2bltmsoE8UupqbeFvxaTbtSx6r8aAEI68E+8EMvUfs9aw2E/L6SJkickctyoL8NwjOtH
+         am0awF+e1UweXG9OyNPIf8IRqzzGa+8q9yE1ZyJpFtxKD8PGLWQtSDLB3wK7X4KIfuqU
+         1QcvKQHzbBs03Ri4fnmYsy/4aZ1/SSWp2evU79tlxeAQVu2z+GxrWVF+DTcBHFNrX0Ac
+         7dWY3nwFbZfE2Rf1lJpG6JBm+o3ll2kBEsSpFqqcljfcPhbGEi4g40aXMOZf2vg4FH2W
+         E3dQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797769365; x=1798374165;
+        d=1e100.net; s=20260707; t=1797769368; x=1798374168;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Cptf74hsCzLX7E8NJI9HFE9iCR60oTm1IPy4QUg4yr0=;
-        b=xdKR5/EVNer+gmCg683PBgcIithX9771uf+vdMa72KJFn9GPWYcMuyBqsQq1YcsWhb
-         Zg1ktgvFkMjjTj4dva4znuIGsrQ/56f4OlNHL5gpuDPFCgmWGRZmGFj3mrhGR8sgJ5lP
-         89d6faZz+L1N/ZizE9pZqlywK6ArEawkFjRtsUpXy0+vjAuOeaotf8WIi1jkDLV5nTkP
-         JNAGLCJbpQJFB2xE79EHLG3BoUbBL/l4jThNdQPXvKw2xEpozr174v2/Mb4l2UAjBb9v
-         6TtYsbCHwSJg6godMqE0xSNG64TYu/BK+kUr8DadSmgysB8PeT5tE9+65cmsrG0W6ybN
-         Ylhg==
-X-Forwarded-Encrypted: i=1; AL+hErGY2X7UraaZ/F9mDoVcdVDgVnAYTymW9aVQq+YNcgnLrAtsALD8ONUL5UKkUkpSYhumIddsN+7QW4mC0gNYoxhx@lists.infradead.org
-X-Gm-Message-State: AB4q+uFubjCpTLu0spbLYGIHsLX/ctzGOwtB+jyVVAJJRv76Rm0QVPZ2
-	v8JAo2Kb4xs7tIpSEC12WjXlANfH+YYC/9n+E8/EvJCgDv5QAf0rOUyf
-X-Gm-Gg: AZFdTZe+u+3Xc65WVFuYcPj2qrjhEshVNOkPJALf+8I3bRcIy9d13VFxq2+MO5GCy4u
-	Qa7d18hg67dLVb65lMlBDMbPBNd8z7nbjUs+wv5AUodRLUbIyZqW2I3hBi+aZ9YX0QiJTr3HcFs
-	eku03ve6wUYxj2mi1+FyMsXXhYFqmXuM6QRyoPBwN7/nkHtm4n7qP88+sjy7xVVAxqqSwP2OgYy
-	SBisqcjOe5otXI/f+DFhbhLAAVpUJ8na7tL8yNugDRR7XTU4Tvq7HlKuZL4iSj0bi2AmANYYRh7
-	6fVhAf46ivI30ZEfVOqBB5Zl2GAYClVCW3gMPsz87CsHzVgtegi9GwVrvQkOnj/nbIu24QhieQx
-	ddBTgzTKDxdvo7f8cXl0bSlFxqGc/gBWGpZ6MKLxDs4mWHW75Uy51hkSAtJ+sUvtNFRxkmq1V1i
-	n8h4/9LigOh8MNfnAnjV27GuzEPFMKB3r5oSpo1Y7GKWq4uz+U5oUl89FzWr/EerHncNO2ioUft
-	ULD9nxDpsk9zNZzpVRss+RxZyT+XsushcuEWS3C+uBZhXtl52mof307VMUITtEtT5Yluj2TbdLu
-	fWJIsFa2o12C8mTyz5ZCX2ADf9wj7XPKnj1R4YftmRFyY1jfXcKxb4BAJ1XM8IuGkwTaeBO/iG0
-	L+O2JEl1sYfdW1lMQvow=
-X-Received: by 2002:a05:600c:692:b0:4bc:38fc:8140 with SMTP id 5b1f17b1804b1-4bdaddce8fcmr77675975e9.2.1797769364803;
-        Sun, 20 Dec 2026 04:22:44 -0800 (PST)
+        bh=qQzkr7saW6oIG8+MKl2B/qyVlACLrxYURPSEZFmrmfk=;
+        b=eNpy5vCWjLwhJD9/5MyOPnGdiBDyoeUr/NgkI67woPYZ4SYe2dTYQJt8GVN6hSNCsM
+         Z85lD9VI1JvaxFHmlSsGSBlFjXi0blSTMZVxO+Yb0Ehx9dBDgz43MtLCZOIhcnflQGEA
+         zqibsuLWLc4wIoOKdVcuyUYyEodauee1HzUiRTylcfU7kGtDD192rZxm6ubutB5lyTk4
+         oZ9qnM33Y0aLE655GzKo53vip6dfWjmPMxnm1GMq4ZCrUtM0Bshe4Z+YwMaCjcA057OM
+         3hf3iPv6uqQe6jFBF4Uouam9wk3qlYVXlxTQW+C6T7ajaoAv92/UYh94PbOwip+0mPsC
+         yExg==
+X-Forwarded-Encrypted: i=1; AL+hErFkeOtufHBWtPaaBFMOIDRBy5y8G5ju2g5HarAbLJv9JjMXad4lQN4aCT+8d7qbvoCR76KpLXlU4rbNDbJHitbY@lists.infradead.org
+X-Gm-Message-State: AB4q+uEl8YK5pUi+BBeXKkpRLfRaoAfePw0Jvp3NihCGr3EXkUbY/gnI
+	dv8t17bJNm5QeC765W1dYL0NVf+MtzfjldZ6PYyi/Y68wd4lIXfIum9L
+X-Gm-Gg: AZFdTZcuOkw57/ew9udF960mV8JHQubj3wIx42c4JbxNUI5B8DdXDh4DnUhTwbFICZT
+	Kl9qS4xO9p2aIUzfnbeAdcAf6OZEznnu5ZHXAU+mt7jC9YNdBrVfVOW+uYWcMpn8geZgCiH/b56
+	TSkpNO6pisv4XHkbIWtUMrxivOBYKXNbkVY2N7qLRmXknmTATkQCZBsPhn8JmKQPnn1sBYykgeO
+	Jkt9Gdpju2/rPUWo92AwlyI06FGHPq42kwBiI7gd7+vT8OooHO77M8ZNVeMGL/qddBuzQove2hw
+	FVzYUjtwHdSO3OQ/pBkWwsLLaaZVNG7+5oYDZmaeyD7DLSM7MdylaBxpPeWZhs1jiH17cVrLN8q
+	Aam/PbHowuqmgATLaKn1Dtt31KDiOx1hKgkBBT2EEqN7Ne5YoBAWjh69CznyW9dj786hCJ6vhNf
+	XJ0vpeWqV8FuNQ5lPuORAP3gaWo9PSmx4qekMWHLs8A5vsdAYJfDvNjrYb3sywqx1/bHSA0Bv9c
+	SST8xArMRmQQEwIf6E3vUEEPMbRwdj1Al9HOP5MwbpLis5fWUvvVAyG4sj71RXJUXhezemPxAGo
+	rzyJsVsstsBqoiQUmTpSeT4U+ruE1qzT79ueJtsacJ3zqBZdWreermawYM4unSe1rqf8y2YO
+X-Received: by 2002:a05:600c:46ce:b0:4a2:59:f568 with SMTP id 5b1f17b1804b1-4bdb28b6f31mr73929655e9.14.1797769368191;
+        Sun, 20 Dec 2026 04:22:48 -0800 (PST)
 Received: from [192.168.100.235] ([154.182.98.151])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.22.41
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.22.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:22:44 -0800 (PST)
+        Sun, 20 Dec 2026 04:22:47 -0800 (PST)
 From: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Date: Sun, 20 Dec 2026 14:21:15 +0200
-Subject: [PATCH v7 01/10] iio: adc: at91_adc: skip unpopulated triggers on
- teardown
+Date: Sun, 20 Dec 2026 14:21:16 +0200
+Subject: [PATCH v7 02/10] iio: trigger: document that
+ iio_trigger_unregister() is not NULL-aware
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-at91-adc-v7-v7-1-9ef936d4e3d9@gmail.com>
+Message-Id: <20261220-at91-adc-v7-v7-2-9ef936d4e3d9@gmail.com>
 References: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
 In-Reply-To: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -95,19 +94,20 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Maxime Ripard <mripard@kernel.org>
 Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- stable@vger.kernel.org, Joshua Crofts <crofts@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
  Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=1561;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=1049;
  i=abdelnasserhussein11@gmail.com; s=20261130; h=from:subject:message-id;
- bh=Nb81AOL7NSJXv6lqp1t0+o2TkpGCdYcJeZI+PP4db/w=;
- b=x9qF2RTVNxDOWvmWjNGFY69cCNSgg88EsJz3yErgtCUXL4Q6yk/Km9giv6KWeFpQAQBRRUHa9
- oenrlan1dd4CqVB1m8hrIhaoQcMgqd6JpWZV32ddeNpC4PO/kTOzcbr
+ bh=XQeCpywarMCmkXm8BhRX11RHArNYEE9iGLxnDQLzCC0=;
+ b=MdvLj4E//rSqgOwAAOHRDX0LqUrPRCPBk9bkWX2ofp55y1ZAaPDEUAUOBmIQQefWvB6RBlaRU
+ bOhtOS/Xq80BWRAQ7SlUKIPrACVJYa4+IYkDcg4QLRTVHBCqNKx7A0Y
 X-Developer-Key: i=abdelnasserhussein11@gmail.com; a=ed25519;
  pk=Dmo6Edgd8J/+KWpQVKEL2K7SRVNAVmPL14Bhmt3tWrY=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_042246_804827_EFB72869 
-X-CRM114-Status: GOOD (  11.84  )
+X-CRM114-CacheID: sfid-20261220_042250_121315_7E713130 
+X-CRM114-Status: UNSURE (   9.98  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -127,50 +127,32 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver keeps an array of triggers and leaves the slots for external
-triggers unpopulated (NULL) when the "atmel,adc-use-external-triggers"
-property is not set. Both the error rollback path in
-at91_adc_trigger_init() and at91_adc_trigger_remove() walk the whole
-array and call iio_trigger_unregister() and iio_trigger_free() on every
-entry, including the empty ones, which dereferences NULL.
+iio_trigger_unregister() dereferences its argument without a NULL check,
+so it must only be called for a trigger that was successfully registered.
 
-Skip unpopulated trigger slots in both loops.
+Document this so that callers do not assume that unregistering an
+unallocated trigger is silently ignored.
 
-Make a minimal fix to simplify backporting. Moving over to device managed
-cleanup will shortly remove this code.
-
-Fixes: 0e589d5fb317 ("ARM: AT91: IIO: Add AT91 ADC driver.")
-Cc: stable@vger.kernel.org
-Reviewed-by: Joshua Crofts <crofts@kernel.org>
+Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 ---
- drivers/iio/adc/at91_adc.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ include/linux/iio/trigger.h | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
-index 59d6ee25c30e..ad9b1c4796ba 100644
---- a/drivers/iio/adc/at91_adc.c
-+++ b/drivers/iio/adc/at91_adc.c
-@@ -661,6 +661,9 @@ static int at91_adc_trigger_init(struct iio_dev *idev)
+diff --git a/include/linux/iio/trigger.h b/include/linux/iio/trigger.h
+index bce3b1788199..217d23f3ea22 100644
+--- a/include/linux/iio/trigger.h
++++ b/include/linux/iio/trigger.h
+@@ -139,6 +139,9 @@ int devm_iio_trigger_register(struct device *dev,
+ /**
+  * iio_trigger_unregister() - unregister a trigger from the core
+  * @trig_info:	trigger to be unregistered
++ *
++ * This function does not check for NULL pointers.
++ * Callers must only pass successfully registered triggers.
+  **/
+ void iio_trigger_unregister(struct iio_trigger *trig_info);
  
- error_trigger:
- 	for (i--; i >= 0; i--) {
-+		if (!st->trig[i])
-+			continue;
-+
- 		iio_trigger_unregister(st->trig[i]);
- 		iio_trigger_free(st->trig[i]);
- 	}
-@@ -674,6 +677,9 @@ static void at91_adc_trigger_remove(struct iio_dev *idev)
- 	int i;
- 
- 	for (i = 0; i < st->caps->trigger_number; i++) {
-+		if (!st->trig[i])
-+			continue;
-+
- 		iio_trigger_unregister(st->trig[i]);
- 		iio_trigger_free(st->trig[i]);
- 	}
 
 -- 
 2.56.1
