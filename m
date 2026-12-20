@@ -2,66 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDDA606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 16:48:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048D7606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 16:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2kcA4QN3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiB1rtS5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X5cQAlE4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ydc6qr+O
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7+jZtaqC78Rl1cON7fGlpr/kX8kHfVHUI99js3zy+sA=; b=2kcA4QN3akM+Bh
-	NEM8VZVkMw4GG4l/0nG2BGOduJwP1NTcpPuv/nLHEgWnD39hhsqF8x6WQXXg0gQRai9e+/mfYykIp
-	LRgDo/nhcRTkBK2qZtpepDqEwShp6katMIobbE0frgt6cKgqqdxPQ+kEzTMhfDTxuZOMrCfZUJwFa
-	47z20Ui0BxMAK+/jF4sadwlimjPqt6D/I0O1ySDej2YfotEMAxnRLzsYbWaZ0QJt7lsSoj/jnPZtk
-	U3OLnFcD1BpCOFfrPu9mgx/ZNaj5/iB+VXYtQ3jac+7t+WJCW+JyUwj2npa7Cw6oXGcCKLROw5+QK
-	1r97aRGpA70D7x6G92xw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cSoHEsUIapX/hGZE4ZlKwIQHX7rHU6DP6yyawi33LKg=; b=X5cQAlE4lB19wCYKCGL4ipZAtS
+	0HKWSPN939XkAI+vp4MSHisZtp2VbNhjRmDRYO1ZuZ2GBEfRvEQgmj7QqPAc0DDX96QnoG7JK1kL3
+	OZ1V6SVc5k7Ga0sa47ien/oTGZEaMdFKo7G6sYWu7enKQJYHuLDwjImeYyTJOdrzq/+dUVF30tPN5
+	hZlwN0TndbpO/M3GRJYsTPDnCTV30T+UuIYWslWQmMUm0w9SV9Kn+u6X1QUasQQzJNbWp172YdvhH
+	nxIuqFoZp3nD1ketqL/pQ6rpD0tXuAeXMi41UuOzR2vEr2uUkIpkNW7bL3g8P0cNvOWZjHOZHG8KQ
+	C6NfvblA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfK4h-00000006ZZC-42hf;
-	Sun, 20 Dec 2026 16:47:55 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfKCS-00000006Zzp-3ncz;
+	Sun, 20 Dec 2026 16:55:56 +0000
+Received: from vps0.lunn.ch ([156.67.10.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfK4g-00000006ZZ1-1PG4;
-	Sun, 20 Dec 2026 16:47:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B685F4452E;
-	Sun, 20 Dec 2026 16:47:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 302771F000D9;
-	Sun, 20 Dec 2026 16:47:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797785273;
-	bh=7+jZtaqC78Rl1cON7fGlpr/kX8kHfVHUI99js3zy+sA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=SiB1rtS59QvIfCtjcTg+NeGCSyq9cLUoLxj1iyQg+gZsCP55tskG806x6JlKv5oLr
-	 q4THA1pZvmL34i9lJwXAqA9NeZKReC/FwseZ0WKKlCNsBFuduvrVNTdzaMfAYBCX7m
-	 xTN48hUPfsykuucSQvWNzciWIF5/Qpu/Z+8I85jvJhA8L2+j+DSlziP6XRJCZFxlR3
-	 Z/uBDysTX0LkCjsrHLyVAY4Eeve9pZRvinn6QXIqRH8YTQJmyUVFDgM+z42QBoBdkq
-	 eMIOV9cN9Xu825/IShnyDw6NeQIkoeGqCy1tLAlF++doPR22IsyFbmWimovfZ0olCN
-	 AqpKcIQe8+4BQ==
-Date: Sun, 20 Dec 2026 08:47:52 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Cc: coderbri@gmail.com, Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi
- <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
- Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Pablo
- Neira Ayuso <pablo@netfilter.org>, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next 0/2] net: ethernet: mtk_eth_soc: flush the PPE
- cache as MediaTek's driver does
-Message-ID: <20261220084752.1c52a2ab@kernel.org>
-In-Reply-To: <20261220-mtk-ppe-cache-flush-v1-0-a5451d7e5269@gmail.com>
-References: <20261220-mtk-ppe-cache-flush-v1-0-a5451d7e5269@gmail.com>
+	id 1xfKCP-00000006ZzR-2yCh
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 20 Dec 2026 16:55:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=cSoHEsUIapX/hGZE4ZlKwIQHX7rHU6DP6yyawi33LKg=; b=ydc6qr+O3WsqPPbsMahsh/DBo9
+	qqzqJDByMzijzfUKlBbcQ5LqUj54GW06n/mEuGnfazVlsSj94I/PyP32XGEci4GAsKMha0lP+o6V2
+	a7C7zA1AWNjh2lpWxak2Vx0C8qwfy/b2MPxGcFTGHmhmkjxNPheWHY15t8Kp+vGqNq9E=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xfKCI-006Gs0-J9; Sun, 20 Dec 2026 17:55:46 +0100
+Date: Sun, 20 Dec 2026 17:55:46 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Cc: Gregory Clement <gregory.clement@bootlin.com>,
+	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] ARM: kirkwood: check ioremap() return value and unmap
+ cpu_config
+Message-ID: <f1eaa8d4-4382-4c21-8f69-69a82ae9dc46@lunn.ch>
+References: <20261220153828.26048-1-davemadmaxxx@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220153828.26048-1-davemadmaxxx@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261220_085553_770801_905FCB05 
+X-CRM114-Status: GOOD (  10.28  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,21 +70,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 20 Dec 2026 11:03:04 -0500 Brien Oberstein via B4 Relay wrote:
-> Two changes to when and how mtk_eth_soc flushes the PPE's entry cache,
-> both bringing it in line with MediaTek's own SDK driver. With flows
-> binding at a high rate, the current flushing makes the PPE relearn
-> long-lived bound flows: it starts one over as a new unbound entry and
-> sends its packets to the CPU until it binds again.
+On Sun, Dec 20, 2026 at 03:38:26PM +0000, David Maximiliano Hermitte wrote:
+> In kirkwood_disable_mbus_error_propagation(), ioremap() is not checked
+> for NULL before readl()/writel(), and the mapping is never released with
+> iounmap().
+> 
+> Return early with WARN_ON() if ioremap() fails, and call iounmap() after
+> updating the register.
 
-net-next is closed, please see announcements on the list
--- 
-pw-bot: defer
+As the comment above this code says, if this fails the system is
+likely to be dead in the near future. So in practice, this never
+fails, otherwise there would of been reports of problems in the last
+17 years since the code was added.
+
+   Andrew
 
