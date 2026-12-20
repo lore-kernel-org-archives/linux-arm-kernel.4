@@ -2,70 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E1A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 19:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2DA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 20:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rJTp1dx+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g/w/liPw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=22ID1oGZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oDva8j2W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8JeYj/3/mzEgjD/s9ou2V9UQy/zkxYZdSpSdUA9nREk=; b=rJTp1dx+RRpHhFlYzfR5hEtLks
-	gjBmAuJTd3Phtn1enjTxJhqLMxhy2U+zU96jDWYb64LIwGaJ68iebEXNHkndL9iiSx8vuhSGEtn4D
-	j1V2b9kDPpdlLhbdzTkGk2AH/9BpiryxGXT2xjgXIYaI1LE8DLku17kkxLDljdFe80DEinH/yP5+p
-	+Z/VHhGXOLKsPhqChXhQCCFS5hKlWW10KxPGp3AB8kmVyPOPgg7xd+gXpLz6Z1pjed13L0EmP4NwX
-	j1fVsoO9IbpOOMzomat4inWpvVKZ/B6+xsdv/tAu/8I/eevE+k83Uemg9l8tHhW6GBjDhfD+ynIIv
-	yvM+oz6A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1A/EaULkPxM7XOyy5aQYg5WkFsjKGVf7maR/QHO8tDA=; b=22ID1oGZlefpsl
+	mdnpaoTdAVcFUuEPI1iwpnpnlOWU+0U4eMLdo5JoMGP0m8UQVBl7UXgQ2BsblC+TC8u9igH2nOi2B
+	TxMJJjOVOsGWQwE/fGSesWYSO2XXJQ8wdxa768ThjuzXg5lXM31V9PBySj310hjr6vd4JE2LrnGJ1
+	O9batkfkaza0hRPhwK0NDL7uAqwE2DnsCYuItuwxK95Z56AqkJ3AqMpUoRsjWEilWUV6+qGjfRZKV
+	yp6DL7QPyuly1wFn/Qlx/eLbaJe2Jx6CKXKq8ZhdM70Gk6+Wz8YLQDx60S+FMiq6ZD1+vCv3buhSR
+	6T4a1nt2CwMngSlEW25w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMsk-00000006kmi-46Eb;
-	Sun, 20 Dec 2026 19:47:47 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfNHe-00000006ltM-1358;
+	Sun, 20 Dec 2026 20:13:30 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMsj-00000006kmc-22b9
+	id 1xfNHc-00000006ltG-4A0R
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 19:47:45 +0000
+	Sun, 20 Dec 2026 20:13:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 98E8960CBC;
-	Sun, 20 Dec 2026 19:47:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2A1C1F000DA;
-	Sun, 20 Dec 2026 19:47:43 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 97B7840720;
+	Sun, 20 Dec 2026 20:13:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BB481F000D9;
+	Sun, 20 Dec 2026 20:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797796064;
-	bh=8JeYj/3/mzEgjD/s9ou2V9UQy/zkxYZdSpSdUA9nREk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=g/w/liPwqO5y1Tu/KHd5h+3SahxfVFzl06OoKlmkuSE8VlvcNLbXMciyRlyy+zdl6
-	 KfNHdjBvEoeoTIjueRimwy/ih7H9iDnRdBEKV/lFdybc2G5I5EPrkDQ6VSOrIj05Il
-	 wGPBkDcuAkudlIfnHddUjjvLGQT3vl7r/GWbsuCk5iH2GVRdn/h6SbXJ0OvV4d6CdY
-	 cGmRVjgtH7y7yM/iyNPmJsLENJEM8wC4FpRE7RDaMcyAZRGlIAYFXlUI8Y1e7RRB92
-	 oLM8x11P7MwBf4e+sTzDnlqb384CKfmCBqHHt8AoDaLIUSecZL1CjkfjImkGm1WrKz
-	 nwpBMf9PCaoWA==
-Date: Sun, 20 Dec 2026 11:47:42 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Tomas Paukrt <tomaspaukrt@email.cz>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>, Marek Vasut <marex@denx.de>,
-	linux-crypto@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 6/7] crypto: mxs-dcp - Keep the state of a hash in the
- request
-Message-ID: <20261220194742.GA6798@quark>
-References: <20261220190011.313877-1-tomaspaukrt@email.cz>
- <20261220190011.313877-7-tomaspaukrt@email.cz>
+	s=k20260515; t=1797797608;
+	bh=1A/EaULkPxM7XOyy5aQYg5WkFsjKGVf7maR/QHO8tDA=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oDva8j2WWimxTany0egktTbu8WN94VvKMAxNW8EXteCtZQ3bVt7ngZrhMWv9NbAbr
+	 aXdpoc12nOE1UbJml9QiXaPqe24Btq7KIzm+Ho0H4z6p2IoLlOmbEVaSZsy4EqIAA1
+	 yadmumXzWQUNFCuMICNbGoLXGqbbi1uAOJ2jyNnGxY8JoihyDDFtNfXhRs70xWElWL
+	 ysiHL5BzqdU/y260gGvA42ng/lM5hMp4SY2ijotmYvCD6VarfSzK9mfqJWyOC19/J/
+	 ee8IBZkUZ+UN7YfvUpNWEfSdES846uXm0LPIbrPFCkwcPX3zMUcde07/ogL6XMbTxu
+	 aeXHpIsPphDvA==
+Date: Sun, 20 Dec 2026 20:13:16 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
+ Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
+ Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+ kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 12/18] iio: adc: s2mpg10-meter: add suspend and
+ resume support
+Message-ID: <20261220201316.4ffb06b9@jic23-hlaptop>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+	<20261217-s2mpg1x-odpm-v2-12-662d53412758@linaro.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220190011.313877-7-tomaspaukrt@email.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,24 +77,196 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 08:00:04PM +0100, Tomas Paukrt wrote:
-> The state of a hash is kept in the hardware and in the context of the
-> transform, and partial blocks are collected in a bounce buffer that is
-> shared by all requests. The hashes of concurrent requests are therefore
-> mixed up, which gives wrong digests as soon as two requests are hashed
-> at the same time. Moreover, update() takes a mutex even in atomic
-> context
+On Thu, 17 Dec 2026 22:34:13 +0000
+Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
 
-This sounds quite critical!  How were these bugs not noticed before, and
-why doesn't this commit have Fixes and 'Cc stable'?  And why isn't this
-driver already marked BROKEN?
+> Stop the power meter during system suspend if a buffer is active,
+> latching the hardware accumulators first since they cannot be read
+> while suspended. Energy consumed during suspend is not counted.
+>=20
+> On resume, re-enable the meter and wait for settling asynchronously via
+> a delayed work so system resume is not stalled. Triggers arriving while
+> settling is in progress are skipped via st->running so shared triggers
+> and task freezing are not stalled, and the delayed work reschedules
+> itself on transient initialization, bus, or latch errors so an active
+> buffer does not stall.
+>=20
+> For hibernation, restore the DSM trim offset on freeze and poweroff
+> (propagating errors) and invalidate the regmap cache before re-running
+> hardware initialization on thaw and restore so the offset is not applied
+> twice or lost across power loss.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+This ends up rather complex, but seems one or two bits probably belong
+in earlier patches which will help a bit wit that.
 
-- Eric
+More generally take a look at the Sashiko feedback.  Not bad for a driver
+of this size and complexity but there are some things in there that
+probably need addressing.
+https://sashiko.dev/#/patchset/20261217-s2mpg1x-odpm-v2-0-662d53412758%40li=
+naro.org
+
+
+> ---
+>  drivers/iio/adc/s2mpg10-meter.c | 353 ++++++++++++++++++++++++++++++++++=
+++----
+>  1 file changed, 324 insertions(+), 29 deletions(-)
+>=20
+> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
+ter.c
+> index 0c4624e4f1cc..0a3fc465315f 100644
+> --- a/drivers/iio/adc/s2mpg10-meter.c
+> +++ b/drivers/iio/adc/s2mpg10-meter.c
+
+
+> +static int s2mpg10_meter_dsm_trim_write(struct s2mpg10_meter *st, u8 val,
+> +					u8 rollback)
+
+This helper seems useful before this patch, push back to where it
+first becomes useful.
+
+> +{
+> +	int ret;
+> +
+> +	lockdep_assert_held(&st->lock);
+> +
+> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> +				 S2MPG10_METER_DSM_TRIM_LOW, val);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> +				 S2MPG10_METER_DSM_TRIM_HIGH, val);
+> +	if (ret) {
+> +		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> +				   S2MPG10_METER_DSM_TRIM_LOW, rollback);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static int s2mpg10_meter_dsm_trim_init(struct s2mpg10_meter *st)
+>  {
+>  	unsigned int lo, hi;
+> @@ -531,6 +578,9 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg10=
+_meter *st)
+> =20
+>  	lockdep_assert_held(&st->lock);
+> =20
+> +	if (st->dsm_trim_applied)
+> +		return 0;
+> +
+>  	ret =3D regmap_read(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET, &lo);
+>  	if (ret)
+>  		return ret;
+> @@ -544,36 +594,32 @@ static int s2mpg10_meter_dsm_trim_init(struct s2mpg=
+10_meter *st)
+>  	trim =3D orig;
+>  	adjusted =3D min(trim + S2MPG10_METER_DSM_TRIM_OFFSET_WA, S8_MAX);
+> =20
+> -	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -				 S2MPG10_METER_DSM_TRIM_LOW, adjusted);
+> +	ret =3D s2mpg10_meter_dsm_trim_write(st, adjusted, orig);
+
+As below, push back to original patch.
+
+>  	if (ret)
+>  		return ret;
+> =20
+> -	ret =3D regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> -				 S2MPG10_METER_DSM_TRIM_HIGH, adjusted);
+> -	if (ret) {
+> -		regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -				   S2MPG10_METER_DSM_TRIM_LOW, orig);
+> -		return ret;
+> -	}
+> -
+>  	st->dsm_trim_orig =3D orig;
+> +	st->dsm_trim_adjusted =3D adjusted;
+>  	st->dsm_trim_applied =3D true;
+>  	return 0;
+>  }
+> =20
+> -static void s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
+> +static int s2mpg10_meter_dsm_trim_restore(struct s2mpg10_meter *st)
+
+Push this signature change back to original patch to reduce churn.
+It is fine to always return 0 at that point.
+
+>  {
+> +	int ret;
+> +
+>  	lockdep_assert_held(&st->lock);
+> =20
+>  	if (!st->dsm_trim_applied)
+> -		return;
+> +		return 0;
+> +
+> +	ret =3D s2mpg10_meter_dsm_trim_write(st, st->dsm_trim_orig,
+> +					   st->dsm_trim_adjusted);
+> +	if (ret)
+> +		return ret;
+
+This can go back to the earlier patch as well.  No need to justify factoring
+out a helper that you are going to need later in the series.
+
+
+> =20
+> -	regmap_update_bits(st->regmap, S2MPG10_METER_DSM_TRIM_OFFSET,
+> -			   S2MPG10_METER_DSM_TRIM_LOW, st->dsm_trim_orig);
+> -	regmap_update_bits(st->regmap, S2MPG10_METER_BUCK_METER_TRIM3,
+> -			   S2MPG10_METER_DSM_TRIM_HIGH, st->dsm_trim_orig);
+>  	st->dsm_trim_applied =3D false;
+> +	return 0;
+>  }
+
+
+> +static int s2mpg10_meter_restore(struct device *dev)
+> +{
+> +	struct s2mpg10_meter *st =3D dev_get_drvdata(dev);
+> +	int ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	/*
+> +	 * The boot kernel or a power-off cycle may have changed or reset the
+> +	 * PMIC registers; clear dsm_trim_applied so hw_init() reads fresh.
+> +	 */
+> +	st->dsm_trim_applied =3D false;
+> +	st->needs_hw_init =3D true;
+> +	ret =3D s2mpg10_meter_ensure_hw_init(st);
+> +	if (ret) {
+> +		dev_err(dev, "failed to reinitialize meter on restore: %d\n",
+> +			ret);
+> +		if (st->buffered)
+> +			schedule_delayed_work(&st->resume_work, HZ);
+
+Perhaps a comment on why carrying on with this makes sense?
+
+> +		return ret;
+> +	}
+> +
+> +	if (!st->buffered)
+> +		return 0;
+> +
+> +	ret =3D s2mpg10_meter_restart_async(st);
+> +	if (ret) {
+> +		dev_err(dev, "failed to restart meter on restore: %d\n", ret);
+> +		return ret;
+> +	}
+> +
+> +	return 0;
+> +}
+
+>=20
+
 
