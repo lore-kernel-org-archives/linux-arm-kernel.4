@@ -2,117 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD856606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 04:28:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D287B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 04:29:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OjIWj7YE;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=R8fD7zS0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O5gI5Q7R;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=wBMr1mUk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=R3gWw7q3ZMCMZZhgaUO3w+4GMqkXFehO6DrhQp7N3c0=; b=OjIWj7YE/wZiyO
-	c9YS1MwyVlucL9vC8KamKU+wRE7Ghfm1yBIZqRloDHRtDONY/9IIkvcM+5/mIxZXk+Gb8igwIqwp6
-	z7L8AHRj9eL4TUyg6/Lq5V5JsBS3IfpT1RV599BepGJnN5xh8Ocodx6J30XFzdw4PI1ey9/0LtKZ1
-	am7MUgxoKWw3yAJEmPcxy2u78RRVR8cAXZ33b1C3a4j5kDwQ97n+OONp1nZE8NhxVNf/ciklETG5r
-	mD8Hc8xvqzXZmN/jrM0bqzb8Z/j4SY3ti8Xx1mjU4EWOv44hPakY2lP9skwDUa0ewNCXjgszXUhMb
-	OE49+rmGLuddWSy1Vwug==;
+	List-Owner; bh=104zZjKOxAPR5XI8PcUBkmFcX63TuB7yYA/X2aOHCjw=; b=O5gI5Q7RwZcpWp
+	Drg0r14MbJKKfCDYWrjTOEH75Tn7LrLN6A2+6eNpR9Sc8d3PHbtdeZjFV0z3hmoxlfIDC4jmKdWO3
+	FVR+AAmCGFUwyvr6J0XPuvfWuhece1qmOvOvNBN7qIG6E46LtHl/Pl4R1+W2+tSDu1AZ5qXxvMWLq
+	hBXP0oSfJL5j4ISutLO0XklLEEB3vtfoPM5OKNBv77bbihhmWoIHYEqP/z5ut4FeBzf4zfox8ZGL9
+	PB1VVVIZBD0Ai+21O50A61BdaQW3ImgVxux3K8tzAEW/wTl49aXrBKt39ii0+HHLjjLRxKPrTTb6n
+	DEmvjLcJFn/qSxWL7oQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf8WV-00000005hH4-0Ntr;
-	Sun, 20 Dec 2026 04:27:51 +0000
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+	id 1xf8YB-00000005hWt-1hUp;
+	Sun, 20 Dec 2026 04:29:35 +0000
+Received: from out30-113.freemail.mail.aliyun.com ([115.124.30.113])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf8WS-00000005hG8-08sf
+	id 1xf8Y7-00000005hWR-2Jt8
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 04:27:50 +0000
-Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c5690bc00e9so551485966b.3
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 20:27:46 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797740865; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jeb+zQZXIvqr1a2/vNZYF7mVAJTYPHlDQxOWvjGcFtfdPA/GN3etRMt+jsTnHdlCQ6
-         lkWtgY5rv0vvIqXQAHb4dHm9jpzw1uRHS5SohqFmLRk3pdd1Cl2xOgfS69ylGVOlLApe
-         E7glQ9h0y2UFPa8LfKKdqwB9WyxMpSgKiZo9VVfi1hARsSfOOkGCSTtQU9C6dm0+46+C
-         wzNOUYGZihKjRLZ2LkOIsDo1PKyXzsc0PV3GQ0Zi0Zoef0HKxSIqVNTecCTXamjergie
-         pOoi7PblpkdOZ8WdGEo7iXcJeiJjJmou9D2hUE7dSyKgoBINm1fLI5wAHGbXio7L6Ju9
-         gOtg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=R3gWw7q3ZMCMZZhgaUO3w+4GMqkXFehO6DrhQp7N3c0=;
-        fh=d7sTjahm8AtGjN0Vi0lPyW2kdSBcbuY0pqi9xU1gWiA=;
-        b=P50smdZOe57t3K5hpExq/s0v+gKQH818XuBm0tnCTgEkTsiJAuWX0mbIrmJ0qwSEsm
-         uofLGwJa2iVVD0EF6Eg5lyQ15UhYB9/5uDAEFV5RbPE+8VVCLK4P/YV7ToqnxwdvKQpi
-         B2SP8xO15AudXVMekfWWEmcRF8ZQB5E2LSRtwZmajxOKCyaiFNOqS8mxc1GLyH1dWp5L
-         IK0kcs6V+lYvDL5UFtqFkNMVtNwVJg1HIJdOrbfbABXWL6fUMoqRs4NO9BTDlLPmlleV
-         jjPw4sBEA2DwZNoMCpHPrgeGbdoJ0Jocoi8aDjAqhv+Gk17/xQtI/46ExyLeeuVNn8/E
-         hFyw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Sun, 20 Dec 2026 04:29:34 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797740865; x=1798345665; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=R3gWw7q3ZMCMZZhgaUO3w+4GMqkXFehO6DrhQp7N3c0=;
-        b=R8fD7zS0sj7QnO3Cp5bNIz9A9FifTecbhCizy6zKb+MwVKmfVksxy4efWw8VChBrga
-         wXaz7ytmu033czOw4Flxb+kqli5Csp5nLjEilFkkjOr7kGbgxpNoakueRBuO9dE7fXue
-         WSMj2pDyx6x+RimcR6cvKZI8GoqPXVLS4untmJdivEeYNyjEZy8qDpcwCy1wyhWh62wT
-         kXmQiZ1BG4DGQ+0ZFtiv4hW7N+0zgsyZNY5jstt8Zb4poeFsK62IsRWTvTQxkTdn+MSz
-         7HHnYJD54p464ShH/PQWYctyXQiXPupIkYK7TRpvOHsuL00oIk/8SYowu+NIri75afFA
-         HQwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797740865; x=1798345665;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=R3gWw7q3ZMCMZZhgaUO3w+4GMqkXFehO6DrhQp7N3c0=;
-        b=XgjXcNwd2C36QZOpCr+wexc3/fsnYQ26/Qb5cJ7cEfbnIcXKHi24/qrOhPKDajGEqo
-         06nEDyO2+848EiaFV6uwAOiyPn5rmHyVUNV4EMVlGci8i8RA1ngwdlHalmH5tCM0cAn5
-         818cBq/wIajh3IpYfDH2d/DeBUEAmRL+rkYmMLXRLEYP+aDr6eiU5kttla6Am1yqfhQa
-         vw+sMiCtSw1t/HNqa3bD3Uv1j+HQm0qSrbUtUQJfLJ0dj5cqWdeAH37isKp+DcRwn6dD
-         w+yNyB2lDEhXyS7cy4NAxu3mLb4eeFSs9aj2q5vtJaji0SYApdvEywlaMcXsuJ2jSoNw
-         UCMg==
-X-Forwarded-Encrypted: i=1; AL+hErE2k/cHhWEGWp05tTUWecwDoZuWMCnkFogAwCVVbkKaR/+e6tloCdIXmyPI4+EjHYRWbwnpH5mV9H0gMSjgkyUt@lists.infradead.org
-X-Gm-Message-State: AB4q+uFjIwOlXOWVi1d2NM1wGo3a2PTRKw2zi82T90eY/SIhDBTJSFW3
-	J2z7WOpWQ13DBddxfPrM+kLfQ/dfsvSCyF5MZM3yF6dAos+9Apr9UsteRkeQtW3SlkXyDk7TDiL
-	HEZL15jvwmXq0cJAvVCEfWYr+U+rT7LZtVgQmVaJiTQ==
-X-Gm-Gg: AZFdTZdg22Z7io7nsFzsZKkDx7Y2KYmaIZotl/x+1U3nZlRqxMXpfWVDEGiSAHy/GgL
-	nxQPWpzGRGAW7hZQtEi3SJtsdOU6Et2RxbQusSjIgNhFxyelRYZJ6P0jsphGDAI19ghjVEkW3Kk
-	q85BKQNyEi6qREGmrcR8GKr45kV3JkYE+h4ZAMgH8vjLQSPztbA8ca/fiRJGn/JgzpM3sRzTQtS
-	HrBCX74faXcG92fuYfOt8S9aowmAz3NCNFxUH0idNNnUJ2GySfvCWQQhgkfKQm/LvTq+Wr2hhdH
-	U+S+qzd57IPmYZcy8ZfoHXhZMgNfNRFIHN1x1n5Yaz/dQDnTmB8hNgMqNA2CtuKGamaCMIjt/xM
-	RKXnONOd5qz8eINljsDweaeTevAP+CbqWhweq6yHU8K9oTOXS28UAy52PQbFufQsPc0yO8LROQH
-	enQE9IaBkOFhIy
-X-Received: by 2002:a17:907:3d88:b0:c55:f4e3:8485 with SMTP id
- a640c23a62f3a-c599c6d9aa5mr145210066b.24.1797740865150; Sat, 19 Dec 2026
- 20:27:45 -0800 (PST)
+	d=linux.alibaba.com; s=default;
+	t=1797740967; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=104zZjKOxAPR5XI8PcUBkmFcX63TuB7yYA/X2aOHCjw=;
+	b=wBMr1mUk6f1+1jYGbIC7U5cb7MyGfxWbo2JjjHqgGeaV9L7a3VakD2/5gyrffTmAP56zRPiKlvJfwdB0w03C76oES4ZS9WppxLrSBblE7+sxbwXD7BRloeE3cPmLslAVbMfzcHo3o73/i43XOK4JP/h7RHh241W2Bsg5oQv4wQw=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R271e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHi7QFe_1797740957;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHi7QFe_1797740957 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Sun, 20 Dec 2026 12:29:25 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: will@kernel.org,
+	mark.rutland@arm.com
+Cc: bwicaksono@nvidia.com,
+	ilkka@os.amperecomputing.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3] perf/arm_cspmu: nvidia: Preserve inherited BDF filters
+Date: Sun, 20 Dec 2026 12:29:15 +0800
+Message-ID: <20261220042915.1408220-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220020603.2992731-1-jiangtianfeng@linux.alibaba.com>
+References: <20261220020603.2992731-1-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com> <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
-In-Reply-To: <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Sun, 20 Dec 2026 08:27:34 +0400
-X-Gm-Features: Aa3M54o7ppAPojOfurmZG_gv1W74jKcpKS8wTWXrTyTq8jdvkZx_ZdUF_Eze3TI
-Message-ID: <CAKTNdwF2homhdaYdq85713LKsj2aDy0GyOp+61p2rj0UR_xkSg@mail.gmail.com>
-Subject: Re: [PATCH v2 1/3] drm/rockchip: vop2: Add get_dclk_rate callback
-To: Chaoyi Chen <kernel@airkyi.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
-	Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_202748_115252_7379C66C 
-X-CRM114-Status: GOOD (  21.19  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261219_202932_426672_5E157EF2 
+X-CRM114-Status: GOOD (  24.28  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,144 +68,370 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-27.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chaoyi,
+pcie_v2_pmu_event_filter() resolves an empty sibling filter through its
+group leader. When the leader is closed, perf promotes surviving siblings
+to singleton events. A later reschedule can therefore fall back to the
+default root-port filter, although the sibling was previously programmed
+with the inherited BDF.
 
-On Sat, Dec 19, 2026 at 11:33=E2=80=AFAM Chaoyi Chen <kernel@airkyi.com> wr=
-ote:
->
-> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->
-> Add a get_dclk_rate() operation so each VOP2 variant can calculate
-> its dclk rate separately from setup_intf_mux().
->
-> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> ---
->  drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  2 ++
->  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 44 ++++++++++++++++++++++=
-++----
->  2 files changed, 41 insertions(+), 5 deletions(-)
->
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/d=
-rm/rockchip/rockchip_drm_vop2.h
-> index 1c2d7d97a6c2..a2909896ab28 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
-> @@ -270,6 +270,8 @@ struct vop2_video_port {
->   * implement the proper behaviour of different variants.
->   */
->  struct vop2_ops {
-> +       unsigned long (*get_dclk_rate)(struct vop2_video_port *vp, int ep=
-_id,
-> +                                      struct drm_crtc_state *crtc_state)=
-;
->         unsigned long (*setup_intf_mux)(struct vop2_video_port *vp, int e=
-p_id, u32 polflags);
->         void (*setup_bg_dly)(struct vop2_video_port *vp);
->         void (*setup_overlay)(struct vop2_video_port *vp);
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/d=
-rm/rockchip/rockchip_vop2_reg.c
-> index c44648e1bc0d..d17bfa54b516 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
-> @@ -1564,13 +1564,13 @@ static unsigned long rk3588_calc_dclk(unsigned lo=
-ng child_clk, unsigned long max
->   * DSI: mipi_pixclk <=3D dclk_out <=3D dclk_core
->   */
->  static unsigned long rk3588_calc_cru_cfg(struct vop2_video_port *vp, int=
- id,
-> +                                        struct drm_crtc_state *crtc_stat=
-e,
->                                          int *dclk_core_div, int *dclk_ou=
-t_div,
->                                          int *if_pixclk_div, int *if_dclk=
-_div)
->  {
->         struct vop2 *vop2 =3D vp->vop2;
-> -       struct drm_crtc *crtc =3D &vp->crtc;
-> -       struct drm_display_mode *adjusted_mode =3D &crtc->state->adjusted=
-_mode;
-> -       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(cr=
-tc->state);
-> +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_=
-mode;
-> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(cr=
-tc_state);
->         int output_mode =3D vcstate->output_mode;
->         unsigned long v_pixclk =3D adjusted_mode->crtc_clock * 1000LL; /*=
- video timing pixclk */
->         unsigned long dclk_core_rate =3D v_pixclk >> 2;
-> @@ -1692,8 +1692,8 @@ static unsigned long rk3588_set_intf_mux(struct vop=
-2_video_port *vp, int id, u32
->         unsigned long clock;
->         u32 die, dip, div, vp_clk_div, val;
->
-> -       clock =3D rk3588_calc_cru_cfg(vp, id, &dclk_core_div, &dclk_out_d=
-iv,
-> -                                   &if_pixclk_div, &if_dclk_div);
-> +       clock =3D rk3588_calc_cru_cfg(vp, id, vp->crtc.state, &dclk_core_=
-div,
-> +                                   &dclk_out_div, &if_pixclk_div, &if_dc=
-lk_div);
->         if (!clock)
->                 return 0;
->
-> @@ -2483,19 +2483,53 @@ static void rk3576_vop2_setup_bg_dly(struct vop2_=
-video_port *vp)
->         vop2_vp_write(vp, RK3568_VP_PRE_SCAN_HTIMING, pre_scan_dly);
->  }
->
-> +static unsigned long rk3568_get_dclk_rate(struct vop2_video_port *vp, in=
-t ep_id,
-> +                                         struct drm_crtc_state *crtc_sta=
-te)
-> +{
-> +       return crtc_state->adjusted_mode.crtc_clock * 1000LL;
-> +}
-> +
-> +static unsigned long rk3576_get_dclk_rate(struct vop2_video_port *vp, in=
-t ep_id,
-> +                                         struct drm_crtc_state *crtc_sta=
-te)
-> +{
-> +       struct drm_display_mode *adjusted_mode =3D &crtc_state->adjusted_=
-mode;
-> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(cr=
-tc_state);
-> +       int dclk_div;
-> +
-> +       if (vcstate->output_mode =3D=3D ROCKCHIP_OUT_MODE_YUV420 ||
-> +           adjusted_mode->crtc_clock > 600000)
-> +               dclk_div =3D 2;
-> +       else
-> +               dclk_div =3D 1;
+Resolve and cache the effective filter in event->hw.config1 when event
+initialization succeeds, after group validation and before hardware
+assignment. Zero means uninitialized; every resolved filter is nonzero,
+including the default root-port mask. Keep validation and filter callbacks
+read-only, with no dynamic state allocation.
 
-This looks like a behavior change on RK3576 - should it be a separate
-patch, so that this one can stay as a pure refactor?
+Only inherit through a leader on the same PMU. For a software leader, use
+the event's own filter without reading the leader's hw state. When checking
+resident events, read each event's initialized filter rather than its group
+leader, since that leader may be a software event.
 
-> +       return adjusted_mode->crtc_clock / dclk_div * 1000LL;
-> +}
-> +
-> +static unsigned long rk3588_get_dclk_rate(struct vop2_video_port *vp, in=
-t ep_id,
-> +                                         struct drm_crtc_state *crtc_sta=
-te)
-> +{
-> +       int dclk_core_div, dclk_out_div, if_pixclk_div, if_dclk_div;
-> +
-> +       return rk3588_calc_cru_cfg(vp, ep_id, crtc_state, &dclk_core_div,
-> +                                  &dclk_out_div, &if_pixclk_div, &if_dcl=
-k_div);
-> +}
-> +
+Pass the caller's hw_events to implementation validation. Group creation
+uses a fake assignment context whose events pointer is NULL, so vendor
+validation never reads live assignments in that context. The real add path
+continues to use the live context under its existing lock. This avoids NULL
+dereferences and use-after-free when events are added, removed and released
+concurrently.
 
-Best regards,
-Alexey
+For software-led groups, compare the BDF filters of all same-PMU siblings
+while the leader's context mutex is held. Otherwise conflicting siblings
+could be accepted at perf_event_open() and fail only when scheduled.
+Revalidate hardware groups during installation under that same mutex so
+concurrent opens cannot both pass before either sibling is attached. Pure
+software events do not add hardware resource constraints and skip this
+additional validation.
+
+Check every occupied logical counter when validating global filters rather
+than only the first counter below the cycle index. Ampere validation
+likewise uses the caller's assignment context and checks all counters. TGT
+skips only its fake resource lookup; real add still validates live filter
+slots.
+
+Fixing every non-cycle event's filter during initialization preserves the
+same value across stop/reset, restart, leader detachment and partial group
+scheduling rollback, including survivors that have not yet been programmed.
+Cycle events and filter2 are unchanged.
+
+Qoder, an AI coding assistant, helped analyze the perf group lifetime,
+develop the reproducers and state model, and prepare this candidate.
+
+Validation: W=1 object, complete ARM64 Image and standard modules builds
+passed. A real perf-core mock-PMU reproducer showed the previous NULL
+dereference and software-led conflicting opens. The fixed kernel rejected
+the conflict during event initialization, preserved a legal software-led
+group and completed 100000 concurrent open/close iterations without error.
+A synchronized dual-opener test rejected the conflicting install, while a
+software sibling in a hardware group remained valid. Direct
+production-function KUnit passed 17/17 cases and the deterministic state
+model passed 34/34 cases. KCSAN and target hardware validation were
+not run. The chosen event-initialization semantics have not yet received
+maintainer consensus.
+
+Link: https://lore.kernel.org/linux-perf-users/20261220020603.2992731-1-jiangtianfeng@linux.alibaba.com/
+Fixes: bf585ba14726 ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+Changes since v2:
+- Use the caller's assignment context so fake event initialization never
+  reads live event assignments, closing NULL/UAF and resource races.
+- Check software-led siblings and revalidate hardware groups during install,
+  closing sequential and concurrent open gaps while allowing software siblings.
+- Scan all logical counters and skip only the fake TGT resource lookup.
+
+ drivers/perf/arm_cspmu/ampere_cspmu.c | 22 ++++---
+ drivers/perf/arm_cspmu/arm_cspmu.c    | 10 +++-
+ drivers/perf/arm_cspmu/arm_cspmu.h    |  4 ++
+ drivers/perf/arm_cspmu/nvidia_cspmu.c | 82 +++++++++++++++++++++++----
+ include/linux/perf_event.h            |  3 +
+ kernel/events/core.c                  |  4 ++
+ 6 files changed, 105 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/perf/arm_cspmu/ampere_cspmu.c b/drivers/perf/arm_cspmu/ampere_cspmu.c
+index 23abeccc3150..455950f5e00d 100644
+--- a/drivers/perf/arm_cspmu/ampere_cspmu.c
++++ b/drivers/perf/arm_cspmu/ampere_cspmu.c
+@@ -167,6 +167,7 @@ static int ampere_cspmu_validate_configs(struct perf_event *event,
+ }
+ 
+ static int ampere_cspmu_validate_event(struct arm_cspmu *cspmu,
++				       struct arm_cspmu_hw_events *hw_events,
+ 				       struct perf_event *new)
+ {
+ 	struct perf_event *curr, *leader = new->group_leader;
+@@ -177,17 +178,22 @@ static int ampere_cspmu_validate_event(struct arm_cspmu *cspmu,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* We compare the global filter settings to the existing events */
+-	idx = find_first_bit(cspmu->hw_events.used_ctrs,
+-			     cspmu->cycle_counter_logical_idx);
+-
+-	/* This is the first event, thus any configuration is fine */
+-	if (idx == cspmu->cycle_counter_logical_idx)
++	/* Only the locked add path has live event assignments. */
++	if (!hw_events->events)
+ 		return 0;
+ 
+-	curr = cspmu->hw_events.events[idx];
++	/* We compare the global filter settings to the existing events */
++	for_each_set_bit(idx, hw_events->used_ctrs, cspmu->num_logical_ctrs) {
++		if (idx == cspmu->cycle_counter_logical_idx)
++			continue;
+ 
+-	return ampere_cspmu_validate_configs(curr, new);
++		curr = hw_events->events[idx];
++		ret = ampere_cspmu_validate_configs(curr, new);
++		if (ret)
++			return ret;
++	}
++
++	return 0;
+ }
+ 
+ static char *ampere_cspmu_format_name(const struct arm_cspmu *cspmu,
+diff --git a/drivers/perf/arm_cspmu/arm_cspmu.c b/drivers/perf/arm_cspmu/arm_cspmu.c
+index d0b29213f451..aa1778e9cb1a 100644
+--- a/drivers/perf/arm_cspmu/arm_cspmu.c
++++ b/drivers/perf/arm_cspmu/arm_cspmu.c
+@@ -636,7 +636,7 @@ static int arm_cspmu_get_event_idx(struct arm_cspmu_hw_events *hw_events,
+ 		return -EAGAIN;
+ 
+ 	if (cspmu->impl.ops.validate_event) {
+-		ret = cspmu->impl.ops.validate_event(cspmu, event);
++		ret = cspmu->impl.ops.validate_event(cspmu, hw_events, event);
+ 		if (ret)
+ 			return ret;
+ 	}
+@@ -730,6 +730,13 @@ static int arm_cspmu_event_init(struct perf_event *event)
+ 	if (!arm_cspmu_validate_group(event))
+ 		return -EINVAL;
+ 
++	if (cspmu->impl.ops.event_init) {
++		int ret = cspmu->impl.ops.event_init(event);
++
++		if (ret)
++			return ret;
++	}
++
+ 	/*
+ 	 * The logical counter id is tracked with hw_perf_event.extra_reg.idx.
+ 	 * The physical counter id is tracked with hw_perf_event.idx.
+@@ -1294,6 +1301,7 @@ static int arm_cspmu_register_pmu(struct arm_cspmu *cspmu)
+ 		.pmu_enable	= arm_cspmu_enable,
+ 		.pmu_disable	= arm_cspmu_disable,
+ 		.event_init	= arm_cspmu_event_init,
++		.validate_group	= arm_cspmu_validate_group,
+ 		.add		= arm_cspmu_add,
+ 		.del		= arm_cspmu_del,
+ 		.start		= arm_cspmu_start,
+diff --git a/drivers/perf/arm_cspmu/arm_cspmu.h b/drivers/perf/arm_cspmu/arm_cspmu.h
+index 93d5b062de8b..4ec3e27ba8e8 100644
+--- a/drivers/perf/arm_cspmu/arm_cspmu.h
++++ b/drivers/perf/arm_cspmu/arm_cspmu.h
+@@ -192,8 +192,12 @@ struct arm_cspmu_impl_ops {
+ 			      const struct perf_event *event);
+ 	void (*reset_ev_filter)(struct arm_cspmu *cspmu,
+ 				const struct perf_event *event);
++	/* Implementation specific event initialization */
++	int (*event_init)(struct perf_event *event);
++
+ 	/* Implementation specific event validation */
+ 	int (*validate_event)(struct arm_cspmu *cspmu,
++			      struct arm_cspmu_hw_events *hw_events,
+ 			      struct perf_event *event);
+ 	/* Hide/show unsupported events */
+ 	umode_t (*event_attr_is_visible)(struct kobject *kobj,
+diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+index af256f662731..0d949184818a 100644
+--- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
++++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+@@ -439,6 +439,11 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
+ 	const struct nv_cspmu_ctx *ctx =
+ 		to_nv_cspmu_ctx(to_arm_cspmu(event->pmu));
+ 
++	/* A resolved filter is always nonzero; zero means not initialized yet. */
++	filter = READ_ONCE(event->hw.config1);
++	if (filter)
++		return filter;
++
+ 	filter = event->attr.config1 & ctx->filter_mask;
+ 	if (filter != 0)
+ 		return filter;
+@@ -446,7 +451,7 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
+ 	leader = event->group_leader;
+ 
+ 	/* Use leader's filter value if its BDF filtering is enabled. */
+-	if (event != leader) {
++	if (event != leader && leader->pmu == event->pmu) {
+ 		lead_filter = pcie_v2_pmu_event_filter(leader);
+ 		lead_bdf = pcie_v2_pmu_bdf_val_en(lead_filter);
+ 		if (lead_bdf != 0)
+@@ -457,7 +462,43 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
+ 	return ctx->filter_default_val;
+ }
+ 
++static_assert(NV_PCIE_V2_FILTER_DEFAULT != 0);
++
++static int pcie_v2_pmu_event_init(struct perf_event *event)
++{
++	if (event->attr.config == ARM_CSPMU_EVT_CYCLES_DEFAULT)
++		return 0;
++
++	WRITE_ONCE(event->hw.config1, pcie_v2_pmu_event_filter(event));
++	return 0;
++}
++
++static int pcie_v2_pmu_validate_sw_group(struct arm_cspmu *cspmu,
++					 struct perf_event *event,
++					 u32 new_bdf)
++{
++	struct perf_event *sibling;
++
++	/* Group initialization holds the software leader's ctx->mutex. */
++	for_each_sibling_event(sibling, event->group_leader) {
++		u32 filter;
++
++		if (sibling->pmu != event->pmu ||
++		    cspmu->impl.ops.is_cycle_counter_event(sibling))
++			continue;
++
++		filter = pcie_v2_pmu_event_filter(sibling);
++		if (new_bdf != pcie_v2_pmu_bdf_val_en(filter)) {
++			dev_err(cspmu->dev, "only one BDF value is supported\n");
++			return -EINVAL;
++		}
++	}
++
++	return 0;
++}
++
+ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
++				   struct arm_cspmu_hw_events *hw_events,
+ 				   struct perf_event *new_ev)
+ {
+ 	/*
+@@ -473,9 +514,15 @@ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
+ 		return 0;
+ 
+ 	new_leader = new_ev->group_leader;
+-
+ 	new_filter = pcie_v2_pmu_event_filter(new_ev);
+-	new_lead_filter = pcie_v2_pmu_event_filter(new_leader);
++	if (new_leader->pmu == new_ev->pmu) {
++		new_lead_filter = pcie_v2_pmu_event_filter(new_leader);
++	} else if (is_software_event(new_leader)) {
++		/* Software leaders carry no PCIe filter; use the event's own value. */
++		new_lead_filter = new_filter;
++	} else {
++		return -EINVAL;
++	}
+ 
+ 	new_bdf = pcie_v2_pmu_bdf_val_en(new_filter);
+ 	new_lead_bdf = pcie_v2_pmu_bdf_val_en(new_lead_filter);
+@@ -494,17 +541,27 @@ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
+ 		return -EINVAL;
+ 	}
+ 
++	if (!hw_events->events) {
++		if (is_software_event(new_leader))
++			return pcie_v2_pmu_validate_sw_group(cspmu, new_ev,
++							     new_bdf);
++		return 0;
++	}
++
+ 	/* Compare BDF filter on existing events. */
+-	idx = find_first_bit(cspmu->hw_events.used_ctrs,
+-			     cspmu->cycle_counter_logical_idx);
++	for_each_set_bit(idx, hw_events->used_ctrs, cspmu->num_logical_ctrs) {
++		struct perf_event *existing_event;
++		u32 existing_filter, existing_bdf;
+ 
+-	if (idx != cspmu->cycle_counter_logical_idx) {
+-		struct perf_event *leader = cspmu->hw_events.events[idx]->group_leader;
++		if (idx == cspmu->cycle_counter_logical_idx)
++			continue;
+ 
+-		const u32 lead_filter = pcie_v2_pmu_event_filter(leader);
+-		const u32 lead_bdf = pcie_v2_pmu_bdf_val_en(lead_filter);
++		existing_event = hw_events->events[idx];
++		/* The existing event's group leader may be a software event. */
++		existing_filter = pcie_v2_pmu_event_filter(existing_event);
++		existing_bdf = pcie_v2_pmu_bdf_val_en(existing_filter);
+ 
+-		if (new_lead_bdf != lead_bdf) {
++		if (new_lead_bdf != existing_bdf) {
+ 			dev_err(cspmu->dev, "only one BDF value is supported\n");
+ 			return -EINVAL;
+ 		}
+@@ -640,12 +697,13 @@ static u64 pcie_tgt_pmu_dst_addr_mask(const struct perf_event *event)
+ }
+ 
+ static int pcie_tgt_pmu_validate_event(struct arm_cspmu *cspmu,
++				   struct arm_cspmu_hw_events *hw_events,
+ 				   struct perf_event *new_ev)
+ {
+ 	u64 base, mask;
+ 	int idx;
+ 
+-	if (!pcie_tgt_pmu_addr_en(new_ev))
++	if (!pcie_tgt_pmu_addr_en(new_ev) || !hw_events->events)
+ 		return 0;
+ 
+ 	/* Make sure there is a slot available for the address filter. */
+@@ -911,6 +969,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 		.get_filter2 = nv_cspmu_event_filter2,
+ 	  },
+ 	  .ops = {
++		.event_init = pcie_v2_pmu_event_init,
+ 		.validate_event = pcie_v2_pmu_validate_event,
+ 		.reset_ev_filter = nv_cspmu_reset_ev_filter,
+ 	  }
+@@ -1028,6 +1087,7 @@ static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+ 	cspmu->impl.ctx = ctx;
+ 
+ 	/* NVIDIA specific callbacks. */
++	SET_OP(event_init, impl_ops, match, NULL);
+ 	SET_OP(validate_event, impl_ops, match, NULL);
+ 	SET_OP(event_type, impl_ops, match, NULL);
+ 	SET_OP(is_cycle_counter_event, impl_ops, match, NULL);
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index aa8ce4f29bc8..577c141efe40 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -384,6 +384,9 @@ struct pmu {
+ 	 */
+ 	int (*event_init)		(struct perf_event *event);
+ 
++	/* Optional additional group validation under ctx::mutex at install time. */
++	bool (*validate_group)(struct perf_event *event);
++
+ 	/*
+ 	 * Notification that the event was mapped or unmapped.  Called
+ 	 * in the context of the mapping task.
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 0b015a868df6..b59fffbe9176 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -14388,6 +14388,10 @@ SYSCALL_DEFINE5(perf_event_open,
+ 			    group_leader->pmu_ctx->pmu != pmu)
+ 				goto err_locked;
+ 		}
++
++		if (!is_software_event(event) && pmu->validate_group &&
++		    !pmu->validate_group(event))
++			goto err_locked;
+ 	}
+ 
+ 	/*
+-- 
+2.47.3
+
 
