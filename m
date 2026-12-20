@@ -2,98 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20215606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 22:18:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC2E606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 22:30:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SQ9lRn5k;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EcGVjEcv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YVdMkmln;
+	dkim=pass (2048-bit key) header.d=d-silva.org header.i=@d-silva.org header.a=rsa-sha256 header.s=2025a header.b=Z7cqoKgl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=ocCtVV59KrnN5y47e8CulFqGEqZiTmHUe34uoe1UJ1g=; b=SQ9lRn5kE7+5Boh8focRmokh/T
-	8bXYM2SEZ30s+SX8GYBh0QWnNAmTZlhAHmuXzWrOVbyq6pvtMSD/Bq6y+6+5B77FF97MNbq5OrADf
-	kduYDSQrj7sLqnZ0jUmx5csAYLI0WHvkomb7TK65fGfVW/QGsG6HOF5qlcOVssK5+u2la/wEtwe/p
-	aZxhd5m/vglxmpRieHUGjm94oiVJq5YWXU08kw+yvKhxE/iliKnJFgOyDc9co2YT4sT6xmIDBZOby
-	TOP0Eq7xzgq9I5Ihwt994f8gDoapwQS+gYElyJ+nfv3TJswtix5OasEUfV1Zh2knseo2LfxLojp/T
-	BocXV2Zg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=sOb9DM4UVoMbKef69t+lMy9oeVs/xPABARp+AgPsGrw=; b=YVdMkmlnY8tM7W
+	9OgyppbmXxh2kCyqQ4QkRcOyn8Uy+lzfzR3PrVg6VdvNKkIZpK1EzfTYgJXkmi4678t3i7/WDQjAw
+	a0c4e2/z48+wxMWpZUtv+rdCJPZnMaMMDMhGuAW56CkkBeFZXOSEY8lRXccTj+gueX15GsU+958EA
+	hNGIuR9CDqn9jWR/uNFSiN+CcnPU+9byy/J0B/cNcbd10snB7DJ2rEMYeae9aYbbWZMNFk76+P/cR
+	xZLKyzDBinOejiMkBEOJlOg1VQ2h8ls7Rsjb6YPubEbJgrIG+VE5XHQoLfhN/WmzxzoC/hoWZ2LuR
+	MiUY9Tx1IGXCJFQSZHHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfPEo-00000006pDP-0BYA;
-	Sun, 20 Dec 2026 22:18:42 +0000
-Received: from mail-ej1-x635.google.com ([2a00:1450:4864:20::635])
+	id 1xfPPg-00000006pjQ-0QCU;
+	Sun, 20 Dec 2026 22:29:56 +0000
+Received: from watt.d-silva.org ([119.15.109.137] helo=www.nmnhosting.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfPEk-00000006pCx-2hya
+	id 1xfPPc-00000006pie-3kxu
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 22:18:40 +0000
-Received: by mail-ej1-x635.google.com with SMTP id a640c23a62f3a-c598e30a5a8so263074866b.2
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 14:18:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797805116; x=1798409916; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ocCtVV59KrnN5y47e8CulFqGEqZiTmHUe34uoe1UJ1g=;
-        b=EcGVjEcvkdsjKdqNZE818Ttclh0ZmkR1fxB0/wHJoO75qk+uYVdyi52UDzKGe/rs8t
-         PA2zbr/e28j8HZYZVKDnVv2x0Q5TPzz+vVpBeTiRHY9n7BGv2hxvSnW/wuVoQC2oaTcp
-         TnSSv6bfS6qMU/0CbgEGpAIPLhgsAZia17VDj50SdmCJr4hAuFXq+M9Ijl8NdsQqrc3I
-         rSdmtwP5QgjSaCJDDlJDg2x3c0xMzZLeZbp08DbV6EL50ZpsmGGx2anuE2KMqKl8zFfc
-         MmSCBdJ6uZoAPueWGBLo+bpCinG27l3tnIEfOhLW9LOU6zyfgIKSvtcO4vxyupUAUPIR
-         7j+A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797805116; x=1798409916;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ocCtVV59KrnN5y47e8CulFqGEqZiTmHUe34uoe1UJ1g=;
-        b=fsSOmZxOSYfCJwJnmt/i/WLQErzR24n9BoFszWMAY+mgZDpsKpgnN2D7yhGf6zmhvR
-         HefFqZXglLvLSzcXaqzaZXdJCKookQHZmxLtpl29s9oiO3Z1ZPezz+dzvcPBfr0wtPPp
-         dETfMmaQzQG07marGM1DqxXbcVQIDt+HWFGaQcAPpsElPCmXVYWvb/fUHG1aL6/Z2wYZ
-         JQH3JHbg4kU4skzzMsG3pvQBGQ274dCVIyZVBdy/hjMguZrTb0Rj0Zi4epaXLLzJRj+N
-         rBf8H+SwGHDkc6cNfXl76DxKAQkxATvnDicsAHk57/QwDiOMDHh765QbxHqU5azyHJ5X
-         nj9Q==
-X-Forwarded-Encrypted: i=1; AL+hErF/LV8EYwHgPRZifHVRFyLqgNw8JgKUIo1cFXgPvz18bGO0Q6Bb8OLA/uMnhkRjRIBpgtNX0dK85lmzI38HQ8NI@lists.infradead.org
-X-Gm-Message-State: AB4q+uEkxmMp/3IDYr2x1wFmRsgD4fvBB5j1F8PHfoeCEIRSQLFQAv7x
-	H+8frz5VrrDYMXFyZalDdj2iiMtaY5AH42pllpP6qw7DYffF0lLjjiTJ
-X-Gm-Gg: AZFdTZeC1BbS3qdT/51H0kyCXdzWG/5kPKgeYPNrcel2GdYDR9gTN9fFFk5BgDl7a5F
-	A6Kg16j9ORXtf9U1SHcnG1VYCZWCWlpP0hDv5tXGjYZ8yKLcTCbI5XkHrp2P5EIdfPSBdC1YDBV
-	TLxKgY98ANw3C+aYoaWTny1tjm5OwkfapvBD5qYWZ1aBOHGXJkmAlGccVw26j3f+hDnZvG6rQKP
-	V32dkl6tMlXxkdYYtbomU4K7L7G9TfQ3MArC9Euszk1/BHT/C1N1RuM7vC6KDmg62N4WYqxwaNA
-	wI1pD3Uh/qWAkuBkIGy+b0NNlcsVQUUJIldg/gR9YvPt+tk+3ScpMi7h5/9YCy9vHae1ZojMsgI
-	xWm9J2jVQyN2zj+7ClZyy37xGKZnj2/Sa85qJjhZfFQXS+zvnIDxnEMmsZvgS0jnvb8aMIwA9cR
-	2U5iBMAeT5yLpDruWuoYb9PYGyoO4F9zICnhxAKQy/FNBtQx2opkWbXoNV/HNlfffxCajl+1BJl
-	h7Yo7ESjqJWG+vZHXfFcuf0xwo1OJxIPXPSyC4BtVItQZEs0oA4p5yODZT4k2LeY565bCF55kvt
-	9FP9QohTSZPkddVpqA8+m0P6NyxzbEzlIh2Sj5H3EEcYctwirw==
-X-Received: by 2002:a17:906:c108:b0:c55:9597:ce0 with SMTP id a640c23a62f3a-c599c6558femr302714366b.12.1797805115840;
-        Sun, 20 Dec 2026 14:18:35 -0800 (PST)
-Received: from debian13.lan ([185.12.23.156])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374fdsm131650766b.62.2026.12.20.14.18.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 14:18:35 -0800 (PST)
-From: =?UTF-8?q?Mateusz=20Trzesi=C5=84ski?= <matjss3346@gmail.com>
-To: ukleinek@kernel.org,
-	krzk@kernel.org
-Cc: alim.akhtar@samsung.com,
-	peter.griffin@linaro.org,
-	linux-pwm@vger.kernel.org,
-	linux-samsung-soc@vger.kernel.org,
+	Sun, 20 Dec 2026 22:29:54 +0000
+Received: from Hawking.lan (hawking.lan [10.0.1.4])
+	by www.nmnhosting.com (Postfix) with ESMTP id 40DF2405B6;
+	Mon, 21 Dec 2026 09:29:45 +1100 (AEDT)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=d-silva.org; s=2025a;
+	t=1797805785;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=sOb9DM4UVoMbKef69t+lMy9oeVs/xPABARp+AgPsGrw=;
+	b=Z7cqoKglZwj+8FrHXvkCTa98btL/su2bygkvd4fTCAFZPLzIYma9CBsxezu8VsvQWh5x/S
+	uyeNOxVAh2N4pQh6CN5llX+dD0+HbtAR3wkIzL7OwQ0ypocts4ekYKOdJaVrBNanVrmmkE
+	0VCcnc225BD1Wb4rqrr5+IeTzjRcLIPtt4ejm+xnUD7lv18bPtc/zIocsiKECm4Fc4w3YP
+	nHIoDLRhhtUcajZXJK1pZol2TspO1Z9dRVeftdrIpAtTT4gKF7pH8Zk/59q1azflJZ+Hfi
+	n5n+xtfEbEfwSAQFBOhCUJmeOC68mq3dj7exDl7kOkq3Wk8Phw3plhNqx0Q5hA==
+X-GPT-Reason: This is a legitimate technical mailing-list patch
+	submission, not spam or phishing. The message is a Linux kernel
+	patch ("[PATCH 1/4] clk: sunxi-ng: a733: Reparent peripheral bus gates under AHB subsystem gates")
+	with a clear technical subject, a Fixes: tag referencing commit
+	ed757071ac3d, and a Signed-off-by trailer, all typical of developer
+	list traffic rather than marketing. The From address (alastair@d-silva.org)
+	matches one of the listed personal mailboxes, so there is no brand/role
+	misalignment or brand impersonation. No URLs are present at all
+	(so no display-vs-target mismatch or shortener), and there are
+	no urgency/scare tactics, credential requests, or payment prompts;
+	headers such as Return-Path, Reply-To, and DKIM/SPF results are
+	not shown for further corroboration.
+From: Alastair D'Silva <alastair@d-silva.org>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Junhui Liu <junhui.liu@pigmoral.tech>,
+	Andre Przywara <andre.przywara@arm.com>,
+	linux-sunxi@lists.linux.dev,
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] pwm: samsung: keep the output running after a polarity change
-Date: Sun, 20 Dec 2026 23:17:14 +0100
-Message-ID: <20261220221714.982616-1-matjss3346@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org,
+	Alastair D'Silva <alastair@d-silva.org>
+Subject: [PATCH 1/4] clk: sunxi-ng: a733: Reparent peripheral bus gates under AHB subsystem gates
+Date: Mon, 21 Dec 2026 09:29:34 +1100
+Message-ID: <20261220222937.3460442-2-alastair@d-silva.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261220222937.3460442-1-alastair@d-silva.org>
+References: <20261220222937.3460442-1-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_141838_728224_6ED22C1D 
-X-CRM114-Status: GOOD (  15.04  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261220_142953_243209_F2836A21 
+X-CRM114-Status: GOOD (  11.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,53 +99,337 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-pwm_samsung_apply() stops a running channel before it changes the
-polarity, but then decides whether to start it again by the old state,
-pwm->state.enabled, which still says that it runs. So the counter stays
-stopped while the PWM core reports the PWM as enabled, and the output
-holds a constant level until the PWM is disabled and enabled again.
+Peripheral bus gates in the A733 CCU sit behind per-subsystem AHB master
+gates in AHB_MAT_CLK_GATING_REG (0x05c0). Currently most peripheral bus
+gates list the top-level ahb clock (or hosc) as their parent, so
+clk_disable_unused() disables the subsystem AHB gates and blocks MMIO
+access.
 
-Start the channel when it was stopped for the polarity change.
+Reparent each peripheral bus gate under its subsystem AHB gate according
+to the A733 User Manual memory map and vendor devicetree. Consumers now
+enable the subsystem AHB gate automatically through the clock hierarchy.
 
-$An AI assistant (Claude) helped to find the bug, write the patch and
-test it.
-
-Fixes: daa986d5f8d8 ("pwm: samsung: Implement .apply() callback")
-Signed-off-by: Mateusz Trzesiński <matjss3346@gmail.com>
+Fixes: ed757071ac3d ("clk: sunxi-ng: a733: Add bus clock gates")
+Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
 ---
-Tested on a Siflower SF21H8898 (Banana Pi BPI-RV2), whose PWM timers are
-of this kind; OpenWrt carries the support for them. With the output
-running, writing "inversed" or "normal" to polarity in sysfs left the
-auto-reload bit in TCON clear and the counter (TCNTO) standing still,
-while sysfs still reported the PWM as enabled. With this patch the
-counter keeps running after each change of polarity. I have no Exynos
-board to test it on.
+ drivers/clk/sunxi-ng/ccu-sun60i-a733.c | 89 +++++++++++++++-----------
+ 1 file changed, 51 insertions(+), 38 deletions(-)
 
- drivers/pwm/pwm-samsung.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/pwm/pwm-samsung.c b/drivers/pwm/pwm-samsung.c
-index a30bd7c305ee..da76774ffa6d 100644
---- a/drivers/pwm/pwm-samsung.c
-+++ b/drivers/pwm/pwm-samsung.c
-@@ -455,7 +455,7 @@ static int pwm_samsung_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 	if (err)
- 		return err;
+diff --git a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+index 958a2a2bcf76..e4ff867f2802 100644
+--- a/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
++++ b/drivers/clk/sunxi-ng/ccu-sun60i-a733.c
+@@ -13,8 +13,8 @@
+  * known kernel consumer, so they are not modelled here.
+  *
+  * TODO: The real parents of some bus gates, including its-pcie0-aclk,
+- * msi-lite, npu, sgpio, lpc and i2spcm, are not documented in the
+- * manual. For now, follow the vendor BSP, which keeps them on hosc.
++ * sgpio, lpc and i2spcm, are not documented in the manual. For now,
++ * follow the vendor BSP, which keeps them on hosc.
+  */
  
--	if (!pwm->state.enabled)
-+	if (!enabled)
- 		err = pwm_samsung_enable(chip, pwm);
+ #include <linux/clk-provider.h>
+@@ -539,36 +539,42 @@ static SUNXI_CCU_GATE_HWS(mbus_iommu0_sys_clk, "mbus-iommu0-sys", mbus_hws, 0x58
+ static SUNXI_CCU_GATE_HWS(apb_iommu0_sys_clk, "apb-iommu0-sys", apb0_hws, 0x58c, BIT(1), 0);
+ static SUNXI_CCU_GATE_HWS(ahb_iommu0_sys_clk, "ahb-iommu0-sys", ahb_hws, 0x58c, BIT(2), 0);
  
- 	return err;
+-static SUNXI_CCU_GATE_DATA(bus_msi_lite0_clk, "bus-msi-lite0", hosc, 0x594, BIT(0), 0);
+-static SUNXI_CCU_GATE_DATA(bus_msi_lite1_clk, "bus-msi-lite1", hosc, 0x59c, BIT(0), 0);
+-static SUNXI_CCU_GATE_DATA(bus_msi_lite2_clk, "bus-msi-lite2", hosc, 0x5a4, BIT(0), 0);
+-
+ static SUNXI_CCU_GATE_HWS(mbus_iommu1_sys_clk, "mbus-iommu1-sys", mbus_hws, 0x5b4, BIT(0), 0);
+ static SUNXI_CCU_GATE_HWS(apb_iommu1_sys_clk, "apb-iommu1-sys", apb0_hws, 0x5b4, BIT(1), 0);
+ static SUNXI_CCU_GATE_HWS(ahb_iommu1_sys_clk, "ahb-iommu1-sys", ahb_hws, 0x5b4, BIT(2), 0);
+ 
+ static SUNXI_CCU_GATE_HWS(ahb_ve_dec_clk, "ahb-ve-dec", ahb_hws,
+ 			  0x5c0, BIT(0), 0);
++static const struct clk_hw *ahb_ve_dec_hws[] = { &ahb_ve_dec_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_ve_enc_clk, "ahb-ve-enc", ahb_hws,
+ 			  0x5c0, BIT(1), 0);
++static const struct clk_hw *ahb_ve_enc_hws[] = { &ahb_ve_enc_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_vid_in_clk, "ahb-vid-in", ahb_hws,
+ 			  0x5c0, BIT(2), 0);
++static const struct clk_hw *ahb_vid_in_hws[] = { &ahb_vid_in_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_vid_cout0_clk, "ahb-vid-cout0", ahb_hws,
+ 			  0x5c0, BIT(3), 0);
++static const struct clk_hw *ahb_vid_cout0_hws[] = { &ahb_vid_cout0_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_vid_cout1_clk, "ahb-vid-cout1", ahb_hws,
+ 			  0x5c0, BIT(4), 0);
++static const struct clk_hw *ahb_vid_cout1_hws[] = { &ahb_vid_cout1_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_de_clk, "ahb-de", ahb_hws,
+ 			  0x5c0, BIT(5), 0);
++static const struct clk_hw *ahb_de_hws[] = { &ahb_de_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_npu_clk, "ahb-npu", ahb_hws,
+ 			  0x5c0, BIT(6), 0);
++static const struct clk_hw *ahb_npu_hws[] = { &ahb_npu_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_gpu0_clk, "ahb-gpu0", ahb_hws,
+ 			  0x5c0, BIT(7), 0);
++static const struct clk_hw *ahb_gpu0_hws[] = { &ahb_gpu0_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_serdes_clk, "ahb-serdes", ahb_hws,
+ 			  0x5c0, BIT(8), 0);
+ static SUNXI_CCU_GATE_HWS(ahb_usb_sys_clk, "ahb-usb-sys", ahb_hws,
+ 			  0x5c0, BIT(9), 0);
++static const struct clk_hw *ahb_usb_sys_hws[] = { &ahb_usb_sys_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_msi_lite0_clk, "ahb-msi-lite0", ahb_hws,
+ 			  0x5c0, BIT(16), 0);
++static const struct clk_hw *ahb_msi_lite0_hws[] = { &ahb_msi_lite0_clk.common.hw };
+ 
+ /* This gate controls access to the storage controller MMIO registers. */
+ static SUNXI_CCU_GATE_HWS(ahb_store_clk, "ahb-store", ahb_hws,
+@@ -579,6 +585,13 @@ static const struct clk_hw *ahb_store_hws[] = { &ahb_store_clk.common.hw };
+ static SUNXI_CCU_GATE_HWS(ahb_cpus_clk, "ahb-cpus", ahb_hws,
+ 			  0x5c0, BIT(28), CLK_IS_CRITICAL);
+ 
++static SUNXI_CCU_GATE_HWS(bus_msi_lite0_clk, "bus-msi-lite0", ahb_msi_lite0_hws,
++			  0x594, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_msi_lite1_clk, "bus-msi-lite1", ahb_store_hws,
++			  0x59c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_msi_lite2_clk, "bus-msi-lite2", ahb_usb_sys_hws,
++			  0x5a4, BIT(0), 0);
++
+ static SUNXI_CCU_GATE_HWS(mbus_iommu0_clk, "mbus-iommu0", mbus_hws,
+ 			  0x5e0, BIT(0), 0);
+ static SUNXI_CCU_GATE_HWS(mbus_iommu1_clk, "mbus-iommu1", mbus_hws,
+@@ -630,9 +643,9 @@ static SUNXI_CCU_GATE_HWS(mbus_gmac1_clk, "mbus-gmac1", mbus_hws,
+ static SUNXI_CCU_GATE_HWS(mbus_ve_dec0_clk, "mbus-ve-dec0", mbus_hws,
+ 			  0x5e4, BIT(18), 0);
+ 
+-static SUNXI_CCU_GATE_HWS(bus_dma0_clk, "bus-dma0", ahb_hws,
++static SUNXI_CCU_GATE_HWS(bus_dma0_clk, "bus-dma0", ahb_msi_lite0_hws,
+ 			  0x704, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_dma1_clk, "bus-dma1", ahb_hws,
++static SUNXI_CCU_GATE_HWS(bus_dma1_clk, "bus-dma1", ahb_store_hws,
+ 			  0x70c, BIT(0), 0);
+ 
+ static SUNXI_CCU_GATE_HWS(bus_spinlock_clk, "bus-spinlock", ahb_hws,
+@@ -740,7 +753,7 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(de0_clk, "de0", de_parents, 0xa00,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    CLK_SET_RATE_PARENT);
+-static SUNXI_CCU_GATE_HWS(bus_de0_clk, "bus-de0", ahb_hws, 0xa04, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_de0_clk, "bus-de0", ahb_de_hws, 0xa04, BIT(0), 0);
+ 
+ static const struct clk_hw *di_parents[] = {
+ 	&pll_periph0_600M_clk.hw,
+@@ -754,7 +767,7 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(di_clk, "di", di_parents, 0xa20,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    CLK_SET_RATE_PARENT);
+-static SUNXI_CCU_GATE_HWS(bus_di_clk, "bus-di", ahb_hws, 0xa24, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_di_clk, "bus-di", ahb_de_hws, 0xa24, BIT(0), 0);
+ 
+ static const struct clk_hw *g2d_parents[] = {
+ 	&pll_periph0_300M_clk.hw,
+@@ -767,7 +780,7 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(g2d_clk, "g2d", g2d_parents, 0xa40,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    CLK_SET_RATE_PARENT);
+-static SUNXI_CCU_GATE_HWS(bus_g2d_clk, "bus-g2d", ahb_hws, 0xa44, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_g2d_clk, "bus-g2d", ahb_de_hws, 0xa44, BIT(0), 0);
+ 
+ static const struct clk_hw *eink_parents[] = {
+ 	&pll_periph0_480M_clk.common.hw,
+@@ -791,7 +804,7 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(eink_panel_clk, "eink-panel", eink_panel_par
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    CLK_SET_RATE_PARENT);
+-static SUNXI_CCU_GATE_HWS(bus_eink_clk, "bus-eink", ahb_hws, 0xa6c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_eink_clk, "bus-eink", ahb_de_hws, 0xa6c, BIT(0), 0);
+ 
+ static const struct clk_hw *ve_enc_parents[] = {
+ 	&pll_ve0_clk.common.hw,
+@@ -823,8 +836,8 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(ve_dec0_clk, "ve-dec0", ve_dec_parents, 0xa8
+ 				    BIT(31),	/* gate */
+ 				    CLK_SET_RATE_PARENT);
+ 
+-static SUNXI_CCU_GATE_HWS(bus_ve_enc0_clk, "bus-ve-enc0", ahb_hws, 0xa8c, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_ve_dec0_clk, "bus-ve-dec0", ahb_hws, 0xa8c, BIT(2), 0);
++static SUNXI_CCU_GATE_HWS(bus_ve_enc0_clk, "bus-ve-enc0", ahb_ve_enc_hws, 0xa8c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_ve_dec0_clk, "bus-ve-dec0", ahb_ve_dec_hws, 0xa8c, BIT(2), 0);
+ 
+ static const struct clk_hw *ce_parents[] = {
+ 	&sys_24M_clk.hw,
+@@ -836,8 +849,8 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(ce_clk, "ce", ce_parents, 0xac0,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    0);
+-static SUNXI_CCU_GATE_HWS(bus_ce_clk, "bus-ce", ahb_hws, 0xac4, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_ce_sys_clk, "bus-ce-sys", ahb_hws, 0xac4, BIT(1), 0);
++static SUNXI_CCU_GATE_HWS(bus_ce_clk, "bus-ce", ahb_msi_lite0_hws, 0xac4, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_ce_sys_clk, "bus-ce-sys", ahb_msi_lite0_hws, 0xac4, BIT(1), 0);
+ 
+ static const struct clk_hw *npu_parents[] = {
+ 	&pll_npu_clk.common.hw,
+@@ -853,7 +866,7 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(npu_clk, "npu", npu_parents, 0xb00,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    0);
+-static SUNXI_CCU_GATE_DATA(bus_npu_clk, "bus-npu", hosc, 0xb04, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_npu_clk, "bus-npu", ahb_npu_hws, 0xb04, BIT(0), 0);
+ 
+ /*
+  * GPU_CLK = ClockSource * ((16 - M) / 16)
+@@ -886,7 +899,7 @@ static struct ccu_div gpu0_clk = {
+ 							   &ccu_div_ops, 0),
+ 	}
+ };
+-static SUNXI_CCU_GATE_HWS(bus_gpu0_clk, "bus-gpu0", ahb_hws, 0xb24, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_gpu0_clk, "bus-gpu0", ahb_gpu0_hws, 0xb24, BIT(0), 0);
+ 
+ static const struct clk_parent_data dram_parents[] = {
+ 	{ .hw = &pll_ddr_clk.common.hw, },
+@@ -1262,9 +1275,9 @@ static struct ccu_mux usb_ohci0_clk = {
+ 							   &ccu_mux_ops, 0),
+ 	},
+ };
+-static SUNXI_CCU_GATE_HWS(bus_ohci0_clk, "bus-ohci0", ahb_hws, 0x1304, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_ehci0_clk, "bus-ehci0", ahb_hws, 0x1304, BIT(4), 0);
+-static SUNXI_CCU_GATE_HWS(bus_otg_clk, "bus-otg", ahb_hws, 0x1304, BIT(8), 0);
++static SUNXI_CCU_GATE_HWS(bus_ohci0_clk, "bus-ohci0", ahb_usb_sys_hws, 0x1304, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_ehci0_clk, "bus-ehci0", ahb_usb_sys_hws, 0x1304, BIT(4), 0);
++static SUNXI_CCU_GATE_HWS(bus_otg_clk, "bus-otg", ahb_usb_sys_hws, 0x1304, BIT(8), 0);
+ 
+ static struct ccu_mux usb_ohci1_clk = {
+ 	.enable		= BIT(31),
+@@ -1281,8 +1294,8 @@ static struct ccu_mux usb_ohci1_clk = {
+ 							   &ccu_mux_ops, 0),
+ 	},
+ };
+-static SUNXI_CCU_GATE_HWS(bus_ohci1_clk, "bus-ohci1", ahb_hws, 0x130c, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_ehci1_clk, "bus-ehci1", ahb_hws, 0x130c, BIT(4), 0);
++static SUNXI_CCU_GATE_HWS(bus_ohci1_clk, "bus-ohci1", ahb_usb_sys_hws, 0x130c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_ehci1_clk, "bus-ehci1", ahb_usb_sys_hws, 0x130c, BIT(4), 0);
+ 
+ static SUNXI_CCU_MUX_DATA_WITH_GATE(usb01_ref_clk, "usb01-ref", sys_24M_hosc_parents, 0x1340,
+ 				    24, 3,	/* mux */
+@@ -1378,14 +1391,14 @@ static SUNXI_CCU_M_HWS_WITH_GATE(gmac0_phy_clk, "gmac0-phy", pll_periph0_150M_hw
+ 				 0, 5,		/* M */
+ 				 BIT(31),	/* gate */
+ 				 0);
+-static SUNXI_CCU_GATE_HWS(bus_gmac0_clk, "bus-gmac0", ahb_hws, 0x141c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_gmac0_clk, "bus-gmac0", ahb_msi_lite0_hws, 0x141c, BIT(0), 0);
+ 
+ /* Undocumented, taken from the vendor kernel. */
+ static SUNXI_CCU_M_HWS_WITH_GATE(gmac1_phy_clk, "gmac1-phy", pll_periph0_150M_hws, 0x1420,
+ 				 0, 5,		/* M */
+ 				 BIT(31),	/* gate */
+ 				 0);
+-static SUNXI_CCU_GATE_HWS(bus_gmac1_clk, "bus-gmac1", ahb_hws, 0x142c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_gmac1_clk, "bus-gmac1", ahb_msi_lite0_hws, 0x142c, BIT(0), 0);
+ 
+ static const struct clk_parent_data display_parents[] = {
+ 	{ .hw = &pll_video0_4x_clk.common.hw },
+@@ -1398,14 +1411,14 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(tcon_lcd0_clk, "tcon-lcd0", display_parent
+ 				      24, 3,	/* mux */
+ 				      BIT(31),	/* gate */
+ 				      0);
+-static SUNXI_CCU_GATE_HWS(bus_tcon_lcd0_clk, "bus-tcon-lcd0", ahb_hws, 0x1504, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_tcon_lcd0_clk, "bus-tcon-lcd0", ahb_vid_cout0_hws, 0x1504, BIT(0), 0);
+ 
+ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(tcon_lcd1_clk, "tcon-lcd1", display_parents, 0x1508,
+ 				      0, 5,	/* M */
+ 				      24, 3,	/* mux */
+ 				      BIT(31),	/* gate */
+ 				      0);
+-static SUNXI_CCU_GATE_HWS(bus_tcon_lcd1_clk, "bus-tcon-lcd1", ahb_hws, 0x150c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_tcon_lcd1_clk, "bus-tcon-lcd1", ahb_vid_cout0_hws, 0x150c, BIT(0), 0);
+ 
+ /* Undocumented, taken from the vendor kernel. */
+ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(tcon_lcd2_clk, "tcon-lcd2", display_parents, 0x1510,
+@@ -1413,7 +1426,7 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(tcon_lcd2_clk, "tcon-lcd2", display_parent
+ 				      24, 3,	/* mux */
+ 				      BIT(31),	/* gate */
+ 				      0);
+-static SUNXI_CCU_GATE_HWS(bus_tcon_lcd2_clk, "bus-tcon-lcd2", ahb_hws, 0x1514, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_tcon_lcd2_clk, "bus-tcon-lcd2", ahb_vid_cout0_hws, 0x1514, BIT(0), 0);
+ 
+ static const struct clk_hw *dsi_parents[] = {
+ 	&sys_24M_clk.hw,
+@@ -1425,14 +1438,14 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(dsi0_clk, "dsi0", dsi_parents, 0x1580,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    0);
+-static SUNXI_CCU_GATE_HWS(bus_dsi0_clk, "bus-dsi0", ahb_hws, 0x1584, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_dsi0_clk, "bus-dsi0", ahb_vid_cout0_hws, 0x1584, BIT(0), 0);
+ 
+ static SUNXI_CCU_M_HW_WITH_MUX_GATE(dsi1_clk, "dsi1", dsi_parents, 0x1588,
+ 				    0, 5,	/* M */
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    0);
+-static SUNXI_CCU_GATE_HWS(bus_dsi1_clk, "bus-dsi1", ahb_hws, 0x158c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_dsi1_clk, "bus-dsi1", ahb_vid_cout0_hws, 0x158c, BIT(0), 0);
+ 
+ static const struct clk_hw *combphy_parents[] = {
+ 	&pll_video0_4x_clk.common.hw,
+@@ -1452,8 +1465,8 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(combphy1_clk, "combphy1", combphy_parents, 0
+ 				    BIT(31),	/* gate */
+ 				    0);
+ 
+-static SUNXI_CCU_GATE_HWS(bus_tcon_tv0_clk, "bus-tcon-tv0", ahb_hws, 0x1604, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_tcon_tv1_clk, "bus-tcon-tv1", ahb_hws, 0x160c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_tcon_tv0_clk, "bus-tcon-tv0", ahb_vid_cout1_hws, 0x1604, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_tcon_tv1_clk, "bus-tcon-tv1", ahb_vid_cout1_hws, 0x160c, BIT(0), 0);
+ 
+ static SUNXI_CCU_DUALDIV_MUX_GATE(edp_tv_clk, "edp-tv", display_parents, 0x1640,
+ 				  0, 5,		/* M */
+@@ -1461,7 +1474,7 @@ static SUNXI_CCU_DUALDIV_MUX_GATE(edp_tv_clk, "edp-tv", display_parents, 0x1640,
+ 				  24, 3,	/* mux */
+ 				  BIT(31),	/* gate */
+ 				  0);
+-static SUNXI_CCU_GATE_HWS(bus_edp_tv_clk, "bus-edp-tv", ahb_hws, 0x164c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_edp_tv_clk, "bus-edp-tv", ahb_vid_cout1_hws, 0x164c, BIT(0), 0);
+ 
+ static SUNXI_CCU_GATE_HWS_WITH_PREDIV(hdmi_cec_32k_clk, "hdmi-cec-32k", pll_periph0_2x_hws, 0x1680,
+ 				      BIT(30),	/* gate */
+@@ -1483,7 +1496,7 @@ static SUNXI_CCU_DUALDIV_MUX_GATE(hdmi_tv_clk, "hdmi-tv", display_parents, 0x168
+ 				  24, 3,	/* mux */
+ 				  BIT(31),	/* gate */
+ 				  0);
+-static SUNXI_CCU_GATE_HWS(bus_hdmi_tv_clk, "bus-hdmi-tv", ahb_hws, 0x168c, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_hdmi_tv_clk, "bus-hdmi-tv", ahb_vid_cout1_hws, 0x168c, BIT(0), 0);
+ 
+ static SUNXI_CCU_MUX_DATA_WITH_GATE(hdmi_sfr_clk, "hdmi-sfr", sys_24M_hosc_parents, 0x1690,
+ 				    24, 3,	/* mux */
+@@ -1492,8 +1505,8 @@ static SUNXI_CCU_MUX_DATA_WITH_GATE(hdmi_sfr_clk, "hdmi-sfr", sys_24M_hosc_paren
+ 
+ static SUNXI_CCU_GATE_HWS(hdcp_esm_clk, "hdcp-esm", pll_periph0_300M_hws, 0x1694, BIT(31), 0);
+ 
+-static SUNXI_CCU_GATE_HWS(bus_dpss_top0_clk, "bus-dpss-top0", ahb_hws, 0x16c4, BIT(0), 0);
+-static SUNXI_CCU_GATE_HWS(bus_dpss_top1_clk, "bus-dpss-top1", ahb_hws, 0x16cc, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_dpss_top0_clk, "bus-dpss-top0", ahb_vid_cout0_hws, 0x16c4, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_dpss_top1_clk, "bus-dpss-top1", ahb_vid_cout1_hws, 0x16cc, BIT(0), 0);
+ 
+ static const struct clk_parent_data ledc_parents[] = {
+ 	{ .hw = &sys_24M_clk.hw },
+@@ -1507,7 +1520,7 @@ static SUNXI_CCU_M_DATA_WITH_MUX_GATE(ledc_clk, "ledc", ledc_parents, 0x1700,
+ 				      0);
+ static SUNXI_CCU_GATE_HWS(bus_ledc_clk, "bus-ledc", apb0_hws, 0x1704, BIT(0), 0);
+ 
+-static SUNXI_CCU_GATE_HWS(bus_dsc_clk, "bus-dsc", ahb_hws, 0x1744, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_dsc_clk, "bus-dsc", ahb_vid_cout0_hws, 0x1744, BIT(0), 0);
+ 
+ static const struct clk_parent_data csi_master_parents[] = {
+ 	{ .hw = &sys_24M_clk.hw },
+@@ -1551,7 +1564,7 @@ static SUNXI_CCU_M_HW_WITH_MUX_GATE(csi_clk, "csi", csi_parents, 0x1840,
+ 				    24, 3,	/* mux */
+ 				    BIT(31),	/* gate */
+ 				    0);
+-static SUNXI_CCU_GATE_HWS(bus_csi_clk, "bus-csi", ahb_hws, 0x1844, BIT(0), 0);
++static SUNXI_CCU_GATE_HWS(bus_csi_clk, "bus-csi", ahb_vid_in_hws, 0x1844, BIT(0), 0);
+ 
+ static const struct clk_hw *isp_parents[] = {
+ 	&pll_video2_4x_clk.common.hw,
 -- 
-2.47.3
+2.53.0
 
 
