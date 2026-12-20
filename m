@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4441D606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 06:12:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD386606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 06:56:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EeLnOWPm;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=d+gbzrme
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S9tQoFM+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A7D9Mjia
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VL4EfW0HhLygai5r5v4VdTbmGZcokzHXd+TdWVsbyOY=; b=EeLnOWPmkkZLdy22iG8bXFJBJV
-	ezBeniTO0t4oLxUyvtaH2ag4NRb2WCcCjomhH4JEKpvQxxr+i391p/E6thwGV8YYTiqmGVZ/K9ANl
-	i3dCiZIt2o1tHHFNnqagJzn4aA0Ta6oUeiSHHAs9emt6a3tGomXzBteuiU0xN5GxKReQiIzJgidJE
-	A1QdgLhXTX25uRUHRl2NjBu0wm/ZIwEhwPbzk0VrqJUaUSC3LwFcfiGVWmMsalxk+IWT2LxvEioQF
-	zoywX9Jx6jvmIhnNLOWmG53BglmdpXxND93NuHL9cZknZY//1Jfa4sIUMzm+OMy95Au09Fj0yGCdn
-	zrwe89zw==;
+	bh=xr8e585Vu4VEIH2b4fhgSe0f4gUTrJmldS2qXFtXVBA=; b=S9tQoFM+nIhY1Khl218WSjXnGa
+	3D8qAzXHThxsnWbOIpR+h7nlW1npJ5bRZlVE/B849VBEdcjvcPJXXvGtr7ZwzDUoosUzM+u+vXoHs
+	G5daQsLiKnXmCFg7UJXTRQy0ftW0QQ94OWbLpPPfji035Hy6z+z82Kweiz5j7DsR4ChzCwoYhWsHS
+	86kxMHhCyXcFNNMHK3aM+zujXmdzXGDZrnHUIx1CPs0lv8ncjsyIiNl6Bl9r39AxyqyFJnkynHx3I
+	/4HD1oqd6PtgqppxY/JhBgZnAULw5Wn14j7QjhUffyofemyW7j6KFOHkrq3b3dDbd4JK+zsPisOA2
+	GKL1CfjQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfA9J-00000005kEW-132f;
-	Sun, 20 Dec 2026 06:12:01 +0000
-Received: from out28-4.mail.aliyun.com ([115.124.28.4])
+	id 1xfApm-00000005lQb-47XI;
+	Sun, 20 Dec 2026 06:55:54 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfA9G-00000005kBx-0PP0
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 06:11:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797747115; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=VL4EfW0HhLygai5r5v4VdTbmGZcokzHXd+TdWVsbyOY=;
-	b=d+gbzrme1GzGjla+fQDDISWol0k/cfpIdwVdeo9epoGIZHZ3l5lz+LY8qYsaD4/0UsnPl8VPzvKepj82kHsDMhvvIIQCxz2J3ZZ+pXtNi6vntSIKrwJJcOevtS9KWuOBqiHoZ/u2DKcYQJEjvRYDyNCVMVwY7Q81V5KIhcZ+NIo=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.4259538|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00613575-0.000580316-0.993284;FP=3278324193543771860|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032056217;MF=liuc63@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kS0dp0Y_1797747112;
-Received: from localhost(mailfrom:liuc63@xiaopeng.com fp:SMTPD_---.kS0dp0Y_1797747112 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Sun, 20 Dec 2026 14:11:52 +0800
-From: Liu Chao <liuc63@xiaopeng.com>
-To: Steen Hegelund <Steen.Hegelund@microchip.com>,
-	Daniel Machon <daniel.machon@microchip.com>,
-	UNGLinuxDriver@microchip.com,
-	Linus Walleij <linusw@kernel.org>
-Cc: Liu Chao <liuc63@xiaopeng.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Lars Povlsen <lars.povlsen@microchip.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] pinctrl: microchip-sgpio: reject an ill-formed port range
-Date: Sun, 20 Dec 2026 14:11:51 +0800
-Message-ID: <20261220061151.1717174-1-liuc63@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	id 1xfApl-00000005lQQ-2ay4;
+	Sun, 20 Dec 2026 06:55:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5A75B43C56;
+	Sun, 20 Dec 2026 06:55:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CEEF1F000D9;
+	Sun, 20 Dec 2026 06:55:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797749752;
+	bh=xr8e585Vu4VEIH2b4fhgSe0f4gUTrJmldS2qXFtXVBA=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=A7D9MjiaiHHCW+CuLAEDYxEZzQw4JTxFA4fGNDWqlnZ1IVLdks2mf05QC75UmSaGC
+	 XNrx2YyM0gaYhN3gb1HY/aEZVFpE7lVYFoGD6hR7K/9FaS3aslLMsckQCiB9wWLJih
+	 UnXnh4Z/oam0OGGXjoVazxeg3jVkCBubhtFPM0XY0FwaHr9dbQaByQ9zAQlkUVU2ra
+	 swRBxznUNJHFQ978jS3szmp94dge2jBJi0XpKL8kth0qY3jFLqAWxhmVvZD1iPMTqA
+	 Wbdltw7sIYEBELFMFl/ZV/PbXTvoKj/aNuOnzppjHglnA0Fw0jyA+4MycfD0sO+IdX
+	 GsgSzrKBg6XFg==
+Subject: Re: [PATCH net-next v2 2/2] net: airoha: npu: attach passive devfreq scaling
+From: netdev-bot+sashiko@kernel.org
+To: ansuelsmth@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, lorenzo@kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Sun, 20 Dec 2026 06:55:50 +0000
+Message-ID: <179774975086.3147.17406308906679081652@kernel.org>
+In-Reply-To: <20261216063717.1771359-3-ansuelsmth@gmail.com>
+References: <20261216063717.1771359-3-ansuelsmth@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_221158_494296_FC569066 
-X-CRM114-Status: UNSURE (   8.82  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,50 +70,290 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-microchip_sgpio_get_ports() validates every range it reads from the device
-tree and then folds it into the mask of the ports:
+Thank you for your contribution! Sashiko AI review found 6 potential
+issue(s) to consider.
 
-    if (start > end || end >= SGPIO_BITS_PER_WORD) {
-            dev_err(dev, "Ill-formed port-range [%d:%d]\n",
-                    start, end);
-    }
-    priv->ports |= GENMASK(end, start);
+Critical: 0 · High: 2 · Medium: 4 · Low: 0
 
-The error is only reported. With end past the width of the word GENMASK()
-shifts by more than the width of the operand, and the resulting mask no
-longer describes any port of the device.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Reject the range instead of using it.
+- [High] This patch makes devfreq a hard requirement for the NPU to
+  probe.
+- [High] airoha_npu_probe() publishes npu with platform_set_drvdata(pdev,
+  npu) at line 863.
+- [Medium] airoha_npu_devfreq_probe() runs as the last step of
+  airoha_npu_probe().
+- [Medium] airoha_npu_devfreq_target()
+  (drivers/net/ethernet/airoha/airoha_npu.c:670-676) breaks the struct…
+- [Medium] The NPU clock is obtained and enabled with
+  devm_clk_get_optional_enabled() in airoha_npu_devfreq_probe() (line…
+- [Medium] airoha_npu_devfreq_target() returns whatever clk_set_rate()
+  returns as success.
 
-Fixes: 7e5ea974e61c ("pinctrl: pinctrl-microchip-sgpio: Add pinctrl driver for Microsemi Serial GPIO")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/pinctrl/pinctrl-microchip-sgpio.c | 1 +
- 1 file changed, 1 insertion(+)
+--
 
-diff --git a/drivers/pinctrl/pinctrl-microchip-sgpio.c b/drivers/pinctrl/pinctrl-microchip-sgpio.c
-index aa0f7c809978..4c583eb7915d 100644
---- a/drivers/pinctrl/pinctrl-microchip-sgpio.c
-+++ b/drivers/pinctrl/pinctrl-microchip-sgpio.c
-@@ -627,6 +627,7 @@ static int microchip_sgpio_get_ports(struct sgpio_priv *priv)
- 		if (start > end || end >= SGPIO_BITS_PER_WORD) {
- 			dev_err(dev, "Ill-formed port-range [%d:%d]\n",
- 				start, end);
-+			return -EINVAL;
- 		}
- 		priv->ports |= GENMASK(end, start);
- 	}
+net: airoha: npu: attach passive devfreq scaling
+
+This commit adds a passive devfreq device to the Airoha NPU driver. The
+NPU clock is meant to follow the CPU through an OPP table with
+required-opps. A new helper, airoha_npu_devfreq_probe(), gets the clock,
+registers the OPP table and adds the devfreq device, and airoha_npu_probe()
+now returns its result.
+
+> diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
+> index edec6b1118956..533c97b74dfdf 100644
+> --- a/drivers/net/ethernet/airoha/airoha_npu.c
+> +++ b/drivers/net/ethernet/airoha/airoha_npu.c
+
+[ ... ]
+
+> @@ -656,6 +658,62 @@ void airoha_npu_put(struct airoha_npu *npu)
+
+[ ... ]
+
+> +static int airoha_npu_devfreq_target(struct device *dev, unsigned long *freq,
+> +				     u32 flags)
+> +{
+> +	struct airoha_npu *npu = dev_get_drvdata(dev);
+> +
+> +	return clk_set_rate(npu->clk, *freq);
+> +}
+
+[Severity: Medium]
+Does this callback meet the target() contract in include/linux/devfreq.h?
+
+ * @target:		The device should set its operating frequency at
+ *			freq or lowest-upper-than-freq value. If freq is
+ *			higher than any operable frequency, set maximum.
+ *			Before returning, target function should set
+ *			freq at the current frequency.
+
+Here the raw *freq goes straight to clk_set_rate() without rounding
+through devfreq_recommended_opp(). The flags argument is ignored. *freq is
+never updated with the rate that was actually applied.
+
+Frequencies that are not OPPs can reach this callback. When the CPU OPPs
+have no required-opps entry for the NPU, get_target_freq_with_cpufreq()
+in the passive governor interpolates:
+
+		freq = dev_min + mult_frac(dev_max - dev_min, cpu_percent, 100);
+
+devfreq_update_target() can also clamp to arbitrary QoS or sysfs min/max
+values. devfreq_set_target() then stores the unrounded value in
+previous_freq and in the transition stats. devfreq_update_status() can
+then warn because the value matches no level.
+
+An OPP table was just registered with devm_pm_opp_of_add_table(). Would
+dev_pm_opp_set_rate() be a better fit here? As written, OPP voltage,
+regulator, required-opps and power-domain settings are never applied on
+transitions.
+
+[Severity: Medium]
+Does this change the NPU frequency at all with the in-tree clock provider?
+
+On EN7581, en7581_register_clocks() in drivers/clk/clk-en7523.c registers
+the NPU clock (EN7523_CLK_NPU) as a fixed-rate clock:
+
+		hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
+
+The rate is read once from REG_NPU_CLK_DIV_SEL. The clock has no
+set_rate, round_rate or determine_rate ops. For such a clock,
+clk_core_round_rate_nolock() returns the current rate for any request, so
+clk_set_rate() returns 0 without programming anything.
+
+Because *freq is not written back, devfreq records the requested OPP
+frequency as applied, but the divider never changes.
+
+If the DT has no clocks property, npu->clk is NULL. Both
+clk_set_rate(NULL) and clk_get_rate(NULL) return 0. devfreq would then
+report transitions that never happened and a current frequency of 0 Hz.
+
+Can the idle/normal/turbo scaling described in the commit message reach
+the hardware with the current clock driver?
+
+[ ... ]
+
+> +static int airoha_npu_devfreq_probe(struct device *dev)
+> +{
+> +	struct airoha_npu *npu = dev_get_drvdata(dev);
+> +	struct devfreq *devfreq;
+> +	int ret;
+> +
+> +	npu->clk = devm_clk_get_optional_enabled(dev, NULL);
+
+[Severity: Medium]
+Is this clock enabled too late? airoha_npu_devfreq_probe() runs at the
+very end of airoha_npu_probe(), after all hardware access is done:
+
+- the regmap writes to REG_CR_NPU_MIB, REG_CR_BOOT_BASE,
+  REG_CR_BOOT_CONFIG and REG_CR_BOOT_TRIGGER
+- the memcpy_toio() of the firmware into NPU SRAM in
+  airoha_npu_run_firmware()
+- the mailbox transaction
+
+If this clock gates the NPU, all of that MMIO runs before the clock is
+known to be on. One example is a modular driver loaded after
+clk_disable_unused has run.
+
+Also, if devm_pm_opp_of_add_table() or devm_devfreq_add_device() fails
+below, devres calls clk_disable_unprepare(). That could gate the clock
+under NPU cores that were started a few lines earlier.
+
+The in-tree EN7581 provider registers the npu clock as fixed-rate with no
+gate ops, so enable and disable do nothing today. Should the clock still
+be acquired before the first register access?
+
+> +	if (IS_ERR(npu->clk))
+> +		return dev_err_probe(dev, PTR_ERR(npu->clk), "failed to get clk\n");
+> +
+> +	ret = devm_pm_opp_of_add_table(dev);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n");
+> +
+> +	npu->gov_data.parent_type = CPUFREQ_PARENT_DEV;
+> +	devfreq = devm_devfreq_add_device(dev, &airoha_npu_devfreq_profile,
+> +					  DEVFREQ_GOV_PASSIVE, &npu->gov_data);
+> +
+> +	return PTR_ERR_OR_ZERO(devfreq);
+> +}
+
+[Severity: High]
+Can this break NPU probe on setups that worked before? Before this patch,
+airoha_npu_probe() always returned 0 at the end. Now any of these makes
+the whole NPU probe fail:
+
+- A DT without an OPP table, so devm_pm_opp_of_add_table() fails. The
+  airoha,en7581-npu.yaml binding only requires compatible, reg,
+  interrupts and memory-region. Both clocks and operating-points-v2 are
+  optional, and the binding example has no OPP table.
+
+- CONFIG_PM_OPP=n. The devm_pm_opp_of_add_table() stub returns
+  -EOPNOTSUPP.
+
+- CONFIG_PM_DEVFREQ=n. The devm_devfreq_add_device() stub returns
+  ERR_PTR(-ENOSYS).
+
+- DEVFREQ_GOV_PASSIVE not built, so the governor lookup in
+  devfreq_add_device() fails.
+
+- CPU_FREQ=n, or any possible CPU without a cpufreq policy. With
+  CPUFREQ_PARENT_DEV, cpufreq_passive_register_notifier() does:
+
+		policy = cpufreq_cpu_get(cpu);
+		if (!policy) {
+			ret = -EPROBE_DEFER;
+			goto err;
+		}
+
+  so the NPU would defer forever.
+
+NET_AIROHA_NPU in drivers/net/ethernet/airoha/Kconfig neither depends on
+nor selects PM_OPP, PM_DEVFREQ, DEVFREQ_GOV_PASSIVE or CPU_FREQ, and
+NET_AIROHA selects NET_AIROHA_NPU.
+
+When the NPU fails to bind, airoha_npu_get() returns -ENODEV.
+airoha_ppe_npu_get() and mt76_npu_init() then lose PPE flow offload and
+WLAN offload.
+
+The clock is requested as optional, but the OPP table, the governor and
+the cpufreq parent are all mandatory. Should devfreq setup failures be
+non-fatal, for example by skipping devfreq when there is no OPP table?
+
+The commit message describes an added feature and doesn't mention this
+compatibility change.
+
+[ ... ]
+
+> @@ -804,7 +862,7 @@ static int airoha_npu_probe(struct platform_device *pdev)
+>  
+>  	platform_set_drvdata(pdev, npu);
+>  
+> -	return 0;
+> +	return airoha_npu_devfreq_probe(dev);
+>  }
+
+[Severity: Medium]
+What happens to the NPU cores when airoha_npu_devfreq_probe() fails here?
+By this point airoha_npu_run_firmware() has copied the firmware into the
+reserved region and NPU SRAM, and the cores have been started:
+
+	regmap_write(npu->regmap, REG_CR_BOOT_CONFIG, 0xff);
+	regmap_write(npu->regmap, REG_CR_BOOT_TRIGGER, 0x1);
+
+Before this patch, nothing after the boot trigger could fail probe. Now a
+devfreq or OPP error fails probe while the cores keep running firmware.
+Nothing stops or resets them, and EN7581_NPU_RST is never asserted.
+
+On failure, devres frees the IRQF_SHARED mailbox and watchdog handlers
+and unmaps the firmware region while the cores are still running.
+
+-EPROBE_DEFER can come from the passive governor when cpufreq is not
+ready yet. The retried probe then calls airoha_npu_run_firmware() again.
+memcpy_toio() overwrites the image and SRAM the live cores are executing
+from. REG_CR_BOOT_BASE is then rewritten and the cores are triggered
+again.
+
+Could the cores end up running a partly written image?
+
+[Severity: High]
+Does this open a use-after-free window for NPU consumers?
+platform_set_drvdata() now publishes npu before a step that can fail.
+
+airoha_npu_get() hands out npu whenever drvdata is non-NULL. It does not
+take device_lock and does not check that the driver is bound:
+
+	npu = platform_get_drvdata(pdev);
+	if (!npu) {
+		npu = ERR_PTR(-ENODEV);
+		goto error_module_put;
+	}
+
+A possible sequence:
+
+CPU0 (NPU probe, e.g. a deferred-probe retry)
+airoha_npu_probe()
+  platform_set_drvdata(pdev, npu);
+  airoha_npu_devfreq_probe()       <- still running
+
+CPU1 (airoha_ppe_offload_setup() from a tc/flowtable offload request,
+      or mt76_npu_init())
+airoha_npu_get()                   <- returns the non-NULL npu
+npu->ops.ppe_init(npu) ...
+
+CPU0
+  airoha_npu_devfreq_probe() fails
+really_probe()
+  device_unbind_cleanup()
+    devres_release_all(dev);       <- frees npu
+    ...
+    dev_set_drvdata(dev, NULL);
+
+CPU1 then keeps using freed memory: the npu->ops function pointers,
+npu->cores[i].lock and npu->regmap, and later put_device(npu->dev) in
+airoha_npu_put().
+
+airoha_npu_get() creates its device link while the supplier is still
+probing. The link stays dormant, so the consumer is not unbound when the
+supplier's probe fails.
+
+Before this patch, platform_set_drvdata() was immediately followed by
+return 0, so this window did not exist. Each -EPROBE_DEFER retry opens it
+again.
+
+Should npu be published only after the last step that can fail?
+
 -- 
-2.50.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216063717.1771359-1-ansuelsmth%40gmail.com
 
