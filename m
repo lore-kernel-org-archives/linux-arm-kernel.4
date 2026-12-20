@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22514606A6B1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6084E606A6B3
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:55:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gQ1KBQCD;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ODRj+aro
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i+Xr72WH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IeUksQSt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=; b=gQ1KBQCDJZrZNV8DwLSNPISAId
-	VPF2g76M8Ho2jEgGYPZVC8NOqC54LADWky0U3NmUOQvvxV2U56Wx4Z+ysvP8+dmVmr1lyKwFQQbXp
-	KDyccdgbbiOuzi2eu89ZMWa5FGTy0SRvxbpZDUmMijy47XzH3Vjh24Eo/Y99EyHSgrVdXpPxt17cY
-	VEt8pExWmcdCo16R6nJzIupEm8Ot+T/GLVXpnnIvlxOJny4jDgjtPqnM9IBLjn7SQhTtXwwXObhKA
-	rp3AcBX6aB6I1KE2qooE7b4NrMGj1T3sdrS8+fHTX4DAc4ZzryZCtkcRJlUQTzLcRVQIVGHd948Uw
-	Ybm6KzBQ==;
+	bh=PTMAs4EXX2scuOJzbpa6bEoyLl2eCiGYd1L7h5sY40c=; b=i+Xr72WHufoSOrHkMJgPdaEF08
+	d/q7cXT6xgJAREXoT4RoKcYMK0TNLdd7NHjW2DxEtNu8ih8V4mBqGRwzQwddSu7tE9PcBLcZa3E/J
+	JO5CuFU8hh/Vuf3pgpF1Jbug8CXQKxTt+vK0GmOk/ecVEg84TDESBRNPkjrwDVpxdvaBq1aaAOBNk
+	Djurg1z0Y8/87Dm6BQqB3xwxSSBdJTYtzFb143ER9VtsFFgt1nxrtGWo8LTgWIejI2wX8vMfxAeli
+	Lz2YYHRsli3XeZjp0BQwQn3niABHYJCjoWwVJ1gPE0PHeYYXGxXD4cMqYUtCQxY4hqNg7g60LCL4t
+	BP7XClmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5D0-00000005VZv-0CBk;
+	id 1xf5D0-00000005Va5-14cc;
 	Sun, 20 Dec 2026 00:55:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Cq-00000005VXt-43ES
+	id 1xf5Ct-00000005VYT-0IBv
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 00:55:21 +0000
+	Sun, 20 Dec 2026 00:55:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B39564074F;
-	Sun, 20 Dec 2026 00:55:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4044A1F000E4;
-	Sun, 20 Dec 2026 00:55:19 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id A8991429FD;
+	Sun, 20 Dec 2026 00:55:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 324FC1F000E4;
+	Sun, 20 Dec 2026 00:55:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728120;
-	bh=6QvSGpNvYQamhBphJqv4nXvg3QHZDHol21SaCXcqJkA=;
+	s=k20260515; t=1797728122;
+	bh=PTMAs4EXX2scuOJzbpa6bEoyLl2eCiGYd1L7h5sY40c=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ODRj+aroA1YG3Rg8OYoGBzJMQQ1+Lbr7PLrXrXpD00w4UxOViBDKC7Q1uOUgwOk8K
-	 v/wELu2Hi5wmcuAOaOFcbjzOWmpl/u131Y7Uzwx5Kpsh/CRa3EDeLozChua7wggHWM
-	 QJqUygNUHpXQArH+3pWXEvk8ZfJ3ED29VIFgA4e/b4u+7HjPsaTsNIcvdJ1Ou4m+qq
-	 eQ8arj+Nz8LlTvteq1DM2NDnlgtabIAfylseC4wQvJ/DPMgUGkuSl+FnQCdS4odFgq
-	 OZYBX/94oNTBcaHqPv4SxjX72El+E+8TQbZLut+LqnCLg3LLmQeYHBgBIPV4l6m1u1
-	 qXAql2Nquz0Tw==
-Subject: Re: [PATCH net-next v6 05/10] net: stmmac: qcom-ethqos: add
- DLL-bypass for PHY-managed RGMII delays
+	b=IeUksQStVTo/FzugspHtowu8r/lkj9vOIb8XnhK3aCpf3Nf/G2JMhet5NC2WHJSTO
+	 z03KwjDYlxrFsshPpDQt8565lX65D66pqr9+pVn9b98sJMkQJc3JyYb0QUoi3L6ApX
+	 rIoSUcqz/i84YsMcrnuuSrJmRhx9CMFrNKkU2THA4MQ80/WzuIHwINoKuALw8c4VcA
+	 8cw4AtDjLeHVC7KiwvYQ0zorJHt4OBWmROgKW/yVZbtJ93RZ+l3aG/rRpq9PjRSzgZ
+	 v5jZgGlZBWsycrTa2lw5pzMqAO73Vo/sMi2Ql0OaGlo8gFN3Fw2w0p2nFrt780nciI
+	 OB82LfRNJYZZA==
+Subject: Re: [PATCH net-next v6 08/10] net: stmmac: qcom-ethqos: add
+ per-platform NOC clock voting
 From: netdev-bot+sashiko@kernel.org
 To: mohd.anwar@oss.qualcomm.com
 Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
@@ -59,10 +59,10 @@ Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
  linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Date: Sun, 20 Dec 2026 00:55:18 +0000
-Message-ID: <179772811884.3147.2154164646245175067@kernel.org>
-In-Reply-To: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
-References: <20261218-shikra_ethernet-v6-5-c0f7e076b0b3@oss.qualcomm.com>
+Date: Sun, 20 Dec 2026 00:55:20 +0000
+Message-ID: <179772812077.3147.7136277062070432947@kernel.org>
+In-Reply-To: <20261218-shikra_ethernet-v6-8-c0f7e076b0b3@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-8-c0f7e076b0b3@oss.qualcomm.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -85,10 +85,10 @@ X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 1 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -96,146 +96,126 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] When `phy_managed_delays` is set,
-  `ethqos_fix_mac_speed_rgmii()` (dwmac-qcom-ethqos.c:592-595) returns…
-- [Low] At 100M and 10M, `ethqos_rgmii_bypass_macro_init()` calls
-  `rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15,…
+- [Medium] net: stmmac: qcom-ethqos: stmmaceth clocked without VDD_CX OPP
+  vote
 
 --
 
-net: stmmac: qcom-ethqos: add DLL-bypass for PHY-managed RGMII delays
-
-This commit adds a DLL-bypass configuration path for qcom-ethqos platforms
-where the PHY manages the RGMII delays. A new phy_managed_delays driver
-data flag selects the path. It powers down the DLL, selects DDR bypass and
-programs the IO_MACRO for operation without a MAC-added delay. On these
-platforms the link clock is no longer doubled at 100M and 10M.
-
 > diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index f2428f0467bbb..3d91174816398 100644
 > --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
 > +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-
-[ ... ]
-
-> @@ -515,6 +526,60 @@ static void ethqos_rgmii_macro_init(struct qcom_ethqos *ethqos, int speed)
->  		      RGMII_IO_MACRO_CONFIG);
+> @@ -725,18 +730,62 @@ static int ethqos_mac_finish_serdes(struct net_device *ndev, void *priv,
+>  	return ret;
 >  }
 >  
-> +static void ethqos_rgmii_bypass_macro_init(struct qcom_ethqos *ethqos,
-> +					   int speed)
+> +static int qcom_ethqos_set_opp(struct qcom_ethqos *ethqos,
+> +			       unsigned long requested_freq)
 > +{
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG2_TX_TO_RX_LOOPBACK_EN,
-> +		      RGMII_IO_MACRO_CONFIG2);
+> +	struct device *dev = &ethqos->pdev->dev;
+> +	unsigned long freq = requested_freq;
+> +	struct dev_pm_opp *opp;
+> +	int ret;
 > +
-> +	if (speed == SPEED_1000)
-> +		rgmii_setmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
-> +	else
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG_DDR_MODE, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_setmask(ethqos, RGMII_CONFIG_BYPASS_TX_ID_EN, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG_POS_NEG_DATA_SEL, RGMII_IO_MACRO_CONFIG);
-> +	rgmii_clrmask(ethqos, RGMII_CONFIG_PROG_SWAP, RGMII_IO_MACRO_CONFIG);
-> +
-
-[ ... ]
-
-> +	if (speed == SPEED_1000)
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-> +	else
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RSVD_CONFIG15, RGMII_IO_MACRO_CONFIG2);
-
-[Severity: Low]
-At 100M and 10M, this writes all ones (0xFFFE0000) into bits 31:17 of
-RGMII_IO_MACRO_CONFIG2. The driver defines that field as reserved:
-
-#define RGMII_CONFIG2_RSVD_CONFIG15		GENMASK(31, 17)
-
-The existing ethqos_rgmii_macro_init() path always clears this field.
-Every POR table also programs RGMII_IO_MACRO_CONFIG2 to 0x00002060, which
-leaves bits 31:17 at zero.
-
-Does the bypass-mode programming guide really require all 15 reserved
-bits to be set? If it calls for a specific encoding rather than 0x7fff,
-this sets unintended bits in RGMII_IO_MACRO_CONFIG2 on every 10/100
-link-up.
-
-In either case, could this use a named value or a short comment
-explaining the write?
-
-> +
-> +	if (ethqos->data->rgmii_config_loopback_en)
-> +		rgmii_setmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> +	else
-> +		rgmii_clrmask(ethqos, RGMII_CONFIG_LOOPBACK_EN, RGMII_IO_MACRO_CONFIG);
-> +
-> +	rgmii_setmask(ethqos, RGMII_CONFIG2_RX_PROG_SWAP, RGMII_IO_MACRO_CONFIG2);
-> +}
-
-[ ... ]
-
-> @@ -524,6 +589,11 @@ static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
->  	unsigned int i;
->  	u32 val;
->  
-> +	if (ethqos->data->phy_managed_delays) {
-> +		ethqos_configure_rgmii_bypass(ethqos, speed);
-> +		return;
+> +	opp = dev_pm_opp_find_freq_floor_indexed(dev, &freq, 0);
+> +	if (IS_ERR(opp)) {
+> +		ret = PTR_ERR(opp);
+> +		dev_err(dev, "Failed to find AXI NOC OPP: %d\n", ret);
+> +		return ret;
 > +	}
+> +
+> +	ret = dev_pm_opp_set_opp(dev, opp);
+> +	dev_pm_opp_put(opp);
+> +
+> +	return ret;
+> +}
+> +
+>  static int ethqos_clks_config(void *priv, bool enabled)
+>  {
+>  	struct qcom_ethqos *ethqos = priv;
+>  	int ret = 0;
+>  
+>  	if (enabled) {
+> +		if (ethqos->num_noc_clks) {
+> +			ret = qcom_ethqos_set_opp(ethqos, ULONG_MAX);
+> +			if (ret) {
+> +				dev_err(&ethqos->pdev->dev,
+> +					"NOC OPP set failed: %d\n", ret);
+> +				return ret;
+> +			}
+> +		}
+> +
+>  		ret = clk_prepare_enable(ethqos->link_clk);
+>  		if (ret) {
+>  			dev_err(&ethqos->pdev->dev, "link_clk enable failed\n");
+> +			if (ethqos->num_noc_clks)
+> +				dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
+>  			return ret;
+>  		}
+>  
+> +		if (ethqos->num_noc_clks) {
+> +			ret = clk_bulk_prepare_enable(ethqos->num_noc_clks,
+> +						      ethqos->noc_clks);
+> +			if (ret) {
+> +				dev_err(&ethqos->pdev->dev,
+> +					"NOC clocks enable failed: %d\n", ret);
+> +				clk_disable_unprepare(ethqos->link_clk);
+> +				dev_pm_opp_set_rate(&ethqos->pdev->dev, 0);
+> +				return ret;
+> +			}
+> +		}
+> +
+>  		/* Enable functional clock to prevent DMA reset to timeout due
+>  		 * to lacking PHY clock after the hardware block has been power
+>  		 * cycled. The actual configuration will be adjusted once
 
 [Severity: Medium]
-With this early return, does anything on the bypass path program
-RGMII_CONFIG_INTF_SEL or RGMII_CONFIG_MAX_SPD_PRG_2/_9 in
-RGMII_IO_MACRO_CONFIG?
+On Shikra, which is added later in this series, noc_clk_names
+includes stmmaceth. That is the same clock the stmmac core takes as
+plat_dat->stmmac_clk and enables and disables on its own, outside
+ethqos_clks_config(). Because of that, the voltage-before-frequency
+ordering this patch tries to set up does not hold.
 
-The path is ethqos_fix_mac_speed_rgmii()->ethqos_configure_rgmii_bypass()
-->ethqos_rgmii_bypass_macro_init(), so ethqos_rgmii_macro_init() never
-runs. That function is the only place these fields are written:
+Runtime resume: stmmac_bus_clks_config() enables
+plat_dat->stmmac_clk before it calls ->clks_config(). Enabling
+gcc_emac0_axi_clk goes through clk_rcg2_shared_enable(), which
+unparks gcc_emac0_axi_clk_src straight back to the cached high OPP
+rate. That happens before qcom_ethqos_set_opp() has voted VDD_CX.
 
-ethqos_rgmii_macro_init() {
-    ...
-	/* Select RGMII, write 0 to interface select */
-	rgmii_clrmask(ethqos, RGMII_CONFIG_INTF_SEL, RGMII_IO_MACRO_CONFIG);
-    ...
-	if (speed == SPEED_100)
-		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2,
-			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2, 1),
-			      RGMII_IO_MACRO_CONFIG);
-	else if (speed == SPEED_10)
-		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_9,
-			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_9, 19),
-			      RGMII_IO_MACRO_CONFIG);
-    ...
-}
+genpd does not cover this either. ethqos_clks_config(false) has
+already dropped the vote with dev_pm_opp_set_rate(dev, 0) inside the
+runtime suspend callback. genpd_runtime_suspend() therefore records
+rpm_pstate as 0 and restores 0 on resume. The noirq resume path via
+pm_runtime_force_resume() behaves the same way.
 
-On the bypass path these fields keep whatever value the hardware already
-held. That could be the reset default or a value left by a bootloader or
-earlier software.
+The other places stmmaceth is toggled have the same problem:
 
-INTF_SEL selects the IO macro interface. MAX_SPD_PRG holds
-speed-dependent divider values. Neither looks like one of the retained DLL
-or DDR delay fields the commit message says are outside the timing path.
+ - devm_stmmac_probe_config_dt() enables stmmac_clk before
+   ethqos_hlos_setup() has created the OPP table. On a rebind this
+   unparks the RCG to the old rate with no CX vote.
 
-The bypass path also changes the 100M/10M link clock to 25/2.5 MHz in
-ethqos_set_clk_tx_rate(), but MAX_SPD_PRG is not reprogrammed to match.
+ - On remove, devres runs ethqos_clks_disable() before
+   devm_stmmac_remove_config_dt(). The vote drops to 0 while
+   stmmac_clk is still enabled at the OPP rate.
 
-The commit message says:
+ - In ethqos_clks_config(true), the error paths after
+   qcom_ethqos_set_opp() call dev_pm_opp_set_rate(dev, 0) while the
+   core still holds stmmac_clk enabled.
 
-    The bypass programming sequence explicitly configures all fields
-    required for no-MAC-delay operation.
+Whether this bites in practice depends on no other consumer keeping
+VDD_CX at SVS or above after rpmpd_sync_state(). We should not rely
+on that.
 
-Is that accurate given the fields above? If they hold non-default values
-at link-up, could the IO macro end up set for the wrong interface or
-divider, so the link fails or runs with wrong timing at 10/100?
+How do you want to handle the shared stmmaceth clock? Two options I
+can see:
 
-Separately, ethqos_configure_rgmii_bypass() only sets PDN in
-SDCC_HC_REG_DLL_CONFIG and DDR_BYPASS in SDCC_USR_CTL. The other
-DLL_CONFIG, USR_CTL and DDR_CONFIG bits keep their previous values, so
-correctness depends on those bits being outside the timing path, as the
-commit message states.
+ - Hold the OPP vote for the lifetime of the binding and only drop
+   it once the core has released stmmac_clk.
 
-The platforms that set this flag later in the series (QCS615, Shikra)
-have no POR table, so skipping the POR reset loop makes no difference for
-them. Only the fields that are never written matter here.
+ - Make sure the core does not toggle stmmaceth independently of the
+   OPP-managed set.
+
+Which one fits depends on what the hardware actually requires, so
+I'd like to hear from you on that.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
