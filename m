@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA57606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16A16606A68F
 	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:03:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PC/UB/YR;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ULom0vNz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YoC/OggQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N7yymWQn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LRj8oJv1/mBrDGR6Um+4n+0XBjf1pQ2R34Tjwcbna08=; b=PC/UB/YRPbkiRuLhjaYUIrIAel
-	QDxCneCVMrzopqErACC31lY/o6LxpOL8YPfaq93AeYeD/L03bbb8GjgaU4OzES7QzGAe4xP0uRqSu
-	5cVKJoiT2fAzwLk0An0ibwUbc9I/MBkyO1Hrm0nkwWqBxDn7NQYmi2mZoinldKkaB8PJPlR2hDlkZ
-	mbtabILfmAVexMSVuXmHqwulTYhiA98RRZZqawQJLwzp/JjLdo1v9jqIsPv0zS36giU+q20td5CDO
-	FpbUVrufQp3N0KiBbxLLuoss2e9kXgQG+X9eRexigSUz1qo/i6Ncz3ku+v46zi9BhqZ1HpvI6DdHJ
-	HSCtto/w==;
+	bh=Sjcw9iwHLmjyOD7OUSkv2yxWa+puFtd13GJhled0OR8=; b=YoC/OggQrH8Mmy8gGFUovekCeU
+	QMXCwA3nOZGeJJGEuFZ3QuAMdSCf8vOQvuc+v+iBw8EDYb+aYdZLNEb/3+CJPSRl4w31QQ3V3GTuo
+	DBDVWj7F8Ykyl6EkYNJyE1DSOBdz2qWMK5uNZCJuklsI73GoYTa8Lo+gzRR9gY7Ux/SknsXsMjyP+
+	l6iEwFPXSmlT/BDzheIcCDe+UcVyf1E6yR4x7HpiZ0oKIw3FRZwDFqlupWmlqOUGilQw3aVF7oPDx
+	n/1C+tkzaU5lRJY7nbrvmXZJEowjTs+Cp8tEp3BPAiR21V46qeVOVZQ8TF1poIUC2CjiDuRdBUPa4
+	RcleqtzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfAwo-00000005lw8-3wk2;
-	Sun, 20 Dec 2026 07:03:10 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfAwp-00000005lx6-2Liv;
+	Sun, 20 Dec 2026 07:03:11 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfAwQ-00000005lgm-02Xv
+	id 1xfAwS-00000005liN-20MK
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 07:02:46 +0000
+	Sun, 20 Dec 2026 07:02:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AD080415F6;
-	Sun, 20 Dec 2026 07:02:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 36EEB409C1;
+	Sun, 20 Dec 2026 07:02:48 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797750165;
-	b=tTCyW5iGZ5cfyMuHwS6oO+HMBxDRvejWQiHBjz/Vzlja7LXqEQQWwPJMkwCL5yqNZdcj
-	 feBsGDCk8QKZF3C4er/Yfnn6JNC7rreOJel1ZwIXbCH5PEwyqX+K9pEiljh70lQQnjJCe
-	 fYcC2bTSxJ+XSfF7u/x3NdppvEDDbnRvEp126zvqBHjmEfqNKGTZiWIBNwQ3OGkieV6Fj
-	 pQhwbv4GDrPGIGkVOACUsSOY4PZumg4OZOdP9tEZzuWHRNjJFuTLvmLsi5n+cwQGKpoLv
-	 kNLeRZHBO0xJcVlRm8t4qBXPFen1G2BCHsO9NGTunSU4SQFn8JQoOSmg4Ai/o+XNLbQ==
+	t=1797750168;
+	b=NlEiloMNG1/K6NP6Klg2W1RK70/eXEmCrKulMNX9hWQtSCEyjYVO7Gqi0C74Rryjj4NS
+	 FPLV6bmM8tOANRNiqtpG6y8P5Vg8qQs967ihtPzQjSEu/7jVt27OoOFmmQbHs9s9MhC5M
+	 kiHKgIiWAz9v9Jmz1VVeNRwxmST3EbRqOdDm22KHy7KK812m+QA8TlkV943VSpD4Xcvij
+	 QmiJRZCJUoCKFWRQ8/77TAsK7+4D/6PYdkVYAhlW6k9iSdSm1XDopvGvk76lDGT/1jHyK
+	 lzOE/DpmkX9zun7TcQw7a+zP3zPSwsbhCE3EHjL71M7Tz4/qCBToYcwA1cMq+lflCmw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797750165;
+	c=relaxed/relaxed; t=1797750168;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=LRj8oJv1/mBrDGR6Um+4n+0XBjf1pQ2R34Tjwcbna08=;
-	b=UTVNcxj1LkhDbMdGhHP6yGArVBb3wQGPJqh1S7i7iIx0yQCQkLXwjljLKl77kOVEwDzV
-	 ruBE/DxCZeHo9Jw2dW6oOte3o4mRo46ipEP4bpgSnQOFXkI1f70SQ7mZMZKNw8RMSNm+f
-	 y4AHraR3VfBhBO+w4RMymw76z+pIBDtwQWJgP07c4re2aE0QUWeVnoRfFGiXmYpPji7u7
-	 avpXdBhvk84aEPyQmoQOefN70So4rxh4+239isAqK+FKuTM92DmObH7HZa8uZE+rs/LDl
-	 PJZrSTrPyYJwi/kEzorAjrf6Kpy+0q/KFcOw1of6tQeKuTdHj8pPTLWBEiUcn4Nehhw==
+	bh=Sjcw9iwHLmjyOD7OUSkv2yxWa+puFtd13GJhled0OR8=;
+	b=Teyjgoch0R8rXNQbKlFVbVdn4n9NFG5GTmnY2NRK+mScFQYSVMY5mIdQdVP+m78nB8ey
+	 0841dZdxKAAH0fsgzC6DH8a6X/FnCwqYbuWXgyIV+ILJA28KoYLJ6rvvG3TU6jhejLKPD
+	 bnRSy1PUy3U9DY/67yWj9sKwxY5kbZLT8f3xsYltywzWU83Sa+YPIm55efghCdHKWVyPI
+	 OMDzF4cf7rkblflAS0yZZ1wk42h06hYu+0ezc85q/ut4+SV2oRSbpps0g+BBNJWgWqVOu
+	 lFfjnUPr/5o4tsl7LkMNaKBwqHOO0zycdOXAedh7Y5lAesmCJp4PsZxRGrexfD5SVWQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3C2901F008B4;
+	by smtp.kernel.org (Postfix) with ESMTPS id B684A1F00AEE;
 	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750165;
-	bh=LRj8oJv1/mBrDGR6Um+4n+0XBjf1pQ2R34Tjwcbna08=;
+	s=k20260515; t=1797750168;
+	bh=Sjcw9iwHLmjyOD7OUSkv2yxWa+puFtd13GJhled0OR8=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ULom0vNz4J/jDmlR+gqv5cxu/jjeQmqjqLO83Naae8gdM2utQRMKc5tj3AkH132In
-	 Lt9QsvA6H02s2SECfVno0jUuT63UYRRTltR6aAg6QsmHMt+E2K146r18idh/HeMYmq
-	 enobF5gqNrLt+F24TFP45N7SlKBgl60Rwod77MAKvCnMkBeGqJZw9C/Fd4npZZBj0B
-	 iDqjCNRoBdPVzwfJ1N6Orrtq0Fn6+aHtCKbP94VxHSlYs1RaLrJbqThhAv7WwUwhe6
-	 f0c3ISBBYp/2+AhEejpxuvWpTr+XdDa2w9DJ6MGLGcuFtb2IVgxVfN/CHzkp0iwx8n
-	 GEGw9sWEbF0+A==
+	b=N7yymWQnz8R3piwzDXA3LTdPht48ROm1BdGXw282B7E1iZVcy1lAH1PxMirKBeKp6
+	 5xqQFPWBuixww5gF+qziYDbhFVVkjC3kQiklay29ufdeFJxCunnTtXxK+DME7ipMma
+	 /NHs5Iq5AB+9BDQ7s9X5Z8bsso1Xv6ZJNzH+G53FqXqLQwEXIl/CiXvjVFniNj2PzO
+	 6YpQVbgyE8q54iJtdDQ1ExoGSCUDRfVc5vtRl0TeIMfnFx4isWjos5AGh82A1pvPt/
+	 Fx6j05S592uqHvBz9oCYvuaUilbwH1accP2Ug2nR6hDEzW0RLvsvCg7UY1jIZU5X/7
+	 RiolnHXE7X/uw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B563D55B4C;
-	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 314D055B7F;
+	Sun, 20 Dec 2026 07:02:41 +0000 (UTC)
 From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 16:02:38 +0900
-Subject: [PATCH RFC v4 08/13] Input: add polled SiRF AT550 resistive
- touchscreen driver
+Date: Sun, 20 Dec 2026 16:02:40 +0900
+Subject: [PATCH RFC v4 10/13] mmc: sdhci-at550: add SiRF AT550
+ programmed-I/O host driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-at550-rfc-v1-v4-8-15a6f2a10d4e@gmail.com>
+Message-Id: <20261220-at550-rfc-v1-v4-10-15a6f2a10d4e@gmail.com>
 References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
 To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
@@ -99,11 +99,11 @@ Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
  linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
  Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=6349;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=3834;
  i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=puJ2IprXf6pB6bDw6DUuBvE/L9OecjXtZcP2ahzgQIY=;
- b=ZBcC7uqDd7uYQztseMY1GzPRhZX+4hIgN8GNkwUb+9XWolO1RK/zG2/NZHrAGzXLC8VTtL8ct
- ufwIpp+AsHxDKnLAvgEBTi/w2VSEYwFIb194n8ZEyjJS+tHAFyY6+BL
+ bh=zfvarRMhfSrGXHVKOBpY9UGjM88z4bcRmFj3ZMK6nbY=;
+ b=IHWhV13SlAAgJxrSRVUyJTD2Bjmitt3u2Zs/zgdDo03/KLB/fDu9U3B+2wvbtGpAaM4qJcJ00
+ +cKaG1Fa/pRAuZ+k9Bkfur98l2vIq1hUCd6aSYSvcisAo+3j8e8msJy
 X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
  pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
 X-Endpoint-Received: by B4 Relay for
@@ -131,191 +131,123 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-Add a polled input driver for the SiRF AT550 resistive touchscreen
-controller reporting raw ABS_X, ABS_Y, and BTN_TOUCH events.
+Add a platform SDHCI host driver for the SiRF AT550.
 
-Preserve firmware settling configuration, explicitly stop acquisition on
-close before clearing pending interrupts, reject streaming or AUX mode
-at probe, and rely on standard touchscreen properties with affine
-calibration handled in userspace.
+The addresses at which the controller sees system memory have not been
+verified yet, so DMA and ADMA are disabled and the driver uses PIO only.
+
+Everything else is board specific and comes from the device tree through
+mmc_of_parse() and sdhci_get_property(): bus width, maximum frequency,
+card types, and whether the I/O lines support 1.8 V signalling
+("no-1-8-v").
 
 Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 ---
- MAINTAINERS                          |   1 +
- drivers/input/touchscreen/Kconfig    |  10 +++
- drivers/input/touchscreen/Makefile   |   2 +
- drivers/input/touchscreen/at550-ts.c | 123 +++++++++++++++++++++++++++++++++++
- 4 files changed, 136 insertions(+)
+ MAINTAINERS                    |  1 +
+ drivers/mmc/host/Kconfig       | 10 ++++++++
+ drivers/mmc/host/Makefile      |  2 ++
+ drivers/mmc/host/sdhci-at550.c | 54 ++++++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 67 insertions(+)
 
 diff --git a/MAINTAINERS b/MAINTAINERS
-index e8e239c7e..df3d38c6b 100644
+index 1164152dc..9d02a79a2 100644
 --- a/MAINTAINERS
 +++ b/MAINTAINERS
-@@ -25855,6 +25855,7 @@ F:	Documentation/devicetree/bindings/input/touchscreen/sirf,at550-ts.yaml
- F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
- F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
+@@ -25858,6 +25858,7 @@ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
  F:	drivers/clocksource/timer-at550.c
-+F:	drivers/input/touchscreen/at550-ts.c
+ F:	drivers/input/touchscreen/at550-ts.c
  F:	drivers/irqchip/irq-at550.c
++F:	drivers/mmc/host/sdhci-at550.c
  
  SIS 190 ETHERNET DRIVER
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8ac3..e68af1dd6 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -1414,4 +1414,14 @@ config TOUCHSCREEN_HIMAX_HX83112B
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called himax_hx83112b.
+ M:	Francois Romieu <romieu@fr.zoreil.com>
+diff --git a/drivers/mmc/host/Kconfig b/drivers/mmc/host/Kconfig
+index 79bfc425e..72e7c279a 100644
+--- a/drivers/mmc/host/Kconfig
++++ b/drivers/mmc/host/Kconfig
+@@ -1125,3 +1125,13 @@ config MMC_LITEX
+ 	  module will be called litex_mmc.
  
-+config TOUCHSCREEN_AT550
-+	tristate "SiRF AT550 resistive touchscreen"
-+	depends on OF && HAS_IOMEM
+ 	  If unsure, say N.
++
++config MMC_SDHCI_AT550
++	tristate "SiRF AT550 SDHCI host"
++	depends on MMC_SDHCI_PLTFM && OF
 +	help
-+	  Say Y to enable polled coordinate acquisition on the AT550.
-+	  Coordinates and pen state are exposed through the input subsystem.
-+	  Firmware must initialize the touchscreen peripheral clock.
-+	  Board-specific affine calibration belongs in userspace.
-+	  To build as a module, choose M; it will be called at550-ts.
++	  Say Y to enable the AT550 removable SD host using programmed I/O.
++	  Firmware must configure the peripheral clock and pin multiplexing.
++	  DMA address translation is not supported by this initial driver.
++	  Card discovery and bus frequency are configured by the device tree.
++	  To build as a module, choose M; it will be called sdhci-at550.
+diff --git a/drivers/mmc/host/Makefile b/drivers/mmc/host/Makefile
+index fd043afab..6f7b0dd14 100644
+--- a/drivers/mmc/host/Makefile
++++ b/drivers/mmc/host/Makefile
+@@ -115,3 +115,5 @@ endif
+ 
+ obj-$(CONFIG_MMC_SDHCI_XENON)	+= sdhci-xenon-driver.o
+ sdhci-xenon-driver-y		+= sdhci-xenon.o sdhci-xenon-phy.o
 +
- endif
-diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de833..6b8d09601 100644
---- a/drivers/input/touchscreen/Makefile
-+++ b/drivers/input/touchscreen/Makefile
-@@ -119,3 +119,5 @@ obj-$(CONFIG_TOUCHSCREEN_IQS5XX)	+= iqs5xx.o
- obj-$(CONFIG_TOUCHSCREEN_IQS7211)	+= iqs7211.o
- obj-$(CONFIG_TOUCHSCREEN_ZINITIX)	+= zinitix.o
- obj-$(CONFIG_TOUCHSCREEN_HIMAX_HX83112B)	+= himax_hx83112b.o
-+
-+obj-$(CONFIG_TOUCHSCREEN_AT550) += at550-ts.o
-diff --git a/drivers/input/touchscreen/at550-ts.c b/drivers/input/touchscreen/at550-ts.c
++obj-$(CONFIG_MMC_SDHCI_AT550) += sdhci-at550.o
+diff --git a/drivers/mmc/host/sdhci-at550.c b/drivers/mmc/host/sdhci-at550.c
 new file mode 100644
-index 000000000..80cd28047
+index 000000000..a8cad9888
 --- /dev/null
-+++ b/drivers/input/touchscreen/at550-ts.c
-@@ -0,0 +1,123 @@
++++ b/drivers/mmc/host/sdhci-at550.c
+@@ -0,0 +1,54 @@
 +// SPDX-License-Identifier: GPL-2.0-only
-+/* SiRF AT550 coordinate acquisition. Layout cross-checked with AT551 draft. */
-+#include <linux/bits.h>
-+#include <linux/input.h>
-+#include <linux/input/touchscreen.h>
-+#include <linux/io.h>
++/*
++ * SiRF AT550 SDHCI host
++ *
++ * The addresses at which the controller sees system memory have not been
++ * verified yet, so the driver uses PIO only.
++ */
++#include <linux/mmc/host.h>
 +#include <linux/module.h>
 +#include <linux/platform_device.h>
 +
-+#define AT550_CTRL1 0x00
-+#define AT550_CTRL2 0x04
-+#define AT550_INTR 0x08
-+#define AT550_COORD 0x0c
-+#define AT550_STREAM 0x44
-+#define AT550_DOWN BIT(31)
-+#define AT550_VALID (BIT(29) | BIT(30))
++#include "sdhci-pltfm.h"
 +
-+struct at550_ts {
-+	void __iomem *base;
-+	struct touchscreen_properties prop;
-+	u32 ctrl1;
-+	u32 ctrl2;
++static const struct sdhci_pltfm_data at550_sdhci_data = {
++	.quirks = SDHCI_QUIRK_BROKEN_DMA | SDHCI_QUIRK_BROKEN_ADMA,
 +};
 +
-+static void at550_ts_poll(struct input_dev *input)
++static int at550_sdhci_probe(struct platform_device *pdev)
 +{
-+	struct at550_ts *ts = input_get_drvdata(input);
-+	u32 data = readl(ts->base + AT550_COORD);
++	struct sdhci_host *host;
++	int ret;
 +
-+	if (!(data & AT550_DOWN)) {
-+		input_report_key(input, BTN_TOUCH, 0);
-+		input_sync(input);
-+		return;
-+	}
-+	if ((data & AT550_VALID) != AT550_VALID)
-+		return;
-+	touchscreen_report_pos(input, &ts->prop, data & GENMASK(11, 0),
-+			       (data >> 12) & GENMASK(11, 0), false);
-+	input_report_key(input, BTN_TOUCH, 1);
-+	input_sync(input);
++	host = sdhci_pltfm_init(pdev, &at550_sdhci_data, 0);
++	if (IS_ERR(host))
++		return PTR_ERR(host);
++
++	ret = mmc_of_parse(host->mmc);
++	if (ret)
++		return ret;
++
++	sdhci_get_property(pdev);
++
++	return sdhci_add_host(host);
 +}
 +
-+static int at550_ts_open(struct input_dev *input)
-+{
-+	struct at550_ts *ts = input_get_drvdata(input);
-+
-+	/* Polling keeps the interrupt sources disabled. Preserve CE settling. */
-+	writel(ts->ctrl2 | GENMASK(15, 14), ts->base + AT550_CTRL2);
-+	writel((ts->ctrl1 & GENMASK(7, 4)) | BIT(11) | BIT(10),
-+	       ts->base + AT550_CTRL1);
-+	writel(3, ts->base + AT550_INTR);
-+
-+	return 0;
-+}
-+
-+static void at550_ts_close(struct input_dev *input)
-+{
-+	struct at550_ts *ts = input_get_drvdata(input);
-+
-+	writel(ts->ctrl1 & GENMASK(7, 4), ts->base + AT550_CTRL1);
-+	writel(ts->ctrl2 & ~GENMASK(15, 14), ts->base + AT550_CTRL2);
-+	writel(3, ts->base + AT550_INTR);
-+}
-+
-+static int at550_ts_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct at550_ts *ts;
-+	struct input_dev *input;
-+	int error;
-+
-+	ts = devm_kzalloc(dev, sizeof(*ts), GFP_KERNEL);
-+	if (!ts)
-+		return -ENOMEM;
-+	ts->base = devm_platform_ioremap_resource(pdev, 0);
-+	if (IS_ERR(ts->base))
-+		return PTR_ERR(ts->base);
-+	ts->ctrl1 = readl(ts->base + AT550_CTRL1);
-+	ts->ctrl2 = readl(ts->base + AT550_CTRL2);
-+	if ((ts->ctrl1 & ~0xffffU) || (ts->ctrl2 & ~0xc2ffU) ||
-+	    readl(ts->base + AT550_STREAM))
-+		return dev_err_probe(dev, -ENODEV, "unexpected TSC state\n");
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+	input->name = "SiRF AT550 touchscreen";
-+	input->id.bustype = BUS_HOST;
-+	input->open = at550_ts_open;
-+	input->close = at550_ts_close;
-+	input_set_drvdata(input, ts);
-+	input_set_capability(input, EV_KEY, BTN_TOUCH);
-+	input_set_abs_params(input, ABS_X, 0, 4095, 2, 0);
-+	input_set_abs_params(input, ABS_Y, 0, 4095, 2, 0);
-+	touchscreen_parse_properties(input, false, &ts->prop);
-+	error = input_setup_polling(input, at550_ts_poll);
-+	if (error)
-+		return error;
-+	input_set_poll_interval(input, 10);
-+
-+	error = input_register_device(input);
-+	if (error)
-+		return error;
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id at550_ts_of_match[] = {
-+	{ .compatible = "sirf,at550-ts" },
++static const struct of_device_id at550_sdhci_of_match[] = {
++	{ .compatible = "sirf,at550-sdhci" },
 +	{ }
 +};
-+MODULE_DEVICE_TABLE(of, at550_ts_of_match);
++MODULE_DEVICE_TABLE(of, at550_sdhci_of_match);
 +
-+static struct platform_driver at550_ts_driver = {
-+	.probe = at550_ts_probe,
++static struct platform_driver at550_sdhci_driver = {
++	.probe = at550_sdhci_probe,
++	.remove = sdhci_pltfm_remove,
 +	.driver = {
-+		.name = "at550-ts",
-+		.of_match_table = at550_ts_of_match,
++		.name = "sdhci-at550",
++		.of_match_table = at550_sdhci_of_match,
++		.pm = &sdhci_pltfm_pmops,
 +	},
 +};
-+module_platform_driver(at550_ts_driver);
++module_platform_driver(at550_sdhci_driver);
 +
-+MODULE_DESCRIPTION("SiRF AT550 resistive touchscreen");
++MODULE_DESCRIPTION("SiRF AT550 SDHCI PIO host");
 +MODULE_LICENSE("GPL");
 
 -- 
