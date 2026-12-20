@@ -2,48 +2,48 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A77A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 19:09:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D6A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 19:13:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mQo1zJc6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+lQPxv5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=peMUknyu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDXBvY1G
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dbBNvPIYkN3i9vzzm/jpkaecZdXwcgl3ji7hXURm30A=; b=mQo1zJc6guSoNy
-	oQUPYS2DUt3VE42rz7D9YVksX8/X65htqQ/QTvJ0q0Xiuklpk1CBoKJDgiIWsIfLzeloMwWgg65N3
-	xn2+1sTix/1nPtIbdxpGJLz09t/wl8WDuJHMjcKoykwdrg5/x9H6f9vwfviyPL80TMR0/x//e+fNq
-	E7WA+ikPay3Fo3j+lUC8NNTGecIyfVOdQxEnEP6pv/vDx9ixsK5/1kMxWbTH5p5K+gfxhS8S3l1tP
-	Xqcu8a/tyzU+BThSOktte7vFWij4uemJwR7YxoijBwXpypHnHBi5hO0z4E+xVF/JhZSvg1BlPEQOC
-	2m3JTP363yrTFKZhjKRQ==;
+	List-Owner; bh=+gByUBYOCwGlE/Xaj1i9u5QaqQpZJrdyYIH5S40tP6I=; b=peMUknyutp264Z
+	zbZny6xtbKLPUbaeQ3QLa198mhTA72A4yFvku5AnQYgxN5deJR0e7QvAn4khcGhVMXhBlZpOmjUEg
+	xnEa3P+M1mSmg9tf7l9wtK0Ik3hIOtWGuO1Fa0iYUK763kFE41LPEx6fDPBSv3Rs6JGyJf//sG0TP
+	d5YcMLF1EYcKLikFg5ZL2W9bq5W4woB8sDUT5SrzIFXYm/SgxmpNfZC88bPrsBdV7Ojzgr9ZcfYGH
+	VlE8l8ZZUuma6LYdvBkQgKHuKUIDLudp9tc7HoNQ/i74juAgHqmnoZWy2+z0DfDTIFZfDN6hlqet5
+	rDMsS5aoi/BhhrM/FR2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMH9-00000006hD5-1GdI;
-	Sun, 20 Dec 2026 19:08:55 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfMLa-00000006hNw-385z;
+	Sun, 20 Dec 2026 19:13:30 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMH8-00000006hCz-10PS
+	id 1xfMLZ-00000006hNq-3YeB
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 19:08:54 +0000
+	Sun, 20 Dec 2026 19:13:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AE78140643;
-	Sun, 20 Dec 2026 19:08:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C5F11F000D9;
-	Sun, 20 Dec 2026 19:08:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D8C4160D1D;
+	Sun, 20 Dec 2026 19:13:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278AD1F000D9;
+	Sun, 20 Dec 2026 19:13:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797793733;
-	bh=dbBNvPIYkN3i9vzzm/jpkaecZdXwcgl3ji7hXURm30A=;
+	s=k20260515; t=1797794008;
+	bh=+gByUBYOCwGlE/Xaj1i9u5QaqQpZJrdyYIH5S40tP6I=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=J+lQPxv5Crzyv/NbtPydqcATeLP6KGY57AyXfHJ5iXpOrNdLJBA2uMJZ9MYjVx+2k
-	 +bUon4PjEAuuWBpkgqzJy3oDNWavRmmNB+L483HUXFntKKkYJFwG416pIKp1F8teaP
-	 xH1CbMtrk1Sf0aHgq8Gmti/+8BbHwGhDBDbEE/wZlNUnypieGT+LauMMShv/GGaxf3
-	 R7EN8zmkkMvpcIvC/Fa8fSDO+gZqwmMHtlrLlMgpJIZVrPlfphYRCCUILVwE8L/RnD
-	 xgtXuLa09PbYUdayuc39AeXGTSGFDGVdhy7ZEX8NWQIHV1BwtXoGtQ4kRATu8GkqbV
-	 56PX3/sQV9bSw==
-Date: Sun, 20 Dec 2026 19:08:45 +0000
+	b=UDXBvY1GKLLGiz5WhCjRC5PQqh3XYXYIJ1gx+DmSuoS37cGlzdZHy8eCuxLzJjjda
+	 Kifv5I2UE7cXhcQM3jzGaisOnLRdJSNddtwmvzK9oMjgMsXMoFK2sTEp1xgMTg7N4k
+	 Ai2rw3itqqGGY4iY1ZxqZFrdzFmgL7ZXYYgnhxQL5Vo7geI1HvsrqfBl9gwVRPZTJu
+	 70Zu15IiV9WfCwawIc3ZDmZ5PLJFvnYwIBPtcXEm+ev6pDty+aexvL7Hhus8Cing2n
+	 p5ETBp9mZMVZLvXzAOQD4yQ6XY29PZUKObd8l1x7EY5sOd9u84nrLYiM9zt6ZQLIBE
+	 zW48dGwMGB/Nw==
+Date: Sun, 20 Dec 2026 19:13:16 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
 Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
@@ -56,12 +56,12 @@ Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
  kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
  mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 10/18] iio: adc: s2mpg10-meter: add triggered buffer
- support
-Message-ID: <20261220190845.30b10cf6@jic23-hlaptop>
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-10-662d53412758@linaro.org>
+Subject: Re: [PATCH v2 11/18] iio: adc: s2mpg10-meter: add accumulated
+ energy channels
+Message-ID: <20261220191316.55c3bcaa@jic23-hlaptop>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-11-662d53412758@linaro.org>
 References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-	<20261217-s2mpg1x-odpm-v2-10-662d53412758@linaro.org>
+	<20261217-s2mpg1x-odpm-v2-11-662d53412758@linaro.org>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
@@ -85,182 +85,43 @@ X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 22:34:11 +0000
+On Thu, 17 Dec 2026 22:34:12 +0000
 Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
 
-> Add triggered buffer capture for up to eight simultaneous power,
-> current or voltage inputs, using a triggered buffer because the PMIC
-> has no data-ready interrupt.
+> Expose the PMIC's hardware power accumulators as buffered-only
+> IIO_ENERGY scan elements, accumulated from the time the buffer is
+> enabled.
 >=20
-> Power and current of the same rail are mutually exclusive because one
-> hardware slot reports only one of the two. Direct reads and sampling
-> frequency writes are rejected with -EBUSY while the buffer is active.
-> Timestamps are captured in the trigger handler after acquiring the lock
-> and checking that the meter is running, right before the LPF bus reads
-> (a top half such as iio_pollfunc_store_time() does not run for nested
-> triggers).
+> A delayed work latches the accumulators halfway through the 20-bit
+> sample counter to prevent overflow. Because the PMIC sample clock can
+> be several percent off nominal (-5.9 % to +7.7 % measured across six
+> PMICs on Pixel 6/6 Pro), derive the sample period from the sample
+> counter and elapsed monotonic time between snapshots instead of the
+> nominal sampling frequency.
 >=20
 > Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
 
-Hi Andr=C3=A9,
-
-A few comments inline.  I vaguely recall the thing about validate_scan_mask=
-s not
-being called when there are multiple consumers with different requests comi=
-ng up
-before but I can't remember any reason we didn't fix it other than perhaps =
-no
-one got to it.  I may be wrong though as it wasn't recently...
-
-Jonathan
 
 > diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
 ter.c
-> index 1bed1bf27f90..eb75d273d805 100644
+> index eb75d273d805..0c4624e4f1cc 100644
 > --- a/drivers/iio/adc/s2mpg10-meter.c
 > +++ b/drivers/iio/adc/s2mpg10-meter.c
 
+> @@ -176,7 +201,8 @@ struct s2mpg10_meter {
+>  	u8 int_rate;	/* Written under @lock; read via READ_ONCE() */
+>  	u8 ext_rate;	/* Written under @lock; read via READ_ONCE() */
+>  	u8 hw_int_rate;
+> -	IIO_DECLARE_BUFFER_WITH_TS(u32, scan, S2MPG10_METER_NUM_SLOTS);
+> +	/* Record layout: see s2mpg10_meter_cur_base() */
 
-> +static int s2mpg10_meter_update_scan_mode(struct iio_dev *indio_dev,
-> +					  const unsigned long *scan_mask)
-> +{
-> +	struct s2mpg10_meter_slot slots[S2MPG10_METER_NUM_SLOTS];
-> +	struct s2mpg10_meter *st =3D iio_priv(indio_dev);
-> +	int num;
-> +
-> +	/* The IIO core does not call validate_scan_mask on compound masks */
-
-That's an interesting point... It probably should. That intrastructure
-tends to get used for onehot and it is definitely a problem if we end
-up with consumers requesting different onehot configs.
-
-If you want to fix that up that would be good. If not I'll add it to the
-never ending list :(
-
-> +	num =3D s2mpg10_meter_assign_slots(st, scan_mask, slots);
-> +	if (num < 0)
-> +		return num;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	memcpy(st->slots, slots, num * sizeof(*slots));
-> +	st->num_slots =3D num;
-> +
-> +	for (unsigned int i =3D 0; i < st->num_rails; i++)
-> +		st->rails[i].slot =3D -1;
-> +
-> +	for (unsigned int v =3D 0; v < st->num_volts; v++)
-> +		st->volts[v].slot =3D -1;
-> +
-> +	for (unsigned int s =3D 0; s < st->num_slots; s++) {
-> +		const struct s2mpg10_meter_slot *slot =3D &st->slots[s];
-> +
-> +		if (slot->volt)
-> +			st->volts[slot->idx].slot =3D s;
-> +		else
-> +			st->rails[slot->idx].slot =3D s;
-> +	}
-> +
-> +	return 0;
-> +}
-
-> +
-> +static void s2mpg10_meter_capture_sample(struct s2mpg10_meter *st,
-> +					 struct iio_dev *indio_dev)
-> +{
-> +	u8 lpf[S2MPG10_METER_NUM_SLOTS * S2MPG10_METER_LPF_BYTES];
-> +	unsigned int bit, w =3D 0;
-> +	int ret;
-> +	s64 ts;
-> +
-> +	guard(mutex)(&st->lock);
-> +
-> +	if (!st->running)
-> +		return;
-> +
-> +	/*
-> +	 * Capture right before the LPF reads so the timestamp aligns with the
-> +	 * bus read without lock-wait or transfer jitter.
-> +	 */
-> +	ts =3D iio_get_time_ns(indio_dev);
-> +
-> +	for (unsigned int slot =3D 0; slot < st->num_slots;
-> +	     slot +=3D S2MPG10_METER_LPF_SLOTS_PER_READ) {
-> +		unsigned int n =3D min(st->num_slots - slot,
-> +				     S2MPG10_METER_LPF_SLOTS_PER_READ);
-> +
-> +		ret =3D regmap_bulk_read(st->regmap,
-> +				       S2MPG10_METER_LPF_DATA_CH0_1 +
-> +				       slot * S2MPG10_METER_LPF_BYTES,
-> +				       &lpf[slot * S2MPG10_METER_LPF_BYTES],
-> +				       n * S2MPG10_METER_LPF_BYTES);
-> +		if (ret) {
-> +			dev_err_ratelimited(st->dev,
-> +					    "failed to read slot %u: %d\n",
-> +					    slot, ret);
-> +			return;
-> +		}
-> +	}
-> +
-> +	memset(st->scan, 0, sizeof(st->scan));
-
-Is the risk stale data?  We don't normally worry about protecting against t=
-hat
-as any userspace reading it is buggy and it is probably never security sens=
-itive.
-
-> +	iio_for_each_active_channel(indio_dev, bit) {
-> +		/* Array index =3D=3D scan_index, see build_channels() */
-> +		const struct iio_chan_spec *chan =3D &indio_dev->channels[bit];
-> +		unsigned int slot =3D chan->type =3D=3D IIO_VOLTAGE ?
-> +				    st->volts[chan->address].slot :
-> +				    st->rails[chan->address].slot;
-> +		const u8 *p =3D &lpf[slot * S2MPG10_METER_LPF_BYTES];
-> +
-> +		st->scan[w++] =3D get_unaligned_le24(p) & S2MPG10_METER_LPF_MASK;
-> +	}
-> +
-> +	iio_push_to_buffers_with_ts(indio_dev, st->scan, sizeof(st->scan), ts);
-> +}
-> +
-> +static irqreturn_t s2mpg10_meter_trigger_handler(int irq, void *p)
-> +{
-> +	struct iio_poll_func *pf =3D p;
-> +	struct iio_dev *indio_dev =3D pf->indio_dev;
-> +	struct s2mpg10_meter *st =3D iio_priv(indio_dev);
-> +
-> +	if (READ_ONCE(st->running))
-
-This smells racey. Under what circumstances do we hit this?
-It's checked again in the function called, and on that occasion there is a =
-lock
-held that might help close any races - so this feels like a micro optimizat=
-ion
-for a corner case?
+Can that comment go back to earlier patch. Not obvious why it comes in
+now.  Also with a mix of channel sizes, using IIO_DECLARE_BUFFER_WITH_TS()
+isn't that obviously correct. May not make sense to use it at all,
+but at minimum I'd put some comments here.
 
 
-> +		s2mpg10_meter_capture_sample(st, indio_dev);
-> +
-> +	iio_trigger_notify_done(indio_dev->trig);
-> +	return IRQ_HANDLED;
-> +}
-
-> @@ -853,17 +1103,18 @@ static int s2mpg10_meter_build_channels(struct s2m=
-pg10_meter *st,
->  {
->  	long lpf_sep =3D BIT(IIO_CHAN_INFO_RAW) | BIT(IIO_CHAN_INFO_SCALE) |
->  		       BIT(IIO_CHAN_INFO_SAMP_FREQ);
-> +	unsigned int vbase =3D s2mpg10_meter_volt_base(st);
-
-If these are worth having, introduce them in the earlier patch to reduce
-churn here.
-
-> +	unsigned int cbase =3D s2mpg10_meter_cur_base(st);
->  	long freq_avail =3D BIT(IIO_CHAN_INFO_SAMP_FREQ);
-> -	unsigned int vbase =3D 2 * st->num_rails;
-> -	unsigned int cbase =3D st->num_rails;
->  	struct iio_chan_spec *chans;
->  	unsigned int num_chans;
-
+> +	IIO_DECLARE_BUFFER_WITH_TS(u32, scan, 3 * S2MPG10_METER_NUM_SLOTS);
+>  };
 
 
