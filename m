@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F15A606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:50:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61352606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:50:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0vL2PzPg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q5BrXUsP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iyggrQmw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TifeJxeC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,37 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=l8rKz1UCuENMHbZ04l53om1WoHzRyROeLOfi1qbxbSs=; b=0vL2PzPgPF5Ts4Et2Kze++ThKd
-	FRyP/9KdKqWkp5RPQd+EhXs1U/ZLQRCQtkuBVQxVohy6kXXBRkOcdzbmSwZ8OC70gBXOhxJj5pVsH
-	Y8a4lYw/8zV6Pp39+lTYoooIKMUemN318btn72fDfhIZ3phUqjF81ESvSUte1zFpK/X+4VvjUfIJz
-	vSRJjSXzBmCZZQahxgZfW398qNk4MsYagu72Cb5Of8F5T3Jy6U+sU4X2jJvtKanSSkS5DsTpj/ovF
-	lGDNTJ6sls6lReMDCVTjKibS+FZq7IZhkHrXyY89au05Wa0evUxdwnZ7TDwFvsTycjhLVSCCon+eD
-	8Fcm5q1w==;
+	bh=jl5R8+dywJy5AKppMzmISlQ7qqGU7AJfv403paTq4j4=; b=iyggrQmwNbpXCFAh20Ata0swl4
+	PQXjMN9EDi1Wm/hMkpAGZgUZwhCCafzb6RwuI83nGWG4Tc8Sxkxg3eR8xg4Cu8PWBImTFkCe9VwZf
+	6+FVBuYra7ghbhCxgvI758idT1Te5cbnZ67cKq3V5xxLjDpYHjT5DEF16bXnsA4yzvALtKEu+fC35
+	azcCVxDlZQAl0FfKzPAK1hyl5PzAgmqI1iNAo9zAOjoMDyPnCUnTaq7tBNpCWa3KTgB3JtKET0Rvq
+	D0kgr5fHbdH324Md9gWsqrbzc5tfdVYqs3qrOAjDo9ih8HC1MMSRbG9wvvFae9T55a46xdtCrfoud
+	EuN3qQqw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBgc-00000005p5N-1hNt;
-	Sun, 20 Dec 2026 07:50:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfBgq-00000005p9B-1kvm;
+	Sun, 20 Dec 2026 07:50:44 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBga-00000005p51-2uwG;
-	Sun, 20 Dec 2026 07:50:28 +0000
+	id 1xfBge-00000005p5x-1WGi;
+	Sun, 20 Dec 2026 07:50:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F196B42BB1;
-	Sun, 20 Dec 2026 07:50:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2E511F000D9;
-	Sun, 20 Dec 2026 07:50:26 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 806C5601C7;
+	Sun, 20 Dec 2026 07:50:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E4BE1F000DA;
+	Sun, 20 Dec 2026 07:50:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797753027;
-	bh=l8rKz1UCuENMHbZ04l53om1WoHzRyROeLOfi1qbxbSs=;
+	s=k20260515; t=1797753031;
+	bh=jl5R8+dywJy5AKppMzmISlQ7qqGU7AJfv403paTq4j4=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Q5BrXUsPvaYBaaRxg5TvZDqv/PNULoJRf6cHkYVxuHmKchzlV1Qi8lCCSUBH2pKN4
-	 VS1T66w5ydAIkxkVcaYFX8swdG4nZjkd2jDYEHZw4isJrYzEBne55RRet/wykLHytc
-	 38VROn/F+3xQ/iapMiBVeie6Ep+NZzULAdV52pGneG7uyA5zItADZ9241UCM6jiz6o
-	 FAIXIhi9LwUs0u1ZWnMEyMqbbb3jqQXRhRnXrHy6XJl6c+1+oy2JSe1nI7okapxRTE
-	 H31n0ZgxZK/g/OpdiYTIAakKZlaVsEPwkbtGtHK9KU62icyXecYjRQGaa1uS6aMt2W
-	 0ypKDJLmD8XmQ==
-Subject: Re: [PATCH net-next v8 2/7] net: phy: mediatek: move MTK GE SoC
- registers define to dedicated header
+	b=TifeJxeCRCyR40LOMmwDUpG41FCoz4IQvb4spyK6LaszLhQ1fjND+AxEAuTDkCtVg
+	 rtYDm5MPteGMTCSViUCjmBxMO+t//7Yy2kXUPOIEZZrAsxFqFGUnfVmnxEj5IoVpsB
+	 kdxx3U8q9m75lGJbInKE12uXqDzY3dPb8LRrKxtu8LrhotMobqU+9EvUVCqprQnFRg
+	 h3ogClnqTlw9MHmGWwc8Fqob+Su6ZgsKTGV6U6jmlQEzp3vcZd3M+a64TaAkqgu59Y
+	 yVEY92mrFwlpUSelFmOyWNW8DJx73IB7nhF0EO5kp77JldXAn3AlKa5Y01CQU5tC+n
+	 ZggIAT2eLH9gA==
+Subject: Re: [PATCH net-next v8 5/7] net: dsa: mt7530: mmio: Impl
+ AIROHA_GE_SOC_PHY for Airoha SoC
 From: netdev-bot+sashiko@kernel.org
 To: ansuelsmth@gmail.com
 Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
@@ -54,10 +54,10 @@ Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net,
  angelogioacchino.delregno@collabora.com, joey@tinyisr.com, naseefkm@gmail.com,
  linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Date: Sun, 20 Dec 2026 07:50:26 +0000
-Message-ID: <179775302631.3147.11572213343308152364@kernel.org>
-In-Reply-To: <20261216065812.1788737-3-ansuelsmth@gmail.com>
-References: <20261216065812.1788737-3-ansuelsmth@gmail.com>
+Date: Sun, 20 Dec 2026 07:50:29 +0000
+Message-ID: <179775302969.3147.7121287826662374537@kernel.org>
+In-Reply-To: <20261216065812.1788737-6-ansuelsmth@gmail.com>
+References: <20261216065812.1788737-6-ansuelsmth@gmail.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -87,82 +87,59 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The new shared header drivers/net/phy/mediatek/mtk-ge-soc.h
-  includes the wrong header.
-- [Low] net: phy: mediatek: mtk-ge-soc.h narrows SPDX license from
-  GPL-2.0+ to GPL-2.0
+- [Low] The series is not bisectable: one intermediate commit drops the
+  Airoha PHY driver from Airoha configs.
 
 --
 
-net: phy: mediatek: move MTK GE SoC registers define to dedicated header
+net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
 
-This commit moves the MTK GE SoC register defines and calibration enums
-out of mtk-ge-soc.c into a new header, mtk-ge-soc.h. This prepares for
-Software Calibration support on the Airoha PHY, which will share the
-same defines.
+This commit adds "imply AIROHA_GE_SOC_PHY" to NET_DSA_MT7530_MMIO. The
+GE SoC PHY code is now split into separate Mediatek and Airoha configs,
+and the right one is picked from the PHY driver's depends rule.
 
-> diff --git a/drivers/net/phy/mediatek/mtk-ge-soc.h b/drivers/net/phy/mediatek/mtk-ge-soc.h
-> new file mode 100644
-> index 0000000000000..008efd148a2c7
-> --- /dev/null
-> +++ b/drivers/net/phy/mediatek/mtk-ge-soc.h
-> @@ -0,0 +1,357 @@
-> +/* SPDX-License-Identifier: GPL-2.0 */
-> +
-> +#ifndef _MTK_GE_SOC_H_
-> +#define _MTK_GE_SOC_H_
-> +
-> +#include <linux/bitfield.h>
+> diff --git a/drivers/net/dsa/Kconfig b/drivers/net/dsa/Kconfig
+> index 5af8bc1a4dce3..0bfc521b7dd8b 100644
+> --- a/drivers/net/dsa/Kconfig
+> +++ b/drivers/net/dsa/Kconfig
+> @@ -56,6 +56,7 @@ config NET_DSA_MT7530_MMIO
+>  	depends on NET_DSA_MT7530
+>  	depends on HAS_IOMEM
+>  	imply MEDIATEK_GE_SOC_PHY
+> +	imply AIROHA_GE_SOC_PHY
 
 [Severity: Low]
-Is the license change here intentional?
+Should this imply be folded into the earlier commit "net: phy: mediatek:
+split Airoha code to dedicated source"? Without it, that commit is a
+bisection regression for Airoha and EcoNet configs.
 
-Everything in this new header is moved verbatim out of mtk-ge-soc.c.
-That covers the MTK_GPHY_ID_* values, the Token Ring and MDIO_MMD_VEND1
-register and mask defines, and the NO_PAIR, calibration_mode, CAL_ITEM
-and CAL_MODE enums. mtk-ge-soc.c carries GPL-2.0+ on its first line,
-but the new header declares GPL-2.0.
+That earlier commit adds a new symbol in drivers/net/phy/mediatek/Kconfig:
 
-GPL-2.0 is the GPL-2.0-only identifier. As written, this patch narrows
-the license of about 340 lines of existing code from GPL-2.0-or-later to
-GPL-2.0-only. The commit message doesn't mention it.
+config AIROHA_GE_SOC_PHY
+	tristate "Airoha SoC Gigabit Ethernet PHYs"
+	depends on ARM64 || ECONET || COMPILE_TEST
+	depends on ARCH_AIROHA || ECONET || COMPILE_TEST
 
-This has no runtime effect. Relicensing other contributors' code isn't
-something a code-move patch should do silently, though. The later
-airoha-ge-soc.c in this series, which will include this header, is also
-GPL-2.0+.
+It has no default, and at that commit nothing selects or implies it. The
+same commit also restricts MEDIATEK_GE_SOC_PHY to
+"(ARCH_MEDIATEK && NVMEM_MTK_EFUSE) || COMPILE_TEST".
 
-Could the header keep the original GPL-2.0+ identifier so the moved
-code stays under the license it already had? If the narrowing is
-intended, it should be called out and justified in the commit message.
+Before the split, "imply MEDIATEK_GE_SOC_PHY" here turned on the Airoha
+PHY support automatically. NET_DSA_MT7530_MMIO is the driver that binds
+"airoha,en7581-switch", "airoha,an7583-switch" and
+"econet,en7528-switch".
 
-[Severity: Low]
-This isn't a bug, but should this header include <linux/bits.h> instead
-of, or as well as, <linux/bitfield.h>?
+At the split commit, defconfig or olddefconfig on an ARCH_AIROHA or
+ECONET config leaves AIROHA_GE_SOC_PHY=n, so airoha-ge-soc.o is not
+built. The internal PHYs of the EN7581/AN7583/EN7528 switch then fall
+back to the Generic PHY driver.
 
-Nothing in mtk-ge-soc.h uses FIELD_PREP(), FIELD_GET() or any other
-bitfield.h macro. Every mask in it is built from GENMASK() and BIT(),
-and those come from <linux/bits.h>.
+This commit fixes that, and the final state of the series is correct.
+Only builds of that one intermediate commit are affected.
 
-<linux/bitfield.h> doesn't pull in bits.h directly. Its own usage example
-lists both includes:
-
-include/linux/bitfield.h:
- *  #include <linux/bitfield.h>
- *  #include <linux/bits.h>
-
-The commit message says the header is meant to be shared by multiple
-source files. Each of those files would then get GENMASK() and BIT() only
-through whatever it included before this header.
-
-The current users include <linux/phy.h> and "mtk.h" first, so this builds
-fine today.
-
-> +
-> +#define MTK_GPHY_ID_MT7981			0x03a29461
-> +#define MTK_GPHY_ID_MT7988			0x03a29481
-
-[ ... ]
+>  	help
+>  	  This enables support for the built-in Ethernet switch found
+>  	  in the MediaTek MT7988 SoC.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216065812.1788737-1-ansuelsmth%40gmail.com
