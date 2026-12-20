@@ -2,49 +2,49 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D820C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 18:25:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EF0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 18:25:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2dxTnO5S;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=euuezsYe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U6kzj0tY;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj96koWu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QtVz3naTVtyx3xk8YuTTEw9Mh/iXaeBAfLwYy1M608A=; b=2dxTnO5STj05QG
-	w7kZ3tz+i9lNW5ZZC16hBN5bdZwEnJFG2v+efg3c0ojLkIapxLDb2sAR8ji+V2V0JBRqUP028dWbi
-	uBgpJq8QpDmA5LNetWJt2m9XSdKqAKIv4y4gXm1AkIaX04zm4pqt/zmDIZdzGw+KX8AJYHcKiy88P
-	OB0d+2yjdecbfH/peYEjMJLslLZUzgytCa12MsoUmsSokSFECrXunR5/dFtbsUi6ZWtoGQQ2M6RuT
-	aW8qQ8/Z3TGh2sGg+tYx+eoPg6QyU74bMNrqhz8xRYpBXx39fuFIVabqN6m2Bjjm7MnmmrCzUgs1A
-	7WfADpinnvW9Y6LE85Aw==;
+	List-Owner; bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=; b=U6kzj0tYtM5o2f
+	VyrWqkeBpjwrk2vWB6FFLEP0sYYq9pPMretcjW8T5Fmeq2Xq+lultypVajWhxpRcVSly4UTlGsGLT
+	byGj68T8i/yDBq1hinznvrlcIYqTdxt8B5TbxYmkxhCIqKTavnWJa/dRAt2a+CGWF7WYwpYyxXyQv
+	Ew4adHOCn4IrIMKuqswpTw113HTTtfmIieSZE4yrQwwTp/jrydAyXVyOerButXQOuf9RuUvMq6/AG
+	/vyg5STfroUsey9wXtOqnqBildl2D0zEYA8WGQdpS3P6CX89WRZl9ejS8SLHTckZPmaLhDlCVcqYL
+	ukTna262s/OalGfRnNGA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfLac-00000006eav-1fDk;
-	Sun, 20 Dec 2026 18:24:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfLao-00000006egt-2YS6;
+	Sun, 20 Dec 2026 18:25:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfLaV-00000006eZ2-0v8A
+	id 1xfLan-00000006egU-1vDv
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 18:24:51 +0000
+	Sun, 20 Dec 2026 18:25:09 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F3DF943752;
-	Sun, 20 Dec 2026 18:24:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7E65F1F000D9;
-	Sun, 20 Dec 2026 18:24:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C2EBF61237;
+	Sun, 20 Dec 2026 18:25:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528401F000D9;
+	Sun, 20 Dec 2026 18:25:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791090;
-	bh=QtVz3naTVtyx3xk8YuTTEw9Mh/iXaeBAfLwYy1M608A=;
+	s=k20260515; t=1797791108;
+	bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=euuezsYeHVmSGqV6OsaZe5pv/x4vRNZb+jtrxg/6xsWy352sF7ZGbZegaDf4Bzm/F
-	 9Uvki6fjCcr3/CCXEBC+ePK7uzSC4DiZxsYYiSmkB2Iy/vvajgmose0qkSe4uJm3jY
-	 bCvOAuw5SyYR9rl8rFUqjPQlf5OqsJr9f6Jk2+oyr1suaVtJWaKVABN3CvuQRozQCy
-	 N7GXP8QMbKlh/loD7lq2bMRtYHGzbyKfvxNQ2EHXJOGAfbj1UYgStGaSA/noGNhmIO
-	 hPHGjillXWyxZdhykshp9P4RZcAfr1S4mrmCtq2J6VGLhT4zSq3tU71j6EW7WtbLNK
-	 2TG8Pnj7zCvoQ==
-Message-ID: <3f97b5c6-b69c-4312-bb30-4763271c675c@kernel.org>
-Date: Sun, 20 Dec 2026 19:24:43 +0100
+	b=Sj96koWu9NM6PK4UVHFIHODR8vkNnZGVn5Gs60YuXtf95qX7X6auBQRC44OpKjUPW
+	 bgsVOF3HgLYffsNleJUqitQPuOJbQGj4oDQgBWR+X1zdxqNfKSrwgAP6LbgZNtVRxL
+	 80ftSla8L8xJNnIp5HrU37JXIaq77HnnrENp6m2k9CVZtu/cvuOpNkITpHrtsvXolI
+	 PAyi/a2uCVbS7hM0qVzWV8nHTuWHvVRZdSEIaQiigeqk1kNYXLF96Mz37tvQt17IeB
+	 CBC5LA0CUcSFMl9dBv6gB+Qndrd3Fnr2aNS3YEMOTTYIHPjRJYgPs07hOn058IpdtM
+	 S0Ozvvdt07XDQ==
+Message-ID: <7465eb87-1c46-4981-95e4-3d80b2217024@kernel.org>
+Date: Sun, 20 Dec 2026 19:25:02 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
@@ -135,38 +135,9 @@ On 19/12/2026 16:54, Harry Bit wrote:
 > ---
 >  .../devicetree/bindings/arm/phytium.yaml      | 24 +++++++++++++++++++
 >  1 file changed, 24 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/arm/phytium.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/arm/phytium.yaml b/Documentation/devicetree/bindings/arm/phytium.yaml
-> new file mode 100644
-> index 000000000000..d2cbae8acf20
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/arm/phytium.yaml
-> @@ -0,0 +1,24 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/arm/phytium.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Phytium Platforms
-> +
-> +maintainers:
-> +  - Harry Bit <idleassetsd@gmail.com>
-> +
-> +properties:
-> +  $nodename:
-> +    const: "/"
-> +  compatible:
-> +    oneOf:
-> +      - description: Phytium PE2204 based boards
-> +        items:
-> +          - enum:
-> +              - phytium,pe2204-phytiumpi-v3
 
-So the change is v2 to v3? This is NOT a reason to request re-review.
-It's completely irrelevant change to review. Do not ask for doing the
-same work twice.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
