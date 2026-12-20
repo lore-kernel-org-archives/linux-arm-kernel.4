@@ -2,117 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C06606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:34:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24D26606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:41:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h6HDqw5u;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JattjVCQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J/tjtgTB;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=fdA9WQw1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=; b=h6HDqw5u9wn39Pzo5YHpIW9Vat
-	gnD/5KqlHO8t++kKAL5VsWpZ1RwX9wV/kYZC7bOEauEzNHy9i6p8+dFHH69mylNZsTqvWmOAGwZHo
-	2b0S/1QCiLGpy29YAXpwL+ydnj5Fve90HD2AvhOq1ymB+SVYGmmvhS3vwJyo0vBPm7+lA0fR034lR
-	eMYLSyH+JcuSY3JkmMRQJAjRawb+vmsHix09USCz2mNcrn5qq0iZEieZOr7Mxed3XZjJFuoZkpV67
-	qYvtc1ymMm7w1KSVHM8defcx27uDAF269ZWeAunTQxgJE7cIKSqwF2Wo5/YkSacucG7CFYbv1DtLq
-	hR7NWHSQ==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=YuNPXuFfyJilU4S1aA2IdQC9xBuX9TtbRryLaJOyKaE=; b=J/tjtgTB6eVERX
+	Y29Y0CRQUkH7pJ/1yULgCIwWucYPa5udw5ryc668l9J+URGMlI7v5PSpi3cZlHleW1FlvOU3w2fb3
+	dis4Y8XtM/ZnFSZeyMWHm8X8wbLq0FHvPNpJrwXIYSvKHJHheWlyYYK3T8a2JkLupACbcPjeC3nhb
+	SQ+LFUa/vbt4057bxbjFV54RfJligQ0BV904JxZgd8sXCH14DcymLueWMmoMO6dUTiyRAIL17moS0
+	F1AYqIu6vy5OkEeLP3zwakRB1VwGGuIIGtVsrHxtV5C4wwdGSYZm+NVyFjlxgRQDIzHZ7Cb+glsHc
+	XzuB921WE1FYPET7UrjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfAwN-00000005lf3-1NsF;
-	Sun, 20 Dec 2026 07:02:43 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfBXm-00000005odT-1BWT;
+	Sun, 20 Dec 2026 07:41:22 +0000
+Received: from mail-m16023652104.xmail.ntesmail.com ([160.236.52.104])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfAwL-00000005leV-2Ur5
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 07:02:41 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5DB4540F2F;
-	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797750160;
-	b=Ap9Wgzyi1cT8cJiKTt7LylGhfWUQOquUOaRUZTWovacV+UJ7A0AfVGVCZav/rP0RB+tT
-	 B9skgRWfVjyZjn9Acn0fL305aKqPwhr7vatAmGsFHTHd7y5KT0K2WYoaQjloCequ7DqQN
-	 NwvfWy49jvTsEcBkNQLEjzRrgzzANiGNbcV/cvdRS4lHpa5idxTOtmSDSkWcHLNNse5CJ
-	 aXIhSsRRWxVMTjN8bEtnXJfcz6Zb2/AKemJiGWT7Wew0W4fvhikjWMqqEBC8ArzJONty4
-	 P52JrWZxRLQIrOHK9Ipq2uwDlaNlrgAz7xM1TyvNRHxZbWhuXaTWemrlYfaxJljvgbw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797750160;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
-	b=r2Wt/Z1Pg5u0d/CYmQc+0kcuTLOOL1velWjj4YgyTbVW9b17fmIgcwaAbu4Vr4R7M01m
-	 I4QW1ABXAmHJMadZyffJMvt+9k1uZQblJlUpOTbNEiDN/LX9/Bf3CkkSTMQV0ptCaslhP
-	 FXQtXH1c1zWZkERPbB1sKplfVfcHtMiG0uz98X7CgG5JFRKx43OcTD23FUwvmObTi4iKb
-	 4wAlviiA9pUr6V78FZf1POj1hE2KE0Y0JTIQ62U8Q/DOMdmRxwQtKTtef2DsP8rE/RbE/
-	 vlEWpVn5yqEGgyt0b/Dz6WcBRiXoZKLFek50WVal2TwMpkpmk8W6yyN+LB0yZej3g7g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 386A71F000D9;
-	Sun, 20 Dec 2026 07:02:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797750160;
-	bh=DdvnOBRy+Vl3PfahaXnMGhLVnIgXwxuMLsDcJQhYEVE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=JattjVCQyBhCUs85D2ViGM/xm28ybwxQt0JSIdRnGAy7AYt7pg2ndEbhLabr0ZaoL
-	 7+Tu4Asg7YMhctTceLf8QxMBxb01Kl4sROF/ZxJRMRpf9+V5nUF1X/pOU8JrXdIhJQ
-	 Ifjdk35xqIvbYii9nosBjtt2b3/9XY11cCE97H/F863nTOrz7P57WsjB1OAFkcMJHl
-	 5m1XSHyxnJoUk5IQMfVt19IGVN/lUf6i3/BuMacL1wjg1/9rIC5fDTGNZ/XQ3I7GN9
-	 pasUiZx3lATVvPPCt5entfBnAnJmoVkRdEj7pmeWhcViAZSSqkKkhn9qzs81V1sfYg
-	 Dd2X40BVhtZPw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A81555B5E;
-	Sun, 20 Dec 2026 07:02:38 +0000 (UTC)
-From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
-Subject: [PATCH RFC v4 00/13] SiRF AT550 / YPL514si initial RAM-boot
- platform support
-Date: Sun, 20 Dec 2026 16:02:30 +0900
-Message-Id: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+	id 1xfBXi-00000005ocz-0MkH;
+	Sun, 20 Dec 2026 07:41:20 +0000
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 718f772c5;
+	Sun, 20 Dec 2026 15:41:08 +0800 (GMT+08:00)
+Message-ID: <47583e7a-1f62-4dd0-9b5c-987d510ef45a@rock-chips.com>
+Date: Sun, 20 Dec 2026 15:41:05 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] drm/rockchip: vop2: Add get_dclk_rate callback
+To: Alexey Charkov <alchark@flipper.net>, Chaoyi Chen <kernel@airkyi.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Damon Ding <damon.ding@rock-chips.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com>
+ <20261219-vop2-check-dclk-v2-1-9b60655e3cd6@rock-chips.com>
+ <CAKTNdwF2homhdaYdq85713LKsj2aDy0GyOp+61p2rj0UR_xkSg@mail.gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <CAKTNdwF2homhdaYdq85713LKsj2aDy0GyOp+61p2rj0UR_xkSg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/22NQQ6CMBBFr0K6tqYzWGldmZh4ALfGRVsK1AiYF
- omGcHcLbggxmc2f/Pf+QIL1zgZySAbibe+Ca5sYdpuEmEo1paUuj5kgwz0AZFR1nDPqC0N7oMg
- lgOAKCytIRJ7eFu49667kcj6R2+8ZXvpuTTeJplrlQtf6zzzaw1z+74/HKBeZ5FlqtEB+LGvlH
- lvT1rO6xwWMsIIxwpqlTOYsE1LjGk6X8Ho5jXCBiMCYkIB6CY/j+AWQbVXVOQEAAA==
-X-Change-ID: 20261117-at550-rfc-v1-2591185a2fe8
-To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>, 
- Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
- Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
- Arnd Bergmann <arnd@arndb.de>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
- linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
- Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=9051;
- i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
- bh=IeAWKpbI+DA63VVYq0OfAscsu232kwPqctK4gIKm8us=;
- b=66YOAABdwtbDBgnEnw+YS6bbZXH1nMEofJAdfHkPUnmylKgamyPGVtoi8QmQmItIBRz6qzNaQ
- 4gexyV+cj/wBwyMF5D3XP7IMZPpNJ7GPrzmRK/piPBv4jo6GgbywLG4
-X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
- pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
-X-Endpoint-Received: by B4 Relay for
- yogo.0917.sabu@gmail.com/ypl514-20261117 with auth_id=1550
-X-Original-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+X-HM-Tid: 0aa29265b24303a7kunm3579eba32ed422
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTR1NVksYHxkaGR5IQx5ISVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=fdA9WQw1MKPQdWelFUuvO+VcejsNvB1Ay2SWPf4+SsSUrCR/cn5vpzRaQ1y7ipebwUyUKjEySpqxrhOBwzNOPVllh8fbAcH/Nni+lACCthDuH5G9mmYzsZJRsfIau0MYr1a+eUZxPQa6Bj35syW1Vl+DiAGz+XN+uP0AUfjyV6k=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=YuNPXuFfyJilU4S1aA2IdQC9xBuX9TtbRryLaJOyKaE=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_234118_786066_16D28CA2 
+X-CRM114-Status: GOOD (  19.17  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,182 +76,127 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: yogo.0917.sabu@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This RFC adds initial platform support for the SiRF AT550 SoC
-(ARM1136 r1p5, MIDR 0x4117b365) and the Yupiteru YPL514si portable
-navigation device on top of 7.4-rc3.
+Hi Alexy,
 
-The platform boots from RAM via a Windows CE bootloader trampoline using
-standard IRQCHIP_DECLARE, TIMER_OF_DECLARE, common clock, polled input,
-SDHCI PIO, and simplefb paths. Firmware initializes SDRAM, peripheral
-clocks, pin multiplexing, and the LCD before handoff. The bootloader
-supplies the Linux-owned RAM range in memory@c0000000 and the
-post-divider counter rate in clock-counter, reserves the framebuffer
-via a no-map reserved-memory node, and enables only handed-over
-peripherals.
+On 12/20/2026 12:27 PM, Alexey Charkov wrote:
+> Hi Chaoyi,
+> 
+> On Sat, Dec 19, 2026 at 11:33 AM Chaoyi Chen <kernel@airkyi.com> wrote:
+>>
+>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>>
+>> Add a get_dclk_rate() operation so each VOP2 variant can calculate
+>> its dclk rate separately from setup_intf_mux().
+>>
+>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+>> ---
+>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.h |  2 ++
+>>  drivers/gpu/drm/rockchip/rockchip_vop2_reg.c | 44 ++++++++++++++++++++++++----
+>>  2 files changed, 41 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+>> index 1c2d7d97a6c2..a2909896ab28 100644
+>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.h
+>> @@ -270,6 +270,8 @@ struct vop2_video_port {
+>>   * implement the proper behaviour of different variants.
+>>   */
+>>  struct vop2_ops {
+>> +       unsigned long (*get_dclk_rate)(struct vop2_video_port *vp, int ep_id,
+>> +                                      struct drm_crtc_state *crtc_state);
+>>         unsigned long (*setup_intf_mux)(struct vop2_video_port *vp, int ep_id, u32 polflags);
+>>         void (*setup_bg_dly)(struct vop2_video_port *vp);
+>>         void (*setup_overlay)(struct vop2_video_port *vp);
+>> diff --git a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+>> index c44648e1bc0d..d17bfa54b516 100644
+>> --- a/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+>> +++ b/drivers/gpu/drm/rockchip/rockchip_vop2_reg.c
+>> @@ -1564,13 +1564,13 @@ static unsigned long rk3588_calc_dclk(unsigned long child_clk, unsigned long max
+>>   * DSI: mipi_pixclk <= dclk_out <= dclk_core
+>>   */
+>>  static unsigned long rk3588_calc_cru_cfg(struct vop2_video_port *vp, int id,
+>> +                                        struct drm_crtc_state *crtc_state,
+>>                                          int *dclk_core_div, int *dclk_out_div,
+>>                                          int *if_pixclk_div, int *if_dclk_div)
+>>  {
+>>         struct vop2 *vop2 = vp->vop2;
+>> -       struct drm_crtc *crtc = &vp->crtc;
+>> -       struct drm_display_mode *adjusted_mode = &crtc->state->adjusted_mode;
+>> -       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc->state);
+>> +       struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
+>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
+>>         int output_mode = vcstate->output_mode;
+>>         unsigned long v_pixclk = adjusted_mode->crtc_clock * 1000LL; /* video timing pixclk */
+>>         unsigned long dclk_core_rate = v_pixclk >> 2;
+>> @@ -1692,8 +1692,8 @@ static unsigned long rk3588_set_intf_mux(struct vop2_video_port *vp, int id, u32
+>>         unsigned long clock;
+>>         u32 die, dip, div, vp_clk_div, val;
+>>
+>> -       clock = rk3588_calc_cru_cfg(vp, id, &dclk_core_div, &dclk_out_div,
+>> -                                   &if_pixclk_div, &if_dclk_div);
+>> +       clock = rk3588_calc_cru_cfg(vp, id, vp->crtc.state, &dclk_core_div,
+>> +                                   &dclk_out_div, &if_pixclk_div, &if_dclk_div);
+>>         if (!clock)
+>>                 return 0;
+>>
+>> @@ -2483,19 +2483,53 @@ static void rk3576_vop2_setup_bg_dly(struct vop2_video_port *vp)
+>>         vop2_vp_write(vp, RK3568_VP_PRE_SCAN_HTIMING, pre_scan_dly);
+>>  }
+>>
+>> +static unsigned long rk3568_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
+>> +                                         struct drm_crtc_state *crtc_state)
+>> +{
+>> +       return crtc_state->adjusted_mode.crtc_clock * 1000LL;
+>> +}
+>> +
+>> +static unsigned long rk3576_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
+>> +                                         struct drm_crtc_state *crtc_state)
+>> +{
+>> +       struct drm_display_mode *adjusted_mode = &crtc_state->adjusted_mode;
+>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
+>> +       int dclk_div;
+>> +
+>> +       if (vcstate->output_mode == ROCKCHIP_OUT_MODE_YUV420 ||
+>> +           adjusted_mode->crtc_clock > 600000)
+>> +               dclk_div = 2;
+>> +       else
+>> +               dclk_div = 1;
+> 
+> This looks like a behavior change on RK3576 - should it be a separate
+> patch, so that this one can stay as a pure refactor?
+> 
 
-Validation status:
-- Hardware: I booted v1, v2 and v4 on the YPL514si. v4 reached
-  userspace and ran normally; after several minutes idle, uptime and
-  date kept advancing as expected. The CE handoff logs of two v4 boots
-  show the same 32 MiB Linux allocation at 0xc1e00000 (8192 PFNs) as
-  v2, measured counter clocks of 124700660 and 124757370 Hz, and all
-  three gated peripherals enabled.
-- Local builds/checks for v4: at550_defconfig Image, DTB and modules
-  build (W=1), and multiplatform CONFIG_SMP=y + CONFIG_ARCH_AT550=y
-  object builds of the changed drivers (W=1). Bindings, DTS and the
-  touchscreen driver are unchanged from v3.
+Oh really? I just copy these code from rk3576_set_intf_mux(), could you 
+please point out where the difference is?
 
-Tool use:
-- v1-v3 were largely generated with an LLM coding assistant. The v4
-  changes to irq-at550.c, timer-at550.c and sdhci-at550.c and their
-  changelogs were drafted with an AI coding assistant (Claude Code)
-  from the review comments on v1-v3.
-- I checked the diff from v3 and verified on real hardware that,
-  after booting and leaving the system running for a few minutes,
-  uptime and date continue to advance as expected.
 
-Scope of this RFC:
-- I have deliberately kept this series to the RAM-boot platform
-  bring-up and the firmware/DT handoff contract, and have not
-  extended testing beyond that scope.
-- Peripheral clock tree control, pinctrl, cold boot, SDHCI DMA
-  translation, and suspend/resume are not implemented in this
-  series.
-- The board DTS restricts SD to 25 MHz PIO, 3.3 V only, no MMC,
-  and no SDIO. SD writes and card removal were intentionally
-  not exercised.
-- Register layouts were cross-checked against a third-party
-  AT551 draft datasheet and observed CE mappings, which is not
-  a complete AT550 hardware specification.
+>> +       return adjusted_mode->crtc_clock / dclk_div * 1000LL;
+>> +}
+>> +
+>> +static unsigned long rk3588_get_dclk_rate(struct vop2_video_port *vp, int ep_id,
+>> +                                         struct drm_crtc_state *crtc_state)
+>> +{
+>> +       int dclk_core_div, dclk_out_div, if_pixclk_div, if_dclk_div;
+>> +
+>> +       return rk3588_calc_cru_cfg(vp, ep_id, crtc_state, &dclk_core_div,
+>> +                                  &dclk_out_div, &if_pixclk_div, &if_dclk_div);
+>> +}
+>> +
+> 
+> Best regards,
+> Alexey
 
-I would appreciate early feedback on the overall platform split and the
-firmware/DT handoff contract before extending clock, pinctrl, or DMA
-support.
-
-Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
----
-Changes in v4:
-- irq-at550.c: describe the hardware in the changelog instead of the
-  bring-up history, sort the Kconfig and Makefile entries, use tabular
-  struct initializers, declare loop variables in the scope where they
-  are used, replace the chip ID and "no IRQ" magic numbers with
-  defines, and add blank lines to structure the code (Thomas Gleixner).
-- timer-at550.c: drop the counter re-check after programming MATCH0;
-  the minimum delta (at least 100 us) already covers the register
-  writes. Define the STATUS, ENABLE and DIVIDER bits with BIT() and
-  GENMASK() (Linus Walleij). Apply the same changelog and coding style
-  changes as for irq-at550.c.
-- sdhci-at550.c: fix the comment that wrongly mentioned PCI, and drop
-  SDHCI_QUIRK2_NO_1_8_V, as 1.8 V support is a board property already
-  described by "no-1-8-v" in the board DTS (Adrian Hunter).
-- Link to v3: https://patch.msgid.link/20261127-at550-rfc-v1-v3-0-f2221008912b@gmail.com
-
-Changes in v3:
-- Drop redundant <linux/mod_devicetable.h> includes from at550-ts.c and
-  sdhci-at550.c, as <linux/platform_device.h> already provides struct
-  of_device_id (Uwe Kleine-König).
-- List clocks before interrupts in sirf,at550-timer.yaml (properties,
-  required, and example), sirf,at550-ts.yaml, and
-  sirf,at550-sdhci.yaml to follow canonical DT schema property order.
-- Link to v2: https://patch.msgid.link/20261121-at550-rfc-v1-v2-0-b0309d0789b2@gmail.com
-
-Changes in v2:
-- Use my real name (Yuugo Yoneda) in author headers, MAINTAINERS, DT
-  binding maintainers, and Signed-off-by trailers.
-- Split the monolithic bindings and platform patches into 13 commits
-  following subsystem and SoC conventions, and rewrite commit logs and
-  cover letter directly.
-- Select CPU_ARM1136R1 instead of CPU_V6 in arch/arm/mach-at550/Kconfig
-  (also avoiding !SMP conflicts in multiplatform builds), and disable
-  CONFIG_ARCH_MULTI_V7 in at550_defconfig.
-- Replace /memreserve/ with a /reserved-memory node using no-map in
-  at550-ypl514si.dts so simplefb ioremap_wc() does not alias the ARM
-  linear mapping.
-- Update DT schemas to describe hardware instead of driver/firmware
-  limits (allow optional interrupts/clocks in sirf,at550-ts.yaml and
-  optional clocks in sirf,at550-sdhci.yaml, drop no-1-8-v from required
-  in sirf,at550-sdhci.yaml, allow 1..6 match interrupts and maxItems: 1
-  clock in sirf,at550-timer.yaml, and revise schema descriptions).
-- Set IRQ_LEVEL on mapped level interrupts in irq-at550.c.
-- Enable the timer clock before MMIO reads, disable the timer before
-  reading/updating MATCH0, clear STATUS after writing MATCH0, and
-  implement set_state_oneshot_stopped in timer-at550.c.
-- Explicitly stop acquisition in at550_ts_close(), clear interrupts
-  after mode changes, include mod_devicetable.h and bits.h (dropping
-  unused bitfield.h), follow Input error-handling conventions, and fix
-  coding style in at550-ts.c.
-- Drop redundant ops/remove wrappers and premature caps/version checks,
-  and include mod_devicetable.h in sdhci-at550.c.
-- Sort subdir-y += sirf alphabetically with a trailing newline in
-  arch/arm/boot/dts/Makefile, and fix strict dt-check-style node/property
-  ordering and blank lines in at550.dtsi and at550-ypl514si.dts.
-- Link to v1: https://patch.msgid.link/20261117-at550-rfc-v1-v1-0-5879573cb825@gmail.com
-
----
-Yuugo Yoneda (13):
-      dt-bindings: vendor-prefixes: add Yupiteru
-      dt-bindings: arm: add SiRF AT550 and Yupiteru YPL514si
-      dt-bindings: interrupt-controller: add SiRF AT550 interrupt controller
-      irqchip/at550: Add SiRF AT550 interrupt controller driver
-      dt-bindings: timer: add SiRF AT550 system timer
-      clocksource/drivers/timer-at550: Add SiRF AT550 system timer driver
-      dt-bindings: input: touchscreen: add SiRF AT550 touchscreen
-      Input: add polled SiRF AT550 resistive touchscreen driver
-      dt-bindings: mmc: add SiRF AT550 SDHCI host controller
-      mmc: sdhci-at550: add SiRF AT550 programmed-I/O host driver
-      ARM: at550: add SiRF AT550 platform support
-      ARM: dts: sirf: add SiRF AT550 SoC and Yupiteru YPL514si board
-      ARM: configs: add at550_defconfig
-
- Documentation/arch/arm/at550.rst                   |  56 +++++++
- Documentation/arch/arm/index.rst                   |   1 +
- .../devicetree/bindings/arm/sirf,at550.yaml        |  22 +++
- .../bindings/input/touchscreen/sirf,at550-ts.yaml  |  40 +++++
- .../interrupt-controller/sirf,at550-intc.yaml      |  46 ++++++
- .../devicetree/bindings/mmc/sirf,at550-sdhci.yaml  |  50 ++++++
- .../bindings/timer/sirf,at550-timer.yaml           |  51 ++++++
- .../devicetree/bindings/vendor-prefixes.yaml       |   2 +
- MAINTAINERS                                        |  17 ++
- arch/arm/Kconfig                                   |   1 +
- arch/arm/Makefile                                  |   1 +
- arch/arm/boot/dts/Makefile                         |   1 +
- arch/arm/boot/dts/sirf/Makefile                    |   2 +
- arch/arm/boot/dts/sirf/at550-ypl514si.dts          |  63 ++++++++
- arch/arm/boot/dts/sirf/at550.dtsi                  |  69 ++++++++
- arch/arm/configs/at550_defconfig                   |  35 +++++
- arch/arm/mach-at550/Kconfig                        |  13 ++
- arch/arm/mach-at550/Makefile                       |   2 +
- arch/arm/mach-at550/at550.c                        |  11 ++
- drivers/clocksource/Kconfig                        |   6 +
- drivers/clocksource/Makefile                       |   1 +
- drivers/clocksource/timer-at550.c                  | 174 +++++++++++++++++++++
- drivers/input/touchscreen/Kconfig                  |  10 ++
- drivers/input/touchscreen/Makefile                 |   2 +
- drivers/input/touchscreen/at550-ts.c               | 123 +++++++++++++++
- drivers/irqchip/Kconfig                            |   5 +
- drivers/irqchip/Makefile                           |   1 +
- drivers/irqchip/irq-at550.c                        | 153 ++++++++++++++++++
- drivers/mmc/host/Kconfig                           |  10 ++
- drivers/mmc/host/Makefile                          |   2 +
- drivers/mmc/host/sdhci-at550.c                     |  54 +++++++
- 31 files changed, 1024 insertions(+)
----
-base-commit: 666539eecdf4db623f5e3c3e55cf9f2dfad24aa4
-change-id: 20261117-at550-rfc-v1-2591185a2fe8
-
-Best regards,
---  
-Yuugo Yoneda <yogo.0917.sabu@gmail.com>
-
+-- 
+Best, 
+Chaoyi
 
 
