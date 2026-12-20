@@ -2,99 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1920A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 15:39:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1DCA606A339
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 15:41:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xqg2ON2Q;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xYFthhT4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i9YlX0IH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qEgzlJhK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=6InIbmVXusfaqpURccLznwhva09wOEGNNWrtW1Fi9gY=; b=Xqg2ON2Q5H+am+
-	zokAbTNed1+HDIBKrzIsvE+Bw10y2jLFnRvE70IGLx1V24G9GC1cp7E9WAJjDIA7KmeFsZA2F8Skn
-	oEAlq84jJtZCRb6Oun/cW56uHolVgIqNsow24LKI+429dus4vfU6D+YO8llRGyCfwfr8bBuX3trhr
-	NO5Xy3rSU48vTVhh1NTkX1eb+eaEoBYdpLfHif6BQyKzJuA/YFkR/5QMn3edC4FdO094eniWbwRCr
-	K0FFwx8mqr2QZbfR7M8VMZByildOMyBeeqmdMmJvp58rubBGAwSAt1bKNYohNyZ2PL8nyYGXQa+2n
-	2mhutyFyGsDHmeEAehDQ==;
+	List-Owner; bh=KBZ03IkAplKOoBPMSDRPec06VvJu2Dk0prxJQty34Z0=; b=i9YlX0IHe9T3GC
+	agMvDquRVPr7fe0MSZPXfZ8vZ5Eay5XAJnDDxOi2bSz59jgwFWV27xR5XR0KZtlAfWiP4E6AVB4b8
+	94oUzU1FojoWrLPBaFSjif8AjWoCcqwcfJc/KBNT5GZiQdyWheF1/4dmC3bHK6pKv36hy0LSobGJT
+	8J+1Va/Dx0JPO5+/UcBPvorI/Xh0tBCTWBL/5tfUpOuBaDNZQFpCgIYxNRXZ/VAJh6itwUD9MVCD0
+	oibmoPDqZXhJKRGarkGZHNCZYEdpGxrmcNO4xnRfVqaB+fxZ2IBAZHEbxij2vKUdwPb21Vgl4VJFN
+	xYWP78xnI2XO9wlLk7Bw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfJ0H-00000006TEy-03sD;
-	Sun, 20 Dec 2026 15:39:17 +0000
-Received: from mail-vk1-xa2e.google.com ([2607:f8b0:4864:20::a2e])
+	id 1xfJ2E-00000006Tfs-3CvM;
+	Sun, 20 Dec 2026 15:41:18 +0000
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfJ0B-00000006TBQ-1Kj0
+	id 1xfJ2C-00000006Tdo-0PAR
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 15:39:15 +0000
-Received: by mail-vk1-xa2e.google.com with SMTP id 71dfb90a1353d-5f037541aefso1226610e0c.1
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 07:39:10 -0800 (PST)
+	Sun, 20 Dec 2026 15:41:17 +0000
+Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-38aa3c6e5fcso1250257eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 07:41:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797781150; x=1798385950; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797781275; x=1798386075; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6InIbmVXusfaqpURccLznwhva09wOEGNNWrtW1Fi9gY=;
-        b=xYFthhT4PmfEkeGGJVvVDLy2jM+XqwTg0O8BblMFH+na6gw2NSakLc+RMY65/+4nv0
-         rbYEZgboSyUQZwfk60yrF8yP8G0HcXntJdAULgXMxpnDAtZL2eLaSYVWgFoRlgNjTVGn
-         zrcil3LWocMQOh+y3+mp70PqGSSbtodd15/rZIPq0nvxH2Ra78g1qcAqr/kCFsoaDjUa
-         3/ieOduab/kjV4LFjbe0C/XiiOY7uA1zwgajWGhgObUo44S7S7JB1WUQOvJAzaXjBkrp
-         jaFWGq/5p8xiF+p3BQu+deS9YDpg7OWNTfz8jCHDqojG7Lu3Yhr493oTMVzdO+URJjTZ
-         ERdg==
+        bh=KBZ03IkAplKOoBPMSDRPec06VvJu2Dk0prxJQty34Z0=;
+        b=qEgzlJhKe9u2lLXnkgm3GoYxIg6lEJDoHx0vDBTicf5n+3miZVC7VgIApssKwKZodJ
+         4Fkc1fOfioASmTvantgjBJGxvRX2XChwhfPzgF1hwg8nTePwweBx7Ka+0pNBwv09XAhY
+         btew0yBriXzGkkOQeo/ywecTp36EhvVh8QLvqb6ab4biCQCnIzvR7+arTlr+U686pQjc
+         fHsL5/Jv3RtnE7WSapkq1btf+l+bI3X/ifvUhrKDStDMaQBRXMahBctp8yWEmdt0HOp2
+         nIHNsw/kaKMWNdQzau15o71Abb5vLlPpRmszqoAaqIhO3cE6YweWOZRUYIIhAouJCYP4
+         ApvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797781150; x=1798385950;
+        d=1e100.net; s=20260707; t=1797781275; x=1798386075;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6InIbmVXusfaqpURccLznwhva09wOEGNNWrtW1Fi9gY=;
-        b=Blmynt8KAdRHnMcJw0ZAA8XgwNj+J5+1YUrXN9AC7W3PKOspwPXkSmNd/EhuujMtDC
-         /XfJkz2ML3vcLXlR1M8wAYc0rcBByIVq7wv4EDoqsKSui5NpNjeP9OvepBQAPYzZIcSj
-         kUxn2rAoBE+74T7B/DM5c6S94rX6nGMzPOest0KDm9goV2zF0MkuYot6esllbqJeMbqz
-         mSk+OijhF37+k4MntlGIsw7Ex/Q3geavrbWGjvATjI2nTCBAJK6FAv+X168ZI6yc8NvN
-         ftD6gwGdZSvHoM5TPnnL3ktPquYrk9ZVsoOs/PwVbtnAgmG5SK7ZRcV9yVMsEBDuwyLT
-         0Z5Q==
-X-Forwarded-Encrypted: i=1; AL+hErH5+vgMWPmtgUs9xVT1lNd4ptS8JWdmfvEXp0C1n8j0/XzjfPmmLrZeedBDhgBStVP7i52M4V9g0dx61xpCsfH/@lists.infradead.org
-X-Gm-Message-State: AB4q+uHo+xkmc0AJ2hecGWh5tlIfNVmLdH1iGhKiZhsdUvruXHU1tbjg
-	NY+HD1DCaQQuMQQGce8a+Wla7T13ZHi/pLXzYUh8dHPSrlvWiEKGw8Qj
-X-Gm-Gg: AZFdTZd0ff8vl52yulLw0JLXWOyfaF9A4QO5iaH1bbnOhZD1PuUgnhfiPrJjaA0lmQ/
-	DQIIMfb68HE59RhLMNID6pd7s54Cq2TEilysDJjopZ/94U+KOETQCT9AAMXCZPlsTDVeuXp90dz
-	GAIzm51tcVfvuj0wXfWiZ8AjxdmyS7OPngaLkOzvp/9DWDNOpfIYby+/PwOhj/wyHu2ye1QExm1
-	syZ2fVVbitb1stCmnrp3yyxeuTljLFHJUAl2Oz77PADjH8qzckjDVjwyqxQDo4+SAkKVuxtqPwm
-	c784VIbI6i6mkhQ54I7lYbaqRb5YEj2apSwURuI8IiB1xtArw2zwpgD0OhZHUstdsDUK0zVkwuN
-	134W2J9a/Suq1z6ReGsMfPjFH0eO6oPs2rDK2r2TCgARLIeCxvez5pr/irX57pZuHMddJqCuT6h
-	yqhXJGQNiAwwRqja/OSGitjsP9ZOLADNhnIGf6suY8rsK5Jpp791P8iZvUJPDWsfESfUVxo+LGS
-	GdL/NI9ojhfu9rp4BOiW/3Zs51cu4vrkMjeFbrU94Ak1X/9CABfXID1jUi/TVy0oK+6FRBzxkYy
-	lGod5/kdTjzZb7LLauo5NLw6cD9nDjpAt3W05P5q0uoMobBpfKlMzDQKl+6Yr/Jyp/IfgrXm46r
-	Zzrt9TzLzOMeOWPdKytfmkkVo+LOqOfUY5aYACkDTNKQo6Qx+JjBuqkXUEP4VCQa0qJ4DKpX+ej
-	OfxOKTAGcLh6FyBjCicQlXa1MOKUvMWfIgy5zzpZHNtL0=
-X-Received: by 2002:a05:6122:3127:b0:5f1:ba8b:f4ec with SMTP id 71dfb90a1353d-5f1d89592e0mr1203614e0c.5.1797781149950;
-        Sun, 20 Dec 2026 07:39:09 -0800 (PST)
-Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1d9014eb3sm1179612e0c.6.2026.12.20.07.39.09
+        bh=KBZ03IkAplKOoBPMSDRPec06VvJu2Dk0prxJQty34Z0=;
+        b=w3vXP4zZsd8txqJxOHr61NlUXuTdgH3/5ZudL18bx1H4Va7aJYPx8OBRuLJXFmxZRV
+         Ebzibz1NOyShvmrkhd8w9NummrK2wZHqaDJk8pEOsFfQQgcw8xFCObi9NITIxO4yazr+
+         0+tT5NoUTCPs1lBrc9MtB3kP9gnezu2scswutKhWAIA9j4E4rv/n7I1e/X6Uhn2S50r7
+         f1NjRkQD6YI3pYUtIGaRWcIRjdyCVj0TVqaiFMQq3thrkjWi+nPgWXOMLczQFM82Jtl6
+         6EgUC7Q7URmZ9XEC9IK1isvLQHhIBN6Pc6w/IQ1pVht5TFasLd15VV0Lprhb5olp0tfw
+         slzg==
+X-Forwarded-Encrypted: i=1; AL+hErFaPf7/0XBrtaldNAFH+/PneBA4nAbARuHdkBqbki41Y3KxIN1jLeRg2fGI/RrPSqELkdAub3mnL7J9zIhDJaoD@lists.infradead.org
+X-Gm-Message-State: AB4q+uHia3egk2G7tX69j7AYXzGPk0fKGhnnqkLQdBG7sVRJ1sRSxqdx
+	wrSKxN9J5Nllj3wjdY1AmZhgQgVFX2/K2IILfo9aUDvb2KSpSRnyZh5d
+X-Gm-Gg: AZFdTZcleKF2rEShq5lkUReG60K+fapHootRQ40HB5mGsLz6rfeAe7IUedr7sdUa7ZG
+	wNoIb4V6SngxSOO3nv62R499vzxInhAEYRiYNiapXajJ1OFFCgOOY0ZocRbUUiDQqTG7iKxwlFr
+	WEeOsGVtChhI0O6OzeqF0mlFNS8vIg5H2WVHtoLMK7eNQf7KjkMZD6mM2cvIEAxyTGM+74T9zf6
+	nQfx+kzYUKHSsyC8Az00zrRSoIgTscRVpHRijh7iu9CtPhwpvKz7FfBbJ1PezOj7xAhNJU+q88g
+	ZkdoVe9bHtyhI0g4oOv27CGHPaht6lNFzzKy3FbEUKnB7ImTw8+7m3SDfJ89mQsHasWWScHcqwb
+	GiuIxMJeSvSd7EDpfL2FOdAMg2pZda3ydFqLc7y9MtTgTbB2LNNG/kNLrrThSEjHxXtiCHtRADE
+	1Y8Xc+C2ZyNnMEvJhf4IiaS4/sYpWMYlgYZ/SbytjMNHy2f21Vvu6tRSL26eLtSIjtWSca7aTFA
+	bfYlrdU9bbMaVL5aIdMAdNsmbJs95SnSiygMv7+mh+tUFjjWaWxv6XWMMeBFftDTzayMb7u3oW8
+	DAiuhrlWBSGoode2ZRfx+Uq/Q2Sewr4ZXvoGJewNmKDiZ8iyOjN2N+rbRZbAHltO8UK82Sl3nAx
+	08ju2ZrAywXAlw8Sjs1mb
+X-Received: by 2002:a05:7300:30c8:b0:383:71a:2b14 with SMTP id 5a478bee46e88-38a9a38e6dfmr6423200eec.10.1797781275166;
+        Sun, 20 Dec 2026 07:41:15 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a3375b8sm16162993eec.11.2026.12.20.07.41.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 07:39:09 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
+        Sun, 20 Dec 2026 07:41:14 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Simon Glass <sjg@chromium.org>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Vladislav Leonov <vlad@zlab.su>,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH 2/2] ARM: shmobile: sh73a0: check ioremap() return values in smp_prepare_cpus
-Date: Sun, 20 Dec 2026 15:38:54 +0000
-Message-ID: <20261220153856.26124-2-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261220153856.26124-1-davemadmaxxx@gmail.com>
-References: <20261220153856.26124-1-davemadmaxxx@gmail.com>
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v5 1/4] dt-bindings: soc: rockchip: grf: Add RV1106 compatibles
+Date: Sun, 20 Dec 2026 15:40:52 +0000
+Message-ID: <20261220154055.2545623-2-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220154055.2545623-1-weihong.guan@gmail.com>
+References: <20261220154055.2545623-1-weihong.guan@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_073911_599481_1C3FB271 
-X-CRM114-Status: GOOD (  11.02  )
-X-Spam-Score: 1.2 (+)
+X-CRM114-CacheID: sfid-20261220_074116_170047_9B0D0584 
+X-CRM114-Status: GOOD (  11.12  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,40 +118,52 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-In sh73a0_smp_prepare_cpus(), neither ioremap(AP_BASE, ...) nor
-ioremap(SYSC_BASE, ...) is checked for NULL before writel() accesses
-both mappings.
+From: Simon Glass <sjg@chromium.org>
 
-Check both return values, unmap ap if the second mapping fails, release
-the requested boot memory region, and return early on failure.
+Add the compatibles for the general register files of the Rockchip
+RV1106: the main GRF, and the per-bank GPIO IOC blocks used by the pin
+controller.
 
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Signed-off-by: Simon Glass <sjg@chromium.org>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
 ---
- arch/arm/mach-shmobile/smp-sh73a0.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Changes in v5:
+- Drop Vladislav's Tested-by, which was not given for this patch
+  (Krzysztof)
 
-diff --git a/arch/arm/mach-shmobile/smp-sh73a0.c b/arch/arm/mach-shmobile/smp-sh73a0.c
-index 9196b37ea..ee479f1a2 100644
---- a/arch/arm/mach-shmobile/smp-sh73a0.c
-+++ b/arch/arm/mach-shmobile/smp-sh73a0.c
-@@ -53,7 +53,16 @@ static void __init sh73a0_smp_prepare_cpus(unsigned int max_cpus)
- 
- 	/* Map the reset vector (in headsmp.S) */
- 	ap = ioremap(AP_BASE, PAGE_SIZE);
-+	if (WARN_ON(!ap)) {
-+		release_mem_region(0, SZ_4K);
-+		return;
-+	}
- 	sysc = ioremap(SYSC_BASE, PAGE_SIZE);
-+	if (WARN_ON(!sysc)) {
-+		iounmap(ap);
-+		release_mem_region(0, SZ_4K);
-+		return;
-+	}
- 	writel(0, ap + APARMBAREA);      /* 4k */
- 	writel(__pa(shmobile_boot_vector), sysc + SBAR);
- 	iounmap(sysc);
+Changes in v3:
+- Use a separate compatible for each GPIO IOC block, since their
+  register layouts differ
+
+Changes in v2:
+- Drop the grf-cru clock-controller child and use the syscon-only
+  group for the main GRF, since the CRU now provides the MMC phase
+  clocks
+- Use a single gpio-ioc compatible for the per-bank IOC blocks in
+  place of the ioc and pmuioc regions
+
+ Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+index e94c83d7c..e9009c219 100644
+--- a/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
++++ b/Documentation/devicetree/bindings/soc/rockchip/grf.yaml
+@@ -65,6 +65,12 @@ properties:
+               - rockchip,rk3588-vo1-grf
+               - rockchip,rk3588-vop-grf
+               - rockchip,rv1103b-ioc
++              - rockchip,rv1106-gpio0-ioc
++              - rockchip,rv1106-gpio1-ioc
++              - rockchip,rv1106-gpio2-ioc
++              - rockchip,rv1106-gpio3-ioc
++              - rockchip,rv1106-gpio4-ioc
++              - rockchip,rv1106-grf
+               - rockchip,rv1108-usbgrf
+           - const: syscon
+       - items:
 -- 
-2.43.0
+2.56.1
 
 
