@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A38F606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:56:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C5C606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:56:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PmSKN9sg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ftTXwUqZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2sDc0N62;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ctxatelv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
@@ -14,38 +14,37 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n5haWmuMGggLonofArpEgMeNyXCN9ZdAHvW9s54++FA=; b=PmSKN9sg1iJEr537K//mxrEOMk
-	2vphGmbmrDhqt+P80EfrMFFTirvNwfIGonWpmug2PcpoK2lnCkHx+mqIeAabGzWNWFd//M1RO3Clw
-	7OTTm634gG0cWTXtIsE9FYxHRk2nVMXuHu0UcjZUzo+hHidWhkeyUueu3SJmVUj7eO95HnNyv+RIC
-	JTeAhwVLiyS6oYFs2baJQS3fiKjwg0/t9CPJfpgEcoMz3YsVUt6HTikdXdSDHSViTOJYyWNiijJjp
-	izRqHoJOL/nKYXzwmoWVYBZKCbDin5JR7F5Phb8mYtZaiE8ZTSkDPrh9Tx5LdJ+KdQ5I4NBWbWJQ2
-	ewxxRVTA==;
+	bh=urFkYvqDVs6UceteNaQFXyaQNFtlz+NYZHi+3wZHri8=; b=2sDc0N62lw+7EdAfnEBuRUICyI
+	k9YZB1If7ktC2DsDWgsIUDUU/uRSRRkOZQT0vz6f1DkgGlKy5matendlJ9LeU4CFOSYteHujWIpZq
+	EpPgOT1W8SRBu6tzTllPuATXzVdbxth8jO6lwFoBDBgVl9bsOyBL4lBgz2V4y6+AfaG58Sgbq+rSZ
+	8xm1Ak/OjRbMKzCKOKpU1Mx+6u2whwl3SWNgQP8GZY5dyco8VgA1r2kueXaVJR1kZJIbc48EvEXx9
+	5+w8NU8nAmeOTW2g7XEK2CzjikesoP+YFvcEoiikhNa6XoKIavBQ8C2nQNLsBkl772nxqszj4N+zB
+	ikUG1SbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Dk-00000005W1m-0NsZ;
-	Sun, 20 Dec 2026 00:56:16 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xf5Dj-00000005W1J-2ui1;
+	Sun, 20 Dec 2026 00:56:15 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5DK-00000005Vqs-0Sc9
+	id 1xf5DF-00000005VnW-101Q
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 00:55:50 +0000
+	Sun, 20 Dec 2026 00:55:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D1AB741ED2;
-	Sun, 20 Dec 2026 00:55:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E03811F000DB;
-	Sun, 20 Dec 2026 00:55:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 004C640193;
+	Sun, 20 Dec 2026 00:55:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1277B1F000DA;
+	Sun, 20 Dec 2026 00:55:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728149;
-	bh=n5haWmuMGggLonofArpEgMeNyXCN9ZdAHvW9s54++FA=;
+	s=k20260515; t=1797728144;
+	bh=urFkYvqDVs6UceteNaQFXyaQNFtlz+NYZHi+3wZHri8=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ftTXwUqZmoJMjIL80nxaQ/SfozQXraYBFRUpbkjeud9Um5RHuHGq9UhXF0GEai84U
-	 BsEx1edi3gyptOKY2xptBVulckgoSmB9kXBsmyn92AurzdbJDGM7YNqrr4ayUpEs9j
-	 06ofal5mJ2hb28zh1fRLnmxumoeTbpaiuaiWr8OWkGYXG05P+L0eHHmusYJJoF3AQv
-	 hVgT9vlSDDH3Dn/iK4kVvvIdlbiOETRAVS62p/ZoXRUynCMf9U6FOe+WCZetGDNozY
-	 onexhaHsT6krC2qjX3SUq6HRxrro54c0IucCCr2tMPvk0RfUbUBEAgta9s+GCGnDxK
-	 sTuyhSvUB0hRA==
-Subject: Re: [PATCH net-next v16 5/5] net: stmmac: rework stmmac_rx to support
- XDP rx multi-buff
+	b=Ctxatelv8Et/rO9l7xAZ0lZZxNUDjYeyWiGvNBfMYq5j8ttNIhtBKfMuMKKp51Lva
+	 fKXGN2IrRkUC2nhUeqRqkPsZkEegvfN9gGke5AXnySFWvr8Z+DYbe3jpuceqeiqGKX
+	 QnMng1/bixnd52UDMd1uztwZFLqmqMOqzW30hsdt3VInvvKDKEDKmrV59SeCR63Ke5
+	 FHcs5P78U70LdNjH8fvSxIVyiy10SD5uwwLBPgs1QXn0jVV0x6JUx91ye0ooYQkjqT
+	 kAyFM/0Jid5uFFHbvu47q0vgaH1etyhBlEyZ5aLJM2pnFx0esqHJekxg4ZrxuRejbu
+	 pYfPFRNeH3GWQ==
+Subject: Re: [PATCH net-next v16 3/5] net: xdp: add xdp_buff_shrink_tail() helper
 From: netdev-bot+sashiko@kernel.org
 To: lorenzo.bianconi@oss.qualcomm.com
 Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
@@ -59,10 +58,10 @@ Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
  matthew.gerlach@altera.com, boon.khai.ng@altera.com, linux@armlinux.org.uk,
  willemb@google.com, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org, nb@tipi-net.de
-Date: Sun, 20 Dec 2026 00:55:47 +0000
-Message-ID: <179772814745.3147.11894539323311686979@kernel.org>
-In-Reply-To: <20261218-stmmac-rx-mb-v16-5-7b4c8bcc18c3@oss.qualcomm.com>
-References: <20261218-stmmac-rx-mb-v16-5-7b4c8bcc18c3@oss.qualcomm.com>
+Date: Sun, 20 Dec 2026 00:55:42 +0000
+Message-ID: <179772814261.3147.568774575783939206@kernel.org>
+In-Reply-To: <20261218-stmmac-rx-mb-v16-3-7b4c8bcc18c3@oss.qualcomm.com>
+References: <20261218-stmmac-rx-mb-v16-3-7b4c8bcc18c3@oss.qualcomm.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -91,66 +90,100 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] After this patch, the NAPI RX path in stmmac_rx() can build
-  multi-buffer xdp_buffs.
+- [Low] The concern is that the new exported xdp_buff_shrink_tail() does
+  not document that it may free whole trailing frags through…
+- [Low] The new exported xdp_buff_shrink_tail(struct xdp_buff *xdp, int
+  offset), declared at include/net/xdp.h:404 and defined at…
 
 --
 
-net: stmmac: rework stmmac_rx to support XDP rx multi-buff
+net: xdp: add xdp_buff_shrink_tail() helper
 
-This reworks stmmac_rx() so that all descriptors making up a frame are
-collected in an xdp_buff. The XDP program then runs on the full, possibly
-fragmented, packet, and the skb is built with xdp_build_skb_from_buff().
-The in-progress xdp_buff is now kept in rx_q->state in place of a
-partially built skb, and FCS stripping moves to xdp_buff_shrink_tail().
+This moves the XDP tail-shrink logic out of bpf_xdp_adjust_tail() into
+net/core/xdp.c and renames the frag helpers. It also adds an exported
+xdp_buff_shrink_tail(). The helper takes a positive number of bytes to
+remove and handles linear buffers too, so stmmac can use it to strip the
+FCS from multi-descriptor frames.
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 602fbc6e3e578..e968e07777624 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> diff --git a/include/net/xdp.h b/include/net/xdp.h
+> index d0269a995b16e..f01fd13e547dc 100644
+> --- a/include/net/xdp.h
+> +++ b/include/net/xdp.h
+> @@ -401,6 +401,9 @@ struct sk_buff *__xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  struct sk_buff *xdp_build_skb_from_frame(struct xdp_frame *xdpf,
+>  					 struct net_device *dev);
+>  struct xdp_frame *xdpf_clone(struct xdp_frame *xdpf);
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset);
+> +bool xdp_buff_shrink_data(struct xdp_buff *xdp, skb_frag_t *frag,
+> +			  int shrink, bool tail);
+
+[Severity: Low]
+This is a documentation question rather than a bug. xdp_buff_shrink_tail()
+is now exported for drivers. Should it say somewhere that it can free
+whole trailing frags?
+
+The release happens along this path:
+
+  xdp_buff_shrink_tail()
+    xdp_frags_shrink_tail()
+      xdp_buff_shrink_data()
+        __xdp_return()
+
+The free method comes from xdp->rxq->mem.type. A driver that still tracks
+one of those pages could free it a second time.
+
+bpf_xdp_adjust_tail() already releases frags the same way. The stmmac
+caller later in the series also clears buf->page and buf->sec_page after
+handing pages to the xdp_buff. So there doesn't seem to be an in-tree
+problem.
+
+Separately, xdp_buff_shrink_data() is declared in this public header but
+is not exported. The header already does the same for xdpf_clone() and
+__xdp_return(), and a modular user would get a modpost error rather than
+fail at runtime.
+
+Is xdp_buff_shrink_data() meant to be called from outside net/core?
 
 [ ... ]
 
-> @@ -5554,7 +5557,8 @@ static struct sk_buff *stmmac_xdp_run_prog(struct stmmac_priv *priv,
->  		goto out;
->  	}
->  
-> -	res = __stmmac_xdp_run_prog(priv, prog, xdp);
-> +	if (likely(!xdp_buff_has_frags(xdp) || prog->aux->xdp_has_frags))
-> +		res = __stmmac_xdp_run_prog(priv, prog, xdp);
->  out:
->  	return ERR_PTR(-res);
->  }
+> diff --git a/net/core/xdp.c b/net/core/xdp.c
+> index 33a6740b411f3..7f9f4cb7dbd30 100644
+> --- a/net/core/xdp.c
+> +++ b/net/core/xdp.c
+> @@ -673,6 +673,95 @@ struct sk_buff *xdp_build_skb_from_buff(const struct xdp_buff *xdp)
+
+[ ... ]
+
+> +int xdp_buff_shrink_tail(struct xdp_buff *xdp, int offset)
+> +{
+> +	if (unlikely(offset < 0))
+> +		return -EINVAL;
 
 [Severity: Low]
-After this change, stmmac_rx() builds multi-buffer xdp_buffs through
-stmmac_build_xdp_frags() and xdp_buff_add_frag(). It then passes them to
-programs that have prog->aux->xdp_has_frags set.
+This isn't a bug, but could this exported helper have a kernel-doc block?
+Could the parameter also have a name other than offset?
 
-However, stmmac_dvr_probe() still advertises only:
+In bpf_xdp_adjust_tail(), offset is a signed delta and a negative value
+means shrink. Here it is a positive number of bytes to remove, and a
+negative value returns -EINVAL. Because of this, bpf_xdp_adjust_tail() has
+to negate it:
 
-	ndev->xdp_features = NETDEV_XDP_ACT_BASIC | NETDEV_XDP_ACT_REDIRECT |
-			     NETDEV_XDP_ACT_XSK_ZEROCOPY;
+	if (offset < 0)
+		return xdp_buff_shrink_tail(xdp, -offset);
 
-Documentation/netlink/specs/netdev.yaml describes rx-sg as "netdev
-implements non-linear XDP buffer support in the driver napi callback".
-That is now what the NAPI path does.
+Only the commit message describes this. Neither the header nor the source
+mentions the sign convention or the rule that at least ETH_HLEN bytes must
+remain.
 
-The commit message gives the reason for leaving it out:
+Recent driver-facing helpers in net/core/xdp.c, such as
+xdp_build_skb_from_buff() and xdp_return_frag(), have kernel-doc.
 
-  For the same reason, NETDEV_XDP_ACT_RX_SG is not advertised yet, so
-  userspace does not attempt multi-buffer XDP setups that the MTU and
-  program checks above would reject.
+Would renaming the parameter to len or shrink, and documenting it, help
+driver authors avoid passing a negative value?
 
-That reasoning matches the code. stmmac_xdp_set_prog() rejects any program
-when dev->mtu > ETH_DATA_LEN, and stmmac_change_mtu() rejects an MTU above
-ETH_DATA_LEN while XDP is attached. Nothing in the kernel appears to read
-NETDEV_XDP_ACT_RX_SG, so the only effect is on what userspace sees over
-netdev netlink.
-
-Is the plan to keep the reported xdp_features out of sync with the RX path
-until the jumbo/SPH XDP work lands? If so, would a short comment next to the
-xdp_features assignment help make sure the two get updated together?
+> +
+> +	if (unlikely(xdp_buff_has_frags(xdp))) /* non-linear xdp buff */
+> +		return xdp_frags_shrink_tail(xdp, offset);
 
 [ ... ]
 
