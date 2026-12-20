@@ -2,104 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6574B606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 17:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86CCA606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 17:50:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m5PMS9jv;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KvEZdIBV;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eYaHY0P3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; b=m5PMS9jv4ueNjrBtcWRRfKRIGY
-	ztoRuPjw9h2UAXWvjCwGjjWqrsUMKdSHHat1d77wGoLavBUjM1+e9xMUaYm8B/9CqXMdMYITu2e78
-	hXOpWR1/0Jqo13HXQhgWK1xQTmbuZTNFvIy+2RBq2MetWQsmC98BWWHYgeIChTMX4hhiMUaCPffTH
-	J7aesie0Jxpi0ZabtJ4gpv60/Oy/8pTTUTfFoYfcLELa+cexX99ldUTip5tf+mu0HO1m6B6UoazHy
-	6dsM7bKZkxtEPM+lT2DEckE4U4rc0Up1gYDy/txxeeV3IB1SAJ+rFNySL7lQei9MuedkPtsTrHfEt
-	wg1vEVxg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=jy0fQ0xVn+CI4KNjUeY1VuojtZDoYtDQMBSOLnDEAbE=; b=KvEZdIBVpiHf5h
+	ffbHLbAW1nkhifmXNu/5DZHrLGKqBP8KrOc6ayQMaY5Tq2HBry86Jotv0BXtBolKoMGJk0jlSDsMH
+	IWkxxyR+8NucYMXN6MzO4t+OZp+GMNemJ4N91/i9ED8+5ZE7+r1TW4DsVRGrjDVKl86+MIivwrV8P
+	aAtaVPq+eFM2UShUX1pmVIftOOh96OXDQ9rFa/ZHw6pORX0ciiaw0E/bOfnjUclcdx7/i86Iu4HXJ
+	4+LtSwufPqzx7jtpiu81HXpaYjzNtew4tzxWbQodRTqJjAVtGiyK0LAgSYkaJhDYXRVWjI714M6uW
+	3hAaPQge5yWVug68V/zA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfKoZ-00000006cSZ-0HLm;
-	Sun, 20 Dec 2026 17:35:19 +0000
-Received: from sender-of-o51.zoho.in ([103.117.158.51])
+	id 1xfL3N-00000006d5q-2Rx2;
+	Sun, 20 Dec 2026 17:50:37 +0000
+Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfKoW-00000006cRh-0iO4;
-	Sun, 20 Dec 2026 17:35:17 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797788059; cv=none; 
-	d=zohomail.in; s=zohoarc; 
-	b=PSyImfMwp4tkwpV13N8luFFxLgcnNLBWv6iM0Lj2n+yB7iTcyAjtfu0kfN+55pmBcGPo4sEKPL8ImSkf3/8C6ahy0rM2/lKgrsH3fejqLy366Gq4jxSxPNFZ4bIOnZD7Cm3+6daKw5HHTdmmyNMxCTEKYLnfUJ3x/N+nTjtSjdY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
-	t=1797788059; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; 
-	b=SZGbCO6RDzIBQ0XlVTeVI6Pqa422+jP6EtpBzUIJ2V11aCSsMYaoeL5P6b+HpdM+Bqca2qTrHlNxs4/gNoDYyus8srP38EsNTwP1SWjiOpBYmGxPUVnIYEugMHLC/pesbn4bnqQS6Rh0CwP2qHmU9fFSp3P5tKdmI4lsM10wt5Q=
-ARC-Authentication-Results: i=1; mx.zohomail.in;
-	dkim=pass  header.i=inferno0230.in;
-	spf=pass  smtp.mailfrom=mail@inferno0230.in;
-	dmarc=pass header.from=<mail@inferno0230.in>
-DKIM-Signature: a=rsa-sha256; b=O0S0nvy70JFu5A/UyZ9XSDbmRgf847IgbBEBc56xT7DAYRRfaMM5EccHpCED0+lNeyfyBsebjTmnhn0N8oYzxSQZD4ckf+YnTyUsAiigzoqYnaM4ggi9yMvqUR9CtNuGa2ZFgCZcZtP7m/FSFkSj72qcebOoTvQA9gOqT3COozU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.in with SMTPS id 1797788056371235.60378177604912;
-	Sun, 20 Dec 2026 23:04:16 +0530 (IST)
-Date: Sun, 20 Dec 2026 17:34:06 +0000
-From: Aditya Choudhury <mail@inferno0230.in>
-To: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Jassi Brar <jassisinghbrar@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Amit Kucheria <amitk@kernel.org>,
-	Thara Gopinath <thara.gopinath@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Robert Marko <robimarko@gmail.com>,
-	Guru Das Srinagesh <linux@gurudas.dev>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Bartosz Golaszewski <brgl@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
-	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
-	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
-	linux-mmc@vger.kernel.org,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for
- Camano and the OnePlus Nord CE 4
-Message-ID: <aygRjl37-fwrckck@inferno0230.in>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+	id 1xfL3L-00000006d5S-0nfL
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 20 Dec 2026 17:50:36 +0000
+Received: by mail-ot1-x333.google.com with SMTP id 46e09a7af769-8654b652538so2250261a34.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 09:50:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797789034; x=1798393834; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jy0fQ0xVn+CI4KNjUeY1VuojtZDoYtDQMBSOLnDEAbE=;
+        b=eYaHY0P36151gBycWCgkVSvdmxq7UyPCq3S0WKVa3OqOGX+6KlM3GXrfhzI/GYv1E6
+         CknBVCzMoK0NV5HdwEaZzjF2cr6BpflceK5Eht+G08kd8Ya7ZpSWjH5Py6XrIdS/PXE0
+         /sTINGPCxPPeE7iATjP2D/zPecwdQL1rYKtWGx5nO+uc+LSdjRMrlA56oTO3IxV8h/tZ
+         AJYU5xQnBmc68nZOujm0X0b3ti/8CEeW91UBnJDFIBOSce17OT6bR4chFNnTgXi6oPCm
+         cPnGYBgqYMTq7G0QeJb8e2PeoS5QBucn8KtClFemigpwIBqiZ8qIiCZ/muNiyFTAYUn4
+         sYTw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797789034; x=1798393834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jy0fQ0xVn+CI4KNjUeY1VuojtZDoYtDQMBSOLnDEAbE=;
+        b=zkxgEHnRT8EWe5ptAkD3R103EL12C1sJg5xXtJk+/3y8YyIEtd/jBFTIyEjzOhwIK+
+         z7AxyUNT5G9QUrKw8TOn3SkxGCPClEWwds4FvKELzNZ9+hWsSNUeerXDF6DExTNkSkrR
+         nqnW0JVYXoeGTS/53ZlwS/U4xqrfJBKvpJFCCVB/l++kF+RhrtJXvfdgjsmJ1AZUuq0j
+         Y+gE2PvKmEUbPoKevu04R+t1FxiZaOSYWVzaaY2zpbUl0RuhjM32iRFmdfwSflxxzhuN
+         yMEPgZ1cV9g0kTzqjKuLEO98UHaxcP+TpfrpSZv8R8FsvhkH77OvmE3IhB+DEMivHT0x
+         Cb3A==
+X-Forwarded-Encrypted: i=1; AL+hErEgvc2cQhYrHbvxL41XZg1RVA61bd5c8hFYzP3Y7X5mKFsSLq47yzBe4XGvIt72sfFt1PmIGCMcF73BxklBvp7R@lists.infradead.org
+X-Gm-Message-State: AB4q+uG2Za598ruSaBK6rVnMZ0VqjwvsgmaZWACAUbZ2DqBC2a2pagRO
+	1KrTjot4vt/9kZVgZ9SfAOh8uwETlVkWWcZ44ViB6co+b9O9sSTQ5IcN
+X-Gm-Gg: AZFdTZfkDq4nkmwLFRYTpUO/Iy+qooX4SqUzbT0H6AHbqQLP0CfUFXM/bulY8miQ1W4
+	GEqgavpWdv/ntL/ZS8vGhXTIdQLiPoyj1gnAc0bCj/+4sDUnF91is3ZrH3mSR+RSPTlYNTK3LdZ
+	9ZL2N7f1sKDItQNKH/cFGfK8c1sN0siyNItDAOA2+ywM3t7fzCeEUcfwaj/OhlpnQtBFBNX5BZD
+	8zLLXVWi9Dou5Qf5s20BWGEX/wB0CvJHdaSxq0dYiXgIp8bEW9LGQDx1oerAJNy0k6X5O3LXjuk
+	MrPvPAShddsvI40pqG/+7yABJf31sd6WpwcLbSHVC5Dv1XJBxjf/gKGncWSh3xCgUvJQwYXVq2Y
+	uL0X5pVr6LQ4OfVAFw7feXN48rAd4lqn07GzQ+HMML6MXq9yN2ejFWWV4Zmdn35T1Gpd815lD3F
+	+8gx1ViaYaJ5DL/vIpfE1e+rxoMDagtcs2uTdl1YffW+V67GG1Yn0RyhkE5BaKrgpl2+i0kpn76
+	+Q4GpVFybrNdUO2PySQtfUnFdRZOcQCp1E/KzZ6GElacTqn7zfJf1YyxSYi3iR8H0rHbXX2CsnV
+	M7kmLyzYwah85/Rp8h+XoTpf61ZwpyrYjX9ptXr7QRUWqIK1NP0WHi5Y3MZaqACnbcVq4M5Yh5O
+	gwHjvcse5wC7+s5P9DmwACnsuHV3981i9o1jjiiS9WmU=
+X-Received: by 2002:a9d:65c8:0:b0:866:61fa:ec0a with SMTP id 46e09a7af769-86661faee91mr1317411a34.12.1797789033735;
+        Sun, 20 Dec 2026 09:50:33 -0800 (PST)
+Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86666d21a8bsm1164256a34.16.2026.12.20.09.50.30
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sun, 20 Dec 2026 09:50:33 -0800 (PST)
+From: Odin Bjerke <od.bjerke@gmail.com>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [BUG] arm64: uprobes: simulated instructions leave PSTATE.BTYPE stale
+Date: Sun, 20 Dec 2026 18:50:17 +0100
+Message-ID: <20261220175027.44518-1-od.bjerke@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <undine-1797561505702689503-84fecad887e9b8d6@undined.local>
+References: <20261214184053.7427-1-od.bjerke@gmail.com> <undine-1797561505702689503-84fecad887e9b8d6@undined.local>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.758.65
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_093516_498801_DD70ACDB 
-X-CRM114-Status: GOOD (  26.15  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261220_095035_255416_E2775529 
+X-CRM114-Status: UNSURE (   8.06  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,80 +107,25 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 06:05:56PM +0200, Andrei-Lucian Bogza wrote:
-> Hi Aditya,
-> 
-> I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
-> board file on top of camano.dtsi (not posted yet) and your clk v2,
-> pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
-> series, on next-20261210.
-> 
-> It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
-> SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
-> TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
-> mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
-> after 30 s resumes cleanly. I did not test perf, QCE or ICE.
-> 
-> Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
-> 
-> Two things I ran into on this phone. Neither is a bug on the OnePlus:
-> 
-> 1. Node labels. The Motorola bootloader applies a Gunyah device tree
->    overlay at boot that targets the labels "firmware" and "arch_timer",
->    and it refuses to start the kernel if they are missing. camano.dtsi
->    has both nodes without a label. Could you add them?
-> 
-> 	firmware: firmware {
-> 	arch_timer: timer {
-> 
-Nothing in camano.dtsi or the benz dts uses these labels, so I'd
-rather not add them to the SoC dtsi. You can add them from your board
-file instead, that's what qcs8550-ayntec-common.dtsi does for its
-bootloader:
+Hi Masami,
 
-	/* The arch_timer label is unused here, but is required by ABL to apply a dtbo */
-	arch_timer: timer { };
+On Fri, 18 Dec 2026 11:38:25 +0900, "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> Nit: maybe the flag should be cleaned in simulate-insn.c instead of uprobe
+> handler. (Then it can fix kprobes too)
 
->    The overlay also expects the SCM node to be named "qcom_scm"; I keep
->    that part in my board file.
-> 
-> 2. Reserved memory. The stock Motorola memory map differs from
->    camano.dtsi in three places:
->      - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
->      - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
->      - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
->        camano.dtsi
->    I override adsp_mem from the board file and that works, so nothing
->    needs to change for me. I mention it because these three look like
->    vendor choices rather than SoC properties.
-> 
-I took these from the downstream sources OnePlus released [1], and made
-a few guesses along the way. I couldn't find a crow devicetree on CLO,
-and OnePlus keeps it in a proprietary/ folder, so I guess Qualcomm never
-made it public. That means I don't have anything to check these values
-against, and your Motorola values are just as valid as the OnePlus ones.
+Agreed, and v2 [1] does that: it resets BTYPE in the simulate_*()
+handlers in simulate-insn.c, so kprobes is covered too. Sorry, I
+should have replied here with a link to it when I sent it.
 
-rmtfs isn't in crow-reserved-memory.dtsi at all, downstream just
-allocates it at runtime. I used SM8550 as my reference for most of the
-bring-up, since kalama and crow share the same code downstream, and
-SM8550 gives rmtfs a fixed address instead, so I did the same.
+[1] https://lore.kernel.org/all/20261215104727.74721-1-od.bjerke@gmail.com/
 
-If someone from Qualcomm can share the right ADSP and camera values for
-Camano, I'll happily switch to those.
-
-[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/4a199997150d767b67508107a2d7490888ceda5e/kernel_platform/qcom/proprietary/devicetree/qcom/crow-reserved-memory.dtsi
-
-> The test setup and this report were prepared with the help of an AI
-> coding assistant (Claude); the results are from the device.
-
-Best Regards,
-Aditya Choudhury
-
+Odin
 
