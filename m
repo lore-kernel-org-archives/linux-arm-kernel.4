@@ -2,108 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2934F606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 16:03:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DF9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 16:06:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pzMqdThT;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dfUF8htF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jkk6fs/U;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GI537Ckz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=M5jGNXSK8g0mVFZfdaNEYphFgyfS9YKhXMG0arDKzNg=; b=pzMqdThTfRyCjKZKAJVx3Lpxmc
-	pQGJnLVkIlagm0hjzmMJMDwwKj8VyUDgCG6m+B9+A5uZvLnPk5JrbShRteO94ZXTEDQBmXb+7R+up
-	jktZyGIRGDChT9VWNw12Ae7EmQ+haLXCEwJjK4iYziaCfrZFamtLGOhyLJfaykhTtQ/XYcLqOM/Xt
-	iAVnGRvpjq+8tzjwyIfnItNNfH1cT1ZRwE3JuwrYDQctgdQuGz1MEYfal9bqcrUz3Sd6G6JegshmZ
-	B8XF7b4Lz8Hv0nB45WNmKkPM/j9dcNQpHGm372g9FIsZzDVMEzCnppNJx0AerzRVlimPALgaLf9wR
-	zWO7QBhA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=; b=Jkk6fs/Ur4rngd
+	oO+tB2kWhMN1RRXc1Te7kXz89W6MCzh+1N1YKOSWkIYlEKaA0wE3VVW1LwLxHeuZJhymwXB6vLtIe
+	6Qt2T+tlASOtd2uPJYu0jPfytl9HBbQ6+ZhZook4sHyUcdUl1piovH9W50G9FCyK3rHEd3ps+vsj+
+	Nwbw8o6NNgORB1nLWV+Wn6p+lPmV+MbO7V7kkrmhJAz4szUjH5rPKqXLNksXY7pwdCc67rM4/ooEg
+	hQGUyS7BheOtSJUdpHmI546WqtQcfBeojwYBg1d3ygXQoOUFHT3vJW516wCN46v3mZw4oizpT3Bga
+	/vCtsa+YSuu0G0h+n/+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfJNM-00000006W6L-3RE5;
-	Sun, 20 Dec 2026 16:03:08 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfJQD-00000006WWW-3wet;
+	Sun, 20 Dec 2026 16:06:05 +0000
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfJNL-00000006W5k-1hF4;
-	Sun, 20 Dec 2026 16:03:07 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D8C2D42E47;
-	Sun, 20 Dec 2026 16:03:06 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797782586;
-	b=vWsTGalBlEW/fl0DbtykVw/adkCCEi+aPEGQ4s/Oa+g+z+YEVtTx8ZtdPgXNYTrKCq0v
-	 EQ3XyrXUwFbRH81NBsNAwbPHX8B4FbT+HxB7wVlxOqEcoC8l+FuI0yRQPdkHEXyEuoIeO
-	 YOJWhpprEoXWcuZYMG18WXORlwbZbrSfwGgpq5pBtpHQ58otzGxgNc01B9aMEijhK/kq+
-	 jePwq2N5O2g+aAv+gOb7e7tU3y/TFkENULD3JwxFAtFdjeUSXtRyjUMiX1e9hi14yc/Lo
-	 PQ3OBEmxo8kV94MdxwADF1nNOr4XsV3nahwEg5W2+KfcrZZEBbGJxGnQUNuCgOO0bog==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797782586;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M5jGNXSK8g0mVFZfdaNEYphFgyfS9YKhXMG0arDKzNg=;
-	b=x9auU2ukidVI+Bbr4N6wrd0YMYLzb5V6ylvHHGQRXCRKriVovRV5kTWu9aD0o1AXdzRo
-	 AQbcvN459qHPf+lvI1CP4vm//5B3u+7GhxWDo3jytbxMYBNg4CfsL38fAm7Drx7mpFvfx
-	 OI/gJOltToTQ9UtJXAiQCZoUdvyKSG0xHxhMZHyNj7GyWIsk6Oh6ykgsQjG7IRxoH2SJg
-	 r32WeYfIRcYZRK05XP0spoD8rXUDrFFTiLx1bkBo+Y0m+voz5Lb+ry7Qf31K5mPuh4AhH
-	 v6Ar2s1fPIvF6R81zqUnyWf3YxNO1hNhZOtKCIw3nB5el+wWY+1likgZfyTxyE4d0vA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A0811F000DB;
-	Sun, 20 Dec 2026 16:03:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797782586;
-	bh=M5jGNXSK8g0mVFZfdaNEYphFgyfS9YKhXMG0arDKzNg=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dfUF8htFT8s2GwG/DwRqDcaualBa9ciZZGmlb3og/srY7xUaO4KoU5Xul4GhD6umO
-	 pMT1XpQU2RsQDcbu5V7/Q7VRrxVGaNp1BCGA9t12DE8XEYSB/grL995kmjjEeoripw
-	 GAJ8FUzX4WVqDlLfTuvprekz/alwJa+fST/vYmRh37LXMgFzelmSEE7Z/TE48CNJQo
-	 NV1s0Lh/wncsuKqOcK9/Md+sAC5stsFMgiRDajefd2kutL7K/43mUnaHrow7USo0Xp
-	 xS8zCSZsYgt56LTqQCkZOFgeJ5v/pHuYX0Xbt0kHCnWQqyNdN/s18RU/J393h5X5v4
-	 oB6T+30Ldenow==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E8E855D4F;
-	Sun, 20 Dec 2026 16:03:05 +0000 (UTC)
-From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Date: Sun, 20 Dec 2026 11:03:06 -0500
-Subject: [PATCH net-next 2/2] net: ethernet: mtk_eth_soc: clear the PPE
- cache only while the PPE is idle
+	id 1xfJQA-00000006WVj-48BO
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 20 Dec 2026 16:06:04 +0000
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bd8323bf3fso3311485e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 08:06:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797782761; x=1798387561; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+        b=GI537CkzUOmtpKq5Kny1qfWWOSqRZ+J/jDZILw50jYSVS9n6XELfCHxjCwIfmuAV03
+         8hVpjLv+wJdgXPuLOJ2UDzgGmRSlnDm0GNNnGDGImhW7NJBC4Hcr49HkBdnlBZgtCcQV
+         0PRQYOaN1IoaxJ2PRIwSUKrWXJmoLvVM6BwNXrdi7Q5oy9mR5Uc5+SYKULIz77zIuADK
+         XJ5B+6KY46smI0HtImY5frbfIkuQNvWTmQNF7KsjbZ5FGHenAZ0ppElZGCCELw8zBl6U
+         5Tljkk9LqS557tDOPpDLBClGsLhJRbAauW2NCLGkQoN5QlTbvPqdLXdMPNumi1lSzYm9
+         /qdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782761; x=1798387561;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+        b=C8b7hckDwdKCBAGla0hzKuOdzfEGFZJsZdnGXH8CFeF7/vaUU+tuhNvgleJ4j9TMs4
+         cFCA3aHkdYUaL0VukZKOxGuKcHaB/Zzx3iiyXJfF4MYgLX7MAld5e2VzZ6cdAJWQWzno
+         3TVM1PetkpoEaC4mfxU6pgFMkgPbZVEYOTSF2rgo1j/2RhZAuBCP3ZPWQO0F1AVHqgOq
+         EmHp9TQzQpZORN1KZGOeQpHCwnI2aGQpXOOnVh/GRw8FaIlsOyYMDfWUzX4/A5LSym0f
+         T6tt9iazLmLv5G4OH7mda6cXZbtTlXw1YSOYQZ6oiprcQhQsVNhu+ShQV6tMYTVcs6bd
+         iYJA==
+X-Forwarded-Encrypted: i=1; AL+hErEIjrfvW+AbEgSIOnXG3wYxzHWLu9cpSqCUticVXJya6dRtW50XgmgZvW2HYjcm55aFlo8YYavWHn8Md2YFgr/+@lists.infradead.org
+X-Gm-Message-State: AB4q+uF09gusWGtYiawsjIyyfSZaLwNHLTg36/WFSncx+O2Jo+fwpSkl
+	JbHxxLqrKDHUEvJh1q/UG9LiHAOjQPNaYGPFd0znbDWwz6evUlGCwNMQ
+X-Gm-Gg: AZFdTZdvWfvLllfYXhpotJ6mDqdr9vCxvMz80MnbmljSL509Ou89xMHQduVS/CIVsp/
+	Rx5jtwAyResT/OEN9cpieaoFWseeKlL6hs3bzgAATqKiszmDn4ykIUc60WSs8AF9+w8uLEG6hDN
+	ZuHgpJvmeqHTRskXJm3DzUpg1f6Qpot20DSi1cG+2WiJquz3RZDSJr7zptG1Zg44ahNUwPDQtGJ
+	FwUcJUTsJdRyZ+TKobGgXMAJeKhdxe533eVmdBtPUSVoppEZXaguaVftXdNqUHJemFRiIgRkLGd
+	VpGaigPI2lZhqJaQk6E2e12SfWZAXAJeLt2qYD8tIKzA0QRhU46gjjMv8nqiyJeULqvkwWc5RWQ
+	yfGPceJzC7UDsoV2mQCTu8pRYYpBOiWTSLgyjWx7V9Qu0VkTJ7d9v6EgEcyCGXzeRwKikUr9pkk
+	uiyVut/t7PB3jU5PotTDVHAqvVBoMnWeJwjlrysfqohHfrOiGb9xleFht5TTxK7TtcWSy8vAVs5
+	q+K5fcjV9HeiTwbUuW9y7lCvkd9jwrRvISOVHr+NKPEbmlE+thYu0K/Jq17Il7T2qYrqL1QE/25
+	GMl7pgKkxsENwdh3XMsvCORmSRoMLmC1VImytv/lb8znyjzxu9wJJpJxg4o07NfK4KqbtnQB2SQ
+	HmpGBq4iwgfDsprKguYmnERVJUVC8tDQ26iw=
+X-Received: by 2002:adf:e007:0:20b0:4ef:88e1:cea2 with SMTP id ffacd0b85a97d-4ef88e1cf96mr3491307f8f.2.1797782760441;
+        Sun, 20 Dec 2026 08:06:00 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd03dasm10251208f8f.55.2026.12.20.08.05.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:05:59 -0800 (PST)
+Message-ID: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+Date: Sun, 20 Dec 2026 18:05:56 +0200
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261220-mtk-ppe-cache-flush-v1-2-a5451d7e5269@gmail.com>
-References: <20261220-mtk-ppe-cache-flush-v1-0-a5451d7e5269@gmail.com>
-In-Reply-To: <20261220-mtk-ppe-cache-flush-v1-0-a5451d7e5269@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Brien Oberstein <coderbri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797782584; l=8114;
- i=coderbri@gmail.com; h=from:subject:message-id;
- bh=BIoVqNg1EyQiqImPApnfWyiefFHzg8/oNqQrP8ATqQA=;
- b=fhdFTnkwtFYJAASG/vQrNgvaRtd6lOEyNn9phEeXk8Ez1UgT2A8JgkJz0SG9qHHkfIoifIGBQ
- gOHhJ6HDLLKCRTfQh+ap3wFKmas2qoSGHEoZf+bjPjveMC3BoJZfkfs
-X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
- pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
-X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
- auth_id=1844
-X-Original-From: Brien Oberstein <coderbri@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261220_080603_103223_6E9F21C7 
+X-CRM114-Status: GOOD (  12.75  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,226 +133,53 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: coderbri@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Brien Oberstein <coderbri@gmail.com>
+Hi Aditya,
 
-mtk_ppe_cache_clear() pulses the cache's clear bit while the PPE goes
-on looking up, learning and updating entries through the cache, and
-leaves the cache's reserved line 0 unlocked.
+I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
+board file on top of camano.dtsi (not posted yet) and your clk v2,
+pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
+series, on next-20261210.
 
-MediaTek's own driver clears the cache this way: it stops the PPE
-handling flows, waits until the cache reads idle three times running,
-disables the cache and the table scan, clears, locks the cache's
-reserved line 0 again, and restores the rest. It describes running
-without each of these steps as hanging the PPE under frequent clears,
-or "unexpected behavior" in stress tests; the reserved line, which
-every clear releases, is one the PPE must not use.
+It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
+SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
+TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
+mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
+after 30 s resumes cleanly. I did not test perf, QCE or ICE.
 
-Clear the cache the same way. While the PPE handles no flows, which
-lasts about a hundred microseconds, the flows it would have forwarded
-go to the CPU and take the software path. The reserved line's tag
-follows MediaTek's driver: 0x7fff from netsys v2 on, 0x3fff before.
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
 
-The lock may not complete while the PPE is disabled: after
-mtk_ppe_stop(), with no reset in between, it times out, as
-mtk_ppe_start() enables the cache, and so clears it, before it enables
-the PPE. Enable the cache once the PPE and its default CPU port are
-set, as MediaTek's driver does.
+Two things I ran into on this phone. Neither is a bug on the OnePlus:
 
-The difference was found by an AI coding assistant (Claude) comparing
-this driver with MediaTek's SDK driver, while looking into the
-relearns described in the previous patch.
+1. Node labels. The Motorola bootloader applies a Gunyah device tree
+   overlay at boot that targets the labels "firmware" and "arch_timer",
+   and it refuses to start the kernel if they are missing. camano.dtsi
+   has both nodes without a label. Could you add them?
 
-Tested on MT7986 with OpenWrt's 6.12 kernel, with the previous patch
-and other fixes to this driver. In the run described there, about 9,600
-flow teardowns each cleared the cache, with no "PPE cache busy" message
-and no line write timing out, and the flow under test stayed bound
-throughout; which of the two patches ends its relearns was not
-separated. After boot, both PPEs read CACHE_CTL 0x3003 (the cache on,
-the line 0 write complete) and CACHE_DBG 0, and so did they after every
-frame engine interface went down and up, a stop and start with no reset
-between, where with the cache enabled before the PPE the line 0 write
-timed out on each PPE. Untested on SoCs before netsys v2. Build-tested
-on net-next (arm64, W=1, no new warnings). No kernel selftest covers
-this hardware. The patch and this message were written with Claude.
+	firmware: firmware {
+	arch_timer: timer {
 
-Signed-off-by: Brien Oberstein <coderbri@gmail.com>
----
- drivers/net/ethernet/mediatek/mtk_ppe.c      | 81 +++++++++++++++++++++++++++-
- drivers/net/ethernet/mediatek/mtk_ppe_regs.h | 26 +++++++++
- 2 files changed, 105 insertions(+), 2 deletions(-)
+   The overlay also expects the SCM node to be named "qcom_scm"; I keep
+   that part in my board file.
 
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe.c b/drivers/net/ethernet/mediatek/mtk_ppe.c
-index 73dd42d47ebb..e5bb918c8493 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe.c
-@@ -127,10 +127,84 @@ static int mtk_mib_entry_read(struct mtk_ppe *ppe, u16 index, u64 *bytes, u64 *p
- 	return 0;
- }
- 
-+/* The cache is idle once it reads idle three times running; a single read
-+ * can fall between two of its accesses.
-+ */
-+static int mtk_ppe_cache_wait_idle(struct mtk_ppe *ppe)
-+{
-+	int retry, i;
-+
-+	for (retry = 0; retry < 10; retry++) {
-+		for (i = 0; i < 3; i++)
-+			if (ppe_r32(ppe, MTK_PPE_CACHE_DBG) &
-+			    MTK_PPE_CACHE_DBG_BUSY)
-+				break;
-+		if (i == 3)
-+			return 0;
-+		udelay(10);
-+	}
-+
-+	return -ETIMEDOUT;
-+}
-+
-+/* Line 0 of the cache is reserved and must not hold an entry: give it a tag
-+ * no entry has, in the locked state. Clearing the cache releases it.
-+ */
-+static void mtk_ppe_cache_lock_reserved_line(struct mtk_ppe *ppe)
-+{
-+	u32 tag = mtk_is_netsys_v2_or_greater(ppe->eth) ? 0x7fff : 0x3fff;
-+	u32 val;
-+
-+	ppe_m32(ppe, MTK_PPE_CACHE_LINE_RW,
-+		MTK_PPE_CACHE_LINE_RW_LINE | MTK_PPE_CACHE_LINE_RW_OFFSET,
-+		FIELD_PREP(MTK_PPE_CACHE_LINE_RW_LINE, 0) |
-+		FIELD_PREP(MTK_PPE_CACHE_LINE_RW_OFFSET,
-+			   MTK_PPE_CACHE_LINE_OFFSET_TAG));
-+	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_DATA_SEL);
-+	ppe_w32(ppe, MTK_PPE_CACHE_WDATA,
-+		FIELD_PREP(MTK_PPE_CACHE_WDATA_TAG, tag) |
-+		FIELD_PREP(MTK_PPE_CACHE_WDATA_STATE, MTK_PPE_CACHE_STATE_LOCK));
-+	ppe_m32(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CMD,
-+		FIELD_PREP(MTK_PPE_CACHE_CTL_CMD, MTK_PPE_CACHE_CMD_WRITE));
-+	ppe_set(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_REQ);
-+
-+	if (readl_poll_timeout_atomic(ppe->base + MTK_PPE_CACHE_CTL, val,
-+				      !(val & MTK_PPE_CACHE_CTL_REQ),
-+				      10, MTK_PPE_WAIT_TIMEOUT_US))
-+		dev_err(ppe->dev, "PPE cache line write timed out");
-+}
-+
-+/* Drop every entry the PPE holds in its cache. The PPE must not be using the
-+ * cache meanwhile: it stops handling flows, and the cache must go idle first.
-+ */
- static void mtk_ppe_cache_clear(struct mtk_ppe *ppe)
- {
-+	u32 flow_cfg, tb_cfg, cache_ctl;
-+
-+	flow_cfg = ppe_r32(ppe, MTK_PPE_FLOW_CFG);
-+	ppe_w32(ppe, MTK_PPE_FLOW_CFG, flow_cfg & ~MTK_PPE_FLOW_CFG_TYPES);
-+	udelay(100);
-+
-+	if (mtk_ppe_cache_wait_idle(ppe)) {
-+		dev_err_ratelimited(ppe->dev, "PPE cache busy, not cleared");
-+		goto out;
-+	}
-+
-+	tb_cfg = ppe_r32(ppe, MTK_PPE_TB_CFG);
-+	ppe_clear(ppe, MTK_PPE_TB_CFG, MTK_PPE_TB_CFG_SCAN_MODE);
-+	cache_ctl = ppe_r32(ppe, MTK_PPE_CACHE_CTL);
-+	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_EN);
-+
- 	ppe_set(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CLEAR);
- 	ppe_clear(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_CLEAR);
-+	mtk_ppe_cache_lock_reserved_line(ppe);
-+
-+	ppe_m32(ppe, MTK_PPE_CACHE_CTL, MTK_PPE_CACHE_CTL_EN,
-+		cache_ctl & MTK_PPE_CACHE_CTL_EN);
-+	ppe_m32(ppe, MTK_PPE_TB_CFG, MTK_PPE_TB_CFG_SCAN_MODE,
-+		tb_cfg & MTK_PPE_TB_CFG_SCAN_MODE);
-+out:
-+	ppe_w32(ppe, MTK_PPE_FLOW_CFG, flow_cfg);
- }
- 
- static void mtk_ppe_cache_enable(struct mtk_ppe *ppe, bool enable)
-@@ -1038,8 +1112,6 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
- 	ppe_w32(ppe, MTK_PPE_IP_PROTO_CHK,
- 		MTK_PPE_IP_PROTO_CHK_IPV4 | MTK_PPE_IP_PROTO_CHK_IPV6);
- 
--	mtk_ppe_cache_enable(ppe, true);
--
- 	val = MTK_PPE_FLOW_CFG_IP6_3T_ROUTE |
- 	      MTK_PPE_FLOW_CFG_IP6_5T_ROUTE |
- 	      MTK_PPE_FLOW_CFG_IP6_6RD |
-@@ -1089,6 +1161,11 @@ void mtk_ppe_start(struct mtk_ppe *ppe)
- 
- 	ppe_w32(ppe, MTK_PPE_DEFAULT_CPU_PORT, 0);
- 
-+	/* the cache may not complete the lock of its reserved line until the
-+	 * PPE is enabled
-+	 */
-+	mtk_ppe_cache_enable(ppe, true);
-+
- 	if (mtk_is_netsys_v2_or_greater(ppe->eth)) {
- 		ppe_w32(ppe, MTK_PPE_DEFAULT_CPU_PORT1, 0xcb777);
- 		ppe_w32(ppe, MTK_PPE_SBW_CTRL, 0x7f);
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_regs.h b/drivers/net/ethernet/mediatek/mtk_ppe_regs.h
-index 3ce088eef0ef..8665d91d4d24 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_regs.h
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_regs.h
-@@ -38,6 +38,9 @@
- #define MTK_PPE_FLOW_CFG_IP4_HASH_FLOW_LABEL	BIT(18)
- #define MTK_PPE_FLOW_CFG_IP4_HASH_GRE_KEY	BIT(19)
- #define MTK_PPE_FLOW_CFG_IP6_HASH_GRE_KEY	BIT(20)
-+/* the enables of every flow type the PPE handles */
-+#define MTK_PPE_FLOW_CFG_TYPES			(GENMASK(15, 6) | \
-+						 GENMASK(24, 21) | BIT(31))
- 
- #define MTK_PPE_IP_PROTO_CHK			0x208
- #define MTK_PPE_IP_PROTO_CHK_IPV4		GENMASK(15, 0)
-@@ -142,6 +145,26 @@ enum {
- #define MTK_PPE_CACHE_CTL_REQ			BIT(8)
- #define MTK_PPE_CACHE_CTL_CLEAR			BIT(9)
- #define MTK_PPE_CACHE_CTL_CMD			GENMASK(13, 12)
-+#define MTK_PPE_CACHE_CTL_DATA_SEL		GENMASK(19, 18)
-+
-+#define MTK_PPE_CACHE_CMD_WRITE			3
-+
-+#define MTK_PPE_CACHE_LINE_RW			0x328
-+#define MTK_PPE_CACHE_LINE_RW_LINE		GENMASK(15, 0)
-+#define MTK_PPE_CACHE_LINE_RW_OFFSET		GENMASK(23, 16)
-+
-+#define MTK_PPE_CACHE_LINE_OFFSET_TAG		0x1f
-+
-+#define MTK_PPE_CACHE_WDATA			0x32c
-+#define MTK_PPE_CACHE_WDATA_TAG			GENMASK(15, 0)
-+#define MTK_PPE_CACHE_WDATA_STATE		GENMASK(17, 16)
-+
-+enum {
-+	MTK_PPE_CACHE_STATE_INVALID,
-+	MTK_PPE_CACHE_STATE_VALID,
-+	MTK_PPE_CACHE_STATE_DIRTY,
-+	MTK_PPE_CACHE_STATE_LOCK,
-+};
- 
- #define MTK_PPE_MIB_CFG				0x334
- #define MTK_PPE_MIB_CFG_EN			BIT(0)
-@@ -171,4 +194,7 @@ enum {
- 
- #define MTK_PPE_SBW_CTRL			0x374
- 
-+#define MTK_PPE_CACHE_DBG			0x390
-+#define MTK_PPE_CACHE_DBG_BUSY			GENMASK(3, 0)
-+
- #endif
+2. Reserved memory. The stock Motorola memory map differs from
+   camano.dtsi in three places:
+     - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
+     - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
+     - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
+       camano.dtsi
+   I override adsp_mem from the board file and that works, so nothing
+   needs to change for me. I mention it because these three look like
+   vendor choices rather than SoC properties.
 
--- 
-2.53.0
-
-
+The test setup and this report were prepared with the help of an AI
+coding assistant (Claude); the results are from the device.
 
