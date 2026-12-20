@@ -2,62 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81883606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 15:24:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6A0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 15:25:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aXIvDyx7;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=VBbBP5if
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ptHGdOtS;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TriOyPpNg15wGGjaiEFF+YnSdMpm49haIOe5D75ytNE=; b=aXIvDyx7gH2tPp
-	gVd2BHm9aFA3VXogw/Revf+Eqzm+3ut4qnTyncG8ud5kvCELirqpzULJsMAPS35M65TxQl6nYpVfh
-	c5o0IC8cbia87o3L80Na2mCGJFm+1EN22jzb0sG6cJ//++hFx/b9nxEpFZZ2nGcLjtASQWCLO11se
-	4ZCkSj6VqSsIyadxgstjUlX458igqmtaYs+t9Fn/z3IdqevpjGIbLCltEmlCxRctorvVhH/L0mbQT
-	umf8Kra/JTiKhRQrRO6ujW8NBc4Y1gD9C0bDrfQbM/TWqqrsHsxFQFRsOOn6ISIYvEhJ2ofszM8Xd
-	SZagjJn4G36m/t43uDsQ==;
+	List-Owner; bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=; b=ptHGdOtSNYiL3h
+	QBWhkT6EMx2nUMKQSs2nnw9O6b4jcNHN36G1CRXWCQaw5T665RMYPCOrulZSX5ICdwQq00YWBgsRi
+	/YXcFxLvGhpSPZ6Ydw/bCJk4UDLkqkCR08FrZZjYjSii8CiIRKqUgEDSX0Wwlyz1exrUu7j1SzIwv
+	9DDCY3A0IMsUMAiA1HNo3/8eIWOr+UgTda5xieI6/GYjLuYbcOKE8abKO9NwWYFRkdnW1N1pkF+0u
+	7HD2txmifEHQvwtgyvT5qBMDchhKjYry3FK+0AaD9L9o/eScPwuBAVB7oI172KNzITrB6j0kQXR19
+	aiN+wGNvJwgwOSye6wJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIlx-00000006RMZ-1ehk;
-	Sun, 20 Dec 2026 15:24:29 +0000
-Received: from mail-244116.protonmail.ch ([109.224.244.116])
+	id 1xfImY-00000006RV9-2pip;
+	Sun, 20 Dec 2026 15:25:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfIlt-00000006RLA-3sbL
+	id 1xfImX-00000006RUH-06RS
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 15:24:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797780262; x=1798039462;
-	bh=TriOyPpNg15wGGjaiEFF+YnSdMpm49haIOe5D75ytNE=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=VBbBP5ifZwy/KLKFenst5QsUdl4114EXSHC6u3C7fUZVZnrvIYZXqaN1vm6WteOFg
-	 fz1B1z3bFuO4zyUR0GpgFNe3OUhSjb0hqQ+F6HVT90XLSxGCZ3GM1yQXDKEcbpsIXd
-	 26vN5C7zGC3/eP4PJ0R6oucJTSoo1D/CowwvafI6Oil66kKL/XH2Yqan+HiWeDY/xE
-	 AKVLSNMiGgRS+IP6tuKojvV4BlQ5ARrc+pJBotsOGkM1higjMJJUWLvQmlAXrhSBFM
-	 3iEr6ZIfOIU6dGV+G83pb/WVev/EPgJlHRQ9khXmWo3Y35ApYaxaLMfhAMyojzv3pR
-	 j0pREi42xbjiw==
-Date: Sun, 20 Dec 2026 15:24:14 +0000
-To: Jonathan Cameron <jic23@kernel.org>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org>, David Lechner <dlechner@baylibre.com>, =?utf-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 3/4] iio: adc: mt6577_auxadc: convert driver to modern APIs
-Message-ID: <Biipqfs19eKDlLpQe4s04uCltEVR0mt8w7GH4qoFKiE_2dGoxUWCcOPgPgyD_JKYcphoReUy97Prla6bsQHjrHZmgw0Oy8gsOt27Z-gqDbg=@protonmail.com>
-In-Reply-To: <20261220151525.30f92d68@jic23-hlaptop>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com> <20261219-6768-adc-v1-3-6f05e5eb6d37@protonmail.com> <20261220151525.30f92d68@jic23-hlaptop>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: ee7bee1ded15fb135bd093757a4c72a67f099191
+	Sun, 20 Dec 2026 15:25:05 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 70B344063B;
+	Sun, 20 Dec 2026 15:25:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3581F000DB;
+	Sun, 20 Dec 2026 15:25:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797780303;
+	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Su2Ss+pmPXVd8sC5N7CStebHSV2BdQBcmrlCFFGUaaUleYT114U0NsxNsTPEAUmbr
+	 AfsiLTntsjvnV7k8IkZHeqdsEq6C6Py1UG15jFZVoT+EohIlMQIMBJ+fdVTANLZhFv
+	 jFnEjO17DPLVYdOA2aeWhO5OJJFSEVmRw1sc7Z6cPnsFZDJZB0BI08HXDk4wEHUuxd
+	 4ePZQGQpjvrV5IcZhRgdjqFeM8pALe9k0sJpVU2QfNc6xqM3g90qupy5nRh0uDjh7U
+	 uczIrWRFAtazydMFjGMNlEk7Xv2VJmfbWdQV7LQ6wQ763OUi7B4+/if0jEROpdh2VC
+	 1neTZXw19LJGA==
+Date: Sun, 20 Dec 2026 07:25:01 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
+Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, linux@armlinux.org.uk, ast@kernel.org,
+ daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+ sdf@fomichev.me, linux-kernel@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org,
+ bcm-kernel-feedback-list@broadcom.com, bpf@vger.kernel.org,
+ horms@kernel.org, florian.fainelli@broadcom.com, quic_abchauha@quicinc.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com
+Subject: Re: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to
+ build system
+Message-ID: <20261220072501.2933696a@kernel.org>
+In-Reply-To: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
+	<20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_072426_126535_03185E26 
-X-CRM114-Status: GOOD (  13.20  )
-X-Spam-Score: -3.6 (---)
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -68,46 +77,19 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jonathan,
+On Thu, 17 Dec 2026 17:56:00 -0800 Jitendra Vegiraju wrote:
+> +config DWMAC_BRCM
 
-On Sunday, December 20th, 2026 at 5:15 PM, Jonathan Cameron <jic23@kernel.o=
-rg> wrote:
-
-> On Sat, 19 Dec 2026 17:04:59 +0200
-> Roman Vivchar via B4 Relay <devnull+rva333.protonmail.com@kernel.org> wro=
-te:
->=20
-> > From: Roman Vivchar <rva333@protonmail.com>
-> >
-> > This driver already partially uses devm_* APIs, except the mutex, which
-> > is initialized with mutex_init() and never destroyed. Replace it with
-> > devm_mutex_init for additional debugging features. Also replace manual
-> > locking with guard() macro to get rid of goto and return error in-place=
-.
-> > Finally, replace &pdev->dev boilerplate with local 'dev' variable.
-> >
-> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
->=20
-> There seem to be several different types of change in here.
-> Generally for that we would break them up into individual patches with
-> one per type of change.
->
-> Here that would be one for the guard() usage + refactoring that enables
-> and one for the local variable dev.  Fine to role the devm_mutex_init()
-> into that second one to reduce churn.
-
-This driver looks pretty small to split refactoring. If you prefer
-separate patches anyway, I'll split this into (1) guard() and
-(2) devm_mutex_init() + dev variable.
-
-Best regards,
-Roman
+We are wrapping up the 7.5 release, I'd prefer not to add new kconfig
+symbols this late. Please repost in the second week of Jan (once
+net-next reopens)
+-- 
+pw-bot: defer
 
