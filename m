@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91F45606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 10:01:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D597606A6BC
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 10:01:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hx1hYmzF;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=OTpdwpFv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dmm+9OXx;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=ikaXOrHP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RQsBvSMMUaxucq6pIQbLRHL1qz+eLjkRzzMXuCMy8mw=; b=hx1hYmzFvllybEtcGcmEpAUP7Z
-	QEEH8wPsd5c9GF78DQwLuMqJ8cXysmT1txrhGrk85NjpcdYiRnsQjR0qt/zDkFpHSei2h5xcpcyCB
-	IXl3PZTyEnasMyhjR541W+CRl/OyfHLQ2g6oEwylffWBu0Slp73+Thi0AUR3mby2GCZiczwec/LAy
-	m6rE96Pu+gUSr2Wr/JmESiW5cfAuNeC26bfeMXlX7WK6C78jsetOVzPx66zBqEWu+B0WYzoKP7dFk
-	IMoF6CZ9eh1LZxYFLd8xRIYizsf1BWSG1UEtqoB/5gyGrvak5CMGbwtJu3R1EKinm5cwkVg9Zi0j/
-	u+DZS+Nw==;
+	bh=vaIgBFOUMGdGvqmep+rZ9/xoYXpRX24Chkvj/9g41Mc=; b=dmm+9OXx8mgGfodowA5s5fhdAM
+	knc2tJafT4m1Wunu6PO9pFs9epVAaV71zpCXjW+x3vtOHN3ovltGcfSjoQGq20c75jBt3d0/27Lu/
+	2bsH5VLKgWT+FBVvT5EtyWAqEO61t1iPaaHgYjfz9m223zHb+BBxkmuibmHWIKLKIyyBNWA90cgCH
+	onyc3fScERSGB8G8jU2tHGz4XmemQ2T5yGmmIaSCGuOKCnMHKFubdVzqzAWjBkxSwZ/Zz1m3VloU4
+	mBXXp5PiLIRGPRVEcqTe5GUerLrIJJ0yCVLj5eLNzSYOfH9cYl91NwIKuJ2jl/AduUnCKuI5KVRL1
+	e/QoR5RQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDit-00000005yZO-0L8g;
-	Sun, 20 Dec 2026 10:00:59 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xfDir-00000005yV0-0nuY;
+	Sun, 20 Dec 2026 10:00:57 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDil-00000005yQ1-1rd3;
-	Sun, 20 Dec 2026 10:00:52 +0000
-X-UUID: 3b6c47ecfc5c11f1a36277631523a8d6-20261220
+	id 1xfDie-00000005yLf-1uiX;
+	Sun, 20 Dec 2026 10:00:46 +0000
+X-UUID: 375f8b32fc5c11f1a170bf5142e12a73-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=RQsBvSMMUaxucq6pIQbLRHL1qz+eLjkRzzMXuCMy8mw=;
-	b=OTpdwpFvF4d9QM3sWAxLbJM8FZSAW5+nkbRbLR+KW15X9Galiu6texLDwnxSRDXjqQZe25Q4vkZtdsWz48QkR9LXzeP0WVb0ZXsKznEXdXJXnlp94MG7J+QJb6ff9Dd8wZANbx9chuuisBRye4xFRHZaS6H8nE5aQ4U+ZowlssA=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=vaIgBFOUMGdGvqmep+rZ9/xoYXpRX24Chkvj/9g41Mc=;
+	b=ikaXOrHPuXUpYGI7OKmZou+GpsWaxxYUZcHNEosyCDmTf0jOgRAXRlGh32SMKQxNLEG6jdxdaZbpw/bV7UGTxCPMkVvDuJrHlFbQqQlMQS/f/jjmSMC1FTGuENMRkrqzlgmIl8aicc0LG+YqqSJ5EPX5Be3wNRpOO/x35rZv0yA=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:22b21f1a-c6ea-4655-aa9c-b44f419e9497,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-30
-X-CID-META: VersionHash:d36851b,CLOUDID:7f162b22-bdbe-4947-90a2-b6d10ffcbddc,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:90ce23b5-1071-4210-9d8a-573867242a25,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:-50
+X-CID-META: VersionHash:d36851b,CLOUDID:41de9e5d-015b-4567-a751-877975c3a545,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
 	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,18 +44,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 3b6c47ecfc5c11f1a36277631523a8d6-20261220
-Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw01.mediatek.com
+X-UUID: 375f8b32fc5c11f1a170bf5142e12a73-20261220
+Received: from mtkmbs10n1.mediatek.inc [(172.21.101.34)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 858269887; Sun, 20 Dec 2026 03:00:48 -0700
+	with ESMTP id 1309529660; Sun, 20 Dec 2026 03:00:42 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ mtkmbs13n1.mediatek.inc (172.21.101.193) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:46 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:39 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:44 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:37 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -78,9 +78,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 08/34] media: mediatek: vcodec: validate HEVC SPS geometry
-Date: Sun, 20 Dec 2026 18:00:02 +0800
-Message-ID: <20261220100028.2627682-9-kyrie.wu@mediatek.com>
+Subject: [PATCH 04/34] media: mediatek: vcodec: validate CAPTURE plane capacities
+Date: Sun, 20 Dec 2026 17:59:58 +0800
+Message-ID: <20261220100028.2627682-5-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -90,8 +90,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_020051_492769_A676E570 
-X-CRM114-Status: GOOD (  10.25  )
+X-CRM114-CacheID: sfid-20261220_020044_747857_FEFB3F9C 
+X-CRM114-Status: GOOD (  12.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,37 +111,53 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The HEVC decoder copies SPS dimensions into its firmware parameters
-without checking them against the configured CAPTURE geometry. Zero or
-oversized dimensions can therefore reach LAT buffer setup and firmware
-submission with an incompatible CAPTURE layout.
+The decoder builds CAPTURE descriptors from the current queue format
+and sizeimage without checking the buffer's original plane count and
+capacity again. Request control processing can update the CAPTURE layout
+after buffer preparation, leaving those allocation-time checks stale.
 
-Reject zero SPS widths and heights and dimensions exceeding picinfo.buf_w
-or picinfo.buf_h immediately after obtaining the SPS control. Perform the
-check before copying parameters or setting up the LAT buffers so failures
-use the existing LAT-buffer return path without starting the firmware.
+Revalidate the plane count and the bytes available after each data
+offset before constructing the descriptor. Reject an offset beyond the
+plane length, then compare sizeimage against the remaining capacity by
+subtraction to avoid overflowing an offset-plus-size calculation.
 
-Preserve valid SPS parameters and existing CAPTURE addresses and offsets.
+Leave the existing virtual addresses, DMA addresses and descriptor-size
+assignments unchanged for valid buffers.
 
-Fixes: 2674486aac7d ("media: mediatek: vcodec: support stateless hevc decoder")
+Fixes: 8cdc3794b2e3 ("media: mtk-vcodec: vdec: support stateless API")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c     | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../vcodec/decoder/mtk_vcodec_dec_stateless.c        | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
-index 015d9c080cec..7b302ef8ffbd 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
-@@ -607,6 +607,10 @@ static int vdec_hevc_slice_fill_decode_parameters(struct vdec_hevc_slice_inst *i
- 	sps = vdec_hevc_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_HEVC_SPS);
- 	if (IS_ERR(sps))
- 		return PTR_ERR(sps);
-+	if (!sps->pic_width_in_luma_samples || !sps->pic_height_in_luma_samples ||
-+	    sps->pic_width_in_luma_samples > inst->ctx->picinfo.buf_w ||
-+	    sps->pic_height_in_luma_samples > inst->ctx->picinfo.buf_h)
-+		return -EINVAL;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+index d893036fd974..da205fc8d338 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_stateless.c
+@@ -276,6 +276,8 @@ static struct vdec_fb *vdec_get_cap_buffer(struct mtk_vcodec_dec_ctx *ctx)
+ 	struct vb2_v4l2_buffer *vb2_v4l2;
+ 	struct vb2_buffer *dst_buf;
+ 	struct vdec_fb *pfb;
++	struct mtk_q_data *q_data = &ctx->q_data[MTK_Q_DATA_DST];
++	unsigned int i;
  
- 	pps = vdec_hevc_get_ctrl_ptr(inst->ctx, V4L2_CID_STATELESS_HEVC_PPS);
- 	if (IS_ERR(pps))
+ 	vb2_v4l2 = v4l2_m2m_next_dst_buf(ctx->m2m_ctx);
+ 	if (!vb2_v4l2) {
+@@ -284,6 +286,16 @@ static struct vdec_fb *vdec_get_cap_buffer(struct mtk_vcodec_dec_ctx *ctx)
+ 	}
+ 
+ 	dst_buf = &vb2_v4l2->vb2_buf;
++	if (dst_buf->num_planes != q_data->fmt->num_planes)
++		return NULL;
++	for (i = 0; i < dst_buf->num_planes; i++) {
++		if (dst_buf->planes[i].data_offset > vb2_plane_size(dst_buf, i) ||
++		    q_data->sizeimage[i] > vb2_plane_size(dst_buf, i) -
++					 dst_buf->planes[i].data_offset) {
++			mtk_v4l2_vdec_err(ctx, "CAPTURE plane %u is too small", i);
++			return NULL;
++		}
++	}
+ 	framebuf = container_of(vb2_v4l2, struct mtk_video_dec_buf, m2m_buf.vb);
+ 
+ 	pfb = &framebuf->frame_buffer;
 
