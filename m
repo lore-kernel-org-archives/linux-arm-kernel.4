@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8021606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 12:23:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ACCD606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 12:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YqLusgH1;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=l7oeTiib
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=teFKh2oe;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D9WSVLo2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cjw3DkXfVzJuxmzcy+Yws1ANgBsTly0rqcn2ue78J58=; b=YqLusgH1HQ/FmL
-	uhuTYFfFRFHioc8rV6ZKGHSknzWWrRtPp6B62INfymL/Osnti3Ox6HNQHtNG4Rl3Jsiint/U+P8D/
-	mIbhVCvOndnsLZD1cyt/HMOHb9qTyA/erPHVUR2IscklGBtUsSDBGNDJ9TrDvmpmPhmK8qBAKrKyf
-	WRsHfQKWQMpjxafWbgIw4EFg2zCfyRzcxuEql/K04DKyZeodOsZxqyzGdMzDuhY8d6aVZ18Tfv2BP
-	i4iWbnJlXe441kAcnzq3fuLWBoK/EA54nquj1p7Ud0J9MJwSeqIY5tgqIpp7Chv+3jV/Dl0BUBwE2
-	ze/DlqEjC4e6nm6UYkvA==;
+	List-Owner; bh=iKqU7uB32S1PWv1Q4NVoDvvEhOjGeqXAvHVPGx8IDYQ=; b=teFKh2oejgGp06
+	eO01j0x1H/x+MgiwpKJNwKm+mAMeT2GP3I8WfU7iGMr9nJDcwLMgWe3+F436nBN+aoBKeG9lH5uB6
+	xl3Ou0xdgHk3e7mRLuiPXWKSQEZWNnPFaetnaArPr7REIG3qU2l2XKGppmEAqqdqEtfAZ4hcpNii/
+	Mm/z0JbHPwW2bUTS4WY2RnGRxTPeudJmjFfZ0ER2hpxz1X4FIazvxs/SkUEYN0lAaMTVxgEL8klWj
+	zEo3SYZRWGza4EAaIZLpvohg3W/N+p/Z9y/P3HbeQHozMFL2GLeBo2G6CkohfmT+9+DK8S1BWiBoV
+	vxuj32fc7jQwCJ78SJlw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfFwX-000000069gU-0Nl7;
-	Sun, 20 Dec 2026 12:23:13 +0000
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+	id 1xfFxE-00000006AHN-0SiJ;
+	Sun, 20 Dec 2026 12:23:56 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfFwH-000000069To-422y
+	id 1xfFwW-000000069ex-0nxF
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 12:22:59 +0000
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso498268f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 04:22:57 -0800 (PST)
+	Sun, 20 Dec 2026 12:23:15 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so23214855e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 04:23:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797769376; x=1798374176; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797769390; x=1798374190; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cjw3DkXfVzJuxmzcy+Yws1ANgBsTly0rqcn2ue78J58=;
-        b=l7oeTiibY54KstzHaAu7cknoYNOig2prh6cd4RswcOz87z2S/SaNkRKP8MQPf/5G/z
-         Q2lLxgtXlHowCb4XYoeDgf+ooDJPt7Twu5sJ9g0iYWtK2Gr1B9QrRwXrVa359vEj31Ce
-         ImvSd6DpD8aSTRIJ2OAWjhjTJZekmpr3nvUZcwEPOohb+BpH2ZTu66PndvWWjxpbPtUl
-         dAm0IedltO74o0Qp6TEq97kZvbU5LqD9LpD9uBznCFgdlbm7Xf/LbH/axFndTYoOL4v7
-         OGn6N108WqSRJhOZAIrzf3oRcjVBP8DAWDkmo3GbTe/3RnkfzxyA/BR3IK0EQPvSduaH
-         c//g==
+        bh=iKqU7uB32S1PWv1Q4NVoDvvEhOjGeqXAvHVPGx8IDYQ=;
+        b=D9WSVLo2w+PjTvhsQS6R9l3M/Z5hPvBV76AcB859vIC/ElQWSJm7pBUZRZQTBY6C7Z
+         9usRljzXNJsj1WPBIRvj+nYZIEp6BubW+BW5aT+nTyTi+Z5icZ+3jubly2dpIKg1GsaV
+         34bB4ZohVL6dFTdj1v3YgrVuUzEpKv+Lgc6vhhObbUpNKDaLxy8QGVxO/+CmxzOK72v5
+         cBvgVBkz0kdyLFrbD0R9z+rPfHsrz6Anae5jWPOP1WY+25W3IUHnQCkeeii+JuN+9blJ
+         JAHZFuLYlsZ5d8SmCrGY3PigLWBI2fnX5IJMpMdd8BTu38mMkrf1xIDvFrBLfpK3je7F
+         LsEw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797769376; x=1798374176;
+        d=1e100.net; s=20260707; t=1797769390; x=1798374190;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=cjw3DkXfVzJuxmzcy+Yws1ANgBsTly0rqcn2ue78J58=;
-        b=qCEl8/woY8h2qx4XB79ivXxQsSWm8ywuie+Yjqyf3JoJaG/bvWePnPNl5Lcmmu9qq/
-         Ay4e3xYiy10nKCKxGuw+2scOckMW2PirfAcojVL5upg4SxFStny36gGIr8DegT4eYzPU
-         HtNAqM00s100LsgCkdSBaIVX24xmRXo3KdVwnlh/lt9257UU0holi39U1/Rj2VJrbOGY
-         5WsUq+y862BCi5Lsnj91yyYreZ7eccbz0PapdP6VVYQ/BfMI5miNC5mOorEFTuK3nWTc
-         ZqlKEe9gzBflLNLOF7pTu2/EuF1tXs4YX+wUpg0v+4kpX1lHzn1g8qOmcGKPOmwSScK/
-         YqXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHy18FEPOpRB5kLMWm+5L2o9xoidORlJQCeyDXitJzmHo/XEhM3E0rU7b5R3706HqNgx2BlzMbuaYDbxHHud63@lists.infradead.org
-X-Gm-Message-State: AB4q+uGynPNgQPpXRW+NZVAGcBaRv3GBFWfSW/FL04YLJrxOj1OR68si
-	nxVoML++j4H2uuooG4Dd3i3lH+huycXRJn75fWNlcTtl8x6THjwHG9lj
-X-Gm-Gg: AZFdTZfD4Jk2BToiTaResS2jyigYsJWWTMknGTp0whHOU2jL1nOl4qX61wE1iay44ns
-	8/a09zdkbhGTKzgQ0eOEvjyL4BbVdQPQq6fXE6q5eeeTSHbYmYh1bclZSyTVsBDjty8L/WtrWDo
-	T3xo1/mpYJUi6TJkFUVoRE23pwskFFV3VeRY+tC+Xt9ND81LLhptPAfHZTW1VeVW1U4yXsJpxKq
-	M0F+HxvaRyd3eDs3Ow7BPDbRr3/dyi6xYxpK/E4gjF33d/4hkNZh+hApxSFxwbMXpDqmOtPUKQR
-	kZwMs1mcZhGEIgAlowgpiUAryrXVrLz+JSkVGBIpfptF3TtohYZot+WrXjcubnNPyQfx8lfNbx4
-	J+jK0EFRIfok9VfhaQGMBidn4jTQylbV08wPDHiOMSVDEjI7OZM4TGgqtPJEq73C8tMTBwCVfUc
-	VFSJc9ajCf4xPOET0472Urh0skOsqOUen5UV/6USQSqRc26Pf9cZOa+P0wGcfvNqbA3p9BFDfAu
-	RSD3uBhBWK6I8swLUiUQcTGMIeMKdE3gsPgdglrc6kzRUNBAio8B2mIZt5H5RhIRI68/6Qs2rky
-	pwwz2eiI3ABKLP9iDy2WEX2xJgAzKbceAS3tG9lpaDiPHytEOXeHIh1+syGRPmihT/Vkm+rsHvO
-	80KyLVvqw+3pEahf1TQ==
-X-Received: by 2002:a05:6000:228a:b0:4eb:79c2:7d8c with SMTP id ffacd0b85a97d-4eef68e2481mr6981642f8f.22.1797769376096;
-        Sun, 20 Dec 2026 04:22:56 -0800 (PST)
+        bh=iKqU7uB32S1PWv1Q4NVoDvvEhOjGeqXAvHVPGx8IDYQ=;
+        b=1HLcYqPYitTudsm0CaTWwmhdKnvSdORIcTIqYvhm+L817W5MBW9fhivIYxuqLlYhBF
+         QcSXrwgd6C4Xa6IKK6im9UPg/b6qp+2qrw6BRE5CP9u8Oq24uDZjCxPzrjQzPPqbV7xk
+         Cgs0CTHUUpNEMEFSKifDGPY2LD8SS0TCl/TklekbYMuJIg8smgkhczbgPK3OUp7yDbXz
+         FC1YK/FNQtpLKK+Ztgtb/lxUsZ7pXJbTxIW2dA8qN/yUDXS1vL1DHbcJD8NRh60l9BF7
+         Xwq13j2oiXDPzoYy0/bw3x/LY/168fKqVakqXi6P8R6gYfCthiCWfXGv8XIT5onvWKyE
+         af1g==
+X-Forwarded-Encrypted: i=1; AL+hErFeUwUx4MgkFo3fRqwPnXP1r1bLoVvdPHKY8n+2HjlYesuQIa/ALdcekem4dWozNgltjMUamvDkiF1MdHa1yweg@lists.infradead.org
+X-Gm-Message-State: AB4q+uEVxi5UwdU4TkzD00SBUwWPpSrzxE4+ATjNjn6i1JWRmLZ7c3GE
+	yOj3gDKSSaQ/JQkfRHi+kLfFn95qrCsa+Hxfz1LzEVE9X/oTzbLZTDSe
+X-Gm-Gg: AZFdTZc1hukWQe6y7Ivja6Ur4ATolFnSWecBD72kJothQU+4a6XQF3eI3pkfrgbTbII
+	19OHYpwzGE5KJglDppJqJirSKjtSr+VQGTyZE1KY24AOSOSMaB7rPs+dh2XO7wmyi8kf2jJ8T0I
+	HodJFGLc1fCRJJnzJiOjpuIW3YsM3pMoN2s2Bf2soR+y8oXy5Ca6eHwanpMOKK9Szpa8qYLhwqp
+	D6dnSKAH+pLxnE5U3EHIyFS7ayUenTr9aL9pkq1PYp8sf5ovdw8VdzzmHNioULdvMNTbXwsKKRO
+	3qQZg2plbo89whVrJrM1lIHEX7NOGCtwlvy6fyG75LrpzLHTSf+U3et5H6X8UqgiUutUZYdSWhe
+	SpKTx+f/oZGgIUo33yQd/kAPRpv6DzFIEw5V9us7R6PmQHUYZ6sNYGw+bE1ujbM19l3vAMZzH29
+	pg9Z0E7f9N/LiFgChG37bKLvJJvgNF3EQSxLAYctcoCGI1Bdwja+jxQAzlV8+RXvyYW4dKlFQwj
+	e14rCvwh36bGSZpa5aYWycAQ/EFO/LQ2MDV5EYoD8e+ss2Z8CCd8EwLd4a332PGqr1Fa+bdkzeP
+	Z0WHevlcPG1tM868yMqW0FxLDK6rknzSqMeW5Veo1FT0nBEquHps8D8eykugnBYcy0h9lbtL
+X-Received: by 2002:a05:600c:e554:b0:4bd:b769:a387 with SMTP id 5b1f17b1804b1-4bdb769a4cdmr36934045e9.23.1797769390323;
+        Sun, 20 Dec 2026 04:23:10 -0800 (PST)
 Received: from [192.168.100.235] ([154.182.98.151])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.22.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee19e0354sm9900479f8f.41.2026.12.20.04.23.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 04:22:55 -0800 (PST)
+        Sun, 20 Dec 2026 04:23:09 -0800 (PST)
 From: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
-Date: Sun, 20 Dec 2026 14:21:19 +0200
-Subject: [PATCH v7 05/10] iio: adc: at91_adc: convert to
- device_property_*() APIs
+Date: Sun, 20 Dec 2026 14:21:23 +0200
+Subject: [PATCH v7 09/10] iio: adc: at91_adc: use HZ_PER_KHZ instead of raw
+ 1000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261220-at91-adc-v7-v7-5-9ef936d4e3d9@gmail.com>
+Message-Id: <20261220-at91-adc-v7-v7-9-9ef936d4e3d9@gmail.com>
 References: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
 In-Reply-To: <20261220-at91-adc-v7-v7-0-9ef936d4e3d9@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>, 
@@ -95,18 +94,20 @@ To: Jonathan Cameron <jic23@kernel.org>,
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
  Maxime Ripard <mripard@kernel.org>
 Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Joshua Crofts <crofts@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@intel.com>, 
  Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=4925;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797769358; l=1090;
  i=abdelnasserhussein11@gmail.com; s=20261130; h=from:subject:message-id;
- bh=5T06OshPp3qTdGNm+0WVAh6IIdnWn+L5vSweLS/lgAI=;
- b=G9J7UsamTQ0Wvc1SnsCPcCyM4ljYBjRUMgd0YAH+JYzGbOtX1fWOjsah8NPq05Yd9o+3MoRQC
- 2/TUVrlOzbIAsSH3hrQGcFhC9jqPYc0/wOiShSEwhRVuM7Y+2Kj7u6i
+ bh=RSf13n7h//IXAi2xar+JuCaPuGBod/hLXNjgr49ZLxE=;
+ b=eZ+t+i6EainP2va/PBkHkDu0tAjCAdPDwhnykFt4H+JAbSKQOqdll10BOGdLH1O7ixjDfYIko
+ mSQXuLDVRBvDn6N57e4y+z5fH302katZ0Ki6Al1vauAPoNZ66e8p0NA
 X-Developer-Key: i=abdelnasserhussein11@gmail.com; a=ed25519;
  pk=Dmo6Edgd8J/+KWpQVKEL2K7SRVNAVmPL14Bhmt3tWrY=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_042258_042697_8F4ABDC9 
-X-CRM114-Status: GOOD (  17.62  )
+X-CRM114-CacheID: sfid-20261220_042312_351858_C0501554 
+X-CRM114-Status: GOOD (  12.09  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,139 +127,37 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the OF-specific of_property_read_bool() and of_property_read_u32()
-calls in at91_adc_probe() and at91_adc_probe_dt_ts() with the
-firmware-agnostic device_property_read_bool() and
-device_property_read_u32() equivalents, so that the driver does not
-depend on device_node based property accessors.
+Convert adc_clk to kHz with HZ_PER_KHZ instead of the open-coded
+divisor in at91_adc_probe().
 
-Rename at91_adc_probe_dt_ts() to at91_adc_probe_ts() since it no longer
-takes a device_node, report the actual property-read error along with
-the property name instead of a hard-coded -EINVAL, and use the local
-struct device pointer for the property accessors.
-
-The atmel,adc-use-res string property is converted separately.
-
+Reviewed-by: Joshua Crofts <crofts@kernel.org>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Abdelnasser Hussein <abdelnasserhussein11@gmail.com>
 ---
- drivers/iio/adc/at91_adc.c | 58 ++++++++++++++++++++++++++++++----------------
- 1 file changed, 38 insertions(+), 20 deletions(-)
+ drivers/iio/adc/at91_adc.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/iio/adc/at91_adc.c b/drivers/iio/adc/at91_adc.c
-index b6a665a1a29d..f69ec5653546 100644
+index 84b985c18d27..8751de76c339 100644
 --- a/drivers/iio/adc/at91_adc.c
 +++ b/drivers/iio/adc/at91_adc.c
-@@ -791,13 +791,14 @@ static u32 calc_startup_ticks_9x5(u32 startup_time, u32 adc_clk_khz)
- 	return ticks;
- }
+@@ -20,6 +20,7 @@
+ #include <linux/property.h>
+ #include <linux/sched.h>
+ #include <linux/slab.h>
++#include <linux/units.h>
+ #include <linux/wait.h>
  
--static int at91_adc_probe_dt_ts(struct device_node *node,
--	struct at91_adc_state *st, struct device *dev)
-+static int at91_adc_probe_ts(struct device *dev, struct at91_adc_state *st)
- {
-+	const char *propname;
- 	int ret;
- 	u32 prop;
+ #include <linux/iio/iio.h>
+@@ -1108,7 +1109,7 @@ static int at91_adc_probe(struct platform_device *pdev)
+ 	 */
+ 	mstrclk = clk_get_rate(st->clk);
+ 	adc_clk = clk_get_rate(st->adc_clk);
+-	adc_clk_khz = adc_clk / 1000;
++	adc_clk_khz = adc_clk / HZ_PER_KHZ;
  
--	ret = of_property_read_u32(node, "atmel,adc-ts-wires", &prop);
-+	propname = "atmel,adc-ts-wires";
-+	ret = device_property_read_u32(dev, propname, &prop);
- 	if (ret) {
- 		dev_info(dev, "ADC Touch screen is disabled.\n");
- 		return 0;
-@@ -815,15 +816,21 @@ static int at91_adc_probe_dt_ts(struct device_node *node,
- 
- 	if (!st->caps->has_tsmr)
- 		return 0;
-+
- 	prop = 0;
--	of_property_read_u32(node, "atmel,adc-ts-pressure-threshold", &prop);
-+	propname = "atmel,adc-ts-pressure-threshold";
-+	ret = device_property_read_u32(dev, propname, &prop);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to read %s property.\n", propname);
-+
- 	st->ts_pressure_threshold = prop;
--	if (st->ts_pressure_threshold) {
--		return 0;
--	} else {
-+	if (!st->ts_pressure_threshold) {
- 		dev_err(dev, "Invalid pressure threshold for the touchscreen\n");
- 		return -EINVAL;
- 	}
-+
-+	return 0;
- }
- 
- static const struct iio_info at91_adc_info = {
-@@ -992,6 +999,8 @@ static int at91_adc_probe(struct platform_device *pdev)
- {
- 	unsigned int prsc, mstrclk, ticks, adc_clk, adc_clk_khz, shtim;
- 	struct device_node *node = pdev->dev.of_node;
-+	struct device *dev = &pdev->dev;
-+	const char *propname;
- 	int ret;
- 	struct iio_dev *idev;
- 	struct at91_adc_state *st;
-@@ -1008,27 +1017,36 @@ static int at91_adc_probe(struct platform_device *pdev)
- 	if (!st->caps)
- 		return -ENODATA;
- 
--	st->use_external = of_property_read_bool(node, "atmel,adc-use-external-triggers");
-+	propname = "atmel,adc-use-external-triggers";
-+	st->use_external = device_property_read_bool(dev, propname);
- 
--	if (of_property_read_u32(node, "atmel,adc-channels-used", &prop))
--		return dev_err_probe(&idev->dev, -EINVAL,
--				     "Missing adc-channels-used property in the DT.\n");
-+	propname = "atmel,adc-channels-used";
-+	ret = device_property_read_u32(dev, propname, &prop);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to read %s property.\n", propname);
- 	st->channels_mask = prop;
- 
--	st->sleep_mode = of_property_read_bool(node, "atmel,adc-sleep-mode");
-+	propname = "atmel,adc-sleep-mode";
-+	st->sleep_mode = device_property_read_bool(dev, propname);
- 
--	if (of_property_read_u32(node, "atmel,adc-startup-time", &prop))
--		return dev_err_probe(&idev->dev, -EINVAL,
--				     "Missing adc-startup-time property in the DT.\n");
-+	propname = "atmel,adc-startup-time";
-+	ret = device_property_read_u32(dev, propname, &prop);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to read %s property.\n", propname);
- 	st->startup_time = prop;
- 
- 	prop = 0;
--	of_property_read_u32(node, "atmel,adc-sample-hold-time", &prop);
-+	propname = "atmel,adc-sample-hold-time";
-+	device_property_read_u32(dev, propname, &prop);
- 	st->sample_hold_time = prop;
- 
--	if (of_property_read_u32(node, "atmel,adc-vref", &prop))
--		return dev_err_probe(&idev->dev, -EINVAL,
--				     "Missing adc-vref property in the DT.\n");
-+	propname = "atmel,adc-vref";
-+	ret = device_property_read_u32(dev, propname, &prop);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to read %s property.\n", propname);
- 	st->vref_mv = prop;
- 
- 	st->res = st->caps->high_res_bits;
-@@ -1044,7 +1062,7 @@ static int at91_adc_probe(struct platform_device *pdev)
- 
- 	/* Check if touchscreen is supported. */
- 	if (st->caps->has_ts) {
--		ret = at91_adc_probe_dt_ts(node, st, &idev->dev);
-+		ret = at91_adc_probe_ts(dev, st);
- 		if (ret)
- 			return ret;
- 	}
+ 	dev_dbg(dev, "Master clock is set as: %d Hz, adc_clk should set as: %d Hz\n",
+ 		mstrclk, adc_clk);
 
 -- 
 2.56.1
