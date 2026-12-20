@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71459606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 10:03:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64573606A68C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 10:03:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XvqxyF/u;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=oiYktYbg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pA37bFVd;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SGbuJQXQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nW6k3L9F3dbnQJnvqWZf5M0+kSruS9nLpMex3O+Umco=; b=XvqxyF/umfXLkvJmOJftbOjl1K
-	BwV9MoKHTiKSd5WZ3mEJO3NZosAkb765bnoU9/Cor11q4c5Uem7+irookQ7XR+2c2ZyUAFE4t+pbI
-	hP5LLbC1GbltOu6fgRqK3nEqALR55GT/PHXLob9kPjB0hR8H5qvL162oWGOKO9kylxlncvHpOEl7V
-	nRhWRa5qG84QTjtqS/8YAV6fpHrGeV0nonubABeGXLfToZgwYFlDD7PnGnZyCgRW5yb7K/gwhUglx
-	gmBnYaktqMXobnlss8OUGRCLTVlY+JpiR/A/BJAPFZQNFWPbWSlkJviT9cGf55931Za5OgLmZ0HU2
-	QcKOEECg==;
+	bh=aNRs1abPKEHy4duqiJtP1S7GO6WaiQXqhKSsULBHBJg=; b=pA37bFVdVy8c6dAaP/z2TFz0Xu
+	PpFXNxfItpONl4cSho7ZU34Dr5UcxXP7xoSpJUcaSFUBUmxeKlplGEez28f9goF5nx0g3pZY5kzdl
+	MoO2jk8dtItbxhiL3ftI8dKGiBCKvHm5cvYy5crMZv0wRcspY1FASveO734glJFCTfjv8PJfMa2Bx
+	7mg+bNpIVPiu7MhcjS+lQzP96KU25DVIdBMo/j0iyUGwp0pWbnU6Rbcxy3mPBLuyoWDIVR5hOmcOb
+	TrJUnSfcU/vmaDehPFy373db5aNYmzBMVf90wIPD70QaprhQ7Ec2eIpnfXtMrjnx8b78eQYwLMthF
+	FtnjAB5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDkn-000000060ZN-17bn;
-	Sun, 20 Dec 2026 10:02:57 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xfDl5-000000060nn-15u9;
+	Sun, 20 Dec 2026 10:03:15 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDjH-00000005zCs-2oRE;
-	Sun, 20 Dec 2026 10:01:33 +0000
-X-UUID: 4cfa47fcfc5c11f1a170bf5142e12a73-20261220
+	id 1xfDjL-00000005zGv-1zSu;
+	Sun, 20 Dec 2026 10:01:36 +0000
+X-UUID: 51543b14fc5c11f1a36277631523a8d6-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=nW6k3L9F3dbnQJnvqWZf5M0+kSruS9nLpMex3O+Umco=;
-	b=oiYktYbgz4l8e+gZUTQSAz7a4qnqo/XNjzipFgCoeZcadc+nKW34tafB7IG3OZauVmiPE+wX7HRA3qZLL1Kw9Enq/SODNQqwuoSOfHJ0KezeExA+Ok4Uqax/rTAYyR3q60oXLteCiq3TIppAyZyKVGAGzN0uWyb00TgKeMAqic0=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=aNRs1abPKEHy4duqiJtP1S7GO6WaiQXqhKSsULBHBJg=;
+	b=SGbuJQXQwlulVL8b86/VRFDy37H4lbZmr3MsCRWzQWIFyMlKBcqAX/lRwE9H67ldOAwpp5lWLn+TlnJY/2uHvq0xWvois3RfuLXuB580nkRs9QND72/NH/1+IW4PdFJyNKztW+fnScwEpAT6+y+gSQw6rGmt86LoWtm7TusnEWQ=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:a04987ef-d694-4791-8c36-dc91f3757bb2,IP:0,U
-	RL:0,TC:0,Content:0,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:d36851b,CLOUDID:99df9e5d-015b-4567-a751-877975c3a545,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:34f9d122-530a-4089-9d27-72474b2b3c86,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:35f1aa54-9102-4070-9a67-1b2d072c6e82,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
-	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 4cfa47fcfc5c11f1a170bf5142e12a73-20261220
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
+X-UUID: 51543b14fc5c11f1a36277631523a8d6-20261220
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw01.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1883111507; Sun, 20 Dec 2026 03:01:18 -0700
+	with ESMTP id 1605844101; Sun, 20 Dec 2026 03:01:25 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ MTKMBS14N1.mediatek.inc (172.21.101.75) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:01:17 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:01:22 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:15 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:01:21 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -78,9 +78,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 26/34] media: mediatek: vcodec: finalize VCP receive state safely
-Date: Sun, 20 Dec 2026 18:00:20 +0800
-Message-ID: <20261220100028.2627682-27-kyrie.wu@mediatek.com>
+Subject: [PATCH 29/34] media: mediatek: vcodec: size debugfs output while holding its lock
+Date: Sun, 20 Dec 2026 18:00:23 +0800
+Message-ID: <20261220100028.2627682-30-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -90,8 +90,8 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_020123_752315_78AB03F3 
-X-CRM114-Status: GOOD (  18.87  )
+X-CRM114-CacheID: sfid-20261220_020127_568216_A5A9B7A5 
+X-CRM114-Status: GOOD (  11.65  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,237 +111,61 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Keep the VCP provider, receive task, mailbox callback and notifier alive
-across decoder runtime close. Unregister codec handlers and release the
-runtime feature, then register the feature again on reopen without
-recreating synchronization objects or the task.
+Snapshot the instance count and allocate debugfs output while holding the
+mutex used by instance writers and command updates. Otherwise a newly
+opened instance can grow the traversal after the buffer was sized.
 
-At final teardown, unregister mailbox and notifier callbacks, join the
-receive task, recycle queued message nodes, clear descriptors and release
-the provider. Preserve the existing initialization-failure unwind.
-Initialize descriptor locks and wait queues before mailbox registration.
+Hold the mutex through command parsing and traversal, and unlock on both
+allocation failure and the shared output path, including help output.
 
-Validate the received header and payload length and copy only the declared
-payload into a cleared message node, preserving shorter valid mailbox
-messages without retaining stale bytes.
-
+Fixes: 07b7e505ff13 ("media: mediatek: vcodec: Get each context resolution information")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../vcodec/common/mtk_vcodec_fw_vcp.c         | 123 +++++++++++-------
- 1 file changed, 79 insertions(+), 44 deletions(-)
+ .../mediatek/vcodec/common/mtk_vcodec_dbgfs.c      | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c
-index 2e1de4cc56d4..0e46277a3681 100644
---- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c
-+++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_fw_vcp.c
-@@ -82,7 +82,7 @@ static int mtk_vcodec_vcp_ipi_register(struct mtk_vcp *vcp, u32 ipi_id, vcp_ipi_
- 	if (!vcp)
- 		return -EPROBE_DEFER;
+diff --git a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
+index 77f1f5eecf86..18697a8eeb6c 100644
+--- a/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
++++ b/drivers/media/platform/mediatek/vcodec/common/mtk_vcodec_dbgfs.c
+@@ -109,13 +109,18 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
+ 	struct mtk_vcodec_dbgfs *dbgfs = &vcodec_dev->dbgfs;
+ 	struct mtk_vcodec_dbgfs_inst *dbgfs_inst;
+ 	struct mtk_vcodec_dec_ctx *ctx;
+-	int total_len = 200 * (dbgfs->inst_count == 0 ? 1 : dbgfs->inst_count);
++	int total_len;
+ 	int used_len = 0, curr_len, ret;
+ 	bool dbgfs_index[MTK_VDEC_DBGFS_MAX] = {0};
+-	char *buf = kmalloc(total_len, GFP_KERNEL);
++	char *buf;
  
--	if (WARN_ON(!mtk_vcodec_vcp_ipi_id_valid(ipi_id)) || WARN_ON(!handler))
-+	if (WARN_ON(!mtk_vcodec_vcp_ipi_id_valid(ipi_id)))
- 		return -EINVAL;
- 
- 	mtk_vcodec_vcp_ipi_lock(vcp, ipi_id);
-@@ -170,6 +170,11 @@ static int mtk_vcodec_vcp_msg_ack_isr(unsigned int id, void *prdata, void *data,
- 	struct mtk_vcp_share_obj *obj = data;
- 	unsigned long flags;
- 
-+	if (!data || len < VCP_IPI_HEADER_SIZE ||
-+	    obj->len < sizeof(*msg) || obj->len > VCP_SHARE_BUF_SIZE ||
-+	    obj->len > len - VCP_IPI_HEADER_SIZE)
-+		return -EINVAL;
-+
- 	msg = (struct vdec_vpu_ipi_ack *)obj->share_buf;
- 
- 	if (!mtk_vcodec_vcp_ipi_id_valid(obj->id)) {
-@@ -181,7 +186,10 @@ static int mtk_vcodec_vcp_msg_ack_isr(unsigned int id, void *prdata, void *data,
- 	if (!list_empty(&msg_queue->node_list)) {
- 		msg_node = list_entry(msg_queue->node_list.next, struct mtk_vcp_msg_node, list);
- 
--		memcpy(&msg_node->ipi_data, obj, sizeof(*obj));
-+		memset(&msg_node->ipi_data, 0, sizeof(msg_node->ipi_data));
-+		msg_node->ipi_data.id = obj->id;
-+		msg_node->ipi_data.len = obj->len;
-+		memcpy(msg_node->ipi_data.share_buf, obj->share_buf, obj->len);
- 		list_move_tail(&msg_node->list, &msg_queue->msg_list);
- 		atomic_inc(&msg_queue->cnt);
- 		mtk_vcodec_vcp_msq_queue_unlock(fw, &flags);
-@@ -356,10 +364,18 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
- {
- 	struct mtk_vcp_device *vcp_device;
- 	int ret, feature_id, mem_id, mailbox_id;
--	int i;
- 
- 	if (fw->vcp->is_init_done) {
--		dev_dbg(&fw->pdev->dev, "vcp has already been initialized done.\n");
-+		vcp_device = fw->vcp->vcp_device;
-+		if (!vcp_device)
-+			return -ENODEV;
-+		if (!fw->vcp->is_register_done) {
-+			ret = vcp_device->ops->register_feature(vcp_device,
-+							       fw->vcp->feature_id);
-+			if (ret < 0)
-+				return ret;
-+			fw->vcp->is_register_done = true;
-+		}
- 		return 0;
- 	}
- 
-@@ -408,14 +424,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
- 		fw->vcp->is_register_done = true;
- 	}
- 
--	fw->vcp->is_init_done = true;
--
--	for (i = 0; i < VCP_IPI_MAX; i++)
--		mutex_init(&fw->vcp->ipi_desc[i].lock);
--	mutex_init(&fw->vcp->ipi_mutex);
--
- 	if (fw->fw_use == ENCODER) {
--		init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_ENCODER]);
- 		fw->vcp->msg_thread =
- 			kthread_run(mtk_vcodec_vcp_msg_process_thread, fw, "vcp_enc_msq_thread");
- 		if (IS_ERR(fw->vcp->msg_thread)) {
-@@ -431,11 +440,10 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
- 		dev_dbg(&fw->pdev->dev, "enc vcp init done => va: %p size:0x%x iova:%pad.\n",
- 			fw->vcp->vsi_addr, fw->vcp->vsi_size, &fw->vcp->iova_addr);
- 
-+		fw->vcp->is_init_done = true;
- 		return 0;
- 	}
- 
--	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_LAT_DECODER]);
--	init_waitqueue_head(&fw->vcp->msg_wq[VCP_IPI_CORE_DECODER]);
- 	fw->vcp->msg_thread =
- 		kthread_run(mtk_vcodec_vcp_msg_process_thread, fw, "vcp_vdec_msq_thread");
- 	if (IS_ERR(fw->vcp->msg_thread)) {
-@@ -452,6 +460,7 @@ static int mtk_vcodec_vcp_load_firmware(struct mtk_vcodec_fw *fw)
- 	dev_dbg(&fw->pdev->dev, "vdec vcp init done => va: %p size:0x%x iova:%pad.\n",
- 		fw->vcp->vsi_addr, fw->vcp->vsi_size, &fw->vcp->iova_addr);
- 
-+	fw->vcp->is_init_done = true;
- 	return 0;
- 
- err_deregister_feature:
-@@ -524,47 +533,66 @@ static int mtk_vcodec_vcp_ipi_send(struct mtk_vcodec_fw *fw, int id, void *buf,
- 	return mtk_vcodec_vcp_msg_ipi_send(fw, id, buf, len, wait);
- }
- 
--static void mtk_vcodec_vcp_release(struct mtk_vcodec_fw *fw)
-+static void mtk_vcodec_vcp_unregister_ipis(struct mtk_vcodec_fw *fw)
- {
--	struct mtk_vcp_device *vcp_device = fw->vcp->vcp_device;
--	struct device *dev = &fw->pdev->dev;
--	int ret;
-+	unsigned long id;
- 
--	if (!fw->vcp->vcp_device) {
--		dev_err(dev, "vcp device is null\n");
--		return;
--	}
--
--	if (fw->vcp->is_ipi_registered) {
--		mtk_vcp_mbox_ipc_unregister(vcp_get_ipidev(vcp_device), fw->vcp->mailbox_id);
--		fw->vcp->is_ipi_registered = false;
--	}
--
--	if (fw->vcp->msg_thread) {
--		kthread_stop(fw->vcp->msg_thread);
--		fw->vcp->msg_thread = NULL;
-+	for_each_set_bit(id, fw->registered_ipis, MTK_VCODEC_MAX_IPIS) {
-+		mtk_vcodec_vcp_ipi_register(fw->vcp, id, NULL, NULL);
-+		clear_bit(id, fw->registered_ipis);
- 	}
-+}
- 
--	if (fw->vcp->is_notify_registered) {
--		vcp_device->ops->unregister_notify(vcp_device, fw->vcp->feature_id,
--						       &fw->vcp->vcp_notify);
--		fw->vcp->is_notify_registered = false;
--	}
-+static void mtk_vcodec_vcp_runtime_release(struct mtk_vcodec_fw *fw)
-+{
-+	struct mtk_vcp_device *device = fw->vcp->vcp_device;
-+	int ret;
- 
--	if (!fw->vcp->is_register_done) {
--		fw->vcp->is_init_done = false;
--		goto put_device;
--	}
-+	mtk_vcodec_vcp_unregister_ipis(fw);
-+	if (!device || !fw->vcp->is_register_done)
-+		return;
- 
--	ret = vcp_device->ops->deregister_feature(vcp_device, fw->vcp->feature_id);
-+	ret = device->ops->deregister_feature(device, fw->vcp->feature_id);
- 	if (ret < 0)
--		dev_err(dev, "deregister feature_id(%d) fail(%d)\n", fw->vcp->feature_id, ret);
-+		dev_err(&fw->pdev->dev, "deregister feature %d failed: %d\n",
-+			fw->vcp->feature_id, ret);
- 	else
- 		fw->vcp->is_register_done = false;
-+}
- 
--	fw->vcp->is_init_done = false;
-+static void mtk_vcodec_vcp_deinit(struct mtk_vcodec_fw *fw)
-+{
-+	struct mtk_vcp *vcp = fw->vcp;
-+	struct mtk_vcp_device *device = vcp->vcp_device;
-+	unsigned long flags;
-+
-+	if (!device)
-+		return;
- 
--put_device:
-+	if (vcp->is_ipi_registered) {
-+		mtk_vcp_mbox_ipc_unregister(vcp_get_ipidev(device), vcp->mailbox_id);
-+		vcp->is_ipi_registered = false;
+-	if (!buf)
++	mutex_lock(&dbgfs->dbgfs_lock);
++	total_len = 200 * (dbgfs->inst_count == 0 ? 1 : dbgfs->inst_count);
++	buf = kmalloc(total_len, GFP_KERNEL);
++	if (!buf) {
++		mutex_unlock(&dbgfs->dbgfs_lock);
+ 		return -ENOMEM;
 +	}
-+	if (vcp->is_notify_registered) {
-+		device->ops->unregister_notify(device, vcp->feature_id, &vcp->vcp_notify);
-+		vcp->is_notify_registered = false;
-+	}
-+	if (vcp->msg_thread) {
-+		kthread_stop(vcp->msg_thread);
-+		vcp->msg_thread = NULL;
-+	}
-+
-+	spin_lock_irqsave(&vcp->msg_queue.lock, flags);
-+	list_splice_tail_init(&vcp->msg_queue.msg_list, &vcp->msg_queue.node_list);
-+	atomic_set(&vcp->msg_queue.cnt, 0);
-+	spin_unlock_irqrestore(&vcp->msg_queue.lock, flags);
-+
-+	mtk_vcodec_vcp_runtime_release(fw);
-+	vcp->is_init_done = false;
-+	vcp->vsi_addr = NULL;
-+	vcp->vsi_core_addr = NULL;
-+	vcp->iova_addr = 0;
-+	vcp->vsi_size = 0;
- 	mtk_vcodec_vcp_put_device(fw);
- }
  
-@@ -580,7 +608,9 @@ static const struct mtk_vcodec_fw_ops mtk_vcodec_vcp_msg = {
- 	.map_dm_addr = mtk_vcodec_vcp_dm_addr,
- 	.ipi_register = mtk_vcodec_vcp_set_ipi_register,
- 	.ipi_send = mtk_vcodec_vcp_ipi_send,
--	.release = mtk_vcodec_vcp_release,
-+	.release = mtk_vcodec_vcp_deinit,
-+	.runtime_release = mtk_vcodec_vcp_runtime_release,
-+	.deinit = mtk_vcodec_vcp_deinit,
- 	.get_fw_dev = mtk_vcodec_vcp_get_fw_dev,
- };
+ 	if (strstr(dbgfs->dbgfs_buf, "-help") || dbgfs->buf_size == 1) {
+ 		mtk_vdec_dbgfs_get_help(buf, &used_len, total_len);
+@@ -128,7 +133,6 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
+ 	if (strstr(dbgfs->dbgfs_buf, "-format"))
+ 		dbgfs_index[MTK_VDEC_DBGFS_FORMAT] = true;
  
-@@ -621,6 +651,11 @@ struct mtk_vcodec_fw *mtk_vcodec_fw_vcp_init(void *priv, enum mtk_vcodec_fw_use
- 	spin_lock_init(&fw->vcp->msg_queue.lock);
- 	init_waitqueue_head(&fw->vcp->msg_queue.wq);
- 	atomic_set(&fw->vcp->msg_queue.cnt, 0);
-+	mutex_init(&fw->vcp->ipi_mutex);
-+	for (i = 0; i < VCP_IPI_MAX; i++) {
-+		mutex_init(&fw->vcp->ipi_desc[i].lock);
-+		init_waitqueue_head(&fw->vcp->msg_wq[i]);
-+	}
- 	fw->vcp->pdev = plat_dev;
+-	mutex_lock(&dbgfs->dbgfs_lock);
+ 	list_for_each_entry(dbgfs_inst, &dbgfs->dbgfs_head, node) {
+ 		ctx = dbgfs_inst->vcodec_ctx;
  
- 	for (i = 0; i < VCP_MAX_MQ_NODE_CNT; i++) {
+@@ -148,8 +152,8 @@ static ssize_t mtk_vdec_dbgfs_read(struct file *filp, char __user *ubuf,
+ 		if (dbgfs_index[MTK_VDEC_DBGFS_FORMAT])
+ 			mtk_vdec_dbgfs_get_format_type(ctx, buf, &used_len, total_len);
+ 	}
+-	mutex_unlock(&dbgfs->dbgfs_lock);
+ read_buffer:
++	mutex_unlock(&dbgfs->dbgfs_lock);
+ 	ret = simple_read_from_buffer(ubuf, count, ppos, buf, used_len);
+ 	kfree(buf);
+ 	return ret;
 
