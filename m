@@ -2,71 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D6A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 19:13:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877D3606A68C
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 19:24:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=peMUknyu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UDXBvY1G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HWbvnfD0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SIlqal4S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+gByUBYOCwGlE/Xaj1i9u5QaqQpZJrdyYIH5S40tP6I=; b=peMUknyutp264Z
-	zbZny6xtbKLPUbaeQ3QLa198mhTA72A4yFvku5AnQYgxN5deJR0e7QvAn4khcGhVMXhBlZpOmjUEg
-	xnEa3P+M1mSmg9tf7l9wtK0Ik3hIOtWGuO1Fa0iYUK763kFE41LPEx6fDPBSv3Rs6JGyJf//sG0TP
-	d5YcMLF1EYcKLikFg5ZL2W9bq5W4woB8sDUT5SrzIFXYm/SgxmpNfZC88bPrsBdV7Ojzgr9ZcfYGH
-	VlE8l8ZZUuma6LYdvBkQgKHuKUIDLudp9tc7HoNQ/i74juAgHqmnoZWy2+z0DfDTIFZfDN6hlqet5
-	rDMsS5aoi/BhhrM/FR2w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=9U66UGKsBToPYwA1srMGYmLg4c2VTIiX03h8Q/x3r08=; b=HWbvnfD0COz7hmJ2pBD0t2DG9L
+	YTdobEqI3Qx2cd5M5IJWM2tH0Q83JShTQf9m5l7EmjA4WFjo43wFbnL1mEdrjpHaLO7tCGQm1Hrcm
+	JLOdufAUUacdyDUOExfA/L4Iy47uJoR5wSEULQE++AogaiqGhPWAzr1DAH93XOVE3Uc+W0gZehLKs
+	in1ORdKPKsHenUDtaYgdJHR6LyEHBt+Y+Vb0hilInjMwkg1cnttPk6uZ3XBSQTqTQlrUC23btJ0jV
+	XEkihszQOjyB8A45EVP5eOo8KY9bXL3IZ7L99y2zGI5G5iqAVquQYgmjT5vWKqMBvysX/VFbVmPop
+	ulgRWnqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMLa-00000006hNw-385z;
-	Sun, 20 Dec 2026 19:13:30 +0000
+	id 1xfMVh-00000006hp5-2O18;
+	Sun, 20 Dec 2026 19:23:57 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfMLZ-00000006hNq-3YeB
+	id 1xfMVg-00000006hou-1ojZ
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 19:13:29 +0000
+	Sun, 20 Dec 2026 19:23:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D8C4160D1D;
-	Sun, 20 Dec 2026 19:13:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 278AD1F000D9;
-	Sun, 20 Dec 2026 19:13:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 87287601D3;
+	Sun, 20 Dec 2026 19:23:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BC181F000D9;
+	Sun, 20 Dec 2026 19:23:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797794008;
-	bh=+gByUBYOCwGlE/Xaj1i9u5QaqQpZJrdyYIH5S40tP6I=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=UDXBvY1GKLLGiz5WhCjRC5PQqh3XYXYIJ1gx+DmSuoS37cGlzdZHy8eCuxLzJjjda
-	 Kifv5I2UE7cXhcQM3jzGaisOnLRdJSNddtwmvzK9oMjgMsXMoFK2sTEp1xgMTg7N4k
-	 Ai2rw3itqqGGY4iY1ZxqZFrdzFmgL7ZXYYgnhxQL5Vo7geI1HvsrqfBl9gwVRPZTJu
-	 70Zu15IiV9WfCwawIc3ZDmZ5PLJFvnYwIBPtcXEm+ev6pDty+aexvL7Hhus8Cing2n
-	 p5ETBp9mZMVZLvXzAOQD4yQ6XY29PZUKObd8l1x7EY5sOd9u84nrLYiM9zt6ZQLIBE
-	 zW48dGwMGB/Nw==
-Date: Sun, 20 Dec 2026 19:13:16 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
- =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Peter Griffin
- <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
- Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
- Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
- kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
- mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 11/18] iio: adc: s2mpg10-meter: add accumulated
- energy channels
-Message-ID: <20261220191316.55c3bcaa@jic23-hlaptop>
-In-Reply-To: <20261217-s2mpg1x-odpm-v2-11-662d53412758@linaro.org>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
-	<20261217-s2mpg1x-odpm-v2-11-662d53412758@linaro.org>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797794635;
+	bh=9U66UGKsBToPYwA1srMGYmLg4c2VTIiX03h8Q/x3r08=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=SIlqal4SDbqojs0jjk91+w3vz11Qgng+M8eY/mnB0sc2OI4HgGmuJSJaoknmFAToE
+	 qSUmXQu8LfxZZnf0OkvjA4n8mrzIjElG6jk89HKioAzyBfK4CFh7OpHCelcY32t6IG
+	 QarKnY01bBBO8J1uPRPdorW7vz7rZAoDVq1ai77iiD0nwVVzIQryXh9fm6t0BIreRv
+	 Bz6dwC2YtKZY2TaBokNAFCkJSFGs++2RvvPE359oPMca/8yJlyWNWH1y/ZEGTu6YOO
+	 minQ/gkfj5xhAG9lyaZidm++7MClu2c5drvxQ0fscWdezPkTA7pxxG0vwJrtwy2g5u
+	 oXjSQZFnPNGKg==
+Subject: Re: [PATCH net-next v5 1/8] dt-bindings: net: add Xilinx TSN Endpoint
+ Ethernet MAC
+From: netdev-bot+sashiko@kernel.org
+To: srinivas.neeli@amd.com
+Cc: nagadheeraj.rottela@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, richardcochran@gmail.com, michal.simek@amd.com,
+ bigeasy@linutronix.de, clrkwllms@kernel.org, rostedt@goodmis.org,
+ edumazet@kernel.org, netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-rt-devel@lists.linux.dev, git@amd.com, neelisrinivas18@gmail.com
+Date: Sun, 20 Dec 2026 19:23:53 +0000
+Message-ID: <179779463355.3147.13242971708959167371@kernel.org>
+In-Reply-To: <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+References: <20261216-patches_v2_external-v5-1-94be9c41fec7@amd.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,51 +74,719 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 22:34:12 +0000
-Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-> Expose the PMIC's hardware power accumulators as buffered-only
-> IIO_ENERGY scan elements, accumulated from the time the buffer is
-> enabled.
->=20
-> A delayed work latches the accumulators halfway through the 20-bit
-> sample counter to prevent overflow. Because the PMIC sample clock can
-> be several percent off nominal (-5.9 % to +7.7 % measured across six
-> PMICs on Pixel 6/6 Pro), derive the sample period from the sample
-> counter and elapsed monotonic time between snapshots instead of the
-> nominal sampling frequency.
->=20
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
-ter.c
-> index eb75d273d805..0c4624e4f1cc 100644
-> --- a/drivers/iio/adc/s2mpg10-meter.c
-> +++ b/drivers/iio/adc/s2mpg10-meter.c
+- [Medium] The binding Documentation/devicetree/bindings/net/xlnx,tsn-
+  endpoint-ethernet-mac.yaml does not tie the number of TX DMA channels…
+- [Low] dt-bindings: net: inconsistent RGMII phy-mode enum and required
+  gtx90 clock
 
-> @@ -176,7 +201,8 @@ struct s2mpg10_meter {
->  	u8 int_rate;	/* Written under @lock; read via READ_ONCE() */
->  	u8 ext_rate;	/* Written under @lock; read via READ_ONCE() */
->  	u8 hw_int_rate;
-> -	IIO_DECLARE_BUFFER_WITH_TS(u32, scan, S2MPG10_METER_NUM_SLOTS);
-> +	/* Record layout: see s2mpg10_meter_cur_base() */
+--
 
-Can that comment go back to earlier patch. Not obvious why it comes in
-now.  Also with a mix of channel sizes, using IIO_DECLARE_BUFFER_WITH_TS()
-isn't that obviously correct. May not make sense to use it at all,
-but at minimum I'd put some comments here.
+dt-bindings: net: add Xilinx TSN Endpoint Ethernet MAC
 
+This adds a binding for the Xilinx TSN Endpoint Ethernet MAC IP. A wrapper
+node holds the shared clocks and xlnx,num-priorities. It has two children:
+an endpoint MAC node that owns the host DMA channels and tx-queues-config,
+and a three-port DSA switch node with per-port MDIO and interrupts.
 
-> +	IIO_DECLARE_BUFFER_WITH_TS(u32, scan, 3 * S2MPG10_METER_NUM_SLOTS);
->  };
+> diff --git a/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
+> new file mode 100644
+> index 0000000000000..a2f6ee5c351b2
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/xlnx,tsn-endpoint-ethernet-mac.yaml
 
+[ ... ]
+
+> +      dmas:
+> +        minItems: 2
+> +        maxItems: 16
+> +
+> +      dma-names:
+> +        minItems: 2
+> +        maxItems: 16
+> +        items:
+> +          pattern: "^(tx|rx)_chan[0-7]$"
+> +        allOf:
+> +          - contains:
+> +              pattern: "^tx_chan[0-7]$"
+> +          - contains:
+> +              pattern: "^rx_chan[0-7]$"
+> +        description: |
+> +          Names matching the entries in 'dmas', one per DMA channel and in
+> +          the same order. TX channel names use "tx_chan<N>" and RX channel
+> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
+> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
+> +          "rx_chan0", "rx_chan1", ....
+
+[Severity: Medium]
+Should the number of tx_chanN entries be tied to xlnx,num-priorities here?
+
+The allOf ladder further down requires tx-queues-config to hold exactly
+queue0..queueN-1 for each xlnx,num-priorities value. None of those
+then-branches puts any limit on dmas or dma-names, though. The only rule
+here is the contains clause, which asks for one tx_chan, and the
+description says "At least one TX and one RX channel are required".
+
+The driver added later in this series is stricter. In
+drivers/net/ethernet/xilinx/tsn/xilinx_tsn_ep.c, xlnx_tsn_ep_probe() has:
+
+    if (num_tx_dma_channels != num_prio)
+        return dev_err_probe(dev, -EINVAL,
+                     "TX channel count %u must equal num-priorities %u\n",
+
+ep_parse_tx_queue_config() also rejects a queue whose xlnx,dma-channel-num
+has no matching tx_chanN. It rejects two queues that share a channel too.
+
+For example, take this node:
+
+    xlnx,num-priorities = <8>;
+    ...
+    dma-names = "tx_chan0", "rx_chan0";
+    tx-queues-config {
+        queue0 { xlnx,dma-channel-num = <0>; };
+        ...
+        queue7 { xlnx,dma-channel-num = <0>; };
+    };
+
+It passes dt_binding_check, but the driver always rejects it.
+
+The v4 changelog says the queue count is bounded in the schema so that
+these device trees fail dt_binding_check. The TX channel count has the same
+strict driver requirement but no schema bound.
+
+Could each xlnx,num-priorities branch also limit the number of tx_chan
+entries in dma-names? One option is minContains/maxContains on the tx_chan
+pattern, if dtschema supports it. Could the description also say that
+exactly xlnx,num-priorities TX channels are required?
+
+[ ... ]
+
+> +allOf:
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 2
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              patternProperties:
+> +                "^queue[0-1]$": {}
+> +              additionalProperties: false
+
+[ ... ]
+
+> @@ -0,0 +1,557 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/xlnx,tsn-endpoint-ethernet-mac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Xilinx TSN Endpoint Ethernet MAC
+> +
+> +description:
+> +  TSN Endpoint Ethernet MAC IP implements IEEE 802.1 Time-Sensitive
+> +  Networking (TSN) standards and provides low-latency network connectivity
+> +  in the Bridged Endpoint configuration. The IP integrates a three-port
+> +  switch, with two ports connected to the external network and one port
+> +  connected to an internal endpoint. It also supports GMII/RGMII interfaces
+> +  for connection to an external PHY, enabling full-duplex operation at
+> +  100 Mb/s and 1 Gb/s speeds.
+> +
+> +maintainers:
+> +  - Srinivas Neeli <srinivas.neeli@amd.com>
+> +  - Nagadheeraj Rottela <nagadheeraj.rottela@amd.com>
+> +
+> +properties:
+> +  compatible:
+> +    const: xlnx,tsn-endpoint-ethernet-mac-3.0
+> +
+> +  clocks:
+> +    items:
+> +      - description: GTX clock for transmitter logic and RTC
+> +      - description: GTX 90-degree phase shifted clock for RGMII
+> +      - description: Host RX FIFO clock
+> +      - description: Host TX FIFO clock
+> +      - description: Reference clock for IDELAY control
+> +      - description: AXI-Lite register interface clock
+> +
+> +  clock-names:
+> +    items:
+> +      - const: gtx
+> +      - const: gtx90
+> +      - const: host_rxfifo
+> +      - const: host_txfifo
+> +      - const: ref
+> +      - const: s_axi
+> +
+> +  ranges: true
+> +
+> +  '#address-cells':
+> +    const: 1
+> +
+> +  '#size-cells':
+> +    const: 1
+> +
+> +  xlnx,num-priorities:
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 2
+> +    maximum: 8
+> +    description:
+> +      Number of traffic classes (priorities) configured in the IP.
+> +      This is an IP configuration parameter that determines the number of
+> +      priority queues available for QoS scheduling. Traffic classes map to
+> +      IEEE 802.1Q priority levels (0-7).
+> +
+> +patternProperties:
+> +  "^ethernet@[0-9a-f]+$":
+> +    type: object
+> +    $ref: /schemas/net/ethernet-controller.yaml#
+> +    unevaluatedProperties: false
+> +    description:
+> +      Endpoint MAC sub-node. Provides the host-side data path through the
+> +      DMA channels described by its dmas / dma-names.
+> +    properties:
+> +      compatible:
+> +        const: xlnx,tsn-ep-mac
+> +
+> +      reg:
+> +        maxItems: 1
+> +
+> +      dmas:
+> +        minItems: 2
+> +        maxItems: 16
+> +
+> +      dma-names:
+> +        minItems: 2
+> +        maxItems: 16
+> +        items:
+> +          pattern: "^(tx|rx)_chan[0-7]$"
+> +        allOf:
+> +          - contains:
+> +              pattern: "^tx_chan[0-7]$"
+> +          - contains:
+> +              pattern: "^rx_chan[0-7]$"
+> +        description: |
+> +          Names matching the entries in 'dmas', one per DMA channel and in
+> +          the same order. TX channel names use "tx_chan<N>" and RX channel
+> +          names use "rx_chan<N>", where N is 0..7. At least one TX and one RX
+> +          channel are required. Example: "tx_chan0", "tx_chan1", ...,
+> +          "rx_chan0", "rx_chan1", ....
+> +
+> +      tx-queues-config:
+> +        type: object
+> +        additionalProperties: false
+> +        description:
+> +          TX queue configuration node that maps IP priority queues to
+> +          DMA TX channels. The TSN IP supports multiple priority queues for
+> +          QoS scheduling. Each priority queue must be described exactly
+> +          once and map to a distinct TX channel listed in dma-names. Two
+> +          queues must not use the same TX channel. The mapping need not
+> +          follow the channel numbering. For example, queue0 with
+> +          xlnx,dma-channel-num set to 5 means priority queue 0 uses tx_chan5
+> +          for data transfer.
+> +
+> +        patternProperties:
+> +          "^queue[0-7]$":
+> +            type: object
+> +            additionalProperties: false
+> +
+> +            description:
+> +              Each subnode represents a priority queue. The
+> +              xlnx,dma-channel-num property specifies which DMA TX channel
+> +              (tx_chan0 to tx_chan7) is connected to this queue for
+> +              transmitting packets.
+> +            properties:
+> +              xlnx,dma-channel-num:
+> +                $ref: /schemas/types.yaml#/definitions/uint32
+> +                description:
+> +                  DMA channel that transmits this priority queue, given as
+> +                  the N of the tx_chanN entry in dma-names.
+> +                minimum: 0
+> +                maximum: 7
+> +
+> +            required:
+> +              - xlnx,dma-channel-num
+> +
+> +        required:
+> +          - queue0
+> +          - queue1
+> +
+> +    required:
+> +      - compatible
+> +      - reg
+> +      - dmas
+> +      - dma-names
+> +      - tx-queues-config
+> +
+> +  "^switch@[0-9a-f]+$":
+> +    type: object
+> +    $ref: /schemas/net/dsa/dsa.yaml#
+> +    unevaluatedProperties: false
+> +    description:
+> +      Three-port Ethernet switch sub-node. Contains the switch fabric
+> +      register window and the two per-MAC register windows. Each per-MAC
+> +      window houses an MDIO controller and a PTP register block at fixed
+> +      offsets.
+> +
+> +    properties:
+> +      compatible:
+> +        const: xlnx,tsn-switch
+> +
+> +      reg:
+> +        items:
+> +          - description: Switch fabric register window
+> +          - description: MAC1 register window (includes MDIO and PTP)
+> +          - description: MAC2 register window (includes MDIO and PTP)
+> +
+> +      reg-names:
+> +        items:
+> +          - const: switch
+> +          - const: mac1
+> +          - const: mac2
+> +
+> +      interrupts:
+> +        maxItems: 1
+> +
+> +      interrupt-names:
+> +        items:
+> +          - const: ptp_timer
+> +
+> +      xlnx,max-learning-entries:
+> +        $ref: /schemas/types.yaml#/definitions/uint32
+> +        minimum: 256
+> +        maximum: 1920
+> +        default: 1920
+> +        description:
+> +          Maximum number of addresses the hardware address learning engine
+> +          can learn on each network port (MAC1 and MAC2). This is the
+> +          MAX_LEARNING_ENTRIES IP configuration parameter, and no register
+> +          reports it. The endpoint port does not take part in hardware
+> +          address learning.
+> +
+> +      ethernet-ports:
+> +        type: object
+> +        additionalProperties: false
+> +
+> +        properties:
+> +          '#address-cells':
+> +            const: 1
+> +
+> +          '#size-cells':
+> +            const: 0
+> +
+> +          ethernet-port@0:
+> +            type: object
+> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+> +            unevaluatedProperties: false
+> +            description:
+> +              CPU port. Wired internally to the endpoint MAC sibling.
+> +
+> +            properties:
+> +              reg:
+> +                const: 0
+> +
+> +              phy-mode:
+> +                const: internal
+> +
+> +            required:
+> +              - reg
+> +              - ethernet
+> +
+> +          ethernet-port@1:
+> +            type: object
+> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+> +            unevaluatedProperties: false
+> +            description:
+> +              External Ethernet port wired to MAC1.
+> +
+> +            properties:
+> +              reg:
+> +                const: 1
+> +
+> +              phy-mode:
+> +                enum:
+> +                  - gmii
+> +                  - rgmii
+> +                  - rgmii-id
+> +
+> +              interrupts:
+> +                items:
+> +                  - description: MAC1 PTP RX timestamp interrupt
+> +                  - description: MAC1 PTP TX timestamp interrupt
+> +                  - description: MAC1 interrupt
+> +
+> +              interrupt-names:
+> +                items:
+> +                  - const: ptp_rx
+> +                  - const: ptp_tx
+> +                  - const: mac
+> +
+> +              mdio:
+> +                $ref: /schemas/net/mdio.yaml#
+> +                description:
+> +                  MDIO bus controller of MAC1.
+> +                unevaluatedProperties: false
+> +
+> +            required:
+> +              - reg
+> +              - phy-mode
+> +              - phy-handle
+> +              - interrupts
+> +              - interrupt-names
+> +
+> +          ethernet-port@2:
+> +            type: object
+> +            $ref: /schemas/net/dsa/dsa-port.yaml#
+> +            unevaluatedProperties: false
+> +            description:
+> +              External Ethernet port wired to MAC2.
+> +
+> +            properties:
+> +              reg:
+> +                const: 2
+> +
+> +              phy-mode:
+> +                enum:
+> +                  - gmii
+> +                  - rgmii
+> +                  - rgmii-id
+> +
+> +              interrupts:
+> +                items:
+> +                  - description: MAC2 PTP RX timestamp interrupt
+> +                  - description: MAC2 PTP TX timestamp interrupt
+> +                  - description: MAC2 interrupt
+> +
+> +              interrupt-names:
+> +                items:
+> +                  - const: ptp_rx
+> +                  - const: ptp_tx
+> +                  - const: mac
+> +
+> +              mdio:
+> +                $ref: /schemas/net/mdio.yaml#
+> +                description:
+> +                  MDIO bus controller of MAC2.
+> +                unevaluatedProperties: false
+> +
+> +            required:
+> +              - reg
+> +              - phy-mode
+> +              - phy-handle
+> +              - interrupts
+> +              - interrupt-names
+> +
+> +        required:
+> +          - ethernet-port@0
+> +          - ethernet-port@1
+> +          - ethernet-port@2
+> +
+> +    required:
+> +      - compatible
+> +      - reg
+> +      - reg-names
+> +      - interrupts
+> +      - interrupt-names
+> +      - ethernet-ports
+> +
+> +additionalProperties: false
+> +
+> +required:
+> +  - compatible
+> +  - clocks
+> +  - clock-names
+> +  - xlnx,num-priorities
+> +  - ranges
+> +  - '#address-cells'
+> +  - '#size-cells'
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 2
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              patternProperties:
+> +                "^queue[0-1]$": {}
+> +              additionalProperties: false
+> +
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 3
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              required:
+> +                - queue0
+> +                - queue1
+> +                - queue2
+> +              patternProperties:
+> +                "^queue[0-2]$": {}
+> +              additionalProperties: false
+> +
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 4
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              required:
+> +                - queue0
+> +                - queue1
+> +                - queue2
+> +                - queue3
+> +              patternProperties:
+> +                "^queue[0-3]$": {}
+> +              additionalProperties: false
+> +
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 5
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              required:
+> +                - queue0
+> +                - queue1
+> +                - queue2
+> +                - queue3
+> +                - queue4
+> +              patternProperties:
+> +                "^queue[0-4]$": {}
+> +              additionalProperties: false
+> +
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 6
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              required:
+> +                - queue0
+> +                - queue1
+> +                - queue2
+> +                - queue3
+> +                - queue4
+> +                - queue5
+> +              patternProperties:
+> +                "^queue[0-5]$": {}
+> +              additionalProperties: false
+> +
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 7
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              required:
+> +                - queue0
+> +                - queue1
+> +                - queue2
+> +                - queue3
+> +                - queue4
+> +                - queue5
+> +                - queue6
+> +              patternProperties:
+> +                "^queue[0-6]$": {}
+> +              additionalProperties: false
+> +
+> +  - if:
+> +      properties:
+> +        xlnx,num-priorities:
+> +          const: 8
+> +    then:
+> +      patternProperties:
+> +        "^ethernet@[0-9a-f]+$":
+> +          properties:
+> +            tx-queues-config:
+> +              required:
+> +                - queue0
+> +                - queue1
+> +                - queue2
+> +                - queue3
+> +                - queue4
+> +                - queue5
+> +                - queue6
+> +                - queue7
+> +              patternProperties:
+> +                "^queue[0-7]$": {}
+> +              additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    tsn@80040000 {
+> +        compatible = "xlnx,tsn-endpoint-ethernet-mac-3.0";
+> +        clocks = <&misc_clk_2>, <&misc_clk_2>, <&misc_clk_1>, <&misc_clk_1>,
+> +                 <&misc_clk_3>, <&misc_clk_0>;
+> +        clock-names = "gtx", "gtx90", "host_rxfifo", "host_txfifo",
+> +                      "ref", "s_axi";
+> +        xlnx,num-priorities = <8>;
+> +        #address-cells = <1>;
+> +        #size-cells = <1>;
+> +        ranges = <0x0 0x80040000 0x40000>;
+> +
+> +        ep_mac: ethernet@16000 {
+> +            compatible = "xlnx,tsn-ep-mac";
+> +            reg = <0x16000 0xa000>;
+> +            dmas = <&axi_mcdma_0 0>, <&axi_mcdma_0 1>, <&axi_mcdma_0 2>,
+> +                   <&axi_mcdma_0 3>, <&axi_mcdma_0 4>, <&axi_mcdma_0 5>,
+> +                   <&axi_mcdma_0 6>, <&axi_mcdma_0 7>, <&axi_mcdma_0 16>,
+> +                   <&axi_mcdma_0 17>, <&axi_mcdma_0 18>, <&axi_mcdma_0 19>,
+> +                   <&axi_mcdma_0 20>, <&axi_mcdma_0 21>, <&axi_mcdma_0 22>,
+> +                   <&axi_mcdma_0 23>;
+> +            dma-names = "tx_chan0", "tx_chan1", "tx_chan2", "tx_chan3",
+> +                        "tx_chan4", "tx_chan5", "tx_chan6", "tx_chan7",
+> +                        "rx_chan0", "rx_chan1", "rx_chan2", "rx_chan3",
+> +                        "rx_chan4", "rx_chan5", "rx_chan6", "rx_chan7";
+> +            tx-queues-config {
+> +                queue0 { xlnx,dma-channel-num = <0x7>; };
+> +                queue1 { xlnx,dma-channel-num = <0x6>; };
+> +                queue2 { xlnx,dma-channel-num = <0x5>; };
+> +                queue3 { xlnx,dma-channel-num = <0x4>; };
+> +                queue4 { xlnx,dma-channel-num = <0x3>; };
+> +                queue5 { xlnx,dma-channel-num = <0x2>; };
+> +                queue6 { xlnx,dma-channel-num = <0x1>; };
+> +                queue7 { xlnx,dma-channel-num = <0x0>; };
+> +            };
+> +        };
+> +
+> +        switch@38000 {
+> +            compatible = "xlnx,tsn-switch";
+> +            reg = <0x38000 0x8000>,
+> +                  <0x00000 0x14000>,
+> +                  <0x20000 0x14000>;
+> +            reg-names = "switch", "mac1", "mac2";
+> +
+> +            interrupt-parent = <&intc>;
+> +            interrupts = <6 2>;
+> +            interrupt-names = "ptp_timer";
+> +            xlnx,max-learning-entries = <1920>;
+> +
+> +            ethernet-ports {
+> +                #address-cells = <1>;
+> +                #size-cells = <0>;
+> +
+> +                ethernet-port@0 {
+> +                    reg = <0>;
+> +                    ethernet = <&ep_mac>;
+> +                    phy-mode = "internal";
+> +
+> +                    fixed-link {
+> +                        speed = <1000>;
+> +                        full-duplex;
+> +                    };
+> +                };
+> +
+> +                ethernet-port@1 {
+> +                    reg = <1>;
+> +                    phy-handle = <&phy0>;
+> +                    phy-mode = "rgmii-id";
+> +                    interrupts = <0 2>, <2 2>, <4 2>;
+> +                    interrupt-names = "ptp_rx", "ptp_tx", "mac";
+> +
+> +                    mdio {
+> +                        #address-cells = <1>;
+> +                        #size-cells = <0>;
+> +
+> +                        phy0: ethernet-phy@0 {
+> +                            reg = <0>;
+> +                        };
+> +                    };
+> +                };
+> +
+> +                ethernet-port@2 {
+> +                    reg = <2>;
+> +                    phy-handle = <&phy1>;
+> +                    phy-mode = "rgmii-id";
+> +                    interrupts = <1 2>, <3 2>, <5 2>;
+> +                    interrupt-names = "ptp_rx", "ptp_tx", "mac";
+> +
+> +                    mdio {
+> +                        #address-cells = <1>;
+> +                        #size-cells = <0>;
+> +
+> +                        phy1: ethernet-phy@1 {
+> +                            reg = <1>;
+> +                        };
+> +                    };
+> +                };
+> +            };
+> +        };
+> +    };
+
+[Severity: Low]
+Does this list of RGMII modes match how phy-mode is defined in
+ethernet-controller.yaml?
+
+Both ethernet-port@1 and ethernet-port@2 accept gmii, rgmii and
+rgmii-id, but they reject rgmii-rxid and rgmii-txid. phy-mode describes
+the delays that the PCB adds:
+
+  - rgmii means the board adds both 2ns delays.
+  - rgmii-id means the board adds neither.
+  - rgmii-rxid and rgmii-txid cover the two asymmetric cases.
+
+Suppose the MAC adds no delay of its own. Then phylink passes phy-mode
+through to the PHY, and all four RGMII modes are valid. A board with
+only one delay in its traces would fail dt_binding_check, even though
+the hardware can drive it.
+
+Now suppose the MAC always shifts the TX clock using gtx90. The clocks
+description calls gtx90 the "GTX 90-degree phase shifted clock for
+RGMII". In that case the guidance in ethernet-controller.yaml says
+rgmii cannot work, because the board and the MAC would both add a TX
+delay. The usable modes would then be rgmii-id and rgmii-txid, not
+rgmii and rgmii-id. The driver would also need to drop the TX delay
+from the mode it hands to the PHY.
+
+Which of these does the IP do? Can the MAC side delay be disabled? The
+enum on both ports should follow from that answer.
+
+A related point: clocks and clock-names require all six entries,
+including gtx90, even when both external ports use gmii. Does a
+GMII-only build of the IP still have a gtx90 input? If it does not,
+should gtx90 be optional, so that GMII boards do not need a dummy clock
+just to pass validation?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261216-patches_v2_external-v5-0-94be9c41fec7%40amd.com
 
