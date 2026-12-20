@@ -2,65 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CEB0606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E61606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ovoBjfej;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M+JmExOf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PMqikKfA;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=u9RC8nli1rruLqjtapgXYkhIqEkzCiOE1JkCLu4vCiU=; b=ovoBjfejaeA1Wg3iCp9iwA215n
-	meAa/1EgMz+yz1rCYepv02JI7t99DuA8lH1jFEB+LnaAMuMy0f+Bf3zlIdgR6r4u/B81wYwXArP28
-	igxYLppobmXocFaIxGVWojx9Cqu6q4omEi58sK77HEUDxZfJe+9ZJ1ASwygNniDBrZnqi/bqhfo0k
-	1Rlj2lAW0Fd0JTyvE3BfkFKesPVsZfP3iibbIpm2mkH3AkIW0uf85+JLYuf0JBxGXIk/C+1d/1CRI
-	jcH9oekqeTA/Q4dsJNdCC2p3eETh057hRobMwaBNZvcZBK3UXQ/RtdS1bQycPLWNhDVhQ0Xh0XKME
-	y4E941sw==;
+	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=; b=PMqikKfADLcv82BpGq1F/tYo+W
+	CaOmKoHhw9rp+0yjc8mptFl0PAiKW6CEJ5Ycdii4bA1Fyq4X8L00m+HSO9H0r3W21MUvTYRQtcIoh
+	bRWdeDU4cELQzunncrE9RATRa4JrkOfxLzJa0Jk9YEqlsbhDV2p8V2a2q6l5SACszqZCdXKUsRxgm
+	1AY5gGpwmyGGlitNyAUotk1u+MNHeIOnCfuOxFLLGRBpX3lRxPux9OcOZT8e9mXuaJtyDjyGaOwS/
+	QUDdDOVLmZIyyzZN6f+h/yU+WS3f2rhfOMfgYvo/82LK4sVlQzo0R0ZNQlE/eV+MNDNssrFtfXWvr
+	Keb5XcSQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5AI-00000005VBa-1xkz;
-	Sun, 20 Dec 2026 00:52:42 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xf5Bk-00000005VPW-0XnI;
+	Sun, 20 Dec 2026 00:54:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5AH-00000005VBR-233F;
-	Sun, 20 Dec 2026 00:52:41 +0000
+	id 1xf5Bi-00000005VPN-3NP1;
+	Sun, 20 Dec 2026 00:54:11 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2FDBC44105;
-	Sun, 20 Dec 2026 00:52:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BA521F000D9;
-	Sun, 20 Dec 2026 00:52:40 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 267166144F;
+	Sun, 20 Dec 2026 00:54:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E5C1F000D9;
+	Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727961;
-	bh=u9RC8nli1rruLqjtapgXYkhIqEkzCiOE1JkCLu4vCiU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=M+JmExOfsNVQdrzEBsRCz5i6T3DIk90vfhIy2FY8TGqXnoYfeN93bYcAxqe7RUMNf
-	 /vqewuiMbdn0rVb3G2wZvfSVRUu6B7OLy8rF3+pxMhqonE+t3MM1QwxB22Jl2pp8K4
-	 eexaavQfnRLWpsX7HLaxoMDuW5s91jRUiBuMdHT9iB8kNChC2+0Qpx+qpOb/Lq1m9m
-	 IsR+RRS7i+AKw4ayq1cTSz/E3NqSoplfwYm+Z5VpIFzKkbqNSHby8oQPejeyPLKQ9g
-	 DbdwKM//38wIGpZlg8a3nR/katXjoocs8oel8Lyo8wCx/5eGCcxPkmi+dTZLJsrchr
-	 BBiNjt9HzGOXw==
-Subject: Re: [PATCH net-next v7] net: phy: mediatek: support the MT7620 embedded PHYs
-From: netdev-bot+sashiko@kernel.org
-To: dormancygrace@gmail.com
-Cc: andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- joey@tinyisr.com, nbd@nbd.name, daniel@makrotopia.org, naseefkm@gmail.com
-Date: Sun, 20 Dec 2026 00:52:39 +0000
-Message-ID: <179772795961.3147.2503981041254255886@kernel.org>
-In-Reply-To: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
-References: <20261218-mt7620-fe-phy-v7-1-0321d629b44c@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	s=k20260515; t=1797728049;
+	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GyCzFOx2majTkVX96WT1BXS5m8AW3QJPFX1zPAuUxE77reBCuXrBFnCjpXdyTRSNe
+	 bkI5Fs2sp6mZF/+USEg8EtprhWWLsz/4V9mm67vra5kqnHZmRfHhe3WBqfb2klWSV+
+	 pfjsL43F0ywpI8yAReLz2WKTB2BZ3B7ziMQL7Ze1YRMXwZ6w3w8Sybdd8QuRKhHVGl
+	 36IOJZh8TtbKhw4jC9Bag/uOLw6yVub7klqour4BEak6cfB8H1aVlnG01Zdn/yGI2j
+	 szQY8EgLSljUFODnSWo5zX2hvoy9YkwPoNIXlb1CguwiqZ4kPznIm1Vp2bVcrr4H9o
+	 CetH3gP58c81w==
+Date: Sun, 20 Dec 2026 00:54:05 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Arthur Saylor <me@asailor.org>
+Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
+Message-ID: <20261220-impose-yam-f3a8ffb9b3d7@spud>
+References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
+ <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
+ <20261218-elephant-scribing-a7eee8b9452a@spud>
+ <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="rt3eQNL5gGPzpsWM"
+Content-Disposition: inline
+In-Reply-To: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,141 +74,84 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+--rt3eQNL5gGPzpsWM
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+On Sat, Dec 19, 2026 at 12:23:06PM +0000, Arthur Saylor wrote:
+> On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
+> > Maybe just use "nuli"?
+>=20
+> Hi Conor,
+>=20
+> Thanks for looking into this and discussing it with Geert. I really
+> appreciate it.
+>=20
+> As a Chinese developer, I'm fairly confident that the "NL" in "NLnet"
+> comes from the Pinyin initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the=
+ Pinyin
+> initials of an online handle is quite common in Chinese online
+> communities, although I haven't been able to confirm the origin of this
+> particular name directly.
+>=20
+> My only hesitation about using "nuli" is that I haven't come across it
+> being used as a name for the project itself.
+>=20
+> "NLnet" may well have started as an informal name chosen by the project
+> organizer based on their online handle. It has, however, been in use
+> since 2023, across multiple generations of the hardware [1].
+>=20
+> Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
+> large user bases in China, have also adopted the name. ImmortalWrt
+> already uses "nlnet,xiguapi-v3" for board-specific network
+> configuration [2].
+>=20
+> Given the existing downstream usage, would it make sense to keep the
+> "nlnet" prefix and clarify the description in vendor-prefixes.yaml
+> along these lines?
+>=20
+>   "^nlnet,.*":
+>     description: NLnet (XiGuaPi hardware project)
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Uh, you know what, sure. Go for it.
 
-- [Medium] The MT7620 code assumes the MDIO provider has set
-  GPC1.PHY_BASE to 0.
-- [Low] Patch-revision history and review/test provenance are in the
-  permanent changelog above the `---` separator.
+Please note this stuff in the commit message though about where the name
+comes from.
 
---
+Cheers Arthur,
+Conor.
 
-net: phy: mediatek: support the MT7620 embedded PHYs
+>=20
+> We could also include the Chinese name in the description if that's
+> what Geert had in mind.
+>=20
+> I'm open to other suggestions, of course.
+>=20
+> Thanks,
+> Arthur
+>=20
+> [1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
+9aabd02922
+> [2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef3f48676=
+a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board.d/02_n=
+etwork#L114-L118
 
-This commit adds support for the five MT7620 embedded Fast Ethernet PHYs
-to the existing MediaTek FE SoC PHY driver. Shared analog tuning is
-written once per package through PHY address 1, with the BGA or QFN
-values chosen from the Ralink SoC bus ID. Per-port tuning is applied in
-config_init() and is selected by MDIO address.
+--rt3eQNL5gGPzpsWM
+Content-Type: application/pgp-signature; name=signature.asc
 
-Link: https://lore.kernel.org/r/af1e2928-07e2-4963-a326-8254076cd265@lunn.ch
+-----BEGIN PGP SIGNATURE-----
 
-> Sashiko flagged the probe race in v6. I reproduced it in a host
-> test with two threads and stubbed MDIO operations. Pausing the
-> first probe before it locked the bus let the second succeed before
-> any shared writes. With this change, the second probe waited and
-> got the same result even when I injected an MDIO error.
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaycnKgAKCRB4tDGHoIJi
+0sETAQDPlW/aXkMijZWC1nqBpcMRa4uQDKDdsMtssB1c9+A0DwEAxQV7rJgclhoi
+msDQM7nSCI5GQW02uRDEsq8M/2RPLwM=
+=MAld
+-----END PGP SIGNATURE-----
 
-[Severity: Low]
-This isn't a bug, but should this paragraph go below the --- line?
-
-It refers to v6 and to a private host test setup. Neither will exist in
-git history. Documentation/process/submitting-patches.rst asks for
-revision and testing notes like this to go below the --- separator.
-
-The paragraph before it already explains why the package lock is held
-across phy_package_init_once() and the tuning.
-
-> diff --git a/drivers/net/phy/mediatek/mtk-fe-soc.c b/drivers/net/phy/mediatek/mtk-fe-soc.c
-> index 0b0d6c1fefbda..f36da18aebc34 100644
-> --- a/drivers/net/phy/mediatek/mtk-fe-soc.c
-> +++ b/drivers/net/phy/mediatek/mtk-fe-soc.c
-> @@ -1,23 +1,150 @@
-
-[ ... ]
-
-> +static int mt7620_ephy_init_shared(struct phy_device *phydev, bool bga)
-> +{
-> +	int i, oldpage, ret, restore;
-> +
-> +	/* Global analog registers are accessed through PHY address 1. Keep
-> +	 * the bus locked across page selection, tuning and page restoration.
-> +	 */
-> +	phy_lock_mdio_bus(phydev);
-> +	oldpage = __phy_package_read(phydev, 1, MTK_EXT_PAGE_ACCESS);
-
-[ ... ]
-
-> +static int mt7620_ephy_config_init(struct phy_device *phydev)
-> +{
-> +	int addr = phydev->mdio.addr;
-> +	int ret;
-> +
-> +	ret = phy_write_paged(phydev, 0x8000, 30, 0xa000);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return phy_write_paged(phydev, 0xa000, 16, mt7620_ephy_local[addr]);
-> +}
-
-[ ... ]
-
-> +static int mt7620_ephy_probe(struct phy_device *phydev)
-> +{
-> +	const struct soc_device_attribute *soc;
-> +	int *init_err;
-> +	int ret;
-> +
-> +	/* The switch sets GPC1.PHY_BASE to zero, so MDIO addresses 0-4
-> +	 * index the per-port tuning table directly.
-> +	 */
-> +	if (phydev->mdio.addr >= ARRAY_SIZE(mt7620_ephy_local))
-> +		return -EINVAL;
-> +
-> +	soc = soc_device_match(mt7620_ephy_soc_match);
-> +	if (!soc)
-> +		return dev_err_probe(&phydev->mdio.dev, -ENODEV,
-> +				     "MT7620 SoC identification unavailable\n");
-> +
-> +	ret = devm_phy_package_join(&phydev->mdio.dev, phydev, 0,
-> +				    sizeof(*init_err));
-
-[Severity: Medium]
-What happens if the MDIO provider sets GPC1.PHY_BASE to a non-zero value
-from 1 to 4?
-
-The package base is fixed at 0 here. That means
-__phy_package_write(phydev, 1, ...) in mt7620_ephy_init_shared() always
-writes to absolute MDIO address 1, not to base + 1.
-mt7620_ephy_config_init() also indexes mt7620_ephy_local[] by the absolute
-phydev->mdio.addr.
-
-With a non-zero base, EPHYs at addresses below 5 still pass the address
-check and probe. Each one gets another port's per-port value. The global
-BGA or QFN tuning goes to whatever device is at address 1, which could be
-another EPHY or an external PHY on the same bus.
-
-EPHYs at address 5 and above fail probe with -EINVAL and fall back to
-genphy without tuning. None of these cases reports an error.
-
-The commit message says:
-
-    The switch sets GPC1.PHY_BASE to zero before resetting the PHYs,
-    so MDIO addresses 0 through 4 select the per-port tuning values.
-
-No in-tree MT7620 switch or MDIO driver does this today. The provider is
-the unmerged DSA RFC mentioned below the --- line. The OpenWrt sequence
-that supplies the tuning values also supports a non-zero base.
-
-Could the base come from the hardware or the provider instead of being
-hard-coded? For example, lan8814_probe() reads the package base from a
-PHY register before it calls devm_phy_package_join().
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-mt7620-fe-phy-v7-1-0321d629b44c%40gmail.com
+--rt3eQNL5gGPzpsWM--
 
