@@ -2,113 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29EF0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 18:25:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC2B606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 18:41:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U6kzj0tY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Sj96koWu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wqPmlKbx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqx/aYiD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=; b=U6kzj0tYtM5o2f
-	VyrWqkeBpjwrk2vWB6FFLEP0sYYq9pPMretcjW8T5Fmeq2Xq+lultypVajWhxpRcVSly4UTlGsGLT
-	byGj68T8i/yDBq1hinznvrlcIYqTdxt8B5TbxYmkxhCIqKTavnWJa/dRAt2a+CGWF7WYwpYyxXyQv
-	Ew4adHOCn4IrIMKuqswpTw113HTTtfmIieSZE4yrQwwTp/jrydAyXVyOerButXQOuf9RuUvMq6/AG
-	/vyg5STfroUsey9wXtOqnqBildl2D0zEYA8WGQdpS3P6CX89WRZl9ejS8SLHTckZPmaLhDlCVcqYL
-	ukTna262s/OalGfRnNGA==;
+	List-Owner; bh=B5coyHE1cQybBD5MsShTbChkW8YGAFE98lkd43A869I=; b=wqPmlKbxmOTdWr
+	grLIg0NsbzD2dIwMDdmIRCIbjwTuH4lcfl5kp1H0pe90f6cARhozIxiy2mR+beDQ48Q+/3Ixao7te
+	GHFEzbsFvLTNHCQPNnbzgrnORjxiyw1tBVzBfb97dBfvFTf+7C/s/NzJHICNlSU4tLCZVa6mTNi++
+	q44ozhPeZtgXAvXQKJxwdMIeHspBi+QBuAvAenTKnS1sjuLAxDa1kv93kwK9MhlcsTnCxu9b1fp3c
+	TAjZDNdPVWEtceRzCA2V2rfoFnz3SEcl4ugD4snaAXiV67L7UHxCHk78PJ99uauZKOWqLEaaCjRul
+	iPpBfgqpf0Ke/nf7zswg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfLao-00000006egt-2YS6;
-	Sun, 20 Dec 2026 18:25:10 +0000
+	id 1xfLqy-00000006fUw-3c2w;
+	Sun, 20 Dec 2026 18:41:52 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfLan-00000006egU-1vDv
+	id 1xfLqx-00000006fUo-1Arz
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 18:25:09 +0000
+	Sun, 20 Dec 2026 18:41:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id C2EBF61237;
-	Sun, 20 Dec 2026 18:25:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528401F000D9;
-	Sun, 20 Dec 2026 18:25:04 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7394C60CF8;
+	Sun, 20 Dec 2026 18:41:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6E501F000D9;
+	Sun, 20 Dec 2026 18:41:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797791108;
-	bh=e1so6el/jfuDpeiE3nRutYgL5VldtowgWtpuyA8dCbE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=Sj96koWu9NM6PK4UVHFIHODR8vkNnZGVn5Gs60YuXtf95qX7X6auBQRC44OpKjUPW
-	 bgsVOF3HgLYffsNleJUqitQPuOJbQGj4oDQgBWR+X1zdxqNfKSrwgAP6LbgZNtVRxL
-	 80ftSla8L8xJNnIp5HrU37JXIaq77HnnrENp6m2k9CVZtu/cvuOpNkITpHrtsvXolI
-	 PAyi/a2uCVbS7hM0qVzWV8nHTuWHvVRZdSEIaQiigeqk1kNYXLF96Mz37tvQt17IeB
-	 CBC5LA0CUcSFMl9dBv6gB+Qndrd3Fnr2aNS3YEMOTTYIHPjRJYgPs07hOn058IpdtM
-	 S0Ozvvdt07XDQ==
-Message-ID: <7465eb87-1c46-4981-95e4-3d80b2217024@kernel.org>
-Date: Sun, 20 Dec 2026 19:25:02 +0100
+	s=k20260515; t=1797792110;
+	bh=B5coyHE1cQybBD5MsShTbChkW8YGAFE98lkd43A869I=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fqx/aYiD4pCBf9sWz+tWOKNOTfL4G2l2/sOGTQgQZuulrdd/e05eVSIQZeUCsgW7d
+	 1cQ05S0QyIEoVpjYtQ1/Ar1QrxgT10/4mOw+fL9BmPXnGWPLFps6rxXSZkaC0Nq1Rb
+	 qKWWdlrkxvAH/moFH5g5U1K4qHAcU0Tp3sZJentOSk7KKLLXVLPJboiw3LdjJif/Lp
+	 q8ypuoD5hrVbXXVa3NFyB+JgCNLJG/qcKMLs7OheiwtHy2M9gxpVFfDMHDOr5R15va
+	 pFHxWHGODiUU7Gt4wWAZvBHo5R5Yiuz36yoWpdlOANnPzBI/A0UgquDH0Tg9gcnkzg
+	 YaQYfoygNZb7A==
+Date: Sun, 20 Dec 2026 18:41:36 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: =?UTF-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>, Nuno
+ =?UTF-8?B?U8Oh?= <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Peter Griffin
+ <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, Alim
+ Akhtar <alim.akhtar@samsung.com>, Joshua Crofts <crofts@kernel.org>, Juan
+ Yescas <jyescas@google.com>, Vincent Guittot <vincent.guittot@linaro.org>,
+ kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
+ mfd@lists.linux.dev, linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2 06/18] iio: adc: add Samsung S2MPG10 power meter
+ driver
+Message-ID: <20261220184136.5df5287f@jic23-hlaptop>
+In-Reply-To: <20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
+	<20261217-s2mpg1x-odpm-v2-6-662d53412758@linaro.org>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/7] dt-bindings: arm: add Phytium PE2204 platforms
-To: Harry Bit <idleassetsd@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
- Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Linus Walleij <linusw@kernel.org>, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, Drew Fustini <fustini@kernel.org>,
- Lorenzo Pieralisi <lpieralisi@kernel.org>, soc@lists.linux.dev,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261219155405.37268-1-idleassetsd@gmail.com>
- <20261219155405.37268-4-idleassetsd@gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <20261219155405.37268-4-idleassetsd@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,23 +80,268 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 19/12/2026 16:54, Harry Bit wrote:
-> Document the top-level board and SoC compatible strings for Phytium
-> PE2204 platforms, starting with the Phytium Pi V3 single-board computer.
-> 
-> Signed-off-by: Harry Bit <idleassetsd@gmail.com>
-> ---
->  .../devicetree/bindings/arm/phytium.yaml      | 24 +++++++++++++++++++
->  1 file changed, 24 insertions(+)
+On Thu, 17 Dec 2026 22:34:07 +0000
+Andr=C3=A9 Draszik <andre.draszik@linaro.org> wrote:
+
+> Add an initial IIO driver for the Samsung S2MPG10 PMIC power meter.
+>=20
+> This initial version supports single-shot power and current readings
+> for all S2MPG10 buck converter and LDO outputs, as well as the battery
+> voltage (VBAT), using slot 0 and stopping the meter while idle.
+> Optional devicetree channel nodes can override rail labels, and
+> fwnode_xlate exposes the channels to in-kernel consumers such as
+> iio-hwmon.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+A few small things inline.
+
+Generally looks pretty good to me
+
+Jonathan
+
+> diff --git a/drivers/iio/adc/s2mpg10-meter.c b/drivers/iio/adc/s2mpg10-me=
+ter.c
+> new file mode 100644
+> index 000000000000..43454ad430ed
+> --- /dev/null
+> +++ b/drivers/iio/adc/s2mpg10-meter.c
+
+> +
+> +#define S2MPG10_METER_CMS_BUCK \
+> +	.current_lsb_pa =3D 976800977, .power_lsb_pw =3D 6105006
+> +#define S2MPG10_METER_CMD_BUCK \
+> +	.current_lsb_pa =3D 1953601954, .power_lsb_pw =3D 12210012
+> +#define S2MPG10_METER_CMT_BUCK \
+> +	.current_lsb_pa =3D 2930402930U, .power_lsb_pw =3D 18315018
+> +#define S2MPG10_METER_150MA_DVS_NLDO \
+> +	.current_lsb_pa =3D 36630037, .power_lsb_pw =3D 228938
+> +#define S2MPG10_METER_150MA_NLDO \
+> +	.current_lsb_pa =3D 36630037, .power_lsb_pw =3D 457875
+> +#define S2MPG10_METER_150MA_PLDO \
+> +	.current_lsb_pa =3D 36630037, .power_lsb_pw =3D 915751
+> +#define S2MPG10_METER_300MA_NLDO \
+> +	.current_lsb_pa =3D 73260073, .power_lsb_pw =3D 915751
+> +#define S2MPG10_METER_300MA_PLDO \
+> +	.current_lsb_pa =3D 73260073, .power_lsb_pw =3D 1831502
+> +#define S2MPG10_METER_450MA_DVS_NLDO \
+> +	.current_lsb_pa =3D 109890110, .power_lsb_pw =3D 686813
+> +#define S2MPG10_METER_800MA_DVS_NLDO \
+> +	.current_lsb_pa =3D 195360195, .power_lsb_pw =3D 1221001
+> +#define S2MPG10_METER_800MA_NLDO \
+> +	.current_lsb_pa =3D 195360195, .power_lsb_pw =3D 2442002
+> +#define S2MPG10_METER_800MA_PLDO \
+> +	.current_lsb_pa =3D 195360195, .power_lsb_pw =3D 4884005
+> +
+> +#define S2MPG10_METER_INPUT(_id, _mux, _name, _res) \
+> +	{ .id =3D S2MPG10_METER_##_id, .muxsel =3D _mux, .name =3D _name, _res }
+
+Maybe use ... and __VA_ARGS__ from c99 rather than magic last parameter.
+
+> +
+> +static const struct s2mpg10_meter_input s2mpg10_meter_inputs[] =3D {
+> +	S2MPG10_METER_INPUT(BUCK1, 0x01, "buck1m", S2MPG10_METER_CMS_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK2, 0x02, "buck2m", S2MPG10_METER_CMT_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK3, 0x03, "buck3m", S2MPG10_METER_CMD_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK4, 0x04, "buck4m", S2MPG10_METER_CMS_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK5, 0x05, "buck5m", S2MPG10_METER_CMT_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK6, 0x06, "buck6m", S2MPG10_METER_CMS_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK7, 0x07, "buck7m", S2MPG10_METER_CMS_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK8, 0x08, "buck8m", S2MPG10_METER_CMS_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK9, 0x09, "buck9m", S2MPG10_METER_CMS_BUCK),
+> +	S2MPG10_METER_INPUT(BUCK10, 0x0a, "buck10m", S2MPG10_METER_CMT_BUCK),
+> +	S2MPG10_METER_INPUT(LDO1, 0x21, "ldo1m", S2MPG10_METER_150MA_DVS_NLDO),
+> +	S2MPG10_METER_INPUT(LDO2, 0x22, "ldo2m", S2MPG10_METER_800MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO3, 0x23, "ldo3m", S2MPG10_METER_800MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO4, 0x24, "ldo4m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO5, 0x25, "ldo5m", S2MPG10_METER_150MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO6, 0x26, "ldo6m", S2MPG10_METER_150MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO7, 0x27, "ldo7m", S2MPG10_METER_450MA_DVS_NLDO),
+> +	S2MPG10_METER_INPUT(LDO8, 0x28, "ldo8m", S2MPG10_METER_300MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO9, 0x29, "ldo9m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO10, 0x2a, "ldo10m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO11, 0x2b, "ldo11m", S2MPG10_METER_150MA_DVS_NLDO=
+),
+> +	S2MPG10_METER_INPUT(LDO12, 0x2c, "ldo12m", S2MPG10_METER_800MA_DVS_NLDO=
+),
+> +	S2MPG10_METER_INPUT(LDO13, 0x2d, "ldo13m", S2MPG10_METER_800MA_DVS_NLDO=
+),
+> +	S2MPG10_METER_INPUT(LDO14, 0x2e, "ldo14m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO15, 0x2f, "ldo15m", S2MPG10_METER_800MA_DVS_NLDO=
+),
+> +	S2MPG10_METER_INPUT(LDO16, 0x30, "ldo16m", S2MPG10_METER_800MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO17, 0x31, "ldo17m", S2MPG10_METER_800MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO18, 0x32, "ldo18m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO19, 0x33, "ldo19m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO20, 0x34, "ldo20m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO21, 0x35, "ldo21m", S2MPG10_METER_300MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO22, 0x36, "ldo22m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO23, 0x37, "ldo23m", S2MPG10_METER_300MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO24, 0x38, "ldo24m", S2MPG10_METER_150MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO25, 0x39, "ldo25m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO26, 0x3a, "ldo26m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO27, 0x3b, "ldo27m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO28, 0x3c, "ldo28m", S2MPG10_METER_300MA_NLDO),
+> +	S2MPG10_METER_INPUT(LDO29, 0x3d, "ldo29m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO30, 0x3e, "ldo30m", S2MPG10_METER_150MA_PLDO),
+> +	S2MPG10_METER_INPUT(LDO31, 0x3f, "ldo31m", S2MPG10_METER_300MA_PLDO),
+> +};
 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> +
+> +static int s2mpg10_meter_read_single(struct s2mpg10_meter *st,
+> +				     struct iio_chan_spec const *chan, int *val)
+> +{
+> +	struct s2mpg10_meter_slot slot =3D {
+> +		.muxsel =3D chan->type =3D=3D IIO_VOLTAGE ?
+> +			  st->volts[chan->address].muxsel :
+> +			  st->rails[chan->address].muxsel,
+> +		.lpf_current =3D chan->type !=3D IIO_POWER,
+> +	};
+> +	u8 buf[S2MPG10_METER_LPF_BYTES];
+> +	int ret, stop_ret;
+> +
+> +	guard(mutex)(&st->lock);
+> +
+> +	if (st->shutdown)
+> +		return -ESHUTDOWN;
+> +
+> +	ret =3D s2mpg10_meter_start(st, &slot, 1);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D regmap_bulk_read(st->regmap, S2MPG10_METER_LPF_DATA_CH0_1,
+> +			       buf, sizeof(buf));
 
-Best regards,
-Krzysztof
+I'd just duplicate the tiny bit of cleanup.
+
+	if (ret) {
+		s2mpg10_meter_stop(st);
+		return ret;
+	}
+
+	*val =3D ...
+
+Avoids the dance of many rets.
+
+> +	if (!ret)
+> +		*val =3D get_unaligned_le24(buf) & S2MPG10_METER_LPF_MASK;
+> +
+> +	stop_ret =3D s2mpg10_meter_stop(st);
+> +
+> +	return ret ?: stop_ret;
+> +}
+
+
+> +static int s2mpg10_meter_parse_dt(struct s2mpg10_meter *st)
+
+Given you've used property accessors throughout rather than of specific ones
+(which is good) rename this to parse_fw() or something like that.
+
+> +{
+> +	struct device *dev =3D st->dev;
+> +	u64 seen_int =3D 0;
+> +
+> +	st->rails =3D devm_kzalloc_objs(dev, *st->rails,
+> +				      ARRAY_SIZE(s2mpg10_meter_inputs));
+> +	if (!st->rails)
+> +		return -ENOMEM;
+> +
+
+...
+
+
+> +static int s2mpg10_meter_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev =3D &pdev->dev;
+> +	struct iio_dev *indio_dev;
+> +	struct s2mpg10_meter *st;
+> +	struct regmap *regmap;
+> +	int ret;
+> +
+> +	regmap =3D dev_get_regmap(dev->parent, "meter");
+> +	if (!regmap)
+> +		return dev_err_probe(dev, -ENODEV,
+> +				     "failed to get meter regmap\n");
+> +
+> +	indio_dev =3D devm_iio_device_alloc(dev, sizeof(*st));
+> +	if (!indio_dev)
+> +		return -ENOMEM;
+> +
+> +	st =3D iio_priv(indio_dev);
+> +	st->dev =3D dev;
+> +	st->regmap =3D regmap;
+> +
+> +	ret =3D devm_mutex_init(dev, &st->lock);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D s2mpg10_meter_parse_dt(st);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret =3D devm_add_action_or_reset(dev, s2mpg10_meter_stop_action, st);
+
+Why here? Seems unlikely that anything before this point turned it on?
+We should be able to assume any call that fails is side effect free so I'd
+expect this after some call that was likely to turn the device on, or a com=
+ment
+on why it has this unusual ordering.
+
+> +	if (ret)
+> +		return ret;
+> +
+> +	scoped_guard(mutex, &st->lock) {
+
+Push that into s2mpg10_meter_hw_init()
+
+Then no need for lockdep / __must_hold etc. In there a simple
+guard() at the top should do the job nicely.
+
+
+> +		ret =3D s2mpg10_meter_hw_init(st);
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to initialize meter\n");
+> +	}
+> +
+> +	ret =3D s2mpg10_meter_build_channels(st, indio_dev);
+> +	if (ret)
+> +		return ret;
+> +
+> +	indio_dev->name =3D "s2mpg10";
+> +	indio_dev->info =3D &s2mpg10_meter_iio_info;
+> +	indio_dev->modes =3D INDIO_DIRECT_MODE;
+> +
+> +	platform_set_drvdata(pdev, st);
+> +
+> +	return devm_iio_device_register(dev, indio_dev);
+> +}
+
+> +static const struct of_device_id s2mpg10_meter_of_match[] =3D {
+> +	{ .compatible =3D "samsung,s2mpg10-meter" },
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(of, s2mpg10_meter_of_match);
+> +
+> +static const struct platform_device_id s2mpg10_meter_id[] =3D {
+> +	{ "s2mpg10-meter" },
+
+named initializers for these.
+
+Most IIO drivers have this done now because it is needed for some
+cleanup Uwe id doing across the tree.
+
+Good practice anyway!
+
+Jonathan
+
+> +	{ }
+> +};
+> +MODULE_DEVICE_TABLE(platform, s2mpg10_meter_id);
+
 
