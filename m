@@ -2,89 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CCA8606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 02:59:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB529606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 02:59:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u87zee7O;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yyaLFOI4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xHhB+vvh;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xwM7N+cQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+IhuyAM00QDryX8Xl8uoCla0M127yZmhU+VxNl6gnMI=; b=u87zee7OFzP4t3
-	4EdgjOIiZqI7karqTGWzJknBCUgrSDa9m6zKev2HQ/n4sCSnjCEEYS7OG+BVm0rWryv45wtbltlGZ
-	w3y4ydVIYHo8OMSWD/2ZeEC/6MdqVS9pw3Z8NfH6hOSesuKGfs0jFBdJQ3PH2wWQVhwmwnzqmY07f
-	4OINB0bNQDmfb09oZ9acJ4PETBD/pd/aKuHy8hA0Bhd9xgpL160kdKkdloxaWaQMTf3lVv28EEB5X
-	eXZ+5vFLyu+2E/MYo5ed82+uulI6dOMfQGQBF+EtHBFK81NXKqNJf3utBYtE8fBkODUS/u2H9owH5
-	CDs9cjKJln91YFYgDFow==;
+	List-Owner; bh=W9KX6i9ttv06fGMeKV+gNwF449aFqqN0NGcTLw8bu54=; b=xHhB+vvhsYWOXP
+	27kIud3Zr+t5ZKRieq/bFivAMU3K2BOhRGrcgdxFepN+/+H1TvNeXFU6nYYaTLh772JZB7ILA7Gfk
+	eh3w93jy3idzga0J+VeHGNOexmhkc3wZh9Yy3ZS8IxVkS3bicfm75ycOo+ye1OiXsFVppJHAisrrD
+	2b1SG9cfNWThqZVfrRdd4LXIL4ZvA4S8X7+BZITcXpK0GpLWuk5vo7YQX67hK76gN3x/VSG9RnTXi
+	rMyIe0hNkGOybxvKIOJsH44WKFxb2SkLgvd3akRHM58MiI8hyld7+FqF4xIpxLf32Cv1fJee8jdvW
+	G4PgTlfzV1zeYlNxABCA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf78t-00000005dZ8-3YoC;
-	Sun, 20 Dec 2026 02:59:23 +0000
+	id 1xf78s-00000005dXx-0deQ;
+	Sun, 20 Dec 2026 02:59:22 +0000
 Received: from mail-ot1-x335.google.com ([2607:f8b0:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf78n-00000005dXK-2PkS
+	id 1xf78i-00000005dVM-1iZV
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 02:59:18 +0000
-Received: by mail-ot1-x335.google.com with SMTP id 46e09a7af769-86473d9d91eso1413142a34.3
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 18:59:17 -0800 (PST)
+	Sun, 20 Dec 2026 02:59:13 +0000
+Received: by mail-ot1-x335.google.com with SMTP id 46e09a7af769-84a248254f4so1730866a34.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 18:59:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797735557; x=1798340357; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797735552; x=1798340352; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+IhuyAM00QDryX8Xl8uoCla0M127yZmhU+VxNl6gnMI=;
-        b=yyaLFOI4VdtgnNlpMUW33fz2NPZg4Mr5C82AOjqSvg2G+rGM1q5bzh/fTAnlp3AvpZ
-         8mq6aI819iOQtSHF9jzmPwBGL8i18CjuAzbqhd+mndgdxPl2b7pjylOBqp8/vG9G9Yij
-         XQhO1vB348685lQUAr5keCytlpRu92lk5Efv9nrZPFti/NWWI4d3o3sPcA/YM4Vmw11k
-         62dLvOS7RCRy+3Ozz7+Qzk7WJEoeupxB5y1vrVmdET0dLALnp7ag4H65770AR+SGRI3h
-         9Zv6KVdE/24VhMRcu1mIYeAJG54MTobYCo7y0LuYTcIYGI85kwRbD7QjqoEVxMmUUHDT
-         4orA==
+        bh=W9KX6i9ttv06fGMeKV+gNwF449aFqqN0NGcTLw8bu54=;
+        b=xwM7N+cQPyirJ9wPSN1hRu6VV6PhCSvpz5SUPzqG25nayV2sO0Wpz07rUkAMK29hhG
+         4GeL3L1NNY6tt+yD8TemDC1ANari14wR9EeKgL8syAkKmD/7cqDlAhiQ4zNmpj9Tamna
+         Rq1SHALqG/qRmUE4UYNgePio9chiIeA/dN7YoW/0/POIuwyMDOoBiW28ryY4BL1KSbEL
+         AGaWx9ga8viALVz7KtnfpGYMt6Ry1S53cgXc3LY9pgNY6fWhpmtTHsc2rn2ZWWd/iyXY
+         x62fj16Drmop+er4PYevcN3Wo2c8szsKi3fg8oDq0iQk+50pr+yVphWgaaST8CT7MTmw
+         zawg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797735557; x=1798340357;
+        d=1e100.net; s=20260707; t=1797735552; x=1798340352;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+IhuyAM00QDryX8Xl8uoCla0M127yZmhU+VxNl6gnMI=;
-        b=DAmP3OVbmof4fGx7vsPM6fP0DoUBTi7SOiEUw/5Se0xgbwky+gLQJV04a3Sh0s4RHB
-         nwHuOhgiyFKBRx5/SIUj++EFuC/pcAyEiAJYeUSt1c+NP52qc9cpC2AQOSx0TsewLuaF
-         KhsFOEfrzlPBChG8DkCLPLdCr/wdqNuHOFdzxgVFRd2XY6TcFaJqZZBWSSuT01Zb/9TF
-         2C0Qo915Ph5UygMiXsvnge/t+VXQH/aLkK6gluffUE/D4mo5d6iShTvQg1NrHg+lKmz0
-         YOaM1ibU8hO3fbnIZ3gE2FQK85jLe+xZ1R7y38pc2npW9b2JuL9zVt2ta6+09tA19z7a
-         qORA==
-X-Forwarded-Encrypted: i=1; AL+hErGg8jbLG6reZlkqNn5iRxGoqORW80NUTjwkSrb3I3KOkfUgn56UgFB87Zt3TZnPz/WqtrCpcGo+jIgkofTw2Yy2@lists.infradead.org
-X-Gm-Message-State: AB4q+uEoJmFqN0+RbO5RUJdqyp/D20G/8OZFsP3ZdSUmsyQBEKO2+PO+
-	4ppt58baqY7WMXF30kpzAp76xwqrGPef7oLU+Y5pUGdPc5qjCpIglHgO
-X-Gm-Gg: AZFdTZdT2cKA+LdoVsqd/fZR4nsvOKQovFBpn3A6Fq0ziqYxaBsgmppQ2LdTRNDb23U
-	RyYHjyeU0Rt1lF23PZEIXphguue6xUfM2jHgFdwpxzxkrTXXwPJG4+QoTnOBg03vYvFN45mOvod
-	vPkOKgUXhZ40zPHnokCox8My0ZWTpWiwX3t3wnpZqENOeFjt9GuEYHxMEVkzO4PAB0vGzfhQWmz
-	6dvWe34dRMMPBy83uPTiAlD72w+ZW9Z9RSIIHYS4O/p9jriH3+Qb/SstqacmK80vbuClZ+U/JK9
-	VhkZ2ALVSLz0x9kPdXchPfoHLSDROsiNz+rNowmLAtaYnHVb6Ol+9jLEqr4wDjUI5qAUPN0e6ST
-	+PFs7B0elNY06z4adXGTF4N2zpJrvVRZnvEFa6y1VUHJ1hXTnvb0GLl/dxCPP7y8epW+k8xUNEl
-	F02lKGnFdeWYEzVWSTtUxREEk5ER4+b1l1c64OLARE5uBtN8G8VVBOi+y00p6iPBrTHLnQyS9aM
-	IC7IHPdxOfKiUVZc08flp/hXJ28t0MODfrEXDFuJ+2gXxOlTuDiAxspAVzknr7Q+/FlCt5ou9nO
-	oKbtGhhx0Tow5pduRBMM3u2r7EEjLDvTuXydWCmuQxNqoLGqdkSnrgYRGxuFen/fU9253rjTZp1
-	koB81dcShnGGskIlkx70PPkCCwz9wO33Wz5O8BvfxFd/WFNp0xMYwPAE9Kt7jMAg0H+I8NclY+G
-	XaC4fAhcpz8xk1mGBBvZBg1LXwFBNH9jzvI7lKhtjKp6t5n6CKP5RaAYrqpn/pBkqG+NAqGeu9d
-	PNU
-X-Received: by 2002:a05:6830:6764:b0:866:5e6a:95bc with SMTP id 46e09a7af769-8665e6a9824mr103986a34.22.1797735556827;
-        Sat, 19 Dec 2026 18:59:16 -0800 (PST)
+        bh=W9KX6i9ttv06fGMeKV+gNwF449aFqqN0NGcTLw8bu54=;
+        b=qMqLBuA+hEz7FhHdpw+LzzqEmuzcfy6ClhVnvOugmGSZJRH65cxZrc4jQ1Q8Nvlpje
+         eIx19024KJZGXvGd5ciHwT6bnKEYGuiqFCC1lVWxoYZL7eImVgSVDprKyrXpNxBdFF+r
+         MAvPq1A29eaNiDg9QzY6VUUwk+jYk/OJnTnpdJtsP3PbbnYbBfA3fpTVsh0Au9VUcXjB
+         mI4LuVHVq9OrBiJAFGM/9PTxYbvLf/QyeGcDYfFZ5W2ub8sRochbUxb36xdYHmTGbV9H
+         UedINw+ONGCNw9shMUWbuBUAyLITC0Kyh/Y8QyqF08hgvyYiWTBj5TZLqa/ihrhRvVM7
+         YB+g==
+X-Forwarded-Encrypted: i=1; AL+hErE6DXl0cZNeeaI4BMhmt1a3CLRb0L8LkrlVipza3uEzruOhpIx+Aj0NDPYMmPTvEFeKOm+fGBBQ/CwCaqwHLFIW@lists.infradead.org
+X-Gm-Message-State: AB4q+uHQVToSAnSkj2G3i6fw7Ja76vAwjGj5pUUD0yfdqXKuR2YUCmNo
+	0ZuohvFEyg9JgwdaC78wocKnoqmvytjKc0pzE62oMp89r7Qfe4r+YO1n
+X-Gm-Gg: AZFdTZcpBy8Xh7KBDAvFtqA31YoVVRWocV6VgEabiT+vjFXeLi5vi3Qm/5HjC6bRrcP
+	D4uoRBDfAeLrmQQEAka51JaiXxss3Rkxxmos26KD6lg/xxTUna2CgoF+UEIzGX4x5+/vPfaT9YC
+	PHmcl1uw/8nUkD+f8GoBrzhe1B7QXpToy/hXNSZj+iA5EXJCyY0CnPW0iHNdQbEHoeRX40HQ1k5
+	kooqWOpsInhZbXKUwqaqOZ1vdsmo2KX6jhaKJ00NHIXUXFIBAqxpLiXvWFesV10j81nGsBJC7Bq
+	gdhl7BxcW+aKM2ePv1LiNCnysCw79/kEo3ytoyyurQ0Q1og/Cm01FDZonYi2QWuGIWuCuzWlzKx
+	KfeRxG7FfSxa3QSWBJtm+HICiE/+6RFYvYR/hN0Qqyr1IpLDlneoNkmKgHA+QTYwEqMis9Rd27h
+	t1oEMaTKpsAcrslS0h7EcEE77XIAj7Z1lFawEX5jlnSev20Z1TcF5hR7z4PFohHv/KqeJTtcxvL
+	bnb59fZYUg1m7guNnH6OUo6DQwZ5E+7jHSF9nqn1jOgcPDCy1s1ynetA+BZyK2cyFgxijA0kZUX
+	FkVgWbfXdkud1s5RMHcGCNkY45dcQ+neoDQmv7dnqEnAH1asMPx39QIaK6tymTAkCTNaGglHJYS
+	GHo7hFDvNB0sFiBJ3vM9urkw297A15fYvTyIiyNCONdQ8tsmDgZHSLzOk7N+IUnXht3b8Gi38+j
+	HSjrLT5eUUy9KAbpkHntTq9JpbyVEcPfaHyV3FvKmgAwnLYFn/bnN5sniJdnxaY4LX3//Ngo/G5
+	xBrjHIAItnBGNYqkYPGhZ19
+X-Received: by 2002:a05:6820:83d6:10b0:723:bc03:53f7 with SMTP id 006d021491bc7-72ec9f8e055mr1508610eaf.67.1797735551691;
+        Sat, 19 Dec 2026 18:59:11 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1e1fabsm3751305a34.18.2026.12.19.18.59.15
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1e1fabsm3751305a34.18.2026.12.19.18.59.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 18:59:16 -0800 (PST)
+        Sat, 19 Dec 2026 18:59:11 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 19:59:02 -0700
-Subject: [PATCH net-next v7 7/7] net: stmmac: dwmac-sun8i: support ethtool
- rx-all
+Date: Sat, 19 Dec 2026 19:58:58 -0700
+Subject: [PATCH net-next v7 3/7] net: stmmac: dwmac-sun8i: align EMAC_RX_MD
+ with tabs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-sun8i-rxall-v1-v7-7-7caa457267d8@gmail.com>
+Message-Id: <20261219-submit-sun8i-rxall-v1-v7-3-7caa457267d8@gmail.com>
 References: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
 In-Reply-To: <20261219-submit-sun8i-rxall-v1-v7-0-7caa457267d8@gmail.com>
 To: netdev@vger.kernel.org, 
@@ -105,8 +105,8 @@ Cc: Jakub Kicinski <kuba@kernel.org>, Sam Edwards <cfsworks@gmail.com>,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_185917_676263_8B4613EE 
-X-CRM114-Status: GOOD (  15.98  )
+X-CRM114-CacheID: sfid-20261219_185912_498776_6643E76A 
+X-CRM114-Status: GOOD (  11.78  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,84 +126,27 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Allow packet captures to see complete frames that the sun8i MAC
-forwards with wire errors. Mark these frames, including runts, as
-errored with an unverified checksum so stmmac can deliver them when
-rx-all is enabled. Incomplete frames and DMA errors still require a
-drop.
-
-Set runt forwarding from the rx-all setting at initialization. On a
-running interface, update only the runt bit under RTNL, which also
-serializes RX queue reconfiguration. Phylink changes RX pause in
-RX_CTL0 and no longer writes RX_CTL1. Keep error forwarding enabled
-in both modes so checksum failures still reach the stack.
+Use tabs to align the receive mode bit with the receive error and
+threshold definitions in the same register.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 29 ++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 3 deletions(-)
+ drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index f01cbf56a537..ad6ffdc5b293 100644
+index 91188b72d71f..bb20caa8ed17 100644
 --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
 +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -193,6 +193,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
+@@ -196,7 +196,7 @@ static const struct emac_variant emac_variant_h616_emac1 = {
+ #define EMAC_FRM_FLT_MULTICAST          BIT(16)
  
  /* Used in RX_CTL1*/
- #define EMAC_RX_MD		BIT(1)
-+#define EMAC_RX_RUNT_FRM	BIT(2)
+-#define EMAC_RX_MD              BIT(1)
++#define EMAC_RX_MD		BIT(1)
  #define EMAC_RX_ERR_FRM		BIT(3)
  #define EMAC_RX_TH_MASK		GENMASK(5, 4)
  #define EMAC_RX_TH_32		0
-@@ -656,7 +657,24 @@ static void sun8i_dwmac_core_init(struct mac_device_info *hw,
- 	writel(v, ioaddr + EMAC_BASIC_CTL1);
- 
- 	/* Forward checksum failures to software before starting RX. */
--	writel(EMAC_RX_ERR_FRM, ioaddr + EMAC_RX_CTL1);
-+	v = EMAC_RX_ERR_FRM;
-+	if (dev->features & NETIF_F_RXALL)
-+		v |= EMAC_RX_RUNT_FRM;
-+	writel(v, ioaddr + EMAC_RX_CTL1);
-+}
-+
-+static void sun8i_dwmac_set_rx_all(struct mac_device_info *hw, bool enable)
-+{
-+	void __iomem *ioaddr = hw->pcsr;
-+	u32 v;
-+
-+	/* RTNL serializes this with RX queue reconfiguration. */
-+	v = readl(ioaddr + EMAC_RX_CTL1);
-+	if (enable)
-+		v |= EMAC_RX_RUNT_FRM;
-+	else
-+		v &= ~EMAC_RX_RUNT_FRM;
-+	writel(v, ioaddr + EMAC_RX_CTL1);
- }
- 
- static void sun8i_dwmac_set_mac(struct mac_device_info *hw, bool enable)
-@@ -1152,8 +1170,12 @@ static int sun8i_dwmac_rx_status(struct stmmac_extra_stats *x, struct dma_desc *
- 		x->rx_desc++;
- 		return discard_frame;
- 	}
--	if (unlikely(runt || (status & wire_errors)))
--		return discard_frame;
-+	if (unlikely(runt || (status & wire_errors))) {
-+		/* Keep a complete Ethernet header after stripping the FCS. */
-+		if (len < ETH_HLEN + ETH_FCS_LEN)
-+			return discard_frame;
-+		return rx_error_frame;
-+	}
- 
- 	/* Only a checked IP frame is eligible for CHECKSUM_UNNECESSARY. */
- 	if (!(status & RDES0_FRAME_TYPE) || (status & (csum_mask | RDES0_DRIBBLING)))
-@@ -1169,6 +1191,7 @@ static const struct stmmac_ops sun8i_dwmac_ops = {
- 	.rx_ipc = sun8i_dwmac_rx_ipc,
- 	.rx_status = sun8i_dwmac_rx_status,
- 	.set_filter = sun8i_dwmac_set_filter,
-+	.set_rx_all = sun8i_dwmac_set_rx_all,
- 	.flow_ctrl = sun8i_dwmac_flow_ctrl,
- 	.set_umac_addr = sun8i_dwmac_set_umac_addr,
- 	.get_umac_addr = sun8i_dwmac_get_umac_addr,
 
 -- 
 2.53.0
