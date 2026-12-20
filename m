@@ -2,66 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E61606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:54:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F5FC606A6AC
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 00:55:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PMqikKfA;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GyCzFOx2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f22dQ3U6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W0rwJldc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=; b=PMqikKfADLcv82BpGq1F/tYo+W
-	CaOmKoHhw9rp+0yjc8mptFl0PAiKW6CEJ5Ycdii4bA1Fyq4X8L00m+HSO9H0r3W21MUvTYRQtcIoh
-	bRWdeDU4cELQzunncrE9RATRa4JrkOfxLzJa0Jk9YEqlsbhDV2p8V2a2q6l5SACszqZCdXKUsRxgm
-	1AY5gGpwmyGGlitNyAUotk1u+MNHeIOnCfuOxFLLGRBpX3lRxPux9OcOZT8e9mXuaJtyDjyGaOwS/
-	QUDdDOVLmZIyyzZN6f+h/yU+WS3f2rhfOMfgYvo/82LK4sVlQzo0R0ZNQlE/eV+MNDNssrFtfXWvr
-	Keb5XcSQ==;
+	bh=J+H3pR7O6WSWvKFZ6fqhPOlGzIroDnhktSK0oG9Nvyo=; b=f22dQ3U6N7azrB4s0mUO2zhSD9
+	YmyVoCy+cM8cBD6s6Z6p+IpSFI8zIeepHF9OquvBLsyYM8etv/J+OKWyo6ebQ5yQk9djwNmcogqDQ
+	FBsEtRvqyxBNJi5aJZ9sbvPMkkxKOBZ95eFefCMjUnio/t+8TfTtE75ClJrXLdrvNqDnS6UCMTRs4
+	3VaGvzraIgTndVMn/JfDja0wtPxY23imSxSEHhUx8XtD8XJX/0NQcHRtAyvsmKrVT8wOxsf1mEtmj
+	ptlrcrc5dfgDutFdJ/1anCCMGSx1d8F+IJKlbgD0rBiEt493rEUIIgKDs+eKEFJmaDa9dSVzh/113
+	X/2n05gA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Bk-00000005VPW-0XnI;
-	Sun, 20 Dec 2026 00:54:12 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xf5Cp-00000005VXa-2X2c;
+	Sun, 20 Dec 2026 00:55:19 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5Bi-00000005VPN-3NP1;
-	Sun, 20 Dec 2026 00:54:11 +0000
+	id 1xf5Co-00000005VXR-0VXD
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 20 Dec 2026 00:55:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 267166144F;
-	Sun, 20 Dec 2026 00:54:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4E5C1F000D9;
-	Sun, 20 Dec 2026 00:54:07 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0ADD360F95;
+	Sun, 20 Dec 2026 00:55:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 59AED1F000D9;
+	Sun, 20 Dec 2026 00:55:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797728049;
-	bh=WuZ5OZh0IaN2hNvOSfYykGSZZ4W9aiKaKJaaeXzxB+8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GyCzFOx2majTkVX96WT1BXS5m8AW3QJPFX1zPAuUxE77reBCuXrBFnCjpXdyTRSNe
-	 bkI5Fs2sp6mZF/+USEg8EtprhWWLsz/4V9mm67vra5kqnHZmRfHhe3WBqfb2klWSV+
-	 pfjsL43F0ywpI8yAReLz2WKTB2BZ3B7ziMQL7Ze1YRMXwZ6w3w8Sybdd8QuRKhHVGl
-	 36IOJZh8TtbKhw4jC9Bag/uOLw6yVub7klqour4BEak6cfB8H1aVlnG01Zdn/yGI2j
-	 szQY8EgLSljUFODnSWo5zX2hvoy9YkwPoNIXlb1CguwiqZ4kPznIm1Vp2bVcrr4H9o
-	 CetH3gP58c81w==
-Date: Sun, 20 Dec 2026 00:54:05 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Saylor <me@asailor.org>
-Cc: heiko@sntech.de, devicetree@vger.kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, shawn.lin@rock-chips.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] dt-bindings: vendor-prefixes: Add NLnet
-Message-ID: <20261220-impose-yam-f3a8ffb9b3d7@spud>
-References: <bUhPTkswQO2GM8OO86VNtg@sntech.de>
- <010001a2841020e2-34425869-1440-4c4d-90d6-2d80be2bcd80-000000@email.amazonses.com>
- <20261218-elephant-scribing-a7eee8b9452a@spud>
- <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
+	s=k20260515; t=1797728116;
+	bh=J+H3pR7O6WSWvKFZ6fqhPOlGzIroDnhktSK0oG9Nvyo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=W0rwJldc5QM8UbKTY5fODesrBp66jt6ZSNmHDUsjM4rcGHM4kIBICpHQXfcwXcaOZ
+	 h57X6fIpEu4MIc0ZSBVTcfparorqK20iUXwFU9nOhrx5dDyN8tlJcd2MQOd8CFyafI
+	 3ue7+g/tolw43iNMXpJg3zjFSwsPJLYGIvH6gOn/lrYxJsuKYGZ0or13aJUDFBN/OE
+	 ZnaGmMoualxyF87fi3rRlzXACO1oPxjSTWJWQqSPbxL+bfmUWToomtcIQ3W0/wJZ3i
+	 ndlS4rQZczgI3F/qcRo1lstlinXqFuo7T0CcufjllfvGyeGLCuCuoNgFEWvR+iukiW
+	 QTakGfOwqkakw==
+Subject: Re: [PATCH net-next v6 02/10] net: phy: dp83867: add regulator supply
+ management
+From: netdev-bot+sashiko@kernel.org
+To: mohd.anwar@oss.qualcomm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
+ konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
+ joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Sun, 20 Dec 2026 00:55:14 +0000
+Message-ID: <179772811494.3147.6997561131114222128@kernel.org>
+In-Reply-To: <20261218-shikra_ethernet-v6-2-c0f7e076b0b3@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-2-c0f7e076b0b3@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="rt3eQNL5gGPzpsWM"
-Content-Disposition: inline
-In-Reply-To: <010001a28e417cef-9165a227-d00c-4988-b409-6b262f9c0844-000000@email.amazonses.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,84 +80,174 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---rt3eQNL5gGPzpsWM
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-On Sat, Dec 19, 2026 at 12:23:06PM +0000, Arthur Saylor wrote:
-> On Fri, Dec 18, 2026 at 06:27:20PM +0000, Conor Dooley wrote:
-> > Maybe just use "nuli"?
->=20
-> Hi Conor,
->=20
-> Thanks for looking into this and discussing it with Geert. I really
-> appreciate it.
->=20
-> As a Chinese developer, I'm fairly confident that the "NL" in "NLnet"
-> comes from the Pinyin initials of "=E5=8A=AA=E5=8A=9B" (Nu Li). Using the=
- Pinyin
-> initials of an online handle is quite common in Chinese online
-> communities, although I haven't been able to confirm the origin of this
-> particular name directly.
->=20
-> My only hesitation about using "nuli" is that I haven't come across it
-> being used as a name for the project itself.
->=20
-> "NLnet" may well have started as an informal name chosen by the project
-> organizer based on their online handle. It has, however, been in use
-> since 2023, across multiple generations of the hardware [1].
->=20
-> Both ImmortalWrt and iStoreOS, two downstream OpenWrt projects with
-> large user bases in China, have also adopted the name. ImmortalWrt
-> already uses "nlnet,xiguapi-v3" for board-specific network
-> configuration [2].
->=20
-> Given the existing downstream usage, would it make sense to keep the
-> "nlnet" prefix and clarify the description in vendor-prefixes.yaml
-> along these lines?
->=20
->   "^nlnet,.*":
->     description: NLnet (XiGuaPi hardware project)
+Critical: 0 · High: 0 · Medium: 1 · Low: 1
 
-Uh, you know what, sure. Go for it.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Please note this stuff in the commit message though about where the name
-comes from.
+- [Medium] This patch makes dp83867_probe() return -EPROBE_DEFER whenever
+  a described supply (for example a GPIO-controlled fixed regulator, or…
+- [Low] dp83867_probe() powers the PHY rails and sleeps 200 ms in
+  dp83867_power_on() before running dp83867_of_init(), which can still…
 
-Cheers Arthur,
-Conor.
+--
 
->=20
-> We could also include the Chinese name in the description if that's
-> what Geert had in mind.
->=20
-> I'm open to other suggestions, of course.
->=20
-> Thanks,
-> Arthur
->=20
-> [1] https://github.com/6ang996/lede/commit/55e5e8244f668e983ece3891b2c6d2=
-9aabd02922
-> [2] https://github.com/immortalwrt/immortalwrt/blob/78eb1c4aeb24ef3f48676=
-a682255beb7fa31bc8b/target/linux/rockchip/armv8/base-files/etc/board.d/02_n=
-etwork#L114-L118
+net: phy: dp83867: add regulator supply management
 
---rt3eQNL5gGPzpsWM
-Content-Type: application/pgp-signature; name=signature.asc
+This patch adds dp83867_power_on(). At probe time it acquires and enables
+up to four optional supplies: vdda-2p5, vdd-1p0, vdda-1p8 and vddio. If
+any of them were enabled it then sleeps for 200 ms. Absent supplies are
+skipped, and nothing happens when CONFIG_REGULATOR is disabled.
 
------BEGIN PGP SIGNATURE-----
+> diff --git a/drivers/net/phy/dp83867.c b/drivers/net/phy/dp83867.c
+> index b4b4931c6f8ce..ed8b3089e8e0b 100644
+> --- a/drivers/net/phy/dp83867.c
+> +++ b/drivers/net/phy/dp83867.c
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaycnKgAKCRB4tDGHoIJi
-0sETAQDPlW/aXkMijZWC1nqBpcMRa4uQDKDdsMtssB1c9+A0DwEAxQV7rJgclhoi
-msDQM7nSCI5GQW02uRDEsq8M/2RPLwM=
-=MAld
------END PGP SIGNATURE-----
+[ ... ]
 
---rt3eQNL5gGPzpsWM--
+> @@ -730,11 +731,45 @@ static int dp83867_resume(struct phy_device *phydev)
+>  	return 0;
+>  }
+>  
+> +static int dp83867_power_on(struct phy_device *phydev)
+> +{
+> +	static const char * const supply_names[] = {
+> +		"vdda-2p5", "vdd-1p0", "vdda-1p8", "vddio",
+> +	};
+> +	struct device *dev = &phydev->mdio.dev;
+> +	bool supplies_enabled = false;
+> +	int i, ret;
+> +
+> +	if (!IS_ENABLED(CONFIG_REGULATOR))
+> +		return 0;
+> +
+> +	for (i = 0; i < ARRAY_SIZE(supply_names); i++) {
+> +		ret = devm_regulator_get_enable_optional(dev, supply_names[i]);
+> +		if (ret == -ENODEV)
+> +			continue;
+> +		if (ret)
+> +			return dev_err_probe(dev, ret,
+> +					     "failed to enable %s supply\n",
+> +					     supply_names[i]);
+
+[Severity: Medium]
+What happens to the PHY if this returns -EPROBE_DEFER and the MAC attaches
+it before the regulator provider has bound?
+
+With this change dp83867_probe() defers whenever a described supply has
+not bound yet. One example is a GPIO-controlled fixed regulator behind a
+GPIO expander or PMIC GPIO. fw_devlink also parses the new -supply
+properties on the PHY node and holds off the PHY probe until the regulator
+device binds.
+
+While the PHY is unbound, nothing stops the MAC from attaching it. For
+stmmac this happens from ndo_open:
+
+stmmac_open()
+  stmmac_init_phy()
+    phylink_fwnode_phy_connect()
+      phy_attach_direct()
+
+phy_attach_direct() then binds genphy permanently:
+
+drivers/net/phy/phy_device.c:phy_attach_direct() {
+    ...
+	if (!d->driver) {
+		if (phydev->is_c45)
+			d->driver = &genphy_c45_driver.mdiodrv.driver;
+		else
+			d->driver = &genphy_driver.mdiodrv.driver;
+
+		phydev->is_genphy_driven = 1;
+	}
+    ...
+}
+
+After that, none of the DP83867-specific setup in dp83867_of_init() and
+dp83867_config_init() runs. That covers RGMII delays, FIFO depths, the
+CLK_OUT mux, IO impedance, the rxctrl strap quirk and the SGMII clock.
+
+The regulators are also never requested, because genphy does not ask for
+them. If that regulator is the only switch for the rail, the PHY stays
+unpowered and genphy cannot talk to it.
+
+fw_devlink does not seem to prevent this. The supplier links on the PHY
+node only create SYNC_STATE_ONLY proxy links on the MAC, and these do not
+gate MAC probe or open.
+
+The genphy fallback is long-standing phylib behaviour. Does this patch add
+a new and fairly likely source of deferral for boards that describe the
+supplies?
+
+> +		supplies_enabled = true;
+> +	}
+> +
+> +	/* Datasheet section 6.6 suggests a 200ms post power-up stabilization */
+> +	if (supplies_enabled)
+> +		fsleep(200000);
+> +
+> +	return 0;
+> +}
+> +
+>  static int dp83867_probe(struct phy_device *phydev)
+>  {
+>  	struct dp83867_private *dp83867;
+>  	int ret;
+>  
+> +	ret = dp83867_power_on(phydev);
+> +	if (ret)
+> +		return ret;
+> +
+
+[Severity: Low]
+Could the power-on come after dp83867_of_init() has parsed the DT and
+nvmem data?
+
+dp83867_probe() enables the rails and sleeps for 200 ms before it calls
+dp83867_of_init(), and that call can still fail.
+dp83867_of_init_io_impedance() passes nvmem errors back up, including
+-EPROBE_DEFER:
+
+drivers/net/phy/dp83867.c:dp83867_of_init_io_impedance() {
+    ...
+	cell = of_nvmem_cell_get(of_node, "io_impedance_ctrl");
+	if (IS_ERR(cell)) {
+		ret = PTR_ERR(cell);
+		if (ret != -ENOENT && ret != -EOPNOTSUPP)
+			return phydev_err_probe(phydev, ret,
+						"failed to get nvmem cell io_impedance_ctrl\n");
+    ...
+}
+
+It can also return -ERANGE for an out-of-range cell, and dp83867_of_init()
+returns -EINVAL for bad DT values.
+
+On any of these failures phy_probe() re-asserts reset. The driver core
+then releases the devm regulator enables, which turns the rails off again.
+
+On -EPROBE_DEFER, each retry power-cycles the unconfigured PHY and holds
+up the deferred-probe worker for another 200 ms. With fw_devlink=on,
+nvmem-cells is parsed too, so the window is mostly limited to
+fw_devlink=off or permissive. It also covers nvmem layouts that register
+cells after the provider binds.
+
+The OF variant of dp83867_of_init() does not touch PHY registers, so the
+rails could be enabled once parsing succeeds. The non-OF variant does read
+RGMIIDCTL over MDIO, so any reordering would need to keep power-on ahead
+of that read.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
 
