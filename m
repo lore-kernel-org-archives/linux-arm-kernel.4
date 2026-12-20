@@ -2,116 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99286606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 04:44:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4B08606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 05:09:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PmSfVelp;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=NFhLiFER
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XfvPjB3C;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Qun514Pm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=; b=PmSfVelpOqS120
-	aKleJiZvFa8WhCQIJ3gTM5+VRqflMm4yB+52bbG4k366lh/Tkua+vK1LcyAzqZcZTzAUpsUEk6E4h
-	Gd9DRXA42Lsz7mjaKcFpmPiNRP64TMQOeHt8BBJ23n4l6devwJ7iouDuamtA1znL/2IoVrDmb2ZbE
-	b9NyGC0Uf5epcqvlrocorjPCrV66QI4pp6lNkgz/3mi1jIzrcKWruNJlnAb7p5DRlLY/rP45yjlPd
-	e2cWXSTfbVnSfx9snueYAGlT9L49VSLHrYQef6ocpD0inzjAn1EWRk1jOV7u7nHNTGp/1FZg6UIXY
-	eJkn01lkQ9T9dOaO0MaQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:References:In-Reply-To
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=; b=XfvPjB3CjsMFDN7759RiK6/DdH
+	zOKkQOpCP4cKVBfNj2KDRFusBO60Hw5GsWKOt9s04uhs7ucbL8ZCpp8mhgkSj4NCURA2hgGPZhUwa
+	q+M+zTjOTr+yP5WnpQI3YA2DOFOGKIR8ead/Q3J8+Q5niizXN9r1hEJLChZbj5r+m+L2bPqtq8HH6
+	1b5zbpTPGcmEpc7LWW2tvGh9+iQr/AcfFca+q4yDjgzgZWn8rsKs0EadGZfgN+AYBj8ooITnZF5lV
+	OSVDAbrYDTBzEDxiTVRV3rdJnmbjPhkAwfxZLmTTYUEVeZIuzpfcKNWnJ9u2Z6fpWnLsFqkuUY0L+
+	Yb6Z+rMQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf8mc-00000005hyA-0y0v;
-	Sun, 20 Dec 2026 04:44:30 +0000
-Received: from mail-ej1-x62a.google.com ([2a00:1450:4864:20::62a])
+	id 1xf9AE-00000005iYL-0V2E;
+	Sun, 20 Dec 2026 05:08:54 +0000
+Received: from mail-lf1-x12e.google.com ([2a00:1450:4864:20::12e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf8mZ-00000005hxO-0oHx
+	id 1xf9AB-00000005iY3-2v8Z
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 04:44:28 +0000
-Received: by mail-ej1-x62a.google.com with SMTP id a640c23a62f3a-c599d98db65so99265766b.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 20:44:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797741865; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DQdBJv3GrT2Y/gPVgx7gPausrCPLcvvgJWdC7tX4FafWW1y+IQeyqhuXFZUlf/sBEr
-         QZAN2f9swV8RcOZpPA5/YVq5r8WXAkZDNQ5r1QLMQoBzw+5hJiCSE2PrLMYkh+dAqbSg
-         sO9q2CBBZHRm2M50oqxcAVahyysDCHwj0ijNEBg32+1Ml+okfTZ88SljOUk784TI6mCg
-         st3h4NJYyz0S0fg9HbK9GC1+Pa/dY30Fm0A+IQjPYAnMHd1DTkBP9MR4svZhfh/pKo0H
-         5n2jxd7Zhvmfedbpj1bHsTthHEYXWZ/ymYMjdX4soxm5jhsTI1ISj1MaYSOKK0nQBoR4
-         TkPQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-        fh=rwkCzcfBotstmvW4MX2M5AW07V9GS44OsFBh4cv/KHg=;
-        b=MirqsPurM0Gw7xqLY5r3Afi0QodaxVwORGFiSKlzpzXmODCYyGzta8Dn+aiNnu/bfx
-         YkGuysIAQAwSIKqAX4D6+fMjhMpQHgyHF9giSbPOPTFnsCT9GMiNSDK5BTlZXlIx5wZb
-         afANImMq/76jUTc39UYQ17Iek3CsuOa9d2Cs5YfUc0PwyUErEocwRbG6uVEo8/nqTio/
-         DHGXL3sI5xBAbkfIEvtQgp+ADBopIH7xodvPJUaGvuELvqD2eSRqaFLMJ/1O45WjSluJ
-         hOxCkh+lY+Z0PJMNy/2cbH73arHHuCoh1Yt5mWQDV9GuV8RRI3ceWiD44E3KA9zBtAvR
-         baLg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Sun, 20 Dec 2026 05:08:53 +0000
+Received: by mail-lf1-x12e.google.com with SMTP id 2adb3069b0e04-5c568849c81so1982770e87.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 21:08:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1797741865; x=1798346665; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-        b=NFhLiFERnykq1AIAhSlGON9Dz/Af9S8xmmvz3pRZMjRewnFJ4eY3Ddz3/mNlwpaAac
-         HEmTS1CTyI0uNs4o5/abg2C9VCke+ntW6SFTDbXo8XD7htOomO5h/mz07wH4VQaHdLsp
-         cTp/MqvVKSFc2gjQkgFiDgQvZS++9AgqjQN87fjxheL7CmaBHkyXP6P6JHAdgCohq5Ai
-         yF0TNIr5n5zsYj71nozzP/UjZMfXDFVewaAhKxpBJ1Hd+/Hrb4GSluIdI+SYZAwHPm6y
-         wE5YEGWk0Bic5Mm2SzCLmNz5bTf7/mjC4jfz0VmeNqCmHS9ZyWyhbJ+Z4sIu9qsvL34Q
-         LnDw==
+        d=gmail.com; s=20260707; t=1797743329; x=1798348129; darn=lists.infradead.org;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
+        b=Qun514PmBa2J9w92r8Ns85Uf6XvR9NVher0VbBrEp7qco7eDV/pryhoTng7xRU+Ad+
+         i1dLq/bBFFBfyGFz3o0jXjRWlwkIp9JzQps2+6BaM4QCRJCluih963hvLR7ZXcdRVMXn
+         z5IclYgxASOwjyJDro3nkk6G7xH7I34ueuyOYQYGuwnDLTx7nj9/HwzaT1a8iVMZQFMS
+         GiYNVFjby13v8A9a4WwoA0dOo/0J6pdvw64CpzlD8my9OxpQ5zzGRX74TGRpK1hfqK3R
+         8IhzJUZqDtpq6mM9YyDd4qV9PagJHulKlpRrtQdXVw6rouz16iIpfBnbkWI3PYQzh+e5
+         xRfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797741865; x=1798346665;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797743329; x=1798348129;
+        h=mime-version:content-transfer-encoding:content-type:message-id:date
+         :references:in-reply-to:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=SjkWPpOXyA8rECRbRnKWUyM7q0nnT4rwhFSWrYyItww=;
-        b=GzBJJ5zPITXZPWBGuuGEnv/UQoWydyP3YqLGzOUPemYrDRGb7Wj8V6H6E6BB9MgW03
-         u/DvzzGhuomjMajzaqv08lQ9d4E1E5p3HdiOVANf9DRHjjODtvat7HsqlgzVgem0UFsm
-         VI2cSAS5H0jQoFbGMmDda/HGV1MWsoy/UxkKkI/c3a4r3Q4crEc9izJ6Gqg323H13ox6
-         QuRXiO0WluVnRyfMwBGxbznWxru8IZecJH5eknJf+OnXIqWiSqief+QRrY7SeXwwqkzX
-         f2htLOt/cb5cDG6TaI0/XLjMn5g1VQwE/rN0P/Nu3QVJvt/rOoS4WlBEVxaUF7x/5/3/
-         ibqw==
-X-Forwarded-Encrypted: i=1; AL+hErE85jjZd4aTJQuh+6Ws7qIRH3rKXNqoyTjKjCc5pT53n6OnxfcQErRHL8XzV3iwKA741g/a440Xhzw9niqfKIQP@lists.infradead.org
-X-Gm-Message-State: AB4q+uEz25AIDDOCXaklTReMeC5rwE48wDrafFJ2ooesGklL3mXeZJlN
-	H0L6+/Qqx7IMD6nD49fCF4Ll6rU2b6+aTx7JclNccyB2/uNB/j/4QL3V1fFNO6bSiaY8u9225Tm
-	cic+75fgda2dpwOlWrCXrP31BN+oz8De3sRhObIbPyA==
-X-Gm-Gg: AZFdTZcQ2PBWB7ZqMVZzA6J+lXtokztpdGoPXO01Adt8OXGlVAh9iqx1hlTiSpVS9Tj
-	MPq3gvSnTQr4+BosF6lZke4CTeSpsNtACZGBGUfp0Hqh0BZCiXjnKW8Sjplradp52N1P/AEYHhl
-	pZfWI3yP9Jnr6NianhWg+PqB6A60+rqcEtoUKZGexXWPeeiLGD7VPYCQAEZYGZIzlA9nCOnmRhl
-	5h6aivWAkWnUY/gNjtc8jaqV4msZ0x9ULJIEda3om0dWGWVWaFZeY2amSKI7srBlf6ehuj83yRh
-	ogbPsAyMaehlwJeCzz+KZlESkmS7Rq5ck4aa7Mb5gRYRhme29Xqh1MrmEeudqb7YjLyaD3j/g04
-	yqqrW3edu6YBYNdU/MtGNxDfX1Fi2Hnd2BWNc8fMqQJypjl8JJ3SAGBhfjaoUjQjGWfjjhgSdGT
-	uNDFA6sjpBGdX4
-X-Received: by 2002:a17:907:e8e:b0:c56:61d6:f8ab with SMTP id
- a640c23a62f3a-c599c725361mr177332166b.43.1797741865101; Sat, 19 Dec 2026
- 20:44:25 -0800 (PST)
+        bh=Odd0kLSCJk+tPYwQXc16AFJSEBQ69NzUQ0cf9MiXgKo=;
+        b=NITswVKV8/oiJOLJLcv1NT+o7n4Gp9w7mD0TEaVhrLQllerZjeWZKjbddQJmjDFYs6
+         4yXl7Yd7w9FMpE0OzL9rMiiES8G3j5yUwT4IELs+jlLkgMi6ou6uTseDkwzTOFV6icoI
+         JmqnukdszHCqJJvlK6fIRgEuISE8JjzDCyhr/YvQBPxGRuPThaJbV04DRHLslAXRz77o
+         22HY2Jp8noRRJLm6GHyg7SfVZtRBHdYV2O7pTUUqczjoFqqLmubqF6dVqZVffKDWCLUF
+         5/OGxX9Ssa7G68NDeYlJ2rwJfeJt6sVJw4DDHCL0ITj3nmfo2KQf5zWQJmP56wXAqY/J
+         f99g==
+X-Forwarded-Encrypted: i=1; AL+hErHFsKH0Wn8U9VnxxJdvZMHmoQZrj55rbJuUF312wiWZcx4TxeufCkj/4xwgri2DV3RMX+9RbyYSNh7KtwW/qFKW@lists.infradead.org
+X-Gm-Message-State: AB4q+uFZIqfYtmfpvybay2sfaIuxPCkqxcH8FCFUJk5qkAUZEQQjL44G
+	61wVZlZeQZEfurkwUZx4zLJAwRcfN8rXnrl7ohYd9Raqe1WvRJ+2Nn1z
+X-Gm-Gg: AZFdTZcPADD6Ued/IaByacIkqGWeo9D91tcZ80xEX9O5mtvIqAaGjFQcyMvbCrykcmB
+	NIeZoTG0huMTjTgtV9p+mK0fsuw6I9+yO5BPXvZItDva+uTB5kLKetftCgOvBxMplWfR0xA8UKk
+	LIZqjWeLQk39rUL7ibCh3PO0rggIEd09nMoCWJ3RcJWU/eNs9VDgHt0X4rm+d7+y066S1RFsHFm
+	TV+dnuokeP3gkhLqZp0H8BO33xxuxstlT3+D2PMPykKWsh2v23pRRNg9e/+ZmxFnzM8eRLmgp+x
+	v69WVD3JdSqLwsV1axaaeLSclMY9+2gyfeaATpd98R76/USfGAwgBeoS0VZLlKV7ZF7SaNh40v8
+	/uCfFreS9zFawU+A3A2orJZ36ASoUIrxJ5M1Ku/aumI8Zz0UTORKquSDZ2zgWzs9gHsJfvPUSB/
+	Q8YyBD+WAtl1e/nx/P9PM9iaDahgl4aaFNKkooyLw6KZ3Lh5K5Orc5dHiQAwgQWsH7Zq/j6X7hV
+	YGx0DyNQUN+XKuG84/PqHiDXA8EvbawuMWwhTc3pmZMqNEiE9dLGBnN4zSjOcbJgfAb0nPXaECH
+	rc16s7TbzJVvwlNjMlW7jpLqHGhI2zLTgIl1GEu07bE2ruI6q/+NNuuUQprhF0ZDVbcx8rKDn1r
+	u
+X-Received: by 2002:a05:6512:10c1:b0:5c5:7880:49f0 with SMTP id 2adb3069b0e04-5c580a53e9fmr527400e87.45.1797743329314;
+        Sat, 19 Dec 2026 21:08:49 -0800 (PST)
+Received: from [127.0.1.1] (ip-024-180.users.dtel.ru. [91.210.24.180])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c57e9e5b69sm699575e87.34.2026.12.19.21.08.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 21:08:49 -0800 (PST)
+From: Fil Dunsky <filipp.dunsky@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
+ ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, willemb@google.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v16 1/3] dt-bindings: net: Add Cortina CS7542
+ network engine
+In-Reply-To: <179744727884.3136.18156986134418819983@kernel.org>
+References: <20261213-b4-cs7542-ethernet-v16-1-0cf059deb94b@gmail.com>
+ <179744727884.3136.18156986134418819983@kernel.org>
+Date: Sun, 20 Dec 2026 08:04:54 +0300
+Message-ID: <179774309438.12.18076991162549466005@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261219-vop2-check-dclk-v2-0-9b60655e3cd6@rock-chips.com> <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
-In-Reply-To: <20261219-vop2-check-dclk-v2-3-9b60655e3cd6@rock-chips.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Sun, 20 Dec 2026 08:44:13 +0400
-X-Gm-Features: Aa3M54rinowF4g49XruMOBJ6P-cRWqhdqrp2Od4U56JbnsBgICNi2WmSxJyNheY
-Message-ID: <CAKTNdwFENnVV7BH7Dsnz+s3GSq-OSgXTU-_11x9pHdYY+9pJRQ@mail.gmail.com>
-Subject: Re: [PATCH v2 3/3] drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
-To: Chaoyi Chen <kernel@airkyi.com>
-Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
-	Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_204427_267242_8ED3378E 
-X-CRM114-Status: GOOD (  23.40  )
+X-CRM114-CacheID: sfid-20261219_210851_750414_AE6A494A 
+X-CRM114-Status: UNSURE (   8.07  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,116 +109,31 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chaoyi,
+> Shouldn't the binding describe the hardware, rather than the subset one
+> driver uses today?
 
-On Sat, Dec 19, 2026 at 11:34=E2=80=AFAM Chaoyi Chen <kernel@airkyi.com> wr=
-ote:
->
-> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->
-> HDMI and DP generally require an accurate pixel clock, otherwise it
-> may cause display glitches.
->
-> Let's check it in vop2_crtc_atomic_check().
->
-> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> ---
-> Changes in v2:
-> - Relax the frequency tolerance to 0.5%(Alexey).
-> - Try to get real frequency of dclk(sashiko).
-> - Use drm_dbg() instead of drm_warn()(sashiko).
-> ---
->  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 59 ++++++++++++++++++++++=
-++++++
->  1 file changed, 59 insertions(+)
->
-> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/d=
-rm/rockchip/rockchip_drm_vop2.c
-> index c7e68981707d..75389b190af5 100644
-> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
-> @@ -2065,6 +2065,61 @@ static int vop2_crtc_atomic_check_gamma(struct vop=
-2_video_port *vp,
->         return 0;
->  }
->
-> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
-> +                                      struct drm_crtc *crtc,
-> +                                      struct drm_atomic_commit *state,
-> +                                      struct drm_crtc_state *crtc_state)
-> +{
-> +       struct vop2 *vop2 =3D vp->vop2;
-> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state(cr=
-tc_state);
-> +       struct drm_encoder *encoder;
-> +       long request_rate =3D 0, round_rate;
-> +
-> +       if (!crtc_state->enable || !drm_atomic_crtc_needs_modeset(crtc_st=
-ate))
-> +               return 0;
-> +
-> +       if (vcstate->output_type !=3D DRM_MODE_CONNECTOR_HDMIA &&
-> +           vcstate->output_type !=3D DRM_MODE_CONNECTOR_DisplayPort)
-> +               return 0;
+Yes. There is no existing upstream DT to preserve here. I've removed
+the three-interrupt fallback locally and checked that the schema
+rejects the shortened lists. All 14 interrupt lines must be described
+even though the driver only requests three.
 
-Does the same logic apply to eDP, too, especially given that it can
-drive a regular DP connector via an onboard adapter, as I believe some
-Cherry carrier board does?
+The reset header comes from the CS7542 global-controls series. I'll
+make the dependency explicit and check the example on the intended
+base before resubmitting.
 
-> +       /*
-> +        * When the HDMI PLL is available, we assumed that any frequencie=
-s can be obtained.
-> +        * Otherwise, use the system CRU and check if the frequency is av=
-ailable.
-> +        */
-> +       if (vop2->pll_hdmiphy0 || vop2->pll_hdmiphy1) {
+The three WoL interrupts alone don't establish that the board can
+wake the system. I haven't verified a wake path on Almond+, so I've
+left out wakeup-source. The board uses non-coherent DMA without an
+IOMMU. I haven't identified additional clock or power-domain inputs
+to describe.
 
-Can we also check the link type, so that the logic doesn't break once
-FRL is introduced, which uses the PHY PLL for the link clock instead
-of the pixel clock?
-
-> +               struct clk *pll_hdmiphy;
-> +
-> +               pll_hdmiphy =3D vop2_hdmi_phy_get_parent(vop2, crtc, stat=
-e, crtc_state);
-> +               if (pll_hdmiphy)
-> +                       return 0;
-> +       }
-> +
-> +       drm_for_each_encoder_mask(encoder, crtc->dev, crtc_state->encoder=
-_mask) {
-> +               struct rockchip_encoder *rkencoder =3D to_rockchip_encode=
-r(encoder);
-> +
-> +               request_rate =3D vop2->ops->get_dclk_rate(vp, rkencoder->=
-crtc_endpoint_id,
-> +                                                       crtc_state);
-> +       }
-> +
-> +       if (crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_DBLCLK)
-> +               request_rate *=3D 2;
-> +
-> +       if (!request_rate)
-> +               return -EINVAL;
-> +
-> +       round_rate =3D clk_round_rate(vp->dclk, request_rate);
-> +       if (round_rate < 0)
-> +               return -EINVAL;
-> +       if (abs(round_rate - request_rate) > request_rate / 200) {
-
-Can this truncating division misfire for any non-round rates? It's
-perhaps unlikely, but swapping the expression around to make the 200 a
-multiplier instead of a divisor might be good regardless, given that
-this only runs on AArch64 and thus won't overflow the long type.
-
-Best regards,
-Alexey
+Thanks,
+Fil
 
