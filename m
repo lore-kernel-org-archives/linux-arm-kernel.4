@@ -2,72 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 987F1606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:35:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6E3B606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:41:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XmEEx5Qr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5xRPHo3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GjTpAXBU;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gp2iwoWq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=b0WfRPPN+fYTdB49eDAJ1XnccrtRca+KUw0uN8hof18=; b=XmEEx5QrshCsp1/SYa7ZQhomTS
-	V0nrF+WkG2H+TcfZptyDEJq2gk41A/T/LTizR+xG+LxCTBhNhFkfOXLTZu+jWOshpZlAglKJ9Yq2I
-	E5mH7W4tgNNpleh47kiCv5QotAsUv3cl7G8JKutqDw9VjWwwQubGFdnHf52xDvaqsLcEGm4RITqHV
-	HG/svRWvtv3lGog3/6JdG8Fqcuy5rnw0H9VLgWYHjEZ1FR+kQObQSRXFupT7IezM+mNhrZ50hBkCN
-	AIqxHb6qAV9vUQ8JEPIfjkHdgfo/H32HmO70nmVJ2jXGzAgeV03mGaniK8j3cmdvZSJeA5A3hQIe4
-	9K9tL1GA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=dwDIOg/lrwX5+jgLkk4YZTAOSSSrxUOf8Zy03InI434=; b=GjTpAXBUGj6Qvj
+	JLQLYdRO9qKf8qYRY+63sCB/5GBlyw5fme1y3N4uWW1fTQIbsU217hnHysXWvj1gAmgogF8dCfqp3
+	kZJh5Dsj+u1NDDjcIupxZKHHjnSLmcUOZTa52eXwdzldCZXDLJqv2LcktrLIKMRwpW8FPHxSw5gSM
+	1yfaiin4jFiBaLBqt34hgl3hVJIOmh+Qw9nxS4NnokN/rPgeprFZU9kpFEX4gOwP2XODTSRuskDQ9
+	anvdf+KNFzRPga8bUxxovLzaN7Z5dloZ7EQyG2CzUtoQpsGiabCerl6LIcSqe87zy5gjk0Fr/h9lm
+	XeRcO/F1xqeADqnYZiSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf578-00000005UYO-1fuT;
-	Sun, 20 Dec 2026 00:49:26 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xf5hc-00000005XXJ-33ZL;
+	Sun, 20 Dec 2026 01:27:08 +0000
+Received: from mail-oo1-xc2b.google.com ([2607:f8b0:4864:20::c2b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf56z-00000005UWA-2YXG
+	id 1xf5hX-00000005XSf-1fYD
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 00:49:17 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2243C40E15;
-	Sun, 20 Dec 2026 00:49:17 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D15B1F000D9;
-	Sun, 20 Dec 2026 00:49:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797727757;
-	bh=b0WfRPPN+fYTdB49eDAJ1XnccrtRca+KUw0uN8hof18=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=l5xRPHo35MWAXhdR1w5FIKMFRyrMvKvuNroARg7GrHe9ALlW4Tzd1F2D0xc5KOkSN
-	 Lgjckgub4lU73/NEBjPUqmWLpIB80wtSx2vmob6V1X7XtD9eOUeWl7VepqSPpH5QNg
-	 PmkkfieOruPxVJA9kgO6UQ/qtdxTfTXqZ0J00FgJlNufJ9l4qVWx0/PrKRml3bZg7t
-	 QCNYO3XCoF/nhZpPeff9NmtkraLXky3rByBx6gvpBhCim040lGw50my3V4jcq05h7h
-	 psAZVeKG1fIrWUPAgFoZolX9Z4zwssMWeiG7gSASzx2u2Xi4XEsf5VUNwAWkUVBQGp
-	 SexU5sfsdH7dw==
-Subject: Re: [PATCH net-next v10 2/4] net: stmmac: Integrate dw25gmac into
- hwif handling
-From: netdev-bot+sashiko@kernel.org
-To: jitendra.vegiraju@broadcom.com
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
- alexandre.torgue@foss.st.com, richardcochran@gmail.com, linux@armlinux.org.uk,
- ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
- john.fastabend@gmail.com, sdf@fomichev.me, linux-kernel@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org, bcm-kernel-feedback-list@broadcom.com,
- bpf@vger.kernel.org, horms@kernel.org, florian.fainelli@broadcom.com,
- quic_abchauha@quicinc.com, mohd.anwar@oss.qualcomm.com,
- lorenzo.bianconi@oss.qualcomm.com
-Date: Sun, 20 Dec 2026 00:49:14 +0000
-Message-ID: <179772775495.3147.14847531777332930099@kernel.org>
-In-Reply-To: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
-References: <20261218015600.162555-3-jitendra.vegiraju@broadcom.com>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Sun, 20 Dec 2026 01:27:04 +0000
+Received: by mail-oo1-xc2b.google.com with SMTP id 006d021491bc7-722d0f567c5so1704827eaf.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 17:27:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797730022; x=1798334822; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dwDIOg/lrwX5+jgLkk4YZTAOSSSrxUOf8Zy03InI434=;
+        b=Gp2iwoWqvuXMzKg0C3buFuD+kkH1tBBT5ZzF7dAgl9DOWbj+UBHjy/Y3b8MoBB9Qa5
+         KKhB+WFhJagPmImcqS2IOaH9SwsHEXb6EjsA88+67z7K2oQwj8lZVP6Ko1sm6eWEgzZW
+         0OfN4gK9AM0elPYahC4PK7KNjxJijbPq+AYX4fvfAA+8+GB5Wege+iBEgq6Z9sp8fV+4
+         flCfw4/nMAqQQeD5j5wbBeQoYVhrL1qnLOE1eOKmnwWh+XMSZ6DiapqN/ABpvUbrFqv7
+         AsvcMxF1x9o4Cbk9DNz5NQ1wSA8aOaoLYxLTbchB/qAoq1h0viCmbQRqCDvUDsVnENwJ
+         vieg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797730022; x=1798334822;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dwDIOg/lrwX5+jgLkk4YZTAOSSSrxUOf8Zy03InI434=;
+        b=UdgcuhLLvjB3odwAqS5mLOh/jUZqk30SNtI18UQo42QN6XYJOo8rwrHkBo5HodLkkz
+         3PwbaN/c2/+KqbaMqjLvj48pxLr6iDoFmBh8l2ZAFgYnF3CFkV9/BAInEtdoao5QKXSL
+         Ce8rDR8Lf+WdC8aVfx8QL8pbYQaPdRpZ1T+8Yy0nZCFfn7k6XA7C2J/HiE65jOiTSzV9
+         Pi6MTQzDZTyuMMB4va8EsLiescG9s9YGG/anGayggVY4fMswiTt7EMvvcgrXDQUPAvwD
+         uBav+yhSxYnXsHFOp9s1WItyl4lw+sO9SaZCUwOnKPatiropoP24QsO64CRpnfqK8odS
+         glgQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqIqjdaCzcIx+Ponlnd1Ypp1YB1jWoZ2mEgjUVPfpIgNy6pG6HPYe+dM5ZOQmUKY8lq6KpAEZ5CpyVAM0UylqG@lists.infradead.org
+X-Gm-Message-State: AB4q+uGwzxNZzBRKzHb+T5BAsgIfHG6aOo4atwKEgHIlb8+AJqBqw/Wp
+	9kAJSO08W0Q1xhtp8O/F0UNVHysIQP/mjZAf4Wks9//FbMRFT/K9S+Ps
+X-Gm-Gg: AZFdTZfZEBXaJylRLT0GT7BN8TijneZkzPMpd46N4SGgEkHG0mOdQz7U1TCQu5sJLhq
+	Nz+AS+OQB+Ga5pB+F1s4VNU9mEGzx9NV573CJyGXkcUSwnxdaC4y7qvJpt0YQ/5lv+kWg47xmh1
+	qgS4PIOuwEd2JoC0bXP8kwjwK1NEeWVLfdXyANj6xXNyySQOpSG6YTj58WBUvOvbh0Ngi7bX9Vf
+	//ZBzjb1N+x7TISW5DMPcvtqEoA+oMaAg5/fbBolxoH5RaBucROpuLnaC5pfNK2wWl1NOM5FBPO
+	tRUUA+phaFzt87NaXBaT27SjAxAjAZzCsDdqaQaiYBIzXP4+0YrRuyrHRQurEbscBQkFjQA+PrS
+	+Lc8N4j/olcWkf+NSXfHcdgaeh3eczxlQYGxzaw6yrolLOJAFy45zBpfjh1h1NahR/D4UNaAoEm
+	SyDOg150xbSugIpTTUkCRlQhnXMrmoOh94nmhik0G0A6mLkUi/XRLjeK9G81lGMADZ4XKqKbrrb
+	etl6qu8Ugj5V80sfB5lRuyxkarAiDia7xZcTj/W1jLufDGqC0/ty9CMLi3qHugcncWxxGLzXqWC
+	RVYxeDi4XyubQtLguBYReVDTKewR1Tbg636AcR0ofsbV14lQWFRMwbNx7mwOSRQzvEJlKKO7CeE
+	V6mu9YOIYLcWRKmrqO+yDJn247l5lgsD2XNU+4IKn8V7H64JizEmTbSRbzzuS3IazviHtTE4CvY
+	N+bIJkiVYVGKVNRSw/WOZ3OLFYE8ReTqrWl9bu0iVz40xVzWj2CBnFv7Qh969ZhKBRZAleenbFH
+	S7f
+X-Received: by 2002:a05:6820:2d85:20b0:724:ade3:960d with SMTP id 006d021491bc7-72ec7f9bf87mr1674574eaf.46.1797730022300;
+        Sat, 19 Dec 2026 17:27:02 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd86sm2632007eaf.3.2026.12.19.17.27.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 19 Dec 2026 17:27:02 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Sat, 19 Dec 2026 18:26:16 -0700
+Subject: [PATCH v6 07/16] dmaengine: sun6i: serialize allocator shutdown
+ with channel startup
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-7-46216713522a@gmail.com>
+References: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
+In-Reply-To: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>, 
+ Maxime Ripard <mripard@kernel.org>, Jens Kuske <jenskuske@gmail.com>, 
+ Robert Jarzmik <robert.jarzmik@free.fr>
+Cc: Hongling Zeng <zenghongling@kylinos.cn>, 
+ Chengfeng Ye <cyeaa@connect.ust.hk>, 
+ Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, 
+ dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.17-dev
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_172703_486462_6D9C11F8 
+X-CRM114-Status: GOOD (  18.13  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,298 +113,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 7 potential
-issue(s) to consider.
+If removal races with pending DMA work, the allocator can start a
+transfer and re-enable interrupts after shutdown has masked them.
+A client can also queue the allocator again after tasklet_kill().
 
-Critical: 0 · High: 2 · Medium: 4 · Low: 1
+Only the interrupt handler checks tasklet_shutdown. Making that check
+atomic does not serialize an enqueue with shutdown, and a tasklet
+already queued can still program the controller.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Set the shutdown flag and mask interrupts under the device lock used
+for channel startup. Mask only banks covering configured channels,
+keeping the existing upper bound. For example, the eight channels on
+A64 need only the first interrupt enable register.
 
-- [High] net: stmmac: dw25gmac_dma_init_tx_chan() sleeps in hardirq
-  stmmac_tx_err()
-- [High] net: stmmac: dw25gmac_dma_init() omits XGMAC_INTM_MODE1 for
-  multi-MSI
-- [Medium] The DW25GMAC hwif entry added by this patch makes
-  dw25gmac_setup() reachable during probe, and that function programs…
-- [Medium] net: stmmac: unlocked concurrent indirect DMA access in
-  dw25gmac
-- [Medium] net: stmmac: dw25gmac_dma_init() ignores dma_cfg->txpbl and
-  rxpbl
-- [Medium] net: stmmac: dw25gmac_dma_init_{tx,rx}_chan() drops timeout
-  before ring setup
-- [Low] The new DW25GMAC entry in stmmac_hw[] (hwif.c) pairs `.vlan =
-  &dwxgmac210_vlan_ops` with `.setup = dw25gmac_setup`.
+Check the flag under that lock both when queueing the allocator and
+before it starts more work. Drop the lock before waiting for the IRQ
+handler and tasklet to finish.
 
---
+Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA controller")
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+ drivers/dma/sun6i-dma.c | 33 ++++++++++++++++++++++++---------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
-net: stmmac: Integrate dw25gmac into hwif handling
-
-This adds a DW25GMAC entry to the stmmac_hw[] table in hwif.c. It also
-stores the hardware dev_id in priv->dev_id before mac_setup runs, so a
-glue driver can override it for early adopter DW25GMAC IP that doesn't
-report the new dev_id.
-
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/hwif.c b/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> index 8d26b43ab2a6a..f381fdb1e58ae 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/hwif.c
-> @@ -287,6 +287,27 @@ static const struct stmmac_hwif_entry {
->  		.mmc = &dwxgmac_mmc_ops,
->  		.est = &dwmac510_est_ops,
->  		.setup = dwxlgmac2_setup,
-> +	}, {
-> +		.core_type = DWMAC_CORE_XGMAC,
-> +		.min_id = DW25GMAC_CORE_4_00,
-> +		.dev_id = DW25GMAC_ID,
-> +		.regs = {
-> +			.ptp_off = PTP_XGMAC_OFFSET,
-> +			.mmc_off = MMC_XGMAC_OFFSET,
-> +			.est_off = EST_XGMAC_OFFSET,
-> +		},
-> +		.desc = &dwxgmac210_desc_ops,
-> +		.dma = &dw25gmac400_dma_ops,
-> +		.mac = &dwxgmac210_ops,
-> +		.vlan = &dwxgmac210_vlan_ops,
-
-[Severity: High]
-With multi-MSI enabled, does dw25gmac_dma_init() need to set the DMA
-interrupt mode the way dwxgmac2_dma_init() does?
-
-dwxgmac2_dma_init() has this:
-
-    if (dma_cfg->multi_msi_en) {
-        value = readl(ioaddr + XGMAC_DMA_MODE);
-        value = u32_replace_bits(value, XGMAC_INTM_MODE1,
-                                 XGMAC_INTM_MASK);
-        writel(value, ioaddr + XGMAC_DMA_MODE);
-    }
-
-dw25gmac_dma_init() never writes XGMAC_DMA_MODE, and
-dw25gmac400_dma_ops reuses dwxgmac2_dma_reset(), so INTM is left at
-its reset value of 0. In that mode every per-channel TX/RX
-completion also asserts the common sbd_intr_o line.
-
-stmmac_main.c sets dma_cfg->multi_msi_en for STMMAC_FLAG_MULTI_MSI_EN,
-and stmmac_request_irq_multi_msi() puts stmmac_mac_interrupt() on
-the common line. That handler only deals with MAC level events, so
-under traffic it is entered for every DMA completion and finds
-nothing to do. That is a lot of spurious interrupts on the datapath
-and undermines the point of the per-queue vectors.
-
-The BCM8958x glue later in the series sets STMMAC_FLAG_MULTI_MSI_EN,
-so it hits this on every packet.
-
-Does DW25GMAC have the INTM field at the same place in
-XGMAC_DMA_MODE? If so, can the same block be added to
-dw25gmac_dma_init()?
-
-[Severity: Medium]
-If an indirect channel access times out, does the descriptor ring
-base still get programmed?
-
-dw25gmac_dma_init_tx_chan() and dw25gmac_dma_init_rx_chan() return
-void. Each does four rd_dma_ch_ind()/wr_dma_ch_ind() calls and
-returns early on any error, for example:
-
-    ret = rd_dma_ch_ind(ioaddr, MODE_TXDESCCTRL, chan, &value);
-    if (ret)
-        return;
-
-That skips the XGMAC_DMA_CH_TxDESC_HADDR/LADDR(chan) writes, or the
-RxDESC ones, at the end of the function, and the caller can't tell.
-stmmac_init_dma_engine(), stmmac_enable_rx_queue(),
-stmmac_enable_tx_queue(), stmmac_xdp_open() and stmmac_tx_err() all
-go on to set the tail pointer and start DMA.
-
-After a DMA reset, the channel is left with the reset value of the
-descriptor base, presumably 0, and DMA is started on it. The AF_XDP
-pool path is worse. stmmac_disable_tx_queue() frees the old ring and
-stmmac_enable_tx_queue() allocates a new one before calling
-stmmac_init_tx_chan(). On a timeout the hardware still points at the
-freed coherent ring when stmmac_start_tx_dma() runs, and the RX side
-has the same problem.
-
-This only happens on an indirect access timeout, but when it does the
-result is DMA into memory the driver no longer owns. Should the
-descriptor base writes happen regardless of the indirect accesses
-failing, or should the failure be propagated, which would mean
-changing init_tx_chan/init_rx_chan to return int?
-
-[Severity: Medium]
-This entry activates dw25gmac_dma_init(). Should it honour
-dma_cfg->txpbl and dma_cfg->rxpbl?
-
-dw25gmac_dma_init() programs dma_cfg->pbl into both burst fields:
-
-    value |= FIELD_PREP(XXVGMAC_TXPBL, dma_cfg->pbl);
-    ...
-    value |= FIELD_PREP(XXVGMAC_RXPBL, dma_cfg->pbl);
-
-struct stmmac_dma_cfg in include/linux/stmmac.h documents txpbl and
-rxpbl as separate limits, with pbl substituted only when they are
-zero. The other DMA backends follow that, for example
-dwxgmac2_dma_init_rx_chan() and dwxgmac2_dma_init_tx_chan() use
-rxpbl ?: pbl and txpbl ?: pbl.
-
-stmmac_platform.c parses snps,txpbl and snps,rxpbl from DT into those
-fields, and defaults pbl to DEFAULT_DMA_PBL when snps,pbl is absent.
-A DW25GMAC described in DT with snps,txpbl or snps,rxpbl silently
-gets pbl in both directions instead. A glue driver that sets only
-txpbl and rxpbl and leaves pbl at 0 gets a burst limit of 0.
-
-It also no longer matches stmmac_set_gso_features(), which decides
-TSO eligibility from dma_cfg->txpbl ?: dma_cfg->pbl being at least 4
-and assumes that is what the hardware was programmed with.
-
-The BCM8958x glue later in the series only sets pbl, so it is not
-affected.
-
-Can dw25gmac_dma_init() use dma_cfg->txpbl ?: dma_cfg->pbl and
-dma_cfg->rxpbl ?: dma_cfg->pbl like the other backends?
-
-[Severity: Medium]
-With this entry, is anything serializing access to the indirect
-channel registers?
-
-rd_dma_ch_ind() and wr_dma_ch_ind() in dw25gmac.c each do a
-multi-step sequence on the single device-wide pair
-XXVGMAC_DMA_CH_IND_CONTROL and XXVGMAC_DMA_CH_IND_DATA: write DATA
-(for a write), write CONTROL with the mode and channel, poll for
-XXVGMAC_OB to clear, then read DATA (for a read). No lock is held.
-
-dw25gmac_dma_init_tx_chan() and dw25gmac_dma_init_rx_chan() use
-them, and both can run concurrently at runtime:
-
-- With STMMAC_FLAG_MULTI_MSI_EN, stmmac_msi_intr_tx() is a separate
-  IRQ per TX channel. Two channels taking tx_hard_error at the same
-  time run stmmac_tx_err() -> stmmac_init_tx_chan() on two CPUs.
-
-- stmmac_xdp_enable_pool() and stmmac_xdp_disable_pool() only stop
-  the target queue, then call stmmac_enable_rx_queue() and
-  stmmac_enable_tx_queue() in process context. A TX hard error IRQ on
-  another queue can run stmmac_tx_err() in the middle of that, on
-  another CPU or by interrupting the same one.
-
-If two sequences interleave, one side's CONTROL or DATA write lands
-inside the other's transaction. The descriptor cache size, prefetch
-threshold or TC mapping gets programmed into the wrong channel, or a
-read returns another channel's value. Nothing reports it.
-
-Since one of the callers is a hardirq handler, this seems to need an
-IRQ-safe spinlock around each indirect transaction, which also means
-the poll inside has to be the atomic variant. Is there a reason it is
-safe as is, or would you add a lock for the indirect pair?
-
-[Severity: High]
-With this entry, the TX error recovery path can now reach
-dw25gmac_dma_init_tx_chan(). Doesn't that run in hardirq context?
-
-dwxgmac2_dma_interrupt() returns tx_hard_error on XGMAC_TPS or
-XGMAC_FBE. stmmac_interrupt() (through stmmac_dma_interrupt()) and
-stmmac_msi_intr_tx() both handle that by calling stmmac_tx_err()
-directly from the IRQ handler. stmmac_tx_err() then calls
-stmmac_init_tx_chan(), which is dw25gmac_dma_init_tx_chan() for this
-entry.
-
-dw25gmac_dma_init_tx_chan() does four indirect accesses through
-rd_dma_ch_ind() and wr_dma_ch_ind() in dw25gmac.c. Both helpers poll
-with a sleeping poll:
-
-    ret = readl_poll_timeout(ioaddr + XXVGMAC_DMA_CH_IND_CONTROL,
-                             reg_val, !(reg_val & XXVGMAC_OB),
-                             100, 10000);
-
-The non-zero sleep_us makes poll_timeout_us() call might_sleep_if(),
-and usleep_range() whenever XXVGMAC_OB is still set on the first read.
-On a DW25GMAC, any TX hard error then sleeps in hardirq. That is a
-scheduling while atomic bug, and CONFIG_DEBUG_ATOMIC_SLEEP will warn
-even when the first read succeeds.
-
-Can these helpers use readl_poll_timeout_atomic()? Or is the indirect
-access slow enough that the recovery needs to be deferred out of the
-IRQ handler for this core?
-
-[Severity: Low]
-This entry uses dwxgmac210_vlan_ops, which has the hardware tag filter
-callbacks. Should dw25gmac_setup() also set mac->num_vlan?
-
-dwxgmac2_setup() in dwxgmac2_core.c does this:
-
-    mac->num_vlan = stmmac_get_num_vlan(priv->ioaddr);
-
-dw25gmac_setup() has no such call. num_vlan therefore stays 0 from
-devm_kzalloc_obj() in stmmac_hwif_init().
-
-stmmac_vlan_rx_add_vid(), stmmac_vlan_rx_kill_vid() and
-stmmac_vlan_restore() in stmmac_main.c all gate the perfect filter path
-on this field:
-
-    if (priv->hw->num_vlan) {
-        ret = stmmac_add_hw_vlan_rx_fltr(priv, ndev, priv->hw, proto, vid);
-
-Take a DW25GMAC probed through this entry with no plat->mac_setup. Its
-VLAN tag filter table is never programmed, and filtering falls back to
-the hash filter only.
-
-The BCM8958x glue later in the series sets mac->num_vlan = BRCM_MAX_VLANS
-itself, so it doesn't hit this. Other DW25GMAC integrations that use the
-generic setup path would.
-
-> +		.hwtimestamp = &stmmac_ptp,
-> +		.ptp = &stmmac_ptp_clock_ops,
-> +		.mode = NULL,
-> +		.tc = &dwmac510_tc_ops,
-> +		.mmc = &dwxgmac_mmc_ops,
-> +		.est = &dwmac510_est_ops,
-> +		.setup = dw25gmac_setup,
-
-[Severity: Medium]
-With this entry, probe can now reach dw25gmac_setup(). Will a 25G link
-then be programmed as 10G?
-
-dw25gmac_setup() in dwxgmac2_core.c puts the 25G encoding in the xgmii
-field:
-
-    mac->link.xgmii.speed25000 = XGMAC_CONFIG_SS_25000;
-
-The only reader of a 25G speed value is stmmac_mac_link_up() in
-stmmac_main.c, and it reads the xlgmii field:
-
-    case SPEED_25000:
-        ctrl |= priv->hw->link.xlgmii.speed25000;
-        break;
-
-For DW25GMAC, link.xlgmii.speed25000 is never set, so it stays 0.
-link.caps includes MAC_25000FD, so phylink can resolve SPEED_25000, for
-example on 25GBASE-R. stmmac_mac_link_up() then clears the SS bits and
-writes back 0, which is XGMAC_CONFIG_SS_10000. The MAC runs at 10G while
-the link is at 25G, and no warning is printed.
-
-The in-series BCM8958x glue uses mac_setup and limits the link to 10G,
-so it avoids this. A platform with a real 25G DW25GMAC on this generic
-path would hit it.
-
-Should dw25gmac_setup() set link.xlgmii.speed25000 instead? The other
-option is for stmmac_mac_link_up() to pick the field based on the
-interface.
-
-> +		.quirks = NULL,
->  	},
->  };
-
-[ ... ]
+diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
+index cd5ab3524891..bb867ddc7175 100644
+--- a/drivers/dma/sun6i-dma.c
++++ b/drivers/dma/sun6i-dma.c
+@@ -223,7 +223,7 @@ struct sun6i_dma_dev {
+ 	spinlock_t		lock;
+ 	struct reset_control	*rstc;
+ 	struct tasklet_struct	task;
+-	atomic_t		tasklet_shutdown;
++	bool			tasklet_shutdown;
+ 	struct list_head	pending;
+ 	struct dma_pool		*pool;
+ 	struct sun6i_pchan	*pchans;
+@@ -526,6 +526,14 @@ static int sun6i_dma_start_desc(struct sun6i_vchan *vchan)
+ 	return 0;
+ }
+ 
++static void sun6i_dma_schedule(struct sun6i_dma_dev *sdev)
++{
++	lockdep_assert_held(&sdev->lock);
++
++	if (!sdev->tasklet_shutdown)
++		tasklet_schedule(&sdev->task);
++}
++
+ static void sun6i_dma_tasklet(struct tasklet_struct *t)
+ {
+ 	struct sun6i_dma_dev *sdev = from_tasklet(sdev, t, task);
+@@ -534,6 +542,11 @@ static void sun6i_dma_tasklet(struct tasklet_struct *t)
+ 	unsigned int pchan_idx;
+ 
+ 	spin_lock_irq(&sdev->lock);
++	if (sdev->tasklet_shutdown) {
++		spin_unlock_irq(&sdev->lock);
++		return;
++	}
++
+ 	list_for_each_entry(vchan, &sdev->slave.channels, vc.chan.device_node) {
+ 		spin_lock(&vchan->vc.lock);
+ 
+@@ -622,8 +635,7 @@ static irqreturn_t sun6i_dma_interrupt(int irq, void *dev_id)
+ 			status = status >> DMA_IRQ_CHAN_WIDTH;
+ 		}
+ 
+-		if (!atomic_read(&sdev->tasklet_shutdown))
+-			tasklet_schedule(&sdev->task);
++		sun6i_dma_schedule(sdev);
+ 		ret = IRQ_HANDLED;
+ 	}
+ 	spin_unlock_irqrestore(&sdev->lock, flags);
+@@ -1068,7 +1080,7 @@ static void sun6i_dma_issue_pending(struct dma_chan *chan)
+ 	if (vchan_issue_pending(&vchan->vc)) {
+ 		if (!vchan->phy && list_empty(&vchan->node)) {
+ 			list_add_tail(&vchan->node, &sdev->pending);
+-			tasklet_schedule(&sdev->task);
++			sun6i_dma_schedule(sdev);
+ 			dev_dbg(dmaengine_chan_dev(chan), "vchan %p: issued\n",
+ 				&vchan->vc);
+ 		}
+@@ -1117,14 +1129,17 @@ static struct dma_chan *sun6i_dma_of_xlate(struct of_phandle_args *dma_spec,
+ 
+ static inline void sun6i_kill_tasklet(struct sun6i_dma_dev *sdev)
+ {
++	u32 max_banks = DMA_MAX_CHANNELS / sdev->cfg->num_channels_per_reg;
++	u32 banks = min(sun6i_dma_irq_banks(sdev), max_banks);
++	unsigned long flags;
+ 	int i;
+ 
+-	/* Disable all interrupts from DMA */
+-	for (i = 0; i < DMA_MAX_CHANNELS / sdev->cfg->num_channels_per_reg; i++)
++	/* Exclude new starts and allocator scheduling before draining either. */
++	spin_lock_irqsave(&sdev->lock, flags);
++	sdev->tasklet_shutdown = true;
++	for (i = 0; i < banks; i++)
+ 		sun6i_write_irq_en(sdev, i, 0);
+-
+-	/* Prevent spurious interrupts from scheduling the tasklet */
+-	atomic_inc(&sdev->tasklet_shutdown);
++	spin_unlock_irqrestore(&sdev->lock, flags);
+ 
+ 	/* Make sure we won't have any further interrupts */
+ 	devm_free_irq(sdev->slave.dev, sdev->irq, sdev);
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218015600.162555-1-jitendra.vegiraju%40broadcom.com
+2.53.0
+
 
