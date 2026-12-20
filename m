@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E6A0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 15:25:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58F60606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 15:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ptHGdOtS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Su2Ss+pm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0A2RQrOq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pk4/utah
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
 	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=; b=ptHGdOtSNYiL3h
-	QBWhkT6EMx2nUMKQSs2nnw9O6b4jcNHN36G1CRXWCQaw5T665RMYPCOrulZSX5ICdwQq00YWBgsRi
-	/YXcFxLvGhpSPZ6Ydw/bCJk4UDLkqkCR08FrZZjYjSii8CiIRKqUgEDSX0Wwlyz1exrUu7j1SzIwv
-	9DDCY3A0IMsUMAiA1HNo3/8eIWOr+UgTda5xieI6/GYjLuYbcOKE8abKO9NwWYFRkdnW1N1pkF+0u
-	7HD2txmifEHQvwtgyvT5qBMDchhKjYry3FK+0AaD9L9o/eScPwuBAVB7oI172KNzITrB6j0kQXR19
-	aiN+wGNvJwgwOSye6wJA==;
+	List-Owner; bh=T4rax96c4q+upiBbkNVm7YUP9eGm8J0xVGeJZApEM2A=; b=0A2RQrOq8wpQV4
+	7K1LxMWutYlrWE2JAEP07FEILSPJVGikJW3TPgBPfvaEqRWCRYx7bMC8pAYV2F5LwGXMBAx37ZLRu
+	XaEjl/YnHE47y1BYq+jkiuyxZ/CxyPcAt5EuflcABk3CsK8cuxUbVltEMJYEVDUqIhIYbThy6RW52
+	CxOjJtIGvcOqv7yphj3A849IvUIenYqCbBx2mR5hR+BjR8kyMG4HXxg3ycaVbUji16NwA395WQSkC
+	tyGYDStoY+zPqOTs3FLdGYe+TSDu9zKspFFK/HjSy3v/y2wNH/KQs4OdLxdZCaojVyuK6cFHJnWft
+	Icyxmhklm77cLAtvjn5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfImY-00000006RV9-2pip;
-	Sun, 20 Dec 2026 15:25:06 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfIpl-00000006Rp6-0Co0;
+	Sun, 20 Dec 2026 15:28:25 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfImX-00000006RUH-06RS
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 15:25:05 +0000
+	id 1xfIpj-00000006Rom-2tqc;
+	Sun, 20 Dec 2026 15:28:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 70B344063B;
-	Sun, 20 Dec 2026 15:25:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D3581F000DB;
-	Sun, 20 Dec 2026 15:25:02 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D2D9E6148D;
+	Sun, 20 Dec 2026 15:28:22 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A0E71F000D9;
+	Sun, 20 Dec 2026 15:28:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797780303;
-	bh=QkOZ43CGSikukUE40axQ5uABGw0ktyQG9B8sENm89/8=;
+	s=k20260515; t=1797780502;
+	bh=T4rax96c4q+upiBbkNVm7YUP9eGm8J0xVGeJZApEM2A=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Su2Ss+pmPXVd8sC5N7CStebHSV2BdQBcmrlCFFGUaaUleYT114U0NsxNsTPEAUmbr
-	 AfsiLTntsjvnV7k8IkZHeqdsEq6C6Py1UG15jFZVoT+EohIlMQIMBJ+fdVTANLZhFv
-	 jFnEjO17DPLVYdOA2aeWhO5OJJFSEVmRw1sc7Z6cPnsFZDJZB0BI08HXDk4wEHUuxd
-	 4ePZQGQpjvrV5IcZhRgdjqFeM8pALe9k0sJpVU2QfNc6xqM3g90qupy5nRh0uDjh7U
-	 uczIrWRFAtazydMFjGMNlEk7Xv2VJmfbWdQV7LQ6wQ763OUi7B4+/if0jEROpdh2VC
-	 1neTZXw19LJGA==
-Date: Sun, 20 Dec 2026 07:25:01 -0800
+	b=Pk4/utahwFlnEJJSG5cZH+d8r6M9sU6K2JMbUjPM77jzXRK7QyLL+F98YzatqfY9y
+	 ou8WZhIbaBcENhvPQheqB/trY/0/mHQ7L4B5VW/qu9bf7hBt2XwtrHUcYOrP7wPL0Z
+	 RlcPCkLjY413Pk4yh+0RZHXODcPZz/ZmJnHKbVErv6Nr1+Btgr9mY9545JSClove6P
+	 vEYxSv8tE3u48ribGssXEOiv6bdoUKJYQxQxrbFLPEtjfek4iDfOnVAhRZwzFKdwAZ
+	 FrFnya0jovI9EcuNiIiEoy3ffRQsp1TFk74FoWVCudt4Gw70X70DZutbTpklZ2Fq73
+	 ovI51Db1jBNXA==
+Date: Sun, 20 Dec 2026 07:28:21 -0800
 From: Jakub Kicinski <kuba@kernel.org>
-To: "Jitendra Vegiraju" <jitendra.vegiraju@broadcom.com>
-Cc: netdev@vger.kernel.org, maxime.chevallier@bootlin.com,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- pabeni@redhat.com, mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- richardcochran@gmail.com, linux@armlinux.org.uk, ast@kernel.org,
- daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
- sdf@fomichev.me, linux-kernel@vger.kernel.org,
- linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org,
- bcm-kernel-feedback-list@broadcom.com, bpf@vger.kernel.org,
- horms@kernel.org, florian.fainelli@broadcom.com, quic_abchauha@quicinc.com,
- mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com
-Subject: Re: [PATCH net-next v10 4/4] net: stmmac: Add BCM8958x driver to
- build system
-Message-ID: <20261220072501.2933696a@kernel.org>
-In-Reply-To: <20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
-References: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
-	<20261218015600.162555-5-jitendra.vegiraju@broadcom.com>
+To: Sandeep Haemoon <sandeeph@loljews.com>
+Cc: netdev@vger.kernel.org, Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi
+ <lorenzo@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo
+ Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>,
+ Mason Chang <mason-cw.chang@mediatek.com>, Frank Wunderlich
+ <frank-w@public-files.de>, linux-mediatek@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v10 2/2] net: ethernet: mtk_eth_soc: add 9K
+ jumbo
+Message-ID: <20261220072821.01e8b873@kernel.org>
+In-Reply-To: <patch-0192168308dc1a48f369ac6930336118@loljews.com>
+References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
+	<patch-0192168308dc1a48f369ac6930336118@loljews.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
@@ -84,12 +81,14 @@ X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 17 Dec 2026 17:56:00 -0800 Jitendra Vegiraju wrote:
-> +config DWMAC_BRCM
+On Fri, 18 Dec 2026 04:52:25 +0200 Sandeep Haemoon wrote:
+> The driver caps max_mtu at 2030 bytes and programs the MAC max-rx
+> field for at most 2048-byte frames, so an MTU above 2030 is rejected
+> and 9K jumbo frames are not usable on the 10G XGMII MACs.
 
-We are wrapping up the 7.5 release, I'd prefer not to add new kconfig
-symbols this late. Please repost in the second week of Jan (once
-net-next reopens)
+the commit message needs to be trimmed down for human consumption.
+Please find the appropriate guidance in the process docs (not 
+just ask your AI to make it shorter)
 -- 
-pw-bot: defer
+pw-bot: cr
 
