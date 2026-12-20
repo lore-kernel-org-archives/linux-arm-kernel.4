@@ -2,107 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDEF606A32F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:28:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D828606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 01:33:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YFaJ5Lws;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FQj9OPj3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cF5Mu1BZ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hMoXF3XZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QanKagcJaAIRnORo85Yy97ShR3RUBGv1mteZ4gsHqes=; b=YFaJ5LwsOTQCDY
-	O5vJJV0cRP0bno2ey6AQMrs3aRP1M9YuTFuz7nlX2V8+cKhLb6Tx8U23XkrJy8+UMHSpadB/LeAwx
-	qj9eoPwQ67oyZu99/KRp7fcDLe/eS+H+cZbdnfhCg2Si/ma7gmhssGN1TxBmpS5IIY7CqQdz4lIU4
-	FdNkfGiNA7XUwnce/ILuk40bOhSlbIc4q/2ZEif2dCSCys5LqeVGm+yp3TnQY04NgImk7ZbK461Bq
-	xUxrlPCLtZT37GOfCeyEX1tnM+b4AwoA2zV88KF1ZbGYJBya+nUU6ASNwWqiUBZNFZ4vb5D/Kc1/w
-	saKD9PE1g0FZErbiy9zQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=9bHDfERf6a+42cAgHfBDIhW1GDc0zpLrcMr5fNk12YE=; b=cF5Mu1BZRW0S0STO6HtTeB/zlA
+	IBaZxnzOoTq93AaWkDsf87YoJGQnXCN+T75M2LpirJD1PgJX1QoW37yoIdfFfrjRXzCH9H6ek6jsr
+	C24hNuUGMX5E41MFb1dQ0MakGzpDPKeT+/i1YuEEgJJIZB9+aSVk3afTLDIZTJoM4peqyh16+rQxP
+	pisky6e0TTc3cM+A3LrS5Uhzc5JFo7dWxMkbwUFL9K/mGCRbVYKXJUYELkXe4pPmaIYxwMW3e7ucq
+	m4m2ejOpDagG5O9PcAd0JNyyauB0k4V8hcLfWLaMYvYnUE/RAmaqrN3WmAOvZ9LPebCMs6D5aCpvB
+	SCzy/Iug==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5if-00000005YGX-0MXV;
-	Sun, 20 Dec 2026 01:28:13 +0000
-Received: from mail-ot1-x32e.google.com ([2607:f8b0:4864:20::32e])
+	id 1xf5Cz-00000005VZl-3eGJ;
+	Sun, 20 Dec 2026 00:55:29 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xf5ha-00000005XUN-37kS
+	id 1xf5Cp-00000005VXX-1JTw
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 01:27:08 +0000
-Received: by mail-ot1-x32e.google.com with SMTP id 46e09a7af769-8650c6922d4so1180102a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 17:27:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797730026; x=1798334826; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=QanKagcJaAIRnORo85Yy97ShR3RUBGv1mteZ4gsHqes=;
-        b=FQj9OPj3fbAa/I7z0XRbaRZA5Y1f99B63DRYZZxmLq0ipN5FurELN0AoKLsEfXLdAZ
-         DVMrSZMtMIRBsHUIAmOLQgccHYWXuzvm2LlQ//1Qw1DPcTxIP8+bFFCvEiHNl8Ms/AnG
-         XM/o9DCDEJP2sXAozhUGMTJB3NpBw6/o+krv5lfQbwf2zx8DPHG1Us82ObzDHFeUBajq
-         TJ0m84J0M/6gN/ZtvrbA55g06p89ocMYaAQxkTpxHGg2Juo0NGieeNVyBcrmtX1g4Eck
-         kxy9wUki5cytgtqPvxHiwW5M4IPSU5qf/Tu2JdLgZHOwCDVacQ4fOarjVKZnxYqNB4bw
-         Nk7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797730026; x=1798334826;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QanKagcJaAIRnORo85Yy97ShR3RUBGv1mteZ4gsHqes=;
-        b=s40SRiqnnuuxvtws3JayzRa07cd7GKVaaSEWNurkawU4W++F0Xq4qOUy1lGy8LsuIt
-         6HTnf04/mL2MP4TK0X/uTVRk4uAZqQwq0x8og/3ZAc4rWuzuDSIZIOu5FhEIAjGRAT1M
-         78ujBcDRupeFd51b/UOQ2HLOCRGIccudAIEi/VKI2r9zFpX3shHwAZB3QBhCo/i+VLll
-         6aV9zlPJ1S2T6eKTkgfbDIPNnwnlqbFWj5eIwAecdijhAHpSdqKObL3vkxnXoOsc8wol
-         lhTNcqbolN6QXnymL9s1UY19sVPR2NoYOpCuL1yqB5SQ/BlaYhMTMKAYR7E+C30Z6vKP
-         35zg==
-X-Forwarded-Encrypted: i=1; AL+hErE3FEWfQh5d8ftrjOvqh3ct1HXNh2taf+EZWkaWTpw4IHO7QBlh1Wu70aHU70tXLex296pT21H2Br+/SpTIqgpU@lists.infradead.org
-X-Gm-Message-State: AB4q+uHMLPIQ5moYZIgvrvcNR9VjSjraPFV8l5PmHYjwx+hsgZ7mBGYu
-	5GWQBnAFodtM4PRA5bxmX5Dou890eyX/zejvxosVHXSjd8uScCi8GzfP
-X-Gm-Gg: AZFdTZfq3Di70aUvcqK0f9PphThHleU4pTwG1Y8K5iQtE8oBADlWmgr8iyragWoo/vC
-	USFFDEYnLptwF66AU3xTScnQA/asyTw2FifsqNI2zQEh29bEqsnxs1C3rbpCJMYtrIRbBViaTSx
-	RFRZnTAakIbRAyh4jANnRrcwRpT6+vnqphnAsyiGTrEbx7XBsA9FL4P42rFnaOEjf2F50QTPG0s
-	hkar8eY/nDBcN5wA/1kfQaecKLYCqX5+w7MN1/457ZwaKS3aFFpoNQVVFauCburQGUfStldHRSh
-	hKIljlKGEO8rRpkjqC9woE8wBC9SFEc/syq8/lae2x3sqQZBIpgHDiPbt/3rjnXiSDGakWeh3a/
-	kVzsXYGN8BI1YbbXuL/Iw3BmYf+4kYeuOdnzCYRvlyBs4fVh2w+RZGSM+NAe8nMyAEjsNh0z1+Y
-	gjOvO48UcBvFFqb7BKUIRk/tvB9hOT8m4m/HZYIIZlTp9UGMgC9Jqi1iZKW+V00HI+azv5QRX/a
-	USkzAoZAe4uMx1H+XF64FJUMZ+XB7u61r4BfyV4JeNb+Mtu7zf1PY+cqDauIYIIFvtlFMfEfhZm
-	pthYjatCWM19VG4dJ2/ujcli2HZdsz1D00fHJs3K8qZYEzMdVaYPYR6AU+Fnoe6Iou9mOOyvSeR
-	lC+5nCXn6Yp8+7efT3BZBb42PD4qbUS3eVDR86EPnFLZlELmcoP4dNbrUzFbU0iurwkuV/4xUXg
-	FKMzwEX87borOt7EjGTvMsGmxoVAm2ynnqqfzl0t4N5yCsuEeuL3NwkQtidPdO4W1LahjhxG8cI
-	6H4
-X-Received: by 2002:a05:6820:1353:b0:71b:cfa4:c1c4 with SMTP id 006d021491bc7-72ee09f88famr1717651eaf.48.1797730025696;
-        Sat, 19 Dec 2026 17:27:05 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e6735cd86sm2632007eaf.3.2026.12.19.17.27.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 19 Dec 2026 17:27:05 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Sat, 19 Dec 2026 18:26:19 -0700
-Subject: [PATCH v6 10/16] dmaengine: sun6i: use the channel pause enable
- bit
+	Sun, 20 Dec 2026 00:55:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C2ED140DA9;
+	Sun, 20 Dec 2026 00:55:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F22A1F000DE;
+	Sun, 20 Dec 2026 00:55:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797728118;
+	bh=9bHDfERf6a+42cAgHfBDIhW1GDc0zpLrcMr5fNk12YE=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=hMoXF3XZm4W2KxH+nmmavdlIjGDA8zh0QLLxebj0CbLgRJqwlrEzy3vCXomHyHhlr
+	 nivr/gxBjK9p6GfNEpfGbBoQ/JCcg/o+CeJ3BnFyENjbqLKZPoT9rVKfkbTToyQ7jB
+	 kNCXY0yUuHPHmMVd0I4IGYQq1QFvg0XaxS+TWUmnKsZv/ln8Pp7jz3BfxjmdvMtb3K
+	 /64HYSU4JcRuAyWZh8wWnNrKZFcDhb5iXTx00rknlKwb4lArEkRHpDdpe8jHHwEkTH
+	 FXFf6Mw2J4zEWTQCwLjpGTGc1sj1eYZdZBZlxbBSTvaa/MMk4fZ3pYdUATSzAV3Ag5
+	 f+X4Vx3SlWJdA==
+Subject: Re: [PATCH net-next v6 03/10] dt-bindings: net: qcom,ethqos: add
+ qcom,shikra-ethqos compatible
+From: netdev-bot+sashiko@kernel.org
+To: mohd.anwar@oss.qualcomm.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, afd@ti.com, andrew@lunn.ch, hkallweit1@gmail.com,
+ linux@armlinux.org.uk, richardcochran@gmail.com, andersson@kernel.org,
+ konradybcio@kernel.org, alexandre.torgue@foss.st.com, peppe.cavallaro@st.com,
+ joabreu@synopsys.com, maxime.chevallier@bootlin.com,
+ mcoquelin.stm32@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
+Date: Sun, 20 Dec 2026 00:55:16 +0000
+Message-ID: <179772811690.3147.2054847470034709769@kernel.org>
+In-Reply-To: <20261218-shikra_ethernet-v6-3-c0f7e076b0b3@oss.qualcomm.com>
+References: <20261218-shikra_ethernet-v6-3-c0f7e076b0b3@oss.qualcomm.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-10-46216713522a@gmail.com>
-References: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
-In-Reply-To: <20261219-submit-sun6i-dma-lifetime-next-v1-v6-0-46216713522a@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>, 
- Maxime Ripard <mripard@kernel.org>, Jens Kuske <jenskuske@gmail.com>, 
- Robert Jarzmik <robert.jarzmik@free.fr>
-Cc: Hongling Zeng <zenghongling@kylinos.cn>, 
- Chengfeng Ye <cyeaa@connect.ust.hk>, 
- Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, 
- dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, Frank Li <Frank.Li@nxp.com>
-X-Mailer: b4 0.17-dev
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_172707_053888_E80FCC8C 
-X-CRM114-Status: GOOD (  13.80  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,46 +78,207 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The channel pause register uses bit 0 to suspend DMA requests. Bit 1 is
-reserved, but sun6i_dma_pause() writes only that bit and returns success.
-An active peripheral transfer can therefore continue while its client
-expects it to be paused, for example while the 8250 driver reads RX
-residue and copies a partially filled receive buffer.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Use bit 0, as specified by the H616 DMA channel pause register.
-This fixes the pause request itself; it does not add paused-state
-reporting or change the handling of transactions already on the bus.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-Fixes: 555859308723 ("dmaengine: sun6i: Add driver for the Allwinner A31 DMA controller")
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
----
- drivers/dma/sun6i-dma.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index dea496bed807..039b583c5c8e 100644
---- a/drivers/dma/sun6i-dma.c
-+++ b/drivers/dma/sun6i-dma.c
-@@ -71,7 +71,7 @@
- #define DMA_CHAN_ENABLE_STOP		0
- 
- #define DMA_CHAN_PAUSE		0x04
--#define DMA_CHAN_PAUSE_PAUSE		BIT(1)
-+#define DMA_CHAN_PAUSE_PAUSE		BIT(0)
- #define DMA_CHAN_PAUSE_RESUME		0
- 
- #define DMA_CHAN_LLI_ADDR	0x08
+- [Medium] The Shikra branch of qcom,ethqos.yaml requires `pcie-tile-axi-
+  noc` (clock index 5) on every qcom,shikra-ethqos node.
+- [Low] In Documentation/devicetree/bindings/net/qcom,ethqos.yaml the
+  patch declares `operating-points-v2` and `opp-table` under the top-…
+- [Low] The commit message says "Shikra's EMAC supports RGMII only".
+- [Low] For EMAC0, the operating-points-v2 description in
+  qcom,ethqos.yaml (lines 86-89) asks for three separate OPP rates:…
+
+--
+
+dt-bindings: net: qcom,ethqos: add qcom,shikra-ethqos compatible
+
+This patch adds the qcom,shikra-ethqos compatible to the qcom,ethqos and
+snps,dwmac bindings. Shikra needs six clocks, including two NOC access
+clocks, plus operating-points-v2 and power-domains, and a new if/else
+block in allOf enforces this. Existing compatibles stay limited to four
+clocks.
+
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> index ef520f8105773..3dd2bda1af514 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ethqos.yaml
+
+[ ... ]
+
+> @@ -81,6 +83,14 @@ properties:
+>        - const: cpu-mac
+>        - const: mac-mem
+>  
+> +  operating-points-v2:
+> +    description: |
+> +      For Shikra, the OPP table specifies the rates for the NOC access
+> +      clocks in "stmmaceth", "axi-noc", "pcie-tile-axi-noc" order.
+
+[Severity: Low]
+For EMAC0, this description asks for three separate OPP rates. Can these
+clocks actually run at different rates?
+
+In drivers/clk/qcom/gcc-shikra.c, gcc_emac0_axi_clk,
+gcc_emac0_axi_sys_noc_clk and gcc_pcie_tile_axi_sys_noc_clk are all
+branches of gcc_emac0_axi_clk_src. None of them has its own divider, and
+all of them pass rate requests up to the parent:
+
+	.name = "gcc_emac0_axi_clk",
+	.parent_hws = (const struct clk_hw*[]) {
+		&gcc_emac0_axi_clk_src.clkr.hw,
+	},
+	.num_parents = 1,
+	.flags = CLK_SET_RATE_PARENT,
+
+The driver later in the series uses dev_pm_opp_config_clks_simple(),
+which calls clk_set_rate() on each clock in turn. If so, every call
+reprograms the same RCG and the last value wins.
+
+A DT that gives these three clocks different opp-hz values would pass
+validation. The hardware would then run at a rate other than the one the
+selected OPP, and its required-opps VDD_CX vote, describes.
+
+Should the description state that the three values must match, or
+document the shared parent?
+
+> +
+> +  opp-table:
+> +    type: object
+> +
+
+[ ... ]
+
+> @@ -95,6 +105,32 @@ required:
+>    - clock-names
+>    - reg-names
+>  
+> +allOf:
+> +  - $ref: snps,dwmac.yaml#
+> +
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: qcom,shikra-ethqos
+> +    then:
+> +      properties:
+> +        clocks:
+> +          minItems: 6
+> +        clock-names:
+> +          minItems: 6
+
+[Severity: Medium]
+This makes pcie-tile-axi-noc mandatory on every qcom,shikra-ethqos node.
+Is that right for both EMAC instances?
+
+Shikra seems to have two EMACs, each with its own AXI RCG
+(gcc_emac0_axi_clk_src and gcc_emac1_axi_clk_src) and its own GDSC.
+There is only one PCIe-tile NOC branch, though, and its parent is EMAC0's
+RCG:
+
+drivers/clk/qcom/gcc-shikra.c:
+	.name = "gcc_pcie_tile_axi_sys_noc_clk",
+	.parent_hws = (const struct clk_hw*[]) {
+		&gcc_emac0_axi_clk_src.clkr.hw,
+	},
+	.num_parents = 1,
+	.flags = CLK_SET_RATE_PARENT,
+
+The commit message says:
+
+  The three clocks under the EMAC RCG gate DMA NOC access.
+
+Does that hold for EMAC1? Its stmmaceth and axi-noc clocks come from
+gcc_emac1_axi_clk_src, but pcie-tile-axi-noc comes from EMAC0's RCG.
+
+In "net: stmmac: qcom-ethqos: add Shikra EMAC support", every instance
+registers stmmaceth, axi-noc and pcie-tile-axi-noc through
+dev_pm_opp_config_clks_simple(). An OPP set on EMAC1 would then go
+through:
+
+ethqos_clks_config(true)
+  qcom_ethqos_set_opp()
+    dev_pm_opp_set_opp()
+      clk_set_rate() on pcie-tile-axi-noc
+        -> gcc_emac0_axi_clk_src reprogrammed
+
+If the two OPP tables give different rates, could EMAC1 probing or
+resuming retune EMAC0's AXI/NOC RCG while EMAC0 DMA is running?
+
+The binding has no per-instance way to describe this shared parent. I
+could not tell from the tree whether EMAC1 needs the PCIe-tile path at
+all.
+
+> +          contains:
+> +            const: rgmii
+
+[Severity: Low]
+The commit message says "Shikra's EMAC supports RGMII only", and this
+contains: const: rgmii is how the binding enforces it, by ruling out
+"phyaux". Other in-tree hardware descriptions seem to disagree.
+Documentation/devicetree/bindings/clock/qcom,shikra-gcc.yaml lists these
+GCC inputs:
+
+      - description: EMAC0 sgmiiphy mac rclk source
+      - description: EMAC0 sgmiiphy mac tclk source
+      - description: EMAC1 sgmiiphy mac rclk source
+      - description: EMAC1 sgmiiphy mac tclk source
+
+gcc-shikra.c also implements gcc_emac{0,1}_cc_sgmiiphy_{rx,tx}_clk
+phy-mux clocks and gcc_emac{0,1}_phy_aux_clk. That is the same layout
+sa8775p uses for SGMII ethqos with "phyaux" and phys = <&serdes>.
+
+If the silicon can do SGMII, does this exclude a valid phyaux/SerDes
+configuration?
+
+If it really is RGMII-only, the Shikra branch still accepts phys,
+phy-names = "serdes" and any phy-mode. Should those be constrained too?
+
+> +      required:
+> +        - operating-points-v2
+> +        - power-domains
+> +    else:
+> +      properties:
+> +        clocks:
+> +          maxItems: 4
+> +        clock-names:
+> +          maxItems: 4
+
+[Severity: Low]
+operating-points-v2 and opp-table are added under the top-level
+properties, so every compatible now accepts them. Only the description
+text limits them to Shikra.
+
+Before this patch, unevaluatedProperties: false rejected both properties
+on every ethqos compatible, and snps,dwmac.yaml does not define them.
+
+This else branch only caps clocks and clock-names. Should it also set
+operating-points-v2: false and opp-table: false? Otherwise qcs404,
+qcs615, sa8775p, qcs8300, sc8280xp and sm8150 nodes with an OPP table
+pass dtbs_check.
+
+The commit message says existing compatibles "retain their four-clock
+layout", but it does not mention this loosening.
+
+> +
+>  unevaluatedProperties: false
 
 -- 
-2.53.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261218-shikra_ethernet-v6-0-c0f7e076b0b3%40oss.qualcomm.com
 
