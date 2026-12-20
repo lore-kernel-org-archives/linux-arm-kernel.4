@@ -2,69 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE52606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 17:10:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6574B606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 17:35:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u17yahAk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKlp+Eic
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m5PMS9jv;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=O0S0nvy7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=D2W6wEWlDgimtzznoPlfAFqcj8WoPrTdPHrX2wxxHtM=; b=u17yahAkcLb5Ik
-	tJCI2JqFd1/+vcJBtZCuj50OhDFNiYgcoWoCyvTy0RUy9RUVnSFdUOq+fer3MxiFFZWGkhD/R7qdN
-	/ZTCOfHBZ/Ss+8jsfSPohw6GKIwQgt08mJ61qy3C6hX5MqF3201jU8W5Tr4yLUmYLZl8eTGiq8VHV
-	vUAG0bi4StMLMX8iVX9olMzPJlVX2bhEafulKXKiZgDn0eGUz6hZBO2HK2LIA9dgCRm11RV3W8OUd
-	s4Eq1gyBeMhvYz4D4F3gj/rXJLk+3AILo0wQuCSUwe748vilXrAlM3WGR0Cm3hGI/pnoLLYyk/TJE
-	PJYF7du3zKULNoDnXmBA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; b=m5PMS9jv4ueNjrBtcWRRfKRIGY
+	ztoRuPjw9h2UAXWvjCwGjjWqrsUMKdSHHat1d77wGoLavBUjM1+e9xMUaYm8B/9CqXMdMYITu2e78
+	hXOpWR1/0Jqo13HXQhgWK1xQTmbuZTNFvIy+2RBq2MetWQsmC98BWWHYgeIChTMX4hhiMUaCPffTH
+	J7aesie0Jxpi0ZabtJ4gpv60/Oy/8pTTUTfFoYfcLELa+cexX99ldUTip5tf+mu0HO1m6B6UoazHy
+	6dsM7bKZkxtEPM+lT2DEckE4U4rc0Up1gYDy/txxeeV3IB1SAJ+rFNySL7lQei9MuedkPtsTrHfEt
+	wg1vEVxg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfKQE-00000006aS1-20c3;
-	Sun, 20 Dec 2026 17:10:10 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfKoZ-00000006cSZ-0HLm;
+	Sun, 20 Dec 2026 17:35:19 +0000
+Received: from sender-of-o51.zoho.in ([103.117.158.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfKQC-00000006aRk-3sD9
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 17:10:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0B9A861196;
-	Sun, 20 Dec 2026 17:10:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F201F000DA;
-	Sun, 20 Dec 2026 17:10:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797786607;
-	bh=D2W6wEWlDgimtzznoPlfAFqcj8WoPrTdPHrX2wxxHtM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=YKlp+Eic8cv13GEv9tHCEj4feKqIYqmpYY9FgQeZgjp5hQxsnc9HOpt3EhJyEmPJ3
-	 JTbHUd9+S6JODjM0+94ikfDA+mqkCCkEP0wdUCZBsJfqsekRWCMu1/H2l9ryftIbJd
-	 MyPrbs9p+Jxy4lqrw12QgqB6JybRjZk3WJhFe6sNsFKFOETqNc1U1ouQJ4Bjj6iRWZ
-	 8X+mD/O0+zgb+pQScj8YnM1f2AcjLDpKSHL+aNtEnWdr1+/fG97gGKr+apNYhQ0p2S
-	 IJHtaq8VPeqbPIrv5D4mVbZ/Ipu4z9lZmo8vdg9AfcnruyS8gg7jm1QtV5vEYW+B6T
-	 0tZrNP2VMEr+w==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC033AA9434;
-	Sun, 20 Dec 2026 17:10:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	id 1xfKoW-00000006cRh-0iO4;
+	Sun, 20 Dec 2026 17:35:17 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797788059; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=PSyImfMwp4tkwpV13N8luFFxLgcnNLBWv6iM0Lj2n+yB7iTcyAjtfu0kfN+55pmBcGPo4sEKPL8ImSkf3/8C6ahy0rM2/lKgrsH3fejqLy366Gq4jxSxPNFZ4bIOnZD7Cm3+6daKw5HHTdmmyNMxCTEKYLnfUJ3x/N+nTjtSjdY=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797788059; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; 
+	b=SZGbCO6RDzIBQ0XlVTeVI6Pqa422+jP6EtpBzUIJ2V11aCSsMYaoeL5P6b+HpdM+Bqca2qTrHlNxs4/gNoDYyus8srP38EsNTwP1SWjiOpBYmGxPUVnIYEugMHLC/pesbn4bnqQS6Rh0CwP2qHmU9fFSp3P5tKdmI4lsM10wt5Q=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=O0S0nvy70JFu5A/UyZ9XSDbmRgf847IgbBEBc56xT7DAYRRfaMM5EccHpCED0+lNeyfyBsebjTmnhn0N8oYzxSQZD4ckf+YnTyUsAiigzoqYnaM4ggi9yMvqUR9CtNuGa2ZFgCZcZtP7m/FSFkSj72qcebOoTvQA9gOqT3COozU=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=wZB2oKWOCJWClHZKIm+Ef3GLCXFwpoagI2iJ0fzAp6A=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797788056371235.60378177604912;
+	Sun, 20 Dec 2026 23:04:16 +0530 (IST)
+Date: Sun, 20 Dec 2026 17:34:06 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for
+ Camano and the OnePlus Nord CE 4
+Message-ID: <aygRjl37-fwrckck@inferno0230.in>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+ <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next v2 0/3] net: stmmac: xgmac: deliver external
- timestamp events
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179778660651.2867260.3312369318210403894.git-patchwork-notify@kernel.org>
-Date: Sun, 20 Dec 2026 17:10:06 +0000
-References: <cover.1797505982.git.jjc@jclark.com>
-In-Reply-To: <cover.1797505982.git.jjc@jclark.com>
-To: James Clark <jjc@jclark.com>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
- richardcochran@gmail.com, zxyan0222@gmail.com,
- muhammad.nazim.amirul.nazle.asmade@altera.com, rohan.g.thomas@altera.com,
- netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.758.65
+X-ZohoMailClient: External
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261220_093516_498801_DD70ACDB 
+X-CRM114-Status: GOOD (  26.15  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,48 +110,80 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
-
-This series was applied to netdev/net-next.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
-
-On Thu, 17 Dec 2026 18:14:52 +0700 you wrote:
-> On an XGMAC core, external timestamp events are not delivered after
-> being enabled with the PTP_EXTTS_REQUEST ioctl. There are two causes.
-> The interrupt handler reads the timestamp status register at the GMAC4
-> address, and the timestamp interrupt is never enabled. Patch 1 fixes
-> the first, and patch 3 fixes the second.
+On Sun, Dec 20, 2026 at 06:05:56PM +0200, Andrei-Lucian Bogza wrote:
+> Hi Aditya,
 > 
-> But a local Sashiko review of the fix for the second revealed a further
-> problem, which was confirmed by testing. With patches 1 and 3 alone,
-> with ptp4l transmitting and an external timestamping channel enabled,
-> the XGMAC timestamp interrupt fired continuously, a CPU stalled for
-> about 20 seconds, and the TX watchdog reset the adapter. This is
-> because a TX timestamp waiting in the MAC holds the interrupt asserted
-> until it is read. So patch 2 makes the interrupt handler collect TX
-> timestamps and hold them for the TX path.
+> I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
+> board file on top of camano.dtsi (not posted yet) and your clk v2,
+> pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
+> series, on next-20261210.
 > 
-> [...]
+> It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
+> SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
+> TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
+> mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
+> after 30 s resumes cleanly. I did not test perf, QCE or ICE.
+> 
+> Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
+> 
+> Two things I ran into on this phone. Neither is a bug on the OnePlus:
+> 
+> 1. Node labels. The Motorola bootloader applies a Gunyah device tree
+>    overlay at boot that targets the labels "firmware" and "arch_timer",
+>    and it refuses to start the kernel if they are missing. camano.dtsi
+>    has both nodes without a label. Could you add them?
+> 
+> 	firmware: firmware {
+> 	arch_timer: timer {
+> 
+Nothing in camano.dtsi or the benz dts uses these labels, so I'd
+rather not add them to the SoC dtsi. You can add them from your board
+file instead, that's what qcs8550-ayntec-common.dtsi does for its
+bootloader:
 
-Here is the summary with links:
-  - [net-next,v2,1/3] net: stmmac: xgmac: read the timestamp status register at the XGMAC address
-    https://git.kernel.org/netdev/net-next/c/a291cd00a5aa
-  - [net-next,v2,2/3] net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt handler
-    https://git.kernel.org/netdev/net-next/c/dba080d5164b
-  - [net-next,v2,3/3] net: stmmac: xgmac: enable the timestamp interrupt for external timestamps
-    https://git.kernel.org/netdev/net-next/c/e443faf58315
+	/* The arch_timer label is unused here, but is required by ABL to apply a dtbo */
+	arch_timer: timer { };
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+>    The overlay also expects the SCM node to be named "qcom_scm"; I keep
+>    that part in my board file.
+> 
+> 2. Reserved memory. The stock Motorola memory map differs from
+>    camano.dtsi in three places:
+>      - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
+>      - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
+>      - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
+>        camano.dtsi
+>    I override adsp_mem from the board file and that works, so nothing
+>    needs to change for me. I mention it because these three look like
+>    vendor choices rather than SoC properties.
+> 
+I took these from the downstream sources OnePlus released [1], and made
+a few guesses along the way. I couldn't find a crow devicetree on CLO,
+and OnePlus keeps it in a proprietary/ folder, so I guess Qualcomm never
+made it public. That means I don't have anything to check these values
+against, and your Motorola values are just as valid as the OnePlus ones.
 
+rmtfs isn't in crow-reserved-memory.dtsi at all, downstream just
+allocates it at runtime. I used SM8550 as my reference for most of the
+bring-up, since kalama and crow share the same code downstream, and
+SM8550 gives rmtfs a fixed address instead, so I did the same.
+
+If someone from Qualcomm can share the right ADSP and camera values for
+Camano, I'll happily switch to those.
+
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/4a199997150d767b67508107a2d7490888ceda5e/kernel_platform/qcom/proprietary/devicetree/qcom/crow-reserved-memory.dtsi
+
+> The test setup and this report were prepared with the help of an AI
+> coding assistant (Claude); the results are from the device.
+
+Best Regards,
+Aditya Choudhury
 
 
