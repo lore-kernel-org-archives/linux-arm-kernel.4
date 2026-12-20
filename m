@@ -2,64 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 048D7606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 16:56:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EE52606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 17:10:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X5cQAlE4;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=ydc6qr+O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u17yahAk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YKlp+Eic
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cSoHEsUIapX/hGZE4ZlKwIQHX7rHU6DP6yyawi33LKg=; b=X5cQAlE4lB19wCYKCGL4ipZAtS
-	0HKWSPN939XkAI+vp4MSHisZtp2VbNhjRmDRYO1ZuZ2GBEfRvEQgmj7QqPAc0DDX96QnoG7JK1kL3
-	OZ1V6SVc5k7Ga0sa47ien/oTGZEaMdFKo7G6sYWu7enKQJYHuLDwjImeYyTJOdrzq/+dUVF30tPN5
-	hZlwN0TndbpO/M3GRJYsTPDnCTV30T+UuIYWslWQmMUm0w9SV9Kn+u6X1QUasQQzJNbWp172YdvhH
-	nxIuqFoZp3nD1ketqL/pQ6rpD0tXuAeXMi41UuOzR2vEr2uUkIpkNW7bL3g8P0cNvOWZjHOZHG8KQ
-	C6NfvblA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
+	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=D2W6wEWlDgimtzznoPlfAFqcj8WoPrTdPHrX2wxxHtM=; b=u17yahAkcLb5Ik
+	tJCI2JqFd1/+vcJBtZCuj50OhDFNiYgcoWoCyvTy0RUy9RUVnSFdUOq+fer3MxiFFZWGkhD/R7qdN
+	/ZTCOfHBZ/Ss+8jsfSPohw6GKIwQgt08mJ61qy3C6hX5MqF3201jU8W5Tr4yLUmYLZl8eTGiq8VHV
+	vUAG0bi4StMLMX8iVX9olMzPJlVX2bhEafulKXKiZgDn0eGUz6hZBO2HK2LIA9dgCRm11RV3W8OUd
+	s4Eq1gyBeMhvYz4D4F3gj/rXJLk+3AILo0wQuCSUwe748vilXrAlM3WGR0Cm3hGI/pnoLLYyk/TJE
+	PJYF7du3zKULNoDnXmBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfKCS-00000006Zzp-3ncz;
-	Sun, 20 Dec 2026 16:55:56 +0000
-Received: from vps0.lunn.ch ([156.67.10.101])
+	id 1xfKQE-00000006aS1-20c3;
+	Sun, 20 Dec 2026 17:10:10 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfKCP-00000006ZzR-2yCh
+	id 1xfKQC-00000006aRk-3sD9
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 16:55:54 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=cSoHEsUIapX/hGZE4ZlKwIQHX7rHU6DP6yyawi33LKg=; b=ydc6qr+O3WsqPPbsMahsh/DBo9
-	qqzqJDByMzijzfUKlBbcQ5LqUj54GW06n/mEuGnfazVlsSj94I/PyP32XGEci4GAsKMha0lP+o6V2
-	a7C7zA1AWNjh2lpWxak2Vx0C8qwfy/b2MPxGcFTGHmhmkjxNPheWHY15t8Kp+vGqNq9E=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xfKCI-006Gs0-J9; Sun, 20 Dec 2026 17:55:46 +0100
-Date: Sun, 20 Dec 2026 17:55:46 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Cc: Gregory Clement <gregory.clement@bootlin.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Russell King <linux@armlinux.org.uk>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] ARM: kirkwood: check ioremap() return value and unmap
- cpu_config
-Message-ID: <f1eaa8d4-4382-4c21-8f69-69a82ae9dc46@lunn.ch>
-References: <20261220153828.26048-1-davemadmaxxx@gmail.com>
+	Sun, 20 Dec 2026 17:10:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0B9A861196;
+	Sun, 20 Dec 2026 17:10:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6F201F000DA;
+	Sun, 20 Dec 2026 17:10:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797786607;
+	bh=D2W6wEWlDgimtzznoPlfAFqcj8WoPrTdPHrX2wxxHtM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=YKlp+Eic8cv13GEv9tHCEj4feKqIYqmpYY9FgQeZgjp5hQxsnc9HOpt3EhJyEmPJ3
+	 JTbHUd9+S6JODjM0+94ikfDA+mqkCCkEP0wdUCZBsJfqsekRWCMu1/H2l9ryftIbJd
+	 MyPrbs9p+Jxy4lqrw12QgqB6JybRjZk3WJhFe6sNsFKFOETqNc1U1ouQJ4Bjj6iRWZ
+	 8X+mD/O0+zgb+pQScj8YnM1f2AcjLDpKSHL+aNtEnWdr1+/fG97gGKr+apNYhQ0p2S
+	 IJHtaq8VPeqbPIrv5D4mVbZ/Ipu4z9lZmo8vdg9AfcnruyS8gg7jm1QtV5vEYW+B6T
+	 0tZrNP2VMEr+w==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id ACC033AA9434;
+	Sun, 20 Dec 2026 17:10:07 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261220153828.26048-1-davemadmaxxx@gmail.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_085553_770801_905FCB05 
-X-CRM114-Status: GOOD (  10.28  )
-X-Spam-Score: -2.1 (--)
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next v2 0/3] net: stmmac: xgmac: deliver external
+ timestamp events
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: <179778660651.2867260.3312369318210403894.git-patchwork-notify@kernel.org>
+Date: Sun, 20 Dec 2026 17:10:06 +0000
+References: <cover.1797505982.git.jjc@jclark.com>
+In-Reply-To: <cover.1797505982.git.jjc@jclark.com>
+To: James Clark <jjc@jclark.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+ richardcochran@gmail.com, zxyan0222@gmail.com,
+ muhammad.nazim.amirul.nazle.asmade@altera.com, rohan.g.thomas@altera.com,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,25 +75,48 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 03:38:26PM +0000, David Maximiliano Hermitte wrote:
-> In kirkwood_disable_mbus_error_propagation(), ioremap() is not checked
-> for NULL before readl()/writel(), and the mapping is never released with
-> iounmap().
+Hello:
+
+This series was applied to netdev/net-next.git (main)
+by Jakub Kicinski <kuba@kernel.org>:
+
+On Thu, 17 Dec 2026 18:14:52 +0700 you wrote:
+> On an XGMAC core, external timestamp events are not delivered after
+> being enabled with the PTP_EXTTS_REQUEST ioctl. There are two causes.
+> The interrupt handler reads the timestamp status register at the GMAC4
+> address, and the timestamp interrupt is never enabled. Patch 1 fixes
+> the first, and patch 3 fixes the second.
 > 
-> Return early with WARN_ON() if ioremap() fails, and call iounmap() after
-> updating the register.
+> But a local Sashiko review of the fix for the second revealed a further
+> problem, which was confirmed by testing. With patches 1 and 3 alone,
+> with ptp4l transmitting and an external timestamping channel enabled,
+> the XGMAC timestamp interrupt fired continuously, a CPU stalled for
+> about 20 seconds, and the TX watchdog reset the adapter. This is
+> because a TX timestamp waiting in the MAC holds the interrupt asserted
+> until it is read. So patch 2 makes the interrupt handler collect TX
+> timestamps and hold them for the TX path.
+> 
+> [...]
 
-As the comment above this code says, if this fails the system is
-likely to be dead in the near future. So in practice, this never
-fails, otherwise there would of been reports of problems in the last
-17 years since the code was added.
+Here is the summary with links:
+  - [net-next,v2,1/3] net: stmmac: xgmac: read the timestamp status register at the XGMAC address
+    https://git.kernel.org/netdev/net-next/c/a291cd00a5aa
+  - [net-next,v2,2/3] net: stmmac: xgmac: collect TX timestamps in the timestamp interrupt handler
+    https://git.kernel.org/netdev/net-next/c/dba080d5164b
+  - [net-next,v2,3/3] net: stmmac: xgmac: enable the timestamp interrupt for external timestamps
+    https://git.kernel.org/netdev/net-next/c/e443faf58315
 
-   Andrew
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
 
