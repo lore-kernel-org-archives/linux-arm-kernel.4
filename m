@@ -2,115 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6924E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC46606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 07:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uuRzwrjv;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3Og5rqF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DnLxU1cN;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fub9BIXE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5mjgR+VF8giJiS6aRRlAwco1+ttHdGEDSEeEgNPKCts=; b=uuRzwrjvnYMyUK
-	C+d+k7Na6y5/FE7A7I0e7QmDM/4Ikkoeo33fqJG3MZQqidzVq03B6gzW4wito1eHQNZBGNwuXpD4a
-	WMj5vtUl9C6g3FWmM4h5JNVArVjwR08dC8kO1rNthd39PYWNCktQNh2mBDXmabKbQPJ5g4QgBmaC4
-	jc+rC3OQFGTxi6RzmY1G4hTW/HwvhLZnqHOKf2sNwrVZkeYovkbUFBKvxY2HG1E0P/W7d2aUOsWPK
-	4y0Q7aNdRjLs/VQn5yqR8WnwRmVWgYehqzQWy8zbAPtg5LMUhdva7JNaf3nlX0wGPXHS/1/a27MM6
-	Bx8kp+sAG+BpSCw+B6GA==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=/K5l6wRXjCG/Jer+2oaEpqw8YxOvINF8eWZnBCKGjgQ=; b=DnLxU1cNvSwfAZX9Qj6tg+bFeU
+	FKyBedNQ2I/hXBjTt9KcJsy0oKdpm14YkpfjxDJa22/+rcPTXeSQW/R17BRk/sdSt8M9ilIJm7g72
+	SXTg62n9K71ReF0pHzm0PIQHQJ3aBDeKeNjJhEiFKixTQ76d3FATmwFSFjtOda8+DfB2vHR3fIWCA
+	qk7yX2s6xPjaZdo4gCWSFNCoBCk+hqYvwKzSR55JAkBHp5TdkZMFbBDY9QGdTZQ1LCc9XknbtuFuK
+	ztMLtESvmd6S8vgvXv4GN6Ohw9ginAC5sQWF+Z9IJdkOLU/hRJh0DDAsSO6f6jcPko8m+kjHC3pAD
+	Q+05UcHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBGn-00000005nWQ-0Rdk;
-	Sun, 20 Dec 2026 07:23:49 +0000
-Received: from mail-yx2-x05.google.com ([2607:f8b0:4864:41::5])
+	id 1xfAwn-00000005lu7-2sMC;
+	Sun, 20 Dec 2026 07:03:09 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfBGj-00000005nVp-37UO
+	id 1xfAwO-00000005lfy-2fsG
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 20 Dec 2026 07:23:47 +0000
-Received: by mail-yx2-x05.google.com with SMTP id 00721157ae682-8b7d2817e9cso11567167b3.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 19 Dec 2026 23:23:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797751424; cv=none;
-        d=google.com; s=arc-20260327;
-        b=r37ugpC23ddyuBjhu45BPu4Bkji6WGxfKhgBPykFxQNGv+OkTbqmob4RwuMVgnmwvS
-         1zdvzU9Gfzo5v758OC4/hnpzneD/XoVqt7BQCZt2YYoBKOl09bP6DJg840/5FakOMH4o
-         d445ZVVI2y+W5nAaIoaOJdOAlVXg/uNO4OxdrNle7EG9Ti2HHA28UR16CGE/wYWLp2ZH
-         4VTTBwVn49L1pBr3qZDDB8fUPv6+qA5IuyRbjcwhiWnAlO2keujLAm7YQmVA65EzyGLJ
-         lUB68l2n/Lb+8oyjlyUddZjoCQkWlCLKrmyyLXugl4ZPqVpwx2fKHCMs2hPv31UoTyRN
-         QJBQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=5mjgR+VF8giJiS6aRRlAwco1+ttHdGEDSEeEgNPKCts=;
-        fh=TSJDYM3hc0cQcNy/bE4NbYDpDB9+NGqcnAXskiyvxK4=;
-        b=fKoX5G5uYDA3JIr1dgluVUizWGLR8rPxfZKKa/9SbG9IufzKXfNclASsUp4BRiT2J7
-         PPOGLKdx6H0OqfV7BHLfWhZNOtGgnj/qlorADztO3KUViMhh4SW490lHkA6vNGJKBg6C
-         h9PqogrPWUG+NtXiKuO2jzebE5j1hkhbYID0OsXDRG5W48sZqjuAqGc8HU+TF9VOvW32
-         DDPB/DKZQTmvvIkq7ltFsd3sSybENyNlZtnNMjG1FCtGu8MAU4ZY9cVugimN20isFyD9
-         Yj5DQ9YTzHy8tjXoad0+iMqOVmf9wUuV0YbJ3+paCwO3ZdD9gHrRaQ6guS3Yy2T2YsnX
-         RpjQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797751424; x=1798356224; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=5mjgR+VF8giJiS6aRRlAwco1+ttHdGEDSEeEgNPKCts=;
-        b=T3Og5rqFSYT7hAcyvnPE6QSHMOpHNdcOK1ZIDjJfO7oUQx6PE9RuDZ+dj2KdFJXV4w
-         YxSwATdEW9+pXKZUUrkmZVZ32PHr4lj9ayQZ5gGF7S23fTsnxMnT0TyYMbpjTjsJ4+TW
-         gudqer1fXOMnzGwldhv8hGjNDTqH/+p3QsMg12O2soGcDRDZef7LSatRrnK36yuqhsV+
-         QAwk64FGD2bcnRIGkhc6QYInaJTQWHC854wdQL7gKPAMFRv8VHVAabp5mq1Yk7T26Yj4
-         LiBDXmDV1+lc+rany2ZEUxTc7+t+Cc8z8zl1J4upq30xVqQmc1ZgdVi+G1Kq53TESmI+
-         wWyA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797751424; x=1798356224;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5mjgR+VF8giJiS6aRRlAwco1+ttHdGEDSEeEgNPKCts=;
-        b=eQILY01zZ9wu3UjxdSoy4e9v47O2SY7Z1B2/hkUMJO6nTh0ouTTITAkcUup9zfid+d
-         ko2yOTlZ1KEiayi0FvLTptjRlaVgK4TylHSsmWRTkYz5afXuHsoziz3X/5GOrHHjB8C+
-         xUnb7OqWmXF/DqmtuXY/I91NevHDIuf5y8E3Pdk0vuLoI9z03OZfIYxewrtXrl8bdPmk
-         3FksegMpxtNudaXttS7izaluF7C4BWKrE5/yhM6cHxBG5yeEIFAMen4o1DgGNxXDOOPF
-         kpBxAK/pa98bgJvRIVRT4l1/UVx60erdywrO4hpZfdRZ/1q/pau5AZhOGXmENbVrGAtj
-         TVzg==
-X-Forwarded-Encrypted: i=1; AL+hErGchbxNA1Pb4LRI1wftX+2jSDXS9Pam7DO3rtEWBDgMaCly2XpuOcZQIcr4b2t5GfGDgDlTjIyL29cmDOFI6HUu@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDkbd8SFbTfYvZ1CVs3wfFqEtM+3UhVtZnwBK+rxVrdQbqMDm9
-	FXLxhKXp+B+ES5HQxcUxLC4q20DrY66IIWuz9/iUUM7zrnlRJXk3fnGwJD1ncq3UKmoPW9/Z9oY
-	b/H/ujLDnPjc6vz0CRdqLOn7g0fIf13g=
-X-Gm-Gg: AZFdTZdJ3fAgfeUSDarnost+ZqkaTT41Pv3cGA5TooAq5uEbkAp/JaObW268yD8K6C7
-	V7CWH0W6zK6CLS1ZqN8O81EweZ7FWsZ8dpIXIiXapFTG/rtBstVPVwKJaHWZWWF8mrGvwmjiycO
-	qTQL7lmJ0h9KAFPBatRDPJIm/iIgY3XQtZJUcYTIHDilmsdFrXr9+lmv8pqPv1Fv5vYL7pfLKWj
-	qejXgEwhQZhEVS4gnsl+TIyQo/GZuLDLCH6BgFOls0yQSe6PY9DQ7seUnvmM+d9hjTwwIyDytmy
-	t+OLmWADXi9S0zerlRqJLWHPvGImiZ0lqK9OuC3QbjM+R5LKpB5dPSIB0ktd0zibtpX97LJfKVW
-	JTf+bxPOXGUevy89bOakbMEyEkNHLVWMHWEVQyhoEniGUcBbQ3KvNHlrnxF/CzO+GusRZuOCht/
-	qtpnst
-X-Received: by 2002:a05:690c:a845:10b0:8b4:e6b0:920b with SMTP id
- 00721157ae682-8b8e327839fmr8710807b3.6.1797751424120; Sat, 19 Dec 2026
- 23:23:44 -0800 (PST)
+	Sun, 20 Dec 2026 07:02:44 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 60FA94391A;
+	Sun, 20 Dec 2026 07:02:44 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797750164;
+	b=qF6oprAgoPydARA7pFXolcUjsiPQ59GS91wq6nnqqZ16U47xBXqkDoOgjLIEipkY8+95
+	 t9aajOaiV514OgiJiroL8po9yPNl38woFHW8YOoiCnVt/9gt8yYiVaJKVWIPvib9d++q5
+	 IZUpajP1PBboaMvQ3nM9pLdMhI11iAf5emI328VtWBLbY/lWJsmepeSsf4vXfREioqUT0
+	 tJDZELjWamanKdNdBNRz3odPGi7Ged6jGKLIppXeMQkrE89Ge4Wc/xLwq/2W7QvA+VVg5
+	 NBhkbf5oJHv8moVvq6J7/HO7SZFHBKr3lXQ8CKKADo70QAnM9lgQcjlTqviGyEuaE6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797750164;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=/K5l6wRXjCG/Jer+2oaEpqw8YxOvINF8eWZnBCKGjgQ=;
+	b=I8UYLPi/2xgkm8IS6n2+zFRRyMjTNatZR0nvUK+QWcQhX4dZMdT6Cflou363ROJAVhpq
+	 4VrefZSjwK9g6w9NiGmrSEWA2yteHpO2jN3ssAHg9D2biQ7EGfQRVTkT3TBLIaNpPRhr7
+	 +e9rJap+Fw0CrJbn0qFa0lwZR1fiIMmDAEDE6N6vwqEboSnhgT+rXw2ikGqBj23P6/s8X
+	 sFHGw8ifj8PGOo+oSCLK+K+jLP/WWsqbQR8cT+hPJuyBvasOGnUgVODOiCLltMHgfdCv9
+	 JeUJAfDxTWmR25xIwsVtDq5uyOFjrzbcfEmdZ2aoGe7BtoB67Ma1qeqhLFEX4Vy8CrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C39EE1F000E8;
+	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797750164;
+	bh=/K5l6wRXjCG/Jer+2oaEpqw8YxOvINF8eWZnBCKGjgQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Fub9BIXEwwD2DRjLrk1QERTHL0Gk9vCCo72jn5Q0dUNvXwTVvoNxfCA2qYlIoiuZF
+	 PMhSB3gENF1llD4PKG9p28DwbUEBXQ5ZYED5zV3vVxfg3+JyNSFrrv+N6GTGMZgdqf
+	 1J3El0KOOPwpeGDbmkzhMgju6LNEHbNUuHzqx1ILFlJDAc9PThHIhRjlelP8CBqvgR
+	 YCC+Tt9NBaIorskcF4MKmqxLi+kP99QInb9N2OnawDzoecQyAvQMiW478IZr9xnc9c
+	 a/54O1zoOZRo0k2bov42qLWyHIPeMO0ECHlS5F4iG26MbysNNLIVoQZ+ldnRsDJiCh
+	 tyhJpgqcRrsag==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4746B55B72;
+	Sun, 20 Dec 2026 07:02:40 +0000 (UTC)
+From: Yuugo Yoneda via B4 Relay <devnull+yogo.0917.sabu.gmail.com@kernel.org>
+Date: Sun, 20 Dec 2026 16:02:36 +0900
+Subject: [PATCH RFC v4 06/13] clocksource/drivers/timer-at550: Add SiRF
+ AT550 system timer driver
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261218164128.4065204-1-l1za0.sec@gmail.com>
-In-Reply-To: <20261218164128.4065204-1-l1za0.sec@gmail.com>
-From: Li Zao <l1za0.sec@gmail.com>
-Date: Sun, 20 Dec 2026 15:23:31 +0800
-X-Gm-Features: Aa3M54rZ_4OJjVSw9nebCSB97piJooMNq4QFTTzVIM865G1qwSPcv0cD-8bOc5s
-Message-ID: <CAAwbnpeGFU19q+ZeyXYVRTv7bspq9c7=kYFSZO0QX7op4rbgnQ@mail.gmail.com>
-Subject: Re: [PATCH] interconnect: exynos: register QoS request before adding node
-To: s.nawrocki@samsung.com, a.swigon@samsung.com, djakov@kernel.org, 
-	krzk@kernel.org, peter.griffin@linaro.org
-Cc: alim.akhtar@samsung.com, johan+linaro@kernel.org, 
-	linux-samsung-soc@vger.kernel.org, linux-pm@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	Yihe Zhang <l1zao@zju.edu.cn>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261219_232345_877185_05BDDA06 
-X-CRM114-Status: GOOD (  22.00  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261220-at550-rfc-v1-v4-6-15a6f2a10d4e@gmail.com>
+References: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+In-Reply-To: <20261220-at550-rfc-v1-v4-0-15a6f2a10d4e@gmail.com>
+To: linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Radu Rendec <radu@rendec.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Adrian Hunter <adrian.hunter@intel.com>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Russell King <linux@armlinux.org.uk>, 
+ Arnd Bergmann <arnd@arndb.de>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Linus Walleij <linusw@kernel.org>, Drew Fustini <fustini@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
+ linux-kernel@vger.kernel.org, linux-input@vger.kernel.org, 
+ linux-mmc@vger.kernel.org, linux-doc@vger.kernel.org, soc@lists.linux.dev, 
+ Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797750156; l=7033;
+ i=yogo.0917.sabu@gmail.com; s=ypl514-20261117; h=from:subject:message-id;
+ bh=8z7p+3jcSoTocX7chgRnnYQ9B7FEKk2fxbA/TWu0OUs=;
+ b=UcK6oBS3U5FgZzpvNArt9c1PcKFn52qCvvs1t2e8/D/+1aqOhxH/WPKYzuE4b7nwym3s14hHE
+ 8IjFziAeqneA3G3thl4ck5SiAS8JvoyzH5Cxdf6KtMLiZkAYSRZm5/t
+X-Developer-Key: i=yogo.0917.sabu@gmail.com; a=ed25519;
+ pk=TIQ8Tk4xQrxyn8rmk3GI2f5qg/kO6g2KZm7YOOyBHeg=
+X-Endpoint-Received: by B4 Relay for
+ yogo.0917.sabu@gmail.com/ypl514-20261117 with auth_id=1550
+X-Original-From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,86 +119,262 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: yogo.0917.sabu@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 19, 2026 at 12:41=E2=80=AFAM <l1za0.sec@gmail.com> wrote:
->
-> From: Haocheng Yu <l1za0.sec@gmail.com>
->
-> icc_node_add() can invoke the provider's set callback to synchronize the
-> initial bandwidth. The Exynos callback updates priv->qos_req, but the
-> request is currently registered only after the node is added. This makes
-> the update fail and triggers a warning about an inactive PM QoS request
-> when the provider is probed.
->
-> Register the request before adding the node. If registration fails,
-> destroy the newly created node directly, since it has not yet been added
-> to the provider. Keep the existing cleanup for failures after node
-> registration.
->
-> Reported-by: Yihe Zhang <l1zao@zju.edu.cn>
-> Fixes: 3aab264875bf ("interconnect: exynos: fix node leak in probe PM QoS=
- error path")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Haocheng Yu <l1za0.sec@gmail.com>
-> ---
->  drivers/interconnect/samsung/exynos.c | 9 ++++++---
->  1 file changed, 6 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/interconnect/samsung/exynos.c b/drivers/interconnect=
-/samsung/exynos.c
-> index 00c81b7..107f5a9 100644
-> --- a/drivers/interconnect/samsung/exynos.c
-> +++ b/drivers/interconnect/samsung/exynos.c
-> @@ -145,7 +145,6 @@ static int exynos_generic_icc_probe(struct platform_d=
-evice *pdev)
->                 priv->bus_clk_ratio =3D EXYNOS_ICC_DEFAULT_BUS_CLK_RATIO;
->
->         icc_node->data =3D priv;
-> -       icc_node_add(icc_node, provider);
->
->         /*
->          * Register a PM QoS request for the parent (devfreq) device.
-> @@ -153,7 +152,9 @@ static int exynos_generic_icc_probe(struct platform_d=
-evice *pdev)
->         ret =3D dev_pm_qos_add_request(bus_dev, &priv->qos_req,
->                                      DEV_PM_QOS_MIN_FREQUENCY, 0);
->         if (ret < 0)
-> -               goto err_node_del;
-> +               goto err_node_destroy;
-> +
-> +       icc_node_add(icc_node, provider);
->
->         icc_parent_node =3D exynos_icc_get_parent(bus_dev->of_node);
->         if (IS_ERR(icc_parent_node)) {
-> @@ -174,9 +175,11 @@ static int exynos_generic_icc_probe(struct platform_=
-device *pdev)
->
->  err_pmqos_del:
->         dev_pm_qos_remove_request(&priv->qos_req);
-> -err_node_del:
->         icc_nodes_remove(provider);
-> +       return ret;
->
-> +err_node_destroy:
-> +       icc_node_destroy(pdev->id);
->         return ret;
->  }
->
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
-> --
-> 2.43.0
+From: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
 
-Please hold off on applying this patch for now. I need to properly reproduc=
-e
-and verify the issue before resending it.
+The SiRF AT550 system timer is a 64-bit free-running counter behind a
+clock divider, with six 32-bit match channels. Match channel 5 can also
+operate as a watchdog.
 
-Sorry for the inconvenience.
+Use the low 32 bits of the counter as clocksource and sched_clock, and
+match channel 0 as a one-shot clock event device.
+
+The divider is set up by the firmware and is not reprogrammed, so the
+counter clock described in the device tree is the divider output. If the
+firmware left the watchdog running, refuse to take over the block, as
+nothing in Linux would service it.
+
+Signed-off-by: Yuugo Yoneda <yogo.0917.sabu@gmail.com>
+---
+ MAINTAINERS                       |   1 +
+ drivers/clocksource/Kconfig       |   6 ++
+ drivers/clocksource/Makefile      |   1 +
+ drivers/clocksource/timer-at550.c | 174 ++++++++++++++++++++++++++++++++++++++
+ 4 files changed, 182 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 3c5a814f2..d6ea4d946 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -25853,6 +25853,7 @@ S:	Odd Fixes
+ F:	Documentation/devicetree/bindings/arm/sirf,at550.yaml
+ F:	Documentation/devicetree/bindings/interrupt-controller/sirf,at550-intc.yaml
+ F:	Documentation/devicetree/bindings/timer/sirf,at550-timer.yaml
++F:	drivers/clocksource/timer-at550.c
+ F:	drivers/irqchip/irq-at550.c
+ 
+ SIS 190 ETHERNET DRIVER
+diff --git a/drivers/clocksource/Kconfig b/drivers/clocksource/Kconfig
+index da8348329..627f47ce8 100644
+--- a/drivers/clocksource/Kconfig
++++ b/drivers/clocksource/Kconfig
+@@ -32,6 +32,12 @@ config CLKBLD_I8253
+ config CLKSRC_MMIO
+ 	bool
+ 
++config CLKSRC_AT550
++	bool
++	depends on ARM
++	select TIMER_OF
++	select CLKSRC_MMIO
++
+ config BCM2835_TIMER
+ 	bool "BCM2835 timer driver" if COMPILE_TEST
+ 	select CLKSRC_MMIO
+diff --git a/drivers/clocksource/Makefile b/drivers/clocksource/Makefile
+index 464ec6690..c5760c91b 100644
+--- a/drivers/clocksource/Makefile
++++ b/drivers/clocksource/Makefile
+@@ -1,6 +1,7 @@
+ # SPDX-License-Identifier: GPL-2.0
+ obj-$(CONFIG_TIMER_OF)		+= timer-of.o
+ obj-$(CONFIG_TIMER_PROBE)	+= timer-probe.o
++obj-$(CONFIG_CLKSRC_AT550)	+= timer-at550.o
+ obj-$(CONFIG_ATMEL_PIT)		+= timer-atmel-pit.o
+ obj-$(CONFIG_ATMEL_ST)		+= timer-atmel-st.o
+ obj-$(CONFIG_ATMEL_TCB_CLKSRC)	+= timer-atmel-tcb.o
+diff --git a/drivers/clocksource/timer-at550.c b/drivers/clocksource/timer-at550.c
+new file mode 100644
+index 000000000..5dcf0dec2
+--- /dev/null
++++ b/drivers/clocksource/timer-at550.c
+@@ -0,0 +1,174 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * SiRF AT550 system timer
++ *
++ * A free-running counter behind a divider, with six 32-bit match
++ * channels. The low 32 bits of the counter are used as clocksource and
++ * sched_clock, match channel 0 as a one-shot clock event device.
++ */
++
++#define pr_fmt(fmt) "at550-timer: " fmt
++
++#include <linux/bits.h>
++#include <linux/clk.h>
++#include <linux/clockchips.h>
++#include <linux/clocksource.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/of_address.h>
++#include <linux/of_irq.h>
++#include <linux/sched_clock.h>
++
++#define AT550_COUNTER		0x00
++#define AT550_MATCH0		0x08
++#define AT550_STATUS		0x20
++#define AT550_ENABLE		0x24
++#define AT550_WATCHDOG		0x28
++#define AT550_DIVIDER		0x2c
++
++#define AT550_STATUS_MATCH0	BIT(0)
++#define AT550_STATUS_ALL	GENMASK(5, 0)
++#define AT550_ENABLE_MATCH0	BIT(0)
++#define AT550_DIVIDER_MASK	GENMASK(15, 0)
++
++static void __iomem *at550_timer;
++
++static u64 notrace at550_sched_read(void)
++{
++	return readl_relaxed(at550_timer + AT550_COUNTER);
++}
++
++static int at550_shutdown(struct clock_event_device *evt)
++{
++	writel(0, at550_timer + AT550_ENABLE);
++
++	return 0;
++}
++
++static int at550_next_event(unsigned long delta, struct clock_event_device *evt)
++{
++	u32 target;
++
++	writel(0, at550_timer + AT550_ENABLE);
++
++	/* Update MATCH0 first, so that a match on the old value is not left pending */
++	target = readl(at550_timer + AT550_COUNTER) + delta;
++	writel(target, at550_timer + AT550_MATCH0);
++	writel(AT550_STATUS_MATCH0, at550_timer + AT550_STATUS);
++
++	writel(AT550_ENABLE_MATCH0, at550_timer + AT550_ENABLE);
++
++	return 0;
++}
++
++static struct clock_event_device at550_event = {
++	.name				= "at550-match0",
++	.features			= CLOCK_EVT_FEAT_ONESHOT,
++	.rating				= 200,
++	.set_next_event			= at550_next_event,
++	.set_state_shutdown		= at550_shutdown,
++	.set_state_oneshot		= at550_shutdown,
++	.set_state_oneshot_stopped	= at550_shutdown,
++	.tick_resume			= at550_shutdown,
++};
++
++static irqreturn_t at550_timer_interrupt(int irq, void *dev_id)
++{
++	struct clock_event_device *evt = dev_id;
++
++	if (!(readl(at550_timer + AT550_STATUS) & AT550_STATUS_MATCH0))
++		return IRQ_NONE;
++
++	writel(0, at550_timer + AT550_ENABLE);
++	writel(AT550_STATUS_MATCH0, at550_timer + AT550_STATUS);
++
++	evt->event_handler(evt);
++
++	return IRQ_HANDLED;
++}
++
++static int __init at550_timer_init(struct device_node *node)
++{
++	unsigned long rate;
++	unsigned int irq;
++	struct clk *clk;
++	int ret;
++
++	if (at550_timer)
++		return -EINVAL;
++
++	at550_timer = of_iomap(node, 0);
++	if (!at550_timer)
++		return -ENOMEM;
++
++	clk = of_clk_get(node, 0);
++	if (IS_ERR(clk)) {
++		ret = PTR_ERR(clk);
++		goto err_unmap;
++	}
++
++	ret = clk_prepare_enable(clk);
++	if (ret)
++		goto err_put_clk;
++
++	/* The counter clock is the divider output, as set up by the firmware */
++	rate = clk_get_rate(clk);
++	if (!rate) {
++		ret = -EINVAL;
++		goto err_disable_clk;
++	}
++
++	/*
++	 * Leave the block alone if the firmware left the watchdog running,
++	 * nothing in Linux would service it. The divider is not reprogrammed.
++	 */
++	if (readl(at550_timer + AT550_WATCHDOG) ||
++	    (readl(at550_timer + AT550_DIVIDER) & ~AT550_DIVIDER_MASK)) {
++		pr_err("Watchdog running or unexpected divider setting\n");
++		ret = -EBUSY;
++		goto err_disable_clk;
++	}
++
++	irq = irq_of_parse_and_map(node, 0);
++	if (!irq) {
++		ret = -EINVAL;
++		goto err_disable_clk;
++	}
++
++	writel(0, at550_timer + AT550_ENABLE);
++	writel(AT550_STATUS_ALL, at550_timer + AT550_STATUS);
++
++	at550_event.cpumask = cpumask_of(0);
++	at550_event.irq = irq;
++
++	ret = request_irq(irq, at550_timer_interrupt, IRQF_TIMER,
++			  "at550-match0", &at550_event);
++	if (ret)
++		goto err_dispose_irq;
++
++	ret = clocksource_mmio_init(at550_timer + AT550_COUNTER, "at550-counter",
++				    rate, 200, 32, clocksource_mmio_readl_up);
++	if (ret)
++		goto err_free_irq;
++
++	sched_clock_register(at550_sched_read, 32, rate);
++	clockevents_config_and_register(&at550_event, rate,
++					max(32UL, rate / 10000), 0x7fffffff);
++
++	return 0;
++
++err_free_irq:
++	free_irq(irq, &at550_event);
++err_dispose_irq:
++	irq_dispose_mapping(irq);
++err_disable_clk:
++	clk_disable_unprepare(clk);
++err_put_clk:
++	clk_put(clk);
++err_unmap:
++	iounmap(at550_timer);
++	at550_timer = NULL;
++
++	return ret;
++}
++TIMER_OF_DECLARE(at550, "sirf,at550-timer", at550_timer_init);
+
+-- 
+2.56.1
+
+
 
