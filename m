@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07F0D606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 10:01:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C99B606A32F
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 10:02:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ij+BASf3;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=EUiBqj2J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PLI3MUYh;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=SM+4TYpC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,48 +14,48 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uuslh8IFjMKt3Q+JAZKYE/hfZwT0dCoifYGLMO+IkSI=; b=ij+BASf3eCphgV6d9A391CNLQT
-	ZupjeKzLXodABEQ58LEN0NRySvDT00Hspyq9K7Q0O8PnPlWtB3wghXEDUz+gQX9EW/xgOUXwmP1hu
-	vp6GRMZBaoMoehFdQtcqC+1oq0Oc7kKN7DYo9+voGGQfKIpGXIL42wPEfnN4FMAUedmi96+DAym2N
-	NXdy/Z+AdgkxkO8eZemYlZmDirOFJq9yChW25mhRuCwI3/6/g0TaM4daDRqHgrNFYvSMBzhwGibel
-	fCkPa1zIcF2FJvN1JJL1+Mhiqrdn9L9U9Rx1+E7jsE9D9e7mlhM1GBEqn5JOh9njiQvLyqCpIEeFY
-	3+XTmXxw==;
+	bh=HlrNi6ryxisKPPtzth2ZCCsXUcbMx7d3af9nE2DUP1U=; b=PLI3MUYh1OLw9V8WpaCG+DxWCk
+	J8tZh1QeXDNdgUlniRu1oIUyK7nfGtQlzOEVqZlN9DrLfe6O4UIDW5L0aLGtK4fCU8LDZa/YA5h/P
+	PkGPkoAHNUbUX6mNP/cFyxCaMpW8fERNfNlCLlcOOj5ze4I8nW79TkKee5YkQDU8Y9jIejmEEsPC+
+	8EHZ33jSG0j4YFZQGtPLoj35Q+jT5QMnKjaZUxgFaIf0phbIkvgfZZajhxcK0PlTiw10TwAc/d19M
+	/HAZwHznURicFaKkZYAX76WMN7lMsMY5zMaBLBe8yvD+nbNijs5NLfzdZndpkCAewRyTeCL8JjANj
+	JqutYHrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDjj-00000005zez-39hN;
-	Sun, 20 Dec 2026 10:01:51 +0000
+	id 1xfDjs-00000005zkU-1ZYb;
+	Sun, 20 Dec 2026 10:02:00 +0000
 Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfDiw-00000005yj0-2GSo;
-	Sun, 20 Dec 2026 10:01:05 +0000
-X-UUID: 40daca14fc5c11f1a170bf5142e12a73-20261220
+	id 1xfDiq-00000005yTU-1zZS;
+	Sun, 20 Dec 2026 10:00:57 +0000
+X-UUID: 3c71074afc5c11f1a170bf5142e12a73-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=uuslh8IFjMKt3Q+JAZKYE/hfZwT0dCoifYGLMO+IkSI=;
-	b=EUiBqj2J+m29BPaC5NuGnwt1BVLmwMEVqGXyGwjPlDGt3kyKCF81X7MKliyVsLydL4kLhT56+WNUszBnKd3gpSLJbSnHeodjONLJHgR3lO8lOzgu/nqT/0fp9P39+p8JsF28JEnvhXy9Tb0HosCLy6b3q/g+XEne0tjq/8LaqCE=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:To:From; bh=LTrUdnmGgs/fZnupjHemofMW2sGt/9GgNQ/89dc9PF4=;
+	b=SM+4TYpClwnlzx6/vavckYdQbAoOQKv7CuutRx1fza59dbEw76rD1DO82VBK6HOd4/77bBl+MiB4GQ5T8uv/WlamTtDdIHnJl1xh9RRBqUc7+uwGZQtkASyIW7aM+HexwR9XtKs2XXmIHUJD0xqFH1KIjbNC7Yas7f8Y0pEmv8Q=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:e9e187d3-4f8f-4c40-beb5-2b1957d37e04,IP:0,U
-	RL:0,TC:0,Content:-5,EDM:-25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:-30
-X-CID-META: VersionHash:d36851b,CLOUDID:39f0aa54-9102-4070-9a67-1b2d072c6e82,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:76937c27-aa49-46d8-8f4b-cf88bebe6f1b,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:01f0aa54-9102-4070-9a67-1b2d072c6e82,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
-	15|50|99,EDM:2,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil,
-	COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
 X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 40daca14fc5c11f1a170bf5142e12a73-20261220
-Received: from mtkmbs09n2.mediatek.inc [(172.21.101.94)] by mailgw02.mediatek.com
+X-UUID: 3c71074afc5c11f1a170bf5142e12a73-20261220
+Received: from mtkmbs13n2.mediatek.inc [(172.21.101.108)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 282124737; Sun, 20 Dec 2026 03:00:58 -0700
+	with ESMTP id 572862988; Sun, 20 Dec 2026 03:00:50 -0700
 Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
- mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ mtkmbs13n2.mediatek.inc (172.21.101.108) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 18:00:56 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 18:00:47 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:54 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 18:00:46 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<angelogioacchino.delregno@collabora.com>, Sakari Ailus
@@ -78,9 +78,9 @@ To: Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <linux-media@vger.kernel.org>,
 	<llvm@lists.linux.dev>
-Subject: [PATCH 14/34] media: mediatek: vcodec: drain CORE before H264 and HEVC MV reallocation
-Date: Sun, 20 Dec 2026 18:00:08 +0800
-Message-ID: <20261220100028.2627682-15-kyrie.wu@mediatek.com>
+Subject: [PATCH 09/34] media: mediatek: vcodec: reject stale VP9 reference extents
+Date: Sun, 20 Dec 2026 18:00:03 +0800
+Message-ID: <20261220100028.2627682-10-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
 References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
@@ -90,9 +90,9 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_020102_638620_3D15F9FC 
-X-CRM114-Status: GOOD (  12.07  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261220_020056_582130_43607349 
+X-CRM114-Status: GOOD (  14.17  )
+X-Spam-Score: -1.7 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -103,56 +103,114 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drain previous CORE work before releasing H.264 and HEVC motion-vector
-buffers for a resolution change. Put the barrier in the shared allocation
-helpers so all LAT decode paths protect the same storage.
+VP9 references retain cached dimensions and plane allocations that can
+be incompatible with the current CAPTURE layout. Buffer setup uses these
+values without rechecking the geometry or available plane capacity before
+forming firmware reference descriptors.
 
-Only wait when the message queue is initialized. Preserve pure single-core
-H.264 behavior and the existing memory sizes and allocation order.
+Reject zero or oversized cached dimensions and references whose plane
+count differs from the current format. Check each data offset against its
+plane length, then compare sizeimage with the remaining capacity using
+subtraction before obtaining reference DMA addresses.
 
-Fixes: 59fba9eed5a7 ("media: mediatek: vcodec: support stateless H.264 decoding for mt8192")
-Fixes: 2674486aac7d ("media: mediatek: vcodec: support stateless hevc decoder")
+Return CORE buffer setup errors from the single-buffer helper and propagate
+them through single-core setup. This makes the decoder return an error
+before publishing its VSI or submitting firmware work, as the split CORE
+path already does.
+
+Preserve missing-reference fallback and valid descriptor address and
+offset calculations.
+
+Fixes: 5d418351ca8f ("media: mediatek: vcodec: support stateless VP9 decoding")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c     | 4 ++++
- .../mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c     | 3 +++
- 2 files changed, 7 insertions(+)
+ .../vcodec/decoder/vdec/vdec_vp9_req_lat_if.c | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
-index 1bc2a1410fa7..1405b1e84d8c 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_h264_req_multi_if.c
-@@ -418,6 +418,10 @@ static int vdec_h264_slice_alloc_mv_buf(struct vdec_h264_slice_inst *inst,
- 	int i, err;
+diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+index 04987dcdcd69..818366f6d282 100644
+--- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
++++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_vp9_req_lat_if.c
+@@ -1674,6 +1674,7 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
+ 					    struct vdec_fb *fb,
+ 					    struct vdec_lat_buf *lat_buf)
+ {
++	struct mtk_q_data *q_data = &instance->ctx->q_data[MTK_Q_DATA_DST];
+ 	struct vb2_buffer *vb;
+ 	struct vb2_queue *vq;
+ 	struct vdec_vp9_slice_reference *ref;
+@@ -1683,7 +1684,7 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
+ 	int h;
+ 	int i;
  
- 	mtk_v4l2_vdec_dbg(3, inst->ctx, "size = 0x%x", buf_sz);
-+	if (IS_VDEC_LAT_ARCH(inst->ctx->dev->vdec_pdata->hw_arch) &&
-+	    inst->ctx->msg_queue.wdma_addr.size)
-+		vdec_msg_queue_wait_lat_buf_full(&inst->ctx->msg_queue);
+-	plane = instance->ctx->q_data[MTK_Q_DATA_DST].fmt->num_planes;
++	plane = q_data->fmt->num_planes;
+ 	w = vsi->frame.uh.frame_width;
+ 	h = vsi->frame.uh.frame_height;
+ 	if (!w || !h || w > instance->ctx->picinfo.buf_w ||
+@@ -1725,6 +1726,19 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
+ 			memset(&vsi->ref[i], 0, sizeof(vsi->ref[i]));
+ 		} else {
+ 			int idx = vb->index;
++			unsigned int p;
 +
- 	for (i = 0; i < H264_MAX_MV_NUM; i++) {
- 		mem = &inst->mv_buf[i];
- 		if (mem->va)
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
-index 7b302ef8ffbd..522f1532e819 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/vdec/vdec_hevc_req_multi_if.c
-@@ -653,6 +653,9 @@ static int vdec_hevc_slice_alloc_mv_buf(struct vdec_hevc_slice_inst *inst,
- 	int i, err;
++			if (!instance->dpb[idx].width || !instance->dpb[idx].height ||
++			    instance->dpb[idx].width > instance->ctx->picinfo.buf_w ||
++			    instance->dpb[idx].height > instance->ctx->picinfo.buf_h ||
++			    vb->num_planes != plane)
++				return -EINVAL;
++			for (p = 0; p < vb->num_planes; p++) {
++				if (vb->planes[p].data_offset > vb2_plane_size(vb, p) ||
++				    q_data->sizeimage[p] > vb2_plane_size(vb, p) -
++							  vb->planes[p].data_offset)
++					return -EINVAL;
++			}
  
- 	mtk_v4l2_vdec_dbg(3, inst->ctx, "allocate mv buffer size = 0x%x", buf_sz);
-+	if (inst->ctx->msg_queue.wdma_addr.size)
-+		vdec_msg_queue_wait_lat_buf_full(&inst->ctx->msg_queue);
-+
- 	for (i = 0; i < HEVC_MAX_MV_NUM; i++) {
- 		mem = &inst->mv_buf[i];
- 		if (mem->va)
+ 			ref->frame_width = instance->dpb[idx].width;
+ 			ref->frame_height = instance->dpb[idx].height;
+@@ -1742,11 +1756,11 @@ static int vdec_vp9_slice_setup_core_buffer(struct vdec_vp9_slice_instance *inst
+ 	return 0;
+ }
+ 
+-static void vdec_vp9_slice_setup_single_buffer(struct vdec_vp9_slice_instance *instance,
+-					       struct vdec_vp9_slice_pfc *pfc,
+-					       struct vdec_vp9_slice_vsi *vsi,
+-					       struct mtk_vcodec_mem *bs,
+-					       struct vdec_fb *fb)
++static int vdec_vp9_slice_setup_single_buffer(struct vdec_vp9_slice_instance *instance,
++					      struct vdec_vp9_slice_pfc *pfc,
++					      struct vdec_vp9_slice_vsi *vsi,
++					      struct mtk_vcodec_mem *bs,
++					      struct vdec_fb *fb)
+ {
+ 	int i;
+ 
+@@ -1773,7 +1787,7 @@ static void vdec_vp9_slice_setup_single_buffer(struct vdec_vp9_slice_instance *i
+ 	vsi->row_info.buf = 0;
+ 	vsi->row_info.size = 0;
+ 
+-	vdec_vp9_slice_setup_core_buffer(instance, pfc, vsi, fb, NULL);
++	return vdec_vp9_slice_setup_core_buffer(instance, pfc, vsi, fb, NULL);
+ }
+ 
+ static int vdec_vp9_slice_setup_core(struct vdec_vp9_slice_instance *instance,
+@@ -1822,7 +1836,9 @@ static int vdec_vp9_slice_setup_single(struct vdec_vp9_slice_instance *instance,
+ 	if (ret)
+ 		goto err;
+ 
+-	vdec_vp9_slice_setup_single_buffer(instance, pfc, vsi, bs, fb);
++	ret = vdec_vp9_slice_setup_single_buffer(instance, pfc, vsi, bs, fb);
++	if (ret)
++		goto err;
+ 	vdec_vp9_slice_setup_seg_buffer(instance, vsi, &instance->seg[0]);
+ 	vdec_vp9_slice_setup_prob_buffer(instance, vsi);
+ 
 
