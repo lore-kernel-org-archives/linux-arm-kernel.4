@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0308E606A325
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 09:14:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E8B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 20 Dec 2026 09:14:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wiZRC4mY;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=JNRvjP1+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zKw3k6se;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=aPUke16c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,29 +14,29 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uuFtMGuPhLe2Un3aVsEypC0udeph0/xmLz88bcPXeWw=; b=wiZRC4mY9utGWBjZQYwzcXW5zY
-	MRX/2ODADHreb9oWHlC9M1X8TSKcjWiahvnZvsPr3M0OOLgtU8RE2jorUCxfnIOWMTCTt76oeeWlL
-	4Q7hmXetHOeMY45+cLIOf6SokC14I4fkUSGRGUbpPz17KaqIbBWrp2jCLyOyZZScTqzfCDWKSv7AD
-	xCYN1BDnCsf1r1blLNSnY7Eh3QHkWXIYMEuqrn25JhwJqqTm45cP0VQoOvxTs/fQp3HjJBdh9QqMA
-	3iMHnJBZ9p89TRaouqQMpJ99RQ0FPMe8/uQbExlaACripGJThXit9EPSDeWUJLTaUDgOlTi5Pcd5m
-	tytXQhnA==;
+	bh=NEiGqwgrBefTkW4dxnRg1sUcXJSCX3TOi1fDzxKuFA8=; b=zKw3k6sezM4IQWxYfVIjY/1vR7
+	lkA7ToInX3rraB0l+A5/b0Tj9KPcZpxKPM1mqcp9cYrQXQMy4K+awiNbC5BRA6D/oBWawcPHcTEW7
+	zLOcCRp0C5mT7LiszRcFEXeaMHw60fTAerb5p9L0XylNCqq0e/xBHA40kaX/a4X3Q+To58iHYrHQW
+	WnB22GbeWn1ZCb/Iw3xCDxUJFU0zDtQ6Qxwo1e+wG+JnywJJA8OqyQQFBOnbmmBdEF/HSfDFc4MYv
+	/feS1S5NVM25rej0F+B/wDS7XNuvQKxM/AHemkJbsi6+DcTxIf9kfSYMmGPUJuRNJFAgd/Qflrguq
+	QeH2ZxKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfD07-00000005vB7-3pmg;
-	Sun, 20 Dec 2026 09:14:43 +0000
-Received: from mailgw01.mediatek.com ([216.200.240.184])
+	id 1xfD0F-00000005vHw-20RN;
+	Sun, 20 Dec 2026 09:14:51 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfCzO-00000005uZg-1sBx;
-	Sun, 20 Dec 2026 09:13:59 +0000
-X-UUID: ad7340f4fc5511f1a36277631523a8d6-20261220
+	id 1xfCzP-00000005ubY-11yU;
+	Sun, 20 Dec 2026 09:14:00 +0000
+X-UUID: af16c408fc5511f1a170bf5142e12a73-20261220
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=uuFtMGuPhLe2Un3aVsEypC0udeph0/xmLz88bcPXeWw=;
-	b=JNRvjP1+yj3rv04yhWSnnf/Bfg4/cQO5yu7wC0X0R8rTp+NCy5tujVhclT+22MT6O4H/9gyvbEln60UvgYCK6YArNxgIqxaUOlsFubHVksKXyVGfI4OS1488SPnncqQhPU/E3dcns3KwLNd1GbLZwtjK4w6r0wD2CZ5I1sl6mKo=;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=NEiGqwgrBefTkW4dxnRg1sUcXJSCX3TOi1fDzxKuFA8=;
+	b=aPUke16cKlpso4N1Wi3id/5+lZnxkP+mi7mxe7zZ+YkNYSnmk44ZlpuiTKsGlIFu90K5PwcxBf+swjxuNfx4BMdS34wq+R3KviBLEon8489DyyamrkDM5noixAi3zwZtG4vtAZKqZ1Dd30lcI2OVrBJWDn8xMeJECKyz/iWZdP4=;
 X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:2d44df56-ef81-423a-b5d8-4fa1ecc90c32,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:bc569da2-64ac-4e57-bc6f-d8eb52316736,B
+X-CID-O-INFO: VERSION:1.3.22,REQID:7d467b0e-d4dd-4bb2-9b5c-bebada49c73b,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:d36851b,CLOUDID:20dc2a22-bdbe-4947-90a2-b6d10ffcbddc,B
 	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
 	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
 	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
@@ -44,18 +44,18 @@ X-CID-BVR: 2,SSN|SDN
 X-CID-BAS: 2,SSN|SDN,0,_
 X-CID-FACTOR: TF_CID_SPAM_SNR
 X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ad7340f4fc5511f1a36277631523a8d6-20261220
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+X-UUID: af16c408fc5511f1a170bf5142e12a73-20261220
+Received: from mtkmbs11n1.mediatek.inc [(172.21.101.185)] by mailgw02.mediatek.com
 	(envelope-from <kyrie.wu@mediatek.com>)
 	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1093962132; Sun, 20 Dec 2026 02:13:53 -0700
+	with ESMTP id 485431130; Sun, 20 Dec 2026 02:13:56 -0700
 Received: from mtkmbs13n2.mediatek.inc (172.21.101.108) by
- mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ MTKMBS09N1.mediatek.inc (172.21.101.35) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Sun, 20 Dec 2026 17:13:51 +0800
+ 15.2.2562.56; Sun, 20 Dec 2026 17:13:54 +0800
 Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
  mtkmbs13n2.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:50 +0800
+ 15.2.2562.56 via Frontend Transport; Sun, 20 Dec 2026 17:13:52 +0800
 From: Kyrie Wu <kyrie.wu@mediatek.com>
 To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, Mauro
@@ -71,9 +71,9 @@ To: Tiffany Lin <tiffany.lin@mediatek.com>, Andrew-CT Chen
 	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
 CC: Neil Armstrong <neil.armstrong@linaro.org>, Andrzej Pietrasiewicz
 	<andrzejtp2010@gmail.com>, Yilong Zhou <yilong.zhou@mediatek.com>
-Subject: [PATCH v14 08/10] media: mediatek: vcodec: Fix media device node number
-Date: Sun, 20 Dec 2026 17:13:35 +0800
-Message-ID: <20261220091337.2622229-9-kyrie.wu@mediatek.com>
+Subject: [PATCH v14 10/10] media: mediatek: encoder: Add MT8189 encoder compatible data
+Date: Sun, 20 Dec 2026 17:13:37 +0800
+Message-ID: <20261220091337.2622229-11-kyrie.wu@mediatek.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
 References: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
@@ -83,8 +83,9 @@ Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
 X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_011358_493627_FA9BCBCC 
-X-CRM114-Status: GOOD (  10.57  )
+X-CRM114-CacheID: sfid-20261220_011359_333055_1CBB059D 
+X-CRM114-Status: UNSURE (   9.52  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,31 +105,47 @@ X-Spam-Status: No, score=-20.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-change media register device node number to a correct value.
-The vfd minor is used to record the number of registered
-video device nodes. The mdev_dec.devnode minor counter is
-used to record the number of registered media device nodes.
+add MT8189 compatible data to initialize platform data for encoder.
 
-Fixes: 41f03c673cb7b ("media: mediatek: vcodec: replace pr_* with dev_* for v4l2 debug message")
 Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
 Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 ---
- .../platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c      | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../vcodec/encoder/mtk_vcodec_enc_drv.c         | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-index a052f4d95..5b318afa1 100644
---- a/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-+++ b/drivers/media/platform/mediatek/vcodec/decoder/mtk_vcodec_dec_drv.c
-@@ -480,7 +480,8 @@ static int mtk_vcodec_probe(struct platform_device *pdev)
- 			goto err_media_reg;
- 		}
+diff --git a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
+index 8106a63f8..05795e77d 100644
+--- a/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
++++ b/drivers/media/platform/mediatek/vcodec/encoder/mtk_vcodec_enc_drv.c
+@@ -483,6 +483,22 @@ static const struct mtk_vcodec_enc_pdata mt8196_pdata = {
+ 	.ipi_id = VCP_IPI_ENCODER,
+ };
  
--		dev_dbg(&pdev->dev, "media registered as /dev/media%d", vfd_dec->minor);
-+		dev_dbg(&pdev->dev, "media registered as /dev/media%d",
-+			dev->mdev_dec.devnode->minor);
- 	}
- 
- 	mtk_vcodec_dbgfs_init(dev, false);
++static const struct mtk_vcodec_enc_pdata mt8189_pdata = {
++	.venc_model_num = 8189,
++	.capture_formats = mtk_video_formats_capture_h264,
++	.num_capture_formats = ARRAY_SIZE(mtk_video_formats_capture_h264),
++	.output_formats = mtk_video_formats_output,
++	.num_output_formats = ARRAY_SIZE(mtk_video_formats_output),
++	.min_bitrate = 64,
++	.max_bitrate = 100000000,
++	.core_id = VENC_SYS,
++	.uses_common_fw_iface = true,
++	.set_dma_bit_mask = true,
++	.fw_type = SCP,
++	.fw_init = mtk_vcodec_fw_scp_init,
++	.ipi_id = SCP_IPI_VENC_H264,
++};
++
+ static const struct of_device_id mtk_vcodec_enc_match[] = {
+ 	{.compatible = "mediatek,mt8173-vcodec-enc",
+ 			.data = &mt8173_avc_pdata},
+@@ -493,6 +509,7 @@ static const struct of_device_id mtk_vcodec_enc_match[] = {
+ 	{.compatible = "mediatek,mt8192-vcodec-enc", .data = &mt8192_pdata},
+ 	{.compatible = "mediatek,mt8195-vcodec-enc", .data = &mt8195_pdata},
+ 	{.compatible = "mediatek,mt8196-vcodec-enc", .data = &mt8196_pdata},
++	{.compatible = "mediatek,mt8189-vcodec-enc", .data = &mt8189_pdata},
+ 	{},
+ };
+ MODULE_DEVICE_TABLE(of, mtk_vcodec_enc_match);
 
