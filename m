@@ -2,168 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C904606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 15:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B62D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 15:27:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BQZxhe+P;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=PwjVnFjQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ux3e0Hen;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=m3jvb1E1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=; b=BQZxhe+PUAiatb8UgpbfkOGpJy
-	e8i1ZXoB/8PLQYk2gg/b187eSyX6KrBLoCEpwdY4pIp84yi8gkYmWE48IhxUjsby2UQzxnrkNAdRR
-	MKNlLGQ3q7Papn+bpIj4xsguaWORZMC1b40w3K/KKG2SOypFx8FgTKNErHmMMC0mh4I+jRUZlIaU3
-	Y+eYS/LlxCaoEWKsbDTuvncidk53IFjnWf60XgxcPJJEoTj1PVwGfQmSqL+X98Yc+t1ZO2XhvnPXY
-	ybhoAhqWSoO5lcQci5EnysaD9Y5vzoc06EtVQcZkbxTOBswIlWuMa7Q52NJtIeyDCs8J2FACn3VO4
-	IbVejOCQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=FMhxCxnuk5C2/HHjnsb/9Objj+Eap2T1u93PXiqq+dk=; b=ux3e0Hen89TrNJ
+	y7UQVekbSW4OXKonGZ54Bur9VTuaDgAR6t94UhJbNYsY/5S3gRuJKY0EdxCCKrSup1UmyiYkun4d7
+	7mucg2r6EHKzkhdAApmS98DVe5t8ofHZ/4A5rfEPoVyvFF+1ir5C+q5X/m2SFjDBJ9DMXRp44Cm7B
+	z2+SnxCUYnXIH5yq95ES3wxdSausrt2SrZM6Zsa0gFMJmcn58qvGRzc/MvVQQt8o5eF7CpHjMOmV4
+	6uVJYfLNOaBsxos/duf0QlFshQr5JcYgZlGm/UqGJv0Im3VKDmlf+HOBqNKHvShzfozi0vxtJ7WMn
+	rHdMKYstod4WGKnB6TBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xff9C-00000008MKa-2ED9;
-	Mon, 21 Dec 2026 15:17:58 +0000
-Received: from mail-westus2azlp170120002.outbound.protection.outlook.com ([2a01:111:f403:c007::2] helo=MW6PR02CU001.outbound.protection.outlook.com)
+	id 1xffIU-00000008Mr1-1U7q;
+	Mon, 21 Dec 2026 15:27:34 +0000
+Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xff99-00000008MJo-3sw7
+	id 1xffIN-00000008Mq0-3wym
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 15:17:57 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WBqLOOFelSc124KefYeSJ1JdqNqmlb9cttJdnLSmjlpG1PN4qQOWD4+Jzw+V9Nh+KNe9OoZnZvqlBJcbonX6UwJe9Od97OPivvp+SrtO36dHzoOfD5izjhh79/mG9z2lPsCmyDV/jRCyKYi0JfZQRzDeAv2b3ADeR7FBPi1lmDKrlUvIYZcOT6wkhi6KhLG0DnAGsy0r7OFfS3ZtWOhFt4AtW6u9PFxvBXvILSDslWXKh9uUIiBu1YMFiYywVqpCzI6dWXqN4MRaz1IhM6he7HNOxhSa2vXoFNJlqQJGy8HsA9QZrXpXvLc7WuqZAb6aKKrqZkkZEIQ2T4VgGDwhvw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
- b=ILMDwBQC39UxU7EhKfXL7GvXgMKhIOmBgDAJgbXycu14dRpVkhu84lOGPfyhJVqqOJRpWXXjF9bYFCGF67K2aSxUGun5b5DBuNraG7E+7uHS3OE0hYrZ1tjU0H8rvNwY9ztpqCBpXtUe5rsjZQ1HgQGOf2LyRQgR33HYoLQQwbdfa7zpIALm0hGNp+EQ3sJwFItW1reZ+M2T7Mo9WEgF2Auso5MOFugl4S1pwDWZxeRtpH+8RZPiqu84RA7KNvaFzn2eHSgpGIXbL2uofA8z9hhuxsGGyORGOwOEtbEuXQnFWNkb4tvCzvB1U3a75jB8h7fTxDqVVDlwCj86pWRUAQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Gt6sWl9FvhiHB3UlpbHCsNTb4/RD+Ua0c7gzY8+39l8=;
- b=PwjVnFjQL0LJF+OqV8UzMAie49Be2GLf/JHLxDLsWltEURH934VSH3Ukx3V/9F1FHFRA0OM/Mdm83vNPrlpZ29ZNfHs0aHTUb5+Vb7WXaQiBvNuOsXnckDWvGMRuPiLaBxzfNBs/D5S26Dqq5om7FJGuqDD3CIvVn6xphDQMsxkTCB+aLY/82cNs6CJNoAc1HhSB6cn8VnUytmGW+rBcLq7Qj5dS7qZzlJfXmmmCPdm0lQQNjG/GSltE93062m2JOU4NTHb1vk+d+CIX6+/MAX37OaNe2jC89Rmw7+gXvfHBguXUFEqMQUdvzWd8PKrOpxxaTKO8PCxAv+/Hx7in9w==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by CYYPR12MB8962.namprd12.prod.outlook.com
- (2603:10b6:930:c4::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 15:17:45 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 15:17:45 +0000
-Date: Mon, 21 Dec 2026 11:17:44 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Alexey Kardashevskiy <aik@amd.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	linux-coco@lists.linux.dev,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org, linux-media@vger.kernel.org,
-	linux-mm@kvack.org, kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261221151744.GD130723@nvidia.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
-X-ClientProxiedBy: YT4PR01CA0439.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:10d::12) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	Mon, 21 Dec 2026 15:27:32 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797866841; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=FMhxCxnuk5C2/HHjnsb/9Objj+Eap2T1u93PXiqq+dk=;
+	b=m3jvb1E1eKpsBsBuaGKBLxqqbTYHsZ9ntzt+hixlr3o5hl0pwapH2I98icmRS1OKhxNs2yvWt4XMKyezBptsXQwQH17HPlYcPUbdJ8+gFN6OZR19udY78kM6c8jWacDKyEq2JV80npVir+mRkkWxYa0UpMzusy6R4gPoekbfn6w=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R431e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XHwA62I_1797866834;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHwA62I_1797866834 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Mon, 21 Dec 2026 23:27:21 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: will@kernel.org,
+	mark.rutland@arm.com,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	acme@kernel.org,
+	namhyung@kernel.org
+Cc: bwicaksono@nvidia.com,
+	ilkka@os.amperecomputing.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v5] perf/arm_cspmu: nvidia: Preserve inherited BDF filters
+Date: Mon, 21 Dec 2026 23:27:12 +0800
+Message-ID: <20261221152712.3515081-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261220132224.3766560-1-jiangtianfeng@linux.alibaba.com>
+References: <20261220132224.3766560-1-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|CYYPR12MB8962:EE_
-X-MS-Office365-Filtering-Correlation-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|261026140227099003|10067099003|261022105027099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261028144727099003|56012099006|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info: Qb8cyMAxzimRKjj4ASRPmF2ZhnmWhU6/Qk0E0Ce0Zp3ROIyuOM5+1UnGhMYRTIGec715done2i57eix8xTuvDd0wKDq0ugFjbTZgezq9f2nxk3YwPuDV0pjFWdJ5IHfDHCVe8CDJBxZVl1O5LZbXGnQQzt2ucNyQqLIHewiRwjbjkgSaWaGa2LGEMHxtIBSnZciqLPl8QmadUfFqqpX+BNUvYIusj0RVKyHVNX8h/0vTVoicjsWXrdcrijBYFd/ZjgAt40tGwPbUX77W3Q17/fsulS78BnG25JYB0mebnxamimN2KR+K1lbX7k1yPIPP2ydwGWGEAYN+ZDrr7/V6awI18GBp+GkEbypzI9GMPvdB2+8qOCsZdus5Q05dEI6PkdYvoHXVV0O9AgJSu3UousNx/4wB7nNqd+7nr7b104F9gqQVrohhFgOOVq1Qmls209jmlHRochoImLEqr1YKV0b1+cZvIeCJeCx1nrU3SSMCc5qgeVYkhHhLsCo8Oja/RleydWQk3yASS/XSTRHsZs+PArXySpQZINEPjKWcKE+yngOQiPj0QN8+O6OeSLj7TG2JuOb9SgNRm4et+A3jRVIc31HFyTj5dsTJ6PgKS/kRcrAaLzWxFlFcenzXANa6yv+1ExlJ4ZRJR0mCnK9nhCGEYLJKabzq9qJtACFJS+A=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(261026140227099003)(10067099003)(261022105027099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261028144727099003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?UVY2jIx/vnJzp2OrLsXqgQ3836tWJ2ImWEc9JuXUU2yFKRzHdLE0f4Y1vhUM?=
- =?us-ascii?Q?66oWS20/r8Ge3wvhyk0yHqml32YlmmX0Ge4pDikq9WFc5e/DDzFO1uJM32QO?=
- =?us-ascii?Q?EzKUqN21JnQPrVe1VdqFouin5sPVj51ZRdfB7IAjj83CI2UN07atqHh0dHsY?=
- =?us-ascii?Q?BFK/+7gC9lp8vjWFXsdHW0PNPTODok8fVhmQqopR3U4PcA+/G660CXUUobVP?=
- =?us-ascii?Q?GSrVO53p54eBrkwnj7A9zmOlh79S094gzd9AtM5N8WDV753SupORWMVqVDXr?=
- =?us-ascii?Q?K4QSFmG7rs73YMOw2Jj9sIZZz+0lNalvfjw7T0SxtxXP7ttSwbT+Ghbch5nP?=
- =?us-ascii?Q?3KWJu53Gd0vdSoqOSmWSL9srxG5em2KYWLTISjTKF0BZaPElu4GlER7RXTwb?=
- =?us-ascii?Q?BTq7hRNSOAeP1V/tjTFvPihgvon0TqOVm1ABYVW6GTMredC5eAb4Y5+OHhxr?=
- =?us-ascii?Q?pdP6RBmR81hFqkVgirNk7RNs84d9aWiQ/VGE42Di3/nLUMo36GPmSfnqkRaJ?=
- =?us-ascii?Q?8fjZphv0fKPxYl+IBE1GRbLJoPUGTDl0gZeSfdJ2JgonY2RxEVXe/CWwwKPc?=
- =?us-ascii?Q?asAtMulGpT+5Ama4ikKaT25c4DzTZ78VjU2HPStu9DBkh9NYSiFckfsgwDkx?=
- =?us-ascii?Q?TIES2kimSOfuRl52APKEpMMZOTNowa3E2U5NPfJ7zRKWKL+I5EBRfEeNqdmO?=
- =?us-ascii?Q?UPkDZES0d34j+H6+RTzjvD0mWbLHkcaJdi5R6Qtl20lcp1y+/G2VYTFdykZe?=
- =?us-ascii?Q?jU0iNMCYw9fYw/QoX5bcpM1fZpOBDr9F6CzrBt+gc6YdTtWCNTWR+nlk3TSz?=
- =?us-ascii?Q?tBxhrZdYnFIRHRQKTcA77+o6GXUoHPOz+3FqdS0in4BZNGWnQlfxv/iTSsYf?=
- =?us-ascii?Q?1B7CsDSi9UW8mtAV5jXCqXirCz7hDPxOxpZqI/X59izv7UqLYDIY8EVB2tNa?=
- =?us-ascii?Q?+DztiJL3d7u/Ou1FEKocSXQIQ/uL1uR/WQ2XSW7IApbmGnxQDV0aD3wMLgEf?=
- =?us-ascii?Q?zsXhGKiMnq9s1LOuxZuu5lA6dmDAMUObwp1O81ec50XY/qaQ6RDk3kIxGUaF?=
- =?us-ascii?Q?6yDtxSkuSUZDuXdjY7E8eMZ57vfWTa0i2e1I79LnIlqjjr7oEdof6AWCfxh+?=
- =?us-ascii?Q?9zsmUBSKIl4XQQ7kBC+CrSoosz7Bqx+h32uYrrMfwQJAYT0+f6bVRHfikvey?=
- =?us-ascii?Q?kspdrEcllrAG8Dc6b+2cZ3GVl4L7au+pKLuqjSndqRSkLa08ALCUtjNFst8W?=
- =?us-ascii?Q?eO1dUifR5Ve0rhxyJlGzG3Gggs3skuYRVih8dOAaOZRKmOH7/pLw/OOuYeop?=
- =?us-ascii?Q?P0Y8dutNTRuGjpXXnL3fnO6bMQEUoklHvC19eIFWxzf+0rG8lX44/ZQt5gGM?=
- =?us-ascii?Q?muZpu8sUVqn6/5tG6vhpTZmyG9n+Qi8vizo0PCTPGvV0DXBkQzA44ftT/oN7?=
- =?us-ascii?Q?Zc/GIJDZq7tlFxmu0DpFs0Nq0y47QuEWTX5dbBrBdwDdeLWLENksUXs14+UP?=
- =?us-ascii?Q?S3VXRzv80fLGaFt45+Y/fxsWMVYNQIOm/bqx+g/uiP/0ccb6gnimC51kP3AF?=
- =?us-ascii?Q?ux5OV6zWBA7C3wIE6ODsVOCk+OyDy1konrYCiGV/EeLgD0GD3I1tm9GVKxbc?=
- =?us-ascii?Q?abC0K/c4H/3Yul8WrZgs+UBxzSQzZ3BgZ2W1uOLMD53gslRY+XPul41JH0NX?=
- =?us-ascii?Q?DLkLORlwQlxUcs7M28/W/oepLDn/WxPkKxYrvZOySnFf/Mfc?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d561d89b-09d1-4cb8-6ae7-08df5f7590d6
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 15:17:45.6864
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: v7thSSuuLaiu3y9ZoK+XgJNHGfE5hLLgqGH0L6n9HjQvCcoOvue0ssEocuKGon1o
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CYYPR12MB8962
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_071755_972682_00152E1F 
-X-CRM114-Status: GOOD (  11.95  )
-X-Spam-Score: -3.0 (---)
+X-CRM114-CacheID: sfid-20261221_072728_954656_5597783F 
+X-CRM114-Status: GOOD (  28.21  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -174,32 +73,534 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-28.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
-> I'd add that there are two distinct cases for zeroing 1) hiding
-> secrets or 2) getting guaranteed zeroed memory. And 2) did not
-> really work but everyone knows to not trust __GFP_ZERO so we have
-> memset(0) right after conversions all over the place.
+pcie_v2_pmu_event_filter() resolves an empty sibling filter through its
+group leader. When the leader is closed, perf promotes surviving siblings
+to singleton events. A later reschedule can therefore fall back to the
+default root-port filter, although the sibling was previously programmed
+with the inherited BDF.
 
-What? That's not true at all. GFP_ZERO works in the kernel.
+Resolve and cache the effective filter in event->hw.config1 during event
+initialization. Zero means uninitialized; every resolved filter is nonzero,
+including the default root-port mask. Before installing a grouped event,
+refresh only the new event under its current group leader's ctx mutex and
+then run group validation. This closes the lock window where the original
+leader can be closed after event initialization, leaving a stale inherited
+filter. Singleton events keep their initial cache, and existing siblings
+are not modified.
 
-When we have an proper allocator API For shared memory places will use
-it with GFP_ZERO and it better return 0'd memory back. We can hide any
-arch optimizations here about how many zeroings are required inside
-the allocation. For now we should zero during allocation and zero
-after set_memory_decrypted in common code. Does TDX require zeroing
-after set_memory_encrypted too? Or is it safe to read from that kind
-of memory?
+Only skip filter resolution and validation for a cycle event when the
+allocator can assign it to a dedicated cycle counter. This requires both
+PMCFGR_CC and the implementation's cycle callback. Reject the default cycle
+sentinel when no dedicated cycle counter is supported, since it cannot be
+programmed as a regular event. Other regular events follow the same filter
+caching and validation rules.
 
-DMA API as well, I didn't look at what Catalin was pointing at, but
-the end result better be that GFP_ZERO to the DMA API gives back
-zero'd memory too.
+Only inherit through a leader on the same PMU. For a software leader, use
+the event's own filter without reading the leader's hw state. When checking
+resident events, read each event's initialized filter rather than its group
+leader, since that leader may be a software event.
 
-Jason
+Pass the caller's hw_events to implementation validation. Group creation
+uses a fake assignment context whose events pointer is NULL, so vendor
+validation never reads live assignments in that context. The real add path
+continues to use the live context under its existing lock. This avoids NULL
+dereferences and use-after-free when events are added, removed and released
+concurrently.
+
+For software-led groups, compare BDF filters against the first validated
+same-PMU event recorded in a fake-only anchor. This rejects conflicts while
+the leader's context mutex is held without repeatedly walking the sibling
+list. Revalidate hardware groups during installation under that same mutex
+so concurrent opens cannot both pass before either sibling is attached.
+Pure software events skip the additional hardware validation.
+
+During live validation, find the first occupied non-cycle event across the
+full logical counter width and compare against it once. All active events
+must share the same global filter, so checking every occupied counter is
+unnecessary. Ampere validation likewise uses the caller's assignment
+context. TGT skips only its fake resource lookup; real add still validates
+live filter slots.
+
+Make struct pmu::validate_group return an errno and document that it is
+called only for new non-software events with a group leader during
+perf_event_open(), with the leader's ctx mutex held and the new event's
+ctx/pmu_ctx still NULL. Remove the duplicate early group validation and
+rate-limit user-reachable BDF and counter-reservation errors.
+
+Fixing non-cycle filters during initialization preserves their values
+across stop/reset, restart, leader detachment and partial group scheduling
+rollback, including survivors that have not yet been programmed. Cycle
+events with a dedicated counter and filter2 are unchanged.
+
+Qoder, an AI coding assistant, helped analyze the review feedback and perf
+group lifetime, develop the reproducers, implement the refresh callback and
+prepare this candidate.
+
+Validation: W=1 object, complete ARM64 Image and standard modules builds
+passed. Two consecutive real perf-core mock-PMU runs accepted legal
+direct-leader and leader-close groups, retained inherited BDF in non-cycle
+survivors, and accepted the previously rejected interleaved cycle-leader
+close with no synchronization timeouts. Both CC=0 default cycle encodings
+were rejected with EOPNOTSUPP; a normal rd_bytes event used regular counter
+0 with its cached BDF. An EXT64 configuration with a NULL cycle callback
+also started successfully without errors. KCSAN and target hardware
+validation were not run. The event-initialization semantics have not yet
+received maintainer consensus.
+
+Link: https://lore.kernel.org/linux-perf-users/20261220132224.3766560-1-jiangtianfeng@linux.alibaba.com/
+Fixes: bf585ba14726 ("perf/arm_cspmu: nvidia: Add Tegra410 PCIE PMU")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+v5:
+- Rebase onto current mainline.
+- Refresh inherited filters under the final leader's context mutex.
+- Reject unsupported default cycle encodings and guard NULL cycle callbacks.
+- Expand perf-core coverage for software-led groups, concurrent opens and
+  rate limiting.
+
+ drivers/perf/arm_cspmu/ampere_cspmu.c |  15 ++--
+ drivers/perf/arm_cspmu/arm_cspmu.c    |  36 +++++---
+ drivers/perf/arm_cspmu/arm_cspmu.h    |  15 ++++
+ drivers/perf/arm_cspmu/nvidia_cspmu.c | 121 +++++++++++++++++++++-----
+ include/linux/perf_event.h            |   8 ++
+ kernel/events/core.c                  |   6 ++
+ 6 files changed, 160 insertions(+), 41 deletions(-)
+
+diff --git a/drivers/perf/arm_cspmu/ampere_cspmu.c b/drivers/perf/arm_cspmu/ampere_cspmu.c
+index 23abeccc3150..df06e39e4494 100644
+--- a/drivers/perf/arm_cspmu/ampere_cspmu.c
++++ b/drivers/perf/arm_cspmu/ampere_cspmu.c
+@@ -167,6 +167,7 @@ static int ampere_cspmu_validate_configs(struct perf_event *event,
+ }
+ 
+ static int ampere_cspmu_validate_event(struct arm_cspmu *cspmu,
++				       struct arm_cspmu_hw_events *hw_events,
+ 				       struct perf_event *new)
+ {
+ 	struct perf_event *curr, *leader = new->group_leader;
+@@ -177,15 +178,19 @@ static int ampere_cspmu_validate_event(struct arm_cspmu *cspmu,
+ 	if (ret)
+ 		return ret;
+ 
+-	/* We compare the global filter settings to the existing events */
+-	idx = find_first_bit(cspmu->hw_events.used_ctrs,
+-			     cspmu->cycle_counter_logical_idx);
++	/* Only the locked add path has live event assignments. */
++	if (!hw_events->events)
++		return 0;
+ 
+-	/* This is the first event, thus any configuration is fine */
++	/* Compare the global filter settings to the first non-cycle event. */
++	idx = find_first_bit(hw_events->used_ctrs, cspmu->num_logical_ctrs);
+ 	if (idx == cspmu->cycle_counter_logical_idx)
++		idx = find_next_bit(hw_events->used_ctrs,
++				    cspmu->num_logical_ctrs, idx + 1);
++	if (idx == cspmu->num_logical_ctrs)
+ 		return 0;
+ 
+-	curr = cspmu->hw_events.events[idx];
++	curr = hw_events->events[idx];
+ 
+ 	return ampere_cspmu_validate_configs(curr, new);
+ }
+diff --git a/drivers/perf/arm_cspmu/arm_cspmu.c b/drivers/perf/arm_cspmu/arm_cspmu.c
+index d0b29213f451..5a4da689455c 100644
+--- a/drivers/perf/arm_cspmu/arm_cspmu.c
++++ b/drivers/perf/arm_cspmu/arm_cspmu.c
+@@ -111,12 +111,6 @@ static u64 read_reg64_hilohi(const void __iomem *addr, u32 max_poll_count)
+ 	return val;
+ }
+ 
+-/* Check if cycle counter is supported. */
+-static inline bool supports_cycle_counter(const struct arm_cspmu *cspmu)
+-{
+-	return (cspmu->pmcfgr & PMCFGR_CC);
+-}
+-
+ /* Get counter size, which is (PMCFGR_SIZE + 1). */
+ static inline u32 counter_size(const struct arm_cspmu *cspmu)
+ {
+@@ -636,12 +630,14 @@ static int arm_cspmu_get_event_idx(struct arm_cspmu_hw_events *hw_events,
+ 		return -EAGAIN;
+ 
+ 	if (cspmu->impl.ops.validate_event) {
+-		ret = cspmu->impl.ops.validate_event(cspmu, event);
++		ret = cspmu->impl.ops.validate_event(cspmu, hw_events, event);
+ 		if (ret)
+ 			return ret;
+ 	}
+ 
+ 	set_bit(idx, hw_events->used_ctrs);
++	if (!hw_events->events && !hw_events->anchor_event)
++		hw_events->anchor_event = event;
+ 
+ 	return idx;
+ }
+@@ -664,26 +660,33 @@ static bool arm_cspmu_validate_event(struct pmu *pmu,
+  * Make sure the group of events can be scheduled at once
+  * on the PMU.
+  */
+-static bool arm_cspmu_validate_group(struct perf_event *event)
++static int arm_cspmu_validate_group(struct perf_event *event)
+ {
+ 	struct perf_event *sibling, *leader = event->group_leader;
++	struct arm_cspmu *cspmu = to_arm_cspmu(event->pmu);
+ 	struct arm_cspmu_hw_events fake_hw_events;
+ 
+ 	if (event->group_leader == event)
+-		return true;
++		return 0;
++
++	if (cspmu->impl.ops.refresh_event)
++		cspmu->impl.ops.refresh_event(event);
+ 
+ 	memset(&fake_hw_events, 0, sizeof(fake_hw_events));
+ 
+ 	if (!arm_cspmu_validate_event(event->pmu, &fake_hw_events, leader))
+-		return false;
++		return -EINVAL;
+ 
+ 	for_each_sibling_event(sibling, leader) {
+ 		if (!arm_cspmu_validate_event(event->pmu, &fake_hw_events,
+ 						  sibling))
+-			return false;
++			return -EINVAL;
+ 	}
+ 
+-	return arm_cspmu_validate_event(event->pmu, &fake_hw_events, event);
++	if (!arm_cspmu_validate_event(event->pmu, &fake_hw_events, event))
++		return -EINVAL;
++
++	return 0;
+ }
+ 
+ static int arm_cspmu_event_init(struct perf_event *event)
+@@ -727,8 +730,12 @@ static int arm_cspmu_event_init(struct perf_event *event)
+ 	if (event->cpu >= nr_cpu_ids)
+ 		return -EINVAL;
+ 
+-	if (!arm_cspmu_validate_group(event))
+-		return -EINVAL;
++	if (cspmu->impl.ops.event_init) {
++		int ret = cspmu->impl.ops.event_init(event);
++
++		if (ret)
++			return ret;
++	}
+ 
+ 	/*
+ 	 * The logical counter id is tracked with hw_perf_event.extra_reg.idx.
+@@ -1294,6 +1301,7 @@ static int arm_cspmu_register_pmu(struct arm_cspmu *cspmu)
+ 		.pmu_enable	= arm_cspmu_enable,
+ 		.pmu_disable	= arm_cspmu_disable,
+ 		.event_init	= arm_cspmu_event_init,
++		.validate_group	= arm_cspmu_validate_group,
+ 		.add		= arm_cspmu_add,
+ 		.del		= arm_cspmu_del,
+ 		.start		= arm_cspmu_start,
+diff --git a/drivers/perf/arm_cspmu/arm_cspmu.h b/drivers/perf/arm_cspmu/arm_cspmu.h
+index 93d5b062de8b..fe31b85c4fdf 100644
+--- a/drivers/perf/arm_cspmu/arm_cspmu.h
++++ b/drivers/perf/arm_cspmu/arm_cspmu.h
+@@ -162,6 +162,9 @@ struct arm_cspmu_hw_events {
+ 	/* The events that are active on the PMU for a given logical index. */
+ 	struct perf_event **events;
+ 
++	/* First validated event in a fake group-validation context. */
++	struct perf_event *anchor_event;
++
+ 	/*
+ 	 * Each bit indicates a logical counter is being used (or not) for an
+ 	 * event. If cycle counter is supported and there is a gap between
+@@ -192,8 +195,14 @@ struct arm_cspmu_impl_ops {
+ 			      const struct perf_event *event);
+ 	void (*reset_ev_filter)(struct arm_cspmu *cspmu,
+ 				const struct perf_event *event);
++	/* Implementation specific event initialization */
++	int (*event_init)(struct perf_event *event);
++	/* Refresh event state under the group leader's ctx mutex */
++	void (*refresh_event)(struct perf_event *event);
++
+ 	/* Implementation specific event validation */
+ 	int (*validate_event)(struct arm_cspmu *cspmu,
++			      struct arm_cspmu_hw_events *hw_events,
+ 			      struct perf_event *event);
+ 	/* Hide/show unsupported events */
+ 	umode_t (*event_attr_is_visible)(struct kobject *kobj,
+@@ -247,6 +256,12 @@ struct arm_cspmu {
+ 	struct arm_cspmu_impl impl;
+ };
+ 
++/* Check if cycle counter is supported. */
++static inline bool supports_cycle_counter(const struct arm_cspmu *cspmu)
++{
++	return (cspmu->pmcfgr & PMCFGR_CC);
++}
++
+ /* Default function to show event attribute in sysfs. */
+ ssize_t arm_cspmu_sysfs_event_show(struct device *dev,
+ 				   struct device_attribute *attr,
+diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+index af256f662731..e6c1a19fae2b 100644
+--- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
++++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+@@ -439,6 +439,11 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
+ 	const struct nv_cspmu_ctx *ctx =
+ 		to_nv_cspmu_ctx(to_arm_cspmu(event->pmu));
+ 
++	/* A resolved filter is always nonzero; zero means not initialized yet. */
++	filter = READ_ONCE(event->hw.config1);
++	if (filter)
++		return filter;
++
+ 	filter = event->attr.config1 & ctx->filter_mask;
+ 	if (filter != 0)
+ 		return filter;
+@@ -446,7 +451,7 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
+ 	leader = event->group_leader;
+ 
+ 	/* Use leader's filter value if its BDF filtering is enabled. */
+-	if (event != leader) {
++	if (event != leader && leader->pmu == event->pmu) {
+ 		lead_filter = pcie_v2_pmu_event_filter(leader);
+ 		lead_bdf = pcie_v2_pmu_bdf_val_en(lead_filter);
+ 		if (lead_bdf != 0)
+@@ -457,7 +462,55 @@ static u32 pcie_v2_pmu_event_filter(const struct perf_event *event)
+ 	return ctx->filter_default_val;
+ }
+ 
++static_assert(NV_PCIE_V2_FILTER_DEFAULT != 0);
++
++static void pcie_v2_pmu_refresh_event(struct perf_event *event)
++{
++	struct arm_cspmu *cspmu = to_arm_cspmu(event->pmu);
++
++	if (supports_cycle_counter(cspmu) &&
++	    cspmu->impl.ops.is_cycle_counter_event &&
++	    cspmu->impl.ops.is_cycle_counter_event(event))
++		return;
++
++	WRITE_ONCE(event->hw.config1, 0);
++	WRITE_ONCE(event->hw.config1, pcie_v2_pmu_event_filter(event));
++}
++
++static int pcie_v2_pmu_event_init(struct perf_event *event)
++{
++	struct arm_cspmu *cspmu = to_arm_cspmu(event->pmu);
++
++	if (!supports_cycle_counter(cspmu) &&
++	    event->attr.config == ARM_CSPMU_EVT_CYCLES_DEFAULT)
++		return -EOPNOTSUPP;
++
++	pcie_v2_pmu_refresh_event(event);
++	return 0;
++}
++
++static int pcie_v2_pmu_validate_anchor(struct arm_cspmu *cspmu,
++				       struct arm_cspmu_hw_events *hw_events,
++				       u32 new_bdf)
++{
++	struct perf_event *anchor = hw_events->anchor_event;
++	u32 filter;
++
++	if (!anchor)
++		return 0;
++
++	filter = pcie_v2_pmu_event_filter(anchor);
++	if (new_bdf != pcie_v2_pmu_bdf_val_en(filter)) {
++		dev_err_ratelimited(cspmu->dev,
++				    "only one BDF value is supported\n");
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
++				   struct arm_cspmu_hw_events *hw_events,
+ 				   struct perf_event *new_ev)
+ {
+ 	/*
+@@ -469,13 +522,21 @@ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
+ 	u32 new_filter, new_rp, new_bdf, new_lead_filter, new_lead_bdf;
+ 	struct perf_event *new_leader;
+ 
+-	if (cspmu->impl.ops.is_cycle_counter_event(new_ev))
++	if (supports_cycle_counter(cspmu) &&
++	    cspmu->impl.ops.is_cycle_counter_event &&
++	    cspmu->impl.ops.is_cycle_counter_event(new_ev))
+ 		return 0;
+ 
+ 	new_leader = new_ev->group_leader;
+-
+ 	new_filter = pcie_v2_pmu_event_filter(new_ev);
+-	new_lead_filter = pcie_v2_pmu_event_filter(new_leader);
++	if (new_leader->pmu == new_ev->pmu) {
++		new_lead_filter = pcie_v2_pmu_event_filter(new_leader);
++	} else if (is_software_event(new_leader)) {
++		/* Software leaders carry no PCIe filter; use the event's own value. */
++		new_lead_filter = new_filter;
++	} else {
++		return -EINVAL;
++	}
+ 
+ 	new_bdf = pcie_v2_pmu_bdf_val_en(new_filter);
+ 	new_lead_bdf = pcie_v2_pmu_bdf_val_en(new_lead_filter);
+@@ -483,29 +544,40 @@ static int pcie_v2_pmu_validate_event(struct arm_cspmu *cspmu,
+ 	new_rp = FIELD_GET(NV_PCIE_V2_FILTER_PORT, new_filter);
+ 
+ 	if (new_rp != 0 && new_bdf != 0) {
+-		dev_err(cspmu->dev,
+-			"RP and BDF filtering are mutually exclusive\n");
++		dev_err_ratelimited(cspmu->dev,
++				    "RP and BDF filtering are mutually exclusive\n");
+ 		return -EINVAL;
+ 	}
+ 
+ 	if (new_bdf != new_lead_bdf) {
+-		dev_err(cspmu->dev,
+-			"sibling and leader BDF value should be equal\n");
++		dev_err_ratelimited(cspmu->dev,
++				    "sibling and leader BDF value should be equal\n");
+ 		return -EINVAL;
+ 	}
+ 
+-	/* Compare BDF filter on existing events. */
+-	idx = find_first_bit(cspmu->hw_events.used_ctrs,
+-			     cspmu->cycle_counter_logical_idx);
++	if (!hw_events->events) {
++		if (is_software_event(new_leader))
++			return pcie_v2_pmu_validate_anchor(cspmu, hw_events,
++							   new_bdf);
++		return 0;
++	}
++
++	/* Compare BDF filter on the first existing non-cycle event. */
++	idx = find_first_bit(hw_events->used_ctrs, cspmu->num_logical_ctrs);
++	if (idx == cspmu->cycle_counter_logical_idx)
++		idx = find_next_bit(hw_events->used_ctrs,
++				    cspmu->num_logical_ctrs, idx + 1);
+ 
+-	if (idx != cspmu->cycle_counter_logical_idx) {
+-		struct perf_event *leader = cspmu->hw_events.events[idx]->group_leader;
++	if (idx < cspmu->num_logical_ctrs) {
++		struct perf_event *existing_event = hw_events->events[idx];
+ 
+-		const u32 lead_filter = pcie_v2_pmu_event_filter(leader);
+-		const u32 lead_bdf = pcie_v2_pmu_bdf_val_en(lead_filter);
++		/* The existing event's group leader may be a software event. */
++		const u32 existing_filter = pcie_v2_pmu_event_filter(existing_event);
++		const u32 existing_bdf = pcie_v2_pmu_bdf_val_en(existing_filter);
+ 
+-		if (new_lead_bdf != lead_bdf) {
+-			dev_err(cspmu->dev, "only one BDF value is supported\n");
++		if (new_lead_bdf != existing_bdf) {
++			dev_err_ratelimited(cspmu->dev,
++					    "only one BDF value is supported\n");
+ 			return -EINVAL;
+ 		}
+ 	}
+@@ -640,12 +712,13 @@ static u64 pcie_tgt_pmu_dst_addr_mask(const struct perf_event *event)
+ }
+ 
+ static int pcie_tgt_pmu_validate_event(struct arm_cspmu *cspmu,
++				   struct arm_cspmu_hw_events *hw_events,
+ 				   struct perf_event *new_ev)
+ {
+ 	u64 base, mask;
+ 	int idx;
+ 
+-	if (!pcie_tgt_pmu_addr_en(new_ev))
++	if (!pcie_tgt_pmu_addr_en(new_ev) || !hw_events->events)
+ 		return 0;
+ 
+ 	/* Make sure there is a slot available for the address filter. */
+@@ -714,8 +787,8 @@ static void pcie_tgt_pmu_set_ev_filter(struct arm_cspmu *cspmu,
+ 		idx = pcie_tgt_find_addr_idx(cspmu, base, mask, false);
+ 
+ 		if (idx < 0) {
+-			dev_err(cspmu->dev,
+-				"Unable to find a slot for address filtering\n");
++			dev_err_ratelimited(cspmu->dev,
++					    "Unable to find a slot for address filtering\n");
+ 			writel(0, cspmu->base0 + filter2_offset);
+ 			return;
+ 		}
+@@ -754,8 +827,8 @@ static void pcie_tgt_pmu_reset_ev_filter(struct arm_cspmu *cspmu,
+ 	idx = pcie_tgt_find_addr_idx(cspmu, base, mask, true);
+ 
+ 	if (idx < 0) {
+-		dev_err(cspmu->dev,
+-			"Unable to find the address filter slot to reset\n");
++		dev_err_ratelimited(cspmu->dev,
++				    "Unable to find the address filter slot to reset\n");
+ 		return;
+ 	}
+ 
+@@ -911,6 +984,8 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 		.get_filter2 = nv_cspmu_event_filter2,
+ 	  },
+ 	  .ops = {
++		.event_init = pcie_v2_pmu_event_init,
++		.refresh_event = pcie_v2_pmu_refresh_event,
+ 		.validate_event = pcie_v2_pmu_validate_event,
+ 		.reset_ev_filter = nv_cspmu_reset_ev_filter,
+ 	  }
+@@ -1028,6 +1103,8 @@ static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+ 	cspmu->impl.ctx = ctx;
+ 
+ 	/* NVIDIA specific callbacks. */
++	SET_OP(event_init, impl_ops, match, NULL);
++	SET_OP(refresh_event, impl_ops, match, NULL);
+ 	SET_OP(validate_event, impl_ops, match, NULL);
+ 	SET_OP(event_type, impl_ops, match, NULL);
+ 	SET_OP(is_cycle_counter_event, impl_ops, match, NULL);
+diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+index aa8ce4f29bc8..551eaf3fe78f 100644
+--- a/include/linux/perf_event.h
++++ b/include/linux/perf_event.h
+@@ -384,6 +384,14 @@ struct pmu {
+ 	 */
+ 	int (*event_init)		(struct perf_event *event);
+ 
++	/*
++	 * Optional validation of a new non-software event with a group leader,
++	 * called only from perf_event_open(). The leader's ctx::mutex is held;
++	 * event->ctx and event->pmu_ctx are still NULL. Return 0 or a negative
++	 * errno; the core handles event teardown on failure.
++	 */
++	int (*validate_group)(struct perf_event *event);
++
+ 	/*
+ 	 * Notification that the event was mapped or unmapped.  Called
+ 	 * in the context of the mapping task.
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 466f76ba50a3..5fae6361ec92 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -14396,6 +14396,12 @@ SYSCALL_DEFINE5(perf_event_open,
+ 			    group_leader->pmu_ctx->pmu != pmu)
+ 				goto err_locked;
+ 		}
++
++		if (!is_software_event(event) && pmu->validate_group) {
++			err = pmu->validate_group(event);
++			if (err)
++				goto err_locked;
++		}
+ 	}
+ 
+ 	/*
+-- 
+2.47.3
+
 
