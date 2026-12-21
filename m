@@ -2,71 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26B8A606A6A1
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:13:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B07606A6B8
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EOAEYSj4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ql67WQPJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R9v3/l8T;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqIwhZ9S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=XeOyuzRcINyEUARTefjGTwpH25+QcNusslSaopdUChM=; b=EOAEYSj4S7oh7ZeclboPuMC+NV
-	4ANv8L6+smktVMrrYTA6V5ahqN/IFoXdjbx2spm0i6GHuqK4WmWgceXUg8IDb7fHX8BujbUUc9FGq
-	jaovJxODTKRhsv1sUxUhfIJLodlrmEWwIyBW6GW5JifStEsAL6dEkMLtTycoYPYA4IqePzG2+tnZw
-	v67TmfAQOl3fN7eUYe345HOCgL7jkRvh2NndV9SNlJnvqXm8kuhjHlso5MyLCuFS4iTe4BzyBsxoX
-	JFd11BD6jeMg3YwRdL/okAaprj8l0UbWRSiCQTgAXR4Q4kZlqftHzIj23kDm1Vcma0ftDzucXHqR0
-	hd832Ehg==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=T4s5CV7ZHWS3ZciffCl3XBC5OvIsne0zAPraxuy3Kl8=; b=R9v3/l8TOgXUQ6
+	PJ/tJcdndZ/tJ7vrZTvSQqSkQTiAHhnJQTQyx3rmuckmm2T97KGNNCvB8bNK2OaDj7jXuEpQWUHPf
+	edYX04QHpIWMX5wj+JQIAeF1F2Hfil0ftwUppzH2jdzPe+qOgc9cwdzj6FCVp7XF6zwRdHp1WAk4w
+	qDLmoZgaoY+6lMu/pY1O7K6mZNAPiDtrVmKJzbWWkBjkf82ozPVyqrAFMukyfC5HMOLubElC+GbFp
+	STknZBnQwp3UZYuoz8cSTdvJUjMtM9Vn7rrJKadLWWbOuu2GdgIACJJQKvUW1AnUh7ozqje3K0vXw
+	Z62MqswCpQH6+IKw5tow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgwr-00000008dSt-1yvx;
-	Mon, 21 Dec 2026 17:13:23 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfgxS-00000008dcd-0Lzs;
+	Mon, 21 Dec 2026 17:13:58 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgwq-00000008dSg-2gES
+	id 1xfgxQ-00000008dbQ-0myd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:13:20 +0000
+	Mon, 21 Dec 2026 17:13:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 952BB6219A;
-	Mon, 21 Dec 2026 17:13:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1021E1F000D9;
-	Mon, 21 Dec 2026 17:13:17 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5DD6D600BC;
+	Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F471F000DD;
+	Mon, 21 Dec 2026 17:13:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873199;
-	bh=XeOyuzRcINyEUARTefjGTwpH25+QcNusslSaopdUChM=;
-	h=From:To:Cc:Subject:Date;
-	b=Ql67WQPJuVwGdXWftXVD3MX8wwdRplN8B7tiBW6Hnd3sZwqyyvwsDJYjfqIYcxlwt
-	 4ZG/eRY9R2LozP+OA/mksqPb/LGUvl8ysA9T9UZbIUzE+FHyFzx+mO6hz/is8YEL+/
-	 2Ondw1XiWNWcEJvCT8x/stRPQEEROJqTvFkHS8/PIIpyJgG+SbVr0KALaFz02AbVqX
-	 NTWeRGfrjQubFDTg8prHYHZTwd0Iay0g05Oxxdvyli+6Th+vs3xhDWQ+/OiiyqwtLc
-	 CFKoaM3/+c/MJCGOizq6JJK4I6e9WZq+YV+EApYZyMtPyc12dhBH7xfGAaURVMdd06
-	 9OA+sHbZz/8cg==
+	s=k20260515; t=1797873235;
+	bh=T4s5CV7ZHWS3ZciffCl3XBC5OvIsne0zAPraxuy3Kl8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LqIwhZ9SZRZ6uEt8GCh5qjUEbwKgezaE5jsJO5lbkFH/trq0k4YRBZ0pr728N4xqv
+	 45xFE51r0sLo6G7eGTeva5GTzqdxG78H3XmvFly76IE9WDBUOK6K5ozazksAgGQ+qu
+	 WJ25Qyck5JyaYAUbyzKXqy4DNBbLQhZvG/XM73cHJRbIRdAeT44K4ZUOTwy3WG9ORw
+	 6KZdOK0Wlx0+BJai7L14PgGbM44KUVMLAqmjZ2LVRLjxCd2rRlSz5AKOPZzETMxIfJ
+	 HoUphX/g6dLozy7Wm97pOny5CA2pPFGWGPPetk7ZRA1422W5e8LYin2MtEgFL3OX0W
+	 +xP9fOr0FQ13Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+Cc: jiawen <1298662399@qq.com>,
+	Inki Dae <inki.dae@samsung.com>,
 	Sasha Levin <sashal@kernel.org>,
-	qiang.zhao@nxp.com,
-	leoyang.li@nxp.com,
-	linuxppc-dev@lists.ozlabs.org,
+	sw0312.kim@samsung.com,
+	kyungmin.park@samsung.com,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	krzysztof.kozlowski@linaro.org,
+	dri-devel@lists.freedesktop.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-usb@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] soc: fsl: qe: drop GPIOD_FLAGS_BIT_NONEXCLUSIVE
-Date: Mon, 21 Dec 2026 11:48:36 -0500
-Message-ID: <20261221171316.1184659-1-sashal@kernel.org>
+	linux-samsung-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] drm/exynos: fimd: fix clock leak on resume error path
+Date: Mon, 21 Dec 2026 11:48:56 -0500
+Message-ID: <20261221171316.1184659-21-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -81,415 +83,204 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+From: jiawen <1298662399@qq.com>
 
-[ Upstream commit 31d42d67c6eb66efc058069f426d69abb48ec0dd ]
+[ Upstream commit d04392ce52d33bce4d532bd8b965151ed4ce8670 ]
 
-The GPIOD_FLAGS_BIT_NONEXCLUSIVE flag for gpiod_get() is deprecated. For
-actually shared GPIOs, it should be replaced by using the functionality
-provided by gpio-shared-proxy. The Freescale QUICC Engine GPIO driver
-uses it as a workaround to access the GPIO descriptor already requested
-by the caller of qe_pin_request() in order to access the private GPIO
-chip data.
+exynos_fimd_resume() can fail when clk_prepare_enable() succeeds for
+bus_clk but fails for lcd_clk. The function returns the error without
+disabling bus_clk, leaving it prepared and enabled.
 
-As the existing comment itself states, the user already requested this
-GPIO and the only user in tree is the FHCI USB driver which does in fact
-request it, we can safely modify the function to take the *exclusive*
-GPIO descriptor as argument and stop using the deprecated flag.
+Disable bus_clk before returning the error to keep the clock state
+balanced.
 
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Acked-by: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Link: https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com
-Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
+Signed-off-by: jiawen <1298662399@qq.com>
+Signed-off-by: Inki Dae <inki.dae@samsung.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `31d42d67c6eb` to the checked-out v7.3.6 tree, retaining the
-existing null-chip check.** FHCI acquires three GPIO lines that it later
-drives during USB port reset. On this tree, QE’s second, nonexclusive
-lookup returns the same descriptors without acquiring another reference.
-QE then calls `gpiod_put()`, releasing FHCI’s reservations while the
-driver still uses them. Managed cleanup later puts each descriptor
-again. Passing the descriptors directly fixes that ownership error.
-[FHCI probe](/home/sasha/linux-cve/drivers/usb/host/fhci-hcd.c:624) ·
-[QE lookup and release](/home/sasha/linux-
-cve/drivers/soc/fsl/qe/gpio.c:224) · [gpiolib busy
-path](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:4863)
+Two things decide this. The fix is a one-line error-path unwind that the
+exynos DRM maintainer explicitly confirmed. The bug itself is real but
+minor: one clock is left enabled after a failure that rarely happens. I
+recommend YES.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1** Subsystem `drm/exynos: fimd`; verb "fix"; intent: drop the
+  `bus_clk` enable when enabling `lcd_clk` fails in
+  `exynos_fimd_resume()`.
+  Record: [drm/exynos fimd] [fix] [clock refcount leak on the resume
+  error path]
+- **1.2** Tags: the author's SoB (jiawen) and the maintainer's SoB (Inki
+  Dae). There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or
+  Link: tag.
+  Record: the maintainer's SoB is the only endorsement tag.
+- **1.3** The message says that if `clk_prepare_enable(bus_clk)`
+  succeeds and `clk_prepare_enable(lcd_clk)` fails, the function returns
+  with `bus_clk` still prepared and enabled. No crash trace and no
+  affected versions are given.
+  Record: [unbalanced clock enable/prepare count] [clock left on] [no
+  version info]
+- **1.4** This is an explicit fix, not one hidden behind cleanup
+  wording.
+  Record: an error-path resource-leak fix.
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `soc: fsl: qe`. Action `drop`. The stated
-intent is to remove `GPIOD_FLAGS_BIT_NONEXCLUSIVE` from QE pin lookup. |
-| 1.2 Tags | `Signed-off-by: Bartosz Golaszewski
-<bartosz.golaszewski@oss.qualcomm.com>` · `Acked-by: Greg Kroah-Hartman
-<gregkh@linuxfoundation.org>` · `Signed-off-by: Christophe Leroy (CS
-GROUP) <chleroy@kernel.org>` · [`Link:` original
-submission](https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-
-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com). These are all four
-trailers. |
-| 1.3 Body | The author explains that FHCI already owns the GPIO and QE
-only needs the controller and pin offset. The message gives no affected
-version, runtime symptom, crash trace, or reproduction. |
-| 1.4 Hidden fix | The diff removes a `gpiod_put()` for which the busy-
-line lookup acquired no reference. That is a concrete lifetime fix
-independent of the flag’s deprecation. |
+## Phase 2: Diff analysis
+- **2.1** One file, `drivers/gpu/drm/exynos/exynos_drm_fimd.c`, gains
+  one line (+1/-0) inside `exynos_fimd_resume()`.
+  Record: a surgical, single-function change.
+- **2.2** Before: when `lcd_clk` fails to enable, the function returns
+  the error and `bus_clk` stays enabled. After: it calls
+  `clk_disable_unprepare(bus_clk)` first, then returns.
+- **2.3** Category (a), an error-path resource leak. The current tree's
+  `rpm_resume()` (`drivers/base/power/runtime.c:943-947`) puts the
+  device back to `RPM_SUSPENDED` when resume fails. It does not set
+  `runtime_error`; that only happens on the suspend failure path at line
+  756. A later `pm_runtime_resume_and_get()` therefore calls
+  `exynos_fimd_resume()` again, and `bus_clk`'s enable count becomes 2.
+  `exynos_fimd_suspend()` (lines 1304-1305) disables it only once, so
+  the clock stays on for good.
+  Record: a clock enable/prepare refcount leak that leaves `bus_clk`
+  permanently on.
+- **2.4** The fix mirrors exactly what the suspend callback does. The
+  sibling `exynos7_decon_resume()` already unwinds its clocks with
+  gotos.
+  Record: obviously correct; regression risk is close to zero.
 
-### Phase 2 — Diff analysis
+## Phase 3: Git history
+- **3.1** `git blame`: the function body comes from `415719768fdb0`
+  ("drm/exynos: add pm_runtime to FIMD", 2015). `git describe
+  --contains` places it in the v4.4/v4.5 merge window. The only later
+  change is the `DRM_DEV_ERROR` reformat (`6f83d20838c09`, 2019).
+  Record: the bug has been present since about v4.4 and is in this tree.
+- **3.2** There is no Fixes: tag. The logical origin, `415719768fdb0`,
+  is an ancestor of HEAD (verified).
+- **3.3** The upstream commit is `d04392ce52d33`, contained in `drm-
+  next-2026-10-21`. Its neighbours in the exynos history are unrelated
+  (a vidi `memdup_user` change and a `fimd_trigger` offset type fix).
+  Record: standalone; no prerequisites.
+- **3.4** The author appears to be a first-time contributor. Inki Dae,
+  the exynos DRM maintainer, applied the patch.
+- **3.5** The patch uses only `clk_disable_unprepare()`, which already
+  exists here.
+  Record: no dependencies.
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `drivers/soc/fsl/qe/gpio.c` **+7/−22**,
-`drivers/usb/host/fhci-hcd.c` **+1/−1**, `include/soc/fsl/qe/qe.h`
-**+4/−2**. Total **+12/−25**. One exported helper, its sole in-tree
-caller, and its declaration and stub change together. |
-| 2.2 Hunks | In QE, `qe_pin_request()` takes a descriptor instead of an
-index, removes the second get/put pair, and derives the same chip-
-relative offset from the borrowed descriptor. In FHCI, the probe passes
-`fhci->gpiods[j]`. The header forward-declares `struct gpio_desc` and
-updates both signatures. The disabled-config stub still returns
-`-ENOSYS`. |
-| 2.3 Mechanism | An already-requested line makes
-`gpiod_request_commit()` return `-EBUSY`. `gpiod_request()` takes a
-GPIO-device reference only on success. The nonexclusive fallback returns
-the descriptor anyway. QE’s put clears the requested bit and drops the
-GPIO-device reference. FHCI’s registered devres action subsequently
-calls `gpiod_put()` again on teardown. [Request and free
-paths](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:2595) · [Managed
-release](/home/sasha/linux-cve/drivers/gpio/gpiolib-devres.c:22) |
-| 2.4 Quality and risk | Borrowing is correct for all three pins. One
-detail merits a backport adjustment. The original guard tests `gc`. The
-candidate tests `gdev`, then passes `gc` unchecked to
-`gpiochip_get_data()`, which dereferences it. Gpiolib can clear
-`gdev->chip` during provider removal. Retaining the `!gc` check
-preserves the existing `-ENODEV` path. Concurrent provider removal
-during FHCI probe was not established. [Chip
-accessor](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:337) ·
-[Dereference](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:1123) ·
-[Provider removal](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:1432) |
+## Phase 4: Mailing list
+- **4.1** `b4 dig -a` found the submission
+  (`tencent_989057BAD94EB58027BF7E9528F59A458608@qq.com`, 2026-08-18, v1
+  only). It also found an earlier, unapplied 2024 patch with the same
+  fix from Gaosheng Cui: "[PATCH -next 1/3] drm/exynos: Add missing
+  clk_disable_unprepare in exynos_fimd_resume".
+- **4.2** I fetched the thread with `lei`. Inki Dae replied: "The
+  analysis and the fix are correct. exynos_fimd_suspend() disables both
+  clocks, so leaving bus_clk enabled on this error path does leave the
+  refcount unbalanced... Merged."
+- **4.3** There is no bug report; the problem was found by code
+  inspection.
+- **4.4** The 2026 patch is not part of a series.
+- **4.5** Markus Elfring suggested adding Fixes:/Cc: stable tags, which
+  were not added. There are no NAKs.
 
-### Phase 3 — Git history
+## Phase 5: Semantic analysis
+- **5.1** The only function modified is `exynos_fimd_resume()`.
+- **5.2** It is the runtime-resume callback, registered through
+  `DEFINE_RUNTIME_DEV_PM_OPS`. That macro also uses it on system resume
+  via `pm_runtime_force_resume`. Runtime-PM callers in the driver:
+  `fimd_atomic_enable` (line 950),
+  `fimd_enable_vblank`/`fimd_disable_vblank` and nearby paths (lines 372
+  and 1057).
+- **5.3** It calls `clk_prepare_enable()` on two clocks.
+- **5.4** The path is reachable from display enable and from system
+  resume. The failure needs `clk_prepare_enable(lcd_clk)` to fail, which
+  is uncommon.
+- **5.5** The sibling `exynos7_drm_decon.c` already unwinds correctly.
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `66310b5a0fc1` introduced the nonexclusive lookup and
-immediate put. It first appeared in the v6.2 development cycle and is an
-ancestor of this HEAD. Blame attributes FHCI’s prior managed acquisition
-to `a4efdb8a423b`. |
-| 3.2 Introducing change | The candidate has no `Fixes:` trailer.
-Inspection of the blame-identified commit showed that it worked around
-an earlier exclusive second request that failed because FHCI had already
-reserved the pins. |
-| 3.3 File history | Recent local changes include QE GPIO interrupt
-support and `get_direction()`. Neither changes descriptor ownership. The
-upstream parent also has `5af2ccc8ec74`, a sparse-warning fix affecting
-saved registers. The candidate applies without it. |
-| 3.4 Author | `MAINTAINERS` lists Bartosz Golaszewski as a GPIO
-maintainer. His earlier QE changes include `52ccf19527fd` and
-`12702f0c3834`, both GPIO callback conversions. |
-| 3.5 Prerequisites | The descriptor array and both GPIO accessors are
-present locally. The change is standalone. No shared-proxy driver or
-prerequisite cherry-pick is needed. |
+## Phase 6: Local tree
+- **6.1** The tree is v7.3.6 (`git describe` plus the Makefile). The
+  buggy code is present at lines 1310-1332.
+- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
+- **6.3** No equivalent fix is already in the tree.
 
-### Phase 4 — Mailing-list research
+## Phase 7: Subsystem
+- **7.1** A DRM driver for the Exynos display controller (FIMD), found
+  on Exynos4/5 SoCs and boards.
+  Record: PERIPHERAL.
+- **7.2** The driver is mature and receives low-volume maintenance.
 
-| Step | Record: |
-|---|---|
-| 4.1 Discussion and revisions | `b4 dig` matched the exact patch ID.
-`-a` found one revision, v1. In the four-message thread, Christophe
-Leroy requested Greg Kroah-Hartman’s acknowledgment for the USB change,
-and Greg supplied it. The thread contains no objection, revision
-request, or stable nomination. [Original
-thread](https://lore.kernel.org/r/20260908-usb-fhci-drop-gpio-
-nonexclusive-v1-1-8e405dc67874@oss.qualcomm.com) |
-| 4.2 Recipients | `b4 dig -w` confirmed that the QE, USB, and GPIO
-maintainers were addressed, along with linuxppc-dev, linux-arm-kernel,
-linux-kernel, linux-usb, and linux-gpio. Greg supplied the explicit
-acknowledgment. [Review exchange](https://lists.openwall.net/linux-
-kernel/2026/09/08/1398) |
-| 4.3 Bug report | The linked thread is the patch submission. It
-contains no field report, sanitizer finding, hardware test result, or
-count of affected users. |
-| 4.4 Series | The submission was one patch. The archived acknowledgment
-identifies it as `[1/1]`. [Archived
-discussion](https://patchew.org/linux/20260908-usb-fhci-drop-gpio-
-nonexclusive-v1-1-8e405dc67874%40oss.qualcomm.com/) |
-| 4.5 Stable history | Targeted searches did not establish a separate
-stable discussion. Direct stable-archive queries returned errors, so the
-existence of discussion elsewhere remains **unverified**. |
+## Phase 8: Impact and risk
+- **8.1** Only Exynos FIMD hardware is affected.
+- **8.2** The failure requires `lcd_clk` to fail to enable during
+  resume, which is rare. Users cannot trigger it at will.
+- **8.3** When it happens, `bus_clk` stays permanently enabled, which
+  wastes power and leaves the clock refcount wrong.
+  Record: severity LOW-MEDIUM.
+- **8.4** Benefit is low-to-moderate. Risk is very low: one line, only
+  on an error path.
 
-### Phase 5 — Code semantics
+## Phase 9: Synthesis
+- **For:** a real leak that has existed since v4.4; a one-line fix that
+  is obviously correct; the maintainer explicitly confirmed the
+  analysis; applies cleanly; no dependencies; the same fix was found
+  independently in 2024.
+- **Against:** the trigger is rare, and the consequence is a clock left
+  on, not a crash.
+- **Stable rules:**
+  1. Obviously correct: PASS.
+  2. Real bug: PASS.
+  3. Important: borderline PASS. A resource leak on an error path; the
+     core keeps re-trying resume, so the clock can end up permanently
+     on.
+  4. Small: PASS (+1 line).
+  5. No new features: PASS.
+  6. Applies: PASS.
+- **Exception category:** none.
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The changed implementations are `qe_pin_request()` and
-`of_fhci_probe()`, plus the config-disabled inline stub for
-`qe_pin_request()`. |
-| 5.2 Callers | A tree-wide C/header symbol search found exactly one
-call to `qe_pin_request()`, in `of_fhci_probe()`. The platform driver
-registers that function as its probe callback. [Driver
-registration](/home/sasha/linux-cve/drivers/usb/host/fhci-hcd.c:779) |
-| 5.3 Callees | FHCI requests the descriptors with
-`devm_gpiod_get_index()`. QE allocates a `qe_pin`, obtains chip-private
-data, computes the offset, and verifies the controller’s firmware
-compatibility. `qe_pin_free()` frees only that wrapper. [QE
-helper](/home/sasha/linux-cve/drivers/soc/fsl/qe/gpio.c:205) · [Wrapper
-cleanup](/home/sasha/linux-cve/drivers/soc/fsl/qe/gpio.c:269) |
-| 5.4 Reachability | Platform probe reaches the faulty put before host
-registration. Later, the USB root-hub port-reset path drives those same
-three descriptors. The enum order and the MPC836x RDK device tree both
-identify them as USBOE, USBTP, and USBTN. [Pin
-ordering](/home/sasha/linux-cve/drivers/usb/host/fhci.h:223) · [Port
-reset](/home/sasha/linux-cve/drivers/usb/host/fhci-hub.c:127) · [Board
-wiring](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc836x_rdk.dts:231)
-|
-| 5.5 Similar patterns | The nearby Freescale SoC and USB host sources
-contain no second use of the flag. Gpiolib’s managed helper explicitly
-avoids registering duplicate release actions for repeated managed
-nonexclusive gets. QE uses an unmanaged second get, so that safeguard
-does not cover it. [Managed acquisition](/home/sasha/linux-
-cve/drivers/gpio/gpiolib-devres.c:94) |
-
-### Phase 6 — Local applicability
-
-| Step | Record: |
-|---|---|
-| 6.1 Checked-out tree | `git describe HEAD` returned **v7.3.6**, commit
-`1a0388846138`. The Makefile agrees. Both the second lookup and its
-matching source-level `gpiod_put()` are present in this checkout. |
-| 6.2 Backport difficulty | `git apply --check --verbose` passed for all
-three files. The two QE hunks were offset by five lines. Both changed
-objects cross-compiled for 32-bit PowerPC from a temporary copy of this
-HEAD. The variant retaining the chip guard also compiled. |
-| 6.3 Equivalent fixes | Local source inspection and path-limited
-history found no equivalent ownership fix. The current `gpiod_free()`
-calls `gpio_device_put()` even when the requested bit was already clear,
-which makes the later managed put significant on this tree. [Local free
-implementation](/home/sasha/linux-cve/drivers/gpio/gpiolib.c:2700) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL.** The affected path is the Freescale
-QUICC Engine GPIO interface used by the FHCI USB host controller.
-`USB_FHCI_HCD` depends on PowerPC, `QE_GPIO`, and `QUICC_ENGINE`. [FHCI
-Kconfig](/home/sasha/linux-cve/drivers/usb/host/Kconfig:611) |
-| 7.2 Activity | The local QE history shows active maintenance,
-including GPIO direction and IRQ support and interrupt-controller fixes.
-Blame independently establishes that the ownership error predates those
-changes. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | Users of matching PowerPC boards with FHCI
-enabled. The MPC836x RDK is a concrete in-tree example. The optional
-speed and power GPIOs lie outside the three-pin loop. |
-| 8.2 Trigger | Every FHCI probe that reaches and completes the three QE
-pin requests releases all three reservations prematurely. No timing race
-or userspace action is required. A direct unprivileged probe trigger was
-not established. |
-| 8.3 Severity | **HIGH on affected systems.** FHCI continues using
-lines that gpiolib now considers available to another consumer. On
-unbind or a later probe failure, devres drops a GPIO-device reference
-again for each affected line. The ownership loss and reference imbalance
-follow directly from the code. A resulting crash on hardware is
-unverified. |
-| 8.4 Trade-off | High benefit for the affected driver and low in-tree
-backport risk with the guard retained. The exported helper’s argument
-type changes, so an external caller using the old index signature would
-need an update. The sole in-tree caller is updated in the same patch. |
-
-### Phase 9 — Synthesis
-
-**9.1 Record:** The decisive evidence is the unmatched reference release
-on the normal probe path, followed by continued use and managed cleanup.
-The fix applies cleanly, builds for the target architecture, and has the
-USB maintainer’s acknowledgment. The limitations are the exported
-signature change, the moved null check, and the absence of a verified
-hardware run.
-
-**9.2 Record:** The six stable criteria assess as follows. [Local stable
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9)
-
-| Criterion | Assessment |
-|---|---|
-| 1. Obviously correct and tested | **PASS for the ownership fix with
-the chip guard retained.** The get/put accounting was traced and both
-variants were cross-compiled. Hardware behavior was not tested. |
-| 2. Fixes a real user-affecting bug | **PASS.** Probe releases three
-GPIOs the USB controller continues to drive. |
-| 3. Important issue | **PASS.** The checked-out tree loses exclusive
-ownership and drops excess GPIO-device references during cleanup. |
-| 4. Small and contained | **PASS.** 12 additions, 25 deletions, 89 hunk
-lines including context, across the helper, caller, and header. |
-| 5. No new feature or API | **PASS.** It changes an existing in-kernel
-function signature and adds no userspace interface or feature. |
-| 6. Applies locally | **PASS.** Clean apply check and successful
-PowerPC object builds. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-ownership fix.
-
-**9.4 Record:** Backport the descriptor handoff to v7.3.6 and preserve
-the existing `-ENODEV` handling for a null GPIO chip.
-
-### Verification
-
-- **Phase 1.** Located the commit by exact subject and affected path on
-  `origin/master`. `git show` confirmed the body and all four trailers.
-- **Phase 2.** Inspected each diff hunk and `--numstat`. Read the local
-  request, busy-fallback, free, device-reference, chip-accessor, and
-  devres implementations.
-- **Phase 3.** Blamed all three affected files, inspected
-  `66310b5a0fc1`, and checked ancestry against v6.1, v6.2-rc1, v6.2, and
-  HEAD. Reviewed path-limited file, author, function, and later history.
-  Checked maintainer roles in `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read all four
-  recovered messages. Direct web and stable-archive queries failed or
-  returned no independently verifiable stable discussion. The recovered
-  mbox verified the original review.
-- **Phase 5.** Used `git grep` and direct source inspection because
-  semcode was unavailable. Checked the platform callback, GPIO and pin
-  enums, port-reset calls, board wiring, managed cleanup, and nearby
-  uses of the flag.
-- **Phase 6.** Checked the tag, Makefile, HEAD, ancestry, parent diff,
-  and clean patch application. After supplying missing build inputs in
-  the temporary source copy, built `gpio.o` and `fhci-hcd.o` with Clang
-  21 and `CONFIG_USB_FHCI_HCD=y`. `file` confirmed 32-bit big-endian
-  PowerPC objects, and `llvm-nm` confirmed the expected helper
-  references. Rebuilt with the chip guard restored. The checkout’s three
-  tracked files stayed clean.
-- **Phases 7–9.** Checked Kconfig and the last 20 QE subsystem commits.
-  Traced the probe, port-reset, failed-probe, and unbind paths. Compared
-  the verified scope and impact against the local stable rules. Hardware
-  outcomes, installed population, and a separate stable-list discussion
-  remain **unverified** and do not determine the decision.
+## Verification
+- [Phase 1] Read the commit message: two SoBs, no other tags.
+- [Phase 2] The diff adds one `clk_disable_unprepare(ctx->bus_clk)` on
+  the `lcd_clk` failure path. Confirmed that suspend (lines 1304-1305)
+  disables both clocks.
+- [Phase 2] Read `drivers/base/power/runtime.c`: a failed resume resets
+  to `RPM_SUSPENDED` without setting `runtime_error` (line 756 is the
+  suspend path only), so resume can be called again.
+- [Phase 3] `git blame` points to `415719768fdb0` (2015, about v4.4), an
+  ancestor of HEAD.
+- [Phase 3] Upstream commit `d04392ce52d33` (`git describe --contains`:
+  `drm-next-2026-10-21~9^2`).
+- [Phase 4] `b4 dig -a` found the 2026 v1 patch and the earlier
+  unapplied 2024 duplicate from Gaosheng Cui.
+- [Phase 4] Read the thread via `lei`: Inki Dae confirmed the analysis
+  and merged; Markus Elfring suggested Fixes:/Cc: tags.
+- [Phase 5] `exynos7_decon_resume()` already unwinds its clocks
+  correctly.
+- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` is
+  clean.
+- UNVERIFIED: how often `clk_prepare_enable(lcd_clk)` actually fails on
+  real Exynos boards (no reports found).
 
 **YES**
 
- drivers/soc/fsl/qe/gpio.c   | 29 +++++++----------------------
- drivers/usb/host/fhci-hcd.c |  2 +-
- include/soc/fsl/qe/qe.h     |  6 ++++--
- 3 files changed, 12 insertions(+), 25 deletions(-)
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/soc/fsl/qe/gpio.c b/drivers/soc/fsl/qe/gpio.c
-index 5cd59cfbf22fa..5a3a1d5df669b 100644
---- a/drivers/soc/fsl/qe/gpio.c
-+++ b/drivers/soc/fsl/qe/gpio.c
-@@ -196,18 +196,17 @@ struct qe_pin {
- /**
-  * qe_pin_request - Request a QE pin
-  * @dev:	device to get the pin from
-- * @index:	index of the pin in the device tree
-+ * @gpiod:	GPIO descriptor associated with this pin
-  * Context:	non-atomic
-  *
-  * This function return qe_pin so that you could use it with the rest of
-  * the QE Pin Multiplexing API.
-  */
--struct qe_pin *qe_pin_request(struct device *dev, int index)
-+struct qe_pin *qe_pin_request(struct device *dev, struct gpio_desc *gpiod)
- {
-+	struct gpio_device *gdev;
- 	struct qe_pin *qe_pin;
- 	struct gpio_chip *gc;
--	struct gpio_desc *gpiod;
--	int gpio_num;
- 	int err;
- 
- 	qe_pin = kzalloc_obj(*qe_pin);
-@@ -216,34 +215,20 @@ struct qe_pin *qe_pin_request(struct device *dev, int index)
- 		return ERR_PTR(-ENOMEM);
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+index 695d3515d4218..dead68b517db1 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+@@ -1325,6 +1325,7 @@ static int exynos_fimd_resume(struct device *dev)
+ 		DRM_DEV_ERROR(dev,
+ 			      "Failed to prepare_enable the lcd clk [%d]\n",
+ 			      ret);
++		clk_disable_unprepare(ctx->bus_clk);
+ 		return ret;
  	}
  
--	/*
--	 * Request gpio as nonexclusive as it was likely reserved by the
--	 * caller, and we are not planning on controlling it, we only need
--	 * the descriptor to the to the gpio chip structure.
--	 */
--	gpiod = gpiod_get_index(dev, NULL, index,
--			        GPIOD_ASIS | GPIOD_FLAGS_BIT_NONEXCLUSIVE);
--	err = PTR_ERR_OR_ZERO(gpiod);
--	if (err)
--		goto err0;
--
--	gc = gpiod_to_chip(gpiod);
--	gpio_num = desc_to_gpio(gpiod);
--	/* We no longer need this descriptor */
--	gpiod_put(gpiod);
--
--	if (WARN_ON(!gc)) {
-+	gdev = gpiod_to_gpio_device(gpiod);
-+	if (WARN_ON(!gdev)) {
- 		err = -ENODEV;
- 		goto err0;
- 	}
- 
-+	gc = gpio_device_get_chip(gdev);
- 	qe_pin->controller = gpiochip_get_data(gc);
- 	/*
- 	 * FIXME: this gets the local offset on the gpio_chip so that the driver
- 	 * can manipulate pin control settings through its custom API. The real
- 	 * solution is to create a real pin control driver for this.
- 	 */
--	qe_pin->num = gpio_num - gc->base;
-+	qe_pin->num = desc_to_gpio(gpiod) - gc->base;
- 
- 	if (!fwnode_device_is_compatible(gc->fwnode, "fsl,mpc8323-qe-pario-bank")) {
- 		dev_dbg(dev, "%s: tried to get a non-qe pin\n", __func__);
-diff --git a/drivers/usb/host/fhci-hcd.c b/drivers/usb/host/fhci-hcd.c
-index 71e785f445a30..d572f0c1dffaf 100644
---- a/drivers/usb/host/fhci-hcd.c
-+++ b/drivers/usb/host/fhci-hcd.c
-@@ -643,7 +643,7 @@ static int of_fhci_probe(struct platform_device *ofdev)
- 	}
- 
- 	for (j = 0; j < NUM_PINS; j++) {
--		fhci->pins[j] = qe_pin_request(dev, j);
-+		fhci->pins[j] = qe_pin_request(dev, fhci->gpiods[j]);
- 		if (IS_ERR(fhci->pins[j])) {
- 			ret = PTR_ERR(fhci->pins[j]);
- 			dev_err(dev, "can't get pin %d: %d\n", j, ret);
-diff --git a/include/soc/fsl/qe/qe.h b/include/soc/fsl/qe/qe.h
-index 8f967d15e4797..7f0e4165c3b0c 100644
---- a/include/soc/fsl/qe/qe.h
-+++ b/include/soc/fsl/qe/qe.h
-@@ -24,6 +24,7 @@
- #include <linux/types.h>
- 
- struct device;
-+struct gpio_desc;
- 
- #define QE_NUM_OF_SNUM	256	/* There are 256 serial number in QE */
- #define QE_NUM_OF_BRGS	16
-@@ -193,12 +194,13 @@ static inline int par_io_data_set(u8 port, u8 pin, u8 val) { return -ENOSYS; }
-  */
- struct qe_pin;
- #ifdef CONFIG_QE_GPIO
--extern struct qe_pin *qe_pin_request(struct device *dev, int index);
-+extern struct qe_pin *qe_pin_request(struct device *dev, struct gpio_desc *gpiod);
- extern void qe_pin_free(struct qe_pin *qe_pin);
- extern void qe_pin_set_gpio(struct qe_pin *qe_pin);
- extern void qe_pin_set_dedicated(struct qe_pin *pin);
- #else
--static inline struct qe_pin *qe_pin_request(struct device *dev, int index)
-+static inline struct qe_pin *
-+qe_pin_request(struct device *dev, struct gpio_desc *gpiod)
- {
- 	return ERR_PTR(-ENOSYS);
- }
 -- 
 2.53.0
 
