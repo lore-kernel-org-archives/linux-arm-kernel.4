@@ -2,92 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2597606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:43:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D62C606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:47:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B0yWUGFR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t1AtpPKK;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aL0pfCYK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Da6w58gg3yyQ0Pq0WUyPqWhVrbCbyDmCgeqs2+SpHTE=; b=B0yWUGFRtvmcRq
-	twU//W180s0n/IKMbiW9Ij08sBfnL3JHP2vb2bLoxLSnnPB2JZpvvGlUQbeSadJtzFoB6fEmxYfMx
-	g9J6/LW3BVB/wKAxuDQh7gaaUIERp5tkHKEyPzHaQtRcFltEQ+bnTE2bdukWYSRLwl7zQimDypjTP
-	+HU2UE8Y5euXXRhBpRz5HolyDo2SQClAjl0UQpIPiCLPZ/SonuIqaP5V4boa7wV5hnRXGAUr3KJZ3
-	zA3Q6aE6gYi4OzYTXtFJH44FYftwa6mwX9dmMVkFdxm9Y5vcPecCb+drcm0ks3qcxFP6XWUxW+wgb
-	SvuFuP3HhiziYOUN87lA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=qNX2OCz9jDNxmuynrmTB/gvP2BoFVZQmFniNVBRE0SI=; b=t1AtpPKK42gTNlLZ6NY+a8GVgN
+	48FWZIfqljsFEXlZTeDd7cIokQGqzH+uUgpHNBByyUA7jDXzZAiMfpnGa7DpsHMNoQDZJhSf8djzu
+	uYB8mfPjUf78JbECnv38B9fFCC4xS9IP3YqOvydcTVGlVSlCHeFSqYpqbO7qcI2g/1VdAv4+0qM87
+	TRRMOVYrkgGCOE2VVG6Kfq2bGg5Bhis1iO8Af+tJ8Q4kVBBiJTzwfqAVKgwvIBdbQVp0aAxuC9zWb
+	I3YCkPPeqnChgGDndfgoeGr1hzoVYdr8RfV68JRiZdl22o07/M+R9lzMppl8veO9WX6oWAiSilALi
+	IbRR+O3g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgU6-00000008aKH-2NHT;
-	Mon, 21 Dec 2026 16:43:38 +0000
-Received: from mail-wm1-f44.google.com ([209.85.128.44])
+	id 1xfgXb-00000008aey-1IVJ;
+	Mon, 21 Dec 2026 16:47:15 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgU4-00000008aJJ-0uOK
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 16:43:37 +0000
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso11928585e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:43:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871414; x=1798476214;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Da6w58gg3yyQ0Pq0WUyPqWhVrbCbyDmCgeqs2+SpHTE=;
-        b=ooRZZJV27uxdvoTJfJqEVZo1BJ2szBbWgK7iP1tkJAval0w4EKFXmNxxPNq8a0Mmyj
-         llVpOjcAWdbNdkjQLvmid6t3chq1YK2lnIsRrfVdYjOxiBvD3NbArYqUJ8dqjMca6e+2
-         U3VX5A/PkpjfPRBw0H9yoszHZMEq6QOSzXVaDlcLBfCW+/u2FbDYRMNTgT0fbOMG/zB4
-         WJoKP2l6pfUwRzMK2uPh6vHFs+rPrC1oiEkHH6/alBSDh6KIXZ/8PSkMZmQy+xJItvfI
-         nPYZTglKMnz36B2O3OYFRccZeZ3l5LKLrsV1Jk59Qi5ZB84qNSKPvFaVqHZEzaLTZXrm
-         +cLg==
-X-Forwarded-Encrypted: i=1; AL+hErE+oki6F0PjaDXXSl/bO0mANV2fuPrAI7emO4Vwmeu6Bz5SEOtItcvUpxYRYJSRVMPG12I5JiH0RIJ0+kD3Flbf@lists.infradead.org
-X-Gm-Message-State: AB4q+uGYXmBOujne+p+NXR6B0/N9+8x9g9oMosW+6T7NPmzxYSahszgz
-	mrIoZ+aDeCJs4A/4lQAYJbWyQahxmvcuk1LvSr7P6Qbpvw5lITj3AUJO
-X-Gm-Gg: AZFdTZeZV9bX8cCONduC61iJppcC7lF3BcglbZlbsNTfFWmVtQ8x+XGffeXBKD2Xxer
-	tgD9F7z2wsPcVUEnfw3qvpFdW9U75EnyNyZH1XZvbjJWTjo31XS84eM87sdzHHP2jilL1hXCT0E
-	q/YyAGNFqAtHuDdIRhVAjWGx2wP1GsEHz+xGTcBmZ+wb09qxCFrblBCHZsZDGUiPHadI4ta6lQ1
-	1F/1McM/RBXMpftVZCMkfFBiapdHeRa26Nz/Hcuf7vUxchdKnho7itHRUSPp3cI4ny290EzWPIR
-	YcFACHEJOUDom5L0TrchIEk72TT6Jkk9v3kcLy7f2QhJPMlCDXPHc1doJBZiKybZPvBHsEuIRWR
-	Q5C4ViJYMI8FjBBHxA2AqlMEcqE+2H/P+0z38KWiJs7c/wLH2f8JMYjyS9ZvpPN5HL/RHVxHS3r
-	JggXPN1akAPDmOVF7D8Tlq39QJeP5XJuXiBvMRG1j1XoE97w1XzP9ojBwCvJYNp5wXJ+uvM3iLC
-	EKG/RF8ZprHDagfq3EqpHyYA1+rfxYW8XySJa6cWylf4wilk+JCejlCLNU2wLH1srf5/xlG7EdX
-	Lok7aIzw5+LRojXCFHOp47q9uEj7h7/Aprk1Z1NQp8h8QFQeDRyGb9MgF7vGD75H3X5kmgn7wLn
-	Tv1Qoai00fWtWGuKbVqcnwjAk1c/lOZwIxhf61W0zDYxB9w==
-X-Received: by 2002:a05:600d:13:b0:4bd:ca55:7187 with SMTP id 5b1f17b1804b1-4bdca557379mr33516425e9.5.1797871413922;
-        Mon, 21 Dec 2026 08:43:33 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm268177705e9.2.2026.12.21.08.43.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:43:33 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Jerome Brunet <jbrunet@baylibre.com>,
-	Ulf Hansson <ulfh@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH 0/5] mmc: meson-gx: HS400 on the T7
-Date: Mon, 21 Dec 2026 16:43:30 +0000
-Message-ID: <20261221164330.335061-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <1jik0n3j4o.fsf@starbuckisacylon.baylibre.com>
-References: <20261215224031.292008-1-tanure@linux.com> <1jik0n3j4o.fsf@starbuckisacylon.baylibre.com>
+	id 1xfgXZ-00000008aeR-1ukF;
+	Mon, 21 Dec 2026 16:47:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7059B612EF;
+	Mon, 21 Dec 2026 16:47:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09C681F000D9;
+	Mon, 21 Dec 2026 16:47:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797871632;
+	bh=qNX2OCz9jDNxmuynrmTB/gvP2BoFVZQmFniNVBRE0SI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aL0pfCYKyLj328Tc6TZgLXgC0uIq36FOA/lSRPNNaP4nGoH0HKHGQafsym+ybOSaY
+	 ZzRu1npjvZU64Ds4O1iMfQDOu8PlWzveW36DvNbKh7myrko1zx9ACOZBKI7Bfv97Jx
+	 IGB791GzmwOf4yW/WrdMlgj2SLqZp8ZtIgGGb1fcz/Pa3fUy4NpsSHaC0hckLXrBhE
+	 ojykWNHa+kzIwExHPgHxuo4Otk+bQgL1IiyBTnUFfwVXs6L4aCnYQmgVd1YA8k8qLD
+	 WaDHvrWXLXqVThZbI+kTFW6UUN0DASelm2PmeiuQCygah1Yyu7Q/CLwD+LMMfx/Psv
+	 n+F7KudWViZiQ==
+Date: Mon, 21 Dec 2026 16:47:01 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Message-ID: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+ <878q1nddxf.fsf@bootlin.com>
+ <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+ <878q1iaakj.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_084336_269565_7FE73756 
-X-CRM114-Status: GOOD (  24.51  )
-X-Spam-Score: -1.0 (-)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="r3V0OXfq9b/oOi2B"
+Content-Disposition: inline
+In-Reply-To: <878q1iaakj.fsf@bootlin.com>
+X-Cookie: Love IS what it's cracked up to be.
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,81 +108,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jerome,
 
-On 20/12/26 18:24, Jerome Brunet wrote:
-> A setting as close to the edge as what you propose here can cause
-> occasional write or command errors in the field.
+--r3V0OXfq9b/oOi2B
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-You are right, it is too close to the edge. On the T7 it is the upper
-edge, and the default phases do not work there at all.
+On Mon, Dec 21, 2026 at 04:59:56PM +0100, Miquel Raynal wrote:
+> On 17/12/2026 at 18:22:50 GMT, Mark Brown <broonie@kernel.org> wrote:
+> > On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
 
-Ulf, Neil, please do not apply patches 2 to 5. Patch 5 enables HS400 in
-the VIM4 DT, so it must wait for a driver that writes correctly on the
-T7. Patch 1 does not depend on the rest and is still good to apply.
+> >> These were marked RFC, I didn't thought you would try to apply them, I
+> >> instead wanted to show off what was going on since it is a pretty
+> >> impacting series.
 
-> Can you try the default phases at divider 2, without the
-> tx_delay override, on the VIM4? A sweep of tx_delay against core phase
-> would also tell us a lot. The sweep must separate data-write failures
-> from CMD-response failures, because tx_delay moves both.
+> > I track everything with b4 review which works with things in git, and
+> > frankly so many people are sending things in various states which can't
+> > be applied that I'm just getting incredibly frustrated with the whole
+> > idea anyway independently of any given series.
 
-Setup: one Khadas VIM4, HS400 at 200 MHz (800 MHz / 2), tx phase 0. At
-each point I first look for a CMD input delay where CMD13 works. Then I
-send up to 64 single block writes (CMD24, no retry) to the boot1
-partition, and read every block back at the driver settings.
+> I haven't transitioned to b4-review yet, looks like a great tool
+> though. Maybe it would be worth asking Konstantin for some magic feature
+> that sends a message to the author of a series you cannot apply and
+> therefore breaks your workflow? LWN shows you've been very **very** busy
 
-One column is 2 steps of tx_delay, from 0 to 62:
+I did mention being able to reply to unapplied stuff from within the
+tool to him already, though probably the message would be basically the
+same as the one I sent you which I've been sending in this situation
+since forever.
 
-  core   0   DDDXXXXXXXDDDDDDDDDDDDDMMDDDDDDD
-  core  90   DDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDD
-  core 180   DDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDD
-  core 270   DDDXXXXXXXDDDDDDDDDDDDDMMDDDDDDD
+> during the 7.4 cycle by the way, congratulations!
 
-  X  all writes are good
-  D  CMD13 is good, but some or all data writes fail with a CRC error,
-     and the readback shows wrong data in those blocks
-  M  CMD13 fails or is not stable at any CMD input delay
+There's still literally hundreds of serieses of backlog to get through
+one way or another ATM :/
 
-So with the default phases (core 180, tx_delay 0), CMD13 works but every
-data write fails. No tx_delay fixes it.
+> So I guess I'll anyway try sending this massive 70-patch conversion
+> series (still working on it), you'll tell me if you want it to be
+> handled differently.
 
-With core 0, I also ran 4 MiB writes with random data and compared them.
-tx_delay 6, 8, 12, 16 and 17 had no error. 18 fails sometimes, 5 most of
-the time, 3, 4 and 19 always. The middle is about 12, not 16.
+Sure, that sounds good - base it off -rc1 when that is released or
+something.
 
-The CMD failures move by about 21 steps between core 0 and core 180. If
-that is 1.25 ns, one step is about 60 ps on this board.
+--r3V0OXfq9b/oOi2B
+Content-Type: application/pgp-signature; name="signature.asc"
 
-> It would be great if you could test it on the VIM4.
+-----BEGIN PGP SIGNATURE-----
 
-I took meson-gx-mmc.c from your branch (c041b02d49a9) and used it on
-next-20261215 with my other T7 patches:
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmspWAQACgkQJNaLcl1U
+h9AIawf/VZvF3SWe23Xi37wFO0mNIYKO7zR5tpCTamuaco+/i04Z4YH1etHEpRx5
+1fZbxP7DKw48bOlcHXLQVWBonQYoSCdnv3jxYAOs0pRDVzR3IE9bKdpHRAjbsSmo
+kJw6WZJWTy0SaER6qyHNnM2pC+F4HM1AtR2mcZODx1MTg/uBQc1AU5hpdfMJK2LJ
+7RdwuRAqUFUrtTUa8um+ZgKKn7J9zO/RtTEkkmL3sHNL8w53Py8wV8OF8ThpE3ly
+hxwz1xLKdvUCDoZxTueMfOKKcthq4kwtS1wmUq7eVjVRzkIAFlM8qC8bB0weYfwr
+MrLgumw+WOIK3M25eL0uLAIwYMX+rA==
+=++fD
+-----END PGP SIGNATURE-----
 
- - eMMC: HS400 comes up with core 180 and tx_delay 0, but writes fail. A
-   64 KiB write of random data gives an I/O error. On the same boot,
-   writes work after I change the clock register to core 0 and tx_delay
-   12 or 16.
- - SD card, SDR104: reads work, but writes fail, so the root file system
-   does not mount. The same card works in SDR104 with the current driver.
- - SD card, high speed at 50 MHz (no sd-uhs-* in the DT): it boots, but I
-   got 6 read I/O errors in one boot. I did not test the current driver
-   at this speed, so I cannot compare.
-
-So the T7 does not seem to place the data launch like the G12B does. I
-do not know why. This is only one board, one eMMC and one SD card.
-
-I will wait for your series before I send a v2 of patches 2 to 5. If you
-prefer, I can send one with core 0 and tx_delay 12. I can also run the
-same sweep at other dividers, or test a new version of your branch.
-Which one helps you more?
-
-Thanks,
-Lucas
+--r3V0OXfq9b/oOi2B--
 
