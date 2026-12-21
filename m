@@ -2,78 +2,117 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AA0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 20:47:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664FE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 20:59:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=urWONUhF;
-	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=G/ktYk74
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ebTNEErD;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=irvv5K0n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9zDkeSCCL+F6YdO769ZiRKvwPaIPDBs5QHsw2yxgUZw=; b=urWONUhFHbruQ5
-	83Bm7I30vpQHBKe8rsONZeVCkzaeBsFT0TiSA7drNzjP+eZ4dbjohiikHr84Ndgk9mQJtNd9srain
-	aLCyIPR+E6vCWerJH5HyE58nMcgHdbcxObyRk312f9cQpLbYpJw94LRaVoV/24idnkdebVBEcMreP
-	peMDk/p+HXRt+IrWI1e8CmUm3qkfhR3MHAqfIbZjns/WDDNvxqOIh82lZsnVFmkoh7rkFgZIMwdiB
-	uhT/ArSS9sLmwmIV4PT3/N5aMZ32aET9xYe6p/3lSfDO6Dwo1w+pIKzcSxjqo1bIB/xqKDXJx3QBF
-	BTp1YApNsXLkEnIqxfMA==;
+	List-Owner; bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=; b=ebTNEErDbQ8YVc
+	hquh8wSvsnEzQlZlymjPYvyc4NKhjRB5fADnAq0qqOUrAF4NwJThD2+pxyDxfAZyzPKNJtjqhC8CC
+	WE9t+aYvW4jUY3l9X5ZyyET7j+YAOilN4sz5CcovGPgO73XSFNaskBHLiY2ct2+lxEBKjHvltkrs0
+	AJ9ZQ7KaeeQKLpMg2oistrDDmmvVXOVuMAWr51ZaLRdpdFFz7HsNXT1BW4HMP4ZwBuBjzWs4lQFtz
+	zPTwGJQtOw92doZR02Xogq5btboaFHvkwJI6bte8fPw0zmR7JFyu48GpdVkpknyWhQ2DJXEca8DZy
+	Ak3Y8RQH2El/TDDD4BZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkIB-00000009D8C-33qD;
-	Mon, 21 Dec 2026 20:47:35 +0000
-Received: from mx.nabladev.com ([178.251.229.89])
+	id 1xfkTB-00000009DNh-3mxg;
+	Mon, 21 Dec 2026 20:58:57 +0000
+Received: from mail-ot1-x32a.google.com ([2607:f8b0:4864:20::32a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfkI8-00000009D7L-08oO;
-	Mon, 21 Dec 2026 20:47:33 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A51991029B9;
-	Mon, 21 Dec 2026 21:47:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
-	s=dkim; t=1797886040;
-	h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=9zDkeSCCL+F6YdO769ZiRKvwPaIPDBs5QHsw2yxgUZw=;
-	b=G/ktYk74dLbKwX0Tlk32lxE9HrkdaTm/95tzf2uZmqTnE9G6nh+IoCYWpyIDVIDYMl2Zvo
-	XlahyboAHHaQ/BnIMozf8tDq1hXkkBJaczo7a7idtKeLARs63HhJuLkPd1xnXIo6LMOtqF
-	1H4HhR1h3BOLG17kAJgDrt7XPqnIezNgOJZKYMtsvslal76vsqAyFvigi7p7zWinYUkP2a
-	NJnfLegIp4Qx1QUMIbzuB8PrLH0XoUToWlh7X4aX1TzJpfCYEcF6m5NZ1Qd3XJV25li5Cs
-	Eeeh7yftViw4PiMcn113ptaJrhn8cN5GOyzU1iQGXIS970jhnYbBfbeQoSREYQ==
-Message-ID: <030cc6cc-44ec-44e6-bf0e-b0f5a3197c4f@nabladev.com>
-Date: Mon, 21 Dec 2026 21:47:17 +0100
+	id 1xfkT9-00000009DNM-1lXh
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 20:58:56 +0000
+Received: by mail-ot1-x32a.google.com with SMTP id 46e09a7af769-86288992de5so109752a34.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 12:58:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797886733; cv=none;
+        d=google.com; s=arc-20260327;
+        b=drScNsXr36V0a0nUNYF8Z0OE0lmO7w/pThIv+g3hyt6CWFHA6UOTXoyA0umlo0sdzQ
+         nLCQ3E6FgE8yXf6n9ED9ltSvQm67MNArCWA06mDsyB8qVz5Ks8haHiy+EV06wUpBgBu8
+         XambEj31MIKAzMPHcYwzbrNe9FRz4XiZKTYLltpyPoM2v9tw2nbWMF4zqtgnlZ8CczE3
+         pTxVzere9rE1SIlgCwKdMVH7Tnl1q4VwgbHONXrULQy94G+PQIPM8Xdd8qkKPcq1THT+
+         A+RPiz2WXpxheFvfifX1sUgT/lwUXaQyEDWdh/7Ki+eOJhUw6go954IRvZ3zkASOlCsJ
+         p2VQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+        fh=D4YJd0w2du+aYiavEIbXcWQHn/GWmyvzIPNcuLyVv2E=;
+        b=ZJF6LbKS/UhvX9DY5N+2TGh+8mgMVWLRayUzO70l4CrQEpBu8+BNfHhJM5b33PsRzk
+         m2MWHKLWdtYN/7Ss1M747yC3xF/9TEDsMmwWhyAycRm6b5mUVZQw0iMzNEcfClbf4OgO
+         C3xk2OsFp/BTOVUFSVTCnFB5sPQn4SCE26l3cKD6gbGAq/pd7UFaKAMRWUzMT8/Dd0EJ
+         FH2xMPLPwzQI+VsvkzgAYTOMobs/rGo+T5sd6SFUfkbOo8EVf07a6OuoifQVs8eiFVs/
+         zqIhgus5fMOyfXAPSlc5yyr/ykWPSGqDTVSYsBZjQaxhXAVzPsl6ydHFtWgTDzj0aas0
+         kRzQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797886733; x=1798491533; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+        b=irvv5K0nSvv7lniHjrbZM5rz3PptDJIRk+Khq9nIwcMxvaO0p5Q/eMgq9QPf3o0cpd
+         8R8lvZGcDaxy/SoetOnNl+cWxTO/FqFbwNFbyFHRf0wkYmTV25o60XIj1LVV536sEGss
+         sCuahceXsooF/0ag2xGgTAJ5t6amILDdGno0w/u0Qh6Bbw6GEEt1MKemuqYTBCFzOBW8
+         nukCZYr+EoPykUBDqoYK53rsNY7/eJX+etTnDuQp+n373ZSwBvpTfJ/Gb4JMgirKI7Lm
+         egRGzJNylu2bfYsBmLIWa8Mr0kox+TowBWJo/bV4J0VzqHVG2BdYWAN9CMgOjNOtKIvC
+         73tg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797886733; x=1798491533;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jHmSrinia7i3WDOTD7HZv7avJ/irt5KomMNDV/AwS4s=;
+        b=EsxYEmafZQiCp66gfNyIli+NKb4HyC3qq4lXineBqAPzJ6BDtSHB6QlLuqfSyE7NcH
+         5tg1LsFCoOnCv7Q4Fadx2gAM4TRf5vV6MZcMZQOdJ2jPLHQeFUp6H6FA9ywhR5SjC35F
+         WyeS3pj0+edCOPPBgOqZfXtp44fjdsHgoTn46/1h/33uj/IzxEF/scGp8CJVoxlIbSFG
+         4HpDxIRfG+YaiILvawkZw4arpxhqtRE989lpp4BZ3SsrKX1vA7Z0CBVlpC2nxPdBOWTh
+         UApX35rxFzLiIlAfJYoxUT0G7clS/aXdo6HUtkLYJ6Mr2EQeJ5EBPsN9vD5pFir2zkxZ
+         fInQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyT5dLrQopCt4p2ZiNY9WvnqF9jPMGn1/95Qw1V4jr24c/Gv65xaZyUqvD7Qs7GBfFN0GBm2n/B9l5agjIFbk0@lists.infradead.org
+X-Gm-Message-State: AB4q+uGJ2aUs0Y4ZVr2VTPp/2QaLSD+O4KWglsYNdnVPg+BGqnwRZJ9R
+	VQM8whDBnwX/W+ulJUuF303Jq2rRYHs+24MmJSNfW6yXUH9E4ZyTbgfYSWWYyO6wrRdPgqlZhLd
+	jnE3md1rwJhxtJ09aqcisVaVd9dp6bwBeDRSj4kE6
+X-Gm-Gg: AZFdTZdKUL2O4JgLF8NDrySs2D9pKGf188cRou44W6z+8x9PyM0y4IxuHSB/migra4a
+	twU+CG2zVVj/Srr9OFpGZAX6MPAZI5bLfRhl6S72nV09Swc6vUbbrS4tW/Oi6xRLjnhZNk095O8
+	cTxObhVv/Gog8g5V/RPWO7+eInSBzBjk4WH/aOKY5gHDQ1wyg6JwghCjrFmIjeaFSLZ9kIazBJz
+	C7XTur6sZyJ4BsIDCLNPjJJKzAQMl3HiR8ThIVw2+asx4YnZGDkHOinaZ0j09idAKhy9keUsYL2
+	jvsUk5I/gRgPd6DKq8vbmOcV2KVtBSmO+8wxowRO04/9DwCmLr/rrVHTfS9gw6elM1E0vGvfh8N
+	qw81J2ENypHiKuhUeErURcBNWH47yYvfjn7DatYXPZjiW20OvSQSRxmFJvbSjWKFb33ANGkiUh2
+	lC/MlICJyY+Z6/o2v+snTXPegkXIZgSM/xJ19u
+X-Received: by 2002:a05:6830:84a2:b0:864:4cf7:f4f2 with SMTP id
+ 46e09a7af769-8667b50c24cmr886014a34.25.1797886732873; Mon, 21 Dec 2026
+ 12:58:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
- PHY
-To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
- linux-phy@lists.infradead.org
-Cc: Pankaj Dev <pankaj.dev@st.com>,
- Dario Binacchi <dario.binacchi@amarulasolutions.com>,
- Rahul Kumar <rahul.kumar05@st.com>,
- Christian Bruel <christian.bruel@foss.st.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
- <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
- Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
- kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
-References: <20261212180851.160666-1-marex@nabladev.com>
- <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Language: en-US
-From: Marek Vasut <marex@nabladev.com>
-In-Reply-To: <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+References: <20261216182337.2106581-1-mrungta@google.com> <20261216182337.2106581-2-mrungta@google.com>
+ <86zeu4tfge.wl-maz@kernel.org>
+In-Reply-To: <86zeu4tfge.wl-maz@kernel.org>
+From: Mayank Rungta <mrungta@google.com>
+Date: Mon, 21 Dec 2026 12:58:40 -0800
+X-Gm-Features: Aa3M54q7tikr8BFNok73_uBYuRYjMXHcb09w59Vw64FuFltGcvSqtscFMUyoROw
+Message-ID: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
+Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against
+ concurrent affinity updates
+To: Marc Zyngier <maz@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, 
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, Douglas Anderson <dianders@chromium.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_124732_448454_44E1FF61 
-X-CRM114-Status: GOOD (  30.75  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_125855_474342_56F447D2 
+X-CRM114-Status: GOOD (  23.18  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,170 +123,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/14/26 6:52 PM, Fabrice Gasnier wrote:
+On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wrote=
+:
+> [...]
+> > @@ -660,13 +660,17 @@ static bool gic_arm64_erratum_2941627_needed(stru=
+ct irq_data *d)
+> >       range =3D get_intid_range(d);
+> >
+> >       /*
+> > -      * The workaround is needed if the IRQ is an SPI and
+> > -      * the target cpu is different from the one we are
+> > -      * executing on.
+> > +      * The workaround is needed if the IRQ is an SPI and the target C=
+PU is
+> > +      * different from the one we are executing on. Because handle_fas=
+teoi_nmi()
+> > +      * invokes EOI without desc->lock, a migratable (non-per-CPU) SPI=
+ NMI can
+> > +      * race with gic_set_affinity(); always apply the workaround in t=
+hat case
+> > +      * to avoid reading effective_affinity locklessly (IRQD_PER_CPU i=
+s
+> > +      * immutable while active).
+> >        */
+> >       return (range =3D=3D SPI_RANGE || range =3D=3D ESPI_RANGE) &&
+> > -             !cpumask_test_cpu(raw_smp_processor_id(),
+> > -                               irq_data_get_effective_affinity_mask(d)=
+);
+> > +             ((in_nmi() && !data_race(irqd_is_per_cpu(d))) ||
+> > +              !cpumask_test_cpu(raw_smp_processor_id(),
+> > +                                irq_data_get_effective_affinity_mask(d=
+)));
+>
+> I don't really see what the irqd_is_per_cpu() check buys us. NMIs are
+> rare and few, SPI NMIs are almost non-existent, and those that would
+> eventually be global are a count of exactly *one*.
+>
+> Please keep things simple.
+>
 
-[...]
+Makes sense. I will drop the irqd_is_per_cpu() check and simplify this
+to just in_nmi() in v6.
 
->> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
->> +{
->> +	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
->> +	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
->> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +	u32 val = 0;
->> +	int ret;
->> +
->> +	if (mode == PHY_MODE_USB_HOST) {
->> +		if (submode != USB_ROLE_NONE)
->> +			val = SYSCFG_USB2PHY2CR_VBUSVALID;
->> +	} else if (mode == PHY_MODE_USB_DEVICE) {
->> +		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
->> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +		if (submode != USB_ROLE_NONE)
->> +			val |= SYSCFG_USB2PHY2CR_VBUSVLDEXT;
->> +		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
->> +	} else {
->> +		return -EINVAL;
->> +	}
->> +
-> 
-> Hi Marek,
+> >  }
+> >
+> >  static void gic_eoi_irq(struct irq_data *d)
+> > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
+> >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
+> >  {
+> >       /*
+> > -      * No need to deactivate an LPI, or an interrupt that
+> > -      * is getting forwarded to a vcpu.
+> > +      * No need to deactivate an LPI, or an interrupt that is getting
+> > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_nm=
+i()
+> > +      * runs EOI without desc->lock while sibling state bits may updat=
+e
+> > +      * concurrently (e.g. during affinity migration).
+> >        */
+> > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
+> > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_to_=
+vcpu(d)))
+> >               return;
+>
+> As I said above, I don't think this belongs here. Either the helpers
+> are always safe and the annotation belongs to the helper, or this
+> isn't safe at all.
+>
 
-Hello Fabrice,
+Understood. I will drop the data_race() annotations from irq-gic-v3.c
+and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
+whether the helper in include/linux/irq.h should be annotated.
 
-> I've seen some sashiko findings (as Dario I think). I'm not sure if Vinod is expecting them to be
-> fixed ?
-> 
-> I'd have at least one proposal, see later in next comments;
-> 
-> Just here, as I had a look, there's one of the sashiko findings,
-> " [Severity: High] Does checking submode != USB_ROLE_NONE break callers of phy_set_mode()?"
-> 
-> I've sent a separate patchset, could provide a bit of context in the commit message, so the use is
-> clear also for sashiko bot ?
-> https://lore.kernel.org/all/20261214-dwc3-phy-set-mode-ext-v2-v4-3-880608743dac@foss.st.com/
-
-Do you expect me to change anything at this part of the patch ?
-
->> +	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
->> +	if (ret)
->> +		return ret;
->> +
->> +	phy_dev->mode = mode;
->> +	phy_dev->submode = submode;
->> +
->> +	return 0;
->> +}
-
-[...]
-
->> +static int stm32_usb2phy_probe(struct platform_device *pdev)
->> +{
->> +	struct phy_provider *phy_provider;
->> +	struct device *dev = &pdev->dev;
->> +	struct stm32_usb2phy *phy_dev;
->> +	char *pllname, *cmnname;
->> +	const __be32 *offset;
->> +	struct phy *phy;
->> +	int ret;
->> +
->> +	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
->> +	if (!phy_dev)
->> +		return -ENOMEM;
->> +
->> +	phy_dev->dev = dev;
->> +	phy_dev->submode = USB_ROLE_NONE;
->> +	dev_set_drvdata(dev, phy_dev);
->> +
->> +	phy_dev->rstc = devm_reset_control_get(dev, NULL);
->> +	if (IS_ERR(phy_dev->rstc))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
->> +
->> +	phy_dev->phyref = devm_clk_get(dev, NULL);
->> +	if (IS_ERR(phy_dev->phyref))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
->> +
->> +	phy_dev->vdd33 = devm_regulator_get_optional(dev, "vdd33");
->> +	if (IS_ERR(phy_dev->vdd33))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
->> +
->> +	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
->> +	if (IS_ERR(phy_dev->regmap))
->> +		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
->> +
->> +	offset = of_get_address(dev->of_node, 0, NULL, NULL);
->> +	if (!offset)
->> +		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
->> +
->> +	phy_dev->cr_offset = be32_to_cpu(*offset);
->> +
->> +	phy_dev->hw_data = device_get_match_data(dev);
->> +
->> +	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
->> +	if (IS_ERR(phy))
->> +		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
->> +
->> +	phy_dev->phy = phy;
->> +	phy_set_drvdata(phy, phy_dev);
-> 
-> 
-> I had a closer look at this sashiko finding. In particular, I've hit an issue internally which is
-> equivalent to:
-> "[Medium] phy: stm32: missing reset_control_assert() before phyrefsel
->    programming"
-> 
-> During warm reboot (the CA35 gets restart), the sashiko findings is true regarding the no-op case.
-> One case is when the cm33 reboot the CA35 with linux (cm33tdcid) due to a failure, for example by
-> triggering a crash with echo c > /proc/sysrq-trigger. The PHY may remain in a frozen state on
-> subsequent boot (due to same no-op).
-> 
-> I'd suggest to add here (for example, that's done in our downstream currently), it will address the
-> sashiko finding, and avoid future fix for above case.
-> 
-> 	/*
-> 	 * From cold boot, the PHY reset isn't asserted. Proper power-on reset operation assumes
-> 	 * the reset to be asserted. So assert it, as it is necessary for warm reboot, before it
-> 	 * can be enabled in stm32_usb2phy_enable().
-> 	 */
-> 	ret = reset_control_assert(phy_dev->rstc);
-> 	if (ret)
-> 		return dev_err_probe(dev, ret, "can't assert reset\n");
-
-How about this , does this also fix your lock up ?
-
-"
-diff --git a/drivers/phy/st/phy-stm32-usb2phy.c 
-b/drivers/phy/st/phy-stm32-usb2phy.c
-index e173557a3cb59..191b4cb7d08bc 100644
---- a/drivers/phy/st/phy-stm32-usb2phy.c
-+++ b/drivers/phy/st/phy-stm32-usb2phy.c
-@@ -89,7 +89,7 @@ static int stm32_usb2phy_enable(struct stm32_usb2phy 
-*phy_dev)
-         if (ret)
-                 goto error_regdis;
-
--       ret = reset_control_deassert(phy_dev->rstc);
-+       ret = reset_control_reset(phy_dev->rstc);
-         if (ret)
-                 goto error_clkdis;
-"
-
->> +
->> +	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
->> +	if (IS_ERR(phy_provider))
->> +		return PTR_ERR(phy_provider);
-> 
-> here also, sashiko propose to move above call at the end of the probe...
-> 
-> I'm not going to comment on all the findings, but probably could address some, when relevant ?
-I've been completely flooded by AI generated content recently, I'll have 
-a look at this wall of text next.
+Thanks,
+Mayank
 
