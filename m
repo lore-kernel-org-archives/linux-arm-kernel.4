@@ -2,31 +2,31 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D41EF606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:09:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC72F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:09:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cdkPo393
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bwUpU8+L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SZNandrzA1bfeWC4Dgn+vgK9v3+0z2YPBmcJzw1Sgs8=; b=cdkPo393RQuLnz
-	9F+eF6CfSWKdsbg2pqgtPzWSrOBxA7DxXuvGO5hdkSLLBqGrjZ78Ahq24cah+HzG12ouQ0V3z4F3m
-	BZ1LtDKnikRJBAFxYkMasOJW/SSCHKHdRiLCoCukqNOLNzesDB3QJjjlC1HW7nTlcgiCm7nok4B1V
-	9LfXbfV70P8+OTJw2msMXukwz2q1T6g6l4F0uKMKf3mERn2v/4oc3H+K4Sv395po/dk9dsx6LBwNO
-	3m2XcOdniy5cZnGUZL4EfctSBQ9Sf+WdrJrP7rr6BR2sMzmAdZjXH+cgg+cAd+H8+Cj7q6geEyBb8
-	csKhiCCRKHcYzKcjBWhA==;
+	List-Owner; bh=uOXNJ9XxtYbBoA+Wp5vwo56m+ViN7553MrlwdjY6Az8=; b=bwUpU8+LplB0+j
+	JEhdzqrYI6VDyFZlWhT25VRBPWr9L6AxNUJjAGW1IiC+NZ06mnm2up7zrtzXE1R3GJx7ztQ/wzgkM
+	Gs+8rOXtS2A8SkgHbhnh71qbZkVfP1TiyJDJQTsEL5ex4SvQi/33ZZ4yXz/dsxVyinBumDeRmHi8L
+	EyLnutRb7wM2/l1X2InD/u1pjIAhKZJrsKFtTIjiNLsl7AEvTKoM5PyEeVWvol4UPxvEhYDPwjGFB
+	roEQNmFN/vG07LVY5QWtZNKQjk3qaGTPUfy1fbLuMCM/U1vcfiQXxMunIyFO/et06M6yJfRWHPJ4l
+	xm0yGUM0Wt/ZaGBbDG/w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVeY-00000007BxN-3s6s;
+	id 1xfVeY-00000007BxD-3RNg;
 	Mon, 21 Dec 2026 05:09:42 +0000
 Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVeT-00000007Bu5-2Lgt
+	id 1xfVeR-00000007Bu5-3izz
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 05:09:38 +0000
+	Mon, 21 Dec 2026 05:09:37 +0000
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 21 Dec
@@ -35,14 +35,14 @@ Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
  Transport; Mon, 21 Dec 2026 13:09:20 +0800
 From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Mon, 21 Dec 2026 13:09:21 +0800
-Subject: [PATCH 3/3] ARM: dts: aspeed: ast2600: Drop redundant
+Date: Mon, 21 Dec 2026 13:09:20 +0800
+Subject: [PATCH 2/3] ARM: dts: aspeed: ast2500: Drop redundant
  faraday,ftgmac100 fallback
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261221-b4-fix-ftgmac100-compat-v1-3-a29287f9f764@aspeedtech.com>
+Message-ID: <20261221-b4-fix-ftgmac100-compat-v1-2-a29287f9f764@aspeedtech.com>
 References: <20261221-b4-fix-ftgmac100-compat-v1-0-a29287f9f764@aspeedtech.com>
 In-Reply-To: <20261221-b4-fix-ftgmac100-compat-v1-0-a29287f9f764@aspeedtech.com>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
@@ -52,17 +52,16 @@ To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
 CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, Jacky Chou <jacky_chou@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797829759; l=2537;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797829759; l=1851;
  i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=4MqwRB06kxgT4VbLQ0OUeGRL0tRKavEZJPsg2IHQwag=;
- b=Dm5DPhSP09sncgBQk1KBb3FIk+CO0Xc1e8Hk8sOh4DTG+ojrPzvshQ0D6C2VUAF4oJfPV+D/T
- /pztON0ra1rAk8XFvIoeIuYOJ/fSO+vk1uU6aSDk8iILFgO1w9VVuxm
+ bh=jnJnnTHBeJShwGJRv4A4AIQhIukkcgwVKp8eOCGSadM=;
+ b=a6ZkJXMb6nkWpnwvZ8EWPcBqPLtBjOVD+La8RmzH2JxeudEDBWyNFKW5TRrl5qV+O2PXqbHgS
+ a1d3lrFMU5cDGqkbSQQ45k07m5KFOdeaKXcScEO8yyJ/XNlE8YQKOf4
 X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
  pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_210937_620540_696B6448 
-X-CRM114-Status: UNSURE (   9.35  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261220_210935_940803_98CBA60A 
+X-CRM114-Status: GOOD (  10.40  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -82,9 +81,9 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The four AST2600 MAC nodes are still declared with the generic
-"faraday,ftgmac100" string paired alongside "aspeed,ast2600-mac".
-ftgmac100_of_match[] has had a dedicated AST2600 entry since commit
+The two AST2500 MAC nodes are still declared with the generic
+"faraday,ftgmac100" string paired alongside "aspeed,ast2500-mac".
+ftgmac100_of_match[] has had a dedicated AST2500 entry since commit
 03a2aba50b2c ("net: ftgmac100: List all compatibles"), so the fallback
 has not been needed to bind these nodes for a long time.
 
@@ -101,49 +100,31 @@ new binding.
 Link: https://lore.kernel.org/r/20261208135455.GA3751271-robh@kernel.org
 Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
 ---
- arch/arm/boot/dts/aspeed/aspeed-g6.dtsi | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ arch/arm/boot/dts/aspeed/aspeed-g5.dtsi | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-g6.dtsi b/arch/arm/boot/dts/aspeed/aspeed-g6.dtsi
-index edf4b74f5aba..0deb5f379604 100644
---- a/arch/arm/boot/dts/aspeed/aspeed-g6.dtsi
-+++ b/arch/arm/boot/dts/aspeed/aspeed-g6.dtsi
-@@ -240,7 +240,7 @@ mdio3: mdio@1e650018 {
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi b/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi
+index 39500bdb4747..bc301fdb5b59 100644
+--- a/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi
++++ b/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi
+@@ -147,7 +147,7 @@ cvic: interrupt-controller@1e6c2000 {
  		};
  
  		mac0: ethernet@1e660000 {
--			compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
-+			compatible = "aspeed,ast2600-mac";
+-			compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
++			compatible = "aspeed,ast2500-mac";
  			reg = <0x1e660000 0x180>;
- 			interrupts = <GIC_SPI 2 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupts = <2>;
  			clocks = <&syscon ASPEED_CLK_GATE_MAC1CLK>;
-@@ -248,7 +248,7 @@ mac0: ethernet@1e660000 {
+@@ -155,7 +155,7 @@ mac0: ethernet@1e660000 {
  		};
  
  		mac1: ethernet@1e680000 {
--			compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
-+			compatible = "aspeed,ast2600-mac";
+-			compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
++			compatible = "aspeed,ast2500-mac";
  			reg = <0x1e680000 0x180>;
- 			interrupts = <GIC_SPI 3 IRQ_TYPE_LEVEL_HIGH>;
+ 			interrupts = <3>;
  			clocks = <&syscon ASPEED_CLK_GATE_MAC2CLK>;
-@@ -256,7 +256,7 @@ mac1: ethernet@1e680000 {
- 		};
- 
- 		mac2: ethernet@1e670000 {
--			compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
-+			compatible = "aspeed,ast2600-mac";
- 			reg = <0x1e670000 0x180>;
- 			interrupts = <GIC_SPI 32 IRQ_TYPE_LEVEL_HIGH>;
- 			clocks = <&syscon ASPEED_CLK_GATE_MAC3CLK>;
-@@ -264,7 +264,7 @@ mac2: ethernet@1e670000 {
- 		};
- 
- 		mac3: ethernet@1e690000 {
--			compatible = "aspeed,ast2600-mac", "faraday,ftgmac100";
-+			compatible = "aspeed,ast2600-mac";
- 			reg = <0x1e690000 0x180>;
- 			interrupts = <GIC_SPI 33 IRQ_TYPE_LEVEL_HIGH>;
- 			clocks = <&syscon ASPEED_CLK_GATE_MAC4CLK>;
 
 -- 
 2.34.1
