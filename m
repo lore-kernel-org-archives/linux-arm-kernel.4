@@ -2,46 +2,45 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 443BE606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7707D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ip0w4VDX;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=n+HlGsdo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=By2LYMHc;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5IVrQZox
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=uwPy/cDSuols5Si9jxjEyaRLk2kQlqmWwC5RVHr7qpc=; b=Ip0w4VDXI9QvFt2l6jWR2YyOPG
-	RJlH60JLWw0B/g1XLYWpYpGDHdC6LgIFSLFKZmu6QFLRI19F28+MSwveczU/rPQX9Js0IJFsE0FNy
-	V76y5LFnUJ6gPFcoZo9bg/8unBhMwfYaG/mDjGCDDAr6o/B3Aa009KGdbqaXCKrm2dXe0JSOZrH9p
-	CvKGE1Kq/npzpotJWEwe4mvu6fo0cJxfpUV8kqm2+jCtlLPabGjZ+zGFt3dk1phVlvBKiBeQQueDh
-	f4RAG77T6Kx01tlR+6ERgVKXen6dGKHo9ITLl1N4upSXYhhmZbOwOKOEZrbgPoYkgSyv79fRHfIL8
-	hw6hxyLw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=zBYtgRVJH/8NRS39pOaaw9v0rfXNvylYEWKOnYiMeJY=; b=By2LYMHcT38LUA
+	WU+P4bzMl/3bNP6MdGWequb4pQV8JDbJmFlW8NRUMSH5h/jiki/Q58nC+f+b2j7vxAnMQKGv3aBGI
+	Kr6smQFmvW+aeFWWyRurhTVUXP48bPOTCRMw3zuEAFt7HigRMnxX+e5ay5s0qEZc40hKxDGynoXTB
+	9T2fOJWilklXKPxM8mmX/iTpZINgrbpnt/uDEBGz8JE1R9Ff6Xo6ZD1SUf5OOOrfy9vMh/1KVk+oL
+	eacJCL3giYCmYo70oqDbxYKkUwHHCgjWVkTNb+XMSoJolE9cPrbExKFkxrtxfZES++U805uccz3Dg
+	5L2hzx69KwZxvDHy2jZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXTA-00000007JXQ-08pz;
-	Mon, 21 Dec 2026 07:06:04 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xfXTO-00000007JbP-0qD6;
+	Mon, 21 Dec 2026 07:06:18 +0000
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXT5-00000007JWM-37qB
+	id 1xfXT5-00000007JWN-3Aeh
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 07:06:02 +0000
+	Mon, 21 Dec 2026 07:06:04 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=uwPy/cDSuols5Si9jxjEyaRLk2kQlqmWwC5RVHr7qpc=;
-	b=n+HlGsdoIBUfFNaFmz/I/ew3RDkJjrsgXrOQk9X58nWRbg9l7UWvaaEWoniOboMqRyw7ixLzU
-	jjHLuotCU6qsH1df+qGaIQEki2sw7UYSqPLgwDmLl6lTtP+8Ngybu32RqX822D6GJq2LaBz7dgH
-	RcFiICfEcuEoXrHYs7EcPqE=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jt8Ps3NcBznTwB;
+	bh=zBYtgRVJH/8NRS39pOaaw9v0rfXNvylYEWKOnYiMeJY=;
+	b=5IVrQZoxcVDkrQBlfLF8TKX1QKJwHRK9OhMI/3531zNsA9/LEsSt04B7tk+4QEaASB0fDbwgM
+	GIsGT+8wdq7HwtEA9QseR0SHwG5AFkFJmIFaBHOOEMKM0V/wl8WXFQrmT0q1tqlq/nmCvtltgAl
+	ArckIyzr0XpYRnKERGwAR5M=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jt8Ps06DDzKm5C;
 	Mon, 21 Dec 2026 15:04:17 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 5DD3940578;
-	Mon, 21 Dec 2026 15:05:54 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id C7FC040590;
+	Mon, 21 Dec 2026 15:05:53 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
@@ -54,21 +53,21 @@ To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
 	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 2/2] selftests: sud_test: Support aarch64
-Date: Mon, 21 Dec 2026 15:06:07 +0800
-Message-ID: <20261221070607.1793569-3-ruanjinjie@huawei.com>
+Subject: [PATCH 1/2] arm64: Add support for Syscall User Dispatch
+Date: Mon, 21 Dec 2026 15:06:06 +0800
+Message-ID: <20261221070607.1793569-2-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
 X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_230600_324221_23BC60B8 
-X-CRM114-Status: GOOD (  10.10  )
+X-CRM114-CacheID: sfid-20261220_230600_325236_423A113A 
+X-CRM114-Status: GOOD (  12.40  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,81 +87,104 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: kemal <kmal@cock.li>
+Syscall User Dispatch (SUD) redirects syscalls issued outside a
+userspace-specified address range to a signal handler. Returning from
+a signal while SUD is active executes a syscall from the signal
+trampoline, which SUD must not intercept: with a locked selector this
+recurses infinitely into the signal handler. arm64 therefore needs an
+implementation of arch_syscall_is_vdso_sigreturn() that excludes these
+sigreturn syscalls from dispatch.
 
-Support aarch64 to test "Syscall User Dispatch" feature with
-sud_test selftest testcase.
+For native 64-bit tasks, match the current PC against the 'svc #0'
+instruction in the vDSO sigreturn trampoline and expose its address
+through the VDSO_sigreturn_landing_pad symbol. For COMPAT tasks, match
+any PC in the dedicated sigpage range, since compat signal handlers
+return through that page rather than the vDSO.
 
-On a Firecracker microVM (KVM, pinned vCPUs), sud_test passes 7/7 and
-sud_benchmark shows the same interception overhead across vCPU counts
-(median run of 3):
+Select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH to enable SUD on arm64.
 
-        vCPUs   Avg syscall time        Overhead
-          2     332ns -> 351ns         5.7% (+19ns)
-          4     334ns -> 353ns         5.6% (+19ns)
-          8     333ns -> 352ns         5.6% (+19ns)
-
-        # ./sud_test
-        TAP version 13
-        1..7
-        # Starting 7 tests from 1 test cases.
-        ok 1 global.dispatch_trigger_sigsys
-        ok 2 global.bad_prctl_param
-        ok 3 global.dispatch_and_return
-        ok 4 global.bad_selector
-        ok 5 global.disable_dispatch
-        ok 6 global.direct_dispatch_range
-        ok 7 global.dispatch_range
-        # PASSED: 7 / 7 tests passed.
-        # Totals: pass:7 fail:0 xfail:0 xpass:0 skip:0 error:0
-
-        # ./sud_benchmark
-        Calibrating test set to last ~5 seconds...
-        test iterations = 15000000
-        Avg syscall time 332ns.
-        Enabling syscall trapping.
-        Caught sys_ff00
-        trapped_call_count 1, native_call_count 0.
-        Avg syscall time 351ns.
-        Interception overhead: 5.7% (+19ns).
-
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Signed-off-by: kemal <kmal@cock.li>
+Suggested-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
+Suggested-by: Kevin Brodsky <kevin.brodsky@arm.com>
+Suggested-by: kemal <kmal@cock.li>
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Reviewed-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
 ---
- tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c | 2 +-
- tools/testing/selftests/syscall_user_dispatch/sud_test.c      | 4 ++++
- 2 files changed, 5 insertions(+), 1 deletion(-)
+ arch/arm64/Kconfig                 |  1 +
+ arch/arm64/include/asm/elf.h       |  1 +
+ arch/arm64/kernel/vdso.c           | 16 ++++++++++++++++
+ arch/arm64/kernel/vdso/sigreturn.S |  1 +
+ arch/arm64/kernel/vdso/vdso.lds.S  |  1 +
+ 5 files changed, 20 insertions(+)
 
-diff --git a/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c b/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c
-index 073a03702ff5..6059abe75cb3 100644
---- a/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c
-+++ b/tools/testing/selftests/syscall_user_dispatch/sud_benchmark.c
-@@ -41,7 +41,7 @@
-  * out of the box, but don't enable them until they support syscall user
-  * dispatch.
-  */
--#if defined(__x86_64__) || defined(__i386__)
-+#if defined(__x86_64__) || defined(__i386__) || defined(__aarch64__)
- #define TEST_BLOCKED_RETURN
- #endif
- 
-diff --git a/tools/testing/selftests/syscall_user_dispatch/sud_test.c b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-index b855c6000287..3ffea2f4a66d 100644
---- a/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-+++ b/tools/testing/selftests/syscall_user_dispatch/sud_test.c
-@@ -192,6 +192,10 @@ static void handle_sigsys(int sig, siginfo_t *info, void *ucontext)
- 	((ucontext_t *)ucontext)->uc_mcontext.__gregs[REG_A0] =
- 			((ucontext_t *)ucontext)->uc_mcontext.__gregs[REG_A7];
- #endif
-+#ifdef __aarch64__
-+	((ucontext_t *)ucontext)->uc_mcontext.regs[0] = (unsigned int)
-+			((ucontext_t *)ucontext)->uc_mcontext.regs[8];
-+#endif
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 860d8ae035de..9d8c699ba34f 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -87,6 +87,7 @@ config ARM64
+ 	select ARCH_SUPPORTS_SCHED_SMT
+ 	select ARCH_SUPPORTS_SCHED_CLUSTER
+ 	select ARCH_SUPPORTS_SCHED_MC
++	select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH
+ 	select ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+ 	select ARCH_WANT_COMPAT_IPC_PARSE_VERSION if COMPAT
+ 	select ARCH_WANT_DEFAULT_BPF_JIT
+diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
+index 5a0bd3d38b1a..a9a9a32f584b 100644
+--- a/arch/arm64/include/asm/elf.h
++++ b/arch/arm64/include/asm/elf.h
+@@ -281,6 +281,7 @@ static inline int arch_check_elf(void *ehdr, bool has_interp,
+ 	return 0;
  }
  
- int setup_sigsys_handler(void)
++extern bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs);
+ #endif /* !__ASSEMBLER__ */
+ 
+ #endif
+diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+index 50596dab23f9..315f86fc902e 100644
+--- a/arch/arm64/kernel/vdso.c
++++ b/arch/arm64/kernel/vdso.c
+@@ -342,3 +342,19 @@ int arch_setup_additional_pages(struct linux_binprm *bprm, int uses_interp)
+ 
+ 	return ret;
+ }
++
++bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs)
++{
++	unsigned long landing_pad;
++
++#ifdef CONFIG_COMPAT
++	if (is_compat_task()) {
++		unsigned long sigpage = (unsigned long)current->mm->context.sigpage;
++
++		return regs->pc >= sigpage && regs->pc < (sigpage + PAGE_SIZE);
++	}
++#endif
++	landing_pad = (unsigned long)VDSO_SYMBOL(current->mm->context.vdso, sigreturn_landing_pad);
++
++	return regs->pc == landing_pad;
++}
+diff --git a/arch/arm64/kernel/vdso/sigreturn.S b/arch/arm64/kernel/vdso/sigreturn.S
+index 0e18729abc3b..8d2d413ff45e 100644
+--- a/arch/arm64/kernel/vdso/sigreturn.S
++++ b/arch/arm64/kernel/vdso/sigreturn.S
+@@ -73,6 +73,7 @@ SYM_CODE_START(__kernel_rt_sigreturn)
+ 	mov	x8, #__NR_rt_sigreturn
+ //	PLEASE DO NOT MODIFY
+ 	svc	#0
++	SYM_INNER_LABEL(__sigreturn_landing_pad, SYM_L_GLOBAL)
+ //	PLEASE DO NOT MODIFY
+ //	.cfi_endproc
+ SYM_CODE_END(__kernel_rt_sigreturn)
+diff --git a/arch/arm64/kernel/vdso/vdso.lds.S b/arch/arm64/kernel/vdso/vdso.lds.S
+index 6334ca0a7673..9b10c07fbf13 100644
+--- a/arch/arm64/kernel/vdso/vdso.lds.S
++++ b/arch/arm64/kernel/vdso/vdso.lds.S
+@@ -111,3 +111,4 @@ VERSION
+  * Make the sigreturn code visible to the kernel.
+  */
+ VDSO_sigtramp		= __kernel_rt_sigreturn;
++VDSO_sigreturn_landing_pad	= __sigreturn_landing_pad;
 -- 
 2.34.1
 
