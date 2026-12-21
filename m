@@ -2,64 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32DF1610236F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23886606E10F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnrkp/qj;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OuoACjTU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DbfB1btz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=; b=nnrkp/qjIoLDB6
-	Q/gPtz0bw38irX6CF46uI2SBgkDxCSazHwhCxsxpfthwOm/WwLCN2Kv+eBecD2TrKsXkhU9GAEGSe
-	LdELFOPsakPsKGIHXvsrGNc/gslG2QJ5GUL3v41O+IpTvgqkCqIIhEQvdb+Dgb+1dQPwvKFcBHMXU
-	nvNRCs3sYagJGHcapFhhJtUfX7DL44rq+Mkxq4GwBZWpw9668lfTQxURWUbRfskEjBYPNoXnpClmS
-	VI1Mmp8615jTOakzDfwb4NbVNDhcDpSxtG0rW0BTtYS1kZTlOP9jRvvpQzBGxm02D/3H+iCtpjeY3
-	OsjF4RKCWbBRHVCYdnFQ==;
+	List-Owner; bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=; b=DbfB1btziQZ83k
+	Gfjl73E+VvxFeGJfD1MnAT2d7O20Sy79LC5pWpmed3+Kc6eA7HRpFj/afbaDiT8PtXCiyMV6ft2G3
+	QxnBpMdqA8qsYucyXnPlNIewV2/9hMiMJWcr8GR1lYhPf3nhOjp8xFofvvO1X1+xmzE0xczNshnvk
+	QZASgb9iA9abf5ptd1c/ayChA3qYeFcZlB0BgnsiuFFZS3wFoKbTXUtC5ceHQDPjPik0Qf9nc7kMa
+	RFUOxzavKT4PtSgtlxoOnaOXfV6BNm31wh4aAeiBu2NOsf+7p97jNNibu4/YJVMvw5ZktvH0wn4MZ
+	Rf55CUjM8FVPdxmtc+fA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhEJ-00000008jHz-466j;
-	Mon, 21 Dec 2026 17:31:24 +0000
+	id 1xfhEj-00000008jSt-1w0j;
+	Mon, 21 Dec 2026 17:31:49 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhEI-00000008jHQ-43UV;
-	Mon, 21 Dec 2026 17:31:23 +0000
+	id 1xfhEi-00000008jSD-2K67
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:31:48 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2D1DD61CCF;
-	Mon, 21 Dec 2026 17:31:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 678A21F000E4;
-	Mon, 21 Dec 2026 17:31:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EAE0862345;
+	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874281;
-	bh=knblXzLpq7KbNOrtdDyXWE9r06BhFk53B+eNhKVj6hA=;
+	s=k20260515; t=1797874307;
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OuoACjTUZykn5Jmj9eil87U/NKF6G8EBbvJ3YyltM/RHSbZ9TJxbRDg2OUgetvMIW
-	 IHPt34Jtl7twthUmTmSlkxn6k4sgqt9cJS8vyNfMjgUj1OMtUjles00WfIHL1ddYKF
-	 sgtUKXM89v0Kjtci7oqdSGQIZWv/jlXkK3HErqeB63tUkaiRkTY62OH56LrDiZ57i0
-	 DGq7iot0zT8uLwPZpuaU4anpgRtCt8BJloh4bo+ddD6RRBXfbexHG77LAL8FkLXcpG
-	 UoGoGEWf/92ABBxHFi1VI5BPi2/Fjk2XO8RXsZdkch327ruV/ivtsbSadka2NGzlcm
-	 FSqvPKhbOTpDQ==
+	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
+	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
+	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
+	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
+	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
+	 UpyLDT6qtpwuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Golla Nagendra <nagendra.golla@amd.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	alsa-devel@alsa-project.org,
+	michal.simek@xilinx.com,
+	dmaengine@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8186: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 11:58:13 -0500
-Message-ID: <20261221171316.1184659-578-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
+Date: Mon, 21 Dec 2026 11:58:27 -0500
+Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -83,330 +80,352 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit 55be77e8a5fb677cb972c04598040590cf00edf4 ]
+[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+Correct kerneldoc comments that no longer matched the code.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-8-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `55be77e8a5fb` to the checked-out v7.3.6 tree.** The MT8186
-audio driver leaves its reserved DMA pool attached after unbind or a
-later probe failure. On a Corsola board, a second probe of the same
-device then gets `-EBUSY` when it tries to attach the pool and switches
-to buffer preallocation. The one-line fix applies cleanly, its helper is
-present locally, and the patched arm64 driver builds. I verified the
-rebind behavior from source and the compiled board device tree. An on-
-hardware bind/unbind test remains unverified.
+Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
+documentation-fix exception. Its generated kernel-doc tells readers that
+runtime resume puts the device into low power and always succeeds. The
+local implementation enables two clocks and can return an error from
+either operation. The patch corrects that contract and the description
+of descriptor recycling. It applies cleanly, and I verified the
+corrected text with the local kernel-doc tool.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `ASoC: mediatek: mt8186`. Action verb `Use`.
-  The stated intent is to release the reserved-memory assignment when
-  the audio device is removed.
-- **1.2 Record:** The four trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, `Link: https://patch.msgid.link/20260902194712
-  .2003414-8-mukesh.ojha@oss.qualcomm.com`, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. Phase 4 qualifies the
-  scope of the review tag.
-- **1.3 Record:** The author identifies a missing release on device
-  removal. The message gives no affected version, user report, crash
-  trace, or reproducer. The additional failed-probe and rebind
-  consequences below come from the local code.
-- **1.4 Record:** The subject reads like a helper conversion, but the
-  old driver acquires a resource without arranging its release. This is
-  a lifetime bug.
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
+verb is “Fix.” The stated intent is to bring stale kernel-doc into
+agreement with the driver. |
+| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
+`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
+bmission](https://patch.msgid.link/20260814045616.1661199-5-
+nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies a mismatch between comments and code.
+The message gives no affected version, reporter, runtime symptom, trace,
+or reproduction procedure. |
+| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
+line is a comment or a blank line. |
 
-### Phase 2 — Diff and mechanism
+### Phase 2 — Diff analysis
 
-- **2.1 Record:** One file, one hunk, `+1/−1`. The only function changed
-  is `mt8186_afe_pcm_dev_probe()`. [MT8186 probe](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **2.2 Record:** Before the change, probe assigns the first `memory-
-  region` with `of_reserved_mem_device_init()`. Afterward, the managed
-  helper assigns the same region and registers a release callback on
-  success. If initialization returns an error, the driver still sets
-  `preallocate_buffers`. [Helper implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** Successful assignment allocates a `struct
-  rmem_assigned_device` and links it into the OF assignment list.
-  Release removes the entry, calls the pool’s device-release callback,
-  and frees the entry. For the Corsola coherent pool, that callback
-  clears `dev->dma_mem`. The leak is the per-device assignment and its
-  bookkeeping. The physical pool stays reserved by design. [OF
-  assignment and release](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:704) · [Coherent-pool
-  callbacks](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
-- **2.4 Record:** The cleanup order is correct. The driver registers the
-  ASoC component after attaching the pool, and devres releases in
-  reverse order, so component teardown precedes pool detachment. The
-  helper adds one small devres allocation. If it fails, the existing
-  fallback handles the error. I found no competing MT8186 release that
-  could cause double cleanup. [Devres release order](/home/sasha/linux-
-  cve/drivers/base/devres.c:540) · [ASoC component
-  cleanup](/home/sasha/linux-cve/sound/soc/soc-devres.c:12)
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
+insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
+and one removes a blank line. |
+| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
+removes trailing punctuation. **2.** Describes
+`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
+pool. **3.** Removes a blank line before
+`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
+`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
+Corrects the operation, clock effect, and return contract of
+`zynqmp_dma_runtime_resume()`. |
+| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
+descriptor helper moves the parent and its children onto `free_list` and
+increments `desc_free_cnt`. Runtime resume enables the main and APB
+clocks, propagates either enable error, and disables the main clock if
+APB enable fails. [Descriptor helper](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
+resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
+| 2.4 Quality | The new descriptions agree with the local function
+bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
+Comparing the rendered output showed exactly the intended text
+corrections. This establishes a documentation benefit without claiming a
+build failure. |
 
-### Phase 3 — Git history and prerequisites
+### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `ec4a10ca4a68`, “ASoC: mediatek: use
-  reserved memory or enable buffer pre-allocation,” as the introduction
-  of the unpaired call. Ancestry checks place it in the v6.17
-  development cycle and confirm it is an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected
-  `ec4a10ca4a68` directly. It added both the assignment and the
-  fallback. The audio playback failures described in that older commit
-  concerned MT8173 and MT8183 under memory pressure, so they do not
-  establish a playback failure for this MT8186 bug.
-- **3.3 Record:** Only `b5e0fc69e42b` and `6f3658d6ee73` subsequently
-  changed this file in local history. They changed control access and
-  PCM callback naming, respectively. The older remove-path fix
-  `a93d2afd3f77` addressed clock teardown. None supplies the missing
-  pool release.
-- **3.4 Record:** Mukesh Ojha authored parallel MediaTek AFE
-  conversions, including MT8173, MT8183, MT8188, and MT8195. The local
-  ASoC maintainer entry names Liam Girdwood and Mark Brown. Brown signed
-  this commit as committer. [ASoC maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:25662)
-- **3.5 Record:** The one prerequisite is `b71ace1a003e`, which
-  introduced and exported `devm_of_reserved_mem_device_init()`. It is an
-  ancestor of local `HEAD`. The caller, declaration, implementation, and
-  disabled-configuration stub are present. No sibling conversion is
-  required. [Local header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:43) · [Exported
-  implementation](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837)
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
+descriptor, `idle`, and probe wording, first released in v4.8.
+`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
+description, first released in v4.16. Both are ancestors of local
+`HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
+identified the origins independently. |
+| 3.3 File history | Local history includes PM rollback
+(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
+probe/remove error handling (`c91df62a47c8`). The candidate was a
+separate documentation patch in the same upstream series. |
+| 3.4 Author | Golla Nagendra also authored those three driver fixes and
+the earlier `zynqmp_dma_remove()` documentation correction,
+`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
+maintainer and Frank Li as reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The candidate introduces no symbol or API and
+names no prerequisite. All documented operations exist locally. The
+unmodified patch passes the local application check. |
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list research
 
-- **4.1 Record:** `b4 dig` matched the patch by patch ID. It appeared as
-  35/42 in July and v2 7/12 in September. The one-line MT8186 change is
-  the same in both postings. The v2 cover letter describes a rebase and
-  carried review credit. V2 was the latest revision found. The retrieved
-  thread contains no objection or stable nomination specific to 7/12.
-  [July posting](https://marc.info/?l=openbmc&m=178329459904456&w=4) ·
-  [September posting](https://patch.msgid.link/20260902194712.2003414-8-
-  mukesh.ojha@oss.qualcomm.com)
-- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, the
-  MediaTek maintainers, `linux-sound`, and `linux-mediatek` were
-  included. **Dudau’s public review explicitly named the HDLCD, Komeda,
-  and Mali-DP display drivers.** The committed trailer is genuine, but I
-  could not verify a personal MT8186 review from him. Brown’s maintainer
-  response expressly lists patch 7/12. [Dudau’s
-  review](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109417.html) · [Brown’s
-  response](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-September/113608.html)
-- **4.3 Record:** The commit link leads to the patch submission. The
-  MediaTek archive search found series discussion and no separate MT8186
-  incident report. User count, field frequency, and reporter-assessed
-  severity are unverified.
-- **4.4 Record:** The v2 series contains twelve driver conversions.
-  Patch 10/12 touches the separate MT8186 SOF driver. Brown’s request to
-  update an error message concerned that patch. Patch 7/12 can stand
-  alone. [Series thread](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct lore requests returned HTTP 403 or 503. The
-  stable-list mirror returned no results for the exact subject or for
-  MT8186 with the helper name. I found no stable-specific technical
-  objection or nomination and give that search result no weight in the
-  verdict.
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
+4/8. Both submissions and the commit have the same Git patch ID. Frank
+Li reviewed v1. The automated replies raised possible pre-existing
+issues in cleanup and PM code. Those reports are unverified here and do
+not describe effects of the comment edits. I found no objection to the
+wording or stable nomination in the retrieved discussion. [Frank Li’s
+review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
+Michal Simek as recipients, along with the DMAengine, ARM kernel, and
+Linux kernel lists, AMD’s Git address, and the author. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+gives no independent user report, affected-user count, or runtime
+failure attributable to these comments. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
+correction and describes the allocation, probe, and transfer fixes
+separately. Vinod Koul acknowledged the series. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
+[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
+kernel/2026-September/1168245.html) |
+| 4.5 Stable discussion | The retrieved review and indexed search
+yielded no stable-specific rationale for or against this change. Direct
+stable-archive queries failed, so the wider archive history is
+**unverified** and carries no weight in the verdict. |
 
-### Phase 5 — Call paths and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `mt8186_afe_pcm_dev_probe()` is the sole modified
-  function. The patch adds no function.
-- **5.2 Record:** The only local reference to the function outside its
-  definition is the platform driver’s `.probe` initializer. Platform
-  matching recognizes `mediatek,mt8186-sound`, and `platform_probe()`
-  invokes the callback during binding. [Driver
-  registration](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2982) · [Platform
-  probe](/home/sasha/linux-cve/drivers/base/platform.c:1481)
-- **5.3 Record:** After assigning the pool, probe can still fail during
-  register mapping, clock setup, IRQ setup, or component registration.
-  Driver core calls `device_unbind_cleanup()` after a failed probe and
-  during normal detach. Both paths therefore execute the new devres
-  callback. [Probe error paths](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2845) · [Driver-core
-  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.4 Record:** Automatic platform binding reaches the probe.
-  Userspace can also request driver bind and unbind through owner-write-
-  only sysfs attributes, mode `0200`. The affected function is a device-
-  lifecycle callback. I found no direct unprivileged PCM operation that
-  invokes it. [Bind and unbind handlers](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** Local MT8183 and MT8192 drivers already pair the same
-  assignment with an explicit devres cleanup action. Commits
-  `bee65e00c092` and `965e17ae6751` fixed those drivers and both
-  identify `ec4a10ca4a68` as the origin. They provide a direct
-  comparison for the intended MT8186 lifetime. [MT8183
-  cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8183/mt8183-afe-
-  pcm.c:798) · [MT8192 cleanup](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
+| Step | Record: finding |
+|---|---|
+| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
+`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
+`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
+`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
+| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
+`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
+probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
+and is also called directly by probe when runtime PM is disabled.
+[Descriptor callers](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
+cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
+[PM registration](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
+calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
+| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
+Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
+property, or IRQ error before its final `return 0`. Runtime resume
+checks both `clk_prepare_enable()` calls. [Channel
+probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
+| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
+descriptor cleanup and reaches the recycling helper. Device binding and
+power management reach the other documented functions. The documentation
+defect itself is observable by rendering the file, without hardware,
+privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
+| 5.5 Similar patterns | The old descriptor summary also appears on
+`zynqmp_dma_issue_pending()`, which actually starts pending work. The
+old resume description duplicates the adjacent runtime-suspend
+description, where disabling clocks and returning zero accurately
+describe the implementation. [Issue pending](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
+suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` reports `v7.3.6`, at
-  `1a0388846138`. The local driver calls the unmanaged initializer at
-  line 2839 and has no reserved-memory release action or `.remove`
-  callback. [Local call site](/home/sasha/linux-
-  cve/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c:2839)
-- **6.2 Record:** The entire driver file at local `HEAD` has the same
-  Git blob as the candidate’s parent, `44a521c3a610`. `git apply
-  --check` passed without adjustments. In a disposable checkout of this
-  exact `HEAD`, the patched arm64 AFE object and OF helper object
-  compiled, and the complete AFE relocatable object linked.
-- **6.3 Record:** Path-limited history and a search of the MT8186 driver
-  found no equivalent local fix. The sibling cleanups operate on their
-  own devices.
+| Step | Record: finding |
+|---|---|
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
+blocks and the extra blank line are present in that revision. |
+| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
+file between the candidate’s parent and local `HEAD` is an unrelated
+label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
+passed, and the patch applied to a temporary copy of the local source. |
+| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
+for removal and the tasklet. Direct inspection and the pre-patch
+rendering establish that these specific descriptions still need
+correction. |
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** in the requested classification. The
-  change is confined to the MediaTek MT8186 ASoC audio front end.
-  `CONFIG_SND_SOC_MT8186` controls the driver.
-  [Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:187)
-- **7.2 Record:** The last 20 local MediaTek ASoC commits show active
-  work on probe, clock, IRQ, and runtime-PM error handling. The MT8186
-  file’s own history establishes the age of this particular bug.
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
+Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
+affected audience is readers of that driver’s documentation.
+[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
+rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
+| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
+include descriptor, IRQ, probe, and PM work. The misleading descriptions
+predate that recent maintenance, as the line blame confirms. |
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is MT8186 systems whose audio
-  front end successfully attaches a reserved-memory pool. I built the
-  Google Starmie SKU0 device tree and checked the compiled phandles. Its
-  enabled audio controller points to the 1 MiB `shared-dma-pool`
-  declared by Corsola. [Board pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:169) · [AFE
-  connection](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8186-corsola.dtsi:324)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind or a later probe failure. On rebind of the same device,
-  `dma_assign_coherent_memory()` sees the surviving `dev->dma_mem` and
-  returns `-EBUSY`. The driver then enables preallocation, and
-  `mtk_afe_pcm_new()` requests the maximum buffer size up front. This
-  follows directly from the code and requires no timing race. [DMA
-  assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87) ·
-  [PCM preallocation](/home/sasha/linux-
-  cve/sound/soc/mediatek/common/mtk-afe-platform-driver.c:136)
-- **8.3 Record:** **MEDIUM.** The confirmed consequences are a retained
-  assignment record, stale device attachment, and incorrect buffer
-  policy on reprobe. A crash, security impact, or loss of playback on
-  MT8186 remains unverified.
-- **8.4 Record:** **Moderate benefit, low regression risk.** The fix
-  restores correct behavior for both teardown paths on a board
-  configuration present in this tree. It changes one call, uses the
-  existing release order, and preserves the driver’s fallback. The
-  additional devres allocation is the identifiable cost.
+| Step | Record: finding |
+|---|---|
+| 8.1 Population | Developers and maintainers consulting this driver’s
+source or generated kernel-doc, particularly when investigating
+descriptor reuse or clock-enable failures. |
+| 8.2 Trigger | Reading or rendering the affected documentation exposes
+the incorrect statements deterministically. Runtime frequency and
+unprivileged syscall reachability do not apply to a documentation
+defect. |
+| 8.3 Severity | **LOW.** The observable failure is incorrect technical
+guidance. The patch changes no executable statement. |
+| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
+rendered output. Runtime regression risk is negligible, and the clean
+application requires no backport adjustment. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the demonstrated lifetime
-  mismatch, concrete reprobe consequence, matching sibling fixes,
-  existing prerequisite, clean application, and successful arm64 build.
-  The limitations are platform-specific impact, unknown field frequency,
-  and lack of a hardware runtime test. None changes the verified
-  ownership error.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:8)
+**9.1 Record:** The evidence for backporting is the incorrect local
+documentation, the verified replacement text, subsystem review, and
+clean application. The limiting consideration is severity: this corrects
+a driver reference and provides no crash, security, or runtime fix.
+Wider stable-list discussion remains unverified.
 
-| Criterion | Result | Basis |
+**9.2 Record:** Applying the requested stable criteria gives the
+following results.
+
+| Criterion | Result | Evidence |
 |---|---|---|
-| 1. Obviously correct and tested | PASS | Acquisition and release match
-on both teardown paths. Patched arm64 code build-tested. Hardware
-runtime testing is unverified. |
-| 2. Fixes a real bug affecting users | PASS | A shipping-board device-
-tree configuration reaches the unpaired assignment and the incorrect
-reprobe fallback. |
-| 3. Important issue | PASS | Persistent driver state survives teardown
-and changes the next probe’s DMA-buffer policy. Severity is medium. |
-| 4. Small and contained | PASS | One call replacement, `+1/−1`, in one
-driver. |
-| 5. No new feature or API | PASS | Uses an existing exported helper. |
-| 6. Applies to the local tree | PASS | Identical preimage, successful
-apply check, and successful patched build. |
+| Obviously correct and tested | PASS | Checked against the
+implementations and rendered before and after with warnings treated as
+errors. |
+| Fixes a real bug affecting users | PASS | The generated reference
+gives readers incorrect descriptor semantics and an incorrect runtime-
+resume contract. |
+| Fixes an important runtime issue | FAIL | Documentation severity is
+low. |
+| Small and contained | PASS | One driver file, 6 insertions and 7
+deletions. |
+| No new features or APIs | PASS | Only kernel-doc and whitespace
+change. |
+| Applies to this tree | PASS | The exact patch passed the dry run and
+applied to a copy of v7.3.6 source. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  resource-lifetime fix.
-- **9.4 Record:** Recommend backporting this commit by itself to the
-  checked-out tree.
+**9.3 Record:** The documentation-fix exception specified for this
+review applies. The corrections to descriptor recycling and resume error
+handling establish a concrete benefit beyond the punctuation and
+whitespace edits.
+
+**9.4 Record:** Include the patch in this tree on that documentation
+merit.
 
 ### Verification
 
-| Phase | Verification actions and results |
-|---|---|
-| 1 | Located the exact upstream subject by path-limited `git log`. `git
-show --format=fuller` confirmed the hash, author, committer, body, and
-four trailers. |
-| 2 | `git show --numstat --patch` confirmed the single replacement.
-Read the full probe, OF initializer and release routine, coherent-pool
-callbacks, ASoC component release, and reverse-order devres walk. |
-| 3 | Scoped `git blame`, `git show`, file and author logs, symbol
-history, and `git merge-base --is-ancestor` identified the introduction
-and prerequisite. The introducing commit is outside v6.16, present in
-v6.17-rc1 and v6.17, and ancestral to local `HEAD`. Checked
-`MAINTAINERS` and the intervening file changes. |
-| 4 | Ran `b4 dig` by hash, `-a`, `-w`, and `-m`. The revision lookup
-initially hit HTTP 503 and succeeded on retry. Read the saved v2 thread,
-July review, and archive searches. Direct lore access was intermittent.
-The stable mirror returned no exact match. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-verified the platform callback, probe failures, driver-core cleanup,
-sysfs permissions, PCM policy, and sibling cleanup actions. |
-| 6 | `git describe`, Makefile version fields, and `git rev-parse`
-verified v7.3.6 and the matching file blobs. `git apply --check` passed.
-Cross-compiled with `CONFIG_SND_SOC_MT8186=m` and
-`CONFIG_OF_RESERVED_MEM=y`. `nm` confirmed the driver references the
-symbol defined by the OF object. Temporary-space and sparse-checkout
-build issues were resolved before the successful builds. The reviewed
-checkout’s driver file still matches `HEAD`. |
-| 7 | Read the driver Kconfig and Makefile, ASoC maintainer entry, and
-the last 20 path-limited subsystem commits. |
-| 8 | Built and decompiled the Starmie SKU0 DTB. The enabled audio
-controller’s `memory-region` phandle matched the coherent pool. Traced
-attachment, `-EBUSY`, preallocation, and release in local source.
-**Unverified:** hardware bind/unbind execution, field frequency,
-affected-user count, and playback failure. |
-| 9 | Read the checkout’s stable rules, confirmed the commit is in
-upstream history, and assessed the six criteria using the local code and
-build results. |
+- **Phase 1.** Located the commit with a subject search restricted to
+  the driver path. Read its subject, body, author, and complete trailers
+  with `git log`.
+- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
+  and their surrounding function bodies, and ran `git diff --check`.
+  Confirmed one file, the 6/7 line counts, and comment-only changes plus
+  one blank line.
+- **Phase 3.** Ran line-range `git blame` against both the candidate
+  parent and `HEAD`. Inspected both originating commits and checked
+  ancestry against `HEAD` and adjacent release tags with `git merge-base
+  --is-ancestor`. File-, function-, and author-scoped history
+  established the related work.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
+  thread modes. Read the v1 review and v2 thread, checked the public
+  mailing-list copy, and compared both emailed patches with the commit
+  using `git patch-id --stable`. Direct Lore access returned HTTP
+  errors. The saved threads verified the review history. The separate
+  stable-list search remains inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
+  driver’s call sites, callback registrations, error returns, list
+  operations, clock calls, and neighboring comments.
+- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
+  Compared the candidate parent with the local file, ran `git apply
+  --check --verbose`, and applied the patch to a temporary copy. The
+  checkout’s driver file remained unchanged.
+- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
+  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
+  -Wall -Werror` on both local-source copies. Both exited zero without
+  diagnostics. The output diff verified the corrected `idle`,
+  descriptor, probe, and resume descriptions.
+- **Phase 9.** Compared those findings with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8) and the documentation exception in the request.
+  Validation covered the changed documentation. No kernel build or
+  hardware test was performed.
 
 **YES**
 
- sound/soc/mediatek/mt8186/mt8186-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-index 44a521c3a6104..60576f885acdb 100644
---- a/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8186/mt8186-afe-pcm.c
-@@ -2836,7 +2836,7 @@ static int mt8186_afe_pcm_dev_probe(struct platform_device *pdev)
- 	afe_priv = afe->platform_priv;
- 	afe->dev = &pdev->dev;
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 56464b6dc283f..41620facab31d 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
+  * @irq: Linux IRQ number, or -1 when not registered
+  * @is_dmacoherent: Tells whether dma operations are coherent or not
+  * @tasklet: Cleanup work after irq
+- * @idle : Channel status;
++ * @idle: Channel status
+  * @desc_size: Size of the low level descriptor
+  * @err: Channel has errors
+  * @bus_width: Bus width
+@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
+ }
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
+ /**
+- * zynqmp_dma_free_descriptor - Issue pending transactions
++ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
+  * @chan: ZynqMP DMA channel pointer
+  * @sdesc: Transaction descriptor pointer
+  */
+@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
+ 	zynqmp_dma_start(chan);
+ }
+ 
+-
+ /**
+  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
+  * @chan: ZynqMP DMA channel
+@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
+  * @zdev: Driver specific device structure
+  * @pdev: Pointer to the platform_device structure
+  *
+- * Return: '0' on success and failure value on error
++ * Return: 0 on success and negative error code on failure
+  */
+ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+ 			   struct platform_device *pdev)
+@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
+ }
+ 
+ /**
+- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
++ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
+  * @dev:	Address of the device structure
+  *
+- * Put the driver into low power mode.
+- * Return: 0 always
++ * Enable device clocks.
++ * Return: 0 on success and failure value on error
+  */
+ static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
+ {
 -- 
 2.53.0
 
