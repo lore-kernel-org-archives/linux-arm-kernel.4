@@ -2,61 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E759607B8D7
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39C51607EAB1
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:21:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fz39CtSZ;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z9vPt69K
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3zigjMyV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C8y0+aaJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PfF5kcghcNUqcKKNNaZYcX+REvy2OaYE9PSCj81RkZQ=; b=fz39CtSZUyPZ/L
-	quAf+r/czikpCUgy5wFm+g+3t+h20bzjWF62f0ZjSW2IO6ptILTKQ6rbs5X08jkW1ZcAUMzzq4Bbc
-	QudsCnaS7qv2MaWU3QwMRgXcfcHtn8OMvJnyyZ8pmAgRnoJQCocwTjzAgok1fyS6040tjrZV18rW5
-	eAi23aZhfpFvK7w3XhM7wU2jEJ76gfmswZuh/u8dr2OViVg5iOtSCd+ALtr2m7tEy30D0s0HKqCgn
-	Etmn5M1cqAblq+eI57vLb3Q2yOIbnS09XKK8q5VSITOPgX9AodGS0jyZ+hDGt/25PujE8uQuhfygz
-	wWnoS1B63DKV7fH0ENQA==;
+	List-Owner; bh=IVyq2ON1JNppI8ZmOopTkTkONUUHGCdFatybMqhNTns=; b=3zigjMyVyLs6K7
+	BYtq+8YyFlSEQPEIYSdAEC9lsBTfXqX0K0nowJsQr4RINjuxwzKAvxERARyx9Amg4OHxMa7h4JFDj
+	tT+6EEd+s76D7YUNwehw1s9hbo1wnxzV5S89/YVtrGVNVPIN4nl3iHCsGduqhy+Wzt92l0XC8ITh7
+	8ZdSPzWMK5w+feUa/yjmFtLzemu35Hs50a0SXH6ZPah52JZi3MD/hhFHjcqL4OsTL1RHEwEm4dU7B
+	MEL/roMT9QbqUsSqXY3nAgms5oDn+dQh7GJDSquJj83KwnH9xLBOKtU/9pg+Z0VVkiM/8onu3Mn6p
+	YLi3p7Qs7AQ5+j5/SB1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh3x-00000008fzF-0pBN;
-	Mon, 21 Dec 2026 17:20:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfh4w-00000008gLP-489k;
+	Mon, 21 Dec 2026 17:21:42 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh3v-00000008fyo-45J2
+	id 1xfh4w-00000008gKV-0AfX
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:20:40 +0000
+	Mon, 21 Dec 2026 17:21:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 46974622E3;
-	Mon, 21 Dec 2026 17:20:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF3961F000DE;
-	Mon, 21 Dec 2026 17:20:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6E18E6219A;
+	Mon, 21 Dec 2026 17:21:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA2F81F000DA;
+	Mon, 21 Dec 2026 17:21:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873639;
-	bh=PfF5kcghcNUqcKKNNaZYcX+REvy2OaYE9PSCj81RkZQ=;
+	s=k20260515; t=1797873701;
+	bh=IVyq2ON1JNppI8ZmOopTkTkONUUHGCdFatybMqhNTns=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z9vPt69Kq2pjJ2UNhfoENvpEtZxmGP5ySZv6XRee8rnKZGj0hQKdh5XTojoQG5z3o
-	 j0P4fSL70H6UpglkMtgZ4IY5XqpW+7mRrRDS/I2xkNB3cLHvCTpxJsFjhiQQZn6VK5
-	 +ftYhxf8nfiTIZBIJ0uYyWkSS62OwbA8Msa5yNgv9Hf+C6UGy8EezVhl0bJ1wMVGo3
-	 8bdSjEMjocvq2uxfxH6UPv/2hnxB0vKOtjW7dx8BA3VAnxpnO+G1oBTPyRQdp/zFzq
-	 LlGHDq0jRft+3khsla6bMPgtFKjtKMPQBv8H4Q0+3xcUlAlMUJcmie6CjyqImbLOdb
-	 mDbZwwAI0tvPg==
+	b=C8y0+aaJNbYVzaX2Ae6Rb1gcAjYRBTtDLUrsOJsYLKZCOqPW4ciSkCNQE1KJwCxat
+	 CV4T7bF4hyLhgJhQIV0m697ZobGtKkpApbA0XsNjVtHX8vn/kcp4cVEvUAWSSN1jFu
+	 mLahtfyS2wQ0kXkywa9hvAUeApr8L8m3UmVr20/zfPvv8ikEryTARfULfVoHdJ06Hi
+	 apiUs2kIqr+owaXqQGzqLyck4xJTchtROeILFirDvx/Ox6CzcKot+Uw3xUdO+YA9v2
+	 CqFJRdcGmpjCcsskcRXekAdEehozTELkj61VKwS+mOBMhf0ro4eAzhkeeWXqoRSEUB
+	 mfFkH4PfbAbjg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>,
+	Hanjun Guo <guohanjun@huawei.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
+	lpieralisi@kernel.org,
+	sudeep.holla@arm.com,
+	rafael@kernel.org,
+	linux-acpi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: zynqmp_dma: Use of_dma_is_coherent for dma-coherent
-Date: Mon, 21 Dec 2026 11:52:35 -0500
-Message-ID: <20261221171316.1184659-240-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ACPI: amba: Switch to use acpi_bus_get_primary_device()
+Date: Mon, 21 Dec 2026 11:53:08 -0500
+Message-ID: <20261221171316.1184659-273-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,342 +87,317 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>
 
-[ Upstream commit bff5f96e79333f129b9ce1e177eb89e9a738a7fc ]
+[ Upstream commit 28bfd74601a4ac16310b0797c24e6220108c58d1 ]
 
-Use of_dma_is_coherent() instead of parsing the common dma-coherent
-device-tree property directly.
+Replace acpi_get_first_physical_node() that is slated for removal
+with acpi_bus_get_primary_device() that takes a reference to the
+device it is about to return.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-7-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+This addresses a potential use-after-free that may occur if the
+device returned by acpi_get_first_physical_node() is removed right
+after dropping its ACPI companion's physical_node_lock in that
+function.
+
+Signed-off-by: Rafael J. Wysocki <rafael.j.wysocki@intel.com>
+Acked-by: Hanjun Guo <guohanjun@huawei.com>
+Reviewed-by: Sudeep Holla <sudeep.holla@kernel.org>
+Link: https://patch.msgid.link/3362405.5fSG56mABF@rafael.j.wysocki
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bff5f96e7933` to the checked-out v7.3.6 tree.** When a DMA
-controller inherits `dma-coherent` from a parent, the platform DMA layer
-treats the device as coherent, but the local ZynqMP driver leaves the
-coherent-transfer bits clear in its descriptors. The patch makes both
-decisions use the same device-tree lookup. I verified the discrepancy
-against a compiled board device tree, checked that the patch applies
-independently, and cross-compiled the patched driver for arm64. [Driver
-lookup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:951) ·
-[Platform DMA setup](/home/sasha/linux-cve/drivers/of/device.c:147) ·
-[Descriptor programming](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:327)
+Backport `28bfd74601a4` to the checked-out **v7.3.6** tree. The AMBA
+scan handler uses a physical parent after dropping the lock that
+protected its lookup. This tree already has the helper that takes a
+reference under that lock. The patch applies unchanged, cross-compiles
+for arm64, and passed five isolated callback tests.
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: zynqmp_dma`. Action verb `Use`.
-  The stated intent is to use `of_dma_is_coherent()` for the common
-  device-tree property.
-- **1.2 Record:** The four trailers are `Signed-off-by: Golla Nagendra
-  <nagendra.golla@amd.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
-  `Link` to the submission below, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Commit’s Link trailer](https://pa
-  tch.msgid.link/20260814045616.1661199-7-nagendra.golla@amd.com)
-- **1.3 Record:** The body describes the helper substitution. It gives
-  no affected version, failing board, observed symptom, reproducer, or
-  test result. [Original submission](https://patch.msgid.link/2026081404
-  5616.1661199-7-nagendra.golla@amd.com)
-- **1.4 Record:** This is a correctness fix behind a cleanup-style
-  subject. The two expressions can return different values for the same
-  node, and the result controls hardware programming. [OF
-  lookup](/home/sasha/linux-cve/drivers/of/address.c:1017) · [Channel
-  initialization](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:345)
+- **1.1 Record:** The subsystem is ACPI AMBA. The action is “Switch” the
+  parent lookup to `acpi_bus_get_primary_device()`.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Rafael J.
+  Wysocki <rafael.j.wysocki@intel.com>`, `Acked-by: Hanjun Guo
+  <guohanjun@huawei.com>`, `Reviewed-by: Sudeep Holla
+  <sudeep.holla@kernel.org>`, and the `Link` below. There is no `Fixes`,
+  `Reported-by`, `Tested-by`, or stable `Cc` trailer. [Original submissi
+  on](https://patch.msgid.link/3362405.5fSG56mABF@rafael.j.wysocki)
+- **1.3 Record:** The author describes a potential use-after-free if the
+  physical parent is removed after `acpi_get_first_physical_node()`
+  releases `physical_node_lock`. The message gives no affected version,
+  observed crash, stack trace, or reproducer.
+- **1.4 Record:** The migration-style subject understates the change.
+  The body explicitly identifies a lifetime bug, and the diff changes
+  who holds a reference during registration.
 
 ### Phase 2 — Diff
 
-- **2.1 Record:** One file, `drivers/dma/xilinx/zynqmp_dma.c`, with two
-  additions and one deletion. The only modified function is
-  `zynqmp_dma_chan_probe()`.
-- **2.2 Record:** The first hunk adds `<linux/of_address.h>`, which
-  declares the helper. The second replaces the node-only boolean read
-  during normal channel probe. The helper checks the node, walks its DMA
-  parents, honors the first explicit coherent or noncoherent setting,
-  and falls back to `dma_default_coherent`.
-  [Declaration](/home/sasha/linux-cve/include/linux/of_address.h:92) ·
-  [Implementation](/home/sasha/linux-cve/drivers/of/address.c:1017)
-- **2.3 Record:** The bug is a mismatch between software’s DMA coherency
-  decision and the controller’s transaction attributes. With inherited
-  coherency, the old driver skips programming the coherent descriptor-
-  read and data-cache attributes. It also builds source and destination
-  descriptors with `ZYNQMP_DMA_DESC_CTRL_COHRNT` clear. [Register
-  writes](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:353) ·
-  [Descriptor construction](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:315)
-- **2.4 Record:** The fix is surgical. It reuses the same helper the
-  platform DMA layer calls for this device. The main regression
-  consideration is firmware accuracy: an inherited coherent declaration
-  now affects controller programming. A closer `dma-noncoherent`
-  declaration takes precedence, which I also checked in the lookup test.
-  [Platform configuration](/home/sasha/linux-
-  cve/drivers/base/platform.c:1540) · [OF helper](/home/sasha/linux-
-  cve/drivers/of/address.c:1021)
+- **2.1 Record:** One file, one function, one hunk.
+  `drivers/acpi/arm64/amba.c` gains two lines and loses one in
+  `amba_handler_attach()`. [Local handler](/home/sasha/linux-
+  cve/drivers/acpi/arm64/amba.c:36)
+- **2.2 Record:** Before the patch, the handler stores a borrowed parent
+  pointer and passes the child to `amba_device_add()`. After the patch,
+  it acquires a parent reference during lookup and releases it
+  immediately after `amba_device_add()` returns, before branching on the
+  result.
+- **2.3 Record:** This fixes a reference-counting race. Both helpers
+  select the same first physical device. The replacement calls
+  `get_device()` while holding `physical_node_lock`. The removal path
+  uses that same mutex to unlink the physical device, then drops the
+  binding’s reference. [Lookup helpers](/home/sasha/linux-
+  cve/drivers/acpi/bus.c:778) · [Unbind path](/home/sasha/linux-
+  cve/drivers/acpi/glue.c:324)
+- **2.4 Record:** The reference spans the full registration call. On
+  success, `device_add()` has acquired its own parent reference. On
+  failure, the handler still releases its temporary reference, including
+  when AMBA fails before reaching `device_add()`. A missing parent is
+  safe because `put_device(NULL)` is a no-op. The change adds no lock
+  around registration. [AMBA registration](/home/sasha/linux-
+  cve/drivers/amba/bus.c:530) · [Driver-core parent
+  acquisition](/home/sasha/linux-cve/drivers/base/core.c:3686) ·
+  [`put_device()`](/home/sasha/linux-cve/drivers/base/core.c:3882)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame identifies `b0cc417c1637`, *dmaengine: Add
-  Xilinx zynqmp dma engine driver support*. The original driver
-  introduced both the direct property read and the flag-controlled
-  hardware programming. Ancestry checks place it after v4.7, in v4.8-rc1
-  and v4.8, and in local `HEAD`.
-- **3.2 Record:** There is no `Fixes` target to follow. I verified the
-  introducing commit from blame and its original diff.
-- **3.3 Record:** Recent local driver changes include PM rollback
-  (`1af5e66d6bb2`), descriptor allocation cleanup (`dd0d85dfcf77`),
-  channel probe/remove error handling (`c91df62a47c8`), and redundant-
-  label removal (`3ccd8b91a214`). The candidate was submitted in the
-  same series as the first three. Its lookup change applies
-  independently.
-- **3.4 Record:** Golla Nagendra is a repeat contributor to this driver,
-  including its runtime-PM and probe fixes. The local `MAINTAINERS`
-  entry lists Vinod Koul as DMAengine maintainer and Frank Li as
-  reviewer. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** There is no missing prerequisite. The declaration and
-  GPL-exported implementation exist locally, the driver is GPL-licensed,
-  and the patched arm64 object compiled with a reference to
-  `of_dma_is_coherent`. [Helper export](/home/sasha/linux-
-  cve/drivers/of/address.c:1032) · [Driver license](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1212)
+- **3.1 Record:** Blame attributes the current lookup line to
+  `62fcb99bdf10`, which changed how the ACPI parent is obtained. Its
+  predecessor already used the borrowed physical pointer. The original
+  AMBA support commit, `6ce2e188a6ae`, introduced that behavior.
+  Ancestry checks place its first mainline release at **v4.6** and
+  confirm it is in local `HEAD`.
+- **3.2 Record:** There is no `Fixes` target to follow. I inspected the
+  introducing commit and its contemporary lookup implementation
+  directly. That helper unlocked the mutex and returned `node->dev`
+  without taking a reference.
+- **3.3 Record:** Recent local file history covers CoreSight migrations,
+  firmware-node accounting, and dummy-clock handling. None changes
+  ownership of the physical parent. The candidate was submitted in a
+  series, but its AMBA change is independently applicable here.
+- **3.4 Record:** Rafael J. Wysocki is listed as the ACPI maintainer.
+  His related commits include the helper introduction, `72530e1f72b0`,
+  the platform conversion, `a9ba4dd2f18b`, and the scan conversion,
+  `87ee7d704f69`. All three are ancestors of this checkout. [ACPI
+  maintainership](/home/sasha/linux-cve/MAINTAINERS:278)
+- **3.5 Record:** The required helper is declared, implemented, and
+  exported locally. Series patch 1, `e7280ab196ba`, changes header
+  availability when ACPI is disabled. This AMBA file only builds with
+  ACPI enabled, where the declaration is already visible. The standalone
+  build confirmed that no prerequisite needs importing. [Header
+  inclusion](/home/sasha/linux-cve/include/linux/acpi.h:30) · [Helper
+  declaration](/home/sasha/linux-cve/include/acpi/acpi_bus.h:651)
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing list
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to v2 patch
-  6/8. In the August 6 v1 review, Frank Li spotted the direct property
-  read in a whitespace patch and asked for the common helper. Golla made
-  it a dedicated patch on August 14, and Frank reviewed it. V2 was the
-  latest revision found. An automated reply raised pre-existing resume
-  and endianness concerns. I found no objection to the lookup change or
-  stable nomination in the retrieved thread. [V1
-  review](https://lore.kernel.org/r/anSt9mL_Ttla4Wnn@SMW015318) · [V2
-  review](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/13146.html)
-- **4.2 Record:** `b4 dig -w` identified Vinod Koul, Frank Li, Michal
-  Simek, the DMAengine, Linux ARM, and Linux kernel lists, the author,
-  and AMD’s Git address. Frank supplied the review. [Submission
-  thread](https://lore-kernel.gnuweeb.org/linux-arm-kernel/178845509608.
-  1711546.18424966399852946639.b4-ty%40kernel.org/T/)
-- **4.3 Record:** The `Link` identifies a patch submission. Neither the
-  author nor the reviewer reports a failing transfer attributable to
-  this lookup. There is no verified affected-user count. [Patch and
-  review](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/13146.html)
-- **4.4 Record:** The cover letter separates this change from allocation
-  and probe error handling, kernel-doc, whitespace, zero-length memcpy
-  handling, and interrupt-mask cleanup. None is required for the tested
-  backport. [Series cover
-  letter](https://lkml.iu.edu/hypermail/linux/kernel/2608.1/11874.html)
-- **4.5 Record:** I found no stable-specific rationale or objection in
-  the material retrieved. Direct stable-archive searches returned HTTP
-  403 or 404, so the wider stable-list history is **unverified**.
+- **4.1 Record:** `b4 dig` matched the exact patch ID to **v1 02/17**,
+  submitted September 21, 2026. `b4 dig -a` found only v1. The two AMBA
+  review replies contain an acknowledgment and a review, with no
+  requested changes, objections, or stable nomination.
+  [Submission](https://lists.openwall.net/linux-kernel/2026/09/21/2853)
+  · [Hanjun Guo’s acknowledgment](https://lkml.indiana.edu/hypermail/lin
+  ux/kernel/2609.2/15974.html) · [Sudeep Holla’s
+  review](https://lkml.iu.edu/2609.2/16627.html)
+- **4.2 Record:** `b4 dig -w` confirmed that Linux ACPI, LKML, linux-
+  arm-kernel, and arm64 ACPI maintainers including Hanjun Guo and Sudeep
+  Holla received the submission. Both endorsers are listed maintainers
+  for the affected directory. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:330)
+- **4.3 Record:** The commit link leads to the patch. The AMBA
+  discussion contains no separate bug report, sanitizer finding,
+  hardware test, or affected-user count.
+- **4.4 Record:** The series converts callers and ends by removing the
+  old helper. Patch 2 closes the AMBA lifetime gap on its own. Neither
+  the other caller conversions nor removal of the old helper is needed
+  here. [Series cover letter and thread](https://lore-
+  kernel.gnuweeb.org/platform-driver-x86/20260922-tiny-pompous-
+  stork-30beeb%40sudeepholla/T/)
+- **4.5 Record:** The stable archive mirror returned no exact-subject
+  match. Broader searches found release traffic, with no AMBA-specific
+  nomination or objection identified. Direct lore queries were access-
+  limited, so this finding is confined to the records retrieved.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** `zynqmp_dma_chan_probe()` is the sole modified
-  function. `zynqmp_dma_init()` and `zynqmp_dma_config_sg_ll_desc()` are
-  the two functions that consume the flag. [Driver](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:315)
-- **5.2 Record:** The sole direct caller is `zynqmp_dma_probe()`, the
-  platform driver’s `.probe` callback. The lookup runs when a matching
-  device binds. [Caller](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1140) · [Platform
-  registration](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1199)
-- **5.3 Record:** Channel probe reads the firmware configuration, sets
-  the flag, initializes the channel registers, and obtains and requests
-  the IRQ. On the transfer path, `zynqmp_dma_prep_memcpy()` calls the
-  linked-list descriptor builder. [Probe](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:913) · [Memcpy
-  preparation](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:872)
-- **5.4 Record:** The driver core configures DMA before invoking driver
-  probe. On arm64, that setup records the effective coherency on the
-  device. The direct DMA synchronization path gates architecture cache
-  maintenance on that device flag. DMAengine clients subsequently reach
-  the driver’s registered memcpy callback. This establishes an ordinary
-  kernel DMA path. A direct unprivileged userspace trigger was not
-  established. [Probe ordering](/home/sasha/linux-
-  cve/drivers/base/dd.c:689) · [arm64 DMA setup](/home/sasha/linux-
-  cve/arch/arm64/mm/dma-mapping.c:41) · [Cache
-  synchronization](/home/sasha/linux-cve/kernel/dma/direct.h:60) ·
-  [Memcpy registration](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1105)
-- **5.5 Record:** The nearby AXI DMAC driver also uses
-  `of_dma_is_coherent()` in probe when checking hardware coherency
-  support. [AXI DMAC](/home/sasha/linux-cve/drivers/dma/dma-axi-
-  dmac.c:1286)
+- **5.1 Record:** `amba_handler_attach()` is the only modified function.
+- **5.2 Record:** Its caller is the ACPI scan-handler dispatch.
+  `acpi_amba_init()` registers the AMBA handler, and
+  `acpi_scan_attach_handler()` invokes its `.attach` callback for a
+  matching ID. This is device-enumeration code. [Handler
+  registration](/home/sasha/linux-cve/drivers/acpi/arm64/amba.c:108) ·
+  [Callback dispatch](/home/sasha/linux-cve/drivers/acpi/scan.c:2309)
+- **5.3 Record:** The handler allocates the AMBA child, reads its
+  resources, looks up the parent, sets the firmware node, and calls
+  `amba_device_add()`. That function claims the resource and calls
+  `device_add()`. The patched handler balances the parent reference
+  independently of child cleanup.
+- **5.4 Record:** Both the initial ACPI namespace scan and a hotplug
+  rescan can reach `acpi_bus_scan()` → `acpi_bus_attach()` → scan-
+  handler dispatch. ACPI scanning holds `acpi_scan_lock`. Generic
+  physical-device unregistration reaches `device_del()` → ACPI removal
+  notification → `acpi_unbind_one()` without itself acquiring that scan
+  lock. The scan lock therefore does not supply the missing physical-
+  device reference. A direct unprivileged trigger was not established.
+  [Namespace scan](/home/sasha/linux-cve/drivers/acpi/scan.c:2730) ·
+  [Hotplug handling](/home/sasha/linux-cve/drivers/acpi/scan.c:437) ·
+  [Physical-device removal](/home/sasha/linux-
+  cve/drivers/base/core.c:3970)
+- **5.5 Record:** Two local sibling paths already hold a primary
+  physical-parent reference across child registration. They are
+  `acpi_create_platform_device()` and `acpi_create_video_bus_device()`.
+  [Platform registration](/home/sasha/linux-
+  cve/drivers/acpi/acpi_platform.c:148) · [Video-bus
+  registration](/home/sasha/linux-cve/drivers/acpi/scan.c:2213)
 
-### Phase 6 — Local-tree applicability
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, at
-  `1a0388846138`. The old lookup is present at line 951. The tree
-  includes a concrete inheritance example: the Versal NET VNX revA board
-  declares `dma-coherent` at its root, and its eight matching ADMA
-  children have no local coherency declaration. **All eight are disabled
-  in the stock DTB.** [Board root](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/xilinx/versal-net-vn-x-b2197-01-revA.dts:17) ·
-  [ADMA nodes](/home/sasha/linux-cve/arch/arm64/boot/dts/xilinx/versal-
-  net.dtsi:745)
-- **6.2 Record:** `git apply --check --index --verbose` passed. The
-  second hunk matched with a one-line offset. The unmodified patch then
-  applied with zero fuzz to a temporary copy of the local driver and
-  compiled under arm64 `defconfig`.
-- **6.3 Record:** The local driver still has the original read and no
-  equivalent correction. The earlier `e9f92b999905`, *Sync DMA and
-  coherent masks*, sets the DMA address width to 44 bits. It does not
-  resolve transaction coherency. [Address-mask setup](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1098)
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The old lookup is present at line 90. [Local
+  lookup](/home/sasha/linux-cve/drivers/acpi/arm64/amba.c:90)
+- **6.2 Record:** The local file and the upstream patch’s preimage have
+  the same Git blob ID, `1350083bce5f1`. `git apply --check --index`
+  passed. Applying the diff in an isolated v7.3.6 source copy produced
+  the exact upstream postimage, `7ee431d9464ae`. The patched object
+  cross-compiled with arm64 defconfig.
+- **6.3 Record:** The local platform and video-bus conversions cover
+  their respective callers. File history and direct inspection confirm
+  that the AMBA caller still lacks the reference.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL**, specifically the Xilinx/AMD platform
-  DMAengine driver. The changed code is confined to devices matched by
-  this driver. [Match table](/home/sasha/linux-
-  cve/drivers/dma/xilinx/zynqmp_dma.c:1192)
-- **7.2 Record:** The subsystem is active. The last 20 local changes
-  under `drivers/dma/xilinx/` include descriptor handling, channel
-  teardown, runtime PM, and timeout fixes. Blame establishes that this
-  particular lookup predates that recent activity.
+- **7.1 Record:** **PERIPHERAL** in reach. The affected code is the
+  arm64 ACPI AMBA handler. Its local ID table contains `ARMH0061` for
+  PL061 GPIO and `ARMH0330` for DMA-330. [Local match
+  table](/home/sasha/linux-cve/drivers/acpi/arm64/amba.c:22)
+- **7.2 Record:** ACPI is active in this tree. Its latest 20 commits
+  include glue, scan, PCI, and power-management changes. The AMBA file
+  itself has little recent churn. Its latest local change dates to June
+  2024.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** Exposure is driver- and firmware-specific. It requires
-  an enabled matching controller with `CONFIG_XILINX_ZYNQMP_DMA`. The
-  arm64 defconfig builds the driver as a module.
-  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [arm64
-  defconfig](/home/sasha/linux-cve/arch/arm64/configs/defconfig:1395)
-- **8.2 Record:** The mismatch occurs deterministically when the direct
-  read returns false and the effective DMA policy is coherent. In a
-  temporary copy of the compiled VNX DTB, enabling one ADMA node
-  produced exactly that result. Deployment frequency and unprivileged
-  reachability are unverified.
-- **8.3 Record:** **HIGH data-integrity risk on affected
-  configurations.** Software can omit cache maintenance while the
-  controller issues transactions without the required coherency
-  attributes. A DMA read can then see stale descriptors or source data,
-  or the CPU can see stale destination data. This is a conditional
-  consequence of the verified mismatch. I did not observe corruption on
-  hardware. AMD documents the descriptor-read bit and distinguishes
-  coherent-capable ZynqMP low-power-domain DMA from full-power-domain
-  DMA. [AMD register reference](https://docs.amd.com/r/en-
-  US/ug1087-zynq-ultrascale-registers/ZDMA_CH_DSCR_ATTR-ZDMA-Register) ·
-  [AMD cache-coherency demonstration](https://xilinx-
-  wiki.atlassian.net/wiki/spaces/A/pages/18842098/Zynq)
-- **8.4 Record:** **High benefit for affected users, low backport
-  risk.** The fix aligns hardware programming with the coherency policy
-  Linux already uses. The lookup runs at probe, the existing transfer
-  code consumes its result, and the local build and lookup checks
-  passed.
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  build requires arm64, ACPI, and `CONFIG_ARM_AMBA`. The changed lookup
+  matters when a matching child is being enumerated and its ACPI parent
+  has a physical device. [ACPI build gate](/home/sasha/linux-
+  cve/drivers/Makefile:33) · [Architecture gate](/home/sasha/linux-
+  cve/drivers/acpi/Makefile:131) · [AMBA build gate](/home/sasha/linux-
+  cve/drivers/acpi/arm64/Makefile:9)
+- **8.2 Record:** The failure requires the physical parent’s last
+  reference to disappear between lookup and use during child
+  registration. The source verifies the relevant acquisition and release
+  paths. Field frequency and unprivileged reachability remain
+  unverified.
+- **8.3 Record:** **HIGH** conditional severity. Registration can access
+  a freed `struct device`, including when driver core tries to acquire
+  its parent reference. No observed oops or exploitation was
+  established.
+- **8.4 Record:** The benefit is preventing a kernel use-after-free on
+  the affected path. Regression risk is low because the patch preserves
+  parent selection, uses an existing helper, and balances one temporary
+  reference across both registration outcomes.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** Evidence for backporting is the demonstrated old/new
-  discrepancy, its effect on both descriptors and transaction
-  attributes, independent subsystem review, clean application, and
-  successful arm64 compilation. The limits are the disabled channels in
-  the stock example, lack of a field report or hardware transfer test,
-  and incomplete stable-list search.
-- **9.2 Record:** The six requested criteria against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7) are:
+- **9.1 Record:** Evidence for backporting includes the verified
+  lifetime gap, the available helper, two maintainer endorsements, exact
+  applicability, and passing build and callback checks. The limits are
+  narrow hardware exposure and the absence of a verified field incident
+  or concurrent-removal hardware test. No local dependency or
+  conflicting fix was found.
+- **9.2 Record:** The six requested stable-rule checks are below. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:6)
 
   | Criterion | Result | Evidence |
   |---|---|---|
-  | Obviously correct and tested | PASS | Matches the platform’s helper.
-  Patched arm64 object built and five host-side lookup cases passed.
-  Hardware validation remains open. |
-  | Fixes a real bug affecting users | PASS | An enabled controller
-  inheriting coherency gets hardware programming inconsistent with the
-  DMA layer. The configuration mismatch was demonstrated. |
-  | Important issue | PASS | Coherency controls whether DMA and the CPU
-  see one another’s writes. Incorrect settings put transfer integrity at
-  risk. |
-  | Small and contained | PASS | One driver file, two additions, one
-  deletion, one modified function. |
-  | No new feature or API | PASS | Reuses an existing exported helper
-  and the driver’s existing coherent-transfer support. |
-  | Applies to this tree | PASS | Clean apply to v7.3.6 and successful
-  arm64 object build. |
+  | Obviously correct and tested | PASS | Reference ownership checked in
+  source. The patched object compiled and five mocked callback cases
+  passed. Hardware concurrency remains untested. |
+  | Fixes a real bug | PASS | The caller retains a physical-device
+  pointer beyond the lookup lock without owning a reference. |
+  | Important issue | PASS | Potential kernel use-after-free during
+  child registration. |
+  | Small and contained | PASS | Two insertions and one deletion in one
+  function. |
+  | No new features or APIs | PASS | Uses an existing local helper and
+  `put_device()`. |
+  | Applies to the local tree | PASS | Identical preimage, clean apply
+  check, matching postimage, successful arm64 compilation. |
 
-- **9.3 Record:** No exception category is needed. This is a driver
-  correctness fix.
-- **9.4 Record:** The verified difference in controller programming and
-  the low risk of the isolated change justify backporting it to this
-  checkout.
+- **9.3 Record:** No exception category is needed. This is a memory-
+  lifetime fix.
+- **9.4 Record:** Backport the candidate unchanged to v7.3.6. The
+  technical basis is the missing parent reference and its verified
+  repair.
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to `bff5f96e7933`. Read
-the full Git message and all four trailers. |
-| 2 | Inspected `git show --numstat -p`, both hunks, the OF declaration
-and implementation, and every driver reference to `is_dmacoherent`.
-Confirmed the count and both hardware consumers. |
-| 3 | Ran targeted blame, inspected `b0cc417c1637`, checked ancestry
-against v4.7, v4.8-rc1, v4.8 and `HEAD`, and searched file- and author-
-scoped history. Checked reviewer roles in `MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately because this
-b4 version makes those options mutually exclusive. The initial thread
-download hit HTTP 503. A retry recovered the 20-message v2 thread. `b4
-mbox -c` recovered v1 and the newer revision, including Frank’s original
-request. Checked public archive copies. Stable-scoped searches remained
-inconclusive. |
-| 5 | Semcode was unavailable. Used source searches to trace the
-platform bus, OF setup, arm64 DMA setup, driver probe, IRQ setup,
-descriptor allocation and construction, memcpy registration, DMA
-synchronization, and the sibling AXI DMAC lookup. |
-| 6 | Checked `git describe`, `HEAD`, the Makefile version, the actual
-source line, file history, the earlier address-mask fix, and clean
-application. Cross-compiled the patched driver object under arm64
-`defconfig`. `file` confirmed AArch64 and `nm` confirmed the reference
-to `of_dma_is_coherent`. The checkout’s driver file was unchanged after
-testing. |
-| 7 | Read the driver match table, Kconfig, Makefile and arm64
-defconfig, and inspected the last 20 local Xilinx DMA changes. |
-| 8 | Compiled and inspected the stock VNX DTB. A host harness used the
-actual old and patched lookup expressions and the local helper body,
-with libfdt supplying properties and ordinary parent links. Results, old
-→ patched: inherited coherent **0→1**, explicit noncoherent child
-**0→0**, explicit coherent child **1→1**, unmarked with noncoherent
-default **0→0**, unmarked with coherent default **0→1**. Checked AMD’s
-hardware documentation against the driver’s register writes. |
-| 9 | Read the local stable rules and weighed the demonstrated
-programming mismatch against the patch scope and test coverage.
-**Unverified:** physical DMA transfers, field incidence, direct
-unprivileged reachability, and complete stable-list history. |
+- **Phase 1.** Matched the supplied subject and message to upstream
+  commit `28bfd74601a4ac16310b0797c24e6220108c58d1` with path-limited
+  Git history. `git show` confirmed the body and all four trailers.
+- **Phase 2.** Checked the patch and `--numstat`. Read both lookup
+  helpers, ACPI bind and unbind, AMBA allocation and registration,
+  driver-core registration and unwind, and `put_device()` to verify the
+  ownership analysis.
+- **Phase 3.** Used targeted blame, inspected `6ce2e188a6ae` and
+  `62fcb99bdf10`, and checked release ancestry. Path-limited file,
+  author, and helper-history searches identified the related changes.
+  `git merge-base --is-ancestor` confirmed the helper and sibling
+  conversions in `HEAD`.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Read the saved
+  38-message thread and checked the AMBA replies against mailing-list
+  mirrors. Direct web fetches failed and some `b4` lookups returned HTTP
+  503. The saved thread contained the submission and both reviews.
+  Stable-mirror subject and bug-term searches yielded no specific stable
+  rationale.
+- **Phase 5.** Semcode was unavailable. Used scoped source searches and
+  function-body inspection to trace callback registration, boot and
+  hotplug scans, physical-device removal, and the two sibling
+  registration paths.
+- **Phase 6.** Checked `HEAD`, Makefile version, file history, preimage
+  and postimage hashes, and `git apply --check --index`. Built the
+  isolated patched object with `aarch64-linux-gnu-gcc`. Initial build
+  attempts exposed omitted Kbuild inputs in the temporary source copy.
+  Restoring those inputs from the same `HEAD` produced the AArch64
+  object. The checkout’s AMBA file remained unchanged.
+- **Phase 7.** Checked `MAINTAINERS`, the AMBA ID table, build
+  Makefiles, and the latest path-limited ACPI and AMBA history.
+- **Phase 8.** Ran the patched arm64 callback under QEMU with mocked
+  device and resource operations. Five cases passed: successful
+  registration with a parent, failed registration with a parent, ACPI
+  parent lacking a physical device, absent ACPI parent, and resource
+  failure before lookup. The checks verified that the reference was held
+  during registration and balanced afterward.
+- **Phase 9.** Compared the results with the local stable rules.
+  Hardware reproduction, incident rate, and unprivileged triggering
+  remain unverified and were excluded from the decision.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 3 ++-
+ drivers/acpi/arm64/amba.c | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index c703b83f945d5..ccc40730a74c9 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -12,6 +12,7 @@
- #include <linux/io.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_address.h>
- #include <linux/of_dma.h>
- #include <linux/platform_device.h>
- #include <linux/slab.h>
-@@ -951,7 +952,7 @@ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 	if (match_data)
- 		chan->irq_offset = match_data->offset;
+diff --git a/drivers/acpi/arm64/amba.c b/drivers/acpi/arm64/amba.c
+index 1350083bce5f1..7ee431d9464ae 100644
+--- a/drivers/acpi/arm64/amba.c
++++ b/drivers/acpi/arm64/amba.c
+@@ -87,11 +87,12 @@ static int amba_handler_attach(struct acpi_device *adev,
+ 	 * the amba device we are about to create.
+ 	 */
+ 	if (parent)
+-		dev->dev.parent = acpi_get_first_physical_node(parent);
++		dev->dev.parent = acpi_bus_get_primary_device(parent);
  
--	chan->is_dmacoherent =  of_property_read_bool(node, "dma-coherent");
-+	chan->is_dmacoherent = of_dma_is_coherent(node);
- 	zdev->chan = chan;
- 	tasklet_setup(&chan->tasklet, zynqmp_dma_do_tasklet);
- 	spin_lock_init(&chan->lock);
+ 	device_set_node(&dev->dev, acpi_fwnode_handle(adev));
+ 
+ 	ret = amba_device_add(dev, &iomem_resource);
++	put_device(dev->dev.parent);
+ 	if (ret) {
+ 		dev_err(&adev->dev, "%s(): amba_device_add() failed (%d)\n",
+ 		       __func__, ret);
 -- 
 2.53.0
 
