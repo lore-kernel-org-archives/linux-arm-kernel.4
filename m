@@ -2,67 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC72F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:09:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418B4606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:30:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bwUpU8+L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IboNPvns;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=RtUNzdze
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
+	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uOXNJ9XxtYbBoA+Wp5vwo56m+ViN7553MrlwdjY6Az8=; b=bwUpU8+LplB0+j
-	JEhdzqrYI6VDyFZlWhT25VRBPWr9L6AxNUJjAGW1IiC+NZ06mnm2up7zrtzXE1R3GJx7ztQ/wzgkM
-	Gs+8rOXtS2A8SkgHbhnh71qbZkVfP1TiyJDJQTsEL5ex4SvQi/33ZZ4yXz/dsxVyinBumDeRmHi8L
-	EyLnutRb7wM2/l1X2InD/u1pjIAhKZJrsKFtTIjiNLsl7AEvTKoM5PyEeVWvol4UPxvEhYDPwjGFB
-	roEQNmFN/vG07LVY5QWtZNKQjk3qaGTPUfy1fbLuMCM/U1vcfiQXxMunIyFO/et06M6yJfRWHPJ4l
-	xm0yGUM0Wt/ZaGBbDG/w==;
+	List-Owner; bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; b=IboNPvnsYUnO1q
+	837QAmYXB2hDLX27lHNDkGTshV1+wsjn9mn1ku83KIpMTg9/Qfce8eVxlqsULDsu0fJ4ThTNbqu0v
+	DywQbRKJ0ONnq73imYBUGS+Sv/Bblno0qZJWOkawy+0b9kR5v80UcpkmzaSRlbMyM6RRQd4Dkeslm
+	VyRBjzVB1x5SpLEzSjzyHtrKdxPGfMFXIC0JRbL5rroPdd/sLhIJL8Hg4uZ/PltQMcy8rHHgqZBfE
+	NdGCj4mZy/bORIWNGbuZ04wbZu3A3FRs9AqDPd022BUXjBqRUYR/mh+bGyu7FPzFO4czDWYQV9Dry
+	6gHH+UjVMg6wSfid5v3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVeY-00000007BxD-3RNg;
-	Mon, 21 Dec 2026 05:09:42 +0000
-Received: from mail.aspeedtech.com ([211.20.114.72] helo=twmbx01.aspeedtech.com)
+	id 1xfVy1-00000007CzU-41Rh;
+	Mon, 21 Dec 2026 05:29:49 +0000
+Received: from sender-op-o11.zoho.eu ([136.143.169.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVeR-00000007Bu5-3izz
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 05:09:37 +0000
-Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Mon, 21 Dec
- 2026 13:09:20 +0800
-Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
- (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Mon, 21 Dec 2026 13:09:20 +0800
-From: Jacky Chou <jacky_chou@aspeedtech.com>
-Date: Mon, 21 Dec 2026 13:09:20 +0800
-Subject: [PATCH 2/3] ARM: dts: aspeed: ast2500: Drop redundant
- faraday,ftgmac100 fallback
+	id 1xfVxw-00000007CyK-49Vu;
+	Mon, 21 Dec 2026 05:29:48 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797830974; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=YuJYJjg//KMvh48HDb8evseGxv7q5/bhGzvP3GLw7FeoxFfs07+8dRKJlWhjXXYNblbepTatkeYGmDAIY6lxNd3dS3jAq56KrPIxri5ye3OF3eqS7YtLHr7EDM9DLPrabY5R1fB+WFodMEAuRYtTnNX3k+YTo65XsClqTFqSSm0=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797830974; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; 
+	b=PgtfbnWFhNtE6T+LPCMHN1+SOLSLsYMf3Nk2MrbMNpUWirjHRhjBvw9xalLfGkil4F8LyNb/JaXZrgEGSz38kkguHHgCezfo8mD2teRsyTERQXnbJsR1T+dqXM2UbAxQFRP5eQL3p3iTp0JG6Ndlu2td1to4cHRcS2Sedc0/Hxs=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=RtUNzdzevkCOkw8XIe4bPTnEWoYlH4no5Kxap38fzvONGXSzOZ92rrUcY4z28LYh10Dzc6U531pk3RpIojXmxCEABeYi4/wGwzY5laurlXAU/iAPmjr7cj5LQCph4i0HbZYpnDGUd9vLt6VWW9jZOhJPb0Rk8q5DWHdKlA+akJI=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797830972818341.0768431786789;
+	Mon, 21 Dec 2026 06:29:32 +0100 (CET)
+Date: Mon, 21 Dec 2026 07:29:30 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+Cc: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s exit latency
+Message-ID: <20261221-072422-re-30f4aad6@iav.lv>
+In-Reply-To: <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
+References: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv> <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261221-b4-fix-ftgmac100-compat-v1-2-a29287f9f764@aspeedtech.com>
-References: <20261221-b4-fix-ftgmac100-compat-v1-0-a29287f9f764@aspeedtech.com>
-In-Reply-To: <20261221-b4-fix-ftgmac100-compat-v1-0-a29287f9f764@aspeedtech.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, "Andrew
- Jeffery" <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>,
-	Billy Tsai <billy_tsai@aspeedtech.com>
-CC: <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-aspeed@lists.ozlabs.org>, Jacky Chou <jacky_chou@aspeedtech.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797829759; l=1851;
- i=jacky_chou@aspeedtech.com; s=20251031; h=from:subject:message-id;
- bh=jnJnnTHBeJShwGJRv4A4AIQhIukkcgwVKp8eOCGSadM=;
- b=a6ZkJXMb6nkWpnwvZ8EWPcBqPLtBjOVD+La8RmzH2JxeudEDBWyNFKW5TRrl5qV+O2PXqbHgS
- a1d3lrFMU5cDGqkbSQQ45k07m5KFOdeaKXcScEO8yyJ/XNlE8YQKOf4
-X-Developer-Key: i=jacky_chou@aspeedtech.com; a=ed25519;
- pk=8XBx7KFM1drEsfCXTH9QC2lbMlGU4XwJTA6Jt9Mabdo=
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_210935_940803_98CBA60A 
-X-CRM114-Status: GOOD (  10.40  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261220_212945_310283_7696FA6D 
+X-CRM114-Status: UNSURE (   8.57  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,60 +68,20 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The two AST2500 MAC nodes are still declared with the generic
-"faraday,ftgmac100" string paired alongside "aspeed,ast2500-mac".
-ftgmac100_of_match[] has had a dedicated AST2500 entry since commit
-03a2aba50b2c ("net: ftgmac100: List all compatibles"), so the fallback
-has not been needed to bind these nodes for a long time.
+On Mon, Dec 21, 2026 at 09:15 +0530, Krishna Chaitanya Chundru wrote:
+> > Set 255, the maximum, as pcie-dw-rockchip does.
+> I would suggest to use devicetree[1] to pass this information for the platform
+> you are using seeing the issue instead of hard cording in the driver.
 
-A pending dt-bindings change makes each Aspeed compatible standalone
-and drops the two-string form from the schema, since it also adds
-per-compatible clocks/clock-names constraints that cannot be expressed
-cleanly while straddling the generic fallback. Once that change lands,
-dtbs_check will flag these nodes for having too long a compatible
-list.
-
-Drop the redundant fallback now so this file stays clean against the
-new binding.
-
-Link: https://lore.kernel.org/r/20261208135455.GA3751271-robh@kernel.org
-Signed-off-by: Jacky Chou <jacky_chou@aspeedtech.com>
----
- arch/arm/boot/dts/aspeed/aspeed-g5.dtsi | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi b/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi
-index 39500bdb4747..bc301fdb5b59 100644
---- a/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi
-+++ b/arch/arm/boot/dts/aspeed/aspeed-g5.dtsi
-@@ -147,7 +147,7 @@ cvic: interrupt-controller@1e6c2000 {
- 		};
- 
- 		mac0: ethernet@1e660000 {
--			compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
-+			compatible = "aspeed,ast2500-mac";
- 			reg = <0x1e660000 0x180>;
- 			interrupts = <2>;
- 			clocks = <&syscon ASPEED_CLK_GATE_MAC1CLK>;
-@@ -155,7 +155,7 @@ mac0: ethernet@1e660000 {
- 		};
- 
- 		mac1: ethernet@1e680000 {
--			compatible = "aspeed,ast2500-mac", "faraday,ftgmac100";
-+			compatible = "aspeed,ast2500-mac";
- 			reg = <0x1e680000 0x180>;
- 			interrupts = <3>;
- 			clocks = <&syscon ASPEED_CLK_GATE_MAC2CLK>;
-
--- 
-2.34.1
-
+A devicetree property suits a value that differs between boards. This
+one does not need to: the only cost of 255 is a longer L0s exit, the
+patch reports it, and the ASPM core keeps L0s off where it is too long.
+Do you know of a board that needs a different N_FTS?
 
