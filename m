@@ -2,73 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4046093EDA
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AF860EE54C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tLm9RGn2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pJUBkK9T;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Idx4FIq5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=; b=tLm9RGn2NKwRPm
-	UbEAj8aiXKfW23v46wR/QvFxkk4xQ0su8JzVOlMDeRTWq2yH52YwAiaJTr77L/5VXZIY2PMNH+JUP
-	A081I2XN+eB6Z8xR68o/5Fm1Ag7OjnhrZKHnW+OtymwwLXCnkQZy75F4zVbEXSwjyGvU+bDVrgxaC
-	IMk4BshckTIzSHYeLLu0x+gXRfdGe3qHXA5tfDk9CbHLTdtQTWgu6z0NmGhOAeO6md6zFs7+ub6Sm
-	AFyxcc6I2FEyVozCw5gIzL+jjayPbJIey9m/jpz895HLkDuQN0+aSW/c9/rMqfa1k3El44Oaf/wVH
-	CsnqXvpYBXoe2Y7FdBnQ==;
+	List-Owner; bh=wfKpu7yPkKEjxlBOePtapw1jK9Zjb4tc8x4zfC59Mt0=; b=pJUBkK9TUvCkac
+	iN5njPvB2sBpQVNYL+uEzgOgKdcTellqZYiPNLz9qOnID/CuNUzROo6aFlwy8cELUDdpXs9jDnZXR
+	Pe3SuP67X3uNhA9qAdx6Om0SLC2DFfgdNFM54TBKQWcbiDJiFfuIQqnPxt9H9WAfZNudTe4jIHN6B
+	72KM5STTlgt3EWshfkr4W0bUv/Qb1Z+kqglUbB3A/kPaWgW1mTMzAIYis8hHN7hjjrr6jlIRjnskY
+	RtIoGnC8YVD9IUR02gWiW+ufLESarzi4/r2y4ohBVpVaBZUGUcYXZrgj06n/4JcSRTiLnc91H8zqc
+	Dmqa0/mwb1H3dcQSbdGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhC5-00000008icW-1Qo2;
-	Mon, 21 Dec 2026 17:29:05 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfhCE-00000008ige-2Zxa;
+	Mon, 21 Dec 2026 17:29:14 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhC3-00000008icI-4112
+	id 1xfhC7-00000008idY-2W4z
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:29:04 +0000
+	Mon, 21 Dec 2026 17:29:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 579E3623FE;
-	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E51F00AC4;
-	Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 064A943A94;
+	Mon, 21 Dec 2026 17:29:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633DE1F000DE;
+	Mon, 21 Dec 2026 17:29:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874143;
-	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
+	s=k20260515; t=1797874146;
+	bh=wfKpu7yPkKEjxlBOePtapw1jK9Zjb4tc8x4zfC59Mt0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h77jzogsQCjcs7jWYD9pAm8b9eyg7KEUOFpQuDUr8AhD3s9BrJ+r54A5KI9+fYPrP
-	 VWN1BC+r/KklkJqPri55L/lAnOa0lRAKXCWypZwLQk0uZHaST9X5XCTU/BRx4C9Rpk
-	 ImYflhXgF3ieUHWAX0jXNRRkzki61a3I7z7bPMd0PEpmD5WOw7OnyILH+BVfCVcvgq
-	 BFgqSjNOSvS7hnOjkeX01OoTa7THRD+V3iPYidon1yNgX0SCL+rVvYGB8agIrxll6x
-	 ah42Ro4UH/RF3pRatAILRvtacyRAm2G7U2MAsRp4Q4G2vYxmAgQn5oeMXcR2/TlxSp
-	 eeJsD4rmJYSmw==
+	b=Idx4FIq5RLLwTHn06OZs4/Tv41/uhrSbbToQ2c0OFXMQ/tu4ZMb/z3pzKsjn7Hx7q
+	 7hQP7R43R4Wwc1sT/CadY7BsHh2BTGQmOpdwMmT6fI8WGcXGD+ZJdYioFdoNHGvDeK
+	 OaaBmarc9Ylecw1Kt8JkR7L10MxC9Hkporimyy/I8xJ4YL48e0jppkPWHZWHDmnmf9
+	 7ACbggDaYFVAHKNdj9T6qjZNVc11u98FcJfGjeHcngGSx1eTXUdt5npoMtMpud3O3Y
+	 NKvUBbD+hgsKAQ0onlgnXyshEIvXx4mZCv35F59JDD57rs8sSDlrQ2faAZKft8/ybu
+	 GaG/+UuII8Ppw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Ju Nan <junan76@163.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
-	Linus Walleij <linusw@kernel.org>,
+Cc: bui duc phuc <phucduc.bui@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linus.walleij@linaro.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	linux-gpio@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
+	radhey.shyam.pandey@xilinx.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	michal.simek@xilinx.com,
+	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
-Date: Mon, 21 Dec 2026 11:56:56 -0500
-Message-ID: <20261221171316.1184659-501-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] net: xilinx: axienet: Propagate errors from optional IRQ lookup
+Date: Mon, 21 Dec 2026 11:56:58 -0500
+Message-ID: <20261221171316.1184659-503-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,407 +90,313 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ju Nan <junan76@163.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit f33a24cc012d34f25bb9942681bd478a1757b806 ]
+[ Upstream commit 90ab44517ee1f9e5018b6c274b95219cf229e617 ]
 
-stm32_gpio_domain_activate() writes the EXTI interrupt multiplexer
-through a regmap obtained from the generic syscon driver. The irq core
-calls .activate from __setup_irq() with the raw desc->lock held, so this
-happens in a raw atomic section. regmap-mmio sets fast_io, and syscon
-does not ask for a raw spinlock, so the regmap is protected by a
-spinlock_t. On PREEMPT_RT that is a sleeping lock, which must not be
-taken there. lockdep reports it as soon as a GPIO interrupt is
-requested:
+platform_get_irq_optional() returns a positive IRQ number on success or
+a negative error code on failure. For an optional IRQ, -ENXIO indicates
+that no optional IRQ is available, while other errors should be propagated.
 
- [ BUG: Invalid wait context ]
- 7.1.13 #7 Not tainted
- -----------------------------
- kworker/u8:1/29 is trying to lock:
- (syscon:117:(&syscon_config)->lock){....}-{3:3}, at: regmap_lock_spinlock
- other info that might help us debug this:
- context-{5:5}
- 5 locks held by kworker/u8:1/29:
-  #0: ((wq_completion)async){+.+.}-{0:0}, at: process_one_work
-  #1: ((work_completion)(&entry->work)){+.+.}-{0:0}, at: process_one_work
-  #2: (&dev->mutex){....}-{4:4}, at: __device_attach_async_helper
-  #3: (&desc->request_mutex){+.+.}-{4:4}, at: __setup_irq
-  #4: (&irq_desc_lock_class){-...}-{2:2}, at: __setup_irq
+Propagate all error codes returned by platform_get_irq_optional() other
+than -ENXIO.
 
-The driver was already aware of running in atomic context there: it uses
-the _in_atomic() hwspinlock primitives around the very same access. The
-syscon lock is the one lock in that section it does not control.
+Another call to platform_get_irq_optional() in the same function already
+handles the return value this way. Apply the same error handling to this
+call site for consistency.
 
-Program the mux from .alloc instead, which runs in a sleepable context.
-That callback already owns this resource: it reserves the mux line in
-pctl->irqmux_map under irqmux_lock, so writing the value it just claimed
-is a natural fit, and the value only depends on the bank.
-
-Nothing requires the mux to be reprogrammed at interrupt startup time:
-the domain has no .deactivate, .free() only releases the irqmux_map bit
-without touching the registers.
-
-Keep the access inside the existing irqmux_lock section rather than
-after it. hwspin_lock_timeout_in_atomic() deliberately skips the local
-lock that the other hwspinlock modes take, so its caller is responsible
-for disabling preemption and for excluding other local contexts; every
-other hwspinlock user in this driver relies on bank->lock for that.
-irqmux_lock plays the same role here, and it also turns the mux
-reservation and the mux write into a single critical section. Nesting
-the regmap spinlock_t inside irqmux_lock, itself a spinlock_t, is what
-the wait-context checker expects.
-
-Note that this bounds the semaphore hold time on !PREEMPT_RT only. On
-PREEMPT_RT spinlock_t disables neither interrupts nor preemption, so the
-hardware semaphore can be held across a preemptible section and a
-coprocessor contending for it may poll for an unbounded time. That is
-not introduced here: bank->lock is a spinlock_t too, so every existing
-hwspinlock user in this driver behaves the same way on PREEMPT_RT.
-Removing that exposure requires the EXTI mux regmap to be raw-spinlock
-based, which the syscon core does not currently offer, and is left for a
-separate change.
-
-While moving the code, release the mux reservation when the hwspinlock
-cannot be taken, which the .activate callback had no way of doing.
-
-Reported-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
-Closes: https://lore.kernel.org/all/20220202174430.pf37tt6lua2op3gc@pengutronix.de/
-Signed-off-by: Ju Nan <junan76@163.com>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
+Reviewed-by: Simon Horman <horms@kernel.org>
+Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Link: https://patch.msgid.link/20260909045450.16176-2-phucduc.bui@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-# pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
-(upstream f33a24cc012d3), evaluated for v7.3.6
+Backport `90ab44517ee1` to the checked-out **Linux v7.3.6** tree. When
+the DMA IRQs are ready but the Ethernet core’s IRQ domain is still
+initializing, the driver can bind successfully and leave receive-error
+interrupts disabled. The two-line fix returns `-EPROBE_DEFER` so the
+driver core can retry. It applies cleanly and preserves support for
+hardware that genuinely omits the optional IRQ.
 
-**Recommendation: backport to this tree.** The patch fixes a raw-
-spinlock nesting violation on PREEMPT_RT that lockdep reports on
-stm32mp1 boards when a GPIO interrupt is requested. It applies cleanly
-here. Its one prerequisite is already in 7.3.6. I found one narrow
-suspend/resume edge case that the patch could break; it is not verified
-on hardware and is described under "Concerns".
+### Phase 1 — Commit message
 
-## Phase 1: Commit message
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `net: xilinx: axienet`. Action **propagate**. The
+patch preserves errors from the optional Ethernet core IRQ lookup. |
+| 1.2 | `Reviewed-by: Simon Horman <horms@kernel.org>` and `Reviewed-by:
+Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>`. `Signed-off-by: bui
+duc phuc <phucduc.bui@gmail.com>` and `Signed-off-by: Jakub Kicinski
+<kuba@kernel.org>`. The `Link:` trailer points to the [v6 submission](ht
+tps://patch.msgid.link/20260909045450.16176-2-phucduc.bui@gmail.com).
+These are all five trailers. |
+| 1.3 | The author explains that `-ENXIO` means the optional IRQ is
+absent and that other negative results must reach the caller. The
+message identifies a correctly handled lookup in the same function. It
+gives no affected version, field report, crash, or reproducer. |
+| 1.4 | The consistency argument describes a functional fix. In the
+local code, discarding `-EPROBE_DEFER` allows probe to succeed, which
+loses the retry for this IRQ. |
 
-- **1.1 Subject:** subsystem `pinctrl: stm32:`. The verb is "program …
-  from .alloc instead of .activate", a move of code that is really a
-  locking fix.
-- **1.2 Tags:**
-  - Reported-by: Uwe Kleine-König (Pengutronix).
-  - Closes: Uwe's 2022 lore report, titled "lockdep splat on stm32, v5.8
-    .. v5.17-rc1".
-  - Signed-off-by: Ju Nan (author) and Linus Walleij (pinctrl
-    maintainer).
-  - No Fixes:, Cc: stable, Tested-by or Reviewed-by tags. Sebastian
-    Siewior's Acked-by on v3 was not carried into the commit.
-- **1.3 Body:** `.activate` runs from `__setup_irq()` with the raw
-  `desc->lock` held. It writes through a syscon regmap that is fast_io
-  and protected by a `spinlock_t`. On PREEMPT_RT that lock sleeps, so
-  taking it there is invalid. The message includes the lockdep "Invalid
-  wait context" splat, reproduced on 7.1.13. As a side fix, the mux
-  reservation is now released when the hwspinlock times out.
-- **1.4 Hidden fix?** Yes. It reads like a code move, but it is a lock-
-  context fix for a long-standing bug that was reported in 2022.
+### Phase 2 — Diff
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 2.1 | One file, `drivers/net/ethernet/xilinx/xilinx_axienet_main.c`,
+**+2/−0**. One hunk in `axienet_probe()`. |
+| 2.2 | In legacy DMA mode, the driver obtains the optional IRQ at index
+0 when `axistream-connected` supplies the DMA node, or index 2 when the
+resources are on the Ethernet node. Previously both paths could proceed
+to reset after an IRQ lookup error. The new shared check returns the
+error after DMA register and mandatory IRQ validation, before reset.
+[Local probe code](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3003) |
+| 2.3 | Probe error-handling bug. `of_irq_get()` returns `-EPROBE_DEFER`
+when the interrupt domain does not yet exist. The platform helper
+preserves that result and returns `-ENXIO` for a missing IRQ. The new
+condition distinguishes those outcomes. [OF lookup](/home/sasha/linux-
+cve/drivers/of/irq.c:528) · [Platform lookup](/home/sasha/linux-
+cve/drivers/base/platform.c:182) |
+| 2.4 | The check uses the signed `eth_irq` field and matches the
+existing DMAengine branch. Positive IRQs and `-ENXIO` continue through
+probe. A persistent lookup error can now leave the device unbound, which
+is the concrete compatibility risk for systems that previously ran with
+degraded interrupt handling. |
 
-- **2.1 Scope:** one file, `drivers/pinctrl/stm32/pinctrl-stm32.c`,
-  +19/−27. It removes `stm32_gpio_domain_activate()`, adds the mux write
-  to `stm32_gpio_domain_alloc()` and drops `.activate` from
-  `stm32_gpio_domain_ops`. Surgical, single file.
-- **2.2 Flow change:**
-  - **Before:** `.alloc` reserves the `irqmux_map` bit under
-    `irqmux_lock`. On every `request_irq`, `.activate` takes the
-    hwspinlock and calls `regmap_field_write()` inside the raw
-    `desc->lock` region.
-  - **After:** `.alloc` reserves the bit, takes the hwspinlock, writes
-    the mux and releases the hwspinlock, all inside `irqmux_lock`. On
-    hwspinlock timeout it clears the bit again.
-  - The `-EBUSY` check still runs before the write, so a second bank
-    asking for the same line cannot overwrite the mux.
-- **2.3 Bug category:** synchronization / lock-context (wait-context)
-  violation, plus a small reservation leak on the error path.
-- **2.4 Quality:** small and readable, and the lock nesting is valid
-  (`spinlock_t` inside `spinlock_t`). The real behaviour change is
-  timing: the mux is now programmed once, when the mapping is allocated,
-  not on each `request_irq`.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes the present layout to `6b1b40f704fc`, a
+DMAengine preparation change. The behavior is older. `28ef9ebdb64c`
+introduced the unchecked platform IRQ lookup in **v5.3**, when the
+platform helper already propagated deferral. `d6349e3e14c7` switched
+both sites to `platform_get_irq_optional()` in **v5.7**. Both commits
+are ancestors of local `HEAD`. |
+| 3.2 | The committed message has no `Fixes:` trailer. The v5 submission
+named `d6349e3e14c7`. Its diff confirms the helper substitution. The
+intervening `6a91b846af85` added correct handling in the DMAengine
+branch only. |
+| 3.3 | Recent local file history includes probe resource management and
+RX/TX buffer fixes. Upstream, the candidate is patch 1 of 3. Patch 2
+(`2d2f18d49221`) changes a later informational check. Patch 3
+(`bb2b71024976`) handles mandatory DMA IRQ errors. |
+| 3.4 | The path-limited author history found all three IRQ commits by
+bui duc phuc. Local `MAINTAINERS` names reviewer Radhey Shyam Pandey as
+the AXI Ethernet maintainer and Simon Horman as a networking reviewer.
+[Driver maintainership](/home/sasha/linux-cve/MAINTAINERS:29879) ·
+[Networking reviewers](/home/sasha/linux-cve/MAINTAINERS:19014) |
+| 3.5 | This fix stands alone. Both siblings follow it in parent order,
+and the candidate compiles against the local driver without either one.
+|
 
-- **3.1 Blame:** `.activate` comes from 0eb9f683336d (2016). The regmap
-  write dates from 2018–2019 and the hwspinlock use from 290a9f937e5a
-  (2020). The code is present in this tree.
-- **3.2 Fixes: tag:** none, so there is nothing to follow.
-- **3.3 Series:** this is patch 2/2 of v4. Patch 1/2 is 544b3f8042dd7
-  ("Fix the unit of the hwspinlock timeout", which introduced the
-  `HWSPNLCK_TIMEOUT_MS` name). It is already in 7.3.6 as 60b667cd95104.
-- **3.4 Author:** Ju Nan, an occasional contributor. They also wrote the
-  irqchip/stm32mp-exti timeout fix d31fbbade43f8.
-- **3.5 Dependencies:** the only one is 1/2, which is present. The file
-  blob at the upstream parent (`241684cd383b5`) is identical to the blob
-  at HEAD, and `git apply --check` succeeds.
+### Phase 4 — Mailing-list investigation
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched the v5 patch by patch ID. Revision lookup, the
+commit link, and the retrieved mailboxes established **v1 through v6**,
+with v6 the committed revision. Andrew Lunn requested that the
+informational change be split out. Simon Horman requested one shared
+check after the existing DMA checks. Both requests were incorporated.
+Pandey explicitly called patch 1 a bug fix. I found no outstanding
+objection to its final code. [Horman’s review](https://lore.kernel.org/n
+etdev/20260814170001.GQ265046@horms.kernel.org/) · [Pandey’s assessment]
+(https://lore.kernel.org/netdev/a371aac8-2723-45d1-a226-
+1f523cd3d881@amd.com/) |
+| 4.2 | `b4 dig -w` confirmed that Pandey, Horman, Jakub Kicinski, and
+the netdev, linux-arm-kernel, and linux-kernel lists received the
+submission. Pandey and Horman supplied the recorded reviews. |
+| 4.3 | The commit link leads to the patch. The author reported finding
+the issue by manual inspection and compile-testing the series. I found
+no hardware reproduction, sanitizer report, or affected-user count.
+[Author’s cover letter](https://lists.openwall.net/netdev/2026/09/09/72)
+|
+| 4.4 | The cover letter and all three diffs confirm the split between
+optional IRQ propagation, the informational check, and mandatory IRQ
+handling. The author moved the series to `net-next` because there had
+been no reported incidents. [Author’s explanation](https://lore.kernel.o
+rg/netdev/CAABR9nFqr38hmWtKnFyNNAPUoKoWQA=33tS9crNLyO+tUMVFtQ@mail.gmail
+.com/) |
+| 4.5 | I found no explicit stable nomination or stable-specific
+technical objection for this patch. Direct stable-archive searches
+returned HTTP 403 or a server error. A broader `b4` search returned 491
+messages with no candidate-title, SHA, or AXI Ethernet IRQ subject
+match. Archive coverage is incomplete. |
 
-- **4.1 Thread:** `b4 dig` found v4 at
-  `20261014160917.139241-4-junan76@163.com`.
-  - v1 used a raw-spinlock regmap approach and was dropped after review.
-  - v2 and v3 moved the write to `.alloc`.
-  - Sebastian Andrzej Siewior (PREEMPT_RT) acked v3: "It makes sense."
-  - Antonio Borneo (ST) raised a concern on v3: PA5 and PB5 would both
-    write the mux. v4 answers it by writing only after the `irqmux_map`
-    check passes; I confirmed this in the diff.
-  - The sashiko AI review of v4 2/2 found no issues. Its v4 findings
-    were on 1/2 only, about the PREEMPT_RT hwspinlock behaviour that
-    already exists.
-  - Linus Walleij applied the series for 7.4 and said: "perfect is the
-    enemy of good… follow up with separate fixes."
-- **4.2 Reviewers:** the pinctrl maintainer, the ST pinctrl developer
-  and the RT maintainer were all involved.
-- **4.3 Bug report:** Uwe's 2022 report shows the splat on stm32mp1 DK2
-  while booting 5.17-rc1, triggered when the stpmic1 PMIC probe requests
-  its IRQ. That is a common boot path on that board.
-- **4.4 Related:** this is 2/2 of the v4 series; 1/2 (the timeout fix)
-  is already in 7.3.6 (Phase 3).
-- **4.5 Stable discussion:** a lore search for the subject found only
-  the v1–v3 posting threads, nothing on the stable list.
+### Phase 5 — Code semantics
 
-## Phase 5: Code semantics
+| Step | Record: |
+|---|---|
+| 5.1 | `axienet_probe()` is the only modified function. |
+| 5.2 | Its only driver reference is `axienet_driver.probe`. The driver
+core invokes it through `platform_probe()` when binding a matching
+platform device. [Driver registration](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3274) |
+| 5.3 | The relevant callees are `platform_get_irq_optional()`, the
+platform/OF IRQ helpers, and, after validation,
+`__axienet_device_reset()`. A successful probe can reach
+`register_netdev()`. Returning deferral instead lets
+`driver_probe_device()` queue a retry. [Deferred-probe
+handling](/home/sasha/linux-cve/drivers/base/dd.c:893) |
+| 5.4 | The user-visible consequence appears on interface open.
+`axienet_open()` calls `axienet_init_legacy_dma()`, which requests the
+core IRQ only for `eth_irq > 0`. Reset also masks receive-error
+interrupts when that test fails. The handler increments
+`rx_missed_errors` on FIFO overrun and `rx_dropped` on frame rejection.
+Those events can therefore go uncounted for that binding. [Interrupt
+mask](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:798) · [IRQ
+registration](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1687) ·
+[Handler](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1494) |
+| 5.5 | The search found three optional lookups in this driver. The two
+legacy sites share the new check. The DMAengine site already uses the
+same predicate. [Existing check](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3083) |
 
-- **5.1 Functions:** `stm32_gpio_domain_alloc()` is modified;
-  `stm32_gpio_domain_activate()` is removed.
-- **5.2 Old and new callers:**
-  - Old path: `request_threaded_irq` → `__setup_irq`. That function
-    takes `raw_spin_lock_irqsave(&desc->lock)` at
-    `kernel/irq/manage.c:1596`, then calls `irq_activate()` at line
-    1744, which reaches `__irq_domain_activate_irq` → `ops->activate`.
-  - New path: `irq_create_fwspec_mapping()`, reached from
-    `stm32_gpio_to_irq()` or from DT interrupt parsing. That path
-    already sleeps (domain mutex).
-- **5.3 Callees:**
-  - The syscon regmap is fast_io; `drivers/mfd/syscon.c` sets no
-    `use_raw_spinlock`.
-  - On ARM, `PROVE_RAW_LOCK_NESTING` is `default y if ARCH_SUPPORTS_RT`
-    and cannot be turned off there. Every lockdep kernel on this
-    platform therefore hits the splat, and lockdep then disables itself.
-- **5.4 Reachability:** any GPIO IRQ request on STM32, typically at
-  boot.
-- **5.5 Similar code:** every other hwspinlock user in this driver
-  already runs under `bank->lock` (`spinlock_t`). The new `.alloc` code
-  follows the same pattern.
+### Phase 6 — Local applicability
 
-## Phase 6: This tree
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. Both
+unchecked assignments are present at local lines 3022 and 3028. |
+| 6.2 | `git apply --check --verbose` succeeded with a 60-line offset.
+No backport edits are needed. I also applied the patch to a temporary
+copy and compiled the driver object. |
+| 6.3 | Inspection of `HEAD`, the path-limited IRQ history, and the
+ancestry checks found no equivalent fix in the legacy branch. |
 
-- **6.1** The tree is v7.3.6 and the buggy `.activate` is present. ARM
-  and arm64 both `select ARCH_SUPPORTS_RT`, so PREEMPT_RT can be built
-  here.
-- **6.2** It applies cleanly (identical blob).
-- **6.3** No alternative fix is in the tree. Mainline is at 7.4-rc5 and
-  has no follow-up or Fixes: tag referencing f33a24cc012d3.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral, hardware-specific.** The affected component is the
+Xilinx AXI Ethernet MAC driver, selected by `CONFIG_XILINX_AXI_EMAC`.
+[Driver configuration](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/Kconfig:26) |
+| 7.2 | The last 20 commits under `drivers/net/ethernet/xilinx` show
+active maintenance, including DMA buffer lifetime and queue-accounting
+fixes. The IRQ error handling predates that recent work. |
 
-- **7.1** STM32 pinctrl/GPIO IRQ, a peripheral driver. STM32MP1 is
-  widely used in industrial systems, which is where PREEMPT_RT is
-  common.
-- **7.2** The file is actively maintained, with several fixes in the
-  7.3.y line.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have a matching Xilinx AXI Ethernet device using
+the legacy path, selected when its device-tree node lacks `dmas`. |
+| 8.2 | The DMA registers and mandatory IRQs must pass validation while
+the optional core IRQ lookup returns an error other than `-ENXIO`. The
+verified deferral case is a declared IRQ whose domain is not ready. This
+occurs during binding. Manual sysfs bind is owner-write-only. I found no
+ordinary unprivileged traffic trigger or evidence establishing
+frequency. [Bind permissions](/home/sasha/linux-
+cve/drivers/base/bus.c:277) |
+| 8.3 | **Medium severity.** A successful bind can leave receive-error
+interrupts disabled and undercount dropped or missed frames. The
+evidence establishes an interrupt-handling and observability failure. I
+found no demonstrated crash, corruption, or loss of connectivity from
+this bug. |
+| 8.4 | **Moderate benefit, low risk.** The fix restores retry behavior
+for the affected device and preserves prior behavior for a valid or
+genuinely absent IRQ. It adds no hot-path work. The trade-off is that a
+persistent lookup failure now stops probe. |
 
-- **8.1 Who is affected:** STM32 (MP1, MP13, MP25, F4/F7/H7) users. The
-  real benefit goes to PREEMPT_RT and lockdep kernels.
-- **8.2 Trigger:** any GPIO interrupt request, for example at boot.
-- **8.3 Severity:**
-  - On RT, a sleeping lock is taken inside a raw, irqs-off section. That
-    produces a might-sleep/lockdep splat on every request.
-  - If the regmap lock is contended (async probing, which is the context
-    in the reported splat), it becomes scheduling while atomic. That
-    needs a race on a single register write.
-  - On lockdep kernels the splat at boot disables lockdep for the rest
-    of the run.
-  - On !RT production kernels there is no functional bug.
-- **8.4 Benefit vs. risk:** medium benefit for RT users, and the fix is
-  small and single-file. The risk is low to medium because it changes
-  when the hardware is programmed.
+### Phase 9 — Synthesis and stable rules
 
-## Concerns
+**9.1 Record:** The local code demonstrates the lost deferral and its
+effect on receive-error accounting. The driver maintainer reviewed the
+fix, it applies cleanly, and it works independently of its series. The
+limits are hardware-specific reach, unknown field frequency, and no
+hardware test.
 
-These are inferred from reading the code and are not verified on
-hardware.
+**9.2 Record:**
 
-1. **Suspend edge case.** `stm32_pinctrl_restore_gpio_regs()` restores
-   the irqmux only for pins where `gpiochip_line_is_irq()` is true at
-   resume_early. Consider an IRQ that was mapped earlier but is not
-   requested at suspend time, for example a gpio-cdev line event fd that
-   was released, or a driver that calls `free_irq()` in suspend and
-   `request_irq()` in resume. If the SoC loses EXTICR context, that IRQ:
-   - was reprogrammed by `.activate` before this patch;
-   - stays at the reset mux value after this patch.
+| Stable criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Matches the helper contract and
+sibling branch. The patched object compiled, and seven focused
+before/after cases passed. Testing did not include hardware. |
+| Fixes a real user-visible bug | PASS | A declared IRQ can be discarded
+for the lifetime of a successful binding, affecting exposed error
+counters. |
+| Important issue | PASS | Medium-severity driver malfunction. An
+initialization-order problem can disable receive-error reporting for the
+binding. |
+| Small and contained | PASS | Two added lines in one probe function. |
+| No new feature or API | PASS | Only existing lookup errors are
+propagated. |
+| Applies to this tree | PASS | Clean apply and successful local object
+build. |
 
-   The window is narrow, it exists in mainline too, and nobody has
-reported it.
-2. **Failed parent allocation.** When `irq_domain_alloc_irqs_parent()`
-   fails (for example `-EPERM` for an EXTI event reserved for the secure
-   world or another CID), the mux has now already been written. Whether
-   the hardware ignores non-secure writes for such lines is not
-   verified. Before this patch no write happened in that case. Reaching
-   it requires a DT misconfiguration.
+**9.3 Record:** No exception category is needed. This is an ordinary
+driver correctness fix.
 
-## Phase 9: Decision
+**9.4 Record:** The verified loss of IRQ handling and the low-risk,
+standalone correction justify backporting to v7.3.6.
 
-**9.1 Evidence**
-- For:
-  - It is a real, reported bug that has been reproducible since 5.8.
-  - The RT maintainer acked it, and the ST review concern was addressed.
-  - It is small, applies cleanly, and its prerequisite is already in the
-    tree.
-  - There is precedent for PREEMPT_RT sleeping-lock fixes in irq paths
-    going to stable, for example gpio: sch raw_spinlock.
-- Against:
-  - There is no functional benefit on !RT.
-  - It shifts hardware programming to a different time, which opens the
-    edge cases above.
-- Unresolved: whether EXTICR context is actually lost in the suspend
-  modes in use.
+### Verification
 
-**9.2 Stable rules checklist**
-
-| # | Criterion | Result | Notes |
-|---|-----------|--------|-------|
-| 1 | Obviously correct and tested | PASS | Reproduced and tested by the
-author; reviewed |
-| 2 | Fixes a real bug | PASS | Reported 2022, reproduced 2026 |
-| 3 | Important issue | PASS (medium) | Invalid atomic sleep on RT;
-possible scheduling while atomic |
-| 4 | Small and contained | PASS | +19/−27, one file |
-| 5 | No new features or APIs | PASS | |
-| 6 | Applies to the local tree | PASS | Clean apply |
-
-**9.3 Exception category:** none applies.
-
-**9.4 Decision:** YES, with the suspend edge case recorded as a known
-residual risk.
-
-## Verification
-
-- [Phase 1] Read the full upstream message with `git show
-  f33a24cc012d3`. It has Reported-by and Closes tags; Fixes: and Cc:
-  stable are absent.
-- [Phase 2] Diff: +19/−27 in `pinctrl-stm32.c`. The write happens only
-  after the `-EBUSY` check, and the bit is cleared on hwspinlock
-  failure.
-- [Phase 3] `git blame`: `.activate` from 0eb9f683336d (2016) and the
-  hwspinlock from 290a9f937e5a (2020). The prerequisite 544b3f8042dd7 is
-  present as 60b667cd95104 (`[ Upstream commit … ]`).
-- [Phase 3] `git log f33a24cc012d3..origin/master --
-  drivers/pinctrl/stm32/` shows only the unrelated treewide
-  4dd10fbbeb9c3, so there is no follow-up fix. Mainline is at 7.4-rc5.
-- [Phase 4] `b4 dig -a` found the v4 series. Read the v4 thread: the
-  sashiko review of 2/2 was clean and Walleij applied it. Read the v1–v3
-  thread: Siewior's Acked-by on v3, Antonio Borneo's PA5/PB5 concern,
-  and v4's cover letter addressing it.
-- [Phase 4] Read Uwe's 2022 report: the stm32mp1 DK2 boot splat via
-  stpmic1 → `__setup_irq` → `stm32_gpio_domain_activate`.
-- [Phase 4] A lore subject search found no stable-list discussion.
-- [Phase 5] `kernel/irq/manage.c:1596` and `:1744` confirm
-  `irq_activate` runs under the raw `desc->lock`. `irqdomain.c:1978`
-  shows `.activate` is optional.
-- [Phase 5] `syscon.c` sets no `use_raw_spinlock`. In
-  `lib/Kconfig.debug`, `PROVE_RAW_LOCK_NESTING` is forced on with
-  `ARCH_SUPPORTS_RT`.
-- [Phase 5] The resume restore at `pinctrl-stm32.c:2048` and `:2088`
-  keys on `gpiochip_line_is_irq()`. It was added by e2f3cf18c3e2 to cope
-  with register loss across suspend.
-- [Phase 5] The parent `stm32mp_exti_domain_alloc()` returns `-EPERM`
-  for reserved events (line 514).
-- [Phase 6] `git describe` gives v7.3.6. The blob is identical to the
-  upstream parent and `git apply --check` succeeds.
-- UNVERIFIED: whether the STM32 low-power modes in use actually lose
-  EXTICR, so whether Concern 1 can happen in practice.
-- UNVERIFIED: whether non-secure EXTICR writes for secure-reserved lines
-  are ignored by the hardware (Concern 2).
+- **Phase 1:** Read the upstream commit body and all trailers with `git
+  log` and `git show`. Cross-checked the subject, author, reviews, and
+  message link against the [upstream commit](https://kernel.googlesource
+  .com/pub/scm/linux/kernel/git/netdev/net-
+  next/+/90ab44517ee1f9e5018b6c274b95219cf229e617).
+- **Phase 2:** Compared the supplied before/after Git blobs and commit
+  numstat. Inspected the signed IRQ field, both resource layouts, the
+  existing DMAengine check, and the OF/platform return paths.
+- **Phase 3:** Used range-limited blame, historical diffs, path-limited
+  file and author logs, parent inspection, and `git merge-base --is-
+  ancestor`. Release-tag ancestry established the v5.3 and v5.7 history.
+- **Phase 4:** Ran `b4 dig`, `-a`, and `-w`, retrieved all six revision
+  threads with `b4 mbox`, and read the review replies. Direct web
+  fetches failed and some `b4` requests returned 503. The mailboxes
+  recovered the review history. The stable-list search remains
+  incomplete.
+- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and source
+  inspection traced platform binding, deferred retry, interface open,
+  IRQ masking, IRQ registration, and statistics export.
+- **Phase 6:** Checked the release tag, Makefile, local source, patch
+  applicability, and related history. Built the patched object with
+  Kbuild on x86-64 and enabled the OF code for the compile check. `nm`
+  confirmed the resulting object references
+  `platform_get_irq_optional()`.
+- **Phase 7:** Checked driver Kconfig, Makefile, `MAINTAINERS`, and the
+  latest 20 path-limited subsystem commits.
+- **Phase 8:** Checked the device-tree branch condition, sysfs bind
+  permissions, handler counter updates, and statistics reads. A focused
+  harness using the original and patched validation blocks passed all
+  seven cases after correcting its include path. Cases covered valid
+  IRQ, `-ENXIO`, `-EPROBE_DEFER`, `-EINVAL`, and precedence of earlier
+  DMA errors.
+- **Phase 9:** Compared those results with the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6). Hardware behavior, field frequency, and affected-user
+  count remain unverified.
 
 **YES**
 
- drivers/pinctrl/stm32/pinctrl-stm32.c | 46 +++++++++++----------------
- 1 file changed, 19 insertions(+), 27 deletions(-)
+ drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
-index 241684cd383b5..98cf9c6f4b598 100644
---- a/drivers/pinctrl/stm32/pinctrl-stm32.c
-+++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
-@@ -600,30 +600,6 @@ static int stm32_gpio_domain_translate(struct irq_domain *d,
- 	return 0;
- }
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index 567ac8aed4745..f9b12a7ecb511 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -3035,6 +3035,8 @@ static int axienet_probe(struct platform_device *pdev)
+ 			dev_err(&pdev->dev, "could not determine irqs\n");
+ 			return -ENOMEM;
+ 		}
++		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO)
++			return lp->eth_irq;
  
--static int stm32_gpio_domain_activate(struct irq_domain *d,
--				      struct irq_data *irq_data, bool reserve)
--{
--	struct stm32_gpio_bank *bank = d->host_data;
--	struct stm32_pinctrl *pctl = dev_get_drvdata(bank->gpio_chip.parent);
--	int ret = 0;
--
--	if (pctl->hwlock) {
--		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
--						    HWSPNLCK_TIMEOUT_MS);
--		if (ret) {
--			dev_err(pctl->dev, "Can't get hwspinlock\n");
--			return ret;
--		}
--	}
--
--	regmap_field_write(pctl->irqmux[irq_data->hwirq], bank->bank_ioport_nr);
--
--	if (pctl->hwlock)
--		hwspin_unlock_in_atomic(pctl->hwlock);
--
--	return ret;
--}
--
- static int stm32_gpio_domain_alloc(struct irq_domain *d,
- 				   unsigned int virq,
- 				   unsigned int nr_irqs, void *data)
-@@ -645,10 +621,27 @@ static int stm32_gpio_domain_alloc(struct irq_domain *d,
- 	if (pctl->irqmux_map & BIT(hwirq)) {
- 		dev_err(pctl->dev, "irq line %ld already requested.\n", hwirq);
- 		ret = -EBUSY;
--	} else {
--		pctl->irqmux_map |= BIT(hwirq);
-+		goto unlock;
-+	}
-+
-+	pctl->irqmux_map |= BIT(hwirq);
-+
-+	if (pctl->hwlock) {
-+		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
-+						    HWSPNLCK_TIMEOUT_MS);
-+		if (ret) {
-+			dev_err(pctl->dev, "Can't get hwspinlock\n");
-+			pctl->irqmux_map &= ~BIT(hwirq);
-+			goto unlock;
-+		}
- 	}
- 
-+	regmap_field_write(pctl->irqmux[hwirq], bank->bank_ioport_nr);
-+
-+	if (pctl->hwlock)
-+		hwspin_unlock_in_atomic(pctl->hwlock);
-+
-+unlock:
- 	spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
- 	if (ret)
- 		return ret;
-@@ -683,7 +676,6 @@ static const struct irq_domain_ops stm32_gpio_domain_ops = {
- 	.translate	= stm32_gpio_domain_translate,
- 	.alloc		= stm32_gpio_domain_alloc,
- 	.free		= stm32_gpio_domain_free,
--	.activate	= stm32_gpio_domain_activate,
- };
- 
- /* Pinctrl functions */
+ 		/* Reset core now that clocks are enabled, prior to accessing MDIO */
+ 		ret = __axienet_device_reset(lp);
 -- 
 2.53.0
 
