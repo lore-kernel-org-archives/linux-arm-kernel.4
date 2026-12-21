@@ -2,67 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F963607254D
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC19A6084261
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IRzfVFRF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nijuePMQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XHnj5PXw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y20/isBU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=; b=IRzfVFRF3BqHnk
-	ceR2cSNkd/PxPYwK/wVE7cTUymwJvxh2h5V7MyF+eriIUZcTFpxdZ/24hakzOfrKoE25QOivxocZ3
-	5hzUyZftqmWk0hPYkK+BVqYiwCwzh6IHyh9wVvU6ODAzy0lRQqa9gwr2Gnuw95En1cPzn/uC+3Ms+
-	P5yGsgaVUqTU429GnMlqMmdgoPwOKZ9KSKuInUpqXJ3yumI6EbIkDfoG9DQqKmVTgTHX+zWjWD9zD
-	oY/egLS1XILUkGAGEZOrFu3JFes6RXhOYh9KSLKvzwl+4jccDzIAfIXMJI7z2T+sc4Y2TXHNSjEkG
-	Kd6/cJt6ajVGI9Z6ZqJQ==;
+	List-Owner; bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=; b=XHnj5PXwL26MT1
+	+hRFp1UfIaMZFLvVS+Tg/okhQuox+Ym1u7lPSopXnxBVUSaTpVXU2VLxLZgNIUoX8L7MTiKl0CCOq
+	UfBZjDmJHqzV95FbcleSPlj66talM24oFj9AtMs3PtlLEUiB/ooAojz87GRqwd2FsZs+g9fgGx0+A
+	1qQUyVkpQHQifs5TIshc2/O8LBliZDMszFakwwgBTtAtF51eOxOzGMNCBdOyUwOQ9wPUO5NRCxXXN
+	9sv+dLHvDzmYBvNVkOq1fg9izHDZ9vT6sNwdxNdLjaFYFCyHmVEgUxYnUb8hBFEea2Kn5nRd9aZ4o
+	+8RxNEJqu8+V0rV1J08Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhMa-00000008mFV-4AUy;
-	Mon, 21 Dec 2026 17:39:57 +0000
+	id 1xfhMt-00000008mNS-1Ba5;
+	Mon, 21 Dec 2026 17:40:15 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhMZ-00000008mEu-0gNe
+	id 1xfhMr-00000008mME-0w9E
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:39:55 +0000
+	Mon, 21 Dec 2026 17:40:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E4D2B405BA;
-	Mon, 21 Dec 2026 17:39:54 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2610B1F000D9;
-	Mon, 21 Dec 2026 17:39:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id F311D457A2;
+	Mon, 21 Dec 2026 17:40:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C1F01F000DA;
+	Mon, 21 Dec 2026 17:40:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874794;
-	bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=;
+	s=k20260515; t=1797874812;
+	bh=BBhiI6HG/EVgbrnlxWbVqekeU7Y7NBmb3nNjQxLllwI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nijuePMQ5zbtpOyrK2n6u/M8bIZfO3m9O1dPhAoqUKpcDB6KSrKv+lO9B1PSIkHtv
-	 ZRxx+mXxbegGadoXjCm2vEbjgMKSphMmQsTLoA5Fedt3HuXhMBPO4fP0TFg5SGm34a
-	 vvrqQolFiIARO2ooO00V1rietTa5KP7WLZE9Y9teyLSLme+vrSVokg6+c7dkFy11V0
-	 UgEbMAsd3w7XY3MFU2Z+ZqwLFAxwtRneAfWTsdu465GkHHkI2vv4aH0+TfLHhFOXEo
-	 dIAAbg/bJ20MRiYwfs2b2WC3JLTH49BQBR/hcs333VTbQjYIMmRkJM2qaUpJVBY49V
-	 RvGYYIDFTdlmw==
+	b=Y20/isBUvgtjHjVANtxU9JnyZBdcIja7dk81gltRli/dMlGmaxrnuPmfEp5mQnjT8
+	 K3RP6SYq/w+MgUbT4se1YQmrrLVhU82REsTvNuq+7N3C6lTEkTV9zy8ItFA027Jqp9
+	 JmEsCQMkyQbgQkkkst4dk78PVRz3XjhSs2ipYLDz1uIZn8E0YNLmU5RFV5mYn2+3cO
+	 NsePvE32k163D0JmDkVia7gtOLPXottOv4W7zYTAAHnC5yGKvltFAfWOQstHXcJDAC
+	 syoeMxlYJFCtFezZZNh6V7pQlZG1VGNljLvwkEW89Uo3Gx8N5nGCG7QwzP5Tn4Z0k7
+	 bvh1VR9Q6opOQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Amery Hung <ameryhung@gmail.com>,
+Cc: Thorsten Blum <blum@kernel.org>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Sasha Levin <sashal@kernel.org>,
-	andrii@kernel.org,
-	daniel@iogearbox.net,
-	shuah@kernel.org,
-	mcoquelin.stm32@gmail.com,
-	alexandre.torgue@foss.st.com,
-	bpf@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
+	tudor.ambarus@microchip.com,
+	davem@davemloft.net,
+	nicolas.ferre@microchip.com,
+	alexandre.belloni@bootlin.com,
+	claudiu.beznea@microchip.com,
+	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test borrowed iterator result lifetimes
-Date: Mon, 21 Dec 2026 12:02:59 -0500
-Message-ID: <20261221171316.1184659-864-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] crypto: atmel-ecc - add support for atecc608a
+Date: Mon, 21 Dec 2026 12:03:09 -0500
+Message-ID: <20261221171316.1184659-874-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,6 +68,7 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,735 +88,309 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+From: Thorsten Blum <blum@kernel.org>
 
-[ Upstream commit 2d7eaeb05ae265bd64270376e6a2c0d80244771f ]
+[ Upstream commit 9e06d371730b841ad8fe79ebfccf0def9470201f ]
 
-Exercise borrowed VMA results before and after iterator advancement
-and destruction, including NULL next, trusted fields, and a FILE
-dynptr that must be discarded before advancing. Keep positive controls
-for using the current element and discarding the dynptr first.
+The driver already supports the ATECC508A and ATECC608B and uses only
+commands shared by these devices.
 
-Use a test-module iterator returning current to verify the explicit
-independent-lifetime exception. Retain controls for RCU-protected
-results. Also check the generic trusted-field rule outside iterators:
-reading file->f_inode while holding an acquired file reference succeeds,
-but using the saved inode pointer after bpf_put_file() is rejected.
+Microchip documents the ATECC608B as a backwards-compatible, functional
+drop-in replacement for the ATECC608A, with the same device structure
+and command interface [1]. Therefore, add support for the ATECC608A.
 
-The annotated programs check verifier loading and diagnostics; they do
-not request runtime execution of the added programs.
+ATECC608A hardware was not available for testing.
 
-Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
-Signed-off-by: Alexei Starovoitov <ast@kernel.org>
-Reviewed-by: Amery Hung <ameryhung@gmail.com>
-Link: https://patch.msgid.link/20261024100647.2579244-3-xyx2021@mail.ustc.edu.cn
+Signed-off-by: Thorsten Blum <blum@kernel.org>
+Link: https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]
+Signed-off-by: Herbert Xu <herbert@gondor.apana.org.au>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I'm recommending YES. This is a selftest-only commit, but the kernel fix
-it tests is already in this 7.3.6 tree and its diff is identical to
-upstream. The test applies cleanly and only touches test code.
+Backport `9e06d371730b` to the checked-out **Linux v7.3.6** tree. The
+patch adds the two identifiers needed for an ATECC608A to match the
+existing driver. It applies cleanly, and a before-and-after build
+verified that it adds only the expected module aliases. The remaining
+uncertainty is whether probe and ECDH succeed on physical ATECC608A
+hardware.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-- **1.1 Subject.** Subsystem is `selftests/bpf:`, verb is "Test". It
-  adds verifier tests for how long a pointer returned by an open-coded
-  iterator stays valid.
-- **1.2 Tags.** SoB Xu Yunxiang (author) and Alexei Starovoitov (BPF
-  maintainer, applied it). Reviewed-by Amery Hung, who also suggested
-  the companion fix. Link to patch 2/2 of v8. There is no Fixes:,
-  Reported-by: or Cc: stable tag.
-- **1.3 Body.** The tests cover saved VMA iterator results, their
-  trusted fields (`vm_file`, `f_mode`) and FILE dynptrs used after
-  `next()` or `destroy()`. The verifier must reject these. The commit
-  also adds positive controls, a test-module iterator flagged
-  `KF_ITER_RET_INDEPENDENT`, and the non-iterator `file->f_inode` after
-  `bpf_put_file()` case. The tests only check that programs load or are
-  rejected; they don't run anything.
-- **1.4 Hidden fix?** No. This is test coverage for the fix in patch
-  1/2, upstream d09c2aa3109f5 ("bpf: Track borrowed iterator results by
-  default").
+| Step | Record: |
+|---|---|
+| 1.1 | Subsystem `crypto: atmel-ecc`. Action `add`. The stated intent
+is to recognize the ATECC608A in the existing ECC driver. |
+| 1.2 | The complete trailers are `Signed-off-by: Thorsten Blum
+<blum@kernel.org>`, `Link:
+https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-the-
+ATECC608A-to-the-ATECC608B-DS40002237A.pdf [1]`, and `Signed-off-by:
+Herbert Xu <herbert@gondor.apana.org.au>`. There are no `Fixes`,
+`Reported-by`, `Tested-by`, `Reviewed-by`, `Acked-by`, or `Cc` trailers.
+|
+| 1.3 | The author identifies a missing device match and cites the
+shared command interface. The message gives no affected kernel version,
+crash, or user report. It explicitly says ATECC608A hardware was
+unavailable for testing. [Original
+submission](https://lore.kernel.org/linux-
+crypto/20260830220151.21469-4-blum@kernel.org/) |
+| 1.4 | The subject describes the change accurately. Its standalone
+value is enabling a device ID, an express category in the local stable
+rules. [Stable rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:15) |
 
-Record: test-only commit, paired with a verifier lifetime fix that
-carries `Fixes: 4ac454682158`.
+### Phase 2 — Diff
 
-## Phase 2: Diff
+| Step | Record: |
+|---|---|
+| 2.1 | `drivers/crypto/atmel-ecc.c`, **+2/−0**. Two static tables
+change. No function changes. `atmel_ecc_remove()` appears only as diff
+context. |
+| 2.2 | The OF table gains `atmel,atecc608a`, and the I²C ID table gains
+`atecc608a`. Before the change, each table listed only the 508A and
+608B. Afterward, an A-only device description can match during normal
+driver binding. [Local match tables](/home/sasha/linux-
+cve/drivers/crypto/atmel-ecc.c:349) |
+| 2.3 | The mechanism is missing hardware identification. Neither new
+entry supplies model-specific data. Both lead to the existing probe and
+P-256 ECDH implementation. |
+| 2.4 | The change is surgical. Comparing generated aliases before and
+after confirmed that both existing models keep their aliases. The
+residual risk is hardware behavior on the newly matched model. |
 
-- **2.1 Inventory.** About 420 lines added and nothing removed, across
-  six files:
-  - `progs/iters_testmod.c`: 15 new BPF programs.
-  - `verifier_vfs_accept.c` and `verifier_vfs_reject.c`: one program
-    each.
-  - `bpf_testmod.c/.h` and `bpf_testmod_kfunc.h`: a 3-kfunc test
-    iterator `bpf_iter_testmod_current_*`.
-- **2.2 Flow.** Only test programs and the test kernel module change. No
-  production kernel code is touched.
-- **2.3 Category.** Regression tests for a fix to a BPF verifier memory-
-  safety bug: a pointer borrowed from an iterator could be used after
-  `next()` or `destroy()` released the VMA.
-- **2.4 Quality and risk.** There is no runtime risk to the kernel. The
-  only risk is a test failing, and that would happen only if the
-  verifier fix were missing or behaved differently.
+### Phase 3 — Git history
 
-## Phase 3: Git history
+| Step | Record: |
+|---|---|
+| 3.1 | Blame and release-boundary checks trace the original 508A driver
+and tables to `11105693fa05`, first released in v4.14. `b668edaf8dcc`
+added the 608B in v7.2. Later commits `8e4e40b0d03a` and `59f61b242400`
+explain the current table formatting. The missing 608A entry is a
+longstanding support gap. |
+| 3.2 | No `Fixes` target to follow. The related 608B commit is an
+ancestor of local `HEAD`. Its message records successful hardware
+binding, sanity checks, key generation, and shared-secret computation
+**on the 608B**. |
+| 3.3 | The recent file history includes ECDH error handling and
+cleanup. The submitted series has two patches. Its companion,
+`e619f9b99148`, changes only `Documentation/devicetree/bindings/trivial-
+devices.yaml`. |
+| 3.4 | The local `MAINTAINERS` file lists author Thorsten Blum as the
+Microchip ECC driver maintainer. He also authored the 608B enablement
+and subsequent changes to this driver. Herbert Xu is a listed Crypto API
+maintainer. [ECC maintainership](/home/sasha/linux-
+cve/MAINTAINERS:17733) · [Crypto API maintainership](/home/sasha/linux-
+cve/MAINTAINERS:6961) |
+| 3.5 | No runtime prerequisite is missing. The local driver blob,
+`075f38a67935`, is identical to the candidate’s parent. The companion
+schema entry documents the compatible for DT validation and is
+independent of driver compilation and matching. |
 
-- **3.1 Blame.** Not relevant for an additive test. The bug being tested
-  comes from 4ac454682158 (the task_vma iterator).
-- **3.2 Fixes: target.** The companion fix is the relevant commit. It is
-  in this tree as 7162658a12e0c (`[ Upstream commit d09c2aa3109f5 ]`),
-  confirmed with `git merge-base --is-ancestor`. Its +/- lines are
-  identical to upstream d09c2aa3109f5.
-- **3.3 Series.** The upstream series is d09c2aa3109f5 (1/2), then
-  2d7eaeb05ae26 (this commit, 2/2), then merge 00d2cdf1637e3 ("Merge
-  branch 'bpf-track-borrowed-iterator-result-lifetimes'").
-- **3.4 Author.** Author of the companion fix; the series was applied by
-  Alexei.
-- **3.5 Dependencies.** All present here:
-  - `KF_ITER_RET_INDEPENDENT` (include/linux/btf.h:84) and its
-    validation in btf.c.
-  - `bpf_dynptr_from_file` and `bpf_dynptr_file_discard`
-    (helpers.c:4737/4747).
-  - `bpf_kfunc_trusted_task_test` and `bpf_kfunc_trusted_vma_test` in
-    the test module.
-  - The expected verifier messages: "invalid mem access '%s'", "Leaking
-    reference id=", "Possibly NULL pointer passed to trusted".
+### Phase 4 — Mailing list and vendor evidence
 
-## Phase 4: Mailing list
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch 2/2 by exact patch ID. `b4 dig -a` found
+v1 only. Herbert Xu acknowledged applying the upstream series. An
+automated review raised a pre-existing removal-path concern. The diff
+confirms that the candidate does not modify that path. The retrieved
+thread contains no NAK or stable nomination. [Patch
+thread](https://lore.kernel.org/linux-
+crypto/20260830220151.21469-4-blum@kernel.org/) |
+| 4.2 | `b4 dig -w` confirmed that Herbert Xu, David S. Miller, DT
+maintainers, and the `linux-crypto`, `devicetree`, `linux-kernel`, and
+`linux-arm-kernel` lists were included. Conor Dooley’s acknowledgement
+applies specifically to the **binding** patch. [Binding
+acknowledgement](https://lore.kernel.org/all/20260831-irritably-
+bacteria-e3ddad58fd80@spud/) |
+| 4.3 | The linked document is a Microchip migration note. It confirms
+shared device structure, commands, and command modes. It also documents
+a 608A-specific erratum involving an **idle** device on a shared I²C bus
+at **300 kHz or below**. The driver sends **Sleep** after a successful
+transaction. No 608A test result or affected-user count appeared in the
+submission thread. [Microchip AN2237,
+§§1–2](https://ww1.microchip.com/downloads/en/Appnotes/Migrating-from-
+the-ATECC608A-to-the-ATECC608B-DS40002237A.pdf) · [Driver transaction
+path](/home/sasha/linux-cve/drivers/crypto/atmel-i2c.c:240) |
+| 4.4 | Patch 1/2 adds the 608A compatible to the schema. Patch 2/2 adds
+the runtime matches. The driver change can be backported independently.
+[Companion submission](https://lore.kernel.org/all/20260830220151.21469-
+3-blum@kernel.org/) |
+| 4.5 | Targeted stable-archive searches returned no matching 608A
+discussion. No stable-specific endorsement or objection was verified. |
 
-- `b4 dig -a` shows v6 (2026-09-27), then v7 (2026-10-22), then v8 0/2
-  (2026-10-24). The committed version is v8, the latest.
-- I didn't read the full thread or search the stable list for this patch
-  (UNVERIFIED). The Reviewed-by and maintainer SoB are in the commit
-  itself.
+### Phase 5 — Code semantics
 
-## Phase 5: Semantic analysis
+| Step | Record: |
+|---|---|
+| 5.1 | No functions are added or modified. The two changed objects are
+`atmel_ecc_dt_ids` and `atmel_ecc_id`. |
+| 5.2 | `atmel_ecc_driver` references them through `.of_match_table` and
+`.id_table`. The I²C core consults those tables in `i2c_device_match()`
+and dispatches a successful match through `i2c_device_probe()`. [Driver
+registration](/home/sasha/linux-cve/drivers/crypto/atmel-ecc.c:363) ·
+[I²C matching](/home/sasha/linux-cve/drivers/i2c/i2c-core-base.c:140) |
+| 5.3 | `atmel_ecc_probe()` calls `atmel_i2c_probe()`, which checks the
+adapter and reads the device configuration to verify the lock state. On
+success the ECC driver registers its existing `ecdh-nist-p256`
+implementation. The hardware paths use the existing GenKey and ECDH
+commands. [ECC probe](/home/sasha/linux-cve/drivers/crypto/atmel-
+ecc.c:293) · [Device sanity check](/home/sasha/linux-
+cve/drivers/crypto/atmel-i2c.c:318) |
+| 5.4 | The normal path is adapter enumeration → I²C client registration
+→ bus match → driver probe. Administrative client creation through I²C
+sysfs also reaches matching. Its `new_device` attribute is owner-write-
+only by default. No unprivileged action is required for firmware-
+enumerated hardware to encounter the missing match. [OF
+enumeration](/home/sasha/linux-cve/drivers/i2c/i2c-core-of.c:64) ·
+[Sysfs client creation](/home/sasha/linux-cve/drivers/i2c/i2c-core-
+base.c:1265) |
+| 5.5 | The 608B enablement used the same two-table change. The
+neighboring `atmel-sha204a` driver also uses paired OF and I²C tables. |
 
-- New kfuncs `bpf_iter_testmod_current_{new,next,destroy}` exist only in
-  `bpf_testmod.ko`. They are registered in
-  `bpf_testmod_common_kfunc_ids`, so test-module users are the only
-  callers.
-- The test programs exercise `process_iter_next_call` and the release
-  and invalidation paths changed by the companion fix (verifier.c around
-  line 7837).
-- These tests do not reach any user-triggerable production path.
+### Phase 6 — Applicability to the checkout
 
-## Phase 6: Local tree (v7.3.6)
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6**, commit `1a0388846138`.
+The Makefile independently reports `7.3.6`. Both local match tables lack
+the A identifier. |
+| 6.2 | **Clean apply.** `git apply --check --index` succeeded. Applying
+the patch to a temporary copy of the local driver produced blob
+`0904bb47fd0a`, exactly matching the upstream result. |
+| 6.3 | The local tables and path-limited history show no equivalent
+runtime match. The companion schema entry is also absent from this
+checkout. |
 
-- **6.1** The fix under test is present (7162658a12e0c), so the tests
-  are meaningful here.
-- **6.2** `git apply --check` on the upstream patch succeeds with only
-  line offsets: -11 in iters_testmod.c, -48 and -175 in bpf_testmod.c,
-  -6 in bpf_testmod_kfunc.h.
-- **6.3** No later upstream follow-ups reference d09c2aa3109f or
-  2d7eaeb05ae2 under kernel/bpf or the bpf selftests.
+### Phase 7 — Subsystem context
 
-## Phase 7: Subsystem
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by impact scope. This is the Microchip I²C ECC
+accelerator under `drivers/crypto`. `CONFIG_CRYPTO_DEV_ATMEL_ECC`
+depends on I²C and selects ECDH and the Atmel I²C helper. [Driver
+Kconfig](/home/sasha/linux-cve/drivers/crypto/Kconfig:468) |
+| 7.2 | The path-limited 20-commit logs show active maintenance in both
+`drivers/crypto` and this driver, including registration, error-
+handling, and ECDH fixes. |
 
-BPF selftests. The BPF verifier is security-critical and the selftests
-are actively developed.
+### Phase 8 — Impact and risk
 
-## Phase 8: Impact and risk
+| Step | Record: |
+|---|---|
+| 8.1 | The beneficiaries are systems with the driver enabled and an I²C
+ATECC608A identified by its own compatible or device name. |
+| 8.2 | The omission is deterministic. An A-only description misses both
+existing tables whenever matching runs. The trigger requires neither a
+race nor unusual load. Deployment frequency is unverified. |
+| 8.3 | **MEDIUM** for affected hardware. The missing match prevents the
+named device from reaching this driver’s probe and supplying its
+hardware ECDH implementation. The candidate makes no crash, corruption,
+or security-fix claim. |
+| 8.4 | The benefit is direct for those systems. Regression risk is low
+because the change adds exact IDs and preserves the existing aliases and
+command paths. Physical 608A operation remains the material testing gap.
+|
 
-- **8.1 Who is affected.** Only people running the BPF selftests (CI,
-  distributions, stable testers).
-- **8.2 Trigger.** None; this is test code.
-- **8.3 Benefit.** It gives regression coverage on this tree for a
-  verifier memory-safety fix that was just backported, and it checks
-  that the backport behaves like upstream.
-- **8.4 Risk/benefit.** Risk is close to zero (no production code).
-  Benefit is moderate: it validates a security-relevant backport. The
-  ratio favours backporting.
+### Phase 9 — Synthesis
 
-## Phase 9: Synthesis
+| Step | Record: |
+|---|---|
+| 9.1 | **For backporting:** both IDs are missing locally, the patch
+applies exactly, the aliases were verified, and Microchip documents
+command compatibility. **Against:** there is no physical 608A test, and
+the vendor documents a model-specific I²C erratum. **Unresolved:**
+actual probe and ECDH results on the A, including on boards subject to
+that erratum. |
+| 9.2 | The six stable criteria are assessed below. |
+| 9.3 | **Exception applies:** new device IDs in an existing driver. The
+local rules expressly allow this as an independent ground for inclusion.
+[Stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:15) |
+| 9.4 | The two-line match-table change qualifies for this checkout. The
+software test directly covers the changed behavior, and the hardware
+limitation remains explicit. |
 
-**For:**
-- It is the paired test for a fix already in this tree.
-- It applies cleanly.
-- It touches no production code.
-- Every dependency is present.
+| Stable criterion | Assessment |
+|---|---|
+| 1. Obviously correct and tested | **PASS for device matching.** The
+patched object compiled, and before-and-after alias tests distinguished
+the 608A correctly. Hardware probe and ECDH remain unverified. |
+| 2. Real user-facing bug or device ID | **PASS.** A correctly named
+device gains a match under the explicit device-ID rule. |
+| 3. Important crash, security, corruption, or deadlock fix | **FAIL.**
+The demonstrated impact is hardware availability. The device-ID
+exception applies independently. |
+| 4. Small and contained | **PASS.** One file, two insertions, no
+executable code changed. |
+| 5. No new feature or API beyond the allowed ID addition | **PASS.**
+The new entries select the existing driver and algorithm. |
+| 6. Applies to the local tree | **PASS.** The apply check succeeded and
+the patched file matched the upstream blob. |
 
-**Against:**
-- It is a selftest, not a fix on its own. Stable routinely takes
-  selftests that come with backported fixes, though.
+### Verification
 
-**Stable rules check:**
-1. Correct and tested: PASS (v8, reviewed, upstream).
-2. Real bug: PASS indirectly. It covers the verifier UAF-class bug fixed
-   in 7162658a12e0c.
-3. Important issue: PASS indirectly (verifier memory safety).
-4. Small and contained: PASS (test-only).
-5. No new user-facing features: PASS (the new kfuncs exist only in the
-   test module).
-6. Applies to this tree: PASS (`apply --check` clean).
-
-No exception category applies directly; this is a companion test for an
-applied fix.
-
-## Verification
-
-- [Phase 1] Parsed tags: SoB from author and Alexei Starovoitov,
-  Reviewed-by Amery Hung, Link to v8 patch 2/2.
-- [Phase 3] `git describe HEAD` gives v7.3.6.
-- [Phase 3] Companion fix found as 7162658a12e0c `[ Upstream commit
-  d09c2aa3109f5 ]` with `Fixes: 4ac454682158`. `git merge-base --is-
-  ancestor` confirms it is in HEAD, and its +/- lines are identical to
-  upstream.
-- [Phase 3] Upstream order is d09c2aa3109f5, then 2d7eaeb05ae26 (this
-  commit), then merge 00d2cdf1637e3.
-- [Phase 3] The prerequisite symbols listed under 3.5 exist in this
-  tree.
-- [Phase 4] `b4 dig -a` found v6, v7 and v8; v8 is the applied version.
-- [Phase 6] `git apply --check -v` on the upstream patch succeeds with
-  offsets only.
-- [Phase 6] The expected verifier messages exist in
-  kernel/bpf/verifier.c.
-- [Phase 6] No upstream follow-ups reference either commit under
-  kernel/bpf or the bpf selftests.
-- UNVERIFIED: I didn't build `bpf_testmod` or run `test_progs` against
-  this tree, and I didn't read the review thread or the stable list.
-
-This test-only companion to a BPF verifier fix already in v7.3.6 applies
-cleanly and gives regression coverage at essentially no risk.
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the complete commit body and trailers with `git
+  show`.
+- **Phase 2.** Inspected the patch, numstat, hunk context, local table
+  declarations, and driver registration. Confirmed two insertions and no
+  function changes.
+- **Phase 3.** Ran line-limited blame, path-limited file and author
+  histories, targeted commit searches, `git show` on the driver and 608B
+  introductions, release-boundary ancestry checks, and a `MAINTAINERS`
+  lookup. Compared the local and upstream preimage hashes.
+- **Phase 4.** Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read
+  all five messages in the retrieved mailbox and the vendor PDF. Direct
+  Lore HTML retrieval was blocked, but `b4` recovered the thread. The
+  stable-list 608A queries returned no-match responses. Archive coverage
+  beyond those searches is unverified.
+- **Phase 5.** Semcode was unavailable. Used source searches and
+  function-body inspection to trace enumeration, both matching paths,
+  probe, lock checks, crypto registration, command construction, and
+  Sleep. Checked the sysfs attribute mode and sibling driver tables.
+- **Phase 6.** Verified the tag, SHA, Makefile version, exact preimage,
+  clean indexed apply check, patched blob, and absence of an equivalent
+  local change.
+- **Phase 7.** Checked Kconfig, the driver Makefile, maintainership
+  entries, and the latest 20 path-limited history entries.
+- **Phase 8.** Compiled baseline and patched driver objects in temporary
+  directories against the prepared v7.3.6 tree. `modpost` generated
+  exactly one additional I²C alias and two OF alias forms. Matching
+  checks passed for the 608A, both existing IDs, and an unrelated
+  negative control. The checkout lacks `Module.symvers`, so this
+  verified object compilation and alias generation only. No module load
+  or hardware test was performed.
+- **Phase 9.** Compared those results with the checked-out stable rules,
+  including the explicit device-ID provision. The decision is limited to
+  v7.3.6.
 
 **YES**
 
- .../selftests/bpf/progs/iters_testmod.c       | 370 ++++++++++++++++++
- .../selftests/bpf/progs/verifier_vfs_accept.c |  17 +
- .../selftests/bpf/progs/verifier_vfs_reject.c |  19 +
- .../selftests/bpf/test_kmods/bpf_testmod.c    |  25 ++
- .../selftests/bpf/test_kmods/bpf_testmod.h    |   4 +
- .../bpf/test_kmods/bpf_testmod_kfunc.h        |   5 +
- 6 files changed, 440 insertions(+)
+ drivers/crypto/atmel-ecc.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/progs/iters_testmod.c b/tools/testing/selftests/bpf/progs/iters_testmod.c
-index 76012dbbdb413..0d2757132204f 100644
---- a/tools/testing/selftests/bpf/progs/iters_testmod.c
-+++ b/tools/testing/selftests/bpf/progs/iters_testmod.c
-@@ -8,6 +8,44 @@
+diff --git a/drivers/crypto/atmel-ecc.c b/drivers/crypto/atmel-ecc.c
+index 075f38a67935c..0904bb47fd0a9 100644
+--- a/drivers/crypto/atmel-ecc.c
++++ b/drivers/crypto/atmel-ecc.c
+@@ -348,6 +348,7 @@ static void atmel_ecc_remove(struct i2c_client *client)
  
- char _license[] SEC("license") = "GPL";
- 
-+struct bpf_iter_testmod_current {
-+	u64 __opaque;
-+};
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_independent_lifetime_after_next(const void *ctx)
-+{
-+	struct bpf_iter_testmod_current it;
-+	struct task_struct *task;
-+
-+	bpf_iter_testmod_current_new(&it);
-+	task = bpf_iter_testmod_current_next(&it);
-+	if (!task)
-+		goto out;
-+
-+	bpf_iter_testmod_current_next(&it);
-+	bpf_kfunc_trusted_task_test(task);
-+out:
-+	bpf_iter_testmod_current_destroy(&it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_independent_lifetime_after_destroy(const void *ctx)
-+{
-+	struct bpf_iter_testmod_current it;
-+	struct task_struct *task;
-+
-+	bpf_iter_testmod_current_new(&it);
-+	task = bpf_iter_testmod_current_next(&it);
-+	bpf_iter_testmod_current_destroy(&it);
-+	if (task)
-+		bpf_kfunc_trusted_task_test(task);
-+	return 0;
-+}
-+
- SEC("raw_tp/sys_enter")
- __success
- int iter_next_trusted(const void *ctx)
-@@ -28,6 +66,298 @@ int iter_next_trusted(const void *ctx)
- 	return 0;
- }
- 
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return vma_ptr->vm_start;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr, *next_vma_ptr;
-+	u64 vm_start;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!next_vma_ptr)
-+		goto out;
-+
-+	vm_start = vma_ptr->vm_start;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return vm_start;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_after_next_null(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr, *next_vma_ptr;
-+	u64 vm_start;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (next_vma_ptr)
-+		goto out;
-+
-+	vm_start = vma_ptr->vm_start;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return vm_start;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_field_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	if (file_ptr)
-+		return file_ptr->f_mode;
-+	return 0;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("invalid mem access 'scalar'")
-+int iter_next_trusted_field_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr, *next_vma_ptr;
-+	struct file *file_ptr;
-+	u32 mode;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!next_vma_ptr)
-+		goto out;
-+
-+	mode = file_ptr->f_mode;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return mode;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("Leaking reference id=")
-+int iter_next_file_dynptr_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct bpf_dynptr dynptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
-+	bpf_iter_task_vma_next(&vma_it);
-+	bpf_dynptr_file_discard(&dynptr);
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__failure __msg("Leaking reference id=")
-+int iter_next_file_dynptr_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct bpf_dynptr dynptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	bpf_dynptr_file_discard(&dynptr);
-+	return 0;
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_file_dynptr_discard_before_advance(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct bpf_dynptr dynptr;
-+	struct file *file_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	file_ptr = vma_ptr->vm_file;
-+	if (!file_ptr)
-+		goto out;
-+
-+	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
-+	bpf_dynptr_file_discard(&dynptr);
-+	bpf_iter_task_vma_next(&vma_it);
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_trusted_current_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (!vma_ptr)
-+		goto out;
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (vma_ptr)
-+		bpf_kfunc_trusted_vma_test(vma_ptr);
-+out:
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_trusted_rcu_field_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct mm_struct *mm_ptr;
-+	struct file *file_ptr = NULL;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (vma_ptr) {
-+		mm_ptr = vma_ptr->vm_mm;
-+		/* exe_file has RCU protection independent of the iterator. */
-+		if (mm_ptr)
-+			file_ptr = mm_ptr->exe_file;
-+	}
-+
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	if (file_ptr)
-+		return file_ptr->f_mode;
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_trusted_rcu_field_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task_vma vma_it;
-+	struct vm_area_struct *vma_ptr;
-+	struct mm_struct *mm_ptr;
-+	struct file *file_ptr = NULL;
-+	u32 mode = 0;
-+
-+	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
-+
-+	vma_ptr = bpf_iter_task_vma_next(&vma_it);
-+	if (vma_ptr) {
-+		mm_ptr = vma_ptr->vm_mm;
-+		if (mm_ptr)
-+			file_ptr = mm_ptr->exe_file;
-+	}
-+
-+	bpf_iter_task_vma_next(&vma_it);
-+	if (file_ptr)
-+		mode = file_ptr->f_mode;
-+	bpf_iter_task_vma_destroy(&vma_it);
-+	return mode;
-+}
-+
- SEC("raw_tp/sys_enter")
- __failure __msg("Possibly NULL pointer passed to trusted R1")
- int iter_next_trusted_or_null(const void *ctx)
-@@ -66,6 +396,46 @@ int iter_next_rcu(const void *ctx)
- 	return 0;
- }
- 
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_rcu_after_destroy(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task task_it;
-+	struct task_struct *task_ptr;
-+
-+	bpf_iter_task_new(&task_it, cur_task, 0);
-+
-+	task_ptr = bpf_iter_task_next(&task_it);
-+	bpf_iter_task_destroy(&task_it);
-+	if (!task_ptr)
-+		return 0;
-+
-+	bpf_kfunc_rcu_task_test(task_ptr);
-+	return 0;
-+}
-+
-+SEC("raw_tp/sys_enter")
-+__success
-+int iter_next_rcu_after_next(const void *ctx)
-+{
-+	struct task_struct *cur_task = bpf_get_current_task_btf();
-+	struct bpf_iter_task task_it;
-+	struct task_struct *task_ptr;
-+
-+	bpf_iter_task_new(&task_it, cur_task, 0);
-+
-+	task_ptr = bpf_iter_task_next(&task_it);
-+	if (!task_ptr)
-+		goto out;
-+
-+	bpf_iter_task_next(&task_it);
-+	bpf_kfunc_rcu_task_test(task_ptr);
-+out:
-+	bpf_iter_task_destroy(&task_it);
-+	return 0;
-+}
-+
- SEC("raw_tp/sys_enter")
- __failure __msg("Possibly NULL pointer passed to trusted R1")
- int iter_next_rcu_or_null(const void *ctx)
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-index 55398c04290a8..25f37a3dd7cfb 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
-@@ -11,6 +11,23 @@
- 
- static char buf[64];
- 
-+SEC("lsm.s/file_open")
-+__success
-+int BPF_PROG(inode_field_before_file_put)
-+{
-+	struct file *file;
-+	ino_t ino;
-+
-+	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
-+	if (!file)
-+		return 0;
-+
-+	ino = file->f_inode->i_ino;
-+	bpf_put_file(file);
-+	__sink(ino);
-+	return 0;
-+}
-+
- SEC("lsm.s/file_open")
- __success
- int BPF_PROG(get_task_exe_file_and_put_kfunc_from_current_sleepable)
-diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-index 8f0c45421f893..96be61b09a043 100644
---- a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-+++ b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
-@@ -12,6 +12,25 @@
- 
- static char buf[PATH_MAX];
- 
-+SEC("lsm.s/file_open")
-+__failure __msg("invalid mem access 'scalar'")
-+int BPF_PROG(inode_field_after_file_put)
-+{
-+	struct inode *inode;
-+	struct file *file;
-+	ino_t ino;
-+
-+	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
-+	if (!file)
-+		return 0;
-+
-+	inode = file->f_inode;
-+	bpf_put_file(file);
-+	ino = inode->i_ino;
-+	__sink(ino);
-+	return 0;
-+}
-+
- SEC("lsm.s/file_open")
- __failure __msg("Possibly NULL pointer passed to trusted R1")
- int BPF_PROG(get_task_exe_file_kfunc_null)
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-index d507ba37731b8..8f06af601b55a 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
-@@ -233,6 +233,27 @@ __bpf_kfunc void bpf_iter_testmod_seq_destroy(struct bpf_iter_testmod_seq *it)
- 	it->cnt = 0;
- }
- 
-+__bpf_kfunc int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it)
-+{
-+	it->remaining = 2;
-+	return 0;
-+}
-+
-+__bpf_kfunc struct task_struct *
-+bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it)
-+{
-+	if (!it->remaining)
-+		return NULL;
-+	it->remaining--;
-+	/* current remains alive independently of the iterator. */
-+	return current;
-+}
-+
-+__bpf_kfunc void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it)
-+{
-+	it->remaining = 0;
-+}
-+
- __bpf_kfunc void bpf_kfunc_common_test(void)
- {
- }
-@@ -841,6 +862,10 @@ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_new, KF_ITER_NEW)
- BTF_ID_FLAGS(func, bpf_iter_testmod_seq_next, KF_ITER_NEXT | KF_RET_NULL)
- BTF_ID_FLAGS(func, bpf_iter_testmod_seq_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, bpf_iter_testmod_seq_value)
-+BTF_ID_FLAGS(func, bpf_iter_testmod_current_new, KF_ITER_NEW)
-+BTF_ID_FLAGS(func, bpf_iter_testmod_current_next,
-+	     KF_ITER_NEXT | KF_RET_NULL | KF_ITER_RET_INDEPENDENT)
-+BTF_ID_FLAGS(func, bpf_iter_testmod_current_destroy, KF_ITER_DESTROY)
- BTF_ID_FLAGS(func, bpf_kfunc_common_test)
- BTF_ID_FLAGS(func, bpf_kfunc_arena_arg_test)
- BTF_ID_FLAGS(func, bpf_kfunc_arena_cap_test)
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-index 210b919290cc2..7a452e7cc6644 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
-@@ -31,6 +31,10 @@ struct bpf_iter_testmod_seq {
- 	int cnt;
+ static const struct of_device_id atmel_ecc_dt_ids[] = {
+ 	{ .compatible = "atmel,atecc508a", },
++	{ .compatible = "atmel,atecc608a", },
+ 	{ .compatible = "atmel,atecc608b", },
+ 	{ }
  };
+@@ -355,6 +356,7 @@ MODULE_DEVICE_TABLE(of, atmel_ecc_dt_ids);
  
-+struct bpf_iter_testmod_current {
-+	u64 remaining;
-+};
-+
- struct bpf_testmod_ops {
- 	int (*test_1)(void);
- 	void (*test_2)(int a, int b);
-diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-index 7d81070eefe7f..e1ebd7ae3e5ec 100644
---- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-+++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
-@@ -27,6 +27,11 @@ struct prog_test_ref_kfunc {
- #endif
- 
- struct bpf_iter_testmod_seq;
-+struct bpf_iter_testmod_current;
-+
-+int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it) __ksym;
-+struct task_struct *bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it) __ksym;
-+void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it) __ksym;
- 
- struct prog_test_pass1 {
- 	int x0;
+ static const struct i2c_device_id atmel_ecc_id[] = {
+ 	{ .name = "atecc508a" },
++	{ .name = "atecc608a" },
+ 	{ .name = "atecc608b" },
+ 	{ }
+ };
 -- 
 2.53.0
 
