@@ -2,86 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A81E606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:10:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D0F5606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:10:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yI+t40Y+;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7w+0qWA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ui76uM9L;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BkACftB1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=; b=yI+t40Y+Y5yaKe6KSiggxnAS0z
-	m3sgNqfnY7r0G3l3Bn1NiH1WnBLTLcKlY/9a4xeP9/Yar94QRqlVFSJLJ0Wn+RGheGyVrXDDYeKwh
-	P6vP8Hg2X8CRK31B1d7j+0o+NcFD0ik0H1Dg+dOeGZeXnPuNl/Y4Re8ElDGTXidkmvOq51jjo4abW
-	9xe3i/RQ8z3Y3eXQj/mFmWVQWiA14lDaulhUKHdPJcj/Hf5zvfO+xmUt3rPHQtphi+8pTYEReUacM
-	4Ws2Fn+cpX7Jum0PWX6jOyvB6hEdxS4lso6QvDo2AWLp74aZXrbH6Mz/LOeQmjkR0gFlJ2mOko0Ye
-	40J3nZDg==;
+	bh=CurxDGiWdGlL0Scl8tWuz5m/X8Hzq3mvraDwiJ45Qqc=; b=Ui76uM9LYZK0wjxM/dPpcaGGXG
+	G+ZhMpKccszexfcIMytXhcGP+u+C10vnxdMTZ1O92MmBubA7A2FzTEgXmdGaUG1POMyHmc1MYet/n
+	x5/TEc0W5WFgRaCxBDt1MyiwMuEVu2Ohc06f8AHtRbdKbqTUUAhRu3a3aLUxVr9OnpVXZVh/O2dNR
+	bp+FTTULlqAIZDi4hIv8rW60UT8cnYv7o7Ykzq1EU6RV0HcIkl424ev7gt4zLhEaeWF1SbhFRcpVe
+	uYzRPEiEkXDUPuYAQk5pcK7M/SefD7KJGweptW9ajL0C1AvHl87gPZXmOotKNM29GGXUxxMbmoYHA
+	PhDXb9BQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYTg-00000007QRX-0nUs;
+	id 1xfYTg-00000007QRN-0IF6;
 	Mon, 21 Dec 2026 08:10:40 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYTe-00000007QQL-1y7M;
+	id 1xfYTe-00000007QQJ-1itJ;
 	Mon, 21 Dec 2026 08:10:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2B81C4482A;
-	Mon, 21 Dec 2026 08:10:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E225942468;
+	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797840638;
-	b=ED/NxnugGNbeYP5V09bEUSOwiH7p9mYBdoI0Ka0etxQGLczCDqErvp2ZWaUlXQD+GYfR
-	 p0WW+WNFZiIlwPaLNHEq0z8skeJ5FxfjgIYnNqIro7nDSFB7KfmNSLVV1gv9QAKDaY6HV
-	 Q72spQXfCKYsYzYPJP1dcnWtJLY2guGxMWGv51Sd2ODoa59k87cOL9tyj0NRVE2/1tLRf
-	 tfofibw1qqT0+NNAYcWBfQfdt94nHmAFeE7APBAeaB20fRG+a6jSl8tI3iceoEpTutPxe
-	 hQcGP3E1UMeZ3vorE5RJEn/Fu3H9aUYgFt5T5NUBFOOwkx4PN9O7W/5fxOk7pwjPF3Q==
+	t=1797840637;
+	b=IZ80Y9WL9bQusLTtSaE4AKri6TcH1Tfmer0r9GI52syMadvPlOg1WySyI7bzx1RxqUlt
+	 7aarcPSgsc91GgwYdeo4PQ/nakNwyaEeDtKrrSpT1m5EyVSwNtai9xsrXWo6gVYkQYZcj
+	 wHu0cQ6z2jfNRnJL39PgBcVk6XXgeuyPcM6ulwqbS2e5iQ/CrBcSyMSVJvGuwvXyxtca2
+	 m7G0waY9bBPWmcc+cBOkTtzjlip8yZsuqbT4aoWzkooKcmzUiRIxphItd1Rfg7ui9vEUW
+	 RTaifyrteEz9zaHHPvGzeke30ahkm3ATgGYBkTtMQR/cIa7UQhuZ9fVsYXiBp9wiRVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797840638;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
-	b=XgUJNFKuUj9a2kyf04X9651kl37H6UDvExpdizK221Cy+lpRwRf+W/pP3RNXGGdxYGWV
-	 gkAqbucLEt50u2UiXRn0xL6599iOdMEi13B9TOq68IaYAk/Tu7s92odJFLz2qu33qRdz6
-	 rc8LzxwH73nI7XbwZD48jHBdqgpS7wAdKFe6Gpu++EO9unJiHulVkqZIaaakcJCNmfIlx
-	 owz1iCA7w2zfatTYtQF0nbbYvQKhfKxKcqwqf4wFuckCGHb1f1t0hPSN4jMqd5ruSSuH8
-	 20LVGNKLIt74J+n60gdUb7EM87kq7Hj6diVwTJ+ZiDi+nt1QKPe69rk4kzDvJG4tc5Q==
+	c=relaxed/relaxed; t=1797840637;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=CurxDGiWdGlL0Scl8tWuz5m/X8Hzq3mvraDwiJ45Qqc=;
+	b=ZIMwluWTvPrgrL8BC7CAoVwWQNZcQBqvlC0dTKKF6GR/wk2Uh9hrQyfwJqTxobvai5G4
+	 OHHArZwKKcFCchxEBXgMqhQXRaHPuL+HNOOsupeCiK9bCXOSTFGiQxXENQgXjYiwRCY0J
+	 kd7yquuMitmfwG/NQwiXnMBre3Ht6fmoDBt4W9bfSQNcXSZASf7v6wP+Im1wuzXbX43VS
+	 QBFNOdLUGQ/TkOPhxIXiEROBHr2axzKP1mg5Jz8OSHrW+xF+Gn6y6gPRbuwcT4uCFDEjB
+	 3DRjWea4tlTYPIupeQYvt4kvwyGAlTuixp/Em2SzMIb+L1jwE8iY/tB6otSxpxkHmog==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8C3A91F000E8;
+	by smtp.kernel.org (Postfix) with ESMTPS id 4E4A21F000D9;
 	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840638;
-	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=I7w+0qWAsFDkH9bfoam2/3VEIzYdBGFYKdNNoCcZRGDCT1eU6WjAz9wRouUm7G4Tk
-	 apKaE0Uy75crTXrQgi6kCH3xYcBxewhnC4jhvEAlMvxJjGpKGe2XmN3rGl2+N7MMqC
-	 80SZjXxQ7cbGitzg90LfGcgS3x24Y2QKiJsxSQOJ1ieV77V619J18ipQoE9NJHDu3L
-	 NsfQH1Bj/ahq2w0rOl/7f8zQoRSwsCnoB+jjffCWH9xWsLkAiWEbob7TRy1PZU5985
-	 qmKWA+SdqB5U65QR0K78fVxDQ/QcXG6VOWHCW6aAv4/zFqOhEEWpqJMO6xaD5S4GRT
-	 9r74WgnENIOAQ==
+	s=k20260515; t=1797840637;
+	bh=CurxDGiWdGlL0Scl8tWuz5m/X8Hzq3mvraDwiJ45Qqc=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BkACftB1L7sUCJ7mXMUUVCvTKGv60NwLUTItqwTxyEgBsDU08E5hqMikY3fNKRczP
+	 qARnc7Q3sBXTr7UyrRqY5DdE6XPGL2w2UGCVCI0JBPj8vGyavBwnPXufV6QGqJ4sMw
+	 g+Y6Pn5E5xcZlnZuOkiQm1yNO5gG0qGzjJW7cXPfrLrWTG3Itu1M8QV3KG870fca0E
+	 h7gdtvnddJayIvkWr8hzkBz9wHI/ekrL++HfWhA20wH2TW8yJbBSQnwjBpRFARKii2
+	 OOcg5QnDjSejRyTMQTVKaDLhYdX2ih51HLI9KxakDI19nW/PLjABD3nCmo2sHbYncG
+	 1EP3tcUJvSIJA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1E10A56069;
-	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id D6FE35606B;
+	Mon, 21 Dec 2026 08:10:36 +0000 (UTC)
 From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 08:10:26 +0000
-Subject: [PATCH 1/2] pinctrl: mediatek: common: fix MT8135 input-enable and
- schmitt bits
+Subject: [PATCH 0/2] pinctrl: mediatek: common: fix MT8135 pin
+ configuration
+Date: Mon, 21 Dec 2026 08:10:25 +0000
+Message-Id: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-mt8135-pinctrl-fixes-v1-1-054e384f8299@enser.io>
-References: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
-In-Reply-To: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOzQ7CIBCEX6Xh7MZCf6R9FeOh4CprlDYsmpqGd
+ xc0Hr/ZmdnZBGMgZDFWmwj4IqbZZ5C7Slg3+SsCnTMLVateKqnBtPCIWjYdLORtDHe40IoMh1b
+ qbqj1UPeNyOkl4PeQw8fTj/lpbmhjqSsOMzGCCZO3rkgF9x7XCP9fxeSI4xzeZV9K6QOH2nsIr
+ wAAAA==
+X-Change-ID: 20261218-b4-mt8135-pinctrl-fixes-741859089063
 To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
@@ -91,16 +95,15 @@ Cc: Akari Tsuyukusa <akkun11.open@gmail.com>,
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  Erik Peterson <emcp@enser.io>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840636; l=2304;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840636; l=1295;
  i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=b3pQ+ncLWRca9kaiYEL92Em8Dk/ievjRN3DOX1WjwEk=;
- b=vZ19Ij0qGsr0Y6SwtpGVR4/GJKMS3mj0wrC90od16DV6KOmrn5NI2em6tOzmn0PhgEZ2xOG/9
- FjOoP8mbjV+AYdj2mX/Xpz+IiBlLGdqaIUXTVTXL+eM0C3wLl3r2U9L
+ bh=QBLJW87qSUoTVZXSEiGjWfYbN/6lBsNsejCxQpmkTco=;
+ b=xfPBovFKMVg513E6Q1Zr8LIG0V8ntgumjgDj0yLVsKGOLa6tcQ/x7NIStu0ZoD4wkfkXwtjWY
+ /zeGRHVS2xCBYgZvdH/jxPvTdM6Qej/rMYyj3A37dvIyWWRt5+ni8Px
 X-Developer-Key: i=emcp@enser.io; a=ed25519;
  pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
 X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
 X-Original-From: Erik Peterson <emcp@enser.io>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,74 +115,45 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Reply-To: emcp@enser.io
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Erik Peterson <emcp@enser.io>
+These two patches fix pin configuration on MT8135. Patch 1 corrects the
+input-enable and schmitt writes, which changed the wrong bits. Patch 2
+uses the right syscon for the direction, output value and mode of pins 34
+to 148. No other SoC changes behaviour.
 
-mtk_pconf_set_ies_smt() has two bugs on its generic path. Only MT8135
-uses that path: the other SoCs set spec_ies_smt_set or do not support
-these settings.
+Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
+further MT8135 patches that are not posted yet. The kernel was started by
+kexec from the vendor 3.10 kernel; a cold boot was not tested. Without
+these patches the eMMC and the backlight controller do not work.
 
-1. The bit is derived from the register offset instead of the pin, so
-   every request changes bit 0 of the port register.
+Akari Tsuyukusa posted a refactor of the same syscon selection in January
+and later withdrew it [1]. These patches do not depend on it and only fix
+the existing code.
 
-2. The bit is written to the "set" or "clear" alias of the register. For
-   IES and SMT on MT8135 the "set" alias stores the value instead of
-   ORing it in, so each write clears the bits of the other pins.
+[1] https://lore.kernel.org/r/20260111092833.466263-1-akkun11.open@gmail.com
 
-Derive the bit from the pin, and read-modify-write the register.
-
-On an Amazon Fire HD 7 (2014), the eMMC pins request input-enable.
-Without this patch the inputs stay off and the card fails with "Card
-stuck being busy". With it, the eMMC works.
-
-Prepared with help from an AI coding assistant.
-
-Fixes: 9f940d8ecf92 ("pinctrl: mediatek: don't hardcode mode encoding in common code")
-Fixes: a6df410d420a ("pinctrl: mediatek: Add Pinctrl/GPIO driver for mt8135.")
-Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
- drivers/pinctrl/mediatek/pinctrl-mtk-common.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
+---
+Erik Peterson (2):
+      pinctrl: mediatek: common: fix MT8135 input-enable and schmitt bits
+      pinctrl: mediatek: common: use the first syscon for MT8135 GPIO and mode
 
-diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
-index 9b642d3a2be0..88bca5966ef7 100644
---- a/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
-+++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
-@@ -138,15 +138,16 @@ static int mtk_pconf_set_ies_smt(struct mtk_pinctrl *pctl, unsigned pin,
- 	else
- 		offset = pctl->devdata->smt_offset;
- 
--	bit = BIT(offset & pctl->devdata->mode_mask);
--
--	if (value)
--		reg_addr = SET_ADDR(mtk_get_port(pctl, pin) + offset, pctl);
--	else
--		reg_addr = CLR_ADDR(mtk_get_port(pctl, pin) + offset, pctl);
-+	bit = BIT(pin & pctl->devdata->mode_mask);
-+	reg_addr = mtk_get_port(pctl, pin) + offset;
- 
--	regmap_write(mtk_get_regmap(pctl, pin), reg_addr, bit);
--	return 0;
-+	/*
-+	 * Read-modify-write the register itself: on MT8135, the only SoC
-+	 * that takes this path, the IES/SMT +port_align "set" alias stores
-+	 * the written value instead of OR-ing it in.
-+	 */
-+	return regmap_update_bits(mtk_get_regmap(pctl, pin), reg_addr, bit,
-+				  value ? bit : 0);
- }
- 
- int mtk_pconf_spec_set_ies_smt_range(struct regmap *regmap,
+ drivers/pinctrl/mediatek/pinctrl-mtk-common.c | 33 ++++++++++++++-------------
+ 1 file changed, 17 insertions(+), 16 deletions(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261218-b4-mt8135-pinctrl-fixes-741859089063
 
--- 
-2.56.1
+Best regards,
+--  
+Erik Peterson <emcp@enser.io>
 
 
 
