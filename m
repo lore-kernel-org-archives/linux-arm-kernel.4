@@ -2,74 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA3D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 11:19:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AC96606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 11:20:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1HC057R5;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=Oubox8is
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z1OxPMkL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CjcPqdRu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/L+nIjg2pobH8Ps9cZLOu2wcsOxCB55Oq8HEiH4Kixw=; b=1HC057R5MnozoB
-	dJDFAbO7lzurR1TGXyJ5aNkuEIZBtbTcDN1d6lLqS4MUnT2lFsuKOgfiFUUKXPJDyE7BdIOlUmTJM
-	yefuiECbNispTPo6ejdb4dVay7XM/6PwwG2eiOreW2amQ37EHkMpfY3VAsuhqVPRjtAW2LKO48I0k
-	D58ga3ghL70cE/X9X2pr0BaXNUOCmHJ5d2NyyjSVlAplcJNVSEhWYUxW2SF1eZlnS4sp52iFEgZcU
-	yyABTU+hdDM3Kd1DwzPxT7Ex5O+oYf+7NAXGUS39nJETGosK1ZRljWBRBcEAjScFFfzqbG3UV3EGj
-	mzxmcpHuXKoL4EExL+Uw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=A5zbfz2GbEBTfIxwgTF1uZxRLsQJlAwMFvDqb2Tzt4o=; b=Z1OxPMkLNCOeLWAmUOJHWmNmmJ
+	K2kHxRZLGDtqvjvD9p4uBJ1ENI+7zb+/ZbJW4OB/11sOFCvOaqspYZwl5OOG0BxnPJbUsTf6RL7fx
+	seHMvn+AIskjJRD+nlVGCHzmeTAm3yJAmhINOq0SLXtxBvCsOXZBgSrvPc5aopSjH6i9atbxyK7B2
+	81b4/JZTp72pRboEpjleaoRO3X/ogBHkY2uTRYZgi6zZo/AwpSfL/MtPxiu3yzan0XqaUGuWEi4IX
+	AwRzgUsvSEAHnbq9c8+t4N0H05x5daXwltbDe5w/5Kc+ecYzDVrrbqYup6U16wiVSBz+SiyCSdWLk
+	YUTuAf9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbQ0-00000007oeT-2Dyw;
-	Mon, 21 Dec 2026 11:19:04 +0000
-Received: from bali.collaboradmins.com ([148.251.105.195])
+	id 1xfbQp-00000007one-2qxe;
+	Mon, 21 Dec 2026 11:19:55 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbPj-00000007oY4-3rfQ;
-	Mon, 21 Dec 2026 11:18:50 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797851925;
-	bh=5OUqATtSb5sGC4IOhc8ODpgQa2HfYWF/uVVJcH8qdmU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Oubox8isyHiox55aEphG53dC91zCuWeIPJJlkxmxm1NVwpNUcVlpRvotLf8lB7WMY
-	 rz6wPltczI/TjAHU2/G4l4jKaAK/mnRoCJkRxWVN6TazeB0ejoiTP29Ht4kh6XT36g
-	 2XoWadhQkBJG3WI+r+zjlIBc3MR6/p7fQDLCYYSugnJhHTUV/in3Temb6G/MJqIn+b
-	 +pewp0CFfUbpiY/K6mdm/z0vYadryBiHiAwHOAvYRUnWmyMhvflEN1N+byKA9mVwgP
-	 GUYLE0ejcfPQ1lsC1yMHyAw/gYRGKWr/kVzDxSTHz1J0BfexqN5fTDhUMxmbQ/9Kf7
-	 3IT2+Mdm38dXw==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 1B53217E0E6F;
-	Mon, 21 Dec 2026 12:18:45 +0100 (CET)
-Message-ID: <5a862955-f9a3-494f-ae3d-dc9f8f9d41da@collabora.com>
-Date: Mon, 21 Dec 2026 12:18:44 +0100
+	id 1xfbQo-00000007onW-2plE
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 11:19:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C3BBA61405;
+	Mon, 21 Dec 2026 11:19:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EB691F000D9;
+	Mon, 21 Dec 2026 11:19:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797851993;
+	bh=A5zbfz2GbEBTfIxwgTF1uZxRLsQJlAwMFvDqb2Tzt4o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CjcPqdRu+aCzBf5GBY2S0St9c52K6TDO5qTVLHg5y/1bcpggM8Z5Z2iMFlJ+kOFpJ
+	 4Z89OQGyRl9v6BPrdyRlIxOEMpIfgcxuCZQHEeJmNae5imhfhf5H1MvTl+jxv6/X8J
+	 cEio9dq3aEGuIx/icM2Zdm4FkoUAoBxuJQgtL4q9Z2iKXT//yELhyb4E6JQmqUcKNF
+	 P2A/N+kUsjdqQgqZfTRtEY6fIpvsBldiLSwcAoTTlqBMfu2WZojXC4AMuEbRDHVTch
+	 2Nuz3JXqtORW9J2qM2yzkd6jW1mdt8PwLEQChA3FA16Q3IKTN9JBn5s4mDdfC6M/wr
+	 IALyGakvzOIog==
+Date: Mon, 21 Dec 2026 11:19:46 +0000
+From: Will Deacon <will@kernel.org>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, mark.rutland@arm.com, kees@kernel.org,
+	shuah@kernel.org, maz@kernel.org, thomas.weissschuh@linutronix.de,
+	ebiggers@kernel.org, tglx@kernel.org, kmal@cock.li,
+	yeoreum.yun@arm.com, linusw@kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 0/2] arm64: Add support for Syscall User Dispatch
+Message-ID: <aykLUq5PNfLitGn2@willie-the-truck>
+References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] iio: adc: mt6577_auxadc: modernize driver, add efuse
- calibration and mt6768
-To: rva333@protonmail.com, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Matthias Brugger
- <matthias.bgg@gmail.com>, Zhiyong Tao <zhiyong.tao@mediatek.com>
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_031848_140121_E506A9D8 
-X-CRM114-Status: GOOD (  13.10  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221070607.1793569-1-ruanjinjie@huawei.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,50 +71,26 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/19/26 16:04, Roman Vivchar via B4 Relay wrote:
-> This patch series refactors mt6577 auxadc driver to use modern kernel
-> APIs like devm_* and guard(). It also adds calibration for mt6765-compatible
-> AuxADCs for better results. While thermal driver already has calibration,
-> it applies only to SoC-wide thermal. MediaTek boards routinely have
-> external board NTCs connected to this ADC. This change helps to provide
-> better thermal reporting on such boards.
-> 
-> Tested on Xiaomi Redmi Note 9 and Realme C3.
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+On Mon, Dec 21, 2026 at 03:06:05PM +0800, Jinjie Ruan wrote:
+> Syscall User Dispatch (SUD) redirects syscalls issued outside a
+> userspace-specified address range to a signal handler.  Returning from a
+> signal while SUD is active executes the sigreturn syscall from the signal
+> trampoline, which must not be dispatched; with a locked selector this
+> recurses infinitely into the handler.
 
-The entire series is
+... but why? This thing is basically a rootkit in a trenchcoat. Why do
+we want it on arm64? The original motivation for x86 was, I believe,
+related to running Windows games but we've already got enough craziness
+kicking around for that (e.g. broken emulation of split lock atomics)
+and so I don't think we should be adding more crap like this for a
+use-case that I frankly couldn't care less about.
 
-Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-
-Thanks!
-
-> ---
-> Ben Grisdale (2):
->        dt-bindings: iio: adc: mediatek,mt2701-auxadc: Add support for calibration
->        iio: adc: mt6577_auxadc: Add efuse calibration support
-> 
-> Roman Vivchar (2):
->        dt-bindings: iio: adc: mediatek,mt2701-auxadc: add mt6768
->        iio: adc: mt6577_auxadc: convert driver to modern APIs
-> 
->   .../bindings/iio/adc/mediatek,mt2701-auxadc.yaml   |  22 ++++-
->   drivers/iio/adc/mt6577_auxadc.c                    | 110 +++++++++++++++------
->   2 files changed, 103 insertions(+), 29 deletions(-)
-> ---
-> base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-> change-id: 20261217-6768-adc-fe52a201a959
-> 
-> Best regards,
-> --
-> Roman Vivchar <rva333@protonmail.com>
-
+Will
 
