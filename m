@@ -2,101 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADE2606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 01:22:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC39606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 01:27:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mfa84Bk4;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KkQ9GKbA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hC38pDv6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UfdP1161
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OXqY7UQeeJ4LLmcIYq/rTm0AHF+GTuv/TD3USA71Ubw=; b=mfa84Bk4r3KAr6
-	d5/oU43DrMYfJE8WAVh/6FUGbCbdWhDzqoMuvx1XiULm1N2EKhpvBbAw9Eswh4SVKigCFadLfIWRt
-	7hD/ipvrLG5FnoM1OIXU8U2BqK0KLYZ8DQNPiBCyxRgno+RpHCC9SxAtKf1LDw9qEdkMKjKsXvHul
-	NA3ndnDTFc3smXvNqSLOkrveipiKSY65TkjFC+a7AueDKWMYmG3f/5hMSsSyoBOT5NOq/EyViFkGM
-	ElIiSEh5whNozRU6OZ1Ir1O56UtTGaUvdT6WZyj6uX5Aj+2oLjg6AOVKvtp4t73uzXGtKwFLhkTU4
-	+chN27CBKZLr55cdSVBw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=gwUDMtehDZ0p1Cl302gELDMcyYVn+58s5KeoYnMTfeQ=; b=hC38pDv6W/xpu7AJXrAgFwAuTK
+	UfPACmNWyXclwwMnQMGGPl+DDqTaFR+0gky8vFiBJm++EHBDfkb4Mq65rgvDP9PiWar8lQnV8r4sF
+	KerBfejeblWEqsDLBchoT+fr1gdgYKlfheRyWgk7U4ausYVDBs2z0WwNhGvOTJE05ykOuWgmGoN7h
+	6PLNI/D7dzaF+WVUWoAMu86kQbnj0St3L4F3w5S+Hi4dZGM7a/CoA3ZWYxbwA/AsGln5QSLn7HgOo
+	FM1g9hLhHygsIDJbnVQHI7GK0g21F6qHOkgQYRnBGOXgwG7b1z9ggWQmrX4zoe/TxHNqrqLfvuTdd
+	CCkWMOTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfS6W-000000071kB-2Jjv;
-	Mon, 21 Dec 2026 01:22:20 +0000
-Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731])
+	id 1xfRNE-00000006z3p-18RK;
+	Mon, 21 Dec 2026 00:35:32 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfS6N-000000071gr-2EJe
+	id 1xfRMs-00000006ytN-31gm
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 01:22:12 +0000
-Received: by mail-qk1-x731.google.com with SMTP id af79cd13be357-94c91e29ebaso519557585a.0
-        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 17:22:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797816130; x=1798420930; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=OXqY7UQeeJ4LLmcIYq/rTm0AHF+GTuv/TD3USA71Ubw=;
-        b=KkQ9GKbAWih51NCe1jmthnQfEv72p7wX2UzT2sHWmKmnS53i5uOM8UVRUgDtyQCxyP
-         +giI7QOIcCxmA4XupQpYWCmL/t+GYEBVkVr/TLQlhhKbLTm3r9pgwfUEvYkOdOZ+gZDT
-         IijexdMjorePGdyZUMwXcjqcsE65ZxMgwIwmGdNVYJr/WBkZVGYKOqGy10H+M5H8ax0a
-         w9M8b/q5k4/toyNZ8L7Qio3ZgiOHKXKikQoRvvdF7tTjdlMxL0DpnYMZi+kPAuJTP01Z
-         TkNibNyYtpjRpNbFYBINUyxd1Hewx0/F2XjoVmVaxtcAzpQoJH3EpLCpM59L36/hb22B
-         7XRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797816130; x=1798420930;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OXqY7UQeeJ4LLmcIYq/rTm0AHF+GTuv/TD3USA71Ubw=;
-        b=vZRyvpi925zV01yb8BlBJEEHybFG4PmT4qLYtGVsU1HTWWN5BL2135mXwafGlBwbLv
-         38aF4rKNYjcOlNyMvab0dmaVVSSCiKvTyL9g79YQ1L5v1gMlmJeZWKN3DT3HPCxmU9Tn
-         mnsT4gjNobuSjFDEQlceGO39lbJZRUBzert8FBFthHjw00MRpKt2lQtaSp7MAeOeuk5E
-         DfKXER4jPWCga7JuTd6/38HnL/WCAtu77U0ddCPDeEsZH8pApczNkM4T0+COs7vpk0ct
-         J7yNUk2irJp0akmtS+G2BM4ng8U5vG/TbcP/0Z1Iv+fY09NW5hQQOxIi33PHhCVyRkd7
-         nKMQ==
-X-Forwarded-Encrypted: i=1; AL+hErFP9XwkDHRsrwCgWQoyJg7V9dgdj1XUE/y+ulKgIKEkP3rXvoxD55zZb60eSqEqoN6IHv5nVP2w0rD8N5wtLvqP@lists.infradead.org
-X-Gm-Message-State: AB4q+uFUvjkvHsqwbsjH7D14eSLjKsWRP8yMiv0KSAAYJX0yy6EdYFI/
-	nCUbGs2aLJbrReI5OYpXRJQnQoF+zk7fyegn5tY7nsd2E8tYgKO1d0uW
-X-Gm-Gg: AZFdTZcT1xC83UykcBJdTz7jVIaJOG80wESVSpSA3CqBZZf6C4o6i69a2syCwAmm3Y6
-	qTsSqklclZ44QF7aHTkDV6YEXnCFyboT1sb3FtTvi4OMUkFcHB5LK2FmngZkzYiTd+HMGTShcpu
-	oZwz0nnCN68hQuNnjhRm0n8VIBFhYya8QZeTzb7xxpJCdLzZNJ4jpARLMr3oOcM/qIndKWROkIz
-	MjHwiz/0FtVHI4effqoUiNkDgkygWJVQIicE+ZhzBMYtP3FH5Y+wsSlgsHVm2dFeq4HgMQqF3Px
-	vQIEH6rZwY4wUBU/Rmk/QxngRZ5amfJCuDxYrJTgd/AEXr7aD62jNd7S1pC6sqG4RbclKLuUPp/
-	X/7vJP9pzfE8w9sUy8or2QLwRkDh0FdpFSInfE/HDbxUFmPWiRSCYLMrLBTu0L+C/38rrlMLqqV
-	XjwOqepH04w9hj7lsnMmHkOgWIxZg7uV4ly/tTNcPxEKKB7CgEux7CxPg/aPpYw5NMTFDaAkZJh
-	nEm/AV0BJJCG0jm8cao/3pVy3ozihJWdxDGFn9Hx3M5YxBbZeDNaa1cmInaQdFTaYHM8wt9/wH9
-	xA7RI8M/gbwaIZC+r4d8114rXg7Md1y4d74wWY7K2TLxvTcN3QzZhrjr1SkFFHrHkiVQwPfVT76
-	7vF/1PqBhKxNgJ6vgn1oUgGpMu70lcQ==
-X-Received: by 2002:a05:620a:40c6:b0:93f:11ee:ba5f with SMTP id af79cd13be357-9520c326267mr1086407685a.79.1797816130108;
-        Sun, 20 Dec 2026 17:22:10 -0800 (PST)
-Received: from LAPTOP-DPAKMOI4.it.purdue.edu (pal-210-106-74.itap.purdue.edu. [128.210.106.74])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-9529c19192dsm334571285a.33.2026.12.20.17.22.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 17:22:09 -0800 (PST)
-From: Yifei Gao <gyf161023@gmail.com>
-To: Hugues Fruchet <hugues.fruchet@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: linux-media@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	Yifei Gao <gyf161023@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 2/2] media: stm32: dcmi: take dcmi->lock in dcmi_graph_notify_complete()
-Date: Mon, 21 Dec 2026 01:21:56 +0000
-Message-ID: <20261221012201.22580-3-gyf161023@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221012201.22580-1-gyf161023@gmail.com>
-References: <20261221012201.22580-1-gyf161023@gmail.com>
+	Mon, 21 Dec 2026 00:35:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 01E2F60DEB;
+	Mon, 21 Dec 2026 00:35:10 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797813309;
+	b=XMLrzJENubkrgT1vormOxojZLlhVTLoLaPAkI5fLqD/vznG6ToOm1G5GT0diYAKY4s4K
+	 ceHrb/dPdvEICJZqsxeEJShEmHATnJrTrAwnLXPJcsGwsrIS3OQuLOaLiFaDRlHVWi4yX
+	 Iw4ELVWSaenV4A+5Ij49Q+2przDwVvWQujoXn5bDVVqWYjPzkPMBdzze/NXOWjBHa59vQ
+	 bxeMO6aeGmi/n0SKY/ngWZXsAttL19U1wNZEiCRC3ccu1bFsBXU3U817PH14x8174zXta
+	 u7n3xnNJXeyjHAccBRV6Hbo8fIrINgSJw+2q2hKEV/maAid+MPX70dxLBZUxvYH9R+A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797813309;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=gwUDMtehDZ0p1Cl302gELDMcyYVn+58s5KeoYnMTfeQ=;
+	b=JFSqjTQY/eyc/i5+4PBJcSykzxCwPAuDijvkKcvW5j1D8Qg/LDZDB7yDA/UChY6PoZwc
+	 WAoN7l2GVIGzwQm62FchZf6w/eLlD9XE5Iqo+vPlJVg5xWIjq7M+4A+ksv5FOgN6D2O9O
+	 OQT929THNm7fE6Z+aPx36tjO3Q/lxtwXdFrNkUONzpjI6K7pyXptmc+ZkuZ5Jqn21/kth
+	 Hr8GfQPBVxCXW0Aomws+F70gYpPz5NduR/IQ9hLaBRh03fqpgpMtBlia8/+ggOrZ8GZ4L
+	 b3dF/ZM7f48w1IHJnGmVGwSeAcu05RDt2hkblXuKSuOXY8eZG5Jt9i3LaM87/yXjVPQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3601E1F01834;
+	Mon, 21 Dec 2026 00:35:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797813309;
+	bh=gwUDMtehDZ0p1Cl302gELDMcyYVn+58s5KeoYnMTfeQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=UfdP116158YuKQ7/PJk2JeciD852mgKGwAP552IhQ1wQraOfKHkeXNdEUJRLctfHp
+	 xfU1mbITf6D/vSH/wzBmjKMXl+rzoHO3+ybWCX8rrGrt8WcjGMXFGt9KR7NBtKXNlv
+	 lVs1APdXwLZRhA1A7ezteHuG+5Wgg9QZpa+pOC7DcHuDzwxld2Gz6vWNwMhnB48tHN
+	 hkQQUpU575NDp3S4KQbNUohGKwn0tlBDJO771iR0d52ewCkV8pIWnfL8eT+L/HwVyS
+	 W5O+6Z+XcOwfOfTYSSYGT7djSH3EV8aHZWbGhbcqwTj/raQ0iXkcJfYG9XM4AZ1wo6
+	 8vCkOo0YQteiQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E7A3455E71;
+	Mon, 21 Dec 2026 00:35:06 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 00:35:07 +0000
+Subject: [PATCH v3 2/4] clk: samsung: Handle unprogrammed PLL35xx
+ predividers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_172211_581528_E55BB0AB 
-X-CRM114-Status: GOOD (  15.61  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-clk-exynos7-fsys0-hsic-v3-2-6e9545fa24b4@gmail.com>
+References: <20261221-clk-exynos7-fsys0-hsic-v3-0-6e9545fa24b4@gmail.com>
+In-Reply-To: <20261221-clk-exynos7-fsys0-hsic-v3-0-6e9545fa24b4@gmail.com>
+To: krzk@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, 
+ cw00.choi@samsung.com, robh@kernel.org, s.nawrocki@samsung.com, 
+ sboyd@kernel.org, conor+dt@kernel.org, peter.griffin@linaro.org
+Cc: linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com, linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813305; l=2034;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=Z6V92k3Tf5gesKtnpokf54rCAHwe1ujxRkLSWzwiulQ=;
+ b=uhb7+6EzKNetqMQKmDFnj8fGc/5zSwCOPOBlw2cZwDHNGWhAEt1lGNTUDLNM3Oi+mivAsiMf8
+ 2mbz5IxeDXrBmIGXYAypINvJDfJS8emDGKzHLqF6LJRw+4z60rJsB4R
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,132 +110,76 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jiangtianyou189@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The video node is registered in dcmi_probe(), but the source subdev and
-the format state are set up later in dcmi_graph_notify_complete()
-without dcmi->lock. An open() or ioctl that runs in between can
-dereference a NULL dcmi->sd_formats, since dcmi_formats_init() sets
-num_of_sd_formats first, and dcmi_set_default_fmt() can overwrite a
-format that S_FMT has just applied.
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Hold dcmi->lock while the source and format state are set up, and read
-dcmi->source in dcmi_open() only after taking the lock.
+Firmware may leave an unused PLL, such as the Exynos7420 HSIC PLL,
+with a zero predivider. The initial rate calculation would divide
+by zero. Enabling this PLL before programming a rate cannot yield
+a valid clock either.
 
-Found by static analysis.
+Report zero until the predivider has been programmed and reject
+enable requests in this state. Keep the field check in the 35xx
+operations since other PLL layouts share the enable helper.
 
-Fixes: 34f8d704a32a ("media: stm32-dcmi: add media controller support")
-Cc: stable@vger.kernel.org
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Yifei Gao <gyf161023@gmail.com>
+Fixes: 1c4c5fe0b787 ("clk: samsung: add pll clock registration helper functions")
+Fixes: 96a8d7536f2b ("clk: samsung: Add enable/disable support for PLL35XX clocks")
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-Compile-tested only.
+ drivers/clk/samsung/clk-pll.c | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
- drivers/media/platform/st/stm32/stm32-dcmi.c | 33 +++++++++++++-------
- 1 file changed, 22 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/media/platform/st/stm32/stm32-dcmi.c b/drivers/media/platform/st/stm32/stm32-dcmi.c
-index 72a9170e9..2c7d30250 100644
---- a/drivers/media/platform/st/stm32/stm32-dcmi.c
-+++ b/drivers/media/platform/st/stm32/stm32-dcmi.c
-@@ -1527,12 +1527,14 @@ MODULE_DEVICE_TABLE(of, stm32_dcmi_of_match);
- static int dcmi_open(struct file *file)
- {
- 	struct stm32_dcmi *dcmi = video_drvdata(file);
--	struct v4l2_subdev *sd = dcmi->source;
-+	struct v4l2_subdev *sd;
- 	int ret;
+diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
+index 286eec1..68e01df 100644
+--- a/drivers/clk/samsung/clk-pll.c
++++ b/drivers/clk/samsung/clk-pll.c
+@@ -228,6 +228,10 @@ static unsigned long samsung_pll35xx_recalc_rate(struct clk_hw *hw,
+ 	pdiv = (pll_con >> PLL35XX_PDIV_SHIFT) & PLL35XX_PDIV_MASK;
+ 	sdiv = (pll_con >> PLL35XX_SDIV_SHIFT) & PLL35XX_SDIV_MASK;
  
- 	if (mutex_lock_interruptible(&dcmi->lock))
- 		return -ERESTARTSYS;
- 
-+	sd = dcmi->source;
++	/* A powered-down PLL may not have been programmed yet. */
++	if (!pdiv)
++		return 0;
 +
- 	ret = v4l2_fh_open(file);
- 	if (ret < 0)
- 		goto unlock;
-@@ -1845,6 +1847,7 @@ static int dcmi_framesizes_init(struct stm32_dcmi *dcmi)
- static int dcmi_graph_notify_complete(struct v4l2_async_notifier *notifier)
- {
- 	struct stm32_dcmi *dcmi = notifier_to_dcmi(notifier);
-+	struct v4l2_subdev *source;
- 	int ret;
+ 	fvco *= mdiv;
+ 	do_div(fvco, (pdiv << sdiv));
  
- 	/*
-@@ -1852,47 +1855,55 @@ static int dcmi_graph_notify_complete(struct v4l2_async_notifier *notifier)
- 	 * we search for the source subdevice
- 	 * in order to expose it through V4L2 interface
- 	 */
--	dcmi->source = media_entity_to_v4l2_subdev(dcmi_find_source(dcmi));
--	if (!dcmi->source) {
-+	source = media_entity_to_v4l2_subdev(dcmi_find_source(dcmi));
-+	if (!source) {
- 		dev_err(dcmi->dev, "Source subdevice not found\n");
- 		return -ENODEV;
- 	}
- 
-+	/*
-+	 * The video device is already registered, so serialize the format
-+	 * setup below against open() and the ioctls.
-+	 */
-+	mutex_lock(&dcmi->lock);
-+
-+	dcmi->source = source;
-+
- 	dcmi->vdev->ctrl_handler = dcmi->source->ctrl_handler;
- 
- 	ret = dcmi_formats_init(dcmi);
- 	if (ret) {
- 		dev_err(dcmi->dev, "No supported mediabus format found\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = dcmi_framesizes_init(dcmi);
- 	if (ret) {
- 		dev_err(dcmi->dev, "Could not initialize framesizes\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = dcmi_get_sensor_bounds(dcmi, &dcmi->sd_bounds);
- 	if (ret) {
- 		dev_err(dcmi->dev, "Could not get sensor bounds\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = dcmi_set_default_fmt(dcmi);
- 	if (ret) {
- 		dev_err(dcmi->dev, "Could not set default format\n");
--		return ret;
-+		goto unlock;
- 	}
- 
- 	ret = devm_request_threaded_irq(dcmi->dev, dcmi->irq, dcmi_irq_callback,
- 					dcmi_irq_thread, IRQF_ONESHOT,
- 					dev_name(dcmi->dev), dcmi);
--	if (ret) {
-+	if (ret)
- 		dev_err(dcmi->dev, "Unable to request irq %d\n", dcmi->irq);
--		return ret;
--	}
- 
--	return 0;
-+unlock:
-+	mutex_unlock(&dcmi->lock);
-+	return ret;
+@@ -304,11 +308,22 @@ static int samsung_pll35xx_set_rate(struct clk_hw *hw, unsigned long drate,
+ 	return 0;
  }
  
- static void dcmi_graph_notify_unbind(struct v4l2_async_notifier *notifier,
++static int samsung_pll35xx_enable(struct clk_hw *hw)
++{
++	struct samsung_clk_pll *pll = to_clk_pll(hw);
++	u32 val = readl_relaxed(pll->con_reg);
++
++	if (!((val >> PLL35XX_PDIV_SHIFT) & PLL35XX_PDIV_MASK))
++		return -EINVAL;
++
++	return samsung_pll3xxx_enable(hw);
++}
++
+ static const struct clk_ops samsung_pll35xx_clk_ops = {
+ 	.recalc_rate = samsung_pll35xx_recalc_rate,
+ 	.determine_rate = samsung_pll_determine_rate,
+ 	.set_rate = samsung_pll35xx_set_rate,
+-	.enable = samsung_pll3xxx_enable,
++	.enable = samsung_pll35xx_enable,
+ 	.disable = samsung_pll3xxx_disable,
+ };
+ 
+
 -- 
-2.34.1
+2.56.1
+
 
 
