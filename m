@@ -2,75 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02AF860EE54C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91ED56078BF6
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pJUBkK9T;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Idx4FIq5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qUMyLLip;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h407QMNt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wfKpu7yPkKEjxlBOePtapw1jK9Zjb4tc8x4zfC59Mt0=; b=pJUBkK9TUvCkac
-	iN5njPvB2sBpQVNYL+uEzgOgKdcTellqZYiPNLz9qOnID/CuNUzROo6aFlwy8cELUDdpXs9jDnZXR
-	Pe3SuP67X3uNhA9qAdx6Om0SLC2DFfgdNFM54TBKQWcbiDJiFfuIQqnPxt9H9WAfZNudTe4jIHN6B
-	72KM5STTlgt3EWshfkr4W0bUv/Qb1Z+kqglUbB3A/kPaWgW1mTMzAIYis8hHN7hjjrr6jlIRjnskY
-	RtIoGnC8YVD9IUR02gWiW+ufLESarzi4/r2y4ohBVpVaBZUGUcYXZrgj06n/4JcSRTiLnc91H8zqc
-	Dmqa0/mwb1H3dcQSbdGQ==;
+	List-Owner; bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=; b=qUMyLLipzsGwwN
+	7hQDk908sOis1WOLKiM9S9tjpMin7iCsBZCCiAvgitNOaVh0YBZoyh4johu0fKjR4DJNMq+3qiCSE
+	eiuCd2NQtdX6u0Rz73WArTMwUzrFCG5i9pVSXPZPcE13IakkSpxu4LdS0WF6179yeFoatOZxSWnwr
+	G+vNtCBbbcAX36tVqPi8Hq4+Int4G8k3VFzn9Si1OkLYKbp0dV6civP+WjzfYrvhvRQCOq9XSix1a
+	ufEzUQcWr40QOGPCPqv1+YP1tskDgQFtmjcuzLQPi4C/tr/OlxkPA7kF/uJcIC9mWKNgN0pegK58z
+	7YUSnhBi1BdKBSGUkKHg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhCE-00000008ige-2Zxa;
-	Mon, 21 Dec 2026 17:29:14 +0000
+	id 1xfhCb-00000008ipi-0I5e;
+	Mon, 21 Dec 2026 17:29:37 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhC7-00000008idY-2W4z
+	id 1xfhCZ-00000008ipE-419A
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:29:07 +0000
+	Mon, 21 Dec 2026 17:29:36 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 064A943A94;
-	Mon, 21 Dec 2026 17:29:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 633DE1F000DE;
-	Mon, 21 Dec 2026 17:29:05 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id AA41743418;
+	Mon, 21 Dec 2026 17:29:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2C01F000D9;
+	Mon, 21 Dec 2026 17:29:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874146;
-	bh=wfKpu7yPkKEjxlBOePtapw1jK9Zjb4tc8x4zfC59Mt0=;
+	s=k20260515; t=1797874175;
+	bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Idx4FIq5RLLwTHn06OZs4/Tv41/uhrSbbToQ2c0OFXMQ/tu4ZMb/z3pzKsjn7Hx7q
-	 7hQP7R43R4Wwc1sT/CadY7BsHh2BTGQmOpdwMmT6fI8WGcXGD+ZJdYioFdoNHGvDeK
-	 OaaBmarc9Ylecw1Kt8JkR7L10MxC9Hkporimyy/I8xJ4YL48e0jppkPWHZWHDmnmf9
-	 7ACbggDaYFVAHKNdj9T6qjZNVc11u98FcJfGjeHcngGSx1eTXUdt5npoMtMpud3O3Y
-	 NKvUBbD+hgsKAQ0onlgnXyshEIvXx4mZCv35F59JDD57rs8sSDlrQ2faAZKft8/ybu
-	 GaG/+UuII8Ppw==
+	b=h407QMNtDIyTTvhOg9KEZB0tDarbgtVDPrSwjzRqKG2EMojlTYTu7M2DxrJPNCnb7
+	 PBe0Oo9c1UV1gqKWAD8F05fsn7T2J7W4XDiHHMU/orFCvDPcJKLqdUza0RD0FRhQU5
+	 xC0BuLXFYw9HBo/SwwFU6yBdSr7URYSJoiLD2Ftr6vauSzdYwIZlxNW3JCGxF6dssh
+	 a/KmCFHlkTvMDe3u8fJRD980Re4RMP4v7V+SEXh4IeudHvS/1Hhjn0w0Beil5eyKGh
+	 sgdYip/E/q1Igy/HrmOZkqOxzpstlbvI9exusi5GLMtovWtUTjp0tqI3RrsoCxM5kE
+	 5WU33APv8Webw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefanghetu9@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	radhey.shyam.pandey@xilinx.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	michal.simek@xilinx.com,
-	netdev@vger.kernel.org,
+	pierre-louis.bossart@linux.intel.com,
+	lgirdwood@gmail.com,
+	peter.ujfalusi@linux.intel.com,
+	yung-chuan.liao@linux.intel.com,
+	ranjani.sridharan@linux.intel.com,
+	daniel.baluta@nxp.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	shawnguo@kernel.org,
+	sound-open-firmware@alsa-project.org,
+	alsa-devel@alsa-project.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] net: xilinx: axienet: Propagate errors from optional IRQ lookup
-Date: Mon, 21 Dec 2026 11:56:58 -0500
-Message-ID: <20261221171316.1184659-503-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: SOF: imx8: check imx_sc_pm_cpu_start() return value
+Date: Mon, 21 Dec 2026 11:57:15 -0500
+Message-ID: <20261221171316.1184659-520-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,313 +93,386 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Ștefan Ghețu <stefanghetu9@gmail.com>
 
-[ Upstream commit 90ab44517ee1f9e5018b6c274b95219cf229e617 ]
+[ Upstream commit 88be49b2f8482a438068243e36b50debc56c4d4a ]
 
-platform_get_irq_optional() returns a positive IRQ number on success or
-a negative error code on failure. For an optional IRQ, -ENXIO indicates
-that no optional IRQ is available, while other errors should be propagated.
+imx8_run(), imx8x_run() and imx8_shutdown() check the return value of
+every imx_sc_misc_set_control() call but ignore the one from
+imx_sc_pm_cpu_start(), which propagates errors from imx_scu_call_rpc()
+and can fail with -ETIMEDOUT, -EINVAL or -EPERM.
 
-Propagate all error codes returned by platform_get_irq_optional() other
-than -ENXIO.
+Reporting success after a failed start leaves the caller loading
+firmware onto a core that is not running, and a failed shutdown is
+similarly hidden from imx_chip_core_shutdown() callers, which do act on
+the return value.
 
-Another call to platform_get_irq_optional() in the same function already
-handles the return value this way. Apply the same error handling to this
-call site for consistency.
+Propagate the error, matching imx95_core_shutdown() in imx9.c.
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Link: https://patch.msgid.link/20260909045450.16176-2-phucduc.bui@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Ștefan Ghețu <stefanghetu9@gmail.com>
+Link: https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `90ab44517ee1` to the checked-out **Linux v7.3.6** tree. When
-the DMA IRQs are ready but the Ethernet core’s IRQ domain is still
-initializing, the driver can bind successfully and leave receive-error
-interrupts disabled. The two-line fix returns `-EPROBE_DEFER` so the
-driver core can retry. It applies cleanly and preserves support for
-hardware that genuinely omits the optional IRQ.
+The ignored `imx_sc_pm_cpu_start()` result is a real bug in this 7.3.6
+tree. On i.MX8 and i.MX8X, a failed DSP stall is reported as success, so
+suspend continues and the stall that protects the firmware image is
+skipped.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `net: xilinx: axienet`. Action **propagate**. The
-patch preserves errors from the optional Ethernet core IRQ lookup. |
-| 1.2 | `Reviewed-by: Simon Horman <horms@kernel.org>` and `Reviewed-by:
-Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>`. `Signed-off-by: bui
-duc phuc <phucduc.bui@gmail.com>` and `Signed-off-by: Jakub Kicinski
-<kuba@kernel.org>`. The `Link:` trailer points to the [v6 submission](ht
-tps://patch.msgid.link/20260909045450.16176-2-phucduc.bui@gmail.com).
-These are all five trailers. |
-| 1.3 | The author explains that `-ENXIO` means the optional IRQ is
-absent and that other negative results must reach the caller. The
-message identifies a correctly handled lookup in the same function. It
-gives no affected version, field report, crash, or reproducer. |
-| 1.4 | The consistency argument describes a functional fix. In the
-local code, discarding `-EPROBE_DEFER` allows probe to succeed, which
-loses the retry for this IRQ. |
+**Step 1.1.** Record: [ASoC: SOF: imx8] [check] [propagate
+`imx_sc_pm_cpu_start()` failures from `imx8_run()`, `imx8x_run()`, and
+`imx8_shutdown()`].
 
-### Phase 2 — Diff
+**Step 1.2.** Record: Tags present are `Signed-off-by: Ștefan Ghețu
+<stefanghetu9@gmail.com>`, `Link: https://patch.msgid.link/2026090217551
+7.209406-1-stefanghetu9@gmail.com`, and `Signed-off-by: Mark Brown
+<broonie@kernel.org>`. There is no `Fixes:`, `Reported-by:`, `Tested-
+by:`, `Reviewed-by:`, `Acked-by:`, or `Cc: stable`. Upstream object
+`88be49b2f848` matches that message. Absence of a stable tag is expected
+for this review.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/net/ethernet/xilinx/xilinx_axienet_main.c`,
-**+2/−0**. One hunk in `axienet_probe()`. |
-| 2.2 | In legacy DMA mode, the driver obtains the optional IRQ at index
-0 when `axistream-connected` supplies the DMA node, or index 2 when the
-resources are on the Ethernet node. Previously both paths could proceed
-to reset after an IRQ lookup error. The new shared check returns the
-error after DMA register and mandatory IRQ validation, before reset.
-[Local probe code](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3003) |
-| 2.3 | Probe error-handling bug. `of_irq_get()` returns `-EPROBE_DEFER`
-when the interrupt domain does not yet exist. The platform helper
-preserves that result and returns `-ENXIO` for a missing IRQ. The new
-condition distinguishes those outcomes. [OF lookup](/home/sasha/linux-
-cve/drivers/of/irq.c:528) · [Platform lookup](/home/sasha/linux-
-cve/drivers/base/platform.c:182) |
-| 2.4 | The check uses the signed `eth_irq` field and matches the
-existing DMAengine branch. Positive IRQs and `-ENXIO` continue through
-probe. A persistent lookup error can now leave the device unbound, which
-is the concrete compatibility risk for systems that previously ran with
-degraded interrupt handling. |
+**Step 1.3.** Record: The three helpers already check every
+`imx_sc_misc_set_control()` call and ignore `imx_sc_pm_cpu_start()`,
+which returns errors from `imx_scu_call_rpc()`. The stated failures are
+`-ETIMEDOUT`, `-EINVAL`, and `-EPERM`. A failed start is reported as
+success; a failed shutdown is hidden from `imx_chip_core_shutdown()`
+callers that already use the return value. The patch propagates the
+error, as `imx95_core_shutdown()` does. No stack trace, reproducer, or
+version range is given.
 
-### Phase 3 — Git history
+The `-EPERM` claim does not match this tree. `imx_sc_to_linux_errno()`
+maps `IMX_SC_ERR_NOACCESS` and `IMX_SC_ERR_LOCKED` to `-EACCES`.
+Verified failures are `-ETIMEDOUT` (RPC wait), `-EINVAL` (bad arguments
+or SCU version/config/parm), and the rest of that map (`-EACCES`,
+`-EIO`, `-EBUSY`, and others).
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes the present layout to `6b1b40f704fc`, a
-DMAengine preparation change. The behavior is older. `28ef9ebdb64c`
-introduced the unchecked platform IRQ lookup in **v5.3**, when the
-platform helper already propagated deferral. `d6349e3e14c7` switched
-both sites to `platform_get_irq_optional()` in **v5.7**. Both commits
-are ancestors of local `HEAD`. |
-| 3.2 | The committed message has no `Fixes:` trailer. The v5 submission
-named `d6349e3e14c7`. Its diff confirms the helper substitution. The
-intervening `6a91b846af85` added correct handling in the DMAengine
-branch only. |
-| 3.3 | Recent local file history includes probe resource management and
-RX/TX buffer fixes. Upstream, the candidate is patch 1 of 3. Patch 2
-(`2d2f18d49221`) changes a later informational check. Patch 3
-(`bb2b71024976`) handles mandatory DMA IRQ errors. |
-| 3.4 | The path-limited author history found all three IRQ commits by
-bui duc phuc. Local `MAINTAINERS` names reviewer Radhey Shyam Pandey as
-the AXI Ethernet maintainer and Simon Horman as a networking reviewer.
-[Driver maintainership](/home/sasha/linux-cve/MAINTAINERS:29879) ·
-[Networking reviewers](/home/sasha/linux-cve/MAINTAINERS:19014) |
-| 3.5 | This fix stands alone. Both siblings follow it in parent order,
-and the candidate compiles against the local driver without either one.
-|
+The “loading firmware onto a core that is not running” sentence does not
+match this tree’s order. `sof_probe_continue()` and
+`snd_sof_boot_dsp_firmware()` call `snd_sof_load_firmware()` before
+`snd_sof_run_firmware()`.
 
-### Phase 4 — Mailing-list investigation
+**Step 1.4.** Record: This is an explicit error-propagation fix, not a
+cleanup disguised as one.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the v5 patch by patch ID. Revision lookup, the
-commit link, and the retrieved mailboxes established **v1 through v6**,
-with v6 the committed revision. Andrew Lunn requested that the
-informational change be split out. Simon Horman requested one shared
-check after the existing DMA checks. Both requests were incorporated.
-Pandey explicitly called patch 1 a bug fix. I found no outstanding
-objection to its final code. [Horman’s review](https://lore.kernel.org/n
-etdev/20260814170001.GQ265046@horms.kernel.org/) · [Pandey’s assessment]
-(https://lore.kernel.org/netdev/a371aac8-2723-45d1-a226-
-1f523cd3d881@amd.com/) |
-| 4.2 | `b4 dig -w` confirmed that Pandey, Horman, Jakub Kicinski, and
-the netdev, linux-arm-kernel, and linux-kernel lists received the
-submission. Pandey and Horman supplied the recorded reviews. |
-| 4.3 | The commit link leads to the patch. The author reported finding
-the issue by manual inspection and compile-testing the series. I found
-no hardware reproduction, sanitizer report, or affected-user count.
-[Author’s cover letter](https://lists.openwall.net/netdev/2026/09/09/72)
-|
-| 4.4 | The cover letter and all three diffs confirm the split between
-optional IRQ propagation, the informational check, and mandatory IRQ
-handling. The author moved the series to `net-next` because there had
-been no reported incidents. [Author’s explanation](https://lore.kernel.o
-rg/netdev/CAABR9nFqr38hmWtKnFyNNAPUoKoWQA=33tS9crNLyO+tUMVFtQ@mail.gmail
-.com/) |
-| 4.5 | I found no explicit stable nomination or stable-specific
-technical objection for this patch. Direct stable-archive searches
-returned HTTP 403 or a server error. A broader `b4` search returned 491
-messages with no candidate-title, SHA, or AXI Ethernet IRQ subject
-match. Archive coverage is incomplete. |
+## Phase 2: Diff analysis
 
-### Phase 5 — Code semantics
+**Step 2.1.** Record: `sound/soc/sof/imx/imx8.c`, +19/−6. Functions
+modified: `imx8_shutdown()`, `imx8x_run()`, `imx8_run()`. Single-file,
+three identical checks. `imx8m_run()` and `imx8ulp_run()` are untouched;
+they do not call this API.
 
-| Step | Record: |
-|---|---|
-| 5.1 | `axienet_probe()` is the only modified function. |
-| 5.2 | Its only driver reference is `axienet_driver.probe`. The driver
-core invokes it through `platform_probe()` when binding a matching
-platform device. [Driver registration](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3274) |
-| 5.3 | The relevant callees are `platform_get_irq_optional()`, the
-platform/OF IRQ helpers, and, after validation,
-`__axienet_device_reset()`. A successful probe can reach
-`register_netdev()`. Returning deferral instead lets
-`driver_probe_device()` queue a retry. [Deferred-probe
-handling](/home/sasha/linux-cve/drivers/base/dd.c:893) |
-| 5.4 | The user-visible consequence appears on interface open.
-`axienet_open()` calls `axienet_init_legacy_dma()`, which requests the
-core IRQ only for `eth_irq > 0`. Reset also masks receive-error
-interrupts when that test fails. The handler increments
-`rx_missed_errors` on FIFO overrun and `rx_dropped` on frame rejection.
-Those events can therefore go uncounted for that binding. [Interrupt
-mask](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:798) · [IRQ
-registration](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1687) ·
-[Handler](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1494) |
-| 5.5 | The search found three optional lookups in this driver. The two
-legacy sites share the new check. The DMAengine site already uses the
-same predicate. [Existing check](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3083) |
+**Step 2.2.** Record:
+- `imx8_shutdown()`: called `imx_sc_pm_cpu_start(..., false, ...)` and
+  always returned 0. Now returns the negative error after
+  `dev_err("Error stalling DSP core %d")`.
+- `imx8x_run()` and `imx8_run()`: same change on the `enable=true` call,
+  message `"Error starting DSP %d"`. Success still returns 0.
 
-### Phase 6 — Local applicability
+**Step 2.3.** Record: [logic / ignored-error] The SCU start/stall result
+was discarded. Callers that already branch on `< 0` never saw a stall or
+start failure. The new checks match the `imx_sc_misc_set_control()`
+checks in the same functions. `imx_sc_pm_cpu_start()` returns
+`imx_scu_call_rpc()`, which returns 0 or a negative errno, so `ret < 0`
+is the right test.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6` at `1a0388846138`. Both
-unchecked assignments are present at local lines 3022 and 3028. |
-| 6.2 | `git apply --check --verbose` succeeded with a 60-line offset.
-No backport edits are needed. I also applied the patch to a temporary
-copy and compiled the driver object. |
-| 6.3 | Inspection of `HEAD`, the path-limited IRQ history, and the
-ancestry checks found no equivalent fix in the legacy branch. |
+**Step 2.4.** Record: Obviously correct and limited to the failure path.
+No new lock, API, or structure change. Regression risk is low: the
+success path is unchanged; system suspend now fails instead of
+continuing after a failed stall.
 
-### Phase 7 — Subsystem context
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 7.1 | **Peripheral, hardware-specific.** The affected component is the
-Xilinx AXI Ethernet MAC driver, selected by `CONFIG_XILINX_AXI_EMAC`.
-[Driver configuration](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/Kconfig:26) |
-| 7.2 | The last 20 commits under `drivers/net/ethernet/xilinx` show
-active maintenance, including DMA buffer lifetime and queue-accounting
-fixes. The IRQ error handling predates that recent work. |
+**Step 3.1.** Record: `imx8_run()` / `imx8x_run()` ignoring the return
+value come from `acfa52027bb64b` (2020-02-11, i.MX8QM ops) and
+`202acc565a1f05` (2019-08-22, original i.MX8 SOF support), with the call
+updated by `645753d01356f` (2025-02-07, common chip interface).
+`imx8_shutdown()` was added by `b081d8564e4a3` (2025-06-16) and has
+ignored the return since then. That shutdown commit is in this tree. Its
+message says an unstalled i.MX8QM/QXP DSP can modify the firmware image
+while it is being loaded, and the stall during suspend exists to prevent
+that.
 
-### Phase 8 — Impact and risk
+**Step 3.2.** Record: No `Fixes:` tag. The ignored start return dates to
+the original driver; the ignored stall return dates to `b081d8564e4a3`,
+which is an ancestor of HEAD.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Affected users have a matching Xilinx AXI Ethernet device using
-the legacy path, selected when its device-tree node lacks `dmas`. |
-| 8.2 | The DMA registers and mandatory IRQs must pass validation while
-the optional core IRQ lookup returns an error other than `-ENXIO`. The
-verified deferral case is a declared IRQ whose domain is not ready. This
-occurs during binding. Manual sysfs bind is owner-write-only. I found no
-ordinary unprivileged traffic trigger or evidence establishing
-frequency. [Bind permissions](/home/sasha/linux-
-cve/drivers/base/bus.c:277) |
-| 8.3 | **Medium severity.** A successful bind can leave receive-error
-interrupts disabled and undercount dropped or missed frames. The
-evidence establishes an interrupt-handling and observability failure. I
-found no demonstrated crash, corruption, or loss of connectivity from
-this bug. |
-| 8.4 | **Moderate benefit, low risk.** The fix restores retry behavior
-for the affected device and preserves prior behavior for a valid or
-genuinely absent IRQ. It adds no hot-path work. The trade-off is that a
-persistent lookup failure now stops probe. |
+**Step 3.3.** Record: Recent `imx8.c` history in this tree includes the
+shutdown op, reset-controller conversion, and the imx8/imx8m/imx8ulp
+merge. Not a numbered series. Upstream commit `a95505795efe9` (“remove
+unused regmap field from imx8m_chip_data”) sits before `88be49b2f848`
+and is not in HEAD. `git diff HEAD 88be49b2f848^ --
+sound/soc/sof/imx/imx8.c` is only that unused `struct regmap *regmap`
+line. The field has no readers in this file. It is not a functional
+prerequisite.
 
-### Phase 9 — Synthesis and stable rules
+**Step 3.4.** Record: Ștefan Ghețu is a SOF i.MX contributor. This tree
+already contains his later fix `7e79f0a2da50e` (“Prevent stack OOB read
+in DSP panic dump”). Daniel Baluta is the NXP SOF maintainer and was on
+the original recipients; he did not send a public reply on this patch.
+Mark Brown, the ASoC maintainer, applied it.
 
-**9.1 Record:** The local code demonstrates the lost deferral and its
-effect on receive-error accounting. The driver maintainer reviewed the
-fix, it applies cleanly, and it works independently of its series. The
-limits are hardware-specific reach, unknown field frequency, and no
-hardware test.
+**Step 3.5.** Record: No dependency on another functional commit. `git
+apply --check` of `88be49b2f848` against this tree succeeded (three
+hunks, offset 1). Standalone.
 
-**9.2 Record:**
+## Phase 4: Mailing list
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matches the helper contract and
-sibling branch. The patched object compiled, and seven focused
-before/after cases passed. Testing did not include hardware. |
-| Fixes a real user-visible bug | PASS | A declared IRQ can be discarded
-for the lifetime of a successful binding, affecting exposed error
-counters. |
-| Important issue | PASS | Medium-severity driver malfunction. An
-initialization-order problem can disable receive-error reporting for the
-binding. |
-| Small and contained | PASS | Two added lines in one probe function. |
-| No new feature or API | PASS | Only existing lookup errors are
-propagated. |
-| Applies to this tree | PASS | Clean apply and successful local object
-build. |
+**Step 4.1.** Record: `b4 dig -c 88be49b2f848` found one revision, v1,
+at
+https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
+(2026-09-02). The thread has two messages: the patch, and Mark Brown
+applying it to `broonie/sound.git for-7.4` as `88be49b2f848`
+(2026-09-07). No NAK, no change request, no stable nomination.
+lore.kernel.org itself returned 403 to direct fetch; the mbox from `b4
+dig -m` is the discussion.
 
-**9.3 Record:** No exception category is needed. This is an ordinary
-driver correctness fix.
+**Step 4.2.** Record: Original recipients include the SOF maintainers
+(Liam Girdwood, Peter Ujfalusi, Bard Liao, Daniel Baluta), reviewers Kai
+Vehmanen and Pierre-Louis Bossart, Mark Brown, and the `sound-open-
+firmware`, `linux-sound`, and `linux-kernel` lists.
 
-**9.4 Record:** The verified loss of IRQ handling and the low-risk,
-standalone correction justify backporting to v7.3.6.
+**Step 4.3.** Record: No `Reported-by` and no bug-tracker link. This was
+found by reading the driver, not from a user or syzbot report.
 
-### Verification
+**Step 4.4.** Record: Single patch, not part of a multi-patch functional
+series. The regmap-field removal is a separate cleanup and is not
+required here.
 
-- **Phase 1:** Read the upstream commit body and all trailers with `git
-  log` and `git show`. Cross-checked the subject, author, reviews, and
-  message link against the [upstream commit](https://kernel.googlesource
-  .com/pub/scm/linux/kernel/git/netdev/net-
-  next/+/90ab44517ee1f9e5018b6c274b95219cf229e617).
-- **Phase 2:** Compared the supplied before/after Git blobs and commit
-  numstat. Inspected the signed IRQ field, both resource layouts, the
-  existing DMAengine check, and the OF/platform return paths.
-- **Phase 3:** Used range-limited blame, historical diffs, path-limited
-  file and author logs, parent inspection, and `git merge-base --is-
-  ancestor`. Release-tag ancestry established the v5.3 and v5.7 history.
-- **Phase 4:** Ran `b4 dig`, `-a`, and `-w`, retrieved all six revision
-  threads with `b4 mbox`, and read the review replies. Direct web
-  fetches failed and some `b4` requests returned 503. The mailboxes
-  recovered the review history. The stable-list search remains
-  incomplete.
-- **Phase 5:** Semcode was unavailable. `git grep`, `rg`, and source
-  inspection traced platform binding, deferred retry, interface open,
-  IRQ masking, IRQ registration, and statistics export.
-- **Phase 6:** Checked the release tag, Makefile, local source, patch
-  applicability, and related history. Built the patched object with
-  Kbuild on x86-64 and enabled the OF code for the compile check. `nm`
-  confirmed the resulting object references
-  `platform_get_irq_optional()`.
-- **Phase 7:** Checked driver Kconfig, Makefile, `MAINTAINERS`, and the
-  latest 20 path-limited subsystem commits.
-- **Phase 8:** Checked the device-tree branch condition, sysfs bind
-  permissions, handler counter updates, and statistics reads. A focused
-  harness using the original and patched validation blocks passed all
-  seven cases after correcting its include path. Cases covered valid
-  IRQ, `-ENXIO`, `-EPROBE_DEFER`, `-EINVAL`, and precedence of earlier
-  DMA errors.
-- **Phase 9:** Compared those results with the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:6). Hardware behavior, field frequency, and affected-user
-  count remain unverified.
+**Step 4.5.** Record: No stable-list discussion found. The maintainer
+queued it for 7.4 rather than a 7.3 fix branch. `git merge-base --is-
+ancestor 88be49b2f848 HEAD` is false, so 7.3.6 does not contain it.
+
+## Phase 5: Call chain
+
+**Step 5.1.** Record: `imx8_shutdown`, `imx8_run`, `imx8x_run`.
+
+**Step 5.2.** Record:
+- `imx8_chip_ops` uses `imx8_run` / `imx8_shutdown`. `imx8x_chip_ops`
+  uses `imx8x_run` / `imx8_shutdown`. i.MX8M and i.MX8ULP use other ops.
+- `imx_chip_core_kick()` is `sof_imx_ops.run`, invoked by
+  `snd_sof_dsp_run()` from `snd_sof_run_firmware()`. That runs from
+  `sof_probe_continue()` and from `snd_sof_boot_dsp_firmware()` on
+  resume.
+- `imx_chip_core_shutdown()` is called from `imx_common_suspend()`
+  (system and runtime suspend) and from `imx_remove()`.
+
+**Step 5.3.** Record: Both paths call `imx_sc_pm_cpu_start()` →
+`imx_scu_call_rpc()` (mailbox RPC, completion timeout). The run helpers
+also call `imx_sc_misc_set_control()` first and already abort on those
+errors.
+
+**Step 5.4.** Record: Reachable on DSP probe/boot and on suspend/remove
+for `fsl,imx8qm-dsp` and `fsl,imx8qxp-dsp`. Not a direct unprivileged
+syscall. If the SCU call fails, every boot or suspend of that DSP hits
+it. `snd_sof_run_firmware()` treats `run()` `< 0` as immediate failure.
+A return of 0 is treated as success and then waits `sdev->boot_timeout`
+(`TIMEOUT_DEFAULT_BOOT_MS` is 2000) before returning `-EIO`. A failed
+start is therefore a false success followed by a boot timeout, not a
+completed boot. A failed shutdown returned as 0 makes
+`imx_common_suspend()` free the MU channels and disable clocks, and
+`imx_suspend()` does not abort. That skips the stall `b081d8564e4a3`
+added so the DSP cannot modify the image during the next load.
+
+**Step 5.5.** Record: `drivers/remoteproc/imx_dsp_rproc.c` already
+returns `imx_sc_pm_cpu_start()` from both start and stop.
+`imx95_core_shutdown()` returns its SCMI result directly. The SOF
+i.MX8/i.MX8X helpers are the inconsistent callers.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The three call sites
+still ignore the return value (`sound/soc/sof/imx/imx8.c` lines 50–53,
+92–95, 109–112). The bug is in this tree. The start-path half has been
+there since 2019/2020; the shutdown half since June 2025.
+
+**Step 6.2.** Record: Clean apply. `git apply --check` of `88be49b2f848`
+succeeded with a one-line offset. The only nearby upstream delta is the
+unused `regmap` member, and the hunks do not depend on deleting it.
+
+**Step 6.3.** Record: `git log --grep='imx_sc_pm_cpu_start' --
+sound/soc/sof/imx/` is empty. No other fix for this bug is in this tree.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: [ASoC SOF, i.MX8/i.MX8X DSP] [PERIPHERAL]. It
+matters for those SoCs’ audio DSP, not for every kernel user. i.MX8M and
+i.MX8ULP are unaffected.
+
+**Step 7.2.** Record: `sound/soc/sof/imx/` is active (common-ops merge,
+shutdown op, reset-controller conversion, panic-dump fix through 2026).
+The buggy calls are old relative to 7.3 and are not code that appeared
+after this branch.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Boards using the i.MX8QM/QXP
+SOF DSP (`fsl,imx8qm-dsp`, `fsl,imx8qxp-dsp`).
+
+**Step 8.2.** Record: Trigger is `imx_sc_pm_cpu_start()` failing: SCU
+timeout, bad parameter, no access, no power, and the other
+`imx_scu_call_rpc()` errors. That is the error path, not every boot. It
+runs on DSP boot and on suspend/remove. A user who can suspend the
+system can hit the stall path; a failed RPC at probe needs no extra
+privilege.
+
+**Step 8.3.** Record: [wrong DSP power state treated as success] [HIGH].
+System suspend proceeds, clocks are gated, and IPC channels are freed
+after a stall that did not happen. The in-tree reason for that stall is
+to stop the DSP changing the firmware image during the following load. A
+failed start becomes a 2-second boot timeout and `-EIO` instead of the
+real errno. This is not, by itself, a host oops or a privilege
+escalation.
+
+**Step 8.4.** Record: Benefit is high for i.MX8/8X SOF users on the
+suspend/boot failure path, and none elsewhere. Risk is very low: about
+13 lines, failure path only, same pattern as the checks already in these
+functions, applies cleanly. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For: the bug is present and longstanding; callers of
+shutdown already abort on error, so dropping the stall error defeats
+them; the stall exists to protect the firmware image; the fix is tiny,
+obvious, and applies cleanly; the ASoC maintainer applied it; sibling
+drivers already propagate this return value.
+
+Against: no user or syzbot report; the start-path wording in the commit
+message does not match load-then-run order; `-EPERM` is not what this
+tree returns; runtime suspend in `imx_runtime_suspend()` still logs a
+shutdown error and returns the power-state result, so only system
+suspend newly aborts; the failure is conditional on an SCU error.
+
+Unresolved: no public test report beyond the maintainer applying the
+patch. Direct lore fetch was 403; the thread contents come from `b4`.
+
+**Step 9.2.**
+1. Obviously correct and tested? PASS. The checks match the adjacent
+   code and the function’s documented negative errnos. Mark Brown
+   applied it. There is no separate `Tested-by`.
+2. Fixes a real bug that affects users? PASS. Failed DSP start/stall on
+   i.MX8 and i.MX8X is reported as success.
+3. Important issue? PASS. A hidden stall failure lets suspend tear down
+   around a DSP that is still allowed to run, which is the firmware-
+   image corruption case `b081d8564e4a3` describes. Severity is high for
+   that path, not a universal crash.
+4. Small and contained? PASS. One file, +19/−6.
+5. No new features or APIs? PASS.
+6. Can apply to this tree? PASS. `git apply --check` of `88be49b2f848`
+   succeeded on v7.3.6.
+
+**Step 9.3.** Record: No device-ID, quirk, DT, build, or documentation
+exception. It qualifies as a bug fix.
+
+**Step 9.4.** Backport it to this 7.3.6 tree. The success path does not
+change. On SCU failure, DSP start fails immediately with the real errno,
+and system suspend stops instead of continuing after a stall that did
+not occur.
+
+Verification:
+- [Phase 1] Parsed `88be49b2f848`: SOB Ștefan Ghețu and Mark Brown,
+  msgid link; no Fixes/Reported-by/Cc stable.
+- [Phase 1] `imx_sc_to_linux_errno()` in `drivers/firmware/imx/imx-
+  scu.c` maps permission errors to `-EACCES`, not `-EPERM`; timeout is
+  `-ETIMEDOUT` at line 244.
+- [Phase 2] Diff is three `ret < 0` returns in `imx8_shutdown`,
+  `imx8x_run`, `imx8_run` only.
+- [Phase 3] `git blame`: run-path ignore from 2019/2020
+  (`202acc565a1f05`, `acfa52027bb64b`); shutdown from `b081d8564e4a3`
+  (2025-06-16), whose message describes firmware-image modification if
+  the DSP is not stalled.
+- [Phase 3] `git diff HEAD 88be49b2f848^ -- sound/soc/sof/imx/imx8.c` is
+  only the unused `regmap` field. `a95505795efe9` is not in HEAD and is
+  not required.
+- [Phase 4] `b4 dig -c 88be49b2f848`: v1 only, https://patch.msgid.link/
+  20260902175517.209406-1-stefanghetu9@gmail.com
+- [Phase 4] `b4 dig -w`: SOF and ASoC maintainers, including Daniel
+  Baluta and Mark Brown, were addressed.
+- [Phase 4] Thread mbox: author plus Mark Brown “Applied to … for-7.4”.
+  No NAK and no stable nomination.
+- [Phase 5] `imx_chip_core_shutdown()` callers: `imx_common_suspend()`
+  (returns before clock gating on error) and `imx_remove()`.
+  `imx_suspend()` returns that error. `.run` goes through
+  `snd_sof_dsp_run()`; `ret >= 0` waits `boot_timeout` (default 2000
+  ms).
+- [Phase 5] remoteproc `imx_dsp_rproc_scu_api_start/stop` already return
+  this call’s result.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy calls still present.
+  `git merge-base --is-ancestor 88be49b2f848 HEAD` exit 1.
+- [Phase 6] `git apply --check` of `88be49b2f848` succeeded (offset 1).
+  Worktree file left unmodified.
+- [Phase 8] Failure mode: stall/start failure treated as success; system
+  suspend continues and the firmware-stall guarantee is skipped.
+  Severity HIGH on that path.
+- UNVERIFIED: No user report that an SCU failure has corrupted a
+  firmware image in the field. The consequence is the one documented by
+  `b081d8564e4a3` plus the caller logic in this tree.
 
 **YES**
 
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/sof/imx/imx8.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index 567ac8aed4745..f9b12a7ecb511 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -3035,6 +3035,8 @@ static int axienet_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "could not determine irqs\n");
- 			return -ENOMEM;
- 		}
-+		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO)
-+			return lp->eth_irq;
+diff --git a/sound/soc/sof/imx/imx8.c b/sound/soc/sof/imx/imx8.c
+index 7e9eab2e30347..f2ce65e6d0350 100644
+--- a/sound/soc/sof/imx/imx8.c
++++ b/sound/soc/sof/imx/imx8.c
+@@ -42,13 +42,18 @@ struct imx8m_chip_data {
  
- 		/* Reset core now that clocks are enabled, prior to accessing MDIO */
- 		ret = __axienet_device_reset(lp);
+ static int imx8_shutdown(struct snd_sof_dev *sdev)
+ {
++	int ret;
+ 	/*
+ 	 * Force the DSP to stall. After the firmware image is loaded,
+ 	 * the stall will be removed during run() by a matching
+ 	 * imx_sc_pm_cpu_start() call.
+ 	 */
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error stalling DSP core %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -89,8 +94,12 @@ static int imx8x_run(struct snd_sof_dev *sdev)
+ 		return ret;
+ 	}
+ 
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
+@@ -106,8 +115,12 @@ static int imx8_run(struct snd_sof_dev *sdev)
+ 		return ret;
+ 	}
+ 
+-	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
+-			    RESET_VECTOR_VADDR);
++	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
++				  RESET_VECTOR_VADDR);
++	if (ret < 0) {
++		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
++		return ret;
++	}
+ 
+ 	return 0;
+ }
 -- 
 2.53.0
 
