@@ -2,82 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 417BC606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:40:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 349D9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:43:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KUpomllj;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=aWnrdq59
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S9zYyIoS;
+	dkim=pass (2048-bit key, unprotected) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Cmd2kfXC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T1zeb3uSLyFL3g1lSW00VivqVdbOrKKxLJHA2A5WJA4=; b=KUpomlljAzedbA
-	3rEnSqmnCgTDMTkA7WUW+n8f8TJNveVF9kQUtfIqVPDFLljTOLLuzSTsNU6/Bdp4blCvwsE8zaW6z
-	vNBzmB+rd/kxHwCVoNvJwZr3lh71Px1dgh/T7SOf2f71UgG87vYr0oOd91qcPzYaa1vnmyaTo1ro7
-	TObqwo/QuZPveIpBRVa8COO/JRl6HXvtCT0dd8my+xuDbpvHbsXDDym5uYS65wJzYzURFYB7aJ0mX
-	9+YBjXEwBOLpSj3ee2Nm5CfCxnufP91GDu6emcajmB7FQEqWhYUOxVjwdDMWlnwWrK4W1nw1CKVRG
-	I6TTvjBbSxscN7pzxRkg==;
+	List-Owner; bh=leWkmQfbhIzH/h5I23OA9WP9cQ243YiSV8Y97DxouoY=; b=S9zYyIoS6nb+EG
+	O7hnLZMZCyRhBRPYwi16s1wzArdTDVd1x2bwYKXrSz+ivAFpOqU6Ouh6cugQnhVpwjnMJzhNm5RsI
+	7QQuPohQZrgPxvSLV7hYKy//eFNGDCuHFffuJ+oNuukamy/vn1Xu+C7rWZKL8KKxz/5xVJ1g47xHe
+	OHZoiFxN33YZ90EZZzqL2N6jk8ck+fNHbmuhHJWAl3PfKIKjbPmmh/zpGCCbW/eLa4Tt26qqHb1GW
+	lP6Obe6HuuSLpGfojqgNmfx2GLzfTOxYWXY9LLJ3A3LGxecuD5AGaPFN8GovmwHiqqNPcn+28WR2D
+	ID0hvs1FwPPjwkDZcTuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZnI-00000007dCp-00fU;
-	Mon, 21 Dec 2026 09:35:00 +0000
-Received: from mail-m16023652147.xmail.ntesmail.com ([160.236.52.147])
+	id 1xfZvm-00000007ece-1CfA;
+	Mon, 21 Dec 2026 09:43:46 +0000
+Received: from mout.gmx.net ([212.227.15.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZn1-00000007cyr-40fY;
-	Mon, 21 Dec 2026 09:34:49 +0000
-Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71ad9ee4e;
-	Mon, 21 Dec 2026 17:34:39 +0800 (GMT+08:00)
-From: Damon Ding <damon.ding@rock-chips.com>
-To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	William Breathitt Gray <wbg@kernel.org>,
-	Lee Jones <lee@kernel.org>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Amin Gattout <amin.gattout@gmail.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Michael Riesch <michael.riesch@collabora.com>,
-	Alexey Charkov <alchark@flipper.net>,
-	Detlev Casanova <detlev.casanova@collabora.com>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	linux-rockchip@lists.infradead.org,
-	linux-pwm@vger.kernel.org,
-	linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev,
-	Damon Ding <damon.ding@rock-chips.com>
-Subject: [PATCH v10 5/5] arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
-Date: Mon, 21 Dec 2026 17:34:24 +0800
-Message-Id: <20261221093424.3662272-6-damon.ding@rock-chips.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261221093424.3662272-1-damon.ding@rock-chips.com>
-References: <20261221093424.3662272-1-damon.ding@rock-chips.com>
+	id 1xfZvk-00000007eaf-1QeT
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 09:43:46 +0000
+DKIM2-Signature: i=1; m=1; t=1797846219;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:XQmZ9zkO/mq/z3vgHAbyoy3una93
+   6sL+8O6MX3Z9GYV/kTzzdnmjVeoHw3BrKNV1RpuKUqZYT2RBW1KX+aWh8yYeEf1urhLxeY1z5/F
+   JeBJ5cxDUorcYkI+12DPqt3Bd5yIVs3mYQiqZAeBIIMpc/E2B/Omvx+tT20wU3EtFTIWhE/FAHg
+   84atdkoWhPMH6SuuW7c5yguiAS7EVXJm0umZaWkRLeMAAaecZU76d0hen8W0cure4J+PWYLVgLv
+   szedAiVtAM8eFDZOI4yI6OXWNMcYwLHrpygk+nyerD4NuEfZYiQQF++jpN5LCbm20A3BG4JUpjm
+   To+gIQRylQmByA==;
+Message-Instance: m=1;
+ h=sha256:
+   ePnm4QUruVLPPmV/RYV6bqSZG8ZgBz3G8ljACNvj21U=:
+   leWkmQfbhIzH/h5I23OA9WP9cQ243YiSV8Y97DxouoY=,
+  sha512:
+   hL6CPJsARq4gUHOiyiyon81mT5qLzV4fwvKbnkZbRnY/zRrbYoV+j0oJdNr3gahN8bMiUnbyDZ6S+huxZFmyAw==:
+   lAyUMIdDGDhCYuqBRwxbY+QgCvKOD70vBB5Jwabezbb0xGJAisIdMloEqONePlL1LkBYAFlwHZ6fwyWq6u+IjA==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1797846219; x=1798451019; i=wahrenst@gmx.net;
+	bh=leWkmQfbhIzH/h5I23OA9WP9cQ243YiSV8Y97DxouoY=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=Cmd2kfXCgHLUlPNeM9Pp1TrTFlQxBWavEXI77PPgvqJ+4VKKHWN+9C2FQKnRmhiR
+	 w5SL7nVhvOtYnN/F8Z8/1O0QRkX+v9opaw7a1PT4EndHQfBxjUiuPQXcilhdxVaY2
+	 9NuYg2QWl2R9k3X1xC3IoGSIdogmnNLOAbnTp79MIwlFso9ODi/B1zikSckBeOI4l
+	 Dt6gzY+1T+JXC7/MQw2A+s7Pr1gVXNfpmAdpAnlV3KcTHKXptwAB2+9tu1dy8RuJo
+	 i/q/4d7HFnISxVZgks+hC70P3qWxJMLTBu54r4Ki2yHhVG1HNnMlfAx4OaiEb3z2i
+	 riPC5WaQtdxqhaUHgQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MzQg6-1yaYCg3Y9o-014ykN; Mon, 21
+ Dec 2026 10:43:38 +0100
+Message-ID: <f1043346-19fd-4c05-b67f-65dc813c710f@gmx.net>
+Date: Mon, 21 Dec 2026 10:43:33 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa297f3fc7103a8kunm444ef2902041fd
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGkNKH1ZOTEofGk9MSU
-	JNShhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUpLSEpKQk1VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=aWnrdq59RUOZtoWUNQYyT2iSGNpFr9gd6YvWiOsEGH3Tu8QS4Dog/P6M1CZ/4ehLwbiFNgg7BEV7NvCuyiH1InL9FEeKfN8d3Iz1koG6FaVKtlxLrAiz9fT5eN6BiE9Tcs8wFcQt3hkIM9JMT9wTO3ylZh4hHfsIYM1C1MA3C88=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=T1zeb3uSLyFL3g1lSW00VivqVdbOrKKxLJHA2A5WJA4=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] mmc: sdhci-brcmstb: wait for forced card detect before
+ power-on on BCM2712
+To: Artem Martus <artemmartus2012@gmail.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Kamal Dasu
+ <kamal.dasu@broadcom.com>, Al Cooper <alcooperx@gmail.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Ulf Hansson <ulfh@kernel.org>,
+ Florian Fainelli <florian.fainelli@broadcom.com>,
+ Andrea della Porta <andrea.porta@suse.com>
+Cc: linux-mmc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+References: <20261221-bcm2712-emmc-cd-power-v3-1-042eb1f10b98@gmail.com>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261221-bcm2712-emmc-cd-power-v3-1-042eb1f10b98@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Provags-ID: V03:K1:Al2CZggMhmpjbhPWjAsbkLMBLRmmC4hi9qqJRo2ki6Imp7bFPGq
+ N+KgAJ23V3TGd6PFmS+p06iy/IXIEqf5THeS1IThUm9pkvfyhVgPrSfjomXi+PG6xv0xktg
+ KlZ9rx27JEMTp+3blMH9Ej/aM8hkog8WWBhJXRAKOJbf791BGixqL5AxfANpfXk/NvnDJkh
+ T5usxMB4+b5g41PTllsMg==
+UI-OutboundReport: notjunk:1;M01:P0:jsynr5jAPzE=;/yvYov7jX7tPFZBNuC3kSdBbTaG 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 jwZdIXUtijSUpsTxK7E0WNwTAa6A==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_013444_358906_E6257810 
-X-CRM114-Status: UNSURE (   8.03  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261221_014344_757356_265F5E57 
+X-CRM114-Status: GOOD (  12.45  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,276 +114,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-
-The RK3576 has 16 PWMv4 channels across three controllers: two channels
-in the PMU1 domain (PWM0), six channels (PWM1) and eight channels
-(PWM2). Each channel is a multi-function hardware block: PWM
-generation, capture and other functions share the same register range,
-clocks and interrupt.
-
-Add one controller node per channel, carrying the shared resources and
-the pinctrl of the default output mux. The function of a channel is
-selected with the "rockchip,pwm-mode" property, which defaults to PWM
-generation.
-
-Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
-
----
-
-Changes in v8:
-- Move pinctrl-0 before pinctrl-names in the channel nodes, matching
-  the property ordering required by dt-check-style.
-
-Changes in v7:
-- Model each channel as a single controller node: the pwm and capture
-  child nodes are gone, and the function is selected by the
-  "rockchip,pwm-mode" property of the channel node.
-
-Changes in v6:
-- Model each channel as a PWMv4 controller node with function child
-  nodes.
-- Add a PWM generation child and a capture child per channel.
----
- arch/arm64/boot/dts/rockchip/rk3576.dtsi | 208 +++++++++++++++++++++++
- 1 file changed, 208 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3576.dtsi b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-index 9d9e9d7868a0..aedd655b5609 100644
---- a/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3576.dtsi
-@@ -1047,6 +1047,32 @@ uart1: serial@27310000 {
- 			status = "disabled";
- 		};
- 
-+		pwm0_2ch_0: pwm@27330000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x27330000 0x0 0x1000>;
-+			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-+				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 100 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm0m0_ch0>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm0_2ch_1: pwm@27331000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x27331000 0x0 0x1000>;
-+			clocks = <&cru CLK_PMU1PWM>, <&cru PCLK_PMU1PWM>,
-+				 <&cru CLK_PMU1PWM_OSC>, <&cru CLK_PMU1PWM_RC>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 101 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm0m0_ch1>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
- 		pmu: power-management@27380000 {
- 			compatible = "rockchip,rk3576-pmu", "syscon", "simple-mfd";
- 			reg = <0x0 0x27380000 0x0 0x800>;
-@@ -2809,6 +2835,188 @@ uart9: serial@2adc0000 {
- 			status = "disabled";
- 		};
- 
-+		pwm1_6ch_0: pwm@2add0000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add0000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 102 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch0>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_1: pwm@2add1000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add1000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 103 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch1>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_2: pwm@2add2000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add2000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 104 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch2>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_3: pwm@2add3000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add3000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 105 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch3>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_4: pwm@2add4000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add4000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 106 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch4>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm1_6ch_5: pwm@2add5000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2add5000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM1>, <&cru PCLK_PWM1>,
-+				 <&cru CLK_OSC_PWM1>, <&cru CLK_RC_PWM1>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 107 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm1m0_ch5>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_0: pwm@2ade0000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade0000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 108 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch0>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_1: pwm@2ade1000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade1000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 109 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch1>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_2: pwm@2ade2000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade2000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 110 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch2>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_3: pwm@2ade3000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade3000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 111 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch3>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_4: pwm@2ade4000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade4000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 112 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch4>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_5: pwm@2ade5000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade5000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 113 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch5>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_6: pwm@2ade6000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade6000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 114 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch6>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
-+		pwm2_8ch_7: pwm@2ade7000 {
-+			compatible = "rockchip,rk3576-pwm";
-+			reg = <0x0 0x2ade7000 0x0 0x1000>;
-+			clocks = <&cru CLK_PWM2>, <&cru PCLK_PWM2>,
-+				 <&cru CLK_OSC_PWM2>, <&cru CLK_RC_PWM2>;
-+			clock-names = "pwm", "pclk", "osc", "rc";
-+			interrupts = <GIC_SPI 115 IRQ_TYPE_LEVEL_HIGH>;
-+			#pwm-cells = <3>;
-+			pinctrl-0 = <&pwm2m0_ch7>;
-+			pinctrl-names = "default";
-+			status = "disabled";
-+		};
-+
- 		saradc: adc@2ae00000 {
- 			compatible = "rockchip,rk3576-saradc", "rockchip,rk3588-saradc";
- 			reg = <0x0 0x2ae00000 0x0 0x10000>;
--- 
-2.34.1
-
+Am 21.12.26 um 09:24 schrieb Artem Martus:
+> For non-removable and polled slots, sdhci_brcmstb_cfginit_2712() forces
+> card presence through the SDCD test override. If the bootloader left
+> the override disabled, as U-Boot releases before v2026.07 do for the
+> Compute Module 5 eMMC, card detect still has to debounce after cfginit
+> enables it. If SD Bus Power is switched on before card detect reports
+> the card, the controller clears the power bit again, and
+> sdhci_set_power_noreg(), which caches host->pwr, does not write it a
+> second time. Every command then times out until the core power-cycles
+> the card, which delays eMMC detection by more than two minutes.
+>
+> Before powering up a slot whose card presence is forced, wait for
+> PRESENT_STATE to report the card present and stable, similar to
+> SDHCI_ARASAN_QUIRK_ENSURE_CD_STABLE in sdhci-of-arasan. Check the
+> override in SDIO_CFG_CTRL rather than the host caps: the core adds
+> MMC_CAP_NEEDS_POLL after probe for a card-detect GPIO without an
+> interrupt, as on the Raspberry Pi 5 SD slot, where card presence is not
+> forced.
+>
+> Fixes: 78d08697e393 ("mmc: sdhci-brcmstb: Add BCM2712 support")
+> Cc: stable@vger.kernel.org
+> Assisted-by: LLM
+> Acked-by: Adrian Hunter <adrian.hunter@intel.com>
+> Signed-off-by: Artem Martus <artemmartus2012@gmail.com>
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
 
