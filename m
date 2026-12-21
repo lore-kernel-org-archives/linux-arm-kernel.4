@@ -2,62 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81E66195CD6
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEA9E61A39FB
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:48:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0RDVxElf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cgMhceyQ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dU7IOX26
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=; b=0RDVxElf8qHmJQ
-	RcfeD2s5kIBtVIryDfSUuqTXpKcuTg/wnRJrPEhUWM6JO/j63pIHFF2Z6dkV0oNLb/xOEYEuxoGXX
-	VDNGcRAWj3/9G5MN41qjkJHaP96bMjWkpzbfkcBXYWRJiTRwey74z/0EAmBz6ea+pS6huTZNcHC9l
-	784HnPytRfFA8yo8OZfvhyM2z9mcfCeOcZhf/dalk8Xe+sYCFHa59FR0pLFJUAy+rV876KREyBdak
-	0piX/warbsSLhRj0RToTBX9eYS9OpxDzq2H8tIKpsJ0EnbKWj6MlCxTWF7FgB1UrGGYauTBhuMnmB
-	HyF66yxMeYgdNqOvg/qg==;
+	List-Owner; bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=; b=cgMhceyQcWXcfo
+	qA2TkuSn6Itv8qmly4EFCMQsDeT4QhXuyOV2Lbwz6jubKy1tZ3ePG0T5pFSjNu+U0/0ptj+J/3/5i
+	eHU/gRkuqvM8M+xnNxPlDpUPVR+1YelNFwx2lkMtDIHT8r5j2Enwz3UwrhrVVv9kyZupVvc7CTp/P
+	cavg77uSIwxJ2pP7ZamEcc/cLHCio3Kficyk3P30Inxu/rSVvi8kIpecVVZnOd2UTQ5Ye9EB/cW5P
+	VjXOQiwu/jPQe8/U4/BvSFaeqjUplE8BF/zr3wKgfjsk+URQxuF2sErclKY0cshWgYsFqRakGOoz3
+	byBg3oUwrv8NVnXLfsNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhTy-00000008p9W-0c3M;
-	Mon, 21 Dec 2026 17:47:34 +0000
+	id 1xfhVF-00000008pcZ-2vw1;
+	Mon, 21 Dec 2026 17:48:53 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhTu-00000008p8K-28ke;
-	Mon, 21 Dec 2026 17:47:31 +0000
+	id 1xfhVE-00000008pbq-3JkM
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:48:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8F62E6277F;
-	Mon, 21 Dec 2026 17:47:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EF31F008B5;
-	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 30CCC627A7;
+	Mon, 21 Dec 2026 17:48:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F4091F000DB;
+	Mon, 21 Dec 2026 17:48:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875249;
-	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
+	s=k20260515; t=1797875331;
+	bh=dVZSFI+wrOlDEEZTIU1EZZZgrwREN+GyOm46/5zWQTw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DH+HL9HyWnKAJ+HYEDmy6UhbeY2q5B/u31klCgRQjrHaIOKhTSawf7Eg55/7cc8iY
-	 Z0uEq00ZpF0qIUPy5mmsU8APCdvDiUOeApoaBsJwCbgG0Uf/3gLcuRV4leoHLiGAIP
-	 QFKXXVm+C/nsDasVSEOlDH5tX2zgb7OGfXNRwN1Diklv3M4gEtn3nfk47omP578e2E
-	 T998LgzPPWAFrYZEZLncOXNLMbx+65g7pugppAKP+ZSftiZLWMdgN6HIXM8IKjirc0
-	 fFO+yQkh+zAFJvWdvSDsRV6ZGStdwrtfGEydi28q5tp53NVSXO1jRd4L0PsfVBIIVA
-	 vwTgfgNPdbqMg==
+	b=dU7IOX26FIZtzq9eYckBmr3Q0B16e+KnTvluKN9wAkxiJnOYLSRRQMafnFEC7f8vp
+	 ZZs+lDqUmDEtaXKAUJgzQ93D9CpGn2t23DdmKGLhSn34INnQXQgEhh2tuptDCYu1Ny
+	 +x5TTRinfxkRIFH/vhLMHlMMFguvkCoYT4AiErzDhm23T55l0R8A9xBfNnON5icMFv
+	 4Yj/vAKiXJfClMcgPFSIvli7BTHdBXzqfyTnDn6wYYthITLLQV9aECmBzaxI/DK0vn
+	 4vpaM3ZWECGCyLto3an+mAA8lxkFgsKeMqRz/h/tY6eccDpWQ3PLi4pNXBN2wAJlMA
+	 sYObyzpNQUiGQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
-	Brian Masney <bmasney@redhat.com>,
+Cc: Sagi Maimon <maimon.sagi@gmail.com>,
+	Daniel Machon <daniel.machon@microchip.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	mturquette@baylibre.com,
-	sboyd@kernel.org,
-	afaerber@suse.de,
-	linux-clk@vger.kernel.org,
+	radhey.shyam.pandey@xilinx.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	michal.simek@xilinx.com,
+	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-actions@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] clk: actions: owl-pll: cast delay to unsigned long for udelay()
-Date: Mon, 21 Dec 2026 12:07:14 -0500
-Message-ID: <20261221171316.1184659-1119-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] net: axienet: do not report TX completions as NAPI work
+Date: Mon, 21 Dec 2026 12:07:56 -0500
+Message-ID: <20261221171316.1184659-1161-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -86,293 +89,373 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Sagi Maimon <maimon.sagi@gmail.com>
 
-[ Upstream commit e9e54518246f84aa07a12930a9f3d6f5b060eca2 ]
+[ Upstream commit f9d58127380a5370b207279a215ff1d8ce37a018 ]
 
-The 'delay' field in struct owl_pll_hw is u8, but udelay() internally
-compares its argument against MAX_UDELAY_MS * 1000 (2000). Since a u8
-can never exceed 255, the compiler warns of a tautological comparison
-that is always false:
+axienet_tx_poll() reclaims every completed TX descriptor in one pass:
+it passes lp->tx_bd_num to axienet_free_tx_chain() as the descriptor
+limit, and @budget is only used as the napi_consume_skb() bulk-free
+hint.  It then returns the number of packets reclaimed, which is bounded
+by the ring size rather than by the budget, so the poll can report more
+work than it was given.  This was seen after TX completion interrupts
+had not been taken for a while and a full ring was reclaimed at once:
 
-  drivers/clk/actions/owl-pll.c:189:2: error: result of comparison of
-  constant 2000 with expression of type 'u8' is always false
+  eth0: NAPI poll function axienet_tx_poll+0x0/0x180 [xilinx_emac]
+        returned 96, exceeding its budget of 64.
 
-Cast the delay value to unsigned long to widen the type and silence the
-W=1 warning without changing behavior.
+netpoll is affected as well.  poll_one_napi() polls with a budget of 0
+to reclaim the TX path only, and warns once if any work is reported.
 
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
-Signed-off-by: Brian Masney <bmasney@redhat.com>
+TX completions are not budgeted work: Documentation/networking/napi.rst
+lets a poll process any number of them.  Do as bcmgenet does since
+commit a58cdf56b6eb ("net: bcmgenet: complete Tx NAPI after one reclaim
+pass"): reclaim the ring, complete NAPI with no work done, re-enable the
+TX completion interrupt and return 0.  Re-enabling the interrupt raises
+it straight away if more completions are already pending, so none is
+left behind.  This also drops the extra poll that used to follow a full
+budget's worth of completions, which only found an empty ring.
+
+netpoll polls with a budget of 0 and must not complete NAPI, so skip
+the completion then; napi_complete_done() refuses it in that case
+anyway.
+
+Signed-off-by: Sagi Maimon <maimon.sagi@gmail.com>
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
+Link: https://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `e9e54518246f8` to the checked-out **Linux v7.3.6** tree. I
-reproduced the build failure with Clang 21.1.8 and the ARM
-`multi_v7_defconfig`. The unmodified `owl-pll.o` built with default
-warnings, warned with `W=1`, and failed with `W=1e`. Applying the one-
-line cast made both strict builds pass. The patch applies cleanly and
-preserves the delay value passed to the hardware callback.
+**Backport `f9d58127380a` to the checked-out Linux v7.3.6 tree.** Its
+AXI Ethernet driver can reclaim 96 transmitted packets and report all 96
+against a NAPI budget of 64. A user observed that exact error on
+hardware. The same callback can also trigger netpoll’s warning by
+reporting positive work against a zero budget. The patch applies
+cleanly, preserves TX packet and byte accounting, and corrects both
+return paths. The final revision was build-tested and passed isolated
+control-flow tests here. Hardware validation of that revision remains
+open.
 
 ### Phase 1 — Commit message
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 1.1 | **Record:** `clk: actions: owl-pll` is the subsystem prefix. The
-verb is **cast**. The stated intent is to widen the delay argument at
-the `udelay()` call site. |
-| 1.2 | **Record:** The complete trailers are `Assisted-by: LLM`,
-`Signed-off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by:
-Brian Masney <bmasney@redhat.com>`. There are no reporter, tester,
-reviewer, acknowledgement, link, `Fixes:`, or stable trailers. |
-| 1.3 | **Record:** The author reports a compiler diagnostic at `owl-
-pll.c:189`. The ARM macro compares its argument against 2000, while the
-driver supplies a `u8` whose maximum is 255. The message identifies
-`W=1` and gives the diagnostic. It names no affected kernel version or
-runtime symptom. |
-| 1.4 | **Record:** This is an explicit build fix. Its practical
-consequence is that enabling warnings as errors prevents the driver
-object from building. |
+| 1.1 Subject | Subsystem `net: axienet`. Action `do not report`. The
+change stops the TX-only callback from charging reclaimed packets
+against the NAPI work budget. |
+| 1.2 Tags | The committed message contains `Signed-off-by: Sagi Maimon
+<maimon.sagi@gmail.com>`, `Reviewed-by: Daniel Machon
+<daniel.machon@microchip.com>`, the submission `Link`, and `Signed-off-
+by: Jakub Kicinski <kuba@kernel.org>`. It has no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. The mailed v5
+separately identifies the introducing commit. [Original submission](http
+s://patch.msgid.link/20261004065930.1004953-1-maimon.sagi@gmail.com) |
+| 1.3 Body | The author reports 96 completions against a budget of 64
+after TX interrupts went unserviced for a while. The reclaim limit is
+the ring size, while the callback returns the number of completed
+packets. The body also identifies the zero-budget netpoll warning and
+cites the bcmgenet precedent. It specifies no affected release. |
+| 1.4 Hidden fix | This is an explicit correctness fix. The networking
+core checks the returned value and uses it in scheduling decisions. |
 
-### Phase 2 — Diff and correctness
+### Phase 2 — Diff
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 2.1 | **Record:** One file, one hunk, `+1/−1`, entirely within
-`owl_pll_set_rate()`. [Changed call site](/home/sasha/linux-
-cve/drivers/clk/actions/owl-pll.c:189) |
-| 2.2 | **Record:** On the normal programmable-PLL path, the driver
-writes the rate register and then waits. The patch changes
-`udelay(pll_hw->delay)` to `udelay((unsigned long)pll_hw->delay)`.
-Fixed-frequency PLLs take an earlier return. |
-| 2.3 | **Record:** The diagnostic comes from the comparison inside the
-constant-argument arm of the `udelay()` macro. Clang diagnoses that
-expression even though the variable-delay path is used here. The cast
-retains every possible `u8` value and removes the narrow-type
-diagnostic. [ARM macro](/home/sasha/linux-
-cve/arch/arm/include/asm/delay.h:82) · [Field
-declaration](/home/sasha/linux-cve/drivers/clk/actions/owl-pll.h:32) |
-| 2.4 | **Record:** The fix is confined to the argument. Disassembly
-under identical `W=1` flags showed different register allocation and
-instruction ordering, but both objects load the same unsigned byte, pass
-it in `r0`, and call the same `arm_delay_ops.udelay` function after
-`regmap_write()`. |
+| 2.1 Inventory | One file,
+`drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with 9 insertions
+and 4 deletions. Only `axienet_tx_poll()` and its kernel-doc change.
+[Local callback](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1035>) |
+| 2.2 Hunk behavior | The first hunk corrects the budget and return
+documentation. The second changes the completion condition from `packets
+< budget` to a nonzero budget and passes zero work to
+`napi_complete_done()`. A successful completion rearms TX interrupts
+through the existing locked register write. The third hunk returns zero
+on every path. |
+| 2.3 Mechanism | This is a work-accounting bug. The helper walks
+completed descriptors up to `lp->tx_bd_num`, stopping at the first
+incomplete descriptor. It counts completed SKBs and passes `budget` to
+`napi_consume_skb()`. The resulting packet count is valid for queue and
+interface statistics. Returning it as NAPI work is what causes the
+error. [Reclaim loop](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:832>) |
+| 2.4 Quality | The fix is surgical. Descriptor reclamation, queue
+wakeup, statistics, and locking retain their existing behavior. The
+material timing change is that a large reclaim can rearm interrupts on
+the first pass. AMD documents latched, write-one-to-clear interrupt
+status and the corresponding enable and coalescing conditions, which
+supports the driver’s rearm logic. [AMD AXI DMA status
+register](https://docs.amd.com/r/en-US/pg021_axi_dma/MM2S_DMASR-
+MM2S-DMA-Status-Register-Offset-04h) |
 
 ### Phase 3 — Git history
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 3.1 | **Record:** Blame attributes both the `u8 delay` field and its
-use here to `9831289f6f629` (“clk: actions: Add configurable PLL
-delay”). It replaced a fixed wait to support different S500 PLL delays.
-It first appeared in the v5.1 cycle and is an ancestor of local `HEAD`.
-This dates the source pattern, not the first compiler diagnostic. |
-| 3.2 | **Record:** There is no `Fixes:` target. I inspected the
-introducing commit identified by blame instead. |
-| 3.3 | **Record:** The two later local changes to this file were
-`bab79506fd16d` (redundant assignment) and `234b3015358e4` (rate
-determination). The local file still matches the candidate’s parent blob
-exactly. |
-| 3.4 | **Record:** Rosen Penev has other clock-driver build changes,
-including DaVinci `COMPILE_TEST` support and Nuvoton build coverage. The
-Actions-specific author search found only this patch. Brian Masney, the
-committer and second signatory, is listed as a common-clock maintainer.
+| 3.1 Blame | `9e2bc267e780` introduced TX NAPI in v5.19. At that point
+the helper was limited to `budget`. `5a6caa2cfabb` changed the limit to
+the ring size and counted actual packets, creating the over-budget
+return. It first appears in mainline v6.12. Both commits are ancestors
+of local `HEAD`. |
+| 3.2 Introducing commit | The committed candidate has no `Fixes`
+trailer to follow. Mailed v5 names `5a6caa2cfabb` (“net: xilinx:
+axienet: Fix packet counting”). Its diff independently confirms the
+change that introduced this defect. Subsequent BQL and teardown fixes
+leave the poll return intact. |
+| 3.3 File history | Recent local changes include `d1978d03e8678` for
+multi-descriptor BQL accounting and `c0266be66c208` for outstanding TX
+buffers at teardown. Neither corrects the NAPI return. The candidate is
+a standalone patch. |
+| 3.4 Author | Sagi Maimon also authored the local AXI Ethernet TX and
+RX teardown fixes `c0266be66c208` and `ea3570709ff0f`. The driver
+maintainer listed in this checkout is Radhey Shyam Pandey.
+[MAINTAINERS](</home/sasha/linux-cve/MAINTAINERS:29879>) |
+| 3.5 Prerequisites | The cited bcmgenet commit `a58cdf56b6eb`
+demonstrates the same completion pattern in another driver. AXI Ethernet
+uses no symbol or code from it. All interfaces required by the candidate
+exist locally. |
+
+### Phase 4 — Mailing-list investigation
+
+| Step | Record: |
+|---|---|
+| 4.1 Discussion and revisions | `b4 dig` matched v5 by patch ID. Its
+revision search listed v5, and the links in that submission led to all
+four earlier threads. V1 limited reclaim, v2 restored zero-budget
+reclaim, v3 corrected the zero-budget return, and v4 capped the return
+while draining the ring. Paolo Abeni supported full reclaim. Jakub
+Kicinski then requested completing with zero work, which v5 implements.
+I found no later revision or outstanding objection in the retrieved
+threads. [V3 discussion](https://lore.kernel.org/netdev/a3275288-1eae-
+463e-ba9f-dbb2d715d1b4@redhat.com/) · [Jakub’s v4 review](https://lore.k
+ernel.org/netdev/20261001183814.4e9e88e6@kernel.org/) |
+| 4.2 Review | Original recipients included the driver maintainer,
+networking maintainers, Robert Hancock, Sean Anderson, `netdev`, `linux-
+arm-kernel`, and LKML. Daniel Machon reviewed v5. Suraj Gupta’s review
+applied to v4 and was dropped when the implementation changed. [V5 revie
+w](https://lore.kernel.org/netdev/20261007190120.ne5xjp5rhvsbezjv@DEN-
+DL-M70577/) |
+| 4.3 Report and testing | The author identified the ADVA TimeCard X2
+with built-in AXI DMA as the device that produced the 96/64 error.
+Earlier code passed traffic on hardware, but that test did not exercise
+the over-budget or netpoll cases. The author explicitly confirmed v5 was
+build-tested only. One hardware report was identifiable. [Author’s
+testing clarification](https://lore.kernel.org/netdev/CAMuE1bFcB73iDAogQ
+QKrSmj9vUvfcV9x-HahvQDXiMxq_d_4rw@mail.gmail.com/) |
+| 4.4 Series | V1–v5 are revisions of one patch. No companion patch is
+required. |
+| 4.5 Stable discussion | Searches by subject, warning text, and stable-
+list recipient found no separate nomination, objection, or reason to
+withhold the change. Direct archive pages were inaccessible through the
+web fetcher. The review evidence above comes from the retrieved mailing-
+list messages. |
+
+### Phase 5 — Code semantics
+
+| Step | Record: |
+|---|---|
+| 5.1 Function | `axienet_tx_poll()` is the sole modified function. |
+| 5.2 Callers | Probe registers it as `napi_tx` on the direct AXI DMA
+path. The TX IRQ handler masks completion interrupts and schedules this
+NAPI instance. The normal NAPI core invokes its poll callback, and
+netpoll can invoke it separately with zero budget. The DMAengine
+transmit path uses `axienet_dma_tx_cb()`. [IRQ
+handler](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1397>) · [NAPI
+registration](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3077>) |
+| 5.3 Callees | `axienet_free_tx_chain()` unmaps completed descriptors
+and consumes SKBs. `netdev_completed_queue()` and the TX statistics
+receive the actual packet and byte counts. `napi_complete_done()`
+controls permission to rearm interrupts. Under netpoll, the core sets
+`NAPI_STATE_NPSVC`, which makes completion refuse ownership release. The
+explicit budget guard also follows the documented zero-budget rule.
+[NAPI completion](</home/sasha/linux-cve/net/core/dev.c:6896>) · [NAPI
+contract](</home/sasha/linux-cve/Documentation/networking/napi.rst:67>)
 |
-| 3.5 | **Record:** No prerequisite was identified. The cast uses an
-existing C type, the underlying delay callback already accepts `unsigned
-long`, and the patch builds standalone. |
+| 5.4 Reachability | Ordinary socket traffic routed through this
+interface reaches the driver’s transmit operation. DMA completion
+schedules TX NAPI. Separately, `netpoll_poll_dev()` → `poll_napi()` →
+`poll_one_napi()` invokes the callback with zero and executes
+`WARN_ONCE` on any positive return. [Driver
+transmit](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1098>) ·
+[Netpoll](</home/sasha/linux-cve/net/core/netpoll.c:136>) |
+| 5.5 Similar code | The sibling `axienet_rx_poll()` bounds its receive
+loop by `budget` and legitimately reports received packets. The separate
+bcmgenet TX fix uses the candidate’s zero-work completion pattern. [AXI
+Ethernet RX poll](</home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:1268>) |
 
-### Phase 4 — Mailing-list evidence
+### Phase 6 — Applicability to this checkout
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 4.1 | **Record:** `b4 dig` matched the patch by patch ID. Brian Masney
-asked for a subject typo correction, clarification that the warning
-appears with `W=1`, and an updated assistance trailer. V2 addressed
-those points with the same code change. It was the latest revision
-found. The retrieved discussion contained no technical objection or
-stable nomination. [V1
-review](https://lore.kernel.org/all/aqSWlPP4YfAi15rE@redhat.com/) · [V2
-submission](https://lore.kernel.org/all/20260912000527.231245-1-
-rosenp@gmail.com/) |
-| 4.2 | **Record:** `b4 dig -w` confirmed the clock maintainers Stephen
-Boyd, Brian Masney, and Jerome Brunet, the Actions maintainers Andreas
-Färber and Manivannan Sadhasivam, and the clock, ARM, Actions, and
-kernel mailing lists were included. Masney replied. The recipient list
-establishes no review by the other recipients. |
-| 4.3 | **Record:** The author supplied the compiler diagnostic. The
-archive search found the submissions and review, with no separate bug
-report or affected-user count. |
-| 4.4 | **Record:** V2 was a single patch. The author-and-subject search
-returned V1 and V2, and the maintainer’s reply identified it as `1/1`.
-[Maintainer reply](https://lore.kernel.org/all/178965838714.360090.14541
-070378650623903.b4-ty@b4/) |
-| 4.5 | **Record:** A stable-list search for `owl-pll` and `delay`
-returned no matches. The verdict rests on the local build result. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record |
-|---|---|
-| 5.1 | **Record:** `owl_pll_set_rate()` is the only modified function.
-|
-| 5.2 | **Record:** Its sole direct reference is the `.set_rate` entry
-in `owl_pll_ops`. The Owl PLL declaration macros attach those operations
-to clocks. The common clock framework dispatches through
-`core->ops->set_rate`. [Operations table](/home/sasha/linux-
-cve/drivers/clk/actions/owl-pll.c:194) · [Framework
-dispatch](/home/sasha/linux-cve/drivers/clk/clk.c:2507) |
-| 5.3 | **Record:** The callback obtains the PLL setting from
-`_get_pll_table()` or `owl_pll_calculate_mul()`, updates the register
-through `regmap_read()` and `regmap_write()`, then calls `udelay()`. |
-| 5.4 | **Record:** A runtime rate request can follow `clk_set_rate()` →
-`clk_core_set_rate_nolock()` → `clk_change_rate()` → the Owl callback.
-The build failure occurs while compiling the function and requires
-neither hardware nor a userspace clock request. |
-| 5.5 | **Record:** The only other `udelay()` in `drivers/clk/actions/`
-is `udelay(1)` in the reset driver. The similar Palmas and MMP clock-
-driver calls use `int` and `unsigned int` delay fields, respectively. |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record |
-|---|---|
-| 6.1 | **Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-at `1a0388846138`. The uncast call is present at line 189, and the local
-32-bit ARM header defines `MAX_UDELAY_MS` as 2. |
-| 6.2 | **Record:** `git apply --check --verbose` passed. The checkout,
-`HEAD`, and candidate parent all have the same driver blob,
-`869690b79cc16`. No backport adjustment is needed. |
-| 6.3 | **Record:** Path-limited history found the configurable-delay
-introduction. The reproduced diagnostic confirms that no equivalent fix
-is effective in this checkout. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6`, at
+`1a0388846138`. The local callback passes the ring size to reclaim,
+completes only when `packets < budget`, and returns `packets`. The
+defect is present. |
+| 6.2 Application | `git apply --check --verbose` accepted all three
+hunks with a 49-line offset. No edits were needed. I also applied the
+patch to a temporary copy of the tracked driver and compiled the changed
+object. |
+| 6.3 Equivalent fix | The local source and path-limited history confirm
+that no equivalent fix supersedes the candidate. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 7.1 | **Record:** **PERIPHERAL**, in the requested classification. The
-affected file implements the Actions Semiconductor Owl PLL provider.
-`CONFIG_CLK_ACTIONS` includes `owl-pll.o` and depends on `ARCH_ACTIONS`
-or `COMPILE_TEST`. [Driver Kconfig](/home/sasha/linux-
-cve/drivers/clk/actions/Kconfig:2) · [Object
-selection](/home/sasha/linux-cve/drivers/clk/actions/Makefile:3) |
-| 7.2 | **Record:** Local Actions clock history shows ongoing but
-intermittent maintenance, including rate-callback conversions in January
-2026. Blame shows the delay expression itself has persisted since 2019.
-|
+| 7.1 Criticality | **PERIPHERAL** by affected population. The change is
+confined to one hardware driver’s direct-DMA TX path. |
+| 7.2 Activity | The last 20 commits under
+`drivers/net/ethernet/xilinx/` show active maintenance, including
+descriptor accounting, DMA shutdown, and buffer release. The incorrect
+return survives those changes. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record |
+| Step | Record: |
 |---|---|
-| 8.1 | **Record:** The verified affected population is builders
-compiling the Actions clock driver for 32-bit ARM with Clang and extra
-warnings. The tested `multi_v7_defconfig` enables `ARCH_ACTIONS`,
-`CLK_ACTIONS`, and `CLK_OWL_S500`. |
-| 8.2 | **Record:** With Clang 21.1.8, compiling the object was
-sufficient. Default flags produced no diagnostic, `W=1` produced the
-warning, and `W=1e` made it fatal. Kbuild also enables `-Werror` through
-`CONFIG_WERROR`. There is no runtime trigger for this failure. [Warning
-selection](/home/sasha/linux-cve/scripts/Makefile.warn:113) · [Warnings-
-as-errors selection](/home/sasha/linux-cve/scripts/Makefile.warn:201) |
-| 8.3 | **Record:** **MEDIUM** severity. A strict build stops before
-producing the object. No runtime failure was reported in the patch
-discussion. |
-| 8.4 | **Record:** The benefit is concrete for strict ARM builds.
-Regression risk is very low because the cast preserves the delay value,
-as confirmed in the generated code, and leaves the driver interface
-intact. |
+| 8.1 Population | Systems using `CONFIG_XILINX_AXI_EMAC` with direct
+AXI DMA are affected. The zero-budget warning additionally requires
+netpoll to service that interface. |
+| 8.2 Trigger | The local default ring has 128 descriptors and the
+registered NAPI weight is 64. More than 64 completed packets can
+therefore produce the reported error. Exactly 64 can request an
+unnecessary repoll. Under netpoll, a single reclaimed packet suffices
+for the warning. Unprivileged traffic can exercise the normal transmit
+path. The frequency of the required completion backlog is unmeasured. |
+| 8.3 Severity | **MEDIUM.** The normal path emits a one-time error,
+deducts the inflated count from the shared softirq budget, and
+ordinarily repolls after a full-budget return. Netpoll has a separate
+`WARN_ONCE`. The hardware report establishes the accounting failure. It
+records no crash, hang, or data loss. [Core poll
+check](</home/sasha/linux-cve/net/core/dev.c:7857>) · [Softirq budget
+deduction](</home/sasha/linux-cve/net/core/dev.c:8091>) |
+| 8.4 Trade-off | **Moderate benefit, low regression risk.** The patch
+corrects a field-observed failure and the netpoll warning with two
+executable-line replacements. The remaining uncertainty is interrupt
+timing on hardware with the final revision. |
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-**9.1 Record:** The evidence for backporting is the reproduced build
-error, successful patched build, exact preimage match, and value-
-preserving one-line change. The limiting factor is that default-warning
-builds already succeed. Hardware execution and the number of affected
-builders remain unverified. Neither is needed to establish the compiler
-failure.
-
-**9.2 Record:** The local stable rules explicitly include build errors.
-[Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
-
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Value-preserving cast,
-successful strict ARM object build, disassembly checked. |
-| Fixes a real user-affecting bug | PASS | The original object build
-exits with an error under `W=1e`. |
-| Important issue | PASS | Reproducible build blocker in a supported ARM
-configuration. |
-| Small and contained | PASS | One changed line in one driver callback.
-|
-| No new feature or API | PASS | Only the type of the delay argument
-expression changes. |
-| Applies to this tree | PASS | Exact parent blob, clean apply check,
-successful patched build. |
-
-**9.3 Record:** The applicable exception is a **build fix**.
-
-**9.4 Record:** The verified strict-build failure and very low
-regression risk justify backporting this commit to v7.3.6.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For backporting:** field report, both core checks
+present locally, verified introducing commit, maintainer guidance,
+independent review, clean application, object compilation, and passing
+control-flow tests. **Against:** limited hardware population and no
+final-revision board test. **Unresolved:** field frequency and on-device
+interrupt timing after rearm. |
+| 9.2 Stable rules | **1. PASS** — the NAPI contract, code inspection,
+build, and isolated tests support correctness. **2. PASS** — a user
+observed the precise error. **3. PASS** — incorrect shared-budget
+accounting and a reachable kernel warning are meaningful stability
+issues of medium severity. **4. PASS** — one function, +9/−4 including
+comments. **5. PASS** — no feature or API addition. **6. PASS** — the
+exact patch applies and the changed object compiles against v7.3.6.
+[Local stable rules](</home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:6>) |
+| 9.3 Exceptions | None needed. This qualifies as a driver correctness
+fix. |
+| 9.4 Decision | The observed failure, local applicability, and narrow
+change justify the backport despite the hardware-testing gap. |
 
 ### Verification
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the candidate with a path-limited subject search. `git
-show -s --format=fuller` verified the subject, body, authorship, and
-complete trailers. |
-| 2 | `git show --numstat -p` established the single-line change. Read
-the local function, field declaration, and ARM macro. Compared both
-compilations with `llvm-objdump -dr` to verify the delay argument and
-call. |
-| 3 | Ran line-limited blame, inspected `9831289f6f629`, and checked
-ancestry against `v5.0`, `v5.1-rc1`, `v5.1`, and `HEAD`. Ran path-
-limited file, author, and function-name history searches and checked
-`MAINTAINERS`. |
-| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches failed, so I
-retrieved both complete threads with `lei q --no-save` and searched the
-public and stable archives. The retrieved messages verified revisions,
-recipients, review feedback, and single-patch scope. |
-| 5 | Semcode was unavailable. `git grep` and source reads traced the
-operations table, S500 clock registration, framework dispatch, callees,
-and neighboring delay calls. |
-| 6 | Checked the exact release tag, Makefile version, driver blob IDs,
-working-tree contents, related history, and forward patch applicability.
-|
-| 7 | Read the Actions Kconfig, Makefile, and maintainer entries.
-Inspected the latest 20 local commits under `drivers/clk/actions/`. |
-| 8 | Built only `drivers/clk/actions/owl-pll.o` from isolated v7.3.6
-sources. Initial scratch setup omitted several Kbuild inputs. After
-restoring them from `HEAD`, the default, `W=1`, and `W=1e` checks
-completed. The original strict build exited 2 at line 189. Patched `W=1`
-and `W=1e` builds exited 0 without diagnostics. |
-| 9 | Checked the local stable rules and mainline ancestry. Removed the
-scratch directory and verified the checkout’s driver still matched
-`HEAD`. No full kernel link or hardware test was performed. |
+- **Phase 1.** Checked the repository root, `git describe HEAD`, `HEAD`
+  SHA, and Makefile version. Located the candidate by path-limited
+  subject search and read its full Git message. The matching project
+  directory had no memory index.
+- **Phase 2.** Compared `git show --numstat`, normal-context and zero-
+  context diffs, and the before/after callback. Confirmed the single
+  file, +9/−4 count, and two executable replacements.
+- **Phase 3.** Blamed the poll and reclaim functions, read both
+  introducing diffs, checked release boundaries and local ancestry with
+  `git merge-base --is-ancestor`, and inspected path-limited file,
+  author, and related-fix history. Read the bcmgenet diff and local
+  maintainer entries.
+- **Phase 4.** Ran `b4 dig -c`, then `-a`, `-w`, and `-m` separately
+  after the installed version rejected combined modes. Read the five
+  revision threads and searched the archive for the warning and stable
+  discussion. Direct web requests failed, including HTTP 403 responses.
+  The b4 archive search retrieved the review threads and returned no
+  stable-list matches.
+- **Phase 5.** Used source searches and function bodies because semcode
+  was unavailable. Traced socket transmit, IRQ scheduling, ordinary and
+  threaded NAPI dispatch, netpoll dispatch, SKB consumption, queue
+  accounting, and interrupt rearm. Compared the RX and DMAengine paths.
+- **Phase 6.** Ran the clean-apply check, applied the exact diff to a
+  temporary copy, and compiled `xilinx_axienet_main.o`. The first x86
+  build optimized away the callback. Rebuilding with static functions
+  retained and checking with `nm` verified that the object included both
+  `axienet_tx_poll` and `axienet_free_tx_chain`. The tracked driver
+  stayed unchanged.
+- **Phase 7.** Checked the driver Kconfig, Makefile, `MAINTAINERS`, and
+  the last 20 path-limited subsystem commits.
+- **Phase 8.** Verified the default ring size, NAPI weight, core error
+  and repoll branches, shared-budget deduction, netpoll warning, and DMA
+  interrupt register semantics. An isolated C harness ran the actual
+  reclaim and poll function bodies with mocked kernel and hardware
+  operations. All **28 cases per version** matched their expected
+  behavior across budgets 0 and 64, seven completion counts including 64
+  and 96, and both completion-permission outcomes. The patched callback
+  returned zero throughout, retained packet and byte accounting, and
+  rearmed only when permitted.
+- **Phase 9.** Compared the findings with the checkout’s stable rules.
+  **Unverified:** runtime behavior of v5 on an AXI Ethernet board,
+  including physical interrupt reassertion, and the frequency of the
+  failure in deployed systems.
 
 **YES**
 
- drivers/clk/actions/owl-pll.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/clk/actions/owl-pll.c b/drivers/clk/actions/owl-pll.c
-index 869690b79cc16..5e30ce35f2f5e 100644
---- a/drivers/clk/actions/owl-pll.c
-+++ b/drivers/clk/actions/owl-pll.c
-@@ -186,7 +186,7 @@ static int owl_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index 612d34350f442..0d290fcbe0f43 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -1035,9 +1035,9 @@ axienet_start_xmit_dmaengine(struct sk_buff *skb, struct net_device *ndev)
+  * axienet_tx_poll - Invoked once a transmit is completed by the
+  * Axi DMA Tx channel.
+  * @napi:	Pointer to NAPI structure.
+- * @budget:	Max number of TX packets to process.
++ * @budget:	NAPI budget, or 0 when polled by netpoll.
+  *
+- * Return: Number of TX packets processed.
++ * Return: Always 0.  TX completions are not counted against the budget.
+  *
+  * This function is invoked from the NAPI processing to notify the completion
+  * of transmit operation. It clears fields in the corresponding Tx BDs and
+@@ -1069,7 +1069,12 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
+ 			netif_wake_queue(ndev);
+ 	}
  
- 	regmap_write(common->regmap, pll_hw->reg, reg);
- 
--	udelay(pll_hw->delay);
-+	udelay((unsigned long)pll_hw->delay);
- 
- 	return 0;
+-	if (packets < budget && napi_complete_done(napi, packets)) {
++	/* The whole ring was reclaimed above, so there is nothing left to
++	 * poll for: complete with no work done, as TX completions do not
++	 * count against the budget.  netpoll polls with a budget of 0 and
++	 * must not complete NAPI.
++	 */
++	if (budget && napi_complete_done(napi, 0)) {
+ 		/* Re-enable TX completion interrupts. This should
+ 		 * cause an immediate interrupt if any TX packets are
+ 		 * already pending.
+@@ -1078,7 +1083,7 @@ static int axienet_tx_poll(struct napi_struct *napi, int budget)
+ 		axienet_dma_out32(lp, XAXIDMA_TX_CR_OFFSET, lp->tx_dma_cr);
+ 		spin_unlock_irq(&lp->tx_cr_lock);
+ 	}
+-	return packets;
++	return 0;
  }
+ 
+ /**
 -- 
 2.53.0
 
