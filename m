@@ -2,67 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97DCD60A3819
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DE26079604
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mAQOUFd6;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T2wB3sAz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wEjX0Np3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=; b=mAQOUFd6zVTFrJ
-	P3YE1EJIzukF2o5VcNBG1d+SuT6kz32m6zj+C4wYDj2YYq7nDPdqBXE+HxkGen6aOnu3Mh9aTkrPQ
-	oWYIX6V557TkqIb/lhFgqUGhuDcpcqz71qZLlgcx2JQNcfWmGnuRhrvsjvFU+REwfltonjt9V34u2
-	uDSoMZ7CLCH3hsp94TYQ+vD133PRnsaGyPG7mRfKvlFdCvK8XHiorNoCnPDehMkJTB6BW5APuwynh
-	YiR9N2kaqHhuZlBRHXEHjDssjfnftQZRTnIiN6nBZVUXCRPTwnSkxxloyHI9/3D3T4kl5Gxumg+4l
-	0gbIZJ+vUYqs2iPuy3UA==;
+	List-Owner; bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=; b=wEjX0Np31Jd/52
+	7t06Slq/zL82d0Qg0gX2e12LX3JihPcguFT06hOonwwXypMloDh1FZXn3m9ayooUaX0pZKT5awAux
+	SIPNUJf8LIsPICHjy85wxT9JfOqBnDI4Bmrcn0o4MmQwX/IjvTbfhX2xOUu3kPerg0EBVplH7OGtk
+	JpT8GmqzFT+j80h+ByjHF5utSUU7XY4KZ0s6YIqSOqhl3RzQNRjUhgAyjfzKWOuS9N13GSTZdidtf
+	uTMbXih1XTtO9LLVHzzz+rXfWZf9jU9hd8Ddw2Dx+kZegQDL/GLuLk3aUi3Lz8x0DFtstJ+to2DTO
+	mBVIRLvge6MPNYGKmrYw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgyL-00000008e6f-0Itu;
-	Mon, 21 Dec 2026 17:14:53 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfgzn-00000008eSn-1SYX;
+	Mon, 21 Dec 2026 17:16:23 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgyE-00000008e2d-3cq2
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:14:47 +0000
+	id 1xfgzl-00000008eSS-2vQX;
+	Mon, 21 Dec 2026 17:16:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 90A0E40129;
-	Mon, 21 Dec 2026 17:14:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E921F000E7;
-	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id F314F6218C;
+	Mon, 21 Dec 2026 17:16:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F000D9;
+	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873286;
-	bh=sO1xOUt2d45S5g2WfM2FbgX9PBW38T54x32HMLucYdo=;
+	s=k20260515; t=1797873380;
+	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T2wB3sAzFWbTYCh/dsOeZaxBETBxXjTN9uXAad/8NgM04nb70OeOh/z+ofARgIim0
-	 UwL6G0ZctrTMMlw2iYN5a7vRYWavizlpGkBL0lwmjLEpXH/zhBVKp2vSH9GkQa7v2U
-	 nJfLVZd25m0o1gTlnQf1j5D6zdPG2al0YA8PUyWjyt7GA4tyrmg+3RILqvkXamf0sr
-	 qTr6AkfDHJmRqDOFeTkAyV7tkI2jJ0S0jwMcQDZRQoTZxd44virAuln6uc0/+snREB
-	 S2Sa7LWVN7kTjkSTSNjHnsxBelPKI1gVTSnyaakB1D34rWea5VQtf9oBYbK45yW/0D
-	 RIXCiDIarLUyw==
+	b=K+6WoRkz79MNKFqYhRiI693fBVwfeZMq2mMt9Q7n+JSpA71+Km0lOYU+RVsBMiCBN
+	 4QY5YG36UyNfXognnD1bcP4sQ0cRAp3TL4nbVUhHPCECrN9mIQJtoS1MA1iNKWmdzk
+	 EaLO/PrPBn0CVphPnEzCUxmdzmtfeqoH4ok9dcrSzoW64UVsuppOwi1ShPwYEIMhHu
+	 an6Qvboc0G9nOjM0w+OvWY5eb/kRkJVV+x5WFvNSovTREyOz5FGrfcSYctt4rrsT0S
+	 WKuHTCW0e0sLPpPtsBxGLo4VlTB27aYOthdQtTyQSbnKRqnoKbt9pZzWB56lWmpHMB
+	 O2C6XspwMHlog==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chancel Liu <chancel.liu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Vladislav Leonov <vlad@zlab.su>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	Xiubo.Lee@gmail.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	shawnguo@kernel.org,
-	alsa-devel@alsa-project.org,
-	linuxppc-dev@lists.ozlabs.org,
+	jic23@kernel.org,
+	heiko@sntech.de,
+	linux-iio@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ASoC: imx-pcm-rpmsg: Flush pending work in hw_free
-Date: Mon, 21 Dec 2026 11:49:23 -0500
-Message-ID: <20261221171316.1184659-48-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] iio: adc: rockchip_saradc: Add support for RV1106
+Date: Mon, 21 Dec 2026 11:50:15 -0500
+Message-ID: <20261221171316.1184659-100-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -86,358 +80,428 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Vladislav Leonov <vlad@zlab.su>
 
-[ Upstream commit bbe41586cdfa9aeb95d24b5682ce3a0f528e9648 ]
+[ Upstream commit 1c03ac89d78954799438935ccc3382e83ed9d34c ]
 
-imx_rpmsg_terminate_all() queues the TERMINATE message to the workqueue
-and returns, while the DAI hw_free() synchronously gates the audio
-clock. The two can then run concurrently, and this concurrent access to
-the shared audio clock path can cause a stop failure or even hang the
-system.
+The Successive Approximation ADC (SARADC) in RV1106 uses the v2
+controller and supports:
+- 10-bit resolution
+- Up to 1MS/s sampling rate
+- 2 single-ended input channels
 
-Flush the workqueue in a new component hw_free(), which runs before the
-DAI hw_free(), so TERMINATE is fully handled before the clock is gated.
-CLOSE stays the last message.
+"dt-bindings: iio: adc: rockchip-saradc: Add RV1106 compatible"
+documents "rockchip,rv1106-saradc" as falling back to
+"rockchip,rk3588-saradc" (see Link below). The two IP blocks are not
+equivalent, though: per the RV1106 TRM v0.3, chapter 20 (SAR-ADC),
+RV1106 only has 2 channels at 10-bit resolution, versus 8 channels
+at 12-bit on RK3588. Without a dedicated match entry, the driver
+binds via the fallback compatible and uses the RK3588 channel table,
+which reports 8 channels instead of 2, and an in_voltage_scale that
+is off by exactly 4x (4096 vs 1024 full-scale).
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Shengjiu Wang <shengjiu.wang@gmail.com>
-Link: https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-concurrent-v1-1-c1fb8c33f4db@nxp.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Add a dedicated compatible/data pair for RV1106 with the correct
+2-channel, 10-bit layout.
+
+Tested on a custom RV1106-based board, with:
+
+  &saradc {
+	vref-supply = <&vcc_saradc>; /* 1.8V fixed regulator */
+	status = "okay";
+  };
+
+Before this patch:
+  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
+  8
+  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
+  0.439453125
+
+After this patch:
+  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
+  2
+  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
+  1.757812500
+
+Link: https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid/
+Signed-off-by: Vladislav Leonov <vlad@zlab.su>
+Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bbe41586cdfa` to the checked-out Linux v7.3.6 tree with one
-adjustment: add the component `.hw_free` flush and retain the existing
-flush in `.close`.** The first flush orders an already-queued TERMINATE
-before the DAI releases the audio master clock. The second covers work
-queued between hardware free and close. Both the upstream patch and this
-11-line adjustment compiled for arm64. Hardware behavior was not tested.
+The 7.3.6 tree already documents `rockchip,rv1106-saradc`, but the
+SARADC driver still has no match entry for it. This patch supplies that
+entry so RV1106 boards stop inheriting the RK3588 channel table.
 
-## Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-| Step | Record: |
-|---|---|
-| 1.1 | **ASoC, imx-pcm-rpmsg.** The verb is “Flush.” The intent is to
-finish pending RPMsg stop work before releasing the stream’s clock. |
-| 1.2 | `Signed-off-by: Chancel Liu <chancel.liu@nxp.com>` · `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>` · `Reviewed-by: Shengjiu Wang
-<shengjiu.wang@gmail.com>` · `Signed-off-by: Mark Brown
-<broonie@kernel.org>` · `Link:` [original
-submission](https://patch.msgid.link/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com). These are all five trailers.
-There is no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable
-Cc. |
-| 1.3 | The author describes an asynchronous TERMINATE overlapping
-synchronous clock gating. The reported possible symptoms are a failed
-stream stop and a system hang. The message gives no affected version,
-board, trace, reproduction, or failure frequency. |
-| 1.4 | This is an explicit synchronization fix. “Flush” changes which
-operation must finish before another can start. |
+**Step 1.1.** Subject: `iio: adc: rockchip_saradc`. Action verb:
+**Add**. Claimed intent: give the RV1106 SARADC its own compatible and
+channel table.
 
-## Phase 2 — Diff analysis
+**Step 1.2.** Tags present:
+- `Link:` https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b
+  836793c43fc26d1c6d817cf9b4@changeid/ (Simon Glass’s binding patch, not
+  a bug tracker)
+- `Signed-off-by: Vladislav Leonov <vlad@zlab.su>` (author)
+- `Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>`
+  (IIO maintainer, applied the patch)
+- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
+  by:`, or `Cc: stable`. Absence of stable tags is expected for this
+  review and is not treated as a negative signal.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `sound/soc/fsl/imx-pcm-rpmsg.c`, **+11/−3**. The patch
-adds `imx_rpmsg_pcm_hw_free()`, changes `imx_rpmsg_pcm_close()`, and
-updates the `imx_rpmsg_soc_component` callback table. |
-| 2.2 | Hunk 1 adds a hardware-free callback that retrieves
-`rpmsg_info`, flushes `rpmsg_wq`, and returns zero. Hunk 2 removes the
-flush immediately before TX_CLOSE or RX_CLOSE. Hunk 3 registers the new
-callback. The affected path is PCM teardown. |
-| 2.3 | **Ordering race.** STOP queues TX_TERMINATE or RX_TERMINATE and
-returns. The worker sends the command and waits for a reply or an error.
-In the local tree, the DAI can call `clk_disable_unprepare()` before
-that worker finishes. ASoC invokes component hardware free before DAI
-hardware free, so the new flush closes this window for queued TERMINATE
-work. [Driver stop path](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:421) · [ASoC callback order](/home/sasha/linux-
-cve/sound/soc/soc-pcm.c:1153) · [DAI clock release](/home/sasha/linux-
-cve/sound/soc/fsl/fsl_rpmsg.c:86) |
-| 2.4 | The new callback is small and uses a sleepable teardown path.
-Removing the close-time flush weakens a separate ordering guarantee. A
-flush covers work queued by the time it starts. The low-power audio
-timer can enqueue a notification later. Retaining the close flush
-preserves the existing wait for work already queued when close begins.
-[Workqueue semantics](/home/sasha/linux-cve/kernel/workqueue.c:4135) ·
-[Timer callback](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:200) · [Existing close path](/home/sasha/linux-
-cve/sound/soc/fsl/imx-pcm-rpmsg.c:275) |
+**Step 1.3.** The binding that this tree already merged
+(`bdba14f6122cb`) documents `rockchip,rv1106-saradc` as falling back to
+`rockchip,rk3588-saradc`. The RV1106 TRM (v0.3, chapter 20) describes 2
+single-ended channels at 10-bit, 1 MS/s. RK3588 in this driver is 8
+channels at 12-bit. With only the fallback, sysfs shows 8
+`in_voltage*_raw` files and `in_voltage_scale` of `0.439453125` (1.8 V /
+4096). After the patch the same board shows 2 channels and `1.757812500`
+(1.8 V / 1024). The author reproduced that on a custom RV1106 board with
+a 1.8 V `vref-supply`.
 
-## Phase 3 — Git history
+**Step 1.4.** The subject says “Add support,” but the body is a
+hardware-correctness fix: the existing fallback binds the wrong
+`rockchip_saradc_data`. It is a device-ID addition to a driver that
+already implements the v2 controller.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame attributes both the queued TERMINATE and the close-time
-flush to `3c00eceb2a539`, which introduced the PCM driver.
-`b73d9e6225e86` introduced the DAI clock release. Both first appear in
-the **v5.13** release cycle and are ancestors of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target to follow. Blame and release-tag
-ancestry independently establish the origin of both sides of the race. |
-| 3.3 | The recent local change `c14f7aa4b467a` fixes `.close` being
-skipped during open rollback. It leaves TERMINATE ordering untouched.
-Compared with the candidate’s parent, the local driver differs only by
-six lines of explanatory comment in `.open`. |
-| 3.4 | Chancel Liu is a recurring contributor to this subsystem. Local
-history includes i.MX RPMsg card changes `af0d8aa7fcd5c` and
-`68bb9a7f535f7`. Reviewer Shengjiu Wang is a listed Freescale SoC sound
-maintainer and authored both original driver commits. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:10605) |
-| 3.5 | The callback slot, ordered workqueue, flush API, and required
-ASoC callback ordering all exist locally. No prerequisite change was
-identified. |
+## Phase 2: Diff analysis
 
-## Phase 4 — Mailing-list evidence
+**Step 2.1.** One file, `drivers/iio/adc/rockchip_saradc.c`, about +16
+lines. New symbols: `rockchip_rv1106_saradc_iio_channels[]`,
+`rv1106_saradc_data`, and one `of_device_id` row. Scope: single-file
+data-table addition.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID. It found one revision,
-**v1**, submitted October 19, 2026. The five-message thread contains two
-human reviews, an automated review, and Mark Brown’s application notice.
-The automated review raised the timer issue and a separate concern about
-stop transitions that bypass `.hw_free`. No human NAK or stable
-nomination appeared in the thread. [Submission and
-thread](https://lore.kernel.org/linux-sound/20261019-b4-imx-pcm-rpmsg-
-concurrent-v1-1-c1fb8c33f4db@nxp.com/) · [Automated
-review](https://lore.kernel.org/linux-sound/sashiko-
-outbox-176736@kernel.org/) |
-| 4.2 | `b4 dig -w` confirmed that Shengjiu Wang, Xiubo Li, Frank Li,
-Liam Girdwood, and Mark Brown received the patch, along with the sound,
-PowerPC, i.MX, ARM, and kernel mailing lists. Frank Li and Shengjiu Wang
-each supplied a `Reviewed-by` reply. |
-| 4.3 | The `Link:` leads to the patch submission. The thread and
-archive searches yielded no separate incident report, hardware test
-result, or affected-user count. |
-| 4.4 | The submission is a standalone **1/1** patch. The nearby
-rollback fix is separate. No companion patch was identified in the
-series or the author search. |
-| 4.5 | The stable archive returned “No results found” for both the
-patch subject and the TERMINATE/clock query. This establishes the result
-of those searches only. |
+**Step 2.2.** Before: a DT compatible list of `rockchip,rv1106-saradc`,
+`rockchip,rk3588-saradc` matches `rk3588_saradc_data` (8×12-bit, v2
+start/read, 1 MHz). A DT that lists only `rockchip,rv1106-saradc`
+matches nothing, and `rockchip_saradc_probe()` returns `-ENODEV` from
+`of_device_get_match_data()`. After: the rv1106 row is selected first
+and publishes 2×10-bit channels, still using `rockchip_saradc_start_v2`
+/ `rockchip_saradc_read_v2` at 1 MHz. Other compatibles are unchanged.
 
-## Phase 5 — Code semantics
+**Step 2.3.** Category: hardware ID / wrong platform data (logic
+correctness). `rockchip_saradc_read_raw()` reports scale as
+`IIO_VAL_FRACTIONAL_LOG2` with `*val2 = chan->scan_type.realbits`. For a
+1.8 V reference, `uv_vref/1000 = 1800`, so 12-bit is `1800/4096 =
+0.439453125` and 10-bit is `1800/1024 = 1.7578125`. Those are the
+numbers in the commit message. No locks, refcounts, or allocations
+change.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The affected functions are the new `imx_rpmsg_pcm_hw_free()` and
-the existing `imx_rpmsg_pcm_close()`. The third hunk changes their
-component registration. |
-| 5.2 | `snd_soc_pcm_component_hw_free()` dispatches the new callback
-during hardware cleanup, including eligible rollback paths.
-`snd_soc_component_close()` dispatches the close callback. Both are
-reached through ASoC’s PCM operations. [Hardware-free
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:1155) · [Close
-dispatch](/home/sasha/linux-cve/sound/soc/soc-component.c:291) |
-| 5.3 | The new callback drains the device’s ordered queue, which serves
-playback and capture. The worker calls `imx_rpmsg_pcm_send_message()`.
-Command sends wait for a response with a timeout. The flush therefore
-guarantees completion of the host worker, including its error path. A
-timeout leaves successful remote termination unconfirmed.
-[Worker](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:628) ·
-[Send and reply handling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-
-rpmsg.c:53) |
-| 5.4 | An ordinary PCM release can reach the race.
-`snd_pcm_release_substream()` drops the stream, runs hardware free for a
-configured stream, then calls close. A running stream’s STOP reaches
-`imx_rpmsg_terminate_all()`. A prepared stream can also enter hardware
-free without receiving STOP. Low-power playback can arm its timer while
-prepared, so a later timer enqueue is a concrete reason to preserve the
-close barrier. [PCM release](/home/sasha/linux-
-cve/sound/core/pcm_native.c:2776) · [STOP condition](/home/sasha/linux-
-cve/sound/core/pcm_native.c:1568) · [Prepared-state hardware
-free](/home/sasha/linux-cve/sound/core/pcm_native.c:967) · [Driver timer
-scheduling](/home/sasha/linux-cve/sound/soc/fsl/imx-pcm-rpmsg.c:552) |
-| 5.5 | The generic DMAengine PCM code provides a comparable
-`.sync_stop` mechanism for asynchronous termination. The i.MX RPMsg
-component has no such callback. Reconfiguration can invoke
-`snd_pcm_sync_stop()` without intervening `.hw_free`, which confirms the
-scope of the second review concern. That path is separate from the DAI
-hardware-free race under decision. [PCM
-reconfiguration](/home/sasha/linux-cve/sound/core/pcm_native.c:810) ·
-[DMAengine synchronization](/home/sasha/linux-
-cve/sound/core/pcm_dmaengine.c:333) |
+**Step 2.4.** The new table follows the existing per-SoC pattern
+(`rk3528` is the closest: v2, 10-bit, 1 MHz, but 4 channels, so it
+cannot be reused). Regression risk is limited to boards that declare
+`rockchip,rv1106-saradc`. Every other match entry is untouched.
 
-## Phase 6 — Local applicability
+## Phase 3: Git history
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-This checkout has the queued TERMINATE, the close-only flush, and the
-DAI MCLK release. |
-| 6.2 | `git apply --check --verbose` accepted the exact upstream diff.
-Two hunks needed six-line offsets due to the comment difference. The
-exact patch and the version retaining the close flush both compiled for
-arm64 with the RPMsg audio drivers enabled. |
-| 6.3 | Local source and path-limited history show no equivalent
-ordering fix. The rollback correction in this tree does not drain the
-queue before clock release. |
+**Step 3.1.** `rk3588_saradc_data` and its 8×12-bit table came from
+`757953f8ec6916` (Simon Xue, 2023-06-04). `rockchip_saradc_start_v2` /
+`read_v2` are the same commit. That code is in this tree. The wrong
+binding of RV1106 onto that table came later, from the compatible
+addition below.
 
-## Phase 7 — Subsystem context
+**Step 3.2.** This commit has no `Fixes:` tag. The related binding fix
+does: `da7c937e0abc8` fixes `bdba14f6122cb` (“dt-bindings: iio: adc:
+rockchip-saradc: Add RV1106 compatible”). Both are ancestors of HEAD.
+`bdba14f6122cb` (committed 2026-07-20) put `rockchip,rv1106-saradc` in
+the RK3588 fallback enum. `da7c937e0abc8` (committed 2026-09-01, merged
+in v7.3-rc6 via `iio-fixes-for-7.3a`) moved it to a standalone
+compatible and says that matches “the dedicated match table entry added
+by the driver patch.” That driver entry is not in this tree.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **PERIPHERAL**, by the requested classification. This is the
-NXP/Freescale i.MX RPMsg audio driver. Its failure can affect the whole
-machine despite the driver-specific exposure. |
-| 7.2 | The subsystem is actively maintained. The latest 20 local
-`sound/soc/fsl` commits include RPMsg rollback, DMA, runtime-PM, and
-clock fixes. The specific teardown ordering dates to the original
-drivers. |
+**Step 3.3.** Recent driver history is other SoC tables and unrelated
+IIO cleanups (`rk3528` in `8a9aa0bbd615c`, `rk3562` in `1e30116da036b`).
+None add RV1106. The patch is not labeled `X/Y`. The binding half is
+already applied; this commit is the missing driver half and does not
+need further prerequisites.
 
-## Phase 8 — Impact and risk
+**Step 3.4.** Vladislav Leonov’s only commits reachable from HEAD are
+the binding fix and `df82be40ae086` (schema enum regrouping). Jonathan
+Cameron is the IIO maintainer and applied this patch. Heiko Stuebner
+acked the original (incorrect) fallback binding.
 
-| Step | Record: |
-|---|---|
-| 8.1 | Exposure is platform- and configuration-specific. It concerns
-playback or capture using the i.MX RPMsg PCM component and an MCLK
-managed by the FSL RPMsg DAI. [Driver configuration](/home/sasha/linux-
-cve/sound/soc/fsl/Kconfig:355) · [Per-stream clock
-handling](/home/sasha/linux-cve/sound/soc/fsl/fsl_rpmsg.c:73) |
-| 8.2 | The trigger is normal stream teardown while TERMINATE remains
-outstanding. A process with permission to use the PCM device can reach
-it through ordinary audio operations. Failure depends on timing. Its
-frequency is unknown. |
-| 8.3 | **CRITICAL potential severity.** The author reports that the
-overlap can hang the system or cause stop failure. The host-side
-ordering defect is verified in source. No board-level hang was
-independently verified. |
-| 8.4 | **High benefit on affected hardware, low implementation risk
-with the close flush retained.** Hardware free can now wait for work
-from either stream, including a command timeout. The adjustment
-preserves the old close barrier at a cost of 11 added lines and no
-deletions. It does not establish that the timer itself is quiescent. |
+**Step 3.5.** The patch uses `SARADC_CHANNEL()`,
+`rockchip_saradc_start_v2`, `rockchip_saradc_read_v2`, and the existing
+`of_device_id` array. All of those are in this file. It applies on its
+own. `git merge-base --is-ancestor` confirms the driver change itself is
+not an ancestor of HEAD.
 
-## Phase 9 — Stable decision
+## Phase 4: Mailing list
 
-**9.1 Record:** The strongest evidence for backporting is the verified
-ordering defect on ordinary stream teardown, the author’s stated hang
-consequence, two human reviews, clean application, and successful arm64
-compilation. The strongest evidence against a verbatim pick is the
-removal of a close-time wait that still has a reachable producer of new
-work. Hardware failure frequency, firmware behavior on timeout, and
-hardware validation remain unresolved.
+**Step 4.1.** `b4` retrieved the thread for
+`20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid`
+(8 messages). Simon Glass’s v2 binding claimed RV1106 is compatible with
+RK3588. Krzysztof Kozlowski acked it, Heiko Stuebner reviewed it, and
+Jonathan Cameron applied it on 2026-07-20. On 2026-08-10 Vladislav
+replied on that thread with this driver patch
+(`20260810090826.146758-1-vlad@zlab.su`). Jonathan’s 2026-08-15 reply:
+the DT binding should not claim the fallback, and “looks good to me.” No
+NAK. No newer revision of the driver diff; the committed text matches
+that submission. Jonathan later asked for the binding change and the
+driver change to be resent as one series. The binding fix went out as
+`20260816113636.33635-1-vlad@zlab.su` and is what landed as
+`da7c937e0abc8`.
 
-**9.2 Record:**
+**Step 4.2.** Original binding recipients included Jonathan Cameron,
+Heiko Stuebner, the Rockchip, IIO, and devicetree lists, Krzysztof
+Kozlowski, Rob Herring, and Conor Dooley. The driver patch was reviewed
+by the IIO maintainer. The binding fix was reviewed by Joshua Crofts;
+the committed binding also carries `Acked-by: Conor Dooley` and
+`Suggested-by: Jonathan Cameron`.
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| 1. Obviously correct and tested | **FAIL for the full upstream claim**
-| The TERMINATE ordering is verified and both forms compile. A timer can
-enqueue after the early flush, so the claim that CLOSE always stays last
-is too strong. No runtime test was documented or performed here. |
-| 2. Fixes a real user-facing bug | **PASS** | Ordinary teardown allows
-the host to release MCLK while the stop worker is outstanding. |
-| 3. Important issue | **PASS** | Failed audio stop and a possible
-system hang are the stated consequences of that ordering. |
-| 4. Small and contained | **PASS** | One driver file, +11/−3 upstream
-or +11/−0 with the existing close flush retained. |
-| 5. No new feature or API | **PASS** | Uses an existing component
-callback and workqueue API. |
-| 6. Applies to this tree | **PASS** | Dry application and arm64 object
-builds succeeded. |
+**Step 4.3.** No syzbot, bugzilla, or multi-reporter thread. The bug
+report is the author’s before/after sysfs capture on one RV1106 board,
+and it matches the scale formula in `rockchip_saradc_read_raw()`.
 
-**9.3 Record:** No exception category applies. This qualifies on the
-technical merit of a runtime synchronization fix.
+**Step 4.4.** Two related patches: this driver change, and the binding
+fix already in 7.3.6. No third patch is required for the driver change
+to work. `of_match_device()` selects the first DT compatible that
+appears in `rockchip_saradc_match[]`, so a node that still lists the
+RK3588 fallback binds to the new 2×10-bit table once this entry exists.
 
-**9.4 Record:** Take the callback addition and its registration. Keep
-the three lines in `.close` that the upstream diff deletes. This fixes
-the verified TERMINATE/MCLK race while preserving the protection v7.3.6
-already gives work queued before close.
+**Step 4.5.** A direct stable-list search returned HTTP 403. In the
+retrieved development thread nobody asked for `Cc: stable` and nobody
+objected to the driver change. The binding fix, which has an explicit
+`Fixes:` tag, was merged to v7.3-rc6 inside `iio-fixes-for-7.3a`. That
+pull does not touch `rockchip_saradc.c`. The runtime fix is what is
+missing from this tree.
 
-## Verification
+## Phase 5: Code semantics
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Matched the supplied subject and blob IDs to
-`bbe41586cdfa9aeb95d24b5682ce3a0f528e9648`. Read its full message and
-trailers with `git log` and `git show`. |
-| 2 | Inspected all three hunks and `--numstat`. Read the local queue
-producer, sender, worker, timer, close handler, ASoC cleanup order, DAI
-clock operations, and `__flush_workqueue()` semantics. |
-| 3 | Ran targeted blame on both driver files. Inspected both
-originating commits and checked ancestry against the release boundary
-and `HEAD`. Reviewed path-limited driver history, author history,
-function-name searches, and the diff against the candidate parent. |
-| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` forms. Read all five
-messages. Initial direct web requests failed, and some uncached `b4`
-requests returned HTTP 503. Successful cached-thread retries recovered
-the revisions and recipients. Public-inbox mailbox searches verified the
-broader subject, related-patch, and stable-list results. |
-| 5 | Semcode was unavailable. Used source searches and direct reads to
-trace PCM release, STOP, hardware free, close, `.ack`, prepared-state
-writes, timer enqueue, worker execution, and RPMsg reply completion.
-Checked `timer_delete()` semantics and the generic DMAengine comparison.
-|
-| 6 | Checked `git describe HEAD`, the Makefile version, ancestry, local
-history, and clean patch application. Built the exact candidate’s PCM
-and DAI objects for arm64, then rebuilt the PCM object with the close
-flush retained. Disassembly confirmed the expected flush calls in each
-version. The tracked driver file was unchanged. |
-| 7 | Checked `MAINTAINERS`, FSL Kconfig and Makefile entries, and the
-latest 20 path-limited subsystem commits. |
-| 8 | Checked PCM device entry points, stream states, MCLK ownership,
-shared queue use, and response timeout handling. **Unverified:**
-hardware reproduction, frequency, affected-user count, and runtime
-behavior of either build. No sound or RPMsg device was exposed in this
-environment. |
-| 9 | Compared the findings with the checkout’s [stable kernel
-rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9). Independently counted both diff variants and confirmed
-that retaining the close flush changes the backport to +11/−0. |
+**Step 5.1.** No new functions. New data is consumed by existing
+`rockchip_saradc_probe()` and `rockchip_saradc_read_raw()`.
+
+**Step 5.2.** `rockchip_saradc_probe` is the platform `probe` and runs
+when `of_match_table` hits. `read_raw` is registered as
+`rockchip_saradc_iio_info.read_raw`, so it serves sysfs
+`in_voltage*_raw` / `in_voltage_scale` and in-kernel IIO consumers
+(`#io-channel-cells = <1>`). Not an interrupt handler and not a core hot
+path. `CONFIG_ROCKCHIP_SARADC` is `m` in `arch/arm64/configs/defconfig`
+and `arch/arm/configs/multi_v7_defconfig`, and depends on `ARCH_ROCKCHIP
+|| COMPILE_TEST`.
+
+**Step 5.3.** Probe calls `of_device_get_match_data()`, then programs
+`indio_dev->channels` and `num_channels` from the matched table and sets
+the converter clock to `clk_rate`. Scale uses `scan_type.realbits` from
+that same table. v2 reads `SARADC2_DATA_BASE + channel * 4` (`0x120 +
+ch*4`). Channel 7 is offset `0x13c`. RK3588 maps a 64 KiB window
+(`rk3588-base.dtsi`), so that offset is inside an RK3588 mapping. There
+is no RV1106 dts in this tree, so an out-of-window MMIO fault on a
+smaller RV1106 `reg` is not established.
+
+**Step 5.4.** Reachable when a board DT enables the SARADC node and the
+module is loaded or built in. Userspace can read the resulting IIO sysfs
+files. There is no in-tree RV1106 `.dts` / `.dtsi`; the users are out-
+of-tree boards. The author did hit the path on real hardware.
+
+**Step 5.5.** The same per-SoC table pattern is how RK3528, RK3562,
+RK3568, and RK3588 are described. No second RV1106-shaped gap showed up
+in this file. `rockchip,rk3576-saradc` remains a documented fallback to
+RK3588 and has no private driver row; that is outside this patch.
+
+## Phase 6: This tree
+
+**Step 6.1.** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
+`SUBLEVEL=6`, commit `1a0388846138e`, 2026-11-23). `v7.3` is 2026-10-18.
+The driver file has the RK3588 table and no `rv1106` string. The binding
+file lists `rockchip,rv1106-saradc` as its own enum entry (the rc6 fix).
+From v7.3-rc1 through v7.3-rc5 the binding still had the RK3588
+fallback. So both behaviors this patch corrects are relevant here:
+fallback DTs still bind to 8×12-bit data, and standalone DTs that follow
+the current binding do not bind at all.
+
+**Step 6.2.** The insertion context (`rk3588_saradc_data` and the end of
+`rockchip_saradc_match[]`) matches the patch hunks exactly. Expected
+result: clean apply.
+
+**Step 6.3.** `git log --grep=RV1106 --
+drivers/iio/adc/rockchip_saradc.c` is empty. No earlier driver fix for
+this compatible is present. The binding-only fix does not change which
+`of_device_id` the driver selects.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** IIO ADC driver under `drivers/iio/adc/`. Criticality:
+peripheral, one vendor SARADC. Wrong readings matter on boards that use
+those channels for voltage sensing (in-tree RK3588 boards already
+consume SARADC channels).
+
+**Step 7.2.** The file is actively extended (several SoC tables in 2025,
+plus buffer and clock fixes). The v2 ops this patch reuses have been in
+the tree since 2023.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Affected users: RV1106 boards with this SARADC described
+in DT, when `CONFIG_ROCKCHIP_SARADC` is built. Not a universal kernel
+path. No in-tree board DTS turns the node on.
+
+**Step 8.2.** Trigger is device probe plus any read of the IIO channel.
+The author’s board did this at boot with the node `status = "okay"`. An
+unprivileged process that can open the IIO sysfs files sees the wrong
+scale and the extra channels. It is not a timing race.
+
+**Step 8.3.** Failure mode is wrong voltage data: 4× low scale, and six
+channels the hardware does not have. `SARADC_TIMEOUT` is 100 ms, so a
+conversion that never completes returns `-ETIMEDOUT` rather than hanging
+the system; that timeout-on-a-missing-channel outcome was not reproduced
+here and is not the basis of the decision. The demonstrated failure is
+the channel count and the scale. Severity: **HIGH** for those boards
+(systematic measurement error), not a kernel oops.
+
+**Step 8.4.** Benefit: RV1106 readings match the 2×10-bit converter, and
+the compatible that v7.3.6 already documents actually probes. Risk: very
+low. Sixteen lines of constant data, same callbacks the driver already
+uses for other v2 parts, no change to other SoCs, no new userspace API,
+no locking. The maintainer accepted the patch and the author tested it
+on hardware.
+
+## Phase 9: Synthesis
+
+**For backporting**
+- Real, hardware-tested bug in this tree: fallback match uses the RK3588
+  8×12-bit table, so scale is off by 4× and six phantom channels are
+  advertised.
+- v7.3-rc6 already dropped that fallback in the binding and points at a
+  driver match entry that was never merged here. Standalone
+  `rockchip,rv1106-saradc` nodes currently fail probe with `-ENODEV`.
+- Existing driver, new OF id plus the smallest table that makes that id
+  correct. That is the device-ID exception, not a new driver.
+- Obvious, contained, and the surrounding code matches, so it applies
+  cleanly. v2 helpers it calls are already present.
+
+**Against backporting**
+- The subject is “Add support,” and there is no in-tree RV1106 board
+  DTS. Only boards that carry this compatible are affected.
+- The 7.3 fixes pull took the binding change and not this driver hunk.
+  That is a routing fact, not evidence that the measurements are correct
+  today.
+- No crash, deadlock, or security impact was shown.
+
+**Unresolved**
+- The RV1106 TRM text was not checked independently. The sysfs numbers
+  follow from `realbits` and were measured by the author; they were not
+  re-run here.
+- Stable-list search was blocked (HTTP 403). The development thread
+  contains no stable nomination and no objection.
+
+**Stable-rules checklist**
+1. Obviously correct and tested: **PASS**. Same pattern as the other v2
+   tables; maintainer applied it; author measured before/after on
+   hardware; scale arithmetic matches `read_raw`.
+2. Fixes a real bug that affects users: **PASS**. Wrong channel count
+   and 4× scale on RV1106, and no probe at all for the compatible this
+   tree’s binding now requires.
+3. Important issue: **PASS**. Persistent wrong ADC data on that SoC, and
+   a documented compatible that does not bind. Not a crash.
+4. Small and contained: **PASS**. One file, about 16 added lines, no
+   other SoC behavior changes.
+5. No new features or APIs: **PASS**. New compatible and static channel
+   data for hardware the binding already describes. No new syscall,
+   attribute, or module parameter.
+6. Applies to this tree: **PASS**. Context matches; v2 ops and the match
+   table are present.
+
+**Exception category:** OF device-ID addition to an existing driver,
+required because the fallback id selects the wrong converter geometry.
+
+This should be backported to the checked-out 7.3.6 tree. The binding
+half of the fix is already in v7.3-rc6; without this driver entry,
+RV1106 SARADC nodes either report RK3588’s 8×12-bit results or do not
+bind.
+
+Verification:
+- [Phase 1] Parsed subject and tags from the given message. Tags: Link
+  to the Glass binding msgid, SOB Leonov, SOB Jonathan Cameron. No
+  Fixes/Reported-by/Cc stable.
+- [Phase 1] Scale numbers checked against `rockchip_saradc_read_raw()`:
+  1800/4096 = 0.439453125, 1800/1024 = 1.7578125.
+- [Phase 2] Diff is +16 lines in `drivers/iio/adc/rockchip_saradc.c`:
+  2×10-bit `SARADC_CHANNEL` table, `rv1106_saradc_data` using v2 ops at
+  1 MHz, one `of_device_id`.
+- [Phase 2] Current `rk3588` table is 8 channels at 12-bit (lines
+  332–349). No existing 2×10-bit v2 table (`rk3528` is 4×10-bit).
+- [Phase 3] `git blame`: RK3588 data from `757953f8ec6916`. Binding add
+  `bdba14f6122cb` and binding fix `da7c937e0abc8` are ancestors of HEAD.
+  Driver file has no rv1106 commit.
+- [Phase 3] `git merge-base --is-ancestor da7c937e0abc8 v7.3-rc6` is
+  true; it is not an ancestor of v7.3-rc5. Entered via merge
+  `049094c887806` (`iio-fixes-for-7.3a`). That pull’s saradc paths are
+  only the two binding commits.
+- [Phase 3] `git log --author='Vladislav Leonov'` shows only the two
+  binding commits. `git log --grep=RV1106 --
+  drivers/iio/adc/rockchip_saradc.c` is empty.
+- [Phase 4] `b4 mbox` on `20260714131631.v2.1.0b846080833e4b836793c43fc2
+  6d1c6d817cf9b4@changeid`: 8-message thread; driver patch is the
+  2026-08-10 reply; Jonathan wrote “looks good to me” and asked for a
+  binding fix. No NAK.
+- [Phase 4] `b4 mbox` on `20260816113636.33635-1-vlad@zlab.su`: binding-
+  fix thread, Joshua Crofts reviewed it. Direct lore stable search
+  returned HTTP 403.
+- [Phase 5] `of_match_table = rockchip_saradc_match` and `probe =
+  rockchip_saradc_probe`. Probe returns `-ENODEV` when match data is
+  NULL (lines 474–476). `read_raw` uses `realbits` for scale (lines
+  187–190).
+- [Phase 5] `CONFIG_ROCKCHIP_SARADC` present in arm64 and multi_v7
+  defconfigs as `=m`. No `rv1106` string under `arch/**/*.dts*`.
+- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
+  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Python check: patch context is
+  present and `rv1106` is absent from the driver.
+- [Phase 6] RK3588 `reg` size in `rk3588-base.dtsi` is `0x10000`.
+  Channel-7 data offset `0x13c` sits inside that window. No RV1106 reg
+  size is in-tree.
+- [Phase 8] `SARADC_TIMEOUT` is `msecs_to_jiffies(100)` at line 38.
+  Timeout-on-missing-channel behavior was not executed.
+- UNVERIFIED: RV1106 TRM chapter 20 was not opened. Stable mailing-list
+  archive search failed with HTTP 403. No claim that a missing channel
+  oopses or times out is used in the verdict.
 
 **YES**
 
- sound/soc/fsl/imx-pcm-rpmsg.c | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ drivers/iio/adc/rockchip_saradc.c | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/sound/soc/fsl/imx-pcm-rpmsg.c b/sound/soc/fsl/imx-pcm-rpmsg.c
-index 30e75fee51757..54bc9e29fd88e 100644
---- a/sound/soc/fsl/imx-pcm-rpmsg.c
-+++ b/sound/soc/fsl/imx-pcm-rpmsg.c
-@@ -178,6 +178,16 @@ static int imx_rpmsg_pcm_hw_params(struct snd_soc_component *component,
- 	return 0;
- }
+diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
+index 0f0bf2906af03..5c45fae118901 100644
+--- a/drivers/iio/adc/rockchip_saradc.c
++++ b/drivers/iio/adc/rockchip_saradc.c
+@@ -348,6 +348,19 @@ static const struct rockchip_saradc_data rk3588_saradc_data = {
+ 	.read = rockchip_saradc_read_v2,
+ };
  
-+static int imx_rpmsg_pcm_hw_free(struct snd_soc_component *component,
-+				 struct snd_pcm_substream *substream)
-+{
-+	struct rpmsg_info *info = dev_get_drvdata(component->dev);
++static const struct iio_chan_spec rockchip_rv1106_saradc_iio_channels[] = {
++	SARADC_CHANNEL(0, "adc0", 10),
++	SARADC_CHANNEL(1, "adc1", 10),
++};
 +
-+	flush_workqueue(info->rpmsg_wq);
++static const struct rockchip_saradc_data rv1106_saradc_data = {
++	.channels = rockchip_rv1106_saradc_iio_channels,
++	.num_channels = ARRAY_SIZE(rockchip_rv1106_saradc_iio_channels),
++	.clk_rate = 1000000,
++	.start = rockchip_saradc_start_v2,
++	.read = rockchip_saradc_read_v2,
++};
 +
-+	return 0;
-+}
-+
- static snd_pcm_uframes_t imx_rpmsg_pcm_pointer(struct snd_soc_component *component,
- 					       struct snd_pcm_substream *substream)
- {
-@@ -279,9 +289,6 @@ static int imx_rpmsg_pcm_close(struct snd_soc_component *component,
- 	struct rpmsg_info *info = dev_get_drvdata(component->dev);
- 	struct rpmsg_msg *msg;
- 
--	/* Flush work in workqueue to make TX_CLOSE is the last message */
--	flush_workqueue(info->rpmsg_wq);
--
- 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK) {
- 		msg = &info->msg[TX_CLOSE];
- 		msg->s_msg.header.cmd = TX_CLOSE;
-@@ -618,6 +625,7 @@ static const struct snd_soc_component_driver imx_rpmsg_soc_component = {
- 	.open		= imx_rpmsg_pcm_open,
- 	.close		= imx_rpmsg_pcm_close,
- 	.hw_params	= imx_rpmsg_pcm_hw_params,
-+	.hw_free	= imx_rpmsg_pcm_hw_free,
- 	.trigger	= imx_rpmsg_pcm_trigger,
- 	.pointer	= imx_rpmsg_pcm_pointer,
- 	.ack		= imx_rpmsg_pcm_ack,
+ static const struct of_device_id rockchip_saradc_match[] = {
+ 	{
+ 		.compatible = "rockchip,saradc",
+@@ -370,6 +383,9 @@ static const struct of_device_id rockchip_saradc_match[] = {
+ 	}, {
+ 		.compatible = "rockchip,rk3588-saradc",
+ 		.data = &rk3588_saradc_data,
++	}, {
++		.compatible = "rockchip,rv1106-saradc",
++		.data = &rv1106_saradc_data,
+ 	},
+ 	{ }
+ };
 -- 
 2.53.0
 
