@@ -2,87 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3DD8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 11:59:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DDA5606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:00:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kzv9ri5z;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=flVWJvLj;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jSpUUaOs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=41uCH+WH;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pI1bqOSU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=58/3NXaR6GdKGSMUMkU0C4uFEYelQZhQLZp8ZXWhXks=; b=kzv9ri5zA7hmIt
-	TOVF1VhHCipFUKPbGjAJkUP/yzmbrKqq/upy6Xmbbdun0Q8YE917puzBA+4yokT8WYD6Fdi9EqEEO
-	vYs37Ow27i1jBcSwjdFvRabXYsMbPWBIBaevfaVYOKG9wm8MFHfTEs/ytC7oQrDFmcTBMEJ0YsEpd
-	Oqvh9tXm2oiRBzPj8yVoej2rCApY2XtZttqpxw4IV8VxO1kuHOdEduD5IjwTVGCZ1e/jxRNdjhu+6
-	pJcibDnyV615+zPBb83g/cagkP3MmVexw5yzT0gK864PhIznYtHMkwM+MOdbn7uheaX7QY1xkViTq
-	GGeLA0r2tzXQv6uKAl1g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=80e5CyjcClj2MLte6x4cpNu3n/e1u4vbMGb6FwZ+1hM=; b=41uCH+WHz+e94f8lxzPCkrPmbA
+	TR9Uh4dRMND0EUyUCSljOeroy5lT4sff6CK0gK54zGAaRzG+gHerhZlM5dXkBGjn+3nh8jqmXvRHj
+	D1xmyhB/MKbRw6SvchPsSkMcDJBGpOqIuSCIdKf/0lzhWDqvvTvmFA4C9j/DwX9dov5D0Mlj60AKq
+	ACfnBVzyJlUGYp4pJsSTwUpFG0VCIHT6KLI/eJ9WXw1Bdk2YQb5RCbZxLtCUor+SlV1SIsRm3u0jO
+	rFdtVHVdqFGmoAgFpjTN7LZ/MelCmU9TfcY8ZL+4OhLhRdD+jb0ksZsBgd9EDypQOvZ5LmTEiyrTS
+	lfyNa37Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc2u-00000007uy7-49Ip;
-	Mon, 21 Dec 2026 11:59:16 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc1G-00000007tQ6-0TOv;
-	Mon, 21 Dec 2026 11:57:34 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
-	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=58/3NXaR6GdKGSMUMkU0C4uFEYelQZhQLZp8ZXWhXks=; b=flVWJvLjyasaen+1c9bXCkYPjX
-	3pzayCFEh+wvW/O4vmGKkT8VjGK0oTRZrGL+9iaHDTEbOy/wYoU//SItryeJOn+vyLESG4DAhIcJm
-	qMTQA9rIzjWHzJSnCYghGKto04ihggeew250sOSpnViQf04TuwqPTy3MJ7ZnGSSgwJqmISg42kCAX
-	TEmzkxs/YTvirNnplocrwOfFyogVFadjJ5693EkEBXGucmHUdowtzEWJob0MFuc4mEtwdgZL+Zze4
-	/WRwCg73Dxfb29HcZSbNHrrOBdWQvNAeQqcJkyUON9oFxmTbemXRKlP/GQjFfqS0AYYQnp723BfJZ
-	iSMAkX0g==;
-Received: from bali.collaboradmins.com ([148.251.105.195])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc18-0000000AQAk-3648;
-	Mon, 21 Dec 2026 11:57:30 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1797854240;
-	bh=P/j7C+E1KMfHXUPllwWNrf+LGCs0V4PYLvJMaRqSXC4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=jSpUUaOsySsQmqgf7SiJizTcQHAIMec80wb9oNqgtPKYw4AEFJr4noF6Z8qP4DnvW
-	 v8gQyXZtNyTizQXp61u1B7k8W6mw0de1cnVouHfBvnZ19vIKxTh+45gew+ONUrfp+I
-	 pDSG9MVPqB4QGoU5zhCD0x3wY3bZzLHcLbUoRKXk8xBVc1SaUFeB00pPMSstEVnnKm
-	 rTauqoi9O2vzNaykdqWUpm0ek8gakEz8Y7TW+X7+7mbEDATt+8Mfpo19Qzx3NvdA79
-	 HyHNOZT37TguQiqv4A4+akGBJ+d8TkyN6oULtM1zAzRDMA7u0weIS5UgwEDC2GgYXH
-	 Km17+8v8ToOcA==
-Received: from [100.64.1.21] (unknown [100.64.1.21])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: kholk11)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 3563C17E034F;
-	Mon, 21 Dec 2026 12:57:20 +0100 (CET)
-Message-ID: <54d000a0-8d5b-4b79-8c67-3310b59767bc@collabora.com>
-Date: Mon, 21 Dec 2026 12:57:19 +0100
+	id 1xfc3f-00000007vM6-2QcV;
+	Mon, 21 Dec 2026 12:00:03 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfc3c-00000007vKt-2nvy
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 12:00:02 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A113B1576;
+	Mon, 21 Dec 2026 03:59:56 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 009FD3F85F;
+	Mon, 21 Dec 2026 03:59:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797854399; bh=VPAsaLP65TrCW0B2F/nUi3X7gdvhJ70T3pfwsPKy1io=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=pI1bqOSUeUpYlu8soOibAxJit2OlAnQLAh2fWZpcbAGfGCXp4Qz6SomRy6uIvnwDh
+	 3j21eJt+p10Pm5ZgM4EUQ0w2etFa2vbIr217E5QTWeoSnPXTl64WyR8u/tSCfvlnm2
+	 rp7ofgodcvqQ1JGbNwqClzYD4nkFBp6M0eFmhRec=
+Date: Mon, 21 Dec 2026 11:59:57 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
+	regressions@lists.linux.dev,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
+	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+Message-ID: <20261221115957.GQ7232@e132581.arm.com>
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com>
+ <20261221-new-sage-elephant-bdcd20@sudeepholla>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: mmc: mtk-sd: add mt6572
-To: rva333@protonmail.com, Chaotian Jing <chaotian.jing@mediatek.com>,
- Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>,
- Wenbin Mei <wenbin.mei@mediatek.com>
-Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
-References: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Content-Language: en-US
-In-Reply-To: <20261215-6572-mmc-v1-1-70bebd084917@protonmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221-new-sage-elephant-bdcd20@sudeepholla>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_115727_168721_632530BB 
-X-CRM114-Status: GOOD (  18.44  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261221_040000_826689_85875074 
+X-CRM114-Status: GOOD (  16.45  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,82 +89,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/15/26 20:54, Roman Vivchar via B4 Relay wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
-> 
-> Add compatible string for the mt6572 MMC that is compatible with the
-> mt8135 IP, but doesn't have a source_cg clock input.
+On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
 
-I bet (and I'm 95% sure) that it does have one and that you did not find it yet :-)
+[...]
 
-Please add it along with the other ones that have it as optional - you can thank
-me later for that :-P
+> > The change below uses a CPU hotplug callback to read the ID on that
+> > CPU, either at device registration or when the CPU comes online.
+> > Could you confirm if it can fix the issue?
+> > 
+> 
+> Well that is still not complete solution as we may need to take care of
+> the same in CPU suspend/resume path ?
 
-Cheers,
-Angelo
+If the CPU is already online, cpuhp_state_add_instance() runs the
+callback on that CPU. If the CPU is idle, it has to wake up to read
+the ID. So I don't see how the local read could race with CPU
+suspend or resume. Am I missing anything?
 
-> 
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> ---
-> This change was tested on Lenovo A369i and a few other devices. eMMC
-> successfully reached HS200 mode, while microSD also correctly
-> initialized in SDR104.
-> ---
->   Documentation/devicetree/bindings/mmc/mtk-sd.yaml | 19 +++++++++++++++++++
->   1 file changed, 19 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
-> index f2687a1f4812..129a332c93b4 100644
-> --- a/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
-> +++ b/Documentation/devicetree/bindings/mmc/mtk-sd.yaml
-> @@ -30,6 +30,9 @@ properties:
->             - mediatek,mt8189-mmc
->             - mediatek,mt8196-mmc
->             - mediatek,mt8516-mmc
-> +      - items:
-> +          - const: mediatek,mt6572-mmc
-> +          - const: mediatek,mt8135-mmc
->         - items:
->             - const: mediatek,mt7623-mmc
->             - const: mediatek,mt2701-mmc
-> @@ -257,6 +260,22 @@ allOf:
->           reg:
->             maxItems: 1
->   
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: mediatek,mt6572-mmc
-> +    then:
-> +      properties:
-> +        clocks:
-> +          items:
-> +            - description: source clock
-> +            - description: HCLK which used for host
-> +        clock-names:
-> +          items:
-> +            - const: source
-> +            - const: hclk
-> +
->     - if:
->         properties:
->           compatible:
-> 
-> ---
-> base-commit: c688a972baa90e00b3a1d0a58433cda484c885a9
-> change-id: 20261215-6572-mmc-a81a3629c145
-> 
-> Best regards,
-> --
-> Roman Vivchar <rva333@protonmail.com>
+> Just disable coresight on this
+> platform or don't do power management. Looks like both are mutually
+> exclusive features on this platform(either because of h/w or f/w limitations)
 
+It's common to enable both CoreSight and CPU PM.
+
+The ETMv4 driver already reads the ETM registers on the local CPUs.
+CoreSight also has callbacks to save and restore context across CPU
+suspend and resume.
+
+I think we can keep both features enabled if the AMBA bus driver
+also reads the ID on the associated CPU.
+
+Thanks,
+Leo
 
