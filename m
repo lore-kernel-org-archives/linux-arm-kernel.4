@@ -2,70 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33DE760CCAAD
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:45:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA3560D0456
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ep9q3J+J;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRDhYq6L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2XhwwZap;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY8/igy+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=; b=Ep9q3J+JzyJ4T9
-	o3FN2jPxLv7LU9XAlDt+8b+fW9JCOWdddc/rWfOZcP1ulZAJ8wbuSsUkxnp0Kz/FmCMGFv6EhMCc5
-	Do1PI2UNR1VZp8tTd3Ry+HF81pKg5h3ODzIjHr/8VjiGjx4gy6IU6+KCm888CnU3merUcBvqp04Vb
-	8dUmiuho1cCfZ0FzlDEa34fYXm1lGYw+ezeHq+VzyWxFued0+D1yVnz+PNDbis19hALyC6V0GPRXH
-	OQAlMBuOO+JW+qkLJ6T3DywUpzCWsx15bueBw2us/97rkA+HLB/A7VtD10LKgklUq3OCTPH3F0s7H
-	c19HMMeGWY95bMZQbPfw==;
+	List-Owner; bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=; b=2XhwwZapittf3J
+	TyZW6+D4MBy/TCKXjlS/K7Ych7iaEMH99upHeOrYvp5HLE7U/YbFV/gddW7xizpTy/eZYpbPhkuuc
+	jDCHjGeXa88mryBydVwwKrnyC8fcsxngcNAP4XZBn44n6evn0K4PMgKA09qrC/HJPIDO38nW6AOTb
+	YKXEJIhQimDBjQs2b9DR7vct3J7ABp0IqxyiPeyIO8JBFhj7opIaE7+3SFg/U5iQPJulTcoaWoTuP
+	KMco/ESBvn7EfXJYGG0fw9nHVh54Ev1wK9rGmjoNXnHRpVE+UwtAmbn2vkifnqeAEV7ZHUIz3bTxa
+	ptCnHxrPSwuH4syU3Guw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhRf-00000008oPt-04ay;
-	Mon, 21 Dec 2026 17:45:11 +0000
+	id 1xfhSq-00000008olc-1RuB;
+	Mon, 21 Dec 2026 17:46:24 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhRc-00000008oPB-2GE9;
-	Mon, 21 Dec 2026 17:45:09 +0000
+	id 1xfhSp-00000008olQ-2Wns
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:46:23 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4972140D84;
-	Mon, 21 Dec 2026 17:45:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4276F1F008B5;
-	Mon, 21 Dec 2026 17:45:06 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5370E40263;
+	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E21F000D9;
+	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875108;
-	bh=54Sw/3mLap2YEz3c7CpowLQdjfGCjR+kHMvDPT9eWEw=;
+	s=k20260515; t=1797875183;
+	bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LRDhYq6LbOKRBmU39+6CK4wQ3dhqTG0Lo7aLFA1dDjtkO22bx0eGD7P0y2BfXUyns
-	 4l8LVFfxsCCicvyblRsmADBpNEilj7y7lFfw2jeBQ2WSNVeWC/TQEGcuBnjH7M06qN
-	 l31vv/DpTAwiiL7KggkErLa5CCv3hJVmducUkAIZ7R/jn9Y+YUDiZ44JnwUy/ViHnY
-	 Jrl8uAtn5tggJLFc/OdG8pggudkGcYJ/WcJzj1il76PTzbuj6dwGbIr0oc3xlEtysy
-	 y3O41yn4SFgOzhKp05ibDeM1N+r/t/Y06moIvCZ0GbBSy+9zi3fjg4LC1SiBn21e27
-	 PIABg+tB5qw5g==
+	b=FY8/igy+3buIU52WD/L4r02zl/hb0wTbXJa82EaJ/0L3ILyE26FRNmXGMv3L5McLx
+	 0AEga7NlAj3LMdALmuISobqqUwH6dztorHX/5yYp/nfOOruI7q80sS4ohLW+Cpx1IO
+	 diUsc5bblxMHym/vCQ7XDrnHXascX5MByXt0sPY6BrKSBhhtvAgvW4tLuFTD8hSH1X
+	 ylzDSRHYp/NElVmgz1gL+FPIhizLqdz09Z51zzqfpoRkqP6p9KPqfvBCzXQJHAZTby
+	 BziZ10g1zQVWVWKZgHSF2C8aCkcM+8m6jz3MAoECGNqGbeIhXoFxW3riR6Dq7eAzVO
+	 cTbPEFl4I89mQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: bui duc phuc <phucduc.bui@gmail.com>,
+	Simon Horman <horms@kernel.org>,
+	Suraj Gupta <suraj.gupta2@amd.com>,
+	Jakub Kicinski <kuba@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	sound-open-firmware@alsa-project.org,
-	alsa-devel@alsa-project.org,
+	radhey.shyam.pandey@xilinx.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	pabeni@redhat.com,
+	michal.simek@xilinx.com,
+	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: SOF: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:06:00 -0500
-Message-ID: <20261221171316.1184659-1045-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] net: xilinx: axienet: Fix IRQ error handling
+Date: Mon, 21 Dec 2026 12:06:42 -0500
+Message-ID: <20261221171316.1184659-1087-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -89,295 +85,351 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-[ Upstream commit 3531143e9cecf9728bf93a94eef0622ad2fbce53 ]
+[ Upstream commit bb2b71024976a39ed57d66bad8f9ca7e93bc3f33 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+irq_of_parse_and_map() returns 0 when parsing or mapping an IRQ fails,
+while platform_get_irq() returns a negative error code on failure.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Handle both failure cases appropriately: return -EINVAL when
+irq_of_parse_and_map() fails, and propagate the original error code
+returned by platform_get_irq() instead of returning -ENOMEM.
+
+Reviewed-by: Simon Horman <horms@kernel.org>
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Reviewed-by: Suraj Gupta <suraj.gupta2@amd.com>
+Link: https://patch.msgid.link/20260909045450.16176-4-phucduc.bui@gmail.com
+Signed-off-by: Jakub Kicinski <kuba@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `3531143e9cec` to the checked-out **Linux v7.3.6** tree. On
-MT8195 Cherry boards, the driver leaves the DSP’s coherent DMA pool
-attached after unbind. A later probe of the same device can fail with
-`-EBUSY`, leaving the SOF audio DSP unavailable. The one-line fix
-applies cleanly, its prerequisite is present, and the patched driver
-cross-compiles for ARM64. [MT8195 driver](/home/sasha/linux-
-cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [DMA assignment
-check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
-
-## Verification
+**Backport `bb2b71024976a` to the checked-out v7.3.6 tree, with a
+context adjustment.** When a required DMA interrupt is not ready,
+`axienet_probe()` can turn `-EPROBE_DEFER` into `-ENOMEM`. The driver
+core can then leave the device unbound instead of retrying, and probe
+exits before registering the Ethernet interface. I verified that the
+required-IRQ fix applies independently of the other two patches in its
+series. [Local probe](/home/sasha/linux-
+cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034) · [Driver-
+core retry decision](/home/sasha/linux-cve/drivers/base/dd.c:893) ·
+[Checked v7.3.6 backport](/tmp/axienet-irq-
+review.V5vXDLfh/candidate-v7.3.6.patch)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `git show` identified the subsystem as `ASoC: SOF:
-  mediatek: mt8195`, the action verb as “Use,” and the intent as
-  releasing the device’s reserved-memory assignment on removal.
-- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
-  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-  <liviu.dudau@arm.com>`, the `Link:` below, and `Signed-off-by: Mark
-  Brown <broonie@kernel.org>`. There are no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailers. [Commit’s Link trail
-  er](https://patch.msgid.link/20260902194712.2003414-12-
-  mukesh.ojha@oss.qualcomm.com)
-- **1.3 Record:** The author identifies a missing release on removal.
-  The message gives no affected version, observed failure, or
-  reproducer. The `-EBUSY` consequence comes from tracing the local
-  code.
-- **1.4 Record:** The neutral subject describes a real lifetime fix. The
-  old call creates a device assignment, and the MT8195 remove callback
-  never releases it. [Remove callback](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288)
+- **1.1 Record:** Subsystem `net: xilinx: axienet`. Action `Fix`. The
+  stated intent is to return the correct error when either required DMA
+  IRQ lookup fails.
+- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
+  Simon Horman <horms@kernel.org>`, `Signed-off-by: bui duc phuc
+  <phucduc.bui@gmail.com>`, `Reviewed-by: Suraj Gupta
+  <suraj.gupta2@amd.com>`, the `Link` below, and `Signed-off-by: Jakub
+  Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
+  r](https://patch.msgid.link/20260909045450.16176-4-
+  phucduc.bui@gmail.com)
+- **1.3 Record:** The body identifies two failure conventions.
+  `irq_of_parse_and_map()` returns zero, while `platform_get_irq()`
+  returns a negative errno. The driver reports `-ENOMEM` for both. The
+  message supplies no affected version, hardware report, reproducer, or
+  crash trace.
+- **1.4 Record:** This is an explicit bug fix. Its less obvious
+  consequence is loss of deferred probing. That consequence is
+  verifiable in the local IRQ and driver-core implementations. [OF IRQ
+  lookup](/home/sasha/linux-cve/drivers/of/irq.c:528) · [Deferred
+  probe](/home/sasha/linux-cve/drivers/base/dd.c:893)
 
-### Phase 2 — Diff and mechanism
+### Phase 2 — Diff
 
-- **2.1 Record:** `git show --numstat` found one file,
-  `sound/soc/sof/mediatek/mt8195/mt8195.c`, with one insertion and one
-  deletion. The only changed function is `platform_parse_resource()`.
-- **2.2 Record:** The single hunk replaces
-  `of_reserved_mem_device_init(dev)` with
-  `devm_of_reserved_mem_device_init(dev)` during probe. Both initialize
-  `memory-region` index 0. The managed helper also registers a release
-  callback after successful initialization. The subsequent index-1 DRAM
-  lookup is a separate operation. [Driver hunk](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52) · [Managed
-  helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:804)
-- **2.3 Record:** This is a resource leak. Successful OF initialization
-  adds an `rmem_assigned_device` record to a global list. Release
-  removes the record, invokes the provider’s release callback, and frees
-  the record. For the coherent pool used on Cherry, that callback clears
-  `dev->dma_mem`. The physical carveout stays reserved. [OF assignment
-  and release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
-  [Coherent-pool release](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:358)
-- **2.4 Record:** The fix leaves setup and error propagation intact for
-  the affected configuration. It adds one small devres allocation, which
-  can return `-ENOMEM` before the device acquires the pool. Later
-  managed resources unwind first. One minor difference outside that
-  configuration is that the disabled-OF stub returns `-EOPNOTSUPP` where
-  the old stub returned `-ENOSYS`. [OF header](/home/sasha/linux-
-  cve/include/linux/of_reserved_mem.h:58) · [Devres release
-  order](/home/sasha/linux-cve/drivers/base/devres.c:540)
+- **2.1 Record:** One file,
+  `drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with **6
+  insertions and 2 deletions** in one hunk of `axienet_probe()`.
+- **2.2 Record:** Previously, either RX or TX IRQ being `<= 0` led to a
+  diagnostic and `-ENOMEM`. With the patch, a zero mapping produces the
+  diagnostic and `-EINVAL`. A negative RX error is returned first,
+  otherwise a negative TX error is returned. Two positive IRQs continue
+  to the existing probe sequence.
+- **2.3 Record:** This is an error-propagation bug. On the Ethernet-node
+  lookup path, `of_irq_get()` explicitly returns `-EPROBE_DEFER` if the
+  IRQ domain does not yet exist. `platform_get_irq()` preserves that
+  value. The AXI Ethernet check is where it is lost. [OF
+  implementation](/home/sasha/linux-cve/drivers/of/irq.c:528) ·
+  [Platform IRQ implementation](/home/sasha/linux-
+  cve/drivers/base/platform.c:185)
+- **2.4 Record:** The fix matches both helper contracts. RX and TX use
+  the same helper within each branch, and both fields are signed `int`.
+  The change is confined to probe failure handling. The separate-DMA-
+  node helper still cannot distinguish an unavailable IRQ domain from
+  other mapping failures because it returns zero for both. [IRQ
+  fields](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_axienet.h:611) · [Mapping
+  failure](/home/sasha/linux-cve/kernel/irq/irqdomain.c:921)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Line-range `git blame` traced the unmanaged call to
-  `32d7e03d26fd`, “ASoC: SOF: mediatek: Add mt8195 hardware support.”
-  `git merge-base --is-ancestor` confirmed it is in `HEAD` and first
-  appeared in the v5.17 release cycle: absent from v5.16 and present by
-  v5.17-rc1.
-- **3.2 Record:** There is no `Fixes:` target. Inspection of the
-  introducing commit independently confirmed that its remove path
-  omitted the release.
-- **3.3 Record:** Path-limited history showed that `fc6c62cf1cbf` fixed
-  device-tree node references and `bc163baef5700` changed region-to-
-  resource lookup. Neither releases the DMA assignment. The adjacent
-  upstream MT8186 conversion, `6b006d357f03`, changes a different driver
-  file.
-- **3.4 Record:** Path-limited author history found Mukesh Ojha’s paired
-  MT8186 and MT8195 SOF conversions upstream. Local `MAINTAINERS` lists
-  Mark Brown as an ASoC maintainer and identifies separate SOF
-  maintainers. [ASoC maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25662) · [SOF maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:25691)
-- **3.5 Record:** Blame and ancestry checks identified the prerequisite
-  as `b71ace1a003e`, “of: reserved_mem: Introduce devres-managed
-  initialization function.” It is an ancestor of this checkout. The
-  local implementation exports the symbol GPL, and the driver declares a
-  GPL-compatible license. [Helper export](/home/sasha/linux-
-  cve/drivers/of/of_reserved_mem.c:837) · [Driver
-  license](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:523)
+- **3.1 Record:** The original driver, `8a3b7a252dca9`, already used
+  `-ENOMEM` for IRQ mapping failure and first appeared in v3.4. The
+  functional deferral bug dates to `28ef9ebdb64c6`, first released in
+  v5.3. It introduced `platform_get_irq()` for DMA IRQs on the Ethernet
+  node and retained the shared `-ENOMEM` exit. Later blame points to
+  `6b1b40f704fc3` for moving the check and `808d077f5b538` for
+  converting the error exit to a direct return.
+- **3.2 Record:** The committed message has no `Fixes` target. Earlier
+  submissions named `28ef9ebdb64c6`. Its diff confirms the introduction,
+  and `git merge-base --is-ancestor` confirms it is in local `HEAD`.
+  [Earlier submission](https://lore.kernel.org/netdev/20260903073252.339
+  250-4-phucduc.bui@gmail.com/)
+- **3.3 Record:** The upstream file history places this after
+  `90ab44517ee1f`, which propagates optional Ethernet-core IRQ errors,
+  and `2d2f18d492218`, which adjusts the optional-IRQ informational
+  check. Recent local changes include RX/TX buffer-release fixes. The
+  required-IRQ error exit is still present.
+- **3.4 Record:** The author’s path-limited upstream history returned
+  the three patches in this series. The local `MAINTAINERS` entry names
+  Radhey Shyam Pandey as AXI Ethernet maintainer. He explicitly
+  identified the earlier revision of patch 3 as a bug fix and reviewed
+  it. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29879) ·
+  [Maintainer review](https://lore.kernel.org/netdev/a371aac8-2723-45d1-
+  a226-1f523cd3d881@amd.com/)
+- **3.5 Record:** Neither companion commit is an ancestor of local
+  `HEAD`. The first supplies trailing diff context missing locally.
+  Neither supplies a function, field, or behavior needed to correct the
+  required RX/TX IRQ returns. The isolated backport passed its
+  application and return-code checks.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing list
 
-- **4.1 Record:** After an initial HTTP 503, `b4 dig` matched the patch
-  by patch ID. `b4 dig -a` found v1, patch 39/42, and v2, patch 11/12.
-  V2 is the latest match and the committed diff. The v2 cover letter
-  records a rebase. I found no MT8195-specific objection in the
-  retrieved thread. [Original
-  series](https://lists.infradead.org/pipermail/linux-
-  mediatek/2026-July/109249.html) · [V2 submission](https://lore.kernel.
-  org/all/20260902194712.2003414-12-mukesh.ojha@oss.qualcomm.com/)
-- **4.2 Record:** `b4 dig -w` confirmed recipients included Mark Brown,
-  Liam Girdwood, Peter Ujfalusi, and the sound, SOF, and MediaTek lists.
-  Mark Brown’s upstream reply identifies this exact commit. Liviu
-  Dudau’s retrieved review email explicitly scoped his review to the
-  hdlcd, komeda, and malidp DRM drivers. I therefore give the commit’s
-  `Reviewed-by` trailer no independent weight as MT8195 validation.
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/09/18/3129) · [Dudau’s
-  review](https://lists.openwall.net/linux-kernel/2026/07/07/1425)
-- **4.3 Record:** The linked message is the patch submission. Neither it
-  nor the retrieved v2 discussion supplied an MT8195 hardware test,
-  field report, or affected-user count.
-- **4.4 Record:** `b4 dig -m` retrieved the series discussion. The other
-  v2 patches convert separate drivers. Brown requested an error-message
-  update on the MT8186 sibling. The MT8195 patch likewise retains the
-  old helper name in its diagnostic, with no effect on the returned
-  error. [Series discussion](https://lore-kernel.gnuweeb.org/linux-
-  sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/)
-- **4.5 Record:** Direct stable-archive searches failed, including an
-  HTTP 403 on retry. The retrieved discussion showed no stable-specific
-  nomination or objection. The wider stable-list history remains
-  **unverified** and carries no weight in the decision.
+- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v6, patch
+  3/3**. The cover letter traces v1 through v6. Required platform IRQ
+  propagation appeared in v3, OF failure handling in v4, and `-EINVAL`
+  in v5. In v6 the author carried Simon Horman’s review and dropped the
+  historical `Fixes` trailer. Gupta had requested the more accurate OF
+  errno. Horman agreed that the OF helper’s inability to defer was pre-
+  existing. I found no later revision or outstanding NAK in the
+  retrieved threads. [Series history](https://lore.kernel.org/netdev/202
+  60909045450.16176-1-phucduc.bui@gmail.com/) · [Horman’s review](https:
+  //lore.kernel.org/netdev/20260908084944.GN40544@horms.kernel.org/)
+- **4.2 Record:** `b4 dig -w` identified Pandey, the networking
+  maintainers, Simon Horman, and the `netdev`, `linux-arm-kernel`, and
+  `linux-kernel` lists among the original recipients. Horman and Gupta
+  reviewed the final change. [Submission](https://lore.kernel.org/netdev
+  /20260909045450.16176-4-phucduc.bui@gmail.com/) · [Gupta’s review](htt
+  ps://lore.kernel.org/netdev/b2dfea6f-078d-4a8c-9b92-
+  db956e6cd18e@amd.com/)
+- **4.3 Record:** The author reported manual code inspection and compile
+  testing only. I found no board-level failure report or affected-user
+  count. A later Smatch report questioned the zero check. After the
+  author explained that zero comes from the OF helper, Dan Carpenter
+  agreed the code works. [Author’s testing statement](https://lore.kerne
+  l.org/netdev/20260909045450.16176-1-phucduc.bui@gmail.com/) · [Smatch
+  follow-up](https://lore.kernel.org/oe-kbuild-
+  all/arOIr1dTk46HVFFn@stanley.mountain/)
+- **4.4 Record:** Patches 1 and 2 concern `eth_irq`, the optional MAC
+  interrupt. Patch 3 concerns `rx_irq` and `tx_irq`, the required DMA
+  interrupts. The backport can carry patch 3’s behavior alone. [Series
+  and patch subjects](https://lore.kernel.org/netdev/20260909045450.1617
+  6-1-phucduc.bui@gmail.com/)
+- **4.5 Record:** No explicit stable nomination or objection appeared in
+  the retrieved review threads. The author left stable suitability to
+  the maintainer. A broader stable-list search found AXI Ethernet
+  **clock** deferral discussions. The exact-subject archive query
+  failed, so an exhaustive absence of stable discussion is unverified.
+  [Author’s stable comment](https://lore.kernel.org/netdev/CAABR9nEGBohT
+  LYGh9N7z5u2hMAwY3ZpU+zTpxi4_imLat8PgBA@mail.gmail.com/)
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-- **5.1 Record:** Inspection of the diff identified one modified
-  function, `platform_parse_resource()`.
-- **5.2 Record:** A scoped caller search found one direct MT8195 caller,
-  `mt8195_dsp_probe()`, installed as the DSP `.probe` operation. This
-  runs during driver initialization. [Direct caller](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:193) · [Operations
-  table](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:406)
-- **5.3 Record:** The parser attaches the index-0 pool, reads and
-  validates index-1 DRAM, then looks up register resources. Several
-  checks can fail after attachment. Later, the DSP probe can return
-  `-EPROBE_DEFER` if the IPC child has no driver data.
-  [Parser](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:44) · [Deferred-probe
-  path](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:261)
-- **5.4 Record:** The verified chain is `sof_of_probe()` →
-  `snd_sof_device_probe()` → `sof_probe_continue()` →
-  `sof_init_environment()` → `snd_sof_probe()` → `mt8195_dsp_probe()` →
-  `platform_parse_resource()`. Driver-core unbind and failed synchronous
-  probe both run devres cleanup. With SOF workqueue probing enabled, a
-  worker error is logged and cleanup occurs at eventual unbind. [SOF
-  probe dispatch](/home/sasha/linux-cve/sound/soc/sof/core.c:710) ·
-  [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
-- **5.5 Record:** The local MT8186 sibling uses the same unmanaged call.
-  Its separate upstream conversion confirms the parallel pattern and
-  introduces no dependency for MT8195. [MT8186 call
-  site](/home/sasha/linux-cve/sound/soc/sof/mediatek/mt8186/mt8186.c:52)
+- **5.1 Record:** `axienet_probe()` is the sole modified function.
+- **5.2 Record:** `axienet_driver.probe` registers it as the platform
+  driver’s probe callback. `platform_probe()` invokes it during device
+  binding. Packet transmission, reception, and interrupt handling do not
+  call this check. [Driver registration](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3274) ·
+  [Platform callback](/home/sasha/linux-
+  cve/drivers/base/platform.c:1481)
+- **5.3 Record:** Without a `dmas` property, probe obtains both required
+  IRQs from the referenced DMA node using `irq_of_parse_and_map()`, or
+  directly from the Ethernet node using `platform_get_irq()`. Probe
+  validates the DMA register mapping before checking the IRQs. Core
+  reset and `register_netdev()` come later. [Resource
+  selection](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3003) ·
+  [Interface registration](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3191)
+- **5.4 Record:** On the automatic binding path, the driver core calls
+  the platform probe and examines its result. `driver_probe_device()`
+  queues deferral on `EPROBE_DEFER` in either sign convention. An
+  ordinary `ENOMEM` result misses that test. The core also has a best-
+  effort supplier mode that can independently convert a probe failure to
+  deferral, so loss of the retry is conditional. Userspace can request a
+  bind through an owner-writable sysfs attribute. [Core error
+  handling](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Retry
+  queue](/home/sasha/linux-cve/drivers/base/dd.c:893) · [Bind
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
+- **5.5 Record:** The sibling Xilinx EMAC Lite driver already returns a
+  negative `platform_get_irq()` result directly. AXI Ethernet’s
+  DMAengine branch also propagates optional IRQ errors other than the
+  documented absence case. [EMAC Lite](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_emaclite.c:1113) · [AXI
+  DMAengine branch](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3083)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6` at
-  `1a0388846138`. The Makefile independently reports 7.3.6. The affected
-  line is present in `HEAD`. [Kernel version](/home/sasha/linux-
-  cve/Makefile:2)
-- **6.2 Record:** The local driver blob is identical to the candidate’s
-  upstream preimage, `4d6e9300a9c03`. `git apply --check --verbose`
-  passed. In an isolated ARM64 `defconfig` build, the patched MT8195
-  driver, OF reserved-memory implementation, and coherent-DMA objects
-  compiled. `nm` confirmed the driver references the symbol defined by
-  the OF object. The build had `CONFIG_SND_SOC_SOF_MT8195=m` and
-  `CONFIG_OF_RESERVED_MEM=y`.
-- **6.3 Record:** Scoped history searches and inspection of the local
-  driver, SOF teardown, and platform-bus cleanup found no equivalent
-  release. The checked-out driver was left untouched. [MT8195
-  teardown](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:288) · [Platform DMA
-  cleanup](/home/sasha/linux-cve/drivers/base/platform.c:1564)
+- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
+  commit `1a0388846138e`. The local source still returns `-ENOMEM` for
+  either nonpositive DMA IRQ. [Local error exit](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034)
+- **6.2 Record:** The unmodified upstream diff failed `git apply
+  --check`, and a three-way file merge reported a conflict. Replacing
+  only the matching RX/TX validation block resolves it. The adjusted
+  patch passed `git apply --check`, and the adjusted driver source
+  compiled to an x86-64 object against this checkout. [Checked
+  backport](/tmp/axienet-irq-review.V5vXDLfh/candidate-v7.3.6.patch)
+- **6.3 Record:** Local file history and direct source inspection found
+  no equivalent required-IRQ fix. The existing error propagation in the
+  DMAengine branch handles a different interrupt and cannot correct this
+  exit.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-- **7.1 Record:** **PERIPHERAL**, specific to the MediaTek MT8195 SOF
-  audio DSP. The driver matches `mediatek,mt8195-dsp` and is controlled
-  by `CONFIG_SND_SOC_SOF_MT8195`. [Device match](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:504) ·
-  [Kconfig](/home/sasha/linux-cve/sound/soc/sof/mediatek/Kconfig:35)
-- **7.2 Record:** The latest 20 path-limited MediaTek SOF commits show
-  maintenance through January 2026. The latest local change to this
-  specific file was the July 2025 resource-lookup conversion. Blame
-  dates the missing cleanup to the original driver.
+- **7.1 Record:** **PERIPHERAL** in tree-wide scope. This is the Xilinx
+  AXI Ethernet platform driver, selected by `CONFIG_XILINX_AXI_EMAC`.
+  [Driver Kconfig](/home/sasha/linux-
+  cve/drivers/net/ethernet/xilinx/Kconfig:26)
+- **7.2 Record:** The subsystem is active. Its latest 20 local path-
+  limited commits include DMA buffer cleanup, descriptor handling, and
+  probe changes. The relevant error conversion nevertheless predates
+  those changes.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The local Cherry board description enables the DSP and
-  supplies `adsp_device_mem`, a `no-map` shared DMA pool, at index 0.
-  This verifies an affected in-tree hardware configuration. [Cherry
-  reserved pool](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:188) · [DSP
-  assignment](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:276)
-- **8.2 Record:** The trigger is a successful pool assignment followed
-  by unbind, or a later synchronous probe failure and retry on the same
-  device. It requires no timing race. The manual sysfs unbind attribute
-  has mode `0200`. No ordinary unprivileged audio-operation trigger was
-  established. [Sysfs unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **8.3 Record:** **HIGH for DSP availability on the affected device.**
-  `dma_assign_coherent_memory()` returns `-EBUSY` if `dev->dma_mem`
-  remains set. That error propagates out of MT8195 probe. A focused host
-  test using the local helper and coherent-DMA function bodies, with
-  mocked OF dispatch and devres teardown, confirmed the old reassignment
-  fails, managed teardown permits reassignment, and devres allocation
-  failure leaves the pool unattached. Physical-board behavior and field
-  frequency remain unverified. [DMA assignment](/home/sasha/linux-
-  cve/kernel/dma/coherent.c:87) · [Probe error
-  propagation](/home/sasha/linux-
-  cve/sound/soc/sof/mediatek/mt8195/mt8195.c:52)
-- **8.4 Record:** **High benefit for affected reprobes, low regression
-  risk.** The change restores the ability to attach the DSP again and
-  frees the stale tracking record. Its scope is one probe-time call to
-  an existing helper.
+- **8.1 Record:** The affected population is hardware- and
+  configuration-specific. The retry benefit applies to AXI Ethernet
+  devices whose required DMA IRQs are obtained from the Ethernet node.
+  The separate DMA-node path gains a more accurate failure code.
+  [Device-tree binding](/home/sasha/linux-
+  cve/Documentation/devicetree/bindings/net/xlnx,axi-ethernet.yaml:40)
+- **8.2 Record:** The functional trigger is probe reaching a required
+  platform IRQ lookup before its IRQ domain is ready. This is a device-
+  binding condition. I found no ordinary unprivileged network operation
+  that triggers it. Its frequency on deployed boards is unverified.
+- **8.3 Record:** **HIGH for the affected interface.** Probe exits
+  before `register_netdev()`, and a lost retry can leave that interface
+  unavailable after the IRQ provider becomes ready. The evidence
+  establishes a device availability failure. No crash, corruption, or
+  security impact was reported.
+- **8.4 Record:** The benefit is restoration of the normal retry
+  mechanism for affected devices. Regression risk is low because the
+  change is local to failure returns. Eleven isolated before-and-after
+  cases passed, covering valid IRQs, zero mappings, deferral on either
+  IRQ, other negative errors, and simultaneous failures. These tests
+  exercised the return logic without hardware.
 
-### Phase 9 — Stable decision
+### Phase 9 — Synthesis
 
-- **9.1 Record:** The concrete rebind failure, missing release,
-  available prerequisite, identical preimage, ARM64 compile, and focused
-  lifecycle test favor backporting. The limits are hardware-specific
-  reach, one additional allocation, and no board-level test or field-
-  frequency data.
-- **9.2 Record:** Applying the requested checklist to this checkout
-  gives the following results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:11)
+- **9.1 Record:** The case for backporting is the verified loss of a
+  meaningful probe return code, its effect on interface registration,
+  maintainer review, and a small, tested adaptation. The limitations are
+  hardware-specific reach, no board reproduction, and a minor textual
+  conflict. The separate DMA-node helper’s inability to request deferral
+  remains a known limitation.
+- **9.2 Record:** The six requested stable-rule checks are below. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Matching acquire/release paths,
-ARM64 compile, focused lifecycle test |
-| Fixes a real user-affecting bug | PASS | Stale coherent-pool
-attachment can block DSP reprobe |
-| Important issue | PASS | Loss of SOF DSP availability after an
-affected retry or rebind |
-| Small and contained | PASS | One line replaced in one driver |
-| No new feature or API | PASS | Uses a helper already exported by this
-tree |
-| Applies to the local tree | PASS | Identical preimage, clean apply
-check, successful object build |
+| Obviously correct and tested | PASS | Matches both API contracts.
+Author compile-tested, local object compiled, and 11 return-code cases
+passed. |
+| Fixes a real bug affecting users | PASS | A required IRQ’s deferral
+can be lost before the interface registers. |
+| Important issue | PASS | An affected Ethernet interface can remain
+unavailable after its provider becomes ready. |
+| Small and contained | PASS | One hunk, one function, 6 additions and 2
+deletions. |
+| No new feature or API | PASS | Changes existing probe error returns
+only. |
+| Can apply to this tree | PASS | The context-adjusted backport passed
+`git apply --check`. |
 
 - **9.3 Record:** No exception category is needed. This qualifies as a
-  driver resource-lifetime fix.
-- **9.4 Record:** Backport the commit unchanged to the checked-out
-  v7.3.6 tree.
+  driver correctness fix.
+- **9.4 Record:** Apply the required RX/TX IRQ change with local
+  context. Its benefit is independent of the optional MAC IRQ changes.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the commit object with `git show` and checked its subject,
+body, author, committer, and all trailers against the supplied message.
+|
+| 2 | Read the complete diff and `--numstat`, then checked both IRQ
+helper implementations and the signed driver fields. Confirmed one hunk
+and the two failure conventions. |
+| 3 | Ran line-limited blame, inspected the introducing and refactoring
+diffs, and checked release-tag and `HEAD` ancestry with `merge-base
+--is-ancestor`. File-, subsystem-, and author-limited histories
+identified the series and distinguished the functional introduction from
+later line movement. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access failed
+and some revision queries returned HTTP errors. Retrieved the revision
+threads by message ID with `b4 mbox`, checked for newer revisions, and
+read the review and Smatch replies. Stable-list searches were only
+partially successful. |
+| 5 | Semcode was unavailable. Source searches and function reads traced
+the registered callback, IRQ providers, core retry decision, sysfs bind
+permissions, interface registration, and sibling handling. |
+| 6 | Checked the exact tag, Makefile version, and local driver
+contents. Tested the upstream diff and three-way merge, generated the
+local-context adaptation, checked its application, and compiled the
+adjusted translation unit. The tracked driver source was unchanged by
+verification. |
+| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, and the
+latest 20 local Xilinx Ethernet commits. |
+| 8 | Compiled and ran the original and adjusted validation blocks
+against 11 IRQ pairs. Read the driver-core supplier override and
+deferred-probe queue conditions to bound the impact claim. |
+| 9 | Compared the results with the checkout’s stable rules.
+**Unverified** items are board-level reproduction, field frequency,
+affected-user count, and exhaustive stable-list coverage. |
 
 **YES**
 
- sound/soc/sof/mediatek/mt8195/mt8195.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/sound/soc/sof/mediatek/mt8195/mt8195.c b/sound/soc/sof/mediatek/mt8195/mt8195.c
-index 4d6e9300a9c03..e4b6b6c18e025 100644
---- a/sound/soc/sof/mediatek/mt8195/mt8195.c
-+++ b/sound/soc/sof/mediatek/mt8195/mt8195.c
-@@ -49,7 +49,7 @@ static int platform_parse_resource(struct platform_device *pdev, void *data)
- 	struct mtk_adsp_chip_info *adsp = data;
- 	int ret;
+diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+index f9b12a7ecb511..612d34350f442 100644
+--- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
++++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
+@@ -3031,10 +3031,14 @@ static int axienet_probe(struct platform_device *pdev)
+ 			dev_err(&pdev->dev, "could not map DMA regs\n");
+ 			return PTR_ERR(lp->dma_regs);
+ 		}
+-		if (lp->rx_irq <= 0 || lp->tx_irq <= 0) {
++		if (!lp->rx_irq || !lp->tx_irq) {
+ 			dev_err(&pdev->dev, "could not determine irqs\n");
+-			return -ENOMEM;
++			return -EINVAL;
+ 		}
++		if (lp->rx_irq < 0)
++			return lp->rx_irq;
++		if (lp->tx_irq < 0)
++			return lp->tx_irq;
+ 		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO)
+ 			return lp->eth_irq;
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_err(dev, "of_reserved_mem_device_init failed\n");
- 		return ret;
 -- 
 2.53.0
 
