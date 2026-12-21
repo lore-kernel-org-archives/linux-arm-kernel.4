@@ -2,141 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF1ED606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03D26606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:33:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pGvWq5d5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Yv8lHsJ+;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dY8RR3z6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CevYBjpM;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DnxrMeoL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
-	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1UcC2nmUXqptcBCcZtsibfRaJx6p/TCxrwODSpFkFEQ=; b=pGvWq5d542JJ3U
-	n0r+qapUstk/fIwo+KOvbAEc75cCotxKEnAHXbyM3BKwDqjh6gE7N6vwFGzqAz9FojOCGVsaYWZoU
-	4REeL87ko7d8EmpAOXMGnjFGTGk3TwhZdmGyQLdviSFNLiE17FDOC/zLqB2SKb9xIFcH+njC1kQbI
-	5hKvfrXgJtUROPl0yD+65Oa22+tbB8E2nKm2HW+yj1MuG4xGatKVWRiBCBwpwQcBxnpWZnHG3SmZ/
-	txwPsw/mZ5m59m5FLzGgzMVltEh5F+L5SIpjqaa3LFBKqe2xFeZqwP+bqX1lu6jgCje4PfvvNa5f8
-	xS0zkVO61BmwlehS4sJg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=; b=CevYBjpMg+myvpgvidixTWecpq
+	LLWb6iDRGCuk3ywhExk0w2+gVgVf2W2HeWFgwZxjFxAeVm1TrNR1cXDeyiOJ3Vat3DZfqt7SR+Vo7
+	ubeMj77FB/FOoq80gYFeYjbQ0hLnMQQVhC3vosriIAGkDRuaLu00bTkymIisw3tvjoeemVd8k89cv
+	khoIKERQGHkDd93jqIVRWaJpnW1JclSyfcqHjilQnAGSZotOEMyqOKyQBTfFRcJRPaU9g1HFexiM9
+	MDPVZc5u554pgdQE9mhDEOKU71qHZgtAQbBJ6vhNtw2u83NzQ0kgsuDW8VtaPzsoVa3hL5xcA5/Y2
+	Vt06WJ1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZk4-00000007by5-1IFL;
-	Mon, 21 Dec 2026 09:31:40 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xfZlg-00000007cbr-3uFC;
+	Mon, 21 Dec 2026 09:33:20 +0000
+Received: from mgamail.intel.com ([192.198.163.7])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZjv-00000007buN-0RKM
-	for linux-arm-kernel@bombadil.infradead.org;
-	Mon, 21 Dec 2026 09:31:31 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=CC:To:In-Reply-To:References:
-	Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=1UcC2nmUXqptcBCcZtsibfRaJx6p/TCxrwODSpFkFEQ=; b=Yv8lHsJ+I3OF2nuXnIbOjB+vti
-	0dAeoCofP/fjQtL1146bYoQrzoex3liXgIpsRu8YPN7pISSs8G2qQZeBddouG+kvKl4pCMtnxov2T
-	XPUamXaUORdSWr2/a1XSCBEZggezBtEcOHpn/hqAZj/1tXnqImWPVvIf+zfvwOGlpH74Tt/U+L3XP
-	uTyFsIESr6KKi1+HEG8PIEc9unjEef26Ou5B6LX/G8JcejLyS652AkfEU6b3VMw7BTAPSZuUqvghZ
-	CyySX+eMexlMsrEALEK52XVb2CWupN75/nSc9x9VJebnm3y6ZIjafv21+Wi8bwwyK00VVNWAdSRZ4
-	XQdnEOeg==;
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZjr-0000000AKYw-1hEe
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 09:31:29 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CmLSbcMBwHfh4y8XtlcU/R7kz+JWSUjaaW8CZI1WG3zyTCYOjTHtnypRFcHX2Q1YyoWqL+aoOxw0+/iS7Fb4mLPdlEYuqRuci9htA/5T764NqHWm9Ujt9FQMDY8bg7kAHrtdP7iJnZG0nlza8KGnPwbsZhkXEZE4zXrteDnAr18Ns44C9kHqNTu3geD/KuAt3MknXaloS9V6iqTR5EBrBE7wLNSFToCEzseLkUlMMzf+LQYhnV8v60GEVUA6sKGdcS0jf6qsvaddcTvs1dC0oG/qto9njW5YLFcifNEEHnIbJ89zGtLKVoJsay5dcmnupiVcsN3uGS6Be4AwH/zJSA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1UcC2nmUXqptcBCcZtsibfRaJx6p/TCxrwODSpFkFEQ=;
- b=QRj3Ssk6CruBbk72AUiZmKWV5rbzT5bFFAMyD6Yapmwz3ZYnev814xXcSjYS12w9ijQTVluyJMfCxVFvbaz3tkNjvMh9loOXikmar+kyt4BYwBMkl0BA+FSHiezHQeQf5tqQsx6VcLajX5qTa2G1TrkO3S8RsHBCr9Ggcnwaplc3YVLrdllH5OLY4lDr6LfIfhLc9IOod8ql/xCv4xPE6BMHPQ4+sa1grsy9WQvoUu+WylhucZ9NhNQRSezK9gKVINrTNYZALBQBHcrBeDy3EC5WqGwlg5TFRJ3+YkaD+E8kCipTFw5kujySLZ4yBY+Ou6qZrFmRd5I9hsfpCq1mHQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1UcC2nmUXqptcBCcZtsibfRaJx6p/TCxrwODSpFkFEQ=;
- b=dY8RR3z6IJVkjETeJYNjBfys5sxNG/XsC4bMvYs54cMgNWJ0ZPaFkgZNAYBsykFL269wAAa8sl04tw93sVw5163O2yoeMHNvnppVUaaWeQ8n8TkduuaFdS001b1gmWg1Izh2hONFqCnV+A8rpx+R3c9P8nJ/PqRYhOiq8WWBFGdGlPctzlVJtTDFSKiHrHxMzA511D43RITnHWhSGT/57mkRMeZSXFRSWzenJSZPmIi1QDkjvYJyhWhWsNF8IauIPtNiTwzDQHD2jsNWeKblHeCw/vWfXnNApvZwh88nt+zxTdaqAtJ6kEdKh6Og5GunWNnO8+XcvZasQEui9+VwIw==
-Received: from DU2PR04CA0206.eurprd04.prod.outlook.com (2603:10a6:10:28d::31)
- by DB9PR10MB5692.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:2ec::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 09:31:13 +0000
-Received: from DU2PEPF00028D0A.eurprd03.prod.outlook.com
- (2603:10a6:10:28d:cafe::16) by DU2PR04CA0206.outlook.office365.com
- (2603:10a6:10:28d::31) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 09:31:11 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- DU2PEPF00028D0A.mail.protection.outlook.com (10.167.242.170) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 09:31:11 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 10:32:36 +0100
-Received: from localhost (10.48.87.127) by STKDAG1NODE2.st.com (10.75.128.133)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 10:31:10 +0100
-From: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Date: Mon, 21 Dec 2026 10:30:58 +0100
-Subject: [PATCH v25 1/6] dt-bindings: remoteproc: st,stm32-rproc: Add
- st,rproc-tee
+	id 1xfZle-00000007cb4-1jwa;
+	Mon, 21 Dec 2026 09:33:19 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797845599; x=1829381599;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=XWks1SmYbkcF2OGNi2kO+C9j6MW9R3iCkXB/B6LX20U=;
+  b=DnxrMeoLzuBmyn8AKpDZxn3Q8mBEnGvMePsAzHydq4VVddUMQRGqUbMQ
+   HmohNUKTRJl0q0d9cmdKreIazSilugLA+gbhROSFvrIML265oMUws+AxX
+   REOc0y3mQV5hG3Yeh+RNN2RVO+N+aZ/YonjpS+2kVH0vZ07+vzV4HBNAf
+   dTOC7d2LG32YCAg2J8PtBRYn9XxJOlrQAmU4FAGBL7BxSS3YbGiiL3Qg/
+   bBJctNDvEES55ZOR15d+f8VwecNqgA0n1ZLcS/88DPE2gfxxYCxgPqX8h
+   7Tv88DOQfEKg5mv60rfjx+dE2IwBHnsftMWlFSitzNzCVgrAdJg5ZWfe2
+   Q==;
+X-CSE-ConnectionGUID: vwEQDPFFRJS5jGNV5ehXdA==
+X-CSE-MsgGUID: IyJ7B6z4Qq+7bPCPSFEipA==
+X-IronPort-AV: E=McAfee;i="6800,10657,12002"; a="6788356"
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="6788356"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:16 -0800
+X-CSE-ConnectionGUID: IZcK0qauTdSkTUphcFaS8w==
+X-CSE-MsgGUID: zncLMDGFSYajoPBBCdBSow==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,118,1794902400"; 
+   d="scan'208";a="18936429"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO kekkonen.fi.intel.com) ([10.245.245.123])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 01:33:09 -0800
+Received: from kekkonen.localdomain (localhost [IPv6:::1])
+	by kekkonen.fi.intel.com (Postfix) with SMTP id E0EDF1205E3;
+	Mon, 21 Dec 2026 11:33:10 +0200 (EET)
+Date: Mon, 21 Dec 2026 11:33:10 +0200
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo
+From: Sakari Ailus <sakari.ailus@linux.intel.com>
+To: Kyrie Wu <kyrie.wu@mediatek.com>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Tiffany Lin <tiffany.lin@mediatek.com>,
+	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
+	Yunfei Dong <yunfei.dong@mediatek.com>,
+	Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
+	Houlong Wei <houlong.wei@mediatek.com>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nick Desaulniers <ndesaulniers@google.com>,
+	Bill Wendling <morbo@google.com>,
+	Justin Stitt <justinstitt@google.com>,
+	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	Sebastian Fricke <sebastian.fricke@collabora.com>,
+	Guangshuo Li <lgs201920130244@gmail.com>,
+	Michael Bommarito <michael.bommarito@gmail.com>,
+	Haoxiang Li <lihaoxiang@isrc.iscas.ac.cn>,
+	Qianfeng Rong <rongqianfeng@vivo.com>,
+	Tzung-Bi Shih <tzungbi@kernel.org>,
+	Alexandre Courbot <acourbot@chromium.org>,
+	Xiaoyong Lu <xiaoyong.lu@mediatek.com>,
+	George Sun <george.sun@mediatek.com>,
+	linux-remoteproc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, llvm@lists.linux.dev,
+	Mehdi Djait <mehdi.djait@linux.intel.com>
+Subject: Re: [PATCH 30/34] media: mc: pin the request callback owner until
+ release returns
+Message-ID: <ayjyVov7NffAv6wG@kekkonen.localdomain>
+References: <20261220100028.2627682-1-kyrie.wu@mediatek.com>
+ <20261220100028.2627682-31-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261221-rproc_tee_v23-b4-v25-1-4d6ee8c549af@foss.st.com>
-References: <20261221-rproc_tee_v23-b4-v25-0-4d6ee8c549af@foss.st.com>
-In-Reply-To: <20261221-rproc_tee_v23-b4-v25-0-4d6ee8c549af@foss.st.com>
-To: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
-	<mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Arnaud Pouliquen
-	<arnaud.pouliquen@foss.st.com>, Philipp Zabel <p.zabel@pengutronix.de>,
-	"Sumit Garg" <sumit.garg@kernel.org>
-CC: <linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-X-Mailer: b4 0.13.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028D0A:EE_|DB9PR10MB5692:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5c901fae-5dd6-4059-2725-08df5f4526a8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|56012099006|11063799006|6133799003|261009223027099003|3023799007|13003099007|921020|22082099003|18002099003|261021121427099003|261022105027099003|261102123227099003|261028144727099003|261026121527099003|261022075727099003|261026140227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info: nApl+lpjhhIURo2YgzCE3yuzUCZsfh9CQbelkF7zK02Gm0HX/zQ4o6SgjNzmbnMjbK3R2XDwJGr347YdHszg+7fKEMzDzrkiDajMxOMeOz1i5OqdvsXRTqeMWpsI/q552hOgNYzqxMeSN1pvmctJXcnyPF3p5nO7IKteTBFqFUqMKOIKi7I/cJrmOlrT6OUor4LootiThi/JE0oXxuu+wey0ysI6UC9GSQ5Xfy06GB80DgIaZU3eoh/Y4/qoj/O0iAYeDIv+IXg4JXwz9vAhy5ictYHASqOJAioEdcvElh52vHN6ys478Ft4+Psx/Z5fiJMDSsrfJ9gv9/iMms6dSGIIy5QgH1Cj1uybGQwx/Mg19Ek4TWGuInTEZXc37ktYV2G/ALkDbiE1jVzR3um6ulnp+NJLQYZqkZHqGMSuG90w0enuAE0DoA1SED4wg2rM6EdUW/tkd13KDOWnSKvcs2QUrQIAAFI8DcJxOz14HaHUOkTNocj8u2lshX3gs4Ed5UVH2SNqq1T96BQK/GGxe27NW6UDxwM7+t+PdfaqNLE4NG4BjmYYL00ulxkyL2JjYIumPHgZJIvxJrJ9gDH/Jt0UWHBDzK4G5CSbXjBwiVM5UXf26Gv6AF0NP9cGr1H/nnbOVsSn+Xis7VLo63vqVZXgS2CHOOYVQw0szAnAvPrxhbCx1BTwWf+7YJxCUqVDUqrqmfyV4oUnub8xkODSag==
-X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(56012099006)(11063799006)(6133799003)(261009223027099003)(3023799007)(13003099007)(921020)(22082099003)(18002099003)(261021121427099003)(261022105027099003)(261102123227099003)(261028144727099003)(261026121527099003)(261022075727099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: c+Td7qKG600QwUq29WDG02re41+IsUWsC+lYWoF7MkBX3rdNl2Bh7zaPU0MDO1weeQkdQVFIzaGlMc6Ks6ESc8oVdtHkj74JO64QQh4cnBQvSKx1XtVvO32hETXnBMSReWUzEoyI6kLa5RO0sQvLyQI9Krw7KD0acZmSCvXxY/xYJzC7qs53xxzaFHXBrOW3Ixn3M2tuiACJ5RA6TzfK0sp5sOHaPAr4GGgR4zC3GIsH87pZy9sTcInjIvIMkbXStDoVjsarubxuMy/VjRET7L5VTKPJHUbrIl25yEpHCrD7M0JkuFbF5yfHJf9YIKU7e2d9p/ActW3SahInQZ46xe59WpIDjq6QtNW3D0g92cuHWH8D9U6gqaC6rOQFaJD3/2sroqp4pCkDec52G4d7rMgD04kl6bsdyVmPahgQHdncMsVzG4fLOQCXtvfOPKEX
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:31:11.4642
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5c901fae-5dd6-4059-2725-08df5f4526a8
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D0A.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB5692
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261220100028.2627682-31-kyrie.wu@mediatek.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_093127_870763_23D5EE04 
-X-CRM114-Status: GOOD (  12.10  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261221_013318_501743_4F580683 
+X-CRM114-Status: GOOD (  29.50  )
+X-Spam-Score: -5.1 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -147,130 +115,174 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An STM32 remote processor can be controlled in two ways, depending on
-how the secure firmware partitions the system:
-- by the non-secure world, which loads the firmware and drives the MCU
-  reset and hold-boot controls directly (existing binding);
-- by the secure firmware (OP-TEE), which authenticates and loads the
-  firmware and owns the MCU reset and hold-boot controls. These are then
-  not accessible from the non-secure world.
+Hi Kyrie,
 
-This ownership is defined per remote processor by the secure firmware
-configuration: the same STM32MP15 can run either configuration depending
-on the secure services.
+Thanks for the patch.
 
-Add st,rproc-tee, a reference to the OP-TEE node plus the identifier of
-the remote processor in the secure firmware. When it is present, resets,
-hold boot and the TrustZone syscon must not be described.
-Existing DTS without st,rproc-tee are unaffected: resets stays required
-for them.
+On Sun, Dec 20, 2026 at 06:00:24PM +0800, Kyrie Wu wrote:
+> Media requests can outlive their media file and devnode registration. Pin
+> the module owning the media devnode before entering a custom request
+> allocator and retain that reference until the final request free callback
+> returns.
+> 
+> Snapshot the owner under graph_mutex, reject an unregistered device or
+> unloading module, and balance the reference on allocation and file
+> descriptor failures. Save the owner locally before req_free can release the
+> request memory.
+> 
+> Detach the media devnode under graph_mutex before unregistering it.
+> Request allocation snapshots and pins the callback owner under the same
+> lock, so it cannot look up the node while teardown releases it.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
----
-Changes in v23:
-- st,rproc-tee now references the linaro,optee-tz node instead of a
-  dedicated TA node; remoteproc-tee.yaml (v22 1/7) is dropped.
-- Rework st,rproc-tee description to describe the secure firmware
-  ownership.
-- Forbid st,syscfg-tz when st,rproc-tee is present.
-- Example: drop the firmware node and optional syscon properties, use
-  4-space indentation.
-- v22: https://lore.kernel.org/all/20260414152904.1679724-3-arnaud.pouliquen@foss.st.com/
+Pinning the driver module isn't enough here: you also need to make sure the
+device's context struct stays around. Instead, I'd do this change as part
+of the media device refcounting patches (or after them). Mehdi has been
+working on this most recently (cc'd but don't expect a quick reply).
 
-Changes in v22:
-- New patch: the st,stm32mp1-m4-tee compatible (v21) is replaced by the
-  st,rproc-tee property referencing the OP-TEE remoteproc service.
----
- .../bindings/remoteproc/st,stm32-rproc.yaml        | 50 ++++++++++++++++++----
- 1 file changed, 41 insertions(+), 9 deletions(-)
-
-diff --git a/Documentation/devicetree/bindings/remoteproc/st,stm32-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/st,stm32-rproc.yaml
-index 843679c557e7..0fae14952ddb 100644
---- a/Documentation/devicetree/bindings/remoteproc/st,stm32-rproc.yaml
-+++ b/Documentation/devicetree/bindings/remoteproc/st,stm32-rproc.yaml
-@@ -143,24 +143,48 @@ properties:
-     maxItems: 1
-     description: Default name of the remote processor firmware.
- 
-+  st,rproc-tee:
-+    $ref: /schemas/types.yaml#/definitions/phandle-array
-+    description:
-+      Present when the remote processor lifecycle (firmware authentication
-+      and loading, start/stop, reset and hold boot) is owned by the secure
-+      firmware. Absent when the non-secure world controls the remote processor
-+      directly.
-+    items:
-+      - items:
-+          - description: phandle to the OP-TEE firmware node
-+          - description: remote processor identifier assigned by the secure
-+              firmware
-+
- required:
-   - compatible
-   - reg
--  - resets
- 
- allOf:
-   - if:
--      properties:
--        reset-names:
--          not:
--            contains:
--              const: hold_boot
--    then:
-       required:
--        - st,syscfg-holdboot
--    else:
-+        - st,rproc-tee
-+    then:
-       properties:
-+        resets: false
-+        reset-names: false
-         st,syscfg-holdboot: false
-+        st,syscfg-tz: false
-+    else:
-+      required:
-+        - resets
-+      if:
-+        properties:
-+          reset-names:
-+            not:
-+              contains:
-+                const: hold_boot
-+      then:
-+        required:
-+          - st,syscfg-holdboot
-+      else:
-+        properties:
-+          st,syscfg-holdboot: false
- 
- additionalProperties: false
- 
-@@ -192,5 +216,13 @@ examples:
-       st,syscfg-rsc-tbl = <&tamp 0x144 0xFFFFFFFF>;
-       st,syscfg-m4-state = <&tamp 0x148 0xFFFFFFFF>;
-     };
-+  - |
-+    m4@10000000 {
-+        compatible = "st,stm32mp1-m4";
-+        reg = <0x10000000 0x40000>,
-+              <0x30000000 0x40000>,
-+              <0x38000000 0x10000>;
-+        st,rproc-tee = <&optee 0>;
-+    };
- 
- ...
+> 
+> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
+> ---
+>  drivers/media/mc/mc-device.c  |  9 ++++++---
+>  drivers/media/mc/mc-request.c | 20 +++++++++++++++++++-
+>  include/media/media-request.h |  2 ++
+>  3 files changed, 27 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/media/mc/mc-device.c b/drivers/media/mc/mc-device.c
+> index f8ea7cfe10b2..b3234e4226d3 100644
+> --- a/drivers/media/mc/mc-device.c
+> +++ b/drivers/media/mc/mc-device.c
+> @@ -810,6 +810,7 @@ EXPORT_SYMBOL_GPL(media_device_unregister_entity_notify);
+>  
+>  void media_device_unregister(struct media_device *mdev)
+>  {
+> +	struct media_devnode *devnode;
+>  	struct media_entity *entity;
+>  	struct media_entity *next;
+>  	struct media_interface *intf, *tmp_intf;
+> @@ -849,15 +850,17 @@ void media_device_unregister(struct media_device *mdev)
+>  		media_gobj_destroy(&intf->graph_obj);
+>  	}
+>  
+> +	/* Stop request allocators from finding the node before releasing it. */
+> +	devnode = mdev->devnode;
+> +	mdev->devnode = NULL;
+>  	mutex_unlock(&mdev->graph_mutex);
+>  
+>  	dev_dbg(mdev->dev, "Media device unregistered\n");
+>  
+>  	debugfs_remove_recursive(mdev->media_dir);
+> -	device_remove_file(&mdev->devnode->dev, &dev_attr_model);
+> -	media_devnode_unregister(mdev->devnode);
+> +	device_remove_file(&devnode->dev, &dev_attr_model);
+> +	media_devnode_unregister(devnode);
+>  	/* devnode free is handled in media_devnode_*() */
+> -	mdev->devnode = NULL;
+>  }
+>  EXPORT_SYMBOL_GPL(media_device_unregister);
+>  
+> diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
+> index e1387f039780..6de613b8cfdd 100644
+> --- a/drivers/media/mc/mc-request.c
+> +++ b/drivers/media/mc/mc-request.c
+> @@ -13,8 +13,10 @@
+>  #include <linux/anon_inodes.h>
+>  #include <linux/file.h>
+>  #include <linux/refcount.h>
+> +#include <linux/module.h>
+>  
+>  #include <media/media-device.h>
+> +#include <media/media-devnode.h>
+>  #include <media/media-request.h>
+>  
+>  static const char * const request_state[] = {
+> @@ -63,6 +65,7 @@ static void media_request_release(struct kref *kref)
+>  	struct media_request *req =
+>  		container_of(kref, struct media_request, kref);
+>  	struct media_device *mdev = req->mdev;
+> +	struct module *owner = req->owner;
+>  
+>  	dev_dbg(mdev->dev, "request: release %s\n", req->debug_str);
+>  
+> @@ -76,6 +79,7 @@ static void media_request_release(struct kref *kref)
+>  	else
+>  		kfree(req);
+>  	atomic_dec(&mdev->num_requests);
+> +	module_put(owner);
+>  }
+>  
+>  void media_request_put(struct media_request *req)
+> @@ -289,19 +293,32 @@ EXPORT_SYMBOL_GPL(media_request_get_by_fd);
+>  int media_request_alloc(struct media_device *mdev, int *alloc_fd)
+>  {
+>  	struct media_request *req;
+> +	struct module *owner;
+>  	int ret;
+>  
+>  	/* Either both are NULL or both are non-NULL */
+>  	if (WARN_ON(!mdev->ops->req_alloc ^ !mdev->ops->req_free))
+>  		return -ENOMEM;
+>  
+> +	/* Snapshot the callback owner before unregister clears the devnode. */
+> +	mutex_lock(&mdev->graph_mutex);
+> +	owner = mdev->devnode ? mdev->devnode->cdev.owner : NULL;
+> +	if (!mdev->devnode || !try_module_get(owner)) {
+> +		mutex_unlock(&mdev->graph_mutex);
+> +		return -ENODEV;
+> +	}
+> +	mutex_unlock(&mdev->graph_mutex);
+> +
+>  	if (mdev->ops->req_alloc)
+>  		req = mdev->ops->req_alloc(mdev);
+>  	else
+>  		req = kzalloc_obj(*req);
+> -	if (!req)
+> +	if (!req) {
+> +		module_put(owner);
+>  		return -ENOMEM;
+> +	}
+>  
+> +	req->owner = owner;
+>  	req->mdev = mdev;
+>  	req->state = MEDIA_REQUEST_STATE_IDLE;
+>  	req->num_incomplete_objects = 0;
+> @@ -337,6 +354,7 @@ int media_request_alloc(struct media_device *mdev, int *alloc_fd)
+>  		mdev->ops->req_free(req);
+>  	else
+>  		kfree(req);
+> +	module_put(owner);
+>  
+>  	return ret;
+>  }
+> diff --git a/include/media/media-request.h b/include/media/media-request.h
+> index 43ed18c11b51..12fba39f2d06 100644
+> --- a/include/media/media-request.h
+> +++ b/include/media/media-request.h
+> @@ -49,6 +49,7 @@ struct media_request_object;
+>  /**
+>   * struct media_request - Media device request
+>   * @mdev: Media device this request belongs to
+> + * @owner: Module owning the request callbacks, pinned until release returns
+>   * @kref: Reference count
+>   * @debug_str: Prefix for debug messages (process name:fd)
+>   * @state: The state of the request
+> @@ -64,6 +65,7 @@ struct media_request_object;
+>   */
+>  struct media_request {
+>  	struct media_device *mdev;
+> +	struct module *owner;
+>  	struct kref kref;
+>  	char debug_str[TASK_COMM_LEN + 11];
+>  	enum media_request_state state;
 
 -- 
-2.43.0
+Kind regards,
 
+Sakari Ailus
 
