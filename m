@@ -2,64 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C016606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 22:00:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD138606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 22:13:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nJw3pAFa;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f525EoRY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1/RWklIA;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=gxASDNGO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nueXY/hQ9Nfc6zbx86H5EI/3EFQrcJczYgxuLvYYIbs=; b=nJw3pAFamnRXbS8Pz/tUQoVJmn
-	MNn2dvWyJInf3AF1bPf5fI6nIcfO+zf0N3lU5+ttREv9QIBXVzhxyg+xf2OnCIieFDh71Wv45R95b
-	sIV5RmUhtTxOvnBntK7xcivH7/tcZFFFV1AgeccXajmHg3BR4Qs3BTvFeEDbz8PROtVRddFvZ21OK
-	lfTH0YKLqRjZJ9HvSR0D/S59jZZX9JAdnG7enuxJQE3spuLwzFJXuS5wzYO+1yWCeDMiJU8sFr/Qj
-	yrltMrDyqUfpurJLrUhkEtrRlj/ggAlEK9JeEsJe+zETCshNG84TNxWi8oPTpYUtavh3yYjCsaKiA
-	heTWpBIQ==;
+	bh=57R7053N29p+VMw9Jy2v4Z/glZu/tDw/q5RBtdecsuw=; b=1/RWklIAKmmejsRid2P8zyiu9N
+	rhrzQ25w0KZAhXh02OjLaw5mV+dw9dWrTFZ76CClPJHKifVkuXnr+d5BHG8XRSBbEEsPao1OTmfch
+	94aotCUCOJvQ+HKnm3woNfF3iK19uoJmE6qVGPy3y1YrDnMkNk+Sb1U67LA9ro1V+4u36qpcaBHxF
+	GGYcWdJtyvAkIc3y/GPRPeQNuhVzEPxiylPVxne2wvl1oBOmRq7EVK/esVIeW6KhmP0v8eRkWbcvW
+	WCGwueYGKYiPCsR5QDBf9caF1lfP5B0XA5HQyJg0WQWIgZ2gI9xvfmSFxAFuZeqLOeTG6oVbkBHpk
+	LMKuX9gw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflQF-00000009HDa-0TI6;
-	Mon, 21 Dec 2026 21:59:59 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xflcq-00000009HfU-1WLQ;
+	Mon, 21 Dec 2026 22:13:00 +0000
+Received: from mx.nabladev.com ([178.251.229.89])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflQ5-00000009HC7-3qhM
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 21:59:50 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E986F618A3;
-	Mon, 21 Dec 2026 21:59:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 271341F000DE;
-	Mon, 21 Dec 2026 21:59:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797890388;
-	bh=nueXY/hQ9Nfc6zbx86H5EI/3EFQrcJczYgxuLvYYIbs=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=f525EoRYlqN7eSPaBrESW3Q2M30ZdHoFUs/1d8LDvuKY1TQTPxewfosuzkrvu+tJx
-	 x7U3PmwYzMWPHBPVXWvll1/gyd3i2gTiHQPMubcTrc60D+4HSKkK2IpIHcWVN8n3lA
-	 wC09YQjUu8JlNfDNvHcnL85vPCJLd+BpAZN0ur8p91YvJXfUNIeKBSOXeS/FmZMh9v
-	 yYexJFbSPYM39pKl6Pj4gpSSkbNk6X0LZYagRsmWozcoOQSUuBz660jy8Of4J80GUD
-	 bqji7LdV09iHuGaLgqRg4V6yThpBTebXwxt4ha7EumXttLlzOpuBF1ip+DiF8QvAM0
-	 dbx7QirD6FH6g==
-Subject: Re: [PATCH can-next v2 2/2] can: sun4i_can: add system suspend and resume
-From: netdev-bot+sashiko@kernel.org
-To: angelo.compagnucci@gmail.com
-Cc: mkl@pengutronix.de, mailhol@kernel.org, wens@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org, linux-can@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- kuba@kernel.org
-Date: Mon, 21 Dec 2026 21:59:47 +0000
-Message-ID: <179789038773.3130.1081923206963384956@kernel.org>
-In-Reply-To: <20261220084426.3333841-3-angelo.compagnucci@gmail.com>
-References: <20261220084426.3333841-3-angelo.compagnucci@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	id 1xflcm-00000009Hf1-2OGg;
+	Mon, 21 Dec 2026 22:12:58 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AAF7E111E37;
+	Mon, 21 Dec 2026 23:12:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797891169; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=57R7053N29p+VMw9Jy2v4Z/glZu/tDw/q5RBtdecsuw=;
+	b=gxASDNGOV4puqKv/ufzCBkarcstNKc7F2yahLO/glfI/8CkdFL1tqiv/gwOCvl8DtVG7Sc
+	nI7Q1hYbrcSeeA8V4sy605Y88sdHyRTTJSINrrdt8McLc8UEacFXPV1vo1/kNUVbJG30F4
+	n1ehW/83lqEFtlDgSxNmZcpeov/cWA2r1B/GwUgHRwnKt8u34xXLjLLIQil+9oKkK0Ujqx
+	ur33IPGaByUQo34Rsbpq9v2tK9aTMiiG2JurrclIcUZmxV7gskUYcMiY5fv7HbosJAwRXv
+	ALgYGRnu+eJcM8ZdzLwND18K9qkz7f5JmZ+JlXKVaXTejJ7bnJCsbDkmqJrIFw==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-phy@lists.infradead.org
+Cc: Pankaj Dev <pankaj.dev@st.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Rahul Kumar <rahul.kumar05@st.com>,
+	Christian Bruel <christian.bruel@foss.st.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	devicetree@vger.kernel.org,
+	kernel@dh-electronics.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH v7] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
+Date: Mon, 21 Dec 2026 23:12:10 +0100
+Message-ID: <20261221221242.191142-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_141257_003122_D258C926 
+X-CRM114-Status: GOOD (  25.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,337 +83,536 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+From: Pankaj Dev <pankaj.dev@st.com>
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 1
+Add USB2 PHY driver for STM32MP25 USB2 controllers, which includes the
+USB2.0 host-only controller and USB 2.0 part of the DWC3 controller.
+Two such PHYs in total are present in STM32MP25 SoC, they both are
+slightly different, therefore they use different compatible string
+to discern them.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Reviewed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Signed-off-by: Pankaj Dev <pankaj.dev@st.com>
+Co-developed-by: Rahul Kumar <rahul.kumar05@st.com>
+Signed-off-by: Rahul Kumar <rahul.kumar05@st.com>
+Co-developed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Co-developed-by: Christian Bruel <christian.bruel@foss.st.com>
+Signed-off-by: Christian Bruel <christian.bruel@foss.st.com>
+Co-developed-by: Marek Vasut <marex@nabladev.com>
+Signed-off-by: Marek Vasut <marex@nabladev.com>
+---
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Christian Bruel <christian.bruel@foss.st.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Pankaj Dev <pankaj.dev@st.com>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
+Cc: Rahul Kumar <rahul.kumar05@st.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: kernel@dh-electronics.com
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+---
+V2: - Fix up Sob/Cdb lines
+    - Operate PHY as a syscon subnode
+V3: - Update copyright years
+    - Register two sets of clock, one 480 MHz PLL and one CMN
+    - Split PHY ops per PHY, since the PHY2 does not have set mode ops
+    - Fix up Sob/Cdb lines further
+V4: - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
+      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
+V5: Cache both PHY mode and submode
+V6: - Rebase on next-20261211
+    - Add RB/TB from Fabrice
+    - Add TB from Dario
+V7: - Depend on RESET_CONTROLLER
+    - Select MFD_SYSCON
+    - Add phy_lock mutex around init and exit calls, turn en_refcnt into integer
+    - Add error unwinding into init and exit calls
+    - Update bit handling in stm32_usb2phy_set_mode()
+    - Reorder probe function, register PHY last, validate match data
+    - Drop sleep ops
+---
+ drivers/phy/st/Kconfig             |  12 +
+ drivers/phy/st/Makefile            |   1 +
+ drivers/phy/st/phy-stm32-usb2phy.c | 418 +++++++++++++++++++++++++++++
+ 3 files changed, 431 insertions(+)
+ create mode 100644 drivers/phy/st/phy-stm32-usb2phy.c
 
-- [Medium] sun4ican_resume() in drivers/net/can/sun4i_can.c has two early
-  error exits.
-- [Medium] In sun4ican_resume(), if sun4i_can_start() fails (lines
-  966-970), the driver calls sun4i_can_stop().
-- [Medium] sun4ican_suspend() masks the IRQ line with disable_irq() (line
-  926) before it stops the hardware.
-- [Medium] can: sun4i_can: sun4ican_resume() bus-off attach/restart
-  ordering race
-- [Low] The new netif_device_present() guard in
-  sun4ican_get_berr_counter() (drivers/net/can/sun4i_can.c:316) is a…
-
---
-
-can: sun4i_can: add system suspend and resume
-
-This patch adds system sleep callbacks to the sun4i CAN driver. On suspend,
-it disables the IRQ and detaches the device. It also puts the controller
-in reset, gates its clock and flushes any pending echo skb. On resume, it
-restores the reset and clock and restarts the controller, unless the
-controller was bus-off before the suspend.
-
-> diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
-> index 7765f4ef6ac89..aafc9108d0b63 100644
-> --- a/drivers/net/can/sun4i_can.c
-> +++ b/drivers/net/can/sun4i_can.c
-> @@ -312,6 +312,10 @@ static int sun4ican_get_berr_counter(const struct net_device *dev,
->  	u32 errors;
->  	int err;
->  
-> +	/* The controller is off during a system sleep */
-> +	if (!netif_device_present(dev))
-> +		return -ENODEV;
-> +
->  	err = clk_prepare_enable(priv->clk);
-
-[Severity: Low]
-Does this check keep the error counter read away from a controller in
-reset? The only caller is can_fill_info(), which runs under RTNL.
-sun4ican_suspend() takes neither RTNL nor any driver lock.
-
-can_fill_info() can be reached from the non-freezable linkwatch worker
-while dpm_suspend() runs the device callbacks:
-
-linkwatch_event()->__linkwatch_run_queue()->rtmsg_ifinfo()
-    ->can_fill_info()->sun4ican_get_berr_counter()
-
-So this interleaving looks possible:
-
-CPU0                                  CPU1
-sun4ican_get_berr_counter()
-  netif_device_present() == true
-                                      sun4ican_suspend()
-                                        netif_device_detach()
-                                        sun4i_can_stop()
-                                        clk_disable_unprepare()
-                                        reset_control_assert()
-  clk_prepare_enable()
-  readl(SUN4I_REG_ERRC_ADDR)
-
-The clock refcount still ends up balanced. But wouldn't CPU0 report bogus
-txerr/rxerr values read from a block held in reset? The commit message
-says this guard is meant to prevent that case:
-
-  "While the system sleeps, the controller is in reset: don't read its
-  error counters then."
-
-[ ... ]
-
-> +static int sun4ican_suspend(struct device *device)
-> +{
-> +	struct net_device *dev = dev_get_drvdata(device);
-> +	struct sun4ican_priv *priv = netdev_priv(dev);
-> +
-> +	if (!netif_running(dev))
-> +		return 0;
-> +
-> +	disable_irq(dev->irq);
-> +	cancel_delayed_work_sync(&priv->can.restart_work);
-> +	netif_device_detach(dev);
-> +	netif_tx_disable(dev);
-> +
-> +	sun4i_can_stop(dev);
-> +	clk_disable_unprepare(priv->clk);
-> +	reset_control_assert(priv->reset);
-> +
-> +	/* A frame still in the TX buffer is lost */
-> +	can_flush_echo_skb(dev);
-
-[Severity: Medium]
-The IRQ line is masked before sun4i_can_stop() puts the controller in
-reset mode and clears INTEN. Between disable_irq() and sun4i_can_stop(),
-the controller is still in normal mode with interrupts enabled. Nothing
-reads SUN4I_REG_INT_ADDR or SUN4I_REG_STA_ADDR afterwards.
-
-sun4ican_close() uses the opposite order: it stops the controller while
-the ISR is still live.
-
-A frame started by sun4ican_start_xmit() could finish on the wire in that
-window. TBUF_VLD would then be latched, but sun4i_can_interrupt() never
-runs this:
-
-		if (isrc & SUN4I_INT_TBUF_VLD) {
-			/* transmission complete interrupt */
-			stats->tx_bytes += can_get_echo_skb(dev, 0, NULL);
-			stats->tx_packets++;
-			netif_wake_queue(dev);
-		}
-
-In that case, wouldn't can_flush_echo_skb() count a frame that was
-actually sent as tx_dropped and tx_aborted_errors? It would also free the
-echo, so local IFF_ECHO listeners never see the frame. The commit message
-only mentions "a frame still waiting in the TX buffer".
-
-The controller could also go bus-off in the same window. can_bus_off() is
-then never called, and the carrier stays on.
-
-Would resume then take the netif_carrier_ok() branch and fully restart
-the controller, even with restart_ms=0? That seems to contradict "A
-controller that was bus-off stays bus-off".
-
-This last point is speculative. On A10/A20, has_reset is false, so
-reset_control_assert() does nothing. Could latched INT bits survive the
-sleep if reset mode does not clear the INT register?
-
-If so, after enable_irq() a stale TBUF_VLD would bump tx_packets for an
-echo that was already flushed. Stale error bits would also produce error
-frames.
-
-> +
-> +	priv->can.state = CAN_STATE_SLEEPING;
-> +
-> +	return 0;
-> +}
-> +
-> +static int sun4ican_resume(struct device *device)
-> +{
-> +	struct net_device *dev = dev_get_drvdata(device);
-> +	struct sun4ican_priv *priv = netdev_priv(dev);
-> +	int err;
-> +
-> +	if (!netif_running(dev))
-> +		return 0;
-> +
-> +	err = reset_control_deassert(priv->reset);
-> +	if (err) {
-> +		netdev_err(dev, "could not deassert CAN reset\n");
-> +		return err;
-> +	}
-> +
-> +	err = clk_prepare_enable(priv->clk);
-> +	if (err) {
-> +		netdev_err(dev, "could not enable CAN peripheral clock\n");
-> +		reset_control_assert(priv->reset);
-> +		return err;
-> +	}
-
-[Severity: Medium]
-Both early returns skip the enable_irq() and netif_device_attach() calls
-at the end of sun4ican_resume(). The device stays the way
-sun4ican_suspend() left it:
-
-- IRQ disable depth of 1
-- __LINK_STATE_PRESENT cleared
-- clock disabled and unprepared
-- reset asserted
-- can.state set to CAN_STATE_SLEEPING
-
-netif_running() is still true at this point.
-
-The v2 changelog says the clock is kept on "so a later close stays
-balanced". Only the sun4i_can_start() failure branch does that.
-
-What happens on a later close? sun4ican_close() runs on ip link set down,
-or from unregister_netdev() when the driver is removed. It always does
-this:
-
-	sun4i_can_stop(dev);
-	clk_disable_unprepare(priv->clk);
-	reset_control_assert(priv->reset);
-
-That would do MMIO on a gated block held in reset. It would then trigger
-the clk core "already disabled" and "already unprepared" warnings.
-
-Nothing sets __LINK_STATE_PRESENT again, so:
-
-- __dev_open() returns -ENODEV, and the interface can't be brought up
-  again
-- linkwatch keeps deferring events for the device
-- sun4ican_get_berr_counter() returns -ENODEV for good
-
-On the next system suspend, netif_running() is still true. Would
-sun4ican_suspend() call disable_irq() a second time (depth 2), touch the
-gated block in sun4i_can_stop(), and underflow the clock counts again?
-
-If the resume after that succeeds, enable_irq() runs only once. The IRQ
-line would stay masked even though resume reports success.
-
-> +
-> +	if (netif_carrier_ok(dev)) {
-> +		err = sun4i_can_start(dev);
-> +		if (err) {
-> +			netdev_err(dev, "could not start CAN peripheral\n");
-> +			sun4i_can_stop(dev);
-> +		}
-
-[Severity: Medium]
-When sun4i_can_start() fails here, sun4i_can_stop() leaves the controller
-in reset mode with INTEN cleared and can.state set to CAN_STATE_STOPPED.
-This branch only runs when the carrier is on, and the carrier stays on.
-
-Execution then falls through to netif_device_attach(), which wakes the TX
-queues. Is it intended that the interface comes back in this state?
-
-The stack will keep calling sun4ican_start_xmit(), and
-can_dev_dropped_skb() does not check the controller state. On
-A10/A20/R40 in reset mode, the TX buffer offsets overlap the acceptance
-filter registers:
-
-#define SUN4I_REG_BUF0_ADDR	0x0040	/* CAN Tx/Rx Buffer 0 */
-#define SUN4I_REG_BUF1_ADDR	0x0044	/* CAN Tx/Rx Buffer 1 */
-[ ... ]
-#define SUN4I_REG_ACPC_ADDR	0x0040	/* CAN Acceptance Code 0 */
-#define SUN4I_REG_ACPM_ADDR	0x0044	/* CAN Acceptance Mask 0 */
-
-Would the first frame overwrite the acceptance code and mask registers?
-
-TRANS_REQ is ignored in reset mode. sun4ican_start_xmit() has already
-called netif_stop_queue(), and no TBUF_VLD interrupt will arrive to wake
-the queue. Wouldn't the queue then stall with echo_skb[0] still pending?
-
-The CAN core doesn't seem able to recover from this either.
-can_restart_now() refuses because the state is not bus-off:
-
-	if (priv->state != CAN_STATE_BUS_OFF)
-		return -EBUSY;
-
-No automatic restart is scheduled either, because can_bus_off() is not
-called on this path. The interface stays up with the carrier on, but
-passes no traffic until a manual down/up.
-
-By comparison, sun4ican_open() fully unwinds on the same
-sun4i_can_start() failure.
-
-> +	} else {
-> +		/* Bus-off before the suspend: wait for a restart again */
-> +		priv->can.state = CAN_STATE_BUS_OFF;
-> +		can_bus_off(dev);
-> +	}
-> +
-> +	enable_irq(dev->irq);
-> +	netif_device_attach(dev);
-> +
-> +	return err;
-> +}
-
-[Severity: Medium]
-In the bus-off branch, can_bus_off() runs before enable_irq() and
-netif_device_attach(). Is that ordering safe?
-
-With restart-ms set, can_bus_off() queues priv->can.restart_work on
-system_wq, which is not freezable. The restart can then run on another
-CPU before sun4ican_resume() reaches the attach.
-
-The TX queue was stopped by netif_tx_disable() in sun4ican_suspend(),
-so sun4ican_set_mode() will wake it. sch_direct_xmit() and
-__dev_queue_xmit() only check the queue stop state, not
-__LINK_STATE_PRESENT. A frame can therefore go out while the device is
-still detached:
-
-CPU0                          CPU1
-sun4ican_resume()
-  can_bus_off()
-                              can_restart_work()
-                                can_restart()
-                                  netif_carrier_on()
-                                  sun4ican_set_mode()
-                                    netif_wake_queue()
-                              sun4ican_start_xmit()
-                                netif_stop_queue()
-                                can_put_echo_skb()
-                                SUN4I_CMD_TRANS_REQ
-  enable_irq()
-  netif_device_attach()
-    netif_tx_wake_all_queues()
-                              sun4ican_start_xmit()
-
-netif_device_attach() wakes the queue that sun4ican_start_xmit() just
-stopped. The second call would then rewrite the single hardware TX
-buffer while the first frame may still be pending. can_put_echo_skb()
-would fail with "echo_skb 0 is occupied" and drop the echo. Could the
-second TRANS_REQ also put a mix of the two frames on the wire?
-
-If can_restart() fails instead, it turns the carrier back off. But
-netif_device_attach() still wakes the TX queues afterwards.
-
-The second case does not need restart-ms at all. If the bus-off
-happened shortly before the suspend, the carrier-off linkwatch event is
-not urgent, because linkwatch_urgent_event() requires
-netif_carrier_ok(). __linkwatch_run_queue() also keeps the event queued
-while the device is detached.
-
-So dev_deactivate() may not have swapped in noop_qdisc yet when
-netif_device_attach() wakes all TX queues. sun4ican_start_xmit() can
-then run against a controller still in reset mode with INTEN cleared.
-That is the same reset-mode xmit problem as in the sun4i_can_start()
-failure branch above.
-
-Would it be better to attach first and keep the TX queue stopped in the
-bus-off branch, and call can_bus_off() last? Then only the restart path
-through sun4ican_set_mode() would wake the queue.
-
-[ ... ]
-
+diff --git a/drivers/phy/st/Kconfig b/drivers/phy/st/Kconfig
+index 49206185e5633..ac76970ae830a 100644
+--- a/drivers/phy/st/Kconfig
++++ b/drivers/phy/st/Kconfig
+@@ -58,3 +58,15 @@ config PHY_STM32_USBPHYC
+ 	  used by an HS USB Host controller, and the second one is shared
+ 	  between an HS USB OTG controller and an HS USB Host controller,
+ 	  selected by a USB switch.
++
++config PHY_STM32_USB2PHY
++	tristate "STMicroelectronics STM32MP25 USB2.0 PHY Controller driver"
++	depends on ARCH_STM32 || COMPILE_TEST
++	depends on COMMON_CLK
++	depends on RESET_CONTROLLER
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Enable this to support the High-Speed USB 2.0 transceivers that are
++	  part of the STMicroelectronics STM32MP25 SoCs. The PHY itself is a
++	  Synopsys FEMTO-PHY.
+diff --git a/drivers/phy/st/Makefile b/drivers/phy/st/Makefile
+index cb80e954ea9f0..4945df5ed78a8 100644
+--- a/drivers/phy/st/Makefile
++++ b/drivers/phy/st/Makefile
+@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_ST_SPEAR1340_MIPHY)	+= phy-spear1340-miphy.o
+ obj-$(CONFIG_PHY_STIH407_USB)		+= phy-stih407-usb.o
+ obj-$(CONFIG_PHY_STM32_COMBOPHY)	+= phy-stm32-combophy.o
+ obj-$(CONFIG_PHY_STM32_USBPHYC) 	+= phy-stm32-usbphyc.o
++obj-$(CONFIG_PHY_STM32_USB2PHY) 	+= phy-stm32-usb2phy.o
+diff --git a/drivers/phy/st/phy-stm32-usb2phy.c b/drivers/phy/st/phy-stm32-usb2phy.c
+new file mode 100644
+index 0000000000000..13b316907c233
+--- /dev/null
++++ b/drivers/phy/st/phy-stm32-usb2phy.c
+@@ -0,0 +1,418 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * STMicroelectronics STM32 USB2 PHY Controller driver
++ * Currently Only supported for STM32MP25
++ *
++ * Copyright (C) 2022-2026 STMicroelectronics
++ * Author(s): Pankaj Dev <pankaj.dev@st.com>.
++ */
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/clk.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_platform.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <linux/usb/role.h>
++
++#define SYSCFG_USB2PHY2CR_USB2PHY2CMN		BIT(2)
++#define SYSCFG_USB2PHY2CR_VBUSVALID		BIT(4)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL		BIT(5)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXT		BIT(6)
++
++#define USBH_NUM_CLK				2
++
++struct stm32_usb2phy {
++	struct phy				*phy;
++	struct regmap				*regmap;
++	struct device				*dev;
++	struct reset_control			*rstc;
++	struct clk				*phyref;
++	struct regulator			*vdd33;
++	const struct stm32mp2_usb2phy_hw_data	*hw_data;
++	/* Synchronize en_refcnt */
++	struct mutex				phy_lock;
++	enum phy_mode				mode;
++	unsigned int				en_refcnt;
++	int					submode;
++	u32					cr_offset;
++	bool					is_init;
++	struct clk_hw				clkpll_hw;
++	struct clk_hw				clkcmn_hw;
++	/* Must be last */
++	struct clk_hw_onecell_data		onecell;
++};
++
++struct stm32mp2_usb2phy_hw_data {
++	u32			phyrefsel_mask;
++	const struct phy_ops	*phy_ops;
++};
++
++static int stm32_usb2phy_enable(struct stm32_usb2phy *phy_dev)
++{
++	const struct stm32mp2_usb2phy_hw_data *phy_data = phy_dev->hw_data;
++	unsigned int refsel;
++	unsigned long rate;
++	int ret;
++
++	guard(mutex)(&phy_dev->phy_lock);
++
++	/* Check if a phy is already init or clkpll in use */
++	if (phy_dev->en_refcnt)
++		return 0;
++
++	phy_dev->en_refcnt++;
++
++	rate = clk_get_rate(phy_dev->phyref);
++	if (rate == 19200000) {
++		refsel = 0;
++	} else if (rate == 20000000) {
++		refsel = 1;
++	} else if (rate == 24000000) {
++		refsel = 2;
++	} else {
++		ret = -EINVAL;
++		goto error_refcnt;
++	}
++
++	ret = regmap_update_bits(phy_dev->regmap,
++				 phy_dev->cr_offset,
++				 phy_data->phyrefsel_mask,
++				 field_prep(phy_data->phyrefsel_mask, refsel));
++	if (ret)
++		goto error_refcnt;
++
++	ret = regulator_enable(phy_dev->vdd33);
++	if (ret)
++		goto error_refcnt;
++
++	ret = clk_prepare_enable(phy_dev->phyref);
++	if (ret)
++		goto error_regdis;
++
++	ret = reset_control_reset(phy_dev->rstc);
++	if (ret)
++		goto error_clkdis;
++
++	return 0;
++
++error_clkdis:
++	clk_disable_unprepare(phy_dev->phyref);
++error_regdis:
++	regulator_disable(phy_dev->vdd33);
++error_refcnt:
++	phy_dev->en_refcnt--;
++
++	return ret;
++}
++
++static int stm32_usb2phy_disable(struct stm32_usb2phy *phy_dev)
++{
++	int ret;
++
++	guard(mutex)(&phy_dev->phy_lock);
++
++	/* Enable count underflow */
++	if (!phy_dev->en_refcnt)
++		return -EINVAL;
++
++	/* Check if a phy is still init or clkpll in use */
++	phy_dev->en_refcnt--;
++	if (phy_dev->en_refcnt)
++		return 0;
++
++	ret = reset_control_assert(phy_dev->rstc);
++	if (ret)
++		goto error_refcnt;
++
++	clk_disable_unprepare(phy_dev->phyref);
++
++	ret = regulator_disable(phy_dev->vdd33);
++	if (ret)
++		goto error_reg;
++
++	return 0;
++
++error_reg:
++	clk_prepare_enable(phy_dev->phyref);
++	reset_control_deassert(phy_dev->rstc);
++error_refcnt:
++	phy_dev->en_refcnt++;
++
++	return ret;
++}
++
++static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		   SYSCFG_USB2PHY2CR_VBUSVALID |
++		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++	u32 val;
++	int ret;
++
++	if (mode == PHY_MODE_USB_HOST) {
++		val = SYSCFG_USB2PHY2CR_VBUSVALID;
++	} else if (mode == PHY_MODE_USB_DEVICE) {
++		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
++	} else {
++		return -EINVAL;
++	}
++
++	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
++	if (ret)
++		return ret;
++
++	phy_dev->mode = mode;
++	phy_dev->submode = submode;
++
++	return 0;
++}
++
++static int stm32_usb2phy1_init(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	phy_dev->is_init = true;
++
++	return 0;
++}
++
++static int stm32_usb2phy2_init(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	if (phy_dev->mode != PHY_MODE_INVALID) {
++		ret = stm32_usb2phy_set_mode(phy, phy_dev->mode, phy_dev->submode);
++		if (ret) {
++			stm32_usb2phy_disable(phy_dev);
++			return ret;
++		}
++	}
++
++	phy_dev->is_init = true;
++
++	return 0;
++}
++
++static int stm32_usb2phy_exit(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_disable(phy_dev);
++	if (ret)
++		return ret;
++
++	phy_dev->is_init = false;
++
++	return 0;
++}
++
++static const struct phy_ops stm32_usb2phy1_data = {
++	.init = stm32_usb2phy1_init,
++	.exit = stm32_usb2phy_exit,
++	.owner = THIS_MODULE,
++};
++
++static const struct phy_ops stm32_usb2phy2_data = {
++	.init = stm32_usb2phy2_init,
++	.exit = stm32_usb2phy_exit,
++	.set_mode = stm32_usb2phy_set_mode,
++	.owner = THIS_MODULE,
++};
++
++static int stm32_usb2phy_clkpll_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	return stm32_usb2phy_enable(phy_dev);
++}
++
++static void stm32_usb2phy_clkpll_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	stm32_usb2phy_disable(phy_dev);
++}
++
++static unsigned long stm32_usb2phy_clkpll_recalc_rate(struct clk_hw *hw,
++						      unsigned long parent_rate)
++{
++	return 480000000;
++}
++
++static const struct clk_ops stm32_usb2phy_clkpll_ops = {
++	.prepare = stm32_usb2phy_clkpll_prepare,
++	.unprepare = stm32_usb2phy_clkpll_unprepare,
++	.recalc_rate = stm32_usb2phy_clkpll_recalc_rate,
++};
++
++static int stm32_usb2phy_clkcmn_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	return regmap_clear_bits(phy_dev->regmap, phy_dev->cr_offset,
++				 SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static void stm32_usb2phy_clkcmn_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	regmap_set_bits(phy_dev->regmap, phy_dev->cr_offset,
++			SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static const struct clk_ops stm32_usb2phy_clkcmn_ops = {
++	.prepare = stm32_usb2phy_clkcmn_prepare,
++	.unprepare = stm32_usb2phy_clkcmn_unprepare,
++};
++
++static int stm32_usb2phy_probe(struct platform_device *pdev)
++{
++	struct phy_provider *phy_provider;
++	struct device *dev = &pdev->dev;
++	struct stm32_usb2phy *phy_dev;
++	char *pllname, *cmnname;
++	const __be32 *offset;
++	struct phy *phy;
++	int ret;
++
++	if (!dev->of_node)
++		return -EINVAL;
++
++	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
++	if (!phy_dev)
++		return -ENOMEM;
++
++	phy_dev->dev = dev;
++	phy_dev->submode = USB_ROLE_NONE;
++	phy_dev->hw_data = device_get_match_data(dev);
++	if (!phy_dev->hw_data)
++		return -EINVAL;
++
++	dev_set_drvdata(dev, phy_dev);
++	mutex_init(&phy_dev->phy_lock);
++
++	phy_dev->rstc = devm_reset_control_get(dev, NULL);
++	if (IS_ERR(phy_dev->rstc))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
++
++	phy_dev->phyref = devm_clk_get(dev, NULL);
++	if (IS_ERR(phy_dev->phyref))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
++
++	phy_dev->vdd33 = devm_regulator_get(dev, "vdd33");
++	if (IS_ERR(phy_dev->vdd33))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
++
++	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
++	if (IS_ERR(phy_dev->regmap))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
++
++	offset = of_get_address(dev->of_node, 0, NULL, NULL);
++	if (!offset)
++		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
++
++	phy_dev->cr_offset = be32_to_cpu(*offset);
++
++	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
++
++	phy_dev->phy = phy;
++	phy_set_drvdata(phy, phy_dev);
++
++	pllname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_48m",
++				 of_node_full_name(dev->of_node));
++	if (!pllname)
++		return -ENOMEM;
++
++	cmnname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_cmn",
++				 of_node_full_name(dev->of_node));
++	if (!cmnname)
++		return -ENOMEM;
++
++	phy_dev->onecell.num = USBH_NUM_CLK;
++	phy_dev->onecell.hws[0] = &phy_dev->clkpll_hw;
++	phy_dev->onecell.hws[1] = &phy_dev->clkcmn_hw;
++
++	phy_dev->clkpll_hw.init = CLK_HW_INIT_NO_PARENT(pllname, &stm32_usb2phy_clkpll_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkpll_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register PLL clock\n");
++
++	phy_dev->clkcmn_hw.init = CLK_HW_INIT_HW(cmnname, &phy_dev->clkpll_hw,
++						 &stm32_usb2phy_clkcmn_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkcmn_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register CMN clock\n");
++
++	ret = devm_of_clk_add_hw_provider(phy_dev->dev, of_clk_hw_onecell_get, &phy_dev->onecell);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to add clock provider\n");
++
++	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++	if (IS_ERR(phy_provider))
++		return PTR_ERR(phy_provider);
++
++	return 0;
++}
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 Host controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy1_hwdata = {
++	.phyrefsel_mask = GENMASK(6, 4),
++	.phy_ops = &stm32_usb2phy1_data,
++};
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 part of DWC3 controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy2_hwdata = {
++	.phyrefsel_mask = GENMASK(14, 12),
++	.phy_ops = &stm32_usb2phy2_data,
++};
++
++static const struct of_device_id stm32_usb2phy_of_match[] = {
++	{ .compatible = "st,stm32mp25-usb2phy1", .data = &stm32mp25_usb2phy1_hwdata },
++	{ .compatible = "st,stm32mp25-usb2phy2", .data = &stm32mp25_usb2phy2_hwdata },
++	{ /* sentinel */ },
++};
++MODULE_DEVICE_TABLE(of, stm32_usb2phy_of_match);
++
++static struct platform_driver stm32_usb2phy_driver = {
++	.probe = stm32_usb2phy_probe,
++	.driver = {
++		.name = "stm32-usb2phy",
++		.of_match_table = stm32_usb2phy_of_match,
++	}
++};
++
++module_platform_driver(stm32_usb2phy_driver);
++
++MODULE_AUTHOR("Pankaj Dev <pankaj.dev@st.com>");
++MODULE_DESCRIPTION("STMicroelectronics Generic USB2PHY driver for stm32");
++MODULE_LICENSE("GPL");
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261220084426.3333841-1-angelo.compagnucci%40gmail.com
+2.53.0
+
 
