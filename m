@@ -2,64 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD26B6170FA0
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:43:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3882C60883DE
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:44:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fHzEv1Xx;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RbSS/upB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SePy9jM5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTl13pWF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=; b=fHzEv1XxkaSgy6
-	d4SxenW04zMU/ecPPnGc9YRE3XkOnrfzbGwAfsbhOeltREGzne/FysvwV+gUo6RjAWgK3zg4twwEg
-	2x30g1hGde0A8XgTYLPaHY6gGQv/NbwyPwlsBHoQ4OEikL8WIHsVk70kxAr6a2gWv70NYI1ZQgB0g
-	BLD8/vAJIHUdUsBedrsxpgSXmxtXjAtDAC3g4r2JtHMUTVMJUzOmIiuFqMDqnayYHg1chdwTQIRQb
-	kfvimWlnuGETK9k5DYkcK1wBmKMy930bskc48ChyqfOUAp7aikwZx+DyHq8pazFIevWA5LPBn7CuK
-	D6Q10Bt9/pd0PWIKFF9A==;
+	List-Owner; bh=Km3N6aySCWtAe0G4KHlKivsHlGUO8c8ChELyyCGDzuA=; b=SePy9jM5AFND3i
+	efS6PPiZ9rtBYBOKyzpx6vYP4shp/uKKxCG/jR6AcRNdpyLXNfQhVJIMQEGCVVMcp7xvbESJuMSXT
+	uriG6ybgmfH+iDEzo6sXAAcZJVTu9fcYpCSvetMmdKDbzcVrYbmDoal2lhL0aNQLRC8QZiXHLLooT
+	+PmnrHT9dJRAzUQpZxWUINJsiR2DwnbzaKSk7VCozCl3w5dILY9tSN5bGon8Tj2QHOen4Bdr0fIGy
+	ubWKKOQ/OqJtvsADDKcS7XTjUeT+7pIv4jYODDQONmw8aDJE34Ql8uX1b1bM4lZt83ei0r9Xr+Ayx
+	1cIS2WMRNHpK15Ny4gQA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhQA-00000008nn8-2T5e;
-	Mon, 21 Dec 2026 17:43:38 +0000
+	id 1xfhQR-00000008nti-1Kk4;
+	Mon, 21 Dec 2026 17:43:55 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhQ9-00000008nmn-3Psh;
-	Mon, 21 Dec 2026 17:43:37 +0000
+	id 1xfhQQ-00000008ntE-3I0c
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:43:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 32615626E2;
-	Mon, 21 Dec 2026 17:43:37 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1683A1F000E7;
-	Mon, 21 Dec 2026 17:43:34 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CDD00626EE;
+	Mon, 21 Dec 2026 17:43:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6592F1F000D9;
+	Mon, 21 Dec 2026 17:43:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875016;
-	bh=0E/aWgJzJth7EP5idpUhFbFpfvumx6KVe9uNYxvbLVQ=;
+	s=k20260515; t=1797875033;
+	bh=Km3N6aySCWtAe0G4KHlKivsHlGUO8c8ChELyyCGDzuA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RbSS/upBWHjfr7arDOtC8aBm2SxOZuzpl1TPkv4BDSCxW3sCJE4poPpvdP8M7gXo9
-	 ul+3I90FCow5GJuQaeD0ccJ3OGnVYu4P0FNWhwdA0F15ISvdR1u+NjTWrJjWU3r5qh
-	 DV44AGRnXGGKV7jvYleIMgOj4rlFNRAWeuIbg8VsSKFAm4acceKfe2DTSIMvIdelOK
-	 afOG5fX3r6AfI3MNMh5sNLJRXgxX1gUy2fRTLKHZuAYCvb8RXV3MAHpT5gXq/JtCvC
-	 AFhv4T708jJ6esuWk+yKihOHrFBXCRA53RLyB4L9C/nfVamnyIAalRXIN8dFdgkOeY
-	 LhPj3XZqvruCg==
+	b=oTl13pWFH+6JtK+K26sdYScrd5VD7eM93lA4wK6yYbwM7jabe5790kCEtqLZIs4H1
+	 ehVfc8UbVgMLlE98TTjCwbl1ghwkI9RkR+4jACj5DCZLiolV6e9C06cH/DxDDGMyVe
+	 GiC2wj9yRae/x9C24Dw2xVgwDAuzvZcoEKJ7CggMih5JxKFs6z9xgTGodH3VMBLUiO
+	 CCAJRO0+Nra0OtxjOvtTL6kVjjaBz0hDEPQuT0PfH2dWRIDwwYpEfbTfqulWM59P+1
+	 Y/1G2OkYeMLEaJdfCChgiHkbrROOEXepZ4ZpPYuQig1F2d6b7tcYNnWcX7JJKbsm7Z
+	 3yl8Ux6uojIOw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: Golla Nagendra <nagendra.golla@amd.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	matthias.bgg@gmail.com,
-	alsa-devel@alsa-project.org,
+	michal.simek@xilinx.com,
+	dmaengine@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8173: Use devm_of_reserved_mem_device_init()
-Date: Mon, 21 Dec 2026 12:05:09 -0500
-Message-ID: <20261221171316.1184659-994-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Reject zero-length memcpy transfers
+Date: Mon, 21 Dec 2026 12:05:18 -0500
+Message-ID: <20261221171316.1184659-1003-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -83,298 +80,315 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit f33929d53089f03b1c879466b451bd0e21778de2 ]
+[ Upstream commit cc38c812cb819257d37bfc28de613ce8fced3ca7 ]
 
-Use the devres-managed devm_of_reserved_mem_device_init() to ensure
-the reserved memory region is released on device removal, fixing a
-missing cleanup in the original code.
+Zero-length prep_memcpy() needlessly consumed a descriptor slot. Reject
+zero-length memcpy at prep time and document the behaviour.
 
-Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-Link: https://patch.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://patch.msgid.link/20260814045616.1661199-8-nagendra.golla@amd.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `f33929d53089` to the checked-out v7.3.6 tree.** MT8173 probe
-attaches the device to its reserved DMA pool, but removal and later
-probe failures leave that assignment in place. On a subsequent probe of
-the same device, the coherent DMA allocator returns `-EBUSY`, and the
-audio driver incorrectly selects its buffer-preallocation fallback. The
-one-line fix applies cleanly, uses a helper already present in v7.3.6,
-and passed a targeted ARM64 cross-build.
+**Backport `cc38c812cb819` to the checked-out v7.3.6 tree.** A zero-byte
+copy reserves zero descriptors but removes one from the channel’s free
+list. When the driver recycles that descriptor, it increments
+`desc_free_cnt`, leaving the count one higher than the number of
+available entries. A later transfer can therefore pass the capacity
+check when the pool cannot satisfy it. The patch prevents that mismatch
+before the driver touches the pool. [Preparation](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:855) · [Descriptor
+removal](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:418) ·
+[Recycling](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:442)
+
+## Phase 1 — Commit message
+
+| Step | Record: finding |
+|---|---|
+| 1.1 Subject | Subsystem `dmaengine: zynqmp_dma`. Action **Reject**.
+Decline zero-length memcpy requests during descriptor preparation. |
+| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
+`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link: https://patch.msgid.
+link/20260814045616.1661199-8-nagendra.golla@amd.com` · `Signed-off-by:
+Vinod Koul <vkoul@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`,
+`Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author reports that a zero-byte request consumes a
+descriptor slot and proposes returning `NULL` at preparation time. The
+message gives no affected version, crash trace, reproducer, or field
+report. |
+| 1.4 Hidden fix | The understated consequence is incorrect pool
+accounting. The reservation, removal, and recycling code establish it
+independently of the commit message. |
+
+## Phase 2 — Diff analysis
+
+| Step | Record: finding |
+|---|---|
+| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`,
+**+5/−1**. Only `zynqmp_dma_prep_memcpy()` and its kernel-doc change. |
+| 2.2 Hunks | The documentation hunk specifies that zero length returns
+`NULL`. The executable hunk returns before calculating `desc_cnt` or
+acquiring the channel lock. Previously the `do … while` loop always
+executed its first iteration. |
+| 2.3 Mechanism | `DIV_ROUND_UP(0, ZYNQMP_DMA_MAX_TRANS_LEN)` yields
+zero. Preparation subtracts zero, then removes one descriptor. Recycling
+credits one. The inflated count matters because
+`zynqmp_dma_get_descriptor()` uses `list_first_entry()`, whose
+documented precondition is a nonempty list. [List
+API](/home/sasha/linux-cve/include/linux/list.h:651) |
+| 2.4 Quality | The guard addresses the discrepancy at its source. It
+adds no lock or allocation and changes only the zero-length case. The
+compatibility question was whether clients use an empty copy as a fence.
+The author explicitly ruled out that intended use in this driver.
+[Author’s reply](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/260
+8.0/13220.html) |
+
+## Phase 3 — Git history
+
+| Step | Record: finding |
+|---|---|
+| 3.1 Blame | `b0cc417c1637`, the original driver addition, introduced
+the reservation arithmetic, unconditional first iteration, and recycle
+increment. Ancestry checks place it after v4.7, in v4.8-rc1 and v4.8,
+and in local `HEAD`. |
+| 3.2 Introducing change | There is no `Fixes` trailer to follow. I
+inspected the blame-identified introduction directly. Its length check
+rejected only oversized requests, so zero length took the affected path
+from the start. |
+| 3.3 Related history | `82474dade7f4` later removed the upper-length
+check. Recent local changes address PM rollback, allocation failure, and
+probe/remove cleanup. None fixes the zero-length accounting. |
+| 3.4 Author | Golla Nagendra is a returning contributor to this driver.
+Local history includes the runtime-PM/removal fix `516ba2d8b7aa`.
+`MAINTAINERS` lists Vinod Koul as DMAengine maintainer and Frank Li as
+reviewer. [DMAengine entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Dependencies | The candidate introduces no symbol and uses only
+the existing `len` argument and `NULL` return convention. Its two hunks
+apply directly to local `HEAD` without another series patch. |
+
+## Phase 4 — Mailing-list research
+
+| Step | Record: finding |
+|---|---|
+| 4.1 Submission and review | `b4 dig` matched by patch ID. The change
+was v1 **5/6** on August 6 and v2 **7/8** on August 14. The v2
+submission records no change to this patch. Frank Li asked about barrier
+semantics in v1 and gave `Reviewed-by` on v2. An automated v1 reply
+flagged issues it classified as pre-existing. I found no NAK or stable
+nomination for this guard in the retrieved discussion. [v2 submission](h
+ttps://patch.msgid.link/20260814045616.1661199-8-nagendra.golla@amd.com)
+· [v1 discussion](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/26
+08.0/13220.html) · [v2
+review](https://lore.kernel.org/r/an9MSn71FMR1Y8q_@SMW015318) |
+| 4.2 Recipients | `b4 dig -w` and the original headers identify Vinod
+Koul, Frank Li, and Michal Simek as direct recipients. The DMAengine,
+Linux ARM kernel, and Linux kernel lists were copied, along with AMD
+recipients. |
+| 4.3 Bug report | The commit link leads to the patch submission. The
+retrieved discussion contains the author’s explanation of expected
+caller behavior. It supplies no user count, sanitizer report, or
+observed crash attributable to this issue. |
+| 4.4 Series | The other v2 patches cover allocation and probe error
+paths, comments, whitespace, DMA coherency detection, and register
+definitions. The clean local application and build verify that patch 7
+stands alone. [Series
+discussion](https://lists.infradead.org/pipermail/linux-arm-
+kernel/2026-September/1168245.html) |
+| 4.5 Stable list | I found no independent stable-specific request or
+objection. Direct archive access returned HTTP errors, so exhaustive
+stable-list coverage remains **unverified**. |
+
+## Phase 5 — Code semantics
+
+| Step | Record: finding |
+|---|---|
+| 5.1 Function | `zynqmp_dma_prep_memcpy()` is the sole modified
+function. |
+| 5.2 Callers | `zynqmp_dma_probe()` installs it as
+`device_prep_dma_memcpy`. The generic wrapper forwards `len` unchanged.
+`async_memcpy()` and the `dmatest` worker also invoke the device
+callback directly. [Registration](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:1102) · [Wrapper](/home/sasha/linux-
+cve/include/linux/dmaengine.h:1216) · [Async client](/home/sasha/linux-
+cve/crypto/async_tx/async_memcpy.c:61) · [Test
+client](/home/sasha/linux-cve/drivers/dma/dmatest.c:795) |
+| 5.3 Callees | Preparation removes a software descriptor, configures
+the source and destination hardware descriptors, marks the end of the
+chain, and returns the async descriptor. Completion cleanup calls
+`zynqmp_dma_free_descriptor()`, which returns the entry and increments
+the count. [Preparation loop](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:866) · [Completion
+cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:625) |
+| 5.4 Reachability | A kernel DMAengine client can pass zero through the
+wrapper to this driver. The inspected `dmatest` length logic produces a
+positive length, so ordinary `dmatest` coverage does not establish
+coverage of this case. I did not verify an unprivileged userspace
+trigger. [Length selection](/home/sasha/linux-
+cve/drivers/dma/dmatest.c:708) |
+| 5.5 Similar code | The sibling Xilinx CDMA memcpy implementation
+already returns `NULL` for zero length before descriptor allocation.
+DesignWare DMA does likewise. [Xilinx CDMA](/home/sasha/linux-
+cve/drivers/dma/xilinx/xilinx_dma.c:2223) · [DesignWare
+DMA](/home/sasha/linux-cve/drivers/dma/dw/core.c:559) |
+
+## Phase 6 — Local applicability
+
+| Step | Record: finding |
+|---|---|
+| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`. The local callback contains the original zero-
+reservation, one-removal path. |
+| 6.2 Application | `git apply --check --verbose` passed. I applied the
+exact diff to a temporary copy of the local source and built the patched
+driver object against the checkout’s configured v7.3.6 headers. No
+adjustment was required. |
+| 6.3 Equivalent fix | Path-limited history and inspection of the
+current callback, allocator, and recycler found no equivalent
+correction. |
+
+## Phase 7 — Subsystem context
+
+| Step | Record: finding |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
+change is confined to one DMAengine provider. Its local device matches
+are `xlnx,zynqmp-dma-1.0` and `amd,versal2-dma-1.0`. [Device
+matches](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1192) |
+| 7.2 Activity | The latest 20 commits under `drivers/dma/xilinx/` show
+ongoing descriptor, PM, and error-handling work. Blame establishes that
+this particular defect predates those changes. |
+
+## Phase 8 — Impact and risk
+
+| Step | Record: finding |
+|---|---|
+| 8.1 Affected population | Clients of this hardware-specific provider
+when `CONFIG_XILINX_ZYNQMP_DMA` is enabled and the driver is bound.
+[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) |
+| 8.2 Trigger | A DMA client requests preparation of a zero-byte copy.
+The accounting discrepancy requires no race. Production frequency and
+unprivileged reachability are unverified. |
+| 8.3 Severity | **HIGH potential driver impact.** The count mismatch
+follows directly from the code. Under descriptor pressure, the driver
+can accept a reservation that the free list cannot satisfy and violate
+the list accessor’s precondition. An actual kernel crash or data loss
+was not observed in this review. |
+| 8.4 Trade-off | **Favorable.** The benefit is preserving correct
+descriptor accounting for subsequent transfers on the channel.
+Regression risk is low because the guard acts before any pool operation,
+and the reviewed driver contract excludes zero-byte fence semantics. |
+
+## Phase 9 — Stable decision
+
+**9.1 Record:** The decisive evidence is the mismatch in v7.3.6, the
+allocator’s reliance on an accurate count, and a cleanly applicable
+guard. The limits are hardware-specific scope, unknown field frequency,
+and lack of a target-hardware run. The verdict does not depend on a
+presumed crash or security exposure.
+
+**9.2 Record:** I applied the six requested criteria against the local
+stable rules. [Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | The patched object built. An
+isolated test of the patched callback passed zero-length, positive-
+length, and insufficient-capacity cases using mocked helpers. |
+| Fixes a real bug | PASS | One descriptor is removed against a
+reservation of zero. Recycling overstates availability. |
+| Important issue | PASS | The inaccurate count defeats the capacity
+check protecting a fixed descriptor pool. |
+| Small and contained | PASS | One callback and its comment, +5/−1. |
+| No new feature or API | PASS | Uses the existing preparation-failure
+return value. |
+| Applies to the local tree | PASS | The exact diff applied and the
+patched object compiled. |
+
+**9.3 Record:** No exception is needed. This is a driver correctness
+fix.
+
+**9.4 Record:** Backport the candidate as written to the checked-out
+tree.
 
 ## Verification
 
-### Phase 1 — Commit message
-
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `ASoC: mediatek: mt8173`. The verb is **Use**. The
-stated intent is to give device-managed resources responsibility for
-releasing the reserved-memory assignment. |
-| 1.2 Tags | `git show` found `Signed-off-by: Mukesh Ojha
-<mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
-<liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer. [Commit’s message link](https://patc
-h.msgid.link/20260902194712.2003414-7-mukesh.ojha@oss.qualcomm.com) |
-| 1.3 Body | The author identifies missing cleanup on removal. The
-message gives no affected version, user report, crash trace, or test
-result. Local code inspection also establishes the probe-failure case. |
-| 1.4 Hidden fix | The subject reads like an API conversion. The body
-and diff identify a concrete lifetime bug: successful acquisition has no
-matching release in the original driver. |
-
-### Phase 2 — Diff and fix quality
-
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | `git show --numstat` and the blob diff confirmed one
-file, one hunk, **+1/−1**, entirely within `mt8173_afe_pcm_dev_probe()`.
-[MT8173 probe](​/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) |
-| 2.2 Before and after | Both helpers initialize reserved-memory index
-zero. The new helper also registers a devres callback on success. If
-initialization fails, probe still sets `afe->preallocate_buffers` and
-continues. [OF helper implementation](/home/sasha/linux-
-cve/drivers/of/of_reserved_mem.c:804) |
-| 2.3 Mechanism | Successful pool attachment allocates an
-`rmem_assigned_device` and links it into the OF assignment list. The
-missing release leaves that record and the coherent pool’s
-`dev->dma_mem` pointer in place. Release removes and frees the record
-and invokes the pool callback, which clears the pointer. The 1 MiB
-device-tree reservation itself persists by design. [OF assignment and
-release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
-[Coherent pool release](/home/sasha/linux-cve/kernel/dma/coherent.c:358)
-|
-| 2.4 Quality and risk | Devres unwinds in reverse registration order.
-The driver registers the memory action before its managed audio
-component and IRQ, so those later resources unwind first. The additional
-devres allocation can fail with `-ENOMEM` before attachment, which takes
-the driver’s existing fallback. [Devres release
-order](/home/sasha/linux-cve/drivers/base/devres.c:540) |
-
-### Phase 3 — Git history and prerequisites
-
-| Step | Record: |
-|---|---|
-| 3.1 Blame | `git blame` attributes the current spelling to
-`b2c090c9f6aa`, a local `dev` pointer conversion. Inspecting the
-preceding change identifies **`ec4a10ca4a68`** as the commit that added
-the unmanaged acquisition. Ancestry checks placed it after v6.16, in
-v6.17-rc1 and v6.17, and in local `HEAD`. |
-| 3.2 Introducing commit | The candidate has no `Fixes` trailer. `git
-show ec4a10ca4a68` independently confirmed that it added reserved-memory
-initialization and the fallback without adding teardown. Its report of
-playback failures concerned the earlier buffer-allocation problem and
-supplies no field report for this cleanup bug. |
-| 3.3 File history | The path-limited history from the introduction to
-local `HEAD` contains the pointer conversion and a debugfs-prefix
-change. Neither supplies cleanup. The upstream submission was part of a
-series of driver conversions. |
-| 3.4 Author | Author-filtered ASoC history shows Mukesh Ojha submitted
-corresponding MT8183, MT8186, MT8188, and MT8195 changes. `MAINTAINERS`
-lists Liam Girdwood and Mark Brown for ASoC. Brown is the candidate’s
-committer. [ASoC maintainers](/home/sasha/linux-cve/MAINTAINERS:25662) |
-| 3.5 Dependencies | Blame and `git merge-base --is-ancestor` confirmed
-that **`b71ace1a003e`**, which introduced and exported the managed
-helper, is in local `HEAD`. Its declaration and disabled-configuration
-stub are present. No sibling conversion is required. [Helper declaration
-and stub](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:43) |
-
-### Phase 4 — Mailing-list investigation
-
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig -c f33929d53089` matched **v2
-6/12**. `-a` found the July v1 and September v2. The v2 cover letter
-records a rebase and carried review credit. The posted hunk matches the
-commit. I found no later MT8173 revision or objection to this hunk in
-the retrieved discussion. [Posted
-patch](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112569.html) · [v2 cover
-letter](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-September/112563.html) |
-| 4.2 Review | `b4 dig -w` and the saved message headers confirmed that
-both ASoC maintainers, both MediaTek SoC maintainers, and the sound and
-MediaTek lists received the patch. **Dudau’s public review explicitly
-covered the HDLCD, Komeda, and Mali-DP drivers.** I could not verify a
-separate MT8173 review from him, so his commit trailer carries no
-independent weight in this decision. [Reviewer’s original
-reply](https://lists.infradead.org/pipermail/linux-
-mediatek/2026-July/109417.html) |
-| 4.3 Bug report | The commit link leads to the patch submission.
-Neither the submission nor the retrieved thread supplies an MT8173
-teardown incident, reporter count, or hardware test. |
-| 4.4 Series | The cover letter and `b4 dig -m` thread show independent
-conversions in separate drivers. Brown’s requests about an error message
-and subject wording concerned other patches. His series reply identifies
-patch 6 by its upstream hash. [Maintainer’s
-reply](https://lists.openwall.net/linux-kernel/2026/09/18/3129) |
-| 4.5 Stable discussion | The stable-list mirror returned no results for
-`mt8173 devm_of_reserved_mem_device_init`. Direct lore searches returned
-HTTP 403, some `b4` requests returned 503, and another mirror timed out.
-A separate stable nomination or objection remains unverified. |
-
-### Phase 5 — Code semantics and reachability
-
-| Step | Record: |
-|---|---|
-| 5.1 Modified function | The hunk changes only
-`mt8173_afe_pcm_dev_probe()`. Semcode was unavailable, so I used the
-diff, `git grep`, and the local function bodies. |
-| 5.2 Callers | `git grep` found one callback registration:
-`mt8173_afe_pcm_driver.probe`. The platform bus invokes it during driver
-binding. [Callback registration](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1196) · [Platform probe
-dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | The managed helper allocates devres bookkeeping, calls
-`of_reserved_mem_device_init_by_idx()`, and registers the release
-callback after success. Later IRQ lookup, MMIO mapping, clock
-initialization, and component registration can each fail after
-attachment. [Managed helper](/home/sasha/linux-
-cve/drivers/of/of_reserved_mem.c:804) · [Probe error
-paths](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c:1081) |
-| 5.4 Call chain | `really_probe()` dispatches to platform probe. Both
-failed-probe unwind and driver detach reach `device_unbind_cleanup()`
-and `devres_release_all()`. Administrative sysfs unbind also reaches
-detach. The bind and unbind attributes have mode `0200`. I found no
-direct unprivileged PCM operation that invokes this path. [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) · [Sysfs bind and
-unbind](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 Sibling pattern | Local MT8183 code already pairs successful
-reserved-memory initialization with `devm_add_action_or_reset()` and a
-release callback. This independently confirms the intended lifetime in a
-sibling AFE driver. [MT8183 probe](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8183/mt8183-afe-pcm.c:798) |
-
-### Phase 6 — Applicability to the checkout
-
-| Step | Record: |
-|---|---|
-| 6.1 Local tree | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The Makefile agrees. The local probe still uses the
-unmanaged helper, and its remove callback only unregisters components
-and handles runtime PM. [Probe](/home/sasha/linux-
-cve/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c:1075) ·
-[Remove](/home/sasha/linux-cve/sound/soc/mediatek/mt8173/mt8173-afe-
-pcm.c:1174) |
-| 6.2 Application and build | `git apply --check --verbose` passed
-against the checkout. I applied the exact hunk to an isolated copy of
-`HEAD` and cross-compiled the MT8173, OF reserved-memory, and coherent
-DMA objects with the relevant ARM64 config options enabled. `nm`
-confirmed the driver references the symbol defined by the OF object.
-Initial scratch builds omitted build-support files. The completed build
-included them and passed. Hardware runtime behavior was not tested. |
-| 6.3 Equivalent fixes | Path-limited history searches and inspection of
-the MT8173 remove, probe-unwind, and platform DMA cleanup paths found no
-equivalent release. [Platform DMA cleanup](/home/sasha/linux-
-cve/drivers/base/platform.c:1564) |
-
-### Phase 7 — Subsystem context
-
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL**, specific to the MediaTek MT8173 ASoC
-audio front end. Kconfig gates the driver on `ARCH_MEDIATEK`, and its
-Makefile builds it under `CONFIG_SND_SOC_MT8173`.
-[Kconfig](/home/sasha/linux-cve/sound/soc/mediatek/Kconfig:89) |
-| 7.2 Activity | The last 20 path-limited MediaTek ASoC commits include
-multiple clock, probe, and stream error-handling fixes. The MT8173
-file’s own history shows only two subsequent local changes after
-reserved-memory support arrived. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 Affected users | MT8173 systems whose AFE successfully attaches a
-reserved pool. The local SoC device tree explicitly defines a 1 MiB
-`shared-dma-pool` with `no-map` and points the audio controller’s
-`memory-region` at it. [Pool definition](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:322) · [AFE pool
-reference](/home/sasha/linux-
-cve/arch/arm64/boot/dts/mediatek/mt8173.dtsi:898) |
-| 8.2 Trigger | Successful pool attachment followed by driver detach or
-a later probe error. Reprobing the same device exposes the stale
-pointer. This follows directly from the bind lifecycle and requires no
-timing race. Field frequency is unverified. |
-| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown.
-`dma_assign_coherent_memory()` then returns `-EBUSY` if the device still
-has `dma_mem` set. MT8173 treats that failure as an unavailable pool and
-requests buffer preallocation. A crash, loss of playback, or fresh 1 MiB
-leak per rebind was not established. [Busy check](/home/sasha/linux-
-cve/kernel/dma/coherent.c:88) · [PCM fallback
-consumer](/home/sasha/linux-cve/sound/soc/mediatek/common/mtk-afe-
-platform-driver.c:145) |
-| 8.4 Risk and benefit | **Moderate benefit for affected systems, low
-regression risk.** One call restores a valid assignment on reprobe and
-covers both removal and probe failure. The added allocation and its
-fallback are the identifiable behavior change under memory pressure. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is the reachable cleanup
-omission, the stale state’s concrete effect on reprobe, the existing
-local helper, the clean application, and the ARM64 build. The limits are
-the platform-specific trigger, the extra devres allocation, and the
-absence of a hardware test or field report.
-
-**9.2 Record:** I checked the six requested criteria against the [local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:9).
-
-| Criterion | Result |
-|---|---|
-| Obviously correct and tested | **PASS** — acquisition and release
-match in the inspected code. The patched objects passed an ARM64 compile
-test. Runtime testing remains unverified. |
-| Fixes a real bug | **PASS** — the old path retains both an OF record
-and a device pool pointer across teardown. |
-| Important issue | **PASS** — a repeatable driver-lifecycle error
-changes buffer policy on reprobe. Severity is medium. |
-| Small and contained | **PASS** — one replacement in one driver
-function. |
-| No new feature or API | **PASS** — the driver consumes an existing
-exported helper. |
-| Applies to this tree | **PASS** — the exact patch applies and compiles
-without adjustment. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-lifetime fix.
-
-**9.4 Record:** The technical benefit justifies the one-line change on
-v7.3.6.
+- **Phase 1.** Located the exact subject in path-limited upstream
+  history and read the full commit message and trailers. The candidate
+  is `cc38c812cb819257d37bfc28de613ce8fced3ca7`.
+- **Phase 2.** Compared the before/after blobs and checked the commit’s
+  numstat. Read preparation, free-list removal, recycling, and the
+  documented `list_first_entry()` precondition.
+- **Phase 3.** Ran line-limited blame, inspected the original driver and
+  `82474dade7f4`, checked introduction ancestry against v4.7, v4.8-rc1,
+  v4.8, and `HEAD`, and searched file- and author-limited history.
+- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web and
+  mbox retrieval encountered HTTP 403/503 errors. A subsequent archive
+  query recovered 39 series messages, including the author’s v1 reply
+  and Frank Li’s v2 review. Checked the relevant messages for test
+  reports, objections, and nominations. Stable-list and web searches
+  yielded no verified stable-specific discussion.
+- **Phase 5.** Semcode was unavailable. Source searches and function-
+  body inspection verified callback registration, client dispatch,
+  `dmatest` length selection, completion cleanup, and the sibling-driver
+  guards.
+- **Phase 6.** Verified the tag and Makefile version, compared local
+  code with the candidate’s parent, searched local history for
+  equivalent fixes, and ran the clean-apply check. The patched temporary
+  source compiled to an x86-64 driver object. The tracked driver file
+  remained clean.
+- **Phase 7.** Checked `MAINTAINERS`, Kconfig, the driver Makefile,
+  device matches, and the latest 20 Xilinx DMA directory commits.
+- **Phase 8.** Ran the patched callback with mocked pool and hardware
+  helpers. A zero-byte request returned `NULL` with both empty and
+  available pools, without locking, fetching a descriptor, or changing
+  the count. One-byte, two-descriptor, and insufficient-capacity checks
+  also passed.
+- **Phase 9.** Compared the verified findings with
+  `Documentation/process/stable-kernel-rules.rst`. Target-hardware
+  behavior, a field incident, production frequency, and an unprivileged
+  trigger remain **unverified**.
 
 **YES**
 
- sound/soc/mediatek/mt8173/mt8173-afe-pcm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-index b4c6ef6f0845a..cd09e2909024a 100644
---- a/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-afe-pcm.c
-@@ -1072,7 +1072,7 @@ static int mt8173_afe_pcm_dev_probe(struct platform_device *pdev)
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 41620facab31d..c703b83f945d5 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -836,7 +836,8 @@ static void zynqmp_dma_synchronize(struct dma_chan *dchan)
+  * @len: Transfer length
+  * @flags: transfer ack flags
+  *
+- * Return: Async transaction descriptor on success and NULL on failure
++ * Return: Async transaction descriptor on success and NULL on failure or
++ *	   zero length transfer
+  */
+ static struct dma_async_tx_descriptor *zynqmp_dma_prep_memcpy(
+ 				struct dma_chan *dchan, dma_addr_t dma_dst,
+@@ -851,6 +852,9 @@ static struct dma_async_tx_descriptor *zynqmp_dma_prep_memcpy(
  
- 	afe->dev = dev;
+ 	chan = to_chan(dchan);
  
--	ret = of_reserved_mem_device_init(dev);
-+	ret = devm_of_reserved_mem_device_init(dev);
- 	if (ret) {
- 		dev_info(dev, "no reserved memory found, pre-allocating buffers instead\n");
- 		afe->preallocate_buffers = true;
++	if (!len)
++		return NULL;
++
+ 	desc_cnt = DIV_ROUND_UP(len, ZYNQMP_DMA_MAX_TRANS_LEN);
+ 
+ 	spin_lock_irqsave(&chan->lock, irqflags);
 -- 
 2.53.0
 
