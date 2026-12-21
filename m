@@ -2,83 +2,84 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BED3E606A332
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAD88606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:15:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WfgWlsZP;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkdphRrm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XO5Y2caC;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YMgRLbf1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:
-	References:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:
-	Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JGrf7JFmwyxJ3dg9NHa5/hlH0w7o1LLEdyEqapRgcvk=; b=WfgWlsZPaIH/tN
-	cDftAxdYNFHE4rYErgasuIFF2n6mhzHfCnP7eDQkFmqh2iLKif03iwU3r6tg1xjiCjEIGQMxzlhyL
-	B8Ox74srH9RThwSgfgoUJbSV7idgJGG3Q/mFpeUNX3Q4W4IA9aJRMLRuAnK76fVi+277XZM3uhFDI
-	mwAFLldyP+7ggZ23Ip1Nqh2udiiLtidcFsQOiMQLvBz568omRzURP5vo+dRuQAXuZazlJAgnwNhKh
-	vhbX/QdrAWWg+dyLjj0to9DLrKo9PRPaJ/tzOojWUX4yt0uI9Dn871rcvmrrU2zfMIsmQBHDtLe+t
-	/q5f2otRnZE66iySPi7Q==;
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RJRpw++h8UeyCT2avK7fX/5c+NrEW3g4K7pUy3/gpDM=; b=XO5Y2caC0hoeB9HeLM0D/wRaz4
+	Z2LsMTdW9Yu3yeEeDs/dRHRmC42GpB4VUDeckB6kiO+qZ53mujbRRLoItujSqRhWJuLixsB1ZhLiL
+	VNs14RGX+d8QDRpAOYeXUJ7ym+XnRUi1Z53sry/CX4vlH+YSUsH1sZDWMCG+3PaUR6BNiyp5Pb7QU
+	NEIapAIw7PEVng9NEs/r2QEv3BEeYWW3EYHUv65iqQPpvfVI31zlMShZdZKCpsBuwxnEtRYs7Lw8B
+	sWA6AMx9SDhrVfZE3lBDqJeJ1q464JM8KqFvBmj6GPoeR1Ra3MWCUz+h5PmAygViULl03rZ87HcFJ
+	Xad/D5zA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcHG-00000007yFg-3PEs;
-	Mon, 21 Dec 2026 12:14:06 +0000
+	id 1xfcIU-00000007yc5-2jDB;
+	Mon, 21 Dec 2026 12:15:22 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcGx-00000007y7l-1j7F;
+	id 1xfcGx-00000007y7i-0zzq;
 	Mon, 21 Dec 2026 12:13:47 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1B3E644EB7;
-	Mon, 21 Dec 2026 12:13:47 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3191E44835;
+	Mon, 21 Dec 2026 12:13:46 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797855226;
-	b=AZNzEFPJbRhJGPkLQTHpQ3w2dnY6IepkePDASDTBCsPTFoBoRv2d6d/JaUhR4SizRbHn
-	 g4+qMpEjozC4OiCKHSc99ARXWFKEoq+m4LyjtFO783G4Ah8vN8Grn6IhfIn2TcMhkMLND
-	 6PKv5C1rGB/4xqxsOi4QHrpL/2McYOiqE7z9SqkCsC72E7LnzlKW5NCEzKCPpbkS2fG2n
-	 BUYRs9tR/VkQynaWEAkalBuYp/bYs0DieJ0BOCMrZs+Jtia8yRn6TEHs09v57d1jFjd3I
-	 cupbct/ZcCII03hgpB1JmqgnwIEJ1xGrMUcLJJNziOpi5pOHynLMcH5WY1RixEbLYtA==
+	b=MIByuGD+cbflF7vdXsUW/KGSNF7QyLU19q7kT1i88QX9vJAcSuWUNlHgQK8MmXqEBmMq
+	 uQnzi6tqtKgQHERaYO9B6lEVGMAiYM1C+vvD2tKOSzfBQjBwgPAXxAh53OzLGr2Ph6eMS
+	 mHY1+A+eGqH96pRXQGlC14tlqZ2QIBzBKWZ56yitWx27+MOtIgFxFhO8efWauJcIt6jyJ
+	 o26p4U3cXIlUSIaYKyWkyh7+o4FJ1QyXWv7K6eF2kroillnOzohTxfg78uxkFS3HS7HmD
+	 loq0dQC744VfXyaxWURphmPyg8i/D9O+av9uOkDOTFAsVPEgtsM1oAkSs2AwvegvgbQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797855226;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=JGrf7JFmwyxJ3dg9NHa5/hlH0w7o1LLEdyEqapRgcvk=;
-	b=O8AXpri9GIckCLHWNjLsmqPIKYPH4+eOzzjmITXlNKAA/Td13XFCyOuotWaGM5z+rKw1
-	 8t01DI9Zzn6jHgwTsj7nPgecFl+Id4wJwWGNrFl/vxgLlCDRi8o16t8PPjYpq8HDc9Fa4
-	 BLNq5X0bjKz/BuQmXFRSnHEKa984yJDO801EE7m2LRBpOP8YVfkQ+XHbcsGZ8IYkqVoHc
-	 HHS9veyH8iXHrq4h7LcSMPfoGTY1mP6SVbR42AvVYxjZVnvfogaklMXVd0ojl8m+ITGT4
-	 iDYsLGQB1+3NQ78iGNAhDlvxTJYcbXGFPCx5H6Wk8MtCR+YKyNucMJQWgZHjuzOTABg==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=RJRpw++h8UeyCT2avK7fX/5c+NrEW3g4K7pUy3/gpDM=;
+	b=zQznIm+oA8C1TPFmS1/+Zx+ANBdNl+iUi/bma/sIo4iLiE37VRlesuUzz37W2q0va3aH
+	 yFzpRb2sM9NabRPrPJ/Nq7A9msEax5L7V1KrVcsQoH944cQE9W1a2otXz48G+8qv/2w5W
+	 8USwt6g0JuUwuXSWYHk0RGcNe1uRFr3ROfkZuYnGbDT1PgZX34aVWVvMI2+w1oWLk6LBg
+	 U1d3s3yG2X8JIPOTbUS6b3oUSUkjT3+0DH5DFyCItkXT7GXiUuXZ/zo4Lf51BB4LvqQ5r
+	 vINXrDCRCmouevMSSYql9NgjpLjZymljlLlA2Mnsju6MsmAigXHBJmDGy/pcmFg9Atg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AD2D01F008B3;
-	Mon, 21 Dec 2026 12:13:45 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 001421F000DA;
+	Mon, 21 Dec 2026 12:13:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797855226;
-	bh=JGrf7JFmwyxJ3dg9NHa5/hlH0w7o1LLEdyEqapRgcvk=;
+	bh=RJRpw++h8UeyCT2avK7fX/5c+NrEW3g4K7pUy3/gpDM=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OkdphRrmy1xqUExUWsXLdAH+U1A7y5qTKbXHs4RYImWGuqvOnPOCfrStM54wigdWz
-	 jl8/Z0HiJ5DcXnphO7JzmifhdqbEYYew0Ps7TRnzQ510CSvG34RdNxXhRH/if0sB2z
-	 DBuEEs9Ot1ORylJhOoS+yFNUZgT9md2RUiDlt9HonE99xVYlTURPUAL4qmywguX3kh
-	 a6pWaCAzY42vtOmsFt1P41FgeZqvjjHZyTBRSS13oQRd6UDDZHZsxorg4/f2E8msqg
-	 y4on/Y6mw76/rLaSxV1RmeFriIARIoFRZouZakBZiWr5ybdqZ3XAxVCUfdt9PufqQa
-	 miERt/jwnW0jw==
+	b=YMgRLbf1XYg6m6e05N0lvTNwuBVK4aJv6FXtYyhE1x2fgzRmxpepto8vVRaUok1gU
+	 piVMf8a+Z2KDroNQa6+8/Sn1hWMpLUSRofTu0/fI9zqVd8IYAsHzuraQDjLmFtsCG8
+	 i+A6wzcOFV7H7rix5t2YD7x0JIulpwsL6YV6WDeExFrRG/9XVWKFJQfuAV5u5fKqwW
+	 f8dUbVrhZHx7cg9jl+RcKcfmZrCEKU2gAveYzKy7mR+LxEoa9acnAcXLubmXmjEdgw
+	 xAAfVbPHp+Y10c1r9SVN7PRxN0vZkkx8qxfBh/ew4XLEziYgBnRpkgCpHlhtPMHb0E
+	 dup96izibGlaw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 359D256236;
-	Mon, 21 Dec 2026 12:13:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 7DD555622A;
+	Mon, 21 Dec 2026 12:13:44 +0000 (UTC)
 From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Date: Mon, 21 Dec 2026 12:13:37 +0000
-Subject: [PATCH v2 4/5] dt-bindings: thermal: mediatek,thermal: Add MT6797
+Date: Mon, 21 Dec 2026 12:13:34 +0000
+Subject: [PATCH v2 1/5] thermal/drivers/mediatek: Return invalid
+ temperature for raw == 0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-mt6797-thermal-support-v2-4-3ba853f2f264@protonmail.ch>
+Message-Id: <20261221-mt6797-thermal-support-v2-1-3ba853f2f264@protonmail.ch>
 References: <20261221-mt6797-thermal-support-v2-0-3ba853f2f264@protonmail.ch>
 In-Reply-To: <20261221-mt6797-thermal-support-v2-0-3ba853f2f264@protonmail.ch>
 To: "Rafael J. Wysocki" <rafael@kernel.org>, 
@@ -94,16 +95,17 @@ Cc: Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org,
  linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org, 
  Ben Grisdale <bengris32@protonmail.ch>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797855223; l=885;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797855223; l=1187;
  i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=4BTHy/f39B/pyrHXHQFI4shBkDlGab3YCAYlcBm/tdk=;
- b=J2WjqYMShxlm0nWH73znMz3/Exsv0uaqcVJO4fMT0WGHNNG+tBhBJ6YRqCvnXZEapVDBX6vaU
- Hdkk6QrJZRiBgZAdLcqXfAPJNYLXLSigQukfiWPvIgdM81mQ1sSqAiB
+ bh=kuxh7DevnWRQ/hyOA5JJDf59SwLQ+q1i5S+TXCxTlSY=;
+ b=Q5fTuUjE9QPUhu3I7YebepmrfdbmTNVpu2ydqGK4BoadxGH1DK0hTWG+j39OCxSr3+6xCGyYx
+ 9cEgLOpIa89BautZn2cTvOQZ7IPv2cv4qplCM/ko5rjQRJsK74n7Olr
 X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
  pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
 X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
  auth_id=1233
 X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,32 +121,41 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Roman Vivchar <rva333@protonmail.com>
+From: Ben Grisdale <bengris32@protonmail.ch>
 
-Add a compatible string for the mt6797 SoC.
+raw_to_mcelsius_v2() returns 0 when the raw sensor value is 0, which
+can happen before the first AUXADC conversion has completed after the
+controller is initialised. As 0 lies within the range accepted by
+mtk_thermal_temp_is_valid(), this is reported as a valid reading of
+0 degrees Celsius instead of being discarded.
 
-Signed-off-by: Roman Vivchar <rva333@protonmail.com>
+Return THERMAL_TEMP_INVALID instead, so that the reading is filtered
+out like any other invalid value.
+
+Fixes: 89945047b166 ("thermal: mediatek: Add tsensor support for V2 thermal system")
 Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
 ---
- Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/thermal/mediatek/auxadc_thermal.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-index 7bd0955e6d04..9f85d37d925a 100644
---- a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-@@ -24,6 +24,7 @@ properties:
-       - enum:
-           - mediatek,mt2701-thermal
-           - mediatek,mt2712-thermal
-+          - mediatek,mt6797-thermal
-           - mediatek,mt7622-thermal
-           - mediatek,mt7986-thermal
-           - mediatek,mt8173-thermal
+diff --git a/drivers/thermal/mediatek/auxadc_thermal.c b/drivers/thermal/mediatek/auxadc_thermal.c
+index 434f856c0f04..57a067dc4a94 100644
+--- a/drivers/thermal/mediatek/auxadc_thermal.c
++++ b/drivers/thermal/mediatek/auxadc_thermal.c
+@@ -734,7 +734,7 @@ static int raw_to_mcelsius_v2(struct mtk_thermal *mt, int sensno, s32 raw)
+ 	s32 tmp;
+ 
+ 	if (raw == 0)
+-		return 0;
++		return THERMAL_TEMP_INVALID;
+ 
+ 	raw &= 0xfff;
+ 	g_gain = 10000 + (((mt->adc_ge - 512) * 10000) >> 12);
 
 -- 
 2.56.1
