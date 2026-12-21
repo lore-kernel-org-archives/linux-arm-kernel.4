@@ -2,73 +2,129 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7707D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D92E606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=By2LYMHc;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=5IVrQZox
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A24gB5rD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zBYtgRVJH/8NRS39pOaaw9v0rfXNvylYEWKOnYiMeJY=; b=By2LYMHcT38LUA
-	WU+P4bzMl/3bNP6MdGWequb4pQV8JDbJmFlW8NRUMSH5h/jiki/Q58nC+f+b2j7vxAnMQKGv3aBGI
-	Kr6smQFmvW+aeFWWyRurhTVUXP48bPOTCRMw3zuEAFt7HigRMnxX+e5ay5s0qEZc40hKxDGynoXTB
-	9T2fOJWilklXKPxM8mmX/iTpZINgrbpnt/uDEBGz8JE1R9Ff6Xo6ZD1SUf5OOOrfy9vMh/1KVk+oL
-	eacJCL3giYCmYo70oqDbxYKkUwHHCgjWVkTNb+XMSoJolE9cPrbExKFkxrtxfZES++U805uccz3Dg
-	5L2hzx69KwZxvDHy2jZw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=tNCxd6g7jG2e+P4zqFBTT18knwsAp0hB+e4xfVX9XeM=; b=A24gB5rDzsF9a8pbovmF09eWLR
+	kiRnJjEaLE/msDGPIDnkc0hy3JhDVXqSA+jqhiBVD+L9Av/wONzg++zrdlTxXFWPbQfBjMcawMyFc
+	BzeQ3OYISKzGj8xXIioPcXsd3MOlu6mb9zwmaZyLMsXRaCJETLl7nddReIqF37Bgkd2PaH60SegVp
+	BDiP5RvViQaO2fQcQMVNas0ocAGZQBoI8D3wC/nKez0eBj6DM4YE1TWjmvlZvm4GQhOtNaelMb+8y
+	MkwvoBgkcUu6WhVDSlybxly4spwcLnh8Fyef9i9TVrWG4Q+f6Ny136/RTXl9YViIZwpf6cCmsbOz2
+	rCZL4ymw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXTO-00000007JbP-0qD6;
-	Mon, 21 Dec 2026 07:06:18 +0000
-Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
+	id 1xfXTo-00000007Jl6-1OeM;
+	Mon, 21 Dec 2026 07:06:44 +0000
+Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef22.compal.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXT5-00000007JWN-3Aeh
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 07:06:04 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=zBYtgRVJH/8NRS39pOaaw9v0rfXNvylYEWKOnYiMeJY=;
-	b=5IVrQZoxcVDkrQBlfLF8TKX1QKJwHRK9OhMI/3531zNsA9/LEsSt04B7tk+4QEaASB0fDbwgM
-	GIsGT+8wdq7HwtEA9QseR0SHwG5AFkFJmIFaBHOOEMKM0V/wl8WXFQrmT0q1tqlq/nmCvtltgAl
-	ArckIyzr0XpYRnKERGwAR5M=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jt8Ps06DDzKm5C;
-	Mon, 21 Dec 2026 15:04:17 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C7FC040590;
-	Mon, 21 Dec 2026 15:05:53 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 15:05:53 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<kees@kernel.org>, <shuah@kernel.org>, <maz@kernel.org>,
-	<thomas.weissschuh@linutronix.de>, <ebiggers@kernel.org>, <tglx@kernel.org>,
-	<kmal@cock.li>, <yeoreum.yun@arm.com>, <linusw@kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-	<linux-mm@kvack.org>, <linux-kselftest@vger.kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH 1/2] arm64: Add support for Syscall User Dispatch
-Date: Mon, 21 Dec 2026 15:06:06 +0800
-Message-ID: <20261221070607.1793569-2-ruanjinjie@huawei.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261221070607.1793569-1-ruanjinjie@huawei.com>
-References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
+	id 1xfXTj-00000007JhU-3sak;
+	Mon, 21 Dec 2026 07:06:43 +0000
+X-UUID: 09a4d2ccfd0d11f1a87c2323a98e90a4-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:dc8b6c68-0af8-4656-9d52-c2d30c4ed6ca,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:291e20b,CLOUDID:8b63ff37-dbef-4705-a730-6bd30eefe97c,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|83|102|110|111|160|836|865|888|898,TC:-5
+	,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:
+	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
+	C:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 09a4d2ccfd0d11f1a87c2323a98e90a4-20261221
+Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef22.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1775735184; Mon, 21 Dec 2026 15:06:26 +0800
+X-UUID: 05f6e9b2fd0d11f1ac5ad32317dbfffb-20261221
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:c41f4843-4953-4075-bae1-1df35951821b,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:e276073,CLOUDID:a52da51f-1352-46f9-81ca-163eabc89a46,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:81|82|83|102|110|111|160|836|865|888
+	|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bu
+	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
+	0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 05f6e9b2fd0d11f1ac5ad32317dbfffb-20261221
+Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg12.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
+	with ESMTP id 199444034; Mon, 21 Dec 2026 15:06:20 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
+ Mon, 21 Dec 2026 15:06:17 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Mon, 21 Dec 2026 15:06:17 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
+	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
+ Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
+	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: RE: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Topic: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
+Thread-Index: AQHdj1fXMRbGeR8rZEKFIg45kUcvwLdnEyVH
+Date: Mon, 21 Dec 2026 07:06:17 +0000
+Message-ID: <3c149736a33c4167a79f7075c0fdbac1@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+ <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>,<CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>,<4e54025ee70546f39babd5004ef03f1c@compal.com>
+In-Reply-To: <4e54025ee70546f39babd5004ef03f1c@compal.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30394.003
+x-tm-as-result: No-10--13.234200-8.000000
+x-tmase-matchedrid: 8HRzLDxxDPAuv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qq89
+	5HEdohSr6lROzfyovSMbbM6ONf13oP727BwjV4sgVkHd5sq6oNkLIdoQ6AS33WFHYdhaPYOmDPL
+	1VHsk9hVdU9cAoEitf6IXAKUUaKgeDJ6ugM/hXwufjg/zHzMGiePTw1BlnpaBy8NzRUdZOSjSew
+	qGDw3WYs3GzY8QjNix6XnLFbJ/PHTgjBvUBRDXdYWEan0Y08Ot7dPAJIBRcp2YPMW8thPISwvqx
+	MYbk0eHSbjsR81bIFuzIXJaYEOGYFD34UJ1p+WwfRH3rxZcvd9krVIXZHd52KhyOgJZ8qjDCklw
+	nVOPOZ4ZnN6pCtYeaSD9evC/Zw6xbsT0kBZNrmUMfiba6PAK2zoK7X1W2DKDIJ0acngMLQa+ta5
+	wRAKZOQObIzLs3GAWEgg3cwDHl/0/UxrOAvMRBXGDuy8y1qku3W6IHoa8uBASPBCwN1yGzYsAMg
+	/4cQi8il/Tr8kJxaVPCooUxW5iZcBpJIEXYOYheekVHv/u3nR6AbB6HD8Qeg==
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10--13.234200-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30394.003
+x-tm-snts-smtp: 21EEE0375C641863B920B23CF02F09FE38A081198835D4053B82358C3250CAB12000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_230600_325236_423A113A 
-X-CRM114-Status: GOOD (  12.40  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261220_230640_276578_2F39F46A 
+X-CRM114-Status: GOOD (  16.71  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,113 +135,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Syscall User Dispatch (SUD) redirects syscalls issued outside a
-userspace-specified address range to a signal handler. Returning from
-a signal while SUD is active executes a syscall from the signal
-trampoline, which SUD must not intercept: with a locked selector this
-recurses infinitely into the signal handler. arm64 therefore needs an
-implementation of arch_syscall_is_vdso_sigreturn() that excludes these
-sigreturn syscalls from dispatch.
-
-For native 64-bit tasks, match the current PC against the 'svc #0'
-instruction in the vDSO sigreturn trampoline and expose its address
-through the VDSO_sigreturn_landing_pad symbol. For COMPAT tasks, match
-any PC in the dedicated sigpage range, since compat signal handlers
-return through that page rather than the vDSO.
-
-Select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH to enable SUD on arm64.
-
-Suggested-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
-Suggested-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Suggested-by: kemal <kmal@cock.li>
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Reviewed-by: Thomas Weißschuh <thomas.weissschuh@linutronix.de>
----
- arch/arm64/Kconfig                 |  1 +
- arch/arm64/include/asm/elf.h       |  1 +
- arch/arm64/kernel/vdso.c           | 16 ++++++++++++++++
- arch/arm64/kernel/vdso/sigreturn.S |  1 +
- arch/arm64/kernel/vdso/vdso.lds.S  |  1 +
- 5 files changed, 20 insertions(+)
-
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 860d8ae035de..9d8c699ba34f 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -87,6 +87,7 @@ config ARM64
- 	select ARCH_SUPPORTS_SCHED_SMT
- 	select ARCH_SUPPORTS_SCHED_CLUSTER
- 	select ARCH_SUPPORTS_SCHED_MC
-+	select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH
- 	select ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
- 	select ARCH_WANT_COMPAT_IPC_PARSE_VERSION if COMPAT
- 	select ARCH_WANT_DEFAULT_BPF_JIT
-diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
-index 5a0bd3d38b1a..a9a9a32f584b 100644
---- a/arch/arm64/include/asm/elf.h
-+++ b/arch/arm64/include/asm/elf.h
-@@ -281,6 +281,7 @@ static inline int arch_check_elf(void *ehdr, bool has_interp,
- 	return 0;
- }
- 
-+extern bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs);
- #endif /* !__ASSEMBLER__ */
- 
- #endif
-diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
-index 50596dab23f9..315f86fc902e 100644
---- a/arch/arm64/kernel/vdso.c
-+++ b/arch/arm64/kernel/vdso.c
-@@ -342,3 +342,19 @@ int arch_setup_additional_pages(struct linux_binprm *bprm, int uses_interp)
- 
- 	return ret;
- }
-+
-+bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs)
-+{
-+	unsigned long landing_pad;
-+
-+#ifdef CONFIG_COMPAT
-+	if (is_compat_task()) {
-+		unsigned long sigpage = (unsigned long)current->mm->context.sigpage;
-+
-+		return regs->pc >= sigpage && regs->pc < (sigpage + PAGE_SIZE);
-+	}
-+#endif
-+	landing_pad = (unsigned long)VDSO_SYMBOL(current->mm->context.vdso, sigreturn_landing_pad);
-+
-+	return regs->pc == landing_pad;
-+}
-diff --git a/arch/arm64/kernel/vdso/sigreturn.S b/arch/arm64/kernel/vdso/sigreturn.S
-index 0e18729abc3b..8d2d413ff45e 100644
---- a/arch/arm64/kernel/vdso/sigreturn.S
-+++ b/arch/arm64/kernel/vdso/sigreturn.S
-@@ -73,6 +73,7 @@ SYM_CODE_START(__kernel_rt_sigreturn)
- 	mov	x8, #__NR_rt_sigreturn
- //	PLEASE DO NOT MODIFY
- 	svc	#0
-+	SYM_INNER_LABEL(__sigreturn_landing_pad, SYM_L_GLOBAL)
- //	PLEASE DO NOT MODIFY
- //	.cfi_endproc
- SYM_CODE_END(__kernel_rt_sigreturn)
-diff --git a/arch/arm64/kernel/vdso/vdso.lds.S b/arch/arm64/kernel/vdso/vdso.lds.S
-index 6334ca0a7673..9b10c07fbf13 100644
---- a/arch/arm64/kernel/vdso/vdso.lds.S
-+++ b/arch/arm64/kernel/vdso/vdso.lds.S
-@@ -111,3 +111,4 @@ VERSION
-  * Make the sigreturn code visible to the kernel.
-  */
- VDSO_sigtramp		= __kernel_rt_sigreturn;
-+VDSO_sigreturn_landing_pad	= __sigreturn_landing_pad;
--- 
-2.34.1
-
+T24gU2F0LCBEZWMgMTksIDIwMjYgYXQgOToyNSBBTSBXdS4gSmFja0JCIChHU00pIDxKYWNrQkJf
+V3VAY29tcGFsLmNvbT4gd3JvdGU6DQo+IEkgYXNzdW1lIEkgc2hvdWxkIGFkZHJlc3MgdGhpcyBp
+biBWMTYgYnkgbW92aW5nIGFsbCB0aGUgaW5mb3JtYXRpb24NCj4gaW50ZW5kZWQgZm9yIFNhc2hp
+a28gaW50byB0aGF0IHNlY3Rpb24gYW5kIGtlZXBpbmcgdGhlIGNvbW1pdCBtZXNzYWdlDQo+IGNv
+bmNpc2UuIElzIHRoYXQgY29ycmVjdD8NCg0KSGkgTG9pYywNCg0KVG8gbWFrZSB0aGlzIGNvbmNy
+ZXRlLCBoZXJlIGlzIHRoZSBzaG9ydGVuZWQgY29tbWl0IG1lc3NhZ2UgZm9yIHYxNjoNCg0KICBu
+ZXQ6IHd3YW46IHQ5eHg6IEFkZCBGU00gdGhyZWFkDQoNCiAgVGhlIEZTTSAoRmluaXRlLXN0YXRl
+IE1hY2hpbmUpIHRocmVhZCBzeW5jaHJvbml6ZXMgdGhlIGFjdGlvbnMgb2YgdGhlDQogIG90aGVy
+IG1vZHVsZXMuIEV2ZW50cyBmcm9tIHRoZSBkZXZpY2Ugb3IgdGhlIE9TIGFyZSBhcHBlbmRlZCB0
+byBhbg0KICBldmVudCBxdWV1ZSBhbmQgaGFuZGxlZCBvbmUgYXQgYSB0aW1lOyBhZnRlciBlYWNo
+IHN0YXRlIHRyYW5zaXRpb24gdGhlDQogIEZTTSBub3RpZmllcyB0aGUgbW9kdWxlcyB0aGF0IHJl
+Z2lzdGVyZWQgZm9yIGl0LiBUaGUgc3RhdGVzIGFyZSBPRkYsDQogIE9OLCBCT09UVVAgYW5kIFJF
+QURZLg0KDQogIFRoZSBGU00gYWxzbyBydW5zIHRoZSBIUzEvSFMyL0hTMyBydW50aW1lIGZlYXR1
+cmUgaGFuZHNoYWtlOiB3aGVuIHRoZQ0KICBkZXZpY2UgcmVwb3J0cyB0aGF0IGl0IGlzIHJlYWR5
+LCB0aGUgaG9zdCBvcGVucyB0aGUgY29udHJvbCBwb3J0LCBzZW5kcw0KICBIUzEgd2l0aCB0aGUg
+ZmVhdHVyZXMgaXQgc3VwcG9ydHMsIHBhcnNlcyB0aGUgSFMyIHJlcGx5IGFuZCBjb25maXJtcw0K
+ICB3aXRoIEhTMy4gTUQgYW5kIFNBUCBlYWNoIHJ1biB0aGlzIHNlcXVlbmNlLCBhbmQgdGhlIEZT
+TSBlbnRlcnMgUkVBRFkNCiAgb25jZSBib3RoIGFyZSBkb25lIChNRCBhbG9uZSBvbiBhbiBNRC1v
+bmx5IGRldmljZSkuDQoNCiAgVGhlIG90aGVyIG1vZHVsZXMgZm9sbG93IHRoZSBzdGF0ZSB0cmFu
+c2l0aW9uczoNCiAgIC0gdGhlIHRyYW5zcG9ydCBsYXllciBpcyBpbml0aWFsaXplZCBvbiBPTjsN
+CiAgIC0gQ0xETUEgaXMgYnJvdWdodCB1cCBvbiBCT09UVVAsIHdoaWNoIGFsbG9jYXRlcyBpdHMg
+RE1BIHBvb2xzIGFuZA0KICAgICB3b3JrcXVldWUgYW5kIHJlZ2lzdGVycyBpdHMgTVNJLVggaW50
+ZXJydXB0LCBhbmQgdG9ybiBkb3duIG9uIE9GRjsNCiAgIC0gdGhlIHBvcnQgbWFuYWdlciBlbmFi
+bGVzIHRoZSBjb250cm9sIHBvcnQgb2YgdGhlIHNpZGUgdGhhdCBpcw0KICAgICBoYW5kc2hha2lu
+ZyBvbiBCT09UVVAgYW5kIGRpc2FibGVzIGV2ZXJ5IHBvcnQgb24gT0ZGLg0KDQogIFJlZ2lzdGVy
+aW5nIHRoZSBDTERNQSBpbnRlcnJ1cHQgaXMgd2hhdCBtYWtlcyB0aGUgVFggYW5kIFJYIGNvbXBs
+ZXRpb24NCiAgcGF0aHMgb2YgdGhlIGVhcmxpZXIgcGF0Y2hlcyBydW4sIHNvIHRoaXMgcGF0Y2gg
+YWxzbyBhZGRzIHRoZSBpbnRlcnJ1cHQNCiAgaGFuZGxlciwgdGhlIHJlY292ZXJ5IGZyb20gYSBx
+dWV1ZSBlcnJvciBhbmQgdGhlIHF1aWVzY2Ugc3RlcCB0aGF0DQogIHRlYXJkb3duIG5lZWRzIGJl
+Zm9yZSB0aGUgcXVldWVzIGFyZSBmcmVlZC4NCg0KICBBIG1vZGVtIHRoYXQgcmVzZXRzIGJ5IGl0
+c2VsZiB3aGlsZSB0aGUgZHJpdmVyIGlzIGJvdW5kIGlzIG5vdCBoYW5kbGVkDQogIGJ5IHRoaXMg
+c2VyaWVzOiB0aGUgZGV2aWNlIGhhcyB0byBiZSByZWJvdW5kLg0KDQpUaGUgcmVtb3ZlZCBkZXRh
+aWxzIGFyZSBjb3ZlcmVkIGJ5IGNvZGUgY29tbWVudHMgb3IgbW92ZSBiZWxvdyB0aGUNCiItLS0i
+IGxpbmUuIElmIHRoaXMgaXMgT0ssIEkgd2lsbCBkbyB0aGUgc2FtZSBmb3IgdGhlIG90aGVyIHBh
+dGNoZXMuDQoNClRoYW5rcywNCkphY2s=
 
