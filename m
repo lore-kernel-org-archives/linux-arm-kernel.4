@@ -2,98 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49642606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:57:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81519606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JtjtFq35;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TpFcnrKs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ukVea5Qu;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dElkXeor
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:In-Reply-To:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=EsRppnWQBG1emEp1aw01u8DKK+suTfTWgyTFhQqG9uE=; b=JtjtFq359Qn9Fj
-	lc5TLjrv9jvzxPGZD78SZGJjWRssJefC1/fevoJL4fx+QAGkaXFzX+gBoOKO2haRqG/yUn1WPoGyR
-	5q5MycY8mUEMxBek3dov/pEOAdCko2FdoTZKi8VHByDDvxkrZQEwsjUm1XYVhyC3DojmKAZje2M14
-	HZeGRYrke5oAflWAtzghxx6XMLHx9Fptjer3fK6rz3IEgffYJmmufx3cqmuFCqniL2mixkbLDhMG9
-	3Jd1TzVGxGUPSlLv8ioIL0sDt/JjUeQ6DW1SR3m1Gm8k7NZp3lYritFgX/MxKuajaTLiOAbLadAAT
-	ElO3c5N7fM2loLxYsEVw==;
+	List-Owner; bh=aU0WueuD2H//Mom7lnx7a4YW4sJ+Ce+gYosnYvYHAPQ=; b=ukVea5Qut9/Jtf
+	4cOcamYrVVi3rItCaHOCivEhTzz+dcZxbHQ86hAoOYbq6FGuHgj4MWYhfJqS3oL9y2KpNiiiACvAr
+	VfDJ5G+EJWintm5F8K6ngne2mKd3RUhEAfcYzag3/t69Cv9icjy5Va1A9O47+iW0qw+JOQxgt+Sco
+	t7reZ948tauJc/x23n4cZBOR7V63ytAQJefMLORl6iBx5wYxP1O1+DKfXyST2ysg+EC2kgoeG1rU4
+	J7npMkB5Jh/AHCnrVXDj90sC4JS3SFwdtMqF4niFFSkuz9RO5LUka2RPqFH7o1p5LQA84xCwgWA+M
+	SDL5CLOyJ5lZUsBVyKag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZD7-00000007X6w-3mSv;
-	Mon, 21 Dec 2026 08:57:37 +0000
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
+	id 1xfZEe-00000007XJ0-0N93;
+	Mon, 21 Dec 2026 08:59:12 +0000
+Received: from mailout1.samsung.com ([203.254.224.24])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZD5-00000007X6R-3b96
+	id 1xfZEY-00000007XHq-0Tvk
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 08:57:37 +0000
-Received: by mail-pf1-x435.google.com with SMTP id d2e1a72fcca58-89d6bd67045so1320687b3a.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 00:57:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797843455; x=1798448255; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EsRppnWQBG1emEp1aw01u8DKK+suTfTWgyTFhQqG9uE=;
-        b=TpFcnrKsH8oPxgrEIaU+G0Zs5L/ouVPodV4/JqplqDOgyU0FnA4BwppFv6LPhM7AKD
-         fF4TWWU1tvmhvchznZRgAecpuAhtXU7vHNHoz1xfe0b8Nhy3v6ukB3/uRt/Ivq0R69vb
-         j1sPX2sneYnsHQGOp7aXV49/UPP2KGESgSnuxiaFySdPyKh9Aa/YtWUvTBX4F/Rl+NdF
-         DNAfY/ouBMFBI3VZuTA0HW3uaGkdTC1WtxkQ7eZHhD1+6dTYdWMQRAsLMjbmB1RCmLdB
-         /a41VtIEqxgaMi3xaqAiObl5IGV65Jcse6OJGbvdW4qh5YOBTNHFsF0iAEff8xZqb3/N
-         cwng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797843455; x=1798448255;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EsRppnWQBG1emEp1aw01u8DKK+suTfTWgyTFhQqG9uE=;
-        b=qNL6/lyESMNgMezcJWNBerAtg8YFI8F7dAsKJK2CHz8Iymk02CFR+jy0c+Ad6vfHdZ
-         +ZHmg4kf13X2KqxcgJdgb60oYoo0WHJaXwlCDnN8nfhpzgqdoEkqb+Y2s2DDiTPMlj2/
-         1Jr7G/cyKsiwKIh8FS3YWv0TBrh1ULqdfQ2Wo+1+5gPW8sS+gvFo5oAZfdJdVZdHkqdu
-         QLCj+ayJUV+PjJt+ci/MJmftjOOjYFvclzKAgy1qCYLoHnTM5whu0zmju/QFJSVB4HSW
-         hP8IABGmhw7qBVSh0tO0sCkXIgRcfHktneLh1+4jNbpeG3w7fvfM/bAShWRAOBELp5WW
-         yAMw==
-X-Forwarded-Encrypted: i=1; AL+hErEBUVnCIpb5Lm03K5D9sgGgfSUubHIT24v9JJnvdtPyERcIB4rthwdd6banXqsbF5RlvU5EUJOeNHDx66UVisyR@lists.infradead.org
-X-Gm-Message-State: AB4q+uE5duLo7chWtY21U4hmHEyT9aUcRLod3dVto2xB+6s+gWaQQCkz
-	DcebJSZIISiVYNtr7hUxBWyz71oimfoyPSsqaAF00ta0hGI+0F9pGvZ1
-X-Gm-Gg: AZFdTZcg9fcClWzaQiZrLC63NtG/WNVn7ON7uixgd0cVCpvQGNriPnNIBQlsMh70ucI
-	CLFGOwcjTmcl5Tcsj+3Mt18i4gFBXpA0Y4OS96V0toJ8uEcXjFq+N7oiwmQtPV1Sprapv69a3cw
-	4MNHuKaA48EFUzXw2Qlz6sIdV5GJqK2tEy7Vl+S9IQPwwVmacBWLAB3mIvyG2UzwRuSmXxWS76n
-	DmjIxQs7+OOe2KZul/E7MI5TEKqe6ix9qM/+y5U9lVz3iFWFR98X6wdWe6i8O0w0+g+Z3qX4R91
-	rY80nPWTjlmHe2fny+62fYZ5zR0R978KEbRQdG+lGCWCIXOGympWjrE0ukwhJxi8zDzMwuYXbVH
-	YZ5mqxvGqmaqQMzlqYxqodN4HHNiuq+btrliww98P3R6BxM3CQcND37enpFWTXlyN+pWH9Jmhww
-	k6yC7/qyH/c6kAbBvnxsoC6F79Qb6u8goeqSwr1n31adKRLZglvngoSjexIhVXZi6HqiFvq4du2
-	64UWIr4BC1qKGFKJQYrm/wV7ij0ZYvtpUVmTqaAipZXvW8OnkBY/1Haw9dSILkMZ4SDuRQfgbT8
-	DCsyyVfo/ypJl2UA8iJs6n5ruBjhM79wgJ1yr6qbwunBXOvKp9m875de0eu80kBPKI4YNLJFajK
-	zsXz8s99fdkHoebQ8aYS7+7p6KyFeL90JMQdW
-X-Received: by 2002:a05:6a00:92a7:b0:8f2:380a:6bec with SMTP id d2e1a72fcca58-8f246095c81mr3503387b3a.10.1797843454748;
-        Mon, 21 Dec 2026 00:57:34 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([58.103.2.201])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623a8aasm4819550b3a.19.2026.12.21.00.57.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 00:57:34 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: Shirong Zhao <shxzhaosr@163.com>
-Cc: Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>,
-	Jacek Anaszewski <jacek.anaszewski@gmail.com>,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	linux-media@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3] media: s5p-jpeg: fix zero-sized downscale rectangle
-Date: Mon, 21 Dec 2026 17:57:21 +0900
-Message-Id: <20261221085721.203830-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261213023013.36-1-shxzhaosr@163.com>
-References: <20261213023013.36-1-shxzhaosr@163.com>
+	Mon, 21 Dec 2026 08:59:10 +0000
+Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
+	by mailout1.samsung.com (KnoxPortal) with ESMTP id 20261221085901epoutp01d885065af48525c3cc3b708ffc817665~zOSz3tC460392203922epoutp01Z
+	for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:59:01 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.samsung.com 20261221085901epoutp01d885065af48525c3cc3b708ffc817665~zOSz3tC460392203922epoutp01Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1797843541;
+	bh=aU0WueuD2H//Mom7lnx7a4YW4sJ+Ce+gYosnYvYHAPQ=;
+	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
+	b=dElkXeor1oZLSYOuqtQYMG9K+7la1iFiCzE3waeIXYBoflPC8NKh6aImJj71EeSk+
+	 U185jrc7TQy+vBP4aZp7W3JCRx3qk3DnT//z1lJtPBJfpOl37z8y1PGXRt68t6M300
+	 3wK6ZXJkuEPQoZHGVj+zNxqZKBLRuGT3YPyezzHw=
+Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
+	epcas5p3.samsung.com (KnoxPortal) with ESMTPS id
+	20261221085901epcas5p3740d216c3f17cd65bc581be0f89cf851~zOSzYLtoH0275202752epcas5p3y;
+	Mon, 21 Dec 2026 08:59:01 +0000 (GMT)
+Received: from epcas5p2.samsung.com (unknown [182.195.38.89]) by
+	epsnrtp04.localdomain (Postfix) with ESMTP id 4jtByD279gz6B9m9; Mon, 21 Dec
+	2026 08:59:00 +0000 (GMT)
+Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
+	epcas5p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261221085859epcas5p1bc23d00eeba139b0eb386bd4015163d5~zOSyDgQuO2366423664epcas5p18;
+	Mon, 21 Dec 2026 08:58:59 +0000 (GMT)
+Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip2.samsung.com
+	(KnoxPortal) with ESMTPA id
+	20261221085857epsmtip2360e0a66d1d220da56dea6bde6309b5c~zOSvwTAjD3036330363epsmtip2X;
+	Mon, 21 Dec 2026 08:58:57 +0000 (GMT)
+From: "Alim Akhtar" <alim.akhtar@samsung.com>
+To: "'Krzysztof Kozlowski'" <krzk@kernel.org>, "'Raghav Sharma'"
+	<raghav.s@samsung.com>, <s.nawrocki@samsung.com>, <cw00.choi@samsung.com>,
+	<peter.griffin@linaro.org>, <sboyd@kernel.org>, <bmasney+clk@redhat.com>,
+	<jbrunet+clk@baylibre.com>, <robh@kernel.org>, <conor+dt@kernel.org>
+Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <is.gandhi@samsung.com>,
+	<ts.amit@samsung.com>, <pokala.reddy@samsung.com>
+In-Reply-To: <5f9ecc81-a8e3-4665-b342-3b7e41a163cc@kernel.org>
+Subject: RE: [PATCH v5 00/14] Add clock support for Exynos8855 SoC
+Date: Mon, 21 Dec 2026 14:28:55 +0530
+Message-ID: <001301dd9129$846d38a0$8d47a9e0$@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: quoted-printable
+X-Mailer: Microsoft Outlook 16.0
+Thread-Index: AQKE52TNYXyw8X5JwYsW7/R6fUbq5gL+b42gAj8EkG4CqFYTrLXZUzSA
+Content-Language: en-us
+X-CMS-MailID: 20261221085859epcas5p1bc23d00eeba139b0eb386bd4015163d5
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+CMS-TYPE: 105P
+cpgsPolicy: CPGSC10-543,Y
+X-CFilter-Loop: Reflected
+X-CMS-RootMailID: 20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc
+References: <CGME20261210063244epcas5p1a09d48a4b8e62999cf0ada41d80489fc@epcas5p1.samsung.com>
+	<20261210065023.3056582-1-raghav.s@samsung.com>
+	<000501dd9124$d8e688a0$8ab399e0$@samsung.com>
+	<5f9ecc81-a8e3-4665-b342-3b7e41a163cc@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_005735_899563_51961866 
-X-CRM114-Status: GOOD (  13.23  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261221_005907_632708_A0C0E6FD 
+X-CRM114-Status: GOOD (  19.82  )
+X-Spam-Score: -5.3 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,38 +98,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Shirong,
 
-Thank you for the patch. I have one small question about the commit
-message, if you don't mind.
 
-On Sun, Dec 13, 2026 at 10:30:13AM +0800, Shirong Zhao wrote:
-> zero-allocated and scale_factor starts at 8), and the header parser
-> accepts a width or height of 0 or 1.  A plain S_FMT(YUV420) right after
-> open() therefore reaches the same zero division without any S_SELECTION
-> call.
-
-It looks to me like scale_factor starts at 0 rather than 8, because
-
-  #define EXYNOS3250_DEC_SCALE_FACTOR_8_8		0x0
-
-so right after open() the "ct->scale_factor > 2" test would be false.
-Could you please check? I may well be missing something.
-
-I think the S_FMT check is still useful, since out_q can become 0 or 1
-later, after a compose rectangle has already set a ratio of 4 or 8. It
-would only be the description that needs a small update.
-
-I have only read the code and have no hardware to test on.
-
-Best regards,
-Hyeonjun
+> -----Original Message-----
+> From: Krzysztof Kozlowski <krzk=40kernel.org>
+> Sent: Monday, December 21, 2026 2:12 PM
+> To: Alim Akhtar <alim.akhtar=40samsung.com>; 'Raghav Sharma'
+> <raghav.s=40samsung.com>; s.nawrocki=40samsung.com;
+> cw00.choi=40samsung.com; peter.griffin=40linaro.org; sboyd=40kernel.org;
+> bmasney+clk=40redhat.com; jbrunet+clk=40baylibre.com; robh=40kernel.org;
+> conor+dt=40kernel.org
+> Cc: linux-samsung-soc=40vger.kernel.org; linux-clk=40vger.kernel.org;
+> devicetree=40vger.kernel.org; linux-arm-kernel=40lists.infradead.org; lin=
+ux-
+> kernel=40vger.kernel.org; is.gandhi=40samsung.com; ts.amit=40samsung.com;
+> pokala.reddy=40samsung.com
+> Subject: Re: =5BPATCH v5 00/14=5D Add clock support for Exynos8855 SoC
+>=20
+> On 21/12/2026 09:25, Alim Akhtar wrote:
+> >> link to v4: https://lore.kernel.org/all/20261203151046.1562399-1-
+> >> raghav.s=40samsung.com/
+> >> Link to v3: https://lore.kernel.org/all/20261113110612.3265841-1-
+> >> raghav.s=40samsung.com/
+> >> Link to v2: https://lore.kernel.org/all/20261009120137.2801911-1-
+> >> raghav.s=40samsung.com/
+> >> Link to v1: https://lore.kernel.org/all/20260728121111.2077860-1-
+> >> raghav.s=40samsung.com/
+> >>
+> > Can you please take a look at v5?
+> >
+> > Do let us know if you have further review comments on this series.
+> I do little review just before and during the merge window, so probably n=
+ot
+> soon, but more important this has unanswered Sashiko comments of which
+> at least few look reasonable. As I explained on DT IRC a few days ago - d=
+on't
+> be surprised if patches are unreviewed if Sashiko feedback is unaddressed=
+.
+>=20
+Thanks for a quick reply. The v5 change list does mentioned that few of the=
+ Sashiko comments where fixed,
+those were the important ones.=20
+I am not sure if expectation is to reply to all the Sashiko comments?=20
+When Sashiko-bot replied, looks like it didn=E2=80=99t=20copy=20me,=20will=
+=20check=20with=20Raghav=20offline.=20=0D=0A=0D=0A>=20Best=20regards,=0D=0A=
+>=20Krzysztof=0D=0A=0D=0A
 
