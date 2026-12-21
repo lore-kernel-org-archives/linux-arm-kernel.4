@@ -2,61 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23886606E10F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:31:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3126A607C6AB
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:33:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DbfB1btz;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FgKrELHy;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7fTM+Fn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=; b=DbfB1btziQZ83k
-	Gfjl73E+VvxFeGJfD1MnAT2d7O20Sy79LC5pWpmed3+Kc6eA7HRpFj/afbaDiT8PtXCiyMV6ft2G3
-	QxnBpMdqA8qsYucyXnPlNIewV2/9hMiMJWcr8GR1lYhPf3nhOjp8xFofvvO1X1+xmzE0xczNshnvk
-	QZASgb9iA9abf5ptd1c/ayChA3qYeFcZlB0BgnsiuFFZS3wFoKbTXUtC5ceHQDPjPik0Qf9nc7kMa
-	RFUOxzavKT4PtSgtlxoOnaOXfV6BNm31wh4aAeiBu2NOsf+7p97jNNibu4/YJVMvw5ZktvH0wn4MZ
-	Rf55CUjM8FVPdxmtc+fA==;
+	List-Owner; bh=BG7NzjjJTIjBu6+Tp7ssEuf7PHCAsx3PD1ExCLD6NMY=; b=FgKrELHy1g7947
+	35G4DP0jlFp/pThssKeDPRI8/h2WsHn3M9yJ9S7oXHeiy/9PvAmRygKMc2JJv39UddIIunbokLnDd
+	pqfpyJlkVYmHywetXELuqqJkhIskwtKg5nF9Icii7bO7BxWUA9kbNsGnGiSEAmFiw6e9LdpaKPzNM
+	hyXysK2Tzx9phCZZrHP0yga53wWyOD8j6BD8L2WRTwnxjg5eJLHy5nJc/wJ2ytU4GD6arEtFMMo5c
+	hgjQdOH9wO9Gai7nRPotsdHwcE9UNxE7MGpKqioXf3ki6SKBosyFwnPkk3J9w3ldi/pKLaYoiJfAe
+	NBYMMPjOvNWaGRVdE6ag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhEj-00000008jSt-1w0j;
-	Mon, 21 Dec 2026 17:31:49 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfhGA-00000008jzg-3pwQ;
+	Mon, 21 Dec 2026 17:33:18 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhEi-00000008jSD-2K67
+	id 1xfhG9-00000008jyt-2WAH
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:31:48 +0000
+	Mon, 21 Dec 2026 17:33:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EAE0862345;
-	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
-	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B64E40D59;
+	Mon, 21 Dec 2026 17:33:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD0661F000DD;
+	Mon, 21 Dec 2026 17:33:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874307;
-	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	s=k20260515; t=1797874397;
+	bh=BG7NzjjJTIjBu6+Tp7ssEuf7PHCAsx3PD1ExCLD6NMY=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
-	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
-	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
-	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
-	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
-	 UpyLDT6qtpwuQ==
+	b=T7fTM+Fn3qcuu+hxdxyaA6/k5u7SuA3dfQIbUP5pYHXJSxKbTx8BjVremgFDrO6IG
+	 B92HSD3bkrVscqd53eGyHCGEYRlrDg6/x1alohLcVm274ESmcKR6zG+OtQoU61SRup
+	 HK93u7qo0GuBfOyRqaN5NjW1Fxihb6xfceq4PPjI2Q2iJv9lF8R8r1RQqn+5xY9X7/
+	 oWAUC2i1gG3ycG9Jt5DtI/07Sr/K2eO/rsvI/9zN2IXUQ9ByvO+OFGpeh0itqkRG8T
+	 IipPOCr5fjUOqAe9aEVH5GdmNnIDyJNuykka3R15AuP80M4dz5CqmlvzJ0dvYCs09J
+	 pLk7gpd99UP6w==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
+Cc: Richard Zhu <hongxing.zhu@nxp.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Bjorn Helgaas <bhelgaas@google.com>,
 	Frank Li <Frank.Li@nxp.com>,
-	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
-	dmaengine@vger.kernel.org,
+	l.stach@pengutronix.de,
+	lpieralisi@kernel.org,
+	shawnguo@kernel.org,
+	linux-pci@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
-Date: Mon, 21 Dec 2026 11:58:27 -0500
-Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] PCI: imx6: Update MPLLB bandwidth to improve i.MX95 Gen3 PCIe stability
+Date: Mon, 21 Dec 2026 11:59:14 -0500
+Message-ID: <20261221171316.1184659-639-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -77,355 +80,404 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Richard Zhu <hongxing.zhu@nxp.com>
 
-[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
+[ Upstream commit 5a642c81b31bbd426edceb071ba50839c225220a ]
 
-Correct kerneldoc comments that no longer matched the code.
+Poor bandwidth margins are observed during i.MX95 Gen3 PCIe tests with the
+default MPLLB_BANDWIDTH value (120). The margins worsened across voltage
+and temperature (VT) variations and different test matrices, potentially
+causing link stability issues.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Testing with MPLLB_BANDWIDTH value of 140 (0x8c) shows significant
+improvement in bandwidth margins across all VT conditions and test
+scenarios.
+
+Implement PHY register write helper function and configure:
+
+  - MPLLB_BW_OVRD_IN = 140 (0x8c) for improved bandwidth margin
+
+  - MPLLB_BW_OVRD_EN to enable the override
+
+This ensures robust PCIe Gen3 performance across all operating conditions.
+
+Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
+[mani: added regmap_read() to flush IMX95_PCIE_PHY_CR_PARA_SEL update]
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Bjorn Helgaas <bhelgaas@google.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Link: https://patch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
-documentation-fix exception. Its generated kernel-doc tells readers that
-runtime resume puts the device into low power and always succeeds. The
-local implementation enables two clocks and can return an error from
-either operation. The patch corrects that contract and the description
-of descriptor recycling. It applies cleanly, and I verified the
-corrected text with the local kernel-doc tool.
+**Backport `5a642c81b31b` to the checked-out v7.3.6 tree.** This tree
+uses the affected i.MX95 PHY initialization path for both root-port and
+endpoint operation. NXP measured poor Gen3 bandwidth margin at the
+hardware default of 120 and improved margin at 140 across the voltage
+and temperature conditions tested. The patch applies cleanly, and the
+patched arm64 driver compiles with both modes enabled. The evidence
+establishes a hardware margin problem. Field link-drop frequency remains
+unknown. [Upstream commit](https://git.kernel.org/linus/5a642c81b31bbd42
+6edceb071ba50839c225220a) · [Author’s test report](https://patch.msgid.l
+ink/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
 
 ### Phase 1 — Commit message
 
-| Step | Record: finding |
-|---|---|
-| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
-verb is “Fix.” The stated intent is to bring stale kernel-doc into
-agreement with the driver. |
-| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
-`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
-bmission](https://patch.msgid.link/20260814045616.1661199-5-
-nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. These are all four trailers. |
-| 1.3 Body | The author identifies a mismatch between comments and code.
-The message gives no affected version, reporter, runtime symptom, trace,
-or reproduction procedure. |
-| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
-line is a comment or a blank line. |
+- **1.1 Record:** Subsystem `PCI: imx6:`, action `Update`. The stated
+  intent is to improve i.MX95 Gen3 PCIe link stability by changing the
+  PHY’s MPLLB bandwidth setting.
+- **1.2 Record:** `Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>`,
+  `Signed-off-by: Manivannan Sadhasivam
+  <manivannan.sadhasivam@oss.qualcomm.com>`, `Signed-off-by: Bjorn
+  Helgaas <bhelgaas@google.com>`, and `Reviewed-by: Frank Li
+  <Frank.Li@nxp.com>`. The maintainer annotation credits Sadhasivam with
+  adding the register readback. There are no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailers. The sole `Link`
+  points to the [v5 submission](https://patch.msgid.link/20260803034319.
+  992323-1-hongxing.zhu@oss.nxp.com).
+- **1.3 Record:** Gen3 testing exposed poor margin at 120, worsening
+  with voltage and temperature variation. Zhu reported improvement at
+  140 across all tested conditions and confirmed that the IC designers
+  recommended that value. The message identifies possible link
+  instability without reporting a particular outage, crash, or affected
+  kernel release. [Author’s explanation](https://lore.kernel.org/r/GV2PR
+  04MB12019E9D17DCA17033C81373E8CC92@GV2PR04MB12019.eurprd04.prod.outloo
+  k.com)
+- **1.4 Record:** “Improve” describes a hardware workaround. The
+  measured quantity was PHY bandwidth margin. The submission makes no
+  throughput claim.
 
-### Phase 2 — Diff analysis
+### Phase 2 — Diff
 
-| Step | Record: finding |
-|---|---|
-| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
-insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
-and one removes a blank line. |
-| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
-removes trailing punctuation. **2.** Describes
-`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
-pool. **3.** Removes a blank line before
-`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
-`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
-Corrects the operation, clock effect, and return contract of
-`zynqmp_dma_runtime_resume()`. |
-| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
-descriptor helper moves the parent and its children onto `free_list` and
-increments `desc_free_cnt`. Runtime resume enables the main and APB
-clocks, propagates either enable error, and disables the main clock if
-APB enable fails. [Descriptor helper](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
-resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
-| 2.4 Quality | The new descriptions agree with the local function
-bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
-Comparing the rendered output showed exactly the intended text
-corrections. This establishes a documentation benefit without claiming a
-build failure. |
+- **2.1 Record:** One file, `drivers/pci/controller/dwc/pci-imx6.c`,
+  **38 insertions, zero deletions**. The patch adds register definitions
+  and the private helper `imx95_pcie_phy_write()`, then modifies
+  `imx95_pcie_init_phy()`. [Committed diff](https://git.kernel.org/linus
+  /5a642c81b31bbd426edceb071ba50839c225220a)
+- **2.2 Record:** The definitions identify the indirect address and data
+  registers and the two MPLLB registers. The helper enables indirect
+  access, sets the 16-bit address, and writes the data. Previously, the
+  initializer selected the parallel PHY interface and returned. It now
+  reads the selector register back, waits 200 µs once, writes `0x008c`
+  to PHY register `0x2005`, then writes `BIT(10)` to `0x2004` to enable
+  the override.
+- **2.3 Record:** Hardware configuration workaround. The existing driver
+  leaves MPLLB at the silicon default. The fix programs the tested value
+  before enabling it. Zhu explained that the delay after interface
+  selection is required for PHY writes to take effect. [Timing discussio
+  n](https://lore.kernel.org/r/GV2PR04MB120191536F2B3F4B093719D418CC92@G
+  V2PR04MB12019.eurprd04.prod.outlook.com)
+- **2.4 Record:** The implementation matches that sequence and is
+  confined to i.MX95 initialization. Its concrete costs are a 200 µs
+  busy-wait per initialization and additional MMIO accesses. The helper
+  does not propagate register-access errors. An automated reviewer
+  questioned the separate enable and address updates. Zhu explicitly
+  confirmed that the hardware access procedure requires those two steps.
+  [Author’s response](https://lore.kernel.org/r/GV2PR04MB12019A317C069FC
+  97540B6F758CFF2@GV2PR04MB12019.eurprd04.prod.outlook.com)
 
 ### Phase 3 — Git history
 
-| Step | Record: finding |
-|---|---|
-| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
-descriptor, `idle`, and probe wording, first released in v4.8.
-`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
-description, first released in v4.16. Both are ancestors of local
-`HEAD`. |
-| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
-identified the origins independently. |
-| 3.3 File history | Local history includes PM rollback
-(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
-probe/remove error handling (`c91df62a47c8`). The candidate was a
-separate documentation patch in the same upstream series. |
-| 3.4 Author | Golla Nagendra also authored those three driver fixes and
-the earlier `zynqmp_dma_remove()` documentation correction,
-`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
-maintainer and Frank Li as reviewer. [Maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Prerequisites | The candidate introduces no symbol or API and
-names no prerequisite. All documented operations exist locally. The
-unmodified patch passes the local application check. |
+- **3.1 Record:** Blame traces the parallel-interface selection and
+  root-port callback to `f5c04da3a12b0`. Commit `b7d67c6130ee0` wired
+  the same initializer into endpoint mode. Both first appeared in the
+  v6.9 development cycle and are ancestors of local `HEAD`. This dates
+  the driver path that leaves the default in use.
+- **3.2 Record:** There is no `Fixes` target. Inspection of
+  `f5c04da3a12b0` independently confirms that the original i.MX95
+  initializer selected the interface without programming MPLLB.
+- **3.3 Record:** Recent local changes include i.MX95 runtime PM
+  (`c2b9620359b75`), reference-clock sequencing (`0c26b1c34d12d`,
+  `9dda3f83ba677`), and a change to the position of clock enable
+  (`c9dc7d730319a`). The nearby probe resource and NULL-clock-name fixes
+  do not implement the override.
+- **3.4 Record:** `MAINTAINERS` names Richard Zhu as an i.MX PCIe driver
+  maintainer. His path-limited history includes the i.MX95 reference-
+  clock and runtime-PM changes above. Frank Li, who reviewed this fix,
+  authored the original root-port and endpoint support. [Driver
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:20887)
+- **3.5 Record:** I found no missing prerequisite. The callback, MMIO
+  regmap and interface selector exist locally. The candidate supplies
+  its own private helper and register definitions. Clean application and
+  compilation confirm source-level independence.
 
 ### Phase 4 — Mailing-list research
 
-| Step | Record: finding |
-|---|---|
-| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
-4/8. Both submissions and the commit have the same Git patch ID. Frank
-Li reviewed v1. The automated replies raised possible pre-existing
-issues in cleanup and PM code. Those reports are unverified here and do
-not describe effects of the comment edits. I found no objection to the
-wording or stable nomination in the retrieved discussion. [Frank Li’s
-review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
-Michal Simek as recipients, along with the DMAengine, ARM kernel, and
-Linux kernel lists, AMD’s Git address, and the author. [Submission
-headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.3 Bug report | The commit link identifies the patch submission. It
-gives no independent user report, affected-user count, or runtime
-failure attributable to these comments. [Original
-submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
-| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
-correction and describes the allocation, probe, and transfer fixes
-separately. Vinod Koul acknowledged the series. [Cover
-letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
-[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
-kernel/2026-September/1168245.html) |
-| 4.5 Stable discussion | The retrieved review and indexed search
-yielded no stable-specific rationale for or against this change. Direct
-stable-archive queries failed, so the wider archive history is
-**unverified** and carries no weight in the verdict. |
+- **4.1 Record:** `b4 dig` matched v5. The archive contains v1 through
+  v5. Review refined register naming, kept interface selection in the
+  initializer, moved the delay out of the write helper, and clarified
+  the old and new values. Sadhasivam added the readback before the delay
+  when applying v5. I found no human NAK or later revision in the
+  retrieved discussion. [v1
+  submission](https://lists.openwall.net/linux-kernel/2026/07/06/433) ·
+  [v5 and maintainer follow-up](https://lkml.iu.edu/2609.1/08188.html)
+- **4.2 Record:** `b4 dig -w` returned v4, so I checked the actual v5
+  headers. Recipients included Frank Li, Lucas Stach, Lorenzo Pieralisi,
+  Krzysztof Wilczyński, Manivannan Sadhasivam, Rob Herring and Bjorn
+  Helgaas, plus the PCI, ARM, i.MX and kernel lists. Li supplied the
+  formal review. [v5 headers](https://lists.openwall.net/linux-
+  kernel/2026/08/03/221)
+- **4.3 Record:** The linked message is the author’s hardware test
+  report. I found no separate field incident, affected-user count,
+  numerical margin measurements, or independent hardware `Tested-by`.
+  The observed result is the margin improvement. [Test report](https://p
+  atch.msgid.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
+- **4.4 Record:** The final submission is a single patch. `b4` also
+  surfaced runtime-PM and i.MX6Q/DL boot-hang messages from earlier
+  mailings. The final diff and local build establish that those patches
+  need not accompany this backport. [Final submission](https://patch.msg
+  id.link/20260803034319.992323-1-hongxing.zhu@oss.nxp.com)
+- **4.5 Record:** I found no stable nomination or technical objection to
+  backporting in the retrieved review. Direct stable-archive queries
+  returned HTTP 403, and stable-filtered `b4` queries returned server
+  errors. A separate stable-list discussion therefore remains
+  unverified.
 
 ### Phase 5 — Code semantics
 
-| Step | Record: finding |
-|---|---|
-| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
-`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
-`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
-`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
-| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
-`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
-probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
-and is also called directly by probe when runtime PM is disabled.
-[Descriptor callers](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
-cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
-[PM registration](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
-calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
-| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
-Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
-property, or IRQ error before its final `return 0`. Runtime resume
-checks both `clk_prepare_enable()` calls. [Channel
-probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
-| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
-descriptor cleanup and reaches the recycling helper. Device binding and
-power management reach the other documented functions. The documentation
-defect itself is observable by rendering the file, without hardware,
-privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
-| 5.5 Similar patterns | The old descriptor summary also appears on
-`zynqmp_dma_issue_pending()`, which actually starts pending work. The
-old resume description duplicates the adjacent runtime-suspend
-description, where disabling clocks and returning zero accurately
-describe the implementation. [Issue pending](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
-suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
+- **5.1 Record:** The affected functions are `imx95_pcie_init_phy()` and
+  the new `imx95_pcie_phy_write()`.
+- **5.2 Record:** Only the `IMX95` and `IMX95_EP` driver-data entries
+  select this initializer. `imx_pcie_host_init()` invokes the callback.
+  The new helper has exactly two call sites, both in that initializer.
+  [Callback dispatch](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:1435) · [Root-port
+  entry](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
+  imx6.c:2172) · [Endpoint entry](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:2230)
+- **5.3 Record:** The helper calls `regmap_update_bits()` twice and
+  `regmap_write()` once. The initializer adds `regmap_read()` and
+  `udelay()`. The i.MX95 `app` resource uses an MMIO regmap with no
+  register cache configured, so the selector readback reaches the
+  device. [Regmap setup](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:1915)
+- **5.4 Record:** Root-port probe reaches the initializer through
+  `dw_pcie_host_init()` and its host `.init` callback. Endpoint probe
+  reaches it through `imx_add_pcie_ep()` directly calling
+  `imx_pcie_host_init()`. Root-port system resume also repeats
+  initialization when `dw_pcie_resume_noirq()` finds the controller
+  suspended. These are device-lifecycle paths. I found no direct
+  unprivileged syscall trigger. [Probe branches](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:1996) · [Endpoint
+  setup](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
+  imx6.c:1665) · [Resume dispatch](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pcie-designware-host.c:1297)
+- **5.5 Record:** `imx95_pcie_core_reset()` already uses register
+  readback before a microsecond delay. The older `pcie_phy_write()` uses
+  a different DBI/acknowledgment protocol. I found no equivalent i.MX95
+  MPLLB override in the local PCI or Freescale PHY drivers. [Reset
+  sequence](/home/sasha/linux-cve/drivers/pci/controller/dwc/pci-
+  imx6.c:942) · [Older PHY helper](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:396)
 
 ### Phase 6 — Local applicability
 
-| Step | Record: finding |
-|---|---|
-| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
-`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
-blocks and the extra blank line are present in that revision. |
-| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
-file between the candidate’s parent and local `HEAD` is an unrelated
-label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
-passed, and the patch applied to a temporary copy of the local source. |
-| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
-for removal and the tasklet. Direct inspection and the pre-patch
-rendering establish that these specific descriptions still need
-correction. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The local initializer selects
+  `IMX95_PCIE_PHY_CR_PARA_SEL` and returns without programming MPLLB.
+  The i.MX95 device tree sets a Gen3 maximum, and the 19×19 EVK enables
+  both root ports. [Local initializer](/home/sasha/linux-
+  cve/drivers/pci/controller/dwc/pci-imx6.c:277) · [Gen3
+  setting](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx95.dtsi:1991) · [EVK
+  configuration](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx95-19x19-evk.dts:586)
+- **6.2 Record:** `git apply --check --index` passed without
+  adjustments. I applied the exact patch to a temporary copy of the
+  local source and cross-compiled `pci-imx6.o` for arm64 with
+  `CONFIG_PCI_IMX6_HOST=y` and `CONFIG_PCI_IMX6_EP=y`. I also checked
+  the clock-order difference: local `HEAD` runs `.init_phy` before
+  `imx_pcie_clk_enable()`, and current mainline contains the fix with
+  that same ordering. Hardware operation under this ordering was not
+  independently retested here.
+- **6.3 Record:** Path-limited message and diff-history searches found
+  no earlier or alternate MPLLB fix in this checkout. The separate
+  `ERR051624` workaround in the same function sets auxiliary-power
+  detection and leaves MPLLB untouched.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: finding |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
-Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
-affected audience is readers of that driver’s documentation.
-[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
-rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
-| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
-include descriptor, IRQ, probe, and PM work. The misleading descriptions
-predate that recent maintenance, as the line blame confirms. |
+- **7.1 Record:** **PERIPHERAL** by reach. This is the NXP i.MX95
+  DesignWare PCIe controller driver. Its affected hardware serves both
+  root-port and endpoint roles.
+- **7.2 Record:** The subsystem is actively maintained. The last 20
+  local DesignWare changes include controller fixes, and the i.MX driver
+  history includes recent work on clocks, power management, and probe
+  error paths.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: finding |
-|---|---|
-| 8.1 Population | Developers and maintainers consulting this driver’s
-source or generated kernel-doc, particularly when investigating
-descriptor reuse or clock-enable failures. |
-| 8.2 Trigger | Reading or rendering the affected documentation exposes
-the incorrect statements deterministically. Runtime frequency and
-unprivileged syscall reachability do not apply to a documentation
-defect. |
-| 8.3 Severity | **LOW.** The observable failure is incorrect technical
-guidance. The patch changes no executable statement. |
-| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
-rendered output. Runtime regression risk is negligible, and the clean
-application requires no backport adjustment. |
+- **8.1 Record:** The affected population is i.MX95 systems using this
+  PCIe driver. The workaround executes in both controller roles
+  regardless of negotiated speed. The reported test benefit concerns
+  Gen3.
+- **8.2 Record:** The observed condition was Gen3 operation across
+  voltage and temperature variations. Programming occurs during normal
+  controller initialization and qualifying root-port resume. The
+  likelihood of a field failure at a given operating point is unknown.
+- **8.3 Record:** **MEDIUM** severity on the available evidence.
+  Inadequate margin was measured and matters to link reliability. The
+  record does not establish a crash, data loss, or observed field
+  disconnect.
+- **8.4 Record:** **Favorable benefit-to-risk ratio.** The affected
+  hardware gains a measured margin improvement using the silicon team’s
+  recommended setting. Regression exposure is limited to i.MX95
+  initialization. Residual risk comes from unconditional programming
+  across link speeds, the full write to the override register, and the
+  absence of an independent local hardware run.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable decision
 
-**9.1 Record:** The evidence for backporting is the incorrect local
-documentation, the verified replacement text, subsystem review, and
-clean application. The limiting consideration is severity: this corrects
-a driver reference and provides no crash, security, or runtime fix.
-Wider stable-list discussion remains unverified.
+- **9.1 Record:** Evidence for inclusion is the measured hardware
+  defect, designer-recommended correction, maintainer and reviewer
+  scrutiny, affected local code, clean application, and successful arm64
+  build. Limitations are the lack of published quantitative margins,
+  field failure rate, and independent testing of the final readback-
+  inclusive patch on this checkout.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
 
-**9.2 Record:** Applying the requested stable criteria gives the
-following results.
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Vendor hardware testing
+  supports 140. The committed sequence implements that setting and
+  builds locally. |
+  | Real bug affecting users | PASS | The driver leaves supported Gen3
+  hardware at a setting with measured poor margin. |
+  | Important issue | PASS | PCIe link reliability is a hardware-
+  correctness issue of medium demonstrated severity. |
+  | Small and contained | PASS | 38 added lines in one controller
+  driver. |
+  | No new feature or public API | PASS | Private register programming
+  within an existing callback. |
+  | Applies to this tree | PASS | Exact patch applied and the patched
+  driver cross-compiled. |
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Checked against the
-implementations and rendered before and after with warnings treated as
-errors. |
-| Fixes a real bug affecting users | PASS | The generated reference
-gives readers incorrect descriptor semantics and an incorrect runtime-
-resume contract. |
-| Fixes an important runtime issue | FAIL | Documentation severity is
-low. |
-| Small and contained | PASS | One driver file, 6 insertions and 7
-deletions. |
-| No new features or APIs | PASS | Only kernel-doc and whitespace
-change. |
-| Applies to this tree | PASS | The exact patch passed the dry run and
-applied to a copy of v7.3.6 source. |
-
-**9.3 Record:** The documentation-fix exception specified for this
-review applies. The corrections to descriptor recycling and resume error
-handling establish a concrete benefit beyond the punctuation and
-whitespace edits.
-
-**9.4 Record:** Include the patch in this tree on that documentation
-merit.
+- **9.3 Record:** The applicable exception is a **hardware-specific
+  workaround** for an existing supported device.
+- **9.4 Record:** The measured margin improvement and narrow
+  implementation justify backporting the upstream patch unchanged to
+  v7.3.6.
 
 ### Verification
 
-- **Phase 1.** Located the commit with a subject search restricted to
-  the driver path. Read its subject, body, author, and complete trailers
-  with `git log`.
-- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
-  and their surrounding function bodies, and ran `git diff --check`.
-  Confirmed one file, the 6/7 line counts, and comment-only changes plus
-  one blank line.
-- **Phase 3.** Ran line-range `git blame` against both the candidate
-  parent and `HEAD`. Inspected both originating commits and checked
-  ancestry against `HEAD` and adjacent release tags with `git merge-base
-  --is-ancestor`. File-, function-, and author-scoped history
-  established the related work.
-- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
-  thread modes. Read the v1 review and v2 thread, checked the public
-  mailing-list copy, and compared both emailed patches with the commit
-  using `git patch-id --stable`. Direct Lore access returned HTTP
-  errors. The saved threads verified the review history. The separate
-  stable-list search remains inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
-  driver’s call sites, callback registrations, error returns, list
-  operations, clock calls, and neighboring comments.
-- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
-  Compared the candidate parent with the local file, ran `git apply
-  --check --verbose`, and applied the patch to a temporary copy. The
-  checkout’s driver file remained unchanged.
-- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
-  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
-  -Wall -Werror` on both local-source copies. Both exited zero without
-  diagnostics. The output diff verified the corrected `idle`,
-  descriptor, probe, and resume descriptions.
-- **Phase 9.** Compared those findings with the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8) and the documentation exception in the request.
-  Validation covered the changed documentation. No kernel build or
-  hardware test was performed.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked the repository root, `git describe HEAD`, `HEAD` SHA and
+Makefile version. A search of the local `master` branch missed the
+candidate. A file-scoped, non-merge search of upstream history found
+`5a642c81b31b`. `git show` confirmed the subject, author, body and
+trailers. |
+| 2 | Compared the supplied blob IDs and inspected the committed diff
+and numstat. Both show the register definitions, private writer,
+selector readback, one delay and two writes, totaling `+38/−0`. |
+| 3 | Ran line-limited blame on the initializer and both callback
+entries. Inspected the original support commits, checked their ancestry
+against `HEAD` and release tags, and reviewed file- and author-scoped
+logs plus `MAINTAINERS`. |
+| 4 | Ran `b4 dig` in normal, `-a`, `-w`, and `-m` modes. Some lookups
+failed or matched v4. Cross-checked the exact message IDs, retrieved
+revision mail, v5 headers, reviewer replies and archive mirrors. The
+author explicitly confirmed the two-step address procedure. Direct
+stable-archive access remained blocked on retry. |
+| 5 | Used `git grep`, `rg` and source inspection to trace both
+callbacks through probe and resume. Checked the regmap configuration,
+sibling write protocol and reset readback sequence. |
+| 6 | Compared candidate-parent, local and current upstream driver code.
+Ran scoped searches for the register values and margin fix. Ran the
+indexed apply check and built the patched driver in a temporary tree.
+Verified the configuration and resulting AArch64 ELF object. The tracked
+checkout remained clean. |
+| 7 | Read the i.MX PCIe and PCI maintainer entries, driver Kconfig and
+Makefile, and the last 20 DesignWare commits. |
+| 8 | Cross-checked the scope and trigger against the author’s test
+report, driver-data tables, initialization paths, SoC device tree and
+enabled EVK root ports. Independent hardware results, quantitative
+margins and field incidence remain **unverified**. |
+| 9 | Compared those findings against the checked-out stable rules,
+including their explicit allowance for hardware quirks. |
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ drivers/pci/controller/dwc/pci-imx6.c | 38 +++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index 56464b6dc283f..41620facab31d 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
-  * @irq: Linux IRQ number, or -1 when not registered
-  * @is_dmacoherent: Tells whether dma operations are coherent or not
-  * @tasklet: Cleanup work after irq
-- * @idle : Channel status;
-+ * @idle: Channel status
-  * @desc_size: Size of the low level descriptor
-  * @err: Channel has errors
-  * @bus_width: Bus width
-@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
+diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+index 9c8f39420b362..6dae9a97afeea 100644
+--- a/drivers/pci/controller/dwc/pci-imx6.c
++++ b/drivers/pci/controller/dwc/pci-imx6.c
+@@ -80,6 +80,18 @@
+ #define IMX95_SID_MASK				GENMASK(5, 0)
+ #define IMX95_MAX_LUT				32
+ 
++#define IMX95_PCIE_PHY_REG_ADDR			0x3008
++#define IMX95_PCIE_PHY_REG_EN			BIT(31)
++#define IMX95_PCIE_PHY_REG_ADDR_MASK		GENMASK(15, 0)
++
++#define IMX95_PCIE_PHY_REG_DATA			0x300c
++
++#define IMX95_PCIE_PHY_MPLLB_OVRD_IN		0x2004
++#define IMX95_PCIE_PHY_MPLLB_OVRD_BW_EN		BIT(10)
++
++#define IMX95_PCIE_PHY_MPLLB_BW_IN		0x2005
++#define IMX95_PCIE_PHY_MPLLB_BW_VAL		0x8c
++
+ #define IMX95_PCIE_RST_CTRL			0x3010
+ #define IMX95_PCIE_COLD_RST			BIT(0)
+ 
+@@ -274,8 +286,19 @@ static int imx95_pcie_select_ref_clk_src(struct imx_pcie *imx_pcie)
+ 	return 0;
  }
  
- /**
-- * zynqmp_dma_free_descriptor - Issue pending transactions
-+ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
-  * @chan: ZynqMP DMA channel pointer
-  * @sdesc: Transaction descriptor pointer
-  */
-@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
- 	zynqmp_dma_start(chan);
- }
- 
--
- /**
-  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
-  * @chan: ZynqMP DMA channel
-@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
-  * @zdev: Driver specific device structure
-  * @pdev: Pointer to the platform_device structure
-  *
-- * Return: '0' on success and failure value on error
-+ * Return: 0 on success and negative error code on failure
-  */
- static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
- 			   struct platform_device *pdev)
-@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
- }
- 
- /**
-- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
-+ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
-  * @dev:	Address of the device structure
-  *
-- * Put the driver into low power mode.
-- * Return: 0 always
-+ * Enable device clocks.
-+ * Return: 0 on success and failure value on error
-  */
- static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
++static void imx95_pcie_phy_write(struct imx_pcie *imx_pcie, int addr, u16 data)
++{
++	regmap_update_bits(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_ADDR,
++			   IMX95_PCIE_PHY_REG_EN, IMX95_PCIE_PHY_REG_EN);
++	regmap_update_bits(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_ADDR,
++			   IMX95_PCIE_PHY_REG_ADDR_MASK, addr);
++	regmap_write(imx_pcie->iomuxc_gpr, IMX95_PCIE_PHY_REG_DATA, data);
++}
++
+ static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
  {
++	u32 val;
++
+ 	/*
+ 	 * ERR051624: The Controller Without Vaux Cannot Exit L23 Ready
+ 	 * Through Beacon or PERST# De-assertion
+@@ -294,6 +317,21 @@ static int imx95_pcie_init_phy(struct imx_pcie *imx_pcie)
+ 			IMX95_PCIE_PHY_CR_PARA_SEL,
+ 			IMX95_PCIE_PHY_CR_PARA_SEL);
+ 
++	/* Flush the IMX95_PCIE_PHY_CR_PARA_SEL update */
++	regmap_read(imx_pcie->iomuxc_gpr, IMX95_PCIE_SS_RW_REG_0, &val);
++
++	/*
++	 * A delay is required between the assertion of
++	 * IMX95_PCIE_PHY_CR_PARA_SEL and subsequent PHY register write
++	 * operation to ensure values are successfully written.
++	 */
++	udelay(200);
++
++	imx95_pcie_phy_write(imx_pcie, IMX95_PCIE_PHY_MPLLB_BW_IN,
++			     IMX95_PCIE_PHY_MPLLB_BW_VAL);
++	imx95_pcie_phy_write(imx_pcie, IMX95_PCIE_PHY_MPLLB_OVRD_IN,
++			     IMX95_PCIE_PHY_MPLLB_OVRD_BW_EN);
++
+ 	return 0;
+ }
+ 
 -- 
 2.53.0
 
