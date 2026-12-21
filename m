@@ -2,100 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E156606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:00:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A372606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:11:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ra3x2BRF;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Bx2HzUC6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=byXGYNeO;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCF+pfua
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:Date:References:In-Reply-To:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/6fQ+ibrHnTmXbkqR8++KvBMsNkMnCztmrNW6msHah8=; b=Ra3x2BRFMck3sB
-	PWDBTziI+FMuixO9pHd6OsUcPqsgAyyMQa1bakC7U89/0ZJoQbagsq+gE3XQS+u6uQMA8VZXqOgdn
-	HJqsz41lXswFmQyyKQMuA7Zor6WIg4BtdjRTiPvKX//Rlbhz8xR7w5zF4xpnQGZpgejKQMV2m/7DT
-	NrlSTT0d8J+VjjgutM6bdN5pL2SDj6WO1/+0vTPEf6mxsRoExuqWSFdVCYnXxDPU0eed7QrDuWwgy
-	dRx7EolS1PW3TtUzEuULHYAo+h0QwjDI4YdvL/AxRQn0B9g80hwHb1EAPetKB32sVe384LYr3wkz/
-	Al+Svmbj0XqiAU4hbb5g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=TazQOIyTGMk1B5Xj629SmQMoioh9cNRn9yUm39uLngI=; b=byXGYNeODB4v06fM+iiYUH6cLR
+	xKVYaJLIhmO2K92q4LFe/eR2i4+lydDyi27dq0Ch7wvhzjC97Z+n1822fUfyTo+/wWx3egZgvQrQ9
+	HQzdV/MdEuxamODWX6QxcVEp9aUoFGAzaczLerT6sMRI/WyEhck6XY2CSjNfuT5V0soYbTLLVdK/m
+	Kkh+bL6LeaGJnQBfT6NKsiS/eMIpkAaeFKq4H8o6blm2/YiueOM/11CPFA2rvfJmkaEvwQ7cVFcf0
+	lpPiB4R9n0iLlWK+Ah8pWLV14zJyScA/sdO/TMo/ix96X0lDQpRv4xIitSaosEZhXx0pkgyragsG4
+	Nk6e481A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffoN-00000008WXY-3V5w;
-	Mon, 21 Dec 2026 16:00:31 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffoI-00000008WWI-2vT2;
-	Mon, 21 Dec 2026 16:00:30 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 627934E41A74;
-	Mon, 21 Dec 2026 16:00:24 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 27BD560360;
-	Mon, 21 Dec 2026 16:00:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E7FBB103C10FE;
-	Mon, 21 Dec 2026 16:59:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797868817; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/6fQ+ibrHnTmXbkqR8++KvBMsNkMnCztmrNW6msHah8=;
-	b=Bx2HzUC6P6cB0iW/YTueqKTqI9ELf1nDVC0Ftjq2tlCSveJylH7AesSw1zXgf5DYLPHSW8
-	5OulSigpVxv0PhDJtj0pNZJcqDTScjMenpMnlh8QF6D+tkGLrpcGUJO97eL8r/WygDA3bp
-	jmZhNivupM9pvW43wGfGw8inWVob7mSJ9Wib1dhJcKrlhCRAlgeuegMW5sYPxonuuDWIs0
-	Q7dywYI5a8zAaLTCJeFYYNVOhY3IRT58GkLFmD3uRYiQ2fudbivjW6FKAqP+t9R+GdqDnq
-	pEAD7H3xiHHVd4IeJxyCTLQrn2Rss9rDzbWOp89cI8LpaA2j4dou9EMwQZYEsA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk> (Mark
-	Brown's message of "Thu, 17 Dec 2026 18:22:50 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-	<878q1nddxf.fsf@bootlin.com>
-	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Mon, 21 Dec 2026 16:59:56 +0100
-Message-ID: <878q1iaakj.fsf@bootlin.com>
+	id 1xffzB-00000008XEc-3aVx;
+	Mon, 21 Dec 2026 16:11:41 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xffz9-00000008XEG-10lv
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 16:11:40 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2DA0A1576;
+	Mon, 21 Dec 2026 08:11:35 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6AA023F86F;
+	Mon, 21 Dec 2026 08:11:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797869497; bh=56ZS35fM/PzKs4J9tMyLVkUQKaVZWqDzJut0KnNHMZc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=WCF+pfuapUtLUdL+ytFidEf5vPg6tca3g1vi9bmzTlIjswXgHxA/ukNuyXXrNImXp
+	 BtmofsrTS290VvhhPVYSLrNIv3VYcIKawPBUz+iXuSAOUvhWCI103QSH8DBG8WLUft
+	 gmTx71Z6NDYvoYpavUGjrmeOt/FcicSjPvocjQZo=
+Date: Mon, 21 Dec 2026 16:11:35 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Cc: Sudeep Holla <sudeep.holla@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	coresight@lists.linaro.org, regressions@lists.linux.dev,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
+	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
+	Fabio Estevam <festevam@gmail.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+Message-ID: <20261221161135.GS7232@e132581.arm.com>
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com>
+ <20261221-new-sage-elephant-bdcd20@sudeepholla>
+ <20261221115957.GQ7232@e132581.arm.com>
+ <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+ <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_080026_896086_286846CD 
-X-CRM114-Status: GOOD (  15.21  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_081139_345427_8D855C0C 
+X-CRM114-Status: GOOD (  13.26  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,33 +98,39 @@ X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 17/12/2026 at 18:22:50 GMT, Mark Brown <broonie@kernel.org> wrote:
+On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
 
-> On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
->
->> > Please do not stack serieses on top of of each other like this,
->> > especially not enormous ones like this.  It makes it far too difficult
->> > to track what is going on.
->
->> These were marked RFC, I didn't thought you would try to apply them, I
->> instead wanted to show off what was going on since it is a pretty
->> impacting series.
->
-> I track everything with b4 review which works with things in git, and
-> frankly so many people are sending things in various states which can't
-> be applied that I'm just getting incredibly frustrated with the whole
-> idea anyway independently of any given series.
+[...]
 
-I haven't transitioned to b4-review yet, looks like a great tool
-though. Maybe it would be worth asking Konstantin for some magic feature
-that sends a message to the author of a series you cannot apply and
-therefore breaks your workflow? LWN shows you've been very **very** busy
-during the 7.4 cycle by the way, congratulations!
+> > Ideally, it should be just power domain needs to be turned on to read
+> > those registers.
+> 
+> That matches what I see. The ETM nodes of imx8mp.dtsi have no
+> power-domains property today.
 
-So I guess I'll anyway try sending this massive 70-patch conversion
-series (still working on it), you'll tell me if you want it to be
-handled differently.
+Commit 9e8dff8e0978 ("pmdomain: core: Allow a non-CPU device in a
+CPU PM domain to do power on") allows genpd to wake an idle CPU to
+power on a domain it shares with another device. The Linux PSCI
+idle driver uses genpd to coordinate CPU idle states only in
+OS-initiated (OSI) mode.
 
-Happy end of year celebrations,
-Miqu=C3=A8l
+For platform-coordinated (PC) mode, the PSCI specification
+(DEN0022F.b, section 4.2.3.1) states, "In this mode, the PSCI
+implementation is responsible for coordinating power states."
+
+I assume the i.MX8MP uses PSCI PC mode. Its DT describes no PSCI
+power domains, so adding the "power-domains" property to the ETM
+nodes alone wouldn't allow genpd to wake CPU0 for the ID read.
+
+Given that we're still some way from supporting power domain
+control in PSCI PC mode, we could revert commit 65705b18162b
+("cpuidle: psci: Move initialization a bit earlier in the boot
+sequence"), although this might delay probing on OSI platforms.
+Another option is to use subsys_initcall() only when OSI is
+enabled and device_initcall() otherwise.
+
+Can we agree on this? I'd also like to hear Ulf's thoughts.
+
+Thanks,
+Leo
 
