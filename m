@@ -2,84 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A744B606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:31:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A90D606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:31:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=np7tfAAq;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=FLFuKore
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KreNqaN7;
+	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=ZTp5yyo9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:CC:To:In-Reply-To:References
 	:Message-ID:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ULjpND5wdsyFRR+xNc1QqqgHPO2SRZuSuhp1qWiPkT8=; b=np7tfAAqb4IOt4
-	LhebTiY9EoHeBJpvMB0WKU0N5ty4fGJ8NObawNM0G6TeePnfQhGeSNIRCmXcQiMWWgelMcB1XRoXq
-	CZGILUbPrJMx5lW3e66eIyvLgWRbeAXGHRQ34ANnu22DsIVFtotxtwdI/kfCiewBPQjALTJlxOS0K
-	ljZbmEwUYM0HNyZcFgDXOAWTHBrKNgTqNXpyYX9wItDQ/DCnrvK3aWwN+SfpU9jJrJBP437cyfU2f
-	TlGzorLcMr0frXYSOcWMd992oxH9icl1IKWWAeRqjIfZhvdNehl2zyXmdvyEKtfKLBOofUZ0p47rm
-	M6wICnnKi8ooHjTmxK1A==;
+	List-Owner; bh=pLkiwFMnITDokXJBBG0uPr7y2Dsyy+YAT1popbSBWrY=; b=KreNqaN7Em01Tx
+	/hFwcPpKrkfOFk7Ne/JxzGsIyT4cwsrx9aBVhGxuCVLAe1M8Q+J2hVwpdcvxDmgHvsBzpViSwf6SZ
+	Xajt4Zn0RyQ//XjjdDnv74eXfXLyvuRLEu5Ra1TwtI/Zw+fB8fSnBE57SxgI9ny0uQmMhzq07TU1a
+	75v6IsUI0Q2sGJDGUUQ77pRyoFcF38ycozCwzJET0rvx6/WzWhB+pee5NfRDzF51f9+eP8HQ5qtxl
+	aqUuRknL84KIq1aYq6IqefutItnGIMqQkLxnlsP1NW+H5bHYXjFR+JQ9DA6MX6eQNctwUANubqUXU
+	kTyjwS8faahgJS/Cj9Bg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZk2-00000007bwd-1xVQ;
+	id 1xfZk2-00000007bw8-09xp;
 	Mon, 21 Dec 2026 09:31:38 +0000
-Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
+Received: from mail-westeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c201::1] helo=AM0PR83CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZjq-00000007bsj-3DXQ
+	id 1xfZjj-00000007brY-3Xjl
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 09:31:28 +0000
+	Mon, 21 Dec 2026 09:31:27 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NVLp3sMqIxiVYCGeaSg96sQj4CMVOE8H+EPXfCBfQ02iBrz/BdFwioxH74k1SaBOBe+Tr+IkM700EMHtyEdEQbcS6fi7gymNGSQZJ+XCIcmaam9/oDoIzAi75ZQ2xAyMrN89x+CmujUPrC1NoVktE4piKILOLFZs9Lx4yWK12pumC3uFBtGfEReRjBgFeOPxK5M2xwiyM+Nk/+hFpdcqotAt95nDZtEvwukOWgsxkg7HBePKsbNYk/Wq23WcrGzUiEMs0pQRnef7wth2x8VLMcbBW9iA4OqvJsQsu6Tc24cH3YwXGK8xcJa5NQXH+FF/Ft+QYYP8tn7TEBSbpV1Kxg==
+ b=cH5dy5SpCTipsf6GWxwi+XeqcpK4JW4BmIO42UaIsXIZdqwhJnXT/37t3ITX/NnAfKpYp7mLy03SHCIlVuFI2MbsCG8f8eplCzNgRFwwlVervGpZYJtjMsC16DNVCAySPVH0EahyVpsN+o/+I3oK06hDQzozKiZ+JNIYGnWfNukUgRdN1W+Rzf08R6ucCi6Xao1PgcE9EL8lEt28iE/ApULKgXPaoNQR2Tie+MFAwKd9T7SHtfENm8DBcMW33c//uNdaqeyF5+wkr9AJSgrprS5I4xqiWYYr+GOi886rbN425zLjY5p5RYrouwE8o9FGwnqXNkN/So9i2jWw+b4TgQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ULjpND5wdsyFRR+xNc1QqqgHPO2SRZuSuhp1qWiPkT8=;
- b=Ghz2K9IVK7ejDxNxWddweJhnTChEExjhqtiXn7e6CWY4tqTzkosapK55vu59wa1t0rZeHfj5pfxetTMqW9B77q18HeJ4CgWNA+Fpig1txZhKsEJxI3OsDHtZ3PyrSScim0+eIFkqJbhC/hN8JMgypMMjNvnpAD6J6hJqgCZujXrQ5dl/xMtLl6bLhkvWsI3pStczzBH2WLW6icHRn6qYjlmZXzGM8fkEa3XgBEqkd7nagVpEY8D6xR/UapTD44FRBsIY8YHFTovCtB8TIWoqGDGzBml+Du29TxhUz+avAH04DEyvapdbJwrlKIF3zhzklD+4J7ldNDPEuNorH/M9+A==
+ bh=pLkiwFMnITDokXJBBG0uPr7y2Dsyy+YAT1popbSBWrY=;
+ b=RTGZXO3lQNqbDR5y89vgMLixFDZgkmun4gGKA4yGwoDYgXqm7Av4O5Srj3KOR22tikmS3PPeiLVhW2ZNs/NfJuT+4pDKuQpe/76Tda1XTx929tYUJv58bAZvOgtoPidSPc3JcitI0EkYKv7uAzA6+SHvxo36n4kbbeB4AFT9a3iQMDThVZ+MU+TLbUUDP5+YjrJBFXBSkeRFjyv4kCPUmwlcJjOD4TTsXqrat6MYAbuaOFxukG8o/QhAIITIegLD34ttDWUDZ/dYsPy3lt9qcsmMeoeh/p16Bcbixa+aYGOXnlOBGVSrpZbkGhJ9cRSLXnBzUX0lM9fn4WsF9u0Ntw==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
+ 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
  dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
  s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ULjpND5wdsyFRR+xNc1QqqgHPO2SRZuSuhp1qWiPkT8=;
- b=FLFuKoreqreFNlTDoiIQvvrDFOVMMtH43is2UavZ8kddfk3ommUmqyWSJvLYJ2C4xAy/kjHFvZYDp3u0Tc+wfY274J3rdIiTaHVDLQUzhgHNOBH9BeE1mzULbvII2cXPTFihArLCLR7RJFdehF6ndXSJAoeQvTgJ3UvGTlfFWf5EI8In0VS51Q7HI38ePYZnGHXfT2by0zsc0mshRZEwD2HK97T6O2yzzp0mPK5lXiMGLG4G2ZdiB6z5iSaTn/1RP9WJK6ff81QJiSjUdaRK7hF7zd87PpObXzDu4mjOmxnlfuJAwgXXb3R4Lk7NofVRjs97RsGNsXzdsw+WO3rKow==
-Received: from AS9PR04CA0126.eurprd04.prod.outlook.com (2603:10a6:20b:531::8)
- by GV1PR10MB8320.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:1cc::11) with
+ bh=pLkiwFMnITDokXJBBG0uPr7y2Dsyy+YAT1popbSBWrY=;
+ b=ZTp5yyo9edZptPEyMeS2B8Z6BSriDXqa4GEqj4NIdwDC8v7pf9Neyppr875TUEkrnZI4cA1VG1o3XZLb5zfTbqmCUztPSiVbiU7IqRqJnhov/F8uWNH4ToR9To7rSpyUODAj0I4aJs7Xz/OGt9qIkfT7nY4liNKKRlJwdNd0mvR24gNe9GAJVLnGSe79SpNa0OLCfLh51ZfMUb+TE4zrOdtjOjSA/dZ63eRcl4gSty1GqeouXw95HIMn5fLB3Fp5C77lGSpebpCup9hk+MlcrwoRupxMKzWOZCX6bw+bufXYrdY9V1kmrlFxuxi70EfniJmAO6KfZ7JxSCJZ4OpgcQ==
+Received: from DU2PR04CA0208.eurprd04.prod.outlook.com (2603:10a6:10:28d::33)
+ by DB9PR10MB7099.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:45b::12) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Mon, 21 Dec
- 2026 09:31:17 +0000
-Received: from AMS1EPF0000009A.eurprd02.prod.outlook.com
- (2603:10a6:20b:531:cafe::5f) by AS9PR04CA0126.outlook.office365.com
- (2603:10a6:20b:531::8) with Microsoft SMTP Server (version=TLS1_3,
+ 2026 09:31:13 +0000
+Received: from DU2PEPF00028D0A.eurprd03.prod.outlook.com
+ (2603:10a6:10:28d:cafe::58) by DU2PR04CA0208.outlook.office365.com
+ (2603:10a6:10:28d::33) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Mon,
- 21 Dec 2026 09:31:17 +0000
+ 21 Dec 2026 09:31:13 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
+ is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
  header.d=none;dmarc=fail action=none header.from=foss.st.com;
 Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- AMS1EPF0000009A.mail.protection.outlook.com (10.167.242.71) with Microsoft
+ designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
+ client-ip=164.130.1.59; helo=smtpO365.st.com;
+Received: from smtpO365.st.com (164.130.1.59) by
+ DU2PEPF00028D0A.mail.protection.outlook.com (10.167.242.170) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 09:31:17 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
+ 15.21.731.6 via Frontend Transport; Mon, 21 Dec 2026 09:31:13 +0000
+Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
+ (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 10:32:51 +0100
+ 2026 10:32:38 +0100
 Received: from localhost (10.48.87.127) by STKDAG1NODE2.st.com (10.75.128.133)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 10:31:14 +0100
+ 2026 10:31:12 +0100
 From: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Date: Mon, 21 Dec 2026 10:31:03 +0100
-Subject: [PATCH v25 6/6] remoteproc: stm32: add OP-TEE backend support
+Date: Mon, 21 Dec 2026 10:31:00 +0100
+Subject: [PATCH v25 3/6] remoteproc: Introduce optional release_fw
+ operation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261221-rproc_tee_v23-b4-v25-6-4d6ee8c549af@foss.st.com>
+Message-ID: <20261221-rproc_tee_v23-b4-v25-3-4d6ee8c549af@foss.st.com>
 References: <20261221-rproc_tee_v23-b4-v25-0-4d6ee8c549af@foss.st.com>
 In-Reply-To: <20261221-rproc_tee_v23-b4-v25-0-4d6ee8c549af@foss.st.com>
 To: Bjorn Andersson <andersson@kernel.org>, Mathieu Poirier
@@ -97,28 +98,28 @@ X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
  (10.75.128.133)
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: AMS1EPF0000009A:EE_|GV1PR10MB8320:EE_
-X-MS-Office365-Filtering-Correlation-Id: 2abf2a9d-5dc2-4036-c6f2-08df5f452a0e
+X-MS-TrafficTypeDiagnostic: DU2PEPF00028D0A:EE_|DB9PR10MB7099:EE_
+X-MS-Office365-Filtering-Correlation-Id: c74a9ddf-668c-4810-5ee0-08df5f452806
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|82310400026|36860700016|23010399003|1800799024|56012099006|11063799006|6133799003|261009223027099003|13003099007|921020|22082099003|18002099003|261022105027099003|261102123227099003|261021123027099003|261028144727099003|261021121427099003|261022075727099003|261026121527099003|261026140227099003|10067099003;
-X-Microsoft-Antispam-Message-Info: tLt5hcF1Z2wjvK5xi3k+tvBaoiXb+VPPioay7bbCbHfabmFCEXovPM6WOGRey5FZJ60QOw1S/y/QBMPxJC+GLE01UNU9E+T1d8b5Mx2oHF6aNG3gpm7R+9A9YC2SL0YLfNniJEbOLsqCf4EeeFA97eKifK2PoN9rFLo6fW4XBfXV+lEBr7t4iqZWDvmJhy/c01BxzHSK7Z3UQsy6/Cfc2qptghSM/1QWMKB2PPcnrUBn4S+uqssFbi0U2AtLoEyLpWNbvMjSTUlY38gwK/PbnPsVs6j+1xLo6i/pav2XjWuZkIaflR6zpVi9+ipZ9hbCFrlhJzasOWetR2LUrO4Hvughri5GnnZ+iuLS+koV9oK+U/cC+HGaLyNC5pfm5ECj1anUcrtRENF1EMhWdo5dHg3MHgjTenByJ/g9XIOnhlKzgs+jWV0Yj+QYOq3y9Y8KKgpxXzbFuEXppIgmMbxoQ1abcjB8NDVf3nVTwpjMZ4XHPspl2Fz8Xn0og2PUQ/ZzU3n1yOTaNkSw+lDFAtEidLYtwCkkd2RIYyIT5Rikv7srW1icPMVmuIzGCPMVMdRLD32Nc51HptgGA+m4zIfHeRb19A2iHvbn0Dg97+a/QbheCtdvjcB/uMvW5Z/NUKhhhvLZc7M1yZkCJpBnYHaYwIR85RhdWAIhtRbUTKKStD41PdT5m6mpBmQjTq9jIqROSVjwhPuT7dgQL5GieMmlFA==
-X-Forefront-Antispam-Report: CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(82310400026)(36860700016)(23010399003)(1800799024)(56012099006)(11063799006)(6133799003)(261009223027099003)(13003099007)(921020)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261021123027099003)(261028144727099003)(261021121427099003)(261022075727099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|376014|7416014|36860700016|1800799024|82310400026|261021135927099003|261021123027099003|261021121427099003|261009223027099003|10067099003|261022075727099003|261022105027099003|261022115727099003|261026140227099003|261026121527099003|261102130727099003|261028144727099003|261102123227099003|11063799006|56012099006|6133799003|921020|18002099003|22082099003;
+X-Microsoft-Antispam-Message-Info: Tzh1nVsB+ztic7u/2/6NHzyaHtNfOtuRsTMzGsWb9g1CH0R5BUdvKNwbVELNCrtvwe/lQt687p061uKD0tTq13FVsklSZG0I41oSf4Ru6qXsLhOD5m7RU+gpueeRdu3jY3ZukXh7Z45+RRnLxbdrntNVlo0s6xa1OVngwLywJGYcFrA89Cg7QyWfjpaIIGAN7sBvrhN+oZjM0hpzHpHgC0aAKNcX7ONiUhr/Sh/xa5BGLc4aj/wd+kPN0IOtKeGwRzurWSb1u+ib84aFKhp0/S+nZbXjXwln8U6pIg7K8fUinS9rgOg61Pqld6wW5G3uheOZfqNM80E8HeHllXlcwm7Mhb1/Hfz04TDnPjkzRp+QtZZhpsciKQtqKWzJO9f20gtn1OEORzh1+IrsprfPACIo30GBmCElwLGrenFnKgmwUEb03IriWYpvhXEb+lcB0KDWRw2N9i0+VJ9UWm7S0tFksF2XcqwWG3bYPWxxrJOO7t1PBgBmCwUN0pVIq3/MQkraUN65Vj+eXmDv+wLaPX+8hr3Eluk9d8D6dhqyUfogfgZOMk5qFFFLB6SJaQR+YmoJEgrdrOxO0dSbPxS20BX1qst6RQ2MIBmqNVvQvQj1sRUimGVVbhxRrkgR3eYWCvSPmVNRAwj8i2xy6RP1gIe/WpWRM2g8J+LYx2TEkw92pSTBi1RBeVAWAPNFS4hloO9Xk3tFGtRlVrVmwLj0ADz0iSoSdpeU2fB65E4PtPjgLjTzcRTfr7UcJPjsVGr1
+X-Forefront-Antispam-Report: CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(36860700016)(1800799024)(82310400026)(261021135927099003)(261021123027099003)(261021121427099003)(261009223027099003)(10067099003)(261022075727099003)(261022105027099003)(261022115727099003)(261026140227099003)(261026121527099003)(261102130727099003)(261028144727099003)(261102123227099003)(11063799006)(56012099006)(6133799003)(921020)(18002099003)(22082099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: R8asU7uSB70T/accSAdkp/CYfIC0IWJCMKxBZG/9y6A9CEtyxKyt+85lyx+qucQVpVNj7BcTTN6W2Ro07S5DVx40rXMgCrh9gecQhHhg4An9BmoYmyTaA/Hv1fdN2T+Px1q7e6AVXC0BtJia2x0W+NrzPZ9MgCMfHWOj4YzF+cb3+trY1mHi/o7TN5NtGgglxv4J+yO0/+nfCobKX9UyW7IemccTl8R+/cr7GgCCi3SmULluztp7UdQTgsUiV26Zk3f0//7yyI4D0ebPPFXBIHES1KChGc9M1SDxsu9wts/ROIOd/BBQnA7WX2gstJrvBD/ifrJv06MhwCc6HRrm+FaKPDIoUYSms8PNP06fkBZrIpXhk5Kvj4KC6ZM/JZE1UbgAOSfQogmx6j0m0UR46omSlg0niXC2FgbmtIs4RQzBekizqS+ZaKyxLnyLTCw0
+X-MS-Exchange-AntiSpam-MessageData-0: A1eVg34OGUFYI1CNjZUR3Din++tBBwBcnVZuKDIhS7EhqSI/1Uw6ytn99ng2061OGorUfCc60X3ku4rm5aCzWIRT21vgWTSmCosA9/UQ/yvmMmtpKBS3jJ/BOOpDoK8jeqSDEVbNoQUzTEi7Trmv/Uqjo2m29B9Ao+9KcZJgSWVb/Uq79RI2cQKG5birg6cAlQVFj2jd3EueG/tujdXcwXvZ8MobhcD78rsc8oQ8kU+Osz/jhfCUk1gMZfpZwRnRvd9V/gx95YB+0EB/+hDUcxvpO1tGfYqLCfFkrVkbGF3iTfI+5xYMt+FyCKGoH91/jaqsXtKjGv7HfFn2sH4OiqMjIsP+f+gPcF5GCm3j/6CJLMFkScmoxWYX2EEw4Xv92KeoM3rP+7Yl5/tq7XGi418M6amcKOcRzho3d12C3Qp2wD31Kdumc4nx93F9UPcD
 X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:31:17.2107
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 09:31:13.7693
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2abf2a9d-5dc2-4036-c6f2-08df5f452a0e
+X-MS-Exchange-CrossTenant-Network-Message-Id: c74a9ddf-668c-4810-5ee0-08df5f452806
 X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource: AMS1EPF0000009A.eurprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
+X-MS-Exchange-CrossTenant-AuthSource: DU2PEPF00028D0A.eurprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR10MB8320
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB7099
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_013127_164651_754A805D 
-X-CRM114-Status: GOOD (  24.12  )
+X-CRM114-CacheID: sfid-20261221_013120_813914_1668E92A 
+X-CRM114-Status: GOOD (  16.18  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,345 +139,127 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Integrate OP-TEE-controlled firmware loading into stm32_rproc, adding
-support for the st,rproc-tee devicetree property.
+Some remoteproc backends acquire resources while parsing or loading the
+firmware that are not tracked by the remoteproc core. For instance, a
+TEE backend authenticates and loads the firmware image during
+parse_fw(), and the trusted application must be told to release it.
 
-When st,rproc-tee is present, the driver:
-- parses the OP-TEE node phandle and the remote processor ID from DT;
-- defers its probe until the remoteproc TEE backend is bound, and links
-  its device to the backend device so that it is unbound first;
-- uses the remoteproc_tee operation set, opening the TEE session in
-  prepare() and closing it in unprepare();
-- keeps reset/holdboot handling only for the non-TEE case;
-- uses a TEE-specific stop sequence.
+Introduce an optional release_fw() operation, called from
+rproc_resource_cleanup() so that the firmware is released with the other
+remoteproc resources, both on shutdown and on boot failure, and before
+the device and the IOMMU are released.
 
-Notice that the attach/detach is not yet supported and should be part
-of a separate patchset.
+A fw_release_pending flag, set once parse_fw() succeeds, ensures that
+release_fw() is called once per boot, and only when firmware resources
+have been acquired.
 
 Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
+
 ---
-V25 updates:
-- call rproc_add()/rproc_del() from the driver in both modes, as they
-  are no more called by the remoteproc TEE driver
-- open and close the TEE session in new prepare()/unprepare() TEE ops
-  instead of at probe time
-- remove the IS_ENABLED(CONFIG_REMOTEPROC_TEE) check.
-- check at probe that the TEE backend is bound, with
-  rproc_tee_get_device(), and create the device link from the driver
-- check that the st,rproc-tee node is available before any allocation
-- release the st,rproc-tee node reference in a single error path
-- close in remove() a TEE session left open by a failed stop or recovery
-- v24: https://lore.kernel.org/all/20261211-rproc_tee_v23-b4-v24-6-d447103b16aa@foss.st.com/
 
-V23 updates:
-- parse st,rproc-tee once in probe, before selecting the rproc ops
-- fail with -ENODEV instead of deferring forever when the st,rproc-tee
-  node is disabled
-- unregister the rproc before freeing the mailboxes and the workqueue,
-  as before this patch
-- v22: https://lore.kernel.org/all/20260414152904.1679724-8-arnaud.pouliquen@foss.st.com/
+Version 25 updates:
+- Call release_fw() only from rproc_resource_cleanup()
+- Add rproc::fw_release_pending to only release the firmware after a
+  successful parse_fw(), and not for attached or detached remote
+  processors
+- Do not call release_fw() during recovery
 
-V21 updates:
-- reapply the V19 patch as the stm32_rproc-tee driver can no more
-  be used.
-- update v19 patch to support the st,rproc-tee phandle.
-- rework the commit message.
+Version 19 updates:
+- Rewrite rproc_ops::release_fw documentation
+- Improve commit message
+
+Version 17 updates:
+- Removed the rproc:load_fw() ops introduced in previous version.
+- Removed duplicate calls to rproc_release_fw in rproc_fw_boot and rproc_boot.
 ---
- drivers/remoteproc/stm32_rproc.c | 199 ++++++++++++++++++++++++++++++---------
- 1 file changed, 153 insertions(+), 46 deletions(-)
+ drivers/remoteproc/remoteproc_core.c     |  6 ++++++
+ drivers/remoteproc/remoteproc_internal.h | 11 +++++++++++
+ include/linux/remoteproc.h               |  8 ++++++++
+ 3 files changed, 25 insertions(+)
 
-diff --git a/drivers/remoteproc/stm32_rproc.c b/drivers/remoteproc/stm32_rproc.c
-index 6edf9a99e7d3..2f9cb428f40a 100644
---- a/drivers/remoteproc/stm32_rproc.c
-+++ b/drivers/remoteproc/stm32_rproc.c
-@@ -18,6 +18,7 @@
- #include <linux/pm_wakeirq.h>
- #include <linux/regmap.h>
- #include <linux/remoteproc.h>
-+#include <linux/remoteproc_tee.h>
- #include <linux/reset.h>
- #include <linux/slab.h>
- #include <linux/workqueue.h>
-@@ -89,6 +90,7 @@ struct stm32_rproc {
- 	struct stm32_rproc_mem *rmems;
- 	struct stm32_mbox mb[MBOX_NB_MBX];
- 	struct workqueue_struct *workqueue;
-+	struct of_phandle_args tee_phandle;
- 	bool hold_boot_smc;
- 	void __iomem *rsc_va;
- };
-@@ -226,6 +228,19 @@ static int stm32_rproc_release(struct rproc *rproc)
- 	return 0;
+diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
+index 49ea577cae81..b79e0a987e90 100644
+--- a/drivers/remoteproc/remoteproc_core.c
++++ b/drivers/remoteproc/remoteproc_core.c
+@@ -1328,6 +1328,10 @@ void rproc_resource_cleanup(struct rproc *rproc)
+ 	device_for_each_child(&rproc->dev, NULL, rproc_unregister_vdev_pdev);
+ 
+ 	rproc_coredump_cleanup(rproc);
++
++	/* A detached remote processor still runs the loaded firmware */
++	if (rproc->state != RPROC_DETACHED)
++		rproc_release_fw(rproc);
  }
+ EXPORT_SYMBOL(rproc_resource_cleanup);
  
-+static int stm32_rproc_tee_stop(struct rproc *rproc)
-+{
-+	int err;
-+
-+	stm32_rproc_request_shutdown(rproc);
-+
-+	err = rproc_tee_stop(rproc);
-+	if (err)
-+		return err;
-+
-+	return stm32_rproc_release(rproc);
-+}
-+
- static int stm32_rproc_prepare(struct rproc *rproc)
- {
- 	struct device *dev = rproc->dev.parent;
-@@ -278,6 +293,43 @@ static int stm32_rproc_prepare(struct rproc *rproc)
- 	}
- }
- 
-+static int stm32_rproc_tee_prepare(struct rproc *rproc)
-+{
-+	struct stm32_rproc *ddata = rproc->priv;
-+	int ret;
-+
-+	ret = rproc_tee_open_session(rproc, &ddata->tee_phandle);
-+	if (ret)
-+		return ret;
-+
-+	ret = stm32_rproc_prepare(rproc);
-+	if (ret)
-+		rproc_tee_close_session(rproc);
-+
-+	return ret;
-+}
-+
-+static int stm32_rproc_tee_unprepare(struct rproc *rproc)
-+{
-+	return rproc_tee_close_session(rproc);
-+}
-+
-+static int stm32_rproc_tee_link(struct device *dev, struct device_node *tee_np)
-+{
-+	struct device_link *link;
-+	struct device *tee_dev;
-+
-+	tee_dev = rproc_tee_get_device(tee_np);
-+	if (IS_ERR(tee_dev))
-+		return PTR_ERR(tee_dev);
-+
-+	/* create a managed link with the TEE device ensuring proper cleanup */
-+	link = device_link_add(dev, tee_dev, DL_FLAG_AUTOREMOVE_CONSUMER);
-+	put_device(tee_dev);
-+
-+	return link ? 0 : -ENOMEM;
-+}
-+
- static int stm32_rproc_parse_fw(struct rproc *rproc, const struct firmware *fw)
- {
- 	rproc_elf_load_rsc_table_optional(rproc, fw, dev_warn,
-@@ -653,6 +705,18 @@ static const struct rproc_ops st_rproc_ops = {
- 	.get_boot_addr	= rproc_elf_get_boot_addr,
- };
- 
-+static const struct rproc_ops st_rproc_tee_ops = {
-+	.prepare	= stm32_rproc_tee_prepare,
-+	.unprepare	= stm32_rproc_tee_unprepare,
-+	.start		= rproc_tee_start,
-+	.stop		= stm32_rproc_tee_stop,
-+	.kick		= stm32_rproc_kick,
-+	.load		= rproc_tee_load_fw,
-+	.parse_fw	= rproc_tee_parse_fw,
-+	.find_loaded_rsc_table = rproc_tee_find_loaded_rsc_table,
-+	.release_fw	= rproc_tee_release_fw,
-+};
-+
- static const struct of_device_id stm32_rproc_match[] = {
- 	{ .compatible = "st,stm32mp1-m4" },
- 	{},
-@@ -710,58 +774,60 @@ static int stm32_rproc_parse_dt(struct platform_device *pdev,
- 		dev_info(dev, "wdg irq registered\n");
- 	}
- 
--	ddata->rst = devm_reset_control_get_optional(dev, "mcu_rst");
--	if (!ddata->rst) {
--		/* Try legacy fallback method: get the first reset */
--		ddata->rst = devm_reset_control_get_exclusive(dev, NULL);
--	}
--	if (IS_ERR(ddata->rst))
--		return dev_err_probe(dev, PTR_ERR(ddata->rst),
--				     "failed to get mcu_reset\n");
-+	if (!ddata->tee_phandle.np) {
-+		ddata->rst = devm_reset_control_get_optional(dev, "mcu_rst");
-+		if (!ddata->rst) {
-+			/* Try legacy fallback method: get the first reset */
-+			ddata->rst = devm_reset_control_get_exclusive(dev, NULL);
-+		}
-+		if (IS_ERR(ddata->rst))
-+			return dev_err_probe(dev, PTR_ERR(ddata->rst),
-+					     "failed to get mcu_reset\n");
- 
--	/*
--	 * Three ways to manage the hold boot
--	 * - using SCMI: the hold boot is managed as a reset
--	 *    The DT "reset-mames" property should be defined with 2 items:
--	 *        reset-names = "mcu_rst", "hold_boot";
--	 * - using SMC call (deprecated): use SMC reset interface
--	 *    The DT "reset-mames" property is optional, "st,syscfg-tz" is required
--	 * - default(no SCMI, no SMC): the hold boot is managed as a syscon register
--	 *    The DT "reset-mames" property is optional, "st,syscfg-holdboot" is required
--	 */
-+		/*
-+		 * Three ways to manage the hold boot
-+		 * - using SCMI: the hold boot is managed as a reset
-+		 *    The DT "reset-mames" property should be defined with 2 items:
-+		 *        reset-names = "mcu_rst", "hold_boot";
-+		 * - using SMC call (deprecated): use SMC reset interface
-+		 *    The DT "reset-mames" property is optional, "st,syscfg-tz" is required
-+		 * - default(no SCMI, no SMC): the hold boot is managed as a syscon register
-+		 *    The DT "reset-mames" property is optional, "st,syscfg-holdboot" is required
-+		 */
- 
--	ddata->hold_boot_rst = devm_reset_control_get_optional(dev, "hold_boot");
--	if (IS_ERR(ddata->hold_boot_rst))
--		return dev_err_probe(dev, PTR_ERR(ddata->hold_boot_rst),
--				     "failed to get hold_boot reset\n");
-+		ddata->hold_boot_rst = devm_reset_control_get_optional(dev, "hold_boot");
-+		if (IS_ERR(ddata->hold_boot_rst))
-+			return dev_err_probe(dev, PTR_ERR(ddata->hold_boot_rst),
-+					     "failed to get hold_boot reset\n");
-+
-+		if (!ddata->hold_boot_rst && IS_ENABLED(CONFIG_HAVE_ARM_SMCCC)) {
-+			/* Manage the MCU_BOOT using SMC call */
-+			err = stm32_rproc_get_syscon(np, "st,syscfg-tz", &tz);
-+			if (!err) {
-+				err = regmap_read(tz.map, tz.reg, &tzen);
-+				if (err) {
-+					dev_err(dev, "failed to read tzen\n");
-+					return err;
-+				}
-+				ddata->hold_boot_smc = tzen & tz.mask;
-+			}
-+		}
- 
--	if (!ddata->hold_boot_rst && IS_ENABLED(CONFIG_HAVE_ARM_SMCCC)) {
--		/* Manage the MCU_BOOT using SMC call */
--		err = stm32_rproc_get_syscon(np, "st,syscfg-tz", &tz);
--		if (!err) {
--			err = regmap_read(tz.map, tz.reg, &tzen);
-+		if (!ddata->hold_boot_rst && !ddata->hold_boot_smc) {
-+			/* Default: hold boot manage it through the syscon controller */
-+			err = stm32_rproc_get_syscon(np, "st,syscfg-holdboot",
-+						     &ddata->hold_boot);
- 			if (err) {
--				dev_err(dev, "failed to read tzen\n");
-+				dev_err(dev, "failed to get hold boot\n");
- 				return err;
- 			}
--			ddata->hold_boot_smc = tzen & tz.mask;
- 		}
--	}
- 
--	if (!ddata->hold_boot_rst && !ddata->hold_boot_smc) {
--		/* Default: hold boot manage it through the syscon controller */
--		err = stm32_rproc_get_syscon(np, "st,syscfg-holdboot",
--					     &ddata->hold_boot);
--		if (err) {
--			dev_err(dev, "failed to get hold boot\n");
--			return err;
--		}
-+		err = stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds);
-+		if (err)
-+			dev_info(dev, "failed to get pdds\n");
- 	}
- 
--	err = stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds);
--	if (err)
--		dev_info(dev, "failed to get pdds\n");
--
- 	*auto_boot = of_property_read_bool(np, "st,auto-boot");
- 
- 	/*
-@@ -812,6 +878,7 @@ static int stm32_rproc_probe(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	struct stm32_rproc *ddata;
- 	struct device_node *np = dev->of_node;
-+	struct of_phandle_args tee_phandle = {};
- 	const char *fw_name;
- 	struct rproc *rproc;
- 	unsigned int state;
-@@ -826,11 +893,34 @@ static int stm32_rproc_probe(struct platform_device *pdev)
- 	if (ret < 0 && ret != -EINVAL)
- 		return ret;
- 
--	rproc = devm_rproc_alloc(dev, np->name, &st_rproc_ops, fw_name, sizeof(*ddata));
--	if (!rproc)
--		return -ENOMEM;
-+	if (of_property_present(np, "st,rproc-tee")) {
-+		ret = of_parse_phandle_with_fixed_args(np, "st,rproc-tee", 1, 0,
-+						       &tee_phandle);
-+		if (ret)
-+			return dev_err_probe(dev, ret, "failed to parse st,rproc-tee\n");
-+
-+		if (!of_device_is_available(tee_phandle.np)) {
-+			ret = dev_err_probe(dev, -ENODEV, "st,rproc-tee node is disabled\n");
-+			goto put_tee_np;
-+		}
-+
-+		ret = stm32_rproc_tee_link(dev, tee_phandle.np);
-+		if (ret) {
-+			dev_err_probe(dev, ret, "failed to link to the TEE backend\n");
-+			goto put_tee_np;
-+		}
-+	}
-+
-+	rproc = devm_rproc_alloc(dev, np->name,
-+				 tee_phandle.np ? &st_rproc_tee_ops : &st_rproc_ops,
-+				 fw_name, sizeof(*ddata));
-+	if (!rproc) {
-+		ret = -ENOMEM;
-+		goto put_tee_np;
-+	}
- 
- 	ddata = rproc->priv;
-+	ddata->tee_phandle = tee_phandle;
- 
- 	rproc_coredump_set_elf_info(rproc, ELFCLASS32, EM_NONE);
- 
-@@ -846,8 +936,14 @@ static int stm32_rproc_probe(struct platform_device *pdev)
+@@ -1480,6 +1484,8 @@ static int rproc_fw_boot(struct rproc *rproc, const struct firmware *fw)
  	if (ret)
- 		goto free_rproc;
+ 		goto unprepare_rproc;
  
--	if (state == M4_STATE_CRUN)
-+	if (state == M4_STATE_CRUN) {
-+		if (ddata->tee_phandle.np) {
-+			dev_err(dev, "TEE support not yet compatible with attached state\n");
-+			ret = -EINVAL;
-+			goto free_rproc;
-+		}
- 		rproc->state = RPROC_DETACHED;
-+	}
++	rproc->fw_release_pending = true;
++
+ 	/* reset max_notifyid */
+ 	rproc->max_notifyid = -1;
  
- 	rproc->has_iommu = false;
- 	ddata->workqueue = create_workqueue(dev_name(dev));
-@@ -880,6 +976,8 @@ static int stm32_rproc_probe(struct platform_device *pdev)
- 		dev_pm_clear_wake_irq(dev);
- 		device_init_wakeup(dev, false);
- 	}
-+put_tee_np:
-+	of_node_put(tee_phandle.np);
- 	return ret;
+diff --git a/drivers/remoteproc/remoteproc_internal.h b/drivers/remoteproc/remoteproc_internal.h
+index d587a3301811..2f0ab4f1abf4 100644
+--- a/drivers/remoteproc/remoteproc_internal.h
++++ b/drivers/remoteproc/remoteproc_internal.h
+@@ -275,4 +275,15 @@ bool rproc_u64_fit_in_size_t(u64 val)
+ 	return val <= SIZE_MAX;
  }
  
-@@ -893,6 +991,15 @@ static void stm32_rproc_remove(struct platform_device *pdev)
- 		rproc_shutdown(rproc);
++static inline void rproc_release_fw(struct rproc *rproc)
++{
++	if (!rproc->fw_release_pending)
++		return;
++
++	rproc->fw_release_pending = false;
++
++	if (rproc->ops->release_fw)
++		rproc->ops->release_fw(rproc);
++}
++
+ #endif /* REMOTEPROC_INTERNAL_H */
+diff --git a/include/linux/remoteproc.h b/include/linux/remoteproc.h
+index 80488b6077e1..a475ff9697e9 100644
+--- a/include/linux/remoteproc.h
++++ b/include/linux/remoteproc.h
+@@ -93,6 +93,10 @@ enum rsc_handling_status {
+  * @panic:	optional callback to react to system panic, core will delay
+  *		panic at least the returned number of milliseconds
+  * @coredump:	  collect firmware dump after the subsystem is shutdown
++ * @release_fw:	optional function to release the resources acquired by the
++ *		parse_fw() and load() operations. It is called once after a
++ *		successful parse_fw(), when the remoteproc resources are
++ *		cleaned up on shutdown or on a boot failure.
+  */
+ struct rproc_ops {
+ 	int (*prepare)(struct rproc *rproc);
+@@ -118,6 +122,7 @@ struct rproc_ops {
+ 	u64 (*get_boot_addr)(struct rproc *rproc, const struct firmware *fw);
+ 	unsigned long (*panic)(struct rproc *rproc);
+ 	void (*coredump)(struct rproc *rproc);
++	void (*release_fw)(struct rproc *rproc);
+ };
  
- 	rproc_del(rproc);
-+
-+	/*
-+	 * unprepare() closes the TEE session on shutdown, but a failed stop or
-+	 * recovery can leave it open: close it before the rproc is released.
-+	 */
-+	if (ddata->tee_phandle.np)
-+		rproc_tee_close_session(rproc);
-+	of_node_put(ddata->tee_phandle.np);
-+
- 	stm32_rproc_free_mbox(rproc);
- 	destroy_workqueue(ddata->workqueue);
+ /**
+@@ -261,6 +266,8 @@ enum rproc_features {
+  * @elf_machine: firmware ELF machine
+  * @cdev: character device of the rproc
+  * @cdev_put_on_release: flag to indicate if remoteproc should be shutdown on @char_dev release
++ * @fw_release_pending: flag to indicate that the firmware resources acquired by
++ *			parse_fw() and load() must be released by release_fw()
+  * @features: indicate remoteproc features
+  */
+ struct rproc {
+@@ -306,6 +313,7 @@ struct rproc {
+ 	u16 elf_machine;
+ 	struct cdev cdev;
+ 	bool cdev_put_on_release;
++	bool fw_release_pending;
+ 	DECLARE_BITMAP(features, RPROC_MAX_FEATURES);
+ };
  
 
 -- 
