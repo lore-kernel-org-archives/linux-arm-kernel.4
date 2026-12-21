@@ -2,121 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55E6606A6AE
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 14:31:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD17606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 14:34:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2B2/rAuh;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=S90CXHtl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zb3spoL6;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=bMd8FUbz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=; b=2B2/rAuh0mK1Uz
-	/NWL/AdsYOtGASvGqcEjA1Uj49GANge0x7UpMEQgcdd5z89wqg+6k6UgBYHrAZZu31a68fmJK2suF
-	wXoXP1R2dTfKaEW4hGmGX0oO9+kf4qkZ9TSgmJ9sTnAzZS8jGc0/n0Zwjei+SN6CDisbXafwqkzN3
-	9MwiT6zIt4KtzpaCi9m6b0bbdY3BSJJ+f5G92oBFPJO7GQviIuoMzgzWASs1DcGhWWLB73PASzaCI
-	cWIVwNjr/1RDAoGjKHrevQf7l/kpOdd9RWCnjQ011UhMFSTdSKBBc5JcL1wwB4MGIFnl+/1u62siR
-	3dX6zpTujXTYdeWox7Xw==;
+	List-Owner; bh=ngTu3qzaMkfxNktd0lVDGN5NWTlbM7PJDnyaPInN9GU=; b=zb3spoL6vA1+y7
+	PRYZ02ZkWewzhoV0X7HHbiNUgiOaWcp0omH/VzzeI/wI71b0zoY1IkK6cTi5Ptvkenpii9eonUzVt
+	JdNLMDlBr0ZxCjFblTfSPtho79mbKq/udfLmpmYg8fAtssOu1E7XQ08AeTD/IX/Lm8zMBcZy79bGo
+	3fRbFyYuEhSzmKmWBFpnhVByDkMd/w2LDSETtrx8S9YvUV15zIWbcUCabKRpVUp7SsMguzVuWbgFr
+	+t7Ij0Xt31drBorcFc9afviAqiTJWyw9Fkpx0IFtg6VBtgz3LEWl8ndbZR4xIvTCptpKelUPPy/hw
+	k2qwAEsuy+SI8sq2gjoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfePz-00000008IM3-3GUk;
-	Mon, 21 Dec 2026 14:31:15 +0000
-Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
+	id 1xfeTE-00000008Ip5-0hMf;
+	Mon, 21 Dec 2026 14:34:36 +0000
+Received: from out-137.mta0.migadu.com ([2001:41d0:1004:224b::89] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfePx-00000008IKV-06aE
+	id 1xfeTB-00000008Io7-2tl4
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 14:31:14 +0000
-Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b90f99dfb4so3557607b3.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 06:31:12 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797863471; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oL69S9EW2tUcOe2xZ8Qy/G7tNhyzexORttyX/wDue65y//h3w9b+SknktmM2JrOzl5
-         f+tjjMxfdqDa7/1ptjFxawIgiWx29Jcp4L9hykEwZka0QyE1L9Z/CyWmd+x53pREfgPk
-         AIzXIAC0gbrVb2v53IDQx4e57ioZymOtDPYANm9RHu4YyVFrmPs5fq3Okajqrk3s4Xvl
-         iyTDQuVvDKMH+pLAOieFFJu69FurPXSH5cL+o30GflSETyGzJdMZrFaYvc+SyHaaj4tD
-         NNd6G3jMYHf0kei3WwJrmypwmCRAgbhm1otA0xd3PeeZn5wAPTeStxl9VY+a+EmnT3Hh
-         ezww==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
-        fh=1Au4qC7/h9+FaFCu46q9LEzcNh7K1rbpMVbEqwhTC/Q=;
-        b=HDXocNFKckcEU5nDqowsvv5U98Bqr8wMT3exGO0BQRAo9bfagHaFHwZG0pDljL4QtU
-         Em/An0JiRXth6brzPTXdQchvAL41SwJZ6X/y0j6of3V6xl0IFhaB9BDlUTA1Hf0mb05o
-         KIP/SPhzc+4+/adhq46KJAble+JXxRscYebHuThiw71XB6MmWLq/YdxND5chprPJ/qC+
-         HbPXhhfOQgwCIguHHlqksikjo7z1AH8KICm0MQaM3Gm5N4qET7g9HutYj5StRhAx+Ryb
-         HYFPJ0i9NXc+GAD60B9nJuptFGnUdpnODCpybed9vAXK9escInzgHhE9gdzW8pRQvZCY
-         +U+w==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797863471; x=1798468271; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
-        b=S90CXHtlyn77e6BXgn/mku5Wi8fhHFNoo45txF6iSFC51ZnrTAFzlC1jtNmeZ1nAqN
-         8/an5LV0NYx3lAM1omxXFH69D4wNcgO6osQMXRs4r3QxrFRj8Po1up1ebQ9ZiDBtRqDq
-         YzO3Ba0XRlTjZJzjyR2y7LqDmZvQvwxFZno0o=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797863471; x=1798468271;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
-        b=RayM4WMru8QbJ7hdKo0F9vWJeoko65Lvoq/S0wTVg6IH9IyBZs4CKH2uLjTDUAJkml
-         g3SOhCPdtaNm+xG/cBe5NNq6D1k5EjNJdW2eUGS1EkuTJkZsPEzYXuMkUqCsWx6zn8Pu
-         S7dc2oUeto5xxkU2hdc0/qNfpMGmj/WrVH8AZJHfinjb6j0sKsMxW35DFBo02Dfke/Cf
-         rvUy3HmWe86PZPxbn4XIvJ0VhCxdkK7mCPp7n5piMHWtDb3kf/Qo7BPPBm4AiC8SrKE9
-         Tblncd6bAhVo30uZNv3tvx/dqT7G+SWnpGMpwR2qpjiqT3uCTapgqQEd/8dAqzePY2MB
-         t/kw==
-X-Forwarded-Encrypted: i=1; AL+hErG8epbKxSksyTTFefGk/WJDnNLuHQxutjs1SAQH8b9f7myuYGKldl5oEcpN+Vek0dfrUOXwcYAfc5Hi2a/9RQl8@lists.infradead.org
-X-Gm-Message-State: AB4q+uE66uaOQoRcWGjNfBdeXFIhQiEtzmCTe4Z2ZPOj5DK+xXGQbZow
-	o+l9HIS8VHTtMKRFdzOXyvgmmcqmiUKLWTdNBGBGvqNnQFYaGQwUq4t2UyrsczdO5bjn+VFk5Yw
-	DhVb6Cjs6X70FybrVb6ejZuWO9d5vWgkyXpy31kg97Q==
-X-Gm-Gg: AZFdTZeTV6cUzRGv3Tn+ePtzOFq1wjDUm1j8XBPgEYz9iZUDysGBcfFnjDsr8DYIG0j
-	OlaE0BdUAY0hev6B0FEsieYLt9JAN95HMi7NUElRQ+l2iFRyxiaNbgKoIhxSr6IhkrrnMhpHSTK
-	BDqYOMA7l8IlBI9FBZx4IATZ9hsU7nL1Aglb7pTWmGAoebcQ8kOhkcxMjdE+pqDp8KGt5/Fb2Q+
-	By1UAZoARU5jx2U6/XmlcJSNtUiYy+vAuLVyaEaUSpZ3QjToKqf2UF1kEUYE1t7EzW+4cWQrVQE
-	W3T3ZohbWS5xQgS354IfzMg/XbJho70tlGEqWwK4WZwqGzK3Ql0SvXRNKYwLcuJh9VxzlXCCCPU
-	XNFUZDrzD7PNbmVCqI41FwfeJbXPZfMwAA+VAs//4m9+oFbLX6bgi+BjBl0GvyCaYlIq//yM9sv
-	CT/BxVkVray9SVkA==
-X-Received: by 2002:a05:690e:4853:b0:67d:994d:3923 with SMTP id
- 956f58d0204a3-681da78b007mr1020258d50.70.1797863471561; Mon, 21 Dec 2026
- 06:31:11 -0800 (PST)
+	Mon, 21 Dec 2026 14:34:35 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=aZjfpx0HYX0Tsy0HOoZ9ZtGeVFxs66BBZ76MvkumiyU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797863670; v=1; x=1798468470;
+ b=bMd8FUbzkdjwfyfELXU+ONKl/eaC0tjvxWMJnPkKdLWK71zaa6fp7Yu+jsH0009kJ74m5aAn
+ uvc+4iea2nl6BE3OvSpkPPfl9dfYQzSImO4IsCAfn2wLzXbBM9rV0CS2J9EDpw/GVBcJL68Z5+1
+ GBvSKbi8TtAMKQCXOn1LJ6DI=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id b0df192249c8a99a;
+	Mon, 21 Dec 2026 14:34:29 +0000
+X-Mizu-Trace-ID: b0df192249c8a99a
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <7c62cdcf-3c25-4b5d-8d79-c55ff76e6567@linux.dev>
+Date: Mon, 21 Dec 2026 22:34:18 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com> <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com> <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
-In-Reply-To: <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Mon, 21 Dec 2026 15:31:00 +0100
-X-Gm-Features: Aa3M54oe_JbbocIUchO2pWyuHxoBEtu4XINVJ0bVUSGam47wW0JrqHLALYopYC8
-Message-ID: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org, 
-	regressions@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thorsten Leemhuis <regressions@leemhuis.info>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>, linux-pm@vger.kernel.org, 
-	Mike Leach <mike.leach@arm.com>, Christian Loehle <christian.loehle@arm.com>, 
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>, 
-	Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 4/5] irqchip/gicv3: Add workaround for FUJITSU-MONAKA
+ Erratum E#030003
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Marc Zyngier <maz@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+ Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+ Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+ <yuzenghui@huawei.com>, Vladimir Murzin <vladimir.murzin@arm.com>,
+ Kohei Enju <enju.kohei@fujitsu.com>, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+ <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+Content-Language: en-US
+From: Zenghui Yu <zenghui.yu@linux.dev>
+In-Reply-To: <20261127-monaka-fix-for-upstream-v4-4-3395c415bbe4@fujitsu.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_063113_562413_B6BFA1F1 
-X-CRM114-Status: GOOD (  33.95  )
+X-CRM114-CacheID: sfid-20261221_063434_406949_AD81D198 
+X-CRM114-Status: GOOD (  30.24  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,100 +82,165 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sudeep,
+On 11/27/26 1:36 PM, Tomohiro Misono wrote:
+> From: Kohei Enju <enju.kohei@fujitsu.com>
+> 
+> On affected FUJITSU-MONAKA CPUs, the erratum may occur when an SGI is
+> generated by writing to ICC_SGI0R_EL1, ICC_SGI1R_EL1, or ICC_ASGI1R_EL1,
+> if the operation races with CPU interface processing triggered by the
+> arrival of a higher-priority interrupt, an update to a pending
+> interrupt, or a transition of the PE to the Sleep state. When the
+> erratum occurs, the SGI is lost and the system register write does not
+> complete, causing the issuing core to hang.
+> 
+> Guest accesses to these registers are not affected by this erratum, as
+> they are trapped to EL2 and handled without issuing the affected system
+> register write.
+> 
+> Work around the erratum by writing 1 to the bit corresponding to the
+> target SGI INTID in GICR_ISPENDR0 of each target PE's GIC Redistributor,
+> instead of writing to the affected system registers.
+> 
+> Accessing a target PE's GICR_ISPENDR0 requires its Redistributor base to
+> have been discovered. Affected platforms conform to SBBR, which requires
+> PSCI for secondary CPU boot. They therefore do not use the ACPI Parking
+> protocol, which sends an IPI before the secondary CPU has initialized
+> its Redistributor. With PSCI, a secondary CPU discovers its
+> Redistributor before becoming an IPI target.
+> 
+> Signed-off-by: Kohei Enju <enju.kohei@fujitsu.com>
+> Signed-off-by: Tomohiro Misono <misono.tomohiro@fujitsu.com>
+> ---
+> Changes in v4:
+> - Fix unused variable 'gic_fujitsu_030003_erratum' warning.
+> 
+> Changes in v3:
+> - Remove the unnecessary DSB after writes to GICR_ISPENDR0.
+> - Fix build issue when CONFIG_ARM=y.
+> - Add an SoB of Tomohiro.
+> 
+> Changes in v2:
+> - Clarify the erratum description and document that virtual accesses are
+>   unaffected.
+> - Remove the gic_send_sgi_via_rdist() helper.
+> - Remove the write-count rationale.
+> - Use the CPU MIDR instead of the SoC ID for filtering.
+> ---
+>  Documentation/arch/arm64/silicon-errata.rst |  2 ++
+>  drivers/irqchip/irq-gic-v3.c                | 35 +++++++++++++++++++++++++++++
+>  2 files changed, 37 insertions(+)
+> 
+> diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+> index 01db1b906ba4..e6bbc54208b1 100644
+> --- a/Documentation/arch/arm64/silicon-errata.rst
+> +++ b/Documentation/arch/arm64/silicon-errata.rst
+> @@ -403,6 +403,8 @@ stable kernels.
+>  +----------------+-----------------+-----------------+-----------------------------+
+>  | Fujitsu        | MONAKA          | E#030002        | FUJITSU_ERRATUM_030002      |
+>  +----------------+-----------------+-----------------+-----------------------------+
+> +| Fujitsu        | MONAKA GICv3/v4 | E#030003        | N/A                         |
+> ++----------------+-----------------+-----------------+-----------------------------+
+>  +----------------+-----------------+-----------------+-----------------------------+
+>  | ASR            | ASR8601         | #8601001        | N/A                         |
+>  +----------------+-----------------+-----------------+-----------------------------+
+> diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
+> index 94873646d46f..c28447966158 100644
+> --- a/drivers/irqchip/irq-gic-v3.c
+> +++ b/drivers/irqchip/irq-gic-v3.c
+> @@ -80,6 +80,8 @@ static DEFINE_STATIC_KEY_FALSE(gic_nvidia_t241_erratum);
+>  
+>  static DEFINE_STATIC_KEY_FALSE(gic_arm64_2941627_erratum);
+>  
+> +static __maybe_unused DEFINE_STATIC_KEY_FALSE(gic_fujitsu_030003_erratum);
+> +
+>  static struct gic_chip_data gic_data __read_mostly;
+>  static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
+>  
+> @@ -240,6 +242,9 @@ static DEFINE_PER_CPU(bool, has_rss);
+>  #define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
+>  #define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
+>  #define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
+> +#define gic_data_rdist_cpu(cpu)		(per_cpu_ptr(gic_data.rdists.rdist, cpu))
+> +#define gic_data_rdist_rd_base_cpu(cpu)	(gic_data_rdist_cpu(cpu)->rd_base)
+> +#define gic_data_rdist_sgi_base_cpu(cpu)	(gic_data_rdist_rd_base_cpu(cpu) + SZ_64K)
 
-On Mon, Dec 21, 2026 at 3:00=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
-rg> wrote:
->
-> On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
-> > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
-> >
-> > [...]
-> >
-> > > > The change below uses a CPU hotplug callback to read the ID on that
-> > > > CPU, either at device registration or when the CPU comes online.
-> > > > Could you confirm if it can fix the issue?
-> > > >
-> > >
-> > > Well that is still not complete solution as we may need to take care =
-of
-> > > the same in CPU suspend/resume path ?
-> >
-> > If the CPU is already online, cpuhp_state_add_instance() runs the
-> > callback on that CPU. If the CPU is idle, it has to wake up to read
-> > the ID. So I don't see how the local read could race with CPU
-> > suspend or resume. Am I missing anything?
-> >
->
-> OK, if it is always local read, then it should be fine. I was thinking if
-> there is any sysfs entry that can be force read on any CPUs.
+Nitpick: these macros can be better aligned if you write them as:
 
-On this SoC a local read does not seem to be enough. A read of the etm1
-registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
-wakes up. With CPU0 offline it never returns. CPU1 powered down does no
-harm to a read done on CPU0.
+#define gic_data_rdist()		(this_cpu_ptr(gic_data.rdists.rdist))
+#define gic_data_rdist_rd_base()	(gic_data_rdist()->rd_base)
+#define gic_data_rdist_sgi_base()	(gic_data_rdist_rd_base() + SZ_64K)
 
-So here the access depends on the power of CPU0, whatever CPU the ETM
-belongs to. I asked Frank and Peng about it in the notes of the patch.
+#define gic_data_rdist_cpu(c)		(per_cpu_ptr(gic_data.rdists.rdist, c))
+#define gic_data_rdist_rd_base_cpu(c)	(gic_data_rdist_cpu(c)->rd_base)
+#define gic_data_rdist_sgi_base_cpu(c)	(gic_data_rdist_rd_base_cpu(c) + SZ_64K)
 
->
-> > > Just disable coresight on this
-> > > platform or don't do power management. Looks like both are mutually
-> > > exclusive features on this platform(either because of h/w or f/w limi=
-tations)
-> >
-> > It's common to enable both CoreSight and CPU PM.
-> >
->
-> Understood, I was referring only this platform.
->
-> > The ETMv4 driver already reads the ETM registers on the local CPUs.
-> > CoreSight also has callbacks to save and restore context across CPU
-> > suspend and resume.
-> >
->
-> Agreed.
->
-> > I think we can keep both features enabled if the AMBA bus driver
-> > also reads the ID on the associated CPU.
-> >
->
-> Ideally, it should be just power domain needs to be turned on to read
-> those registers.
+>  
+>  /* Our default, arbitrary priority value. Linux only uses one anyway. */
+>  #define DEFAULT_PMR_VALUE	0xf0
+> @@ -1388,6 +1393,16 @@ static void gic_ipi_send_mask(struct irq_data *d, const struct cpumask *mask)
+>  	 */
+>  	dsb(ishst);
+>  
+> +	if (static_branch_unlikely(&gic_fujitsu_030003_erratum)) {
+> +		for_each_cpu(cpu, mask) {
+> +			void __iomem *base = gic_data_rdist_sgi_base_cpu(cpu);
+> +
+> +			writel_relaxed(BIT(d->hwirq), base + GICR_ISPENDR0);
+> +		}
+> +
+> +		return;
+> +	}
+> +
+>  	for_each_cpu(cpu, mask) {
+>  		u64 cluster_id = MPIDR_TO_SGI_CLUSTER_ID(gic_cpu_to_affinity(cpu));
+>  		u16 tlist;
+> @@ -1874,6 +1889,18 @@ static bool gic_enable_quirk_rk3399(void *data)
+>  	return false;
+>  }
+>  
+> +#ifdef CONFIG_ARM64
+> +static bool gic_enable_quirk_fujitsu_030003(void *data)
+> +{
+> +	if (read_cpuid_implementor() != ARM_CPU_IMP_FUJITSU ||
+> +	    read_cpuid_part_number() != FUJITSU_CPU_PART_MONAKA)
+> +		return false;
+> +
+> +	static_branch_enable(&gic_fujitsu_030003_erratum);
+> +	return true;
+> +}
+> +#endif
+> +
+>  static bool rd_set_non_coherent(void *data)
+>  {
+>  	struct gic_chip_data *d = data;
+> @@ -1954,6 +1981,14 @@ static const struct gic_quirk gic_quirks[] = {
+>  		.mask	= 0xff000fff,
+>  		.init	= gic_enable_quirk_rk3399,
+>  	},
+> +#ifdef CONFIG_ARM64
+> +	{
+> +		.desc	= "GICv3: FUJITSU-MONAKA Erratum E#030003",
+> +		.iidr	= 0x0403043b,
+> +		.mask	= 0xffffffff,
+> +		.init	= gic_enable_quirk_fujitsu_030003,
+> +	},
+> +#endif
+>  	{
+>  	}
+>  };
 
-That matches what I see. The ETM nodes of imx8mp.dtsi have no
-power-domains property today.
+Otherwise this looks good,
 
-Thanks and regards,
-Dario
-> We can't may AMBA peripheral ID register reads CPU
-> specific, that may need some new binding. As Suzuki points out, the cpu
-> property doesn't explicitly call this out today and (re)using that may
-> cause issues as it was never intended for that and we may break
-> compatibility if we try to use it now.
->
-> --
-> Regards,
-> Sudeep
+Reviewed-by: Zenghui Yu <zenghui.yu@linux.dev>
 
-
-
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+Thanks,
+Zenghui
 
