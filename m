@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573EB612BBA2
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9E1606B851
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Y6g9pHl;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PnthSN31
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rDLXW0Vo;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=WnbAAZMhu+wOPtvOTJO3Xav2SLoem55vW9CEn1Dbqaw=; b=3Y6g9pHluY5BQr
-	z7pG2D4hf5OSMmA7wK2xX5OOF0eNr7LGmkedNziVWETwKPkkDZs1w1VWH3xeFXcABtV1zddQmE3Ke
-	ilC5FDkVplCWecSZiBgpxyd9uPp60dMjPEdDjJdm0BMcODsF5b56SgbtdMZcnQzpcpYqbABtREjl9
-	I2rnkMa0PKP7/QHhnLys1ttqvCCJaH+LfQIp5ymter+xDhipQi1rLezS2iuwGJzYa2icJSkDWE1lL
-	Be4RAbkFwkaQwD+gJSL5IhhVppyG0rYGWaHv8RPOnwjubKDIt5oeTtxNrK0nKwVhiYzTbsKVPH8lw
-	op8KrSf2x2oZ6KXhkMug==;
+	List-Owner; bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=; b=rDLXW0Vo5c/ssP
+	Xm5ty4bc9tv5zhYKH/t3INoyIcjxq4SSCxsBVxXpHExdB0AB07qbdDA9I7cBZBKaOEHQau4qXQasP
+	JETPqJ5yT6VJ5Giv/QG/KzqfVVB3XNutcfq4shqe35rt+2b7HkCy551m7zFyhsMzb568yonzZu/rU
+	Hj7G4KM59nMhUyeuHuK/K8KCApSb4q1gYwC5kApR9JNHNIaHOWxUmj8Iz70Ut6/pSpqnHrZ4AZogs
+	0E/gpXb/clcj9CupFKY9qLW1UQcg/qlRQURKtJm0JP1p1OtrU8zEztWaaoVDnbECwaqEMnnJqPuM+
+	CrDKIarpYd3yPmMW+GPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhIn-00000008kqR-0iqm;
-	Mon, 21 Dec 2026 17:36:01 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfhJp-00000008l8d-0z8z;
+	Mon, 21 Dec 2026 17:37:05 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhIm-00000008kq6-0Ij0
+	id 1xfhJo-00000008l8H-1Ih5
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:36:00 +0000
+	Mon, 21 Dec 2026 17:37:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 572F862527;
-	Mon, 21 Dec 2026 17:35:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 387821F000E7;
-	Mon, 21 Dec 2026 17:35:58 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E0D8A45625;
+	Mon, 21 Dec 2026 17:37:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88611F000E4;
+	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874559;
-	bh=WnbAAZMhu+wOPtvOTJO3Xav2SLoem55vW9CEn1Dbqaw=;
+	s=k20260515; t=1797874623;
+	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PnthSN31RlaJZS/4yapBRmXGviWwCPkkNqYB2ryHG2he+qX8XMrJQ9UVTFMZ2CbyA
-	 lG/P1oy6Gqob4vXIwtOx0u1ioxNh+Hz4jyw+8hYEJ0YuoHvHX6radMkn29mDhB6ywx
-	 gAFJcHsR/0jZGaNqO4qyNWxxCp0LczxFt3cAs6YBQm/MfnhYRnFqf6xoMdL6ZGzjbQ
-	 qeE/mJJFiw/T5iGPnLz+0wzuuILtSP6bcs32hn/8+ROOcl5yEaNooANuxOlYY61A49
-	 o6mkhR17ZrGttLASOqK9PL1AsHL9NInvTdU7UoGwU7GxbEbbWz55vztYGB/Mqmn7w5
-	 NE/hb2XLNf8sA==
+	b=X23sPE6E4WPfKPRYO3b/aZzqqz2RD/8zCLbYu2aHR8YYh2+vMXB5W/ZFmldOgn20Z
+	 vcP287JrTvymTqbDp/t2Q+PCSDicqJqbpC94HPtm8UHxwc6UU7j8443gKo0kwqvq56
+	 opM5fi7CfB8OBMkNS8x/WUAWu8xxvEkoWxgAdpeb9ZggYXV8wmxfQByZWoJ/qjeClL
+	 oL0FoAOK+vNDH05KNa0/ZAGKVHmuEq3oK5I0V8ugQIEQjqKXwfMaMZbQaLOU9CnKrP
+	 isUrh/jz5bWQvVkHSmTzlLzoCX4aFty003NI9OzBgO9Kx9Karh3glKIyUjC1OFOoiJ
+	 9Rt1ht4vFqCag==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sudeep Holla <sudeep.holla@kernel.org>,
+Cc: Linus Torvalds <torvalds@linux-foundation.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sudeep.holla@arm.com,
+	linux@armlinux.org.uk,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] firmware: arm_scmi: Set generated device fwnode with platform helpers
-Date: Mon, 21 Dec 2026 12:00:50 -0500
-Message-ID: <20261221171316.1184659-735-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ARM: signal: check the FDPIC function descriptor address
+Date: Mon, 21 Dec 2026 12:01:25 -0500
+Message-ID: <20261221171316.1184659-770-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,324 +82,283 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sudeep Holla <sudeep.holla@kernel.org>
+From: Linus Torvalds <torvalds@linux-foundation.org>
 
-[ Upstream commit 146af926951d5ce25d8c7e352f071de56aecc021 ]
+[ Upstream commit 0a4e3e979b5ecb2460ab8eb8f4f8aba3590a4043 ]
 
-The SCMI transport probe helper creates a platform device for the SCMI
-core. device_set_of_node_from_dev() propagates the supplier's OF node,
-but leaves generated devices for non-DT transports without a firmware
-node.
+When a task has FDPIC_FUNCPTRS in its personality, setup_return() treats
+the signal handler as a pointer to a function descriptor and reads the
+entry point and GOT pointer from it with __get_user().  Nothing checks
+that pointer: it is whatever the task passed to sigaction(), and any
+task can set FDPIC_FUNCPTRS with personality(2).  BINFMT_ELF_FDPIC is
+not limited to !MMU on ARM.
 
-Use platform_device_set_of_node_from_dev() for devicetree suppliers so
-the shared OF node is referenced and marked as reused. For all other
-suppliers, use platform_device_set_fwnode() so ACPI and other firmware
-nodes are propagated with a reference that platform_device_release()
-can balance.
+On most configurations this is harmless only by accident.  With
+CPU_SPECTRE (ARMv7) __get_user() is get_user().  With CPU_USE_DOMAINS
+(ARMv5 and older) it uses the unprivileged ldrt, but that only stops at
+kernel memory when software PAN has put the kernel domain in client
+mode; with ARM_PAN=n the kernel domain stays in manager mode, where
+permissions are not checked.  So on an ARMv6-only MMU kernel, or an
+ARMv5 or older one without ARM_PAN, it reads two words of kernel memory
+that end up in the task's PC and r9.
 
-Link: https://patch.msgid.link/20260915-acpi_scmi_pcc-v5-1-298579e9f359@kernel.org
-Signed-off-by: Sudeep Holla <sudeep.holla@kernel.org>
+Use get_user(), which checks the address.  This goes back to commit
+5c16595353e0 ("ARM: signal handling support for FDPIC_FUNCPTRS
+functions").
+
+Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `146af926951d` to the checked-out Linux v7.3.6 tree.** Its
-existing SCMI Device Tree transports take an OF-node reference when they
-create the `arm-scmi` platform device. Platform teardown releases
-`dev.fwnode`, but the SCMI probe populated only `dev.of_node`. With
-`CONFIG_OF_DYNAMIC=y`, that leaves one reference outstanding each time
-the generated device is released. The candidate fixes that imbalance on
-its own and applies cleanly. [SCMI probe](/home/sasha/linux-
-cve/drivers/firmware/arm_scmi/common.h:674) · [OF-node
-assignment](/home/sasha/linux-cve/drivers/base/core.c:5354) · [Platform
-release](/home/sasha/linux-cve/drivers/base/platform.c:597)
+# Should "ARM: signal: check the FDPIC function descriptor address" go
+to stable 7.3.y?
 
-### Phase 1 — Commit message
+Yes, for 7.3.y (v7.3.6). The patch is a two-line, clearly correct fix
+for a kernel memory read that any unprivileged user can trigger on some
+ARM MMU kernels. It applies cleanly to this tree.
 
-| Step | Record: |
-|---|---|
-| 1.1 | Subsystem `firmware: arm_scmi`. Action verb `Set`. The stated
-intent is to assign the transport’s firmware node to the generated SCMI
-core device using platform-device helpers. |
-| 1.2 | The complete upstream message has two trailers. `Signed-off-by:
-Sudeep Holla <sudeep.holla@kernel.org>` and `Link:` pointing to the [v5
-submission](https://patch.msgid.link/20260915-acpi_scmi_pcc-v5-1-
-298579e9f359@kernel.org). |
-| 1.3 | The author describes a missing firmware node on non-DT
-transports and explains how ownership should balance at release. The
-message gives no affected version, crash trace, reproducer, or observed
-user symptom. |
-| 1.4 | The change also fixes a DT reference leak that the message does
-not name explicitly. The old helper already took the OF reference and
-marked the node reused. The consequential change on this checkout is
-making that reference visible to platform teardown. |
+## Phase 1: Commit message forensics
+- **1.1 Subject.**
+  - Record: subsystem `ARM: signal:`, verb "check", adds the missing
+    address check on the FDPIC function descriptor pointer.
+- **1.2 Tags.**
+  - Record: only Linus Torvalds' Signed-off-by. There is no Reported-by,
+    Tested-by, Reviewed-by, Link or Cc: stable.
+  - The body names the origin commit in prose: 5c16595353e0 ("ARM:
+    signal handling support for FDPIC_FUNCPTRS functions").
+- **1.3 Body.**
+  - Record: the bug is that `setup_return()` reads the entry point and
+    GOT pointer of an FDPIC function descriptor with `__get_user()`. The
+    descriptor address is whatever the task passed to `sigaction()`, and
+    the task sets `FDPIC_FUNCPTRS` itself with `personality(2)`.
+  - The symptom is that two words of kernel memory land in the task's PC
+    and r9. This happens on ARMv6-only MMU kernels, and on ARMv5 and
+    older without ARM_PAN.
+- **1.4 Hidden fix?**
+  - Record: not hidden. The message spells out an information-leak
+    mechanism. The commit came in through Linus's "__{get,put}_user()
+    removal" branch, but this patch is the one in that branch that fixes
+    an actual bug.
 
-### Phase 2 — Diff and ownership
+## Phase 2: Diff analysis
+- **2.1 Scope.**
+  - Record: `arch/arm/kernel/signal.c`, +2/−2, one function
+    (`setup_return()`). Surgical, single file.
+- **2.2 Before and after.**
+  - Record: before, two unchecked `__get_user()` reads from a user-
+    supplied pointer. After, `get_user()`, which also checks the address
+    against the `TASK_SIZE - 1` limit through `__get_user_check`.
+  - Kernel addresses now fail with -EFAULT. `setup_return()` then
+    returns 1 and the signal frame setup fails, which is the same path
+    used for any bad user address.
+- **2.3 Bug type.**
+  - Record: memory safety / security. A missing user-address range check
+    allows an arbitrary read of kernel memory.
+- **2.4 Quality.**
+  - Record: obviously correct. The only changes are the range check and
+    a `might_fault()`. The surrounding code already does `__put_user()`
+    to the user stack, so it runs where faults are allowed.
+  - Where the bug is absent, nothing changes: on !MMU `get_user` is
+    `__get_user`, and with CPU_SPECTRE `__get_user` is already
+    `get_user`. Regression risk is close to zero.
 
-| Step | Record: |
-|---|---|
-| 2.1 | One file, `drivers/firmware/arm_scmi/common.h`, with four
-insertions and one deletion in one hunk. It changes the
-`__tag##_probe()` generated by `DEFINE_SCMI_TRANSPORT_DRIVER`. |
-| 2.2 | Previously, every generated device used
-`device_set_of_node_from_dev()`. The new DT branch calls
-`platform_device_set_of_node_from_dev()`, which performs the same OF get
-and reuse marking, then stores the corresponding handle in `dev.fwnode`.
-The non-DT branch passes `dev_fwnode(dev)` to
-`platform_device_set_fwnode()`. Assignment occurs after allocation and
-before adding platform data or registering the device. |
-| 2.3 | This is a reference-counting bug. The old DT path takes one
-reference. The platform release path puts the raw `dev.fwnode`, which is
-NULL on a freshly allocated device assigned through the old helper. With
-the new helper, the put reaches `of_fwnode_put()` and then
-`of_node_put()`. [Platform helpers](/home/sasha/linux-
-cve/drivers/base/platform.c:732) · [OF firmware-node
-operations](/home/sasha/linux-cve/drivers/of/property.c:1045) |
-| 2.4 | The fix uses the ownership API documented for
-`platform_device_alloc()`. It preserves the DT reuse flag and the
-existing cleanup paths. Regression risk is low. The non-DT branch
-received a host-side ownership check, but hardware behavior was not
-tested locally. |
+## Phase 3: Git history
+- **3.1 Blame.**
+  - Record: lines 333–337 come from 5c16595353e0 (Nicolas Pitre, 2017),
+    first released in v4.15-rc1. The bug is in every tree from v4.15 on,
+    this one included.
+- **3.2 Origin commit.**
+  - Record: 5c16595353e0 added FDPIC signal handling with the unchecked
+    reads. It is an ancestor of HEAD.
+- **3.3 File history.**
+  - Record: mainline has one later signal.c commit, 600740a41fb51 ("stop
+    using __put_user() for the signal frame"). It is a cleanup that this
+    fix does not depend on.
+  - The local file has no FDPIC changes since 2017, and there are no
+    reverts or follow-up fixes in origin/master.
+- **3.4 Author.**
+  - Record: Linus Torvalds. The patch belongs to his tree-wide
+    `__get_user`/`__put_user` removal branch, merged as 22a78a25438d2.
+- **3.5 Dependencies.**
+  - Record: none. `get_user()` is defined in the same `asm/uaccess.h`
+    the file already uses, and `git apply --check` passes on v7.3.6.
 
-### Phase 3 — Git history
+## Phase 4: Mailing list
+- **4.1 / 4.2 Original thread and reviewers.**
+  - Record: `b4 dig -c 0a4e3e979b5ec` failed because lore returned
+    server errors on all three match methods.
+  - A lei search by subject found no posting. A lei search for patches
+    touching `arch/arm/kernel/signal.c` since 2026-10-01 found five
+    unrelated patches and not this one.
+  - Linus appears to have committed it directly, without list review. I
+    found no NAKs or stable nominations.
+- **4.3 Bug report.**
+  - Record: none. The bug was found by code inspection during the
+    `__get_user` audit.
+- **4.4 Series.**
+  - Record: part of the removal branch, but the patch stands alone. The
+    sibling commits are conversions in other architectures and drivers.
+- **4.5 Stable discussion.**
+  - Record: UNVERIFIED. Lore search was unreliable; no prior stable
+    request found.
 
-| Step | Record: |
-|---|---|
-| 3.1 | Blame identifies `8b76a8c95930` as introducing the SCMI
-assignment, first present in v6.12. The DT leak began with
-`7b5b51b2b05c`, which changed platform release from
-`of_node_put(dev.of_node)` to `fwnode_handle_put(dev.fwnode)`. Ancestry
-places that change between v7.2 and v7.3-rc1 and confirms it is in this
-checkout. |
-| 3.2 | The candidate has no `Fixes:` trailer to follow. Inspecting the
-actual release-path diff independently identifies `7b5b51b2b05c`. The
-later `7d80509ff0da` retained the raw-fwnode put for OF devices. |
-| 3.3 | Recent header changes include transport-instance handles,
-supplier management, and teardown lookup. The candidate is patch 1 of 9.
-Its DT fix stands alone. |
-| 3.4 | `MAINTAINERS` names Sudeep Holla as SCMI maintainer. His path-
-limited history includes fixes for transport teardown, OF-node
-ownership, and mailbox error unwinding. [SCMI maintainer
-entry](/home/sasha/linux-cve/MAINTAINERS:26611) |
-| 3.5 | The local tree contains both helper introductions,
-`5b84ef0b029e` and `8877c06885ce`, and the required release semantics.
-The later ACPI matching and PCC transport commits are unnecessary for
-the DT fix. |
+## Phase 5: Code semantics
+- **5.1 Functions.**
+  - Record: `setup_return()`.
+- **5.2 Callers.**
+  - Record: `setup_frame()` (line 463) and `setup_rt_frame()` (line
+    485), which run on every signal delivery to user space.
+- **5.3 Where the values go.**
+  - Record: `regs->ARM_pc = handler; regs->ARM_r9 = handler_fdpic_GOT;`
+    (lines 438–440). This confirms that the two words read end up in
+    user-visible registers.
+- **5.4 Reachability.**
+  - Record: reachable by an unprivileged user.
+    `personality(FDPIC_FUNCPTRS)` goes through `kernel/exec_domain.c`
+    and calls `set_personality` with no privilege check. The task then
+    calls `sigaction(sig, handler = <kernel address>)` and raises the
+    signal, and `setup_return` reads the kernel words.
+  - I did not test how the task then sees the values. By reasoning, they
+    show up as the faulting PC in the resulting SIGSEGV, or in r9 and
+    the ucontext.
+- **5.5 Similar patterns.**
+  - Record: the same branch converted other `__get_user` uses tree-wide.
+    On the other FDPIC architectures (m68k, riscv, sh, xtensa), Kconfig
+    allows FDPIC only with !MMU, so ARM is the only MMU case.
 
-### Phase 4 — Mailing-list evidence
+## Phase 6: Local tree
+- **6.1 Is the buggy code here?**
+  - Record: yes, line by line identical to the mainline pre-image at
+    `arch/arm/kernel/signal.c:335-336`.
+- **6.2 Backport difficulty.**
+  - Record: applies cleanly (`git apply --check` OK).
+- **6.3 Related fixes already here?**
+  - Record: none.
 
-| Step | Record: |
-|---|---|
-| 4.1 | `b4 dig` matched v5 patch 1/9 by patch ID. It found series
-revisions v1 through v5. During v3 review, Jonathan Cameron questioned
-combining two node setters. Sudeep Holla identified the ownership
-problem, and Bartosz Golaszewski confirmed the platform helper’s
-reference-counting contract. V4 adopted the helpers. The v5 changelog
-concerns protocol enumeration elsewhere in the series. I found no
-outstanding objection to patch 1 in the retrieved v5 thread. [V3 review]
-(https://lore.kernel.org/all/20260824095121.00001b9c@oss.qualcomm.com/)
-· [Helper discussion](https://lore.kernel.org/all/20260902-tireless-
-steadfast-mongoose-cccac7@sudeepholla/) · [V5 cover letter](https://lore
-.kernel.org/all/20260915-acpi_scmi_pcc-v5-0-298579e9f359@kernel.org/) |
-| 4.2 | `b4 dig -w` listed Holla, SCMI reviewer Cristian Marussi,
-Cameron, Breno Leitao, the Arm SCMI and Linux ARM lists, and Meta’s
-kernel team. Cameron’s review is visible in the thread. The candidate
-carries no formal review or test trailer. |
-| 4.3 | The `Link:` leads to the patch submission. No separate user
-report, affected-user count, or hardware reproduction of the DT leak was
-verified. |
-| 4.4 | Later patches add ACPI matching, convert SCMI core paths to
-generic firmware nodes, and introduce the PCC transport. The checked-out
-tree has four transport source files and no PCC driver. The ACPI feature
-series supplies no prerequisite for this backport. [Series overview](htt
-ps://lore.kernel.org/all/20260915-acpi_scmi_pcc-v5-0-
-298579e9f359@kernel.org/) |
-| 4.5 | I found no stable nomination in the retrieved discussion.
-Dedicated stable-archive queries returned access or server errors, and a
-separate web search returned no results. A separate stable-list
-discussion remains unverified. |
+## Phase 7: Subsystem
+- **7.1 Criticality.**
+  - Record: ARM architecture signal delivery, a core path for affected
+    configurations. In practice the exposure is limited to specific
+    platform configs.
+- **7.2 Activity.**
+  - Record: the file has been stable for years, so the bug has been
+    present since v4.15.
 
-### Phase 5 — Call paths
+## Phase 8: Impact and risk
+- **8.1 Who is affected.**
+  - Record: 32-bit ARM MMU kernels with `BINFMT_ELF_FDPIC=y` in one of
+    two cases:
+    - CPU_V6/V6K-only builds, with no CPU_SPECTRE. With no
+      CPU_USE_DOMAINS, `TUSER()` is a plain `ldr`.
+    - ARMv3–v5 builds (CPU_USE_DOMAINS, so `ldrt`) with ARM_PAN=n.
+  - ARMv7 kernels are not affected, since CPU_V7 selects CPU_SPECTRE.
+  - Kconfig only defaults FDPIC to y when !BINFMT_ELF, and no in-tree
+    `arch/arm/configs` defconfig enables it. The population is small and
+    embedded.
+- **8.2 Trigger.**
+  - Record: deterministic and trivially triggered by an unprivileged
+    local user once the config is present.
+- **8.3 Severity.**
+  - Record: arbitrary read of kernel memory, two words per signal,
+    repeatable. This defeats KASLR and could leak secrets.
+  - Reads from MMIO mappings could also have side effects (unverified).
+  - Severity HIGH: a security info leak.
+- **8.4 Risk and benefit.**
+  - Record: benefit is high for affected users. Risk is very low: a two-
+    token change that is a no-op wherever the bug cannot occur.
 
-| Step | Record: |
-|---|---|
-| 5.1 | The sole changed function is the macro-generated transport
-probe. The SCMI core’s own `scmi_probe()` is a separate function. |
-| 5.2 | Four local drivers instantiate the macro, generating
-`scmi_mailbox_probe`, `scmi_smc_probe`, `scmi_optee_probe`, and
-`scmi_virtio_probe`. Each is a platform-driver probe callback. |
-| 5.3 | The probe allocates the child, assigns its node, adds transport
-data, and registers it. Failure in data attachment or registration calls
-`platform_device_put()`. Successful setup registers a managed action
-that calls `platform_device_unregister()` on teardown. Both paths
-eventually use the platform release callback. [Probe and managed
-cleanup](/home/sasha/linux-cve/drivers/firmware/arm_scmi/common.h:640) |
-| 5.4 | A matching DT transport reaches this code during driver binding.
-The local RK3562 description, for example, declares `arm,scmi-smc`,
-which the SMC transport matches. Administrative unbind/rebind can repeat
-the lifecycle. The driver-core bind controls have mode `0200`. No
-unprivileged trigger was verified. [RK3562 SCMI node](/home/sasha/linux-
-cve/arch/arm64/boot/dts/rockchip/rk3562.dtsi:209) · [SMC match
-table](/home/sasha/linux-
-cve/drivers/firmware/arm_scmi/transports/smc.c:301) · [Bind
-controls](/home/sasha/linux-cve/drivers/base/bus.c:235) |
-| 5.5 | Other generated platform devices already use
-`platform_device_set_of_node_from_dev()`, including ChipIdea USB and the
-RZ/G2L USB PHY reset driver. Within SCMI, protocol devices have a
-separate ownership path and release callback. [ChipIdea
-example](/home/sasha/linux-cve/drivers/usb/chipidea/core.c:882) · [SCMI
-protocol-device release](/home/sasha/linux-
-cve/drivers/firmware/arm_scmi/bus.c:401) |
+## Phase 9: Synthesis
+**For:**
+- A real security bug: unprivileged kernel memory read.
+- Present since v4.15 and present in this tree.
+- Two-line, obviously correct fix by Linus, with a precise root-cause
+  explanation.
+- Applies cleanly with no dependencies and has not been reverted in
+  mainline.
 
-### Phase 6 — Local applicability
+**Against:**
+- Narrow config population (FDPIC=y on ARMv6 or pre-v6 MMU kernels).
+- No visible list review; lore was unreachable through b4.
+- Not explicitly tagged for stable. That is expected for candidates and
+  does not count against it.
 
-| Step | Record: |
-|---|---|
-| 6.1 | `git describe HEAD` returned `v7.3.6`, and the Makefile
-independently reported `7.3.6`. HEAD is `1a0388846138`. Both the old
-SCMI call and the affected platform release implementation are present.
-|
-| 6.2 | `git apply --check --verbose` passed on the original upstream
-diff. The local header and the candidate’s parent have the identical
-blob `a5492dd90b417`. No backport adjustment is needed. |
-| 6.3 | `659705f5eb37`, despite its similar subject, fixes references on
-SCMI protocol devices in `bus.c` and `driver.c`. It does not repair the
-generated platform device. Local source and path-limited history show no
-equivalent fix for this assignment. |
+**Stable rules:**
+1. Obviously correct: PASS. It swaps in the checked accessor from the
+   same header; there is no Tested-by, but it is in mainline since the
+   v7.4 merge window.
+2. Real bug: PASS. I traced the unchecked kernel read from the Kconfig
+   and macro definitions.
+3. Important: PASS. It is an unprivileged information leak.
+4. Small: PASS, +2/−2.
+5. No new features: PASS.
+6. Applies here: PASS, clean apply on v7.3.6.
 
-### Phase 7 — Subsystem context
+**Exception category:** none needed; this is a security fix.
 
-| Step | Record: |
-|---|---|
-| 7.1 | **IMPORTANT.** The affected subsystem is Arm SCMI firmware
-transport. The shared probe serves four transports, and the effect is
-confined to systems using that path. |
-| 7.2 | The latest 20 local SCMI commits include fixes for device
-lifetime, receiver setup, registration rollback, and teardown races. The
-specific release regression is dated independently by the platform-core
-history in phase 3. |
-
-### Phase 8 — Impact and risk
-
-| Step | Record: |
-|---|---|
-| 8.1 | The verified impact is on DT-backed SCMI transports with
-`CONFIG_OF_DYNAMIC=y`, where `of_node_get()` and `of_node_put()` operate
-on a real reference count. With dynamic OF disabled, those operations
-are stubs. [OF reference-count configuration](/home/sasha/linux-
-cve/include/linux/of.h:127) |
-| 8.2 | The imbalance occurs when a generated child is released after
-node assignment, either during probe error unwinding or ordinary
-transport teardown. It is deterministic and tied to the device
-lifecycle. |
-| 8.3 | **MEDIUM.** One reference remains per released child. An
-outstanding reference can pin a dynamically allocated node. The OF
-overlay teardown code explicitly diagnoses excess references on removed
-overlay nodes. I verified the diagnostic in source, but did not observe
-it on an SCMI system. No crash, corruption, or security impact was
-established. [Dynamic OF-node release](/home/sasha/linux-
-cve/drivers/of/dynamic.c:344) · [Overlay reference
-check](/home/sasha/linux-cve/drivers/of/dynamic.c:532) |
-| 8.4 | **Moderate benefit, low regression risk.** The patch restores
-balanced teardown for existing hardware with a one-hunk change. It adds
-no locking or public API and requires no companion patches. |
-
-### Phase 9 — Stable decision
-
-**9.1 Record:** The evidence for backporting is the identifiable v7.3
-regression, a reachable teardown path, a demonstrated reference
-imbalance, existing platform helpers, and an exact patch fit. The
-limiting evidence is severity and testing scope. The leak occurs at
-device release, hardware incidence is unquantified, and the focused
-tests did not exercise a running SCMI system.
-
-**9.2 Record:**
-
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Source inspection and a focused
-host test verified reference balance and DT reuse marking. The patched
-mailbox transport also passed two syntax checks. Hardware validation
-remains unverified. |
-| Fixes a real bug | PASS | The local acquire and release paths use
-different fields. The candidate makes them refer to the same node. |
-| Important issue | PASS | A repeatable kernel resource leak can prevent
-dynamic-node reclamation. Severity is medium. |
-| Small and contained | PASS | One hunk, one SCMI header, four
-insertions and one deletion. |
-| No new feature or API | PASS | The candidate uses existing helpers.
-The PCC driver and ACPI matching changes are separate commits. |
-| Applies to the local tree | PASS | Identical preimage and successful
-`git apply --check`. |
-
-**9.3 Record:** No exception category is needed. This qualifies as a
-resource-lifetime fix.
-
-**9.4 Record:** Backport the upstream commit by itself to v7.3.6.
-
-### Verification
-
-- **Phase 1.** Read the complete upstream commit, author, subject, body,
-  and trailers with `git show`. Verified the candidate is reachable from
-  the local upstream `origin/master` ref.
-- **Phase 2.** Compared the parent and candidate diff and line counts.
-  Read allocation, assignment, generic fwnode lookup, and release
-  implementations. Confirmed generic lookup can derive the OF handle
-  while platform release reads the raw field.
-- **Phase 3.** Ran line-limited blame on SCMI and platform core,
-  inspected the introducing diffs, and checked release-tag and HEAD
-  ancestry with `git merge-base --is-ancestor`. Searched file history,
-  author history, and `MAINTAINERS`.
-- **Phase 4.** Ran `b4 dig`, `b4 dig -a`, and `b4 dig -w`. Read the
-  archived v3–v5 threads with `b4 mbox` and searched earlier threads for
-  testing evidence. Direct web fetches failed, but b4 recovered the
-  patch and review. The stable-list-specific search remained
-  inconclusive.
-- **Phase 5.** Semcode was unavailable. Used `git grep`, `rg`, and
-  source inspection to trace the four callbacks, match tables, a board
-  DTS, error unwinding, managed unregister, platform release, sysfs
-  permissions, and sibling helper users.
-- **Phase 6.** Checked `git describe HEAD`, Makefile version fields,
-  file blob IDs, transport inventory, related fixes, and the unmodified
-  diff with `git apply --check`. The initial sandbox mount failed
-  because `/tmp` had exhausted its inodes. The checkout checks succeeded
-  on retry.
-- **Phase 7.** Examined the latest 20 path-limited SCMI commits and the
-  subsystem maintainer entry.
-- **Phase 8.** Checked OF reference-count configuration, kobject
-  get/put, dynamic-node reclamation, and the overlay diagnostic. A
-  temporary host test exercised the candidate’s assignment and the local
-  setter and release function bodies with modeled low-level reference
-  operations. DT, a counted generic fwnode, and NULL all passed.
-- **Phase 9.** Checked the local stable rules. GCC syntax-checked the
-  patched mailbox transport against local headers with OF disabled and
-  with OF plus dynamic OF enabled. These were focused checks. A full
-  kernel build, hardware teardown test, and field incidence remain
-  unverified. [Stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+## Verification
+- [Phase 1] `git show 0a4e3e979b5ec`: upstream commit by Linus Torvalds,
+  committed 2026-10-20; `describe --contains` gives pm-7.4-rc1-2~…, so
+  it is in the v7.4 merge window. Only tag is his Signed-off-by.
+- [Phase 2] Diff: two `__get_user` calls become `get_user` in
+  `setup_return()`, +2/−2.
+- [Phase 2] `arch/arm/include/asm/uaccess.h`: `get_user` calls
+  `__get_user_check` with limit `TASK_SIZE-1`. `__get_user` is
+  `get_user` under CPU_SPECTRE (line 267); otherwise it is
+  `__get_user_err` with `TUSER()` and no range check (line 279). On
+  !MMU, `get_user` is `__get_user` (line 253).
+- [Phase 2] `asm/domain.h`: `TUSER` is `ldrt` only with CPU_USE_DOMAINS,
+  plain `ldr` otherwise.
+- [Phase 3] `git blame`: lines 333–337 come from 5c16595353e0 (2017),
+  first in v4.15-rc1, and are an ancestor of HEAD.
+- [Phase 3] `git log 0a4e3e979b5ec..origin/master --
+  arch/arm/kernel/signal.c`: only 600740a41fb51, a cleanup. No revert or
+  Fixes: references to this commit.
+- [Phase 3] Merge 22a78a25438d2 message read: this commit is part of the
+  `__{get,put}_user()` removal branch, which describes the unchecked
+  accessors as insecure.
+- [Phase 4] `b4 dig -c`: lore returned server errors and found no match.
+  lei subject search: no thread. lei `dfn:arch/arm/kernel/signal.c`
+  since 2026-10-01: five unrelated patches.
+- [Phase 5] Callers: `setup_frame` (signal.c:463) and `setup_rt_frame`
+  (signal.c:485). The handler and GOT values are assigned to
+  `ARM_pc`/`ARM_r9` at lines 438–440.
+- [Phase 5] `kernel/exec_domain.c`: `personality()` has no privilege
+  check. `FDPIC_FUNCPTRS` is 0x0080000 in the uapi `personality.h`.
+- [Phase 6] `git describe HEAD`: v7.3.6. Local code matches the pre-
+  image, and `git apply --check` passes.
+- [Phase 8] `fs/Kconfig.binfmt`: `BINFMT_ELF_FDPIC` depends on `ARM ||
+  (... && !MMU)` and defaults to y only if !BINFMT_ELF.
+  `arch/arm/mm/Kconfig`: CPU_V7 selects CPU_SPECTRE; CPU_32v3/v4/v4T/v5
+  select CPU_USE_DOMAINS. No `arch/arm/configs` defconfig enables FDPIC.
+- UNVERIFIED: how the leaked words reach user space (SIGSEGV PC, r9,
+  ucontext) was reasoned out, not run on hardware. I did not compile the
+  patched file for ARM; the change uses a macro already defined in the
+  included header.
+- UNVERIFIED: any stable-list discussion, because the lore search was
+  unreliable.
 
 **YES**
 
- drivers/firmware/arm_scmi/common.h | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ arch/arm/kernel/signal.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/firmware/arm_scmi/common.h b/drivers/firmware/arm_scmi/common.h
-index a5492dd90b417..d717d5df1463c 100644
---- a/drivers/firmware/arm_scmi/common.h
-+++ b/drivers/firmware/arm_scmi/common.h
-@@ -671,7 +671,10 @@ static int __tag##_probe(struct platform_device *pdev)			       \
- 		goto err_mem;						       \
- 	}								       \
- 									       \
--	device_set_of_node_from_dev(&spdev->dev, dev);			       \
-+	if (dev_of_node(dev))						       \
-+		platform_device_set_of_node_from_dev(spdev, dev);	       \
-+	else								       \
-+		platform_device_set_fwnode(spdev, dev_fwnode(dev));	       \
- 									       \
- 	strans.supplier = supplier;					       \
- 	memcpy(&strans.desc, &(__desc), sizeof(strans.desc));		       \
+diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
+index 7be9188d83d98..d5d15b9ec4ab0 100644
+--- a/arch/arm/kernel/signal.c
++++ b/arch/arm/kernel/signal.c
+@@ -332,8 +332,8 @@ setup_return(struct pt_regs *regs, struct ksignal *ksig,
+ 	if (fdpic) {
+ 		unsigned long __user *fdpic_func_desc =
+ 					(unsigned long __user *)handler;
+-		if (__get_user(handler, &fdpic_func_desc[0]) ||
+-		    __get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
++		if (get_user(handler, &fdpic_func_desc[0]) ||
++		    get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
+ 			return 1;
+ 	}
+ 
 -- 
 2.53.0
 
