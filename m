@@ -2,123 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6C0E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2597606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:43:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sbBFetAj;
-	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=dcVIYU3a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B0yWUGFR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=; b=sbBFetAjSZpGa6
-	5nXDmklgnM8V0RzgGXX2cmhvnNt2uNmUMej3sme78Qy9REkdmF6HHa7Wldm4SAq+F5D9qD6og1BoX
-	B2cOuGjeMqIaUHmPw7h+D6WOKKlZdXLZSJJV+oL0hSh/SsD7jnG+YecU+976B8HFLWA9MKRa9tYBz
-	MkrjNK7b4rJz4qu6c5nFCV36vtmR8SV8dOd8JKMCxFBAEJ3eJCRxQnpy1vKp5jcX0+3bxS9GHjEHY
-	yLAAHmvfJcnfbC04VO1odkEEAfs39e+mP6sQTXtA4q77hcgKsmEJCCen19aoyvwhI45sI8G6ZaDxT
-	r72uroMiV2pFdsmFS/bA==;
+	List-Owner; bh=Da6w58gg3yyQ0Pq0WUyPqWhVrbCbyDmCgeqs2+SpHTE=; b=B0yWUGFRtvmcRq
+	twU//W180s0n/IKMbiW9Ij08sBfnL3JHP2vb2bLoxLSnnPB2JZpvvGlUQbeSadJtzFoB6fEmxYfMx
+	g9J6/LW3BVB/wKAxuDQh7gaaUIERp5tkHKEyPzHaQtRcFltEQ+bnTE2bdukWYSRLwl7zQimDypjTP
+	+HU2UE8Y5euXXRhBpRz5HolyDo2SQClAjl0UQpIPiCLPZ/SonuIqaP5V4boa7wV5hnRXGAUr3KJZ3
+	zA3Q6aE6gYi4OzYTXtFJH44FYftwa6mwX9dmMVkFdxm9Y5vcPecCb+drcm0ks3qcxFP6XWUxW+wgb
+	SvuFuP3HhiziYOUN87lA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgQV-00000008ZyV-0ELR;
-	Mon, 21 Dec 2026 16:39:55 +0000
-Received: from mail-yx1-xb12b.google.com ([2607:f8b0:4864:20::b12b])
+	id 1xfgU6-00000008aKH-2NHT;
+	Mon, 21 Dec 2026 16:43:38 +0000
+Received: from mail-wm1-f44.google.com ([209.85.128.44])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgQR-00000008ZxJ-3QVU
+	id 1xfgU4-00000008aJJ-0uOK
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 16:39:53 +0000
-Received: by mail-yx1-xb12b.google.com with SMTP id 956f58d0204a3-681ed1a6cf0so1190283d50.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:39:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797871190; cv=none;
-        d=google.com; s=arc-20260327;
-        b=S8iAkYHEUErMi/oe1PQUeyZJBAw1RUfcTzEyRcZF0mT1vNQ9Baf/js/ktRY/UV0AXe
-         wHwAOKZXfDEWwenw0yccbKNfHkDMgEu/46m8Rtl0EIujcgz36Du0ncpEiJQ1SjU0Wb8K
-         tB1aY0qmVX6RZX/UIqz4jT5/e71R1zI54yjyWLvruE5qjbcE3Csd5stkSK907KX8NF2L
-         CGkcJ3jyGWszRR2FtZfG3IA6gWgSZEV2X+ImP6ADbVBQP2uIonIhz8Up/iFcZ8Wpqjd7
-         wk8LxeaFwGJVVskbH3rYZjl31z+H/LaAMcxYCIkMxCfWC3eaUiJBIvd+UqBau4sS/OuK
-         Nzlw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-        fh=Hds0JaZ78TxWjtgdVEkMG9Miu11RvygZQLtUrLEFswA=;
-        b=k7B8l2gcIR61+Y/j1seny7o0rLyH5E4U+7KLN1IMN4y0y8Z81HK5EJaGZwCF3CzP5W
-         m0ae3L0DsyG13CAQIfEXjeWavUdNoOM4Q9H/j0oQKAyBDRmLzEgkvbqDZbnrYMzBWtnr
-         fBYvcXpy6rRIa+aqmYwPvxsJ+XzJBpJnmWVivPEW2K8w2T2OPy06mYgdEEx0F5Xrkiph
-         U1ar5nout6FDglXi3KEyXgF96awkRq5WM+6u1xydFKxqGhIaZGA+e+a9sGZmwNEayjfA
-         itLGNOS1Y0T21z/+sLZdBpvnl7pM2D8IiQsulQYS+RgLMxkBeBX+q4+xpeVYdZwrkKl0
-         tGmQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amarulasolutions.com; s=google; t=1797871190; x=1798475990; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-        b=dcVIYU3aUUM8tqqZBSqgWhfK653PYSH2y2ac5Lgoxbl6+vQlUDAIkUmittpn+6dwvW
-         EoDLSy4VKPM/xunWbZ9IIfHb+gAo/+qpxriaFhII4NlskseuOyhdE+4vMdRG7lMO7bhi
-         Cf27akAinhYY3d/Tq9wwBoCKvFgI8+OxFdpvs=
+	Mon, 21 Dec 2026 16:43:37 +0000
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso11928585e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:43:35 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871190; x=1798475990;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797871414; x=1798476214;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=e1nzZ+i2IcgB1TanvtASmUyjp7NfEknOFmTlXJtQEK8=;
-        b=oGSsx8yZNywo+k45RQLwM8UKtonGflkDfROAJfHDh4/Ttov0szeKytU5vuuCFBbe1/
-         pvcKBIOM6hsbvMYUCe80N0pzx5eUcEFxSaADFWjNG1rDxgb+wAaWxhlu92ctMd67i327
-         dZeXqv7askpT4Ij+NBebuILJmjDuTp0t5BrmQN1sKx3PaZ+nlZBTpV1Wz+lN9ZLKc80W
-         1kGeDGsGUG8iqumyf5OSlQft4jgQDFMDsjf+cpoXWUamqHo1S+E4GlUBL6S+hXigthZG
-         2L2PnsMP0CZ1GhD92OUNewGYg0puh/jRYD/15xV3OjE5lsQ3Lk2O4klDhQq+/KapJ6tp
-         NsgA==
-X-Forwarded-Encrypted: i=1; AL+hErFnt1qPyOprSnncZQBKfb6OHsponTNkjUvz3ug2UTiMth0ZzPstNSJoE1BgPzaUnaHKkip5gEdgl7O/gUIK40mZ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFxOJVFiMQ/iXhNnzdqjoIv5RsSxjdHc2YqSG71TtLP9U4SDwQJ
-	murm7YYWzZJQuicvbAw/pFBFh1W/Drg4RnILUBvLgh0YanrSZv4ZJbhXNT/1ipxQaI8P7X38Ncb
-	gEe/OnKDJTxAIeHIHLySLLCPPdsIqqNPHIg+/ozahCwGvmi+z5tSXriUXRA==
-X-Gm-Gg: AZFdTZfJARaIjUtUUs0qO2eg4RocSVQwbK9B8t3vnJoDDsM2qUXyEjZiEYVidVSa2lB
-	Xza7YldKdtClYHbdgWoBroEmq3os4MOF/RyFT65/STQQf7rtf2t2RTneRF9igTng7VC/IevhGA/
-	ZpF39rlgLWv4sxQ03ie/NNtN8m5GbAbv20H3jp2aVffp7a1R9vvhc5Q7kMWDJudcp3pIQgUCjnG
-	H/07b3JGdzcAv6TSRQtn8xgNhYnFXzUewzVA67Zingndq1Nk4qrqKKKQLAVVkCc8NaXAwYGvJOw
-	jj/ETjKzpVkuv+YmDfcl8nHY9YFKM2RqOOLHSXvS4fT/3SvgDSKBy/nlpJ6DqoYXoxNGDyL8FZH
-	gNsmJb5SNCpv6Ir3JXrNns+3q/1/gTeQ+2nXcgUVdDoqbl1xKCx3Rl+RTKNesZaMzjuxOuvtEM1
-	vR2LJ/cGLQZFf7Wg==
-X-Received: by 2002:a05:690e:4396:b0:680:b23c:6eae with SMTP id
- 956f58d0204a3-681da78997cmr1037481d50.68.1797871190398; Mon, 21 Dec 2026
- 08:39:50 -0800 (PST)
+        bh=Da6w58gg3yyQ0Pq0WUyPqWhVrbCbyDmCgeqs2+SpHTE=;
+        b=ooRZZJV27uxdvoTJfJqEVZo1BJ2szBbWgK7iP1tkJAval0w4EKFXmNxxPNq8a0Mmyj
+         llVpOjcAWdbNdkjQLvmid6t3chq1YK2lnIsRrfVdYjOxiBvD3NbArYqUJ8dqjMca6e+2
+         U3VX5A/PkpjfPRBw0H9yoszHZMEq6QOSzXVaDlcLBfCW+/u2FbDYRMNTgT0fbOMG/zB4
+         WJoKP2l6pfUwRzMK2uPh6vHFs+rPrC1oiEkHH6/alBSDh6KIXZ/8PSkMZmQy+xJItvfI
+         nPYZTglKMnz36B2O3OYFRccZeZ3l5LKLrsV1Jk59Qi5ZB84qNSKPvFaVqHZEzaLTZXrm
+         +cLg==
+X-Forwarded-Encrypted: i=1; AL+hErE+oki6F0PjaDXXSl/bO0mANV2fuPrAI7emO4Vwmeu6Bz5SEOtItcvUpxYRYJSRVMPG12I5JiH0RIJ0+kD3Flbf@lists.infradead.org
+X-Gm-Message-State: AB4q+uGYXmBOujne+p+NXR6B0/N9+8x9g9oMosW+6T7NPmzxYSahszgz
+	mrIoZ+aDeCJs4A/4lQAYJbWyQahxmvcuk1LvSr7P6Qbpvw5lITj3AUJO
+X-Gm-Gg: AZFdTZeZV9bX8cCONduC61iJppcC7lF3BcglbZlbsNTfFWmVtQ8x+XGffeXBKD2Xxer
+	tgD9F7z2wsPcVUEnfw3qvpFdW9U75EnyNyZH1XZvbjJWTjo31XS84eM87sdzHHP2jilL1hXCT0E
+	q/YyAGNFqAtHuDdIRhVAjWGx2wP1GsEHz+xGTcBmZ+wb09qxCFrblBCHZsZDGUiPHadI4ta6lQ1
+	1F/1McM/RBXMpftVZCMkfFBiapdHeRa26Nz/Hcuf7vUxchdKnho7itHRUSPp3cI4ny290EzWPIR
+	YcFACHEJOUDom5L0TrchIEk72TT6Jkk9v3kcLy7f2QhJPMlCDXPHc1doJBZiKybZPvBHsEuIRWR
+	Q5C4ViJYMI8FjBBHxA2AqlMEcqE+2H/P+0z38KWiJs7c/wLH2f8JMYjyS9ZvpPN5HL/RHVxHS3r
+	JggXPN1akAPDmOVF7D8Tlq39QJeP5XJuXiBvMRG1j1XoE97w1XzP9ojBwCvJYNp5wXJ+uvM3iLC
+	EKG/RF8ZprHDagfq3EqpHyYA1+rfxYW8XySJa6cWylf4wilk+JCejlCLNU2wLH1srf5/xlG7EdX
+	Lok7aIzw5+LRojXCFHOp47q9uEj7h7/Aprk1Z1NQp8h8QFQeDRyGb9MgF7vGD75H3X5kmgn7wLn
+	Tv1Qoai00fWtWGuKbVqcnwjAk1c/lOZwIxhf61W0zDYxB9w==
+X-Received: by 2002:a05:600d:13:b0:4bd:ca55:7187 with SMTP id 5b1f17b1804b1-4bdca557379mr33516425e9.5.1797871413922;
+        Mon, 21 Dec 2026 08:43:33 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2a5171sm268177705e9.2.2026.12.21.08.43.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 08:43:33 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Jerome Brunet <jbrunet@baylibre.com>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH 0/5] mmc: meson-gx: HS400 on the T7
+Date: Mon, 21 Dec 2026 16:43:30 +0000
+Message-ID: <20261221164330.335061-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <1jik0n3j4o.fsf@starbuckisacylon.baylibre.com>
+References: <20261215224031.292008-1-tanure@linux.com> <1jik0n3j4o.fsf@starbuckisacylon.baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com> <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com> <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
- <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com> <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
-In-Reply-To: <20261221-dragon-of-splendid-renovation-dee2d8@sudeepholla>
-From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Date: Mon, 21 Dec 2026 17:39:39 +0100
-X-Gm-Features: Aa3M54p5Mht9gzLUKu8cWFKCNBZBDHz97KFlijMhsKmPNTxeNRR5xSJPWfBlLEw
-Message-ID: <CABGWkvo9TmHUO2q14eioNNaMWGcjzJR8xdLhZ95hezX-WwVOWg@mail.gmail.com>
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org, 
-	regressions@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thorsten Leemhuis <regressions@leemhuis.info>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>, linux-pm@vger.kernel.org, 
-	Mike Leach <mike.leach@arm.com>, Christian Loehle <christian.loehle@arm.com>, 
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>, 
-	Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org, 
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_083951_886374_1F2C1B65 
-X-CRM114-Status: GOOD (  34.42  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_084336_269565_7FE73756 
+X-CRM114-Status: GOOD (  24.51  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,104 +98,81 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sudeep,
+Hi Jerome,
 
-On Mon, Dec 21, 2026 at 5:33=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
-rg> wrote:
->
-> On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
-> > Hi Sudeep,
-> >
-> > On Mon, Dec 21, 2026 at 3:00=E2=80=AFPM Sudeep Holla <sudeep.holla@kern=
-el.org> wrote:
-> > >
-> > > On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
-> > > > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
-> > > >
-> > > > [...]
-> > > >
-> > > > > > The change below uses a CPU hotplug callback to read the ID on =
-that
-> > > > > > CPU, either at device registration or when the CPU comes online=
-.
-> > > > > > Could you confirm if it can fix the issue?
-> > > > > >
-> > > > >
-> > > > > Well that is still not complete solution as we may need to take c=
-are of
-> > > > > the same in CPU suspend/resume path ?
-> > > >
-> > > > If the CPU is already online, cpuhp_state_add_instance() runs the
-> > > > callback on that CPU. If the CPU is idle, it has to wake up to read
-> > > > the ID. So I don't see how the local read could race with CPU
-> > > > suspend or resume. Am I missing anything?
-> > > >
-> > >
-> > > OK, if it is always local read, then it should be fine. I was thinkin=
-g if
-> > > there is any sysfs entry that can be force read on any CPUs.
-> >
-> > On this SoC a local read does not seem to be enough. A read of the etm1
-> > registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
-> > wakes up. With CPU0 offline it never returns. CPU1 powered down does no
-> > harm to a read done on CPU0.
-> >
-> > So here the access depends on the power of CPU0, whatever CPU the ETM
-> > belongs to. I asked Frank and Peng about it in the notes of the patch.
-> >
->
-> It is clear from the DT, the cpus can independently enter cpu-pd-wait,
-> but if CPU1 is running and shares some power-domain with CPU0, then the
-> platform firmware is expected to keep it on even if CPU0 enters deeper
-> idle state where that shared power domain is powered off. The platform
-> firmware will retain CPU0 at shallower state though the requested state
-> is deeper. This sounds like a platform firmware bug and it just seem to
-> be showing up now but I still wonder how this hasn't happened before the
-> commit that moves idle driver initialisation early.
+On 20/12/26 18:24, Jerome Brunet wrote:
+> A setting as close to the edge as what you propose here can cause
+> occasional write or command errors in the field.
 
-The commit changed the order at boot. The AMBA bus reads the IDs of
-the ETMs in pl330_driver_init. With initcall_debug:
+You are right, it is too close to the edge. On the T7 it is the upper
+edge, and the default phases do not work there at all.
 
-  v7.3       pl330_driver_init 0.837 s, psci_idle_init 1.092 s
-  v7.4-rc2   psci_idle_init 0.609 s, pl330_driver_init 0.972 s
+Ulf, Neil, please do not apply patches 2 to 5. Patch 5 enables HS400 in
+the VIM4 DT, so it must wait for a driver that writes correctly on the
+T7. Patch 1 does not depend on the rest and is still good to apply.
 
-On v7.3 the IDs are read before the idle driver starts, so CPU0 cannot
-be in cpu-pd-wait yet. On v7.4 they are read after it.
+> Can you try the default phases at divider 2, without the
+> tx_delay override, on the VIM4? A sweep of tx_delay against core phase
+> would also tell us a lot. The sweep must separate data-write failures
+> from CMD-response failures, because tx_delay moves both.
 
-The problem is not new. On v7.3, once the system is up and CPU0 is in
-cpu-pd-wait, the same read from CPU1 blocks.
+Setup: one Khadas VIM4, HS400 at 200 MHz (800 MHz / 2), tx phase 0. At
+each point I first look for a CMD input delay where CMD13 works. Then I
+send up to 64 single block writes (CMD24, no retry) to the boot1
+partition, and read every block back at the driver settings.
 
-About the firmware, I tried a TF-A that does the whole power down
-sequence of core 0 except the final power cut in the PGC. With it the
-read from CPU1 works. So it is the power cut of core 0 that blocks the
-access.
+One column is 2 steps of tx_delay, from 0 to 62:
 
-Thanks and regards,
-Dario
+  core   0   DDDXXXXXXXDDDDDDDDDDDDDMMDDDDDDD
+  core  90   DDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDD
+  core 180   DDDDDDDDDDDDMMMDDDDDDDDDDDDDDDDD
+  core 270   DDDXXXXXXXDDDDDDDDDDDDDMMDDDDDDD
 
->
-> --
-> Regards,
-> Sudeep
+  X  all writes are good
+  D  CMD13 is good, but some or all data writes fail with a CRC error,
+     and the readback shows wrong data in those blocks
+  M  CMD13 fails or is not stable at any CMD input delay
 
+So with the default phases (core 180, tx_delay 0), CMD13 works but every
+data write fails. No tx_delay fixes it.
 
+With core 0, I also ran 4 MiB writes with random data and compared them.
+tx_delay 6, 8, 12, 16 and 17 had no error. 18 fails sometimes, 5 most of
+the time, 3, 4 and 19 always. The middle is about 12, not 16.
 
---=20
-Dario Binacchi
-Senior Embedded Software Engineer
-M. +39 328 0625246
-dario.binacchi@amarulasolutions.com
-=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
-=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
-Amarula Solutions SRL
- Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
-info@amarulasolutions.com
-www.amarulasolutions.com
+The CMD failures move by about 21 steps between core 0 and core 180. If
+that is 1.25 ns, one step is about 60 ps on this board.
+
+> It would be great if you could test it on the VIM4.
+
+I took meson-gx-mmc.c from your branch (c041b02d49a9) and used it on
+next-20261215 with my other T7 patches:
+
+ - eMMC: HS400 comes up with core 180 and tx_delay 0, but writes fail. A
+   64 KiB write of random data gives an I/O error. On the same boot,
+   writes work after I change the clock register to core 0 and tx_delay
+   12 or 16.
+ - SD card, SDR104: reads work, but writes fail, so the root file system
+   does not mount. The same card works in SDR104 with the current driver.
+ - SD card, high speed at 50 MHz (no sd-uhs-* in the DT): it boots, but I
+   got 6 read I/O errors in one boot. I did not test the current driver
+   at this speed, so I cannot compare.
+
+So the T7 does not seem to place the data launch like the G12B does. I
+do not know why. This is only one board, one eMMC and one SD card.
+
+I will wait for your series before I send a v2 of patches 2 to 5. If you
+prefer, I can send one with core 0 and tx_delay 12. I can also run the
+same sweep at other dividers, or test a new version of your branch.
+Which one helps you more?
+
+Thanks,
+Lucas
 
