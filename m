@@ -2,129 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D92E606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:06:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44CAA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:18:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=A24gB5rD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KatYXP2p;
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=bCAxIYRC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=tNCxd6g7jG2e+P4zqFBTT18knwsAp0hB+e4xfVX9XeM=; b=A24gB5rDzsF9a8pbovmF09eWLR
-	kiRnJjEaLE/msDGPIDnkc0hy3JhDVXqSA+jqhiBVD+L9Av/wONzg++zrdlTxXFWPbQfBjMcawMyFc
-	BzeQ3OYISKzGj8xXIioPcXsd3MOlu6mb9zwmaZyLMsXRaCJETLl7nddReIqF37Bgkd2PaH60SegVp
-	BDiP5RvViQaO2fQcQMVNas0ocAGZQBoI8D3wC/nKez0eBj6DM4YE1TWjmvlZvm4GQhOtNaelMb+8y
-	MkwvoBgkcUu6WhVDSlybxly4spwcLnh8Fyef9i9TVrWG4Q+f6Ny136/RTXl9YViIZwpf6cCmsbOz2
-	rCZL4ymw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=AsHfB8/Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=; b=KatYXP2pNxbb+3
+	nx5VvornnTOEvYTl7pv9H8gHnDy9E2gqfYdUZybqTjhPlQgVNSOP+d0U/7fFz57lQr9TmtNLt5xbx
+	xhmbrJoSITk5EREX/qI3HWiv0zsi7oAbfWcmeDM8dgS6a0jGcF0/dTQ9dKoCjKLhODBLhGjC4uESS
+	soxkS/Q+M46TiFNOOg4jUWXGLOlePAvQQ2KkqBav2DNmF8Je+vSfcZSYwwA1OlqOxBHXa7USz7C4P
+	IfaAUXrtt/Xuysy6kfrTjKuY8Fb3GhbvdhJG+y3GWmgAJ8pgvembYEqV8p8IvzpPLLIkjArEJGeJ3
+	QwVWbkh9onOYrr8eMgWg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXTo-00000007Jl6-1OeM;
-	Mon, 21 Dec 2026 07:06:44 +0000
-Received: from exmail3.compal.com ([59.120.207.196] helo=tpecef22.compal.com)
+	id 1xfXfD-00000007KGe-1VMu;
+	Mon, 21 Dec 2026 07:18:31 +0000
+Received: from mx0a-001b2d01.pphosted.com ([148.163.156.1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXTj-00000007JhU-3sak;
-	Mon, 21 Dec 2026 07:06:43 +0000
-X-UUID: 09a4d2ccfd0d11f1a87c2323a98e90a4-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.20,REQID:dc8b6c68-0af8-4656-9d52-c2d30c4ed6ca,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:291e20b,CLOUDID:8b63ff37-dbef-4705-a730-6bd30eefe97c,B
-	ulkID:nil,BulkQuantity:0,SF:81|82|83|102|110|111|160|836|865|888|898,TC:-5
-	,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:
-	nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,AR
-	C:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 09a4d2ccfd0d11f1a87c2323a98e90a4-20261221
-Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef22.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1775735184; Mon, 21 Dec 2026 15:06:26 +0800
-X-UUID: 05f6e9b2fd0d11f1ac5ad32317dbfffb-20261221
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.15,REQID:c41f4843-4953-4075-bae1-1df35951821b,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:e276073,CLOUDID:a52da51f-1352-46f9-81ca-163eabc89a46,B
-	ulkID:nil,BulkQuantity:0,Recheck:0,SF:81|82|83|102|110|111|160|836|865|888
-	|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bu
-	lk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:
-	0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 05f6e9b2fd0d11f1ac5ad32317dbfffb-20261221
-Received: from sdbmbx12.tpe.compalcomm.com [(10.113.2.136)] by sdmg12.sdbg.compal.com
-	(envelope-from <jackbb_wu@compal.com>)
-	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES256-SHA 256/256)
-	with ESMTP id 199444034; Mon, 21 Dec 2026 15:06:20 +0800
-Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
- SDBMBX12.tpe.compalcomm.com (10.113.2.136) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA) id 15.2.2562.58;
- Mon, 21 Dec 2026 15:06:17 +0800
-Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
- SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
- 15.02.2562.058; Mon, 21 Dec 2026 15:06:17 +0800
-From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
-To: Loic Poulain <loic.poulain@oss.qualcomm.com>
-CC: Sergey Ryazanov <ryazanov.s.a@gmail.com>, Johannes Berg
-	<johannes@sipsolutions.net>, Andrew Lunn <andrew+netdev@lunn.ch>, "David S.
- Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>, Wen-Zhi Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh
-	<shi-wei.yeh@mediatek.com>, Minano Tseng <Minano.tseng@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
-	<angelogioacchino.delregno@collabora.com>, Simon Horman <horms@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
-	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
-	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
-	<linux-doc@vger.kernel.org>
-Subject: RE: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
-Thread-Topic: [PATCH net-next v15 5/6] net: wwan: t9xx: Add FSM thread
-Thread-Index: AQHdj1fXMRbGeR8rZEKFIg45kUcvwLdnEyVH
-Date: Mon, 21 Dec 2026 07:06:17 +0000
-Message-ID: <3c149736a33c4167a79f7075c0fdbac1@compal.com>
-References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
- <20261209-t9xx_driver_v1-v15-5-14d1ca382e75@compal.com>,<CAFEp6-0n2EZFjyZEqiZgXGNARJYdyNHKto0-y5aPRDPFsawG7A@mail.gmail.com>,<4e54025ee70546f39babd5004ef03f1c@compal.com>
-In-Reply-To: <4e54025ee70546f39babd5004ef03f1c@compal.com>
-Accept-Language: zh-TW, en-US
-Content-Language: zh-TW
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30394.003
-x-tm-as-result: No-10--13.234200-8.000000
-x-tmase-matchedrid: 8HRzLDxxDPAuv++HU7VXryRFbfQbCufdN0X64jGy2dbsEpKlvft9qq89
-	5HEdohSr6lROzfyovSMbbM6ONf13oP727BwjV4sgVkHd5sq6oNkLIdoQ6AS33WFHYdhaPYOmDPL
-	1VHsk9hVdU9cAoEitf6IXAKUUaKgeDJ6ugM/hXwufjg/zHzMGiePTw1BlnpaBy8NzRUdZOSjSew
-	qGDw3WYs3GzY8QjNix6XnLFbJ/PHTgjBvUBRDXdYWEan0Y08Ot7dPAJIBRcp2YPMW8thPISwvqx
-	MYbk0eHSbjsR81bIFuzIXJaYEOGYFD34UJ1p+WwfRH3rxZcvd9krVIXZHd52KhyOgJZ8qjDCklw
-	nVOPOZ4ZnN6pCtYeaSD9evC/Zw6xbsT0kBZNrmUMfiba6PAK2zoK7X1W2DKDIJ0acngMLQa+ta5
-	wRAKZOQObIzLs3GAWEgg3cwDHl/0/UxrOAvMRBXGDuy8y1qku3W6IHoa8uBASPBCwN1yGzYsAMg
-	/4cQi8il/Tr8kJxaVPCooUxW5iZcBpJIEXYOYheekVHv/u3nR6AbB6HD8Qeg==
-x-tm-as-user-approved-sender: No
-x-tm-as-user-blocked-sender: No
-x-tmase-result: 10--13.234200-8.000000
-x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30394.003
-x-tm-snts-smtp: 21EEE0375C641863B920B23CF02F09FE38A081198835D4053B82358C3250CAB12000:8
-Content-Type: text/plain; charset="big5"
-Content-Transfer-Encoding: base64
+	id 1xfXfA-00000007KGF-1SeX
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 07:18:29 +0000
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL50DxC508928;
+	Mon, 21 Dec 2026 07:17:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AsHfB8
+	/Nz4qu5CGUC+SWSGQbJpfnEV0ljzCYNmER9sc=; b=bCAxIYRC3hDk+Wex2+dv2U
+	p0hybo4rQrlnBYMjut7ZHGhsDLbFemaOt/uHpFs15CVWMxnj9cMVfomoraihc1xZ
+	A2VuIFRrcU2aMwYx+FldKgOHm7STAwOsx6exvzuWwYasWQcZJntXK8bJR6FQDiwB
+	GU7IEa5YR+CLBUCEPMvs/5q3Q5PCInfOv8tSPyP13Hmb13iH1zjnKPaBXbVFFYGL
+	QUxvBVpJzKl+mgP6qr/seQ8sSV6C9SX7rDLXe9wqplc5NrcaPfKx3f3yBFoe6Qfo
+	EtWlqEQuU4N0eTgLtXU+P2xhk2ZDMnQiZBfz++2Sb8P8evIgyS8a9G0+dtlbI/4g
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jnkusqg1n-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:17:54 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BL4aUBm1774443;
+	Mon, 21 Dec 2026 07:17:53 GMT
+Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jp6ffun5e-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Mon, 21 Dec 2026 07:17:53 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BL7Hq3I21365466
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Mon, 21 Dec 2026 07:17:52 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 44CF958054;
+	Mon, 21 Dec 2026 07:17:52 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id CCD495805C;
+	Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
+Received: from [9.111.40.169] (unknown [9.111.40.169])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Mon, 21 Dec 2026 07:17:41 +0000 (GMT)
+Message-ID: <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
+Date: Mon, 21 Dec 2026 08:17:40 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
+To: "Aneesh Kumar K.V (Arm)" <aneesh.kumar@kernel.org>,
+        linux-coco@lists.linux.dev, Alexander Gordeev <agordeev@linux.ibm.com>,
+        Vasily Gorbik <gor@linux.ibm.com>, Heiko Carstens <hca@linux.ibm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+        Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
+        Marc Zyngier <maz@kernel.org>,
+        Marek Szyprowski <m.szyprowski@samsung.com>,
+        Robin Murphy <robin.murphy@arm.com>,
+        Steven Price <steven.price@arm.com>,
+        Sumit Semwal <sumit.semwal@linaro.org>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Will Deacon <will@kernel.org>, "T.J. Mercier" <tjmercier@google.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Dave Hansen <dave.hansen@linux.intel.com>,
+        Kiryl Shutsemau <kas@kernel.org>,
+        Rick Edgecombe <rick.p.edgecombe@intel.com>,
+        Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+        Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+        Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+        Dexuan Cui <decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>,
+        Peter Zijlstra <peterz@infradead.org>,
+        Gerald Schaefer <gerald.schaefer@linux.ibm.com>, x86@kernel.org,
+        dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
+        linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
+        linux-media@vger.kernel.org, linux-mm@kvack.org,
+        kvmarm@lists.linux.dev, patches@lists.linux.dev
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-5-aneesh.kumar@kernel.org>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261216053807.127524-5-aneesh.kumar@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfX3rDygdsBX8Lf
+ h3uSWhVeJ50EVpCXYsOq7boA5KtMIVFg7o/4Cf41pzBVZFuHVrHGAAn8QbXVA2UQDCjykz1X2/L
+ NELTivOZrWugKH5y+RXzXr8STnTeshyK5cFIjJXFPBF+4FMWkjiNlWOnXxG/Exrdzt7rL7nF3xX
+ uJgPN25+SsbE5iAloDaaKDuvIPZmrBfdMaWsOClUF4wlbpDGKgSYcwlAaibix6TXQdEpKuG3TkU
+ HbxoVWihLp9tLLSJvIz9szcFYN5JSvxiZaAPY5/7lfjOvRh2oXoe+DWKbqNT5SBq2oVcF2cnFLS
+ FTb2JDn/JLUbwvzk/Sz0+Qzo2aOfj424f1/+tBZZPMMhajU1SGueH+O+GCuaIQ2K02KLAyto1x1
+ Yyd7mTXewKsoIEbLqze2E4pl607W2Nn0yJRo1rOEbhfqzXhgQxfIPeWMaWrxYDB96ye3kqCeckw
+ 4cLIhdDmvDPCvxnwkpA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAxOSBTYWx0ZWRfXx5RQP9jKd1ti
+ EkhHcLhTljlsYUqCzetAr8/C+YbdGAUH1EWOeE8QZl5YORjeIGy/YIZLB1eMGICWjLNMOdkEiVr
+ hdVgYngmcFeHLIh7c5EQyz3li210GeE=
+X-Authority-Analysis: v=2.4 cv=U6oHnuru c=1 sm=1 tr=0 ts=6b28d2a3 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=-MS5rGDHTTvJO9OTOZQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: iQdwN68UTl-dMj8fWcxLdw1BTyg5ifmd
+X-Proofpoint-GUID: U3BXwdVUyLQSgca6TqiKEzVTyqYK1MYN
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-21_02,2026-12-18_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 clxscore=1015 phishscore=0 adultscore=0
+ malwarescore=0 spamscore=0 suspectscore=0 impostorscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210019
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_230640_276578_2F39F46A 
-X-CRM114-Status: GOOD (  16.71  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261220_231828_398858_D5C40FD1 
+X-CRM114-Status: GOOD (  20.80  )
+X-Spam-Score: -2.6 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -135,46 +149,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gU2F0LCBEZWMgMTksIDIwMjYgYXQgOToyNSBBTSBXdS4gSmFja0JCIChHU00pIDxKYWNrQkJf
-V3VAY29tcGFsLmNvbT4gd3JvdGU6DQo+IEkgYXNzdW1lIEkgc2hvdWxkIGFkZHJlc3MgdGhpcyBp
-biBWMTYgYnkgbW92aW5nIGFsbCB0aGUgaW5mb3JtYXRpb24NCj4gaW50ZW5kZWQgZm9yIFNhc2hp
-a28gaW50byB0aGF0IHNlY3Rpb24gYW5kIGtlZXBpbmcgdGhlIGNvbW1pdCBtZXNzYWdlDQo+IGNv
-bmNpc2UuIElzIHRoYXQgY29ycmVjdD8NCg0KSGkgTG9pYywNCg0KVG8gbWFrZSB0aGlzIGNvbmNy
-ZXRlLCBoZXJlIGlzIHRoZSBzaG9ydGVuZWQgY29tbWl0IG1lc3NhZ2UgZm9yIHYxNjoNCg0KICBu
-ZXQ6IHd3YW46IHQ5eHg6IEFkZCBGU00gdGhyZWFkDQoNCiAgVGhlIEZTTSAoRmluaXRlLXN0YXRl
-IE1hY2hpbmUpIHRocmVhZCBzeW5jaHJvbml6ZXMgdGhlIGFjdGlvbnMgb2YgdGhlDQogIG90aGVy
-IG1vZHVsZXMuIEV2ZW50cyBmcm9tIHRoZSBkZXZpY2Ugb3IgdGhlIE9TIGFyZSBhcHBlbmRlZCB0
-byBhbg0KICBldmVudCBxdWV1ZSBhbmQgaGFuZGxlZCBvbmUgYXQgYSB0aW1lOyBhZnRlciBlYWNo
-IHN0YXRlIHRyYW5zaXRpb24gdGhlDQogIEZTTSBub3RpZmllcyB0aGUgbW9kdWxlcyB0aGF0IHJl
-Z2lzdGVyZWQgZm9yIGl0LiBUaGUgc3RhdGVzIGFyZSBPRkYsDQogIE9OLCBCT09UVVAgYW5kIFJF
-QURZLg0KDQogIFRoZSBGU00gYWxzbyBydW5zIHRoZSBIUzEvSFMyL0hTMyBydW50aW1lIGZlYXR1
-cmUgaGFuZHNoYWtlOiB3aGVuIHRoZQ0KICBkZXZpY2UgcmVwb3J0cyB0aGF0IGl0IGlzIHJlYWR5
-LCB0aGUgaG9zdCBvcGVucyB0aGUgY29udHJvbCBwb3J0LCBzZW5kcw0KICBIUzEgd2l0aCB0aGUg
-ZmVhdHVyZXMgaXQgc3VwcG9ydHMsIHBhcnNlcyB0aGUgSFMyIHJlcGx5IGFuZCBjb25maXJtcw0K
-ICB3aXRoIEhTMy4gTUQgYW5kIFNBUCBlYWNoIHJ1biB0aGlzIHNlcXVlbmNlLCBhbmQgdGhlIEZT
-TSBlbnRlcnMgUkVBRFkNCiAgb25jZSBib3RoIGFyZSBkb25lIChNRCBhbG9uZSBvbiBhbiBNRC1v
-bmx5IGRldmljZSkuDQoNCiAgVGhlIG90aGVyIG1vZHVsZXMgZm9sbG93IHRoZSBzdGF0ZSB0cmFu
-c2l0aW9uczoNCiAgIC0gdGhlIHRyYW5zcG9ydCBsYXllciBpcyBpbml0aWFsaXplZCBvbiBPTjsN
-CiAgIC0gQ0xETUEgaXMgYnJvdWdodCB1cCBvbiBCT09UVVAsIHdoaWNoIGFsbG9jYXRlcyBpdHMg
-RE1BIHBvb2xzIGFuZA0KICAgICB3b3JrcXVldWUgYW5kIHJlZ2lzdGVycyBpdHMgTVNJLVggaW50
-ZXJydXB0LCBhbmQgdG9ybiBkb3duIG9uIE9GRjsNCiAgIC0gdGhlIHBvcnQgbWFuYWdlciBlbmFi
-bGVzIHRoZSBjb250cm9sIHBvcnQgb2YgdGhlIHNpZGUgdGhhdCBpcw0KICAgICBoYW5kc2hha2lu
-ZyBvbiBCT09UVVAgYW5kIGRpc2FibGVzIGV2ZXJ5IHBvcnQgb24gT0ZGLg0KDQogIFJlZ2lzdGVy
-aW5nIHRoZSBDTERNQSBpbnRlcnJ1cHQgaXMgd2hhdCBtYWtlcyB0aGUgVFggYW5kIFJYIGNvbXBs
-ZXRpb24NCiAgcGF0aHMgb2YgdGhlIGVhcmxpZXIgcGF0Y2hlcyBydW4sIHNvIHRoaXMgcGF0Y2gg
-YWxzbyBhZGRzIHRoZSBpbnRlcnJ1cHQNCiAgaGFuZGxlciwgdGhlIHJlY292ZXJ5IGZyb20gYSBx
-dWV1ZSBlcnJvciBhbmQgdGhlIHF1aWVzY2Ugc3RlcCB0aGF0DQogIHRlYXJkb3duIG5lZWRzIGJl
-Zm9yZSB0aGUgcXVldWVzIGFyZSBmcmVlZC4NCg0KICBBIG1vZGVtIHRoYXQgcmVzZXRzIGJ5IGl0
-c2VsZiB3aGlsZSB0aGUgZHJpdmVyIGlzIGJvdW5kIGlzIG5vdCBoYW5kbGVkDQogIGJ5IHRoaXMg
-c2VyaWVzOiB0aGUgZGV2aWNlIGhhcyB0byBiZSByZWJvdW5kLg0KDQpUaGUgcmVtb3ZlZCBkZXRh
-aWxzIGFyZSBjb3ZlcmVkIGJ5IGNvZGUgY29tbWVudHMgb3IgbW92ZSBiZWxvdyB0aGUNCiItLS0i
-IGxpbmUuIElmIHRoaXMgaXMgT0ssIEkgd2lsbCBkbyB0aGUgc2FtZSBmb3IgdGhlIG90aGVyIHBh
-dGNoZXMuDQoNClRoYW5rcywNCkphY2s=
+Alexander, Heiko, Vasily,
+
+can you take this via the s390 tree standalone?
+Catalin is right that we should memset before sharing.
+Can you add
+
+Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
+Cc: stable@vger.kernel.org
+
+Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
+> The comment in share() warns that sharing operates on whole pages and
+> can expose unintended data to the hypervisor. Memory whose previous
+> contents must remain private therefore needs to be cleared before
+> uv_set_shared() makes it accessible to the host.
+> 
+> The common CoCo allocator masks __GFP_ZERO because a private-to-shared
+> transition may modify memory contents, and currently clears the
+> allocation after sharing. On s390, that ordering could expose previous
+> contents before the clear.
+> 
+> Clear the range in set_memory_decrypted() before calling
+> uv_set_shared(). This also establishes the zeroing guarantee that
+> subsequent patches will use to remove redundant caller-side clears.
+> 
+> Cc: Alexander Gordeev <agordeev@linux.ibm.com>
+> Cc: Gerald Schaefer <gerald.schaefer@linux.ibm.com>
+> Cc: Heiko Carstens <hca@linux.ibm.com>
+> Cc: Vasily Gorbik <gor@linux.ibm.com>
+> Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
+> Signed-off-by: Aneesh Kumar K.V (Arm) <aneesh.kumar@kernel.org>
+> ---
+>   arch/s390/mm/init.c | 7 +++++++
+>   1 file changed, 7 insertions(+)
+> 
+> diff --git a/arch/s390/mm/init.c b/arch/s390/mm/init.c
+> index be7e009e7b59..fdacd9380286 100644
+> --- a/arch/s390/mm/init.c
+> +++ b/arch/s390/mm/init.c
+> @@ -129,6 +129,13 @@ int set_memory_encrypted(unsigned long vaddr, int numpages)
+>   int set_memory_decrypted(unsigned long vaddr, int numpages)
+>   {
+>   	int i;
+> +
+> +	/*
+> +	 * uv_set_shared() exposes existing contents to the host; see the data
+> +	 * leakage warning in share() in asm/uv.h. Clear private data first.
+> +	 */
+> +	memset((void *)vaddr, 0, (size_t)numpages << PAGE_SHIFT);
+> +
+>   	/* make specified pages shared (swiotlb, dma_alloca) */
+>   	for (i = 0; i < numpages; ++i) {
+>   		uv_set_shared(virt_to_phys((void *)vaddr));
+
 
