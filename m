@@ -2,100 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C7A61395DA
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13CA660B5043
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bWgBmZgL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K9Svl8Lg;
+	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=NXvGcdOX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=; b=bWgBmZgLOOTTtb
-	JvouODQ/OvhVgWkGw6J55ao1gpogL7LbtJOyv4fHcaOFopljH8tj3DkHGqVTl07nncs6YUMFE/KO6
-	XQcNdq/00+om68XzpWAqeCu3NDdGwZDynzx+fQ3btiX5ZT8gnrF+imL5Nt9/XVql9+RFK2wEBKtBl
-	EJ0W4xDkApWbJf1MJyYKe/nOjoXZz6qr5cSOEod0dduzlBvTKOPsAYfXAdFU9hMeQudRqTLC33wxx
-	84LnrV4MF6ayCQ8F+eOrt+X2mCM4FKooMfRNP80Te0Bu1raOWt6QywUE6cAzeWR6lHb3GPw7YR92C
-	6AWHoCkwYTsSb5adPUvQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=RDB2He7zryhCspXCUBammUM82gMdmu/JcqDLAPunmVY=; b=K9Svl8LgSIwOhiIjz69EBvZw5k
+	9euv1cQ4OpfxLWnWW2cEPq+jyAtqHC31Qz/EDgDnVLJJvzijUN1HiW0FSE1PaORLSirTvU/k/CcWY
+	Apq7jPCV7miTrE1MWWBl90SznHYRbptfvHg2EQUHGr1szLAB5fcX0AJ2Twh6Bxtfz2dTtTZ9Q1+9a
+	KPtXU7lZQQdMk7LKwyaifU8qkbJVX0bZsENnyBkHM8ib6huFjkZNDjrqtDjpkyKWDuscjWWuco9EK
+	grZTeIuugPo5iG05RaLAjYaX7JejAX2x7gUROA2Kp3QSSsTAGM88P8Kag9Xm30mR01DTeOELbwDGY
+	3O0eenCQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhKI-00000008lHS-285S;
-	Mon, 21 Dec 2026 17:37:34 +0000
-Received: from mail-wr1-f53.google.com ([209.85.221.53])
+	id 1xfhKX-00000008lR2-3ag7;
+	Mon, 21 Dec 2026 17:37:49 +0000
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhKD-00000008lF4-2yf0
+	id 1xfhKQ-00000008lLX-1n9s
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:37:32 +0000
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso1320118f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 09:37:29 -0800 (PST)
+	Mon, 21 Dec 2026 17:37:44 +0000
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f72cbf9d45so254165ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 09:37:41 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1797874661; x=1798479461; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RDB2He7zryhCspXCUBammUM82gMdmu/JcqDLAPunmVY=;
+        b=NXvGcdOX8ribvAN1KJk6yRmacDIpcjMFffy/6LComQiYHFA7owJpFinCBJpi+nGXTv
+         fDyyH4VPty9RVoYVgpXO6blbcP6e4Ysx4dOchG3MGHBWNKDYWpCssk7Dk6Vpdtq8Apu/
+         kU9wFAGCefLlet9G7jZRRLQG96ntHZa6+cImggAP5sSALL13c2xZCK6H2X3Q9TIirulR
+         lqnxwiAVTdX/o+NOXKS5en+GSAcpR/xRmXz8KcP+uCc1WYsaamCuJykunum7wSinEmJQ
+         QvImhV5uxDCxIqTF4ZBIA0dgQ5Ap0ZC9y+VW0wfJ5OoYEEJNI1z5vlan06u8YywDK3Zh
+         zykQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797874648; x=1798479448;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=;
-        b=EE7eNEQ3znw3Tev6NS9GPXUoYXHt4m7tDT+btJTP44FbN7dpKBkASvOkufmmtm22TU
-         hfa0GkEbH6AO+DcPv55uqPAucFIRUmhomImwX8FBUdLIe0kFgW0h0c47CIvQU28A2o4O
-         OK6gM9awv2XNTnwygT3Cz3twki1Ns3hvvLfMSNzY6EYusia2g6nQs8tR5hf9HEb9vWHf
-         BiZDqjipt3wqZIwZyLnHx9zFMe47jvghAXC51KeFQs6MHU1Oh1txKtgRn90IwsVVW5Wa
-         tqHoc/ntceebtRHoUiR2ZwfevIYa/YLOmNHuzd+Tqb+Yz1dXVXR6Na7PbpH3gkIXUgO8
-         DYSg==
-X-Forwarded-Encrypted: i=1; AL+hErG0ddVNo+e5bnIHqWKxgCnUB4uDpfyPERhC7RnmUMf7NkUKWHO63jP3CkmnI9eOGo+z7Limk8JTWmbL8DX/yvlh@lists.infradead.org
-X-Gm-Message-State: AB4q+uGvE9OMfJoct9tTikV86+nidlS+18H681lYNvacQPhDlUCn4wPW
-	WHvyCzX291ddg8A+XbRlnD4qR9VVM741q/v8hx7RzfiqJv/lNO4xo2kb
-X-Gm-Gg: AZFdTZf+s209IQi3W1b+Ikv87psruZJm8y7LgtonogD0BCrsUjvXm+1f7tX/+JbLcqN
-	6gfLDA9fmRmrZqqmvTdR14XHD7zjuq2IRrgsXtdWBFJg+5uambQ2pMIJ+xOSBu0J9dt8wIwqGQ+
-	u8M23c2NK9MzOENSjpgEAG0cq5az30A/36cejGXA5eaA30ZrjvEMBVb9ckt7PxdfWkKyBGB2rja
-	MztJWvLi++zhOUzrlKNTewk9pS1dhWxEOnsR5hqMlnJvdeInhXR3/v6dLtOsPopYAgKHWfu96ye
-	+UrZmMSNOi4LZSxJAaP+1TDdyciusj43VcxPqo129X+4LjRm5DDYgsfziuYVkE/+efTvh3LrD4E
-	5/fFQ+jP4vuJYFmqyZQpkj5XYuDyRLkWwYP6KjTcrtbMraKnWkVoPpLppEDXjsWrfLd3VcWsRfT
-	pgt5S31chPvhdL2Ryb8msxG3gcvrBxmxX0JeBiTDsdSFSCpNNV5A7Ncf3gg/Ee9jVbQ0W4c/xyY
-	KWOAkunoCVKpO9a+VAjuKEPMle0O0rFoOZZRtQF0FtdtzQT9rREi39d+zRhWmF1kaorjIBl2OJ2
-	nGR23dD/yqkydso4fd3CI/R0DE5bG5OBVujK1oHdDUKbDYut4eh3VAgxsCBqJNkLKQB1P3M26Ww
-	O96cpurgMdkSt0X5Z0uLgjvARBmIEkVQ6W66LDiEuIXZRu75sliRmXn8BXa7lWds8WQE=
-X-Received: by 2002:adf:e00d:0:20b0:4ef:f30b:7d8a with SMTP id ffacd0b85a97d-4eff30b7fd9mr2671025f8f.44.1797874647519;
-        Mon, 21 Dec 2026 09:37:27 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15324sm18915545f8f.8.2026.12.21.09.37.26
+        d=1e100.net; s=20260707; t=1797874661; x=1798479461;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:mail-followup-to:message-id:subject:cc:to:from:date
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=RDB2He7zryhCspXCUBammUM82gMdmu/JcqDLAPunmVY=;
+        b=a7bSZI9RFFSOoxU0kbKQ8pT9hIiJ/Jqg/YBa8wyzjNLFy3Xm//JaE/PcwBvfySnckK
+         T5NBHRhQWoGUYB80738RVRj88q35OxHJHpvkDbTcsIEBhJwt6u6Wux5ECNKxvBAjvxGD
+         6aUbBXvZDlxJG6yHi5U3RhL8U+wI40ulYrojhENrgw7nAsBmG/xJ3CVvMEQY63aAi/u/
+         MTxkOO4sCzCjC4IZmcMZ3UZH4cwVvZqzrKnhdJQBG4Nrey61md/IVW4qniisrB2JWq1V
+         vgvTybeaiFgNUTPlLNFk+I6QvBaYgpCIS/1H1EH3v5SvsFbI0A9Wy5//b9C6RPZmtW5L
+         KtOg==
+X-Forwarded-Encrypted: i=1; AL+hErF1Ahpwl2VRQszBNyc4tKn1ciMhZhcK9ICyWPTdB/AbSmL1SRGxVCVIWgtF3fKB5O9dKkf5yB0wC/D3oluMiKwh@lists.infradead.org
+X-Gm-Message-State: AB4q+uHhRbnWieZOIpbLEq2z+nX3sn3xn+cTW7wCEovV/Eocs+/0AxL5
+	f27kY5CCxCPMPu4ujXiQ7CLiBKtGOcZDpwK3q6hJmEzgLtc6iRUdgzw3PQfqT8NG2rw=
+X-Gm-Gg: AZFdTZflZg9+K/0dXUtgkj1vOL7tK77jR+Dd42AThrZqrUXt5FTsx1kRGqSNnjH4j8l
+	55WoSfqFHBBXe9FiC7gaPPOss2znEgLdbQE1F7CsW6aDG8CluNBh+TKu//hBRBRXOY9KaoRmCwP
+	trXpOTDW4ZZ0oveoED9Ki6eJpr4pBGoSMRXFGZebg2FOIVCBj6T9sR1LlI1lNj6SRdgnyMMjguX
+	sSX36tMNZbjx/PdSn19ZpDuqfogrkpqmG08wBzjJJFbnRqDdwSTq0qJ407v8/SyBTv3OLb/PrrP
+	Rr/3JkbIQAobGXCC7rokunK/04A9uNmBRcRuxP5TdP1RZkhJFNYhTIk4dv3GpfdHqFBXEgXEMkI
+	glTanQF/6kWqa9CJyWXacjfRyHqHtlXEIlwlcTYyAQlA8IuKZuAWmVKdnqcwEaL/NjuVssp1sgq
+	wT7htR/SztMNWP+nVoBfsG+ncW0SafzHGVFs4616ZKhK7hv8aGtSBvZIf+TgZG18Koh/QIMPYis
+	hgQY0KlyqY1PAAnYHpGLUmaYDAH8oFKMpGiQeBjmPzkWrgO8Cuy+Yy+UmXWl6znJfwxEcT8BLZw
+	64N2mcqatiIZuh8ssGaz8e81vkiYw9NEa5VBFc4Pn2chESYAGH+PMQi8pi5o1fJF
+X-Received: by 2002:a17:902:f686:b0:2f7:5b24:36b7 with SMTP id d9443c01a7336-2f75b2436c4mr12072955ad.37.1797874660745;
+        Mon, 21 Dec 2026 09:37:40 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:56::])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f594cb6e6fsm48840565ad.30.2026.12.21.09.37.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 09:37:26 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Vinod Koul <vkoul@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Mathias Nyman <mathias.nyman@intel.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: Kevin Hilman <khilman@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-phy@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-usb@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 00/10] Add USB support for the Amlogic T7
-Date: Mon, 21 Dec 2026 17:37:24 +0000
-Message-ID: <20261221173724.340681-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <sashiko-outbox-266737@kernel.org>
-References: <20261213112510.961141-1-tanure@linux.com> <sashiko-outbox-266737@kernel.org>
+        Mon, 21 Dec 2026 09:37:40 -0800 (PST)
+Date: Mon, 21 Dec 2026 09:37:39 -0800
+From: Joe Damato <joe@dama.to>
+To: zzjas98@gmail.com
+Cc: Sunil Goutham <sgoutham@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH net] net: thunderx: Free the RBDR page cache array on
+ teardown
+Message-ID: <aylj41a+Q/DmSwJy@devvm20253.cco0.facebook.com>
+Mail-Followup-To: Joe Damato <joe@dama.to>, zzjas98@gmail.com,
+	Sunil Goutham <sgoutham@marvell.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261215-kbug-l3390-v1-1-b5ef623e80df@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-kbug-l3390-v1-1-b5ef623e80df@gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_093729_753783_71A0CA79 
-X-CRM114-Status: GOOD (  18.13  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261221_093742_508553_BB86D8AC 
+X-CRM114-Status: GOOD (  16.73  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,47 +113,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+On Tue, Dec 15, 2026 at 04:24:55PM -0600, Zijie Zhao via B4 Relay wrote:
+> From: Zijie Zhao <zzjas98@gmail.com>
+> 
+> nicvf_init_rbdr() allocates rbdr->pgcache each time the queue set is
+> enabled, but nicvf_free_rbdr() only drops the page references held in
+> it and never frees the array, so it leaks on every RBDR teardown. Free
+> it in nicvf_free_rbdr().
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 5836b4429777 ("net: thunderx: Support for page recycling")
+> Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+> ---
+> The fix and the changelog were drafted with AI assistance (Claude Code,
+> with a second review by OpenAI Codex), then reviewed by the submitter.
+> 
+> Testing:
+> - Compile-tested on x86_64 (allmodconfig, W=1):
+>   drivers/net/ethernet/cavium/thunder/nicvf_queues.o; no new warnings.
+> - checkpatch.pl --strict: no errors or warnings.
+> ---
+>  drivers/net/ethernet/cavium/thunder/nicvf_queues.c | 1 +
+>  1 file changed, 1 insertion(+)
 
-On 13/12/26 11:43, sashiko-bot@kernel.org wrote:
-> Sashiko has finished reviewing this 10-patch series:
+Looks like a real memory leak to me:
 
-I checked the 8 comments on a Khadas VIM4, with v3 on next-20261215. I do
-not plan a v4 for them.
-
-Patches 4 and 5, the controller restarts before the USB 2 PHY on resume:
-the order is as described, but it works on the board. In a suspend test
-with pm_test=platform the USB power domain was switched off, and the
-devices on the USB 2, USB 3 and USB-C ports came back. With runtime PM
-the domain was switched off too, and the on-board USB 2 hub was found
-again. I did not test system suspend with wakeup enabled.
-
-Patch 10, CLKID_SYS_PCIE_PHY: I restarted usb0 with this gate off. The
-USB 3 PHY init passes, and it returns an error if the PHY control
-registers do not answer. The port state is the same as with the gate on.
-No USB 3 device was connected in this test.
-
-Patch 2, exit and timeout paths: the next init holds the PHY in reset and
-sets the port registers again, so it does not depend on the old state.
-Unbind and bind of usb0 works.
-
-Patches 4 and 6, dr_mode: only the host role is supported, and the VIM4 is
-the only board that enables these controllers. This can change when device
-mode is added.
-
-Patch 9, missing Fixes tag: this one is right. The commit is 140f074c3127
-("clk: meson: t7: add support for the T7 SoC PLL clock"). I will add the
-tag if there is a v4, or it can be added when the patch is applied.
-
-Patch 9 is new in v3 and has no review yet. Jerome, could you take a look?
-
-Thanks,
-Lucas
+Reviewed-by: Joe Damato <joe@dama.to>
 
