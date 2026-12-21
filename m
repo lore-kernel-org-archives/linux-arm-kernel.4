@@ -2,63 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E1EA6085E2F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D26F360C6542
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1zWMg96t;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0/Lhvkh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HwrSORFw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oF0TRaV3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=; b=1zWMg96tpX8j2m
-	FltRhkTaqMPPjt6IE8KzpMNWCLLLIb468djs9jKJGyLcSM5vFc7VU7kIM0Z75um9k4VFj2azxsLzv
-	GHZR5iJFW3pTQwy9Aeb8yyR5sycKYKteyIwOIIudx24HRqIa8QS3O98/yXKDN4a4SkIA8Hv38Y7BT
-	nEgSfRlmCIE+k3mykvpWymbTj71JuaWx8BaUowTlsvabl7X6o1AWpgbkQrZ7oX7CgXiyKCEH7zkkF
-	Qdfc0Wl8jDtZ9WCjHLwr/LNFmfLQfiHvLn+22/S7KWNasU5xupZPvN3rp5B+AIG7SzjgNZRBTtFfk
-	bZbtFMXpjAl8czgdjgzQ==;
+	List-Owner; bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=; b=HwrSORFwVAc7hG
+	CRelX54NkGVurwuHoGjU510F1KTymRRH5wRYikKh50OHDRtxBuBkxJQUdYan130tNoZFS7sbCTCiu
+	UQcXDNLdLqis7poE/fVs0y2GldH5hS88iiBs1PCwfnf6D9rb5yz5mlzGORZ1T6zdv1BvZbz78Lpb/
+	Ho3s/wCFi7E0uQar9nkS5RxdkLTJKoejZ8+5UEzMxgqIYjRyC/pT4W30kvBpF3kjZibsmSfiGjZhZ
+	t7ye0Qg/j4zNgI74czad7ffr0CgUf6xhymf77zwaHBFGhCkfUp4Kfz9t8OQ/6IfBQ9wjIAubRANda
+	2solVgwQn2NF+RrPH98g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh7O-00000008h9g-1m6i;
-	Mon, 21 Dec 2026 17:24:14 +0000
+	id 1xfh7X-00000008hG0-3Pg2;
+	Mon, 21 Dec 2026 17:24:23 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh7N-00000008h8y-0zX2;
-	Mon, 21 Dec 2026 17:24:13 +0000
+	id 1xfh7V-00000008hEL-31zx;
+	Mon, 21 Dec 2026 17:24:21 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BE5B6440FB;
-	Mon, 21 Dec 2026 17:24:12 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4568D1F000DA;
-	Mon, 21 Dec 2026 17:24:11 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7756F4163E;
+	Mon, 21 Dec 2026 17:24:21 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08BA21F000DD;
+	Mon, 21 Dec 2026 17:24:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873852;
-	bh=5PqmRz4jfoj1riH3tInsnK3b5gmJmmUi/n+2zWc2Sis=;
+	s=k20260515; t=1797873861;
+	bh=v7zj/jQCs0iPoixFY7YCq+gcTR4bGPeQJeby0t9QQF4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=V0/LhvkhP/9uenp9jyoAYExYd9dNNEK8K2dCoP6wOei4FlV//jlB0vB82QVPSWLcn
-	 CMX98e9LWcXTIRyadcJP3pt5tbk+0xIUwkbjBJZapCMqH5CT9gHV0V+psx8e3GPb1R
-	 lZUv7/458sPekvQXPbSjevqVA4drPYXWY4tl1wTS3M4hdKuEksEJ4lA4/PDD9TV/QM
-	 MNSMNyw0gNyhNYlbmjIBUwJKW0yH5kuml1zFCXk7AejjXHo2zrx2cKmY274tV+aZI2
-	 jHshafrJhkp37FxaRxiZH8HD6juM/7+uTgzjx27Qm0Vnn3tsSCWrnz16zpFQV37t8h
-	 8PybWeKAYmFXA==
+	b=oF0TRaV3K3bI3lAtSqK9R+YnzxglSco7rAMDYE6Yi8a0EfooxXhCcPktRNZGCWT+R
+	 DhosUQFRziGs93nHMlrObrblBBdHaWTqn8eSb8OajCuYgpqMffOMEEjd8dPaS0s7bd
+	 Yqpcg/opey+v9AIJdHviC32jaqVzNEYDIRPHhKUWq+aavQr3BrSegkSZTopej18X4R
+	 gs0W9MwWV8/AtGmkJ5PRgQtN6OFqmhKnpsqaHf14/9fYCeO4CnRXvxQERVLqfY0ptQ
+	 Zs9UXlq5biwd2q9WHWXt9nLefR3bSFXPwsxJq41x6b8ZQ9P/IPiTZlFunGLIjIFhId
+	 /qELFUiPZJ4bA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Nikolai Burov <nikolai.burov@jolla.com>,
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
 	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	chunfeng.yun@mediatek.com,
 	kishon@kernel.org,
-	matthias.bgg@gmail.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
+	heiko@sntech.de,
 	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] phy: mediatek: xsphy: clear U2 DTM0 force bits during init
-Date: Mon, 21 Dec 2026 11:54:33 -0500
-Message-ID: <20261221171316.1184659-358-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] phy: rockchip: usbdp: Re-init the PHY on orientation change
+Date: Mon, 21 Dec 2026 11:54:37 -0500
+Message-ID: <20261221171316.1184659-362-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,322 +82,310 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Nikolai Burov <nikolai.burov@jolla.com>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[ Upstream commit 02df7fe1297d35d33c9841f345f61bf10f969300 ]
+[ Upstream commit 4d8349799c4be92750c0d73c9dfac09003233146 ]
 
-On mobile SoCs, the USB PHY is completely powered off during bootup.
-As a result, various bits in the DTM0 register are set that prevent
-the USB 2.0 PHY from functioning. Clear them as part of the
-initialization sequence.
+Changing the cable orientation reconfigures the lane muxing, which
+requires re-initializing the PHY. Without this DP functionality
+breaks, if the cable is re-plugged with swapped orientation.
 
-Signed-off-by: Nikolai Burov <nikolai.burov@jolla.com>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260711-mt6858-xsphy-poweron-v1-1-dee2fb71c7d5@jolla.com
+Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-part2-v15-3-8d507cb1174f@collabora.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `02df7fe1297d` unchanged to the checked-out Linux v7.3.6
-tree.** On affected mobile SoCs, a fully powered-off PHY can start with
-six USB 2.0 controls forced, leaving the port unusable. The local driver
-never clears those controls. The patch adds one masked register write to
-USB 2.0 initialization. It applies cleanly, compiles for arm64, and
-passed a register-level test. Recovery on physical hardware remains
-unverified. [Original patch
-submission](https://lists.openwall.net/linux-kernel/2026/07/11/414)
+**Backport `4d8349799c4b` to the checked-out v7.3.6 tree.** When a USB-C
+cable is reinserted flipped, this driver can select a different pair of
+DisplayPort lanes while leaving the PHY programmed for the old pair. The
+patch makes the next PHY power-on program the new mapping. It applies
+cleanly, and the patched driver cross-compiles for ARM64.
 
-### Phase 1 — Commit message
+## Verification
 
-- **1.1 Record:** Subsystem `phy: mediatek: xsphy`. Action verb `clear`.
-  The stated intent is to release USB 2.0 DTM0 overrides during
-  initialization.
-- **1.2 Record:** The four trailers are `Signed-off-by: Nikolai Burov
-  <nikolai.burov@jolla.com>`, `Reviewed-by: Manivannan Sadhasivam
-  <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below, and
-  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There are no `Fixes`,
-  `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc` trailers.
-  [Commit Link trailer](https://patch.msgid.link/20260711-mt6858-xsphy-
-  poweron-v1-1-dee2fb71c7d5@jolla.com)
-- **1.3 Record:** Burov reports that complete PHY power-off during boot
-  leaves DTM0 bits set and prevents USB 2.0 operation. The message
-  identifies that starting condition and symptom. It gives no kernel
-  version, named board, stack trace, or test result. [Author’s
-  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
-- **1.4 Record:** The functional fix is explicit. Clearing the overrides
-  addresses a reported loss of USB service on hardware the driver
-  already supports.
+### Phase 1 · Commit message
 
-### Phase 2 — Diff analysis
-
-- **2.1 Record:** One file, `drivers/phy/mediatek/phy-mtk-xsphy.c`, with
-  13 additions and zero deletions. Two hunks affect register definitions
-  and one existing function, `u2_phy_instance_init()`.
-- **2.2 Record:** The first hunk defines DTM0 at offset `0x068` in the
-  USB 2.0 common bank and names six force bits. The second clears those
-  bits before the existing BC1.1 and `INTR_EN` writes. Previously,
-  initialization went straight to those two writes. [Local
-  initialization function](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-xsphy.c:179)
-- **2.3 Record:** This is a hardware initialization bug. The mask covers
-  data input, D− pulldown, D+ pulldown, transceiver selection, suspend,
-  and termination selection. The helper reads DTM0, clears mask
-  `0x00be0000`, and writes the result back. [Register
-  helper](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-io.h:14)
-- **2.4 Record:** The change is contained and uses an existing helper.
-  The main regression consideration is that every XS-PHY USB 2.0
-  instance executes the write, including boards where firmware already
-  cleared the overrides. The mask preserves every other bit in the value
-  written.
-
-### Phase 3 — Git history
-
-- **3.1 Record:** Blame and the original source trace the omission to
-  `c1eb8f83845b6` (`phy: mediatek: add XS-PHY driver`). The
-  initialization function shipped in v4.18. This dates the code
-  omission; the first hardware or release on which someone observed the
-  symptom is unknown.
-- **3.2 Record:** No `Fixes` target was supplied. I inspected the
-  driver-introduction commit directly and verified it is an ancestor of
-  local `HEAD`.
-- **3.3 Record:** `9520bbf3cb2c1` converted the existing register
-  accesses to helpers. Later local changes included pericfg type
-  switching and an allocation change. None added the DTM0 clear.
-  Upstream’s optional USB 2.0 repeater support came **after** this fix.
-- **3.4 Record:** The author-filtered history of `drivers/phy/mediatek/`
-  returned this patch upstream and no earlier matching commit in local
-  `HEAD`. `MAINTAINERS` lists Chunfeng Yun for the MediaTek PHY driver,
-  Vinod Koul as generic PHY maintainer, and Manivannan Sadhasivam as a
-  generic PHY reviewer. [MediaTek entry](/home/sasha/linux-
-  cve/MAINTAINERS:3175) · [Generic PHY entry](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **3.5 Record:** No missing prerequisite. The target already has the
-  register helper, port mapping, type dispatch, and initializer. The
-  candidate defines every new register constant it uses.
-
-### Phase 4 — Mailing-list investigation
-
-- **4.1 Record:** `b4 dig` matched the original submission by patch ID.
-  `-a` found one revision, v1. The retrieved thread contains the patch,
-  Sadhasivam’s review, and Koul’s upstream application notice. It
-  contains no objection, requested revision, hardware test result, or
-  reviewer nomination for stable. [Original
-  thread](https://lore.kernel.org/all/20260711-mt6858-xsphy-
-  poweron-v1-1-dee2fb71c7d5@jolla.com/)
-- **4.2 Record:** `b4 dig -w` confirmed that Chunfeng Yun, Vinod Koul,
-  Neil Armstrong, and the Linux PHY, MediaTek, ARM, and kernel lists
-  were included. Sadhasivam supplied the explicit review. [Submission
-  headers](https://lists.openwall.net/linux-kernel/2026/07/11/414) ·
-  [Review reply](https://lists.openwall.net/linux-kernel/2026/09/26/758)
-- **4.3 Record:** The `Link` resolves to the patch submission. The
-  author describes complete loss of USB 2.0 operation. I found no
-  separate earlier report in the targeted archive search. The affected-
-  user count is unknown.
-- **4.4 Record:** The application reply identifies the patch as `1/1`,
-  consistent with the single revision and the standalone diff.
-  [Maintainer reply](https://lists.openwall.net/linux-
-  kernel/2026/10/03/484)
-- **4.5 Record:** The stable archive returned “No results found” for
-  `xsphy AND DTM0`. No stable-specific technical objection or nomination
-  surfaced in the searches performed.
-
-### Phase 5 — Code semantics and reachability
-
-- **5.1 Record:** `u2_phy_instance_init()` is the only function
-  modified.
-- **5.2 Record:** Its sole caller in XS-PHY is `mtk_phy_init()`, through
-  the `PHY_TYPE_USB2` case after `clk_prepare_enable()` succeeds. The
-  generic PHY core invokes the driver's `.init` callback with the PHY
-  mutex held when `init_count` is zero. [Driver
-  dispatch](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  xsphy.c:380) · [PHY core](/home/sasha/linux-cve/drivers/phy/phy-
-  core.c:225)
-- **5.3 Record:** The changed function calls `mtk_phy_clear_bits()` for
-  DTM0 and ACR6, then `mtk_phy_set_bits()` for ACR0. Both helpers use
-  `readl()` and `writel()`. The new operation needs no allocation,
-  delay, or additional lock. [I/O helpers](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-io.h:14)
-- **5.4 Record:** A concrete local path is `xhci_mtk_probe()` →
-  `usb_add_hcd()` → `usb_phy_roothub_init()` → `phy_init()` →
-  `mtk_phy_init()` → `u2_phy_instance_init()`. The Banana Pi BPI-R4 Pro
-  device tree enables the controller and assigns its rear USB port this
-  USB 2.0 XS-PHY. That verifies reachability. A cold-boot failure on
-  that board was not established. [Board wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/mediatek/mt7988a-bananapi-bpi-r4-pro.dtsi:498)
-  · [Host controller](/home/sasha/linux-cve/drivers/usb/host/xhci-
-  mtk.c:639) · [USB core](/home/sasha/linux-
-  cve/drivers/usb/core/hcd.c:2815) · [Root-hub PHY
-  initialization](/home/sasha/linux-cve/drivers/usb/core/phy.c:150)
-- **5.5 Record:** The sibling MediaTek T-PHY driver defines the same six
-  bit positions at common-bank offset `0x068` and clears them during USB
-  2.0 initialization. Its initialization sequence also handles other
-  T-PHY-specific fields. [Bit definitions](/home/sasha/linux-
-  cve/drivers/phy/mediatek/phy-mtk-tphy.c:92) · [T-PHY
-  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  tphy.c:821)
-
-### Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** Local `HEAD` is `1a0388846138e`, tagged exactly
-  `v7.3.6`. The driver still contains the initializer that omits DTM0.
-  The candidate is not an ancestor of `HEAD`.
-- **6.2 Record:** Clean apply. The target file and upstream parent have
-  the identical blob `cc1d66954212a`. `git apply --check` succeeded.
-  Applying the diff to a temporary copy produced the exact upstream
-  result, `b29220bc55928`.
-- **6.3 Record:** The local file history and register-access search
-  found no equivalent DTM0 reset in XS-PHY. The nearby DTM1 accesses
-  control different fields. [Local register definitions and
-  initialization](/home/sasha/linux-cve/drivers/phy/mediatek/phy-mtk-
-  xsphy.c:65)
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL** by scope. This is the MediaTek XS-PHY
-  driver. Its Kconfig entry explicitly supports USB 2.0 ports and
-  selects the generic PHY framework. [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/phy/mediatek/Kconfig:52)
-- **7.2 Record:** The latest 20 local MediaTek PHY history entries show
-  active development, including HDMI PHY fixes. The XS-PHY file itself
-  has eight local history entries extending back to its introduction.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is systems using
-  `CONFIG_PHY_MTK_XSPHY` with a USB 2.0 port whose force bits are set at
-  initialization.
-- **8.2 Record:** The reported trigger is PHY initialization after full
-  power-off during boot. The traced path runs at controller probe. How
-  commonly firmware leaves the bits set is unknown. No unprivileged
-  trigger was established.
-- **8.3 Record:** **HIGH for the affected port.** The reported
-  consequence is loss of USB 2.0 functionality. The report provides no
-  evidence of a kernel crash, corruption, or security impact. [Author’s
-  report](https://lists.openwall.net/linux-kernel/2026/07/11/414)
-- **8.4 Record:** **High benefit on affected hardware, low regression
-  risk.** Restoring a nonfunctional port warrants one masked write in
-  its initialization path. The main uncertainty is physical behavior
-  across XS-PHY variants, since the write applies to every USB 2.0
-  instance.
-
-### Phase 9 — Stable decision
-
-- **9.1 Record:** Evidence for backporting includes a reported hardware
-  failure, the exact pre-fix source in v7.3.6, matching register
-  definitions in a sibling driver, PHY review, a clean apply, and
-  successful software tests. The outstanding evidence gap is physical
-  cold-boot validation and its coverage across boards.
-- **9.2 Record:** The six requested criteria are assessed below against
-  the [local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:7).
-
-| Criterion | Assessment |
+| Step | Record: |
 |---|---|
-| 1. Obviously correct and tested | **PASS** for the register operation.
-Reviewed, arm64 compile-tested, and exercised against simulated
-registers. Physical recovery remains unverified. |
-| 2. Fixes a real user-visible bug | **PASS**. The author reports that
-USB 2.0 fails following the specified power-off condition. |
-| 3. Important issue | **PASS**. Complete loss of port functionality is
-significant for affected users. |
-| 4. Small and contained | **PASS**. One driver, 13 added lines, one new
-register operation. |
-| 5. No new feature or API | **PASS**. The change corrects
-initialization of an existing USB 2.0 PHY. |
-| 6. Applies to this tree | **PASS**. Exact preimage, clean application,
-matching postimage, successful arm64 object build. |
+| 1.1 | `git show` confirmed the subsystem is `phy: rockchip: usbdp` and
+the action is “Re-init.” The stated intent is to restore DisplayPort
+after an orientation change. |
+| 1.2 | The complete trailers are `Tested-by: Igor Paunovic
+<royalnet026@gmail.com> # Orange Pi 5 Plus`, `Signed-off-by: Sebastian
+Reichel <sebastian.reichel@collabora.com>`, `Reviewed-by: Manivannan
+Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>`, the `Link` below,
+and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`,
+`Reported-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link
+trailer](https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com) |
+| 1.3 | The author identifies a physical trigger and an observable
+failure. Replugging the cable in the opposite orientation changes the
+lane mux and DisplayPort stops working. The message gives no affected
+version, error message, or crash trace. |
+| 1.4 | The fix is explicit despite the series’ “cleanup” title. The
+author describes loss of an existing display function. |
 
-- **9.3 Record:** The applicable category is a hardware initialization
-  workaround for an existing driver.
-- **9.4 Record:** Apply the upstream commit verbatim to this checkout.
-  There is no prerequisite or adaptation to carry with it.
+### Phase 2 · Diff and behavior
 
-### Verification
-
-| Phase | Actions performed and results |
+| Step | Record: |
 |---|---|
-| 1 | Checked the Makefile and exact `HEAD` tag. Located the candidate
-with a path-limited subject search on `origin/master` and read its
-complete Git message and trailers. The local `master` lookup returned no
-match. |
-| 2 | Inspected both diff hunks, `--numstat`, the register-bank layout,
-and both I/O helpers. `git show --check` passed. |
-| 3 | Blamed the definition and initializer ranges, read the original
-initializer, and checked ancestry against v4.17, v4.18-rc1, v4.18, and
-`HEAD`. Ran path-limited file, function-name, and author histories.
-Inspected the later repeater commit and both maintainer entries. |
-| 4 | Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m`, then read the three-
-message mbox. Direct web access to lore failed, so I cross-checked
-archived copies and queried the public-inbox mail endpoint. The author
-search returned the thread. The earlier-report and stable searches
-returned explicit empty results. |
-| 5 | Semcode was unavailable. Used `git grep`, `rg`, and direct source
-reads to trace the callback, reference clock, root-hub and MTU3
-consumers, board wiring, and sibling T-PHY masks. Verified the BPI-R4
-Pro device-tree include through its `4e` and `8x` variants. |
-| 6 | Compared Git blobs, checked ancestry, ran `git apply --check`, and
-hashed the patched temporary copy. Cross-compiled `phy-mtk-xsphy.o` with
-`CONFIG_PHY_MTK_XSPHY=y`. Two preliminary builds of the temporary source
-subset lacked kernel build inputs. After restoring those inputs from
-`HEAD`, the build succeeded and produced an AArch64 object containing
-`mtk_phy_init`. |
-| 7 | Read Kconfig, the driver Makefile, `MAINTAINERS`, the last 20
-MediaTek PHY history entries, and the complete eight-entry local XS-PHY
-file history. |
-| 8 | Ran the original and patched initializers with their actual bit
-helpers against simulated MMIO. Each passed 256 cases covering all 64
-combinations of the six force bits against four background patterns.
-Compared the full simulated register bank. The baseline retained the
-overrides, and the patched initializer cleared exactly the six targeted
-bits while preserving the existing ACR operations. |
-| 9 | Read the checkout’s stable rules and verified upstream ancestry.
-**Unverified:** physical cold-boot recovery, the exact affected board
-population, and failure frequency. The recommendation relies on the
-author’s documented failure, local applicability, and verified scope of
-the fix. |
+| 2.1 | `git show --numstat --patch` found five insertions and one
+deletion in `drivers/phy/rockchip/phy-rockchip-usbdp.c`. Both hunks
+modify `rk_udphy_orien_sw_set()`. |
+| 2.2 | The first hunk derives `flipped` from the incoming orientation.
+The second compares it with the saved `udphy->flip` while holding the
+existing mutex, sets `phy_needs_reinit` on a difference, then saves the
+orientation and updates the mapping. Detach exits before the comparison,
+preserving the last attached orientation for the next plug. |
+| 2.3 | This is a hardware-state tracking bug. In the local two-lane
+DP+USB mapping, normal orientation assigns DP to lanes 2–3 and reverse
+assigns it to lanes 0–1. Both use `UDPHY_MODE_DP_USB`, so
+`rk_udphy_mode_set()` can return early. If USB keeps the shared PHY
+active, DP power-on can then skip the initialization that writes the
+physical lane mux. [Mapping and mode check](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [Hardware mux
+write](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:794) |
+| 2.4 | The comparison covers both flip directions. Repeated
+notifications for the same orientation preserve any pending reinit
+request. The patch adds no lock, register sequence, or API. Its material
+risk is that a genuine flip now exercises the existing reset path on a
+shared USB/DP PHY. |
+
+### Phase 3 · Git history and prerequisites
+
+| Step | Record: |
+|---|---|
+| 3.1 | `git blame` and inspection of the original driver traced the
+omission to `2f70bbddeb457`. Its callback saved the orientation and
+changed the mapping without requesting reinit. Ancestry checks place the
+driver in v6.10-rc1 and v6.10, after v6.9. Blame attributes today’s
+assignment spelling to `0c5375b06060f`, whose diff only simplifies a
+boolean expression. |
+| 3.2 | There is no `Fixes` target to follow. I verified the original
+driver commit is an ancestor of local `HEAD` and inspected the
+intervening mode-change fixes directly. |
+| 3.3 | The path-limited file history shows `2e8aa152b3c04` added the
+mode-change helper, `043648faf553a` renamed its flag to
+`phy_needs_reinit`, and `93a4209b472a3` guarded USB3 during reinit. All
+three are ancestors of local `HEAD`. The candidate was patch 03/11 in
+its submission. |
+| 3.4 | The author-filtered Rockchip PHY history shows Sebastian Reichel
+authored the original driver commit and recent fixes to its mode
+handling, locking, and USB3 sequencing. `MAINTAINERS` lists Vinod Koul
+as generic PHY maintainer and Manivannan Sadhasivam as a PHY reviewer.
+[Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:10996) |
+| 3.5 | The immediate source prerequisite is the flag rename from patch
+02/11. It exists locally. Upstream also has a clock optimization,
+`31fadcc97c033`, absent here. Inspection shows that local
+`rk_udphy_setup()` still calls the required `rk_udphy_init()`. The
+candidate can use that path independently. |
+
+### Phase 4 · Mailing-list evidence
+
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` matched patch ID
+`4f721e51f1f4d57284354cc0b99b6a092b4603da`. Its default, `-a`, and `-w`
+searches timed out while expanding 539 messages. I recovered the
+original lore mbox and checked the revisions directly. The v4 cover
+introduces this fix, v4 through v15 have the same patch ID, and v15 is
+the latest matching submission I found. The v15 patch reply gives
+Manivannan’s review without an objection or stable nomination. [v4
+cover](https://lore.kernel.org/all/20260428-rockchip-usbdp-
+cleanup-v4-0-7775671ece22@collabora.com/) · [v15 review](https://lore.ke
+rnel.org/all/5rmluc5rcni32h2f4yv63xvcfnavzfckibj3vls2spt5nnxynh@3bjtgsqh
+vm4j/) |
+| 4.2 | The original mail headers include Vinod Koul, PHY reviewers Neil
+Armstrong and Manivannan Sadhasivam, Rockchip maintainer Heiko Stuebner,
+and the PHY, ARM, Rockchip, and kernel lists. The commit and reply
+identify Manivannan as the reviewer of this patch. [Original
+submission](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-3-8d507cb1174f@collabora.com/) |
+| 4.3 | Igor Paunovic reported that the display returned after a
+physical hot-unplug/replug on an Orange Pi 5 Plus. He tested the full
+series with a local DT enabling DP Alt Mode. His report does not specify
+whether he reversed the cable. I found one named hardware tester and no
+independent affected-user count. [Hardware test report](https://lore.ker
+nel.org/all/20260815121608.64818-1-royalnet026@gmail.com/) |
+| 4.4 | The v15 cover says the full series addresses several distinct
+hotplug problems and flags a PHY-startup concern for the broader series.
+Earlier automated review also questioned USB-only connections that never
+request PHY power-on again. That limitation matters here: setting the
+flag defers the hardware operation. The local DP display path does
+request power-on. Local DP configuration also holds the mutex raised in
+the earlier review. [Series
+cover](https://lore.kernel.org/all/20260915-rockchip-usbdp-cleanup-
+part2-v15-0-8d507cb1174f@collabora.com/) · [Earlier review](https://lore
+.kernel.org/all/20260814035752.9B9F91F000E9@smtp.kernel.org/) |
+| 4.5 | Direct web and raw-message requests initially failed. The lore
+thread mbox and archive search endpoint succeeded. Stable-list searches
+for the exact subject, the swapped-orientation symptom, and `usbdp` plus
+`orientation` returned no matches. A control search found the related
+xHCI fix. I found no stable-specific technical objection. |
+
+### Phase 5 · Call paths
+
+| Step | Record: |
+|---|---|
+| 5.1 | Semcode was unavailable. Diff headers and scoped source searches
+identified one modified function, `rk_udphy_orien_sw_set()`. |
+| 5.2 | `rk_udphy_probe()` registers that callback when firmware
+supplies `orientation-switch`. The Type-C core invokes it through
+`typec_switch_set()` and the registered switch’s `set` method. The
+traced TCPM attach path runs in state-machine worker context. [Driver
+registration](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:1450) · [Switch dispatch](/home/sasha/linux-
+cve/drivers/usb/typec/mux.c:215) |
+| 5.3 | The callback uses the driver mutex, SBU GPIOs, the default-
+mapping helper, and the USB BVALID helper. The deferred operation runs
+in `rk_udphy_power_on()`. On an active PHY with the flag set, the local
+code disables the USB3 port, disables and sets up the PHY, and clears
+the flag after successful setup. [Local power-on
+sequence](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+usbdp.c:962) |
+| 5.4 | TCPM attach derives orientation from CC polarity, then calls
+`tcpm_set_roles()` → `tcpm_mux_set()` → `typec_set_orientation()` →
+switch callback. On the display side, `dw_dp_link_enable()` calls
+`phy_power_on()`, which dispatches to `rk_udphy_dp_phy_power_on()` on
+the first power reference. The local Indiedroid Nova DT enables DP0, DP
+Alt Mode, and the orientation switch on its PHY. [TCPM role
+handling](/home/sasha/linux-cve/drivers/usb/typec/tcpm/tcpm.c:1315) ·
+[DP link enable](/home/sasha/linux-
+cve/drivers/gpu/drm/bridge/synopsys/dw-dp.c:1629) · [Board PHY
+wiring](/home/sasha/linux-
+cve/arch/arm64/boot/dts/rockchip/rk3588s-indiedroid-nova.dts:1043) |
+| 5.5 | Searching the Rockchip PHY drivers for the flag found the
+existing analogous case: `rk_udphy_mode_set()` requests reinit when the
+mode changes. No other writer in local `HEAD` covers an orientation-only
+change. |
+
+### Phase 6 · Local applicability and testing
+
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **v7.3.6** at `1a0388846138`; the
+Makefile confirms 7.3.6. The reviewed driver matches `HEAD` and still
+assigns `udphy->flip` directly. [Local callback](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:630) |
+| 6.2 | `git apply --check --verbose --whitespace=error` passed. Both
+hunks applied with a 12-line offset and required no edits. I applied the
+patch to a temporary export of this `HEAD` and cross-compiled the driver
+with ARM64 `defconfig` and `CONFIG_PHY_ROCKCHIP_USBDP=m`. Two initial
+build attempts exposed omitted build-support files in the temporary
+export. After adding those files from the same `HEAD`, the build
+produced an AArch64 object containing `rk_udphy_orien_sw_set`. |
+| 6.3 | Path-limited history and inspection of every flag writer found
+no equivalent fix. I also exercised the actual before-and-after
+callback, mapping, mode-setting, and power-on functions with hardware
+operations stubbed. Starting with USB active, the original code called
+setup **zero times** for either flip direction. The patched code called
+setup **once** for each flip direction and **zero times** for same-
+orientation replugs. Assertions also confirmed that detach and duplicate
+notifications preserve a pending request. |
+
+### Phase 7 · Subsystem context
+
+| Step | Record: |
+|---|---|
+| 7.1 | **PERIPHERAL** by the requested classification. This is the
+Rockchip USB3/DisplayPort combo PHY driver. Its local match table covers
+RK3576 and RK3588. The orientation-switch property narrows the affected
+configurations further. [Device matches](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1570) |
+| 7.2 | The last 20 path-limited Rockchip PHY commits show active
+maintenance, including USBDP reset error handling, DP configuration
+locking, and USB3 reinit protection. The orientation omission predates
+that recent work. |
+
+### Phase 8 · Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users have a supported Rockchip combo PHY carrying
+DisplayPort over a reversible USB-C port. Kconfig requires Rockchip, OF,
+and Type-C support. [Driver configuration](/home/sasha/linux-
+cve/drivers/phy/rockchip/Kconfig:135) |
+| 8.2 | A person with physical access can trigger the reported failure
+through an ordinary reversed replug. The exposed case is an orientation
+change while the shared PHY remains active and the logical mode stays
+the same. A fully powered-down PHY already runs setup. The standard
+orientation sysfs attribute is read-only. No direct unprivileged
+software trigger was verified. [Type-C orientation
+attribute](/home/sasha/linux-cve/drivers/usb/typec/class.c:2094) |
+| 8.3 | **HIGH functional impact for affected users.** They lose the
+DisplayPort output after a normal cable operation. The evidence
+establishes display failure. It supplies no crash, corruption, or
+security impact for this candidate. |
+| 8.4 | **High benefit on affected ports, low regression risk.** The
+patch restores the hardware update through a tested driver path and adds
+no reset on a same-orientation notification. A flip can interrupt the
+shared PHY during reinit. The local xHCI protection is already in that
+sequence. |
+
+### Phase 9 · Stable decision
+
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** a concrete display failure, a locally verified missed
+setup call, both flip directions corrected, existing prerequisites,
+subsystem review, board testing, clean application, and a successful
+ARM64 object build. **Against:** reinit touches shared USB/DP hardware,
+and the published board test used the wider series. **Unverified:** an
+isolated physical reversed-replug test on patched v7.3.6, USB-only
+recovery, and the number of affected installations. |
+| 9.2 | Compared with the local stable rules, the six requested checks
+are **(1) PASS** for correctness and testing, with the hardware-test
+scope above; **(2) PASS** for a real user-visible bug; **(3) PASS** for
+loss of display functionality; **(4) PASS** for a single function at
++5/−1; **(5) PASS** for preserving existing features and APIs; **(6)
+PASS** for clean local application and compilation. [Local stable
+rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:8) |
+| 9.3 | No exception is needed. This corrects lane programming for
+hardware the driver already supports. |
+| 9.4 | The decisive local result is that an orientation-only change now
+causes exactly one setup on the next DP power-on. The existing mode-
+change check misses that case in v7.3.6. |
 
 **YES**
 
- drivers/phy/mediatek/phy-mtk-xsphy.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ drivers/phy/rockchip/phy-rockchip-usbdp.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/phy/mediatek/phy-mtk-xsphy.c b/drivers/phy/mediatek/phy-mtk-xsphy.c
-index cc1d66954212a..b29220bc55928 100644
---- a/drivers/phy/mediatek/phy-mtk-xsphy.c
-+++ b/drivers/phy/mediatek/phy-mtk-xsphy.c
-@@ -62,6 +62,14 @@
- #define P2A6_RG_BC11_SW_EN	BIT(23)
- #define P2A6_RG_OTG_VBUSCMP_EN	BIT(20)
- 
-+#define XSP_U2PHYDTM0		((SSUSB_SIFSLV_U2PHY_COM) + 0x068)
-+#define P2D_FORCE_DATAIN	BIT(23)
-+#define P2D_FORCE_DM_PULLDOWN	BIT(21)
-+#define P2D_FORCE_DP_PULLDOWN	BIT(20)
-+#define P2D_FORCE_XCVRSEL	BIT(19)
-+#define P2D_FORCE_SUSPENDM	BIT(18)
-+#define P2D_FORCE_TERMSEL	BIT(17)
-+
- #define XSP_U2PHYDTM1		((SSUSB_SIFSLV_U2PHY_COM) + 0x06C)
- #define P2D_FORCE_IDDIG		BIT(9)
- #define P2D_RG_VBUSVALID	BIT(5)
-@@ -181,6 +189,11 @@ static void u2_phy_instance_init(struct mtk_xsphy *xsphy,
+diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+index c6fc578f13ff0..69e434e32a9eb 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
++++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+@@ -631,6 +631,7 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 				 enum typec_orientation orien)
  {
- 	void __iomem *pbase = inst->port_base;
+ 	struct rk_udphy *udphy = typec_switch_get_drvdata(sw);
++	bool flipped = orien == TYPEC_ORIENTATION_REVERSE;
  
-+	mtk_phy_clear_bits(pbase + XSP_U2PHYDTM0,
-+			   P2D_FORCE_DATAIN | P2D_FORCE_DM_PULLDOWN |
-+			   P2D_FORCE_DP_PULLDOWN | P2D_FORCE_XCVRSEL |
-+			   P2D_FORCE_SUSPENDM | P2D_FORCE_TERMSEL);
+ 	mutex_lock(&udphy->mutex);
+ 
+@@ -642,7 +643,10 @@ static int rk_udphy_orien_sw_set(struct typec_switch_dev *sw,
+ 		goto unlock_ret;
+ 	}
+ 
+-	udphy->flip = orien == TYPEC_ORIENTATION_REVERSE;
++	if (udphy->flip != flipped)
++		udphy->phy_needs_reinit = true;
 +
- 	/* DP/DM BC1.1 path Disable */
- 	mtk_phy_clear_bits(pbase + XSP_USBPHYACR6, P2A6_RG_BC11_SW_EN);
++	udphy->flip = flipped;
+ 	rk_udphy_set_typec_default_mapping(udphy);
+ 	rk_udphy_usb_bvalid_enable(udphy, true);
  
 -- 
 2.53.0
