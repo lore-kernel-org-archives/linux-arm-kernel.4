@@ -2,107 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70DBC60726F7
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 18:40:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89320608A20D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 18:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XisARUbi;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sbFO5sJ3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XFvE5HR0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bb4Aj8y2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=n8E00KM15RTQcpCON6TA/g9dJOQbEYiBwI1vtW2XUrI=; b=XisARUbiAeVXrc
-	EyX+E4vL+ces0hRhff+JqN0OM2vLUlwIr5wY3yyXKNy2VNi7+Bo2Ey5fdIdg7RChmdsDdIN/e3TSG
-	rlXqyzNW1rYjnTpPAV3ISlm/Zv/C5glqI/ca/XoUlLtj3dMeL2FforG0EMpJzToHFIFBq8S4cPvDD
-	ehaCT90sbjfDmdgLwa/W8mjUCEqwlAs7wRcDVTqxy0oxHi0GTWlXbJHkcFdnammfpCVRubBRrCpil
-	eNJnJN5gRkHTQKrADJZK+iVW3TJwG98G0EUQ2AE9wSZdct9mTyNasBOypHjQjENKrxa4lTBMReW8g
-	RDI3V0v5m19d2E91c9Yw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vb+WHsXdbjEOvlEDFLBZIS3ZwCqRDzxsYELeJWIXk60=; b=XFvE5HR0S0yCbZJFH0VH/JIU0l
+	WELxvaRHvo0/x251iUrcZlOWuQScZxPhIChEGc1aaKtLaBKVeraCVfsJd1hwfJhQS0HOnFcLNJ+hM
+	N699vep1M42ul9aGQ4TBdjGSx369/PlWsjzEnIyuq5J6TxValicUvF8bGaYKx9oChleDd/0Y543k4
+	KyqHtCs1MeiyvkZQNIo7JuMBrL67TjATCPKpoO7OHocl0OjX3rBg0ziIHh4nhSgFSNpZ7WGQ0We7Q
+	tyMmN4Grj+65IssKOeMoLG2Pmc3fuJFfuTP6PtXMGN0L00+NeAv7j2/ItakYuSuBWuERIGLPjBN/x
+	CsJSsvMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfghs-00000008boJ-23v4;
-	Mon, 21 Dec 2026 16:57:52 +0000
-Received: from mail-oo1-xc2c.google.com ([2607:f8b0:4864:20::c2c])
+	id 1xfiRN-000000091ma-0g06;
+	Mon, 21 Dec 2026 18:48:57 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfghm-00000008bl1-0BtV
+	id 1xfiRL-000000091mS-3HF8
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 16:57:48 +0000
-Received: by mail-oo1-xc2c.google.com with SMTP id 006d021491bc7-734e9f2ab98so607138eaf.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:57:45 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797872265; x=1798477065; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=n8E00KM15RTQcpCON6TA/g9dJOQbEYiBwI1vtW2XUrI=;
-        b=sbFO5sJ3sWh5bMkD0Nd/9yzacR++lizmwF5kdGUgKGU2SUt3XctT9aCZZfxwvqrzAE
-         zhWD3MvxuEV+j52PsBGaxSfTj1t3NFraHmt3Rq7VK1k/AUZbqINKdQ4qL9FXWEC2cZEW
-         5LodPpuicN04bKZAgPlBNV8ajFh6/l8l0j8ocIHAvTqksr04TnLR5jqkeGVtrWK4t04F
-         UVuPp7+FnPVozFR09JOiILyKoUHSWLNurc/oIurA8fpNeHJzKMHJwaqfzciKddS9T+Po
-         qdsOPDGi0oKbBPfNlz2jIandTjPe5H8I5m9a0QRTfwf0blhg2r/NIhdOEe7Vk/25Sqvo
-         yx9g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797872265; x=1798477065;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=n8E00KM15RTQcpCON6TA/g9dJOQbEYiBwI1vtW2XUrI=;
-        b=Hk63O0GUBprhu3a6VIlpMmgNcIaRIWQAh7d5MIXVAgfrc0SKiwxrVRAOiDT+hbWejD
-         nG5Zuo26vbCX/CYvVC2whMqIF4NRmdHBrL6cKdh2ZT1ON7Ai2GUl6ojKgWe0kpF+Ipyz
-         Ph2QOwvzos7ubTW1KAGJCQtATc3svVt7dIiMTI80ig/pr8MoMsx0ptTBqZ8h8HVH1lRJ
-         Ev1m8jje+O6ZKb21tY3M8sYe5IviC8RaU5LiTMiC4U6FB8ZMmPs5hUuAtFzlmn3lHeIG
-         mFZg99sa9HtPMG/+kwzICpZHwrGbLMYqK9EJe1/HfxAGOLSuedgUW+f+HmsCoTq5ODV9
-         pwhA==
-X-Forwarded-Encrypted: i=1; AL+hErFouR1vMxxIcSjdS/n2HhPYm+lvqHsaehf7mP/hrlu0B7vVhfzCWIXgTD0IIX1/XKee34VLT993hGcpaf6I7C9Z@lists.infradead.org
-X-Gm-Message-State: AB4q+uFR9DXtAPOPkkhd+sbPwHqxPukhhqcErGMzJjFd3uIAhQXqp7cK
-	Cym3XbjNmN0AWRt0ZMj6F1pPveo2h5Cdo+DD+//fSR5WcZmgLVcAW+Cd
-X-Gm-Gg: AZFdTZf8q4Som9IZ0xSSR0b2kFRsuFuBjSXoB6qBC1/vQ1lou5mw90GB1c3xks2SImR
-	9yzrV2YOwrUnnf3l3DGa7u8qI8lqeLz01Zq0RXABT15HfUn5Iuq8Z6SZ7AaY1lWtzuJ5d+7NYk/
-	kuQI/eTQg06z2QiY9vZMJtsDSLYiaM+X1W4kL7fQYsY4jZd5Bvk5PHf/m3TfwaeOS17RRfOq5P+
-	VoXHllM/jBTXTTAsBd1jhm2ApVRsjBCY/AD2BwIrQQCWGkasBwdJ6fnUWYcerKIyCJR8kJd+W5r
-	4AXZ4oJIY6iUbVEONuZAfpO7ZHT1a9WCgyZdOlbBldlaHz7m9Nudcio4CkAMbiif/sOFcmg0tIf
-	bljxp/qQDAUXHhfqktZJccYRBDVtz7yCdzzEgMv38Mqe7U1s0e1uVRdhpwM8isLglAGZUxADds9
-	K20mnWGskVZIF1Uo4ARNbDjGhnULBRnEVHJcfh7zkM/Ajv6+AasN3QUuoacV04UhtZLjemafwN4
-	lgD2GOSKIYXCeBiQk3Q2QuByYYgyALzeEuYMhnpGKauPhgxVokBNbBUSAKW9jyCkxNVc/1+q2Zq
-	8N9cWqqoPjRxKW8oLfnMtl9RW2BalFiILHn1PDEGmrdw70iEJDKvylrM6QqUEGOncWwCprqhn6x
-	cGo+LBxCnLqkf
-X-Received: by 2002:a4a:ec41:0:b0:717:da:ba40 with SMTP id 006d021491bc7-72ec6a37acbmr5172847eaf.26.1797872264825;
-        Mon, 21 Dec 2026 08:57:44 -0800 (PST)
-Received: from hp ([71.12.40.102])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-72e683e5a62sm5685590eaf.7.2026.12.21.08.57.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:57:44 -0800 (PST)
-From: Tim Michals <tcmichals@gmail.com>
-To: Jassi Brar <jassisinghbrar@gmail.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	linux-sunxi@lists.linux.dev,
-	linux-remoteproc@vger.kernel.org,
-	devicetree@vger.kernel.org,
+	Mon, 21 Dec 2026 18:48:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 494D54492D;
+	Mon, 21 Dec 2026 18:48:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C568A1F000D9;
+	Mon, 21 Dec 2026 18:48:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797878935;
+	bh=vb+WHsXdbjEOvlEDFLBZIS3ZwCqRDzxsYELeJWIXk60=;
+	h=From:To:Cc:Subject:Date;
+	b=Bb4Aj8y25KJqLqhbhfnMMF3zeiPOt35nnowoQpPy76zQSqBGFivisxBrhWiG4dGAi
+	 4qyI3M+yuR1Np8k2BU3ZrOSLkUX95eFpn/76tTLtuN8w/LU7mgUT3ZmdeFQmgM3k3F
+	 tuNMDIBY2Df30zf4CcadqtM9FWNp1hLEEiwh3rIIiByBjpKAliGUEUJA+hyefsToEt
+	 H1hiNhykGV4AVZkMgH2h7SVy0IBUR3FKK2v/l22MbIQ2o67rPnTfC03RmyS3TXZfcP
+	 PprXmqrUFZ/KvFY8aLuArHy9ub8UJT8B1/cUK7CX3GKYf+4GV6N+bSChjY4YIIBxeu
+	 DWxhcUPmISfoA==
+From: Chen-Yu Tsai <wens@kernel.org>
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Chen-Yu Tsai <wens@kernel.org>,
+	netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Tim Michals <tcmichals@gmail.com>
-Subject: [PATCH v4 3/7] dt-bindings: remoteproc: Add Allwinner A523 RISC-V remote processor
-Date: Mon, 21 Dec 2026 10:56:57 -0600
-Message-ID: <20261221165702.2096171-4-tcmichals@gmail.com>
+	Arun Iyengar <aiyengar1990@gmail.com>,
+	David Laight <david.laight.linux@gmail.com>,
+	James Hilliard <james.hilliard1@gmail.com>,
+	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Subject: [PATCH net v3 0/2] net: stmmac: Fix normal descriptor and 8 KiB DMA buffer sizes
+Date: Tue, 22 Dec 2026 02:48:32 +0800
+Message-ID: <20261221184837.3003136-1-wens@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221165702.2096171-1-tcmichals@gmail.com>
-References: <20261221165702.2096171-1-tcmichals@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_085747_510056_358A5F9B 
-X-CRM114-Status: GOOD (  25.58  )
-X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,225 +75,110 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Allwinner A523, A527 and T527 (sun55i) contain a T-Head XuanTie E906
-RISC-V core. It runs from a dedicated 256 KiB SRAM and can use a second
-256 KiB SRAM and DRAM; a bit in a PRCM remap register shares a further
-512 KiB SRAM (SRAM A3_2) with its subsystem. Its reset vector is set in
-its configuration block.
+Hi,
 
-Describe the configuration block, both SRAMs and the remap register,
-the bus, core and SRAM clocks, the configuration, core, SRAM and debug
-resets, the RISC-V and SRAM power domains, one message box channel and
-the reserved memory regions (a pool for virtio, DRAM for firmware, a
-trace buffer).
+This is v3 of the two standalone fixes ensuring stmmac RX DMA buffer
+sizes fit within their descriptor bitfields and satisfy the 4/8/16-byte
+DMA bus-width alignment requirement across all DWMAC cores.
 
-Signed-off-by: Tim Michals <tcmichals@gmail.com>
+Patch 1 leaves BUF_SIZE_2KiB (2048) untouched so enhanced-descriptor,
+GMAC4, and XGMAC cores are unaffected, defines a new macro for the
+16-byte-aligned 11-bit RX buffer size limit (2032 bytes) used in
+stmmac_setup_dma_desc() (without calling stmmac_set_bfsize()) and
+ndesc_init_rx_desc(), removes the broken RBS2 programming in
+ndesc_rx_set_on_ring(), and replaces BUF_SIZE_2KiB - 1 with
+FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047) in
+norm_set_tx_desc_len_on_ring().
 
----
-Changes in v4:
-- Drop the crash interrupt: the A523 has no line for it. Reported on v2
-  too; v3 did not remove it (Krzysztof)
-- memory-region: the description says why the regions depend on the
-  firmware, not on the SoC, and so why the property is optional and
-  only the virtio pool is required when it is present. Firmware that
-  runs only from the two SRAMs and does not use virtio needs none, and
-  firmware without a trace buffer needs no trace region. v2 and v3 did
-  not say it (Krzysztof). It also says which layouts are not supported
-- memory-region-names requires memory-region
-- mboxes: the description says when it is needed
+Patch 2 (code unchanged from v2) aligns BUF_SIZE_8KiB to 8176
+(8192 - 16), keeping enhanced ring-mode dual-buffer 16 KiB RX within
+BUF_SIZE_16KiB (2 * 8176 = 16352 <= 16368), and caps dma_buf_sz to
+BUF_SIZE_8KiB for enhanced descriptors in chain mode.
 
-Changes in v3:
-- File renamed to allwinner,sun55i-a523-rproc.yaml to match the
-  compatible
-- reg and reg-names are a fixed list of four (cfg, sram-a3-0,
-  sram-a3-1, remap), all required (Krzysztof); the SRAMs are named as
-  in the T527 manual (SRAMA3_0, SRAMA3_1); the description says the
-  remap bit shares SRAM A3_2, not SRAM space 1
-- clocks and resets are fixed lists, no minItems (Krzysztof); add the
-  debug reset. The msgbox and parent clocks and the msgbox reset are
-  dropped: they belong to the message box node
-- Add the RISC-V and SRAM power domains
-- One message box channel; mbox-names dropped. mboxes is optional: a
-  user can drive the message box from userspace (UIO) instead
-- The crash interrupt description says the A523 has no dedicated line
-  for it; it is the only interrupt, so no interrupt-names
-- memory-region[0] is a shared-dma-pool; the example has the memory
-  regions
-- "schema" dropped from the subject (Krzysztof)
-- Jernej Skrabec and Samuel Holland dropped from the maintainers; the
-  MAINTAINERS entry moves to the driver patch
----
- .../allwinner,sun55i-a523-rproc.yaml          | 152 ++++++++++++++++++
- 1 file changed, 152 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
+Changes since v2:
+- Patch 1: Leave BUF_SIZE_2KiB at 2048 and introduce NDESC_RX_BUF_MAX
+  (= ALIGN_DOWN(FIELD_MAX(RDES1_BUFFER1_SIZE_MASK), 16)) for normal
+  descriptors so enhanced-descriptor, GMAC4, and XGMAC cores do not
+  bump MTU 2007..2022 from order-0 to order-1 allocations (addresses
+  Sashiko Low finding, per discussion with Maxime).
+- Patch 1: Retitle to "net: stmmac: Explicitly limit normal descriptor
+  buffer sizes", correct the first Fixes tag to 48febf7e6476, and drop
+  Maxime's and Lorenzo's Reviewed-by tags due to the code changes.
+- Patch 2: No code changes; capitalize subject, add Fixes tag for
+  b2f3a481c4cd, carry Maxime's and Lorenzo's Reviewed-by tags, and note
+  that the enhanced chain-mode cap also lowers dma_buf_sz from 16368
+  (order-3) to 8176 (order-2) for existing MTU 8163..9000 (addresses
+  Sashiko Low finding).
+- Both patches: Fold runtime reproduction symptoms (H616, RK3328,
+  RK3568, and T527 silent payload corruption / page-pool leak) from
+  the v2 netdev-bot+sinfo reply directly into the commit messages,
+  clarify discovery/validation details, and add Cc: stable@vger.kernel.org.
+- Link to v2:
+  https://lore.kernel.org/r/20261213112607.477267-1-wens@kernel.org
 
-diff --git a/Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml b/Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
-new file mode 100644
-index 000000000000..372665b3aab7
---- /dev/null
-+++ b/Documentation/devicetree/bindings/remoteproc/allwinner,sun55i-a523-rproc.yaml
-@@ -0,0 +1,152 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/remoteproc/allwinner,sun55i-a523-rproc.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Allwinner A523 XuanTie E906 RISC-V Remote Processor
-+
-+maintainers:
-+  - Tim Michals <tcmichals@gmail.com>
-+
-+description:
-+  The Allwinner A523, A527 and T527 (sun55i) SoCs contain a T-Head XuanTie
-+  E906 RISC-V core next to the Cortex-A55 cluster. The core runs from a
-+  dedicated 256 KiB SRAM, can also use a second 256 KiB SRAM and DRAM,
-+  and a remap register shared with the HiFi4 DSP shares a further 512 KiB
-+  SRAM (SRAM A3_2) with the core's subsystem. Its reset vector is set in a
-+  register of its configuration block, and it exchanges notifications with
-+  the Cortex-A55 host through the message box.
-+
-+properties:
-+  compatible:
-+    const: allwinner,sun55i-a523-rproc
-+
-+  reg:
-+    items:
-+      - description: Configuration block, including the boot address register
-+      - description: SRAM A3_0, the core's dedicated SRAM space 0
-+      - description: SRAM A3_1, the core's SRAM space 1
-+      - description: SRAM remap control register
-+
-+  reg-names:
-+    items:
-+      - const: cfg
-+      - const: sram-a3-0
-+      - const: sram-a3-1
-+      - const: remap
-+
-+  clocks:
-+    items:
-+      - description: Configuration block bus clock
-+      - description: RISC-V core clock
-+      - description: MCU public SRAM bus clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: core
-+      - const: sram
-+
-+  resets:
-+    items:
-+      - description: Configuration block reset
-+      - description: RISC-V core reset
-+      - description: MCU public SRAM reset
-+      - description: RISC-V debug module reset
-+
-+  reset-names:
-+    items:
-+      - const: cfg
-+      - const: core
-+      - const: sram
-+      - const: debug
-+
-+  mboxes:
-+    description:
-+      Message box channel to the RISC-V core. Each channel has a FIFO in
-+      each direction, so it carries notifications both ways. Required only
-+      when exchanging notifications with the host.
-+    maxItems: 1
-+
-+  firmware-name:
-+    maxItems: 1
-+
-+  memory-region:
-+    description:
-+      Reserved memory shared with the E906. Which regions are needed
-+      depends on the firmware, not on the SoC; firmware that runs only from
-+      the two SRAMs and does not use virtio needs none. When the property is
-+      present, the first region is always the virtio vring and buffer pool,
-+      a shared-dma-pool, in DRAM or in one of the E906 SRAMs. A region for
-+      firmware code and data in DRAM, and then a trace buffer, may follow
-+      in that order. Firmware with a DRAM region or a trace buffer but no
-+      virtio pool is not supported.
-+    minItems: 1
-+    items:
-+      - description: Virtio vring and buffer pool, a shared-dma-pool
-+      - description: Firmware code and data in DRAM
-+      - description: Trace buffer
-+
-+  memory-region-names:
-+    minItems: 1
-+    items:
-+      - const: vram
-+      - const: dram
-+      - const: trace
-+
-+  power-domains:
-+    items:
-+      - description: RISC-V core power domain
-+      - description: SRAM power domain
-+
-+  power-domain-names:
-+    items:
-+      - const: riscv
-+      - const: sram
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - power-domains
-+  - power-domain-names
-+
-+dependencies:
-+  memory-region-names: [ memory-region ]
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/sun55i-a523-mcu-ccu.h>
-+    #include <dt-bindings/power/allwinner,sun55i-a523-ppu.h>
-+    #include <dt-bindings/reset/sun55i-a523-mcu-ccu.h>
-+
-+    remoteproc@7130000 {
-+        compatible = "allwinner,sun55i-a523-rproc";
-+        reg = <0x07130000 0x1000>,
-+              <0x07280000 0x40000>,
-+              <0x072c0000 0x40000>,
-+              <0x07010364 0x4>;
-+        reg-names = "cfg", "sram-a3-0", "sram-a3-1", "remap";
-+        clocks = <&mcu_ccu CLK_BUS_MCU_RISCV_CFG>,
-+                 <&mcu_ccu CLK_MCU_RISCV>,
-+                 <&mcu_ccu CLK_BUS_MCU_PUBSRAM>;
-+        clock-names = "bus", "core", "sram";
-+        resets = <&mcu_ccu RST_BUS_MCU_RISCV_CFG>,
-+                 <&mcu_ccu RST_BUS_MCU_RISCV_CORE>,
-+                 <&mcu_ccu RST_BUS_MCU_PUBSRAM>,
-+                 <&mcu_ccu RST_BUS_MCU_RISCV_DEBUG>;
-+        reset-names = "cfg", "core", "sram", "debug";
-+        power-domains = <&ppu PD_RISCV>, <&ppu PD_SRAM>;
-+        power-domain-names = "riscv", "sram";
-+        mboxes = <&msgbox 9>;
-+        memory-region = <&riscv_vram>, <&riscv_dram>;
-+        memory-region-names = "vram", "dram";
-+        firmware-name = "riscv-firmware.elf";
-+    };
+Changes since v1:
+- Patch 1: Remove broken RBS2 programming in ndesc_rx_set_on_ring(),
+  cap dma_buf_sz for normal descriptors in stmmac_setup_dma_desc(),
+  keep norm_set_tx_desc_len_on_ring() at
+  FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047), and document the
+  2033..2044 B single-descriptor RX trade-off.
+- Patch 2: Cap dma_buf_sz to BUF_SIZE_8KiB for enhanced descriptors in
+  chain mode in stmmac_setup_dma_desc(), note the dual-buffer 16 KiB
+  fit (2 * 8176 <= 16368), and document the 8177..8188 B chain-mode RX
+  trade-off.
+- Tighten commit-message wording on 64/128-bit alignment behavior to
+  match the cited DWMAC 3.x manuals directly.
+- Link to v1:
+  https://lore.kernel.org/r/20261208145335.2357050-1-wens@kernel.org
+
+Testing:
+- Standalone testing (Patch 1 + Patch 2 on net):
+  - Rockchip RK3328 (ROC-RK3328-CC, DWMAC1000 v3.50a, ring mode, normal
+    descriptors): verified RDES1 = 0x800007f0 (RBS1 = 2032, RBS2 = 0,
+    RDES3 = 0) at MTU 2022, clean ring-mode TX across 2028..2036 B
+    Ethernet frames, byte-exact RX up to 2032 B (w/ FCS) and clean
+    rx_length drops above 2032 B with zero DMA/MMC errors.
+  - Allwinner H616 (Orange Pi Zero 2, dwmac-sun8i, chain mode, normal
+    descriptors): verified RDES1 = 0x010007f0 (2032 B) at MTU 2022,
+    lossless RX up to 2032 B (w/ FCS) and clean rx_length drops above
+    2032 B.
+  - Allwinner T527 (Orange Pi 4A, DWMAC4/5 v5.20a) and Rockchip RK3568
+    (ROCK 3A, DWMAC4/5 v5.10a): verified RBSZ = 1536 at MTU 1500,
+    RBSZ = 2048 at MTU 2020 (BUF_SIZE_2KiB unchanged), RBSZ = 8176 at
+    MTU 4096/6000, and RBSZ = 16368 at MTU 8162; byte-exact UDP RX
+    across 8172..8194 B Ethernet frames (zero 4-byte page-pool splice)
+    and 32 MiB SHA-256 TCP at MTU 9000 with zero MMC/DMA errors.
+- Full-stack jumbo-frame testing on Allwinner H3 (arm32), H616, T527,
+  A733 (Radxa Cubie A7A, DWMAC4/5 v5.30a: RBSZ 1536/2048/8176/16368,
+  90/90 byte-exact UDP echo up to 9014 B, 32 MiB bidir SHA-256 TCP at
+  974.3/989.1 Mbps, and 802.1Q VLAN-100 at 989.0/990.9 Mbps, zero
+  errors), and Rockchip RK3328 and RK3568, plus out-of-tree
+  allmodconfig and allyesconfig W=1 builds and C=1 sparse checks on arm
+  and arm64. Enhanced descriptors were compile-tested only.
+
+Thanks
+ChenYu
+
+Chen-Yu Tsai (2):
+  net: stmmac: Explicitly limit normal descriptor buffer sizes
+  net: stmmac: Align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor
+    field
+
+ drivers/net/ethernet/stmicro/stmmac/common.h  |  2 +-
+ drivers/net/ethernet/stmicro/stmmac/descs.h   |  4 ++++
+ .../net/ethernet/stmicro/stmmac/descs_com.h   | 12 ++---------
+ .../net/ethernet/stmicro/stmmac/norm_desc.c   |  4 ++--
+ .../net/ethernet/stmicro/stmmac/stmmac_main.c | 24 +++++++++++++++++------
+ 5 files changed, 27 insertions(+), 19 deletions(-)
+
 -- 
 2.53.0
-
 
