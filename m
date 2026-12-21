@@ -2,61 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83DE26079604
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75126607B8D3
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wEjX0Np3;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+6WoRkz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NF0ESXzV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=; b=wEjX0Np31Jd/52
-	7t06Slq/zL82d0Qg0gX2e12LX3JihPcguFT06hOonwwXypMloDh1FZXn3m9ayooUaX0pZKT5awAux
-	SIPNUJf8LIsPICHjy85wxT9JfOqBnDI4Bmrcn0o4MmQwX/IjvTbfhX2xOUu3kPerg0EBVplH7OGtk
-	JpT8GmqzFT+j80h+ByjHF5utSUU7XY4KZ0s6YIqSOqhl3RzQNRjUhgAyjfzKWOuS9N13GSTZdidtf
-	uTMbXih1XTtO9LLVHzzz+rXfWZf9jU9hd8Ddw2Dx+kZegQDL/GLuLk3aUi3Lz8x0DFtstJ+to2DTO
-	mBVIRLvge6MPNYGKmrYw==;
+	List-Owner; bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=; b=NF0ESXzVdSsB/r
+	1I2MSIP3EwZIovdMEvtRvuxCxZqEVdZ6gAsp4T1Yh9MJP/kmhjNzd2XsHjEyuvsD/N6s0EXxXECiV
+	SzWyeidg+QUYhxtTvLVBbq8iINdE8orYAplNjzT1N4XzpuRUTy09JQ+4HvhrCDXsKF8CH//dK0KWV
+	TUI4z2WdHbXpnnlpsko40VmskAkeMAUk4oUhjWvYDia8cTCh4K/yHC37YJl6yuSgk5L/wKXfCiOAA
+	s5ot2v4uIHQiyYJZU7MpF5INyshwFaFFtz8dgQY8nrRp3kjM6lGzqFbMJLPct1TfB1onqVyvCu1z6
+	PJu9W/vPzbdOWm4QjqkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgzn-00000008eSn-1SYX;
-	Mon, 21 Dec 2026 17:16:23 +0000
+	id 1xfh05-00000008eb2-136j;
+	Mon, 21 Dec 2026 17:16:41 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgzl-00000008eSS-2vQX;
-	Mon, 21 Dec 2026 17:16:21 +0000
+	id 1xfh04-00000008eaX-1GtY
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:16:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id F314F6218C;
-	Mon, 21 Dec 2026 17:16:20 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6650C1F000D9;
-	Mon, 21 Dec 2026 17:16:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 981736217E;
+	Mon, 21 Dec 2026 17:16:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEF71F000DB;
+	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873380;
-	bh=yl2vW6RVgQAM0D7/9HjS5MTGK+uaA1kF8TbBhn053ic=;
+	s=k20260515; t=1797873399;
+	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=K+6WoRkz79MNKFqYhRiI693fBVwfeZMq2mMt9Q7n+JSpA71+Km0lOYU+RVsBMiCBN
-	 4QY5YG36UyNfXognnD1bcP4sQ0cRAp3TL4nbVUhHPCECrN9mIQJtoS1MA1iNKWmdzk
-	 EaLO/PrPBn0CVphPnEzCUxmdzmtfeqoH4ok9dcrSzoW64UVsuppOwi1ShPwYEIMhHu
-	 an6Qvboc0G9nOjM0w+OvWY5eb/kRkJVV+x5WFvNSovTREyOz5FGrfcSYctt4rrsT0S
-	 WKuHTCW0e0sLPpPtsBxGLo4VlTB27aYOthdQtTyQSbnKRqnoKbt9pZzWB56lWmpHMB
-	 O2C6XspwMHlog==
+	b=baTCAthyeNJMB8m07Pq6186E9QfyYdvo/a2RV2dD3pH0XRMWUmJq228mNWyN2yGi7
+	 WinLOCNn7xOS0woaCWxIgNJAQsPgBvhuYkK1LqLLxR1cNwSHwUQz33e9DQhxH13u+Y
+	 5SEbjLcZcJSH2GrzrxBXXpP2klHx7/kFO5oKqMGS3BeMDgYU9ETCYJ8HkipAZAInzA
+	 lkrOwBbCJKDiao7BQlaw4EC5tez6J3RXyy5K4MX58FYHXCiUdnrLV1RknxzdnfDNze
+	 MfDSI6vOiSIvd2OcQRZ6vC5/Nnqwk1uThcmPLqHO6keGp2Ir6iCdnOqJuR/KLBbSSH
+	 dBPivFT9oYobA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Vladislav Leonov <vlad@zlab.su>,
-	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>,
+Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
+	Abel Vesa <abel.vesa@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
+	Bjorn Andersson <andersson@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	jic23@kernel.org,
-	heiko@sntech.de,
-	linux-iio@vger.kernel.org,
+	catalin.marinas@arm.com,
+	will@kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] iio: adc: rockchip_saradc: Add support for RV1106
-Date: Mon, 21 Dec 2026 11:50:15 -0500
-Message-ID: <20261221171316.1184659-100-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] arm64: defconfig: Enable PMIC5 Gen3 ADC thermal monitor
+Date: Mon, 21 Dec 2026 11:50:24 -0500
+Message-ID: <20261221171316.1184659-109-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -85,423 +87,311 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Vladislav Leonov <vlad@zlab.su>
+From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
 
-[ Upstream commit 1c03ac89d78954799438935ccc3382e83ed9d34c ]
+[ Upstream commit 897cf6d54f366885e190e75b3a221e7b3ae35065 ]
 
-The Successive Approximation ADC (SARADC) in RV1106 uses the v2
-controller and supports:
-- 10-bit resolution
-- Up to 1MS/s sampling rate
-- 2 single-ended input channels
+All Qualcomm Hamoa-based devices uses PMIC5 Gen3 ADC connected to
+thermistors for measuring temperature across the system.
 
-"dt-bindings: iio: adc: rockchip-saradc: Add RV1106 compatible"
-documents "rockchip,rv1106-saradc" as falling back to
-"rockchip,rk3588-saradc" (see Link below). The two IP blocks are not
-equivalent, though: per the RV1106 TRM v0.3, chapter 20 (SAR-ADC),
-RV1106 only has 2 channels at 10-bit resolution, versus 8 channels
-at 12-bit on RK3588. Without a dedicated match entry, the driver
-binds via the fallback compatible and uses the RK3588 channel table,
-which reports 8 channels instead of 2, and an in_voltage_scale that
-is off by exactly 4x (4096 vs 1024 full-scale).
+Enable the Qualcomm PMIC Gen3 ADC, and it's associated ADC_TM auxiliary,
+drivers to enable these use cases.
 
-Add a dedicated compatible/data pair for RV1106 with the correct
-2-channel, 10-bit layout.
-
-Tested on a custom RV1106-based board, with:
-
-  &saradc {
-	vref-supply = <&vcc_saradc>; /* 1.8V fixed regulator */
-	status = "okay";
-  };
-
-Before this patch:
-  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
-  8
-  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
-  0.439453125
-
-After this patch:
-  # ls /sys/bus/iio/devices/iio:device0/in_voltage*_raw | wc -l
-  2
-  # cat /sys/bus/iio/devices/iio:device0/in_voltage_scale
-  1.757812500
-
-Link: https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid/
-Signed-off-by: Vladislav Leonov <vlad@zlab.su>
-Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+Link: https://lore.kernel.org/r/20260905-hamoa-sys-therm-v2-3-1cb8c958c981@oss.qualcomm.com
+Signed-off-by: Bjorn Andersson <andersson@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The 7.3.6 tree already documents `rockchip,rv1106-saradc`, but the
-SARADC driver still has no match entry for it. This patch supplies that
-entry so RV1106 boards stop inheriting the RK3588 channel table.
+**Backport `897cf6d54f36` to the checked-out v7.3.6 tree.** Its arm64
+defconfig builds the Qualcomm PMIC temperature-alarm driver but omits
+the Gen3 ADC that eight Hamoa alarm nodes now reference. When that
+provider is missing, the alarm probe returns `-EPROBE_DEFER` before
+registering its thermal zone or requesting its alarm interrupt. Enabling
+the ADC as a module corrects that regression. The companion thermal-
+monitor module also has consumers in this tree. [Hamoa alarm
+node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/hamoa-
+pmics.dtsi:419) · [IIO provider lookup](/home/sasha/linux-
+cve/drivers/iio/inkern.c:158) · [Alarm probe](/home/sasha/linux-
+cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:788)
 
-## Phase 1: Commit message forensics
+### Phase 1 — Commit message
 
-**Step 1.1.** Subject: `iio: adc: rockchip_saradc`. Action verb:
-**Add**. Claimed intent: give the RV1106 SARADC its own compatible and
-channel table.
+- **1.1 Record:** `arm64: defconfig` · `Enable` · Build the Qualcomm
+  PMIC5 Gen3 ADC and its auxiliary thermal monitor as modules.
+- **1.2 Record:** `Reviewed-by` Abel Vesa
+  `<abel.vesa@oss.qualcomm.com>`, `Acked-by` Krzysztof Kozlowski
+  `<krzysztof.kozlowski@oss.qualcomm.com>`, `Tested-by` Shawn Guo
+  `<shengchao.guo@oss.qualcomm.com>`, and two `Signed-off-by` entries
+  from Bjorn Andersson, `<bjorn.andersson@oss.qualcomm.com>` and
+  `<andersson@kernel.org>`. The `Link` identifies the v2 submission.
+  There are no `Fixes`, `Reported-by`, or stable `Cc` trailers.
+  [Original patch](https://lore.kernel.org/r/20260905-hamoa-sys-
+  therm-v2-3-1cb8c958c981@oss.qualcomm.com)
+- **1.3 Record:** The author describes system thermistors wired to the
+  ADC on Hamoa devices. The message gives no affected release, crash
+  trace, or report of overheating.
+- **1.4 Record:** There is a fix behind the enablement wording. Local
+  commit `f969097d49663` added named ADC references to *existing* PMIC
+  alarms. Before that change the alarm driver could proceed without an
+  ADC. With a named but unregistered provider, it must defer.
 
-**Step 1.2.** Tags present:
-- `Link:` https://lore.kernel.org/all/20260714131631.v2.1.0b846080833e4b
-  836793c43fc26d1c6d817cf9b4@changeid/ (Simon Glass’s binding patch, not
-  a bug tracker)
-- `Signed-off-by: Vladislav Leonov <vlad@zlab.su>` (author)
-- `Signed-off-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>`
-  (IIO maintainer, applied the patch)
-- No `Fixes:`, `Reported-by:`, `Tested-by:`, `Reviewed-by:`, `Acked-
-  by:`, or `Cc: stable`. Absence of stable tags is expected for this
-  review and is not treated as a negative signal.
+### Phase 2 — Diff
 
-**Step 1.3.** The binding that this tree already merged
-(`bdba14f6122cb`) documents `rockchip,rv1106-saradc` as falling back to
-`rockchip,rk3588-saradc`. The RV1106 TRM (v0.3, chapter 20) describes 2
-single-ended channels at 10-bit, 1 MS/s. RK3588 in this driver is 8
-channels at 12-bit. With only the fallback, sysfs shows 8
-`in_voltage*_raw` files and `in_voltage_scale` of `0.439453125` (1.8 V /
-4096). After the patch the same board shows 2 channels and `1.757812500`
-(1.8 V / 1024). The author reproduced that on a custom RV1106 board with
-a 1.8 V `vref-supply`.
+- **2.1 Record:** One file, `arch/arm64/configs/defconfig`, two
+  additions, zero removals. No function changes.
+- **2.2 Record:** The first hunk selects
+  `CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m`. The second selects its provider,
+  `CONFIG_QCOM_SPMI_ADC5_GEN3=m`. Generating the defconfig before and
+  after the patch confirmed both modules become enabled.
+- **2.3 Record:** The defect is a configuration mismatch between a
+  device-tree consumer and its provider. The older `QCOM_SPMI_ADC5`
+  driver already selected by defconfig has a different OF match table
+  and cannot bind `qcom,spmi-adc5-gen3`. [Older
+  driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-adc5.c:805) ·
+  [Gen3 driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-
+  adc5-gen3.c:542)
+- **2.4 Record:** Both additions select existing drivers. The change
+  introduces no interface or thermal thresholds. Its runtime risk comes
+  from activating those drivers on matching hardware. One known multi-
+  instance limitation is recorded in Phase 8.
 
-**Step 1.4.** The subject says “Add support,” but the body is a
-hardware-correctness fix: the existing fallback binds the wrong
-`rockchip_saradc_data`. It is a device-ID addition to a driver that
-already implements the v2 controller.
+### Phase 3 — Git history
 
-## Phase 2: Diff analysis
+- **3.1 Record:** Blame attributes the adjacent older-generation
+  defconfig entries to `57d6ca98ba38` and `2dcb404529f4`. The relevant
+  regression dates to `f969097d49663`, which added `io-channels` to
+  alarm nodes that already existed. Ancestry places it in v7.3 starting
+  with v7.3-rc1.
+- **3.2 Record:** There is no `Fixes` target to follow. Comparing
+  `f969097d49663` with its parent independently identified the change in
+  probe behavior.
+- **3.3 Record:** The ADC implementation (`baff45179e902`), shared-
+  interrupt support (`b39f9b4b21df8`), thermal-monitor support
+  (`948ee3a74f356`), and its missing-source-file correction
+  (`cebe359188013`) are all ancestors of local `HEAD`.
+- **3.4 Record:** `MAINTAINERS` lists Bjorn Andersson as an ARM/Qualcomm
+  maintainer. His path-limited history includes other Qualcomm defconfig
+  work, including `3871b51a6842`, and both Hamoa device-tree companions
+  in this series. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:3432)
+- **3.5 Record:** The two config selections stand alone for the existing
+  PMIC alarms. The series’ Hamoa CRD board-level throttling policy
+  separately needs `aac6b2ca472ee` and `4d80ac275534f`. Neither is in
+  this checkout, so that policy earns no credit in this verdict.
 
-**Step 2.1.** One file, `drivers/iio/adc/rockchip_saradc.c`, about +16
-lines. New symbols: `rockchip_rv1106_saradc_iio_channels[]`,
-`rv1106_saradc_data`, and one `of_device_id` row. Scope: single-file
-data-table addition.
+### Phase 4 — Mailing-list evidence
 
-**Step 2.2.** Before: a DT compatible list of `rockchip,rv1106-saradc`,
-`rockchip,rk3588-saradc` matches `rk3588_saradc_data` (8×12-bit, v2
-start/read, 1 MHz). A DT that lists only `rockchip,rv1106-saradc`
-matches nothing, and `rockchip_saradc_probe()` returns `-ENODEV` from
-`of_device_get_match_data()`. After: the rv1106 row is selected first
-and publishes 2×10-bit channels, still using `rockchip_saradc_start_v2`
-/ `rockchip_saradc_read_v2` at 1 MHz. Other compatibles are unchanged.
+- **4.1 Record:** `b4 dig` matched patch 3/3 by patch ID. It found v1 on
+  August 30 and v2 on September 5. Both contained the same two config
+  additions. Krzysztof suggested wording changes and acknowledged the
+  patch. Review concerns about fan behavior and trip points concerned
+  the companion device-tree policy, which changed in v2. I found no
+  objection to the config selections in either retrieved thread. [v1 rev
+  iew](https://lore.kernel.org/r/06e15a0c-d87c-4e0d-8f04-
+  9e25dfc5021a@kernel.org) · [v2 thread](https://lore-
+  kernel.gnuweeb.org/all/20260905-hamoa-sys-
+  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
+- **4.2 Record:** `b4 dig -w` identified Qualcomm maintainers Bjorn
+  Andersson and Konrad Dybcio, DT maintainers Rob Herring, Krzysztof
+  Kozlowski and Conor Dooley, and the `linux-arm-msm`, `devicetree`, and
+  `linux-kernel` lists. Abel Vesa reviewed the config patch. Shawn Guo
+  explicitly reported testing it on **Nord**. [Tester’s
+  reply](https://lore.kernel.org/r/apjg5Ta-PatEeqC3@QCOM-aGQu4IUr3Y)
+- **4.3 Record:** The commit links to the submission. The retrieved
+  discussion supplies a platform test, but no incident report or
+  affected-user count for the Hamoa probe regression.
+- **4.4 Record:** Patch 1 declares the Hamoa ADC a thermal-sensor
+  provider. Patch 2 supplies seven CRD thermistor zones and board
+  cooling policy. Patch 3 selects the drivers. The first two patches are
+  unnecessary for the existing alarms’ IIO channel lookup. [Series and
+  diffs](https://lore-kernel.gnuweeb.org/all/20260905-hamoa-sys-
+  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
+- **4.5 Record:** Neither retrieved thread contained a stable nomination
+  or objection. Direct stable-archive queries returned errors, and an
+  indexed search yielded no stable-specific discussion. The wider
+  stable-list history remains **unverified**.
 
-**Step 2.3.** Category: hardware ID / wrong platform data (logic
-correctness). `rockchip_saradc_read_raw()` reports scale as
-`IIO_VAL_FRACTIONAL_LOG2` with `*val2 = chan->scan_type.realbits`. For a
-1.8 V reference, `uv_vref/1000 = 1800`, so 12-bit is `1800/4096 =
-0.439453125` and 10-bit is `1800/1024 = 1.7578125`. Those are the
-numbers in the commit message. No locks, refcounts, or allocations
-change.
+### Phase 5 — Code semantics
 
-**Step 2.4.** The new table follows the existing per-SoC pattern
-(`rk3528` is the closest: v2, 10-bit, 1 MHz, but 4 channels, so it
-cannot be reused). Regression risk is limited to boards that declare
-`rockchip,rv1106-saradc`. Every other match entry is untouched.
+- **5.1 Record:** The diff changes no functions. The relevant existing
+  entry points are `adc5_gen3_probe()`, `qpnp_tm_probe()`, and
+  `adc_tm5_probe()`.
+- **5.2 Record:** The SPMI PMIC driver populates its DT children as
+  platform devices. The ADC and PMIC alarm bind through platform-driver
+  match tables. The Gen3 thermal monitor binds through the auxiliary
+  bus. [PMIC child enumeration](/home/sasha/linux-cve/drivers/mfd/qcom-
+  spmi-pmic.c:284)
+- **5.3 Record:** `adc5_gen3_probe()` registers the IIO provider. It
+  creates the auxiliary device when it finds channels marked `qcom,adc-
+  tm`. `adc_tm5_probe()` registers the corresponding thermal zones and
+  requests interrupts. [ADC probe](/home/sasha/linux-
+  cve/drivers/iio/adc/qcom-spmi-adc5-gen3.c:801) · [Thermal monitor
+  probe](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-adc-
+  tm5-gen3.c:342)
+- **5.4 Record:** The decisive path is `qpnp_tm_probe()` →
+  `devm_iio_channel_get("thermal")` → firmware-node lookup →
+  `-EPROBE_DEFER` when the IIO provider is absent. The probe returns
+  before zone registration and IRQ setup. Device probing triggers the
+  failure. Userspace observes the missing temperature zone. [Probe
+  return](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-temp-
+  alarm.c:793) · [Zone and IRQ registration](/home/sasha/linux-
+  cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:867)
+- **5.5 Record:** The compiled local SM8650 QRD device tree contains one
+  Gen3 ADC and seven `qcom,adc-tm` channels. Its skin, camera-flash, and
+  other thermal zones give the auxiliary module a concrete use
+  independent of the missing Hamoa CRD policy. [SM8650 QRD
+  zones](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/sm8650-qrd.dts:162)
 
-## Phase 3: Git history
+### Phase 6 — Applicability to the checkout
 
-**Step 3.1.** `rk3588_saradc_data` and its 8×12-bit table came from
-`757953f8ec6916` (Simon Xue, 2023-06-04). `rockchip_saradc_start_v2` /
-`read_v2` are the same commit. That code is in this tree. The wrong
-binding of RV1106 onto that table came later, from the compatible
-addition below.
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138e`. Its generated arm64 defconfig has
+  `QCOM_SPMI_TEMP_ALARM=m` and the Gen3 ADC disabled. The compiled
+  X1E80100 CRD device tree contains eight references to that ADC and
+  zero `qcom,adc-tm` flags. The provider alone resolves the missing
+  dependency for those alarms.
+- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
+  second applied with a three-line offset. With the exact patch applied
+  to an isolated copy, both driver objects cross-compiled for AArch64.
+- **6.3 Record:** The generated baseline configuration, current match
+  tables, and path-limited defconfig history show no equivalent local
+  fix. The later `e5f18210c8e8c` corrects temperature-map indexing in
+  the alarm driver and leaves the missing provider untouched.
 
-**Step 3.2.** This commit has no `Fixes:` tag. The related binding fix
-does: `da7c937e0abc8` fixes `bdba14f6122cb` (“dt-bindings: iio: adc:
-rockchip-saradc: Add RV1106 compatible”). Both are ancestors of HEAD.
-`bdba14f6122cb` (committed 2026-07-20) put `rockchip,rv1106-saradc` in
-the RK3588 fallback enum. `da7c937e0abc8` (committed 2026-09-01, merged
-in v7.3-rc6 via `iio-fixes-for-7.3a`) moved it to a standalone
-compatible and says that matches “the dedicated match table entry added
-by the driver patch.” That driver entry is not in this tree.
+### Phase 7 — Subsystem context
 
-**Step 3.3.** Recent driver history is other SoC tables and unrelated
-IIO cleanups (`rk3528` in `8a9aa0bbd615c`, `rk3562` in `1e30116da036b`).
-None add RV1106. The patch is not labeled `X/Y`. The binding half is
-already applied; this commit is the missing driver half and does not
-need further prerequisites.
+- **7.1 Record:** **IMPORTANT, platform-specific.** The affected
+  functions are Qualcomm PMIC temperature measurement and Linux thermal-
+  alarm handling. The changed file is the arm64 default build
+  configuration.
+- **7.2 Record:** The local history shows active development in both the
+  defconfig and Qualcomm thermal drivers, including the Gen3
+  implementation, shared-IRQ support, and subsequent alarm-driver fixes.
 
-**Step 3.4.** Vladislav Leonov’s only commits reachable from HEAD are
-the binding fix and `df82be40ae086` (schema enum regrouping). Jonathan
-Cameron is the IIO maintainer and applied this patch. Heiko Stuebner
-acked the original (incorrect) fallback binding.
+### Phase 8 — Impact and risk
 
-**Step 3.5.** The patch uses `SARADC_CHANNEL()`,
-`rockchip_saradc_start_v2`, `rockchip_saradc_read_v2`, and the existing
-`of_device_id` array. All of those are in this file. It applies on its
-own. `git merge-base --is-ancestor` confirms the driver change itself is
-not an ancestor of HEAD.
+- **8.1 Record:** The affected population is arm64 defconfig users
+  booting a DT with these Qualcomm devices. A kernel configuration that
+  already builds the provider avoids this omission.
+- **8.2 Record:** Normal device enumeration is sufficient. A declared
+  ADC channel and an absent provider produce the deferral without a
+  race, an unprivileged action, or a thermal trip.
+- **8.3 Record:** **High functional impact on affected hardware.** Linux
+  loses monitoring and alarm IRQ handling for the affected PMIC zones.
+  For example, `pm8550-thermal` already declares a 95°C passive trip and
+  a 115°C hot trip. Actual overheating, a shutdown failure, or a crash
+  was not verified. [Local trip definitions](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/qcom/hamoa-pmics.dtsi:15)
+- **8.4 Record:** **High benefit on affected boards, low backport
+  risk.** One limitation is real: the local driver gives auxiliary
+  devices the same instance ID. Later commit `25d15b4192b9a` fixes a
+  collision when two ADC instances both have monitored channels. Each of
+  the two compiled board DTs examined here has only one Gen3 ADC. That
+  later fix is independent of restoring the Hamoa alarm provider. [Local
+  auxiliary-device creation](/home/sasha/linux-cve/drivers/iio/adc/qcom-
+  spmi-adc5-gen3.c:613)
 
-## Phase 4: Mailing list
+### Phase 9 — Stable decision
 
-**Step 4.1.** `b4` retrieved the thread for
-`20260714131631.v2.1.0b846080833e4b836793c43fc26d1c6d817cf9b4@changeid`
-(8 messages). Simon Glass’s v2 binding claimed RV1106 is compatible with
-RK3588. Krzysztof Kozlowski acked it, Heiko Stuebner reviewed it, and
-Jonathan Cameron applied it on 2026-07-20. On 2026-08-10 Vladislav
-replied on that thread with this driver patch
-(`20260810090826.146758-1-vlad@zlab.su`). Jonathan’s 2026-08-15 reply:
-the DT binding should not claim the fallback, and “looks good to me.” No
-NAK. No newer revision of the driver diff; the committed text matches
-that submission. Jonathan later asked for the binding change and the
-driver change to be resent as one series. The binding fix went out as
-`20260816113636.33635-1-vlad@zlab.su` and is what landed as
-`da7c937e0abc8`.
+- **9.1 Record:** The evidence for backporting is the existing alarm
+  regression, an independent in-tree consumer of the auxiliary module, a
+  clean apply, successful object builds, and a reported platform test.
+  The limits are the absent CRD board policy and the multi-instance
+  issue. Runtime behavior on local v7.3.6 hardware and the number of
+  affected users remain unverified.
+- **9.2 Record:**
 
-**Step 4.2.** Original binding recipients included Jonathan Cameron,
-Heiko Stuebner, the Rockchip, IIO, and devicetree lists, Krzysztof
-Kozlowski, Rob Herring, and Conor Dooley. The driver patch was reviewed
-by the IIO maintainer. The binding fix was reviewed by Joshua Crofts;
-the committed binding also carries `Acked-by: Conor Dooley` and
-`Suggested-by: Jonathan Cameron`.
+  | Stable criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Kconfig resolves both symbols,
+  both objects compile, and Shawn Guo tested the change on Nord. |
+  | Fixes a real user-visible bug | PASS | A missing named provider
+  prevents registration of existing PMIC thermal zones. |
+  | Important issue | PASS | The affected alarm drivers cannot provide
+  temperature monitoring or handle their IRQs. |
+  | Small and contained | PASS | Two additions in one defconfig. |
+  | No new feature or API implementation | PASS | Both drivers and their
+  interfaces exist in v7.3.6. |
+  | Applies to this tree | PASS | Both hunks apply without modification.
+  |
 
-**Step 4.3.** No syzbot, bugzilla, or multi-reporter thread. The bug
-report is the author’s before/after sysfs capture on one RV1106 board,
-and it matches the scale formula in `rockchip_saradc_read_raw()`.
+- **9.3 Record:** No special exception is needed. This qualifies under
+  the ordinary real-bug criterion. [Local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8)
+- **9.4 Record:** The existing Hamoa alarm dependency justifies taking
+  the candidate on its own. The SM8650 QRD device tree provides a
+  separate reason to retain the second module selection.
 
-**Step 4.4.** Two related patches: this driver change, and the binding
-fix already in 7.3.6. No third patch is required for the driver change
-to work. `of_match_device()` selects the first DT compatible that
-appears in `rockchip_saradc_match[]`, so a node that still lists the
-RK3588 fallback binds to the new 2×10-bit table once this entry exists.
+### Verification
 
-**Step 4.5.** A direct stable-list search returned HTTP 403. In the
-retrieved development thread nobody asked for `Cc: stable` and nobody
-objected to the driver change. The binding fix, which has an explicit
-`Fixes:` tag, was merged to v7.3-rc6 inside `iio-fixes-for-7.3a`. That
-pull does not touch `rockchip_saradc.c`. The runtime fix is what is
-missing from this tree.
-
-## Phase 5: Code semantics
-
-**Step 5.1.** No new functions. New data is consumed by existing
-`rockchip_saradc_probe()` and `rockchip_saradc_read_raw()`.
-
-**Step 5.2.** `rockchip_saradc_probe` is the platform `probe` and runs
-when `of_match_table` hits. `read_raw` is registered as
-`rockchip_saradc_iio_info.read_raw`, so it serves sysfs
-`in_voltage*_raw` / `in_voltage_scale` and in-kernel IIO consumers
-(`#io-channel-cells = <1>`). Not an interrupt handler and not a core hot
-path. `CONFIG_ROCKCHIP_SARADC` is `m` in `arch/arm64/configs/defconfig`
-and `arch/arm/configs/multi_v7_defconfig`, and depends on `ARCH_ROCKCHIP
-|| COMPILE_TEST`.
-
-**Step 5.3.** Probe calls `of_device_get_match_data()`, then programs
-`indio_dev->channels` and `num_channels` from the matched table and sets
-the converter clock to `clk_rate`. Scale uses `scan_type.realbits` from
-that same table. v2 reads `SARADC2_DATA_BASE + channel * 4` (`0x120 +
-ch*4`). Channel 7 is offset `0x13c`. RK3588 maps a 64 KiB window
-(`rk3588-base.dtsi`), so that offset is inside an RK3588 mapping. There
-is no RV1106 dts in this tree, so an out-of-window MMIO fault on a
-smaller RV1106 `reg` is not established.
-
-**Step 5.4.** Reachable when a board DT enables the SARADC node and the
-module is loaded or built in. Userspace can read the resulting IIO sysfs
-files. There is no in-tree RV1106 `.dts` / `.dtsi`; the users are out-
-of-tree boards. The author did hit the path on real hardware.
-
-**Step 5.5.** The same per-SoC table pattern is how RK3528, RK3562,
-RK3568, and RK3588 are described. No second RV1106-shaped gap showed up
-in this file. `rockchip,rk3576-saradc` remains a documented fallback to
-RK3588 and has no private driver row; that is outside this patch.
-
-## Phase 6: This tree
-
-**Step 6.1.** HEAD is `v7.3.6` (`VERSION=7`, `PATCHLEVEL=3`,
-`SUBLEVEL=6`, commit `1a0388846138e`, 2026-11-23). `v7.3` is 2026-10-18.
-The driver file has the RK3588 table and no `rv1106` string. The binding
-file lists `rockchip,rv1106-saradc` as its own enum entry (the rc6 fix).
-From v7.3-rc1 through v7.3-rc5 the binding still had the RK3588
-fallback. So both behaviors this patch corrects are relevant here:
-fallback DTs still bind to 8×12-bit data, and standalone DTs that follow
-the current binding do not bind at all.
-
-**Step 6.2.** The insertion context (`rk3588_saradc_data` and the end of
-`rockchip_saradc_match[]`) matches the patch hunks exactly. Expected
-result: clean apply.
-
-**Step 6.3.** `git log --grep=RV1106 --
-drivers/iio/adc/rockchip_saradc.c` is empty. No earlier driver fix for
-this compatible is present. The binding-only fix does not change which
-`of_device_id` the driver selects.
-
-## Phase 7: Subsystem
-
-**Step 7.1.** IIO ADC driver under `drivers/iio/adc/`. Criticality:
-peripheral, one vendor SARADC. Wrong readings matter on boards that use
-those channels for voltage sensing (in-tree RK3588 boards already
-consume SARADC channels).
-
-**Step 7.2.** The file is actively extended (several SoC tables in 2025,
-plus buffer and clock fixes). The v2 ops this patch reuses have been in
-the tree since 2023.
-
-## Phase 8: Impact and risk
-
-**Step 8.1.** Affected users: RV1106 boards with this SARADC described
-in DT, when `CONFIG_ROCKCHIP_SARADC` is built. Not a universal kernel
-path. No in-tree board DTS turns the node on.
-
-**Step 8.2.** Trigger is device probe plus any read of the IIO channel.
-The author’s board did this at boot with the node `status = "okay"`. An
-unprivileged process that can open the IIO sysfs files sees the wrong
-scale and the extra channels. It is not a timing race.
-
-**Step 8.3.** Failure mode is wrong voltage data: 4× low scale, and six
-channels the hardware does not have. `SARADC_TIMEOUT` is 100 ms, so a
-conversion that never completes returns `-ETIMEDOUT` rather than hanging
-the system; that timeout-on-a-missing-channel outcome was not reproduced
-here and is not the basis of the decision. The demonstrated failure is
-the channel count and the scale. Severity: **HIGH** for those boards
-(systematic measurement error), not a kernel oops.
-
-**Step 8.4.** Benefit: RV1106 readings match the 2×10-bit converter, and
-the compatible that v7.3.6 already documents actually probes. Risk: very
-low. Sixteen lines of constant data, same callbacks the driver already
-uses for other v2 parts, no change to other SoCs, no new userspace API,
-no locking. The maintainer accepted the patch and the author tested it
-on hardware.
-
-## Phase 9: Synthesis
-
-**For backporting**
-- Real, hardware-tested bug in this tree: fallback match uses the RK3588
-  8×12-bit table, so scale is off by 4× and six phantom channels are
-  advertised.
-- v7.3-rc6 already dropped that fallback in the binding and points at a
-  driver match entry that was never merged here. Standalone
-  `rockchip,rv1106-saradc` nodes currently fail probe with `-ENODEV`.
-- Existing driver, new OF id plus the smallest table that makes that id
-  correct. That is the device-ID exception, not a new driver.
-- Obvious, contained, and the surrounding code matches, so it applies
-  cleanly. v2 helpers it calls are already present.
-
-**Against backporting**
-- The subject is “Add support,” and there is no in-tree RV1106 board
-  DTS. Only boards that carry this compatible are affected.
-- The 7.3 fixes pull took the binding change and not this driver hunk.
-  That is a routing fact, not evidence that the measurements are correct
-  today.
-- No crash, deadlock, or security impact was shown.
-
-**Unresolved**
-- The RV1106 TRM text was not checked independently. The sysfs numbers
-  follow from `realbits` and were measured by the author; they were not
-  re-run here.
-- Stable-list search was blocked (HTTP 403). The development thread
-  contains no stable nomination and no objection.
-
-**Stable-rules checklist**
-1. Obviously correct and tested: **PASS**. Same pattern as the other v2
-   tables; maintainer applied it; author measured before/after on
-   hardware; scale arithmetic matches `read_raw`.
-2. Fixes a real bug that affects users: **PASS**. Wrong channel count
-   and 4× scale on RV1106, and no probe at all for the compatible this
-   tree’s binding now requires.
-3. Important issue: **PASS**. Persistent wrong ADC data on that SoC, and
-   a documented compatible that does not bind. Not a crash.
-4. Small and contained: **PASS**. One file, about 16 added lines, no
-   other SoC behavior changes.
-5. No new features or APIs: **PASS**. New compatible and static channel
-   data for hardware the binding already describes. No new syscall,
-   attribute, or module parameter.
-6. Applies to this tree: **PASS**. Context matches; v2 ops and the match
-   table are present.
-
-**Exception category:** OF device-ID addition to an existing driver,
-required because the fallback id selects the wrong converter geometry.
-
-This should be backported to the checked-out 7.3.6 tree. The binding
-half of the fix is already in v7.3-rc6; without this driver entry,
-RV1106 SARADC nodes either report RK3588’s 8×12-bit results or do not
-bind.
-
-Verification:
-- [Phase 1] Parsed subject and tags from the given message. Tags: Link
-  to the Glass binding msgid, SOB Leonov, SOB Jonathan Cameron. No
-  Fixes/Reported-by/Cc stable.
-- [Phase 1] Scale numbers checked against `rockchip_saradc_read_raw()`:
-  1800/4096 = 0.439453125, 1800/1024 = 1.7578125.
-- [Phase 2] Diff is +16 lines in `drivers/iio/adc/rockchip_saradc.c`:
-  2×10-bit `SARADC_CHANNEL` table, `rv1106_saradc_data` using v2 ops at
-  1 MHz, one `of_device_id`.
-- [Phase 2] Current `rk3588` table is 8 channels at 12-bit (lines
-  332–349). No existing 2×10-bit v2 table (`rk3528` is 4×10-bit).
-- [Phase 3] `git blame`: RK3588 data from `757953f8ec6916`. Binding add
-  `bdba14f6122cb` and binding fix `da7c937e0abc8` are ancestors of HEAD.
-  Driver file has no rv1106 commit.
-- [Phase 3] `git merge-base --is-ancestor da7c937e0abc8 v7.3-rc6` is
-  true; it is not an ancestor of v7.3-rc5. Entered via merge
-  `049094c887806` (`iio-fixes-for-7.3a`). That pull’s saradc paths are
-  only the two binding commits.
-- [Phase 3] `git log --author='Vladislav Leonov'` shows only the two
-  binding commits. `git log --grep=RV1106 --
-  drivers/iio/adc/rockchip_saradc.c` is empty.
-- [Phase 4] `b4 mbox` on `20260714131631.v2.1.0b846080833e4b836793c43fc2
-  6d1c6d817cf9b4@changeid`: 8-message thread; driver patch is the
-  2026-08-10 reply; Jonathan wrote “looks good to me” and asked for a
-  binding fix. No NAK.
-- [Phase 4] `b4 mbox` on `20260816113636.33635-1-vlad@zlab.su`: binding-
-  fix thread, Joshua Crofts reviewed it. Direct lore stable search
-  returned HTTP 403.
-- [Phase 5] `of_match_table = rockchip_saradc_match` and `probe =
-  rockchip_saradc_probe`. Probe returns `-ENODEV` when match data is
-  NULL (lines 474–476). `read_raw` uses `realbits` for scale (lines
-  187–190).
-- [Phase 5] `CONFIG_ROCKCHIP_SARADC` present in arm64 and multi_v7
-  defconfigs as `=m`. No `rv1106` string under `arch/**/*.dts*`.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Makefile
-  `VERSION/PATCHLEVEL/SUBLEVEL` = 7.3.6. Python check: patch context is
-  present and `rv1106` is absent from the driver.
-- [Phase 6] RK3588 `reg` size in `rk3588-base.dtsi` is `0x10000`.
-  Channel-7 data offset `0x13c` sits inside that window. No RV1106 reg
-  size is in-tree.
-- [Phase 8] `SARADC_TIMEOUT` is `msecs_to_jiffies(100)` at line 38.
-  Timeout-on-missing-channel behavior was not executed.
-- UNVERIFIED: RV1106 TRM chapter 20 was not opened. Stable mailing-list
-  archive search failed with HTTP 403. No claim that a missing channel
-  oopses or times out is used in the verdict.
+| Phase | Actions and results |
+|---|---|
+| 1 | Matched the exact non-merge subject on `origin/master`. `git show`
+verified commit `897cf6d54f36`, its body, author, and trailers. |
+| 2 | Inspected `git show --numstat`, both diff hunks, both Kconfig
+definitions, the Kbuild object mappings, and the legacy and Gen3 OF
+match tables. |
+| 3 | Blamed both defconfig insertion points and the Hamoa alarm
+properties. Compared `f969097d49663` with its parent. Used path-limited
+file and author histories, release-tag ancestry, and `git merge-base
+--is-ancestor` for the driver and DT commits. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
+and read both revisions and replies. A thread mirror confirmed v2.
+Direct lore requests and stable searches returned access or server
+errors. |
+| 5 | Semcode was unavailable. Traced the PMIC enumeration, IIO lookup,
+probe returns, thermal registration, IRQ requests, and sysfs temperature
+read in local source. Compiled and decompiled both board DTs to check
+their resolved references. |
+| 6 | Verified the tag and Makefile version, checked patch application,
+generated baseline and patched arm64 defconfigs, and compared them with
+`scripts/diffconfig`. The initial out-of-tree build encountered existing
+generated files in the checkout. An isolated source export, completed
+with the required build inputs, produced both AArch64 driver objects.
+The tracked checkout remained clean. |
+| 7 | Checked `MAINTAINERS` and recent path-limited histories for arm64
+defconfig and Qualcomm thermal drivers. |
+| 8 | Checked the eight Hamoa ADC references, the PM8550 trip
+definitions, and the seven SM8650 QRD monitor flags. Compared local
+auxiliary-ID handling with `25d15b4192b9a`. No local hardware boot or
+thermal test was performed. |
+| 9 | Compared the verified failure, scope, test evidence, and
+applicability with this checkout’s `Documentation/process/stable-kernel-
+rules.rst`. |
 
 **YES**
 
- drivers/iio/adc/rockchip_saradc.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ arch/arm64/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/iio/adc/rockchip_saradc.c b/drivers/iio/adc/rockchip_saradc.c
-index 0f0bf2906af03..5c45fae118901 100644
---- a/drivers/iio/adc/rockchip_saradc.c
-+++ b/drivers/iio/adc/rockchip_saradc.c
-@@ -348,6 +348,19 @@ static const struct rockchip_saradc_data rk3588_saradc_data = {
- 	.read = rockchip_saradc_read_v2,
- };
- 
-+static const struct iio_chan_spec rockchip_rv1106_saradc_iio_channels[] = {
-+	SARADC_CHANNEL(0, "adc0", 10),
-+	SARADC_CHANNEL(1, "adc1", 10),
-+};
-+
-+static const struct rockchip_saradc_data rv1106_saradc_data = {
-+	.channels = rockchip_rv1106_saradc_iio_channels,
-+	.num_channels = ARRAY_SIZE(rockchip_rv1106_saradc_iio_channels),
-+	.clk_rate = 1000000,
-+	.start = rockchip_saradc_start_v2,
-+	.read = rockchip_saradc_read_v2,
-+};
-+
- static const struct of_device_id rockchip_saradc_match[] = {
- 	{
- 		.compatible = "rockchip,saradc",
-@@ -370,6 +383,9 @@ static const struct of_device_id rockchip_saradc_match[] = {
- 	}, {
- 		.compatible = "rockchip,rk3588-saradc",
- 		.data = &rk3588_saradc_data,
-+	}, {
-+		.compatible = "rockchip,rv1106-saradc",
-+		.data = &rv1106_saradc_data,
- 	},
- 	{ }
- };
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 6ec8d3a69c98e..08ff68643e216 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -800,6 +800,7 @@ CONFIG_TEGRA_BPMP_THERMAL=m
+ CONFIG_GENERIC_ADC_THERMAL=m
+ CONFIG_QCOM_TSENS=y
+ CONFIG_QCOM_SPMI_ADC_TM5=m
++CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m
+ CONFIG_QCOM_SPMI_TEMP_ALARM=m
+ CONFIG_QCOM_LMH=m
+ CONFIG_UNIPHIER_THERMAL=y
+@@ -1699,6 +1700,7 @@ CONFIG_MEDIATEK_MT6359_AUXADC=m
+ CONFIG_MEDIATEK_MT6577_AUXADC=m
+ CONFIG_QCOM_SPMI_VADC=m
+ CONFIG_QCOM_SPMI_ADC5=m
++CONFIG_QCOM_SPMI_ADC5_GEN3=m
+ CONFIG_ROCKCHIP_SARADC=m
+ CONFIG_RZG2L_ADC=m
+ CONFIG_RZT2H_ADC=m
 -- 
 2.53.0
 
