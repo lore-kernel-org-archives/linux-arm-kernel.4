@@ -2,60 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049D96153111
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53014615465C
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pdmqcY5W;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFkOfUjM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4dNB8fiv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs+KJCnm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Ep5+R8DS/Rqt+KNgtAfoARM2YNcBEt6iCtGAu5sdPNU=; b=pdmqcY5WPt4GQa
-	ppDEMIWou/P+HKqbMabPnTTruJP9Ocn4UgUODgjrWxgIoEshAtST2I+TsXo7eYpHlL8R/JbBaxe0Q
-	l3mjs3QbDzuQlfKVRtpxKgLb4B9P++mHsr5wyDE5lAUxe9DSvVNSF0LlxhDPSqcCUjlwDML/7AM/O
-	i2Gg8tcxQ3083JpZuoWUB/sW9C6zpBJN3+yRGiQ1DnKmEYHZuLZ/P/eq2m0HcprVxsh8nGJ8mVYVJ
-	U/gkcj1HFOXDtibaMwrABNM6GY51hlGmC82JN9RsjYt+QsBgHAiRPL3QOk/c2PS3X0q0chnh9rvi8
-	wT/VQOxsB4mR+zfZJw0Q==;
+	List-Owner; bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=; b=4dNB8fivQ+2oWG
+	TJ9pXWpxB8NEImUvNMQOHyuoiBz93Ww5jaSW9F0vO7JausKbbNAYSZZ6gN4PFMc+2isKAXR8Mskwi
+	8Rp2Moc8nKJ3vZbCUg8makVo35BkSvt9k+V5GgciG241rE0qesTkNCMDuY60wq/o1jV3nsh6QL0gm
+	EOWrVQgh4uXt/c7izMHYVqnB8zpTAeBckHuUzmGmnjUoMQM1cwYF8VoyGjitLvpasU9AOCnkDas/g
+	hnouUOu4JRrUFqvo+dJfDx5NVjkgAscAYNXWMno5gvOWMOKKR5m1pyEuxfrCkMxOKlYEOM22RBmC9
+	brnwIlLjB5uJQ1MgMQcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhNB-00000008mX5-3TXU;
-	Mon, 21 Dec 2026 17:40:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfhNP-00000008mfP-0SVJ;
+	Mon, 21 Dec 2026 17:40:47 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhNA-00000008mWQ-2nFG
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:40:32 +0000
+	id 1xfhNN-00000008mdF-16zw;
+	Mon, 21 Dec 2026 17:40:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6B23D43F57;
-	Mon, 21 Dec 2026 17:40:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A92D1F000DB;
-	Mon, 21 Dec 2026 17:40:31 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D32CB401BA;
+	Mon, 21 Dec 2026 17:40:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566F71F000D9;
+	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874832;
-	bh=Ep5+R8DS/Rqt+KNgtAfoARM2YNcBEt6iCtGAu5sdPNU=;
+	s=k20260515; t=1797874844;
+	bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=fFkOfUjMvihZRb/TAEprBwbYuPvHYhMC4IUGjIIPtWukZd4Cem2mxmr6/D8A7445s
-	 pgYkOqxXzMB36dlGOxMpq8Do+rqoDt1qJqnt5jv3sMv/X1eqBu4hw0gQ2hkrbYKHlK
-	 iBKS1q388Y7tY0sxvwjpt5n2LWFb0SVWAygnqqVgDvlH771NEjyN9/G8FkJbRyGfBp
-	 wiMAiGGO450PaK9YeHjMfaSEx0v8BZYKw1lDS1VK6+v/K2fjkzVb7AREUGSbqs9peN
-	 c6O/ji4R7DXooLivO2u1jPKu9xQui9PNABLFzdd5fOf9sMKO9RF1YgvS7iR78a8BB9
-	 ht9DUr9jO6nxw==
+	b=Fs+KJCnmrf9hYRZ09yTAY3iYm7NbGB+vQoupjnz8s+8K4RHBxmRR8EmFjPf9TZZc8
+	 BAt7kNiZ3AJYQcmlcX1VCRhJhye2+88nExeVkdeqHVmkGiGcu/O0prw7JBNwlGob3H
+	 I9/tnCT8ZSEhAUmw7lqLzPYvNMsnKbisEh5vwBFKeW+ZFD8CJ6yQPFs1W1EGWxV+I2
+	 Z0iVmUBivv84HNEHI0qcBPP/X6JHHXcdF34wAvH2m+2T9wAg8yGGvvYl8sWIpvRICJ
+	 MgKayC78FvNN0E82ut2liqv6CXBeAw2aNrFRQ4xfltqSpZCCQEGA/gb6u9ZVjCJwFT
+	 avEsxgxchyJZg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Randy Dunlap <rdunlap@infradead.org>,
-	Michal Simek <michal.simek@amd.com>,
-	Jonathan Corbet <corbet@lwn.net>,
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
+	kishon@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] docs: ABI: TMR manager: use literal blocks for console I/O
-Date: Mon, 21 Dec 2026 12:03:21 -0500
-Message-ID: <20261221171316.1184659-886-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.12] phy: rockchip: usbdp: Keep clocks running on PHY re-init
+Date: Mon, 21 Dec 2026 12:03:28 -0500
+Message-ID: <20261221171316.1184659-893-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -84,291 +88,355 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Randy Dunlap <rdunlap@infradead.org>
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
 
-[ Upstream commit cfb2e42aed6e71fcf05bb42e6d2639f4d8dac909 ]
+[ Upstream commit 31fadcc97c033daa0b663dbd6e6acdf3121f1975 ]
 
-Use literal blocks so that the console commands and their output
-are not joined together on one line.
+When a mode change is required rk_udphy_power_on() disables
+the clocks and then calls rk_udphy_setup(), which then enables
+all the clocks again before continuing with rk_udphy_init().
 
-Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
-Reviewed-by: Michal Simek <michal.simek@amd.com>
-Signed-off-by: Jonathan Corbet <corbet@lwn.net>
-Message-ID: <20260921044912.97843-1-rdunlap@infradead.org>
+Considering that rk_udphy_init() does assert the reset lines,
+re-enabling the clocks is just delaying things. Avoid it by
+directly calling rk_udphy_init().
+
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
+Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com
+Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-For the checked-out **Linux v7.3.6** tree, this qualifies for the
-documentation-fix exception. I reproduced the defect in the generated
-ABI guide. It displays `cat …/errcnt 1` on one line, which makes the
-returned count look like a second argument to `cat`. With the patch, `1`
-appears on its own output line. The patch applies cleanly and changes
-one documentation file.
+**Backport `31fadcc97c033` to the checked-out v7.3.6 tree.** The
+deciding issue is clock reference accounting after a failed PHY re-
+initialization. This tree preserves the active USB user across a mode
+change, but its failure path releases that user’s clocks. A retry or the
+final USB shutdown then releases them again. I reproduced both sequences
+with the local driver functions and a simulated initialization failure.
+The candidate eliminated the unmatched release in both cases. [Local re-
+initialization path](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
+rockchip-usbdp.c:979) · [Local clock cleanup](/home/sasha/linux-
+cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:852)
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | `docs: ABI: TMR manager` is the subsystem prefix. The
-action is “use literal blocks” to preserve console input and output. The
-upstream commit is `cfb2e42aed6e`. |
-| 1.2 Tags | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>` ·
-`Reviewed-by: Michal Simek <michal.simek@amd.com>` · `Signed-off-by:
-Jonathan Corbet <corbet@lwn.net>` · `Message-ID:
-<20260921044912.97843-1-rdunlap@infradead.org>`. These are all the
-trailers. |
-| 1.3 Body | The author identifies the visible symptom directly.
-Ordinary paragraph rendering joins the console command and its output.
-The message gives no affected version, crash report, or runtime symptom.
-|
-| 1.4 Hidden fix | The documentation defect is explicit. The diff
-contains no driver change. |
+- **1.1 Record:** Subsystem `phy: rockchip: usbdp`. Action `Keep`. The
+  author intends to keep the combo PHY clocks running while re-
+  initializing an active PHY.
+- **1.2 Record:** The complete trailers are below. The commit carries no
+  `Fixes`, `Reported-by`, `Acked-by`, or stable `Cc` trailer. [Original
+  submission](https://lore.kernel.org/r/20260915-rockchip-usbdp-
+  cleanup-v15-7-80e2c11d1ce8@collabora.com)
 
-### Phase 2 — Diff analysis
+  | Trailer | Value |
+  |---|---|
+  | Reviewed-by | Neil Armstrong `<neil.armstrong@linaro.org>` |
+  | Tested-by | Igor Paunovic `<royalnet026@gmail.com>` — Orange Pi 5
+  Plus |
+  | Signed-off-by | Sebastian Reichel
+  `<sebastian.reichel@collabora.com>` |
+  | Reviewed-by | Manivannan Sadhasivam
+  `<manivannan.sadhasivam@oss.qualcomm.com>` |
+  | Link | [20260915-rockchip-usbdp-cleanup-v15-7-
+  80e2c11d1ce8@collabora.com](https://patch.msgid.link/20260915-
+  rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com) |
+  | Signed-off-by | Vinod Koul `<vkoul@kernel.org>` |
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, [sysfs-driver-xilinx-tmr-
-manager](/home/sasha/linux-cve/Documentation/ABI/testing/sysfs-driver-
-xilinx-tmr-manager), with 8 insertions and 6 deletions in one hunk. No
-functions changed. |
-| 2.2 Before and after | For `errcnt`, the patch puts the `cat` command
-and its sample output in a literal block. For `dis_block_break`, it puts
-the `echo` command in its own block and corrects a comma splice in the
-preceding sentence. |
-| 2.3 Mechanism | Both examples used `Example:` followed immediately by
-text at the same indentation. `Example::`, a blank line, and additional
-indentation cause the renderer to preserve the console layout. |
-| 2.4 Quality | A targeted before-and-after HTML build passed with
-warnings treated as errors. The resulting page preserves both examples
-as intended. The diff changes neither command text nor sysfs
-implementation. |
+- **1.3 Record:** The final message describes an unnecessary clock
+  restart and the delay it adds. `rk_udphy_init()` already asserts the
+  reset lines. The message gives no latency measurement, affected
+  release, crash trace, or failure report.
+- **1.4 Record:** There is a separate correctness benefit in this
+  checkout. Calling `rk_udphy_init()` directly preserves the clock
+  enable held for the original PHY user if initialization fails. An
+  earlier review of the companion USB-status patch independently
+  identified the double-disable path. [Companion patch
+  review](https://lore.kernel.org/linux-
+  phy/20260714194910.13B941F000E9@smtp.kernel.org/)
+
+### Phase 2 — Diff and behavior
+
+- **2.1 Record:** One file, `drivers/phy/rockchip/phy-rockchip-usbdp.c`,
+  one hunk in `rk_udphy_power_on()`, one insertion and two deletions.
+- **2.2 Record:** Previously, active-mode re-init called
+  `rk_udphy_disable()`, which dropped the clocks and asserted reset,
+  then `rk_udphy_setup()`, which enabled the clocks and called
+  `rk_udphy_init()`. On initialization failure, setup dropped the clocks
+  again, undoing its own enable. The candidate calls init directly. Init
+  still asserts reset, waits 10–11 ms, programs the hardware, and
+  reasserts reset on error. Cold power-on still uses setup.
+  [Initialization](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
+  rockchip-usbdp.c:758) · [Setup and disable](/home/sasha/linux-
+  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:842)
+- **2.3 Record:** The bug category is an unbalanced clock disable on
+  error recovery. With USB active, a failed DP re-init leaves `status`
+  recording USB and `phy_needs_reinit` set. On v7.3.6 the driver has
+  already dropped its clock enable at that point. Retrying DP executes
+  another disable. Shutting down the last USB user instead also executes
+  another disable. The candidate keeps one enable for that outstanding
+  user. [Power-on and power-off](/home/sasha/linux-
+  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:962)
+- **2.4 Record:** The change is surgical. It acquires no extra clock
+  reference on retry and preserves the existing error return. The
+  material behavior change is that clocks stay enabled after failed re-
+  init while the previous user remains recorded. The candidate does not
+  restore PHY operation after a failed reset or PLL lock.
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | All 16 original lines trace to `f5ec7f54fdba7`, “drivers:
-misc: Add Support for TMR Manager.” Ancestry checks place its first
-mainline release in v6.3 and confirm it is an ancestor of this checkout.
-|
-| 3.2 Fixes target | No `Fixes:` trailer. Blame independently identified
-the originating commit. |
-| 3.3 File history | The local file history contains only the
-introducing commit. Its upstream history through the candidate contains
-the introduction and this correction. |
-| 3.4 Author | `MAINTAINERS` lists Randy Dunlap as a documentation
-reviewer. His nearby ABI commits include equivalent literal-block
-corrections for PCI (`c6a6c48034b99`) and IFS (`d03ceacf648c1`). |
-| 3.5 Prerequisites | The patch references no prerequisite, changes no
-function, and uses markup already present in local ABI documentation. It
-applies standalone. |
+- **3.1 Record:** Blame attributes both the disable/setup pair and the
+  reset at init entry to `2f70bbddeb457`, the original driver, first
+  present in v6.10-rc1. The specific imbalance is newer. Local commit
+  `f687c230cdbbb` removed the active-status clear. It is in v7.3.6, and
+  the preceding v7.3.5 source still cleared status.
+- **3.2 Record:** The final commit has no `Fixes` target. I followed
+  blame and inspected `f687c230cdbbb` directly. Its reason for
+  preserving status was valid: USB can still require the PHY after DP
+  powers off.
+- **3.3 Record:** Local `12a7edf062840` keeps re-init pending after
+  failure. `f687c230cdbbb` preserves the USB user. `93a4209b472a3`
+  protects xHCI during a PHY reset. These changes explain the local
+  retry behavior and the surrounding diff conflict.
+- **3.4 Record:** Sebastian Reichel authored the original driver commit
+  and the ten most recent author-filtered Rockchip PHY changes returned
+  by the local history search, including the USB-status and xHCI fixes.
+  The PHY maintainer listed in this tree is Vinod Koul. [Maintainer
+  entry](/home/sasha/linux-cve/MAINTAINERS:10996)
+- **3.5 Record:** The candidate was patch 7 of a series. Its functional
+  edit uses a helper already present in v7.3.6. No additional commit is
+  needed to make that edit work here.
 
-### Phase 4 — Mailing list
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` recovered the submission by
-author and subject after its patch-ID lookup returned a server error.
-The Message-ID matches the commit. `b4 dig -a` found one revision, v1.
-The three-message thread contains Simek’s review and Corbet’s
-acceptance, with no objection, change request, or stable nomination.
-[Original submission](https://lore.kernel.org/all/20260921044912.97843-
-1-rdunlap@infradead.org/) |
-| 4.2 Recipients and review | Original recipients included TMR Manager
-maintainer Appana Durga Kedareswara rao, MicroBlaze maintainer Michal
-Simek, documentation maintainer Jonathan Corbet, Shuah Khan, Greg Kroah-
-Hartman, and the kernel, ARM, and documentation lists. Simek supplied
-the review. [Review reply](https://lore.kernel.org/all/cf2ecbdb-0816-
-441b-bccd-152ffe800aee@amd.com/) |
-| 4.3 Bug report | The commit has no `Reported-by:` or `Link:` trailer.
-The thread documents the author’s observation. An affected-reader count
-is unverified. |
-| 4.4 Series | The submission was a standalone `[PATCH]`. The mailing-
-list search found separate PCI and IFS submissions for similar markup.
-Neither is needed here. |
-| 4.5 Stable discussion | Targeted stable-list searches found no
-relevant discussion, nomination, or objection. This search result
-carries no weight in the verdict. |
+- **4.1 Record:** The archive shows this patch in v2 through v15. V15 is
+  the latest matching submission I found. V2 described shortening
+  exposure to an xHCI SError during reset. The final submission
+  describes the redundant clock cycle. Neil Armstrong reviewed v4, and
+  Manivannan Sadhasivam reviewed v15. An automated v13 review raised a
+  possible clock leak on the premise that the branch cleared `status`. I
+  checked that premise against v7.3.6: the branch preserves `status`. I
+  found no NAK or stable nomination in the final patch thread. [V2
+  explanation](https://lkml.iu.edu/2602.1/07125.html) · [V13
+  concern](https://lore.kernel.org/linux-
+  phy/20260714194735.E50AE1F00ACF@smtp.kernel.org/) · [V15
+  review](https://lists.openwall.net/linux-kernel/2026/09/26/184)
+- **4.2 Record:** The original recipients included Koul, Armstrong,
+  Sadhasivam, Heiko Stuebner, Frank Wang, and the PHY and Rockchip
+  lists. `MAINTAINERS` lists both named reviewers for the generic PHY
+  framework. [Original message](https://lists.openwall.net/linux-
+  kernel/2026/09/15/1903) · [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:10996)
+- **4.3 Record:** The final `Link` points to the submission. The author
+  separately reported real LCPLL timeouts after repeated cable replugs,
+  including failed initialization retries. That establishes that PHY
+  initialization can fail on hardware. The clock-accounting warning
+  itself was identified in review and reproduced here with simulated
+  failure. I found no hardware report establishing how many users
+  experienced it. [Hardware
+  report](https://lore.kernel.org/r/20260626-rockchip-usbdp-
+  cleanup-v8-0-47f682987895@collabora.com) · [Clock-accounting
+  review](https://lore.kernel.org/linux-
+  phy/20260709191920.B57BB1F00A3A@smtp.kernel.org/)
+- **4.4 Record:** V15 was patch 7 of 16 in part one of a larger
+  overhaul. The cover letter describes several distinct hotplug
+  problems. The local tree already has the separate xHCI workaround that
+  switches the PIPE clock source to UTMI before reset. The clock-
+  accounting benefit stands independently. [Series
+  cover](https://lore.kernel.org/r/20260915-rockchip-usbdp-
+  cleanup-v15-0-80e2c11d1ce8@collabora.com) · [xHCI
+  workaround](https://lore.kernel.org/r/20260915-rockchip-usbdp-cleanup-
+  part2-v15-9-8d507cb1174f@collabora.com)
+- **4.5 Record:** An exact-subject search of the stable archive returned
+  no results. A separate search found the v7.3 posting explaining the
+  xHCI workaround. I found no stable-specific technical objection to
+  this candidate. [Related stable discussion](https://lore.kernel.org/st
+  able/20261118150331.741405193@linuxfoundation.org/)
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | No function was added or modified. The two documented
-attributes are `errcnt` and `dis_block_break`. |
-| 5.2 Callers | A runtime caller analysis is inapplicable. The consumer
-of the changed text is the `kernel-abi` directive in the [ABI testing
-guide](/home/sasha/linux-cve/Documentation/admin-guide/abi-
-testing.rst:21). |
-| 5.3 Callees | The directive uses `AbiParser` and passes its generated
-reStructuredText to Sphinx for parsing. In the driver, `errcnt_show()`
-emits a newline-terminated count, and `dis_block_break_store()` handles
-the write-only attribute. [Renderer](/home/sasha/linux-
-cve/Documentation/sphinx/kernel_abi.py) · [Driver](/home/sasha/linux-
-cve/drivers/misc/xilinx_tmr_manager.c:83) |
-| 5.4 Reachability | Building and viewing the ABI guide exercises the
-defect. The targeted build reproduced it without TMR hardware, device
-access, or elevated privileges. |
-| 5.5 Similar pattern | The local `/sys/dev` ABI entry already uses
-`Example::` and indentation to distinguish a `readlink` command from its
-output. [Sibling example](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-dev:12) |
+- **5.1 Record:** `rk_udphy_power_on()` is the only modified function.
+- **5.2 Record:** Its two local callers are `rk_udphy_dp_phy_power_on()`
+  and `rk_udphy_usb3_phy_init()`. Both hold `udphy->mutex`. They are
+  registered as the DP `.power_on` and USB3 `.init` PHY operations. [DP
+  caller](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+  usbdp.c:1014) · [USB caller and ops](/home/sasha/linux-
+  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1246)
+- **5.3 Record:** The relevant callees control the USB3 port, the bulk
+  clocks, reset lines, register programming, and PLL status checks. A
+  failed USB-mode LCPLL poll returns an error that propagates through
+  init and setup. [PLL check](/home/sasha/linux-
+  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:713)
+- **5.4 Record:** A Type-C mode change sets `phy_needs_reinit`. DWC3 can
+  already hold the USB PHY when the DP bridge requests `phy_power_on()`
+  during detection or display enable. The RK3588 device tree connects
+  those consumers to the same combo PHY. Physical hotplug and display
+  operations establish reachability. A direct unprivileged software-only
+  trigger was not verified. [Mode setter](/home/sasha/linux-
+  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [DP
+  detection](/home/sasha/linux-cve/drivers/gpu/drm/bridge/synopsys/dw-
+  dp.c:1714) · [DWC3 initialization](/home/sasha/linux-
+  cve/drivers/usb/dwc3/core.c:843)
+- **5.5 Record:** Within this driver, cold setup takes one bulk enable
+  and undoes it on failure. Normal last-user power-off releases one
+  enable. The active re-init branch is the sole path combining a
+  disable/setup cycle with a previously recorded user. [Driver clock
+  handling](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+  usbdp.c:842)
 
-### Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: |
-|---|---|
-| 6.1 Defect present | `git describe HEAD` returned `v7.3.6`, confirmed
-by the Makefile. Both original examples are present at lines 6–8 and
-15–16. [Local ABI entry](/home/sasha/linux-
-cve/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager:6) |
-| 6.2 Backport difficulty | The working file, `HEAD` blob, and upstream
-parent blob all match `57b9b68a73ee9`. `git apply --check --verbose`
-passed without adjustment. |
-| 6.3 Equivalent fix | File history and a path-limited subject search
-found no intervening correction. Rendering the local file confirmed that
-the defect persists. |
+- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
+  `1a0388846138`. The exact two calls to replace are present at lines
+  983–984. [Local hunk](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
+  rockchip-usbdp.c:983)
+- **6.2 Record:** Default `git apply --check` failed on surrounding
+  context. `git apply --check -C1` succeeded. Applying it to an isolated
+  copy confirmed that only the intended two calls change. The local port
+  disable, 10 µs delay, conditional port re-enable, and
+  `phy_needs_reinit` handling are preserved.
+- **6.3 Record:** The status, retry, and xHCI fixes are present. None
+  balances the outstanding clock enable after a failed active re-init.
+  The local failure-path test confirmed the remaining imbalance.
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
-|---|---|
-| 7.1 Scope | **PERIPHERAL.** This is the ABI reference for the
-MicroBlaze TMR Manager. Its driver uses `CONFIG_TMR_MANAGER`, which
-depends on `MICROBLAZE && MB_MANAGER`. Reading the documentation has no
-such dependency. [Kconfig](/home/sasha/linux-
-cve/drivers/misc/Kconfig:478) |
-| 7.2 Activity | The local `Documentation/ABI/testing` history shows
-ongoing maintenance, including corrections to the MP2629 and TrackPoint
-ABI descriptions. The specific TMR document has had no local edit since
-introduction. |
+- **7.1 Record:** **PERIPHERAL**, a platform-specific USB3/DisplayPort
+  PHY driver. Its match table covers RK3576 and RK3588.
+  `CONFIG_PHY_ROCKCHIP_USBDP` depends on Rockchip, OF, and Type-C
+  support. [Match table](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
+  rockchip-usbdp.c:1570) · [Kconfig](/home/sasha/linux-
+  cve/drivers/phy/rockchip/Kconfig:135)
+- **7.2 Record:** The subsystem is active. The 20-entry Rockchip PHY
+  history includes changes to this driver’s status tracking, mode
+  changes, reset error handling, and high-speed-only behavior.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Affected population | Readers consulting the rendered TMR Manager
-ABI examples, particularly the fault-count read example. |
-| 8.2 Trigger | Ordinary rendering of the existing page consistently
-folds the output into the command paragraph. There is no timing or
-privilege condition. |
-| 8.3 Severity | **LOW.** The displayed command is ambiguous. The
-observed failure is confined to documentation. |
-| 8.4 Trade-off | The benefit is modest and verified. The regression
-risk is very low because the change is confined to two examples and
-punctuation, applies against an identical source file, and passes the
-targeted render test. |
+- **8.1 Record:** The affected population is users of this driver on
+  boards that reconfigure an active combo PHY. On RK3588, the combo
+  driver’s clock list includes the USB2 PHY’s 480 MHz output. The USB2
+  PHY also takes an enable on that clock when powering its own port.
+  [Clock wiring](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi:3402) · [USB2 clock
+  consumer](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
+  inno-usb2.c:600)
+- **8.2 Record:** The trigger requires an active user, a mode change, an
+  initialization failure, and then a retry or last-user shutdown. It is
+  an error-path sequence with no timing race required. Its frequency on
+  v7.3.6 hardware is unknown.
+- **8.3 Record:** **MEDIUM** for an unmatched disable on a clock whose
+  count is already zero, where the clock framework warns. **HIGH
+  potential impact** if the extra release consumes the last reference
+  held by another active user. In the shared-clock test, the local code
+  reduced that user’s remaining count from one to zero. The candidate
+  preserved it. On the RK3588 USB2 clock, the provider’s unprepare
+  callback switches off the output. Physical device disruption was not
+  measured. [Clock count checks](/home/sasha/linux-
+  cve/drivers/clk/clk.c:1117) · [Clock output
+  control](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-inno-
+  usb2.c:356)
+- **8.4 Record:** **Meaningful benefit, low backport risk.** The patch
+  restores balanced clock ownership on two verified recovery paths. The
+  local edit is small, preserves the xHCI workaround, and has an
+  upstream board test. Residual uncertainty concerns hardware behavior
+  following initialization failure.
 
-### Phase 9 — Synthesis
+### Phase 9 — Stable criteria and decision
 
-**9.1 Record:** The evidence for backporting is the reproduced
-ambiguity, verified corrected output, clean applicability, and
-independent review. The case against is limited impact and low severity.
-The number of affected readers is unknown and is not needed to establish
-the defect.
+- **9.1 Record:** Evidence for backporting includes the local status-
+  preservation change, two reproduced unmatched-release paths, a shared
+  clock consumer, independent review identifying the issue, and the
+  Orange Pi 5 Plus test. The counterarguments are the error-path trigger
+  and the change to how long clocks remain enabled after failure. The
+  field incidence, physical effect, and latency savings are unverified.
+- **9.2 Record:** Assessment against the [local stable
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:8):
 
-**9.2 Record:**
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | One existing enable belongs to
+  the active user. Focused tests confirmed the balance, and the commit
+  carries a board test. |
+  | Fixes a real bug affecting users | PASS | The local driver releases
+  an enable it no longer owns during ordinary recovery from failed re-
+  init. |
+  | Important issue | PASS | An extra release can consume another active
+  consumer’s clock reference. |
+  | Small and contained | PASS | One function, one insertion, two
+  deletions. |
+  | No new feature or API | PASS | Uses the existing internal init
+  helper. |
+  | Can apply to this tree | PASS | Verified with a context adjustment
+  and inspected the resulting local diff. |
 
-| Stable criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Both targeted Sphinx builds
-passed. Inspection of the rendered pages confirmed the intended change.
-|
-| Fixes a real issue affecting users | PASS | The local guide displays
-the returned count as apparent command input. |
-| Fixes an important crash, security, corruption, or comparable issue |
-FAIL | The verified impact is low-severity documentation ambiguity. |
-| Small and contained | PASS | One documentation file, 8 insertions and
-6 deletions. |
-| No new feature or API | PASS | The two documented attributes and their
-implementations are unaffected. |
-| Applies to this tree | PASS | Identical preimage and successful `git
-apply --check`. |
-
-**9.3 Record:** The requested documentation-fix exception applies. The
-local stable rules exclude trivial edits *without user benefit*.
-Separating a command from its returned value supplies a concrete reader
-benefit. [Local stable rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:15)
-
-**9.4 Record:** Backport `cfb2e42aed6e` to the checked-out v7.3.6 tree
-as written.
+- **9.3 Record:** No exception is needed. This qualifies as a resource-
+  accounting fix.
+- **9.4 Record:** Backport the two-call replacement while retaining
+  v7.3.6’s surrounding port-switch sequence.
 
 ### Verification
 
-- **Phase 1.** Located the candidate with a file-limited subject search
-  and read the full Git commit message. Its subject, body, four
-  trailers, author, and committer match the supplied candidate.
-- **Phase 2.** `git show --numstat --patch` established the file count,
-  line count, and exact edits. `git diff --check` passed.
-- **Phase 3.** Ran line-limited blame, inspected the introducing commit,
-  and checked ancestry against `HEAD` and release tags. It is absent
-  from v6.2 and present in v6.3-rc1 and v6.3. File-limited local and
-  upstream logs, author-limited ABI logs, and `MAINTAINERS` established
-  the document history, related work, and contributor roles.
-- **Phase 4.** Ran `b4 dig` with `-c`, `-a`, `-w`, and `-m` and read all
-  three messages in the downloaded thread. Direct web access failed, but
-  the mbox verified the submission, recipients, review, and maintainer
-  reply. Unsaved `lei` queries found the related standalone submissions
-  and no relevant stable-list discussion. [Maintainer
-  reply](https://lore.kernel.org/all/87y0co2f53.fsf@trenco.lwn.net/)
-- **Phase 5.** Semcode was unavailable. Inspected the driver attribute
-  handlers, guide directive, Sphinx extension, ABI parser, and sibling
-  `sysfs-dev` example directly. A broader Kconfig search resolved the
-  symbol as `TMR_MANAGER`.
-- **Phase 6.** Checked the checkout root, `git describe HEAD`, Makefile
-  version, file contents, blob identities, path-limited history, and
-  working-file diff. The forward application check passed.
-- **Phase 7.** Read the MicroBlaze, TMR Manager, and documentation
-  `MAINTAINERS` entries, driver Kconfig and Makefile, and the latest 20
-  local ABI-testing history entries.
-- **Phase 8.** Built the local and patched entries in isolation with
-  Sphinx 9.2.0, the checkout’s `kernel-abi` extension, and warnings
-  treated as errors. Inspected the HTML and rendered both pages with
-  Lynx. Before the patch, Lynx displayed `…/errcnt 1` on one line.
-  Afterward, it displayed the command and `1` on separate lines and the
-  `echo` command separately from its prose.
-- **Phase 9.** Compared the verified scope, rendering result, and
-  applicability with the local stable rules and the requested
-  documentation exception. The test covered the affected ABI pages. A
-  full documentation-tree build and an affected-reader count remain
-  unverified.
+| Phase | Actions and results |
+|---|---|
+| 1 | Checked `HEAD` and the Makefile. A path-limited subject search
+found the upstream object via `v7.4-rc4` after the local `master` search
+returned no match. `git show` confirmed the message and trailers. |
+| 2 | Inspected the candidate diff, both blob IDs, `--numstat`, and the
+parent and local helper bodies. Confirmed one hunk, the reset sequence,
+and the difference in error cleanup. |
+| 3 | Ran narrow blame on both call sites and the init reset. Inspected
+the introduction and companion diffs, path-limited file and author logs,
+and ancestry against release tags and `HEAD`. Confirmed the original
+sequence and the v7.3.6 status change separately. |
+| 4 | `b4 dig` matched the patch ID. The plain, `-a`, and `-w` lookups
+reached their time limits while expanding 488 messages. Direct web
+requests also encountered access errors. `b4 mbox` retrieved the
+34-message v15 thread, and targeted lore searches and raw messages
+supplied the revisions, recipients, reviews, hardware report, and
+stable-list results. |
+| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
+established both callers, PHY-core dispatch, DWC3 and DP consumer paths,
+Type-C mode updates, device-tree wiring, and clock-helper usage. |
+| 6 | Checked the exact diff with default and reduced context, then
+inspected the applied result in an isolated copy. The repository driver
+stayed unmodified. |
+| 7 | Read Kconfig, the OF match table, `MAINTAINERS`, and the most
+recent 20 commits scoped to `drivers/phy/rockchip`. |
+| 8 | Compiled and ran the local and adapted driver control functions
+with simulated init and clock operations. Successful re-init and failed
+cold setup balanced in both. Failed active re-init followed by shutdown
+or retry produced one unmatched bulk disable each on `HEAD` and zero
+with the candidate. A separate shared-consumer test ended at zero
+references on `HEAD` and one with the candidate. Checked the real clock
+framework and RK3588 provider for the consequences of a last release. |
+| 9 | Checked the local stable rules against the diff, tests, and
+review. No local kernel build or physical-board failure test was
+performed. The verdict relies on the verified accounting defect. |
 
 **YES**
 
- .../ABI/testing/sysfs-driver-xilinx-tmr-manager    | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ drivers/phy/rockchip/phy-rockchip-usbdp.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager b/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
-index 57b9b68a73ee9..8d07c982d125f 100644
---- a/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
-+++ b/Documentation/ABI/testing/sysfs-driver-xilinx-tmr-manager
-@@ -3,14 +3,16 @@ Date:          Nov 2022
- Contact:       appana.durga.kedareswara.rao@amd.com
- Description:   This control file provides the fault detection count.
-                This file cannot be written.
--               Example:
--               # cat /sys/devices/platform/amba_pl/44a10000.tmr_manager/errcnt
--               1
-+               Example::
-+
-+                 # cat /sys/devices/platform/amba_pl/44a10000.tmr_manager/errcnt
-+                 1
+diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+index 1d6ea291dbfed..c6fc578f13ff0 100644
+--- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
++++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
+@@ -980,8 +980,7 @@ static int rk_udphy_power_on(struct rk_udphy *udphy, u8 mode)
+ 		rk_udphy_u3_port_disable(udphy, true);
+ 		udelay(10);
  
- What:          /sys/devices/platform/amba_pl/<dev>/dis_block_break
- Date:          Nov 2022
- Contact:       appana.durga.kedareswara.rao@amd.com
--Description:   Write any value to it, This control file enables the break signal.
-+Description:   Write any value to it. This control file enables the break signal.
-                This file is write only.
--               Example:
--               # echo <any value> > /sys/devices/platform/amba_pl/44a10000.tmr_manager/dis_block_break
-+               Example::
-+
-+                 # echo <any value> > /sys/devices/platform/amba_pl/44a10000.tmr_manager/dis_block_break
+-		rk_udphy_disable(udphy);
+-		ret = rk_udphy_setup(udphy);
++		ret = rk_udphy_init(udphy);
+ 		if (ret)
+ 			return ret;
+ 
 -- 
 2.53.0
 
