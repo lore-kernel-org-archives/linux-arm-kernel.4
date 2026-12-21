@@ -2,66 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AA3560D0456
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAC70606AB2A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2XhwwZap;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FY8/igy+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hCtHJDLj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GAkLmQIQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=; b=2XhwwZapittf3J
-	TyZW6+D4MBy/TCKXjlS/K7Ych7iaEMH99upHeOrYvp5HLE7U/YbFV/gddW7xizpTy/eZYpbPhkuuc
-	jDCHjGeXa88mryBydVwwKrnyC8fcsxngcNAP4XZBn44n6evn0K4PMgKA09qrC/HJPIDO38nW6AOTb
-	YKXEJIhQimDBjQs2b9DR7vct3J7ABp0IqxyiPeyIO8JBFhj7opIaE7+3SFg/U5iQPJulTcoaWoTuP
-	KMco/ESBvn7EfXJYGG0fw9nHVh54Ev1wK9rGmjoNXnHRpVE+UwtAmbn2vkifnqeAEV7ZHUIz3bTxa
-	ptCnHxrPSwuH4syU3Guw==;
+	List-Owner; bh=gMVgsJfNYLigRsmiX4sI2BLnHYwr4eTsa39N5NFUNYA=; b=hCtHJDLjZ/ro0+
+	QHG6HWw6iuYGU6WNiWOzdknFriUb0pl5oHqoS7Zre1eP2dggC1w4s3bA6BiGVm5AeqMGAGHDJ4sBE
+	cURDlu0WQIurb6IkgetdsiLx04hNtCltxsbioVM2e4cdPwbvmztfUS+6TExgVYNlV38/FXNO3SwzJ
+	e5RbsWSHX8KL/fHuPZkwzYp0mSImg4QjmvxmqJofoMBpX0iaDQ7dNm2QtjimoKyrUkbZfUEEiMHIR
+	wHDNHRK7FOYgFRIfPCh3wdC50JBWNxrTviCgL789QaUaWaBX+l3mEHVNTxFEKWjTi82iuGQma6Qpa
+	OJxI908X3t0NhHTEiSAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhSq-00000008olc-1RuB;
-	Mon, 21 Dec 2026 17:46:24 +0000
+	id 1xfhT2-00000008oqP-223V;
+	Mon, 21 Dec 2026 17:46:36 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhSp-00000008olQ-2Wns
+	id 1xfhT1-00000008opp-0xVk
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:46:23 +0000
+	Mon, 21 Dec 2026 17:46:35 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5370E40263;
-	Mon, 21 Dec 2026 17:46:23 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E21F000D9;
-	Mon, 21 Dec 2026 17:46:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id ED2C943928;
+	Mon, 21 Dec 2026 17:46:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC17D1F000D9;
+	Mon, 21 Dec 2026 17:46:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875183;
-	bh=TMbsnsaxNVbvvW1AvoB4fj6pzc+7z+f3Mtksz6vEAvM=;
+	s=k20260515; t=1797875194;
+	bh=gMVgsJfNYLigRsmiX4sI2BLnHYwr4eTsa39N5NFUNYA=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FY8/igy+3buIU52WD/L4r02zl/hb0wTbXJa82EaJ/0L3ILyE26FRNmXGMv3L5McLx
-	 0AEga7NlAj3LMdALmuISobqqUwH6dztorHX/5yYp/nfOOruI7q80sS4ohLW+Cpx1IO
-	 diUsc5bblxMHym/vCQ7XDrnHXascX5MByXt0sPY6BrKSBhhtvAgvW4tLuFTD8hSH1X
-	 ylzDSRHYp/NElVmgz1gL+FPIhizLqdz09Z51zzqfpoRkqP6p9KPqfvBCzXQJHAZTby
-	 BziZ10g1zQVWVWKZgHSF2C8aCkcM+8m6jz3MAoECGNqGbeIhXoFxW3riR6Dq7eAzVO
-	 cTbPEFl4I89mQ==
+	b=GAkLmQIQ9mpjSWKkH6jhWzH1zZ2AwNAt+lLEsS1iUW8ltms/S14mI9VQ1pfAUbTtx
+	 kQn6BwRVITm9yzVQpbTd9I7ELK1kcg0mSNgrhuOTBwrpgxbtQZa37hr+zsw7+X3uHU
+	 fvNBFKoDksckzCsX5TbxikZVSMoGpCfXPm6T6ReqY9ByO14LWwCh+u7babdDQgSMmJ
+	 XvenT3qAZTq88ljuPKE60z/Aeam/2vrBGZygzZ+9L8xFG+MX1D/VnYSyKI4952H+Xm
+	 lgzOJo9wv3D/xOKsIPBi8FR7u2UYs2xXEM3KmjpCt1bweDUb0mf/H0WfdTNiml4NFu
+	 xGeQYasgxejIw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: bui duc phuc <phucduc.bui@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Suraj Gupta <suraj.gupta2@amd.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Russell King <rmk+kernel@armlinux.org.uk>,
 	Sasha Levin <sashal@kernel.org>,
-	radhey.shyam.pandey@xilinx.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	michal.simek@xilinx.com,
-	netdev@vger.kernel.org,
+	linux@armlinux.org.uk,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: xilinx: axienet: Fix IRQ error handling
-Date: Mon, 21 Dec 2026 12:06:42 -0500
-Message-ID: <20261221171316.1184659-1087-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] ARM: 9493/1: asid: Do not replace active_asids if already 0
+Date: Mon, 21 Dec 2026 12:06:48 -0500
+Message-ID: <20261221171316.1184659-1093-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -90,346 +85,392 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+From: Catalin Marinas <catalin.marinas@arm.com>
 
-[ Upstream commit bb2b71024976a39ed57d66bad8f9ca7e93bc3f33 ]
+[ Upstream commit c2bbeff6952a84282333ebcff59f9fde449f60dd ]
 
-irq_of_parse_and_map() returns 0 when parsing or mapping an IRQ fails,
-while platform_get_irq() returns a negative error code on failure.
+Under some uncommon timing conditions, a generation check and
+xchg(active_asids, A1) in check_and_switch_context() on P1 can race with
+an ASID roll-over on P2. If P2 has not seen the update to
+active_asids[P1], it can re-allocate A1 to a new task T2 on P2. P1 ends
+up waiting on the spinlock since the xchg() returned 0 while P2 can go
+through a second ASID roll-over with (T2,A1,G2) active on P2. This
+roll-over copies active_asids[P1] == A1,G1 into reserved_asids[P1] and
+active_asids[P2] == A1,G2 into reserved_asids[P2]. A subsequent
+scheduling of T1 on P1 and T2 on P2 would match reserved_asids and get
+their generation bumped to G3:
 
-Handle both failure cases appropriately: return -EINVAL when
-irq_of_parse_and_map() fails, and propagate the original error code
-returned by platform_get_irq() instead of returning -ENOMEM.
+P1					P2
+--                                      --
+TTBR0.BADDR = T0
+TTBR0.ASID = A0
+asid_generation = G1
+check_and_switch_context(T1,A1,G1)
+  generation match
+					check_and_switch_context(T2,A0,G0)
+					  new_context()
+					    ASID roll-over
+					    asid_generation = G2
+					    flush_context()
+					      active_asids[P1] = 0
+					      asid_map[A1] = 0
+					      reserved_asids[P1] = A0,G0
+  xchg(active_asids, A1)
+    active_asids[P1] = A1,G1
+    xchg returns 0
+  spin_lock_irqsave()
+					    allocated ASID (T2,A1,G2)
+					    asid_map[A1] = 1
+					  active_asids[P2] = A1,G2
+					...
+					check_and_switch_context(T3,A0,G0)
+					  new_context()
+					    ASID roll-over
+					    asid_generation = G3
+					    flush_context()
+					      active_asids[P1] = 0
+					      asid_map[A1] = 1
+					      reserved_asids[P1] = A1,G1
+					      reserved_asids[P2] = A1,G2
+					    allocated ASID (T3,A2,G3)
+					    asid_map[A2] = 1
+					  active_asids[P2] = A2,G3
+  new_context()
+    check_update_reserved_asid(A1,G1)
+      matches reserved_asid[P1]
+      reserved_asid[P1] = A1,G3
+  updated T1 ASID to (T1,A1,G3)
+					check_and_switch_context(T2,A1,G2)
+					  new_context()
+					    check_update_reserved_asid(A1,G2)
+					      matches reserved_asids[P2]
+					      reserved_asids[P2] = A1,G3
+					  updated T2 ASID to (T2,A1,G3)
 
-Reviewed-by: Simon Horman <horms@kernel.org>
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
-Reviewed-by: Suraj Gupta <suraj.gupta2@amd.com>
-Link: https://patch.msgid.link/20260909045450.16176-4-phucduc.bui@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+At this point, we have two tasks, T1 and T2 both using ASID A1 with the
+latest generation G3. Any of them is allowed to be scheduled on the
+other CPU leading to two different tasks with the same ASID on the same
+CPU.
+
+This patch changes the xchg to cmpxchg so that the active_asids is only
+updated if non-zero to avoid a race with an ASID roll-over on a
+different CPU.
+
+Cc: Will Deacon <will@kernel.org>
+Signed-off-by: Catalin Marinas <catalin.marinas@arm.com>
+Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bb2b71024976a` to the checked-out v7.3.6 tree, with a
-context adjustment.** When a required DMA interrupt is not ready,
-`axienet_probe()` can turn `-EPROBE_DEFER` into `-ENOMEM`. The driver
-core can then leave the device unbound instead of retrying, and probe
-exits before registering the Ethernet interface. I verified that the
-required-IRQ fix applies independently of the other two patches in its
-series. [Local probe](/home/sasha/linux-
-cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034) · [Driver-
-core retry decision](/home/sasha/linux-cve/drivers/base/dd.c:893) ·
-[Checked v7.3.6 backport](/tmp/axienet-irq-
-review.V5vXDLfh/candidate-v7.3.6.patch)
+The checks are finished. Here is the full analysis.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
 
-- **1.1 Record:** Subsystem `net: xilinx: axienet`. Action `Fix`. The
-  stated intent is to return the correct error when either required DMA
-  IRQ lookup fails.
-- **1.2 Record:** The complete trailers, in order, are `Reviewed-by:
-  Simon Horman <horms@kernel.org>`, `Signed-off-by: bui duc phuc
-  <phucduc.bui@gmail.com>`, `Reviewed-by: Suraj Gupta
-  <suraj.gupta2@amd.com>`, the `Link` below, and `Signed-off-by: Jakub
-  Kicinski <kuba@kernel.org>`. There is no `Fixes`, `Reported-by`,
-  `Tested-by`, `Acked-by`, or stable `Cc` trailer. [Commit’s Link traile
-  r](https://patch.msgid.link/20260909045450.16176-4-
-  phucduc.bui@gmail.com)
-- **1.3 Record:** The body identifies two failure conventions.
-  `irq_of_parse_and_map()` returns zero, while `platform_get_irq()`
-  returns a negative errno. The driver reports `-ENOMEM` for both. The
-  message supplies no affected version, hardware report, reproducer, or
-  crash trace.
-- **1.4 Record:** This is an explicit bug fix. Its less obvious
-  consequence is loss of deferred probing. That consequence is
-  verifiable in the local IRQ and driver-core implementations. [OF IRQ
-  lookup](/home/sasha/linux-cve/drivers/of/irq.c:528) · [Deferred
-  probe](/home/sasha/linux-cve/drivers/base/dd.c:893)
+**Step 1.1.** Record: subsystem is `ARM: asid` (arch/arm/mm, the 32-bit
+ARM ASID allocator). The verb is "Do not replace", which means
+preventing an incorrect state update. The claim is that a CPU's
+`active_asids` must not be overwritten while a rollover on another CPU
+has zeroed it, because that lets two tasks share one ASID.
 
-### Phase 2 — Diff
+**Step 1.2.** Record:
+- Cc: Will Deacon
+- Signed-off-by: Catalin Marinas (original author, arm64 maintainer, co-
+  author of this allocator), Karl Mehltretter (resubmitter), Russell
+  King (ARM maintainer, patch system 9493/1)
+- Tested-by: Karl Mehltretter
+- No Fixes:, Reported-by: or Link: tags, which is expected for this
+  review.
 
-- **2.1 Record:** One file,
-  `drivers/net/ethernet/xilinx/xilinx_axienet_main.c`, with **6
-  insertions and 2 deletions** in one hunk of `axienet_probe()`.
-- **2.2 Record:** Previously, either RX or TX IRQ being `<= 0` led to a
-  diagnostic and `-ENOMEM`. With the patch, a zero mapping produces the
-  diagnostic and `-EINVAL`. A negative RX error is returned first,
-  otherwise a negative TX error is returned. Two positive IRQs continue
-  to the existing probe sequence.
-- **2.3 Record:** This is an error-propagation bug. On the Ethernet-node
-  lookup path, `of_irq_get()` explicitly returns `-EPROBE_DEFER` if the
-  IRQ domain does not yet exist. `platform_get_irq()` preserves that
-  value. The AXI Ethernet check is where it is lost. [OF
-  implementation](/home/sasha/linux-cve/drivers/of/irq.c:528) ·
-  [Platform IRQ implementation](/home/sasha/linux-
-  cve/drivers/base/platform.c:185)
-- **2.4 Record:** The fix matches both helper contracts. RX and TX use
-  the same helper within each branch, and both fields are signed `int`.
-  The change is confined to probe failure handling. The separate-DMA-
-  node helper still cannot distinguish an unavailable IRQ domain from
-  other mapping failures because it returns zero for both. [IRQ
-  fields](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet.h:611) · [Mapping
-  failure](/home/sasha/linux-cve/kernel/irq/irqdomain.c:921)
+**Step 1.3.** Record: the message has a full two-CPU interleaving.
+- P1 passes the generation check. P2 then rolls over and zeroes
+  `active_asids[P1]`, and P1's `xchg` writes the stale (A1,G1) back.
+- P2 reallocates A1 to T2, and a second rollover copies both (A1,G1) and
+  (A1,G2) into `reserved_asids`.
+- After that, T1 and T2 both end up with (A1,G3).
+- Symptom: two different mms run with the same ASID on the same CPU, so
+  they share TLB entries. That means one process can use another
+  process's translations (memory corruption or a cross-process data
+  leak). No kernel versions are named. The trigger is described as
+  "uncommon timing conditions".
 
-### Phase 3 — Git history
+**Step 1.4.** Record: this is an explicit correctness fix for a race,
+not a hidden one. It is the ARM32 twin of arm64 a8ffaaa060b8, which went
+upstream in 2018 (v4.16 cycle).
 
-- **3.1 Record:** The original driver, `8a3b7a252dca9`, already used
-  `-ENOMEM` for IRQ mapping failure and first appeared in v3.4. The
-  functional deferral bug dates to `28ef9ebdb64c6`, first released in
-  v5.3. It introduced `platform_get_irq()` for DMA IRQs on the Ethernet
-  node and retained the shared `-ENOMEM` exit. Later blame points to
-  `6b1b40f704fc3` for moving the check and `808d077f5b538` for
-  converting the error exit to a direct return.
-- **3.2 Record:** The committed message has no `Fixes` target. Earlier
-  submissions named `28ef9ebdb64c6`. Its diff confirms the introduction,
-  and `git merge-base --is-ancestor` confirms it is in local `HEAD`.
-  [Earlier submission](https://lore.kernel.org/netdev/20260903073252.339
-  250-4-phucduc.bui@gmail.com/)
-- **3.3 Record:** The upstream file history places this after
-  `90ab44517ee1f`, which propagates optional Ethernet-core IRQ errors,
-  and `2d2f18d492218`, which adjusts the optional-IRQ informational
-  check. Recent local changes include RX/TX buffer-release fixes. The
-  required-IRQ error exit is still present.
-- **3.4 Record:** The author’s path-limited upstream history returned
-  the three patches in this series. The local `MAINTAINERS` entry names
-  Radhey Shyam Pandey as AXI Ethernet maintainer. He explicitly
-  identified the earlier revision of patch 3 as a bug fix and reviewed
-  it. [Maintainer entry](/home/sasha/linux-cve/MAINTAINERS:29879) ·
-  [Maintainer review](https://lore.kernel.org/netdev/a371aac8-2723-45d1-
-  a226-1f523cd3d881@amd.com/)
-- **3.5 Record:** Neither companion commit is an ancestor of local
-  `HEAD`. The first supplies trailing diff context missing locally.
-  Neither supplies a function, field, or behavior needed to correct the
-  required RX/TX IRQ returns. The isolated backport passed its
-  application and return-code checks.
+## Phase 2: Diff analysis
 
-### Phase 4 — Mailing list
+**Step 2.1.** Record: one file, `arch/arm/mm/context.c`, +12/-3 lines.
+Only `check_and_switch_context()` changes. Surgical, single file.
 
-- **4.1 Record:** `b4 dig` matched the commit by patch ID to **v6, patch
-  3/3**. The cover letter traces v1 through v6. Required platform IRQ
-  propagation appeared in v3, OF failure handling in v4, and `-EINVAL`
-  in v5. In v6 the author carried Simon Horman’s review and dropped the
-  historical `Fixes` trailer. Gupta had requested the more accurate OF
-  errno. Horman agreed that the OF helper’s inability to defer was pre-
-  existing. I found no later revision or outstanding NAK in the
-  retrieved threads. [Series history](https://lore.kernel.org/netdev/202
-  60909045450.16176-1-phucduc.bui@gmail.com/) · [Horman’s review](https:
-  //lore.kernel.org/netdev/20260908084944.GN40544@horms.kernel.org/)
-- **4.2 Record:** `b4 dig -w` identified Pandey, the networking
-  maintainers, Simon Horman, and the `netdev`, `linux-arm-kernel`, and
-  `linux-kernel` lists among the original recipients. Horman and Gupta
-  reviewed the final change. [Submission](https://lore.kernel.org/netdev
-  /20260909045450.16176-4-phucduc.bui@gmail.com/) · [Gupta’s review](htt
-  ps://lore.kernel.org/netdev/b2dfea6f-078d-4a8c-9b92-
-  db956e6cd18e@amd.com/)
-- **4.3 Record:** The author reported manual code inspection and compile
-  testing only. I found no board-level failure report or affected-user
-  count. A later Smatch report questioned the zero check. After the
-  author explained that zero comes from the OF helper, Dan Carpenter
-  agreed the code works. [Author’s testing statement](https://lore.kerne
-  l.org/netdev/20260909045450.16176-1-phucduc.bui@gmail.com/) · [Smatch
-  follow-up](https://lore.kernel.org/oe-kbuild-
-  all/arOIr1dTk46HVFFn@stanley.mountain/)
-- **4.4 Record:** Patches 1 and 2 concern `eth_irq`, the optional MAC
-  interrupt. Patch 3 concerns `rx_irq` and `tx_irq`, the required DMA
-  interrupts. The backport can carry patch 3’s behavior alone. [Series
-  and patch subjects](https://lore.kernel.org/netdev/20260909045450.1617
-  6-1-phucduc.bui@gmail.com/)
-- **4.5 Record:** No explicit stable nomination or objection appeared in
-  the retrieved review threads. The author left stable suitability to
-  the maintainer. A broader stable-list search found AXI Ethernet
-  **clock** deferral discussions. The exact-subject archive query
-  failed, so an exhaustive absence of stable discussion is unverified.
-  [Author’s stable comment](https://lore.kernel.org/netdev/CAABR9nEGBohT
-  LYGh9N7z5u2hMAwY3ZpU+zTpxi4_imLat8PgBA@mail.gmail.com/)
+**Step 2.2.** Record:
+- Before: if the mm's ASID matches the current generation, the code does
+  `atomic64_xchg(active_asids[cpu], asid)` unconditionally. It takes the
+  fast path if the old value was non-zero. When the old value was 0, it
+  has already stored the stale ASID before falling to the slow path.
+- After: it reads `old_active_asid` first. The fast path is taken only
+  if that value is non-zero, the generation matches, and
+  `atomic64_cmpxchg(old_active_asid -> asid)` succeeds. If
+  `active_asids` is 0 (a rollover is in progress or just happened),
+  nothing is written and the locked slow path runs. The slow path re-
+  checks the generation and calls `new_context()`.
 
-### Phase 5 — Code semantics
+**Step 2.3.** Record: race condition (atomics). The cause is a lost-
+update ordering bug between a CPU's fast path and `flush_context()` on
+another CPU. Only two values can be in `active_asids[cpu]`: what this
+CPU last wrote, or 0 from `flush_context()`. So the cmpxchg either
+succeeds (and rollover will treat the ASID as reserved) or sees 0 and
+goes to the locked path.
 
-- **5.1 Record:** `axienet_probe()` is the sole modified function.
-- **5.2 Record:** `axienet_driver.probe` registers it as the platform
-  driver’s probe callback. `platform_probe()` invokes it during device
-  binding. Packet transmission, reception, and interrupt handling do not
-  call this check. [Driver registration](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3274) ·
-  [Platform callback](/home/sasha/linux-
-  cve/drivers/base/platform.c:1481)
-- **5.3 Record:** Without a `dmas` property, probe obtains both required
-  IRQs from the referenced DMA node using `irq_of_parse_and_map()`, or
-  directly from the Ethernet node using `platform_get_irq()`. Probe
-  validates the DMA register mapping before checking the IRQs. Core
-  reset and `register_netdev()` come later. [Resource
-  selection](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3003) ·
-  [Interface registration](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3191)
-- **5.4 Record:** On the automatic binding path, the driver core calls
-  the platform probe and examines its result. `driver_probe_device()`
-  queues deferral on `EPROBE_DEFER` in either sign convention. An
-  ordinary `ENOMEM` result misses that test. The core also has a best-
-  effort supplier mode that can independently convert a probe failure to
-  deferral, so loss of the retry is conditional. Userspace can request a
-  bind through an owner-writable sysfs attribute. [Core error
-  handling](/home/sasha/linux-cve/drivers/base/dd.c:707) · [Retry
-  queue](/home/sasha/linux-cve/drivers/base/dd.c:893) · [Bind
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
-- **5.5 Record:** The sibling Xilinx EMAC Lite driver already returns a
-  negative `platform_get_irq()` result directly. AXI Ethernet’s
-  DMAengine branch also propagates optional IRQ errors other than the
-  documented absence case. [EMAC Lite](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_emaclite.c:1113) · [AXI
-  DMAengine branch](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3083)
+**Step 2.4.** Record: the fix is obviously correct when compared with
+arm64. arm64 has carried exactly this logic since 2018, and per that
+commit the algorithm was model-checked in TLA+. The only side effect is
+one extra slow-path entry per CPU after each rollover, and that already
+happens today because `xchg` returns 0 in the same case. Regression risk
+is very low.
 
-### Phase 6 — Local applicability
+## Phase 3: Git history
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
-  commit `1a0388846138e`. The local source still returns `-ENOMEM` for
-  either nonpositive DMA IRQ. [Local error exit](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/xilinx_axienet_main.c:3034)
-- **6.2 Record:** The unmodified upstream diff failed `git apply
-  --check`, and a three-way file merge reported a conflict. Replacing
-  only the matching RX/TX validation block resolves it. The adjusted
-  patch passed `git apply --check`, and the adjusted driver source
-  compiled to an x86-64 object against this checkout. [Checked
-  backport](/tmp/axienet-irq-review.V5vXDLfh/candidate-v7.3.6.patch)
-- **6.3 Record:** Local file history and direct source inspection found
-  no equivalent required-IRQ fix. The existing error propagation in the
-  DMAengine branch handles a different interrupt and cannot correct this
-  exit.
+**Step 3.1.** Record: blame shows the `xchg` fast path came from
+8a4e3a9ead7e (Will Deacon, 2013, first in v3.9-rc2), building on
+4b883160835f (v3.6 era). The bug has been in every tree since v3.9.
 
-### Phase 7 — Subsystem
+**Step 3.2.** Record: there is no Fixes: tag. The effective origin is
+8a4e3a9ead7e, which is in this tree.
 
-- **7.1 Record:** **PERIPHERAL** in tree-wide scope. This is the Xilinx
-  AXI Ethernet platform driver, selected by `CONFIG_XILINX_AXI_EMAC`.
-  [Driver Kconfig](/home/sasha/linux-
-  cve/drivers/net/ethernet/xilinx/Kconfig:26)
-- **7.2 Record:** The subsystem is active. Its latest 20 local path-
-  limited commits include DMA buffer cleanup, descriptor handling, and
-  probe changes. The relevant error conversion nevertheless predates
-  those changes.
+**Step 3.3.** Record: the file is nearly static here. The last changes
+are d31e23aff011 (vmalloc_seq, 2022), fa191b711c32 and d2912cb15bdd
+(SPDX). There are no prerequisites, and the fix is standalone (a single
+patch, not a series).
 
-### Phase 8 — Impact and risk
+**Step 3.4.** Record: Catalin Marinas co-wrote the ARM ASID allocator
+and wrote the arm64 twin. The fix was merged through Russell King's ARM
+patch system.
 
-- **8.1 Record:** The affected population is hardware- and
-  configuration-specific. The retry benefit applies to AXI Ethernet
-  devices whose required DMA IRQs are obtained from the Ethernet node.
-  The separate DMA-node path gains a more accurate failure code.
-  [Device-tree binding](/home/sasha/linux-
-  cve/Documentation/devicetree/bindings/net/xlnx,axi-ethernet.yaml:40)
-- **8.2 Record:** The functional trigger is probe reaching a required
-  platform IRQ lookup before its IRQ domain is ready. This is a device-
-  binding condition. I found no ordinary unprivileged network operation
-  that triggers it. Its frequency on deployed boards is unverified.
-- **8.3 Record:** **HIGH for the affected interface.** Probe exits
-  before `register_netdev()`, and a lost retry can leave that interface
-  unavailable after the IRQ provider becomes ready. The evidence
-  establishes a device availability failure. No crash, corruption, or
-  security impact was reported.
-- **8.4 Record:** The benefit is restoration of the normal retry
-  mechanism for affected devices. Regression risk is low because the
-  change is local to failure returns. Eleven isolated before-and-after
-  cases passed, covering valid IRQs, zero mappings, deferral on either
-  IRQ, other negative errors, and simultaneous failures. These tests
-  exercised the return logic without hardware.
+**Step 3.5.** Record: it only uses `atomic64_read` and
+`atomic64_cmpxchg`, which have always been available on ARM. No
+dependencies; it applies standalone.
 
-### Phase 9 — Synthesis
+## Phase 4: Mailing list research
 
-- **9.1 Record:** The case for backporting is the verified loss of a
-  meaningful probe return code, its effect on interface registration,
-  maintainer review, and a small, tested adaptation. The limitations are
-  hardware-specific reach, no board reproduction, and a minor textual
-  conflict. The separate DMA-node helper’s inability to request deferral
-  remains a known limitation.
-- **9.2 Record:** The six requested stable-rule checks are below. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+**Step 4.1.** Record:
+- `b4 dig -a` found v1 (Catalin, 2018-01-04, never answered or merged)
+  and v2 (Karl, 2026-08-09, the version that was applied).
+- In the 2026 v1 thread, Catalin asked Karl to test and resend.
+- On v2 Catalin said: "The patch is still valid. It's safe to use the
+  relaxed accessors here if you want." That is an optional optimisation,
+  not a concern.
+- No NAKs or objections, and no stable nomination. Karl sent it to the
+  RMK patch system as 9493/1.
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | Matches both API contracts.
-Author compile-tested, local object compiled, and 11 return-code cases
-passed. |
-| Fixes a real bug affecting users | PASS | A required IRQ’s deferral
-can be lost before the interface registers. |
-| Important issue | PASS | An affected Ethernet interface can remain
-unavailable after its provider becomes ready. |
-| Small and contained | PASS | One hunk, one function, 6 additions and 2
-deletions. |
-| No new feature or API | PASS | Changes existing probe error returns
-only. |
-| Can apply to this tree | PASS | The context-adjusted backport passed
-`git apply --check`. |
+**Step 4.2.** Record: Russell King (ARM maintainer) and Will Deacon (who
+wrote the existing allocator code) were Cc'd. Catalin endorsed it, and
+Russell applied it.
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** Apply the required RX/TX IRQ change with local
-  context. Its benefit is independent of the optional MAC IRQ changes.
+**Step 4.3.** Record: there is no bug report. Karl tested on QEMU
+vexpress-a9 with four Cortex-A9 CPUs and 4×320 processes to force
+repeated rollovers. The race came from analysis and the model checker,
+not a field crash.
 
-### Verification
+**Step 4.4.** Record: single patch, no series.
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the commit object with `git show` and checked its subject,
-body, author, committer, and all trailers against the supplied message.
-|
-| 2 | Read the complete diff and `--numstat`, then checked both IRQ
-helper implementations and the signed driver fields. Confirmed one hunk
-and the two failure conventions. |
-| 3 | Ran line-limited blame, inspected the introducing and refactoring
-diffs, and checked release-tag and `HEAD` ancestry with `merge-base
---is-ancestor`. File-, subsystem-, and author-limited histories
-identified the series and distinguished the functional introduction from
-later line movement. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web access failed
-and some revision queries returned HTTP errors. Retrieved the revision
-threads by message ID with `b4 mbox`, checked for newer revisions, and
-read the review and Smatch replies. Stable-list searches were only
-partially successful. |
-| 5 | Semcode was unavailable. Source searches and function reads traced
-the registered callback, IRQ providers, core retry decision, sysfs bind
-permissions, interface registration, and sibling handling. |
-| 6 | Checked the exact tag, Makefile version, and local driver
-contents. Tested the upstream diff and three-way merge, generated the
-local-context adaptation, checked its application, and compiled the
-adjusted translation unit. The tracked driver source was unchanged by
-verification. |
-| 7 | Checked `MAINTAINERS`, Kconfig, the driver Makefile, and the
-latest 20 local Xilinx Ethernet commits. |
-| 8 | Compiled and ran the original and adjusted validation blocks
-against 11 IRQ pairs. Read the driver-core supplier override and
-deferred-probe queue conditions to bound the impact claim. |
-| 9 | Compared the results with the checkout’s stable rules.
-**Unverified** items are board-level reproduction, field frequency,
-affected-user count, and exhaustive stable-list coverage. |
+**Step 4.5.** Record: a lore search for "active_asids" since 2026-08
+found only the v1/v2 threads and no stable-list discussion.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1.** Record: `check_and_switch_context()` is the only function
+modified.
+
+**Step 5.2.** Record: it is called from `switch_mm()`
+(`arch/arm/include/asm/mmu_context.h:134`), which runs on every context
+switch to a different mm, and from the EFI runtime mm switch
+(`asm/efi.h:47`). That is the hottest scheduler path on ARM.
+
+**Step 5.3.** Record: it calls `new_context()`, `flush_context()` (which
+zeroes every CPU's `active_asids`) and `check_update_reserved_asid()`.
+These decide which ASIDs survive a rollover.
+
+**Step 5.4.** Record: any user process can reach this by creating many
+mms (fork/exec churn) to exhaust the 8-bit ASID space (255 usable) and
+force rollovers. That is easy on 32-bit ARM. Hitting the exact
+interleaving still needs tight timing.
+
+**Step 5.5.** Record: arm64's `check_and_switch_context()` in this tree
+already has the identical cmpxchg logic from a8ffaaa060b8. ARM32 was the
+one remaining copy.
+
+## Phase 6: Local tree cross-reference
+
+**Step 6.1.** Record: the tree is v7.3.6. The buggy `xchg` fast path is
+present verbatim at `arch/arm/mm/context.c:252-255`. `git merge-base
+--is-ancestor` confirms the fix is not in HEAD. Mainline has it from
+v7.4-rc1 onward.
+
+**Step 6.2.** Record: `git apply --check` of the upstream patch on
+v7.3.6 succeeds, so it applies cleanly.
+
+**Step 6.3.** Record: no other fix for this race exists in this tree.
+Between c2bbeff6952a and v7.4-rc5 there are no follow-ups or fixes-of-
+fix to this file.
+
+## Phase 7: Subsystem context
+
+**Step 7.1.** Record: ARM32 MMU context management. It is core for every
+ARMv6K/ARMv7 MMU system (CPU_V6, CPU_V6K and CPU_V7 select CPU_COPY_V6,
+which builds `context.o`). It is IMPORTANT, and core for that
+architecture.
+
+**Step 7.2.** Record: very low churn. The allocator has been mature
+since 2015 and this bug has existed for about 13 years.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: platform-specific, covering all SMP ARMv6K/v7
+systems with an MMU (Cortex-A7/A9/A15 boards, embedded, older
+Android/automotive).
+
+**Step 8.2.** Record: the trigger needs SMP plus ASID rollovers (common
+under process churn, since there are only 255 ASIDs) plus a narrow
+interleaving across two rollovers. Unprivileged users can drive
+rollovers, but the window is hard to hit. It is a real, timing-dependent
+race.
+
+**Step 8.3.** Record: two mms share one ASID on one CPU, so stale TLB
+entries from one address space are used by another. The result is silent
+memory corruption or a cross-process data leak and crash. Severity:
+CRITICAL when it hits.
+
+**Step 8.4.** Record: benefit is moderate-high (rare trigger, but a
+severe and silent consequence, plus a security angle). Risk is very low:
+12 lines, logic identical to what arm64 has shipped since 2018, and the
+slow path already handles the case it now diverts. The ratio is clearly
+favourable.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** Evidence:
+- For: a real race with a precise interleaving and a severe failure (TLB
+  aliasing between processes). The identical arm64 fix has been in
+  production since 2018 and was model-checked. Catalin re-validated it
+  in 2026, it was tested under forced rollovers, and the ARM maintainer
+  applied it. It is tiny, applies cleanly, and the bug is present here.
+- Against: no field report or reproducer of the actual corruption, and
+  the race window is narrow.
+- Unresolved: whether anyone has seen this in practice on ARM32.
+
+**Step 9.2.**
+1. Obviously correct and tested: PASS (mirrors arm64, Tested-by,
+   maintainer endorsement).
+2. Fixes a real bug: PASS (a concrete interleaving is shown).
+3. Important issue: PASS (wrong ASID sharing, leading to memory
+   corruption or leaks between processes).
+4. Small and contained: PASS (+12/-3, one function).
+5. No new features or APIs: PASS.
+6. Applies to the local tree: PASS (`git apply --check` clean on
+   v7.3.6).
+
+**Step 9.3.** Record: no exception category applies; it is a regular
+race fix.
+
+**Step 9.4.** Decision: backport.
+
+## Explanation
+
+The ARM32 ASID allocator's fast path writes the task's ASID into
+`active_asids[cpu]` with an unconditional `xchg`. If another CPU's
+rollover has just zeroed that slot, the write puts back a stale ASID
+that the rollover has already freed and may hand to another task. A
+second rollover then reserves both copies, and both tasks are promoted
+to the same ASID in the new generation. From then on, two address spaces
+can share TLB entries on one CPU, which can corrupt memory or leak data
+between processes with no warning.
+
+The fix uses cmpxchg against a non-zero snapshot, so the fast path never
+resurrects a zeroed slot. arm64 has run this exact fix since 2018, after
+it was formally model-checked. The ARM32 version was simply never merged
+until 2026. It is small, obviously correct, applies cleanly to 7.3.6,
+and the buggy code (since v3.9) is present here unchanged.
+
+## Verification
+- [Phase 1] Read the commit message and tags: SoB from Catalin, Karl and
+  RMK; Tested-by from Karl; no Reported-by or Link.
+- [Phase 2] Diff: +12/-3 in `check_and_switch_context()` only; the xchg
+  becomes a read followed by cmpxchg, guarded by a non-zero check.
+- [Phase 3] `git describe HEAD`: v7.3.6. Upstream commit is
+  c2bbeff6952a8, first in v7.4-rc1. `git merge-base --is-ancestor`: not
+  in HEAD.
+- [Phase 3] `git blame`: the fast-path lines come from 8a4e3a9ead7e
+  (v3.9-rc2) and 4b883160835f.
+- [Phase 3] `git show a8ffaaa060b8d`: the arm64 twin with the same
+  changelog, Reviewed-by Will Deacon, TLA+-verified. arm64 `context.c`
+  in this tree has the cmpxchg logic.
+- [Phase 3] File history in this tree: last real change d31e23aff011
+  (2022). No prerequisites.
+- [Phase 4] `b4 dig -a`: v1 from 2018 (never merged), v2 from 2026-08-09
+  (applied).
+- [Phase 4] Read the v2 thread mbox: Catalin says "The patch is still
+  valid"; the only suggestion is optional relaxed accessors; no NAKs.
+- [Phase 4] lei search of the 2018 thread's 2026 replies: Catalin asked
+  for a retest and resend to the RMK patch system.
+- [Phase 4] lei search for "active_asids" since 2026-08 and for patches
+  to this file since 2026-07: nothing stable-related and no regression
+  reports.
+- [Phase 5] grep: `check_and_switch_context()` is called from
+  `switch_mm()` (`mmu_context.h:134`) and the EFI mm switch
+  (`efi.h:47`).
+- [Phase 6] `git apply --check` of the upstream patch on v7.3.6: clean.
+- [Phase 6] `git log c2bbeff6952a8..v7.4-rc5 -- arch/arm/mm/context.c`:
+  empty, so no follow-up fixes.
+- [Phase 7] Kconfig: CPU_V6, CPU_V6K and CPU_V7 select CPU_COPY_V6,
+  which builds `context.o`.
+- UNVERIFIED: no field report of actual corruption on ARM32. Severity is
+  inferred from the code's semantics (same ASID used by two mms on one
+  CPU), not from an observed crash.
+- UNVERIFIED: did not build-test. The change uses only `atomic64_read`
+  and `atomic64_cmpxchg`, which this tree's ARM atomics already provide.
 
 **YES**
 
- drivers/net/ethernet/xilinx/xilinx_axienet_main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ arch/arm/mm/context.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-index f9b12a7ecb511..612d34350f442 100644
---- a/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-+++ b/drivers/net/ethernet/xilinx/xilinx_axienet_main.c
-@@ -3031,10 +3031,14 @@ static int axienet_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "could not map DMA regs\n");
- 			return PTR_ERR(lp->dma_regs);
- 		}
--		if (lp->rx_irq <= 0 || lp->tx_irq <= 0) {
-+		if (!lp->rx_irq || !lp->tx_irq) {
- 			dev_err(&pdev->dev, "could not determine irqs\n");
--			return -ENOMEM;
-+			return -EINVAL;
- 		}
-+		if (lp->rx_irq < 0)
-+			return lp->rx_irq;
-+		if (lp->tx_irq < 0)
-+			return lp->tx_irq;
- 		if (lp->eth_irq < 0 && lp->eth_irq != -ENXIO)
- 			return lp->eth_irq;
+diff --git a/arch/arm/mm/context.c b/arch/arm/mm/context.c
+index 4204ffa2d104f..7c4e1e4ba77bb 100644
+--- a/arch/arm/mm/context.c
++++ b/arch/arm/mm/context.c
+@@ -238,7 +238,7 @@ void check_and_switch_context(struct mm_struct *mm, struct task_struct *tsk)
+ {
+ 	unsigned long flags;
+ 	unsigned int cpu = smp_processor_id();
+-	u64 asid;
++	u64 asid, old_active_asid;
  
+ 	check_vmalloc_seq(mm);
+ 
+@@ -250,8 +250,17 @@ void check_and_switch_context(struct mm_struct *mm, struct task_struct *tsk)
+ 	cpu_set_reserved_ttbr0();
+ 
+ 	asid = atomic64_read(&mm->context.id);
+-	if (!((asid ^ atomic64_read(&asid_generation)) >> ASID_BITS)
+-	    && atomic64_xchg(&per_cpu(active_asids, cpu), asid))
++
++	/*
++	 * If our active_asids is zero, we are racing with an ASID roll-over
++	 * on a different CPU, so skip the update (using cmpxchg if non-zero)
++	 * and take the slow path.
++	 */
++	old_active_asid = atomic64_read(&per_cpu(active_asids, cpu));
++	if (old_active_asid &&
++	    !((asid ^ atomic64_read(&asid_generation)) >> ASID_BITS) &&
++	    atomic64_cmpxchg(&per_cpu(active_asids, cpu),
++			     old_active_asid, asid))
+ 		goto switch_mm_fastpath;
+ 
+ 	raw_spin_lock_irqsave(&cpu_asid_lock, flags);
 -- 
 2.53.0
 
