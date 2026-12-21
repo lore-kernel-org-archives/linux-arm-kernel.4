@@ -2,69 +2,137 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAFD1606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 06:20:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A8F8606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 06:27:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2waWkPG5;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=tYdNxUq1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RJhKNnmQ;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=MphG5KxJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-Id:Date:Subject:To:From:Reply-To:Cc:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YhCm9xgOzFjOjplfB+kGj5befM5TH/G+kqjQO7+xfh4=; b=2waWkPG5lPer2r1CJov4ZNGRZz
-	KAqf47zpqeKWF+xyivVUZH+Iq6ZYNZlM2tTmhUrkqILld2bxhLpVuOCj4WXHgwXESfyn/DCa505kq
-	6H1gfqcnVWfluldOlus+Nu8QzdgabQhzawVWQxNf9VCsx3H3M75sD2ytYXJnEKY4nL5i7ungamzNs
-	kr6wOlYiv93Em9tdEkTeTB0ZvYtFlayKSsfQmN1aIULspTEeWJY5AfaohrIpmgwR7QHoUabGOpUXu
-	DlmHbLz1HMt47h/LrujDuFvIHFKiRbhoL9CY1PsBf+DenzDXuN3LvgRmuQYi6piMJjM7FXQzA/rBE
-	oBByqnDg==;
+	bh=kwzkSGMqZD+wwFa/A8xAsnEUO15tv3qv5SJ5Ygso0YY=; b=RJhKNnmQyVxtNHKTvq27q6rdzH
+	O9urImI7WpP7EbtlrMvfObivOuIhphs7BgkQ/5K9ZhfTVYDmD0WD/evI4aKXWFAdp4AqU5UxqRebL
+	OCJ+uYwYHCsJDed9fSkdmEPd74svnToekh4Kehr/318xQWuaG78jWuWDOw+JaiZA0RxMvSZLaarFl
+	pWZKxt/mFjPO8zl6zk195Hj1vC0SNQzFhCs085Et/KeKuDh6YIkH424emoiE5Yx1Z2G1kFhYNmQ9A
+	ffGnDwko2mgdU+gX6o60GYHTdSJhsNI6alcvELp8JjWtPI4ISw2GdJrwXwdaUqtv9EDa5O2PR6IYs
+	ZzWIXs/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWkV-00000007Fyt-45sL;
-	Mon, 21 Dec 2026 06:19:56 +0000
-Received: from canpmsgout09.his.huawei.com ([113.46.200.224])
+	id 1xfWru-00000007Ghy-2t0K;
+	Mon, 21 Dec 2026 06:27:34 +0000
+Received: from mail-northeuropeazon11011019.outbound.protection.outlook.com ([52.101.65.19] helo=DU2PR03CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfWkR-00000007FyR-0zpP
+	id 1xfWrs-00000007Ggc-2JVn
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 06:19:54 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=YhCm9xgOzFjOjplfB+kGj5befM5TH/G+kqjQO7+xfh4=;
-	b=tYdNxUq1vepCsLO7hZgHCBCj+MHHT8CCRCL8OAYqmBx6tInArQp2Zp7Vz4ap7/nAY5KNd4R1M
-	jU/dVUYDdfdIAAvg3g3Cr3xB6Pd6/HUsqkjaDkqp+JTSoi1GrPFFFQ4QPmo7suibbZW5Mg5kCpV
-	CJIyFNfgcKiYLceYy2Va7vo=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jt7NV2cbGz1cyQl;
-	Mon, 21 Dec 2026 14:18:02 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2821740588;
-	Mon, 21 Dec 2026 14:19:44 +0800 (CST)
-Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 21 Dec
- 2026 14:19:43 +0800
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
-	<kevin.brodsky@arm.com>, <linusw@kernel.org>, <james.morse@arm.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-CC: <ruanjinjie@huawei.com>
-Subject: [PATCH v15] arm64: Use generic TIF bits for common thread flags
-Date: Mon, 21 Dec 2026 14:20:01 +0800
-Message-ID: <20261221062001.1790731-1-ruanjinjie@huawei.com>
+	Mon, 21 Dec 2026 06:27:33 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=JzkkaNi6M0YS+PtegncFIo+JZ0U0lvJ5lOfRHoEPe38Bf5tYhDQTQ/QxYn1BvBDHRjB8NsG23iyCkoCeiuytFcH4kbfLtZ/ZUW2fli/wY0LsIcLLirC9gIoxK867YnLPswVIk86F9ZKeVfe52OFCo/oHfLGU6lDwLcRfn+i3wb7eac7I1/VRJ1vloBghbEa/0yKCGxyWq1mIFABsRPnyaP730p1KwqbNHTyLMGSxm5ZiRmoV/GvYX1e8VMnjzAPXvNnNeESS5saBmgOy+tVVIQEWxCuEBh9MRwhjV1Ail2MWU8M1VFLA/7amG5RslQIaaIJq7HRz3ualbYEEwHBfsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kwzkSGMqZD+wwFa/A8xAsnEUO15tv3qv5SJ5Ygso0YY=;
+ b=NunbiNXANf3DyLHlmqqXJ23e4YeA4Dgdxs19NJO6ZS2u7mqpePPLrwT5L71+oDK+xOvWeBTgb0IPwt+Fw5S91c1+wGfnAgecwSNgpwSlifwC/BjV748WO7nIllypetq+tOHVGcdCYQgUxUmd8x8BLb1ncf95nV4C8m1X77sidQFClHuZxPYFVziBFfitOEjLRMKSACbYCtFKHd/R+ygA+ZZbbfKdKrZ+SxX9CPGPYSWFuyYDnDas8D1dVPKs3MUxYcAutBYayryeUFzet70Uh9G+nb8hH97ITfL4fM0cb4r+z97MnL0mf+6W8+AzZsZDZP8lFifbujqV5HvGacra5w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kwzkSGMqZD+wwFa/A8xAsnEUO15tv3qv5SJ5Ygso0YY=;
+ b=MphG5KxJUiKiGGEVOXuf1PYezYrXICTaOY9uRvhOa7xiqzZKtfdBPGkmCloc5+O1yM475NjKQ2d1m2ONE91AGuzFR36JQWIJKnB1q2KmP9Nvb9apHWYr+XkRofEnZEYEe2MDH9Q3tfCMLEfKMchMkx6IRxBfFxceWjEAStWl4X9g8J23wSBSh5c7ZM7047H5VHfSHxBdNIUyJ78lmpmQhwne+c+karpyZhNp06Ck9rJewNCXR1WsnUbe7+j9tX36c8S1+2ZNLhTAYDhru4we3Z5q1seFMUniqhHgI7qSmmt/cpCGkDyOr5eqraYn96lY/4yhqUQJOUt6o2HDNdjQcA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com (2603:10a6:102:2b6::17)
+ by PA6PR04MB11715.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
+ 2026 06:27:27 +0000
+Received: from PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa]) by PAXPR04MB9351.eurprd04.prod.outlook.com
+ ([fe80::1058:a430:52c1:5aa%5]) with mapi id 15.21.0709.015; Mon, 21 Dec 2026
+ 06:27:27 +0000
+From: shengjiu.wang@oss.nxp.com
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Shengjiu Wang <shengjiu.wang@nxp.com>,
+	Vipul Kumar <vipul_kumar@mentor.com>,
+	Robin Gong <yibin.gong@nxp.com>,
+	dmaengine@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] dmaengine: imx-sdma: Exclude three-byte transfers for S/PDIF TX
+Date: Mon, 21 Dec 2026 14:28:58 +0800
+Message-Id: <20261221062858.3480650-1-shengjiu.wang@oss.nxp.com>
 X-Mailer: git-send-email 2.34.1
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- kwepemk200008.china.huawei.com (7.202.194.74)
+X-ClientProxiedBy: SI2PR04CA0009.apcprd04.prod.outlook.com
+ (2603:1096:4:197::8) To PAXPR04MB9351.eurprd04.prod.outlook.com
+ (2603:10a6:102:2b6::17)
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: PAXPR04MB9351:EE_|PA6PR04MB11715:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 208c11e8-c013-4a5f-9a6e-6a94a9700f3e
+request-id: aadfac3f-31cd-4c0b-83df-08df5f2b7b8c
+X-MS-Office365-Filtering-Correlation-Id: aadfac3f-31cd-4c0b-83df-08df5f2b7b8c
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|19092799006|18002099003|921020|10067099003|261009223027099003|261102123227099003|261021121427099003|261026121527099003|6133799003|56012099006|11063799006;
+X-Microsoft-Antispam-Message-Info: xb21dQpGihLy/ogR0QVkQQPI3Mpar73/dJSMbCgHXLzidlrhPRB4U9nlpNp4/2V7fweXMOy9WZSaPeDcVHYIAxUrGjIV792RlIRJUZZYVIAK7+NiSvX+oPcldxtHJ96EaX0z1LYYxRpfH034oovWAZUKG0dvGw1lhdFTEh4jO0n4xcubIpb7V1AOu73jxP+ydaXjbF9GYoKstkxcVQ5KMyYUqy/wOHoPY92ThMcs9DEaKLZWF8S2XLVMSPdiYi2yONHomlIvLgij1y2JJ0+mmsIfF//2+T/e9U8JEZFb1gg2xgOjnsq0fiOwms+zMeVf9GcQk1PLzm/A/v+3nvY3Tw6A6ls59lAEGbxaVIHeqnni7d2x/B3IATHchM2oLdllOwwPs9Pg1RRBX4J2H3ZEdws/hcTR+Sv+P2ctrbiuOvWeLpYtj7DJo9+b2/jzBTl7xsQnqj2OBrPW+JXLf9hh2nUTRuzmaQbxkXIK8YIhw4A7gWZ7c9y9XCuhfYjYnz/zgNkBx+SDwmFmKPudYm1ZwQ6swLO/MPowml7msRq7W51+OafJ4g5DOTfIqq4ZZ3Av116LgB+uSRgZ9x18oBOlj5FP4DpaUneUEnU2inT+VMM8LPyPjLPUDfVoXgKd0yVsQaMKRUpaQpavk9oH/qc7pFJoV/caGxhDMac1/nVAQsz+FhX7AEZ+mOl8IVu0gGyK5GJbgpPYviahJOTKciAKbQ==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(19092799006)(18002099003)(921020)(10067099003)(261009223027099003)(261102123227099003)(261021121427099003)(261026121527099003)(6133799003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?rlggZXF04KsnMZKzWANAQOS4yedYhPJhtG4L1ep8c8BIl1GzAxWKYw88XpW3?=
+ =?us-ascii?Q?WmDy4rrD7tmlnHjX7USsUnGhlkUOHDWp8aR2IGiSN/ONFth2jcJJnPnB8z/y?=
+ =?us-ascii?Q?V6BYA+vivcUVoZem+8WJ2r11LcXnItLrRd5FhVFHNc8rM1pYIuNxF+CmErdI?=
+ =?us-ascii?Q?CSwo3iudkf+P58L49973Zc6FgUhN54kdeVP61YFbm28/Kjcz2leN6MKHoH/H?=
+ =?us-ascii?Q?++Xj4SuLmvoQOUf9j1mDE3dWa2twqbkLY5zfVpYE4QXCbGZFd9mUDbeZPre9?=
+ =?us-ascii?Q?JwBjZu9DEh9jK1300S116fy8Eu6AJma6Gs7bzY2xO+hxuX+LSiKlofR8YvHL?=
+ =?us-ascii?Q?EsgDKTnE2UoJD21dTk3yI+K1id2gObnVNUwygQ6+7qUGHtY35LPtnFZZhjq5?=
+ =?us-ascii?Q?uI+s+Gc3SLepJzRoKuT8UMLOPvpa9HqY1a/m195Okcg3P9ZqNytuXeGtadti?=
+ =?us-ascii?Q?2evyM/iHUqj18aPtEALP7YP/PypoLvLGSBgZXHWCi8C60IixrSng6uVy4EIo?=
+ =?us-ascii?Q?zKFbu6eHPjmw4ZmFyQ4FPTRmLeuurI+nUXvhfIEvlhdQdA8XxmSJJhe00XSw?=
+ =?us-ascii?Q?YElJ447j56qR+C/EZVkgknsaojRhAvLhKuyFwDd5AQDButrtn8D6DyYM3Rid?=
+ =?us-ascii?Q?cJXlSj6duIiFL0W75otF1GjIQpTDiRqKB8PYCUPo+R2kG2Ia4N/F3B9zt8q1?=
+ =?us-ascii?Q?QSysAq5bFP47JDL8GeKYGkCjAmOlmnjnjn1E5/2I6v68sXL/1gxdcjMJ+lUo?=
+ =?us-ascii?Q?VVXSMGMJTObh/D9wGVb0GHuYTHds3Gblxd0rKwUFWCnMFhUfxagpSg47HALQ?=
+ =?us-ascii?Q?1oHCEaIxJoCtzR56N96Vm4ldP8p/BfBYucnFOoXR63mbmglyxue2XTcR3J/p?=
+ =?us-ascii?Q?2eMNAn92Gk0ceYLlqHx7rXMO9B3fqB+huKtM8l8UJt4EQoSUrW6IeTgcPgcS?=
+ =?us-ascii?Q?HXWN+EAyZNdJ8huZ1dcw0O1NKKHCSGicHBmohQM4idWspNLOcO94QA9ilm2V?=
+ =?us-ascii?Q?rjntmZa+UGrJUF0ObfHBCukWBtgEbvM7MdnDvg3tj96vt3rWs2n1n1H27iKM?=
+ =?us-ascii?Q?MtjDkb+83OdK1ZhvMqPnJt1cvHPzkch6ECKFSUATV1ls2oTbMwu7xjdR8C9d?=
+ =?us-ascii?Q?NzF8SOxE6wqhsMDVQ9NgzfGHfGphsUXS+6dNsgFvimfRfb3Nvp6rRthDpbeI?=
+ =?us-ascii?Q?fvqaHvXZeqRrwTfbcv1YhAOk6ide7LDG/0NAQJX9oDgO+G1Bgs9aNMsE3tQS?=
+ =?us-ascii?Q?P0TVFWVqo2SfF3Un9aoaYZc+ABpPTUFfOM+eNXBurc5F+uATFqsPlqY9k1dk?=
+ =?us-ascii?Q?M+bIGfzzMmwZ4Wqnv8t/NmcP1i0LeUA9EnCxZKVCVY5wbpY6hgQiq1vlPzwQ?=
+ =?us-ascii?Q?SDdVw7EHtY5kdZ5dVzrWUVsVPMo2A8P/rrQljx6cp4zztwezw/9gmhZO9Xcs?=
+ =?us-ascii?Q?/ZCnAkmnnVJNTmBhliW2i13qhSl1aEpdTiPYN3n0qBGIxlXE3SyWMF/uW7E+?=
+ =?us-ascii?Q?zo1qQvItcvrtYk87m+rBbCZfh0RaS8Cb3lVt7xpw+oGl2X/Hk2fz37Ue0XfR?=
+ =?us-ascii?Q?AQtZbXDrXwEF7afkUnICrHpD2HKnxwsog2wq7NrZ8eHvIR7JYEgg/eq75T1+?=
+ =?us-ascii?Q?hAFqWHC0cOo+ocEUDUD1F9l79N7OErGQ3isfTgskBTf5pM7F/8Ai59ug5ef1?=
+ =?us-ascii?Q?p/xJMmjAm8fLBeYl8RuOaWmvkeeguFuy36Jxq4yBAkLOiQIgQnVR17G8CmO8?=
+ =?us-ascii?Q?i5pPsb1nz7QV4tPnQm1AP7+y5tiZUtSwlfI0wItFp/cleLSbTF51?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aadfac3f-31cd-4c0b-83df-08df5f2b7b8c
+X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9351.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 06:27:27.3598
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: Li7qok8luA+B0zWyDvQGqm0RW6TNm6/ICtWxhtrX+fjQyjhdhGlAPnkUpUNG+F0/IELWaNP7MddPt4hGLfdjRotqler1sokVa80yp0aWjf0qDPCwuDzh3v1zq/CN7eRy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA6PR04MB11715
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_221951_986534_1C90E198 
-X-CRM114-Status: GOOD (  12.90  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261220_222732_600535_C623B5D1 
+X-CRM114-Status: UNSURE (   9.09  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,172 +143,57 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use the generic TIF bits defined in <asm-generic/thread_info_tif.h> for
-standard thread flags (TIF_SIGPENDING, TIF_NEED_RESCHED, TIF_NOTIFY_RESUME,
-TIF_RESTORE_SIGMASK, etc.) instead of defining them locally.
+From: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-Arm64-specific bits (TIF_FOREIGN_FPSTATE, TIF_MTE_ASYNC_FAULT, TIF_SVE,
-TIF_SSBD, etc.) are renumbered to start at bit 16 to avoid conflicts.
+SDMA advertises three-byte transfers globally, but the mcu_2_spdif
+transmit script does not support the three-byte descriptor command.
+This allows DMAengine PCM to negotiate packed formats that can cause
+playback underruns.
 
-This enables RSEQ optimizations which require CONFIG_HAVE_GENERIC_TIF_BITS
-combined with the generic entry infrastructure (already used by arm64).
+Clear the three-byte destination width when reporting capabilities
+for S/PDIF channels. Leave capture and other peripherals unchanged.
 
-By the way, remove TIF_FREEZE because this flag became unused since
-commit d88e4cb67197 ("freezer: remove now unused TIF_FREEZE").
-
-With CONFIG_RSEQ_SLICE_EXTENSION=y, the rseq slice extension selftest
-passes in a Firecracker microVM (KVM, pinned vCPUs) with 2, 4 and 8
-vCPUs (3 runs each):
-
-        # ./run_timeslice_test.sh
-        TAP version 13
-        1..3
-        # Starting 3 tests from 3 test cases.
-        #  RUN           slice_ext.n2_2_50.slice_test ...
-        # Total          1870468
-        # Success        1839771
-        # Yielded          30603
-        # Aborted              0
-        # Scheduled           94
-        # Raced                1
-        #            OK  slice_ext.n2_2_50.slice_test
-        ok 1 slice_ext.n2_2_50.slice_test
-        #  RUN           slice_ext.n50_2_50.slice_test ...
-        # Total            78696
-        # Success          46447
-        # Yielded          31022
-        # Aborted              0
-        # Scheduled         1227
-        # Raced                4
-        #            OK  slice_ext.n50_2_50.slice_test
-        ok 2 slice_ext.n50_2_50.slice_test
-        #  RUN           slice_ext.n2_2_50_no_yield.slice_test ...
-        # Total          1845725
-        # Success        1812030
-        # Yielded              0
-        # Aborted          33612
-        # Scheduled           83
-        # Raced                0
-        #            OK  slice_ext.n2_2_50_no_yield.slice_test
-        ok 3 slice_ext.n2_2_50_no_yield.slice_test
-        # PASSED: 3 / 3 tests passed.
-        # Totals: pass:3 fail:0 xfail:0 xpass:0 skip:0 error:0
-
-Cc: Thomas Gleixner <tglx@kernel.org>
-Reviewed-by: Kevin Brodsky <kevin.brodsky@arm.com>
-Reviewed-by: Linus Walleij <linusw@kernel.org>
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
-Acked-by: Catalin Marinas <catalin.marinas@arm.com>
-Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+Fixes: 288109387bec ("dmaengine: imx-sdma: Support 24bit/3bytes for sg mode")
+Signed-off-by: Shengjiu Wang <shengjiu.wang@nxp.com>
 ---
-Changes in v15:
-- Drop "s390: Rename TIF_SINGLE_STEP to TIF_SINGLESTEP" and
-  "asm-generic: Move TIF_SINGLESTEP to generic TIF bits"; keep
-  TIF_SINGLESTEP arm64-specific (Mark Rutland).
-- Drop "selftests: sud_test: Support aarch64"; it is posted with the
-  Syscall User Dispatch series.
-- Rebased on arm64 for-next/entry.
-- Add rseq slice extension selftest results in a Firecracker microVM
-  at 2, 4 and 8 vCPUs.
-- Link to v14: https://lore.kernel.org/all/20260320104222.1381274-1-ruanjinjie@huawei.com/
----
- arch/arm64/Kconfig                   |  1 +
- arch/arm64/include/asm/thread_info.h | 61 ++++++++++++----------------
- 2 files changed, 27 insertions(+), 35 deletions(-)
+ drivers/dma/imx-sdma.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
-index 860d8ae035de..e09a97715ad5 100644
---- a/arch/arm64/Kconfig
-+++ b/arch/arm64/Kconfig
-@@ -200,6 +200,7 @@ config ARM64
- 	select HAVE_BUILDTIME_MCOUNT_SORT
- 	select HAVE_EFFICIENT_UNALIGNED_ACCESS
- 	select HAVE_EXIT_THREAD
-+	select HAVE_GENERIC_TIF_BITS
- 	select HAVE_GUP_FAST
- 	select HAVE_FTRACE_GRAPH_FUNC
- 	select HAVE_FUNCTION_TRACER
-diff --git a/arch/arm64/include/asm/thread_info.h b/arch/arm64/include/asm/thread_info.h
-index 855c8fd13f81..e406a0fd606a 100644
---- a/arch/arm64/include/asm/thread_info.h
-+++ b/arch/arm64/include/asm/thread_info.h
-@@ -57,42 +57,33 @@ void arch_setup_new_exec(void);
+diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
+index 0074e5ead2f9..443f63269671 100644
+--- a/drivers/dma/imx-sdma.c
++++ b/drivers/dma/imx-sdma.c
+@@ -1842,6 +1842,15 @@ static int sdma_config_write(struct dma_chan *chan,
+ 	return sdma_config_channel(chan);
+ }
  
- #endif
- 
--#define TIF_SIGPENDING		0	/* signal pending */
--#define TIF_NEED_RESCHED	1	/* rescheduling necessary */
--#define TIF_NEED_RESCHED_LAZY	2	/* Lazy rescheduling needed */
--#define TIF_NOTIFY_RESUME	3	/* callback before returning to user */
--#define TIF_FOREIGN_FPSTATE	4	/* CPU's FP state is not current's */
--#define TIF_UPROBE		5	/* uprobe breakpoint or singlestep */
--#define TIF_MTE_ASYNC_FAULT	6	/* MTE Asynchronous Tag Check Fault */
--#define TIF_NOTIFY_SIGNAL	7	/* signal notifications exist */
--#define TIF_PATCH_PENDING	13	/* pending live patching update */
--#define TIF_MEMDIE		18	/* is terminating due to OOM killer */
--#define TIF_FREEZE		19
--#define TIF_RESTORE_SIGMASK	20
--#define TIF_SINGLESTEP		21
--#define TIF_32BIT		22	/* 32bit process */
--#define TIF_SVE			23	/* Scalable Vector Extension in use */
--#define TIF_SVE_VL_INHERIT	24	/* Inherit SVE vl_onexec across exec */
--#define TIF_SSBD		25	/* Wants SSB mitigation */
--#define TIF_TAGGED_ADDR		26	/* Allow tagged user addresses */
--#define TIF_SME			27	/* SME in use */
--#define TIF_SME_VL_INHERIT	28	/* Inherit SME vl_onexec across exec */
--#define TIF_KERNEL_FPSTATE	29	/* Task is in a kernel mode FPSIMD section */
--#define TIF_TSC_SIGSEGV		30	/* SIGSEGV on counter-timer access */
--#define TIF_LAZY_MMU_PENDING	31	/* Ops pending for lazy mmu mode exit */
-+/*
-+ * Tell the generic TIF infrastructure which bits arm64 supports
-+ */
-+#define HAVE_TIF_NEED_RESCHED_LAZY
-+#define HAVE_TIF_RESTORE_SIGMASK
++static void sdma_device_caps(struct dma_chan *chan, struct dma_slave_caps *caps)
++{
++	struct sdma_channel *sdmac = to_sdma_chan(chan);
 +
-+#include <asm-generic/thread_info_tif.h>
++	/* The mcu_2_spdif script does not support three-byte transfers. */
++	if (sdmac->peripheral_type == IMX_DMATYPE_SPDIF)
++		caps->dst_addr_widths &= ~BIT(DMA_SLAVE_BUSWIDTH_3_BYTES);
++}
 +
-+#define TIF_FOREIGN_FPSTATE	16	/* CPU's FP state is not current's */
-+#define TIF_MTE_ASYNC_FAULT	17	/* MTE Asynchronous Tag Check Fault */
-+#define TIF_SINGLESTEP		18	/* Single stepping active */
-+#define TIF_32BIT		19	/* 32bit process */
-+#define TIF_SVE			20	/* Scalable Vector Extension in use */
-+#define TIF_SVE_VL_INHERIT	21	/* Inherit SVE vl_onexec across exec */
-+#define TIF_SSBD		22	/* Wants SSB mitigation */
-+#define TIF_TAGGED_ADDR		23	/* Allow tagged user addresses */
-+#define TIF_SME			24	/* SME in use */
-+#define TIF_SME_VL_INHERIT	25	/* Inherit SME vl_onexec across exec */
-+#define TIF_KERNEL_FPSTATE	26	/* Task is in a kernel mode FPSIMD section */
-+#define TIF_TSC_SIGSEGV		27	/* SIGSEGV on counter-timer access */
-+#define TIF_LAZY_MMU_PENDING	28	/* Ops pending for lazy mmu mode exit */
- 
--#define _TIF_SIGPENDING		(1 << TIF_SIGPENDING)
--#define _TIF_NEED_RESCHED	(1 << TIF_NEED_RESCHED)
--#define _TIF_NEED_RESCHED_LAZY	(1 << TIF_NEED_RESCHED_LAZY)
--#define _TIF_NOTIFY_RESUME	(1 << TIF_NOTIFY_RESUME)
--#define _TIF_FOREIGN_FPSTATE	(1 << TIF_FOREIGN_FPSTATE)
--#define _TIF_PATCH_PENDING	(1 << TIF_PATCH_PENDING)
--#define _TIF_UPROBE		(1 << TIF_UPROBE)
--#define _TIF_32BIT		(1 << TIF_32BIT)
--#define _TIF_SVE		(1 << TIF_SVE)
--#define _TIF_MTE_ASYNC_FAULT	(1 << TIF_MTE_ASYNC_FAULT)
--#define _TIF_NOTIFY_SIGNAL	(1 << TIF_NOTIFY_SIGNAL)
--#define _TIF_TSC_SIGSEGV	(1 << TIF_TSC_SIGSEGV)
-+#define _TIF_FOREIGN_FPSTATE	BIT(TIF_FOREIGN_FPSTATE)
-+#define _TIF_32BIT		BIT(TIF_32BIT)
-+#define _TIF_SVE		BIT(TIF_SVE)
-+#define _TIF_MTE_ASYNC_FAULT	BIT(TIF_MTE_ASYNC_FAULT)
-+#define _TIF_TSC_SIGSEGV	BIT(TIF_TSC_SIGSEGV)
- 
- #ifdef CONFIG_SHADOW_CALL_STACK
- #define INIT_SCS							\
+ static int sdma_config(struct dma_chan *chan,
+ 		       struct dma_slave_config *dmaengine_cfg)
+ {
+@@ -2350,6 +2359,7 @@ static int sdma_probe(struct platform_device *pdev)
+ 	sdma->dma_device.device_prep_slave_sg = sdma_prep_slave_sg;
+ 	sdma->dma_device.device_prep_dma_cyclic = sdma_prep_dma_cyclic;
+ 	sdma->dma_device.device_config = sdma_config;
++	sdma->dma_device.device_caps = sdma_device_caps;
+ 	sdma->dma_device.device_terminate_all = sdma_terminate_all;
+ 	sdma->dma_device.device_synchronize = sdma_channel_synchronize;
+ 	sdma->dma_device.src_addr_widths = SDMA_DMA_BUSWIDTHS;
 -- 
 2.34.1
 
