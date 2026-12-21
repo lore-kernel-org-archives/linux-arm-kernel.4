@@ -2,64 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53014615465C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D506B6084EA1
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4dNB8fiv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Fs+KJCnm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CpoObc2g;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfQovIr0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=; b=4dNB8fivQ+2oWG
-	TJ9pXWpxB8NEImUvNMQOHyuoiBz93Ww5jaSW9F0vO7JausKbbNAYSZZ6gN4PFMc+2isKAXR8Mskwi
-	8Rp2Moc8nKJ3vZbCUg8makVo35BkSvt9k+V5GgciG241rE0qesTkNCMDuY60wq/o1jV3nsh6QL0gm
-	EOWrVQgh4uXt/c7izMHYVqnB8zpTAeBckHuUzmGmnjUoMQM1cwYF8VoyGjitLvpasU9AOCnkDas/g
-	hnouUOu4JRrUFqvo+dJfDx5NVjkgAscAYNXWMno5gvOWMOKKR5m1pyEuxfrCkMxOKlYEOM22RBmC9
-	brnwIlLjB5uJQ1MgMQcQ==;
+	List-Owner; bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=; b=CpoObc2gBrYQqA
+	azc1pX5gVkMzAD9UtJZao2UCtmTSfCCQbSbAEv4HKQIFRpZ9pOPqjBQgCVr/YBwG6X3tsYSD/jxKc
+	01+a6GNVtqWKywUZ5Wl4x2mjnfGcbrsXPsKZueG/UbytACzzh+zTLSc6m2AlzkDLigiDT53WIK1TU
+	MBGy4cgSBoVrLcdEmP+idzOLedOm6GC/WCNexQdBkb2PJAgsbMErCkUfOeDuuBjpuHEKW1X3uX2bB
+	fhRFB8Nb3O04FKUuV7TjevglZMmR3GxKwZXoZvjP09SBXmbVUa809J8mWeDXw1P8jPJIU0QEVt0o5
+	4m1GmhfRDey2bkwVm+ww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhNP-00000008mfP-0SVJ;
-	Mon, 21 Dec 2026 17:40:47 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhNg-00000008mqf-22gT;
+	Mon, 21 Dec 2026 17:41:04 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhNN-00000008mdF-16zw;
-	Mon, 21 Dec 2026 17:40:45 +0000
+	id 1xfhNd-00000008mo9-2R8B;
+	Mon, 21 Dec 2026 17:41:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D32CB401BA;
-	Mon, 21 Dec 2026 17:40:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 566F71F000D9;
-	Mon, 21 Dec 2026 17:40:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 0E6BA62657;
+	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DCD1F000D9;
+	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874844;
-	bh=XBnr0cA85j2t97ZvXi7ErxZ1etlRyOdPF+wuk6+u6EA=;
+	s=k20260515; t=1797874860;
+	bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Fs+KJCnmrf9hYRZ09yTAY3iYm7NbGB+vQoupjnz8s+8K4RHBxmRR8EmFjPf9TZZc8
-	 BAt7kNiZ3AJYQcmlcX1VCRhJhye2+88nExeVkdeqHVmkGiGcu/O0prw7JBNwlGob3H
-	 I9/tnCT8ZSEhAUmw7lqLzPYvNMsnKbisEh5vwBFKeW+ZFD8CJ6yQPFs1W1EGWxV+I2
-	 Z0iVmUBivv84HNEHI0qcBPP/X6JHHXcdF34wAvH2m+2T9wAg8yGGvvYl8sWIpvRICJ
-	 MgKayC78FvNN0E82ut2liqv6CXBeAw2aNrFRQ4xfltqSpZCCQEGA/gb6u9ZVjCJwFT
-	 avEsxgxchyJZg==
+	b=SfQovIr04sJ0eKxQOF1MWdhhVoeF9PH6wAjSlQA+KO9/YH0rhkm9nY6shsLGa6O2z
+	 kcyzEDBLdiLvHlt9Dc31fMq0pkjTnmsjpBnZJ3DdC6A7zETEGM7TXABX9y5iskpf5n
+	 4A50cETKDY2hoANFNVMe8lnybcAbYMjT3174t4BYBEVDWgTypwUVE+dVT3JInHgcRe
+	 Skds7Q8FG818bRxNhZrXeAFQGSBUwAWm4WzCtEx0GW5ObDBkZPkN/VsDsJAYbao8uw
+	 BlYIyi7i1tnEPb6vJYND9/5QvUcyAbWOoYi/vs7aSAE91zBBzpfP2yiIJ8DJqarJsb
+	 Ij+wSJR62ZAbg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+Cc: Chuan Liu <chuan.liu@amlogic.com>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
-	Igor Paunovic <royalnet026@gmail.com>,
-	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
-	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	kishon@kernel.org,
-	heiko@sntech.de,
-	linux-phy@lists.infradead.org,
+	khilman@baylibre.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.12] phy: rockchip: usbdp: Keep clocks running on PHY re-init
-Date: Mon, 21 Dec 2026 12:03:28 -0500
-Message-ID: <20261221171316.1184659-893-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] soc: amlogic: clk-measure: Support more measurement channels
+Date: Mon, 21 Dec 2026 12:03:38 -0500
+Message-ID: <20261221171316.1184659-903-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -88,355 +83,232 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
+From: Chuan Liu <chuan.liu@amlogic.com>
 
-[ Upstream commit 31fadcc97c033daa0b663dbd6e6acdf3121f1975 ]
+[ Upstream commit abb63af22300c59e0e8dca322c21ed186ba7e51f ]
 
-When a mode change is required rk_udphy_power_on() disables
-the clocks and then calls rk_udphy_setup(), which then enables
-all the clocks again before continuing with rk_udphy_init().
+On S4 and C3, as well as later SoCs, the clk-measure IP expands the
+number of supported measurement channels from 128 to 256. Accordingly,
+the MSR_CLK_SRC field in the register is extended from 7 bits to 8 bits.
 
-Considering that rk_udphy_init() does assert the reset lines,
-re-enabling the clocks is just delaying things. Avoid it by
-directly calling rk_udphy_init().
+To support both the old and new implementations, the driver now
+uniformly defines the valid MSR_CLK_SRC field as bits[27:20].
 
+For SoCs where MSR_CLK_SRC is only 7 bits wide, the driver never sets
+bit27, and on those SoCs bit27 is read-only. Therefore, using
+bits[27:20] as the unified field definition does not introduce any
+behavioral change or compatibility issue for existing SoCs.
+
+Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Tested-by: Igor Paunovic <royalnet026@gmail.com> # Orange Pi 5 Plus
-Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-Link: https://patch.msgid.link/20260915-rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com
-Signed-off-by: Vinod Koul <vkoul@kernel.org>
+Link: https://patch.msgid.link/20260920-more-socs-to-support-clk_measure-v2-3-224382a429e8@amlogic.com
+Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `31fadcc97c033` to the checked-out v7.3.6 tree.** The
-deciding issue is clock reference accounting after a failed PHY re-
-initialization. This tree preserves the active USB user across a mode
-change, but its failure path releases that user’s clocks. A retry or the
-final USB shutdown then releases them again. I reproduced both sequences
-with the local driver functions and a simulated initialization failure.
-The candidate eliminated the unmatched release in both cases. [Local re-
-initialization path](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-rockchip-usbdp.c:979) · [Local clock cleanup](/home/sasha/linux-
-cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:852)
+The change looks like hardware enablement, but in this tree it is a
+correctness fix. The C3, S4 and T7 measurement tables already list 231
+channels with IDs 128–223. The 7-bit `MSR_CLK_SRC` field cuts each of
+those IDs down to `id & 0x7f`. So every one of those entries measures a
+different clock (channel `id - 128`) and debugfs shows that rate under
+the wrong clock's name. The fix is one line and changes nothing on older
+SoCs.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message forensics
+- **1.1 Record:** Subsystem `soc: amlogic: clk-measure`. Verb:
+  "Support". Stated intent: widen `MSR_CLK_SRC` from bits [26:20] to
+  [27:20] for SoCs with 256 channels.
+- **1.2 Record:** Tags:
+  - Signed-off-by: Chuan Liu (Amlogic).
+  - Reviewed-by and Signed-off-by: Neil Armstrong, the Amlogic SoC
+    maintainer.
+  - Link to the v2 series, patch 3/12.
+  - No Reported-by, Tested-by, Fixes: or Cc: stable.
+- **1.3 Record:** On S4, C3 and later SoCs the IP has 256 channels, so
+  the source field is 8 bits. The message says bit 27 is read-only on
+  the older SoCs and the driver never sets it there, so it claims no
+  behaviour change for them. It does not mention that the tables already
+  in the tree use IDs ≥128.
+- **1.4 Record:** This is a hidden fix. The commit reads as enablement,
+  but in this tree the >127 channel IDs are already in the tables and
+  get programmed wrongly (Phase 2).
 
-- **1.1 Record:** Subsystem `phy: rockchip: usbdp`. Action `Keep`. The
-  author intends to keep the combo PHY clocks running while re-
-  initializing an active PHY.
-- **1.2 Record:** The complete trailers are below. The commit carries no
-  `Fixes`, `Reported-by`, `Acked-by`, or stable `Cc` trailer. [Original
-  submission](https://lore.kernel.org/r/20260915-rockchip-usbdp-
-  cleanup-v15-7-80e2c11d1ce8@collabora.com)
+## Phase 2: Diff analysis
+- **2.1 Record:** One file, +1/−1, a macro change at
+  `drivers/soc/amlogic/meson-clk-measure.c:23`. Surgical.
+- **2.2 Record:** `meson_measure_id()` programs the source with
+  `regmap_update_bits(..., MSR_CLK_SRC, FIELD_PREP(MSR_CLK_SRC, id))`
+  (lines 1063-1064).
+  - Before: for IDs ≥128, `__FIELD_PREP` does `(val << shift) & mask`,
+    which silently drops bit 7. The compile-time check only applies to
+    constant values. The hardware then measures channel `id - 128`.
+  - After: the full 8-bit ID reaches the register.
+- **2.3 Record:** Category (g), logic/correctness: wrong field width, so
+  the wrong hardware measurement source is selected.
+- **2.4 Record:** Obviously correct. The register is written to 0 just
+  before, and the IDs in the older-SoC tables are ≤127, so bit 27 is
+  always written as 0 there. Regression risk is essentially nil.
 
-  | Trailer | Value |
-  |---|---|
-  | Reviewed-by | Neil Armstrong `<neil.armstrong@linaro.org>` |
-  | Tested-by | Igor Paunovic `<royalnet026@gmail.com>` — Orange Pi 5
-  Plus |
-  | Signed-off-by | Sebastian Reichel
-  `<sebastian.reichel@collabora.com>` |
-  | Reviewed-by | Manivannan Sadhasivam
-  `<manivannan.sadhasivam@oss.qualcomm.com>` |
-  | Link | [20260915-rockchip-usbdp-cleanup-v15-7-
-  80e2c11d1ce8@collabora.com](https://patch.msgid.link/20260915-
-  rockchip-usbdp-cleanup-v15-7-80e2c11d1ce8@collabora.com) |
-  | Signed-off-by | Vinod Koul `<vkoul@kernel.org>` |
+## Phase 3: Git history
+- **3.1 Record:** The 7-bit mask dates from the driver's introduction
+  (2b45ebef39a2c). It only became a bug when tables with IDs >127 were
+  added:
+  - C3 (57c1da85160fd) and S4 (0acf15d0a9e52) arrived in v6.16.
+  - A1 and T7 (8bfdc0393b3f3) arrived in v7.3.
+- **3.2 Record:** No Fixes: tag. The effective culprits are the C3, S4
+  and T7 table commits above, and all of them are in this tree.
+- **3.3 Record:** In mainline it is followed by 8c6e2215b7ce7 (align
+  compatibles), 5508eab53e4b7 (A5/A4/S7/S7D/S6/A9 tables) and
+  a848d72aab71e (memory optimisation). Those are features or cleanups
+  and are not needed. This patch stands alone.
+- **3.4 Record:** The author is an Amlogic engineer and a regular
+  contributor to Amlogic clock code. The fix was reviewed and applied by
+  the subsystem maintainer.
+- **3.5 Record:** No prerequisites. `git apply --check` of the upstream
+  patch (abb63af22300c) on v7.3.6 succeeds.
 
-- **1.3 Record:** The final message describes an unnecessary clock
-  restart and the delay it adds. `rk_udphy_init()` already asserts the
-  reset lines. The message gives no latency measurement, affected
-  release, crash trace, or failure report.
-- **1.4 Record:** There is a separate correctness benefit in this
-  checkout. Calling `rk_udphy_init()` directly preserves the clock
-  enable held for the original PHY user if initialization fails. An
-  earlier review of the companion USB-status patch independently
-  identified the double-disable path. [Companion patch
-  review](https://lore.kernel.org/linux-
-  phy/20260714194910.13B941F000E9@smtp.kernel.org/)
+## Phase 4: Mailing list
+- **4.1 Record:** `b4 dig -a` finds v1 (2026-09-11, 10 patches) and v2
+  (2026-09-20, 12 patches). The applied version is v2 3/12.
+  - I read the saved thread. The only reply touching this patch is the
+    maintainer's "applied" mail of 2026-10-02.
+  - No objections or NAKs. The only mention of stable is the generic
+    text in the b4 "applied" mail.
+- **4.2 Record:** It went to Neil Armstrong, Kevin Hilman, Jerome Brunet
+  and Martin Blumenstingl, plus the linux-amlogic, linux-arm-kernel and
+  devicetree lists.
+- **4.3 Record:** No bug report or Reported-by.
+- **4.4 Record:** The rest of the series adds new SoC tables, DT nodes
+  and bindings, which are not stable material. This patch does not
+  depend on any of them.
+- **4.5 Record:** I did not search the lore stable list separately. The
+  saved thread shows no stable request.
 
-### Phase 2 — Diff and behavior
+## Phase 5: Code semantics
+- **5.1 Record:** The affected path is `meson_measure_id()`, through the
+  `MSR_CLK_SRC` macro.
+- **5.2 Record:** Call chain: `meson_measure_best_id()` ←
+  `clk_msr_show()` (per-clock debugfs file) and `clk_msr_summary_show()`
+  (summary file).
+- **5.3 Record:** The callees are regmap writes, polls and reads under
+  `measure_lock`.
+- **5.4 Record:** It is reached by reading the debugfs files on C3, S4
+  or T7 boards, which needs root and debugfs.
+- **5.5 Record:** I counted the per-table maximum IDs in this tree:
 
-- **2.1 Record:** One file, `drivers/phy/rockchip/phy-rockchip-usbdp.c`,
-  one hunk in `rk_udphy_power_on()`, one insertion and two deletions.
-- **2.2 Record:** Previously, active-mode re-init called
-  `rk_udphy_disable()`, which dropped the clocks and asserted reset,
-  then `rk_udphy_setup()`, which enabled the clocks and called
-  `rk_udphy_init()`. On initialization failure, setup dropped the clocks
-  again, undoing its own enable. The candidate calls init directly. Init
-  still asserts reset, waits 10–11 ms, programs the hardware, and
-  reasserts reset on error. Cold power-on still uses setup.
-  [Initialization](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:758) · [Setup and disable](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:842)
-- **2.3 Record:** The bug category is an unbalanced clock disable on
-  error recovery. With USB active, a failed DP re-init leaves `status`
-  recording USB and `phy_needs_reinit` set. On v7.3.6 the driver has
-  already dropped its clock enable at that point. Retrying DP executes
-  another disable. Shutting down the last USB user instead also executes
-  another disable. The candidate keeps one enable for that outstanding
-  user. [Power-on and power-off](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:962)
-- **2.4 Record:** The change is surgical. It acquires no extra clock
-  reference on retry and preserves the existing error return. The
-  material behavior change is that clocks stay enabled after failed re-
-  init while the previous user remains recorded. The candidate does not
-  restore PHY operation after a failed reset or PLL lock.
+| Table | Max ID | Entries with ID ≥128 |
+|---|---|---|
+| C3 | 203 | 72 |
+| S4 | 223 | 75 |
+| T7 | 222 | 84 |
+| m8, gx, axg, g12a, sm1, a1 | 127 or less | 0 |
 
-### Phase 3 — Git history
+## Phase 6: This tree (v7.3.6)
+- **6.1 Record:** The bug is present. The C3, S4 and T7 tables with high
+  IDs exist and the mask is still `GENMASK(26, 20)`. It has been there
+  since v6.16 for C3/S4 and since v7.3 for T7.
+- **6.2 Record:** Applies cleanly.
+- **6.3 Record:** No other fix for this is in the tree.
 
-- **3.1 Record:** Blame attributes both the disable/setup pair and the
-  reset at init entry to `2f70bbddeb457`, the original driver, first
-  present in v6.10-rc1. The specific imbalance is newer. Local commit
-  `f687c230cdbbb` removed the active-status clear. It is in v7.3.6, and
-  the preceding v7.3.5 source still cleared status.
-- **3.2 Record:** The final commit has no `Fixes` target. I followed
-  blame and inspected `f687c230cdbbb` directly. Its reason for
-  preserving status was valid: USB can still require the PHY after DP
-  powers off.
-- **3.3 Record:** Local `12a7edf062840` keeps re-init pending after
-  failure. `f687c230cdbbb` preserves the USB user. `93a4209b472a3`
-  protects xHCI during a PHY reset. These changes explain the local
-  retry behavior and the surrounding diff conflict.
-- **3.4 Record:** Sebastian Reichel authored the original driver commit
-  and the ten most recent author-filtered Rockchip PHY changes returned
-  by the local history search, including the USB-status and xHCI fixes.
-  The PHY maintainer listed in this tree is Vinod Koul. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:10996)
-- **3.5 Record:** The candidate was patch 7 of a series. Its functional
-  edit uses a helper already present in v7.3.6. No additional commit is
-  needed to make that edit work here.
+## Phase 7: Subsystem
+- **7.1 Record:** Amlogic SoC debug driver. Peripheral, ARM64 boards
+  only.
+- **7.2 Record:** Moderately active; new SoC tables are added each
+  cycle.
 
-### Phase 4 — Mailing-list evidence
+## Phase 8: Impact and risk
+- **8.1 Record:** Affects users of C3, S4 and T7 boards who use clk-
+  measure.
+- **8.2 Record:** Triggered every time a channel ≥128 is read through
+  debugfs. Deterministic, root only.
+- **8.3 Record:** About a third of the channels on these three SoCs show
+  another clock's frequency under the wrong name. This misleads anyone
+  debugging the clock tree, which is the tool's whole purpose. No crash
+  or corruption. Severity: LOW–MEDIUM.
+- **8.4 Record:** The benefit is moderate: the tool works correctly on
+  SoCs this tree already claims to support. The risk is near zero: a
+  one-line mask change, and older SoCs never use bit 27.
 
-- **4.1 Record:** The archive shows this patch in v2 through v15. V15 is
-  the latest matching submission I found. V2 described shortening
-  exposure to an xHCI SError during reset. The final submission
-  describes the redundant clock cycle. Neil Armstrong reviewed v4, and
-  Manivannan Sadhasivam reviewed v15. An automated v13 review raised a
-  possible clock leak on the premise that the branch cleared `status`. I
-  checked that premise against v7.3.6: the branch preserves `status`. I
-  found no NAK or stable nomination in the final patch thread. [V2
-  explanation](https://lkml.iu.edu/2602.1/07125.html) · [V13
-  concern](https://lore.kernel.org/linux-
-  phy/20260714194735.E50AE1F00ACF@smtp.kernel.org/) · [V15
-  review](https://lists.openwall.net/linux-kernel/2026/09/26/184)
-- **4.2 Record:** The original recipients included Koul, Armstrong,
-  Sadhasivam, Heiko Stuebner, Frank Wang, and the PHY and Rockchip
-  lists. `MAINTAINERS` lists both named reviewers for the generic PHY
-  framework. [Original message](https://lists.openwall.net/linux-
-  kernel/2026/09/15/1903) · [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:10996)
-- **4.3 Record:** The final `Link` points to the submission. The author
-  separately reported real LCPLL timeouts after repeated cable replugs,
-  including failed initialization retries. That establishes that PHY
-  initialization can fail on hardware. The clock-accounting warning
-  itself was identified in review and reproduced here with simulated
-  failure. I found no hardware report establishing how many users
-  experienced it. [Hardware
-  report](https://lore.kernel.org/r/20260626-rockchip-usbdp-
-  cleanup-v8-0-47f682987895@collabora.com) · [Clock-accounting
-  review](https://lore.kernel.org/linux-
-  phy/20260709191920.B57BB1F00A3A@smtp.kernel.org/)
-- **4.4 Record:** V15 was patch 7 of 16 in part one of a larger
-  overhaul. The cover letter describes several distinct hotplug
-  problems. The local tree already has the separate xHCI workaround that
-  switches the PIPE clock source to UTMI before reset. The clock-
-  accounting benefit stands independently. [Series
-  cover](https://lore.kernel.org/r/20260915-rockchip-usbdp-
-  cleanup-v15-0-80e2c11d1ce8@collabora.com) · [xHCI
-  workaround](https://lore.kernel.org/r/20260915-rockchip-usbdp-cleanup-
-  part2-v15-9-8d507cb1174f@collabora.com)
-- **4.5 Record:** An exact-subject search of the stable archive returned
-  no results. A separate search found the v7.3 posting explaining the
-  xHCI workaround. I found no stable-specific technical objection to
-  this candidate. [Related stable discussion](https://lore.kernel.org/st
-  able/20261118150331.741405193@linuxfoundation.org/)
+## Phase 9: Synthesis
+- **For:**
+  - Real, deterministic bug in this tree: the wrong hardware source is
+    programmed for 231 listed channels.
+  - One-line, obviously correct fix, reviewed by the maintainer.
+  - Applies cleanly, no dependencies, no new API.
+- **Against:**
+  - Debugfs-only diagnostic impact.
+  - Worded as enablement.
+  - No user report.
+- **Unresolved:** I could not check the hardware myself, so the claim
+  that bit 27 is the source MSB on C3, S4 and T7 rests on the Amlogic
+  author and the maintainer's review.
 
-### Phase 5 — Call paths
+Stable rules checklist:
+1. Obviously correct: PASS.
+2. Real bug: PASS. Wrong channels are measured in this tree.
+3. Important: borderline FAIL to weak PASS. It is wrong diagnostic
+   output, not a crash.
+4. Small: PASS (+1/−1).
+5. No new features or APIs: PASS. In this tree it only makes channels
+   already in the tables work.
+6. Applies: PASS.
 
-- **5.1 Record:** `rk_udphy_power_on()` is the only modified function.
-- **5.2 Record:** Its two local callers are `rk_udphy_dp_phy_power_on()`
-  and `rk_udphy_usb3_phy_init()`. Both hold `udphy->mutex`. They are
-  registered as the DP `.power_on` and USB3 `.init` PHY operations. [DP
-  caller](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  usbdp.c:1014) · [USB caller and ops](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:1246)
-- **5.3 Record:** The relevant callees control the USB3 port, the bulk
-  clocks, reset lines, register programming, and PLL status checks. A
-  failed USB-mode LCPLL poll returns an error that propagates through
-  init and setup. [PLL check](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:713)
-- **5.4 Record:** A Type-C mode change sets `phy_needs_reinit`. DWC3 can
-  already hold the USB PHY when the DP bridge requests `phy_power_on()`
-  during detection or display enable. The RK3588 device tree connects
-  those consumers to the same combo PHY. Physical hotplug and display
-  operations establish reachability. A direct unprivileged software-only
-  trigger was not verified. [Mode setter](/home/sasha/linux-
-  cve/drivers/phy/rockchip/phy-rockchip-usbdp.c:587) · [DP
-  detection](/home/sasha/linux-cve/drivers/gpu/drm/bridge/synopsys/dw-
-  dp.c:1714) · [DWC3 initialization](/home/sasha/linux-
-  cve/drivers/usb/dwc3/core.c:843)
-- **5.5 Record:** Within this driver, cold setup takes one bulk enable
-  and undoes it on failure. Normal last-user power-off releases one
-  enable. The active re-init branch is the sole path combining a
-  disable/setup cycle with a previously recorded user. [Driver clock
-  handling](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  usbdp.c:842)
+- **9.3 Record:** Close to the hardware-workaround category: it corrects
+  how existing hardware is programmed.
+- **9.4 Record:** The impact is minor, but it is a real, deterministic
+  defect in code this tree ships. At one line with essentially no risk,
+  the trade-off favours taking it.
 
-### Phase 6 — Applicability to this checkout
-
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138`. The exact two calls to replace are present at lines
-  983–984. [Local hunk](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:983)
-- **6.2 Record:** Default `git apply --check` failed on surrounding
-  context. `git apply --check -C1` succeeded. Applying it to an isolated
-  copy confirmed that only the intended two calls change. The local port
-  disable, 10 µs delay, conditional port re-enable, and
-  `phy_needs_reinit` handling are preserved.
-- **6.3 Record:** The status, retry, and xHCI fixes are present. None
-  balances the outstanding clock enable after a failed active re-init.
-  The local failure-path test confirmed the remaining imbalance.
-
-### Phase 7 — Subsystem context
-
-- **7.1 Record:** **PERIPHERAL**, a platform-specific USB3/DisplayPort
-  PHY driver. Its match table covers RK3576 and RK3588.
-  `CONFIG_PHY_ROCKCHIP_USBDP` depends on Rockchip, OF, and Type-C
-  support. [Match table](/home/sasha/linux-cve/drivers/phy/rockchip/phy-
-  rockchip-usbdp.c:1570) · [Kconfig](/home/sasha/linux-
-  cve/drivers/phy/rockchip/Kconfig:135)
-- **7.2 Record:** The subsystem is active. The 20-entry Rockchip PHY
-  history includes changes to this driver’s status tracking, mode
-  changes, reset error handling, and high-speed-only behavior.
-
-### Phase 8 — Impact and risk
-
-- **8.1 Record:** The affected population is users of this driver on
-  boards that reconfigure an active combo PHY. On RK3588, the combo
-  driver’s clock list includes the USB2 PHY’s 480 MHz output. The USB2
-  PHY also takes an enable on that clock when powering its own port.
-  [Clock wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi:3402) · [USB2 clock
-  consumer](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-
-  inno-usb2.c:600)
-- **8.2 Record:** The trigger requires an active user, a mode change, an
-  initialization failure, and then a retry or last-user shutdown. It is
-  an error-path sequence with no timing race required. Its frequency on
-  v7.3.6 hardware is unknown.
-- **8.3 Record:** **MEDIUM** for an unmatched disable on a clock whose
-  count is already zero, where the clock framework warns. **HIGH
-  potential impact** if the extra release consumes the last reference
-  held by another active user. In the shared-clock test, the local code
-  reduced that user’s remaining count from one to zero. The candidate
-  preserved it. On the RK3588 USB2 clock, the provider’s unprepare
-  callback switches off the output. Physical device disruption was not
-  measured. [Clock count checks](/home/sasha/linux-
-  cve/drivers/clk/clk.c:1117) · [Clock output
-  control](/home/sasha/linux-cve/drivers/phy/rockchip/phy-rockchip-inno-
-  usb2.c:356)
-- **8.4 Record:** **Meaningful benefit, low backport risk.** The patch
-  restores balanced clock ownership on two verified recovery paths. The
-  local edit is small, preserves the xHCI workaround, and has an
-  upstream board test. Residual uncertainty concerns hardware behavior
-  following initialization failure.
-
-### Phase 9 — Stable criteria and decision
-
-- **9.1 Record:** Evidence for backporting includes the local status-
-  preservation change, two reproduced unmatched-release paths, a shared
-  clock consumer, independent review identifying the issue, and the
-  Orange Pi 5 Plus test. The counterarguments are the error-path trigger
-  and the change to how long clocks remain enabled after failure. The
-  field incidence, physical effect, and latency savings are unverified.
-- **9.2 Record:** Assessment against the [local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8):
-
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | One existing enable belongs to
-  the active user. Focused tests confirmed the balance, and the commit
-  carries a board test. |
-  | Fixes a real bug affecting users | PASS | The local driver releases
-  an enable it no longer owns during ordinary recovery from failed re-
-  init. |
-  | Important issue | PASS | An extra release can consume another active
-  consumer’s clock reference. |
-  | Small and contained | PASS | One function, one insertion, two
-  deletions. |
-  | No new feature or API | PASS | Uses the existing internal init
-  helper. |
-  | Can apply to this tree | PASS | Verified with a context adjustment
-  and inspected the resulting local diff. |
-
-- **9.3 Record:** No exception is needed. This qualifies as a resource-
-  accounting fix.
-- **9.4 Record:** Backport the two-call replacement while retaining
-  v7.3.6’s surrounding port-switch sequence.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Checked `HEAD` and the Makefile. A path-limited subject search
-found the upstream object via `v7.4-rc4` after the local `master` search
-returned no match. `git show` confirmed the message and trailers. |
-| 2 | Inspected the candidate diff, both blob IDs, `--numstat`, and the
-parent and local helper bodies. Confirmed one hunk, the reset sequence,
-and the difference in error cleanup. |
-| 3 | Ran narrow blame on both call sites and the init reset. Inspected
-the introduction and companion diffs, path-limited file and author logs,
-and ancestry against release tags and `HEAD`. Confirmed the original
-sequence and the v7.3.6 status change separately. |
-| 4 | `b4 dig` matched the patch ID. The plain, `-a`, and `-w` lookups
-reached their time limits while expanding 488 messages. Direct web
-requests also encountered access errors. `b4 mbox` retrieved the
-34-message v15 thread, and targeted lore searches and raw messages
-supplied the revisions, recipients, reviews, hardware report, and
-stable-list results. |
-| 5 | Semcode was unavailable. `git grep`, `rg`, and source inspection
-established both callers, PHY-core dispatch, DWC3 and DP consumer paths,
-Type-C mode updates, device-tree wiring, and clock-helper usage. |
-| 6 | Checked the exact diff with default and reduced context, then
-inspected the applied result in an isolated copy. The repository driver
-stayed unmodified. |
-| 7 | Read Kconfig, the OF match table, `MAINTAINERS`, and the most
-recent 20 commits scoped to `drivers/phy/rockchip`. |
-| 8 | Compiled and ran the local and adapted driver control functions
-with simulated init and clock operations. Successful re-init and failed
-cold setup balanced in both. Failed active re-init followed by shutdown
-or retry produced one unmatched bulk disable each on `HEAD` and zero
-with the candidate. A separate shared-consumer test ended at zero
-references on `HEAD` and one with the candidate. Checked the real clock
-framework and RK3588 provider for the consequences of a last release. |
-| 9 | Checked the local stable rules against the diff, tests, and
-review. No local kernel build or physical-board failure test was
-performed. The verdict relies on the verified accounting defect. |
+## Verification
+- [Phase 1] Parsed tags. Only Neil Armstrong's Reviewed-by and the Link:
+  are present. No Reported-by, Fixes: or Cc: stable.
+- [Phase 2] Read `meson_measure_id()` (lines 1044-1091). The source ID
+  is programmed through `FIELD_PREP(MSR_CLK_SRC, id)`.
+- [Phase 2] Read `include/linux/bitfield.h:89-93,135-139`.
+  `__FIELD_PREP` masks the value at runtime, and the value check is
+  compile-time only, so it truncates silently.
+- [Phase 3] `git log` on the file: C3 (57c1da85160fd) and S4
+  (0acf15d0a9e52) are in v6.16, A1/T7 (8bfdc0393b3f3) is in v7.3, and
+  all are in HEAD.
+- [Phase 3] Mainline commit abb63af22300c is +1/−1. The series siblings
+  8c6e2215b7ce7, 5508eab53e4b7 and a848d72aab71e are not needed.
+- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
+  succeeded.
+- [Phase 4] `b4 dig -a` found v1 (10 patches) and v2 (12 patches); the
+  applied version is v2 3/12.
+- [Phase 4] `b4 dig -m` thread: no objections. The maintainer's
+  "applied" mail is dated 2026-10-02; the only stable text in it is b4
+  boilerplate.
+- [Phase 5] awk over the tables: C3 has 72 IDs ≥128 (max 203), S4 has 75
+  (max 223), T7 has 84 (max 222). m8, gx, axg, g12a, sm1 and a1 all max
+  out at 127 or below.
+- [Phase 6] `git describe` gives v7.3.6, and `MSR_CLK_SRC` is still
+  `GENMASK(26, 20)` at line 23.
+- UNVERIFIED: the hardware register layout (bit 27 being the source MSB
+  on C3, S4 and T7, and read-only on older SoCs). This relies on the
+  Amlogic author's statement.
+- UNVERIFIED: no separate search of the lore stable list.
 
 **YES**
 
- drivers/phy/rockchip/phy-rockchip-usbdp.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/soc/amlogic/meson-clk-measure.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/phy/rockchip/phy-rockchip-usbdp.c b/drivers/phy/rockchip/phy-rockchip-usbdp.c
-index 1d6ea291dbfed..c6fc578f13ff0 100644
---- a/drivers/phy/rockchip/phy-rockchip-usbdp.c
-+++ b/drivers/phy/rockchip/phy-rockchip-usbdp.c
-@@ -980,8 +980,7 @@ static int rk_udphy_power_on(struct rk_udphy *udphy, u8 mode)
- 		rk_udphy_u3_port_disable(udphy, true);
- 		udelay(10);
+diff --git a/drivers/soc/amlogic/meson-clk-measure.c b/drivers/soc/amlogic/meson-clk-measure.c
+index 8a1a9fed0e744..0d4ba2555d175 100644
+--- a/drivers/soc/amlogic/meson-clk-measure.c
++++ b/drivers/soc/amlogic/meson-clk-measure.c
+@@ -20,7 +20,7 @@ static DEFINE_MUTEX(measure_lock);
+ #define MSR_CONT		BIT(17) /* continuous measurement */
+ #define MSR_INTR		BIT(18) /* interrupts */
+ #define MSR_RUN			BIT(19)
+-#define MSR_CLK_SRC		GENMASK(26, 20)
++#define MSR_CLK_SRC		GENMASK(27, 20)
+ #define MSR_BUSY		BIT(31)
  
--		rk_udphy_disable(udphy);
--		ret = rk_udphy_setup(udphy);
-+		ret = rk_udphy_init(udphy);
- 		if (ret)
- 			return ret;
- 
+ #define MSR_VAL_MASK		GENMASK(15, 0)
 -- 
 2.53.0
 
