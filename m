@@ -2,60 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 418B4606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:30:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71894606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:43:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IboNPvns;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=RtUNzdze
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ajxm4BZH;
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=fpbeDzM4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Mime-Version:In-Reply-To:References:Message-Id:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; b=IboNPvnsYUnO1q
-	837QAmYXB2hDLX27lHNDkGTshV1+wsjn9mn1ku83KIpMTg9/Qfce8eVxlqsULDsu0fJ4ThTNbqu0v
-	DywQbRKJ0ONnq73imYBUGS+Sv/Bblno0qZJWOkawy+0b9kR5v80UcpkmzaSRlbMyM6RRQd4Dkeslm
-	VyRBjzVB1x5SpLEzSjzyHtrKdxPGfMFXIC0JRbL5rroPdd/sLhIJL8Hg4uZ/PltQMcy8rHHgqZBfE
-	NdGCj4mZy/bORIWNGbuZ04wbZu3A3FRs9AqDPd022BUXjBqRUYR/mh+bGyu7FPzFO4czDWYQV9Dry
-	6gHH+UjVMg6wSfid5v3A==;
+	List-Owner; bh=N4gFQ8OP8Kqz+SN+1O7qKzjzUY40wdywyq7+H6uBoaM=; b=Ajxm4BZHdqsWsP
+	ZOBD/Iz8dIpnc0cUfPiNYyKonlibargQtj4g0iLPY6eaqxNpgRihFNL7flfU1Rnfo0K3hr9uIvoLk
+	k+OX4/+tA/xp2YXC/NCk1XrzRy6tn0gsHQwFNIdqk8ViBVcKBz6JueR5UcYxH+crGZbNCwlS82NtC
+	faR5NlQmrq3p4rDmFzE/bIMiWVggBL+0IVdwJVSvY30iouwuAeNoEHtnS2X2J46XIDwH8OThcg41l
+	45qslRJ36OYo4WZdNMw2fhJog9wS97DFw8f+Rax+ClrA4M5T7ZsKvjZG/liwlYD82uhDaFSnyALPV
+	H8uePP8f+dW1GT2BRhIw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVy1-00000007CzU-41Rh;
-	Mon, 21 Dec 2026 05:29:49 +0000
-Received: from sender-op-o11.zoho.eu ([136.143.169.11])
+	id 1xfWAn-00000007DoZ-0y0z;
+	Mon, 21 Dec 2026 05:43:01 +0000
+Received: from mxc-1-990.seznam.cz ([2a02:598:128:8a00::1000:990])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVxw-00000007CyK-49Vu;
-	Mon, 21 Dec 2026 05:29:48 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797830974; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=YuJYJjg//KMvh48HDb8evseGxv7q5/bhGzvP3GLw7FeoxFfs07+8dRKJlWhjXXYNblbepTatkeYGmDAIY6lxNd3dS3jAq56KrPIxri5ye3OF3eqS7YtLHr7EDM9DLPrabY5R1fB+WFodMEAuRYtTnNX3k+YTo65XsClqTFqSSm0=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797830974; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; 
-	b=PgtfbnWFhNtE6T+LPCMHN1+SOLSLsYMf3Nk2MrbMNpUWirjHRhjBvw9xalLfGkil4F8LyNb/JaXZrgEGSz38kkguHHgCezfo8mD2teRsyTERQXnbJsR1T+dqXM2UbAxQFRP5eQL3p3iTp0JG6Ndlu2td1to4cHRcS2Sedc0/Hxs=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=RtUNzdzevkCOkw8XIe4bPTnEWoYlH4no5Kxap38fzvONGXSzOZ92rrUcY4z28LYh10Dzc6U531pk3RpIojXmxCEABeYi4/wGwzY5laurlXAU/iAPmjr7cj5LQCph4i0HbZYpnDGUd9vLt6VWW9jZOhJPb0Rk8q5DWHdKlA+akJI=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=T/ltkHiCiKtOFg/zcoAI/C2TBQWT+NMG4FXMgFkPc68=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797830972818341.0768431786789;
-	Mon, 21 Dec 2026 06:29:32 +0100 (CET)
-Date: Mon, 21 Dec 2026 07:29:30 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: iav@iav.lv, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Lucas Tanure <tanure@linux.com>, stable@vger.kernel.org
-Subject: Re: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s exit latency
-Message-ID: <20261221-072422-re-30f4aad6@iav.lv>
-In-Reply-To: <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
-References: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv> <c040920d-d656-419e-a137-0eea306057bd@oss.qualcomm.com>
+	id 1xfWAf-00000007Dnu-0iFi
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 05:42:56 +0000
+Received: from email.seznam.cz
+	by smtpc-mxc-76cf4df758-qtvbn
+	(smtpc-mxc-76cf4df758-qtvbn [2a02:598:128:8a00::1000:990])
+	id 3775f187c981432d37fb7f9f;
+	Mon, 21 Dec 2026 06:42:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1797831737; bh=N4gFQ8OP8Kqz+SN+1O7qKzjzUY40wdywyq7+H6uBoaM=;
+	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=fpbeDzM4GRVsvu/0SvmA4qrjvwu16etAVlK9hr1VjtI4q05X+eTOAocRoucmXwdmy
+	 oibs3nd6bHF0xaWJl4Ggx5DEuDScxGY+QcxmdqnnlU9qsBYqPd7mQ2aBYg7vbnIhA8
+	 BlSXhEXEQuNo8hZd0+MbyQlwJpDFgIJvwS6A1Ve6QiOerL1w/hqCA7yXMAUha4Fd+A
+	 lreS7e/jxSqBK9QkS4u5ESk9GwmRTNJo6TlVARaFeAH/N+PkEy1W3TrvE5EZxni4gB
+	 UvzMjEv9Yc0SBRiMVlskzNl7E4kB41elZmosVvQiE/d+xXnZBzIOav172KQ9jtpWpq
+	 xlsRjl1g0QVZw==
+Received: from unknown ([82.144.143.184])
+	by email.seznam.cz (szn-email-ebox-5.1.46) with HTTP;
+	Mon, 21 Dec 2026 06:42:02 +0100 (CET)
+From: "Tomas Paukrt" <tomaspaukrt@email.cz>
+To: "Eric Biggers" <ebiggers@kernel.org>
+Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Frank Li" <Frank.Li@nxp.com>,
+	"Sascha Hauer" <s.hauer@pengutronix.de>,
+	"Pengutronix Kernel Team" <kernel@pengutronix.de>,
+	"Fabio Estevam" <festevam@gmail.com>,
+	"Radu Solea" <radu.solea@nxp.com>,
+	"Franck LENORMAND" <franck.lenormand@nxp.com>,
+	"Leonard Crestez" <cdleonard@gmail.com>,
+	"Marek Vasut" <marex@denx.de>,
+	<linux-crypto@vger.kernel.org>,
+	<imx@lists.linux.dev>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: =?utf-8?q?Re=3A_=5BPATCH_v2_6/7=5D_crypto=3A_mxs-dcp_-_Keep_the_s?=
+	=?utf-8?q?tate_of_a_hash_in_the_request?=
+Date: Mon, 21 Dec 2026 06:42:01 +0100 (CET)
+Message-Id: <1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
+References: <20261220190011.313877-1-tomaspaukrt@email.cz>
+	<20261220190011.313877-7-tomaspaukrt@email.cz>
+	<20261220194742.GA6798@quark>
+In-Reply-To: <20261220194742.GA6798@quark>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (szn-mime-2.2.28)
+X-Mailer: szn-email-ebox-5.1.46
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_212945_310283_7696FA6D 
-X-CRM114-Status: UNSURE (   8.57  )
+X-CRM114-CacheID: sfid-20261220_214254_143737_4BFEA32A 
+X-CRM114-Status: UNSURE (   8.98  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -68,20 +91,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 09:15 +0530, Krishna Chaitanya Chundru wrote:
-> > Set 255, the maximum, as pcie-dw-rockchip does.
-> I would suggest to use devicetree[1] to pass this information for the platform
-> you are using seeing the issue instead of hard cording in the driver.
+Hi Eric,
 
-A devicetree property suits a value that differs between boards. This
-one does not need to: the only cost of 255 is a longer L0s exit, the
-patch reports it, and the ASPM core keeps L0s off where it is too long.
-Do you know of a board that needs a different N_FTS?
+> This sounds quite critical!  How were these bugs not noticed before, and=
+
+> why doesn't this commit have Fixes and 'Cc stable'?  And why isn't this=
+
+> driver already marked BROKEN?
+
+It needs a fairly specific situation to show up. You only get wrong digest=
+s when two or more hashes run at the same time and they are done step by s=
+tep with init/update/final. The driver keeps the state between the steps i=
+n the hardware and in the tfm, so the hashes overwrite each other. A one-s=
+hot digest() is fine, and so is a single init/update/final sequence runnin=
+g alone, which is why the self-tests don't catch it. I only noticed it bec=
+ause I wrote a test module that runs several hashes in parallel and checks=
+ the results against the library.
+
+Honestly, I don't think many people use the hashes from this driver. It's =
+slower than software for small requests and for IPsec too. On my i.MX6ULL =
+board I get about 24 Mbit/s with cbc-aes-dcp against 30 Mbit/s with cbc-ae=
+s-neonbs when sending, and 25 against 46 Mbit/s when receiving. That's wha=
+t I'm trying to improve with this series.
+
+There is no Fixes or Cc stable because I don't see how it could be backpor=
+ted. The patch rewrites the whole hash path and it needs the earlier patch=
+es from the series.
+
+As for BROKEN, the AES part works fine, and paes with the hardware-bound k=
+eys is used by the trusted keys, so there are people who need the driver.=
+
+
+Tomas
 
