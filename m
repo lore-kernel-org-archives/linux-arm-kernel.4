@@ -2,117 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72588606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:33:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D09606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:34:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jTt9giGt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=c5cdren8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0EuTJreS;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=iWfhErz7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SDLiZNVzSHY9otPAncdXm6UDq/dors9WOhCXnV+/fGg=; b=jTt9giGt5MBmc/
-	AxDC8zgQVTd/qPfM0ra5lyFDyDOHlyykcg+UUTD6XDvLzs6BKv/kMgoOC6NHCth3KWSNfex+r05Kr
-	CFOaciqh47y+LibJ2fqNtdzWEDP+BQojlSBrE+STCaE3J269ws2rI9BdwJgCaFeXl6bbz5EIk5hxg
-	VemEZ1b1zb5yRpYImNMA9T10yEcEZYpNsH89eimNeMlCpX7oMisnYHVpucMioeorMHbrzgRzWtm/N
-	I6qbx2FhB7ZxSV0m9d7/4kQQ3naOHPyxb6neyATb1XeFOKwbrNhGtX4DG+qMQ5Nwk/zYSrgZUix8H
-	mVwsmcJmKdBbXBapGNxw==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=FpQs/qdSrBtCWYS+9G9sPoXeeBVHAqIlUP+7jXi0JW4=; b=0EuTJreSFumexoGZAmlrLrRYKp
+	Z7J01UMJWIFD4pzq1E7Z15uupayUPMRiTVQnEOt84F6JcCy7jpqrKS6AikQTq7C1PuRBmFeGuqPMf
+	pAfPrdN2Pl+iDs3n/gkZHDEMa2qH3HMUOjXCTxmj21iIHZuypy1+ni2ENtp7a1ksPflFSHIZP3t29
+	ugJzLbbxVzkPp23V8YPU+95ZZ9nhfwzTU006XG160QUzNXjhYFcAM3h2bhqNi0raOjZxx3ssR3rsF
+	EbjuYfg3hhu81BDV471a0xRCO17Sw86WwD/fFdTzvmm+b3kKWDFvSpalbQwD2U09iHBUmhhNiFe12
+	fnBP3XDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZlq-00000007cgL-0fZK;
-	Mon, 21 Dec 2026 09:33:31 +0000
-Received: from mail-qv1-xf2c.google.com ([2607:f8b0:4864:20::f2c])
+	id 1xfZn6-00000007d1E-1kL9;
+	Mon, 21 Dec 2026 09:34:48 +0000
+Received: from mail-m93253.xmail.ntesmail.com ([103.126.93.253])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfZlk-00000007cdD-2eSp
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 09:33:26 +0000
-Received: by mail-qv1-xf2c.google.com with SMTP id 6a1803df08f44-92472350cfcso1792236d6.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 01:33:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797845603; cv=none;
-        d=google.com; s=arc-20260327;
-        b=LL8jQojtyMpRu8BlKLVlB7AANBDr47RvaAA8egqrpmic+yBxZzePHfRk/rGPqgGsqs
-         /PiCK68xb8ZVRWVxaan6wPnhKUqGH4w1h3Mft7lgTvgj/scwx6W/8OPwEHvtLDUuo6R/
-         /R9jPUFNpq2wC1zKLEgXN6U6GXbkczixnP2j83n3QugnH4tP9H6mjx0NaRtwcucr1qGt
-         EV5Yzxmyz/i3mosWHfFSkPCAh6tj3/dbJVYVzspMgkPHLfIkM2EOKW6jG8U6vRGMNavx
-         9sX0B92yWHkncIKnbpaDKsoN6jps2Th0kLJ+Pe+G+GVkLHl/Nh6Sz8teWa9eYMTXOPeA
-         drXQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=SDLiZNVzSHY9otPAncdXm6UDq/dors9WOhCXnV+/fGg=;
-        fh=lE50jQli+ZfbLWy8RlA1W5tLUKwdr+3hytvbexIFYp8=;
-        b=rC/R80zpwsuCOFjzoC1GfrSuQuoGKmc2FP2rio1IxGkO0zF3WHFCiZazDIzqL7Vr/C
-         OnymMRPt5+GGZqaNk44tPatCoZwM5JZ58R44XkAhsTGNqPZ2w3WDnS9zaHbtuOE5pI3G
-         P1nUI2I+xuCjsX1xPptDfaNAFMwHZdKmkuzpfCpI5U5Om8qxZshWrxaUYrN2CV5vIr4M
-         e+O0JaFkONhq88KXj3p5ad26/RDzn7O9boNUoFf/ms9bmS0zUTuehTfkg50SRV61WLmi
-         cqD44/U2s+Uc/BzuZeCviryGxQZhZuvF07d6YHgULc8Ht1Mhhy5ObG4BxEyt5NFRImYX
-         jAXA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797845603; x=1798450403; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=SDLiZNVzSHY9otPAncdXm6UDq/dors9WOhCXnV+/fGg=;
-        b=c5cdren8p7wvvZfnZoogyDtBjlxiL14GPIXbOK/zrzxnaIu2vqdulp+fn0f52i5mXA
-         fT35t72q/STbugTswEdXEwtlq6rI7ObBxrMhgJbM+pcbgKHjL3iLhTOz4GnVIKV88BXw
-         UzWywmspa1qF/ttM016hcVowZHDaorHyitF8sI0v0HOfK9t7QDUJ7DJwhx7leJk9deh7
-         AlJGcp1JZigDo0EKfCwy5N5QIKSS0TyRl1AX4EEzsDWrw8T430+mV9ujxzT5YZZ24otS
-         kaC1NFrXT+ihn5ZTq6+agk8SwFRXQ3Z+Wv2eclMDBWvbDgKZswJJGH9MOSvjUXZWpFo7
-         YNRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797845603; x=1798450403;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SDLiZNVzSHY9otPAncdXm6UDq/dors9WOhCXnV+/fGg=;
-        b=xubNdeqHgJAU2Dhnu7HxJVevegO857i9UDcu9hUvH27G2SNzQ9F4gqb3MhoKwrexSI
-         Jk51ViI6uJiPDmGdyTARKa9aEBhuEK7q0Lbgr9DV1IMaMJx4nvRY2VM4pLO7ocEpp3fg
-         CYneFvS+2OQzcVZWjnY5QY7qOiY/a0p14/0R53mbjY7g4B3cNhpWJjNETeyCQe4GGK0c
-         1URqwRbgD+88XcygnUBx+1UQr3g7KsY0Hwbk8M/DMvPrEnfT+kGVYUoPGUzjCeqNShVv
-         DJC9jK7M+fiA8QDwWgA/vSnLeo8zC2bdOcea5/DfHtl2ADqOYmeASQ9Yq+kqiRC/B5Uq
-         j9pg==
-X-Forwarded-Encrypted: i=1; AL+hErHxtOBz+Rx315CfJdzKUpGKmlGtXwpW751DqvhGaL+0GMIuO3vBOzod5dE+qPxVCiatEdLSTRg7U+Hg46z1kKvl@lists.infradead.org
-X-Gm-Message-State: AB4q+uHiicIftRfGn0GynHRuwS1yiefUhHrBHNKiwy1f0sGWGxpa8eeR
-	lOqm9d8zbSLX2+ekOs9rK8Pe46byd9KlD/MaN4Sma37AipHWRYfsOxD40rO9ZFy3oljf9hocnHJ
-	OmR+IYziWlR5Vuk8n3uzYgTUaHfcAFiY=
-X-Gm-Gg: AZFdTZdzJ3hkl4JpooHE/aqew6FjtqAusXUOQ9ovrN7XlG6G0O0q3DkJl+JBs8TnqSc
-	wWVQMeRg3Z7m5lDyUxCh5M6cebt1lm5yddoNd9eCJVsecAL/MK3D7QW50hyfTIxHFp+NxtJPU5L
-	IOMaKnKqsJDqReUQuCeUv7Q+KGeB3hxc+GmLwgzNV6usOXuEB4Qg7LVIfecCnk7e7X8f/m3Seb5
-	E6iecegTmPZ+es1dM/uFPCfTY3ZQLgHbd3SiB+xdLbJ28K//0FGQ0ecGAD0NdBTzZtlYJZEOi29
-	An7MMvgEvVfZ6mD0vwXo58XvdOkO00tITKReEyLmB6jrRnvm3cZ9QpOFbFmxmoVIjRJwQ90CJj0
-	QQZr26F078fPtfvgdk2LNpb2QH5XKOb99z3/fs3z94WSbK/cqvhLxfxCWqA==
-X-Received: by 2002:a05:6214:400e:b0:921:d284:4340 with SMTP id
- 6a1803df08f44-92471bbf10dmr168967026d6.3.1797845602871; Mon, 21 Dec 2026
- 01:33:22 -0800 (PST)
+	id 1xfZmy-00000007cw2-2RDU;
+	Mon, 21 Dec 2026 09:34:47 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71ad9bbed;
+	Mon, 21 Dec 2026 17:34:31 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v10 0/5] Add support for Rockchip PWMv4
+Date: Mon, 21 Dec 2026 17:34:19 +0800
+Message-Id: <20261221093424.3662272-1-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261219-sc2-clk-v1-0-89127d2e7feb@gmail.com> <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
-In-Reply-To: <1jqzfc2exd.fsf@starbuckisacylon.baylibre.com>
-From: Mayank Raut <msingh2127@gmail.com>
-Date: Mon, 21 Dec 2026 15:03:11 +0530
-X-Gm-Features: Aa3M54pQEfijeNaUlKu3dLP4VCwb_CktQPRfnufTFpvTrMftnKgQbWO7ODa2lKY
-Message-ID: <CAEsGsFkTZiFM98McBHi2SJqmS_NOCCq=sDq-KZhAUSBYdEJi4A@mail.gmail.com>
-Subject: Re: [PATCH 0/2] clk: meson: Add Amlogic SC2 support
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Jian Hu <jian.hu@amlogic.com>, 
-	Kevin Hilman <khilman@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Yu Tu <yu.tu@amlogic.com>, 
-	linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa297f3dc3203a8kunm444ef2902041b0
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQkgdS1ZLH09DGUsfSR
+	5NQ0hWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpPSExVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=iWfhErz7oOxKNpHi3AXLqvaz4P40KfxIraKBtuZGbW7M/0o6HMNkxYGK4Obu/mW9GheZzhEGWlPitcUML8rbZUK7AqIqUNcozeOEl2lmlR4kH+oCV4xdP2Bqf+H8vin3mjcAd3A594JoQM6H5sss20TV5TenyfEtXuiDZCQ6KCU=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=FpQs/qdSrBtCWYS+9G9sPoXeeBVHAqIlUP+7jXi0JW4=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_013324_685629_2EBF78F7 
-X-CRM114-Status: GOOD (  27.88  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261221_013441_041516_F4008FDE 
+X-CRM114-Status: GOOD (  32.11  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,100 +87,365 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Jerome,
+Picked from https://lore.kernel.org/all/20260420-rk3576-pwm-v5-0-ae7cfbbe5427@collabora.com/
+(Related plan [0])
 
-> Being that close I suspect the ip are actually the same ip, just not
-> documented or implemented in the AML SDK. If it is not necessary, I'd
-> prefer to not add another match for this.
+The RK3576 introduces the PWMv4 IP. Compared to the previous Rockchip
+PWM generations, each channel exposes several functions (PWM
+generation, capture, frequency metering, A/B phase counting, IR
+transmit, IR receive) that share one register range, one set of
+working clocks and one interrupt.
 
-Thanks for pointing this out. I overstated the hardware difference
-in v1. Amlogic's 5.4 SC2 clock header [1] omits CLKCTRL_DEMOD_CLK_CTRL,
-which the S4 header [2] defines at 0x200. That doesn't establish that
-the register is absent in silicon.
+Each channel is modeled as a single controller node. The function of a
+channel is selected with the "rockchip,pwm-mode" property, which
+defaults to PWM generation. This series implements drivers for PWM
+generation and capture only; the remaining modes are rejected with
+-EOPNOTSUPP until their drivers are added.
 
-My concern was that the S4 demodulator core and external ADC clocks
-both access that offset. I tested SC2 with those clocks omitted, so
-the boot test doesn't tell us whether the full S4 table is safe to use.
+For generations that already integrate capture (v3 and before, e.g.
+RK3568), the existing dts configurations stay untouched; capture
+support there is planned by overriding the compatible of those nodes
+and implementing the driver with reference to the TI eCAP driver
+(drivers/counter/ti-ecap-capture.c).
 
-The PLL already uses the S4 data, so I can drop the extra driver match
-and use an S4 fallback there. For the peripheral controller I'll wait
-for Jian's input before posting a revision.
+Tested on RK3576 EVB1 with a KingstVIS LA2016, using libpwm test tools
+and the counter sysfs interface:
 
-[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/38269=
-44a9160b6e9b8cc883d9696bc516f4cf019/drivers/clk/meson/sc2.h
-[2] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/38269=
-44a9160b6e9b8cc883d9696bc516f4cf019/drivers/clk/meson/s4.h#91
+  /data/pwmset -c 0 -p 0 -P 1000000 -D 250000   # 1 kHz
+  /data/pwmset -c 1 -p 0 -P 500000  -D 125000   # 2 kHz
+  /data/pwmset -c 2 -p 0 -P 200000  -D 50000    # 5 kHz
+  /data/pwmset -c 3 -p 0 -P 100000  -D 25000    # 10 kHz
+  /data/pwmset -c 4 -p 0 -P 50000   -D 12500    # 20 kHz
+  /data/pwmset -c 5 -p 0 -P 20000   -D 5000     # 50 kHz
+  /data/pwmset -c 6 -p 0 -P 10000   -D 2500     # 100 kHz
+  /data/pwmset -c 7 -p 0 -P 5000    -D 1250     # 200 kHz
+  /data/pwmset -c 0 -p 0 -P 0
+  /data/pwmround -c 0 -p 0 -P 333333 -D 111111 -v
+  /data/pwmset -e -c 0 -p 0 -P 1000001
+  /data/pwmtestperf -c 0 -p 0 -P 1000000 -S 100
+  cd /sys/devices/platform/soc/2add0000.pwm/rockchip-pwm-v4-capture.*/counter*
+  echo 1 > count0/enable
+  cat count0/count count1/count
+  echo 0 > count0/enable
+  # repeat the capture sequence with 2add1000.pwm .. 2add5000.pwm
 
-Thanks,
-Mayank
+The loopback setup was configured with a local test-only dts fragment
+included from rk3576-evb1-v10.dts (not part of this series): PWM2
+channels 0..7 are enabled as PWM outputs and PWM1 channels 0..5 as
+capture inputs, with pin conflicts on the EVB resolved by disabling
+audio/uart4/HDMI and selecting alternate pin muxes. For example:
 
-On Sun, Dec 20, 2026 at 8:10=E2=80=AFPM Jerome Brunet <jbrunet@baylibre.com=
-> wrote:
->
-> On Sat 19 Dec 2026 at 11:02, Mayank Raut via B4 Relay <devnull+msingh2127=
-.gmail.com@kernel.org> wrote:
->
-> > The Amlogic SC2 (S905X4) shares the S4 clock register layout, but the
-> > Amlogic 5.4 vendor register map for SC2 lacks CLKCTRL_DEMOD_CLK_CTRL
-> > (0x200). Both the demodulator core and the external ADC clock use
-> > this register on S4.
-> >
-> > Reuse the S4 PLL provider and clock IDs. A separate SC2 peripheral
-> > clock table omits both clock paths and the demodulator bus gate while
-> > preserving the IDs of the remaining clocks.
-> >
-> > These two patches apply independently of the other SC2 series.
-> >
-> > Testing: Booted next-20261217 with the combined SC2 and thermal patches
-> > on a Jio JMSC200A (S905X4) into Debian 13.
-> > eMMC ran at 50 MHz and SDIO enumerated in SDR104 mode. The clock
-> > list contained neither demodulator nor ADC external clocks.
-> >
-> > Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-> > builds, hardware tests and drafting these notes.
->
-> Being that close I suspect the ip are actually the same ip, just not
-> documented or implemented in the AML SDK. If it is not necessary, I'd
-> prefer to not add another match for this.
->
-> Jian, could you comment on this please ?
->
-> >
-> > ---
-> > Mayank Raut (2):
-> >       dt-bindings: clock: amlogic: Add SC2 PLL and peripherals clock co=
-ntrollers
-> >       clk: meson: s4: Add SC2 support
-> >
-> >  .../clock/amlogic,s4-peripherals-clkc.yaml         |   4 +-
-> >  .../bindings/clock/amlogic,s4-pll-clkc.yaml        |   4 +-
-> >  drivers/clk/meson/s4-peripherals.c                 | 243 +++++++++++++=
-++++++++
-> >  drivers/clk/meson/s4-pll.c                         |   4 +
-> >  4 files changed, 253 insertions(+), 2 deletions(-)
-> > ---
-> > base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-> > change-id: 20261219-sc2-clk-c3c16df667f7
-> >
-> > Best regards,
-> > --
-> > Mayank Raut <msingh2127@gmail.com>
-> >
-> >
-> >
-> > _______________________________________________
-> > linux-amlogic mailing list
-> > linux-amlogic@lists.infradead.org
-> > http://lists.infradead.org/mailman/listinfo/linux-amlogic
->
-> --
-> Jerome
+  &pwm2_8ch_0 {
+          status = "okay";
+          rockchip,clk-src = "pwm";
+  };
+
+  &pwm1_6ch_0 {
+          /delete-property/ #pwm-cells;
+          status = "okay";
+          rockchip,clk-src = "pwm";
+          rockchip,pwm-mode = "capture";
+          pinctrl-0 = <&pwm1m1_ch0>;
+  };
+
+Test results:
+- All 8 PWM2 channels start output (1 kHz to 200 kHz, 25% duty).
+- Channels set to capture via "rockchip,pwm-mode" enumerate their
+  counter device and count from the first enable.
+- Disable settles at the inactive level after at most one period;
+  repeated enable/disable cycles and reconfiguration while running
+  behave.
+- Non-divisible period/duty requests round per the documented rules;
+  exact mode rejects unrepresentable requests with -EDOM.
+- Multiple channels run concurrently on the shared working clock.
+- Six counter captures fed by different output frequencies measure
+  LPC/HPC level durations in working clock cycles and match theory
+  exactly.
+- No PWM_DEBUG warnings throughout.
+
+[0] https://lore.kernel.org/all/68d54499-044c-45af-abbb-9aa7bc212db5@rock-chips.com/
+
+Damon Ding (3):
+  dt-bindings: pwm: Add Rockchip RK3576 PWMv4 controller
+  mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver
+  pwm: rockchip: Add support for PWMv4
+
+Nicolas Frattaroli (2):
+  counter: Add rockchip-pwm-capture driver
+  arm64: dts: rockchip: add PWM nodes to RK3576 SoC dtsi
+
+ .../bindings/pwm/rockchip,rk3576-pwm.yaml     | 121 +++++
+ MAINTAINERS                                   |  13 +
+ arch/arm64/boot/dts/rockchip/rk3576.dtsi      | 208 +++++++
+ drivers/counter/Kconfig                       |   7 +
+ drivers/counter/Makefile                      |   1 +
+ drivers/counter/rockchip-pwm-capture.c        | 514 ++++++++++++++++++
+ drivers/mfd/Kconfig                           |  17 +
+ drivers/mfd/Makefile                          |   1 +
+ drivers/mfd/rockchip-pwm-v4.c                 | 176 ++++++
+ drivers/pwm/Kconfig                           |   2 +
+ drivers/pwm/pwm-rockchip.c                    | 376 ++++++++++++-
+ include/linux/mfd/rockchip-pwm-v4.h           | 120 ++++
+ 12 files changed, 1553 insertions(+), 3 deletions(-)
+ create mode 100644 Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
+ create mode 100644 drivers/counter/rockchip-pwm-capture.c
+ create mode 100644 drivers/mfd/rockchip-pwm-v4.c
+ create mode 100644 include/linux/mfd/rockchip-pwm-v4.h
+
+---
+
+Changes in v10:
+(YAML)
+- Add Reviewed-by tag. (Rob)
+(MFD)
+- Only get and prepare the APB clock and the selected working clock,
+  and drop the unused clock pointers from the shared header. (Sashiko)
+(PWM)
+- Lock the clock rate with clk_rate_exclusive_get() and verify it
+  matches the rate used for rounding before writing. (Sashiko)
+(COUNTER)
+- Clear the capture status before delivering events in the IRQ handler,
+  so an edge completing during delivery re-asserts the status instead
+  of being cleared away. (Sashiko)
+- Restore the event mask after re-enabling the hardware on resume and
+  initialize it to the disabled state in probe. (Sashiko)
+- Reject event configuration with -ENODEV once removal started, so a
+  late ENABLE_EVENTS ioctl cannot unmask the capture interrupts.
+  (Sashiko)
+
+Changes in v9:
+(YAML)
+- Align the "#pwm-cells" description with the schema: the property is
+  required for the PWM function but not forbidden for the other modes.
+  (Sashiko)
+(MFD)
+- Wrap .pm with pm_sleep_ptr(), so the empty struct dev_pm_ops no
+  longer stays in .rodata when CONFIG_PM_SLEEP is disabled. (Sashiko)
+- Drop the rockchip_pwm_v4_is_enabled() helper from the shared header,
+  as each function driver decides differently whether its channel is
+  enabled.
+(PWM)
+- Release the exclusive rate in rockchip_pwm_v4_write_wf() even if the
+  hardware reports the channel as disabled. (Sashiko)
+- Only report a waveform in rockchip_pwm_v4_read_wf() when CTRL equals
+  the flags written by this driver. (Sashiko)
+- Fix an OF node reference leak with
+  platform_device_set_of_node_from_dev(). (Sashiko)
+- Move the enabled check into a rockchip_pwm_v4_is_enabled() helper
+  that also requires CTRL to match the continuous-mode flags, and use
+  it in read_wf(), write_wf() and probe_v4().
+(COUNTER)
+- Read the enable state from the ENABLE and CTRL registers instead of
+  caching it, matching PWMV4_CTRL_CAP_FLAGS, so enable_read() works in
+  hardirq context without a mutex and count_read() always returns the
+  latched hardware values.
+- Pulse PWMV4_CTRL_UPDATE_EN when enabling capture, so the capture mode
+  written to PWM_CTRL is latched. (Sashiko)
+- Implement .events_configure() to unmask the capture interrupts only
+  for watched channels, clearing stale capture status first. (Sashiko)
+- Reject enable writes with -ENODEV once removal started, so a
+  concurrent sysfs write cannot re-enable the channel after remove()
+  quiesced it. (Sashiko)
+- Add suspend/resume callbacks that stop capture before the PWMv4 state
+  is lost and reprogram the channel on resume. (Sashiko)
+
+Changes in v8:
+(YAML)
+- Fix the yamllint commas warning and the example validation error
+  reported by Rob's bot on v7: write the required list as a block
+  sequence and keep only a single example. (Rob)
+- Simplify the "#pwm-cells" constraint to require it only when the
+  "rockchip,pwm-mode" property is absent or "pwm", instead of
+  forbidding it for the other modes. (Rob)
+- Put pinctrl-0 before pinctrl-names to satisfy dt-check-style.
+  (Sashiko)
+(MFD)
+- Select MFD_CORE, as the probe registers the function device through
+  the MFD cell helpers. (Sashiko)
+- Save the clock source selector written at probe and restore it on
+  resume, so the selected clock survives deep suspend on non-PMU
+  channels. (Sashiko)
+- Drop the redundant dev_err_probe() after platform_get_irq(), which
+  already reports the error. (Sashiko)
+(PWM)
+- Inherit the parent OF node before registering the PWM chip, so
+  device tree consumers can resolve the provider. (Sashiko)
+- Round sub-tick periods up to the smallest representable period and
+  report the rounding to the PWM core. (Sashiko)
+- Cap the disable settle wait at 100 ms, so a very low frequency
+  cannot stall the PWM subsystem, and avoid truncating the delay on
+  32-bit builds. (Sashiko)
+- Only report the channel as enabled in continuous mode from
+  read_waveform(), and clamp the read back period/duty/offset values
+  to a valid waveform. (Sashiko)
+- Add the COMMON_CLK dependency, as the driver uses the exclusive rate
+  API. (Sashiko)
+(COUNTER)
+- Quiesce capture before requesting the shared IRQ, and only handle
+  interrupts that are actually enabled, so stale firmware state cannot
+  raise spurious events. (Sashiko)
+- Publish the enabled state before unmasking interrupts, stop the
+  channel before clearing the status, synchronize with the handler
+  when disabling, and use READ_ONCE()/WRITE_ONCE() for the enabled
+  flag accesses that are not covered by the mutex. (Sashiko)
+- Deassert the shared interrupt line before freeing the IRQ in
+  remove(), and unregister the counter before releasing the clocks.
+  (Sashiko)
+- Avoid mixing guard() based locking with goto based unwinding.
+  (Sashiko)
+- Add a platform MODULE_ALIAS so the counter driver can be autoloaded.
+  (Sashiko)
+(DTSI)
+- Move pinctrl-0 before pinctrl-names in the channel nodes, matching
+  the property ordering required by dt-check-style.
+
+Changes in v7:
+(YAML)
+- Model each channel as a single controller node: the pwm and capture
+  child nodes are gone.
+- Add "rockchip,pwm-mode" enumerating all six hardware functions and
+  defaulting to PWM generation; "#pwm-cells" is tied to the PWM mode
+  in the schema.
+- Drop the #address-cells and #size-cells properties, reference
+  pinctrl-consumer.yaml, describe the hardware only, and move
+  rockchip,clk-src after the standard properties. (Sashiko)
+(MAINTAINERS)
+- Add the legacy pwm-rockchip.yaml to the entry, and add the remaining
+  files together with the patches introducing them. (Sashiko)
+- Hand maintenance to Damon Ding; Nicolas Frattaroli stays credited as
+  co-developer and can add himself back if he wants to continue
+  maintaining the driver.
+(MFD)
+- Register the function selected by "rockchip,pwm-mode" instead of
+  populating function child devices; reject modes without a driver
+  with -EOPNOTSUPP.
+- Select REGMAP_MMIO, as the core uses the regmap MMIO API. (Sashiko)
+- Require both enable bits in rockchip_pwm_v4_is_enabled(). (Sashiko)
+- Program the clock source through the regmap instead of registering
+  a regmap-unaware clock mux over the controller registers, and use
+  the selected clock directly. (Sashiko)
+- Drop the rockchip_pwm_v4_from_dev() helper; the function drivers use
+  dev_get_drvdata() directly. (Sashiko)
+(PWM)
+- Bind to the "rockchip-pwm-v4-output" MFD cell instead of an OF
+  compatible, following the single-node binding rework.
+- Select REGMAP, as the driver uses the regmap API. (Sashiko)
+- Zero the duty offset when the duty rounds to zero, avoiding offset
+  equal to period. (Sashiko)
+- Use DIV64_U64_ROUND_UP() for the unit conversions and the disable
+  delay, as DIV_ROUND_UP_ULL() truncates its divisor to 32 bits.
+  (Sashiko)
+- Keep the clock and rate-exclusivity accounting balanced via
+  pc->rate_exclusive when firmware left the channel enabled in another
+  mode. (Sashiko)
+- Compute the disable delay before updating the registers. (Sashiko)
+- Read the registers into locals before storing them into the packed
+  waveform struct. (Sashiko)
+(COUNTER)
+- Bind to the PWMv4 core's "rockchip-pwm-v4-capture" MFD cell device
+  instead of an OF compatible, following the single-node binding
+  rework.
+- Push COUNTER_EVENT_CAPTURE instead of COUNTER_EVENT_CHANGE_OF_STATE.
+- Drop the adoption of a capture left running by firmware.
+- Serialize the enable/disable transitions with a mutex, and clear
+  stale interrupt status and set the enabled flag before unmasking the
+  capture interrupts. (Sashiko)
+- Register the counter with counter_add() and free the interrupt
+  before counter_unregister() in remove, so that sysfs, the interrupt
+  handler and the counter core are torn down in a safe order.
+  (Sashiko)
+- Return IRQ_HANDLED once the capture interrupts have been handled;
+  other status bits belong to other functions of the channel.
+  (Sashiko)
+- Set the counter parent device, add a function_read callback, and add
+  a watch_validate callback rejecting unsupported watches. (Sashiko)
+(DTSI)
+- Model each channel as a single controller node: the pwm and capture
+  child nodes are gone, and the function is selected by the
+  "rockchip,pwm-mode" property of the channel node.
+
+Changes in v6:
+(YAML)
+- Model the PWMv4 block as a multi-function controller node with
+  function child nodes instead of a single PWM controller node.
+- Add child bindings for the PWM generation and capture functions.
+- Describe the clocks as controller working clocks, and select the
+  source statically via "rockchip,clk-src".
+- Drop the Reviewed-by tags, as the binding was substantially reworked.
+(MAINTAINERS)
+- Rename the section from "ROCKCHIP MFPWM" to "ROCKCHIP PWM".
+(MFD)
+- Replace the runtime MFD cell based feature arbitration with a static
+  device-tree selection: the core owns the shared resources and
+  populates real function child devices.
+- Select the working clock source statically from "rockchip,clk-src"
+  property instead of allowing it to be switched at runtime.
+- Provide a regmap to the function drivers and drop readl()/writel()
+  wrappers.
+- Register the clock mux with devm_clk_hw_register_mux_parent_hws()
+  and obtain the consumer clock with devm_clk_hw_get_clk(), removing
+  the manual unregister path.
+- Use dev_err_probe() on the clock mux prepare failure, drop the
+  redundant ioremap error message, and acquire the clocks in a loop.
+- Rename the instance data to "ddata" and name the header and Kconfig
+  symbol after PWMv4 (rockchip-pwm-v4.h, MFD_ROCKCHIP_PWM_V4).
+- Condense the shared register header to short Rockchip-style
+  definitions.
+- Refuse to probe if more than one function child is enabled, since
+  the hardware mode is shared between functions.
+- Enable the bus clock around the clock mux registration, since the
+  common clock core reads the current parent from the controller's
+  CLK_CTRL register while registering the mux.
+(PWM)
+- Merge the PWMv4 support into the existing pwm-rockchip driver
+  instead of adding a separate pwm-rockchip-v4 driver.
+- Drive PWMv4 through the waveform API, keeping the legacy revisions
+  on their apply/get_state callbacks and selecting the ops per
+  compatible.
+- Bind to the "rockchip,rk3576-pwm-output" function child and use the
+  parent's regmap and clocks instead of mapping registers directly.
+- Drop the manual pclk enable/disable around register accesses; the
+  parent's regmap gates pclk for each access.
+- Remove the PWMv4 debug prints and include the shared
+  rockchip-pwm-v4.h header.
+- Rename the ns-to-ticks helper, clamp duty to the period, and enforce
+  the period/duty/offset constraints.
+- Enable the functional clock and take the rate lock before writing
+  the registers, and disable the clock after the writes.
+- Wait one full PWM period before disabling the functional clock, so
+  the output settles at the inactive polarity (as done downstream).
+- Latch the parameter registers with the CTRL_UPDATE strobe before
+  setting PWM_EN/PWM_CLK_EN.
+(COUNTER)
+- Bind the counter to the "rockchip,rk3576-pwm-capture" function child
+  instead of relying on the MFD core to create a platform device.
+- Obtain the shared registers, clocks and interrupt from the PWMv4
+  core device.
+- Use regmap_read()/regmap_write() instead of the removed
+  readl()/writel() helpers.
+- Keep the APB clock enabled while capture is running, as the capture
+  interrupts require it.
+- Enable the functional clock and take the rate lock before
+  programming the capture registers, and release them after stopping
+  capture.
+- Model the PWM clock and PWM input as separate Signals, use a rising
+  edge action for the clock and none for the input, and implement
+  action_read().
+- Drop the redundant double negation in the enable comparison.
+(DTSI)
+- Model each channel as a PWMv4 controller node with function child
+  nodes in the SoC dtsi.
+- Add a PWM generation child and a capture child per channel.
+
+-- 
+2.34.1
+
 
