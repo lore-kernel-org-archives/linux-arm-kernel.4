@@ -2,70 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284D7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 21:53:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07DA606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 21:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=isOxYN+g;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=retroduction.org header.i=alex@retroduction.org header.a=rsa-sha256 header.s=mailjet header.b=VTC4YdFu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cbucdlO+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:Cc
-	:List-Unsubscribe-Post:Date:Subject:To:From:MIME-Version:Message-Id:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Owner; bh=FSmWKibLZGlmccokR+vF58mI1KxbN4IhkH9jrtTO+fQ=; b=isOxYN+g5tUdK7
-	9ksiM1/w0b6oBmmUvhmeiIha61jshfkZi/SpmcxwrFd1kDcUT+qtyTbckaSzxcAI6yrTy1GHAE9GO
-	LEILAhKP1Eb5dB7bzcCdjJQ7YGbjgmz7Wqw+g11fmpMUC7SEABDMq40eFgG4tPEJO6p3A6zlDY0fL
-	aghhu/n5q+/WPQq4faw8x1mbttWhgHQM1ywdmDju9l1MkLhY+b4ZPcmU8Lj4a005VrUhnUiHKCwZi
-	uVNh1jKpJ8e+cbEXWp7hLqSJtuxk5yLGn/gC27Zo8G37rbK607TEWPRadbZBOvn6QxySGMXzbHY2l
-	h91To4ET7uqXsUhNEMSQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=; b=cbucdlO+/en23lXTyxocahSPRL
+	HJApfejlF6hcESkwZkpiYmmnidvielVLcgMJaENwLepfFXNFF6RoeH4k4YF2I92mfB2EEmj7m7BXR
+	GfjdUnfCBcyVTodnRrGlvPoQgBpdMp0xK7PgFtHQ5BK4iKb9SipdCS1Yvuzo4P9VqQQ4v23DEcuGH
+	LznpHLE8x+GZZP2zjSNNAAP70wgFEm1zGFmgr3XwBRZG/J2L6N4tClIiQsgg9drTUhyiRIygiZHFL
+	E2utTxVjGsyccoLl3/LompO/IoqoSH8VpvjsuoZc/+DX4EEO9bKEX1rp5kdAY2TLLMDcxtWzO6Byt
+	tJ49uxLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflK9-00000009Gsv-0K3j;
-	Mon, 21 Dec 2026 21:53:41 +0000
-Received: from o59.p38.mailjet.com ([185.250.237.59])
+	id 1xflPD-00000009H56-3Iwp;
+	Mon, 21 Dec 2026 21:58:55 +0000
+Received: from mail-wm1-f46.google.com ([209.85.128.46])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflK6-00000009Gqp-0vDb
+	id 1xflPA-00000009H4J-3HYg
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 21:53:39 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; q=dns/txt;
-  d=retroduction.org; i=alex@retroduction.org; s=mailjet; t=1797890012; x=1797897212;
-  h=Message-Id: MIME-Version: From: To: Subject: Date:
-   List-Unsubscribe-Post: List-Unsubscribe: Cc: Feedback-Id:
-   X-CSA-Complaints: X-MJ-Mid: X-MJ-SMTPGUID:
-   X-REPORT-ABUSE-TO: Content-Transfer-Encoding: To: From:
-   Sender: Subject: Date;
-  bh=FSmWKibLZGlmccokR+vF58mI1KxbN4IhkH9jrtTO+fQ=;
-  b=VTC4YdFuuXbfXZSYwFDtBWpQ3V2nMS77Rbthgtm5mn7C8+k7MtprnUrkd
- KjL85LTg2Or9xCEBt92bTRvNCW3biRPknkGF6ipznqeuJy+cWOiDri+SzCMG
- Sev6JPVw1YoEsvjAdiw6PeFRnzkqu+aVmfCD6w6jl06cKDAA87XRf+na5/s7
- yiegaeyk0pv/VwNJkHPBftSdJAGcg3IrAROBs0pg/6+RDzc2cDS/mOK/Pjll
- 3Ry0Fz7tuhToMI8tEZkHcoVJxMYlm0WjE2JZP/HNJqR3JXwm2iivtpsXL8Le
- exHlqHXyuEqA48K4l5ujQVLvZn5inUyKz2pvnQ0fi4UDQ==
-Message-Id: <616c4662.AWoAAK1ObRMAAAAAAAAABIv2H98AAYKK2DYAAAAAADXZdwBrKZ_c@mailjet.com>
+	Mon, 21 Dec 2026 21:58:54 +0000
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdb10988eeso1714955e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 13:58:52 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797890331; x=1798495131;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
+        b=bTrtXw+UXhw4CX1SxeWDPVPImWDXgu+TtiOWsuKMhiMd9qZ8ovuEOarbimEsriWP2a
+         gE0niugmkrv8kQ33cWvLN5igYekY5DhJlEThsf0bi4xj0vEYhrWPJyh9tGIN/xwUXxc2
+         V83MxXTfhKmQ7ZRwoTMalUni5N7ilL5sRhNRIP5k3nd+Lo8Fcb2IHk+u/ZCgI7gCON4+
+         lTKKkKfEZq+kL5H1UVSoWA4mu0PIewVhacs8UN2UklQmAoJMSTwwiWiomsKP1zoL+3+1
+         M/PPqCNEBfSICJ77uOGyU0wZFMTARp6aAJUR+zsqX5ZzGDnjK6Y2dBLirgFw63Ehss4c
+         sXBA==
+X-Forwarded-Encrypted: i=1; AL+hErGcdpiuHmZmnF1xw/lqNcuwT+NAU4k4scEGDGD4bCyyNgf3UENcahXjysSkeiDP73ucptzVN1bUGrQVNT0EBOvv@lists.infradead.org
+X-Gm-Message-State: AB4q+uHMPwkhhw7r4mKgn1VRO/V3BOvuFoCUOAtzqpGpYhGtuLmtmV+i
+	slRdpgl6bN2rUb5B3nARXNh1/UGvpB8Sa25RkPqsrSfe1AS0RVL26hjE
+X-Gm-Gg: AZFdTZc6eOMG9PUYMtiW462SkfkRmjN3iFWLsoQiCWe7evSQGv12XbhojLr3GSB4u1E
+	r+bMXLc26FjHyfltLQ2lPTDTM+OXBC670Jmv4tyATpp5LJ3859t1J8cscS1lngOnJPK6Xxy9nw4
+	s8bfWa2RTDeSgE40P2R7v4smtGWXi0L6HVFrpEuzkGO6ofmmLDDfPPMXX3jPnJuRuhIpUQr9t5Y
+	JL6u8R/xBpHRHXxFIo4g79Fe4hdmbqVhT+lt20FHWYwODFg0pWIXZIitC3jpHTeuUMnaxqef340
+	vk8n4SpcOoEmQ+9l/QqOW/cTqC+6CNoXGjh0N5oduoLDUpgvERXzFaJaj5kGMKpXBbhyQeaMEU1
+	4nzjd0rTHzDA5WUOoRm7kGrUw+cJZe6/txeaJy0JUwx/waZ/y0KLmCSZO79y+9xwHNpWQnGGs2h
+	wP9SuNXmHC/kOYeOX3NvyFDAsjGVgrlC+X8dfrzpRss+LS1GRXiODmZmtm0j0b1P8W4TGoq4v1S
+	7I8znk6aIVe71pdeiODDDI8Khnc9gyEjfKICYBCl+q90isjGSHPruWhcIn3O2lusdMmqH9ctKU3
+	cJFnoX5dxiHAJrqiLO8otZJ7qvrgbZxj3Q/sQ/xsl4+tkYeRUuEW/fos8mW8lEGz8WFJ2K77i7K
+	Z2YLTt0qMIDOah9e8pvTqCZKp3rdd1Xq7zzqRONmeRn4TfZqsNgUnpv2+s/d+a9GPZ28=
+X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdcf8cc1a8mr2209735e9.16.1797890330595;
+        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm244292515e9.6.2026.12.21.13.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on Amlogic
+Date: Mon, 21 Dec 2026 21:58:48 +0000
+Message-ID: <20261221215848.1182615-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Alex Rau <alex@retroduction.org>
-To: andrew@lunn.ch, gregory.clement@bootlin.com,
-	sebastian.hesselbarth@gmail.com
-Subject: [PATCH] ARM: dts: marvell: armada-385-linksys-shelby: add wifi
- radio reset GPIOs
-Date: Mon, 21 Dec 2026 22:51:54 +0100
-List-Unsubscribe-Post: List-Unsubscribe=One-Click
-Cc: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Alex Rau <alex@retroduction.org>
-Feedback-Id: 42:3529079.3193463:MJ
-X-CSA-Complaints: csa-complaints@eco.de
-X-MJ-Mid: AWoAAK1ObRMAAAAAAAAABIv2H98AAYKK2DYAAAAAADXZdwBrKZ_c_xsUZqk4SrqOaZWruaoMdAAwunc
-X-MJ-SMTPGUID: c1ea5b5c-9658-42ab-b627-22a8eee3802e
-X-REPORT-ABUSE-TO: Message sent by Mailjet please report to
-	abuse@mailjet.com with a copy of the message
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_135338_533656_82B9CBB6 
-X-CRM114-Status: GOOD (  11.38  )
-X-Spam-Score: -2.0 (--)
+X-CRM114-CacheID: sfid-20261221_135852_860414_8CA9A54C 
+X-CRM114-Status: GOOD (  17.27  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,77 +89,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the WRT1900ACS, mpp45 (gpio1 13) and mpp46 (gpio1 14) are the PERST#
-lines of the 2.4GHz and 5GHz 88W8864 radios, but the device tree does not
-describe them. The kernel cannot reset the radios, so reloading their
-firmware or recovering a hung radio takes a reboot of the whole board.
+The kernel reads only the first rates of a clock and then the last one,
+which should be the maximum. When asked for only the last rate, the
+Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
+for the CPU clocks. The CPUs are then limited to 1704 MHz.
 
-Describe the lines as the reset GPIOs of the PCIe ports they belong to
-(pcie1: 5GHz radio, pcie2: 2.4GHz radio) and mux both pins to GPIO, since
-the boot loader leaves mpp46 in the PCIe reset output function. The
-WRT3200ACM uses the same two pins for the same purpose.
+Reading the full list returns the correct rates.
 
-Tested on a WRT1900ACS with OpenWrt and kernel 6.18.68: after unbinding
-and binding the PCIe controller, both radios load their firmware again
-and clients reconnect. Without this patch, neither radio responds until
-the board is rebooted. Both radios are also found after warm reboots; a
-cold boot was tested on 6.12 only.
-
-The test used a patched build of the out-of-tree mwlwifi driver, since the
-unmodified driver hangs in tasklet_kill() when the controller is unbound.
-
-An LLM (Claude) helped find the reset lines and draft this patch.
-
-Link: https://lore.kernel.org/r/20261023175302.2102555-1-mikysal78@gmail.co=
-m
-Signed-off-by: Alex Rau <alex@retroduction.org>
+Fixes: 26d04d592a47 ("firmware: arm_scmi: Use bound iterators to minimize discovered rates")
+Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../dts/marvell/armada-385-linksys-shelby.dts | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
 
-diff --git a/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts b/arch=
-/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
-index f1b1f2241..f4a636df3 100644
---- a/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
-+++ b/arch/arm/boot/dts/marvell/armada-385-linksys-shelby.dts
-@@ -142,3 +142,26 @@ partition@180000 {
- 		};
- 	};
+Tested on the Khadas VIM4 (Amlogic T7), where the kernel log says:
+SCMI Protocol v2.0 'AMLOGIC:' Firmware version 0x0
+
+Maximum rate of the two CPU clocks, as seen by the kernel:
+- before: 1704 MHz
+- after: 2208 MHz
+
+The full list has 15 rates, from 100 MHz to 2208 MHz, in ascending
+order. 1704 MHz is the 11th one. With this patch the Cortex-A73 cores
+run at 2204 MHz, measured with a cycle loop.
+
+sparse reports errors for quirks.c. They are not new: sparse does not
+support the __VA_OPT__ already used in that file.
+
+ drivers/firmware/arm/scmi/clock.c  | 11 ++++++++++-
+ drivers/firmware/arm/scmi/quirks.c |  2 ++
+ drivers/firmware/arm/scmi/quirks.h |  1 +
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
+index 08f0db58661a..273ed8d864b5 100644
+--- a/drivers/firmware/arm/scmi/clock.c
++++ b/drivers/firmware/arm/scmi/clock.c
+@@ -624,11 +624,17 @@ scmi_clock_describe_rates_get_lazy(const struct scmi_protocol_handle *ph,
+ 	return ret;
+ }
+ 
++#define QUIRK_CLK_RATES_LAST_INDEX_WRONG	\
++({						\
++	lazy = false;				\
++})
++
+ static int
+ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
+ 			      u32 clk_id, struct clock_info *cinfo)
+ {
+ 	struct scmi_clock_desc *clkd = &cinfo->clkds[clk_id];
++	bool lazy = PROTOCOL_REV_MAJOR(ph->version) > 0x1;
+ 	int ret;
+ 
+ 	/*
+@@ -636,7 +642,10 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
+ 	 * be discovered in ascending order, lazy enumeration cannot be use for
+ 	 * SCMI Clock v1.0 protocol.
+ 	 */
+-	if (PROTOCOL_REV_MAJOR(ph->version) > 0x1)
++	SCMI_QUIRK(clock_rates_last_index_wrong,
++		   QUIRK_CLK_RATES_LAST_INDEX_WRONG);
++
++	if (lazy)
+ 		ret = scmi_clock_describe_rates_get_lazy(ph, clkd);
+ 	else
+ 		ret = scmi_clock_describe_rates_get_full(ph, clkd);
+diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
+index f07de6b9b7f4..bef79a014492 100644
+--- a/drivers/firmware/arm/scmi/quirks.c
++++ b/drivers/firmware/arm/scmi/quirks.c
+@@ -173,6 +173,7 @@ struct scmi_quirk {
+ DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
+ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
+ DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
++DEFINE_SCMI_QUIRK(clock_rates_last_index_wrong, "AMLOGIC", NULL, "0x0");
+ 
+ /*
+  * Quirks Pointers Array
+@@ -184,6 +185,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
++	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_last_index_wrong),
+ 	NULL
  };
-+
-+&pciec {
-+	pinctrl-names =3D "default";
-+	pinctrl-0 =3D <&pcie_reset_pins>;
-+};
-+
-+&pcie1 {
-+	/* 5GHz radio */
-+	reset-gpios =3D <&gpio1 14 GPIO_ACTIVE_LOW>;
-+};
-+
-+&pcie2 {
-+	/* 2.4GHz radio */
-+	reset-gpios =3D <&gpio1 13 GPIO_ACTIVE_LOW>;
-+};
-+
-+&pinctrl {
-+	pcie_reset_pins: pcie-reset-pins {
-+		/* mpp45: 2.4GHz radio reset, mpp46: 5GHz radio reset */
-+		marvell,pins =3D "mpp45", "mpp46";
-+		marvell,function =3D "gpio";
-+	};
-+};
+ 
+diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
+index 11b57ffb2d4d..bb08fdac4f5a 100644
+--- a/drivers/firmware/arm/scmi/quirks.h
++++ b/drivers/firmware/arm/scmi/quirks.h
+@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
+ DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
+ DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
+ DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
++DECLARE_SCMI_QUIRK(clock_rates_last_index_wrong);
+ 
+ #endif /* _SCMI_QUIRKS_H */
 
-base-commit: d0fd217d21c00c6c6214b785a7fed441839130ce
---=20
-2.47.3
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.56.1
 
-=
 
