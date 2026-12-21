@@ -2,107 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23A1D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:00:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EDB606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:01:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XVVf6bnt;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mNzKj5B7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d8sTT5Ry;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eFRCC+wq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:Cc:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VZSQTUUq9PVR8Pk7A3Cv3/KRjRouPinkcxFnUjnREm4=; b=XVVf6bnt//9ThVouBMgISbJq9w
-	Oa/JeSRtEozGHRJo5dNJGr6xsAzQE7mtU2L3u4/g2cK8bZnpuzyMQaBHRd39F5WEX6SNZAS3QLDAl
-	MpN4lUOj5VBym3/nrk7SZPXQu/GPV+aCm3Q4nr+vKoMEUOmCbQy4WK1FmAJwuGt7/Ebi6sVExoGgW
-	TvZN0XnFTLbw71AihWqViFxavbNy/MfUkUqbydmRqtlyNZQHz1moyA6/GJ7j/cLqqriTzl/W/VCLq
-	m9HD0sRdF3BwmoHPIxyO3LW8yZOeP/lM65J5+bC0KsLY+xyUnLm700fBWFRNEbY5JBo4Hdn+vJMPD
-	qgZYsDnA==;
+	bh=w1UHCV5/OeolkOSWjyzVnXe/N6yg7dMzPalNx7UVdoc=; b=d8sTT5RyHnIEQEpccEwm55QGEv
+	VPKAijKmx/2aqNayNcPDEdPHNr514E5WPmJiEMJ8ACz7ZMQjOP1/h8wsxfvQlEJjuNQ/4JuPplMoL
+	w3Dm+isF4WRna1XlM1wGdNF1JA8HHyyM5oUjm7Qn6Li0bepk7cQenCacX/mLmoYWnrLkWsTb9XiUW
+	VniwSy/w1h3vp7fd+rYzgS6M6yHLfuhZDnHMNsBet08pEWhcJDNhN+4HEoYOEMazA4YxN/ZVqGY97
+	F5L7LHb1+yCqQI3BBK66Z8AtQIawGWOeQ6CrqeJqmDxLRYho1zbIAziXwhM4CTDVSOldyUQnHIEqU
+	lfNoCOhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc47-00000007vV4-0Dcz;
-	Mon, 21 Dec 2026 12:00:31 +0000
-Received: from mail-yx1-xb134.google.com ([2607:f8b0:4864:20::b134])
+	id 1xfc4p-00000007vk2-05RT;
+	Mon, 21 Dec 2026 12:01:15 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfc43-00000007vU8-2P27
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 12:00:29 +0000
-Received: by mail-yx1-xb134.google.com with SMTP id 956f58d0204a3-681ead3b7d8so971352d50.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 04:00:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797854426; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jmfPJChcyKDBl+YMK0XwLNOhgaNfoZNvqt+ujX0+bIDQazFdB1Lgbkn4jIcPvJbrbp
-         uq2iy+GewImbod5ujExhRRHGBQNr/rw3Rg1W7kRqWuUCvmNQhM6Bj/4ktK4hgge2QPPR
-         qpM9owSds2iL/jimn1MpyL+x89UFDLykEwQM8BmukO4QUqEGw7B/flycFfYS+ruSXC/3
-         74KB+6xkaaoCERAkpbCd/O/p/iL9oCdxvfyK5H2KY5b4R9iCcwgCJJZ6m4owxC/9YASJ
-         Mh4Ituu2TDFtWLvalJE89WPt+yMQozoy+9a7R/RQJtKG/sSLpVuQuMVjC1kPWEJ2d9qF
-         WB7A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:from:in-reply-to:references:mime-version
-         :dkim-signature;
-        bh=VZSQTUUq9PVR8Pk7A3Cv3/KRjRouPinkcxFnUjnREm4=;
-        fh=QVGPQ0DZqtwUPkm/MF443DF0Q1ighPti6qcSk+NULvU=;
-        b=jjyf6mOAzjWasaI8GueRtwiDSLH2LKdrAS0xmGJMIPo1wmHIOgf/h7NXxxJsUdEBDg
-         fwhGUWdWqPjz6ZBTSTUHzPvFbcukJ4PxKYy9Qd3PFlGr+rXBzQULa3XAlLX7yYHZLOjS
-         MsyyktV7Yjb3moQfT7/rM3SSbRtoUZo9jyOtO2+b/o8QTjN6FDxgRqERLMF6GGwZvBt0
-         mBC8/vvqIcqM5dpo3m4cmtUypa21xx7xWTaOyDivSWqBMiHTag4CqZYLFOaRzNhmFi+9
-         +y76EIKeXTJYOSgNSCctcdUKY+GMkXQB+HK6yZ9R/OZ7AWBo0D8mNzwtrUf0atsbw3Q2
-         IrJg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797854426; x=1798459226; darn=lists.infradead.org;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VZSQTUUq9PVR8Pk7A3Cv3/KRjRouPinkcxFnUjnREm4=;
-        b=mNzKj5B7tq9Uz+EQzHBjQze0PYroGLLx3Avil4CJ8PQppBgh2HR0vmEJKlgWUZGu8T
-         kky6sIDC1SaSOdvYsY8gttQgKQPKnXsmlAn7O4lwYhkQVhXnAZnhIlHDtvxHDu7W/jU6
-         XAmRberI9GZYw8QdOk8Flou2/dwoMSAD9ZIFyBYFmA1P0fVtDhqECUAyEBwNDIUrIubv
-         7BngILPzUPLtWFgrUIi+gJyRnxsZR0BIHIQRjUdtOO3OOepG9q0UIzEFdX+4lKPmFO25
-         jd8zknbMzTQ9ep0hsboRtUxvLJcjnPMM+t1qs8S8wvU2lOHo+wmSmYwpe7jFq61lF8RF
-         n87g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854426; x=1798459226;
-        h=content-type:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VZSQTUUq9PVR8Pk7A3Cv3/KRjRouPinkcxFnUjnREm4=;
-        b=G8TnmQpix7svJFrcNtxOC5Qk9evAXWBlMBnstSL0SZInKxCB7KHE5M5JpmPAPd+i9u
-         4UYn0v5MTg8L51tqhf5Z7kRwym5YbOKgFHsL70T4VhKaFSZ1K/GjGQ6wUK0qoNRRMNMu
-         zkbP+62PtzK5HJeFXRHgw+93DmzVMIWrzeR9+iXjH5QV+yHkGTh6+fOAqqxf2FVTPBZg
-         bCHl831IBpRxQhnFK7bTPWKKfmdttC/TunDY/8Vk7RkfoTgGX0ZZnjVTjS039D8NYGoR
-         wKA3WmXkVUedpmtxqP5K2x4OYhQwRtqn4YHwdmT8DgrwnxojEKDpkrUM/N9jmNYtIz4J
-         aeQA==
-X-Gm-Message-State: AB4q+uG1TYjrE4H42OL0dTRInI7QhdNHzP+RNTCiqx1sLiwdnPWpDhz5
-	uEsMMSHfLDW46LDnH6s8DCh5EXebhBQNUmlyYVWRzk6Ilp8RpATnFXYiXcqsh+H01G4GkYOJH/4
-	v/CrEjnwaKSQJpeLeETc7MRsfKIXAXPH9MSV6AwhNBg==
-X-Gm-Gg: AZFdTZe886HfOU7J0tRqoz1/dQFCN/EPPGLPIT3kYyrJFYIwL/jAhOZKjkHF2EIHcia
-	0oK878sXWdfhSHXyITd47Osekshn7498seXmskioumdKpmtYlwAltmXVDDD7FzGEWBvDU8UVMme
-	dnCfw0yX8SIEnmSoILMlcK6WaWRvt6314MYSEgk3t5SIYP5/S7DU5fO5XDAO9Ohp0nfdQgYe7KO
-	KdSwJR/bfAan7MTylxgETOz663dIqWAVCRaNnR+eJfILKrDozO53RLBuXYkdG+mw8yBCKlYwlH8
-	CKjKFeKRi5DpKSEOYNuxtipACQqFofWhR/gfZt/j/Nc5fOJrIhRFh2BQsVd+UpdbI7wzwqTN21+
-	lC7bZiAYgslESPxblwpOtYU9M1ltE2Iu31W1q67AFtl4Z7hPw7q/o/2kN
-X-Received: by 2002:a05:690e:b83:b0:681:ebfd:28b5 with SMTP id
- 956f58d0204a3-681ebfd2c23mr1088200d50.60.1797854426037; Mon, 21 Dec 2026
- 04:00:26 -0800 (PST)
+	id 1xfc4o-00000007vjl-1FvA;
+	Mon, 21 Dec 2026 12:01:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BBFCC600BA;
+	Mon, 21 Dec 2026 12:01:13 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797854473;
+	b=Z7C9a3nZAdMyGtiz2bEjlxpetFCPV/1f2DHFTyw4RgpYMf50aBSXaeRyAxpd/axEpalE
+	 wTdyuIy01zXIJHJhrT+nCOHjXw7BHiTudyBWF4yD8ahHKp6zZV1zoSoNZl+7RmG9N1XLH
+	 ctftAXITamy/FSiosxah/RUwCu3VG7Aqzs7SJseiQKk4OS/SdGY+tIi5C6EPzqDJnuPQH
+	 0ItlHEeOL+cdrmHpyIKiewfUM8Zxve59Jtl+zzAjx8flHf5jGZTRPZCQbmvTqp9Z44JRm
+	 GOO3PBOUCBunthWhvEoVSA+jsem2M4TV3Z5OnMDydKpKhOthjOhsO9f0VLJunOxJo4Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797854473;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=w1UHCV5/OeolkOSWjyzVnXe/N6yg7dMzPalNx7UVdoc=;
+	b=Do5aAumImNZCtz0X7k9Y8YZ1tsWHteAUC1emgdHJUodlO8cq8Ct2uwexm+bmD1nw9EpB
+	 YR/eM8De6I2tfDVxcNWnuOkZ8alGuhj5KW3TzZhQUHrI0EXETPRCxvCxAt6KH9CSDDYC6
+	 fmrfUxokrMc5omZ/1esgxG8P6GWWT9rawl7Qu3ERsR6SwSCkiy9ANiVwuT3STRj69n7Ei
+	 lKRa6R9e2mvRAjMqi/I6uAz79QeFOmlGM8nsfnlezPLj91RmNhPaTYL1+i+y93mrcyKa3
+	 jabbPzjRkD1g0ZRWRd4ermno9wfsgNORxeqSEt7hAf9zHAPsixuYcxR9LPBiH1e/jaA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id F34101F000D9;
+	Mon, 21 Dec 2026 12:01:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797854473;
+	bh=w1UHCV5/OeolkOSWjyzVnXe/N6yg7dMzPalNx7UVdoc=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=eFRCC+wqVnoB8mxBuumTjqv+aDQ0Zw03/aqaUCSlazM+krmOZq26SCosxsZcajwtc
+	 xobHLHhpzfAWiz1V5crteDTxfQAemMmp/b0hYBN4wTO5+ao5MHE2+qyr8aQ0ugIpo2
+	 u7cCWJ9ghHJw+EDOj/w66MUDJBnW0rlcTVhUg44TuRy/5ZxSm9IVvpqNhetz7Cny3F
+	 boYj8cpY07rgvq+9obGhsQ0C+ec5wlYnsIH37jSp+LVdkXwAPpjQ2cB0cM1SC5Snpy
+	 wT+hGopzAsO6LQXHzEKbMgZ2VDDhatXUAAnk8UFRE8zOX/s6QCXyUrMgk7Brskq/pM
+	 IboIl8LDXuv/Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 50A8D56210;
+	Mon, 21 Dec 2026 12:01:12 +0000 (UTC)
+From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 12:01:09 +0000
+Subject: [PATCH] dt-bindings: media: amlogic,meson6-ir: Add Amlogic SC2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261220153805.26011-1-davemadmaxxx@gmail.com> <bac3374e-e05f-4377-b957-ca425a739d82@collabora.com>
-In-Reply-To: <bac3374e-e05f-4377-b957-ca425a739d82@collabora.com>
-From: dave mad maxXx <davemadmaxxx@gmail.com>
-Date: Mon, 21 Dec 2026 09:01:34 -0300
-X-Gm-Features: Aa3M54pzfwYFzjmkvCHcDFHQ-WPxDFDTOqLqA7L5S8cHHPHdBq7cuw31pDbZPh8
-Message-ID: <CADy8qZhmighhzdHnyKXJUO6DGKfqhViCAn0g80VwZ_dTiFJj-g@mail.gmail.com>
-Subject: Re: [PATCH] ARM: mediatek: check ioremap() return value before writel()
-To: linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_040028_522080_48C63CAD 
-X-CRM114-Status: GOOD (  18.83  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-sc2-ir-v1-1-218f266fdbb3@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAQVKWsC/yWMQQ7CMAwEv1L5jCVi2pTyFcQhCYaaQ0B2QZWq/
+ p2kPc5qdhYwVmGDS7OA8k9M3rmAOzSQxpCfjHIvDHQk74gcWiIUxfNAPvXhNPiugyJ/lB8yb6H
+ rbWf7xhenqb6rEYMxRg05jXWqndhi5nnCPe56WNc/5Rj69JEAAAA=
+X-Change-ID: 20261221-sc2-ir-8926c7a39655
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854470; l=2170;
+ i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
+ bh=bKB45XXfMETypPMvRR1Yl/gMQED46oIUQXomGykmZFw=;
+ b=H0SZ8rVD/4eTxZVuqtuhvuGGNvoVNErhuGgQiwhihRJ2/HHHEYiJcKTtJr0ky9dB0cfkKXQvn
+ jt//zH4x3EOBBZxTB9NmzCCKJFT0UERJC/80N1wnVz9GcqMuZgwsEoJ
+X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
+ pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
+X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
+ auth_id=1898
+X-Original-From: Mayank Raut <msingh2127@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,64 +113,65 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: msingh2127@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Angelo,
+From: Mayank Raut <msingh2127@gmail.com>
 
-Fair point -- I actually received similar feedback on another early-boot
-ioremap() patch. At init_time, if mapping a single fixed page fails the
-system is already in bad shape anyway, and skipping GPT6 enablement could
-leave the arch timer clocks gated without providing a safe recovery path.
+Amlogic's SC2 (S905X4) and S4 device trees use the same IR receiver
+binding, register ranges and NEC decoder configuration. Document
+amlogic,sc2-ir with amlogic,meson-s4-ir as the fallback to select the
+existing hardware decoder support.
 
-Please drop this patch, and sorry for the noise.
+Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#1440
+Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-s4.dtsi#1774
+Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+---
+The Amlogic SC2 (S905X4) is a sibling of the S4 (S905Y4/S805X2) with the
+same peripheral register map for most blocks. Mainline has no SC2
+support yet; this is part of a set of small series adding it, ending
+with the SC2 SoC and Jio JMSC200A board device trees.
 
-Thanks,
-David
+Testing: Built on next-20261217 with the combined SC2 series.
+The revised device tree has not yet been booted on the board.
+The IR receiver is disabled on the Jio JMSC200A. IR reception
+and hardware decoding were not tested.
 
-On Mon, 21 Dec 2026 12:15:54 +0100, AngeloGioacchino Del Regno
-<angelogioacchino.delregno@collabora.com> wrote:
-> On 12/20/26 16:38, David Maximiliano Hermitte wrote:
-> > In mediatek_timer_init(), if ioremap() fails and returns NULL,
-> > writel(GPT_ENABLE, gpt_base) dereferences a NULL pointer.
-> >
-> > Warn and skip enabling GPT6 if ioremap() fails.
->
-> How can that actually *really* happen?
->
-> Cheers,
-> Angelo
->
-> >
-> > Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-> > ---
-> >   arch/arm/mach-mediatek/mediatek.c | 3 +++
-> >   1 file changed, 3 insertions(+)
-> >
-> > diff --git a/arch/arm/mach-mediatek/mediatek.c b/arch/arm/mach-mediatek/mediatek.c
-> > index fd3a8834f..b3d22eb3b 100644
-> > --- a/arch/arm/mach-mediatek/mediatek.c
-> > +++ b/arch/arm/mach-mediatek/mediatek.c
-> > @@ -26,12 +26,15 @@ static void __init mediatek_timer_init(void)
-> >         of_machine_is_compatible("mediatek,mt8127")) {
-> >             /* turn on GPT6 which ungates arch timer clocks */
-> >             gpt_base = ioremap(GPT6_CON_MT65xx, 0x04);
-> > +           if (WARN_ON(!gpt_base))
-> > +                   goto out;
-> >
-> >             /* enable clock and set to free-run */
-> >             writel(GPT_ENABLE, gpt_base);
-> >             iounmap(gpt_base);
-> >     }
-> >
-> > +out:
-> >     of_clk_init(NULL);
-> >     timer_probe();
-> >   };
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+builds, hardware tests and drafting these notes.
+---
+ Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
+index 27c89f8f8c3d..ffc41b594427 100644
+--- a/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
++++ b/Documentation/devicetree/bindings/media/amlogic,meson6-ir.yaml
+@@ -20,6 +20,9 @@ properties:
+           - amlogic,meson8b-ir
+           - amlogic,meson-gxbb-ir
+           - amlogic,meson-s4-ir
++      - items:
++          - const: amlogic,sc2-ir
++          - const: amlogic,meson-s4-ir
+       - items:
+           - const: amlogic,meson-gx-ir
+           - const: amlogic,meson-gxbb-ir
+
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261221-sc2-ir-8926c7a39655
+
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
+
+
 
