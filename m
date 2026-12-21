@@ -2,73 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D8DD606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 20:22:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76AA0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 20:47:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0a9PXHce;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kcqqKUvF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=urWONUhF;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=G/ktYk74
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=3wV+jD4/OA0rw0OcPmCvVC52veP0Z96c2MPNzt6gg14=; b=0a9PXHce3z5bBe7lS5G7vvhhWw
-	LDMXCvQ/BitBaP4hAReKTgPaFfYpTV7+rY/efeP3c5ufRyzqwExnai9Bm5Qy0JiUx4tSKrrEsdREE
-	eaglLvRoH6O/siTLPJHUiV9GpONYaodgmMWJNAtVkHU7vjxi3+7jCNQHtxMJA5LVVPF2YMVHO68Yn
-	f6Kcfls48nP/WF1bj2nPbNinVu4bAS8MQneUijsFSjUTAHbhyOSFaKocxGDfAkeWenF77ERtP1N9w
-	ulKdj/Jvy9SEhyeCz//VrbeCdhKLtS61aQTCuPaRCAdHyWM8EmTt4JjDKFjJXBC9ooKZOmCaTdY8n
-	UfDdZSfA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=9zDkeSCCL+F6YdO769ZiRKvwPaIPDBs5QHsw2yxgUZw=; b=urWONUhFHbruQ5
+	83Bm7I30vpQHBKe8rsONZeVCkzaeBsFT0TiSA7drNzjP+eZ4dbjohiikHr84Ndgk9mQJtNd9srain
+	aLCyIPR+E6vCWerJH5HyE58nMcgHdbcxObyRk312f9cQpLbYpJw94LRaVoV/24idnkdebVBEcMreP
+	peMDk/p+HXRt+IrWI1e8CmUm3qkfhR3MHAqfIbZjns/WDDNvxqOIh82lZsnVFmkoh7rkFgZIMwdiB
+	uhT/ArSS9sLmwmIV4PT3/N5aMZ32aET9xYe6p/3lSfDO6Dwo1w+pIKzcSxjqo1bIB/xqKDXJx3QBF
+	BTp1YApNsXLkEnIqxfMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjti-00000009BDL-0xV4;
-	Mon, 21 Dec 2026 20:22:18 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfkIB-00000009D8C-33qD;
+	Mon, 21 Dec 2026 20:47:35 +0000
+Received: from mx.nabladev.com ([178.251.229.89])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjtg-00000009BCk-3Gbv;
-	Mon, 21 Dec 2026 20:22:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2E15360E60;
-	Mon, 21 Dec 2026 20:22:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7A221F000D9;
-	Mon, 21 Dec 2026 20:22:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884535;
-	bh=3wV+jD4/OA0rw0OcPmCvVC52veP0Z96c2MPNzt6gg14=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kcqqKUvFioBqTxwy4r2uLXm22ko+ej8w+wvjdasXOzbmJTP+h/l5mkxm8+fdWJb6I
-	 66tTXac+vDWebau1YZPpWtVJ1XTNYG/xcL9/hdBL1pPoM3rd133C10yNUUPLFLhyEd
-	 NESgznvgDtfiNwgjf5K8anfcK4aNhlxj3eb8RM79fRxTt5mmgpdOdXEC/kmmWjXB5W
-	 4FabcF8KtEaGN3PwI0XcYDXRKuGA6VmduHEQFfx+wTRK3ionEUwTWyOa+iS7KcRjrM
-	 22yB7EbUiRU8183aKlziDIFn0hHgmS3eHagHlTIBZ9LFIlzwnZWOCTZEdeRh/UCrtz
-	 Z0UoiB4tN2SDg==
-Date: Mon, 21 Dec 2026 20:22:10 +0000
-From: Conor Dooley <conor@kernel.org>
-To: rva333@protonmail.com
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Zhiyong Tao <zhiyong.tao@mediatek.com>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH 2/4] dt-bindings: iio: adc: mediatek,mt2701-auxadc: add
- mt6768
-Message-ID: <20261221-water-external-01e7a3b84df7@spud>
-References: <20261219-6768-adc-v1-0-6f05e5eb6d37@protonmail.com>
- <20261219-6768-adc-v1-2-6f05e5eb6d37@protonmail.com>
+	id 1xfkI8-00000009D7L-08oO;
+	Mon, 21 Dec 2026 20:47:33 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A51991029B9;
+	Mon, 21 Dec 2026 21:47:18 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797886040;
+	h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=9zDkeSCCL+F6YdO769ZiRKvwPaIPDBs5QHsw2yxgUZw=;
+	b=G/ktYk74dLbKwX0Tlk32lxE9HrkdaTm/95tzf2uZmqTnE9G6nh+IoCYWpyIDVIDYMl2Zvo
+	XlahyboAHHaQ/BnIMozf8tDq1hXkkBJaczo7a7idtKeLARs63HhJuLkPd1xnXIo6LMOtqF
+	1H4HhR1h3BOLG17kAJgDrt7XPqnIezNgOJZKYMtsvslal76vsqAyFvigi7p7zWinYUkP2a
+	NJnfLegIp4Qx1QUMIbzuB8PrLH0XoUToWlh7X4aX1TzJpfCYEcF6m5NZ1Qd3XJV25li5Cs
+	Eeeh7yftViw4PiMcn113ptaJrhn8cN5GOyzU1iQGXIS970jhnYbBfbeQoSREYQ==
+Message-ID: <030cc6cc-44ec-44e6-bf0e-b0f5a3197c4f@nabladev.com>
+Date: Mon, 21 Dec 2026 21:47:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pGLN+oSS05qOrjUc"
-Content-Disposition: inline
-In-Reply-To: <20261219-6768-adc-v1-2-6f05e5eb6d37@protonmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO
+ PHY
+To: Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+ linux-phy@lists.infradead.org
+Cc: Pankaj Dev <pankaj.dev@st.com>,
+ Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+ Rahul Kumar <rahul.kumar05@st.com>,
+ Christian Bruel <christian.bruel@foss.st.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Patrice Chotard <patrice.chotard@foss.st.com>, Rob Herring
+ <robh@kernel.org>, Rosen Penev <rosenp@gmail.com>,
+ Vinod Koul <vkoul@kernel.org>, devicetree@vger.kernel.org,
+ kernel@dh-electronics.com, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com
+References: <20261212180851.160666-1-marex@nabladev.com>
+ <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
+Content-Language: en-US
+From: Marek Vasut <marex@nabladev.com>
+In-Reply-To: <456ec576-0322-4e4a-b9b7-c92c873275a2@foss.st.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_124732_448454_44E1FF61 
+X-CRM114-Status: GOOD (  30.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,31 +84,170 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---pGLN+oSS05qOrjUc
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On 12/14/26 6:52 PM, Fabrice Gasnier wrote:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+[...]
 
---pGLN+oSS05qOrjUc
-Content-Type: application/pgp-signature; name=signature.asc
+>> +static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
+>> +{
+>> +	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
+>> +	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
+>> +		   SYSCFG_USB2PHY2CR_VBUSVALID |
+>> +		   SYSCFG_USB2PHY2CR_VBUSVLDEXT;
+>> +	u32 val = 0;
+>> +	int ret;
+>> +
+>> +	if (mode == PHY_MODE_USB_HOST) {
+>> +		if (submode != USB_ROLE_NONE)
+>> +			val = SYSCFG_USB2PHY2CR_VBUSVALID;
+>> +	} else if (mode == PHY_MODE_USB_DEVICE) {
+>> +		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
+>> +		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
+>> +		if (submode != USB_ROLE_NONE)
+>> +			val |= SYSCFG_USB2PHY2CR_VBUSVLDEXT;
+>> +		mask |= SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
+>> +	} else {
+>> +		return -EINVAL;
+>> +	}
+>> +
+> 
+> Hi Marek,
 
------BEGIN PGP SIGNATURE-----
+Hello Fabrice,
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaymKcgAKCRB4tDGHoIJi
-0on8AP9f7gh34moOjDjgSO/7Q9GnwP+fgq+173Kk1mCSRJ3GUAD8DcFqTqhwCjhG
-YaNxEOVzc5J2sWrgfHiDJ2JmOnYCxwE=
-=PC/r
------END PGP SIGNATURE-----
+> I've seen some sashiko findings (as Dario I think). I'm not sure if Vinod is expecting them to be
+> fixed ?
+> 
+> I'd have at least one proposal, see later in next comments;
+> 
+> Just here, as I had a look, there's one of the sashiko findings,
+> " [Severity: High] Does checking submode != USB_ROLE_NONE break callers of phy_set_mode()?"
+> 
+> I've sent a separate patchset, could provide a bit of context in the commit message, so the use is
+> clear also for sashiko bot ?
+> https://lore.kernel.org/all/20261214-dwc3-phy-set-mode-ext-v2-v4-3-880608743dac@foss.st.com/
 
---pGLN+oSS05qOrjUc--
+Do you expect me to change anything at this part of the patch ?
+
+>> +	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	phy_dev->mode = mode;
+>> +	phy_dev->submode = submode;
+>> +
+>> +	return 0;
+>> +}
+
+[...]
+
+>> +static int stm32_usb2phy_probe(struct platform_device *pdev)
+>> +{
+>> +	struct phy_provider *phy_provider;
+>> +	struct device *dev = &pdev->dev;
+>> +	struct stm32_usb2phy *phy_dev;
+>> +	char *pllname, *cmnname;
+>> +	const __be32 *offset;
+>> +	struct phy *phy;
+>> +	int ret;
+>> +
+>> +	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
+>> +	if (!phy_dev)
+>> +		return -ENOMEM;
+>> +
+>> +	phy_dev->dev = dev;
+>> +	phy_dev->submode = USB_ROLE_NONE;
+>> +	dev_set_drvdata(dev, phy_dev);
+>> +
+>> +	phy_dev->rstc = devm_reset_control_get(dev, NULL);
+>> +	if (IS_ERR(phy_dev->rstc))
+>> +		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
+>> +
+>> +	phy_dev->phyref = devm_clk_get(dev, NULL);
+>> +	if (IS_ERR(phy_dev->phyref))
+>> +		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
+>> +
+>> +	phy_dev->vdd33 = devm_regulator_get_optional(dev, "vdd33");
+>> +	if (IS_ERR(phy_dev->vdd33))
+>> +		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
+>> +
+>> +	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
+>> +	if (IS_ERR(phy_dev->regmap))
+>> +		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
+>> +
+>> +	offset = of_get_address(dev->of_node, 0, NULL, NULL);
+>> +	if (!offset)
+>> +		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
+>> +
+>> +	phy_dev->cr_offset = be32_to_cpu(*offset);
+>> +
+>> +	phy_dev->hw_data = device_get_match_data(dev);
+>> +
+>> +	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
+>> +	if (IS_ERR(phy))
+>> +		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
+>> +
+>> +	phy_dev->phy = phy;
+>> +	phy_set_drvdata(phy, phy_dev);
+> 
+> 
+> I had a closer look at this sashiko finding. In particular, I've hit an issue internally which is
+> equivalent to:
+> "[Medium] phy: stm32: missing reset_control_assert() before phyrefsel
+>    programming"
+> 
+> During warm reboot (the CA35 gets restart), the sashiko findings is true regarding the no-op case.
+> One case is when the cm33 reboot the CA35 with linux (cm33tdcid) due to a failure, for example by
+> triggering a crash with echo c > /proc/sysrq-trigger. The PHY may remain in a frozen state on
+> subsequent boot (due to same no-op).
+> 
+> I'd suggest to add here (for example, that's done in our downstream currently), it will address the
+> sashiko finding, and avoid future fix for above case.
+> 
+> 	/*
+> 	 * From cold boot, the PHY reset isn't asserted. Proper power-on reset operation assumes
+> 	 * the reset to be asserted. So assert it, as it is necessary for warm reboot, before it
+> 	 * can be enabled in stm32_usb2phy_enable().
+> 	 */
+> 	ret = reset_control_assert(phy_dev->rstc);
+> 	if (ret)
+> 		return dev_err_probe(dev, ret, "can't assert reset\n");
+
+How about this , does this also fix your lock up ?
+
+"
+diff --git a/drivers/phy/st/phy-stm32-usb2phy.c 
+b/drivers/phy/st/phy-stm32-usb2phy.c
+index e173557a3cb59..191b4cb7d08bc 100644
+--- a/drivers/phy/st/phy-stm32-usb2phy.c
++++ b/drivers/phy/st/phy-stm32-usb2phy.c
+@@ -89,7 +89,7 @@ static int stm32_usb2phy_enable(struct stm32_usb2phy 
+*phy_dev)
+         if (ret)
+                 goto error_regdis;
+
+-       ret = reset_control_deassert(phy_dev->rstc);
++       ret = reset_control_reset(phy_dev->rstc);
+         if (ret)
+                 goto error_clkdis;
+"
+
+>> +
+>> +	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+>> +	if (IS_ERR(phy_provider))
+>> +		return PTR_ERR(phy_provider);
+> 
+> here also, sashiko propose to move above call at the end of the probe...
+> 
+> I'm not going to comment on all the findings, but probably could address some, when relevant ?
+I've been completely flooded by AI generated content recently, I'll have 
+a look at this wall of text next.
 
