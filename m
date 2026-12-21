@@ -2,150 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E816606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:21:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39174606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 07:24:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ClcAU/PY;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UPXhDtMK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P2aSuO2q
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tkn3WI3wbEAroJhhqN/yhVIJzA22Z/LboE4ve1sV6rQ=; b=ClcAU/PYDEMmYNQWTsPmjIt/Ni
-	81kGUScz5iwLmn9xdhiu0ee3+FZICnBCjcQzeu6zTbOPliFsj8jjlqN1rLfWiwxFkR/C4ID9flvIR
-	mmEkCb0yd4sagmr2bl5YccgsCXq/uBCJW7ZLn5uRllOvZawodKiCp50ksRnq3xrmzYoe7OadFRCwz
-	eLml6rbiOXvhN0Mx3a0xSLIsSHSXKlUbvKODDSC6xYaGcIOZ/SstTkXiyPQUXj2I4d6Ojzj48j6uv
-	BR20vGAGAZClrfCF9eR73jmXDjjR9xl2bKcVbw3UhQaB2G7RgNQuVHfmpXptiaa2+IVL9aciXbReJ
-	ZyE2mVCQ==;
+	bh=aT93svAQyA3yO9gGdUIh5z4SgkEX/pst+TeAQkw+/fA=; b=P2aSuO2qWQkqQs8Ixay2N9tiVR
+	paxsEP4GiU34jcyY+C7f85fXKSUu8vKslPYrwvDeZozGa4s0NGtPhvt2B9dwjcDfWP9R2sZ+zhaQq
+	VKKELobJyqWO90QsTyeApAsP1JyQM4dZG05b/shCdsAoAqDIIvdK4zVaXtNxzdGWHZmj78kQ2a7pS
+	fx6crbTR9fdED5Myb4gQC3P4oel+Kg0mBOdknDApjeH9veGkJBIjJBFxlwyy3IrToUpy7HNa3Uw0I
+	ZlrLYHGirPnS5Krj6hVfYS4T7ilDbbszhPxgUqPJKtF6iwfqsuxOxp+N0w64kxkaENCf9YHlPi4Cf
+	Z1/yEJEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXiS-00000007Kc5-0Er3;
-	Mon, 21 Dec 2026 07:21:52 +0000
-Received: from mail-northeuropeazon11012012.outbound.protection.outlook.com ([52.101.66.12] helo=DUZPR83CU001.outbound.protection.outlook.com)
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfXiP-00000007KaY-1IXF
+	id 1xfXkr-00000007KrA-35uh;
+	Mon, 21 Dec 2026 07:24:21 +0000
+Received: from azure-sdnproxy.icoremail.net ([13.76.78.106])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfXkm-00000007Kqh-0JVR
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 07:21:50 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xtOCQ/2ApIoU2nteVRQb0j6P6zLAyWgtXepMuXYSAxOrwSHOFvo/n2ighy0DWj059rNCv9ao/GjNDl2z2P/8FkDRhcXZ4su6kjtPGn0byCOy+n5xSO6qaOT8QT99BKKdojgjOhiGXl5S4F2oN2ahlF8lg2HgTkKf2ovrs6bsLpnFdJ39YOcTZBNZZw12RObzokE0VEdUg/uoLO+kf/+vgAXnVcR6yVY62W9z0PGqixbQLfISBf6hTe43GZTUAnUWG4oNl9jLSTZv5VXoVgj1sojGnBzF4CLlvSVISADCh16kxkGLNVfPcZf4gvFIR3fe/HXiONo0tymlnJg41PTWsg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tkn3WI3wbEAroJhhqN/yhVIJzA22Z/LboE4ve1sV6rQ=;
- b=pjIoshqeuZebW8mDNgNYi/OclAzdB5m8l1H29+Uf4JEn9dZbPHlxeDnl7Wz63Udzm7JijgaWbyS1BejY11jiMBysq5x02DF3suZFvSidu8YyYeUgMHbc6TTn5VDYFlv5Iojm40TAd5DwRDS+MGiCaez95NdRj1DYDOe5k/vkBttpdHaWZe+3KL+nn+QiXz6CNQn+S0LU693eGReCarbfn6pV8/+m2c8yyq3B8CZXwo+MveHbc/Ioy7msaI+HZeEhobASICFw0rae83F0o7//up3ryHkqqyGPMR7B+zpDmuY468J78UnkWv7g1BjazuomW1EpbHrvVdulhOeLBaeJtQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=tkn3WI3wbEAroJhhqN/yhVIJzA22Z/LboE4ve1sV6rQ=;
- b=UPXhDtMKNE8IpDorHG/qnyAhl2ZZjuMHTURsLi2dktSGQPmYCYujwftNcA2gNzlMUEF5xMs3cfuBbVJ2USfNuarEbAtFQaP+zaED0TG8phdgicqDmVFSibW/Ebkyli3LC6udR17FbLkFzue/ZpICgC9D1ZMoDQ4dXV1YR/o9cLs8a7+T7KUPMsgmQoYkh1PZQ7S914/1m95nyWq4xdrhu82dlarl/nhUs7zu8aY1BgQx9Rj9tJI0hPjD+KaNvd92lRt1Tgo5hqVOLgozq1AJmEzMSCLlWsNrUcu09kprFDTek5ddEmaOVJRdWsV521FBRXtCpmCKbPHdZc3I9YTphg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB8096.eurprd04.prod.outlook.com (2603:10a6:102:1c7::19)
- by AMBPR04MB12312.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 07:21:44 +0000
-Received: from PAXPR04MB8096.eurprd04.prod.outlook.com
- ([fe80::68be:f721:5000:3f2d]) by PAXPR04MB8096.eurprd04.prod.outlook.com
- ([fe80::68be:f721:5000:3f2d%4]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 07:21:43 +0000
-From: hongxing.zhu@oss.nxp.com
-To: frank.li@nxp.com,
-	l.stach@pengutronix.de,
-	lpieralisi@kernel.org,
-	kwilczynski@kernel.org,
-	mani@kernel.org,
-	robh@kernel.org,
-	bhelgaas@google.com,
-	s.hauer@pengutronix.de,
-	kernel@pengutronix.de,
-	festevam@gmail.com
-Cc: linux-pci@vger.kernel.org,
+	Mon, 21 Dec 2026 07:24:20 +0000
+Received: from hust.edu.cn (unknown [172.16.0.50])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMCGbUcX1Chr0HEzAA--.5073S2;
+	Mon, 21 Dec 2026 15:24:07 +0800 (CST)
+Received: from hust.edu.cn (unknown [10.12.191.55])
+	by gateway (Coremail) with SMTP id _____wAn01QW1ChrgMYUAA--.4263S2;
+	Mon, 21 Dec 2026 15:24:06 +0800 (CST)
+From: Lei Guo <M202572300@hust.edu.cn>
+To: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Cyrille Pitchen <cyrille.pitchen@atmel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	linux-crypto@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	imx@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Richard Zhu <hongxing.zhu@nxp.com>,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v2] PCI: imx6: Enable clocks before COLD reset on i.MX95
-Date: Mon, 21 Dec 2026 15:26:46 +0800
-Message-Id: <20261221072646.3996416-1-hongxing.zhu@oss.nxp.com>
-X-Mailer: git-send-email 2.34.1
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SI3PR03CA0010.apcprd03.prod.outlook.com
- (2603:1096:4:297::7) To PAXPR04MB8096.eurprd04.prod.outlook.com
- (2603:10a6:102:1c7::19)
+	Lei Guo <M202572300@hust.edu.cn>
+Subject: [PATCH] crypto: atmel-sha - clear SHA_FLAGS_BUSY after completing request
+Date: Mon, 21 Dec 2026 15:24:05 +0800
+Message-ID: <20261221072405.2210965-1-M202572300@hust.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB8096:EE_|AMBPR04MB12312:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 91d4ba1f-9315-41b3-9fe8-1c8459ba1c7d
-request-id: c7172556-a6a2-42b7-e43e-08df5f33109d
-X-MS-Office365-Filtering-Correlation-Id: c7172556-a6a2-42b7-e43e-08df5f33109d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|23010399003|19092799006|1800799024|921020|11063799006|18002099003|6133799003|10067099003|3023799007|261009221227099003|261009223027099003|261021123027099003|261021121427099003|261026140227099003|261022105027099003|261022075727099003|261102123227099003|261028144727099003|56012099006;
-X-Microsoft-Antispam-Message-Info: NJUMsEO4w9qYueGsFsjGiUdlKtgN5yuE+JmHjtzwUbi/mA9RUzp5w7Mx8xtqdqiulyGonmwEfB04/1g8XRbSKtQI2xOtKhjKx3GKt0KnibCIR8A9oBoUIkDAtx5agQn8IQjDkcWeEd8OJlJj3amSfY3fcgkzXMKPLF3ZoF7fIq01JG92xpjapGp4LBm0xzDF/OAr8Dx7RULYcmZ4b8jfLuOGMpxs7EdBmCE72bTB0nhfHVlsr3x7u+1I1vyAXkPVRiPhqYAmbHNH8KCiVD4uHcawQxW6XmxXS1ZESaF+RHgvvMsjyUVwWrqk978APweQhtQnfrZEPx4BU2pwmpxFYUo6Sdz1BM40SI4dmkIhuXEBGuvfSOT0mIbWAgIupMIzbuO8sa50DpNOcg37JNqoDfE2KfDOpQTW18WUDdvKJFtKYy2fykmFzSg8h5X6oQ+owU9vR0j1/QXCWopYGpBHr9BSQl2aqTePq/QmXbMBcImV9tTBTZOKHVdyE8wM47bgheB9VgX30Ze0gc84t8dwcq2I0Bi8CvMuPNn9UfkH9vTs6DhH3QaLMftn6bC4kBFVwmlu5Bsgyfau8RH9hWm/8VC2wGPowbAUnkWGBTL4YM/BvahVzZYldRKKnZTH405CI9kkgCXhYgoMP1wqKdJm55p63yh7rff/b/RtPDoKxruir5CyK79hqm+KlAQhssfuQVuCLf0xHB7zvUgrofiO3g==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(19092799006)(1800799024)(921020)(11063799006)(18002099003)(6133799003)(10067099003)(3023799007)(261009221227099003)(261009223027099003)(261021123027099003)(261021121427099003)(261026140227099003)(261022105027099003)(261022075727099003)(261102123227099003)(261028144727099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?ZUlRanFtTGI2alpzdFJBTW84LzQ1RXBTSWhyb1A3R25xRk8wcWdBejdnK3Z3?=
- =?utf-8?B?ZHV3U3NwdHduQVgzdnBBVnhvdkttcDNuaFVUN0tPZmFPTnZDQ0JmdUdxTXk5?=
- =?utf-8?B?dnErUUZPTVNuUXF4aXl4eXpLYkdMN1FWRGp4K1RWa3NmbE5WOGVjMzNkQm5m?=
- =?utf-8?B?V1FaVTRISnBtZzJVOCtrOTk4NjFTSmJyRlN0TjVlRUlGOURIVHRPblFjR2Yr?=
- =?utf-8?B?dENCbnVoMWhSRUZ3SWpMU1NaNmpHeFkrM3lZWVFkMklqU1o1TVI5d29PR0J5?=
- =?utf-8?B?V0t6R05kY21qK1dwSlFWeXRhbnllOTkyTVp5VVdwYy9tcldGdzJtVExTTWk2?=
- =?utf-8?B?UEliR01nTXpjdTQ1ZzJhdFJ3MlMxU3RoZlNRbE5KRVpWTFVRUlMyZ3Ayc1Jh?=
- =?utf-8?B?RlBNQzN1K1owR3Q5U01RMG5Qc25MNy9RWUF2OUhHVWxYU1ViVzgyQkkwdjdY?=
- =?utf-8?B?bzJBV05ON0k1NmNINlp4enhvT1EzNGxjWTlSbFg5Vys5VGJPUGl0dGZpaExP?=
- =?utf-8?B?UmRYbExWVjlUbG13cWdKNWpKTDV6SUJlQjdqMFJtU3JPemQvcWpuNGZpMmMv?=
- =?utf-8?B?THpiM0hmZ3dJTFA4VWhtVXIzOVJyYUE1SHVPZ1BRSHZueGVOMkVBM0FoelUv?=
- =?utf-8?B?TTNhcm9mSEt5NHR0alkxTlNhYS9kU2dqeEM0M28wTFNlTk5KNFJIT3RSbVBK?=
- =?utf-8?B?UVpHaXBPMmRDOGI1VkNqa2p2bk4vT2VQK2t2bElyZ1FseWYxSFoweFRNT2ow?=
- =?utf-8?B?dmJBOWtuVVRPVjJwSXVjanRvM3hJNjY5c0syYTZPbWExMTZvWFU2U1UydnUr?=
- =?utf-8?B?aUJCcFZyQ0pQbEF0UHpBUnF5b3BBUDNYbW9wY1pCdGxjUzUxUGhhMldGMlFE?=
- =?utf-8?B?Qk1mdHZNVWdHOEtEeEVjUWg5SmV4VDhkZzNnWlgxWVZEQkVCUkIyUzJzT05H?=
- =?utf-8?B?dDZ4azQ1K2JibjVxbVBxTWhhby9vYVVqbnI4SG9aNEJQSTl5Zkl5c2hHc2FS?=
- =?utf-8?B?Q28yZjJ4QzBuQ21CeXBhT3ByZ1cwemhlSHVVQks4TFFXbTlJaGJrQXp2OEVh?=
- =?utf-8?B?RXRBSjZEcDRaVmtzMmVQSG1aZUJzR1pNVWxSTGNneUdways5YlhTUEV4VGNt?=
- =?utf-8?B?VXdSQmxsUmtqK0xubjQxOFZ0Tlo5S1d2WjYxdjJwMkVwQ3YzS3pvUnZHcEpx?=
- =?utf-8?B?UkFZaHFTdzd3RHdjWVFBUjcwaDlPTG9aRXVzcUZyVUljZ0Z0dm43dnZPeSs3?=
- =?utf-8?B?cyt4QVpGMndwTExmMTlJbUJrcEhNQ0hGRmM3NGVQUEpqaVhvMDl5amZMVnl3?=
- =?utf-8?B?VUVoRDdxRjdKcWYxemxTK3NZWXhMY1BsUmFNOVlIYUF2YndiQnFKc1N5d3NC?=
- =?utf-8?B?WWNKNjcvYjNpcHQ1Rk5US1B5Nm1GdldXWGxpUWlFK3ZnV0lScXF4MXp3YUFC?=
- =?utf-8?B?L2VmRC9ydVQ0RUQ5WnJyMk1rM0oxNXhNbS9DK3RYRzN6VkJkQWpiN290ZlE4?=
- =?utf-8?B?NUFWMEI2QmlIL0t5czRuWU1KcUFVdWYrdkhtSi95YXplazE5b1ZLZ1E2MjFV?=
- =?utf-8?B?YUtNV00wQU00bWxRVkg1UDlkNDhPdk1mL3IwTEpldjJQalVhN29IaGVVZWhl?=
- =?utf-8?B?OE9rR2pUL3lwVjc3VmJtT2FTaEIzUFozYjN0RmV2RU12d3VFeTFob3YvcTZm?=
- =?utf-8?B?VmFwcnhNL2pqdlo1VEpRZENoUXVicWRERjN0QUFDSHdEUzRmbUM3UjFJL3Ez?=
- =?utf-8?B?NEk5VWd1NnRkbWtzK3laL0c1K2FOM012c2tpdk1GWFFPeXUxMG1WOW50Lytq?=
- =?utf-8?B?NUxXMVVIdjdlbnpzUmdIOTRRNjJadkNBUWd5SjFxN2d1TmNVV2JRSTZ1L204?=
- =?utf-8?B?dE5EL21VWnN6bUM2eHVCQmVKZTJkbXJYeGFEMTRNNGswcjBMU3NFekdsZFly?=
- =?utf-8?B?dWVJT3NpMmRVQndPK1g2QnJYeUEyWlk0RWlOSmEwZHRrRDNUMXlUSVFhbm1J?=
- =?utf-8?B?NUFVVzJnbXdwZG9ZTVBlWWw3VGtzTUpsMitJQ0pEUE12VUdzTFdlNHd2QWkw?=
- =?utf-8?B?ZC9iaXltSVBJZ0pYUVM3bnVMeVowTTFSVW9FYnQzanR6eURQaXQ0MnczVVVo?=
- =?utf-8?B?UXRVQjA5TnpXQ0g3Tmt3NjNqajRDbTVRa3Q5WUQ5SFZJSmp3djgwcUpqN3R1?=
- =?utf-8?B?WnRGTWM4azBOSzIrb0lMa2o4Uno0dENrVytSaGRRcFN4V0wrK3VkQWtqY2JM?=
- =?utf-8?B?WWdrbmNHTmRaNVlWL3plcG9yYXl0U1VTUE9tNWpkWWMxTG9ZYVc3VmFLeTFH?=
- =?utf-8?B?MUlaY0JuSTFtTlkwbDRIVmU0eGEzb3RnaVlzOEt4UW55cDB1RStBMmtGN0dj?=
- =?utf-8?Q?Vnx2/ouG9zV7ubNGtJNAbkAJ2uL0sxic54Vu5?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c7172556-a6a2-42b7-e43e-08df5f33109d
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB8096.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 07:21:43.8637
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bMeoIyMqyQG+jy+hEruPcyzu3iFLHAktxyGAd9W1n7fqkCi/fSKtRJ2JXpbt1kvb3AwJM4JQ7KGcYWzU2Uj4N73Ev1gWP7VWLCO0OHNlu2eRvMtwwel2jkp24lFCJEh1
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB12312
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: IAEQrMCGbUcX1Chr0HEzAA--.5073S2
+Authentication-Results: app1; spf=neutral smtp.mail=m202572300@hust.ed
+	u.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW3WrWxAr1xXF4UGF4rCryxuFg_yoW7Xw17pF
+	WftrZFyrs5XF4vqrs7JFW8ZFy3X3ykAFy3Ar4ft393Z3s8Ar18trWSyryfXFWDZas2yF9x
+	KF4UJr4UWF1rKrDanT9S1TB71UUUUjJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUQKb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxV
+	WxJVW8Jr1lYx0E74AGY7Cv6cx26r4fZr1UJr1lYx0Ec7CjxVAajcxG14v26F4j6r4UJwAm
+	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2
+	xSY4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GFW3Jr1UJwCFx2Iq
+	xVCFs4IE7xkEbVWUJVW8JwCFI7km07C267AKxVWUAVWUtwC20s026c02F40E14v26r1j6r
+	18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vI
+	r41lIxAIcVC0I7IYx2IY67AKxVWUCVW8JwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr
+	1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvE
+	x4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2KfnxnUUI43ZEXa7IU57wIPUUUUU==
+X-CM-SenderInfo: rpsqjkaxstiio6kx23oohg3hdfq/
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_232149_386555_9773A073 
-X-CRM114-Status: GOOD (  13.85  )
+X-CRM114-CacheID: sfid-20261220_232416_300018_5F85498F 
+X-CRM114-Status: GOOD (  10.97  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -157,128 +87,129 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Richard Zhu <hongxing.zhu@nxp.com>
+atmel_sha_complete() clears SHA_FLAGS_BUSY and calls clk_disable()
+without holding dd->lock, and only afterwards reads dd->is_async and
+dd->force_complete to decide whether to invoke ahash_request_complete().
 
-The i.MX95 PCIe controller must have its reference clocks running
-before the COLD reset is asserted and before the REF_USE_PAD bit is
-configured (see the “PCIe initialization sequence” chapter of the
-i.MX95 Reference Manual).
+As soon as SHA_FLAGS_BUSY is cleared, another CPU running
+atmel_sha_handle_queue() can acquire dd->lock, observe the device idle,
+dequeue the next queued request, re-enable dd->iclk, and overwrite
+dd->is_async = true (and reset dd->force_complete = false) before the
+completing CPU reads them:
 
-To comply with this hardware requirement for i.MX95 PCIe, decouple
-clk_bulk_prepare_enable() from enable_ref_clk() and start the clocks
-early while keeping ref_clk_en low until after COLD reset. Other i.MX
-variants continue to enable clocks after reset configuration as before.
+  CPU 0 (synchronous completion)       CPU 1 (queued request)
+  ------------------------------       ----------------------
+  atmel_sha_authenc_final_done()
+    dd->force_complete = false;
+    atmel_sha_complete(dd, 0)
+      dd->flags &= ~(SHA_FLAGS_BUSY | ...);
+      clk_disable(dd->iclk);
+                                       atmel_sha_handle_queue()
+                                         spin_lock_irqsave(&dd->lock)
+                                         /* sees SHA_FLAGS_BUSY == 0 */
+                                         crypto_dequeue_request()
+                                         dd->flags |= SHA_FLAGS_BUSY
+                                         spin_unlock_irqrestore(&dd->lock)
+                                         dd->is_async = true;
+      if (dd->is_async || ...)         /* now unexpectedly true */
+        ahash_request_complete()
+          -> atmel_sha_authenc_complete()
+          -> atmel_aes_authenc_final() /* frees req, disables AES clk */
+    cb(aes_dev, 0, false)
+      -> atmel_aes_authenc_final()     /* second call on freed req */
 
-Fixes: 47f54a902dcd ("PCI: imx6: Toggle the core reset for i.MX95 PCIe")
-Fixes: f5c04da3a12b ("PCI: imx6: Add iMX95 PCIe Root Complex support")
-Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On the synchronous path added by commit ccbd95b3efbc ("crypto: atmel -
+handle authenc requests without plaintext"), this causes a double call
+to atmel_aes_authenc_final(), leading to a slab-use-after-free, an
+unbalanced clk_disable() warning, and a NULL pointer dereference in
+esp6_input_done2():
+
+  BUG: KASAN: slab-use-after-free in atmel_aes_authenc_final+0xa9a/0xd20
+  Read of size 8 at addr ffff88810844c080 by task case_11190_poc/75
+  CPU: 0 UID: 0 PID: 75 Comm: case_11190_poc Not tainted 7.4.0-rc5+ #1
+  Call Trace:
+   <IRQ>
+   atmel_aes_authenc_final (drivers/crypto/atmel-aes.c:1877)
+   ? atmel_sha_authenc_final_done (drivers/crypto/atmel-sha.c:2404)
+   atmel_aes_authenc_transfer (drivers/crypto/atmel-aes.c:1830)
+   atmel_sha_handle_queue (drivers/crypto/atmel-sha.c:1088)
+   atmel_aes_handle_queue (drivers/crypto/atmel-aes.c:929)
+   esp6_input (net/ipv6/esp6.c:976)
+
+  Freed by task 75:
+   esp6_input_done2 (net/ipv6/esp6.c:761)
+   esp_input_done (net/ipv6/esp6.c:857)
+   atmel_aes_authenc_final (drivers/crypto/atmel-aes.c:1898)
+   atmel_sha_authenc_final_done (drivers/crypto/atmel-sha.c:2404)
+   atmel_aes_authenc_transfer (drivers/crypto/atmel-aes.c:1830)
+   atmel_sha_handle_queue (drivers/crypto/atmel-sha.c:1088)
+   atmel_aes_handle_queue (drivers/crypto/atmel-aes.c:929)
+   esp6_input (net/ipv6/esp6.c:976)
+
+The same race also affects atmel_sha_authenc_abort(), which clears
+dd->is_async and dd->force_complete to suppress the callback before
+calling atmel_sha_complete(), and atmel_sha_authenc_complete(), which
+reads authctx->base.dd->is_async inside ahash_request_complete().
+
+Fix this by keeping SHA_FLAGS_BUSY set across clk_disable() and
+ahash_request_complete(), and then clearing SHA_FLAGS_BUSY and the other
+per-request flags under dd->lock before scheduling queue_task.  No
+caller of atmel_sha_complete() holds dd->lock, and dd->lock is not held
+during ahash_request_complete(), so synchronous re-submission from the
+completion callback simply queues the request and lets queue_task drain
+it without deadlocking.
+
+Verified on 7.4.0-rc5+ with KASAN: the unpatched kernel reproduces the
+use-after-free, clk warning, and esp6_input_done2() panic under
+concurrent authenc and hmac(sha256) traffic; with this fix, extended
+stress runs complete with zero errors and drivers/crypto/atmel-sha.o
+builds cleanly with W=1.
+
+Fixes: a29af939b24d ("crypto: atmel-sha - update request queue management to make it more generic")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lei Guo <M202572300@hust.edu.cn>
 ---
-Changes in v2:
-Regarding Sashiko' review comments. 
-- Add Fixes tag.
-- For i.MX95 PCIe, decouple clk_bulk_prepare_enable() from
-  enable_ref_clk(), start the clocks early while keeping ref_clk_en low
-  until after COLD reset.
----
- drivers/pci/controller/dwc/pci-imx6.c | 41 ++++++++++++++++++++++++---
- 1 file changed, 37 insertions(+), 4 deletions(-)
+ drivers/crypto/atmel-sha.c | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
-index 3917e11dc632f..b5d1341a693a7 100644
---- a/drivers/pci/controller/dwc/pci-imx6.c
-+++ b/drivers/pci/controller/dwc/pci-imx6.c
-@@ -155,6 +155,7 @@ struct imx_pcie_drvdata {
- 	int (*select_ref_clk_src)(struct imx_pcie *pcie);
- 	int (*init_phy)(struct imx_pcie *pcie);
- 	int (*enable_ref_clk)(struct imx_pcie *pcie, bool enable);
-+	int (*pre_clk_enable)(struct imx_pcie *pcie, bool enable);
- 	int (*core_reset)(struct imx_pcie *pcie, bool assert);
- 	int (*wait_pll_lock)(struct imx_pcie *pcie);
- 	void (*clr_clkreq_override)(struct imx_pcie *pcie);
-@@ -817,6 +818,18 @@ static int imx95_pcie_enable_ref_clk(struct imx_pcie *imx_pcie, bool enable)
- 	return 0;
- }
- 
-+static int imx95_pcie_pre_clk_enable(struct imx_pcie *imx_pcie, bool enable)
-+{
-+	int r = 0;
-+
-+	if (enable)
-+		r = clk_bulk_prepare_enable(imx_pcie->num_clks, imx_pcie->clks);
-+	else
-+		clk_bulk_disable_unprepare(imx_pcie->num_clks, imx_pcie->clks);
-+
-+	return r;
-+}
-+
- static void imx8mm_pcie_clr_clkreq_override(struct imx_pcie *imx_pcie)
+diff --git a/drivers/crypto/atmel-sha.c b/drivers/crypto/atmel-sha.c
+index d0216e3c5c76c..8bd3b5026c43b 100644
+--- a/drivers/crypto/atmel-sha.c
++++ b/drivers/crypto/atmel-sha.c
+@@ -283,16 +283,19 @@ static inline void atmel_sha_write(struct atmel_sha_dev *dd,
+ static inline int atmel_sha_complete(struct atmel_sha_dev *dd, int err)
  {
- 	imx8mm_pcie_clkreq_override(imx_pcie, false);
-@@ -1449,6 +1462,14 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- 		pp->bridge->disable_device = imx_pcie_disable_device;
- 	}
+ 	struct ahash_request *req = dd->req;
+-
+-	dd->flags &= ~(SHA_FLAGS_BUSY | SHA_FLAGS_FINAL | SHA_FLAGS_CPU |
+-		       SHA_FLAGS_DMA_READY | SHA_FLAGS_OUTPUT_READY |
+-		       SHA_FLAGS_DUMP_REG);
++	unsigned long flags;
  
-+	if (imx_pcie->drvdata->pre_clk_enable) {
-+		ret = imx_pcie->drvdata->pre_clk_enable(imx_pcie, true);
-+		if (ret) {
-+			dev_err(dev, "Failed to pre_enable PCIe CLK\n");
-+			goto err_pwrctrl_power_off;
-+		}
-+	}
+ 	clk_disable(dd->iclk);
+ 
+ 	if ((dd->is_async || dd->force_complete) && req->base.complete)
+ 		ahash_request_complete(req, err);
+ 
++	spin_lock_irqsave(&dd->lock, flags);
++	dd->flags &= ~(SHA_FLAGS_BUSY | SHA_FLAGS_FINAL | SHA_FLAGS_CPU |
++		       SHA_FLAGS_DMA_READY | SHA_FLAGS_OUTPUT_READY |
++		       SHA_FLAGS_DUMP_REG);
++	spin_unlock_irqrestore(&dd->lock, flags);
 +
- 	if (imx_pcie->drvdata->select_ref_clk_src)
- 		imx_pcie->drvdata->select_ref_clk_src(imx_pcie);
+ 	/* handle new request */
+ 	tasklet_schedule(&dd->queue_task);
  
-@@ -1459,10 +1480,20 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
- 
- 	imx_pcie_configure_type(imx_pcie);
- 
--	ret = imx_pcie_clk_enable(imx_pcie);
--	if (ret) {
--		dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
--		goto err_pwrctrl_power_off;
-+	if (imx_pcie->drvdata->pre_clk_enable) {
-+		if (imx_pcie->drvdata->enable_ref_clk) {
-+			ret = imx_pcie->drvdata->enable_ref_clk(imx_pcie, true);
-+			if (ret) {
-+				dev_err(dev, "Failed to enable PCIe REFCLK\n");
-+				goto err_clk_disable;
-+			}
-+		}
-+	} else {
-+		ret = imx_pcie_clk_enable(imx_pcie);
-+		if (ret) {
-+			dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
-+			goto err_pwrctrl_power_off;
-+		}
- 	}
- 
- 	if (imx_pcie->phy) {
-@@ -2197,6 +2228,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
- 		.select_ref_clk_src = imx95_pcie_select_ref_clk_src,
- 		.wait_pll_lock = imx95_pcie_wait_for_phy_pll_lock,
- 		.enable_ref_clk = imx95_pcie_enable_ref_clk,
-+		.pre_clk_enable = imx95_pcie_pre_clk_enable,
- 		.clr_clkreq_override = imx95_pcie_clr_clkreq_override,
- 	},
- 	[IMX8MQ_EP] = {
-@@ -2256,6 +2288,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
- 		.wait_pll_lock = imx95_pcie_wait_for_phy_pll_lock,
- 		.epc_features = &imx95_pcie_epc_features,
- 		.enable_ref_clk = imx95_pcie_enable_ref_clk,
-+		.pre_clk_enable = imx95_pcie_pre_clk_enable,
- 		.mode = DW_PCIE_EP_TYPE,
- 	},
- };
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-2.34.1
+2.43.0
 
 
