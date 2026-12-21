@@ -2,72 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08836075416
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:26:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74146075407
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZJ3Kg0w1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l1RLC59z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0ofFC6pk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QelrRy6t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=u0QQgXrUTkYn5LVdxBaz8VxrIc249wWoVhQLtB15qYo=; b=ZJ3Kg0w1EM77aD
-	xFCMGK0Wzbm0TtldDNoAYx3btRIGl2vV5KmkQ1dDd+p3o22goYW0WW44Rb/u94w+7rV63EvbmBkRv
-	339DptHfsO2bbBBx2MprBXuNgG7c2Kyq5lOX5U+37FyN+WhOAN6FgRKMm6cK/TJ9wX9H0YVWD83Br
-	Xn6WOmgAEqUsrPLdY2eBlfWOoUiMJleykM/14Q9v2v80pQwaACd9RmbftoOo1ReXsMqrqB9GtjwyL
-	wVIqtDeIMEaiB3r6xIINfwOpOlPTLZBlO4TDoCoe8660FxdwayZxXAaIZjcHwGEPvRsttsdrv6e6J
-	iG2NqXdqZwwVbnDsP/mw==;
+	List-Owner; bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=; b=0ofFC6pk7B/kHb
+	Q/xMAMT2OZZ+g+gw43XpJDL3Jv1DcyZjcvz4vGbGA5CbmHd++OS3hKXzxQXxCMJCtyY3dgVLT5vlo
+	ZLZ8mt0z/PPu7D+KfZkB06HBfqcnrW7lBGV2Dp7Ov4au4tKr4vVGSsfOO/LS5GazcMNOfA5pqEpUH
+	2Qe1/Xw4PEB+I9gJZukI8niCd9leCcjQrCg291p67ZKgrsC/jkTtbacvcehzUPDPqY19kYsdmORAj
+	q46q9gN4903KhoVv+n/Sm/xDZZahSO1Uoj4nXMOLNOjYwi8l7XL5arUWFJqW0Tjp6n6rdX5uKZVjr
+	PbubfQJnG33H6og0bJwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh9p-00000008iDi-2Gcc;
-	Mon, 21 Dec 2026 17:26:45 +0000
+	id 1xfhAC-00000008iJH-36ep;
+	Mon, 21 Dec 2026 17:27:08 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh9o-00000008iDa-3xoj
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:26:44 +0000
+	id 1xfhAB-00000008iIk-2b3X;
+	Mon, 21 Dec 2026 17:27:07 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 964B24236B;
-	Mon, 21 Dec 2026 17:26:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 701461F000E8;
-	Mon, 21 Dec 2026 17:26:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5F8B44060D;
+	Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24CC1F000D9;
+	Mon, 21 Dec 2026 17:27:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874004;
-	bh=u0QQgXrUTkYn5LVdxBaz8VxrIc249wWoVhQLtB15qYo=;
+	s=k20260515; t=1797874027;
+	bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=l1RLC59zp5TnOLXo+bQXhYA+F8fUEKp+6+dmvTYmzDWmuxCVBBj3HKpTQFqWd75nQ
-	 aOLyTZuVGQgJwOF7yrDTM7ysIsQNHGIf/1aHRa+ZNA5SVAeew5+La7ov2f7vHxq7uj
-	 2DVuYxlV2+O841Na0pifOz1/KhgCT/PaQDOItFeD6FIU24gJlQxqk6gAZxYqLfrbyo
-	 u9FF8dEXToA8USUBB4T2oNvVC5lO2/CIOF4kCLsisT40J5zQK0Qdlnaf7/JnwUk5tQ
-	 ybSHUp9LQe+iE8md6b7sOC4A5vK3RTsR/SrPEiHx7zdfIAdJMERP6aylGB7VNRvjUk
-	 7mNJWQlkLe1Ng==
+	b=QelrRy6t5GJDbB4B1SAMMU7Vz7yqGRMNZDPyA+n8bwOa7YMmxO3tC28b5wfbtxS09
+	 boM/Al9yZ4anhQulVyMPqOzxaAMXNMEkIUHzdMrWZ4r95Gg3AtRyTsu87aMNekNsm2
+	 t0TXUmCIHIBt4Q0h79b2307jB8oPKhNmS76mzwYQ5suTYjmgwgS0P6yOTjc9VDUF4J
+	 IoQceva851xcxglmtu9bw0MXUgveHvTAt9lgqFpguY0uHVgNPPp+K8G1SCxuMca7nL
+	 hFQrsony4ZgGj9DPUfw5f1YkadYeKWdLsQjcKeDpuJIUK6DgYgBFjxNJDvcN1QuvRv
+	 NbEOFbAeH6Imw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: James Hilliard <james.hilliard1@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Jakub Kicinski <kuba@kernel.org>,
+Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
 	Sasha Levin <sashal@kernel.org>,
-	peppe.cavallaro@st.com,
-	alexandre.torgue@foss.st.com,
-	joabreu@synopsys.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	pabeni@redhat.com,
-	mcoquelin.stm32@gmail.com,
-	wens@csie.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	netdev@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
+	hjc@rock-chips.com,
+	heiko@sntech.de,
+	airlied@gmail.com,
+	daniel@ffwll.ch,
+	dri-devel@lists.freedesktop.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] net: stmmac: sun8i: reset the MAC after PHY initialization
-Date: Mon, 21 Dec 2026 11:55:43 -0500
-Message-ID: <20261221171316.1184659-428-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to devm_drm_bridge_alloc() API
+Date: Mon, 21 Dec 2026 11:55:54 -0500
+Message-ID: <20261221171316.1184659-439-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -96,341 +88,316 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: James Hilliard <james.hilliard1@gmail.com>
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 
-[ Upstream commit fee9c17671b6fc008398ad389434eeb134e028fe ]
+[ Upstream commit 5c0cdbee4fa4a621f871d6dc825e759db08a1a4a ]
 
-The MAC software reset needs a running receive clock from the PHY.
-Resetting the MAC at the end of probe therefore fails when the PHY driver
-has not been loaded or its probe has deferred on a missing supplier. The
-failure removes the MAC and its MDIO bus, so loading the missing driver
-later cannot recover the interface without reprobing the MAC.
+Bridge drivers are expected to use devm_drm_bridge_alloc() instead of
+devm_kzalloc() for allocating and partially initializing a private
+driver struct embedding a struct drm_bridge.
 
-Perform the software reset in the DMA reset callback instead. The stmmac
-core calls it during hardware setup after attaching and initializing the
-PHY, and resumes a suspended PHY before reopening or resuming the MAC.
-Mask interrupts before requesting the reset and retain the existing
-DMA and interrupt-register clearing even if the reset times out. Return
-reset errors through the normal hardware-setup error path.
+Perform the API conversion and drop the now redundant manual
+initialization of the drm_bridge funcs pointer, following the pattern
+established by commit 9c399719cfb9 ("drm: convert many bridge drivers
+from devm_kzalloc() to devm_drm_bridge_alloc() API").
 
-Remove the unconditional reset from probe. Keep the separate H3 MDIO-mux
-reset after switching the mux and powering the selected PHY, since it is
-needed to latch the selected interface before MDIO accesses.
-
-Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-Link: https://patch.msgid.link/20260927-submit-h616-emac1-v1-v6-1-e64971f4e414@gmail.com
-Signed-off-by: Jakub Kicinski <kuba@kernel.org>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Acked-by: Maxime Ripard <mripard@kernel.org>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Link: https://patch.msgid.link/20261001-bridge-alloc-conv-v1-1-f0a1fe040a86@collabora.com
+Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. It fixes a confirmed loss of
-Ethernet on existing boards in this tree, the patch is 26+/27− in one
-file and applies cleanly, and the stmmac core change it depends on is
-already here.
+I've finished the investigation and am writing up the verdict. In v7.3.6
+this "conversion" is really the fix for a crash when the RK3066 HDMI
+driver binds.
 
-The main evidence is an independent report. In August 2026 Pedro Santos
-posted a net patch with the same approach and a concrete failure on an
-Orange Pi Zero 3 (H618 + YT8531 PHY). After an ifdown and a warm reboot,
-the PHY comes back still powered down, so it sends no receive clock. The
-MAC reset at probe never completes, probe fails with -ETIMEDOUT, and the
-interface never appears. He saw the reset bit still set after 10
-seconds, so a longer timeout would not help. That board's device tree is
-in this tree, and its MAC takes the probe-time reset path this commit
-removes.
+## Phase 1: Commit message forensics
 
-## Phase 1: Commit message
-- **1.1 Record:** subsystem `net: stmmac: sun8i:`. The verb is "reset …
-  after"; the intent is to move the MAC soft reset from probe to the DMA
-  reset callback, which runs once the PHY is up. This is a bug fix in
-  practice.
-- **1.2 Record:** Tested-by and Reviewed-by from Maxime Chevallier
-  (Bootlin, stmmac reviewer), author's SoB, `Link:` to the v6 posting,
-  SoB from Jakub Kicinski. No Reported-by, no `Fixes:`, no Cc: stable.
-  The posted v5 and v6 both had `Fixes: 9f93ac8d4085 ("net-next: stmmac:
-  Add dwmac-sun8i")`. That tag is gone from the applied commit, so it
-  was dropped when Jakub applied it.
-- **1.3 Record:** The MAC soft reset needs a running receive clock from
-  the PHY. If that clock is missing when probe runs, the reset times out
-  and probe fails. The MAC and its MDIO bus are torn down and nothing
-  ever retries.
-- **1.4 Record:** It is a real fix, but it arrived as patch 1/3 of a
-  series adding a new SoC variant (H616 EMAC1).
+**Step 1.1.** Record: subsystem `drm/rockchip: rk3066_hdmi`; verb
+"Convert"; it moves the driver from devm_kzalloc() to
+devm_drm_bridge_alloc().
+
+**Step 1.2.** Record: Acked-by Maxime Ripard (DRM misc maintainer);
+Reviewed-by Luca Ceresoli, who wrote the bridge refcounting code and
+committed the patch; Link to patch.msgid.link 20261001-bridge-alloc-
+conv-v1-1. It has no Fixes:, Reported-by: or Cc: stable tag.
+
+**Step 1.3.** Record: the message presents this as API hygiene only. The
+cover letter says "Both changes are trivial and have no functional
+impact." No symptom is described.
+
+**Step 1.4.** Record: it is a hidden bug fix. The series comes out of a
+review thread (lore 743283af-753a-40bb-96f3-d05b1e38e186@collabora.com)
+about "[PATCH v11 13/74] drm/bridge: Fix NULL deref in drm_bridge_add()
+for legacy bridges". That patch said a zeroed `bridge->list` makes
+`drm_bridge_add()` call `list_del_init()` on NULL pointers, "panicking
+the kernel during probe. Only builds with CONFIG_DEBUG_LIST survive". It
+also said "This affects rk3066_hdmi". It carried `Fixes: 17805a15d175`.
+Maxime and Luca rejected the core workaround and asked for rk3066_hdmi
+to be converted instead. This commit is that conversion. So the "no
+functional impact" line in the cover letter is wrong for any tree that
+contains 17805a15d175.
 
 ## Phase 2: Diff analysis
-- **2.1 Record:** one file, about 26 lines added and 27 removed.
-  Touched: `sun8i_dwmac_reset()` (signature changed to take `ioaddr`),
-  `sun8i_dwmac_dma_reset()`, `mdio_mux_syscon_switch_fn()` and
-  `sun8i_dwmac_probe()`. A surgical change.
-- **2.2 Record:**
-  - `sun8i_dwmac_dma_reset()` used to only clear registers and return 0.
-    It now masks interrupts, does the real soft reset, still clears DMA
-    and interrupt state even on timeout, and returns the reset result.
-  - The unconditional reset in the probe `else` branch (variants without
-    an internal PHY) is removed.
-  - The mux-switch reset stays, now with its own error print.
-- **2.3 Record:** hardware sequencing bug. The reset ran before anything
-  guaranteed the PHY's receive clock. It now runs from
-  `stmmac_hw_setup()` → `stmmac_init_dma_engine()` → `stmmac_reset()`,
-  after the PHY has been attached and resumed.
-- **2.4 Record:** The logic is easy to check. One side effect: the sun8i
-  reset callback can now return an error on open, resume and MTU change,
-  where before it never failed.
+
+**Step 2.1.** Record: one file, +4/-4. Functions changed:
+`rk3066_hdmi_register()` (drops the `bridge.funcs` assignment) and
+`rk3066_hdmi_bind()` (changes the allocator). It is a single-file
+surgical change.
+
+**Step 2.2.** Record:
+- **Before:** the struct is zeroed by devm_kzalloc. The bridge's `list`
+  is {NULL, NULL}, `refcount` is 0 and `container` is NULL.
+- **After:** `__devm_drm_bridge_alloc()` runs `INIT_LIST_HEAD`, sets
+  `container` and `funcs`, runs `kref_init`, and registers a devm put
+  action.
+- The funcs assignment becomes redundant because the allocator sets it.
+
+**Step 2.3.** Record: this is an initialization bug that leads to a NULL
+dereference. In this tree, `drm_bridge_add()` does the following:
+- It prints a DRM_WARN because `container` is NULL.
+- `drm_bridge_get()` calls `kref_get()` on a refcount of 0.
+  `__refcount_add()` sees `old == 0` and fires
+  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`, a full WARN.
+- `list_empty(&bridge->list)` compares `next` (NULL) with the head, so
+  it returns false, and `list_del_init()` runs.
+  - Without CONFIG_DEBUG_LIST, `__list_del(NULL, NULL)` or the hardened
+    `prev->next` check dereferences NULL, which oopses during bind.
+  - With DEBUG_LIST, the kernel reports list corruption instead.
+- `drm_bridge_attach()` prints the same DRM_WARN again.
+
+**Step 2.4.** Record: the fix is obviously correct. It uses the same
+pattern as dozens of drivers converted by 9c399719cfb9. Two people wrote
+it independently: Johan Jonker / Hüseyin BIYIK posted v1–v3 with an
+identical diff. Regression risk is minimal because bridge lifetime now
+follows the core's documented requirement.
 
 ## Phase 3: Git history
-- **3.1 Record:** blame shows the reset helper and the DMA reset
-  callback came from 9f93ac8d4085 (v4.13). The probe-time `else` reset
-  came from 634db83b82658 (2017, v4.15). The behaviour has been the same
-  in every tree since.
-- **3.2 Record:** The applied commit has no `Fixes:`. The posted target,
-  9f93ac8d4085, is in this tree.
-- **3.3 Record:** Mainline is fee9c17671b6f, patch 1/3; patches 2 and 3
-  add the H616 EMAC1 binding and variant. Nothing in this fix depends on
-  them.
-  - The one prerequisite that matters is 06232cb44bc8e, which resumes
-    the PHY before hardware setup on reopen. It is an ancestor of this
-    tree's HEAD.
-  - Without it, an MTU change on a running interface would hit the reset
-    while the PHY is powered down.
-- **3.4 Record:** James Hilliard is an active stmmac contributor. His
-  separate series of stmmac core error-path fixes, which grew to 19
-  patches, mostly did not land.
-- **3.5 Record:** It applies standalone. The upstream parent and v7.3.6
-  differ in this file only in an unrelated `get_ephy_nodes()` hunk.
+
+**Step 3.1.** Record: the driver became a bridge in 57d6811e8a6d1 (drm-
+next-2025-05-28, v6.16 cycle). That landed in parallel with the refcount
+work (30d1b37d4c022, same window), so the mass conversion 9c399719cfb9
+missed it.
+
+**Step 3.2.** Record: there is no Fixes: tag. The effective culprit is
+17805a15d1751 ("drm/bridge: add list of removed refcounted bridges",
+drm-next-2025-12-03). Its own message says it "requires adding
+INIT_LIST_HEAD(&bridge->list) in the bridge initialization code". `git
+merge-base --is-ancestor` shows it is in v7.3.6, along with
+30d1b37d4c022 and e6565e76e9774.
+
+**Step 3.3.** Record: recent history of the file in this tree includes
+640c55fc147f0 and eb79c9fa3c205. Upstream, the next commit on the file
+is 9283faedfc5fa ("Advertise HDMI 1.4 capabilities"), which is an
+unrelated feature. The fix is standalone.
+
+**Step 3.4.** Record: the author (Collabora) is active in Rockchip HDMI.
+The committer, Luca Ceresoli, owns the bridge refcount infrastructure.
+
+**Step 3.5.** Record: no dependencies. The `devm_drm_bridge_alloc()`
+macro exists here (include/drm/drm_bridge.h:1214), and `git apply
+--check` succeeds cleanly.
 
 ## Phase 4: Mailing list
-- **4.1 Record:** b4 dig shows v1–v6. Changes in v3–v5:
-  - v3: the reset move was added.
-  - v4: the timeout handling was kept.
-  - v5: Maxime asked for the generic core fixes to go to net separately;
-    the `Fixes:` tag was added.
-  - v6: tags only. No NAKs.
-- **4.2 Record:** It went to the netdev maintainers, Chen-Yu Tsai,
-  Jernej Skrabec, Samuel Holland, Corentin Labbe, linux-sunxi and
-  netdev. Maxime tested on H2+.
-- **4.3 Record:** Pedro Santos, 2026-08-22, "[PATCH net] net: stmmac:
-  dwmac-sun8i: reset the EMAC when opening, not when probing":
-  - Same approach, same `Fixes:` tag.
-  - Reproduces the Orange Pi Zero 3 failure with BMCR and
-    EMAC_BASIC_CTL1 readings.
-  - Tested over 5 warm reboots and a cold boot.
-  - Paolo Abeni forwarded an AI review with Medium concerns (100 ms
-    timeout, comment placement). No v2 was posted. This mainline commit
-    supersedes it.
-- **4.4 Record:** The review bot raised three points on v6:
-  - H3/H5 boards using an external PHY are still exposed through the
-    mux-switch reset.
-  - The 100 ms timeout may be tight right after the PHY resumes.
-  - A failed reopen after an MTU change can double-free DMA rings in the
-    stmmac core.
 
-  The double free is a core bug that already existed. It was unreachable
-on sun8i only because this reset never failed. Other stmmac variants
-whose DMA reset can time out (dwmac1000, dwmac4) are already exposed to
-it.
-- **4.5 Record:** No stable-specific discussion found. No regression
-  reports since the commit was merged; the only later hits are the net
-  pull for 7.4.
+**Step 4.1.** Record: `b4 dig -a` found two submissions:
+- **Johan Jonker's v1 (2026-08-23), plus v2 and v3:** same diff, never
+  applied.
+- **Cristian's [PATCH 1/2] (2026-10-01):** applied on 2026-10-16 as
+  5c0cdbee4fa4a (drm-next-2026-10-21, v7.4 merge window).
 
-## Phase 5: Code semantics
-- **5.1 Record:** `sun8i_dwmac_dma_reset`, `sun8i_dwmac_reset`,
-  `mdio_mux_syscon_switch_fn`, `sun8i_dwmac_probe`.
-- **5.2 Record:** `.reset` reaches `stmmac_reset()` (hwif.c:100), called
-  from `stmmac_init_dma_engine()` (stmmac_main.c:3286), which is called
-  from `stmmac_hw_setup()`. That in turn runs from `__stmmac_open()`
-  (open, MTU change, XDP) and `stmmac_resume()`.
-- **5.3 Record:** In this tree, `phylink_prepare_resume()` runs before
-  `stmmac_hw_setup()` in both `__stmmac_open()` and `stmmac_resume()`,
-  and stmmac sets `mac_requires_rxc` (stmmac_main.c:1387).
-- **5.4 Record:** Reached on every boot or probe of the affected boards.
-  The warm-reboot case only needs a normal ifdown followed by a reboot.
-- **5.5 Record:** Other stmmac variants already do their soft reset
-  inside this callback, not at probe.
+There were no objections to the change itself. The only friction was
+over credit between the two submitters.
 
-## Phase 6: This tree
-- **6.1 Record:** The tree is v7.3.6. The probe-time reset is present at
-  lines 1220–1223. `sun50i-h618-orangepi-zero3.dts` is present, and
-  `sun50i-h616.dtsi` gives emac0 the `allwinner,sun50i-a64-emac`
-  fallback (no internal PHY), so it takes the reset path being removed.
-- **6.2 Record:** `git apply --check` is clean (offset −4).
-- **6.3 Record:** No equivalent fix is in this tree.
+**Step 4.2.** Record: the right people were involved. Heiko Stübner
+(Rockchip maintainer), Maxime, Luca and the dri-devel and linux-rockchip
+lists were all on Cc.
+
+**Step 4.3.** Record: the bug was reported by the Sashiko AI review
+(Closes: lore 20260731175016.C5D591F00AC4@smtp.kernel.org, cited in the
+rejected core-fix patch). That patch describes a kernel panic during
+probe for rk3066_hdmi. Maxime's reply: "it's now *required* that bridges
+use devm_drm_bridge_alloc() … So I don't think we should merge this
+patch". Luca's reply: "rk3066_hdmi is actually still using kzalloc, it
+should be fixed to use devm_drm_bridge_alloc()".
+
+**Step 4.4.** Record: patch 2/2 (lontium-lt8713sx, a redundant funcs
+assignment) is an unrelated cleanup and is not needed.
+
+**Step 4.5.** Record: I did not search lore/stable for a stable request
+(UNVERIFIED). Nothing in the threads I read mentions stable.
+
+## Phase 5: Semantic analysis
+
+**Step 5.1.** Record: the modified functions are `rk3066_hdmi_bind()`
+and `rk3066_hdmi_register()`.
+
+**Steps 5.2–5.4.** Record: the call chain is: platform probe →
+`component_add()` → rockchip DRM master bind → `rk3066_hdmi_bind()` →
+`rk3066_hdmi_register()` → `devm_drm_bridge_add()` → `drm_bridge_add()`.
+This runs on every boot of an RK3066 board with HDMI enabled
+(`rockchip,rk3066-hdmi` in rk3066a.dtsi:138). Userspace does not trigger
+it; boot does, every time.
+
+**Step 5.5.** Record: per the upstream discussion, the i.MX8 LDB drivers
+that were also suspected turned out to be already converted. rk3066_hdmi
+was the only remaining case.
+
+## Phase 6: Local tree
+
+**Step 6.1.** Record: the tree is v7.3.6. The buggy allocation is
+present (rk3066_hdmi.c, `rk3066_hdmi_bind`), and so is the
+`list_del_init` path that crashes (drm_bridge.c:458-459).
+
+**Step 6.2.** Record: the patch applies cleanly; the index blob
+f28d6a883e099 matches.
+
+**Step 6.3.** Record: the alternative core workaround was rejected and
+is not in this tree.
 
 ## Phase 7: Subsystem
-- **7.1 Record:** Ethernet driver for Allwinner SoCs
-  (`drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c`). It is used on
-  many popular SBCs (Orange Pi, Pine64, BigTreeTech and others).
-- **7.2 Record:** stmmac is actively developed. The sun8i glue code
-  changes rarely.
+
+**Step 7.1.** Record: DRM / Rockchip display driver. PERIPHERAL: only
+RK3066 (32-bit ARM) boards are affected.
+
+**Step 7.2.** Record: the subsystem is actively developed; the bridge
+core gained lifetime rework in the 6.16–6.19 cycles.
 
 ## Phase 8: Impact and risk
-- **8.1 Record:** Allwinner boards using dwmac-sun8i, mainly those with
-  an external PHY.
-- **8.2 Record:** Triggered by a warm reboot after ifdown on boards with
-  no PHY reset line, or a PHY that is not clocking at probe time.
-  Deterministic on the affected boards.
-- **8.3 Record:** No Ethernet until the next cold boot. Severity HIGH
-  for those users.
-- **8.4 Record:** Benefit is high. Risk is low to medium: the reset now
-  runs on every open and resume, and a timeout there now fails hardware
-  setup. It has been in mainline since v7.4-rc1 with no follow-up fixes
-  or reverts.
+
+**Step 8.1.** Record: users of RK3066 SoCs with HDMI, such as
+MK808-class boards. Johan Jonker and Hüseyin BIYIK are among them, which
+is why they submitted it.
+
+**Step 8.2.** Record: it triggers deterministically on every HDMI bind
+at boot. No race and no special setup are needed.
+
+**Step 8.3.** Record: a NULL pointer oops in probe/bind on default
+configs, preceded by a refcount use-after-free WARN. Severity is
+CRITICAL for affected hardware: the display stack (and possibly the
+boot) breaks.
+
+**Step 8.4.** Record: high benefit for affected users at very low risk.
+It is an 8-line change using the standard API that all other bridge
+drivers already use.
 
 ## Phase 9: Synthesis
-- **For:**
-  - Documented failure on existing hardware.
-  - Small, single file, clean apply.
-  - Tested by Maxime on H2+ and, for the identical approach, by Pedro on
-    H618.
-  - Reviewed by the stmmac reviewer.
-  - The author meant it as a fix (`Fixes:` was in the posting).
-  - The prerequisite 06232cb44bc8e is present.
-  - No regressions reported.
-- **Against:**
-  - It went in through net-next and the `Fixes:` tag was dropped when it
-    was applied.
-  - It changes when the reset happens, and makes the already-broken core
-    error path after a failed MTU-change reopen reachable on sun8i.
-  - The H3/H5 mux-switch reset path is still exposed.
-- **9.2 stable rules:**
-  1. Obviously correct and tested: PASS.
-  2. Fixes a real bug: PASS.
-  3. Important: PASS (lost network interface).
-  4. Small: PASS.
-  5. No new feature or API: PASS.
-  6. Applies to this tree: PASS.
-- **9.3 Record:** It works like a hardware-sequencing workaround; no
-  formal exception category applies.
+
+**Step 9.1.**
+
+*For backporting:*
+- A deterministic NULL dereference on every bind in this tree, caused by
+  17805a15d175, which v7.3.6 contains.
+- The DRM maintainers explicitly picked this conversion as the fix and
+  rejected a core workaround.
+- Tiny diff, applies cleanly, the same change was written independently
+  twice, and it has a maintainer Ack plus a review.
+
+*Against:*
+- It is described as a cleanup with "no functional impact" and has no
+  Fixes: tag.
+- The hardware population is niche.
+
+*Unresolved:*
+- No hardware test log of the oops on 7.3 was found. The crash mechanism
+  is confirmed by reading the code here (list.h:417-419, 239-243;
+  drm_bridge.c:445-460) and by the upstream author's own description.
+
+**Step 9.2.**
+
+| # | Criterion | Result | Evidence |
+|---|---|---|---|
+| 1 | Obviously correct and tested | PASS | Standard pattern; Ack and
+review; in mainline since v7.4-rc1 |
+| 2 | Fixes a real bug | PASS | NULL deref in `drm_bridge_add()` on this
+tree |
+| 3 | Important issue | PASS | Kernel oops at probe/bind |
+| 4 | Small and contained | PASS | +4/-4, one file |
+| 5 | No new features or APIs | PASS | |
+| 6 | Applies to the local tree | PASS | `git apply --check` succeeds |
+
+**Step 9.3.** Record: no exception category applies. It is a plain bug
+fix.
+
+**Step 9.4.** Decision: YES. The commit message understates it, but in
+any tree with 17805a15d175 this conversion is what stops the RK3066 HDMI
+driver from oopsing at bind.
 
 ## Verification
-- [Phase 1] Read the commit in ~/linux (fee9c17671b6f); confirmed the v6
-  posting carried a `Fixes:` tag that the applied commit lacks.
-- [Phase 2] Read the 7.3.6 code: the probe `else` reset is at lines
-  1220–1223, and `sun8i_dwmac_dma_reset()` returns 0 unconditionally.
-- [Phase 3] `git blame`: 9f93ac8d4085 (v4.13) and 634db83b82658. `git
-  merge-base --is-ancestor 06232cb44bc8e HEAD`: present. `git describe
-  --contains fee9c17671b6f`: v7.4-rc1. No later commits to this file in
-  mainline or next-20261127 that fix or revert it.
-- [Phase 4] `b4 dig -a`: v1–v6. Read the v5 and v6 threads (Maxime's
-  tags and his request to move the core fixes to net, the review-bot
-  findings). Read Pedro Santos's 2026-08-22 patch and Paolo's reply via
-  lei. A lore search found no regression reports since October.
-- [Phase 5] Confirmed the call chain `stmmac_reset()` →
-  `stmmac_init_dma_engine()` → `stmmac_hw_setup()` from
-  `__stmmac_open()` and `stmmac_resume()`, with
-  `phylink_prepare_resume()` before it in both.
-- [Phase 6] `git apply --check` is clean. Confirmed the Orange Pi Zero 3
-  device tree is present and its emac0 uses the a64 fallback (no
-  internal PHY).
-- UNVERIFIED: not compile-tested (a clean apply using only symbols
-  already in the file). Not tested on hardware. Whether 100 ms is enough
-  for every PHY right after it resumes is unknown; the testers above saw
-  no problem.
+- [Phase 1] Parsed the tags: Acked-by Ripard, Reviewed-by Ceresoli,
+  Link. No Fixes:, Reported-by: or Cc: stable.
+- [Phase 2] Read `drm_bridge_add()` in this tree (drm_bridge.c:445-472).
+  The DRM_WARN fires on NULL `container`; `drm_bridge_get()` then runs
+  `kref_get` on a refcount of 0; `list_del_init` runs on a list that is
+  not empty because its `next` is NULL.
+- [Phase 2] Read include/linux/list.h: `list_empty()` compares `next`
+  against the head (line 419); `__list_del()` writes through `next` and
+  `prev` (lines 239-243); with DEBUG_LIST off there is no NULL check
+  before the dereference. This confirms the oops.
+- [Phase 2] Read refcount.h:281-292: an add on 0 fires
+  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`.
+- [Phase 3] `git merge-base --is-ancestor`: 17805a15d1751 and
+  30d1b37d4c022 are in v7.3.6; 5c0cdbee4fa4a (the upstream fix) is not.
+- [Phase 3] `git describe --contains`: 57d6811e8a6d1 is in drm-
+  next-2025-05-28, 17805a15d1751 in drm-next-2025-12-03, and
+  5c0cdbee4fa4a in drm-next-2026-10-21.
+- [Phase 3] `git show 17805a15d1751`: its message confirms it needs
+  INIT_LIST_HEAD-initialized bridges and added `list_del_init` to
+  `drm_bridge_add()`.
+- [Phase 4] `b4 dig -a`: two submission lines, Johan Jonker v1 (plus v2
+  and v3 on lore) and Cristian's 1/2 (applied).
+- [Phase 4] Read the mbox threads: Maxime's Ack, Luca's R-b and
+  "Applied" with sha 5c0cdbee4fa4a, the credit dispute, and no technical
+  objections.
+- [Phase 4] Read the 743283af thread: the core-fix patch describes the
+  panic and names rk3066_hdmi; Maxime and Luca rejected it in favour of
+  converting rk3066_hdmi.
+- [Phase 5] Read `rk3066_hdmi_bind()`, `rk3066_hdmi_register()` and
+  `rk3066_hdmi_unbind()` locally; the component bind path reaches
+  `devm_drm_bridge_add()`. The DT node exists in rk3066a.dtsi:138.
+- [Phase 6] `git apply --check` of 5c0cdbee4fa4a on v7.3.6 succeeds;
+  `devm_drm_bridge_alloc` is defined at include/drm/drm_bridge.h:1214.
+- UNVERIFIED: no actual boot log from RK3066 hardware on 7.3 was found.
+  The crash is established from code reading plus the upstream author's
+  description.
+- UNVERIFIED: I did not search the stable list for prior requests about
+  this commit.
 
 **YES**
 
- .../net/ethernet/stmicro/stmmac/dwmac-sun8i.c | 53 +++++++++----------
- 1 file changed, 26 insertions(+), 27 deletions(-)
+ drivers/gpu/drm/rockchip/rk3066_hdmi.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-index 48c52eb962335..9598c386bb216 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
-@@ -269,11 +269,33 @@ static const struct emac_variant emac_variant_h6 = {
- #define SYSCON_ETCS_EXT_GMII	0x1
- #define SYSCON_ETCS_INT_GMII	0x2
+diff --git a/drivers/gpu/drm/rockchip/rk3066_hdmi.c b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
+index f28d6a883e099..39c65ee07caac 100644
+--- a/drivers/gpu/drm/rockchip/rk3066_hdmi.c
++++ b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
+@@ -703,7 +703,6 @@ rk3066_hdmi_register(struct drm_device *drm, struct rk3066_hdmi *hdmi)
+ 			 DRM_MODE_ENCODER_TMDS, NULL);
  
-+static int sun8i_dwmac_reset(void __iomem *ioaddr)
-+{
-+	u32 v;
-+
-+	v = readl(ioaddr + EMAC_BASIC_CTL1);
-+	writel(v | 0x01, ioaddr + EMAC_BASIC_CTL1);
-+
-+	/* The timeout was previously set to 10ms, but some board (OrangePI0)
-+	 * need more if no cable plugged. 100ms seems OK
-+	 */
-+	return readl_poll_timeout(ioaddr + EMAC_BASIC_CTL1, v,
-+				  !(v & 0x01), 100, 100000);
-+}
-+
- /* sun8i_dwmac_dma_reset() - reset the EMAC
-  * Called from stmmac via stmmac_dma_ops->reset
-  */
- static int sun8i_dwmac_dma_reset(void __iomem *ioaddr)
- {
-+	int ret;
-+
-+	writel(0, ioaddr + EMAC_INT_EN);
-+
-+	/* The PHY receive clock must be running for the reset to complete. */
-+	ret = sun8i_dwmac_reset(ioaddr);
-+
-+	/* Leave DMA and interrupts disabled even if the reset timed out. */
- 	writel(0, ioaddr + EMAC_RX_CTL1);
- 	writel(0, ioaddr + EMAC_TX_CTL1);
- 	writel(0, ioaddr + EMAC_RX_FRM_FLT);
-@@ -281,7 +303,7 @@ static int sun8i_dwmac_dma_reset(void __iomem *ioaddr)
- 	writel(0, ioaddr + EMAC_TX_DESC_LIST);
- 	writel(0, ioaddr + EMAC_INT_EN);
- 	writel(0x1FFFFFF, ioaddr + EMAC_INT_STA);
--	return 0;
-+	return ret;
- }
+ 	hdmi->bridge.driver_private = hdmi;
+-	hdmi->bridge.funcs = &rk3066_hdmi_bridge_funcs;
+ 	hdmi->bridge.ops = DRM_BRIDGE_OP_DETECT |
+ 			   DRM_BRIDGE_OP_EDID |
+ 			   DRM_BRIDGE_OP_HDMI |
+@@ -747,9 +746,10 @@ static int rk3066_hdmi_bind(struct device *dev, struct device *master,
+ 	int irq;
+ 	int ret;
  
- /* sun8i_dwmac_dma_init() - initialize the EMAC
-@@ -738,27 +760,6 @@ static void sun8i_dwmac_flow_ctrl(struct mac_device_info *hw,
- 	writel(v, ioaddr + EMAC_TX_FLOW_CTL);
- }
+-	hdmi = devm_kzalloc(dev, sizeof(*hdmi), GFP_KERNEL);
+-	if (!hdmi)
+-		return -ENOMEM;
++	hdmi = devm_drm_bridge_alloc(dev, struct rk3066_hdmi, bridge,
++				     &rk3066_hdmi_bridge_funcs);
++	if (IS_ERR(hdmi))
++		return PTR_ERR(hdmi);
  
--static int sun8i_dwmac_reset(struct stmmac_priv *priv)
--{
--	u32 v;
--	int err;
--
--	v = readl(priv->ioaddr + EMAC_BASIC_CTL1);
--	writel(v | 0x01, priv->ioaddr + EMAC_BASIC_CTL1);
--
--	/* The timeout was previously set to 10ms, but some board (OrangePI0)
--	 * need more if no cable plugged. 100ms seems OK
--	 */
--	err = readl_poll_timeout(priv->ioaddr + EMAC_BASIC_CTL1, v,
--				 !(v & 0x01), 100, 100000);
--
--	if (err) {
--		dev_err(priv->device, "EMAC reset timeout\n");
--		return err;
--	}
--	return 0;
--}
--
- /* Search in mdio-mux node for internal PHY node and get its clk/reset */
- static int get_ephy_nodes(struct stmmac_priv *priv)
- {
-@@ -895,7 +896,9 @@ static int mdio_mux_syscon_switch_fn(int current_child, int desired_child,
- 		/* After changing syscon value, the MAC need reset or it will
- 		 * use the last value (and so the last PHY set).
- 		 */
--		ret = sun8i_dwmac_reset(priv);
-+		ret = sun8i_dwmac_reset(priv->ioaddr);
-+		if (ret)
-+			dev_err(priv->device, "EMAC reset timeout\n");
- 	}
- 	return ret;
- }
-@@ -1217,10 +1220,6 @@ static int sun8i_dwmac_probe(struct platform_device *pdev)
- 			dev_err(&pdev->dev, "Failed to register mux\n");
- 			goto dwmac_mux;
- 		}
--	} else {
--		ret = sun8i_dwmac_reset(priv);
--		if (ret)
--			goto dwmac_remove;
- 	}
- 
- 	pm_runtime_put(&pdev->dev);
+ 	hdmi->dev = dev;
+ 	hdmi->drm_dev = drm;
 -- 
 2.53.0
 
