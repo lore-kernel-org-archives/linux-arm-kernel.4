@@ -2,62 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63533606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D263860A3831
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RDNmCSxM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O5WFaULB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N+n0+WJY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=; b=RDNmCSxMhn/wNL
-	alRPeVS8VAVERhUilFxsCCIgHrvZ0kR6cQ8th0RYil/wsC3svWTKwLp8qyBUw8zGDQt703siDbRC/
-	I06ppsV3yqxZlwVyELUIA3G6y7dJoZbdR7ExETlPE9mv4qKVV57QmfBG/mb6b+P6sqfQCc91VATSv
-	8nBvsI6rN2xUHZunWG8hi5sgRxu0JfCtHgiSTq9OBbU/eYgZFaDKW0Z53Szk8L890DPmAte60ATKp
-	k3yCpwh5UwZ6qqOcjQYCpTs4jNv53n6uGe9CqibCAoVDQpf8I6fSSiSlsTUYyx1tEzrQJriWVUyS6
-	FIqCSHLuObPehF2Xw7Pw==;
+	List-Owner; bh=BF8qNayPED9iKxuNQKiRR0tquHwDy64J1ydwos3+rb4=; b=O5WFaULBIMqvXM
+	cHd5FSiyxEOJ5DScE5sY3nPINKOpgM87fIJueRsyyhghvGYNKW/9zD8K2gy/oNlhg4kjgIZ8kiKHn
+	q18RtTQyzBvhQAwkX5itdXo76GAHvuV9yvjRvhU1rA6/V8V3Bwy9I5E/sVQ17oe+VhDRaanbnNS49
+	CUQDB7yfopTrbSttfbK02YeQoFGnAi7IqbqW0mZI79jznw2Dn6HqVJfZVvqogSeFrHJDD2sMYEp0q
+	9McgxIQHcrHYwIdVVL60SCufxVB/snyykSeebbGh5+Gc2eYYr1FvB/2VyvZT9VTfq/rRku6lZetSS
+	BFCd7PVOmCuKUC9itQrw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxh-00000008dkm-2ZE9;
-	Mon, 21 Dec 2026 17:14:13 +0000
+	id 1xfgyE-00000008e2S-08vj;
+	Mon, 21 Dec 2026 17:14:46 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxe-00000008diy-2q3v;
-	Mon, 21 Dec 2026 17:14:12 +0000
+	id 1xfgyC-00000008e1Z-2wOt
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:14:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 02425447F7;
-	Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AB11F000E4;
-	Mon, 21 Dec 2026 17:14:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7419940129;
+	Mon, 21 Dec 2026 17:14:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751BC1F000E4;
+	Mon, 21 Dec 2026 17:14:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873249;
-	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
+	s=k20260515; t=1797873284;
+	bh=BF8qNayPED9iKxuNQKiRR0tquHwDy64J1ydwos3+rb4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EDRG5mpTUsdZTeAS0got5xoCwn5VOW9Qbmtjyg/RlxxTB7KZ8r5eayurP4aVQ1vTD
-	 YzcKxtkdeaB7ekr0KjXLrwW0TW9J8bIRdRYqeFaHWZrbHjTfCwOujeHgDzRZ8bPKrS
-	 dMsN3BKIBL7RvMIr+CyY5dTjIo0mK0PcgWOFK/FJLmXUQ48VWMRUD+4G62gXSLJNpC
-	 8AbNvVVxsB4c6YJEXObIiONghTlYEpW4pHhf7NbLly1b0Eyql5pBJNIMC1+E1YWr2I
-	 S7PxAwK7rSOfHRIU4QtfEQPzkHh9b6uNdYNxK7TpZCwNqmBC69BgnGZcERh6NVXCUm
-	 pC+5tx7Yd0/Ww==
+	b=N+n0+WJYVPtyfxMpIyvTxp2PDH3hIF8THugUnEVReypThroRW5INMKLVKinYdE45o
+	 TaPASjW5EvyS3ruCG1cNrFxyd3O8AExC8TcR1JE8T17VztRIPLGP8FxEMy6x8Y72aI
+	 JG45fB1CgTqUZ7Gfboh8n1FohbhUFf8oE4mUCGs+dUIK6MHSqMOj9AqU5rJ13MUMcJ
+	 c1UDsCn3YVUAt9cyKAv9wHrYCIWY65e6WyCxG+ay54ZimBHxZecGqkN3/bBh1RyI44
+	 oJ6E+tHwKSA5WJbI14og4IIju4JMe0WUKgkS5JJbMeUkAVvSMLQeZtKJCIkQkUEy6D
+	 T1tDsKuyAEcFQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Igor Velkov <iav@iav.lv>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+Cc: Randy Dunlap <rdunlap@infradead.org>,
+	Jonathan Corbet <corbet@lwn.net>,
 	Sasha Levin <sashal@kernel.org>,
-	tglx@linutronix.de,
-	maz@kernel.org,
-	khilman@baylibre.com,
-	linux-kernel@vger.kernel.org,
+	michal.simek@xilinx.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH AUTOSEL 7.3-6.1] irqchip/meson-gpio: Allow the GPIO interrupts to wake the system
-Date: Mon, 21 Dec 2026 11:49:04 -0500
-Message-ID: <20261221171316.1184659-29-sashal@kernel.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] firmware: zynqmp: use literal blocks for commands
+Date: Mon, 21 Dec 2026 11:49:22 -0500
+Message-ID: <20261221171316.1184659-47-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,6 +63,7 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,336 +83,377 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
+From: Randy Dunlap <rdunlap@infradead.org>
 
-[ Upstream commit 5b6e2a46b80ddbc93e72eb4f01519b0c8c3e0ef0 ]
+[ Upstream commit 227c6bd8d3639f10375f557e611d56183e2e46b6 ]
 
-meson_gpio_irq_chip has neither .irq_set_wake nor IRQCHIP_SKIP_SET_WAKE,
-so enable_irq_wake() fails with -ENXIO for every interrupt routed through
-it, and such an interrupt never gets IRQD_WAKEUP_STATE.
+Use literal blocks for 'cat' and 'echo' commands to separate them from
+the surrounding text. Otherwise the lines run together, without any
+clear break before or after the commands.
 
-That matters for suspend-to-idle. suspend_device_irqs() keeps only the
-wakeup interrupts enabled; the rest are suspended and masked by the flow
-handler when they first fire. A GPIO interrupt that fires during s2idle
-therefore brings a CPU out of idle once, gets masked, and the system
-sleeps on. For mem the firmware chooses the wakeup sources, and this
-flag changes nothing there.
-
-Set IRQCHIP_SKIP_SET_WAKE, like the other hierarchical irqchips with a
-GIC parent. The GIC sets the same flag, so irq_chip_set_wake_parent()
-would end there anyway.
-
-Tested on ODROID-HC4 with the PCF8563 alarm interrupt routed through this
-controller: with the flag the alarm wakes the board from s2idle 4/4, and
-/sys/power/pm_wakeup_irq names it; without the flag the board stayed in
-s2idle past the alarm until a power cycle (0/5).
-
-Signed-off-by: Igor Velkov <iav@iav.lv>
-Signed-off-by: Thomas Gleixner <tglx@kernel.org>
-Assisted-by: LLM
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv
+Signed-off-by: Randy Dunlap <rdunlap@infradead.org>
+Signed-off-by: Jonathan Corbet <corbet@lwn.net>
+Message-ID: <20260914060615.1398531-1-rdunlap@infradead.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I recommend backporting this to 7.3.6. It's a one-line flag change that
-lets Amlogic GPIO interrupts wake the board from suspend-to-idle, and it
-applies cleanly. I couldn't delete my scratch directory `/tmp/meson-
-wake-lei` (two small lore mbox files); a safety check blocked the `rm
--r`, so you can remove it yourself.
+I recommend backporting `227c6bd8d3639` to the checked-out **v7.3.6**
+tree under the documentation-fix exception. I rendered the affected ABI
+entries with this tree’s Sphinx extension. Before the patch, all 20
+examples ran into prose. Afterward, all 26 command lines appeared
+verbatim in 20 literal blocks, and all 10 expected results appeared in
+separate paragraphs. The patch applies cleanly.
 
-## Phase 1: Commit message
+### Phase 1 — Commit message
 
-**Step 1.1:** Subsystem `irqchip/meson-gpio`. Verb: "Allow". It reads
-like a feature, but the body describes a broken behaviour: wakeup does
-not work.
-Record: [irqchip/meson-gpio] [allow] [let interrupts behind the Amlogic
-GPIO interrupt controller work as wakeup sources]
+| Step | Record: |
+|---|---|
+| 1.1 | **`firmware: zynqmp` · `use`**. Mark the existing `cat` and
+`echo` examples as literal blocks. |
+| 1.2 | `Signed-off-by: Randy Dunlap <rdunlap@infradead.org>`, `Signed-
+off-by: Jonathan Corbet <corbet@lwn.net>`, `Message-ID:
+<20260914060615.1398531-1-rdunlap@infradead.org>`. These are all the
+commit trailers. |
+| 1.3 | The author describes a rendering defect. Command lines lack a
+visible break from the instructions before them and the expected results
+after them. The message names no affected version and reports no
+firmware failure. |
+| 1.4 | The stated intent accounts for the whole diff. It fixes
+documentation output directly. |
 
-**Step 1.2:** Tags:
-- Signed-off-by: Igor Velkov (author), Thomas Gleixner (irqchip
-  maintainer, through tip `irq/drivers`)
-- Reviewed-by: Neil Armstrong (Amlogic platform maintainer)
-- Assisted-by: LLM
-- Link: the v2 posting on patch.msgid.link
-- No Fixes:, Cc: stable, Reported-by: or Tested-by: in the commit itself
-  (expected for this review).
-- On lore there is also a Tested-by from Shigeaki Asai on a second
-  board, posted after the commit was applied.
+### Phase 2 — Diff
 
-Record: maintainer sign-off plus platform-maintainer review. A second
-tester exists on the list.
+| Step | Record: |
+|---|---|
+| 2.1 | One ABI documentation file, **50 insertions and 20 deletions**.
+The two affected entries are `feature_config_id` and
+`feature_config_value`. No function changes. [Local ABI
+file](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-driver-
+firmware-zynqmp:117) |
+| 2.2 | The first entry separates eight examples for selecting and
+reading four configuration IDs. The second separates twelve examples for
+setting and checking over-temperature and external-watchdog values. Each
+instruction gains `::` and a blank line before its command. Each
+readback gains a blank line before its expected result. |
+| 2.3 | ReStructuredText paragraph parsing caused the defect. The local
+HTML build placed commands inside ordinary paragraphs before the patch
+and in `<pre>` blocks afterward. |
+| 2.4 | The rendered command text and ordering match all 26 source
+command lines after the fix. The change is confined to markup, so
+regression exposure is limited to documentation rendering. |
 
-**Step 1.3:** The chip has neither `.irq_set_wake` nor
-`IRQCHIP_SKIP_SET_WAKE`. So `enable_irq_wake()` returns -ENXIO for every
-interrupt routed through it, and `IRQD_WAKEUP_STATE` is never set.
-- During s2idle, `suspend_device_irqs()` therefore suspends these
-  interrupts.
-- When one fires, the flow handler masks it and the system stays asleep.
-- Test result: without the patch the board stayed in s2idle until a
-  power cycle (0/5). With it, the board woke 4/4.
-- The commit states mem suspend is unaffected, because the firmware
-  picks the wakeup sources there.
+### Phase 3 — Git history
 
-Record: the bug is that wakeup-enabled interrupts cannot wake the system
-from s2idle, so the device needs a power cycle. The root cause is a
-missing flag on the irq_chip, present since the driver was added.
+| Step | Record: |
+|---|---|
+| 3.1 | Blame attributes both example sections to Ronak Jain’s
+`de8512339520a`, *firmware: zynqmp: Add documentation for runtime
+feature config*. It first appeared in v5.18. Both entries also declare
+`KernelVersion: 5.18`. |
+| 3.2 | There is no `Fixes:` trailer to follow. Independently, ancestry
+checks placed the introducing commit in v5.18 and local `HEAD`, and
+outside v5.17. |
+| 3.3 | File history shows no intervening change from `de8512339520a` to
+local `HEAD`. The earlier `002a9c2f99c77` corrected ReST syntax
+elsewhere in the file before these entries existed. |
+| 3.4 | `MAINTAINERS` lists Randy Dunlap as a documentation reviewer and
+Jonathan Corbet as documentation maintainer. Dunlap’s path-limited
+history includes ABI rendering fixes such as `b056f21a38276` and
+`72f4d6fca699a`. |
+| 3.5 | The candidate references no prerequisite commit. Local `HEAD`
+contains the exact preimage blob, and the local renderer supports the
+markup. |
 
-**Step 1.4:** This is a bug fix dressed as "Allow". `enable_irq_wake()`
-always failing, and drivers' wakeup-source setup silently doing nothing,
-is broken behaviour, not a missing feature.
-Record: a hidden bug fix (broken wakeup / missing chip capability flag).
+### Phase 4 — Mailing list
 
-## Phase 2: Diff analysis
+| Step | Record: |
+|---|---|
+| 4.1 | `b4 dig` recovered the submission by author and subject after
+its patch-ID query failed. `-a` found only v1. Corbet questioned whether
+the unindented commands would render correctly, then confirmed that
+Sphinx handled them. Dunlap confirmed he had tested and inspected the
+output. The four-message thread contains no NAK or stable nomination.
+[Original thread](https://lore.kernel.org/all/20260914060615.1398531-1-
+rdunlap@infradead.org/T/) |
+| 4.2 | `b4 dig -w` listed Michal Simek, Ronak Jain, Greg Kroah-Hartman,
+Jonathan Corbet, Shuah Khan, and the `linux-kernel`, `linux-arm-kernel`,
+and `linux-doc` lists. Corbet’s reply provides direct review evidence.
+[Maintainer
+reply](https://lore.kernel.org/all/87ik469wd4.fsf@trenco.lwn.net/) |
+| 4.3 | The commit has no `Reported-by:` or bug-report link. The
+author’s report and the local render establish the symptom. The number
+of affected readers is unknown. |
+| 4.4 | The archive identifies a standalone `[PATCH]`. No companion
+patch appeared in the thread or revision results. |
+| 4.5 | **Unverified:** separate stable-list discussion. Direct archive
+searches returned HTTP 403, and the b4 search backend returned HTTP 404
+for both subject and symptom queries. This uncertainty carries no weight
+in the verdict. |
 
-**Step 2.1:** One file, `drivers/irqchip/irq-meson-gpio.c`, +1/-1. Only
-the `meson_gpio_irq_chip` static initializer changes.
-Record: a one-line, single-file surgical change.
+### Phase 5 — Code semantics
 
-**Step 2.2:** Before the change, `.flags = IRQCHIP_SET_TYPE_MASKED`.
-After it, `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`. The only
-effect is in `set_irq_wake_real()` (`kernel/irq/manage.c:838-850`): it
-now returns 0 early instead of -ENXIO.
-Record: `enable_irq_wake()`/`disable_irq_wake()` on these interrupts now
-succeed and set or clear `IRQD_WAKEUP_STATE`.
+| Step | Record: |
+|---|---|
+| 5.1 | No function is added or modified. Both changes are inside ABI
+`Description` fields. |
+| 5.2 | Runtime callers are inapplicable. The consumer is the admin
+guide’s `kernel-abi:: stable` directive. [Admin guide
+source](/home/sasha/linux-cve/Documentation/admin-guide/abi-
+stable.rst:15) |
+| 5.3 | The directive obtains ReST from `AbiParser.doc()` and passes it
+to Sphinx for parsing. The local render exercised that path. [Sphinx
+extension](/home/sasha/linux-cve/Documentation/sphinx/kernel_abi.py) |
+| 5.4 | Readers encounter the defect by viewing the generated ABI
+documentation. The sysfs attributes and their show/store handlers exist
+in the local firmware driver and are outside the diff. [Local
+driver](/home/sasha/linux-cve/drivers/firmware/xilinx/zynqmp.c:2075) |
+| 5.5 | Earlier entries in the same file already use literal blocks for
+`ggs0`, `pggs0`, `shutdown_scope`, and `health_status` commands.
+[Existing example](/home/sasha/linux-cve/Documentation/ABI/stable/sysfs-
+driver-firmware-zynqmp:15) |
 
-**Step 2.3:** This is a hardware-support/logic fix: a missing irqchip
-capability flag.
-- I checked `suspend_device_irq()` in `kernel/irq/pm.c`. When
-  `irqd_is_wakeup_set()` it sets `IRQD_WAKEUP_ARMED` and leaves the
-  interrupt enabled.
-- Otherwise it marks it `IRQS_SUSPENDED` and calls `__disable_irq()`.
-- So without the flag, no meson GPIO interrupt can ever be armed for
-  wakeup.
+### Phase 6 — Local applicability
 
-A related symptom: `irq_set_irq_wake(..., 0)` WARNs ("Unbalanced IRQ %d
-wake disable") when `wake_depth == 0`. Any driver that ignores the
-failed enable and then calls disable on resume would hit that WARN. I
-inferred this from the code and did not see it reported.
-Record: [missing chip flag] [wakeup arming impossible, so s2idle wake
-fails]
+| Step | Record: |
+|---|---|
+| 6.1 | `git describe HEAD` returned **`v7.3.6`**, commit
+`1a0388846138e`. Both affected entries are present, and the before-patch
+render reproduced the defect. |
+| 6.2 | **Clean apply.** Local `HEAD` and the candidate’s parent both
+have blob `c3fec3c835af3` for this file. `git apply --check --verbose`
+passed without adjustments. |
+| 6.3 | File history, the matching preimage, and the local HTML output
+establish that the checkout still has the original formatting. |
 
-**Step 2.4:** The fix is obviously correct.
-- About 40 irqchips in this tree set `IRQCHIP_SKIP_SET_WAKE`. That
-  includes hierarchical GIC children such as `irq-ls-extirq.c`, with
-  exactly `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`, and `irq-
-  mtk-sysirq.c`.
-- The GIC parent sets the same flag (`irq-gic.c:892/909`, `irq-
-  gic-v3.c:1521/1540`).
-- Regression risk is very low. The only behaviour change is that
-  interrupts the drivers or DT deliberately marked as wakeup now
-  actually stay armed, which is the documented intent.
+### Phase 7 — Subsystem
 
-Record: minimal and matches the established pattern. Very low regression
-risk.
+| Step | Record: |
+|---|---|
+| 7.1 | **Peripheral scope:** platform-specific firmware ABI
+documentation. The administrative interfaces described are specific to
+ZynqMP. |
+| 7.2 | Path-limited history shows ongoing work in
+`Documentation/ABI/stable`, including formatting corrections. This
+particular file has had no local history changes since the examples were
+added in 2022. |
 
-## Phase 3: Git history
+### Phase 8 — Impact and risk
 
-**Step 3.1:** `git blame` shows the whole `meson_gpio_irq_chip`
-initializer comes from 215f4cc0fb2086 (Jerome Brunet, 2017-09, the
-original driver, around v4.15). The missing flag has been there since
-the driver was added.
-Record: the bug dates from the driver's introduction (around v4.15) and
-is present in this tree.
+| Step | Record: |
+|---|---|
+| 8.1 | Affected users are readers consulting the ZynqMP feature-
+configuration examples. |
+| 8.2 | The trigger is deterministic. Building and viewing the
+documentation exposes the issue without hardware, privileges, or timing
+conditions. |
+| 8.3 | **Low severity.** Instructions, commands, and expected values
+visually run together. The verified failure is readability. |
+| 8.4 | **Modest benefit, very low risk.** The patch makes twenty
+operational examples readable, preserves every command, applies
+directly, and changes no executable file. |
 
-**Step 3.2:** No Fixes: tag. The effective origin is 215f4cc0fb2086,
-which is in this tree.
+### Phase 9 — Decision
 
-**Step 3.3:** Recent file history is SoC additions (A9, S6/S7, A4/A5,
-C3, T7), one register fix (e8d3dcdf9f576) and treewide conversions. None
-of them touch the flags line.
-Record: standalone, no prerequisites.
+| Step | Record: |
+|---|---|
+| 9.1 | **For:** reproduced reader-visible defect, verified correction,
+maintainer and author inspection, exact preimage, standalone patch.
+**Against:** low severity and a conventional diff exceeding the local
+rules’ nominal 100-line limit with context. **Unresolved:** separate
+stable-list discussion and readership count. |
+| 9.2 | **1. Correct and tested — PASS.** Author, maintainer, and local
+rendering checks agree. **2. Real user-visible bug — PASS.** The
+generated HTML demonstrates it. **3. Serious failure — FAIL.** Severity
+is low. **4. Small and contained — PASS on scope.** Two documentation
+entries, 20 instructions. The separate literal 100-line-with-context
+test **fails** at 134 hunk-body lines, including 64 unchanged lines.
+**5. No new feature or API — PASS.** **6. Applies to this tree — PASS.**
+[Local stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+kernel-rules.rst:10) |
+| 9.3 | **Documentation-fix exception.** The rendered difference
+provides a concrete reader benefit beyond source whitespace cleanup. |
+| 9.4 | The documentation exception, verified output, and clean
+application favor backporting to v7.3.6. The contextual line count is
+the only mechanical qualification. |
 
-**Step 3.4:** The author has no other commits in this area in the local
-tree. The patch was reviewed by the Amlogic maintainer (Neil Armstrong)
-and applied by the irqchip maintainer (Thomas Gleixner).
+### Verification
 
-**Step 3.5:** No dependencies. `IRQCHIP_SKIP_SET_WAKE` has existed for
-many years.
-
-## Phase 4: Mailing list
-
-**Step 4.1:** `b4 dig -a` found v1 (2026-10-08) and v2 (2026-10-10, the
-applied version, picked up by tip-bot2 into `irq/drivers` on
-2026-10-15). I read both threads through lei.
-- **v1 review:** Neil Armstrong said the code "sound[s] valid". He
-  questioned the test claim, because BL301 firmware picks the wake GPIOs
-  for mem suspend.
-- **Author's reply:** the test was s2idle, not mem. He explained the
-  genirq mechanism (interrupt suspended, then masked by the flow handler
-  on first fire, `pm_system_irq_wakeup()` never called). v2 reworded the
-  message accordingly and repeated the negative test 0/5.
-- **v2:** Neil gave Reviewed-by.
-- **Shigeaki Asai, 2026-10-19:** Tested-by on an ODROID-GO Ultra
-  (S922X). The RK818 RTC alarm woke the board from s2idle 4/4 and the
-  RK817 power key 3/3; neither woke it without the patch.
-- **sashiko-bot on v1:** suggested also adding
-  `IRQCHIP_MASK_ON_SUSPEND`. That concerns the existing handling of non-
-  wakeup interrupts, which this patch does not change. Nobody NAKed the
-  patch.
-
-Record: two revisions, the applied one is the latest. Maintainer review,
-two independent hardware tests on different boards, no objections.
-
-**Step 4.2:** Neil Armstrong (Amlogic) reviewed it and tglx applied it,
-so the right maintainers were involved.
-
-**Step 4.3:** No separate bug report. The reproduction is in the commit
-(HC4 0/5 vs 4/4) and in the GO Ultra test.
-
-**Step 4.4:** A single patch, not part of a series.
-
-**Step 4.5:** A lei search of the stable list by subject only returned
-unrelated release and review mails. There is no stable-specific
-discussion.
-
-## Phase 5: Code semantics
-
-**Step 5.1:** No function bodies change, only the `meson_gpio_irq_chip`
-flags.
-
-**Step 5.2:** The chip is used for every interrupt whose DT `interrupt-
-parent` is `&gpio_intc`. 36 Amlogic DT files do this (PHYs, PMICs, RTCs,
-keys, Wi-Fi and so on). Callers of `enable_irq_wake()` include
-`device_init_wakeup()`/`dev_pm_set_wake_irq()` users, gpio-keys, RTC
-drivers and PMIC drivers.
-
-**Step 5.3:** `set_irq_wake_real()` is the only consumer of the flag on
-this path.
-
-**Step 5.4:** The path is reachable from userspace: `echo freeze >
-/sys/power/state` (s2idle) with a device wakeup-enabled through sysfs or
-DT. The bug triggers on any s2idle attempt with such a device.
-
-**Step 5.5:** The same flag is used by many sibling GIC-child irqchips;
-meson-gpio was an outlier.
-
-## Phase 6: Local tree (v7.3.6)
-
-**Step 6.1:** `git describe` gives v7.3.6. The local file blob is
-`91a9c337fe6d9`, exactly the patch's pre-image index, and the buggy
-initializer is there unchanged.
-
-**Step 6.2:** `git apply --check` passes. It applies cleanly.
-
-**Step 6.3:** The flag is not set locally and no alternative fix exists.
-Upstream there are no follow-ups or reverts between 5b6e2a46b80dd and
-v7.4-rc5.
-
-## Phase 7: Subsystem
-
-**Step 7.1:** `drivers/irqchip`, the Amlogic GPIO interrupt controller.
-It is platform-specific but used by many Amlogic SBCs, TV boxes and
-handhelds (ODROID C4/HC4/N2/GO Ultra, Khadas, and others).
-
-**Step 7.2:** The driver is moderately active (new SoC IDs). The
-irq_chip definition itself has not changed since 2017.
-
-## Phase 8: Impact and risk
-
-**Step 8.1:** Users of Amlogic arm64/arm boards that use s2idle with a
-GPIO-routed wakeup source.
-
-**Step 8.2:** Triggered by entering s2idle with a wakeup-enabled device
-behind gpio_intc. It is deterministic, not a race. Root is needed to
-start the suspend.
-
-**Step 8.3:** The board does not wake from s2idle (RTC alarm, power key
-and the like are ignored) and needs a power cycle, according to the
-commit and the tester. That is effectively a hang, so HIGH severity for
-affected users. A possible "Unbalanced IRQ wake disable" WARN is a
-secondary, unverified effect.
-
-**Step 8.4:**
-- **Benefit:** medium to high for affected boards. Wake from s2idle
-  works only with this patch.
-- **Risk:** very low. One flag, the same as the GIC parent and dozens of
-  sibling chips. It only affects interrupts that are explicitly wakeup-
-  enabled, and it changes nothing for mem suspend.
-
-## Phase 9: Synthesis
-
-**Step 9.1:**
-- **For:** a real, reproducible bug (a board stuck in s2idle until power
-  cycle), verified on two different boards by two people. One line,
-  obviously correct, follows the established pattern, reviewed by the
-  platform maintainer and applied by the irqchip maintainer. The bug has
-  existed since about v4.15 and is present here, and the patch applies
-  cleanly.
-- **Against:** it can be read as enabling a capability, and it is
-  limited to one platform.
-- **Unresolved:** whether any in-tree driver hits the unbalanced wake-
-  disable WARN today. This does not affect the decision.
-
-**Step 9.2:**
-1. Obviously correct and tested: PASS (one flag; tested 4/4 vs 0/5 on
-   HC4, plus GO Ultra Tested-by)
-2. Fixes a real bug: PASS (s2idle wakeup silently broken)
-3. Important issue: PASS (system does not wake, needs power cycle; a
-   hang-equivalent for the user)
-4. Small and contained: PASS (+1/-1)
-5. No new features or APIs: PASS (no new API; it makes the existing
-   wakeup API work on this chip)
-6. Applies to the local tree: PASS (pre-image blob identical, `git apply
-   --check` clean)
-
-**Step 9.3:** Close to the hardware workaround/quirk category: a missing
-irqchip capability flag for existing hardware.
-
-**Step 9.4:** Backport it to 7.3.y.
-
-## Verification
-- [Phase 1] Read the commit through `git show 5b6e2a46b80dd` (upstream,
-  `git describe --contains` gives pm-7.4-rc1-2~10^2~15, so in 7.4-rc1).
-  Tags as listed above.
-- [Phase 2] Diff: one-line `.flags` change in `meson_gpio_irq_chip`.
-  `kernel/irq/manage.c:838-850` confirms the -ENXIO without the flag.
-  `irq_set_irq_wake()` read: WARN on unbalanced disable.
-- [Phase 2] `kernel/irq/pm.c` `suspend_device_irq()` read: only
-  `irqd_is_wakeup_set()` interrupts stay armed.
-- [Phase 2] grep: GIC (`irq-gic.c`, `irq-gic-v3.c`) and about 40
-  irqchips set `IRQCHIP_SKIP_SET_WAKE`; `irq-ls-extirq.c` uses the
-  identical flag combination.
-- [Phase 3] `git blame`: the initializer comes from 215f4cc0fb2086
-  (2017-09, original driver).
-- [Phase 3] `git log -- drivers/irqchip/irq-meson-gpio.c`: no
-  prerequisites, no conflicting changes. `git log
-  5b6e2a46b80dd..origin/master` on the file: no follow-ups or reverts up
-  to v7.4-rc5.
-- [Phase 4] `b4 dig -c 5b6e2a46b80dd -a`: v1 (2026-10-08), v2 applied
-  via tip `irq/drivers`.
-- [Phase 4] lei fetch of both threads: Neil's v1 concern answered, Neil
-  R-b on v2, Shigeaki Asai Tested-by on S922X, sashiko-bot's
-  MASK_ON_SUSPEND suggestion (concerns existing behaviour), no NAKs.
-- [Phase 4] lei search of the stable list by subject: only unrelated
-  release and review mails, no discussion of this patch.
-- [Phase 5] 36 Amlogic DT files use `interrupt-parent = <&gpio_intc>`.
-  The HC4 DT has the pcf8563 with `wakeup-source`.
-- [Phase 6] `git describe HEAD` = v7.3.6. Local blob `91a9c337fe6d9`
-  matches the patch pre-image. `git apply --check` is clean.
-- UNVERIFIED: whether a current in-tree driver on meson hits the
-  "Unbalanced IRQ wake disable" WARN; not used for the decision.
+- **Phase 1:** Read the original git commit and compared its subject,
+  body, and complete trailers with the supplied candidate.
+- **Phase 2:** Inspected the commit stat, both blobs, both diff regions,
+  and the contextual line count. `git diff --check` passed.
+- **Phase 3:** Ran targeted blame, file and author logs, `git show` on
+  the introducing commit, release-blob comparisons, and ancestry checks.
+  Checked the documentation roles in `MAINTAINERS`.
+- **Phase 4:** Ran `b4 dig` in default, revision, recipient, and mailbox
+  modes. Read all four archived messages. Direct web access failed; the
+  downloaded b4 mailbox supplied the thread. Separate stable-list
+  searches remained unverified.
+- **Phase 5:** Read the admin-guide directive, Sphinx extension, ABI
+  parser, nearby examples, and driver attribute definitions. Built
+  isolated before-and-after HTML pages with Sphinx 9.2.0 and the
+  checkout’s extension.
+- **Phase 6:** Verified the tag, Makefile version, `HEAD`, preimage
+  identity, path history, and clean patch application. The tracked ABI
+  file remained unchanged.
+- **Phase 7:** Checked recent history for both the individual ABI file
+  and its containing stable ABI directory.
+- **Phase 8:** Compared generated HTML elements. Command-containing
+  paragraphs fell from **20 to 0**, literal command blocks rose from **0
+  to 20**, and standalone expected-result paragraphs rose from **0 to
+  10**. All **26** rendered command lines matched the source in order.
+- **Phase 9:** Checked the local stable rules against the diff and
+  render results. The initial sandbox launch failed because `/tmp` had
+  exhausted its inodes. The local verification completed through
+  approved commands, and every command finished before this verdict.
 
 **YES**
 
- drivers/irqchip/irq-meson-gpio.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../ABI/stable/sysfs-driver-firmware-zynqmp   | 70 +++++++++++++------
+ 1 file changed, 50 insertions(+), 20 deletions(-)
 
-diff --git a/drivers/irqchip/irq-meson-gpio.c b/drivers/irqchip/irq-meson-gpio.c
-index 91a9c337fe6d9..e0329ef5e4a21 100644
---- a/drivers/irqchip/irq-meson-gpio.c
-+++ b/drivers/irqchip/irq-meson-gpio.c
-@@ -538,7 +538,7 @@ static struct irq_chip meson_gpio_irq_chip = {
- #ifdef CONFIG_SMP
- 	.irq_set_affinity	= irq_chip_set_affinity_parent,
- #endif
--	.flags			= IRQCHIP_SET_TYPE_MASKED,
-+	.flags			= IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE,
- };
+diff --git a/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp b/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp
+index c3fec3c835af3..214e9ed4564e5 100644
+--- a/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp
++++ b/Documentation/ABI/stable/sysfs-driver-firmware-zynqmp
+@@ -141,32 +141,44 @@ Description:
  
- static int meson_gpio_irq_domain_translate(struct irq_domain *domain,
+ 		Usage:
+ 
+-		Select over temperature config ID to enable/disable feature
++		Select over temperature config ID to enable/disable feature::
++
+ 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 
+-		Check over temperature config ID is selected or not
++		Check over temperature config ID is selected or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
++
+ 		The expected result is 1.
+ 
+-		Select over temperature config ID to configure OT limit
++		Select over temperature config ID to configure OT limit::
++
+ 		# echo 2 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 
+-		Check over temperature config ID is selected or not
++		Check over temperature config ID is selected or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
++
+ 		The expected result is 2.
+ 
+-		Select external watchdog config ID to enable/disable feature
++		Select external watchdog config ID to enable/disable feature::
++
+ 		# echo 3 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 
+-		Check external watchdog config ID is selected or not
++		Check external watchdog config ID is selected or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
++
+ 		The expected result is 3.
+ 
+-		Select external watchdog config ID to configure time interval
++		Select external watchdog config ID to configure time interval::
++
+ 		# echo 4 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 
+-		Check external watchdog config ID is selected or not
++		Check external watchdog config ID is selected or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
++
+ 		The expected result is 4.
+ 
+ Users:		Xilinx
+@@ -205,52 +217,70 @@ Description:
+ 
+ 		Usage:
+ 
+-		Enable over temperature feature
++		Enable over temperature feature::
++
+ 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
+ 
+-		Check whether the over temperature feature is enabled or not
++		Check whether the over temperature feature is enabled or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
++
+ 		The expected result is 1.
+ 
+-		Disable over temperature feature
++		Disable over temperature feature::
++
+ 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 		# echo 0 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
+ 
+-		Check whether the over temperature feature is disabled or not
++		Check whether the over temperature feature is disabled or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
++
+ 		The expected result is 0.
+ 
+-		Configure over temperature limit to 50 Degree Celsius
++		Configure over temperature limit to 50 Degree Celsius::
++
+ 		# echo 2 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 		# echo 50 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
+ 
+-		Check whether the over temperature limit is configured or not
++		Check whether the over temperature limit is configured or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
++
+ 		The expected result is 50.
+ 
+-		Enable external watchdog feature
++		Enable external watchdog feature::
++
+ 		# echo 3 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 		# echo 1 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
+ 
+-		Check whether the external watchdog feature is enabled or not
++		Check whether the external watchdog feature is enabled or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
++
+ 		The expected result is 1.
+ 
+-		Disable external watchdog feature
++		Disable external watchdog feature::
++
+ 		# echo 3 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 		# echo 0 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
+ 
+-		Check whether the external watchdog feature is disabled or not
++		Check whether the external watchdog feature is disabled or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
++
+ 		The expected result is 0.
+ 
+-		Configure external watchdog timer interval to 500ms
++		Configure external watchdog timer interval to 500ms::
++
+ 		# echo 4 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_id
+ 		# echo 500 > /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
+ 
+-		Check whether the external watchdog timer interval is configured or not
++		Check whether the external watchdog timer interval is configured or not::
++
+ 		# cat /sys/devices/platform/firmware\:zynqmp-firmware/feature_config_value
++
+ 		The expected result is 500.
+ 
+ Users:		Xilinx
 -- 
 2.53.0
 
