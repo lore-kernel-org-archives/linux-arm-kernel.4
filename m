@@ -2,63 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75126607B8D3
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E0A607C8B5
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:16:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NF0ESXzV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=baTCAthy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OOhfrsfz;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NzL/s+Kq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=; b=NF0ESXzVdSsB/r
-	1I2MSIP3EwZIovdMEvtRvuxCxZqEVdZ6gAsp4T1Yh9MJP/kmhjNzd2XsHjEyuvsD/N6s0EXxXECiV
-	SzWyeidg+QUYhxtTvLVBbq8iINdE8orYAplNjzT1N4XzpuRUTy09JQ+4HvhrCDXsKF8CH//dK0KWV
-	TUI4z2WdHbXpnnlpsko40VmskAkeMAUk4oUhjWvYDia8cTCh4K/yHC37YJl6yuSgk5L/wKXfCiOAA
-	s5ot2v4uIHQiyYJZU7MpF5INyshwFaFFtz8dgQY8nrRp3kjM6lGzqFbMJLPct1TfB1onqVyvCu1z6
-	PJu9W/vPzbdOWm4QjqkA==;
+	List-Owner; bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=; b=OOhfrsfz4gKgeV
+	e9XU7c/ro4+1xNJynrMZsQNWdiukuQM2N0G6JEH1DAp77w5xbQDK5la+LybFlmNwG3Ok/dQfw+wEb
+	6lfqF1TWSH0kL6Bjiz6PbeKjoahsCu9ypuLOGOFnWy8O8veuSG0v04FvQGr+pQ7/+vesdt+VLZFbQ
+	8/iGEHGH/9/ZPQBcQc898PY6Mq2zUCwXACOdNeVr4PComHENTXJBiyEWOLnz7F83Jo+0z0ZatqpzA
+	jPM+lrUWOl2+5RKSQq0YO8K+2ImoRWWmI/S9XRs4VsD0tSyahHcgEgx5rx+MYNHhU4EtpxRjVHJnw
+	sFkK9bk5fJ5b8qtwP2Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh05-00000008eb2-136j;
-	Mon, 21 Dec 2026 17:16:41 +0000
+	id 1xfh0E-00000008eei-1g8o;
+	Mon, 21 Dec 2026 17:16:50 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh04-00000008eaX-1GtY
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:16:40 +0000
+	id 1xfh08-00000008ecI-32PY;
+	Mon, 21 Dec 2026 17:16:44 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 981736217E;
-	Mon, 21 Dec 2026 17:16:39 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAEF71F000DB;
-	Mon, 21 Dec 2026 17:16:37 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1B42B62230;
+	Mon, 21 Dec 2026 17:16:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 411A91F008B5;
+	Mon, 21 Dec 2026 17:16:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873399;
-	bh=a5H6D56KG8YabjFqGVEkW5PfgT+5IZrt7WkSJPzuziU=;
+	s=k20260515; t=1797873403;
+	bh=ClSHGNUvhKT47IL6Mzy10MAeVc3tD+p0Ag1+oz2646E=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=baTCAthyeNJMB8m07Pq6186E9QfyYdvo/a2RV2dD3pH0XRMWUmJq228mNWyN2yGi7
-	 WinLOCNn7xOS0woaCWxIgNJAQsPgBvhuYkK1LqLLxR1cNwSHwUQz33e9DQhxH13u+Y
-	 5SEbjLcZcJSH2GrzrxBXXpP2klHx7/kFO5oKqMGS3BeMDgYU9ETCYJ8HkipAZAInzA
-	 lkrOwBbCJKDiao7BQlaw4EC5tez6J3RXyy5K4MX58FYHXCiUdnrLV1RknxzdnfDNze
-	 MfDSI6vOiSIvd2OcQRZ6vC5/Nnqwk1uThcmPLqHO6keGp2Ir6iCdnOqJuR/KLBbSSH
-	 dBPivFT9oYobA==
+	b=NzL/s+KqNaEE0e5t/KAlYQFq6u41kTg6YyadBAnFYvj3kAMF/ABTSSzXw9EPcs2rs
+	 p/MtyiSSLZbGQZbYv/wk0cqzQIXNQHaC3g3q5oFjemy7M+9aN8gxPxB2vc5A5Nc3M+
+	 v0SqDXmhdB3zJD/nxgFyWOUxcmLSqww0O6kzih679t2jdLG3FIPPW6wmeT5MxP+WV4
+	 8kMfeaOPRZ0mTpv6jPX52FVTJEQRkVC5uwHogSzCAkytEHrRM3bobdKizfH7CVmjUb
+	 SzPcQbuJcjRKdMmuSthXvSJ0sVYXtfWZ7sFs3nFaFVPxSoMwSjoiv2r+++ba+4nQbI
+	 KFbHaTczjPmFA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>,
-	Abel Vesa <abel.vesa@oss.qualcomm.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-	Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	catalin.marinas@arm.com,
-	will@kernel.org,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	alsa-devel@alsa-project.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] arm64: defconfig: Enable PMIC5 Gen3 ADC thermal monitor
-Date: Mon, 21 Dec 2026 11:50:24 -0500
-Message-ID: <20261221171316.1184659-109-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8195: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 11:50:26 -0500
+Message-ID: <20261221171316.1184659-111-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,316 +83,321 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit 897cf6d54f366885e190e75b3a221e7b3ae35065 ]
+[ Upstream commit 4169b6a5cdd350a6ad47525ec117eb887234b5f5 ]
 
-All Qualcomm Hamoa-based devices uses PMIC5 Gen3 ADC connected to
-thermistors for measuring temperature across the system.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-Enable the Qualcomm PMIC Gen3 ADC, and it's associated ADC_TM auxiliary,
-drivers to enable these use cases.
-
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Tested-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Signed-off-by: Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-Link: https://lore.kernel.org/r/20260905-hamoa-sys-therm-v2-3-1cb8c958c981@oss.qualcomm.com
-Signed-off-by: Bjorn Andersson <andersson@kernel.org>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `897cf6d54f36` to the checked-out v7.3.6 tree.** Its arm64
-defconfig builds the Qualcomm PMIC temperature-alarm driver but omits
-the Gen3 ADC that eight Hamoa alarm nodes now reference. When that
-provider is missing, the alarm probe returns `-EPROBE_DEFER` before
-registering its thermal zone or requesting its alarm interrupt. Enabling
-the ADC as a module corrects that regression. The companion thermal-
-monitor module also has consumers in this tree. [Hamoa alarm
-node](/home/sasha/linux-cve/arch/arm64/boot/dts/qcom/hamoa-
-pmics.dtsi:419) · [IIO provider lookup](/home/sasha/linux-
-cve/drivers/iio/inkern.c:158) · [Alarm probe](/home/sasha/linux-
-cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:788)
+**Backport commit `4169b6a5cdd3` to the checked-out Linux v7.3.6 tree.**
+On MT8195 Cherry boards, unbinding the audio front end, or failing probe
+after its DMA pool has been assigned, leaves `dev->dma_mem` set. The
+next probe of the same device returns `-EBUSY` before the driver can
+register the audio component. The one-line fix applies cleanly, and its
+managed helper is already present in v7.3.6. [MT8195
+probe](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+pcm.c:3066) · [Cherry board configuration](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:282) · [DMA
+assignment check](/home/sasha/linux-cve/kernel/dma/coherent.c:87)
 
 ### Phase 1 — Commit message
 
-- **1.1 Record:** `arm64: defconfig` · `Enable` · Build the Qualcomm
-  PMIC5 Gen3 ADC and its auxiliary thermal monitor as modules.
-- **1.2 Record:** `Reviewed-by` Abel Vesa
-  `<abel.vesa@oss.qualcomm.com>`, `Acked-by` Krzysztof Kozlowski
-  `<krzysztof.kozlowski@oss.qualcomm.com>`, `Tested-by` Shawn Guo
-  `<shengchao.guo@oss.qualcomm.com>`, and two `Signed-off-by` entries
-  from Bjorn Andersson, `<bjorn.andersson@oss.qualcomm.com>` and
-  `<andersson@kernel.org>`. The `Link` identifies the v2 submission.
-  There are no `Fixes`, `Reported-by`, or stable `Cc` trailers.
-  [Original patch](https://lore.kernel.org/r/20260905-hamoa-sys-
-  therm-v2-3-1cb8c958c981@oss.qualcomm.com)
-- **1.3 Record:** The author describes system thermistors wired to the
-  ADC on Hamoa devices. The message gives no affected release, crash
-  trace, or report of overheating.
-- **1.4 Record:** There is a fix behind the enablement wording. Local
-  commit `f969097d49663` added named ADC references to *existing* PMIC
-  alarms. Before that change the alarm driver could proceed without an
-  ADC. With a named but unregistered provider, it must defer.
+- **1.1 Record:** Subsystem `ASoC: mediatek: mt8195`. The action verb is
+  *Use*. The claimed intent is to release the device’s reserved-memory
+  assignment on removal by using managed initialization.
+- **1.2 Record:** The complete trailers are `Signed-off-by: Mukesh Ojha
+  <mukesh.ojha@oss.qualcomm.com>`, `Reviewed-by: Liviu Dudau
+  <liviu.dudau@arm.com>`, the `Link` below, and `Signed-off-by: Mark
+  Brown <broonie@kernel.org>`. There is no `Fixes`, `Reported-by`,
+  `Tested-by`, `Acked-by`, or stable `Cc` trailer. The scope of the
+  review is addressed in phase 4. [Commit’s Link trailer](https://patch.
+  msgid.link/20260902194712.2003414-10-mukesh.ojha@oss.qualcomm.com)
+- **1.3 Record:** The author identifies a missing release on removal.
+  The message gives no affected version, user report, stack trace, or
+  observed symptom. The failed-reprobe consequence comes from the local
+  code.
+- **1.4 Record:** This is a resource-lifetime fix under a helper-
+  conversion subject. The original probe acquires an assignment that
+  neither its error exits nor its remove callback release.
 
-### Phase 2 — Diff
+### Phase 2 — Diff and correctness
 
-- **2.1 Record:** One file, `arch/arm64/configs/defconfig`, two
-  additions, zero removals. No function changes.
-- **2.2 Record:** The first hunk selects
-  `CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m`. The second selects its provider,
-  `CONFIG_QCOM_SPMI_ADC5_GEN3=m`. Generating the defconfig before and
-  after the patch confirmed both modules become enabled.
-- **2.3 Record:** The defect is a configuration mismatch between a
-  device-tree consumer and its provider. The older `QCOM_SPMI_ADC5`
-  driver already selected by defconfig has a different OF match table
-  and cannot bind `qcom,spmi-adc5-gen3`. [Older
-  driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-adc5.c:805) ·
-  [Gen3 driver](/home/sasha/linux-cve/drivers/iio/adc/qcom-spmi-
-  adc5-gen3.c:542)
-- **2.4 Record:** Both additions select existing drivers. The change
-  introduces no interface or thermal thresholds. Its runtime risk comes
-  from activating those drivers on matching hardware. One known multi-
-  instance limitation is recorded in Phase 8.
+- **2.1 Record:** One file, `sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c`, changes by `+1/−1`. The only modified function is
+  `mt8195_afe_pcm_dev_probe()`.
+- **2.2 Record:** The single hunk changes
+  `of_reserved_mem_device_init(dev)` to
+  `devm_of_reserved_mem_device_init(dev)`. Both use `memory-region`
+  index zero. The managed helper allocates a cleanup record, performs
+  the assignment, and registers the record on success. The probe keeps
+  its existing error check. [Managed helper](/home/sasha/linux-
+  cve/drivers/of/of_reserved_mem.c:804)
+- **2.3 Record:** Successful attachment to an active region allocates an
+  `rmem_assigned_device` and puts it on the OF assignment list. Release
+  removes the entry, invokes the backend’s release callback, and frees
+  the entry. For the coherent pool used on Cherry, the callback clears
+  `dev->dma_mem`. The physical carveout remains reserved for reuse. [OF
+  assignment](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:730) ·
+  [OF release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:778) ·
+  [Coherent-pool release](/home/sasha/linux-
+  cve/kernel/dma/coherent.c:358)
+- **2.4 Record:** The cleanup covers both unbind and later probe
+  failure. Devres releases resources in reverse registration order, so
+  the pool stays attached while subsequently registered audio resources
+  unwind. The additional allocation can return `-ENOMEM` before
+  assignment. With `CONFIG_OF_RESERVED_MEM` disabled, the stub’s error
+  changes from `-ENOSYS` to `-EOPNOTSUPP`. Both errors terminate probe.
+  [Devres release order](/home/sasha/linux-
+  cve/drivers/base/devres.c:540) · [Configuration
+  stubs](/home/sasha/linux-cve/include/linux/of_reserved_mem.h:58)
 
 ### Phase 3 — Git history
 
-- **3.1 Record:** Blame attributes the adjacent older-generation
-  defconfig entries to `57d6ca98ba38` and `2dcb404529f4`. The relevant
-  regression dates to `f969097d49663`, which added `io-channels` to
-  alarm nodes that already existed. Ancestry places it in v7.3 starting
-  with v7.3-rc1.
-- **3.2 Record:** There is no `Fixes` target to follow. Comparing
-  `f969097d49663` with its parent independently identified the change in
-  probe behavior.
-- **3.3 Record:** The ADC implementation (`baff45179e902`), shared-
-  interrupt support (`b39f9b4b21df8`), thermal-monitor support
-  (`948ee3a74f356`), and its missing-source-file correction
-  (`cebe359188013`) are all ancestors of local `HEAD`.
-- **3.4 Record:** `MAINTAINERS` lists Bjorn Andersson as an ARM/Qualcomm
-  maintainer. His path-limited history includes other Qualcomm defconfig
-  work, including `3871b51a6842`, and both Hamoa device-tree companions
-  in this series. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:3432)
-- **3.5 Record:** The two config selections stand alone for the existing
-  PMIC alarms. The series’ Hamoa CRD board-level throttling policy
-  separately needs `aac6b2ca472ee` and `4d80ac275534f`. Neither is in
-  this checkout, so that policy earns no credit in this verdict.
+- **3.1 Record:** Blame identifies Trevor Wu’s `4d408ea0282c`, *ASoC:
+  mediatek: mt8195: support reserved memory assignment*. Its diff added
+  initialization without teardown. Ancestry checks place it after v5.16,
+  in v5.17-rc1 and v5.17, and in the checked-out HEAD.
+- **3.2 Record:** There is no `Fixes` trailer to follow. I inspected the
+  blame-identified commit and the subsequent history of this file.
+  `863da1c17616` changed probe error reporting. Later remove-path fixes
+  addressed clock or runtime-PM cleanup.
+- **3.3 Record:** Recent local changes include IRQ lookup error
+  propagation (`ab550348af9d`) and runtime-resume error handling
+  (`7f031d2077ff`). Neither supplies the missing release. The candidate
+  was posted in a series and works independently of the sibling driver
+  conversions.
+- **3.4 Record:** Mukesh Ojha authored the corresponding MT8186 and
+  MT8188 conversions, among others. The path-limited author search
+  establishes that contribution. `MAINTAINERS` identifies Liam Girdwood
+  and Mark Brown for ASoC. [ASoC maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:25662)
+- **3.5 Record:** The prerequisite is `b71ace1a003e`, which introduced
+  the managed OF helper. It is an ancestor of HEAD. The local header
+  declares it, the core exports it, and the patched driver object
+  references that symbol.
 
 ### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched patch 3/3 by patch ID. It found v1 on
-  August 30 and v2 on September 5. Both contained the same two config
-  additions. Krzysztof suggested wording changes and acknowledged the
-  patch. Review concerns about fan behavior and trip points concerned
-  the companion device-tree policy, which changed in v2. I found no
-  objection to the config selections in either retrieved thread. [v1 rev
-  iew](https://lore.kernel.org/r/06e15a0c-d87c-4e0d-8f04-
-  9e25dfc5021a@kernel.org) · [v2 thread](https://lore-
-  kernel.gnuweeb.org/all/20260905-hamoa-sys-
-  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
-- **4.2 Record:** `b4 dig -w` identified Qualcomm maintainers Bjorn
-  Andersson and Konrad Dybcio, DT maintainers Rob Herring, Krzysztof
-  Kozlowski and Conor Dooley, and the `linux-arm-msm`, `devicetree`, and
-  `linux-kernel` lists. Abel Vesa reviewed the config patch. Shawn Guo
-  explicitly reported testing it on **Nord**. [Tester’s
-  reply](https://lore.kernel.org/r/apjg5Ta-PatEeqC3@QCOM-aGQu4IUr3Y)
-- **4.3 Record:** The commit links to the submission. The retrieved
-  discussion supplies a platform test, but no incident report or
-  affected-user count for the Hamoa probe regression.
-- **4.4 Record:** Patch 1 declares the Hamoa ADC a thermal-sensor
-  provider. Patch 2 supplies seven CRD thermistor zones and board
-  cooling policy. Patch 3 selects the drivers. The first two patches are
-  unnecessary for the existing alarms’ IIO channel lookup. [Series and
-  diffs](https://lore-kernel.gnuweeb.org/all/20260905-hamoa-sys-
-  therm-v2-0-1cb8c958c981@oss.qualcomm.com/T/)
-- **4.5 Record:** Neither retrieved thread contained a stable nomination
-  or objection. Direct stable-archive queries returned errors, and an
-  indexed search yielded no stable-specific discussion. The wider
-  stable-list history remains **unverified**.
+- **4.1 Record:** `b4 dig` matched the patch by patch ID. It found v1
+  patch **37/42** and v2 patch **9/12**. The v2 cover letter records a
+  rebase and carried review credit. Mark Brown’s v1 feedback concerned
+  splitting the cross-subsystem submission. The saved 16-message v2
+  thread contains no objection or stable nomination specific to patch 9.
+  V2 was the latest matching revision found. [V1 patch](https://patch.ms
+  gid.link/20260705194019.2565498-5-mukesh.ojha@oss.qualcomm.com) · [V2
+  patch](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-September/112572.html) · [V2 cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.2 Record:** `b4 dig -w` confirmed that Girdwood, Brown, MediaTek
+  maintainers Matthias Brugger and AngeloGioacchino Del Regno, and the
+  sound and MediaTek lists were included. Brown committed the patch. **I
+  did not count Dudau’s trailer as independent MT8195 review evidence.**
+  His archived review explicitly covers the HDLCD, Komeda, and Mali-DP
+  display drivers. [Dudau’s
+  review](https://lists.infradead.org/pipermail/linux-
+  mediatek/2026-July/109417.html)
+- **4.3 Record:** The commit links to the patch submission. I found no
+  MT8195 hardware failure report, affected-user count, or hardware test
+  result. Two targeted lore bug-report queries returned HTTP 404.
+- **4.4 Record:** V2 contains 12 conversions. The MT8195 AFE patch uses
+  the existing core helper and changes one driver. The separately posted
+  MT8195 SOF patch is for a different driver. [Series cover
+  letter](https://lore.kernel.org/linux-
+  sound/20260902194712.2003414-1-mukesh.ojha@oss.qualcomm.com/)
+- **4.5 Record:** I found no stable-specific nomination, objection, or
+  rationale for this fix. Direct archive access was incomplete. A
+  broader stable-inbox query returned 379 messages, with no matching
+  MT8195 audio fix in the filtered results. This search result carries
+  no weight in the verdict.
 
-### Phase 5 — Code semantics
+### Phase 5 — Call paths and reachability
 
-- **5.1 Record:** The diff changes no functions. The relevant existing
-  entry points are `adc5_gen3_probe()`, `qpnp_tm_probe()`, and
-  `adc_tm5_probe()`.
-- **5.2 Record:** The SPMI PMIC driver populates its DT children as
-  platform devices. The ADC and PMIC alarm bind through platform-driver
-  match tables. The Gen3 thermal monitor binds through the auxiliary
-  bus. [PMIC child enumeration](/home/sasha/linux-cve/drivers/mfd/qcom-
-  spmi-pmic.c:284)
-- **5.3 Record:** `adc5_gen3_probe()` registers the IIO provider. It
-  creates the auxiliary device when it finds channels marked `qcom,adc-
-  tm`. `adc_tm5_probe()` registers the corresponding thermal zones and
-  requests interrupts. [ADC probe](/home/sasha/linux-
-  cve/drivers/iio/adc/qcom-spmi-adc5-gen3.c:801) · [Thermal monitor
-  probe](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-adc-
-  tm5-gen3.c:342)
-- **5.4 Record:** The decisive path is `qpnp_tm_probe()` →
-  `devm_iio_channel_get("thermal")` → firmware-node lookup →
-  `-EPROBE_DEFER` when the IIO provider is absent. The probe returns
-  before zone registration and IRQ setup. Device probing triggers the
-  failure. Userspace observes the missing temperature zone. [Probe
-  return](/home/sasha/linux-cve/drivers/thermal/qcom/qcom-spmi-temp-
-  alarm.c:793) · [Zone and IRQ registration](/home/sasha/linux-
-  cve/drivers/thermal/qcom/qcom-spmi-temp-alarm.c:867)
-- **5.5 Record:** The compiled local SM8650 QRD device tree contains one
-  Gen3 ADC and seven `qcom,adc-tm` channels. Its skin, camera-flash, and
-  other thermal zones give the auxiliary module a concrete use
-  independent of the missing Hamoa CRD policy. [SM8650 QRD
-  zones](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/sm8650-qrd.dts:162)
+- **5.1 Record:** The sole modified function is
+  `mt8195_afe_pcm_dev_probe()`. The corresponding local remove callback
+  conditionally suspends the AFE and returns. [Remove
+  callback](/home/sasha/linux-cve/sound/soc/mediatek/mt8195/mt8195-afe-
+  pcm.c:3225)
+- **5.2 Record:** The driver registers the function as its platform
+  `.probe` callback for `mediatek,mt8195-audio`. The driver core reaches
+  it through `really_probe()` → `call_driver_probe()` →
+  `platform_probe()`. This is a binding operation, outside the PCM
+  streaming and IRQ paths. [Driver registration](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3242) · [Platform
+  dispatch](/home/sasha/linux-cve/drivers/base/platform.c:1481)
+- **5.3 Record:** DMA-mask setup, allocations, clock acquisition, IRQ
+  setup, and component registration follow reserved-memory assignment.
+  Errors at these stages can unwind probe. Both failed probe and unbind
+  reach `device_unbind_cleanup()`, which runs `devres_release_all()`.
+  [Probe body](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c:3066) · [Core
+  cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594)
+- **5.4 Record:** On Cherry, the enabled AFE references `afe_mem`, a
+  non-reusable `shared-dma-pool` with `no-map`. Its coherent backend
+  rejects a second assignment to the same device while `dev->dma_mem` is
+  set. Administrative sysfs unbind and bind can reach that path. [Pool
+  description](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/mediatek/mt8195-cherry.dtsi:182) · [DMA
+  backend](/home/sasha/linux-cve/kernel/dma/coherent.c:338) · [Sysfs
+  handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
+- **5.5 Record:** The local MT8192 driver pairs its unmanaged
+  initialization with `devm_add_action_or_reset()` and a reserved-memory
+  release callback. This provides an in-tree example of the same
+  lifetime requirement. [MT8192 probe](/home/sasha/linux-
+  cve/sound/soc/mediatek/mt8192/mt8192-afe-pcm.c:2192)
 
-### Phase 6 — Applicability to the checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, at
-  `1a0388846138e`. Its generated arm64 defconfig has
-  `QCOM_SPMI_TEMP_ALARM=m` and the Gen3 ADC disabled. The compiled
-  X1E80100 CRD device tree contains eight references to that ADC and
-  zero `qcom,adc-tm` flags. The provider alone resolves the missing
-  dependency for those alarms.
-- **6.2 Record:** `git apply --check --verbose` accepted both hunks. The
-  second applied with a three-line offset. With the exact patch applied
-  to an isolated copy, both driver objects cross-compiled for AArch64.
-- **6.3 Record:** The generated baseline configuration, current match
-  tables, and path-limited defconfig history show no equivalent local
-  fix. The later `e5f18210c8e8c` corrects temperature-map indexing in
-  the alarm driver and leaves the missing provider untouched.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138`. The unmanaged call is present at line 3066, and the
+  driver file matches HEAD.
+- **6.2 Record:** `git apply --check --verbose` succeeded with a 50-line
+  offset and no edits. In a temporary export of HEAD, I applied the
+  exact upstream diff and cross-built the ARM64 AFE composite object,
+  the OF reserved-memory object, and the coherent DMA object.
+- **6.3 Record:** Driver inspection, platform cleanup inspection, and
+  path-limited history found no equivalent release in this tree. The
+  prerequisite helper is present, but the local MT8195 driver still
+  calls the unmanaged initializer.
 
 ### Phase 7 — Subsystem context
 
-- **7.1 Record:** **IMPORTANT, platform-specific.** The affected
-  functions are Qualcomm PMIC temperature measurement and Linux thermal-
-  alarm handling. The changed file is the arm64 default build
-  configuration.
-- **7.2 Record:** The local history shows active development in both the
-  defconfig and Qualcomm thermal drivers, including the Gen3
-  implementation, shared-IRQ support, and subsequent alarm-driver fixes.
+- **7.1 Record:** **PERIPHERAL** in kernel-wide scope. This is the
+  MediaTek MT8195 ASoC audio front end, selected by
+  `CONFIG_SND_SOC_MT8195`. [Driver Kconfig](/home/sasha/linux-
+  cve/sound/soc/mediatek/Kconfig:316)
+- **7.2 Record:** The last 20 local commits under `sound/soc/mediatek`
+  show active maintenance, including MT8195 clock, IRQ, startup, and
+  probe-error fixes. Blame separately establishes the age of this
+  particular omission.
 
 ### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is arm64 defconfig users
-  booting a DT with these Qualcomm devices. A kernel configuration that
-  already builds the provider avoids this omission.
-- **8.2 Record:** Normal device enumeration is sufficient. A declared
-  ADC channel and an absent provider produce the deferral without a
-  race, an unprivileged action, or a thermal trip.
-- **8.3 Record:** **High functional impact on affected hardware.** Linux
-  loses monitoring and alarm IRQ handling for the affected PMIC zones.
-  For example, `pm8550-thermal` already declares a 95°C passive trip and
-  a 115°C hot trip. Actual overheating, a shutdown failure, or a crash
-  was not verified. [Local trip definitions](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/qcom/hamoa-pmics.dtsi:15)
-- **8.4 Record:** **High benefit on affected boards, low backport
-  risk.** One limitation is real: the local driver gives auxiliary
-  devices the same instance ID. Later commit `25d15b4192b9a` fixes a
-  collision when two ADC instances both have monitored channels. Each of
-  the two compiled board DTs examined here has only one Gen3 ADC. That
-  later fix is independent of restoring the Hamoa alarm provider. [Local
-  auxiliary-device creation](/home/sasha/linux-cve/drivers/iio/adc/qcom-
-  spmi-adc5-gen3.c:613)
+- **8.1 Record:** Exposure is platform- and configuration-specific. The
+  in-tree Acer Tomato and HP Dojo descriptions include the affected
+  Cherry configuration.
+- **8.2 Record:** The trigger is a successful pool assignment followed
+  by unbind or a later probe failure, then another probe of the same
+  device. The sysfs bind controls are mode `0200`. I verified an
+  administrative path. Field frequency and an unprivileged trigger
+  remain unverified.
+- **8.3 Record:** **HIGH functional impact on an affected device:** the
+  second assignment returns `-EBUSY`, the AFE probe exits, and audio
+  component registration cannot complete. The OF assignment entry also
+  remains allocated. I found no evidence of a kernel crash, data
+  corruption, or security impact.
+- **8.4 Record:** The benefit is restoring audio-driver recovery after a
+  failed probe or rebind. Regression risk is low. The patch changes one
+  initialization call, uses an existing helper, and leaves the streaming
+  path untouched. The additional allocation and disabled-config errno
+  difference are the identified costs.
 
-### Phase 9 — Stable decision
+### Phase 9 — Decision
 
-- **9.1 Record:** The evidence for backporting is the existing alarm
-  regression, an independent in-tree consumer of the auxiliary module, a
-  clean apply, successful object builds, and a reported platform test.
-  The limits are the absent CRD board policy and the multi-instance
-  issue. Runtime behavior on local v7.3.6 hardware and the number of
-  affected users remain unverified.
-- **9.2 Record:**
+- **9.1 Record:** The evidence for backporting is the verified stale
+  assignment, the resulting `-EBUSY` on a board configuration present in
+  this tree, the available prerequisite, clean application, and
+  successful targeted tests. The limits are lack of an on-board run,
+  unknown field incidence, and unverified driver-specific independent
+  review.
+- **9.2 Record:** The six requested criteria are assessed below against
+  the [local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7).
 
-  | Stable criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Kconfig resolves both symbols,
-  both objects compile, and Shawn Guo tested the change on Nord. |
-  | Fixes a real user-visible bug | PASS | A missing named provider
-  prevents registration of existing PMIC thermal zones. |
-  | Important issue | PASS | The affected alarm drivers cannot provide
-  temperature monitoring or handle their IRQs. |
-  | Small and contained | PASS | Two additions in one defconfig. |
-  | No new feature or API implementation | PASS | Both drivers and their
-  interfaces exist in v7.3.6. |
-  | Applies to this tree | PASS | Both hunks apply without modification.
-  |
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Release ordering checked,
+patched ARM64 objects built, isolated assignment and managed-release
+test passed. Hardware testing remains unverified. |
+| Fixes a real bug affecting users | PASS | A stale pool attachment
+prevents the AFE from rebinding on the identified board configuration. |
+| Important issue | PASS | The affected device loses audio-driver
+availability on reprobe. |
+| Small and contained | PASS | One function, one file, `+1/−1`. |
+| No new feature or API | PASS | Calls a helper already declared and
+exported by v7.3.6. |
+| Applies to this tree | PASS | Exact diff applied and compiled without
+adjustment. |
 
-- **9.3 Record:** No special exception is needed. This qualifies under
-  the ordinary real-bug criterion. [Local stable
-  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:8)
-- **9.4 Record:** The existing Hamoa alarm dependency justifies taking
-  the candidate on its own. The SM8650 QRD device tree provides a
-  separate reason to retain the second module selection.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver resource-cleanup and recovery fix.
+- **9.4 Record:** Backport the upstream change as written to v7.3.6.
 
 ### Verification
 
-| Phase | Actions and results |
+| Phase | Verification actions and results |
 |---|---|
-| 1 | Matched the exact non-merge subject on `origin/master`. `git show`
-verified commit `897cf6d54f36`, its body, author, and trailers. |
-| 2 | Inspected `git show --numstat`, both diff hunks, both Kconfig
-definitions, the Kbuild object mappings, and the legacy and Gen3 OF
-match tables. |
-| 3 | Blamed both defconfig insertion points and the Hamoa alarm
-properties. Compared `f969097d49663` with its parent. Used path-limited
-file and author histories, release-tag ancestry, and `git merge-base
---is-ancestor` for the driver and DT commits. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, retrieved the v1 mailbox,
-and read both revisions and replies. A thread mirror confirmed v2.
-Direct lore requests and stable searches returned access or server
-errors. |
-| 5 | Semcode was unavailable. Traced the PMIC enumeration, IIO lookup,
-probe returns, thermal registration, IRQ requests, and sysfs temperature
-read in local source. Compiled and decompiled both board DTs to check
-their resolved references. |
-| 6 | Verified the tag and Makefile version, checked patch application,
-generated baseline and patched arm64 defconfigs, and compared them with
-`scripts/diffconfig`. The initial out-of-tree build encountered existing
-generated files in the checkout. An isolated source export, completed
-with the required build inputs, produced both AArch64 driver objects.
-The tracked checkout remained clean. |
-| 7 | Checked `MAINTAINERS` and recent path-limited histories for arm64
-defconfig and Qualcomm thermal drivers. |
-| 8 | Checked the eight Hamoa ADC references, the PM8550 trip
-definitions, and the seven SM8650 QRD monitor flags. Compared local
-auxiliary-ID handling with `25d15b4192b9a`. No local hardware boot or
-thermal test was performed. |
-| 9 | Compared the verified failure, scope, test evidence, and
-applicability with this checkout’s `Documentation/process/stable-kernel-
-rules.rst`. |
+| 1 | Located the exact commit by a file-limited subject search. `git
+show` confirmed the author, committer, body, four trailers, and blob
+IDs. |
+| 2 | Read the full patch, local probe and remove functions, both header
+configurations, OF bookkeeping, and devres implementation. Confirmed the
+one-line scope, allocation failure behavior, and cleanup order. |
+| 3 | Ran line-limited blame, inspected the introducing and helper
+commits, checked release and HEAD ancestry, and searched path-limited
+file, author, and helper history. Confirmed introduction in v5.17 and
+helper availability in HEAD. |
+| 4 | Ran `b4 dig -c` and its `-a`, `-w`, and `-m` variants. Read the
+saved thread, cover letters, and review replies. Direct web and mailbox
+requests encountered 403/503 responses. `b4` recovered the submission
+and thread. The narrow stable query returned 404, and the broader
+archive search yielded no relevant discussion. |
+| 5 | Traced platform dispatch, driver-core unwind, sysfs permissions,
+OF attachment and release, coherent and CMA backend selection, Cherry
+board references, and sibling-driver cleanup. Confirmed the `-EBUSY`
+return and its propagation before audio registration. |
+| 6 | Checked the release tag, Makefile, worktree-to-HEAD match, patch
+application, ARM64 configuration, object architecture, and helper
+reference/definition with `nm`. The first scratch build lacked an
+internal scheduler include dependency. After exporting the missing HEAD
+headers, all targeted objects built successfully. The checkout’s driver
+file remained unchanged. |
+| 7 | Read the driver Kconfig and Makefile, ASoC and MediaTek
+`MAINTAINERS` entries, and the last 20 path-limited subsystem commits. |
+| 8 | Ran an isolated AArch64 userspace test under QEMU using the tree’s
+coherent assignment/release functions and managed-wrapper code, with
+mocked OF lookup and devres plumbing. It confirmed `-EBUSY` on duplicate
+assignment and successful reuse across two managed release cycles. An
+actual MT8195 bind/unbind run and real-world incidence remain
+**unverified**. |
+| 9 | Compared the verified failure, prerequisite, patch scope, build,
+and test results with the local stable rules. The decision rests on the
+local code and verified recovery behavior. |
 
 **YES**
 
- arch/arm64/configs/defconfig | 2 ++
- 1 file changed, 2 insertions(+)
+ sound/soc/mediatek/mt8195/mt8195-afe-pcm.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
-index 6ec8d3a69c98e..08ff68643e216 100644
---- a/arch/arm64/configs/defconfig
-+++ b/arch/arm64/configs/defconfig
-@@ -800,6 +800,7 @@ CONFIG_TEGRA_BPMP_THERMAL=m
- CONFIG_GENERIC_ADC_THERMAL=m
- CONFIG_QCOM_TSENS=y
- CONFIG_QCOM_SPMI_ADC_TM5=m
-+CONFIG_QCOM_SPMI_ADC_TM5_GEN3=m
- CONFIG_QCOM_SPMI_TEMP_ALARM=m
- CONFIG_QCOM_LMH=m
- CONFIG_UNIPHIER_THERMAL=y
-@@ -1699,6 +1700,7 @@ CONFIG_MEDIATEK_MT6359_AUXADC=m
- CONFIG_MEDIATEK_MT6577_AUXADC=m
- CONFIG_QCOM_SPMI_VADC=m
- CONFIG_QCOM_SPMI_ADC5=m
-+CONFIG_QCOM_SPMI_ADC5_GEN3=m
- CONFIG_ROCKCHIP_SARADC=m
- CONFIG_RZG2L_ADC=m
- CONFIG_RZT2H_ADC=m
+diff --git a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+index 8e38c50a8bd44..5bbac0e6ccf87 100644
+--- a/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
++++ b/sound/soc/mediatek/mt8195/mt8195-afe-pcm.c
+@@ -3063,7 +3063,7 @@ static int mt8195_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct reset_control *rstc;
+ 	int i, irq_id, ret;
+ 
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to assign memory region\n");
+ 
 -- 
 2.53.0
 
