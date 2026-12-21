@@ -2,89 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BCC16190753
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E81E66195CD6
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:47:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GwJvo+nl;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=PZFbnRFL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0RDVxElf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DH+HL9Hy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8f6HST8S34tjhOELRQU+t+zCLY7ni8wC0jC9kl8l4sQ=; b=GwJvo+nlcTZATOOByIt56cCURh
-	8aT32DGd31ExX5yGsajEEUFUFPIyFT5Z6L0V7ZSZwiepbOqGMnkbmqapfVmU6KVVU6t30jhCNcbnH
-	Bx+xzgR/dPRbcB77dGsmuI8WdwKFjlWPJmhxHbA81k5mz2wgkt6wurXuZAgXavHZ0EzuRvPYu8Niq
-	AP84/ez/hsFFHEg8DQWYlGA2dAJCT5hgJFsE0t7p1RlNzYL6ok9VLnp6c9J1wUbBTCQ/YGM7zYzce
-	rKMiKugM0F1yNLTThgEKhq3IpXRJ56Zts3C9m11OoluvUv9JKQCnFYYiQ9hkkwledL0iG5h6JXPDg
-	j8xr2Qzw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=; b=0RDVxElf8qHmJQ
+	RcfeD2s5kIBtVIryDfSUuqTXpKcuTg/wnRJrPEhUWM6JO/j63pIHFF2Z6dkV0oNLb/xOEYEuxoGXX
+	VDNGcRAWj3/9G5MN41qjkJHaP96bMjWkpzbfkcBXYWRJiTRwey74z/0EAmBz6ea+pS6huTZNcHC9l
+	784HnPytRfFA8yo8OZfvhyM2z9mcfCeOcZhf/dalk8Xe+sYCFHa59FR0pLFJUAy+rV876KREyBdak
+	0piX/warbsSLhRj0RToTBX9eYS9OpxDzq2H8tIKpsJ0EnbKWj6MlCxTWF7FgB1UrGGYauTBhuMnmB
+	HyF66yxMeYgdNqOvg/qg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhTR-00000008p0j-072A;
-	Mon, 21 Dec 2026 17:47:01 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhTM-00000008oz4-124F
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:46:59 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4E712150C;
-	Mon, 21 Dec 2026 09:46:52 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 9F9EB3F86F;
-	Mon, 21 Dec 2026 09:46:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797875215; bh=8f6HST8S34tjhOELRQU+t+zCLY7ni8wC0jC9kl8l4sQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=PZFbnRFLEqjfZpYwDsqZnhfnliIRLL6rsaNufbcflTka/d9yFK7SH0pBpMdQTXP/p
-	 pQVzmlhLH36ERDNn2G+MZSFEWI/J5l4fWAB98e3DIHOJWiAdBUV2GzzBMdLkC4JrvC
-	 Mym3TEqnhOAmwSqtVEqUGRwswlcFn+Z9xSr70V+w=
-Date: Mon, 21 Dec 2026 17:46:52 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
-	regressions@lists.linux.dev,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-Message-ID: <20261221174652.GT7232@e132581.arm.com>
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com>
- <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com>
- <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
- <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
- <20261221161135.GS7232@e132581.arm.com>
- <20261221-agama-of-sufficient-wind-a4c69e@sudeepholla>
+	id 1xfhTy-00000008p9W-0c3M;
+	Mon, 21 Dec 2026 17:47:34 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfhTu-00000008p8K-28ke;
+	Mon, 21 Dec 2026 17:47:31 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8F62E6277F;
+	Mon, 21 Dec 2026 17:47:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09EF31F008B5;
+	Mon, 21 Dec 2026 17:47:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797875249;
+	bh=gGr9ogGn9e5QKtH8HcrwX4XTMLD84+fqTXbaeQ92EZU=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DH+HL9HyWnKAJ+HYEDmy6UhbeY2q5B/u31klCgRQjrHaIOKhTSawf7Eg55/7cc8iY
+	 Z0uEq00ZpF0qIUPy5mmsU8APCdvDiUOeApoaBsJwCbgG0Uf/3gLcuRV4leoHLiGAIP
+	 QFKXXVm+C/nsDasVSEOlDH5tX2zgb7OGfXNRwN1Diklv3M4gEtn3nfk47omP578e2E
+	 T998LgzPPWAFrYZEZLncOXNLMbx+65g7pugppAKP+ZSftiZLWMdgN6HIXM8IKjirc0
+	 fFO+yQkh+zAFJvWdvSDsRV6ZGStdwrtfGEydi28q5tp53NVSXO1jRd4L0PsfVBIIVA
+	 vwTgfgNPdbqMg==
+From: Sasha Levin <sashal@kernel.org>
+To: patches@lists.linux.dev,
+	stable@vger.kernel.org
+Cc: Rosen Penev <rosenp@gmail.com>,
+	Brian Masney <bmasney@redhat.com>,
+	Sasha Levin <sashal@kernel.org>,
+	mturquette@baylibre.com,
+	sboyd@kernel.org,
+	afaerber@suse.de,
+	linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-actions@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH AUTOSEL 7.3-6.1] clk: actions: owl-pll: cast delay to unsigned long for udelay()
+Date: Mon, 21 Dec 2026 12:07:14 -0500
+Message-ID: <20261221171316.1184659-1119-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
+References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+X-stable: review
+X-Patchwork-Hint: Ignore
+X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261221-agama-of-sufficient-wind-a4c69e@sudeepholla>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_094656_321278_672E1603 
-X-CRM114-Status: GOOD (  15.42  )
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,45 +78,302 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 04:24:57PM +0000, Sudeep Holla wrote:
+From: Rosen Penev <rosenp@gmail.com>
 
-[...]
+[ Upstream commit e9e54518246f84aa07a12930a9f3d6f5b060eca2 ]
 
-> Even on OSI mode, I do remember some SoC was trying to handle this
-> in coresight even though the platform uses OSI. So I am not 100% sure
-> of the above is something well tested and known to work. Happy to hear
-> otherwise.
+The 'delay' field in struct owl_pll_hw is u8, but udelay() internally
+compares its argument against MAX_UDELAY_MS * 1000 (2000). Since a u8
+can never exceed 255, the compiler warns of a tautological comparison
+that is always false:
 
-I think you may be referring to Yuanfang's CoreSight series [1].
-https://lore.kernel.org/linux-arm-kernel/20251218-cpu_cluster_component_pm-v2-0-2335a6ae62a0@oss.qualcomm.com/
+  drivers/clk/actions/owl-pll.c:189:2: error: result of comparison of
+  constant 2000 with expression of type 'u8' is always false
 
-It's a bit ironic that my AMBA patch took an approach similar to
-the one we rejected in that thread :)
+Cast the delay value to unsigned long to widen the type and silence the
+W=1 warning without changing behavior.
 
-> Indeed. I am bit confused if the problem is just that the CPUs are in
-> deeper idle state here or is it that CPUs are not yet powered up. I assume
-> former as the commit mentioned above just allows CPUs to enter idle
-> much early now. So, I am confused as why the issue wasn't present before ?
+Assisted-by: LLM
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
 
-Dario's explanation in another reply makes sense to me.
+LLM Generated explanations, may be completely bogus:
 
-Just a _hypothesis_ why CPU0 matters in the reported case. If the
-hardware requires CPU0 to be the last core to enter idle before the
-cluster can be off or clock-gated, and if ETMs locate in the cluster,
-this could explain why access the ETM registers is stuck when CPU0
-enters deep idle.
+Backport `e9e54518246f8` to the checked-out **Linux v7.3.6** tree. I
+reproduced the build failure with Clang 21.1.8 and the ARM
+`multi_v7_defconfig`. The unmodified `owl-pll.o` built with default
+warnings, warned with `W=1`, and failed with `W=1e`. Applying the one-
+line cast made both strict builds pass. The patch applies cleanly and
+preserves the delay value passed to the hardware callback.
 
-> initcall re-ordering will always comeback and bite us 🙁.
+### Phase 1 — Commit message
 
-Agreed. This is a trade-off at current stage.
+| Step | Record |
+|---|---|
+| 1.1 | **Record:** `clk: actions: owl-pll` is the subsystem prefix. The
+verb is **cast**. The stated intent is to widen the delay argument at
+the `udelay()` call site. |
+| 1.2 | **Record:** The complete trailers are `Assisted-by: LLM`,
+`Signed-off-by: Rosen Penev <rosenp@gmail.com>`, and `Signed-off-by:
+Brian Masney <bmasney@redhat.com>`. There are no reporter, tester,
+reviewer, acknowledgement, link, `Fixes:`, or stable trailers. |
+| 1.3 | **Record:** The author reports a compiler diagnostic at `owl-
+pll.c:189`. The ARM macro compares its argument against 2000, while the
+driver supplies a `u8` whose maximum is 255. The message identifies
+`W=1` and gives the diagnostic. It names no affected kernel version or
+runtime symptom. |
+| 1.4 | **Record:** This is an explicit build fix. Its practical
+consequence is that enabling warnings as errors prevents the driver
+object from building. |
 
-Thanks,
-Leo
+### Phase 2 — Diff and correctness
+
+| Step | Record |
+|---|---|
+| 2.1 | **Record:** One file, one hunk, `+1/−1`, entirely within
+`owl_pll_set_rate()`. [Changed call site](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:189) |
+| 2.2 | **Record:** On the normal programmable-PLL path, the driver
+writes the rate register and then waits. The patch changes
+`udelay(pll_hw->delay)` to `udelay((unsigned long)pll_hw->delay)`.
+Fixed-frequency PLLs take an earlier return. |
+| 2.3 | **Record:** The diagnostic comes from the comparison inside the
+constant-argument arm of the `udelay()` macro. Clang diagnoses that
+expression even though the variable-delay path is used here. The cast
+retains every possible `u8` value and removes the narrow-type
+diagnostic. [ARM macro](/home/sasha/linux-
+cve/arch/arm/include/asm/delay.h:82) · [Field
+declaration](/home/sasha/linux-cve/drivers/clk/actions/owl-pll.h:32) |
+| 2.4 | **Record:** The fix is confined to the argument. Disassembly
+under identical `W=1` flags showed different register allocation and
+instruction ordering, but both objects load the same unsigned byte, pass
+it in `r0`, and call the same `arm_delay_ops.udelay` function after
+`regmap_write()`. |
+
+### Phase 3 — Git history
+
+| Step | Record |
+|---|---|
+| 3.1 | **Record:** Blame attributes both the `u8 delay` field and its
+use here to `9831289f6f629` (“clk: actions: Add configurable PLL
+delay”). It replaced a fixed wait to support different S500 PLL delays.
+It first appeared in the v5.1 cycle and is an ancestor of local `HEAD`.
+This dates the source pattern, not the first compiler diagnostic. |
+| 3.2 | **Record:** There is no `Fixes:` target. I inspected the
+introducing commit identified by blame instead. |
+| 3.3 | **Record:** The two later local changes to this file were
+`bab79506fd16d` (redundant assignment) and `234b3015358e4` (rate
+determination). The local file still matches the candidate’s parent blob
+exactly. |
+| 3.4 | **Record:** Rosen Penev has other clock-driver build changes,
+including DaVinci `COMPILE_TEST` support and Nuvoton build coverage. The
+Actions-specific author search found only this patch. Brian Masney, the
+committer and second signatory, is listed as a common-clock maintainer.
+|
+| 3.5 | **Record:** No prerequisite was identified. The cast uses an
+existing C type, the underlying delay callback already accepts `unsigned
+long`, and the patch builds standalone. |
+
+### Phase 4 — Mailing-list evidence
+
+| Step | Record |
+|---|---|
+| 4.1 | **Record:** `b4 dig` matched the patch by patch ID. Brian Masney
+asked for a subject typo correction, clarification that the warning
+appears with `W=1`, and an updated assistance trailer. V2 addressed
+those points with the same code change. It was the latest revision
+found. The retrieved discussion contained no technical objection or
+stable nomination. [V1
+review](https://lore.kernel.org/all/aqSWlPP4YfAi15rE@redhat.com/) · [V2
+submission](https://lore.kernel.org/all/20260912000527.231245-1-
+rosenp@gmail.com/) |
+| 4.2 | **Record:** `b4 dig -w` confirmed the clock maintainers Stephen
+Boyd, Brian Masney, and Jerome Brunet, the Actions maintainers Andreas
+Färber and Manivannan Sadhasivam, and the clock, ARM, Actions, and
+kernel mailing lists were included. Masney replied. The recipient list
+establishes no review by the other recipients. |
+| 4.3 | **Record:** The author supplied the compiler diagnostic. The
+archive search found the submissions and review, with no separate bug
+report or affected-user count. |
+| 4.4 | **Record:** V2 was a single patch. The author-and-subject search
+returned V1 and V2, and the maintainer’s reply identified it as `1/1`.
+[Maintainer reply](https://lore.kernel.org/all/178965838714.360090.14541
+070378650623903.b4-ty@b4/) |
+| 4.5 | **Record:** A stable-list search for `owl-pll` and `delay`
+returned no matches. The verdict rests on the local build result. |
+
+### Phase 5 — Code semantics and reachability
+
+| Step | Record |
+|---|---|
+| 5.1 | **Record:** `owl_pll_set_rate()` is the only modified function.
+|
+| 5.2 | **Record:** Its sole direct reference is the `.set_rate` entry
+in `owl_pll_ops`. The Owl PLL declaration macros attach those operations
+to clocks. The common clock framework dispatches through
+`core->ops->set_rate`. [Operations table](/home/sasha/linux-
+cve/drivers/clk/actions/owl-pll.c:194) · [Framework
+dispatch](/home/sasha/linux-cve/drivers/clk/clk.c:2507) |
+| 5.3 | **Record:** The callback obtains the PLL setting from
+`_get_pll_table()` or `owl_pll_calculate_mul()`, updates the register
+through `regmap_read()` and `regmap_write()`, then calls `udelay()`. |
+| 5.4 | **Record:** A runtime rate request can follow `clk_set_rate()` →
+`clk_core_set_rate_nolock()` → `clk_change_rate()` → the Owl callback.
+The build failure occurs while compiling the function and requires
+neither hardware nor a userspace clock request. |
+| 5.5 | **Record:** The only other `udelay()` in `drivers/clk/actions/`
+is `udelay(1)` in the reset driver. The similar Palmas and MMP clock-
+driver calls use `int` and `unsigned int` delay fields, respectively. |
+
+### Phase 6 — Applicability to the checkout
+
+| Step | Record |
+|---|---|
+| 6.1 | **Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+at `1a0388846138`. The uncast call is present at line 189, and the local
+32-bit ARM header defines `MAX_UDELAY_MS` as 2. |
+| 6.2 | **Record:** `git apply --check --verbose` passed. The checkout,
+`HEAD`, and candidate parent all have the same driver blob,
+`869690b79cc16`. No backport adjustment is needed. |
+| 6.3 | **Record:** Path-limited history found the configurable-delay
+introduction. The reproduced diagnostic confirms that no equivalent fix
+is effective in this checkout. |
+
+### Phase 7 — Subsystem context
+
+| Step | Record |
+|---|---|
+| 7.1 | **Record:** **PERIPHERAL**, in the requested classification. The
+affected file implements the Actions Semiconductor Owl PLL provider.
+`CONFIG_CLK_ACTIONS` includes `owl-pll.o` and depends on `ARCH_ACTIONS`
+or `COMPILE_TEST`. [Driver Kconfig](/home/sasha/linux-
+cve/drivers/clk/actions/Kconfig:2) · [Object
+selection](/home/sasha/linux-cve/drivers/clk/actions/Makefile:3) |
+| 7.2 | **Record:** Local Actions clock history shows ongoing but
+intermittent maintenance, including rate-callback conversions in January
+2026. Blame shows the delay expression itself has persisted since 2019.
+|
+
+### Phase 8 — Impact and risk
+
+| Step | Record |
+|---|---|
+| 8.1 | **Record:** The verified affected population is builders
+compiling the Actions clock driver for 32-bit ARM with Clang and extra
+warnings. The tested `multi_v7_defconfig` enables `ARCH_ACTIONS`,
+`CLK_ACTIONS`, and `CLK_OWL_S500`. |
+| 8.2 | **Record:** With Clang 21.1.8, compiling the object was
+sufficient. Default flags produced no diagnostic, `W=1` produced the
+warning, and `W=1e` made it fatal. Kbuild also enables `-Werror` through
+`CONFIG_WERROR`. There is no runtime trigger for this failure. [Warning
+selection](/home/sasha/linux-cve/scripts/Makefile.warn:113) · [Warnings-
+as-errors selection](/home/sasha/linux-cve/scripts/Makefile.warn:201) |
+| 8.3 | **Record:** **MEDIUM** severity. A strict build stops before
+producing the object. No runtime failure was reported in the patch
+discussion. |
+| 8.4 | **Record:** The benefit is concrete for strict ARM builds.
+Regression risk is very low because the cast preserves the delay value,
+as confirmed in the generated code, and leaves the driver interface
+intact. |
+
+### Phase 9 — Stable decision
+
+**9.1 Record:** The evidence for backporting is the reproduced build
+error, successful patched build, exact preimage match, and value-
+preserving one-line change. The limiting factor is that default-warning
+builds already succeed. Hardware execution and the number of affected
+builders remain unverified. Neither is needed to establish the compiler
+failure.
+
+**9.2 Record:** The local stable rules explicitly include build errors.
+[Stable kernel rules](/home/sasha/linux-
+cve/Documentation/process/stable-kernel-rules.rst:9)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | Value-preserving cast,
+successful strict ARM object build, disassembly checked. |
+| Fixes a real user-affecting bug | PASS | The original object build
+exits with an error under `W=1e`. |
+| Important issue | PASS | Reproducible build blocker in a supported ARM
+configuration. |
+| Small and contained | PASS | One changed line in one driver callback.
+|
+| No new feature or API | PASS | Only the type of the delay argument
+expression changes. |
+| Applies to this tree | PASS | Exact parent blob, clean apply check,
+successful patched build. |
+
+**9.3 Record:** The applicable exception is a **build fix**.
+
+**9.4 Record:** The verified strict-build failure and very low
+regression risk justify backporting this commit to v7.3.6.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the candidate with a path-limited subject search. `git
+show -s --format=fuller` verified the subject, body, authorship, and
+complete trailers. |
+| 2 | `git show --numstat -p` established the single-line change. Read
+the local function, field declaration, and ARM macro. Compared both
+compilations with `llvm-objdump -dr` to verify the delay argument and
+call. |
+| 3 | Ran line-limited blame, inspected `9831289f6f629`, and checked
+ancestry against `v5.0`, `v5.1-rc1`, `v5.1`, and `HEAD`. Ran path-
+limited file, author, and function-name history searches and checked
+`MAINTAINERS`. |
+| 4 | Ran `b4 dig -c`, `-a`, and `-w`. Direct web fetches failed, so I
+retrieved both complete threads with `lei q --no-save` and searched the
+public and stable archives. The retrieved messages verified revisions,
+recipients, review feedback, and single-patch scope. |
+| 5 | Semcode was unavailable. `git grep` and source reads traced the
+operations table, S500 clock registration, framework dispatch, callees,
+and neighboring delay calls. |
+| 6 | Checked the exact release tag, Makefile version, driver blob IDs,
+working-tree contents, related history, and forward patch applicability.
+|
+| 7 | Read the Actions Kconfig, Makefile, and maintainer entries.
+Inspected the latest 20 local commits under `drivers/clk/actions/`. |
+| 8 | Built only `drivers/clk/actions/owl-pll.o` from isolated v7.3.6
+sources. Initial scratch setup omitted several Kbuild inputs. After
+restoring them from `HEAD`, the default, `W=1`, and `W=1e` checks
+completed. The original strict build exited 2 at line 189. Patched `W=1`
+and `W=1e` builds exited 0 without diagnostics. |
+| 9 | Checked the local stable rules and mainline ancestry. Removed the
+scratch directory and verified the checkout’s driver still matched
+`HEAD`. No full kernel link or hardware test was performed. |
+
+**YES**
+
+ drivers/clk/actions/owl-pll.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/clk/actions/owl-pll.c b/drivers/clk/actions/owl-pll.c
+index 869690b79cc16..5e30ce35f2f5e 100644
+--- a/drivers/clk/actions/owl-pll.c
++++ b/drivers/clk/actions/owl-pll.c
+@@ -186,7 +186,7 @@ static int owl_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+ 
+ 	regmap_write(common->regmap, pll_hw->reg, reg);
+ 
+-	udelay(pll_hw->delay);
++	udelay((unsigned long)pll_hw->delay);
+ 
+ 	return 0;
+ }
+-- 
+2.53.0
+
 
