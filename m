@@ -2,85 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A372606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:11:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D28606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:17:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=byXGYNeO;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WCF+pfua
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=scA0OV+1;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=PfaPLCE1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TazQOIyTGMk1B5Xj629SmQMoioh9cNRn9yUm39uLngI=; b=byXGYNeODB4v06fM+iiYUH6cLR
-	xKVYaJLIhmO2K92q4LFe/eR2i4+lydDyi27dq0Ch7wvhzjC97Z+n1822fUfyTo+/wWx3egZgvQrQ9
-	HQzdV/MdEuxamODWX6QxcVEp9aUoFGAzaczLerT6sMRI/WyEhck6XY2CSjNfuT5V0soYbTLLVdK/m
-	Kkh+bL6LeaGJnQBfT6NKsiS/eMIpkAaeFKq4H8o6blm2/YiueOM/11CPFA2rvfJmkaEvwQ7cVFcf0
-	lpPiB4R9n0iLlWK+Ah8pWLV14zJyScA/sdO/TMo/ix96X0lDQpRv4xIitSaosEZhXx0pkgyragsG4
-	Nk6e481A==;
+	bh=lokzuDH29vEGPsWQb03oEOJfk1gQ6TdF6n9+9TV7rMU=; b=scA0OV+1U1cU4CVrXYZw8+BBoy
+	Ix4J4SicjWnvs02/Uh1zLgBf8zTT99+YIdzLXrxg4ENVgjPtMDdx5UsUHymLMcPORNFDmNaxx9A+2
+	V01+Qd8gCTGd7YSGCHZGR0J6gp8SNKZj/B9Fhh3MJH+pX+IqsEAQnDnzZiaX7WhkBZjo7lbHMEUP5
+	HfgYKRPg8Nxcy7fOQ08J8nWXzVF6hfF66olD8xEu9oU0kDDZ71/wxZjHwIDv2A1uxzzFARYVBGz0y
+	Zw+i9uemz5TCrhzm+Qu50Q2QEdwfDMq2pVtpy6A+OUGZmehyOuhwjh2u6z4B6jsCQcZabZm4e1QQw
+	FrdBS+Zw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffzB-00000008XEc-3aVx;
-	Mon, 21 Dec 2026 16:11:41 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xffz9-00000008XEG-10lv
+	id 1xfg4n-00000008Xer-2WxT;
+	Mon, 21 Dec 2026 16:17:29 +0000
+Received: from out30-100.freemail.mail.aliyun.com ([115.124.30.100])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfg4j-00000008XeR-18gr
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 16:11:40 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2DA0A1576;
-	Mon, 21 Dec 2026 08:11:35 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 6AA023F86F;
-	Mon, 21 Dec 2026 08:11:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797869497; bh=56ZS35fM/PzKs4J9tMyLVkUQKaVZWqDzJut0KnNHMZc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=WCF+pfuapUtLUdL+ytFidEf5vPg6tca3g1vi9bmzTlIjswXgHxA/ukNuyXXrNImXp
-	 BtmofsrTS290VvhhPVYSLrNIv3VYcIKawPBUz+iXuSAOUvhWCI103QSH8DBG8WLUft
-	 gmTx71Z6NDYvoYpavUGjrmeOt/FcicSjPvocjQZo=
-Date: Mon, 21 Dec 2026 16:11:35 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Dario Binacchi <dario.binacchi@amarulasolutions.com>
-Cc: Sudeep Holla <sudeep.holla@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	coresight@lists.linaro.org, regressions@lists.linux.dev,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-Message-ID: <20261221161135.GS7232@e132581.arm.com>
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com>
- <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com>
- <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
- <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+	Mon, 21 Dec 2026 16:17:27 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797869842; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=lokzuDH29vEGPsWQb03oEOJfk1gQ6TdF6n9+9TV7rMU=;
+	b=PfaPLCE1Jbjd6VUhomNpIfkaEYksyQm+VmOX/BI3t8DJveG2ch9XyykgzP8oU1R5WEIA4KyASfaYRO1sQOgDfCbpfLXFLJGHF4c17Lb6GwROMOvD2ebWgYHbeVKDE3qiNtlFPIIRT4Rl92m6wkHPiHd3tMelUVQ6B2dURJ7h26Y=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R941e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XHwxjnu_1797869820;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHwxjnu_1797869820 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 22 Dec 2026 00:17:22 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: will@kernel.org,
+	mark.rutland@arm.com
+Cc: bwicaksono@nvidia.com,
+	ilkka@os.amperecomputing.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH] perf/arm_cspmu: nvidia: Preserve legacy PMU matching
+Date: Tue, 22 Dec 2026 00:16:58 +0800
+Message-ID: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_081139_345427_8D855C0C 
-X-CRM114-Status: GOOD (  13.26  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261221_081726_342075_536A9FA0 
+X-CRM114-Status: GOOD (  15.89  )
+X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,46 +68,166 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-28.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 03:31:00PM +0100, Dario Binacchi wrote:
+Commit 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id
+matching") included variant and revision bits in every match. This
+dropped the existing product-only behavior for legacy PMUs when either
+field is nonzero.
 
-[...]
+Restore product-only matching for products that have no version-specific
+entries. Do not use this fallback for products with exact entries: an
+unknown version must use the generic implementation rather than the
+events and operations of another implementation sharing the product ID.
+Add the observed SCF variant/revision as an exact entry.
 
-> > Ideally, it should be just power domain needs to be turned on to read
-> > those registers.
-> 
-> That matches what I see. The ETM nodes of imx8mp.dtsi have no
-> power-domains property today.
+Match exact entries first, use the generic implementation when a product
+has exact entries but none matches, then try product-only legacy entries,
+and finally fall back to the generic implementation.
 
-Commit 9e8dff8e0978 ("pmdomain: core: Allow a non-CPU device in a
-CPU PM domain to do power on") allows genpd to wake an idle CPU to
-power on a domain it shares with another device. The Linux PSCI
-idle driver uses genpd to coordinate CPU idle states only in
-OS-initiated (OSI) mode.
+Fixes: 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id matching")
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/perf/arm_cspmu/nvidia_cspmu.c | 76 ++++++++++++++++++++++-----
+ 1 file changed, 63 insertions(+), 13 deletions(-)
 
-For platform-coordinated (PC) mode, the PSCI specification
-(DEN0022F.b, section 4.2.3.1) states, "In this mode, the PSCI
-implementation is responsible for coordinating power states."
-
-I assume the i.MX8MP uses PSCI PC mode. Its DT describes no PSCI
-power domains, so adding the "power-domains" property to the ETM
-nodes alone wouldn't allow genpd to wake CPU0 for the ID read.
-
-Given that we're still some way from supporting power domain
-control in PSCI PC mode, we could revert commit 65705b18162b
-("cpuidle: psci: Move initialization a bit earlier in the boot
-sequence"), although this might delay probing on OSI platforms.
-Another option is to use subsys_initcall() only when OSI is
-enabled and device_initcall() otherwise.
-
-Can we agree on this? I'd also like to hear Ulf's thoughts.
-
-Thanks,
-Leo
+diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+index af256f662731..44ab9edf737f 100644
+--- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
++++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
+@@ -63,6 +63,7 @@
+ #define NV_GENERIC_FILTER_ID_MASK    GENMASK_ULL(31, 0)
+ 
+ #define NV_PRODID_MASK	(PMIIDR_PRODUCTID | PMIIDR_VARIANT | PMIIDR_REVISION)
++#define NV_PRODID_LEGACY_MASK	PMIIDR_PRODUCTID
+ 
+ #define NV_FORMAT_NAME_GENERIC	0
+ 
+@@ -810,7 +811,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 	},
+ 	{
+ 	  .prodid = 0x10400000,
+-	  .prodid_mask = NV_PRODID_MASK,
++	  .prodid_mask = NV_PRODID_LEGACY_MASK,
+ 	  .name_pattern = "nvidia_nvlink_c2c1_pmu_%u",
+ 	  .name_fmt = NAME_FMT_SOCKET,
+ 	  .template_ctx = {
+@@ -828,7 +829,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 	},
+ 	{
+ 	  .prodid = 0x10500000,
+-	  .prodid_mask = NV_PRODID_MASK,
++	  .prodid_mask = NV_PRODID_LEGACY_MASK,
+ 	  .name_pattern = "nvidia_nvlink_c2c0_pmu_%u",
+ 	  .name_fmt = NAME_FMT_SOCKET,
+ 	  .template_ctx = {
+@@ -846,7 +847,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 	},
+ 	{
+ 	  .prodid = 0x10600000,
+-	  .prodid_mask = NV_PRODID_MASK,
++	  .prodid_mask = NV_PRODID_LEGACY_MASK,
+ 	  .name_pattern = "nvidia_cnvlink_pmu_%u",
+ 	  .name_fmt = NAME_FMT_SOCKET,
+ 	  .template_ctx = {
+@@ -880,6 +881,24 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
+ 		.init_data = NULL
+ 	  },
+ 	},
++	{
++	  .prodid = 0x2CF7B000,
++	  .prodid_mask = NV_PRODID_MASK,
++	  .name_pattern = "nvidia_scf_pmu_%u",
++	  .name_fmt = NAME_FMT_SOCKET,
++	  .template_ctx = {
++		.event_attr = scf_pmu_event_attrs,
++		.format_attr = scf_pmu_format_attrs,
++		.filter_mask = 0x0,
++		.filter_default_val = 0x0,
++		.filter2_mask = 0x0,
++		.filter2_default_val = 0x0,
++		.get_filter = nv_cspmu_event_filter,
++		.get_filter2 = NULL,
++		.data = NULL,
++		.init_data = NULL
++	  },
++	},
+ 	{
+ 	  .prodid = 0x2CF20000,
+ 	  .prodid_mask = NV_PRODID_MASK,
+@@ -1001,26 +1020,57 @@ static char *nv_cspmu_format_name(const struct arm_cspmu *cspmu,
+ 			impl->name = default_op; \
+ 	} while (false)
+ 
++static bool nv_cspmu_product_has_exact_entry(u32 pmiidr)
++{
++	const struct nv_cspmu_match *match;
++
++	for (match = nv_cspmu_match; match->prodid; match++) {
++		if (match->prodid_mask == NV_PRODID_MASK &&
++		    FIELD_GET(PMIIDR_PRODUCTID, match->prodid) ==
++		    FIELD_GET(PMIIDR_PRODUCTID, pmiidr))
++			return true;
++	}
++
++	return false;
++}
++
++static const struct nv_cspmu_match *nv_cspmu_match_get(u32 pmiidr)
++{
++	const struct nv_cspmu_match *match;
++
++	for (match = nv_cspmu_match; match->prodid; match++) {
++		if (match->prodid_mask == NV_PRODID_MASK &&
++		    (match->prodid & NV_PRODID_MASK) ==
++		    (pmiidr & NV_PRODID_MASK))
++			return match;
++	}
++
++	/* Products with exact entries use generic for unknown versions. */
++	if (nv_cspmu_product_has_exact_entry(pmiidr))
++		return match;
++
++	for (match = nv_cspmu_match; match->prodid; match++) {
++		if (match->prodid_mask == NV_PRODID_LEGACY_MASK &&
++		    (match->prodid & NV_PRODID_LEGACY_MASK) ==
++		    (pmiidr & NV_PRODID_LEGACY_MASK))
++			return match;
++	}
++
++	/* The terminating entry is the generic implementation. */
++	return match;
++}
++
+ static int nv_cspmu_init_ops(struct arm_cspmu *cspmu)
+ {
+ 	struct nv_cspmu_ctx *ctx;
+ 	struct device *dev = cspmu->dev;
+ 	struct arm_cspmu_impl_ops *impl_ops = &cspmu->impl.ops;
+-	const struct nv_cspmu_match *match = nv_cspmu_match;
++	const struct nv_cspmu_match *match = nv_cspmu_match_get(cspmu->impl.pmiidr);
+ 
+ 	ctx = devm_kzalloc_obj(dev, struct nv_cspmu_ctx);
+ 	if (!ctx)
+ 		return -ENOMEM;
+ 
+-	/* Find matching PMU. */
+-	for (; match->prodid; match++) {
+-		const u32 prodid_mask = match->prodid_mask;
+-
+-		if ((match->prodid & prodid_mask) ==
+-		    (cspmu->impl.pmiidr & prodid_mask))
+-			break;
+-	}
+-
+ 	/* Initialize the context with the matched template. */
+ 	memcpy(ctx, &match->template_ctx, sizeof(struct nv_cspmu_ctx));
+ 	ctx->name = nv_cspmu_format_name(cspmu, match);
 
