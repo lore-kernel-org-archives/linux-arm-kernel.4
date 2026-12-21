@@ -2,62 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3FDD6071C9C
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:38:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7998C6072053
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h3NTS4Ak;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UBfCwPFK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fcmRyADV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=L8jlvBlAnGwHSnmIou5dn6e4khzclADlyg0kXnhYPwE=; b=h3NTS4Akwcp00T
-	XSCpU/AMMqaxDZ+ymSqO5mpuoV16RKSop253Yjz+H3s9oypbE54RrhrNHqQvZWfc7sUxsmmhgjXNQ
-	RWmHElavOKKyz0dkVJqEyXBPQLH5FmaQuTG65VgA1heCOZigHiZdBNpkFP/p1GC/7xa91PNX4tAY0
-	fw/tLgiTufdcI9A3+BmVngzy7ASzx7XrAU+3iTgXJoK8TuTjfZiMXIOiJI7aGp40y5sRfKvai5CWj
-	rBX19eoeYZhKVBm/sIDzVyQvHzknvlhNXmqJWrBbMuH51wlAq3RQeii9DbriVYd1dblUFzAimLGRk
-	31BxIWVtbw3UI655hEnw==;
+	List-Owner; bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=; b=fcmRyADVtMf0mo
+	blq+LmcVh+7TZgkckceM4y3aZop6zjr8U2S9yu6gn2H3+Yutnxmzc5Wi+TWteUuVXl0WiFNr4ktzc
+	Ivdc/eEiMyDzqJUtnopPkC7vOah47WO6sg61xDVUrzYSq2kGnwEb1y9Wt38U7rtMUsydEu0wV0vZK
+	798vyWmWFykH85LZSML5yA10f4ITbDZQRpI7oingVla+E9afBbi7OyV94DxQAd3M5PWLYIPfab7td
+	W51kBhFr3J9GKVnRwoQqna3gW7oefgHNd5nuDpEbno/chTVFgAUL4l16brlC/QrcnSkJKRH5JZiHj
+	R+CaQZbKjQ/9E7sCGlwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhKz-00000008ldo-305T;
-	Mon, 21 Dec 2026 17:38:17 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhLl-00000008lvS-0hfF;
+	Mon, 21 Dec 2026 17:39:05 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhKf-00000008lVm-1Lbl
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:38:01 +0000
+	id 1xfhLj-00000008luB-2AhF;
+	Mon, 21 Dec 2026 17:39:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 083D145682;
-	Mon, 21 Dec 2026 17:37:57 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC7501F00AEB;
-	Mon, 21 Dec 2026 17:37:55 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 44C61456FA;
+	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24C1F000DA;
+	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874676;
-	bh=L8jlvBlAnGwHSnmIou5dn6e4khzclADlyg0kXnhYPwE=;
+	s=k20260515; t=1797874743;
+	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=UBfCwPFKIvtLRVPSOzaIq+eYOtvnjuVYLrjUtlluu1AbsAnUfIRzHJX1QfeuHBuAZ
-	 vNce7R+0US6HmgW+faLLqUeiRo46Ckk3ZsICP7Ht6GJgg/ydo7OrVn4pFcDsQuwYfQ
-	 WkboVOknR2yGipWo/CIAgByw9Xj3k85A4x/L7966tZlgCT7ANChttqWVz7/VrPKDgo
-	 b/sSXaBAVvl/DZfkviSBw4mUQ5InIz7JoYCwdyIoESnKKdDaGmLiDEANjDIO+p2+bj
-	 wiHOm8Gc45g1z9dThuiazO8f9KjwRD1EYpika3G25WT66DvgFMxWPNcjzYQ9eW9MIC
-	 NZw1wZwLSaF9w==
+	b=JqNUiM8aaLpXnl1cgIXBEBLkOaQKuPzNh4wGKpsusKP/nXiz9wbKLBftwdJGWIh2p
+	 BCrZnPtcftUpGjMJ0xKJl9TuN9YOopszYWXOnYdA7mxmhGTO1Aank7xCfy9mMI2p01
+	 hAUCkxAdWX03X12mpLvynaypclx98zSPSPUXYabMDilBZmEK1mRoRHfIOlpCz8CHqt
+	 3X7d+PHG0q7aZtwmcV58KbPcfAiKArq5bhwOBbFtmeQ9DZ5mNKnENrhara7ZW5QmrX
+	 sM78mlqJpgjetCddqnirenQYuB0uFZjeoDOVm3VxpM077KpGEhalHs0maFte0s53oO
+	 P9nYf+08RqRgA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Onkarnath <onkarnath.1@samsung.com>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Maninder Singh <maninder1.s@samsung.com>,
-	Russell King <rmk+kernel@armlinux.org.uk>,
+Cc: Shawn Lin <shawn.lin@rock-chips.com>,
+	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
+	jejb@linux.ibm.com,
+	martin.petersen@oracle.com,
+	heiko@sntech.de,
+	linux-scsi@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ARM: 9490/1: backtrace-clang: fix wrong sp usage for unwinding
-Date: Mon, 21 Dec 2026 12:01:56 -0500
-Message-ID: <20261221171316.1184659-801-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: rockchip: Improve RX noise immunity
+Date: Mon, 21 Dec 2026 12:02:31 -0500
+Message-ID: <20261221171316.1184659-836-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,6 +66,7 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -77,287 +78,311 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Onkarnath <onkarnath.1@samsung.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
 
-[ Upstream commit 358515f9f951e3140adda3795d0d0441db3f7436 ]
+[ Upstream commit c84374cf4d2cb0c6efff91f7a37e85656cbbd593 ]
 
-show_stack() can be called for any task, but c_backtrace is always
-unwinding frames based on "sp" register.
+Program VND_RX_SAVE_DET_CTRL for each RX lane to raise the receiver's
+tolerance against short transients on the incoming signal, as recommended
+by the Rockchip PHY team.
 
-Which leads to printing backtrace of current task instead of
-required task.
-
-Try with normal TC:
-==================
-       for_each_process(p){
-               sched_show_task(p);
-       }
-
-[7.433271] task:kthreadd        state:S stack:0     pid:2     tgid:2     ppid:0      task_flags:0x208040 flags:0x00000000
-[7.433633] Call trace:
-[7.433640] [<80113418>] (dump_backtrace) from [<80113510>] (show_stack+0x14/0x18)
-..
-[7.433676] [<8016749c>] (sched_show_task) from [<803cb324>] (meminfo_proc_show+0x6c/0x930)
-[7.434019]  r5:8158e300 r4:8b4882d0
-[7.434024] [<803cb324>] (meminfo_proc_show) from [<80365788>] (seq_read_iter+0x148/0x4bc)
-[7.434045] [<80365788>] (seq_read_iter) from [<803c044c>] (proc_reg_read_iter+0xb8/0xc4)
-[7.434060] [<803c044c>] (proc_reg_read_iter) from [<80377104>] (copy_splice_read+0x228/0x308)
-
-It should unwind frame based on passed "fp".
-(CONFIG_UNWINDER_FRAME_POINTER=y)
-
-Extra sp manipulation is needed only when c_backtrace()
-is called from dump_backtrace() with "frame == fp" i.e.
-NULL regs and not current task. (Suggested by Ard Biesheuvel)
-
-Otherwise passed "fp" should be used to unwind backtraces.
-
-With fix:
-=========
-[13.933732] task:kthreadd        state:S stack:0     pid:2     tgid:2     ppid:0      task_flags:0x208040 flags:0x00000000
-[13.934165] Call trace:
-[13.934604] [<80afa1a8>] (schedule) from [<8015426c>] (kthreadd+0x124/0x208)
-[13.934654]  r10:8100bbf0 r4:8116f440
-[13.934664] [<8015426c>] (kthreadd) from [<8010010c>] (ret_from_fork+0x14/0x28)
-[13.934691] Exception stack(0xf081df9c to 0xf081dfe4)
-
-Suggested-by:  Ard Biesheuvel <ardb@kernel.org>
-Reviewed-by: Nick Desaulniers <ndesaulniers@google.com>
-Signed-off-by: Onkarnath <onkarnath.1@samsung.com>
-Signed-off-by: Maninder Singh <maninder1.s@samsung.com>
-Signed-off-by: Russell King <rmk+kernel@armlinux.org.uk>
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+Link: https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid
+Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Verdict: YES.** It's a 3-line fix that makes the clang ARM32 frame-
-pointer unwinder walk the frame it was given. On this tree, a backtrace
-requested for any other task currently prints the caller's own stack
-instead.
+**Backport `c84374cf4d2c` to the checked-out Linux v7.3.6 tree.** Its
+RK3576 UFS driver omits a per-lane receiver setting recommended by
+Rockchip’s PHY team. The exact register, lane selectors, and value also
+appear in the RK3576 U-Boot driver. The Linux patch applies unchanged,
+and I cross-compiled the patched driver for arm64. The evidence supports
+a hardware reliability workaround. Its effect on field failure rates
+remains unmeasured. [Original submission](https://patch.msgid.link/20261
+029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid) ·
+[U-Boot driver](https://raw.githubusercontent.com/u-boot/u-
+boot/v2026.01/drivers/ufs/ufs-rockchip.c)
 
-## Phase 1: Commit message forensics
-- **1.1** Record: the subsystem is `ARM: backtrace-clang`. The verb is
-  "fix". The claim: `c_backtrace` ignores the frame pointer it is passed
-  and always unwinds from `sp`.
-- **1.2** Record: tags are `Suggested-by: Ard Biesheuvel`, `Reviewed-by:
-  Nick Desaulniers` (who co-authored the clang unwinder work), author
-  SoBs from Onkarnath and Maninder Singh (Samsung), and the `Signed-off-
-  by` of Russell King, the ARM maintainer, as RMK patch 9490/1. There is
-  no Reported-by, no Fixes: and no Cc: stable, which is expected for
-  this review.
-- **1.3** Record: `show_stack()` can be called for any task, but the
-  clang `c_backtrace` replaces the passed `fp` with `sp+24`.
-  `sched_show_task(p)` for kthreadd therefore printed the *caller's*
-  stack (`meminfo_proc_show`/`seq_read_iter`) instead of kthreadd's
-  (`schedule` from `kthreadd`). The message includes before and after
-  traces, so the author tested it.
-- **1.4** Record: this is an explicit bug fix and not disguised as
-  anything else.
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1** Record: one file, `arch/arm/lib/backtrace-clang.S`, +3/-1 (one
-  of the added lines is a comment). Only `c_backtrace` changes. It is a
-  single-file surgical fix.
-- **2.2** Record: before, the code ran `add frame, sp, #24`
-  unconditionally, so the r0 argument was discarded. After, it runs `cmp
-  frame, fp; addeq frame, sp, #24`. The fake frame is used only when the
-  passed frame equals the live `fp` register, which happens only for
-  `dump_backtrace(NULL regs, current)`. In the regs case and the other-
-  task case, the walk now starts at the passed frame.
-- **2.3** Record: a logic error, the wrong input was used for unwinding.
-  The GCC sibling `backtrace.S` uses `frame` directly, so only the clang
-  variant is broken.
-- **2.4** Record: the fix is obviously correct. Inside `c_backtrace`,
-  `fp` (r11) is still the frame pointer of `dump_backtrace`, which is
-  the value it passed for `tsk == current, regs == NULL`. A thread-saved
-  fp from another task, or `regs->ARM_fp`, cannot equal it.
-  `moveq`/`movne` already appear in the same file, so the conditional
-  form adds no assembler risk. Regression risk is very low. The only
-  behaviour change is in diagnostic output.
+- **1.1 Record:** Subsystem `scsi: ufs: rockchip`. Action `Improve`. The
+  stated intent is to increase the receiver’s tolerance to short
+  transients on the incoming UFS signal.
+- **1.2 Record:** All three trailers are `Signed-off-by: Shawn Lin
+  <shawn.lin@rock-chips.com>`, the `Link:` to the original submission,
+  and `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`.
+  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
+  stable trailers.
+  [Commit](https://git.kernel.org/mkp/scsi/c/c84374cf4d2c) · [Link trail
+  er](https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a
+  754e936270e5fb6a1@changeid)
+- **1.3 Record:** Lin identifies the electrical condition and attributes
+  the remedy to the Rockchip PHY team. The message gives no affected
+  kernel version, error log, reproduction procedure, or observed I/O
+  failure.
+- **1.4 Record:** “Improve” describes a hardware workaround here. The
+  patch programs a specific receiver attribute that the existing PHY
+  initialization omits. It makes no throughput claim.
 
-## Phase 3: Git history
-- **3.1** Record: `git blame` shows `add frame, sp, #24` came from
-  6dc5fd93b2f1ef, "ARM: 8900/1: UNWINDER_FRAME_POINTER implementation
-  for Clang" (2019, v5.4 era). The bug has existed since the clang
-  unwinder was added.
-- **3.2** Record: there is no Fixes: tag. The effective origin,
-  6dc5fd93b2f1ef, is an ancestor of HEAD.
-- **3.3** Record: the file's history is short (8900/1, the loglvl
-  addition, the printk index, "avoid crash on bogus frame pointer", IRQ
-  stacks). In mainline, 358515f9f951e is the only commit after
-  `d4664b6c987f8`. The fix is standalone, not part of a series, and has
-  no mainline follow-ups or reverts.
-- **3.4** Record: the authors are Samsung contributors, not ARM
-  maintainers. The fix was vetted by Ard and Nick and applied by RMK.
-- **3.5** Record: no dependencies. `git apply --check` applies cleanly
-  to v7.3.6.
+### Phase 2 — Diff
 
-## Phase 4: Mailing list
-- **4.1** Record: `b4 dig -a` shows v1 (2026-06-24, removed the `add`
-  entirely) and v2 (2026-08-05, conditional `add` as Ard suggested). The
-  applied version is v2. On v1, Ard wrote: "The existing code does seem
-  to be broken, as the provided frame pointer value is ignored
-  entirely", and noted that dropping the fake frame outright would lose
-  `dump_backtrace` in the `regs == NULL` case. The author retested with
-  Ard's version and showed that the current-task trace keeps
-  `dump_backtrace`. Nick reviewed v2. There were no NAKs and no stable
-  nomination.
-- **4.2** Record: the patch went to Ard, Nick, Russell King, Nathan,
-  linux-arm-kernel and llvm. The right people saw it.
-- **4.3** Record: no external bug report. The author found it with a
-  `for_each_process(sched_show_task)` test.
-- **4.4** Record: single patch, no series.
-- **4.5** Record: a `lei` subject search for "backtrace-clang" on
-  lore/all since 2026-06 returned only the 9 patch-discussion mails,
-  none on the stable list. A direct stable-list query timed out (lei) or
-  was refused by lore (curl 403).
+- **2.1 Record:** One file, `drivers/ufs/host/ufs-rockchip.c`, one
+  insertion, zero deletions. The sole hunk changes
+  `ufs_rockchip_rk3576_phy_init()`. [Local initialization
+  code](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:60)
+- **2.2 Record:** Previously, each lane’s RX setup ended after
+  programming `VND_RX_POWER_SAVING_CTRL`. The patch then writes `0x18`
+  to `VND_RX_SAVE_DET_CTRL`, while vendor PHY configuration is enabled.
+  The existing two-iteration loop selects RX lanes `0x4` and `0x5`.
+  [Lane and register definitions](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-rockchip.h:15)
+- **2.3 Record:** The mechanism is RK3576 receiver configuration. The
+  driver leaves vendor attribute `0x1e` unprogrammed in this sequence.
+  The added local DME command supplies the vendor-recommended value on
+  both lanes.
+- **2.4 Record:** The placement, lane addressing, and value agree with
+  the existing loop and the U-Boot implementation. The added call
+  follows its neighbors in ignoring the return value. A failed write is
+  logged by the DME helper, and this initializer continues. That limits
+  assurance that the setting took effect on a particular device. [DME
+  error handling](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
+  · [U-Boot implementation](https://www.mail-
+  archive.com/u-boot@lists.denx.de/msg556758.html)
 
-## Phase 5: Semantic analysis
-- **5.1** Record: modified function `c_backtrace` (asm).
-- **5.2** Record: there are two callers.
-  - `dump_backtrace()` in `traps.c`, used by `show_stack()` (so
-    `sched_show_task`, sysrq-t/w, the hung-task detector and RCU-stall
-    task dumps), by `show_regs()` (soft lockup, NMI/IPI CPU backtrace)
-    and by `__die()` (oops).
-  - The `CONFIG_DEBUG_USER` bad-syscall path at `traps.c:677`.
-- **5.3** Record: `c_backtrace` calls `dump_backtrace_entry` and
-  `dump_backtrace_stm`. Its loads are covered by `__ex_table` fixups.
-- **5.4** Record: any `show_stack(other_task)` call hits the bug, and an
-  unprivileged user can't reach it directly. The hung-task detector and
-  sysrq-t print the wrong stack every time. For the `regs` paths (oops,
-  `show_regs`), the trace now starts at the interrupted context instead
-  of the dumping code's own frames.
-- **5.5** Record: the GCC `backtrace.S` already uses the passed frame.
-  This fix makes the clang variant consistent with it.
+### Phase 3 — Git history
 
-## Phase 6: Local tree (v7.3.6)
-- **6.1** Record: the buggy line is present at `arch/arm/lib/backtrace-
-  clang.S:111`. The bug has been there since v5.4.
-- **6.2** Record: applies cleanly, verified with `git apply --check`.
-- **6.3** Record: no other fix for this is in the tree.
+- **3.1 Record:** Blame attributes the loop and adjacent RX writes to
+  `d3cbe455d6eb`, Shawn Lin’s initial Rockchip UFS driver. Ancestry
+  checks place its first mainline release at **v6.15** and confirm it is
+  an ancestor of local `HEAD`.
+- **3.2 Record:** There is no `Fixes:` target. The original driver and
+  its omission are independently identifiable from blame and file
+  history.
+- **3.3 Record:** Local file history includes controller-reset
+  sequencing (`b0ee72db9132`), a GPIOLIB build fix (`cda5f23eed84`), and
+  an include cleanup (`8ad1ddc50d15`). The RX loop still blames to the
+  initial driver. The candidate is standalone.
+- **3.4 Record:** Lin authored the initial driver and subsequent reset,
+  clock-return-value, and GPIOLIB fixes. That establishes direct
+  experience with this driver. Petersen is listed as a SCSI maintainer.
+  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24586)
+- **3.5 Record:** The register definition, lane selectors, DME helper,
+  and configuration sequence are all present. The local driver source
+  and header match the candidate’s parent byte-for-byte. No prerequisite
+  backport is needed.
 
-## Phase 7: Subsystem
-- **7.1** Record: ARM32 arch debug/unwind code. PERIPHERAL to IMPORTANT.
-- **7.2** Record: the file changes rarely. It is mature code with a
-  long-standing bug.
+### Phase 4 — Mailing lists and hardware evidence
 
-## Phase 8: Impact and risk
-- **8.1** Record: affects clang-built ARM32 kernels with
-  `CONFIG_UNWINDER_FRAME_POINTER=y`. `UNWINDER_ARM` is the AEABI default
-  and no in-tree defconfig sets the frame-pointer unwinder, so this is
-  config-specific.
-- **8.2** Record: triggers on every backtrace of another task and on
-  every regs-based dump.
-- **8.3** Record: wrong, misleading kernel diagnostics. Hung-task and
-  sysrq-t reports show the reporter's stack, which defeats deadlock and
-  hang debugging. There is no crash or corruption. Severity is MEDIUM-
-  LOW.
-- **8.4** Record: moderate benefit for the users it affects; very low
-  risk (a 2-instruction asm change that only alters which frame a print-
-  only routine starts from). The ratio is favourable.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
+  revision, submitted October 29, 2026. The three-message thread
+  contains Lin’s patch and two replies from Petersen confirming
+  application to the SCSI fixes tree. It contains no requested change,
+  objection, stable nomination, or hardware test result. [Original
+  thread](https://lore.kernel.org/linux-scsi/20261029151030.1.I61cd43e66
+  0b146e49d4380a754e936270e5fb6a1@changeid/T/)
+- **4.2 Record:** The submission went to SCSI maintainers James
+  Bottomley and Martin Petersen. Rockchip maintainer Heiko Stuebner,
+  `linux-rockchip`, and `linux-scsi` were copied. Petersen replied. The
+  other recipients supplied no review in the retrieved thread. [Archived
+  correspondence](/tmp/rockchip-ufs-review-Tw9w84LJ/thread.mbox)
+- **4.3 Record:** The `Link:` leads to the patch. Searches found no
+  separate incident report establishing an affected-user count or a
+  particular failure. There is hardware precedent: the published base of
+  a U-Boot series contains the exact write, and Alexey Charkov reported
+  testing UFS boot on a NanoPi M5 with a Biwin UFS module. That
+  establishes compatibility evidence for this setting on RK3576. The
+  report gives no before-and-after noise measurement. [U-Boot test-base
+  source](https://raw.githubusercontent.com/u-boot/u-
+  boot/6cdd7597a2fbfc1572c1b0af23d3daf1cefa2de7/drivers/ufs/ufs-
+  rockchip.c) · [Board test report](https://lists.denx.de/pipermail/u-
+  boot/2026-January/607134.html)
+- **4.4 Record:** `b4 dig -a` found a single v1 patch. The maintainer’s
+  final reply identifies it as `[1/1]`. No companion Linux patch is
+  required.
+- **4.5 Record:** Stable-archive queries for the exact subject and
+  register returned no matches. Broader Rockchip/UFS/noise terms
+  returned release and review traffic. I found no stable-specific
+  technical objection or nomination.
 
-## Phase 9: Synthesis
-**For:**
-- It's a real, demonstrated bug, with before and after output in the
-  commit message.
-- Ard confirmed the code "is broken", and the fix is his design.
-- It was reviewed by the clang unwinder's reviewer and applied by the
-  ARM maintainer.
-- It has been in mainline since v7.4-rc1 with no follow-ups.
-- The bug has been present since v5.4, and the patch applies cleanly
-  here.
+### Phase 5 — Code semantics
 
-**Against:**
-- The failure is diagnostic output only, not a crash.
-- It only matters for a non-default config.
-- Oops traces on these builds change shape: the faulting function
-  appears via the PC line of the register dump rather than as a "from"
-  line, which matches what upstream intended.
+- **5.1 Record:** `ufs_rockchip_rk3576_phy_init()` is the only modified
+  function.
+- **5.2 Record:** The RK3576 variant registers it as
+  `.phy_initialization`. `ufs_rockchip_hce_enable_notify()` invokes that
+  callback on `POST_CHANGE` after DME reset and enable succeed.
+  [Callback invocation](/home/sasha/linux-cve/drivers/ufs/host/ufs-
+  rockchip.c:36) · [Variant registration](/home/sasha/linux-
+  cve/drivers/ufs/host/ufs-rockchip.c:232)
+- **5.3 Record:** `ufshcd_dme_set()` selects a normal, local attribute
+  write. `ufshcd_dme_set_attr()` constructs `UIC_CMD_DME_SET` and sends
+  it through `ufshcd_send_uic_cmd()`. The initializer subsequently
+  performs its existing PHY MMIO writes, delays, and link setup. [DME
+  wrapper](/home/sasha/linux-cve/include/ufs/ufshcd.h:1584) · [Command
+  implementation](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
+- **5.4 Record:** The verified path runs from Rockchip platform probe
+  through `ufshcd_pltfrm_init()`, `ufshcd_init()`, host-controller
+  enable, and the `POST_CHANGE` callback. Host reset-and-restore also
+  re-enables the controller. The write therefore runs during bring-up
+  and reinitialization. I found no direct unprivileged entry point to
+  this initializer. [Platform initialization](/home/sasha/linux-
+  cve/drivers/ufs/host/ufshcd-pltfrm.c:695) · [Controller enable during
+  probe](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:11350) · [Reset
+  and restore](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8262)
+- **5.5 Record:** Neighboring RX attributes use the same per-lane
+  pattern. Searching the local UFS code found `VND_RX_SAVE_DET_CTRL`
+  only in the Rockchip header. The exact programming precedent is in
+  U-Boot.
 
-**Unresolved:**
-- I did not build-test the patched object.
-- No stable-list discussion could be confirmed beyond the lei result.
+### Phase 6 — Local applicability
 
-**Stable rules:**
-1. Obviously correct and tested: PASS. Before and after traces are in
-   the commit, and Ard's version was retested by the author.
-2. Real bug: PASS. Backtraces print the wrong task's stack.
-3. Important: PASS, marginally. The hung-task, sysrq-t and soft-lockup
-   diagnostics are unusable on these configs.
-4. Small: PASS (+3/-1).
-5. No new features: PASS.
-6. Applies to this tree: PASS (clean).
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  commit `1a0388846138`. The local initializer has the original two-lane
+  configuration and omits the candidate write. [Local RX
+  loop](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:77)
+- **6.2 Record:** `git apply --check --verbose` passed unchanged. I
+  applied the patch to a temporary copy of this revision and cross-
+  compiled `drivers/ufs/host/ufs-rockchip.o` with arm64 defconfig and
+  `CONFIG_SCSI_UFS_ROCKCHIP=y`. The patched source hash matches the
+  upstream postimage. [Compiled arm64 object](/tmp/rockchip-ufs-review-
+  Tw9w84LJ/build/drivers/ufs/host/ufs-rockchip.o)
+- **6.3 Record:** The register-name history contains only its original
+  definition on this tree. The local source, file history, and parent-
+  blob comparison show no equivalent fix in the driver.
 
-No exception category applies.
+### Phase 7 — Subsystem context
 
-**Decision:** stable regularly takes fixes for wrong-task stack
-unwinding, because broken hang and lockup reports block diagnosis of the
-serious bugs stable users hit. This one is tiny, maintainer-vetted,
-self-contained and applies cleanly. The benefit outweighs the very low
-risk.
+- **7.1 Record:** **PERIPHERAL** by platform reach. The change is
+  confined to the host driver matched by `rockchip,rk3576-ufshc`. It
+  configures the storage link on that hardware. [Device
+  match](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:240)
+- **7.2 Record:** UFS is actively maintained. The last 20 local UFS
+  changes include November 2026 core and host fixes. The Rockchip source
+  has seven commits in local history, and its RX loop still dates to the
+  initial driver.
 
-## Verification
-- [Phase 1] Read the full commit message of 358515f9f951e on
-  origin/master. Tags as listed. No Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Read the diff: `add` becomes `cmp`+`addeq`, one comment line
-  added. Read `dump_backtrace()` in `traps.c`: it passes the live `fp`
-  only for NULL regs and `tsk == current`.
-- [Phase 2] Compared with GCC `backtrace.S`: it uses `frame` from r0
-  directly, with no `sp` substitution.
-- [Phase 3] `git blame` attributes line 111 to 6dc5fd93b2f1ef, which
-  `git merge-base --is-ancestor` confirms is in HEAD (for-
-  linus-2019-09-27, the v5.4 cycle).
-- [Phase 3] `git log origin/master -- backtrace-clang.S`: no commits
-  after the fix. `--grep=358515f9f951`: no follow-ups.
-- [Phase 3] The fix is contained in v7.4-rc1, rc2 and rc5.
-- [Phase 4] `b4 dig -a`: v1 (2026-06-24) and v2 (2026-08-05). Read both
-  threads (b4 and lei): Ard's analysis and suggestion, the author's
-  retest, Nick's Reviewed-by, and the upload as RMK 9490/1.
-- [Phase 4] A lei search for subject "backtrace-clang" since 2026-06
-  returned 9 mails, all patch discussion and none on stable.
-- [Phase 5] Callers checked with grep: `dump_backtrace` (show_stack,
-  show_regs in `process.c:203`, `__die` in `traps.c:296`) and the
-  `CONFIG_DEBUG_USER` path at `traps.c:677`. `__ex_table` fixups are
-  present for the loads.
-- [Phase 6] `git describe`: v7.3.6. `git apply --check` of the upstream
-  patch: clean.
-- [Phase 8] Kconfig: `UNWINDER_FRAME_POINTER` is opt-in (default
-  `UNWINDER_ARM` with AEABI, AEABI default y). `backtrace-clang.o` is
-  built only with `CC_IS_CLANG`. No defconfig sets
-  `UNWINDER_FRAME_POINTER=y`.
-- UNVERIFIED: build test of the patched object; whether any stable-list
-  request exists (the lore stable query timed out or returned 403).
+### Phase 8 — Impact and risk
+
+- **8.1 Record:** Affected users are those running the Rockchip UFS
+  driver on a matching RK3576 controller. The local ROCK 4D and NanoPi
+  M5 device trees both enable that controller. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/ufs/host/Kconfig:147) · [ROCK
+  4D](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts:840) · [NanoPi
+  M5](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts:946)
+- **8.2 Record:** The setting is programmed on successful PHY
+  initialization. Its intended benefit arises when the incoming signal
+  has a short transient. The frequency of those transients and any
+  ability of unprivileged software to induce them are unverified.
+- **8.3 Record:** **MEDIUM** as a maintenance assessment for reduced
+  noise tolerance on a storage receiver. Field severity is unknown. The
+  sources establish no attributable I/O error, outage, crash, or data
+  corruption.
+- **8.4 Record:** **Moderate, platform-specific benefit; low regression
+  risk.** The PHY team identifies the condition and remedy, the matching
+  hardware has prior use of the value, and the backport adds two local
+  commands during initialization. The principal uncertainty is the size
+  of the improvement in service.
+
+### Phase 9 — Stable rules and decision
+
+- **9.1 Record:** In favor are the vendor’s specific recommendation,
+  prior RK3576 use of the exact setting, correct placement in the local
+  driver, clean application, and a successful arm64 build. The
+  limitations are the unchecked DME return and the absence of Linux
+  hardware measurements quantifying the benefit.
+- **9.2 Record:** The six requested criteria evaluate as follows. [Local
+  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
+  kernel-rules.rst:8)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Register, selectors,
+  placement, and value agree with RK3576 precedent. The patched Linux
+  object builds. Hardware compatibility evidence comes from U-Boot. |
+  | Fixes a real hardware issue | PASS | Rockchip identifies short-
+  transient susceptibility and specifies the receiver setting for it. |
+  | Important enough for stable | PASS | The local rules explicitly
+  include hardware quirks. This one addresses storage-link reliability
+  on supported boards. |
+  | Small and contained | PASS | One inserted statement in one SoC-
+  specific initializer. |
+  | No new feature or API | PASS | Uses the existing driver, attribute
+  definition, and command interface. |
+  | Applies to this checkout | PASS | Identical preimage, clean apply,
+  matching postimage, and successful target-object build. |
+
+- **9.3 Record:** The applicable exception is a **hardware-specific PHY
+  workaround** for an existing controller.
+- **9.4 Record:** The technical case supports applying the patch
+  unchanged to v7.3.6. The vendor recommendation and prior use of the
+  exact setting justify the narrow change without relying on an
+  unverified claim of data loss.
+
+### Verification
+
+| Phase | Actions and results |
+|---|---|
+| 1 | Located the exact non-merge commit with a path-limited subject
+search. `git show` verified the author, body, and three trailers. |
+| 2 | `git show --numstat --patch`, parent-source inspection, and header
+lookup verified the single insertion, configuration window, two
+selectors, and register address. |
+| 3 | `git blame -L 58,89`, path-limited file and author logs,
+`MAINTAINERS`, and `git merge-base --is-ancestor` established authorship
+and history. The introducing commit is absent from v6.14 and present in
+v6.15-rc1, v6.15, and local `HEAD`. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
+messages. This b4 version rejected combining `-w` and `-m`, so I reran
+them separately. Direct archive-page fetches failed, but b4 retrieved
+the thread and the lore mailbox searches succeeded. Checked the U-Boot
+release source, the board test’s stated base, and the test report. |
+| 5 | Semcode was unavailable. `git grep` and source inspection traced
+the variant callback, probe and reset callers, DME command, error
+handling, and neighboring writes. |
+| 6 | Checked the release tag, Makefile, source blobs, register history,
+and clean application. The first isolated build lacked an x86 syscall
+table used by kernel build preparation. After restoring that file from
+the same `HEAD`, the arm64 object built. `file`, `objdump`, and the
+source hash verified the architecture, compiled attribute/value, and
+upstream postimage. |
+| 7 | Read the device match, Kconfig, and the last 20 path-limited UFS
+commits to establish scope and activity. |
+| 8 | Checked board DT enablement and the initialization path against
+the vendor explanation and U-Boot evidence. **Unverified:** transient
+frequency, before-and-after Linux error rates, and field failure
+severity. |
+| 9 | Read the checked-out stable rules and checked mainline ancestry,
+scope, applicability, and test evidence against all six criteria. |
 
 **YES**
 
- arch/arm/lib/backtrace-clang.S | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/ufs/host/ufs-rockchip.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm/lib/backtrace-clang.S b/arch/arm/lib/backtrace-clang.S
-index 290c52a60fc65..9a10828992af0 100644
---- a/arch/arm/lib/backtrace-clang.S
-+++ b/arch/arm/lib/backtrace-clang.S
-@@ -107,8 +107,10 @@ ENDPROC(c_backtrace)
+diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
+index bac68f238e1c4..87308c9b1070c 100644
+--- a/drivers/ufs/host/ufs-rockchip.c
++++ b/drivers/ufs/host/ufs-rockchip.c
+@@ -82,6 +82,7 @@ static int ufs_rockchip_rk3576_phy_init(struct ufs_hba *hba)
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_PVALUE2, SEL_RX_LANE0 + i), 0x02);
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_OPTION, SEL_RX_LANE0 + i), 0xf6);
+ 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_POWER_SAVING_CTRL, SEL_RX_LANE0 + i), 0x69);
++		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_SAVE_DET_CTRL, SEL_RX_LANE0 + i), 0x18);
+ 	}
  
- /*
-  * Switches the current frame to be the frame for dump_stack.
-+ * (Only in case of current task using current registers)
-  */
--		add	frame, sp, #24		@ switch to false frame
-+		cmp	frame, fp
-+		addeq	frame, sp, #24		@ switch to false frame
- for_each_frame:	tst	frame, mask		@ Check for address exceptions
- 		bne	no_frame
- 
+ 	/* disable the mphy DME_SET cfg */
 -- 
 2.53.0
 
