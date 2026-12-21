@@ -2,73 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C74146075407
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:27:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC4046093EDA
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0ofFC6pk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QelrRy6t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tLm9RGn2;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h77jzogs
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=; b=0ofFC6pk7B/kHb
-	Q/xMAMT2OZZ+g+gw43XpJDL3Jv1DcyZjcvz4vGbGA5CbmHd++OS3hKXzxQXxCMJCtyY3dgVLT5vlo
-	ZLZ8mt0z/PPu7D+KfZkB06HBfqcnrW7lBGV2Dp7Ov4au4tKr4vVGSsfOO/LS5GazcMNOfA5pqEpUH
-	2Qe1/Xw4PEB+I9gJZukI8niCd9leCcjQrCg291p67ZKgrsC/jkTtbacvcehzUPDPqY19kYsdmORAj
-	q46q9gN4903KhoVv+n/Sm/xDZZahSO1Uoj4nXMOLNOjYwi8l7XL5arUWFJqW0Tjp6n6rdX5uKZVjr
-	PbubfQJnG33H6og0bJwg==;
+	List-Owner; bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=; b=tLm9RGn2NKwRPm
+	UbEAj8aiXKfW23v46wR/QvFxkk4xQ0su8JzVOlMDeRTWq2yH52YwAiaJTr77L/5VXZIY2PMNH+JUP
+	A081I2XN+eB6Z8xR68o/5Fm1Ag7OjnhrZKHnW+OtymwwLXCnkQZy75F4zVbEXSwjyGvU+bDVrgxaC
+	IMk4BshckTIzSHYeLLu0x+gXRfdGe3qHXA5tfDk9CbHLTdtQTWgu6z0NmGhOAeO6md6zFs7+ub6Sm
+	AFyxcc6I2FEyVozCw5gIzL+jjayPbJIey9m/jpz895HLkDuQN0+aSW/c9/rMqfa1k3El44Oaf/wVH
+	CsnqXvpYBXoe2Y7FdBnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhAC-00000008iJH-36ep;
-	Mon, 21 Dec 2026 17:27:08 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfhC5-00000008icW-1Qo2;
+	Mon, 21 Dec 2026 17:29:05 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhAB-00000008iIk-2b3X;
-	Mon, 21 Dec 2026 17:27:07 +0000
+	id 1xfhC3-00000008icI-4112
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:29:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5F8B44060D;
-	Mon, 21 Dec 2026 17:27:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D24CC1F000D9;
-	Mon, 21 Dec 2026 17:27:05 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 579E3623FE;
+	Mon, 21 Dec 2026 17:29:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA8E51F00AC4;
+	Mon, 21 Dec 2026 17:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874027;
-	bh=9IaON3P3DyaXkZ0wlVixr68hdMeBFb6FviszyId7d+Y=;
+	s=k20260515; t=1797874143;
+	bh=3/9ClSDhQ0f8vPCXp1Y3eqoEBfPyTC3GolD/8aUxU8M=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=QelrRy6t5GJDbB4B1SAMMU7Vz7yqGRMNZDPyA+n8bwOa7YMmxO3tC28b5wfbtxS09
-	 boM/Al9yZ4anhQulVyMPqOzxaAMXNMEkIUHzdMrWZ4r95Gg3AtRyTsu87aMNekNsm2
-	 t0TXUmCIHIBt4Q0h79b2307jB8oPKhNmS76mzwYQ5suTYjmgwgS0P6yOTjc9VDUF4J
-	 IoQceva851xcxglmtu9bw0MXUgveHvTAt9lgqFpguY0uHVgNPPp+K8G1SCxuMca7nL
-	 hFQrsony4ZgGj9DPUfw5f1YkadYeKWdLsQjcKeDpuJIUK6DgYgBFjxNJDvcN1QuvRv
-	 NbEOFbAeH6Imw==
+	b=h77jzogsQCjcs7jWYD9pAm8b9eyg7KEUOFpQuDUr8AhD3s9BrJ+r54A5KI9+fYPrP
+	 VWN1BC+r/KklkJqPri55L/lAnOa0lRAKXCWypZwLQk0uZHaST9X5XCTU/BRx4C9Rpk
+	 ImYflhXgF3ieUHWAX0jXNRRkzki61a3I7z7bPMd0PEpmD5WOw7OnyILH+BVfCVcvgq
+	 BFgqSjNOSvS7hnOjkeX01OoTa7THRD+V3iPYidon1yNgX0SCL+rVvYGB8agIrxll6x
+	 ah42Ro4UH/RF3pRatAILRvtacyRAm2G7U2MAsRp4Q4G2vYxmAgQn5oeMXcR2/TlxSp
+	 eeJsD4rmJYSmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+Cc: Ju Nan <junan76@163.com>,
+	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>,
+	Linus Walleij <linusw@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	hjc@rock-chips.com,
-	heiko@sntech.de,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	dri-devel@lists.freedesktop.org,
+	linus.walleij@linaro.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	linux-gpio@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] drm/rockchip: rk3066_hdmi: Convert to devm_drm_bridge_alloc() API
-Date: Mon, 21 Dec 2026 11:55:54 -0500
-Message-ID: <20261221171316.1184659-439-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
+Date: Mon, 21 Dec 2026 11:56:56 -0500
+Message-ID: <20261221171316.1184659-501-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,316 +88,407 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+From: Ju Nan <junan76@163.com>
 
-[ Upstream commit 5c0cdbee4fa4a621f871d6dc825e759db08a1a4a ]
+[ Upstream commit f33a24cc012d34f25bb9942681bd478a1757b806 ]
 
-Bridge drivers are expected to use devm_drm_bridge_alloc() instead of
-devm_kzalloc() for allocating and partially initializing a private
-driver struct embedding a struct drm_bridge.
+stm32_gpio_domain_activate() writes the EXTI interrupt multiplexer
+through a regmap obtained from the generic syscon driver. The irq core
+calls .activate from __setup_irq() with the raw desc->lock held, so this
+happens in a raw atomic section. regmap-mmio sets fast_io, and syscon
+does not ask for a raw spinlock, so the regmap is protected by a
+spinlock_t. On PREEMPT_RT that is a sleeping lock, which must not be
+taken there. lockdep reports it as soon as a GPIO interrupt is
+requested:
 
-Perform the API conversion and drop the now redundant manual
-initialization of the drm_bridge funcs pointer, following the pattern
-established by commit 9c399719cfb9 ("drm: convert many bridge drivers
-from devm_kzalloc() to devm_drm_bridge_alloc() API").
+ [ BUG: Invalid wait context ]
+ 7.1.13 #7 Not tainted
+ -----------------------------
+ kworker/u8:1/29 is trying to lock:
+ (syscon:117:(&syscon_config)->lock){....}-{3:3}, at: regmap_lock_spinlock
+ other info that might help us debug this:
+ context-{5:5}
+ 5 locks held by kworker/u8:1/29:
+  #0: ((wq_completion)async){+.+.}-{0:0}, at: process_one_work
+  #1: ((work_completion)(&entry->work)){+.+.}-{0:0}, at: process_one_work
+  #2: (&dev->mutex){....}-{4:4}, at: __device_attach_async_helper
+  #3: (&desc->request_mutex){+.+.}-{4:4}, at: __setup_irq
+  #4: (&irq_desc_lock_class){-...}-{2:2}, at: __setup_irq
 
-Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Acked-by: Maxime Ripard <mripard@kernel.org>
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
-Link: https://patch.msgid.link/20261001-bridge-alloc-conv-v1-1-f0a1fe040a86@collabora.com
-Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+The driver was already aware of running in atomic context there: it uses
+the _in_atomic() hwspinlock primitives around the very same access. The
+syscon lock is the one lock in that section it does not control.
+
+Program the mux from .alloc instead, which runs in a sleepable context.
+That callback already owns this resource: it reserves the mux line in
+pctl->irqmux_map under irqmux_lock, so writing the value it just claimed
+is a natural fit, and the value only depends on the bank.
+
+Nothing requires the mux to be reprogrammed at interrupt startup time:
+the domain has no .deactivate, .free() only releases the irqmux_map bit
+without touching the registers.
+
+Keep the access inside the existing irqmux_lock section rather than
+after it. hwspin_lock_timeout_in_atomic() deliberately skips the local
+lock that the other hwspinlock modes take, so its caller is responsible
+for disabling preemption and for excluding other local contexts; every
+other hwspinlock user in this driver relies on bank->lock for that.
+irqmux_lock plays the same role here, and it also turns the mux
+reservation and the mux write into a single critical section. Nesting
+the regmap spinlock_t inside irqmux_lock, itself a spinlock_t, is what
+the wait-context checker expects.
+
+Note that this bounds the semaphore hold time on !PREEMPT_RT only. On
+PREEMPT_RT spinlock_t disables neither interrupts nor preemption, so the
+hardware semaphore can be held across a preemptible section and a
+coprocessor contending for it may poll for an unbounded time. That is
+not introduced here: bank->lock is a spinlock_t too, so every existing
+hwspinlock user in this driver behaves the same way on PREEMPT_RT.
+Removing that exposure requires the EXTI mux regmap to be raw-spinlock
+based, which the syscon core does not currently offer, and is left for a
+separate change.
+
+While moving the code, release the mux reservation when the hwspinlock
+cannot be taken, which the .activate callback had no way of doing.
+
+Reported-by: Uwe Kleine-König <u.kleine-koenig@pengutronix.de>
+Closes: https://lore.kernel.org/all/20220202174430.pf37tt6lua2op3gc@pengutronix.de/
+Signed-off-by: Ju Nan <junan76@163.com>
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-I've finished the investigation and am writing up the verdict. In v7.3.6
-this "conversion" is really the fix for a crash when the RK3066 HDMI
-driver binds.
+# pinctrl: stm32: program the EXTI mux from .alloc instead of .activate
+(upstream f33a24cc012d3), evaluated for v7.3.6
 
-## Phase 1: Commit message forensics
+**Recommendation: backport to this tree.** The patch fixes a raw-
+spinlock nesting violation on PREEMPT_RT that lockdep reports on
+stm32mp1 boards when a GPIO interrupt is requested. It applies cleanly
+here. Its one prerequisite is already in 7.3.6. I found one narrow
+suspend/resume edge case that the patch could break; it is not verified
+on hardware and is described under "Concerns".
 
-**Step 1.1.** Record: subsystem `drm/rockchip: rk3066_hdmi`; verb
-"Convert"; it moves the driver from devm_kzalloc() to
-devm_drm_bridge_alloc().
+## Phase 1: Commit message
 
-**Step 1.2.** Record: Acked-by Maxime Ripard (DRM misc maintainer);
-Reviewed-by Luca Ceresoli, who wrote the bridge refcounting code and
-committed the patch; Link to patch.msgid.link 20261001-bridge-alloc-
-conv-v1-1. It has no Fixes:, Reported-by: or Cc: stable tag.
-
-**Step 1.3.** Record: the message presents this as API hygiene only. The
-cover letter says "Both changes are trivial and have no functional
-impact." No symptom is described.
-
-**Step 1.4.** Record: it is a hidden bug fix. The series comes out of a
-review thread (lore 743283af-753a-40bb-96f3-d05b1e38e186@collabora.com)
-about "[PATCH v11 13/74] drm/bridge: Fix NULL deref in drm_bridge_add()
-for legacy bridges". That patch said a zeroed `bridge->list` makes
-`drm_bridge_add()` call `list_del_init()` on NULL pointers, "panicking
-the kernel during probe. Only builds with CONFIG_DEBUG_LIST survive". It
-also said "This affects rk3066_hdmi". It carried `Fixes: 17805a15d175`.
-Maxime and Luca rejected the core workaround and asked for rk3066_hdmi
-to be converted instead. This commit is that conversion. So the "no
-functional impact" line in the cover letter is wrong for any tree that
-contains 17805a15d175.
+- **1.1 Subject:** subsystem `pinctrl: stm32:`. The verb is "program …
+  from .alloc instead of .activate", a move of code that is really a
+  locking fix.
+- **1.2 Tags:**
+  - Reported-by: Uwe Kleine-König (Pengutronix).
+  - Closes: Uwe's 2022 lore report, titled "lockdep splat on stm32, v5.8
+    .. v5.17-rc1".
+  - Signed-off-by: Ju Nan (author) and Linus Walleij (pinctrl
+    maintainer).
+  - No Fixes:, Cc: stable, Tested-by or Reviewed-by tags. Sebastian
+    Siewior's Acked-by on v3 was not carried into the commit.
+- **1.3 Body:** `.activate` runs from `__setup_irq()` with the raw
+  `desc->lock` held. It writes through a syscon regmap that is fast_io
+  and protected by a `spinlock_t`. On PREEMPT_RT that lock sleeps, so
+  taking it there is invalid. The message includes the lockdep "Invalid
+  wait context" splat, reproduced on 7.1.13. As a side fix, the mux
+  reservation is now released when the hwspinlock times out.
+- **1.4 Hidden fix?** Yes. It reads like a code move, but it is a lock-
+  context fix for a long-standing bug that was reported in 2022.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: one file, +4/-4. Functions changed:
-`rk3066_hdmi_register()` (drops the `bridge.funcs` assignment) and
-`rk3066_hdmi_bind()` (changes the allocator). It is a single-file
-surgical change.
-
-**Step 2.2.** Record:
-- **Before:** the struct is zeroed by devm_kzalloc. The bridge's `list`
-  is {NULL, NULL}, `refcount` is 0 and `container` is NULL.
-- **After:** `__devm_drm_bridge_alloc()` runs `INIT_LIST_HEAD`, sets
-  `container` and `funcs`, runs `kref_init`, and registers a devm put
-  action.
-- The funcs assignment becomes redundant because the allocator sets it.
-
-**Step 2.3.** Record: this is an initialization bug that leads to a NULL
-dereference. In this tree, `drm_bridge_add()` does the following:
-- It prints a DRM_WARN because `container` is NULL.
-- `drm_bridge_get()` calls `kref_get()` on a refcount of 0.
-  `__refcount_add()` sees `old == 0` and fires
-  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`, a full WARN.
-- `list_empty(&bridge->list)` compares `next` (NULL) with the head, so
-  it returns false, and `list_del_init()` runs.
-  - Without CONFIG_DEBUG_LIST, `__list_del(NULL, NULL)` or the hardened
-    `prev->next` check dereferences NULL, which oopses during bind.
-  - With DEBUG_LIST, the kernel reports list corruption instead.
-- `drm_bridge_attach()` prints the same DRM_WARN again.
-
-**Step 2.4.** Record: the fix is obviously correct. It uses the same
-pattern as dozens of drivers converted by 9c399719cfb9. Two people wrote
-it independently: Johan Jonker / Hüseyin BIYIK posted v1–v3 with an
-identical diff. Regression risk is minimal because bridge lifetime now
-follows the core's documented requirement.
+- **2.1 Scope:** one file, `drivers/pinctrl/stm32/pinctrl-stm32.c`,
+  +19/−27. It removes `stm32_gpio_domain_activate()`, adds the mux write
+  to `stm32_gpio_domain_alloc()` and drops `.activate` from
+  `stm32_gpio_domain_ops`. Surgical, single file.
+- **2.2 Flow change:**
+  - **Before:** `.alloc` reserves the `irqmux_map` bit under
+    `irqmux_lock`. On every `request_irq`, `.activate` takes the
+    hwspinlock and calls `regmap_field_write()` inside the raw
+    `desc->lock` region.
+  - **After:** `.alloc` reserves the bit, takes the hwspinlock, writes
+    the mux and releases the hwspinlock, all inside `irqmux_lock`. On
+    hwspinlock timeout it clears the bit again.
+  - The `-EBUSY` check still runs before the write, so a second bank
+    asking for the same line cannot overwrite the mux.
+- **2.3 Bug category:** synchronization / lock-context (wait-context)
+  violation, plus a small reservation leak on the error path.
+- **2.4 Quality:** small and readable, and the lock nesting is valid
+  (`spinlock_t` inside `spinlock_t`). The real behaviour change is
+  timing: the mux is now programmed once, when the mapping is allocated,
+  not on each `request_irq`.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: the driver became a bridge in 57d6811e8a6d1 (drm-
-next-2025-05-28, v6.16 cycle). That landed in parallel with the refcount
-work (30d1b37d4c022, same window), so the mass conversion 9c399719cfb9
-missed it.
-
-**Step 3.2.** Record: there is no Fixes: tag. The effective culprit is
-17805a15d1751 ("drm/bridge: add list of removed refcounted bridges",
-drm-next-2025-12-03). Its own message says it "requires adding
-INIT_LIST_HEAD(&bridge->list) in the bridge initialization code". `git
-merge-base --is-ancestor` shows it is in v7.3.6, along with
-30d1b37d4c022 and e6565e76e9774.
-
-**Step 3.3.** Record: recent history of the file in this tree includes
-640c55fc147f0 and eb79c9fa3c205. Upstream, the next commit on the file
-is 9283faedfc5fa ("Advertise HDMI 1.4 capabilities"), which is an
-unrelated feature. The fix is standalone.
-
-**Step 3.4.** Record: the author (Collabora) is active in Rockchip HDMI.
-The committer, Luca Ceresoli, owns the bridge refcount infrastructure.
-
-**Step 3.5.** Record: no dependencies. The `devm_drm_bridge_alloc()`
-macro exists here (include/drm/drm_bridge.h:1214), and `git apply
---check` succeeds cleanly.
+- **3.1 Blame:** `.activate` comes from 0eb9f683336d (2016). The regmap
+  write dates from 2018–2019 and the hwspinlock use from 290a9f937e5a
+  (2020). The code is present in this tree.
+- **3.2 Fixes: tag:** none, so there is nothing to follow.
+- **3.3 Series:** this is patch 2/2 of v4. Patch 1/2 is 544b3f8042dd7
+  ("Fix the unit of the hwspinlock timeout", which introduced the
+  `HWSPNLCK_TIMEOUT_MS` name). It is already in 7.3.6 as 60b667cd95104.
+- **3.4 Author:** Ju Nan, an occasional contributor. They also wrote the
+  irqchip/stm32mp-exti timeout fix d31fbbade43f8.
+- **3.5 Dependencies:** the only one is 1/2, which is present. The file
+  blob at the upstream parent (`241684cd383b5`) is identical to the blob
+  at HEAD, and `git apply --check` succeeds.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig -a` found two submissions:
-- **Johan Jonker's v1 (2026-08-23), plus v2 and v3:** same diff, never
-  applied.
-- **Cristian's [PATCH 1/2] (2026-10-01):** applied on 2026-10-16 as
-  5c0cdbee4fa4a (drm-next-2026-10-21, v7.4 merge window).
+- **4.1 Thread:** `b4 dig` found v4 at
+  `20261014160917.139241-4-junan76@163.com`.
+  - v1 used a raw-spinlock regmap approach and was dropped after review.
+  - v2 and v3 moved the write to `.alloc`.
+  - Sebastian Andrzej Siewior (PREEMPT_RT) acked v3: "It makes sense."
+  - Antonio Borneo (ST) raised a concern on v3: PA5 and PB5 would both
+    write the mux. v4 answers it by writing only after the `irqmux_map`
+    check passes; I confirmed this in the diff.
+  - The sashiko AI review of v4 2/2 found no issues. Its v4 findings
+    were on 1/2 only, about the PREEMPT_RT hwspinlock behaviour that
+    already exists.
+  - Linus Walleij applied the series for 7.4 and said: "perfect is the
+    enemy of good… follow up with separate fixes."
+- **4.2 Reviewers:** the pinctrl maintainer, the ST pinctrl developer
+  and the RT maintainer were all involved.
+- **4.3 Bug report:** Uwe's 2022 report shows the splat on stm32mp1 DK2
+  while booting 5.17-rc1, triggered when the stpmic1 PMIC probe requests
+  its IRQ. That is a common boot path on that board.
+- **4.4 Related:** this is 2/2 of the v4 series; 1/2 (the timeout fix)
+  is already in 7.3.6 (Phase 3).
+- **4.5 Stable discussion:** a lore search for the subject found only
+  the v1–v3 posting threads, nothing on the stable list.
 
-There were no objections to the change itself. The only friction was
-over credit between the two submitters.
+## Phase 5: Code semantics
 
-**Step 4.2.** Record: the right people were involved. Heiko Stübner
-(Rockchip maintainer), Maxime, Luca and the dri-devel and linux-rockchip
-lists were all on Cc.
+- **5.1 Functions:** `stm32_gpio_domain_alloc()` is modified;
+  `stm32_gpio_domain_activate()` is removed.
+- **5.2 Old and new callers:**
+  - Old path: `request_threaded_irq` → `__setup_irq`. That function
+    takes `raw_spin_lock_irqsave(&desc->lock)` at
+    `kernel/irq/manage.c:1596`, then calls `irq_activate()` at line
+    1744, which reaches `__irq_domain_activate_irq` → `ops->activate`.
+  - New path: `irq_create_fwspec_mapping()`, reached from
+    `stm32_gpio_to_irq()` or from DT interrupt parsing. That path
+    already sleeps (domain mutex).
+- **5.3 Callees:**
+  - The syscon regmap is fast_io; `drivers/mfd/syscon.c` sets no
+    `use_raw_spinlock`.
+  - On ARM, `PROVE_RAW_LOCK_NESTING` is `default y if ARCH_SUPPORTS_RT`
+    and cannot be turned off there. Every lockdep kernel on this
+    platform therefore hits the splat, and lockdep then disables itself.
+- **5.4 Reachability:** any GPIO IRQ request on STM32, typically at
+  boot.
+- **5.5 Similar code:** every other hwspinlock user in this driver
+  already runs under `bank->lock` (`spinlock_t`). The new `.alloc` code
+  follows the same pattern.
 
-**Step 4.3.** Record: the bug was reported by the Sashiko AI review
-(Closes: lore 20260731175016.C5D591F00AC4@smtp.kernel.org, cited in the
-rejected core-fix patch). That patch describes a kernel panic during
-probe for rk3066_hdmi. Maxime's reply: "it's now *required* that bridges
-use devm_drm_bridge_alloc() … So I don't think we should merge this
-patch". Luca's reply: "rk3066_hdmi is actually still using kzalloc, it
-should be fixed to use devm_drm_bridge_alloc()".
+## Phase 6: This tree
 
-**Step 4.4.** Record: patch 2/2 (lontium-lt8713sx, a redundant funcs
-assignment) is an unrelated cleanup and is not needed.
-
-**Step 4.5.** Record: I did not search lore/stable for a stable request
-(UNVERIFIED). Nothing in the threads I read mentions stable.
-
-## Phase 5: Semantic analysis
-
-**Step 5.1.** Record: the modified functions are `rk3066_hdmi_bind()`
-and `rk3066_hdmi_register()`.
-
-**Steps 5.2–5.4.** Record: the call chain is: platform probe →
-`component_add()` → rockchip DRM master bind → `rk3066_hdmi_bind()` →
-`rk3066_hdmi_register()` → `devm_drm_bridge_add()` → `drm_bridge_add()`.
-This runs on every boot of an RK3066 board with HDMI enabled
-(`rockchip,rk3066-hdmi` in rk3066a.dtsi:138). Userspace does not trigger
-it; boot does, every time.
-
-**Step 5.5.** Record: per the upstream discussion, the i.MX8 LDB drivers
-that were also suspected turned out to be already converted. rk3066_hdmi
-was the only remaining case.
-
-## Phase 6: Local tree
-
-**Step 6.1.** Record: the tree is v7.3.6. The buggy allocation is
-present (rk3066_hdmi.c, `rk3066_hdmi_bind`), and so is the
-`list_del_init` path that crashes (drm_bridge.c:458-459).
-
-**Step 6.2.** Record: the patch applies cleanly; the index blob
-f28d6a883e099 matches.
-
-**Step 6.3.** Record: the alternative core workaround was rejected and
-is not in this tree.
+- **6.1** The tree is v7.3.6 and the buggy `.activate` is present. ARM
+  and arm64 both `select ARCH_SUPPORTS_RT`, so PREEMPT_RT can be built
+  here.
+- **6.2** It applies cleanly (identical blob).
+- **6.3** No alternative fix is in the tree. Mainline is at 7.4-rc5 and
+  has no follow-up or Fixes: tag referencing f33a24cc012d3.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: DRM / Rockchip display driver. PERIPHERAL: only
-RK3066 (32-bit ARM) boards are affected.
-
-**Step 7.2.** Record: the subsystem is actively developed; the bridge
-core gained lifetime rework in the 6.16–6.19 cycles.
+- **7.1** STM32 pinctrl/GPIO IRQ, a peripheral driver. STM32MP1 is
+  widely used in industrial systems, which is where PREEMPT_RT is
+  common.
+- **7.2** The file is actively maintained, with several fixes in the
+  7.3.y line.
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: users of RK3066 SoCs with HDMI, such as
-MK808-class boards. Johan Jonker and Hüseyin BIYIK are among them, which
-is why they submitted it.
+- **8.1 Who is affected:** STM32 (MP1, MP13, MP25, F4/F7/H7) users. The
+  real benefit goes to PREEMPT_RT and lockdep kernels.
+- **8.2 Trigger:** any GPIO interrupt request, for example at boot.
+- **8.3 Severity:**
+  - On RT, a sleeping lock is taken inside a raw, irqs-off section. That
+    produces a might-sleep/lockdep splat on every request.
+  - If the regmap lock is contended (async probing, which is the context
+    in the reported splat), it becomes scheduling while atomic. That
+    needs a race on a single register write.
+  - On lockdep kernels the splat at boot disables lockdep for the rest
+    of the run.
+  - On !RT production kernels there is no functional bug.
+- **8.4 Benefit vs. risk:** medium benefit for RT users, and the fix is
+  small and single-file. The risk is low to medium because it changes
+  when the hardware is programmed.
 
-**Step 8.2.** Record: it triggers deterministically on every HDMI bind
-at boot. No race and no special setup are needed.
+## Concerns
 
-**Step 8.3.** Record: a NULL pointer oops in probe/bind on default
-configs, preceded by a refcount use-after-free WARN. Severity is
-CRITICAL for affected hardware: the display stack (and possibly the
-boot) breaks.
+These are inferred from reading the code and are not verified on
+hardware.
 
-**Step 8.4.** Record: high benefit for affected users at very low risk.
-It is an 8-line change using the standard API that all other bridge
-drivers already use.
+1. **Suspend edge case.** `stm32_pinctrl_restore_gpio_regs()` restores
+   the irqmux only for pins where `gpiochip_line_is_irq()` is true at
+   resume_early. Consider an IRQ that was mapped earlier but is not
+   requested at suspend time, for example a gpio-cdev line event fd that
+   was released, or a driver that calls `free_irq()` in suspend and
+   `request_irq()` in resume. If the SoC loses EXTICR context, that IRQ:
+   - was reprogrammed by `.activate` before this patch;
+   - stays at the reset mux value after this patch.
 
-## Phase 9: Synthesis
+   The window is narrow, it exists in mainline too, and nobody has
+reported it.
+2. **Failed parent allocation.** When `irq_domain_alloc_irqs_parent()`
+   fails (for example `-EPERM` for an EXTI event reserved for the secure
+   world or another CID), the mux has now already been written. Whether
+   the hardware ignores non-secure writes for such lines is not
+   verified. Before this patch no write happened in that case. Reaching
+   it requires a DT misconfiguration.
 
-**Step 9.1.**
+## Phase 9: Decision
 
-*For backporting:*
-- A deterministic NULL dereference on every bind in this tree, caused by
-  17805a15d175, which v7.3.6 contains.
-- The DRM maintainers explicitly picked this conversion as the fix and
-  rejected a core workaround.
-- Tiny diff, applies cleanly, the same change was written independently
-  twice, and it has a maintainer Ack plus a review.
+**9.1 Evidence**
+- For:
+  - It is a real, reported bug that has been reproducible since 5.8.
+  - The RT maintainer acked it, and the ST review concern was addressed.
+  - It is small, applies cleanly, and its prerequisite is already in the
+    tree.
+  - There is precedent for PREEMPT_RT sleeping-lock fixes in irq paths
+    going to stable, for example gpio: sch raw_spinlock.
+- Against:
+  - There is no functional benefit on !RT.
+  - It shifts hardware programming to a different time, which opens the
+    edge cases above.
+- Unresolved: whether EXTICR context is actually lost in the suspend
+  modes in use.
 
-*Against:*
-- It is described as a cleanup with "no functional impact" and has no
-  Fixes: tag.
-- The hardware population is niche.
+**9.2 Stable rules checklist**
 
-*Unresolved:*
-- No hardware test log of the oops on 7.3 was found. The crash mechanism
-  is confirmed by reading the code here (list.h:417-419, 239-243;
-  drm_bridge.c:445-460) and by the upstream author's own description.
-
-**Step 9.2.**
-
-| # | Criterion | Result | Evidence |
-|---|---|---|---|
-| 1 | Obviously correct and tested | PASS | Standard pattern; Ack and
-review; in mainline since v7.4-rc1 |
-| 2 | Fixes a real bug | PASS | NULL deref in `drm_bridge_add()` on this
-tree |
-| 3 | Important issue | PASS | Kernel oops at probe/bind |
-| 4 | Small and contained | PASS | +4/-4, one file |
+| # | Criterion | Result | Notes |
+|---|-----------|--------|-------|
+| 1 | Obviously correct and tested | PASS | Reproduced and tested by the
+author; reviewed |
+| 2 | Fixes a real bug | PASS | Reported 2022, reproduced 2026 |
+| 3 | Important issue | PASS (medium) | Invalid atomic sleep on RT;
+possible scheduling while atomic |
+| 4 | Small and contained | PASS | +19/−27, one file |
 | 5 | No new features or APIs | PASS | |
-| 6 | Applies to the local tree | PASS | `git apply --check` succeeds |
+| 6 | Applies to the local tree | PASS | Clean apply |
 
-**Step 9.3.** Record: no exception category applies. It is a plain bug
-fix.
+**9.3 Exception category:** none applies.
 
-**Step 9.4.** Decision: YES. The commit message understates it, but in
-any tree with 17805a15d175 this conversion is what stops the RK3066 HDMI
-driver from oopsing at bind.
+**9.4 Decision:** YES, with the suspend edge case recorded as a known
+residual risk.
 
 ## Verification
-- [Phase 1] Parsed the tags: Acked-by Ripard, Reviewed-by Ceresoli,
-  Link. No Fixes:, Reported-by: or Cc: stable.
-- [Phase 2] Read `drm_bridge_add()` in this tree (drm_bridge.c:445-472).
-  The DRM_WARN fires on NULL `container`; `drm_bridge_get()` then runs
-  `kref_get` on a refcount of 0; `list_del_init` runs on a list that is
-  not empty because its `next` is NULL.
-- [Phase 2] Read include/linux/list.h: `list_empty()` compares `next`
-  against the head (line 419); `__list_del()` writes through `next` and
-  `prev` (lines 239-243); with DEBUG_LIST off there is no NULL check
-  before the dereference. This confirms the oops.
-- [Phase 2] Read refcount.h:281-292: an add on 0 fires
-  `refcount_warn_saturate(REFCOUNT_ADD_UAF)`.
-- [Phase 3] `git merge-base --is-ancestor`: 17805a15d1751 and
-  30d1b37d4c022 are in v7.3.6; 5c0cdbee4fa4a (the upstream fix) is not.
-- [Phase 3] `git describe --contains`: 57d6811e8a6d1 is in drm-
-  next-2025-05-28, 17805a15d1751 in drm-next-2025-12-03, and
-  5c0cdbee4fa4a in drm-next-2026-10-21.
-- [Phase 3] `git show 17805a15d1751`: its message confirms it needs
-  INIT_LIST_HEAD-initialized bridges and added `list_del_init` to
-  `drm_bridge_add()`.
-- [Phase 4] `b4 dig -a`: two submission lines, Johan Jonker v1 (plus v2
-  and v3 on lore) and Cristian's 1/2 (applied).
-- [Phase 4] Read the mbox threads: Maxime's Ack, Luca's R-b and
-  "Applied" with sha 5c0cdbee4fa4a, the credit dispute, and no technical
-  objections.
-- [Phase 4] Read the 743283af thread: the core-fix patch describes the
-  panic and names rk3066_hdmi; Maxime and Luca rejected it in favour of
-  converting rk3066_hdmi.
-- [Phase 5] Read `rk3066_hdmi_bind()`, `rk3066_hdmi_register()` and
-  `rk3066_hdmi_unbind()` locally; the component bind path reaches
-  `devm_drm_bridge_add()`. The DT node exists in rk3066a.dtsi:138.
-- [Phase 6] `git apply --check` of 5c0cdbee4fa4a on v7.3.6 succeeds;
-  `devm_drm_bridge_alloc` is defined at include/drm/drm_bridge.h:1214.
-- UNVERIFIED: no actual boot log from RK3066 hardware on 7.3 was found.
-  The crash is established from code reading plus the upstream author's
-  description.
-- UNVERIFIED: I did not search the stable list for prior requests about
-  this commit.
+
+- [Phase 1] Read the full upstream message with `git show
+  f33a24cc012d3`. It has Reported-by and Closes tags; Fixes: and Cc:
+  stable are absent.
+- [Phase 2] Diff: +19/−27 in `pinctrl-stm32.c`. The write happens only
+  after the `-EBUSY` check, and the bit is cleared on hwspinlock
+  failure.
+- [Phase 3] `git blame`: `.activate` from 0eb9f683336d (2016) and the
+  hwspinlock from 290a9f937e5a (2020). The prerequisite 544b3f8042dd7 is
+  present as 60b667cd95104 (`[ Upstream commit … ]`).
+- [Phase 3] `git log f33a24cc012d3..origin/master --
+  drivers/pinctrl/stm32/` shows only the unrelated treewide
+  4dd10fbbeb9c3, so there is no follow-up fix. Mainline is at 7.4-rc5.
+- [Phase 4] `b4 dig -a` found the v4 series. Read the v4 thread: the
+  sashiko review of 2/2 was clean and Walleij applied it. Read the v1–v3
+  thread: Siewior's Acked-by on v3, Antonio Borneo's PA5/PB5 concern,
+  and v4's cover letter addressing it.
+- [Phase 4] Read Uwe's 2022 report: the stm32mp1 DK2 boot splat via
+  stpmic1 → `__setup_irq` → `stm32_gpio_domain_activate`.
+- [Phase 4] A lore subject search found no stable-list discussion.
+- [Phase 5] `kernel/irq/manage.c:1596` and `:1744` confirm
+  `irq_activate` runs under the raw `desc->lock`. `irqdomain.c:1978`
+  shows `.activate` is optional.
+- [Phase 5] `syscon.c` sets no `use_raw_spinlock`. In
+  `lib/Kconfig.debug`, `PROVE_RAW_LOCK_NESTING` is forced on with
+  `ARCH_SUPPORTS_RT`.
+- [Phase 5] The resume restore at `pinctrl-stm32.c:2048` and `:2088`
+  keys on `gpiochip_line_is_irq()`. It was added by e2f3cf18c3e2 to cope
+  with register loss across suspend.
+- [Phase 5] The parent `stm32mp_exti_domain_alloc()` returns `-EPERM`
+  for reserved events (line 514).
+- [Phase 6] `git describe` gives v7.3.6. The blob is identical to the
+  upstream parent and `git apply --check` succeeds.
+- UNVERIFIED: whether the STM32 low-power modes in use actually lose
+  EXTICR, so whether Concern 1 can happen in practice.
+- UNVERIFIED: whether non-secure EXTICR writes for secure-reserved lines
+  are ignored by the hardware (Concern 2).
 
 **YES**
 
- drivers/gpu/drm/rockchip/rk3066_hdmi.c | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ drivers/pinctrl/stm32/pinctrl-stm32.c | 46 +++++++++++----------------
+ 1 file changed, 19 insertions(+), 27 deletions(-)
 
-diff --git a/drivers/gpu/drm/rockchip/rk3066_hdmi.c b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
-index f28d6a883e099..39c65ee07caac 100644
---- a/drivers/gpu/drm/rockchip/rk3066_hdmi.c
-+++ b/drivers/gpu/drm/rockchip/rk3066_hdmi.c
-@@ -703,7 +703,6 @@ rk3066_hdmi_register(struct drm_device *drm, struct rk3066_hdmi *hdmi)
- 			 DRM_MODE_ENCODER_TMDS, NULL);
+diff --git a/drivers/pinctrl/stm32/pinctrl-stm32.c b/drivers/pinctrl/stm32/pinctrl-stm32.c
+index 241684cd383b5..98cf9c6f4b598 100644
+--- a/drivers/pinctrl/stm32/pinctrl-stm32.c
++++ b/drivers/pinctrl/stm32/pinctrl-stm32.c
+@@ -600,30 +600,6 @@ static int stm32_gpio_domain_translate(struct irq_domain *d,
+ 	return 0;
+ }
  
- 	hdmi->bridge.driver_private = hdmi;
--	hdmi->bridge.funcs = &rk3066_hdmi_bridge_funcs;
- 	hdmi->bridge.ops = DRM_BRIDGE_OP_DETECT |
- 			   DRM_BRIDGE_OP_EDID |
- 			   DRM_BRIDGE_OP_HDMI |
-@@ -747,9 +746,10 @@ static int rk3066_hdmi_bind(struct device *dev, struct device *master,
- 	int irq;
- 	int ret;
+-static int stm32_gpio_domain_activate(struct irq_domain *d,
+-				      struct irq_data *irq_data, bool reserve)
+-{
+-	struct stm32_gpio_bank *bank = d->host_data;
+-	struct stm32_pinctrl *pctl = dev_get_drvdata(bank->gpio_chip.parent);
+-	int ret = 0;
+-
+-	if (pctl->hwlock) {
+-		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
+-						    HWSPNLCK_TIMEOUT_MS);
+-		if (ret) {
+-			dev_err(pctl->dev, "Can't get hwspinlock\n");
+-			return ret;
+-		}
+-	}
+-
+-	regmap_field_write(pctl->irqmux[irq_data->hwirq], bank->bank_ioport_nr);
+-
+-	if (pctl->hwlock)
+-		hwspin_unlock_in_atomic(pctl->hwlock);
+-
+-	return ret;
+-}
+-
+ static int stm32_gpio_domain_alloc(struct irq_domain *d,
+ 				   unsigned int virq,
+ 				   unsigned int nr_irqs, void *data)
+@@ -645,10 +621,27 @@ static int stm32_gpio_domain_alloc(struct irq_domain *d,
+ 	if (pctl->irqmux_map & BIT(hwirq)) {
+ 		dev_err(pctl->dev, "irq line %ld already requested.\n", hwirq);
+ 		ret = -EBUSY;
+-	} else {
+-		pctl->irqmux_map |= BIT(hwirq);
++		goto unlock;
++	}
++
++	pctl->irqmux_map |= BIT(hwirq);
++
++	if (pctl->hwlock) {
++		ret = hwspin_lock_timeout_in_atomic(pctl->hwlock,
++						    HWSPNLCK_TIMEOUT_MS);
++		if (ret) {
++			dev_err(pctl->dev, "Can't get hwspinlock\n");
++			pctl->irqmux_map &= ~BIT(hwirq);
++			goto unlock;
++		}
+ 	}
  
--	hdmi = devm_kzalloc(dev, sizeof(*hdmi), GFP_KERNEL);
--	if (!hdmi)
--		return -ENOMEM;
-+	hdmi = devm_drm_bridge_alloc(dev, struct rk3066_hdmi, bridge,
-+				     &rk3066_hdmi_bridge_funcs);
-+	if (IS_ERR(hdmi))
-+		return PTR_ERR(hdmi);
++	regmap_field_write(pctl->irqmux[hwirq], bank->bank_ioport_nr);
++
++	if (pctl->hwlock)
++		hwspin_unlock_in_atomic(pctl->hwlock);
++
++unlock:
+ 	spin_unlock_irqrestore(&pctl->irqmux_lock, flags);
+ 	if (ret)
+ 		return ret;
+@@ -683,7 +676,6 @@ static const struct irq_domain_ops stm32_gpio_domain_ops = {
+ 	.translate	= stm32_gpio_domain_translate,
+ 	.alloc		= stm32_gpio_domain_alloc,
+ 	.free		= stm32_gpio_domain_free,
+-	.activate	= stm32_gpio_domain_activate,
+ };
  
- 	hdmi->dev = dev;
- 	hdmi->drm_dev = drm;
+ /* Pinctrl functions */
 -- 
 2.53.0
 
