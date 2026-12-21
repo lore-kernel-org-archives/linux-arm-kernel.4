@@ -2,83 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B063606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 14:00:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42394606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 14:17:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EatNNJe8;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkwqjZrG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kdZXstUD;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DofCheab
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=EZH5BScfdDfbh6yx4RatWu8TLwsl8vNQm2zjuXpxk4o=; b=EatNNJe8OWl8pOu0Qf+dwTeED5
-	Zr1vv8f3mEWAqKPQzY6AXMsI86e+jI0HFEYQzIzT6G7XfEGyAMprZMG39f/p5YJf4hPtENmarDzmL
-	bFE7sGPAFSiqcYDceRYdfi+3bpLiwZCUTzYlefZrrjOn2jFCY7E5GxxnoW+8d+ery6XTRLIAFfpiN
-	QKnD8ADuiKpVrTApLHfhZpuXrpiLQqb8P2oqQNnB3x3FrU5efkKHdEIOa5S7eavwc5AGSOQsyjWpf
-	DkWsIPLObWKHK/4WkL8ou9h692fmDYPjvoSc6wNZjhVy1gUVQM8mLvIJ27T4nJzX8Xl9+Mjl/GNge
-	SEh0oeOw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=qzEaAeNP90gDiBw3eqKOY3VS6/N5ti0a+aEihHwso5E=; b=kdZXstUDERcu3V
+	/UMO8XKOiBkldOld1k6u+JCSmbSNWCD/+sG2nCI5hJb/6wSMYCBXWvIjClmGJDlfB3GJTZpmWgbwY
+	OGjwlGV1FayI69XC40SUTmQ4azUZ2Eqc2Jnu9c96F85Y/ui/Eas2qCCodAJX6FudvPe/yePXwUlJK
+	uN/BtTINE248iLK/6iyoVNiUeG7fP5eIgCzWfeF47OFPwtlkJD+2C2agGHuOImkY9cIAhdF0citcU
+	xLolEtQUgWfPfGZIJ/Jnxy01cRIVgRGwzQRm399ymgMiddnS89qisQf10uxiHiPpqGIG20SNzO8Gg
+	p8bYEI+Z1QnZ4hd0x2+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdw2-00000008Exf-1cHy;
-	Mon, 21 Dec 2026 14:00:18 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfeCY-00000008GKN-1brN;
+	Mon, 21 Dec 2026 14:17:22 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdw1-00000008ExC-0jfR
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 14:00:17 +0000
+	id 1xfeCW-00000008GK1-1zxL;
+	Mon, 21 Dec 2026 14:17:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 89AB94409E;
-	Mon, 21 Dec 2026 14:00:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0490E1F000D9;
-	Mon, 21 Dec 2026 14:00:11 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8A3B960620;
+	Mon, 21 Dec 2026 14:17:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F9721F000D9;
+	Mon, 21 Dec 2026 14:17:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797861616;
-	bh=EZH5BScfdDfbh6yx4RatWu8TLwsl8vNQm2zjuXpxk4o=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CkwqjZrGH1UJEo56fP8rq8zjgN7ylhMYxwQQG+0aiZ0DhFTMixYb4USgrxP2PWKfP
-	 Mvd7TmyGx5L/4E1lHyYr6UbCdFRylMxcLNl7Li3GW8RY6+ea6QwSySTHV0xdXjPu8W
-	 qS/yDEOM+O+3HQSqZnzs4sOLMnB2oMnLtHtwOCDBoPSCNYBmluPnJu2bXlJ9fFNzy9
-	 RAKVKtg+pjM/08riZrLYuZEmdzQdNfS1db7ivHyIHkuwJ9UBwKtxOGVxbYDcfwSBvG
-	 h16ew9ERGGm6uaotkMV1D5yg1pXBgmfBuqQ8hNWokS6X9KZJg0qXAqEVjRy2Ib2vFp
-	 xpN78P/WIYdiA==
-Date: Mon, 21 Dec 2026 14:00:09 +0000
-From: Sudeep Holla <sudeep.holla@kernel.org>
-To: Leo Yan <leo.yan@arm.com>
-Cc: Dario Binacchi <dario.binacchi@amarulasolutions.com>,
-	Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org,
-	Sudeep Holla <sudeep.holla@kernel.org>, regressions@lists.linux.dev,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thorsten Leemhuis <regressions@leemhuis.info>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>,
-	linux-pm@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
-	Christian Loehle <christian.loehle@arm.com>,
-	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>,
-	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>,
-	Fabio Estevam <festevam@gmail.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
- ETM nodes
-Message-ID: <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
-References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
- <20261221101846.GO7232@e132581.arm.com>
- <20261221-new-sage-elephant-bdcd20@sudeepholla>
- <20261221115957.GQ7232@e132581.arm.com>
+	s=k20260515; t=1797862639;
+	bh=qzEaAeNP90gDiBw3eqKOY3VS6/N5ti0a+aEihHwso5E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=DofCheabCJMcs1sYGALOAgJBBYQ1/4aELtoV2vGkZlFjpHEtjTU7ClfvwihbTTcH6
+	 HdVHpyuuM7hbY3/2DfqJQFVFnW42DG6JY4qt93In+h9RjBfdlWEORoCCzjEGWBsN/u
+	 PUlRJ6+Qf54sSukGJOd+9V77iow7wpgvXQTvstsnCefAR8W8eDqjTjRRf1wRYoelWr
+	 DB4fdKC6CKoyHLENtEtAW0TuM5w2Zsq39ODGokOIAMueed+coPR57OtLuZtl3DKV1q
+	 UxJtyx8mtGo1fiPJtosJCv0zmXeDSUarVcdLyPO1xb+Rb7pHhifQMpn1S2xxsHlOAn
+	 wS570/UVUuQIA==
+Message-ID: <6a90eec3-356e-4486-ae51-807f0a2dcdc3@kernel.org>
+Date: Mon, 21 Dec 2026 15:17:13 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261221115957.GQ7232@e132581.arm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/5] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
+To: jiangtianyou189@gmail.com, robh@kernel.org, s.nawrocki@samsung.com,
+ krzk+dt@kernel.org, vkoul@kernel.org, conor+dt@kernel.org,
+ peter.griffin@linaro.org
+Cc: linux-kernel@vger.kernel.org, alim.akhtar@samsung.com,
+ m.szyprowski@samsung.com, mani@kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ neil.armstrong@linaro.org
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v4-1-322e6107aad7@gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-1-322e6107aad7@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -89,63 +117,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
-> On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
+On 21/12/2026 14:27, Jiang Tianyou via B4 Relay wrote:
+> From: Jiang Tianyou <jiangtianyou189@gmail.com>
 > 
-> [...]
+> Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+> reference and bus clocks, three bridge clocks and four functional
+> clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+> two-clock interface on older SoCs. The internal HSIC link has no VBUS.
 > 
-> > > The change below uses a CPU hotplug callback to read the ID on that
-> > > CPU, either at device registration or when the CPU comes online.
-> > > Could you confirm if it can fix the issue?
-> > > 
-> > 
-> > Well that is still not complete solution as we may need to take care of
-> > the same in CPU suspend/resume path ?
+> Samsung's exynos7420.dtsi lists the AHB, AHB-to-AXI and AXI upsizer
+> gates on both the host and the PHY. The PHY sequence also accesses
+> the EHCI interface before the host can use the link. Keep the bus
+> path available throughout PHY power-up and power-down.
 > 
-> If the CPU is already online, cpuhp_state_add_instance() runs the
-> callback on that CPU. If the CPU is idle, it has to wake up to read
-> the ID. So I don't see how the local read could race with CPU
-> suspend or resume. Am I missing anything?
-> 
-
-OK, if it is always local read, then it should be fine. I was thinking if
-there is any sysfs entry that can be force read on any CPUs.
-
-> > Just disable coresight on this
-> > platform or don't do power management. Looks like both are mutually
-> > exclusive features on this platform(either because of h/w or f/w limitations)
-> 
-> It's common to enable both CoreSight and CPU PM.
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> ---
+>  .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 53 +++++++++++++++++++++-
+>  1 file changed, 51 insertions(+), 2 deletions(-)
 > 
 
-Understood, I was referring only this platform.
+Four versions within two or three days. It seems we need to stop
+reviewing and give you time.
 
-> The ETMv4 driver already reads the ETM registers on the local CPUs.
-> CoreSight also has callbacks to save and restore context across CPU
-> suspend and resume.
-> 
+I also think my comments were not really addressed nor responded to.
 
-Agreed.
-
-> I think we can keep both features enabled if the AMBA bus driver
-> also reads the ID on the associated CPU.
-> 
-
-Ideally, it should be just power domain needs to be turned on to read
-those registers. We can't may AMBA peripheral ID register reads CPU
-specific, that may need some new binding. As Suzuki points out, the cpu
-property doesn't explicitly call this out today and (re)using that may
-cause issues as it was never intended for that and we may break
-compatibility if we try to use it now.
-
--- 
-Regards,
-Sudeep
+Best regards,
+Krzysztof
 
