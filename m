@@ -2,65 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47B07606A6B8
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63533606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:14:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R9v3/l8T;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LqIwhZ9S
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RDNmCSxM;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EDRG5mpT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=T4s5CV7ZHWS3ZciffCl3XBC5OvIsne0zAPraxuy3Kl8=; b=R9v3/l8TOgXUQ6
-	PJ/tJcdndZ/tJ7vrZTvSQqSkQTiAHhnJQTQyx3rmuckmm2T97KGNNCvB8bNK2OaDj7jXuEpQWUHPf
-	edYX04QHpIWMX5wj+JQIAeF1F2Hfil0ftwUppzH2jdzPe+qOgc9cwdzj6FCVp7XF6zwRdHp1WAk4w
-	qDLmoZgaoY+6lMu/pY1O7K6mZNAPiDtrVmKJzbWWkBjkf82ozPVyqrAFMukyfC5HMOLubElC+GbFp
-	STknZBnQwp3UZYuoz8cSTdvJUjMtM9Vn7rrJKadLWWbOuu2GdgIACJJQKvUW1AnUh7ozqje3K0vXw
-	Z62MqswCpQH6+IKw5tow==;
+	List-Owner; bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=; b=RDNmCSxMhn/wNL
+	alRPeVS8VAVERhUilFxsCCIgHrvZ0kR6cQ8th0RYil/wsC3svWTKwLp8qyBUw8zGDQt703siDbRC/
+	I06ppsV3yqxZlwVyELUIA3G6y7dJoZbdR7ExETlPE9mv4qKVV57QmfBG/mb6b+P6sqfQCc91VATSv
+	8nBvsI6rN2xUHZunWG8hi5sgRxu0JfCtHgiSTq9OBbU/eYgZFaDKW0Z53Szk8L890DPmAte60ATKp
+	k3yCpwh5UwZ6qqOcjQYCpTs4jNv53n6uGe9CqibCAoVDQpf8I6fSSiSlsTUYyx1tEzrQJriWVUyS6
+	FIqCSHLuObPehF2Xw7Pw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxS-00000008dcd-0Lzs;
-	Mon, 21 Dec 2026 17:13:58 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xfgxh-00000008dkm-2ZE9;
+	Mon, 21 Dec 2026 17:14:13 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgxQ-00000008dbQ-0myd
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:13:56 +0000
+	id 1xfgxe-00000008diy-2q3v;
+	Mon, 21 Dec 2026 17:14:12 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 5DD6D600BC;
-	Mon, 21 Dec 2026 17:13:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 91F471F000DD;
-	Mon, 21 Dec 2026 17:13:53 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 02425447F7;
+	Mon, 21 Dec 2026 17:14:10 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81AB11F000E4;
+	Mon, 21 Dec 2026 17:14:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873235;
-	bh=T4s5CV7ZHWS3ZciffCl3XBC5OvIsne0zAPraxuy3Kl8=;
+	s=k20260515; t=1797873249;
+	bh=H/QCZeTDmwBfIxrjbGUp4Y5SwUO8/u9P48JFG2/aH68=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=LqIwhZ9SZRZ6uEt8GCh5qjUEbwKgezaE5jsJO5lbkFH/trq0k4YRBZ0pr728N4xqv
-	 45xFE51r0sLo6G7eGTeva5GTzqdxG78H3XmvFly76IE9WDBUOK6K5ozazksAgGQ+qu
-	 WJ25Qyck5JyaYAUbyzKXqy4DNBbLQhZvG/XM73cHJRbIRdAeT44K4ZUOTwy3WG9ORw
-	 6KZdOK0Wlx0+BJai7L14PgGbM44KUVMLAqmjZ2LVRLjxCd2rRlSz5AKOPZzETMxIfJ
-	 HoUphX/g6dLozy7Wm97pOny5CA2pPFGWGPPetk7ZRA1422W5e8LYin2MtEgFL3OX0W
-	 +xP9fOr0FQ13Q==
+	b=EDRG5mpTUsdZTeAS0got5xoCwn5VOW9Qbmtjyg/RlxxTB7KZ8r5eayurP4aVQ1vTD
+	 YzcKxtkdeaB7ekr0KjXLrwW0TW9J8bIRdRYqeFaHWZrbHjTfCwOujeHgDzRZ8bPKrS
+	 dMsN3BKIBL7RvMIr+CyY5dTjIo0mK0PcgWOFK/FJLmXUQ48VWMRUD+4G62gXSLJNpC
+	 8AbNvVVxsB4c6YJEXObIiONghTlYEpW4pHhf7NbLly1b0Eyql5pBJNIMC1+E1YWr2I
+	 S7PxAwK7rSOfHRIU4QtfEQPzkHh9b6uNdYNxK7TpZCwNqmBC69BgnGZcERh6NVXCUm
+	 pC+5tx7Yd0/Ww==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: jiawen <1298662399@qq.com>,
-	Inki Dae <inki.dae@samsung.com>,
+Cc: Igor Velkov <iav@iav.lv>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
 	Sasha Levin <sashal@kernel.org>,
-	sw0312.kim@samsung.com,
-	kyungmin.park@samsung.com,
-	airlied@gmail.com,
-	daniel@ffwll.ch,
-	krzysztof.kozlowski@linaro.org,
-	dri-devel@lists.freedesktop.org,
+	tglx@linutronix.de,
+	maz@kernel.org,
+	khilman@baylibre.com,
+	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] drm/exynos: fimd: fix clock leak on resume error path
-Date: Mon, 21 Dec 2026 11:48:56 -0500
-Message-ID: <20261221171316.1184659-21-sashal@kernel.org>
+	linux-amlogic@lists.infradead.org
+Subject: [PATCH AUTOSEL 7.3-6.1] irqchip/meson-gpio: Allow the GPIO interrupts to wake the system
+Date: Mon, 21 Dec 2026 11:49:04 -0500
+Message-ID: <20261221171316.1184659-29-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -88,199 +85,336 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: jiawen <1298662399@qq.com>
+From: Igor Velkov <iav@iav.lv>
 
-[ Upstream commit d04392ce52d33bce4d532bd8b965151ed4ce8670 ]
+[ Upstream commit 5b6e2a46b80ddbc93e72eb4f01519b0c8c3e0ef0 ]
 
-exynos_fimd_resume() can fail when clk_prepare_enable() succeeds for
-bus_clk but fails for lcd_clk. The function returns the error without
-disabling bus_clk, leaving it prepared and enabled.
+meson_gpio_irq_chip has neither .irq_set_wake nor IRQCHIP_SKIP_SET_WAKE,
+so enable_irq_wake() fails with -ENXIO for every interrupt routed through
+it, and such an interrupt never gets IRQD_WAKEUP_STATE.
 
-Disable bus_clk before returning the error to keep the clock state
-balanced.
+That matters for suspend-to-idle. suspend_device_irqs() keeps only the
+wakeup interrupts enabled; the rest are suspended and masked by the flow
+handler when they first fire. A GPIO interrupt that fires during s2idle
+therefore brings a CPU out of idle once, gets masked, and the system
+sleeps on. For mem the firmware chooses the wakeup sources, and this
+flag changes nothing there.
 
-Signed-off-by: jiawen <1298662399@qq.com>
-Signed-off-by: Inki Dae <inki.dae@samsung.com>
+Set IRQCHIP_SKIP_SET_WAKE, like the other hierarchical irqchips with a
+GIC parent. The GIC sets the same flag, so irq_chip_set_wake_parent()
+would end there anyway.
+
+Tested on ODROID-HC4 with the PCF8563 alarm interrupt routed through this
+controller: with the flag the alarm wakes the board from s2idle 4/4, and
+/sys/power/pm_wakeup_irq names it; without the flag the board stayed in
+s2idle past the alarm until a power cycle (0/5).
+
+Signed-off-by: Igor Velkov <iav@iav.lv>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Assisted-by: LLM
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Link: https://patch.msgid.link/20261010-meson-gpio-wake-v2-1-790ecc6df792@iav.lv
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-Two things decide this. The fix is a one-line error-path unwind that the
-exynos DRM maintainer explicitly confirmed. The bug itself is real but
-minor: one clock is left enabled after a failure that rarely happens. I
-recommend YES.
+I recommend backporting this to 7.3.6. It's a one-line flag change that
+lets Amlogic GPIO interrupts wake the board from suspend-to-idle, and it
+applies cleanly. I couldn't delete my scratch directory `/tmp/meson-
+wake-lei` (two small lore mbox files); a safety check blocked the `rm
+-r`, so you can remove it yourself.
 
-## Phase 1: Commit message forensics
-- **1.1** Subsystem `drm/exynos: fimd`; verb "fix"; intent: drop the
-  `bus_clk` enable when enabling `lcd_clk` fails in
-  `exynos_fimd_resume()`.
-  Record: [drm/exynos fimd] [fix] [clock refcount leak on the resume
-  error path]
-- **1.2** Tags: the author's SoB (jiawen) and the maintainer's SoB (Inki
-  Dae). There is no Fixes:, Reported-by:, Tested-by:, Reviewed-by: or
-  Link: tag.
-  Record: the maintainer's SoB is the only endorsement tag.
-- **1.3** The message says that if `clk_prepare_enable(bus_clk)`
-  succeeds and `clk_prepare_enable(lcd_clk)` fails, the function returns
-  with `bus_clk` still prepared and enabled. No crash trace and no
-  affected versions are given.
-  Record: [unbalanced clock enable/prepare count] [clock left on] [no
-  version info]
-- **1.4** This is an explicit fix, not one hidden behind cleanup
-  wording.
-  Record: an error-path resource-leak fix.
+## Phase 1: Commit message
+
+**Step 1.1:** Subsystem `irqchip/meson-gpio`. Verb: "Allow". It reads
+like a feature, but the body describes a broken behaviour: wakeup does
+not work.
+Record: [irqchip/meson-gpio] [allow] [let interrupts behind the Amlogic
+GPIO interrupt controller work as wakeup sources]
+
+**Step 1.2:** Tags:
+- Signed-off-by: Igor Velkov (author), Thomas Gleixner (irqchip
+  maintainer, through tip `irq/drivers`)
+- Reviewed-by: Neil Armstrong (Amlogic platform maintainer)
+- Assisted-by: LLM
+- Link: the v2 posting on patch.msgid.link
+- No Fixes:, Cc: stable, Reported-by: or Tested-by: in the commit itself
+  (expected for this review).
+- On lore there is also a Tested-by from Shigeaki Asai on a second
+  board, posted after the commit was applied.
+
+Record: maintainer sign-off plus platform-maintainer review. A second
+tester exists on the list.
+
+**Step 1.3:** The chip has neither `.irq_set_wake` nor
+`IRQCHIP_SKIP_SET_WAKE`. So `enable_irq_wake()` returns -ENXIO for every
+interrupt routed through it, and `IRQD_WAKEUP_STATE` is never set.
+- During s2idle, `suspend_device_irqs()` therefore suspends these
+  interrupts.
+- When one fires, the flow handler masks it and the system stays asleep.
+- Test result: without the patch the board stayed in s2idle until a
+  power cycle (0/5). With it, the board woke 4/4.
+- The commit states mem suspend is unaffected, because the firmware
+  picks the wakeup sources there.
+
+Record: the bug is that wakeup-enabled interrupts cannot wake the system
+from s2idle, so the device needs a power cycle. The root cause is a
+missing flag on the irq_chip, present since the driver was added.
+
+**Step 1.4:** This is a bug fix dressed as "Allow". `enable_irq_wake()`
+always failing, and drivers' wakeup-source setup silently doing nothing,
+is broken behaviour, not a missing feature.
+Record: a hidden bug fix (broken wakeup / missing chip capability flag).
 
 ## Phase 2: Diff analysis
-- **2.1** One file, `drivers/gpu/drm/exynos/exynos_drm_fimd.c`, gains
-  one line (+1/-0) inside `exynos_fimd_resume()`.
-  Record: a surgical, single-function change.
-- **2.2** Before: when `lcd_clk` fails to enable, the function returns
-  the error and `bus_clk` stays enabled. After: it calls
-  `clk_disable_unprepare(bus_clk)` first, then returns.
-- **2.3** Category (a), an error-path resource leak. The current tree's
-  `rpm_resume()` (`drivers/base/power/runtime.c:943-947`) puts the
-  device back to `RPM_SUSPENDED` when resume fails. It does not set
-  `runtime_error`; that only happens on the suspend failure path at line
-  756. A later `pm_runtime_resume_and_get()` therefore calls
-  `exynos_fimd_resume()` again, and `bus_clk`'s enable count becomes 2.
-  `exynos_fimd_suspend()` (lines 1304-1305) disables it only once, so
-  the clock stays on for good.
-  Record: a clock enable/prepare refcount leak that leaves `bus_clk`
-  permanently on.
-- **2.4** The fix mirrors exactly what the suspend callback does. The
-  sibling `exynos7_decon_resume()` already unwinds its clocks with
-  gotos.
-  Record: obviously correct; regression risk is close to zero.
+
+**Step 2.1:** One file, `drivers/irqchip/irq-meson-gpio.c`, +1/-1. Only
+the `meson_gpio_irq_chip` static initializer changes.
+Record: a one-line, single-file surgical change.
+
+**Step 2.2:** Before the change, `.flags = IRQCHIP_SET_TYPE_MASKED`.
+After it, `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`. The only
+effect is in `set_irq_wake_real()` (`kernel/irq/manage.c:838-850`): it
+now returns 0 early instead of -ENXIO.
+Record: `enable_irq_wake()`/`disable_irq_wake()` on these interrupts now
+succeed and set or clear `IRQD_WAKEUP_STATE`.
+
+**Step 2.3:** This is a hardware-support/logic fix: a missing irqchip
+capability flag.
+- I checked `suspend_device_irq()` in `kernel/irq/pm.c`. When
+  `irqd_is_wakeup_set()` it sets `IRQD_WAKEUP_ARMED` and leaves the
+  interrupt enabled.
+- Otherwise it marks it `IRQS_SUSPENDED` and calls `__disable_irq()`.
+- So without the flag, no meson GPIO interrupt can ever be armed for
+  wakeup.
+
+A related symptom: `irq_set_irq_wake(..., 0)` WARNs ("Unbalanced IRQ %d
+wake disable") when `wake_depth == 0`. Any driver that ignores the
+failed enable and then calls disable on resume would hit that WARN. I
+inferred this from the code and did not see it reported.
+Record: [missing chip flag] [wakeup arming impossible, so s2idle wake
+fails]
+
+**Step 2.4:** The fix is obviously correct.
+- About 40 irqchips in this tree set `IRQCHIP_SKIP_SET_WAKE`. That
+  includes hierarchical GIC children such as `irq-ls-extirq.c`, with
+  exactly `IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE`, and `irq-
+  mtk-sysirq.c`.
+- The GIC parent sets the same flag (`irq-gic.c:892/909`, `irq-
+  gic-v3.c:1521/1540`).
+- Regression risk is very low. The only behaviour change is that
+  interrupts the drivers or DT deliberately marked as wakeup now
+  actually stay armed, which is the documented intent.
+
+Record: minimal and matches the established pattern. Very low regression
+risk.
 
 ## Phase 3: Git history
-- **3.1** `git blame`: the function body comes from `415719768fdb0`
-  ("drm/exynos: add pm_runtime to FIMD", 2015). `git describe
-  --contains` places it in the v4.4/v4.5 merge window. The only later
-  change is the `DRM_DEV_ERROR` reformat (`6f83d20838c09`, 2019).
-  Record: the bug has been present since about v4.4 and is in this tree.
-- **3.2** There is no Fixes: tag. The logical origin, `415719768fdb0`,
-  is an ancestor of HEAD (verified).
-- **3.3** The upstream commit is `d04392ce52d33`, contained in `drm-
-  next-2026-10-21`. Its neighbours in the exynos history are unrelated
-  (a vidi `memdup_user` change and a `fimd_trigger` offset type fix).
-  Record: standalone; no prerequisites.
-- **3.4** The author appears to be a first-time contributor. Inki Dae,
-  the exynos DRM maintainer, applied the patch.
-- **3.5** The patch uses only `clk_disable_unprepare()`, which already
-  exists here.
-  Record: no dependencies.
+
+**Step 3.1:** `git blame` shows the whole `meson_gpio_irq_chip`
+initializer comes from 215f4cc0fb2086 (Jerome Brunet, 2017-09, the
+original driver, around v4.15). The missing flag has been there since
+the driver was added.
+Record: the bug dates from the driver's introduction (around v4.15) and
+is present in this tree.
+
+**Step 3.2:** No Fixes: tag. The effective origin is 215f4cc0fb2086,
+which is in this tree.
+
+**Step 3.3:** Recent file history is SoC additions (A9, S6/S7, A4/A5,
+C3, T7), one register fix (e8d3dcdf9f576) and treewide conversions. None
+of them touch the flags line.
+Record: standalone, no prerequisites.
+
+**Step 3.4:** The author has no other commits in this area in the local
+tree. The patch was reviewed by the Amlogic maintainer (Neil Armstrong)
+and applied by the irqchip maintainer (Thomas Gleixner).
+
+**Step 3.5:** No dependencies. `IRQCHIP_SKIP_SET_WAKE` has existed for
+many years.
 
 ## Phase 4: Mailing list
-- **4.1** `b4 dig -a` found the submission
-  (`tencent_989057BAD94EB58027BF7E9528F59A458608@qq.com`, 2026-08-18, v1
-  only). It also found an earlier, unapplied 2024 patch with the same
-  fix from Gaosheng Cui: "[PATCH -next 1/3] drm/exynos: Add missing
-  clk_disable_unprepare in exynos_fimd_resume".
-- **4.2** I fetched the thread with `lei`. Inki Dae replied: "The
-  analysis and the fix are correct. exynos_fimd_suspend() disables both
-  clocks, so leaving bus_clk enabled on this error path does leave the
-  refcount unbalanced... Merged."
-- **4.3** There is no bug report; the problem was found by code
-  inspection.
-- **4.4** The 2026 patch is not part of a series.
-- **4.5** Markus Elfring suggested adding Fixes:/Cc: stable tags, which
-  were not added. There are no NAKs.
 
-## Phase 5: Semantic analysis
-- **5.1** The only function modified is `exynos_fimd_resume()`.
-- **5.2** It is the runtime-resume callback, registered through
-  `DEFINE_RUNTIME_DEV_PM_OPS`. That macro also uses it on system resume
-  via `pm_runtime_force_resume`. Runtime-PM callers in the driver:
-  `fimd_atomic_enable` (line 950),
-  `fimd_enable_vblank`/`fimd_disable_vblank` and nearby paths (lines 372
-  and 1057).
-- **5.3** It calls `clk_prepare_enable()` on two clocks.
-- **5.4** The path is reachable from display enable and from system
-  resume. The failure needs `clk_prepare_enable(lcd_clk)` to fail, which
-  is uncommon.
-- **5.5** The sibling `exynos7_drm_decon.c` already unwinds correctly.
+**Step 4.1:** `b4 dig -a` found v1 (2026-10-08) and v2 (2026-10-10, the
+applied version, picked up by tip-bot2 into `irq/drivers` on
+2026-10-15). I read both threads through lei.
+- **v1 review:** Neil Armstrong said the code "sound[s] valid". He
+  questioned the test claim, because BL301 firmware picks the wake GPIOs
+  for mem suspend.
+- **Author's reply:** the test was s2idle, not mem. He explained the
+  genirq mechanism (interrupt suspended, then masked by the flow handler
+  on first fire, `pm_system_irq_wakeup()` never called). v2 reworded the
+  message accordingly and repeated the negative test 0/5.
+- **v2:** Neil gave Reviewed-by.
+- **Shigeaki Asai, 2026-10-19:** Tested-by on an ODROID-GO Ultra
+  (S922X). The RK818 RTC alarm woke the board from s2idle 4/4 and the
+  RK817 power key 3/3; neither woke it without the patch.
+- **sashiko-bot on v1:** suggested also adding
+  `IRQCHIP_MASK_ON_SUSPEND`. That concerns the existing handling of non-
+  wakeup interrupts, which this patch does not change. Nobody NAKed the
+  patch.
 
-## Phase 6: Local tree
-- **6.1** The tree is v7.3.6 (`git describe` plus the Makefile). The
-  buggy code is present at lines 1310-1332.
-- **6.2** `git apply --check` of the upstream patch succeeds cleanly.
-- **6.3** No equivalent fix is already in the tree.
+Record: two revisions, the applied one is the latest. Maintainer review,
+two independent hardware tests on different boards, no objections.
+
+**Step 4.2:** Neil Armstrong (Amlogic) reviewed it and tglx applied it,
+so the right maintainers were involved.
+
+**Step 4.3:** No separate bug report. The reproduction is in the commit
+(HC4 0/5 vs 4/4) and in the GO Ultra test.
+
+**Step 4.4:** A single patch, not part of a series.
+
+**Step 4.5:** A lei search of the stable list by subject only returned
+unrelated release and review mails. There is no stable-specific
+discussion.
+
+## Phase 5: Code semantics
+
+**Step 5.1:** No function bodies change, only the `meson_gpio_irq_chip`
+flags.
+
+**Step 5.2:** The chip is used for every interrupt whose DT `interrupt-
+parent` is `&gpio_intc`. 36 Amlogic DT files do this (PHYs, PMICs, RTCs,
+keys, Wi-Fi and so on). Callers of `enable_irq_wake()` include
+`device_init_wakeup()`/`dev_pm_set_wake_irq()` users, gpio-keys, RTC
+drivers and PMIC drivers.
+
+**Step 5.3:** `set_irq_wake_real()` is the only consumer of the flag on
+this path.
+
+**Step 5.4:** The path is reachable from userspace: `echo freeze >
+/sys/power/state` (s2idle) with a device wakeup-enabled through sysfs or
+DT. The bug triggers on any s2idle attempt with such a device.
+
+**Step 5.5:** The same flag is used by many sibling GIC-child irqchips;
+meson-gpio was an outlier.
+
+## Phase 6: Local tree (v7.3.6)
+
+**Step 6.1:** `git describe` gives v7.3.6. The local file blob is
+`91a9c337fe6d9`, exactly the patch's pre-image index, and the buggy
+initializer is there unchanged.
+
+**Step 6.2:** `git apply --check` passes. It applies cleanly.
+
+**Step 6.3:** The flag is not set locally and no alternative fix exists.
+Upstream there are no follow-ups or reverts between 5b6e2a46b80dd and
+v7.4-rc5.
 
 ## Phase 7: Subsystem
-- **7.1** A DRM driver for the Exynos display controller (FIMD), found
-  on Exynos4/5 SoCs and boards.
-  Record: PERIPHERAL.
-- **7.2** The driver is mature and receives low-volume maintenance.
+
+**Step 7.1:** `drivers/irqchip`, the Amlogic GPIO interrupt controller.
+It is platform-specific but used by many Amlogic SBCs, TV boxes and
+handhelds (ODROID C4/HC4/N2/GO Ultra, Khadas, and others).
+
+**Step 7.2:** The driver is moderately active (new SoC IDs). The
+irq_chip definition itself has not changed since 2017.
 
 ## Phase 8: Impact and risk
-- **8.1** Only Exynos FIMD hardware is affected.
-- **8.2** The failure requires `lcd_clk` to fail to enable during
-  resume, which is rare. Users cannot trigger it at will.
-- **8.3** When it happens, `bus_clk` stays permanently enabled, which
-  wastes power and leaves the clock refcount wrong.
-  Record: severity LOW-MEDIUM.
-- **8.4** Benefit is low-to-moderate. Risk is very low: one line, only
-  on an error path.
+
+**Step 8.1:** Users of Amlogic arm64/arm boards that use s2idle with a
+GPIO-routed wakeup source.
+
+**Step 8.2:** Triggered by entering s2idle with a wakeup-enabled device
+behind gpio_intc. It is deterministic, not a race. Root is needed to
+start the suspend.
+
+**Step 8.3:** The board does not wake from s2idle (RTC alarm, power key
+and the like are ignored) and needs a power cycle, according to the
+commit and the tester. That is effectively a hang, so HIGH severity for
+affected users. A possible "Unbalanced IRQ wake disable" WARN is a
+secondary, unverified effect.
+
+**Step 8.4:**
+- **Benefit:** medium to high for affected boards. Wake from s2idle
+  works only with this patch.
+- **Risk:** very low. One flag, the same as the GIC parent and dozens of
+  sibling chips. It only affects interrupts that are explicitly wakeup-
+  enabled, and it changes nothing for mem suspend.
 
 ## Phase 9: Synthesis
-- **For:** a real leak that has existed since v4.4; a one-line fix that
-  is obviously correct; the maintainer explicitly confirmed the
-  analysis; applies cleanly; no dependencies; the same fix was found
-  independently in 2024.
-- **Against:** the trigger is rare, and the consequence is a clock left
-  on, not a crash.
-- **Stable rules:**
-  1. Obviously correct: PASS.
-  2. Real bug: PASS.
-  3. Important: borderline PASS. A resource leak on an error path; the
-     core keeps re-trying resume, so the clock can end up permanently
-     on.
-  4. Small: PASS (+1 line).
-  5. No new features: PASS.
-  6. Applies: PASS.
-- **Exception category:** none.
+
+**Step 9.1:**
+- **For:** a real, reproducible bug (a board stuck in s2idle until power
+  cycle), verified on two different boards by two people. One line,
+  obviously correct, follows the established pattern, reviewed by the
+  platform maintainer and applied by the irqchip maintainer. The bug has
+  existed since about v4.15 and is present here, and the patch applies
+  cleanly.
+- **Against:** it can be read as enabling a capability, and it is
+  limited to one platform.
+- **Unresolved:** whether any in-tree driver hits the unbalanced wake-
+  disable WARN today. This does not affect the decision.
+
+**Step 9.2:**
+1. Obviously correct and tested: PASS (one flag; tested 4/4 vs 0/5 on
+   HC4, plus GO Ultra Tested-by)
+2. Fixes a real bug: PASS (s2idle wakeup silently broken)
+3. Important issue: PASS (system does not wake, needs power cycle; a
+   hang-equivalent for the user)
+4. Small and contained: PASS (+1/-1)
+5. No new features or APIs: PASS (no new API; it makes the existing
+   wakeup API work on this chip)
+6. Applies to the local tree: PASS (pre-image blob identical, `git apply
+   --check` clean)
+
+**Step 9.3:** Close to the hardware workaround/quirk category: a missing
+irqchip capability flag for existing hardware.
+
+**Step 9.4:** Backport it to 7.3.y.
 
 ## Verification
-- [Phase 1] Read the commit message: two SoBs, no other tags.
-- [Phase 2] The diff adds one `clk_disable_unprepare(ctx->bus_clk)` on
-  the `lcd_clk` failure path. Confirmed that suspend (lines 1304-1305)
-  disables both clocks.
-- [Phase 2] Read `drivers/base/power/runtime.c`: a failed resume resets
-  to `RPM_SUSPENDED` without setting `runtime_error` (line 756 is the
-  suspend path only), so resume can be called again.
-- [Phase 3] `git blame` points to `415719768fdb0` (2015, about v4.4), an
-  ancestor of HEAD.
-- [Phase 3] Upstream commit `d04392ce52d33` (`git describe --contains`:
-  `drm-next-2026-10-21~9^2`).
-- [Phase 4] `b4 dig -a` found the 2026 v1 patch and the earlier
-  unapplied 2024 duplicate from Gaosheng Cui.
-- [Phase 4] Read the thread via `lei`: Inki Dae confirmed the analysis
-  and merged; Markus Elfring suggested Fixes:/Cc: tags.
-- [Phase 5] `exynos7_decon_resume()` already unwinds its clocks
-  correctly.
-- [Phase 6] `git describe HEAD` gives v7.3.6; `git apply --check` is
-  clean.
-- UNVERIFIED: how often `clk_prepare_enable(lcd_clk)` actually fails on
-  real Exynos boards (no reports found).
+- [Phase 1] Read the commit through `git show 5b6e2a46b80dd` (upstream,
+  `git describe --contains` gives pm-7.4-rc1-2~10^2~15, so in 7.4-rc1).
+  Tags as listed above.
+- [Phase 2] Diff: one-line `.flags` change in `meson_gpio_irq_chip`.
+  `kernel/irq/manage.c:838-850` confirms the -ENXIO without the flag.
+  `irq_set_irq_wake()` read: WARN on unbalanced disable.
+- [Phase 2] `kernel/irq/pm.c` `suspend_device_irq()` read: only
+  `irqd_is_wakeup_set()` interrupts stay armed.
+- [Phase 2] grep: GIC (`irq-gic.c`, `irq-gic-v3.c`) and about 40
+  irqchips set `IRQCHIP_SKIP_SET_WAKE`; `irq-ls-extirq.c` uses the
+  identical flag combination.
+- [Phase 3] `git blame`: the initializer comes from 215f4cc0fb2086
+  (2017-09, original driver).
+- [Phase 3] `git log -- drivers/irqchip/irq-meson-gpio.c`: no
+  prerequisites, no conflicting changes. `git log
+  5b6e2a46b80dd..origin/master` on the file: no follow-ups or reverts up
+  to v7.4-rc5.
+- [Phase 4] `b4 dig -c 5b6e2a46b80dd -a`: v1 (2026-10-08), v2 applied
+  via tip `irq/drivers`.
+- [Phase 4] lei fetch of both threads: Neil's v1 concern answered, Neil
+  R-b on v2, Shigeaki Asai Tested-by on S922X, sashiko-bot's
+  MASK_ON_SUSPEND suggestion (concerns existing behaviour), no NAKs.
+- [Phase 4] lei search of the stable list by subject: only unrelated
+  release and review mails, no discussion of this patch.
+- [Phase 5] 36 Amlogic DT files use `interrupt-parent = <&gpio_intc>`.
+  The HC4 DT has the pcf8563 with `wakeup-source`.
+- [Phase 6] `git describe HEAD` = v7.3.6. Local blob `91a9c337fe6d9`
+  matches the patch pre-image. `git apply --check` is clean.
+- UNVERIFIED: whether a current in-tree driver on meson hits the
+  "Unbalanced IRQ wake disable" WARN; not used for the decision.
 
 **YES**
 
- drivers/gpu/drm/exynos/exynos_drm_fimd.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/irqchip/irq-meson-gpio.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-index 695d3515d4218..dead68b517db1 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-@@ -1325,6 +1325,7 @@ static int exynos_fimd_resume(struct device *dev)
- 		DRM_DEV_ERROR(dev,
- 			      "Failed to prepare_enable the lcd clk [%d]\n",
- 			      ret);
-+		clk_disable_unprepare(ctx->bus_clk);
- 		return ret;
- 	}
+diff --git a/drivers/irqchip/irq-meson-gpio.c b/drivers/irqchip/irq-meson-gpio.c
+index 91a9c337fe6d9..e0329ef5e4a21 100644
+--- a/drivers/irqchip/irq-meson-gpio.c
++++ b/drivers/irqchip/irq-meson-gpio.c
+@@ -538,7 +538,7 @@ static struct irq_chip meson_gpio_irq_chip = {
+ #ifdef CONFIG_SMP
+ 	.irq_set_affinity	= irq_chip_set_affinity_parent,
+ #endif
+-	.flags			= IRQCHIP_SET_TYPE_MASKED,
++	.flags			= IRQCHIP_SET_TYPE_MASKED | IRQCHIP_SKIP_SET_WAKE,
+ };
  
+ static int meson_gpio_irq_domain_translate(struct irq_domain *domain,
 -- 
 2.53.0
 
