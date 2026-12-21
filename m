@@ -2,120 +2,138 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17DED606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 22:58:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEB61606A69A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 23:46:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QzDeNiLy;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AW5yy+oY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jNXyEYKT;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=azqaljj2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
-	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=; b=QzDeNiLydezmnQRdO8QQuwuaj8
-	1am2MfRfFHYMtuS4KZL3fww0ZPigeA5uJZXyCdANhOqn8miSnI0xcT2FA2m7AECvGv6yA1KY5UOU2
-	dSslbuZwpyErXEsJWsVBQASEzUlThpmdz31TYbll1ThN4uSYFBQB5Y5AibrafBYTvbS9pnls1uqS5
-	ChauwZL2PYLNXZU0uZA7ZEVprXMUCFg9v+DEQ39F7W1nx8x/SZFvV4LNE+Ie1r+eKjIwIPQHwudaU
-	+t2MMoT0JF/7wmFAyBJiY8+RZf9SHo8v0mWz/iEIlSHOiJf83UL71NhGjn3rJ43k1BpDWf3khn/nK
-	cPyWbHEQ==;
+	bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=; b=jNXyEYKTXJchli1UFw46I2ZJcB
+	Uc+duAD1T0TsJn8Fotiil6hisaTxu18v1UNU3xSs+z3No4hZwFAkQlOr5WCrfN+VAdYhw9F8Q+Ymc
+	DR+SnzMdel2W6JOVh8sX+YHrdoYDXyQqsgyxtdEft1mkM1oZKdVMWLulKC/feLsnc1VHe2VHdA/Vi
+	VqCdTKu5CFnGWSIT4o2Bg63Js7dIt2Fz6t+iUVez3msORjPj8VQs5fnq9qoVzs/nRRoDTX2wIpkCQ
+	sGcp+zCu6+co0LDX7f9GEQEVn69rYuyv5hdqyuyPnwlXW97MKjKgckHH5rBA4xem9n7b8hm9nUSuh
+	XibgKJNw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfmKq-00000009K8L-2J3j;
-	Mon, 21 Dec 2026 22:58:28 +0000
-Received: from mail-dl1-x1232.google.com ([2607:f8b0:4864:20::1232])
+	id 1xfn4p-00000009M5S-3v4Y;
+	Mon, 21 Dec 2026 23:45:59 +0000
+Received: from mail-westusazlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c001::5] helo=BYAPR05CU005.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfmKn-00000009K7z-2KJr
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 22:58:27 +0000
-Received: by mail-dl1-x1232.google.com with SMTP id a92af1059eb24-1b546061d58so443824c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 14:58:24 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797893904; cv=none;
-        d=google.com; s=arc-20260327;
-        b=i8XKNov5CpoBfKYE7GOrFL1T7kSyjwN/B7c1lu0NTJlPIuYkQIkT/AFVErJPEK11M6
-         iD8ZXqrI5eMNIJ/eFv7B0ZGL30V/qlIUPzYuieMn7JJmE3tNisRw+LL5N3jhtX1nNM0d
-         heJxPXGQ32cahI/Ycr/JniM9j+kJHqfAKxDalAwZsS6p0ilCaQJEf0sjqGv2MZQBgk82
-         kbjt6XAiPM09PDGxHapEvIpAgeFqlRBPF8sb2cjSRFMPKOrB2ynw4Ye1EuhLGkohFNqf
-         4AHcy1gQtCVWzpem+y7Qrs60k2Jj5qB3e4gxcJvGvjxh0Kdq+bnqbSTWPMB61s0rJbiZ
-         HnuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        fh=v6n8odgoRZTE4+DiGRruPmFN+NwoppN6DzOI+oMI1WE=;
-        b=CTNqVerI/j2Zx37CN15FH5gA1+vBpEP67N7QVPE0apmkV3kNGBmkvYf+31iZRaGoKH
-         2wbPuwCTfayHcaGEq11eotNzmd34kLalXMvir7c4x62Mgqn2bUOYmQM7VP8MfRFJ0nxu
-         mJAJ7MIbi4GPjtX261iFwB2YOuZ15FvqdUy3zf2f0IsvJ1tDeg0g7EXEnEOSgZCUTLjd
-         5b/92SDQzBshDDDEXKicOx50IqvGvmHHcgCpI2SNDxrInZ8UusV+H4GsqnYr2LBr2+dS
-         HQWR2gD/KIl7zjLnfVR/V6L3RIfDxjF9PsFpi9strp/1XzRQ/jYQY+srsl4Upf24VKQp
-         R2GQ==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797893904; x=1798498704; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        b=AW5yy+oY1+L09IJpkMTIAHaxBoZXr2qf+TU0+MQ6wn/XL3FGVrXGWTWMOMHUHx+WHY
-         IfBenU1ge3T4dYGywnupljLSfBVjcm2IydXp3H4wfVnfWlCZePUjuRJ5IuqFApN1VO0x
-         bRxtUGrRVH5u1QfofXX6QAxN3vVdpFQ7ff7kYlbObuyWqxsDjNUHTbc/RCEn61UWJae8
-         ORJUB1MpIkqPdF34BtQ307FU2IcWbjKP/3c/wN2EPPRLxZ7XqHi0cOoIKf4XXeE2OE2U
-         a+kfaIO0Ba6pqPCuxbBicMl1PZj81fbYZWrBek05up1S69Gfmu+EVhILCv1P+61+uD7f
-         R2AA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797893904; x=1798498704;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qfid4enDhIel2gf6kySZoI9KkA19B8fXkOZ0Wvvh0Zc=;
-        b=22blooNmkw2VjpBdDa9Y+LcIGoOJ9No+JmYaq/ZrW1S9S5CSAGrDgn1qC6oeZuOhlg
-         hUCAggcP6lycjB1lgJ5vLj2WY5B19TPMh0mMSZ7u4KMnvIzs5mUr/HK7ilb2z5Hb2OHv
-         zlfQRrHCJUe8iFPDZgL8cY60+NiSIiIcDfhDuLdG8zisCPO4nEp8e52XTNpPHDIVL/68
-         mnw2KV5+OmEvwE5MMmtcPeQpxjcADmDBkAyyxRj1zXpdb8ILVM0ZJidZGi+Dm61B8ZFj
-         Fq0HqwqRJ4r6XAdPFlfIEiQeApUsw4UTB31H/kcD9cUq+iqRtuRR608GqCdxvB71kIwU
-         OCaA==
-X-Forwarded-Encrypted: i=1; AL+hErHBxkd3b/wy0DHkcRg2CaYqtIldU+Qt8gIYV3e3I9icJH8P+ceQ6fOTTM3+1N/p9eCB/a8YFCOt1V8dr7WNC/Dq@lists.infradead.org
-X-Gm-Message-State: AB4q+uGjaXZqQsQF1IsCf7QZFgC51ZV7P0qNF0uLb5w/1EMFRO5CkCwp
-	Hkx8w4OH6T1kUxNMviLj1sMIGT1HtX17EP/klA338tD+Ppij3tlXKhf7MgyTBM5UAGmgBruHSvn
-	CeQDsgIN6vi2mZ/zO4dVvKfGJmfri5Gx0G5GNKIHT
-X-Gm-Gg: AZFdTZftLVIA9Cq+ucMyWVsVKyLcVD+0rj3G/DSUxqIv1lWjUSw2xagu7hCjWxVPP38
-	o9dAb2MzQRACV7hEnHpi9CRKyV8F6HJRxggApTI7ZL7ECKldZii+LROpOxMcvDWEhdF1pnilalD
-	lFNyT1IU4ZsoeMURdyn6fziN1g/mQJ11szHl8UKTf+oZ1nQ+PCvNM7JfH1UoztEgb9FONR63mMn
-	KL1ocpzjoz9OwtXeDl4c1dhnX1g0igeTGaxUuvRviGBbcxXw3JD+d5bNF+R6AetjvB6ur0s8ErC
-	utGrl0VfwzxTgxOdeqaNfliZ35GTnZH/JVM3HlcGNDgQu9fVTlPepJgq8kwpxOtE6zfAnWFvYdE
-	QKNnbcojfFTSEYyHupjUc73w6b4lCZmalxoGGHTBYhzAyn2v1ydqnwqznnvNxbbkOepv37RtzMw
-	2BK8peJkzrBPbJ
-X-Received: by 2002:a05:701a:8147:20b0:1b5:a9e0:7f with SMTP id
- a92af1059eb24-1c9b741404amr74694c88.6.1797893902756; Mon, 21 Dec 2026
- 14:58:22 -0800 (PST)
+	id 1xfn4n-00000009M53-14dB;
+	Mon, 21 Dec 2026 23:45:58 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lJB1EjO3GKDNtAGxgTAoXmEXR+LYWYqta0AaZZNIZ5GRIXlTnIUN+W1JaUCk0u/bK+xjehQ/BoDqO+kfP5JNVV1X+E7LXETEzCkKii0JYnV+Sl8D//ZdQQnjeTqmOKVzB3E2OT/wdDlzrYhUx0QzCG6gMPUERjAjHbbnYydU6rAA+GI22uFVoeVZ2EhZkDfeB9X57aAnt1oIx4gYiLBduO1NDSkJZtBMWAS+pv+ZWY036xSgJPz1q1R/KUZPYsStwDlEIK1ZAMUcx7Fj6HXfvsqMCFzk/ehdr4nx40QzbOneNJLRmJUcKQG3E8h6j5GtfUdhZ85xEO5Eanq9vGWG5A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
+ b=dzv+rmGOxdMhAsfM6hzyLoLD293FRURZFKMetvdWqdvGwOEmUJBGnPFKVcNC9NrufP3AHdZAVvuHLh9cwjQfhgyPiSzkN4v5u594vL0BWPt0y9TMedGdKZlKReRTNWC81lm1UCVfqOD1FfSo9MZst1TgWRUIzmIBc7pmgVy31mZqXXhalhcg6igK7ljNJa2aYq6MM6MwJnvYZh/tY5FS5nugfBgOcbW+39SBmSQ976sn+IhOI3mEZFiHJOlBTu+CUOrk7KXPqw/k/sq8QluP/cImNI2dZCs+SsE12YOKggLHNlNahTo24FW1Kup03L8XeIrt1Q05baiguroz1eiLnw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Oe5fKFLGNCkzBL7CwJTOj8i1SpYYDC4TG7LpLD6Ro8g=;
+ b=azqaljj2etiYTVBpowryg9r3tlnspZA28xH5lHwGceOlvcvXn/4X/uGGYE5det9R7ldmC6uw8mcS/QdpD7FMghJ80GAMSEChqLj107NJMf1heU1yaKFavVGWmbDUMF5Q7jNN/J9yiQy5zG/uYYJrNd/+cdAWZyYC59gbTEZIeDjSfocuYNBONvcjjCOwleHTG/4Qf+lsUOOnuIPJJslfkKilaN1+bjEjUjLkL6B0z15fJykdkFqappQw886da5KspoUaHpy3Ny8sB4GhKaGQ0qgMW2RVpVxBfOF/VKFrY4era8hHJL4/RIOJ3p0AVgB11FU5NU60f+F2luhWsOpwig==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
+ by MW6PR12MB8997.namprd12.prod.outlook.com (2603:10b6:303:23e::11) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.12; Mon, 21 Dec
+ 2026 23:45:48 +0000
+Received: from CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
+ ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.013; Mon, 21 Dec 2026
+ 23:45:47 +0000
+From: David Cemin <dcemin@nvidia.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Trevor Wu <trevor.wu@mediatek.com>,
+	Weiyi Hsieh <weiyi.hsieh@mediatek.com>,
+	Akari Tsuyukusa <akkun11.open@gmail.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: [PATCH] ASoC: mediatek: mt8901: limit the front end formats to the back end codecs
+Date: Mon, 21 Dec 2026 15:45:42 -0800
+Message-ID: <20261221234542.759762-1-dcemin@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR13CA0199.namprd13.prod.outlook.com
+ (2603:10b6:a03:2c3::24) To CH0PR12MB5089.namprd12.prod.outlook.com
+ (2603:10b6:610:bc::8)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261219013417.3965790-1-kees@kernel.org>
-In-Reply-To: <20261219013417.3965790-1-kees@kernel.org>
-From: Marco Elver <elver@google.com>
-Date: Mon, 21 Dec 2026 23:57:43 +0100
-X-Gm-Features: Aa3M54q-IuphTQfJbnkMqhu8UH0ik8ueq7FXpPGvxoMowp8-WY6J9SWNnvvqeGQ
-Message-ID: <CANpmjNOcS=omd6WqhFJBMyWQ9qLP-EEGY5NogQmPwFw9RgVoaw@mail.gmail.com>
-Subject: Re: [PATCH v2] ubsan: Allow individual sanitizers to trap
-To: Kees Cook <kees@kernel.org>
-Cc: Nathan Chancellor <nathan@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Arnd Bergmann <arnd@arndb.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Nicolas Schier <nsc@kernel.org>, 
-	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, 
-	linux-hardening@vger.kernel.org, Mark Rutland <mark.rutland@arm.com>, 
-	"H. Peter Anvin" <hpa@zytor.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Andrey Ryabinin <ryabinin.a.a@gmail.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, 
-	linux-kbuild@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|MW6PR12MB8997:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8681e7d5-91a6-4b54-f7fb-08df5fbc896c
+X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|7416014|376014|1800799024|366016|18002099003|261026140227099003|10067099003|261102123227099003|261009223027099003|261021121427099003|261022105027099003|261028144727099003|261026121527099003|56012099006|5023799004|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info: AnaDscYWq84BW9FvNM9tGqbmJwvA+cyscqjQR4YtUlTL8kC1R454d0Mz7txBnVHtTw07rQBimUAyvOojdEFKe2kHLbxKyzoK/bG1mzjBPkmag5soZ3p8LV9IyQWG8caANPq5nWPQVLV2+kILKnnM1ow7lsIcabA2m3fXNVCEwhN9sKDF6TugbNEiO6qZslsqksaJ26P4bTXG7V7cXWIJIWc3zw5rhmyzD6X1kZ3nSR9KcnJaY5jzZkeiLffqH6vf4MVl4bv3Ajqu/0ifNSMXli9wrXQxEcb6Gf/Z7lRZmJa/crp+/QjJLEdQHxBoWch0viImSVVTOS+Hah7gNxIQ6z2Yk6+VMbSFQCxELMJTSmLrPffF3/cgIDVaH4HxkEx8h8zAAfVBTcfKC/V4dgLiV6YaP59TlBrXa1DNfREGWjK1eCS5YitGa+4Th/PHlct6BGuCv5Ff3etqPD7EWM881Qx2Qykiej5zgwVLJq5K6rjPsHkXgxxT6jBtv+epM3Fys4/JQOXRIElpucgwNNTECfdzYjPnYD5xyRwXYuc2svGtBOxuGmpY2wNB+4IcshNep8xz7uyeRWiXMusEvekFETpKCIl+XE/KjVfO3l9ppKeH1jKsAWVsfz+xRmvIKNrSsoO+T0f46yaZaMsM8TJsf774NS9uMdAz/3OWU5fCR0s=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(7416014)(376014)(1800799024)(366016)(18002099003)(261026140227099003)(10067099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022105027099003)(261028144727099003)(261026121527099003)(56012099006)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?o8iMjUAWkFoJgbe0w/lSY0MR5w+by2+9B942OIeoWUM+K+P4bk/4iXtehENi?=
+ =?us-ascii?Q?9H0YVzBcPDya30pFv3t0B3SGFtJcLp4kxtAqWZ36m7ewZZfU70FdOZbqd2Nt?=
+ =?us-ascii?Q?r5fEuShk7HrGKc24u2hII7bxPhgd20GYE88ACB4lStb+nO8v+SVQ7er+KuLr?=
+ =?us-ascii?Q?KrGlVhYUKus9yrsQWv2glRwIv8g/yPWbLyfkfH+BORmr4h4tEZDtybSnf285?=
+ =?us-ascii?Q?rqIPOWKxaqk/cMUELcOXWMVN5DywD1in0QEv1iAUrTIDJNa9b3eFEkKb62Ty?=
+ =?us-ascii?Q?AbTDqPv96wZa/l88hLlxtQM43fEmgpDcT3jtz6RYe8qF+lGZ9wr7Sf65IdI1?=
+ =?us-ascii?Q?2GCRd6vRcBYViUbd5oFo70VsUUCkw82HZ1F4Wq/0sRio+468wM+/5CAFMT2r?=
+ =?us-ascii?Q?QMNkIooP16RVIUxzJThHJeuMygg1hPYEn/Y8oH89hBJSuaw4p6nUe4hKiTPY?=
+ =?us-ascii?Q?VBFGTjsxdiAWSjctdiUwHtV0NX1e2n1+p8KzNFCZdxxxtimfxzxE3NskfK93?=
+ =?us-ascii?Q?fLwQ6UBUrPrHwV+vXQKPQE6y7vy4Qjy2P0zwCkiKyNaYC7ZdJeJotG21xYIl?=
+ =?us-ascii?Q?P94I6Jab+Aa74ys6935VtWrLFiKvxTFyyj2+9vqDoolPYiThvNZaFZxQME06?=
+ =?us-ascii?Q?SDU404MK8L5OtcB3wHaLRcWujlYoX4eR6v3FSb3Qr0L97aIcIdRK8CmuJeGX?=
+ =?us-ascii?Q?h+zHB2FWe/9mehs00UajBDduTnoNzikmIKsdnTezglBlW17iNQ8vgGBSvXJ6?=
+ =?us-ascii?Q?0GHnQtq08nscsHF1HrMm/Yz5ccxqqiiatjndPpV3PW5XMZWnUAyX8mQITTCx?=
+ =?us-ascii?Q?ImlRAlId/nsyuwjBLF3G7ywi03x86Nigx1OdG4/9VGIkFab6HAtaJvEaqnX0?=
+ =?us-ascii?Q?/5yHGkzHehbQoTiCyWcvtepMMsatRASZmIHXlpsflnX5btIN7Kkuchu4Ha1n?=
+ =?us-ascii?Q?EI1YQhsC1XGav8JhfL0hSk7N3/FsMm1CutieInd7SiV4kI2kACDbMYwbzhZ9?=
+ =?us-ascii?Q?Vaf/VblYpvhiJHaCWtliy62p3NWjUSA1nWQ2HcT1Au9ffRR0sYT0uZoF/r8L?=
+ =?us-ascii?Q?LyNrqZzNQVtmsfLYeLfBTOE3JUUfsxC1kwfSg00dNrsAkIe3bEKchh941hgP?=
+ =?us-ascii?Q?3R2G5F2hQz5TS6QAVLT0UGyssoj+Y/uJPSAGb/7PQ9bWjz6/9Txaukds7Mzg?=
+ =?us-ascii?Q?sZMoD0XuSPIoL5np6Mib1PtN9rTsZQwlkCTH5Or22GeTJdy+z6jhU3opopjd?=
+ =?us-ascii?Q?jRrnI57SPG4Bvi9rJPhuQzciaNPtc5MxmwOroIkVkjhV7RYIZFxNiAzrEQ6w?=
+ =?us-ascii?Q?P/BBYkRQckywyWMBJfTorDxjFw35a4KfvwfUqUx2uYK5+g/5qiCdvnSTfbXT?=
+ =?us-ascii?Q?yZjB21hjVyIAg1xSkt1krIUVvqJXOcK7aAlvOdQhGlyYKcriFdeaFTrav74o?=
+ =?us-ascii?Q?EM3Bj0Qq/fGZ7ZAIRmy8KFUV8sMxl55ihrXZXkzKqVFBJR4nnGGnG3B3aGsL?=
+ =?us-ascii?Q?HKAQ1fafFZf+RzGif+3m4MNoeVD0/5+qVr/xEOYJcuNRxHnyQFAHl276c+5p?=
+ =?us-ascii?Q?xR2GgaJ9XwTbjVe00uEVoKDhaat9yHbr6AfGTpEJeMOqETeDsysxha4bu4bd?=
+ =?us-ascii?Q?jCUJBwGQpTZ3URtXR2Zb8slQ1McemBlM9OXiCYPnFwRb7lOZxXhmgPP0cHDC?=
+ =?us-ascii?Q?UtIoP/5JesLZJV08kArxNXhHcJdYqn+ry3cNK03YEo1o8spDeRFic5/cfs8e?=
+ =?us-ascii?Q?qW5rxq1Dcg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8681e7d5-91a6-4b54-f7fb-08df5fbc896c
+X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 23:45:47.6832
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: mCyLN6HvTmI7AGzSyewyWuUjX66NtsfSrtTA2eWNQ3KrfNtnIxenzKN8LyhEHZlM9wPmIHZMfoDSCs+TwyCMiw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR12MB8997
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_145825_618287_54D06A00 
-X-CRM114-Status: GOOD (  41.68  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261221_154557_300938_8FD82CFC 
+X-CRM114-Status: GOOD (  14.58  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,314 +144,56 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, 19 Dec 2026 at 05:56, Kees Cook <kees@kernel.org> wrote:
->
-> Enabling sanitizers for a given workload tends to be a progressive
-> effort across each kind of misbehavior, and have different coverage
-> properties. In particular, I'd like to have bounds checks trap without
-> losing the warnings about shifts, but the only choices are to trap on
-> shifts too, or not to enforce neither.
->
-> Add UBSAN_BOUNDS_TRAP, UBSAN_SHIFT_TRAP, UBSAN_DIV_ZERO_TRAP,
-> UBSAN_BOOL_TRAP, and UBSAN_ENUM_TRAP, which each make one sanitizer trap
-> while the others keep warning:
->
->         # CONFIG_UBSAN_TRAP is not set
->         CONFIG_UBSAN_BOUNDS=y
->         CONFIG_UBSAN_BOUNDS_TRAP=y
->         CONFIG_UBSAN_SHIFT=y
->
-> UBSAN_TRAP=y still means that everything traps, and hides the new
-> options, as WERROR hides DRM_WERROR. Like UBSAN_TRAP, they are
-> unavailable with COMPILE_TEST, so allmodconfig is built as before. They
-> need -fsanitize-trap=, which means Clang, or GCC 13 or later.
->
-> The other sanitizers get no such option: UBSAN_UNREACHABLE already
-> panics, UBSAN_ALIGNMENT is deliberately kept from trapping, and
-> UBSAN_INTEGER_WRAP is still marked BROKEN.
->
-> Have the new options and UBSAN_TRAP select a hidden UBSAN_ANY_TRAP,
-> which enables the decoding of Clang's traps on x86 and arm64. Enable the
-> trap-only UBSAN_LOCAL_BOUNDS with UBSAN_BOUNDS_TRAP too, teach LKDTM
-> about that option, and keep debug.config from trapping.
->
-> Tested in QEMU on x86_64 and arm64, with Clang 23 and GCC 16, using
-> lib/test_ubsan.c, LKDTM's ARRAY_BOUNDS, FAM_BOUNDS, and PTR_BOUNDS, and
-> a module that trips one sanitizer at a time. Each option makes only its
-> own sanitizer trap. (Only Clang emitted an enum check, and
-> UBSAN_DIV_ZERO needs GCC.) With UBSAN_TRAP=y, vmlinux is unchanged apart
-> from LKDTM.
->
-> Written with an LLM's help.
->
-> Suggested-by: Nathan Chancellor <nathan@kernel.org>
-> Link: https://lore.kernel.org/all/20261219000602.GB1622007@ax162/
-> Signed-off-by: Kees Cook <kees@kernel.org>
-> ---
-> v2:
-> - Give each sanitizer an option to trap, instead of one to warn despite
->   UBSAN_TRAP (Nathan Chancellor)
-> - Say who wants this (me), and why :)
-> v1: https://lore.kernel.org/all/20261217110524.2799846-1-kees@kernel.org/
->
->  arch/arm64/kernel/debug-monitors.c |  2 +-
->  arch/arm64/kernel/traps.c          |  2 +-
->  arch/x86/kernel/traps.c            |  2 +-
->  drivers/misc/lkdtm/bugs.c          | 24 ++++++-----
->  include/linux/ubsan.h              |  2 +-
->  kernel/configs/debug.config        |  4 ++
->  lib/Kconfig.ubsan                  | 67 +++++++++++++++++++++++++++++-
->  lib/ubsan.c                        |  2 +-
->  scripts/Makefile.ubsan             |  7 ++++
->  9 files changed, 95 insertions(+), 17 deletions(-)
->
-> diff --git a/arch/arm64/kernel/debug-monitors.c b/arch/arm64/kernel/debug-monitors.c
-> index e271fbac5f827..e6fe7ee6645ed 100644
-> --- a/arch/arm64/kernel/debug-monitors.c
-> +++ b/arch/arm64/kernel/debug-monitors.c
-> @@ -219,7 +219,7 @@ static int call_el1_break_hook(struct pt_regs *regs, unsigned long esr)
->                 (esr_brk_comment(esr) & ~KASAN_BRK_MASK) == KASAN_BRK_IMM)
->                 return kasan_brk_handler(regs, esr);
->
-> -       if (IS_ENABLED(CONFIG_UBSAN_TRAP) && esr_is_ubsan_brk(esr))
-> +       if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP) && esr_is_ubsan_brk(esr))
->                 return ubsan_brk_handler(regs, esr);
->
->         if (IS_ENABLED(CONFIG_KGDB)) {
-> diff --git a/arch/arm64/kernel/traps.c b/arch/arm64/kernel/traps.c
-> index d6391ab20db38..05519f75606ee 100644
-> --- a/arch/arm64/kernel/traps.c
-> +++ b/arch/arm64/kernel/traps.c
-> @@ -1096,7 +1096,7 @@ int kasan_brk_handler(struct pt_regs *regs, unsigned long esr)
->  }
->  #endif
->
-> -#ifdef CONFIG_UBSAN_TRAP
-> +#ifdef CONFIG_UBSAN_ANY_TRAP
->  int ubsan_brk_handler(struct pt_regs *regs, unsigned long esr)
->  {
->         die(report_ubsan_failure(esr & UBSAN_BRK_MASK), regs, esr);
-> diff --git a/arch/x86/kernel/traps.c b/arch/x86/kernel/traps.c
-> index 30aa8369957e9..c25e04b71bcba 100644
-> --- a/arch/x86/kernel/traps.c
-> +++ b/arch/x86/kernel/traps.c
-> @@ -448,7 +448,7 @@ noinstr bool handle_bug(struct pt_regs *regs)
->                 break;
->
->         case BUG_UD1_UBSAN:
-> -               if (IS_ENABLED(CONFIG_UBSAN_TRAP)) {
-> +               if (IS_ENABLED(CONFIG_UBSAN_ANY_TRAP)) {
->                         pr_crit("%s at %pS\n",
->                                 report_ubsan_failure(ud_imm),
->                                 (void *)regs->ip);
-> diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-> index 7c799fef89a89..fc0d162dda1f8 100644
-> --- a/drivers/misc/lkdtm/bugs.c
-> +++ b/drivers/misc/lkdtm/bugs.c
-> @@ -414,6 +414,17 @@ static void lkdtm_OVERFLOW_UNSIGNED(void)
->         ignored = value;
->  }
->
-> +static void pr_expected_bounds_config(void)
-> +{
-> +       if (!IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       else if (IS_ENABLED(CONFIG_UBSAN_TRAP) ||
-> +                !IS_ENABLED(CONFIG_CC_HAS_SANITIZE_TRAP))
-> +               pr_expected_config(CONFIG_UBSAN_TRAP);
-> +       else
-> +               pr_expected_config(CONFIG_UBSAN_BOUNDS_TRAP);
-> +}
-> +
->  /* Intentionally using unannotated flex array definition. */
->  struct array_bounds_flex_array {
->         int one;
-> @@ -460,10 +471,7 @@ static void lkdtm_ARRAY_BOUNDS(void)
->         kfree(not_checked);
->         kfree(checked);
->         pr_err("FAIL: survived array bounds overflow!\n");
-> -       if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
-> -       else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +       pr_expected_bounds_config();
->  }
->
->  struct lkdtm_cb_fam {
-> @@ -502,10 +510,8 @@ static void lkdtm_FAM_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY))
->                 pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  struct lkdtm_extra {
-> @@ -577,10 +583,8 @@ static void lkdtm_PTR_BOUNDS(void)
->         if (!IS_ENABLED(CONFIG_CC_HAS_COUNTED_BY_PTR))
->                 pr_warn("This is expected since this %s was built with a compiler that does not support __counted_by_ptr\n",
->                         lkdtm_kernel_info);
-> -       else if (IS_ENABLED(CONFIG_UBSAN_BOUNDS))
-> -               pr_expected_config(CONFIG_UBSAN_TRAP);
->         else
-> -               pr_expected_config(CONFIG_UBSAN_BOUNDS);
-> +               pr_expected_bounds_config();
->  }
->
->  static void lkdtm_CORRUPT_LIST_ADD(void)
-> diff --git a/include/linux/ubsan.h b/include/linux/ubsan.h
-> index 3ab8d38aedb8d..e0c787b226930 100644
-> --- a/include/linux/ubsan.h
-> +++ b/include/linux/ubsan.h
-> @@ -2,7 +2,7 @@
->  #ifndef _LINUX_UBSAN_H
->  #define _LINUX_UBSAN_H
->
-> -#if defined(CONFIG_UBSAN_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
-> +#if defined(CONFIG_UBSAN_ANY_TRAP) || defined(CONFIG_UBSAN_KVM_EL2)
->  const char *report_ubsan_failure(u32 check_type);
->  #else
->  static inline const char *report_ubsan_failure(u32 check_type)
-> diff --git a/kernel/configs/debug.config b/kernel/configs/debug.config
-> index ac878669c1936..7ec68d2cfefed 100644
-> --- a/kernel/configs/debug.config
-> +++ b/kernel/configs/debug.config
-> @@ -27,7 +27,11 @@ CONFIG_SECTION_MISMATCH_WARN_ONLY=y
->  # Generic Kernel Debugging Instruments
->  #
->  # CONFIG_UBSAN_ALIGNMENT is not set
-> +# CONFIG_UBSAN_BOOL_TRAP is not set
-> +# CONFIG_UBSAN_BOUNDS_TRAP is not set
->  # CONFIG_UBSAN_DIV_ZERO is not set
-> +# CONFIG_UBSAN_ENUM_TRAP is not set
-> +# CONFIG_UBSAN_SHIFT_TRAP is not set
->  # CONFIG_UBSAN_TRAP is not set
->  CONFIG_DEBUG_FS=y
->  CONFIG_DEBUG_FS_ALLOW_ALL=y
-> diff --git a/lib/Kconfig.ubsan b/lib/Kconfig.ubsan
-> index 1ecaae7064d2a..d20084927943e 100644
-> --- a/lib/Kconfig.ubsan
-> +++ b/lib/Kconfig.ubsan
-> @@ -13,9 +13,16 @@ menuconfig UBSAN
->
->  if UBSAN
->
-> +config UBSAN_ANY_TRAP
-> +       bool
-> +       help
-> +         Selected by UBSAN_TRAP and by the options that make a single
-> +         Sanitizer trap, to build the code that reports which one failed.
-> +
->  config UBSAN_TRAP
->         bool "Abort on Sanitizer warnings (smaller kernel but less verbose)"
->         depends on !COMPILE_TEST
-> +       select UBSAN_ANY_TRAP
->         help
->           Building kernels with Sanitizer features enabled tends to grow
->           the kernel size by around 5%, due to adding all the debugging
-> @@ -35,6 +42,16 @@ config UBSAN_TRAP
->           out the details of a UBSAN violation. It makes the kernel log
->           output less useful for bug reports.
->
-> +         This option makes every enabled Sanitizer trap. To have only some
-> +         of them trap, say N here and enable their own options, such as
-> +         UBSAN_BOUNDS_TRAP. Those need Clang, or GCC 13 or later.
-> +
-> +config CC_HAS_SANITIZE_TRAP
-> +       def_bool $(cc-option,-fsanitize-trap=undefined)
-> +       help
-> +         The -fsanitize-trap= option chooses which Sanitizers trap. GCC
-> +         before version 13 can only make all of them trap, or none.
-> +
->  config CC_HAS_UBSAN_BOUNDS_STRICT
->         def_bool $(cc-option,-fsanitize=bounds-strict)
->         help
-> @@ -78,13 +95,14 @@ config UBSAN_ARRAY_BOUNDS
->           the correct options in Makefile.ubsan.
->
->  config UBSAN_LOCAL_BOUNDS
-> -       def_bool UBSAN_ARRAY_BOUNDS && UBSAN_TRAP
-> +       def_bool UBSAN_ARRAY_BOUNDS && (UBSAN_TRAP || UBSAN_BOUNDS_TRAP)
->         help
->           This option enables Clang's -fsanitize=local-bounds which traps
->           when an access through a pointer that is derived from an object
->           of a statically-known size, where an added offset (which may not
->           be known statically) is out-of-bounds. Since this option is
-> -         trap-only, it depends on CONFIG_UBSAN_TRAP.
-> +         trap-only, it depends on CONFIG_UBSAN_TRAP or
-> +         CONFIG_UBSAN_BOUNDS_TRAP.
->
->  config UBSAN_SHIFT
->         bool "Perform checking for bit-shift overflows"
-> @@ -160,6 +178,51 @@ config UBSAN_ALIGNMENT
->           Enabling this option on architectures that support unaligned
->           accesses may produce a lot of false positives.
->
-> +if CC_HAS_SANITIZE_TRAP && !UBSAN_TRAP && !COMPILE_TEST
-> +
-> +config UBSAN_BOUNDS_TRAP
-> +       bool "Abort on out of bounds array indexes"
-> +       depends on UBSAN_BOUNDS
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an out of bounds array index, instead of warning and then
-> +         performing the access. With Clang, this also enables
-> +         UBSAN_LOCAL_BOUNDS. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_SHIFT_TRAP
-> +       bool "Abort on bit-shift overflows"
-> +       depends on UBSAN_SHIFT
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on a bit-shift overflow, instead of warning. See UBSAN_TRAP
-> +         for the trade-offs.
-> +
-> +config UBSAN_DIV_ZERO_TRAP
-> +       bool "Abort on integer divide-by-zero"
-> +       depends on UBSAN_DIV_ZERO
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on an integer division by zero, instead of warning. See
-> +         UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_BOOL_TRAP
-> +       bool "Abort on non-boolean values used as boolean"
-> +       depends on UBSAN_BOOL
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a boolean that is neither 0 nor 1, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
-> +
-> +config UBSAN_ENUM_TRAP
-> +       bool "Abort on out of bounds enum values"
-> +       depends on UBSAN_ENUM
-> +       select UBSAN_ANY_TRAP
-> +       help
-> +         Trap on loading a value outside the range of its enum, instead of
-> +         warning. See UBSAN_TRAP for the trade-offs.
+The AFE front ends offer S16_LE, S24_LE and S32_LE. The codec on the
+SoundWire back end may accept less: the SoundWire DAIs of the CS42L43
+and the playback DAI of the CS35L56 only declare S16_LE and S24_LE.
+Nothing limits the front end to that, so user space can open S32_LE on
+such a board, and PipeWire picks it by default. The stream then starts
+without an error, but the left channel is distorted and the right
+channel is very quiet, on the speakers and on the jack.
 
-Is selecting all of these equivalent to UBSAN_TRAP? It should be.
+Set dpcm_merged_format on the front end links, so that the PCM only
+offers the formats of the codecs on the connected back end. S32_LE is
+then refused on those boards. It should stay available where the codecs
+declare it, for example with the RT1320 amplifiers, but that
+combination was not tested.
 
-But now that means we have 2 ways of getting there: selecting all
-these options, or selecting UBSAN_TRAP. If it wasn't for
-CC_HAS_SANITIZE_TRAP, a more natural way would have been to make
-UBSAN_TRAP select UBSAN_*_TRAP. But on the other hand having the
-single compiler option is better if just UBSAN_TRAP is selected,
-rather than several of them.
+Tested on a board with one CS42L43 and four CS35L56, on a downstream
+kernel with the same front end formats and the same machine driver
+logic: before the change S32_LE is offered and plays as described
+above, after it the PCMs offer S16_LE and S24_LE only and S32_LE is
+refused, on both the speaker and the jack PCM.
 
-The current approach is reasonable if we can live with the above
-redundancy for users:
+Fixes: 1113b44d452f ("ASoC: mediatek: mt8901: add SoundWire legacy machine driver")
+Signed-off-by: David Cemin <dcemin@nvidia.com>
+---
+ sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Reviewed-by: Marco Elver <elver@google.com>
+diff --git a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
+index 5b57c6bae878..7da488c594e7 100644
+--- a/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
++++ b/sound/soc/mediatek/mt8901/mt8901-sdw-legacy-mach.c
+@@ -197,6 +197,8 @@ static int create_FE_dailinks(struct snd_soc_card *card,
+ 		link->num_platforms = 1;
+ 
+ 		link->dynamic   = 1; /* DPCM front end */
++		/* only offer the formats that the codecs on the back end accept */
++		link->dpcm_merged_format = 1;
+ 		link->nonatomic = 1; /* same as BE */
+ 		link->trigger[0] = SND_SOC_DPCM_TRIGGER_POST;
+ 		link->trigger[1] = SND_SOC_DPCM_TRIGGER_POST;
+
+base-commit: 4d035c8bc1f893589a801a206c3821b3893e70f9
+-- 
+2.56.1
+
 
