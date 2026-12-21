@@ -2,72 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E185606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 10:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92C74606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 10:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E559eeON;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=fsvGwk3M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PoJeuKqR;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=hg3OLYV6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
 	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iYxkI6mSPJ8KelQLg6PCRHsmvFhiITV2euHLMrXakfw=; b=E559eeONbeKMXs
-	Drjhgc27cK8DRWOwlbnCRaTEAsJjwPJYFSy3C8E3FFItgkJZwA6FzQeKzl+tOpLI6BA7+4lRGaniz
-	2niuIsSCasC6qxYllPqqKUPlTqyeUEHYDj4TOq+IcXcidvs3wE6k7SKtVQXEn7SawtrkQNcC1ex5+
-	TO8slS1nvWkGaXu3FbnEDLLxKqyOVOwIEZ7D0JxFoEXqpIYIzIz8pHEfRofE0AhFg7QqUbIz74FHn
-	v4pw02Wkb5CNRiklI9ejhnsOmalAngtmUuKN9zDdUJUGLAEuPt2qjwW/BOXfucO0CJAESE6+rO4y8
-	B84dIDA0rSIy5UlvIF2w==;
+	List-Owner; bh=QAVxCVAcvl8yddYwnEutEAd8lmTGBCaKOTnyz+Ty+WA=; b=PoJeuKqRyXFMJA
+	zC7fPsTlqYr2hBSCNCam/x0zdEI058WZrHxCP6YFifDyTkrThegFt0awXY+8LPi1CpUiY0NJWmvrA
+	jPXMX82DUjK2Fiznh9y/b3rsn/D3tvW5fQqL2zzzV0dJhYwjGL1Hnjy00wS89mzt2Qt2xpXEoLNV3
+	WIbJRt0A7Wkltvj1SCz87pAu8/3S4PIdWRgGFjhIRL4Mzixpnyw4U/oxf+yd7HNjrqBaQZXQx3j+h
+	pm27NclZOuZdZtrnvumR5x38l8GDOlp/KJBbTq4Hv3m4hzPzkv10jLNMXdXK5UBrFGzvFdrYYC/8J
+	eTKGUHwHd3AXvQ1OQkaw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaEa-00000007gcW-3MBu;
-	Mon, 21 Dec 2026 10:03:12 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfaEY-00000007gbW-1d7e
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 10:03:11 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 278101477;
-	Mon, 21 Dec 2026 02:03:04 -0800 (PST)
-Received: from [10.57.34.110] (unknown [10.57.34.110])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E91BE3F85F;
-	Mon, 21 Dec 2026 02:03:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797847386; bh=BHVTm6+7QWbA8IxFTD9TpeXd5mNQ/IQxMKxF8su9IV8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=fsvGwk3MvcWxKkne6ixwfpPHfveIz3PqDVIN0S1snuc8XZTVDAPDPVGXMWpTIo8NN
-	 nx7xWsOIEaEcphfYIrdcHcJ+NMAK5g271MPSZmn3T2cdMZ0tyN+ktT0DUQLk0Kxf+g
-	 wFbEbzAkZ0AyvcJtAQ0tELfjisZVa+LCWpxWdQLk=
-Message-ID: <73a62a6c-624a-4cac-bad7-2ffc3188798a@arm.com>
-Date: Mon, 21 Dec 2026 10:03:03 +0000
+	id 1xfaLi-00000007h4G-2w7g;
+	Mon, 21 Dec 2026 10:10:34 +0000
+Received: from mail-m158204.netease.com ([47.251.158.204])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfaLe-00000007h3b-2LKP;
+	Mon, 21 Dec 2026 10:10:33 +0000
+Received: from [172.16.12.48] (unknown [58.22.7.114])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71af0ee20;
+	Mon, 21 Dec 2026 18:10:25 +0800 (GMT+08:00)
+Message-ID: <96700626-dd38-44f4-851d-925f31896762@rock-chips.com>
+Date: Mon, 21 Dec 2026 18:10:24 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/1] firmware: arm_rmm: Delay RMM activation
-Content-Language: en-GB
-To: Catalin Marinas <catalin.marinas@arm.com>,
- Oliver Upton <oupton@kernel.org>, Marc Zyngier <maz@kernel.org>
-Cc: sashiko-reviews@lists.linux.dev, kvmarm@lists.linux.dev,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Will Deacon <will@kernel.org>, Gavin Shan <gshan@redhat.com>,
- linux-arm-kernel@lists.infradead.org, linux-coco@lists.linux.dev,
- Steven Price <steven.price@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Sudeep Holla <sudeep.holla@arm.com>, Mark Rutland <mark.rutland@arm.com>
-References: <20261203190500.429721-1-suzuki.poulose@arm.com>
- <20261203190500.429721-2-suzuki.poulose@arm.com>
- <sashiko-outbox-248492@kernel.org>
- <b58dd64c-58fa-47e8-b9f5-649b806e890c@arm.com> <ayV4DSrCOVzC3G-n@arm.com>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <ayV4DSrCOVzC3G-n@arm.com>
+Cc: shawn.lin@rock-chips.com, Heiko Stuebner <heiko@sntech.de>,
+ Vasily Khoruzhick <anarsoul@gmail.com>, linux-mmc@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] mmc: sdhci-of-dwcmshc: Fix the minimum clock on
+ Rockchip
+To: Li Ruijian <li.richking@gmail.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>,
+ "yifeng.zhao" <yifeng.zhao@rock-chips.com>
+References: <20261221064624.129757-1-li.richking@gmail.com>
+ <20261221064624.129757-2-li.richking@gmail.com>
+From: Shawn Lin <shawn.lin@rock-chips.com>
+In-Reply-To: <20261221064624.129757-2-li.richking@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29814bd6603a4kunmcd95892e297030
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZQxkfHlYYHxlDGEkZHk
+	hOTxhWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
+	tIVUpLSEpKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=hg3OLYV6CLDc+sodWahvMzgGwlV2B4XL/AhW8AM+UuAthUqwP8OYJ3O1FqSxUKC+DnHBgMxU+bkCiiApvwEMwB/Yut/q1oQAOmXGUJlYQj/gfPKo9m8eL4z7CdDtmBzW5lAaqZgZwNnbBp8I+n2iH2uMJAPJ1ndl3rtTKR0IoS8=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=QAVxCVAcvl8yddYwnEutEAd8lmTGBCaKOTnyz+Ty+WA=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_020310_512173_76EF42C0 
-X-CRM114-Status: GOOD (  24.95  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261221_021031_726097_4E082C57 
+X-CRM114-Status: GOOD (  24.80  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,94 +74,94 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Catlain
++ Yifeng
 
-On 18/12/2026 18:14, Catalin Marinas wrote:
-> (replying to sashiko is annoying because it drops linux-arm-kernel and
-> other recipients, then my filters move this into different mailboxes; we
-> might as well get sashiko subscribed to linux-arm-kernel since these
-> messages are cross-posted to other lists anyway)
-
-Sorry, I missed adding the whole list back while replying.
-Yes, it is really annoying when the Cc list gets dropped
-and it is not natural, but I will get used to adding the
-CC list back.
-
+在 2026/12/21 星期一 14:46, Li Ruijian 写道:
+> The Rockchip driver reports the maximum rate of the external core
+> clock. Without a get_min_clock callback, SDHCI divides that rate by
+> 2046 to derive the minimum. On RK3588 the maximum can be 1.5 GHz,
+> giving a minimum of 733137 Hz.
 > 
-> On Thu, Dec 03, 2026 at 10:51:14PM +0000, Suzuki K Poulose wrote:
->> On 03/12/2026 19:23, sashiko-bot@kernel.org wrote:
->>>> +/*
->>>> + * rmm_activate - Activate the RMM if it is usable.
->>>> + *
->>>> + * Returns 0 on success. i.e., when the RMM has been activated (or is already
->>>> + * ACTIVE).
->>>> + */
->>>> +int rmm_activate(void)
->>>> +{
->>>> +	int ret;
->>>> +
->>>> +	guard(mutex)(&rmm_mutex);
->>>> +
->>>> +	if (!READ_ONCE(rmm_ready_for_activation))
->>>> +		return -ENXIO;
->>>> +	if (READ_ONCE(arm64_rmi_is_available))
->>>> +		return 0;
->>>> +	if (READ_ONCE(arm64_rmm_active))
->>>> +		return -ENXIO;
->>>> +	ret = rmm_do_activate();
->>>> +	if (ret)
->>>> +		rmm_ready_for_activation = false;
->>>> +	return ret;
->>>> +}
->>>> +EXPORT_SYMBOL_GPL(rmm_activate);
->>>
->>> [Severity: High]
->>> Can rmm_activate() bypass the kexec and kdump guard when an image is
->>> preloaded before RMM activation?
->>
->>   We expect the users, KVM to activate at boot. On arm64,
->> KVM is always builtin. The PCI TSM IDE driver, not sure if that can
->> be built as a module and can be used without KVM. Anyways, I can
->> make this safe by using something like a refcount on RMM activation
->> "blockers"
+> The MMC core then raises the initial request to 733137 Hz, bypassing
+> the driver's special handling for identification at up to 400 kHz.
+> On a TL3588-EVM this selects the 24 MHz oscillator divided by 33
+> during CMD0 through CMD3, well above the 400 kHz limit.
 > 
-> Could we instead block kexec and hibernation based on kvm-arm.mode=rmm,
-> similar to what we do for pKVM via cpus_are_stuck_in_kernel()? We can
-> combine it with the boot-time probe so that we don't block kexec on a
-> host without an RMM and save it to a ro-after-init flag. kexec,
-> hibernation and rmm_activate() would all check this flag. It is fixed
-> before user space starts. Interestingly, TDX goes the other way, it
-> requires "nohibernate" on the command line before activating it.
-
-That would work too, the only issue is that the kvm-arm.mode patches
-are comin later with the CCA patches, unless Oliver & Marc are happy
-to pull it in as separate patch. I could send something in the next
-cycle.
-
-> 
-> For PCI TSM IDE, I guess we could refuse it without the kvm mode. When
-> actually needed without kvm-arm.mode=rmm, we can make sure proper
-> tear-down of delegated pages and RMM deactivation is possible. At that
-> point we can also reduce the restrictions on kexec.
-
-Ack
-
-> 
-> My proposal was deferred activation thinking it's the easiest but the
-> actual problem to address was blocking kexec and hibernate simply
-> because the firmware advertises the RMM even if no-one was using it.
+> Report the 375 kHz identification rate already used by the driver
+> as the minimum. This lets the core request 400 kHz and the driver
+> select the 24 MHz oscillator divided by 64.
 > 
 
-Agreed
+Wow, surprised to see that since v6.4 most Rockchip eMMCs have been
+enumerated at 733 Hz, with no bug report ever filed in our internal
+tracking system...
 
-Suzuki
+Thanks for spotting this and for the fix. I'd like to see it merged
+ASAP, so FWIW:
+
+Reviewed-by: Shawn Lin <shawn.lin@rock-chips.com>
+
+
+> Fixes: 49502408007b ("mmc: sdhci-of-dwcmshc: properly determine max clock on Rockchip")
+> Signed-off-by: Li Ruijian <li.richking@gmail.com>
+> ---
+> Tested on a TL3588-EVM with RK3588 and eMMC as the root device.
+> With the same DTB and temporary logging at the point of issuing
+> CMD0 through CMD3, CRU_CLKSEL_CON77 changed from 0xa090 to 0xbf90.
+> The mux selected xin24m in both cases. The divisor changed from
+> 33 to 64, and the clock framework reported 727273 Hz and 375000 Hz,
+> respectively. The card enumerated in HS400 enhanced strobe mode
+> with CQE enabled in both boots. No scope measurements were taken.
+> 
+> I used OpenAI Codex to help analyze the clock path, prepare this
+> patch and run the tests.
+> 
+>   drivers/mmc/host/sdhci-of-dwcmshc.c | 10 ++++++++--
+>   1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/mmc/host/sdhci-of-dwcmshc.c b/drivers/mmc/host/sdhci-of-dwcmshc.c
+> index 1ec3256e2db1..66ce9d049ef0 100644
+> --- a/drivers/mmc/host/sdhci-of-dwcmshc.c
+> +++ b/drivers/mmc/host/sdhci-of-dwcmshc.c
+> @@ -439,6 +439,12 @@ static unsigned int rk35xx_get_max_clock(struct sdhci_host *host)
+>   	return clk_round_rate(pltfm_host->clk, ULONG_MAX);
+>   }
+>   
+> +static unsigned int rk35xx_get_min_clock(struct sdhci_host *host)
+> +{
+> +	/* The external clock provider supplies 375 kHz for identification. */
+> +	return 375000;
+> +}
+> +
+>   static void dwcmshc_check_auto_cmd23(struct mmc_host *mmc,
+>   				     struct mmc_request *mrq)
+>   {
+> @@ -790,9 +796,8 @@ static void dwcmshc_rk3568_set_clock(struct sdhci_host *host, unsigned int clock
+>   		return;
+>   	}
+>   
+> -	/* Rockchip platform only support 375KHz for identify mode */
+>   	if (clock <= 400000)
+> -		clock = 375000;
+> +		clock = rk35xx_get_min_clock(host);
+>   
+>   	err = clk_set_rate(pltfm_host->clk, clock);
+>   	if (err)
+> @@ -2060,6 +2065,7 @@ static const struct sdhci_ops sdhci_dwcmshc_rk35xx_ops = {
+>   	.set_bus_width		= sdhci_set_bus_width,
+>   	.set_uhs_signaling	= dwcmshc_set_uhs_signaling,
+>   	.get_max_clock		= rk35xx_get_max_clock,
+> +	.get_min_clock		= rk35xx_get_min_clock,
+>   	.reset			= rk35xx_sdhci_reset,
+>   	.adma_write_desc	= dwcmshc_adma_write_desc,
+>   	.irq			= dwcmshc_cqe_irq_handler,
 
 
