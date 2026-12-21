@@ -2,68 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B9E1606B851
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99C7A61395DA
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rDLXW0Vo;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X23sPE6E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bWgBmZgL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=; b=rDLXW0Vo5c/ssP
-	Xm5ty4bc9tv5zhYKH/t3INoyIcjxq4SSCxsBVxXpHExdB0AB07qbdDA9I7cBZBKaOEHQau4qXQasP
-	JETPqJ5yT6VJ5Giv/QG/KzqfVVB3XNutcfq4shqe35rt+2b7HkCy551m7zFyhsMzb568yonzZu/rU
-	Hj7G4KM59nMhUyeuHuK/K8KCApSb4q1gYwC5kApR9JNHNIaHOWxUmj8Iz70Ut6/pSpqnHrZ4AZogs
-	0E/gpXb/clcj9CupFKY9qLW1UQcg/qlRQURKtJm0JP1p1OtrU8zEztWaaoVDnbECwaqEMnnJqPuM+
-	CrDKIarpYd3yPmMW+GPQ==;
+	List-Owner; bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=; b=bWgBmZgLOOTTtb
+	JvouODQ/OvhVgWkGw6J55ao1gpogL7LbtJOyv4fHcaOFopljH8tj3DkHGqVTl07nncs6YUMFE/KO6
+	XQcNdq/00+om68XzpWAqeCu3NDdGwZDynzx+fQ3btiX5ZT8gnrF+imL5Nt9/XVql9+RFK2wEBKtBl
+	EJ0W4xDkApWbJf1MJyYKe/nOjoXZz6qr5cSOEod0dduzlBvTKOPsAYfXAdFU9hMeQudRqTLC33wxx
+	84LnrV4MF6ayCQ8F+eOrt+X2mCM4FKooMfRNP80Te0Bu1raOWt6QywUE6cAzeWR6lHb3GPw7YR92C
+	6AWHoCkwYTsSb5adPUvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhJp-00000008l8d-0z8z;
-	Mon, 21 Dec 2026 17:37:05 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhKI-00000008lHS-285S;
+	Mon, 21 Dec 2026 17:37:34 +0000
+Received: from mail-wr1-f53.google.com ([209.85.221.53])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhJo-00000008l8H-1Ih5
+	id 1xfhKD-00000008lF4-2yf0
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:37:04 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E0D8A45625;
-	Mon, 21 Dec 2026 17:37:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E88611F000E4;
-	Mon, 21 Dec 2026 17:37:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874623;
-	bh=YqtgjCv6zQ0FmGoCqkjJAfqZtMc1ueg5G32A+8cg7mI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=X23sPE6E4WPfKPRYO3b/aZzqqz2RD/8zCLbYu2aHR8YYh2+vMXB5W/ZFmldOgn20Z
-	 vcP287JrTvymTqbDp/t2Q+PCSDicqJqbpC94HPtm8UHxwc6UU7j8443gKo0kwqvq56
-	 opM5fi7CfB8OBMkNS8x/WUAWu8xxvEkoWxgAdpeb9ZggYXV8wmxfQByZWoJ/qjeClL
-	 oL0FoAOK+vNDH05KNa0/ZAGKVHmuEq3oK5I0V8ugQIEQjqKXwfMaMZbQaLOU9CnKrP
-	 isUrh/jz5bWQvVkHSmTzlLzoCX4aFty003NI9OzBgO9Kx9Karh3glKIyUjC1OFOoiJ
-	 9Rt1ht4vFqCag==
-From: Sasha Levin <sashal@kernel.org>
-To: patches@lists.linux.dev,
-	stable@vger.kernel.org
-Cc: Linus Torvalds <torvalds@linux-foundation.org>,
-	Sasha Levin <sashal@kernel.org>,
-	linux@armlinux.org.uk,
+	Mon, 21 Dec 2026 17:37:32 +0000
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso1320118f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 09:37:29 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797874648; x=1798479448;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/uK+6a8ruuEC5i1l2ebV4iMMfYnYd9mFS4OhW59vhzU=;
+        b=EE7eNEQ3znw3Tev6NS9GPXUoYXHt4m7tDT+btJTP44FbN7dpKBkASvOkufmmtm22TU
+         hfa0GkEbH6AO+DcPv55uqPAucFIRUmhomImwX8FBUdLIe0kFgW0h0c47CIvQU28A2o4O
+         OK6gM9awv2XNTnwygT3Cz3twki1Ns3hvvLfMSNzY6EYusia2g6nQs8tR5hf9HEb9vWHf
+         BiZDqjipt3wqZIwZyLnHx9zFMe47jvghAXC51KeFQs6MHU1Oh1txKtgRn90IwsVVW5Wa
+         tqHoc/ntceebtRHoUiR2ZwfevIYa/YLOmNHuzd+Tqb+Yz1dXVXR6Na7PbpH3gkIXUgO8
+         DYSg==
+X-Forwarded-Encrypted: i=1; AL+hErG0ddVNo+e5bnIHqWKxgCnUB4uDpfyPERhC7RnmUMf7NkUKWHO63jP3CkmnI9eOGo+z7Limk8JTWmbL8DX/yvlh@lists.infradead.org
+X-Gm-Message-State: AB4q+uGvE9OMfJoct9tTikV86+nidlS+18H681lYNvacQPhDlUCn4wPW
+	WHvyCzX291ddg8A+XbRlnD4qR9VVM741q/v8hx7RzfiqJv/lNO4xo2kb
+X-Gm-Gg: AZFdTZf+s209IQi3W1b+Ikv87psruZJm8y7LgtonogD0BCrsUjvXm+1f7tX/+JbLcqN
+	6gfLDA9fmRmrZqqmvTdR14XHD7zjuq2IRrgsXtdWBFJg+5uambQ2pMIJ+xOSBu0J9dt8wIwqGQ+
+	u8M23c2NK9MzOENSjpgEAG0cq5az30A/36cejGXA5eaA30ZrjvEMBVb9ckt7PxdfWkKyBGB2rja
+	MztJWvLi++zhOUzrlKNTewk9pS1dhWxEOnsR5hqMlnJvdeInhXR3/v6dLtOsPopYAgKHWfu96ye
+	+UrZmMSNOi4LZSxJAaP+1TDdyciusj43VcxPqo129X+4LjRm5DDYgsfziuYVkE/+efTvh3LrD4E
+	5/fFQ+jP4vuJYFmqyZQpkj5XYuDyRLkWwYP6KjTcrtbMraKnWkVoPpLppEDXjsWrfLd3VcWsRfT
+	pgt5S31chPvhdL2Ryb8msxG3gcvrBxmxX0JeBiTDsdSFSCpNNV5A7Ncf3gg/Ee9jVbQ0W4c/xyY
+	KWOAkunoCVKpO9a+VAjuKEPMle0O0rFoOZZRtQF0FtdtzQT9rREi39d+zRhWmF1kaorjIBl2OJ2
+	nGR23dD/yqkydso4fd3CI/R0DE5bG5OBVujK1oHdDUKbDYut4eh3VAgxsCBqJNkLKQB1P3M26Ww
+	O96cpurgMdkSt0X5Z0uLgjvARBmIEkVQ6W66LDiEuIXZRu75sliRmXn8BXa7lWds8WQE=
+X-Received: by 2002:adf:e00d:0:20b0:4ef:f30b:7d8a with SMTP id ffacd0b85a97d-4eff30b7fd9mr2671025f8f.44.1797874647519;
+        Mon, 21 Dec 2026 09:37:27 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eeddd15324sm18915545f8f.8.2026.12.21.09.37.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:37:26 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Vinod Koul <vkoul@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Mathias Nyman <mathias.nyman@intel.com>,
+	Jerome Brunet <jbrunet@baylibre.com>
+Cc: Kevin Hilman <khilman@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
 	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	linux-clk@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] ARM: signal: check the FDPIC function descriptor address
-Date: Mon, 21 Dec 2026 12:01:25 -0500
-Message-ID: <20261221171316.1184659-770-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
-References: <20261221171316.1184659-1-sashal@kernel.org>
+Subject: Re: [PATCH v3 00/10] Add USB support for the Amlogic T7
+Date: Mon, 21 Dec 2026 17:37:24 +0000
+Message-ID: <20261221173724.340681-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <sashiko-outbox-266737@kernel.org>
+References: <20261213112510.961141-1-tanure@linux.com> <sashiko-outbox-266737@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-stable: review
-X-Patchwork-Hint: Ignore
-X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_093729_753783_71A0CA79 
+X-CRM114-Status: GOOD (  18.13  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,292 +106,47 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-8.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Linus Torvalds <torvalds@linux-foundation.org>
+Hi all,
 
-[ Upstream commit 0a4e3e979b5ecb2460ab8eb8f4f8aba3590a4043 ]
+On 13/12/26 11:43, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 10-patch series:
 
-When a task has FDPIC_FUNCPTRS in its personality, setup_return() treats
-the signal handler as a pointer to a function descriptor and reads the
-entry point and GOT pointer from it with __get_user().  Nothing checks
-that pointer: it is whatever the task passed to sigaction(), and any
-task can set FDPIC_FUNCPTRS with personality(2).  BINFMT_ELF_FDPIC is
-not limited to !MMU on ARM.
+I checked the 8 comments on a Khadas VIM4, with v3 on next-20261215. I do
+not plan a v4 for them.
 
-On most configurations this is harmless only by accident.  With
-CPU_SPECTRE (ARMv7) __get_user() is get_user().  With CPU_USE_DOMAINS
-(ARMv5 and older) it uses the unprivileged ldrt, but that only stops at
-kernel memory when software PAN has put the kernel domain in client
-mode; with ARM_PAN=n the kernel domain stays in manager mode, where
-permissions are not checked.  So on an ARMv6-only MMU kernel, or an
-ARMv5 or older one without ARM_PAN, it reads two words of kernel memory
-that end up in the task's PC and r9.
+Patches 4 and 5, the controller restarts before the USB 2 PHY on resume:
+the order is as described, but it works on the board. In a suspend test
+with pm_test=platform the USB power domain was switched off, and the
+devices on the USB 2, USB 3 and USB-C ports came back. With runtime PM
+the domain was switched off too, and the on-board USB 2 hub was found
+again. I did not test system suspend with wakeup enabled.
 
-Use get_user(), which checks the address.  This goes back to commit
-5c16595353e0 ("ARM: signal handling support for FDPIC_FUNCPTRS
-functions").
+Patch 10, CLKID_SYS_PCIE_PHY: I restarted usb0 with this gate off. The
+USB 3 PHY init passes, and it returns an error if the PHY control
+registers do not answer. The port state is the same as with the gate on.
+No USB 3 device was connected in this test.
 
-Signed-off-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
+Patch 2, exit and timeout paths: the next init holds the PHY in reset and
+sets the port registers again, so it does not depend on the old state.
+Unbind and bind of usb0 works.
 
-LLM Generated explanations, may be completely bogus:
+Patches 4 and 6, dr_mode: only the host role is supported, and the VIM4 is
+the only board that enables these controllers. This can change when device
+mode is added.
 
-# Should "ARM: signal: check the FDPIC function descriptor address" go
-to stable 7.3.y?
+Patch 9, missing Fixes tag: this one is right. The commit is 140f074c3127
+("clk: meson: t7: add support for the T7 SoC PLL clock"). I will add the
+tag if there is a v4, or it can be added when the patch is applied.
 
-Yes, for 7.3.y (v7.3.6). The patch is a two-line, clearly correct fix
-for a kernel memory read that any unprivileged user can trigger on some
-ARM MMU kernels. It applies cleanly to this tree.
+Patch 9 is new in v3 and has no review yet. Jerome, could you take a look?
 
-## Phase 1: Commit message forensics
-- **1.1 Subject.**
-  - Record: subsystem `ARM: signal:`, verb "check", adds the missing
-    address check on the FDPIC function descriptor pointer.
-- **1.2 Tags.**
-  - Record: only Linus Torvalds' Signed-off-by. There is no Reported-by,
-    Tested-by, Reviewed-by, Link or Cc: stable.
-  - The body names the origin commit in prose: 5c16595353e0 ("ARM:
-    signal handling support for FDPIC_FUNCPTRS functions").
-- **1.3 Body.**
-  - Record: the bug is that `setup_return()` reads the entry point and
-    GOT pointer of an FDPIC function descriptor with `__get_user()`. The
-    descriptor address is whatever the task passed to `sigaction()`, and
-    the task sets `FDPIC_FUNCPTRS` itself with `personality(2)`.
-  - The symptom is that two words of kernel memory land in the task's PC
-    and r9. This happens on ARMv6-only MMU kernels, and on ARMv5 and
-    older without ARM_PAN.
-- **1.4 Hidden fix?**
-  - Record: not hidden. The message spells out an information-leak
-    mechanism. The commit came in through Linus's "__{get,put}_user()
-    removal" branch, but this patch is the one in that branch that fixes
-    an actual bug.
-
-## Phase 2: Diff analysis
-- **2.1 Scope.**
-  - Record: `arch/arm/kernel/signal.c`, +2/−2, one function
-    (`setup_return()`). Surgical, single file.
-- **2.2 Before and after.**
-  - Record: before, two unchecked `__get_user()` reads from a user-
-    supplied pointer. After, `get_user()`, which also checks the address
-    against the `TASK_SIZE - 1` limit through `__get_user_check`.
-  - Kernel addresses now fail with -EFAULT. `setup_return()` then
-    returns 1 and the signal frame setup fails, which is the same path
-    used for any bad user address.
-- **2.3 Bug type.**
-  - Record: memory safety / security. A missing user-address range check
-    allows an arbitrary read of kernel memory.
-- **2.4 Quality.**
-  - Record: obviously correct. The only changes are the range check and
-    a `might_fault()`. The surrounding code already does `__put_user()`
-    to the user stack, so it runs where faults are allowed.
-  - Where the bug is absent, nothing changes: on !MMU `get_user` is
-    `__get_user`, and with CPU_SPECTRE `__get_user` is already
-    `get_user`. Regression risk is close to zero.
-
-## Phase 3: Git history
-- **3.1 Blame.**
-  - Record: lines 333–337 come from 5c16595353e0 (Nicolas Pitre, 2017),
-    first released in v4.15-rc1. The bug is in every tree from v4.15 on,
-    this one included.
-- **3.2 Origin commit.**
-  - Record: 5c16595353e0 added FDPIC signal handling with the unchecked
-    reads. It is an ancestor of HEAD.
-- **3.3 File history.**
-  - Record: mainline has one later signal.c commit, 600740a41fb51 ("stop
-    using __put_user() for the signal frame"). It is a cleanup that this
-    fix does not depend on.
-  - The local file has no FDPIC changes since 2017, and there are no
-    reverts or follow-up fixes in origin/master.
-- **3.4 Author.**
-  - Record: Linus Torvalds. The patch belongs to his tree-wide
-    `__get_user`/`__put_user` removal branch, merged as 22a78a25438d2.
-- **3.5 Dependencies.**
-  - Record: none. `get_user()` is defined in the same `asm/uaccess.h`
-    the file already uses, and `git apply --check` passes on v7.3.6.
-
-## Phase 4: Mailing list
-- **4.1 / 4.2 Original thread and reviewers.**
-  - Record: `b4 dig -c 0a4e3e979b5ec` failed because lore returned
-    server errors on all three match methods.
-  - A lei search by subject found no posting. A lei search for patches
-    touching `arch/arm/kernel/signal.c` since 2026-10-01 found five
-    unrelated patches and not this one.
-  - Linus appears to have committed it directly, without list review. I
-    found no NAKs or stable nominations.
-- **4.3 Bug report.**
-  - Record: none. The bug was found by code inspection during the
-    `__get_user` audit.
-- **4.4 Series.**
-  - Record: part of the removal branch, but the patch stands alone. The
-    sibling commits are conversions in other architectures and drivers.
-- **4.5 Stable discussion.**
-  - Record: UNVERIFIED. Lore search was unreliable; no prior stable
-    request found.
-
-## Phase 5: Code semantics
-- **5.1 Functions.**
-  - Record: `setup_return()`.
-- **5.2 Callers.**
-  - Record: `setup_frame()` (line 463) and `setup_rt_frame()` (line
-    485), which run on every signal delivery to user space.
-- **5.3 Where the values go.**
-  - Record: `regs->ARM_pc = handler; regs->ARM_r9 = handler_fdpic_GOT;`
-    (lines 438–440). This confirms that the two words read end up in
-    user-visible registers.
-- **5.4 Reachability.**
-  - Record: reachable by an unprivileged user.
-    `personality(FDPIC_FUNCPTRS)` goes through `kernel/exec_domain.c`
-    and calls `set_personality` with no privilege check. The task then
-    calls `sigaction(sig, handler = <kernel address>)` and raises the
-    signal, and `setup_return` reads the kernel words.
-  - I did not test how the task then sees the values. By reasoning, they
-    show up as the faulting PC in the resulting SIGSEGV, or in r9 and
-    the ucontext.
-- **5.5 Similar patterns.**
-  - Record: the same branch converted other `__get_user` uses tree-wide.
-    On the other FDPIC architectures (m68k, riscv, sh, xtensa), Kconfig
-    allows FDPIC only with !MMU, so ARM is the only MMU case.
-
-## Phase 6: Local tree
-- **6.1 Is the buggy code here?**
-  - Record: yes, line by line identical to the mainline pre-image at
-    `arch/arm/kernel/signal.c:335-336`.
-- **6.2 Backport difficulty.**
-  - Record: applies cleanly (`git apply --check` OK).
-- **6.3 Related fixes already here?**
-  - Record: none.
-
-## Phase 7: Subsystem
-- **7.1 Criticality.**
-  - Record: ARM architecture signal delivery, a core path for affected
-    configurations. In practice the exposure is limited to specific
-    platform configs.
-- **7.2 Activity.**
-  - Record: the file has been stable for years, so the bug has been
-    present since v4.15.
-
-## Phase 8: Impact and risk
-- **8.1 Who is affected.**
-  - Record: 32-bit ARM MMU kernels with `BINFMT_ELF_FDPIC=y` in one of
-    two cases:
-    - CPU_V6/V6K-only builds, with no CPU_SPECTRE. With no
-      CPU_USE_DOMAINS, `TUSER()` is a plain `ldr`.
-    - ARMv3–v5 builds (CPU_USE_DOMAINS, so `ldrt`) with ARM_PAN=n.
-  - ARMv7 kernels are not affected, since CPU_V7 selects CPU_SPECTRE.
-  - Kconfig only defaults FDPIC to y when !BINFMT_ELF, and no in-tree
-    `arch/arm/configs` defconfig enables it. The population is small and
-    embedded.
-- **8.2 Trigger.**
-  - Record: deterministic and trivially triggered by an unprivileged
-    local user once the config is present.
-- **8.3 Severity.**
-  - Record: arbitrary read of kernel memory, two words per signal,
-    repeatable. This defeats KASLR and could leak secrets.
-  - Reads from MMIO mappings could also have side effects (unverified).
-  - Severity HIGH: a security info leak.
-- **8.4 Risk and benefit.**
-  - Record: benefit is high for affected users. Risk is very low: a two-
-    token change that is a no-op wherever the bug cannot occur.
-
-## Phase 9: Synthesis
-**For:**
-- A real security bug: unprivileged kernel memory read.
-- Present since v4.15 and present in this tree.
-- Two-line, obviously correct fix by Linus, with a precise root-cause
-  explanation.
-- Applies cleanly with no dependencies and has not been reverted in
-  mainline.
-
-**Against:**
-- Narrow config population (FDPIC=y on ARMv6 or pre-v6 MMU kernels).
-- No visible list review; lore was unreachable through b4.
-- Not explicitly tagged for stable. That is expected for candidates and
-  does not count against it.
-
-**Stable rules:**
-1. Obviously correct: PASS. It swaps in the checked accessor from the
-   same header; there is no Tested-by, but it is in mainline since the
-   v7.4 merge window.
-2. Real bug: PASS. I traced the unchecked kernel read from the Kconfig
-   and macro definitions.
-3. Important: PASS. It is an unprivileged information leak.
-4. Small: PASS, +2/−2.
-5. No new features: PASS.
-6. Applies here: PASS, clean apply on v7.3.6.
-
-**Exception category:** none needed; this is a security fix.
-
-## Verification
-- [Phase 1] `git show 0a4e3e979b5ec`: upstream commit by Linus Torvalds,
-  committed 2026-10-20; `describe --contains` gives pm-7.4-rc1-2~…, so
-  it is in the v7.4 merge window. Only tag is his Signed-off-by.
-- [Phase 2] Diff: two `__get_user` calls become `get_user` in
-  `setup_return()`, +2/−2.
-- [Phase 2] `arch/arm/include/asm/uaccess.h`: `get_user` calls
-  `__get_user_check` with limit `TASK_SIZE-1`. `__get_user` is
-  `get_user` under CPU_SPECTRE (line 267); otherwise it is
-  `__get_user_err` with `TUSER()` and no range check (line 279). On
-  !MMU, `get_user` is `__get_user` (line 253).
-- [Phase 2] `asm/domain.h`: `TUSER` is `ldrt` only with CPU_USE_DOMAINS,
-  plain `ldr` otherwise.
-- [Phase 3] `git blame`: lines 333–337 come from 5c16595353e0 (2017),
-  first in v4.15-rc1, and are an ancestor of HEAD.
-- [Phase 3] `git log 0a4e3e979b5ec..origin/master --
-  arch/arm/kernel/signal.c`: only 600740a41fb51, a cleanup. No revert or
-  Fixes: references to this commit.
-- [Phase 3] Merge 22a78a25438d2 message read: this commit is part of the
-  `__{get,put}_user()` removal branch, which describes the unchecked
-  accessors as insecure.
-- [Phase 4] `b4 dig -c`: lore returned server errors and found no match.
-  lei subject search: no thread. lei `dfn:arch/arm/kernel/signal.c`
-  since 2026-10-01: five unrelated patches.
-- [Phase 5] Callers: `setup_frame` (signal.c:463) and `setup_rt_frame`
-  (signal.c:485). The handler and GOT values are assigned to
-  `ARM_pc`/`ARM_r9` at lines 438–440.
-- [Phase 5] `kernel/exec_domain.c`: `personality()` has no privilege
-  check. `FDPIC_FUNCPTRS` is 0x0080000 in the uapi `personality.h`.
-- [Phase 6] `git describe HEAD`: v7.3.6. Local code matches the pre-
-  image, and `git apply --check` passes.
-- [Phase 8] `fs/Kconfig.binfmt`: `BINFMT_ELF_FDPIC` depends on `ARM ||
-  (... && !MMU)` and defaults to y only if !BINFMT_ELF.
-  `arch/arm/mm/Kconfig`: CPU_V7 selects CPU_SPECTRE; CPU_32v3/v4/v4T/v5
-  select CPU_USE_DOMAINS. No `arch/arm/configs` defconfig enables FDPIC.
-- UNVERIFIED: how the leaked words reach user space (SIGSEGV PC, r9,
-  ucontext) was reasoned out, not run on hardware. I did not compile the
-  patched file for ARM; the change uses a macro already defined in the
-  included header.
-- UNVERIFIED: any stable-list discussion, because the lore search was
-  unreliable.
-
-**YES**
-
- arch/arm/kernel/signal.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/arch/arm/kernel/signal.c b/arch/arm/kernel/signal.c
-index 7be9188d83d98..d5d15b9ec4ab0 100644
---- a/arch/arm/kernel/signal.c
-+++ b/arch/arm/kernel/signal.c
-@@ -332,8 +332,8 @@ setup_return(struct pt_regs *regs, struct ksignal *ksig,
- 	if (fdpic) {
- 		unsigned long __user *fdpic_func_desc =
- 					(unsigned long __user *)handler;
--		if (__get_user(handler, &fdpic_func_desc[0]) ||
--		    __get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
-+		if (get_user(handler, &fdpic_func_desc[0]) ||
-+		    get_user(handler_fdpic_GOT, &fdpic_func_desc[1]))
- 			return 1;
- 	}
- 
--- 
-2.53.0
-
+Thanks,
+Lucas
 
