@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182F7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:22:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86EDD606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:23:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BuQAf7tL;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=oaDo49CS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xlqtgMah;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jJ6I7S1f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,84 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=; b=BuQAf7tLQoLQXXrLpTcSVOIDX+
-	HdHPEV7+4+86INYuDXpiTehpVZ2i2lzoZrofGyyW0H12z+cwxDQILJhjMJcsrAGRPaawN0aD29c/q
-	YuK1y2OlddQZq4eEq1TheCPr8nZefQ5HlQ/0YuYeKZA93L9oA8vOWbc03xLO2wSFFMm67pzp5Zkkq
-	iVXoGsfYwLZSBsBsk8woMOnavAIVlMeiC1VUeMVHOu00bbFdr7pfeU/TKHOcMK4DoU74h1qn5nmEf
-	1HDeJSBBKMWv5f3wqunZw/9rKe3u3IeNS+Jb2Xfec0GrLoKI5Du3j1hvzuxg4jxkqK3Bc9Y77fJ1F
-	36O/j4Cg==;
+	bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=; b=xlqtgMahVcdRMjn5btCYOaoPP4
+	Bdm4KA99CBbPPnw+R+PdvYPWAEooZV9gbZ1SE9bRjUlfXDYrh1d5p5poIoMGE0aBM1G1VKnLpnVQx
+	9C2hNFG6t4nWtCO2OLZwrX1Ys8oY1C90uLgmbUyFxubGT7arGHAQgnJxiXT0BwoBPKCHZcNxoT0W/
+	oSWe+Qf9Hrwr/CwNRwA3b7Fcf5DM0VDlE1lIbP58PdRON1iObpHe8sQfyYMmyWthWDwXw+V++SV51
+	CYrOBluuqeT582td1UFrhJVbFwquWIfknluNcvsquftoF2GZr7Nc3NZCy/ouGJlMz+XU5hzrxQqe5
+	dJxSb9mg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYf7-00000007SNw-1NX4;
-	Mon, 21 Dec 2026 08:22:29 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xfYg0-00000007SY3-2fFv;
+	Mon, 21 Dec 2026 08:23:24 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYf3-00000007SMn-3crP
+	id 1xfYfx-00000007SXT-1uP1
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 08:22:28 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4efc9afdbe8so438166f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 00:22:24 -0800 (PST)
+	Mon, 21 Dec 2026 08:23:22 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bd92ae9808so29865895e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 00:23:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797841343; x=1798446143; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1797841399; x=1798446199; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
-        b=oaDo49CSR7S0C49YpACmhgLhbNq87xyVwoegGasS/hKpDz4qwoi7Dpitx8ZEkWh5de
-         BAHlEGg1RVFNixXAoYVGbAqxnYS7E51MSvfEcJsbTM9b170iTapy2PxlhwHiO3xmTqR9
-         TUWjBJtYBz1nSux8Nb1Pj1AsPpQcYkeacl4YdiFcDNfBzWZEDLMxk3NX7iJyUBuuR//G
-         F+iS46C17ZL7SNhQpB/LzamwZc6sV4kE5NzDv78FKxXpkNwXIOW6f4oXu6b79F2VPEzq
-         Ybh3AotUH3rE5Gy3Dq5BM5xC+8+3PTouXWAb8ujPuGoGJSd7ZKR11VM3Ztq+F7eRo/JO
-         y9CA==
+        bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
+        b=jJ6I7S1fLFgN8lF9/I9I4vf8EHnV/l48zEARMpr8Hj9SnoHk9udarJqLelSxfeQ9y3
+         wrfWgVznf82zEXRL8OnbSk+OIMv4IgeIBtZFmZwxY0qLtsJpAIeD5OtUZp0WM9gJ2NLs
+         o/HNhgMFZosUGJzRdBUTkXuiz59oOtQV++AwgjawIyIVipgDrfG6p73Qn1AOAGIbZPtM
+         MESZ59AV8wOx8+0GKuu4S8KTkNihEXxgT2TBdr6X6kJRy5Z4LDkGAxqb586q6isFUY5I
+         gvSNk8Mwhqtr71c2e8qQhEmQTm+Kk5hPbb7MrV94YNyM6Ab38IXWeBiwnCi70uZX2/rc
+         KOQg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797841343; x=1798446143;
+        d=1e100.net; s=20260707; t=1797841399; x=1798446199;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rJKc6DrIRjOsKqkTYWHJp2oden6LJTdvXEHLCWxqS7g=;
-        b=L5rY3cglQZ+mpDo2IzJ04Gwx05HdQyrXq6841CalrDXXfDMYv0EWmglTIejKJ+e+op
-         A165n8rR9yflscOmGeHwMSeNyCHgZws3jl49MeivnH6ycS3hR15KrQACesX2dV0Mdi0X
-         nMieiPQu2vjtoMk+Lc2Q2L2LLNaks9WLIduExO3UwCHxKJBaNSawYo0fYYQMEo5p9O8w
-         bS3vy5RqNayiyLm135g5f88pUdHYxp/yWSAutvCtmMToz87xk57+QJsGxqIKNhsYYHea
-         S2+F33yg0EtmzuVNJXKuYZ4xLNS409TFFnSKf/nGr85EjHGvaLN4VkrCH4fiYNGO+Iut
-         lAjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEcDbSRCoR6MEuneZVocnKWVxb6JqE4MpHkOnu2wVmxkaTVI1QUpZnGyPGDYbpgc9mf2CeesgTN2iu6ONCm4Vjy@lists.infradead.org
-X-Gm-Message-State: AB4q+uELmbWfywMlQxyh/UDIS4b6CBpXCInXiiZ1fUUIhFWZmfitiYpU
-	Kf/0vGRsO+db1Wq9eWsk1m7FyLy1nww+M3DP52Yb4Z6bicsHQi87O1aOZsbPk0hDwa4=
-X-Gm-Gg: AZFdTZf4E4CorEU8alMl5YQXuViiwiOwR7CnwRgVzqz11P6z7VCG0JitUn7t4fYRaCP
-	T6z35vn5Sz5iESJnIZMunMpyiIhdx4nfF9YdV2bhM1aaXlALyWIipWFY5+eEAp92EZErYroz93C
-	k/BDUYw/OdSpnLuR/eh9wrTBhxOJEYvr+BM3bz+3O6rerT0jG+t6AuiZxvwRO6KsETwDgelVo76
-	vftTEdXduWVJAPQdXx9HUd00aGKdb9LsceOxVEGqHfGSkrAfUuKAXhf/XR1lm8nyGYEwr5eLtDc
-	iK/vl0428Dun7GgKdtGwGvKsLqZFygSWn8rJW8b8/BOOmZsJG68ZUpOgmZGsrTbnwaOr/5FpYg9
-	sbnxUa4uPrcW+yC3UFFaM9atmk+i6bDmQL8isbUHecuWxQ/KSiBqILS+LAdN0VvBsH01eGHpTAm
-	/tjB4OdVP5W45HSwChmuWAIyJfTJiRu6fTfNQkMEjC9BQeKMGAeKoBIvQbmBeXhB6CDRd9k93mx
-	9/RPQmhVftj4rgZWWfFhDvOM785tD4venR26fHidqy6mEwKF6H3X39fkXpf/+yrNNF3tcZsNH4G
-	GB6h9WwfwyTwUhFdm0NxnIs8HlmH843t0jujkBqMn5+cTtVuFKETtsmWChB1KQ2XMHP7vqYOR/N
-	0lL839JrWxubb3UryGpJowXby9/E=
-X-Received: by 2002:a5d:5f50:0:b0:4ec:a50f:faf6 with SMTP id ffacd0b85a97d-4eef4221518mr10337577f8f.6.1797841343469;
-        Mon, 21 Dec 2026 00:22:23 -0800 (PST)
+        bh=JHYUzPb/1UfkG3XyodiY3Okss8A3BJSv1gTodsM8ET4=;
+        b=CNF49qPeTZL1YRR95CEgJ7XEBeimG4e+5Ma5PQM1ONhU7zBKKF9+OGj6ieeQ1Rm5jS
+         HGKmVam4sjoaKXB5QKqRaKdCslBleNNndYqSm3+iVWfdBlk9n9rHEPIyKPmfoaANUyCN
+         G0Rp5YyWqh9wbVISIc9wd31+A7jPdP7+SN1cbsZEIEqc0JaeCtIgovpQQCJmyuY1BFCp
+         tBqFITQjl3ZXAvZL9kOHkm+/ZN5s+4hWFEIKk8EyWnh/5C2jr++XwIs0P+awWhKE7O6s
+         Ph8qcSD5VoW3zvv2G9vqNos01DIK3f2gE4JQ3ae2kx7RlXsKEh1WFeibRk8lQx1QrKrK
+         Lmww==
+X-Forwarded-Encrypted: i=1; AL+hErHqNOj6fXZ6rgDxTFjq5N8MEqS1elfVAaDUEvAdQVSCoVPBjvCR3hJlwaOnK0VF8KU+vrsZb3dXRFj3ItglL9rl@lists.infradead.org
+X-Gm-Message-State: AB4q+uEgpnwiB3IX1JLzlgRbxayhn90Q3xTkDju15ysNEjCRtb6MwpVM
+	+YxTwbO3D9h0h+UEp+LppPO7dPtkVE3fndUy8NSKS1iqV+iYDertsXDJOL8bfBol40Q=
+X-Gm-Gg: AZFdTZfXe2PeCdPrHh3M62t+WWPoEp8jPjJKY2+meGzDCq3UbSJE9GYxnU3gTqDBEoh
+	VZ26wVUt6YXczvW4G9HT3ot2Hp+aoxRAP1K41sxwvUPenBsxpLQVYnd8FwyRoJaoVoT/4AIRpUq
+	gpdpZNShMAb0Bo8dyDsjbBntXHtN2esvC9UvlyMjN6ZOIQCgkpOvPcbtytf5InQ5u2rVjFltvYl
+	YcTQuJp+CMyBzQrnwRlxDHckbjo0PFanRamV0o8osCcXnvL6G97t8URtfXCviJ959CS4DMLXpQk
+	mt7xF68iRGu/cltAB4GndkYaOuD5+Q/ShTXhfJPt0zAwXbFtQs65ldxUnq9W4P1PSZOWMrSi2O8
+	4fSS+uP8LcjtINlB7scA9R9772Bl7tMO42cC9f1Xcp8TUmJYDaeR4siIA/Q00K0T5bVUddAO/pA
+	ES2SOQZ5jrDodikGPr4D7EzVkq6+836mYTQq6SOqC+/eEt+Ux8IJAyMUI9Y7473YOnEntAdBquj
+	AhA/PWj29Aa5YkhpFFD1GUH0g9/A2DUtPWT2WzZ0QQ7CABy/5LNkVTsuTZlPL11/cbneJsMwpUV
+	myOTfm1GQdIsWFRNV7L8Bhznwtp9SZ01qUnh7yAsD6zrKAat0oES0hTOnRL/UlbG5Yr+wnzR44n
+	GjSyYvlKQKSsS0B/Z2MjapC3+hyc=
+X-Received: by 2002:a05:600c:8a18:b0:4bd:828c:2304 with SMTP id 5b1f17b1804b1-4bdb27346aamr76005165e9.1.1797841398780;
+        Mon, 21 Dec 2026 00:23:18 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14? ([2a01:e0a:106d:1080:85d4:5b9c:aaa:9d14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efe04844c1sm4521088f8f.6.2026.12.21.00.22.22
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm40825185e9.13.2026.12.21.00.23.18
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 00:22:23 -0800 (PST)
-Message-ID: <2dfa6750-b451-4989-960a-20e7958cc723@linaro.org>
-Date: Mon, 21 Dec 2026 09:22:22 +0100
+        Mon, 21 Dec 2026 00:23:18 -0800 (PST)
+Message-ID: <e77a63e6-ec01-41f2-9e59-8e46cbc385c5@linaro.org>
+Date: Mon, 21 Dec 2026 09:23:17 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 1/2] soc: amlogic: meson-gx-socinfo: Add SC2 and S905X4
-To: msingh2127@gmail.com, Rob Herring <robh@kernel.org>,
+Subject: Re: [PATCH 2/2] phy: amlogic: phy-meson-g12a-usb2: Add SC2 support
+To: msingh2127@gmail.com, Vinod Koul <vkoul@kernel.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
  Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
 Cc: Kevin Hilman <khilman@baylibre.com>, Jerome Brunet
  <jbrunet@baylibre.com>,
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261220-sc2-soc-v1-0-0aa7688ec65a@gmail.com>
- <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261220-sc2-phy-v1-0-302c33ba949c@gmail.com>
+ <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -118,12 +120,12 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261220-sc2-soc-v1-1-0aa7688ec65a@gmail.com>
+In-Reply-To: <20261220-sc2-phy-v1-2-302c33ba949c@gmail.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_002225_948200_E979CE6D 
-X-CRM114-Status: GOOD (  11.63  )
+X-CRM114-CacheID: sfid-20261221_002321_530531_F34CFE2F 
+X-CRM114-Status: GOOD (  20.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -144,37 +146,82 @@ X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/20/26 14:22, Mayank Raut via B4 Relay wrote:
+On 12/20/26 14:26, Mayank Raut via B4 Relay wrote:
 > From: Mayank Raut <msingh2127@gmail.com>
 > 
-> Add the SC2 SoC family (major id 0x32) and its S905X4 package
-> (package id 0x2), as reported by the chip: "Revision 32:d (2:a)".
+> The Amlogic SC2 (S905X4) USB2 PHY needs the PLL DCO clock select bit
+> set in R18, as on A1 and S4. Amlogic's SC2 device tree specifies
+> 0xac5f69e5 for R18, edge-drive trim 3 in R20 and 0x78000 in R13.
+> Use the G12A tuning path with the additional DCO bit rather than the
+> S4 edge-drive trim and disconnect threshold.
 > 
+> Keep the G12A R4 calibration setting (0x080f0f0f) used during USB
+> peripheral testing. The vendor DT lists 0x08000fff for pll-setting-5;
+> the two values are not identical.
+> 
+> Extend the S4 support added by Christian Stefan Kövér-Draxl.
+> 
+> Link: https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/arch/arm64/boot/dts/amlogic/meson-sc2.dtsi#704
 > Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 > ---
->   drivers/soc/amlogic/meson-gx-socinfo.c | 2 ++
->   1 file changed, 2 insertions(+)
+>   drivers/phy/amlogic/phy-meson-g12a-usb2.c | 15 +++++++++++----
+>   1 file changed, 11 insertions(+), 4 deletions(-)
 > 
-> diff --git a/drivers/soc/amlogic/meson-gx-socinfo.c b/drivers/soc/amlogic/meson-gx-socinfo.c
-> index c20f685e56f9..5e85690c60a6 100644
-> --- a/drivers/soc/amlogic/meson-gx-socinfo.c
-> +++ b/drivers/soc/amlogic/meson-gx-socinfo.c
-> @@ -41,6 +41,7 @@ static const struct meson_gx_soc_id {
->   	{ "G12B", 0x29 },
->   	{ "SM1", 0x2b },
->   	{ "A1", 0x2c },
-> +	{ "SC2", 0x32 },
->   	{ "T7", 0x36 },
->   	{ "S4", 0x37 },
->   	{ "A5", 0x3c },
-> @@ -84,6 +85,7 @@ static const struct meson_gx_package_id {
->   	{ "S905X3", 0x2b, 0x10, 0x3f },
->   	{ "S905D3", 0x2b, 0x30, 0x3f },
->   	{ "A113L", 0x2c, 0x0, 0xf8 },
-> +	{ "S905X4", 0x32, 0x2, 0xf },
->   	{ "S805X2", 0x37, 0x2, 0xf },
->   	{ "S905Y4", 0x37, 0x3, 0xf },
->   	{ "C308L", 0x3d, 0x1, 0xf },
+> diff --git a/drivers/phy/amlogic/phy-meson-g12a-usb2.c b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+> index 5fe9d484d349..349859c2cbce 100644
+> --- a/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+> +++ b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+> @@ -151,6 +151,7 @@ enum meson_soc_id {
+>   	MESON_SOC_G12A  = 0,
+>   	MESON_SOC_A1,
+>   	MESON_SOC_S4,
+> +	MESON_SOC_SC2,
+>   };
+>   
+>   struct phy_meson_g12a_usb2_priv {
+> @@ -222,9 +223,11 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+>   	/*
+>   	 * The S4 shares the A1's MPLL programming: its stock "pll-setting-3"
+>   	 * (0xac5f69e5) is the G12A R18 value with MPLL_DCO_CLK_SEL (bit 13)
+> -	 * set, which is exactly what the A1 path adds here.
+> +	 * set, which is exactly what the A1 path adds here. The SC2 uses the
+> +	 * same value.
+>   	 */
+> -	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4)
+> +	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
+> +	    priv->soc_id == MESON_SOC_SC2)
+>   		value |= PHY_CTRL_R18_MPLL_DCO_CLK_SEL;
+>   
+>   	regmap_write(priv->regmap, PHY_CTRL_R18, value);
+> @@ -255,7 +258,7 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+>   		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 3);
+>   	regmap_write(priv->regmap, PHY_CTRL_R20, value);
+>   
+> -	if (priv->soc_id == MESON_SOC_G12A)
+> +	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_SC2)
+>   		regmap_write(priv->regmap, PHY_CTRL_R4,
+>   			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_7_0, 0xf) |
+>   			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_15_8, 0xf) |
+> @@ -296,7 +299,7 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+>   		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 1);
+>   	regmap_write(priv->regmap, PHY_CTRL_R3, value);
+>   
+> -	if (priv->soc_id == MESON_SOC_G12A) {
+> +	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_SC2) {
+>   		/* Analog Settings */
+>   		regmap_write(priv->regmap, PHY_CTRL_R14, 0);
+>   		regmap_write(priv->regmap, PHY_CTRL_R13,
+> @@ -391,6 +394,10 @@ static const struct of_device_id phy_meson_g12a_usb2_of_match[] = {
+>   		.compatible = "amlogic,s4-usb2-phy",
+>   		.data = (void *)MESON_SOC_S4,
+>   	},
+> +	{
+> +		.compatible = "amlogic,sc2-usb2-phy",
+> +		.data = (void *)MESON_SOC_SC2,
+> +	},
+>   	{ /* Sentinel */ }
+>   };
+>   MODULE_DEVICE_TABLE(of, phy_meson_g12a_usb2_of_match);
 > 
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
