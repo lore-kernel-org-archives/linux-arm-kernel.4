@@ -2,108 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DA57606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:11:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA37606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:15:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EdrtNx5u;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nDQwWgWS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N3MTSCc1;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LRt/P1Px
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=flWBUTiMeUvml63yDTxiGp4+vkjVxiojd9FpPnO4ROU=; b=EdrtNx5uWdPkw69d3kdjP6Ac23
-	CkpwOXtGzlmc5xOufXltdw43HVK4Ng8hojFe1ZJfvkm9mu3FbEomKIkBvPaE/MpV5BJ2vrbMrhm1U
-	n+aPw1LMVHAeh9lGPuYy4V3zoeDhzYKv2fsn10pDP5yB5NEDkNs39SGUH569XX3ZuHT+FtM9aLyXa
-	tHNGw/a8CCJg1W0LKS1lCJttyqSmMpnGHv7a+POBUKFSq4RQXR+R0ASqFbjoVTgIsMDbuUMbEu7BP
-	DVQfpwfJezkFXOcnFEdOWqiZqtbzBsIyqz05ahTmizeXG51kMciXw1rDCXmAnnzFQsSMX9RzKaqjp
-	YOMsQyTA==;
+	bh=el5Edifv6vMmz94P2pgXMZyZQy/t0GX6ZqjrjbsN1ag=; b=N3MTSCc17UBP0i4HOPZiW6pcWx
+	3BI7jq205ZGUMp3ULm+vPQwz/d3MgnwgQtXAsP9RGfqWVgXpeqtTe9eV+gi8L2t9ldk/drho+Awpm
+	IGaUSxNzVjah96b1+CxgURnCIf8VhU996O3Ergk1uA3Zli79yegtDeyM3R39gXh+HD0N1ePdCTAwy
+	zTdcv5EteDqn1edGXEsZWV8UKla3jvu+uQ/a/gnYwox2OFuX7MyijtF5nPdBoErPwAiJ4+sCtMnuZ
+	5kfzpxkHaci3Ib0oCGVhvrSDJDuuTq3XFybTzE3WBRwLiYbK6lbCZvGZh2w1NDM70Pkp1Mp4lmX2v
+	cFJnZqsQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYUm-00000007RAs-2YRQ;
-	Mon, 21 Dec 2026 08:11:48 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfYXx-00000007RZD-1ndJ;
+	Mon, 21 Dec 2026 08:15:05 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYUh-00000007R7d-2PuO;
-	Mon, 21 Dec 2026 08:11:43 +0000
+	id 1xfYXv-00000007RZ3-1Gaw;
+	Mon, 21 Dec 2026 08:15:03 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 105C543D62;
-	Mon, 21 Dec 2026 08:11:43 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797840702;
-	b=QkuQzeOekNaP0SYhoV7dLooaOlTM6NPxzVDHEkiEEHBWe8+rlRsAx/eV8k0FaWRIwR9H
-	 jQB9XF5WLC9ESJtZV4cE6tmteYcgEavcWX69kYxvjdN3YEaov+ftL7NOd+jpMJElOQcyZ
-	 Vmaaxp8Zw+lpl38CxKGcUP47RAx+9ETCgl0ldd1Ngn95+WhXE0hUTuJTBZ906DK9gPGH+
-	 3q+Gl6HkGd/D7nz86ug9u+ySaokxL8U0et6ipexFHR9EesOmNOlHf+2dsX4cjq8G4/0a8
-	 ZyBuZ8lDrX/LmzcBy7th+zQ9wnU8EyL4NnOxQ6S4UtBJfdbDvzUs0Unsye1HQvUlzkA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797840702;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=flWBUTiMeUvml63yDTxiGp4+vkjVxiojd9FpPnO4ROU=;
-	b=qVZFdPNGPK6dr3ke1hTEAoizow3GX01SLr3dMqNxOjvLfHwKU7Blu6dm89iMUt9Nucem
-	 l9wywGmw4CAhAB4pxZLbAdjMnDwtWZRs/OAh9JGvEeTP+ePn8HpXVVK3nc+PZJK2zuOoG
-	 Wp6Y2EhZvvuSBK9O8XAEOdr07ZzXOije1wjSf3KJJowrmRqeVf9JfE3lq5wdOVQ3pQ/ra
-	 HzWYZ3f86hS/m2tQe2O/mLZZKG2EHDIJ9f/iiqNVLYL3NW/NUjfOBN8FEhgt05J60xSj9
-	 xTBLPx2vclsMRL4tTOvlugXtWTQNb0Ocyd8iyElVNBEBhhy6a998QEDU1Q3HB1ZSzjQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6D39F1F000DB;
-	Mon, 21 Dec 2026 08:11:42 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 0D1B7408B8;
+	Mon, 21 Dec 2026 08:15:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4070B1F000D9;
+	Mon, 21 Dec 2026 08:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797840702;
-	bh=flWBUTiMeUvml63yDTxiGp4+vkjVxiojd9FpPnO4ROU=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=nDQwWgWSSOW+bTpw6cI2+HGUITrp8y5ksBFSBK6gSobM7XIctuQPk94JqsaNV3dJi
-	 sx02RGaIqfxnK0aMbJy1m0wN36jGqyeFOCSGbIVfZOX2qVtCKHEAq67e/barw9Fqrc
-	 8IEf4ZUqiRXJmTdbbBYyYstgBD+QCKmcVaDn7HGbxX/MXR2VADusqOJcUVaogkaMbe
-	 +tx7bc433N/oEkNc55dXJhRVCLPAZthM8iYzawI53WBgA2cGCLR00amBksGtzQWgXq
-	 ot1eIay3hBRuIBALp0DfZqmsWiZ8tJtT41EnsUAIYzGBZ/20JE0/JEG4vEn+btNXj7
-	 +gIQUSC9iOlyA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 022F556061;
-	Mon, 21 Dec 2026 08:11:42 +0000 (UTC)
-From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
-Date: Mon, 21 Dec 2026 08:11:31 +0000
-Subject: [PATCH] cpufreq: mediatek: disable OPPs above the SoC's Vproc
- limit
+	s=k20260515; t=1797840902;
+	bh=el5Edifv6vMmz94P2pgXMZyZQy/t0GX6ZqjrjbsN1ag=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LRt/P1PxcGKgAMzyWHKSusyrOJkT2oo349qgAT0ZCxn0+1ZdkvS+5EK2J7uEO6Myp
+	 JBpfO1GFUuyaepKzQFAqW0ncO56N5dCXfNZxKySErlq7+NxiUdLJbXsZRBaSrR6+JL
+	 GWZr2bVIyy2Xg7Sflzh+j3UyaF6MYylp7ObccQgVOlGTwkO4VsRi/FQZ4SROQcsGLR
+	 hKZzbQO4lrMbNSJ7rlCnuA79JbtT3KBi9Lsfx+sTqSvU4YER3WQWySTwtvgWK/csZX
+	 uX7TerPqR1Y+TTYwocqizhS3S3mhrsXQr4RdH/XQAQZmNqmiw3qOFGG02jy7JG22fA
+	 bcDAfbbLJe4xA==
+Date: Mon, 21 Dec 2026 09:15:00 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiang Tianyou <jiangtianyou189@gmail.com>
+Cc: robh@kernel.org, s.nawrocki@samsung.com, peter.griffin@linaro.org, 
+	conor+dt@kernel.org, krzk+dt@kernel.org, vkoul@kernel.org, devicetree@vger.kernel.org, 
+	neil.armstrong@linaro.org, linux-arm-kernel@lists.infradead.org, 
+	linux-phy@lists.infradead.org, m.szyprowski@samsung.com, linux-kernel@vger.kernel.org, 
+	alim.akhtar@samsung.com, mani@kernel.org, linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] dt-bindings: phy: samsung,usb2-phy: Describe
+ Exynos7420 HSIC
+Message-ID: <20261221-educational-stirring-meerkat-a06aea@quoll>
+References: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-0-e13d378aa7ba@gmail.com>
+ <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-b4-mtk-cpufreq-opp-limit-v1-1-8df5e4db29bf@enser.io>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWOyw7CIBBFf6WZtRMtwUf8FeMCcCqjFhCoqWn4d
- 0Hj8tzc1wKJIlOCY7dApBcn9q5Cv+rAWOWuhHypDGIjdr3oD6gljvmOJkxDpCf6EPDBI2ckI/V
- WStqTNlDjIdLA87f6dP5xmvSNTG59zaFVItRROWOb1HDtaM74H2smyyn7+G4HSykfBvjuD7AAA
- AA=
-X-Change-ID: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
-To: "Rafael J. Wysocki" <rafael@kernel.org>, 
- Viresh Kumar <viresh.kumar@linaro.org>, 
- Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Erik Peterson <emcp@enser.io>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840701; l=2984;
- i=emcp@enser.io; s=ultron; h=from:subject:message-id;
- bh=3MLUcjsv0beOD9BqLJxp/wBPpzDpqB7ssTIenWqH4jc=;
- b=CbnIWWh67tGoI4URJ1KnQwbkSgV0HH5dDMvs4fEcxjsDSZa4k41K2EWXx7igFzqqTCbcWpPzl
- KzEBM/DAqPSDo7P/lehvOXBjoZfszrL5hcg1KBBCcskhHRiW/Xo0+EX
-X-Developer-Key: i=emcp@enser.io; a=ed25519;
- pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
-X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
-X-Original-From: Erik Peterson <emcp@enser.io>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v3-1-e13d378aa7ba@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,100 +70,73 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: emcp@enser.io
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Erik Peterson <emcp@enser.io>
+On Mon, Dec 21, 2026 at 12:35:11AM +0000, Jiang Tianyou wrote:
+> Exynos7420 exposes a single host HSIC PHY at index zero. Describe the
+> reference and bus clocks, three bridge clocks and four functional
+> clocks. Isolation uses a PMU bit and there is no mode switch. Keep the
+> two-clock interface on older SoCs. The internal HSIC link has no VBUS.
+> 
+> The Samsung Exynos7420 device tree lists these bus clocks on both the
 
-The driver limits every Vproc request to the SoC's proc_max_volt. For an
-OPP with a higher voltage it asks the regulator core for min_uV > max_uV,
-and regulator_check_voltage() answers with BUG_ON().
+Does it? Where?
 
-Such an OPP is a device tree mistake, but it should not crash the kernel.
-Disable these OPPs when the table is loaded and print a warning for each,
-so that the rest of the table stays usable.
+> host and PHY. Keep the bridge and 48 MHz host clocks available for the
+> whole PHY power sequence, which also programs the host interface.
+> 
+> Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+> ---
+>  .../devicetree/bindings/phy/samsung,usb2-phy.yaml  | 53 +++++++++++++++++++++-
+>  1 file changed, 51 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> index 7db7605..0caf417 100644
+> --- a/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> +++ b/Documentation/devicetree/bindings/phy/samsung,usb2-phy.yaml
+> @@ -20,6 +20,7 @@ description: |
+>      2 - HSIC0 ("hsic0"),
+>      3 - HSIC1 ("hsic1"),
+>    Exynos3250 has only USB device phy available as phy 0.
+> +  Exynos7420 has only the HSIC PHY available as phy 0.
+>  
+>    Exynos4210 and Exynos4212 use mode switching and require that mode switch
+>    register is supplied.
+> @@ -32,17 +33,34 @@ properties:
+>        - samsung,exynos4x12-usb2-phy
+>        - samsung,exynos5250-usb2-phy
+>        - samsung,exynos5420-usb2-phy
+> +      - samsung,exynos7420-usb2-phy
+>        - samsung,s5pv210-usb2-phy
+>  
+>    clocks:
+> +    minItems: 2
+>      items:
+> -      - description: PHY module gate clock.
+> -      - description: Reference rate clock of PHY module.
+> +      - description: PHY module gate clock
+> +      - description: PHY reference clock (12 MHz on Exynos7420)
 
-No in-tree MediaTek OPP table has an entry above its SoC's limit, so
-nothing changes for them.
+Drop "(12 MHz on Exynos7420)"
 
-Found while adding support for MT8135, which is not in mainline yet and
-has a limit of 1.25 V. An OPP at 1.275 V crashed the kernel during boot.
-With this patch the kernel boots and disables that OPP.
+> +      - description: USB high speed AHB bus clock
+> +      - description: USB high speed AHB to AXI bridge clock
+> +      - description: USB high speed AXI upsizer clock
 
-Prepared with help from an AI coding assistant.
+I have doubts these clocks really are inputs to this device.
 
-Fixes: bffcd33313dc ("cpufreq: mediatek: Record previous target vproc value")
-Signed-off-by: Erik Peterson <emcp@enser.io>
----
-Tested on an Amazon Fire HD 7 (2014, MT8135) running next-20261218 with
-further MT8135 patches that are not posted yet. The kernel was started by
-kexec from the vendor 3.10 kernel; a cold boot was not tested.
----
- drivers/cpufreq/mediatek-cpufreq.c | 29 +++++++++++++++++++++++++++++
- 1 file changed, 29 insertions(+)
-
-diff --git a/drivers/cpufreq/mediatek-cpufreq.c b/drivers/cpufreq/mediatek-cpufreq.c
-index b3d059a2e42d..cefc644e7962 100644
---- a/drivers/cpufreq/mediatek-cpufreq.c
-+++ b/drivers/cpufreq/mediatek-cpufreq.c
-@@ -381,6 +381,33 @@ static struct device *of_get_cci(struct device *cpu_dev)
- 	return &pdev->dev;
- }
- 
-+/*
-+ * Every Vproc request is bounded above by proc_max_volt, and the regulator core
-+ * treats a target above its bound as a bug, from the cpufreq governor's thread
-+ * with the regulator lock held. Refuse such an OPP when the table is loaded.
-+ */
-+static void mtk_cpufreq_disable_overvolt_opps(struct mtk_cpu_dvfs_info *info)
-+{
-+	unsigned long max_uv = info->soc_data->proc_max_volt;
-+	struct dev_pm_opp *opp;
-+	unsigned long rate, uv;
-+
-+	for (rate = 0;; rate++) {
-+		opp = dev_pm_opp_find_freq_ceil(info->cpu_dev, &rate);
-+		if (IS_ERR(opp))
-+			break;
-+		uv = dev_pm_opp_get_voltage(opp);
-+		dev_pm_opp_put(opp);
-+
-+		if (uv <= max_uv)
-+			continue;
-+		dev_warn(info->cpu_dev,
-+			 "%lu Hz needs %lu uV, above the %lu uV limit: disabled\n",
-+			 rate, uv, max_uv);
-+		dev_pm_opp_disable(info->cpu_dev, rate);
-+	}
-+}
-+
- static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
- {
- 	struct device *cpu_dev;
-@@ -464,6 +491,8 @@ static int mtk_cpu_dvfs_info_init(struct mtk_cpu_dvfs_info *info, int cpu)
- 		goto out_disable_sram_reg;
- 	}
- 
-+	mtk_cpufreq_disable_overvolt_opps(info);
-+
- 	ret = clk_prepare_enable(info->cpu_clk);
- 	if (ret) {
- 		dev_err_probe(cpu_dev, ret, "cpu%d: failed to enable cpu clk\n", cpu);
-
----
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-change-id: 20261218-b4-mtk-cpufreq-opp-limit-ec4b544e7ebc
+> +      - description: HSIC PLL output gate at 480 MHz
+> +      - description: USB host clock at 48 MHz
+> +      - description: HSIC free-running clock at 60 MHz
 
 Best regards,
---  
-Erik Peterson <emcp@enser.io>
-
+Krzysztof
 
 
