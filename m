@@ -2,59 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D506B6084EA1
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 045F260C046D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:41:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CpoObc2g;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SfQovIr0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Or0h1HNg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cwl1rgxW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=; b=CpoObc2gBrYQqA
-	azc1pX5gVkMzAD9UtJZao2UCtmTSfCCQbSbAEv4HKQIFRpZ9pOPqjBQgCVr/YBwG6X3tsYSD/jxKc
-	01+a6GNVtqWKywUZ5Wl4x2mjnfGcbrsXPsKZueG/UbytACzzh+zTLSc6m2AlzkDLigiDT53WIK1TU
-	MBGy4cgSBoVrLcdEmP+idzOLedOm6GC/WCNexQdBkb2PJAgsbMErCkUfOeDuuBjpuHEKW1X3uX2bB
-	fhRFB8Nb3O04FKUuV7TjevglZMmR3GxKwZXoZvjP09SBXmbVUa809J8mWeDXw1P8jPJIU0QEVt0o5
-	4m1GmhfRDey2bkwVm+ww==;
+	List-Owner; bh=p106KcpDHY99ve6DTmJyoezsPKltYocSte0nhiG50Z8=; b=Or0h1HNg/3KVUW
+	xNNg3c/e+OM8zfKYAygK/jP3+maozZKc0ZgLS17lXCIxWpDEvazhQGkFqRNzmBo9DPRYldLrD1bdf
+	InY4RHcvXaVKrupKLPHbKnyrzPTCdjKSUFFTYaq5k3PDW3gFZRtXDNL9CGN7Vt0We1Sw07HERuMEf
+	G+jckxtjavmv8/7/r7fYLbn77yI7FlhJk6ofzdoMeL7mzemwyhUisK/FDzsvdKjWP4naENXXRaNvd
+	OBkp7G5sk74Lqbecpxxi7jbrxwjdTLexELYYSNKNYxyf2Dj9koqSxKnxoQ7JYrtfOFtrSyRQfuVhU
+	YhND0cJfPlbWHy5+trbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhNg-00000008mqf-22gT;
-	Mon, 21 Dec 2026 17:41:04 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfhO4-00000008n4e-2arz;
+	Mon, 21 Dec 2026 17:41:28 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhNd-00000008mo9-2R8B;
-	Mon, 21 Dec 2026 17:41:02 +0000
+	id 1xfhO2-00000008n3z-3Wqw;
+	Mon, 21 Dec 2026 17:41:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0E6BA62657;
-	Mon, 21 Dec 2026 17:41:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E2DCD1F000D9;
-	Mon, 21 Dec 2026 17:40:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9399545346;
+	Mon, 21 Dec 2026 17:41:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E9421F000D9;
+	Mon, 21 Dec 2026 17:41:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874860;
-	bh=3kOTSvTh+wHMskO0cB3RLMqKyX66R3YUUZbrFXlWgIM=;
+	s=k20260515; t=1797874886;
+	bh=p106KcpDHY99ve6DTmJyoezsPKltYocSte0nhiG50Z8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SfQovIr04sJ0eKxQOF1MWdhhVoeF9PH6wAjSlQA+KO9/YH0rhkm9nY6shsLGa6O2z
-	 kcyzEDBLdiLvHlt9Dc31fMq0pkjTnmsjpBnZJ3DdC6A7zETEGM7TXABX9y5iskpf5n
-	 4A50cETKDY2hoANFNVMe8lnybcAbYMjT3174t4BYBEVDWgTypwUVE+dVT3JInHgcRe
-	 Skds7Q8FG818bRxNhZrXeAFQGSBUwAWm4WzCtEx0GW5ObDBkZPkN/VsDsJAYbao8uw
-	 BlYIyi7i1tnEPb6vJYND9/5QvUcyAbWOoYi/vs7aSAE91zBBzpfP2yiIJ8DJqarJsb
-	 Ij+wSJR62ZAbg==
+	b=Cwl1rgxW9PXr1epA7JCzJNuy8y34fCR2rkYujUpMoJBsEtS0WVb2koMdG9CuxRSFb
+	 t9hxTuaMWIoqxfDGF+jxV3dHjEM2nV6cEND5S4xajUSL2jJjmuHKB0vw8MmFIKYZWq
+	 +tNgxTC8FOpmvVw1EoBGd0OzElFbddjUcBjGQ9x08IV7vG5JgmS+85DxpPrQePYujr
+	 Q4TjtUpPU7DZU7LIbhyOk3Oqrvo3PDbRXX1NYHfKlyi46kvXgTeKg9Yte4P8tIQ2lB
+	 q1vA1tT3V4fhWEtbeaJ5J1PWFR2POmarehCXtXgyuo/aeFXltqdTX25EnlXMe2cUne
+	 Ti/Y3JH8JIClQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Chuan Liu <chuan.liu@amlogic.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
+Cc: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>,
+	Liviu Dudau <liviu.dudau@arm.com>,
+	Mark Brown <broonie@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	khilman@baylibre.com,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	matthias.bgg@gmail.com,
+	alsa-devel@alsa-project.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] soc: amlogic: clk-measure: Support more measurement channels
-Date: Mon, 21 Dec 2026 12:03:38 -0500
-Message-ID: <20261221171316.1184659-903-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] ASoC: mediatek: mt8188: Use devm_of_reserved_mem_device_init()
+Date: Mon, 21 Dec 2026 12:03:53 -0500
+Message-ID: <20261221171316.1184659-918-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -78,237 +83,299 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chuan Liu <chuan.liu@amlogic.com>
+From: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
 
-[ Upstream commit abb63af22300c59e0e8dca322c21ed186ba7e51f ]
+[ Upstream commit 3167f3ca6c77f51c4e9debc301fd59d1b88df276 ]
 
-On S4 and C3, as well as later SoCs, the clk-measure IP expands the
-number of supported measurement channels from 128 to 256. Accordingly,
-the MSR_CLK_SRC field in the register is extended from 7 bits to 8 bits.
+Use the devres-managed devm_of_reserved_mem_device_init() to ensure
+the reserved memory region is released on device removal, fixing a
+missing cleanup in the original code.
 
-To support both the old and new implementations, the driver now
-uniformly defines the valid MSR_CLK_SRC field as bits[27:20].
-
-For SoCs where MSR_CLK_SRC is only 7 bits wide, the driver never sets
-bit27, and on those SoCs bit27 is read-only. Therefore, using
-bits[27:20] as the unified field definition does not introduce any
-behavioral change or compatibility issue for existing SoCs.
-
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Link: https://patch.msgid.link/20260920-more-socs-to-support-clk_measure-v2-3-224382a429e8@amlogic.com
-Signed-off-by: Neil Armstrong <neil.armstrong@linaro.org>
+Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
+Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
+Link: https://patch.msgid.link/20260902194712.2003414-9-mukesh.ojha@oss.qualcomm.com
+Signed-off-by: Mark Brown <broonie@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The change looks like hardware enablement, but in this tree it is a
-correctness fix. The C3, S4 and T7 measurement tables already list 231
-channels with IDs 128–223. The 7-bit `MSR_CLK_SRC` field cuts each of
-those IDs down to `id & 0x7f`. So every one of those entries measures a
-different clock (channel `id - 128`) and debugfs shows that rate under
-the wrong clock's name. The fix is one line and changes nothing on older
-SoCs.
+Backport `3167f3ca6c77` to the checked-out **v7.3.6** tree. The MT8188
+audio driver acquires a reserved-memory assignment during probe and
+leaves it attached after unbind or a later probe failure. On Geralt,
+which assigns a coherent DMA pool to this driver, a subsequent probe of
+the same device can receive `-EBUSY` when it tries to attach the pool
+again. The one-line fix applies cleanly, and both the patched driver
+object and the existing helper compiled for arm64. Hardware runtime
+testing remains unverified.
 
-## Phase 1: Commit message forensics
-- **1.1 Record:** Subsystem `soc: amlogic: clk-measure`. Verb:
-  "Support". Stated intent: widen `MSR_CLK_SRC` from bits [26:20] to
-  [27:20] for SoCs with 256 channels.
-- **1.2 Record:** Tags:
-  - Signed-off-by: Chuan Liu (Amlogic).
-  - Reviewed-by and Signed-off-by: Neil Armstrong, the Amlogic SoC
-    maintainer.
-  - Link to the v2 series, patch 3/12.
-  - No Reported-by, Tested-by, Fixes: or Cc: stable.
-- **1.3 Record:** On S4, C3 and later SoCs the IP has 256 channels, so
-  the source field is 8 bits. The message says bit 27 is read-only on
-  the older SoCs and the driver never sets it there, so it claims no
-  behaviour change for them. It does not mention that the tables already
-  in the tree use IDs ≥128.
-- **1.4 Record:** This is a hidden fix. The commit reads as enablement,
-  but in this tree the >127 channel IDs are already in the tables and
-  get programmed wrongly (Phase 2).
+### Phase 1 — Commit message
 
-## Phase 2: Diff analysis
-- **2.1 Record:** One file, +1/−1, a macro change at
-  `drivers/soc/amlogic/meson-clk-measure.c:23`. Surgical.
-- **2.2 Record:** `meson_measure_id()` programs the source with
-  `regmap_update_bits(..., MSR_CLK_SRC, FIELD_PREP(MSR_CLK_SRC, id))`
-  (lines 1063-1064).
-  - Before: for IDs ≥128, `__FIELD_PREP` does `(val << shift) & mask`,
-    which silently drops bit 7. The compile-time check only applies to
-    constant values. The hardware then measures channel `id - 128`.
-  - After: the full 8-bit ID reaches the register.
-- **2.3 Record:** Category (g), logic/correctness: wrong field width, so
-  the wrong hardware measurement source is selected.
-- **2.4 Record:** Obviously correct. The register is written to 0 just
-  before, and the IDs in the older-SoC tables are ≤127, so bit 27 is
-  always written as 0 there. Regression risk is essentially nil.
+| Step | Record: |
+|---|---|
+| 1.1 Subject | `ASoC: mediatek: mt8188:` · **Use** · Switch the audio
+front-end probe to managed reserved-memory initialization. |
+| 1.2 Tags | `Signed-off-by: Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>`
+· `Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>` · `Signed-off-by:
+Mark Brown <broonie@kernel.org>` · `Link:` [original submission](https:/
+/patch.msgid.link/20260902194712.2003414-9-
+mukesh.ojha@oss.qualcomm.com). The commit has no `Fixes`, `Reported-by`,
+`Tested-by`, `Acked-by`, or stable `Cc` trailer. |
+| 1.3 Body | The author identifies missing cleanup on device removal.
+The message gives no affected version, crash trace, reproducer, or
+observed audio failure. |
+| 1.4 Hidden fix | The subject reads like an API conversion, but the
+original driver has no release operation. The replacement adds teardown
+behavior. |
 
-## Phase 3: Git history
-- **3.1 Record:** The 7-bit mask dates from the driver's introduction
-  (2b45ebef39a2c). It only became a bug when tables with IDs >127 were
-  added:
-  - C3 (57c1da85160fd) and S4 (0acf15d0a9e52) arrived in v6.16.
-  - A1 and T7 (8bfdc0393b3f3) arrived in v7.3.
-- **3.2 Record:** No Fixes: tag. The effective culprits are the C3, S4
-  and T7 table commits above, and all of them are in this tree.
-- **3.3 Record:** In mainline it is followed by 8c6e2215b7ce7 (align
-  compatibles), 5508eab53e4b7 (A5/A4/S7/S7D/S6/A9 tables) and
-  a848d72aab71e (memory optimisation). Those are features or cleanups
-  and are not needed. This patch stands alone.
-- **3.4 Record:** The author is an Amlogic engineer and a regular
-  contributor to Amlogic clock code. The fix was reviewed and applied by
-  the subsystem maintainer.
-- **3.5 Record:** No prerequisites. `git apply --check` of the upstream
-  patch (abb63af22300c) on v7.3.6 succeeds.
+### Phase 2 — Diff and fix quality
 
-## Phase 4: Mailing list
-- **4.1 Record:** `b4 dig -a` finds v1 (2026-09-11, 10 patches) and v2
-  (2026-09-20, 12 patches). The applied version is v2 3/12.
-  - I read the saved thread. The only reply touching this patch is the
-    maintainer's "applied" mail of 2026-10-02.
-  - No objections or NAKs. The only mention of stable is the generic
-    text in the b4 "applied" mail.
-- **4.2 Record:** It went to Neil Armstrong, Kevin Hilman, Jerome Brunet
-  and Martin Blumenstingl, plus the linux-amlogic, linux-arm-kernel and
-  devicetree lists.
-- **4.3 Record:** No bug report or Reported-by.
-- **4.4 Record:** The rest of the series adds new SoC tables, DT nodes
-  and bindings, which are not stable material. This patch does not
-  depend on any of them.
-- **4.5 Record:** I did not search the lore stable list separately. The
-  saved thread shows no stable request.
+| Step | Record: |
+|---|---|
+| 2.1 Inventory | One file, one function, one insertion and one deletion
+in [mt8188_afe_pcm_dev_probe()](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c:3207). |
+| 2.2 Before and after | The old call assigns DT memory region index
+zero. The new call assigns the same region and registers a devres
+release action on success. Both paths log an assignment error at debug
+level and continue probing. |
+| 2.3 Mechanism | Successful assignment allocates an
+`rmem_assigned_device` and links it into the OF global list. Release
+removes the entry, invokes the provider’s release callback, and frees
+the entry. For Geralt’s coherent pool, the callback clears
+`dev->dma_mem`. The physical carveout stays reserved. [OF assignment and
+release](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:704) ·
+[Coherent DMA provider](/home/sasha/linux-cve/kernel/dma/coherent.c:338)
+|
+| 2.4 Quality and risk | The driver acquires the assignment before its
+other managed resources, so reverse-order teardown releases those
+resources first. The helper adds one small allocation that can fail with
+`-ENOMEM`. With reserved-memory support disabled, the debug errno
+changes from `-ENOSYS` to `-EOPNOTSUPP`. Neither error aborts this
+probe. |
 
-## Phase 5: Code semantics
-- **5.1 Record:** The affected path is `meson_measure_id()`, through the
-  `MSR_CLK_SRC` macro.
-- **5.2 Record:** Call chain: `meson_measure_best_id()` ←
-  `clk_msr_show()` (per-clock debugfs file) and `clk_msr_summary_show()`
-  (summary file).
-- **5.3 Record:** The callees are regmap writes, polls and reads under
-  `measure_lock`.
-- **5.4 Record:** It is reached by reading the debugfs files on C3, S4
-  or T7 boards, which needs root and debugfs.
-- **5.5 Record:** I counted the per-table maximum IDs in this tree:
+### Phase 3 — Git history
 
-| Table | Max ID | Entries with ID ≥128 |
-|---|---|---|
-| C3 | 203 | 72 |
-| S4 | 223 | 75 |
-| T7 | 222 | 84 |
-| m8, gx, axg, g12a, sm1, a1 | 127 or less | 0 |
+| Step | Record: |
+|---|---|
+| 3.1 Blame | `fd9965235099` added the unmanaged call for audio DMA. It
+is an ancestor of `v6.6-rc1` and local `HEAD`, and is absent from
+`v6.5`. Its first mainline release was v6.6. |
+| 3.2 Introducing commit | There is no `Fixes` trailer to follow. I
+inspected the blame-identified commit directly. It introduced DT
+`memory-region` support without adding a matching release. |
+| 3.3 File history | `fd67a7a1a22c`, an earlier MT8188 removal fix,
+corrected **clock** teardown order. More recent runtime-resume and PCM
+startup changes also leave reserved-memory ownership untouched. |
+| 3.4 Author | Mukesh Ojha contributed the related MediaTek driver
+conversions and signed off the OF helper. The local `MAINTAINERS` entry
+lists Liam Girdwood and Mark Brown for ASoC. Brown committed this patch.
+|
+| 3.5 Prerequisites | `b71ace1a003e` introduced
+`devm_of_reserved_mem_device_init()` and is an ancestor of local `HEAD`.
+The declaration, GPL export, implementation, and disabled-config stub
+are present. No sibling driver conversion is required. |
 
-## Phase 6: This tree (v7.3.6)
-- **6.1 Record:** The bug is present. The C3, S4 and T7 tables with high
-  IDs exist and the mask is still `GENMASK(26, 20)`. It has been there
-  since v6.16 for C3/S4 and since v7.3 for T7.
-- **6.2 Record:** Applies cleanly.
-- **6.3 Record:** No other fix for this is in the tree.
+### Phase 4 — Mailing-list evidence
 
-## Phase 7: Subsystem
-- **7.1 Record:** Amlogic SoC debug driver. Peripheral, ARM64 boards
-  only.
-- **7.2 Record:** Moderately active; new SoC tables are added each
-  cycle.
+| Step | Record: |
+|---|---|
+| 4.1 Submission and revisions | `b4` identified the July v1 conversion,
+patch 36/42, and the September v2 ASoC submission, patch 8/12. The v2
+cover reports a rebase. The retrieved thread contains no direct
+objection to 8/12. Brown’s requested changes concerned patches 5 and 10.
+[v1 thread](https://lore-kernel.gnuweeb.org/openbmc/20260703193855.11061
+9-1-mukesh.ojha%40oss.qualcomm.com/T/) · [v2 thread](https://lore-
+kernel.gnuweeb.org/linux-
+sound/df541310-cc36-497e-b3c9-5ad4f15ebfce%40sirena.org.uk/T/) |
+| 4.2 Review | `b4 dig -w` confirmed that the recipients included Brown,
+Girdwood, the MediaTek maintainers, `linux-sound`, and `linux-mediatek`.
+Although the commit credits Liviu Dudau, his archived review explicitly
+covers three DRM drivers. I could not verify a separate MT8188
+endorsement from him. [Dudau’s
+review](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-July/109417.html) |
+| 4.3 Bug report | The commit links to the patch submission. I found no
+separate MT8188 incident report, reproducer, affected-user count, or
+hardware test result. |
+| 4.4 Series | Brown’s upstream reply identifies 8/12 by commit
+`3167f3ca6c77`. The other patches convert separate drivers. [Maintainer
+reply](https://lists.infradead.org/pipermail/linux-
+mediatek/2026-September/113608.html) |
+| 4.5 Stable discussion | Direct lore searches returned access errors.
+The stable archive mirror returned no match for MT8188 plus the helper
+name. A broader query found unrelated SCP memory-region changes. I found
+no stable-specific nomination or technical objection for this fix. |
 
-## Phase 8: Impact and risk
-- **8.1 Record:** Affects users of C3, S4 and T7 boards who use clk-
-  measure.
-- **8.2 Record:** Triggered every time a channel ≥128 is read through
-  debugfs. Deterministic, root only.
-- **8.3 Record:** About a third of the channels on these three SoCs show
-  another clock's frequency under the wrong name. This misleads anyone
-  debugging the clock tree, which is the tool's whole purpose. No crash
-  or corruption. Severity: LOW–MEDIUM.
-- **8.4 Record:** The benefit is moderate: the tool works correctly on
-  SoCs this tree already claims to support. The risk is near zero: a
-  one-line mask change, and older SoCs never use bit 27.
+### Phase 5 — Call paths and reachability
 
-## Phase 9: Synthesis
-- **For:**
-  - Real, deterministic bug in this tree: the wrong hardware source is
-    programmed for 231 listed channels.
-  - One-line, obviously correct fix, reviewed by the maintainer.
-  - Applies cleanly, no dependencies, no new API.
-- **Against:**
-  - Debugfs-only diagnostic impact.
-  - Worded as enablement.
-  - No user report.
-- **Unresolved:** I could not check the hardware myself, so the claim
-  that bit 27 is the source MSB on C3, S4 and T7 rests on the Amlogic
-  author and the maintainer's review.
+| Step | Record: |
+|---|---|
+| 5.1 Changed function | `mt8188_afe_pcm_dev_probe()` is the sole
+modified function. |
+| 5.2 Callers | The driver registers it as its platform `.probe`
+callback for `mediatek,mt8188-afe`. The driver core reaches it through
+`really_probe()` → `call_driver_probe()` → `platform_probe()`. [Driver
+registration](/home/sasha/linux-
+cve/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c:3400) |
+| 5.3 Callees | The managed helper calls the existing OF initializer and
+registers the release with `devres_add()`. Probe failure and driver
+detach both reach `device_unbind_cleanup()` → `devres_release_all()`.
+[Managed helper](/home/sasha/linux-cve/drivers/of/of_reserved_mem.c:799)
+· [Driver-core cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.4 Reachability | A successful assignment followed by a DMA-mask,
+allocation, reset, or other later probe failure reaches the affected
+unwind. Normal driver unbind also reaches it. An administrator can
+initiate detach and rebind through owner-writable sysfs attributes.
+[Bind and unbind handlers](/home/sasha/linux-cve/drivers/base/bus.c:235)
+|
+| 5.5 Sibling patterns | The local MT8192 driver already pairs
+successful initialization with a devres release action. The MT8188
+driver has no equivalent action or `.remove` callback. [MT8192
+cleanup](/home/sasha/linux-cve/sound/soc/mediatek/mt8192/mt8192-afe-
+pcm.c:2192) |
 
-Stable rules checklist:
-1. Obviously correct: PASS.
-2. Real bug: PASS. Wrong channels are measured in this tree.
-3. Important: borderline FAIL to weak PASS. It is wrong diagnostic
-   output, not a crash.
-4. Small: PASS (+1/−1).
-5. No new features or APIs: PASS. In this tree it only makes channels
-   already in the tables work.
-6. Applies: PASS.
+### Phase 6 — Applicability to this checkout
 
-- **9.3 Record:** Close to the hardware-workaround category: it corrects
-  how existing hardware is programmed.
-- **9.4 Record:** The impact is minor, but it is a real, deterministic
-  defect in code this tree ships. At one line with essentially no risk,
-  the trade-off favours taking it.
+| Step | Record: |
+|---|---|
+| 6.1 Local bug | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The unmanaged call is present at [line
+3216](/home/sasha/linux-cve/sound/soc/mediatek/mt8188/mt8188-afe-
+pcm.c:3216). |
+| 6.2 Backport difficulty | `git apply --check --verbose` succeeded with
+a 14-line offset. An isolated arm64 build of the patched MT8188 object
+and the local OF object succeeded. `nm` confirmed the driver references
+the symbol defined by the OF object. No adjustment is needed. |
+| 6.3 Alternative fix | Path-limited history, the probe error paths,
+driver registration, and platform DMA cleanup showed no existing release
+of this assignment. |
 
-## Verification
-- [Phase 1] Parsed tags. Only Neil Armstrong's Reviewed-by and the Link:
-  are present. No Reported-by, Fixes: or Cc: stable.
-- [Phase 2] Read `meson_measure_id()` (lines 1044-1091). The source ID
-  is programmed through `FIELD_PREP(MSR_CLK_SRC, id)`.
-- [Phase 2] Read `include/linux/bitfield.h:89-93,135-139`.
-  `__FIELD_PREP` masks the value at runtime, and the value check is
-  compile-time only, so it truncates silently.
-- [Phase 3] `git log` on the file: C3 (57c1da85160fd) and S4
-  (0acf15d0a9e52) are in v6.16, A1/T7 (8bfdc0393b3f3) is in v7.3, and
-  all are in HEAD.
-- [Phase 3] Mainline commit abb63af22300c is +1/−1. The series siblings
-  8c6e2215b7ce7, 5508eab53e4b7 and a848d72aab71e are not needed.
-- [Phase 3] `git apply --check` of the upstream patch on v7.3.6
-  succeeded.
-- [Phase 4] `b4 dig -a` found v1 (10 patches) and v2 (12 patches); the
-  applied version is v2 3/12.
-- [Phase 4] `b4 dig -m` thread: no objections. The maintainer's
-  "applied" mail is dated 2026-10-02; the only stable text in it is b4
-  boilerplate.
-- [Phase 5] awk over the tables: C3 has 72 IDs ≥128 (max 203), S4 has 75
-  (max 223), T7 has 84 (max 222). m8, gx, axg, g12a, sm1 and a1 all max
-  out at 127 or below.
-- [Phase 6] `git describe` gives v7.3.6, and `MSR_CLK_SRC` is still
-  `GENMASK(26, 20)` at line 23.
-- UNVERIFIED: the hardware register layout (bit 27 being the source MSB
-  on C3, S4 and T7, and read-only on older SoCs). This relies on the
-  Amlogic author's statement.
-- UNVERIFIED: no separate search of the lore stable list.
+### Phase 7 — Subsystem
+
+| Step | Record: |
+|---|---|
+| 7.1 Criticality | **PERIPHERAL** by affected population. This change
+is confined to the MediaTek MT8188 ASoC audio front end. |
+| 7.2 Activity | The latest 20 local MediaTek ASoC changes include
+active work on probe, runtime PM, and error handling. Blame dates this
+particular omission to 2023. |
+
+### Phase 8 — Impact and risk
+
+| Step | Record: |
+|---|---|
+| 8.1 Population | Systems using `CONFIG_SND_SOC_MT8188` with a
+successfully assigned reserved region. Geralt is a concrete in-tree
+example. Its DT enables the AFE and assigns a 1 MiB `shared-dma-pool`
+marked `no-map`. [Geralt pool](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:189) · [AFE
+assignment](/home/sasha/linux-
+cve/arch/arm64/boot/dts/mediatek/mt8188-geralt.dtsi:210) |
+| 8.2 Trigger | The assignment must succeed, followed by unbind or a
+later probe failure. This is a lifecycle event outside the PCM playback
+path. The verified manual trigger requires owner write access. Field
+frequency and an unprivileged trigger are unverified. |
+| 8.3 Severity | **MEDIUM.** The OF bookkeeping entry survives teardown,
+and Geralt’s coherent pool stays attached to the device. On a subsequent
+probe of that device, `dma_assign_coherent_memory()` returns `-EBUSY`
+while `dev->dma_mem` is set. The AFE logs the error and continues. Audio
+loss, a crash, and exhaustion of the 1 MiB pool were not demonstrated.
+[Coherent assignment check](/home/sasha/linux-
+cve/kernel/dma/coherent.c:87) |
+| 8.4 Trade-off | **Moderate benefit for affected systems, low
+regression risk.** One call-site change restores cleanup on both exit
+paths, using an existing helper. The main added risk is the devres
+allocation during probe. |
+
+### Phase 9 — Stable rules and decision
+
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** a confirmed ownership leak, a board that uses
+the affected path, a concrete rebind consequence, an existing
+prerequisite, clean application, and a successful arm64 object build.
+**Against:** limited trigger frequency in normal use and an extra
+allocation. **Unverified:** hardware behavior, field incidence, and a
+driver-specific independent test or review from Dudau. |
+| 9.2.1 Correct and tested | **PASS** on source inspection and the
+targeted arm64 compile test. Hardware unbind/rebind testing remains
+unverified. |
+| 9.2.2 Real bug | **PASS.** Successful assignment creates state that
+survives driver teardown. |
+| 9.2.3 Important issue | **PASS.** Persistent resource ownership can
+prevent clean DMA-pool reassignment on supported hardware. Severity is
+medium. |
+| 9.2.4 Small and contained | **PASS.** One replaced line in one driver.
+|
+| 9.2.5 No new feature or API | **PASS.** The patch consumes a helper
+already exported by this kernel. |
+| 9.2.6 Applies locally | **PASS.** Both the patch application check and
+targeted compilation succeeded. |
+| 9.3 Exception | None needed. This qualifies as a resource-lifetime
+fix. |
+| 9.4 Decision basis | The verified teardown defect and low integration
+risk justify backporting the standalone change to v7.3.6. |
+
+### Verification
+
+- **Phase 1** — Located the exact subject in path-limited upstream
+  history. `git show` confirmed the commit ID, body, authorship, and all
+  four trailers.
+- **Phase 2** — Checked the diff and `--numstat`. Read the full local
+  probe, OF assignment and release implementations, both configuration
+  branches in the header, and reverse-order devres release.
+- **Phase 3** — Ran line-limited blame on the driver and helper,
+  inspected `fd9965235099`, `fd67a7a1a22c`, and `b71ace1a003e`, checked
+  release ancestry with `merge-base --is-ancestor`, and searched file
+  and author histories with path limits.
+- **Phase 4** — Initial `b4 dig` requests returned HTTP 503. Subsequent
+  `-a`, `-w`, and `-m` lookups recovered revisions, recipients, and the
+  thread. Read the multipart replies, original review, and maintainer’s
+  response. Used the stable archive mirror after direct access failed.
+- **Phase 5** — Traced the platform callback, driver-core probe failure
+  and detach, devres release order, sysfs permissions, and sibling
+  cleanup using local source searches.
+- **Phase 6** — Checked `HEAD`, Makefile version, local history, and
+  patch applicability. The initial `/tmp` build setup exhausted
+  available inodes. The isolated retry succeeded with `CONFIG_ARM64=y`,
+  `CONFIG_OF_RESERVED_MEM=y`, `CONFIG_DMA_DECLARE_COHERENT=y`, and
+  `CONFIG_SND_SOC_MT8188=m`. Checked both objects with `aarch64-linux-
+  gnu-nm` and confirmed a clean tracked checkout.
+- **Phase 7** — Checked MediaTek Kconfig, the ASoC `MAINTAINERS` entry,
+  and the latest 20 path-limited subsystem commits.
+- **Phase 8** — Cross-checked the Geralt DT, AFE binding, coherent
+  provider assignment and release callbacks, and the driver’s handling
+  of assignment errors. The severity assessment uses only consequences
+  established by those paths.
+- **Phase 9** — Compared the results with the [local stable-kernel
+  rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+  rules.rst:6). The decision does not rely on a reported outage or a
+  hardware test.
 
 **YES**
 
- drivers/soc/amlogic/meson-clk-measure.c | 2 +-
+ sound/soc/mediatek/mt8188/mt8188-afe-pcm.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/soc/amlogic/meson-clk-measure.c b/drivers/soc/amlogic/meson-clk-measure.c
-index 8a1a9fed0e744..0d4ba2555d175 100644
---- a/drivers/soc/amlogic/meson-clk-measure.c
-+++ b/drivers/soc/amlogic/meson-clk-measure.c
-@@ -20,7 +20,7 @@ static DEFINE_MUTEX(measure_lock);
- #define MSR_CONT		BIT(17) /* continuous measurement */
- #define MSR_INTR		BIT(18) /* interrupts */
- #define MSR_RUN			BIT(19)
--#define MSR_CLK_SRC		GENMASK(26, 20)
-+#define MSR_CLK_SRC		GENMASK(27, 20)
- #define MSR_BUSY		BIT(31)
+diff --git a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
+index 4174ddbb94078..25cd83b938709 100644
+--- a/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
++++ b/sound/soc/mediatek/mt8188/mt8188-afe-pcm.c
+@@ -3213,7 +3213,7 @@ static int mt8188_afe_pcm_dev_probe(struct platform_device *pdev)
+ 	struct regmap *infra_ao;
+ 	int i, irq_id, ret;
  
- #define MSR_VAL_MASK		GENMASK(15, 0)
+-	ret = of_reserved_mem_device_init(dev);
++	ret = devm_of_reserved_mem_device_init(dev);
+ 	if (ret)
+ 		dev_dbg(dev, "failed to assign memory region: %d\n", ret);
+ 
 -- 
 2.53.0
 
