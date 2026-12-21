@@ -2,78 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91ED56078BF6
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:29:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BA9B6097B17
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qUMyLLip;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h407QMNt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lUnhlgQq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bl2e7HU5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=; b=qUMyLLipzsGwwN
-	7hQDk908sOis1WOLKiM9S9tjpMin7iCsBZCCiAvgitNOaVh0YBZoyh4johu0fKjR4DJNMq+3qiCSE
-	eiuCd2NQtdX6u0Rz73WArTMwUzrFCG5i9pVSXPZPcE13IakkSpxu4LdS0WF6179yeFoatOZxSWnwr
-	G+vNtCBbbcAX36tVqPi8Hq4+Int4G8k3VFzn9Si1OkLYKbp0dV6civP+WjzfYrvhvRQCOq9XSix1a
-	ufEzUQcWr40QOGPCPqv1+YP1tskDgQFtmjcuzLQPi4C/tr/OlxkPA7kF/uJcIC9mWKNgN0pegK58z
-	7YUSnhBi1BdKBSGUkKHg==;
+	List-Owner; bh=JH+drcvJV+Glj26x+JUqXjfqBnLNtMNn1LZiOG4W4Ec=; b=lUnhlgQqbugNMa
+	QtruK1i8qq19/n0PPUfUJXpTqHbmYevUZrjFNMtI4ZdDmXcDhbtcGM3WzYRC6U1Hoa0ywM/CPVETP
+	NCwzEOagZ+gci8kWkpsvX23pHGwH4Ce5MUQahmolCezmlEQu3lLzpkmY0+HGqy6yuVmHr18OdOSZC
+	ywIQzTHImSQ3wxBGh6VekfdS0fL5BWF9a8/9nprmr8x/4ptuugIvrAPe11nCfeJgBnbMhcAg0HAmM
+	+reEf0HLdVpgxU7oqw9dbS6UbV7AD+ANJPwe4KjcVN71sO1z4i4EUk1uePwLoK9wuB1yLck1rXjk4
+	8yAzYP/TzVYaMwJT1jXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhCb-00000008ipi-0I5e;
-	Mon, 21 Dec 2026 17:29:37 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfhDQ-00000008j3U-1H9g;
+	Mon, 21 Dec 2026 17:30:28 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhCZ-00000008ipE-419A
+	id 1xfhDO-00000008j3B-3hq7
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 17:29:36 +0000
+	Mon, 21 Dec 2026 17:30:26 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AA41743418;
-	Mon, 21 Dec 2026 17:29:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA2C01F000D9;
-	Mon, 21 Dec 2026 17:29:33 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 476CF62454;
+	Mon, 21 Dec 2026 17:30:26 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A1A931F000DD;
+	Mon, 21 Dec 2026 17:30:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874175;
-	bh=tKKFn21k1R9kPg8BP0epKFsA0sBesU3A44vC4N7NcdM=;
+	s=k20260515; t=1797874226;
+	bh=JH+drcvJV+Glj26x+JUqXjfqBnLNtMNn1LZiOG4W4Ec=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=h407QMNtDIyTTvhOg9KEZB0tDarbgtVDPrSwjzRqKG2EMojlTYTu7M2DxrJPNCnb7
-	 PBe0Oo9c1UV1gqKWAD8F05fsn7T2J7W4XDiHHMU/orFCvDPcJKLqdUza0RD0FRhQU5
-	 xC0BuLXFYw9HBo/SwwFU6yBdSr7URYSJoiLD2Ftr6vauSzdYwIZlxNW3JCGxF6dssh
-	 a/KmCFHlkTvMDe3u8fJRD980Re4RMP4v7V+SEXh4IeudHvS/1Hhjn0w0Beil5eyKGh
-	 sgdYip/E/q1Igy/HrmOZkqOxzpstlbvI9exusi5GLMtovWtUTjp0tqI3RrsoCxM5kE
-	 5WU33APv8Webw==
+	b=bl2e7HU5iylWFZmKaDKfZpVBdBy+UOHhooIaOETTQ48e1QRWGiSO4Ereq31eh9mh3
+	 +W+K/g5Yatt9Q1gapd97TvrudwM38JMYuXaz27PRUgo9QikEglgi3+aDfFpJZGoV2m
+	 ToyzHorye/NnDiSjZfnAr1Eh4cw/0zjfDIll2S2Nyznx05FppteaGOHcS50IrMAFCt
+	 r63hhujXjusnt94cHSGiIaFil2S2S/F9hpcFOOmiIPe5Sm0rnwhj1fr5rm0RVFAPQd
+	 RpfUZ6+NN01iiTBOlFwB16YpYKbQj/9cAHuXxW7gGEIg+icqlouid2qFakvuigWT5n
+	 BkngpIlz90apg==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: =?UTF-8?q?=C8=98tefan=20Ghe=C8=9Bu?= <stefanghetu9@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
+Cc: hanzhijian <hanzhijian1991@gmail.com>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
 	Sasha Levin <sashal@kernel.org>,
-	pierre-louis.bossart@linux.intel.com,
-	lgirdwood@gmail.com,
-	peter.ujfalusi@linux.intel.com,
-	yung-chuan.liao@linux.intel.com,
-	ranjani.sridharan@linux.intel.com,
-	daniel.baluta@nxp.com,
-	perex@perex.cz,
-	tiwai@suse.com,
+	hongxing.zhu@nxp.com,
+	l.stach@pengutronix.de,
+	lpieralisi@kernel.org,
+	bhelgaas@google.com,
 	shawnguo@kernel.org,
-	sound-open-firmware@alsa-project.org,
-	alsa-devel@alsa-project.org,
+	linux-pci@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] ASoC: SOF: imx8: check imx_sc_pm_cpu_start() return value
-Date: Mon, 21 Dec 2026 11:57:15 -0500
-Message-ID: <20261221171316.1184659-520-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] PCI: imx6: Fix pwrctrl device leak on PM runtime setup failure
+Date: Mon, 21 Dec 2026 11:57:44 -0500
+Message-ID: <20261221171316.1184659-549-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,386 +88,332 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ștefan Ghețu <stefanghetu9@gmail.com>
+From: hanzhijian <hanzhijian1991@gmail.com>
 
-[ Upstream commit 88be49b2f8482a438068243e36b50debc56c4d4a ]
+[ Upstream commit 0031f76f73b86f711d0e4e95a967aea1821fb867 ]
 
-imx8_run(), imx8x_run() and imx8_shutdown() check the return value of
-every imx_sc_misc_set_control() call but ignore the one from
-imx_sc_pm_cpu_start(), which propagates errors from imx_scu_call_rpc()
-and can fail with -ETIMEDOUT, -EINVAL or -EPERM.
+In imx_pcie_probe(), after pci_pwrctrl_create_devices() creates the
+pwrctrl devices, the error paths for imx_add_pcie_ep() and
+dw_pcie_host_init() both jump to err_pwrctrl_destroy to tear them down.
+However, the error path for devm_pm_runtime_set_active_enabled() returns
+directly, leaking the pwrctrl devices.
 
-Reporting success after a failed start leaves the caller loading
-firmware onto a core that is not running, and a failed shutdown is
-similarly hidden from imx_chip_core_shutdown() callers, which do act on
-the return value.
+Jump to err_pwrctrl_destroy instead so the pwrctrl devices are cleaned
+up on this error path too.
 
-Propagate the error, matching imx95_core_shutdown() in imx9.c.
-
-Signed-off-by: Ștefan Ghețu <stefanghetu9@gmail.com>
-Link: https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
-Signed-off-by: Mark Brown <broonie@kernel.org>
+Signed-off-by: hanzhijian <hanzhijian1991@gmail.com>
+Signed-off-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Link: https://patch.msgid.link/20260822012205.2459806-1-hanzhijian1991@gmail.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-The ignored `imx_sc_pm_cpu_start()` result is a real bug in this 7.3.6
-tree. On i.MX8 and i.MX8X, a failed DSP stall is reported as success, so
-suspend continues and the stall that protects the firmware image is
-skipped.
+The i.MX6 PCIe probe path in this tree still leaks pwrctrl devices when
+runtime PM setup fails. The one-line cleanup belongs in v7.3.6.
+
+This tree is Linux 7.3.6 (`1a0388846138e`). Commit `0031f76f73b8` ("PCI:
+imx6: Fix pwrctrl device leak on PM runtime setup failure") is not an
+ancestor of HEAD. The buggy `return ret` is still in `imx_pcie_probe()`,
+and the patch applies cleanly here (one hunk, 33 lines of offset).
 
 ## Phase 1: Commit message forensics
 
-**Step 1.1.** Record: [ASoC: SOF: imx8] [check] [propagate
-`imx_sc_pm_cpu_start()` failures from `imx8_run()`, `imx8x_run()`, and
-`imx8_shutdown()`].
+**Step 1.1**
+Record: [PCI: imx6] [Fix] [pwrctrl devices leaked when PM runtime setup
+fails in probe]
 
-**Step 1.2.** Record: Tags present are `Signed-off-by: Ștefan Ghețu
-<stefanghetu9@gmail.com>`, `Link: https://patch.msgid.link/2026090217551
-7.209406-1-stefanghetu9@gmail.com`, and `Signed-off-by: Mark Brown
-<broonie@kernel.org>`. There is no `Fixes:`, `Reported-by:`, `Tested-
-by:`, `Reviewed-by:`, `Acked-by:`, or `Cc: stable`. Upstream object
-`88be49b2f848` matches that message. Absence of a stable tag is expected
-for this review.
+**Step 1.2**
+Record: Signed-off-by: hanzhijian \<hanzhijian1991@gmail.com\>; Signed-
+off-by: Manivannan Sadhasivam
+\<manivannan.sadhasivam@oss.qualcomm.com\>; Link: https://patch.msgid.li
+nk/20260822012205.2459806-1-hanzhijian1991@gmail.com. No Fixes:,
+Reported-by:, Tested-by:, Reviewed-by:, Acked-by:, or Cc: stable tag.
+That absence is expected for a commit under manual review.
 
-**Step 1.3.** Record: The three helpers already check every
-`imx_sc_misc_set_control()` call and ignore `imx_sc_pm_cpu_start()`,
-which returns errors from `imx_scu_call_rpc()`. The stated failures are
-`-ETIMEDOUT`, `-EINVAL`, and `-EPERM`. A failed start is reported as
-success; a failed shutdown is hidden from `imx_chip_core_shutdown()`
-callers that already use the return value. The patch propagates the
-error, as `imx95_core_shutdown()` does. No stack trace, reproducer, or
-version range is given.
+**Step 1.3**
+Record: After `pci_pwrctrl_create_devices()` succeeds, failures from
+`imx_add_pcie_ep()` and `dw_pcie_host_init()` jump to
+`err_pwrctrl_destroy`. A failure from
+`devm_pm_runtime_set_active_enabled()` returns immediately, so those
+pwrctrl platform devices stay registered. No stack trace, reproducer, or
+version range is in the message. Root cause is a missed error-path jump.
 
-The `-EPERM` claim does not match this tree. `imx_sc_to_linux_errno()`
-maps `IMX_SC_ERR_NOACCESS` and `IMX_SC_ERR_LOCKED` to `-EACCES`.
-Verified failures are `-ETIMEDOUT` (RPC wait), `-EINVAL` (bad arguments
-or SCU version/config/parm), and the rest of that map (`-EACCES`,
-`-EIO`, `-EBUSY`, and others).
-
-The “loading firmware onto a core that is not running” sentence does not
-match this tree’s order. `sof_probe_continue()` and
-`snd_sof_boot_dsp_firmware()` call `snd_sof_load_firmware()` before
-`snd_sof_run_firmware()`.
-
-**Step 1.4.** Record: This is an explicit error-propagation fix, not a
-cleanup disguised as one.
+**Step 1.4**
+Record: This is an explicit bug fix, not a cleanup disguised as one.
 
 ## Phase 2: Diff analysis
 
-**Step 2.1.** Record: `sound/soc/sof/imx/imx8.c`, +19/−6. Functions
-modified: `imx8_shutdown()`, `imx8x_run()`, `imx8_run()`. Single-file,
-three identical checks. `imx8m_run()` and `imx8ulp_run()` are untouched;
-they do not call this API.
+**Step 2.1**
+Record: `drivers/pci/controller/dwc/pci-imx6.c`, +1/−1. Function:
+`imx_pcie_probe()`. Scope: single-file, one-line error-path fix.
 
-**Step 2.2.** Record:
-- `imx8_shutdown()`: called `imx_sc_pm_cpu_start(..., false, ...)` and
-  always returned 0. Now returns the negative error after
-  `dev_err("Error stalling DSP core %d")`.
-- `imx8x_run()` and `imx8_run()`: same change on the `enable=true` call,
-  message `"Error starting DSP %d"`. Success still returns 0.
+**Step 2.2**
+Record: In the `IMX_PCIE_FLAG_PM_RUNTIME` block, `if (ret < 0) return
+ret;` becomes `goto err_pwrctrl_destroy`. That label destroys pwrctrl
+devices unless `ret == -EPROBE_DEFER`, then returns `ret`. Affected
+path: i.MX95 host probe, after pwrctrl devices have been created and
+runtime PM setup fails.
 
-**Step 2.3.** Record: [logic / ignored-error] The SCU start/stall result
-was discarded. Callers that already branch on `< 0` never saw a stall or
-start failure. The new checks match the `imx_sc_misc_set_control()`
-checks in the same functions. `imx_sc_pm_cpu_start()` returns
-`imx_scu_call_rpc()`, which returns 0 or a negative errno, so `ret < 0`
-is the right test.
+**Step 2.3**
+Record: [Error-path resource leak] `pci_pwrctrl_create_devices()`
+registers platform devices via `of_platform_device_create()`. The early
+return skips `pci_pwrctrl_destroy_devices()`, so those devices and the
+`OF_POPULATED` flag remain. The same label is already used for the two
+neighboring failures.
 
-**Step 2.4.** Record: Obviously correct and limited to the failure path.
-No new lock, API, or structure change. Regression risk is low: the
-success path is unchanged; system suspend now fails instead of
-continuing after a failed stall.
+**Step 2.4**
+Record: Obviously correct and minimal. `devm` runtime-PM state is
+released by devres on any probe error, including this `goto`. For
+`-EPROBE_DEFER`, the label intentionally keeps the devices, which
+matches the other probe failures and matches
+`pci_pwrctrl_create_device()` being idempotent when the device already
+exists. No API or locking change.
 
 ## Phase 3: Git history
 
-**Step 3.1.** Record: `imx8_run()` / `imx8x_run()` ignoring the return
-value come from `acfa52027bb64b` (2020-02-11, i.MX8QM ops) and
-`202acc565a1f05` (2019-08-22, original i.MX8 SOF support), with the call
-updated by `645753d01356f` (2025-02-07, common chip interface).
-`imx8_shutdown()` was added by `b081d8564e4a3` (2025-06-16) and has
-ignored the return since then. That shutdown commit is in this tree. Its
-message says an unstalled i.MX8QM/QXP DSP can modify the firmware image
-while it is being loaded, and the stall during suspend exists to prevent
-that.
+**Step 3.1**
+Record: The early `return ret` was added by `c2b9620359b759` ("PCI:
+imx6: Add runtime PM support for i.MX95", Richard Zhu, 2026-07-15).
+`pci_pwrctrl_create_devices()` and `err_pwrctrl_destroy` were added by
+`2c5768344f88b8` (Sherry Sun, 2026-07-13). Both commits are ancestors of
+HEAD. `git blame` still attributes lines 2009–2011 to `c2b9620359b759`.
 
-**Step 3.2.** Record: No `Fixes:` tag. The ignored start return dates to
-the original driver; the ignored stall return dates to `b081d8564e4a3`,
-which is an ancestor of HEAD.
+**Step 3.2**
+Record: No Fixes: tag. The leak exists only once both of those commits
+are present, which they are in v7.3.6.
 
-**Step 3.3.** Record: Recent `imx8.c` history in this tree includes the
-shutdown op, reset-controller conversion, and the imx8/imx8m/imx8ulp
-merge. Not a numbered series. Upstream commit `a95505795efe9` (“remove
-unused regmap field from imx8m_chip_data”) sits before `88be49b2f848`
-and is not in HEAD. `git diff HEAD 88be49b2f848^ --
-sound/soc/sof/imx/imx8.c` is only that unused `struct regmap *regmap`
-line. The field has no readers in this file. It is not a functional
-prerequisite.
+**Step 3.3**
+Record: `5e42da3737b9d` ("PCI: imx6: Fix resource leaks in probe error
+paths") is already in this tree. Its message names this exact early
+return, but its diff only adds `imx_pcie_detach_pd_action()` for power
+domains. Upstream `1e184f38851ff` has parent `0031f76f73b8` and already
+contains `goto err_pwrctrl_destroy`; that line was never part of
+`1e184f`'s own diff, so the 7.3 backport left `return ret` in place.
+Standalone one-line fix, not a multi-patch series.
 
-**Step 3.4.** Record: Ștefan Ghețu is a SOF i.MX contributor. This tree
-already contains his later fix `7e79f0a2da50e` (“Prevent stack OOB read
-in DSP panic dump”). Daniel Baluta is the NXP SOF maintainer and was on
-the original recipients; he did not send a public reply on this patch.
-Mark Brown, the ASoC maintainer, applied it.
+**Step 3.4**
+Record: hanzhijian also authored the power-domain leak fix above.
+Manivannan Sadhasivam, a PCI controller maintainer, committed
+`0031f76f73b8` on 2026-09-01.
 
-**Step 3.5.** Record: No dependency on another functional commit. `git
-apply --check` of `88be49b2f848` against this tree succeeded (three
-hunks, offset 1). Standalone.
+**Step 3.5**
+Record: No prerequisite commit is required. `git apply --check` of
+`0031f76f73b8` succeeds at line 2008 (offset 33). It does not depend on
+code that is missing here. The devm power-domain cleanup already in this
+tree runs on every failed probe return, so the `goto` does not
+reintroduce the domain leak the bot asked about.
 
 ## Phase 4: Mailing list
 
-**Step 4.1.** Record: `b4 dig -c 88be49b2f848` found one revision, v1,
-at
-https://patch.msgid.link/20260902175517.209406-1-stefanghetu9@gmail.com
-(2026-09-02). The thread has two messages: the patch, and Mark Brown
-applying it to `broonie/sound.git for-7.4` as `88be49b2f848`
-(2026-09-07). No NAK, no change request, no stable nomination.
-lore.kernel.org itself returned 403 to direct fetch; the mbox from `b4
-dig -m` is the discussion.
+**Step 4.1**
+Record: `b4 dig -c 0031f76f73b8` found https://patch.msgid.link/20260822
+012205.2459806-1-hanzhijian1991@gmail.com (lore: https://lore.kernel.org
+/all/20260822012205.2459806-1-hanzhijian1991@gmail.com/). One revision
+only. Thread is the patch, a sashiko-bot reply, and "Applied, thanks!"
+from Manivannan Sadhasivam on 2026-09-01 (`0031f76f73b8`). No NAK. The
+bot did not object to the `goto`; it pointed at two pre-existing issues
+(power-domain leak, and `imx_add_pcie_ep()` ignoring
+`imx_pcie_host_init()`). The domain leak is what `1e184f38851ff` later
+fixed. No reviewer asked for Cc: stable.
 
-**Step 4.2.** Record: Original recipients include the SOF maintainers
-(Liam Girdwood, Peter Ujfalusi, Bard Liao, Daniel Baluta), reviewers Kai
-Vehmanen and Pierre-Louis Bossart, Mark Brown, and the `sound-open-
-firmware`, `linux-sound`, and `linux-kernel` lists.
+**Step 4.2**
+Record: Original To/Cc included Richard Zhu, Lucas Stach, Lorenzo
+Pieralisi, Krzysztof Wilczyński, Manivannan Sadhasivam, Bjorn Helgaas,
+Frank Li, Rob Herring, linux-pci, linux-arm-kernel, and imx. The
+maintainer who applied it is the PCI DWC maintainer.
 
-**Step 4.3.** Record: No `Reported-by` and no bug-tracker link. This was
-found by reading the driver, not from a user or syzbot report.
+**Step 4.3**
+Record: No user bug report and no syzbot report. The bot reply is a
+review of this patch, not an independent crash report. Severity is from
+code inspection: leaked pwrctrl platform devices on a failed probe.
 
-**Step 4.4.** Record: Single patch, not part of a multi-patch functional
-series. The regmap-field removal is a separate cleanup and is not
-required here.
+**Step 4.4**
+Record: Single patch. The later resource-leak commit is a separate
+follow-up whose upstream parent is this fix. This change does not need
+the follow-up in order to be correct.
 
-**Step 4.5.** Record: No stable-list discussion found. The maintainer
-queued it for 7.4 rather than a 7.3 fix branch. `git merge-base --is-
-ancestor 88be49b2f848 HEAD` is false, so 7.3.6 does not contain it.
+**Step 4.5**
+Record: A lore stable search for this subject did not turn up a stable-
+list thread about the patch. No recorded reason to keep it out.
 
-## Phase 5: Call chain
+## Phase 5: Code semantics
 
-**Step 5.1.** Record: `imx8_shutdown`, `imx8_run`, `imx8x_run`.
+**Step 5.1**
+Record: `imx_pcie_probe()` only.
 
-**Step 5.2.** Record:
-- `imx8_chip_ops` uses `imx8_run` / `imx8_shutdown`. `imx8x_chip_ops`
-  uses `imx8x_run` / `imx8_shutdown`. i.MX8M and i.MX8ULP use other ops.
-- `imx_chip_core_kick()` is `sof_imx_ops.run`, invoked by
-  `snd_sof_dsp_run()` from `snd_sof_run_firmware()`. That runs from
-  `sof_probe_continue()` and from `snd_sof_boot_dsp_firmware()` on
-  resume.
-- `imx_chip_core_shutdown()` is called from `imx_common_suspend()`
-  (system and runtime suspend) and from `imx_remove()`.
+**Step 5.2**
+Record: Called as `.probe` of `imx_pcie_driver` (`imx6q-pcie`),
+registered from `device_initcall(imx_pcie_init)`. `suppress_bind_attrs =
+true`. Boot-time probe of `fsl,imx95-pcie`, not a syscall hot path.
 
-**Step 5.3.** Record: Both paths call `imx_sc_pm_cpu_start()` →
-`imx_scu_call_rpc()` (mailbox RPC, completion timeout). The run helpers
-also call `imx_sc_misc_set_control()` first and already abort on those
-errors.
+**Step 5.3**
+Record: On this path the function calls `pci_pwrctrl_create_devices()`,
+`pm_runtime_no_callbacks()`, `devm_pm_runtime_set_active_enabled()`,
+and, after the fix, `pci_pwrctrl_destroy_devices()` via
+`err_pwrctrl_destroy`. `devm_pm_runtime_set_active_enabled()` can fail
+from `__pm_runtime_set_status()` (`-EAGAIN` if runtime PM is already
+enabled, `-EBUSY` if the parent is not runtime-active, or a supplier
+`pm_runtime_get_sync()` error) and from `devm_add_action_or_reset()`
+(`-ENOMEM`). `devm_pm_runtime_enable()` also ends in
+`devm_add_action_or_reset()`.
 
-**Step 5.4.** Record: Reachable on DSP probe/boot and on suspend/remove
-for `fsl,imx8qm-dsp` and `fsl,imx8qxp-dsp`. Not a direct unprivileged
-syscall. If the SCU call fails, every boot or suspend of that DSP hits
-it. `snd_sof_run_firmware()` treats `run()` `< 0` as immediate failure.
-A return of 0 is treated as success and then waits `sdev->boot_timeout`
-(`TIMEOUT_DEFAULT_BOOT_MS` is 2000) before returning `-EIO`. A failed
-start is therefore a false success followed by a boot timeout, not a
-completed boot. A failed shutdown returned as 0 makes
-`imx_common_suspend()` free the MU channels and disable clocks, and
-`imx_suspend()` does not abort. That skips the stall `b081d8564e4a3`
-added so the DSP cannot modify the image during the next load.
+**Step 5.4**
+Record: Reachable on every i.MX95 root-complex probe.
+`IMX_PCIE_FLAG_PM_RUNTIME` is set only on `IMX95` host mode; the
+endpoint variants, including `IMX95_EP`, do not take this branch. An
+unprivileged user cannot trigger it.
 
-**Step 5.5.** Record: `drivers/remoteproc/imx_dsp_rproc.c` already
-returns `imx_sc_pm_cpu_start()` from both start and stop.
-`imx95_core_shutdown()` returns its SCMI result directly. The SOF
-i.MX8/i.MX8X helpers are the inconsistent callers.
+**Step 5.5**
+Record: The two other failures after `pci_pwrctrl_create_devices()`
+already use `err_pwrctrl_destroy`. This is the remaining direct return.
 
 ## Phase 6: This tree
 
-**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`; Makefile is
-`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. The three call sites
-still ignore the return value (`sound/soc/sof/imx/imx8.c` lines 50–53,
-92–95, 109–112). The bug is in this tree. The start-path half has been
-there since 2019/2020; the shutdown half since June 2025.
+**Step 6.1**
+Record: The bug is present at `drivers/pci/controller/dwc/pci-
+imx6.c:2009-2011`. It arrived with the July 2026 i.MX95 runtime-PM
+commit, which is in v7.3.6. `git describe HEAD` is `v7.3.6`.
 
-**Step 6.2.** Record: Clean apply. `git apply --check` of `88be49b2f848`
-succeeded with a one-line offset. The only nearby upstream delta is the
-unused `regmap` member, and the hunks do not depend on deleting it.
+**Step 6.2**
+Record: Clean apply with a line offset. Context around
+`devm_pm_runtime_set_active_enabled()` matches. `git apply --check`
+reported "Hunk #1 succeeded at 2008 (offset 33 lines)."
 
-**Step 6.3.** Record: `git log --grep='imx_sc_pm_cpu_start' --
-sound/soc/sof/imx/` is empty. No other fix for this bug is in this tree.
+**Step 6.3**
+Record: No other commit in this tree changes that `return ret`.
+`0031f76f73b8` is not an ancestor of HEAD (`git merge-base --is-
+ancestor` failed). Upstream, `1e184f38851ff` already sits on top of this
+fix and still has the `goto`.
 
 ## Phase 7: Subsystem
 
-**Step 7.1.** Record: [ASoC SOF, i.MX8/i.MX8X DSP] [PERIPHERAL]. It
-matters for those SoCs’ audio DSP, not for every kernel user. i.MX8M and
-i.MX8ULP are unaffected.
+**Step 7.1**
+Record: PCI DesignWare i.MX host driver (`CONFIG_PCI_IMX6_HOST`, built-
+in). Criticality: IMPORTANT for i.MX95 PCIe, platform-specific rather
+than core kernel.
 
-**Step 7.2.** Record: `sound/soc/sof/imx/` is active (common-ops merge,
-shutdown op, reset-controller conversion, panic-dump fix through 2026).
-The buggy calls are old relative to 7.3 and are not code that appeared
-after this branch.
+**Step 7.2**
+Record: Active through 2026 (runtime PM, pwrctrl move, probe-leak
+fixes). The buggy block is new in this series, and the fix missed v7.3
+while landing in the v7.4 PCI queue (`tags/pci-v7.4-changes`).
 
 ## Phase 8: Impact and risk
 
-**Step 8.1.** Record: Platform-specific. Boards using the i.MX8QM/QXP
-SOF DSP (`fsl,imx8qm-dsp`, `fsl,imx8qxp-dsp`).
+**Step 8.1**
+Record: Platform-specific. i.MX95 PCIe host with `CONFIG_PCI_IMX6_HOST`,
+and only when runtime PM setup fails after pwrctrl devices were created.
 
-**Step 8.2.** Record: Trigger is `imx_sc_pm_cpu_start()` failing: SCU
-timeout, bad parameter, no access, no power, and the other
-`imx_scu_call_rpc()` errors. That is the error path, not every boot. It
-runs on DSP boot and on suspend/remove. A user who can suspend the
-system can hit the stall path; a failed RPC at probe needs no extra
-privilege.
+**Step 8.2**
+Record: Trigger is probe failure of
+`devm_pm_runtime_set_active_enabled()`, not the normal success path.
+Deferred probe (`-EPROBE_DEFER`) keeps today's behavior because
+`err_pwrctrl_destroy` skips teardown for that code. Hard failures
+(`-EAGAIN`, `-EBUSY`, supplier resume errors, `-ENOMEM`) leak once per
+failed probe. Not triggerable by an unprivileged user.
 
-**Step 8.3.** Record: [wrong DSP power state treated as success] [HIGH].
-System suspend proceeds, clocks are gated, and IPC channels are freed
-after a stall that did not happen. The in-tree reason for that stall is
-to stop the DSP changing the firmware image during the following load. A
-failed start becomes a 2-second boot timeout and `-EIO` instead of the
-real errno. This is not, by itself, a host oops or a privilege
-escalation.
+**Step 8.3**
+Record: Orphaned pwrctrl platform devices for the rest of the boot.
+`slot_pwrctrl_probe()` grabs regulators and an optional clock but does
+not enable them; `power_on` runs later, which this failure never
+reaches. Failure mode is a device leak, not a panic or stuck rails.
+Severity: MEDIUM.
 
-**Step 8.4.** Record: Benefit is high for i.MX8/8X SOF users on the
-suspend/boot failure path, and none elsewhere. Risk is very low: about
-13 lines, failure path only, same pattern as the checks already in these
-functions, applies cleanly. Benefit outweighs risk.
+**Step 8.4**
+Record: Benefit is real for i.MX95 boards that fail this probe:
+registered children and `OF_POPULATED` are cleared, consistent with the
+other error paths. Risk is very low (one line, existing helper, devres
+still tears down runtime PM and power domains). Benefit outweighs risk.
 
 ## Phase 9: Synthesis
 
-**Step 9.1.** For: the bug is present and longstanding; callers of
-shutdown already abort on error, so dropping the stall error defeats
-them; the stall exists to protect the firmware image; the fix is tiny,
-obvious, and applies cleanly; the ASoC maintainer applied it; sibling
-drivers already propagate this return value.
+**Step 9.1**
+For: real leak of devices created by `pci_pwrctrl_create_devices()`; the
+fix matches the two existing jumps to `err_pwrctrl_destroy`; one line;
+maintainer applied it; it is already the parent of the resource-leak
+commit that v7.3.6 backported without this line; `git apply --check`
+succeeds on this tree.
+Against: i.MX95 host only, error path only, no crash or data corruption,
+no user or syzbot report, no Tested-by.
+Unresolved: none that affect the verdict. No stable-list discussion was
+found.
 
-Against: no user or syzbot report; the start-path wording in the commit
-message does not match load-then-run order; `-EPERM` is not what this
-tree returns; runtime suspend in `imx_runtime_suspend()` still logs a
-shutdown error and returns the power-state result, so only system
-suspend newly aborts; the failure is conditional on an SCU error.
-
-Unresolved: no public test report beyond the maintainer applying the
-patch. Direct lore fetch was 403; the thread contents come from `b4`.
-
-**Step 9.2.**
-1. Obviously correct and tested? PASS. The checks match the adjacent
-   code and the function’s documented negative errnos. Mark Brown
-   applied it. There is no separate `Tested-by`.
-2. Fixes a real bug that affects users? PASS. Failed DSP start/stall on
-   i.MX8 and i.MX8X is reported as success.
-3. Important issue? PASS. A hidden stall failure lets suspend tear down
-   around a DSP that is still allowed to run, which is the firmware-
-   image corruption case `b081d8564e4a3` describes. Severity is high for
-   that path, not a universal crash.
-4. Small and contained? PASS. One file, +19/−6.
+**Step 9.2**
+1. Obviously correct and tested? PASS. The change is the same cleanup
+   the function already uses; the PCI maintainer applied it. There is no
+   separate Tested-by.
+2. Fixes a real bug that affects users? PASS. Failed i.MX95 probe leaves
+   pwrctrl platform devices registered.
+3. Important issue? PASS as an "oh, that's not good" resource leak
+   (stable-kernel-rules). Severity is MEDIUM, not a crash.
+4. Small and contained? PASS. One line in one function.
 5. No new features or APIs? PASS.
-6. Can apply to this tree? PASS. `git apply --check` of `88be49b2f848`
-   succeeded on v7.3.6.
+6. Can apply to this tree? PASS. `git apply --check` succeeded.
 
-**Step 9.3.** Record: No device-ID, quirk, DT, build, or documentation
-exception. It qualifies as a bug fix.
+**Step 9.3**
+Record: Not a device-ID, quirk, DT, build, or documentation exception.
+It is a straight error-path leak fix.
 
-**Step 9.4.** Backport it to this 7.3.6 tree. The success path does not
-change. On SCU failure, DSP start fails immediately with the real errno,
-and system suspend stops instead of continuing after a stall that did
-not occur.
+**Step 9.4**
+v7.3.6 contains the bug and the neighboring cleanup, and it already took
+the follow-up that was committed on top of this fix upstream. The
+missing line is the actual pwrctrl teardown. It should be backported.
 
 Verification:
-- [Phase 1] Parsed `88be49b2f848`: SOB Ștefan Ghețu and Mark Brown,
-  msgid link; no Fixes/Reported-by/Cc stable.
-- [Phase 1] `imx_sc_to_linux_errno()` in `drivers/firmware/imx/imx-
-  scu.c` maps permission errors to `-EACCES`, not `-EPERM`; timeout is
-  `-ETIMEDOUT` at line 244.
-- [Phase 2] Diff is three `ret < 0` returns in `imx8_shutdown`,
-  `imx8x_run`, `imx8_run` only.
-- [Phase 3] `git blame`: run-path ignore from 2019/2020
-  (`202acc565a1f05`, `acfa52027bb64b`); shutdown from `b081d8564e4a3`
-  (2025-06-16), whose message describes firmware-image modification if
-  the DSP is not stalled.
-- [Phase 3] `git diff HEAD 88be49b2f848^ -- sound/soc/sof/imx/imx8.c` is
-  only the unused `regmap` field. `a95505795efe9` is not in HEAD and is
-  not required.
-- [Phase 4] `b4 dig -c 88be49b2f848`: v1 only, https://patch.msgid.link/
-  20260902175517.209406-1-stefanghetu9@gmail.com
-- [Phase 4] `b4 dig -w`: SOF and ASoC maintainers, including Daniel
-  Baluta and Mark Brown, were addressed.
-- [Phase 4] Thread mbox: author plus Mark Brown “Applied to … for-7.4”.
-  No NAK and no stable nomination.
-- [Phase 5] `imx_chip_core_shutdown()` callers: `imx_common_suspend()`
-  (returns before clock gating on error) and `imx_remove()`.
-  `imx_suspend()` returns that error. `.run` goes through
-  `snd_sof_dsp_run()`; `ret >= 0` waits `boot_timeout` (default 2000
-  ms).
-- [Phase 5] remoteproc `imx_dsp_rproc_scu_api_start/stop` already return
-  this call’s result.
-- [Phase 6] `git describe HEAD` = `v7.3.6`. Buggy calls still present.
-  `git merge-base --is-ancestor 88be49b2f848 HEAD` exit 1.
-- [Phase 6] `git apply --check` of `88be49b2f848` succeeded (offset 1).
-  Worktree file left unmodified.
-- [Phase 8] Failure mode: stall/start failure treated as success; system
-  suspend continues and the firmware-stall guarantee is skipped.
-  Severity HIGH on that path.
-- UNVERIFIED: No user report that an SCU failure has corrupted a
-  firmware image in the field. The consequence is the one documented by
-  `b081d8564e4a3` plus the caller logic in this tree.
+- [Phase 1] Parsed the commit message: leak of pwrctrl devices when
+  `devm_pm_runtime_set_active_enabled()` fails; tags are two Signed-off-
+  by lines and one Link.
+- [Phase 2] Diff is one line in `imx_pcie_probe()`: `return ret` to
+  `goto err_pwrctrl_destroy`.
+- [Phase 2] Read `err_pwrctrl_destroy`: destroys devices only when `ret
+  != -EPROBE_DEFER`.
+- [Phase 3] `git blame`: early return from `c2b9620359b759`;
+  create/destroy label from `2c5768344f88b8`. Both are ancestors of
+  HEAD.
+- [Phase 3] `git merge-base --is-ancestor 0031f76f73b8 HEAD` is false.
+  Parent of that commit is `v7.3-rc1`. `name-rev` places it in
+  `tags/pci-v7.4-changes`.
+- [Phase 3] `1e184f38851ff` parent is `0031f76f73b8`. That tree already
+  has the `goto`. Its 7.3 backport `5e42da3737b9d` does not change the
+  `return ret` line. Current file still has `return ret` at lines
+  2009–2011.
+- [Phase 4] `b4 dig -c 0031f76f73b8` matched the Aug 22 patch. Full mbox
+  has three messages; Manivannan Sadhasivam applied it on 2026-09-01.
+  Bot review did not reject the change.
+- [Phase 4] Stable lore search found no thread about this fix.
+- [Phase 5] `imx_pcie_probe` is the platform probe from
+  `device_initcall`. `IMX_PCIE_FLAG_PM_RUNTIME` is only on the IMX95
+  host entry. `devm_pm_runtime_set_active_enabled()` failure returns
+  come from `__pm_runtime_set_status()` and
+  `devm_add_action_or_reset()`.
+- [Phase 5] `pci_pwrctrl_create_device()` uses
+  `of_platform_device_create()`; destroy uses `of_device_unregister()`
+  and clears `OF_POPULATED`. Generic pwrctrl probe does not enable
+  regulators; `power_on` is a later callback.
+- [Phase 6] `git describe HEAD` is `v7.3.6`. `git apply --check` of
+  `0031f76f73b8` succeeded at offset 33.
+- [Phase 8] Failure mode is a one-time device leak on i.MX95 host probe
+  failure, severity MEDIUM. Not reachable from an unprivileged syscall
+  (`suppress_bind_attrs` is set).
 
 **YES**
 
- sound/soc/sof/imx/imx8.c | 25 +++++++++++++++++++------
- 1 file changed, 19 insertions(+), 6 deletions(-)
+ drivers/pci/controller/dwc/pci-imx6.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/sound/soc/sof/imx/imx8.c b/sound/soc/sof/imx/imx8.c
-index 7e9eab2e30347..f2ce65e6d0350 100644
---- a/sound/soc/sof/imx/imx8.c
-+++ b/sound/soc/sof/imx/imx8.c
-@@ -42,13 +42,18 @@ struct imx8m_chip_data {
+diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+index 59b23eb8e9562..9c8f39420b362 100644
+--- a/drivers/pci/controller/dwc/pci-imx6.c
++++ b/drivers/pci/controller/dwc/pci-imx6.c
+@@ -2008,7 +2008,7 @@ static int imx_pcie_probe(struct platform_device *pdev)
+ 			pm_runtime_no_callbacks(dev);
+ 			ret = devm_pm_runtime_set_active_enabled(dev);
+ 			if (ret < 0)
+-				return ret;
++				goto err_pwrctrl_destroy;
+ 		}
  
- static int imx8_shutdown(struct snd_sof_dev *sdev)
- {
-+	int ret;
- 	/*
- 	 * Force the DSP to stall. After the firmware image is loaded,
- 	 * the stall will be removed during run() by a matching
- 	 * imx_sc_pm_cpu_start() call.
- 	 */
--	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
--			    RESET_VECTOR_VADDR);
-+	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, false,
-+				  RESET_VECTOR_VADDR);
-+	if (ret < 0) {
-+		dev_err(sdev->dev, "Error stalling DSP core %d\n", ret);
-+		return ret;
-+	}
- 
- 	return 0;
- }
-@@ -89,8 +94,12 @@ static int imx8x_run(struct snd_sof_dev *sdev)
- 		return ret;
- 	}
- 
--	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
--			    RESET_VECTOR_VADDR);
-+	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
-+				  RESET_VECTOR_VADDR);
-+	if (ret < 0) {
-+		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
-+		return ret;
-+	}
- 
- 	return 0;
- }
-@@ -106,8 +115,12 @@ static int imx8_run(struct snd_sof_dev *sdev)
- 		return ret;
- 	}
- 
--	imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
--			    RESET_VECTOR_VADDR);
-+	ret = imx_sc_pm_cpu_start(get_chip_pdata(sdev), IMX_SC_R_DSP, true,
-+				  RESET_VECTOR_VADDR);
-+	if (ret < 0) {
-+		dev_err(sdev->dev, "Error starting DSP %d\n", ret);
-+		return ret;
-+	}
- 
- 	return 0;
- }
+ 		if (imx_check_flag(imx_pcie, IMX_PCIE_FLAG_SKIP_L23_READY))
 -- 
 2.53.0
 
