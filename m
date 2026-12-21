@@ -2,100 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 034D5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 20:03:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0F7606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 20:09:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VnWv7tWn;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=IwXCF2Bu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Acd3vCyB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ffz9smpA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kBmZdU9047OoGgRA/0T1CckJOEk4m6eEOC1ol+iS3Ng=; b=VnWv7tWnrVD+0kLI950g3tDJ2+
-	FNAm3aDlAEXyD3P7XfF8otf73B3hjeuCR7HecAuNYW/sjlpZQQ8zeGoc2Rm2buWxgsfksVG0dKPHZ
-	hqYd5z7hJgm3NjrsZWYHvKq1wVS3YQrGYYllhVMTQI7Li9oRfZjgKWUiA8R9ol/C1cDsWgpe4eRMw
-	T1+qzbcXWKf7HZltFGGmo/ehtY2du8sj/3HIrE7trGBrDqJliDMMBlFkChAHZ9JUE/dCuS4vYNnmJ
-	FCOurwj48SLoB9HPjCkhBD6PkmyYJw5AX8eCf97ocp5xx3L96aCZ1UmmFjekIwXOQPd+t/C+AxCI6
-	NGrMxGRg==;
+	bh=i+9hg7QRI/7f+PZte1hKAAM1DAbZwqmOGtUIznlVJQY=; b=Acd3vCyBHPPM8JkHk+uGVu2Nm5
+	x5yjk04ULMsAugMK66v3lxagij7D6c/gXrwikxPi+N/9xU9e3lmRQT186kEoBHf/sFML2GwAtSOPo
+	wcWBb6YSFEfmoFnpCe2LyE7EB+o9bRTQjqQk9F/Cl3UDaVVqJi5Syfj3XYm3mu+/WNJianffDIPLM
+	CpHY1iO3OeJCEXIJ2TEXyCr04zzftpZmrh8ALZuI/hkmawm9jJscGNSaPrgwUryQqRFyFBxYq43hk
+	o9KyUw2W/MeoMJARuzZfbNtRdF1WykZxyacPyiOaR1/lNllEcEJxG6r7OKcS3g1aU70qZ4JETnSYQ
+	IusimpQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjbO-000000099jQ-3puo;
-	Mon, 21 Dec 2026 20:03:22 +0000
-Received: from mail-dy1-x132a.google.com ([2607:f8b0:4864:20::132a])
+	id 1xfjgu-00000009A0n-2YJS;
+	Mon, 21 Dec 2026 20:09:04 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjbM-000000099j2-17dz
+	id 1xfjgs-00000009A08-3SRB
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 20:03:22 +0000
-Received: by mail-dy1-x132a.google.com with SMTP id 5a478bee46e88-38ab585c86aso137904eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 12:03:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797883399; x=1798488199; darn=lists.infradead.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kBmZdU9047OoGgRA/0T1CckJOEk4m6eEOC1ol+iS3Ng=;
-        b=IwXCF2Bu88lgmazuPJV211vrMplyiWDTcUuqi9RWD0eFR1Sd24ogsjXvri7GnwwjAP
-         OJLJJj2Q3hmUEGOMJSIZheF/IX1kRvGEFTmNKiBAHEJnrFGowciej6Iv/5vqtmnjAoFr
-         2QVRz3CSXhm0YPZKNo8Dshtg6V+EFEOuFibT0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797883399; x=1798488199;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kBmZdU9047OoGgRA/0T1CckJOEk4m6eEOC1ol+iS3Ng=;
-        b=lgZt4O5OGyNRsMCu7Ep4dkFLfIcEvKDHeazTxZdUpbSrBBk1uOZdjQkGb5WKC1Hn5j
-         jSRz1uk0cFbUh+B9tnA2zVjiAYhzdMLK0QJjtfIRNgFHLILvfdAPg8KCqumZ2q2h7AhG
-         iXa0SXsU3rBF96HlVFmn+XuGb0/gvlUtPe89X+wrNOKRjLqjCqiWiXsQ8O1zLZ3AF27E
-         bOTtNwYJOFIHk2eTmX+EQ/NQiuWyzcmqepKj2oDTf73n0SOR3qSNq/uNCorT0QyY/1oj
-         ZTJwZ55mZgfB6m68ChBJA7pbzz72dn7epgp/iU3sg8ztwwx9qkoW0spFUtiVhQW9QPsN
-         CssQ==
-X-Forwarded-Encrypted: i=1; AL+hErGcGhPhUqejpmSHQiRxZZzW4vSNQcZxWjOllEixQeUgqJ4LGBCUkKQ/asm00PPsqlWAel7IT3M0Asl5oVcJTMJs@lists.infradead.org
-X-Gm-Message-State: AB4q+uEEXaF7k+WSs0UGVOHmTXIWD+qCa5PzUtYkp/+o3mVJja45O22z
-	vC4uws4R3wQ49ZGjNvWyp9MON1B6O5lPKMa3a3rC7EBVFVugK3DRxX/1PzuEkzD/Gg==
-X-Gm-Gg: AZFdTZdnujf98zk/mWXOCM8tULFjaVYrfU3zxUuSMR+lk6IgUmMltedTufDEjRkx8me
-	cQj3ssOHJelz+aliTOJ9qO7OW6xvRv7H1if2Qwx6A8Phl0MyimjT1iLFvz1iM1037ifyzUtud4w
-	JgRSHytNR1kWYW+Vwo5lohmUdzyxhu6ldPDnWi772y42iHtcQ2TSlqn8eAVX1BGgvsltOKxqb+H
-	ypnXomnOUhmPpMQHOgRQ/Qd05BGQ8UPGL1rSHG3tTHKrTtkefztjBRmOGs8H2QUk/iJ2UQ/Se8k
-	idOP7epd0x//wh4vz5l5j9OD9z2qmzDskzXSlB02cEOPNcT9HeQOIZXRADeq3tRJ1LiCJSgPGtV
-	lNwVeu3XcTIoT47jnaO3BGP/d83Gblz4WJcNgNdqzIVleFGaZAtMoc674b3p6qrffszvmpNI+tJ
-	CafG5h2f4NrZg40h6fx34Ajde6WjHVEZXYKuw4amfxyA9D2KdNX8uakk2pCQsARGU/8ykUcCAgE
-	D6sgCsTvBJqlDa93OK/Vipx9tQ8wvTyfnvTIpB72j+GGn8t5+jKpRH3BC+U/JP90zurQp+at5IZ
-	OQd+zUkswn7u5nsjboqnhLDRt2hxTJJVNQZwwQdb2PHLvDCFOjW6nq5EjVYaYlx10LuoSwDokvw
-	clGyjr30s1JP0rA==
-X-Received: by 2002:a05:7301:2f8a:b0:38a:3cd6:10ee with SMTP id 5a478bee46e88-38a99fedb33mr11324403eec.4.1797883398717;
-        Mon, 21 Dec 2026 12:03:18 -0800 (PST)
-Received: from localhost ([2a00:79e0:2e7c:8:9164:bb6f:9ecf:a6e8])
-        by smtp.gmail.com with UTF8SMTPSA id 5a478bee46e88-38a9a338226sm26947280eec.14.2026.12.21.12.03.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 21 Dec 2026 12:03:18 -0800 (PST)
-Date: Mon, 21 Dec 2026 12:03:16 -0800
-From: Brian Norris <briannorris@chromium.org>
-To: Peter Griffin <peter.griffin@linaro.org>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>,
-	=?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Douglas Anderson <dianders@chromium.org>,
-	Juan Yescas <jyescas@google.com>, kernel-team@android.com,
-	google-soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] MAINTAINERS: Split Google Tensor SoC entry for Exynos
- and Google silicon
-Message-ID: <aymGBFZIUk5iR_0H@google.com>
-References: <20261221-tensor-maintainers-split-v1-1-c54132ed14a1@linaro.org>
+	Mon, 21 Dec 2026 20:09:02 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 8327543884;
+	Mon, 21 Dec 2026 20:09:02 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797883742;
+	b=ok0/w4mFuXrFL3fGOIGKxftfW7Y3zpTxkuJCrzHNTLGKH3lfSiErw7kI4OFrYHDBKsbE
+	 CIffeGUK1mq8ckNXn3+Y5VFQlMRutQCyDtWHS7I4DN48CuzawNKZgvrbky7jBngef5q9V
+	 srW/lvO0M7ILKWK5kF9TdXyrOnN10tooRJCSauE1Y+0YzgUyQ3FchvTzmhVyCaKH6Jq3j
+	 Oqx6S/RGU1dxz7Lbu8LXaP++/GBxGXp4nqa1VCIi51cVT8GYO45CEldPfiMzKCYeNbais
+	 sO7UqeNW3JoFIb0T5xZYlQpnI0I/Opud5iGf5sVYpe+5hscXwwhpOD9pVdA9Lp79zEw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797883742;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=i+9hg7QRI/7f+PZte1hKAAM1DAbZwqmOGtUIznlVJQY=;
+	b=TC9tnuU2U3lNJvopen2K6nKDwJNBHmzmOwp2+z4pGTKbx4fEZ3yhGz93nKqe6jOJ1X8/
+	 KEtND9xiJS8an/KwZF9m0GdRtZWdOVZc6JEzyUoRlt4pdIbuIyXTAcBBWARbxXTz0PScr
+	 nNNw40Bi8kNcHb3dF2sv9XTGSReE8i7EBD746Rqwx46MC74fx4WyqKe7q5HQ9gLlPmOYw
+	 nnmmu0gxe7vSZM0vs1kMtgKLga6DoS9MQ3WE9TYI0xS6PKaKaeG2CjpR5mTniM0f2z8i1
+	 tr75jhxxi5XMlfUNt1GASdMpa7k91vPIVyFsbpPVY63UfoRPplHaRB2XoGW1qAd4lqw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D36C1F000D9;
+	Mon, 21 Dec 2026 20:09:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797883742;
+	bh=i+9hg7QRI/7f+PZte1hKAAM1DAbZwqmOGtUIznlVJQY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Ffz9smpA/DG6P+0YH+VhZkD3Dw/ZT28MvMGjv57NhY8pRoMNCJrcDkZjFOLhyKmH0
+	 C1SJdjoPNVRm566di6bLL74ldofGlnVZGPitxauoWD06lqc1K9o3z31VZ/0ptN11nA
+	 Pb/ljtYtszwCzC+DOL7KyY8Q7D/3AaG5DhcGeDBYaLR767DlkRUADDRLzoE5heb1hf
+	 9k49MTLyydxSWAymsNIHQhGlO3PwIpbMy7uXMYN05GeFIr5Pv4jcLZxIPspiRZdNxs
+	 QDduRUnsBRCURxX1FCsNHbcahkRZUN/xUiBwMpPLfwTii0RZrlxGjOhQKEt9jmph0o
+	 MdRWQlFgIdQ8A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 618FB56433;
+	Mon, 21 Dec 2026 20:09:00 +0000 (UTC)
+From: Aiden Isik via B4 Relay <devnull+aidenisik.member.fsf.org@kernel.org>
+Subject: [PATCH v4 0/5] arm64: dts: exynos: add initial support for Samsung
+ Galaxy Watch FE
+Date: Mon, 21 Dec 2026 20:08:54 +0000
+Message-Id: <20261221-for-next-lucky7-v4-0-53db140646c2@member.fsf.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261221-tensor-maintainers-split-v1-1-c54132ed14a1@linaro.org>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_120320_343726_9750CD38 
-X-CRM114-Status: GOOD (  26.87  )
-X-Spam-Score: -3.0 (---)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAFaHKWsC/23NQQ6CMBQE0KuYrq1pPwXElfcwLvj1F6sCpgWiM
+ dzdVqMxqctJZt48mCdnybPN4sEcTdbbvgtBLRdMH+uuIW4PITMQUIi1zLnpHe/oNvDLqM/3klO
+ OJqtygQckFlZXR8beXuJu/85+xBPpITKxcbR+6N39dTnJ2PvoZaJPkguuwBgELCXWsG2pRXIr4
+ 82qdw2LFxN8ESlklSIQEK1I16hQaqX/ItkPkokUyQKyliQAStBUVAkyz/MT3B4uGU8BAAA=
+X-Change-ID: 20260815-for-next-lucky7-e5bf3950bdbe
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Aiden Isik <aidenisik@member.fsf.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3847;
+ i=aidenisik@member.fsf.org; h=from:subject:message-id;
+ bh=kAPgP0FYrqcgvsTuTUhvtAlXc+s9IHBREjsmOQ59cGc=;
+ b=owEBiQJ2/ZANAwAIAUknAbLEetfrAcsmYgBrKYdXhAQyvTGCjTPYAX9tSEcXktThnbR93HPoy
+ 99gT5CzXLOJAk8EAAEIADkWIQSDy8UkXGpc3JNbEaVJJwGyxHrX6wUCaymHVxsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQSScBssR61+v39xAAoA0suEn7eq80ckeSefNoQbvvfi3rrSN
+ HC61PKh+ogt8l2gQZeTBZ8XLKscgDgntMceHj3FDYwRekQXmF5ykdcGZO5823Z7cjmplVLekGme
+ 8n2n9ESZ31MZcfoV919zbKHzHbSbMOodz7NVFcI5FbzPGkB9dXCmovIW+FRccqx1lvOuhl6d3GI
+ oU7+mS9tQyo5cJ42cjoIvodNt/FrQt2y0X8kP3fOzGzQgkHTUOJMkxB6foJATIuD7NBABERbqcN
+ jCd2dkm2esagE0+es/vf7xfpfYzcjFYoLzWuuDOZPm8fybK+UbbPlbL9mBafusy5xRew+bXNTPA
+ NG3nTV9DSmPxRcHAXquc2KFaMKdjU83LPiPv40QRU7aL9Rwxl83979xukpVeQ2EIx5FFNCw+3NR
+ dQqBH96ewCC+p+olOBq405JRNf+4dNGBlDQW5KVV/79asOpK2YQGLgbgtC115/MYOt+J+yXNLz1
+ yPZaRpR960fKQHWCYEHqW0C/zzCkSlVn2JjAnM29mg9PcIN8g5IuTBKXbYOKInF2Hk0GZPTh6eb
+ i5GnpuIDd2uOAUtBmo6NEMUrcqMuMTM9MCctCkzCUR4G/VAHfO9lHBYkw6r5QKCeb49MqvlFw/o
+ QaYcQ68PakDZAsQ0gSAC5kZMOk0lIy32/NKd2ijmNhsYU9J5+0aY=
+X-Developer-Key: i=aidenisik@member.fsf.org; a=openpgp;
+ fpr=83CBC5245C6A5CDC935B11A5492701B2C47AD7EB
+X-Endpoint-Received: by B4 Relay for aidenisik@member.fsf.org/default with
+ auth_id=956
+X-Original-From: Aiden Isik <aidenisik@member.fsf.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -105,137 +124,110 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: aidenisik@member.fsf.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 11:53:47AM +0000, Peter Griffin wrote:
-> The first four Google Tensor SoC generations (G1-G4, such as gs101) are
-> derivatives of Samsung Exynos SoCs enabled via ARCH_EXYNOS, with device
-> trees under arch/arm64/boot/dts/exynos/google/ and patches reviewed on
-> linux-samsung-soc@vger.kernel.org.
-> 
-> Starting with Tensor G5 (Laguna / lga), Google Tensor SoCs are
-> Google-designed under ARCH_GOOGLE with no Samsung Exynos commonality.
-> Keeping both families under a single entry causes Laguna patches to be
-> CC'd to linux-samsung-soc@vger.kernel.org unnecessarily.
-> 
-> Split the entry into two sections:
-> - GOOGLE TENSOR (EXYNOS) SoC SUPPORT for gs101 and Exynos-based Tensor
->   SoCs, keeping linux-samsung-soc@vger.kernel.org, the Pixel 6 IRC
->   channel, and narrowing its keyword match to (?i:gs101).
-> - GOOGLE TENSOR SoC SUPPORT for Google-designed Tensor SoCs (G5+ /
->   Laguna), routing patches to google-soc@lists.linux.dev instead of
->   linux-samsung-soc@vger.kernel.org and adding a google,lga keyword
->   match alongside [gG]oogle.?[tT]ensor.
-> 
-> While at it, add the previously unlisted arm/google.yaml binding to
-> both entries, add nvmem/google,gs101-otp.yaml to the Exynos entry, and
-> fix the C:/P: and F: entry ordering.
-> 
-> Signed-off-by: Peter Griffin <peter.griffin@linaro.org>
-> ---
-> Hi folks,
-> 
-> Now that we have a dedicated google-soc mailing list, split out the
-> entries for Tensor SoCs into Exynos-based and Google-based. This is a
-> follow up to André's patch [1].
-> 
-> @Krzysztof Can you take this patch via the Samsung SoC tree?
+Hi there,
 
-FYI, these conflicting MAINTAINERS updates are queued in the mailbox
-tree.
+This patchset adds initial support for the Exynos5515 SoC, along with
+support for the Samsung Galaxy Watch FE (codenamed lucky7), which uses
+this SoC.
 
-e7608bb0de6f dt-bindings: mailbox: Add Google Laguna MailBox Array
-d672166c3fc3 mailbox: goog-mba: Introduce the goog-mba mailbox driver
+Support for the following is added:
+- Bootloader framebuffer
+- Both CPU cores
+- Memory
+- Generic timer
+- CMU_TOP, CMU_FSYS, CMU_PERI clock management units
+- ChipID
 
-Not sure if you intend to resolve such things before they hit Linus.
+Currently, these device trees support booting the device to an initramfs.
 
-> [1] https://lore.kernel.org/lkml/20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org/
-> ---
->  MAINTAINERS | 30 ++++++++++++++++++++++--------
->  1 file changed, 22 insertions(+), 8 deletions(-)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 006c0f8075d1..edf82c16944c 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -11594,28 +11594,42 @@ S:	Maintained
->  F:	Documentation/networking/device_drivers/ethernet/google/gve.rst
->  F:	drivers/net/ethernet/google
->  
-> -GOOGLE TENSOR SoC SUPPORT
-> +GOOGLE TENSOR (EXYNOS) SoC SUPPORT
->  M:	Peter Griffin <peter.griffin@linaro.org>
->  R:	André Draszik <andre.draszik@linaro.org>
->  R:	Tudor Ambarus <tudor.ambarus@linaro.org>
->  L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
->  L:	linux-samsung-soc@vger.kernel.org
+There are quite a few regions of reserved memory, where usage of them
+can crash the system and/or cause unexpected behaviour. Currently, most
+of them are named "misc-rmem@addr". They will be given names as their
+accompanying device drivers are added and their purpose becomes apparent.
+If you would like them named differently, feel free to let me know.
 
-Do we want *only* linux-samsung-soc@ here? Personally, I figured
-google-soc@ would be a useful target for all Tensor patches, both Exynos
-and Google silicon. (I was only concerned about the converse --
-polluting linux-samsung-soc@ with non-Samsung work.)
+The VGIC maintenance interrupt seems to be unavailable on this SoC.
+I cannot find any reference to it, nor usage of it, anywhere.
+It *could* very well still exist, but it is a mystery for now (and also
+not a *huge* deal on a low-power SoC designed for smartwatches).
 
-Not a blocking concern / do whatever y'all think best.
+I am getting checkpatch warnings on this patchset advising to check
+MAINTAINERS as new files were added, but I am ignoring them as the
+entirety of arch/arm64/boot/dts/exynos is covered already.
 
->  S:	Maintained
-> -P:	Documentation/process/maintainer-soc-clean-dts.rst
->  C:	irc://irc.oftc.net/pixel6-kernel-dev
-> +P:	Documentation/process/maintainer-soc-clean-dts.rst
-> +F:	Documentation/devicetree/bindings/arm/google.yaml
->  F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
-> -F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
-> +F:	Documentation/devicetree/bindings/nvmem/google,gs101-otp.yaml
->  F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
-> -F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
->  F:	arch/arm64/boot/dts/exynos/google/
-> -F:	arch/arm64/boot/dts/google/
->  F:	drivers/clk/samsung/clk-gs101.c
-> -F:	drivers/phy/phy-google-usb.c
-> -F:	drivers/soc/samsung/gs101-pmu.c
->  F:	drivers/phy/samsung/phy-gs101-ufs.c
-> -F:	drivers/usb/dwc3/dwc3-google.c
-> +F:	drivers/soc/samsung/gs101-pmu.c
->  F:	include/dt-bindings/clock/google,gs101*
-> +K:	(?i:gs101)
-> +
-> +GOOGLE TENSOR SoC SUPPORT
-> +M:	Peter Griffin <peter.griffin@linaro.org>
-> +R:	André Draszik <andre.draszik@linaro.org>
-> +R:	Tudor Ambarus <tudor.ambarus@linaro.org>
-> +L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
-> +L:	google-soc@lists.linux.dev
-> +S:	Maintained
-> +P:	Documentation/process/maintainer-soc-clean-dts.rst
-> +F:	Documentation/devicetree/bindings/arm/google.yaml
-> +F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
-> +F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
-> +F:	arch/arm64/boot/dts/google/
-> +F:	drivers/phy/phy-google-usb.c
-> +F:	drivers/usb/dwc3/dwc3-google.c
->  K:	[gG]oogle.?[tT]ensor
-> +K:	google,lga
+Kind regards,
+- Aiden Isik
 
-Got a T: (tree) for this?
+Signed-off-by: Aiden Isik <aidenisik@member.fsf.org>
+---
+Changes in v4:
+- Correct ordering of Exynos5515 compatibles in samsung-boards.yaml
+- Link to v3: https://patch.msgid.link/20261030-for-next-lucky7-v3-0-81e02272ce69@member.fsf.org
 
-Brian
+Changes in v3:
+- Remove watchdog node
+- Add required clock properties to sysreg_peri and sysreg_fsys
+- Use arm,cortex-a55-pmu compatible instead of arm,armv8-pmuv3 for pmu node
+- Fix missing Makefile entry
+- Link to v2: https://patch.msgid.link/20261019-for-next-lucky7-v2-0-c4ecab4b1c4c@member.fsf.org
 
->  
->  GPD FAN DRIVER
->  M:	Cryolitia PukNgae <cryolitia@uniontech.com>
-> 
-> ---
-> base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
-> change-id: 20261221-tensor-maintainers-split-7f58f28b0d53
-> 
-> Best regards,
-> --  
-> Peter Griffin <peter.griffin@linaro.org>
-> 
+Changes in v2:
+- Fix patchset title
+- Fix DCO email
+- Fix style issues reported by dt-check-style in strict mode
+- Added patches which were accidentally dropped in v1
+- Fix reserved memory and make all memory accessible in the memory node
+- Remove redundant PSCI 1.0 cpu_* function IDs
+- Extend GIC registers to correct size
+- Correct GIC unit address
+- Correct CPU unit address
+- Document unavailable VGIC maintenance interrupt
+- Remove references to dependencies which have since been merged to this tree
+- Link to v1: https://patch.msgid.link/20260817-for-next-lucky7-v1-0-42ffb2b71ba2@member.fsf.org
+
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Peter Griffin <peter.griffin@linaro.org>
+To: Alim Akhtar <alim.akhtar@samsung.com>
+Cc: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-samsung-soc@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Aiden Isik (5):
+      dt-bindings: soc: samsung: exynos-sysreg: Add compatibles for Exynos5515
+      dt-bindings: soc: samsung: exynos-pmu: Add Exynos5515 compatible
+      dt-bindings: arm: samsung: Add lucky7 board binding
+      arm64: dts: exynos: Add initial support for Exynos5515 SoC
+      arm64: dts: exynos: Add initial support for Samsung Galaxy Watch FE
+
+ .../bindings/arm/samsung/samsung-boards.yaml       |   6 +
+ .../bindings/soc/samsung/exynos-pmu.yaml           |   1 +
+ .../soc/samsung/samsung,exynos-sysreg.yaml         |   5 +
+ arch/arm64/boot/dts/exynos/Makefile                |   1 +
+ arch/arm64/boot/dts/exynos/exynos5515-lucky7.dts   | 215 +++++++++++++++++++++
+ arch/arm64/boot/dts/exynos/exynos5515.dtsi         | 178 +++++++++++++++++
+ 6 files changed, 406 insertions(+)
+---
+base-commit: 993e1bec85faedf90c5d27480793084e54357c09
+change-id: 20260815-for-next-lucky7-e5bf3950bdbe
+
+Best regards,
+--  
+Aiden Isik <aidenisik@member.fsf.org>
+
+
 
