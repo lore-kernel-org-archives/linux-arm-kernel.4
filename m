@@ -2,108 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EE25606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:52:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBCC3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 09:52:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EDMaSOMW;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=Qxk06TP7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rN5w+Wot;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kweRVSTm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fsDN70rFcvImoDz8rb137c4XkJvvSDjPl8l1pTlhwKU=; b=EDMaSOMW8b3C/A
-	mh9zqxa6P/z8wGwcw11im/f0+ykPZoqolkU2dzLagjTdkyjkEfOW0erWf1oZTZ0beA2/F2KfZJxTJ
-	Nq4Cz69m4yNYIF420ADGQllHyRSpZKA+ZbAuh1slVAAm1qM83wRDqKv8x0ZU4bGcL4Iba4yKqU1vW
-	JM3dP3scMWh3jI6Ij0SF5VzfyN4FGpt7jHDj5ob5IfWEB36nlF6FcTAsIxl5RDtCtsy8zCek5CY7E
-	ey/YRnpShH/KI5NnJQGHMxBapEunHtrr4kjBBKYz/CkhiRyFbP1yghyJBAeR2/OpNLys/EGdHhU79
-	Gpyhcjmz562LIw8fboag==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4tALHK3BzyKiAnv9j1oqPU7br/JY/alYU1oZo3n6cxM=; b=rN5w+WotSfqrr9eDvDSJsZwv6c
+	e43IxfrPVYgu2PuG2shaEUjHcqxC8w3DbLjwAQCUyN/PetIRKwvM6tSlur34KExKaNqYhVQGFcAgf
+	mI618CXnvlCkJrt3nTKMVT3NJo/MI5KlA5tJiGYkb3YFA14LnCE3l3nfH+Jp2Tx4m3O5uP8qLw9Ko
+	N76sf0C712sREGW1ZMgfx1aWYUcxs61mU5RPVZeHbFAUcXzj7/iCYVE4rmLJhGSHzz22rwXNy4AWK
+	5V4jyLIaK7kHRCClp4PaOERzswNb6RZwGitSorRVxGVBKqchXRNydbSTFGHWTnFVIWqFtQvU3jycj
+	78+AAeCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfa3c-00000007fGU-0j96;
-	Mon, 21 Dec 2026 09:51:52 +0000
-Received: from mout.gmx.net ([212.227.15.19])
+	id 1xfa4T-00000007fQ2-3rSt;
+	Mon, 21 Dec 2026 09:52:45 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfa3Y-00000007fG2-3XIf
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 09:51:50 +0000
-DKIM2-Signature: i=1; m=1; t=1797846706;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:EUC0NrRtrJDyQumbUnD1g3zasfzx
-   1wNSpx4PYxko32sflocYKxJo8BAcuQecdXjR1HRtp1ydMcCnu2TATJ28TRfgqwQ3SAN1in7W7gS
-   OvuQnEM+hJzbyci0nXnsNsW2/xy/HJfC3FeUsbCq+k3EEPMD5V7VLqpH78k2fA7AqllR8KO2dzG
-   kmnjL0aXX6p597bIbzrA92OJZ0Z3PKbpvqDUsaYeJSeXZJ+4bCFnR7YHD87eEikQcZ9Eun0eMYU
-   syoS9jhOiDAJrAohChFjeNYR3XnbAVGswhbAFEPGUszRkKlkxfl7MzRXydjioW+/5BJuuJZBRg0
-   DI9vm1JpmEv6mA==;
-Message-Instance: m=1;
- h=sha256:
-   VLMVQweZ3ic46UUzafdOYL0d6va2JP3XbeN8CqGlDjY=:
-   LqDRqdIYj1n1/OZYsf6Rx2reqVkq9lOBXHDTq9lu550=,
-  sha512:
-   p0innEdRQNh+59BxlJ4DqeqjwEgE9PzmCnsL8AeVw+uWAVMvnkksSOBFfAerHhLY9B7CiReXjB4DeWXFUtFfxA==:
-   t16g2bAY6Us7Vx44HL1NhnDrvr0zNtvrLhz1wlN9Qm0JMtApgeaWj7CqDSY1o7HAxT4M2HwBJW+5+ky1ahWuqg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1797846705; x=1798451505; i=wahrenst@gmx.net;
-	bh=fsDN70rFcvImoDz8rb137c4XkJvvSDjPl8l1pTlhwKU=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=Qxk06TP7PSQNRyz0ol32cnEQN/Iu4ih5qdkzVj9NDjPdnMf00Ij3jKJByaguMvzP
-	 sVABYMwHZ2yx0afOKH4svznmWHrMDo8H/q6+sDN1Hjal60pjhdlBtZ6YN0LO85gT3
-	 bEo+Y8nGzWY54HxowWa1pEasmZEpGOYJGKyBxEz50Sc8kAUzWBNslHtij0hy7vjrp
-	 j0TQQ3QCQJdCOYYY03tRJdIX1iCoS1Tl/jAwzGfuLc1z55Qag+/wWgwGi0MplgNgP
-	 0o/rz2ynvwcdkyQKicYgYYdXYe72Ya6+oL61LBK0OLqU/tmnVPvo++ZdrOVR9q09+
-	 ZVYMZ1nW43osQgtoKQ==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1N3siA-1yNKwD27WK-012gAI; Mon, 21
- Dec 2026 10:51:45 +0100
-Message-ID: <268d152b-b0a1-4522-a387-b13da7d4c2b2@gmx.net>
-Date: Mon, 21 Dec 2026 10:51:44 +0100
+	id 1xfa4Q-00000007fPF-1q2u;
+	Mon, 21 Dec 2026 09:52:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id DF62E446D8;
+	Mon, 21 Dec 2026 09:52:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 216F01F000DD;
+	Mon, 21 Dec 2026 09:52:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797846761;
+	bh=4tALHK3BzyKiAnv9j1oqPU7br/JY/alYU1oZo3n6cxM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kweRVSTmuIUjtlAwwxcYE1Lyh3Bc12r2WtRjW8o8RLJWHvNaJ5CDWnFdo3gTToeJa
+	 BYxJhZgjJ6/xbr6rqHt37PVPJUsaQ8o2XkFxt8lKT8SMaIpnj6glHL2bIHv3MiPH0Z
+	 V9+SVI76xNYFgUOG0MklTu6CHnXUeiBe1ScFuQdiGcC65Axpsvmacoynr3w65+d1+C
+	 IKk8frp0uZH18tE1OqeULJJFWtfg5wJtJC9B+pCRyUrVX3Fler2x93EtxZ9O6c2hI9
+	 FZDdRsRJ5ClHhkRI/htzIS+9kys+K8+w9Jr7MYgrzq1mAM+o6GAUES0C6LfarOK03h
+	 xbSaHfNQHKTuQ==
+Date: Mon, 21 Dec 2026 10:52:38 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: linux-arm-kernel@lists.infradead.org, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v2 1/3] dt-bindings: soc: amlogic: clk-measure: add the
+ bus clock
+Message-ID: <20261221-primitive-stallion-of-bliss-2e8596@quoll>
+References: <20261219093827.1038690-1-tanure@linux.com>
+ <20261219093827.1038690-2-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] platform/raspberrypi: vchiq: Stop kthreads on
- vchiq_platform_init() failure
-To: Tomasz Unger <tomasz.unger@yahoo.pl>,
- Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Umang Jain <uajain@igalia.com>, Jai Luthra <jai.luthra@ideasonboard.com>,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731.ref@yahoo.pl>
- <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731@yahoo.pl>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261114-vchiq-probe-kthread-leak-v2-1-72735334a731@yahoo.pl>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:cZ0tDi15BE2nTXg02oSUCFJABYWQKL5tPNIx7634mXWLupDl2bM
- Ibo2fUEa0wNrhryDedvo3j4gBKFIairJ5QkqClcnv1V1czTjec5bKExhLKfwdL5Ywk9umyP
- PEUZ0UDw/UQr5xzbHdZIf1VUBIYCSIJip21501o6399zQQ42/T36ZN/0PHT1zyMY3EQ7Xwi
- l7N8MhX2rE1ywKrM6PXPA==
-UI-OutboundReport: notjunk:1;M01:P0:41X/rjZln8Q=;37cAsezm6iuUUvFuUP64yNF7y/w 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
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_015149_187763_889F931C 
-X-CRM114-Status: GOOD (  17.65  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261219093827.1038690-2-tanure@linux.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,65 +71,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Tomasz,
 
-I'm sorry, that slipped my mind while I was sick.
+On Sat, 19 Dec 2026 09:38:25 +0000, Lucas Tanure wrote:
+> On several Amlogic SoCs, the clock measurer registers sit behind a bus
+> clock gate. The binding has no clocks property, so the gate cannot be
+> described, and it is turned off at the end of boot as an unused clock.
+> After that, every measured clock reads 0 Hz.
+> 
+> The T7 measurer does not work without it, so require the clock there,
+> and allow it on the other SoCs.
+> 
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-clk-measure.yaml  | 14 ++++++++++++++
+>  1 file changed, 14 insertions(+)
+> 
 
-Am 14.11.26 um 15:04 schrieb Tomasz Unger:
-> vchiq_init_state() creates and wakes the slot handler, recycle and sync
-> kthreads. If a later step in vchiq_platform_init() fails, the function
-> returns without stopping them and vchiq_probe() only propagates the
-> error. devres then frees what probe allocated, including the driver
-> data and the slot memory the kthreads operate on.
->
-> Forcing the devm_request_irq() error path on a Raspberry Pi 4 Model B
-> makes all three kthreads fault right after the failed probe:
->
->   bcm2835_vchiq fe00b840.mailbox: failed to register irq=3D34
->   bcm2835_vchiq fe00b840.mailbox: arm: Could not initialize vchiq platfo=
-rm
->   Unable to handle kernel paging request at virtual address ffff800080ba=
-402c
->   Internal error: Oops: 0000000096000007 [#1]  SMP
->   CPU: 1 UID: 0 PID: 370 Comm: vchiq-sync/0 Not tainted 7.4.0-rc1-trace =
-#1
->   pc : sync_func+0x44/0x3a8 [vchiq]
->   Call trace:
->    sync_func+0x44/0x3a8 [vchiq] (P)
->    kthread+0x128/0x150
->    ret_from_fork+0x10/0x20
->
-> If the kthreads are asleep at that point they are left behind instead,
-> three per failed probe, still pointing at the freed memory.
->
-> Map the registers and look up the interrupt before vchiq_init_state().
-> Neither depends on the VCHIQ state, so these two failures need no
-> unwinding. On the remaining failures stop the kthreads with
-> vchiq_platform_uninit(), as is already done when registering the
-> character device fails. Add a forward declaration of
-> vchiq_platform_uninit() for that.
->
-> The missing unwind is older than the commit named below, but the
-> kthreads could not be stopped before it, so it is the earliest point
-> this fix applies to.
->
-> The bug was found and the fix drafted with the help of an AI coding
-> assistant (Claude).
-In case you need to resend please drop this line, because you already=20
-have a "Assisted-by"
-> Fixes: 863a756aaf49 ("staging: vc04_services: vchiq_core: Stop kthreads =
-on vchiq module unload")
-> Assisted-by: Claude:claude-fable-5-2
-> Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-Thanks
+Best regards,
+Krzysztof
+
+
+
+
 
