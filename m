@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85B42606A330
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 19:35:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79AB606A330
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 19:36:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3gUsX675;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SJ7PPCOt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NAsLwOqG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=b57GRX0a
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,61 +14,59 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gY3M8jJHhTc3Cy6jjXj2MshGgIqIQF0urGI3jWB1z/Q=; b=3gUsX675+/G48xXNixLPbCFq16
-	Ji8j5SB0GcuDOK1pxQP9ox/ZdJIHI+LJUHr+lCQW1cq6+2cSZRW19Ihlp/rmkyc9PbkioujnN49Hy
-	deFQZDNSuPAia597HJPUvB5Lj8rTqyIZLxPg0pwRTPbVMKuUiPJJ1kIrGF5ITWM6e6JlSd5iwASJ2
-	PukFDuNWelMx8IkREwqevu/LUpv5XCj1WrpQYjjNadTuZO1Th2xdpG12ZipzUx0ZwRF0kHBMbQKpx
-	pXa51TYfsxZa2Sit+4H0Y7Ti1aIL9hG6l7q2WbTykv/jxHSM3mmE2WAQQ05ulgpFT0OnArMDt0KJF
-	8BBMGRgA==;
+	bh=JFV4tx2YWWN07Q3DszVheYSAPh93zsaMeg4K5toRMEk=; b=NAsLwOqGeHOOc/L/qd/wGE/QhJ
+	YMiLtO3nNypmT9EzfI7tTIbDl+McTytrBYzlLWr1fBKbEnHJyE0fGRmYyNM3Y85swlwFZcZ4/kscx
+	obQgoZv8AZa+SRbB4gQBs4locMRKPrEHnxju4IePfKYX46PTqQQQa/yg5yKgAAeRGQ2UR+daJk4Ug
+	D05o6PL7s7Va001tiTok84zPD50YxLcvF9eiWUoBMBhCwPzoq+jIJUB4h8QU98txe8iqj2+av7Jfo
+	TiiEOJZlg21CMHS4RVSujkoPQZQ7YSwPxCuiKK+h2i/mGTCLULNTnsCJo5sKKTGpe/p1BxGDbXeuU
+	Q6JMh+/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjAl-000000097PS-0bhr;
-	Mon, 21 Dec 2026 19:35:51 +0000
+	id 1xfjBc-000000097WK-1hVp;
+	Mon, 21 Dec 2026 19:36:44 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjAj-000000097PI-15NW;
-	Mon, 21 Dec 2026 19:35:49 +0000
+	id 1xfjBa-000000097W5-46aP;
+	Mon, 21 Dec 2026 19:36:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id CB5524112A;
-	Mon, 21 Dec 2026 19:35:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C2581F000D9;
-	Mon, 21 Dec 2026 19:35:45 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id B8371446F4;
+	Mon, 21 Dec 2026 19:36:42 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5CF71F000D9;
+	Mon, 21 Dec 2026 19:36:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797881748;
-	bh=gY3M8jJHhTc3Cy6jjXj2MshGgIqIQF0urGI3jWB1z/Q=;
+	s=k20260515; t=1797881802;
+	bh=JFV4tx2YWWN07Q3DszVheYSAPh93zsaMeg4K5toRMEk=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SJ7PPCOte8PfQ55+H04rM/nWIOdt1OUlVsPpQFWo3KOSP18k96VlcBajS4G+qeA84
-	 hGFN7tjgphyPjairzHH9H0Rmo3sd+me6RmncO91EaZgEJPZc3gVPt66rcszYbn2mJW
-	 k68GhNUc/qCiCyIKrk0MmAjl4b4RlwD8FHYTr4FjZMfHkO+zMHunLH841aBc+ahFjX
-	 Fd111SMYHY+YKM2Ic46tWLka0KRu/pTVV0J11CVVxfgEXb7LgrJcaUxshFTOoYOLdX
-	 j3N9InPbF0Pr+glgnCFCXeNxHSEi5gC6MAh3Eh2L0uLYCo6sEUaDBQjNE+cIGUHX/H
-	 3UZvDGPww9GRQ==
-Date: Mon, 21 Dec 2026 19:35:43 +0000
+	b=b57GRX0azsqas/l+o/ZhE4wRL1ipojua3dDXNTOXabGFclGOzVSjA9vSRz+qOY9DM
+	 75/E+3UMWjxzoEtNwyxNqsrFWqADq2L4A86Fr8U384JA5GTVI6k7Xd6t6gUh0q9Had
+	 /okKNOnBncA09rWcskARqTSXKbJvqmYzvcbMjr/5FmZnf2uPCmZXUGd8ALCmMULa1f
+	 q2zo0mxOgBhS5R4aetuxGRts4ZCHRpAFP4lsqazQxMCR4TBGj/QzsFm0FoDNOQt5FV
+	 c3XkR9ayhl30yP8448EC6HhoEfqMPai/pxdWYOIUOM7vCWIZdmJHhfJd2Y8m1Vz7eu
+	 h4YY5W7OcdlRA==
+Date: Mon, 21 Dec 2026 19:36:37 +0000
 From: Conor Dooley <conor@kernel.org>
-To: bengris32@protonmail.ch
-Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+To: msingh2127@gmail.com
+Cc: Olivia Mackall <olivia@selenic.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Henry Yen <henry.yen@mediatek.com>,
-	Roman Vivchar <rva333@protonmail.com>, linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org, devicetree@vger.kernel.org
-Subject: Re: [PATCH v2 4/5] dt-bindings: thermal: mediatek,thermal: Add MT6797
-Message-ID: <20261221-stricken-overreact-042a6740ebd9@spud>
-References: <20261221-mt6797-thermal-support-v2-0-3ba853f2f264@protonmail.ch>
- <20261221-mt6797-thermal-support-v2-4-3ba853f2f264@protonmail.ch>
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-crypto@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: rng: amlogic,meson-rng: Add Amlogic SC2
+Message-ID: <20261221-moodiness-splashy-97c414ab4065@spud>
+References: <20261221-sc2-rng-v1-1-e62de520b593@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qRUd6UlF5ayO2hpI"
+	protocol="application/pgp-signature"; boundary="DDJPuRK1U1HV2pks"
 Content-Disposition: inline
-In-Reply-To: <20261221-mt6797-thermal-support-v2-4-3ba853f2f264@protonmail.ch>
+In-Reply-To: <20261221-sc2-rng-v1-1-e62de520b593@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,67 +77,30 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---qRUd6UlF5ayO2hpI
+--DDJPuRK1U1HV2pks
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 21, 2026 at 12:13:37PM +0000, Ben Grisdale via B4 Relay wrote:
-> From: Roman Vivchar <rva333@protonmail.com>
->=20
-> Add a compatible string for the mt6797 SoC.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
 
-Please note in your commit message why a fallback compatible is not
-suitable, or use one.
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
->=20
-> Signed-off-by: Roman Vivchar <rva333@protonmail.com>
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
->  Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml | 1 +
->  1 file changed, 1 insertion(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/thermal/mediatek,thermal.y=
-aml b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-> index 7bd0955e6d04..9f85d37d925a 100644
-> --- a/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-> +++ b/Documentation/devicetree/bindings/thermal/mediatek,thermal.yaml
-> @@ -24,6 +24,7 @@ properties:
->        - enum:
->            - mediatek,mt2701-thermal
->            - mediatek,mt2712-thermal
-> +          - mediatek,mt6797-thermal
->            - mediatek,mt7622-thermal
->            - mediatek,mt7986-thermal
->            - mediatek,mt8173-thermal
->=20
-> --=20
-> 2.56.1
->=20
->=20
-
---qRUd6UlF5ayO2hpI
+--DDJPuRK1U1HV2pks
 Content-Type: application/pgp-signature; name=signature.asc
 
 -----BEGIN PGP SIGNATURE-----
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl/jwAKCRB4tDGHoIJi
-0mcpAP909XI3ZtwTkJvfDdUSyKo1W56wbpvftMZdAFsr/NZDlQD+PFPZ01qrG9K2
-TlkXyt/G1Fy5I7Tz6nF/kGYOvrxjFQ8=
-=nLQS
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayl/xQAKCRB4tDGHoIJi
+0plQAQCXvdokhdC1p66keyB+0v/JJwrvS89LnJ9zh6TzyaPjdAD/VyZV44U+CU4W
+OX6Nguofz2Zg8uqct9G/S6+tB5IKRQk=
+=Z9zc
 -----END PGP SIGNATURE-----
 
---qRUd6UlF5ayO2hpI--
+--DDJPuRK1U1HV2pks--
 
