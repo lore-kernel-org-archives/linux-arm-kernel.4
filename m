@@ -2,143 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D069A606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 11:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8284606A332
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 11:54:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pa2FciEC;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=ZJX2tkd5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nlTC9+Jo;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XPayQEXW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=; b=Pa2FciECYb8/tPVeRrjcfawQzf
-	v8HbMTtxCqfOKDN8nOmSo73UHzPWt7hM5f0Y0tGK773AJQovMJpU+PbdTaKzzxcfDFxEkUTWISglj
-	46iUm9sbm8rBVjhp6cbtZS6r+j6094uObYrrUaOh0gCr31bpU+sSXNrZcnMvWsS0Nf0yU/bvzEmbO
-	hXyrXEDcqnlSdFGga4WC316ISMMq0K66GvF4bkKbzTg/y8iKcbU+lYgP5zbz0I2IfRY+dqAVvuCD9
-	IR24t04NNXeE9+rgfKIrPh+3gUp5voFkZwoZcxN+DNFY6WtQVYfOghtjTJ4rsJIS0JrfIZ0HakZ0i
-	FlYukDtg==;
+	bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=; b=nlTC9+JoufTj+oxPHBJn4yL9bR
+	rMYy4kNAp4fVL4ovkxkOShwjeWgXtyV8Hyx3J3YaWO5/KpmTXP2xcGBhsJx+8SZy9j8c/NK7KmMW9
+	4eQLQyYr43Wtw6l3QDkeGCk/j27m+nOnZjBDbxtJOlN+bs6rI4xwkzBo2Q9jXN2njLN9UOVd/R/bA
+	22vR7vf4nj/9RD50beYk/RHWiqu57UaM5IAJySZm3F4evezS08JnHTmm3fiGif+u84fLKq2ziaSpy
+	7/6u3FCNXpYt9WOU2kAChfs5k+LG6wi28llmyxQWFg9TAqpdHGtZFIxba+deVvNpQ9ZJA/GDi+HYQ
+	fgQnx/BQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbxS-00000007sPl-1xJH;
-	Mon, 21 Dec 2026 11:53:38 +0000
-Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+	id 1xfbxw-00000007sVs-2TDF;
+	Mon, 21 Dec 2026 11:54:08 +0000
+Received: from mail-ed1-x531.google.com ([2a00:1450:4864:20::531])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfbxQ-00000007sP6-0vVv;
-	Mon, 21 Dec 2026 11:53:37 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EhBXTArUy0aOEbupD7TeQ4cG9MNHgnUzhkqbKTcJdFHiIKnW2+FGjD/rFIa3Ky8pjhCyc1/94PnM4EMejcy+leOmnpAomm2LQ0k6hFNk46eU4iPrB97X4iEwchjdZLFT3Y90TgoQSY/ROaQ4v9uqcnynIDZRXxO6sUsghYy+B8e79vQr9ghV6yjDir3JV1gIpD8ovUoa4T04VURGPbdm4ZN81X+HiFZG5qAi3XEQpQ4cM9BggXeZ2X5Q7scd+jIRgAI3rNDaPo8xLgJSQljGVYlMNWPrdKMOoI5CbYfMfUJtsvrO3v4IzjlEvvga1VmDPiowSXkTmPscHuuFhGRM0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
- b=q1ooxklgqlGVYaWVNKzKMWgehp3K587tAkizz6hfjheqPFBxBRMoktjF2sp9sCFmBXQjTFUklnavv5mzTEkQi/d47SQim0vYd1WCBX9/tNjWvwAaUW/U3Yd7LRisX3PlqfaQ/cYcUqia4JSyxM/Osyf+4+N51RXT4gMCe5iUiVIiOQE2UM85fNAPDQY60Uskg747gB7NlpKEcnqsy+To0YT8CZ1gNGidDzWL9O3/iBu9PBG+hnpFZfglbSbEZwHfeLeTso+gm7VIyGImXQlNZXgQAk094GrpoJV66fzFAmYc6VK6PIW6LQo2EO3sjQFUNFLiQ/JZtT922b+5ORWZjQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=k3/CnNQzxTPcs+GqBydEmABVEiOCHFJZnaKSiwhH39c=;
- b=ZJX2tkd5zlagy2jGYTnTFTjQlfNaP+NODlYe3LvZzyHbi1QmVRPFV+D/PF/tLbp0SJ1MO5BmSGBBTCOm8DMS/1RDjrhGVYNawaF08IQeYcisHAJ8c8SLBCFp4jtBN9vUh6olkcb3Vs/YtrD6KTF6cMrs3JFIYxLNmVkQlvSoXZ1noNKqnok2BdRJ4ARdVXPdHcDUQr2UigywPOlHN0uc566g4aaIDcDWNp7Whbbu27l2EtYUPuzTzQZHV/2LDX2mjTiVxIolh64iMmDIgJqTD7ts9HpFcAKfhdpg6gbnmEKrRZMJZrZM5oU+Z7bh8bxNf04j7HXAjyvYLaDht+Nuow==
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com (2603:1096:400:426::11)
- by TY0PR03MB6449.apcprd03.prod.outlook.com with HTTP via P2P; Mon, 21 Dec
- 2026 11:53:27 +0000
-Received: from TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0]) by TYZPR03MB7396.apcprd03.prod.outlook.com
- ([fe80::40a1:563f:b017:5fb0%7]) with mapi id 15.21.0731.011; Mon, 21 Dec 2026
- 11:53:27 +0000
-Message-ID: <fadefc03-9cd9-44c4-a952-474e8b81f370@amlogic.com>
-Date: Mon, 21 Dec 2026 19:53:23 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/20] (no cover subject)
-To: Neil Armstrong <neil.armstrong@linaro.org>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
-From: Ao Xu <ao.xu@amlogic.com>
-In-Reply-To: <af956b31-e133-42ea-ac54-f62d259d96c0@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SG2PR04CA0210.apcprd04.prod.outlook.com
- (2603:1096:4:187::7) To TYZPR03MB7396.apcprd03.prod.outlook.com
- (2603:1096:400:426::11)
+	id 1xfbxt-00000007sVJ-3T5I
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 11:54:07 +0000
+Received: by mail-ed1-x531.google.com with SMTP id 4fb4d7f45d1cf-6bab377105dso4756149a12.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 03:54:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797854044; x=1798458844; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
+        b=XPayQEXWjxI0XA4KsTTKJlvp0ETjitNYG//JZVD1OkHbsEt98BWD1atvin69gE0O6j
+         xGeAnZciho2a0ltDe9NhRfqAsDcmoVh5XyA0AebON5x6E1m3MgS9R3NPhdXEU86DZKMG
+         zDW4X+wrKfYprHrQqOTZs0zW9dg/ECmM5/O+AdGQ9F8Hu3DvdWOXuCLRXxAxtacjHOd1
+         VpAIriQJT/Bu80PmXvX9FBy/WNeqoRizVp+98dXpGP3n6OZ6eEMvhfc1WgdIWF40og1u
+         2NrfhYc5h1HEmaH5HIYa3eaTO+wcRhNwAYvpzrk1aFyx1N4molmSZbpOO59wRJWwalyn
+         fkLg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797854044; x=1798458844;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=MPpwUS68WeZiVUDwcdK1oDXECjyqmPxPPOqrpe1S+xI=;
+        b=ABbtT7zR4oXgp7t9xTcI/w6vi4DzY1GmSfmHbOWQaObCQIozszCyme2bi1ZyMLV9hY
+         yYg+kn6vxJHxF9pfiJErwsmCg3Wqc+79g/l9w2ovPrkFqgSn51cF6G6u/0otvYeVP06p
+         k3HG391ZkFnpI1A5Qnbun0N3uYCdXakPqo7U2Ox5AjIrrUje8B9IdoLYrldjgJPLg5bM
+         2odOdOz6B2gn6hGawC6YO22g4p9UVaWUC6SJF0Ml9CWlbbCfJb1nDjzfgmF32zqn+Byv
+         lfYb9Edl+RJ36Z/Xoj+//jTIbQhHaY6b8feQP7OQv81TM48BKzmzoTEh0y/URotW7lal
+         9opg==
+X-Forwarded-Encrypted: i=1; AL+hErEQrr20ht/ASbeTzZZJDLn5CWLsxUGYF8i1l3kviMMW03VnJUM5IfYlbC+cVJCXx9zBUXUcEPGEwG0iixQVbibN@lists.infradead.org
+X-Gm-Message-State: AB4q+uGwPnFvt5Su2tBDqeFcYaZi/Eq6FF4FAEU1bA+D518N0uKW5gwi
+	RkMYlpDMsDGXXBQZmIrTKHXus/ibI5JZtVKoNhL6BLsGp8HpP1uIUv+LduLGcOFTKwk=
+X-Gm-Gg: AZFdTZfYQJbuIKbXLTT+15gQlotb0e8llkr0xWOU3XAmeigyhghii+MaVcVl4y7mxpi
+	QfB48+2r2BVmTLWs5/YXfg9f+6wXbTqy/MKreCq4rHOdM45Ygy2ExZudBIQj+wGk7lsC22+jHP7
+	zmOuNP/ALNtJfvEwQi3tvWLyk9l7uRQN0eFdN8MgRpSxEpbO3GQpWKs1R5o0vRWKd9REiYtJlSq
+	xvYoIOVAqI0n/YsbmBREs1eouAbr0w0bPqApCLRZs17dAqoGZ0nfFW4mpWS8gjOi67cd4VgIJWU
+	4P6WlAsAGTvU/WE95nBcmf4svb4WlHo+Ku1RHy7uztALGcMFHwneFSW+1kxJp/fjSEKOEF8rbn5
+	1oWoQ1jtPpCysF5OlwILfq8Vh4LoHv+BiVJnV0A2H4d48ZFo2ivPBlaLI+aC+vR19Vcyc9iKEYv
+	hv0O7sM60k6KzP2XmAKvQRcc3odsZ9/yN5VDfY4K0itcYiERRStpAtw/RbVS8GxqjBLmpuTsfe2
+	QdmH+Vkl2kBcAqRKlUFQm4+C9MSC+d3GAPo20bFp6jDXjGLSmDTRA/dM0L55nE+jSFi05cuzyyo
+	c+Qb7CjIWBV2clXi3gSi1qfWQklrVLWqtIFaPlMFO7p75maX6QPx84GUDZinQ0OQyLdHTcwGAh2
+	JAUt0UYRDqhEDOUlt8pNtP0UImw9YTNdVusKyvHODjuJ6SN4FQAv3JDoeRuxTyVc=
+X-Received: by 2002:a05:6402:4613:b0:6cf:673b:a590 with SMTP id 4fb4d7f45d1cf-6cf673baa6amr2315021a12.31.1797854043886;
+        Mon, 21 Dec 2026 03:54:03 -0800 (PST)
+Received: from petegriffin.c.googlers.com (131.44.147.34.bc.googleusercontent.com. [34.147.44.131])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ce43f60b09sm1813773a12.8.2026.12.21.03.54.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 03:54:03 -0800 (PST)
+From: Peter Griffin <peter.griffin@linaro.org>
+Date: Mon, 21 Dec 2026 11:53:47 +0000
+Subject: [PATCH] MAINTAINERS: Split Google Tensor SoC entry for Exynos and
+ Google silicon
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB7396:EE_|TY0PR03MB6449:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d9e13fef-358a-473f-bbbd-c2f139f3e989
-request-id: 819ba864-a9d8-405b-2b26-08df5f590657
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|366016|42112799006|1800799024|18002099003|22082099003|921020|10067099003|56012099006|261028144727099003|261102123227099003|261102124527099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261022113327099003|261021123027099003|261026121527099003|261026140227099003|6133799003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: WublpEBiq9+LaAEYaQtZ5UCTB52yXQgFlCnrMM+pudn+qZJ6vM0grWzpLLSAAO+2yxDzMRC4lXpHyFQibTkDIjMeaI1P9kiNL678aPYpV6DXmwNPGZs8ZD84dcaSO9smfGnk/m9H9SPMrgJOs9MiKV7Hvm0FlcMRDBi3gNA6OeQ3A9KW4jCB+xC5h3X05TLYzBYrkqzutf94g5Pf/g8AIrNAyK+gJ0vh+AJUVqojpRjVGG99VNXI+7GuDlTNGo1fxB3Q2+PMrQ9+X2Ada420cLP6qMgjx9TnPem1y3zgu7Pw0lpa/0+X92FPDTY30hAhKYuSs49GI5EyiAq54vg+Q67fLFrxk17ZkGnmlp0/UVT3bDBLkdtd3JPlcQoUekNX9ylJ+0ny8ZyCjcJen+9JKff5CY2U3MYrJMUQUfgMmO0YbFpiMJO2ado3vSItlUvrlaS7r0AVNXT1gKr5mayWUZurKzGbECqrcaqRTx9wW8VrPQErsMIIiZf/rbNA+oR0CFs+W3T3eYkWckonIAq7YJwsJc+QzzpUSZMZGnEVDvEiiMm9Suo6Lu5ovnneY3O6onhRg15xu4yh7Y7S6JjT+oxCwBvOwOqlNwuaTn0lbjwzfaOzKee00inUsYYyzGIxDax0b4QsSFnF7/6qBCL5szhOkgnMXkVLRjl4JEAzEefI8sGBkT468B43Z3IH4Yqx2WbGy54462hjimrKsR2F7g==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(42112799006)(1800799024)(18002099003)(22082099003)(921020)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261102124527099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261022113327099003)(261021123027099003)(261026121527099003)(261026140227099003)(6133799003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MHFkNlM4VHFmc2RBQkJiVHZLZ01IK3ozSnhhYmIwbzNoWmQvc3ZNVGhrcVJo?=
- =?utf-8?B?QktmeHJyKzNYSTVINldMM1dOSmVvOU10YytJOTMyVkFrSmN2dlJEbHVuS28w?=
- =?utf-8?B?eDJBR1hidlVKTFZ3Q2xkd0YxcFQ3WDROQXZiZFJQaHFuT29jaXJsaTkzc0RY?=
- =?utf-8?B?c3V5OC9XcFV0OTJFdHMrZWN3WDFySHFyUHhkZ2pDSjdrdzZSS3ZJYXJ1ZVpU?=
- =?utf-8?B?L2tGb2xqRXlrSHBUcVRyNHRLUllWbUEvM25yQ0NQdEVxZDh5cCthK3oyN3c3?=
- =?utf-8?B?WUtzazNRa1d0dFdCWVp4NXcyNWVPZ0g2MUtGMUloK0t4YUFrdGNSRWlTTkdC?=
- =?utf-8?B?Z04zL05kZmRDK3M3RHVUTllXMHRLQW5MQXFSeDNld2JMdVo4NCtnWlQ2L0d5?=
- =?utf-8?B?VFM3a1BMT0VRSU11OFZPODR3YjJoeTNScjF5cWFOZElTQWZxN3E4QjBXOC9M?=
- =?utf-8?B?OWkwdEExc1hvNDViaHFHK0p1ZkVINDNpU3d4NVRMdEwvalJJdUc3cDZRQURR?=
- =?utf-8?B?Y21KWHYzZk1MYUdTY29DR3NlSlltZUVoRG9WOHkvZ1VpZmJYT2VUb2hYUDl2?=
- =?utf-8?B?NnJJWTdrcjdjRXdLTWxUWG5TZE4rWHZTUUpxeG5lWnljTU9SOFI3bjNzSENH?=
- =?utf-8?B?M044RXRibXZvMU5VVm9tRG1YM3dPblNnUy9JRGFGSGRvdzVIQm5lTTM1VDRo?=
- =?utf-8?B?V3dIakFNKzRwdTlOZUp4NXhFcWZxcnFCem02NnRzT0xsQWw0dnpXRmVtZ01u?=
- =?utf-8?B?WG1DZVJhZ0FmaEJneW5pUVpFZVNEK09uVjFPenR0Mk51dzNuUGxhSkVRUVJo?=
- =?utf-8?B?VHRxc3RxREdkWDRnbVo5TjAxS0EvL2dKRlYvZUxpVTI3VWJHUmdPSHVIbUJE?=
- =?utf-8?B?Sk9zcUF2RkNVY2NoVmFGbUR5N1RqbGRVbUFyZGtnUE40UzIyTFBMRHhTbUlR?=
- =?utf-8?B?aEhFaVlaY21FQmpNa3l6dEJsYzhwaFM5bG9hTXdJTXlVdkFaUzVyOTlpTSt6?=
- =?utf-8?B?OWFhVWlYTVErUW05YjFyL1pXNDZYZUpCYzBGU01rMWZkS0xqNjMzdnRtQnVm?=
- =?utf-8?B?RmtIcHdXbjgwRHU0TFAyRnNFNDg1ZmgrNERTZFVPWFZPbU9INlZHUGZqbE1u?=
- =?utf-8?B?UG5tOEpZZC95Q3VUUnNIWUxBZE82bW9BQ0ZjQ3Q0QUZ4eVhlYW1sTTJjM1ps?=
- =?utf-8?B?eW1zcmhjSm9GK2lJblBnWndQYzlvbFNUeTBtR0RjRFowY2tlRHlJSUw1bUYy?=
- =?utf-8?B?eDNlU0pLUkFLY0Iwdi9GbGZwZVJ4c1NIMHZnL0hqTjFtYXhZU1pUWkxFSTdy?=
- =?utf-8?B?UWNJNE9CZHpaWExNN1ZQYy8wNjI5R0V6UWUyd2lXTlZIYXp5UGlJTE9UYVNj?=
- =?utf-8?B?VUxGUXZ1R2lFUWREY0QydjBNcElDYm9wSlJVZWYvK3kzeHFpYkxqbG5HVk81?=
- =?utf-8?B?N2dNbllrQXBRM1E1blJ4SU5ER0E5VWVHdG9CcjdBL0VzcjZyVG9FZHdlcy9y?=
- =?utf-8?B?ek14Q2tIdXhac2s3M3BUV1VldGdmT3lUaXRaS041Q0ZCS1F3eEpGMnRKMDY2?=
- =?utf-8?B?U1JBNGNOSDVhM1lhbWZVdFRTY0lMYy9YekNuQzJLUm9JaEtRN0NSam84WXJ4?=
- =?utf-8?B?RDVBMko0WVdHTXBvd0RuMDBUNkU5bGlkMmd2czF6d1VkWTJseUdKb3kwZXU1?=
- =?utf-8?B?V3pLYndKdStMeWJJSnlycCtxMVFUaXFLZFBLeGpqVDZ1UDlqVkRrYytGdnlK?=
- =?utf-8?B?R3JxakNneEhHZkJVRGszTGFzU3Z3WHRacjFBaFNKYkt4cFdxblFsWkZZSDZC?=
- =?utf-8?B?R0R1Ry9zbXVLUEZVZjNrVk9qdFhoakxBazdNa2RxbzJ6cjQ0UjltN0JJaDhh?=
- =?utf-8?B?Qm85ZnlhZ24vM2RQeTk5WjUwQlJ3Y1EwL1FUdTAxVUlLL2JCRkxNTGhWMVlo?=
- =?utf-8?B?aW5UN3k5TkZ1OVpFM3NxdHZIdjVBVFZHdmZEQllYNTJoVk5EQmd1aWpaUTFK?=
- =?utf-8?B?U0RIbE43bEVKd010SWdDaXNLLy8wSGpjNU5TZVVsc2FzT2RDQjd4ajlRMjZI?=
- =?utf-8?B?VjBNaXpuMHVFZ1FuZjlqVWlsWWxVWVJQNE1YMlFaYkZMYjZyUVFRSzk1ZmMx?=
- =?utf-8?B?R21meDNqdUx4UEU5dkhlNllsYmRwSXU3UGhNUklqQm91Q2lVNnE0VkE2aFRX?=
- =?utf-8?B?SldNS3lQME9FUWpWckh5QzlnTkRMUFlWaVkxamZTRHFjdDNkUzhkR2w1Nyt3?=
- =?utf-8?B?bGU2UXZmVVlXVFVvaFB1RjJSb1FSSVZOZUtoaGFOK0pLcjByRUt3QlZSMjlq?=
- =?utf-8?B?MkxUZEN4KzZxc0R0ekZKWmc4bUJleXlURlJsQXlkcngrbTl3TzlEQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 819ba864-a9d8-405b-2b26-08df5f590657
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB7396.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 21 Dec 2026 11:53:27.4332
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: FvZILVfu5QGTfsUC60HmC+N5NRn7h/lGxBM9wuhqwk846zlTQHU7tsVDobwbLE5Y/nX2duzXt4kTQl5A8j3DdQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY0PR03MB6449
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261221-tensor-maintainers-split-v1-1-c54132ed14a1@linaro.org>
+X-B4-Tracking: v=1; b=H4sIAEoTKWsC/yXMQQ6CQAyF4auQrm3C1CDEqxgXA3SkRgfSDoaEc
+ HcGWbzFt3j/CsYqbHAvVlD+ickYM9ylgG7w8cUofTZQSTdH5DBxtFHx6yWmPFZDmz6SsA5VE6h
+ py766Qr5PykGWf/rxPG1z++YuHT3Yth2TLUs+fAAAAA==
+X-Change-ID: 20261221-tensor-maintainers-split-7f58f28b0d53
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>
+Cc: Brian Norris <briannorris@chromium.org>, 
+ Douglas Anderson <dianders@chromium.org>, Juan Yescas <jyescas@google.com>, 
+ kernel-team@android.com, google-soc@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Peter Griffin <peter.griffin@linaro.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4145;
+ i=peter.griffin@linaro.org; h=from:subject:message-id;
+ bh=wyP7l0/5sI2D5HNERlTse4ymbIkPVJGcYyLyVcOQOXw=;
+ b=owEBbQKS/ZANAwAKAc7ouNYCNHK6AcsmYgBrKRNax/mUWSVHF5oyYy9aFjE32zTIAjuD18Rxp
+ 0WSQRcM8GCJAjMEAAEKAB0WIQQO/I5vVXh1DVa1SfzO6LjWAjRyugUCaykTWgAKCRDO6LjWAjRy
+ ulNbEACSTeupmzE+yZ1MADTbEvBEhCrNK7Uhf6vrYwKt7iLF6COec972CrZ+y9KsrMX1qzKm055
+ wuVffYUfHwkTBp3bMXUOPlODuhxZn3b+P07DHbnmNgNTdPyBpiLfvtNtrmX8jBoMgL9F7u9fxq/
+ bO8geqE+z40eN6T9ikCjAA4FTRnMU/AFUdc0561cxvzd0DN7I/51Y/41ZK92xO4XPaBc6jmIlmk
+ EwPM1rtCLTrzc96tk4vGjnwh2nkzyFNbojejbw5bjkDzSiSKvxC61KCsULAXInNzupYwR7HARzo
+ O8HFIJFdZQ0eCx+6MyrZsNd0impu8GuLF6dZNVPYlAURhATTjVUjnn4Gb1oSMBOyT20KfYkdRSg
+ BkbHXgotiW3qqn4kSkZ5qUzC7/pAV5qrQJcYXG/RWsskQnYkGjpKx2dNz2hkxdmHibGAvBh/Zi1
+ NWYz2cqtSjbZXhLUHI62Lv/vvzCILJOasQsKNHIMVgCT1VRh1u0Nr8Cu49FZx6RxlNu2pw9w97c
+ m4owjpH7FQCd7F88hEAzW4y9H6DGL6MkmST7PztI5p6V1n/53IDdxGHLzaoybC8Y6lBKcz4nr4I
+ IHwMkAu78qRxqOikrIraBPYm+sTa5Lxl6faubo3XnWMcUgywnYvkm1lH8OlwWvzu5jsE2jXGJRN
+ JLFES4BW1Pi4Udw==
+X-Developer-Key: i=peter.griffin@linaro.org; a=openpgp;
+ fpr=0EFC8E6F5578750D56B549FCCEE8B8D6023472BA
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_035336_403563_42935C27 
-X-CRM114-Status: GOOD (  28.10  )
+X-CRM114-CacheID: sfid-20261221_035405_908057_DE410F0E 
+X-CRM114-Status: GOOD (  12.28  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -150,202 +127,114 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The first four Google Tensor SoC generations (G1-G4, such as gs101) are
+derivatives of Samsung Exynos SoCs enabled via ARCH_EXYNOS, with device
+trees under arch/arm64/boot/dts/exynos/google/ and patches reviewed on
+linux-samsung-soc@vger.kernel.org.
 
-在 2026/12/18 22:22, Neil Armstrong 写道:
-> [ EXTERNAL EMAIL ]
->
-> Hi,
->
-> On 12/18/26 14:47, Ao Xu via B4 Relay wrote:
->> This series refactors the Amlogic Meson DRM driver to introduce a
->> block-based VPU pipeline framework.
->>
->> The existing driver handles VPU hardware configuration across several
->> large source files, including meson_plane.c, meson_overlay.c,
->> meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
->> variations are spread across these files, making the driver increasingly
->> difficult to maintain and extend to newer SoCs.
->>
->> The goal of this series is to separate hardware block implementations
->> from pipeline management and SoC-specific hardware descriptions,
->> while preserving the existing DRM atomic interfaces.
->>
->> Design overview
->>
->> The new framework introduces four main components:
->>
->> 1. RDMA
->>     The RDMA implementation is refactored to provide a more generic and
->>     maintainable register update mechanism.
->>
->>     RDMA provides the register update mechanism used by the VPU pipeline
->>     to synchronize hardware configuration changes with vblank.
->>
->> 2. VPU blocks
->>
->>     Each hardware block is represented by a common descriptor and
->>     operation interface.
->>
->>     Individual blocks implement their own initialization, atomic
->>     checking, configuration, enable and disable operations.
->>
->>     The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
->>     OSD blend, Video MIF, Video AFBC, Video scaler and VPP
->>     preblend/postblend.
->>
->> 3. VPU pipeline
->>
->>     A pipeline describes how hardware blocks are organized and
->>     coordinated for a display pipeline.
->>
->>     The framework manages block initialization, pipeline state,
->>     atomic checking and hardware updates.
->>
->>     Block configuration is performed according to the pipeline
->>     topology, keeping the hardware programming sequence independent
->>     of the DRM plane and CRTC implementations.
->>
->> 4. SoC-specific descriptions
->>
->>     Hardware capabilities, register offsets and pipeline topology
->>     are described through SoC-specific data structures.
->>
->>     This separates SoC variations from common block implementations
->>     and provides a foundation for supporting additional Meson SoCs.
->>
->> DRM integration
->>
->> The final patches integrate the framework into the existing DRM driver.
->>
->> Plane atomic operations populate the pipeline state with framebuffer,
->> source/destination geometry and blending information.
->>
->> The CRTC manages the pipeline state through its atomic state lifecycle
->> and triggers pipeline atomic checking and hardware updates during
->> atomic commits.
->>
->> The legacy plane and overlay hardware programming paths are replaced
->> by the corresponding VPU block implementations.
->>
->> This refactoring aims to improve code organization, reduce
->> SoC-specific conditionals in common hardware paths and make future
->> hardware extensions easier to maintain.
->>
->> Comments and suggestions are welcome.
->
-> I need to more closer review, but due to the end of the year vacation,
-> I won't be able to do a complete review until early January.
->
-> But I have some initial comments:
-> - I just merged an OSD2 plane feature on drm-misc-next, so always base 
-> your work on drm-misc-next
-> - I don't see the current RDMA code removed, so I'm puzzled here
-> - The "old" DT should still work, so in this case you may need to still
-> workaround and add a irq-less version for currently shipped DTs.
-> - You didn't indicate if you actually tested this implementation on 
-> GXBB, GXL, GXM, G12A, G12B and SM1 SoCs
-> and you found some regressions, or lacking features.
->
-> Neil
+Starting with Tensor G5 (Laguna / lga), Google Tensor SoCs are
+Google-designed under ARCH_GOOGLE with no Samsung Exynos commonality.
+Keeping both families under a single entry causes Laguna patches to be
+CC'd to linux-samsung-soc@vger.kernel.org unnecessarily.
 
-Hi Neil,
+Split the entry into two sections:
+- GOOGLE TENSOR (EXYNOS) SoC SUPPORT for gs101 and Exynos-based Tensor
+  SoCs, keeping linux-samsung-soc@vger.kernel.org, the Pixel 6 IRC
+  channel, and narrowing its keyword match to (?i:gs101).
+- GOOGLE TENSOR SoC SUPPORT for Google-designed Tensor SoCs (G5+ /
+  Laguna), routing patches to google-soc@lists.linux.dev instead of
+  linux-samsung-soc@vger.kernel.org and adding a google,lga keyword
+  match alongside [gG]oogle.?[tT]ensor.
 
-Thanks for your feedback.
+While at it, add the previously unlisted arm/google.yaml binding to
+both entries, add nvmem/google,gs101-otp.yaml to the Exynos entry, and
+fix the C:/P: and F: entry ordering.
 
-I'll include the recently merged OSD2 support in the next revision and 
-rebase the series on drm-misc-next.
+Signed-off-by: Peter Griffin <peter.griffin@linaro.org>
+---
+Hi folks,
 
-The existing RDMA implementation was accidentally left in the series. 
-I'll remove the obsolete code in the next revision.
+Now that we have a dedicated google-soc mailing list, split out the
+entries for Tensor SoCs into Exynos-based and Google-based. This is a
+follow up to André's patch [1].
 
-The RDMA interrupt only indicates that an RDMA operation has completed. 
-In theory, it should also be possible to determine completion by polling 
-the corresponding status register. I'll look into this to maintain 
-compatibility with older DTBs that don't provide the RDMA interrupt.
+@Krzysztof Can you take this patch via the Samsung SoC tree?
 
-Regarding testing, I've tested the OSD and video MIF, AFBC, scaler, and 
-blend functionality on GXL, G12B, and SM1 using modetest and an AFBC 
-test tool. However, these tests were limited to single-frame scenarios. 
-I haven't tested the implementation in a full Linux desktop environment 
-such as Armbian yet.
+[1] https://lore.kernel.org/lkml/20261218-google-soc-list-v1-1-1f8ecc79dc45@linaro.org/
+---
+ MAINTAINERS | 30 ++++++++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 8 deletions(-)
 
-I'll perform additional testing on GXBB, GXM, and G12A, as well as more 
-comprehensive testing in a Linux desktop environment, and include the 
-results in the next revision.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 006c0f8075d1..edf82c16944c 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11594,28 +11594,42 @@ S:	Maintained
+ F:	Documentation/networking/device_drivers/ethernet/google/gve.rst
+ F:	drivers/net/ethernet/google
+ 
+-GOOGLE TENSOR SoC SUPPORT
++GOOGLE TENSOR (EXYNOS) SoC SUPPORT
+ M:	Peter Griffin <peter.griffin@linaro.org>
+ R:	André Draszik <andre.draszik@linaro.org>
+ R:	Tudor Ambarus <tudor.ambarus@linaro.org>
+ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ L:	linux-samsung-soc@vger.kernel.org
+ S:	Maintained
+-P:	Documentation/process/maintainer-soc-clean-dts.rst
+ C:	irc://irc.oftc.net/pixel6-kernel-dev
++P:	Documentation/process/maintainer-soc-clean-dts.rst
++F:	Documentation/devicetree/bindings/arm/google.yaml
+ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
+-F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
++F:	Documentation/devicetree/bindings/nvmem/google,gs101-otp.yaml
+ F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
+-F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+ F:	arch/arm64/boot/dts/exynos/google/
+-F:	arch/arm64/boot/dts/google/
+ F:	drivers/clk/samsung/clk-gs101.c
+-F:	drivers/phy/phy-google-usb.c
+-F:	drivers/soc/samsung/gs101-pmu.c
+ F:	drivers/phy/samsung/phy-gs101-ufs.c
+-F:	drivers/usb/dwc3/dwc3-google.c
++F:	drivers/soc/samsung/gs101-pmu.c
+ F:	include/dt-bindings/clock/google,gs101*
++K:	(?i:gs101)
++
++GOOGLE TENSOR SoC SUPPORT
++M:	Peter Griffin <peter.griffin@linaro.org>
++R:	André Draszik <andre.draszik@linaro.org>
++R:	Tudor Ambarus <tudor.ambarus@linaro.org>
++L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
++L:	google-soc@lists.linux.dev
++S:	Maintained
++P:	Documentation/process/maintainer-soc-clean-dts.rst
++F:	Documentation/devicetree/bindings/arm/google.yaml
++F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
++F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
++F:	arch/arm64/boot/dts/google/
++F:	drivers/phy/phy-google-usb.c
++F:	drivers/usb/dwc3/dwc3-google.c
+ K:	[gG]oogle.?[tT]ensor
++K:	google,lga
+ 
+ GPD FAN DRIVER
+ M:	Cryolitia PukNgae <cryolitia@uniontech.com>
 
-Thanks, Ao
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20261221-tensor-maintainers-split-7f58f28b0d53
 
+Best regards,
+--  
+Peter Griffin <peter.griffin@linaro.org>
 
->
->>
->> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
->> ---
->> Ao Xu (20):
->>        dt-bindings: display: meson-vpu: allow RDMA interrupt
->>        drm/meson: Add RDMA channel management
->>        drm/meson: Add RDMA register buffer management
->>        drm/meson: Add RDMA channel hardware configuration
->>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
->>        drm/meson: introduce VPU block definitions
->>        drm/meson: introduce VPU pipeline definitions
->>        drm/meson: add common VPU block definitions
->>        drm/meson: introduce VPU pipeline framework
->>        drm/meson: add OSD MIF block
->>        drm/meson: add OSD AFBC block
->>        drm/meson: add OSD scaler block
->>        drm/meson: add OSD blend block
->>        drm/meson: add video MIF block
->>        drm/meson: add video AFBC block
->>        drm/meson: add video scaler block
->>        drm/meson: add VPP blend blocks
->>        drm/meson: describe SoC-specific VPU pipelines
->>        drm/meson: integrate VPU pipeline with planes
->>        drm/meson: integrate VPU pipeline with CRTC
->>
->>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
->>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
->>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
->>   drivers/gpu/drm/meson/Makefile                     |  10 +-
->>   drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
->>   drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
->>   drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
->>   drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
->>   drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
->>   drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
->>   drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
->>   drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
->>   drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
->>   drivers/gpu/drm/meson/meson_block.h                | 135 ++++
->>   drivers/gpu/drm/meson/meson_crtc.c                 | 736 
->> ++++----------------
->>   drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
->>   drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
->>   drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
->>   drivers/gpu/drm/meson/meson_overlay.c              | 738 
->> ++-------------------
->>   drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
->>   drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
->>   drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
->>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 
->> +++++++++++++++++
->>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
->>   drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
->>   drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
->>   26 files changed, 3906 insertions(+), 1915 deletions(-)
->> ---
->> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
->> change-id: 20261218-meson-vpu-pipeline-38ded32cc133
->>
->> Best regards,
->> -- 
->> Ao Xu <ao.xu@amlogic.com>
->
 
