@@ -2,104 +2,134 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33EC606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 13:28:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCC3606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 13:34:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gjlsAuFK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k6wdQ3QO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XRrGIzcA;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Nx1ffYi8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:Subject:
+	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6p1Ew2tSXvinI9Kh8KnyZtZFPu1qNmeGsyFzQ/JwAro=; b=gjlsAuFKonJRZV5cL49Bjd+MLC
-	eB348FLJC4J72U0+KWondoxfzZStKMsvUD0Kgf02beCjVkO/9x+B6JaNC38kKntdvJMPQ48WUcF7F
-	86dGF4Z1/J3YJIQFZDSWEw+PqU3fvQ/aaNpIHEopEa/viLbs3N4hsnS2B6A/tHFzZfOpK2OBTrep/
-	CHNRUOkhUPSOzq8DX+9d0gAhVw0K1zSjQrD6XFf7Pa6MTPLO/T/Q7+VPAtz9zooBx9Z5TWNwDMvLY
-	lRAYL6KcYKClSl/lCkBWoZZ3V47ENwe+5N4FrlrgGPHmex6BFqhHBjwsSj1iNtNGPFelcXRPseG2G
-	13ltCaUQ==;
+	bh=9AFpKTUzUXuYsgM5o82Jp8JF+k0I5ntTiMGTcRPapEQ=; b=XRrGIzcAeQ3Rj/Xxe3F3BGi2q4
+	5lfAAAdc056x6AvBfO1KE+EiSL9wcGpBlAmdhxPIsd+L/8dlvWoBaSftvLrkseuzuoOk9ecS9uS+G
+	S2Rtl/4EFDnmwt6EAFrt+dEifgMnt2476mNm1Sc1FBvlCdg0Qwupsr7Yp0/ReIqeVF+32oK/YaiV7
+	s6/ct2pdBrC1dMsjxGF3RidwZue3j0CdeFOZemCxAL6HG+DSmRAfu7RnGcSRp1SftOdnK2RDHsTxo
+	hsiNBFzVlexnjIFAoXn2EtCtWW380OQVspJgPyhp3nudJi5nm9/Xfkmgtrc+sw/8K2zKfUeBM4BAa
+	a7jtddfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdQz-000000088AC-3gB4;
-	Mon, 21 Dec 2026 13:28:13 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfdWv-000000089V5-4AnC;
+	Mon, 21 Dec 2026 13:34:21 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdQY-000000087nJ-2Hp2;
-	Mon, 21 Dec 2026 13:27:46 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4E0AC44FDA;
-	Mon, 21 Dec 2026 13:27:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797859666;
-	b=a6+Hx1N0WM9eSGC2i6S10CN8GXgSR5pfpsJq4EcOr7SOyZugQXFdf/gt5FBLF44Q0sD0
-	 FvjcXPTHYo4toq764L1rkxU03sv6+sPbzwS7/Svyutn/iixLWJTTSdgMvkGdGSw1h6aSc
-	 w2XbTx09Zt5Gx4fi5RMbZp9Cz3/PI2Y6wVd7tVCdZ8EBLAKVG6Y0wdF+S/CMdKlV4w0ON
-	 NRNAuMQyuLiai5/iSaPOQuo0lU2B9RH7EIcEmax05RFmxdDbzd/hJ9Le0EaKEd2mGyWi+
-	 XobQOViB3yi9i2EfXiV+1HExnd6pVDQ2EJA2mcW8odb8E62vuLsfydvtssP8OM8jB8w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797859666;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=6p1Ew2tSXvinI9Kh8KnyZtZFPu1qNmeGsyFzQ/JwAro=;
-	b=SO+Gg1ZjqKxn9lRoWQbWA/OIWq1DSjuHhXE+YpU8+Co2EnPumkfCvw5smFsaCViyML3p
-	 wktGfucoADna0x39VVoFuijaWAEKmZ7j6AuLtwcw31dUz7+9JQzLK/B9k2UAAN1+2HCbm
-	 hSljyyJEl/wC2JJ+U8CZViHCaNQf+SjOej6/AAarNY/ln8+HrpdEkhWAaDgLVNVL5PC/h
-	 ZMVlQaZ1V/X64FPs7UdXQ+ksxRxRMWF4fWfxE/eTnuJJjO4kXdomRtoq7ty0qgqRd5KD+
-	 +A6sEtbEegIeq0NjpY+Qt01YdpJgQoCKMzeARtrjGsAxIUwbxY250jzzHrp/9Ywn3gw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 594591F00AE7;
-	Mon, 21 Dec 2026 13:27:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797859666;
-	bh=6p1Ew2tSXvinI9Kh8KnyZtZFPu1qNmeGsyFzQ/JwAro=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k6wdQ3QOY6Z66EsUmusrzt3QfkDOz1n/NHjnfNVAiw6YCxBbYYZyGfCQZuJwDIJbL
-	 Z2W7sXDCXyhs/peBlN7dYstNgIC+hr6L9BaIEfnBHY917V2kmps1P+BdQ3kRi0TFRg
-	 GE7A5ZyMfR2wzKjvKHag0NTqtAOU1WxS9grgu+/ZdT9Mrcedmq8U9uqoJFllBUA9SJ
-	 Ym5ayq5PQ5CObmWpvLvSD6ZAsSxFpqG4DHJ7hPEi0N7g/Ic/SS0sdE5bFLvIRdllXb
-	 ZpZNjBTJILsgUUAPbtmrhk7nuMvtGeWMfvwT2R+Bx986WIEjQa0yD9y7C9aFdBveYh
-	 h0WHg93vZPZ4A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 13F2B562B2;
-	Mon, 21 Dec 2026 13:27:44 +0000 (UTC)
-From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Mon, 21 Dec 2026 13:27:46 +0000
-Subject: [PATCH v4 5/5] phy: samsung-usb2: Add Exynos7420 HSIC support
+	id 1xfdWt-000000089Tc-3rQE
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 13:34:21 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bd8c5f3c53so30072315e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 05:34:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797860058; x=1798464858; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9AFpKTUzUXuYsgM5o82Jp8JF+k0I5ntTiMGTcRPapEQ=;
+        b=Nx1ffYi8Xb39qYvpPWCrA91fnxdHo3Seba2cNaWmILe0W0fHn05K9DOnx+QUuQA0Ti
+         3M6LYOMtabctaSW/ey8Wh3RCUj/Tz1N56iELQbp1zSKAPF0OLINTmMyTClrrZzOK/ztJ
+         Yo2EzEOh0wLJg0FgpBnuXaVp7DrMzxmI/+PdUnGSJ6ygdj03/+pI29Y1TQGCLVbykGb+
+         RId6E/X+Dtsgu6aRwghhkNi8ycTGYmrNQdnC1SNfpS2o7R5JexdgmTO3xGDkL+q0U7r3
+         3aVg6tZpt5iLlZONCmvK95EgGEI4DqkpCfz8OkM/4DzjMNGff1MMnyicK4owK43EqVJo
+         E9nw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797860058; x=1798464858;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9AFpKTUzUXuYsgM5o82Jp8JF+k0I5ntTiMGTcRPapEQ=;
+        b=2cfyRVyF9GFM6qnBncDEO2hDy9VjP5VXPkbhBhxMMpANroVgTTUbaKyaiAWTbEFgIB
+         7j8v4SZZpUN+DBpCnupKt3eHauR3hD9CbO74eAf9Wz46rt2COtHBc6qqRgMDj3qyqyLb
+         OPIDasHtzHfg1pVReRFhfo6QbXctuHMJrxZ3pk/DTvJchf2jx6zz2x7SKszdBZgvumiY
+         H1yCKYKZ4DET5aW3DDwPPgL6KURmaKhcZOrzeRNBHIBlW+1GfcaXG1IM1THu8auyyp/U
+         gV4AOYI3N2qw+XB9H9tajGiR2+8QUfsvdORafRvNuJEfO1c0KqC+5XVYHv3SukH9xQR7
+         p5eg==
+X-Forwarded-Encrypted: i=1; AL+hErFgx1zUQjT2Rt40MQG349aHEnFV1UjEilMJ2DBe5KYzurITTaN9QZi4AlFuBwxDwlWGYz11oBkjybtFPTgz15Ss@lists.infradead.org
+X-Gm-Message-State: AB4q+uGdblm+BNOCKwhBgU1mb63+umKc+eGc+CO9kBK/0gxWuVXqU1Gb
+	iNMnz7XY9+1zg0cjzZO2CGZ33glZgGPtwKJwPmBI8YUisGoZMromFLSHzd3M9zso1Wo=
+X-Gm-Gg: AZFdTZcZZTHVFKGycp7USvIBbBTb/U8joSCzUJM4GLj0wrImdk/+GmQjqpxwK7M8yrF
+	kTnIXiZTnxJcut54XHtsn6MEziWHMY3qq37AxZWd32qaGXG5UzXkR9v/Hf8qmCyBQWNR8TyRTrl
+	Ia0STEda0DfT2t6vxzPVhmJ6eKXFVnpdRI3QsCFjxqK6D1JrZydKSKzWnAPSR7BMgxivNgBhoUc
+	WE7jHiDtlQy9h32hVpMKMJQnWfl3uMVlCThap0O/9DE13POpzk3NjG5ELI95uuWW1QnFx/ZcZP7
+	b/TN4MWZGVK2KkSjeRqwNF/Csw7+JwGx1XML9tnCm1xHQhErsnQbSdIHHSFO8s/MZIwKdhKSU9D
+	TkHdndETEJwsEduwncF7+7pVp/D47Di/cFTLzR5ZPm7SsyOVcwjMdAtVoKoDgeTqrsLgb+mjtEg
+	6+hvim8TUWvh41K4igMHxZXNlMZU/vXTDUAnqglPrc5BOpFwmXlLXajsfzXMcQL0aTOLovJ+dgi
+	UoqLTz4BN+MWX4o9/eFhDtfK3fpxW9/OzRYC0CPeq0+g8mU3VcgCtAyxvIHOKI//2KpILSGhNAb
+	B9khsLDCzCa0xbZdMNEpM194pxk89tbhq5kAUTGTNfQ+ikVVjkE8Nz0+WOEN3NGN/6iticIcz5w
+	hlaZg1GNM11R88stTyuK2LPWogctutQ==
+X-Received: by 2002:a05:600c:698c:b0:4bd:b787:3d6c with SMTP id 5b1f17b1804b1-4bdb7873e21mr92786595e9.12.1797860057883;
+        Mon, 21 Dec 2026 05:34:17 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:d9b7:c1c2:fab8:b7c5? ([2a01:e0a:106d:1080:d9b7:c1c2:fab8:b7c5])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdadf61d5esm223235525e9.0.2026.12.21.05.34.17
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 05:34:17 -0800 (PST)
+Message-ID: <be1dd84f-899e-47ab-9a14-65c7c36e0e40@linaro.org>
+Date: Mon, 21 Dec 2026 14:34:16 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-5-322e6107aad7@gmail.com>
-References: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com>
-In-Reply-To: <20261221-phy-samsung-usb2-exynos7420-hsic-v4-0-322e6107aad7@gmail.com>
-To: robh@kernel.org, s.nawrocki@samsung.com, krzk+dt@kernel.org, 
- vkoul@kernel.org, conor+dt@kernel.org, peter.griffin@linaro.org
-Cc: linux-kernel@vger.kernel.org, alim.akhtar@samsung.com, 
- m.szyprowski@samsung.com, mani@kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- neil.armstrong@linaro.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859661; l=9691;
- i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=XwR115Rb6/iiIm7+7NbFrJoUCbYjpBy/P3YA3t2buVk=;
- b=KAe5r0AukA67kkI6F1ub5Xq4+jZYkatYx8Qo1EUsj+Jaez/EXSp8j3gycPfURdNLrs/Ski2WH
- R5z2nAEY3RZCELm23TyI+ARqd9nAxmVFy8e/nCm56n4wtT8SyEhJWTe
-X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
- pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
-X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
- auth_id=1914
-X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 0/5] drm/meson: Add RDMA channel support
+To: Ao Xu <ao.xu@amlogic.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
+ <1aac87a1-3852-4f86-8a7c-73d0ce66bc84@amlogic.com>
+ <0827917d-8b5f-499a-bed5-4858efbeeec2@linaro.org>
+ <7bdd0966-9833-4e39-9928-5ca9dc946cc9@amlogic.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <7bdd0966-9833-4e39-9928-5ca9dc946cc9@amlogic.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_053420_000098_029CE481 
+X-CRM114-Status: GOOD (  24.41  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,265 +139,103 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: jiangtianyou189@gmail.com
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+On 12/21/26 12:41, Ao Xu wrote:
+> Hi Neil,
+> 
+> Thanks for your review.
+> 
+> The motivation for this RDMA refactoring is not limited to Mali AFBC.
+> 
+> On newer Amlogic SoCs, some RDMA control register bits have changed. Also, different VPU modules may need to use different RDMA channels, so I introduced RDMA channel management to accommodate these hardware differences.
+> 
+> In addition to Mali AFBC, other blocks in the OSD and video pipelines will also use the new RDMA interface for register writes.
+> 
+> Looking ahead, VDIN may be implemented using the V4L2 framework and will likely need RDMA support as well.
+> 
+> Given that RDMA may be shared by both DRM and V4L2 drivers, I'm wondering whether it would make sense to move the RDMA implementation outside the DRM directory, similar to the existing Meson Canvas driver.
 
-Use the shared USB2 PHY driver for the internal modem link on
-Exynos7420. Request the 480 MHz HSIC clock before its 48 MHz divider and
-select the two 60 MHz PHY outputs. Check the final rates on each
-power-up before enabling the gates and accessing the PHY.
+Yes probably, not sure where it could be appropriate to move the RDAM since it would not really fit the DMA framework.
 
-Update only the HSIC isolation bit in the PMU shared with USB3.
-Restore the PHY in power-up order if isolation fails on power-down.
-Allow the same settling time before returning the error.
+Most of the HW vendors provides a similar RDMA HW, like Mediatek (drivers/soc/mediatek/mtk-cmdq-helper.c), so perhaps
+a new RDMA framework would be necessary to describe such HW.
 
-Use the Exynos7420 sequence in Samsung universal7420
-drivers/usb/phy/phy-samsung-usb2-cal.c. It releases host reset before
-programming HSIC and does not pulse the individual PHY reset as the
-Exynos5250 sequence does. Keep the two implementations in separate
-objects selected by the SoC configuration.
+In the meantime yes it could be added in drivers/soc/amlogic like canvas
 
-Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
----
- drivers/phy/samsung/Kconfig               |   5 +
- drivers/phy/samsung/Makefile              |   1 +
- drivers/phy/samsung/phy-exynos7420-usb2.c | 158 ++++++++++++++++++++++++++++++
- drivers/phy/samsung/phy-samsung-usb2.c    |   6 ++
- drivers/phy/samsung/phy-samsung-usb2.h    |   1 +
- 5 files changed, 171 insertions(+)
+Neil
 
-diff --git a/drivers/phy/samsung/Kconfig b/drivers/phy/samsung/Kconfig
-index b7ab402..f08f3f7 100644
---- a/drivers/phy/samsung/Kconfig
-+++ b/drivers/phy/samsung/Kconfig
-@@ -67,6 +67,11 @@ config PHY_EXYNOS5250_USB2
- 	depends on PHY_SAMSUNG_USB2
- 	default SOC_EXYNOS5250 || SOC_EXYNOS5420
- 
-+config PHY_EXYNOS7420_USB2
-+	bool
-+	depends on PHY_SAMSUNG_USB2
-+	default ARCH_EXYNOS && ARM64
-+
- config PHY_S5PV210_USB2
- 	bool "Support for S5PV210"
- 	depends on PHY_SAMSUNG_USB2
-diff --git a/drivers/phy/samsung/Makefile b/drivers/phy/samsung/Makefile
-index 3426826..0e7ce94 100644
---- a/drivers/phy/samsung/Makefile
-+++ b/drivers/phy/samsung/Makefile
-@@ -14,6 +14,7 @@ phy-exynos-usb2-y			+= phy-samsung-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_EXYNOS4210_USB2)	+= phy-exynos4210-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_EXYNOS4X12_USB2)	+= phy-exynos4x12-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_EXYNOS5250_USB2)	+= phy-exynos5250-usb2.o
-+phy-exynos-usb2-$(CONFIG_PHY_EXYNOS7420_USB2)	+= phy-exynos7420-usb2.o
- phy-exynos-usb2-$(CONFIG_PHY_S5PV210_USB2)	+= phy-s5pv210-usb2.o
- obj-$(CONFIG_PHY_EXYNOS5_USBDRD)	+= phy-exynos5-usbdrd.o
- obj-$(CONFIG_PHY_EXYNOS5250_SATA)	+= phy-exynos5250-sata.o
-diff --git a/drivers/phy/samsung/phy-exynos7420-usb2.c b/drivers/phy/samsung/phy-exynos7420-usb2.c
-new file mode 100644
-index 0000000..e6e027a
---- /dev/null
-+++ b/drivers/phy/samsung/phy-exynos7420-usb2.c
-@@ -0,0 +1,158 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Samsung Exynos7420 HSIC PHY
-+ *
-+ * Register definitions based on phy-exynos5250-usb2.c.
-+ * Copyright (C) 2013 Samsung Electronics Co., Ltd.
-+ */
-+
-+#include <linux/bits.h>
-+#include <linux/delay.h>
-+#include <linux/io.h>
-+#include <linux/regmap.h>
-+
-+#include "phy-samsung-usb2.h"
-+
-+#define EXYNOS_7420_HOSTPHYCTRL0			0x0
-+#define EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL		BIT(31)
-+#define EXYNOS_7420_HSICPHYCTRL1			0x10
-+#define EXYNOS_7420_HSICPHYTUNE1			0x14
-+#define EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_MASK		GENMASK(7, 4)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_DEFAULT	(0x3 << 4)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_MASK		GENMASK(3, 2)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_DEFAULT	(0x2 << 2)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_MASK		GENMASK(1, 0)
-+#define EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_DEFAULT	0x2
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_MASK		(0x3 << 23)
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_DEFAULT	(0x2 << 23)
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_MASK		(0x7f << 16)
-+#define EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_12		(0x24 << 16)
-+#define EXYNOS_7420_HSICPHYCTRL1_SIDDQ			BIT(6)
-+#define EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP		BIT(5)
-+#define EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND		BIT(4)
-+#define EXYNOS_7420_HSICPHYCTRL1_PHYSWRST		BIT(0)
-+#define EXYNOS_7420_HOSTEHCICTRL			0x30
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCRXALIGN		BIT(29)
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCR4		BIT(28)
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCR8		BIT(27)
-+#define EXYNOS_7420_HOSTEHCICTRL_ENAINCR16		BIT(26)
-+#define EXYNOS_7420_HOSTOVRCURCTL			0x58
-+#define EXYNOS_7420_HOSTOVRCURCTL_OVERCUR_SEL		BIT(1)
-+#define EXYNOS_7420_HOSTOVRCURCTL_OVER_CURRENT		BIT(0)
-+#define EXYNOS_7420_USB_ISOL_HSIC_OFFSET	0x704
-+#define EXYNOS_7420_USB_ISOL_HSIC_ENABLE	BIT(1)
-+
-+static int exynos7420_hsic_power_on(struct samsung_usb2_phy_instance *inst)
-+{
-+	struct samsung_usb2_phy_driver *drv = inst->drv;
-+	u32 val;
-+	int ret;
-+
-+	/* Bit 0 in the same register controls the USB3 PHY. */
-+	ret = regmap_set_bits(drv->reg_pmu, EXYNOS_7420_USB_ISOL_HSIC_OFFSET,
-+			      EXYNOS_7420_USB_ISOL_HSIC_ENABLE);
-+	if (ret)
-+		return ret;
-+
-+	fsleep(10);
-+
-+	/* The internal HSIC link has no external overcurrent input. */
-+	val = readl(drv->reg_phy + EXYNOS_7420_HOSTOVRCURCTL);
-+	val |= EXYNOS_7420_HOSTOVRCURCTL_OVERCUR_SEL |
-+	       EXYNOS_7420_HOSTOVRCURCTL_OVER_CURRENT;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HOSTOVRCURCTL);
-+
-+	/*
-+	 * Follow the Exynos7420 CAL sequence. Release the host reset
-+	 * before configuring HSIC without a separate PHY reset pulse.
-+	 */
-+	val = readl(drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
-+	val &= ~EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0);
-+
-+	val = readl(drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
-+	val &= ~(EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_MASK |
-+		 EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_MASK |
-+		 EXYNOS_7420_HSICPHYCTRL1_SIDDQ |
-+		 EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP |
-+		 EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND |
-+		 EXYNOS_7420_HSICPHYCTRL1_PHYSWRST);
-+	val |= EXYNOS_7420_HSICPHYCTRL1_REFCLKSEL_DEFAULT |
-+	       EXYNOS_7420_HSICPHYCTRL1_REFCLKDIV_12;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1);
-+
-+	val = readl(drv->reg_phy + EXYNOS_7420_HOSTEHCICTRL);
-+	val |= EXYNOS_7420_HOSTEHCICTRL_ENAINCRXALIGN |
-+	       EXYNOS_7420_HOSTEHCICTRL_ENAINCR4 |
-+	       EXYNOS_7420_HOSTEHCICTRL_ENAINCR8 |
-+	       EXYNOS_7420_HOSTEHCICTRL_ENAINCR16;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HOSTEHCICTRL);
-+
-+	val = readl(drv->reg_phy + EXYNOS_7420_HSICPHYTUNE1);
-+	val &= ~(EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_MASK |
-+		 EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_MASK |
-+		 EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_MASK);
-+	val |= EXYNOS_7420_HSICPHYTUNE1_TXSRTUNE_DEFAULT |
-+	       EXYNOS_7420_HSICPHYTUNE1_TXPRDTUNE_DEFAULT |
-+	       EXYNOS_7420_HSICPHYTUNE1_TXRPUTUNE_DEFAULT;
-+	writel(val, drv->reg_phy + EXYNOS_7420_HSICPHYTUNE1);
-+
-+	fsleep(50);
-+
-+	return 0;
-+}
-+
-+static int exynos7420_hsic_power_off(struct samsung_usb2_phy_instance *inst)
-+{
-+	struct samsung_usb2_phy_driver *drv = inst->drv;
-+	void __iomem *host = drv->reg_phy + EXYNOS_7420_HOSTPHYCTRL0;
-+	void __iomem *hsic = drv->reg_phy + EXYNOS_7420_HSICPHYCTRL1;
-+	u32 host_ctrl = readl(host);
-+	u32 hsic_ctrl = readl(hsic);
-+	int ret;
-+
-+	writel(host_ctrl | EXYNOS_7420_HOSTPHYCTRL0_PHYSWRSTALL, host);
-+	writel(hsic_ctrl | EXYNOS_7420_HSICPHYCTRL1_SIDDQ |
-+	       EXYNOS_7420_HSICPHYCTRL1_FORCESLEEP |
-+	       EXYNOS_7420_HSICPHYCTRL1_FORCESUSPEND, hsic);
-+
-+	ret = regmap_clear_bits(drv->reg_pmu, EXYNOS_7420_USB_ISOL_HSIC_OFFSET,
-+				EXYNOS_7420_USB_ISOL_HSIC_ENABLE);
-+	if (ret) {
-+		/* The PHY core retains the power reference on error. */
-+		writel(host_ctrl, host);
-+		writel(hsic_ctrl, hsic);
-+		fsleep(50);
-+	}
-+
-+	return ret;
-+}
-+
-+/* Set the HSIC PLL rate before programming its 48 MHz divider. */
-+static const struct samsung_usb2_phy_clk exynos7420_hsic_clks[] = {
-+	{ "ahb" },
-+	{ "ahb2axi" },
-+	{ "axius" },
-+	{ "hsic", 480 * MHZ },
-+	{ "usbhost", 48 * MHZ },
-+	{ "free", 60 * MHZ },
-+	{ "hsic_phy", 60 * MHZ },
-+};
-+
-+static const struct samsung_usb2_common_phy exynos7420_phys[] = {
-+	{
-+		.label		= "hsic",
-+		.id		= 0,
-+		.power_on	= exynos7420_hsic_power_on,
-+		.power_off	= exynos7420_hsic_power_off,
-+	},
-+};
-+
-+const struct samsung_usb2_phy_config exynos7420_usb2_phy_config = {
-+	.no_vbus		= true,
-+	.extra_clks		= exynos7420_hsic_clks,
-+	.num_extra_clks		= ARRAY_SIZE(exynos7420_hsic_clks),
-+	.ref_rate		= 12 * MHZ,
-+	.num_phys		= ARRAY_SIZE(exynos7420_phys),
-+	.phys			= exynos7420_phys,
-+};
-diff --git a/drivers/phy/samsung/phy-samsung-usb2.c b/drivers/phy/samsung/phy-samsung-usb2.c
-index 014b982..36f7db6 100644
---- a/drivers/phy/samsung/phy-samsung-usb2.c
-+++ b/drivers/phy/samsung/phy-samsung-usb2.c
-@@ -169,6 +169,12 @@ static const struct of_device_id samsung_usb2_phy_of_match[] = {
- 		.data = &exynos5420_usb2_phy_config,
- 	},
- #endif
-+#ifdef CONFIG_PHY_EXYNOS7420_USB2
-+	{
-+		.compatible = "samsung,exynos7420-usb2-phy",
-+		.data = &exynos7420_usb2_phy_config,
-+	},
-+#endif
- #ifdef CONFIG_PHY_S5PV210_USB2
- 	{
- 		.compatible = "samsung,s5pv210-usb2-phy",
-diff --git a/drivers/phy/samsung/phy-samsung-usb2.h b/drivers/phy/samsung/phy-samsung-usb2.h
-index 2462bf3..7fb5613 100644
---- a/drivers/phy/samsung/phy-samsung-usb2.h
-+++ b/drivers/phy/samsung/phy-samsung-usb2.h
-@@ -77,5 +77,6 @@ extern const struct samsung_usb2_phy_config exynos4210_usb2_phy_config;
- extern const struct samsung_usb2_phy_config exynos4x12_usb2_phy_config;
- extern const struct samsung_usb2_phy_config exynos5250_usb2_phy_config;
- extern const struct samsung_usb2_phy_config exynos5420_usb2_phy_config;
-+extern const struct samsung_usb2_phy_config exynos7420_usb2_phy_config;
- extern const struct samsung_usb2_phy_config s5pv210_usb2_phy_config;
- #endif
-
--- 
-2.56.1
-
+> 
+> I'd appreciate your thoughts on this approach.
+> 
+> 
+> 在 2026/12/18 22:10, Neil Armstrong 写道:
+>> [ EXTERNAL EMAIL ]
+>>
+>> Hi,
+>>
+>> On 12/18/26 13:41, Ao Xu wrote:
+>>> Sorry, please ignore this patch series. The subsequent RDMA and VPU pipeline refactoring will be combined into a single patch series.
+>>
+>> I did a quick review, and why the current RDMA code is completely ignored.
+>>
+>> Please take in account the current RDAM code using channel1 to write the OSD
+>> afbc on on G12s with the Mali AFBC IP block.
+>>
+>> So if you introduce an extended RDMA support, which is great, also move the
+>> current use to use the new RDMA implementation.
+>>
+>> Neil
+>>
+>>>
+>>> 在 2026/12/18 16:09, Ao Xu via B4 Relay 写道:
+>>>> [ EXTERNAL EMAIL ]
+>>>>
+>>>> Hi all,
+>>>>
+>>>> This series adds RDMA (Register DMA) channel management support for the
+>>>> Amlogic Meson VPU driver, along with the necessary device tree bindings
+>>>> and DTS updates.
+>>>>
+>>>> The Amlogic VPU embeds a Register DMA engine that can replay register
+>>>> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion interrupt
+>>>> is a separate GIC SPI (SPI 89) in addition to the existing VENC VSYNC
+>>>> interrupt (SPI 3). The current binding restricts the VPU node to a single
+>>>> interrupt, and the driver has no infrastructure to manage RDMA channels.
+>>>>
+>>>> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+>>>> ---
+>>>> Ao Xu (5):
+>>>>        dt-bindings: display: meson-vpu: allow RDMA interrupt
+>>>>        drm/meson: Add RDMA channel management
+>>>>        drm/meson: Add RDMA register buffer management
+>>>>        drm/meson: Add RDMA channel hardware configuration
+>>>>        arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+>>>>
+>>>>   .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+>>>>   arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+>>>>   arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+>>>>   drivers/gpu/drm/meson/meson_drv.h                  |   2 +
+>>>>   drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++++++
+>>>>   drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+>>>>   6 files changed, 652 insertions(+), 4 deletions(-)
+>>>> ---
+>>>> base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+>>>> change-id: 20261218-meson-rdma-f12131ce35b1
+>>>>
+>>>> Best regards,
+>>>> -- 
+>>>> Ao Xu <ao.xu@amlogic.com>
+>>>>
+>>>>
+>>
 
 
