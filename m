@@ -2,63 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06F766086CFF
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:18:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50820607A8FB
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:20:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LT1qB0qy;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bVz4njVg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Xl1GiHnj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ompiaU6u
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
 	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nubeu/TSS2C8uVXlit8Fc2dg6QEKCmtZaxVhYuP70mY=; b=LT1qB0qyCtbSV9
-	MsMX3vfQ1tbk5d0qECDcI4nAZPb7KEQxG2frtup8/ijkiyn7Ijqx1F4KTqp1yFlfsK25BhzYC2U8t
-	SiPwCCcV9IVc1vvlwsCINCe8ua785xeUh7diWaElZxrGMelOkonrRZV/WGzCY5/hBSPDhUtWEArbA
-	YrEa6fCQcm5r8GoHUF8XAuFqN+GzRmRPYTEJBz7YQabzt0xVvS7oppIPRdIwQ7hGGI6/0i8z+CzB0
-	Vho/V8w4nRdm1ycSISNMo2FsopG1ZNc2TSOSwoDP8qeCaPz/5xRzNA4he8tEr+HAc61imhYPZoL7W
-	tT1Fes+uflPFr7L7Ye0Q==;
+	List-Owner; bh=+ghOTFGdiXIvuRnWM8X8VOwFA6cLwul5h4anpjdpxos=; b=Xl1GiHnjnk8cE0
+	MPXEO1/C9AeRC1sXBJUeg9+cKq+7R4E9FdY9SXGy2WQlUsjWC+qIpr+gWkxDTKYYbW2cCPCmsMIJk
+	nUT2BtjuPcFI3kv+4ZhhHg/VLC7gM2xzEyHutilbggDahTQsG27pIhEEQNJ4RgoNQGx1erPFqrgKR
+	/Ttrla4CfK5+RTQe1UBTAZE5pgieqIcnuYVzhIFTEqmjmEXExfwzVu9farNV8qCu8W3RZwk4nKLlB
+	vsPf5C2l+44nARDz8/tze4AUFKdJKGT4PE8mi9Am269Rsx4wD8CM1nHi8EPg3ylaEC9zpsZLc+r89
+	soJ8YQMlECOs1v0OCI0g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh1S-00000008fGR-3fUv;
-	Mon, 21 Dec 2026 17:18:06 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfh3j-00000008fv2-0HyQ;
+	Mon, 21 Dec 2026 17:20:27 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfh1R-00000008fFy-2MCL;
-	Mon, 21 Dec 2026 17:18:05 +0000
+	id 1xfh3g-00000008fto-49iA
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:20:25 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DB96262252;
-	Mon, 21 Dec 2026 17:18:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48E391F000D9;
-	Mon, 21 Dec 2026 17:18:03 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7C67F42B7C;
+	Mon, 21 Dec 2026 17:20:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 052F31F000DA;
+	Mon, 21 Dec 2026 17:20:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873484;
-	bh=nubeu/TSS2C8uVXlit8Fc2dg6QEKCmtZaxVhYuP70mY=;
+	s=k20260515; t=1797873624;
+	bh=+ghOTFGdiXIvuRnWM8X8VOwFA6cLwul5h4anpjdpxos=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=bVz4njVg0TAY3sjuZLBDt8tqy/lqt6O+qWKeNSpKD7X9qBlDovGDdnJLMNkZI9CxY
-	 LPewBR66ZOsD7mWZqk9V2eIkMSNYy3meJvGr6Dazuq17rhe2XH/bOya9zSFki3svCR
-	 kBwMgGANNcniQs4KjMGy56REvAsCbUkOuMiAclKCZhgIcOTLUrDEYXMOazlRAOryQ2
-	 O0zY8FGWxPEsJXGykN5PzUiLb0hCbtv2mgj856esFb7tWrTyj31TkG7hJDT5TKMTE/
-	 3J6J3kh1XXOwsQUrFMguyNo58B7zSUxmtNuY7rxBwT5RzzrUoGqsWf9mEzjTeRlz1X
-	 FCdHogApxA/gA==
+	b=ompiaU6urrny/BudHLeSBIwKQXJ6AYOTJmDY7hrgnI8pmE9p3wkgjdWFnIpuFKMta
+	 51KFoT3iWvibZ1409kW7sCeHs8TTOujxvXozLhHQ443+CazsN/ev5QP1CKHE6GGZZz
+	 wOf3GrkKRzxODwj197Djkov+jL2Ucw3Nqv639DuIRUfq8pd1H72j20HVRckFXWGG7Q
+	 C6xu+A0mSpOjGBqER1Le7jRQVOnGIZqCJxoaG5pTxz60Mn8vItKNr7OYCWAz2Hi1cY
+	 7bs3fMEc7lXX9TZ2aw905/oMYuh//Mj/UyuBH0JgIU+Vw8+8kEolPVLbd0hmnFeKfo
+	 o9GxGicWVE80Q==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: ZhaoJinming <zhaojinming@uniontech.com>,
-	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+Cc: Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	marcel@holtmann.org,
-	johan.hedberg@gmail.com,
-	luiz.dentz@gmail.com,
-	matthias.bgg@gmail.com,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] Bluetooth: btmtksdio: fix deadlock in close and reset paths
-Date: Mon, 21 Dec 2026 11:51:09 -0500
-Message-ID: <20261221171316.1184659-154-sashal@kernel.org>
+	corbet@lwn.net,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	tglx@linutronix.de,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH AUTOSEL 7.3] irqchip/gic-v3: Add Altera SoCFPGA Agilex5 GIC600 DMA32 erratum workaround
+Date: Mon, 21 Dec 2026 11:52:26 -0500
+Message-ID: <20261221171316.1184659-231-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -82,306 +83,477 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: ZhaoJinming <zhaojinming@uniontech.com>
+From: Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>
 
-[ Upstream commit 533d6d13d60509a260d86b7b1808bed19bec637b ]
+[ Upstream commit 0c65a1331928d0207c385f03fb5eba0cfecce0e6 ]
 
-btmtksdio_close() and btmtksdio_reset() call cancel_work_sync() on
-bdev->txrx_work while holding the sdio host lock, which is also acquired
-by btmtksdio_txrx_work().  If txrx_work is queued when close/reset runs,
-a worker thread may start it after the host lock is taken and block in
-sdio_claim_host(), while cancel_work_sync() waits for the work to
-finish.  The host lock is only released after cancel_work_sync()
-returns, so both sides wait forever, deadlocking close/reset.
+Agilex5 integrates GIC600 with an ACE-lite interface limited to a 32-bit
+address bus, so the ITS can only access the first 4 GB of physical address
+space. Register intel,socfpga-agilex5 on the existing
+dma_32bit_impaired_platforms list so ITS allocations use GFP_DMA32.
 
-Fix this by releasing the sdio host lock before calling
-cancel_work_sync(), then re-acquiring it afterwards.
+The workaround is guarded by ALTERA_ERRATUM_AGILEX5_2_1_23, which is
+selected by ARCH_INTEL_SOCFPGA as all Agilex5 devices are affected.
 
-In btmtksdio_close() the interrupt is already disabled by
-sdio_release_irq(), which also unregisters the IRQ handler, so no new
-work can be scheduled and cancel_work_sync() fully quiesces txrx_work.
+This limitation is documented as Agilex 5 ES Device Errata 2.1.23 (825514).
 
-btmtksdio_reset() must additionally unregister the IRQ handler before
-dropping the host lock: btmtksdio_txrx_work() unconditionally re-enables
-the device interrupt (C_INT_EN_SET) when the handler is still registered,
-so an in-flight worker would re-enable interrupts and be rescheduled
-while the device is being reset, defeating the cancellation.  The IRQ is
-re-claimed by btmtksdio_open() when the HCI device is re-opened after
-the reset.
-
-This mirrors the pattern already used by btmtksdio_flush(), which
-cancels the work without holding the host lock.
-
-Signed-off-by: ZhaoJinming <zhaojinming@uniontech.com>
-Signed-off-by: Luiz Augusto von Dentz <luiz.von.dentz@intel.com>
+Signed-off-by: Adrian Ng Ho Yin <adrian.ho.yin.ng@altera.com>
+Signed-off-by: Thomas Gleixner <tglx@kernel.org>
+Reviewed-by: Marc Zyngier <maz@kernel.org>
+Link: https://docs.altera.com/r/docs/825514/current/agilex-5-es-device-errata-and-user-guidelines/hps-gicv3-its-and-lpi-unable-to-access-physical-memory-larger-than-32-bits-causing-msi-x-interrupt-failure
+Link: https://lore.kernel.org/linux-arm-kernel/372f059069a5551ea1096015f855cc306dbd7cd4.1747368554.git.adrianhoyin.ng@altera.com/ # v1
+Link: https://lore.kernel.org/linux-arm-kernel/6a44509ca0edaabc17e59d2e27fef1c782183456.1751618484.git.adrianhoyin.ng@altera.com/ # v2
+Link: https://lore.kernel.org/linux-arm-kernel/20260622024945.21354-1-muhammad.nazim.amirul.nazle.asmade@altera.com/ # v3 (untagged)
+Link: https://lore.kernel.org/all/20260904091114.2259616-1-adrian.ho.yin.ng@altera.com/ #v4
+Link: https://patch.msgid.link/fc927e43892b86200e157fa303b0d1dd344caffd.1788751033.git.adrian.ho.yin.ng@altera.com
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-## Backport analysis: "Bluetooth: btmtksdio: fix deadlock in close and
-reset paths"
+This commit should be backported to the checked-out tree, Linux 7.3.6.
+Agilex5 is already supported here, and its GIC-600 ITS can only reach
+the first 4 GB of physical memory. Without this workaround, MSI-X stops
+working once RAM extends above that limit.
 
-The upstream commit is 533d6d13d6050 (in mainline, first seen in
-next-20261015). The local tree is **v7.3.6**.
+## Phase 1: Commit message forensics
 
-### Phase 1: Commit message forensics
-- **1.1** Subsystem is `Bluetooth: btmtksdio:`. The verb is "fix". It
-  claims to fix an ABBA-style deadlock between `cancel_work_sync()` and
-  `sdio_claim_host()` in close and reset.
-- **1.2** Tags:
-  - Signed-off-by from ZhaoJinming (author) and Luiz Augusto von Dentz
-    (Bluetooth maintainer, who applied it).
-  - No Fixes:, Reported-by:, Tested-by: or Reviewed-by:. No Link:
-    either, though lore has the thread.
-- **1.3** The bug: close and reset take the SDIO host, then
-  `cancel_work_sync(&txrx_work)`. `txrx_work` also calls
-  `sdio_claim_host()`. If the worker has started and is waiting for the
-  host, `cancel_work_sync()` waits for the worker, and the worker waits
-  for a host that is only released after `cancel_work_sync()` returns.
-  Both block forever. The reset variant also has to drop the IRQ
-  handler, because the worker re-enables `C_INT_EN_SET` while the
-  handler is registered.
-- **1.4** This is an explicit deadlock fix, not a hidden one.
+**Step 1.1.** Record: [irqchip/gic-v3] [Add] Altera SoCFPGA Agilex5
+GIC-600 DMA32 erratum workaround. The verb is “Add”, and the object is a
+hardware workaround for an existing ITS limitation.
 
-Record: Bluetooth / btmtksdio, "fix". The symptom is a permanent hang in
-HCI close (hciconfig down, rfkill, suspend, rmmod) or in the command-
-timeout reset path.
+**Step 1.2.** Tags in the committed patch:
 
-### Phase 2: Diff analysis
-- **2.1** One file, `drivers/bluetooth/btmtksdio.c`, +22/−0. It touches
-  `btmtksdio_close()` and `btmtksdio_reset()` and is a surgical single-
-  file change.
-- **2.2**
-  - In close, `sdio_release_host()` is added before `cancel_work_sync()`
-    and `sdio_claim_host()` after it. The IRQ has already been released
-    at that point.
-  - In reset, the patch adds `sdio_release_irq()` and then
-    `sdio_release_host()` before `cancel_work_sync()`, and
-    `sdio_claim_host()` after it.
-- **2.3** Category: deadlock / lock ordering. The work item waits on the
-  host lock while the lock holder waits on the work item.
-- **2.4** The fix is obviously correct.
-  - It copies `btmtksdio_flush()`, which already calls
-    `cancel_work_sync()` without holding the host.
-  - The extra `sdio_release_irq()` in reset is safe when close later
-    runs it again. I checked `drivers/mmc/core/sdio_irq.c:342`: the
-    handler teardown is guarded by `if (func->irq_handler)`, so the
-    second call only rewrites the IENx register.
-  - `sdio_card_irq_put()` has `WARN_ON(!host->claimed)`. The patch calls
-    `sdio_release_irq()` while still holding the host, so that is
-    satisfied.
-  - After the reset, `hci_reset_dev()` injects a hardware error event.
-    That runs `hci_error_reset()`, which calls `hci_dev_do_close()` and
-    then `hci_dev_do_open()`, and `btmtksdio_open()` calls
-    `sdio_claim_irq()` again. So the IRQ is restored.
-  - Regression risk is low. Between the reset and the reopen there is a
-    short window with no RX interrupt, but the device is being reset at
-    that point anyway.
+- Signed-off-by: Adrian Ng Ho Yin \<adrian.ho.yin.ng@altera.com\>
+  (author, Altera)
+- Signed-off-by: Thomas Gleixner \<tglx@kernel.org\> (IRQ maintainer)
+- Reviewed-by: Marc Zyngier \<maz@kernel.org\> (GIC maintainer)
+- Link: Altera doc 825514, Agilex 5 ES errata 2.1.23, “HPS GICv3 ITS and
+  LPI unable to access physical memory larger than 32 bits causing MSI-X
+  interrupt failure”
+- Link: lore v1, v2, v3 (untagged), v4, and the applied v5 message id
 
-### Phase 3: Git history
-- **3.1** Blame:
-  - `cancel_work_sync()` in close comes from 26270bc189ea4 ("move
-    interrupt service to work"), which landed in the 5.17 merge window.
-  - `cancel_work_sync()` in reset comes from 8fafe702253d50 (2022),
-    which landed in the 5.19 merge window.
-  - Both are in this tree, so the bug has been there for years.
-- **3.2** There is no Fixes: tag. By blame, the bug's origin is
-  26270bc189ea4 for close and 8fafe702253d50 for reset, and both are
-  present.
-- **3.3** Recent file history in this tree already includes several
-  neighbouring btmtksdio fixes:
-  - a257407e2bbbb, infinite loop in `txrx_work`
-  - b0c0b37940115
-  - 155e3003d1e61
-  - fa0ad2d277c7a
-  - 8879e3e0a84a8
-  - 7b60ee5f46f2e
-  - 5ded5ed32847c and bdcbed92b7b37, the backports of 8c947cd1c27d6 and
-    a2bb734c36876, which come after 533d6d13 in mainline
+No Fixes:, Reported-by:, Tested-by:, Acked-by:, or Cc: stable. That
+absence is expected for this review and is not a negative signal. Sasha
+Levin’s sign-off is pipeline metadata and is ignored.
 
-  The patch is standalone, not part of a series.
-- **3.4** The author sends occasional fixes to many subsystems
-  (hci_serdev UAF, virtio_bt, stmmac and others). They are not the
-  maintainer, but the maintainer applied it.
-- **3.5** No dependencies. It uses only existing SDIO APIs.
+**Step 1.3.** Record: Agilex5’s GIC-600 ACE-lite port is a 32-bit
+address bus, so the ITS cannot DMA above 4 GB. The fix registers
+`intel,socfpga-agilex5` on the existing `dma_32bit_impaired_platforms`
+list so ITS allocations use `GFP_DMA32`. The Kconfig symbol
+`ALTERA_ERRATUM_AGILEX5_2_1_23` is selected by `ARCH_INTEL_SOCFPGA`
+because every Agilex5 device is affected. The published symptom is MSI-X
+interrupt failure. No kernel version range is named in the message.
 
-### Phase 4: Mailing list
-- **4.1** `b4 dig -a` found two versions:
-  - v1, 2026-08-06. Luiz replied that "Sashiko found a problem". v1 only
-    dropped the host lock in reset.
-  - v2, 2026-08-10. It adds `sdio_release_irq()` in reset so an in-
-    flight worker cannot re-enable interrupts. The applied commit is v2,
-    and patchwork-bot confirmed it was applied to bluetooth-next
-    (fca8fe614904).
-- **4.2** Recipients were Marcel Holtmann, Luiz von Dentz, linux-
-  bluetooth, the MediaTek maintainers, linux-mediatek, linux-arm-kernel
-  and LKML.
-- **4.3** There is no external bug report. The fix comes from code
-  analysis.
-- **4.4** Standalone single patch. The v2 CI run passed checkpatch, the
-  32- and 64-bit builds, sparse and the incremental build.
-- **4.5** The lore search for stable discussion timed out, so this is
-  UNVERIFIED.
+**Step 1.4.** Record: This is a hardware erratum workaround, not a
+disguised cleanup. v2 review text from Marc Zyngier calls the 32-bit
+ACE-lite limit a bug that needs an erratum number.
 
-### Phase 5: Semantic analysis
-- **5.1** Affected functions: `btmtksdio_close()` and
-  `btmtksdio_reset()`.
-- **5.2** Callers:
-  - `close` is called from `hci_dev_close_sync()`
-    (`net/bluetooth/hci_sync.c:5734`) and from `btmtksdio_remove()`.
-  - `reset` is called from `hci_cmd_timeout()` (`hci_core.c:1441`, a
-    delayed work on `hdev->workqueue`) and from the root-only sysfs
-    `reset_store` (`hci_sysfs.c:114`).
-- **5.3** `txrx_work` runs on system_wq via `schedule_work()`. It does
-  `pm_runtime_get_sync()` and then `sdio_claim_host()`. `mmc_claim_host`
-  is only re-entrant for the task that already holds it, so a worker
-  thread blocks.
-- **5.4** The race is reachable.
-  - `hci_dev_close_sync()` calls `->flush` (which cancels the work) and
-    only later calls `->close`. In between, the device IRQ is still
-    registered and can schedule `txrx_work` again.
-  - In reset, a command timeout is exactly when a late device interrupt
-    tends to arrive and schedule the work.
-  - A deadlock hangs the cmd_timeout worker and the system_wq worker.
-    Any later close then hangs on
-    `cancel_delayed_work_sync(&hdev->cmd_timer)`.
-- **5.5** `btmtksdio_flush()` already uses the correct pattern.
+## Phase 2: Diff analysis
 
-### Phase 6: Local tree
-- **6.1** The local code is identical to the patch's preimage (I read
-  lines 767–792 and 1300–1351).
-- **6.2** `git apply --check` of 533d6d13 succeeds. Hunk 2 applies at an
-  offset of −3 lines.
-- **6.3** No earlier or alternative fix for this is present.
+**Step 2.1.** Record:
 
-### Phase 7: Subsystem
-- **7.1** Bluetooth driver for MediaTek SDIO parts (MT7663, MT7668,
-  MT7921, MT7902). These are used in Chromebooks and ARM boards.
-  Criticality is PERIPHERAL to IMPORTANT.
-- **7.2** The driver is actively maintained, with many recent fixes
-  already taken into 7.3.y.
+| File | Change |
+|---|---|
+| `Documentation/arch/arm64/silicon-errata.rst` | +3 (registry row) |
+| `arch/arm64/Kconfig` | +9 (hidden bool) |
+| `arch/arm64/Kconfig.platforms` | +1 (`select`) |
+| `drivers/irqchip/irq-gic-v3-its.c` | +3 (compatible string) |
 
-### Phase 8: Impact and risk
-- **8.1** Driver-specific: users of MediaTek SDIO Bluetooth.
-- **8.2** Triggers are close or power-off racing with RX/TX activity,
-  and the command-timeout reset path on MT7921 with a reset GPIO. The
-  race window is real. Unprivileged users cannot trigger it directly.
-- **8.3** Failure mode is a permanent deadlock with hung tasks;
-  Bluetooth becomes unusable, and suspend/shutdown/rmmod may hang.
-  Severity HIGH to CRITICAL.
-- **8.4** Benefit is medium-high and risk is low (22 lines, mirrors an
-  existing pattern, reviewed through two versions, maintainer-applied).
+About 16 insertions, no deletions. Functions touched: none new. The only
+code change is the `dma_32bit_impaired_platforms[]` table consumed by
+existing `its_enable_dma32()`. Scope: single-purpose quirk across the
+errata registry, arm64 Kconfig, and the ITS driver.
 
-### Phase 9: Synthesis
-- **For:** real deadlock, verified by reading the code; the bug is years
-  old and present in this tree; the fix is small and copies an existing
-  pattern; the v1 issue was fixed in v2 and the maintainer applied it;
-  applies cleanly here; sibling btmtksdio fixes are already in 7.3.y.
-- **Against:** no reproducer or user report; driver-specific.
-- **Unresolved:** whether there was any stable-list discussion, because
-  the lore search timed out.
+**Step 2.2.** Record:
 
-Stable rules checklist:
-1. Obviously correct: PASS.
-2. Fixes a real bug: PASS (deadlock).
-3. Important issue: PASS (hang).
-4. Small and contained: PASS (+22 lines, one file).
-5. No new features or APIs: PASS.
-6. Applies to this tree: PASS (clean apply with a −3 line offset).
+- `irq-gic-v3-its.c`: before, the DMA32 platform list contains Renesas
+  R-Car Gen4 and Rockchip RK3566/RK3568. After,
+  `CONFIG_ALTERA_ERRATUM_AGILEX5_2_1_23` also inserts `"intel,socfpga-
+  agilex5"`. Affected path is ITS probe, not an error path.
+- `Kconfig`: new hidden `ALTERA_ERRATUM_AGILEX5_2_1_23`, placed with the
+  other GIC errata, immediately before `RENESAS_ERRATUM_GEN4GICITS1`.
+- `Kconfig.platforms`: `ARCH_INTEL_SOCFPGA` selects that symbol.
+- `silicon-errata.rst`: documents implementor Altera, component SoCFPGA
+  Agilex5, erratum 2.1.23.
 
-No exception category applies; it is a plain bug fix.
+**Step 2.3.** Record: [hardware workaround]. `its_enable_dma32()`
+already ORs `GFP_DMA32` into `gfp_flags_quirk` when
+`of_machine_compatible_match()` hits the list. `its_alloc_pages_node()`
+allocates with `gfp | gfp_flags_quirk`, so ITS tables stay in the first
+4 GB. The GIC-600 IIDR match (`0x0201743b`, mask `0xffffffff`) is the
+existing “Broken GIC600 integration limited to 32bit PA” quirk entry;
+this patch only adds the platform string.
 
-### Verification
-- [Phase 1] Read the full message of 533d6d13d6050 with `git show`. Only
-  SoB tags; maintainer Luiz von Dentz applied it.
-- [Phase 2] Diff is +22/−0 in `btmtksdio_close()` and
-  `btmtksdio_reset()`. `drivers/mmc/core/sdio_irq.c:342-373` confirms a
-  second `sdio_release_irq()` is safe and that `sdio_card_irq_put()`
-  requires the host to be claimed.
-- [Phase 3] `git blame`: close's `cancel_work_sync()` comes from
-  26270bc189ea4 (5.17 merge window), reset's from 8fafe702253d50 (5.19
-  merge window); both are in v7.3.6.
-- [Phase 3] `git log 533d6d13..origin/master --grep=533d6d13` found no
-  follow-up fixes.
-- [Phase 3] The local file history shows the later mainline commits
-  8c947cd1c27d6 and a2bb734c36876 already backported, as 5ded5ed32847c
-  and bdcbed92b7b37.
-- [Phase 4] `b4 dig -a` found v1 (2026-08-06) and v2 (2026-08-10).
-- [Phase 4] The thread mbox shows Luiz pointing to a Sashiko finding on
-  v1, a CI pass on v2, and patchwork-bot confirming v2 was applied to
-  bluetooth-next.
-- [Phase 5] Confirmed `hdev->reset` is called from `hci_cmd_timeout`
-  (`hci_core.c:1441`) and sysfs (`hci_sysfs.c:114`), and that `->flush`
-  runs before `->close` in `hci_sync.c`.
-- [Phase 5] Confirmed `__hci_reset_dev` injects a hardware error event,
-  which queues `error_reset` and leads to close followed by open, so the
-  IRQ is claimed again.
-- [Phase 6] `git describe` gives v7.3.6. `git apply --check` succeeds,
-  with hunk 2 at offset −3.
-- UNVERIFIED: whether stable@ discussed this fix (the lei query timed
-  out).
-- UNVERIFIED: whether anyone has actually hit the deadlock. The fix is
-  based on code analysis and no reporter is listed.
+**Step 2.4.** Record: The fix is the extension the July 2026 refactor
+was written for: new platforms are added as compatible strings, with no
+new quirk function. It is minimal. On any machine whose root compatible
+is not `intel,socfpga-agilex5`, `its_enable_dma32()` returns false and
+behavior is unchanged. On Agilex5, allocations are constrained to
+`ZONE_DMA32`, which is the same tradeoff already used for RK356x and
+R-Car Gen4 in this tree. The documentation cell is flush against the
+column width (29 characters, no padding space). That is cosmetic.
 
-The commit fixes a real deadlock in this tree's close and reset paths
-with a small change that follows an existing pattern, was reviewed
-through two versions, and applies cleanly here.
+## Phase 3: Git history
+
+**Step 3.1.** Record: `git blame` on `dma_32bit_impaired_platforms[]`
+shows `ee83126141801` (Marek Vasut, 2026-07-07) created the shared list
+and `a8818827486cd` added the Renesas strings the same day.
+`gfp_flags_quirk` and `its_enable_dma32()` come from `2d81e1bb625238`
+(Dmitry Osipenko, 2025-02-17, Rockchip erratum 3568002). Agilex5 DT
+support was added in `2d599bc43813c` (2023-08-01). All three are
+ancestors of HEAD. The missing piece is the Agilex5 string; the bug is
+the un-worked-around integration, present for as long as this tree has
+booted Agilex5 with more than 4 GB.
+
+**Step 3.2.** Record: No Fixes: tag. Not applicable. The mechanism it
+extends is the Rockchip quirk plus the July 2026 refactor, both in this
+tree (`git merge-base --is-ancestor` exit status 0).
+
+**Step 3.3.** Record: Recent ITS history in this tree includes the
+refactor `ee83126141801` (“new entries can be added purely as new
+compatible strings”) and the Renesas user of that list `a8818827486cd`.
+v5’s changelog says it was rebased onto that shared list. This commit is
+a single patch, not patch X/Y.
+
+**Step 3.4.** Record: Author is an Altera engineer, not the IRQ
+maintainer. The GIC maintainer reviewed v5, and the IRQ maintainer
+signed the commit. `git log --author` was not needed beyond that; the
+review trail is in the v2–v5 threads.
+
+**Step 3.5.** Record: The patch assumes
+`dma_32bit_impaired_platforms[]`, `its_enable_dma32()`,
+`of_machine_compatible_match()`, and the GIC-600 IIDR quirk entry. All
+of those exist in this checkout. It applies on its own once those are
+present. They are present. v2’s separate `its_enable_agilex5()` was
+replaced by this list entry and is not a prerequisite.
+
+## Phase 4: Mailing list
+
+`b4 dig -c` cannot be used: this commit is not in the checkout, so there
+is no local SHA. The message ids in the commit message were fetched with
+`b4 mbox`.
+
+**Step 4.1.** Record:
+
+- v2 (2025-07-04): Marc Zyngier: this is a bug and should reuse the
+  existing workaround rather than a new function. He also asked for an
+  erratum number. v2 still had a separate quirk and a wrong `#ifdef`
+  (missing `CONFIG_`).
+- v3 (2026-06-22, untagged, and it said “40 bits”): Marc rejected the
+  process and pointed at Marek Vasut’s in-flight Renesas series. The
+  author agreed to resubmit after that landed.
+- v4 (2026-09-04): rebased onto `dma_32bit_impaired_platforms`. Marc
+  asked to rename the symbol to `ALTERA_ERRATUM_AGILEX5_2_1_23`, move it
+  next to the other GIC errata, and `select` it from
+  `ARCH_INTEL_SOCFPGA`.
+- v5 (2026-09-07, msgid `fc927e43892b86200e157fa303b0d1dd344caffd.178875
+  1033.git.adrian.ho.yin.ng@altera.com`): those three comments are
+  implemented. Marc replied `Reviewed-by: Marc Zyngier <maz@kernel.org>`
+  the same day. The committed diff matches v5.
+
+No NAK of the v5 code. No reviewer asked for Cc: stable. Applied v5 is
+the latest revision on the thread.
+
+**Step 4.2.** Record: v5 was sent to `maz@kernel.org`,
+`tglx@kernel.org`, `linux-arm-kernel`, and `linux-kernel`. Both the GIC
+maintainer and the IRQ maintainer were on it. Marc reviewed it; Thomas
+Gleixner’s sign-off is on the committed patch.
+
+**Step 4.3.** Record: The bug report is the vendor erratum, not a syzbot
+or bugzilla report. The linked title states MSI-X failure when physical
+addresses need more than 32 bits. The HTML errata page was not fetched.
+Severity is taken from that title plus the v2/v5 commit text, which
+agree on a 32-bit ACE-lite limit (v3’s “40 bits” wording was abandoned).
+
+**Step 4.4.** Record: Standalone. v2 was explicitly `1/1`. Later
+versions are a single patch. The Renesas refactor it depends on is
+already in this tree.
+
+**Step 4.5.** Record: A lore HTML search for the stable list was blocked
+(bot check / 404). No stable discussion was retrieved. The patch does
+not nominate itself for stable. That does not change the technical case.
+
+## Phase 5: Code semantics
+
+**Step 5.1.** Record: No function is added or edited. The modified site
+is the data table `dma_32bit_impaired_platforms[]`, read only by
+`its_enable_dma32()`.
+
+**Step 5.2.** Record: `its_enable_dma32` is the `.init` of the existing
+quirk “ITS: Broken GIC600 integration limited to 32bit PA” (`iidr =
+0x0201743b`). `its_enable_quirks()` calls `gic_enable_quirks()` during
+`its_probe_one()`. `its_probe_one()` is called from `its_of_probe()` and
+from the ACPI MADT parser. `its_init()` calls `its_of_probe()` when the
+GIC node is an OF node. On Agilex5 that is boot-time ITS probe.
+`socfpga_agilex5.dtsi` has `arm,gic-v3` plus an `arm,gic-v3-its` `msi-
+controller` node.
+
+**Step 5.3.** Record: `its_enable_dma32()` calls
+`of_machine_compatible_match()` and then sets `gfp_flags_quirk |=
+GFP_DMA32`. `its_alloc_pages_node()` passes that into
+`alloc_pages_node()`. `ZONE_DMA32` is `default y if ARM64`
+(`mm/Kconfig`), and `GFP_DMA32` is `__GFP_DMA32`
+(`include/linux/gfp_types.h`), documented as requiring a 32-bit address.
+Every `its_alloc_pages` / `its_alloc_pages_node` site in this file goes
+through that helper.
+
+**Step 5.4.** Record: Call chain is `its_init()` → `its_of_probe()` →
+`its_probe_one()` → `its_enable_quirks()` → `its_enable_dma32()`. It
+runs on every Agilex5 boot that probes the ITS, which the in-tree DT
+does. It is not a userspace-triggered security bug. It is reached on
+every normal boot of this SoC. The reference board DTs leave the memory
+`reg` at `0x80000000` with size 0 for the bootloader to fill, so boards
+with more than 4 GB hit the erratum as soon as the page allocator hands
+the ITS a page above 4 GB.
+
+**Step 5.5.** Record: The same list already carries Renesas `r8a779f0` /
+`r8a779g0` / `r8a779h0` and Rockchip `rk3566` / `rk3568`, behind their
+own Kconfig symbols. Agilex, Agilex7, and Agilex5 root compatibles are
+distinct: `intel,socfpga-agilex`, `intel,socfpga-agilex72`, and
+`intel,socfpga-agilex5`. `of_device_is_compatible()` matches a full
+compatible string, so the other SoCFPGA families do not take the quirk.
+
+## Phase 6: This tree
+
+**Step 6.1.** Record: `git describe HEAD` is `v7.3.6`. Makefile is
+`VERSION = 7`, `PATCHLEVEL = 3`, `SUBLEVEL = 6`. v7.3 is 2026-10-18;
+v7.3.6 is 2026-11-23. The buggy integration is in this tree: Agilex5 DT
+and GIC ITS node since 2023, DMA32 quirk machinery since February 2025,
+shared platform list since July 2026. `ALTERA_ERRATUM_AGILEX5` and
+`intel,socfpga-agilex5` inside `irq-gic-v3-its.c` are absent.
+`arch/arm64/configs/defconfig` sets `CONFIG_ARCH_INTEL_SOCFPGA=y`, so
+the new `select` turns the workaround on for the standard arm64
+defconfig.
+
+**Step 6.2.** Record: Clean apply. Local context matches each hunk: the
+DMA32 list starts with the Renesas ifdef, `NVIDIA_OLYMPUS_1027_ERRATUM`
+is immediately followed by `RENESAS_ERRATUM_GEN4GICITS1`,
+`ARCH_INTEL_SOCFPGA` has no existing `select`, and `silicon-errata.rst`
+has Allwinner then Ampere at the insertion point. v5 was written against
+that post-Renesas list, which this tree already has.
+
+**Step 6.3.** Record: No earlier Agilex5 ITS DMA32 workaround is in this
+tree. The related commits that must already be present
+(`2d81e1bb625238`, `ee83126141801`, `a8818827486cd`) are present.
+
+## Phase 7: Subsystem
+
+**Step 7.1.** Record: irqchip, ARM GICv3 ITS, plus arm64 errata Kconfig.
+Criticality is IMPORTANT for Agilex5 users (interrupt delivery for every
+MSI-X device) and PERIPHERAL for everyone else, because the compatible
+check gates it.
+
+**Step 7.2.** Record: `irq-gic-v3-its.c` is actively fixed in this
+series (leaks, vPE table lifetime, the July 2026 DMA32 refactor). The
+platform Kconfig is mature; Agilex5 support has been in-tree since 2023.
+
+## Phase 8: Impact and risk
+
+**Step 8.1.** Record: Platform-specific. Affected users are Agilex5
+systems whose physical RAM extends past 4 GB. Other machines keep the
+current ITS allocation behavior.
+
+**Step 8.2.** Record: Trigger is ITS probe and later ITS table
+allocation when the page allocator returns a page above 4 GB. That is
+normal on a >4 GB board, not a rare race. An unprivileged user does not
+need to do anything; the failure shows up as MSI-X devices that never
+interrupt.
+
+**Step 8.3.** Record: Failure mode is MSI-X interrupt failure for
+devices behind this ITS (the vendor erratum’s stated effect). Severity
+is HIGH for those boards: PCIe and on-chip DMA devices that use MSI-X do
+not deliver interrupts. It is not described as a panic or memory
+corruption.
+
+**Step 8.4.** Record: Benefit is high for Agilex5 users on this stable
+tree, which already claims to support the SoC and ships its DT. Risk is
+very low: 16 lines, one compatible string, hidden Kconfig selected by
+the platform option, runtime match before any flag change, same
+allocation constraint already shipped for two other GIC-600
+integrations. Benefit outweighs risk.
+
+## Phase 9: Synthesis
+
+**Step 9.1.** For backporting:
+
+- Real, documented SoC integration bug: GIC-600 ITS cannot DMA above 4
+  GB, so MSI-X fails.
+- Agilex5 DT, ITS node, and the shared DMA32 quirk list are all in
+  v7.3.6; the workaround is the missing line.
+- Same pattern as the Rockchip and Renesas quirks already in this tree.
+  Marc Zyngier asked for this shape and Reviewed-by v5. Thomas Gleixner
+  signed the commit.
+- 16 lines, no new API, no new driver, no behavior change except on
+  `intel,socfpga-agilex5`.
+- Hunks match this tree and should apply cleanly.
+- `silicon-errata.rst` is the registry of workarounds that are
+  backported to stable.
+
+Against:
+
+- Only Agilex5 boards with memory above 4 GB are affected.
+- No Cc: stable and no user bug tracker beyond the vendor erratum.
+- v3 temporarily described the limit as 40 bits; v5 and the erratum
+  title both say 32-bit / 4 GB, and v5 is what was committed.
+- Stable-list search could not be completed through the lore HTML
+  endpoint.
+
+Unresolved: the errata PDF body was not opened, and no post-v5 follow-up
+was found because lore HTML search was blocked. The v5 thread itself
+ends at Marc’s Reviewed-by, and the committed diff is that v5 patch.
+
+**Step 9.2.** Stable-rules checklist:
+
+1. Obviously correct and tested? PASS. It reuses a maintainer-suggested
+   mechanism, and the GIC maintainer reviewed the final patch.
+   Independent hardware retest was not found in the thread.
+2. Fixes a real bug that affects users? PASS. Agilex5 is supported in
+   this tree; MSI-X fails when RAM exceeds 4 GB.
+3. Important issue? PASS. Broken MSI-X on a supported SoC is a device-
+   breaking erratum workaround, which stable rules treat as backport
+   material. Severity HIGH for those systems.
+4. Small and contained? PASS. 16 insertions, four files, one string in
+   an existing table.
+5. No new features or APIs? PASS. Hidden Kconfig and one compatible
+   string. No sysfs, ioctl, or module parameter.
+6. Can apply to the local tree? PASS. Prerequisites are in v7.3.6 and
+   the surrounding context matches.
+
+**Step 9.3.** Record: Hardware quirk / workaround for a broken SoC
+interrupt-controller integration. Also a documentation-registry update
+for that workaround. Both are stable-exception categories.
+
+**Step 9.4.** Backport it to v7.3.6. The SoC and the ITS DMA32 framework
+are already here; this only turns on the existing workaround for
+Agilex5, which is what stops MSI-X from failing above 4 GB.
+
+Verification:
+
+- [Phase 1] Parsed subject and body: GIC-600 ACE-lite 32-bit limit,
+  MSI-X failure, symbol `ALTERA_ERRATUM_AGILEX5_2_1_23` selected by
+  `ARCH_INTEL_SOCFPGA`.
+- [Phase 1] Tags: Reviewed-by Marc Zyngier, Signed-off-by Thomas
+  Gleixner, links to errata 825514 and lore v1–v5. No Fixes: or Cc:
+  stable.
+- [Phase 2] Diff inventory: +3 rst, +9 Kconfig, +1 Kconfig.platforms, +3
+  `irq-gic-v3-its.c`.
+- [Phase 2] Local `its_enable_dma32()` sets `gfp_flags_quirk |=
+  GFP_DMA32`; `its_alloc_pages_node()` ORs that into
+  `alloc_pages_node()`. Quirk entry IIDR `0x0201743b` is already present
+  at lines 4993–4998.
+- [Phase 3] `git describe HEAD` = v7.3.6; Makefile 7.3.6. v7.3 dated
+  2026-10-18, v7.3.6 dated 2026-11-23.
+- [Phase 3] `git blame`: list from `ee83126141801` and `a8818827486cd`
+  (2026-07-07); `gfp_flags_quirk` from `2d81e1bb625238` (2025-02-17).
+  `git merge-base --is-ancestor` of both against HEAD succeeded.
+- [Phase 3] Agilex5 DT introduced by `2d599bc43813c` (2023-08-01).
+  `socfpga_agilex5.dtsi` contains `arm,gic-v3-its`.
+- [Phase 3] Refactor commit message: new platforms are added as
+  compatible strings only.
+- [Phase 4] `b4 mbox` v2, v3, v4, v5. v2: Marc asked to reuse the
+  existing quirk and to number the erratum. v3: Marc pointed at the
+  Renesas series. v4: Marc required the `ALTERA_ERRATUM_AGILEX5_2_1_23`
+  name, GIC-errata placement, and `select` from `ARCH_INTEL_SOCFPGA`. v5
+  implements that and received Reviewed-by the same day. Committed diff
+  matches v5.
+- [Phase 4] v2 text states GIC-600 ID `0x0201743b` is not Altera-
+  specific, which is why the compatible check exists. That IIDR is the
+  one this tree’s shared quirk matches.
+- [Phase 5] `of_machine_compatible_match()` matches the root node’s
+  compatible list (`drivers/of/base.c`).
+- [Phase 5] Call chain: `its_init` (line 5859) → `its_of_probe` →
+  `its_probe_one` (line 5616) → `its_enable_quirks`.
+- [Phase 5] Root compatibles differ: `intel,socfpga-agilex`,
+  `intel,socfpga-agilex72`, `intel,socfpga-agilex5`.
+- [Phase 6] Grep: `ALTERA_ERRATUM` is absent;
+  `dma_32bit_impaired_platforms` exists with Renesas and Rockchip only.
+  `defconfig` has `CONFIG_ARCH_INTEL_SOCFPGA=y`. `ZONE_DMA32` defaults y
+  on ARM64. `GFP_DMA32` is `__GFP_DMA32`.
+- [Phase 6] Hunk context compared to local `Kconfig`,
+  `Kconfig.platforms`, `silicon-errata.rst`, and `irq-gic-v3-its.c`:
+  matches.
+- [Phase 8] Board DTs set `memory@80000000` with size 0 and the comment
+  “bootloader to fill in the reg”.
+- UNVERIFIED: Full text of Altera document 825514 was not fetched; the
+  failure mode is taken from the link title and the v5 commit message.
+- UNVERIFIED: lore HTML search for a stable@ discussion was blocked, so
+  no stable-list thread was read. `b4 mbox` of the development thread
+  did succeed.
 
 **YES**
 
- drivers/bluetooth/btmtksdio.c | 22 ++++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ Documentation/arch/arm64/silicon-errata.rst | 3 +++
+ arch/arm64/Kconfig                          | 9 +++++++++
+ arch/arm64/Kconfig.platforms                | 1 +
+ drivers/irqchip/irq-gic-v3-its.c            | 3 +++
+ 4 files changed, 16 insertions(+)
 
-diff --git a/drivers/bluetooth/btmtksdio.c b/drivers/bluetooth/btmtksdio.c
-index ba907845d8257..4d996d18652c0 100644
---- a/drivers/bluetooth/btmtksdio.c
-+++ b/drivers/bluetooth/btmtksdio.c
-@@ -779,8 +779,16 @@ static int btmtksdio_close(struct hci_dev *hdev)
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index 84fca36c1bea7..e7ce9ffdcf82e 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -53,6 +53,9 @@ stable kernels.
+ | Allwinner      | A64/R18         | UNKNOWN1        | SUN50I_ERRATUM_UNKNOWN1     |
+ +----------------+-----------------+-----------------+-----------------------------+
+ +----------------+-----------------+-----------------+-----------------------------+
++| Altera         | SoCFPGA Agilex5 | 2.1.23          |ALTERA_ERRATUM_AGILEX5_2_1_23|
+++----------------+-----------------+-----------------+-----------------------------+
+++----------------+-----------------+-----------------+-----------------------------+
+ | Ampere         | AmpereOne       | AC03_CPU_38     | AMPERE_ERRATUM_AC03_CPU_38  |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | Ampere         | AmpereOne       | AC03_CPU_57     | N/A                         |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index d353c673826ce..efd760ff82b63 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -1496,6 +1496,15 @@ config NVIDIA_OLYMPUS_1027_ERRATUM
  
- 	sdio_release_irq(bdev->func);
+ 	  If unsure, say Y.
  
-+	/* No new work can be scheduled after sdio_release_irq(), so cancel the
-+	 * work outside the sdio host lock. btmtksdio_txrx_work() also claims
-+	 * the host, so canceling it while holding the lock would deadlock.
-+	 */
-+	sdio_release_host(bdev->func);
++config ALTERA_ERRATUM_AGILEX5_2_1_23
++	bool
++	help
++	  The Altera SoCFPGA Agilex5 GIC600 SoC integration has ACE-lite
++	  addressing limited to the first 32bit of physical address space,
++	  so the ITS cannot access memory above 4GB.
 +
- 	cancel_work_sync(&bdev->txrx_work);
- 
-+	sdio_claim_host(bdev->func);
++	  Selected by ARCH_INTEL_SOCFPGA, as all Agilex5 devices are affected.
 +
- 	btmtksdio_fw_pmctrl(bdev);
+ config RENESAS_ERRATUM_GEN4GICITS1
+ 	bool "Renesas R-Car Gen4: GIC600 can not access physical addresses above 4 GiB"
+ 	default y
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index d2acfac730037..07127f7291dbf 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -361,6 +361,7 @@ config ARCH_SEATTLE
  
- 	clear_bit(BTMTKSDIO_FUNC_ENABLED, &bdev->tx_state);
-@@ -1321,8 +1329,22 @@ static void btmtksdio_reset(struct hci_dev *hdev)
+ config ARCH_INTEL_SOCFPGA
+ 	bool "Intel's SoCFPGA ARMv8 Families"
++	select ALTERA_ERRATUM_AGILEX5_2_1_23
+ 	help
+ 	  This enables support for Intel's SoCFPGA ARMv8 families:
+ 	  Stratix 10 (ex. Altera), Stratix10 Software Virtual Platform,
+diff --git a/drivers/irqchip/irq-gic-v3-its.c b/drivers/irqchip/irq-gic-v3-its.c
+index eec653f6859b8..0bb7a37f2b83d 100644
+--- a/drivers/irqchip/irq-gic-v3-its.c
++++ b/drivers/irqchip/irq-gic-v3-its.c
+@@ -4902,6 +4902,9 @@ static bool __maybe_unused its_enable_quirk_hip09_162100801(void *data)
+ }
  
- 	sdio_writel(bdev->func, C_INT_EN_CLR, MTK_REG_CHLPCR, NULL);
- 	skb_queue_purge(&bdev->txq);
-+
-+	/* Unregister the IRQ before releasing the host lock so that a
-+	 * concurrently running btmtksdio_txrx_work() cannot re-enable the
-+	 * device interrupt (C_INT_EN_SET) and be rescheduled while the device
-+	 * is being reset. btmtksdio_txrx_work() also claims the host, so the
-+	 * work must be cancelled outside the sdio host lock to avoid a
-+	 * deadlock. The IRQ is re-claimed by btmtksdio_open() when the HCI
-+	 * device is re-opened after the reset.
-+	 */
-+	sdio_release_irq(bdev->func);
-+	sdio_release_host(bdev->func);
-+
- 	cancel_work_sync(&bdev->txrx_work);
- 
-+	sdio_claim_host(bdev->func);
-+
- 	gpiod_set_value_cansleep(bdev->reset, 1);
- 	msleep(100);
- 	gpiod_set_value_cansleep(bdev->reset, 0);
+ static const char * const dma_32bit_impaired_platforms[] = {
++#ifdef CONFIG_ALTERA_ERRATUM_AGILEX5_2_1_23
++	"intel,socfpga-agilex5",
++#endif
+ #ifdef CONFIG_RENESAS_ERRATUM_GEN4GICITS1
+ 	"renesas,r8a779f0",
+ 	"renesas,r8a779g0",
 -- 
 2.53.0
 
