@@ -2,93 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95C79606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 10:50:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6B92606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 10:51:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IOg2PXHr;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=nwNTjZAU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ARc2eHfj;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=u7KK9onc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:References:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:In-Reply-To:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=GJb2Qw9Y4w7WkdcqQheLuTMkqQR+eJOLY1+bNTHEaPI=; b=IOg2PXHrg7nL7K
-	x9Obu1rQyib9CErrjnKk+LUotVokG0DApvusJMRbzi8+GF+puMVcHmIp9eI3iiOeI1QCzmYDXsMS3
-	1ZAFgq7nbPCHMitG2/HM4DylKZGCLghzHJjqH36QGFr9rhaFUJ8fu0/3zibdmP+3zNsO/HWuCv9Nj
-	Ho2oSGp3wk4QfHlqraYzYSSwgu1kwjbXk6D6q6O4g8xJ0CQ/KI0PnlUfwzmgMmDmBypCaDqC6sEAa
-	Ar075CU6xql6z7r1rmJHZagY/SsiyRWVGItzcMIaLZVtI0bSplnb5+VU/kl9us1M84qdUlHSYXOCS
-	npqpQFe81ZEO7tqxQCyw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=6qrVFer3vdS+PX2lHh4yvbgGAIB8nbZXRK7/78nZLk0=; b=ARc2eHfjHG1ed7CtduXEkbR8Pi
+	QP7XPqUKoC51WOy3LuNqknzlYBs9HPq5wrpu1gSHPO5jnHar+8KQhpt1yzyzzSNigntv3HHV7v583
+	/AK2Zh8OMdKTw6QPvKh+ynk1xFYZE1Y1VE6LPUhlKmz6RbEXmgrSksqwqOifmRsqsb6HtOgTDpEYU
+	8RYxgQikQ/h9hPDD1snuDkSnr1w2jaxSgbg8ISoNrPiE5q/c7jquK2JZK+w6xNoBYC4i1RnVvJusU
+	wk8EtN4WIF8qBtR64tRiNAaRzYxrX7u0CpSdiotfzHAEoRGffawgceF5aXKV09vdG7fIPdMMMwYcw
+	Ttwzkzzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfayC-00000007lns-26BN;
-	Mon, 21 Dec 2026 10:50:20 +0000
-Received: from mailout2.samsung.com ([203.254.224.25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfay1-00000007lkk-3yef
+	id 1xfaze-00000007mBc-2UUh;
+	Mon, 21 Dec 2026 10:51:50 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfazc-00000007mAa-0SGQ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 10:50:12 +0000
-Received: from epcas5p1.samsung.com (unknown [182.195.41.39])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261221105003epoutp0245426bab3bcc7110420b2f919589ff86~zPzwBYJZ12426024260epoutp02C
-	for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 10:50:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261221105003epoutp0245426bab3bcc7110420b2f919589ff86~zPzwBYJZ12426024260epoutp02C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797850203;
-	bh=GJb2Qw9Y4w7WkdcqQheLuTMkqQR+eJOLY1+bNTHEaPI=;
-	h=From:To:Cc:In-Reply-To:Subject:Date:References:From;
-	b=nwNTjZAUadXW4/jZwo6wd3Qrnh6cFFVERZPax10R3oFYOXpwSXPHwyIWgK8/oTTQs
-	 BI/irxt+xNC3w0gJ0KkSngNkEv1wx68acOlq7HHvkTvjPFB7jbtN+XmRHz2pgyQdYm
-	 koBt0Chuko0yY5Y8EVUzy9fBelMIsXKgJwLtvp9Q=
-Received: from epsnrtp01.localdomain (unknown [182.195.42.153]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261221105003epcas5p28d5607fce205675ea81c51a791024c14~zPzv5EGAm1017910179epcas5p26;
-	Mon, 21 Dec 2026 10:50:03 +0000 (GMT)
-Received: from epcpadp1new (unknown [182.195.40.141]) by
-	epsnrtp01.localdomain (Postfix) with ESMTP id 4jtFQM0Bk5z6B9m4; Mon, 21 Dec
-	2026 10:50:03 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261221091711epcas5p46f89557bc10818d273e65dbf33106bcb~zOirLJKcg0438704387epcas5p48;
-	Mon, 21 Dec 2026 09:17:11 +0000 (GMT)
-Received: from INBRO002756 (unknown [107.122.3.168]) by epsmtip1.samsung.com
-	(KnoxPortal) with ESMTPA id
-	20261221091709epsmtip165037ab2d28914e92810b324f9176202~zOio3-zP71348113481epsmtip1M;
-	Mon, 21 Dec 2026 09:17:09 +0000 (GMT)
-From: "Alim Akhtar" <alim.akhtar@samsung.com>
-To: "'Krzysztof Kozlowski'" <krzysztof.kozlowski@oss.qualcomm.com>,
-	"'Krzysztof Kozlowski'" <krzk@kernel.org>, "'Sylwester Nawrocki'"
-	<s.nawrocki@samsung.com>, "'Chanwoo Choi'" <cw00.choi@samsung.com>, "'Peter
- Griffin'" <peter.griffin@linaro.org>, "'Stephen Boyd'" <sboyd@kernel.org>,
-	"'Brian Masney'" <bmasney+clk@redhat.com>, "'Jerome Brunet'"
-	<jbrunet+clk@baylibre.com>, "'Rob Herring'" <robh@kernel.org>, "'Conor
- Dooley'" <conor+dt@kernel.org>, "'Sam Protsenko'" <joe.skb7@gmail.com>
-Cc: <linux-samsung-soc@vger.kernel.org>, <linux-clk@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <devicetree@vger.kernel.org>
-In-Reply-To: <20261221-clk-samsung-nr-clks-v1-4-daab0fa130a0@oss.qualcomm.com>
-Subject: RE: [PATCH 4/4] dt-bindings: clock: exynos850: Remove unused
- DPU_NR_CLK
-Date: Mon, 21 Dec 2026 14:47:07 +0530
-Message-ID: <360062456.61797850203021.JavaMail.EPCPADP1NEW$@epcpadp1new>
+	Mon, 21 Dec 2026 10:51:49 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 379931576;
+	Mon, 21 Dec 2026 02:51:42 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C81883F85F;
+	Mon, 21 Dec 2026 02:51:42 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797850304; bh=NA9HvGq9+fyLlu+YVr3xUTGBg5gNl60eFl0+i8xE8z8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=u7KK9oncFQDD4FK7wVuvz9bYyS9Hdm8kpsxnlbvadK7LzzbNj0zQTfwjLD6/7rldA
+	 ZeSf4EMfE71HloWjWceDWLbaXN4tpRopmCwt3rN7zsJvrIFdtXq4Ms3gvUn7EgKWpF
+	 3ttEJYx3wPLGSt1FZuh1cHH0BOZDeSjjmtfF+r1k=
+Date: Mon, 21 Dec 2026 10:51:40 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com,
+	kees@kernel.org, shuah@kernel.org, maz@kernel.org,
+	thomas.weissschuh@linutronix.de, ebiggers@kernel.org,
+	tglx@kernel.org, kmal@cock.li, yeoreum.yun@arm.com,
+	linusw@kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH 1/2] arm64: Add support for Syscall User Dispatch
+Message-ID: <aykEvEICbfwhYOU0@e129823.arm.com>
+References: <20261221070607.1793569-1-ruanjinjie@huawei.com>
+ <20261221070607.1793569-2-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-X-Mailer: Microsoft Outlook 16.0
-Thread-Index: AQJYFwzEFvSEndjA32sya5v1NUQbbAIY98uhAm43NNS2TfBK0A==
-Content-Language: en-us
-X-CMS-MailID: 20261221091711epcas5p46f89557bc10818d273e65dbf33106bcb
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-X-Hop-Count: 3
-X-CMS-RootMailID: 20261221083610epcas5p47b8691bb006f5bacbbb96f417d117eb5
-References: <20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com>
-	<CGME20261221083610epcas5p47b8691bb006f5bacbbb96f417d117eb5@epcas5p4.samsung.com>
-	<20261221-clk-samsung-nr-clks-v1-4-daab0fa130a0@oss.qualcomm.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261221070607.1793569-2-ruanjinjie@huawei.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_025010_342774_6BA8119E 
-X-CRM114-Status: GOOD (  11.53  )
-X-Spam-Score: -5.3 (-----)
+X-CRM114-CacheID: sfid-20261221_025148_225271_EB655A49 
+X-CRM114-Status: GOOD (  21.14  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -99,42 +75,122 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+LGTM.
 
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-> -----Original Message-----
-> From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Sent: Monday, December 21, 2026 2:06 PM
-> To: Krzysztof Kozlowski <krzk@kernel.org>; Sylwester Nawrocki
-> <s.nawrocki@samsung.com>; Chanwoo Choi <cw00.choi@samsung.com>;
-> Peter Griffin <peter.griffin@linaro.org>; Alim Akhtar
-> <alim.akhtar@samsung.com>; Stephen Boyd <sboyd@kernel.org>; Brian
-> Masney <bmasney+clk@redhat.com>; Jerome Brunet
-> <jbrunet+clk@baylibre.com>; Rob Herring <robh@kernel.org>; Conor
-> Dooley <conor+dt@kernel.org>; Sam Protsenko <joe.skb7@gmail.com>
-> Cc: linux-samsung-soc@vger.kernel.org; linux-clk@vger.kernel.org; linux-
-> arm-kernel@lists.infradead.org; devicetree@vger.kernel.org; Krzysztof
-> Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Subject: [PATCH 4/4] dt-bindings: clock: exynos850: Remove unused
-> DPU_NR_CLK
+On Mon, Dec 21, 2026 at 03:06:06PM +0800, Jinjie Ruan wrote:
+> Syscall User Dispatch (SUD) redirects syscalls issued outside a
+> userspace-specified address range to a signal handler. Returning from
+> a signal while SUD is active executes a syscall from the signal
+> trampoline, which SUD must not intercept: with a locked selector this
+> recurses infinitely into the signal handler. arm64 therefore needs an
+> implementation of arch_syscall_is_vdso_sigreturn() that excludes these
+> sigreturn syscalls from dispatch.
 > 
-> Number of clocks of Exynos850 clock controller was moved from the bindings
-> to driver code in commit 56d62cd46dee ("clk: samsung:
-> exynos850: do not define number of clocks in bindings"), but one define
-> DPU_NR_CLK was left alone.  It is not used anywhere and not needed at all.
+> For native 64-bit tasks, match the current PC against the 'svc #0'
+> instruction in the vDSO sigreturn trampoline and expose its address
+> through the VDSO_sigreturn_landing_pad symbol. For COMPAT tasks, match
+> any PC in the dedicated sigpage range, since compat signal handlers
+> return through that page rather than the vDSO.
 > 
-> Signed-off-by: Krzysztof Kozlowski
-> <krzysztof.kozlowski@oss.qualcomm.com>
+> Select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH to enable SUD on arm64.
+> 
+> Suggested-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
+> Suggested-by: Kevin Brodsky <kevin.brodsky@arm.com>
+> Suggested-by: kemal <kmal@cock.li>
+> Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+> Reviewed-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
 > ---
+>  arch/arm64/Kconfig                 |  1 +
+>  arch/arm64/include/asm/elf.h       |  1 +
+>  arch/arm64/kernel/vdso.c           | 16 ++++++++++++++++
+>  arch/arm64/kernel/vdso/sigreturn.S |  1 +
+>  arch/arm64/kernel/vdso/vdso.lds.S  |  1 +
+>  5 files changed, 20 insertions(+)
+> 
+> diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+> index 860d8ae035de..9d8c699ba34f 100644
+> --- a/arch/arm64/Kconfig
+> +++ b/arch/arm64/Kconfig
+> @@ -87,6 +87,7 @@ config ARM64
+>  	select ARCH_SUPPORTS_SCHED_SMT
+>  	select ARCH_SUPPORTS_SCHED_CLUSTER
+>  	select ARCH_SUPPORTS_SCHED_MC
+> +	select ARCH_SUPPORTS_SYSCALL_USER_DISPATCH
+>  	select ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
+>  	select ARCH_WANT_COMPAT_IPC_PARSE_VERSION if COMPAT
+>  	select ARCH_WANT_DEFAULT_BPF_JIT
+> diff --git a/arch/arm64/include/asm/elf.h b/arch/arm64/include/asm/elf.h
+> index 5a0bd3d38b1a..a9a9a32f584b 100644
+> --- a/arch/arm64/include/asm/elf.h
+> +++ b/arch/arm64/include/asm/elf.h
+> @@ -281,6 +281,7 @@ static inline int arch_check_elf(void *ehdr, bool has_interp,
+>  	return 0;
+>  }
+>  
+> +extern bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs);
+>  #endif /* !__ASSEMBLER__ */
+>  
+>  #endif
+> diff --git a/arch/arm64/kernel/vdso.c b/arch/arm64/kernel/vdso.c
+> index 50596dab23f9..315f86fc902e 100644
+> --- a/arch/arm64/kernel/vdso.c
+> +++ b/arch/arm64/kernel/vdso.c
+> @@ -342,3 +342,19 @@ int arch_setup_additional_pages(struct linux_binprm *bprm, int uses_interp)
+>  
+>  	return ret;
+>  }
+> +
+> +bool arch_syscall_is_vdso_sigreturn(struct pt_regs *regs)
+> +{
+> +	unsigned long landing_pad;
+> +
+> +#ifdef CONFIG_COMPAT
+> +	if (is_compat_task()) {
+> +		unsigned long sigpage = (unsigned long)current->mm->context.sigpage;
+> +
+> +		return regs->pc >= sigpage && regs->pc < (sigpage + PAGE_SIZE);
+> +	}
+> +#endif
+> +	landing_pad = (unsigned long)VDSO_SYMBOL(current->mm->context.vdso, sigreturn_landing_pad);
+> +
+> +	return regs->pc == landing_pad;
+> +}
+> diff --git a/arch/arm64/kernel/vdso/sigreturn.S b/arch/arm64/kernel/vdso/sigreturn.S
+> index 0e18729abc3b..8d2d413ff45e 100644
+> --- a/arch/arm64/kernel/vdso/sigreturn.S
+> +++ b/arch/arm64/kernel/vdso/sigreturn.S
+> @@ -73,6 +73,7 @@ SYM_CODE_START(__kernel_rt_sigreturn)
+>  	mov	x8, #__NR_rt_sigreturn
+>  //	PLEASE DO NOT MODIFY
+>  	svc	#0
+> +	SYM_INNER_LABEL(__sigreturn_landing_pad, SYM_L_GLOBAL)
+>  //	PLEASE DO NOT MODIFY
+>  //	.cfi_endproc
+>  SYM_CODE_END(__kernel_rt_sigreturn)
+> diff --git a/arch/arm64/kernel/vdso/vdso.lds.S b/arch/arm64/kernel/vdso/vdso.lds.S
+> index 6334ca0a7673..9b10c07fbf13 100644
+> --- a/arch/arm64/kernel/vdso/vdso.lds.S
+> +++ b/arch/arm64/kernel/vdso/vdso.lds.S
+> @@ -111,3 +111,4 @@ VERSION
+>   * Make the sigreturn code visible to the kernel.
+>   */
+>  VDSO_sigtramp		= __kernel_rt_sigreturn;
+> +VDSO_sigreturn_landing_pad	= __sigreturn_landing_pad;
+> -- 
+> 2.34.1
+> 
 
-Reviewed-by: Alim Akhtar <alim.akhtar@samsung.com>
-
-
-
+-- 
+Sincerely,
+Yeoreum Yun
 
