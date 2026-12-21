@@ -2,69 +2,124 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D8B606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DB2B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 05:07:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2K3Vhkcj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bLFbBdrS;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U5mEy+5l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qtUG4lbCLxgEOq92W5STmVf4ni+pqznSsHST6Cnjxhw=; b=2K3VhkcjVzQjqzKZ0blc2gjMv0
-	Q9mtaAaVmwGGjSTTMtwknW4G0ZC0kb662uFJkRJ2UavnuzGwRi66ofs/P547dw9BXB/mj1EyRh6mf
-	79gGQcm3WLaDXbwN03bed3cWTWue1wgrJtEYVO1va9eiiZIysyZqN/RkSpTfEkarMefo3bPzpsViA
-	e6NVvrzoTnr4YZCR6J1AmotuzGtIDq43ajQyOj4BhEXqnD7u1SFrA/IbO5qZXe1IKyf3mX46f8cxu
-	RAvet93b31JElhwmlZAtRW9c6VIXjZKB5ipZO/ydYuFj+W1gkRCYOtFLt+zLY007nYnL39r2aCqOA
-	7wqd/MZQ==;
+	bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=; b=bLFbBdrSZ6HnRNb5II9DFSEzrF
+	h43PMJGGUuEJnu3/eyS17tC6kKdue225LK6SEZ9FQwvPVKWoeyJsHIVSJX+Lege6km9Hti9AM1er5
+	Q83CEn0JTfvyqtqBRGS+Cx7HjYKqy4InzJj4uEmDcjgopMGBJN1ryhLyM2ALoRaO0Er/6tLN4QAG6
+	3ywQMYxjpMUkzun0IOtGU6TNPWHyzXGkhUYHixTgEBRs6vWAKFWpXTCTdUVwgAulVW89WpXYaqZy9
+	ezzbiXL9wK0p4aFDeBvAdLoNaN3fAV9q1lJ3C4zqzYPyTdop3FtSmMKIWLrXhyB4zoJxq6rFN9IYm
+	x3NWx3UQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVZd-00000007BUB-33ZI;
-	Mon, 21 Dec 2026 05:04:37 +0000
-Received: from smtp25.cstnet.cn ([159.226.251.25] helo=cstnet.cn)
+	id 1xfVc0-00000007BmJ-0kcA;
+	Mon, 21 Dec 2026 05:07:04 +0000
+Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfVZa-00000007BTh-425c
+	id 1xfVbx-00000007Blc-0r3s
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 05:04:37 +0000
-Received: from [127.0.1.1] (unknown [124.16.137.194])
-	by APP-05 (Coremail) with SMTP id zQCowACnCkRdsyhrn4eBAA--.2269S2;
-	Mon, 21 Dec 2026 13:04:29 +0800 (CST)
-From: wangyang <wangyang25@otcaix.iscas.ac.cn>
-To: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>
-Cc: Mark Rutland <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] arm64: pi/patch-scs: add volatile and memory clobber to cache
- maintenance
-Date: Mon, 21 Dec 2026 05:04:29 -0000
-Message-ID: <179782946957.3834726.4835949541818500395@otcaix.iscas.ac.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Mon, 21 Dec 2026 05:07:02 +0000
+Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-ce1b9b956ecso1963242a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 20 Dec 2026 21:07:00 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797829620; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ffymrSe9vVm96TQNBjfQFPfj+zpe8y0UxeT3ZYm2aR/wfTM1uyg7jVJcmbXcM6awoW
+         g5gR1aIgpBuKbjG8Rs7e2PVNJf27rkVQuDeqUQI0zGh3BMcnZ9ZIUUl4pEYwAkZKXSHV
+         v1yb6FwdM24JT4cNWCPWSg9NrA72gegm0UzTxR0zAsER0zIEx2ohJoyc/vj7h6L4n2tI
+         bBmrp9IWVp4CAXQPAxGo8hReQVKUbppzx5NRYBzSGt/HdGYluXqk79DxcRJX8HTkEtlw
+         c60fmdfICOfw8z8/qNISUupq+k2J7nGCrTdiYvOvEZXDukc66DF24zVI+Of8xO3BeHhK
+         SmFw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+        fh=aKwTbf38ZCr9yqwqOYruIItL6ENIA2rrrlvzMsmfmiQ=;
+        b=phYIzt4BVeF4nPYD2ye3jXAiBaYTKSaM42zYCj/P6LpKlL6Et1uwcKOeo3GwrzK6mj
+         /bQaGb17KC2bD5PQRxQILEQWoT3Ux14/Gb0BLFgLCG2VEtBLjvM8RjZOg0d9yJ138JvQ
+         UjfE6T+/QV7UzKdfnCl0dBWqtO7ZcE2DAmsVXrgVZhI8x1MsmK7ul74CE/t/IfV1/Bk/
+         9WU2h+c6P1TmHDdoOASjI1xJ9IX7fV3rMUtPvONxbgDl5dabExEWa7+cS0NEhxvV31ow
+         6wODOWbclXuN/4eDHgPrDLAFZOpuf3fEBojxI5whUgnn82oeVaLGzHeWcWyQq64Y94Z2
+         Iz1g==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797829620; x=1798434420; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+        b=U5mEy+5lM/LjUaWxIXtsya3CdZWkp5mtSEq0jt21ANJkkjWPb2IxOEgikSQooje8Z0
+         1CWYaD8Vva3D8Guzv0L1wUWwtkN2HpyzL/FxXQ3FSAiaQ3MHJP18dtqaflawQYbShkiM
+         P8CF2nbAgqT1Axtvs2MCXYJOmiA66Kicen0sdnGL8yndhsdzHOyKciTejgVsXFyFJ0gn
+         j6o6JWTZCoNRPUxGMYrxuowQzqL//3ZGovH1UwvdDDlte4arYv7QNXOnoJc8PRybROE1
+         ibJwniOP6g60y5H7X3GRPhe/4ABnvhbaWr5k0k+hu2Rx7x4E66kVSMADdG1JgTE5+GIX
+         HmaQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797829620; x=1798434420;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=EmAXoPnvcgaijvo1Bkiv5ga7XKweRu640SolkpPzT3A=;
+        b=qE4pAw3C06fPptTt4a1QERI0CKJId3a/nHcQEsKunZL3+wx7TT597lodreO2taP7e0
+         vbpIr7JBiZDSv9B8K78tS/Zk23exciEZcs8DaYZurLmNq+lH/uZoXb/exCXEZ9kSHNSu
+         wHQUUAmLcEmMQXUttY5urYsS+5OEsXcPPND031taTvxGV02dzo/nWK7Utlick+njgZTb
+         q1q6LjZeZ83jYB8QYWzfvl2CozIdTMHj4VQJW48Y+sZGUkRYD1TDNtRZ9anZh2diUZEk
+         GqNGFljxBVtLtPpnjpDPpDyXrvlpQOTCKjguAkenTxUsbVRzJQeDHFDkLoZNKIAPlaGs
+         fNtA==
+X-Forwarded-Encrypted: i=1; AL+hErFpbbhDTK0TXZEbX2y4n0lrQ9n5mBTfTTn901Jm8+qP/Z0C+4JGCOwBy/TzKD+gN8xy8vDM6QFLMQsw9n8YrLD3@lists.infradead.org
+X-Gm-Message-State: AB4q+uEo6xfBTN8OCzXMqaKZ60RVEVSNVJuLRGXjEtM5QYDJeDPRsDoY
+	rpWN0FigCwLw9BQ4HFANjBGI/FQtLX87uZsnTkea0smt+u2nBpq8utT8E1aucruKV6rnLerCp/Q
+	B2AMTfkq/m9uiuL0QBwcWoWu+5thkZ6E=
+X-Gm-Gg: AZFdTZd0P1IKBTIgHVhwqnijExKBec2snv+HT4oIwLTmHbIAy6CbcxPNYicU4PSw9Sm
+	YvDAsqGC44MzFdLE/0kR4B8mWqzleq7N2FxDpRop1NnJupZO40XjqROaVtlBNq2HZwHzDaJjArt
+	Trh41UIR0f3d6Vv8P2KU1bB+xkQGNNWq76ei19mWKoYP2mj4CYh9+LVSwdWMfre4HjBIfkgXOin
+	WcKOBE77tKcDXM182DJYE43Dn2xMqC5V4XsqGEhF5txCUy4wI2hQxKlgvSClpPGEnGVHk3uE9Za
+	5PCKXHZuGsyQhUuw4fqzxoW5oFhmfYjrJHOkoRbwqJFIGcEbAKq9N5OiJNNHgti8Ctpr6MMgULl
+	IzxBgDXrRv0160luA0zJxDumhNVBN1NWKrDcOKwc/dvjR2P1CSj81d+UD77k7mBbPD9OXff6s6u
+	DaqlIdsc4+K83r2eS+qkkiWEEnaoNbHJ2BozH4yMJ6jG7Bn/IOv7f572I1/vIltsgyRti0RQ==
+X-Received: by 2002:a05:6a20:10e1:b0:426:56f3:90a with SMTP id
+ adf61e73a8af0-42cb399a957mr4945480637.2.1797829619950; Sun, 20 Dec 2026
+ 21:06:59 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: zQCowACnCkRdsyhrn4eBAA--.2269S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WrWxurW5AFW7ZryfurykKrg_yoW8AF4rpr
-	s7uw1YgF4UWF17Aay8tw1kCay5tan3G3srJry7G34Fvrn0v34YvrnYkF43ZFWj9r1fuw42
-	qF1Dtw1fZF1UA3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvIb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
-	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
-	15McIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l
-	c2xSY4AK67AK6r4rMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I
-	0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWU
-	AVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r4j6ryUMIIF0xvE2Ix0cI8IcV
-	CY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAF
-	wI0_Cr0_Gr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf
-	9x07brOJOUUUUU=
-X-CM-SenderInfo: 5zdqw5xdqjjk46rwut1l0ox2xfdvhtffof0/
+References: <20261217-aries-audio-v3-0-d756b6ec56c3@yahoo.com>
+ <20261217-aries-audio-v3-1-d756b6ec56c3@yahoo.com> <CAABR9nEAuzR=4fW8y_Z9PGHgq_JuEyFecj6B4YVT0dDLg9vCQg@mail.gmail.com>
+ <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
+In-Reply-To: <20261218130249.1221076-1-venkat.yadlapati@yahoo.com>
+From: Bui Duc Phuc <phucduc.bui@gmail.com>
+Date: Mon, 21 Dec 2026 12:06:48 +0700
+X-Gm-Features: Aa3M54r8ioGfjmdSd6dcQH1b4qys2k_QjP9hTMuxtMdeopIchIlmUscqmfpusrA
+Message-ID: <CAABR9nF6EEUwfVK62T5nqZy42Dvur9u23bFYq1Mo+gQjmVJJqQ@mail.gmail.com>
+Subject: Re: [PATCH v3 01/16] ASoC: mediatek: mt8192: Skip audio pin states a
+ board doesn't define
+To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Jiaxin Yu <jiaxin.yu@mediatek.com>, Shane Chien <shane.chien@mediatek.com>, 
+	Chen-Yu Tsai <wenst@chromium.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-sound@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	phone-devel@vger.kernel.org, David Heidelberg <david@ixit.cz>, 
+	Stephan Gerhold <stephan@gerhold.net>
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_210435_385651_1B6D8FAD 
-X-CRM114-Status: UNSURE (   4.42  )
+X-CRM114-CacheID: sfid-20261220_210701_246240_05420D13 
+X-CRM114-Status: UNSURE (   9.65  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.9 (-)
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,60 +130,24 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add `volatile` and `"memory"` clobber to both `dc civac` and `ALTERNATIVE("dc cvau, %0", ...)` in `scs_patch_loc()` (`arch/arm64/kernel/pi/patch-scs.c`) so the compiler cannot sink or eliminate the instruction store past cache cleaning.
+Hi Venkat,
 
-Affected Location:
-- Repository: `https://github.com/torvalds/linux` (`linux-v7.3-rc7`)
-- File: `arch/arm64/kernel/pi/patch-scs.c:88`
+>
+> For v4 I can catch a typo where it actually is, in pinctrl-names: at
+> init, dev_warn() for every entry that is neither a known audio state nor
+> "default". Would that work for you?
+>
 
-```c
-		 * PAC bit again. So we permit other instructions here, and ignore
-		 * them.
-		 */
-		return;
-	}
-	if (IS_ENABLED(CONFIG_ARM64_WORKAROUND_CLEAN_CACHE))
-		asm("dc civac, %0" :: "r"(loc));
-	else
-		asm(ALTERNATIVE("dc cvau, %0", "nop", ARM64_HAS_CACHE_IDC)
-		    :: "r"(loc));
-}
+Sounds good, please go ahead with v4. I'll review it after Sashiko
+has had a look.
 
-/*
-```
-
-Analysis:
-inline-asm clobber omission in `arch/arm64/kernel/pi/patch-scs.c:88,90` (`scs_patch_loc`).
-
-Verification:
-`aarch64-linux-gnu-gcc 13.3.0 -O2 -S` on an extracted `scs_patch_loc()` pattern confirms that without `"memory"`, GCC eliminates a prior non-volatile store to `*loc` before `dc civac, x0`; adding `volatile` and `"memory"` preserves the store before cache maintenance. Full Linux ARM64 kernel build was not run.
-
-Signed-off-by: wangyang <wangyang25@otcaix.iscas.ac.cn>
----
-diff --git a/arch/arm64/kernel/pi/patch-scs.c b/arch/arm64/kernel/pi/patch-scs.c
---- a/arch/arm64/kernel/pi/patch-scs.c
-+++ b/arch/arm64/kernel/pi/patch-scs.c
-@@ -85,10 +85,10 @@
- 		return;
- 	}
- 	if (IS_ENABLED(CONFIG_ARM64_WORKAROUND_CLEAN_CACHE))
--		asm("dc civac, %0" :: "r"(loc));
-+		asm volatile("dc civac, %0" :: "r"(loc) : "memory");
- 	else
--		asm(ALTERNATIVE("dc cvau, %0", "nop", ARM64_HAS_CACHE_IDC)
--		    :: "r"(loc));
-+		asm volatile(ALTERNATIVE("dc cvau, %0", "nop", ARM64_HAS_CACHE_IDC)
-+		    :: "r"(loc) : "memory");
- }
- 
- /*
-
+Best regards,
+Phuc
 
