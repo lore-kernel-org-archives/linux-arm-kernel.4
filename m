@@ -2,62 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7998C6072053
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:39:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F963607254D
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 17:40:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fcmRyADV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JqNUiM8a
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IRzfVFRF;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nijuePMQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=; b=fcmRyADVtMf0mo
-	blq+LmcVh+7TZgkckceM4y3aZop6zjr8U2S9yu6gn2H3+Yutnxmzc5Wi+TWteUuVXl0WiFNr4ktzc
-	Ivdc/eEiMyDzqJUtnopPkC7vOah47WO6sg61xDVUrzYSq2kGnwEb1y9Wt38U7rtMUsydEu0wV0vZK
-	798vyWmWFykH85LZSML5yA10f4ITbDZQRpI7oingVla+E9afBbi7OyV94DxQAd3M5PWLYIPfab7td
-	W51kBhFr3J9GKVnRwoQqna3gW7oefgHNd5nuDpEbno/chTVFgAUL4l16brlC/QrcnSkJKRH5JZiHj
-	R+CaQZbKjQ/9E7sCGlwA==;
+	List-Owner; bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=; b=IRzfVFRF3BqHnk
+	ceR2cSNkd/PxPYwK/wVE7cTUymwJvxh2h5V7MyF+eriIUZcTFpxdZ/24hakzOfrKoE25QOivxocZ3
+	5hzUyZftqmWk0hPYkK+BVqYiwCwzh6IHyh9wVvU6ODAzy0lRQqa9gwr2Gnuw95En1cPzn/uC+3Ms+
+	P5yGsgaVUqTU429GnMlqMmdgoPwOKZ9KSKuInUpqXJ3yumI6EbIkDfoG9DQqKmVTgTHX+zWjWD9zD
+	oY/egLS1XILUkGAGEZOrFu3JFes6RXhOYh9KSLKvzwl+4jccDzIAfIXMJI7z2T+sc4Y2TXHNSjEkG
+	Kd6/cJt6ajVGI9Z6ZqJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhLl-00000008lvS-0hfF;
-	Mon, 21 Dec 2026 17:39:05 +0000
+	id 1xfhMa-00000008mFV-4AUy;
+	Mon, 21 Dec 2026 17:39:57 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfhLj-00000008luB-2AhF;
-	Mon, 21 Dec 2026 17:39:03 +0000
+	id 1xfhMZ-00000008mEu-0gNe
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 17:39:55 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 44C61456FA;
-	Mon, 21 Dec 2026 17:39:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD24C1F000DA;
-	Mon, 21 Dec 2026 17:39:01 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E4D2B405BA;
+	Mon, 21 Dec 2026 17:39:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2610B1F000D9;
+	Mon, 21 Dec 2026 17:39:53 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874743;
-	bh=B/F07xAgk+aozuK6D5xaHxnAlKBNAPE2rAqazvcotDU=;
+	s=k20260515; t=1797874794;
+	bh=eOSBdG4QAVq1WKOjnYCKLiCBm/lHNA0ltTUs1rUaGBk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JqNUiM8aaLpXnl1cgIXBEBLkOaQKuPzNh4wGKpsusKP/nXiz9wbKLBftwdJGWIh2p
-	 BCrZnPtcftUpGjMJ0xKJl9TuN9YOopszYWXOnYdA7mxmhGTO1Aank7xCfy9mMI2p01
-	 hAUCkxAdWX03X12mpLvynaypclx98zSPSPUXYabMDilBZmEK1mRoRHfIOlpCz8CHqt
-	 3X7d+PHG0q7aZtwmcV58KbPcfAiKArq5bhwOBbFtmeQ9DZ5mNKnENrhara7ZW5QmrX
-	 sM78mlqJpgjetCddqnirenQYuB0uFZjeoDOVm3VxpM077KpGEhalHs0maFte0s53oO
-	 P9nYf+08RqRgA==
+	b=nijuePMQ5zbtpOyrK2n6u/M8bIZfO3m9O1dPhAoqUKpcDB6KSrKv+lO9B1PSIkHtv
+	 ZRxx+mXxbegGadoXjCm2vEbjgMKSphMmQsTLoA5Fedt3HuXhMBPO4fP0TFg5SGm34a
+	 vvrqQolFiIARO2ooO00V1rietTa5KP7WLZE9Y9teyLSLme+vrSVokg6+c7dkFy11V0
+	 UgEbMAsd3w7XY3MFU2Z+ZqwLFAxwtRneAfWTsdu465GkHHkI2vv4aH0+TfLHhFOXEo
+	 dIAAbg/bJ20MRiYwfs2b2WC3JLTH49BQBR/hcs333VTbQjYIMmRkJM2qaUpJVBY49V
+	 RvGYYIDFTdlmw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Shawn Lin <shawn.lin@rock-chips.com>,
-	"Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+Cc: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Amery Hung <ameryhung@gmail.com>,
 	Sasha Levin <sashal@kernel.org>,
-	jejb@linux.ibm.com,
-	martin.petersen@oracle.com,
-	heiko@sntech.de,
-	linux-scsi@vger.kernel.org,
+	andrii@kernel.org,
+	daniel@iogearbox.net,
+	shuah@kernel.org,
+	mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com,
+	bpf@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.18] scsi: ufs: rockchip: Improve RX noise immunity
-Date: Mon, 21 Dec 2026 12:02:31 -0500
-Message-ID: <20261221171316.1184659-836-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] selftests/bpf: Test borrowed iterator result lifetimes
+Date: Mon, 21 Dec 2026 12:02:59 -0500
+Message-ID: <20261221171316.1184659-864-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -66,7 +71,6 @@ MIME-Version: 1.0
 X-stable: review
 X-Patchwork-Hint: Ignore
 X-stable-base: Linux 7.3.10
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,311 +82,743 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-25.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Shawn Lin <shawn.lin@rock-chips.com>
+From: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
 
-[ Upstream commit c84374cf4d2cb0c6efff91f7a37e85656cbbd593 ]
+[ Upstream commit 2d7eaeb05ae265bd64270376e6a2c0d80244771f ]
 
-Program VND_RX_SAVE_DET_CTRL for each RX lane to raise the receiver's
-tolerance against short transients on the incoming signal, as recommended
-by the Rockchip PHY team.
+Exercise borrowed VMA results before and after iterator advancement
+and destruction, including NULL next, trusted fields, and a FILE
+dynptr that must be discarded before advancing. Keep positive controls
+for using the current element and discarding the dynptr first.
 
-Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-Link: https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid
-Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>
+Use a test-module iterator returning current to verify the explicit
+independent-lifetime exception. Retain controls for RCU-protected
+results. Also check the generic trusted-field rule outside iterators:
+reading file->f_inode while holding an acquired file reference succeeds,
+but using the saved inode pointer after bpf_put_file() is rejected.
+
+The annotated programs check verifier loading and diagnostics; they do
+not request runtime execution of the added programs.
+
+Signed-off-by: Xu Yunxiang <xyx2021@mail.ustc.edu.cn>
+Signed-off-by: Alexei Starovoitov <ast@kernel.org>
+Reviewed-by: Amery Hung <ameryhung@gmail.com>
+Link: https://patch.msgid.link/20261024100647.2579244-3-xyx2021@mail.ustc.edu.cn
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `c84374cf4d2c` to the checked-out Linux v7.3.6 tree.** Its
-RK3576 UFS driver omits a per-lane receiver setting recommended by
-Rockchip’s PHY team. The exact register, lane selectors, and value also
-appear in the RK3576 U-Boot driver. The Linux patch applies unchanged,
-and I cross-compiled the patched driver for arm64. The evidence supports
-a hardware reliability workaround. Its effect on field failure rates
-remains unmeasured. [Original submission](https://patch.msgid.link/20261
-029151030.1.I61cd43e660b146e49d4380a754e936270e5fb6a1@changeid) ·
-[U-Boot driver](https://raw.githubusercontent.com/u-boot/u-
-boot/v2026.01/drivers/ufs/ufs-rockchip.c)
+I'm recommending YES. This is a selftest-only commit, but the kernel fix
+it tests is already in this 7.3.6 tree and its diff is identical to
+upstream. The test applies cleanly and only touches test code.
 
-### Phase 1 — Commit message
+## Phase 1: Commit message
 
-- **1.1 Record:** Subsystem `scsi: ufs: rockchip`. Action `Improve`. The
-  stated intent is to increase the receiver’s tolerance to short
-  transients on the incoming UFS signal.
-- **1.2 Record:** All three trailers are `Signed-off-by: Shawn Lin
-  <shawn.lin@rock-chips.com>`, the `Link:` to the original submission,
-  and `Signed-off-by: Martin K. Petersen (Oracle) <mkp@kernel.org>`.
-  There are no reporter, tester, reviewer, acknowledgement, `Fixes:`, or
-  stable trailers.
-  [Commit](https://git.kernel.org/mkp/scsi/c/c84374cf4d2c) · [Link trail
-  er](https://patch.msgid.link/20261029151030.1.I61cd43e660b146e49d4380a
-  754e936270e5fb6a1@changeid)
-- **1.3 Record:** Lin identifies the electrical condition and attributes
-  the remedy to the Rockchip PHY team. The message gives no affected
-  kernel version, error log, reproduction procedure, or observed I/O
-  failure.
-- **1.4 Record:** “Improve” describes a hardware workaround here. The
-  patch programs a specific receiver attribute that the existing PHY
-  initialization omits. It makes no throughput claim.
+- **1.1 Subject.** Subsystem is `selftests/bpf:`, verb is "Test". It
+  adds verifier tests for how long a pointer returned by an open-coded
+  iterator stays valid.
+- **1.2 Tags.** SoB Xu Yunxiang (author) and Alexei Starovoitov (BPF
+  maintainer, applied it). Reviewed-by Amery Hung, who also suggested
+  the companion fix. Link to patch 2/2 of v8. There is no Fixes:,
+  Reported-by: or Cc: stable tag.
+- **1.3 Body.** The tests cover saved VMA iterator results, their
+  trusted fields (`vm_file`, `f_mode`) and FILE dynptrs used after
+  `next()` or `destroy()`. The verifier must reject these. The commit
+  also adds positive controls, a test-module iterator flagged
+  `KF_ITER_RET_INDEPENDENT`, and the non-iterator `file->f_inode` after
+  `bpf_put_file()` case. The tests only check that programs load or are
+  rejected; they don't run anything.
+- **1.4 Hidden fix?** No. This is test coverage for the fix in patch
+  1/2, upstream d09c2aa3109f5 ("bpf: Track borrowed iterator results by
+  default").
 
-### Phase 2 — Diff
+Record: test-only commit, paired with a verifier lifetime fix that
+carries `Fixes: 4ac454682158`.
 
-- **2.1 Record:** One file, `drivers/ufs/host/ufs-rockchip.c`, one
-  insertion, zero deletions. The sole hunk changes
-  `ufs_rockchip_rk3576_phy_init()`. [Local initialization
-  code](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:60)
-- **2.2 Record:** Previously, each lane’s RX setup ended after
-  programming `VND_RX_POWER_SAVING_CTRL`. The patch then writes `0x18`
-  to `VND_RX_SAVE_DET_CTRL`, while vendor PHY configuration is enabled.
-  The existing two-iteration loop selects RX lanes `0x4` and `0x5`.
-  [Lane and register definitions](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-rockchip.h:15)
-- **2.3 Record:** The mechanism is RK3576 receiver configuration. The
-  driver leaves vendor attribute `0x1e` unprogrammed in this sequence.
-  The added local DME command supplies the vendor-recommended value on
-  both lanes.
-- **2.4 Record:** The placement, lane addressing, and value agree with
-  the existing loop and the U-Boot implementation. The added call
-  follows its neighbors in ignoring the return value. A failed write is
-  logged by the DME helper, and this initializer continues. That limits
-  assurance that the setting took effect on a particular device. [DME
-  error handling](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
-  · [U-Boot implementation](https://www.mail-
-  archive.com/u-boot@lists.denx.de/msg556758.html)
+## Phase 2: Diff
 
-### Phase 3 — Git history
+- **2.1 Inventory.** About 420 lines added and nothing removed, across
+  six files:
+  - `progs/iters_testmod.c`: 15 new BPF programs.
+  - `verifier_vfs_accept.c` and `verifier_vfs_reject.c`: one program
+    each.
+  - `bpf_testmod.c/.h` and `bpf_testmod_kfunc.h`: a 3-kfunc test
+    iterator `bpf_iter_testmod_current_*`.
+- **2.2 Flow.** Only test programs and the test kernel module change. No
+  production kernel code is touched.
+- **2.3 Category.** Regression tests for a fix to a BPF verifier memory-
+  safety bug: a pointer borrowed from an iterator could be used after
+  `next()` or `destroy()` released the VMA.
+- **2.4 Quality and risk.** There is no runtime risk to the kernel. The
+  only risk is a test failing, and that would happen only if the
+  verifier fix were missing or behaved differently.
 
-- **3.1 Record:** Blame attributes the loop and adjacent RX writes to
-  `d3cbe455d6eb`, Shawn Lin’s initial Rockchip UFS driver. Ancestry
-  checks place its first mainline release at **v6.15** and confirm it is
-  an ancestor of local `HEAD`.
-- **3.2 Record:** There is no `Fixes:` target. The original driver and
-  its omission are independently identifiable from blame and file
-  history.
-- **3.3 Record:** Local file history includes controller-reset
-  sequencing (`b0ee72db9132`), a GPIOLIB build fix (`cda5f23eed84`), and
-  an include cleanup (`8ad1ddc50d15`). The RX loop still blames to the
-  initial driver. The candidate is standalone.
-- **3.4 Record:** Lin authored the initial driver and subsequent reset,
-  clock-return-value, and GPIOLIB fixes. That establishes direct
-  experience with this driver. Petersen is listed as a SCSI maintainer.
-  [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:24586)
-- **3.5 Record:** The register definition, lane selectors, DME helper,
-  and configuration sequence are all present. The local driver source
-  and header match the candidate’s parent byte-for-byte. No prerequisite
-  backport is needed.
+## Phase 3: Git history
 
-### Phase 4 — Mailing lists and hardware evidence
+- **3.1 Blame.** Not relevant for an additive test. The bug being tested
+  comes from 4ac454682158 (the task_vma iterator).
+- **3.2 Fixes: target.** The companion fix is the relevant commit. It is
+  in this tree as 7162658a12e0c (`[ Upstream commit d09c2aa3109f5 ]`),
+  confirmed with `git merge-base --is-ancestor`. Its +/- lines are
+  identical to upstream d09c2aa3109f5.
+- **3.3 Series.** The upstream series is d09c2aa3109f5 (1/2), then
+  2d7eaeb05ae26 (this commit, 2/2), then merge 00d2cdf1637e3 ("Merge
+  branch 'bpf-track-borrowed-iterator-result-lifetimes'").
+- **3.4 Author.** Author of the companion fix; the series was applied by
+  Alexei.
+- **3.5 Dependencies.** All present here:
+  - `KF_ITER_RET_INDEPENDENT` (include/linux/btf.h:84) and its
+    validation in btf.c.
+  - `bpf_dynptr_from_file` and `bpf_dynptr_file_discard`
+    (helpers.c:4737/4747).
+  - `bpf_kfunc_trusted_task_test` and `bpf_kfunc_trusted_vma_test` in
+    the test module.
+  - The expected verifier messages: "invalid mem access '%s'", "Leaking
+    reference id=", "Possibly NULL pointer passed to trusted".
 
-- **4.1 Record:** `b4 dig` matched the exact patch ID. It found one
-  revision, submitted October 29, 2026. The three-message thread
-  contains Lin’s patch and two replies from Petersen confirming
-  application to the SCSI fixes tree. It contains no requested change,
-  objection, stable nomination, or hardware test result. [Original
-  thread](https://lore.kernel.org/linux-scsi/20261029151030.1.I61cd43e66
-  0b146e49d4380a754e936270e5fb6a1@changeid/T/)
-- **4.2 Record:** The submission went to SCSI maintainers James
-  Bottomley and Martin Petersen. Rockchip maintainer Heiko Stuebner,
-  `linux-rockchip`, and `linux-scsi` were copied. Petersen replied. The
-  other recipients supplied no review in the retrieved thread. [Archived
-  correspondence](/tmp/rockchip-ufs-review-Tw9w84LJ/thread.mbox)
-- **4.3 Record:** The `Link:` leads to the patch. Searches found no
-  separate incident report establishing an affected-user count or a
-  particular failure. There is hardware precedent: the published base of
-  a U-Boot series contains the exact write, and Alexey Charkov reported
-  testing UFS boot on a NanoPi M5 with a Biwin UFS module. That
-  establishes compatibility evidence for this setting on RK3576. The
-  report gives no before-and-after noise measurement. [U-Boot test-base
-  source](https://raw.githubusercontent.com/u-boot/u-
-  boot/6cdd7597a2fbfc1572c1b0af23d3daf1cefa2de7/drivers/ufs/ufs-
-  rockchip.c) · [Board test report](https://lists.denx.de/pipermail/u-
-  boot/2026-January/607134.html)
-- **4.4 Record:** `b4 dig -a` found a single v1 patch. The maintainer’s
-  final reply identifies it as `[1/1]`. No companion Linux patch is
-  required.
-- **4.5 Record:** Stable-archive queries for the exact subject and
-  register returned no matches. Broader Rockchip/UFS/noise terms
-  returned release and review traffic. I found no stable-specific
-  technical objection or nomination.
+## Phase 4: Mailing list
 
-### Phase 5 — Code semantics
+- `b4 dig -a` shows v6 (2026-09-27), then v7 (2026-10-22), then v8 0/2
+  (2026-10-24). The committed version is v8, the latest.
+- I didn't read the full thread or search the stable list for this patch
+  (UNVERIFIED). The Reviewed-by and maintainer SoB are in the commit
+  itself.
 
-- **5.1 Record:** `ufs_rockchip_rk3576_phy_init()` is the only modified
-  function.
-- **5.2 Record:** The RK3576 variant registers it as
-  `.phy_initialization`. `ufs_rockchip_hce_enable_notify()` invokes that
-  callback on `POST_CHANGE` after DME reset and enable succeed.
-  [Callback invocation](/home/sasha/linux-cve/drivers/ufs/host/ufs-
-  rockchip.c:36) · [Variant registration](/home/sasha/linux-
-  cve/drivers/ufs/host/ufs-rockchip.c:232)
-- **5.3 Record:** `ufshcd_dme_set()` selects a normal, local attribute
-  write. `ufshcd_dme_set_attr()` constructs `UIC_CMD_DME_SET` and sends
-  it through `ufshcd_send_uic_cmd()`. The initializer subsequently
-  performs its existing PHY MMIO writes, delays, and link setup. [DME
-  wrapper](/home/sasha/linux-cve/include/ufs/ufshcd.h:1584) · [Command
-  implementation](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:4342)
-- **5.4 Record:** The verified path runs from Rockchip platform probe
-  through `ufshcd_pltfrm_init()`, `ufshcd_init()`, host-controller
-  enable, and the `POST_CHANGE` callback. Host reset-and-restore also
-  re-enables the controller. The write therefore runs during bring-up
-  and reinitialization. I found no direct unprivileged entry point to
-  this initializer. [Platform initialization](/home/sasha/linux-
-  cve/drivers/ufs/host/ufshcd-pltfrm.c:695) · [Controller enable during
-  probe](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:11350) · [Reset
-  and restore](/home/sasha/linux-cve/drivers/ufs/core/ufshcd.c:8262)
-- **5.5 Record:** Neighboring RX attributes use the same per-lane
-  pattern. Searching the local UFS code found `VND_RX_SAVE_DET_CTRL`
-  only in the Rockchip header. The exact programming precedent is in
-  U-Boot.
+## Phase 5: Semantic analysis
 
-### Phase 6 — Local applicability
+- New kfuncs `bpf_iter_testmod_current_{new,next,destroy}` exist only in
+  `bpf_testmod.ko`. They are registered in
+  `bpf_testmod_common_kfunc_ids`, so test-module users are the only
+  callers.
+- The test programs exercise `process_iter_next_call` and the release
+  and invalidation paths changed by the companion fix (verifier.c around
+  line 7837).
+- These tests do not reach any user-triggerable production path.
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  commit `1a0388846138`. The local initializer has the original two-lane
-  configuration and omits the candidate write. [Local RX
-  loop](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:77)
-- **6.2 Record:** `git apply --check --verbose` passed unchanged. I
-  applied the patch to a temporary copy of this revision and cross-
-  compiled `drivers/ufs/host/ufs-rockchip.o` with arm64 defconfig and
-  `CONFIG_SCSI_UFS_ROCKCHIP=y`. The patched source hash matches the
-  upstream postimage. [Compiled arm64 object](/tmp/rockchip-ufs-review-
-  Tw9w84LJ/build/drivers/ufs/host/ufs-rockchip.o)
-- **6.3 Record:** The register-name history contains only its original
-  definition on this tree. The local source, file history, and parent-
-  blob comparison show no equivalent fix in the driver.
+## Phase 6: Local tree (v7.3.6)
 
-### Phase 7 — Subsystem context
+- **6.1** The fix under test is present (7162658a12e0c), so the tests
+  are meaningful here.
+- **6.2** `git apply --check` on the upstream patch succeeds with only
+  line offsets: -11 in iters_testmod.c, -48 and -175 in bpf_testmod.c,
+  -6 in bpf_testmod_kfunc.h.
+- **6.3** No later upstream follow-ups reference d09c2aa3109f or
+  2d7eaeb05ae2 under kernel/bpf or the bpf selftests.
 
-- **7.1 Record:** **PERIPHERAL** by platform reach. The change is
-  confined to the host driver matched by `rockchip,rk3576-ufshc`. It
-  configures the storage link on that hardware. [Device
-  match](/home/sasha/linux-cve/drivers/ufs/host/ufs-rockchip.c:240)
-- **7.2 Record:** UFS is actively maintained. The last 20 local UFS
-  changes include November 2026 core and host fixes. The Rockchip source
-  has seven commits in local history, and its RX loop still dates to the
-  initial driver.
+## Phase 7: Subsystem
 
-### Phase 8 — Impact and risk
+BPF selftests. The BPF verifier is security-critical and the selftests
+are actively developed.
 
-- **8.1 Record:** Affected users are those running the Rockchip UFS
-  driver on a matching RK3576 controller. The local ROCK 4D and NanoPi
-  M5 device trees both enable that controller. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/ufs/host/Kconfig:147) · [ROCK
-  4D](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3576-rock-4d.dts:840) · [NanoPi
-  M5](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/rockchip/rk3576-nanopi-m5.dts:946)
-- **8.2 Record:** The setting is programmed on successful PHY
-  initialization. Its intended benefit arises when the incoming signal
-  has a short transient. The frequency of those transients and any
-  ability of unprivileged software to induce them are unverified.
-- **8.3 Record:** **MEDIUM** as a maintenance assessment for reduced
-  noise tolerance on a storage receiver. Field severity is unknown. The
-  sources establish no attributable I/O error, outage, crash, or data
-  corruption.
-- **8.4 Record:** **Moderate, platform-specific benefit; low regression
-  risk.** The PHY team identifies the condition and remedy, the matching
-  hardware has prior use of the value, and the backport adds two local
-  commands during initialization. The principal uncertainty is the size
-  of the improvement in service.
+## Phase 8: Impact and risk
 
-### Phase 9 — Stable rules and decision
+- **8.1 Who is affected.** Only people running the BPF selftests (CI,
+  distributions, stable testers).
+- **8.2 Trigger.** None; this is test code.
+- **8.3 Benefit.** It gives regression coverage on this tree for a
+  verifier memory-safety fix that was just backported, and it checks
+  that the backport behaves like upstream.
+- **8.4 Risk/benefit.** Risk is close to zero (no production code).
+  Benefit is moderate: it validates a security-relevant backport. The
+  ratio favours backporting.
 
-- **9.1 Record:** In favor are the vendor’s specific recommendation,
-  prior RK3576 use of the exact setting, correct placement in the local
-  driver, clean application, and a successful arm64 build. The
-  limitations are the unchecked DME return and the absence of Linux
-  hardware measurements quantifying the benefit.
-- **9.2 Record:** The six requested criteria evaluate as follows. [Local
-  stable rules](/home/sasha/linux-cve/Documentation/process/stable-
-  kernel-rules.rst:8)
+## Phase 9: Synthesis
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Register, selectors,
-  placement, and value agree with RK3576 precedent. The patched Linux
-  object builds. Hardware compatibility evidence comes from U-Boot. |
-  | Fixes a real hardware issue | PASS | Rockchip identifies short-
-  transient susceptibility and specifies the receiver setting for it. |
-  | Important enough for stable | PASS | The local rules explicitly
-  include hardware quirks. This one addresses storage-link reliability
-  on supported boards. |
-  | Small and contained | PASS | One inserted statement in one SoC-
-  specific initializer. |
-  | No new feature or API | PASS | Uses the existing driver, attribute
-  definition, and command interface. |
-  | Applies to this checkout | PASS | Identical preimage, clean apply,
-  matching postimage, and successful target-object build. |
+**For:**
+- It is the paired test for a fix already in this tree.
+- It applies cleanly.
+- It touches no production code.
+- Every dependency is present.
 
-- **9.3 Record:** The applicable exception is a **hardware-specific PHY
-  workaround** for an existing controller.
-- **9.4 Record:** The technical case supports applying the patch
-  unchanged to v7.3.6. The vendor recommendation and prior use of the
-  exact setting justify the narrow change without relying on an
-  unverified claim of data loss.
+**Against:**
+- It is a selftest, not a fix on its own. Stable routinely takes
+  selftests that come with backported fixes, though.
 
-### Verification
+**Stable rules check:**
+1. Correct and tested: PASS (v8, reviewed, upstream).
+2. Real bug: PASS indirectly. It covers the verifier UAF-class bug fixed
+   in 7162658a12e0c.
+3. Important issue: PASS indirectly (verifier memory safety).
+4. Small and contained: PASS (test-only).
+5. No new user-facing features: PASS (the new kfuncs exist only in the
+   test module).
+6. Applies to this tree: PASS (`apply --check` clean).
 
-| Phase | Actions and results |
-|---|---|
-| 1 | Located the exact non-merge commit with a path-limited subject
-search. `git show` verified the author, body, and three trailers. |
-| 2 | `git show --numstat --patch`, parent-source inspection, and header
-lookup verified the single insertion, configuration window, two
-selectors, and register address. |
-| 3 | `git blame -L 58,89`, path-limited file and author logs,
-`MAINTAINERS`, and `git merge-base --is-ancestor` established authorship
-and history. The introducing commit is absent from v6.14 and present in
-v6.15-rc1, v6.15, and local `HEAD`. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all three
-messages. This b4 version rejected combining `-w` and `-m`, so I reran
-them separately. Direct archive-page fetches failed, but b4 retrieved
-the thread and the lore mailbox searches succeeded. Checked the U-Boot
-release source, the board test’s stated base, and the test report. |
-| 5 | Semcode was unavailable. `git grep` and source inspection traced
-the variant callback, probe and reset callers, DME command, error
-handling, and neighboring writes. |
-| 6 | Checked the release tag, Makefile, source blobs, register history,
-and clean application. The first isolated build lacked an x86 syscall
-table used by kernel build preparation. After restoring that file from
-the same `HEAD`, the arm64 object built. `file`, `objdump`, and the
-source hash verified the architecture, compiled attribute/value, and
-upstream postimage. |
-| 7 | Read the device match, Kconfig, and the last 20 path-limited UFS
-commits to establish scope and activity. |
-| 8 | Checked board DT enablement and the initialization path against
-the vendor explanation and U-Boot evidence. **Unverified:** transient
-frequency, before-and-after Linux error rates, and field failure
-severity. |
-| 9 | Read the checked-out stable rules and checked mainline ancestry,
-scope, applicability, and test evidence against all six criteria. |
+No exception category applies directly; this is a companion test for an
+applied fix.
+
+## Verification
+
+- [Phase 1] Parsed tags: SoB from author and Alexei Starovoitov,
+  Reviewed-by Amery Hung, Link to v8 patch 2/2.
+- [Phase 3] `git describe HEAD` gives v7.3.6.
+- [Phase 3] Companion fix found as 7162658a12e0c `[ Upstream commit
+  d09c2aa3109f5 ]` with `Fixes: 4ac454682158`. `git merge-base --is-
+  ancestor` confirms it is in HEAD, and its +/- lines are identical to
+  upstream.
+- [Phase 3] Upstream order is d09c2aa3109f5, then 2d7eaeb05ae26 (this
+  commit), then merge 00d2cdf1637e3.
+- [Phase 3] The prerequisite symbols listed under 3.5 exist in this
+  tree.
+- [Phase 4] `b4 dig -a` found v6, v7 and v8; v8 is the applied version.
+- [Phase 6] `git apply --check -v` on the upstream patch succeeds with
+  offsets only.
+- [Phase 6] The expected verifier messages exist in
+  kernel/bpf/verifier.c.
+- [Phase 6] No upstream follow-ups reference either commit under
+  kernel/bpf or the bpf selftests.
+- UNVERIFIED: I didn't build `bpf_testmod` or run `test_progs` against
+  this tree, and I didn't read the review thread or the stable list.
+
+This test-only companion to a BPF verifier fix already in v7.3.6 applies
+cleanly and gives regression coverage at essentially no risk.
 
 **YES**
 
- drivers/ufs/host/ufs-rockchip.c | 1 +
- 1 file changed, 1 insertion(+)
+ .../selftests/bpf/progs/iters_testmod.c       | 370 ++++++++++++++++++
+ .../selftests/bpf/progs/verifier_vfs_accept.c |  17 +
+ .../selftests/bpf/progs/verifier_vfs_reject.c |  19 +
+ .../selftests/bpf/test_kmods/bpf_testmod.c    |  25 ++
+ .../selftests/bpf/test_kmods/bpf_testmod.h    |   4 +
+ .../bpf/test_kmods/bpf_testmod_kfunc.h        |   5 +
+ 6 files changed, 440 insertions(+)
 
-diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-index bac68f238e1c4..87308c9b1070c 100644
---- a/drivers/ufs/host/ufs-rockchip.c
-+++ b/drivers/ufs/host/ufs-rockchip.c
-@@ -82,6 +82,7 @@ static int ufs_rockchip_rk3576_phy_init(struct ufs_hba *hba)
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_PVALUE2, SEL_RX_LANE0 + i), 0x02);
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_LINERESET_OPTION, SEL_RX_LANE0 + i), 0xf6);
- 		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_POWER_SAVING_CTRL, SEL_RX_LANE0 + i), 0x69);
-+		ufshcd_dme_set(hba, UIC_ARG_MIB_SEL(VND_RX_SAVE_DET_CTRL, SEL_RX_LANE0 + i), 0x18);
- 	}
+diff --git a/tools/testing/selftests/bpf/progs/iters_testmod.c b/tools/testing/selftests/bpf/progs/iters_testmod.c
+index 76012dbbdb413..0d2757132204f 100644
+--- a/tools/testing/selftests/bpf/progs/iters_testmod.c
++++ b/tools/testing/selftests/bpf/progs/iters_testmod.c
+@@ -8,6 +8,44 @@
  
- 	/* disable the mphy DME_SET cfg */
+ char _license[] SEC("license") = "GPL";
+ 
++struct bpf_iter_testmod_current {
++	u64 __opaque;
++};
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_independent_lifetime_after_next(const void *ctx)
++{
++	struct bpf_iter_testmod_current it;
++	struct task_struct *task;
++
++	bpf_iter_testmod_current_new(&it);
++	task = bpf_iter_testmod_current_next(&it);
++	if (!task)
++		goto out;
++
++	bpf_iter_testmod_current_next(&it);
++	bpf_kfunc_trusted_task_test(task);
++out:
++	bpf_iter_testmod_current_destroy(&it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_independent_lifetime_after_destroy(const void *ctx)
++{
++	struct bpf_iter_testmod_current it;
++	struct task_struct *task;
++
++	bpf_iter_testmod_current_new(&it);
++	task = bpf_iter_testmod_current_next(&it);
++	bpf_iter_testmod_current_destroy(&it);
++	if (task)
++		bpf_kfunc_trusted_task_test(task);
++	return 0;
++}
++
+ SEC("raw_tp/sys_enter")
+ __success
+ int iter_next_trusted(const void *ctx)
+@@ -28,6 +66,298 @@ int iter_next_trusted(const void *ctx)
+ 	return 0;
+ }
+ 
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	bpf_iter_task_vma_destroy(&vma_it);
++	return vma_ptr->vm_start;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr, *next_vma_ptr;
++	u64 vm_start;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!next_vma_ptr)
++		goto out;
++
++	vm_start = vma_ptr->vm_start;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return vm_start;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_after_next_null(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr, *next_vma_ptr;
++	u64 vm_start;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (next_vma_ptr)
++		goto out;
++
++	vm_start = vma_ptr->vm_start;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return vm_start;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_field_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	bpf_iter_task_vma_destroy(&vma_it);
++	if (file_ptr)
++		return file_ptr->f_mode;
++	return 0;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("invalid mem access 'scalar'")
++int iter_next_trusted_field_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr, *next_vma_ptr;
++	struct file *file_ptr;
++	u32 mode;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	next_vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!next_vma_ptr)
++		goto out;
++
++	mode = file_ptr->f_mode;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return mode;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("Leaking reference id=")
++int iter_next_file_dynptr_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct bpf_dynptr dynptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
++	bpf_iter_task_vma_next(&vma_it);
++	bpf_dynptr_file_discard(&dynptr);
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__failure __msg("Leaking reference id=")
++int iter_next_file_dynptr_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct bpf_dynptr dynptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
++	bpf_iter_task_vma_destroy(&vma_it);
++	bpf_dynptr_file_discard(&dynptr);
++	return 0;
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_file_dynptr_discard_before_advance(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct bpf_dynptr dynptr;
++	struct file *file_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	file_ptr = vma_ptr->vm_file;
++	if (!file_ptr)
++		goto out;
++
++	bpf_dynptr_from_file(file_ptr, 0, &dynptr);
++	bpf_dynptr_file_discard(&dynptr);
++	bpf_iter_task_vma_next(&vma_it);
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_trusted_current_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (!vma_ptr)
++		goto out;
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (vma_ptr)
++		bpf_kfunc_trusted_vma_test(vma_ptr);
++out:
++	bpf_iter_task_vma_destroy(&vma_it);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_trusted_rcu_field_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct mm_struct *mm_ptr;
++	struct file *file_ptr = NULL;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (vma_ptr) {
++		mm_ptr = vma_ptr->vm_mm;
++		/* exe_file has RCU protection independent of the iterator. */
++		if (mm_ptr)
++			file_ptr = mm_ptr->exe_file;
++	}
++
++	bpf_iter_task_vma_destroy(&vma_it);
++	if (file_ptr)
++		return file_ptr->f_mode;
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_trusted_rcu_field_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task_vma vma_it;
++	struct vm_area_struct *vma_ptr;
++	struct mm_struct *mm_ptr;
++	struct file *file_ptr = NULL;
++	u32 mode = 0;
++
++	bpf_iter_task_vma_new(&vma_it, cur_task, 0);
++
++	vma_ptr = bpf_iter_task_vma_next(&vma_it);
++	if (vma_ptr) {
++		mm_ptr = vma_ptr->vm_mm;
++		if (mm_ptr)
++			file_ptr = mm_ptr->exe_file;
++	}
++
++	bpf_iter_task_vma_next(&vma_it);
++	if (file_ptr)
++		mode = file_ptr->f_mode;
++	bpf_iter_task_vma_destroy(&vma_it);
++	return mode;
++}
++
+ SEC("raw_tp/sys_enter")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int iter_next_trusted_or_null(const void *ctx)
+@@ -66,6 +396,46 @@ int iter_next_rcu(const void *ctx)
+ 	return 0;
+ }
+ 
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_rcu_after_destroy(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task task_it;
++	struct task_struct *task_ptr;
++
++	bpf_iter_task_new(&task_it, cur_task, 0);
++
++	task_ptr = bpf_iter_task_next(&task_it);
++	bpf_iter_task_destroy(&task_it);
++	if (!task_ptr)
++		return 0;
++
++	bpf_kfunc_rcu_task_test(task_ptr);
++	return 0;
++}
++
++SEC("raw_tp/sys_enter")
++__success
++int iter_next_rcu_after_next(const void *ctx)
++{
++	struct task_struct *cur_task = bpf_get_current_task_btf();
++	struct bpf_iter_task task_it;
++	struct task_struct *task_ptr;
++
++	bpf_iter_task_new(&task_it, cur_task, 0);
++
++	task_ptr = bpf_iter_task_next(&task_it);
++	if (!task_ptr)
++		goto out;
++
++	bpf_iter_task_next(&task_it);
++	bpf_kfunc_rcu_task_test(task_ptr);
++out:
++	bpf_iter_task_destroy(&task_it);
++	return 0;
++}
++
+ SEC("raw_tp/sys_enter")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int iter_next_rcu_or_null(const void *ctx)
+diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
+index 55398c04290a8..25f37a3dd7cfb 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
++++ b/tools/testing/selftests/bpf/progs/verifier_vfs_accept.c
+@@ -11,6 +11,23 @@
+ 
+ static char buf[64];
+ 
++SEC("lsm.s/file_open")
++__success
++int BPF_PROG(inode_field_before_file_put)
++{
++	struct file *file;
++	ino_t ino;
++
++	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
++	if (!file)
++		return 0;
++
++	ino = file->f_inode->i_ino;
++	bpf_put_file(file);
++	__sink(ino);
++	return 0;
++}
++
+ SEC("lsm.s/file_open")
+ __success
+ int BPF_PROG(get_task_exe_file_and_put_kfunc_from_current_sleepable)
+diff --git a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
+index 8f0c45421f893..96be61b09a043 100644
+--- a/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
++++ b/tools/testing/selftests/bpf/progs/verifier_vfs_reject.c
+@@ -12,6 +12,25 @@
+ 
+ static char buf[PATH_MAX];
+ 
++SEC("lsm.s/file_open")
++__failure __msg("invalid mem access 'scalar'")
++int BPF_PROG(inode_field_after_file_put)
++{
++	struct inode *inode;
++	struct file *file;
++	ino_t ino;
++
++	file = bpf_get_task_exe_file(bpf_get_current_task_btf());
++	if (!file)
++		return 0;
++
++	inode = file->f_inode;
++	bpf_put_file(file);
++	ino = inode->i_ino;
++	__sink(ino);
++	return 0;
++}
++
+ SEC("lsm.s/file_open")
+ __failure __msg("Possibly NULL pointer passed to trusted R1")
+ int BPF_PROG(get_task_exe_file_kfunc_null)
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+index d507ba37731b8..8f06af601b55a 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.c
+@@ -233,6 +233,27 @@ __bpf_kfunc void bpf_iter_testmod_seq_destroy(struct bpf_iter_testmod_seq *it)
+ 	it->cnt = 0;
+ }
+ 
++__bpf_kfunc int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it)
++{
++	it->remaining = 2;
++	return 0;
++}
++
++__bpf_kfunc struct task_struct *
++bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it)
++{
++	if (!it->remaining)
++		return NULL;
++	it->remaining--;
++	/* current remains alive independently of the iterator. */
++	return current;
++}
++
++__bpf_kfunc void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it)
++{
++	it->remaining = 0;
++}
++
+ __bpf_kfunc void bpf_kfunc_common_test(void)
+ {
+ }
+@@ -841,6 +862,10 @@ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_new, KF_ITER_NEW)
+ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_next, KF_ITER_NEXT | KF_RET_NULL)
+ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_iter_testmod_seq_value)
++BTF_ID_FLAGS(func, bpf_iter_testmod_current_new, KF_ITER_NEW)
++BTF_ID_FLAGS(func, bpf_iter_testmod_current_next,
++	     KF_ITER_NEXT | KF_RET_NULL | KF_ITER_RET_INDEPENDENT)
++BTF_ID_FLAGS(func, bpf_iter_testmod_current_destroy, KF_ITER_DESTROY)
+ BTF_ID_FLAGS(func, bpf_kfunc_common_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_arg_test)
+ BTF_ID_FLAGS(func, bpf_kfunc_arena_cap_test)
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
+index 210b919290cc2..7a452e7cc6644 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod.h
+@@ -31,6 +31,10 @@ struct bpf_iter_testmod_seq {
+ 	int cnt;
+ };
+ 
++struct bpf_iter_testmod_current {
++	u64 remaining;
++};
++
+ struct bpf_testmod_ops {
+ 	int (*test_1)(void);
+ 	void (*test_2)(int a, int b);
+diff --git a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+index 7d81070eefe7f..e1ebd7ae3e5ec 100644
+--- a/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
++++ b/tools/testing/selftests/bpf/test_kmods/bpf_testmod_kfunc.h
+@@ -27,6 +27,11 @@ struct prog_test_ref_kfunc {
+ #endif
+ 
+ struct bpf_iter_testmod_seq;
++struct bpf_iter_testmod_current;
++
++int bpf_iter_testmod_current_new(struct bpf_iter_testmod_current *it) __ksym;
++struct task_struct *bpf_iter_testmod_current_next(struct bpf_iter_testmod_current *it) __ksym;
++void bpf_iter_testmod_current_destroy(struct bpf_iter_testmod_current *it) __ksym;
+ 
+ struct prog_test_pass1 {
+ 	int x0;
 -- 
 2.53.0
 
