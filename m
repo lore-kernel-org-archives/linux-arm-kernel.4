@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F2860A3838
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:38:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82BF160A2603
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 16:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bgVdtDnu;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eFh12bqQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vl09Ujhn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BHBubdKW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cryVvbTeLqvmoNI5iYZ81U2LiExSJu9LLqggTCIgcbk=; b=bgVdtDnu+NaCUz
-	VRVuirPKN25ZX7nzMapOvttW6BwDEkL8yRbel7Fst7R7uzqO9paDpSN37i4VCCY6OW5x4s/x/B/2i
-	gp3Vjz3ZDbixpmvS49SS5iRI7jvLN/vIOYWWb8X+Flh/klYEz3M7ujtzkEXsk6np/YvPH16Ht/uL7
-	1haubQV4fuUeS+qVGpj7kTGtvFkXnp4mHkZsVyjAqCh45bYv0zvcKY1ECU7ThxkBY+77BdOFuvHXH
-	sZQafGfxec49ZMxMnTVBmBwislu5QDGJ3P8yIC9+Rd4pbEmoY6F5QZWhn+K8vrH03Vy0M0WGaABXD
-	QlARc7xxKtHladcXfZjQ==;
+	List-Owner; bh=JMjMgiaRz2gOghFwp1/l0z144wy45LT4unm63LE6OVI=; b=Vl09UjhnRFxGE/
+	QPYKKwmdDKm8rSG6HqOgOrFOsK6QVgz70OWzTsPygX/kGMOmrGBJkqK/HyOf+QVupf83oFsoq3hA1
+	bhBQ3sIudWOjDsqtAKjhFdmXTQJXbSmLLrtDrMuq7PTUGryceQEkZz14KVHfNBTpn54t2+lh9HI7U
+	n3Jbt0kgaMXXhnFH4yfBjh/1aiPEUE6DtmVmahN7Qhnh4wVY8KuUQqXOgZmhLx/NwLKSGQb2bDx3e
+	bV51SXS7Ful81uZJbs+NE8PmrfAKKKf5QrNtl/+sM/v2r0Lc+CkdY8wozT121xQvLrMsO0aq9MF8z
+	k/ekw0V2B2U1vCyaUN6g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgOz-00000008ZTr-12Oe;
+	id 1xfgOz-00000008ZTf-0hGc;
 	Mon, 21 Dec 2026 16:38:21 +0000
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+Received: from mail-pg1-x52c.google.com ([2607:f8b0:4864:20::52c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfgOu-00000008ZRb-1I7T
+	id 1xfgOq-00000008ZQU-3OKW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 16:38:17 +0000
-Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3b9619b0d0bso2400054a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:38:15 -0800 (PST)
+	Mon, 21 Dec 2026 16:38:14 +0000
+Received: by mail-pg1-x52c.google.com with SMTP id 41be03b00d2f7-ce1bc747a59so4056807a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 08:38:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797871095; x=1798475895; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797871092; x=1798475892; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cryVvbTeLqvmoNI5iYZ81U2LiExSJu9LLqggTCIgcbk=;
-        b=eFh12bqQXur5VtOtTZnLD90WmkbYFpovgmMTMt9/5AIMUeRODCz1BASRGp/mjFoVW3
-         SvnFIE0Vc/DrIPCD+af5+Eu3zHotK7hEDjk9/cHiJG6K9KRwZLh5APP12adJZxs5oKSY
-         jjwJ4ChFU0mSQy7eTatYTvzg+2U3FsIkiCmMhEaE1iQ7IlKp3Qne2+60gwboKAtd/gmN
-         Dz/JKRT53dOr1PW/X65GgX+31aPgEBn2OW9pm3D7LJbeuggUZWaENL+/jHuX8nMWRVeT
-         Keh+fPDhZ5rxko58eT166Kw+dsCrz1qllpm/zdqYMtB/4YhiuiLSNyarp8EKiytxWaD7
-         ATKg==
+        bh=JMjMgiaRz2gOghFwp1/l0z144wy45LT4unm63LE6OVI=;
+        b=BHBubdKWju7bVabF7Fh+74BExiKIpDr9+/VdNSxqgZrpSmkOE/6WahA3eakx85QMSk
+         OvAx6XMHd58sF72RECXcClhwkD1oWWoecCD2Awp9y8IMnOnZaJ4h/ta3Dy6AQHqhFkrh
+         in8C1vY0dLY+FDVYR+3fV0nE3e/XC+ZUFazh7dqWOj3Laf7VzS1U39DwEwUvhQ7xXQqu
+         SXQH0M9VthC5Hfgojs3b5f3z7+TsRaoeM687N8co38GF05679995d9DJejrXzWBcBvLu
+         zUX6f8n1bztyKQbRlg7oRSVTrklZiLp+s/PqUjr9ZFT2xRZ0nz9HhfzEz9mmIXp56Sqg
+         9QPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797871095; x=1798475895;
+        d=1e100.net; s=20260707; t=1797871092; x=1798475892;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cryVvbTeLqvmoNI5iYZ81U2LiExSJu9LLqggTCIgcbk=;
-        b=XH0zsrMt4CweC6h/0wRU16RH+8UbtPyObfxjX3TqbcuzlwNEPAsxAus1PO+zoIdEIe
-         p6qoHrIIk088WSL+4KrVrAZssjySciah7tFNPKEeKa6FB39PrvyFoSet6X/yvaVyiVyp
-         MxGOHNADxmipoYCRbSFgzBfOZpRnznt0WAIewtzxZQM/1qGfN++ysfKHkpzSos0Wn20p
-         RF2JcfyVDukcgfnJr0eJjk70PHuCKw/YtGU//AdK1Fma6cfre5MbVl5LKXYhZ1AVnNC4
-         QY1LPnaBqa2rUGhHB7lQky4J9t5P6MX5l0Yw32XQ//rkW8ztKk8yAFy6IB6aOxVLRZwS
-         9zKA==
-X-Forwarded-Encrypted: i=1; AL+hErGfvlTzTZJXBR5dKYDI/AothOpYtAvFGgbzRGJqpWaK4TlGO5voEdW5JgnEWA8j/jFiKSp71IyTzu7Ey0wVtFDH@lists.infradead.org
-X-Gm-Message-State: AB4q+uHa3Je+5LT7KjkKFMvwziXwjsXgkZcdmhjWZhqvESfued67Wrj8
-	6lRKAUtf4/9JUoN2GYQvCSc5YHjX7gy6jWugbcn+bSxnmVfg6kp4YXbvE01EbgqO3bQ=
-X-Gm-Gg: AZFdTZcRTlPQ6w63TBfCAsFc7wyguOCzedyA1SwpwSY+JwU6R/GbeSxyKdJlGqdvleS
-	lc0eZstkl9Hrm4HaurtP03C055PEQE9Wk6DG7Jvw9SUQ/UUjKRJcw/H0hT2ZysISIC87yVzNfQW
-	m59sF3RdXj57wlKfurrZBnZAtPt+CXig+LLD7+CWVobJjnYGCxVaLq0+unZbz4zZEc6pJMHRdrI
-	dUFXOhSXaXmavtKV2XTryYAytuvqWgtYS9XjMtjk+y4C7hrhDzqHa8VT624IhuR5SvP+BBBSJhy
-	U2OpXqRdw44kd2hcMuWyR/xRpSDIR9Is+ehJT+hzMuOYFZJa2w1FPCjoXO9WXFjR7+keiaRbxZH
-	R7Ht6RExBikMIvDkbOyRV4+MjhOGMi6a+B5WvTD4kwXTynTUg1FIYMm2M/yOaBzSrENALu1EMlg
-	bs+VEGlq6MKeuh2t3Y9cZ2WSGyu0CUwOXYhKcQhw8vNgM4yklEyGrn6m1fg9wUUYPVQzLSwcv1B
-	P4HZWNgtjiwgDZBliO9Jq4vq80kB0EM+BHMPaix8uEO2NdIH6+bOkGxC46+d8fHlG12iC0oIXcw
-	AhKxLH3N7jlnqva+5ZrvbMYqQ8p3Sn0lsNakAhmMkqzTwCntECXktCuT+Tj2nl3bdoiCfet7ICb
-	YUzLfc17wLN887E/pHX93vi8/wjXZZcGY5ik4hzvHUHm9vqjvn7TK52ypFwv7JHHp
-X-Received: by 2002:a17:90b:3d8e:b0:3b9:a4c7:4d4b with SMTP id 98e67ed59e1d1-3b9b3d6bb54mr5898830a91.62.1797871095179;
-        Mon, 21 Dec 2026 08:38:15 -0800 (PST)
+        bh=JMjMgiaRz2gOghFwp1/l0z144wy45LT4unm63LE6OVI=;
+        b=xwycVE7cXAnCd7+bAb8lJWTgjvRqkWpaZwr7C9P7vI2PvNgjN7ZD4cgsM26tA6Ou0x
+         u4l21LMRIl1ztGh//VKhPnvhJNR68TQ6+cSQreSASnczevgFsgfTBv4MFtiyF9kdopma
+         f+xiGURzcgLTWyJk5BbOzwgDH2q+k1Pm3+2AyWnFHYTWm2g2K9OXSFhZst5IQXaX7Bep
+         /MdwnoWRLU+O+MNhGGFwbzmiSUDYa/bYYuRsHziGaz3jxAE3sl+01e42/V3uLaNZX4kn
+         sMsQWW/wHoLF5YA0hFn6T514Cq01PGmRZLNZeER4K2SlGRj0cjqiO+Itw41JoFSCvKwp
+         /fRw==
+X-Forwarded-Encrypted: i=1; AL+hErF83P0jikOMkqwXMc3Zm58K8Nv06bFomDQx/Xc67aUx6xWF7x05A9/KL2pp1Q5ixIpwP7BPd+7/wFdaQKcBUZ9i@lists.infradead.org
+X-Gm-Message-State: AB4q+uHYnpnhOCDmU8XD97XctVKV8UlivmTiJDVKfvoHAd1blKtjvmzE
+	ZxGoK8FRRz34TtukjKampV3e/Zc7aV6P3oDiIpphiNFXjQ6N7/0q0IF7
+X-Gm-Gg: AZFdTZeWJE7hTS4TofJnjTBiiNFi+Dt/hz8RTFOulPCdA0Ei6hh78Y6CCMl2U+W5i+f
+	cIxZu+2lNc1pf/VwuRit0dXcr2Hzz87vBj/c+VM6m+o7LebXHld4cBrN8azf3JSt6Zr7q6sbDZl
+	bUbGR0pFC3Lv6s534zvYia0LknDYdj+mj41fzUm9Gf1roQydNYvZbPV+vx4hEd7ggU/wj07rCvX
+	+j37CTCm/sJ+D3TWUhafBBxsMf9GumtsGsrYZeLkm20TAqpTLGUXEnTR/orddw2daGmdJy5HeIS
+	rTgOBkHdvRNSzETVNdUIPZTHcOGJKD6Q9QpgrtJIzcNQyrcBC+4sVzQZGOv/J/QL6aHjtFUoCxd
+	peEVJW0NqtaL1ZzlDlaA2HUWpk1bBsrRLMtHBSwrGzHt/VUB5zn2fKKH+EOvuLHUkUevYzg5v8V
+	KYEsWiMsJdZbNGRptIpNgfMnydZrgFRz4757QbqDTCYi7m0kQlYXiwW/8kmunRMVwwP6f/tVRY8
+	6q0Z9+PykAl+I45lE9X3HiYeOYp1CWWkv/Tj67wxluei3CoKFFUkckS1gDFo27fwZv3NcQ+pdzT
+	S7tLiv7Bduro/WP1HsaXoNFd/pFNB7y60RpOAgdXdyr8K651zxlF1h3QsD9pJZJqPuYGTMH+hp8
+	PrMYDZ2H/rC4gMrzqC2IfzcPIh4kWdw8W4sq3SjHbKUeg0SdAIevS5VlxdOiqZm71
+X-Received: by 2002:a17:90b:2645:b0:3bb:882c:56a3 with SMTP id 98e67ed59e1d1-3bb882c5fb0mr2355778a91.4.1797871091819;
+        Mon, 21 Dec 2026 08:38:11 -0800 (PST)
 Received: from NV-9MNJ414.nvidia.com (2001-b011-2019-f1ff-b52f-fe05-2019-2640.dynamic-ip6.hinet.net. [2001:b011:2019:f1ff:b52f:fe05:2019:2640])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm8249663a91.8.2026.12.21.08.38.12
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb7415ffd7sm8249663a91.8.2026.12.21.08.38.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 08:38:14 -0800 (PST)
+        Mon, 21 Dec 2026 08:38:11 -0800 (PST)
 From: Yiwei Lin <s921975628@gmail.com>
 To: Inki Dae <inki.dae@samsung.com>,
 	Seung-Woo Kim <sw0312.kim@samsung.com>,
@@ -89,9 +89,9 @@ Cc: Maxime Ripard <mripard@kernel.org>,
 	dri-devel@lists.freedesktop.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-samsung-soc@vger.kernel.org
-Subject: [PATCH 2/2] drm/exynos: decon: Fix double disable on unbind
-Date: Tue, 22 Dec 2026 00:38:00 +0800
-Message-Id: <20261221163800.14863-3-s921975628@gmail.com>
+Subject: [PATCH 1/2] drm/exynos: fimd: Fix runtime PM usage counter underflow
+Date: Tue, 22 Dec 2026 00:37:59 +0800
+Message-Id: <20261221163800.14863-2-s921975628@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261221163800.14863-1-s921975628@gmail.com>
 References: <20261221163800.14863-1-s921975628@gmail.com>
@@ -99,8 +99,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_083816_365774_0190EDE2 
-X-CRM114-Status: GOOD (  11.82  )
+X-CRM114-CacheID: sfid-20261221_083812_850687_721308D5 
+X-CRM114-Status: GOOD (  12.79  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,47 +120,38 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-exynos_drm_unbind() disables all CRTCs with drm_atomic_helper_shutdown()
-before it unbinds the components, yet decon_unbind() calls
-decon_atomic_disable() once more. The second call drops a runtime PM
-reference that is no longer held and underflows the usage counter.
+fimd_atomic_enable() clears ctx->suspended before resuming the device.
+If the resume fails, the flag still says powered, so the next
+fimd_atomic_disable() drops a reference that was never taken.
 
-Drop the redundant call from both DECON drivers.
+Clear the flag only after the resume succeeds.
 
-Fixes: 16ac5b21b31b ("drm/exynos: Call drm_atomic_helper_shutdown() at shutdown/unbind time")
-Fixes: e1361a4f1be9 ("drm/exynos: exynos7_drm_decon: remove ctx->suspended")
+Fixes: 445d3bed75de ("drm/exynos: use pm_runtime_resume_and_get()")
 Signed-off-by: Yiwei Lin <s921975628@gmail.com>
 ---
- drivers/gpu/drm/exynos/exynos5433_drm_decon.c | 2 --
- drivers/gpu/drm/exynos/exynos7_drm_decon.c    | 2 --
- 2 files changed, 4 deletions(-)
+ drivers/gpu/drm/exynos/exynos_drm_fimd.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos5433_drm_decon.c b/drivers/gpu/drm/exynos/exynos5433_drm_decon.c
-index 4393ed768996c..b7f23eb53de4c 100644
---- a/drivers/gpu/drm/exynos/exynos5433_drm_decon.c
-+++ b/drivers/gpu/drm/exynos/exynos5433_drm_decon.c
-@@ -659,8 +659,6 @@ static void decon_unbind(struct device *dev, struct device *master, void *data)
- {
- 	struct decon_context *ctx = dev_get_drvdata(dev);
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+index 60af868ac2141..a1118a501f1af 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
+@@ -945,13 +945,13 @@ static void fimd_atomic_enable(struct exynos_drm_crtc *crtc)
+ 	if (!ctx->suspended)
+ 		return;
  
--	decon_atomic_disable(ctx->crtc);
+-	ctx->suspended = false;
 -
- 	/* detach this sub driver from iommu mapping if supported. */
- 	exynos_drm_unregister_dma(ctx->drm_dev, ctx->dev, &ctx->dma_priv);
- }
-diff --git a/drivers/gpu/drm/exynos/exynos7_drm_decon.c b/drivers/gpu/drm/exynos/exynos7_drm_decon.c
-index 3ab5d35867923..265847fd0aa3b 100644
---- a/drivers/gpu/drm/exynos/exynos7_drm_decon.c
-+++ b/drivers/gpu/drm/exynos/exynos7_drm_decon.c
-@@ -665,8 +665,6 @@ static void decon_unbind(struct device *dev, struct device *master,
- {
- 	struct decon_context *ctx = dev_get_drvdata(dev);
+ 	if (pm_runtime_resume_and_get(ctx->dev) < 0) {
+ 		dev_warn(ctx->dev, "failed to enable FIMD device.\n");
+ 		return;
+ 	}
  
--	decon_atomic_disable(ctx->crtc);
--
- 	if (ctx->encoder)
- 		exynos_dpi_remove(ctx->encoder);
- 
++	ctx->suspended = false;
++
+ 	/* if vblank was enabled status, enable it again. */
+ 	if (test_and_clear_bit(0, &ctx->irq_flags))
+ 		fimd_enable_vblank(ctx->crtc);
 -- 
 2.34.1
 
