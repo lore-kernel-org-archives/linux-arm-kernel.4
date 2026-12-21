@@ -2,65 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3381C606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 14:30:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E55E6606A6AE
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 14:31:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DUPstesh;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=r8ODsM9Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2B2/rAuh;
+	dkim=pass (1024-bit key) header.d=amarulasolutions.com header.i=@amarulasolutions.com header.a=rsa-sha256 header.s=google header.b=S90CXHtl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=KFnESf1YBqSKZs0CDN1p0VKcX50WuJGmG9Nw9ewUo3M=; b=DUPsteshI34kOJeyCDJXIAD1z7
-	jQHhPktzuu42azuaUcuOvFrsX2z/LKnuwW1odr89Rcw3D4DfBRVMYAXA6+4oxv3Xoku4zkhZQIg4O
-	qG/Qe5rsBYOMRavJJ172xvUVM+PcH950uLF9r3KpnQfwW7QWVPiz7AQ65JehAQHtonsrVgMRbmJ0G
-	rDh7+qrS+qU60zQ3gaIudZjqdqt59KYotSzfUdOtm7sa80pFhfBVAynBR/KjY2V3lhHzxQZT/3i3G
-	ueLzAkkB/FIYuWIuyvOihSW5QPNkYGyeWOGs96Ac5jAIC8kyFZeF4efrsgX5p7tr0h6PZDI8Tdn+S
-	HNbGHvZg==;
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=; b=2B2/rAuh0mK1Uz
+	/NWL/AdsYOtGASvGqcEjA1Uj49GANge0x7UpMEQgcdd5z89wqg+6k6UgBYHrAZZu31a68fmJK2suF
+	wXoXP1R2dTfKaEW4hGmGX0oO9+kf4qkZ9TSgmJ9sTnAzZS8jGc0/n0Zwjei+SN6CDisbXafwqkzN3
+	9MwiT6zIt4KtzpaCi9m6b0bbdY3BSJJ+f5G92oBFPJO7GQviIuoMzgzWASs1DcGhWWLB73PASzaCI
+	cWIVwNjr/1RDAoGjKHrevQf7l/kpOdd9RWCnjQ011UhMFSTdSKBBc5JcL1wwB4MGIFnl+/1u62siR
+	3dX6zpTujXTYdeWox7Xw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfePE-00000008IBO-2gZQ;
-	Mon, 21 Dec 2026 14:30:28 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xfePz-00000008IM3-3GUk;
+	Mon, 21 Dec 2026 14:31:15 +0000
+Received: from mail-yw1-x1136.google.com ([2607:f8b0:4864:20::1136])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfeP9-00000008I9n-3Oce
+	id 1xfePx-00000008IKV-06aE
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 14:30:27 +0000
-Received: from localhost.localdomain (unknown [113.81.84.235])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71b54b00b;
-	Mon, 21 Dec 2026 22:30:17 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH v3] firmware: imx: scu: validate hdr->size in imx_scu_rx_callback()
-Date: Mon, 21 Dec 2026 22:30:17 +0800
-Message-ID: <20261221143017.40278-1-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
+	Mon, 21 Dec 2026 14:31:14 +0000
+Received: by mail-yw1-x1136.google.com with SMTP id 00721157ae682-8b90f99dfb4so3557607b3.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 06:31:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797863471; cv=none;
+        d=google.com; s=arc-20260327;
+        b=oL69S9EW2tUcOe2xZ8Qy/G7tNhyzexORttyX/wDue65y//h3w9b+SknktmM2JrOzl5
+         f+tjjMxfdqDa7/1ptjFxawIgiWx29Jcp4L9hykEwZka0QyE1L9Z/CyWmd+x53pREfgPk
+         AIzXIAC0gbrVb2v53IDQx4e57ioZymOtDPYANm9RHu4YyVFrmPs5fq3Okajqrk3s4Xvl
+         iyTDQuVvDKMH+pLAOieFFJu69FurPXSH5cL+o30GflSETyGzJdMZrFaYvc+SyHaaj4tD
+         NNd6G3jMYHf0kei3WwJrmypwmCRAgbhm1otA0xd3PeeZn5wAPTeStxl9VY+a+EmnT3Hh
+         ezww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+        fh=1Au4qC7/h9+FaFCu46q9LEzcNh7K1rbpMVbEqwhTC/Q=;
+        b=HDXocNFKckcEU5nDqowsvv5U98Bqr8wMT3exGO0BQRAo9bfagHaFHwZG0pDljL4QtU
+         Em/An0JiRXth6brzPTXdQchvAL41SwJZ6X/y0j6of3V6xl0IFhaB9BDlUTA1Hf0mb05o
+         KIP/SPhzc+4+/adhq46KJAble+JXxRscYebHuThiw71XB6MmWLq/YdxND5chprPJ/qC+
+         HbPXhhfOQgwCIguHHlqksikjo7z1AH8KICm0MQaM3Gm5N4qET7g9HutYj5StRhAx+Ryb
+         HYFPJ0i9NXc+GAD60B9nJuptFGnUdpnODCpybed9vAXK9escInzgHhE9gdzW8pRQvZCY
+         +U+w==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amarulasolutions.com; s=google; t=1797863471; x=1798468271; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+        b=S90CXHtlyn77e6BXgn/mku5Wi8fhHFNoo45txF6iSFC51ZnrTAFzlC1jtNmeZ1nAqN
+         8/an5LV0NYx3lAM1omxXFH69D4wNcgO6osQMXRs4r3QxrFRj8Po1up1ebQ9ZiDBtRqDq
+         YzO3Ba0XRlTjZJzjyR2y7LqDmZvQvwxFZno0o=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797863471; x=1798468271;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1efkh0toDtyLv25PPyt9RSyT0/LipMGNy/fZDdQQ6tE=;
+        b=RayM4WMru8QbJ7hdKo0F9vWJeoko65Lvoq/S0wTVg6IH9IyBZs4CKH2uLjTDUAJkml
+         g3SOhCPdtaNm+xG/cBe5NNq6D1k5EjNJdW2eUGS1EkuTJkZsPEzYXuMkUqCsWx6zn8Pu
+         S7dc2oUeto5xxkU2hdc0/qNfpMGmj/WrVH8AZJHfinjb6j0sKsMxW35DFBo02Dfke/Cf
+         rvUy3HmWe86PZPxbn4XIvJ0VhCxdkK7mCPp7n5piMHWtDb3kf/Qo7BPPBm4AiC8SrKE9
+         Tblncd6bAhVo30uZNv3tvx/dqT7G+SWnpGMpwR2qpjiqT3uCTapgqQEd/8dAqzePY2MB
+         t/kw==
+X-Forwarded-Encrypted: i=1; AL+hErG8epbKxSksyTTFefGk/WJDnNLuHQxutjs1SAQH8b9f7myuYGKldl5oEcpN+Vek0dfrUOXwcYAfc5Hi2a/9RQl8@lists.infradead.org
+X-Gm-Message-State: AB4q+uE66uaOQoRcWGjNfBdeXFIhQiEtzmCTe4Z2ZPOj5DK+xXGQbZow
+	o+l9HIS8VHTtMKRFdzOXyvgmmcqmiUKLWTdNBGBGvqNnQFYaGQwUq4t2UyrsczdO5bjn+VFk5Yw
+	DhVb6Cjs6X70FybrVb6ejZuWO9d5vWgkyXpy31kg97Q==
+X-Gm-Gg: AZFdTZeTV6cUzRGv3Tn+ePtzOFq1wjDUm1j8XBPgEYz9iZUDysGBcfFnjDsr8DYIG0j
+	OlaE0BdUAY0hev6B0FEsieYLt9JAN95HMi7NUElRQ+l2iFRyxiaNbgKoIhxSr6IhkrrnMhpHSTK
+	BDqYOMA7l8IlBI9FBZx4IATZ9hsU7nL1Aglb7pTWmGAoebcQ8kOhkcxMjdE+pqDp8KGt5/Fb2Q+
+	By1UAZoARU5jx2U6/XmlcJSNtUiYy+vAuLVyaEaUSpZ3QjToKqf2UF1kEUYE1t7EzW+4cWQrVQE
+	W3T3ZohbWS5xQgS354IfzMg/XbJho70tlGEqWwK4WZwqGzK3Ql0SvXRNKYwLcuJh9VxzlXCCCPU
+	XNFUZDrzD7PNbmVCqI41FwfeJbXPZfMwAA+VAs//4m9+oFbLX6bgi+BjBl0GvyCaYlIq//yM9sv
+	CT/BxVkVray9SVkA==
+X-Received: by 2002:a05:690e:4853:b0:67d:994d:3923 with SMTP id
+ 956f58d0204a3-681da78b007mr1020258d50.70.1797863471561; Mon, 21 Dec 2026
+ 06:31:11 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa29902a81103a1kunmfd95f9ffffdb9
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHUseVkpNHkIYGh9ISRhJQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKSkhVQ0pVQ09VSUhOWVdZFhoPEhUdFFlBWU9LSFVKS0lCTU
-	hKVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=r8ODsM9YHLv22FcqfMRJVX1GFGiLSIDWWoFwkI/54FI7gXwSYSg6AvEdkjQ5GJIGLDrzdHftGoQx7r3+QaqgSYCXG2eEZkmPH4IujSLgUEmnGLAict7Bf44fHvPERUiZnp2UqMFQAlSrgI3JBq65qDSvqsseo/UKxcPQVE7PUas=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=KFnESf1YBqSKZs0CDN1p0VKcX50WuJGmG9Nw9ewUo3M=;
-	h=date:mime-version:subject:message-id:from;
+References: <20261219075052.3490810-1-dario.binacchi@amarulasolutions.com>
+ <20261221101846.GO7232@e132581.arm.com> <20261221-new-sage-elephant-bdcd20@sudeepholla>
+ <20261221115957.GQ7232@e132581.arm.com> <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+In-Reply-To: <20261221-comical-righteous-anaconda-f6c911@sudeepholla>
+From: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Date: Mon, 21 Dec 2026 15:31:00 +0100
+X-Gm-Features: Aa3M54oe_JbbocIUchO2pWyuHxoBEtu4XINVJ0bVUSGam47wW0JrqHLALYopYC8
+Message-ID: <CABGWkvoGch4tV5toNXPzu+L+J56YTzkHnPxV+RGaXWUONDYG7w@mail.gmail.com>
+Subject: Re: [PATCH v2] arm64: dts: imx8mp: Set arm,primecell-periphid in the
+ ETM nodes
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Leo Yan <leo.yan@arm.com>, Frank Li <Frank.Li@nxp.com>, coresight@lists.linaro.org, 
+	regressions@lists.linux.dev, Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Lorenzo Pieralisi <lpieralisi@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, "Rafael J . Wysocki" <rafael@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, James Clark <james.clark@linaro.org>, linux-pm@vger.kernel.org, 
+	Mike Leach <mike.leach@arm.com>, Christian Loehle <christian.loehle@arm.com>, 
+	linux-amarula@amarulasolutions.com, Peng Fan <peng.fan@nxp.com>, 
+	michael@amarulasolutions.com, Conor Dooley <conor+dt@kernel.org>, 
+	Fabio Estevam <festevam@gmail.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Pengutronix Kernel Team <kernel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawnguo@kernel.org>, devicetree@vger.kernel.org, 
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_063024_516653_3AB3EB3D 
-X-CRM114-Status: GOOD (  23.87  )
+X-CRM114-CacheID: sfid-20261221_063113_562413_B6BFA1F1 
+X-CRM114-Status: GOOD (  33.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -72,384 +128,100 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-While imx_scu_ipc_write() checks that outbound hdr.size does not exceed
-IMX_SC_RPC_MAX_MSG (8 words), imx_scu_rx_callback() trusts the 8-bit
-hdr->size returned by the SCU firmware in fast_ipc mode and copies
-hdr->size 32-bit words directly into the caller buffer without bounds
-checking. Because imx_mu_specific_rx() permits messages up to
-sizeof(struct imx_sc_rpc_msg_max) / 4 (31 words) and in-tree callers of
-imx_scu_call_rpc() pass stack-allocated structs of 2 to 4 words, an
-oversized SCU response can overflow the caller stack buffer, while
-hdr->size == 0 still overwrites word 0 and signals completion.
+Hi Sudeep,
 
-In non-fast_ipc mode, rx_size > 4 only logs a warning before writing out
-of bounds, rx_size == 0 stalls until MAX_RX_TIMEOUT, and tracking words
-with a simple counter instead of per-channel indices can complete
-prematurely or desynchronize across RPCs. In addition, storing the
-caller stack pointer in sc_ipc->msg without synchronization exposes it
-to late RX callbacks after a timeout.
+On Mon, Dec 21, 2026 at 3:00=E2=80=AFPM Sudeep Holla <sudeep.holla@kernel.o=
+rg> wrote:
+>
+> On Mon, Dec 21, 2026 at 11:59:57AM +0000, Leo Yan wrote:
+> > On Mon, Dec 21, 2026 at 11:33:54AM +0000, Sudeep Holla wrote:
+> >
+> > [...]
+> >
+> > > > The change below uses a CPU hotplug callback to read the ID on that
+> > > > CPU, either at device registration or when the CPU comes online.
+> > > > Could you confirm if it can fix the issue?
+> > > >
+> > >
+> > > Well that is still not complete solution as we may need to take care =
+of
+> > > the same in CPU suspend/resume path ?
+> >
+> > If the CPU is already online, cpuhp_state_add_instance() runs the
+> > callback on that CPU. If the CPU is idle, it has to wake up to read
+> > the ID. So I don't see how the local read could race with CPU
+> > suspend or resume. Am I missing anything?
+> >
+>
+> OK, if it is always local read, then it should be fine. I was thinking if
+> there is any sysfs entry that can be force read on any CPUs.
 
-Pass the caller buffer capacity determined via __struct_size() into
-__imx_scu_call_rpc() (keeping the exported imx_scu_call_rpc() function
-symbol for binary compatibility) and stage incoming responses in an
-internal sc_ipc->rx_buf[] bounded by sc_ipc->max_rx_size before copying
-into the caller buffer. In non-fast_ipc mode, track received channels
-with a bitmask (sc_ipc->rx_mask) and drain up to SCU_MU_RX_CHAN_NUM
-words on oversized headers before completing with -EPROTO so trailing
-channel IRQs do not spill into the next RPC. Synchronize RX state and
-completion handoff with sc_ipc->rx_lock using guard() and
-scoped_guard().
+On this SoC a local read does not seem to be enough. A read of the etm1
+registers done on CPU1 blocks while CPU0 is in cpu-pd-wait, until CPU0
+wakes up. With CPU0 offline it never returns. CPU1 powered down does no
+harm to a read done on CPU0.
 
-Fixes: edbee095fafb ("firmware: imx: add SCU firmware driver support")
-Fixes: f25a066d1a07 ("firmware: imx-scu: Support one TX and one RX")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
- drivers/firmware/imx/imx-scu.c   | 174 +++++++++++++++++++++++--------
- include/linux/firmware/imx/ipc.h |  10 ++
- 2 files changed, 143 insertions(+), 41 deletions(-)
+So here the access depends on the power of CPU0, whatever CPU the ETM
+belongs to. I asked Frank and Peng about it in the notes of the patch.
 
-diff --git a/drivers/firmware/imx/imx-scu.c b/drivers/firmware/imx/imx-scu.c
-index d879565dc..553b0d621 100644
---- a/drivers/firmware/imx/imx-scu.c
-+++ b/drivers/firmware/imx/imx-scu.c
-@@ -7,6 +7,8 @@
-  *
-  */
- 
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
- #include <linux/err.h>
- #include <linux/firmware/imx/ipc.h>
- #include <linux/firmware/imx/sci.h>
-@@ -14,13 +16,17 @@
- #include <linux/irq.h>
- #include <linux/kernel.h>
- #include <linux/mailbox_client.h>
-+#include <linux/minmax.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
- #include <linux/of.h>
- #include <linux/of_platform.h>
- #include <linux/platform_device.h>
-+#include <linux/spinlock.h>
-+#include <linux/string.h>
- 
- #define SCU_MU_CHAN_NUM		8
-+#define SCU_MU_RX_CHAN_NUM	(SCU_MU_CHAN_NUM / 2)
- #define MAX_RX_TIMEOUT		(msecs_to_jiffies(3000))
- 
- struct imx_sc_chan {
-@@ -37,13 +43,17 @@ struct imx_sc_ipc {
- 	struct imx_sc_chan chans[SCU_MU_CHAN_NUM];
- 	struct device *dev;
- 	struct mutex lock;
-+	/* protects rx_buf, max_rx_size, rx_size, rx_mask, rx_err, and done */
-+	spinlock_t rx_lock;
- 	struct completion done;
- 	bool fast_ipc;
- 
- 	/* temporarily store the SCU msg */
--	u32 *msg;
-+	u32 rx_buf[IMX_SC_RPC_MAX_MSG];
-+	u8 max_rx_size;
- 	u8 rx_size;
--	u8 count;
-+	u8 rx_mask;
-+	int rx_err;
- };
- 
- /*
-@@ -130,44 +140,84 @@ static void imx_scu_rx_callback(struct mbox_client *c, void *msg)
- 	struct imx_sc_ipc *sc_ipc = sc_chan->sc_ipc;
- 	struct imx_sc_rpc_msg *hdr;
- 	u32 *data = msg;
-+	u8 expected;
- 	int i;
- 
--	if (!sc_ipc->msg) {
-+	guard(spinlock_irqsave)(&sc_ipc->rx_lock);
-+
-+	if (!sc_ipc->max_rx_size) {
- 		dev_warn(sc_ipc->dev, "unexpected rx idx %d 0x%08x, ignore!\n",
--				sc_chan->idx, *data);
-+			 sc_chan->idx, *data);
- 		return;
- 	}
- 
- 	if (sc_ipc->fast_ipc) {
- 		hdr = msg;
- 		sc_ipc->rx_size = hdr->size;
--		sc_ipc->msg[0] = *data++;
-+		if (!sc_ipc->rx_size || sc_ipc->rx_size > sc_ipc->max_rx_size) {
-+			dev_warn(sc_ipc->dev, "Invalid rx size %u (max %u)\n",
-+				 sc_ipc->rx_size, sc_ipc->max_rx_size);
-+			sc_ipc->rx_err = -EPROTO;
-+			sc_ipc->max_rx_size = 0;
-+			complete(&sc_ipc->done);
-+			return;
-+		}
- 
--		for (i = 1; i < sc_ipc->rx_size; i++)
--			sc_ipc->msg[i] = *data++;
-+		for (i = 0; i < sc_ipc->rx_size; i++)
-+			sc_ipc->rx_buf[i] = data[i];
- 
-+		sc_ipc->max_rx_size = 0;
- 		complete(&sc_ipc->done);
-+		return;
-+	}
- 
-+	if (sc_chan->idx < 0 || sc_chan->idx >= SCU_MU_RX_CHAN_NUM)
-+		return;
-+
-+	if (sc_ipc->rx_mask & BIT(sc_chan->idx)) {
-+		dev_warn(sc_ipc->dev, "duplicate rx idx %d 0x%08x\n",
-+			 sc_chan->idx, *data);
-+		sc_ipc->rx_err = -EPROTO;
-+		sc_ipc->max_rx_size = 0;
-+		complete(&sc_ipc->done);
- 		return;
- 	}
- 
- 	if (sc_chan->idx == 0) {
- 		hdr = msg;
--		sc_ipc->rx_size = hdr->size;
--		dev_dbg(sc_ipc->dev, "msg rx size %u\n", sc_ipc->rx_size);
--		if (sc_ipc->rx_size > 4)
--			dev_warn(sc_ipc->dev, "RPC does not support receiving over 4 words: %u\n",
--				 sc_ipc->rx_size);
-+		dev_dbg(sc_ipc->dev, "msg rx size %u\n", hdr->size);
-+		if (!hdr->size || hdr->size > sc_ipc->max_rx_size) {
-+			dev_warn(sc_ipc->dev, "Invalid rx size %u (max %u)\n",
-+				 hdr->size, sc_ipc->max_rx_size);
-+			sc_ipc->rx_err = -EPROTO;
-+			sc_ipc->rx_size = clamp_t(u8, hdr->size, 1,
-+						  SCU_MU_RX_CHAN_NUM);
-+		} else {
-+			sc_ipc->rx_size = hdr->size;
-+			if (sc_ipc->rx_mask & ~GENMASK(hdr->size - 1, 0))
-+				dev_warn(sc_ipc->dev,
-+					 "unexpected rx mask 0x%x for size %u\n",
-+					 sc_ipc->rx_mask, hdr->size);
-+		}
-+	} else if (sc_ipc->rx_size && sc_chan->idx >= sc_ipc->rx_size) {
-+		dev_warn(sc_ipc->dev, "unexpected rx idx %d 0x%08x, ignore!\n",
-+			 sc_chan->idx, *data);
-+		return;
- 	}
- 
--	sc_ipc->msg[sc_chan->idx] = *data;
--	sc_ipc->count++;
-+	sc_ipc->rx_buf[sc_chan->idx] = *data;
-+	sc_ipc->rx_mask |= BIT(sc_chan->idx);
- 
--	dev_dbg(sc_ipc->dev, "mu %u msg %u 0x%x\n", sc_chan->idx,
--		sc_ipc->count, *data);
-+	dev_dbg(sc_ipc->dev, "mu %d mask 0x%x 0x%x\n", sc_chan->idx,
-+		sc_ipc->rx_mask, *data);
- 
--	if ((sc_ipc->rx_size != 0) && (sc_ipc->count == sc_ipc->rx_size))
--		complete(&sc_ipc->done);
-+	if (sc_ipc->rx_size) {
-+		expected = GENMASK(sc_ipc->rx_size - 1, 0);
-+		if ((sc_ipc->rx_mask & expected) == expected) {
-+			sc_ipc->max_rx_size = 0;
-+			complete(&sc_ipc->done);
-+		}
-+	}
- }
- 
- static int imx_scu_ipc_write(struct imx_sc_ipc *sc_ipc, void *msg)
-@@ -215,40 +265,77 @@ static int imx_scu_ipc_write(struct imx_sc_ipc *sc_ipc, void *msg)
- /*
-  * RPC command/response
-  */
--int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
-+int __imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, size_t max_size,
-+		       bool have_resp)
- {
--	uint8_t saved_svc, saved_func;
-+	u8 saved_svc = 0, saved_func = 0;
- 	struct imx_sc_rpc_msg *hdr;
-+	u8 max_rx_size = 0;
-+	u8 rx_size = 0;
-+	u8 max_words;
- 	int ret;
- 
- 	if (WARN_ON(!sc_ipc || !msg))
- 		return -EINVAL;
- 
--	mutex_lock(&sc_ipc->lock);
--	reinit_completion(&sc_ipc->done);
-+	if (max_size < sizeof(struct imx_sc_rpc_msg))
-+		return -EINVAL;
-+
-+	hdr = msg;
-+	max_words = min_t(size_t, max_size / sizeof(u32), IMX_SC_RPC_MAX_MSG);
-+	if (!hdr->size || hdr->size > max_words)
-+		return -EINVAL;
- 
- 	if (have_resp) {
--		sc_ipc->msg = msg;
--		saved_svc = ((struct imx_sc_rpc_msg *)msg)->svc;
--		saved_func = ((struct imx_sc_rpc_msg *)msg)->func;
-+		max_rx_size = min_t(u8, max_words,
-+				    sc_ipc->fast_ipc ? IMX_SC_RPC_MAX_MSG :
-+						       SCU_MU_RX_CHAN_NUM);
-+		saved_svc = hdr->svc;
-+		saved_func = hdr->func;
- 	}
--	sc_ipc->count = 0;
-+
-+	guard(mutex)(&sc_ipc->lock);
-+
-+	scoped_guard(spinlock_irqsave, &sc_ipc->rx_lock) {
-+		reinit_completion(&sc_ipc->done);
-+		sc_ipc->max_rx_size = max_rx_size;
-+		sc_ipc->rx_size = 0;
-+		sc_ipc->rx_mask = 0;
-+		sc_ipc->rx_err = 0;
-+	}
-+
- 	ret = imx_scu_ipc_write(sc_ipc, msg);
- 	if (ret < 0) {
-+		scoped_guard(spinlock_irqsave, &sc_ipc->rx_lock)
-+			sc_ipc->max_rx_size = 0;
- 		dev_err(sc_ipc->dev, "RPC send msg failed: %d\n", ret);
--		goto out;
-+		return imx_sc_to_linux_errno(ret);
- 	}
- 
- 	if (have_resp) {
--		if (!wait_for_completion_timeout(&sc_ipc->done,
--						 MAX_RX_TIMEOUT)) {
--			dev_err(sc_ipc->dev, "RPC send msg timeout\n");
--			mutex_unlock(&sc_ipc->lock);
--			return -ETIMEDOUT;
-+		unsigned long left;
-+
-+		left = wait_for_completion_timeout(&sc_ipc->done,
-+						   MAX_RX_TIMEOUT);
-+		scoped_guard(spinlock_irqsave, &sc_ipc->rx_lock) {
-+			sc_ipc->max_rx_size = 0;
-+			if (sc_ipc->rx_err)
-+				ret = sc_ipc->rx_err;
-+			else if (!left)
-+				ret = -ETIMEDOUT;
-+			else
-+				rx_size = sc_ipc->rx_size;
- 		}
- 
-+		if (ret < 0) {
-+			if (ret == -ETIMEDOUT)
-+				dev_err(sc_ipc->dev, "RPC send msg timeout\n");
-+			return ret;
-+		}
-+
-+		memcpy(msg, sc_ipc->rx_buf, rx_size * sizeof(u32));
-+
- 		/* response status is stored in hdr->func field */
--		hdr = msg;
- 		ret = hdr->func;
- 		/*
- 		 * Some special SCU firmware APIs do NOT have return value
-@@ -257,19 +344,22 @@ int imx_scu_call_rpc(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
- 		 * should be treated as return success always.
- 		 */
- 		if ((saved_svc == IMX_SC_RPC_SVC_MISC) &&
--			(saved_func == IMX_SC_MISC_FUNC_UNIQUE_ID ||
--			 saved_func == IMX_SC_MISC_FUNC_GET_BUTTON_STATUS))
-+		    (saved_func == IMX_SC_MISC_FUNC_UNIQUE_ID ||
-+		     saved_func == IMX_SC_MISC_FUNC_GET_BUTTON_STATUS))
- 			ret = 0;
- 	}
- 
--out:
--	sc_ipc->msg = NULL;
--	mutex_unlock(&sc_ipc->lock);
--
- 	dev_dbg(sc_ipc->dev, "RPC SVC done\n");
- 
- 	return imx_sc_to_linux_errno(ret);
- }
-+EXPORT_SYMBOL(__imx_scu_call_rpc);
-+
-+int (imx_scu_call_rpc)(struct imx_sc_ipc *sc_ipc, void *msg, bool have_resp)
-+{
-+	return __imx_scu_call_rpc(sc_ipc, msg,
-+				  IMX_SC_RPC_MAX_MSG * sizeof(u32), have_resp);
-+}
- EXPORT_SYMBOL(imx_scu_call_rpc);
- 
- static int imx_scu_probe(struct platform_device *pdev)
-@@ -288,6 +378,10 @@ static int imx_scu_probe(struct platform_device *pdev)
- 	if (!sc_ipc)
- 		return -ENOMEM;
- 
-+	sc_ipc->dev = dev;
-+	spin_lock_init(&sc_ipc->rx_lock);
-+	init_completion(&sc_ipc->done);
-+
- 	ret = of_parse_phandle_with_args(pdev->dev.of_node, "mboxes",
- 					 "#mbox-cells", 0, &args);
- 	if (ret)
-@@ -342,11 +436,9 @@ static int imx_scu_probe(struct platform_device *pdev)
- 			return ret;
- 	}
- 
--	sc_ipc->dev = dev;
- 	ret = devm_mutex_init(dev, &sc_ipc->lock);
- 	if (ret)
- 		return ret;
--	init_completion(&sc_ipc->done);
- 
- 	/*
- 	 * Consumers fetch the handle from their own probe, possibly on
-diff --git a/include/linux/firmware/imx/ipc.h b/include/linux/firmware/imx/ipc.h
-index 0b4643571..a295179d4 100644
---- a/include/linux/firmware/imx/ipc.h
-+++ b/include/linux/firmware/imx/ipc.h
-@@ -8,6 +8,7 @@
- #ifndef _SC_IPC_H
- #define _SC_IPC_H
- 
-+#include <linux/compiler_types.h>
- #include <linux/device.h>
- #include <linux/types.h>
- 
-@@ -35,6 +36,9 @@ struct imx_sc_rpc_msg {
- };
- 
- #ifdef CONFIG_IMX_SCU
-+int __imx_scu_call_rpc(struct imx_sc_ipc *ipc, void *msg, size_t max_size,
-+		       bool have_resp);
-+
- /*
-  * This is an function to send an RPC message over an IPC channel.
-  * It is called by client-side SCFW API function shims.
-@@ -47,6 +51,12 @@ struct imx_sc_rpc_msg {
-  * and returns the result in msg.
-  */
- int imx_scu_call_rpc(struct imx_sc_ipc *ipc, void *msg, bool have_resp);
-+#define imx_scu_call_rpc(ipc, msg, have_resp)				\
-+({									\
-+	void *__scu_msg = (msg);					\
-+	__imx_scu_call_rpc(ipc, __scu_msg, __struct_size(__scu_msg),	\
-+			   have_resp);					\
-+})
- 
- /*
-  * This function gets the default ipc handle used by SCU
--- 
-2.34.1
+>
+> > > Just disable coresight on this
+> > > platform or don't do power management. Looks like both are mutually
+> > > exclusive features on this platform(either because of h/w or f/w limi=
+tations)
+> >
+> > It's common to enable both CoreSight and CPU PM.
+> >
+>
+> Understood, I was referring only this platform.
+>
+> > The ETMv4 driver already reads the ETM registers on the local CPUs.
+> > CoreSight also has callbacks to save and restore context across CPU
+> > suspend and resume.
+> >
+>
+> Agreed.
+>
+> > I think we can keep both features enabled if the AMBA bus driver
+> > also reads the ID on the associated CPU.
+> >
+>
+> Ideally, it should be just power domain needs to be turned on to read
+> those registers.
 
+That matches what I see. The ETM nodes of imx8mp.dtsi have no
+power-domains property today.
+
+Thanks and regards,
+Dario
+> We can't may AMBA peripheral ID register reads CPU
+> specific, that may need some new binding. As Suzuki points out, the cpu
+> property doesn't explicitly call this out today and (re)using that may
+> cause issues as it was never intended for that and we may break
+> compatibility if we try to use it now.
+>
+> --
+> Regards,
+> Sudeep
+
+
+
+--=20
+Dario Binacchi
+Senior Embedded Software Engineer
+M. +39 328 0625246
+dario.binacchi@amarulasolutions.com
+=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=
+=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95=E2=80=95
+Amarula Solutions SRL
+ Via Felice Cavallotti 25D, 41012 Carpi, MO, IT
+info@amarulasolutions.com
+www.amarulasolutions.com
 
