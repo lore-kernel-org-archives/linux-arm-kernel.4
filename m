@@ -2,60 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0B7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:24:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28825606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 12:27:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cZ6WpbhL;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=HsxPj8II
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x7f9cS7v;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=DdkwTR5N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
 	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1qIuITo0b/4OiUMG92pMlwbPonAewymwr4O1LdJCTjw=; b=cZ6WpbhLr9bGyZ
-	Jm1YZyr9LBr0dT8fHHtAr3uw4ZfW46pfr0nGdwDF4pWqul/wvPUiGezxEXJwdTxIo68nmGvEdda7E
-	vpI1ymbwDqTFVlvTk4vu7EMnXeNau64elc3Cby1f0J5/Jkx4qzYAG1f4/XT4dMS5Vho8X+WTq8qT+
-	VKpZWeTrz8NAmS9DvwHljxPkbxbpfIFr5WObVVkCfIsMz+u73jbvgt87m37Nu5Wx6i4a19f4fPnxt
-	RgkIBF1S1iD9GwiFqWKxbB3VdRRjVbyzpRgZzhDipJOgLmtg58VBXiyijgawp+SFqaX21DMoy7rom
-	xVKFc/d0gSppxrT2JACQ==;
+	List-Owner; bh=0fFpujH2m7iEDSi5JD2d5uIS/sXCHqoZTXVAsEAQpqU=; b=x7f9cS7vFrdUbW
+	i6SQuDLMYHXj0WBterTJgTMmbVULlBs37z0zjIhwQAOxsFhPeavZZ6LxpdKDQpBRl01evEjjy/XO2
+	Ct8FW8PyKCaoLPVpjWTXPp0dHi2vDr6jXl9VfRF5/5uawpOa2Na0je6ap/smp7STsv77fohvWbhdZ
+	MgOGxlHDEfl8wKIDeQkxGjPtf/QO7NSe8361J4Cxlogdjyn1RSGMRHiy3HystfplEYEklBP8p3dM6
+	QD15N1mMSDar70JsGWejqLj9tLOv2wFOrcrqY33P42yefCmYT9+d3wuXru1G1HlP+G99laZ0/OUN4
+	ujGonryGQ402QQMnmiIQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcRD-00000007zU6-3vrD;
-	Mon, 21 Dec 2026 12:24:23 +0000
-Received: from mail-244121.protonmail.ch ([109.224.244.121])
+	id 1xfcU9-00000007zmC-2xAL;
+	Mon, 21 Dec 2026 12:27:26 +0000
+Received: from mail-24417.protonmail.ch ([109.224.244.17])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfcR8-00000007zSe-2LPN;
-	Mon, 21 Dec 2026 12:24:22 +0000
+	id 1xfcU6-00000007zlc-0VqK;
+	Mon, 21 Dec 2026 12:27:23 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797855855; x=1798115055;
-	bh=1qIuITo0b/4OiUMG92pMlwbPonAewymwr4O1LdJCTjw=;
+	s=protonmail3; t=1797856039; x=1798115239;
+	bh=0fFpujH2m7iEDSi5JD2d5uIS/sXCHqoZTXVAsEAQpqU=;
 	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
 	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
 	 Message-ID:BIMI-Selector;
-	b=HsxPj8IIh38DSHvoj9A5jsX9HqDmb3WJdjTk0EQbQY46Ycf8pXMZ5JSbP2oGpekXo
-	 OL/uKdWdniA2Exy2a/IdPpz6q0wv4HQjwtOzn7H70VI8SuRw/rFVdtHhE22C/vnTlJ
-	 Glq9fbGcdIzjuF/sLCCR4AK+qYaooyFIwe5MH2JaZDy4rZ35EUuR+7Skc5FXVaatb5
-	 Rw6aTKGdz0wMLq3TrwFtrSpO57ASG4SRsqZNI4HSzQKboXWyIFQe78RVS25l0dD61I
-	 ldyAQqDaofwXlqSzMUfHCqGb1oEcuf3mhPxlnRZsFA7pjbRRdPdP8JHX7jWqFQuEDV
-	 LuT0rXGqUA+oA==
-Date: Mon, 21 Dec 2026 12:24:06 +0000
+	b=DdkwTR5NuArEvFjPevQxQ1lbc4Erz9h8n6SXeluAlAWwSdcGtxjZMA38QVsgICUpr
+	 oLesiArBSJiCHDPaq9CgrUPIy7Ce+vFjKC5/5VgiZa38VdLovHThp7XsqihM8MUow+
+	 SlIAplMxpkQlkAMvotggsW1NwIsKfwo9EQ0Hn3f5zZd0T303pG1DC9uGBIK48MoPHr
+	 SW80qn+n7nqQvvjsOS3zneEqdqTnrlb/99qWDLDCnSAgnwDij2rD90YQFkh9oOe+MT
+	 zZCyE0XFW1DsWKjmxoLc9sxW1d6sVRKeaPloWjlFQhNlzk7ysdIyFQJUMA9TflI0Ix
+	 tIS21mvooPCzg==
+Date: Mon, 21 Dec 2026 12:27:13 +0000
 To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 From: Roman Vivchar <rva333@protonmail.com>
 Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 0/8] arm64: mediatek: initial support for mt6768
-Message-ID: <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com>
-In-Reply-To: <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com>
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com> <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com>
+Subject: Re: [PATCH 6/8] watchdog: mediatek: add mt6768
+Message-ID: <NMotS2Ysd0W5xktPFfXfoy-qWZpyv562Xr3y8NJ4K_nSolPFA_Z8t_pXi7_SeYKjo1O-B1m1VIVoORVeXePG4la6nD_Y-zYRXjJMYwuIzmg=@protonmail.com>
+In-Reply-To: <c7fb410c-06b7-434f-8823-ff429f0d080d@collabora.com>
+References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com> <20261126-6768-init-v1-6-abc364a2447e@protonmail.com> <c7fb410c-06b7-434f-8823-ff429f0d080d@collabora.com>
 Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: c1da40478fb86feacd7655d1b2e1d001a35b35ce
+X-Pm-Message-ID: 19f7f7586368c592fa2161edf73957bc675f3a3b
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_042418_762878_9D156CD0 
-X-CRM114-Status: GOOD (  13.22  )
+X-CRM114-CacheID: sfid-20261221_042722_513815_6A405094 
+X-CRM114-Status: UNSURE (   8.38  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -69,55 +70,27 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Monday, December 21st, 2026 at 2:12 PM, AngeloGioacchino Del Regno <ange=
+On Monday, December 21st, 2026 at 2:11 PM, AngeloGioacchino Del Regno <ange=
 logioacchino.delregno@collabora.com> wrote:
 
 > On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
-> > This series adds basic support for the MediaTek mt6768 SoC and Xiaomi
-> > Redmi Note 9 smartphone (codenamed "merlin").
+> > From: Roman Vivchar <rva333@protonmail.com>
 > >
-> > The mt6768 is a 64-bit SoC featuring six Cortex-A55 and two Cortex-A75
-> > cores, typically paired with LPDDR4X memory and found in low to mid ran=
-ge
-> > phones.
+> > Add support for mt6768 watchdog, which provides 12 software resets.
 > >
-> > This series requires custom TF-A and U-Boot forks, because the device
-> > shipped with broken PSCI implementation and bootloader that pollutes dt=
-b.
-> > TF-A: https://github.com/mt6768-mainline/arm-trusted-firmware
-> > U-Boot: https://github.com/mt6768-mainline/u-boot
+> > Signed-off-by: Roman Vivchar <rva333@protonmail.com>
 >=20
-> Define broken?
->=20
-> Is it as broken as literally all MediaTek SoCs from that era?
+> This commit and the watchdog bindings should go in a separate series.
+> Please split.
 
-No, mt6768 is a bit better, because we have SMP working. However,
-even on 6.6 vendor TF-A cpuidle would cause RCU stalls, and hotplug
-requires invoking SiP to properly power down the core. DVFSRC init SiP
-call doesn't exist on 4.14 TF-A.
-
-This said, I would prefer to not rely on stock bootloader. The older
-SoC (and device) the worse firmware it has.
-
-> There must be a way to get this booted with the stock bootloader... perha=
-ps
-> remove the PSCI support from the DT for now, so that you can upstream it =
-at
-> least with basic serial?
-
-I really don't want to go with stock bootloader because
-1. it's not possible to boot without having SCP and chosen nodes
-2. it needs device-specific dtbo with nonsense which shouldn't exist in
-upstream
-3. it injects root=3D/dev/ram after boot image cmdline, so booting from
-eMMC without initramfs is not possible.
-4. device name gets replaced with generic mediatek,MT6768
+This commit depends on watchdog bindings. It already got applied in
+Guenter's tree, so if v2 is needed I will drop it.
 
 Best regards,
 Roman
