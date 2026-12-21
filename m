@@ -2,80 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0115606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:09:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A81E606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 08:10:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xNbc7gy9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yI+t40Y+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I7w+0qWA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cKSmZgXA+ZEVmFznPdTLBycPWJg0fK3Fl5ZV8ukLYgU=; b=xNbc7gy9nNnWmDorZYWqaGD9wz
-	0IABl8fkfrQN+IZpfp6oy5vp5pTDHs2uQ8jFeqMl2A1QE+bgV21OLJ5KMb68SFNYzxHeMdJyBQ42H
-	us8PaWF7Q4gXAvKsH/AzhhQ9P2TjJgPcNqvroLK8j7htYRym0tJ8gMQuB+7BxK2oIfcC4nO0/HjUW
-	MLSWZEyuiLsCs3He2+DH+XwVWQr3RVN1WhUAMQgeygpVah8IXpZdt1lJKiV3+n6nt2xQCSrnNeLvo
-	UUlxDvwzPKspXYSdMk+fSwCdKhjNSDoyZNxTY2Ntajed/07WlqWT/G9ft3DHq4bRmev6ZPexKP4Zv
-	NVgbqZXg==;
+	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=; b=yI+t40Y+Y5yaKe6KSiggxnAS0z
+	m3sgNqfnY7r0G3l3Bn1NiH1WnBLTLcKlY/9a4xeP9/Yar94QRqlVFSJLJ0Wn+RGheGyVrXDDYeKwh
+	P6vP8Hg2X8CRK31B1d7j+0o+NcFD0ik0H1Dg+dOeGZeXnPuNl/Y4Re8ElDGTXidkmvOq51jjo4abW
+	9xe3i/RQ8z3Y3eXQj/mFmWVQWiA14lDaulhUKHdPJcj/Hf5zvfO+xmUt3rPHQtphi+8pTYEReUacM
+	4Ws2Fn+cpX7Jum0PWX6jOyvB6hEdxS4lso6QvDo2AWLp74aZXrbH6Mz/LOeQmjkR0gFlJ2mOko0Ye
+	40J3nZDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYSd-00000007QEA-1ShR;
-	Mon, 21 Dec 2026 08:09:35 +0000
-Received: from azure-sdnproxy.icoremail.net ([13.75.44.102])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfYSY-00000007QD7-45gd
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 08:09:33 +0000
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app1 (Coremail) with UTF8SMTP id IAEQrMAG7ke13ihrxbkzAA--.8526S2;
-	Mon, 21 Dec 2026 16:09:25 +0800 (CST)
-Received: from hust.edu.cn (unknown [10.12.191.55])
-	by gateway (Coremail) with SMTP id _____wBXQJq03ihrc+AVAA--.37062S2;
-	Mon, 21 Dec 2026 16:09:24 +0800 (CST)
-From: Lei Guo <M202572300@hust.edu.cn>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S . Miller" <davem@davemloft.net>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	linux-crypto@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Lei Guo <M202572300@hust.edu.cn>
-Subject: [PATCH v2] crypto: atmel-sha - snapshot async state before clearing SHA_FLAGS_BUSY
-Date: Mon, 21 Dec 2026 16:09:24 +0800
-Message-ID: <20261221080924.2229309-1-M202572300@hust.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	id 1xfYTg-00000007QRX-0nUs;
+	Mon, 21 Dec 2026 08:10:40 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfYTe-00000007QQL-1y7M;
+	Mon, 21 Dec 2026 08:10:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2B81C4482A;
+	Mon, 21 Dec 2026 08:10:38 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797840638;
+	b=ED/NxnugGNbeYP5V09bEUSOwiH7p9mYBdoI0Ka0etxQGLczCDqErvp2ZWaUlXQD+GYfR
+	 p0WW+WNFZiIlwPaLNHEq0z8skeJ5FxfjgIYnNqIro7nDSFB7KfmNSLVV1gv9QAKDaY6HV
+	 Q72spQXfCKYsYzYPJP1dcnWtJLY2guGxMWGv51Sd2ODoa59k87cOL9tyj0NRVE2/1tLRf
+	 tfofibw1qqT0+NNAYcWBfQfdt94nHmAFeE7APBAeaB20fRG+a6jSl8tI3iceoEpTutPxe
+	 hQcGP3E1UMeZ3vorE5RJEn/Fu3H9aUYgFt5T5NUBFOOwkx4PN9O7W/5fxOk7pwjPF3Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797840638;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
+	b=XgUJNFKuUj9a2kyf04X9651kl37H6UDvExpdizK221Cy+lpRwRf+W/pP3RNXGGdxYGWV
+	 gkAqbucLEt50u2UiXRn0xL6599iOdMEi13B9TOq68IaYAk/Tu7s92odJFLz2qu33qRdz6
+	 rc8LzxwH73nI7XbwZD48jHBdqgpS7wAdKFe6Gpu++EO9unJiHulVkqZIaaakcJCNmfIlx
+	 owz1iCA7w2zfatTYtQF0nbbYvQKhfKxKcqwqf4wFuckCGHb1f1t0hPSN4jMqd5ruSSuH8
+	 20LVGNKLIt74J+n60gdUb7EM87kq7Hj6diVwTJ+ZiDi+nt1QKPe69rk4kzDvJG4tc5Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8C3A91F000E8;
+	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797840638;
+	bh=rG2j7JD7Fq+XsPrSoYIdJn24SHGzxsq0C2t2j3LV4rQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=I7w+0qWAsFDkH9bfoam2/3VEIzYdBGFYKdNNoCcZRGDCT1eU6WjAz9wRouUm7G4Tk
+	 apKaE0Uy75crTXrQgi6kCH3xYcBxewhnC4jhvEAlMvxJjGpKGe2XmN3rGl2+N7MMqC
+	 80SZjXxQ7cbGitzg90LfGcgS3x24Y2QKiJsxSQOJ1ieV77V619J18ipQoE9NJHDu3L
+	 NsfQH1Bj/ahq2w0rOl/7f8zQoRSwsCnoB+jjffCWH9xWsLkAiWEbob7TRy1PZU5985
+	 qmKWA+SdqB5U65QR0K78fVxDQ/QcXG6VOWHCW6aAv4/zFqOhEEWpqJMO6xaD5S4GRT
+	 9r74WgnENIOAQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1E10A56069;
+	Mon, 21 Dec 2026 08:10:37 +0000 (UTC)
+From: Erik Peterson via B4 Relay <devnull+emcp.enser.io@kernel.org>
+Date: Mon, 21 Dec 2026 08:10:26 +0000
+Subject: [PATCH 1/2] pinctrl: mediatek: common: fix MT8135 input-enable and
+ schmitt bits
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: IAEQrMAG7ke13ihrxbkzAA--.8526S2
-Authentication-Results: app1; spf=neutral smtp.mail=m202572300@hust.ed
-	u.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoW3WrWxAr1xXF4UGF4rCryxuFg_yoWxuF4DpF
-	WftFZIyrs5XF4vqrs7JF48ZFyfZ3ykAFy3Ar4ft3yfZr9xAr1ktrWFyryfXFWUZasayr9x
-	KF4UJr4UuF18KFDanT9S1TB71UUUUjDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUH0b7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	126r1DM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxV
-	W8Jr0_Cr1UMcIj6x8ErcxFaVAv8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1U
-	McvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwCY1x0262kKe7AKxVWUAVWUtw
-	CY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaVAv8VW8uFyUJr1UMxC2
-	0s026xCaFVCjc4AY6r1j6r4UMxCIbckI1I0E14v26r126r1DMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1I6r4UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJV
-	W8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IUYcID3UUUUU==
-X-CM-SenderInfo: rpsqjkaxstiio6kx23oohg3hdfq/
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_000931_162966_782FDA39 
-X-CRM114-Status: GOOD (  14.28  )
-X-Spam-Score: -1.9 (-)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-b4-mt8135-pinctrl-fixes-v1-1-054e384f8299@enser.io>
+References: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
+In-Reply-To: <20261221-b4-mt8135-pinctrl-fixes-v1-0-054e384f8299@enser.io>
+To: Sean Wang <sean.wang@kernel.org>, Linus Walleij <linusw@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Bartosz Golaszewski <brgl@kernel.org>
+Cc: Akari Tsuyukusa <akkun11.open@gmail.com>, 
+ linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Erik Peterson <emcp@enser.io>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797840636; l=2304;
+ i=emcp@enser.io; s=ultron; h=from:subject:message-id;
+ bh=b3pQ+ncLWRca9kaiYEL92Em8Dk/ievjRN3DOX1WjwEk=;
+ b=vZ19Ij0qGsr0Y6SwtpGVR4/GJKMS3mj0wrC90od16DV6KOmrn5NI2em6tOzmn0PhgEZ2xOG/9
+ FjOoP8mbjV+AYdj2mX/Xpz+IiBlLGdqaIUXTVTXL+eM0C3wLl3r2U9L
+X-Developer-Key: i=emcp@enser.io; a=ed25519;
+ pk=5sG48Lul+Vn7OzXu3VZrCWk5uvEFPYMXYnAV0TZR/tY=
+X-Endpoint-Received: by B4 Relay for emcp@enser.io/ultron with auth_id=1598
+X-Original-From: Erik Peterson <emcp@enser.io>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,171 +110,76 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: emcp@enser.io
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-atmel_sha_complete() clears SHA_FLAGS_BUSY and calls clk_disable()
-without holding dd->lock, and only afterwards reads dd->is_async and
-dd->force_complete to decide whether to invoke ahash_request_complete().
+From: Erik Peterson <emcp@enser.io>
 
-As soon as SHA_FLAGS_BUSY is cleared, another CPU running
-atmel_sha_handle_queue() can acquire dd->lock, observe the device idle,
-dequeue the next queued request, re-enable dd->iclk, and overwrite
-dd->is_async = true (and reset dd->force_complete = false) before the
-completing CPU reads them:
+mtk_pconf_set_ies_smt() has two bugs on its generic path. Only MT8135
+uses that path: the other SoCs set spec_ies_smt_set or do not support
+these settings.
 
-  CPU 0 (synchronous completion)       CPU 1 (queued request)
-  ------------------------------       ----------------------
-  atmel_sha_authenc_final_done()
-    dd->force_complete = false;
-    atmel_sha_complete(dd, 0)
-      dd->flags &= ~(SHA_FLAGS_BUSY | ...);
-      clk_disable(dd->iclk);
-                                       atmel_sha_handle_queue()
-                                         spin_lock_irqsave(&dd->lock)
-                                         /* sees SHA_FLAGS_BUSY == 0 */
-                                         crypto_dequeue_request()
-                                         dd->flags |= SHA_FLAGS_BUSY
-                                         spin_unlock_irqrestore(&dd->lock)
-                                         dd->is_async = true;
-      if (dd->is_async || ...)         /* now unexpectedly true */
-        ahash_request_complete()
-          -> atmel_sha_authenc_complete()
-          -> atmel_aes_authenc_final() /* frees req, disables AES clk */
-    cb(aes_dev, 0, false)
-      -> atmel_aes_authenc_final()     /* second call on freed req */
+1. The bit is derived from the register offset instead of the pin, so
+   every request changes bit 0 of the port register.
 
-On the synchronous path added by commit ccbd95b3efbc ("crypto: atmel -
-handle authenc requests without plaintext"), this causes a double call
-to atmel_aes_authenc_final(), leading to a slab-use-after-free, an
-unbalanced clk_disable() warning, and a NULL pointer dereference in
-esp6_input_done2():
+2. The bit is written to the "set" or "clear" alias of the register. For
+   IES and SMT on MT8135 the "set" alias stores the value instead of
+   ORing it in, so each write clears the bits of the other pins.
 
-  BUG: KASAN: slab-use-after-free in atmel_aes_authenc_final+0xa9a/0xd20
-  Read of size 8 at addr ffff88810844c080 by task case_11190_poc/75
-  CPU: 0 UID: 0 PID: 75 Comm: case_11190_poc Not tainted 7.4.0-rc5+ #1
-  Call Trace:
-   <IRQ>
-   atmel_aes_authenc_final (drivers/crypto/atmel-aes.c:1877)
-   ? atmel_sha_authenc_final_done (drivers/crypto/atmel-sha.c:2404)
-   atmel_aes_authenc_transfer (drivers/crypto/atmel-aes.c:1830)
-   atmel_sha_handle_queue (drivers/crypto/atmel-sha.c:1088)
-   atmel_aes_handle_queue (drivers/crypto/atmel-aes.c:929)
-   esp6_input (net/ipv6/esp6.c:976)
+Derive the bit from the pin, and read-modify-write the register.
 
-  Freed by task 75:
-   esp6_input_done2 (net/ipv6/esp6.c:761)
-   esp_input_done (net/ipv6/esp6.c:857)
-   atmel_aes_authenc_final (drivers/crypto/atmel-aes.c:1898)
-   atmel_sha_authenc_final_done (drivers/crypto/atmel-sha.c:2404)
-   atmel_aes_authenc_transfer (drivers/crypto/atmel-aes.c:1830)
-   atmel_sha_handle_queue (drivers/crypto/atmel-sha.c:1088)
-   atmel_aes_handle_queue (drivers/crypto/atmel-aes.c:929)
-   esp6_input (net/ipv6/esp6.c:976)
+On an Amazon Fire HD 7 (2014), the eMMC pins request input-enable.
+Without this patch the inputs stay off and the card fails with "Card
+stuck being busy". With it, the eMMC works.
 
-The same race also affects atmel_sha_authenc_abort(), which clears
-dd->is_async and dd->force_complete to suppress the callback before
-calling atmel_sha_complete(), and atmel_sha_authenc_complete(), which
-reads authctx->base.dd->is_async inside ahash_request_complete().
+Prepared with help from an AI coding assistant.
 
-Fix this by disabling dd->iclk and snapshotting dd->is_async and
-dd->force_complete while SHA_FLAGS_BUSY is still set, storing the
-per-request async state in ctx->flags via a new SHA_FLAGS_ASYNC flag
-for atmel_sha_authenc_complete(), and then clearing SHA_FLAGS_BUSY and
-the other per-request flags under dd->lock before invoking
-ahash_request_complete() and scheduling queue_task.  No caller of
-atmel_sha_complete() holds dd->lock, and releasing SHA_FLAGS_BUSY
-before running the completion callback avoids stalling the SHA engine or
-clobbering flags of a newly started request on re-entry.
-
-Verified on 7.4.0-rc5+ with KASAN: the unpatched kernel reproduces the
-use-after-free, clk warning, and esp6_input_done2() panic under
-concurrent authenc and hmac(sha256) traffic; with this fix, extended
-stress runs complete with zero errors and drivers/crypto/atmel-sha.o
-builds cleanly with W=1.
-
-Fixes: a29af939b24d ("crypto: atmel-sha - update request queue management to make it more generic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Lei Guo <M202572300@hust.edu.cn>
+Fixes: 9f940d8ecf92 ("pinctrl: mediatek: don't hardcode mode encoding in common code")
+Fixes: a6df410d420a ("pinctrl: mediatek: Add Pinctrl/GPIO driver for mt8135.")
+Signed-off-by: Erik Peterson <emcp@enser.io>
 ---
-v1: https://lore.kernel.org/linux-crypto/20261221072405.2210965-1-M202572300@hust.edu.cn/
+ drivers/pinctrl/mediatek/pinctrl-mtk-common.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Changes in v2:
-- Snapshot dd->is_async and dd->force_complete (and store is_async in
-  ctx->flags via SHA_FLAGS_ASYNC for atmel_sha_authenc_complete())
-  before clearing SHA_FLAGS_BUSY under dd->lock, then invoke
-  ahash_request_complete() after releasing SHA_FLAGS_BUSY.
-  This addresses both Sashiko AI review findings (avoiding flag
-  clobbering on re-entrant atmel_sha_complete() and avoiding holding
-  SHA_FLAGS_BUSY across upper-layer completion callbacks).
-- Dropped bounced address cyrille.pitchen@atmel.com from Cc.
-
- drivers/crypto/atmel-sha.c | 24 +++++++++++++++++++-----
- 1 file changed, 19 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/crypto/atmel-sha.c b/drivers/crypto/atmel-sha.c
-index d0216e3c5c76c..da2996463f521 100644
---- a/drivers/crypto/atmel-sha.c
-+++ b/drivers/crypto/atmel-sha.c
-@@ -60,6 +60,7 @@
- #define SHA_FLAGS_RESTORE	BIT(25)
- #define SHA_FLAGS_IDATAR0	BIT(26)
- #define SHA_FLAGS_WAIT_DATARDY	BIT(27)
-+#define SHA_FLAGS_ASYNC		BIT(28)
+diff --git a/drivers/pinctrl/mediatek/pinctrl-mtk-common.c b/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
+index 9b642d3a2be0..88bca5966ef7 100644
+--- a/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
++++ b/drivers/pinctrl/mediatek/pinctrl-mtk-common.c
+@@ -138,15 +138,16 @@ static int mtk_pconf_set_ies_smt(struct mtk_pinctrl *pctl, unsigned pin,
+ 	else
+ 		offset = pctl->devdata->smt_offset;
  
- #define SHA_OP_INIT	0
- #define SHA_OP_UPDATE	1
-@@ -283,14 +284,26 @@ static inline void atmel_sha_write(struct atmel_sha_dev *dd,
- static inline int atmel_sha_complete(struct atmel_sha_dev *dd, int err)
- {
- 	struct ahash_request *req = dd->req;
-+	struct atmel_sha_reqctx *ctx = ahash_request_ctx(req);
-+	unsigned long flags;
-+	bool is_async, force_complete;
-+
-+	clk_disable(dd->iclk);
-+
-+	is_async = dd->is_async;
-+	force_complete = dd->force_complete;
-+	if (is_async)
-+		ctx->flags |= SHA_FLAGS_ASYNC;
-+	else
-+		ctx->flags &= ~SHA_FLAGS_ASYNC;
- 
-+	spin_lock_irqsave(&dd->lock, flags);
- 	dd->flags &= ~(SHA_FLAGS_BUSY | SHA_FLAGS_FINAL | SHA_FLAGS_CPU |
- 		       SHA_FLAGS_DMA_READY | SHA_FLAGS_OUTPUT_READY |
- 		       SHA_FLAGS_DUMP_REG);
-+	spin_unlock_irqrestore(&dd->lock, flags);
- 
--	clk_disable(dd->iclk);
+-	bit = BIT(offset & pctl->devdata->mode_mask);
 -
--	if ((dd->is_async || dd->force_complete) && req->base.complete)
-+	if ((is_async || force_complete) && req->base.complete)
- 		ahash_request_complete(req, err);
+-	if (value)
+-		reg_addr = SET_ADDR(mtk_get_port(pctl, pin) + offset, pctl);
+-	else
+-		reg_addr = CLR_ADDR(mtk_get_port(pctl, pin) + offset, pctl);
++	bit = BIT(pin & pctl->devdata->mode_mask);
++	reg_addr = mtk_get_port(pctl, pin) + offset;
  
- 	/* handle new request */
-@@ -2123,9 +2136,10 @@ struct atmel_sha_authenc_reqctx {
- static void atmel_sha_authenc_complete(void *data, int err)
- {
- 	struct ahash_request *req = data;
--	struct atmel_sha_authenc_reqctx *authctx  = ahash_request_ctx(req);
-+	struct atmel_sha_authenc_reqctx *authctx = ahash_request_ctx(req);
-+	bool is_async = authctx->base.flags & SHA_FLAGS_ASYNC;
- 
--	authctx->cb(authctx->aes_dev, err, authctx->base.dd->is_async);
-+	authctx->cb(authctx->aes_dev, err, is_async);
+-	regmap_write(mtk_get_regmap(pctl, pin), reg_addr, bit);
+-	return 0;
++	/*
++	 * Read-modify-write the register itself: on MT8135, the only SoC
++	 * that takes this path, the IES/SMT +port_align "set" alias stores
++	 * the written value instead of OR-ing it in.
++	 */
++	return regmap_update_bits(mtk_get_regmap(pctl, pin), reg_addr, bit,
++				  value ? bit : 0);
  }
  
- static int atmel_sha_authenc_start(struct atmel_sha_dev *dd)
+ int mtk_pconf_spec_set_ies_smt_range(struct regmap *regmap,
 
-base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-2.43.0
+2.56.1
+
 
 
