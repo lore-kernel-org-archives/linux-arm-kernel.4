@@ -2,73 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F768606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 00:30:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2752060A263A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 00:35:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zP8S8y3B;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=BKx/yJkk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IcQ0Qxwj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CzqCJkrW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cz6ABRpcVxBeOsEySJims+2iWUz4aiFzb515WQm9ZaI=; b=zP8S8y3BPKxPLE
-	bYhf3St2Rnc72AFgFsuGNXB2KWl39OGTcqmCP70NmpLxoVm98nNVsL7ebYGL/JAfbPT5+Q+muz0tf
-	2F4vOucMFiJAt7mQK5SfAjjMgKSf1nhpxAcXk0eFMxEfitoCV4Whww9tuiIlW/cuGEh4IrIoHH5P1
-	4rdSln1Wzz2WYVI5smq3Oj0DFNcIZrdBXcR+z16HLfo3hIcB21eIs1bXKISe2lG/IcovuhU6PbeF0
-	HXU6JXyk0vaN1gJ1cfY2Lqlu7tNAuwLMS9iSorLipyW+W88CQ/ItviLDAsYZK+Xh07diLHUQdVSNg
-	4iJMRNN7YKMedjcIL6lw==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=vNJqRjK0f3zVHX/olCn0RDdf4B6eX3vX4SBP0afQTpM=; b=IcQ0Qxwj5TUC0y9qRUnDp+FK2v
+	2pD7UkXAsdNgfTH/HOlDZCIf9pDTJCeZntU9ORSwrkhS33I6hEizId7V5nUYC1Wk3T7+Mc93ARbZR
+	CgYQQmkBkZT3CVORITQx0zkNNSQ99ZefxYHwAetLSPoMNv5IzcZFnE1hZBo2qnaT/5isWGTx7nRnl
+	27ster1YuxGZriMu0d4TSaHMC5vB5Xzd1HeasAHBbxO+nc3LezS9KaBWvedNNZBEBDK34qM/vAWbm
+	XgMshufYQF09FIMBminRyqT/r6tMwM0k6Mm33U6Y9JV3SnB486BWSEPcrJTrWteE3t+P0+a/sCvli
+	JPJsnZKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfRId-00000006ySA-38Es;
-	Mon, 21 Dec 2026 00:30:47 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfRIa-00000006yRi-1iVq
+	id 1xfRMd-00000006yjP-0kpj;
+	Mon, 21 Dec 2026 00:34:55 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfRMb-00000006yif-3a7Q
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 00:30:46 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id DD3151477;
-	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
-Received: from ryzen.lan (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 59B0A3F85F;
-	Sun, 20 Dec 2026 16:30:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797813041; bh=I0xk92/clyh4SBGApjV0gj0bD0BQAEekJR1o8HtRXb0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=BKx/yJkkmTAw9B99yCZ/EimWfsIgOxwiegFBCgpaUJRXmLrztzCSg0oy9XDsSUfYy
-	 RzHuCLsG1aQNrr4XvZUVBl8+batyAd0gCrb6/kS9LCVFbuDOlKKBK8OSgKrgf/Ea1z
-	 Ey1LKfW5GUvSSieqCJIPHgCDSQV9NeuF1HQjbABI=
-Date: Mon, 21 Dec 2026 01:29:58 +0100
-From: Andre Przywara <andre.przywara@arm.com>
-To: Alastair D'Silva <alastair@d-silva.org>
-Cc: Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec
- <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, Greg
- Kroah-Hartman <gregkh@linuxfoundation.org>, Alan Stern
- <stern@rowland.harvard.edu>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- Vinicius Eduardo Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Paulo
- =?UTF-8?B?Sm9zw6k=?= Rolim Braga Filho <paulojjj@gmail.com>, Arnd Bergmann
- <arnd@arndb.de>, linux-sunxi@lists.linux.dev, linux-usb@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/8] dt-bindings: usb: Add Allwinner A733 EHCI and
- OHCI
-Message-ID: <20261221012958.49b9dcef@ryzen.lan>
-In-Reply-To: <20261220223254.3478569-2-alastair@d-silva.org>
-References: <20261220223254.3478569-1-alastair@d-silva.org>
-	<20261220223254.3478569-2-alastair@d-silva.org>
-Organization: Arm Ltd.
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.31; x86_64-slackware-linux-gnu)
+	Mon, 21 Dec 2026 00:34:53 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9465F4246D;
+	Mon, 21 Dec 2026 00:34:53 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797813293;
+	b=ZUNaIYXFddLBcOCrT4pPZGsaMRVdI4gXUd4WsTYZvDTbWdiqfEMJ5mtdcLBNCFp4GRHu
+	 NcITCRk3gZ37KxbOAOg410sFtqGHDCD/GjMD9BK7IhXFCTWtv7ljmcsNETx/vpPndbx9+
+	 hGiNtH303hJ/v5B4nvfoCXQ+ExMUJrzNst4InTYLLMamPAkmkzEHDWBwZSDJg+SMtlJev
+	 lz4khGykDDHBbApgDaFv4XTd4v25SBS0JTKDuYDdYoM0I0I9gXaUcHMOLFLDXFQ7vL24s
+	 h4IWeQ7sHv8qy/WZAmp00r3blIhvZvRKDJdFbur19jxG5ecTxf2M84HpsLrcq6ryGDQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797813293;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=vNJqRjK0f3zVHX/olCn0RDdf4B6eX3vX4SBP0afQTpM=;
+	b=VVE8n6cMXSEWL7SgIvTc0PC14J9R+R+beYgQwHVWAHb2m5ss+DbEApW0j7GWsOGYWr1T
+	 8zbO+9RHRH4BZ89+yIPO5sUOjW58GZH8bO+1j7lNjOhHyj6Jyu1Bo222R9QAqj8msaLkK
+	 NGGZdh//9Zlt5xHgK2DYAvgfmMMzb+ZCLQwG5znTXrRadw+P4fL8D9cQD1uSVrOkQOoYQ
+	 yG1s5T266KYfGmGq1FLujFQHAmMcuZ0HRAHIyQBYveNzYABhLjB8aalKSFFmOve0cIWFS
+	 DxYLOCVWHcv0HxaB5dMiUb8RE+tZEXKht9Dstv9eFTQaGfpkegWHHF4m6t/vG6UDRTg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B28C91F000DC;
+	Mon, 21 Dec 2026 00:34:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797813293;
+	bh=vNJqRjK0f3zVHX/olCn0RDdf4B6eX3vX4SBP0afQTpM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CzqCJkrWib3j03/Pmq30T0HM2eDsLCY9eUkWXv+avphjKlpweKUHaP50ogJ0VvZC0
+	 zYSB2pgpGwGY8NCiqDFyhdaV4+UIFIACvITSOGbMl57YNpZrCH2J1rYvm5RQl7TIl0
+	 yUdIq00IXoPd1PO2cbhC7lcREuHpF1HnW0cRxFRvTOTg6Ayw6EQ5zJo1Fld2ZJRMH5
+	 TLomhurHrWjoXqX/mtblr51gv6hIkK3KreT0b2JTYwH4jCI/t1QDP9ibsmaphf0eho
+	 Q2Y1ZymhnM5c0y7uRhiBUP0UjvKiOwRJlbad+zfjF5rSzlnDoqGghLCJdKz+94j0bx
+	 qJqLZAzFHxDyg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3EB4255E4A;
+	Mon, 21 Dec 2026 00:34:52 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Date: Mon, 21 Dec 2026 00:34:51 +0000
+Subject: [PATCH v3 2/4] clk: samsung: exynos7: Keep the PERIS bus clock
+ enabled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261221-clk-exynos7-peric-mct-aud-v3-2-b3c769a3b702@gmail.com>
+References: <20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com>
+In-Reply-To: <20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com>
+To: jbrunet+clk@baylibre.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
+ bmasney+clk@redhat.com, robh@kernel.org, peter.griffin@linaro.org, 
+ krzk@kernel.org, cw00.choi@samsung.com, conor+dt@kernel.org
+Cc: linux-samsung-soc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, alim.akhtar@samsung.com
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797813290; l=1669;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=vt2R4xmK+HcYF8dEEyvaGbHtn8cMZ7IbLXzhsje/usA=;
+ b=NJfFJRqn7ndKq5RcT2IWis76RLgYsxPrUXRNg1UnvoRpF035hDUc3p42YInN51NhfM93MBGZF
+ srMF9ngpji0DvU5yvRPLkP4UvDawcxLE4/TbLC7KlCcjuU7MitWx7qI
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261220_163044_623641_76B489B5 
-X-CRM114-Status: GOOD (  19.54  )
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,213 +110,60 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jiangtianyou189@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_2
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 09:32:47 +1100
-Alastair D'Silva <alastair@d-silva.org> wrote:
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-Hi,
+The TOPC gate feeding the PERIS user mux can be disabled when the
+last peripheral clock is released. If the mux selects this input,
+subsequent accesses to the CMU registers can hang. The gate can
+also be disabled during unused clock cleanup.
 
-> Add schemas for the Allwinner A733 USB 2.0 EHCI and OHCI host
-> controllers.
-> 
-> Each controller uses its peripheral clocks, resets, PHY, and the
-> MSI-Lite2 power domain for MBUS DMA access.
-> 
-> Signed-off-by: Alastair D'Silva <alastair@d-silva.org>
-> ---
->  .../usb/allwinner,sun60i-a733-ehci.yaml       | 78 +++++++++++++++++++
->  .../usb/allwinner,sun60i-a733-ohci.yaml       | 73 +++++++++++++++++
->  2 files changed, 151 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
->  create mode 100644 Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-> new file mode 100644
-> index 000000000000..51d46b576b2c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ehci.yaml
-> @@ -0,0 +1,78 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ehci.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 USB EHCI Controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +  - Chen-Yu Tsai <wens@kernel.org>
-> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
-> +  - Samuel Holland <samuel@sholland.org>
-> +
-> +allOf:
-> +  - $ref: usb-hcd.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-ehci
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: Companion OHCI AHB bus clock
-> +      - description: EHCI AHB bus clock
-> +      - description: Companion OHCI 12 MHz module clock
+Mark aclk_peris_66 critical and save its enable register across
+suspend. This also protects boards using the original PERIS clocks
+without any MCT consumer.
 
-But having just three clocks would be supported by the existing generic
-binding? So in this case Rob's comment on v2 to use a separate binding
-wouldn't apply, since he was apparently aiming at not wanting to
-support more than 4 clocks?
+Fixes: 2cbb51574557 ("clk: samsung: exynos7: Adds missing clocks gates of CMU_TOPC")
+Fixes: 6ce0f5cf11a1 ("clk: samsung: exynos7: Correct CMU_PERIS clocks names")
+Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
+---
+ drivers/clk/samsung/clk-exynos7.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-The fact that patches 2 and 3 do not add anything to the driver code
-except the compatible seems to support that.
+diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
+index c3fd207..a9108ec 100644
+--- a/drivers/clk/samsung/clk-exynos7.c
++++ b/drivers/clk/samsung/clk-exynos7.c
+@@ -82,6 +82,7 @@ static const unsigned long topc_clk_regs[] __initconst = {
+ 	DIV_TOPC0,
+ 	DIV_TOPC1,
+ 	DIV_TOPC3,
++	ENABLE_ACLK_TOPC1,
+ };
+ 
+ static const struct samsung_mux_clock topc_mux_clks[] __initconst = {
+@@ -146,8 +147,9 @@ static const struct samsung_gate_clock topc_gate_clks[] __initconst = {
+ 	GATE(ACLK_MSCL_532, "aclk_mscl_532", "dout_aclk_mscl_532",
+ 		ENABLE_ACLK_TOPC1, 20, 0, 0),
+ 
++	/* Keep the PERIS register bus accessible after the last user. */
+ 	GATE(ACLK_PERIS_66, "aclk_peris_66", "dout_aclk_peris_66",
+-		ENABLE_ACLK_TOPC1, 24, 0, 0),
++		ENABLE_ACLK_TOPC1, 24, CLK_IS_CRITICAL, 0),
+ 
+ 	GATE(SCLK_AUD_PLL, "sclk_aud_pll", "dout_sclk_aud_pll",
+ 		ENABLE_SCLK_TOPC1, 20, 0, 0),
 
-So can't we use the existing generic binding, add the platform
-specific compatible, but keep the generic fallback? This would also
-mean no driver changes at all - as we always did in the past with new
-Allwinner SoCs, at least for the host controller part.
+-- 
+2.56.1
 
-Cheers,
-Andre
-
-> +
-> +  resets:
-> +    items:
-> +      - description: Companion OHCI AHB bus reset
-> +      - description: EHCI AHB bus reset
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  phys:
-> +    maxItems: 1
-> +
-> +  phy-names:
-> +    const: usb
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - resets
-> +  - interrupts
-> +  - phys
-> +  - phy-names
-> +  - power-domains
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    usb@4200000 {
-> +        compatible = "allwinner,sun60i-a733-ehci";
-> +        reg = <0x04200000 0x100>;
-> +        clocks = <&ccu CLK_BUS_OHCI1>,
-> +                 <&ccu CLK_BUS_EHCI1>,
-> +                 <&ccu CLK_USB_OHCI1>;
-> +        resets = <&ccu RST_BUS_OHCI1>,
-> +                 <&ccu RST_BUS_EHCI1>;
-> +        interrupts = <GIC_SPI 159 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        phys = <&usbphy 1>;
-> +        phy-names = "usb";
-> +        power-domains = <&msi_lite2>;
-> +    };
-> diff --git a/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> new file mode 100644
-> index 000000000000..b8f23e8e532c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/usb/allwinner,sun60i-a733-ohci.yaml
-> @@ -0,0 +1,73 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/usb/allwinner,sun60i-a733-ohci.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Allwinner A733 USB OHCI Controller
-> +
-> +maintainers:
-> +  - Alastair D'Silva <alastair@d-silva.org>
-> +  - Chen-Yu Tsai <wens@kernel.org>
-> +  - Jernej Skrabec <jernej.skrabec@gmail.com>
-> +  - Samuel Holland <samuel@sholland.org>
-> +
-> +allOf:
-> +  - $ref: usb-hcd.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: allwinner,sun60i-a733-ohci
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  clocks:
-> +    items:
-> +      - description: OHCI AHB bus clock
-> +      - description: OHCI 12 MHz module clock
-> +
-> +  resets:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  phys:
-> +    maxItems: 1
-> +
-> +  phy-names:
-> +    const: usb
-> +
-> +  power-domains:
-> +    maxItems: 1
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - clocks
-> +  - resets
-> +  - interrupts
-> +  - phys
-> +  - phy-names
-> +  - power-domains
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/allwinner,sun60i-a733-ccu.h>
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/allwinner,sun60i-a733-ccu.h>
-> +
-> +    usb@4200400 {
-> +        compatible = "allwinner,sun60i-a733-ohci";
-> +        reg = <0x04200400 0x100>;
-> +        clocks = <&ccu CLK_BUS_OHCI1>,
-> +                 <&ccu CLK_USB_OHCI1>;
-> +        resets = <&ccu RST_BUS_OHCI1>;
-> +        interrupts = <GIC_SPI 160 IRQ_TYPE_LEVEL_HIGH 0>;
-> +        phys = <&usbphy 1>;
-> +        phy-names = "usb";
-> +        power-domains = <&msi_lite2>;
-> +    };
 
 
