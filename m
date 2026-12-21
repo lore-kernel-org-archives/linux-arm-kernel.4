@@ -2,64 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A87B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 13:14:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7852A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 13:17:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r7HSNDJK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XAjiqnFG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pgd876lC;
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h3S+yka/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4vkaLSNq5ZWixgLHd6vYl9UliI30J5Zu8M/moHGCJfw=; b=r7HSNDJK/U0LgyWrSRNKjaxAwn
-	VwRiGNt/4q7+P6ZaslMWkWiJyTPFqjLWfynSAmn3bHjAOhZ+JfZkyXdJNaWkAO2tbjf4kwbhu1K8r
-	Gf6tzVhVO7e33ZeGr1DhSg+5zGCoPFK9N61bOzKkkHsizwOJ0nWNrGIt/DV3TnoZomM42Lp89nQ6s
-	9kbcAV2nQN3kpymqkRq7q16WRPZi7zy3RrkRgQ6eflc4H/8vCWIN74eqPnzru2FZbjhe7TThMXZDQ
-	1q66ck3qydov4SM25A8XeE2ptO28Ucs1e0hZHgtT3gL9Qys8PA89xFpzT1EnPNmXnp1rKfCVOFnvJ
-	Nfl/hHxA==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
+	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=83AgSglSTeSyOXgXY2Zl06jA78smQtYoP2w0R9cGhq8=; b=pgd876lCV6ynI7
+	+p0f1KmujVwwPzc6uEMo7np4Zi84SeGAZoGXti4CnPdIFh8/oMXT/fH7/CfDlc8e1d75uvd4ZB49K
+	0eRyJ1EeNw2Wk96t2grGvor37ix/5N1yxRJ6KpqsRzjFGUtAK+SORQCl0WtfRmV3nClM5uqXzsKPg
+	ETqYKSkypiCQu2CYk0Zg5zUjS8En+XftNOsuIPmVDOs5xSgSMv+tfS3VpnTfxuDezR2fo44Kk8Mph
+	OSqYmCT86AXBwrA2Cm1D2OrQY3kSXcP8+RVxklSiwzrsY/GMCndDlgH1FIMZdZKJMk366H0BH/aUc
+	uOzM4wBLjqihuyBNPm+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdDm-000000084Lq-2LRd;
-	Mon, 21 Dec 2026 13:14:34 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfdGP-000000084aJ-49s9;
+	Mon, 21 Dec 2026 13:17:17 +0000
+Received: from mail-4316.protonmail.ch ([185.70.43.16])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdDl-000000084LQ-0Q8N
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 21 Dec 2026 13:14:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3183260D74;
-	Mon, 21 Dec 2026 13:14:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 459ED1F000D9;
-	Mon, 21 Dec 2026 13:14:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797858871;
-	bh=4vkaLSNq5ZWixgLHd6vYl9UliI30J5Zu8M/moHGCJfw=;
-	h=From:To:Cc:Subject:Date;
-	b=XAjiqnFGLiBAF7sTqKBM4focYgsHTL3DkCdX/Ta/AjXJzhiPUIE6aw/OtZhH9Lbw6
-	 +0UAanWaZQJ5G6ioL16RKEdFlEvbo+oCoBpstVCNqoPR0x2TiyZHZrXUd5hN8sRrXz
-	 vwlRJzwHAmsRx9Y+Mn27TE9HoODlig1ZuRQQEh2P7azeEOHatuXmb0062eqQQJTnGK
-	 OlUr6/c1VBHJG7PiBnShnEhHZgQT0RQ7BAhvGp9EX7j9snbLQ3vDAg7kqdP1I43HJI
-	 9HB6xs3Zy9z5w0YXUD1X3cIlaNL+qSxnoAQZjAvf1UrZ65uNIKPsSv6zNgtxlY/j0x
-	 PQUMem5g1/eMQ==
-From: Chen-Yu Tsai <wens@kernel.org>
-To: Linus Walleij <linusw@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	Andre Przywara <andre.przywara@arm.com>
-Cc: linux-gpio@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
-Date: Mon, 21 Dec 2026 21:13:56 +0800
-Message-ID: <20261221131357.2904549-1-wens@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	id 1xfdGN-000000084Z9-2ifP;
+	Mon, 21 Dec 2026 13:17:17 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1797859030; x=1798118230;
+	bh=83AgSglSTeSyOXgXY2Zl06jA78smQtYoP2w0R9cGhq8=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=h3S+yka/hdEYIWybUYvEguSMmwvTOW+RMCzhT9X+Cg6RjyYljhFoHQZG1PTBPZgEo
+	 pqJbi3pEtca3VnfmFq42gxmiDLQHWFlDlc9qe8PEW7FsamOY2p77ZQrCyXw8g6qTpR
+	 q1wkt2+PoAXVIyD9XSLkzZv7aErZBhv0oIs+IwMrU+Dex6ja1Ci6+WQtyUxGApFpoZ
+	 qEhwqeAJCU9QighyYPvfCmqtfFLmOjSkUHCFyoBy2KYGEcE/Xc8uTIC05I7OR2x4OH
+	 G60UtV6JVQmjHZmUpl1h7c9XGapiR+HWKkM8j9klrYbv6byg6ljfmY/g+hqj/HPMmb
+	 70qGHvLoogU9Q==
+Date: Mon, 21 Dec 2026 13:17:05 +0000
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
+Subject: Re: [PATCH 0/8] arm64: mediatek: initial support for mt6768
+Message-ID: <tbRJWr9dvh9tW1p-Xw8yQrt6cvASGsmaTcC8OBuG0DsoiEMz9O0kend8jIYGRVE6EjymOHVk0brX0OthjXoIAOSQHxDziBh52eiPiDMwoYE=@protonmail.com>
+In-Reply-To: <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
+References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com> <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com> <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com> <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 10a73e70bd2630cd604ac83acfc5fc6026ac2245
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_051715_873796_90324830 
+X-CRM114-Status: GOOD (  21.41  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,69 +67,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 04b93ac5f082 ("pinctrl: sunxi: use automatic voltage detection on
-A733") writes 0x55555555 (0b01 per two-bit field) to GPIO_POW_MOD_SEL
-and SGPIO_POW_MOD_SEL, following the field descriptions in sections
-18.14.6.1 and 18.14.7.20 of the A733 User Manual.
+On Monday, December 21st, 2026 at 3:07 PM, AngeloGioacchino Del Regno <ange=
+logioacchino.delregno@collabora.com> wrote:
 
-However, those register field descriptions contradict both the hardware
-reset defaults (0x2 / 0b10 for every bank in sections 18.14.6.1 and
-18.14.7.20) and section 18.14.4 ("Configuring Group Withstand Voltage"),
-which states that the GPIO groups default to adaptive mode and that
-"In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
+> On 12/21/26 13:24, Roman Vivchar wrote:
+> > On Monday, December 21st, 2026 at 2:12 PM, AngeloGioacchino Del Regno <=
+angelogioacchino.delregno@collabora.com> wrote:
+> >
+> >> On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
+> >>> This series adds basic support for the MediaTek mt6768 SoC and Xiaomi
+> >>> Redmi Note 9 smartphone (codenamed "merlin").
+> >>>
+> >>> The mt6768 is a 64-bit SoC featuring six Cortex-A55 and two Cortex-A7=
+5
+> >>> cores, typically paired with LPDDR4X memory and found in low to mid r=
+ange
+> >>> phones.
+> >>>
+> >>> This series requires custom TF-A and U-Boot forks, because the device
+> >>> shipped with broken PSCI implementation and bootloader that pollutes =
+dtb.
+> >>> TF-A: https://github.com/mt6768-mainline/arm-trusted-firmware
+> >>> U-Boot: https://github.com/mt6768-mainline/u-boot
+> >>
+> >> Define broken?
+> >>
+> >> Is it as broken as literally all MediaTek SoCs from that era?
+> >
+> > No, mt6768 is a bit better, because we have SMP working. However,
+> > even on 6.6 vendor TF-A cpuidle would cause RCU stalls, and hotplug
+> > requires invoking SiP to properly power down the core. DVFSRC init SiP
+> > call doesn't exist on 4.14 TF-A.
+> >
+> > This said, I would prefer to not rely on stock bootloader. The older
+> > SoC (and device) the worse firmware it has.
+> >
+> >> There must be a way to get this booted with the stock bootloader... pe=
+rhaps
+> >> remove the PSCI support from the DT for now, so that you can upstream =
+it at
+> >> least with basic serial?
+> >
+> > I really don't want to go with stock bootloader because
+> > 1. it's not possible to boot without having SCP and chosen nodes
+> > 2. it needs device-specific dtbo with nonsense which shouldn't exist in
+> > upstream
+> > 3. it injects root=3D/dev/ram after boot image cmdline, so booting from
+> > eMMC without initramfs is not possible.
+> > 4. device name gets replaced with generic mediatek,MT6768
+> >
+> I see. That's really the usual brokenness.
+>=20
+> I guess that you're *also* upstreaming the TF-A and U-Boot support then t=
+o the
+> respective projects?
 
-Hardware testing on a Radxa Cubie A7A (discovered while debugging eMMC
-initialization failures with a coding agent) confirms that 0b01 actually
-forces 3.3 V mode rather than automatic detection:
-- On 3.3 V banks (such as PH for RGMII on Orange Pi 4 Pro and Cubie A7A),
-  0b01 worked by coincidence because it matched the 3.3 V rail.
-- On 1.8 V banks (such as PC for mmc2 eMMC on Cubie A7A), 0b01 and 0b11
-  leave the pads in 3.3 V withstand mode, causing high-speed signal
-  degradation and eMMC initialization failures (-84 / -EILSEQ at 50 MHz).
-- Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restoring
-  1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
-  on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
+Not at the moment. On most retail devices Preloader can't be replaced,
+so TF-A needs some hacks and workarounds.
 
-Write 0xaaaaaaaa (0b10 per bank) instead of 0x55555555 for
-BIAS_VOLTAGE_PIO_POW_AUTO. Hardware-tested on Radxa Cubie A7A (A733).
+As for U-Boot, it makes more sense to get the Linux upstream support
+first so it can eventually use OF_UPSTREAM instead of maintaining 2
+separate devicetrees.
 
-Fixes: 04b93ac5f082 ("pinctrl: sunxi: use automatic voltage detection on A733")
-Signed-off-by: Chen-Yu Tsai <wens@kernel.org>
----
-Another case of the user manual being wrong.
----
- drivers/pinctrl/sunxi/pinctrl-sunxi.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/pinctrl/sunxi/pinctrl-sunxi.c b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-index 3b48c214add8..16d70a0fba58 100644
---- a/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-+++ b/drivers/pinctrl/sunxi/pinctrl-sunxi.c
-@@ -1680,9 +1680,13 @@ int sunxi_pinctrl_init_with_flags(struct platform_device *pdev,
- 	if (IS_ERR(clk))
- 		return PTR_ERR(clk);
- 
--	/* Select auto (01) for every bank, including shared VCC-IO. */
-+	/*
-+	 * Select auto (10) for every bank, including shared VCC-IO.
-+	 * The manual's register definition is wrong. Follow the value
-+	 * given in the "Power Configuration" section instead.
-+	 */
- 	if (desc->io_bias_cfg_variant == BIAS_VOLTAGE_PIO_POW_AUTO)
--		writel(0x55555555, pctl->membase + pctl->pow_mod_sel_offset);
-+		writel(0xaaaaaaaa, pctl->membase + pctl->pow_mod_sel_offset);
- 
- 	/*
- 	 * Seed the output latch shadow from the hardware so pins the
--- 
-2.53.0
-
+Best regards,
+Roman
 
