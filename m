@@ -2,61 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7852A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 13:17:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0C02606A6AC
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 21 Dec 2026 13:27:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pgd876lC;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=h3S+yka/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z2ZRVSs6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fFcpI7Sp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:From:
-	To:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=83AgSglSTeSyOXgXY2Zl06jA78smQtYoP2w0R9cGhq8=; b=pgd876lCV6ynI7
-	+p0f1KmujVwwPzc6uEMo7np4Zi84SeGAZoGXti4CnPdIFh8/oMXT/fH7/CfDlc8e1d75uvd4ZB49K
-	0eRyJ1EeNw2Wk96t2grGvor37ix/5N1yxRJ6KpqsRzjFGUtAK+SORQCl0WtfRmV3nClM5uqXzsKPg
-	ETqYKSkypiCQu2CYk0Zg5zUjS8En+XftNOsuIPmVDOs5xSgSMv+tfS3VpnTfxuDezR2fo44Kk8Mph
-	OSqYmCT86AXBwrA2Cm1D2OrQY3kSXcP8+RVxklSiwzrsY/GMCndDlgH1FIMZdZKJMk366H0BH/aUc
-	uOzM4wBLjqihuyBNPm+A==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=IMafA1uvJdfw38j1gUxGE8gS+/hiWh6GnE8wZTGTVsU=; b=z2ZRVSs6zUShSf61UkETvqpshk
+	optOLvxHJ0mieJVVnNZ2fQTrp+VKyCKmVnzyZSgQWsDh66Z91X5ElfgUH5b6Ahe8FihUG+AD8VxKg
+	u1z1OZa7oVrMXRpgOfn0WVmPFGSYDU5A+XBNuWppJTOt9A/yI7X6KMTe9RGCYSqnL12fSwo4qq1D8
+	J08XHZjXWCU5e4hkuDzI7pD5AvG33SZyVKPgEWkLdZEp0LUX86qmJWBIjtEvWU1D2MVw0XTir/B10
+	RySShHrfnfxSxPhPB5beH2Sf1xFzOQBMf78VwYuqxe4lyi9FgynkDU2pJHgtmNF/uPIeC8ibY+Slq
+	L1a2t/lw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdGP-000000084aJ-49s9;
-	Mon, 21 Dec 2026 13:17:17 +0000
-Received: from mail-4316.protonmail.ch ([185.70.43.16])
+	id 1xfdQG-000000087Yu-1Ve8;
+	Mon, 21 Dec 2026 13:27:28 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfdGN-000000084Z9-2ifP;
-	Mon, 21 Dec 2026 13:17:17 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1797859030; x=1798118230;
-	bh=83AgSglSTeSyOXgXY2Zl06jA78smQtYoP2w0R9cGhq8=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=h3S+yka/hdEYIWybUYvEguSMmwvTOW+RMCzhT9X+Cg6RjyYljhFoHQZG1PTBPZgEo
-	 pqJbi3pEtca3VnfmFq42gxmiDLQHWFlDlc9qe8PEW7FsamOY2p77ZQrCyXw8g6qTpR
-	 q1wkt2+PoAXVIyD9XSLkzZv7aErZBhv0oIs+IwMrU+Dex6ja1Ci6+WQtyUxGApFpoZ
-	 qEhwqeAJCU9QighyYPvfCmqtfFLmOjSkUHCFyoBy2KYGEcE/Xc8uTIC05I7OR2x4OH
-	 G60UtV6JVQmjHZmUpl1h7c9XGapiR+HWKkM8j9klrYbv6byg6ljfmY/g+hqj/HPMmb
-	 70qGHvLoogU9Q==
-Date: Mon, 21 Dec 2026 13:17:05 +0000
-To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, Sean Wang <sean.wang@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, Philipp Zabel <p.zabel@pengutronix.de>, Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-serial@vger.kernel.org, linux-watchdog@vger.kernel.org
-Subject: Re: [PATCH 0/8] arm64: mediatek: initial support for mt6768
-Message-ID: <tbRJWr9dvh9tW1p-Xw8yQrt6cvASGsmaTcC8OBuG0DsoiEMz9O0kend8jIYGRVE6EjymOHVk0brX0OthjXoIAOSQHxDziBh52eiPiDMwoYE=@protonmail.com>
-In-Reply-To: <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
-References: <20261126-6768-init-v1-0-abc364a2447e@protonmail.com> <af676d90-23cb-4df4-a02f-0679aedb02ec@collabora.com> <cYCBxSlTrFfWzcZbGL7udkazT7XVAFfrM9xsBODQtOCEVYrRZGiiw0JD3xyFZUITQv3HQaYD9E4NjdkUaioJzF6rWm-Rxm47x_pCaaNGcy4=@protonmail.com> <fa71e674-ba3b-439e-999c-87681b830968@collabora.com>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 10a73e70bd2630cd604ac83acfc5fc6026ac2245
+	id 1xfdQB-000000087X7-38Kn
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 21 Dec 2026 13:27:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 57FD043280;
+	Mon, 21 Dec 2026 13:27:23 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797859643;
+	b=UTYrYOB70WnlfTYFbZlnINvopWvXBLdKNJpFj7vb4kEzOS9a/loHaMSoqgl1H8WdFUP3
+	 vlOm2sLEziRDNjPQaHeZ6j4aap2Ec6+tNPtJe4elVUpHTb9WA8L6wTgDU/Ef6t6WRRD9i
+	 yDTCINTv4jdPNHN/EHBg4U2ikJqVaw7S4pUwWkYE5GAwGVGoE0EaJcA+2BN77csWJk5FX
+	 aT8kRhWOE8USccXNZo0yZrWu5F31lA4UPycsB+e/bLrXkxL7cg8NBbotueAjuAd+xDjJh
+	 b2j8//jGytdMjgZMSCPeURvW5d++HdbDTnzCzCzpk0iq65HULDi3scMTy8PFWLDge/g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797859643;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=IMafA1uvJdfw38j1gUxGE8gS+/hiWh6GnE8wZTGTVsU=;
+	b=dw0WkR2iygTByaGq6CyE6pR49XJLWGWiyviQDW9YpqTbyxAvY1vB21ThhLpCTegSC283
+	 r/IsG5boXnwIEWTwHc/ed9oazfajKF1Zl8OmmvmFcF2Wok+gPqtyTFPku/UfDPvDs+qZV
+	 n1lfrwpuwiOhL1yuWKOt6s5UPqU13e/pBRxID97SwO5Z9CeCUDsg12B9aWgjJSjXP2byL
+	 xlaYdjbtI9Js4ibrdE+PA4SKTAubsuIZ1Q2lQhRqQNmQPCP2ZvRk5AuKvHRY4EsLq2Nvu
+	 7B0couYYXMmZNs+qB6kg5CrGKArftPNxDZ9+PFEo8IsljtxzDQVjucyJZIk2IkPyrbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id AB71C1F000D9;
+	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797859643;
+	bh=IMafA1uvJdfw38j1gUxGE8gS+/hiWh6GnE8wZTGTVsU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=fFcpI7SpmjSyU4TnyM5l4FtkByeDtQ6sxjEWCe8kpsE/lb2vU062YtOiJx06lpOOy
+	 nT/auSK6sXt2Owk2bw1Hv1yllBwIrChoLkQgZo/LwsSAbKIzlaVjQaZEOfc5HURj2B
+	 5Qj+Fv8EQzHwot9nGfewHdoDtXvbkEEnakYy/Bo0MTZey6guJJ/3SqZGQ5v2XNaeJR
+	 +CO2HC7/3748zDuwS4AzveQYj+qOdiWmwx9lEAS7eGwZYg9Oth1JYnKnBz9k2hF0nT
+	 vKH7++TzNyn+V+b74iuyqO+pTfA66ZjxmsCWC0Lh6L/iWGK468ZKPxTCS9bEMLuHqb
+	 Dz8E3SodUy4QA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0D0AB56272;
+	Mon, 21 Dec 2026 13:27:22 +0000 (UTC)
+From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
+Subject: [PATCH v4 0/4] clk: samsung: exynos7: Keep peripheral buses
+ accessible and expose MCT and AUD
+Date: Mon, 21 Dec 2026 13:27:19 +0000
+Message-Id: <20261221-clk-exynos7-peric-mct-aud-v4-0-9de60e4c7917@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_051715_873796_90324830 
-X-CRM114-Status: GOOD (  21.41  )
-X-Spam-Score: -2.5 (--)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/42RzW7bQAyEX8XQuVvsclek5FPeo+iBfxurje1Uk
+ o0Egd+9G6WHuociFwIDcD4Ohm/d4vPkS7ffvXWzX6dlOp+aKF92nR749OhhsqY7iIAJIAZ9+hn
+ 85fV0Xig8N6+Go66BLxZMkEV1lF68a/7n2ev0srG/ff/Qy0V+uK7vwD8bs/+6tKPrx1onvHjQ8
+ /E4rftdVBAlJ6oDl3a9NzTOxLEMTVUnsyIOZUPxqoeWdb+T7AiDUdaYDEtGl4wmlEeC7LGN0SR
+ KvHeVIbnXEa1aKqgRUY2KqJCVIRYQLD1gpXtXC2TmOFRQLgUYSulZR28UYxbinFjrMNy7yIjA3
+ dmgaMpACQmxj2xMkmrtS0sfmbv31g7Tsp7n1+1B17SV9IlfXFOIgbNAtcFQkz48Hnl6+tqq3ah
+ X+DQJGimPydljw2X4l5T/JqX/kXIjSVbCsSWjeEe63W6/ASq5tN6MAgAA
+X-Change-ID: 20261220-clk-exynos7-peric-mct-aud-db6abcc9b5be
+To: bmasney+clk@redhat.com, s.nawrocki@samsung.com, 
+ jbrunet+clk@baylibre.com, krzk@kernel.org, conor+dt@kernel.org, 
+ sboyd@kernel.org, cw00.choi@samsung.com, robh@kernel.org, 
+ peter.griffin@linaro.org
+Cc: linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-clk@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797859639; l=2413;
+ i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
+ bh=/QGMBT2YOP6bF8e26wxwTnsekeCk+EgkUJ6Qn4Et9+E=;
+ b=YoirFUDfWjIcYEcMmaO9RS5HQIlR2hvbcA32t6JRxF7TNJCicMSUErcfCcnQt7mXd63dRF93K
+ t0sZmnSfij2CAx568001jk+O8Q4kkkpbbkPew55pPRxyCcQMvaMgmbB
+X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
+ pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
+X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
+ auth_id=1914
+X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,77 +117,66 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: jiangtianyou189@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Monday, December 21st, 2026 at 3:07 PM, AngeloGioacchino Del Regno <ange=
-logioacchino.delregno@collabora.com> wrote:
+The first two patches protect the PERIC and PERIS register buses
+independently of the new clock IDs. The last two patches expose the
+MCT and audio clocks. ACLK_SRAMC and ACLK_ADMA supply the SRAM and
+DMA clocks used by Exynos7420 LPASS [1].
 
-> On 12/21/26 13:24, Roman Vivchar wrote:
-> > On Monday, December 21st, 2026 at 2:12 PM, AngeloGioacchino Del Regno <=
-angelogioacchino.delregno@collabora.com> wrote:
-> >
-> >> On 11/26/26 13:39, Roman Vivchar via B4 Relay wrote:
-> >>> This series adds basic support for the MediaTek mt6768 SoC and Xiaomi
-> >>> Redmi Note 9 smartphone (codenamed "merlin").
-> >>>
-> >>> The mt6768 is a 64-bit SoC featuring six Cortex-A55 and two Cortex-A7=
-5
-> >>> cores, typically paired with LPDDR4X memory and found in low to mid r=
-ange
-> >>> phones.
-> >>>
-> >>> This series requires custom TF-A and U-Boot forks, because the device
-> >>> shipped with broken PSCI implementation and bootloader that pollutes =
-dtb.
-> >>> TF-A: https://github.com/mt6768-mainline/arm-trusted-firmware
-> >>> U-Boot: https://github.com/mt6768-mainline/u-boot
-> >>
-> >> Define broken?
-> >>
-> >> Is it as broken as literally all MediaTek SoCs from that era?
-> >
-> > No, mt6768 is a bit better, because we have SMP working. However,
-> > even on 6.6 vendor TF-A cpuidle would cause RCU stalls, and hotplug
-> > requires invoking SiP to properly power down the core. DVFSRC init SiP
-> > call doesn't exist on 4.14 TF-A.
-> >
-> > This said, I would prefer to not rely on stock bootloader. The older
-> > SoC (and device) the worse firmware it has.
-> >
-> >> There must be a way to get this booted with the stock bootloader... pe=
-rhaps
-> >> remove the PSCI support from the DT for now, so that you can upstream =
-it at
-> >> least with basic serial?
-> >
-> > I really don't want to go with stock bootloader because
-> > 1. it's not possible to boot without having SCP and chosen nodes
-> > 2. it needs device-specific dtbo with nonsense which shouldn't exist in
-> > upstream
-> > 3. it injects root=3D/dev/ram after boot image cmdline, so booting from
-> > eMMC without initramfs is not possible.
-> > 4. device name gets replaced with generic mediatek,MT6768
-> >
-> I see. That's really the usual brokenness.
->=20
-> I guess that you're *also* upstreaming the TF-A and U-Boot support then t=
-o the
-> respective projects?
+[1] https://lore.kernel.org/r/20261220-mfd-exynos-lpass-exynos7420-v1-0-76a3c0d303cf@gmail.com
+[2] https://lore.kernel.org/r/20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com
 
-Not at the moment. On most retail devices Preloader can't be replaced,
-so TF-A needs some hacks and workarounds.
+Changes in v4
+- Rebase on the four Samsung clock count cleanups [2]. Update the
+  driver-local CLKS_NR_PERIS and CLKS_NR_AUD in the consumer patch.
+- Shorten the binding commit message.
+- Link to v3: https://lore.kernel.org/r/20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com
 
-As for U-Boot, it makes more sense to get the Linux upstream support
-first so it can eventually use OF_UPSTREAM instead of maintaining 2
-separate devicetrees.
+Changes in v3
+- Split the PERIS fix from the MCT and AUD additions and identify
+  both the TOPC gate and the PERIS mux change in the Fixes tags.
+- Link to v2: https://lore.kernel.org/r/20261220-clk-exynos7-peric-mct-aud-v2-0-391eae0b2f32@gmail.com
+
+Changes in v2
+- Register PCLK_MCT only after the binding defines its ID.
+- Keep the PERIS bus clock enabled and save its gate on suspend.
+- Size PERIS and AUD clock tables locally, preserving existing macros.
+- Link to v1: https://lore.kernel.org/r/20261220-clk-exynos7-peric-mct-aud-v1-0-a3b2fd8d6c1c@gmail.com
+
+Sashiko flagged issues in v2. OpenAI Codex (GPT-6) assisted with
+review, code, commit messages and local testing. The changes were
+built on v7.4-rc7. They have not been tested on hardware.
+
+---
+Jiang Tianyou (4):
+      clk: samsung: exynos7: Keep the PERIC bus clocks enabled
+      clk: samsung: exynos7: Keep the PERIS bus clock enabled
+      dt-bindings: clock: exynos7: Add MCT, AUD UART and SRAM clock IDs
+      clk: samsung: exynos7: Expose MCT and AUD clocks
+
+ drivers/clk/samsung/clk-exynos7.c       | 29 ++++++++++++++++++++++-------
+ include/dt-bindings/clock/exynos7-clk.h |  4 ++++
+ 2 files changed, 26 insertions(+), 7 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261220-clk-exynos7-peric-mct-aud-db6abcc9b5be
+prerequisite-patch-id: b3e628d73c01d6436eb36db739723e07239db0b0
+prerequisite-patch-id: 481eef96dfd146c066cd74bcb7d48042b64526f7
+prerequisite-patch-id: d6ddde68f2ca442a2445ac9edfddaab7a31acf88
+prerequisite-patch-id: 7d772eeead24c13271676650ada7b1ff54d730aa
 
 Best regards,
-Roman
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
+
+
 
