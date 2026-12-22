@@ -2,107 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4354606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 11:03:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C7F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 11:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ocmuFYjV;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=O+/jvK7M
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zdd9uAkI;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDEzUaBR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=QUPjILivMUnKdPX/vmOdIG95Mb1k/U+agjqtkyw1pvA=; b=ocmuFYjVmr4+eU
-	JOKSTHNatZlSRkSurcEhR5PqMO/aPZYoyv9sxNo/QsQ+niPomaDg9N4dPWSYWY6A7mSpM0AFf/+uB
-	MXhkKZ6sKJ8nm3OtLVC3klsOtm6xi4UK6XvxRTI+QH64LNG2leSpXSIVA1Jqi5qYB88BFTUKTJLNy
-	BS+/LkunbF66Jaw4viJkge9pHnb1nsOR6zBk+IXbL3LceJs+odhohvk9pJ0DLv+OfQ4ZSP4f3emit
-	F+pGaC44E/sPUJqtyH/OyEHVZsHCMmWmwBkUDJsF9lbEBAZDs3e8wkJTG+ymwzwW3tGtbdQdBLbzZ
-	Mo/Fzs+2lGcSwHiPRUyw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WtzH+uxcNerC50zHRiqhJtyQlk9ufHiOreitzPfDAWc=; b=Zdd9uAkIzPd5RQI4srorhhRuPU
+	ljeWBeA0m1kL4AhDsWxvggCFaCTMf6DuOVJUXdCeylqg2sVvePHtzBSkPKBvyq3BRklJ3pxBmX4Wz
+	TynAtJDEP1Yi/9Zu122P4s0x1hJUFjVQZCqxjCLkAGpN7jDkHI4J81Z0KEIgRG1VSBnEsWIgZFC45
+	rdc9rfVmvDCwo0ozmQBFyVIH6VPGcx8MoUfvWZ4diH6tDLQVmGduH40MQKr9111/wpN69+5pvhgC4
+	RckrXsXYe32J9g5h5sWhMqzxOwoBsU8kxkcZ2c243W4e/VGdUyUiYDTcyqWY5ehZ8AjsCFjjJRegm
+	6r8NqPTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxeI-0000000AT3v-0DKK;
-	Tue, 22 Dec 2026 11:03:18 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xfxuX-0000000ATjF-29Cw;
+	Tue, 22 Dec 2026 11:20:05 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxeE-0000000AT39-1bND
+	id 1xfxuV-0000000ATj5-3qkm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 11:03:16 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so5498225e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 03:03:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797937392; x=1798542192; darn=lists.infradead.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=QUPjILivMUnKdPX/vmOdIG95Mb1k/U+agjqtkyw1pvA=;
-        b=O+/jvK7M/o/UejDEj2HdvZOiBkw/UX95ilCcI3gRLqyaVfc5DU79BTmg1DbGqccy8O
-         1ugaa2s/uDUbJoSh4XH3ftPWSJ3v8yYk61JX3ubKf8ijsZLtbJWkFwk24qXuHssWAjtc
-         +F/D11pyPJlSYOF4Q28i9NzkvNATD2HGfAZ5mvurO6M69w5LrAnzodvhM2k/Ilm3lXyA
-         BHHq3W6myFAIc1hu29OwVqcAqgmx+2yjcKnIsAVZx90H5UQK8/g53Ul3ETMACns06+GM
-         9StE9VAHBAopD264hS9hKLffmj/cVO26X5DRpD/iwTQIvjOm5aC3HoKs4Wv6FJDy+zVA
-         4hBA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797937392; x=1798542192;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QUPjILivMUnKdPX/vmOdIG95Mb1k/U+agjqtkyw1pvA=;
-        b=wgl/qKxzOEOYTlfU1L5Dk6kw1kk7mZ3RfWd2mcX443R98WZdl0QAXz0xUdxG937noJ
-         TisFF+/gZAQNfSUDiRdV7UkmKAnxTQoqdCopBIOhCmq24T/NwtjV0b2qqlP3NzGRb/ux
-         AFZiOPhJ2rC5oclqxzmO5iCxqR2R8EneRm0P4XeTgf0iASV2/ohtiCSzYKWZUMD3KFI3
-         vU8HuXHUkLleNC8WywwK9KMyw92FWt5zXrFZwOOiaYShGoQ6hlkpRAxw9kKNrZZCcpv0
-         8p7Z1INfchzyzlLO6OQh7lDg5L7ae/Uo5xYfYmKS+AEknq9CYDyFvb/pTkIjI8a01+DH
-         AKAg==
-X-Forwarded-Encrypted: i=1; AL+hErGSGxMzo9kapjO8TPlgBxvWUgEPGlEJGdDeg5NwoflcVbYN+f9n4v4qOTpxo6nGOLi73aQp5LN0tLe/CpZSTCaJ@lists.infradead.org
-X-Gm-Message-State: AB4q+uHAhbMAvQLLrit85qyauYqu2aLmgZiFinano/G5IjIiz2SIRmQg
-	X5JawWzIKJhP7Ly7q/hveHlUlA0HhMc65VO2r6Rqk5xOSFU33y5pKSPMjAhkiYpHA4A=
-X-Gm-Gg: AZFdTZex1KiQPTvZmwUHfEgKkcl98CX8F4aKfvSFGXwDA4yYhHsj4eMtEzsDJXrtLgB
-	4V7HX69i9GYCEa4Rqvde8VVAHUSGmqM2H0CG+sQE81nWQjbrCnZCxlITwY/ti2ncBb0rvlvuzsi
-	sC8Nkk7By1fcsI0FiJrvFUnYo8rH0GVsLCPNHiXnGzTV7IbK7tqWxgM3IZ3t5R2Kp2EQX0jmJB3
-	Y63z1LtyM3xB0GXhf9QIAUYm22ksLCgZX8AJQ2gTBlqWb22+VY6qijUDn+IEYxGcvG6nbFU3xoV
-	2NIUNZJsvdn1GSBfGWOb10Fyzu/p0GESEYxilxQRLVAb4w/IUjWas2pbIbhNOiiQcpowVSYOzXS
-	UQP15M3HdQ88jzIJB0UVkpPhisNhttwdzJiW9Otipowytv7fD6CMSwsMLkEDreUNRSloDdNZBn7
-	FcuOx0DwTBL7jMBmE1PtKuIbvISkO9wZRPcs2XL/uwfWYogvGcqhgpBVe2aiatyQTvUOmoMC05i
-	N1IU61NnvWhJrJvF6PblUgyBOjmv9xGuJFMhiTt2u7uARzVt1Co6ZauzJlAcHqdji27QStT/XJX
-	N3AJYLWQwEN38U8dDtYDAqEQV4QEUDbNB6sit9i3GuRJy8k=
-X-Received: by 2002:a05:600c:1989:b0:4bd:b2e4:98a1 with SMTP id 5b1f17b1804b1-4bdcf8aae73mr27633735e9.14.1797937389364;
-        Tue, 22 Dec 2026 03:03:09 -0800 (PST)
-Received: from [127.0.1.1] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bda4aee05fsm217394625e9.4.2026.12.22.03.03.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 03:03:08 -0800 (PST)
+	Tue, 22 Dec 2026 11:20:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A3E6842E2A;
+	Tue, 22 Dec 2026 11:20:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0591F000D9;
+	Tue, 22 Dec 2026 11:19:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797938401;
+	bh=WtzH+uxcNerC50zHRiqhJtyQlk9ufHiOreitzPfDAWc=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=kDEzUaBRjzPmEOZYFlAY3bS7SlSmRJ8QkwcU+pVAix0rBtZsSWnG0eW0BDYX4ZB82
+	 7z/OnroeXhFfAm1rvqzxrsmAU4Yir6GS3qeBQBb/G/iYy2+9B548A7ZeV69DjswfBr
+	 JXn1JUMjfLNhItNZUHWPpPhzL/DQdfyjQmaNWPDTRCTDA+YdGFUeuEsTO1t2pA0Co2
+	 X9AJQD4+Iuj/etL4nNWfAFkhiNtBSGwqiNeqxxgjObt5HW7kPGtCAlIeqkn7id8iH+
+	 hH8FAn2B/TIZ4fza91gtH4UBGbqYTcNdQn43EjrROSzMU0MisQzlVPwGMdZ+Wi0cFJ
+	 UAF7iH/u+WNOQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Suzuki K Poulose <suzuki.poulose@arm.com>, "Reshetova,
+	Elena" <elena.reshetova@intel.com>,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Alexey Kardashevskiy <aik@amd.com>
+Cc: "Hansen, Dave" <dave.hansen@intel.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>, "Edgecombe,
+	Rick P" <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, "Cui,
+	Dexuan" <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	"x86@kernel.org" <x86@kernel.org>,
+	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+	"linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
+	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+	"linux-mm@kvack.org" <linux-mm@kvack.org>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"patches@lists.linux.dev" <patches@lists.linux.dev>
+Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
+ decryption transitions
+In-Reply-To: <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-10-aneesh.kumar@kernel.org>
+ <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
+ <yq5aecbhk4hk.fsf@kernel.org>
+ <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
+ <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
+ <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
+ <20261221151744.GD130723@nvidia.com>
+ <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
+ <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
+Date: Tue, 22 Dec 2026 16:49:45 +0530
+Message-ID: <yq5awlp1k1f2.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] rtc: meson-vrtc: arm the wake-up alarm at power-off
-From: Valerio Setti <vsetti@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org
-In-Reply-To: <20261217-amlogic-shutdown-rtc-v1-1-da21eb89012b@baylibre.com>
-References: <20261217-amlogic-shutdown-rtc-v1-1-da21eb89012b@baylibre.com>
-Date: Tue, 22 Dec 2026 12:02:57 +0100
-Message-Id: <179793737771.1530479.1791821394081983382.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=635; i=vsetti@baylibre.com;
- h=from:subject:message-id; bh=HLkcaL8fl6EF1GX1mh+HVIhM+w3CChipYRyz4nYpvAM=;
- b=kA0DAAoW3kuTbdE6AQAByyZiAGsqWOmjkEgSUjlKn1PKzB2mWcXX/ijwKyep+85+/98Itt6wR
- Yh1BAAWCgAdFiEEBJfe+3B1JuEzYMlw3kuTbdE6AQAFAmsqWOkACgkQ3kuTbdE6AQAE8gEAzfIB
- bqf52ItnMixjzHfFviK4XvzzzvCZn3pZY6CwaxMBAJqYkmVoiHyslydON3tZo3dfSzrTkrjUpQE
- zhQZxjKQG
-X-Developer-Key: i=vsetti@baylibre.com; a=openpgp;
- fpr=0497DEFB707526E13360C970DE4B936DD13A0100
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_030314_889147_376DF88D 
-X-CRM114-Status: GOOD (  11.06  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,29 +119,52 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> The firmware of Amlogic's system control processor wakes the system the
-> number of seconds in AO_DEBUG_REG2 after it goes down. The driver writes
-> it at suspend only, so an alarm set before a power-off, such as with
-> "rtcwake -m off", never powers the system back on.
-> 
-> Arm the alarm in the shutdown callback as well, at power-off only: on
-> reboot, the register would keep an alarm for the next power-off.
-> 
-> Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+Suzuki K Poulose <suzuki.poulose@arm.com> writes:
+
+> On 22/12/2026 06:15, Reshetova, Elena wrote:
+>>   
+>>> On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
+>>>> I'd add that there are two distinct cases for zeroing 1) hiding
+>>>> secrets or 2) getting guaranteed zeroed memory. And 2) did not
+>>>> really work but everyone knows to not trust __GFP_ZERO so we have
+>>>> memset(0) right after conversions all over the place.
+>>>
+>>> What? That's not true at all. GFP_ZERO works in the kernel.
+>>>
+>>> When we have an proper allocator API For shared memory places will use
+>>> it with GFP_ZERO and it better return 0'd memory back. We can hide any
+>>> arch optimizations here about how many zeroings are required inside
+>>> the allocation. For now we should zero during allocation and zero
+>>> after set_memory_decrypted in common code. Does TDX require zeroing
+>>> after set_memory_encrypted too? Or is it safe to read from that kind
+>>> of memory?
+>> 
+>> On conversions from shared to private, TDX Module will zero the memory
+>> during TDH.MEM.PAGE.AUG so that guest always gets a zero page when
+>> it accepts it. So zeroying it not needed in this case.
+>
+> For reference, on CCA, when a page is converted back from Shared to
+> Private, it is not guaranteed that the contents are zero. RMM spec
+> calls it "UNKNOWN". It is certainly scrubbed, but not necessarily
+> zero. So, a guest would need to do memset()
 >
 
-Tested on an OdroidC2 (GXBB) board and it works fine.
+In the free path, shared-to-private conversion restores pages to private
+memory before returning them to the buddy allocator. That path does not
+require zeroed contents, so an explicit memset() is unnecessary there. A
+subsequent allocation requesting __GFP_ZERO will zero the pages.
 
-Tested-by: Valerio Setti <vsetti@baylibre.com>
+If a caller instead reuses the converted pages as private memory and
+needs zeroed contents, it would need explicit zeroing. I don't think we
+have a caller that relies on shared-to-private conversion providing
+zeros.
 
--- 
-Valerio Setti <vsetti@baylibre.com>
+-aneesh
 
