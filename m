@@ -2,243 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29D25606A685
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 01:03:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9818606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 01:22:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2Lx1sOj+;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=pfptdkimsnps header.b=sDJ3fbZL;
-	dkim=pass (2048-bit key) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=mail header.b=dSohZTeh;
-	dkim=neutral header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=I65sTFrP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QJFdAoPz;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3JQa6RM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-ID:Content-Type:In-Reply-To:References:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d9Uj2fRpRNuL3iRKTYo+63pTGbRI6P3jFwPzy1H0wHY=; b=2Lx1sOj+51nAyhcUN/kMlR1xUp
-	LklmzpUZAakcmDLseTQBwxv04JuV0AqmLjqLBrY4b6G0+tOYveuY0HTXVJsKove9oMbjsS0ykxFbJ
-	+xZUVHabCrDCWEUL6b2rFBUPWashAIAXmVxJ2+f+xOBKylG3XurbPtrRIyImkMWIW+oSM1sYCQJ+v
-	77MQQywnS/6l5h+svp9/9opTdNCpuJ0a++d9eWBpJPuZ8hFy+Z0bDTkbyICgJ5YKFSu74o+s+uYth
-	6rU0p7ckVAkYlOOEHEpuzqyJW1jaPfA4dJEPVAfL/iHLf96o6ehvhAbL+tMiYcCVyZMHIbiu3XnZw
-	cQG//5lQ==;
+	bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=; b=QJFdAoPzVAjYAcqzjlTIFzYcNZ
+	914P6BCJfcA8TApUf1KJgK+wMX8AmWcjHJ0HAVHPPntvoKZ+6znmfbS+0gbYue+8fbaFnPHfC0g1j
+	H1dYcEjXw8lX+qiS3F79zTbwkl6okqaIfYRrTN/9FRHFFbiQ+oTCefnQwM6PHDf7LGi+/PZ9uim70
+	IdoUhU4iGxUMftuek62uOwwV18ssLso4Erk7ueGCjfNdDRjb57vAS0w3w6np1rT95HhBqhazqbNTB
+	qJbpGlv1SsPDjNww5RKnN2p1X+oAbjGRnKdHFxMKBWiuzYzRqLN+G7yOQYJ7O2BIjAKnWlObepq9s
+	/F5pnSaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfoHG-00000009PcI-0V2G;
-	Tue, 22 Dec 2026 01:02:54 +0000
-Received: from mx0a-00230701.pphosted.com ([148.163.156.19])
+	id 1xfoaJ-00000009QMW-0f7i;
+	Tue, 22 Dec 2026 01:22:35 +0000
+Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfoHC-00000009Pby-1sMz
+	id 1xfoaG-00000009QM0-47Uj
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 01:02:52 +0000
-Received: from pps.filterd (m0098571.ppops.net [127.0.0.1])
-	by mx0a-00230701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BM0nI9h4065813;
-	Mon, 21 Dec 2026 17:02:48 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com; h=
-	cc:content-id:content-transfer-encoding:content-type:date:from
-	:in-reply-to:message-id:mime-version:references:subject:to; s=
-	pfptdkimsnps; bh=d9Uj2fRpRNuL3iRKTYo+63pTGbRI6P3jFwPzy1H0wHY=; b=
-	sDJ3fbZLzICeEgmIVFg9kRziyNbnXwoI0aabjU8A0WABA5mc7Ag2WlPQKpDS58PW
-	nyeqOUomi7zBnGkarl4UdUmPdc539iH100vYrtWT66VzW85RjqelTYy83FVEKDuu
-	A6LO4Mah/lUAaJbtNz1hLd7b0ldZea3l02iP4k4BQ0IEXgYly39pwQI1+0TTCTRa
-	b2q0gh0k1F/6ins1kAQY8BfHKhSE5Wc6fbwJAsDZ+pWajPJztYsGTomItOXU4Haw
-	arh7k+hf/Uk7O3oTGdQHcgtd80RA9WcyTRkKXJ9/ko9JQA6n+Hou8RVJKMRQttQp
-	eiVvBYBcNE2fbsXrN96t9w==
-Received: from smtprelay-out1.synopsys.com (smtprelay-out1.synopsys.com [149.117.73.133])
-	by mx0a-00230701.pphosted.com (PPS) with ESMTPS id 4jq71r2yca-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Mon, 21 Dec 2026 17:02:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=synopsys.com; s=mail;
-	t=1797901367; bh=d9Uj2fRpRNuL3iRKTYo+63pTGbRI6P3jFwPzy1H0wHY=;
-	h=From:To:CC:Subject:Date:References:In-Reply-To:From;
-	b=dSohZTehdeTQUL9OzaR2lDcYSrJeGUTq0xX6o+ddqgomAcnoUgRx8pl2/dkRRWOYP
-	 c00Jk2T8MR3tgdMA5ZAyAI5/wxCBy7m8/NxcxA1g7UoMEc1MssnGwzwjIchZ5dTahe
-	 ILm5rduq0U3sBXdp5soNZoH8VvjMHGABAulQ8dHqmgSATJs/Aj88RFffeKhBphytom
-	 H7EgskZWeX6fuJQCgJEoLpxWvxysE4wJrO6gTrkEVO8NeF+3yqNPNUz9FqobvR0PHu
-	 myIYHteMlUoxv1rZ0qNzAFCANsDBrSjlrmFeGF05g9AeIRiS8/NqU9lZPG9zu83L6M
-	 iYAcPoS0ZC/fA==
-Received: from mailhost.synopsys.com (us03-mailhost2.synopsys.com [10.4.17.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "mailhost.synopsys.com", Issuer "SNPSica2" (verified OK))
-	by smtprelay-out1.synopsys.com (Postfix) with ESMTPS id 29F7740158;
-	Tue, 22 Dec 2026 01:02:45 +0000 (UTC)
-Received: from o365relay-in.synopsys.com (us03-o365relay1.synopsys.com [10.4.161.137])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits)
-	 client-signature RSA-PSS (2048 bits))
-	(Client CN "o365relay-in.synopsys.com", Issuer "Sectigo Public Server Authentication CA OV R36" (not verified))
-	by mailhost.synopsys.com (Postfix) with ESMTPS id 53D3BA0070;
-	Tue, 22 Dec 2026 01:02:44 +0000 (UTC)
-Authentication-Results: o365relay-in.synopsys.com; dmarc=pass (p=reject dis=none) header.from=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com; spf=pass smtp.mailfrom=synopsys.com
-Authentication-Results: o365relay-in.synopsys.com;
-	dkim=pass (1024-bit key; unprotected) header.d=synopsys.com header.i=@synopsys.com header.a=rsa-sha256 header.s=selector1 header.b=I65sTFrP;
-	dkim-atps=neutral
-Received: from DM2PR04CU003.outbound.protection.outlook.com (mail-dm2pr04cu00306.outbound.protection.outlook.com [40.93.13.62])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-384) server-signature RSA-PSS (2048 bits) server-digest SHA256
-	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
-	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
-	by o365relay-in.synopsys.com (Postfix) with ESMTPS id 1397840125;
-	Tue, 22 Dec 2026 01:02:42 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RMJ1uhDesPKs4r3UBfT8SXzQ2hk3D977bWR3zZdCK70FZ5fdDUT554a7gRe5vOBnjBLQtyof7VT+FuRwVaWcvJnPC16+oleOhOV31lsCrNk+Up207OZqILW1Upreg8MOl1VZbVO5LBpLcGtikVJIwrm4H3O++Tm0cSyKnA2J4Poovyj4xteC6mUL0NHbw8KtRGBXXssuIVBlYriSKAYCsYIvPeb9p804lvMSh6lCDXMwnoIsBMVJoPM9Phh7vwFm/sYbw9UKrCHYbPt6gj+mFmN8b9SFlmseQO0s18pq7NPlsPT2P0hE2lIEkhu+L4qGKxv06bNRnc9Wne8JL0NeIQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=d9Uj2fRpRNuL3iRKTYo+63pTGbRI6P3jFwPzy1H0wHY=;
- b=my35rCw3c6nIsQmbuiNrbm15xrqvoka+fnH68KB0i0Ya9fhl865+2iGQ+vXRNwekl7Kx53Z0Wmt1WgFIjlxbLJtJc7gvasLLZKNqozKImrTi4Mmcetlcj5cQK0HYAdP91cjg8xu9F8Cpmg+u0jtCpDQ8XvtVNZdwil5yVvgAELsbI/8gGXJkclO4y1FSh0ce8uHarK/Ee0kIsLMyF+Pe77+zrrUFvcZFy2L8XYGY0tp2yhxb8Nsfw8cwa3OuxQpjRWUrLUz+1VZ1P4zb2nn5HKWx5SAS3FPb6jwPlnGICfpYkyXnA5Ct9XMM/HA3b47NmGShzDkTpZ7eOSM2bmwgWg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=synopsys.com; dmarc=pass action=none header.from=synopsys.com;
- dkim=pass header.d=synopsys.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=synopsys.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=d9Uj2fRpRNuL3iRKTYo+63pTGbRI6P3jFwPzy1H0wHY=;
- b=I65sTFrPDN626lyJufgdGM+N9MshPoBxAhADhmsJ3qxyY9KFzFfQK2Tnn34ZrB6M5bhy99lGKok7qk1SNumlijdHchWeWjwiTKMVbYAUtw+H7v8nTftdyQsCeRSpKVW3hODOXp3yclLSsWPmgsWojdoXr6Y7iiomvc4HOaEGuA8=
-Received: from DS7PR12MB9525.namprd12.prod.outlook.com (2603:10b6:8:251::12)
- by DM4PR12MB7504.namprd12.prod.outlook.com (2603:10b6:8:110::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 01:02:32 +0000
-Received: from DS7PR12MB9525.namprd12.prod.outlook.com
- ([fe80::4125:6ab7:5608:96c4]) by DS7PR12MB9525.namprd12.prod.outlook.com
- ([fe80::4125:6ab7:5608:96c4%4]) with mapi id 15.21.0731.009; Tue, 22 Dec 2026
- 01:02:32 +0000
-X-SNPS-Relay: synopsys.com
-From: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-CC: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-        "gregkh@linuxfoundation.org" <gregkh@linuxfoundation.org>,
-        "Frank.Li@nxp.com" <Frank.Li@nxp.com>,
-        "s.hauer@pengutronix.de" <s.hauer@pengutronix.de>,
-        "kernel@pengutronix.de" <kernel@pengutronix.de>,
-        "festevam@gmail.com" <festevam@gmail.com>,
-        "linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>,
-        "imx@lists.linux.dev" <imx@lists.linux.dev>,
-        "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-        "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-        "jun.li@nxp.com" <jun.li@nxp.com>,
-        "advaitd@mechasystems.com" <advaitd@mechasystems.com>
-Subject: Re: [PATCH v4] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Thread-Topic: [PATCH v4] usb: dwc3: wait for the port to leave RxDetect before
- xHCI reset
-Thread-Index: AQHdkRvJdkXZDZkvykyBY+heGv8DR7doPgaA
-Date: Tue, 22 Dec 2026 01:02:32 +0000
-Message-ID: <aynMEDw91A1oxZWa@vbox>
-References: <20261221072544.4187664-1-xu.yang_2@oss.nxp.com>
-In-Reply-To: <20261221072544.4187664-1-xu.yang_2@oss.nxp.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=synopsys.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS7PR12MB9525:EE_|DM4PR12MB7504:EE_
-x-ms-office365-filtering-correlation-id: 2257f084-3ab3-43f7-5d68-08df5fc74254
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|366016|23010399003|18002099003|22082099003|10067099003|261021121427099003|261021135927099003|261021123027099003|261021133027099003|261021130227099003|261026130827099003|261026135527099003|261026140227099003|261022105027099003|261102123227099003|261022113327099003|261009223027099003|261026121527099003|261022115727099003|261028144727099003|261022075727099003|38070700021|56012099006|11063799006|4133799003;
-x-microsoft-antispam-message-info: 2S8m0Zd0rvx2vanH0i3ToSpVQwzUkP1pqloy9ypC5MZiZ0ptSGB0jG7E18DhGBzGJEbL63+l5FkPLO1AV4oLRtFNfrJT9Sucra2xs92jIrM9ZmEgRp+oLz4SRZsRCDuOWb4fcff4Mv8T5t78APLpNaV2D0o/zVq+sbAq2HwxaMaAGASlIZqCqi6zg3nOyMbSfyuTeqFmpalI+Xf46sc9VtjbXZacuZmGV42aejQaNEo76bQqsl2lKURBPzccObmDAUayqcmteoy4otQjz7wwjOEU4tlQ9R9N7NqAtNMHkqZlZ9WYi3gCOC1jv4h5pDMdyOQdlcRJpowGPKUIbRdP4fPWBu7pCkMEmPYE0/uduvv9xzyFtX668hDfC+LIEYTVgkG923pA2GZAmwS/VfugYJBb4GJla3IQ7IN6Vl+DyyPE/jm8/SeZaEMTytCXX6eJIdLLPWU7aIvIFm67sJghk/V7uqW2uRSDnpSK0+6d/+VPJg3uYUh2TJfm95sklqXFPl5NjpxJuE4rQQ2qIaKJyIiKAsR/fm57MgGrHQ3EjgcjbWdvic+K+ldA5l4f4pu/OvC6yNum4vbdrIkAYVLiGDaZmitcM2fsskkA8HV8o3VMwDdxMoq/Jqwx4aNwE6ZGX1R1IPPPuuNIcJ7jSrxeq9s4tM+XHTj+fMThMWSzrfjswanATvyQGU+xfr7dyZSB
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB9525.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(366016)(23010399003)(18002099003)(22082099003)(10067099003)(261021121427099003)(261021135927099003)(261021123027099003)(261021133027099003)(261021130227099003)(261026130827099003)(261026135527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261022113327099003)(261009223027099003)(261026121527099003)(261022115727099003)(261028144727099003)(261022075727099003)(38070700021)(56012099006)(11063799006)(4133799003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?R2xMZkZSYVZqNmNLUFBQNFJjSkNObSs3bGdjV20wbkFrVjVad0pqYStQRFZQ?=
- =?utf-8?B?dWdBRjZLdzlwcXUxTmxlcFVoRktwVC9SWG9pdTdCN1RFZjlFL1orMUFKalBH?=
- =?utf-8?B?MHBlNWxvZy91aUxrM3N5aGN0RWVWZ0c4bkRERTA1VFhQYTVzY2dZblFQYUxk?=
- =?utf-8?B?OTVWb28vY21CMUZlZlE5RGVWVDFoUTlQR0xPRFJkSnc4SElRYmVyUVhQbkwx?=
- =?utf-8?B?REx5NTZxV0hEV0ZZd1hHU05FUXFlV2g0cWl0Wms4dlhzOXpuOGRLdkRjWWIv?=
- =?utf-8?B?YlJxRXdQUlltZmtSN2NuN1B2SzZVNXV1NGxMSGhiekR0NjRUNFhiRDJLSWZk?=
- =?utf-8?B?bFlKbUNkSzdackh2cHh6elFnZ2YxUjBMUHgyeXVKR0JDOGJIVHdDMEVrOUt4?=
- =?utf-8?B?MHRWcnViOCtxTnRnUWRVWGZOSGFXWEgxbE5ZWkpSM1pNZ245UjhFdEVCdW1x?=
- =?utf-8?B?R3MrWEZBa0drY1h0Wk5rQ1ZnNit2Qk5NLzFaQWp0K29La0Y2N1piTUdNNzZ4?=
- =?utf-8?B?cUdsSXZUUko0bFBlR3Z1endPeU5PemY2VzJoQU9DS0gwbXBOdUdnU1pzR1ZN?=
- =?utf-8?B?NGFMclIyOG9aeStOcFNraE1tUTBrcjBzenJNTWlKcVZYUXM5a0M2VDA5QW9w?=
- =?utf-8?B?RHpMZ2VDMHRLM05QZ3BNdlJQSEk3Qm9ES3BKcHpTdkd6bDhaSW9ybHdJVE9Z?=
- =?utf-8?B?NkdZNVE1VUhVKys4dDFQY0UwbExETHVVTzZ4N0F3ZG53ZGxheGk4cmVrZEFS?=
- =?utf-8?B?OXVITVNGU2FnYVoxUkc0M1ZsMFdjVGttcVJ3OXp2Q3RKQWFhRkh6VFVQZEdZ?=
- =?utf-8?B?Nyt4VkY0OWxTckxQT0ZBU01mVWZIK2J3VHJyZ1BJeVdJcWlmN3JrUGR4MGFL?=
- =?utf-8?B?TGJwa2FhTVl5bTVzTFBEamxSdkdsZTBPMGM1bTg4TEIzbEpRbmZMdkZQRGwz?=
- =?utf-8?B?ZEkrOVljS1hxaElhSUVIWFhNTm5Nc1EzL0ROSEx4eno0REQ1VHFsZTR6MElP?=
- =?utf-8?B?Z0dxaDVrNFJyY0psNTZtVHdkdHBINDRHejlvNDBIbG5rVFUvNC9xNmpNNm9x?=
- =?utf-8?B?T1dtbi9LMFpOSmtXcHNlcDdSUWlZYVYyakVIKzJVMHFzaUtaTVhOTDZzZUU2?=
- =?utf-8?B?b3R0V2ZvK2xJUEFhcHliQXFaclYwU3ppRWV1Q0gxc2Yzb0liRWlmR3BaUE83?=
- =?utf-8?B?QVBHakVvMG9MSEk0OFVjRmQzUTZSOWtNZndVSHBBZ0tRVVpWL01wOGNrOW9s?=
- =?utf-8?B?RzIxakl2aWlHN0l1S3BEUXNoM0pGZ1puUlhBVHJENzIxUHhtT3lyL3hEZFVk?=
- =?utf-8?B?RkIyYnhtVlVPd3hQWkJBYzVjcWlxN0RXNys5UnUxZzlXSFJJMSt2ek1rVENy?=
- =?utf-8?B?U2RXejRmUWZaUVI5RElLdGd0eUM2WFJVOW1uWURJQy9jZjIxQVo3M3FJSkht?=
- =?utf-8?B?T3NCMnNjOXFVdnBEclBBT2cvdk5QMkI1MVA0UjdWL21tdzUrRWpoYVVUbkRy?=
- =?utf-8?B?b0lpTm5FN285Ly9KWXcxcmw0Q2Nrb0F2d29tdTkxUEdoVDFIdmpsL2NWZENp?=
- =?utf-8?B?OXV1SDhoOVFQUzVQWWtuUGpEcDNFdmx3c1JHNDFmaStUbnN0bnlhcFRLVm1w?=
- =?utf-8?B?SngwczZPMWo1TzFXdmhQUUF6OERoeDNWUmMwVTF3T3M0c0tIZ3dmNDRUM2ZD?=
- =?utf-8?B?elBKMFZKb0FSK1VpR3lpbDBDUjRJdTBZOFg5dEtzWU1HcmNwbllXVU5NZVVw?=
- =?utf-8?B?Wi80Z0dQTU81blFCc3pad3dVM3QvaXdTc0ZLY0JURXo3dDgxU0FDdWdRR0R6?=
- =?utf-8?B?Sm1LNGlpQ2dBaWR5UGx6TlBHVHk2eUkyV01LSStXYUs0NmVJaE42dVJpTXBm?=
- =?utf-8?B?dy9PUGhNSlBhSzkzUThaNXVuTys0SnN6YUU2VEVMTCszUDJUMVBSdURuMWxX?=
- =?utf-8?B?V05YOC9FcXJVSkx2b21lRnIvS0RvTEQ1TEtnRk9rb21peitaTFVWK3lHT0Nq?=
- =?utf-8?B?UU9ZRjhHUmw1Z0kyVG9LRE8xcW4yUVhqSVlnaGlzd3Nhd1h4RHR0VitaSVQ0?=
- =?utf-8?B?dFk2OWtjWUhKbmZkcFZKQmpTemErbWJBemFnUnRnMmtnYjVROFQ2MzhZbVJy?=
- =?utf-8?B?dG14cmZHNEwxZE5BRU9JQjFYQWFFM2FsMU1NNXlBcnZ3akU2cDNydVlTZTQr?=
- =?utf-8?B?OHpLOHFiUGN0RTF5VHFudWd2cUM0S0llc29mYUFYMDJraERINEVia3VrRGtI?=
- =?utf-8?B?SklWcGV1MDViOUpEbEhmMXRGbi9JV3RrZHo5d1NxRDdUekxtMWxKRzlXUnBt?=
- =?utf-8?B?Y3U3YmlMMjl1WFlZdkh0a0tGYzd4ZGptc2tXbXFEclh6WmxpZjc2dz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-ID: <A2D50D1E32ED6048BC78AA3A382BB9E3@namprd12.prod.outlook.com>
-Content-Transfer-Encoding: base64
+	Tue, 22 Dec 2026 01:22:34 +0000
+Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f738ca2c22so2004275ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 17:22:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797902551; x=1798507351; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
+        b=d3JQa6RMQkubXzlIe6njI80X+HpnCVT1D1Oizha4MgO/TpSus2STtvvHBVXzHQDMo1
+         89rcsC32ttP2hHTcrLjjyUphmPalbVwIFO7Lu0zG9F8s5CobI1jxoZZEjBg+ibbrbaFH
+         M1z+CNic+bpL+cP2KbN2B1af8GUEEe3UiIiRkwGFQhkJMz8+r9dDgBt0CK9b7RtGEYzm
+         TWRnMURQQOqe4+9WJeufyP2oRqwoC3I4VQEs/qT3l9xyLoco2SKM6IHiW5u8+uQweAMv
+         hXU2nye3i6G/xLoyY9Z78obX3K4QjIwjidLCelVMv9rN8uCHUerqV8OWlkJ/gH4i1JkT
+         UWUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797902551; x=1798507351;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
+        b=OEciA28fqlqhTVVCF+8KpJ070g9lDAMKZaxmaC5aHGDHaiOaxS1vfKwSdozXHyuhJ1
+         PRy9l5gZ8CLHMSVOQbJcvpyrjyo5jhlp3AbhuguGTu+ZwcE2i/1oqdoPWxs0CJuW/Y5u
+         hFXzoWWdalIG2OCu7i3bBI/SIbefXsgOxr+jTU3yPttbZRk9z8WRsWTKikALEhXU/r8/
+         oijQtsvprd7ppwa1z3IQZGtDcuRtEkl+khllu/aAsFNugOqok05+CYaFJ/Rc3ZwzgRCt
+         Dz2sXJpKVY270fCkP3JQJQER7HsdK5OOZmPoju8vciYUhX8PYC2TDGVvY/7qUkiJS9VN
+         489A==
+X-Forwarded-Encrypted: i=1; AL+hErHXQXpWV8kibaR1aW7RuMMxAno/BiqvL2ruNVEc2FZ6DDO6b2a7HdT/DLXiVH6l0Y8nhQ7ElGrZKTUmG8jQdalI@lists.infradead.org
+X-Gm-Message-State: AB4q+uEzFuYaTih8c3miGANkQMqJEvLsC9XdCyfUvwKahZAF9MAB8v3l
+	2BcNw1nPP0XoCn52U8RT/AC/pSeIDazW85JEFID27gNVjwGe5mwblChUYbozpA==
+X-Gm-Gg: AZFdTZeMrrXPaHvpgLRbATYXAllxe0U7ED/C9P+Taa45w8tvglTEjYCZfsrufz0Empr
+	IZQ9yFqb+e5lspAm46pen1eqEeTAOpmR2P851H8kCJ4ZEfOLgv+/sy8l/KC9btU0r0UzWx54TY2
+	9Qs69bs7d7q3Dd+jg7y4ygv14iu84Mz+2VYkBpOs9zdmFfK5/atIvvFzwHrEcScR9RMA7ZmYRBP
+	fgp2N+dOj7LWNwSeakcx2dfsHedq1nP6vR3EjsGVl3KNiDD+ITRagVnrrWlP+eKvdi/3xVBxgIC
+	5PdsF83+NDXQWof9Vlz8qNGuIrUQlDsxEdsQIfHzHdL7bNQlynKFfYNeHOkq63fDLe+YPzcZNqx
+	Ax0AZx5yPjhFd7X3quuRErj6XFNf88rEJs9ZELJ/a4+msE4N5R3R23FJ9SC3/JLc2kCDG9auPGI
+	obufxLs1Pcb0wlT49/nOeZO2yjyWCqjY3j2nO0s8x79cUVpi6C0Z/Ok48ibMz/Na1dDM2Bbci1o
+	OF/AO3DibPtSFKmmStBhiAfYVzfRUBz4e+/wo205qQB+ENTUCCNKGlL8QHALYKL970UASoQP1k/
+	Ad7V9s2OMZOczuoo0uYr/F/9xgb+RDGbtbJ59kL8f85Rth5DLVBBFFiPctWt7B245KsfBQLlbVl
+	LK3IVGcaA
+X-Received: by 2002:a17:903:2285:b0:2f7:2bd5:6df5 with SMTP id d9443c01a7336-2f772360a33mr3327765ad.47.1797902551386;
+        Mon, 21 Dec 2026 17:22:31 -0800 (PST)
+Received: from google.com ([2a00:79e0:2039:4:19dc:e9ae:5de2:97b])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f4acsm55240415ad.44.2026.12.21.17.22.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 17:22:30 -0800 (PST)
+Date: Tue, 22 Dec 2026 09:22:26 +0800
+From: Kuan-Wei Chiu <visitorckw@gmail.com>
+To: Wei-chung Hsu <weihsu@google.com>
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH bpf-next] bpf, arm32: Implement 32- and 64-bit BPF_ATOMIC
+ JIT
+Message-ID: <aynQ0gwcyI9qBzrD@google.com>
+References: <20261222001432.2966576-1-weihsu@google.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: ntr+wfUCGhS1npqGeUZMa1fG6Gd6DhSMZVMJv9aACXjODVLmdgH0EeOMTu431V9/A/NYudxGIhR6r0ei2feC8Hc+xmPK4mQ63lOx/ZQMUz7gH9TPprPOE/VT7LYn6PQ1tSG1OBEdfHLCp2gDTi2ZJjHsRZDf6th9fUMd/G9EVm7TnzzlPrKcKD2y69tt6r7EOmTgYEm3SY6jGBpm5wq15RGC3ot9dshFIxDoyGz7LavRV1gQykVL8vXcCV+iKnlOrb0QyoWbNu1Vzdc/gCKnr2akjfaUmfRw1w3uP1trc2GCc0V6Zyf5Gru2ne1e7O5BBNtMyjq55+sryZ/bU4PSlw==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0: TeDpzoqVJcqXksuvCC39StbuZQ4Y4O7A5/QjE3Dj9sMApyod9DwH+cDldgbvtxtWC9gDp8bsE3ILTXFSoR2YQageiFQty3MI83l8NZOOq6echyu3gQZOB3mkBLUvihBRB68nfMb5kOLzUib3OsiYpk4uFSnpffyf9De4wTCYmrMFDT6juDKM6K7F2YenQwLdMkPIm5rsnoFwV4kYYXSpqQM9Zriu7xgkBmksVeFIMZusii1qbUCL7FdkKZAeE53QpFKoOA8pyTd45myNRmaZvDB2Oz4Pa7CxbnH2YYG6J/qMyIyoo0MQ9AjNEUiA3O9FYK60kPcaxyZDOQ8FSKCLxldnrzWQ0Y7ifglDxnN43dYmi8xhcCsG9K/yBRTwmBD7tZnGfzlawIBUKUC6kXwLfzvKMBG9WsVAK5M3Q0Bka159SXohMRPhvrtbvxM9kBbpXQonGo42NGaZ1GK3z17PbCw8tNRq6AZZb0J6yFbrZACio1EJnJN0Fet+LMen871wjzguxA2XKa4Wv5DuBmn14ggUHxqKyRje6HkvhqLSV9tok+ffxApf1/Y3ZU0OrW+ryWo+CUHP/yHKI7uEwa5QXLrnqSgUFAetpt5HkrQNT7fURYSGJ8CZI8nIt9iSmuOiAjY7H691+VK3n8LD15cmmA==
-X-OriginatorOrg: synopsys.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB9525.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2257f084-3ab3-43f7-5d68-08df5fc74254
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 01:02:32.5735
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: c33c9f88-1eb7-4099-9700-16013fd9e8aa
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: +k1Y6p1BuThEo07/RxlGDt1sY6xnPMwKdtWymAxL73OQk1yGp8XEA/YZaqiny7RhCpNRDkLVISdRMDlSkiYm1Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB7504
-X-Authority-Analysis: v=2.4 cv=cYBHPXDM c=1 sm=1 tr=0 ts=6b29cc37 cx=c_pps
- a=8EbXvwLXkpGsT4ql/pYRAw==:117 a=8EbXvwLXkpGsT4ql/pYRAw==:17
- a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19
- a=hEdfcAjkDTFuX0a5:21 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=qPHU084jO2kA:10 a=VkNPw1HP01LnGYTKEx00:22 a=tU_645BZ7FZt8VqRJtHG:22
- a=xKlp24NoqlmsZ8y70KjX:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=8AirrxEcAAAA:8
- a=1sDxc9piAAAA:8 a=jIQo8A4GAAAA:8 a=r5oQUqDYsSNti0HuevMA:9 a=QEXdDO2ut3YA:10
- a=ST-jHhOKWsTCqRlWije3:22 a=SbZ2-jNbB10f3ECG57Fo:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDAwMyBTYWx0ZWRfX1lAK0NY++W99
- Lc4HEClPYCbCBRqKfhlmqw5fd27S+KLUkGw8Rul33uw8atqnCL6be+GOvpXaaUI0IuR4eY7fSY1
- k+qxACiuRyHVS6tMD4NWDdzW80sl3a1cfzOV3HTvX2WYazeTzaNgxJU495TNPS3aBWNkUsDrf8T
- NnGek+rKEYQscVY785mEWoIVWBkPx02xO4vDNmQ7jI+PevfpZyBzyBvFoRGqLHSE/9JxMb/5NCW
- wlcu2X62YPC0iZB8W+/+kLdiGcbkix5W397IJmHeAuQ9fgWexaDTkRknGj9j6P5Q7DzY8BaBnjt
- BGCse4tkyC3htyKx/E5keyZedzpLHIkov2/aBRBQ+T74+Ub7uUfgF+n9wONEJwtk05L2eThqOL5
- b3FjNMWPh0+qw+d4ZPq0EZAp2VxSzqPThrnQnqj64QQErO6Y5T/GmA9F4OtnzsnMRrqNGDYZbes
- zeBR+v8Tltkvag4XlEA==
-X-Proofpoint-GUID: z27eHEo52Xlo2zOBEzIakunSVtpdXZlv
-X-Proofpoint-ORIG-GUID: z27eHEo52Xlo2zOBEzIakunSVtpdXZlv
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDAwMyBTYWx0ZWRfX0ry0pctmejK2
- GGp9mQAyNeSR35bxfRZBCp5DI8TWGx7p/ThKr91PnUkRiqBze8DIQST2Sa9VoiCOoQoVsuFgYf/
- XcE1Jz41BrVd7tY2/cdTQM6ysVdjxkw=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_01,2026-12-18_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_active_cloned_notspam
- policy=outbound_active_cloned score=0 impostorscore=0 lowpriorityscore=0
- adultscore=0 suspectscore=0 bulkscore=0 clxscore=1015 phishscore=0
- spamscore=0 malwarescore=0 priorityscore=1501 classifier=typeunknown
- authscore=0 authtc= authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612220003
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261222001432.2966576-1-weihsu@google.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_170250_532967_6AD7D144 
-X-CRM114-Status: UNSURE (   8.23  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261221_172233_040065_FEDA7BEA 
+X-CRM114-Status: GOOD (  31.61  )
+X-Spam-Score: 1.5 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -249,73 +114,345 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gTW9uLCBEZWMgMjEsIDIwMjYsIFh1IFlhbmcgd3JvdGU6DQo+IEZyb206IFh1IFlhbmcgPHh1
-LnlhbmdfMkBueHAuY29tPg0KPiANCj4gV2hlbiB0aGUgaG9zdCBjb250cm9sbGVyIGxvc2VzIHBv
-d2VyIGR1cmluZyBzeXN0ZW0gc3VzcGVuZCwgdGhlIHBvcnQNCj4gc3RhdGUgaXMgbm90IHJldGFp
-bmVkLiBBZnRlciBwb3dlciBpcyByZXN0b3JlZCwgdGhlIHBvcnQgc3RhcnRzIGluIHRoZQ0KPiBE
-aXNjb25uZWN0ZWQgKFJ4RGV0ZWN0KSBzdGF0ZSBpbnN0ZWFkIG9mIGl0cyBwcmV2aW91cyBFbmFi
-bGVkIChVMykNCj4gc3RhdGUuDQo+IA0KPiBBZnRlciB0aGUgY29udHJvbGxlciBpcyBzd2l0Y2hl
-ZCBiYWNrIHRvIGhvc3QgbW9kZSwgdGVzdGluZyBvbiBhbiBpLk1YOC85DQo+IFNvQyBzaG93cyB0
-aGF0IGl0IHRha2VzIGFib3V0IDIgbXMgZm9yIHRoZSBwb3J0IHRvIGxlYXZlIFJ4RGV0ZWN0IGFu
-ZA0KPiBlbnRlciBQb2xsaW5nLiBJZiB4SENJIGlzIHJlc2V0IHdoaWxlIHRoZSBwb3J0IGlzIHN0
-aWxsIGluIFJ4RGV0ZWN0LCB0aGUNCj4gcG9ydCBkb2VzIG5vdCBpc3N1ZSBhIFdhcm0gUmVzZXQu
-DQo+IA0KPiBUaGlzIHByZXZlbnRzIHRoZSBsaW5rIGZyb20gcmVjb3ZlcmluZyBiZWNhdXNlIHRo
-ZSBVU0IzIGRldmljZSBtYXkNCj4gc3RpbGwgYmUgaW4gVTMuIE9uY2UgdGhlIHBvcnQgZW50ZXJz
-IFBvbGxpbmcsIGl0IHNlbmRzIExGUFMuUG9sbGluZywgYnV0DQo+IHRoZSBkZXZpY2UgZG9lcyBu
-b3QgcmVzcG9uZCBhcyBleHBlY3RlZC4gQWZ0ZXIgdGhyZWUgUG9sbGluZyBhdHRlbXB0cywNCj4g
-ZWFjaCB0YWtpbmcgYWJvdXQgMzYwIG1zICh0UG9sbGluZ0xGUFNUaW1lb3V0KSwgdGhlIGNvbnRy
-b2xsZXIgcmVwb3J0cw0KPiB0aGUgZGV2aWNlIGFzIGRpc2Nvbm5lY3RlZC4NCj4gDQo+IElmIHhI
-Q0kgaXMgcmVzZXQgYWZ0ZXIgdGhlIHBvcnQgaGFzIGVudGVyZWQgUG9sbGluZywgdGhlIHBvcnQg
-aXNzdWVzIGENCj4gV2FybSBSZXNldCBhbmQgdGhlIGxpbmsgcmVjb3ZlcnMgcXVpY2tseSBhZnRl
-ciB0aGUgZGV2aWNlIHJlc3BvbmRzLg0KPiANCj4gTm90ZSB0aGF0IHRoZSBsaW5rIGtlZXAgYXQg
-VTMgaW4gc3lzdGVtIHN1c3BlbmQgc3RhdGUgYmVjYXVzZSB0aGUgYW5hbG9nDQo+IGNpcmN1aXQg
-b2YgUEhZIHN0aWxsIHJlbWFpbnMgcG93ZXJlZCBvbiBpLk1YOC85IFNvQ3MsIHdoaWxlIHRoZSBk
-aWdpdGFsDQo+IHBhcnQgb2YgY29udHJvbGxlciBhbmQgUEhZIGFyZSBwb3dlcmVkIGRvd24uIEFs
-c28gYmV0d2VlbiB0aGUgY29udHJvbGxlcg0KPiBhbmQgUEhZLCB0aGVyZSBpcyBhbiBpc29sYXRp
-b24gbW9kdWxlIHdoaWNoIHByZXNlcnZlIGNlcnRhaW4gc2lnbmFsIHN0YXRlcw0KPiBiZWZvcmUg
-dGhleSBhcmUgcG93ZXJlZCBkb3duLg0KPiANCj4gQWRkIGEgMiBtcyBkZWxheSBpbiBkd2MzX3Jl
-c3VtZV9jb21tb24oKSByaWdodCBhZnRlciBQUlRDQVBESVIgaXMgcmVzdG9yZWQNCj4gdG8gaG9z
-dCwgc2luY2UgdGhhdCdzIHdoZXJlIHRoZSBpc3N1ZSBzdGFydC4gVGhpcyBhbGxvd3MgdGhlIHBv
-cnQgdG8gbGVhdmUNCj4gUnhEZXRlY3Qgc28gdGhhdCBhIFdhcm0gUmVzZXQgY2FuIGJlIGlzc3Vl
-ZCwgYXZvaWRpbmcgYW4gdW5uZWNlc3NhcnkgZGV2aWNlDQo+IGRpc2Nvbm5lY3QgZHVyaW5nIHN5
-c3RlbSByZXN1bWUuDQo+IA0KPiBDbG9zZXM6IGh0dHBzOi8vdXJsZGVmZW5zZS5jb20vdjMvX19o
-dHRwczovL2xvcmUua2VybmVsLm9yZy9saW51eC11c2IvQ0FBUHMySFJEMHRkeVQ4c3oycGhGVVFo
-a1NQUV9ueDcqR1NBPU9pbUFxVjRreGN5b2VnQG1haWwuZ21haWwuY29tL19fO0t3ISFBNEYyUjlH
-X3BnIWRuMkRKY2NzdVN4ZEJRUTNSeF9jdTVpeTdwTUZ3b3d1ZzFISXFodUlIMkVqX2tPclJ3U21m
-bTB6NnpCREY1TGpFLTlVVnJ0WlE2MFByWS1LTVVoZUZHMlIkIA0KPiBUZXN0ZWQtYnk6IEFkdmFp
-dCBEaGFtb3Jpa2FyIDxhZHZhaXRkQG1lY2hhc3lzdGVtcy5jb20+DQo+IFNpZ25lZC1vZmYtYnk6
-IFh1IFlhbmcgPHh1LnlhbmdfMkBueHAuY29tPg0KPiANCj4gLS0tDQo+IENoYW5nZSBpbiB2NDoN
-Cj4gIC0gTW92ZSBmc2xlZXAoKSBpbnRvIGR3YzNfcmVzdW1lX2NvbW1vbigpDQo+ICAtIEltcHJv
-dmUgY29tbWl0IG1lc3NhZ2UNCj4gIC0gS2VlcCBBZHZhaXQncyB0ZXN0IGFzIG5vIGJpZyBjaGFu
-Z2UNCj4gQ2hhbmdlcyBpbiB2MzoNCj4gIC0gQ2hlY2sgZHdjLT54aGNpX3Bvd2VyX2xvc3QgYXMg
-c3VnZ2VzdGVkIGJ5IFNhc2hpa28gQUksIGl0J3MgbW9yZQ0KPiAgICBtZWFuaW5nZnVsIHRoYW4g
-cHJldmlvdXMgY2hlY2sgY29uZGl0aW9uLg0KPiAgLSBEcm9wIHRoZSBhZGRpdGlvbiBvZiB0aGUg
-bmVlZHNfZnVsbF9yZWluaXQgZmxhZyBpbiBkd2MzLWlteDhtcC5jDQo+ICAtIFVzZSBmc2xlZXAo
-KSBhcyBzdWdnZXN0ZWQgYnkgRnJhbmsuDQo+ICAtIEFkZCBBZHZhaXQncyB0YWcNCj4gQ2hhbmdl
-cyBpbiB2MjoNCj4gIC0gUmViYXNlIHRvIGxhdGVzdCB1c2ItdGVzdGluZyBicmFuY2gNCj4gIC0g
-QWRkIGl0IHRvIG5ld2x5IGFkZGVkIGR3YzNfeGhjaV9yZXN1bWVfcXVpcmsoKQ0KPiAtLS0NCj4g
-IGRyaXZlcnMvdXNiL2R3YzMvY29yZS5jIHwgOCArKysrKysrKw0KPiAgMSBmaWxlIGNoYW5nZWQs
-IDggaW5zZXJ0aW9ucygrKQ0KPiANCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvdXNiL2R3YzMvY29y
-ZS5jIGIvZHJpdmVycy91c2IvZHdjMy9jb3JlLmMNCj4gaW5kZXggNDZkNzkzZDIwNTc2Li42Yjhj
-M2QzNWJiYzkgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvdXNiL2R3YzMvY29yZS5jDQo+ICsrKyBi
-L2RyaXZlcnMvdXNiL2R3YzMvY29yZS5jDQo+IEBAIC0yNzEzLDYgKzI3MTMsMTQgQEAgc3RhdGlj
-IGludCBkd2MzX3Jlc3VtZV9jb21tb24oc3RydWN0IGR3YzMgKmR3YywgcG1fbWVzc2FnZV90IG1z
-ZykNCj4gIAkJCWlmIChyZXQpDQo+ICAJCQkJcmV0dXJuIHJldDsNCj4gIAkJCWR3YzNfc2V0X3By
-dGNhcChkd2MsIERXQzNfR0NUTF9QUlRDQVBfSE9TVCwgdHJ1ZSk7DQo+ICsNCj4gKwkJCS8qDQo+
-ICsJCQkgKiBHaXZlIHRoZSB1c2IzIHBvcnQgc29tZSB0aW1lIHRvIGxlYXZlIFJ4RGV0ZWN0IGJl
-Zm9yZQ0KPiArCQkJICogdGhlIHhoY2kgZHJpdmVyIGlzc3VlcyBIQ1JTVCBzbyBhIGNvbm5lY3Rl
-ZCBkZXZpY2UgaW4NCj4gKwkJCSAqIFUzIGNhbiByZWNlaXZlIGEgd2FybSByZXNldC4NCj4gKwkJ
-CSAqLw0KPiArCQkJaWYgKGR3Yy0+bnVtX3VzYjNfcG9ydHMpDQo+ICsJCQkJZnNsZWVwKDIwMDAp
-Ow0KPiAgCQkJYnJlYWs7DQo+ICAJCX0NCj4gIAkJLyogUmVzdG9yZSBHVVNCMlBIWUNGRyBiaXRz
-IHRoYXQgd2VyZSBtb2RpZmllZCBpbiBzdXNwZW5kICovDQo+IC0tIA0KPiAyLjM0LjENCj4gDQoN
-CkFja2VkLWJ5OiBUaGluaCBOZ3V5ZW4gPFRoaW5oLk5ndXllbkBzeW5vcHN5cy5jb20+DQoNClRo
-YW5rcywNClRoaW5o
+Hi Wei-chung,
+
+On Tue, Dec 22, 2026 at 12:14:31AM +0000, Wei-chung Hsu wrote:
+> Implement BPF_STX | BPF_ATOMIC | BPF_W and BPF_STX | BPF_ATOMIC | BPF_DW
+> (BPF_ADD, BPF_AND, BPF_OR, BPF_XOR with and without BPF_FETCH, BPF_XCHG,
+> and BPF_CMPXCHG) in arch/arm/net/bpf_jit_32.c. Unhandled atomic opcodes
+> (such as BPF_LOAD_ACQ / BPF_STORE_REL) continue to fall through to
+> notyet.
+> 
+> Use C atomic32/atomic64 wrapper helpers matching the existing
+> jit_udiv64 / jit_mod64 helper pattern in arch/arm/net/bpf_jit_32.c (and
+> similar to MIPS32's emit_atomic_r64() helper calls). Dispatching via C
+> helpers covers all 32-bit ARM sub-architectures uniformly (ARMv5/ARMv6
+> with CONFIG_GENERIC_ATOMIC64, ARMv6K/ARMv7-A ldrex/strex and
+> ldrexd/strexd, SMP/UP barriers, OABI/EABI, and Thumb-2 interworking)
+> without duplicating sub-arch assembly loops in the JIT.
+
+Hmm, I'm curious how much divergence there would actually be across
+sub-arches if we emitted native instructions directly. IIUC, jit_udiv64
+and MIPS32's emit_atomic_r64() use helpers because those 32 bit
+platforms don't have straightforward native 64 bit instructions for
+those operations.
+
+Regards,
+Kuan-Wei
+
+> 
+> Non-fetching atomics (BPF_ADD/AND/OR/XOR without BPF_FETCH) dispatch to
+> atomic_*() / atomic64_*() instead of atomic*_fetch_*() to avoid
+> unnecessary full memory barriers (dmb ish) on counter updates.
+> jit_atomic64_cmpxchg() takes (u64 old, u64 new_val, atomic64_t *ptr) so
+> both 64-bit arguments occupy r0:r1 and r2:r3 and ptr sits at [sp+0]
+> identically under EABI and OABI while keeping sp 8-byte aligned.
+> 
+> Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
+> CONFIG_BPF_JIT_ALWAYS_ON=y:
+> - Verified all 20 32-bit and 64-bit BPF_ATOMIC operations, positive and
+>   negative imm8m offsets (+16, -8), non-imm8m offset (+1032), R0
+>   aliasing, and stacked registers on bpf-next via BPF_PROG_TEST_RUN
+>   (29/29 passed).
+> - Also verified all 148 BPF_ATOMIC vectors in Linux 7.3's test_bpf.ko
+>   (basic ops, side effects, 32-bit src zext preservation, all register
+>   combinations, and all operand magnitudes): 148/148 jited:1 PASS.
+> - Compile-tested arch/arm/net/bpf_jit_32.o with W=1 across ARMv7 (ARM,
+>   Thumb-2, UP, CONFIG_FRAME_POINTER) and ARMv5 (multi_v5_defconfig with
+>   CONFIG_GENERIC_ATOMIC64=y).
+> 
+> Signed-off-by: Wei-chung Hsu <weihsu@google.com>
+> ---
+>  arch/arm/net/bpf_jit_32.c | 245 +++++++++++++++++++++++++++++++++++++-
+>  1 file changed, 244 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
+> index 16ae9c435..b728cf41c 100644
+> --- a/arch/arm/net/bpf_jit_32.c
+> +++ b/arch/arm/net/bpf_jit_32.c
+> @@ -7,6 +7,7 @@
+>   * Copyright (c) 2011 Mircea Gherzan <mgherzan@gmail.com>
+>   */
+>  
+> +#include <linux/atomic.h>
+>  #include <linux/bpf.h>
+>  #include <linux/bitops.h>
+>  #include <linux/compiler.h>
+> @@ -256,6 +257,111 @@ static s64 jit_smod64(s64 dividend, s64 divisor)
+>  	return dividend - q * divisor;
+>  }
+>  
+> +/* Wrappers for 32-bit and 64-bit eBPF atomic operations */
+> +static void jit_atomic32_add(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_add(val, ptr);
+> +}
+> +
+> +static void jit_atomic32_and(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_and(val, ptr);
+> +}
+> +
+> +static void jit_atomic32_or(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_or(val, ptr);
+> +}
+> +
+> +static void jit_atomic32_xor(u32 val, atomic_t *ptr)
+> +{
+> +	atomic_xor(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_add(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_add(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_and(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_and(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_or(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_or(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_fetch_xor(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_fetch_xor(val, ptr);
+> +}
+> +
+> +static u32 jit_atomic32_xchg(u32 val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_xchg(ptr, val);
+> +}
+> +
+> +static u32 jit_atomic32_cmpxchg(u32 old, u32 new_val, atomic_t *ptr)
+> +{
+> +	return (u32)atomic_cmpxchg(ptr, old, new_val);
+> +}
+> +
+> +static void jit_atomic64_add(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_add(val, ptr);
+> +}
+> +
+> +static void jit_atomic64_and(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_and(val, ptr);
+> +}
+> +
+> +static void jit_atomic64_or(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_or(val, ptr);
+> +}
+> +
+> +static void jit_atomic64_xor(u64 val, atomic64_t *ptr)
+> +{
+> +	atomic64_xor(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_add(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_add(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_and(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_and(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_or(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_or(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_fetch_xor(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_fetch_xor(val, ptr);
+> +}
+> +
+> +static u64 jit_atomic64_xchg(u64 val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_xchg(ptr, val);
+> +}
+> +
+> +/*
+> + * Keep both u64 arguments first so old sits in r0:r1, new_val sits in
+> + * r2:r3, and ptr is passed at [sp+0] identically under both EABI and OABI.
+> + */
+> +static u64 jit_atomic64_cmpxchg(u64 old, u64 new_val, atomic64_t *ptr)
+> +{
+> +	return (u64)atomic64_cmpxchg(ptr, old, new_val);
+> +}
+> +
+>  static inline void _emit(int cond, u32 inst, struct jit_ctx *ctx)
+>  {
+>  	inst |= (cond << 28);
+> @@ -1490,6 +1596,140 @@ static inline void emit_push_r64(const s8 src[], struct jit_ctx *ctx)
+>  	emit(ARM_PUSH(reg_set), ctx);
+>  }
+>  
+> +static int emit_a32_atomic(const s8 dst[], const s8 src[], s16 off, s32 imm,
+> +			   bool is_dw, struct jit_ctx *ctx)
+> +{
+> +	const s8 *tmp = bpf2a32[TMP_REG_1];
+> +	const s8 *tmp2 = bpf2a32[TMP_REG_2];
+> +	const s8 *rs;
+> +	s8 rd32;
+> +	u32 fn;
+> +
+> +	switch (imm) {
+> +	case BPF_ADD:
+> +		fn = is_dw ? (u32)jit_atomic64_add : (u32)jit_atomic32_add;
+> +		break;
+> +	case BPF_ADD | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_add :
+> +			     (u32)jit_atomic32_fetch_add;
+> +		break;
+> +	case BPF_AND:
+> +		fn = is_dw ? (u32)jit_atomic64_and : (u32)jit_atomic32_and;
+> +		break;
+> +	case BPF_AND | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_and :
+> +			     (u32)jit_atomic32_fetch_and;
+> +		break;
+> +	case BPF_OR:
+> +		fn = is_dw ? (u32)jit_atomic64_or : (u32)jit_atomic32_or;
+> +		break;
+> +	case BPF_OR | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_or :
+> +			     (u32)jit_atomic32_fetch_or;
+> +		break;
+> +	case BPF_XOR:
+> +		fn = is_dw ? (u32)jit_atomic64_xor : (u32)jit_atomic32_xor;
+> +		break;
+> +	case BPF_XOR | BPF_FETCH:
+> +		fn = is_dw ? (u32)jit_atomic64_fetch_xor :
+> +			     (u32)jit_atomic32_fetch_xor;
+> +		break;
+> +	case BPF_XCHG:
+> +		fn = is_dw ? (u32)jit_atomic64_xchg : (u32)jit_atomic32_xchg;
+> +		break;
+> +	case BPF_CMPXCHG:
+> +		fn = is_dw ? (u32)jit_atomic64_cmpxchg :
+> +			     (u32)jit_atomic32_cmpxchg;
+> +		break;
+> +	default:
+> +		return -EFAULT;
+> +	}
+> +
+> +	rd32 = arm_bpf_get_reg32(dst_lo, tmp[1], ctx);
+> +	if (off != 0) {
+> +		int off_imm = off > 0 ? imm8m(off) : imm8m(-(s32)off);
+> +
+> +		if (off_imm >= 0) {
+> +			emit(off > 0 ? ARM_ADD_I(tmp[1], rd32, off_imm) :
+> +				       ARM_SUB_I(tmp[1], rd32, off_imm), ctx);
+> +		} else {
+> +			emit_a32_mov_i(tmp[0], off, ctx);
+> +			emit(ARM_ADD_R(tmp[1], rd32, tmp[0]), ctx);
+> +		}
+> +	} else if (rd32 != tmp[1]) {
+> +		emit(ARM_MOV_R(tmp[1], rd32), ctx);
+> +	}
+> +
+> +	if (is_dw) {
+> +		rs = arm_bpf_get_reg64(src, tmp2, ctx);
+> +		if (rs != tmp2) {
+> +			emit(ARM_MOV_R(tmp2[1], rs[1]), ctx);
+> +			emit(ARM_MOV_R(tmp2[0], rs[0]), ctx);
+> +		}
+> +	} else {
+> +		s8 rs32 = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
+> +
+> +		if (rs32 != tmp2[1])
+> +			emit(ARM_MOV_R(tmp2[1], rs32), ctx);
+> +	}
+> +
+> +	emit(ARM_PUSH(CALLER_MASK), ctx);
+> +
+> +	if (imm == BPF_CMPXCHG) {
+> +		if (is_dw) {
+> +			emit(ARM_MOV_R(ARM_R2, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R3, tmp2[0]), ctx);
+> +			/*
+> +			 * tmp[1] (r6) < tmp[0] (r7), so pushing both places
+> +			 * ptr at [sp+0] and keeps sp 8-byte aligned across
+> +			 * EABI and OABI.
+> +			 */
+> +			emit(ARM_PUSH(BIT(tmp[1]) | BIT(tmp[0])), ctx);
+> +		} else {
+> +			emit(ARM_MOV_R(ARM_R1, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
+> +		}
+> +	} else {
+> +		if (is_dw) {
+> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R1, tmp2[0]), ctx);
+> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
+> +		} else {
+> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
+> +			emit(ARM_MOV_R(ARM_R1, tmp[1]), ctx);
+> +		}
+> +	}
+> +
+> +	emit_mov_i(ARM_IP, fn, ctx);
+> +	emit_blx_r(ARM_IP, ctx);
+> +	if (is_dw && imm == BPF_CMPXCHG)
+> +		emit(ARM_ADD_I(ARM_SP, ARM_SP, 8), ctx);
+> +
+> +	if (imm & BPF_FETCH) {
+> +		emit(ARM_MOV_R(tmp2[1], ARM_R0), ctx);
+> +		if (is_dw)
+> +			emit(ARM_MOV_R(tmp2[0], ARM_R1), ctx);
+> +		else if (!ctx->prog->aux->verifier_zext)
+> +			emit(ARM_MOV_I(tmp2[0], 0), ctx);
+> +	}
+> +
+> +	emit(ARM_POP(CALLER_MASK), ctx);
+> +
+> +	if (imm & BPF_FETCH) {
+> +		const s8 *ret_reg = (imm == BPF_CMPXCHG) ?
+> +				    bpf2a32[BPF_REG_0] : src;
+> +		if (is_dw) {
+> +			arm_bpf_put_reg64(ret_reg, tmp2, ctx);
+> +		} else {
+> +			arm_bpf_put_reg32(ret_reg[1], tmp2[1], ctx);
+> +			if (!ctx->prog->aux->verifier_zext)
+> +				arm_bpf_put_reg32(ret_reg[0], tmp2[0], ctx);
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static void build_prologue(struct jit_ctx *ctx)
+>  {
+>  	const s8 arm_r0 = bpf2a32[BPF_REG_0][1];
+> @@ -1866,7 +2106,10 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
+>  	/* Atomic ops */
+>  	case BPF_STX | BPF_ATOMIC | BPF_W:
+>  	case BPF_STX | BPF_ATOMIC | BPF_DW:
+> -		goto notyet;
+> +		if (emit_a32_atomic(dst, src, off, imm,
+> +				    BPF_SIZE(code) == BPF_DW, ctx))
+> +			goto notyet;
+> +		break;
+>  	/* STX: *(size *)(dst + off) = src */
+>  	case BPF_STX | BPF_MEM | BPF_W:
+>  	case BPF_STX | BPF_MEM | BPF_H:
+> -- 
+> 2.98.0.rc2.307.g244b56dba8-goog
+> 
+> 
 
