@@ -2,90 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BE82606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:08:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01033606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:09:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FT+3f0cB;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=lGg9pc8p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z+7z237/;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=kjzVR9t+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=4jdVGeBu/xR5Ds3xha2IyuuFgL+u0U1+r/ltA4tbvH8=; b=FT+3f0cBjaFsyC5ds51GeiCMtu
-	SSH9Od1r2jJizEvnfnthphqTzrocEG0y6Fl8AgVeTCLbwb5/4y+ZKbM9rcd53vUyVHkI3nG1pDrxa
-	KnLU/+R8AfZCLTDokVu4co8UNJ+oAzob2UfrUU611YJ83q7mM22+yjVCxdQIU1gWhdnY0OzCQs/bx
-	vG2bOH8joBYWn1/BiklIPjq1CRvhxDiNSscgVhCrqAx8gYKB1GjbpUpXAHBgrgUHiUVCePMPsR9I5
-	4K/l/4k5yrEwKGkDaMN/9Hluc3bGgOLwkl4hhGU/sBnrYqZ5uVnrxr1YpmeLDv5xx94v28+x0psxA
-	9s0oGb0w==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=BWeERBcD2Uiy1Hehh12fSJYvH8hOhc2YT652hew8Vwo=; b=z+7z237/aaMUF7
+	h1Vpo7VkuHiwLkrVe0kf60aO1i3NlD3du4BaXZ8L8TmbXmQt1zbVHIevUxoSyyKu6ufIw5qyeXVb5
+	U/uPw7UyrsdZdTra/T2qYUpOmpLsKDOcWnlC7LUnkBeWeNRCfXM5fI66bAo/u/mWftJD5rTJWq4R+
+	rsly34oLXpV2Hw/HQ6Rj8pb4O+j81YYsceotf+/ptHy4Ohjl/EaC9R0AXDluRRJZgab7PPYLln3/y
+	S9Xkc6Qt53qftAnJ0nhDBgOBobvor+LLgYwKQ1NVU2kz363eFj618CzDsOtfNy4TMdd8xkttO4+zG
+	AU1iGnKvHAch0Kh7lQcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6AF-0000000BRgo-2eYo;
-	Tue, 22 Dec 2026 20:08:51 +0000
-Received: from mail-ej1-x631.google.com ([2a00:1450:4864:20::631])
+	id 1xg6AN-0000000BRm3-3r7c;
+	Tue, 22 Dec 2026 20:08:59 +0000
+Received: from mail-ej1-x632.google.com ([2a00:1450:4864:20::632])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6AD-0000000BRfP-14Y1
+	id 1xg6AF-0000000BRg7-0Kwv
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 20:08:50 +0000
-Received: by mail-ej1-x631.google.com with SMTP id a640c23a62f3a-c5990c7b0cdso181246066b.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 12:08:48 -0800 (PST)
+	Tue, 22 Dec 2026 20:08:52 +0000
+Received: by mail-ej1-x632.google.com with SMTP id a640c23a62f3a-c59fa9b695aso22927066b.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 12:08:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797970127; x=1798574927; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=4jdVGeBu/xR5Ds3xha2IyuuFgL+u0U1+r/ltA4tbvH8=;
-        b=lGg9pc8psHxp/159LplSBR+Vu7fJwHkO43kCttA/h/74o9JSxEU7G3wJjgu4dP8PI5
-         r1v/OSn77IJ0N6vw/hSGVIPpJcqB4GjEy0raUpAwkNKgZcMvliILopqRPGGcT6Q22QKQ
-         PbBvX4aM2X/FXA9u/tWm2Z0qFl4oSImtw4AW5hrTYn9Ip4vXtga/Eg6uiPfFa3Ufuujp
-         l1QlSCQNgflmgTIqldBiVYScY2tF0LBixgjZOL3dRL4c6KzqKekJeO9Ttr9aFlC/8Y4x
-         gvoE8fYrxsPh6Fx3SnmreS1jcgIQD91ObjHL7bE1pwUn2hjhcbDJ7NE/j4LBnBZ55RUN
-         4pkw==
+        d=linaro.org; s=google; t=1797970129; x=1798574929; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BWeERBcD2Uiy1Hehh12fSJYvH8hOhc2YT652hew8Vwo=;
+        b=kjzVR9t+mMurPwZrggb7q1BQM15SOdNqDzT2VBMxhVyfIu7o3DSBy6tIvdEyxHPqot
+         dwuvlNu8qK+Vt/rVKes8uNHXfgl2HYitGSPEiEqU893cgZerRFNZDRJo/N0BDN8//z6c
+         PQb4pvrdmpNvuaLLxMGM5i7l0KAV9BGJFaotNhEF9tdUbJ8nZUGzWzfVMreTjqzubVB0
+         nve9r+vJFk3Iu8QhIvTzZhBY0Um65NyBTZtnMzjbQvRV5uA0KouVVzAIxngRuh7uuPjF
+         7idx0AcGgAomPPSTMfVTp/pIO0RO0dwlIDCK4H3fDZP9Fkbh6DLLJYm1loj95xOjgGMt
+         x+Xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970127; x=1798574927;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=4jdVGeBu/xR5Ds3xha2IyuuFgL+u0U1+r/ltA4tbvH8=;
-        b=tQkyxv9tRxH1G+fKeIDil14/w6UbyMH8RF60KipULDohNuRfmMiZQ0AnEKoZ/s833p
-         AqJGKuhxgUnEFdLu/6Rf7itQ1wCIbVdbMFbo/OFP7p6njvlo4rip26uf3aRY4OW0LbwQ
-         yiBRzLXkrdycl2D/qsAYszWLpMND0rg3hWJfraFmbf7FlfUjvawiYiII2quE58y9Udp5
-         jN6HzhzVL09rpBihZHPkgX+5gFVuSWMyLqr5p18rlqVA4LjFJvI/zDUH+mcQLhRDjXDs
-         gYV6OFnoryIv/o2+yuuEtxdeYRQXdX5BHyh8ZxX09XBbl3WMPkgUGRGRyBSYtXkhrVMu
-         YUHA==
-X-Gm-Message-State: AB4q+uHM2ikbGz4oPMM5Z3XAvMxdB0JHTnezrm05KWhwVao1v7S2oQVh
-	o7VVkiMADQtyvPYR/SLLb/ell4DP96AJLL88+Ydo5OMj/DjPJX7VsaLRezL6/TlsY70=
-X-Gm-Gg: AZFdTZdv5SfETcqbRwx0gp4Gmgxxl8YhXHFprLl2LzAnGEld5z2qBLV+lAAXXkV08yP
-	lk1v1DnRvAoaOhIYhMdzlsYsnZJr+8c+UK89T1GkmbCxP87WtgLoiVzqTkvR50DXI2dFMqEiGbC
-	zOIR195xkLL+bQb/uDN5UYSkNyUc+mmWyvKQ0tDbEyNiNKKGnM8KDCFecOslyXtcwmtxd7oB1Lw
-	NfdC5b1KTISeLkOoR+f4J7vlP5mw6ssaATZ6JAt+e/tuJOHwkGxnfYMWL51xDaXWbaq4G1hFnaL
-	APH6/tZ6KUK5ooc4f5E0wZmO+ZgPRlRvbgf02RoNaWmf98EO/OaGEkDyVacDRogQswtxXxObTh1
-	hQWkcD+nlhkW37hduXzm/Wd5+xjCCFgqpATKdW8roc1aJXMNgjFMzPP8PApnCcJ8mqmeHK3rvzd
-	rpSrhG7AhJUfVa2j019c6IaKw9jO8noV4lLkMaClYp+uO9EDPQ9RALTaQuIC92/+2zm7iGrEBkm
-	xCmVi/XVdqiyyXl7mElYHEff+VhbX7CII1w61R8MYRI97/Ygj9s2u4hPvrsqWZIOR0PPgdQz1Nh
-	LyAucv03aj/YD+QFADqCv8rk1E2mjlxvcQC1BgbHUY1ccEeQjJni1fjeXOcl7/SO5JXqm5ORJyq
-	H849F/85kaOxbRUIHw8PzhQH3JUii+OqyYWcPYQc=
-X-Received: by 2002:a17:907:3e99:b0:c2e:6a4f:a88b with SMTP id a640c23a62f3a-c59ea4cd657mr225601466b.0.1797970127474;
-        Tue, 22 Dec 2026 12:08:47 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797970129; x=1798574929;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BWeERBcD2Uiy1Hehh12fSJYvH8hOhc2YT652hew8Vwo=;
+        b=cpQQ+x3oDDoVcmKH4bEUXo0WkkOADh+1drtE90ojfL2rRt7JD82DL3QgD00ief2VNB
+         r9LMSWDdZfWUoxyujptvkSLfCchujbZSd/lJDmNEnOSlCwWban2w7DkFarkG+3fNA7Z2
+         8X+gt9FWZ93RTfd2+h5ScsJtd7PWZnlaCVuLUg+UUnOfSz2tn/lrlDC2fJK66VgQIb46
+         Y4OZqJRw5SYunf6RHcoTXngLOXyIaSXsEIc++zwV/z7TRMhp9DPjFZN7QMMe97w4EOvP
+         Ajt+Ja1bdgI+6ApYCjgXhvDHJCOpF9qabtzwJko2ZMK+ThbL13+PAGP/Tgxrdi2o6R1f
+         sQAQ==
+X-Gm-Message-State: AB4q+uGeTG4fUqRh0Wq7MJMs8V3KfFylUa5cENjW6tLXi33SGIjNnCPx
+	czw3mYoIFhjgDYFoxkQQgijmb7lhZVhZJ/39LPs5Vws1BbN7THpvdpwO2w6eYPQ1ZkM=
+X-Gm-Gg: AZFdTZfWf44xr7Ff1UaCN8XPwmxDr2U2a5Hrs98VWtoONOsPl2227DfHpUFrEM2UpoA
+	359knQprDW10YiXygHX1ccDkL1+bFkiY5PO0FJplZbcyqi0UmYCh5kLEw8Rn02otxDxbVyD1nZu
+	Fu7keQb/5oRcSRAgNvkoWeW8uk0nrJg9RKDp9cMHRHfp8bJ91v7g4a23VIidJ3iNpLsatXe5+tr
+	z4/FrCp1uIqn1B0F9ep6jmt1ZZRKE0gv8rf/qKlynBeSX6gY4QZy+SV+Btv++jRUfdEnZeQLkiA
+	0QaQvE2IImcBRDlvK2yafMXATHl/Q7Klf1SXao2fE/CyZ3ze29mecDyCHK3mY+D9cmlFPoH4Ov/
+	fFGzVqp3UZP+V+MewCnEMdE8pJMhCaJkQDOfVfSz25E1Yz0JozFJpDZCw1WjgfJN+X+yNHHMvJo
+	grWBPtnEfUOSd9xqUbKYJ6zj1mBBp8m4MBE9TA/s61tangkYzBFpESpoPRHJazDmU9NzMfZdboE
+	GSwGSZpJAdKnmR9pamGdYKNDJ5/XfOJyy8vy6eEEuzE5Dg1Xix4bfqZZ2jaZY/pheviCBU6uNsI
+	zI2FL3Ut3nruaLwVV1RjjWM8iiRryXk89XW2T+P3Vazl+JcJ/az3gALvLKILM2x5sbsbtsjWIQd
+	DI1m2CWSqy2OLT/QxFoAqBsbOKDQBdXoAl4WtUeQHVG/Xdh5NNYHl225qkPet
+X-Received: by 2002:a17:907:94c5:b0:c56:af30:98f1 with SMTP id a640c23a62f3a-c59ea7be98cmr241465566b.14.1797970129295;
+        Tue, 22 Dec 2026 12:08:49 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632b6bsm273808266b.51.2026.12.22.12.08.46
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a632b6bsm273808266b.51.2026.12.22.12.08.47
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:08:47 -0800 (PST)
+        Tue, 22 Dec 2026 12:08:48 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH 0/4] phy: phy-google-usb: fix module ownership and runtime
- PM lifecycle
-Date: Tue, 22 Dec 2026 20:08:42 +0000
-Message-Id: <20261222-lga-usbphy-rpm-v1-0-e94f1ea817d5@linaro.org>
+Date: Tue, 22 Dec 2026 20:08:43 +0000
+Subject: [PATCH 1/4] phy: phy-google-usb: fix UAF on module unload
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAMrYKmsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDIyMj3Zz0RN3S4qSCjErdooJcXXNLI9OUVEsjC4NEcyWgpoKi1LTMCrC
- B0bEQfnFpUlZqcgnIFKXaWgCloDzUcgAAAA==
-X-Change-ID: 20261222-lga-usbphy-rpm-7925de9280a7
+Message-Id: <20261222-lga-usbphy-rpm-v1-1-e94f1ea817d5@linaro.org>
+References: <20261222-lga-usbphy-rpm-v1-0-e94f1ea817d5@linaro.org>
+In-Reply-To: <20261222-lga-usbphy-rpm-v1-0-e94f1ea817d5@linaro.org>
 To: Peter Griffin <peter.griffin@linaro.org>, 
  Tudor Ambarus <tudor.ambarus@linaro.org>, Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -100,9 +97,8 @@ Cc: linux-arm-kernel@lists.infradead.org, google-soc@lists.linux.dev,
  stable@vger.kernel.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_120849_322015_AA0AF432 
-X-CRM114-Status: UNSURE (   6.47  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261222_120851_133232_D49C3462 
+X-CRM114-Status: GOOD (  10.50  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,39 +118,46 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Unloading phy-google-usb can succeed while consumers still hold struct
+phy handles, leading to a use-after-free.
 
-This series fixes four lifecycle bugs in the Google Tensor USB PHY
-driver:
+This is because neither google_usb2_phy_ops nor google_usb3_phy_ops sets
+.owner, while phy_get() and of_phy_get() rely on
+try_module_get(phy->ops->owner) to pin the driver, which doesn't happen
+in this case.
 
-- UAF on module unload
-- UAF on PHY probe-failure
-- ensure PHY runtime PM works regardless of fw_devlink settings,
-  runtime PM status matches the powered-on PM domain from probe attach,
-  and clocks and resets are released only after devres destroys the
-  child PHYs
-- ensure gphy->dev cannot runtime-suspend while the PHYs remain
-  initialized
+Set .owner to THIS_MODULE in both phy_ops tables.
 
-Cheers,
-Andre'
-
+Fixes: cbce66669c82 ("phy: Add Google Tensor SoC USB PHY driver")
+Fixes: 8c2b331e6327 ("phy: Add USB3 PHY support to Google Tensor SoC USB PHY driver")
+Cc: stable@vger.kernel.org
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-André Draszik (4):
-      phy: phy-google-usb: fix UAF on module unload
-      phy: phy-google-usb: fix UAF on probe failure
-      phy: phy-google-usb: fix runtime PM enable order
-      phy: phy-google-usb: fix premature runtime suspend
+ drivers/phy/phy-google-usb.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
- drivers/phy/phy-google-usb.c | 78 +++++++++++++++++++++++++++++---------------
- 1 file changed, 51 insertions(+), 27 deletions(-)
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261222-lga-usbphy-rpm-7925de9280a7
+diff --git a/drivers/phy/phy-google-usb.c b/drivers/phy/phy-google-usb.c
+index 2acdb2b0e534..b820b1e34ad9 100644
+--- a/drivers/phy/phy-google-usb.c
++++ b/drivers/phy/phy-google-usb.c
+@@ -348,6 +348,7 @@ static int google_usb2_phy_exit(struct phy *_phy)
+ static const struct phy_ops google_usb2_phy_ops = {
+ 	.init		= google_usb2_phy_init,
+ 	.exit		= google_usb2_phy_exit,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static int google_usb3_phy_init(struct phy *_phy)
+@@ -470,6 +471,7 @@ static const struct phy_ops google_usb3_phy_ops = {
+ 	.init		= google_usb3_phy_init,
+ 	.exit		= google_usb3_phy_exit,
+ 	.power_on	= google_usb3_phy_power_on,
++	.owner		= THIS_MODULE,
+ };
+ 
+ static struct phy *google_usb_phy_xlate(struct device *dev,
 
-Best regards,
---  
-André Draszik <andre.draszik@linaro.org>
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
 
