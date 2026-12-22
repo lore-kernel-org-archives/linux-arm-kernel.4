@@ -2,116 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48F6D606A33D
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:50:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA453606A686
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xZdiVWxu;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=OSAbQFzx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AkDNH5pT;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C9hU4h5m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=; b=xZdiVWxuKdPqFCIQoVgVqv62px
-	1CXiF29nbNoi2auNs43BuYRp7Nx/SMmeRXPECHqGivNANnwJtnZr20ohr+oojuaaAmNnCoziUsVdi
-	3k7p6lqWZMbHbzDjMmop+ukZNjzVMbMNnxs+XbAfczXu9iwh+VquuQ/rJSL+gJfWluHAZYtaUv8mM
-	5pgk2iwDgpLsrJue5IcAzUjfCoHm2dmH8meTzxmwVvT6BFjqE0bZh2pcYfSBGL/SsOPoEIr+GtdwX
-	UwTWU8P9gFnj3XbFETYIzbbqtCDQOiRy4HrRfzAUqMOmkDGHh/DoLpFs3MTx4AW34sVBTfzu5Sswf
-	ZLSmgnkg==;
+	bh=SJz256a9/145Rcy9bUW8dZo/bdWC3ShMEP9H40PBLBQ=; b=AkDNH5pTu3/WPUwx9WEhJeK6Jx
+	n8Vt0c3kWEXbaf22zS9StwAFH63hp78SwS6Rk8b0EXo3O+hOyRmd/7OTNPh4b9z0UtRireQ4uzfF0
+	CArpI1+5ghsFJIGcJ/hjqcDnWXWGyV+jju7biHmZ9pePF3BAjm2WyN1TO92Ku9X4hP85z6JaFCblW
+	/8mPMJannTTeieFj5V0AGRWt3aFMA8HM5xnUmgO8Tnep6jy28GnYnhlZd172NSwIsEhxyBFC1r6yB
+	5AlcAv0gtF7xV0v41iQs6hwkCTjegqBlo+E4VjgOx4WULldE4lvjcOoT2AdTkeZjQd3xEqTkberGG
+	BjbOqzkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6ok-0000000BXiN-2FPm;
-	Tue, 22 Dec 2026 20:50:42 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xg6pG-0000000BXvL-2h6G;
+	Tue, 22 Dec 2026 20:51:14 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6og-0000000BXew-2kB3
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 20:50:41 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so6817895e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 12:50:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797972636; x=1798577436; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-        b=OSAbQFzxX9HGIXpiCg4vA40ke0B6TZNYUCrNzmAozi54N3LNndenFdv8EDIrNl3FGq
-         f9XjWbjPKalAcKSnwbVuLph0NuaVx80flx3L1TBJY6mSHENOheayaJn0h/XGyOEcpD4/
-         7NXpQ02I9NP/HaoA9xeeW+ul/LJUL07lGvS+xUDBt8HPrsFTiXQSBnrG7cE8daZ/RO2h
-         ePimf2tRbkpptg9AMUe0MUhEAwZP0urqpymT99hT78fcEyUcC+a2sCgZSr0XJvYN09+C
-         KsryR39H4ue+xtS8pGGlKqczY2oSR0rb7HV6KRVWR9jkORjV0MQk0tvOey27WlPzBRgh
-         owfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797972636; x=1798577436;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N2uyl8xd0qElcOf5WUHOuLaoQwNYcWy8690RFz0vdro=;
-        b=LXR0+Q1+Sv8Hbh5HUybQT5OaWofYttikfhqul+9+x5HyW6YX0JZuiEjqOrerJdA5nC
-         Hpxhvrpbk8bqeP4xPMj6nxiKfKx8lVs4LmPbVyiwGu4KwV+Nd9FRvNfykE5mem6+oPK0
-         sKN3EjTjB0ghn8wc/rnf3QeOREG/s74RYbcVfdxSuU7MVI3S0P+yv/b1ytXLrICtcAZq
-         0erRFgYnYiSSrAjNuv+maGYDxeXxu6uDVRBSk+v8+LUzd9fqobo3onUD765/ozVgj01f
-         /ONiNuNwPVcXgOdr/cCnrFpzNWWvveGFgDheLrNpMSW6W73EPVabRHwfBkyh6sdhxDRg
-         yNlw==
-X-Forwarded-Encrypted: i=1; AL+hErGd3RowU3d9GHqWnb2lmfnsX162IHM9mWrrg9+9p8EshOkPgn5sc/lrfJ+ezOvUQA213GqPsorFtNXOv21ZYMy5@lists.infradead.org
-X-Gm-Message-State: AB4q+uG4Pa/VTeMakZS4uC9x7fcB8dWe8c9vu20q8F1ePgAzYFmsM7lE
-	xVZbLqVl8R1U3svdkqCUTy2HXujWehYcOPC3JRwYB5HRCFF9fEdMsBM6CX4jvAAcCxA=
-X-Gm-Gg: AZFdTZe4xz6V6WVrNkxrCsQi1xFJDW/GLle1QtCQ5kZkP4UWYs3gWaN2u/qB8ywunQo
-	hJyfFYwqDONiQ2WONkSh9buWbR3Q1HxnRRQ71ZfkJilLTR0N6AMm6QCGBb600XBdGQcf54C4obS
-	LmDiuxmNHOZoEKWDL5PhKBFa1DlKWUeq0i53tFa2rPqRY2YA+QwoXVmilVsVxmVqWcVhXDeQcD3
-	BETTZ+z92S/FE24IURxEW2fK6/EFN6jpxgFiyQnPUvFIf2PIivX0O4axCkIVm5DGPukI+DtdEim
-	jNyfNBtRP8OhH1knPYU0e3FONHyXF5ke99n8NQvxxOCG/g2Lr8dvNSK0N5Kf2xo/0Z/lioE7Az0
-	r7ckXT8p6BYbaMXnP+ADRBz0rQznrYK2gTdg9gj3VCJU0PbywrZva816z7CAZb2nocuMX+7KWIe
-	nIeE4m+LZWvDaynn/ae4cSXafC9bWYA/uj4DsfJwSX+ia4VHNDzlJUVID5geqnSY7CJETSQCRms
-	HPgfL6pZulM0LEFzDACaaZkcBmiEN/+OQ5ztWvXlNgPkBBg0g+Gf0GVryE2xtoJ7LKZFob6MDoO
-	WeJMGUVBmVP4whN/SF61Gmz7goLGANaoO21SB6FZqdeAhT4zOpmmNwc=
-X-Received: by 2002:a05:600c:c83:b0:4bc:38f2:701d with SMTP id 5b1f17b1804b1-4bdcf8a0cddmr61525965e9.12.1797972636152;
-        Tue, 22 Dec 2026 12:50:36 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef510accc5sm26651213f8f.59.2026.12.22.12.50.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:50:35 -0800 (PST)
-Date: Tue, 22 Dec 2026 21:50:33 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>
-Cc: Alim Akhtar <alim.akhtar@samsung.com>, 
-	Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
-	Stanley Jhu <stanleyjhu@google.com>, "James E.J. Bottomley" <James.Bottomley@hansenpartnership.com>, 
-	"Martin K. Petersen" <mkp@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>, 
-	Pedro Sousa <pedrom.sousa@synopsys.com>, Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
-	Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Peter Griffin <peter.griffin@linaro.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Peter Wang <peter.wang@mediatek.com>, Chaotian Jing <chaotian.jing@mediatek.com>, 
-	Stanley Jhu <chu.stanley@gmail.com>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-scsi@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
-	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, imx@lists.linux.dev, 
-	devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com, eballetb@redhat.com, 
-	echanude@redhat.com
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-Message-ID: <ayrhfWe9YcS5ggNy@monoceros>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
+	id 1xg6pE-0000000BXtN-2JSn;
+	Tue, 22 Dec 2026 20:51:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 04A8F601E1;
+	Tue, 22 Dec 2026 20:51:12 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797972671;
+	b=HTEzDb9md57WRrKzT5Gq+Hk0qgWddUztdnOhPZhdC7GplNx6P9xdmURhk//x3tuKxF9L
+	 3bzVXH9YTO1FnN6OxlfLe9cAtGrFBIdZOQ/FPhxqIvGKwFDAXZaNiJzkUQ4nPIhbcJFFB
+	 OBgwTsC2+DbJpooco5o4fkzl3BY/bDkQkuSnZtGQLUQTbGkAEznOugDwpw7T2wIdKGfk9
+	 qm5HZrNeqcnHXMDOuRfodlB26AgoLkYyqZoQXB4SFzAf5/VaxHkfzV9x14yd9T71/+8Ht
+	 oqxkCo7OCM5yYSvTmqXmV6R6JJKYuL0lJLqaT7pTJ1DG1aAoKVQPZRTDpMdvZOSSFmQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797972671;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SJz256a9/145Rcy9bUW8dZo/bdWC3ShMEP9H40PBLBQ=;
+	b=LVdtw7njADUUVjUB+B6nEXmLa618eJfYdSWiI84COyaoD2QKjp9orm/Iz+4yoLf/zt7v
+	 lJSrAFKL6FNjaXuGaEwLSESsEi6OHMcoPuRgwy2aillDhNN9134xQueejZK3zN8krpzvh
+	 q4yArxgLEnlp5P3MYAp2/ns2qnmPuu+AKKlCe0c/z59UEJrC3BR8DpZVd+F3bvDXi5nAP
+	 MbNV2ELtir/uhoiFz01PPPjZ96/o+tPuK0QNGyhPWLMv8EAUo632fE6r0NxZOlr6UJWIX
+	 R6cJ2uKZnrLTo1EZkNWMp86ASTC9QxHRU/4q6AbLpWOX0YBq1vnpQxgDIATQGqHoTWA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 222751F000DA;
+	Tue, 22 Dec 2026 20:51:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797972671;
+	bh=SJz256a9/145Rcy9bUW8dZo/bdWC3ShMEP9H40PBLBQ=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=C9hU4h5mjUR/WAljNPc1nbS8KowiV2p7ds/h+nSWLiS0+eo3hpZabDbowquDMsxBW
+	 O4HuNUEwlJkgyrUyQwIK/Ylsu7uw6LzX3GizQH7QAl6xWaMa/eHjsOSThEBQTacf55
+	 yXNVP0lBOtfBLDd7SeLbSZ0NTW/J/poYTDTqtS6ACic6HN11ErFceQEMm8f1oXT6od
+	 BnwmTupDq88Kl//ve+kyna70LpdeWbTwxGqmP8TSrd0c70b/iC8FzmOlU1UvSjR8dU
+	 TYFNPFAhBZv2Oe25jrVfou45/5XThw8n43fsCfofOYYPyvuDWWvT2zYapH58hHUcW/
+	 Ka/hZr5vcdNqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A099256AC8;
+	Tue, 22 Dec 2026 20:51:10 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Tue, 22 Dec 2026 21:50:13 +0100
+Subject: [PATCH RFT v4 01/13] clk: meson: g12a: fix hdmi_pll_dco fractional
+ width
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="26wtxk5j2ktwlu6c"
-Content-Disposition: inline
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-14-3de35659645a@oss.nxp.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_125038_707408_FB097718 
-X-CRM114-Status: GOOD (  16.22  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261222-aml_pll_clock-v4-1-ea35e7707803@aliel.fr>
+References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
+In-Reply-To: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jian Hu <jian.hu@amlogic.com>
+Cc: Lucas Tanure <tanure@linux.com>, linux-amlogic@lists.infradead.org, 
+ linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Ronald Claveau <linux-kernel-dev@aliel.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1200;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=/298bio2MkNIAcqIjaB76uUw6lNn5vvuaNPWlc4p/3o=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWo/VyTue/35Z/ZOrUwhBTruJWwjBn7akolbfSgsecZ
+ 2fJnvnQUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAEzk33GG/4lHeU7c5U1fzZhQ
+ /u5d0u/wZeLL5irvfGgv4L/t750T2WUM/xNUP+mVRH+/OTtyp6D93hgPq5V7041P/pJwvaMYr3S
+ 6lREA
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,72 +113,52 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: linux-kernel-dev@aliel.fr
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
---26wtxk5j2ktwlu6c
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Subject: Re: [PATCH v14 14/15] ufs: s32n7: Add NXP S32N79 UFS host controller
- driver
-MIME-Version: 1.0
+On the G12A SoC family, PLL fractional parameters use 17 useful bits
+(with a 2^17 = 131072 denominator, matching HDMI_FRAC_MAX_G12A in
+meson_vclk). While fixed_pll_dco, gp0_pll_dco, and hifi_pll_dco all
+properly define a fractional width of 17 bits, hdmi_pll_dco was
+mistakenly configured with a width of 16 bits.
 
-Hello,
+This causes clk-pll to compute the fractional multiplier with a 2^16
+denominator instead of 2^17, and masks out bit 16 when reading or
+writing HHI_HDMI_PLL_CNTL1.
 
-On Tue, Dec 22, 2026 at 12:34:04PM +0100, Larisa Grigore wrote:
-> +#include <linux/mod_devicetable.h>
-> +[...]
-> +#include <linux/platform_device.h>
+Fix the fractional parameter width of g12a_hdmi_pll_dco to 17 bits.
 
-Please don't include <linux/mod_devicetable.h>. You can just drop it as
-<linux/platform_device.h> already gives you of_device_id. That way your
-driver gets less unneeded dependencies and working on removing
-<linux/mod_devicetable.h> I have to handle one driver less.
+Fixes: 085a4ea93d54 ("clk: meson: g12a: add peripheral clock controller")
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ drivers/clk/meson/g12a.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-> [...]
-> +static struct platform_driver ufs_s32n7_driver = {
-> +	.probe = ufs_s32n7_probe,
-> +	.remove = ufshcd_pltfrm_remove,
-> +	.driver	= {
-> +		.name	= "ufs-s32n7",
-> +		.pm	= pm_ptr(&ufs_s32n7_pm_ops),
-> +		.of_match_table	= ufs_s32n7_match,
+diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
+index 10e45e639b20..667ae27dcadc 100644
+--- a/drivers/clk/meson/g12a.c
++++ b/drivers/clk/meson/g12a.c
+@@ -866,7 +866,7 @@ static struct clk_regmap g12a_hdmi_pll_dco = {
+ 		.frac = {
+ 			.reg_off = HHI_HDMI_PLL_CNTL1,
+ 			.shift   = 0,
+-			.width   = 16,
++			.width   = 17,
+ 		},
+ 		.l = {
+ 			.reg_off = HHI_HDMI_PLL_CNTL0,
 
-Don't bother trying to align the = if you don't do it consistently. Just
-use a single space before a = and not the tab and space mix you chose
-here.
+-- 
+2.56.1
 
-> +	},
-> +};
-> +
-> +module_platform_driver(ufs_s32n7_driver);
 
-Typically no empty line between the driver struct and the module_driver
-macro.
-
-Best regards
-Uwe
-
---26wtxk5j2ktwlu6c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsq4pYACgkQj4D7WH0S
-/k7PYAgAqLTNAG2frv8awollAms3Ll4ImdsdUrT43OpSCcn2zpDumSuiWQG1SJLO
-aUKtsojU48bELaIz8NTiLr/TNN6g/SarzwEOG66eOtqwFA3tj7eCPrisXucMcILC
-jVlJxGedzpGrBMxKQok/IHtacpr0735TyUC8iFsaqtZafCE+wJEoyCtNuuepRBFG
-og3UTpVFZTAfth2TT/EzHwVpwUq/M+lDLZgJnsVV7XTf0kxWhlaQmpqFM8ONsTBo
-lU4f1gkktu3+Q55suJwbTdQIc0xcfSpNnIuB5242peYO2SC0M4fcHlr5LbXxDxXv
-JUgcN8efHATco0BAflaH83kGBABl4g==
-=L+bF
------END PGP SIGNATURE-----
-
---26wtxk5j2ktwlu6c--
 
