@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F19606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FDD606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 10:57:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NlKhN/Rh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RHK6LxEX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mkS7yrKW;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BIa5Mw4w
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,56 +14,55 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WDImnI8wevtj1jPqDI/ckgR1RGuN8e86nFFEmqw+rZI=; b=NlKhN/Rhkerg8aOYVcDCOkCKgx
-	60RVmLS8gp8BOpJEeL/Ui0Q075Bum2Ud/YSAKSneAXmbax3I8hxrux0QxoVWPqJqP9B3nlkrDeto3
-	TgC/LAm/uzARrccmJETDRY/lNRMbABuymeWM7F+yHeq5RXcEA1H74EqaNEPOQLEcJ4KRpar3IFArS
-	7nHXWPnXDBlNtm/yM2i8ApmQkr29LbjMnm5cD0W8fSyLNvViXq8Gm0+HL5fPyaub4Wai4ntqzU1EY
-	PAGBQgghmtrIi/oAq7R6jxQVfUltQFS1u8kA2GQDKtCGD4NghB9pC7w0gzgJYJB2o/45f/7KaRd0t
-	jrSN4knw==;
+	bh=ispgZ2hZyJsj994aolE7CpW3nWexXc8mJ9ldLFurxbM=; b=mkS7yrKW9zg7DBgGzjk9uV8ZCM
+	b/eTqO/4SM1R+xC/tJmuD0i92kObohapnTvQYPRhRWPScOrPqES7gNX6h1i7HPbuGFoJQsSTalRdh
+	bldtR3ULNgvnJqGBofR6elt+foH4tPdBARai5Sng8YgnUPQC8qDlLcQIzsQPaj/3mAgFd25p2K3Xt
+	sAR/CkLwWQDsQz/9Pw6mC5u1jHpbmOrMmrbd3YYzA12QKY4H8Mn3h1+PA/7LcIYQK2nDmTsdmUBr2
+	WRp4Xhf6usJpM0oqG+cFZup931MnrllJPEQgtyqPDBRTqoUwOWRfTnPa4ZdgI5z4DyoT9CLSsAAwo
+	P+eC19eQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxYY-0000000ASRi-3Czz;
+	id 1xfxYY-0000000ASS1-3lFG;
 	Tue, 22 Dec 2026 10:57:22 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxXs-0000000AS7q-3Fmg;
-	Tue, 22 Dec 2026 10:56:40 +0000
+	id 1xfxXt-0000000AS7z-19Ns;
+	Tue, 22 Dec 2026 10:56:41 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 634F7451B5;
+	by tor.source.kernel.org (Postfix) with ESMTP id 98CE360611;
 	Tue, 22 Dec 2026 10:56:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE72D1F000DD;
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA3EF1F000E7;
 	Tue, 22 Dec 2026 10:56:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797937000;
-	bh=WDImnI8wevtj1jPqDI/ckgR1RGuN8e86nFFEmqw+rZI=;
+	bh=ispgZ2hZyJsj994aolE7CpW3nWexXc8mJ9ldLFurxbM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RHK6LxEXiLnCA0FlampuMrUL3RmLGFLWPQsSzrs1vnuG+0LOKUE1cVAUtl4oUxVVG
-	 VJXU2nE3aWLs1GIYtzK/X9lCLckxj9DoOo7C0iP6ddINPOwGOAif1vZoSd26g1dVej
-	 NIjszoAfdsic9xMNMDsraLtSb/T8j0VIrmeQdMbDa9CDvZcn+83udvM9j3s/IoqTNJ
-	 fZv/xVo6+TKm7WFKQuHEcKEp2vTO4J8l3t3clGEwik/cxYAgsV71+Lfu6scbs3e9cd
-	 yDf7RuQaNhLPTeJGtEUfnP2v/TZ43P3ZBz/gVODbzk46jB0K+L6ZbDdnirpGZTI5IT
-	 fpPdNC2KieZVA==
+	b=BIa5Mw4w5RsW4W2AQWqHKlKEOlF4/YT6zxCGUQFr0gJLK6d2pmfDXBv89kmAeQjRq
+	 O+0+wJb/dYwmj2YH4gb80t5wLTEfcgcGiJ6sPH9E5vV7w1JzE7SeelPMRMGJtPNxci
+	 IeqsdMomn5kTohKUeBO40i6CLv57jOTECENWZ3ggMYtHPVzvNOZRbeuGTqNsdv8e1o
+	 N+W1FmpbLizy6Ov9LbTtZXZJms3vgF9XMim3ozSdE61zs4QUvqYQDuO6CgZdFb0ebV
+	 Q0bhzTcguSHbRY4nbfQ4whik2aDnnqaSoIB4Sim5wg2Nrsr6R2kNjLxVfAObeEjHwo
+	 +o9mqU4RUYTPQ==
 Date: Tue, 22 Dec 2026 11:56:38 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Haipeng Lin <jimmie.lin@gmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, devicetree@vger.kernel.org, 
-	Rob Herring <robh@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	linux-mediatek@lists.infradead.org, linux-watchdog@vger.kernel.org, 
-	Conor Dooley <conor+dt@kernel.org>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Sean Wang <sean.wang@mediatek.com>, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, Thomas Gleixner <tglx@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	Guenter Roeck <linux@roeck-us.net>
-Subject: Re: [PATCH 1/6] dt-bindings: arm: mediatek: add Motorola Moto Pad
- 2026 (sycamore)
-Message-ID: <20261222-unnatural-exceptional-mustang-cc098b@quoll>
+Cc: Thomas Gleixner <tglx@kernel.org>, Sean Wang <sean.wang@mediatek.com>, 
+	Wim Van Sebroeck <wim@linux-watchdog.org>, linux-watchdog@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, devicetree@vger.kernel.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Guenter Roeck <linux@roeck-us.net>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Subject: Re: [PATCH 2/6] dt-bindings: watchdog: mediatek,mtk-wdt: add MT6835
+Message-ID: <20261222-venomous-cordial-starfish-e834bd@quoll>
 References: <20261218-b4-mt6835-minimal-v1-0-3020a777e8e6@gmail.com>
- <20261218-b4-mt6835-minimal-v1-1-3020a777e8e6@gmail.com>
+ <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261218-b4-mt6835-minimal-v1-1-3020a777e8e6@gmail.com>
+In-Reply-To: <20261218-b4-mt6835-minimal-v1-2-3020a777e8e6@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,15 +82,18 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 18 Dec 2026 00:02:07 -0500, Haipeng Lin wrote:
-> Add devicetree binding for the Motorola Moto Pad 2026 (XT2575),
-> a MediaTek MT6835 tablet manufactured by Lenovo under the codename
-> "sycamore".
+On Fri, 18 Dec 2026 00:02:08 -0500, Haipeng Lin wrote:
+> Add a standalone compatible string for the MediaTek MT6835 (Dimensity
+> 6300) TOPRGU watchdog.
+> 
+> MediaTek's downstream kernel does not define a TOPRGU reset table for
+> MT6835, so we do not fall back to mediatek,mt6589-wdt because that
+> compatible implies MT6589's TOPRGU reset lines.
 > 
 > Signed-off-by: Haipeng Lin <jimmie.lin@gmail.com>
 > ---
->  Documentation/devicetree/bindings/arm/mediatek.yaml | 4 ++++
->  1 file changed, 4 insertions(+)
+>  Documentation/devicetree/bindings/watchdog/mediatek,mtk-wdt.yaml | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 
 Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
