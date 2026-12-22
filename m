@@ -2,103 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3839606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50466606E173
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=n41m4fPq;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUXzKbaY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Bj7yAz8G;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PW3tfRpl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:MIME-Version:References:In-Reply-To:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pvR0X7bTqtgLPlKyJVWfmel+lsASFnXkRJH8GHhgF38=; b=n41m4fPqK8+qWZpUbbEcdoDXzC
-	jAOlE2tl55Kb6MupRTD5OqV3sJCHshMTlCOOM9Fe5DHnYXVTIjP8x9khYsKgLwxxFJMGcdvpY76gY
-	nU6AhOg5hl7YXSCZ+WDUCEi88HO6I9XNzKoQJhHdquFSfXpM3WocHCOm022VCexVXLDwFKtuy50SF
-	oEPaRTIGDclntgxrBKt57Uz8DA1HRp/L8luIYIzBtLVKTaxFJg+SqR+q4BQzlPanbN9QwNy39HDHT
-	DIwpPmF1VOu9w01wRPq48B6UlcTRFAmD6pArFCaMXtIk4sXbMwJBNaA/rLx67lGIQDU3Cx1mhVduQ
-	Z+N9Uw6Q==;
+	bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=; b=Bj7yAz8G4SlbeEy4LKgDes1oZJ
+	+yudiRkc9EibiL3HcDful3tqHWhvddK0ByGTmK4WielLra/E6PPt4W8KMEYLwtNrli0Mr7TTfmw6F
+	lpm3kAfe2Bs+1crO8miLi14wbNMfCTrDNu+H3K6NIFgiM8eu2iEtL3dnDvJxAc9y3onu9kaBOoFZr
+	PgqNkXp2h4I+xzRh6Zhyq01pKUWjBDP7basyPam3CJBKVviZbs95Vwqyv1XtVxdSnNOuzKg7JFG48
+	otArq38fuXNhpOoWT69yQgwSu8EoYJqWinlojF3xH9zgOABCRtPUcMlkufZRD/fvHyIMoK1osH6lt
+	uNUqE8uQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2CR-0000000AyeK-3R0j;
-	Tue, 22 Dec 2026 15:54:51 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xg2R7-0000000B0LI-1TQy;
+	Tue, 22 Dec 2026 16:10:02 +0000
+Received: from mail-oo2-x0b.google.com ([2607:f8b0:4864:31::b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2CB-0000000AyX8-20wP;
-	Tue, 22 Dec 2026 15:54:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CD65761D4C;
-	Tue, 22 Dec 2026 15:54:34 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797954874;
-	b=zZUY1RP5UHpZ6JbGNqHLaBwp6nTs5rzyYY7YYUmFHceUvS/BPQWTy2WoXGHNt5e1yPOi
-	 qo9rArvKps/jXkKfAXxSDnStFxluyTYGanaF/Kl5usG8LBKbbwPXc+22LcsHmgQh8GpGW
-	 aZvm28PudvvMENA5l02mmf/EeAUO5yx8pMpakwfINVQQ5OTwc5aseU9XPZsKm2xv6InUA
-	 EF3e4lII1q5jhiX8ysu0X3cqENn2hIH6y5juzjjr31fOZ5rKoBQ415uQ6wip0naa7cwZO
-	 t8jSWrhvGm/fjmALmFIr3k3vkWya43B5XSAv3ekHNqPIB0XC5X8NnUypSXde4yS+R6g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797954874;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=pvR0X7bTqtgLPlKyJVWfmel+lsASFnXkRJH8GHhgF38=;
-	b=sAqhCdtLgiVPndcR4WN6V4ZQBU/elM5s44/Kb93SpeUsJ/ancD22LMp7FvPsezh0oXy9
-	 cllCFqjevomCgxxIMLsk4Be1sa2JjNtgrCldWZhdfaVTlO+CW41+l5Ee7EjZjvrWVanwV
-	 stjM/DiTtjVtDgKl4cCjZixX2M1ZYw0m8n7LiHTJMgJcGOtO1ZUMCJSQR0n9M+o61M6JM
-	 AbHsyTk2ZMK9o4YNSxon65TWhkMQGLCuSnw9z4sXFjon8IR9oPyGFEWRAraD/FOHFJmWH
-	 so3OHUrceutmyGau/0r/pnQaNpkbTNtHI5vegDm+Cv3w3u0IE17KbXTh/zvhkBTWC8Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C70001F000E4;
-	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797954874;
-	bh=pvR0X7bTqtgLPlKyJVWfmel+lsASFnXkRJH8GHhgF38=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=kUXzKbaYdDwwfKsmkV95JnZW3qCUzwYlc7aQylXIZBQd3WNMwzV2qlT4Qw1Xag9Pn
-	 CW/dUwxvTOw8a0X9qFOTbqOMar3EM6VNKWdXdYEv1JJI6hLn9kXhqmbuaf3A7dSnp3
-	 TftbSyd23NOMdkL8UISRDaTVDa2+IQFLVmcSk2oQBx6u6vxxcbEXv6/TSWnE+UfI+m
-	 NcoPSz2K9/aoDzGu7rS2RYu8JldowiFesEwMh9h5xdliwpCAlBhLkFaxf+2mr4rvTQ
-	 v2+9aYONT9f5qW1d3vS4zOEN+bcqZZJyA1TMTIbAXswKlMErvt5jUZi+yX4Sy5gouw
-	 ll2UZqtoLHSpg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4F7AC56872;
-	Tue, 22 Dec 2026 15:54:33 +0000 (UTC)
-From: Liu Changjie via B4 Relay <devnull+liuchangjie1228.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 23:54:29 +0800
-Subject: [PATCH 3/3] ARM: dts: rockchip: Add Tronlong TL3506-MiniEVM
+	id 1xg2R4-0000000B0KO-0TgK
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 22 Dec 2026 16:09:59 +0000
+Received: by mail-oo2-x0b.google.com with SMTP id 006d021491bc7-71baaabbbb1so326504eaf.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 08:09:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797955797; cv=none;
+        d=google.com; s=arc-20260327;
+        b=il5Kf/hnnokjm+KJwqW6uLd8T1dVjPfQ+d7YGVfCm7zX0S7Py9vKpKLKpYbs3+cNti
+         tQtC9hXi/aoMSxFPa3yhMqKHolGjUCckWZLP+2Hn74Qa2TLnU/w0JqONVJZo1dOOYyIy
+         8amkWKoXdMjLhkis6xPGadb2ZeKvCz0M96TM3OBdn5/y0Nk+YV2R6eKUFJwa9+/7h/7S
+         wqWKBGcMDju9Q1GWWsk2bx1NRFVaFtwA1xWQ6bOTfyPV9ZI8yo5c7op0l8OaMcI7nHC+
+         ew/0+KSwYJM5SJcwA2bPXc0lCIhp7lWtrwLTsvhFsm/1DEnNXJ4Rnt9P2KLkBQ73TgBl
+         oaHg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:references
+         :in-reply-to:dkim-signature;
+        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+        fh=AP1zNvhwu3haNsfp0NQmzCSgS4hAvG2i2VKwxTLhEE0=;
+        b=abOXtDGASBrWmEtBkxNVg5TNKrvmXDkW0OU6q/bzJ8okJpw7B4YUJh5zTTl658z4n2
+         P6XKB1smmoIEDzlk4YS7e6rD2Ep482FYu8OAoIhu2BTmUdl8xjt625+PFU2rzeHEhJ4j
+         2oO3N7EY+1bEy4JKOMFKTj0pHWNP1hbTRAevibtMlgldSTDfNX9DJqJ9kJjJKRWyEmvI
+         V7L0IFAdlVDPzbBiZ6KfpEK4N0whXW7CWL8jCTbhKlhtTwOP+Qgy1lRy861NZ5uVsg8o
+         XmHFxqUHrSRgAwHBBshIgF8+SnuTQURM/giQYwTKt+rquNZkbt4SsOaihSplNUfKV0NT
+         4POQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797955797; x=1798560597; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+        b=PW3tfRplCEwYFCQDHuNEtqKdaRZGXHjyabXH/kBdiKq2HJ3uWXSCnyqBhfqc92eiZB
+         DOOt+vwJSf2lzL0DEgFXyMjdlqtV2yp63pt/G2CS3LovfqiXbq48tmAcDHKJmf8Tl0sl
+         8nz1QuwRMudpjQQGrrOadH6wu6tRgTpMzN3LE1MPwR6OK55HPuZ2v+84s6E+2K+gwUiC
+         wOp27SccWrDPB3Erl+Wk5XTkhmwkodh2faMa0P8RkUr092zfnTtQ1zCjKQoNto51GYkf
+         vgTgWNtYvZ+eQ8CM3oX3RhCh044t8Vxed4lGqKh5Xvjm9E/SsrLjh/Dr8hgBLd2Ksmr7
+         1Q5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797955797; x=1798560597;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :references:in-reply-to:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=JkQIV8LsGy6K2hKsEo/Li2M51L9WomPm9fSrKZDuXFI=;
+        b=ZUct7xCLT/oklzbM1i4mWU0o23S7jeVfhCiebVTXTqE/TcXWET2lyXINT6wF0H21Xh
+         k+CdGao9TMLUHOnnaBVud8ZcrjhZIVDGh7fVl6Ko13BflSvcOaWzKB+B/801d7WzxNQj
+         i5eFkeDZfM+LWvE+GCjNBT187YKJAWndtkwFEUDLRyu84E4mGssjFHyvNOvyJ9YjdK7E
+         fMYbja28zjTN1CLMgY2y2XrIBsT+QhhwBp6J9YLrhnl9UjN40JI92GXjja3lKxPgb3LA
+         9vCgZ2zpWqICtDDRj1ryyMQn85QZey+J7XUOgctksyXbt5SvzzETHYdwY1q6i8xDp0pt
+         vSAw==
+X-Forwarded-Encrypted: i=1; AL+hErEyUDzGPzX8rNiwccfliH9CMbzRdPWDspTimUokgyblTEbowbyi6q209SJB5EPsqlWo91L8MipD69cZJSJ+Nb8D@lists.infradead.org
+X-Gm-Message-State: AB4q+uH3THWup1VYmfuT4cFPmC2INwmwWQTAyeXlwQms3tYFhr2zb4CX
+	xDCnmc5n8FxLMNSKVZRy9IoU+iveN55YXfNl+TwCBwR+wC1ys5tKQ5ZhzMSl73uqjd8FAhkVSCL
+	+ejUXYuNrHVvE1Bw6fdecbaI8J0HS+Xk=
+X-Gm-Gg: AZFdTZezt/JWCsfYfV75hLBAZOHL7dR4dZ6cqs9PbJkO3iAVn/VJk4EGe+QBT6kuesQ
+	ygvg1360g3FgKP3FQSO2RrB0xUFcIDj/U91/sU+S1SYC5wUmLGVh3l/nmAKZN9gM+yIGZy4BjaM
+	iWVJ8bPaObmw65T0cTnKgB/pWnFOC+UuUo94Mvp6b5EvMRhMaV7HCaLXV6gLgaMxgK/AAzWHn6k
+	2t5yuVLjlomSoXKZEKKrQeQkLmluP0rX6CGRnCg7GgsSsxXebTj13A4fIJ5hj5+JU7NtmnGpAU5
+	Sz+1X2kLV7GyMtjz/p+8Dx+dUmpKbgRMsmiA1hVTFD4BG68HMoAjdu+Vrw2ZO3kOMB4pEsILNG5
+	pOMqik0/GaYcjUiaNk702FI4NMGdjzlsIJmK4IUY+FYGGN8Sm5RAWl9mR
+X-Received: by 2002:a05:6820:c746:b0:71e:17e:50cc with SMTP id
+ 006d021491bc7-73ac6d3581amr1677164eaf.67.1797955796674; Tue, 22 Dec 2026
+ 08:09:56 -0800 (PST)
+Received: from 1087654160852 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 22 Dec 2026 08:09:56 -0800
+In-Reply-To: <20261221-brilliant-cricket-of-mastery-6ee0dc@quoll>
+References: <20261221-clk-exynos7-peric-mct-aud-v3-0-b3c769a3b702@gmail.com>
+ <20261221-clk-exynos7-peric-mct-aud-v3-3-b3c769a3b702@gmail.com> <20261221-brilliant-cricket-of-mastery-6ee0dc@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-b4-tl3506-minievm-v1-3-c48bdb63d136@gmail.com>
-References: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
-In-Reply-To: <20261222-b4-tl3506-minievm-v1-0-c48bdb63d136@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Jonas Karlman <jonas@kwiboo.se>, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797954870; l=7445;
- i=liuchangjie1228@gmail.com; s=20261130; h=from:subject:message-id;
- bh=wNee/Yxsf3Sn/V8ZxR+uP0cBBz8Qlug/NCltjFU4Ezg=;
- b=O2lY+9Ib+x0Gp715v9DqpdlQzwP/wXXFlGpnFU5DR9Z0nnjYM8+/fVarf4l+T+yLmfr1xs7wm
- UD1OmMW2RrmBsJlK+B9kqRsVZapkWFvYmq9UQEtfbXmU855X6kI9+NF
-X-Developer-Key: i=liuchangjie1228@gmail.com; a=ed25519;
- pk=i6BFrdiJNG0UOwuAiyXtF9ecxYEuqwWBjlQd1+CLrx4=
-X-Endpoint-Received: by B4 Relay for liuchangjie1228@gmail.com/20261130
- with auth_id=1931
-X-Original-From: Liu Changjie <liuchangjie1228@gmail.com>
-Content-Transfer-Encoding: 7bit
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Date: Tue, 22 Dec 2026 08:09:56 -0800
+X-Gm-Features: Aa3M54rxedAhtwNLBty6ItTza955OMhH8VezGc03ft6r4GZ78sEsbbUOOVpENgU
+Message-ID: <CANiBRxePiDPhM73EN3XRJhQcDhQO-gEe63y5mrcnWqSKTpZrNA@mail.gmail.com>
+Subject: Re: [PATCH v3 3/4] dt-bindings: clock: exynos7: Add MCT, AUD UART and
+ SRAM clock IDs
+To: krzk@kernel.org
+Cc: jbrunet+clk@baylibre.com, sboyd@kernel.org, s.nawrocki@samsung.com, 
+	bmasney+clk@redhat.com, robh@kernel.org, peter.griffin@linaro.org, 
+	cw00.choi@samsung.com, conor+dt@kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	alim.akhtar@samsung.com
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_080958_157644_F3D69944 
+X-CRM114-Status: UNSURE (   8.16  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,299 +124,33 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: liuchangjie1228@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Liu Changjie <liuchangjie1228@gmail.com>
+Hi Krzysztof,
 
-Describe the Tronlong TL3506-MiniEVM with 256 MiB of DDR3, 256 MiB of
-SPI NAND, a microSD slot and two 10/100 Ethernet ports. Enable both
-GPIO LEDs and the Maskrom and user buttons on separate SARADC channels.
+> I do not understand last sentence. How could you even change any IDs?
+> What is it about?
 
-With the default clock settings left by the vendor firmware, the
-console produces garbled output when the serial driver takes over.
-Set the fractional clock to 18.432 MHz for UART0 so the driver can
-derive the exact 1.8432 MHz needed for 115200 baud.
+I was referring to appending IDs after the existing ones. That is
+already required by the DT ABI. The sentence suggested a change to
+existing IDs and I removed it. No existing ID is renumbered.
 
-Enable SDR25 for 1.8 V signaling at 50 MHz. SDR104 tuning fails
-because the RK3288 fallback driver expects a ciu-sample clock that
-the RK3506 clock driver does not provide.
+> Please rebase on https://patch.msgid.link/20261221-clk-samsung-nr-clks-v1-0-daab0fa130a0@oss.qualcomm.com
 
-Both YT8522H PHYs use address zero on separate MDIO buses. Each PHY
-uses its own crystal and supplies the RMII reference clock to its MAC.
+I applied the four patches from that series, in order, on top of
+v7.4-rc7 and based v4 on the result. The header only adds the new
+IDs. The counts use CLKS_NR_PERIS and CLKS_NR_AUD in the driver.
+I should have replied here before posting v4. Conor has since Acked
+v4 3/4, and I'm holding a local v5 draft (which also completes the
+CMU_TOPC suspend save list and fixes the CLK_OF_DECLARE comment)
+until review settles.
 
-Link: https://www.tronlong.com/productinfo173.html
-Signed-off-by: Liu Changjie <liuchangjie1228@gmail.com>
----
- arch/arm/boot/dts/rockchip/Makefile                |   3 +-
- .../rockchip/rk3506j-tronlong-tl3506-minievm.dts   | 238 +++++++++++++++++++++
- 2 files changed, 240 insertions(+), 1 deletion(-)
-
-diff --git a/arch/arm/boot/dts/rockchip/Makefile b/arch/arm/boot/dts/rockchip/Makefile
-index ef11b2b95..682d2e009 100644
---- a/arch/arm/boot/dts/rockchip/Makefile
-+++ b/arch/arm/boot/dts/rockchip/Makefile
-@@ -50,4 +50,5 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += \
- 	rk3506-luckfox-lyra.dtb \
- 	rk3506b-luckfox-lyra-ultra.dtb \
- 	rk3506b-luckfox-lyra-zero-w.dtb \
--	rk3506j-armsom-forge1.dtb
-+	rk3506j-armsom-forge1.dtb \
-+	rk3506j-tronlong-tl3506-minievm.dtb
-diff --git a/arch/arm/boot/dts/rockchip/rk3506j-tronlong-tl3506-minievm.dts b/arch/arm/boot/dts/rockchip/rk3506j-tronlong-tl3506-minievm.dts
-new file mode 100644
-index 000000000..cbac79467
---- /dev/null
-+++ b/arch/arm/boot/dts/rockchip/rk3506j-tronlong-tl3506-minievm.dts
-@@ -0,0 +1,238 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+
-+/dts-v1/;
-+
-+#include <dt-bindings/input/input.h>
-+#include <dt-bindings/leds/common.h>
-+#include "rk3506.dtsi"
-+
-+/ {
-+	model = "Tronlong TL3506-MiniEVM";
-+	compatible = "tronlong,tl3506-minievm", "rockchip,rk3506";
-+
-+	adc-keys-0 {
-+		compatible = "adc-keys";
-+		io-channels = <&saradc 0>;
-+		io-channel-names = "buttons";
-+		keyup-threshold-microvolt = <1800000>;
-+		poll-interval = <100>;
-+
-+		button-maskrom {
-+			label = "MASKROM";
-+			press-threshold-microvolt = <18000>;
-+			linux,code = <KEY_SETUP>;
-+		};
-+	};
-+
-+	adc-keys-1 {
-+		compatible = "adc-keys";
-+		io-channels = <&saradc 1>;
-+		io-channel-names = "buttons";
-+		keyup-threshold-microvolt = <1800000>;
-+		poll-interval = <100>;
-+
-+		button-user {
-+			label = "USER";
-+			press-threshold-microvolt = <18000>;
-+			linux,code = <KEY_PROG1>;
-+		};
-+	};
-+
-+	aliases {
-+		ethernet0 = &gmac0;
-+		ethernet1 = &gmac1;
-+		mmc0 = &sdmmc;
-+		serial0 = &uart0;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	leds {
-+		compatible = "gpio-leds";
-+		pinctrl-0 = <&som_led>, <&user_led>;
-+		pinctrl-names = "default";
-+
-+		led-0 {
-+			function = LED_FUNCTION_HEARTBEAT;
-+			gpios = <&gpio0 RK_PA5 GPIO_ACTIVE_HIGH>;
-+			linux,default-trigger = "heartbeat";
-+		};
-+
-+		led-1 {
-+			color = <LED_COLOR_ID_GREEN>;
-+			function = LED_FUNCTION_INDICATOR;
-+			gpios = <&gpio4 RK_PB3 GPIO_ACTIVE_HIGH>;
-+		};
-+	};
-+
-+	vdd_1v8_som: regulator-1v8-som {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd_1v8_som";
-+		regulator-always-on;
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vdd_5v_main>;
-+	};
-+
-+	vdd_3v3_main: regulator-3v3-main {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd_3v3_main";
-+		regulator-always-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vdd_5v_main>;
-+	};
-+
-+	vdd_3v3_som: regulator-3v3-som {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd_3v3_som";
-+		regulator-always-on;
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&vdd_5v_main>;
-+	};
-+
-+	vdd_5v_main: regulator-5v-main {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vdd_5v_main";
-+		regulator-always-on;
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+	};
-+
-+	/* The second RMII PHY shares the SD I/O voltage. */
-+	vdd_adj_sd: regulator-adj-sd {
-+		compatible = "regulator-gpio";
-+		gpios = <&gpio0 RK_PD0 GPIO_ACTIVE_HIGH>;
-+		gpios-states = <1>;
-+		pinctrl-0 = <&sd_voltage>;
-+		pinctrl-names = "default";
-+		regulator-name = "vdd_adj_sd";
-+		regulator-always-on;
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <3300000>;
-+		startup-delay-us = <100000>;
-+		states = <1800000 0>, <3300000 1>;
-+	};
-+};
-+
-+&fspi {
-+	status = "okay";
-+
-+	flash@0 {
-+		compatible = "spi-nand";
-+		reg = <0>;
-+		spi-max-frequency = <100000000>;
-+		spi-rx-bus-width = <4>;
-+		spi-tx-bus-width = <1>;
-+	};
-+};
-+
-+&gmac0 {
-+	clock_in_out = "input";
-+	phy-handle = <&rmii_phy0>;
-+	phy-supply = <&vdd_3v3_main>;
-+	pinctrl-0 = <&eth_rmii0_miim>, <&eth_rmii0_tx_bus2>,
-+		    <&eth_rmii0_rx_bus2>, <&eth_rmii0_clk>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&gmac1 {
-+	clock_in_out = "input";
-+	phy-handle = <&rmii_phy1>;
-+	phy-supply = <&vdd_3v3_main>;
-+	pinctrl-0 = <&eth_rmii1_miim>, <&eth_rmii1_tx_bus2>,
-+		    <&eth_rmii1_rx_bus2>, <&eth_rmii1_clk>;
-+	pinctrl-names = "default";
-+
-+	status = "okay";
-+};
-+
-+&mdio0 {
-+	rmii_phy0: ethernet-phy@0 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+		pinctrl-0 = <&rmii0_rstn>;
-+		pinctrl-names = "default";
-+		reset-assert-us = <20000>;
-+		reset-deassert-us = <20000>;
-+		reset-gpios = <&gpio0 RK_PC2 GPIO_ACTIVE_LOW>;
-+	};
-+};
-+
-+&mdio1 {
-+	rmii_phy1: ethernet-phy@0 {
-+		compatible = "ethernet-phy-ieee802.3-c22";
-+		reg = <0>;
-+		pinctrl-0 = <&rmii1_rstn>;
-+		pinctrl-names = "default";
-+		reset-assert-us = <20000>;
-+		reset-deassert-us = <20000>;
-+		reset-gpios = <&gpio0 RK_PC3 GPIO_ACTIVE_LOW>;
-+	};
-+};
-+
-+&pinctrl {
-+	ethernet {
-+		rmii0_rstn: rmii0-rstn {
-+			rockchip,pins = <0 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		rmii1_rstn: rmii1-rstn {
-+			rockchip,pins = <0 RK_PC3 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	leds {
-+		som_led: som-led {
-+			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+
-+		user_led: user-led {
-+			rockchip,pins = <4 RK_PB3 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
-+	sdmmc {
-+		sd_detect: sd-detect {
-+			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+
-+		sd_voltage: sd-voltage {
-+			rockchip,pins = <0 RK_PD0 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+};
-+
-+&saradc {
-+	vref-supply = <&vdd_1v8_som>;
-+
-+	status = "okay";
-+};
-+
-+&sdmmc {
-+	cap-sd-highspeed;
-+	cd-gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
-+	disable-wp;
-+	no-mmc;
-+	no-sdio;
-+	pinctrl-0 = <&sdmmc_bus4>, <&sdmmc_clk>, <&sdmmc_cmd>, <&sd_detect>;
-+	pinctrl-names = "default";
-+	sd-uhs-sdr25;
-+	vmmc-supply = <&vdd_3v3_som>;
-+	vqmmc-supply = <&vdd_adj_sd>;
-+
-+	status = "okay";
-+};
-+
-+&uart0 {
-+	/* Provide an exact multiple of the UART0 baud clock for 115200. */
-+	assigned-clocks = <&cru CLK_FRAC_UART_MATRIX0>;
-+	assigned-clock-rates = <18432000>;
-+
-+	status = "okay";
-+};
-
--- 
-2.98.0
-
-
+Best regards,
+Jiang Tianyou
 
