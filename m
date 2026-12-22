@@ -2,108 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9818606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 01:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E715F606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 01:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QJFdAoPz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d3JQa6RM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hQyUDxTF;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OF3OvF7j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=; b=QJFdAoPzVAjYAcqzjlTIFzYcNZ
-	914P6BCJfcA8TApUf1KJgK+wMX8AmWcjHJ0HAVHPPntvoKZ+6znmfbS+0gbYue+8fbaFnPHfC0g1j
-	H1dYcEjXw8lX+qiS3F79zTbwkl6okqaIfYRrTN/9FRHFFbiQ+oTCefnQwM6PHDf7LGi+/PZ9uim70
-	IdoUhU4iGxUMftuek62uOwwV18ssLso4Erk7ueGCjfNdDRjb57vAS0w3w6np1rT95HhBqhazqbNTB
-	qJbpGlv1SsPDjNww5RKnN2p1X+oAbjGRnKdHFxMKBWiuzYzRqLN+G7yOQYJ7O2BIjAKnWlObepq9s
-	/F5pnSaQ==;
+	bh=ws2f8jEEQuELA+rPkJ6PPmyOC7LswRcAWodYMetUs1c=; b=hQyUDxTFv+yOMMNnjUqxfsvpnn
+	K4e2gnnFBWUmGtdauOAkoUrkHXsAiFsfLsZ0O5rRqaXPI+fUe9QEwx7LaEp48dlQay376hYzQu1ZY
+	pyAB0r/SqFb1qXfywtV8ihisTZl3N4OGm9ZDzMmsdKCmo9DoWaS9mWTOoDvX6jR9eQ61p3SFBsYg3
+	WGtScyYNDg6ti1Uda7QG0brLir9DJh6I6Iw+6/yMC7VV5E8c9+v22XFC9hy8YH+bF8Kv5Cd0abzmv
+	8kaSTA2nYAtBCYzee9tTJOX/yQhZ/dnUnuddANpUuQJJhP6x17DlEnsTZ76qTzvzhNvhPZ6Z6+kvg
+	vybWcSEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfoaJ-00000009QMW-0f7i;
-	Tue, 22 Dec 2026 01:22:35 +0000
-Received: from mail-pl1-x62a.google.com ([2607:f8b0:4864:20::62a])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfoaG-00000009QM0-47Uj
+	id 1xfokV-00000009R8Z-2XtF;
+	Tue, 22 Dec 2026 01:33:07 +0000
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfokP-00000009R84-3bVn
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 01:22:34 +0000
-Received: by mail-pl1-x62a.google.com with SMTP id d9443c01a7336-2f738ca2c22so2004275ad.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 17:22:32 -0800 (PST)
+	Tue, 22 Dec 2026 01:33:05 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797902551; x=1798507351; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
-        b=d3JQa6RMQkubXzlIe6njI80X+HpnCVT1D1Oizha4MgO/TpSus2STtvvHBVXzHQDMo1
-         89rcsC32ttP2hHTcrLjjyUphmPalbVwIFO7Lu0zG9F8s5CobI1jxoZZEjBg+ibbrbaFH
-         M1z+CNic+bpL+cP2KbN2B1af8GUEEe3UiIiRkwGFQhkJMz8+r9dDgBt0CK9b7RtGEYzm
-         TWRnMURQQOqe4+9WJeufyP2oRqwoC3I4VQEs/qT3l9xyLoco2SKM6IHiW5u8+uQweAMv
-         hXU2nye3i6G/xLoyY9Z78obX3K4QjIwjidLCelVMv9rN8uCHUerqV8OWlkJ/gH4i1JkT
-         UWUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797902551; x=1798507351;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Bmpho7QmvdWcJgGbEsv992Z0X2Wk5qqkvYt0lswXmWQ=;
-        b=OEciA28fqlqhTVVCF+8KpJ070g9lDAMKZaxmaC5aHGDHaiOaxS1vfKwSdozXHyuhJ1
-         PRy9l5gZ8CLHMSVOQbJcvpyrjyo5jhlp3AbhuguGTu+ZwcE2i/1oqdoPWxs0CJuW/Y5u
-         hFXzoWWdalIG2OCu7i3bBI/SIbefXsgOxr+jTU3yPttbZRk9z8WRsWTKikALEhXU/r8/
-         oijQtsvprd7ppwa1z3IQZGtDcuRtEkl+khllu/aAsFNugOqok05+CYaFJ/Rc3ZwzgRCt
-         Dz2sXJpKVY270fCkP3JQJQER7HsdK5OOZmPoju8vciYUhX8PYC2TDGVvY/7qUkiJS9VN
-         489A==
-X-Forwarded-Encrypted: i=1; AL+hErHXQXpWV8kibaR1aW7RuMMxAno/BiqvL2ruNVEc2FZ6DDO6b2a7HdT/DLXiVH6l0Y8nhQ7ElGrZKTUmG8jQdalI@lists.infradead.org
-X-Gm-Message-State: AB4q+uEzFuYaTih8c3miGANkQMqJEvLsC9XdCyfUvwKahZAF9MAB8v3l
-	2BcNw1nPP0XoCn52U8RT/AC/pSeIDazW85JEFID27gNVjwGe5mwblChUYbozpA==
-X-Gm-Gg: AZFdTZeMrrXPaHvpgLRbATYXAllxe0U7ED/C9P+Taa45w8tvglTEjYCZfsrufz0Empr
-	IZQ9yFqb+e5lspAm46pen1eqEeTAOpmR2P851H8kCJ4ZEfOLgv+/sy8l/KC9btU0r0UzWx54TY2
-	9Qs69bs7d7q3Dd+jg7y4ygv14iu84Mz+2VYkBpOs9zdmFfK5/atIvvFzwHrEcScR9RMA7ZmYRBP
-	fgp2N+dOj7LWNwSeakcx2dfsHedq1nP6vR3EjsGVl3KNiDD+ITRagVnrrWlP+eKvdi/3xVBxgIC
-	5PdsF83+NDXQWof9Vlz8qNGuIrUQlDsxEdsQIfHzHdL7bNQlynKFfYNeHOkq63fDLe+YPzcZNqx
-	Ax0AZx5yPjhFd7X3quuRErj6XFNf88rEJs9ZELJ/a4+msE4N5R3R23FJ9SC3/JLc2kCDG9auPGI
-	obufxLs1Pcb0wlT49/nOeZO2yjyWCqjY3j2nO0s8x79cUVpi6C0Z/Ok48ibMz/Na1dDM2Bbci1o
-	OF/AO3DibPtSFKmmStBhiAfYVzfRUBz4e+/wo205qQB+ENTUCCNKGlL8QHALYKL970UASoQP1k/
-	Ad7V9s2OMZOczuoo0uYr/F/9xgb+RDGbtbJ59kL8f85Rth5DLVBBFFiPctWt7B245KsfBQLlbVl
-	LK3IVGcaA
-X-Received: by 2002:a17:903:2285:b0:2f7:2bd5:6df5 with SMTP id d9443c01a7336-2f772360a33mr3327765ad.47.1797902551386;
-        Mon, 21 Dec 2026 17:22:31 -0800 (PST)
-Received: from google.com ([2a00:79e0:2039:4:19dc:e9ae:5de2:97b])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f4acsm55240415ad.44.2026.12.21.17.22.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:22:30 -0800 (PST)
-Date: Tue, 22 Dec 2026 09:22:26 +0800
-From: Kuan-Wei Chiu <visitorckw@gmail.com>
-To: Wei-chung Hsu <weihsu@google.com>
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Puranjay Mohan <puranjay@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>, bpf@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next] bpf, arm32: Implement 32- and 64-bit BPF_ATOMIC
- JIT
-Message-ID: <aynQ0gwcyI9qBzrD@google.com>
-References: <20261222001432.2966576-1-weihsu@google.com>
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=ws2f8jEEQuELA+rPkJ6PPmyOC7LswRcAWodYMetUs1c=;
+	b=OF3OvF7jfRNe0DPK0kk5MxggZmLa1bBmbqnIv55c959/PANm7GyzUw5SxW28mv
+	AQhaLXkLaSo85o5ndLCN5aiwXYTqCFBZKIM0A0LgQB2ec6xQ+SGgBb6sXKCrMrU8
+	JDEopdn5DCmE5d1/zBqVycMKCVbxzCgsd5YqGgdhkWXyk=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgDXzBdH0ylrkwmMAA--.30622S2;
+	Tue, 22 Dec 2026 09:32:56 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wDHzl5F0ylr_+YcAQ--.2827S2;
+	Tue, 22 Dec 2026 09:32:54 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Cristian Marussi <cristian.marussi@arm.com>, arm-scmi@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] firmware: arm_scmi: fix state_mtx deadlock in reboot notifier
+Date: Tue, 22 Dec 2026 09:32:53 +0800
+Message-ID: <179790317337.243262.6633818325144936239@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222001432.2966576-1-weihsu@google.com>
+X-CM-TRANSID: Bw4BCgDXzBdH0ylrkwmMAA--.30622S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxGw13CFyxJFyxZw43tF1kKrg_yoWrZFWxp3
+	Z5Ga9rJwsYq3y5Xr9Ivr4UZFy0gFnrGw4DAryfGasrZan8trnxK3y8KFyrKa15Grn2qryS
+	qw48X34kCr45CaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkab7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1lnxkEFVAIw2
+	0F6cxK64vIFxWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqjxCEc2xF0cIa020Ex4CE44I2
+	7wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E74AGY7Cv6cx26r4xMcvjeVCFs4IE7xkEbV
+	WUJVW8JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8E
+	rcxFaVAv8VW8CwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r4UJVWxJr1lIxAIcVC2
+	z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07jdqXLUUUUU=
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgcJCGspRzUN-QAAsE
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_172233_040065_FEDA7BEA 
-X-CRM114-Status: GOOD (  31.61  )
-X-Spam-Score: 1.5 (+)
+X-CRM114-CacheID: sfid-20261221_173302_581739_C69ABD2C 
+X-CRM114-Status: GOOD (  14.58  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,345 +86,133 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
+	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Wei-chung,
+scmi_reboot_notifier() acquires sc->state_mtx and, upon matching a
+reboot or power-off notification, calls
+cancel_delayed_work_sync(&sc->forceful_work) while still holding
+sc->state_mtx.  Meanwhile, scmi_forceful_work_func() acquires
+sc->state_mtx before calling unregister_reboot_notifier() and
+scmi_request_forceful_transition().  If forceful_work begins executing
+before scmi_reboot_notifier() cancels it, both paths deadlock on
+sc->state_mtx.
 
-On Tue, Dec 22, 2026 at 12:14:31AM +0000, Wei-chung Hsu wrote:
-> Implement BPF_STX | BPF_ATOMIC | BPF_W and BPF_STX | BPF_ATOMIC | BPF_DW
-> (BPF_ADD, BPF_AND, BPF_OR, BPF_XOR with and without BPF_FETCH, BPF_XCHG,
-> and BPF_CMPXCHG) in arch/arm/net/bpf_jit_32.c. Unhandled atomic opcodes
-> (such as BPF_LOAD_ACQ / BPF_STORE_REL) continue to fall through to
-> notyet.
-> 
-> Use C atomic32/atomic64 wrapper helpers matching the existing
-> jit_udiv64 / jit_mod64 helper pattern in arch/arm/net/bpf_jit_32.c (and
-> similar to MIPS32's emit_atomic_r64() helper calls). Dispatching via C
-> helpers covers all 32-bit ARM sub-architectures uniformly (ARMv5/ARMv6
-> with CONFIG_GENERIC_ATOMIC64, ARMv6K/ARMv7-A ldrex/strex and
-> ldrexd/strexd, SMP/UP barriers, OABI/EABI, and Thumb-2 interworking)
-> without duplicating sub-arch assembly loops in the JIT.
+In addition, scmi_reboot_notifier() runs under the reboot notifier
+chain's read lock, while scmi_forceful_work_func() calls
+unregister_reboot_notifier(), which takes the chain's write lock;
+calling unregister_reboot_notifier() unconditionally from forceful_work
+while scmi_reboot_notifier() waits in cancel_delayed_work_sync() would
+also deadlock on the notifier rwsem.
 
-Hmm, I'm curious how much divergence there would actually be across
-sub-arches if we emitted native instructions directly. IIUC, jit_udiv64
-and MIPS32's emit_atomic_r64() use helpers because those 32 bit
-platforms don't have straightforward native 64 bit instructions for
-those operations.
+Transition sc->state from SCMI_SYSPOWER_IN_PROGRESS to
+SCMI_SYSPOWER_REBOOTING under sc->state_mtx in both paths, release
+sc->state_mtx before calling cancel_delayed_work_sync(), and only
+unregister the reboot notifier and trigger the forceful transition when
+scmi_forceful_work_func() performs the state transition itself.
 
-Regards,
-Kuan-Wei
+Fixes: 2c4b97fee94a ("firmware: arm_scmi: Add SCMI System Power Control driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+---
+Hi maintainers,
 
-> 
-> Non-fetching atomics (BPF_ADD/AND/OR/XOR without BPF_FETCH) dispatch to
-> atomic_*() / atomic64_*() instead of atomic*_fetch_*() to avoid
-> unnecessary full memory barriers (dmb ish) on counter updates.
-> jit_atomic64_cmpxchg() takes (u64 old, u64 new_val, atomic64_t *ptr) so
-> both 64-bit arguments occupy r0:r1 and r2:r3 and ptr sits at [sp+0]
-> identically under EABI and OABI while keeping sp 8-byte aligned.
-> 
-> Tested on ARMv7 (QEMU virt cortex-a15, 4 CPUs) with
-> CONFIG_BPF_JIT_ALWAYS_ON=y:
-> - Verified all 20 32-bit and 64-bit BPF_ATOMIC operations, positive and
->   negative imm8m offsets (+16, -8), non-imm8m offset (+1032), R0
->   aliasing, and stacked registers on bpf-next via BPF_PROG_TEST_RUN
->   (29/29 passed).
-> - Also verified all 148 BPF_ATOMIC vectors in Linux 7.3's test_bpf.ko
->   (basic ops, side effects, 32-bit src zext preservation, all register
->   combinations, and all operand magnitudes): 148/148 jited:1 PASS.
-> - Compile-tested arch/arm/net/bpf_jit_32.o with W=1 across ARMv7 (ARM,
->   Thumb-2, UP, CONFIG_FRAME_POINTER) and ARMv5 (multi_v5_defconfig with
->   CONFIG_GENERIC_ATOMIC64=y).
-> 
-> Signed-off-by: Wei-chung Hsu <weihsu@google.com>
-> ---
->  arch/arm/net/bpf_jit_32.c | 245 +++++++++++++++++++++++++++++++++++++-
->  1 file changed, 244 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/arm/net/bpf_jit_32.c b/arch/arm/net/bpf_jit_32.c
-> index 16ae9c435..b728cf41c 100644
-> --- a/arch/arm/net/bpf_jit_32.c
-> +++ b/arch/arm/net/bpf_jit_32.c
-> @@ -7,6 +7,7 @@
->   * Copyright (c) 2011 Mircea Gherzan <mgherzan@gmail.com>
->   */
->  
-> +#include <linux/atomic.h>
->  #include <linux/bpf.h>
->  #include <linux/bitops.h>
->  #include <linux/compiler.h>
-> @@ -256,6 +257,111 @@ static s64 jit_smod64(s64 dividend, s64 divisor)
->  	return dividend - q * divisor;
->  }
->  
-> +/* Wrappers for 32-bit and 64-bit eBPF atomic operations */
-> +static void jit_atomic32_add(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_add(val, ptr);
-> +}
-> +
-> +static void jit_atomic32_and(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_and(val, ptr);
-> +}
-> +
-> +static void jit_atomic32_or(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_or(val, ptr);
-> +}
-> +
-> +static void jit_atomic32_xor(u32 val, atomic_t *ptr)
-> +{
-> +	atomic_xor(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_add(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_add(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_and(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_and(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_or(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_or(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_fetch_xor(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_fetch_xor(val, ptr);
-> +}
-> +
-> +static u32 jit_atomic32_xchg(u32 val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_xchg(ptr, val);
-> +}
-> +
-> +static u32 jit_atomic32_cmpxchg(u32 old, u32 new_val, atomic_t *ptr)
-> +{
-> +	return (u32)atomic_cmpxchg(ptr, old, new_val);
-> +}
-> +
-> +static void jit_atomic64_add(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_add(val, ptr);
-> +}
-> +
-> +static void jit_atomic64_and(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_and(val, ptr);
-> +}
-> +
-> +static void jit_atomic64_or(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_or(val, ptr);
-> +}
-> +
-> +static void jit_atomic64_xor(u64 val, atomic64_t *ptr)
-> +{
-> +	atomic64_xor(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_add(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_add(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_and(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_and(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_or(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_or(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_fetch_xor(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_fetch_xor(val, ptr);
-> +}
-> +
-> +static u64 jit_atomic64_xchg(u64 val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_xchg(ptr, val);
-> +}
-> +
-> +/*
-> + * Keep both u64 arguments first so old sits in r0:r1, new_val sits in
-> + * r2:r3, and ptr is passed at [sp+0] identically under both EABI and OABI.
-> + */
-> +static u64 jit_atomic64_cmpxchg(u64 old, u64 new_val, atomic64_t *ptr)
-> +{
-> +	return (u64)atomic64_cmpxchg(ptr, old, new_val);
-> +}
-> +
->  static inline void _emit(int cond, u32 inst, struct jit_ctx *ctx)
->  {
->  	inst |= (cond << 28);
-> @@ -1490,6 +1596,140 @@ static inline void emit_push_r64(const s8 src[], struct jit_ctx *ctx)
->  	emit(ARM_PUSH(reg_set), ctx);
->  }
->  
-> +static int emit_a32_atomic(const s8 dst[], const s8 src[], s16 off, s32 imm,
-> +			   bool is_dw, struct jit_ctx *ctx)
-> +{
-> +	const s8 *tmp = bpf2a32[TMP_REG_1];
-> +	const s8 *tmp2 = bpf2a32[TMP_REG_2];
-> +	const s8 *rs;
-> +	s8 rd32;
-> +	u32 fn;
-> +
-> +	switch (imm) {
-> +	case BPF_ADD:
-> +		fn = is_dw ? (u32)jit_atomic64_add : (u32)jit_atomic32_add;
-> +		break;
-> +	case BPF_ADD | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_add :
-> +			     (u32)jit_atomic32_fetch_add;
-> +		break;
-> +	case BPF_AND:
-> +		fn = is_dw ? (u32)jit_atomic64_and : (u32)jit_atomic32_and;
-> +		break;
-> +	case BPF_AND | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_and :
-> +			     (u32)jit_atomic32_fetch_and;
-> +		break;
-> +	case BPF_OR:
-> +		fn = is_dw ? (u32)jit_atomic64_or : (u32)jit_atomic32_or;
-> +		break;
-> +	case BPF_OR | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_or :
-> +			     (u32)jit_atomic32_fetch_or;
-> +		break;
-> +	case BPF_XOR:
-> +		fn = is_dw ? (u32)jit_atomic64_xor : (u32)jit_atomic32_xor;
-> +		break;
-> +	case BPF_XOR | BPF_FETCH:
-> +		fn = is_dw ? (u32)jit_atomic64_fetch_xor :
-> +			     (u32)jit_atomic32_fetch_xor;
-> +		break;
-> +	case BPF_XCHG:
-> +		fn = is_dw ? (u32)jit_atomic64_xchg : (u32)jit_atomic32_xchg;
-> +		break;
-> +	case BPF_CMPXCHG:
-> +		fn = is_dw ? (u32)jit_atomic64_cmpxchg :
-> +			     (u32)jit_atomic32_cmpxchg;
-> +		break;
-> +	default:
-> +		return -EFAULT;
-> +	}
-> +
-> +	rd32 = arm_bpf_get_reg32(dst_lo, tmp[1], ctx);
-> +	if (off != 0) {
-> +		int off_imm = off > 0 ? imm8m(off) : imm8m(-(s32)off);
-> +
-> +		if (off_imm >= 0) {
-> +			emit(off > 0 ? ARM_ADD_I(tmp[1], rd32, off_imm) :
-> +				       ARM_SUB_I(tmp[1], rd32, off_imm), ctx);
-> +		} else {
-> +			emit_a32_mov_i(tmp[0], off, ctx);
-> +			emit(ARM_ADD_R(tmp[1], rd32, tmp[0]), ctx);
-> +		}
-> +	} else if (rd32 != tmp[1]) {
-> +		emit(ARM_MOV_R(tmp[1], rd32), ctx);
-> +	}
-> +
-> +	if (is_dw) {
-> +		rs = arm_bpf_get_reg64(src, tmp2, ctx);
-> +		if (rs != tmp2) {
-> +			emit(ARM_MOV_R(tmp2[1], rs[1]), ctx);
-> +			emit(ARM_MOV_R(tmp2[0], rs[0]), ctx);
-> +		}
-> +	} else {
-> +		s8 rs32 = arm_bpf_get_reg32(src_lo, tmp2[1], ctx);
-> +
-> +		if (rs32 != tmp2[1])
-> +			emit(ARM_MOV_R(tmp2[1], rs32), ctx);
-> +	}
-> +
-> +	emit(ARM_PUSH(CALLER_MASK), ctx);
-> +
-> +	if (imm == BPF_CMPXCHG) {
-> +		if (is_dw) {
-> +			emit(ARM_MOV_R(ARM_R2, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R3, tmp2[0]), ctx);
-> +			/*
-> +			 * tmp[1] (r6) < tmp[0] (r7), so pushing both places
-> +			 * ptr at [sp+0] and keeps sp 8-byte aligned across
-> +			 * EABI and OABI.
-> +			 */
-> +			emit(ARM_PUSH(BIT(tmp[1]) | BIT(tmp[0])), ctx);
-> +		} else {
-> +			emit(ARM_MOV_R(ARM_R1, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-> +		}
-> +	} else {
-> +		if (is_dw) {
-> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R1, tmp2[0]), ctx);
-> +			emit(ARM_MOV_R(ARM_R2, tmp[1]), ctx);
-> +		} else {
-> +			emit(ARM_MOV_R(ARM_R0, tmp2[1]), ctx);
-> +			emit(ARM_MOV_R(ARM_R1, tmp[1]), ctx);
-> +		}
-> +	}
-> +
-> +	emit_mov_i(ARM_IP, fn, ctx);
-> +	emit_blx_r(ARM_IP, ctx);
-> +	if (is_dw && imm == BPF_CMPXCHG)
-> +		emit(ARM_ADD_I(ARM_SP, ARM_SP, 8), ctx);
-> +
-> +	if (imm & BPF_FETCH) {
-> +		emit(ARM_MOV_R(tmp2[1], ARM_R0), ctx);
-> +		if (is_dw)
-> +			emit(ARM_MOV_R(tmp2[0], ARM_R1), ctx);
-> +		else if (!ctx->prog->aux->verifier_zext)
-> +			emit(ARM_MOV_I(tmp2[0], 0), ctx);
-> +	}
-> +
-> +	emit(ARM_POP(CALLER_MASK), ctx);
-> +
-> +	if (imm & BPF_FETCH) {
-> +		const s8 *ret_reg = (imm == BPF_CMPXCHG) ?
-> +				    bpf2a32[BPF_REG_0] : src;
-> +		if (is_dw) {
-> +			arm_bpf_put_reg64(ret_reg, tmp2, ctx);
-> +		} else {
-> +			arm_bpf_put_reg32(ret_reg[1], tmp2[1], ctx);
-> +			if (!ctx->prog->aux->verifier_zext)
-> +				arm_bpf_put_reg32(ret_reg[0], tmp2[0], ctx);
-> +		}
-> +	}
-> +
-> +	return 0;
-> +}
-> +
->  static void build_prologue(struct jit_ctx *ctx)
->  {
->  	const s8 arm_r0 = bpf2a32[BPF_REG_0][1];
-> @@ -1866,7 +2106,10 @@ static int build_insn(const struct bpf_insn *insn, struct jit_ctx *ctx)
->  	/* Atomic ops */
->  	case BPF_STX | BPF_ATOMIC | BPF_W:
->  	case BPF_STX | BPF_ATOMIC | BPF_DW:
-> -		goto notyet;
-> +		if (emit_a32_atomic(dst, src, off, imm,
-> +				    BPF_SIZE(code) == BPF_DW, ctx))
-> +			goto notyet;
-> +		break;
->  	/* STX: *(size *)(dst + off) = src */
->  	case BPF_STX | BPF_MEM | BPF_W:
->  	case BPF_STX | BPF_MEM | BPF_H:
-> -- 
-> 2.98.0.rc2.307.g244b56dba8-goog
-> 
-> 
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ .../firmware/arm_scmi/scmi_power_control.c    | 32 +++++++++++++------
+ 1 file changed, 23 insertions(+), 9 deletions(-)
+
+diff --git a/drivers/firmware/arm_scmi/scmi_power_control.c b/drivers/firmware/arm_scmi/scmi_power_control.c
+index e791a206768c..86b33655cf2e 100644
+--- a/drivers/firmware/arm_scmi/scmi_power_control.c
++++ b/drivers/firmware/arm_scmi/scmi_power_control.c
+@@ -121,28 +121,35 @@ static int scmi_reboot_notifier(struct notifier_block *nb,
+ 				unsigned long reason, void *__unused)
+ {
+ 	struct scmi_syspower_conf *sc = reboot_nb_to_sconf(nb);
++	bool cancel_work = false;
+ 
+ 	mutex_lock(&sc->state_mtx);
+ 	switch (reason) {
+ 	case SYS_HALT:
+ 	case SYS_POWER_OFF:
+-		if (sc->required_transition == SCMI_SYSTEM_SHUTDOWN)
++		if (sc->required_transition == SCMI_SYSTEM_SHUTDOWN &&
++		    sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
+ 			sc->state = SCMI_SYSPOWER_REBOOTING;
++			cancel_work = true;
++		}
+ 		break;
+ 	case SYS_RESTART:
+-		if (sc->required_transition == SCMI_SYSTEM_COLDRESET ||
+-		    sc->required_transition == SCMI_SYSTEM_WARMRESET)
++		if ((sc->required_transition == SCMI_SYSTEM_COLDRESET ||
++		     sc->required_transition == SCMI_SYSTEM_WARMRESET) &&
++		    sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
+ 			sc->state = SCMI_SYSPOWER_REBOOTING;
++			cancel_work = true;
++		}
+ 		break;
+ 	default:
+ 		break;
+ 	}
++	mutex_unlock(&sc->state_mtx);
+ 
+-	if (sc->state == SCMI_SYSPOWER_REBOOTING) {
++	if (cancel_work) {
+ 		dev_dbg(sc->dev, "Reboot in progress...cancel delayed work.\n");
+ 		cancel_delayed_work_sync(&sc->forceful_work);
+ 	}
+-	mutex_unlock(&sc->state_mtx);
+ 
+ 	return NOTIFY_OK;
+ }
+@@ -181,6 +188,7 @@ static void scmi_forceful_work_func(struct work_struct *work)
+ {
+ 	struct scmi_syspower_conf *sc;
+ 	struct delayed_work *dwork;
++	bool force = false;
+ 
+ 	if (system_state > SYSTEM_RUNNING)
+ 		return;
+@@ -190,11 +198,17 @@ static void scmi_forceful_work_func(struct work_struct *work)
+ 
+ 	dev_dbg(sc->dev, "Graceful request timed out...forcing !\n");
+ 	mutex_lock(&sc->state_mtx);
+-	/* avoid deadlock by unregistering reboot notifier first */
+-	unregister_reboot_notifier(&sc->reboot_nb);
+-	if (sc->state == SCMI_SYSPOWER_IN_PROGRESS)
+-		scmi_request_forceful_transition(sc);
++	if (sc->state == SCMI_SYSPOWER_IN_PROGRESS) {
++		sc->state = SCMI_SYSPOWER_REBOOTING;
++		force = true;
++	}
+ 	mutex_unlock(&sc->state_mtx);
++
++	if (force) {
++		/* avoid deadlock by unregistering reboot notifier first */
++		unregister_reboot_notifier(&sc->reboot_nb);
++		scmi_request_forceful_transition(sc);
++	}
+ }
+ 
+ /**
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+-- 
+2.43.0
+
 
