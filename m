@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B51B3606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 12:34:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACD19606A338
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 12:34:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vi6Xg/LD;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TZzGIGdy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cJFX/qKi;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kXSHae6e
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0Z9YbPZjKMWUTPL7qBVJ7WJQosa1veZOGgE6jWLrIAo=; b=vi6Xg/LD3u6nTj
-	sVKCf4nS3AQHxAyeL9Eyi821gi6l28aME53MhgZMU1inmeRfD2LiiPSPo0M0UQjElQUBBh4KYftkA
-	JssIxxvnVrSHvearl7IiJ0lswW67YIFeoYlkPcME84I3NXuio9UOJU3id4EXWmIEDjLWBgzN5DBCR
-	bUaxFxsYlaj8byq77mJFiRd72bnfAQZmTblKsivqO9X60+XUnoYmPULL8HSZl+Ftu7Q2BldH85x1H
-	5zGqDr/TNVNqzFEC897CgwRg50dcnaq4WpBxCv73oMEu21nRvXtRwLoHIZUW81gL9eP85FRTrtC9U
-	UUb5OjvH3F1x6uMY7bZw==;
+	List-Owner; bh=IjWioV5t9HeMo6ans1udThgRFT2GiSrU9XoeJSS/+Oo=; b=cJFX/qKii+R4JH
+	MspczAxDLTcKxZ8utJ6V7YRVD/kteyj1OGbddz89GcbmEDIjBkeczOJI+rwkpRqZKm6M7OF7af2M4
+	GxX1BPs5Ky14kEovjeTuJW/SRMBvQcEWYGj71pxsMu7W37qVNMWcIfMdqXxE3MLnW0cDftOPMyXfU
+	hDr0+OWXsqeaeQtmW/9PGbXfgqSkVEiPtkDd02V4Ge0swrQ8KWA64emKqWgaCjUkAzslk5dqqWsH8
+	7BfRDoQiem1p6q1torBC4LNbWg9ZWa3WSz+o0SpIUolLUzHMVZeC9aKEjODdG/Bc0cCCDN1lQ5J2c
+	jSIgzKYpKO/pFgqwVRyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfz4K-0000000Adik-0ooo;
+	id 1xfz4K-0000000AdkI-2xfY;
 	Tue, 22 Dec 2026 12:34:16 +0000
 Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfz3u-0000000AdIy-3TIv
+	id 1xfz3w-0000000AdKo-1OGA
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 12:33:53 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso82258f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 04:33:50 -0800 (PST)
+	Tue, 22 Dec 2026 12:33:54 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso418513f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 04:33:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942829; x=1798547629; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1797942831; x=1798547631; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0Z9YbPZjKMWUTPL7qBVJ7WJQosa1veZOGgE6jWLrIAo=;
-        b=TZzGIGdyoh4znhn0vEOGJj7yflXbiK8Zn6G8BZQ//fG0yK3jQtNsajzrh6hKME9VLa
-         P3N8LKsd7pMQjWH5oc8nPDFg7vkDL/wtswxI//+AvfFnkJ1aiaJzC7g3Rpw9GvsTCobU
-         M4qovR7Jd3r6KK1000zusJZrVQQyPmcvZRb4sGSmoozuPp83TAIuOUmJnDVTD6jya1Tp
-         2Wm2JZy0W2Id9BM41ihmvkmYB+2wk1jLCgHb1CpByttX5Iqgb0XECcedFVIHxYAV8MuL
-         dbEDNrIjymyZ9bU2SOfHlPrjaQ7J+aXEkIbMpEQw4pLj3ErUbnA95ClVjMSpUqLr8TKo
-         rxww==
+        bh=IjWioV5t9HeMo6ans1udThgRFT2GiSrU9XoeJSS/+Oo=;
+        b=kXSHae6eBplc23K+Cs8xTM2WTSTPeQj4p+lPSv/mhASXd97LxvEAtJdHuUk87A3ERf
+         RRm635hjWzCxeKoQloDjANIqdRW4ZVLnJl5wDX39QRZSYba3Kz5NxEv2MiSn/XV3eG7L
+         dUe3TeUGBeNuN7M2h4s7sQ/JdsTuLV50QQsDXl4uHqH3Ctab4mhWyr7zYEMluMcTU0Qv
+         DyaJNu09zjV80m3ZIRESAIZQ9C+aYkHOAEewzI7BKqiGzHBNTU6oOs79VSN/AwD1VDCI
+         9rnyLVvOv0q3F9UUG+kU02ftFd+uiK/3om2B/qTHk1kwCLt5OvQWCba/ogC8CnkudGC+
+         UlQA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942829; x=1798547629;
+        d=1e100.net; s=20260707; t=1797942831; x=1798547631;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0Z9YbPZjKMWUTPL7qBVJ7WJQosa1veZOGgE6jWLrIAo=;
-        b=bUM+w/bPvilmmUNZjoQLUu0FhHpk3eLDscQbCkNCDTHRAcNQYHLdua9L7bt/f5egbP
-         NOAg/J7je4nwpBv29To0L1kA9M4FVHkw+e2NiZLalqEcbCf+2AtqWPxa8weAJZyGmtZc
-         LWwhvKInVZokNmHeoV+M0rQoWogwDHCil0PmqU2ixC/FPD0aHjf+1d1EL/sjs74NldUV
-         EK2KdhCadpJxYEcWcfW8DV4V0Iot76U5DXtowOEZa/q5QxXPHhczvYU7gN8LPHkNxtEM
-         jyONyndaiVN+2j0T9MRaGX/GlYRYO+k626yxVf1gVgbsGRjIhm7Pf/fTySdbFl0uV9fC
-         nafQ==
-X-Forwarded-Encrypted: i=1; AL+hErGJQMBG1kOCSLtJSFvINDFQXLo5gtz0VEdTS0w15HYJIKn2YluF/VeCtzOLq2In1vVBio3hMtapiotsfDdH57rq@lists.infradead.org
-X-Gm-Message-State: AB4q+uEDXfvCStT8VA5eo99nUR9AcvUexWJ4jFpAc5eFcgXtg/FEuH19
-	pO99Ym+zvsc4kO0Dplixa2BRU9sM8jX687IOSDgyuT0DyFhb8pIhfInF
-X-Gm-Gg: AZFdTZe80dkb/+RsFM3SKWIpTrXipBHXil9qWjJq+Aa/1LZJI7qkXmPJPhm5Mnb22e0
-	pZGOa3U5Nb93jdMvUFlgYpb+sPSWf6w6dW6cu+wdfhNHHq3sarsNKCaDZKluszr/11clAxQ6Sur
-	Rt7ez35nsFansM0aHj7oDJHE724jrbmOHJv7JcIHpSDUpe/fcSRO1I2MRKb0SKOIslAgii8jkTC
-	mj0SXyXbQQvWVnd8cMnYfKyJC+A4u1Hf0Nl9fvqFGJayjKXU/z3FvM0To32v2GFoVUM9I8xZ/mk
-	b5dygD4CRpO5AcSr1cBAFY1tJtLpGeqsxAfrInUtQPrFM7cWvYFJCCruha0O7a7irFZUOup9Epz
-	So5iiTjXAffAdQFRJWdv7jo2MbYyTQB3qN32Es4yKg05UAUd0BzutDO3KcOsspk0eOuw5ZiXLSY
-	Lwys9B2F5jKsUpa/X7msB0QeWGhLpuOG3tCc7Ku7B/L9c5n+fmJIchnxWvaWSxs8Yi7Pzigwvgh
-	h2e4+VQrm/nAB+W9beMP0GrYen9/Srwv3RSUjviG2whn6gW49d3KyFw+CZuQmYf61/jzKmNWXHx
-	xZ35EjVdut/VJ3NvKFlVcn5vDJUqXtcDtiHpbyC8dia+U3xb+5Kdu23enm2tel6oEz3R/NrqHXf
-	So1+jCFkzXCwDPFLpzR+F
-X-Received: by 2002:a05:6000:2489:b0:4ef:f291:26b4 with SMTP id ffacd0b85a97d-4effe8b8e48mr3605151f8f.38.1797942828867;
-        Tue, 22 Dec 2026 04:33:48 -0800 (PST)
+        bh=IjWioV5t9HeMo6ans1udThgRFT2GiSrU9XoeJSS/+Oo=;
+        b=1qQPn8czXJTq5ArU0oU+KeonGelZZbZNJJFj+22XniiWdHn7RoijwKgxLobCAtCGTE
+         WQGXoniqlbNGHaMWetncM9pVsVISrG2P3cs8p9R/WcP+kRrie19xT2ex1HZUWAMA41an
+         BDK5z3TKihoYOJY9pEI4PHosMig1IruykBpKo/W7+PScVU7FnG2hwWb54Lw8ACwPeXL5
+         Zn6Dm7Z2PVnia443MK8yyC4i4QaIXiKf5aZeq04lfyxLlm7+Tas8JvZ2f65y9enJRXRC
+         ngy2I2YqJnXoxsOsxCXsqCi6gPaNcZ0Ly00cXDkrbuZLQoYjIXSHyHovKMWj7OXb3mV3
+         8UFQ==
+X-Forwarded-Encrypted: i=1; AL+hErFfqy6sntb+xdz087VN81vzY0LEbQyl3bp0WbEgVK0zF7GucCzrMAyuMIUf/U7wZ1k8KQEloNsyKNLocqB5i508@lists.infradead.org
+X-Gm-Message-State: AB4q+uFNF0QRmriuuWs951x3I9bFDQYNzrM3m8eNOwp+OnrSKWvvw/A0
+	ID4C6glT8QXeJYOzmHO+AD4mQ0YGPI0y040S1uMylTO4tDd9Go+7Le0N
+X-Gm-Gg: AZFdTZc044Td3A4OizMd7EZcvLp6SsNGVe4p2THkMQj5/GcpVio6K6Ibt1oTwEUK51E
+	LU1ZkFLm44pDcykm+8BxZdcMKBB66j1T+gynbMzTfq7pP3qlAhVX0oOO9acQr4qUe0dSmpwxJka
+	TCYXMEjju6Yu1pv5j5JJBIlTOTlEq0uUBLG5qus/BxXmVpBRuKS55PvemAuPh7Clui70aVh3iRA
+	0RNLhFAQdbhai86wNrHdQE7pk9MD+se4MjAzxFrlVN0aBiYUX7m7OIJfz5llMN+u76FdscTky+q
+	tMrHmNw3IxVyl4rQx91zJGArJ9fjF6pbnHc/o9Mui0FF8nbjJU1f2giUtIv2GNthzz8DqzBJuXl
+	rT/pfXMEHcAV494s+FrXG2xB3b507Ics65NoQTvjVkWWcDXF3iN5Qi64ewMNs6B75uh+6+4bWNG
+	Wt76AFNczR/sJLvt/n9o0qKsDKc1yYLD13Ee8pw5fUuvWMNLHJTB0oHsmt6QNkYv3JS8a+Y1QkJ
+	ApYiTpemFVT0vHgqMv74aUx0JU3bF+EjYB02eKNBbcChAFGxGQ4lamWiA63HhVct81a8tujWRrm
+	XtijfT+f6qEIq1SoEMBFJclmc7dxb4c174MYlZ4EL848r7t+D5DVXoCzxPW0lpbFU4hPvH29GdK
+	QKveQWHlpfXc+oZrBVFwT
+X-Received: by 2002:a05:6000:2990:20b0:4eb:e7ec:4119 with SMTP id ffacd0b85a97d-4effbcc0e71mr2506529f8f.22.1797942830665;
+        Tue, 22 Dec 2026 04:33:50 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm18859168f8f.12.2026.12.22.04.33.48
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm18859168f8f.12.2026.12.22.04.33.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:33:48 -0800 (PST)
+        Tue, 22 Dec 2026 04:33:50 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	dri-devel@lists.freedesktop.org,
@@ -87,9 +87,9 @@ Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
 	Jiaxing Hu <gahing@gahingwoo.com>,
 	Sidong Yang <sidong.yang@furiosa.ai>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v12 06/09] accel: rocket: Count the RK3568 command stream in single entries
-Date: Tue, 22 Dec 2026 13:33:38 +0100
-Message-Id: <20261222123341.89205-7-midgy971@gmail.com>
+Subject: [PATCH v12 08/09] accel: rocket: Return the error when a job of a submit fails
+Date: Tue, 22 Dec 2026 13:33:40 +0100
+Message-Id: <20261222123341.89205-9-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261222123341.89205-1-midgy971@gmail.com>
 References: <20261222123341.89205-1-midgy971@gmail.com>
@@ -97,8 +97,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_043350_913365_3F29DCD3 
-X-CRM114-Status: GOOD (  13.67  )
+X-CRM114-CacheID: sfid-20261222_043353_236100_04D17DB1 
+X-CRM114-Status: GOOD (  14.42  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,47 +118,44 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PC_REGISTER_AMOUNTS tells the PC how much of the command stream to
-fetch. On RK3588 and RK3576 it counts in pairs of 64-bit register
-commands, hence the (n + 1) / 2 - 1. The RK3568 counts single entries:
-the vendor driver has pc_data_amount_scale = 1 for rk356x and 2 for
-every other SoC.
+rocket_ioctl_submit() ignored what rocket_ioctl_submit_job() returned,
+so a job that could not be set up (a bad BO handle, a BO on both the in
+and the out list, an allocation failure) was dropped while the ioctl
+reported success, and userspace read back buffers the NPU never wrote.
+Stop at the first job that fails and return its error.
 
-With the pair count the PC on RK3568 fetches only the first half of a
-task. A convolution then never reaches its CMAC, DPU and RDMA setup or
-the final op_en, so the CNA never fetches weights and the job times
-out.
+Jobs before it have been queued already, as before. If the error is
+-EINTR (a pending signal in drm_gem_lock_reservations()), drmIoctl()
+in libdrm retries the ioctl with the same arguments and the queued
+jobs run again. Avoiding that needs a two-phase submit (prepare and
+lock the whole batch before pushing any job, as panthor does), left
+as a follow-up.
 
-Make the scale part of the per-SoC data, 1 on RK3568 and 2 on RK3588,
-which keeps the existing SoCs unchanged, and use it for the regcmd_count
-sanity check as well: the PC_DATA_AMOUNT field holds
-(regcmd_count + scale - 1) / scale - 1, so on RK3568 (scale 1) the
-count is limited to 16 bits rather than 17.
-
-Tested on a Radxa ROCK 3B (RK3568) and a TaishanPi 1M (RK3566): with
-the single-entry count a convolution completes with output matching
-the CPU reference within 1 LSB (MobileNetV1 int8, 99.2% exact);
-with the pair count it times out with no weight read.
-
-Co-developed-by: Jiaxing Hu <gahing@gahingwoo.com>
+Fixes: 0810d5ad88a1 ("accel/rocket: Add job submission IOCTL")
 Signed-off-by: Jiaxing Hu <gahing@gahingwoo.com>
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- drivers/accel/rocket/rocket_drv.c | 1 +
- 1 file changed, 1 insertion(+)
+ drivers/accel/rocket/rocket_job.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/accel/rocket/rocket_drv.c b/drivers/accel/rocket/rocket_drv.c
-index 1c569ed86..02aafe3c4 100644
---- a/drivers/accel/rocket/rocket_drv.c
-+++ b/drivers/accel/rocket/rocket_drv.c
-@@ -293,6 +293,7 @@ static const struct rocket_soc_data rk3568_soc_data = {
- static const struct rocket_soc_data rk3588_soc_data = {
- 	.num_cores = 3,
- 	.dma_bits = 40,
-+	.pc_data_amount_scale = 2,
- };
+diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
+index 8fa7f844c..2729ea09c 100644
+--- a/drivers/accel/rocket/rocket_job.c
++++ b/drivers/accel/rocket/rocket_job.c
+@@ -746,8 +746,11 @@ int rocket_ioctl_submit(struct drm_device *dev, void *data, struct drm_file *fil
+ 	}
  
- static const struct of_device_id dt_match[] = {
+ 
+-	for (i = 0; i < args->job_count; i++)
+-		rocket_ioctl_submit_job(dev, file, &jobs[i]);
++	for (i = 0; i < args->job_count; i++) {
++		ret = rocket_ioctl_submit_job(dev, file, &jobs[i]);
++		if (ret)
++			break;
++	}
+ 
+ exit:
+ 	kvfree(jobs);
 -- 
 2.39.5
 
