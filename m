@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08E70606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 01:53:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61150606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 01:55:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lVq3LfYH;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=KybxBEjl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IkocPUHX;
+	dkim=pass (2048-bit key) header.d=nabladev.com header.i=@nabladev.com header.a=rsa-sha256 header.s=dkim header.b=des3WaaO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,87 +14,64 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6H002jG6158FN5H2iZPx1BRl0PznyKbiUKFTnJpteac=; b=lVq3LfYH7Yp0GJbv39kx7iC6RF
-	VnxAh8QKnObmOnwwBaqCN+jzzGfllDhqj2EipGqWqvBL7RJfIqIOCYhXhBmDZGSI2+hxaKUP2f5Cq
-	snuPSS60u5ZPTtLIaXk+t0QyQcs+zXxnlE/3lkAYMi43rsod/AXas7filiP3/rwPlSFyocPEvxW7B
-	ULIX3NS2uv+bVglHnOgEFQoe3BMiTFcKvNI5lwntnznTA1PjPK76sxTHCg9O1Q818+ikQF+9t9J18
-	+nfkW5aITXNBoOBodI+rUhdOwLjHIAPUH8gZiI7iFY5Ku/H05sK1YLtqhCfodYAw8Yo2AQwEtxTsS
-	XEhlCROg==;
+	bh=v54AY1WostrnG6q77/nhGPoVii2OIu1271Yc4QYZgOw=; b=IkocPUHXKKnYANEZBNJcUAcfws
+	5yIbCUuJgYWEKWfoxugLDVHfEIYrRp6JKCI5mgw7P5IyyPvagrqySLitRmaBuw01EEK4Fw8yt8+j4
+	dGTHPwEPMtWilIQx+qBeudMORWsMisXq8+MSgO/M8wzklzZru4FSgO6O18udcai1nS7DwH0jA49KG
+	eMR08mfZvkzW+zoCh3+1zF21FCWrQTziT3HfWZp971bJzGptHOS9cE+5e+YjdmzoycCNDycV7oWWE
+	EUzz2hy1rP7n7fjp/Dmqov6UWDpVOb10TWKlH5wdta1TFIQ+7XABA1ApIFcHfs5y7Mfelu/VRflPp
+	R7wF6XfQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfp47-00000009Rge-0xi4;
-	Tue, 22 Dec 2026 01:53:23 +0000
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+	id 1xfp66-00000009Rs0-2K6a;
+	Tue, 22 Dec 2026 01:55:26 +0000
+Received: from mx.nabladev.com ([178.251.229.89])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfp44-00000009RgH-17YP
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 01:53:21 +0000
-Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f7607efdb3so2308125ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 17:53:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797904399; x=1798509199; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6H002jG6158FN5H2iZPx1BRl0PznyKbiUKFTnJpteac=;
-        b=KybxBEjlfgrFWF/Uf+wV8ve12UmahUyfwls3hgcHGstH+YuAI8KVKNFswHSowMfwPM
-         x1CbHlUcHiK1UG4z+YnUEetdO19/CEGQReHpmiChoyHP7I3s0oY6Jo8HjEgOwL8MPiPc
-         ri1nBKxWg6rJtp1S2TxQSzGGgVmqQ11ipOZRwbIGB+kGEEjn165t3wikf0yo+dvcOsiw
-         c0H2ISNiE+aFGdWmTpj00pZCH38MWldx53mb2ZuFam059U/CNU0Zos08UTHN4vg+1++u
-         Zi0b93jYMGGK+WyVTh4bAP3d9mogAHPWd4Obi8VgQCTANDokRUOuexwpHEhtkbg2+Esg
-         IfPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797904399; x=1798509199;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6H002jG6158FN5H2iZPx1BRl0PznyKbiUKFTnJpteac=;
-        b=zY56HXjr8D65sK32Gy7JfLWhnlWZFYSPIS83mH2ducxH6s2VhloSMUy0WQOPlIU6nB
-         NFXqIkMcLNSUopd2XNdyY2jMuKAbst7eR8Un/QDaI6CvHcvh+qIvs64foUd10ERiXsxa
-         m038cphcEkAj126SVwqsYp9VvqtJ5MmshIGC3LwzSFHmPBk+KeZ4cIwfvJrnKBK7NjDJ
-         WAHbHQrcfCbsDIGd+xmLXGfSTk3a/d3E6Yh1VdhnMzzQuIYJqy2ok0kifmgg8qekc14W
-         /SFPvqy9bm+JvDaZFaT5q4K/pThIQi+QwrV5ilsllQ4zTnMkW4C8yfIb6+XYV9KAPXiO
-         ZCpg==
-X-Forwarded-Encrypted: i=1; AL+hErEwV9alKyu0erFzlRR9h2oWsPUtc1tY/isLHUJOmHIjICHwJp8XJXV+c4ggl9WA6o2B0DU/4VOa5KUGPefvBAz4@lists.infradead.org
-X-Gm-Message-State: AB4q+uG/jJAAcD+enHiiNCRJyR62vM058E9jTryyHjJ6vpv+PddkL/m3
-	gotQ2yk2OnCudntHrQ1KfYyXx6IdHZe6Wk4TcvE1uRD2TIyubEs2/wxZWGK+OTu0REo=
-X-Gm-Gg: AZFdTZfHETwVta0Bx38ua/L1j74CLdbPwxXUHt61Dcz68vFsci4axIotBug+nBHC6AY
-	Z92Xm+zJRxodvNBDYzvCblKryZytwM7kUcxDiOYEhuWSrD9WIFT8/g1L6iA3YuSKA0SC7af4g8I
-	mOz3alzL43ZHQ9XuDvCcvmMNCCgLMYY/TX8yNObahio75WonN1/xgCUyKUMaPTpa3Eyb2xVzY9/
-	5tt8n//EdVfa4k/tqNRz7Vs4d9Dq9Db2sAdgDyFS0kLTFlHiqS2WqjxlxAQsjjQiXZ1h0EgxCAD
-	O9uGDXRu5dR4gqUyCrTUlpW+ZrPqomi63jmKjV/O7AKajx2gOkC3x5WmqiypinH+FEJuqRlAYuK
-	Z3rySuIDo/jNzidGqge0cueIz3CmyA4jsZpIW6RBMYDTyCaXGlxHPm+hOiFIBQSQkPr/Aijrdbs
-	9t+3wd/tjS1KX4nFmHgolG3EDLu/BHjBl/qwe35NNZRlGh1Hhyx2MiLQDzkFlxrPiam6iH+vNib
-	7krbRu20BU2rmlFU2+pDjkL8ddcfXRaNufs++9xQ8s7VohN08xOcuvqdLrZXCz0UdBmclicHRe5
-	YhWk8+rC9i/JsXxg2CxgzODMiH6xUdbeCZJOYlepXhAR/obEF2jO4fJmYbB6P/eMEQTkM4WGJHe
-	EcBdP96DMS+Ycpz7xBFnlJpuKbTeQh0/nuto=
-X-Received: by 2002:a17:902:c950:b0:2f7:3a18:284c with SMTP id d9443c01a7336-2f77236e32cmr3731795ad.37.1797904398653;
-        Mon, 21 Dec 2026 17:53:18 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a50f66asm56603135ad.45.2026.12.21.17.53.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 17:53:18 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	openbmc@lists.ozlabs.org,
+	id 1xfp63-00000009RrC-2R2h;
+	Tue, 22 Dec 2026 01:55:25 +0000
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A3715111E77;
+	Tue, 22 Dec 2026 02:55:17 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nabladev.com;
+	s=dkim; t=1797904520; h=from:subject:date:message-id:to:cc:mime-version:
+	 content-transfer-encoding; bh=v54AY1WostrnG6q77/nhGPoVii2OIu1271Yc4QYZgOw=;
+	b=des3WaaO0kVVYHCNZYVyXc+dsNU7FWBgs1ElLRvawIzs6TKFVf+EyiDLDxNnFkG0GBAJwF
+	xPHeixQ1pLsg/0suqkalfFW8P06zUs8TCEPBAmta1bJVHBu56hm6bZYvCAURPeik5dl6He
+	3GHrmygG2cqKWDCuwipd3Of6J89ts6JBvbS11COgkbTd/ettQ9zKBzCteWioYS7b1pbRcU
+	v0zVp1K39APWYUGIhIz+x95eaGt6UEa4lfFt4JVmZDcj6DhUdcfhNFM0vupc4Vaek5zxrz
+	WRwevuEpSM0GBZ4zK/DRP+BRsT3yy0nZ/Zws2b/1Vjin+FgB2kvXOX7l+rztUQ==
+From: Marek Vasut <marex@nabladev.com>
+To: linux-phy@lists.infradead.org
+Cc: Pankaj Dev <pankaj.dev@st.com>,
+	Fabrice Gasnier <fabrice.gasnier@foss.st.com>,
+	Dario Binacchi <dario.binacchi@amarulasolutions.com>,
+	Rahul Kumar <rahul.kumar05@st.com>,
+	Christian Bruel <christian.bruel@foss.st.com>,
+	Marek Vasut <marex@nabladev.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Patrice Chotard <patrice.chotard@foss.st.com>,
+	Rob Herring <robh@kernel.org>,
+	Rosen Penev <rosenp@gmail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	devicetree@vger.kernel.org,
+	kernel@dh-electronics.com,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND v4] ARM: npcm: Add CPU hotplug callbacks for kexec support
-Date: Tue, 22 Dec 2026 01:53:16 +0000
-Message-ID: <20261222015316.1546428-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	linux-kernel@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: [PATCH v8] phy: stm32: Add support for ST STM32MP25 USB2-FEMTO PHY
+Date: Tue, 22 Dec 2026 02:54:44 +0100
+Message-ID: <20261222015515.258218-1-marex@nabladev.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_175320_325753_92EB68E5 
-X-CRM114-Status: GOOD (  30.84  )
+X-CRM114-CacheID: sfid-20261221_175524_000821_0F0EE9BE 
+X-CRM114-Status: GOOD (  26.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,280 +86,533 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-kexec_load() fails with -EINVAL on NPCM7xx because the platform does not
-provide the CPU hotplug callbacks that machine_kexec_prepare() requires
-on SMP systems. Even crash dumps (kexec -p for kdump) go through
-machine_kexec_prepare(), and a normal reboot loses the crashed kernel's
-memory state instead of letting a crash kernel save a vmcore. Add the
-CPU hotplug callbacks so kdump and kexec work on NPCM7xx.
+From: Pankaj Dev <pankaj.dev@st.com>
 
-The NPCM7xx cannot reset or power down a single core, so hand an offlined
-core back to the boot ROM instead of leaving it in a WFI loop in kernel
-text. The dying core switches to a static stack, takes the identity
-mapping, disables caches and branch prediction, flushes L1, leaves
-coherency, turns the MMU off and jumps to the reset vector in the ROM.
-The ROM then parks it as it does after a real reset, overwriting SCRPAD
-and waiting in WFE for npcm7xx_smp_boot_secondary(). The core can
-therefore be brought back online, and it no longer executes from RAM that
-a kexec'd kernel is free to overwrite.
+Add USB2 PHY driver for STM32MP25 USB2 controllers, which includes the
+USB2.0 host-only controller and USB 2.0 part of the DWC3 controller.
+Two such PHYs in total are present in STM32MP25 SoC, they both are
+slightly different, therefore they use different compatible string
+to discern them.
 
-cpu_kill() waits for the ROM to overwrite the kernel entry point left in
-SCRPAD before reporting the core dead.
-
-Map the GCR once in smp_prepare_cpus() since it is now also needed after
-init.
-
-Tested on an NPCM730 board running Linux 7.3.6:
-- CPU1 offline/online: 20 cycles before kexec and 50 cycles after kexec
-  with 0 failures (SCRPAD transitioned to the boot ROM parking address
-  0xffff0218 on each offline).
-- SMP kexec: kexec -l / kexec -e into the same 7.3.6 kernel booted with
-  both CPUs online and passed 50 subsequent CPU1 offline/online cycles.
-- kdump: kexec -p followed by a sysrq panic booted the crash kernel and
-  captured a vmcore cleanly.
-
-Reviewed-by: Tomer Maimon <tmaimon77@gmail.com>
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+Reviewed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Tested-by: Dario Binacchi <dario.binacchi@amarulasolutions.com>
+Signed-off-by: Pankaj Dev <pankaj.dev@st.com>
+Co-developed-by: Rahul Kumar <rahul.kumar05@st.com>
+Signed-off-by: Rahul Kumar <rahul.kumar05@st.com>
+Co-developed-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Signed-off-by: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Co-developed-by: Christian Bruel <christian.bruel@foss.st.com>
+Signed-off-by: Christian Bruel <christian.bruel@foss.st.com>
+Co-developed-by: Marek Vasut <marex@nabladev.com>
+Signed-off-by: Marek Vasut <marex@nabladev.com>
 ---
-Resending v4 unchanged: the original Dec 8 mail was sent before
-SPF/DKIM/DMARC records were published for wkennington.com, causing
-DMARC/SPF delivery failures to Gmail recipients.
-Link to original v4: https://lore.kernel.org/r/20261208173121.3432396-1-william@wkennington.com
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Christian Bruel <christian.bruel@foss.st.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Fabrice Gasnier <fabrice.gasnier@foss.st.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Pankaj Dev <pankaj.dev@st.com>
+Cc: Patrice Chotard <patrice.chotard@foss.st.com>
+Cc: Rahul Kumar <rahul.kumar05@st.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Rosen Penev <rosenp@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: kernel@dh-electronics.com
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+---
+V2: - Fix up Sob/Cdb lines
+    - Operate PHY as a syscon subnode
+V3: - Update copyright years
+    - Register two sets of clock, one 480 MHz PLL and one CMN
+    - Split PHY ops per PHY, since the PHY2 does not have set mode ops
+    - Fix up Sob/Cdb lines further
+V4: - Split this from series arm64: dts: phy: st: usb: Add STM32MP2 USB support
+      https://lore.kernel.org/all/20260822074816.548662-1-marex@nabladev.com/
+V5: Cache both PHY mode and submode
+V6: - Rebase on next-20261211
+    - Add RB/TB from Fabrice
+    - Add TB from Dario
+V7: - Depend on RESET_CONTROLLER
+    - Select MFD_SYSCON
+    - Add phy_lock mutex around init and exit calls, turn en_refcnt into integer
+    - Add error unwinding into init and exit calls
+    - Update bit handling in stm32_usb2phy_set_mode()
+    - Reorder probe function, register PHY last, validate match data
+    - Drop sleep ops
+V8: - Drop is_init
+    - Mask SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL
+    - Rename clk...48m to clk...480m
+    - Switch locking from guard to explicit mutex_*()
+    - Depend on HAS_IOMEM
+---
+ drivers/phy/st/Kconfig             |  13 +
+ drivers/phy/st/Makefile            |   1 +
+ drivers/phy/st/phy-stm32-usb2phy.c | 412 +++++++++++++++++++++++++++++
+ 3 files changed, 426 insertions(+)
+ create mode 100644 drivers/phy/st/phy-stm32-usb2phy.c
 
-Changes in v4:
-- Document the kdump motivation and NPCM730 test results in the commit message.
-- Pick up Tomer's Reviewed-by.
-- Link to v3: https://lore.kernel.org/r/20261128095254.358131-1-william@wkennington.com
-
-Changes in v3:
-- Park offlined secondary cores back in the boot ROM reset vector instead of a
-  WFI loop in kernel text so cores can be re-onlined and do not execute from
-  RAM across kexec.
-- Poll GCR SCRPAD in cpu_kill() until the ROM overwrites the kernel entry
-  point, and map GCR once in smp_prepare_cpus().
-- Drop Tomer's Reviewed-by due to the implementation rewrite.
-- Link to v2: https://lore.kernel.org/r/20231102101009.15104-1-william@wkennington.com
-
-Changes in v2:
-- Fix NPCM7xx/NPCN8xx typo in the commit message.
-
- arch/arm/mach-npcm/headsmp.S |  38 ++++++++++++
- arch/arm/mach-npcm/platsmp.c | 109 ++++++++++++++++++++++++++++-------
- 2 files changed, 127 insertions(+), 20 deletions(-)
-
-diff --git a/arch/arm/mach-npcm/headsmp.S b/arch/arm/mach-npcm/headsmp.S
-index 84d2b6daaf0b7..1718b70b7e1d2 100644
---- a/arch/arm/mach-npcm/headsmp.S
-+++ b/arch/arm/mach-npcm/headsmp.S
-@@ -5,6 +5,7 @@
- #include <linux/linkage.h>
- #include <linux/init.h>
- #include <asm/assembler.h>
-+#include <asm/cp15.h>
- 
- .arch armv7-a
- 
-@@ -17,3 +18,40 @@ ENTRY(npcm7xx_secondary_startup)
- 
- 	b	secondary_startup
- ENDPROC(npcm7xx_secondary_startup)
+diff --git a/drivers/phy/st/Kconfig b/drivers/phy/st/Kconfig
+index 49206185e5633..3a2b7fd2412cd 100644
+--- a/drivers/phy/st/Kconfig
++++ b/drivers/phy/st/Kconfig
+@@ -58,3 +58,16 @@ config PHY_STM32_USBPHYC
+ 	  used by an HS USB Host controller, and the second one is shared
+ 	  between an HS USB OTG controller and an HS USB Host controller,
+ 	  selected by a USB switch.
 +
-+#ifdef CONFIG_HOTPLUG_CPU
++config PHY_STM32_USB2PHY
++	tristate "STMicroelectronics STM32MP25 USB2.0 PHY Controller driver"
++	depends on ARCH_STM32 || COMPILE_TEST
++	depends on COMMON_CLK
++	depends on HAS_IOMEM
++	depends on RESET_CONTROLLER
++	select GENERIC_PHY
++	select MFD_SYSCON
++	help
++	  Enable this to support the High-Speed USB 2.0 transceivers that are
++	  part of the STMicroelectronics STM32MP25 SoCs. The PHY itself is a
++	  Synopsys FEMTO-PHY.
+diff --git a/drivers/phy/st/Makefile b/drivers/phy/st/Makefile
+index cb80e954ea9f0..4945df5ed78a8 100644
+--- a/drivers/phy/st/Makefile
++++ b/drivers/phy/st/Makefile
+@@ -5,3 +5,4 @@ obj-$(CONFIG_PHY_ST_SPEAR1340_MIPHY)	+= phy-spear1340-miphy.o
+ obj-$(CONFIG_PHY_STIH407_USB)		+= phy-stih407-usb.o
+ obj-$(CONFIG_PHY_STM32_COMBOPHY)	+= phy-stm32-combophy.o
+ obj-$(CONFIG_PHY_STM32_USBPHYC) 	+= phy-stm32-usbphyc.o
++obj-$(CONFIG_PHY_STM32_USB2PHY) 	+= phy-stm32-usb2phy.o
+diff --git a/drivers/phy/st/phy-stm32-usb2phy.c b/drivers/phy/st/phy-stm32-usb2phy.c
+new file mode 100644
+index 0000000000000..4e47d19a63d34
+--- /dev/null
++++ b/drivers/phy/st/phy-stm32-usb2phy.c
+@@ -0,0 +1,412 @@
++// SPDX-License-Identifier: GPL-2.0-only
 +/*
-+ * void npcm7xx_cpu_park(unsigned long phys_reset, unsigned long rom_addr)
++ * STMicroelectronics STM32 USB2 PHY Controller driver
++ * Currently Only supported for STM32MP25
 + *
-+ * Exit cache coherency and jump back to the boot ROM reset vector via
-+ * cpu_reset() in the identity mapping.  Must be called after
-+ * setup_mm_for_reboot() with IRQs and FIQs disabled, and must not access
-+ * memory or the stack once SCTLR.C is cleared.
++ * Copyright (C) 2022-2026 STMicroelectronics
++ * Author(s): Pankaj Dev <pankaj.dev@st.com>.
 + */
-+ENTRY(npcm7xx_cpu_park)
-+	mov	r7, r0
-+	mov	r8, r1
++#include <linux/bitfield.h>
++#include <linux/clk-provider.h>
++#include <linux/clk.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/mfd/syscon.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_platform.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
++#include <linux/regmap.h>
++#include <linux/reset.h>
++#include <linux/usb/role.h>
 +
-+	mrc	p15, 0, r0, c1, c0, 0
-+	bic	r0, r0, #(CR_I | CR_Z)
-+	bic	r0, r0, #(CR_C | CR_A)
-+	mcr	p15, 0, r0, c1, c0, 0
-+	isb
++#define SYSCFG_USB2PHY2CR_USB2PHY2CMN		BIT(2)
++#define SYSCFG_USB2PHY2CR_VBUSVALID		BIT(4)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL		BIT(5)
++#define SYSCFG_USB2PHY2CR_VBUSVLDEXT		BIT(6)
 +
-+	bl	v7_flush_dcache_louis
++#define USBH_NUM_CLK				2
 +
-+	mrc	p15, 0, r0, c1, c0, 1
-+	bic	r0, r0, #(1 << 6)		@ clear ACTLR.SMP
-+	mcr	p15, 0, r0, c1, c0, 1
++struct stm32_usb2phy {
++	struct phy				*phy;
++	struct regmap				*regmap;
++	struct device				*dev;
++	struct reset_control			*rstc;
++	struct clk				*phyref;
++	struct regulator			*vdd33;
++	const struct stm32mp2_usb2phy_hw_data	*hw_data;
++	/* Synchronize en_refcnt */
++	struct mutex				phy_lock;
++	enum phy_mode				mode;
++	unsigned int				en_refcnt;
++	int					submode;
++	u32					cr_offset;
++	struct clk_hw				clkpll_hw;
++	struct clk_hw				clkcmn_hw;
++	/* Must be last */
++	struct clk_hw_onecell_data		onecell;
++};
 +
-+	mov	r0, #0
-+	mcr	p15, 0, r0, c7, c5, 0		@ ICIALLU
-+	mcr	p15, 0, r0, c7, c5, 6		@ BPIALL
-+	dsb
-+	isb
++struct stm32mp2_usb2phy_hw_data {
++	u32			phyrefsel_mask;
++	const struct phy_ops	*phy_ops;
++};
 +
-+	mov	r0, r8
-+	mov	r1, #0
-+	bx	r7
-+ENDPROC(npcm7xx_cpu_park)
-+#endif
-diff --git a/arch/arm/mach-npcm/platsmp.c b/arch/arm/mach-npcm/platsmp.c
-index 4c1fc9983746c..6055d44075acd 100644
---- a/arch/arm/mach-npcm/platsmp.c
-+++ b/arch/arm/mach-npcm/platsmp.c
-@@ -7,37 +7,35 @@
- #include <linux/delay.h>
- #include <linux/smp.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
- #include <asm/cacheflush.h>
-+#include <asm/idmap.h>
-+#include <asm/irqflags.h>
-+#include <asm/proc-fns.h>
- #include <asm/smp.h>
- #include <asm/smp_plat.h>
- #include <asm/smp_scu.h>
- 
- #define NPCM7XX_SCRPAD_REG 0x13c
- 
-+/* The boot ROM is mapped at the high vectors and holds the reset vector. */
-+#define NPCM7XX_ROM_RESET_VECTOR 0xffff0000
-+
- extern void npcm7xx_secondary_startup(void);
-+#ifdef CONFIG_HOTPLUG_CPU
-+extern void __noreturn npcm7xx_cpu_park(unsigned long phys_reset,
-+					unsigned long rom_addr);
-+#endif
-+
-+static void __iomem *gcr_base;
- 
- static int npcm7xx_smp_boot_secondary(unsigned int cpu,
- 				      struct task_struct *idle)
- {
--	struct device_node *gcr_np;
--	void __iomem *gcr_base;
--	int ret = 0;
--
--	gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
--	if (!gcr_np) {
--		pr_err("no gcr device node\n");
--		ret = -ENODEV;
--		goto out;
--	}
--	gcr_base = of_iomap(gcr_np, 0);
--	of_node_put(gcr_np);
--	if (!gcr_base) {
--		pr_err("could not iomap gcr");
--		ret = -ENOMEM;
--		goto out;
--	}
-+	if (!gcr_base)
-+		return -ENODEV;
- 
- 	/* give boot ROM kernel start address. */
- 	iowrite32(__pa_symbol(npcm7xx_secondary_startup), gcr_base +
-@@ -45,13 +43,12 @@ static int npcm7xx_smp_boot_secondary(unsigned int cpu,
- 	/* make sure the previous write is seen by all observers. */
- 	dsb_sev();
- 
--	iounmap(gcr_base);
--out:
--	return ret;
-+	return 0;
- }
- 
- static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
- {
-+	struct device_node *gcr_np;
- 	struct device_node *scu_np;
- 	void __iomem *scu_base;
- 
-@@ -70,11 +67,83 @@ static void __init npcm7xx_smp_prepare_cpus(unsigned int max_cpus)
- 	scu_enable(scu_base);
- 
- 	iounmap(scu_base);
-+
-+	gcr_np = of_find_compatible_node(NULL, NULL, "nuvoton,npcm750-gcr");
-+	if (!gcr_np) {
-+		pr_err("no gcr device node\n");
-+		return;
-+	}
-+	gcr_base = of_iomap(gcr_np, 0);
-+	of_node_put(gcr_np);
-+	if (!gcr_base)
-+		pr_err("could not iomap gcr\n");
-+}
-+
-+#ifdef CONFIG_HOTPLUG_CPU
-+/*
-+ * The dying CPU moves to this stack before it takes the identity mapping,
-+ * because its vmapped idle stack is not guaranteed to be mapped there. One
-+ * stack is enough: CPU hotplug is serialised and npcm7xx_cpu_kill() waits
-+ * for the CPU to leave the kernel.
-+ */
-+static u64 npcm7xx_cpu_die_stack[64];
-+
-+/*
-+ * The SoC cannot reset or power down a single core, so hand the core back
-+ * to the boot ROM instead. Entered through the reset vector with the MMU
-+ * and caches off, the ROM parks a secondary core the same way it does
-+ * after a real reset: it overwrites SCRPAD and waits in WFE for
-+ * npcm7xx_smp_boot_secondary(). The core no longer executes from RAM.
-+ */
-+static void __noreturn npcm7xx_cpu_reset(void)
++static int stm32_usb2phy_enable(struct stm32_usb2phy *phy_dev)
 +{
-+	unsigned long phys_reset = virt_to_idmap(cpu_reset);
++	const struct stm32mp2_usb2phy_hw_data *phy_data = phy_dev->hw_data;
++	unsigned int refsel;
++	unsigned long rate;
++	int ret;
 +
-+	setup_mm_for_reboot();
-+	npcm7xx_cpu_park(phys_reset, NPCM7XX_ROM_RESET_VECTOR);
-+}
++	mutex_lock(&phy_dev->phy_lock);
 +
-+static void npcm7xx_cpu_die(unsigned int cpu)
-+{
-+	u64 *stack = npcm7xx_cpu_die_stack +
-+		     ARRAY_SIZE(npcm7xx_cpu_die_stack);
-+
-+	local_fiq_disable();
-+
-+	asm volatile("mov\tsp, %0\n\t"
-+		     "mov\tfp, #0\n\t"
-+		     "bx\t%1"
-+		     :
-+		     : "r" (stack), "r" (npcm7xx_cpu_reset)
-+		     : "memory");
-+
-+	unreachable();
-+}
-+
-+static int npcm7xx_cpu_kill(unsigned int cpu)
-+{
-+	u32 val;
-+
-+	if (!gcr_base)
++	/* Check if a phy is already init or clkpll in use */
++	phy_dev->en_refcnt++;
++	if (phy_dev->en_refcnt > 1) {
++		mutex_unlock(&phy_dev->phy_lock);
 +		return 0;
++	}
 +
-+	/*
-+	 * The boot ROM overwrites the kernel entry point left in SCRPAD once
-+	 * the core is parked, so wait for that before declaring it dead.
-+	 */
-+	return !readl_poll_timeout(gcr_base + NPCM7XX_SCRPAD_REG, val,
-+				   val != __pa_symbol(npcm7xx_secondary_startup),
-+				   100, 100 * USEC_PER_MSEC);
- }
-+#endif
- 
- static struct smp_operations npcm7xx_smp_ops __initdata = {
- 	.smp_prepare_cpus = npcm7xx_smp_prepare_cpus,
- 	.smp_boot_secondary = npcm7xx_smp_boot_secondary,
-+#ifdef CONFIG_HOTPLUG_CPU
-+	.cpu_die = npcm7xx_cpu_die,
-+	.cpu_kill = npcm7xx_cpu_kill,
-+#endif
- };
- 
- CPU_METHOD_OF_DECLARE(npcm7xx_smp, "nuvoton,npcm750-smp", &npcm7xx_smp_ops);
++	rate = clk_get_rate(phy_dev->phyref);
++	if (rate == 19200000) {
++		refsel = 0;
++	} else if (rate == 20000000) {
++		refsel = 1;
++	} else if (rate == 24000000) {
++		refsel = 2;
++	} else {
++		ret = -EINVAL;
++		goto error_refcnt;
++	}
++
++	ret = regmap_update_bits(phy_dev->regmap,
++				 phy_dev->cr_offset,
++				 phy_data->phyrefsel_mask,
++				 field_prep(phy_data->phyrefsel_mask, refsel));
++	if (ret)
++		goto error_refcnt;
++
++	ret = regulator_enable(phy_dev->vdd33);
++	if (ret)
++		goto error_refcnt;
++
++	ret = clk_prepare_enable(phy_dev->phyref);
++	if (ret)
++		goto error_regdis;
++
++	ret = reset_control_reset(phy_dev->rstc);
++	if (ret)
++		goto error_clkdis;
++
++	mutex_unlock(&phy_dev->phy_lock);
++
++	return 0;
++
++error_clkdis:
++	clk_disable_unprepare(phy_dev->phyref);
++error_regdis:
++	regulator_disable(phy_dev->vdd33);
++error_refcnt:
++	phy_dev->en_refcnt--;
++	mutex_unlock(&phy_dev->phy_lock);
++
++	return ret;
++}
++
++static int stm32_usb2phy_disable(struct stm32_usb2phy *phy_dev)
++{
++	int ret;
++
++	mutex_lock(&phy_dev->phy_lock);
++
++	/* Enable count underflow */
++	if (!phy_dev->en_refcnt) {
++		mutex_unlock(&phy_dev->phy_lock);
++		return -EINVAL;
++	}
++
++	/* Check if a phy is still init or clkpll in use */
++	phy_dev->en_refcnt--;
++	if (phy_dev->en_refcnt) {
++		mutex_unlock(&phy_dev->phy_lock);
++		return 0;
++	}
++
++	ret = reset_control_assert(phy_dev->rstc);
++	if (ret)
++		goto error_refcnt;
++
++	clk_disable_unprepare(phy_dev->phyref);
++
++	ret = regulator_disable(phy_dev->vdd33);
++	if (ret)
++		goto error_reg;
++
++	mutex_unlock(&phy_dev->phy_lock);
++
++	return 0;
++
++error_reg:
++	clk_prepare_enable(phy_dev->phyref);
++	reset_control_deassert(phy_dev->rstc);
++error_refcnt:
++	phy_dev->en_refcnt++;
++	mutex_unlock(&phy_dev->phy_lock);
++
++	return ret;
++}
++
++static int stm32_usb2phy_set_mode(struct phy *phy, enum phy_mode mode, int submode)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	u32 mask = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		   SYSCFG_USB2PHY2CR_VBUSVALID |
++		   SYSCFG_USB2PHY2CR_VBUSVLDEXT |
++		   SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL;
++	u32 val;
++	int ret;
++
++	if (mode == PHY_MODE_USB_HOST) {
++		val = SYSCFG_USB2PHY2CR_VBUSVALID;
++	} else if (mode == PHY_MODE_USB_DEVICE) {
++		val = SYSCFG_USB2PHY2CR_USB2PHY2CMN |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXTSEL |
++		      SYSCFG_USB2PHY2CR_VBUSVLDEXT;
++	} else {
++		return -EINVAL;
++	}
++
++	ret = regmap_update_bits(phy_dev->regmap, phy_dev->cr_offset, mask, val);
++	if (ret)
++		return ret;
++
++	phy_dev->mode = mode;
++	phy_dev->submode = submode;
++
++	return 0;
++}
++
++static int stm32_usb2phy1_init(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++
++	return stm32_usb2phy_enable(phy_dev);
++}
++
++static int stm32_usb2phy2_init(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++	int ret;
++
++	ret = stm32_usb2phy_enable(phy_dev);
++	if (ret)
++		return ret;
++
++	if (phy_dev->mode != PHY_MODE_INVALID) {
++		ret = stm32_usb2phy_set_mode(phy, phy_dev->mode, phy_dev->submode);
++		if (ret) {
++			stm32_usb2phy_disable(phy_dev);
++			return ret;
++		}
++	}
++
++	return 0;
++}
++
++static int stm32_usb2phy_exit(struct phy *phy)
++{
++	struct stm32_usb2phy *phy_dev = phy_get_drvdata(phy);
++
++	return stm32_usb2phy_disable(phy_dev);
++}
++
++static const struct phy_ops stm32_usb2phy1_data = {
++	.init = stm32_usb2phy1_init,
++	.exit = stm32_usb2phy_exit,
++	.owner = THIS_MODULE,
++};
++
++static const struct phy_ops stm32_usb2phy2_data = {
++	.init = stm32_usb2phy2_init,
++	.exit = stm32_usb2phy_exit,
++	.set_mode = stm32_usb2phy_set_mode,
++	.owner = THIS_MODULE,
++};
++
++static int stm32_usb2phy_clkpll_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	return stm32_usb2phy_enable(phy_dev);
++}
++
++static void stm32_usb2phy_clkpll_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkpll_hw);
++
++	stm32_usb2phy_disable(phy_dev);
++}
++
++static unsigned long stm32_usb2phy_clkpll_recalc_rate(struct clk_hw *hw,
++						      unsigned long parent_rate)
++{
++	return 480000000;
++}
++
++static const struct clk_ops stm32_usb2phy_clkpll_ops = {
++	.prepare = stm32_usb2phy_clkpll_prepare,
++	.unprepare = stm32_usb2phy_clkpll_unprepare,
++	.recalc_rate = stm32_usb2phy_clkpll_recalc_rate,
++};
++
++static int stm32_usb2phy_clkcmn_prepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	return regmap_clear_bits(phy_dev->regmap, phy_dev->cr_offset,
++				 SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static void stm32_usb2phy_clkcmn_unprepare(struct clk_hw *hw)
++{
++	struct stm32_usb2phy *phy_dev = container_of(hw, struct stm32_usb2phy,
++						     clkcmn_hw);
++
++	regmap_set_bits(phy_dev->regmap, phy_dev->cr_offset,
++			SYSCFG_USB2PHY2CR_USB2PHY2CMN);
++}
++
++static const struct clk_ops stm32_usb2phy_clkcmn_ops = {
++	.prepare = stm32_usb2phy_clkcmn_prepare,
++	.unprepare = stm32_usb2phy_clkcmn_unprepare,
++};
++
++static int stm32_usb2phy_probe(struct platform_device *pdev)
++{
++	struct phy_provider *phy_provider;
++	struct device *dev = &pdev->dev;
++	struct stm32_usb2phy *phy_dev;
++	char *pllname, *cmnname;
++	const __be32 *offset;
++	struct phy *phy;
++	int ret;
++
++	if (!dev->of_node)
++		return -EINVAL;
++
++	phy_dev = devm_kzalloc(dev, struct_size(phy_dev, onecell.hws, USBH_NUM_CLK), GFP_KERNEL);
++	if (!phy_dev)
++		return -ENOMEM;
++
++	phy_dev->dev = dev;
++	phy_dev->submode = USB_ROLE_NONE;
++	phy_dev->hw_data = device_get_match_data(dev);
++	if (!phy_dev->hw_data)
++		return -EINVAL;
++
++	dev_set_drvdata(dev, phy_dev);
++	mutex_init(&phy_dev->phy_lock);
++
++	phy_dev->rstc = devm_reset_control_get(dev, NULL);
++	if (IS_ERR(phy_dev->rstc))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->rstc), "Failed to get USB2PHY reset\n");
++
++	phy_dev->phyref = devm_clk_get(dev, NULL);
++	if (IS_ERR(phy_dev->phyref))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->phyref), "Failed to get phyref clk\n");
++
++	phy_dev->vdd33 = devm_regulator_get(dev, "vdd33");
++	if (IS_ERR(phy_dev->vdd33))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->vdd33), "Failed to get vdd3v3 supply\n");
++
++	phy_dev->regmap = syscon_node_to_regmap(dev->of_node->parent);
++	if (IS_ERR(phy_dev->regmap))
++		return dev_err_probe(dev, PTR_ERR(phy_dev->regmap), "Failed to get regmap\n");
++
++	offset = of_get_address(dev->of_node, 0, NULL, NULL);
++	if (!offset)
++		return dev_err_probe(dev, -EINVAL, "Failed to get regmap offset\n");
++
++	phy_dev->cr_offset = be32_to_cpu(*offset);
++
++	phy = devm_phy_create(dev, NULL, phy_dev->hw_data->phy_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "Failed to create PHY\n");
++
++	phy_dev->phy = phy;
++	phy_set_drvdata(phy, phy_dev);
++
++	pllname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_480m",
++				 of_node_full_name(dev->of_node));
++	if (!pllname)
++		return -ENOMEM;
++
++	cmnname = devm_kasprintf(dev, GFP_KERNEL, "clk_%s_cmn",
++				 of_node_full_name(dev->of_node));
++	if (!cmnname)
++		return -ENOMEM;
++
++	phy_dev->onecell.num = USBH_NUM_CLK;
++	phy_dev->onecell.hws[0] = &phy_dev->clkpll_hw;
++	phy_dev->onecell.hws[1] = &phy_dev->clkcmn_hw;
++
++	phy_dev->clkpll_hw.init = CLK_HW_INIT_NO_PARENT(pllname, &stm32_usb2phy_clkpll_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkpll_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register PLL clock\n");
++
++	phy_dev->clkcmn_hw.init = CLK_HW_INIT_HW(cmnname, &phy_dev->clkpll_hw,
++						 &stm32_usb2phy_clkcmn_ops, 0);
++	ret = devm_clk_hw_register(phy_dev->dev, &phy_dev->clkcmn_hw);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to register CMN clock\n");
++
++	ret = devm_of_clk_add_hw_provider(phy_dev->dev, of_clk_hw_onecell_get, &phy_dev->onecell);
++	if (ret)
++		return dev_err_probe(phy_dev->dev, ret, "Failed to add clock provider\n");
++
++	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++	if (IS_ERR(phy_provider))
++		return PTR_ERR(phy_provider);
++
++	return 0;
++}
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 Host controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy1_hwdata = {
++	.phyrefsel_mask = GENMASK(6, 4),
++	.phy_ops = &stm32_usb2phy1_data,
++};
++
++/* STM32MP25xx USB 2.0 PHY attached to USB 2.0 part of DWC3 controller */
++static const struct stm32mp2_usb2phy_hw_data stm32mp25_usb2phy2_hwdata = {
++	.phyrefsel_mask = GENMASK(14, 12),
++	.phy_ops = &stm32_usb2phy2_data,
++};
++
++static const struct of_device_id stm32_usb2phy_of_match[] = {
++	{ .compatible = "st,stm32mp25-usb2phy1", .data = &stm32mp25_usb2phy1_hwdata },
++	{ .compatible = "st,stm32mp25-usb2phy2", .data = &stm32mp25_usb2phy2_hwdata },
++	{ /* sentinel */ },
++};
++MODULE_DEVICE_TABLE(of, stm32_usb2phy_of_match);
++
++static struct platform_driver stm32_usb2phy_driver = {
++	.probe = stm32_usb2phy_probe,
++	.driver = {
++		.name = "stm32-usb2phy",
++		.of_match_table = stm32_usb2phy_of_match,
++	}
++};
++
++module_platform_driver(stm32_usb2phy_driver);
++
++MODULE_AUTHOR("Pankaj Dev <pankaj.dev@st.com>");
++MODULE_DESCRIPTION("STMicroelectronics Generic USB2PHY driver for stm32");
++MODULE_LICENSE("GPL");
+-- 
+2.53.0
+
 
