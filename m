@@ -2,86 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 012C8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7E39606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tG3ZXPf4;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=jdNf28zT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ui4fHEnU;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Q5+c09Mv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=a0gxND4NbPNMVOq9peGmt33OYj4Z1C+2mA74UYaZrDw=; b=tG3ZXPf40d0lsh
-	UU6J9OAuYJfuIuCZUjgDBn8pDerOq69W+E9+/BMwFcqU4lFbuHgBmqqG9+SjFRKIqbaDKoqutmTDc
-	LZQisTlW7UwxSExj01WI3QFLJhzgBY+k4lvn8EixuP1D3eh0NljZcbt8P0IW69uMx0kwS9JTkFoK2
-	C0TgDFdm6iyT8StJiTOzwhV7vQSTRekV2ZQ3SDAqJgFSJJukHJ3KoRYmCOjs3FuQcEupZqeMT5PQA
-	m0E0ctZr/ISSJXcCLScXRdWC5iJ5ivJ1kD5uPe7zIrz5cPpSziWAXK1DbYvh8T+34uyw+WEPCpG++
-	rBFa7qVgZaa73XKrpMrg==;
+	List-Owner; bh=IrnFRrpgzI0GfIRotnKdEL1UO1458JZebx7CRy9Mprs=; b=ui4fHEnUZjbCz5
+	zwn2L+xUFJV/lNdHCjHVRZAAvbLBRORB+qfXT8jtzac0rZtM3iov5lKIawqgb8CJua56ICr6r3Zbp
+	dM8IcsreA8QNGznIfiCi59fdwLxB80cDA7tYpBsQyW7n6zgcrC9ENMqE+qzdY4juiVOpW/6KSAifG
+	hChdhwLKNhnQUTCZguivKQcvmcYhpBU2Qt//Uv4yuLg26XXskN+uhGmKO2L5KN6r6uSk7m8mP3nrK
+	siP/ZSoV60CAKTEv9XCv2W4gBIoiaxqFM3N1x4kbPhFZIxWkrzDtdXryu1vLRnpQiWEuPdsy2+zsh
+	0LgGfoQ0NoN8K5oT6/yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg68p-0000000BR1g-3pAl;
-	Tue, 22 Dec 2026 20:07:23 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xg68x-0000000BR93-1nj8;
+	Tue, 22 Dec 2026 20:07:31 +0000
+Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg68D-0000000BQYJ-3U7K
+	id 1xg68E-0000000BQZN-3Fmd
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 20:06:47 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4eff3b8cf92so675268f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 12:06:45 -0800 (PST)
+	Tue, 22 Dec 2026 20:06:48 +0000
+Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4eff2ca98bdso723382f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 12:06:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797970004; x=1798574804; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797970005; x=1798574805; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=a0gxND4NbPNMVOq9peGmt33OYj4Z1C+2mA74UYaZrDw=;
-        b=jdNf28zTXsxl6TNyhCmAuyGLUarIiqiXF5GDb6sV6XZPcwbIlHNdl8sDdA0HnheT8P
-         hNMoChFpjcB1elSdipsKsG3pAbqSKJFGoL3l5v6bdul4IUgPHEyHbmlOMTfCiUb94Cai
-         WnwluZToAKN80imxKPvtitWy/mD8HG9Csd5PSB8zYn6z8oXfN4AXGSQZW9vR8I4OUv8S
-         bcuPxB38lMSCZvrO94OoYLQJ4iNEDu6hvhmw5uuvYDPbou51Kw62fLlAHsRPq4QXoyLh
-         eAhfy4LZg8fytn9tuC/hgr0rza+HYPnZEp1K3M3MRBIwAtAXFzG7Y/AOsO1J+MYvpTNu
-         hnkw==
+        bh=IrnFRrpgzI0GfIRotnKdEL1UO1458JZebx7CRy9Mprs=;
+        b=Q5+c09MvpPs/S6NyhAhVaJ1fBdkLWkpHwp9hsKtK4tunPUhdJt/O4tKV55GwW44CVu
+         5WT/kjPQuKI/npkv6nsGo533/C8zr7XlmD0NAjhZpU7EU/0NolUwjsUcTDuLwx5BsS6L
+         NOm+AwRaoi/ARIxxn94hYD5jeYaC8wCVnOsg2g4Sp4VYvtsJoBbQcsTpV7+HVomqE7IG
+         G8M49rbxMeIFJQBm6lC23Lm4jvkp/NmLaBSLc1w+GQ7EG3tB4t6iAx8x8/wAaEXElRk0
+         omXp/gbADO8g6FmGJxSukddysTsF8OsTS9ocF9bFcJQVrFlv7kwq2lzIrEenVtDT3J40
+         4teQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970004; x=1798574804;
+        d=1e100.net; s=20260707; t=1797970005; x=1798574805;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=a0gxND4NbPNMVOq9peGmt33OYj4Z1C+2mA74UYaZrDw=;
-        b=GrJVbOdGOSirVdIKUDMhTQTOupDc38PZ7G6j1+C8o9FB5YuJqoM9vGwi9hJZPFcZOE
-         mFv+7KyD12EFlza0GhGArcAHFZBwA7shic4IAxV4vUDWiuc2wse4If7+cuf7i80pLKDd
-         zqAjXRCt5frjgLOv+qZlEdPnN8mnWfOx5PTxL/WPf0mEbFjvYku+HCsMGLXaH/tp1GRf
-         sLRvICL+UJUA5Loa6gAp7o9M+xFcjddIcRjf7YoKph8vpf55sJYoiiJ+X2lJjZ/T2Zz+
-         erslTYgWBlCqLYXFXs9sQucI2c/FDo7gb7rSR9n9ahQfluavASVDWDyVNO/81IPAnPJB
-         qVBQ==
-X-Forwarded-Encrypted: i=1; AL+hErEJjGoDLeBNlAE7RIm24/TA31KsfW/HaZNl+88QizXFwiHmbiknOhzzwmT8iA/Mg0aFp+ZeuXdMFSvWMRsoVPjg@lists.infradead.org
-X-Gm-Message-State: AB4q+uGUxD4UtAmvDVBLTA1zv0oF3JCjGabMJJ+ZJ26XsauHfLPXfer7
-	XNYXrY+EhxCoQspocco1cwlezMUoGAoOJay4gkkoubiUMCvH08dcpmwA5hXa9mO7WKc=
-X-Gm-Gg: AZFdTZcZFgBiu9iloqJSAw9v1C0zWDudgS+s4DwmuJN9fnmQQ37GdqBdnQksClk3QJ8
-	TA6dInydllXPVul2ahAtmycgs4B0QFvAGX8hIHU3JdOGGMVufX3FUlD82lM045BikvGU3nYDkq/
-	u8lcxW9MMU3Nkv8vaNCVM5zQW4kpxRno7uA23J3jaBkZgpWTm1ajdt/8SeeRlHHbBCZ4kdadUkk
-	SgPmMz0coTIn0YGojb8sN4NZUFlJ3VHZsCr8PVq4BYVxoVXK2POIflJNW2N7RmgNch7H+PYNyAS
-	PdeKQav9PgtkVcAiOa+LymZatb7N66GGyOzYmR2sjds/t4Yr9BNU3JhrmhnmQh2RhxZw5IcuSN3
-	bLiMAE5JBExw6DyD38QEWHahASXnbW42Gp24JoehJoQHveQrzmRlOLKt8KKpBliPmVs0tmdtczs
-	GIB+/zyxjFwSsjSXBE85XgP1WOz3E4xWBOTfoLCKQgb76MGCgzNDjynA9yKVmDGl8WG19CQK1su
-	QbMoMfJbOC2EQ8XxeN+Elfzgv67ddlGwTzT/oSZSF9/V9+M8c3Gdt+9Y2XeP+pqEz8aoxldmxJO
-	PdxrQnynOtJZeGAKINzTd/FlJLBSrlfQWoQn3ep24G8gALfWHhvrlOrSe1LXYqlHfebaR5hJ3A=
+        bh=IrnFRrpgzI0GfIRotnKdEL1UO1458JZebx7CRy9Mprs=;
+        b=YyK2/AOpioI7l5vfjD6YeqfPIUSxT7RxPjU1BmR6mxHSVt/P3rVSrNRXsR0PIArQyY
+         HJOMntvSNH6o9aZZkXz/s/06j5wIrICTmwGvpAAa8sFD1HGxpMFEqqw7uqC9i6Dk1M99
+         c5pDxuj1yovSvGkiXma0bIAtxU4XTXwsMyOrAwm9g/3Jg6RXFWjRewljVILeCT6n5EES
+         fC9i4fJDcZ+AL0nrEonSbLmw8nMddSJZNGK9U22tW8XksspeqjdHW+gC/IltGfz/8AWe
+         ZFz0VAVzGhawuANjD45FQtoMxMMKqffcjKNLfRpHJpTfJpru9igvFIH2IDcleXZ2Oqb8
+         lHLg==
+X-Forwarded-Encrypted: i=1; AL+hErF5f/+31yBNpwTeew3d+Bfnprf5kujIREk4rQXI1bdU3X7rfAFj71SeA9zQxekmwSA2yfp5qkId2+x1AS2XqqPo@lists.infradead.org
+X-Gm-Message-State: AB4q+uFl4JJpnqAG9rPfrGqW/agaqSj3jPS2TY0FertWmh2Y8O02Obw1
+	mCBqz8igZQGml+VOxefl3VLKNOToDA8QAKhMMuXbKfSdachhPVWoKt4glZ+/rfUQMfI=
+X-Gm-Gg: AZFdTZerSmouoONOHR/CJWKqM7YkLAWnVSX4/yOoGjW8D1fzOmRMdzuELsePEndqe3U
+	P6lI9IawKjZHVLMlfZ8T+7Od/Bw1jpnRgaE71ss0fpJkrFaGji/f9R1CzDoLQGISWLUVnipkb2Y
+	11//Knb1bhu0jib+3UhBzJg39tEhNbqpKXN7SMrxFw8f7kQ6dXIZcU0HcAlzD0aVtbJ8dRp6oaa
+	MaaX2kxQ4yNyoO8AT2SSRhlZXNMo04Jgx/qDFMEpFgSfVVXzaYlI/tgreLiJOpsn00iBrOYZhsA
+	zBvH7Eabx3E6NcVIiuXnctDlCLSnz/2qV9OetfVawPJisBmCSkI09wAROeaLceRsu5IeJkPB54z
+	9GnlSIvNGh1NHUZunoXMymV9dQIDy7GWOv7HCl3ZcoZmXZ37M706PjPcV6WgDZ74+TtC9z81XXO
+	5IBesLvkvkTba7aCRwjB7fOQ6dkQcSTOBXe9WE6beUVL+MXMHBEwBHfJfXYvpSE7Xp2WwTXHaAU
+	5wyQ5C4+iHtZJsJPGbyZfoyS8sWsa306ZidV03s2EFmqbdzq+kXKHXKaSUOEtGDfZWzT+V4e/SB
+	nJMqNT3gXmS6XkZ1Ad4DcsSTaDJD7jWYP6WvgZuN6WxOpWEbUyo0lzXNbYQsP1FO6HjYCZ93Mw=
 	=
-X-Received: by 2002:a05:6000:45ca:b0:4ef:d1ec:db47 with SMTP id ffacd0b85a97d-4effbcbfc25mr4477939f8f.13.1797970003894;
-        Tue, 22 Dec 2026 12:06:43 -0800 (PST)
+X-Received: by 2002:a05:6000:d83:b0:4ef:d9c8:f795 with SMTP id ffacd0b85a97d-4f00def0ceemr5010914f8f.33.1797970004732;
+        Tue, 22 Dec 2026 12:06:44 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.43
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:06:43 -0800 (PST)
+        Tue, 22 Dec 2026 12:06:44 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Tue, 22 Dec 2026 21:04:50 +0100
-Subject: [PATCH 6/8] drm/meson: serialize component unbind with shutdown
+Date: Tue, 22 Dec 2026 21:04:51 +0100
+Subject: [PATCH 7/8] drm/meson: serialize commit programming with IRQ
+ removal
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-meson-flip-fixes-v1-6-888a015f0f3c@baylibre.com>
+Message-Id: <20261222-meson-flip-fixes-v1-7-888a015f0f3c@baylibre.com>
 References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -97,16 +98,16 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=2479;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=11677;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=QvEqtY3Sn+7CHwtzWSvGMCf706bmPZSKOGzUgKajNNc=;
- b=8WuB0sUawEffRu8Nlaj4CWBGv+jRrCxSbWK3UKEk9VTLW29DIpbHo3sY/4qtlI2qkRtRHXrxW
- grxwb6PQVX8DhcYIydi8rtA26RKfsv+nXzm2vtbs2C+nK4znvZRXLjz
+ bh=ojfFtCReaMWwE01I9taQUH1fGTSUqyhk6rt9c9bs1mI=;
+ b=4OaviE6Or6XL+E6w0XcVQktKyLBXABQE+bfvC2JYc6Qhr/xlIMByapZ5KTw7TdisP5kXzYqtc
+ 9nRpjAV2K6OB5x95w7L9esH5PZ6h6IWwiczOXt7YTOQMYkdtUOvKnfq
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_120645_978755_41FDA4FD 
-X-CRM114-Status: GOOD (  12.41  )
+X-CRM114-CacheID: sfid-20261222_120646_950967_C548FFAF 
+X-CRM114-Status: GOOD (  22.02  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,82 +127,338 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Platform shutdown can read drvdata just before component unbind
-drops the DRM device and releases priv. The modeset locks in
-drm_atomic_helper_shutdown() cannot protect the earlier lookup.
+An input fence can delay a commit past unbind. If atomic shutdown
+fails, the commit can then program the VPU after the IRQ is gone.
 
-Hold the same mutex across the lookup and shutdown, and clear
-drvdata under that mutex before unbind drops the DRM device.
-Set drvdata only after drm_dev_register() succeeds.
+Serialize the commit tail with IRQ removal. Reject new commits with
+-ENODEV and complete delayed ones without touching the hardware.
 
-Fixes: fa0c16caf3d7 ("drm: meson_drv add shutdown function")
+Drain and free the IRQ on shutdown as well as unbind. If scanout is
+still active, stop it before completing the pending flip. Use a devm
+action to cover the direct probe path without components too.
+
+Share the postblend shutdown code with the CRTC disable path. G12A
+still skips the VPP_MISC write, so it can use the same disable hook.
+Use the same helper to send the CRTC state event on disable and when
+a delayed commit finds the IRQ gone.
+
+Fixes: bbbe775ec5b5 ("drm: Add support for Amlogic Meson Graphic Controller")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_drv.c | 23 +++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ drivers/gpu/drm/meson/meson_crtc.c | 131 ++++++++++++++++++++++++++++---------
+ drivers/gpu/drm/meson/meson_crtc.h |   5 ++
+ drivers/gpu/drm/meson/meson_drv.c  |  46 +++++++------
+ 3 files changed, 126 insertions(+), 56 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-index 910dc3b5be46..dbf5c75b5168 100644
---- a/drivers/gpu/drm/meson/meson_drv.c
-+++ b/drivers/gpu/drm/meson/meson_drv.c
-@@ -461,12 +461,11 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
- 
- 	drm_kms_helper_poll_init(drm);
- 
--	platform_set_drvdata(pdev, priv);
--
- 	ret = drm_dev_register(drm, 0);
- 	if (ret)
- 		goto uninstall_irq;
- 
-+	platform_set_drvdata(pdev, priv);
- 	drm_client_setup(drm, NULL);
- 
- 	return 0;
-@@ -505,15 +504,21 @@ static int meson_drv_bind(struct device *dev)
- 	return meson_drv_bind_master(dev, true);
+diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
+index 6cd0b9eed6c8..6f2d93332273 100644
+--- a/drivers/gpu/drm/meson/meson_crtc.c
++++ b/drivers/gpu/drm/meson/meson_crtc.c
+@@ -37,12 +37,16 @@
+ struct meson_crtc {
+ 	struct drm_crtc base;
+ 	struct drm_pending_vblank_event *event;
++	/* Serialize commit programming with IRQ removal. */
++	struct mutex hw_lock;
+ 	struct meson_drm *priv;
+ 	void (*enable_osd1)(struct meson_drm *priv);
+ 	void (*enable_vd1)(struct meson_drm *priv);
+ 	void (*enable_osd1_afbc)(struct meson_drm *priv);
+ 	void (*disable_osd1_afbc)(struct meson_drm *priv);
+ 	unsigned int viu_offset;
++	bool hw_active;
++	bool irq_removed;
+ 	bool vsync_forced;
+ 	bool vsync_disabled;
+ };
+@@ -225,6 +229,54 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
+ 			    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
  }
  
-+/* Serialize shutdown with component unbind until drvdata is cleared. */
-+static DEFINE_MUTEX(meson_shutdown_lock);
++static void meson_crtc_send_state_event(struct drm_crtc_state *state)
++{
++	struct drm_crtc *crtc = state->crtc;
++
++	spin_lock_irq(&crtc->dev->event_lock);
++	if (state->event) {
++		drm_crtc_send_vblank_event(crtc, state->event);
++		state->event = NULL;
++	}
++	spin_unlock_irq(&crtc->dev->event_lock);
++}
++
++void meson_crtc_commit_tail(struct drm_atomic_commit *state)
++{
++	struct drm_device *dev = state->dev;
++	struct drm_crtc_state *new;
++	struct drm_crtc *crtc;
++	int i;
++
++	/* Meson has one CRTC. A fence can delay this commit past removal. */
++	for_each_new_crtc_in_state(state, crtc, new, i) {
++		struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
++
++		mutex_lock(&meson_crtc->hw_lock);
++		if (meson_crtc->irq_removed) {
++			meson_crtc_send_state_event(new);
++		} else {
++			drm_atomic_helper_commit_modeset_disables(dev, state);
++			drm_atomic_helper_commit_modeset_enables(dev, state);
++			drm_atomic_helper_commit_planes(dev, state,
++							DRM_PLANE_COMMIT_ACTIVE_ONLY |
++							DRM_PLANE_COMMIT_NO_DISABLE_AFTER_MODESET);
++			meson_crtc->hw_active = new->active;
++		}
++		mutex_unlock(&meson_crtc->hw_lock);
++	}
++
++	drm_atomic_helper_fake_vblank(state);
++	drm_atomic_helper_commit_hw_done(state);
++	drm_atomic_helper_wait_for_flip_done(dev, state);
++	drm_atomic_helper_cleanup_planes(dev, state);
++}
++
++bool meson_crtc_is_removed(struct drm_crtc *crtc)
++{
++	return READ_ONCE(to_meson_crtc(crtc)->irq_removed);
++}
++
+ static void meson_crtc_send_pending_event(struct drm_crtc *crtc)
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+@@ -296,29 +348,52 @@ static void meson_crtc_stop_vsync(struct drm_crtc *crtc)
+ 	}
+ }
+ 
+-static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+-					   struct drm_atomic_commit *state)
++static void meson_crtc_disable_postblend(struct meson_drm *priv)
+ {
+-	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+-	struct meson_drm *priv = meson_crtc->priv;
+-	unsigned long flags;
+-
+-	DRM_DEBUG_DRIVER("\n");
+-
+-	meson_crtc_stop_vsync(crtc);
+-	meson_crtc_reset_planes(crtc, state);
+-
+-	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_crtc_send_pending_event(crtc);
+-	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
++	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
++		return;
+ 
+-	if (crtc->state->event && !crtc->state->active) {
+-		spin_lock_irq(&crtc->dev->event_lock);
+-		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+-		spin_unlock_irq(&crtc->dev->event_lock);
++	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
++			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
++			    priv->io_base + _REG(VPP_MISC));
++}
+ 
+-		crtc->state->event = NULL;
++void meson_crtc_free_irq(void *data)
++{
++	struct meson_drm *priv = data;
++	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
++	void __iomem *vd = priv->io_base + meson_crtc->viu_offset;
++
++	mutex_lock(&meson_crtc->hw_lock);
++	WRITE_ONCE(meson_crtc->irq_removed, true);
++	if (meson_crtc->hw_active)
++		meson_crtc_stop_vsync(priv->crtc);
++	free_irq(priv->vsync_irq, priv->drm);
++
++	/* Atomic shutdown may have failed before disabling the planes. */
++	if (meson_crtc->hw_active) {
++		meson_venc_init(priv);
++		if (priv->afbcd.ops) {
++			priv->afbcd.ops->reset(priv);
++			priv->afbcd.ops->disable(priv);
++		}
++		priv->viu.osd[0].enabled = false;
++		meson_crtc_flush_osd(priv, 0);
++		if (priv->osd2_plane) {
++			priv->viu.osd[1].enabled = false;
++			meson_crtc_flush_osd(priv, 1);
++		}
++		writel_relaxed(0, priv->io_base + _REG(AFBC_ENABLE));
++		writel_relaxed(0, vd + _REG(VD1_IF0_GEN_REG));
++		writel_relaxed(0, vd + _REG(VD2_IF0_GEN_REG));
++		meson_crtc_disable_postblend(priv);
++		readl(vd + _REG(VD2_IF0_GEN_REG));
+ 	}
++
++	spin_lock_irq(&priv->drm->event_lock);
++	meson_crtc_send_pending_event(priv->crtc);
++	spin_unlock_irq(&priv->drm->event_lock);
++	mutex_unlock(&meson_crtc->hw_lock);
+ }
+ 
+ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+@@ -335,20 +410,12 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 
+-	/* Disable VPP Postblend */
+-	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+-			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
+-			    priv->io_base + _REG(VPP_MISC));
++	meson_crtc_disable_postblend(priv);
+ 	meson_crtc_send_pending_event(crtc);
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+-	if (crtc->state->event && !crtc->state->active) {
+-		spin_lock_irq(&crtc->dev->event_lock);
+-		drm_crtc_send_vblank_event(crtc, crtc->state->event);
+-		spin_unlock_irq(&crtc->dev->event_lock);
+-
+-		crtc->state->event = NULL;
+-	}
++	if (!crtc->state->active)
++		meson_crtc_send_state_event(crtc->state);
+ }
+ 
+ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
+@@ -394,7 +461,7 @@ static const struct drm_crtc_helper_funcs meson_crtc_helper_funcs = {
+ static const struct drm_crtc_helper_funcs meson_g12a_crtc_helper_funcs = {
+ 	.atomic_flush	= meson_crtc_atomic_flush,
+ 	.atomic_enable	= meson_g12a_crtc_atomic_enable,
+-	.atomic_disable	= meson_g12a_crtc_atomic_disable,
++	.atomic_disable	= meson_crtc_atomic_disable,
+ };
+ 
+ static void meson_crtc_enable_osd1(struct meson_drm *priv)
+@@ -840,7 +907,7 @@ int meson_crtc_alloc(struct meson_drm *priv)
+ 	meson_crtc->priv = priv;
+ 	priv->crtc = &meson_crtc->base;
+ 
+-	return 0;
++	return drmm_mutex_init(priv->drm, &meson_crtc->hw_lock);
+ }
+ 
+ int meson_crtc_create(struct meson_drm *priv)
+diff --git a/drivers/gpu/drm/meson/meson_crtc.h b/drivers/gpu/drm/meson/meson_crtc.h
+index 4ae35690d446..2a8af8bab437 100644
+--- a/drivers/gpu/drm/meson/meson_crtc.h
++++ b/drivers/gpu/drm/meson/meson_crtc.h
+@@ -13,9 +13,14 @@
+ 
+ #include "meson_drv.h"
+ 
++struct drm_atomic_commit;
++
+ int meson_crtc_alloc(struct meson_drm *priv);
+ int meson_crtc_create(struct meson_drm *priv);
+ 
++void meson_crtc_commit_tail(struct drm_atomic_commit *state);
+ void meson_crtc_irq(struct meson_drm *priv);
++bool meson_crtc_is_removed(struct drm_crtc *crtc);
++void meson_crtc_free_irq(void *data);
+ 
+ #endif /* __MESON_CRTC_H */
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index dbf5c75b5168..620c47ed18bb 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -119,6 +119,9 @@ static int meson_atomic_commit(struct drm_device *dev,
+ 
+ 	/* A running CRTC has one register cache and one pending event. */
+ 	for_each_oldnew_crtc_in_state(state, crtc, old, new, i) {
++		if (meson_crtc_is_removed(crtc))
++			return -ENODEV;
++
+ 		if (!old->active || drm_atomic_crtc_needs_modeset(new) ||
+ 		    !old->commit || completion_done(&old->commit->flip_done))
+ 			continue;
+@@ -145,23 +148,8 @@ static const struct drm_mode_config_funcs meson_mode_config_funcs = {
+ 	.fb_create           = meson_fb_create,
+ };
+ 
+-static void meson_atomic_commit_tail(struct drm_atomic_commit *state)
+-{
+-	struct drm_device *dev = state->dev;
+-
+-	drm_atomic_helper_commit_modeset_disables(dev, state);
+-	drm_atomic_helper_commit_modeset_enables(dev, state);
+-	drm_atomic_helper_commit_planes(dev, state,
+-					DRM_PLANE_COMMIT_ACTIVE_ONLY |
+-					DRM_PLANE_COMMIT_NO_DISABLE_AFTER_MODESET);
+-	drm_atomic_helper_fake_vblank(state);
+-	drm_atomic_helper_commit_hw_done(state);
+-	drm_atomic_helper_wait_for_flip_done(dev, state);
+-	drm_atomic_helper_cleanup_planes(dev, state);
+-}
+-
+ static const struct drm_mode_config_helper_funcs meson_mode_config_helpers = {
+-	.atomic_commit_tail = meson_atomic_commit_tail,
++	.atomic_commit_tail = meson_crtc_commit_tail,
+ };
+ 
+ static irqreturn_t meson_irq(int irq, void *arg)
+@@ -455,6 +443,10 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 	if (ret)
+ 		goto exit_afbcd;
+ 
++	ret = devm_add_action_or_reset(dev, meson_crtc_free_irq, priv);
++	if (ret)
++		goto exit_afbcd;
++
+ 	ret = drm_mode_config_create_initial_state(drm);
+ 	if (ret)
+ 		goto uninstall_irq;
+@@ -471,7 +463,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 	return 0;
+ 
+ uninstall_irq:
+-	free_irq(priv->vsync_irq, drm);
++	devm_release_action(dev, meson_crtc_free_irq, priv);
+ exit_afbcd:
+ 	if (priv->afbcd.ops)
+ 		priv->afbcd.ops->exit(priv);
+@@ -507,6 +499,16 @@ static int meson_drv_bind(struct device *dev)
+ /* Serialize shutdown with component unbind until drvdata is cleared. */
+ static DEFINE_MUTEX(meson_shutdown_lock);
+ 
++static void meson_drv_stop(struct meson_drm *priv)
++{
++	if (meson_crtc_is_removed(priv->crtc))
++		return;
++
++	drm_kms_helper_poll_fini(priv->drm);
++	drm_atomic_helper_shutdown(priv->drm);
++	devm_release_action(priv->dev, meson_crtc_free_irq, priv);
++}
 +
  static void meson_drv_unbind(struct device *dev)
  {
  	struct meson_drm *priv = dev_get_drvdata(dev);
- 	struct drm_device *drm = priv->drm;
+@@ -514,9 +516,7 @@ static void meson_drv_unbind(struct device *dev)
  
-+	mutex_lock(&meson_shutdown_lock);
+ 	mutex_lock(&meson_shutdown_lock);
  	drm_dev_unregister(drm);
- 	drm_kms_helper_poll_fini(drm);
- 	drm_atomic_helper_shutdown(drm);
- 	free_irq(priv->vsync_irq, drm);
-+	dev_set_drvdata(dev, NULL);
-+	mutex_unlock(&meson_shutdown_lock);
+-	drm_kms_helper_poll_fini(drm);
+-	drm_atomic_helper_shutdown(drm);
+-	free_irq(priv->vsync_irq, drm);
++	meson_drv_stop(priv);
+ 	dev_set_drvdata(dev, NULL);
+ 	mutex_unlock(&meson_shutdown_lock);
  
- 	if (priv->canvas) {
- 		meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
-@@ -570,13 +575,15 @@ static int __maybe_unused meson_drv_pm_resume(struct device *dev)
+@@ -579,10 +579,8 @@ static void meson_drv_shutdown(struct platform_device *pdev)
  
- static void meson_drv_shutdown(struct platform_device *pdev)
- {
--	struct meson_drm *priv = dev_get_drvdata(&pdev->dev);
--
--	if (!priv)
--		return;
-+	struct meson_drm *priv;
- 
--	drm_kms_helper_poll_fini(priv->drm);
--	drm_atomic_helper_shutdown(priv->drm);
-+	mutex_lock(&meson_shutdown_lock);
-+	priv = platform_get_drvdata(pdev);
-+	if (priv) {
-+		drm_kms_helper_poll_fini(priv->drm);
-+		drm_atomic_helper_shutdown(priv->drm);
-+	}
-+	mutex_unlock(&meson_shutdown_lock);
+ 	mutex_lock(&meson_shutdown_lock);
+ 	priv = platform_get_drvdata(pdev);
+-	if (priv) {
+-		drm_kms_helper_poll_fini(priv->drm);
+-		drm_atomic_helper_shutdown(priv->drm);
+-	}
++	if (priv)
++		meson_drv_stop(priv);
+ 	mutex_unlock(&meson_shutdown_lock);
  }
  
- /*
 
 -- 
 2.34.1
