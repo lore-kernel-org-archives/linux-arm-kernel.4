@@ -2,51 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16233606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 636EA606A69C
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=d4Vcf/9B;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=DL6DiKnX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V1UakiHM;
+	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=QPsQ2eG+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=MhVNlooqMUbzBb7VDfdcUCsR+2OrjUUfaeoIHcR2E+I=; b=d4Vcf/9Bx9MlfH
-	lMk5qxUnPOb1cSmxHTxiDPNwkvcA2HNdPt46yhg6krEtpfLQKbRyW9CQUQ8JJVdOKYxPkEEfuasLr
-	+WR+vzww/3rnLryMqu5qD6CRfOFjMpVOdOR1/X8FuO95WjYgaUTKiDiyBN1RR0GcZhxxlhKgOhJHA
-	YzPMWE59g/Hsb2p/7Vy/9dVqWa5iOSbAWIe9r+arDmvLQKa+xGFUf3vzzI70ODEAO0z0LH6nPg1+P
-	NB++kzak5Xu4IBgFw/iudwb8dwl+53x6JWefwVAlTZHC+igkhopKPoBlYEPvwfS/FGwRd6A3wZW8k
-	JLp7v+KLgNtc1FIEJOXQ==;
+	List-Owner; bh=7E2gO2dcLm3Dv4HOAaY/NCTgjblDncyksUTyFesFuhs=; b=V1UakiHMpou1r1
+	AleTRDp4dp5K7QPmTdcMOoNq2n58E/53p8R6g9HpAlycR6EYtXxoqHWvojZcWdsgHVD7Kp0x2eHma
+	yYbNZEwe8AXix+WaWlyXY2R5g4YTzHdMqVysjzChYvOJR54JSI+EUAO9vW48lUe9E3E72r0Shm4lA
+	qAFiMNcTOYvmWFePR68PJHafXdIxEV0Y2uqIiyPYQOGdqXJqWiaZDRZv3TQ+LAC5wufPY4z5KwbcJ
+	Q+KlEF60BPBMgWHHOTF8BYmyw0lii7ybGal5CTWpO2Nieb7iMGBO100zD4PrgLFubDa8pr0IY981l
+	VT+uSZXsmmrYmaz0FDeg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfv1l-0000000A2QP-3qOX;
-	Tue, 22 Dec 2026 08:15:21 +0000
+	id 1xfv1m-0000000A2Rl-1mKU;
+	Tue, 22 Dec 2026 08:15:22 +0000
 Received: from perceval.ideasonboard.com ([213.167.242.64])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfv1W-0000000A2Dy-3p9P
+	id 1xfv1X-0000000A2EE-1776
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 08:15:08 +0000
+	Tue, 22 Dec 2026 08:15:12 +0000
 Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 79B24C49;
-	Tue, 22 Dec 2026 09:12:06 +0100 (CET)
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id CB1F6177A;
+	Tue, 22 Dec 2026 09:12:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927127;
-	bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
+	s=mail; t=1797927132;
+	bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=DL6DiKnX9DkwvKQMzpcwaZUW+r6GPT3MaO9JovpynVYDokVc08lN/s4RfDYvZ4q6F
-	 jBtngaDLQiTXOXXYo1SXu5NgoU4M7alKyBM+JovynvQUaUEOmNvokDtKAxN735zd3X
-	 Yz3inzexMK07QgYEaqD9SxgIpv2R/wJtJJ36jlqs=
+	b=QPsQ2eG+KRLiwBJ7aGNJzY5+qqWiJv8sMS1K0/YfS4WX8idtuGae7ywLC08gPA5lY
+	 mdc+TILJHbHa2Yu5qh1j8C6LM8Iy7yy7VT5zaTOjZ7v7J7E0FVGd/Em6Oje+UcZJfC
+	 dD7ar6c1HJZjCE0KKJSpaElKgmV4EYqe9IMOiFx4=
 From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:22 +0200
-Subject: [PATCH v8 05/11] drm/tidss: oldi: Use
- of_drm_get_bridge_by_endpoint()
+Date: Tue, 22 Dec 2026 10:14:25 +0200
+Subject: [PATCH v8 08/11] drm/tidss: Remove the global dispc_common_regmap
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-5-fabb678aefee@ideasonboard.com>
+Message-Id: <20261222-beagley-ai-display-v8-8-fabb678aefee@ideasonboard.com>
 References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -65,26 +64,26 @@ Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
  Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
  Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2276;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3735;
  i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=ugHAFTdHDu1KwXvGnpIgaS4OJeawKyGYhb3ye+u03BA=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF5rB2bjM7g+BvbOnFgl69rOH0MXcT831Xj+
- J/ObtV4bViJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxeQAKCRD6PaqMvJYe
- 9UeSD/4ndzfQZDfymXHr7zsTQIGBRP63HZGq2HtNyuBo8VEWltVHaxFeWg8k12ftg1WqutZdOWq
- DRjfYqOQsG2Thl4n1hYm8+2kDV4CMyCthnCI2kGNTI7nqr8jNJ27u9weH3TBk03UdHTU1h/svFw
- KP7nETIRhwolscjk96VrhPaXviTUAKkfJlvmpABpmlfjcfDb1WzVoVLYW/0jwBjmu3gM0iuYkqc
- qXs8kRZXAjYae0vomVb/oVXogTtV4kZjbupsTZreV/iP0oCVRBYEW3g58lI063rREyZmnPFQPAb
- sdGnRvbauqmVRZqqKTOqETqAJe5FhTU1N9BmCBLgIRIikSbsf4ZeO0qPPewZWUmTki6tg5LOnaT
- RH5oxa8VlOzvZM460bz+uCOtVhQRss/917zgI/WE2LY3OHSdbLPDLwdEUx2b93eWJmpwMe3NSym
- Mf1h3gKD1B1skAVf6w8I3max7JwN22pyI29TKc+P+HwaHcvSXTTb+MBvVblZJmaActBWgiiUFEb
- 63g10523Ez6opztFb++8EyrSUF5EbEtYNkn7CmpVI42obVoTlOc8dt+1ROUMIUFRvQpf6rfZM/h
- nHX7c2x44Es9c4spgLDFf9wlxvjDTEa3r+QshK4gvA6ajF5Lglvp/ZeYxpoy7nleTOzC2Y1md3F
- dcGucWRA+j3UZsA==
+ bh=CAeEUIpNmV+DzBdHFT0ji1HJI15nVBUu1dThimXNH3w=;
+ b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF6tSylTZ3o0gJdTNhnEk5MnkT1dpN3x0E93
+ w4x9pUDi/iJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
+ 9TRVD/4xF6gBILRNasmffVrhOYmhK4PdemTOa+MVfLkwI11s7ilYmQVpYWRdkaS4J5uuBwsOqhW
+ f9PghqBt9n4kVOBOdsvlqzdIQwJAu/7tYcavoGdmZ3BWoEArP/EaXRtffJ/PKxbdPpjdBoXD+l1
+ 18Vc5IwvsR6Ybhd+PPdRV4VatPZIKpkzsbNGJeSCDxh+04qPOGxlbDTVBltoEA1tGYDYO4I6h7M
+ /H/oK71KcnkQX8uPa0qbD717zzXGx5mdLN4L7GVuOXDJnSPjMRbe1F1KP+RQpHw6X2ZyS9U+BTG
+ 0kXDAE9iqf3Mz06LUDkEvG9pUciPailE3clPJRw3AOW3JAk2/FfJthwEd8OHEa2wfcKoYqIRhd6
+ qUBW0bG64skTYMvBhzU6psEanbPkOIW/NiN5KT2Yg/yvzRAhWeItngdWdc8AXTH+EcCGVKTK4a5
+ Ey19qI3lAPx7mqY9PlQXciIBtxE3OJ3vxY0xFdWt6VwfdcGihQmbDM0QDkzS57o2EvB/WpseBqB
+ IYWO9/H2ucSuhP1UAH5M8c7SYfLGgMNaxF6bxyTzY+jJaNa++BEDOpe9g+JS7vyZRay05DjK79e
+ RUNTj+XIs7g8+KNU8LoXoh9p2nFO+9+FT73uuTR0kjXllk17xemoWQSu1CPQaKPnzegsmJQp999
+ HxkJv16kazAqe+w==
 X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
  fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_001507_157303_49D8375A 
-X-CRM114-Status: GOOD (  12.75  )
+X-CRM114-CacheID: sfid-20261222_001507_517770_CFD2E3D0 
+X-CRM114-Status: GOOD (  18.92  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,70 +103,96 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-devm_drm_of_get_bridge() is deprecated in favor of
-of_drm_get_bridge_by_endpoint().
+The offsets of the DSS common registers differ between the DSS versions,
+and the driver handles this with per-version offset tables. The table is
+stored in a global dispc_common_regmap variable, and set during probe.
+This has worked so far as there has only been a single DSS instance per
+SoC.
 
-Use of_drm_get_bridge_by_endpoint() and store the next bridge in the
-bridge->next_bridge field instead of OLDI's own tidss_oldi->next_bridge.
-The DRM core puts the bridge->next_bridge reference automatically at
-remove time.
+With AM62P, we have two DSS instances, and while they are identical IPs
+and thus have identical register maps, they both write the same
+dispc_common_regmap. This doesn't cause any issues, but it is rather
+ugly to store per-device data in a global variable.
+
+Clean it up by dropping the global variable, and using the common
+register map from the device's feature data (dispc->feat->common_regs)
+instead. Accessing the registers thus requires having access to the
+dispc_device, and to keep this change small, the register access macro
+is changed to access the struct dispc_device as a local variable
+'dispc'. The only case where a local variable named so is not already
+present is tidss_configure_oldi(), so that function needs a slight
+additional change.
 
 Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
 ---
- drivers/gpu/drm/tidss/tidss_oldi.c | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/tidss/tidss_dispc.c      | 11 ++++-------
+ drivers/gpu/drm/tidss/tidss_dispc_regs.h |  8 ++++----
+ 2 files changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index 2952774f30ba..f5af745d5de8 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -25,7 +25,6 @@ struct tidss_oldi {
- 	struct device		*dev;
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc.c b/drivers/gpu/drm/tidss/tidss_dispc.c
+index 9705e25b4b6b..de218ccf918a 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc.c
++++ b/drivers/gpu/drm/tidss/tidss_dispc.c
+@@ -383,8 +383,6 @@ const struct dispc_features dispc_am62l_feats = {
+ 	.has_vp_control_dpienable = true,
+ };
  
- 	struct drm_bridge	bridge;
--	struct drm_bridge	*next_bridge;
+-static const u16 *dispc_common_regmap;
+-
+ struct dss_vp_data {
+ 	u32 *gamma_table;
+ 	bool dpi_output;
+@@ -475,16 +473,17 @@ static u32 dispc_vp_read(struct dispc_device *dispc, u32 hw_videoport, u16 reg)
+ int tidss_configure_oldi(struct tidss_device *tidss, u32 hw_videoport,
+ 			 u32 oldi_cfg)
+ {
++	struct dispc_device *dispc = tidss->dispc;
+ 	u32 count = 0;
+ 	u32 oldi_reset_bit = BIT(5 + hw_videoport);
  
- 	enum tidss_oldi_link_type link_type;
- 	const struct oldi_bus_format *bus_format;
-@@ -71,7 +70,7 @@ static int tidss_oldi_bridge_attach(struct drm_bridge *bridge,
- 		return -EINVAL;
- 	}
+-	dispc_vp_write(tidss->dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
++	dispc_vp_write(dispc, hw_videoport, DISPC_VP_DSS_OLDI_CFG, oldi_cfg);
  
--	return drm_bridge_attach(encoder, oldi->next_bridge, bridge, flags);
-+	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
- }
+-	while (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)) &&
++	while (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)) &&
+ 	       count < 10000)
+ 		count++;
  
- static int
-@@ -544,8 +543,7 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 	 * let's continue getting the OLDI sinks ahead and other OLDI
- 	 * properties.
- 	 */
--	bridge = devm_drm_of_get_bridge(tidss->dev, oldi_tx,
--					OLDI_OUTPUT_PORT, 0);
-+	bridge = of_drm_get_bridge_by_endpoint(oldi_tx, OLDI_OUTPUT_PORT, 0);
- 	if (IS_ERR(bridge)) {
- 		/*
- 		 * Either there was no OLDI sink in the devicetree, or
-@@ -563,16 +561,16 @@ static int tidss_oldi_init_one(struct tidss_device *tidss,
- 	oldi = devm_drm_bridge_alloc(tidss->dev, struct tidss_oldi, bridge,
- 				     &tidss_oldi_bridge_funcs);
- 	if (IS_ERR(oldi)) {
--		ret = PTR_ERR(oldi);
--		return ret;
-+		drm_bridge_put(bridge);
-+		return PTR_ERR(oldi);
- 	}
+-	if (!(oldi_reset_bit & dispc_read(tidss->dispc, DSS_SYSSTATUS)))
++	if (!(oldi_reset_bit & dispc_read(dispc, DSS_SYSSTATUS)))
+ 		return -ETIMEDOUT;
  
-+	oldi->bridge.next_bridge = bridge;
- 	oldi->parent_vp = parent_vp;
- 	oldi->oldi_instance = oldi_instance;
- 	oldi->companion_instance = companion_instance;
- 	oldi->link_type = link_type;
- 	oldi->dev = tidss->dev;
--	oldi->next_bridge = bridge;
+ 	return 0;
+@@ -2937,8 +2936,6 @@ int dispc_init(struct tidss_device *tidss)
  
- 	/*
- 	 * Only the primary OLDI needs to reference the io-ctrl system
+ 	dispc->num_fourccs = num_fourccs;
+ 
+-	dispc_common_regmap = dispc->feat->common_regs;
+-
+ 	r = dispc_iomap_resource(pdev, dispc->feat->common,
+ 				 &dispc->base_common);
+ 	if (r)
+diff --git a/drivers/gpu/drm/tidss/tidss_dispc_regs.h b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
+index 13ff00696c2e..d0dfc3ad326c 100644
+--- a/drivers/gpu/drm/tidss/tidss_dispc_regs.h
++++ b/drivers/gpu/drm/tidss/tidss_dispc_regs.h
+@@ -47,12 +47,12 @@ enum dispc_common_regs {
+ };
+ 
+ /*
+- * dispc_common_regmap should be defined as const u16 * and pointing
+- * to a valid dss common register map for the platform, before the
+- * macros below can be used.
++ * The offsets of the common registers differ between the DSS versions. The
++ * macros below look up the offset from the common register map, and they can
++ * only be used where 'struct dispc_device *dispc' is in scope.
+  */
+ 
+-#define REG(r) (dispc_common_regmap[r ## _OFF])
++#define REG(r) (dispc->feat->common_regs[r ## _OFF])
+ 
+ #define DSS_REVISION			REG(DSS_REVISION)
+ #define DSS_SYSCONFIG			REG(DSS_SYSCONFIG)
 
 -- 
 2.53.0
