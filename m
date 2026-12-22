@@ -2,30 +2,30 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B507606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F4E606A33E
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:03:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OgX7/9GT;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=URZwGJCc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Hi8lmqW;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=ZcQ2aPXc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=7cchbfmZCgijdNnyEqQutqkfP3rlHq7imctIPvphdPI=; b=OgX7/9GTV5PmBg
-	CdPWBrJfU9nFfBznKc108he2Qz6aOuIjHN441rEM7aMkVUtewBGsLXERR37DTzPx1kbOxCC9s3g+s
-	49Yr+Y6fwLQPUMmX5t09jMdJUstXZAUd8qjN0tm9g674yYxSKQfdM/jTjtkAxNXUMT0/RHmEmy48P
-	WzhSYtkFHMywgI3ReBKr4Ha3si6WCcNpgBTagewNRli9M+SYXq9vehQEGupLIYYBUqtIxyj9PI3HP
-	kz1YgVe7h3J0WGRR2jg+4CgL2smlcxyKPxsfzlrahkBhMGl0J7j8o9ax/AurfpbnPjAB2kKMnSxZ0
-	AOhv7xmEDBqNBsMmqf7w==;
+	List-Owner; bh=UuDbaW9BXRQFbb96b1EKZErxF7lcyra6BeQjVPOSWSI=; b=1Hi8lmqWpQNjag
+	eeN3I/WJzT0dImiiOC/Rwx/oOoPG8wBR9CeACiriKu8uMLeMNG9IL2iBRBRKiTmBq4uux5JgYyEFz
+	b4guTD0D2qZc8DZG6TlMM24PDaB2hbf3Fex3G3ZJfCkSuZ4+QRnEGMfiCyM27JadRZu4NnvBQ31XA
+	5PJT30Pt2SpRFG2409nEIkkEZxxOGryBWSVQT0F+9ro2hackhbBEIlw77+ZZSz0/DgkLWN8hqXasM
+	gePXRIIK1aYfCf6XdYRMvsarEgAiOc0biZ92e8PK3vHhcdIdzbhtZxnwYydt89iM2roounxV41bgs
+	wBCZ8yaLRODXkxc5NBFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1P5-0000000Atok-2Vns;
+	id 1xg1P5-0000000Atp0-2s42;
 	Tue, 22 Dec 2026 15:03:51 +0000
 Received: from lx20.hoststar.hosting ([168.119.41.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1Oj-0000000AtfB-3QrX
+	id 1xg1Oj-0000000Atf7-346q
 	for linux-arm-kernel@lists.infradead.org;
 	Tue, 22 Dec 2026 15:03:32 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
@@ -34,23 +34,23 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=7cchbfmZCgijdNnyEqQutqkfP3rlHq7imctIPvphdPI=; b=URZwGJCcAmQWxOA2vFi2VZgp9O
-	dCQ731MokS09bHztl24I2UX3HAt1ta43s2p7bQPhucXUHkiCluKG5A6U+QGJoBwhVq2j0AOxHIMjU
-	e5ucjXzWe3suSZd3ff6GYsr3xIT41yigcXq99aGdSRfzHWRCsA9uYi9rNCG16VkitCYg=;
+	bh=UuDbaW9BXRQFbb96b1EKZErxF7lcyra6BeQjVPOSWSI=; b=ZcQ2aPXcFhb7yWqJILNL3y2Swt
+	7wa1BzJ2jf7U61dLq+GeE/0/hku0vjUSaYWfeZjGY/1KcV9+yggYheJV7Jj5vYmpAkgF3WWPoiyXS
+	mBexJwyi8cO+URzVL9elMqCWOUdmPxvmwKUtRm0C338E0vKqKy/UFsUFDZt8HLvqMhXM=;
 Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
 	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.93)
 	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OV-0039st-AJ; Tue, 22 Dec 2026 16:03:15 +0100
+	id 1xg1OZ-0039st-1g; Tue, 22 Dec 2026 16:03:19 +0100
 From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:13 +0100
-Subject: [PATCH 3/7] media: nxp: imx8-isi: fix pitch for odd widths with
- chroma subsampling
+Date: Tue, 22 Dec 2026 16:03:17 +0100
+Subject: [PATCH 7/7] media: nxp: imx8-isi: m2m: honor data_offset of source
+ buffers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-3-37dda656b8e9@emfend.at>
+Message-Id: <20261222-imx8-isi-fixes-v1-7-37dda656b8e9@emfend.at>
 References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
@@ -68,8 +68,9 @@ X-Mailer: b4 0.14.2
 X-Spam-Score: -1.0
 X-Spam-Bar: -
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_070330_093590_9F384B30 
-X-CRM114-Status: GOOD (  10.80  )
+X-CRM114-CacheID: sfid-20261222_070330_097850_B426F15F 
+X-CRM114-Status: UNSURE (   7.16  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
  has NOT identified this incoming email as spam.  The original
@@ -77,11 +78,10 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  For formats with horizontal chroma subsampling, the minimum
-    pitch is calculated as width * depth / 8, which is too small for an odd width:
-    - For NV12 and NV16, the hardware writes DIV_ROUND_UP(width, 2) chroma samples
-    of two bytes each, one byte more than the pitch. Each chroma line overlaps
-    the start of the next one, and the last one is [...] 
+ Content preview:  The driver ignores the data_offset of source buffers, so the
+    channel always reads the frame from the start of the buffer. Add data_offset
+    to the read address. As it is part of the payload, include it in the buffer
+    size check and in the payload. 
  
  Content analysis details:   (-2.1 points, 5.0 required)
  
@@ -118,64 +118,46 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For formats with horizontal chroma subsampling, the minimum pitch is
-calculated as width * depth / 8, which is too small for an odd width:
+The driver ignores the data_offset of source buffers, so the channel
+always reads the frame from the start of the buffer.
 
-- For NV12 and NV16, the hardware writes DIV_ROUND_UP(width, 2) chroma
-  samples of two bytes each, one byte more than the pitch. Each chroma
-  line overlaps the start of the next one, and the last one is written
-  one byte past the end of the buffer.
-- For YUYV, the last pixel needs a whole 4-byte pixel pair, two bytes
-  more than the pitch. When reading YUYV, the last pixel of each line
-  takes its chroma from the next line, and the last line is read past
-  the end of the buffer.
-
-When writing YUYV, the hardware writes only width * 2 bytes per line,
-so the V sample of the last pixel is left unwritten for an odd width.
-The correct pitch doesn't change that.
-
-Align the width to the horizontal subsampling factor when calculating
-the minimum pitch, and set the missing subsampling factor for YUYV.
-
-This was found and tested on i.MX8MP.
+Add data_offset to the read address. As it is part of the payload,
+include it in the buffer size check and in the payload.
 
 Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
 Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
 ---
- drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c   | 3 ++-
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 2 ++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+index 6886ffeea71c6166fbf0d2b608291ba8d7a4918d..29c727e4fe8d94421ab5d840900d41ec24d3fe73 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
+@@ -175,7 +175,8 @@ static void mxc_isi_m2m_device_run(void *priv)
+ 	src_buf = to_isi_m2m_buffer(src_vbuf);
+ 	dst_buf = to_isi_m2m_buffer(dst_vbuf);
+ 
+-	mxc_isi_channel_set_inbuf(m2m->pipe, src_buf->dma_addrs[0]);
++	mxc_isi_channel_set_inbuf(m2m->pipe, src_buf->dma_addrs[0] +
++				  src_vbuf->vb2_buf.planes[0].data_offset);
+ 
+ 	/* Workaround: vflip writes chroma a line too high for odd heights */
+ 	memcpy(dst_addrs, dst_buf->dma_addrs, sizeof(dst_addrs));
 diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-index 823246e554c8148a8e658c71b9a26688afce0c48..78385ab50e16feff4be399fbb7b35a6c598e7cb6 100644
+index 78385ab50e16feff4be399fbb7b35a6c598e7cb6..685a94dcd301a4acbe2ebb985d526223a33a0169 100644
 --- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
 +++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
-@@ -46,6 +46,7 @@ static const struct mxc_isi_format_info mxc_isi_formats[] = {
- 		.mem_planes	= 1,
- 		.color_planes	= 1,
- 		.depth		= { 16 },
-+		.hsub		= 2,
- 		.encoding	= MXC_ISI_ENC_YUV,
- 	}, {
- 		.mbus_code	= MEDIA_BUS_FMT_YUV8_1X24,
-@@ -552,12 +553,15 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
- 		unsigned int bpl;
+@@ -977,6 +977,8 @@ int mxc_isi_video_buffer_prepare(struct mxc_isi_dev *isi, struct vb2_buffer *vb2
+ 	for (i = 0; i < info->mem_planes; i++) {
+ 		unsigned long size = pix->plane_fmt[i].sizeimage;
  
- 		/* The pitch must be identical for all planes. */
--		if (i == 0)
-+		if (i == 0) {
-+			unsigned int hsub = max_t(unsigned int, fmt->hsub, 1);
++		size += vb2->planes[i].data_offset;
 +
- 			bpl = clamp(plane->bytesperline,
--				    pix->width * fmt->depth[0] / 8,
-+				    ALIGN(pix->width, hsub) * fmt->depth[0] / 8,
- 				    65535U);
--		else
-+		} else {
- 			bpl = pix->plane_fmt[0].bytesperline;
-+		}
- 
- 		plane->bytesperline = bpl;
- 
+ 		if (vb2_plane_size(vb2, i) < size) {
+ 			dev_err(isi->dev, "User buffer too small (%ld < %ld)\n",
+ 				vb2_plane_size(vb2, i), size);
 
 -- 
 2.34.1
