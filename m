@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D9B606A339
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE32B606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:16:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iJ1NJp6/;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTj+0MdZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=11o25ZBO;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=viwbqnxL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AlJcctML5dX7CXzJvDN2DsPXgjGwwtpekmQnwiPFRYc=; b=iJ1NJp6/NuwCpg
-	5WzvSI7IkBo84mzul0I7Pwkqync8rSbbl5ZlCVgCqmjAjGGk1ihlS7lp/7t7u4J4tYkzfv5Gl/bIx
-	2aYW77v/Rl/TYKMVcsIc0ThRsebOPDa9N9bSHQwjoBSuB+hSmWGBIULE9hWONIrj8dRal/xlM4x/Z
-	3lPQpkk0hMG4LjN1Kqbf17MT9eV30dcRwAoPcWh9Jjc5bNDIg2dnutk4v8ivyXEcqD4LAzkFtpLrR
-	UlIowADUZ2ZS3DzdupsAA7avoIaJbQZeWONuhxOsyZt5ZcvnSsYZvn+A/zpZOP8NfXpw7Kn/d65gs
-	1PWpf48lF4CaPZcQI7VQ==;
+	List-Owner; bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=; b=11o25ZBOTFKyw4
+	GXwvBBCqoRS2B2CLDAWYxem8LYjtPG22s8YZ+PmGui7XrZEP1nRX2+KlTk6ibrf9S+5AsYXPvLPd/
+	qMMAC1ewmgRO9nuVcsIFixd7lV/UF9ZtHBs8EspwoXwjd/84hOwbweOK09bTP1GZxc4GEqnB2+Pr6
+	9p+Dd/Tsl+Nbi22+wREY2cMnkK6nH7tKBAnVHRHxe2Euz4V3J9nCj5qpTwIkPY8BUobFKV0A5/NaQ
+	UpbJduc6Zf3Dz8wHJl/CHl3ICOPs0sc/G/RlQX7bR2DR3afkWWnrb0+sLSgx03UEWX0mdaMG1mWOl
+	qJjHLXG+rn/ML0Mv5FGw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3T4-0000000BBKO-3Hc9;
-	Tue, 22 Dec 2026 17:16:06 +0000
+	id 1xg3TD-0000000BBOA-3xep;
+	Tue, 22 Dec 2026 17:16:15 +0000
 Received: from smtpout-02.galae.net ([185.246.84.56])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3T1-0000000BBJV-3s8u
+	id 1xg3TB-0000000BBMc-1wkS
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 17:16:05 +0000
+	Tue, 22 Dec 2026 17:16:14 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id D573B1A1B9A;
-	Tue, 22 Dec 2026 17:16:01 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id C3BE11A1B9A;
+	Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A5B6A602E5;
-	Tue, 22 Dec 2026 17:16:01 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0FE6C103C1595;
-	Tue, 22 Dec 2026 18:15:40 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 91D0B602E5;
+	Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4388D103C1016;
+	Tue, 22 Dec 2026 18:15:59 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797959755; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797959765; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=AlJcctML5dX7CXzJvDN2DsPXgjGwwtpekmQnwiPFRYc=;
-	b=MTj+0MdZmiKT3ouGLj5O9UL2/zYJQgL+swjbBgQoJtVubGfkE1uPuPSec1rAZd+AYtg+9w
-	3S6Ljjk2rVRG43vnRyALWEiwRV1WPPsQzjMbXiWS/2lETBKbGe4cFlqUpkngGPHsUs7dzw
-	If8dYhgyoX61Fcj/ksCbnlNskdxZ0ewVlje+8/kg9arfek+UZNaLyC0mCFuZ5uIyxZw0wO
-	8xNcHl37SwoZ7Bnymhtnvz5o2YsXQD1BNvqPpsid2Vyg+terk2HZ9StXyevrRax/Z2VRHX
-	MNsSH0lKReigRD6lHpjuYbTpvIji07kbuHBvktaWJ9aVcJ80V+5TRfHbNLSh7w==
+	bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=;
+	b=viwbqnxL28NDx1fNiUGzoO5UjPczAKVwzpM+vN9hL/VyaJsVGdtLP+FDHb915896auqf6S
+	Jl0geI9h6hJOUBYa79MEq+7709D/73l3XC4An6Iji4Hh/l1e1WDmRChIA1o33Ualzs/Ws6
+	HcXLuG+CvYqLI/hTOKxEIcCZiNn/6badqUOCW7IV4HoPpih9EB8Cm5UZRF4ekcK3MpiNB4
+	/ri9wX1xUMHDUjByAKzC9xCoi43QPfHCiDinSNofWp90PqN9hBdd9SxnBEYn0V9PxyLwpo
+	R1By0Vq3KmK6zJoajyn9czc3IRxmtARhpNI07XyuNPsR9K5N0M0eqGg2szGL5w==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 1/3] drm/bridge: inno-hdmi: fix swapped HSYNC and VSYNC
- polarity
+Subject: Re: [PATCH 2/3] drm/bridge: inno-hdmi: Report hotplug through
+ drm_bridge_hpd_notify()
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>
 Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -69,17 +69,17 @@ Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
  Maud Spierings <maud_spierings@murena.io>, 
  Byron Stanoszek <gandalf@winds.org>, Dominique Belhachemi <db@domibel.de>, 
  Owen O'Hehir <oo.hehir@gmail.com>
-In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-1-465622e1b7ad@samsung.com>
+In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
 References: <20261127-inno-hdmi-ddc-of-node-v1-0-465622e1b7ad@samsung.com>
- <CGME20261127161906eucas1p10d26e6dbbfd4a93fe8976cedfc8c1267@eucas1p1.samsung.com>
- <20261127-inno-hdmi-ddc-of-node-v1-1-465622e1b7ad@samsung.com>
+ <CGME20261127161907eucas1p1686924e9c6528a60f5a0f030b39c8436@eucas1p1.samsung.com>
+ <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
 Date: Tue, 22 Dec 2026 18:15:35 +0100
-Message-Id: <179795973567.362218.11546629216929335478.b4-review@b4>
+Message-Id: <179795973569.362218.9008216946341760711.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_091604_102637_AFB85206 
-X-CRM114-Status: UNSURE (   8.19  )
+X-CRM114-CacheID: sfid-20261222_091613_649156_C3F7F2CC 
+X-CRM114-Status: UNSURE (   8.12  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -100,13 +100,19 @@ X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 17:18:59 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
-> v_HSYNC_POLARITY() and v_VSYNC_POLARITY() write the wrong bits: the
-> hardware puts HSYNC in bit 2 and VSYNC in bit 3, the macros do the
-> opposite. Most CEA modes drive both syncs with the same polarity so it
-> goes unnoticed; it only shows up on modes where the two differ.
+On Fri, 27 Nov 2026 17:19:00 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
+> inno_hdmi_irq() passes hdmi->bridge.dev to drm_helper_hpd_irq_event(),
+> which dereferences it in its first statement:
+> 
+> 	if (!dev->mode_config.poll_enabled)
+> 
+> bridge.dev is assigned only by drm_bridge_attach(), but inno_hdmi_bind()
+> unmutes the hotplug interrupt in inno_hdmi_init_hw() and installs the
+> handler well before it attaches the bridge:
+> 
+> [...]
 
-Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
 Luca Ceresoli, Bootlin
