@@ -2,112 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E096E606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:20:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FB8606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:20:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VFcf1vqm;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=b/33/t6T;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=O6eQw5GC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O4TDD5YS;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e66k0HEL;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=HwJhKW01
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=SJW5obJaH0pU1ZZxspDg8M2XkL+dANRDF1KHX9rK32Y=; b=VFcf1vqmUVKbn8k7+0u22DqnDj
-	4A0kIy2TX+VYMhxaFHxGqK6xpFqIrIkssBLPiWsoSO0qMj5Wvj2EV9ZCorxaTYjeSyZZvzWGrjaIu
-	X63mVQ3Ryqs9/XmsIUM2c1Iit1pk6EaQ1Q+tsSeUZeBOSjWlM2v6005taJ6JoDK2tXSlOQO6DDyw6
-	HBW+L1tq0cr+F7+PIOjWAAyeu1Yl+M7wIeH8dEXKGqgdR+y3rMtBmbxLJdSTBr14PLAbILB/gkXuJ
-	HrSIFLGQlzlNiGBDRAv3IUQkkhKf9fjOFp1cJiAn/wtEqYTA7ApW6O98nhkJeRT4/ja5wXDdKCHLr
-	kE6VJ7OQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=P/K2W/Ywz4l40sv51f7YIZWcCfTzkBO+VzhyhOeqm7g=; b=O4TDD5YSDKXMfO
+	bosU0IyXpe6gLvP1SxWYYxeu/UrlbYpVxV0GsznHalj5n4VjfzIwWbd70PwBb2fTSa19iDz9MlrRl
+	y6bexAHOXpE1CfG8tgavZUwqX51AQRSt/iQhlJp+SRGfbblfskdABmsgtA+a2P9rDNrClh0nvrl5J
+	iztIltyHp9U+qqnk1N5x3UNAtatjrjUePdaezkeNEDqRq58Hl69xiiz6/M2q2id2mQ3d2gAAjFZw2
+	0YQ7RveQcgn5MKXDQPNS85vGbn98HB6sJtDRwiUsjh3TQSJyTmzzXGmFJX+qHpIym3pSEtEu0BbeW
+	T/dyl5W5LArEGAnGPh7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3XU-0000000BC3E-2uRc;
-	Tue, 22 Dec 2026 17:20:40 +0000
+	id 1xg3Xf-0000000BC7k-0Vut;
+	Tue, 22 Dec 2026 17:20:51 +0000
 Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3XS-0000000BC2Y-1TEf
+	id 1xg3Xc-0000000BC5g-2f5U
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 17:20:39 +0000
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH40Fx2722774
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:20:38 GMT
+	Tue, 22 Dec 2026 17:20:50 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH56nO1076354
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:20:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=SJW5obJaH0pU1ZZxspDg8M
-	2XkL+dANRDF1KHX9rK32Y=; b=b/33/t6TE+pfaslP6bVxSaYwq04sKf1Db1s70K
-	uMhghCkcPP62PnGNPm2EvKEAE30RAOGVzRZRBrr9lxAYus/my/IqZ4Q1hGd76GFJ
-	Dmj9dEa8hEQcKnEBnxZ1dRkojxwQfk02bpAD8aoR85+9RXh8cQzKzP/Att5vA9Q/
-	zGOJtfDC3t7/lk659WWyJnXW4JWPf/oFYwW53nbs76A72UgX5LcVZjzTyKiDXA0f
-	tr35WMVTJr929VnADetAVHZ4lwjHh1RXLv7ks+AoOHkUuHC4+zqnlvCQvnsYbuKv
-	hb+tUqJHpfxk4IxxrgW1KAdFKVmJsKk3znR9puOP/n+LCV5A==
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	P/K2W/Ywz4l40sv51f7YIZWcCfTzkBO+VzhyhOeqm7g=; b=e66k0HELJWzVTNhK
+	rB1j0ktzGrQRDsDW6YVf2sWKf9Kzp+XjysDr7eks1cwX1bFaxK5AIL2OnbJ1h4Fu
+	bsp1paFa+eDtmtgjsuD++tRHtKFERGgv95yXACbSHOm+uDJ+nyRu4YXi/PA885ky
+	S2FzPAPfTRuV61aHkvpjeSFbV43dJAtf1RLcV10ovpN2hJKvPkMTzO+A7fSlZE+a
+	i88iLPSVbFjGYympUDn1MGkiQDCofdcGYV5cRLIcUwdJm5Jaj0r2FzxzJrs6YBqN
+	pGWeScWi5Vug8CGg4roILCeUgs9bDENXVi0ZGRTDmBOMf8lQvp0fVnRAmgBTbAAF
+	zaE8Tg==
 Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqbtnkt7q-1
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqr0ds9b1-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:20:37 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bbb34bd09aso1068383a91.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 09:20:37 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:20:48 +0000 (GMT)
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3bba327a527so1432446a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 09:20:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797960037; x=1798564837; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=SJW5obJaH0pU1ZZxspDg8M2XkL+dANRDF1KHX9rK32Y=;
-        b=O6eQw5GCKNvXR/I5LFH/eDMw6T7Tipwc8nqnCfR4GuN8zpPXdgWgV6HSFFIYCfVD8C
-         ykjgXNqPzdrnWPxmFukjADIuNRhrCslPDkSB7SNWK5dtj2MGYXfQJ1FLqXaUibKCDpcu
-         SwFwg9cPrskI1kYWHmVYGMJy/YmDG90TVALLYwEii3YUT5aagxePSV5xWYunbTEcocTh
-         p72umjiDf0eZdnCquiUQUIXgW8v0rCU0xAugOehazqpE4WdvpP21rHuEV947+p2LL51V
-         zq6pKvGxsaN5qKCjGrkBhVcM0IIHpAHuwPtlQl53say4ndplehTlq8VaFqPC0jlGhO2Y
-         AVxg==
+        d=oss.qualcomm.com; s=google; t=1797960047; x=1798564847; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P/K2W/Ywz4l40sv51f7YIZWcCfTzkBO+VzhyhOeqm7g=;
+        b=HwJhKW0168MyFmlwneQxntk8PhQNEXmpjSGgLmqLwOEQnl1zp9bTPfQ/ITKela1JbT
+         xsjKNwV2aMVFca8GqJA7luX38JwJX35KRP06bQvSRf8+7lyE57L2dmYFclMZbUjeW2bu
+         /ar/AIOaJjx2EH5rPgHpEZhbQLMep1UeudcYulUhlVa6HL14cC3WYgxRuhGWFmibPkCo
+         UoOgG8p1qkNzj8ImYMRZDm1bzF7Azs0z65CT/P6/dKRIA3/Yd3UtjsCyCpscQt9be+fI
+         lgbOuDL4m4RcckKDdiTHd+rhnBDI1dzrmPCYna+9IadGmA6nbPVPGQN6kMQVcUuNBs6D
+         QAaA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960037; x=1798564837;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=SJW5obJaH0pU1ZZxspDg8M2XkL+dANRDF1KHX9rK32Y=;
-        b=023MGdQ7TZ9TCKaDrq2WyjKBc8SvduTutQv+VSwDn8kwWL/lLJDsKciKn1T/I4EcN6
-         hKjZt0TxEOH56ryhS+5LoDnJIOPitdw7LdUGZFJ2leUmzjhVgsNSShTaHT+8WtJStERc
-         biqBg1W5e7U+TFp6Kx2F/eR6wXPTGN4dQtmC3oNT84Hlihx1nRlVhkDeQSti8a03G4MT
-         vyNBGw6EzxLOrzY+01m234E4fU72JM4h+2USVCjQLJ7T7Yj07WasOElUw7PZHgH8HvTH
-         yE+QE9PjFZv3Mh3S1CayDeFRPWe7ligwJr3o7/fDdnUdBjA4TpzFnxukCvs0ywkaFoNv
-         DzpQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbvZnDZa5UfgjLjF06WctsBlAuUbA3MuJfjj17RQDLWvfqHsjLg+0KmexONNE/y76JjFUQdngRDWhTwERFfzCs@lists.infradead.org
-X-Gm-Message-State: AB4q+uHvP2GBVCSTqEpLKbqD84Qs/sxjTy2Fb3etMkvijT9tt0KiHVmX
-	tzuvP/WdcrUkQtogQPfsDU540Hr+l27RqZ5lGAS+juS8I8srEtX8/Lf4ALawL8cxp9G0Vq37aPn
-	kXVJvLU2e1s7Bd7ILt1HyS05lyAbhyj2wXwQPW46prP3t1TbM4Ub/wGdwaWQvLNbHTxfFYl+hFz
-	GE+w==
-X-Gm-Gg: AZFdTZflzpfZI9vraFnVDCeHLoBjDh9SWpW8LvF3rRN666G4b1kkWvNBCXS5C0DOYiJ
-	1f1afMBUEl6D0y0sS+BBZDoI4dzXS3R+FnwuAqrd+GRS29Lus4sWanlpyEu7iXAAcMA2ObQnfeO
-	GrbL7j1NOjEFLxd6SnKueMlicgUBO9xRQ4Wnb83LLUPcolnBqkIJx9G1alhTnkyovCvBYFpNFAX
-	ZmoheCWfurpegc3p8u06PhOv/3F+ZKQR9WqJWcu2aEINmYeixgNJ08fJg9/G/a4tX6/6r7+SW16
-	6hCjAASlFnQREtq6nkEzkdfSrfhVvIuuDgFeaWVvmGkbrIcccFipQ8E/QeR4qAQGo/Zsb405t/0
-	mjRDxiLh1zRtpx3jpHUxWRPzk2ULx21ngFcMij/vgp1Cx6OAiJOkhOzAHqCgUrHQhabh8ffbfNV
-	AfmqOHN4dYpqulLg==
-X-Received: by 2002:a17:90b:2547:b0:3bb:8582:d37 with SMTP id 98e67ed59e1d1-3bbbb44de22mr2409807a91.19.1797960036812;
-        Tue, 22 Dec 2026 09:20:36 -0800 (PST)
-X-Received: by 2002:a17:90b:2547:b0:3bb:8582:d37 with SMTP id 98e67ed59e1d1-3bbbb44de22mr2409755a91.19.1797960036223;
-        Tue, 22 Dec 2026 09:20:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797960047; x=1798564847;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=P/K2W/Ywz4l40sv51f7YIZWcCfTzkBO+VzhyhOeqm7g=;
+        b=O843doQ9XUAIFe4D4ywkIKl8ea74eaQi1TCBbvclH7wcWzn436NpA+xTKG0js/C5XK
+         Af5R/P/4jazivkPuIuNldFKYxL00y1alnAjttn4y6NGthYuHhpxsEulJHHrYnUuRxMQd
+         Xd16AhzExFSLLy2YBb87MGlJ5BG/4++9D2alkiBdaUP70bqlsijhkt14iE585jwY3ywQ
+         vo/lS8I5Qa4AJLHpxmPccPGE24sPi7wP4xWRxXCs28r5DD/mXkzZoJt+Vq+qsmdTO9OF
+         wDvhP6rmtlG52olD5iaCE+anp5RUn/LjwY9JGZzzWUCGEsvpTt4umdohXyk7qlvabKrL
+         5Psg==
+X-Forwarded-Encrypted: i=1; AL+hErHkq5LR9RicYJ4TvfLausyI2ONtk79jY4gEWGsZNJIvPnC7ETOKIxcLFP2fDCgZvEk5V1S9+XLBigv76cXxIlHr@lists.infradead.org
+X-Gm-Message-State: AB4q+uElZKAQlTwmfytJN5c6fitbE43pOlju4pTcM99BZz096YzJ4E/o
+	GFw1hVjEKXcUq9w86FOWmiAkpU5D7903ezImmgmojXnJQY79KskzNeH30BoeK3Z9IU8RVMaxQwp
+	BRswW8YA1wTmDJLyYJZDfAInVulbB/Tkq1watMWOEcFmEIuoE85dNGhmhtgpjdHl0ob6rfnbfiU
+	k3Vg==
+X-Gm-Gg: AZFdTZcSLK05DplaleQRuxUBeTrt8B9RSYSSHf/OyPbUTeUEW/GvBchO05aBrSkh9OP
+	WkIS3ryD3J7DkBaO95FPoOlni9dG3Z8Y923rhXh9tp+nYnoE5r9Io74DwUD+737X9yTtaor/1g2
+	shNQwtFknFP9KJ2mD2ADqkO+1Vs4NJdxm0AUdNgp0pBQbRYQJP4vznefny0Eo05dGBnW2Hi/jY+
+	Or9UaHTtiC+PktuRlp6QIM0xJKbkWx0gdQlS3LJN+V7oAmaAz1lqFf2HD6A0DvrCk0TSl/MDm5T
+	gpJNVVVcdvVYKh/pnjf71paJHhpWHWb005NMkjJxhICHbH/KoDHzA5r4Qvek5xOXtgRGSOg5b6p
+	Jvzw/BrNHm8BP30GITgiMly7ce3ZZREgo1TGMyNA5yKp8eoukSfK+nrXCZQ9mKOS4xjeKkM1HhA
+	5Klb+xYCDpEjdz2Q==
+X-Received: by 2002:a17:90a:9513:b0:3bb:7fcd:ba59 with SMTP id 98e67ed59e1d1-3bbbaf8fd45mr1892455a91.6.1797960047416;
+        Tue, 22 Dec 2026 09:20:47 -0800 (PST)
+X-Received: by 2002:a17:90a:9513:b0:3bb:7fcd:ba59 with SMTP id 98e67ed59e1d1-3bbbaf8fd45mr1892440a91.6.1797960046907;
+        Tue, 22 Dec 2026 09:20:46 -0800 (PST)
 Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm14187433a91.17.2026.12.22.09.20.26
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm14187433a91.17.2026.12.22.09.20.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:20:35 -0800 (PST)
+        Tue, 22 Dec 2026 09:20:46 -0800 (PST)
 From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Subject: [PATCH RFC net-next v2 00/11] net: introduce Qualcomm XPCS support
- and add Nord Ethernet plumbing
-Date: Tue, 22 Dec 2026 22:49:46 +0530
-Message-Id: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
+Date: Tue, 22 Dec 2026 22:49:47 +0530
+Subject: [PATCH RFC net-next v2 01/11] dt-bindings: net: pcs: describe
+ Qualcomm XPCS
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIADSxKmsC/32PUWvDIBSF/0rweQY1RtNQRmGwH7DXUYKaa2tZt
- NEkZJT+95lsz3u5cLjnnu+eB0oQHSTUFg8UYXHJBZ8FeymQuSp/Aez6rBEjTJADq/BowtCtd5M
- 6H2LfwaAM1pYdBGjeANcoX94jWLfuqZ/o4/2t8DBhD+uEznl7dWkK8XtHLnT3/Ju+UEww19SIh
- ikriT2FlMpxVl/ZPJR5oPPzlxphnHOF6Q89QEpqr9AWx41BGW0IrQUhJRWsrmtM8S3bfR9VucD
- FRXWbTzoG1efYLfp166NVArzB3NQWspJMgNS2ASGtJUZS4KTiilU9FcpqwSmrCM9PPX8AqaIrT
- V8BAAA=
-X-Change-ID: 20260923-qcom_xpcs_nord_emac-bf296eb48e4b
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-qcom_xpcs_nord_emac-v2-1-8c0578d96f8a@oss.qualcomm.com>
+References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
+In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
         "David S. Miller" <davem@davemloft.net>,
         Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
@@ -140,44 +136,43 @@ Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
         bcm-kernel-feedback-list@broadcom.com,
         Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797960026; l=6289;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797960026; l=2405;
  i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=9g/6XjKdbzShIfd169rG8hIAkB6pR9t/fL8PIezkavw=;
- b=NEhvgdbDGnqXnBXlMvbJ8qRy1Mis6RGgfHvz0f4bYZyIyXJTg5OfW7fdq2BGiaOckRP/32q8+
- iRyTIT0wtcDB7VhuyxF7calANnP6cxkwOOYw9r7dEnJPhBnm+7++yqz
+ bh=Y/cDPmI4wnef6HlE3HqYYbK49FjDsIUz5jxzowN+cuk=;
+ b=YkqcwPg0NuEbNK8y1KhBwaRs3zg6ufRdbJhLK6K7S7AnS7II+RNkD7v569OhsFZVQJJpcpU8X
+ ToTQNYRt1vGA8yl0Wo1/MhraWcp9TPqYKh0VDBKGZEn8TLTFRsuFkxm
 X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
  pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-ORIG-GUID: RdIru6Dw904vP3om5kNsFHQh_GKsqBw0
-X-Authority-Analysis: v=2.4 cv=UNxIjyfy c=1 sm=1 tr=0 ts=6b2ab165 cx=c_pps
+X-Proofpoint-GUID: hsMetQn5tgYLGPrhwgnQh2ciId_jOoLH
+X-Authority-Analysis: v=2.4 cv=Lq0HWXdc c=1 sm=1 tr=0 ts=6b2ab170 cx=c_pps
  a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=VwQbUJbxAAAA:8 a=Q-fNiiVtAAAA:8 a=EUspDBNiAAAA:8 a=P6K-_5nEphcMbZcesxkA:9
- a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX31H4BF0B71Dc
- racfcjL7FEHieUsXFUIfvFOwCpunJncm6EPy2zLQ8WDzLzz0XfhZBx8P/rNtqLd76kPvzoyog/w
- Mz6QOsEUCDTFk1B+BtAwX39PrIsDBc0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX9WzFGRB34VFL
- 9RCsa3sgULMJBjwcAP1BWD9SFRYfu64zRZYazdQsIliVSSZeZwD0gKbM1fUuA9tyAa1UTOhDXXA
- PAWvOhO9uvGh95c4iiPvwkpdfpqYG55Z1PeDIk8qqHicUd8YfTTUb+fqAVTzjTwlRhfueDu+K2J
- FinSLdBapCCk1ej4Mn9db/doIPvyAejblkORXXwBP+8YVSHnF6sQdXGTER+rdyqK2rZlBofyarN
- h1nz3nJ+XiZ8Wk3OR621tbFLpFX5muDJfTz3lrdiZPMt+24XTBwtOg8lSelXSENJodaFrWjdy0V
- KpoVhvStxYiUVGjUECk1tzVDShvxvAxLFJ04OqQLQ6zBI7gf4nMJcRN4L7il5Y1i43RCS7Az+Iy
- sFJ1pQg+JPk8L3RvlwX7ljApGMS7V98/IdAlMWi22SAx5evfcKkD0WWlUmmkz5cHeiTiCbp+vdV
- FCrMV/ACEsBgsYhzNaA==
-X-Proofpoint-GUID: RdIru6Dw904vP3om5kNsFHQh_GKsqBw0
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=S20prIfZlSYRO2Q4JxwA:9 a=QEXdDO2ut3YA:10
+ a=mQ_c8vxmzFEMiUWkPHU9:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: hsMetQn5tgYLGPrhwgnQh2ciId_jOoLH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfXxNJVgduUXX3D
+ gGCfciQWEynBS/f16KwyAVaah8Fm5TTxGRJ57LoUrDovBptKZVvqOxD2g77Xbg34eKQjitpXNCJ
+ thF0IPv0iaG362decGcicxvKO+1tbu4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX+EcOWh0rXFpH
+ 7vnT7AvVmElwD55Ud7QwxlmyvPZwbyDsfMJKdgls+i7mzYSJhQOvv7uOWcya/8H+X78rSr452Dh
+ 0EYBI6qQEuwvAE4mRrBMlznmJ5OphOhAR8INUFa8PwtD8i7UmC54dC3l0T0U8U8uGIhJmTxlvjL
+ eCiomj0UtcNkKrKkKtLxVO4Hi94t9tL07r1Ln/rIhwOHO2OyuCB80G8gdmEPgTHokOeEDTqt4h2
+ JXdb7slrqhU98h/1FEPyWmGFRM2g+exeE+B5e4QXhrN14M9GP6y7y1e5UsrBk6eATONCwaRKVnv
+ FaHeNoR+sNk3Xi02Z1ZL4a1FOREQ0J4L3J8lXCXoiLeuPNlOfx6qRckI/sVw7skI3BcXR/E5V0k
+ VSiL2L7nsLDWeWYb2xYK0+u3Fh4yk65SROsPcRQvXdM3PKmzEpp9Ze2Am/p1VCD3koYgS/LZ+O+
+ +iIhTWpqaAcoQ1Sw8Eg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_05,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 adultscore=0 priorityscore=1501 suspectscore=0
- impostorscore=0 bulkscore=0 spamscore=0 malwarescore=0 clxscore=1015
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220053
+ clxscore=1015 bulkscore=0 malwarescore=0 phishscore=0 impostorscore=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220053
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_092038_399011_3276C039 
-X-CRM114-Status: GOOD (  22.08  )
+X-CRM114-CacheID: sfid-20261222_092048_687383_65E1B908 
+X-CRM114-Status: GOOD (  16.74  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -197,131 +192,92 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Describe the Qualcomm DesignWare XPCS register aperture, its
+register-interface clock and the optional EEE clock. Nord is the first
+supported SoC integration.
 
-(This series still is in RFC stage as I faced a couple of interesting
-choices while preparing the Qualcomm XPCS driver: 1. should the XPCS
-always report media compatiblity?, 2. how to select an alternative
-USXGMII AN mechanism since the XPCS driver just does a interface mode
-check? Lastly, I am thinking of splitting the Qualcomm XPCS support into
-its own series going forward, since this series has become larger than
-I'd like.)
-
-This series which adds the XPCS and ETHQOS plumbing required to enable
-10 Gigabit Ethernet on the Qualcomm Nord SoC. This is the first time
-USXGMII together with an external PCS is being supported by the
-dwmac-qcom-ethqos driver.
-
-This platform was somewhat tricky to work on, with several new pieces
-having to come together across the MAC, XPCS and SerDes layers. Any
-feedback would be appreciated, particularly around the XPCS modelling
-and the generic stmmac register-layout changes.
-
-The overall hardware path looks like this:
-
-  +------------------+      +------------------+      +------------------+      +------------------+
-  |    DW25GMAC      | ---> |  Synopsys XPCS   | ---> | QCOM SGMII PHY   | ===> | Ext PHY / Switch |
-  | + QCOM ETHQOS    |      | + QCOM wrapper   |      |    (SerDes)      |      | USX/10GBASE-R    |
-  +------------------+      +------------------+      +------------------+      +------------------+
-
-The series can be broadly divided into two areas:
-
-1. Qualcomm XPCS support
-
-Nord integrates a Synopsys DesignWare XPCS, but exposes the PCS,
-PMA/PMD and MII MMD register regions through separate direct-MMIO
-windows instead of the standard contiguous or indirect XPCS mappings.
-
-The XPCS also uses Clause 37 control and status for USXGMII, while the
-generic XPCS support currently handles USXGMII using Clause 73.
-
-2. DW25GMAC and Qualcomm ETHQOS support
-
-Patches 6 through 11 add the Nord ETHQOS binding and driver support.The
-Nord integration has sparse, platform-specific MTL queue and DMA channel
-addresses, as well as a relocated timestamp register bank. The series
-therefore adds optional XGMAC register-layout data while preserving the
-standard layout for existing platforms.
-
-The ETHQOS driver then selects the XPCS provided through pcs-handle and
-adds the Nord wrapper programming required for USXGMII, including the
-the platform-specific IOMACRO and loopback control.
-
-This series has a functional dependency on Jitendra Vegiraju's DW25GMAC
-work:
-
-https://lore.kernel.org/netdev/20261218015600.162555-1-jitendra.vegiraju@broadcom.com/
-
-Testing:
-Initial testing was done on the Nord Ride SX platform, where both
-Ethernet ports connect to the on-board MV-Q6223 switch using fixed-link
-USXGMII at 10 Gbps. The testing tree included the DW25GMAC dependency
-and some additional fixes on top.
-
-I also got a Nord RRD board recently and was able to run basic smoke
-tests on it with this series.
-
-Changes in RFC v2:
-(There are a lot of changes throughout, but here's a short summary.)
-- Rebased on top of Jitendra's DW25GMAC v10 series.
-- Added a Qualcomm XPCS platform driver for Nord’s MMD-to-MMIO register
-  layout.
-- Separated XPCS platform data from device identity and made media
-  capability tables optional.
-- Split relocated timestamp register support from custom XGMAC MTL/DMA
-  layouts.
-- Made the CL37 USXGMII support generic to the XPCS driver.
-- Split the SGMII loopback callback conversion into a preparation patch.
-- Link to RFC: https://lore.kernel.org/netdev/20260923-qcom_xpcs_nord_emac-v1-0-4b1c682af70f@oss.qualcomm.com/
+This binding is derived from rockchip,rk3568-xpcs.yaml, with one notable
+difference: the SerDes is owned by the MAC rather than the Qualcomm
+XPCS.
 
 Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
 ---
-Mohd Ayaan Anwar (11):
-      dt-bindings: net: pcs: describe Qualcomm XPCS
-      net: pcs: xpcs: make media capability tables optional
-      net: pcs: xpcs: separate platform data from device identity
-      net: pcs: xpcs: Support Clause 37 USXGMII instances
-      net: pcs: Add Qualcomm XPCS platform driver
-      net: stmmac: Support relocated XGMAC timestamp registers
-      net: stmmac: Support custom XGMAC MTL and DMA layouts
-      dt-bindings: net: qcom,ethqos: Add Qualcomm Nord ETHQOS
-      net: stmmac: qcom-ethqos: Support external XPCS
-      net: stmmac: qcom-ethqos: Select SGMII loopback through match data
-      net: stmmac: qcom-ethqos: Add Qualcomm Nord support
+ .../bindings/net/pcs/qcom,nord-dw-xpcs.yaml        | 65 ++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
 
- .../bindings/net/pcs/qcom,nord-dw-xpcs.yaml        |  65 ++++
- .../devicetree/bindings/net/qcom,ethqos.yaml       |  28 +-
- .../devicetree/bindings/net/snps,dwmac.yaml        |   2 +
- drivers/net/ethernet/stmicro/stmmac/common.h       |   1 +
- drivers/net/ethernet/stmicro/stmmac/dw25gmac.c     |  18 +-
- .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 249 +++++++++++++-
- .../net/ethernet/stmicro/stmmac/dwmac-socfpga.c    |   2 +-
- drivers/net/ethernet/stmicro/stmmac/dwmac5.h       |  11 +-
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h     |  96 ++++--
- .../net/ethernet/stmicro/stmmac/dwxgmac2_core.c    |  35 +-
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2_dma.c | 127 ++++---
- drivers/net/ethernet/stmicro/stmmac/hwif.c         |  37 +++
- drivers/net/ethernet/stmicro/stmmac/stmmac_fpe.c   |   9 +-
- drivers/net/ethernet/stmicro/stmmac/stmmac_ptp.c   |   2 +-
- drivers/net/pcs/Kconfig                            |  11 +
- drivers/net/pcs/Makefile                           |   1 +
- drivers/net/pcs/pcs-xpcs-qcom.c                    | 367 +++++++++++++++++++++
- drivers/net/pcs/pcs-xpcs.c                         | 163 ++++++++-
- drivers/net/pcs/pcs-xpcs.h                         |  28 +-
- include/linux/pcs/pcs-xpcs.h                       |   1 +
- include/linux/stmmac.h                             |  10 +
- 21 files changed, 1123 insertions(+), 140 deletions(-)
----
-base-commit: 73726e7bf8e67ff0c71e4034a23d16afb6412304
-change-id: 20260923-qcom_xpcs_nord_emac-bf296eb48e4b
-prerequisite-message-id: <20261218015600.162555-1-jitendra.vegiraju@broadcom.com>
-prerequisite-patch-id: dc342c4dc77483bb0c5866d26f2734942fbfe098
-prerequisite-patch-id: 7ef395d72889c6ef013de22d97be111466d5f87a
-prerequisite-patch-id: 81a56f371200c424e1cf8f7edbe35328fd8a22f1
-prerequisite-patch-id: 73349fcfac343ac760bae21baeb5f5750f3e8fe3
+diff --git a/Documentation/devicetree/bindings/net/pcs/qcom,nord-dw-xpcs.yaml b/Documentation/devicetree/bindings/net/pcs/qcom,nord-dw-xpcs.yaml
+new file mode 100644
+index 000000000000..4d19efa2ae40
+--- /dev/null
++++ b/Documentation/devicetree/bindings/net/pcs/qcom,nord-dw-xpcs.yaml
+@@ -0,0 +1,65 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/net/pcs/qcom,nord-dw-xpcs.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm DesignWare Ethernet PCS
++
++maintainers:
++  - Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
++
++description:
++  Qualcomm SoCs implement a Synopsys DesignWare XPCS with separate memory
++  windows for the IEEE Clause 45 PCS registers and the vendor PCS and MII
++  registers. Each 16-bit register occupies a 32-bit word. The PMA is provided
++  by an external SerDes.
++
++properties:
++  compatible:
++    const: qcom,nord-dw-xpcs
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    minItems: 1
++    items:
++      - description: Register interface clock
++      - description: Optional XPCS EEE clock
++
++  clock-names:
++    minItems: 1
++    items:
++      - const: csr
++      - const: eee
++
++  power-domains:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - clock-names
++  - power-domains
++
++additionalProperties: false
++
++examples:
++  - |
++    ethernet-pcs@1a14000 {
++      compatible = "qcom,nord-dw-xpcs";
++      reg = <0x01a14000 0x5100>;
++      clocks = <&csr_clk>, <&eee_clk>;
++      clock-names = "csr", "eee";
++      power-domains = <&power_controller 0>;
++    };
++  - |
++    ethernet-pcs@1a94000 {
++      compatible = "qcom,nord-dw-xpcs";
++      reg = <0x01a94000 0x5100>;
++      clocks = <&csr_clk>;
++      clock-names = "csr";
++      power-domains = <&power_controller 0>;
++    };
 
-Best regards,
---  
-Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+-- 
+2.34.1
 
 
