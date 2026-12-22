@@ -2,68 +2,139 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEAFE606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:01:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBAE7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:02:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B+G0lGXh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=krdwL8XK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YGa0w9e1;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=DhKs2uMe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=sElWTHU6BSS2smUPd+KOX4QDbMJi59jb85eDE5HgDG0=; b=B+G0lGXh6C+jvs
-	/VWCGDqQyRxOFD8LZMxWBzeJlCi/TxnoK8LD51YIIqR3TyHpxCEeW4pJkHWzzoNVzK/FufEsGQHq1
-	A3NCXZmEzHUCM2LscY0bik/ZP7WkksQ31IrUeIcJYSgO+EYuDppS0q7bf1ohMfIhEkh1UpYcDzZLx
-	Xs0eA6bWHdxqv/uvsO/fJ0brhQCC1wSG3EyuY8Yw0aXEKDUq113ydqgR2A3kdEhD6iMRul9cawWzJ
-	8s0g6h8Qz9oIeTOAoVQjtCQLbFxET0TwSmRm9zclJpqMYg15Y90oHtHqK8/Ye7SwHTqpGk4zgCkbu
-	ERX+aBsvIY3Nv9rQYgvA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=bwz8uCktdy+LGVuq6VgMOBr+FHvFSClKqyJd6fnpDiQ=; b=YGa0w9e1XV2myYvuCX6ShuvLJU
+	EMiK28oy+2/5dzRKXunAIer4DbAVXVxzChy6wSxDjYwEvk9nKrIdnSmb9SWNOJcqc3SXXZ29Soi/k
+	s/MVOScZKgfglnA5TSodAAX5emzISm0h7Qh3MRjzPdeff4JUaIeuwHz+6DHiMJKQBo2g7tyGcnpo0
+	ERE+Ce53WgkcgVnMOV8DmST7g4BRa84snMsmq7h8vxGkCadFnqRgguyT1FICYs3IUl4wCh62wHx6m
+	sj7mHrZ0Y/KEjCwUc5dIVfWLZdhF5Rud7bgRuPSDWujQoC8Bk7fhVnYD06NK6tXIElajClbnh9gzj
+	E0awxv1A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvk0-0000000AAxd-0qOU;
-	Tue, 22 Dec 2026 09:01:04 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xfvl6-0000000ABJF-2TTe;
+	Tue, 22 Dec 2026 09:02:12 +0000
+Received: from mail-westeuropeazon11013045.outbound.protection.outlook.com ([52.101.72.45] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvjz-0000000AAx8-1pZ7
+	id 1xfvl3-0000000ABHx-0sNT
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 09:01:03 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 30D7540576;
-	Tue, 22 Dec 2026 09:01:03 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B76001F000DA;
-	Tue, 22 Dec 2026 09:01:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930063;
-	bh=sElWTHU6BSS2smUPd+KOX4QDbMJi59jb85eDE5HgDG0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=krdwL8XKh/E4GIV0O+52lhwPVbeVUBcSmebWzGPwmK7LEHNbAXTNE89XYC/NHlVUT
-	 nZO+7rPRWRo2EgEnQMiKndK11xD7Brc1IW8PjuOl/lSb7cxXSYoAuuq0+yhdG+XR5Z
-	 AY0OOXvLRYNF/DdgnXpTIbdwbgbTa0/SgmCaKUs0x3Kv6mcHnUfrtY8PcaCrE+goxS
-	 XZ/0kyxUtbUgGEBAR8AbAnyt1we8WyO/ZoZJBMyk8HLrYXg2TQZ1jVZtpl9Gz7nn7I
-	 4IOzeNQsYFuhk8t/SvF1hfYzNhP7Le8hvY5SGTkJJIa/azbM1LQzgBUMQ0g4JVrbi4
-	 ClCc8QHgrw2pQ==
-Message-ID: <97b54e81-d704-4ba2-be8b-d089fcc2d2d0@kernel.org>
-Date: Tue, 22 Dec 2026 10:00:58 +0100
+	Tue, 22 Dec 2026 09:02:11 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=nZUNqfn8fc/Ibn4AFQiTC8TrVKewZmzbRCOk/UxzHSNvFL2afSOnuXkvOOT1GEk7+xjYocXOyimkbj6Shpwe3z1qmmQYlzdrjzYtyYqBm6KwPYhzHTzAO4x5TwFYOkWhoPweXNRPIV/uHJIM+et2tkcbJ71YyZdsLgmmRLwBE50flvV0YmblF8/kJJxnwnjIwQ7XNFXhZF7BlPA8QurxNHr295nuYRWWKtBHwpuIKifjQ8LJRxf4GKnBkXBD3FJYf+1/EYKihV0cKhPqnvxFLyno5DbSKVhgcDTyo0DLA31/Fz2dYLez28EEPX6+CHgOv0Psj0uAaqbPv2q54XPdvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=bwz8uCktdy+LGVuq6VgMOBr+FHvFSClKqyJd6fnpDiQ=;
+ b=qayq8U0qh2ZKtthfDyDjOsB4QcpH9eclsempLk5NUhtDNviLOI/2W9uDjvr0yQheEEtLHwhZIDKrnsUDnHRMwpVRI2mMNjh+S+4oPdHBWBfDSoQ0xe6v0RkTYR4++673FIqRHHSD8lroBKVJ3Iucq7XQvz5HRDD7lQQBE+8tee314r626vv6oexNeGA1m7eBIvaBTyEZRdQM4Jyy4uTrPWMiDBMN6GYdRB6Ip1nAIIFJwa/5WlOV3QU+WgdA6QZM0L7mMetNGFhF/vsEEzXc5q9+xQRry/zpYIMJpPsgDMFANwMhlHY2jn8OSxGlgUwhU/670Pq/0Rpai0dIqyqj7w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=bwz8uCktdy+LGVuq6VgMOBr+FHvFSClKqyJd6fnpDiQ=;
+ b=DhKs2uMeTevwOnAbL6nY9dBZd1BBVdBQGPEnaKiyo3adci3he5vqoYnFhv6QltOkEgcQXZtzQUnGAfwiSapA9Qhtiqw9XCuTfO2CNFehBOaFBDIDjlvIYtSJF3tritVtQRVCYDIH9Rrf5Evj5+n/BaVseT/0eZe4AhtUdwUQbM7eiMnJl6q3NPkF4boWYKoTOaHdmuSXWyb8ga+32h4X/SEcm0bRBrFHeP1AlKMAFEC6wO+dFWKsn7pMxWX3OXOIldmcjP3qx8DOenMMGL1dpkdjgeTc7Jnohk6TxjW8UPP7g+XD1qxwSlPJ0OIQ9fUT3Go9dTr4Hnk2d5ORujsh9A==
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ (2603:10a6:20b:7da::11) by GVXPR04MB10081.eurprd04.prod.outlook.com with HTTP
+ via P2P; Tue, 22 Dec 2026 09:02:01 +0000
+Received: from AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb]) by AMBPR04MB484752.eurprd04.prod.outlook.com
+ ([fe80::47e:af5a:c2c:93bb%7]) with mapi id 15.21.0731.011; Tue, 22 Dec 2026
+ 09:02:01 +0000
+From: Sherry Sun <sherry.sun@nxp.com>
+To: "Frank Li (OSS)" <frank.li@oss.nxp.com>, "Sherry Sun (OSS)"
+	<sherry.sun@oss.nxp.com>
+CC: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <frank.li@nxp.com>, Sascha Hauer
+	<s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, "devicetree@vger.kernel.org"
+	<devicetree@vger.kernel.org>, "imx@lists.linux.dev" <imx@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>
+Subject: RE: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
+ connector
+Thread-Topic: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 Key E
+ connector
+Thread-Index: AQHdjsVP1IjVZqmDDE+1mUMKEKTGLbdi8MqAgAXXlOA=
+Date: Tue, 22 Dec 2026 09:02:01 +0000
+Message-ID: <AMBPR04MB4847523B3C2AE8E6D44A126A0B9258A@AMBPR04MB484752.eurprd04.prod.outlook.com>
+References: <20261218-imx8-m2-v1-0-f7607dc37f5c@nxp.com>
+ <20261218-imx8-m2-v1-1-f7607dc37f5c@nxp.com> <ayVVs_wfl1cjaf9m@SMW015318>
+In-Reply-To: <ayVVs_wfl1cjaf9m@SMW015318>
+Accept-Language: zh-CN, en-US
+Content-Language: en-US
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+msip_labels: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+x-ms-traffictypediagnostic: AMBPR04MB484752:EE_|GVXPR04MB10081:EE_
+x-ms-publictraffictype: Email
+client-request-id: 30ce1145-1ac2-4434-b7b5-0e784160be77
+request-id: a7641912-10d5-45b6-c224-08df600a3dd2
+x-ms-office365-filtering-correlation-id: a7641912-10d5-45b6-c224-08df600a3dd2
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|376014|366016|19092799006|1800799024|23010399003|38070700021|22082099003|18002099003|261009223027099003|10067099003|261021123027099003|261021135927099003|261021121427099003|261102123227099003|261026121527099003|11063799006|56012099006|4143699003;
+x-microsoft-antispam-message-info: fJZah2e/zn6HBNALbW0zrBW8WMfTJUISux18vaRWJSJ7U6cEORPZFkzzddXHAyh887/wNOAeOIoIWW/wjzeSQ4sJLKEkcl5fSxvbK/ZR0H8tA3sT29UmDW8d84WeSdlPlApKjfiaVEnaM6CvNQimDn8YkgyEtQzdYFtOW1tOJQqKRWbfv9SG6SIAE/+USG6mwXj8c8Ee5zAlu5FFDyrkt7G6mhQMBgkXs+s30E8Z5PJFDCKs5jdagodNVcOwThJTlZLXxydrNODwwdNABCxWyrQXQRXtOYE31UhpKgB93bDfyq1v/PO9shsjmu+GchDD2+uAmk4/MUK1mOg+FFzmlwxuKiqUqJE+4q32QOKpr5sSHyuiVyYjEH4Gw5AuUi+TvLUWdBOekkL3GVNiOpMhhCqRQ5FDuiNZFJYbhJmsHM3FQx9vkEXGRT/+c03bksjvgaIM+JRu0m8IzxlHFnCpnqq+4yiMy4DRG23cWZjbF7710/YCJYO8sVYlSrlKpYxB/1C3gCYohA9BkQAgi9dAjbInsvIPkCzWKpENvDo+D3Y7VxZTRCCz2EZ40p8zV96YeApcyLw/ExCbW0Z4eOcuLHvvGKGMlUnASvrbt4wX5Gb75veX7c+tpWkiSOdFa8aGdy0sCl46uG6eZjANfT7AsD200V0EtP1KmtODz63DGdsMG1/AZ3QHd56TR4swEBEhBO2NeFK2Gg4IxecMm5V6iUA8tfObZqrQVyQ9c8FdEx8=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(366016)(19092799006)(1800799024)(23010399003)(38070700021)(22082099003)(18002099003)(261009223027099003)(10067099003)(261021123027099003)(261021135927099003)(261021121427099003)(261102123227099003)(261026121527099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?us-ascii?Q?sWmKVkzpvitm40Rxfprg0XjVX7MzW2OfZzpLJClYBDx8u5fdo/TaKV9VSkI+?=
+ =?us-ascii?Q?n8wU/6csDRmEV1kmiYWVhpmSDJDGkWJWREHayZh+1qu5r834S9F0zTHk3p6m?=
+ =?us-ascii?Q?pKkK7onXGUaKl+r+WYjUckcESUBYkpwJZ0vt9xTESszkYQRyy9ifQ+U1nXN5?=
+ =?us-ascii?Q?oGhvZEcCiwGgQ7tQiEtygvZvkNosOB/q4nro9xfsKj8TfZ+NEjJS2wg54Qep?=
+ =?us-ascii?Q?5RMH3+mAfPaYBZVPYUU/7lkTrDwWKNbXisphLmQJ/hWXdXHGcy/LeudCMPrI?=
+ =?us-ascii?Q?4JM1e63v+zaCjrKnFO6TG0rz63IC1IlTM89hJJAcWpsZb/R4jGILVKA4YL6l?=
+ =?us-ascii?Q?Yi83YO3rdT8b4PoSO7pjFgBEkVm/4zl3iP+p/XKUBxhG/pLuU1b2e5oC1mkj?=
+ =?us-ascii?Q?CkWEbzygCZpqpDZqrn4AjNE0FGkWf91NZoHq/jP5/rFNnJNLueGrpFUIaU4r?=
+ =?us-ascii?Q?ROc6DCFu7HqAiQCLaKgUUbV/7j/woArQU/8W7JMkHvZMttGYeCbCJFbVuvrE?=
+ =?us-ascii?Q?z1I/nKTWzS1S/fsD1fRmvRiTKOoBik2tM65WaBgutaTWm56D0RluHCDD0pQy?=
+ =?us-ascii?Q?AVQgAsqro+/T1SKg3+WbMOkuaRIQ7zm+FXADJr2QCCdsEp/CX0kXgX37+UWr?=
+ =?us-ascii?Q?3vQCibQJqQt/wWfxoDUHZv1qbeGY59JAkXcnJr/vV3KYKLY+lbWdBP1w+MgK?=
+ =?us-ascii?Q?6snt4aHbbKiXFhPkLodYDPDu2eRokrA0Hmm4qpteKD813gmpnrbtyb1OiE9c?=
+ =?us-ascii?Q?wIRIgSjCO0R3k1VL6K3pJfJCmvC1y1XTZ0pMtusR8lrgAW4nkqVurv11Zm7k?=
+ =?us-ascii?Q?unXG1ZG5IyHmBPndCc1SaywVCzoPJcNg0DY9UZq3BP/ba5gfGc90kijVHnBU?=
+ =?us-ascii?Q?7eJ2l5omhE8fVVADEvkTTtzYcuxif9oj/+p6wSdCnH4x9vESKdN5qc07Opfr?=
+ =?us-ascii?Q?facYLACSr7EkWRBOfbacFpshp3mi1R/DkM60rf+nqg1AX3cSpeMe7zLaDnNl?=
+ =?us-ascii?Q?VBIaKH1HfBMzUWgj/VjwOYOrd/8LVbeXAbCtDDDi7gqe0ApHfhhXnmY5mMm7?=
+ =?us-ascii?Q?pXLH0Lq8cqH/ww4ZCvibzSu4aW7MgDBic9sE8L73YaJlrMI711LqHgrf3fEo?=
+ =?us-ascii?Q?YZxTH0e7aVI2N3OJVw1/1Of0cXCqn1s95Q7KUWo77VvxvkI9iYx5hbW1cchv?=
+ =?us-ascii?Q?TVnfneKl22kcXuu6EsUwshF477Ht13aQmgFybhfPa7ec4xb5PrtPvS+PYCJ8?=
+ =?us-ascii?Q?hVjivZH/Hk9/yRtjwK4PSD+SuSnnlrCOdoRlN/0/yhEj3Qf7bkedxJJ+lKmc?=
+ =?us-ascii?Q?HZPyQdGwTa9u80ShHIhMwPoWr1eTmtqXYrb/eRNfKjFHA98aPWXr5HAEVKYO?=
+ =?us-ascii?Q?ikHntqFm/O1245fFtPzQaCon11BYkuXnPyEW6aTgNM3c6dPpdgOp/RPQazi+?=
+ =?us-ascii?Q?Z/kLYxsM3ObYRfmeL3pxCz75j3MA9L52pE12d17yx/C5yxWOAKaSo8VpBhIt?=
+ =?us-ascii?Q?WrUsHOpHZWOY6uq6RyOW5ZivpqHwvcKsba+GQ27+UEO8g2ZKt2d5lKcXDzwt?=
+ =?us-ascii?Q?X6wXv3sJtDh2QRiXM8BVQ4Qd58PcJeD4jHshgeYq+8Q6qUz10MqWgCzYgI26?=
+ =?us-ascii?Q?c/sgTZ7kmJKJ2X3ANezZbpJf38P1EnGFRKe+/NJvTlp3d/LB2tD71QXhgV4F?=
+ =?us-ascii?Q?VcVmsPvV8r+eClZIwMtuTHd765O+BhIXOW3qko2hY3OiFQM0?=
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: quoted-printable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v7 1/4] iio: adc: xilinx-xadc: Add helper functions for
- the device setup
-To: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Michal Simek <michal.simek@amd.com>,
- Conall O'Griofa <conall.ogriofa@amd.com>
-Cc: linux-iio@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, git@amd.com,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-References: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
- <20261221-togreg-v7-1-543f4ae2a589@amd.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261221-togreg-v7-1-543f4ae2a589@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB484752.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7641912-10d5-45b6-c224-08df600a3dd2
+X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 09:02:01.2194
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: 4roGYy8oSFOVh4N3RIjcmtnqRSldklB91NY61LyBa0v4QhYPSowubS3C7HFnFmIuBC4V4BXe9hMiI96hBtUkIA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR04MB10081
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_010209_246613_6228D6C4 
+X-CRM114-Status: GOOD (  18.59  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,62 +153,64 @@ X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22-Dec-26 7:26, Dileep Kumar Nagavarapu wrote:
-> Refactor the platform driver probe function by extracting device
-> setup and configuration logic into reusable helper functions:
-> xadc_device_setup(): handles IIO device allocation and basic setup
-> xadc_device_configure(): handles device tree parsing and bipolar mask
-> configuration
-> 
-> Move the bipolar channel mask calculation immediately after
-> xadc_parse_dt(), as the channel information used to build
-> the mask is populated there and remains unchanged before it is consumed.
-> 
-> This refactoring reduces code duplication and prepares for sharing the
-> common setup logic between platform and I2C drivers.
-> 
-> Co-developed-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-> Signed-off-by: Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>
-> Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
-> ---
->  drivers/iio/adc/xilinx-xadc-core.c | 115 +++++++++++++++++++++++++------------
->  1 file changed, 79 insertions(+), 36 deletions(-)
-> 
-> diff --git a/drivers/iio/adc/xilinx-xadc-core.c b/drivers/iio/adc/xilinx-xadc-core.c
-> index 8463b6268c89..60aa4e6ef52d 100644
-> --- a/drivers/iio/adc/xilinx-xadc-core.c
-> +++ b/drivers/iio/adc/xilinx-xadc-core.c
-> @@ -899,7 +899,7 @@ static int xadc_read_raw(struct iio_dev *indio_dev,
->  			return ret;
->  
->  		val16 >>= chan->scan_type.shift;
-> -		if (chan->scan_type.sign == 'u')
-> +		if (chan->scan_type.format == IIO_SCAN_FORMAT_UNSIGNED_INT)
+> Subject: Re: [PATCH 1/3] arm64: dts: imx8dxl-evk: Describe the PCIe M.2 K=
+ey E
+> connector
+>=20
+> On Fri, Dec 18, 2026 at 03:59:03PM +0800, Sherry Sun (OSS) wrote:
+> > From: Sherry Sun <sherry.sun@nxp.com>
+> >
+> > The i.MX8DXL-EVK has the PCIe M.2 Mechanical Key E connector to
+> > connect wireless connectivity cards over PCIe and UART interfaces.
+> > Hence, describe the connector node and link it with the PCIe b Root
+> > Port and
+> > LPUART1 nodes through graph port/endpoint.
+> >
+> > The M.2 Key E connector is powered by a 3.3V fixed regulator
+> > (reg_audio_3v3), add a reg_3v3 label to avoid confusion.
+> >
+> > The Bootloader like U-Boot doesn't enable PCIe for the i.MX8DXL-EVK,
+> > so
+>=20
+> Known other user (u-Boot) dosn't ...
 
-I'd probably do a separate patch which changes sign to format. These changes aren't even
-mentioned in the commit message.
+Ok.
+>=20
+> > this change won't have any side effects.
+> >
+> > Signed-off-by: Sherry Sun <sherry.sun@nxp.com>
+> > ---
+> >  arch/arm64/boot/dts/freescale/imx8dxl-evk.dts | 59
+> > +++++++++++++++++++--------
+> >  1 file changed, 42 insertions(+), 17 deletions(-)
+> >
+> > diff --git a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > index 71eff3efa6d3..d2dd83cd6000 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx8dxl-evk.dts
+> > @@ -42,6 +42,37 @@ memory@80000000 {
+> >  		reg =3D <0x00000000 0x80000000 0 0x40000000>;
+> >  	};
+> >
+> > +	m2-connector {
+> > +		compatible =3D "pcie-m2-e-connector";
+> > +		vpcie3v3-supply =3D <&reg_3v3>;
+> > +		w-disable1-gpios =3D <&pca6416_1 13 GPIO_ACTIVE_LOW>;
+> > +
+> > +		ports {
+> > +			#address-cells =3D <1>;
+> > +			#size-cells =3D <0>;
+> > +
+> > +			port@0 {
+> > +				#address-cells =3D <1>;
+> > +				#size-cells =3D <0>;
+> > +				reg =3D <0>;
+>=20
+> Need empty line here, check others.
 
-...
+Will fix, thanks.
 
->  static void xadc_cancel_delayed_work(void *data)
->  {
->  	struct delayed_work *work = data;
-> @@ -1293,15 +1355,19 @@ static int xadc_probe(struct platform_device *pdev)
->  
->  	ops = device_get_match_data(dev);
->  	if (!ops)
-> -		return -EINVAL;
-> +		return -ENODEV;
-
-Should be -ENODATA really.
-
-> +
-> +	indio_dev = xadc_device_setup(dev, sizeof(*xadc), ops->type);
-> +	if (IS_ERR(indio_dev))
-> +		return PTR_ERR(indio_dev);
-
--- 
-Kind regards,
-Joshua Crofts
-
+Best Regards
+Sherry
 
