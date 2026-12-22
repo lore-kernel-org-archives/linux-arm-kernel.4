@@ -2,71 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD2A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 19:47:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EFC7606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 19:51:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VNpbRdgq;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ObwV9I+h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PkGJzRaS;
+	dkim=pass (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=DVhL1Ns5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gDy08Dxqt5M8gRBKgMZB5Mgc9/NWs5qPQfcOCih0LUY=; b=VNpbRdgqgKvgk3
-	tYQvx26QyhcOeIuZBj+kjnaAgQ6273pckQ5qAHgX4jcUoU2ONhviMWQd1UVhx6Ul3Lf8JXXXNHUuk
-	5ijMs1NuiDRcvbBBUojtduNrEstZoI8hG048seAEJKYuJ0+ECHqyRwRX2zflCz9N+xTz7qh+SnysL
-	F6YaCG71p8POjyD2xN7nKjm105ZSJ1BB40iQvQmIgPmzmNL6fS3aoo1gn2q25FXjNHvGziHUfvDIU
-	J7/KqlTmzhZGLeZos+hW8lA+kQvGEks1WX3mNZxWAEQ7YeIgSzUSIev+3vAwX7wmQVxQNAeSq2WCX
-	EeiqSLTirlFAZqOyGD2w==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JZTc0slONAf/6oM+PEBH+cSLeTsePmFmdJMu1aPu7O4=; b=PkGJzRaSnyyHnz61ulvcVZ9MkZ
+	my8DF9G4q8kRUVewWRQGKvaV3Cf3zhK5yZB1sBUH2mVuc1TATRJMCT14fhr3bjjUR7FTrG0upsPTC
+	nwPXRvqcw0gqLKrkMC4Ed5Co1uxrgpoAu4VTkM/8igQgTG7ovGbXfach78wsdAjhvy8JOMqlKhgm/
+	WWVSh+hSrQBKvtb47aecguLuFmOxEULf0Usu7h1iaWDdnToo3PW97Cly9bIIzaHdfPdbrbDFggZ2b
+	FOuJ2Fr8IY/etLGaYg2eW9qynnWMFsG+5/VkOHdPGKTfVGYWvaHEduIItX0yZFaTO2NHsyHrS6l/x
+	N8mPqg/Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5pT-0000000BOfX-3viM;
-	Tue, 22 Dec 2026 19:47:23 +0000
-Received: from out-136.mta0.migadu.com ([2001:41d0:1004:224b::88] helo=mta0.migadu.com)
+	id 1xg5tZ-0000000BP6E-29Bz;
+	Tue, 22 Dec 2026 19:51:37 +0000
+Received: from out-204.mta0.migadu.com ([2001:41d0:1004:224b::cc] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5pR-0000000BOeh-0tPc
+	id 1xg5tW-0000000BP4y-1inv
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 19:47:23 +0000
+	Tue, 22 Dec 2026 19:51:35 +0000
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=Fs6cX6VlDiHjrJdPjpAc23cQTAzp1rjzntJa0AW146g=;
- c=simple/simple; d=linux.dev;
+DKIM-Signature: a=rsa-sha256; bh=dK86DzhBQaTuzoLswurm+Yp3B0iLqo/1Kq/Kce5IQSE=;
+ c=simple/simple; d=daika.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797968838; v=1; x=1798573638;
- b=ObwV9I+h7ZXCjqEyl3ZNL9GIxI/ErPKh/Tlpwg4RcaBqnooQqvBUTOOQQOPi8E1SCLqT2Wgl
- QiFcTmVxGsAxZn/9zdksIgQPHv1HpcWw4qau0A/PtluhBE4SViT9QD17aZpAQ3IOkyRzFJQapcV
- 2CkmD9ORIRImmWdEs3U+ePcg=
+ t=1797969090; v=1; x=1798573890;
+ b=DVhL1Ns5tH358pb3xu0ow5SyuPJF3ehHPL8FnC52WDFEGQglU6tRWk4jAwK+hf9F6t/xEdU1
+ w3oy6hmQto09OOtt9FqvxAMHtfqcMXFowxzDuOmDapVL5ABNwhysPq7tVJNrSmY/W2+FjWsoaXl
+ cC3mTNL1LOCiv82lWzs2DFi0zt0aVxndGMBEk7hYXMvhi4vmWbwB0SLm3m44OG847jV5Iqt14uP
+ +LQQJhWle2eZJXmtLJAkUx4K8O5upt1F0QK/OpFy380LN/1ySLlKepTKHXObEj4sNXg7ZR+g9x5
+ co3ODE9SwZ2c+72IYxHYtg4n3/DH5ki5WA0NQa1BZmh/Q==
 X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 9c90cb4060db6ef8;
-	Tue, 22 Dec 2026 19:47:18 +0000
-X-Mizu-Trace-ID: 9c90cb4060db6ef8
+Received: by mta12.migadu.com with ESMTPS id 6e010f2472170aac;
+	Tue, 22 Dec 2026 19:51:30 +0000
+X-Mizu-Trace-ID: 6e010f2472170aac
 X-Migadu-Flow: FLOW_OUT
-Message-ID: <821fcc22-5390-4dd1-a03a-46c18d257f04@linux.dev>
-Date: Tue, 22 Dec 2026 11:47:12 -0800
+From: David Lishchyshen <david@daika.dev>
+To: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jerome Brunet <jbrunet@baylibre.com>
+Cc: David Lishchyshen <david@daika.dev>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: [PATCH v2 0/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K (soul)
+Date: Tue, 22 Dec 2026 21:50:55 +0200
+Message-ID: <20261222195107.440675-1-david@daika.dev>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [External] [PATCH 0/7] drivers/perf: riscv: Fix various issues
- reported by sashiko in counter delegation
-To: yunhui cui <cuiyunhui@bytedance.com>
-Cc: Anup Patel <anup@brainfault.org>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>,
- Charlie Jenkins <thecharlesjenkins@gmail.com>,
- linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
-References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
- <CAEEQ3wnfO97pc5tTCjrw0H7aWEw9uCgEtvV2WhneHCC0nSE8EQ@mail.gmail.com>
-Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <CAEEQ3wnfO97pc5tTCjrw0H7aWEw9uCgEtvV2WhneHCC0nSE8EQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_114721_475613_EBA00B41 
-X-CRM114-Status: GOOD (  21.08  )
+X-CRM114-CacheID: sfid-20261222_115134_787158_09F6BCFF 
+X-CRM114-Status: GOOD (  11.05  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,90 +78,67 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
-	autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+This series adds initial Device Tree binding and board support for the
+Xiaomi TV Stick 4K (codename "soul", model MDZ-27-AA), based on the
+Amlogic Meson S4 S905Y4 SoC.
 
-On 12/22/26 2:38 AM, yunhui cui wrote:
-> Hi Atish,
->
-> On Tue, Dec 22, 2026 at 5:33 PM Atish Patra <atish.patra@linux.dev> wrote:
->> Address the issues reported by Sashiko's AI review [2-5] against the v10
->> counter delegation series [1] currently in riscv/for-next, as noted in
->> [6]. Most of the issues do not affect any regular functionality but are needed
->> for correctness and to avoid unintended side effects of misconfiguration.
->>
-> The seven Fixes tags point to v10 commits in riscv/for-next.
-> If v10 is reworked, those commit IDs could change. Is the idea
-> for the maintainer to fold the fixes into the corresponding v10
-> commits, or to send them upstream as separate commits alongside
-> v10? My understanding is the former.
+Device specifications:
+- Amlogic S905Y4 (Meson S4) quad-core Cortex-A35 SoC
+- 2 GiB LPDDR4 RAM
+- 8 GiB eMMC storage
+- Onboard MediaTek MT7663U USB2 Wi-Fi 5 / Bluetooth 5.0 combo chip
+- White PWM status LED (PWM_G)
+- Micro-USB power/OTG port and HDMI output
 
-I am fine with either way. The fixes tag are temporary because
-I was not sure when Paul is going to send the the PR to Linus.
+Changes since v1:
+- Patch 1:
+  - Collected Acked-by from Conor Dooley.
+- Patch 2 (addressing Sashiko AI review feedback):
+  - Drop permanent gpio-hogs for MT7663U power (GPIOD_6) and BT reset
+    (GPIOD_10) so they do not block proper power/reset management once
+    upstream S4 USB support is added.
+  - Fix vddcpu regulator supply property from vin-supply to pwm-supply.
+  - Drop unused pwm-dutycycle-range from vddcpu (voltage-table mode is
+    used).
+  - Bind pwm_j_pins via pinctrl-0 on &pwm_ij.
+  - Rename pwm-leds node to generic led-controller.
 
-If this series misses the merge window, then the fixes go in RC
-window and fixes tag will be updated as per the shas present in 7.5-rc1
+Notes on testing and limitations:
+- Bindings and the compiled DTB were validated cleanly with
+  dt_binding_check, dt-validate, and checkpatch.pl --strict.
+- Hardware configuration (eMMC, memory layout, PWM regulators/LED) was
+  derived from the vendor DTB and verified on real Xiaomi TV Stick 4K
+  hardware running a downstream 6.18 Amlogic kernel carrying out-of-tree
+  S4 USB nodes.
+- Because S4 USB/xHCI nodes are not yet present in upstream
+  meson-s4.dtsi, this mainline DTB has not been boot-tested end-to-end
+  on mainline yet (the stick boots external Linux installations over USB
+  OTG and has no exposed UART console header).
 
->
-> Since v10 can still be updated, could you send a v11 directly,
-> with these seven fixes and the earlier patch
-> "drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase"
-> folded into the corresponding v10 patches? That would give the
-> maintainer a complete series to pick up and let us review and
-> test the version intended for upstream.
+Tooling disclosure (per Documentation/process/generated-content.rst):
+An AI coding assistant was used during vendor DTB analysis, hardware
+bring-up debugging, and drafting the DTS and commit text. All changes
+were reviewed and verified by the submitter.
 
-That's what I said below and sending v11 soon.
+David Lishchyshen (2):
+  dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
+  arm64: dts: amlogic: add Xiaomi TV Stick 4K
 
+ .../devicetree/bindings/arm/amlogic.yaml      |   1 +
+ arch/arm64/boot/dts/amlogic/Makefile          |   1 +
+ .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 172 ++++++++++++++++++
+ 3 files changed, 174 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
 
-> Thanks,
-> Yunhui
->
->> This series applies on top of riscv/for-next independently of [7].
->> Pre-existing SBI PMU bugs (such as the unprivileged exclude_kernel
->> bypass via config1) are left out intentionally and will be a part of
->> a follow up series.
->>
->> The patches end up in a bit larger cleanup that I expected so I will
->> squash these to v10 and send a v11 in case Paul prefer that approach
->> as well.
->>
->> Tested in QEMU with OpenSBI across SBI and counter delegation modes
->> (non-retentive idle, kdump, KVM with/without SBI PMU, and SBI v2.0).
->> RV32 changes are compile-tested only.
->>
->> [1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com
->> [2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
->> [3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
->> [4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
->> [5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
->> [6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev
->> [7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes-v1-1-c4fb790358e7@meta.com
->>
->> ---
->> Atish Patra (7):
->>        drivers/perf: riscv: Fix cyclecfg and instretcfg writes for counter delegation
->>        drivers/perf: riscv: Fix legacy user access with counter delegation
->>        drivers/perf: riscv: Reject raw event codes wider than hpmevent
->>        drivers/perf: riscv: Fix counter state inherited across kexec/kdump
->>        drivers/perf: riscv: Reprogram delegated counters after suspend
->>        drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with delegation
->>        drivers/perf: riscv: Unify counter mask lookup and fixed-counter selection
->>
->>   drivers/perf/riscv_pmu_sbi.c | 279 ++++++++++++++++++++++---------------------
->>   1 file changed, 144 insertions(+), 135 deletions(-)
->> ---
->> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
->> change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
->>
->> Best regards,
->> --
->> Atish Patra <atishp@meta.com>
->>
->>
+-- 
+2.98.0
+
 
