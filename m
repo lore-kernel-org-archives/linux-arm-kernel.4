@@ -2,65 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BABDB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 19:24:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD2A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 19:47:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M9uvi8pH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mr/7eWHs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VNpbRdgq;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ObwV9I+h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=y0sZc7dk9Cr2pg41U8wtGihTpex2YW1RWIUah6nVmGs=; b=M9uvi8pHF91wDC
-	fR6PEMg6rRDNGhyidVVEQ8wmuxgj9A5PYOSCpG7dxdj8dmn2WftAdZjeiAmsFuq2wSg5Lr4DfMyIO
-	RmNe3Y/gGwjAhsYu1EmCaq7HdrBFq8+SfNa43ebJ3LpNr8onSMEF2E2L+T0D4BlBd+qfNk9H48DNo
-	LddScbupcK8r8XRwCdsH3QoFxsSe4lv10sju55OT84bDlA6YGfG78Nv9xy6areD3P+VWTGnVyx2xA
-	C/EWbRNMFDaacA2TPH6NlSEpswQzmCSPbLQ126RpE0zcK9gFO34382PmfV1bRd7YiNsGdJxqH4dST
-	1xQHUI80k4lnoJysoQ/Q==;
+	List-Owner; bh=gDy08Dxqt5M8gRBKgMZB5Mgc9/NWs5qPQfcOCih0LUY=; b=VNpbRdgqgKvgk3
+	tYQvx26QyhcOeIuZBj+kjnaAgQ6273pckQ5qAHgX4jcUoU2ONhviMWQd1UVhx6Ul3Lf8JXXXNHUuk
+	5ijMs1NuiDRcvbBBUojtduNrEstZoI8hG048seAEJKYuJ0+ECHqyRwRX2zflCz9N+xTz7qh+SnysL
+	F6YaCG71p8POjyD2xN7nKjm105ZSJ1BB40iQvQmIgPmzmNL6fS3aoo1gn2q25FXjNHvGziHUfvDIU
+	J7/KqlTmzhZGLeZos+hW8lA+kQvGEks1WX3mNZxWAEQ7YeIgSzUSIev+3vAwX7wmQVxQNAeSq2WCX
+	EeiqSLTirlFAZqOyGD2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5Sp-0000000BMll-21Uo;
-	Tue, 22 Dec 2026 19:23:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xg5pT-0000000BOfX-3viM;
+	Tue, 22 Dec 2026 19:47:23 +0000
+Received: from out-136.mta0.migadu.com ([2001:41d0:1004:224b::88] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5Sn-0000000BMlY-27Wv
+	id 1xg5pR-0000000BOeh-0tPc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 19:23:57 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ED8A344034;
-	Tue, 22 Dec 2026 19:23:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68AF31F000DB;
-	Tue, 22 Dec 2026 19:23:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797967436;
-	bh=y0sZc7dk9Cr2pg41U8wtGihTpex2YW1RWIUah6nVmGs=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Mr/7eWHs7zP4LjLvAML1olcCHPJiDS2xCpew4HUnNlUh0DZGmaahmxu3QZPMlatAZ
-	 ACRIUpUzeSUBB8R+esSTpj2qjiSplaQv/HY8qEH/+pupLfqBhyLVIbnnWxBGYq1Anh
-	 LMFVgD4wk7nh0EJR11Br5WaHh1GCtpdIEPeR2dP0oQRRREeUq3oIDSFHq0KJc1GOAC
-	 74/gBodj2/0udcHAag18csFjh/oouOPax1s6+AF6tigXcacPPq5Jy+cpKmvLbEEdN9
-	 bkGfWB2bldHrJY6fxh09/AOTVxd2CSwCAHYZIa2krtGpR2Wm/1DxL6C6Sv/L6gtifU
-	 LITYPBR1xIf5w==
-Date: Tue, 22 Dec 2026 11:23:55 -0800
-From: Jakub Kicinski <kuba@kernel.org>
-To: Abinash Ray <a-ray2@ti.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
- <pabeni@redhat.com>, Nishanth Menon <nm@ti.com>, Santosh Shilimkar
- <ssantosh@kernel.org>, <netdev@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
- <s-vadapalli@ti.com>, <u-kumar1@ti.com>, <srk@ti.com>, <danishanwar@ti.com>
-Subject: Re: [PATCH net-next 0/2] net: ethernet: ti: am65-cpsw: make ring
- sizes configurable
-Message-ID: <20261222112355.5ec016fb@kernel.org>
-In-Reply-To: <20261221083115.2203565-1-a-ray2@ti.com>
-References: <20261221083115.2203565-1-a-ray2@ti.com>
+	Tue, 22 Dec 2026 19:47:23 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=Fs6cX6VlDiHjrJdPjpAc23cQTAzp1rjzntJa0AW146g=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797968838; v=1; x=1798573638;
+ b=ObwV9I+h7ZXCjqEyl3ZNL9GIxI/ErPKh/Tlpwg4RcaBqnooQqvBUTOOQQOPi8E1SCLqT2Wgl
+ QiFcTmVxGsAxZn/9zdksIgQPHv1HpcWw4qau0A/PtluhBE4SViT9QD17aZpAQ3IOkyRzFJQapcV
+ 2CkmD9ORIRImmWdEs3U+ePcg=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by smtp.migadu.com with ESMTPS id 9c90cb4060db6ef8;
+	Tue, 22 Dec 2026 19:47:18 +0000
+X-Mizu-Trace-ID: 9c90cb4060db6ef8
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <821fcc22-5390-4dd1-a03a-46c18d257f04@linux.dev>
+Date: Tue, 22 Dec 2026 11:47:12 -0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] [PATCH 0/7] drivers/perf: riscv: Fix various issues
+ reported by sashiko in counter delegation
+To: yunhui cui <cuiyunhui@bytedance.com>
+Cc: Anup Patel <anup@brainfault.org>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Paul Walmsley <pjw@kernel.org>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
+ Alexandre Ghiti <alex@ghiti.fr>,
+ Charlie Jenkins <thecharlesjenkins@gmail.com>,
+ linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
+References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
+ <CAEEQ3wnfO97pc5tTCjrw0H7aWEw9uCgEtvV2WhneHCC0nSE8EQ@mail.gmail.com>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <CAEEQ3wnfO97pc5tTCjrw0H7aWEw9uCgEtvV2WhneHCC0nSE8EQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_114721_475613_EBA00B41 
+X-CRM114-Status: GOOD (  21.08  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,30 +78,90 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 14:01:13 +0530 Abinash Ray wrote:
-> The am65-cpsw driver uses a fixed number of descriptors for its TX and
-> RX rings, and users have no way to change it. This series adds support
-> for setting the ring sizes with "ethtool -G". The default sizes are
-> unchanged.
 
-## Form letter - net-next-closed
+On 12/22/26 2:38 AM, yunhui cui wrote:
+> Hi Atish,
+>
+> On Tue, Dec 22, 2026 at 5:33 PM Atish Patra <atish.patra@linux.dev> wrote:
+>> Address the issues reported by Sashiko's AI review [2-5] against the v10
+>> counter delegation series [1] currently in riscv/for-next, as noted in
+>> [6]. Most of the issues do not affect any regular functionality but are needed
+>> for correctness and to avoid unintended side effects of misconfiguration.
+>>
+> The seven Fixes tags point to v10 commits in riscv/for-next.
+> If v10 is reworked, those commit IDs could change. Is the idea
+> for the maintainer to fold the fixes into the corresponding v10
+> commits, or to send them upstream as separate commits alongside
+> v10? My understanding is the former.
 
-net-next pull request for v7.5 has already been merged, and therefore
-the net-next tree is closed for new drivers, features, code refactoring
-and optimizations. We are currently accepting bug fixes only.
+I am fine with either way. The fixes tag are temporary because
+I was not sure when Paul is going to send the the PR to Linus.
 
-Please repost when net-next reopens after January 4th.
+If this series misses the merge window, then the fixes go in RC
+window and fixes tag will be updated as per the shas present in 7.5-rc1
 
-See: https://www.kernel.org/doc/html/next/process/maintainer-netdev.html#development-cycle
--- 
-pw-bot: defer
-pv-bot: closed
+>
+> Since v10 can still be updated, could you send a v11 directly,
+> with these seven fixes and the earlier patch
+> "drivers/perf: riscv: Restore SBI PMU fixes lost in a rebase"
+> folded into the corresponding v10 patches? That would give the
+> maintainer a complete series to pick up and let us review and
+> test the version intended for upstream.
 
+That's what I said below and sending v11 soon.
+
+
+> Thanks,
+> Yunhui
+>
+>> This series applies on top of riscv/for-next independently of [7].
+>> Pre-existing SBI PMU bugs (such as the unprivileged exclude_kernel
+>> bypass via config1) are left out intentionally and will be a part of
+>> a follow up series.
+>>
+>> The patches end up in a bit larger cleanup that I expected so I will
+>> squash these to v10 and send a v11 in case Paul prefer that approach
+>> as well.
+>>
+>> Tested in QEMU with OpenSBI across SBI and counter delegation modes
+>> (non-retentive idle, kdump, KVM with/without SBI PMU, and SBI v2.0).
+>> RV32 changes are compile-tested only.
+>>
+>> [1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com
+>> [2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
+>> [3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
+>> [4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
+>> [5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
+>> [6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev
+>> [7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes-v1-1-c4fb790358e7@meta.com
+>>
+>> ---
+>> Atish Patra (7):
+>>        drivers/perf: riscv: Fix cyclecfg and instretcfg writes for counter delegation
+>>        drivers/perf: riscv: Fix legacy user access with counter delegation
+>>        drivers/perf: riscv: Reject raw event codes wider than hpmevent
+>>        drivers/perf: riscv: Fix counter state inherited across kexec/kdump
+>>        drivers/perf: riscv: Reprogram delegated counters after suspend
+>>        drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with delegation
+>>        drivers/perf: riscv: Unify counter mask lookup and fixed-counter selection
+>>
+>>   drivers/perf/riscv_pmu_sbi.c | 279 ++++++++++++++++++++++---------------------
+>>   1 file changed, 144 insertions(+), 135 deletions(-)
+>> ---
+>> base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+>> change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
+>>
+>> Best regards,
+>> --
+>> Atish Patra <atishp@meta.com>
+>>
+>>
 
