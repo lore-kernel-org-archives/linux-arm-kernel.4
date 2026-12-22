@@ -2,118 +2,166 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1DCC2606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:52:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1A0606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:57:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xss0LHbn;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=jyQ5ivrZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=q9MyQmDP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3KKFBtrB;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UfAQB31D;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TyALgSej
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Subject:Message-Id:Cc:To:From:Date:MIME-Version:Reply-To:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=H0rbbjP/HmzYfFBkmcgHy61hqfMJ5swLYJBhfhtB7p0=; b=xss0LHbnO8mDVQrLlRf7Ybw/c2
-	c/c68t+Oc55th/dRtZNwceUsyjmUh3Nm0GsvvwePjNGRNabdEksb0QOf9YzekzjEutQVfj6M9bXhJ
-	/GQbBIMv4Zl9EJnmDiVYGUrx3QlEIgRYSMl884MWi66IhlZwFXY2dNcPuYsXLfUWa3HSWsAnFluo7
-	e5iTO3tCN3FzE3JkWSIz93BdDxO0UfxcwMNeopoDnEDbT66hi7wnj1+JXCKakptNdZcgJpCZBIBIo
-	9QmBlp82uVVegGSR4bV740M7+034HwjDMEIbea4GVBBeSNaIoeFt2ELqc4oqdqOq3LZXBB126+khU
-	fDAhxY6A==;
+	bh=6uPikkPrzo/yXSe/JHlfYC09/nTvMtN+iU38F5/zBMQ=; b=3KKFBtrBOshNcmej827u/gDDqY
+	zV70wQmIw41z0AWso7z30SulvHfdJPKVg/SMsV0ZpMoEdBdDs2C614EaZSPKaQg/L58zC6aujm1ae
+	m0rin01Ve8AytqNouoAB/3jYbvfGTwKzoY47xaGqVE8x/j7P2+KsmkEVs+S0x45PXP7WYTOFJnDCX
+	Fk8FFN6ZZkCak27nksxRE3xGya+FK7n2qra8o7wrCJv0hbYFcPlOuBLd9NTNX+/i4INeCGHa3ErRq
+	s2F9j9H3a3vrWQsxQIeMIf3MABE0uWZevFY93AOwQQqhQvMY6BhdNmRLer5odspGRWWOBL2iXZWW3
+	MfV2ogWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg35e-0000000B8YA-05KR;
-	Tue, 22 Dec 2026 16:51:54 +0000
-Received: from fout-b7-smtp.messagingengine.com ([202.12.124.150])
+	id 1xg3BC-0000000B93F-3qJI;
+	Tue, 22 Dec 2026 16:57:38 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg35b-0000000B8XL-0ufx
+	id 1xg3BA-0000000B92i-19AL
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 16:51:53 +0000
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfout.stl.internal (Postfix) with ESMTP id 9246B1D0002E
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 11:51:46 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Tue, 22 Dec 2026 11:51:46 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm3; t=1797958305; x=1798044705; bh=H0
-	rbbjP/HmzYfFBkmcgHy61hqfMJ5swLYJBhfhtB7p0=; b=jyQ5ivrZMAKzb0iJOC
-	p9SlGlAulb1f9RSMYHMCrG1r2TuMlzp5lnWNqHVPAXj5oTsT9wA8zJFMUk4btlNp
-	DhhM9NigjD8c1jrCI3uzmF+YTzzkGEe1AI65gUlXMuCEvKz1CuytEWaugxURKRvM
-	NrKIF8kOVEQJLXZy2Y22HaYOMX3vlIBkwD146UdZ8TZJyNPzzVtwkfkCBHdcPhsE
-	XzOwwNAkMNJierLFeXOd0X6XUIp6jI+tDgIgbiPaR9FSAuo9u7i8KHC0AY66vFFd
-	njNFLhOITkfX2AUA7E39tTn7J6KYipWhZ0r9Sjr1BBb6lhIacsReRTo8nPs6UOWg
-	JTlw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm1; t=1797958305; x=1798044705; bh=H0rbbjP/HmzYfFBkmcgHy61hqfMJ
-	5swLYJBhfhtB7p0=; b=q9MyQmDP6Og/TEb/O1X1eSQNXTarzL6y1iJBpIj74iIe
-	wW6WZLlLvrNggb25sE2UwIVz/396M4ZUzaTXT8rJLWF6hW0VbPbtM0FLD0RfSGfd
-	T7FTJpKqmRqWbc0T/K8F9ceL2EApdob4l/l7/X2Vt10autElE7frZ7+ErFQtxEoY
-	NfxjFfUTK2R7HgigBptX58pAn7pw3uTstLwa2cPN8UDviEWcRc3l5Au/VE4CxNgb
-	HjxDa4bLkOdGvyccqyczsxoxM+R6IZ1cgA7Hb+VEunXT4jjtAgqvS+93GcAGdNn6
-	iKCdkNTXjVvQPx3S+ZLQRoFvrSoftMg+Zm3M+z3v7A==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797958305; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:myvDQthes9nB2cX6gH4CbQmuXyHr60E3lyzVV7hYin4pFKE
-	7LUweFMJoruPgKFRo8EJV7x76LXbea0/FaCmyKGDXLP6YdXsc1WK3srvZ3fXNPHk
-	BptOEnQx1+LxuelNHusO11oBlvdrtWbSUQ2yuN/It0zhCBCsTlMrIrr/uqi1ZNZd
-	6lDqTsz7EXjytMNguDdtsKO32ZKfUeMjWxX+MabdKi84dtjzM5aemetyFbVGND0R
-	m9TAY4zWJZQZWvfvdq0Gc0Cpd8hDMw/v8IABD0uZStQAGjFBFjQOkVC/q6hdQcM1
-	a8783XElWLRNBvWwJsjdRUH2kyLu5w8geic29qQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:VGpP+GFdEEEISzrtbyvrYUXhDfMN/S/d83fDw7Eal4Y=:ZJt8Q4T62gH+wdL939HLVoNVJtjMJfTs4Pyl+ZR7fx8=;
-X-ME-Sender: <xms:nqoqa5n5yxd5hG2XvDWDEB2Lbh3URlrCyElW1ba-cJilEd3TFJpJVw>
-    <xme:nqoqa_qPswZNe_swFZspkqauoBykQT3tlcVy6Kza8ZPiiXjNRj0qGC2Ej7c-2U7pZ
-    kTqoS3_fFCzgiUv7Lg7cnWXOTrHQK65ydkuLXbE_4JbIU2HI1RkhDI>
-X-ME-Proxy-Cause: dmFkZTF2MgDLEnD69sRAzfSENPc7/DqQT/1zwF6cUOMkiztMUKHaq55G1wYmU8J9uDxBQQ
-    iwGdcaHdDTcoJ4gRVoNy38jTow1nj0S88KTfty0H5Zo8PJ1M2cuOuMfQb3m0az+y2Sh3vN
-    mOvXXiWETHOuKwBSTwXj9vINurhsNL3wxQXQ0vAVQxEFtfDV2CMer3JX1pumBpd0c4jfWF
-    tPGYE1k0Naa33k5fXY358ASSav07smiMRRRUUSaH+9taxYaGQlWaQBrS08XFcmix/KGZ3q
-    KJeVBWGSjIzapO9+F96LFJwqkmDp9R70L8iBjdEMG7nExZznActl3Kmmo3bzchTdT1QJHy
-    QMQVYaJWUVv2i6C034oErduUeC496fDe8PWDGYRtEE2Bc+n09PkZ+8EGlJXiP15GsyeQDN
-    pIQL6Hp5XOFT5GHYhLMMPB//rQSnZ0r4Tgoj6vbBAxFc3rXdCOKZKuE9AeqDWL3nNfi6x/
-    Zpq29D9ck+mXjOiyOEs5MtxmUt6Cal4JZ/+XNaXqCjVz3f5Wo/mY6tiD+LY/UGd3fJOwcA
-    pms1irDyjI6sc26ZeOLUD0JOIQMwdpMVq2pxiA8/h86AfqiSBpi4yIaSyrRvTgasLcsgKa
-    u1P6gRHxPzYFva9fJp2KLterzHz/RGefm7tYCG4adBQ7dpAt1ECGktAIuUgw
-X-ME-Proxy: <xmx:n6oqa7TUNbmeflCcIF78cqvpPujaMRVJsSU7_jpUS1_bIToEVYkT8g>
-    <xmx:n6oqazovIoLE5PJI_dsZVA1qP1ZDEN32WzDFmmpDD4JV0zGKqxwf8Q>
-    <xmx:n6oqa5LKhpdMgJz-VBOm1gHclV41IYe5S2T1OFjyzTsoEbJoudnSCA>
-    <xmx:n6oqa2qWnH7p5fXJxZxBKk4tKHd7muZrWdt7tlNFOcZpaL03Wd4ApA>
-    <xmx:oaoqa94F-_ylkw6FkjvMCTDLaO-E9q3po2kpP3EQLkAvmNM-LJ9CLXtt>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id 4FB5832A00A1; Tue, 22 Dec 2026 11:51:42 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	Tue, 22 Dec 2026 16:57:37 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMELhuN1773893
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 16:57:35 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=6uPikkPrzo/yXSe/JHlfYC09
+	/nTvMtN+iU38F5/zBMQ=; b=UfAQB31D/WZbzfD1iPFDYOAxC7Y1BoCQJP39NF6J
+	6qeqYefXuIIlYWkglcHRhnF/ipbDWBdfQNKfQ3jSAgJiWfrje6hTTMXt1wAWFYbD
+	xyg+vA2yg2ddrf5zLKtzql0KMZdjNKRhVjI3xdA8CnbsejCesApZNIu4qRTTy383
+	7mg4HhuVbVxBy6kl290aH6YaVowFNj4OAQ2bl7GK6QesglbE9mcIhBKv+V7x5+3v
+	fgAMMPP1na+AI97WVhJI0A9kcSngfjYSlL9EkuznE1smxjreMClty5m1ghw1w3YM
+	4VQxTxdB3cTW3zaAmFA6VcuE5n3scNBc82JtofmkTs2DnQ==
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqtmqrm80-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 16:57:35 +0000 (GMT)
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f7607efe98so11752555ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 08:57:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797958655; x=1798563455; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6uPikkPrzo/yXSe/JHlfYC09/nTvMtN+iU38F5/zBMQ=;
+        b=TyALgSej6eN6+hJH/6EMKyts/kg9CJkqn5HBnaAO47qN+ef+ozvzIbBbzBSbJHUKSO
+         TzgvUB2rkApv9WEoRGBdDmlldO3cOt1Rx5mupNfZt4BgJBLCR5b+xgcv3/Vj51vSdqJJ
+         45FYVPuP+o0bbA8kiHNi3V50nt/ukaNie3nIbowMOGvKxUbAtlxZsbHcttxMjWOavf7u
+         itLQSWRWtzZJ5ItkveRPcs+XJbvieWRFP+AWQIBh3bkZXjkDDyCtWhvKQczdOz69sz7F
+         ANvsXi4YgOoXOHL5+m4+X3G5Vt7wAK0hGz3mjflrtySEe/nDQClMs71QI+pUdICjDkc8
+         PHiQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797958655; x=1798563455;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6uPikkPrzo/yXSe/JHlfYC09/nTvMtN+iU38F5/zBMQ=;
+        b=ujS0izHoyLMhz9w0W9IQ3RpD3vcz/mZUrcVQFsKk9DZf7RKyg8ZQ6PaBByz2THzSGg
+         Z6WkSazutTiPe7nhf7lr4FOPylAGTmv5EFNpwloKXKYO2CfbsPcLR1VNcX4XAMsl9Blq
+         7EzIbjJAjk75xHerrfpCmAY59IjXIg3YBoIE3peIymiYyrjoo9vj6oeQULmltG78cGex
+         Garh5Fwe/z8pK/9sOadhdplrtdgKgV82eybqMu5HYxfDbPYNfYfFHrjm6YSECEJrL+tU
+         pyU4j5XyEdV+023stnNS0UGnsHMNjL5pY/SWA5ltbhJUbssM4HFHkT3vVyIdJI5QikEi
+         r1nQ==
+X-Forwarded-Encrypted: i=1; AL+hErEug3fwC2i4JLKKtvhWKH6qYTxO/8GYu4uxsFfR8dYEPzXLBICcooqI9jdMjAgOfWTO1NwPgCfGqHl211VoTDEg@lists.infradead.org
+X-Gm-Message-State: AB4q+uGR7KXhtbFT+RHTX0zwKHyEFtnSKfgauNXXGZlPKliehJbh5/H/
+	LXYLKpBakzIaTsvXjjTt26V0hIsfvIu97WeX+UuBaFXcJGrQL5i1mM8qna92cPqJeH+7VD5Ulma
+	vp9WdeDCWYEQ4r/5LpOsmSBa3eBXmmAbsoFCSyuirIx3Fi93kp6z9HpbuVF71MHO4QWDCVYIylI
+	Xknw==
+X-Gm-Gg: AZFdTZcXJe2gjJv6gwfoT6zN/RlGLl0oFiNnAuPaa9tALH3RGou+/hSdoqr0jOijjtf
+	0padAhdGxBfu+z6NJoJTs38rSyPDRkDAX5qcPMhS5r7CBKdzBKhQ+V2chipfQNWsBLVMTrtom9/
+	NNIYMG2JCgTamiQ1ucwAdaRhd/OFxF3nGM0ACoxYgs+3lf0uin0C9kq+lz8XniRcUmkQPiqGLGy
+	SXDcX1C1Me2+JoXvKXSt1mjPc1NKdoHR6CdLUctEwGFQOgz47ghkj9qiwcwUctQZRJ6RW+DisY3
+	JLkqK2TGICI6krFqkPOKrAHXSWlZeb5RAf/3tfxP4TursZmkcKhcDae7pY8DdZ0jzOschmJPUqh
+	XX/6lDqRWWcuQFyZdCbvRax8tqqAkFXIc2wq+JvnoUz5sBJxXTIb10nTJ5Y7Frfldy6Lc0CFoMQ
+	==
+X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr2551381a91.67.1797958654699;
+        Tue, 22 Dec 2026 08:57:34 -0800 (PST)
+X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr2551333a91.67.1797958654103;
+        Tue, 22 Dec 2026 08:57:34 -0800 (PST)
+Received: from oss.qualcomm.com ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9b086e607sm17699794a91.7.2026.12.22.08.57.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:57:33 -0800 (PST)
+Date: Tue, 22 Dec 2026 22:27:23 +0530
+From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@google.com>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
+        Heiner Kallweit <hkallweit1@gmail.com>,
+        Russell King <linux@armlinux.org.uk>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Alexandre Torgue <alexandre.torgue@foss.st.com>,
+        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
+        Jose Abreu <joabreu@synopsys.com>,
+        Maxime Chevallier <maxime.chevallier@bootlin.com>,
+        Maxime Coquelin <mcoquelin.stm32@gmail.com>, netdev@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org,
+        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
+        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>
+Subject: Re: [PATCH RFC net-next 9/9] net: stmmac: qcom-ethqos: add Qualcomm
+ Nord support
+Message-ID: <ayqr8+tDRs91frmC@oss.qualcomm.com>
+References: <20260923-qcom_xpcs_nord_emac-v1-0-4b1c682af70f@oss.qualcomm.com>
+ <20260923-qcom_xpcs_nord_emac-v1-9-4b1c682af70f@oss.qualcomm.com>
+ <aypgwxAGLE6RmffH@QCOM-aGQu4IUr3Y>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-ThreadId: A61n2xjKcil-
-Date: Tue, 22 Dec 2026 17:48:43 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Linus Torvalds" <torvalds@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- soc@lists.linux.dev
-Message-Id: <9221c135-d5b2-47ed-bbc0-a226edc5ac10@app.fastmail.com>
-Subject: [GIT PULL 0/5] soc updates for 7.5
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aypgwxAGLE6RmffH@QCOM-aGQu4IUr3Y>
+X-Proofpoint-GUID: q8k3TAMJDULo1f7cHBrCcXL9LeAfGLxU
+X-Authority-Analysis: v=2.4 cv=S+NMU4sP c=1 sm=1 tr=0 ts=6b2aabff cx=c_pps
+ a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=EUspDBNiAAAA:8 a=fqhkWwEkq8NEDA0Fh44A:9 a=CjuIK1q_8ugA:10
+ a=GvdueXVYPmCkWapjIL-Q:22
+X-Proofpoint-ORIG-GUID: q8k3TAMJDULo1f7cHBrCcXL9LeAfGLxU
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MSBTYWx0ZWRfXyY4sQQnaBBr/
+ RUcHzwD12A6xdFlBo4AYxmsfXpJXW90VrxWeJ1eboxAVkHAI8wT9/b2pdouVpcqxmcS0GNbMxgm
+ Tqwwm6pjE7/hTPReqw+sr8MnYXch/l8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MSBTYWx0ZWRfXxOIVA/VgUPfs
+ bKXJBtjTmqtSpuvgFwL1xqPTPjPC4Jm7Yr9DF4vPSbROQXiRaeXZp097rskBUy1q0M5gnBIFuzl
+ CvaMoooMVTSB3XieejFKrOlB/VlMPjL5xqD2k1zU8D2hRPLtE6gcT9q98tUtmcECFHxDgMj3f9x
+ BpX6asRiA38NuBQzkIygcH6MHziiAdEsQn3lbVUuUoyo6ifwb7aTkI9OPlCtNfsKBnM3WvEOdZ1
+ tdCQgXKLPBZNClZxSq+w7gzM4ZUYNK4IKhuUYqu8Y3p6n8fio0+qTCi3fmVb9AZPdXWIzEYA3rz
+ 1gla2hVLIVMsIVWqc293MUaEFvEEEg68DOY/mjhlmDG44qoxQ17VWlfIRfXCwJDVKdruG/yDVjK
+ U5JYgefq3qpb0hmn0fksaI2Vxb81gZ/25XhouehZKTPAFp4FRJfg44KjD7LtZoZUIaXhSvAG2pl
+ LvE47t10v1sxIVfgmMQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-22_04,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612220051
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_085151_679304_5265DEB2 
-X-CRM114-Status: GOOD (  12.67  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261222_085736_314466_AFA92F9C 
+X-CRM114-Status: GOOD (  36.71  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,131 +172,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Linus,
+On Tue, Dec 22, 2026 at 07:36:35PM +0800, Shawn Guo wrote:
+> On Wed, Sep 23, 2026 at 06:37:35AM +0530, Mohd Ayaan Anwar wrote:
+> > Qualcomm Nord provides two ETHQOS controllers based on the Synopsys
+> > DesignWare 25GMAC IP.
+> > 
+> > The Nord integration uses platform-specific MTL queue, DMA channel and
+> > timestamp register addresses. It also requires wrapper programming for
+> > USXGMII operation and an EEE clock vote for PCS link-up.
+> > 
+> > Add the Nord platform data, select the DW25GMAC core, describe its
+> > register layout and configure the ETHQOS wrapper for USXGMII. Also add
+> > the platform-specific loopback control needed while the MAC is being
+> > initialized.
+> > 
+> > Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+> 
+> Hi Ayaan,
+> 
+> I've been testing this series on nord-rrd, where eth is an AQR113C
+> connected over USXGMII with in-band (Clause 37) signalling. That
+> exercises EEE, and I'm seeing a problem there.
 
-This is a large update from the SoC tree, about 50% larger than the
-7.4 cycle that was already the largest of the year to that point.
-In total, we have 1811 non-merge changesets, and 111971 lines added
-but also 72595 lines removed.
+Thank you so much for testing. I very recently got an RRD board but
+didn't run into this issue (tbh, I haven't really been testing EEE as
+I am pretty sure that the link partner I am connected to doesn't support
+it).
 
-As usual, the majority of the changes is for arm64 devicetree updates,
-but the RISC-V and 32-bit Arm changes are also larger than usual. We
-have added two new 32-bit Arm SoCs, ten 64-bit Arm SoCs and four 64-bit
-RISC-V SoCs. All of the added RISC-V SoCs are in completely new product
-families using new CPU cores, which is an unusual coincidence but does
-highlight how different those two ecosystems are.
+Anyways, I was about to send a v2 of this series after reworking the PCS
+driver and rebasing on top of Jitendra's latest version for DW25GMAC. I
+am pretty sure that this issue will persist, since the PCS needs
+additional programming for EEE (as per the databook).
 
-The largest single change is the removal of most of the remaining
-arm32 board files as well as the platform support for the NOMMU and
-ARM1136r0 based SoCs, which have all been deprecated in the summer
-for being unused.
+> 
+> Once the AQR113C negotiates EEE with a 1000BASE-T link partner, the
+> XPCS receive path breaks:
+> 
+> - on an idle link, the MAC counts hundreds of RX LPI enter/exit
+>   transitions per second (mmc_rx_lpi_tran ~42000 within a minute
+>   of boot)
+> - SR_XS_PCS_STS1 shows the receive link repeatedly dropping
+>   (latched-low), sometimes with the fault bit set
+> - traffic stops, and most boots end up with a link-local address
+> 
+> What I tried, on a failing boot:
+> 
+> - disabling MAC TX LPI (ethtool --set-eee tx-lpi off): no change
+> - setting LRX_EN/LTX_EN in VR_XS_PCS_EEE_MCTRL0: not reliable; it
+>   recovered once when written by hand, but having the driver set it
+>   at config time didn't prevent the failure
+> - clearing TX/RX_QUIET_EN in VR_XS_PCS_EEE_MCTRL0: the RX LPI
+>   flapping stops, but the receive link stays down and traffic
+>   doesn't recover
+> - disabling EEE so it is never negotiated (STMMAC_FLAG_EEE_DISABLE):
+>   10/10 boots good
 
-We previously did this in linux-6.3, which took the number of machine
-definitions from from 191 to 28 and dropped 93000 line of architecture
-code. linux-7.5 now reduces it further to just 7 board files and drops
-another 54000 lines, with further driver and architecture code cleanup
-already scheduled as followups.
+This is what I will do for v2 until I figure out if EEE works on this
+platform. If it does, then I probably need additional changes in the
+XPCS driver since the databook version which I have has a differing
+sequence than the one in the current driver.
 
-There are unfortunately a few more conflicts between the soc tree
-branches than I would have liked, as some contributions have been
-less careful about splitting their contents along the lines of the
-usual branches. There are also a few conflicts between the code
-removal and patches going into other branches. As far as I can tell,
-all of the conflicts have trivial resolutions.
+> 
+> Some observations that may help:
+> 
+> - With an external PCS, stmmac assumes every PCS-supported interface
+>   can carry LPI, so EEE is enabled by default on Nord.
+> - xpcs_config_eee() only programs the VR_MII EEE registers, which
+>   read as zero on Nord in this mode. VR_XS_PCS_EEE_MCTRL0 is left at
+>   its reset value (0x899c: LTX/LRX_EN clear, TX/RX_QUIET_EN set).
+> 
+> I'm not sure whether EEE over USXGMII is expected to work on this
+> XPCS integration, or whether it needs extra PCS/SerDes programming
+> (perhaps related to the "eee" clock this patch votes for). Could you
+> take a look?
 
-The most active developers by number of patches this time are:
-     50 Rosen Penev
-     47 Francesco Dolcini
-     45 Linus Walleij
-     39 Krzysztof Kozlowski
-     32 Waqar Hameed
-     31 Yureka Lilian
-     28 Konrad Dybcio
-     24 Frank Li
-     23 David Heidelberg
-     21 Stefano Radaelli
-     21 Rob Herring (Arm)
-     21 Igor Velkov
-     21 Chen-Yu Tsai
-     20 Leonardo Costa
-     19 Shawn Guo
-     17 Henrik Grimler
-     16 Sebastian Reichel
-     16 Peng Fan
-     16 Kathiravan Thirumoorthy
-     16 Ernest Van Hoecke
-     16 Biju Das
-     14 Shengjiu Wang
-     14 Neil Armstrong
-     14 Lad Prabhakar
-     14 Arnd Bergmann
-     13 Vaishnav Achath
-     13 Joachim Eastwood
-     13 Bartosz Golaszewski
-     12 Cristian Marussi
-     12 Abel Vesa
+Even I am not sure if its properly supported in the HW. Thank you so
+much for all the details. I will tinker around to figure out a way.
 
-The overall dirstat is
-   0.4% Documentation/arch/arm/
-   1.0% Documentation/devicetree/bindings/
-   0.5% arch/arm/boot/dts/arm/
-   3.1% arch/arm/boot/dts/aspeed/
-   0.3% arch/arm/boot/dts/broadcom/
-   4.9% arch/arm/boot/dts/nxp/imx/
-   1.1% arch/arm/boot/dts/nxp/lpc/
-   0.3% arch/arm/boot/dts/qcom/
-   0.8% arch/arm/boot/dts/rockchip/
-   4.5% arch/arm/boot/dts/st/
-   1.7% arch/arm/boot/dts/ti/omap/
-   0.6% arch/arm/boot/dts/
-   1.4% arch/arm/common/
-   0.9% arch/arm/configs/
-   0.5% arch/arm/include/asm/hardware/
-   1.0% arch/arm/mach-dove/
-   1.3% arch/arm/mach-footbridge/
-   1.0% arch/arm/mach-mv78xx0/
-   4.7% arch/arm/mach-omap2/
-   2.7% arch/arm/mach-orion5x/
-   2.7% arch/arm/mach-pxa/
-   2.6% arch/arm/mach-sa1100/include/mach/
-   2.1% arch/arm/mach-sa1100/
-   1.3% arch/arm/plat-orion/
-   0.9% arch/arm/
-   1.3% arch/arm64/boot/dts/allwinner/
-   0.4% arch/arm64/boot/dts/altera/
-   0.3% arch/arm64/boot/dts/amlogic/
-   3.9% arch/arm64/boot/dts/apple/
-   5.7% arch/arm64/boot/dts/freescale/
-  27.4% arch/arm64/boot/dts/qcom/
-   0.8% arch/arm64/boot/dts/renesas/
-   3.8% arch/arm64/boot/dts/rockchip/
-   0.3% arch/arm64/boot/dts/st/
-   1.6% arch/arm64/boot/dts/ti/
-   0.3% arch/arm64/boot/dts/xilinx/
-   0.7% arch/arm64/boot/dts/
-   0.3% arch/riscv/boot/dts/spacemit/
-   0.3% arch/riscv/boot/dts/tenstorrent/
-   0.7% arch/riscv/boot/dts/ultrarisc/
-   0.3% arch/riscv/boot/dts/
-   0.3% drivers/firmware/arm/
-   1.1% drivers/firmware/xilinx/
-   0.4% drivers/firmware/
-   1.0% drivers/platform/raspberrypi/vc-sm-cma/
-   0.4% drivers/reset/realtek/
-   0.7% drivers/reset/
-   0.5% drivers/soc/qcom/
-   1.3% drivers/
-   0.7% include/dt-bindings/clock/
-   0.3% include/dt-bindings/
-   0.4% include/linux/
- 1840 files changed, 111971 insertions(+), 72595 deletions(-)
-
-      Arnd
+	Ayaan
 
