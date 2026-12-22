@@ -2,72 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDFF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:42:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DF77606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:48:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VfJL+Zyk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jIymuXr+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oF/E/UoF;
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=q16ZZ19g
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gtd5TZcpo5FIUISwgDGduByFtcG3juUnPVgLFK4FwAA=; b=VfJL+Zyk7V6hMi
-	RvyHh358SFIBIY01nDmpPEQ8frtBA/bCHEJ7WHPGZBneXEg8/EZhBYZ9POkWsD3q6/b0c3bEtYsjZ
-	dxNxnOlE/PWpqz/zs+N27YUzmsfzZwHZdC9Tqwq7AWv2Gx0dSLIeSFk0rn3g22YOtKcJcpc4JtY93
-	u4bWZq2XNVQIIG8POP5XzrhNAHKZIurUg9sJn1adyHF7QXs9O3OnechZO0xL87UwtO/k+J5LnHCbH
-	Nb/O48M+mrZDTwvPmF4eXvaxQNqy3uUpgaQ4ERfmRciSlCS5DlmBqMsZvqlWy6vPE7JJK45i1EJSN
-	IU4EtMzTiHGQntVfAO8A==;
+	List-Owner; bh=d7mpBOiHxUm4kb9vprXquClWDdZSbOYxuwFgjDXXJIA=; b=oF/E/UoFjWskyj
+	vPNaWElXgI2K84RPrYk5x0gVSz5vJQr/M6TnZrNgDat1l4LB6ycjcm8bXQu3LtEC5S44tpf2frfIs
+	VOpiyseDpO8wBqUt60if5DNSVIlOsaH7T28jZ0JO6ybL4i6FnfkqjGakranLSeYCZvNy+SOtQyfas
+	ug6bAYwgWK/HxWUhw+FTu5uqoVXBZaU7ipKWd+7f/0ZApwJU7/bM4q5BmKnuwi1hX9vy35BbVFyPa
+	gbBsuojOxPiNMMdcD7m86CckfOR6GLuq8KVGer3hgkVuiNOjSv1On5z8g2IzhomVxpLv0rgirj8sY
+	X+0hW7SidLlfTKzQOEFQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6gr-0000000BWHK-2tnQ;
-	Tue, 22 Dec 2026 20:42:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xg6mo-0000000BXJp-3Wzo;
+	Tue, 22 Dec 2026 20:48:42 +0000
+Received: from pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com ([44.245.243.92])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6gg-0000000BWBq-0IZY
+	id 1xg6ml-0000000BXIf-1lrE
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 20:42:22 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D00EB4068A;
-	Tue, 22 Dec 2026 20:42:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 973611F000E4;
-	Tue, 22 Dec 2026 20:42:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972141;
-	bh=gtd5TZcpo5FIUISwgDGduByFtcG3juUnPVgLFK4FwAA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jIymuXr+pW791cWRmU6hZxnivpRVktbhIcHCf1+4GntICRvJzePcm1Yrta99hy/gY
-	 nLjsDX/SeDiSq5kBYtNO6/8w3lnF6bOED33my9taGGQbJJhxv8qTgThWlCMAmBNiIi
-	 v31Cibft8pzpyRlQswgOpWVOW7SX+L5GA8x7wBgK7qPpUaumn9zrtMs/IP1BEhv7yL
-	 qM3p/n9CJSOG8h2jDRGBMMeMIHtzilSzMB0vOyf9m07r5sognmUxlbxzMVZj16fEGG
-	 Dlhua5Flv++joWtAp4sjyTB1+Mx1V4PbMd17GZpkUES3GIVWgD34ABBAek5In8yADd
-	 FskZIS2K/3x+w==
-From: Andrii Nakryiko <andrii@kernel.org>
-To: bpf@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	linux-perf-users@vger.kernel.org,
-	peterz@infradead.org,
-	jolsa@kernel.orrg,
-	rostedt@goodmis.org,
-	mingo@redhat.com,
-	acme@kernel.org,
-	namhyung@kernel.org,
-	linux-kernel@vger.kernel.org,
-	leo.yan@arm.com,
-	Andrii Nakryiko <andrii@kernel.org>
-Subject: [PATCH bpf-next v5 4/4] selftests/bpf: Run stacktrace_ips raw_tp, tp and fentry tests on arm64
-Date: Tue, 22 Dec 2026 12:42:06 -0800
-Message-ID: <20261222204206.847953-5-andrii@kernel.org>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261222204206.847953-1-andrii@kernel.org>
-References: <20261222204206.847953-1-andrii@kernel.org>
+	Tue, 22 Dec 2026 20:48:40 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797972519; x=1829508519;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=d7mpBOiHxUm4kb9vprXquClWDdZSbOYxuwFgjDXXJIA=;
+  b=q16ZZ19gGtgHLXCdn+DNJi8Fvd+VKIhPn2Pqgefw09TclNrvrkH9QLwX
+   on849PdNslgkjzHtVMAQSXImPPE+VG3C+ZY/oqo80Isnx8bmBQ+xduBfy
+   cVBCeuMN0Gnc7o2szrTdZXVakwPXNWklXtzrwJAzDzUtkaYZ5AGGBESxv
+   MgII5Us1sN3f42iYb8Xi+TcKXS4zC7nWng/DaEoRiznXQZv7XfVwq6ova
+   K6UlL+J6B+eYdEjh62/ISxQj5tG0mJ+I2E5Vto3ycVldO1/yElup8wn53
+   EpuLdiQmLStgXAU57H3pMwsnqhNnf0Ms9dXnEXtj/0tdO47XUhoU46EK0
+   w==;
+X-CSE-ConnectionGUID: MBPiPvHFR+aIzFGWBfQ+lQ==
+X-CSE-MsgGUID: /djjgIeNR3m2x7j5QmIylg==
+X-IronPort-AV: E=Sophos;i="6.29,121,1794873600"; 
+   d="scan'208";a="37239691"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-001.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 20:48:36 +0000
+Received: from EX19MTAUWA001.ant.amazon.com [205.251.233.182:18337]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.11.172:2525] with esmtp (Farcaster)
+ id ee10545a-bc09-4a6f-8f3a-b699d91ac654; Tue, 22 Dec 2026 20:48:35 +0000 (UTC)
+X-Farcaster-Flow-ID: ee10545a-bc09-4a6f-8f3a-b699d91ac654
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWA001.ant.amazon.com (10.250.64.218) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 20:48:35 +0000
+Received: from u34cccd802f2d52.amazon.com (10.106.178.20) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Tue, 22 Dec 2026 20:48:33 +0000
+From: Haris Okanovic <harisokn@amazon.com>
+To: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>, "Mark
+ Rutland" <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, "Ingo
+ Molnar" <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+CC: Haris Okanovic <harisokn@amazon.com>, Alexander Shishkin
+	<alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, "Ian
+ Rogers" <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, "James
+ Clark" <james.clark@linaro.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v4 0/3] perf: Manage single-CPU PMU affinity in perf core
+Date: Tue, 22 Dec 2026 14:48:20 -0600
+Message-ID: <20261222204820.602207-1-harisokn@amazon.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261209204223.2830795-1-harisokn@amazon.com>
+References: <20261209204223.2830795-1-harisokn@amazon.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_124839_507124_660AEC36 
+X-CRM114-Status: UNSURE (   5.04  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -11.9 (-----------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,108 +96,19 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The raw_tp, tp and fentry subtests check stacks unwound from
-perf_fetch_caller_regs() regs. Now that arm64 no longer reports the
-caller twice for such regs, run these subtests on arm64 as well, where
-kernel stacks are always unwound through frame records.
+Gentle ping on this series.  Any comments or suggestions?
 
-Leave the kprobe, kretprobe, kprobe_multi, kretprobe_multi and fexit
-subtests x86-only: on arm64, kprobes at function entry miss the probed
-function's caller, and fexit stacks have an extra entry for the traced
-function. The kretprobe subtests pass on arm64, but don't use
-perf_fetch_caller_regs() regs.
+Thanks,
 
-Signed-off-by: Andrii Nakryiko <andrii@kernel.org>
----
- .../selftests/bpf/prog_tests/stacktrace_ips.c     | 15 +++++++++++----
- .../testing/selftests/bpf/progs/stacktrace_ips.c  |  5 +++--
- 2 files changed, 14 insertions(+), 6 deletions(-)
-
-diff --git a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-index a03d4c10c469..aee46543f390 100644
---- a/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-+++ b/tools/testing/selftests/bpf/prog_tests/stacktrace_ips.c
-@@ -2,7 +2,7 @@
- #include <test_progs.h>
- #include "stacktrace_ips.skel.h"
- 
--#ifdef __x86_64__
-+#if defined(__x86_64__) || defined(__aarch64__)
- static int check_stacktrace_ips(int fd, __u32 key, int cnt, ...)
- {
- 	__u64 ips[PERF_MAX_STACK_DEPTH];
-@@ -47,6 +47,12 @@ static int check_stacktrace_ips(int fd, __u32 key, int cnt, ...)
- 	return err;
- }
- 
-+/* arm64 always unwinds kernel stacks through frame records */
-+static bool unwinder_ok(struct stacktrace_ips *skel)
-+{
-+	return skel->kconfig->CONFIG_UNWINDER_ORC || skel->kconfig->CONFIG_ARM64;
-+}
-+
- static void test_stacktrace_ips_kprobe_multi(bool retprobe)
- {
- 	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts,
-@@ -106,7 +112,7 @@ static void test_stacktrace_ips_raw_tp(void)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	if (!unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-@@ -149,7 +155,7 @@ static void test_stacktrace_ips_tp(void)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	if (!unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-@@ -244,7 +250,8 @@ static void test_stacktrace_ips_trampoline(bool retprobe)
- 	if (!ASSERT_OK_PTR(skel, "stacktrace_ips__open_and_load"))
- 		return;
- 
--	if (!skel->kconfig->CONFIG_UNWINDER_ORC) {
-+	/* on arm64, fexit stacks also have a frame for the traced function */
-+	if ((retprobe && !skel->kconfig->CONFIG_UNWINDER_ORC) || !unwinder_ok(skel)) {
- 		test__skip();
- 		goto cleanup;
- 	}
-diff --git a/tools/testing/selftests/bpf/progs/stacktrace_ips.c b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-index df10ef3cb14d..11dfebd4ddb2 100644
---- a/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-+++ b/tools/testing/selftests/bpf/progs/stacktrace_ips.c
-@@ -19,14 +19,15 @@ struct {
- } stackmap SEC(".maps");
- 
- extern bool CONFIG_UNWINDER_ORC __kconfig __weak;
-+extern bool CONFIG_ARM64 __kconfig __weak;
- 
- /*
-- * This function is here to have CONFIG_UNWINDER_ORC
-+ * This function is here to have CONFIG_UNWINDER_ORC and CONFIG_ARM64
-  * used and added to object BTF.
-  */
- int unused(void)
- {
--	return CONFIG_UNWINDER_ORC ? 0 : 1;
-+	return CONFIG_UNWINDER_ORC || CONFIG_ARM64 ? 0 : 1;
- }
- 
- __u32 stack_key;
 -- 
-2.53.1-Meta
-
+Haris Okanovic
+AWS Graviton
 
