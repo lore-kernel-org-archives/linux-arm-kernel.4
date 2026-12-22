@@ -2,96 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FC5F606A33F
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 07:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BA84606BD49
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 07:47:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yiFvw8Pi;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OXx2tVxT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T/XgXyJr;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=ZNEY8iql
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iG7xYQq72AlE/vxGjqO9J35b+pmYY07veTJtAGtSkQY=; b=yiFvw8Pi71gnVL
-	dczRo49cfrKY3+F4C+knXzUb0pqtTUOU2VACkOP/P6K6DCRUnTSee5kyoxvMA6Z5qK/Ya/MiM5S1Z
-	7Lqq2U4oymBAuIzM9ZfibsoCPimYY8vUBmwTjxpdYicg2Jn45fk/lTkWhFD8S+b05rxxmrHciJrSz
-	aBYoVFRmaET9PvI8jG+dSsr/zVnDbtnV28kws/oo7C07RCFgmWmRHZ/YjY35XnWMQ/EqwjKDRdRq6
-	pj9ekdf+/C8vY6felVsYoRNtZaa4W4b5vuwpXytb69gdWA+gRk2xT41dT44zPMyxz2f+H2OjMkIWh
-	F3R3b7sKdNRBOdCsezGA==;
+	Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=GtQoJdTvKxuaAydi+wlfgDEccOMsOq4euAawPdeiUOs=; b=T/XgXyJr5mvtiIpM/9siV1KafR
+	wwnkvD0dkUO5IizeFOZO2XkHNZKqyL+MqVc0317n0gCX4SJJAgaQSt65enoZ57ppn0bxhxjpa3SyN
+	/Yr+s6Khvkvwx8s+FusS2JCr+OnpGNqjbSP5idfIHTnRpniJU8R/Bt264YQQOwOCM8tPP9fVfWPFD
+	gH7rN4zEEjPIwcKBqYLRLjFQf2KWr6TkFA1cyevGm0fW6h/L7AilOmi3foELFESlEnpMSFp/t0kFW
+	sJ0yJD7TyzOpxa0H++sU4eGg59r7nbSb+I/19RSeC2HmSbxtfQFzp7S9STne1Uq4e+z1499not9Ut
+	YujZGhIg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfuaZ-00000009y2L-3OLY;
-	Tue, 22 Dec 2026 07:47:15 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xfuaj-00000009y9i-0BIN;
+	Tue, 22 Dec 2026 07:47:26 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfuaX-00000009y1Y-0qKM
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 07:47:14 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4f06b3122d6so187534f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 23:47:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797925631; x=1798530431; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iG7xYQq72AlE/vxGjqO9J35b+pmYY07veTJtAGtSkQY=;
-        b=OXx2tVxTci90cZQ1es/Ivqf6ABr8P1/bXQFjc/prAnRXYRV4fRvocfsjbPbIgBW1g7
-         ylA9ssuiNPamS6LE7cO5gLE+xU5Ff9O4ajqLt/66vIIFjWYdXBIdtRl/Lw6YK8V6Nt0U
-         v9WCLMkJsjmmEiI/d0E+3XLR6R+YPCcJZDxkzIwCevTct8rB0akUimK15jXEwwRQ2mVq
-         yb5LEDxd5xWim+Dr28lBRnP+tXFl4nbkpXgFbGCymhdjUT5z158CROxpVgA4RhU+dXLt
-         bAPe13fGooGTOfSii6QLc5CvARTDD6kvuADXdUj8BGpDMxn8GW5rQCbnGYqRCgmJXuZu
-         iKKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797925631; x=1798530431;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iG7xYQq72AlE/vxGjqO9J35b+pmYY07veTJtAGtSkQY=;
-        b=tDA2JSRsLVaYidRbDqDlbDem+Bv5pmJ1H2oeS0wlPgMRL4OmIktRyqpCzkmQwjuf7l
-         LOZn7FJ9I4ePzmXK1g+tt8zu20hFGU8MP+sIFhNCm+jhk6NC6S1l1nQC/Hp/WEDxg1Z2
-         d76GZ4Z7Ip9Ra0K95/9UH3xmcfWVjOGZMCiXK0wV4XUUkYGVkLTEEmWpL8JIiMX7KNDK
-         VX7OWoi54OEfJ6wUhmbqc6e3fZPjI/7H9oz+khd7K4wCREETas1AL3EAqmMRsE42KHWZ
-         tRw5lVE3zInKAAxCocdIL2jm1HMULCSfJ2/b5clyNAPMQ8qBeZh0TR9v49aF3G5CW/RY
-         bIhw==
-X-Forwarded-Encrypted: i=1; AL+hErE0c4GFn4LBG0ap6FGq7QlJo6GizqYMlb6TcGEZqKhInChCIfu756yXY4GuXQtyg19vIzPkkN6wjIs4U75Xzdxz@lists.infradead.org
-X-Gm-Message-State: AB4q+uFT5S858WH6i+LKUKtjcN+t5sRvzETcDTkinu/zL3i6K95LFvuJ
-	vlzKDvMCzknxAgD7SjDUqM8/LKRt9BHLNEd5U/QYo39C08bOxbX1WXC52oN7QGjzseg=
-X-Gm-Gg: AZFdTZdroZ1ME9+32lXvhUNhkAVX3M7XMyEXywrFr5dlk2Fp/O4tIS++DhEQ3JP87kl
-	angmxY3HLlW5jU/JLNcDbPg/jY67wEKJ0Iv6IHonztl1xdJ9AJEdbMuwZgBBpFOp0dsuAiasRri
-	+9LlFtOOjAwLPjp3iDY5tIcsUHRuIN8B8Uxq9KUPw1i2Md7C+zzeLL+tlm9l8RnDo/SUo5VmfPA
-	PkJZUrpR0r2r5cLYpg5ajtFeynVE3jxeE1wmzhRFwG8wVB4sCAfyVF/VU4EHvraGKSpdnU0zrz7
-	9wmquSon4PQtrR0aqDObzn0FmDNH9r2kR2drV1LtM1NrzbPJGRcUswtz+8p8aFp9iy3kXN0BL5l
-	TiE+w3JZHL69Bo701C3SOo4l0ebOZ6Cq9ZZ7O9ZohR6eZZnbKbZ11frlhvMwfVvJiOXURwiXhpc
-	ztq5Q9t0oFJQEMOa194wBZUP4Lg2mdpyrjKlip1raSVHHRB+NzVz9XCjQVZcTzEdaHzW66wSWqS
-	hrYEZ7TW+/Ez1ynRKbObrWdrI4OLq4kZLDedTg6lXyirPXuBpMLvwSOvo87XXCUxCucb+kqgclm
-	PfSS8C42/oEpPK3+dMIUdW4EMgHxuRG3NE53pR0rXAZfBsqX/mJsJAzDFJ2JVbX+OCDpnQo08jj
-	Ncw956ol99DgxTLdc8WB/2WFmeQ==
-X-Received: by 2002:a05:6000:2011:b0:4e3:a4e:4370 with SMTP id ffacd0b85a97d-4f00deea025mr1915284f8f.34.1797925630535;
-        Mon, 21 Dec 2026 23:47:10 -0800 (PST)
-Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm18540519f8f.19.2026.12.21.23.47.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:47:10 -0800 (PST)
-From: Jizon S Arakka <asjizon@gmail.com>
-To: asjizon@gmail.com,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] platform/raspberrypi: vchiq: Fix message and reference handling in the char device
-Date: Tue, 22 Dec 2026 11:47:03 +0400
-Message-Id: <20261222074705.175565-1-asjizon@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <n>
-References: <n>
+	id 1xfuaZ-00000009y1a-49ZI;
+	Tue, 22 Dec 2026 07:47:17 +0000
+X-UUID: e443ab32fddb11f1a170bf5142e12a73-20261222
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=GtQoJdTvKxuaAydi+wlfgDEccOMsOq4euAawPdeiUOs=;
+	b=ZNEY8iqlYaP4kgarfpruGCeseIYhoJn+iFI2+fnb7uBoRxt+k29L1aV2LOQpA8yt3mHFyqTZkde41uTWy0R4KfOIdmq0iBHc6hBEWVKYL3JihHcopdlCIyfWoROu0ehrU0uz9sAMrtQldWEoRPbxRBGjrWJAnlKC8sxtSRjfQak=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:7e3f5ccf-8162-420f-8f03-46d24dd2f513,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:011b8094-d715-427b-a18a-45f9b170d9b9,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
+	|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: e443ab32fddb11f1a170bf5142e12a73-20261222
+Received: from mtkmbs13n1.mediatek.inc [(172.21.101.193)] by mailgw02.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1022925728; Tue, 22 Dec 2026 00:47:09 -0700
+Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
+ mtkmbs11n1.mediatek.inc (172.21.101.185) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 15:47:06 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 15:47:06 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Bin Liu <bin.liu@mediatek.com>,
+	kyrie wu <kyrie.wu@mediatek.corp-partner.google.com>, Hans Verkuil
+	<hverkuil@kernel.org>, irui wang <irui.wang@mediatek.com>, Nicolas Dufresne
+	<nicolas.dufresne@collabora.com>, <linux-media@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
+CC: Kyrie Wu <kyrie.wu@mediatek.com>
+Subject: [PATCH v21 00/13] media: mediatek: jpeg: add MT8196 JPEG support
+Date: Tue, 22 Dec 2026 15:46:50 +0800
+Message-ID: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_234713_257431_1D25BDCB 
-X-CRM114-Status: GOOD (  13.10  )
+X-CRM114-CacheID: sfid-20261221_234716_045518_A8D74BE8 
+X-CRM114-Status: GOOD (  16.14  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -103,41 +90,161 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two fixes in the VCHIQ character device found while reviewing it.
+This series fixes multi-core JPEG buffer handling, streaming stop,
+resolution changes and power management, and adds MT8196 JPEG encoder
+and decoder support with SMMU stream-ID configuration.
 
-Patch 1: VCHIQ_IOC_AWAIT_COMPLETION releases the message of a
-completion and drops the reference held for a CLOSED notification
-before it copies the completion to userspace. If that copy fails, the
-same completion is handled again later, so the message is released
-twice and the reference is dropped twice.
+Patch summary:
+  01: Use the actual hardware core count and reject counts beyond capacity.
+  02: Limit buffer payload sizes to the allocated plane lengths.
+  03: Correct the source-buffer structure size and layout.
+  04: Return queued buffers and wait for in-flight buffers at STREAMOFF.
+  05: Move multi-core clock/PM handling to components and reject busy suspend.
+  06: Publish completion metadata before starting hardware; complete frames
+      in order.
+  07: Handle source changes in the worker and update queue formats at
+      CAPTURE STREAMOFF.
+  08: Unlink prepared buffers before arming the timeout or starting hardware.
+  09: Add the shared MT8196 JPEG SMMU syscon compatible.
+  10: Add decoder compatibles and the required SMMU configuration phandle.
+  11: Add encoder compatibles, the required SMMU phandle and stream-ID
+      descriptions.
+  12: Add MT8196 driver variants and enable SMMUv3-only configurations.
+  13: Add SMMU stream-ID programming and initialize its syscon before
+      publishing hardware components.
 
-Patch 2: VCHIQ_IOC_DEQUEUE_MESSAGE removes a message from the queue
-before checking that it fits in the user buffer. A message that does
-not fit, or that cannot be copied, is never released, so its slot
-leaks; a too-small buffer also triggers WARN().
+Changes in v21 (relative to v20):
+  - Rebase onto a newer mainline kernel; the base is recorded below.
+  - Combine v20 patches 10+11 and 12+13 into complete decoder and encoder
+    bindings. Keep syscon separate; the series now contains 13 patches.
+  - Allow ARM_SMMU_V3 configurations without MTK_SMI, preserve existing SMI
+    module constraints, and select MFD_SYSCON for SMMU configuration.
 
-Both were found by code review with an AI assistant (Claude); I have
-reviewed the changes and the reasoning. They are build tested only
-(W=1, arm64 defconfig with VCHIQ_CDEV) on top of mainline (v7.4,
-commit c912c0c963de). I have not run them on hardware, so testing on a
-Raspberry Pi with the VCHIQ firmware interface would be welcome.
+Changes in v20 (relative to v19):
+--Rebased on mainline 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc.
+--Bound the dynamic core count in the existing multi-core branch before
+  assigning max_hw_count, preserving the existing probe structure.
+--Correct patch 5's dispatch-versus-hardware-completion description;
+  add AngeloGioacchino Del Regno's public Reviewed-by. No PM code change.
+--Correct patch 6's description: restart the done-queue scan after each
+  expected frame and release consecutive completed frames in order.
+--Use the common syscon binding for the MT8196 JPEG SMMU compatible,
+  remove the standalone schema and its MAINTAINERS file entry, and keep
+  the existing JPEG media-binding coverage.
+--Split the decoder and encoder binding changes into the reviewed
+  compatible-only scopes and independent SMMU property patches.
+  Keep Reviewed-by tags on the compatible-only patches. The series
+  has 15 patches.
 
-Jizon S Arakka (2):
-  platform/raspberrypi: vchiq: Deliver a completion before releasing it
-  platform/raspberrypi: vchiq: Do not lose a message in DEQUEUE_MESSAGE
+Changes in v19 (relative to v18; patch numbers below refer to v19):
+--Rebased on mainline 23c62304dde29abe92013d85910d03a77dada35d.
+--Initialize hw_rdy before populating children to preserve probe counts.
+--Drain ready queues before waiting for in-flight buffers at STREAMOFF.
+--Reject component suspend with -EBUSY while hardware is active; restore
+  M2M scheduling on failure and use pm_ptr() for component PM operations.
+--Publish decoder completion metadata before arming the timeout.
+--Keep queue-format updates under CAPTURE STREAMOFF locking and check
+  SOURCE_CHANGE state before comparing resolutions.
+--Unlink prepared buffers before arming timeout or starting hardware.
+--Introduce the shared SMMU schema before complete MT8196 decoder and
+  encoder bindings, including their required smmu-config phandles.
+--Clarify MT8196 SMMU stream IDs in encoder iommus descriptions and use
+  the soc binding prefix for the shared SMMU schema patch.
+--Complete SMMU initialization before allocating a child index and
+  publishing child pointers, preserving parent state on probe failure.
+--Update descriptions. v19 removed Reviewed-by tags from the changed
+  code patches 7, 8 and 13 and from the combined binding patches 10 and
+  11. The handling of the binding scope and tags is corrected in v20.
 
- .../raspberrypi/vchiq-interface/vchiq_dev.c   | 57 +++++++++++++------
- 1 file changed, 39 insertions(+), 18 deletions(-)
+Changes in v18 (relative to v17):
+--Keep suspend/resume callbacks and clock ownership on multi-hw component
+  devices. Leave single-hw callbacks on the master, and wait for the active
+  job before disabling component clocks.
+--Add a standalone DT binding patch for mediatek,smmu-config and the
+  dedicated MT8196 JPEG SMMU configuration syscon at 0x38d0000.
 
--- 
-2.39.5
+Changes in v17 (relative to v16):
+--Rebased on top of the latest media tree
 
+Changes in v16 (relative to v15):
+--Set max_hw_count from the DT child count and update hw_rdy from child hardware probes in patch 1.
+--Fix patch 2 commit message wording per review.
+--Rework patch 6 commit message per review.
+--Remove redundant devm_clk_bulk_get() calls in patch 5 per review comments.
+--Use %pe to print smmu_regmap error pointer in patch 12 to fix media-ci/static warnings.
+
+Changes in v15 (relative to v14):
+--Rebased on top of the latest media tree
+
+Changes in v14 (relative to v13):
+--Rebased on top of the latest media tree
+
+Changes in v13 (relative to v12):
+--Rebased on top of the latest media tree
+--fix kernel rebot build warnings in patch 5
+
+Changes in v12 (relative to v11):
+--Rebased on top of the latest media tree
+--Some modifications for patch v11's review comments.
+--add reviewer to commit messages
+
+Changes in v11 (relative to v10):
+--Rebased on top of the latest media tree
+--add reviewer to commit messages
+
+Changes in v10 (relative to v9):
+--Rebased on top of the latest media tree
+
+Changes in v9 (relative to v8):
+--Rebased on top of the latest media tree
+
+Changes in v8 (relative to v7):
+--Rebased on top of the latest media tree
+
+Changes in v7 (relative to v6):
+--Rebased on top of the latest media tree
+
+Changes in v6 (relative to v5):
+--reorder the patches set.
+--fix commit message of patch 1-8.
+
+Changes in v5 (relative to v4):
+--fix kernel robot build errors for patch 4.
+--add reviewer for patch 1 and patch 2.
+
+Changes in v4 (relative to v3):
+--change patch subject of jpeg encoder and decoder compatible.
+
+Changes in v3 (relative to v2):
+--refactor smmu sid setting function interface
+--Some modifications for patch v2's review comments.
+
+Changes in v2 (relative to v1):
+--refine jpeg dt-bindings for MT8196
+--optimize software code to manage jpeg HW count
+--refactor smmu sid setting function interface
+--Some modifications for patch v1's review comments.
+
+---
+ .../media/mediatek,mt8195-jpegdec.yaml        |  24 ++-
+ .../media/mediatek,mt8195-jpegenc.yaml        |  39 +++-
+ .../devicetree/bindings/mfd/syscon.yaml       |   1 +
+ MAINTAINERS                                   |   1 +
+ drivers/media/platform/mediatek/jpeg/Kconfig  |   5 +-
+ .../platform/mediatek/jpeg/mtk_jpeg_core.c    | 169 +++++++++++++-----
+ .../platform/mediatek/jpeg/mtk_jpeg_core.h    |  19 +-
+ .../platform/mediatek/jpeg/mtk_jpeg_dec_hw.c  |  96 +++++++++-
+ .../platform/mediatek/jpeg/mtk_jpeg_enc_hw.c  |  94 +++++++++-
+ 9 files changed, 380 insertions(+), 68 deletions(-)
+
+
+base-commit: 1e61db4fe7c354e8414e0ea90424301678ab0d41
 
