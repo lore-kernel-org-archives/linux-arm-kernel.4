@@ -2,89 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF221606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:38:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A0D6606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:43:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R6F5FvmA;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LHW6DIxM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PzImmBCg;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2KZJ9uw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
-	Subject:From:To:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
-	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=IZMVfrwkWozSul6uKdh8ww0nsHvvhT5VsPqexsi5gM8=; b=R6F5FvmArDFNj8
-	PgmkVulWBCERN/k68Ah1peS0wOTaVbPmNRn6HD2j80ugRax6jEq7owekwhHNwCO6xxMUOFgJO+HZM
-	zoxd/H2SkuwR960J2hE3A1ADm5HHtgmTcCR7aATgt06RxfpAdkRtO45kOXsA+JGJbILgiYF/Va6aU
-	0+UCFdFSFgCZbN+vDiia3004Csbo1MUKlt7l7zbV2AHgUnYevdQtWfgh8gMRc1DDz1lwE6JUCK2Dq
-	PW0R8ckfbMHlkDNL7IV7aleBK5XoGQjz2zldL0CBA7a5+iXonD5CuPa4JEU2KS1GU1XHZ78LTdiFV
-	BbOb6yID0UUZOK3WxXdA==;
+	List-Owner; bh=/boLZ0K5rb4qW/Qh42xPwbNigNXwtDGfAiAw91kp5PY=; b=PzImmBCg29B21j
+	NTKRb0dS4SgsvDAqfcGAoS7t1+GNieYeV6WX8fzOjwGvesDoq16jrgbsvMyoFSq0+Jy0Lw545wQRx
+	K1IWjW5JWoa79UgoSvsH69uAUOVXxIaS5XaOduECqbimWFf/pVdxt+BNZLlqAd67KRGvk+lnLRq1w
+	DfKt9XuLbBhinjMhdfPeF5xXz/sASow9pY3HCGM8NyTCFGiHATtLDA6zV5fsL2aOK9U29QIsVGwm/
+	Y7ve+8pbfKm2mT5ovQNbAyV1q6wGPYlX9Sz97c95zjNEXvfKan4LM7ySrnepfMysKffrJvONk24Ph
+	zi1Qv+jp0lN2PDk0HOEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1wT-0000000AxFp-2aQn;
-	Tue, 22 Dec 2026 15:38:21 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xg21c-0000000Axwv-1wSF;
+	Tue, 22 Dec 2026 15:43:40 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1wO-0000000AxEh-2mGc
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 15:38:20 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 3C8564E41A84;
-	Tue, 22 Dec 2026 15:38:13 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 03B70602E5;
-	Tue, 22 Dec 2026 15:38:13 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DDFAF103C1953;
-	Tue, 22 Dec 2026 16:37:53 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797953886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=IZMVfrwkWozSul6uKdh8ww0nsHvvhT5VsPqexsi5gM8=;
-	b=LHW6DIxMpbl0VP3zPCYuzd3xNtUtgnadCcdmYhemjQai02YhTfj6mhUuE5roExdjpbes89
-	Pi2+QihHRGVR0XNsWgkP1+UCFda7Dmro9rsEnTdsiq7N8/ZcjUq32E2Kk4nLq+hm4me6HG
-	NmRDnEyNe4lZUsS3aQIJ/v8eKLd87CJ46LUDlZhPojhTn20BsYFOTGgyBuC4WizXAuxVfV
-	BF6M/HM+fs/tbhudzQXS+IAqz/LlHBKfLgwtNYh/ryqbs1F+2GmdO1Gs28exzdx7KJyOsC
-	lzxcUnK9ACWMpfQQX9R3+zUug6HxLAEfIk5BYunjTlY0EqsRdkFRwnDe5FYHdg==
+	id 1xg21b-0000000Axwd-0ob7;
+	Tue, 22 Dec 2026 15:43:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2F186620DC;
+	Tue, 22 Dec 2026 15:43:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C4311F000D9;
+	Tue, 22 Dec 2026 15:43:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797954217;
+	bh=/boLZ0K5rb4qW/Qh42xPwbNigNXwtDGfAiAw91kp5PY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=h2KZJ9uwU8yNdFSaV9H/Iz2KY11v+Bsguy6DdJjkO8tMk6DmFF0wCpy5PxMYHDLWc
+	 cuI9mWjIuSGIv3Hvn7zBMRE4mVfr4BhP9dX3YdnxAkMdYD64P+2+PUcHCzLN1VGkSt
+	 RElNH9mKC2Lca/cfDd9QtO7HAloPovjXsf8Y4AG8FnIjRVKyoL4IQDZ4CqKV9kwWSl
+	 uoxIUlopGVCOaVmIlYIRn6F5qP5rBrBPB/m1hlxJUKEG6e6J/UxIaROW+761jozZK9
+	 LzLZk4GpbhZkcjtj9Vobnrh7GUFqj37uLuGkE7KKC1QU0D47zgrDmlhZwOnhQS3Hbf
+	 fbdGvPvq3AsjQ==
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 22 Dec 2026 16:37:52 +0100
-Message-Id: <DNRDGEHU8FN6.378F5XUX8D30K@bootlin.com>
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Maxime Ripard"
- <mripard@kernel.org>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
- implement bridge hotplug
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
- <aw7m_cP9NsaKr2Vq@houat> <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
-In-Reply-To: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_073818_536663_5A80754B 
-X-CRM114-Status: GOOD (  33.66  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v19 2/7] dt-bindings: npu: rockchip: add
+ rockchip,rk3576-rknn-core
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Jiaxing Hu <gahing@gahingwoo.com>
+Cc: tomeu@tomeuvizoso.net, heiko@sntech.de, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, joro@8bytes.org, will@kernel.org, 
+ robin.murphy@arm.com, p.zabel@pengutronix.de, ogabbay@kernel.org, 
+ zhangqing@rock-chips.com, ddrake@baylibre.com, royalnet026@gmail.com, 
+ sidong.yang@furiosa.ai, ulf.hansson@oss.qualcomm.com, 
+ abel.vesa@oss.qualcomm.com, sebastian.reichel@collabora.com, 
+ chaoyi.chen@rock-chips.com, shawn.lin@rock-chips.com, 
+ finley.xiao@rock-chips.com, diederik@cknow-tech.com, alchark@flipper.net, 
+ leonard@lausen.nl, vlwwwwww@gmail.com, jeff.hugo@oss.qualcomm.com, 
+ dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ iommu@lists.linux.dev, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <7031c1b5dc20ae3b41cd1278887d6435950b42e7.1797916149.git.gahing@gahingwoo.com>
+References: <cover.1797916149.git.gahing@gahingwoo.com>
+ <7031c1b5dc20ae3b41cd1278887d6435950b42e7.1797916149.git.gahing@gahingwoo.com>
+Date: Tue, 22 Dec 2026 16:43:34 +0100
+Message-Id: <179795421476.221401.13470484182166941515.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,194 +79,45 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Maxime,
+On 2026-12-22 18:29 +1300, Jiaxing Hu wrote:
+>    - npu-supply
+> -  - sram-supply
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: rockchip,rk3588-rknn-core
+> +    then:
+> +      properties:
+> +        clocks:
+> +          maxItems: 4
+> +        clock-names:
+> +          maxItems: 4
+> +        resets:
+> +          minItems: 2
+> +        reset-names:
+> +          minItems: 2
+> +      required:
+> +        - sram-supply
 
-On Tue Dec 22, 2026 at 10:44 AM CET, Luca Ceresoli wrote:
-> Hi Maxime,
->
-> On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
->> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
->>> Add a new helper to support cards implementing hotpluggable drm_bridges=
-.
->>>
->>> drmm_hotplug_helper_init() registers to get notified of relevant events=
- and
->>> react by creating a bridge (if the pipeline is complete in the hardware=
-)
->>> and destroying it on bridge removal.
->>>
->>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
->
-> ...
->
->>> --- a/MAINTAINERS
->>> +++ b/MAINTAINERS
->>> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchi=
-p,rk3588-rknn-core.yaml
->>>  F:	drivers/accel/rocket/
->>>  F:	include/uapi/drm/rocket_accel.h
->>>
->>> +DRM BRIDGE HOTPLUG HELPER
->>> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
->>> +S:	Maintained
->>> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
->>> +F:	Documentation/devicetree/bindings/display/bridge/
->>> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
->>> +F:	include/drm/drm_hotplug_helper.h
->>> +
->>
->> I don't think we want to add a new maintainer entry for each new file we
->> create under drivers/gpu/drm.
->
-> I can drop this of course. But that'd mean I am not listed as maintainer =
-of
-> this file, potentially not receiving patches against it. Will that be OK?
->
-> ...
->
->>> +/*
->>> + * True if the encoder bridge chain is complete, i.e. the last bridge =
-in
->>> + * the chain is the last bridge expected in the hardware (e.g. a panel=
-).
->>> + */
->>> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hot=
-plug_helper *hotplug_helper)
->>> +{
->>> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
->>> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
->>> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
->>> +
->>> +	/* We expect at least one bridge */
->>> +	if (!last_bridge) {
->>> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
->>> +		return false;
->>> +	}
->>> +
->>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
->>> +		drm_bridge_get_next(last_bridge);
->>> +
->>> +	/* No next bridge expected, pipeline is complete */
->>> +	if (!next_bridge) {
->>> +		drm_dbg_driver(drm, "pipeline complete\n");
->>> +		return true;
->>> +	}
->>> +
->>> +	/* Next bridge expected but not there now, pipeline incomplete */
->>> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
->>> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
->>> +		return false;
->>> +	}
->>
->> I'd drop these yet. We don't know if it ever will be here, so I think
->> it's more confusing than anything.
->
-> What would you drop exactly? The -ENODEV? The -ENODEV and the following?
->
-> It's true that cases after the "return true" are not happening on my
-> specific hardware, so I'm OK to drop them and re-add them later as needed
-> for othe hardware. I'd just need to better understand what you mean.
->
->>> +	/* Unexpected error */
->>> +	if (IS_ERR(next_bridge))
->>> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
->>> +
->>> +	/* next_bridge is valid, but not (yet|anymore) in chain */
->>> +	return false;
->>> +}
->
-> ...
->
->>> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
->>> +					   unsigned long event, void *data)
->>> +{
->>> +	struct drm_hotplug_helper *hotplug_helper =3D
->>> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
->>> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
->>> +
->>> +	guard(mutex)(&hotplug_helper->event_mutex);
->>> +
->>> +	dev_dbg(dev, "received event %lu\n", event);
->>> +
->>> +	switch (event) {
->>> +	case DRM_BRIDGE_ADDED:
->>> +	case DRM_MIPI_DSI_ATTACHED:
->>> +		/*
->>> +		 * A bridges hot-plugged, try adding the
->>> +		 * drm_bridge_connector
->>> +		 */
->>> +		drm_hotplug_helper_try_complete(hotplug_helper);
->>> +		break;
->>
->> I'm still not quite sure why we need to special-case MIPI-DSI here. If
->> the bridge is added, then who cares about the bus it's using?
->
-> The bus type does not matter indeed, but the event order matter.
->
-> Consider this case:
->  - the last fixed bridge is a DSI host, e.g. samsung-dsim
->  - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi8=
-6
->
-> Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge =
-is
-> not set and thus the attach chain cannot complete. DSI attach happens
-> later, when everything is in place.
->
-> For more details, the event sequence is:
->
->  ti_sn_bridge_probe
->  -> mipi_dsi_attach
->     -> samsung_dsim_host_attach
->     .  -> drm_bridge_add
->     .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
->     .  .     -> tries to attach the hotplugged chain, but
->     .  .	-> samsung_dsim_attach()
->     .  .           finds next_bridge=3D=3DNULL -> -EINVAL
->     .  -> sets dsi->bridge.next_bridge =3D next_bridge
->     .  -> mipi_dsi_host_register
->     -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
->        -> tries to attach the hotplugged chain, and now
->           -> samsung_dsim_attach() succeeds (next_bridgeis set)
+All this will conflict with other patches in-flight, so be sure one of
+you rebase that part correctly.
 
-After thinking more about this, and reading the issue reported by sashiko
-about patch 25 [0], I realized I could just move the
-dsi->bridge.next_bridge assignment eariler in samsung_dsim_host_attach(),
-just before drm_bridge_add().
+> +    else:
+> +      properties:
 
-I was skeptical about this because it emits the _ADDED event before doing
-all the initializations. But based on code inspection and runtime tests, it
-seems to be working.
+Best regards,
+Krzysztof
 
-That means the samsung-dsim might just not need the _DSI_ATTACHED event.
-
-However...
-
-> Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
-> probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, a=
-nd
-> DRM_MIPI_DSI_ATTACHED is the only emitted event.
-
-...drivers such as nwl-dsi will still need it.
-
-Maxime, would you like the _DSI_ATTACHED event to be removed, to be later
-introduced if/when needed by other drivers?
-
-[0] https://sashiko.dev/#/patchset/20261125-drm-bridge-hotplug-v4-0-8227228=
-50492@bootlin.com?part=3D25
-
-Luca
-
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
 
