@@ -2,104 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B0F4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 02:47:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63778606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 02:53:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KKJfJfzg;
-	dkim=pass (2048-bit key) header.d=wkennington.com header.i=@wkennington.com header.a=rsa-sha256 header.s=google header.b=yd2EHrnd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BOlEqiPC;
+	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=g4yH2teT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MwkZp4B6UaoSZ1yTBB3O7PpUa7ppUiybKBnA75BwQ8k=; b=KKJfJfzgfSX0hZSXT8WMkySKP+
-	jYqnuMwCt1mY9c2YgejvAVrBK8CJ3eZxvDQ3Com7j902BcaVKjlyPUXpJngezRJezYhHbCpMSy9g+
-	lE307CJtxGbTqkPSlolkidRDe36hpC2M4sKJ8FnGnzNGpTjJQc5tZL3ixCuLu3aTNxZGF1/HQAJa8
-	2S30Nz1ALUFG2Y8/I1CB5n3WLtKKsVfyMw+r1DHmdQsIobIjVQb7h6Fd4zMQLY84pxL6U/XsesbO4
-	b+ULLekALNe8IqEP2CYI0yLlsrg4iU7AM/i4FnelRdA/RokhMlFMV2XVv+qogWyxwoQ9CjPRNI+jK
-	VmjCtpnw==;
+	bh=tvQFKXOzbydT11vrkzW/2JrqyPrx7XM9RXvYg4Q/JwY=; b=BOlEqiPC+zcqA6acgYn344muEs
+	Wqv+aj7Ia03XI95XX/yeZEwPrH5KW3FUsdGBsfX1gkTpPRMZ7TI0eyAKyRu3pQhcpS8iPcM3pAYOq
+	ljZi9WSdi4cxf0r3uZqXuTlENCTUK6oMJwJnCL3hNY2qoHAIJaqZCYzJyeB4E4eaITk5UypQePj5G
+	c8aGS5uM1n7uO+98f3F5ygIsPoNriBrWaFmcmQ6QlNwe/2LzBzhq2mc3MVePYY4Sn2MjbJFv0NSaX
+	gVqkwgvolZU8CuC9FZK73ovOuG3zQYJcQO+fMHutKuVW0jDYGUpc0QMC6lD/OmBM/ETxVL9vX7Dwa
+	CSvS4jNg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfptk-00000009Wbp-3JvB;
-	Tue, 22 Dec 2026 02:46:44 +0000
-Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfptb-00000009WZZ-1d36
+	id 1xfq0V-00000009XQu-1F7V;
+	Tue, 22 Dec 2026 02:53:43 +0000
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfq0R-00000009XQY-0gru
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 02:46:41 +0000
-Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8f156ce1844so191816b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 18:46:35 -0800 (PST)
+	Tue, 22 Dec 2026 02:53:41 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=wkennington.com; s=google; t=1797907594; x=1798512394; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MwkZp4B6UaoSZ1yTBB3O7PpUa7ppUiybKBnA75BwQ8k=;
-        b=yd2EHrndUdYxgV501CvkzRHNcJOqyn9yGitmedjB9U/kM+kxuFTxHeVoPU5iTsBeql
-         n2IujmKc2Juclpz96giSonnsY9j7kgHniznZwXCXF4FCEhWyQ2r71chup23ERceG+hXx
-         hFPfrb7BvKueM1UXSTi4abP895dEhP2b7El1gHY9vhrIFf0KlbWFyvDP6LDuJ+z01z2O
-         93CY7iV5WuxbV8jIYaj/codtdnScPBfpprOUytV1sz1R1A56cXJVNKalmhy9IjV090nb
-         SIttT0bGuqEEOAVrRUAxhf+gvnZ9PkA3gw5RhTFV0hZmwe4Ku1sI72VwbALNJqdrRh/N
-         RRwQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797907594; x=1798512394;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MwkZp4B6UaoSZ1yTBB3O7PpUa7ppUiybKBnA75BwQ8k=;
-        b=oqZk4F0eEf9YTCSvxAtrZgGfuv06T2HcBrRMOzGD0t2OLGYDkLG2fyCjDusTquw+26
-         LDIFpP9Qe/ra17hS1IbNYhFCWn+NwJMtNEKoPBE8Hz9zBuA0U4vuMciu8aHMm8E+lIpZ
-         paxune8BGfHwCeTiNvT26axljThnHcOHTqlrIjxTrLhagbMAMCSA6xTbMLCiCs0oDxAl
-         DpW9U2Llje6Quiw//9hdZNTyVSGCSKMj9k3+JGjJZJPMqFoXGrN+pSO4k2vuykIlwyZ8
-         XQCr+unFfzOI2I20ZyAvhIOML35ddhCvdaQd6DcSH0JQa+K/VU3/YXcZaxKQd0o+gDKU
-         wPXg==
-X-Forwarded-Encrypted: i=1; AL+hErEwNxLcpKB1edGBi1WJZcGsslGuxqvAgMBo268DZJETDSE303zXBcRwGAdgFJjd5TPwFd2kgLiu3Zd3FLMpMAMt@lists.infradead.org
-X-Gm-Message-State: AB4q+uHdH9kCkZ6P9hn2fjfPQKS91dfE3ckCm+NxJZmB3bwAWTmQ4Fyn
-	N5Z/BbYex8V3hQ9P7s3e6UaGWJOX7QlgkWxQMJIc7G32xMnrxsH2Ft4lGG344i2tBRg=
-X-Gm-Gg: AZFdTZcUcAe+9b4jF032s7uUgLfqTR/nHOlz7bUf9ajWtOho+odOsEg2ZMAYsG0x9uc
-	vq1AdDM9XCKfst9I0Qy3oOyGve19TplQXPiiCVMj+w0FeLl77nGltM95TQZMWctCjz37vikIqZg
-	HAtFyh8rTCvzj6zhTxlryZUFmhuN2izWkp8AuLlUVScOHAiO3pJoj5EF93v73RYyujSNw8fwRfD
-	Btiy5O6B2vuWKbpKXQoseyMik5k2SEJIiQ9VyzToqa8u4fFmPDgSeeFCim3sEUsZknuQce4/ckN
-	wro1Y2iEWS2lCdLj6kbQ7S+VlagkRJZuDJDqH1dCjbYt7rnTBlvg1UASwPb9xTKXSp7ME2NiNFg
-	+sezU2CPTKJxDaoUGShqktg6jOm94AxNX6Lp5Hkh7EwLarTkFvbya9GuY8rDr/5GRsWyMzniHgx
-	36zpzXEi7olNM8N7yjzdi/GWLB0LYGtSnsdaIMc2faVOvQFYplAFC0YudXWoYCbn3mh3/zSOwrT
-	sJMMdZgVZozE9Xbc8aG2EpsOPQE1saPyL13CumJX2ggiFabdx9LTlSFa0KbbTaN9MxjgXCf0AZ+
-	IerpkUJxoxkLwWdoG79P9YSb/s+IR+mPZzHiSiKQcu/WARGCZdO3e6I4VQ34xR+qS/1rV0b/FwF
-	yMbBzSp+cxUEsePDn5t3V7kPg6AFElktisGc=
-X-Received: by 2002:a05:6a00:3011:b0:8f2:39f0:5d77 with SMTP id d2e1a72fcca58-8f274e21ca0mr486210b3a.53.1797907594355;
-        Mon, 21 Dec 2026 18:46:34 -0800 (PST)
-Received: from wak.c.googlers.com.com (115.163.82.34.bc.googleusercontent.com. [34.82.163.115])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246258b96sm6810895b3a.29.2026.12.21.18.46.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 18:46:33 -0800 (PST)
-From: "William A. Kennington III" <william@wkennington.com>
-To: Andrew Jeffery <andrew@codeconstruct.com.au>,
-	Avi Fishman <avifishman70@gmail.com>,
-	Tomer Maimon <tmaimon77@gmail.com>,
-	Tali Perry <tali.perry1@gmail.com>
-Cc: Patrick Venture <venture@google.com>,
-	Nancy Yuen <yuenn@google.com>,
-	Benjamin Fair <benjaminfair@google.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	openbmc@lists.ozlabs.org,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] ARM: dts: nuvoton: npcm7xx: Add stmmaceth resets to GMAC nodes
-Date: Tue, 22 Dec 2026 02:46:32 +0000
-Message-ID: <20261222024632.2155150-1-william@wkennington.com>
-X-Mailer: git-send-email 2.56.0.567.gdb80ae8cd5-goog
+	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
+	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
+	MIME-Version; bh=tvQFKXOzbydT11vrkzW/2JrqyPrx7XM9RXvYg4Q/JwY=;
+	b=g4yH2teTPlFHjb7TB5sm9qvBrJjBPwOk6vIuP1u1dCZAUOYWw7ysIFljH7fOgn
+	zwxIASAGbwqZAAP+kdjxquJ4B5lAV923QSCCh0NsMwL/FigR5gE+uyadSkFwS72X
+	wAGvog3GgatKeY/qz27kQMToDcLCuqO5ExbPRTPgWTKww=
+Received: from whu.edu.cn (unknown [10.1.14.8])
+	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3bxot5ilrvSSMAA--.48987S2;
+	Tue, 22 Dec 2026 10:53:33 +0800 (CST)
+Received: from [127.0.0.1] (unknown [10.201.66.174])
+	by mtasvr (Coremail) with SMTP id _____wDn7l4n5ilrnhMdAQ--.3340S2;
+	Tue, 22 Dec 2026 10:53:29 +0800 (CST)
+From: Keqin Zhang <2024302183046@whu.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>
+Cc: MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
+ linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: [PATCH] net: ti: icss-iep: avoid deadlock when cancelling cap_cmp work
+Date: Tue, 22 Dec 2026 10:53:28 +0800
+Message-ID: <179790800856.243262.15888685908242976674@whu.edu.cn>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: Bw4BCgA3bxot5ilrvSSMAA--.48987S2
+Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
+	edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoWxCFW7Jw1UArykAFWUJw15CFg_yoW7Jr43pa
+	y3Z345t3yxtrW0gwsxJa12vr15C3ykKa4UG3y8Gan5uw1avFyjqF40g3W5GF1j9rWDJr4a
+	qw4q9ws8Jr1rZF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
+	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
+	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
+	zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF
+	4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
+	CwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
+X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUT0QAAs0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_184636_176350_5896BD6E 
-X-CRM114-Status: UNSURE (   9.50  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261221_185339_542002_512A92DA 
+X-CRM114-Status: GOOD (  18.07  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,51 +91,164 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
+	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Wire the IPSRST2 GMAC reset controls into the NPCM7xx gmac0 and gmac1
-nodes so the stmmac driver resets each MAC on probe instead of relying
-on the bootloader to leave the controller initialized.
+icss_iep_pps_enable(iep, 0) holds iep->ptp_clk_mutex while calling
+cancel_work_sync(&iep->work). Meanwhile, icss_iep_cap_cmp_work()
+acquires iep->ptp_clk_mutex, deadlocking when PPS is disabled while
+the work item is pending or running.
 
-Signed-off-by: William A. Kennington III <william@wkennington.com>
+Add iep->enable_lock (ordered before iep->ptp_clk_mutex) to serialize
+icss_iep_pps_enable() and icss_iep_perout_enable(), drop
+iep->ptp_clk_mutex before calling synchronize_irq(iep->cap_cmp_irq) and
+cancel_work_sync(&iep->work) when disabling PPS or perout so in-flight
+IRQs cannot re-arm the work item, and skip hardware/PTP updates in
+icss_iep_cap_cmp_work() if neither PPS nor perout is enabled or
+iep->ptp_clock is NULL.
+
+Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
+Cc: stable@vger.kernel.org
+Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
 ---
- arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi | 2 ++
- arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi        | 2 ++
- 2 files changed, 4 insertions(+)
+Hi maintainers,
 
-diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-index e9765fd..af15079 100644
---- a/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-+++ b/arch/arm/boot/dts/nuvoton/nuvoton-common-npcm7xx.dtsi
-@@ -143,6 +143,8 @@
- 			ethernet = <0>;
- 			clocks = <&clk_rg1refck>, <&clk NPCM7XX_CLK_AHB>;
- 			clock-names = "stmmaceth", "clk_gmac";
-+			resets = <&rstc NPCM7XX_RESET_IPSRST2 NPCM7XX_RESET_GMAC1>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&rg1_pins
- 					&rg1mdio_pins>;
-diff --git a/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi b/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi
-index 65fe3a1..59a7333 100644
---- a/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi
-+++ b/arch/arm/boot/dts/nuvoton/nuvoton-npcm750.dtsi
-@@ -53,6 +53,8 @@
- 			ethernet = <1>;
- 			clocks = <&clk_rg2refck>, <&clk NPCM7XX_CLK_AHB>;
- 			clock-names = "stmmaceth", "clk_gmac";
-+			resets = <&rstc NPCM7XX_RESET_IPSRST2 NPCM7XX_RESET_GMAC2>;
-+			reset-names = "stmmaceth";
- 			pinctrl-names = "default";
- 			pinctrl-0 = <&rg2_pins
- 					&rg2mdio_pins>;
+I noticed this potential deadlock while reviewing the code paths on
+v7.4-rc4 and would appreciate your review on this minimal fix.  Please
+let me know if you prefer a different locking order or any adjustments
+to the commit message or Fixes tag.
+
+Thank you very much for your time and review.
+
+Best regards,
+Keqin Zhang
+
+ drivers/net/ethernet/ti/icssg/icss_iep.c | 29 +++++++++++++++++++++---
+ drivers/net/ethernet/ti/icssg/icss_iep.h |  1 +
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.c b/drivers/net/ethernet/ti/icssg/icss_iep.c
+index 8b05db259933..dc799f6e58d9 100644
+--- a/drivers/net/ethernet/ti/icssg/icss_iep.c
++++ b/drivers/net/ethernet/ti/icssg/icss_iep.c
+@@ -488,6 +488,7 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
+ 				  struct ptp_perout_request *req, int on)
+ {
+ 	int ret = 0;
++	bool cancel = false;
+ 
+ 	if (!on)
+ 		goto disable;
+@@ -504,6 +505,7 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
+ 	}
+ 
+ disable:
++	mutex_lock(&iep->enable_lock);
+ 	mutex_lock(&iep->ptp_clk_mutex);
+ 
+ 	if (iep->pps_enabled) {
+@@ -515,11 +517,18 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
+ 		goto exit;
+ 
+ 	ret = icss_iep_perout_enable_hw(iep, req, on);
+-	if (!ret)
++	if (!ret) {
+ 		iep->perout_enabled = !!on;
++		cancel = !on && iep->cap_cmp_irq;
++	}
+ 
+ exit:
+ 	mutex_unlock(&iep->ptp_clk_mutex);
++	if (cancel) {
++		synchronize_irq(iep->cap_cmp_irq);
++		cancel_work_sync(&iep->work);
++	}
++	mutex_unlock(&iep->enable_lock);
+ 
+ 	return ret;
+ }
+@@ -534,6 +543,9 @@ static void icss_iep_cap_cmp_work(struct work_struct *work)
+ 
+ 	mutex_lock(&iep->ptp_clk_mutex);
+ 
++	if ((!iep->pps_enabled && !iep->perout_enabled) || !iep->ptp_clock)
++		goto exit;
++
+ 	ns = readl(iep->base + reg_offs[ICSS_IEP_CMP1_REG0]);
+ 	if (iep->plat_data->flags & ICSS_IEP_64BIT_COUNTER_SUPPORT) {
+ 		val = readl(iep->base + reg_offs[ICSS_IEP_CMP1_REG1]);
+@@ -553,6 +565,7 @@ static void icss_iep_cap_cmp_work(struct work_struct *work)
+ 	ptp_clock_event(iep->ptp_clock, &pevent);
+ 	dev_dbg(iep->dev, "IEP:pps ts: %llu next:%llu:\n", ns, ns_next);
+ 
++exit:
+ 	mutex_unlock(&iep->ptp_clk_mutex);
+ }
+ 
+@@ -579,9 +592,11 @@ static int icss_iep_pps_enable(struct icss_iep *iep, int on)
+ {
+ 	struct ptp_clock_request rq;
+ 	struct timespec64 ts;
++	bool cancel = false;
+ 	int ret = 0;
+ 	u64 ns;
+ 
++	mutex_lock(&iep->enable_lock);
+ 	mutex_lock(&iep->ptp_clk_mutex);
+ 
+ 	if (iep->perout_enabled) {
+@@ -606,15 +621,20 @@ static int icss_iep_pps_enable(struct icss_iep *iep, int on)
+ 		ret = icss_iep_perout_enable_hw(iep, &rq.perout, on);
+ 	} else {
+ 		ret = icss_iep_perout_enable_hw(iep, &rq.perout, on);
+-		if (iep->cap_cmp_irq)
+-			cancel_work_sync(&iep->work);
+ 	}
+ 
+-	if (!ret)
++	if (!ret) {
+ 		iep->pps_enabled = !!on;
++		cancel = !on && iep->cap_cmp_irq;
++	}
+ 
+ exit:
+ 	mutex_unlock(&iep->ptp_clk_mutex);
++	if (cancel) {
++		synchronize_irq(iep->cap_cmp_irq);
++		cancel_work_sync(&iep->work);
++	}
++	mutex_unlock(&iep->enable_lock);
+ 
+ 	return ret;
+ }
+@@ -895,6 +915,7 @@ static int icss_iep_probe(struct platform_device *pdev)
+ 
+ 	iep->ptp_info = icss_iep_ptp_info;
+ 	mutex_init(&iep->ptp_clk_mutex);
++	mutex_init(&iep->enable_lock);
+ 	dev_set_drvdata(dev, iep);
+ 	icss_iep_disable(iep);
+ 
+diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.h b/drivers/net/ethernet/ti/icssg/icss_iep.h
+index 0bdca0155abd..a75cda85845d 100644
+--- a/drivers/net/ethernet/ti/icssg/icss_iep.h
++++ b/drivers/net/ethernet/ti/icssg/icss_iep.h
+@@ -70,6 +70,7 @@ struct icss_iep {
+ 	struct ptp_clock_info ptp_info;
+ 	struct ptp_clock *ptp_clock;
+ 	struct mutex ptp_clk_mutex;	/* PHC access serializer */
++	struct mutex enable_lock;	/* Serializes perout/pps enable and work sync */
+ 	u32 def_inc;
+ 	s16 slow_cmp_inc;
+ 	u32 slow_cmp_count;
+
+base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.43.0
 
 
