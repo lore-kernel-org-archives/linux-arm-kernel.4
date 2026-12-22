@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED1F3606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45A21606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uWbLEZfl;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mHCPBzCs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vfIIc5Zh;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=yAAY1L+m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=nEGKQIjml1l0+YaX6rSBI8UAxdTXg8XzMA07NMtX2jg=; b=uWbLEZflqoaimd
-	BMbOxQorscbchePqd09uHpV0YIPf8ZXCBsadVUXgsMXG+20qS/QLVLcOvfFsFMpcrubrQNwCee4gl
-	RlfBQhiew5Rrz4r3FcuOGEN1Z4wDSwyaMRe7KWY4aYHm9xx/y3zqasY90RZaepi+mtajA1FmYzYqs
-	Mv4giMa//XLWlhn/K5xNyq2yW0gFWmPt10MooOYnyq9LHDgozLV4XsZn9Tl0OCDUCYUkKgWISmqsa
-	rpA+KrOCZwhzho20WYVewStvwujJCdluYSr7hMZb0oeVq/mHgyqcE0k2kKiyExLpK4BH2n8qpTWHm
-	7TZ6sXiJYEchrFXnJWhg==;
+	List-Owner; bh=jItAqaSHYPJm34LLrWfDwHGqJjM8yXY5/T93H1rai0k=; b=vfIIc5ZhwZRa7o
+	wbxnu69IZBBsJw853OvAy5yWNmDpQCRw4ACpxbZcTLqWppckG8Kc3PRGANux6X4gkOPbmp3/mbx6d
+	T8pdORMM8D80aZYkNfX1jhloc1YV+vz8hXPM0TqSqji37Yv10LODXQw/coPzZjVkmbpZ0e8blkzC5
+	ESkOmLxJKb8N6nGNunIcWcPdiSxINs/f6mgdmbB3hm0rG1B/D6ZJB181zHRpwrG6VYgO52ZgF3+V+
+	1XWSbDsxqQfc7iflZdycKLUvwA35D5VgO+1sKTHddfRmT/A+YNTe0z0vx8VuX7UyZrBX5/9EgI9Cx
+	EjqNcJNyZaca1KnsL6IA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg30U-0000000B6sM-25XW;
-	Tue, 22 Dec 2026 16:46:34 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xg30d-0000000B6zo-0kZC;
+	Tue, 22 Dec 2026 16:46:43 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg300-0000000B6T2-2SrJ
+	id 1xg308-0000000B6aL-2QW1
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 16:46:06 +0000
+	Tue, 22 Dec 2026 16:46:19 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id EE7634E41A65;
-	Tue, 22 Dec 2026 16:46:02 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 444BBC026E3;
+	Tue, 22 Dec 2026 16:46:10 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id C0BFB602E5;
-	Tue, 22 Dec 2026 16:46:02 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 92EC8103C1953;
-	Tue, 22 Dec 2026 17:45:55 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E20DF602E5;
+	Tue, 22 Dec 2026 16:46:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C23CE103C1215;
+	Tue, 22 Dec 2026 17:46:04 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797957960; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797957968; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=nEGKQIjml1l0+YaX6rSBI8UAxdTXg8XzMA07NMtX2jg=;
-	b=mHCPBzCsKiFq2dmiGnYCdfhPcWcXk6gwUSoaj0jOWYrDftdenk+9seKSruXn4YX8swRvO6
-	zQ4uNmSvu25gTm51ru5OHFw35Rugp7W9p2UI0QdRj4tK8M2hkQWsBRz+j9Z7OfL3zTpv2i
-	8oyh9V32eiJtsN3I+fdKlhKR3TAjXNeh3CnMhPwU9FxkXEzbo+B+iZV8y1PBYuOxCzDx3T
-	G7CHpmY3nSwIOQ8Bt+VQA4qKZNu29lzc31VPfitNETaCf/+ewK9nUMpl9TwpYNyZgk/gl9
-	At9bV6T+3LMeOM27gj2SQ4JsccXQv2BtEJRqAjmrBBV8rXjhXmUY+TB92390zw==
+	bh=jItAqaSHYPJm34LLrWfDwHGqJjM8yXY5/T93H1rai0k=;
+	b=yAAY1L+m1AiNLxlfnAEoNNjb+5MIBPVQLo7927RLJGTVxMAEQPOIYk+cnPcp74iL72pQLc
+	NaIPj2yMq80JTdFt9gh75OWSeJvYUM5Ta9AJZg/ptoeIUFEov38nfITBKAo6YZsfoLyZqK
+	U3WOrhcZArPV4Ryn+y7O+pLC8i9oCrtsWaZtmGxkB3Fp183k43y8XD/IqGSzB+ZaKQ9aKI
+	QqnUF4avbekef0Z9DfIYqI8H+5bLZ+9t4X8uZ0oFOsF2GBwnmFY/on2rDEiQkdU3ZKiO0/
+	Uu2/1iBsvLpJ1Ph3Tbvz//SSnESnekO4757o3L1ec54qLpOyRDlYJV9heE7Rew==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:42 +0100
-Subject: [PATCH v4 09/22] phy: cadence-torrent: use link lane count and
- mlane for DP config
+Date: Tue, 22 Dec 2026 17:44:44 +0100
+Subject: [PATCH v4 11/22] phy: cadence-torrent: rework subnode parsing and
+ lane validation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-9-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-11-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -84,8 +84,8 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_084604_920927_55232657 
-X-CRM114-Status: GOOD (  28.09  )
+X-CRM114-CacheID: sfid-20261222_084612_923109_3C788CEF 
+X-CRM114-Status: GOOD (  24.15  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,539 +105,519 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The dp->lanes field of struct phy_configure_opts_dp is only valid when
-dp->set_lanes is set, but it was used unconditionally when programming
-the PLL clock enable, the PCS lane count, the power-state registers and
-the lane-reset bits. A rate-only or voltage-only reconfiguration could
-be realized based on an invalid lane count.
+Extract the per-subnode handling from the probe function into a new
+tp_add_phy_from_of_subnode() helper that fully sets up a single PHY link:
+it reads the various properties and validates the lane mapping. The probe
+now just iterates over the device-tree children and calls the helper.
 
-Split the link lane count into two fields of struct tp_link:
+Replace the total lane count check with a mask of available lanes and a
+mask of lanes already claimed. Reject empty, out-of-range or overlapping
+lane assignments. Map the DPTX register resource once when a DP link is
+present, and reject a probe with no usable PHY subnodes.
 
-  - max_lanes: the number of lanes available on the link (from
-    cdns,num-lanes, defaulted to DEFAULT_NUM_LANES);
-  - num_lanes: the number of lanes currently in use.
-
-Also reorder the fields of struct tp_link, and change the types of `mlane`,
-`num_lanes`, and `max_lanes` to u8, to reduce padding holes and the
-overall structure size.
-
-Per-lane registers are programmed for all of a link's lanes (max_lanes),
-even when fewer are currently in use, so that they are already
-configured when more lanes are activated later.
-
-tp_dp_verify_config() now validates dp->lanes against max_lanes only
-when dp->set_lanes or dp->set_voltages is set.
-tp_dp_set_lanes() receives the requested lane count, updates
-link->num_lanes once the lanes are programmed.
-
-All outgoing per-lane register values are also shifted by the link
-master lane: the PLL enable bits, the PHY_PMA_XCVR_POWER_STATE_REQ lane
-fields, the pma_tx_elec_idle mask and the PHY_RESET lane-reset bits are
-now relative to link->mlane instead of lane 0. The per-lane loops in
-tp_dp_set_lanes() are replaced with single mask compute/apply steps.
+max_bit_rate moves from struct tp_data to struct tp_link: it is a
+per-link attribute (parsed from the cdns,max-bit-rate property), not a
+Torrent PHY-wide value.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 234 +++++++++++++++---------------
- 1 file changed, 118 insertions(+), 116 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 363 +++++++++++++++++-------------
+ 1 file changed, 201 insertions(+), 162 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index c033d214ae5e..f468e2a58d35 100644
+index fb7239a40c2b..d3988051a74e 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -342,10 +342,11 @@ enum cdns_torrent_ssc_mode {
- 
- struct tp_link {
- 	struct phy *phy;
--	u32 mlane;
--	enum cdns_torrent_phy_type phy_type;
--	u32 num_lanes;
- 	struct reset_control *lnk_rst;
-+	enum cdns_torrent_phy_type phy_type;
-+	u8 mlane;
-+	u8 num_lanes;
-+	u8 max_lanes;
+@@ -347,13 +347,13 @@ struct tp_link {
+ 	u8 mlane;
+ 	u8 num_lanes;
+ 	u8 max_lanes;
++	u16 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
  	enum cdns_torrent_ssc_mode ssc_mode;
  };
  
-@@ -623,6 +624,25 @@ static const char *cdns_torrent_get_phy_type(enum cdns_torrent_phy_type phy_type
-  * ***************************************************************************
-  */
- 
-+static bool tp_dp_is_valid_bit_rate(u32 bit_rate)
-+{
-+	switch (bit_rate) {
-+	case 1620:
-+	case 2430:
-+	case 3240:
-+	case 2160:
-+	case 4320:
-+	case 2700:
-+	case 5400:
-+	case 8100:
-+		return true;
-+	default:
-+		break;
-+	}
+ struct tp_data {
+ 	void __iomem *base; /* DPTX registers base */
+ 	void __iomem *sd_base; /* SD0801 registers base */
+-	u32 max_bit_rate; /* Maximum link bit rate to use (in Mbps) */
+ 	u32 dp_pll;
+ 	u32 protocol_bitmask;
+ 	struct reset_control *phy_rst;
+@@ -363,6 +363,8 @@ struct tp_data {
+ 	struct clk *clk1;
+ 	enum cdns_torrent_ref_clk ref_clk_rate;
+ 	enum cdns_torrent_ref_clk ref_clk1_rate;
++	u8 mask_used_lanes;
 +
-+	return false;
-+}
-+
- /*
-  * Set registers responsible for enabling and configuring SSC, with second and
-  * third register values provided by parameters.
-@@ -983,30 +1003,26 @@ static int cdns_torrent_dp_get_pll(struct tp_data *tp_data,
- }
- 
- /* Enable or disable PLL for selected lanes */
--static int tp_dptx_set_pll_en(struct tp_data *tp_data, struct tp_link *link,
--			      struct phy_configure_opts_dp *dp, bool enable)
-+static int tp_dptx_set_pll_en(const struct tp_data *tp_data, u32 mlane, u32 num_lanes,
-+			      bool enable)
- {
- 	void __iomem *addr;
--	u32 rd_val, pll_ack_val;
-+	u32 rd_val;
- 	int ret;
- 
--	/*
--	 * Used to determine, which bits to check for or enable in
--	 * PHY_PMA_XCVR_PLLCLK_EN register.
--	 */
--	u32 pll_bits;
-+	/* Used to determine which bits to check for or enable in PHY_PMA_XCVR_PLLCLK_EN reg */
-+	u32 pll_bits = ((1U << num_lanes) - 1) << mlane;
- 	/* Used to enable or disable lanes. */
- 	u32 pll_val;
-+	u32 pll_ack_val;
- 
--	/* Select values of registers and mask, depending on enabled lane count. */
-+	/* Select reg value and mask, depending on enabled lane count. */
- 	pll_val = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
- 
- 	if (enable) {
--		pll_bits = ((1 << dp->lanes) - 1);
- 		pll_val |= pll_bits;
- 		pll_ack_val = pll_bits;
- 	} else {
--		pll_bits = ((1 << link->num_lanes) - 1);
- 		pll_val &= (~pll_bits);
- 		pll_ack_val = 0;
- 	}
-@@ -1017,39 +1033,42 @@ static int tp_dptx_set_pll_en(struct tp_data *tp_data, struct tp_link *link,
- 	addr = tp_data->base + PHY_PMA_XCVR_PLLCLK_EN_ACK;
- 	ret = readl_poll_timeout(addr, rd_val, (rd_val & pll_bits) == pll_ack_val, 0,
- 				 POLL_TIMEOUT_US);
-+	if (ret < 0) {
-+		dev_err(tp_data->dev, "timeout waiting for link PLL clock enable ack\n");
-+		return ret;
-+	}
-+
- 	ndelay(100);
--	return ret;
-+	return 0;
- }
- 
--static int tp_dptx_set_power_state(struct tp_data *tp_data, struct tp_link *link,
--				   u32 num_lanes, enum phy_powerstate powerstate)
-+static int tp_dptx_set_power_state(const struct tp_data *tp_data, u32 mlane, u32 num_lanes,
-+				   enum phy_powerstate powerstate)
- {
--	/* Register value for power state for a single byte. */
- 	void __iomem *addr;
--	u32 value_part, i;
-+	u32 value_part;
- 	u32 value = 0;
- 	u32 mask = 0;
- 	u32 read_val;
- 	int ret;
- 
- 	switch (powerstate) {
--	case (POWERSTATE_A0):
-+	case POWERSTATE_A0:
- 		value_part = 0x01U;
- 		break;
--	case (POWERSTATE_A2):
-+	case POWERSTATE_A2:
- 		value_part = 0x04U;
- 		break;
-+	case POWERSTATE_A3:
- 	default:
--		/* Powerstate A3 */
- 		value_part = 0x08U;
- 		break;
- 	}
- 
- 	/* Select values of registers and mask, depending on enabled lane count. */
--
--	for (i = 0; i < num_lanes; i++) {
--		value |= (value_part << PHY_POWER_STATE_LN(i));
--		mask |= (PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(i));
-+	for (u32 i = 0; i < num_lanes; ++i) {
-+		value |= value_part << PHY_POWER_STATE_LN(mlane + i);
-+		mask |= PMA_XCVR_POWER_STATE_REQ_LN_MASK << PHY_POWER_STATE_LN(mlane + i);
- 	}
- 
- 	/* Set power state A<n>. */
-@@ -1084,7 +1103,7 @@ static int tp_dptx_wait_pma_cmn_ready(const struct tp_data *tp_data)
- 	return 0;
- }
- 
--static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
-+static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link)
- {
- 	void __iomem *addr;
- 	unsigned int read_val;
-@@ -1103,11 +1122,11 @@ static int tp_dp_run(struct tp_data *tp_data, struct tp_link *link, u32 num_lane
- 
- 	ndelay(100);
- 
--	ret = tp_dptx_set_power_state(tp_data, link, num_lanes, POWERSTATE_A2);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
- 	if (ret)
- 		return ret;
- 
--	ret = tp_dptx_set_power_state(tp_data, link, num_lanes, POWERSTATE_A0);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
- 
- 	return ret;
- }
-@@ -1209,7 +1228,7 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
- 		/* PMA common configuration 100MHz */
- 		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, dp->link_rate, dp->ssc);
- 
--	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, dp->lanes);
-+	cdns_torrent_dp_pma_cmn_rate(tp_data, link, dp->link_rate, link->max_lanes);
- 
- 	/* Enable the associated PLL (cmn_pll0_en or cmn_pll1_en) */
- 	tp_reg_set_bits(reg_base, PHY_PMA_PLL_RAW_CTRL, pll_mask);
-@@ -1237,56 +1256,40 @@ static int tp_dp_configure_rate(struct tp_data *tp_data, struct tp_link *link,
- }
- 
- /* Verify, that parameters to configure PHY with are correct. */
--static int tp_dp_verify_config(struct tp_link *link, struct phy_configure_opts_dp *dp)
-+static int tp_dp_verify_config(const struct tp_link *link,
-+			       const struct phy_configure_opts_dp *dp)
- {
--	u8 i;
--
- 	/* If changing link rate was required, verify it's supported. */
- 	if (dp->set_rate) {
--		switch (dp->link_rate) {
--		case 1620:
--		case 2160:
--		case 2430:
--		case 2700:
--		case 3240:
--		case 4320:
--		case 5400:
--		case 8100:
--			/* valid bit rate */
--			break;
--		default:
-+		if (!tp_dp_is_valid_bit_rate(dp->link_rate))
- 			return -EINVAL;
--		}
- 	}
- 
- 	/* Verify lane count. */
--	switch (dp->lanes) {
--	case 1:
--	case 2:
--	case 4:
--		/* valid lane count. */
--		break;
--	default:
--		return -EINVAL;
-+	if (dp->set_lanes || dp->set_voltages) {
-+		switch (dp->lanes) {
-+		case 1:
-+		case 2:
-+		case 4:
-+			/* valid lane count. */
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+
-+		/* Check against actual number of PHY's lanes. */
-+		if (dp->lanes > link->max_lanes)
-+			return -EINVAL;
- 	}
- 
--	/* Check against actual number of PHY's lanes. */
--	if (dp->lanes > link->num_lanes)
--		return -EINVAL;
--
--	/*
--	 * If changing voltages is required, check swing and pre-emphasis
--	 * levels, per-lane.
--	 */
-+	/* If changing voltages is required, check swing and pre-emphasis levels, per-lane. */
- 	if (dp->set_voltages) {
- 		/* Lane count verified previously. */
--		for (i = 0; i < dp->lanes; i++) {
-+		for (u32 i = 0; i < dp->lanes; ++i) {
- 			if (dp->voltage[i] > 3 || dp->pre[i] > 3)
- 				return -EINVAL;
- 
--			/* Sum of voltage swing and pre-emphasis levels cannot
--			 * exceed 3.
--			 */
-+			/* Sum of voltage swing and pre-emphasis levels cannot exceed 3. */
- 			if (dp->voltage[i] + dp->pre[i] > 3)
- 				return -EINVAL;
- 		}
-@@ -1316,58 +1319,53 @@ static void cdns_torrent_dp_set_a0_pll(struct tp_data *tp_data,
- }
- 
- /* Configure lane count as required. */
--static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link,
--			   struct phy_configure_opts_dp *dp)
-+static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link, u32 num_lanes)
- {
--	u32 value, i;
-+	u32 pma_tx_elec_idle_mask;
-+	u32 used_lane_mask;
-+	u32 all_lane_mask;
-+	u32 value;
-+	u32 mlane = link->mlane;
- 	int ret;
--	u8 lane_mask = (1 << dp->lanes) - 1;
--	u8 pma_tx_elec_idle_mask = 0;
--	u32 clane = link->mlane;
- 
--	lane_mask <<= clane;
-+	used_lane_mask = ((1U << num_lanes) - 1) << mlane;
-+	all_lane_mask = ((1U << link->max_lanes) - 1) << mlane;
- 
- 	value = tp_reg_dptx_read(tp_data, PHY_RESET);
-+
- 	/* clear pma_tx_elec_idle_ln_* bits. */
--	pma_tx_elec_idle_mask = ((1 << link->num_lanes) - 1) << clane;
--
-+	pma_tx_elec_idle_mask = ((1U << link->max_lanes) - 1) << mlane;
- 	pma_tx_elec_idle_mask <<= PMA_TX_ELEC_IDLE_SHIFT;
- 
- 	value &= ~pma_tx_elec_idle_mask;
- 
- 	/* Assert pma_tx_elec_idle_ln_* for disabled lanes. */
--	value |= ((~lane_mask) << PMA_TX_ELEC_IDLE_SHIFT) &
--		 pma_tx_elec_idle_mask;
-+	value |= ((~used_lane_mask) << PMA_TX_ELEC_IDLE_SHIFT) & pma_tx_elec_idle_mask;
- 
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
- 	/* reset the link by asserting master lane phy_l0*_reset_n low */
--	tp_reg_dptx_write(tp_data, PHY_RESET,
--			      value & (~(1 << clane)));
-+	value &= ~(1U << mlane);
-+	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
- 	/*
--	 * Assert lane reset on unused lanes and master lane so they remain in reset
--	 * and powered down when re-enabling the link
-+	 * Assert lane reset on unused lanes and master lane so they remain in
-+	 * reset and powered down when re-enabling the link
+ 	struct tp_link links[MAX_NUM_LANES];
+ 	int nb_links;
+ 	int already_configured;
+@@ -414,6 +416,7 @@ struct cdns_torrent_vals_table {
+ struct cdns_torrent_data {
+ 	u8 block_offset_shift;
+ 	u8 reg_offset_shift;
++	u8 mask_available_lanes;
+ 	struct cdns_torrent_vals_table link_cmn_vals_tbl;
+ 	struct cdns_torrent_vals_table xcvr_diag_vals_tbl;
+ 	struct cdns_torrent_vals_table pcs_cmn_vals_tbl;
+@@ -1584,20 +1587,13 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
+ 	 * Initialize PHY with max supported link rate, without SSC.
  	 */
--	for (i = 0; i < link->num_lanes; i++)
--		value &= (~(1 << (clane + i)));
--
--	for (i = 1; i < link->num_lanes; i++)
--		value |= ((1 << (clane + i)) & lane_mask);
--
-+	value &= ~all_lane_mask;
-+	value |= used_lane_mask;
-+	value &= ~(1U << mlane);
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
+ 	if (tp_data->ref_clk_rate == CLK_19_2_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data,
+-							tp_data->max_bit_rate,
+-							false);
++		cdns_torrent_dp_pma_cmn_vco_cfg_19_2mhz(tp_data, link->max_bit_rate, false);
+ 	else if (tp_data->ref_clk_rate == CLK_25_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data,
+-						      tp_data->max_bit_rate,
+-						      false);
++		cdns_torrent_dp_pma_cmn_vco_cfg_25mhz(tp_data, link->max_bit_rate, false);
+ 	else if (tp_data->ref_clk_rate == CLK_100_MHZ)
+-		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data,
+-						       tp_data->max_bit_rate,
+-						       false);
++		cdns_torrent_dp_pma_cmn_vco_cfg_100mhz(tp_data, link->max_bit_rate, false);
  
--	cdns_torrent_dp_set_a0_pll(tp_data, link, dp->lanes);
--
--	/* release phy_l0*_reset_n based on used laneCount */
--	for (i = 0; i < link->num_lanes; i++)
--		value &= (~(1 << (clane + i)));
--
--	for (i = 0; i < link->num_lanes; i++)
--		value |= ((1 << (clane + i)) & lane_mask);
-+	cdns_torrent_dp_set_a0_pll(tp_data, link, link->max_lanes);
- 
-+	/* release master lane reset */
-+	value |= 1 << mlane;
- 	tp_reg_dptx_write(tp_data, PHY_RESET, value);
- 
-+	/* update the number of used lanes */
-+	link->num_lanes = num_lanes;
-+
- 	/* Wait, until PHY gets ready after releasing PHY reset signal. */
- 	ret = tp_dptx_wait_pma_cmn_ready(tp_data);
- 	if (ret)
-@@ -1377,10 +1375,10 @@ static int tp_dp_set_lanes(struct tp_data *tp_data, struct tp_link *link,
- 
- 	/* release pma_xcvr_pllclk_en_ln_*, only for the master lane */
- 	value = tp_reg_dptx_read(tp_data, PHY_PMA_XCVR_PLLCLK_EN);
--	value |= (1 << clane);
-+	value |= 1 << mlane;
- 	tp_reg_dptx_write(tp_data, PHY_PMA_XCVR_PLLCLK_EN, value);
- 
--	ret = tp_dp_run(tp_data, link, dp->lanes);
-+	ret = tp_dp_run(tp_data, link);
- 
- 	return ret;
- }
-@@ -1391,10 +1389,10 @@ static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
- {
- 	int ret;
- 
--	ret = tp_dptx_set_power_state(tp_data, link, dp->lanes, POWERSTATE_A3);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A3);
- 	if (ret)
- 		return ret;
--	ret = tp_dptx_set_pll_en(tp_data, link, dp, false);
-+	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->max_lanes, false);
- 	if (ret)
- 		return ret;
- 	ndelay(200);
-@@ -1404,13 +1402,13 @@ static int tp_dp_set_rate(struct tp_data *tp_data, struct tp_link *link,
- 		return ret;
- 	ndelay(200);
- 
--	ret = tp_dptx_set_pll_en(tp_data, link, dp, true);
-+	ret = tp_dptx_set_pll_en(tp_data, link->mlane, link->num_lanes, true);
- 	if (ret)
- 		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link, dp->lanes, POWERSTATE_A2);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A2);
- 	if (ret)
- 		return ret;
--	ret = tp_dptx_set_power_state(tp_data, link, dp->lanes, POWERSTATE_A0);
-+	ret = tp_dptx_set_power_state(tp_data, link->mlane, link->num_lanes, POWERSTATE_A0);
- 	if (ret)
- 		return ret;
- 	ndelay(900);
-@@ -1465,7 +1463,7 @@ static int tp_phy_configure(struct phy *phy, union phy_configure_opts *opts)
- 	}
- 
- 	if (opts->dp.set_lanes) {
--		ret = tp_dp_set_lanes(tp_data, link, &opts->dp);
-+		ret = tp_dp_set_lanes(tp_data, link, opts->dp.lanes);
- 		if (ret) {
- 			dev_err(&phy->dev, "tp_dp_set_lanes failed\n");
- 			return ret;
-@@ -1563,7 +1561,7 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
- 	 * Set lines power state to A0
- 	 * Set lines pll clk enable to 0
- 	 */
--	cdns_torrent_dp_set_a0_pll(tp_data, link, link->num_lanes);
-+	cdns_torrent_dp_set_a0_pll(tp_data, link, link->max_lanes);
- 
- 	/*
- 	 * release phy_l0*_reset_n and pma_tx_elec_idle_ln_* based on
-@@ -1599,7 +1597,7 @@ static void cdns_torrent_dp_common_init(struct tp_data *tp_data,
- 						       false);
- 
- 	cdns_torrent_dp_pma_cmn_rate(tp_data, link, tp_data->max_bit_rate,
--				     link->num_lanes);
-+				     link->max_lanes);
+-	cdns_torrent_dp_pma_cmn_rate(tp_data, link, tp_data->max_bit_rate,
+-				     link->max_lanes);
++	cdns_torrent_dp_pma_cmn_rate(tp_data, link, link->max_bit_rate, link->max_lanes);
  
  	/* take out of reset */
  	tp_dptx_deassert_phy_reset(tp_data);
-@@ -1617,7 +1615,7 @@ static int cdns_torrent_dp_start(struct tp_data *tp_data, struct tp_link *link,
- 	if (ret)
- 		return ret;
- 
--	ret = tp_dp_run(tp_data, link, link->num_lanes);
-+	ret = tp_dp_run(tp_data, link);
- 
+@@ -2553,6 +2549,173 @@ static int cdns_torrent_clk(struct tp_data *tp_data)
  	return ret;
  }
-@@ -2030,7 +2028,7 @@ static int tp_phy_init(struct phy *phy)
- 	if (xcvr_diag_vals) {
- 		reg_pairs = xcvr_diag_vals->reg_pairs;
- 		num_regs = xcvr_diag_vals->num_regs;
--		for (i = 0; i < link->num_lanes; i++) {
-+		for (i = 0; i < link->max_lanes; i++) {
- 			reg_base = &tp_data->reg_tx_lane_cdb[i + link->mlane];
- 			for (j = 0; j < num_regs; j++)
- 				tp_reg_write(reg_base, reg_pairs[j].off, reg_pairs[j].val);
-@@ -2084,7 +2082,7 @@ static int tp_phy_init(struct phy *phy)
- 	if (tx_ln_vals) {
- 		reg_pairs = tx_ln_vals->reg_pairs;
- 		num_regs = tx_ln_vals->num_regs;
--		for (i = 0; i < link->num_lanes; i++) {
-+		for (i = 0; i < link->max_lanes; i++) {
- 			reg_base = &tp_data->reg_tx_lane_cdb[i + link->mlane];
- 			for (j = 0; j < num_regs; j++)
- 				tp_reg_write(reg_base, reg_pairs[j].off, reg_pairs[j].val);
-@@ -2099,7 +2097,7 @@ static int tp_phy_init(struct phy *phy)
- 	if (rx_ln_vals) {
- 		reg_pairs = rx_ln_vals->reg_pairs;
- 		num_regs = rx_ln_vals->num_regs;
--		for (i = 0; i < link->num_lanes; i++) {
-+		for (i = 0; i < link->max_lanes; i++) {
- 			reg_base = &tp_data->reg_rx_lane_cdb[i + link->mlane];
- 			for (j = 0; j < num_regs; j++)
- 				tp_reg_write(reg_base, reg_pairs[j].off, reg_pairs[j].val);
-@@ -2248,7 +2246,7 @@ int cdns_torrent_phy_configure_multilink(struct tp_data *tp_data)
  
- 			mlane = tp_data->links[node].mlane;
- 			ssc = tp_data->links[node].ssc_mode;
--			num_lanes = tp_data->links[node].num_lanes;
-+			num_lanes = tp_data->links[node].max_lanes;
++static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
++{
++	u8 mask_available_lanes;
++	u8 mask_lanes;
++
++	if (mlane >= MAX_NUM_LANES || num_lanes == 0 || num_lanes > (MAX_NUM_LANES - mlane))
++		goto invalid_lanes;
++
++	mask_lanes = GENMASK_U8(mlane + num_lanes - 1, mlane);
++	mask_available_lanes = tp_data->init_data->mask_available_lanes;
++
++	if ((mask_lanes & mask_available_lanes) != mask_lanes)
++		goto invalid_lanes;
++
++	if (mask_lanes & tp_data->mask_used_lanes)
++		goto invalid_lanes;
++
++	tp_data->mask_used_lanes |= mask_lanes;
++	return 0;
++
++invalid_lanes:
++	dev_err(tp_data->dev, "Invalid lane configuration\n");
++	return -EINVAL;
++}
++
++static int tp_add_phy_from_of_subnode(struct tp_data *tp_data, struct device_node *child)
++{
++	enum cdns_torrent_phy_type std_type = TYPE_NONE;
++	u32 ssc_mode = CDNS_SERDES_NO_SSC;
++	u32 num_lanes = DEFAULT_NUM_LANES;
++	struct device *dev = tp_data->dev;
++	struct tp_link *link = NULL;
++	struct reset_control *lnk_rst;
++	u32 phy_type = PHY_NONE;
++	int ret = -EINVAL;
++	struct phy *gphy;
++	u32 mlane = 0;
++
++	/* First check the master lane and the number of lanes */
++	if (of_property_read_u32(child, "reg", &mlane)) {
++		dev_err(dev, "%s: No \"reg\"-property.\n", child->full_name);
++		return -EINVAL;
++	}
++
++	of_property_read_u32(child, "cdns,num-lanes", &num_lanes);
++
++	ret = tp_set_used_lanes(tp_data, mlane, num_lanes);
++	if (ret)
++		return ret;
++
++	/* Then retrieve associated standard */
++	if (of_property_read_u32(child, "cdns,phy-type", &phy_type)) {
++		dev_err(dev, "%s: No \"cdns,phy-type\"-property.\n", child->full_name);
++		return -EINVAL;
++	}
++
++	/* Get SSC mode */
++	of_property_read_u32(child, "cdns,ssc-mode", &ssc_mode);
++
++	switch (phy_type) {
++	case PHY_TYPE_PCIE:
++		std_type = TYPE_PCIE;
++		break;
++	case PHY_TYPE_DP:
++		std_type = TYPE_DP;
++		break;
++	case PHY_TYPE_SGMII:
++		std_type = TYPE_SGMII;
++		break;
++	case PHY_TYPE_QSGMII:
++		std_type = TYPE_QSGMII;
++		break;
++	case PHY_TYPE_USB3:
++		std_type = TYPE_USB;
++		break;
++	case PHY_TYPE_USXGMII:
++		std_type = TYPE_USXGMII;
++		break;
++	case PHY_TYPE_XAUI:
++		std_type = TYPE_XAUI;
++		break;
++	default:
++		dev_err(dev, "Unsupported protocol: %u\n", phy_type);
++		return -EINVAL;
++	}
++
++	if (tp_data->nb_links >= MAX_NUM_LANES)
++		return -EINVAL;
++
++	/* Get the PHY link */
++	link = &tp_data->links[tp_data->nb_links];
++	tp_data->nb_links += 1;
++
++	lnk_rst = of_reset_control_array_get_exclusive(child);
++	if (IS_ERR(lnk_rst)) {
++		dev_err(dev, "%s: failed to get reset\n", child->full_name);
++		return PTR_ERR(lnk_rst);
++	}
++
++	link->ssc_mode = ssc_mode;
++	link->lnk_rst = lnk_rst;
++	link->phy_type = std_type;
++	link->mlane = mlane;
++	link->num_lanes = num_lanes;
++	link->max_lanes = num_lanes;
++
++	gphy = devm_phy_create(dev, child, &cdns_torrent_phy_ops);
++	if (IS_ERR(gphy))
++		return PTR_ERR(gphy);
++
++	if (phy_type == PHY_TYPE_DP) {
++		u32 max_bit_rate = DEFAULT_MAX_BIT_RATE;
++
++		switch (num_lanes) {
++		case 1:
++		case 2:
++		case 4:
++			/* valid number of lanes */
++			break;
++		default:
++			dev_err(dev, "unsupported number of lanes: %u\n", num_lanes);
++			return -EINVAL;
++		}
++
++		of_property_read_u32(child, "cdns,max-bit-rate", &max_bit_rate);
++		if (!tp_dp_is_valid_bit_rate(max_bit_rate)) {
++			dev_err(dev, "unsupported max bit rate: %u Mbps\n", max_bit_rate);
++			return -EINVAL;
++		}
++
++		link->max_bit_rate = max_bit_rate;
++		gphy->attrs.bus_width = num_lanes;
++		gphy->attrs.max_link_rate = max_bit_rate;
++		gphy->attrs.mode = PHY_MODE_DP;
++	}
++
++	link->phy = gphy;
++	phy_set_drvdata(gphy, link);
++	tp_data->protocol_bitmask |= BIT(std_type);
++
++	return 0;
++}
++
++static int tp_dp_reg_base_init(struct platform_device *pdev, struct tp_data *tp_data)
++{
++	bool has_dp = false;
++
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		if (tp_data->links[i].phy_type == TYPE_DP) {
++			has_dp = true;
++			break;
++		}
++	}
++
++	if (has_dp) {
++		/* DPTX registers */
++		void __iomem *base = devm_platform_ioremap_resource(pdev, 1);
++
++		if (IS_ERR(base))
++			return PTR_ERR(base);
++
++		tp_data->base = base;
++	}
++
++	return 0;
++}
++
+ static bool tp_is_already_configured(const struct tp_data *tp_data)
+ {
+ 	u16 val = tp_reg_read(&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+@@ -2566,10 +2729,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	struct phy_provider *phy_provider;
+ 	const struct cdns_torrent_data *data;
+-	struct device_node *child;
+-	int ret, subnodes, node = 0, i;
+-	u32 total_num_lanes = 0;
+-	u32 phy_type;
++	struct device_node *child = NULL;
++	int ret;
  
- 			/**
- 			 * PHY configuration specific registers:
-@@ -2623,7 +2621,9 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	/* Get init data for this PHY */
+ 	data = of_device_get_match_data(dev);
+@@ -2589,8 +2750,8 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	if (IS_ERR(tp_data->sd_base))
+ 		return PTR_ERR(tp_data->sd_base);
+ 
+-	subnodes = of_get_available_child_count(dev->of_node);
+-	if (subnodes == 0) {
++	ret = of_get_available_child_count(dev->of_node);
++	if (ret == 0) {
+ 		dev_err(dev, "No available link subnodes found\n");
+ 		return -EINVAL;
+ 	}
+@@ -2604,167 +2765,42 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	ret = tp_of_get_reset(tp_data);
+ 	if (ret)
+-		goto clk_cleanup;
++		return ret;
+ 
+ 	ret = tp_of_get_clk(tp_data);
+ 	if (ret)
+-		goto clk_cleanup;
++		return ret;
+ 
+ 	tp_data->already_configured = tp_is_already_configured(tp_data);
+ 	if (!tp_data->already_configured) {
+ 		ret = cdns_torrent_clk(tp_data);
+ 		if (ret)
+-			goto clk_cleanup;
++			return ret;
+ 
+ 		/* Enable APB */
+ 		reset_control_deassert(tp_data->apb_rst);
  	}
  
  	for_each_available_child_of_node(dev->of_node, child) {
-+		u32 num_lanes = DEFAULT_NUM_LANES;
- 		struct phy *gphy;
-+		u32 mlane;
- 
+-		u32 num_lanes = DEFAULT_NUM_LANES;
+-		struct phy *gphy;
+-		u32 mlane;
+-
  		/* PHY subnode name must be 'phy'. */
- 		if (!(of_node_name_eq(child, "phy")))
-@@ -2638,14 +2638,15 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+-		if (!(of_node_name_eq(child, "phy")))
++		if (!of_node_name_eq(child, "phy"))
+ 			continue;
+ 
+-		tp_data->links[node].lnk_rst =
+-				of_reset_control_array_get_exclusive(child);
+-		if (IS_ERR(tp_data->links[node].lnk_rst)) {
+-			dev_err(dev, "%s: failed to get reset\n",
+-				child->full_name);
+-			ret = PTR_ERR(tp_data->links[node].lnk_rst);
++		ret = tp_add_phy_from_of_subnode(tp_data, child);
++		if (ret)
  			goto put_lnk_rst;
- 		}
+-		}
+-
+-		if (of_property_read_u32(child, "reg", &mlane)) {
+-			dev_err(dev, "%s: No \"reg\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
+-
+-		tp_data->links[node].mlane = mlane;
+-
+-		if (of_property_read_u32(child, "cdns,phy-type", &phy_type)) {
+-			dev_err(dev, "%s: No \"cdns,phy-type\"-property.\n",
+-				child->full_name);
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
+-
+-		switch (phy_type) {
+-		case PHY_TYPE_PCIE:
+-			tp_data->links[node].phy_type = TYPE_PCIE;
+-			break;
+-		case PHY_TYPE_DP:
+-			tp_data->links[node].phy_type = TYPE_DP;
+-			break;
+-		case PHY_TYPE_SGMII:
+-			tp_data->links[node].phy_type = TYPE_SGMII;
+-			break;
+-		case PHY_TYPE_QSGMII:
+-			tp_data->links[node].phy_type = TYPE_QSGMII;
+-			break;
+-		case PHY_TYPE_USB3:
+-			tp_data->links[node].phy_type = TYPE_USB;
+-			break;
+-		case PHY_TYPE_USXGMII:
+-			tp_data->links[node].phy_type = TYPE_USXGMII;
+-			break;
+-		case PHY_TYPE_XAUI:
+-			tp_data->links[node].phy_type = TYPE_XAUI;
+-			break;
+-		default:
+-			dev_err(dev, "Unsupported protocol\n");
+-			ret = -EINVAL;
+-			goto put_child;
+-		}
+-
+-		of_property_read_u32(child, "cdns,num-lanes", &num_lanes);
+-		tp_data->links[node].num_lanes = num_lanes;
+-		tp_data->links[node].max_lanes = num_lanes;
+-
+-		total_num_lanes += num_lanes;
+-
+-		/* Get SSC mode */
+-		tp_data->links[node].ssc_mode = NO_SSC;
+-		of_property_read_u32(child, "cdns,ssc-mode",
+-				     &tp_data->links[node].ssc_mode);
+-
+-		gphy = devm_phy_create(dev, child, &cdns_torrent_phy_ops);
+-		if (IS_ERR(gphy)) {
+-			ret = PTR_ERR(gphy);
+-			goto put_child;
+-		}
+-
+-		if (tp_data->links[node].phy_type == TYPE_DP) {
+-			switch (tp_data->links[node].num_lanes) {
+-			case 1:
+-			case 2:
+-			case 4:
+-			/* valid number of lanes */
+-				break;
+-			default:
+-				dev_err(dev, "unsupported number of lanes: %d\n",
+-					tp_data->links[node].num_lanes);
+-				ret = -EINVAL;
+-				goto put_child;
+-			}
+-
+-			tp_data->max_bit_rate = DEFAULT_MAX_BIT_RATE;
+-			of_property_read_u32(child, "cdns,max-bit-rate",
+-					     &tp_data->max_bit_rate);
+-
+-			switch (tp_data->max_bit_rate) {
+-			case 1620:
+-			case 2160:
+-			case 2430:
+-			case 2700:
+-			case 3240:
+-			case 4320:
+-			case 5400:
+-			case 8100:
+-			/* valid bit rate */
+-				break;
+-			default:
+-				dev_err(dev, "unsupported max bit rate: %dMbps\n",
+-					tp_data->max_bit_rate);
+-				ret = -EINVAL;
+-				goto put_child;
+-			}
+-
+-			/* DPTX registers */
+-			tp_data->base = devm_platform_ioremap_resource(pdev, 1);
+-			if (IS_ERR(tp_data->base)) {
+-				ret = PTR_ERR(tp_data->base);
+-				goto put_child;
+-			}
+-
+-			dev_dbg(dev, "DP max bit rate %d.%03d Gbps\n",
+-				tp_data->max_bit_rate / 1000,
+-				tp_data->max_bit_rate % 1000);
+-
+-			gphy->attrs.bus_width = tp_data->links[node].num_lanes;
+-			gphy->attrs.max_link_rate = tp_data->max_bit_rate;
+-			gphy->attrs.mode = PHY_MODE_DP;
+-		}
+-
+-		tp_data->links[node].phy = gphy;
+-		tp_data->protocol_bitmask |= BIT(tp_data->links[node].phy_type);
+-		phy_set_drvdata(gphy, &tp_data->links[node]);
+-
+-		node++;
+ 	}
+-	tp_data->nb_links = node;
++	child = NULL;
  
--		if (of_property_read_u32(child, "reg",
--					 &tp_data->links[node].mlane)) {
-+		if (of_property_read_u32(child, "reg", &mlane)) {
- 			dev_err(dev, "%s: No \"reg\"-property.\n",
- 				child->full_name);
- 			ret = -EINVAL;
- 			goto put_child;
- 		}
+-	if (total_num_lanes > MAX_NUM_LANES) {
+-		dev_err(dev, "Invalid lane configuration\n");
+-		ret = -EINVAL;
++	if (tp_data->nb_links == 0) {
++		ret = -ENODEV;
+ 		goto put_lnk_rst;
+ 	}
  
-+		tp_data->links[node].mlane = mlane;
++	ret = tp_dp_reg_base_init(pdev, tp_data);
++	if (ret)
++		goto put_lnk_rst;
 +
- 		if (of_property_read_u32(child, "cdns,phy-type", &phy_type)) {
- 			dev_err(dev, "%s: No \"cdns,phy-type\"-property.\n",
- 				child->full_name);
-@@ -2681,10 +2682,11 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 			goto put_child;
- 		}
+ 	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
+ 		ret = cdns_torrent_phy_configure_multilink(tp_data);
+ 		if (ret)
+@@ -2782,23 +2818,23 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 	else
+ 		dev_dbg(dev, "Single link configuration:\n");
  
--		tp_data->links[node].num_lanes = DEFAULT_NUM_LANES;
--		of_property_read_u32(child, "cdns,num-lanes", &tp_data->links[node].num_lanes);
-+		of_property_read_u32(child, "cdns,num-lanes", &num_lanes);
-+		tp_data->links[node].num_lanes = num_lanes;
-+		tp_data->links[node].max_lanes = num_lanes;
- 
--		total_num_lanes += tp_data->links[node].num_lanes;
-+		total_num_lanes += num_lanes;
- 
- 		/* Get SSC mode */
- 		tp_data->links[node].ssc_mode = NO_SSC;
-@@ -2783,7 +2785,7 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
- 	for (i = 0; i < tp_data->nb_links; i++)
+-	for (i = 0; i < tp_data->nb_links; i++)
++	for (u8 i = 0; i < tp_data->nb_links; i++)
  		dev_dbg(dev, "%s (%d lanes)",
  			cdns_torrent_get_phy_type(tp_data->links[i].phy_type),
--			tp_data->links[i].num_lanes);
-+			tp_data->links[i].max_lanes);
+ 			tp_data->links[i].max_lanes);
  
  	return 0;
  
+-put_child:
+-	node++;
+ put_lnk_rst:
+-	for (i = 0; i < node; i++)
++	if (child)
++		of_node_put(child);
++
++	for (u8 i = 0; i < tp_data->nb_links; i++)
+ 		reset_control_put(tp_data->links[i].lnk_rst);
+-	of_node_put(child);
++
+ 	reset_control_assert(tp_data->apb_rst);
+ 	clk_disable_unprepare(tp_data->clk1);
+ 	clk_disable_unprepare(tp_data->clk);
+-clk_cleanup:
+ 	return ret;
+ }
+ 
+@@ -4987,6 +5023,7 @@ static const struct cdns_torrent_vals_entry cdns_rx_ln_vals_entries[] = {
+ static const struct cdns_torrent_data cdns_map_torrent = {
+ 	.block_offset_shift = 0x2,
+ 	.reg_offset_shift = 0x2,
++	.mask_available_lanes = 0x0F,
+ 	.link_cmn_vals_tbl = {
+ 		.entries = link_cmn_vals_entries,
+ 		.num_entries = ARRAY_SIZE(link_cmn_vals_entries),
+@@ -5121,6 +5158,7 @@ static const struct cdns_torrent_vals_entry ti_tx_ln_vals_entries[] = {
+ static const struct cdns_torrent_data ti_j721e_map_torrent = {
+ 	.block_offset_shift = 0x0,
+ 	.reg_offset_shift = 0x1,
++	.mask_available_lanes = 0x0F,
+ 	.link_cmn_vals_tbl = {
+ 		.entries = link_cmn_vals_entries,
+ 		.num_entries = ARRAY_SIZE(link_cmn_vals_entries),
+@@ -5449,6 +5487,7 @@ static const struct cdns_torrent_vals_entry ti_j7200_rx_ln_vals_entries[] = {
+ static const struct cdns_torrent_data ti_j7200_map_torrent = {
+ 	.block_offset_shift = 0x0,
+ 	.reg_offset_shift = 0x1,
++	.mask_available_lanes = 0x0F,
+ 	.link_cmn_vals_tbl = {
+ 		.entries = link_cmn_vals_entries,
+ 		.num_entries = ARRAY_SIZE(link_cmn_vals_entries),
 
 -- 
 2.56.1
