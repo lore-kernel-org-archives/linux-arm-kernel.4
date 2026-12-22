@@ -2,179 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13BFF606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:22:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A56A6606A33A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:36:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xeU3pVWO;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AAA3F654;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LmpqHKH2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l1acs88t;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=VwoUtC+U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=ClPQe/yLwwjae7d/hgV3Gz1AQ+9neyTFRg/1CUc7t+Y=; b=xeU3pVWOrpZuys
-	t/MJazO8rhGRJh+QJRcVgtrM7EELbe0+2OWt8AFKuqIJxVxu9VKVYUArr70Kf6/jNJYbKAitgOczx
-	H+nqrH/r4WBEXBS8B9jPcZMrHQPAXpXkAHOero9KCbjQOUSP26JVMcJg7Bzd4OE9/SKAO7rGxwtht
-	4q8A35Zka23JGsr3PK4Oa+S/URnb6hp/nKqpw93VV93qM9EV1f14LthaVo83I4Bd1R0m2kch2q6d3
-	c6KywXSkLqRXvsfT8lhHgbIFFXbTFjvaw/8HsoY8Erovu28st028NSAoD5BwlCFHdekYfms7DL00h
-	5LsPXAOzILwKy+aswEuQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=NnhwvJHZvmZh2uwT0RjZRfgLf1/OHCX4ZTzj6LzOmHs=; b=l1acs88tvbQAwxalURTt1S2gz5
+	JDF+8grOTLIDqXZxl7RwyzyFaTbXlgMOk4nplvHtPn2TehvSf+yuIy/rY0Pt5g0wL8VUqi8wX3agT
+	pvPccW/I+8l73BL8czpbtAqPvvppNFJTKR6/q6WKMLwdwG5NlRxtxTCJmMC6KLJthI46sMukyP674
+	xuTtLVQ5+aVzKIyosCUSy71Y0/2iuNWQ89eqtQdSReocqTxvcSIx+FAjI6//TGQJA4CLxa4iy0Acy
+	hgb1Vyl5ZhOAgiOUy42evMwup/wPDrt2zwi5/Np3+R1qfFwz/izRKyurrp+h85QWBrKMTTRWd5Eqq
+	LRQBgueQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3ZR-0000000BDam-3Ibr;
-	Tue, 22 Dec 2026 17:22:41 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xg3n5-0000000BF1u-0RNP;
+	Tue, 22 Dec 2026 17:36:47 +0000
+Received: from sender5-op-o13.zoho.com ([165.173.182.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3ZG-0000000BDRt-3Ubl
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 17:22:35 +0000
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMH4a8t833724
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:22:30 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ClPQe/yLwwjae7d/hgV3Gz1AQ+9neyTFRg/1CUc7t+Y=; b=AAA3F654A47oUp7t
-	vG0lWqPTKt4Wr1jFotcUs2M9ix2/t445rGJNj2u//TSjiQCRTqLGV4PG09I3+Du3
-	n45+KZxOKfAgSyZAhNZ6TME4s9UE0nNenYtrnAhONvghBp7eBwlHhiPBgJycbd72
-	KWW8yGtXYkTecMtrh7el08D3QphoVoJJmx/bgHnJ2YBVq5wVqCI1qO680nZfGPWm
-	xlCBPe3vKGXXkAdn98rNuyo+mIZa+m4s/J+DE9j1L1T/yf+VRnY8bindXIaUV4cw
-	1XIMEh4uGYor+o5XwQGH7RR1I1zobnwhZFm8tG9BscgDS87WqaqfJvQ2cFeM9RL4
-	1FexdQ==
-Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqm1tj8m8-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:22:30 +0000 (GMT)
-Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f59742e5d1so9976605ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 09:22:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797960149; x=1798564949; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ClPQe/yLwwjae7d/hgV3Gz1AQ+9neyTFRg/1CUc7t+Y=;
-        b=LmpqHKH2SbLLMAcwu2ANfc76uDcnmUgXLk5fyPKCRORBx3pTP6gf5ZVsQGnL54mc8c
-         6THwJQ6ukaD3jbK6TObhTQ6Aq3fzigzT0biFvLCdSHoRayIDqoC2lE5FVpBh+LBm/Pi8
-         HJSYka68xYnXnp2AP/jyG34kTM62Cc8CMPUTkr4Z6N9JTcHgew/Al11p9j7XXnlvLzgV
-         ZO0Q2ELpnnOOulqWFssnADl/iGZupUx3ajZmLna+BVZGWj/I2KWL//AmfZ1BLz82rt/E
-         Ni7IFqKt7Wq+f8wrB+/bwU5+ZWxhOFLejMzdeqZBq56+jb+H5Wumsf6aJ/qtjsIKsJom
-         h5qQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797960149; x=1798564949;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ClPQe/yLwwjae7d/hgV3Gz1AQ+9neyTFRg/1CUc7t+Y=;
-        b=svpt3ED3/AF4Ccvw5yGw8TDXaIomNsYROtIlxcG0hEcZDmQTGfMc9eQrDAzHEvCanv
-         71JUcFUAx/AO5J0NwZLWgTz7p017KFd0nRT6ip2USy7o7dHBdwvpdEAZrMY9VxXDAnpL
-         E6gu9gGY+x81omMGGC/cwejAEOSmPOKaXIa3FTKXbLXbc08vg4+m1XIbn+4uZppyo506
-         9HQUVV1kkx28RcN+pMR/XrQcxqT9B8buvNGQ12+g6PRFulixGZkAs7xNVCPSQRPuaXxT
-         9PfZbWcWgB4QDZ89gL+80Qch3WyIhEM2YDjMqEJjnmYu8GQYcwJjLfajSH63VcQH8j9D
-         DaaQ==
-X-Forwarded-Encrypted: i=1; AL+hErGlt25MdAY76ms0EEpZQzMQfK7ZoBezHWGpDTrQ+dadUvaMdiyY9rwb+t2Joqga83d7iz9qyaNBzgoihx2s+GO5@lists.infradead.org
-X-Gm-Message-State: AB4q+uGbCBtlngg1XxIhXyi3Mwlfp3JGzOj+i7FZ1mAjVDUetnc7XLme
-	7GHHtdhDx+fE/dbRkclsGuN7uJBUuJlV+D7yqks7g1q9PCU9Hljh5z+uFEe9t36TY4Ac5OZuTj3
-	j62uTVKiLww6sP8UGWVCG2WRXNdM42D7cul7At/HbQul09hehYRwuDbj38URKYWKhW8/kRPDV4C
-	Ubbg==
-X-Gm-Gg: AZFdTZdGecWuzZq7CEmhG49fbJNflrbPis9PiYrSyrbPjY/LrtFwufQjlM7lMODle2h
-	9HWDKMNwhxMDwEotmm/osa2W5dw1gauxxu/fhxRi/+JOaBExjTgNSeYVxWFOB1BWd7H4WVAn01p
-	uQE9boa99iQHWqoLqwD5jX8GOozqJVjHPJD0PdOKGz/hSEYms9I/tdCRF9QeIDnHCpQd4/sj8Pc
-	UdAAIejWZ8wRyHHsqfRlW1zPEJGJ1HN0jXKfVos1i5ZB5/sUFUb4/qXjpXMpHekmfHbVDRnU/bl
-	IpMoy/2H15l9shjpfVsjLvPMjSrOdf+k/HGDzx6Xl+r/m6Aw0qN3r7PuDwYNtiMqtL9BCiHorE/
-	p1sAN2vCI3xqZA1nhPP8KjY5haaMl4TODoT0eFpDSCSrLj9cOJFo/3VRtuuetc1XqkME1uXaXnW
-	KPwZQsGseKxtVomw==
-X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id 98e67ed59e1d1-3bbbbbd0e86mr2469416a91.67.1797960149186;
-        Tue, 22 Dec 2026 09:22:29 -0800 (PST)
-X-Received: by 2002:a17:90b:4c92:b0:3bb:ad97:4c25 with SMTP id 98e67ed59e1d1-3bbbbbd0e86mr2469385a91.67.1797960148586;
-        Tue, 22 Dec 2026 09:22:28 -0800 (PST)
-Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm14187433a91.17.2026.12.22.09.22.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 09:22:28 -0800 (PST)
-From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Date: Tue, 22 Dec 2026 22:49:57 +0530
-Subject: [PATCH RFC net-next v2 11/11] net: stmmac: qcom-ethqos: Add
- Qualcomm Nord support
+	id 1xg3n2-0000000BF1R-15iH;
+	Tue, 22 Dec 2026 17:36:45 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797960977; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=n9j48TcDv54HXhtxdkTS9kcPGrEi5xTAa2IZyHW2+fG0Fhu3tfnQwPWBgdRR73F0BDhYqNitFiPOoF0StNBfLrYM+PL3RhtXSOMW9IZIdz/JjkPm3uJpd1J91z6KbCdK5Wttwz6tBIIqROfw+TWjxnYt9pasvThKtl1eANM1WZk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797960977; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=NnhwvJHZvmZh2uwT0RjZRfgLf1/OHCX4ZTzj6LzOmHs=; 
+	b=jfc074mdSxmME2DdpnEWnQPmADyBG+7C6bb2by5YJ2FBMN4bPUl4NOMw8BX28xw3Z8GXVG3N3HcPbVyzvcQ9x1giEGNJv3G165+xosKfxrKixy8Y0gWzWubI/EAoLUSGZ4Y2s6SMnxGiFGfOUr9Oc4U+duqrHfTgdJ92pyHmKMQ=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
+	dmarc=pass header.from=<sebastian.reichel@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=VwoUtC+UGzgTVYoidTTqJ/WzrgTkJS7TRaLUT/1JSvRjaglaD0/l40zK7yDjDvhLWKUgJXUQDedQpGF66pnebnd33/FrXlGtzGz0vc2ybvu9U2w7gosbkJZXmrNUYMJ5apVzNiAMAdtly5VnGbe2whw4wesSISj9kMwUe7wF+OU=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NnhwvJHZvmZh2uwT0RjZRfgLf1/OHCX4ZTzj6LzOmHs=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797960973213834.5436803982795;
+	Tue, 22 Dec 2026 09:36:13 -0800 (PST)
+Received: by venus (Postfix, from userid 1000)
+	id 778D1DBA333; Tue, 22 Dec 2026 18:36:09 +0100 (CET)
+Date: Tue, 22 Dec 2026 18:36:09 +0100
+From: Sebastian Reichel <sebastian.reichel@collabora.com>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Alexey Charkov <alchark@flipper.net>, 
+	"linux-usb@vger.kernel.org" <linux-usb@vger.kernel.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, 
+	"linux-rockchip@lists.infradead.org" <linux-rockchip@lists.infradead.org>, "kernel@collabora.com" <kernel@collabora.com>
+Subject: Re: [PATCH v3] usb: dwc3: rockchip: fix gadget mode connection post
+ PHY reset
+Message-ID: <ayqqEzK0U6Ftz3If@saturn>
+References: <20261217-dwc3-rockchip-fix-gadget-after-reset-v3-1-c1384d38420e@collabora.com>
+ <aynUmXnMipAkncqC@vbox>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        Eric Dumazet <edumazet@kernel.org>
-Cc: netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com,
-        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797960026; l=12979;
- i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=BN+2nwhCr/I6GGXB09+ky1ip2lPzNKgEwWlUrk5pHZk=;
- b=/gYomwim/mRacSDR1CsAnVZbtRmblYE8Ecjzq6DfaaJaCpdc+578Ibaq1WlMW8rcaib5K7o87
- MjyMfdEGpZBAqX6VJOqSXTSfLX16aV3+qILC/GRlOUPHxzZ76Fic95a
-X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
- pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfX89ar0BV3tBw0
- tGroIwK2UN7RxkNCWE/kgMrU6VLMTX25VhTI4zx5aHLvUnFishjkZ1UGH8IIGwUrt0XYz7tywIq
- fTQMqCb1U5mSZHnV8WvEc8ZgXQOyf+Y=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIyMDA1MyBTYWx0ZWRfXxRl+XpHj6g2+
- hDjxgz0c0TtOMUoANvkhhv0kQGKFgJ6RiqQTHa5uS+jGUmzxNAWpNDj/JGJ5fobisgNqTFb6/fl
- rwsiuN69+o/dKwReBc8PBWqfDEcx6kteO9i13IWTujmJlbUXsDzG4+rnbX7zHQG9304qzyWzCHD
- sihaHfMp/kamyHoLcms1+rb9M9LkmJ3EOwOkXb12BYVwyHsshRaSK4drUgGiAxURvW80b57q5/5
- y73pkXXH9W8BBHbYTfX4YTJw+6V1SoHyK7IR4JVYLAVO/Rn6fGvewI4dN0VK/Bzo2nTWUv7/ZzQ
- ny6ncD3nwY4CusqcwELtsTdwholQNXD5c9p2QjSR1oCZcCgsKqaFIR4KWDDdlsf5WsfheMuVKVX
- EQlUtMF0cPQ2pxim0TkByH/5ej1O7ZBJpwa3fniJFX7VzSwCTN+CUJiKDZS8pjrjjWld4wYfjML
- cCfxQtx5QskPwjcdZIQ==
-X-Authority-Analysis: v=2.4 cv=FpuQbGrq c=1 sm=1 tr=0 ts=6b2ab1d6 cx=c_pps
- a=JL+w9abYAAE89/QcEU+0QA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=W1Kl1fOvpwHinUpCIZkA:9 a=QEXdDO2ut3YA:10
- a=324X-CrmTo6CU4MGRt3R:22
-X-Proofpoint-GUID: oeSgRnr0GyBd0j9SUKR3hyg_YhtYYMMn
-X-Proofpoint-ORIG-GUID: oeSgRnr0GyBd0j9SUKR3hyg_YhtYYMMn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-22_05,2026-12-22_02,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 phishscore=0 bulkscore=0 adultscore=0 malwarescore=0
- spamscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612220053
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="lwogedm556t5nt2h"
+Content-Disposition: inline
+In-Reply-To: <aynUmXnMipAkncqC@vbox>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.951.36
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_092230_936751_6C0A919F 
-X-CRM114-Status: GOOD (  20.95  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261222_093644_375498_89C7E2F6 
+X-CRM114-Status: GOOD (  64.99  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -185,349 +80,318 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNWANTED_LANGUAGE_BODY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Qualcomm Nord provides two ETHQOS controllers based on the Synopsys
-DesignWare 25GMAC IP.
 
-The Nord integration uses platform-specific MTL queue, DMA channel and
-timestamp register addresses. Add the Nord platform data, describe its
-register layout and configure the wrapper for the negotiated USXGMII
-speed.
+--lwogedm556t5nt2h
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3] usb: dwc3: rockchip: fix gadget mode connection post
+ PHY reset
+MIME-Version: 1.0
 
-Add the platform-specific loopback control needed while the MAC is being
-initialized, and configure the Ethernet SerDes for USXGMII.
+Hello Thinh,
 
-Disable EEE since it results in an unstable datapath with the AQR113C
-PHY on the Nord RRD platform.
+On Tue, Dec 22, 2026 at 02:00:47AM +0000, Thinh Nguyen wrote:
+> On Thu, Dec 17, 2026, Sebastian Reichel wrote:
+> > Gadget mode does not come back automatically when replugging the USB-C
+> > cable in swapped orientation due to the involved PHY reset.
+> >=20
+> > The problem is that the port ends up in SS.Disabled during the reset and
+> > does not recover from that. A falling VBUS edge generates a disconnect
+> > event and dwc3's disconnect handler then moves it back to Rx.Detect.
+> > Such an edge can for example be generated by forcing the software
+> > controlled PHY VBUS signal.
+> >=20
+> > But having to force VBUS on, then off and then back on again makes no
+> > sense when we can just bring the state machine into a good state
+> > manually. This also avoids the necessary wait times for the VBUS
+> > changes.
+>=20
+> This description sounds like an optimization to avoid VBUS toggle
+> delay rather than a fix, but the first part sounds like real bug.
 
-Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
----
- .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 182 ++++++++++++++++++++-
- 1 file changed, 177 insertions(+), 5 deletions(-)
+Let me try to describe in different words, starting with a
+reproducible step-by-step bug report:
 
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-index 8ae1fe3beffd..11fe754de03b 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-@@ -24,8 +24,14 @@
- #define RGMII_IO_MACRO_CONFIG2		0x1C
- #define RGMII_IO_MACRO_DEBUG1		0x20
- #define EMAC_SYSTEM_LOW_POWER_DEBUG	0x28
-+#define RGMII_IO_MACRO_SCRATCH_2	0x44
- #define EMAC_WRAPPER_SGMII_PHY_CNTRL1	0xf4
- 
-+#define RGMII_IO_MACRO_BYPASS			0x16C
-+#define EMAC_WRAPPER_SGMII_PHY_CNTRL0		0x170
-+#define EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4	0x174
-+#define EMAC_WRAPPER_USXGMII_MUX_SEL		0x1D0
-+
- /* RGMII_IO_MACRO_CONFIG fields */
- #define RGMII_CONFIG_FUNC_CLK_EN		BIT(30)
- #define RGMII_CONFIG_POS_NEG_DATA_SEL		BIT(23)
-@@ -33,6 +39,7 @@
- #define RGMII_CONFIG_GPIO_CFG_TX_INT		GENMASK(19, 17)
- #define RGMII_CONFIG_MAX_SPD_PRG_9		GENMASK(16, 8)
- #define RGMII_CONFIG_MAX_SPD_PRG_2		GENMASK(7, 6)
-+#define RGMII_CONFIG_MAX_SPD_PRG_2_V4		GENMASK(9, 6)
- #define RGMII_CONFIG_INTF_SEL			GENMASK(5, 4)
- #define RGMII_CONFIG_BYPASS_TX_ID_EN		BIT(3)
- #define RGMII_CONFIG_LOOPBACK_EN		BIT(2)
-@@ -78,6 +85,27 @@
- #define RGMII_CONFIG2_RX_PROG_SWAP		BIT(7)
- #define RGMII_CONFIG2_DATA_DIVIDE_CLK_SEL	BIT(6)
- #define RGMII_CONFIG2_TX_CLK_PHASE_SHIFT_EN	BIT(5)
-+#define RGMII_CONFIG2_MODE_EN_VIA_GMII		BIT(21)
-+#define RGMII_CONFIG2_MAX_SPD_PRG_3		GENMASK(20, 17)
-+
-+/* RGMII_IO_MACRO_SCRATCH_2 fields */
-+#define RGMII_SCRATCH2_MAX_SPD_PRG_4		GENMASK(5, 2)
-+#define RGMII_SCRATCH2_MAX_SPD_PRG_5		GENMASK(9, 6)
-+#define RGMII_SCRATCH2_MAX_SPD_PRG_6		GENMASK(13, 10)
-+
-+/* EMAC_WRAPPER_SGMII_PHY_CNTRL0 fields */
-+#define SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL	GENMASK(6, 5)
-+
-+/* EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4 fields */
-+#define SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL	BIT(4)
-+#define SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL		BIT(0)
-+
-+/* RGMII_IO_MACRO_BYPASS fields */
-+#define RGMII_BYPASS_EN				BIT(0)
-+
-+/* EMAC_WRAPPER_USXGMII_MUX_SEL fields */
-+#define USXGMII_CLK_BLK_GMII_CLK_BLK_SEL	BIT(1)
-+#define USXGMII_CLK_BLK_CLK_EN			BIT(0)
- 
- /* EMAC_WRAPPER_SGMII_PHY_CNTRL1 bits */
- #define SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN	BIT(3)
-@@ -97,14 +125,19 @@ struct ethqos_emac_driver_data {
- 	bool rgmii_config_loopback_en;
- 	bool has_emac_ge_3;
- 	u8 dma_addr_width;
-+	u32 flags;
- 	const char *link_clk_name;
--	struct dwmac4_addrs dwmac4_addrs;
-+	union {
-+		struct dwmac4_addrs dwmac4_addrs;
-+		struct dwxgmac_addrs dwxgmac_addrs;
-+	};
- 	void (*set_sgmii_loopback)(struct qcom_ethqos *ethqos, bool enable);
- 	/* Fixed PTP reference clock rate, used on SCMI platforms where
- 	 * firmware does not implement the clock protocol allowing linux to
- 	 * query it.
- 	 */
- 	unsigned long ptp_clk_rate;
-+	enum dwmac_core_type core_type;
- 	int (*setup)(struct qcom_ethqos *ethqos,
- 		     struct plat_stmmacenet_data *plat_dat);
- };
-@@ -207,6 +240,18 @@ qcom_ethqos_set_sgmii_loopback(struct qcom_ethqos *ethqos, bool enable)
- 		      EMAC_WRAPPER_SGMII_PHY_CNTRL1);
- }
- 
-+static void
-+qcom_ethqos_set_sgmii_loopback_nord(struct qcom_ethqos *ethqos, bool enable)
-+{
-+	if (ethqos->phy_mode != PHY_INTERFACE_MODE_USXGMII)
-+		return;
-+
-+	rgmii_updatel(ethqos,
-+		      SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN,
-+		      enable ? SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN : 0,
-+		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-+}
-+
- static void ethqos_set_func_clk_en(struct qcom_ethqos *ethqos)
- {
- 	rgmii_setmask(ethqos, RGMII_CONFIG_FUNC_CLK_EN, RGMII_IO_MACRO_CONFIG);
-@@ -231,6 +276,7 @@ static const struct ethqos_emac_driver_data emac_v2_3_0_data = {
- 	.num_rgmii_por = ARRAY_SIZE(emac_v2_3_0_por),
- 	.rgmii_config_loopback_en = true,
- 	.has_emac_ge_3 = false,
-+	.core_type = DWMAC_CORE_GMAC4,
- 	.setup = ethqos_hlos_setup,
- };
- 
-@@ -248,6 +294,7 @@ static const struct ethqos_emac_driver_data emac_v2_1_0_data = {
- 	.num_rgmii_por = ARRAY_SIZE(emac_v2_1_0_por),
- 	.rgmii_config_loopback_en = false,
- 	.has_emac_ge_3 = false,
-+	.core_type = DWMAC_CORE_GMAC4,
- 	.setup = ethqos_hlos_setup,
- };
- 
-@@ -265,6 +312,7 @@ static const struct ethqos_emac_driver_data emac_v3_0_0_data = {
- 	.num_rgmii_por = ARRAY_SIZE(emac_v3_0_0_por),
- 	.rgmii_config_loopback_en = false,
- 	.has_emac_ge_3 = true,
-+	.core_type = DWMAC_CORE_GMAC4,
- 	.dwmac4_addrs = {
- 		.dma_chan = 0x00008100,
- 		.dma_chan_offset = 0x1000,
-@@ -299,6 +347,7 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_data = {
- 	.rgmii_config_loopback_en = false,
- 	.has_emac_ge_3 = true,
- 	.link_clk_name = "phyaux",
-+	.core_type = DWMAC_CORE_GMAC4,
- 	.set_sgmii_loopback = qcom_ethqos_set_sgmii_loopback,
- 	.dma_addr_width = 36,
- 	.dwmac4_addrs = {
-@@ -323,6 +372,7 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_data = {
- static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data = {
- 	.has_emac_ge_3 = true,
- 	.dma_addr_width = 36,
-+	.core_type = DWMAC_CORE_GMAC4,
- 	.ptp_clk_rate = 230400000,
- 	.set_sgmii_loopback = qcom_ethqos_set_sgmii_loopback,
- 	.dwmac4_addrs = {
-@@ -344,6 +394,32 @@ static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data = {
- 	.setup = ethqos_scmi_setup,
- };
- 
-+static const struct ethqos_emac_por emac_nord_por[] = {
-+	{ .offset = RGMII_IO_MACRO_CONFIG,    .value = 0x00C04D03 },
-+	{ .offset = SDCC_HC_REG_DLL_CONFIG,   .value = 0x2004642C },
-+	{ .offset = RGMII_IO_MACRO_CONFIG2,   .value = 0x00222060 },
-+	{ .offset = RGMII_IO_MACRO_SCRATCH_2, .value = 0x4c },
-+};
-+
-+static const struct ethqos_emac_driver_data emac_nord_data = {
-+	.rgmii_por = emac_nord_por,
-+	.num_rgmii_por = ARRAY_SIZE(emac_nord_por),
-+	.dma_addr_width = 40,
-+	.flags = STMMAC_FLAG_EEE_DISABLE,
-+	.link_clk_name = "phyaux",
-+	.core_type = DWMAC_CORE_XGMAC,
-+	.set_sgmii_loopback = qcom_ethqos_set_sgmii_loopback_nord,
-+	.setup = ethqos_hlos_setup,
-+	.dwxgmac_addrs = {
-+		.dma_even_chan_base = 0x00008500,
-+		.dma_odd_chan_base  = 0x00008580,
-+		.dma_chan_offset    = 0x00001000,
-+		.mtl_chan_base      = 0x00008000,
-+		.mtl_chan_offset    = 0x00001000,
-+		.timestamp_base     = 0x00007000,
-+	},
-+};
-+
- static int ethqos_dll_configure(struct qcom_ethqos *ethqos)
- {
- 	struct device *dev = &ethqos->pdev->dev;
-@@ -524,6 +600,92 @@ static int ethqos_rgmii_macro_init(struct qcom_ethqos *ethqos, int speed)
- 	return 0;
- }
- 
-+static void
-+ethqos_fix_mac_speed_usxgmii(void *bsp_priv, phy_interface_t interface,
-+			     int speed, unsigned int mode)
-+{
-+	struct qcom_ethqos *ethqos = bsp_priv;
-+	unsigned int i;
-+
-+	for (i = 0; i < ethqos->data->num_rgmii_por; i++)
-+		rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
-+			     ethqos->data->rgmii_por[i].offset);
-+
-+	ethqos_set_func_clk_en(ethqos);
-+
-+	rgmii_updatel(ethqos, RGMII_BYPASS_EN, RGMII_BYPASS_EN,
-+		      RGMII_IO_MACRO_BYPASS);
-+	rgmii_updatel(ethqos, RGMII_CONFIG2_MODE_EN_VIA_GMII, 0,
-+		      RGMII_IO_MACRO_CONFIG2);
-+	rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL,
-+		      FIELD_PREP(SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 1),
-+		      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-+	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL, 0,
-+		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-+	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
-+		      SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
-+		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-+
-+	rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL |
-+		      USXGMII_CLK_BLK_CLK_EN, 0,
-+		      EMAC_WRAPPER_USXGMII_MUX_SEL);
-+
-+	switch (speed) {
-+	case SPEED_10000:
-+		rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
-+			      USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
-+			      EMAC_WRAPPER_USXGMII_MUX_SEL);
-+		break;
-+	case SPEED_5000:
-+		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
-+			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-+		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-+			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4, 3),
-+			      RGMII_IO_MACRO_CONFIG);
-+		rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
-+			      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 3),
-+			      RGMII_IO_MACRO_CONFIG2);
-+		break;
-+	case SPEED_2500:
-+		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
-+			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-+		rgmii_updatel(ethqos, RGMII_CONFIG_SGMII_CLK_DVDR,
-+			      FIELD_PREP(RGMII_CONFIG_SGMII_CLK_DVDR, 3),
-+			      RGMII_IO_MACRO_CONFIG);
-+		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_4,
-+			      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_4, 3),
-+			      RGMII_IO_MACRO_SCRATCH_2);
-+		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_5, 0,
-+			      RGMII_IO_MACRO_SCRATCH_2);
-+		break;
-+	case SPEED_1000:
-+	case SPEED_100:
-+		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
-+			      RGMII_IO_MACRO_CONFIG2);
-+		if (speed == SPEED_100) {
-+			rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-+				      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-+						 8),
-+				      RGMII_IO_MACRO_CONFIG);
-+			rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
-+				      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 8),
-+				      RGMII_IO_MACRO_CONFIG2);
-+			rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_6,
-+				      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_6, 1),
-+				      RGMII_IO_MACRO_SCRATCH_2);
-+		}
-+		break;
-+	case SPEED_10:
-+		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
-+			      RGMII_IO_MACRO_CONFIG2);
-+		break;
-+	default:
-+		dev_err(&ethqos->pdev->dev,
-+			"unsupported USXGMII speed %d\n", speed);
-+		break;
-+	}
-+}
-+
- static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
- 				       phy_interface_t interface, int speed,
- 				       unsigned int mode)
-@@ -643,7 +805,8 @@ static int qcom_ethqos_serdes_powerup(struct net_device *ndev, void *priv)
- 		return ret;
- 
- 	if (ethqos->phy_mode == PHY_INTERFACE_MODE_SGMII ||
--	    ethqos->phy_mode == PHY_INTERFACE_MODE_2500BASEX) {
-+	    ethqos->phy_mode == PHY_INTERFACE_MODE_2500BASEX ||
-+	    ethqos->phy_mode == PHY_INTERFACE_MODE_USXGMII) {
- 		ret = phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
- 				       ethqos->phy_mode);
- 		if (ret)
-@@ -686,7 +849,8 @@ static int ethqos_mac_finish_serdes(struct net_device *ndev, void *priv,
- 	ethqos->phy_mode = interface;
- 
- 	if (interface == PHY_INTERFACE_MODE_SGMII ||
--	    interface == PHY_INTERFACE_MODE_2500BASEX)
-+	    interface == PHY_INTERFACE_MODE_2500BASEX ||
-+	    interface == PHY_INTERFACE_MODE_USXGMII)
- 		ret = phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
- 				       interface);
- 
-@@ -947,6 +1111,10 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
- 	case PHY_INTERFACE_MODE_SGMII:
- 		plat_dat->mac_finish = ethqos_mac_finish_serdes;
- 		break;
-+	case PHY_INTERFACE_MODE_USXGMII:
-+		plat_dat->fix_mac_speed = ethqos_fix_mac_speed_usxgmii;
-+		plat_dat->mac_finish = ethqos_mac_finish_serdes;
-+		break;
- 	default:
- 		dev_err(dev, "Unsupported phy mode %s\n",
- 			phy_modes(ethqos->phy_mode));
-@@ -977,8 +1145,11 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
- 	plat_dat->clk_csr = STMMAC_CSR_60_100M;
- 	plat_dat->bsp_priv = ethqos;
- 	plat_dat->ptp_clk_freq_config = ethqos_ptp_clk_freq_config;
--	plat_dat->core_type = DWMAC_CORE_GMAC4;
--	if (data->has_emac_ge_3)
-+	plat_dat->core_type = data->core_type;
-+	plat_dat->flags |= data->flags;
-+	if (data->core_type == DWMAC_CORE_XGMAC)
-+		plat_dat->dwxgmac_addrs = &data->dwxgmac_addrs;
-+	else if (data->has_emac_ge_3)
- 		plat_dat->dwmac4_addrs = &data->dwmac4_addrs;
- 	plat_dat->pmt = true;
- 	if (of_property_read_bool(np, "snps,tso"))
-@@ -1007,6 +1178,7 @@ static int qcom_ethqos_probe(struct platform_device *pdev)
- }
- 
- static const struct of_device_id qcom_ethqos_match[] = {
-+	{ .compatible = "qcom,nord-ethqos", .data = &emac_nord_data },
- 	{ .compatible = "qcom,qcs404-ethqos", .data = &emac_v2_3_0_data},
- 	{ .compatible = "qcom,sa8255p-ethqos", .data = &emac_v4_0_0_scmi_data},
- 	{ .compatible = "qcom,sa8775p-ethqos", .data = &emac_v4_0_0_data},
+1. USB-C cable is plugged into Sige5 (Rockchip RK3576)
+2. Other end is plugged into USB-A port of a USB3 hub
+3. Sige5 is configured for USB gadget ethernet
+4. USB network Everything works
+5. USB-C cable is unplugged and plugged back in reverse orientation
+6. PHY needs a reset, which triggers the reset in the DWC3 Rockchip
+   glue
+7. USB network does not recover, but can be brought back by dropping
+   the USB gadget device and bring it up again from userspace
 
--- 
-2.34.1
+My understanding is, that the reset results in DWC3 getting into
+SS.Disabled and then getting stuck in that state. To leave that
+state there are two possible paths:
 
+1. The PHY can force VBUS off and back on. The falling VBUS edge
+   will result in the dwc3 state machine moving from SS.Disabled
+   to SS.RxDetecting. The advantage is, that the workaround is
+   fully contained within the PHY driver. The disadvantage is,
+   that it is slow because we need to wait after each VBUS update
+   to take effect. Also it does not seem very elegant as the VBUS
+   update would just be done for its side-effects.
+
+2. Just update the state directly from the dwc3 glue driver in the
+   reset handler as done by this patch.
+
+> So what actually fails? No enumeration at all? Speed fallback?
+
+The usb network gadget does not come up at all at any USB speed
+without manually restarting it from userspace.
+
+> Why doesn't the Rx.Detect request from the disconnect handler take care
+> of this on unplug? Does the phy reset happen after the disconnect was
+> already handled (ie. when replug)?
+
+PHY reset happens after the plug-in. TCPM handles the USB-PD
+communication, which includes cable orientation and mux
+configuration. If that changes the PHY needs to reset. TCPM needs
+some time to exchange USB-PD messages to figure out the
+orientation/mux. So the PHY reset usually happens a bit delayed
+after the actual plug event.
+
+Greetings,
+
+-- Sebastian
+
+> > Add a new helper function to the dwc3 core for this, so that the glue
+> > code does not need to poke into dwc3 gadget internals and the
+> > requirements are documented.
+> >=20
+> > Fixes: 23223c5c41b0 ("usb: dwc3: rockchip: add USBDP PHY reset quirk")
+> > Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> > ---
+> > In v19 of the Rockchip glue driver I've dropped the gadget mode fix to
+> > speed up processing of the main problem fix. The gadget mode fix
+> > contained in [v18] was completely different from this fix, as I figured
+> > out the actual root cause in the meantime (see patch description).
+> >=20
+> > [v18] https://urldefense.com/v3/__https://lore.kernel.org/all/20261021-=
+b4-rockchip-dwc3-rockchip-glue-v18-7-60000d03fca2@collabora.com/__;!!A4F2R9=
+G_pg!cc24jNhTQZm706O6wuIPNsl7FOIM4Rk_DGNWX7jn6LCaMPUOMYorJE_tnDFiaR6z9ah6SQ=
+8bpdSw_c_xs7foFppqRCEcu0APEA$=20
+> >=20
+> > Considering the patch is different I started at PATCHv1 again. IMHO it
+> > is something for the 7.5 cycle (i.e. fixes branch)
+> >=20
+> > I will work on the other comments on v19 post-work separately, as these
+> > are fine for the normal (for-next branch) and independent of this fix.
+> > But the Sashiko feedback nicely shows it would be good to have the
+> > __must_hold annotations for some better locking analysis :)
+> >=20
+> > Testing was done on ArmSom Sige 5 with USB gadget network exposed. I've
+> > tried USB3 cable in both directions, USB2 cables in both directions,
+> > back to USB3 and all work at the expected speed. I also tested adding
+> > with 'maximum-speed =3D "high-speed";' added in DT and that also works.
+> >=20
+> > Changes in v3:
+> > - Link to v2: https://urldefense.com/v3/__https://patch.msgid.link/2026=
+1216-dwc3-rockchip-fix-gadget-after-reset-v2-1-42d7f8899739@collabora.com__=
+;!!A4F2R9G_pg!cc24jNhTQZm706O6wuIPNsl7FOIM4Rk_DGNWX7jn6LCaMPUOMYorJE_tnDFia=
+R6z9ah6SQ8bpdSw_c_xs7foFppqRCHzr14bqw$=20
+> > - Check DCFG for SuperSpeed, as link state 4 means Disconnected in
+> >   HS/FS (Sashiko)
+> > - Return set_link_state() error and warn in the glue driver (Sashiko)
+> > - Move glue.h declaration out of the skip_core_init_mode section
+> >   (Sashiko)
+> > - For the Sashiko race condition, see last point from v2 changes
+> >=20
+> > Changes in v2:
+> > - Link to v1: https://urldefense.com/v3/__https://patch.msgid.link/2026=
+1215-dwc3-rockchip-fix-gadget-after-reset-v1-1-404e18513ba2@collabora.com__=
+;!!A4F2R9G_pg!cc24jNhTQZm706O6wuIPNsl7FOIM4Rk_DGNWX7jn6LCaMPUOMYorJE_tnDFia=
+R6z9ah6SQ8bpdSw_c_xs7foFppqRCGUQ9VMsA$=20
+> > - Check DWC3_GSTS register instead of current_dr_role (Sashiko)
+> > - Check that state is DWC3_LINK_STATE_SS_DIS (Sashiko)
+> > - Create a dwc3 helper function for the state recovery (Sashiko)
+> > - No special handling for disabled/failed PHY (Sashiko), as the
+> >   SS.Disabled check limits this to links that are already stuck
+> > - Do not fix race condition reported by Sashiko, this is a pre-existing
+> >   issue in dwc3_gadget_run_stop(), that should be fixed separately
+> > ---
+> >  drivers/usb/dwc3/core.h          |  3 +++
+> >  drivers/usb/dwc3/dwc3-rockchip.c |  5 +++++
+> >  drivers/usb/dwc3/gadget.c        | 24 ++++++++++++++++++++++++
+> >  drivers/usb/dwc3/glue.h          | 17 +++++++++++++++++
+> >  4 files changed, 49 insertions(+)
+> >=20
+> > diff --git a/drivers/usb/dwc3/core.h b/drivers/usb/dwc3/core.h
+> > index 75715b7e85cc..c600e27024e3 100644
+> > --- a/drivers/usb/dwc3/core.h
+> > +++ b/drivers/usb/dwc3/core.h
+> > @@ -1715,6 +1715,7 @@ void dwc3_gadget_exit(struct dwc3 *dwc);
+> >  int dwc3_gadget_set_test_mode(struct dwc3 *dwc, int mode);
+> >  int dwc3_gadget_get_link_state(struct dwc3 *dwc);
+> >  int dwc3_gadget_set_link_state(struct dwc3 *dwc, enum dwc3_link_state =
+state);
+> > +int dwc3_gadget_recover_ss_link(struct dwc3 *dwc);
+>=20
+> This is also in glue.h. Can we remove this duplicate?
+
+Ack.
+
+> >  int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigned int cmd,
+> >  		struct dwc3_gadget_ep_cmd_params *params);
+> >  int dwc3_send_gadget_generic_command(struct dwc3 *dwc, unsigned int cm=
+d,
+> > @@ -1734,6 +1735,8 @@ static inline int dwc3_gadget_get_link_state(stru=
+ct dwc3 *dwc)
+> >  static inline int dwc3_gadget_set_link_state(struct dwc3 *dwc,
+> >  		enum dwc3_link_state state)
+> >  { return 0; }
+> > +static inline int dwc3_gadget_recover_ss_link(struct dwc3 *dwc)
+> > +{ return 0; }
+> > =20
+> >  static inline int dwc3_send_gadget_ep_cmd(struct dwc3_ep *dep, unsigne=
+d int cmd,
+> >  		struct dwc3_gadget_ep_cmd_params *params)
+> > diff --git a/drivers/usb/dwc3/dwc3-rockchip.c b/drivers/usb/dwc3/dwc3-r=
+ockchip.c
+> > index 25bf2794c1fc..e7776dfedebd 100644
+> > --- a/drivers/usb/dwc3/dwc3-rockchip.c
+> > +++ b/drivers/usb/dwc3/dwc3-rockchip.c
+> > @@ -58,6 +58,7 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3_=
+rockchip *dwc_rk, int port)
+> >  {
+> >  	struct dwc3 *dwc =3D &dwc_rk->dwc;
+> >  	u32 reg;
+> > +	int ret;
+> > =20
+> >  	scoped_guard(spinlock_irqsave, &dwc->lock) {
+> >  		dwc_rk->phy_reset_active &=3D ~BIT(port);
+> > @@ -66,6 +67,10 @@ static void dwc3_rockchip_phy_post_reset(struct dwc3=
+_rockchip *dwc_rk, int port)
+> >  			reg =3D dwc3_readl(dwc, DWC3_GUSB3PIPECTL(port));
+> >  			reg &=3D ~DWC3_GUSB3PIPECTL_PHYSOFTRST;
+> >  			dwc3_writel(dwc, DWC3_GUSB3PIPECTL(port), reg);
+> > +
+> > +			ret =3D dwc3_gadget_recover_ss_link(dwc);
+> > +			if (ret)
+> > +				dev_warn(dwc->dev, "failed to recover SS link: %d\n", ret);
+> >  		}
+> >  	}
+> > =20
+> > diff --git a/drivers/usb/dwc3/gadget.c b/drivers/usb/dwc3/gadget.c
+> > index 702cbc8475a8..88188f4d29ff 100644
+> > --- a/drivers/usb/dwc3/gadget.c
+> > +++ b/drivers/usb/dwc3/gadget.c
+> > @@ -140,6 +140,30 @@ int dwc3_gadget_set_link_state(struct dwc3 *dwc, e=
+num dwc3_link_state state)
+> >  	return -ETIMEDOUT;
+> >  }
+> > =20
+> > +int dwc3_gadget_recover_ss_link(struct dwc3 *dwc)
+> > +{
+> > +	u32 reg;
+> > +
+> > +	lockdep_assert_held(&dwc->lock);
+> > +
+> > +	if (!dwc->pullups_connected)
+> > +		return 0;
+> > +
+> > +	reg =3D dwc3_readl(dwc, DWC3_GSTS);
+> > +	if (DWC3_GSTS_CURMOD(reg) !=3D DWC3_GSTS_CURMOD_DEVICE)
+> > +		return 0;
+> > +
+> > +	reg =3D dwc3_readl(dwc, DWC3_DCFG);
+> > +	if ((reg & DWC3_DCFG_SPEED_MASK) < DWC3_DCFG_SUPERSPEED)
+> > +		return 0;
+> > +
+> > +	if (dwc3_gadget_get_link_state(dwc) !=3D DWC3_LINK_STATE_SS_DIS)
+> > +		return 0;
+>=20
+> Can you address Sashiko's comment regarding this:
+>=20
+> "rk_udphy_power_on() runs rk_udphy_run_reset_handler(udphy, false) both
+> on rk_udphy_setup()/rk_udphy_init() error unwinds (with PHY resets
+> asserted) and on 4-lane DisplayPort reinits where the U3 port stays
+> disabled because rk_udphy_run_reset_handler() checks udphy->sw_mode
+> instead of udphy->mode."
+>=20
+> ie. SS.Disabled is also the expected state when the phy isn't in usb
+> mode.
+
+I would expect it to just fall back to disabled after not detecting
+anything. I have a USB-C to 4 lanes DP adapter and will do an explicit
+test before sending v4.
+
+> > +
+> > +	return dwc3_gadget_set_link_state(dwc, DWC3_LINK_STATE_RX_DET);
+> > +}
+> > +EXPORT_SYMBOL_GPL(dwc3_gadget_recover_ss_link);
+> > +
+> >  static void dwc3_ep0_reset_state(struct dwc3 *dwc)
+> >  {
+> >  	unsigned int	dir;
+> > diff --git a/drivers/usb/dwc3/glue.h b/drivers/usb/dwc3/glue.h
+> > index 6c27cedadf66..c7767a73d8c7 100644
+> > --- a/drivers/usb/dwc3/glue.h
+> > +++ b/drivers/usb/dwc3/glue.h
+> > @@ -69,6 +69,23 @@ int dwc3_pm_resume(struct dwc3 *dwc);
+> >  void dwc3_pm_complete(struct dwc3 *dwc);
+> >  int dwc3_pm_prepare(struct dwc3 *dwc);
+> > =20
+> > +/**
+> > + * dwc3_gadget_recover_ss_link - Restart SuperSpeed link detection
+> > + * @dwc: Pointer to DWC3 controller context
+> > + *
+> > + * Moves the link from SS.Disabled back to Rx.Detect, if the controller
+> > + * operates in device mode configured for SuperSpeed (or faster) with =
+the
+> > + * pull-ups connected. Otherwise this is a no-op. Glue drivers can use=
+ this
+> > + * to recover the link after the USB3 PHY has been reset externally, w=
+hich
+> > + * may leave the link in SS.Disabled without the controller ever leavi=
+ng
+> > + * that state on its own.
+> > + *
+> > + * Must be called with dwc->lock held.
+> > + *
+> > + * Return: 0 on success or if nothing had to be done, -ETIMEDOUT if the
+> > + * controller did not become ready for the link state change request.
+> > + */
+> > +int dwc3_gadget_recover_ss_link(struct dwc3 *dwc);
+>=20
+> Please rename this to something like dwc3_gadget_request_rxdetect(). We
+> have Recovery link state request, and we don't want to mix the 2 up.
+
+Ack.
+
+Greetings,
+
+-- Sebastian
+
+--lwogedm556t5nt2h
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsqtQYACgkQ2O7X88g7
++ppZTxAAjDi/IrpvvvZOBM7xuuQMp1Afhev3zOea0h9sUpFxDelrMMv9dKqQa+mR
+OVUhcyQRf7dGuDozKpYZZ4H0GXuId+BFCPbkjH26icbn2Txe1a1YYek7juuhX1Dj
+kLem+IH9T1/HsQ6BshOtVGgOCOhPMF9lZ30R9GZbn1RokdLVu3bqC3XzN9kMKIXs
+VRdKqx+gjilZTUNOoxWtBb+JslXtNpJq7zV1osJoCqfjVEsxsnVR633JEOwH7GJV
+XKdo3+HSJI7oT5i+2hzJr9Sx1YLmE1IinWMa1+zh68Jm260NSIvpqfPDw7Xa8cwC
+2sLoXA9XtHmRrbq62+AVPuJrN3zH1pqVFHFYWdMKSGNEmDJpy2XdC1yJVHqTR4LJ
+k5VwBWSlex+MaQ7Hp1rZMVMeaNnrvN6yZ32d7hsOrJxeJieEc3UZKV5A0nYLVQ8J
+pMw93p3ewGG5oFmGdPXE0V8MamG4DmqHKKlwMwIqXDIDiTXhzjpXkX/RKrqSrA7W
+ikli288nTG7Ihtdpb9eGfK076v6wmPmaqURyjjziidrONs/zn9lTNj2Qv2seC67x
+JqLGE/qMNzsM9Is701rp0x0EQ6yRd8eU+BixNEUmSftyvcR65an+VarCELRC/ESQ
+XUXlIHwBry6/b8NVY5CkxWC38JpqcwH8J/8q4yvQErX2j+e+SkI=
+=Jnod
+-----END PGP SIGNATURE-----
+
+--lwogedm556t5nt2h--
 
