@@ -2,103 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4E9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0004606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:49:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ubDWrAVI;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OqWvG+1B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ImfjGEPq;
+	dkim=pass (2048-bit key, unprotected) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=nSDsUMbq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wB4YAJ6dYwDG8cZ8YXbsST0bdcEPXU16a0vUj+tMB6c=; b=ubDWrAVI3HlknHjtSPxthhARau
-	EGMgiznvJOanJbqX0lOx/O0lbpDqdMs2OXer8swmtJBdsl3/CiYjL3rkcRejtxg8/epjQG2A1sN5Z
-	r6KDY//iA5G+qCX0muNBrrUi/zGG3MLfquKk7YMuWYRAKL7AujUAszbCxY+yXTWk597pGeHEFR4lJ
-	ICXNGCpfLXeNHg3jjlD/siibsEea69ZzDBWbydWQ/zy3QIfg99B6wVf9vjt81TT/irY08TyMBoeRh
-	HFHbxgV23qajsxbOOzbIibtGw2v94FzueJzd5KeQV5sp+2qT12EduVyMlOGSaKbBPyeKUKGvY7FkS
-	8oBf+E5A==;
+	bh=BuEP2G3rbM9F5bGdSaqswjZ7W2FE+PycFE2ntCehBAE=; b=ImfjGEPqFQBDUa6QXg1cgdsYDy
+	4ggQGaCSgI0Y9/3SwAw5SWcz4Qw6+cJ2VmpEMgfQKAkU/5UzQoxc21DkQIExSj5+E6bm7ijWGhcC0
+	LENNmIOTtCmHguHS7TSbxjvbZw0wGkMWezvj29Iyxw0LS9DmOoBaAGe9caFZ8ODOaDzs3LFpdQdzz
+	CXcO1XbhcjLDR9cIzkI0vx+GlHTFpGNPMcRQLxvNk71bCqISYJWJvYEU2cmLWEuit6/ytQI4HorYv
+	pQSqg0fyXhRIFv+KWIFKToXbj5O8nvz7tgxwrmBzv60tvetSGLzLWgvckTgz6eXKiuaJR/afod0vt
+	gUjTLJWQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvRQ-0000000A7rM-0x4o;
-	Tue, 22 Dec 2026 08:41:52 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xfvYZ-0000000A8zb-3gTx;
+	Tue, 22 Dec 2026 08:49:15 +0000
+Received: from mx3.molgen.mpg.de ([141.14.17.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvRM-0000000A7pS-1a8D
+	id 1xfvYW-0000000A8wW-0fuY
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 08:41:50 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id E81EB4E41A86;
-	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id A5C5F602E5;
-	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D3BD103C1A6A;
-	Tue, 22 Dec 2026 09:41:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797928901; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=wB4YAJ6dYwDG8cZ8YXbsST0bdcEPXU16a0vUj+tMB6c=;
-	b=OqWvG+1B3IrehoVjj4vXhpz0VFImxyRyiStyGyhxsLOE/iUPe5Mo/zTe/JUfyB9R15Od4C
-	sfaN9JFkQBsVBb8IO/egNf5/GKBeLvQtDUej73jotZFn8bSE4TpTUCLYp4m3dwouAtvzuB
-	JvONYh6o1AqcRLmvyYnJgmjty0FIKhD/bbC9/GBVv2ZGdBvfkrDPYpH/f2/bj5XffSi1+0
-	BNm6Yp9Jb0mt0akI5iSEiBUDLuUuDd8n7gQbgIxVT7wouKbhRzVJ2ARyUk8Ph65lYyk5dU
-	iIyCI/HwNLrwy6CSrM3qlW/nlcl9sKn2ZguNWm0Ri2nuojWv9YLyoc3uwk0yBQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
-  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
- Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
- <valentina.fernandezalanis@microchip.com>,  Daire McNamara
- <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
- Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
-  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
- <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
-  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
- <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
-  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
- <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
- Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
- <nicolas.ferre@microchip.com>,  Alexandre Belloni
- <alexandre.belloni@bootlin.com>,  Claudiu Beznea
- <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
-  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
- <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
- Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
- <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
-  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
-  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
-  linux-riscv@lists.infradead.org,
-  linux-stm32@st-md-mailman.stormreply.com,
-  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
-  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
-  openbmc@lists.ozlabs.org
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk> (Mark
-	Brown's message of "Mon, 21 Dec 2026 16:47:01 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
-	<878q1nddxf.fsf@bootlin.com>
-	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
-	<878q1iaakj.fsf@bootlin.com>
-	<7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Tue, 22 Dec 2026 09:41:22 +0100
-Message-ID: <87wlp1907h.fsf@bootlin.com>
+	Tue, 22 Dec 2026 08:49:15 +0000
+Received: from abreu.molgen.mpg.de (g421.RadioFreeInternet.molgen.mpg.de [141.14.13.166])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: pmenzel)
+	by mx.molgen.mpg.de (Postfix) with ESMTPSA id DA61B4C5E4F5A8;
+	Tue, 22 Dec 2026 09:48:42 +0100 (CET)
+From: Paul Menzel <pmenzel@molgen.mpg.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Sam Protsenko <semen.protsenko@linaro.org>,
+	David Virag <virag.david003@gmail.com>
+Cc: Umer Uddin <umer.uddin@mentallysanemainliners.org>,
+	Sam Protsenko <joe.skb7@gmail.com>,
+	linux-samsung-soc@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Paul Menzel <pmenzel@molgen.mpg.de>
+Subject: [PATCH] arm64: dts: exynos: exynos7885: Use SPI 16 as ALIVE wakeup interrupt
+Date: Tue, 22 Dec 2026 09:48:20 +0100
+Message-ID: <20261222084822.92042-1-pmenzel@molgen.mpg.de>
+X-Mailer: git-send-email 2.55.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
+	t=1797929323; 
+	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
+	bh=BuEP2G3rbM9F5bGdSaqswjZ7W2FE+PycFE2ntCehBAE=; 
+	b=nSDsUMbqi2ZYkyQL4VV9BYEZUObXSjCotDgFLfIrgrJ2bBhYfBXh4rPnKO3AiBIZutvmCpH7g2v2
+	Ws93QyXIzPWrdNfA/ib4CfEMlp42rHyCFhjOhxv+tnNpyaS5Dl5LVkWyAVefIj0Mrth5KslgiJs3Kh
+	G7I3wQBvFFytQJaecAc6CpY/Ha04z95BudHgs+jp2CHuPY1ow/lwhMNkAxb1btl0dXHpGvY8HogbM6
+	gkeU2WwPGXHStnB5vHO0mJRddzGTv7/e2m6rkkxEcoGvMFzWKCq0TcC9q4HXdvqA54NMWz8kFg0S9C
+	9PIyLYKqJLffBUtQA9g/fUu4C51/oP+g==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_004148_551192_707F2FFD 
-X-CRM114-Status: UNSURE (   7.20  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261222_004912_635141_7FFAF681 
+X-CRM114-Status: GOOD (  13.73  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,20 +82,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-25.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+The external interrupts of the ALIVE banks that have no interrupt per
+pin, gpa2 and gpq0, share one wakeup interrupt. The device tree gives it
+as SPI 130, which is also the interrupt of the DISPAUD pin controller,
+but the vendor device tree of the Galaxy Tab A 10.1 (2019, SM-T510) [1],
+as also read on the device, has SPI 16:
 
->> So I guess I'll anyway try sending this massive 70-patch conversion
->> series (still working on it), you'll tell me if you want it to be
->> handled differently.
->
-> Sure, that sounds good - base it off -rc1 when that is released or
-> something.
+    $ cd /proc/device-tree/pinctrl@11CB0000/wakeup-interrupt-controller
+    $ xxd interrupts  # cells: 0 = GIC_SPI, 0x10 = SPI 16, 0 = type
+    00000000: 0000 0000 0000 0010 0000 0000            ............
 
-Yes
+SPI 16 follows the interrupts of gpa0 (SPI 0 to 7) and gpa1 (SPI 8 to
+15), and Exynos5433, Exynos7, Exynos7870 and Exynos8895 use it as well.
+
+With SPI 130, no interrupt of a gpa2 or gpq0 pin arrives. On the SM-T510,
+with a board device tree that is not upstream yet, the interrupt of the
+S2MPU08 PMIC on gpa2-0 never fired for an RTC alarm; with SPI 16 it
+does. No board in the tree uses an interrupt of these banks yet.
+
+The sm-t510-ubuntu project found and fixed the same independently [2].
+
+[1]: https://github.com/gta3xlwifi-dev/android_kernel_gta3xlwifi/blob/00e4b9481434f9b0b644925a9bb2feaf3940219d/arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts#L648-L653
+     "Vendor kernel source, arch/arm64/boot/dts/exynos/dtbo/exynos7885.dts"
+    
+[2]: https://github.com/chelovechishee/sm-t510-ubuntu/blob/e7c7d61858461500ea708aba72e2315828d6dd55/mainline/patches/0036-arm64-dts-exynos7885-the-ALIVE-wakeup-EINT-mux-is-SP.patch
+     "sm-t510-ubuntu, patch 0036"
+    
+Fixes: 06874015327b ("arm64: dts: exynos: Add initial device tree support for Exynos7885 SoC")
+Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+---
+
+Notes:
+    Developed with Claude Code (claude-opus-5-5): found by the tool while
+    testing the S2MPU08 RTC alarm on the SM-T510; the vendor DT value was
+    read on the device. Tested on the SM-T510 with board patches that are
+    not upstream yet: with SPI 16 the PMIC interrupt (gpa2-0) and the fuel
+    gauge interrupt (gpa2-4) arrive; with SPI 130 they never do.
+
+ arch/arm64/boot/dts/exynos/exynos7885.dtsi | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/arch/arm64/boot/dts/exynos/exynos7885.dtsi b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
+index 6b994b487107e..33075eb98c99e 100644
+--- a/arch/arm64/boot/dts/exynos/exynos7885.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos7885.dtsi
+@@ -273,7 +273,7 @@ wakeup-interrupt-controller {
+ 				compatible = "samsung,exynos7885-wakeup-eint",
+ 					     "samsung,exynos7-wakeup-eint";
+ 				interrupt-parent = <&gic>;
+-				interrupts = <GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>;
++				interrupts = <GIC_SPI 16 IRQ_TYPE_LEVEL_HIGH>;
+ 			};
+ 		};
+ 
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.56.1
+
 
