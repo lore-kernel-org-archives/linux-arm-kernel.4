@@ -2,58 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F624606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F63A606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 16:46:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J5s0xgNt;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Fw6uMHHQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UMNRV1Yy;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=id9aJBlQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1TlvVrCeRYHH4UTXH2pN7XWrr4EYBP+SnLjhV1rGqvQ=; b=J5s0xgNtET7BLB
-	nXATPyKvc9I5zPiHUwFFepN1KoVj99e8t5LXbxiawXjwVSHSFs/eAMq1/KMOfDtiloMXI2oCcH8RY
-	uT0K/SazRkz+y6RYjpK4O9Pr/s2RhswV9ARlfd58+wR/8p732yJ2XMAnvbfhvKioxUKJ1WDTWS0nz
-	f4PLU6feAKiAZsKwjOsdgxZW46tTh3N5w777Wx/kdri7SAiKcZ6jGRXSvPEToaZ+TWlO6/Pb5oDKw
-	xfJXP8rWfA564IyPDo4GuItxedkKxEWDGT15xv7MPOpS0ppxWE4qNuoEENndC0NQkG7+g9DfPmbzo
-	NUQ0F+K55+KkY8iZ44uA==;
+	List-Owner; bh=teRohOoe2N1ALFptGZPIsmqWSRjB4vCoSuU5ZPlON9Y=; b=UMNRV1YyR4Ke77
+	MCjY+ZPUWKEznXCR1sJSgExAvoHSCawyL3uMAD5MDkE6R6T/Lvtl08PlsdJzoV4d0C2JmSFivNngm
+	rjn9RFYsYHzXc7Mml9vy7eaqHJlPtzS/cCLuCSJWgTvRh1SZVh95h8dbwJikT7OF8aKMVJ0yD+3W8
+	SMYGVYUKvnK4z0kRXxeTuz/xU98qipR/lAuBQGSFppZ/G3qBUoQAK0XOmy68oeh0Yqf5OIR0nmlg8
+	n3UxdcQ6V7SlSwV0XuuDYiF5v/I3SDDgwQ6ZJ1Sx9NSItVDNsV75dCadK3PqwjFSyyH8k/IJ6hlRs
+	RIMEkK38LSuCePcVHvkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg30B-0000000B6dB-21LM;
-	Tue, 22 Dec 2026 16:46:16 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xg2zw-0000000B6Oh-09uR;
+	Tue, 22 Dec 2026 16:46:00 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg2zv-0000000B6Ml-2IWH
+	id 1xg2zq-0000000B6Jl-2Dc4
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 16:46:03 +0000
+	Tue, 22 Dec 2026 16:45:56 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 070E34E41A84;
-	Tue, 22 Dec 2026 16:45:58 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 45856C072A7;
+	Tue, 22 Dec 2026 16:45:52 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CD575602E5;
-	Tue, 22 Dec 2026 16:45:57 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1F61B103C1016;
-	Tue, 22 Dec 2026 17:45:51 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id E3EFC602E5;
+	Tue, 22 Dec 2026 16:45:52 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E1A53103C1215;
+	Tue, 22 Dec 2026 17:45:46 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797957955; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797957950; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=1TlvVrCeRYHH4UTXH2pN7XWrr4EYBP+SnLjhV1rGqvQ=;
-	b=Fw6uMHHQIzLfLccIAC3TEfcshXzzXgId2Sno/Cp0oYgzza4RHv41YAmmC1VwXKh5J0T+ps
-	v9g3T+G5KSe/n5ikuFAtOhwSqLmUmDE39FQufKhk5qf1PMfXOt1Yul1OTvehtpUpa1d5SL
-	avS9+UOuganfXAeQXb2DR5xKGTTpEj4u0CPapRLKqm76c4Ud1rpVhZNjf6VZ4GcEAm6a2w
-	i36r7ArQBW9f+yDL7bZWl2rwZmQGBU1XBlWbNyNQciiiJqEKIisV1eJ0InIaSgJj78C6a/
-	inpkP5yQQsCvwRZFdL9mhEF1ph8va7NsrH/Zc9WzKSmsp08T6TADczThRAI+RQ==
+	bh=teRohOoe2N1ALFptGZPIsmqWSRjB4vCoSuU5ZPlON9Y=;
+	b=id9aJBlQZiU526miN0zLvOHHYyy8irMwzYbEWjHzsLNeDvtf4sGNy2JIKvcU0LDP7BfuYm
+	7vgrA6dqYjE2RVNxG5xHPXaDyDhQ9yGARGXhRoVe0aGIPI2qp+yRSfZsApNLvftief7U1G
+	7WOXyF24GMb9e+FfaJoAO6aTK3Hqf+wifR7FrC9YuJo+dpcsc80p6inxNTrU2gMlGhtK+l
+	AfYlAvTSFn1JNqDkpkE2HvjmMwHwY3fE1GodCu33O18SJsCXZjVwP0fOUJXKIxiwzzSB0E
+	YLomHg0zmRq+1pxdV+ME/LVnYD0sI7ZAw3FkpvTLSRqxBwHq/e7JceWVkbzxhw==
 From: Benjamin Robin <benjamin.robin@bootlin.com>
-Date: Tue, 22 Dec 2026 17:44:41 +0100
-Subject: [PATCH v4 08/22] phy: cadence-torrent: drop diag_tx_drv from DP
- voltage coeff
+Date: Tue, 22 Dec 2026 17:44:40 +0100
+Subject: [PATCH v4 07/22] phy: cadence-torrent: move refclk clk_init_data
+ to the stack
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-phy-cadence-torrent-ng-v4-8-5319a401a2e0@bootlin.com>
+Message-Id: <20261222-phy-cadence-torrent-ng-v4-7-5319a401a2e0@bootlin.com>
 References: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 In-Reply-To: <20261222-phy-cadence-torrent-ng-v4-0-5319a401a2e0@bootlin.com>
 To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
@@ -84,8 +84,8 @@ Cc: thomas.petazzoni@bootlin.com, Abhash Kumar Jha <a-kumar2@ti.com>,
 X-Mailer: b4 0.17-dev
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_084559_930801_691F4424 
-X-CRM114-Status: GOOD (  13.46  )
+X-CRM114-CacheID: sfid-20261222_084554_878256_51396538 
+X-CRM114-Status: GOOD (  18.30  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,122 +105,315 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Every valid voltage swing and pre-emphasis combination uses 0x0003 for
-DRV_DIAG_TX_DRV. Remove the redundant diag_tx_drv member from the
-DisplayPort voltage coefficient table and write that value directly
-when configuring the transmitter.
+Simplify registration of the three refclk-related clocks by building
+their struct clk_init_data on the stack instead of keeping a
+clk_init_data member in each clock structure. Use a fixed-size stack
+array for the refclk driver's parent names instead of allocating it
+with devm_kzalloc().
 
-Rename the coefficient structure and table to tp_dp_vltg_coeff and
-tp_dp_vltg_coeff_table to match the driver's naming scheme.
+Remove the derived and received refclk wrapper structures and embed
+their clk_hw instances directly in struct tp_data. The clock operations
+can then use container_of() to access the register fields in tp_data.
+
+Also reject an out-of-range refclk driver parent index before looking
+it up in the mux table.
 
 No functional change intended.
 
 Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
 ---
- drivers/phy/cadence/phy-cadence-torrent.c | 65 ++++++++++++-------------------
- 1 file changed, 25 insertions(+), 40 deletions(-)
+ drivers/phy/cadence/phy-cadence-torrent.c | 144 +++++++++++-------------------
+ 1 file changed, 51 insertions(+), 93 deletions(-)
 
 diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
-index 598dfb898622..c033d214ae5e 100644
+index 3c65f8e35a2f..598dfb898622 100644
 --- a/drivers/phy/cadence/phy-cadence-torrent.c
 +++ b/drivers/phy/cadence/phy-cadence-torrent.c
-@@ -445,9 +445,7 @@ static const struct cdns_torrent_vals *cdns_torrent_get_tbl_vals(const struct cd
-  * coefficients, for particular voltage swing and pre-emphasis level. Values
-  * are shared across all physical lanes.
-  */
--struct coefficients {
--	/* Value of DRV_DIAG_TX_DRV register to use */
--	u16 diag_tx_drv;
-+struct tp_dp_vltg_coeff {
- 	/* Value of TX_TXCC_MGNFS_MULT_000 register to use */
- 	u16 mgnfs_mult;
- 	/* Value of TX_TXCC_CPOST_MULT_00 register to use */
-@@ -458,49 +456,37 @@ struct coefficients {
-  * Array consists of values of voltage-related registers for sd0801 PHY. A value
-  * of 0xFFFF is a placeholder for invalid combination, and will never be used.
-  */
--static const struct coefficients vltg_coeff[4][4] = {
-+static const struct tp_dp_vltg_coeff tp_dp_vltg_coeff_table[4][4] = {
- 	/* voltage swing 0, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x002A,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
--		 .cpost_mult = 0x0014},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0012,
--		 .cpost_mult = 0x0020},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x002A}
-+	{
-+		{ .mgnfs_mult = 0x002A, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0014 },
-+		{ .mgnfs_mult = 0x0012, .cpost_mult = 0x0020 },
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x002A },
- 	},
- 
- 	/* voltage swing 1, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
--		 .cpost_mult = 0x0012},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x001F},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF}
-+	{
-+		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0012 },
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x001F },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
- 	},
- 
- 	/* voltage swing 2, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x0013},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF}
-+	{
-+		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0013 },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
- 	},
- 
- 	/* voltage swing 3, pre-emphasis 0->3 */
--	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
--		 .cpost_mult = 0x0000},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF},
--		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
--		 .cpost_mult = 0xFFFF}
-+	{
-+		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0000 },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
-+		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
- 	}
+@@ -276,32 +276,17 @@ static const u32 tp_refclk_driver_mux_table[] = { 1, 0 };
+ struct tp_refclk_driver {
+ 	struct clk_hw hw;
+ 	struct tp_reg_field fields[TP_REFCLK_OUT_NUM_CMN_CONFIG];
+-	struct clk_init_data clk_data;
+ 	u8 parent_index;
  };
  
-@@ -1449,11 +1435,10 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
- 		tp_reg_set_bits(reg_base, TX_DIAG_ACYA, TX_DIAG_ACYA_HBDC_MASK);
+ #define tp_refclk_driver_to_clk_data(_hw) \
+ 	container_of(_hw, struct tp_refclk_driver, hw)
  
- 		tp_reg_write(reg_base, TX_TXCC_CTRL, 0x08A4);
--		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].diag_tx_drv;
--		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, val);
--		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
-+		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, 0x0003);
-+		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
- 		tp_reg_write(reg_base, TX_TXCC_MGNFS_MULT_000, val);
--		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
-+		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
- 		tp_reg_write(reg_base, TX_TXCC_CPOST_MULT_00, val);
+-struct cdns_torrent_derived_refclk {
+-	struct clk_hw		hw;
+-	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
+-	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
+-	struct clk_init_data	clk_data;
+-};
++#define tp_derived_refclk_to_tp_data(_hw) \
++	container_of(_hw, struct tp_data, derived_refclk)
  
- 		/*
+-#define to_cdns_torrent_derived_refclk(_hw) \
+-	container_of(_hw, struct cdns_torrent_derived_refclk, hw)
+-
+-struct cdns_torrent_received_refclk {
+-	struct clk_hw		hw;
+-	struct tp_reg_field	*phy_pipe_cmn_ctrl1_0;
+-	struct tp_reg_field	*cmn_cdiag_refclk_ovrd_4;
+-	struct clk_init_data	clk_data;
+-};
+-
+-#define to_cdns_torrent_received_refclk(_hw)	\
+-	container_of(_hw, struct cdns_torrent_received_refclk, hw)
++#define tp_received_refclk_to_tp_data(_hw) \
++	container_of(_hw, struct tp_data, received_refclk)
+ 
+ enum cdns_torrent_phy_type {
+ 	TYPE_NONE,
+@@ -394,8 +379,8 @@ struct tp_data {
+ 
+ 	struct clk_hw_onecell_data *clk_hw_data;
+ 	struct tp_refclk_driver refclk_driver;
+-	struct cdns_torrent_derived_refclk derived_refclk;
+-	struct cdns_torrent_received_refclk received_refclk;
++	struct clk_hw derived_refclk;
++	struct clk_hw received_refclk;
+ };
+ 
+ enum phy_powerstate {
+@@ -1700,28 +1685,28 @@ static int cdns_torrent_dp_multilink_init(struct tp_data *tp_data,
+ 
+ static int tp_derived_refclk_enable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
++	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 1);
+-	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 1);
++	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 1);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
+ 
+ 	return 0;
+ }
+ 
+ static void tp_derived_refclk_disable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
++	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(derived_refclk->phy_pipe_cmn_ctrl1_0, 0);
+-	tp_reg_field_write(derived_refclk->cmn_cdiag_refclk_ovrd_4, 0);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
++	tp_reg_field_write(&tp_data->cmn_cdiag_refclk_ovrd_4, 0);
+ }
+ 
+ static int tp_derived_refclk_is_enabled(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk = to_cdns_torrent_derived_refclk(hw);
++	struct tp_data *tp_data = tp_derived_refclk_to_tp_data(hw);
+ 	u16 val;
+ 
+-	val = tp_reg_field_read(derived_refclk->cmn_cdiag_refclk_ovrd_4);
++	val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
+ 	return !!val;
+ }
+ 
+@@ -1733,17 +1718,14 @@ static const struct clk_ops tp_derived_refclk_ops = {
+ 
+ static int tp_derived_refclk_register(struct tp_data *tp_data)
+ {
+-	struct cdns_torrent_derived_refclk *derived_refclk;
++	struct clk_init_data init_data = { .flags = 0 };
+ 	struct device *dev = tp_data->dev;
+-	struct clk_init_data *init;
+ 	const char *parent_name;
+ 	char clk_name[100];
+ 	struct clk_hw *hw;
+ 	struct clk *clk;
+ 	int ret;
+ 
+-	derived_refclk = &tp_data->derived_refclk;
+-
+ 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
+ 		 tp_clk_names[CDNS_TORRENT_DERIVED_REFCLK]);
+ 
+@@ -1753,23 +1735,16 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
+ 		return PTR_ERR(clk);
+ 	}
+ 
+-	init = &derived_refclk->clk_data;
+-
+ 	if (clk) {
+ 		parent_name = __clk_get_name(clk);
+-		init->parent_names = &parent_name;
+-		init->num_parents = 1;
++		init_data.parent_names = &parent_name;
++		init_data.num_parents = 1;
+ 	}
+-	init->ops = &tp_derived_refclk_ops;
+-	init->flags = 0;
+-	init->name = clk_name;
++	init_data.ops = &tp_derived_refclk_ops;
++	init_data.name = clk_name;
+ 
+-	derived_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
+-	derived_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
+-
+-	derived_refclk->hw.init = init;
+-
+-	hw = &derived_refclk->hw;
++	hw = &tp_data->derived_refclk;
++	hw->init = &init_data;
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
+@@ -1781,26 +1756,26 @@ static int tp_derived_refclk_register(struct tp_data *tp_data)
+ 
+ static int tp_received_refclk_enable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
++	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 1);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 1);
+ 	return 0;
+ }
+ 
+ static void tp_received_refclk_disable(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
++	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
+ 
+-	tp_reg_field_write(received_refclk->phy_pipe_cmn_ctrl1_0, 0);
++	tp_reg_field_write(&tp_data->phy_pipe_cmn_ctrl1_0, 0);
+ }
+ 
+ static int tp_received_refclk_is_enabled(struct clk_hw *hw)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk = to_cdns_torrent_received_refclk(hw);
++	struct tp_data *tp_data = tp_received_refclk_to_tp_data(hw);
+ 	u16 val, cmn_val;
+ 
+-	val = tp_reg_field_read(received_refclk->phy_pipe_cmn_ctrl1_0);
+-	cmn_val = tp_reg_field_read(received_refclk->cmn_cdiag_refclk_ovrd_4);
++	val = tp_reg_field_read(&tp_data->phy_pipe_cmn_ctrl1_0);
++	cmn_val = tp_reg_field_read(&tp_data->cmn_cdiag_refclk_ovrd_4);
+ 
+ 	return val && !cmn_val;
+ }
+@@ -1813,17 +1788,14 @@ static const struct clk_ops tp_received_refclk_ops = {
+ 
+ static int tp_received_refclk_register(struct tp_data *tp_data)
+ {
+-	struct cdns_torrent_received_refclk *received_refclk;
++	struct clk_init_data init_data = { .flags = 0 };
+ 	struct device *dev = tp_data->dev;
+-	struct clk_init_data *init;
+ 	const char *parent_name;
+ 	char clk_name[100];
+ 	struct clk_hw *hw;
+ 	struct clk *clk;
+ 	int ret;
+ 
+-	received_refclk = &tp_data->received_refclk;
+-
+ 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
+ 		 tp_clk_names[CDNS_TORRENT_RECEIVED_REFCLK]);
+ 
+@@ -1833,23 +1805,16 @@ static int tp_received_refclk_register(struct tp_data *tp_data)
+ 		return PTR_ERR(clk);
+ 	}
+ 
+-	init = &received_refclk->clk_data;
+-
+ 	if (clk) {
+ 		parent_name = __clk_get_name(clk);
+-		init->parent_names = &parent_name;
+-		init->num_parents = 1;
++		init_data.parent_names = &parent_name;
++		init_data.num_parents = 1;
+ 	}
+-	init->ops = &tp_received_refclk_ops;
+-	init->flags = 0;
+-	init->name = clk_name;
++	init_data.ops = &tp_received_refclk_ops;
++	init_data.name = clk_name;
+ 
+-	received_refclk->phy_pipe_cmn_ctrl1_0 = &tp_data->phy_pipe_cmn_ctrl1_0;
+-	received_refclk->cmn_cdiag_refclk_ovrd_4 = &tp_data->cmn_cdiag_refclk_ovrd_4;
+-
+-	received_refclk->hw.init = init;
+-
+-	hw = &received_refclk->hw;
++	hw = &tp_data->received_refclk;
++	hw->init = &init_data;
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
+@@ -1900,6 +1865,9 @@ static int tp_refclk_driver_set_parent(struct clk_hw *hw, u8 index)
+ 	struct tp_refclk_driver *refclk = tp_refclk_driver_to_clk_data(hw);
+ 	u16 val;
+ 
++	if (index >= ARRAY_SIZE(tp_refclk_driver_mux_table))
++		return -EINVAL;
++
+ 	val = tp_refclk_driver_mux_table[index];
+ 	tp_reg_field_write(&refclk->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], val);
+ 	return 0;
+@@ -1916,23 +1884,16 @@ static const struct clk_ops tp_refclk_driver_ops = {
+ 
+ static int tp_refclk_driver_register(struct tp_data *tp_data)
+ {
+-	struct tp_refclk_driver *refclk_driver;
++	struct clk_init_data init_data = { .flags = 0 };
+ 	struct device *dev = tp_data->dev;
+-	struct clk_init_data *init;
+-	const char **parent_names;
+-	unsigned int num_parents;
++	const char *parent_names[ARRAY_SIZE(tp_refclk_driver_parent_idx)];
++	u32 num_parents;
+ 	char clk_name[100];
+ 	struct clk_hw *hw;
+-	int i, ret;
+-
+-	refclk_driver = &tp_data->refclk_driver;
++	int ret;
+ 
+ 	num_parents = ARRAY_SIZE(tp_refclk_driver_parent_idx);
+-	parent_names = devm_kzalloc(dev, (sizeof(char *) * num_parents), GFP_KERNEL);
+-	if (!parent_names)
+-		return -ENOMEM;
+-
+-	for (i = 0; i < num_parents; i++) {
++	for (u32 i = 0; i < num_parents; ++i) {
+ 		hw = tp_data->clk_hw_data->hws[tp_refclk_driver_parent_idx[i]];
+ 		if (IS_ERR_OR_NULL(hw)) {
+ 			dev_err(dev, "No parent clock for refclk driver clock\n");
+@@ -1944,20 +1905,17 @@ static int tp_refclk_driver_register(struct tp_data *tp_data)
+ 	snprintf(clk_name, sizeof(clk_name), "%s_%s", dev_name(dev),
+ 		 tp_clk_names[CDNS_TORRENT_REFCLK_DRIVER]);
+ 
+-	init = &refclk_driver->clk_data;
+-
+-	init->ops = &tp_refclk_driver_ops;
+-	init->flags = CLK_SET_RATE_NO_REPARENT;
+-	init->parent_names = parent_names;
+-	init->num_parents = num_parents;
+-	init->name = clk_name;
++	init_data.ops = &tp_refclk_driver_ops;
++	init_data.flags = CLK_SET_RATE_NO_REPARENT;
++	init_data.parent_names = parent_names;
++	init_data.num_parents = num_parents;
++	init_data.name = clk_name;
+ 
+ 	/* Enable Derived reference clock as default */
+-	tp_reg_field_write(&refclk_driver->fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
++	tp_reg_field_write(&tp_data->refclk_driver.fields[CMN_CDIAG_REFCLK_DRV0_CTRL_4], 1);
+ 
+-	refclk_driver->hw.init = init;
+-
+-	hw = &refclk_driver->hw;
++	hw = &tp_data->refclk_driver.hw;
++	hw->init = &init_data;
+ 	ret = devm_clk_hw_register(dev, hw);
+ 	if (ret)
+ 		return ret;
 
 -- 
 2.56.1
