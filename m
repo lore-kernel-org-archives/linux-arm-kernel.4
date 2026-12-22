@@ -2,109 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05B46606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 05:04:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97AD9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 05:08:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yTynoogq;
-	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=KkZ3EZw9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=odqDoJYY;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jZ5zzlw/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9S9FdDRruUVysVlMQxhH34usYATMRH5D0H1+8EKrLSk=; b=yTynoogqyCg2j/
-	L+QRDAtwF2la6WDK9TEAtfyWl8SyiHLxhhP7g5uPxNMy5aA/TExLXWaEkxndhgH7VnbWOcoqko8bb
-	/h77Ike2MCUodFNmVn5g/cANILha+v8vr4KKhC/k13bldeFRzDwC5uklB+1Bgk+c5QpPg+1/OsW10
-	+gDbinhAi005mrdEQujOT4Qj0m95Vv4QkP1EvJtz8HqKTDSuYwDZpba9YjtwzPMgBm351SXPvRUZ+
-	zasC8uxZsFMEz3RZxRs0thxncDgE/AdHXH7PZLGKiOJm47n4aUO7Pt7kIJZWsKVw4/boibUTyTCZm
-	8ZXPyCiNHna0AwUZ2BFA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=; b=odqDoJYYrBe6XWt65rO5f0p89v
+	UVpp/0JEbPESl7mdiUVVeF50wj3mwPQrcXRvAGHJmQ+CKvhLZoUVNE89SSVRasc93Wi/OFotn16ef
+	ZYiG5vF6eRrfnBN+RLCo/wqbLKCjvOq27LkflxNd0tjuZBDIBL1eBRJZdAL9u1dJp6ilqXciTUYAe
+	LAbnvrMzlfxf6LJbWl4Sfs/xL1txAtPir2IuUPmeu32S36XpYxlZ6cLiV2bmNJvY42sEQz9wVR/Vm
+	vYJ2DIWhqnhTd1XLl0eL1/ltr7yOqE2ZNyek2/aRzIGIEEYl95zKPNtpnvjkKIxmCxGnxb36pmJv3
+	kmJ0gh1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs3A-00000009ihW-0UgY;
-	Tue, 22 Dec 2026 05:04:36 +0000
-Received: from sonic303-2.consmr.mail.sg3.yahoo.com ([106.10.242.179])
+	id 1xfs6i-00000009jAw-1XV0;
+	Tue, 22 Dec 2026 05:08:16 +0000
+Received: from mail-pl1-x62c.google.com ([2607:f8b0:4864:20::62c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs30-00000009iUy-48ed
+	id 1xfs6f-00000009j9k-00nc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 05:04:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797915862; bh=9S9FdDRruUVysVlMQxhH34usYATMRH5D0H1+8EKrLSk=;
- h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
- b=KkZ3EZw93pc7Qdysf+kbdAwHNQAmM7vpYqQm6oxkgQ+bYYzxZPAwM66+3qjEDOtv7UuuGvt5pNl
- HHOfMObWOSWRM2JSuDqCNEczVR5oB8LjFLMNX8CA7w5Yi2Njy/NBn4YAHDBoa2Pr56DAyABdn8VeP
- Om4fdSSkUl7Iun0a/fun2XcpWloGRpy14wIhqnt26iU1ScuRe3REQ28jd06g9EkZ+ByrlpkGCFsKN
- 699wm+uY3pGSiqSXKR5ZX60NG4PX5Src6FFV0NcdI5vsI2YOFqkvXfZeBAGjgsPmcHCHRTiHIcQ1/
- UCWolBBId/N7VIdENefKv7EYC1JkGbqYoFbw==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
- t=1797915862; bh=8Jlf1Dik9HX6pTijf4ckeHo1LRQduLW+W4GB/B//o4V=;
- h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=txZFb9DAd3KWbejPEDKIFoLxga7
- rY0m3SImJWunEgIz57ZCx/BezlGjT5llMplbNdbhX4dKX1QRO7RLScPdJwUQUUmTOzSvAt1wl1Deq
- 9PafqwpPgwCEDSPiCVCownDJgPyc5INaF3ds3SPZfx8+lpHVCLGTk+cDY1C76AxbnD3DMQ6tCiL7u
- 3WpRGsN4YrpKPt7azJ12szBYPgbtmi886U8xnwPvXJA9ol7+q6nXIH34l4NZ+elOhdCMKtrh9Jned
- 4GRZH7tiT0ZvZKH/mbY/dIeyjc5lNsWxCJ53gQ5SAFi1lEJgA/truW/pFvjUjlbgkkXJq2xpR0av4
- Tu7ZjHQ==
-X-YMail-OSG: VlTQMaEVM1mtPwAFrWu3uk.2BtZSD1xH4U7bCpXHDtqWf75uTv9cPj1pUE8aWZS
- kWvs8hfDhbaUjyIuSlSw4uGUjs8EGHJs.X0SLqnL8I2C4iIZ7r47Ag4g_xtf170cD4BUR0VRISUk
- i4obFWO48sUZEu5y7L2n2NwsUAlhL8AFQUdceQsbvaSawcTKENFHEgWUndTQzxVzOZvDUEq_Ot5j
- POX4q.uyvdGej7uNpEleBr5EAYH.iTp2jgvXANSGxmHl5ZoUELfbdcVhCLqNuqX4ijDKj6S8H6XU
- mRMl_p8rzZRulyHkQcI18CK6qu8JPDVoX4xRMPZpUwDG4PgLof0_2WXIBi_82xPBjHWH9TNS7.Y4
- o6cbQ_p0L5jXKMHZGJoxgjqi9KKVx_jSCTkGVULgbK0GDhtH5Bbgf9GPloiEwV8q27m7WHvvBDiB
- BD1UQK_V1r4bfLfgd7Yhq3Exu.C1XgIvao7az4tp.bnpHqQ6Oc9kggsT4zDxTfi8YXFNAvgTs52L
- CzuXxYBzpnR.iPf.3lesUPTtnpJ3q.vPeP5nbzDAG1iDawmCBfj6aAViCz10fUuhT8PSYJBqEIik
- MYyG8Z0xI3nKx9UBHj5jPrqsOA5fFEXSr42TcpfmguWJfGLjC1issMB9xzqSbS.nyRXCB5t5CN5k
- 5XjkmVp92INLUHvZzCEpZJePrlwyqpE18pyTPUtsRqj3CEHfnzst7ycHU4SJeGG4ODzx0.ZylihR
- 4EcUo43cPVNCcUMkcDPn5jy2qKK_._JwjGc4wl5kTtBbCRh3VHtHmbRXd8WNhfD2CPFse6SL6LLK
- qAmRLGPUuK8904TTcA1QuxVnpu2mcmzcos2mwU4Zi5hKqtKuy2biXwbdPSmrrzzZOxRRzbs1MWoY
- olgBwNngXExtXCvXfYqpj7KhkEjMZYNiceYhITLXMwFgXnvgxc2m._FugsRlNBTe94JX3odN0MR5
- _WYWsdWbZyoy.BT8qMFXjt0f0GYSr8aQxh_C9jfxEP8rCPGeSvxCvxyWmVWMybEye3aTjhG0v7hH
- idO.a_sBceKGP.CI5F3THdbyMPT4SzgQ9tuyjGJiUb3TecLyXqKWelIDWoa5mIdzKbqMxPQoeRnK
- bZbCQFvzD_ShcZXBZUmt0hC4XtbJS3lPcQ21Bk3rubGGgUZbhr6pgQxLcFDPHBf3PoNaJ66gWE25
- EqTczhnHlWcprWFQ7hejvQLjla43mA6RbxEhpnjlsbEPAa4lQ88itIxV1EfJJD4Swalj6uAta7Sd
- YdYsVPqpPscEKiQnSUHD85j412TPjC4zj.zsGbZLNcfDTo_k62XEOMMOXKyQrPxC0Mwhg8NxHKl0
- I_jo1XwAoATQX1nt8BqOpZOsS4KS9OTyjiwR_eOUhwYPO67iRJI50CkJOXKjoi3wU_t4LHCFG6we
- J8NR5mZjY.OR0DgOUVfI2as4eJTxg_7zvxM65a8LM8rT6UfNnHbr0glYc1dOTDpUVyMy1x4hdC_R
- JiYOfJLEE.WPSzxOKYzpHgWOeekAeXOagixbsx8Gewyd4ZchiQMv4loX.8h5BhD77wjpYYFXH6Ik
- PmrZxT3DmX3u.5smwLnOlESe3qMip43HzslL1fcSjqHtG7PWT_GfqR1v5bEouULP0eyTfdf3H7J6
- dnlkFkFwuwEl6SV5iIywRfUkzyV5jL6dpNEk95beEL3_9KCW0IL.8vUCq4kKWW3ccnHEzoyauuGT
- 2PTOdJbr21Z.JyzIkHwp4ZUCNw_yFqQO.fV3Jkp8HNrqzJMBlKH.U9piPDtdRigS6j3mFJ.hkvlI
- mmI..rrxWETctnc4Vn4bmeW.znDUKpGy_GCG8YN1RHEMt829K.1ePD2mfB8pK9be9wVHbUSfdXWZ
- T7ht94XfO3GCOpklvU2A5nM1beao19zEYlEGRg_HvNd1UGSlog5TrLngAW7AzFWaMsMxGaPlq7fk
- U1ydQ5osiFsJ.RAvCedZrF0q4xzAiCgjp29RfRAuv.ptNQm7umQ5NO38kli_BW45IeJw0d7Zf4jw
- jkMfrJIlMetyspTcXKVbyl2Z20pUusE2tXpx0YHdxMDrZpF9XLlOK9VIAtKpEJmTrTPpFn99mxSg
- GuLw89_ypcywmpKPyBqxrn7xmtn43R82HZcGXx21qIbBC3hAmoHzflwx4c35CwripwFobaWBohg_
- DlM0XcQ2_LYcjVWczzdQ_doGCTBVg0NxSs6WKBXRSQ.V9bF9BvW4nJLBs0PBwvge7EbYBoluKFKb
- iQFtZv3g9V7NSaUF8J5JHdLpUwimmAdwFVRZRasPl26dA.znbFpMt9p4j6GnclyEnjUwJr9eLClz
- KCy2z9pP0g2rc1zj8Ky1V3Q--
-X-Sonic-MF: <venkat.yadlapati@yahoo.com>
-X-Sonic-ID: 1026c5c5-44ea-4b25-b0d4-880a2e601b62
-Received: from sonic.gate.mail.ne1.yahoo.com by sonic303.consmr.mail.sg3.yahoo.com with HTTP; Tue, 22 Dec 2026 05:04:22 +0000
-Received: by hermes--production-sg3-5ff9d6888d-l47bf (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 78e948768b4ee8ba6acdb04dabe20266;
-          Tue, 22 Dec 2026 05:02:21 +0000 (UTC)
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-Cc: Chia-I Wu <olvaffe@gmail.com>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+	Tue, 22 Dec 2026 05:08:14 +0000
+Received: by mail-pl1-x62c.google.com with SMTP id d9443c01a7336-2f59c999af7so3429295ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 21:08:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797916092; x=1798520892; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+        b=jZ5zzlw/BXxlzR4hJZJ3TPr/yOiN+4JQkjZwotYXifnVOlaUL6KLbKJPHBQsg2Cym1
+         +yY0Zq3kn8CPgZoX+tQD0K+e+sXQL1CoQ0d6IFzoeAQBLrVBbShlDRmpIHgCJRBNLncB
+         0QZ1CYQYyqahqsOMDVTfG9R88jtFd8bwO4Zlw5hPPbDCOEj1Fm/3mM6O7eBeK0qosBSp
+         TTs8b6nEzHJAVtO/npWBxorDJj+8qGiklu75OgxYp6L2GPyjif7Jn3MFeon+WCV4WjdF
+         ed3XOYlX0cC7qe2OhvH1RXzx2kOV/DyoUtk3yLtO2iTJ5UIJJoC+ZRqcVlDfQ93iDsYU
+         Vs2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797916092; x=1798520892;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wnxGha+qENb6uHrSpLeI+Tm+bq7LzjwxhSX6lReHLUQ=;
+        b=eg+1KODaBvwfxCmpFC60h8SBJvKo8GFsoHaIFpEmzyRKi7GpIafdg8qXh4KfoeCD2P
+         2FanlRenC03J47nIxV0UO+RqRBZ37eh9IW94xH4gghutgUmTq/FSRGpU7MMZLeeii2By
+         H9pfh0jl0WE4nEU0hnULCiEo3H8hLtBYp3U+dDU0JvmFKSS72b9nllVgD+ZRmCjhs/85
+         KJ8Bt0WtARsQGPRGNuTxabsnYIUrto7qdyHu8PDbejZL0IRkSEkSQmPcu9uptMGvW01L
+         Hb6/oV2kygRaFr32zsYHsiGfbqoSRTaSFOLZOAmIemaLJpcTgNBPdMxGizktG6xRbid6
+         W++Q==
+X-Forwarded-Encrypted: i=1; AL+hErEsRsG84ZmklaunmqVTptYj+VDxTgXONk5sPkv17nGiBRMl5Z9FQxW1RjBeDCCXJcB+QuH8z9v01oncXlYT1sEl@lists.infradead.org
+X-Gm-Message-State: AB4q+uElnOegIAu1HWLSEKgT3iRjCumvu5kc9zOCNsTi3CoLBTU3Yqdp
+	PWoF2nAHFf+jHR+lkyFONbRrHrHN4R0w+rzjguVOQURnx6W96dtky7MY
+X-Gm-Gg: AZFdTZfLYsoRuE7nulbC7EDRPGQfaJh470I71yb1G6u8xXoavAxnmiqxvZ7w6B0K1ZL
+	TjerGuNCuJ+Ei8+yByWRuG9rOf+HH/eUO+2OMKDX78OyYQ8uI3yqa4VFrn0bGdIThvTKkJi00M/
+	yzK/plvGaCr/6nLM1Ttr9Qu2P+1mApX3An5nf9ruHm0T8PVMvy/7I1kYqT4YMAIfK8wb9NDY7D/
+	7b6VOZwG+jdNWZp5k7f+vfj/tijl9zNbZWaM4EZ83gn5JOOxTNsz8GLHojpMstu0vKLkXPMQRUL
+	zALOQBIkIdJKi6nq1PdESJOenwlpl9Tw+eoywzqUAJy3rA/947U4CNT/ezDKdFx8B0qJxs4gNhH
+	nxwMst0N3Y4BHza0o+5o+BqvC9quCVT7U2bfsFpm53P1v7AgGsUmms6XGxIPSDULxS8hUbtoFry
+	snPRrkCk0t988agN8HNUaggRUGx1QQFXPhA6+d3mXiw9/7Wr/LfpiFvLA78bqzw+ZSclUj9H0m3
+	WaOjogrvAipdQ+R7uNg+MDLfDp5WrFa2y5gK4W03HI8iQLTmwIw/B9Cdo9Jg2ejGbSeXdb1McWi
+	WlQc6ukVOixDg1+ql8ePme2IP7HK2zC10zq/066WbHttraHlI6KS29IXvIvQiLLrceoGDUbAiBb
+	u9JCICtO7EHaNQWXcGDO7Ak1yqvmxRJB6McQ5Ukl470obF6Deu5xg9jP91ANh39CxEVP5FletoG
+	b5A9tgqJ2n2gM=
+X-Received: by 2002:a17:902:fda3:b0:2e9:5ed2:c3a3 with SMTP id d9443c01a7336-2f772334770mr7575115ad.37.1797916091665;
+        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm27892765ad.35.2026.12.21.21.08.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 21:08:11 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	phone-devel@vger.kernel.org
-Subject: Re: [PATCH] pmdomain: mediatek: mtk-mfg: Fix the size of the nvmem device
-Date: Tue, 22 Dec 2026 10:32:14 +0530
-Message-ID: <20261222050216.24322-1-venkat.yadlapati@yahoo.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
-References: <20261213-aries-mfg-nvmem-v1-1-9d0f6072312f@yahoo.com> <xXEs2_9tQVCNntLLbwd9Og@collabora.com>
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH] ASoC: rockchip: rockchip_pdm: Gate hclk while runtime suspended
+Date: Tue, 22 Dec 2026 12:07:55 +0700
+Message-ID: <20261222050755.42282-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_210427_244478_DA056AFE 
-X-CRM114-Status: UNSURE (   9.74  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261221_210813_049373_777317C9 
+X-CRM114-Status: GOOD (  11.74  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,32 +105,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nicolas,
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-On Mon, 14 Dec 2026 13:25:54 +0100, Nicolas Frattaroli wrote:
-> Plus, I don't see how you can get -ERANGE from a read from the
-> nvmem cell.
+hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
+the driver is unbound, even while the device is runtime suspended. This
+wastes power.
 
-It's new in v7.4, from the commit Chia-I found: ae35ac13e1a5 ("nvmem:
-core: reject reads and writes beyond the device size"). The driver
-registers a 4 byte device with the cell at offset 0xd8, so every read of
-it is now rejected. It isn't related to the DT. Sorry, I should have
-named that commit in the patch.
+Use devm_regmap_init_mmio_clk() to enable hclk only during register
+accesses, allowing runtime PM to disable it while the device is idle.
 
-It's also queued for 7.3-stable, which has the same code here.
+Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+---
 
-For v2 I'd keep the size at 4, put the cell at offset 0 and read
-GF_REG_SHADER_PRESENT in the callback, so that the rest of the shared
-memory isn't exposed. Is that OK for you, or do you prefer this version?
+Compile-tested only.
 
-Best regards,
-Venkat
+I also considered managing hclk entirely through runtime PM, with the
+regmap in cache-only mode while suspended. That is a larger change which
+I can't validate without a board, so I went with the smaller one here.
+
+ sound/soc/rockchip/rockchip_pdm.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/sound/soc/rockchip/rockchip_pdm.c b/sound/soc/rockchip/rockchip_pdm.c
+index e60cd99a7905..ad9fd2fa5ac6 100644
+--- a/sound/soc/rockchip/rockchip_pdm.c
++++ b/sound/soc/rockchip/rockchip_pdm.c
+@@ -601,8 +601,8 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(regs))
+ 		return PTR_ERR(regs);
+ 
+-	pdm->regmap = devm_regmap_init_mmio(&pdev->dev, regs,
+-					    &rockchip_pdm_regmap_config);
++	pdm->regmap = devm_regmap_init_mmio_clk(&pdev->dev, "pdm_hclk", regs,
++						&rockchip_pdm_regmap_config);
+ 	if (IS_ERR(pdm->regmap))
+ 		return PTR_ERR(pdm->regmap);
+ 
+@@ -617,7 +617,7 @@ static int rockchip_pdm_probe(struct platform_device *pdev)
+ 	if (IS_ERR(pdm->clk))
+ 		return PTR_ERR(pdm->clk);
+ 
+-	pdm->hclk = devm_clk_get_enabled(&pdev->dev, "pdm_hclk");
++	pdm->hclk = devm_clk_get(&pdev->dev, "pdm_hclk");
+ 	if (IS_ERR(pdm->hclk))
+ 		return PTR_ERR(pdm->hclk);
+ 
+-- 
+2.43.0
+
 
