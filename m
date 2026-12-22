@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE361606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:03:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F070606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:03:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f3RjrntG;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=MLhs/jlC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=g6i392nu;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=emfend.at header.i=@emfend.at header.a=rsa-sha256 header.s=mail header.b=mUQFn5JO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=W/Kp8CZ0qb3Tp0rQlnSnaMbwnb0q5AoVWBeQk3XpO2A=; b=f3RjrntGvv1vre
-	tktwQphr7BkbvWtSmCvXVPpBlq+SyJ0NattN9BwIXITarnnRvq05BNHblevQiE22tHhpfO3cBFgau
-	Y+6WkJNC8734TVBs02pUYPQuWj4R5LgcKH0vJpeX4jm8nZs/9L5VpIQEjRJQ/2bkGO1x600JYbOmW
-	LRxRolrQPL2QJqLZbah+GFj/oit0Tj9GX+DmyKcW3RY3iNb/S1wKfG1UOcRdzV+zbZgUGyhMSNMcO
-	vecQoa8fYAH00ooCBndIVSLfbMZAnLzCXRatbHdoCeSoQuZhGdzKvS6FEkRxxrWXSXFLgo2OcVsY6
-	j42yjHHjfGw/lf1Qp/xg==;
+	List-Owner; bh=y1bKNav1nKJ0I9xK0kxc6kHaAjR1ni0Htgnby8uuOP4=; b=g6i392nuS5G3q0
+	sIB0GrhIu3ECrxoShiw6x+Nu2mnJTrD/L6TpxsqykNtq3oM7DE1J03dj0lnkC++a73T5nBnvdK6rX
+	S4QLLX5mUPeK1xnbJYXrtgAnz9IsK1laL6N0j+e/af0iPGAN3zh7npTGZqS6dRM2NhtMUl4DRnv/W
+	cKxvln5tKCXvfRKLr7SIl61Cfuvb9XksRQNh/Ugxjv4aDWix4Vm6/hDq5me2kqs3MNtqKecBr+flV
+	3FXW+Tz47ktwaJOynlZnkRuCQEP+mi1k3W0FmksMa47fq2q05Ed8p8sjteGIItlIO3K61H0Kb6Wb6
+	odJrmma5RPEFvBpyZyoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1P5-0000000AtpA-3Ez3;
-	Tue, 22 Dec 2026 15:03:51 +0000
+	id 1xg1P6-0000000Atpk-0Irr;
+	Tue, 22 Dec 2026 15:03:52 +0000
 Received: from lx20.hoststar.hosting ([168.119.41.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1Oj-0000000AtfC-36J7
+	id 1xg1Ok-0000000AtfA-0QLj
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 15:03:32 +0000
+	Tue, 22 Dec 2026 15:03:33 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=emfend.at;
 	 s=mail; h=Cc:To:In-Reply-To:References:Message-Id:Content-Transfer-Encoding:
 	Content-Type:MIME-Version:Subject:Date:From:Sender:Reply-To:Content-ID:
 	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
 	:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:List-Subscribe:
 	List-Post:List-Owner:List-Archive;
-	bh=W/Kp8CZ0qb3Tp0rQlnSnaMbwnb0q5AoVWBeQk3XpO2A=; b=MLhs/jlC3uNntiphqYUK95VKFx
-	ftj/aOLIHntLPlHX959v4IMdTbqx93vuQL6PdPNpJs3tcKlDYZC8sy1XfoAJ0Q3CrKP7dNJRll9o5
-	g4lbg00wcLv27q/DjrdKvriF/7XI7F9LRFIb9WrudgA2t6U2oEw4+yCD7ztnMzB6DuzE=;
+	bh=y1bKNav1nKJ0I9xK0kxc6kHaAjR1ni0Htgnby8uuOP4=; b=mUQFn5JO1mm27eRXsJNaP6cDkr
+	M8B3O4vu5kgCbyLOQRjv9pE6JqAI/v2u4UqugH4fZW9ONOKiFrNMMc3YUSSYWqrjtQ0tXw7Taq2GG
+	QnLtG6a6klsdeZH4xN3FaK5vvlSQwSDT/gMT/z+FzEYpkPl5fMlRYzhE3AuLRoROFM04=;
 Received: from 194-208-226-106.tele.net ([194.208.226.106]:56834 helo=[127.0.1.1])
 	by lx20.hoststar.hosting with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.93)
 	(envelope-from <matthias.fend@emfend.at>)
-	id 1xg1OW-0039st-7W; Tue, 22 Dec 2026 16:03:16 +0100
+	id 1xg1OU-0039st-Fm; Tue, 22 Dec 2026 16:03:14 +0100
 From: Matthias Fend <matthias.fend@emfend.at>
-Date: Tue, 22 Dec 2026 16:03:14 +0100
-Subject: [PATCH 4/7] media: nxp: imx8-isi: m2m: limit processed frames to
- 4095 lines
+Date: Tue, 22 Dec 2026 16:03:12 +0100
+Subject: [PATCH 2/7] media: nxp: imx8-isi: fix chroma plane size for odd
+ heights
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-imx8-isi-fixes-v1-4-37dda656b8e9@emfend.at>
+Message-Id: <20261222-imx8-isi-fixes-v1-2-37dda656b8e9@emfend.at>
 References: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 In-Reply-To: <20261222-imx8-isi-fixes-v1-0-37dda656b8e9@emfend.at>
 To: Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
@@ -68,8 +68,8 @@ X-Mailer: b4 0.14.2
 X-Spam-Score: -1.0
 X-Spam-Bar: -
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_070330_107688_D4EAAD31 
-X-CRM114-Status: UNSURE (   9.92  )
+X-CRM114-CacheID: sfid-20261222_070330_181143_C5AC4A38 
+X-CRM114-Status: UNSURE (   5.83  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-Spam-Report: Spam detection software, running on the system "bombadil.infradead.org",
@@ -78,9 +78,9 @@ X-Spam-Report: Spam detection software, running on the system "bombadil.infradea
  similar future email.  If you have any questions, see
  the administrator of that system for details.
  
- Content preview:  The channel stalls on input frames with a height of 4096 lines
-    or more when they need scaling or color space conversion. The channel never
-    signals the end of the frame and the job never completes, whi [...] 
+ Content preview:  The size of the chroma planes is calculated as bytesperline
+    * height / vsub, which rounds down. For NV12 with an odd height, this allocates
+    only half of the last chroma line. However, the hardware wri [...] 
  
  Content analysis details:   (-2.1 points, 5.0 required)
  
@@ -117,73 +117,41 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The channel stalls on input frames with a height of 4096 lines or more
-when they need scaling or color space conversion. The channel never
-signals the end of the frame and the job never completes, which blocks
-the m2m device until reboot. Frames that take the bypass path can use
-the full height of 8191 lines.
+The size of the chroma planes is calculated as bytesperline * height /
+vsub, which rounds down. For NV12 with an odd height, this allocates
+only half of the last chroma line. However, the hardware writes
+DIV_ROUND_UP(height, 2) chroma lines, as required by the format, and
+thus writes up to half a line past the end of the buffer.
 
-Refuse to start streaming if the input height exceeds 4095 lines and
-the channel can't use the bypass path.
+Calculate the number of chroma lines with DIV_ROUND_UP().
 
 This was found and tested on i.MX8MP.
 
 Fixes: cf21f328fcaf ("media: nxp: Add i.MX8 ISI driver")
 Signed-off-by: Matthias Fend <matthias.fend@emfend.at>
 ---
- drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h |  1 +
- drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c  | 15 +++++++++++----
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-index a30633a7e2e9c7112c4ad6f16499bba687db371c..2e30b9ea473450387a65ed961b96f114ea163655 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-core.h
-@@ -44,6 +44,7 @@ struct v4l2_m2m_dev;
- #define MXC_ISI_MAX_WIDTH_UNCHAINED	2048U
- #define MXC_ISI_MAX_WIDTH_CHAINED	4096U
- #define MXC_ISI_MAX_HEIGHT		8191U
-+#define MXC_ISI_MAX_HEIGHT_PROCESSED	4095U
+diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+index af91bd65b2c102f2b6c43eaec5f3d5d76af4edf1..823246e554c8148a8e658c71b9a26688afce0c48 100644
+--- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
++++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-video.c
+@@ -561,9 +561,11 @@ mxc_isi_format_try(struct mxc_isi_pipe *pipe, struct v4l2_pix_format_mplane *pix
  
- #define MXC_ISI_DEF_WIDTH		1920U
- #define MXC_ISI_DEF_HEIGHT		1080U
-diff --git a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-index 799d5f66efba178473f5de2adbfaccdcac299875..6767e3a21c3d58282be393c578ca8efc75578733 100644
---- a/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-+++ b/drivers/media/platform/nxp/imx8-isi/imx8-isi-m2m.c
-@@ -243,10 +243,21 @@ static int mxc_isi_m2m_vb2_prepare_streaming(struct vb2_queue *q)
- 	const struct mxc_isi_format_info *cap_info = ctx->queues.cap.info;
- 	const struct mxc_isi_format_info *out_info = ctx->queues.out.info;
- 	struct mxc_isi_m2m *m2m = ctx->m2m;
-+	bool bypass;
- 	int ret;
+ 		plane->bytesperline = bpl;
  
- 	guard(mutex)(&m2m->lock);
+-		plane->sizeimage = plane->bytesperline * pix->height;
+-		if (i >= 1)
+-			plane->sizeimage /= fmt->vsub;
++		if (i == 0)
++			plane->sizeimage = plane->bytesperline * pix->height;
++		else
++			plane->sizeimage = plane->bytesperline *
++					   DIV_ROUND_UP(pix->height, fmt->vsub);
+ 	}
  
-+	bypass = cap_pix->width == out_pix->width &&
-+		 cap_pix->height == out_pix->height &&
-+		 cap_info->encoding == out_info->encoding;
-+
-+	if (out_pix->height > MXC_ISI_MAX_HEIGHT_PROCESSED && !bypass) {
-+		dev_dbg(m2m->isi->dev, "input height %u requires bypass mode\n",
-+			out_pix->height);
-+		return -EINVAL;
-+	}
-+
- 	if (m2m->usage_count == INT_MAX)
- 		return -EOVERFLOW;
- 
-@@ -259,10 +270,6 @@ static int mxc_isi_m2m_vb2_prepare_streaming(struct vb2_queue *q)
- 	 * the M2M device.
- 	 */
- 	if (m2m->usage_count == 0) {
--		bool bypass = cap_pix->width == out_pix->width &&
--			      cap_pix->height == out_pix->height &&
--			      cap_info->encoding == out_info->encoding;
--
- 		ret = mxc_isi_channel_acquire(m2m->pipe,
- 					      &mxc_isi_m2m_frame_write_done,
- 					      bypass);
+ 	/*
 
 -- 
 2.34.1
