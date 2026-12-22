@@ -2,72 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 027A3606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 19:51:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E973606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:06:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H732bDCY;
-	dkim=pass (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=KM+Txh+X
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pjQbKksK;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EHvojmmO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=wKRnZz8yOIbXnMzulRk3nW54tZDnZfqUcZtJkOzBrOI=; b=H732bDCYZBihOu
-	GOxNgxm9AedKmylBKCuFq8etLcA8eNMobhWgt9XT1TKOLNuSCp+gJ/wRXRIgEdJnC/H2qEBHyqLzH
-	m+wIMmtwDAs6CfmRuWQ3AlKkCN0SUwRk1QIGq30bRPy+rxM6EydgJwiCuzOJephV016UxYMpWwScb
-	HCVru3AdZVEGcZWkr4ft679t3vcPkFar60LnONz8wG9T58OyV0vaTJMry8oZluOjIRxrMK3Q802yW
-	PoejGhztbFTPvkS5rycdUNcEsO1KDyo6RvZyzRiCCXipIjckfk+hH9lKsUQkHT+qPkmLUSYWtBTlG
-	sT3Wogxp9kstawc8b2Rw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=; b=pjQbKksKBJ4+ga3sYcbqQ3DkmK
+	tlOuIUVhdbpBRgC7d9vvmQ7ZAFHm7oqxSgfoHcdU1ZFC6PgAgxAJzBl/jFArDpHjGfYumfKsUBmmn
+	vVQaWR4kSJqoifwJVTmSpssB4hLDC6hhm6NTJGcrHSTr7PGBYSeS5Ypze7svvYdmsiQur8A7Y6oo2
+	jMrX9ZuhCxPh2SdlqT+rOGSRt5PU+VfTPNn94/8TonBjaXcmh6sNKqgPVfewp8ptkLQZAHLyb9c2i
+	h8Gn5DybW/ktlTdQy5glfhu+Q5gRUVx++qEBBIJaybGYFCqHWiWRT3Tc0DDcUt6lHfUSq21ZfhFC8
+	Visjezyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5tn-0000000BPDl-3opx;
-	Tue, 22 Dec 2026 19:51:51 +0000
-Received: from out-211.mta0.migadu.com ([2001:41d0:1004:224b::d3] helo=mta0.migadu.com)
+	id 1xg68B-0000000BQX5-2TfA;
+	Tue, 22 Dec 2026 20:06:43 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5tc-0000000BP6b-0K3O
+	id 1xg688-0000000BQUZ-1lXc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 19:51:41 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=lP9bx6dRr6p8MIyAbDfUf1fIChGh+YXkEOxvs+EPQn4=;
- c=simple/simple; d=daika.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797969098; v=1; x=1798573898;
- b=KM+Txh+XARQOEWqLjlYUW98nTzCWHyaBsULfi9FXkBV7L/Qrhs81A+nHH3JKsbXoDSGBTsJM
- 0TYhXgEWhCnpscfOw6Kb7q0rAs27sHzlfyCBJ01C70hqH82mJd4MI/rjIhScakNAk8dkLIla9Z5
- iDvXjWrL0Q9yhaCueRSuy3e/i1V8tkac2GAojzmXlW7hnMCwKftKtX4Yb5wbS1mv8kfSf3VQjrT
- 55rkV4HLlymYMyBrp7KgoINvOG2SSlc+aQOun0GwiRtnpCNArdpIWlwrOx34rk7ZzZyAS1iZNyZ
- 7Ys89PdbdL+Mfwzg+REvRoPdEVb6ANqB10zAEd1u0zBaQ==
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id 80ee3792eb86d24b;
-	Tue, 22 Dec 2026 19:51:37 +0000
-X-Mizu-Trace-ID: 80ee3792eb86d24b
-X-Migadu-Flow: FLOW_OUT
-From: David Lishchyshen <david@daika.dev>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: David Lishchyshen <david@daika.dev>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH v2 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
-Date: Tue, 22 Dec 2026 21:50:57 +0200
-Message-ID: <20261222195107.440675-3-david@daika.dev>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222195107.440675-1-david@daika.dev>
-References: <20261222195107.440675-1-david@daika.dev>
+	Tue, 22 Dec 2026 20:06:42 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bd97590eb2so9574345e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 12:06:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797969998; x=1798574798; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=;
+        b=EHvojmmOBukb7gjpQV0c+antxhkK33SqC5aQqq3WzhaX/2ke5kzx9B8bAyzwmz3BZv
+         VFeZblgwHD6/zxw51LpjXGUwm66ACAHUaenzayNDGTyShZwQWRNeyWMMoT3igDm8hyX2
+         tYfH/7Xq9woihvpGE0SQmh6QsWhynRHcGHNTBzcX5JBYMLUGwW+GDGoFU2AOq+nxAm7i
+         KEvE9drHlsivIC3t0g1JsjCe+hSXzNaYUbjK79h43t1cqjVJkaKggiKKzsx8qYmn1mJL
+         TalBI8wAVv3xB+z77Nuf3xQI9NwRSvBqTW7+9X9s6Ikp+zaJgsTp81m51V2Yefd/Y47J
+         ZdJw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797969998; x=1798574798;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=;
+        b=Ab3LGgOLjmcf4MBtZpy33htI6W412cNXmKZyvOuYtGERFYoIAtVyXCn/KfUUbpXQJi
+         zGZl7GvyRxt7Uplqzn+OkaIHSPERGYpQqz1RSWHqXgHbLpBCI6dgfXTppLbaB6W8kGY+
+         ePOJXIFUZAEtsxKSi5HuuKH3rd8ppn5ayjHMXOCWC//VW4o9RrzSTq35noEMI6HGPvyS
+         bS4FnBqm+f7ujhWqRvuQ2w7Oar/m5kUTGP/Un+BBzUjTL3ri6lFaa2TSIQCm5cSnBFKT
+         ppKA09iwsa3s1C6h4BXA2jASt9fMBanCyJSXMagkR6zo/q6ba5oL22ecn7X4WsgNckLK
+         +dhw==
+X-Forwarded-Encrypted: i=1; AL+hErFX2FZodCDmCBuSaAqISMxr/HXmGkdGKRsVIeYrpoIoQ0BgEf7Fj6R++EDHP6QNDQA7M6OoDHkekLx7TeAm9inN@lists.infradead.org
+X-Gm-Message-State: AB4q+uEW+hSIISIKKyMQaLva2pjrKd02WPpV6vbut98n39oAAR0NDnn1
+	h6HYhqeezn3QLyr8E4LqgMC6yXwQm9R4GwqH2NwolL0/qGALNM8RtlnILDQ9W5SPRvY=
+X-Gm-Gg: AZFdTZe7C/1zXMpVKBWtu4gjBNMwVWwjbW0EfTLqaGBMT7MsskwO0PZ3jh0zMup00Hv
+	CTa/U7GhSc5rdeJNPR/+LBFtm3IkGemgs4fR1d74ZOtvRgEujYLMTtYofSOo5T/ifmAVJA6Xmsz
+	PdnZfrePxG6pbPeRrP60ojd+iwe8lYAhZ39CqfAuLl960C4oE0rHvcVyin/hqnlh9n/1Gl19txV
+	NoqMG1vXduGmfaG7r4VHXJ3TzwZT4YkFuRBmotC0/8zps0MWY9/N2cIT/9YPDPxkIn1JtANncsd
+	vi+bW3PEg/I4gULOE4SBo813JAgnPa1tEM/L9ANhVoFouDFnuiQvGILBL4VSTpYToD1d15Is4EC
+	D/+oighH9N59BwPM9rkdHCbuyjoHEp+mv57JcOM40QEPCspv9PGIvo/tZC2iV6QTocV1ExdF48A
+	15FifqNRojKNKKr904K1ZmWH28hAl8bOL7kpEGiwMbfI65FuyblFn4UvKRgHwtib7PylnA2lROw
+	HNrH8jO3jgg8WfOLwP7UZL+WyyK1JcavDomsw5vHJwqL1GJh5nYi+SVBitFgwuQzM9Z19N5qEQC
+	Ja0mtJQ8N7SOf7oavNdBpoRZP7BhcFbI9gzlWlCKeE9EBeBiz6OshRRryZAWyUts9SkHx3M0
+X-Received: by 2002:a05:6000:290a:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4effee7c909mr6451177f8f.12.1797969997987;
+        Tue, 22 Dec 2026 12:06:37 -0800 (PST)
+Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 12:06:37 -0800 (PST)
+From: Guillaume La Roque <glaroque@baylibre.com>
+Subject: [PATCH 0/8] drm/meson: fix page flips after a vsync timeout
+Date: Tue, 22 Dec 2026 21:04:44 +0100
+Message-Id: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOXXKmsC/zWMywrCMBBFf6XM2sEktUX8FXGRx9SOmLRkqhRK/
+ 91EcXfPfW0glJkELs0Gmd4sPKUC+tCAH226E3IoDEaZXht9wkgyJRyePOPAKwmeA6m27axSfQd
+ lNmf6BmV1vf1YXu5Bfqk/teGsELpskx+rFXLEyOKPf4GJ1gX2/QM3F8iNnQAAAA==
+X-Change-ID: 20261214-meson-flip-fixes-8de0335a0065
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Nicolas Belin <nbelin@baylibre.com>, Sam Ravnborg <sam@ravnborg.org>, 
+ Artem Lapkin <art@khadas.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, 
+ Guillaume La Roque <glaroque@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=2637;
+ i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
+ bh=QUhgOjO8qswkyL7f2amnc3j2zleG166jVbHOgFOn2vU=;
+ b=Y82LncYgRudpxHaE1aUMQ8TH5PicOTfNxRj+OngsFa5BRMCAdcz9P/AN/3L0ioKCIg6fpL9TE
+ Y8Ft8//N0LwCBtaaWyCRKdL+WZvDiG+wbddpybIAdnhGnFVNDu4WETm
+X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
+ pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_115140_267772_81924ABD 
-X-CRM114-Status: GOOD (  13.60  )
+X-CRM114-CacheID: sfid-20261222_120640_496556_536E36ED 
+X-CRM114-Status: GOOD (  12.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -87,219 +127,61 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add initial Device Tree for the Xiaomi TV Stick 4K (codename soul,
-model MDZ-27-AA), an Amlogic Meson S4 S905Y4 based streaming stick.
+This series follows up on two issues reported during review of the
+OSD2 series [1]. A late vsync can deliver a flip event after the CRTC
+disable event. A lost vsync can leave subsequent nonblocking flips
+returning -EBUSY.
 
-Hardware features described:
- - 2 GiB LPDDR4 RAM
- - 8 GiB eMMC storage (HS200)
- - White PWM status LED (PWM_G)
- - PWM CPU voltage regulator (PWM_J)
- - UART_B serial console and SARADC
+To preserve event ordering, drain the vsync IRQ and stop the planes
+before completing a pending flip. On G12A, RDMA can replay the AFBC
+registers even after the IRQ handler has returned, so stop and reset
+RDMA before reusing the table.
 
-Note: USB controller nodes are not yet present in upstream meson-s4.dtsi;
-when USB support is added, the onboard MediaTek MT7663U combo chip will
-need GPIOD_6 (power) and GPIOD_10 (BT reset) managed properly, and the
-Corigine xHCI node will require usb2-lpm-disable.
+On VIM3, reprogramming the VENC interrupt after a timeout gets
+flips working again. If the encoder has stopped, we still need to
+keep the old buffers until the flip completes or scanout stops.
 
-Signed-off-by: David Lishchyshen <david@daika.dev>
+A flip can still be pending at unbind. The series keeps the CRTC
+and planes alive, serializes unbind with shutdown and prevents
+delayed commits from programming the VPU after IRQ removal.
+
+Checking the teardown paths also uncovered a bug in the bind error
+path. If the CVBS encoder probe fails, the driver tries to unbind
+components it has yet to bind. The first patch fixes this.
+
+Testing on VIM3 also showed that changing HDR_OUTPUT_METADATA alone
+turned off OSD2. The HDMI bridge requests a modeset after the helpers
+have collected the planes. Restore unchanged planes on the next vsync
+as they won't get an atomic_update().
+
+[1] https://lore.kernel.org/r/sashiko-outbox-254912@kernel.org
+
+Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 172 ++++++++++++++++++
- 2 files changed, 173 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
+Guillaume La Roque (8):
+      drm/meson: only unbind components after a successful bind
+      drm/meson: restore planes after an HDMI HDR metadata change
+      drm/meson: move the G12A RDMA reset to meson_rdma_setup()
+      drm/meson: stop vsync and planes before completing a pending flip
+      drm/meson: keep the CRTC and planes alive until DRM device release
+      drm/meson: serialize component unbind with shutdown
+      drm/meson: serialize commit programming with IRQ removal
+      drm/meson: keep the old buffers on a flip timeout
 
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d81..4c60ef19e4f2d 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -89,6 +89,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-vega-s96.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-wetek-core2.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s805x2-aq222.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-khadas-vim1s.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-xiaomi-soul.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air-gbit.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-bananapi-m2-pro.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-new file mode 100644
-index 0000000000000..a98c8ac2a8161
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-@@ -0,0 +1,172 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 David Lishchyshen <david@daika.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "meson-s4.dtsi"
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "Xiaomi TV Stick 4K (soul)";
-+	compatible = "xiaomi,soul", "amlogic,s905y4", "amlogic,s4";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	aliases {
-+		mmc0 = &emmc;
-+		serial0 = &uart_b;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x0 0x0 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/* 52 MiB reserved for ARM Trusted Firmware */
-+		secmon_reserved: secmon@5000000 {
-+			reg = <0x0 0x05000000 0x0 0x3400000>;
-+			no-map;
-+		};
-+	};
-+
-+	led-controller {
-+		compatible = "pwm-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			default-state = "on";
-+			max-brightness = <255>;
-+			pwms = <&pwm_gh 0 5000000 0>;
-+		};
-+	};
-+
-+	main_5v: regulator-main-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "5V";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+
-+	vddao_3v3: regulator-vddao-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDAO_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&main_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vddcpu: regulator-vddcpu {
-+		compatible = "pwm-regulator";
-+		regulator-name = "VDDCPU";
-+		regulator-min-microvolt = <689000>;
-+		regulator-max-microvolt = <1049000>;
-+		pwm-supply = <&main_5v>;
-+
-+		pwms = <&pwm_ij 1 1500 0>;
-+
-+		regulator-boot-on;
-+		regulator-always-on;
-+
-+		/* Voltage Duty-Cycle */
-+		voltage-table = <1049000 0>,
-+				<1039000 3>,
-+				<1029000 6>,
-+				<1019000 9>,
-+				<1009000 12>,
-+				<999000 14>,
-+				<989000 17>,
-+				<979000 20>,
-+				<969000 23>,
-+				<959000 26>,
-+				<949000 29>,
-+				<939000 31>,
-+				<929000 34>,
-+				<919000 37>,
-+				<909000 40>,
-+				<899000 43>,
-+				<889000 45>,
-+				<879000 48>,
-+				<869000 51>,
-+				<859000 54>,
-+				<849000 56>,
-+				<839000 59>,
-+				<829000 62>,
-+				<819000 65>,
-+				<809000 68>,
-+				<799000 70>,
-+				<789000 73>,
-+				<779000 76>,
-+				<769000 79>,
-+				<759000 81>,
-+				<749000 84>,
-+				<739000 87>,
-+				<729000 89>,
-+				<719000 92>,
-+				<709000 95>,
-+				<699000 98>,
-+				<689000 100>;
-+	};
-+
-+	vddio_ao1v8: regulator-vddio-ao1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDIO_AO1V8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vddao_3v3>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&emmc {
-+	status = "okay";
-+	pinctrl-0 = <&emmc_pins>, <&emmc_ds_pins>;
-+	pinctrl-1 = <&emmc_clk_gate_pins>;
-+	pinctrl-names = "default", "clk-gate";
-+
-+	bus-width = <8>;
-+	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	max-frequency = <200000000>;
-+	non-removable;
-+	disable-wp;
-+
-+	vmmc-supply = <&vddao_3v3>;
-+	vqmmc-supply = <&vddio_ao1v8>;
-+};
-+
-+&pwm_gh {
-+	status = "okay";
-+	pinctrl-0 = <&pwm_g_pins1>;
-+	pinctrl-names = "default";
-+};
-+
-+&pwm_ij {
-+	status = "okay";
-+	pinctrl-0 = <&pwm_j_pins>;
-+	pinctrl-names = "default";
-+};
-+
-+&saradc {
-+	status = "okay";
-+	vref-supply = <&vddio_ao1v8>;
-+};
-+
-+&uart_b {
-+	status = "okay";
-+};
--- 
-2.98.0
+ drivers/gpu/drm/meson/meson_crtc.c    | 332 +++++++++++++++++++++++++++-------
+ drivers/gpu/drm/meson/meson_crtc.h    |   6 +
+ drivers/gpu/drm/meson/meson_drv.c     |  74 ++++----
+ drivers/gpu/drm/meson/meson_overlay.c |  20 +-
+ drivers/gpu/drm/meson/meson_plane.c   |  63 +++----
+ drivers/gpu/drm/meson/meson_rdma.c    |  14 +-
+ 6 files changed, 347 insertions(+), 162 deletions(-)
+---
+base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
+base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+change-id: 20261214-meson-flip-fixes-8de0335a0065
+
+Best regards,
+--  
+Guillaume La Roque <glaroque@baylibre.com>
 
 
