@@ -2,213 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38691606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 06:15:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2295606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 06:27:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BPKkTkH+;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YLgUaFlE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KFsjB6F8;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=inxl5zdY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:CC:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LG2hFPT86a8xNKi953jk3Fpdk5AsUCoe5nbRaOhhQ8E=; b=BPKkTkH+/Pv05QGGTn/Fz2z9V2
-	jF64hz5hJQUqR9WCgFbygrCAeu+oper+79RBVuT3plo+qtzES6j9x8uQkgB/LDEFu6iXGL5s1E32j
-	/TRtXjcvjiOR35jchArZD/hmJDsGN4JPSnIO2+/5YMS4jgbNW4Fxnbwlk/1B67fxmAIbTAtyPXGjF
-	MwiW0USmIN/Ehp8mClqTTZ3H6J4f6Li+atFRNqj1sH3kiuYTw0tJxkw2xcXKVTwyuwqPmRsHzi25V
-	avRjFvkuVF8sqpZEaIIJr0mSEKkbiqxQQqiWok84nSCYH28GeuvQteybC7FE9QU8w7rji5/8MDxGY
-	WZJH+gKg==;
+	bh=sofC7Z1r1p471hw4+ZbU9aJJlfTRcYV6FF8oVT/zbaY=; b=KFsjB6F8oMQCvXILbKTT2OdWMt
+	U99WAvSg2IJ4/VhrmAQJaZ/x3EJITE5WTsDrdTS0dHXyf1YaIyaH6AonIJzepMwQHOUhymy0ctXtb
+	BcxfXKvNuB0Ggi+D8z7LYeYvdl7n50SUXcMcvIAfPBpKbmXWgAN1a2U/95TqfgsIRhaZFPlt2GpKu
+	vBNCaKxcXmROa9R06fJM0F+4wiluv26hevGRks6vAeU2vmWkzCkY0tJDXGXJ6Su6FnRwaeV4N7tFE
+	/+gPI7J1ALPz9EHMJv/x6xuJ+jiukreaZz9jNqbmJdP/ndMHh/hhhhy2cBoRLYZlUUm2gavMCwvLh
+	c+ZyzDgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xft9h-00000009omF-0D7r;
-	Tue, 22 Dec 2026 06:15:25 +0000
-Received: from mgamail.intel.com ([198.175.65.10])
+	id 1xftLX-00000009pHa-0c7I;
+	Tue, 22 Dec 2026 06:27:39 +0000
+Received: from mail-southcentralusazlp170120001.outbound.protection.outlook.com ([2a01:111:f403:c10d::1] helo=SN4PR2101CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xft9e-00000009olq-2184
+	id 1xftLU-00000009pGn-0TD6
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 06:15:24 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797920122; x=1829456122;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=LG2hFPT86a8xNKi953jk3Fpdk5AsUCoe5nbRaOhhQ8E=;
-  b=YLgUaFlEvlzMVMHTZiVMkHG7u7BYRTAed0krnh7JAOgcKemSTrbNqOCs
-   GUtt/CgzhmchG9cMJsR0SjdGgTQkgXm9FkTSeSzrfSf92gK7LBbh9lu32
-   I0axUTIuN2NEPBv6rhCi8pdmI4+KKeug4IX795esKeEKfm8XS6uQRS+lo
-   BBodQSwx9wyO25kVZo7p0Xnk0v7YYPzsrBcBshh4cPAV7Ju/9G9w+47AG
-   gJ1DfK88RhDHKY/GHXNIg/le40epm4zDHkaogQ8XY4vj6tHFHciWzUju9
-   5FsEX8PAOLhY6pA+cYRhZXAMU2izJ7do6C3jRkT8twuuQC054ivPA8xoX
-   A==;
-X-CSE-ConnectionGUID: pBDmacLxRNuBMTySIgKEWQ==
-X-CSE-MsgGUID: JE4hlpLoTgiHIrRYsUHKpg==
-X-IronPort-AV: E=McAfee;i="6800,10657,12003"; a="6981357"
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="6981357"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 22:15:19 -0800
-X-CSE-ConnectionGUID: FjCXMlzgRmmW0DQew7u2BA==
-X-CSE-MsgGUID: 8/BUgCluT7u8ENU5gIEhJw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,119,1794902400"; 
-   d="scan'208";a="19003916"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 21 Dec 2026 22:15:15 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 22:15:15 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Mon, 21 Dec 2026 22:15:15 -0800
-Received: from SN4PR0501CU005.outbound.protection.outlook.com (40.93.194.26)
- by edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Mon, 21 Dec 2026 22:15:13 -0800
+	Tue, 22 Dec 2026 06:27:38 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RhhaJVT5T2B7090y83pFaQ3b6QEPCQcpVqVYc/p3pdB4OyV+I90MjtqiVGCPQmrMA1k6Yd9F98WZR+R3X90+WrhGwPb4Mlo2gb4dlTN0hnXWee5kXuuVAYLm7ZLSz2y8SWRduQRHtDf1900ALw9QubJLvfV5C7FIJr23UpmjMCVAAU1puYduzKUGTP3+bknYj4x8J3c4Nou7E6T7/WAjiToppTxrHcR917/mqJzHMnAnOLSdQ0rJJ9PhwcgQjiiBE/hU473kbAMa+ML7AsLUdJ1KDWt000IPIr3sG+Y+2qFzn+2jtUrrpqwIrBq+vv2+lEJHLmiCK1SQNoHwrvA/xw==
+ b=L+DANtA2CqUZ0ZUEs/aqKnmljLvq5PIYNUtTGDDCWHtDtnSl/LbZME3OmfsJikbx4FT4IgR5mY4tBox31sZidtpwvfia4f0WVqIrcS6RnfqBZXzue0zTkDY9dSLVayi22Pi8tpw4Lr+RGKpsj1mGw2fcU98NYLfelVhqqK5dHQgqpQL2YDI4CRyniGopjbbLsD8wnAoB0Ynyn/VPRV5twOIg16kOROQ48tS/6juOX5sn6u7ACa/lPAWwpP2JBur9jn1tz4KbUi1IVy6YUUkZo+ee59yixRv+RBA+LW1Jtc/Acu/sGy7hymtEPvin9zsGEb4jm7E2minePfNtFSUbcQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=LG2hFPT86a8xNKi953jk3Fpdk5AsUCoe5nbRaOhhQ8E=;
- b=wHeGreUl4FhmJUBh4S2/nfQviXyBbkY+UNFuNV5uehDoWjijoQxYogBQp0wFIYEz4X9q4jxK8tujoSKURD6WFSz7/N1wntP7RVH7Xz17qKHV7uDtQ/OmU16Gf0aYihLe1EWc4+kUjTEOxdvlRPd6CU54047FL7hIeukhQsw076Ez35DsUd+v53S9Z7dSZ8l3EbscdqP1UDrS/SgwyzFHbebJb4OFLEuAoNztsyIiqVvE0s6IQbfTDykErJIZ8X0fQW5+uw/OoUgb5I8HUbihj/3g4G6DpNQkP/SNNDwpxKGZrlK92g8nXqwq9NrJjM80VPanhoGpbfTujz/67bvdrw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from IA0PR11MB8302.namprd11.prod.outlook.com (2603:10b6:208:482::10)
- by SN4PR11MB9967.namprd11.prod.outlook.com (2603:10b6:806:4fe::9) with
+ bh=sofC7Z1r1p471hw4+ZbU9aJJlfTRcYV6FF8oVT/zbaY=;
+ b=S2ZBs6aYgyuKVxi1vchgnYLfUc7/JidNBe1YJXwwD22gbYn5/KK0oMNOidqmRL2mUXAMqCb4ytrUOH1BAGXc4koBIWX4qwdxzYgC5BBELS2fYlXpKUF4eJYAWyyrBHFg0Alz1bAfcHbQ/Y6isG4xkvwqwc0LJVNolNWkRQAzZyiqz1NhzbAh3AsaJOvlvW35D/5+Q0CazV+oRGT4uPS9Ktml/2XxDgVfW+BHtkd3SBxRZOfBaEFLs9wFf8mpgJmshAOAi5MoEo1xveu2gagoQ96rPiejK+VDNtShV/0f6aJZYmudW7X34k2bpR+Z5Isd4q3QBEii17xu36X9sWhgdA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=sofC7Z1r1p471hw4+ZbU9aJJlfTRcYV6FF8oVT/zbaY=;
+ b=inxl5zdY46mh1ZiLP83T82t4hMY+7wffS+eSknhiphzS9/jOEMQ9fY/+NWR6EmY64zn/BqN8qDbIRM8eMWO6oPBoy9CeF22DDZdXtgpWLi42AMd7ryYQYS2FzAUWB9LQtAgodt6l4TGxzsJq4P05HPFqZNKuidu9RhfdxBC8SyA=
+Received: from MW4PR03CA0067.namprd03.prod.outlook.com (2603:10b6:303:b6::12)
+ by DS5PR12MB488438.namprd12.prod.outlook.com (2603:10b6:8:47c::20) with
  Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.11; Tue, 22 Dec
- 2026 06:15:04 +0000
-Received: from IA0PR11MB8302.namprd11.prod.outlook.com
- ([fe80::26a4:25ce:2ec1:26fd]) by IA0PR11MB8302.namprd11.prod.outlook.com
- ([fe80::26a4:25ce:2ec1:26fd%3]) with mapi id 15.21.0731.005; Tue, 22 Dec 2026
- 06:15:04 +0000
-From: "Reshetova, Elena" <elena.reshetova@intel.com>
-To: Jason Gunthorpe <jgg@nvidia.com>, Alexey Kardashevskiy <aik@amd.com>
-CC: "Hansen, Dave" <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
-	Aneesh Kumar K.V <aneesh.kumar@kernel.org>, Catalin Marinas
-	<catalin.marinas@arm.com>, "linux-coco@lists.linux.dev"
-	<linux-coco@lists.linux.dev>, Andrew Morton <akpm@linux-foundation.org>,
-	=?utf-8?B?Q2hyaXN0aWFuIEvDtm5pZw==?= <christian.koenig@amd.com>, Joerg Roedel
-	<joro@8bytes.org>, Marc Zyngier <maz@kernel.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>, Steven Price
-	<steven.price@arm.com>, Sumit Semwal <sumit.semwal@linaro.org>, "Suzuki K
- Poulose" <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>, "T.J.
- Mercier" <tjmercier@google.com>, Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>, Christian Borntraeger
-	<borntraeger@linux.ibm.com>, Sven Schnelle <svens@linux.ibm.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>, "Edgecombe,
- Rick P" <rick.p.edgecombe@intel.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Haiyang
- Zhang" <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>, "Cui, Dexuan"
-	<decui@microsoft.com>, Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
-	<peterz@infradead.org>, Alexander Gordeev <agordeev@linux.ibm.com>, "Gerald
- Schaefer" <gerald.schaefer@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
-	"x86@kernel.org" <x86@kernel.org>, "dri-devel@lists.freedesktop.org"
-	<dri-devel@lists.freedesktop.org>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "linaro-mm-sig@lists.linaro.org"
-	<linaro-mm-sig@lists.linaro.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "linux-media@vger.kernel.org"
-	<linux-media@vger.kernel.org>, "linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>, "patches@lists.linux.dev"
-	<patches@lists.linux.dev>
-Subject: RE: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Thread-Topic: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Thread-Index: AQHdjSAG90KZJYtJAEOjSWU/vXDvf7dfQXKAgAAVEYCAAS/LAIAAy48AgAW8lgCAAJQnAIAA+TgQ
-Date: Tue, 22 Dec 2026 06:15:03 +0000
-Message-ID: <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
- <20261221151744.GD130723@nvidia.com>
-In-Reply-To: <20261221151744.GD130723@nvidia.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: IA0PR11MB8302:EE_|SN4PR11MB9967:EE_
-x-ms-office365-filtering-correlation-id: 06d79f5f-772d-443b-8650-08df5ff2eafd
-x-ld-processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|7416014|376014|1800799024|10070799003|366016|23010399003|18002099003|22082099003|38070700021|10067099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|261102123227099003|261028144727099003|261022075727099003|56012099006|4143699003|11063799006;
-x-microsoft-antispam-message-info: qTVBOPlAoHRF/Bztv6SxwAWFyrhNMH+HB+iCJjdLYLFEkMaHl1iN2NoDkWVfCYTMwzaaC3dz7P8e+Pyrwcq6ZzQvtgd2a5XowWyfteZsg6M95jbb1uYkcZZyXhXSqnsV7ujtwyGw/clNL8fZaCiZCopt6M1s6x7HvjXHGcrWdC2979CS/BmyG+2DrWI20kSeTEcz8yY2uGft5Q6OGpT7clOxr9IHyGI/iHn+OzFoOHMVP77QrpeOxrSTSK1vbvFmmKJ+FdG56RGWBZnBqjis19RX1wDLKCC9kR4E+bvO36vfz+16f+E2JN5SFpxwzb8lNoeC+VCuvrECyILj/CYqdZfoRQDryoTetKpJL0F/K93H9m2dfr9Wo3yww/c2iWHy/GwaN5BauL/P8kmSkgpMYp6LS8rzIRrdjbpiv0st3ViwNSiowFwt52hGzpkgME79rKSrfyqrmkdJsj+7eHHiqQ4g0Tirqc4WFXKs6blkmR9vGpjg9j7HaNq7Oe9VKC5QHtskTBlp0u9EZZdaS0E0q+9WUBh77znQ5QCDOIZpAYD4JsAUZgcyJ1ofz5QNy7TFLxYP2MatmodVi31x7dpbus2byB+SNIlqf6t1NgodzG272Vij8DWc1ff4K9nh4s+IGJWihyRhYZiari0OI2Ym7XjTe0fPT/msltL22EtxyCLU5Sed3JkZiMdf79gPcMCAMGerXa9f/SWaJY8mA/OFYqol8IGP5QrZdhe00XDq6js=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR11MB8302.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(1800799024)(10070799003)(366016)(23010399003)(18002099003)(22082099003)(38070700021)(10067099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(261102123227099003)(261028144727099003)(261022075727099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 2
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?eGlnNmp1RFdFajVKN2ZUMkVEclZxR1NUZmdidVBxRkxmVEJ6MEljaCt1b2dj?=
- =?utf-8?B?R2FrNVBnRlZEeFlwZzB4RGV4Z1Z6N3VsNnJNMlo4ZTQxZ0p4c3FEQmxzRTRV?=
- =?utf-8?B?dHo4b2Q1aFArMU5kdFVXZTFwTVhyb0I4NjBqMGlwZXBhU1VWRUtnRjVzMlE5?=
- =?utf-8?B?U1VFWXZoc0lmdGRXOTBQMEhDcFI4K3NqMGZlQ3ZDamZ1R0F4RGJPMzdhT2JH?=
- =?utf-8?B?YkJhOGN6eEVMTlpjWmFucU93ZjI5UmpHa2J6VFhyblRicSsxKzVLanBiVXhL?=
- =?utf-8?B?bFRBUGEyL1hWcXc0dVNMUU44cnVSYndkQUR3b3c1TE1HNzNCc1c1YS9tN0hE?=
- =?utf-8?B?eHNsMjd2VDJ6bHV3eURKeHlDLzJBcFhzcGxaQldjeE1ZU1dMTFdiSTJWNW5W?=
- =?utf-8?B?aWdHYnlmN05pWW9QajFRZ1piY3VFelNIdFpxR1hId21oQVRYSENnczZoZWp0?=
- =?utf-8?B?U24zNllxUThxVW9EdW9HMXNiRFRYa3l2WEEzbjJRUys1L1ExcitoV09VVWp6?=
- =?utf-8?B?TzUvcDg5VjN2OHNHZHg0Vlp2T24vQTdqbXU0bjdFY1JvalZsYThxRHU4aXFm?=
- =?utf-8?B?QmVWcy8vWEJlbEs4SVJsM1AxbzNGS1l3dHZ1S2Yyalg1OC9KZktmNjJoSy9q?=
- =?utf-8?B?RGV2aHdaQWJBbUVuT05WSVJOMnVMVk9vUUpuSEluamRZdjIvOGd1dXdqNTdS?=
- =?utf-8?B?RVdYdm9TenZvYmhNOHBubDQ5RytuUk94NHdpUHl4ZllMU2JzZTZmL2lLV1Ar?=
- =?utf-8?B?eUtLcnlPaFQxZjZpUG5oZTdRdkN2S1J6UHYrc3kxOHdIRFRDTDVIRjJZVGNu?=
- =?utf-8?B?SEdkK0tzMlJPSzVvalZodTN3MEs5QS9sQVZtUldEejZJU3I1TURtc1hTT0pM?=
- =?utf-8?B?alptUHhNdENKRGRHZGZudDRiNmJxYVZPRHJJaHZGQmQ1RzRGdGRnU1VYQUgz?=
- =?utf-8?B?cFFiUFRiMW4rMEdod25JV213RFJsOW5Tang2cmg5Q0VpeEhWRmV5dzBYTmls?=
- =?utf-8?B?U0sreHZjRnpIVXFhbVdIUEJkSHdINVdiRFFRQXVzNElldTBGYkd0RWtEeHVN?=
- =?utf-8?B?TWw4U0NIaTZsbjFHbmVBcUdpUCtWM1BGNlJFUkFwS0g1MExzVWV6UjlDY1BI?=
- =?utf-8?B?ZzNkb1hxRC9VZUVxWW51dzJFemdaZE4yakh3cmlTa2g5UXpqY01qTkJNQmI0?=
- =?utf-8?B?MU9LQ0VhMlNSNk94RVkyU2tXVk1aWmRrbXkvQkpWM0MvRU5nWHJBVkNzanIy?=
- =?utf-8?B?U21aNEFlaXZiOUw4cUFDa0pDTXU0cGxMSmdSVkt3QkRkUVo0ZW1yMDUrNEtt?=
- =?utf-8?B?ODdmUmFJdlc4RjVEd1FUanhHSE9qd25XWEF6bkJacVUrOWw0TmFqT2wvdnNZ?=
- =?utf-8?B?OStVM3BMQ01Jd2JjL01pSVFYK3hvKzNYU3hOK3RFcWRwMVl1M1QvV3ZkYXE1?=
- =?utf-8?B?V1FCRnVCL3JHYVh4aVNVSUludy93eWhDTFRKeFR4V3pvTjZkZ3V1b09XYngv?=
- =?utf-8?B?bjRlOGNlekRzNW5FWEdYNitSekRmazdmZFppNXdxRWx2WW54SU1nb3NiMlpa?=
- =?utf-8?B?VFVBTnIyM1N6eGp6QTZia2ZlVU82THVpSmdyc0swUmFBY3NxUnV0MHkwa0ZX?=
- =?utf-8?B?cThtZ082WHY2NTZkakw2eE9Ddy9uRXB4bVlqa3pQOGw5dmhUUnl6SXZsQnpQ?=
- =?utf-8?B?TU96UHRJcThjcCtycTNMazV1WXRDS2ozMTNIWGdxQnVOcXBCWFNRSDRNQzFY?=
- =?utf-8?B?Q0VvVXdYa0Z0RkthaHE0N3VLcVF4TXFkbUNCZzR6QXJqSzdlTFNodjNQYlgr?=
- =?utf-8?B?Skl1bnJjZXVvSmMzTk1FbG1vOG9HcDVBa0tlcG5IUGpUZDc1cTdOWnpVeXY3?=
- =?utf-8?B?TTNvSGhkZ2FlZExIVFllV2h1aExWT01xUUppalpHck1IelE2bHdBOHVTS3l1?=
- =?utf-8?B?anorbHRqMXpUcGlCMmEyM0lqWXBwbEZCMSs4L3I2ZktWYkJCVGk2TThaYS9P?=
- =?utf-8?B?TUFWTlVqbEo0cWNEbVBjUGwwb3ZEbW5hbkJQaUpXNktYeGwrTzFrbDJuMlBB?=
- =?utf-8?B?cmhlZ08zVVQ5Um5TaXJ2ck91Q3VYak1lWDlVYVZFMjRjSmxTOHNIQy94M09k?=
- =?utf-8?B?VmpaM1pnaDRPQ09aVXd5WGdCcVM1UHBwanFxMVZ4Tno4b3k4TklwdVIyM0Mz?=
- =?utf-8?B?YlVzUkhJU3cxL3NBazdGNFBscG9XMjg5UEx2QjJxbElkbnIrK3ZPQXNsUEhZ?=
- =?utf-8?B?bEpyamdwcThkT2xBc2hmUFRrdU9MdnBWMnpTRitvZEFmcjB4YnhwNXoxaEhM?=
- =?utf-8?B?cHFCUjRFVjNjM0lab0doL0N2dStrVWgzK05zTTBES0NPUXE3MDlQMVozWmxS?=
- =?utf-8?Q?iA+PeKU64NjoFHnbNZ8SiAIg2VmmMUYQhPMarvl68xaO5?=
-x-ms-exchange-antispam-messagedata-1: wkbFGEngv88IDw==
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
+ 2026 06:27:27 +0000
+Received: from MWH0EPF000D8953.namprd05.prod.outlook.com
+ (2603:10b6:303:b6:cafe::28) by MW4PR03CA0067.outlook.office365.com
+ (2603:10b6:303:b6::12) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
+ 22 Dec 2026 06:27:27 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ MWH0EPF000D8953.mail.protection.outlook.com (10.167.249.219) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Tue, 22 Dec 2026 06:27:27 +0000
+Received: from SATLEXMB11.amd.com (10.181.35.170) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 22 Dec
+ 2026 00:27:26 -0600
+Received: from Satlexmb09.amd.com (10.181.42.218) by SATLEXMB11.amd.com
+ (10.181.35.170) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Mon, 21 Dec
+ 2026 22:27:25 -0800
+Received: from xhdappanad40.xilinx.com (10.180.168.240) by Satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Tue, 22 Dec 2026 00:27:22 -0600
+From: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+To: Jonathan Cameron <jic23@kernel.org>, David Lechner
+	<dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Michal Simek <michal.simek@amd.com>,
+	Conall O'Griofa <conall.ogriofa@amd.com>
+CC: <linux-iio@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <git@amd.com>, Dileep Kumar Nagavarapu
+	<dileepkumar.nagavarapu@amd.com>
+Subject: [PATCH v7 0/4] iio: adc: xilinx-xadc: Add I2C interface support for System Management Wizard
+Date: Tue, 22 Dec 2026 11:56:50 +0530
+Message-ID: <20261221-togreg-v7-0-543f4ae2a589@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: WCerIVwEPtrj8GhOJhIuWelDgYWo51PBlzvkrZ+7YwAlx4nEUTXNPGC2mAPCnBZ3UafYEvyBf0KrYg4Vvhz7fX9eQ/cr5F7lT8ZDrsfTcwIRMzpWNZMGDKYiuOIPdOBWy+msCnEQwRM70+2VyORPNLCnr4vQhpIoCbNdQrG97wbzPRA9gbeYXlaWxvn8e59dGfSLUWe8o64QljmtNfs2mN5LDq5GCebxzBpYVuikHbWlEGzI97GQzJLybd9OcpF+fJpV15uhNbeP6oqgfYUvKRaPrOQ4u79PvKPmAAXD/hfPncQSaCHwbKv8H321Qd7SDTiSGUfA+drBFu5Q6UfrDA==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: IA0PR11MB8302.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 06d79f5f-772d-443b-8650-08df5ff2eafd
-X-MS-Exchange-CrossTenant-originalarrivaltime: 22 Dec 2026 06:15:03.8886
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261218-togreg-25a8f1f108a2
+Content-Transfer-Encoding: 8bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MWH0EPF000D8953:EE_|DS5PR12MB488438:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1f2ee7c6-4df6-48a5-5cdd-08df5ff4a625
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|36860700016|82310400026|1800799024|23010399003|376014|56012099006|11063799006|20046099003|5023799004|6133799003|3023799007|18002099003|260925022911599003|261021121427099003|260925021311599003|260925021911599003|261026140227099003|261021123027099003|261102123227099003|261102130727099003|261026121527099003|261022075727099003|261022113327099003|261022105027099003|261009223027099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info: ZF6bqgz17HA6q6TGdFDFXWP8ky+zF8hXtIPD2mSJ0ukOn+XhGOPZTk/3/v7IC7EG1VOaQ4ZGhG8K37oRU9ZN8yv6TBRsagaaNWHV4VXy2VotO0qAK9+aBGUwSDjts9hnxmLNjWrAwSizdQO+0K85Q+/uxHR6MgoWV0qsaM5pppeTSOGXQtFXn+YKITr/BdXu1awgsttBDNq2wC6CtG04rITD/qarkKuPMvQUnxwTC3uSjNsUJ3tToj+t1eWYNsxFylBa/57HHe9AYK/YEicWPK4624sS30lsVm/h6Mh8TvjoOkqjYnj/9uny1KU0jgXpltEi5lk/1KVPCwyuko2Hq0M9+IjdvG1LXyiq5V0GYjxuMTzrswxk/w4MnBe3FjC0iawCaA9/CX8qws43IaPJpP8M4DeOni/N9PbAE8bPVFlzR/mtNMjtoq2BLCSiuAOYK5g+C2zPjb3s6a/ailSnnKEixaWZxud7t2hI6LQi+pgYKFaDrobAEjHbXNHftQac3Ele650R6hr++F5F9eLmlXu2WHpk3kCcgeKCworYqWL0nmwNqXz08T8+eVLJn1oZVH64qpme6dumsgz0PImjUq/Mot3/7A9sfi6tZpCUbrATAn6X4zGMmhzzm6mhS8xEKjZzQb5+cFsFT0Vyx94T4xqepBBSfKRT+jVgeVMWzeQ=
+X-Forefront-Antispam-Report: CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(82310400026)(1800799024)(23010399003)(376014)(56012099006)(11063799006)(20046099003)(5023799004)(6133799003)(3023799007)(18002099003)(260925022911599003)(261021121427099003)(260925021311599003)(260925021911599003)(261026140227099003)(261021123027099003)(261102123227099003)(261102130727099003)(261026121527099003)(261022075727099003)(261022113327099003)(261022105027099003)(261009223027099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: RJeYfguuE0bP3glmpWznu0+3inyCAPDGdskUtLiv3VgdthBFffN/6nznpmLSFVxjTAp8p2pLscqSDbL8NNiDH/Qb1Z+wt/z0IXfvY3PtOuJ45QXJauzpjI4vjpIQYoroU08nU/KZit5j9wDs97OXU57Xqu+m28urMTeUs/W+pjhx5Dvb8+7t86Ve+DqOxuyfEiH81qzlZGNNgyCogCjd1Iz7bPc3faz7GOIr3lPzzyOtnQHX1ICAg+9hU9abfTucKYU5tUdG4bJE2ABXQQEKKn6CW9+Fj1oI7gbi+lrRvjukmPBlghOakKBGRaKozLnomDKfaCeeagf3VMk4lXxYtu34eapIGp3KiQubDB8B0aYwG8PXbsTk2q5nhNHX8UPQc7KldiyKXXp3YCcIw0ojJY6VEo5uFb8cEd8bXLAST8rTiR3shM5TGMQrX541N6+9
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 06:27:27.2399
  (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: SuH5b5QYkWqJ/sE1uu+OykPvk7FiTjulT+7d2HqLHn9+/qjXJhpa8Kdrlvy/NJJncYFclytwSMKMuHT2/+7oEoeHyon9lV2EC2x5u884soI=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN4PR11MB9967
-X-OriginatorOrg: intel.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1f2ee7c6-4df6-48a5-5cdd-08df5ff4a625
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource: MWH0EPF000D8953.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PR12MB488438
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_221522_619119_A2373E22 
-X-CRM114-Status: GOOD (  17.75  )
-X-Spam-Score: -5.3 (-----)
+X-CRM114-CacheID: sfid-20261221_222736_267993_2185CCD9 
+X-CRM114-Status: GOOD (  23.96  )
+X-Spam-Score: -3.0 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -219,31 +127,353 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-IA0KPiBPbiBNb24sIERlYyAyMSwgMjAyNiBhdCAwNToyNzoyOFBNICsxMTAwLCBBbGV4ZXkgS2Fy
-ZGFzaGV2c2tpeSB3cm90ZToNCj4gPiBJJ2QgYWRkIHRoYXQgdGhlcmUgYXJlIHR3byBkaXN0aW5j
-dCBjYXNlcyBmb3IgemVyb2luZyAxKSBoaWRpbmcNCj4gPiBzZWNyZXRzIG9yIDIpIGdldHRpbmcg
-Z3VhcmFudGVlZCB6ZXJvZWQgbWVtb3J5LiBBbmQgMikgZGlkIG5vdA0KPiA+IHJlYWxseSB3b3Jr
-IGJ1dCBldmVyeW9uZSBrbm93cyB0byBub3QgdHJ1c3QgX19HRlBfWkVSTyBzbyB3ZSBoYXZlDQo+
-ID4gbWVtc2V0KDApIHJpZ2h0IGFmdGVyIGNvbnZlcnNpb25zIGFsbCBvdmVyIHRoZSBwbGFjZS4N
-Cj4gDQo+IFdoYXQ/IFRoYXQncyBub3QgdHJ1ZSBhdCBhbGwuIEdGUF9aRVJPIHdvcmtzIGluIHRo
-ZSBrZXJuZWwuDQo+IA0KPiBXaGVuIHdlIGhhdmUgYW4gcHJvcGVyIGFsbG9jYXRvciBBUEkgRm9y
-IHNoYXJlZCBtZW1vcnkgcGxhY2VzIHdpbGwgdXNlDQo+IGl0IHdpdGggR0ZQX1pFUk8gYW5kIGl0
-IGJldHRlciByZXR1cm4gMCdkIG1lbW9yeSBiYWNrLiBXZSBjYW4gaGlkZSBhbnkNCj4gYXJjaCBv
-cHRpbWl6YXRpb25zIGhlcmUgYWJvdXQgaG93IG1hbnkgemVyb2luZ3MgYXJlIHJlcXVpcmVkIGlu
-c2lkZQ0KPiB0aGUgYWxsb2NhdGlvbi4gRm9yIG5vdyB3ZSBzaG91bGQgemVybyBkdXJpbmcgYWxs
-b2NhdGlvbiBhbmQgemVybw0KPiBhZnRlciBzZXRfbWVtb3J5X2RlY3J5cHRlZCBpbiBjb21tb24g
-Y29kZS4gRG9lcyBURFggcmVxdWlyZSB6ZXJvaW5nDQo+IGFmdGVyIHNldF9tZW1vcnlfZW5jcnlw
-dGVkIHRvbz8gT3IgaXMgaXQgc2FmZSB0byByZWFkIGZyb20gdGhhdCBraW5kDQo+IG9mIG1lbW9y
-eT8NCg0KT24gY29udmVyc2lvbnMgZnJvbSBzaGFyZWQgdG8gcHJpdmF0ZSwgVERYIE1vZHVsZSB3
-aWxsIHplcm8gdGhlIG1lbW9yeQ0KZHVyaW5nIFRESC5NRU0uUEFHRS5BVUcgc28gdGhhdCBndWVz
-dCBhbHdheXMgZ2V0cyBhIHplcm8gcGFnZSB3aGVuDQppdCBhY2NlcHRzIGl0LiBTbyB6ZXJveWlu
-ZyBpdCBub3QgbmVlZGVkIGluIHRoaXMgY2FzZS4gDQoNCkJlc3QgUmVnYXJkcywNCkVsZW5hLg0K
-DQo=
+The existing driver only supported AXI memory-mapped access to the System
+Management Wizard IP. This series extends the driver to support I2C-based
+access, which is particularly useful for System Controller usecases.
+
+Key Changes:
+- Split the xilinx-xadc-core.c file into two files(xilinx-xadc-core.c and
+  xilinx-xadc-platform.c)
+- Add required helper functions and callbacks
+- Add channel configuration via callback mechanism
+- New I2C driver for UltraScale+ System Management Wizard for basic
+  voltage and temperature monitoring
+
+Note: We are working on x86 platform support where fixed channel
+configuration is used(no DT support). The .setup_channels() function
+pointer introduced in patch 2/4 enables different channel configuration
+approaches for various platforms.
+
+This series was originally posted by Sai Krishna Potthuri.
+
+Link: https://lore.kernel.org/all/20260323074505.3853353-1-sai.krishna.potthuri@amd.com/
+
+I will be maintaining the series going forward and posting updated
+revisions.
+
+Changes in v7:
+-> Rebased on the testing branch where patches 1-12 of v6
+   were applied. Patches 13/16 to 16/16 of v6 are now 1/4 to 4/4
+-> Listed the applied patches as prerequisite-patch-id lines (b4), so
+   Sashiko can find the dependencies.
+-> 2/4
+    (Comments from Sashiko)
+    - Kept the module name xilinx-xadc for CONFIG_XILINX_XADC. The
+      platform driver is built as xilinx-xadc.ko from
+      xilinx-xadc-platform.o, so loading by name and the Kconfig help
+      text stay valid
+    - Moved linux/container_of.h from xilinx-xadc-core.c to
+      xilinx-xadc-platform.c, added linux/array_size.h there, and
+      dropped the unused linux/io.h from the core
+    - Moved xadc_read_reg(), xadc_write_reg() and the AXI IPIER, IPISR
+      and INT_EOS definitions to xilinx-xadc-platform.c; they are now
+      static and no longer exported
+    - Added an enable_eos_irq() operation to struct xadc_ops, so the
+      core no longer accesses MMIO registers
+-> 4/4
+    (Comments from Sashiko)
+    - Dropped the I2C write path, the deferred hardware initialization
+      and the .write_raw callback, because nothing is written over I2C
+    - Dropped XADC_TYPE_US_I2C; the I2C ops use XADC_TYPE_US
+    - Limited the exposed channels to the internal ones with the new
+      XADC_NUM_INTERNAL_CHANNELS
+    - Reworded the commit message to describe the read-only I2C path
+
+Changes in v6:
+-> Moved patch 12/16 in v5 to 2/16 in v6
+-> Renumbered patches 2/16-11/16 in v5 to 3/16-12/16 in v6
+-> Added Reviewed-by tags to the patches 3/16, 4/16 and 5/16
+-> 2/16
+    (Comments from Andy Shevchenko)
+    - Reordered wait_for_completion_interruptible_timeout() return-value
+      checks to handle generic errors before the timeout condition
+    (Comments from Sashiko)
+    - Added the Fixes tag and Cc
+-> 6/16
+    (Comments from Sashiko)
+    - Replaced the open-coded register field preparation with
+      FIELD_PREP() in xadc_zynq_setup and xadc_preenable
+    (Comments from Jonathan Cameron)
+    - Dropped unused _OFFSET definitions after converting the
+      corresponding bitfield operations to FIELD_PREP() and
+      FIELD_GET()
+-> 8/16
+    (Comments from Andy Shevchenko)
+    - Added blank lines around guard() declarations to make the lock
+      scope clearly visible
+    - Removed return variables and returned the helper result directly
+-> 10/16
+    (Comments from Andy Shevchenko)
+    - Used units.h multipliers for frequency and sample-rate constants
+    - Used _Hz suffix for frequency-related macros
+    - Simplified the sample-rate check to avoid an unnecessary division
+-> 13/16
+    (Comments from Andy Shevchenko)
+    - Used scan_type.format (IIO_SCAN_FORMAT_SIGNED_INT / _UNSIGNED_INT)
+      instead of the deprecated scan_type.sign. This covers the bipolar
+      mask loop in xadc_device_configure() and the other users of .sign
+      in xadc_read_raw(), the two channel macros and xadc_parse_dt()
+    - Handled -EPROBE_DEFER explicitly right after
+      platform_get_irq_optional() and restructure the optional-IRQ
+      check, instead of the single combined condition
+    - Replaced "irq <= 0" with "irq < 0" in
+      xadc_setup_buffer_and_triggers(), because
+      platform_get_irq_optional() never returns 0
+-> 14/16
+    (Comments from Sashiko)
+    - Restored code that was missed when splitting the original driver
+      into core and platform files
+-> 16/16
+    (Comments from Andy Shevchenko)
+    - Reordered struct xadc_i2c to remove the 3-byte hole after
+      hw_initialized
+    - Replaced -ENODEV with -ENODATA when device_get_match_data() returns
+      NULL in xadc_i2c_probe()
+    - Dropped the unneeded blank line before MODULE_LICENSE()
+    (Comments from Sashiko)
+    - Moved xadc_common_init() from xilinx-xadc-platform.c to
+      xilinx-xadc-core.c
+    - Removed expose the sampling_frequency attribute when the interface
+      has no get_dclk_rate() callback, since it could only return
+      -EOPNOTSUPP
+    - Dropped the XADC_REG_THRESHOLD() reads from xadc_hardware_init(),
+      since the threshold cache is only used by the event callbacks,
+      which the I2C iio_info does not provide
+    - Reworded the commit message to state that the I2C path supports
+      only the internal System Monitor channels and does not program
+      the channel sequencer, instead of mirroring the platform
+      sequencer setup
+
+Changes in v5:
+-> 4/16
+    (Comments from Jonathan Cameron)
+    - Retained the unused register field macros for register field
+      documentation
+-> 5/16
+    (Comments from Jonathan Cameron)
+    - Define TCKRATE and power-down mode constants as field values
+      instead of shifted bit masks
+    - Split the combined alarm masks into their individual register fields
+    - Update the sequencer mode definitions according to the documented
+      field encoding
+-> (Comments from Jonathan Cameron and Joshua Crofts)
+    - Introduced a new patch for mutex handling as patch 7/16 in v5;
+      patches 7/15 through 15/15 in v4 are now patches 8/16 through
+      16/16 in v5
+    - Convert mutex locking to guard() helpers and remove goto-based
+      cleanup
+-> 8/16
+    (Comments from Jonathan Cameron)
+    - Retained explicit == 0 comparisons for auxiliary scan mode
+      field checks
+-> 10/16
+    (Comments from Jonathan Cameron and Joshua Crofts)
+    - Updated the patch title and commit message to reflect both added and
+      removed header files
+    - Added linux/bitmap.h explicitly for for_each_set_bit() in
+      xilinx-xadc-events.c instead of relying on an indirect include
+-> 13/16
+    (Comments from Jonathan Cameron)
+    - Added an early return when no IRQ is available to reduce indentation
+      in xadc_setup_buffer_and_triggers()
+    - Moved device_get_match_data() to the caller and passed the XADC type
+      directly to xadc_device_setup()
+-> 16/16
+    (Comments from Jonathan Cameron)
+    - Moved interface-specific properties (info, has_adc_b) into struct
+      xadc_ops to avoid explicit XADC type checks
+    - Added has_adc_b to struct xadc_ops to indicate whether the device
+      has an ADC B, in place of checking the device type. UltraScale
+      System Monitor devices have only one ADC, so has_adc_b is
+      false for them
+    - Reworked the I2C DRP packet definitions using an enum for the byte
+      offsets and packet size
+    - Simplified I2C DRP data handling using get/put_unaligned_le16() and
+      removed unnecessary bitfield operations
+    - Added short-transfer checks for I2C transactions
+    - Added xadc_common_init() helper to initialize operations, mutex, and
+      spinlock
+    - Updated the I2C of match table terminator
+
+Changes in v4:
+-> Updated the sign-off email from uppercase letters to all lowercase
+   letters
+-> Dropped the commit message related to the binding YAML schema
+   format from the cover letter, since it was sent separately
+-> Dropped the MAINTAINERS entry from this patch series
+-> Split the previous 1/6 "Modernize driver code" patch into 10 smaller,
+   single-concern patches (2/15 - 10/15) as per the Joshua Crofts and
+   radhey review comments.
+   the combined result is equivalent to v3's patch 1/6:
+    2/15 - Fix coding style issues
+    3/15 - Use kernel integer types
+    4/15 - Drop unnecessary masking and dead code
+    5/15 - Use bitfield helpers and bit macros
+    6/15 - Use guard()/scoped_guard() for spinlock locking
+    7/15 - Simplify common coding patterns
+    8/15 - Add unit suffixes to macro names
+    9/15 - Drop unused header files
+    10/15 - Add clarifying comments
+    11/15 - Refine Zynq read/write error handling on timeout/interrupt
+-> Patches 2/6 - 5/6 from v3 carry forward and renumbered to
+    11/15 - 15/15.
+-> 1/15
+    - Reworded the commit message and subject
+    - Added stable@vger.kernel.org to after the Signed-off-by block
+    - Added Co-developed-by: Conall O'Griofa immediately before
+      his Signed-off-by line
+    (Comments from David Lechner)
+    - Moved patch 6/6 "Correct Write edge in CFG" to 1/15
+    - Updated the Fixes tag and explaining a commit message
+      for write edge configuration issue.
+-> 3/15
+    (Comments from Joshua Crofts)
+    - Included <linux/types.h> header
+-> 5/15
+    - Dropped unused macros
+-> 8/15
+    - Reformatted the XADC_ZYNQ_TCK_RATE_MAX_HZ,
+      XADC_ZYNQ_IGAP_DEFAULT_CYCLES, and XADC_ZYNQ_PCAP_RATE_MAX_HZ
+      macro definitions to use the standard "#define NAME<TAB>VALUE"
+      style, instead of the single-line run-together form.
+-> 9/15
+    - Replaced #include <linux/kernel.h> with the required headers
+      array_size.h, bitops.h, and container_of.h
+-> 11/15
+    - Changed the timeout errno from -EIO to -ETIMEDOUT in both
+      xadc_zynq_read_adc_reg() and xadc_zynq_write_adc_reg(), for
+      a more precise error code on wait_for_completion timeout.
+    - Kept propagating an interrupted wait's error instead of
+      forcing ret = 0 (success) in both functions
+    - Added xadc_read_reg after the
+      wait_for_completion_interruptible_timeout, Now DFIFO read
+      unconditional so it always runs immediately after the wait
+      completes, regardless of whether it timed out, was
+      interrupted, or succeeded — avoiding a stale response word
+      being left for the next transaction.
+-> 12/15
+    - Reordered dev/xadc declarations in
+      xadc_setup_buffer_and_triggers() (reverse christmas tree).
+    - Dropped the unused dev parameter from xadc_device_configure(),
+      keeping the header prototype and definition in sync.
+    - Added a commit-message note that the bipolar_mask computation
+      is also moved to run immediately after xadc_parse_dt().
+    - Removed the error handling from xadc_zynq_write_adc_reg()
+      in patch 2/6 of v3 and moved it to a separate error handling
+      patch 11/15 in v4.
+-> 13/15
+    - Changed the new xilinx-xadc-platform.c SPDX identifier from
+      GPL-2.0 to GPL-2.0-only, for consistency with core.c and
+      the header.
+    - Tab-aligned XADC_MAX_SAMPLERATE_SPS, XADC_FLAGS_BUFFERED, and
+      XADC_FLAGS_IRQ_OPTIONAL to match the XADC_AXI_* block below
+      them.
+    (Comments from Uwe Kleine-König)
+    - Removed <linux/mod_devicetable.h> header file
+-> 14/15(Comments from David Lechner)
+    - Added a commit message explaining the export of xadc_parse_dt()
+-> 15/15
+    - Fixed missing spaces before opening parens in the commit
+      message ("DRP(Dynamic" and 'string("xlnx,...")').
+    - Consolidated the four redundant deferred-init rationale
+      bullets into a single explanation.
+    - Fixed the Kconfig typo "can also be build" -> "built" in the
+      new XILINX_XADC_I2C entry.
+    - Changed write_buffer/read_buffer from char to u8 in
+      xadc_i2c_read_transaction()/xadc_i2c_write_transaction().
+    - Added named defines for the DRP packet byte offsets
+      (XADC_I2C_DRP_DATA_LOW etc.) instead of bare 0/1/2/3
+      literals.
+    - Dropped the redundant "xadc->clk = NULL;" in xadc_i2c_probe().
+    - Fixed the devm_mutex_init(xadc->mutex) build error to
+      devm_mutex_init(dev, &xadc->mutex).
+    - Added the missing MODULE_IMPORT_NS("IIO_XADC").
+    - Added Dileep Kumar Nagavarapu to MODULE_AUTHOR alongside
+      Sai Krishna Potthuri.
+
+Changes in v3:
+-> 1/6 - Modernized the driver code with latest kernel coding styles
+         and guidelines.
+       - Restored one-variable-per-line declarations where no
+         functional change  was intended.
+       - Added unit suffixes to timing and clock-rate constants.
+       - Replaced GENMASK() and FIELD_PREP() in appropriate places.
+       - Added guard(spinlock_irq) helper to manage the spinlock
+         automatically on scope exit.
+       - Added MAINTAINERS entry for XILINX XADC driver.
+-> 2/6 - Refactored the xadc_setup_buffer_and_triggers function
+         with only two arguments.
+       - Added xadc_device_setup() and xadc_device_configure() to handle
+         device initialization and configuration separately.
+-> 3/6 - Added IIO_XADC namespace to all exported symbols and
+         imported the namespace in platform specific modulue.
+       - Spliting the driver with modrern driver changes.
+-> 4/6 - Added .setup_channels() to handle custom channel setup
+         and configuration.
+-> 5/6 - Replaced mutex initialization with devm_mutex_init()
+       - Removed unused i2c_set_clientdata() usage.
+       - Added comments describing the DRP packet layout used
+         for I2C  transactions.
+       - Added comment for hardware initialization check from xadc i2c
+         write and read functions.
+       - Wrapped Kconfig help text to conform to kernel style guidelines.
+       - Switched device setup error handling to dev_err_probe().
+-> 6/6 - Removed write edge default configuration in XADCIF_CFG register.
+-> Dropped the binding to YAML conversion patch as this is already sent by
+   Pramod Maurya and is in discussion.
+
+Changes in v2:
+-> 1/4 - Split the xilinx-xadc-core.c file into two files
+         xilinx-xadc-core.c and xilinx-xadc-platform.c(comments from Andy).
+-> 2/4 - Referred as .setup_channels instead of setup_channels.
+-> 3/4 - Created separate functions for i2c read and write.
+       - Created separate file for i2c interface handling.
+-> 4/4(comments from Krzysztof)
+       - Removed $defs and use it directly under xlnx,channels.
+       - Documented the error information in the commit message due to
+         vendor prefix properties.
+
+Signed-off-by: Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
+---
+Dileep Kumar Nagavarapu (4):
+      iio: adc: xilinx-xadc: Add helper functions for the device setup
+      iio: adc: xilinx-xadc: Split driver into core and platform files
+      iio: adc: xilinx-xadc: Add .setup_channels() to struct xadc_ops
+      iio: adc: xilinx-xadc: Add I2C interface support
+
+ drivers/iio/adc/Kconfig                |  23 +-
+ drivers/iio/adc/Makefile               |   5 +-
+ drivers/iio/adc/xilinx-xadc-core.c     | 789 ++++-----------------------------
+ drivers/iio/adc/xilinx-xadc-events.c   |   1 +
+ drivers/iio/adc/xilinx-xadc-i2c.c      | 156 +++++++
+ drivers/iio/adc/xilinx-xadc-platform.c | 718 ++++++++++++++++++++++++++++++
+ drivers/iio/adc/xilinx-xadc.h          |  34 ++
+ 7 files changed, 1031 insertions(+), 695 deletions(-)
+---
+base-commit: 1ef4b2b5171b47cedc08b72d1302c9bf1ffe37f5
+change-id: 20261218-togreg-25a8f1f108a2
+prerequisite-patch-id: b193cfd0674226da646f5af5ed2a6c4b675abef3
+prerequisite-patch-id: af5cd7ee213c006217aa0548060f58676c9d3df8
+prerequisite-patch-id: ce844259180624baa35d139ad1af2e3a3f212c7b
+prerequisite-patch-id: 8a7d9d5dd0107e3c0309347c8835d83761ebd4dc
+prerequisite-patch-id: 605be8cf91d2dcb1d3d20c0752a3dc0d16e315ce
+prerequisite-patch-id: 8423b88a25582fdba15484183d9ed8876b1e703f
+prerequisite-patch-id: c5a6db57218fd6da928b5b1048266800f9750a90
+prerequisite-patch-id: b7bfb7c51bd699c6c513a5e4d03700be84f4b730
+prerequisite-patch-id: 6bc7f1e688ee195fcae9c09c92c72940f183d942
+prerequisite-patch-id: 9ab5c2723535cab492dab32ff901aa5aa9a64e3c
+prerequisite-patch-id: d3e9bd61b5c3213ec944b01851d6dce6c1f5c498
+prerequisite-patch-id: a7572bbc2291118b131cf04eaa1693b6def97d47
+
+Best regards,
+--  
+Dileep Kumar Nagavarapu <dileepkumar.nagavarapu@amd.com>
 
