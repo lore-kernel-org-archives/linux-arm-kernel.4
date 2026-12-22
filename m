@@ -2,88 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2EC0606A690
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:15:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2040606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:21:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i9Mxt3tZ;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=nM3CLBB2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LrlfdM1B;
+	dkim=pass (2048-bit key) header.d=fris.de header.i=@fris.de header.a=rsa-sha256 header.s=mail header.b=RK+UfFV1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jy8ox+4iJeH6/uUJSrSc2kri65KEsmNuShJHTUbijoA=; b=i9Mxt3tZclZ37v
-	W6LGKo0vqLp9mUCh9DnkPPmje6yozpd8NWbfOhvLUkqVsu+Q83Rsf49Y2qHSzHAI3ogBhKmvFCmXj
-	SOr4GChCmWsat2rGsrveET1nuLpkSXOMLr8J5UUvLUxyQT5JEz1SfPmbTZwKecqTXN1hxVzFquKMr
-	xpvvInlqrz3E7Tum9Dqs7LTk6Fo/xsK5q6lDfYoJ2kFlLJ4iENvopY6kP9Rer021ZAokweo1d1kEz
-	sqQpI2nSaSiLc0RuDISvksegunlv724dFaAH0SbOXwvEr1zIKl1NRnYe6yjWtH0CfgInMdbCgtPxF
-	2QvPELrFnF6GEb0VNu7g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=; b=LrlfdM1Bk/PZMHz65NxzKOsq2d
+	YHcLKqDo/RDMoeuhiNaYhrQgRCkadS22crlobkeMP8r6slMDHy1iXOGjVORKFC+qnK8vSnfdxsTyc
+	Rja1gWTnycSSty2Yroow7v7C1v4788FfEwqNjkdHR9/1M8x8/dKJudGhl6kT1NP64KnOebeU7ZP5P
+	mu35EbMtNXztzLD4M2nHc9KW8Ooeb0+aAmKnnJVMVhIckr7jMkcjwMnkNUPLM6ZJYLMzDL8RWGnfU
+	xKwpwGsUkyI+A/awvJmotZJNcPHM82eczvSu/c7RUTQGgfASsgCE6U1h0PD/l04t0HjpmvPGup5Ik
+	Y/qEsEHQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfv1m-0000000A2RN-0jMq;
-	Tue, 22 Dec 2026 08:15:22 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xfv7U-0000000A3qE-2vr5;
+	Tue, 22 Dec 2026 08:21:16 +0000
+Received: from mail.fris.de ([116.203.77.234])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfv1W-0000000A2Dx-3bt2
+	id 1xfv7R-0000000A3pX-3HPZ
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 08:15:09 +0000
-Received: from [127.0.1.1] (91-158-153-178.elisa-laajakaista.fi [91.158.153.178])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 5E0A0104A;
-	Tue, 22 Dec 2026 09:12:09 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1797927130;
-	bh=vAqZPNkKfxg3a6NtkEqG7Fi789X8qyP0eBbKbMknJms=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=nM3CLBB24+tNQfpWTTo06vLyhMSKd/lXeznRihvDDIGDdHOF1OAOOt8Sdhq+GMmAT
-	 tWs1Cu2De3ZA6pBlkLbSi7cFfzIXXVFF54N8diSCv6aoSbeGrBCieMdTkljj6uvWHd
-	 NDId3rlMAx3C/AVKcVn/jc8LwjppngKygloUfvw8=
-From: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
-Date: Tue, 22 Dec 2026 10:14:24 +0200
-Subject: [PATCH v8 07/11] drm/tidss: oldi: Add power domain support
+	Tue, 22 Dec 2026 08:21:15 +0000
+From: Frieder Schrempf <frieder@fris.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fris.de; s=mail;
+	t=1797927667;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=u8r2j5dUnRRV1DHlboUPmSPRioK6fuwl/uotc7xvtNI=;
+	b=RK+UfFV1L8BF74LU6n7J0Y2xkyv173xrmgDwya2q39oSletUUFJEOrPaHFA4v9640fnJBC
+	QSoI8PRTZ4kUA54mpVq4XMzwwFHchhAdjyUXtmXCr4IkAJ6mIZvJrQHEE0XfvjdjyQjDib
+	ewb9/ts1oJJyU6UnVuIJww7iVafJwjlA6AOWCJUgMc8LdxoCibybVN3VjdElb4BpkM0lgT
+	Jz8s+VGE6NJAUxJz6yZ+vG9in9yECHJOkHIIFS95yynuGY262z9fdJgNoLhnNRXRQMbEZy
+	q8rz78ccvOHpMtscBjpPGAcNGu55tK8d06qFwYXvbak9eTr8OA+BHC14P/RulQ==
+Date: Tue, 22 Dec 2026 09:20:41 +0100
+Subject: [PATCH] mmc: sdhci-esdhc-imx: Clear eMMC boot mode on uSDHC init
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-beagley-ai-display-v8-7-fabb678aefee@ideasonboard.com>
-References: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
-In-Reply-To: <20261222-beagley-ai-display-v8-0-fabb678aefee@ideasonboard.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Aradhya Bhatia <aradhya.bhatia@linux.dev>, Nishanth Menon <nm@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, Swamil Jain <s-jain1@ti.com>, 
- Devarsh Thakkar <devarsht@ti.com>, 
- Louis Chauvet <louis.chauvet@bootlin.com>, Jyri Sarha <jyri.sarha@iki.fi>, 
- Jayesh Choudhary <j-choudhary@ti.com>, Aradhya Bhatia <a-bhatia1@ti.com>, 
- Tero Kristo <kristo@kernel.org>
-Cc: devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
- Jyri Sarha <jsarha@ti.com>, Tomi Valkeinen <tomi.valkeinen@ti.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=14099;
- i=tomi.valkeinen@ideasonboard.com; h=from:subject:message-id;
- bh=vAqZPNkKfxg3a6NtkEqG7Fi789X8qyP0eBbKbMknJms=;
- b=owEBbQKS/ZANAwAIAfo9qoy8lh71AcsmYgBrKjF6r2L3SJsWi9t97tyUhOXX9R9/beHcZvzhH
- XTi4kwokPSJAjMEAAEIAB0WIQTEOAw+ll79gQef86f6PaqMvJYe9QUCayoxegAKCRD6PaqMvJYe
- 9UQ7D/4gnRF2Dy7Mhpi/bzS6KyWWKqXja6TN3E+GoAgNedQUaHm56xZ96s8LRt/QNp2tGmhiPPy
- EgSy+vwC6pRuPWESrC22JDTxdo26/M46fHX0nEK5IiCdGvzPjw5GK1XOmhZQ5d6+jKaMaWYGmbv
- EqDpHPXX7if6oB1DgJhSM9ygfsD73UUh7zcRPrWffHfMaA7hrw+g2YzUbaalnQ2h4637p37S5tv
- aaUWALbT+HVGlXMTJmuN+riK6YXAKE1Lwv69Fv2zcPvq9cQJe4hJ4sJ4FievRpptU3/uCOKzaos
- L+ZxLezqMVqdxK7nP5glEAGLu8vU8cYudr7K/A4Yk3augVKySiyx+ImxhXOhkNOfLaRFyd/x5Q6
- JzU1CxIwcUQKenHf9Y1GYRjhKkurFm7xYbkFjWRSBq3zwdKJPU53W39aTBdmT9kQJOKKASxovDB
- CVRASGQcF5OSQvu3+MvH7QsgIeIcOy+EFLfF6fnwdpl7drW0/gr34Zq4w4iNJfCZi+mcm+Sjb+4
- 8snSwTDJcLK109TBs5Q3bL2xF/BzwDDE0ZbqPY3fEP9oDOb9t4a1qkuivBX4/Ja0i1l+m2teM+z
- XKKPkM0tvalEDtsfwwt4Aib4u+VZKd4hcuMGtnlQqYKWsnKUSUuerRzNd74GlJW1bf6rWo4e8Xm
- cJdzJcn6kiaE9Wg==
-X-Developer-Key: i=tomi.valkeinen@ideasonboard.com; a=openpgp;
- fpr=C4380C3E965EFD81079FF3A7FA3DAA8CBC961EF5
+Message-Id: <20261222-feature-esdhc-imx-clear-mmc-boot-v1-1-518f4fde4c45@kontron.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXNQQ6CMBBG4auQWTsJtAqJVzEuSvkLQyw1bSEkh
+ Ltbdflt3jsoIQoS3auDIjZJEpaC5lKRncwygmUoJlWrtlFKsYPJawQjDZNl8TvbF0xk7y33IWT
+ uOq1bZ/QV9Y1K5h3hZP8tHs+/09rPsPnbpfP8AMyhzAaEAAAA
+X-Change-ID: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
+To: Adrian Hunter <adrian.hunter@intel.com>, 
+ Haibo Chen <haibo.chen@nxp.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Chris Ball <cjb@laptop.org>, 
+ Shawn Guo <shawn.guo@linaro.org>
+Cc: linux-mmc@vger.kernel.org, imx@lists.linux.dev, s32@nxp.com, 
+ linux-arm-kernel@lists.infradead.org, 
+ Frieder Schrempf <frieder.schrempf@kontron.com>, stable@vger.kernel.org
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2803;
+ i=frieder.schrempf@kontron.com; h=from:subject:message-id;
+ bh=f+xQa1OnZDDY5IQs6s+P7bd5Yj9NgvvJF3cHTMjZFkU=;
+ b=owGbwMvMwCWWWSatKlDTJMZ4Wi2JIVvL6OWVtNWOW07/1z9e+9w5buPvt/M5j9R8nXvdVqtNe
+ MuLLV91O0pZGMS4GGTFFFmk+C1e25rF+sgfq46CmcPKBDKEgYtTACaycyrDP4UTt24yKZwUV//D
+ eXTGC6Eb/+0+cspUsL5XME2cVxZ7ZQXDX5G4rb6eZ9W73n2S5Qxy+nvdS8xxpW1l+PRV5Teer16
+ zmB0A
+X-Developer-Key: i=frieder.schrempf@kontron.com; a=openpgp;
+ fpr=1A0F38EB3D365D4C1FC67B5A69761B25107C8216
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_001507_283665_C6FC2107 
-X-CRM114-Status: GOOD (  36.79  )
+X-CRM114-CacheID: sfid-20261222_002114_306841_58DF1A08 
+X-CRM114-Status: GOOD (  12.85  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -95,474 +84,82 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The OLDI TXes on AM62P and J722S have power domains of their own, set in
-the OLDI TX DT nodes. The OLDI TXes are not devices of their own, but
-child nodes of the DSS, and the DSS controls the OLDIs. Thus nothing at
-the moment will handle the OLDI PDs, and there are no APIs to do that:
-having an OLDI device is mandatory.
+From: Frieder Schrempf <frieder.schrempf@kontron.com>
 
-Auxiliary devices can be used in cases like this. However, creating a
-full aux device and driver, where the driver would e.g. set up the DRM
-bridge for the OLDI, for OLDI is complicated. The OLDI registers are
-inside DSS IP, so OLDI is very much part of DSS, and creating child
-devices at runtime must be done with care: returning -EPROBE_DEFER after
-a child device has probed would trigger the deferred probes again,
-creating a loop.
+When the i.MX boot ROM tries an eMMC fast boot on a uSDHC and then falls
+back to another boot device, it leaves the eMMC boot mode enabled in the
+MMC_BOOT register. In boot mode the controller does not complete any
+command, so every command ends with "Timeout waiting for hardware cmd
+interrupt" and the eMMC is never detected. The software reset does not
+clear MMC_BOOT.
 
-This means that setting up the KMS pipelines, which could defer if, say,
-HDMI bridge is still missing, should be done before the OLDI devices are
-registered, yet it must be done after the OLDI has probed so that the
-OLDI bridge is available. That's impossible, thus something like
-component model is needed to disconnect the probe and the KMS setup.
+This happens for example on i.MX8MM boards with these boot fuses:
 
-However, component model brings problems of its own. For example, the
-recommended way to set up DRM device is with devm_drm_dev_alloc(). It
-allocates the DRM device and driver private struct. With component model
-this can't be done at probe(), but instead has to be done in the
-component model's bind(). But we need state and e.g. DISPC management
-already during probe, for example to manage upcoming bootsplash support.
+  BT_FUSE_SEL        = 1    boot configuration from fuses
+  BOOT_CFG[14:12]    = 010  boot from MMC/eMMC
+  BOOT_CFG[11:10]    = 00   USDHC1
+  BOOT_CFG[7]        = 1    fast boot
 
-This would mean separate structs and lifetimes for a DSS struct and a
-DSS-DRM struct, and somehow linking them. This all gets very complicated
-and fragile.
+If the eMMC contains no valid boot image, the primary boot fails and the
+ROM falls back to the SD/MMC manufacture mode, which boots from the SD
+card on USDHC2. USDHC1 stays in boot mode, and unless the bootloader
+initializes the eMMC controller, Linux cannot use the eMMC. U-Boot
+clears MMC_BOOT in its uSDHC init since U-Boot commit f53225cce406
+("mmc: fsl: reset to normal boot mode when eMMC fast boot").
 
-So, instead of going that way, just for the OLDI power-domains' sake,
-this version creates tiny OLDI aux devices for the sole purpose of
-managing OLDI PDs. These devices can be created late, after the OLDI
-bridge has already been created and the KMS pipelines bound.
+Clear MMC_BOOT in sdhci_esdhc_imx_hwinit() together with the other
+register settings the ROM code leaves behind.
 
-The OLDI TXes without a power domain get no device, and work as before.
-
-Signed-off-by: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>
+Fixes: 95a2482a9baa ("mmc: sdhci-esdhc-imx: add basic imx6q usdhc support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Frieder Schrempf <frieder.schrempf@kontron.com>
 ---
- drivers/gpu/drm/tidss/Kconfig      |   1 +
- drivers/gpu/drm/tidss/tidss_drv.c  |  53 +++++++++-
- drivers/gpu/drm/tidss/tidss_drv.h  |   4 +
- drivers/gpu/drm/tidss/tidss_oldi.c | 205 +++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/tidss/tidss_oldi.h |   4 +
- 5 files changed, 264 insertions(+), 3 deletions(-)
+ drivers/mmc/host/sdhci-esdhc-imx.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/drivers/gpu/drm/tidss/Kconfig b/drivers/gpu/drm/tidss/Kconfig
-index 52a64fa1ad5d..354a6785a480 100644
---- a/drivers/gpu/drm/tidss/Kconfig
-+++ b/drivers/gpu/drm/tidss/Kconfig
-@@ -2,6 +2,7 @@ config DRM_TIDSS
- 	tristate "DRM Support for TI Keystone"
- 	depends on DRM && OF
- 	depends on ARM || ARM64 || COMPILE_TEST
-+	select AUXILIARY_BUS
- 	select DRM_CLIENT_SELECTION
- 	select DRM_KMS_HELPER
- 	select DRM_DISPLAY_HELPER
-diff --git a/drivers/gpu/drm/tidss/tidss_drv.c b/drivers/gpu/drm/tidss/tidss_drv.c
-index 60592efe5407..a16101fb9ad9 100644
---- a/drivers/gpu/drm/tidss/tidss_drv.c
-+++ b/drivers/gpu/drm/tidss/tidss_drv.c
-@@ -5,6 +5,7 @@
-  */
+diff --git a/drivers/mmc/host/sdhci-esdhc-imx.c b/drivers/mmc/host/sdhci-esdhc-imx.c
+index e972de42b4447..83f2e0b702b8a 100644
+--- a/drivers/mmc/host/sdhci-esdhc-imx.c
++++ b/drivers/mmc/host/sdhci-esdhc-imx.c
+@@ -51,6 +51,7 @@
+ #define ESDHC_DEBUG_SEL_ADMA_STATE		5
+ #define ESDHC_DEBUG_SEL_FIFO_STATE		6
+ #define ESDHC_DEBUG_SEL_ASYNC_FIFO_STATE	7
++#define ESDHC_MMC_BOOT			0xc4
+ #define ESDHC_WTMK_LVL			0x44
+ #define  ESDHC_WTMK_DEFAULT_VAL		0x10401040
+ #define  ESDHC_WTMK_LVL_RD_WML_MASK	0x000000FF
+@@ -1612,6 +1613,15 @@ static void sdhci_esdhc_imx_hwinit(struct sdhci_host *host)
+ 		/* disable DLL_CTRL delay line settings */
+ 		writel(0x0, host->ioaddr + ESDHC_DLL_CTRL);
  
- #include <linux/console.h>
-+#include <linux/fwnode.h>
- #include <linux/of.h>
- #include <linux/module.h>
- #include <linux/pm_runtime.h>
-@@ -122,6 +123,14 @@ static int tidss_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, tidss);
- 
-+	/*
-+	 * The OLDI TX power domain devices, which are children of the DSS, must
-+	 * probe when they are added during the DSS probe. The OF graph links
-+	 * the OLDI TXes to the DSS, so make sure fw_devlink does not defer
-+	 * their probe until the DSS has probed.
-+	 */
-+	fwnode_set_flag(dev_fwnode(dev), FWNODE_FLAG_NEEDS_CHILD_BOUND_ON_ADD);
++		/*
++		 * ROM code leaves the eMMC boot mode enabled after an eMMC
++		 * fast boot attempt, e.g. when it falls back to another boot
++		 * device. In boot mode the controller does not complete any
++		 * command. The software reset does not clear this register,
++		 * so clear it here.
++		 */
++		writel(0x0, host->ioaddr + ESDHC_MMC_BOOT);
 +
- 	spin_lock_init(&tidss->irq_lock);
- 
- 	ret = dispc_init(tidss);
-@@ -164,18 +173,28 @@ static int tidss_probe(struct platform_device *pdev)
- 		goto err_runtime_suspend;
- 	}
- 
-+	/*
-+	 * The probe must not defer after this point, as deferring after
-+	 * creating child devices could create probe loops.
-+	 */
-+	ret = tidss_oldi_create_pd_devs(tidss);
-+	if (ret) {
-+		dev_err(dev, "failed to create OLDI PD devices: %d\n", ret);
-+		goto err_irq_uninstall;
-+	}
-+
- 	drm_kms_helper_poll_init(ddev);
- 
- 	ret = drm_mode_config_create_initial_state(ddev);
- 	if (ret) {
- 		dev_err(dev, "failed to create initial state: %d\n", ret);
--		goto err_irq_uninstall;
-+		goto err_oldi_destroy;
- 	}
- 
- 	ret = drm_dev_register(ddev, 0);
- 	if (ret) {
- 		dev_err(dev, "failed to register DRM device\n");
--		goto err_irq_uninstall;
-+		goto err_oldi_destroy;
- 	}
- 
- 	/* Remove possible early fb before setting up the fbdev */
-@@ -192,6 +211,9 @@ static int tidss_probe(struct platform_device *pdev)
- err_drm_dev_unreg:
- 	drm_dev_unregister(ddev);
- 
-+err_oldi_destroy:
-+	tidss_oldi_destroy_pd_devs(tidss);
-+
- err_irq_uninstall:
- 	tidss_irq_uninstall(ddev);
- 
-@@ -217,6 +239,8 @@ static void tidss_remove(struct platform_device *pdev)
- 
- 	drm_atomic_helper_shutdown(ddev);
- 
-+	tidss_oldi_destroy_pd_devs(tidss);
-+
- 	tidss_irq_uninstall(ddev);
- 
- #ifndef CONFIG_PM
-@@ -263,7 +287,30 @@ static struct platform_driver tidss_platform_driver = {
- 	},
- };
- 
--drm_module_platform_driver(tidss_platform_driver);
-+static int __init tidss_init(void)
-+{
-+	int ret;
-+
-+	ret = tidss_oldi_pd_driver_register();
-+	if (ret)
-+		return ret;
-+
-+	ret = drm_platform_driver_register(&tidss_platform_driver);
-+	if (ret) {
-+		tidss_oldi_pd_driver_unregister();
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+module_init(tidss_init);
-+
-+static void __exit tidss_exit(void)
-+{
-+	platform_driver_unregister(&tidss_platform_driver);
-+	tidss_oldi_pd_driver_unregister();
-+}
-+module_exit(tidss_exit);
- 
- MODULE_AUTHOR("Tomi Valkeinen <tomi.valkeinen@ti.com>");
- MODULE_DESCRIPTION("TI Keystone DSS Driver");
-diff --git a/drivers/gpu/drm/tidss/tidss_drv.h b/drivers/gpu/drm/tidss/tidss_drv.h
-index e1c1f41d8b4b..1b3cd963d589 100644
---- a/drivers/gpu/drm/tidss/tidss_drv.h
-+++ b/drivers/gpu/drm/tidss/tidss_drv.h
-@@ -17,6 +17,7 @@
- 
- typedef u32 dispc_irq_t;
- struct tidss_oldi;
-+struct tidss_oldi_pd_dev;
- 
- struct tidss_device {
- 	struct drm_device ddev;		/* DRM device for DSS */
-@@ -36,6 +37,9 @@ struct tidss_device {
- 	unsigned int num_oldis;
- 	struct tidss_oldi *oldis[TIDSS_MAX_OLDI_TXES];
- 
-+	/* Indexed by the OLDI TX instance, NULL if there is no power domain */
-+	struct tidss_oldi_pd_dev *oldi_pd_devs[TIDSS_MAX_OLDI_TXES];
-+
- 	unsigned int irq;
- 
- 	/* protects the irq masks field and irqenable/irqstatus registers */
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.c b/drivers/gpu/drm/tidss/tidss_oldi.c
-index 9345a10c13d6..e32b858d3726 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.c
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.c
-@@ -5,12 +5,16 @@
-  * Aradhya Bhatia <a-bhatia1@ti.com>
-  */
- 
-+#include <linux/auxiliary_bus.h>
- #include <linux/clk.h>
-+#include <linux/idr.h>
- #include <linux/of.h>
- #include <linux/of_graph.h>
- #include <linux/mfd/syscon.h>
- #include <linux/media-bus-format.h>
-+#include <linux/pm_runtime.h>
- #include <linux/regmap.h>
-+#include <linux/slab.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
-@@ -20,6 +24,14 @@
- #include "tidss_dispc_regs.h"
- #include "tidss_oldi.h"
- 
-+/*
-+ * The power domain device of an OLDI TX. The device exists only for managing
-+ * the power domain of the OLDI TX.
-+ */
-+struct tidss_oldi_pd_dev {
-+	struct auxiliary_device auxdev;
-+};
-+
- struct tidss_oldi {
- 	struct tidss_device	*tidss;
- 	struct device		*dev;
-@@ -214,6 +226,43 @@ static int tidss_oldi_config(struct tidss_oldi *oldi,
- 	return ret;
- }
- 
-+static int tidss_oldi_pd_get(struct tidss_device *tidss, u32 oldi_instance)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev = tidss->oldi_pd_devs[oldi_instance];
-+
-+	return pd_dev ? pm_runtime_get_sync(&pd_dev->auxdev.dev) : 0;
-+}
-+
-+static void tidss_oldi_pd_put(struct tidss_device *tidss, u32 oldi_instance)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev = tidss->oldi_pd_devs[oldi_instance];
-+
-+	if (pd_dev)
-+		pm_runtime_put(&pd_dev->auxdev.dev);
-+}
-+
-+static int tidss_oldi_power_on(struct tidss_oldi *oldi)
-+{
-+	int ret_companion = 0;
-+	int ret;
-+
-+	if (oldi->link_type == OLDI_MODE_DUAL_LINK)
-+		ret_companion = tidss_oldi_pd_get(oldi->tidss,
-+						  oldi->companion_instance);
-+
-+	ret = tidss_oldi_pd_get(oldi->tidss, oldi->oldi_instance);
-+
-+	return ret_companion < 0 ? ret_companion : ret;
-+}
-+
-+static void tidss_oldi_power_off(struct tidss_oldi *oldi)
-+{
-+	tidss_oldi_pd_put(oldi->tidss, oldi->oldi_instance);
-+
-+	if (oldi->link_type == OLDI_MODE_DUAL_LINK)
-+		tidss_oldi_pd_put(oldi->tidss, oldi->companion_instance);
-+}
-+
- static int tidss_oldi_atomic_check(struct drm_bridge *bridge,
- 				   struct drm_bridge_state *bridge_state,
- 				   struct drm_crtc_state *crtc_state,
-@@ -243,6 +292,9 @@ static void tidss_oldi_atomic_pre_enable(struct drm_bridge *bridge,
- 	if (oldi->link_type == OLDI_MODE_SECONDARY_CLONE_SINGLE_LINK)
- 		return;
- 
-+	if (WARN_ON(tidss_oldi_power_on(oldi) < 0))
-+		return;
-+
- 	connector = drm_atomic_get_new_connector_for_encoder(state,
- 							     bridge->encoder);
- 	if (WARN_ON(!connector))
-@@ -288,6 +340,8 @@ static void tidss_oldi_atomic_post_disable(struct drm_bridge *bridge,
- 
- 	/* Clear OLDI Config */
- 	tidss_disable_oldi(oldi->tidss, oldi->parent_vp);
-+
-+	tidss_oldi_power_off(oldi);
- }
- 
- #define MAX_INPUT_SEL_FORMATS	1
-@@ -620,3 +674,154 @@ int tidss_oldi_init(struct tidss_device *tidss)
- 
- 	return 0;
- }
-+
-+static int tidss_oldi_pd_probe(struct auxiliary_device *auxdev,
-+			       const struct auxiliary_device_id *id)
-+{
-+	return devm_pm_runtime_enable(&auxdev->dev);
-+}
-+
-+static const struct auxiliary_device_id tidss_oldi_pd_id_table[] = {
-+	{ .name = KBUILD_MODNAME ".oldi" },
-+	{ }
-+};
-+
-+static struct auxiliary_driver tidss_oldi_pd_driver = {
-+	.name = "oldi",
-+	.probe = tidss_oldi_pd_probe,
-+	.id_table = tidss_oldi_pd_id_table,
-+	.driver = {
-+		/* The DSS driver expects the device to probe when it is added */
-+		.probe_type = PROBE_FORCE_SYNCHRONOUS,
-+		.suppress_bind_attrs = true,
-+	},
-+};
-+
-+int tidss_oldi_pd_driver_register(void)
-+{
-+	return auxiliary_driver_register(&tidss_oldi_pd_driver);
-+}
-+
-+void tidss_oldi_pd_driver_unregister(void)
-+{
-+	auxiliary_driver_unregister(&tidss_oldi_pd_driver);
-+}
-+
-+static DEFINE_IDA(tidss_oldi_pd_ida);
-+
-+static void tidss_oldi_pd_dev_release(struct device *dev)
-+{
-+	struct auxiliary_device *auxdev = to_auxiliary_dev(dev);
-+	struct tidss_oldi_pd_dev *pd_dev =
-+		container_of(auxdev, struct tidss_oldi_pd_dev, auxdev);
-+
-+	ida_free(&tidss_oldi_pd_ida, auxdev->id);
-+	of_node_put(dev->of_node);
-+	kfree(pd_dev);
-+}
-+
-+static int tidss_oldi_create_pd_dev(struct tidss_device *tidss,
-+				    struct device_node *oldi_tx)
-+{
-+	struct tidss_oldi_pd_dev *pd_dev;
-+	struct auxiliary_device *auxdev;
-+	u32 oldi_instance;
-+	bool bound;
-+	int ret;
-+
-+	ret = of_property_read_u32(oldi_tx, "reg", &oldi_instance);
-+	if (ret)
-+		return ret;
-+
-+	if (oldi_instance >= TIDSS_MAX_OLDI_TXES)
-+		return -EINVAL;
-+
-+	/* The OLDI PD device is only for OLDIs with PDs */
-+	if (!of_property_present(oldi_tx, "power-domains"))
-+		return 0;
-+
-+	pd_dev = kzalloc_obj(*pd_dev);
-+	if (!pd_dev)
-+		return -ENOMEM;
-+
-+	ret = ida_alloc(&tidss_oldi_pd_ida, GFP_KERNEL);
-+	if (ret < 0) {
-+		kfree(pd_dev);
-+		return ret;
-+	}
-+
-+	auxdev = &pd_dev->auxdev;
-+	auxdev->name = "oldi";
-+	auxdev->id = ret;
-+	auxdev->dev.parent = tidss->dev;
-+	auxdev->dev.release = tidss_oldi_pd_dev_release;
-+
-+	ret = auxiliary_device_init(auxdev);
-+	if (ret) {
-+		ida_free(&tidss_oldi_pd_ida, auxdev->id);
-+		kfree(pd_dev);
-+		return ret;
-+	}
-+
-+	device_set_node(&auxdev->dev, of_fwnode_handle(of_node_get(oldi_tx)));
-+
-+	ret = auxiliary_device_add(auxdev);
-+	if (ret) {
-+		auxiliary_device_uninit(auxdev);
-+		return ret;
-+	}
-+
-+	scoped_guard(device, &auxdev->dev)
-+		bound = device_is_bound(&auxdev->dev);
-+
-+	if (!bound) {
-+		dev_err(tidss->dev, "OLDI%u: power domain device did not probe\n",
-+			oldi_instance);
-+		auxiliary_device_destroy(auxdev);
-+		return -ENODEV;
-+	}
-+
-+	tidss->oldi_pd_devs[oldi_instance] = pd_dev;
-+
-+	return 0;
-+}
-+
-+void tidss_oldi_destroy_pd_devs(struct tidss_device *tidss)
-+{
-+	for (unsigned int i = 0; i < TIDSS_MAX_OLDI_TXES; i++) {
-+		struct tidss_oldi_pd_dev *pd_dev = tidss->oldi_pd_devs[i];
-+
-+		if (!pd_dev)
-+			continue;
-+
-+		tidss->oldi_pd_devs[i] = NULL;
-+		auxiliary_device_destroy(&pd_dev->auxdev);
-+	}
-+}
-+
-+/*
-+ * Create the power domain devices for the OLDI TXes which have a power domain.
-+ *
-+ * The devices probe when they are created, and the DSS driver must not return
-+ * -EPROBE_DEFER after that. So this has to be called only after all the
-+ * steps of the DSS probe that can defer.
-+ */
-+int tidss_oldi_create_pd_devs(struct tidss_device *tidss)
-+{
-+	int ret;
-+
-+	struct device_node *oldi_parent __free(device_node) =
-+		of_get_child_by_name(tidss->dev->of_node, "oldi-transmitters");
-+	if (!oldi_parent)
-+		return 0;
-+
-+	for_each_available_child_of_node_scoped(oldi_parent, child) {
-+		ret = tidss_oldi_create_pd_dev(tidss, child);
-+		if (ret) {
-+			tidss_oldi_destroy_pd_devs(tidss);
-+			return ret;
-+		}
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/tidss/tidss_oldi.h b/drivers/gpu/drm/tidss/tidss_oldi.h
-index ef9597fe5409..dd1ea786e36f 100644
---- a/drivers/gpu/drm/tidss/tidss_oldi.h
-+++ b/drivers/gpu/drm/tidss/tidss_oldi.h
-@@ -36,5 +36,9 @@ enum tidss_oldi_link_type {
- 
- int tidss_oldi_init(struct tidss_device *tidss);
- void tidss_oldi_deinit(struct tidss_device *tidss);
-+int tidss_oldi_create_pd_devs(struct tidss_device *tidss);
-+void tidss_oldi_destroy_pd_devs(struct tidss_device *tidss);
-+int tidss_oldi_pd_driver_register(void);
-+void tidss_oldi_pd_driver_unregister(void);
- 
- #endif /* __TIDSS_OLDI_H__ */
+ 		/*
+ 		 * For the case of command with busy, if set the bit
+ 		 * ESDHC_VEND_SPEC2_EN_BUSY_IRQ, USDHC will generate a
 
--- 
-2.53.0
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261222-feature-esdhc-imx-clear-mmc-boot-77336fa34e05
+
+Best regards,
+--  
+Frieder Schrempf <frieder.schrempf@kontron.com>
 
 
