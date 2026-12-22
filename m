@@ -2,72 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D433606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:19:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD54D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:33:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vnF81lTf;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GR7H3z4b
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rpmvoGAs;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SsDjiuIz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Dtb7DVyOc6uxBUC0BiWsMYerfKjg1GTzZhKN55gd5wE=; b=vnF81lTf99sI5U
-	1L2Vvu5onQXDRG5SJdTeJHslMi9X9eiei3BmiFwfWgN5yTOufCemfzkroL9Qh0r0VpVBX5vQCJv9n
-	N7Lag58xsh39YtpIM8Vsi/dG1UI2AlMLAlgeRIr0WFkVeVxEXc8uC8a/MxFOuCN86ffEEk5+kJf3L
-	TVosoMOZE/cXHX5ocFXUgC34GocmwetzxqG0yJb/f/h+JW6BlxbEbXWuK0nhQ02vTWyG2zFCZC0cq
-	I/v3l19PRE71kOsnBqXhSKD1nfYy+0F5NWEvxjaBWxY9IgpCjYXZc+qohfs6uG/T5BOt1O2G/wFZ4
-	V7cxlWNg2zWUEsy77TrQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=wD+4kZ9eDm3PioLss8X7oJCzxY/uC5B7aVrdT3/MM20=; b=rpmvoGAsfGYaqD3KQYM87/FdeF
+	UpWNe6J8BRI54Qi3+NEiFCmDLuvev2eOIGabe/hX7sZoK91nKRsaEmqrjQIBY16mun1KFVWIY0SjP
+	+pfJUUPC/s24FjGjVxWu6jlnyNGQO7CQyzLwJTd9eWkRWysNyouLQLAYzuWjmh7RjyQKCj/eHDWEa
+	5E0itBFJAHUggZuD9qe+WV64DBILWP9jLuPgpS6GHSQXA9A6MentaGN6YINj7IqowZ6PCXLleKJxs
+	AbYMxTDDuRanBJgD6X/6DF7D4rtKaR6qEV41Hl9HqnvNTkAtwnwgyGkU5Nn/nQz0dh9adjwnEJMMa
+	QNdRm9rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfw1t-0000000AF7N-1MmQ;
-	Tue, 22 Dec 2026 09:19:33 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfwF2-0000000AGHl-0SOb;
+	Tue, 22 Dec 2026 09:33:08 +0000
+Received: from out-217.mta1.migadu.com ([2001:41d0:203:375::d9] helo=mta1.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfw1r-0000000AF6w-3e5A;
-	Tue, 22 Dec 2026 09:19:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 33B84612BC;
-	Tue, 22 Dec 2026 09:19:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 369E81F000D9;
-	Tue, 22 Dec 2026 09:19:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797931170;
-	bh=Dtb7DVyOc6uxBUC0BiWsMYerfKjg1GTzZhKN55gd5wE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GR7H3z4bxODoQFUIJ24PpsODUDFhr46EqNxthPfff8vnfsfoMKxKqJNVxZyuWcKxJ
-	 n9t2ljmHK51xzESfTZ79tRfxPbMZH4zFwC/1zvK1fMbdyOHZj2f7eZIqcDbVzowDeN
-	 Yi5HK45GoGtBuFDb07joTxbwyuY/SmiY7+Hloxy9/9sUpfXBE2xrglT+BQfw3K2H0x
-	 A3lvLXuF7Rxp6yJ+iq6u6WiBPUhY/LoawBkdzQsIGyiUxSHOD28Xg6ABjARcWUAeVB
-	 TNQubM2I1ZAuG2jVqL5vgPb+t4XdWcKmvTuYFLAKQrT+6XNPls4A9TS7oddJh/Q2N7
-	 bAu2F/6BjvcAA==
-Message-ID: <299d7acd-d076-4f5c-9fab-c192d092c039@kernel.org>
-Date: Tue, 22 Dec 2026 10:19:24 +0100
+	id 1xfwEy-0000000AGG1-32wg
+	for linux-arm-kernel@lists.infradead.org;
+	Tue, 22 Dec 2026 09:33:07 +0000
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+DKIM-Signature: a=rsa-sha256; bh=jrjpVcqq1BMFt9YApyqRvo3G7xv4knvExD0u0knECRQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797931981; v=1; x=1798536781;
+ b=SsDjiuIzWKloELlHZe5vXM4n5rAbJwHlAx7MJ7ABDRKSMzOs1fZIIR7e8wW3veVibF4cZgp2
+ eY19WdP6Pc6+iDMx/sg6OOGpIPfDyO6M1x9KvxEbHIsL3nvosvD8tT5NQB8BYcok9nDxJ+8j5bT
+ 1P7mR9INmOpiNPKrK6St4Dc8=
+X-Envelope-To: linux-arm-kernel@lists.infradead.org
+Received: by mta12.migadu.com with ESMTPS id 9f4579a4c86450d1;
+	Tue, 22 Dec 2026 09:33:01 +0000
+X-Mizu-Trace-ID: 9f4579a4c86450d1
+X-Migadu-Flow: FLOW_OUT
+From: Atish Patra <atish.patra@linux.dev>
+Subject: [PATCH 0/7] drivers/perf: riscv: Fix various issues reported by
+ sashiko in counter delegation
+Date: Tue, 22 Dec 2026 01:32:56 -0800
+Message-Id: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH v2] dt-bindings: iio: adc: amlogic,meson-saradc: Add
- Amlogic SC2
-To: msingh2127@gmail.com, Jonathan Cameron <jic23@kernel.org>,
- David Lechner <dlechner@baylibre.com>, =?UTF-8?Q?Nuno_S=C3=A1?=
- <nuno.sa@analog.com>, Andy Shevchenko <andy@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
- linux-kernel@vger.kernel.org, Nick Xie <nick@khadas.com>,
- Christian Marangi <ansuelsmth@gmail.com>,
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
-References: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
- <20261222-sc2-saradc-v2-1-4ed21f1f5039@gmail.com>
-Content-Language: en-US
-From: Joshua Crofts <crofts@kernel.org>
-In-Reply-To: <20261222-sc2-saradc-v2-1-4ed21f1f5039@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMhDKmsC/x3LSwqAMAwA0atI1gZs1CJeRVyUNmrAHw2KULy7x
+ eVjmATKUVihLxJEvkXl2DNMWYBf3D4zSsgGqsgaMhajqL/x3C70gVeecZKHFVtyTehCVbuaIM9
+ n5D/kdxjf9wNDVTZTaAAAAA==
+To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Charlie Jenkins <thecharlesjenkins@gmail.com>
+Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
+X-Mailer: b4 0.13.0
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_013304_977299_D7092407 
+X-CRM114-Status: UNSURE (   7.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,39 +78,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22-Dec-26 10:08, Mayank Raut via B4 Relay wrote:
-> From: Mayank Raut <msingh2127@gmail.com>
-> 
-> The SAR ADC on the Amlogic SC2 (S905X4) has the same programming model
-> as on G12A and S4. Document amlogic,sc2-saradc with
-> amlogic,meson-g12a-saradc as the fallback, as for S4.
-> 
-> Signed-off-by: Mayank Raut <msingh2127@gmail.com>
-> ---
-> Testing: Booted the combined SC2 series on next-20261217 on a Jio
-> JMSC200A. Unused clock and power domain shutdown were disabled.
-> The Jio JMSC200A leaves the SAR ADC disabled. ADC conversions were
-> not tested.
-> 
-> Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-> review, builds, hardware tests and drafting the submission.
-> ---
-> Changes in v2:
+Address the issues reported by Sashiko's AI review [2-5] against the v10
+counter delegation series [1] currently in riscv/for-next, as noted in
+[6]. Most of the issues do not affect any regular functionality but are needed
+for correctness and to avoid unintended side effects of misconfiguration.
 
-Please don't send a new version as a reply to the previous version, it can break
-workflows and tools such as b4 and may appear obscured in people's mail clients.
+This series applies on top of riscv/for-next independently of [7].
+Pre-existing SBI PMU bugs (such as the unprivileged exclude_kernel
+bypass via config1) are left out intentionally and will be a part of
+a follow up series.
 
-Thanks.
+The patches end up in a bit larger cleanup that I expected so I will
+squash these to v10 and send a v11 in case Paul prefer that approach
+as well.
 
+Tested in QEMU with OpenSBI across SBI and counter delegation modes
+(non-retentive idle, kdump, KVM with/without SBI PMU, and SBI v2.0).
+RV32 changes are compile-tested only.
+
+[1] https://lore.kernel.org/r/20261211-counter_delegation-v10-0-f1cf3eba83ab@meta.com
+[2] https://lore.kernel.org/r/sashiko-outbox-263201@kernel.org
+[3] https://lore.kernel.org/r/sashiko-outbox-263247@kernel.org
+[4] https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
+[5] https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
+[6] https://lore.kernel.org/r/4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev
+[7] https://lore.kernel.org/r/20261215-riscv-pmu-restore-sbi-fixes-v1-1-c4fb790358e7@meta.com
+
+---
+Atish Patra (7):
+      drivers/perf: riscv: Fix cyclecfg and instretcfg writes for counter delegation
+      drivers/perf: riscv: Fix legacy user access with counter delegation
+      drivers/perf: riscv: Reject raw event codes wider than hpmevent
+      drivers/perf: riscv: Fix counter state inherited across kexec/kdump
+      drivers/perf: riscv: Reprogram delegated counters after suspend
+      drivers/perf: riscv: Handle missing or pre-v3.0 SBI PMU with delegation
+      drivers/perf: riscv: Unify counter mask lookup and fixed-counter selection
+
+ drivers/perf/riscv_pmu_sbi.c | 279 ++++++++++++++++++++++---------------------
+ 1 file changed, 144 insertions(+), 135 deletions(-)
+---
+base-commit: 5789f030ad976beaa78f5231fca6a6c0409853ea
+change-id: 20261216-riscv-pmu-cdeleg-fixes-52a4d8d03a32
+
+Best regards,
 -- 
-Kind regards,
-Joshua Crofts
+Atish Patra <atishp@meta.com>
 
 
