@@ -2,55 +2,55 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE32B606A33C
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:16:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A131606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 17:16:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=11o25ZBO;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=viwbqnxL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZPdEa8Oy;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U65oveBZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
 	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
 	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=; b=11o25ZBOTFKyw4
-	GXwvBBCqoRS2B2CLDAWYxem8LYjtPG22s8YZ+PmGui7XrZEP1nRX2+KlTk6ibrf9S+5AsYXPvLPd/
-	qMMAC1ewmgRO9nuVcsIFixd7lV/UF9ZtHBs8EspwoXwjd/84hOwbweOK09bTP1GZxc4GEqnB2+Pr6
-	9p+Dd/Tsl+Nbi22+wREY2cMnkK6nH7tKBAnVHRHxe2Euz4V3J9nCj5qpTwIkPY8BUobFKV0A5/NaQ
-	UpbJduc6Zf3Dz8wHJl/CHl3ICOPs0sc/G/RlQX7bR2DR3afkWWnrb0+sLSgx03UEWX0mdaMG1mWOl
-	qJjHLXG+rn/ML0Mv5FGw==;
+	List-Owner; bh=uF8VPh6TlKKjGAVJhEZmrKntnftvmS6puj+3BWGDQ4o=; b=ZPdEa8OyQeZ7ul
+	SXtojQ+22W/OUHL8bDA/PhLewK6NExTbsvRLCxgik4MqKRvRk+sOFHLOVW16AFS5cv64jVpy4IKN1
+	geCEuPaD51nEimUCBsZrNDqSMOziShUHZZvhIBwUAqWzHMdTA4zrrhrNK8AYw6cWGd45vaSoOVDud
+	/6VQcsaNte0U8t0jkSZsQq3fKv1bc37Mwp6iGqqR04fdQM0GNk8uqU/XsPibNIQeuBDUFRnRW3y20
+	EyOAwqz68SyEUjhziMso9zN6dOqmavebe+eov388sO+BR6QwQtmKJj9Q5rd7fKaqigfYQi//OJ9oU
+	mMUpwtIlQKVhKGEMCR9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3TD-0000000BBOA-3xep;
-	Tue, 22 Dec 2026 17:16:15 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xg3TM-0000000BBTW-0Wge;
+	Tue, 22 Dec 2026 17:16:24 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg3TB-0000000BBMc-1wkS
+	id 1xg3TG-0000000BBPc-3WAU
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 17:16:14 +0000
+	Tue, 22 Dec 2026 17:16:20 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C3BE11A1B9A;
-	Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 8E402C072B7;
+	Tue, 22 Dec 2026 17:16:16 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 91D0B602E5;
-	Tue, 22 Dec 2026 17:16:11 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4388D103C1016;
-	Tue, 22 Dec 2026 18:15:59 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 38045602E5;
+	Tue, 22 Dec 2026 17:16:17 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 747D5103C18BB;
+	Tue, 22 Dec 2026 18:16:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797959765; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797959775; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=covh9wh6FSZMCDsZH8rOm92Ha1WAiZYeYYwjv4+KVeU=;
-	b=viwbqnxL28NDx1fNiUGzoO5UjPczAKVwzpM+vN9hL/VyaJsVGdtLP+FDHb915896auqf6S
-	Jl0geI9h6hJOUBYa79MEq+7709D/73l3XC4An6Iji4Hh/l1e1WDmRChIA1o33Ualzs/Ws6
-	HcXLuG+CvYqLI/hTOKxEIcCZiNn/6badqUOCW7IV4HoPpih9EB8Cm5UZRF4ekcK3MpiNB4
-	/ri9wX1xUMHDUjByAKzC9xCoi43QPfHCiDinSNofWp90PqN9hBdd9SxnBEYn0V9PxyLwpo
-	R1By0Vq3KmK6zJoajyn9czc3IRxmtARhpNI07XyuNPsR9K5N0M0eqGg2szGL5w==
+	bh=uF8VPh6TlKKjGAVJhEZmrKntnftvmS6puj+3BWGDQ4o=;
+	b=U65oveBZ1oUPwj4bOHW+qljReaiTZVJq3rRXtkbBBUrt8Zl2YGemHB09XmpkoVFbYIh+qM
+	filATwqPvlc8CVj1lQuWMHaJTypg8ruahZEZyB3f1qxym8cmEe/BcHNzft+EKZlWGZCi+5
+	W3hCFucw1ncLrfU54k3nbjC/ZamddYoDul7gqLZLOA6NZxkZemEJsldvY0aV0aKfj+HaP6
+	oX49diRj7+boWrgjvTxMmIcU1u/DNJRLAJlDAcurta25Su7XUem8r6IqzLoNtt6aw0bpcI
+	dCO+J1CBuumphP4in0syFG//LJ52RqZFFY3wlrNHcmuic/sduWhClCBoLekVLQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/3] drm/bridge: inno-hdmi: Report hotplug through
- drm_bridge_hpd_notify()
+Subject: Re: [PATCH 3/3] drm/bridge: inno-hdmi: Don't give the DDC adapter
+ an OF node
 From: Luca Ceresoli <luca.ceresoli@bootlin.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>
 Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -69,17 +69,17 @@ Cc: Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
  Maud Spierings <maud_spierings@murena.io>, 
  Byron Stanoszek <gandalf@winds.org>, Dominique Belhachemi <db@domibel.de>, 
  Owen O'Hehir <oo.hehir@gmail.com>
-In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
+In-Reply-To: <20261127-inno-hdmi-ddc-of-node-v1-3-465622e1b7ad@samsung.com>
 References: <20261127-inno-hdmi-ddc-of-node-v1-0-465622e1b7ad@samsung.com>
- <CGME20261127161907eucas1p1686924e9c6528a60f5a0f030b39c8436@eucas1p1.samsung.com>
- <20261127-inno-hdmi-ddc-of-node-v1-2-465622e1b7ad@samsung.com>
+ <CGME20261127161908eucas1p2fae4a07f1d72df6f675b1e4015727f13@eucas1p2.samsung.com>
+ <20261127-inno-hdmi-ddc-of-node-v1-3-465622e1b7ad@samsung.com>
 Date: Tue, 22 Dec 2026 18:15:35 +0100
-Message-Id: <179795973569.362218.9008216946341760711.b4-review@b4>
+Message-Id: <179795973570.362218.8589516864963480715.b4-review@b4>
 X-Mailer: b4 0.16.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_091613_649156_C3F7F2CC 
-X-CRM114-Status: UNSURE (   8.12  )
+X-CRM114-CacheID: sfid-20261222_091619_031339_E41822C3 
+X-CRM114-Status: UNSURE (   9.30  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -100,19 +100,19 @@ X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, 27 Nov 2026 17:19:00 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
-> inno_hdmi_irq() passes hdmi->bridge.dev to drm_helper_hpd_irq_event(),
-> which dereferences it in its first statement:
+On Fri, 27 Nov 2026 17:19:01 +0100, Michal Wilczynski <m.wilczynski@samsung.com> wrote:
+> inno_hdmi_i2c_adapter() sets the DDC adapter's of_node to the HDMI
+> controller's node. When the adapter is registered, the I2C core then
+> tries to create an I2C client for every child of that node. On RK3036,
+> RK3128 and the JH7110 the only child is the OF graph 'ports' node, which
+> is not an I2C device, so each boot logs, here on the JH7110:
 > 
-> 	if (!dev->mode_config.poll_enabled)
-> 
-> bridge.dev is assigned only by drm_bridge_attach(), but inno_hdmi_bind()
-> unmutes the hotplug interrupt in inno_hdmi_init_hw() and installs the
-> handler well before it attaches the bridge:
+>   i2c i2c-7: of_i2c: modalias failure on .../controller/ports
+>   i2c i2c-7: Failed to create I2C device for .../controller/ports
 > 
 > [...]
 
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Reviewed-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 
 -- 
 Luca Ceresoli, Bootlin
