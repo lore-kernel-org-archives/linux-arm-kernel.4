@@ -2,69 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA1AF606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:34:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A806606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vogA0tj5;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Lxjlht/3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VyMe/teJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=OYOLYYnzlcgea4K1jsCuKKfe+XZvm2WOEEIWeiDJTfs=; b=vogA0tj5zvwCHM
-	9VgmmS3ciOTN9OijmGkBgWPoopVzmcdOFB/R57XBbM9FXbEct4wZ+rZTHynB2miqWnozuQmqMbQIH
-	5gdonvCRK4hxxb5FQc/ap6VbeLEA+FNQe66phuB1nb7KuSgY0dttirjfTYQb84dl9zRKuDEmGXYAI
-	WCBEyqIoWZAab/Lmrtp6vptyux85np0jgpGqexJHE6ZiTYski74WlFZre+zM20ArQRTOrg/RzH7br
-	nzC/91AV+VYKvs2AL9hxYCzzeVvPkCXLdSQObQnQnOY9wza4UpRjgGcdbZUTIPERClqT/7NDWVerK
-	/psa6nveHgdvu+Wawrww==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=SBymr03IY48n8j5Ll9CSgRyF4xSoe8EGbBl6J9hSR1g=; b=VyMe/teJgxKwZwgI/435OcVQfp
+	j7i4xzMDSrkPIOvWcA+AJxO0H6NgiT/BaO33M6ef7SQu8XnHue+5KgZnj5aw5HzpC80SqxZkhkEeI
+	+Ptgbmq46scVQUXZqAdIiqf6+GrHz77HgJfbmS5lEYoUkd+uDMddk80RYr1maMjytDdcy0Sv8usE5
+	a3uJqLJP+24vXVccEHXapEKdhX1RuMi5E5JxAp9xSwDU6Za4Zh8zRhjCMziYOv9MmD0nCNvTMr1gJ
+	T8ZjIzqf8u/3b5guWC9/NF2cUMHKitb+OyPUaKOVT1eWv0057SZQ8Tv0jXBajo1Ck/FL/UrkRYWr0
+	99yYE9zQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwFy-0000000AHGz-3xrD;
-	Tue, 22 Dec 2026 09:34:06 +0000
-Received: from out-60.mta0.migadu.com ([2001:41d0:1004:224b::3c] helo=mta0.migadu.com)
+	id 1xfwI7-0000000AHuQ-1Gzb;
+	Tue, 22 Dec 2026 09:36:19 +0000
+Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfwFL-0000000AGX3-3PeS
+	id 1xfwI5-0000000AHti-1tlm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 09:33:31 +0000
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=JaBZg0V3q6+LdPQyHsbcfQgVn5PJVW81FLuJuj7Bwao=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797932005; v=1; x=1798536805;
- b=Lxjlht/365y5xGZtJq1y1ADGkeaaxrmZdjZrPCE1NgpaGObDRc55Ef0pMyUiJuoPY79yfgr5
- Bw/9vpc9YJ1R0E4pdTm5tAspMk+jTdNUVMx239fRrclUDLwbJmXpV7kLYAtClz1TmAH9LMuI53B
- /ZnJ7X7XgxJ1+lA4fEz0xYxo=
-X-Envelope-To: linux-arm-kernel@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id 32ab027e1604a5cd;
-	Tue, 22 Dec 2026 09:33:25 +0000
-X-Mizu-Trace-ID: 32ab027e1604a5cd
-X-Migadu-Flow: FLOW_OUT
-From: Atish Patra <atish.patra@linux.dev>
-Date: Tue, 22 Dec 2026 01:33:03 -0800
-Subject: [PATCH 7/7] drivers/perf: riscv: Unify counter mask lookup and
- fixed-counter selection
+	Tue, 22 Dec 2026 09:36:18 +0000
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xfuZn-000000004zd-15pb;
+	Tue, 22 Dec 2026 09:36:05 +0000
+Date: Tue, 22 Dec 2026 09:36:02 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>, bui duc phuc <phucduc.bui@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ryan Walklin <ryan@testtoast.com>,
+	Andre Przywara <andre.przywara@arm.com>, linux-clk@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
+	linux-sound@vger.kernel.org
+Cc: stable@vger.kernel.org, Marcus Cooper <codekipper@gmail.com>,
+	Philippe Simons <simons.philippe@gmail.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>
+Subject: [PATCH v2 0/2] clk/ASoC: sunxi: fix H616 audio PLL and codec clock
+ rates
+Message-ID: <cover.1797902264.git.daniel@makrotopia.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-riscv-pmu-cdeleg-fixes-v1-7-180055bed085@meta.com>
-References: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
-In-Reply-To: <20261222-riscv-pmu-cdeleg-fixes-v1-0-180055bed085@meta.com>
-To: Atish Patra <atish.patra@linux.dev>, Anup Patel <anup@brainfault.org>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>
-Cc: linux-riscv@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Atish Patra <atishp@meta.com>, Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.13.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_013328_059714_36D30DA5 
-X-CRM114-Status: GOOD (  23.86  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261222_013617_514263_C4A221B0 
+X-CRM114-Status: GOOD (  17.01  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,206 +74,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-With counter delegation get_deleg_fixed_hw_idx() reads counterid_mask
-from config2 even for standard events while get_deleg_next_hpm_hw_idx()
-reads the vendor table. In addition to that, the vendor table maps cycles/
-instructions exclusively to CY/IR if config2=0, resulting in schedule
-failure.
+The H616 CCU reports the audio PLL at half its real frequency since its
+sigma-delta table was added, and the H616 codec support was tuned on
+top of that, so the two errors cancel for the analogue codec. Other
+users of the audio PLL run at the wrong rate: sun4i-spdif plays at
+twice the requested rate once the codec has moved the PLL to its
+sigma-delta setting, and an I2S driver for the Audio Hub that asks for
+24.576 MHz gets 49.152 MHz.
 
-Simplify the counter lookup functionality by unifying both programmable
-and fixed counter selection mechanism. This resolves all the issues
-in one path while removing the duplicate lookup and branching.
+Patch 1 corrects the CCU rates, patch 2 doubles the module clock the
+H616 codec requests. Either patch alone makes the codec play at the
+wrong speed, so the two must be applied and backported together. I
+suggest the series goes through the sunxi clk tree with an ack from
+Mark for patch 2; taking it through ASoC with an ack for patch 1 works
+just as well.
 
-Fixes: 2dbd6b3bded2 ("RISC-V: perf: Use config2/vendor table for event to counter mapping")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/r/sashiko-outbox-263282@kernel.org
-Link: https://lore.kernel.org/r/sashiko-outbox-263325@kernel.org
-Signed-off-by: Atish Patra <atish.patra@linux.dev>
----
- drivers/perf/riscv_pmu_sbi.c | 136 +++++++++++++------------------------------
- 1 file changed, 39 insertions(+), 97 deletions(-)
+Tool use: the root cause analysis, the patches and the text of the
+mails were produced with an AI coding assistant (Claude Code) during a
+longer session, which was asked to bring up HDMI audio on an H618 TV
+box, then to find out why the analogue codec played at half speed after
+the CCU correction, and to prepare this fix. It measured the PLL, the
+module clock and the DAC drain rate on the hardware with devmem and the
+AC_DAC_CNT counter, and checked them against the PLL formula of the
+H616 manual and against the vendor-derived H616 codec driver carried by
+Armbian, which requests twice the table rate. Pitch and channel order
+were checked by ear. The v2 split and texts were prepared the same way;
+the code is unchanged from v1, and the measurements in the notes of the
+patches are those of v1.
 
-diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-index ef07538381693..102064800a0f6 100644
---- a/drivers/perf/riscv_pmu_sbi.c
-+++ b/drivers/perf/riscv_pmu_sbi.c
-@@ -1676,89 +1676,26 @@ static int rvpmu_deleg_find_ctrs(void)
- 	return num_hw_ctr;
- }
- 
--/*
-- * The fixed counters count cycles/instret whatever the event code is. Thus, a
-- * fixed counter is used only if the counter list in the json (or config2)
-- * names nothing but counter 0 or counter 2. Otherwise, a programmable counter
-- * is picked if available.
-- */
--static int get_deleg_fixed_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
--{
--	bool guest_events = event->attr.config1 & RISCV_PMU_CONFIG1_GUEST_EVENTS;
--	int idx;
--
--	/* event_base is 0 on the delegation path; match via the original perf attrs. */
--	if (guest_events) {
--		if (event->attr.type != PERF_TYPE_HARDWARE)
--			return -EINVAL;
--		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
--			idx = 0; /* CY counter */
--		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
--			idx = 2; /* IR counter */
--		else
--			return -EINVAL;
--	} else if (event->attr.config2 & ~GENMASK_ULL(MAX_FIXED_HW_CTR_ID, 0)) {
--		return -EINVAL;
--	} else if (event->attr.config2 & RISCV_PMU_CYCLE_FIXED_CTR_MASK) {
--		idx = 0; /* CY counter */
--	} else if (event->attr.config2 & RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) {
--		idx = 2; /* IR counter */
--	} else {
--		return -EINVAL;
--	}
--
--	/* Take the fixed counter only if delegated and free, else fall back. */
--	if (!(cmask[0] & BIT(idx)) || test_bit(idx, cpuc->used_hw_ctrs))
--		return -EINVAL;
--
--	return idx;
--}
--
--static int get_deleg_next_hpm_hw_idx(struct cpu_hw_events *cpuc, struct perf_event *event)
-+static u32 get_deleg_counterid_mask(struct perf_event *event)
- {
--	u32 hw_ctr_mask = 0, temp_mask = 0;
--	u32 type = event->attr.type;
- 	u64 config = event->attr.config;
--	int ret;
-+	u32 mask = 0;
- 
--	/* Select only available hpmcounters */
--	hw_ctr_mask = cmask[0] & (~0x7) & ~(cpuc->used_hw_ctrs[0]);
--
--	switch (type) {
-+	switch (event->attr.type) {
- 	case PERF_TYPE_HARDWARE:
--		temp_mask = current_pmu_hw_event_map[config].counterid_mask;
-+		mask = current_pmu_hw_event_map[config].counterid_mask;
- 		break;
- 	case PERF_TYPE_HW_CACHE:
--		ret = cdeleg_pmu_event_find_cache(config, NULL, &temp_mask);
--		if (ret)
--			return ret;
-+		/* Validated at event init */
-+		cdeleg_pmu_event_find_cache(config, NULL, &mask);
- 		break;
- 	case PERF_TYPE_RAW:
--		/*
--		 * Mask off the counters that can't monitor this event (specified via json)
--		 * The counter mask for this event is set in config2 via the property
--		 * 'CounterIDMask' in the json file or manual configuration of config2. If the
--		 * config2 is not set, it is assumed all the available hpmcounters can monitor
--		 * this event.
--		 * Note: This assumption may fail for virtualization use case where they hypervisor
--		 * (e.g. KVM) virtualizes the counter. Any event to counter mapping provided by the
--		 * guest is meaningless from a hypervisor perspective. Thus, the hypervisor doesn't
--		 * set config2 when creating kernel counter and relies default host mapping.
--		 */
--		if (event->attr.config2)
--			temp_mask = event->attr.config2;
--		break;
--	default:
-+		/* KVM passes 0: guest counter masks mean nothing on the host */
-+		mask = event->attr.config2;
- 		break;
- 	}
- 
--	if (temp_mask)
--		hw_ctr_mask &= temp_mask;
--
--	if (!hw_ctr_mask)
--		return -EINVAL;
--
--	return __ffs(hw_ctr_mask);
-+	return mask;
- }
- 
- static void write_deleg_hpmevent(int counter_idx, uint64_t event_value, uint64_t filter_bits)
-@@ -1792,37 +1729,42 @@ static int rvpmu_deleg_ctr_get_idx(struct perf_event *event)
- 	struct cpu_hw_events *cpuc = this_cpu_ptr(rvpmu->hw_events);
- 	u64 priv_filter = get_deleg_priv_filter_bits(event);
- 	u32 avail = cmask[0] & ~cpuc->used_hw_ctrs[0];
-+	u32 ctr_mask = get_deleg_counterid_mask(event);
- 	int idx = -1;
- 
--	if (!is_sampling_event(event)) {
--		/*
--		 * In legacy mode, user space may read CY, TM and IR only
--		 * (scounteren is 0x7), so counting cycles and instructions
--		 * must use the fixed counters for rdpmc to work.
--		 */
--		if ((event->hw.flags & PERF_EVENT_FLAG_LEGACY) &&
--		    event->attr.type == PERF_TYPE_HARDWARE) {
--			if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
--				idx = 0; /* CY counter */
--			else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
--				idx = 2; /* IR counter */
--			if (idx >= 0) {
--				if (!(avail & BIT(idx)))
--					return -ENOENT;
--				goto found;
--			}
--		}
--
--		if (!priv_filter || riscv_isa_extension_available(NULL, SMCNTRPMF)) {
--			idx = get_deleg_fixed_hw_idx(cpuc, event);
--			if (idx == 0 || idx == 2)
--				goto found;
-+	/*
-+	 * In legacy mode, user space may read CY, TM and IR only
-+	 * (scounteren is 0x7), so counting cycles and instructions
-+	 * must use the fixed counters for rdpmc to work.
-+	 */
-+	if (!is_sampling_event(event) &&
-+	    (event->hw.flags & PERF_EVENT_FLAG_LEGACY) &&
-+	    event->attr.type == PERF_TYPE_HARDWARE) {
-+		if (event->attr.config == PERF_COUNT_HW_CPU_CYCLES)
-+			idx = 0; /* CY counter */
-+		else if (event->attr.config == PERF_COUNT_HW_INSTRUCTIONS)
-+			idx = 2; /* IR counter */
-+		if (idx >= 0) {
-+			if (!(avail & BIT(idx)))
-+				return -ENOENT;
-+			goto found;
- 		}
- 	}
- 
--	idx = get_deleg_next_hpm_hw_idx(cpuc, event);
--	if (idx <= MAX_FIXED_HW_CTR_ID)
-+	/*
-+	 * CY and IR ignore the event code, so a counting event uses one
-+	 * only when its mask names that counter alone.
-+	 */
-+	if (is_sampling_event(event) ||
-+	    (ctr_mask != RISCV_PMU_CYCLE_FIXED_CTR_MASK &&
-+	     ctr_mask != RISCV_PMU_INSTRUCTION_FIXED_CTR_MASK) ||
-+	    (priv_filter && !riscv_isa_extension_available(NULL, SMCNTRPMF)))
-+		avail &= ~GENMASK(MAX_FIXED_HW_CTR_ID, 0);
-+	if (ctr_mask)
-+		avail &= ctr_mask;
-+	if (!avail)
- 		return -ENOENT;
-+	idx = __ffs(avail);
- 
- found:
- 	set_bit(idx, cpuc->used_hw_ctrs);
+Changes since v1:
+- Split into a clk patch and an ASoC patch, as requested by Jernej
+  Skrabec.
 
+Link to v1:
+https://lore.kernel.org/all/cover.1795815223.git.daniel@makrotopia.org/
+
+Daniel Golle (2):
+  clk: sunxi-ng: h616: Fix the audio PLL sigma-delta rates
+  ASoC: sunxi: sun4i-codec: Double the H616 module clock rate
+
+ drivers/clk/sunxi-ng/ccu-sun50i-h616.c | 4 ++--
+ sound/soc/sunxi/sun4i-codec.c          | 8 ++++++++
+ 2 files changed, 10 insertions(+), 2 deletions(-)
+
+
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
 -- 
-2.53.1-Meta
-
+2.56.1
 
