@@ -2,107 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBED1606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 12:30:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52B7F60A2622
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 12:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QPBRmmsn;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rPWxGrEk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FQ8tTUaL;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bQSMhRI9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=; b=QPBRmmsn/wHjkS
-	8JJPrIK8fA5JOhouviClpWTrDf4lxSS3JCyosl21cmmjHM7YDWgsO/K0Bw6Z9GoI5GxiJm+A0XoS2
-	w9fsZcg4O8dD8LyT1YAMoGIRGHb8JlHAYF+HE3uz8HLuT+lBQQY7/si3eentp7HHMbrAoD4PQHUvn
-	r05/s+FMwANsb44mey4bTfdwJvA/vWEtTVA7FD94KeHy54gMLSF9SGhuFiVDsmkEEF+BsJYpakIzd
-	oC+LZMU9HU27QdZ5+j+AXQNvvpsroAROGEcybwkLo3POml7z5c2Z9GLB4UNxQ+uKNeltPGN1778Kv
-	2+EyUc1+/L8dH9n1yIsg==;
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=g3l5HPFAhlS6ldq/Og8NkGvVSy06/UATJd8X6XDhD58=; b=FQ8tTUaLOIL94rDMQfaXL39ULS
+	2XxefYtM55w2R5GDIe9Tn3FjVc1H/hSvukKqooUFCLyUe/OTiIOrSDEdfY4QYnvYNvjBws0qZqkzc
+	OCXsC/hJGy16CUviynFKsQbWP8MxdXUXmExQXkJgK6TVTmjZNixNgxspU0cClDfnOd6znnuqhpKMA
+	44NMXwBnqxyfeIVEzk/ERqVJcNEucM7dWskSu7OA4/HmBDgaRlFEyX+DDlozDEDJt2afLkD6C45SH
+	a3NdF8qzd/AZIPo+WCxqCJw+3ErT4d92bK74bnKSY7Bmqw58cWMJOLQLrVZX+4kHFu+g7uFO55Civ
+	3RtUk7rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfz0b-0000000AcpM-1vBl;
-	Tue, 22 Dec 2026 12:30:25 +0000
-Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
+	id 1xfz3s-0000000AdGo-0QD4;
+	Tue, 22 Dec 2026 12:33:48 +0000
+Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfz0Z-0000000Acow-2ojJ
+	id 1xfz3p-0000000AdDr-0aiO
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 12:30:24 +0000
-Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c59da68672dso121649466b.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 04:30:23 -0800 (PST)
+	Tue, 22 Dec 2026 12:33:46 +0000
+Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4f06b3122d6so399017f8f.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 04:33:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797942622; x=1798547422; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
-        b=rPWxGrEktWV0q/NwBIKmr0suMbi5OdpZURMNgRfVyKc0WDo7uN5qYjDn10/QRIThDp
-         a7H0Zf/Y2s4O4Uv5p1NpGjfkhVMR0V5MJLOlLtkPictNqFOOcPPDJkfq7BHzTiFIOCpI
-         aeAv5oIkHLFG+cWFpGaZPABAg+t4f+T657QwD/1BAjIPPAgfRF6k5wulXxpdIcKSbtid
-         13rsrRFCdmNXDoD8+74rdhZlHTGQBnPz0O/PccW1wz7Bhrzz8CEnP/R23LRcODtYqu/p
-         VazPcXPi4b0uZOAGGts0xjtPT0youTRdn06NxoxgR2utUcbEyGUQsQwBy+v3ti+Bp4B/
-         gUDA==
+        d=gmail.com; s=20260707; t=1797942823; x=1798547623; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=g3l5HPFAhlS6ldq/Og8NkGvVSy06/UATJd8X6XDhD58=;
+        b=bQSMhRI9YlaI708+FHN1Baj8hG23GNlHrRzpBZqYi4oe0tKwkcgd/7Tm1tD5JAwLHs
+         SbZw9yg7JOAHu49xUrtY4+9vukzGWth9iXUcQmHFaEglQj9EofwCifHIeCDb/wTXmWy4
+         exrK5BTKNwiPj8R3yoeJjW23LoTyeuso01ZWMr5ArMX0DDnJLMEJu0HLj5XGduWChpsB
+         XJmKeP1Oi1dIn1bA1G7iJTIrhs+xvJInVnxgVx7jbUMGFyXs82y95IU0DxBS3qSeMwXd
+         NoKXsvAQoVup321QM/nSe7kAfD9dY3/19pudxchaKggl1IVioOnGSB0JAcJFQI5Y7iFv
+         Z7Ig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797942622; x=1798547422;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0vBFdPOlf6nem1BAz/C8ssLJJXgtz5FjyhnVi9MJ7JA=;
-        b=jjOiYBPaHcvgfcsTMu1xkm7zk151HQOG0ca55UbYpi5tdWmgOxLcwIGVVBDjqwiIur
-         +W40Ahm5qDJEz1ws3XOYwZ5NC3i7lGbeQWAw7vlt62rRREl+PCyKQUAEysqbEWELWxPE
-         tOx5BfOlWgHfziMlyRMe5U0bGeJRuTPEu927OLjTunbeix+2pWFu27ipTAGIPQCT5ecI
-         0/GoJnjInwzGb9tqPVxUJRDWi81nv/9LXJAMS3cmRUqZeywkOhKO/neXXv3vTrd4u5wZ
-         Xc/cERWpxM3rxDiR3AJIgNBbE9eF4bc21ZOYHb2B/TaWwO6fPgZD2OkMRGXGcJMYgb+c
-         dtGg==
-X-Forwarded-Encrypted: i=1; AL+hErHMiifrgLJAyuCJDKRefS+w96tvm5AFlx/HhbW6ywoUe4xW39Bn4gGoZHLv96zY2ALfo1RuhHz09SlSB5gxZQP5@lists.infradead.org
-X-Gm-Message-State: AB4q+uEeSk31d6q17PxTTLrgBw+rZnqccOAzDLBhItfWfI3AZSEczjTF
-	Zdc4odSTC90M0qIEe0BQAM5dgn9yXurGgIQ6oxahBLySFAXoWcngsP+e
-X-Gm-Gg: AZFdTZeEs7Jh0/1a3FyGBc6LIR4wpMj54EFZCrJEUPHhxJxLbcXEujcjTF5Ny7BNYpQ
-	PIJNP/hX5sPCEYpq9IKxum558zaFr0611sVYWw4LE/iGdHkWqk0S7Y31/uhBPo/xe1LkqC/dr90
-	iTXhDiZSMU19r2TfSM2mEZBOx+xZPg4xKKWsizQYEgYP3bP1iHCmcX5xCvQQPMDZysy9yOwkM41
-	XCGn4ek1vRV2GvJI7/fergxQqM4DyT3MLMFVA/fu4XfreIvuT1qjb/Z04QFnF8g2kxFcshP/ma+
-	XHFIUAi7KS8XNscoAf6/y/FSXdLKci3D36UlAiwFOw1vmTZW/1gK2fx4YiinYD8bxD92TTXtcN3
-	UA6cgPTtGQurf3z2KdO6BsFfXmtohizyK8vT292X9fPcfMBKVfoiH+NbglWLpXmsB2eE/eQD5ol
-	MmcuGdxO17jQg/KbsmVNOwDGEZrUfVpOaAd8hIOFBgVFOXXs1aVZDTNzi+PeQ4m5768A678dJes
-	0jfN9ePId5JxWXo31Dcw+KD1pdSEOLVAo7zPr85kd6lJyb4r4Y6TyIO/iLKaabf9eDzzMCMUy9k
-	ZZnPo2Lxg5fMDUyKvpy/2IV0k6GESq1g0Pa7Cf4LIu8zIAQgpYCk4fLrREGmcg==
-X-Received: by 2002:a17:907:94d5:b0:c33:923b:ad51 with SMTP id a640c23a62f3a-c59ea934c87mr119638166b.45.1797942621596;
-        Tue, 22 Dec 2026 04:30:21 -0800 (PST)
-Received: from dev.Default ([2a0c:5a86:4d07:5000:3c0f:a5ff:fe86:2946])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a65ca89sm242218466b.68.2026.12.22.04.30.18
+        d=1e100.net; s=20260707; t=1797942823; x=1798547623;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=g3l5HPFAhlS6ldq/Og8NkGvVSy06/UATJd8X6XDhD58=;
+        b=aCpaNZ6QyMqAzw/QNE0CGAUrzyhiutb4531CIzKZu2fufyYXJR520jO78jtjsw0uXI
+         pmIhdhg3gYZlI+DpjvQNSASQ4CZRgozry44UwsX/ZHuZAe5UK9lp3Q8YlgRU2ylGBcCn
+         3CWp+UShF8sKWi3jdZgn3dqLJb380ezxKlnHZKYhtQ0QUZc0ZT7AVFodeFrCiRgE1MUi
+         OWMYK2QRr7UwoGxMPlFC334kuWAFqI+tGAFU+YVDroSAJn9GxtU8+VyVVNAHVlM++p6d
+         0qZ1GFuEAA8173WhxSMEhKBygRdxKpeI9OVEp4COH1Oao6ZpKmGIxZraH1QYYGZOzbin
+         Kz4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGFO07WweAjoI76UQn3nBlGMVyQmm8LIuQq7tt7vowtmFYCOR5Af4CS2IS+XOuULCsjltZwtJ/T0XohZbhKww/A@lists.infradead.org
+X-Gm-Message-State: AB4q+uHAgqHX9Aa0zFc7YZEAB8KSinLzCDHtuoadxiW9dQ3Ubmkt2Z50
+	s1LrhBwApLCRnyLXYl8YzGLJlGfK4V+IaPwK9QJ/lPUVZm/4b9Jg/wRs
+X-Gm-Gg: AZFdTZfHZPcNm2+A2JqCmITm2vJVH1R431OeiSXrw6lMCiM5NNNBTidUlqWhyUx/nxv
+	O5Rd+o7SJKqMFvwjLQ6O7dP0E9tWpNa2JlcQ2JW2uMjQCk+7nbaKKRLE2IhTjj7Y4E96dWfc3s7
+	dICdnvpNGx7+etpFJBo/S6cJjtBpbysGiyfazOAYNIP6jR5WWQNBj00Wz1FHP2+m45mML/KL7vw
+	6f79Ia+GsHNleAnpif++w+Rajue0ex1haJLFmvkDqfIO1LviFIVD/ZwK4Bg9fWzqMf7gN1JU6RQ
+	giAkb735OKt/d4e+XP60Q6tEA5dq2yfqmjLDv3uVpUBmtnV0grmtVEneibovs6kJzIgLteCVlo3
+	UuRtEjOM59YBAyW9vTyMLruSHktib5bYm/WKJD7+8+BgDY5PT9xZwC6ZO54HLh8CS4rlWUGfZKY
+	+JD53x56nNySgOgIjf3D8MZTFSio6ii4z+2AZ7h/bGNINEIXqvx+fU3fHSu1kbOLG5LQBbDFRcZ
+	KMDESp12jioxhGhz0CGfZGyGlG7JQar9U98rnn6f4LeQP9GOxPJUwoEnREn7mV2oHOlUkzqtWoM
+	x4ZJ0B6TQEIs5YGhRaNiIObKjmc+clP1AlN9LcnmIoJssdztsTCSx8QFHpVddyYlb5Ugh3DsfjU
+	QfjACuDcytO4c1W4rUkv5
+X-Received: by 2002:a05:600d:650f:10b0:4bd:46dd:e66e with SMTP id 5b1f17b1804b1-4bdcf85c5f1mr23763785e9.1.1797942822718;
+        Tue, 22 Dec 2026 04:33:42 -0800 (PST)
+Received: from debian.tailb81abf.ts.net ([213.152.28.84])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa786d8b7sm18859168f8f.12.2026.12.22.04.33.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 04:30:20 -0800 (PST)
-From: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Cc: andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	han.junyang@zte.com.cn,
-	stefandoesinger@gmail.com,
-	nbd@nbd.name,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-wireless@vger.kernel.org,
+        Tue, 22 Dec 2026 04:33:42 -0800 (PST)
+From: Midgy BALON <midgy971@gmail.com>
+To: linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH net-next 0/5] net: ethernet: zte: zx279128s: offload flows to and from WLAN interfaces
-Date: Tue, 22 Dec 2026 13:30:18 +0100
-Message-Id: <20261222123018.594250-1-isasmendi.agus@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <20261215074111.741074-1-ghahramani.navid@gmail.com>
-References: <20261111144426.1321237-1-isasmendi.agus@gmail.com> <20261215074111.741074-1-ghahramani.navid@gmail.com>
+	linux-rockchip@lists.infradead.org
+Cc: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Oded Gabbay <ogabbay@kernel.org>,
+	Joerg Roedel <joro@8bytes.org>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Simon Xue <xxm@rock-chips.com>,
+	Jiaxing Hu <gahing@gahingwoo.com>,
+	Sidong Yang <sidong.yang@furiosa.ai>,
+	Midgy BALON <midgy971@gmail.com>
+Subject: [PATCH v12 00/09] RK3568 NPU support for the rocket accelerator
+Date: Tue, 22 Dec 2026 13:33:32 +0100
+Message-Id: <20261222123341.89205-1-midgy971@gmail.com>
+X-Mailer: git-send-email 2.39.5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_043023_745909_29157208 
-X-CRM114-Status: GOOD (  32.85  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261222_043345_198956_251DDC9A 
+X-CRM114-Status: GOOD (  15.86  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,92 +108,92 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Navid,
+v12 of the RK3568 NPU support for the mainline rocket accelerator.
 
-Thanks a lot for the review, the tests and the fix.
+This series contains ONLY driver code (drivers/accel/rocket +
+drivers/iommu); drivers do not depend on DTS. The dt-bindings and DTS
+changes are split into a separate DT series ("[PATCH v12 00/05]
+RK3568 NPU device tree support"), which this series does not depend
+on: the driver matches rockchip,rk3568-rknn-core from its own OF
+match table and simply does not probe until the DT nodes land.
 
-On Tue, Dec 15, 2026 at 07:41, Navid Ghahremani wrote:
-> With the AP as a port of br-lan the stations send to br-lan's address,
-> which is in the table, and your patches work as they are. I guess that
-> is how you tested.
+Changes since v11 (sashiko review of v11, 2026-12-21):
 
-Yes, I tested with the AP in br-lan.  I'll fold your fix into patch 4
-with your Co-developed-by and Signed-off-by.
+- 03/09 now wires pc_data_amount_scale into the command-stream
+  accounting together with the new rk3568 compatible, so the scale is
+  always set before the compatible can be matched (bisectability);
+  06/09 keeps only the RK3588 scale value.
+- 04/09: rocket_device.c now includes <drm/drm_managed.h> itself and
+  allocates the core array with drmm_kzalloc() (moved up from 07/09),
+  so the drmm_mutex_init() calls introduced here are properly declared.
+- 04/09: the hardirq handler does no MMIO while the core is off or
+  resetting (a pending interrupt can fire from idle while the core is
+  runtime-suspended; reading INTERRUPT_RAW_STATUS then aborts).  It
+  returns IRQ_NONE when reset.pending or !pm_runtime_active(), and
+  otherwise only reads INTERRUPT_RAW_STATUS; the INTERRUPT_MASK write
+  lives in the threaded handler's job_lock section.  Found by on-board
+  testing: without the pm_runtime_active() guard the first inference
+  after autosuspend panicked with a synchronous external abort in
+  rocket_job_irq_handler.
+- 05/09: per-core vm_lock is now actually initialized
+  (mutex_init() loop in rocket_device_init()); the array is zeroed by
+  drmm_kzalloc() but a zeroed mutex is not an initialized one.
+- 07/09 no longer touches rocket_device.c.
+- 08/09: commit message corrected per Jiaxing Hu (2026-12-22):
+  drm_gem_lock_reservations() returns -EINTR (not -ERESTARTSYS) on a
+  pending signal, and the replay comes from drmIoctl() in libdrm, not
+  the syscall layer. Code unchanged.
 
-> Towards the client it saves nothing I can measure: delivering from the
-> ring to the AP seems to cost about what the software flowtable costs
+checkpatch: the whole series was run through scripts/checkpatch.pl
+and scripts/checkpatch.pl --strict with 0 errors / 0 warnings (the
+remaining "Unknown commit id" notes on Fixes: tags refer to commits
+not in every tree and are ignorable).
 
-My numbers were against the CPU path without a flowtable, I'll add the
-software flowtable to the comparison.  In that direction the CPU still
-does the whole WiFi transmit, and it runs in the NAPI poll of the ring,
-so I would expect it all on the CPU that takes the ring interrupt.  That
-may be the load you see on CPU0, but I have not measured it.
+Same base as v11 (v7.4-rc4; also applies cleanly on v7.4 final).
 
-> in hw mode TCP from the client had 25 retransmissions in 15 s with one
-> stream and 100 with four, against none in sw mode.
+Verified on a Radxa ROCK 3B (RK3568, 8 GiB) with this exact series:
+conv2d-cal int8 maxdiff=1 (computes),
+MobileNetV1 int8 top1 match, 20x open/close of /dev/accel/accel0
+after submits: 0 WARNING/BUG, no job timeouts, no BUS_ERROR.
 
-I have not measured retransmissions yet, I'll look at it on my side.  If
-you run it again, does tx_busy in wlan_state go up?  That counts frames
-dropped because the ring was full.  It was 0 in my runs.
+Tooling disclosure: drafted with AI assistance (Mistral Vibe), then
+reviewed, modified and verified by the author on a ROCK 3B board; the
+submit-error patch and the PC_DATA_AMOUNT / clock / IOMMU-compatible
+changes are Jiaxing Hu's own work (Armbian build PR #11860).
 
-> I think the reference has to be taken inside the RCU section, and
-> netdev_hold() with a tracker would be nicer than dev_hold().
+Jiaxing Hu (1):
+  accel: rocket: Return the error when a job of a submit fails
 
-You are right, I'll do both.  I'll also refuse an interface that is
-already being unregistered, or it could be bound after the notifier has
-run.
+Midgy BALON (8):
+  accel: rocket: Introduce per-SoC rocket_soc_data
+  accel: rocket: Derive DMA width and core count from match data
+  accel: rocket: Add RK3568 SoC support
+  accel: rocket: Reset the NPU before detaching the IOMMU on timeout
+  accel: rocket: Keep the IOMMU domain attached across jobs
+  accel: rocket: Count the RK3568 command stream in single entries
+  accel: rocket: Keep GEM buffer pages below 4 GiB on 32-bit NPU SoCs
+  iommu: rockchip: Keep RK3568 NPU IOMMU page tables below 4 GiB
 
-> Maybe the WLAN part should get its own Kconfig symbol that depends on
-> CFG80211 and NETFILTER_INGRESS, with stubs when it is off.
+ drivers/accel/rocket/rocket_core.c   |  68 ++++++++++++++++-
+ drivers/accel/rocket/rocket_core.h   |  26 +++++++
+ drivers/accel/rocket/rocket_device.c |  33 ++++++---
+ drivers/accel/rocket/rocket_device.h |   5 +-
+ drivers/accel/rocket/rocket_drv.c    |  73 ++++++++++++++++--
+ drivers/accel/rocket/rocket_drv.h    |   6 ++
+ drivers/accel/rocket/rocket_gem.c    | 139 +++++++++++++++++++++++++++--------
+ drivers/accel/rocket/rocket_job.c    | 106 ++++++++++++++++++++------
+ drivers/iommu/rockchip-iommu.c       |  34 +++++++++
+ 9 files changed, 415 insertions(+), 75 deletions(-)
 
-Agreed, I'll do that.
+-- 
+2.39.5
 
-> The marker in skb->cb[40].
-
-Agreed, I'll look for a way to do it without bytes in the cb.  My first
-idea is to deliver those frames with netif_receive_skb_core() from the
-poll, with a per-CPU flag that the hook checks.  I have not tried it
-yet.
-
-> It only checks that 20 bytes are there, not that ihl is at least 5 and
-> that the whole header is inside the frame.
-
-Will fix.
-
-> Is there a bit in the descriptor that says which layout it is?
-
-Not that I know of.  In my test about 100000 injected frames came back
-and all of them parsed.  I'll count the two offsets separately, and if 2
-never shows up I'll drop it and the guessing with it.
-
-> Two small ones in zx_eth_rx().
-
-Will fix both, the constant and the dma_rmb().
-
-> a small hash table would do later.
-
-OK, I'll leave that for later.
-
-> did you ever see a tagged frame go through the ring?
-
-No, I have not tested VLANs on the WiFi side.  The hook needs one more
-check there: the stack removes the tag before the ingress hook runs, so
-a tagged frame with the same addresses and ports as an offloaded flow
-would be injected without its tag.  I'll make the hook skip frames with
-a tag.
-
-> When you have a version on top of the new series I will test it again
-> on my unit.
-
-Thanks, I'll rebase it when your series is out.
-
-Agustin
 
