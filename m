@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 222D9606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A27D8606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:08:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UUhXjmDH;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoGmITt9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xv2zlRJx;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QV5a5M3M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=; b=UUhXjmDHpBAlJr38HEZlHsfav7
-	B2C0mkzprftT2L8qANpq1upBFAg60hjlJAFsxQG+frOHDY64wMyqnPJTMd/FFQoaEVmqbcxVJgKVb
-	cJHPrvzAoqjINPB/VmIaQEIJv+75Dk9PAjjgiTT7YMuN0VLXX9ezef+K55KjpZibjQQpvE6MoQLrw
-	I/Bdek2UxorhtJXUTCK/46EnNy/6TungAV/ZG/uFW/R7xhx4M7WoyN1BlFPlvl+m9TfYL8VHHat61
-	k6D0qkhVp35cGK/hq+HW8LWGeoRxbDF/V4RoiQK50Pdk9ptpOhzWpgt9kcmsvfTo4R1iCDFfG2Y7E
-	ao7qcHuQ==;
+	bh=R41EKXuZCovcZwSiN50V/v2kWPd6aJPWhpK4Y3MO2xI=; b=xv2zlRJxWLna1YIggLhubeCKKt
+	szv/gyIoqhgqoPsn+dTyVwD2Io3WPi/RgO4CrAl3oYn0R5VRBuxtLcQIXwm7tK87NBNqH+NfxOBKF
+	ItuFSCRUkskD9RGugKTeu1g87mBczmHQjs4mscEhZPc/rW2Deg1t251A8z522JN3s/HlwufG/8AdA
+	qDSzGzefAyCwbi4Xann6TAVGIirQCrgo2XCjVMKy33yMANxlbqGZMep1dsuzgi+Qq8tU/9oDJ/ign
+	yXjPEwV5iUspwd/1SpDN9+d1XFqAZzBeCqAv0sQGTVY2C5d/ZtdSOgFsCCSEC6gZb4MX8YWg+tdjr
+	/a9TI/Iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvrN-0000000ACWS-44lU;
-	Tue, 22 Dec 2026 09:08:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfvrO-0000000ACWy-1YWF;
+	Tue, 22 Dec 2026 09:08:42 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvqe-0000000ABuA-22rI;
+	id 1xfvqe-0000000ABuB-3hee;
 	Tue, 22 Dec 2026 09:08:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3F1E0451FE;
+	by tor.source.kernel.org (Postfix) with ESMTP id 55AD761CD0;
 	Tue, 22 Dec 2026 09:07:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797930476;
-	b=ucdAJ5IXVxR7g3ueWTZhc3l1jFRgxYcDe1IqBlZXC+sEMcBgL3ZX2CwrtZAtk3lLWHSH
-	 2vxOOQM4QcaMRJ2LCetgi/MoK+Ye2asUrEQASp3BaabIenfQHCCS+x7Uv6V00Ie7lkz9l
-	 ETQpVHHLXZpP7TjfT4mV2zQHwLlevMQMdDdtd+qGAly6k4qUhLSRngjt5j0um1f424Dx/
-	 ECYP0TXFC8zLISbxP4WxM0q6A7iB4JGNaPwYfIl7pVMhORdgygt3lt/wGpmEv7YzyHs8H
-	 0Td+cV7ooP6Ja+X1CduGQxANAKDDdur2gtG2mrxcyFewizQBs+3RY6a8rk0S7vISU+Q==
+	b=jqewWxPshPqrGVguR0c3m0o5M22ARTJYFNwYBPtS9RTGFtmFRu5pu4f8JcbSrR9sxPYz
+	 nqcZKFAoJY6TthZdmLLH97MovkP6z0uDxFF0zX20sprRMZ+UmrkwcE6I3azNC98YOqP0+
+	 jaidXgDJN4YWAfiVZPHm7ho7tbhE01910uY4xQ2uazuIauZwiBt3BNEMLx2J3SqJGWIO+
+	 31pnau5/KexeXhf391uBq/oXkcPr+Zi2yJoFJpgthIKEo+nbrLWlysbMGau7+O+e+5ksJ
+	 +CfjnhIASaR+VqKd+6PiMtO6+HOzyAJn7ph96jrAKItBLRtwh4Vad4zFhgkzDU7643w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797930476;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
-	b=mveUH1Nognc6Gp7baAndjGIOy+rzDztbT+Zkhd4oF9PtFv3i5VsJu2J6IT5S8CxJ4Oer
-	 vGvSZUJLBhwEi9LxmL9QUhb1vmh/8XpN66xmkrgIhhUB1K0rTLrjQCrEf97xOERBkTZxk
-	 K7TVGqlW5TrZ1KFp7JXklGvEAj1IuXTdDs0Gbu3dC8deX8aD3TMnZgSJUf6vHI6PzZLl9
-	 T7iP7WdxV+kfJgPCJ2hy4hTLdp86WoGXDw7MkZ26CY7BRsT2sQWOhqEn38kuMCQacmInt
-	 bYc64q7nGYhT6TT7R8O5bTtkESXcSIsxfXwFTW2LW+723N8KHgxH8TdAlu5DXvHbYgg==
+	bh=R41EKXuZCovcZwSiN50V/v2kWPd6aJPWhpK4Y3MO2xI=;
+	b=hkVRHQHA84FzEPogUhszEqpfPesW1urGiUGutDJVlWaNqkYCKYBaoWpnMuopC3ue+1RK
+	 lppVWVJq3l9MLkYummPQoi1uDu+piL63LD5sTA5s+Ko7+/qcqSyP/r706+PL7THNFciz7
+	 CIJnsObxhwKR0je+80pTWt1Qwtz7D4sBgjVgeRXn2SSzIEQ3nFm+VRttnVuNW/3mA+zKi
+	 BxdLR9id0c0fOSL3B/b2xz0ZZto4S1TVVGX+rQjWYlEgbnhx/FTmR/IaAyVl1KTqKb68G
+	 JGiMQFwkIBW1xZ5OUwW6K4QzKhSDUlwlo7qIRv9iCeRC59SLgfMiElswKUOnRVcmBdg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7ECA51F000E8;
+	by smtp.kernel.org (Postfix) with ESMTPS id 455171F000E7;
 	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797930476;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
+	bh=R41EKXuZCovcZwSiN50V/v2kWPd6aJPWhpK4Y3MO2xI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QoGmITt9FPLrtjPJIhfCmoue24NPXYsmzw9Razz9lirK4A0xq6LRxRBmUWzjeQmtY
-	 RgRrAYOhJyuyqypnPoFh1nxk+Gjy5WxciL/zvoPFjD46kH9oLp+Ok3dPY5C/aOr+8G
-	 9iFW1mXWZAMdFrp0qojl49j2XFM7uh+pN5X8R/A6QCZL5MMsEoZzYEbH8w2DYcZVVH
-	 fn1nkYfgslxnjVHUCNJIdWijDiDazAv6gTDW4S7WcDTZjaJd2KUpSgG4B06ZjuRjsX
-	 2Rq+MNqL7pyOXcrpelvutOk2FJuLA8conLk1bDsJLep0LkkuT7RQpGITa1MdB7rhy2
-	 BqamAjGT6qRMQ==
+	b=QV5a5M3MwdVAgQ8vXsxskQwZswMZwPkFgM7cmBgy2AQX/SsxfGbcje82mM6KwE2B3
+	 bkmaSq+pzk8zJ8LGB8yuf12C+6cN4gxgfEeLDZvJa80atPdUmNy/h7zbuZpdy7Ycdy
+	 SWL4hulLrt0qGSiLYqqU7kDOpSAMOTW1xQ5qoPxmnRLvgeR3upE3wNhZIbhiJEhOto
+	 M08ZSl3+C1tishTkMR0CP575OcqNdhUX//4X8WhoOfnM4QWkYEGtO/dpibwgvhuGxk
+	 uN/z15Z4EqkB9mXpTIsOEBnbkkjrqhiZh5W5OMN+o7RgLPmnZ+bGNXgah89dUsOig0
+	 pMcGHRg91oE1A==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06D13566ED;
-	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id C2FD5566E9;
+	Tue, 22 Dec 2026 09:07:54 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:07:56 +0000
-Subject: [PATCH v2 4/4] clk: meson: s4: Add SC2 peripheral controller data
+Date: Tue, 22 Dec 2026 09:07:55 +0000
+Subject: [PATCH v2 3/4] clk: meson: s4: Add SC2 PLL controller data
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-sc2-clk-v2-4-028b71d9e1a6@gmail.com>
+Message-Id: <20261222-sc2-clk-v2-3-028b71d9e1a6@gmail.com>
 References: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
 In-Reply-To: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -93,11 +93,11 @@ Cc: Kevin Hilman <khilman@baylibre.com>,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930473; l=3718;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930473; l=6484;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=dNb/G9/+7d16Ldo3xiDbLO8doZ22+rj5Hb1PQDPIaP4=;
- b=sjmW7mrv2zSdvAhYx1SaQjh/mX5VMxBE/tQmRLq10joV9Lo9BquStqbziYVFvmYh/nR/5g1bU
- 3x90iUkM72cDL6L1q0sRTYiIhcx7didDBHGph6lCvd4URD8+yQYDP3L
+ bh=JvMWFWewrQIMHcDkw60+XMoII/L0cK7FAN/nVUxpMHg=;
+ b=gaO4ZKJfFH6oJrW43UpDkrOvzKvxTi3EPVR6FolN8yg/YS9EIyHE0UyI3Mre1s05/9HxX8IqQ
+ 86lqkCq/M55AeMNoACOjf3S1N2RZMYgRrs5k+oVWmISBuKxSwRjdges
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
@@ -125,88 +125,200 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mayank Raut <msingh2127@gmail.com>
 
-SC2 lacks the demodulator control register (0x200), which on S4 also
-drives the external ADC clock. Keep the demodulator gate and both clock
-paths on S4 only, leave their IDs empty on SC2 and share the remaining
-definitions. This includes the HDCP22 gate and the HDCP22 ESM and SKP
-clocks, which SC2 has at the same registers as S4.
-
-Only expose the common subset for initial SC2 support. SC2-specific
-peripherals can be added separately as their consumers are enabled.
+The HiFi PLL uses a binary fractional base of 2^17 on SC2 rather than
+the decimal base of 100000 on S4. Give each provider its own DCO and
+output divider so the divider points at the correct parent. Share the
+other implemented PLLs. Leave the SC2 PCIe PLL for a separate change.
 
 Link: https://lore.kernel.org/r/e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com
-Link: https://lore.kernel.org/r/25249fa0-cb0c-4102-be2c-9e37f225ef1b@amlogic.com
 Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
- drivers/clk/meson/s4-peripherals.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+ drivers/clk/meson/s4-pll.c | 129 ++++++++++++++++++++++-----------------------
+ 1 file changed, 64 insertions(+), 65 deletions(-)
 
-diff --git a/drivers/clk/meson/s4-peripherals.c b/drivers/clk/meson/s4-peripherals.c
-index 0d275628e78f..5742b8fec18a 100644
---- a/drivers/clk/meson/s4-peripherals.c
-+++ b/drivers/clk/meson/s4-peripherals.c
-@@ -2999,8 +2999,8 @@ static S4_PCLK(s4_pwm_ef,	CLKCTRL_SYS_CLK_EN0_REG3,  9, CLK_IGNORE_UNUSED);
- static S4_PCLK(s4_pwm_gh,	CLKCTRL_SYS_CLK_EN0_REG3, 10, CLK_IGNORE_UNUSED);
- static S4_PCLK(s4_pwm_ij,	CLKCTRL_SYS_CLK_EN0_REG3, 11, CLK_IGNORE_UNUSED);
- 
--/* Array of all clocks provided by this provider */
--static struct clk_hw *s4_peripherals_hw_clks[] = {
-+/* Clocks shared by S4 and SC2 */
-+static struct clk_hw *s4_peripherals_hw_clks[CLKID_ADC_EXTCLK_IN + 1] = {
- 	[CLKID_RTC_32K_CLKIN]		= &s4_rtc_32k_by_oscin_clkin.hw,
- 	[CLKID_RTC_32K_DIV]		= &s4_rtc_32k_by_oscin_div.hw,
- 	[CLKID_RTC_32K_SEL]		= &s4_rtc_32k_by_oscin_sel.hw,
-@@ -3211,7 +3211,6 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- 	[CLKID_RSA]			= &s4_rsa.hw,
- 	[CLKID_CPU_DEBUG]		= &s4_cpu_debug.hw,
- 	[CLKID_VPU_INTR]		= &s4_vpu_intr.hw,
--	[CLKID_DEMOD]			= &s4_demod.hw,
- 	[CLKID_SAR_ADC]			= &s4_sar_adc.hw,
- 	[CLKID_GIC]			= &s4_gic.hw,
- 	[CLKID_PWM_AB]			= &s4_pwm_ab.hw,
-@@ -3230,6 +3229,10 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- 	[CLKID_CDAC_SEL]		= &s4_cdac_sel.hw,
- 	[CLKID_CDAC_DIV]		= &s4_cdac_div.hw,
- 	[CLKID_CDAC]			= &s4_cdac.hw,
-+};
-+
-+static struct clk_hw *s4_peripherals_soc_clks[ARRAY_SIZE(s4_peripherals_hw_clks)] = {
-+	[CLKID_DEMOD]			= &s4_demod.hw,
- 	[CLKID_DEMOD_CORE_SEL]		= &s4_demod_core_sel.hw,
- 	[CLKID_DEMOD_CORE_DIV]		= &s4_demod_core_div.hw,
- 	[CLKID_DEMOD_CORE]		= &s4_demod_core.hw,
-@@ -3239,6 +3242,14 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
+diff --git a/drivers/clk/meson/s4-pll.c b/drivers/clk/meson/s4-pll.c
+index 56ce6f566e53..69381ecc6812 100644
+--- a/drivers/clk/meson/s4-pll.c
++++ b/drivers/clk/meson/s4-pll.c
+@@ -361,71 +361,47 @@ static const struct reg_sequence s4_hifi_pll_init_regs[] = {
+ 	{ .reg = ANACTRL_HIFIPLL_CTRL6,	.def = 0x56540000 }
  };
  
- static const struct meson_clkc_data s4_peripherals_clkc_data = {
-+	.hw_clks = {
-+		.hws = s4_peripherals_hw_clks,
-+		.num = ARRAY_SIZE(s4_peripherals_hw_clks),
-+		.soc_hws = s4_peripherals_soc_clks,
-+	},
++#define HIFI_PLL_DATA(_frac_max) {					\
++	.en = { ANACTRL_HIFIPLL_CTRL0, 28, 1 },				\
++	.m = { ANACTRL_HIFIPLL_CTRL0, 0, 8 },				\
++	.n = { ANACTRL_HIFIPLL_CTRL0, 10, 5 },				\
++	.frac = { ANACTRL_HIFIPLL_CTRL1, 0, 17 },			\
++	.l = { ANACTRL_HIFIPLL_CTRL0, 31, 1 },				\
++	.rst = { ANACTRL_HIFIPLL_CTRL0, 29, 1 },			\
++	.range = &s4_gp0_pll_mult_range,				\
++	.init_regs = s4_hifi_pll_init_regs,				\
++	.init_count = ARRAY_SIZE(s4_hifi_pll_init_regs),		\
++	.frac_max = (_frac_max),					\
++	.flags = CLK_MESON_PLL_ROUND_CLOSEST,				\
++}
++
++static struct clk_regmap_div_data hifi_pll_div_data = {
++	.offset = ANACTRL_HIFIPLL_CTRL0,
++	.shift = 16,
++	.width = 2,
++	.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
 +};
 +
-+static const struct meson_clkc_data sc2_peripherals_clkc_data = {
+ static struct clk_regmap s4_hifi_pll_dco = {
+-	.data = &(struct meson_clk_pll_data){
+-		.en = {
+-			.reg_off = ANACTRL_HIFIPLL_CTRL0,
+-			.shift   = 28,
+-			.width   = 1,
+-		},
+-		.m = {
+-			.reg_off = ANACTRL_HIFIPLL_CTRL0,
+-			.shift   = 0,
+-			.width   = 8,
+-		},
+-		.n = {
+-			.reg_off = ANACTRL_HIFIPLL_CTRL0,
+-			.shift   = 10,
+-			.width   = 5,
+-		},
+-		.frac = {
+-			.reg_off = ANACTRL_HIFIPLL_CTRL1,
+-			.shift   = 0,
+-			.width   = 17,
+-		},
+-		.l = {
+-			.reg_off = ANACTRL_HIFIPLL_CTRL0,
+-			.shift   = 31,
+-			.width   = 1,
+-		},
+-		.rst = {
+-			.reg_off = ANACTRL_HIFIPLL_CTRL0,
+-			.shift   = 29,
+-			.width   = 1,
+-		},
+-		.range = &s4_gp0_pll_mult_range,
+-		.init_regs = s4_hifi_pll_init_regs,
+-		.init_count = ARRAY_SIZE(s4_hifi_pll_init_regs),
+-		.frac_max = 100000,
+-		.flags = CLK_MESON_PLL_ROUND_CLOSEST,
+-	},
+-	.hw.init = &(struct clk_init_data){
+-		.name = "hifi_pll_dco",
+-		.ops = &meson_clk_pll_ops,
+-		.parent_data = (const struct clk_parent_data []) {
+-			{ .fw_name = "xtal", }
+-		},
+-		.num_parents = 1,
+-	},
++	.data = &(struct meson_clk_pll_data)HIFI_PLL_DATA(100000),
++	.hw.init = CLK_HW_INIT_FW_NAME("hifi_pll_dco", "xtal", &meson_clk_pll_ops, 0),
+ };
+ 
+ static struct clk_regmap s4_hifi_pll = {
+-	.data = &(struct clk_regmap_div_data){
+-		.offset = ANACTRL_HIFIPLL_CTRL0,
+-		.shift = 16,
+-		.width = 2,
+-		.flags = (CLK_DIVIDER_POWER_OF_TWO |
+-			  CLK_DIVIDER_ROUND_CLOSEST),
+-	},
+-	.hw.init = &(struct clk_init_data){
+-		.name = "hifi_pll",
+-		.ops = &clk_regmap_divider_ops,
+-		.parent_hws = (const struct clk_hw *[]) {
+-			&s4_hifi_pll_dco.hw
+-		},
+-		.num_parents = 1,
+-		.flags = CLK_SET_RATE_PARENT,
+-	},
++	.data = &hifi_pll_div_data,
++	.hw.init = CLK_HW_INIT_HW("hifi_pll", &s4_hifi_pll_dco.hw,
++				   &clk_regmap_divider_ops, CLK_SET_RATE_PARENT),
++};
++
++static struct clk_regmap sc2_hifi_pll_dco = {
++	.data = &(struct meson_clk_pll_data)HIFI_PLL_DATA(BIT(17)),
++	.hw.init = CLK_HW_INIT_FW_NAME("hifi_pll_dco", "xtal", &meson_clk_pll_ops, 0),
++};
++
++static struct clk_regmap sc2_hifi_pll = {
++	.data = &hifi_pll_div_data,
++	.hw.init = CLK_HW_INIT_HW("hifi_pll", &sc2_hifi_pll_dco.hw,
++				   &clk_regmap_divider_ops, CLK_SET_RATE_PARENT),
+ };
+ 
+ static struct clk_regmap s4_hdmi_pll_dco = {
+@@ -758,7 +734,7 @@ static struct clk_regmap s4_mpll3 = {
+ 	},
+ };
+ 
+-/* Array of all clocks provided by this provider */
++/* Clocks shared by S4 and SC2 */
+ static struct clk_hw *s4_pll_hw_clks[] = {
+ 	[CLKID_FIXED_PLL_DCO]		= &s4_fixed_pll_dco.hw,
+ 	[CLKID_FIXED_PLL]		= &s4_fixed_pll.hw,
+@@ -776,8 +752,6 @@ static struct clk_hw *s4_pll_hw_clks[] = {
+ 	[CLKID_FCLK_DIV2P5]		= &s4_fclk_div2p5.hw,
+ 	[CLKID_GP0_PLL_DCO]		= &s4_gp0_pll_dco.hw,
+ 	[CLKID_GP0_PLL]			= &s4_gp0_pll.hw,
+-	[CLKID_HIFI_PLL_DCO]		= &s4_hifi_pll_dco.hw,
+-	[CLKID_HIFI_PLL]		= &s4_hifi_pll.hw,
+ 	[CLKID_HDMI_PLL_DCO]		= &s4_hdmi_pll_dco.hw,
+ 	[CLKID_HDMI_PLL_OD]		= &s4_hdmi_pll_od.hw,
+ 	[CLKID_HDMI_PLL]		= &s4_hdmi_pll.hw,
+@@ -794,6 +768,16 @@ static struct clk_hw *s4_pll_hw_clks[] = {
+ 	[CLKID_MPLL3]			= &s4_mpll3.hw,
+ };
+ 
++static struct clk_hw *s4_pll_soc_clks[ARRAY_SIZE(s4_pll_hw_clks)] = {
++	[CLKID_HIFI_PLL_DCO]		= &s4_hifi_pll_dco.hw,
++	[CLKID_HIFI_PLL]		= &s4_hifi_pll.hw,
++};
++
++static struct clk_hw *sc2_pll_soc_clks[ARRAY_SIZE(s4_pll_hw_clks)] = {
++	[CLKID_HIFI_PLL_DCO]		= &sc2_hifi_pll_dco.hw,
++	[CLKID_HIFI_PLL]		= &sc2_hifi_pll.hw,
++};
++
+ static const struct reg_sequence s4_pll_init_regs[] = {
+ 	{ .reg = ANACTRL_MPLL_CTRL0,	.def = 0x00000543 },
+ };
+@@ -802,6 +786,17 @@ static const struct meson_clkc_data s4_pll_clkc_data = {
  	.hw_clks = {
- 		.hws = s4_peripherals_hw_clks,
- 		.num = ARRAY_SIZE(s4_peripherals_hw_clks),
-@@ -3250,6 +3261,10 @@ static const struct of_device_id s4_peripherals_clkc_match_table[] = {
- 		.compatible = "amlogic,s4-peripherals-clkc",
- 		.data = &s4_peripherals_clkc_data,
+ 		.hws = s4_pll_hw_clks,
+ 		.num = ARRAY_SIZE(s4_pll_hw_clks),
++		.soc_hws = s4_pll_soc_clks,
++	},
++	.init_regs = s4_pll_init_regs,
++	.init_count = ARRAY_SIZE(s4_pll_init_regs),
++};
++
++static const struct meson_clkc_data sc2_pll_clkc_data = {
++	.hw_clks = {
++		.hws = s4_pll_hw_clks,
++		.num = ARRAY_SIZE(s4_pll_hw_clks),
++		.soc_hws = sc2_pll_soc_clks,
+ 	},
+ 	.init_regs = s4_pll_init_regs,
+ 	.init_count = ARRAY_SIZE(s4_pll_init_regs),
+@@ -812,6 +807,10 @@ static const struct of_device_id s4_pll_clkc_match_table[] = {
+ 		.compatible = "amlogic,s4-pll-clkc",
+ 		.data = &s4_pll_clkc_data,
  	},
 +	{
-+		.compatible = "amlogic,sc2-peripherals-clkc",
-+		.data = &sc2_peripherals_clkc_data,
++		.compatible = "amlogic,sc2-pll-clkc",
++		.data = &sc2_pll_clkc_data,
 +	},
  	{}
  };
- MODULE_DEVICE_TABLE(of, s4_peripherals_clkc_match_table);
-@@ -3263,7 +3278,7 @@ static struct platform_driver s4_peripherals_clkc_driver = {
+ MODULE_DEVICE_TABLE(of, s4_pll_clkc_match_table);
+@@ -825,7 +824,7 @@ static struct platform_driver s4_pll_clkc_driver = {
  };
- module_platform_driver(s4_peripherals_clkc_driver);
+ module_platform_driver(s4_pll_clkc_driver);
  
--MODULE_DESCRIPTION("Amlogic S4 Peripherals Clock Controller driver");
-+MODULE_DESCRIPTION("Amlogic S4 and SC2 Peripherals Clock Controller driver");
+-MODULE_DESCRIPTION("Amlogic S4 PLL Clock Controller driver");
++MODULE_DESCRIPTION("Amlogic S4 and SC2 PLL Clock Controller driver");
  MODULE_AUTHOR("Yu Tu <yu.tu@amlogic.com>");
  MODULE_LICENSE("GPL");
  MODULE_IMPORT_NS("CLK_MESON");
