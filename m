@@ -2,105 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92895606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:37:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF221606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 15:38:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qLMDND+n;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SE39HVHE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R6F5FvmA;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=LHW6DIxM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:
+	Subject:From:To:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=m7rao81lVSAjsTaTLGtRqCGoWIYBZ99+YpjqlWhcgVI=; b=qLMDND+nl+NgKS
-	pURreMqjzdFaSVqN/H5mbdenCka9msB1d6YZ/w+T0hSl0+1+3tTSQkpH6XNrMryHGywaY5kc+RhTa
-	9fv4HuFdx9t4Z703VS1noHXJLiA6Mg3/y4opAkS3yzkk6+aKi+vArm1Gp0wiZezukQw8VFSbWYWCa
-	yi+eLwlVo+e9CiihCAeQmBH9M5w6wq98bOnPM8daNlXGWKt0EihbFG8zoThErPcFf//myXPqiDg/2
-	aiXESHD0KOhgpJKie75mPFY/UT42OKtdwujKBpN+ysatIGBypn9Gutyvm5mi6UH2LtjCcpCPr5fwv
-	WCTjyDJfhgxhwOjZnPBg==;
+	List-Owner; bh=IZMVfrwkWozSul6uKdh8ww0nsHvvhT5VsPqexsi5gM8=; b=R6F5FvmArDFNj8
+	PgmkVulWBCERN/k68Ah1peS0wOTaVbPmNRn6HD2j80ugRax6jEq7owekwhHNwCO6xxMUOFgJO+HZM
+	zoxd/H2SkuwR960J2hE3A1ADm5HHtgmTcCR7aATgt06RxfpAdkRtO45kOXsA+JGJbILgiYF/Va6aU
+	0+UCFdFSFgCZbN+vDiia3004Csbo1MUKlt7l7zbV2AHgUnYevdQtWfgh8gMRc1DDz1lwE6JUCK2Dq
+	PW0R8ckfbMHlkDNL7IV7aleBK5XoGQjz2zldL0CBA7a5+iXonD5CuPa4JEU2KS1GU1XHZ78LTdiFV
+	BbOb6yID0UUZOK3WxXdA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1vs-0000000Ax6S-20Bi;
-	Tue, 22 Dec 2026 15:37:44 +0000
-Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
+	id 1xg1wT-0000000AxFp-2aQn;
+	Tue, 22 Dec 2026 15:38:21 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg1vb-0000000Awy1-3FKV
+	id 1xg1wO-0000000AxEh-2mGc
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 15:37:28 +0000
-Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bdd1aca7c7so4986995e9.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 07:37:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797953846; x=1798558646; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=m7rao81lVSAjsTaTLGtRqCGoWIYBZ99+YpjqlWhcgVI=;
-        b=SE39HVHENAjcOZ3olCvuAcIt5A8/9GfCKz/i7VHK3JPVx2E9VHOoQVv65MZusnXOMs
-         I9AuZXCJXji/OzLiRJ5btUxogaK+vk3JC2k058DvHxIEs14jLVBCHIgyJ6smVTfzicni
-         TH6fNXZss47yJQGjjV/uHSbQkXthYGzPrlV40V5gGXkZBf+nd/QN0rxCq4WYgZbgXooS
-         Ndw/LOwmx3msle0RHOBSSlxTDfAZo5iVmo0NtLMf7a5r+6oFQ9PrjWnbOLnK9VAnS1ju
-         jLMQBBIzZpZaZXfFvvTgJu0weyqJYeiNM2bvVkmvEws68tvJWbgcdPJiVzv81uczwLEx
-         gDdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797953846; x=1798558646;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=m7rao81lVSAjsTaTLGtRqCGoWIYBZ99+YpjqlWhcgVI=;
-        b=S2v6paEJOSHVL3Qtcz1lvj/FVh3akU0oimYV7yoaf4anVE7yunfXAlaJTZhSr1EN3q
-         WpX4JDHYy+IxLyGjmljC51/HR/S/7vm0bDwrLdCuYNbYZ9yUjqaybENrMgC3N4xTeNYv
-         YVtQ3eyRj5XppteX6AoSBdh/agqsX1p17QOlmQLDIFuie42hFWapUklYjGriahQd1kjZ
-         1g87pLtuVNersAqRwvyrNRZ78CHCZjmR9y+yzvWiM8rQQpxucqPeuhsnaUG2cjnpkb+W
-         RoL7Fu4bW/dpDaKLxApmEupRq70JyzyQ8+TMSCe+lc7+zX237yja///Yr7GqQ/OQqkaU
-         9R3Q==
-X-Forwarded-Encrypted: i=1; AL+hErENWyuG3dGWKvUL2jnZBOMtMfPL8T61Yo9TgZSwixsUBn8438GvJ0hud3iiiUllevjOd4WS5yB0zkejoarVTeqQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uFRuJdS4YwPJ+Wi5A3Fv2Xcgkdxio+NWz7C96olXGx6qHPTDj/p
-	Rvg2m3/5SZA24TtG+RdM7Ni5PsAVG3+W2TyWU6dngiUe3k2yny3XkS8+UIk3jvzF
-X-Gm-Gg: AZFdTZc6kC8VpxPWkYLjNBPhZvsoCWOhKjtVPS0yk1rxf+XOlDKfxlTPI5oWQImMp7S
-	dqCmU7blwnz3UKzkm07uDhbChlEofx7yn+vt2Z/yUUMbsMmw4KeFge6EMZdZZUBE2ABXLpwEAg+
-	+RIKXzIJaSnWe+H7HDdvkhxSG1r++aiSxrXlOK3pTWlAuiTo1gYei1mTHVj7IxdWsARniVBYckS
-	MIMQc0ga5X3chssqyv34o2ej/X3+98IMJkP8uMl2/+24812hPOTstTtDkemHEFhdNAMO7PXbs0C
-	VsQpIjhhHybon4EAEa6oJNZtfdc2JvifPubMc875hDdoXQEnbgLNiU0TQvL6SDjJugtCv9Xl96d
-	gGP7JgBT6+TmrS9NcXSqyyFVcIV3lzFAo3vN3HYEIYBy8qSoRtJsxAc7c/OrIoTCW0/5qugE0p8
-	1tJu1qT4xvl5fZV9P1hfv6/Ay/auSTRjUct5ipVzyix06HFrvTRhuj2KyGpC8X8BntUpjhxk3+H
-	asgFBuNZtuAtksCqkgpLdCaNRBMcHyMdoRZ70RKfngffcd90LD2mWSVEsEbNc7dh6v4fau+lyaa
-	uliCmA089rtg76ubL2ITCVJHBSBlLHCxfZia1r1RoD9mYOvmekG+OexAmKmGpdAlK7Lb09puo5A
-	TxI/Pzhf048UQ9TJXx9sA0rA72zBj5IPniWV6EAtKzBQbMWAZeVMDwFvbAiXHLTdl
-X-Received: by 2002:a05:600c:3b2a:b0:4bc:9068:fc5b with SMTP id 5b1f17b1804b1-4bdcf8bfc8amr46833865e9.17.1797953845894;
-        Tue, 22 Dec 2026 07:37:25 -0800 (PST)
-Received: from Ansuel-XPS24.localdomain (ip157-104-231-195.pool-bba.aruba.it. [195.231.104.157])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bdb5598671sm251430705e9.9.2026.12.22.07.37.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 07:37:25 -0800 (PST)
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	netdev@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Cc: Christian Marangi <ansuelsmth@gmail.com>
-Subject: [PATCH net-next v3 2/2] net: airoha: npu: attach passive devfreq scaling
-Date: Tue, 22 Dec 2026 16:37:09 +0100
-Message-ID: <20261222153711.369425-3-ansuelsmth@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261222153711.369425-1-ansuelsmth@gmail.com>
-References: <20261222153711.369425-1-ansuelsmth@gmail.com>
+	Tue, 22 Dec 2026 15:38:20 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 3C8564E41A84;
+	Tue, 22 Dec 2026 15:38:13 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 03B70602E5;
+	Tue, 22 Dec 2026 15:38:13 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id DDFAF103C1953;
+	Tue, 22 Dec 2026 16:37:53 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797953886; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=IZMVfrwkWozSul6uKdh8ww0nsHvvhT5VsPqexsi5gM8=;
+	b=LHW6DIxMpbl0VP3zPCYuzd3xNtUtgnadCcdmYhemjQai02YhTfj6mhUuE5roExdjpbes89
+	Pi2+QihHRGVR0XNsWgkP1+UCFda7Dmro9rsEnTdsiq7N8/ZcjUq32E2Kk4nLq+hm4me6HG
+	NmRDnEyNe4lZUsS3aQIJ/v8eKLd87CJ46LUDlZhPojhTn20BsYFOTGgyBuC4WizXAuxVfV
+	BF6M/HM+fs/tbhudzQXS+IAqz/LlHBKfLgwtNYh/ryqbs1F+2GmdO1Gs28exzdx7KJyOsC
+	lzxcUnK9ACWMpfQQX9R3+zUug6HxLAEfIk5BYunjTlY0EqsRdkFRwnDe5FYHdg==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 16:37:52 +0100
+Message-Id: <DNRDGEHU8FN6.378F5XUX8D30K@bootlin.com>
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Luca Ceresoli" <luca.ceresoli@bootlin.com>, "Maxime Ripard"
+ <mripard@kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH v4 31/32] drm: drm_hotplug_helper: new helper to
+ implement bridge hotplug
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-31-822722850492@bootlin.com>
+ <aw7m_cP9NsaKr2Vq@houat> <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
+In-Reply-To: <DNR5Y28BQI4O.1C8YBPDNVFFBK@bootlin.com>
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_073727_838230_6B16998E 
-X-CRM114-Status: GOOD (  19.88  )
+X-CRM114-CacheID: sfid-20261222_073818_536663_5A80754B 
+X-CRM114-Status: GOOD (  33.66  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -112,193 +95,194 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The NPU can scale to different operating state from idle to normal to
-turbo. Attach a passive devfreq that will scale the NPU frequency with the
-CPU with the use of OPP table and opp-required properties.
+Hi Maxime,
 
-Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
----
- drivers/net/ethernet/airoha/airoha_npu.c | 116 +++++++++++++++++++++++
- 1 file changed, 116 insertions(+)
+On Tue Dec 22, 2026 at 10:44 AM CET, Luca Ceresoli wrote:
+> Hi Maxime,
+>
+> On Tue Dec 1, 2026 at 5:06 PM CET, Maxime Ripard wrote:
+>> On Wed, Nov 25, 2026 at 06:50:44PM +0100, Luca Ceresoli wrote:
+>>> Add a new helper to support cards implementing hotpluggable drm_bridges=
+.
+>>>
+>>> drmm_hotplug_helper_init() registers to get notified of relevant events=
+ and
+>>> react by creating a bridge (if the pipeline is complete in the hardware=
+)
+>>> and destroying it on bridge removal.
+>>>
+>>> Signed-off-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+>
+> ...
+>
+>>> --- a/MAINTAINERS
+>>> +++ b/MAINTAINERS
+>>> @@ -8219,6 +8219,14 @@ F:	Documentation/devicetree/bindings/npu/rockchi=
+p,rk3588-rknn-core.yaml
+>>>  F:	drivers/accel/rocket/
+>>>  F:	include/uapi/drm/rocket_accel.h
+>>>
+>>> +DRM BRIDGE HOTPLUG HELPER
+>>> +M:	Luca Ceresoli <luca.ceresoli@bootlin.com>
+>>> +S:	Maintained
+>>> +T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+>>> +F:	Documentation/devicetree/bindings/display/bridge/
+>>> +F:	drivers/gpu/drm/display/drm_hotplug_helper.c
+>>> +F:	include/drm/drm_hotplug_helper.h
+>>> +
+>>
+>> I don't think we want to add a new maintainer entry for each new file we
+>> create under drivers/gpu/drm.
+>
+> I can drop this of course. But that'd mean I am not listed as maintainer =
+of
+> this file, potentially not receiving patches against it. Will that be OK?
+>
+> ...
+>
+>>> +/*
+>>> + * True if the encoder bridge chain is complete, i.e. the last bridge =
+in
+>>> + * the chain is the last bridge expected in the hardware (e.g. a panel=
+).
+>>> + */
+>>> +static bool drm_hotplug_helper_bridge_chain_is_complete(struct drm_hot=
+plug_helper *hotplug_helper)
+>>> +{
+>>> +	struct drm_bridge *last_bridge __free(drm_bridge_put) =3D
+>>> +		drm_bridge_chain_get_last_bridge(hotplug_helper->encoder);
+>>> +	struct drm_device *drm =3D hotplug_helper->encoder->dev;
+>>> +
+>>> +	/* We expect at least one bridge */
+>>> +	if (!last_bridge) {
+>>> +		drm_dbg_driver(drm, "no bridges in pipeline (yet)\n");
+>>> +		return false;
+>>> +	}
+>>> +
+>>> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =3D
+>>> +		drm_bridge_get_next(last_bridge);
+>>> +
+>>> +	/* No next bridge expected, pipeline is complete */
+>>> +	if (!next_bridge) {
+>>> +		drm_dbg_driver(drm, "pipeline complete\n");
+>>> +		return true;
+>>> +	}
+>>> +
+>>> +	/* Next bridge expected but not there now, pipeline incomplete */
+>>> +	if (next_bridge =3D=3D ERR_PTR(-ENODEV)) {
+>>> +		drm_dbg_driver(drm, "pipeline not (yet) complete\n");
+>>> +		return false;
+>>> +	}
+>>
+>> I'd drop these yet. We don't know if it ever will be here, so I think
+>> it's more confusing than anything.
+>
+> What would you drop exactly? The -ENODEV? The -ENODEV and the following?
+>
+> It's true that cases after the "return true" are not happening on my
+> specific hardware, so I'm OK to drop them and re-add them later as needed
+> for othe hardware. I'd just need to better understand what you mean.
+>
+>>> +	/* Unexpected error */
+>>> +	if (IS_ERR(next_bridge))
+>>> +		drm_warn(drm, "%s error %pe\n", __func__, next_bridge);
+>>> +
+>>> +	/* next_bridge is valid, but not (yet|anymore) in chain */
+>>> +	return false;
+>>> +}
+>
+> ...
+>
+>>> +static int drm_hotplug_helper_handle_event(struct notifier_block *nb,
+>>> +					   unsigned long event, void *data)
+>>> +{
+>>> +	struct drm_hotplug_helper *hotplug_helper =3D
+>>> +		container_of(nb, struct drm_hotplug_helper, drm_event_nb);
+>>> +	struct device *dev =3D hotplug_helper->encoder->dev->dev;
+>>> +
+>>> +	guard(mutex)(&hotplug_helper->event_mutex);
+>>> +
+>>> +	dev_dbg(dev, "received event %lu\n", event);
+>>> +
+>>> +	switch (event) {
+>>> +	case DRM_BRIDGE_ADDED:
+>>> +	case DRM_MIPI_DSI_ATTACHED:
+>>> +		/*
+>>> +		 * A bridges hot-plugged, try adding the
+>>> +		 * drm_bridge_connector
+>>> +		 */
+>>> +		drm_hotplug_helper_try_complete(hotplug_helper);
+>>> +		break;
+>>
+>> I'm still not quite sure why we need to special-case MIPI-DSI here. If
+>> the bridge is added, then who cares about the bus it's using?
+>
+> The bus type does not matter indeed, but the event order matter.
+>
+> Consider this case:
+>  - the last fixed bridge is a DSI host, e.g. samsung-dsim
+>  - the first in the hot-plugged addon is the DSI device, e.g. ti-sn65dsi8=
+6
+>
+> Here the samsung-dsim calls drm_bridge_add() too early, when next_bridge =
+is
+> not set and thus the attach chain cannot complete. DSI attach happens
+> later, when everything is in place.
+>
+> For more details, the event sequence is:
+>
+>  ti_sn_bridge_probe
+>  -> mipi_dsi_attach
+>     -> samsung_dsim_host_attach
+>     .  -> drm_bridge_add
+>     .  .  -> drm_hotplug_helper_handle_event(DRM_BRIDGE_ADDED)
+>     .  .     -> tries to attach the hotplugged chain, but
+>     .  .	-> samsung_dsim_attach()
+>     .  .           finds next_bridge=3D=3DNULL -> -EINVAL
+>     .  -> sets dsi->bridge.next_bridge =3D next_bridge
+>     .  -> mipi_dsi_host_register
+>     -> drm_hotplug_event_notifier_notify(DRM_MIPI_DSI_ATTACHED)
+>        -> tries to attach the hotplugged chain, and now
+>           -> samsung_dsim_attach() succeeds (next_bridgeis set)
 
-diff --git a/drivers/net/ethernet/airoha/airoha_npu.c b/drivers/net/ethernet/airoha/airoha_npu.c
-index 4d3195eb00f7..b6ca13d05b96 100644
---- a/drivers/net/ethernet/airoha/airoha_npu.c
-+++ b/drivers/net/ethernet/airoha/airoha_npu.c
-@@ -5,6 +5,7 @@
-  */
- 
- #include <linux/devcoredump.h>
-+#include <linux/devfreq.h>
- #include <linux/devm-helpers.h>
- #include <linux/firmware.h>
- #include <linux/platform_device.h>
-@@ -12,6 +13,8 @@
- #include <linux/of_platform.h>
- #include <linux/of_reserved_mem.h>
- #include <linux/regmap.h>
-+#include <linux/pm_opp.h>
-+#include <linux/clk.h>
- 
- #include "airoha_eth.h"
- 
-@@ -118,6 +121,12 @@ struct airoha_npu_soc_data {
- 	struct airoha_npu_fw fw_data;
- };
- 
-+struct airoha_npu_devfreq {
-+	struct clk *clk;
-+	struct devfreq_dev_profile profile;
-+	struct devfreq_passive_data gov_data;
-+};
-+
- #define MBOX_MSG_FUNC_ID	GENMASK(14, 11)
- #define MBOX_MSG_STATIC_BUF	BIT(5)
- #define MBOX_MSG_STATUS		GENMASK(4, 2)
-@@ -656,6 +665,104 @@ void airoha_npu_put(struct airoha_npu *npu)
- }
- EXPORT_SYMBOL_GPL(airoha_npu_put);
- 
-+static void airoha_npu_devfreq_release(struct device *dev, void *res)
-+{
-+	dev_pm_opp_of_remove_table(dev);
-+}
-+
-+static int airoha_npu_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
-+{
-+	struct airoha_npu_devfreq *ctx;
-+
-+	ctx = devres_find(dev, airoha_npu_devfreq_release, NULL, NULL);
-+	*freq = ctx ? clk_get_rate(ctx->clk) : 0;
-+
-+	return ctx ? 0 : -ENODEV;
-+}
-+
-+static int airoha_npu_devfreq_target(struct device *dev, unsigned long *freq,
-+				     u32 flags)
-+{
-+	struct airoha_npu_devfreq *ctx;
-+	unsigned long rate = *freq;
-+	struct dev_pm_opp *opp;
-+	long rounded_rate;
-+	int ret;
-+
-+	ctx = devres_find(dev, airoha_npu_devfreq_release, NULL, NULL);
-+	if (!ctx)
-+		return -ENODEV;
-+
-+	opp = devfreq_recommended_opp(dev, &rate, flags);
-+	if (IS_ERR(opp))
-+		return PTR_ERR(opp);
-+	dev_pm_opp_put(opp);
-+
-+	rounded_rate = clk_round_rate(ctx->clk, rate);
-+	if (rounded_rate < 0)
-+		return rounded_rate;
-+	if (rounded_rate != rate)
-+		return -EINVAL;
-+
-+	ret = clk_set_rate(ctx->clk, rate);
-+	if (ret)
-+		return ret;
-+
-+	*freq = clk_get_rate(ctx->clk);
-+	return *freq == rate ? 0 : -EIO;
-+}
-+
-+static int airoha_npu_devfreq_get_dev_status(struct device *dev,
-+					     struct devfreq_dev_status *stat)
-+{
-+	stat->busy_time = 0;
-+	stat->total_time = 0;
-+
-+	return airoha_npu_devfreq_get_cur_freq(dev, &stat->current_frequency);
-+}
-+
-+static const struct devfreq_dev_profile airoha_npu_devfreq_profile = {
-+	.target = airoha_npu_devfreq_target,
-+	.get_dev_status = airoha_npu_devfreq_get_dev_status,
-+	.get_cur_freq = airoha_npu_devfreq_get_cur_freq,
-+};
-+
-+static int airoha_npu_devfreq_probe(struct device *dev, struct clk *clk)
-+{
-+	struct airoha_npu_devfreq *ctx;
-+	struct devfreq *devfreq;
-+	int ret;
-+
-+	if (!clk || !IS_ENABLED(CONFIG_DEVFREQ_GOV_PASSIVE) ||
-+	    !IS_ENABLED(CONFIG_CPU_FREQ))
-+		return 0;
-+
-+	ctx = devres_alloc(airoha_npu_devfreq_release, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return -ENOMEM;
-+
-+	ret = dev_pm_opp_of_add_table(dev);
-+	if (ret) {
-+		devres_free(ctx);
-+		if (ret == -ENODEV)
-+			return 0;
-+		return dev_err_probe(dev, ret, "failed to parse NPU freq thresholds\n");
-+	}
-+
-+	ctx->clk = clk;
-+	ctx->profile = airoha_npu_devfreq_profile;
-+	ctx->profile.initial_freq = clk_get_rate(clk);
-+	ctx->gov_data.parent_type = CPUFREQ_PARENT_DEV;
-+	/* The governor can invoke the callbacks during registration. */
-+	devres_add(dev, ctx);
-+	devfreq = devm_devfreq_add_device(dev, &ctx->profile, DEVFREQ_GOV_PASSIVE,
-+					  &ctx->gov_data);
-+	if (IS_ERR(devfreq))
-+		return dev_err_probe(dev, PTR_ERR(devfreq), "failed to add devfreq\n");
-+
-+	return 0;
-+}
-+
- static const struct airoha_npu_soc_data en7581_npu_soc_data = {
- 	.fw_rv32 = {
- 		.name = NPU_EN7581_FIRMWARE_RV32,
-@@ -699,6 +806,7 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 	struct airoha_npu *npu;
- 	struct resource res;
- 	void __iomem *base;
-+	struct clk *clk;
- 	int i, irq, err;
- 	u32 val;
- 
-@@ -711,6 +819,10 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	npu->dev = dev;
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk), "failed to get clk\n");
-+
- 	npu->ops.ppe_init = airoha_npu_ppe_init;
- 	npu->ops.ppe_deinit = airoha_npu_ppe_deinit;
- 	npu->ops.ppe_init_stats = airoha_npu_ppe_stats_setup;
-@@ -776,6 +888,10 @@ static int airoha_npu_probe(struct platform_device *pdev)
- 	if (err)
- 		return err;
- 
-+	err = airoha_npu_devfreq_probe(dev, clk);
-+	if (err)
-+		return err;
-+
- 	err = airoha_npu_run_firmware(dev, base, &res);
- 	if (err)
- 		return err;
--- 
-2.55.0
+After thinking more about this, and reading the issue reported by sashiko
+about patch 25 [0], I realized I could just move the
+dsi->bridge.next_bridge assignment eariler in samsung_dsim_host_attach(),
+just before drm_bridge_add().
 
+I was skeptical about this because it emits the _ADDED event before doing
+all the initializations. But based on code inspection and runtime tests, it
+seems to be working.
+
+That means the samsung-dsim might just not need the _DSI_ATTACHED event.
+
+However...
+
+> Other DSI host drivers, such as nwl-dsi, call drm_bridge_add() in their
+> probe function, so a DRM_BRIDGE_ADDED is not emitted at all on hotplug, a=
+nd
+> DRM_MIPI_DSI_ATTACHED is the only emitted event.
+
+...drivers such as nwl-dsi will still need it.
+
+Maxime, would you like the _DSI_ATTACHED event to be removed, to be later
+introduced if/when needed by other drivers?
+
+[0] https://sashiko.dev/#/patchset/20261125-drm-bridge-hotplug-v4-0-8227228=
+50492@bootlin.com?part=3D25
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
 
