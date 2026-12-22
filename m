@@ -2,85 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63778606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 02:53:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B634C606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 03:25:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BOlEqiPC;
-	dkim=pass (1024-bit key) header.d=whu.edu.cn header.i=@whu.edu.cn header.a=rsa-sha256 header.s=dkim header.b=g4yH2teT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e5qx+60R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=tvQFKXOzbydT11vrkzW/2JrqyPrx7XM9RXvYg4Q/JwY=; b=BOlEqiPC+zcqA6acgYn344muEs
-	Wqv+aj7Ia03XI95XX/yeZEwPrH5KW3FUsdGBsfX1gkTpPRMZ7TI0eyAKyRu3pQhcpS8iPcM3pAYOq
-	ljZi9WSdi4cxf0r3uZqXuTlENCTUK6oMJwJnCL3hNY2qoHAIJaqZCYzJyeB4E4eaITk5UypQePj5G
-	c8aGS5uM1n7uO+98f3F5ygIsPoNriBrWaFmcmQ6QlNwe/2LzBzhq2mc3MVePYY4Sn2MjbJFv0NSaX
-	gVqkwgvolZU8CuC9FZK73ovOuG3zQYJcQO+fMHutKuVW0jDYGUpc0QMC6lD/OmBM/ETxVL9vX7Dwa
-	CSvS4jNg==;
+	bh=Sl80hVb0HWRShlHouUnanBwWpxCXkjZGs7Ii4Y+GU7U=; b=e5qx+60RgZ3EyeunDeFYNVzkFf
+	IXEodYMHp03J0shNTrcc+fEXcIoT9CpdHZTasF2bBxrPZajL36hxEp8fIpXl3qFEVZsumwRPiWxEO
+	mwfEiKdcw6NBLawvpmu7eYAsuswTsMGU1rlk2W4PhYMGWE5VcHdRHZ8+doh056LKelii0S9nYJx5o
+	f/eb3b6C2HWEiLcE5eoZschZo50v8CkdU72Y3UOTPR3V0BTPmO8/KS8a2lPUM8UhrmY11y4huwmMJ
+	C+fzCnrUaliVHCG8sETrXOTVBTMKeuniQf+bTD7r/oYBTT99EQv6rHT5yDmELD43KGC3K0W2yBF6v
+	W+KiJJ/A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfq0V-00000009XQu-1F7V;
-	Tue, 22 Dec 2026 02:53:43 +0000
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfq0R-00000009XQY-0gru
+	id 1xfqVa-00000009Zdk-0QIi;
+	Tue, 22 Dec 2026 03:25:50 +0000
+Received: from mailgw.kylinos.cn ([124.126.103.232])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xfqVU-00000009Zbv-0Wwz
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 02:53:41 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=whu.edu.cn; s=dkim; h=Received:Received:From:To:Cc:Subject:
-	Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	MIME-Version; bh=tvQFKXOzbydT11vrkzW/2JrqyPrx7XM9RXvYg4Q/JwY=;
-	b=g4yH2teTPlFHjb7TB5sm9qvBrJjBPwOk6vIuP1u1dCZAUOYWw7ysIFljH7fOgn
-	zwxIASAGbwqZAAP+kdjxquJ4B5lAV923QSCCh0NsMwL/FigR5gE+uyadSkFwS72X
-	wAGvog3GgatKeY/qz27kQMToDcLCuqO5ExbPRTPgWTKww=
-Received: from whu.edu.cn (unknown [10.1.14.8])
-	by app2 (Coremail) with UTF8SMTP id Bw4BCgA3bxot5ilrvSSMAA--.48987S2;
-	Tue, 22 Dec 2026 10:53:33 +0800 (CST)
-Received: from [127.0.0.1] (unknown [10.201.66.174])
-	by mtasvr (Coremail) with SMTP id _____wDn7l4n5ilrnhMdAQ--.3340S2;
-	Tue, 22 Dec 2026 10:53:29 +0800 (CST)
-From: Keqin Zhang <2024302183046@whu.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Richard Cochran <richardcochran@gmail.com>
-Cc: MD Danish Anwar <danishanwar@ti.com>, Roger Quadros <rogerq@kernel.org>,
- linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject: [PATCH] net: ti: icss-iep: avoid deadlock when cancelling cap_cmp work
-Date: Tue, 22 Dec 2026 10:53:28 +0800
-Message-ID: <179790800856.243262.15888685908242976674@whu.edu.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Tue, 22 Dec 2026 03:25:48 +0000
+X-UUID: 57728832fdb711f19a56ed5b684f684d-20261222
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:a2d1e335-66c6-4477-952b-d7aca7d31bc0,IP:-15
+	,URL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACT
+	ION:release,TS:-40
+X-CID-INFO: VERSION:1.3.19,REQID:a2d1e335-66c6-4477-952b-d7aca7d31bc0,IP:-15,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-40
+X-CID-META: VersionHash:7db8b62,CLOUDID:7a2194aea7de5086b1715d8ca03c4dc4,BulkI
+	D:261222112533I8CSE35I,BulkQuantity:0,SF:19|66|72|78|102|127|865|898,TC:ni
+	l,Content:0|15|50|99,EDM:-3,IP:1,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC
+	:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_FSD,TF_CID_SPAM_IBB
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 57728832fdb711f19a56ed5b684f684d-20261222
+X-User: limuzi@kylinos.cn
+Received: from lmz-pc [(123.150.8.42)] by mailgw.kylinos.cn
+	(envelope-from <limuzi@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 417308380; Tue, 22 Dec 2026 11:25:31 +0800
+From: limuzi <limuzi@kylinos.cn>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: Ingo Molnar <mingo@redhat.com>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>
+Cc: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: Dietmar Eggemann <dietmar.eggemann@arm.com>
+Cc: Valentin Schneider <vschneid@redhat.com>
+Subject: [RFC PATCH] arch_topology: Keep MC/CLS masks within the NUMA node
+Date: Tue, 22 Dec 2026 11:25:28 +0800
+Message-ID: <179790992896.1337878.12157455470055895687@kylinos.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CM-TRANSID: Bw4BCgA3bxot5ilrvSSMAA--.48987S2
-Authentication-Results: app2; spf=neutral smtp.mail=2024302183046@whu.
-	edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxCFW7Jw1UArykAFWUJw15CFg_yoW7Jr43pa
-	y3Z345t3yxtrW0gwsxJa12vr15C3ykKa4UG3y8Gan5uw1avFyjqF40g3W5GF1j9rWDJr4a
-	qw4q9ws8Jr1rZF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Ib7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI
-	12xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6x8ErcxFaVAv8VW8Cw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1lc2xS
-	Y4AK6svPMxAIw28IcxkI7VAKI48JMxAIw28IcVCjz48v1sIEY20_GF4l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
-	zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF
-	4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVW8Jr0_Cr1UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr1j6F4UJb
-	IYCTnIWIevJa73UjIFyTuYvjxUfGNtDUUUU
-X-CM-SenderInfo: qsqskjqqsrmjqquwq4lkxovvfxof0/1tbiAgUJCGspRzUT0QAAs0
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_185339_542002_512A92DA 
-X-CRM114-Status: GOOD (  18.07  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261221_192544_511251_E42D354D 
+X-CRM114-Status: GOOD (  18.41  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,164 +85,180 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FROM_LOCAL_DIGITS,
-	FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-icss_iep_pps_enable(iep, 0) holds iep->ptp_clk_mutex while calling
-cancel_work_sync(&iep->work). Meanwhile, icss_iep_cap_cmp_work()
-acquires iep->ptp_clk_mutex, deadlocking when PPS is disabled while
-the work item is pending or running.
+A QEMU guest can be started with 96 possible CPUs, 92 online CPUs,
+two sockets with 48 cores each, and two NUMA nodes covering CPUs
+0-45 and 46-91.  PPTT then describes socket0 as CPUs 0-47 and
+socket1 as CPUs 48-95, while SRAT describes node1 as CPUs 46-91.
+CPUs 46-47 therefore belong to socket0 but to node1.
 
-Add iep->enable_lock (ordered before iep->ptp_clk_mutex) to serialize
-icss_iep_pps_enable() and icss_iep_perout_enable(), drop
-iep->ptp_clk_mutex before calling synchronize_irq(iep->cap_cmp_irq) and
-cancel_work_sync(&iep->work) when disabling PPS or perout so in-flight
-IRQs cannot re-arm the work item, and skip hardware/PTP updates in
-icss_iep_cap_cmp_work() if neither PPS nor perout is enabled or
-iep->ptp_clock is NULL.
+cpu_coregroup_mask() picks the smallest of the NUMA node, the
+package siblings and the LLC siblings for each CPU independently.
+For this topology it returns 0-45 for CPUs 0-45 (node fallback),
+46-91 for CPUs 46-47 (node fallback) and 48-91 for CPUs 48-91
+(package subset).  The MC masks 46-91 and 48-91 partially overlap,
+which topology_span_sane() rejects before building the sched
+domains.  build_sched_domains() then aborts, leaving the system
+without any sched domain and therefore without load balancing.
 
-Fixes: f18ad402cd8b ("net: ti: icss-iep: Enable compare events")
-Cc: stable@vger.kernel.org
-Signed-off-by: Keqin Zhang <2024302183046@whu.edu.cn>
+Keep node-clipped copies of the MC and CLS masks for the scheduler.
+The intersection with the local NUMA node guarantees that non-NUMA
+masks are either identical or disjoint, while the sysfs topology
+still exposes the hardware package/cluster masks unchanged.
+
+Reproducer:
+  qemu-system-aarch64 -M virt,gic-version=3 -cpu host -m 4G \
+    -smp 92,maxcpus=96,sockets=2,cores=48,threads=1 \
+    -numa node,nodeid=0,cpus=0-45 -numa node,nodeid=1,cpus=46-91 ...
+
+Without the fix the guest warns in build_sched_domains
+(topology_span_sane), /proc/schedstat has no domain lines and 96
+busy loops all run on CPU0.  With the node-clipped masks the
+non-NUMA masks are 0-45, 46-47 and 48-91, so the sanity check
+passes and all 92 CPUs can take the load.
+
+Reproduced on Kylin V11 6.6.0-32.7; the patch was compile-tested on
+the Kylin V11 6.6.0-81.112 kernel and rebased onto mainline v7.4.0.
+The same logic was boot-tested on a downstream 4.19 kernel.
+
+Signed-off-by: limuzi <limuzi@kylinos.cn>
 ---
-Hi maintainers,
+ drivers/base/arch_topology.c  | 70 ++++++++++++++++++++++-------------
+ include/linux/arch_topology.h |  2 +
+ 2 files changed, 47 insertions(+), 25 deletions(-)
 
-I noticed this potential deadlock while reviewing the code paths on
-v7.4-rc4 and would appreciate your review on this minimal fix.  Please
-let me know if you prefer a different locking order or any adjustments
-to the commit message or Fixes tag.
-
-Thank you very much for your time and review.
-
-Best regards,
-Keqin Zhang
-
- drivers/net/ethernet/ti/icssg/icss_iep.c | 29 +++++++++++++++++++++---
- drivers/net/ethernet/ti/icssg/icss_iep.h |  1 +
- 2 files changed, 26 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.c b/drivers/net/ethernet/ti/icssg/icss_iep.c
-index 8b05db259933..dc799f6e58d9 100644
---- a/drivers/net/ethernet/ti/icssg/icss_iep.c
-+++ b/drivers/net/ethernet/ti/icssg/icss_iep.c
-@@ -488,6 +488,7 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
- 				  struct ptp_perout_request *req, int on)
+diff --git a/drivers/base/arch_topology.c b/drivers/base/arch_topology.c
+index e51fc9f..9df0d27 100644
+--- a/drivers/base/arch_topology.c
++++ b/drivers/base/arch_topology.c
+@@ -702,29 +702,7 @@ EXPORT_SYMBOL_GPL(cpu_topology);
+ 
+ const struct cpumask *cpu_coregroup_mask(int cpu)
  {
- 	int ret = 0;
-+	bool cancel = false;
- 
- 	if (!on)
- 		goto disable;
-@@ -504,6 +505,7 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
- 	}
- 
- disable:
-+	mutex_lock(&iep->enable_lock);
- 	mutex_lock(&iep->ptp_clk_mutex);
- 
- 	if (iep->pps_enabled) {
-@@ -515,11 +517,18 @@ static int icss_iep_perout_enable(struct icss_iep *iep,
- 		goto exit;
- 
- 	ret = icss_iep_perout_enable_hw(iep, req, on);
--	if (!ret)
-+	if (!ret) {
- 		iep->perout_enabled = !!on;
-+		cancel = !on && iep->cap_cmp_irq;
-+	}
- 
- exit:
- 	mutex_unlock(&iep->ptp_clk_mutex);
-+	if (cancel) {
-+		synchronize_irq(iep->cap_cmp_irq);
-+		cancel_work_sync(&iep->work);
-+	}
-+	mutex_unlock(&iep->enable_lock);
- 
- 	return ret;
+-	const cpumask_t *core_mask = cpumask_of_node(cpu_to_node(cpu));
+-
+-	/* Find the smaller of NUMA, core or LLC siblings */
+-	if (cpumask_subset(&cpu_topology[cpu].core_sibling, core_mask)) {
+-		/* not numa in package, lets use the package siblings */
+-		core_mask = &cpu_topology[cpu].core_sibling;
+-	}
+-
+-	if (last_level_cache_is_valid(cpu)) {
+-		if (cpumask_subset(&cpu_topology[cpu].llc_sibling, core_mask))
+-			core_mask = &cpu_topology[cpu].llc_sibling;
+-	}
+-
+-	/*
+-	 * For systems with no shared cpu-side LLC but with clusters defined,
+-	 * extend core_mask to cluster_siblings. The sched domain builder will
+-	 * then remove MC as redundant with CLS if SCHED_CLUSTER is enabled.
+-	 */
+-	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
+-	    cpumask_subset(core_mask, &cpu_topology[cpu].cluster_sibling))
+-		core_mask = &cpu_topology[cpu].cluster_sibling;
+-
+-	return core_mask;
++	return &cpu_topology[cpu].mc_sibling;
  }
-@@ -534,6 +543,9 @@ static void icss_iep_cap_cmp_work(struct work_struct *work)
  
- 	mutex_lock(&iep->ptp_clk_mutex);
+ const struct cpumask *cpu_clustergroup_mask(int cpu)
+@@ -734,10 +712,39 @@ const struct cpumask *cpu_clustergroup_mask(int cpu)
+ 	 * cpu_coregroup_mask().
+ 	 */
+ 	if (cpumask_subset(cpu_coregroup_mask(cpu),
+-			   &cpu_topology[cpu].cluster_sibling))
++			   &cpu_topology[cpu].cls_sibling))
+ 		return topology_sibling_cpumask(cpu);
  
-+	if ((!iep->pps_enabled && !iep->perout_enabled) || !iep->ptp_clock)
-+		goto exit;
+-	return &cpu_topology[cpu].cluster_sibling;
++	return &cpu_topology[cpu].cls_sibling;
++}
 +
- 	ns = readl(iep->base + reg_offs[ICSS_IEP_CMP1_REG0]);
- 	if (iep->plat_data->flags & ICSS_IEP_64BIT_COUNTER_SUPPORT) {
- 		val = readl(iep->base + reg_offs[ICSS_IEP_CMP1_REG1]);
-@@ -553,6 +565,7 @@ static void icss_iep_cap_cmp_work(struct work_struct *work)
- 	ptp_clock_event(iep->ptp_clock, &pevent);
- 	dev_dbg(iep->dev, "IEP:pps ts: %llu next:%llu:\n", ns, ns_next);
- 
-+exit:
- 	mutex_unlock(&iep->ptp_clk_mutex);
++/*
++ * The scheduler's non-NUMA domains (MC and CLS) must be either identical
++ * or disjoint.  A package or cluster can straddle a NUMA node boundary
++ * (e.g. PPTT describes socket0 as CPUs 0-47 while SRAT describes node1
++ * as CPUs 46-91), which makes the per-CPU "smallest sibling mask"
++ * selection return partially overlapping masks and makes
++ * topology_span_sane() reject the topology.  Keep node-clipped copies
++ * for the scheduler; the sysfs topology stays unchanged.
++ */
++static void update_mc_cls_masks(unsigned int cpu)
++{
++	struct cpu_topology *topo = &cpu_topology[cpu];
++	const struct cpumask *node_mask = cpumask_of_node(cpu_to_node(cpu));
++	cpumask_t llc_mask;
++
++	cpumask_and(&topo->cls_sibling, &topo->cluster_sibling, node_mask);
++	cpumask_and(&topo->mc_sibling, &topo->core_sibling, node_mask);
++
++	if (last_level_cache_is_valid(cpu)) {
++		cpumask_and(&llc_mask, &topo->llc_sibling, node_mask);
++		if (cpumask_subset(&llc_mask, &topo->mc_sibling))
++			cpumask_copy(&topo->mc_sibling, &llc_mask);
++	}
++
++	if (IS_ENABLED(CONFIG_SCHED_CLUSTER) &&
++	    cpumask_subset(&topo->mc_sibling, &topo->cls_sibling))
++		cpumask_copy(&topo->mc_sibling, &topo->cls_sibling);
  }
  
-@@ -579,9 +592,11 @@ static int icss_iep_pps_enable(struct icss_iep *iep, int on)
- {
- 	struct ptp_clock_request rq;
- 	struct timespec64 ts;
-+	bool cancel = false;
- 	int ret = 0;
- 	u64 ns;
- 
-+	mutex_lock(&iep->enable_lock);
- 	mutex_lock(&iep->ptp_clk_mutex);
- 
- 	if (iep->perout_enabled) {
-@@ -606,15 +621,20 @@ static int icss_iep_pps_enable(struct icss_iep *iep, int on)
- 		ret = icss_iep_perout_enable_hw(iep, &rq.perout, on);
- 	} else {
- 		ret = icss_iep_perout_enable_hw(iep, &rq.perout, on);
--		if (iep->cap_cmp_irq)
--			cancel_work_sync(&iep->work);
+ void update_siblings_masks(unsigned int cpuid)
+@@ -778,6 +785,9 @@ void update_siblings_masks(unsigned int cpuid)
+ 		cpumask_set_cpu(cpuid, &cpu_topo->thread_sibling);
+ 		cpumask_set_cpu(cpu, &cpuid_topo->thread_sibling);
  	}
- 
--	if (!ret)
-+	if (!ret) {
- 		iep->pps_enabled = !!on;
-+		cancel = !on && iep->cap_cmp_irq;
-+	}
- 
- exit:
- 	mutex_unlock(&iep->ptp_clk_mutex);
-+	if (cancel) {
-+		synchronize_irq(iep->cap_cmp_irq);
-+		cancel_work_sync(&iep->work);
-+	}
-+	mutex_unlock(&iep->enable_lock);
- 
- 	return ret;
++
++	for_each_online_cpu(cpu)
++		update_mc_cls_masks(cpu);
  }
-@@ -895,6 +915,7 @@ static int icss_iep_probe(struct platform_device *pdev)
  
- 	iep->ptp_info = icss_iep_ptp_info;
- 	mutex_init(&iep->ptp_clk_mutex);
-+	mutex_init(&iep->enable_lock);
- 	dev_set_drvdata(dev, iep);
- 	icss_iep_disable(iep);
+ static void clear_cpu_topology(int cpu)
+@@ -794,6 +804,11 @@ static void clear_cpu_topology(int cpu)
+ 	cpumask_set_cpu(cpu, &cpu_topo->core_sibling);
+ 	cpumask_clear(&cpu_topo->thread_sibling);
+ 	cpumask_set_cpu(cpu, &cpu_topo->thread_sibling);
++
++	cpumask_clear(&cpu_topo->mc_sibling);
++	cpumask_set_cpu(cpu, &cpu_topo->mc_sibling);
++	cpumask_clear(&cpu_topo->cls_sibling);
++	cpumask_set_cpu(cpu, &cpu_topo->cls_sibling);
+ }
  
-diff --git a/drivers/net/ethernet/ti/icssg/icss_iep.h b/drivers/net/ethernet/ti/icssg/icss_iep.h
-index 0bdca0155abd..a75cda85845d 100644
---- a/drivers/net/ethernet/ti/icssg/icss_iep.h
-+++ b/drivers/net/ethernet/ti/icssg/icss_iep.h
-@@ -70,6 +70,7 @@ struct icss_iep {
- 	struct ptp_clock_info ptp_info;
- 	struct ptp_clock *ptp_clock;
- 	struct mutex ptp_clk_mutex;	/* PHC access serializer */
-+	struct mutex enable_lock;	/* Serializes perout/pps enable and work sync */
- 	u32 def_inc;
- 	s16 slow_cmp_inc;
- 	u32 slow_cmp_count;
-
-base-commit: 7cd8495c0f16275c4f9abe1cef09a7b5fcd6d046
+ void __init reset_cpu_topology(void)
+@@ -826,6 +841,11 @@ void remove_cpu_topology(unsigned int cpu)
+ 		cpumask_clear_cpu(cpu, topology_llc_cpumask(sibling));
+ 
+ 	clear_cpu_topology(cpu);
++
++	for_each_online_cpu(sibling) {
++		if (sibling != cpu)
++			update_mc_cls_masks(sibling);
++	}
+ }
+ 
+ #if defined(CONFIG_ARM64) || defined(CONFIG_RISCV)
+diff --git a/include/linux/arch_topology.h b/include/linux/arch_topology.h
+index ebd7f89..c23c6ee 100644
+--- a/include/linux/arch_topology.h
++++ b/include/linux/arch_topology.h
+@@ -68,6 +68,8 @@ struct cpu_topology {
+ 	cpumask_t core_sibling;
+ 	cpumask_t cluster_sibling;
+ 	cpumask_t llc_sibling;
++	cpumask_t mc_sibling;
++	cpumask_t cls_sibling;
+ };
+ 
+ #ifdef CONFIG_GENERIC_ARCH_TOPOLOGY
 -- 
-2.43.0
+2.25.1
 
 
