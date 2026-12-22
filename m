@@ -2,130 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CE7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 05:36:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C4C606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 05:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IsV3mbZf;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=mARUPKYn;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qZMjuuKf
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3nOLeCWU;
+	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=ew4zNZut;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=HnBj52fK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CinCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=IsV3mbZf2Vk9kK
-	fTrH1Z0A00WpHTnOzNt7S0cVu1IOTxlW/fxWrtz3/8J2B1fuUgjK+YlpyYOzklM9dwXf3JtAhNo7o
-	8vVGDSnTi7vZ/f27ybT8II4blUXZc/tvOrro+v10yug7YvC6phTpW4PBv4ZnIWozc1Ga2Z+uAlAGa
-	O2dZjiCXjYO/66wLP7/7l9X6w1jtqADSaZiNYKs9n84SX9qU9a8S+EDN7ujfDITjUItOmsWBqkg9F
-	DJ+6SXNsY8dj4d5vGvvill9tBP07Mab4SC0UvvR/4O+Fz68D9bwDZj8Lg3az0owOhWkEFZ/Lh6olv
-	7R8ec/R9pUKPXWnf8fHQ==;
+	List-Owner; bh=sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=3nOLeCWU4nKwkn
+	DkuYLHoeemXbvFrYIJC94TQ0ape6Ora9opCqAan0G3jZtny2/SxlFvhwyYEaaTtpwZjn/fUX1ea80
+	0QhbBvm2u1dZ4w1OApLfcROJA8dk3en1SLc2b5119ABiubVQUcEraQYqsA6sZNemtPif4L9CJmeOB
+	3bK+RPD6h0R2433EYKawauBjWSiVgLNhb0cf6mslEiiAIjLgJQpkkGvUQqvpejFktBtNmxe/nPVew
+	cU/oa0wyXzFUKbUC+UjUWx/kGsWl45U4NJOhDsVsLrJ0P6wIQDw8L6n5Nj/bIge+TgpRW8AL33Zj9
+	4R4V1V7/li7EpO4gU2Yg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsY8-00000009mHe-1iWW;
-	Tue, 22 Dec 2026 05:36:36 +0000
+	id 1xfsYb-00000009mPj-2JUi;
+	Tue, 22 Dec 2026 05:37:05 +0000
 Received: from fout-a2-smtp.messagingengine.com ([103.168.172.145])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsY5-00000009mGk-0a1O
+	id 1xfsYY-00000009mOx-3xRA
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 05:36:34 +0000
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.phl.internal (Postfix) with ESMTP id D3E54EC02B1
-	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 00:36:31 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 22 Dec 2026 00:36:31 -0500
+	Tue, 22 Dec 2026 05:37:04 +0000
+Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
+	by mailfout.phl.internal (Postfix) with ESMTP id 1A974EC02A6
+	for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 00:37:02 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-03.internal (MEProxy); Tue, 22 Dec 2026 00:37:02 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
 	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
 	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1797917791; x=
-	1798004191; bh=CinCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=m
-	ARUPKYnHcwtAZhRfOtmgTLOhEOQwcWnV3RB+ejgUcE8wWJZ7HvPXYEK8kOUVwFSw
-	djNWj5L0+TwEQzV8B1OItbcOFE/o+DVevFt4yVQoWtldfkeHXpXwoZyUwvo7OBj/
-	ylStOFPNKE4E0jzbRGgHlPUOX8x48aW8SUp1k6WQ9dmHVwYwifgWRhk815rk7pmF
-	i6mbMcBaoDL513YUYXAACaQAEVEYshWTwtrD/JWshYyuMw/o3j6c6eUwLd6tMoX/
-	iE3ZDEwyfyDFfXH4zJwJg9Vbv8O2z3IzNUeiJqzjBg4Q/4fpwCSVi3W9I4TDl5VJ
-	hr9aH8eN6p1EK8pXTHU4g==
+	:reply-to:subject:subject:to:to; s=fm3; t=1797917821; x=
+	1798004221; bh=sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=e
+	w4zNZutDGEqdjWIJS8mc1/fBojio9ECJEhS6+sneYwVmj+tdO0i8es1aaqV5XL7r
+	vbx+acEv8CTDrh+//LprT+Ys8ZcFccs0atbDeu7eiqQvNpPvaweh3dIzVJ4zpwAG
+	xcyBOdW7jQEf5ssESBx4HchGgLolWJHIh+/2anW9AcknzHKlr2h3uex1OJYpgRTU
+	HNXTnKwg8NzR+GcpfJXrXRShwkil/3yRDn7A9biiAwe+Pe1LlabAu4LsD/m+Ydzo
+	VIFZELvNrYJTaw1HTQPwUgM4+9kTQpkvHkIDh8tcGKvXVUcjzfZLayLb+YsbZ6QS
+	xlrOCCYSPCa6fqYJmCCng==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:cc:content-transfer-encoding
 	:content-type:date:date:feedback-id:feedback-id:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1797917791; x=1798004191; bh=C
-	inCDuyWsrjIrp8DwK0aWXiV11YpKCMDkFDemUJrmiI=; b=qZMjuuKfyuIx62VhT
-	99Wo/nzWaGaXISYTCRv2ePpaj4GW4YlZyLOvOBFCpK2PRY0tespik/SzOAoel4Ip
-	xrBK+mtORtW+4R3nSJj+nlBZyonzzHpgO8Kccj9C8nnxKqmUYpEojIOKyW1wZ6t3
-	FNhXuP2dIRv0/Ft9aoRM2bu/3cHepwa2JWaqCSh2Ep6uuIKWa8Zxpt4RFlTE2tqp
-	C6NBbciH8FxuUOubZVmZkJniDcSPSMl/pOl2v26cWC1Dqc/2oeIyixy+IH717fz/
-	IdzCj5xHktPqYo+yzmdjictXkL9owUeJEYDopcK4rmkhfsktdGBXZBSNOOaiwTJk
-	4FF3g==
+	:x-me-sender:x-sasl-enc; s=fm1; t=1797917821; x=1798004221; bh=s
+	KN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=; b=HnBj52fKGpgbFgwmX
+	eiEWI69P6fLo8VhpQZ09jmCLR47Imm84p/MwBSOHkNz3Lu9Q1F6pbyTqRCbbd/EZ
+	ZCqzSAQ3GC4dagrWIlr6t6Csv5SWc234RbeXUK3gBw37gic68YB5AdzM38lRt2Gn
+	VJz69+sJCaUuSqmRpKmu8W9Ifk2ZTsILXzqLwdWkDhUMLu5jwodvmZvaYpEvDzOj
+	gsqvyIK9rf9/ZHu/3vCxANAfBRYg80DEIAzKlGd8UOjek5Z6kee9j5EUIQYNTgAD
+	q/MbiiTy+qdCK7v9LJxLzTcAE1sQMzTftMS5wmM9B9IeksTJ1EmfZjx3SfTG+X8z
+	SL5ZA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797917791; d=gahingwoo.com;
+DKIM2-Signature: i=1; m=1; t=1797917821; d=gahingwoo.com;
 	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
 	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:TWBtM1c9b2NIt10BYLSRuzMX7lwH999d1ipLl9GqB1zmvl8
-	Ul1CzHuoHWCAnjVAbg2Q6UI0nWFelXZ7g9BVkAWod9T4nzTOFYnS6F8g2BlM3u0M
-	BBMMnAQ4COV+LuMQ8S9ZEZazyRf0ZKu4yiCTUYyOKSrrnUwgJN+flNeXVMc+cnIY
-	4+jt8gZd3aOfqmtPsgb9B7i13Mf2r0pCa+As1QTtPkL7fxzFIPE5lR04TOEEXBsS
-	C6HSTAIGliN+ntbZrwRdwDP9Ps52gQ/9J/kP2FUWN4XOT9SCfDNaLIrfR+M6N/Pi
-	7doN9rQkqqVgTFj7OqyZT/iG9nerjV6nE1ubdYw==;
+	s=fm3:rsa-sha256:GIAqiS9Hrs+K3q/peBvx3YbcQGMOrRstQOTbKwJc/ZDwwUl
+	Lgm28qdwxU2fS47lA7JUgXFwDUFTdokhiI0bxXwumrOvwwAsM43JWpPUfl/oxQX3
+	uwbrndu9SXUYTfjwKrcq3eZENHvTNbB1cpC+yJDkdDWqoP25ajn7lZq6uePoOUTO
+	INybJRUqLHNob+bmCvMQlIdhpSNFDWSBs5m+WIVAnZUf9VL9LWJahxoPRztWc5a5
+	V5SMCqoODumSYAvZq5ALpeZO1CqFYu9OZWKn0kVhNMMC2dcLzr71B3yWZpyfb9cA
+	WizmNaiJLE+yTkC2sQLWd+ELcSD+x61nSMl3E1A==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=cc,content-transfer-encoding,date,feedback-id,from,
 	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:Gmo1Du8ubwjcuPWfIFEl1RbriZdVVmbGBbvU/1W0Gys=:HBuTeh+XM51WN4MQGsfTkMJHup0vR1XJ1edosceLhPo=;
-X-ME-Sender: <xms:Xwwqa1wBA32YRyFGE6SeYAC1PsYG9TWmH1yqJr0uxSKJ4B98pc9pig>
-    <xme:Xwwqa-qHtscnlbpjPSxnZcleBHsVTpt4Q5qs5aSp2lvoXwvlG8zsoHlTSLbZcy7QV
-    cGI60O38dXwTcGJ3Nml-yl1NP_C8ccvjQ-av7e3SNG-9uV0TlC2Vfls>
-X-ME-Received: <xmr:Xwwqa31Yiw7P-CO1J3pLrS5fXQaxk5JjhPWwbL3qoWzBtWrUZzmXGA9m_8OLbj_hO7PURMluvvUjSO7BDGqB99OGYNgjViRT8AddBFYJIw>
-X-ME-Proxy-Cause: dmFkZTEjptFSMQNChIt2qBdJWbt98n/FSvtZSFO17O2fWA8zFFtt02N4vOnQ0btcg36Foq
-    MN8JD2wqHU8Bbp+uNeoGE93Z+27dO3O0gUHdJvAuGGgVGD1Y0vn6OMeApYC/rfEDce6dLu
-    /XobOHdbpHZzMGRthcZq2hi1HtxTyEWXLRvoiPxCLFiwTd11KvESV05OnNQAKml6eJpH9h
-    6lVcIxPIc5zilxUMMUjY7xs/eSw7J6HG3tk9dqYhH7ldnxqg3O85C2bizH9LKfGgUReYVY
-    fYWXeJGfL+OFqxGsg+rXLrMwI8/KQ0A0tvDgCbodUpla9SICInvnxzql3nhkFq+DoQyxNl
-    1XldbOPYeXFvpaUOxsTxYx8nJixZWZT4nXgjHlHTIgQSJN936Ne9WESoE04XH9XQIEPV+6
-    JPehGbBd1iSLyP109KiiNuFZiMv0dYL7pAmgvMs7KM3Ew4CYtC2Ct5h5ycDoMPZeFZA/wA
-    I0CFZfRp0Ld99bqY0wV1bw93XIInehg2dCiZYtF8yLWU3qIq2UC9P+6komb2UZLldwXtCf
-    OD6/pguJcExM4bbcU1E3sLe/9+vyJNDWBtVvoEp9pwxdW0m7jMO0PC8rCvCVMKNO3ivLma
-    lQKhTwKD/u6xgcBVCXoJE6JNOTCsjRuGKr6C9df2xCs/TYI9wULDjuEiGtSQ
-X-ME-Proxy: <xmx:Xwwqa3B5SZg9WTKBvUh9I73I8DmAdHat7GWR6nNZnRs6ef4AfTOgRA>
-    <xmx:Xwwqa4NaUMwWKmSQiKpbIDpR4DsMGwm8iBmPSgueyRqKqXKNP-p9hg>
-    <xmx:Xwwqa7QFzueJPwlhFM-pEPb-yJqxiQNU8xInzgt3NWBG0C37D_E_Eg>
-    <xmx:Xwwqaw7Ivd-a6kt_it_ScncwgALfxA-Cv9uqjbZflWuQb-amiJaXxg>
-    <xmx:Xwwqaz6UvXOYTISJWX4MlJl7NAeHifCQQ-2gHXSngNezaQ-g659L6BNv>
+Message-Instance: m=1; h=sha256:R4rv8JmpIZl944yXNsvgky9XWNm9UjDmm16a1snRIJ0=:sKN/c/QCHaZ04+gZ/cDctZN/QwPytZcJ+fuGriiEmWw=;
+X-ME-Sender: <xms:fQwqa67cb-r0q83ZiS_uCQL3pPKCCI-wMa_ycPfMQ4RJ-oXqlrcnWA>
+    <xme:fQwqa0DbCOl4yKAKSCd3AsyLRdXSxpTWpZ_H9YXAzTf-7ePmr1y8C794W4plT20oJ
+    2WusXLM6iPUxaEP2cqziQrqDyhwVVNHoU4nOr1PuEM1kKIoBrIhm925>
+X-ME-Received: <xmr:fQwqaw7v9VPAGRu89jzaRI9i0qJioffyi2GRSYb7gkNWke1hC93e3nYCByVCGIdDA4m87V0ajMLi0aLwr4kZCKH7N1PBOVbpynorxrFEEQ>
+X-ME-Proxy-Cause: dmFkZTFuhZnPc0uRJE3+b8OTlsYDAKq1NVRNSWoLMTzJvbyPGuWC1DfUfcrzEMGOhcjIc/
+    +j1Cn18TqZbu4JtCBff1VM3/Yokqqs/noKOknltmPwSdbKTr26sQfiCkJkAGziHhMT9uSB
+    wbquLUO30YR81or/QhCsyyM9QkcM5BawUJTpnr2BmKD5dGlVNEE7T5vJfI0YrCJLQimUA5
+    6NVgc8HO5VN5uX0tei8aT2RN2BcR6baCHg8wrmeaXo34mYISGB0s3Qrl7g7mkEbW8JDtQh
+    R1TW0rJgm4fBgrNzkjvRotIrf36rzAShRP2fsuou1WqMkaWIPCblZLXfa0bG0bsZO7zZN5
+    hqwQsbF/p6fZz5i4yAnVdwrzjUSn2X/XDLFPZ7expElZzHxcbmEsmRgc5i8jYmre4ybTrQ
+    0keZ1xDAb/CUPBnYlx2c1nF5SQ7LYf17zxthZd0Vu/0bcJ7M7Q0cvU/aIUhfNeRDuclpvn
+    DA7dqYZXZDFnk1Cj2q892LsjTiNeShkwxr77ZnuAdQ0hnMUWf6dqGdoOaeETuH/6WwPyue
+    zP8w/pF68xJYuQpzD+VIRLhzxaD9vgYlim9RW4R+yA3Znzwn2D90U5q94zTMjuREMVr9Hl
+    pcSXmco2zzbTTkI0Ru7CdlM6TfURRAjF8aa8MvX0uial+MRwxsKcNWunOHXQ
+X-ME-Proxy: <xmx:fQwqa9v8K-bLVA4Irqj7S_TiV6QpKIYLTxLGqubFNktklYgQVtGQMw>
+    <xmx:fQwqa16PMqWtatngxCJ3DCvCqQWkeEuVZ31nblzmo1QEUtE6DmkZEg>
+    <xmx:fQwqax2EKAZtAqgmDOBKg-xd71IhpVCJiAL6BJFMhWWxxOrgMrHxvQ>
+    <xmx:fQwqa4jBWCqIQMJ6UY-8Xe5g8kac72_c3LjzFHTXvxXNAtiDVfVfOA>
+    <xmx:fQwqayeh_IU-H0Khrx1KRkD0hIMMFzuY15zJwEY89x7Jz0FYqvTpduvN>
 Feedback-ID: i7a5e4b5f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 22 Dec 2026 00:36:27 -0500 (EST)
+ 22 Dec 2026 00:36:57 -0500 (EST)
 From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Midgy BALON <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
+To: Anton Sovetov <anton.sovetov@gmail.com>
+Cc: joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	heiko@sntech.de,
+	tomeu@tomeuvizoso.net,
+	ddrake@baylibre.com,
+	sidong.yang@furiosa.ai,
+	chaoyi.chen@rock-chips.com,
+	iommu@lists.linux.dev,
 	linux-rockchip@lists.infradead.org,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Joerg Roedel <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Simon Xue <xxm@rock-chips.com>
-Subject: Re: [PATCH v11 08/09] accel: rocket: Return the error when a job of a submit fails
-Date: Tue, 22 Dec 2026 18:36:02 +1300
-Message-ID: <20261222.reply-v11-08-eintr@gahingwoo.com>
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] iommu/rockchip: Disable paging on banks that still page before a force reset
+Date: Tue, 22 Dec 2026 18:36:33 +1300
+Message-ID: <20261221.reply-iommu-banks-anton@gahingwoo.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261221115702.99742-9-midgy971@gmail.com>
-References: <20261221115702.99742-1-midgy971@gmail.com> <20261221115702.99742-9-midgy971@gmail.com>
+In-Reply-To: <CANLiQWot44KOq8A8dQGt0JNoX=BvH2T+HryMEV05qC6iLydidA@mail.gmail.com>
+References: <20261123235154.315460-1-gahing@gahingwoo.com> <CANLiQWot44KOq8A8dQGt0JNoX=BvH2T+HryMEV05qC6iLydidA@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_213633_277506_AB5D7372 
-X-CRM114-Status: UNSURE (   8.64  )
+X-CRM114-CacheID: sfid-20261221_213703_053784_FD3571DC 
+X-CRM114-Status: UNSURE (   8.08  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -145,22 +143,25 @@ X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Midgy,
+Hi Anton,
 
-My correction on v8 was wrong, sorry. drm_gem_lock_reservations()
-returns -EINTR on a pending signal, not -ERESTARTSYS, so the kernel does
-not restart the ioctl. The replay comes from drmIoctl() in libdrm.
+Sorry for the slow answer.
 
-Could you replace the second paragraph with this in the next version?
+On the RK3576 the MMU fails first, and only after a job timeout, which I
+force in the test. I have not seen a job that never runs there without
+one. As you found, this patch does nothing for a single-bank MMU.
 
-    Jobs before it have been queued already, as before. If the error is
-    -EINTR (a pending signal in drm_gem_lock_reservations()), drmIoctl()
-    in libdrm retries the ioctl with the same arguments and the queued
-    jobs run again. Avoiding that needs a two-phase submit (prepare and
-    lock the whole batch before pushing any job, as panthor does), left
-    as a follow-up.
+I have never recorded bit 0x10000 in INT_RAW_STATUS, so I don't know
+what it is.
 
-The code is fine as it is.
+Your symptom looks like what I found on an RK3566 (TaishanPi 1M). It
+counts the command stream in single entries, while rocket programs it in
+pairs, as on the RK3588, so the PC fetches only half of each task. With
+that changed, a 1x1 convolution went from a 524 ms timeout to 0.6 ms
+with correct output. The fix is 6/9 of Midgy's series, worth trying on
+your board:
+
+https://lore.kernel.org/all/20261221115702.99742-1-midgy971@gmail.com/
 
 Jiaxing
 
