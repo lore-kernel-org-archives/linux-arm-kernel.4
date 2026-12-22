@@ -2,64 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F869606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:40:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF4E9606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 08:42:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YZYlmOHt;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=lUMOGeFv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ubDWrAVI;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OqWvG+1B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RMGi2XbigAMU81+J+b4aWOT1JV1GHyTp5OaLJ9XPX/Q=; b=YZYlmOHtdx9VEhkbB+VD2f2OvG
-	YhC3MZEilGO0sdPx1/OjkfowCmV/r7AL6ekEORD7Wc6dSX96EHV/6Ap1dl9ABLBLpyrSlUuAVaays
-	ZMQqGak9PO7s2NCfzhiMUvv7otKHYUZPpTt0YKkavoNBbqbZv8M40QkRVCdR2Bd30wwnyX4T3DTJq
-	w9f0ExMEDXnEQzF0NOSnRlGyUDVSSZ2qbQ3fI+cxovhh/8PxUMDqmYtfMXIh2NkaEbCbSD50taqla
-	EZkSqiZviPvMsqfhJispS1Y6kbdnlXCpbu7xIcKmZxVUyxJ9+1TZSwkuh/NLDrFXzWj4U+8B7wmij
-	Cr/CYOYA==;
+	bh=wB4YAJ6dYwDG8cZ8YXbsST0bdcEPXU16a0vUj+tMB6c=; b=ubDWrAVI3HlknHjtSPxthhARau
+	EGMgiznvJOanJbqX0lOx/O0lbpDqdMs2OXer8swmtJBdsl3/CiYjL3rkcRejtxg8/epjQG2A1sN5Z
+	r6KDY//iA5G+qCX0muNBrrUi/zGG3MLfquKk7YMuWYRAKL7AujUAszbCxY+yXTWk597pGeHEFR4lJ
+	ICXNGCpfLXeNHg3jjlD/siibsEea69ZzDBWbydWQ/zy3QIfg99B6wVf9vjt81TT/irY08TyMBoeRh
+	HFHbxgV23qajsxbOOzbIibtGw2v94FzueJzd5KeQV5sp+2qT12EduVyMlOGSaKbBPyeKUKGvY7FkS
+	8oBf+E5A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvQB-0000000A7Xk-10nC;
-	Tue, 22 Dec 2026 08:40:35 +0000
-Received: from out28-50.mail.aliyun.com ([115.124.28.50])
+	id 1xfvRQ-0000000A7rM-0x4o;
+	Tue, 22 Dec 2026 08:41:52 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvQ2-0000000A7UF-2d4c
+	id 1xfvRM-0000000A7pS-1a8D
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 08:40:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1797928823; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=RMGi2XbigAMU81+J+b4aWOT1JV1GHyTp5OaLJ9XPX/Q=;
-	b=lUMOGeFvJ2iqLB2VwwjU75j32ZMtwmHRD8r9O1VaDhd3lLRzYVLmM0C4E1fi+2WwunzoEgh9tmKhgbjfM4KutIDOMUMhmea4s6+Tl+f8luiUSp1tF3Vrn3ZB9A3dewb8Dcjl5E9qn2u3K/7AEf9C1D0uURH7knUJdqRym2KcvgY=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07731075|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00225422-0.00168377-0.996062;FP=10031617889775882106|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033032106048;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kTc3L.8_1797928821;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kTc3L.8_1797928821 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 22 Dec 2026 16:40:22 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Wolfram Sang <wsa@kernel.org>,
-	M'boumba Cedric Madianga <cedric.madianga@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] i2c: stm32f7: reject an oversized SMBus block length
-Date: Tue, 22 Dec 2026 16:40:21 +0800
-Message-ID: <20261222084021.896686-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	Tue, 22 Dec 2026 08:41:50 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id E81EB4E41A86;
+	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A5C5F602E5;
+	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D3BD103C1A6A;
+	Tue, 22 Dec 2026 09:41:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797928901; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=wB4YAJ6dYwDG8cZ8YXbsST0bdcEPXU16a0vUj+tMB6c=;
+	b=OqWvG+1B3IrehoVjj4vXhpz0VFImxyRyiStyGyhxsLOE/iUPe5Mo/zTe/JUfyB9R15Od4C
+	sfaN9JFkQBsVBb8IO/egNf5/GKBeLvQtDUej73jotZFn8bSE4TpTUCLYp4m3dwouAtvzuB
+	JvONYh6o1AqcRLmvyYnJgmjty0FIKhD/bbC9/GBVv2ZGdBvfkrDPYpH/f2/bj5XffSi1+0
+	BNm6Yp9Jb0mt0akI5iSEiBUDLuUuDd8n7gQbgIxVT7wouKbhRzVJ2ARyUk8Ph65lYyk5dU
+	iIyCI/HwNLrwy6CSrM3qlW/nlcl9sKn2ZguNWm0Ri2nuojWv9YLyoc3uwk0yBQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
+  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
+ Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
+ <valentina.fernandezalanis@microchip.com>,  Daire McNamara
+ <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
+ Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
+  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
+ <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
+  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
+ <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
+ Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
+ <nicolas.ferre@microchip.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
+ <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
+  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
+  linux-riscv@lists.infradead.org,
+  linux-stm32@st-md-mailman.stormreply.com,
+  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
+  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
+  openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk> (Mark
+	Brown's message of "Mon, 21 Dec 2026 16:47:01 +0000")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+	<878q1nddxf.fsf@bootlin.com>
+	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+	<878q1iaakj.fsf@bootlin.com>
+	<7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 22 Dec 2026 09:41:22 +0100
+Message-ID: <87wlp1907h.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_004027_046377_13C95A20 
-X-CRM114-Status: UNSURE (   8.08  )
+X-CRM114-CacheID: sfid-20261222_004148_551192_707F2FFD 
+X-CRM114-Status: UNSURE (   7.20  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -72,51 +109,20 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For SMBus block transfers the first received byte is written to the
-NBYTES transfer counter without validation. The remote device controls
-this byte; a value larger than I2C_SMBUS_BLOCK_MAX makes the controller
-receive more bytes than the smbus_buf array (I2C_SMBUS_BLOCK_MAX + 3
-bytes) can hold.
 
-Discard the transfer when the reported count exceeds the SMBus limit.
+>> So I guess I'll anyway try sending this massive 70-patch conversion
+>> series (still working on it), you'll tell me if you want it to be
+>> handled differently.
+>
+> Sure, that sounds good - base it off -rc1 when that is released or
+> something.
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
-
-Fixes: aeb068c57214 ("i2c: i2c-stm32f7: add driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
----
- drivers/i2c/busses/i2c-stm32f7.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/i2c/busses/i2c-stm32f7.c b/drivers/i2c/busses/i2c-stm32f7.c
-index 2e1cc6a92b81..c3b76efbc601 100644
---- a/drivers/i2c/busses/i2c-stm32f7.c
-+++ b/drivers/i2c/busses/i2c-stm32f7.c
-@@ -838,6 +838,12 @@ static void stm32f7_i2c_smbus_reload(struct stm32f7_i2c_dev *i2c_dev)
- 	 */
- 	val = f7_msg->buf - sizeof(u8);
- 	f7_msg->count = *val;
-+	if (f7_msg->count > I2C_SMBUS_BLOCK_MAX) {
-+		dev_err(i2c_dev->dev, "Invalid block length %u\n", f7_msg->count);
-+		f7_msg->count = 0;
-+		return;
-+	}
-+
- 	cr2 = readl_relaxed(i2c_dev->base + STM32F7_I2C_CR2);
- 	cr2 &= ~(STM32F7_I2C_CR2_NBYTES_MASK | STM32F7_I2C_CR2_RELOAD);
- 	cr2 |= STM32F7_I2C_CR2_NBYTES(f7_msg->count);
--- 
-2.50.1
-
+Yes
 
