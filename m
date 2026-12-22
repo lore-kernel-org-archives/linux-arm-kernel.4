@@ -2,74 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6E07606A6A8
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 10:31:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 712E1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 10:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1bN4Fior;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdhJWmV0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sbwu5O6l;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oUc5LAQV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=; b=1bN4FiorZWEFVM1vNM+FmTaIn3
-	ATwCSj2E9SuTBW5UXdnIGOoMoFw+28lbQbp4ibMHrbZq8hRlGjDp48ZrbzqdL6h3fP+UouknMb0mT
-	jDk5ajTgtsD1n7yBCu8bNMKciFSdUPmMR6iZ0LafgvsrAyrAEMNgIt55Q8PPHxaMielcwDzRDxoX2
-	LhZJkCC1cLfasm6KiX1yCS0U6Mg9BWnovd5I9A5EuW+9iel6zFfR/HcXUSA//u3zrKnqltVEbjllP
-	qKJPJdxXBQH77HjIO5boIJBb2okMEJEfmAnsXq9s2YFDwc5mrdGsHLmew5O0GWxCqbx+p+rfcECI3
-	2AFnVZ2A==;
+	bh=FPlw34GDprIZlhinkWX6HaVzFshExORfiV69msB8psk=; b=Sbwu5O6lewmo1wewcIZXjWELYw
+	llCLSocR5dpZ3LmDCyZrV5I0a4H45B7xhQP+ATO4nwdT8t0+5yKv1pnmMU+3RwPNklwFAjfdGQzd/
+	v+aEhDG8Kj6Qj1Atn8Zeq0hxLjNBOwm6riEoCKVIb6Erg8Tdw/NaTtGZPXaB8RROHsg1mqHwq3hDK
+	QLVoETp4kIXku6Uc0iKEIwGA/s4Rnc23cWLCE8+/R4IO7XR7vMI66x9hxz8IayJQyqWlutaEL8vvk
+	UGAzqKv7ydFGIAcf77uezUP44yIbKmpxD/drN7OCkse81XDLo8s9XlJXXtxQPtwDrmi28jTLlS1wH
+	kZvD8ZrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfx99-0000000APPB-3Sv5;
-	Tue, 22 Dec 2026 10:31:07 +0000
+	id 1xfxD9-0000000APpK-1XB2;
+	Tue, 22 Dec 2026 10:35:15 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfx8s-0000000APKd-0ttY
+	id 1xfxD8-0000000APpE-3ZOn
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 10:30:50 +0000
+	Tue, 22 Dec 2026 10:35:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D8F964374B;
-	Tue, 22 Dec 2026 10:30:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9E8951F000DD;
-	Tue, 22 Dec 2026 10:30:46 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6120F41416;
+	Tue, 22 Dec 2026 10:35:14 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A9C701F000D9;
+	Tue, 22 Dec 2026 10:35:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797935449;
-	bh=LrbLW0XP4prhXKf+YT9Bk36QMaWmZEv6tEIX7Vj9gFQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XdhJWmV0rXb43r3E+QNE76+u2W8DJTy3CvDDfzCAEmhV5p7N07TR7ct9vbesxu986
-	 innkLerRrmtQwYxy+RTkdfNUX4H7o0LONvEmR3zmVaTeVry2CCUO7+0nCvqts69wdI
-	 Rq9kSLYGsoevtkD2E1ThHN3+8T/U0X9EFDnDJlJ+RMJpe0Ar9tjG+moHBkFFdSvrvL
-	 Lro6aqJXX2bIFXs13D+cTJq3smf4WWJW2K7d0Gg9P3JpPw50FRg+e4zH+4n9AUO0AJ
-	 Mi6UnGKZDB4xGrPruK5iuDjvgGhSXvIjrMs4FGiTtqp08Ikf+DXdVMszqYtVjv2E5x
-	 HjJSVd4TFZlgg==
-Date: Tue, 22 Dec 2026 10:30:42 +0000
-From: Will Deacon <will@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
+	s=k20260515; t=1797935714;
+	bh=FPlw34GDprIZlhinkWX6HaVzFshExORfiV69msB8psk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=oUc5LAQVvSZUh4SuCYV32Zs0CSbYB2XCKojgA8U3H4OdBZ4AumlgHsX6yMuaUGKic
+	 e6hc0sIwgR/PhriIILMQl53D11BfVNNc0RdF9bqTdunLCdlAapMapd2DbWverV3zm8
+	 MZ/7NYULJMeGhjC39blp2qVJ/3DOlZHU8JTQdHlFZauBZI+yKnh/IyZgi5W7vg2W6y
+	 lZ8rgfOBwOMIijWB6pryXi34rgepWR0Ubkq3iqChdwtYljAi4jblD/RLqDDzQ+4Wr4
+	 g6fxvRLFG38iS0FnO+JRLqkRtObXBif/eoxh8YRb4I8pfRtEFQu5drAY45W8wD1gY5
+	 6niODsAE21dZQ==
+X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
+From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
+To: Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>
+Cc: linux-coco@lists.linux.dev, Vasily Gorbik <gor@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Christian K?nig <christian.koenig@amd.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Joerg Roedel <joro@8bytes.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Marek Szyprowski <m.szyprowski@samsung.com>,
 	Robin Murphy <robin.murphy@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>, Val Packett <val@packett.cool>,
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org
-Subject: Re: [PATCH v5 02/21] iommu/arm-smmu: Add interconnect bandwidth
- voting support
-Message-ID: <aypRUlGOmcN63u9-@willie-the-truck>
-References: <20261201-smmu_interconnect_addition-v5-2-4d22c4b85e30@oss.qualcomm.com>
- <20261222015853.1089366-1-fabricioakio@gmail.com>
+	Steven Price <steven.price@arm.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"T.J. Mercier" <tjmercier@google.com>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>,
+	Dexuan Cui <decui@microsoft.com>,
+	Andy Lutomirski <luto@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	x86@kernel.org, dri-devel@lists.freedesktop.org,
+	iommu@lists.linux.dev, linaro-mm-sig@lists.linaro.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-media@vger.kernel.org, linux-mm@kvack.org,
+	kvmarm@lists.linux.dev, patches@lists.linux.dev
+Subject: Re: [PATCH v12 04/37] s390/mm: Clear memory before making it shared
+In-Reply-To: <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
+References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
+ <20261216053807.127524-5-aneesh.kumar@kernel.org>
+ <786914c9-1d5c-499a-91c5-7f77aa97f958@linux.ibm.com>
+ <e7605911-0d29-4b57-b265-de3588513178-agordeev@linux.ibm.com>
+Date: Tue, 22 Dec 2026 16:04:58 +0530
+Message-ID: <yq5azetxk3hp.fsf@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222015853.1089366-1-fabricioakio@gmail.com>
+Content-Type: text/plain
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,40 +104,58 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Dec 21, 2026 at 10:58:42PM -0300, Fabricio Akio wrote:
-> On Tue, Dec 01, 2026 at 09:01:32PM +0530, Bibek Kumar Patro wrote:
-> > @@ -659,6 +699,8 @@ static const struct arm_smmu_impl qcom_adreno_smmu_500_impl = {
-> >  	.alloc_context_bank = qcom_adreno_smmu_alloc_context_bank,
-> >  	.write_sctlr = qcom_adreno_smmu_write_sctlr,
-> >  	.tlb_sync = qcom_smmu_tlb_sync,
-> > +	.runtime_resume = qcom_adreno_smmu_runtime_resume,
-> > +	.runtime_suspend = qcom_adreno_smmu_runtime_suspend,
-> >  	.context_fault_needs_threaded_irq = true,
-> >  };
-> 
-> In fc543b428340 as applied, and in next-20261221, these two lines are in
-> qcom_adreno_smmu_v2_impl, not in qcom_adreno_smmu_500_impl. The hunk's
-> context is the same in both structs, and git apply of this mail on
-> fc543b428340^ puts it in the first one (offset 27, the other hunks 33
-> and 37).
-> 
-> So qcom_smmu_500_impl0_data gets the path in icc_init and
-> qcom_adreno_smmu_500_impl never votes on it. I have no SMMU-500 board
-> to test.
+Alexander Gordeev <agordeev@linux.ibm.com> writes:
 
-Thanks, this is probably due to a conflict with the identity domain stuff
-which initially broke the build :(
+> On Mon, Dec 21, 2026 at 08:17:40AM +0100, Christian Borntraeger wrote:
+>> Alexander, Heiko, Vasily,
+>> 
+>> can you take this via the s390 tree standalone?
+>> Catalin is right that we should memset before sharing.
+>> Can you add
+>> 
+>> Fixes: 64e1f0c531d1 ("s390/mm: force swiotlb for protected virtualization")
+>> Cc: stable@vger.kernel.org
+>
+> Added the tags and applied.
+>
+>> Am 16.12.26 um 06:37 schrieb Aneesh Kumar K.V (Arm):
+>> > The comment in share() warns that sharing operates on whole pages and
+>> > can expose unintended data to the hypervisor. Memory whose previous
+>> > contents must remain private therefore needs to be cleared before
+>> > uv_set_shared() makes it accessible to the host.
+>> > 
+>> > The common CoCo allocator masks __GFP_ZERO because a private-to-shared
+>> > transition may modify memory contents, and currently clears the
+>> > allocation after sharing. On s390, that ordering could expose previous
+>> > contents before the clear.
+>> > 
+>> > Clear the range in set_memory_decrypted() before calling
+>> > uv_set_shared(). This also establishes the zeroing guarantee that
+>> > subsequent patches will use to remove redundant caller-side clears.
+>
+> The commit message does not entirely pass for a stand-along fix tough.
+> Whether e.g. this wording holds?
+>
+> uv_set_shared() makes a page accessible to the hypervisor with its
+> current contents. dma_direct_alloc() and the dynamic SWIOTLB pools
+> clear the pages only after set_memory_decrypted(), and the atomic DMA 
+> pools do not clear them at all, so the host can read stale guest data.
+> Clear the range in set_memory_decrypted() before sharing it. 
+>
+> @Aneesh?
+>
 
-I also can't test any of this stuff, so I'll have to rely on the Qualcomm
-folks to send a fix for this if it's broken, as it's now in Linus' tree.
-I'm also going to be away until the 4th.
+Looks good. One small nit: allocations from atomic DMA pools are cleared in
+__dma_alloc_from_pool(). This may not be directly relevant to this change, but
+the proposed commit message suggests that atomic DMA pool allocations are not
+cleared at all.
 
-Will
+-aneesh
 
