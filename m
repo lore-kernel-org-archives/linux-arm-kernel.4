@@ -2,172 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B4EB606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 14:26:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3A30606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 14:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tah8t2/k;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=icVD6lAr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZZFKs1vR;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=siemens.com header.i=florian.bezdeka@siemens.com header.a=rsa-sha256 header.s=fm2 header.b=gUKffXXu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8aaY2tqn/NbEophnWqU6tGrU7DLZ9IpPvlsEpLASA7k=; b=tah8t2/kpuxc1CZXuHrgAhFhz9
-	2Xi4gmPIE6DJROR4mThA+3Fzrbr2yJSarSqye33Whj29zPaL2hFOYVNb76r5ZWNZ7PnfQDgtLuXpH
-	KsilfOOIIOucej5X7XG/oULWbKvVgc1KlvHS4hxtHJKZCuZQuHdkbbs7VVBdR8yvn12GUuBUsoCbz
-	Ebx0yRs9/wiyPeC640AtvHTr+K/Z2EBu1GfI+KNS+U5d3vq3oRPEKMOQufo/LEAG5xcb9ObbyHA67
-	7ZFXu3H5zJmil4YvKX+gva5FI6v0eTyHSv6j9Pqdrs1I0cBZvUSpwPB3G8w5eilR5CX7xis3wQ2J0
-	eZMpPKUQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:To:
+	From:Subject:Cc:Message-Id:Date:Content-Type:Content-Transfer-Encoding:
+	Mime-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Y1JoCUoqQsrq9jJm0f1DmoMCWFFXObvk6drNEPmI6iM=; b=ZZFKs1vRnJmKwT
+	zXJxDtXDjmCQW4zleOO9UP2plbRC/tftkfzv3Wj2LRFar+j1lv4dJ5r7tloXXw4YepM4Ozr+ryEY/
+	5R7ijh+DJwalksImEI92i85HA7IO8+SC8VP1mzOb9Y/kcKY/wsrTuNGySF+9Wllx3we+v13Gz3p5v
+	xyk2MDCRv3Q5ffUD1a/0GfylUSFJntvNKj5p26f5gyXJ8UsAMzG6iUOuW7leSSF0BfxHhLsjZ0W1n
+	Vn2NWR7FaKGtRcH3uWw+K7UOyQtOqXaocO9FtnvhBzV2Jrt15/oAa7EdFqPNCoxaa/rkYqocmWzhk
+	EEmR1ONJO9gNmu7UYmzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0oP-0000000Aqk8-1v0E;
-	Tue, 22 Dec 2026 14:25:57 +0000
-Received: from mail-centralusazlp170110009.outbound.protection.outlook.com ([2a01:111:f403:c111::9] helo=DM5PR21CU001.outbound.protection.outlook.com)
+	id 1xg0uz-0000000ArTl-3bu9;
+	Tue, 22 Dec 2026 14:32:45 +0000
+Received: from mta-64-226.siemens.flowmailer.net ([185.136.64.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0oM-0000000AqjT-0kvE
+	id 1xg0uw-0000000ArS4-0gy3
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 14:25:56 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZATq8/IHamCXDsUoNgldXUFGeKw5IADpAlvEkE89NbDtfr3WKNxYMMX8kSYC6B7k0j+BKPiEBYZXGfgayCXU7iSdnfACPpHFNyNiuhPbEO165SOAtiCEQpvhHHV61op9Qvgnp0OfoExHCyqaJnP/32lYlqxqoN+1g3JbpZgWk69glTr4EG1gS+nr/+hqacvQV+T0iLHxvxPsMc2wAw18wvCNjKGO/9uY08T10SswQR5V1mXuO+5acJvumOj1PVqfZafqFMUpoTRUQwHck/jIs8S/V7+ljCETDioMAMhnvm8QDQP98eDH8PBmDwm8SOzvLCRyCxRfSp0ct0VOxRaFpw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8aaY2tqn/NbEophnWqU6tGrU7DLZ9IpPvlsEpLASA7k=;
- b=V8RbzQe/HgyPuAeY1hL+GyNyaHleF37N/22UmozcA0v6XVZoCLbiCIl7a6QTjEQ8d9Oj88Jqt8BRloyUvXFNCYnLwxW0PgGRbB/EKyIx/nfeGX6xRt185dagVxnMiNMitd0uF1FXszawXJzcA/gMClMX/eD/ZcLw7bi8XEbslUQ6aCbRvAs0jAEHpc61TpbFoS7nusKNYjwqU4rUcT8b+BObTVn126JuA2N/T/mUOWIsIJK7Gu4cmjZ697mAij+3MzP1yiCUPFITOQkvwTKI0vZ4Cb35j7aeBZ5/rlginfjoATpNZTq/PZQYDHMvZnpGSH1L25WPZxqvpH1X1+EnmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8aaY2tqn/NbEophnWqU6tGrU7DLZ9IpPvlsEpLASA7k=;
- b=icVD6lArYvF8g9syrqoKsMwfqjtOqcrERbu7BWJkp1R4qRKJftDO6j6iAW5AAVYGlnAZ40XJFdXOAVEp31W8ZtAXMzZolKr9brFsvw4lao5+sd/u9peLV9EGihgFqEIlOzFyHZLSybmp/OW8Ear9PbTZpaLiym/kp1xjGZKjgoE=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by PH0PR12MB7837.namprd12.prod.outlook.com
- (2603:10b6:510:282::13) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.13; Tue, 22 Dec
- 2026 14:25:41 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Tue, 22 Dec 2026
- 14:25:41 +0000
-Message-ID: <7d0f2132-3a96-489b-9f72-75fdbb8ae631@amd.com>
-Date: Wed, 23 Dec 2026 01:25:29 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: Dave Hansen <dave.hansen@intel.com>, Borislav Petkov <bp@alien8.de>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
- Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
- <20261221151744.GD130723@nvidia.com>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <20261221151744.GD130723@nvidia.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SY6PR01CA0146.ausprd01.prod.outlook.com
- (2603:10c6:10:1ba::7) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	Tue, 22 Dec 2026 14:32:44 +0000
+Received: by mta-64-226.siemens.flowmailer.net with ESMTPSA id 20261222143236e450e6ea6400020752
+        for <linux-arm-kernel@lists.infradead.org>;
+        Tue, 22 Dec 2026 15:32:37 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; s=fm2;
+ d=siemens.com; i=florian.bezdeka@siemens.com;
+ h=from:from:sender:to:to:cc:cc:subject:subject:content-type:content-type:content-transfer-encoding:content-transfer-encoding:References:In-Reply-To:Date:Message-ID:MIME-Version;
+ bh=Y1JoCUoqQsrq9jJm0f1DmoMCWFFXObvk6drNEPmI6iM=;
+ b=gUKffXXuxvhxIQUcsD8T4ZibKGGtxG+d3yjZSf5OXld9qUe0HOZDcrJWm6goqOi+Z/kjp6
+ VlKAtkxd2gLcwfMRictriCcJdo0mdKZ6mAuKV6saB1IT/cfIh9N2joWoRDCdQrX7z/hjMPYN
+ aDT4mrP+fEBOGP2KsWBnI6I0GKMt521MCZANLt4G4BOuffQ1UJ6wH4b5Gs5vnvxNO4UdXvNC
+ e+Rn61VAJHCfREYk8WgTSpI644TVieclF8acXF99p2faDxDxl0A7q/xtNQoo4RFxPjp6aNJb
+ UgoAJzNZn44RxWzjSEYneDDfjAtCEr/laYj7iaR/U7gk6QMO6g8dNkzw==;
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|PH0PR12MB7837:EE_
-X-MS-Office365-Filtering-Correlation-Id: b43b77db-8ccb-413a-399d-08df603774fc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|7416014|376014|23010399003|1800799024|18002099003|22082099003|10067099003|261009223027099003|261021121427099003|261028144727099003|261022105027099003|261026140227099003|261102123227099003|261022075727099003|261026121527099003|11063799006|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info: ffB73hU2raoj//3UL5n9napIS4rnPDKNPO75YFF1MT4qL7u8t0+uz6slVaf0+Bfc7dHScI3Y90Xd3pzi60KWrnzfPG2T6sirRgkgmY6bCzsEWhJKXPZze+Z+6gDWJVU1od6NGn1iuCsRap12AiBN53dgkxGEA11qt2px49JSi0zN+I0GmT6T1meymutcPuQkVWAqajRFsYn41SnTX6WGqr5v6hQCtZcXzMm5Xrxe83GDSV//FMFnYOYWGgP2MTXXaRPJGYTYFwPJlBstP3REGtuSZ+09y9YH6MOQ7KxbEbjeB37kKyv4SYyD51mSZqYT3q2Uq0aA51kuLz7fafT57sX9c+U9v2nfgLr/LqT5asFfXCuP1w4X4UR5PGqbSTQMKciVporlHZWIgJGZu9hhiKv/yETRznWNrsmGI5eHJ/kF/xJaEedOwQHL9GZqEPvoe0JBr6+Q/Z7+URx9hkdHyxTy+0oq4+Ezc6WvUHEyyxej85FrVzdD0oUeXBty7CJkD1SitHTBk2h4p3Tt90qTFQygRk61SJXrig3YDtc8cwCt5cb+TYu5irUxcgYYfVblPIKVpJkcTgDWY0OHjelCeAEFl7AoYteNV/DJu5iWfy5Qane7bWpOMRSy/Bz2aY8Cz48cAuJr1c810JvPt9F1x903sHy7LKASG/b4TlRtzzg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(18002099003)(22082099003)(10067099003)(261009223027099003)(261021121427099003)(261028144727099003)(261022105027099003)(261026140227099003)(261102123227099003)(261022075727099003)(261026121527099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?dHlxQlNXRFlkbDYzSS85dlRrQTZ1eEVVYmFrbWptMGZweXpUTG40NEFVY1Fx?=
- =?utf-8?B?SnF1NUVuN3JOUHc3YXhBZmRZZEtTV3FFaXZMMHhhK0FtcWRJeUNoUW0zNXNv?=
- =?utf-8?B?RGdjZDJGRmZ2d0MwOExZWEZSUjcrSjUyLy9pWjFndmtTamh1cW13bEpucWRu?=
- =?utf-8?B?eHdhTzhwMTNZeElHN3huemlaSlFpZ0JEU3lYSG5QZmFzZFRVN2VwSUNtSDdR?=
- =?utf-8?B?NCtwMWZhNEVKWXB1Y0tsZTZHOWRKeENCZ0pnQjh2OTAvcEQ0czk3NFJJaUVU?=
- =?utf-8?B?b2ZjTm1EQURoekpOTTlaWGgwSGdaQmxYTXIrd1VFdnJ2TnUxUjVtRzdXdWdw?=
- =?utf-8?B?VXBvNHBjVEhLazZwbm9NV3NYd1ZLVDc2Um1YaytabzErYUJmVFBIazlIMVQv?=
- =?utf-8?B?OVRsdVhMZGJUSk5GQzl2K1IxYWtPVjJqZGZHc2w3U0RZRjFwOFBCbkpTSHRh?=
- =?utf-8?B?T3EyblE4ZmRTSVVDVGpkUzF5T0dDMzV3Tm03WUd0R210WkFPbDdVV0hUTEZC?=
- =?utf-8?B?N3AwNEFCQzd6cWt4cnllV0xnMWk4K25PSG8vbDAyQlM1bkkzcm4zN0VDRWIy?=
- =?utf-8?B?SkZwT3pDSktIQ2ZDa21XbGxNNHAvWWs4ckJYbEM0Yk5tV3RrRnZkS01sZHFM?=
- =?utf-8?B?U3pnZm9PdlR5QWZDRGxER1hCamdUaDJjT0VpaXdzNkNkbFVKTllOdUNUWTkw?=
- =?utf-8?B?cWxlbVhna2I2TXZtQ3l4RGN0Z2RqNkpSUnJuU2VQb1BXc0E1c0RhMVk4Y01R?=
- =?utf-8?B?cnVwSW12d1lIRXVWaldxOW9GL24zd25lU3BtOWJjYUpjdFdZYy90eTF5VU1E?=
- =?utf-8?B?T0hJVmFRYU9sKzV0WkVNQzRMRWNrMWRIcFRuOUVmKy94UjFsWU9iREpHR0Zo?=
- =?utf-8?B?SXJBQTN0NS9jK2tDUExZMXJlYUl3NE9jOEJLV28xSWxWVHlvZEZMSUxnZE84?=
- =?utf-8?B?dlZ1V2YrRWx3U0NwZmJCeU44dnZKcWJQQUwrY1k1NjdmbjVOSG1XOXFxdEVs?=
- =?utf-8?B?V0F4MWJJam00RFNSRUkvYzgrVm9OdG13NE1LSHg1VzduSTk5OWJ6djVyYWdv?=
- =?utf-8?B?NnJ5WG9hbUdtQURkNjFaNFN2aC9xUHBsTk1PTjh6WW9HcVlpV2tkQmY0cGVM?=
- =?utf-8?B?dkZRcnFWV0lwKzBMOGF0VnJxcUJWdzU5STVTQzU0ajVzaCttWGZsVXVYVERV?=
- =?utf-8?B?TCtJWi81U3Vlc2NUT0ZuWnJsVnFKUGk0bW56UnlQSFA0c2JEcjRoRnVPSEZL?=
- =?utf-8?B?aUkyVm8wU1IyMWtFNFM2RFc3YVQ2c1lQc1VpeGZSc0N5NHVvWGZSTllzYnI4?=
- =?utf-8?B?eExMYVB6WTgzSTVzbkQrZHhqampRT216WXgwK2htdjh2RmlmMWNLT3dMeW0z?=
- =?utf-8?B?Q0I0RWNhaWRIZ3dGckN6MFBObmQxSnVURmtGa1hLbTgydDZudFp5TVVnL09I?=
- =?utf-8?B?YThycVdrWFFhUm1WRG1uSW0zZ05QTU1WdE5oWGc5aWt3K0Z2OWdNbUpvRjJm?=
- =?utf-8?B?Q2VkR2JndUpXMGQ5Q1BBeUlDd2h4L3VXRGJ0ZXh4ZGxoNTFXVHl4NWkwbTJ2?=
- =?utf-8?B?TW5lejFOc3BzMm92czJiT2c0enkrNFdhbittdFFvUlNnZnBKYnFwd2kwRGl6?=
- =?utf-8?B?a3BxN3hjN21DeVFLZnpCTU10NlN4bUt2cVhkNVNkRzJzUXRyZ24zbTd1cVdy?=
- =?utf-8?B?bEJ6eEp3cjVMS3NiQjlqR1hSTDA2ZFgwWmRWb20yQ2VoVVF2S21vRGFMME82?=
- =?utf-8?B?REdFdDFTbDdsNXpwUkRYNVFWdFAwQnlZczhXVWpTeHYyMWdqTElrRVNNK3BZ?=
- =?utf-8?B?ekJuRDZ6aVJrUlBydk84WVI3aVFreWNDd2ZwanFFeVY5NUE3akJIT3M1aDZZ?=
- =?utf-8?B?UDJGNDN1U05mUUY1NWRRUEQ1QnB6eXl6b01BZzRnbDc4YUFQOE9pWG41V1Vo?=
- =?utf-8?B?d3BFd0VXMEUvSFN1TWRiYUU0NW1xWWRjemFOUFNNV0wrS3RRMmowemRtS3Bq?=
- =?utf-8?B?ZUxXSkFNNmo0ZEU1aU9XL0F0UEdUeEFKMWVNSjZxcTF6RnFaNU1LS2doQ0Fo?=
- =?utf-8?B?ZjY4MlYzV2lOTzI3U2hzN1hEOHRrZ0Vnek5wTExPTWVpa0tYNzF2dmgvZlZ3?=
- =?utf-8?B?R0hobjAzV0l1bUZiRTM4VmZieUtQb3V0YkFxRmtNSkdLWnRFWDg4MW1nZmd6?=
- =?utf-8?B?aFViWUsyMnp4Z1RERkg0TStSbXVYb3A2YnFiTHRlR2lFSjFIY0VudlNGOFVi?=
- =?utf-8?B?dzJnMVBCWHdHeXFVZmlMNVJ5b3ZobjY4SlkrWUtRdDg5NkVwU25kUnRGaDFa?=
- =?utf-8?B?NlpJbkhKWGFFZXliVkZtUXEyUVFEcmk4c0QzV010MDNFNGtERE9iUT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b43b77db-8ccb-413a-399d-08df603774fc
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 22 Dec 2026 14:25:41.4886
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kd/v6R7oYxL0aj06zDbExkuZBh5AnXnF7/NBzaq9xYwsKX4lee63P+Sg8XceVsXmgeosTiePOJHZptWc4Vcn5w==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB7837
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 22 Dec 2026 15:32:36 +0100
+Message-Id: <DNRC2FBY4452.2BZXRJMCL6CTI@siemens.com>
+Cc: "Andrew Lunn" <andrew+netdev@lunn.ch>, "David S . Miller"
+ <davem@davemloft.net>, "Eric Dumazet" <edumazet@kernel.org>, "Paolo Abeni"
+ <pabeni@redhat.com>, "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Heiko
+ Stuebner" <heiko@sntech.de>, "Maxime Chevallier"
+ <maxime.chevallier@bootlin.com>, "Maxime Coquelin"
+ <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Heiner Kallweit" <hkallweit1@gmail.com>,
+ "Russell King" <linux@armlinux.org.uk>, "David Wu"
+ <david.wu@rock-chips.com>, <linux-rockchip@lists.infradead.org>,
+ <devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>, "Jiawen Wu" <jiawenwu@trustnetic.com>, "Jan
+ Kiszka" <jan.kiszka@siemens.com>, "Andreas Ziegler"
+ <ziegler.andreas@siemens.com>, "Felix Moessbauer"
+ <felix.moessbauer@siemens.com>
+Subject: Re: [PATCH net-next v12 1/6] net: pcs: xpcs: add ANRESTART support
+ for SGMII link recovery
+From: Florian Bezdeka <florian.bezdeka@siemens.com>
+To: "Coia Prant" <coiaprant@gmail.com>, "Jakub Kicinski" <kuba@kernel.org>,
+ <netdev@vger.kernel.org>
+References: <20261017054406.1828061-1-coiaprant@gmail.com>
+ <20261017054406.1828061-2-coiaprant@gmail.com>
+In-Reply-To: <20261017054406.1828061-2-coiaprant@gmail.com>
+X-Flowmailer-Platform: Siemens
+Feedback-ID: 519:519-68982:519-21489:flowmailer
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_062554_267039_E9020389 
-X-CRM114-Status: GOOD (  15.80  )
-X-Spam-Score: -3.2 (---)
+X-CRM114-CacheID: sfid-20261222_063242_763553_88C2EB0D 
+X-CRM114-Status: GOOD (  24.52  )
+X-Spam-Score: -2.5 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -178,51 +85,97 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 22/12/26 02:17, Jason Gunthorpe wrote:
-> On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
->> I'd add that there are two distinct cases for zeroing 1) hiding
->> secrets or 2) getting guaranteed zeroed memory. And 2) did not
->> really work but everyone knows to not trust __GFP_ZERO so we have
->> memset(0) right after conversions all over the place.
-> 
-> What? That's not true at all. GFP_ZERO works in the kernel.
+On Sat Oct 17, 2026 at 7:43 AM CEST, Coia Prant wrote:
+> On some hardware using the DesignWare XPCS IP (e.g., RK3568 MAC side
+> SGMII), the PCS does not automatically restart auto-negotiation when the
+> link goes down and comes back up. Without an explicit ANRESTART, the link
+> stays down forever.
+>
+> Add BMCR_ANRESTART in two places:
+> 1. In xpcs_config_aneg_c37_sgmii(), when starting AN, set ANRESTART
+>    alongside ANENABLE to initiate a fresh negotiation.
+> 2. In xpcs_get_state_c37_sgmii(), when link is down and AN completion is
+>    detected, clear the interrupt and trigger ANRESTART to restart the
+>    negotiation process. Propagate the return value of the restart so
+>    errors are not silently ignored.
+>
+> The restart cannot go through the .pcs_an_restart op: phylink only
+> calls it for 802.3z interfaces, and SGMII is not one. Changing hardware
+> state from pcs_get_state() is already done elsewhere in this driver
+> (xpcs_get_state_c73() calls xpcs_soft_reset() and xpcs_do_config()),
+> so the same pattern is used here.
+>
+> The latch is cleared before issuing the restart, not after: clearing it
+> afterwards would discard a freshly latched ANCMPLT from the new
+> negotiation. If an MDIO access fails at this point, it indicates an
+> unrecoverable hardware condition until reset.
+>
+> Also clear DW_VR_MII_AN_INTR_STS in xpcs_config_aneg_c37_sgmii() before
+> starting AN, matching what xpcs_config_aneg_c37_1000basex() already does.
+> On the non-inband path the function now returns the result of that write
+> instead of the DIG_CTRL1 modify.
+>
+> Update the comment in xpcs_config_aneg_c37_sgmii() to note that although
+> the DesignWare databook says AN restart is not needed for MAC side SGMII,
+> some implementations (e.g. Rockchip RK3568) require it to recover the
+> link after a disconnect.
+>
+> This is not a fix for an existing mainline platform: the affected
+> platform (RK3568 XPCS) is introduced later in the same series.
+>
+> Tested-by: Jiawen Wu <jiawenwu@trustnetic.com>
+> Tested-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
+> Signed-off-by: Coia Prant <coiaprant@gmail.com>
+> ---
 
-I meant if memory was allocated with GFP_ZERO and then immediately converted - it did not remain zeroed.
+Hi Coia,
 
-So AI points at things like this:
-https://github.com/AMDESE/linux-kvm/blob/0f8396f89032bfd3f9f9965bf16c7bc724508437/arch/x86/hyperv/hv_init.c#L160
+this patch, now commit e42329945d16 in v7.4, seems to break link
+detection on Intel mGbE (dwmac-intel) with an SGMII PHY behind the
+XPCS.
 
-So GFP_ZERO does work, just useless in this situation.
+My hardware reports the device with:
 
-> When we have an proper allocator API For shared memory places will use
-> it with GFP_ZERO and it better return 0'd memory back. We can hide any
-> arch optimizations here about how many zeroings are required inside
-> the allocation. For now we should zero during allocation and zero
+  intel-eth-pci 0000:00:1e.4 eno3: configuring for inband/sgmii link mode
 
-True.
+Symptom: with the cable plugged in at boot, the interface never comes
+up. The PHY reports link, but the XPCS doesn't, so phylink keeps the
+link down. Unplugging and replugging the cable brings the link up.
+v7.3 works fine, reverting e42329945d16 on top of v7.4 fixes it.=20
 
-> after set_memory_decrypted in common code.
+My understanding of what happens:
 
-Only if GFP_ZERO.
+1. xpcs_config_aneg_c37_sgmii() now clears DW_VR_MII_AN_INTR_STS and
+   sets BMCR_ANRESTART when phylink_start() configures the PCS. Before,
+   if the PHY's copper link was already up (e.g. from firmware), the
+   result of the last SGMII AN stayed in that register and the XPCS
+   reported link up. Now it is cleared, and the PHY apparently doesn't
+   send a new SGMII config word with link up unless its copper link
+   changes. So the XPCS reports link down until the cable is replugged.
 
-> Does TDX require zeroing
-> after set_memory_encrypted too? Or is it safe to read from that kind
-> of memory?>
-> DMA API as well, I didn't look at what Catalin was pointing at, but
-> the end result better be that GFP_ZERO to the DMA API gives back
-> zero'd memory too.
-> 
-> Jason
+2. xpcs_get_state_c37_sgmii() now restarts AN on every poll that sees
+   link down with ANCMPLT latched. phylink_resolve() calls
+   pcs_get_state() twice in a row when the link is down, and a link-up
+   result can land between the read and the clear, so it can be
+   cleared before it is ever seen.
 
--- 
-Alexey
+The commit message says the DesignWare databook doesn't require an AN
+restart for MAC-side SGMII and that this is an RK3568 quirk. Since the
+change applies to every XPCS user, would you be OK with making it
+opt-in? For example, a flag set by xpcs_rk_create() (like
+xpcs_config_eee_mult_fact()) that gates both the INTR_STS clear in
+config_aneg and the ANRESTART calls.
+
+#regzbot introduced: e42329945d16
+
+Thanks,
+Florian
 
 
