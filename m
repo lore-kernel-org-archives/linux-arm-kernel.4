@@ -2,116 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5B1C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 21:52:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A865606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 22:12:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s13sflMI;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=U0bM2D8k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gJ47SSnx;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=bmak.me header.i=@bmak.me header.a=rsa-sha256 header.s=zmail header.b=NkkqQi27
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=93qDsgZsVMnwmpFDz39nPUH0HMdI+HtXlcZNHpcC2eA=; b=s13sflMIvDriF677VwxtD9KiKN
-	ASIuIIgAPI3nQ9qPGGiy/ybBM8Az1OsQxKI2A9eUpXP5joM03SEpeoamumD9UMu0KyEcm0VwYhJUR
-	oA0a+PRqVZ7VSmLaLH8MYpB7/TpMPVA7q8Zsqa95s6UgMWkf8SHwmRUjQ9vP3JNf/rXTAosSwhxdx
-	X8uLOy1Yb5ySuKipkM4ym55k3YqwKl9csbXM3JuISoZxMliicP1exxFfoq3Rset2W0n5RmCwu3hdc
-	pQ1IBs+p5ERMeW/lSC6M/7IJl26xHU+enqjWsApdYr5vp6e8qZBU2346COGQwZUfez3Bj0K1MwQKV
-	P5sDB8Gg==;
+	bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; b=gJ47SSnxxlsGuvZ0e/vDSI+ZO/
+	O7+Rm9OiKAFR70xR0iRz3o9gm0LVn13QW31S3DxUziMcBsw7odTnS/vN1rFsXXEKJ7CgvbMRSYK5L
+	xUyzGuivHMPc+mxxFW8KxIQFFX0oBcwxaPdS8JPtqr3z1HPO+y6tJd8MLGI3Z/QqCFtBPsuGEc57f
+	SbtczirBgxU7+Sa2/ar3D6dAA7xC+a8JIaemfelNmPsjne8e6XKg49SmI/WJIZB8CwVaQRHJg2+zQ
+	CU3oaPxLHlFjehVYOtyjW0RtN3XEgUVDMQLKD4lRKOObsYS/HhpPX4121stOQ3EDpUCyu8KYS4BdE
+	MAqlz/Mg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7mu-0000000BeQF-2qbf;
-	Tue, 22 Dec 2026 21:52:52 +0000
-Received: from omta036.useast.a.cloudfilter.net ([44.202.169.35])
+	id 1xg85R-0000000BgW7-37eO;
+	Tue, 22 Dec 2026 22:12:01 +0000
+Received: from sender5-pp-g120.zoho.com ([165.173.182.120])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg7mr-0000000BeLg-3Jfp
+	id 1xg85P-0000000BgVh-07Bm
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 21:52:51 +0000
-Received: from eig-obgw-5007b.ext.cloudfilter.net ([10.0.29.167])
-	by cmsmtp with ESMTPS
-	id g4w7xVU3r4vCDg7mfxAquV; Tue, 22 Dec 2026 21:52:37 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id g7mex4GL04Qrng7mexB7Vj; Tue, 22 Dec 2026 21:52:36 +0000
-X-Authority-Analysis: v=2.4 cv=PJAP+eqC c=1 sm=1 tr=0 ts=6b2af124
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=KKAkSRfTAAAA:8
- a=A28nrgJ7nHenuIUtve4A:9 a=3ZKOabzyN94A:10 a=wPNLvfGTeEIA:10
- a=cvBusfyB2V15izCimMoJ:22 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=93qDsgZsVMnwmpFDz39nPUH0HMdI+HtXlcZNHpcC2eA=; b=U0bM2D8kFb3t
-	vFi9XAe+hfrizjwXcfmkes9WH9x2ZZWz77pAQXS06MvNft8cv8uNHun9wyhqPxvRQkW77vkHk72tm
-	i+ihkIOU+ndR40yOVB4ItOwARUjiN3O8Mo60jOx/TYHevI44caSXF1gNwwq1BjkeCLqTs9uAnO2IN
-	LDUQ7aGwyxa7q7e6b09eNUn5mqQiprSmPHYwT7EBy+QipcyEUhjCQeOcYOwbKzt5/S+ad8MQtqnCb
-	GH3OIaTbEBXAS5zM7jZzsYg68SqJkr4s6t6qgUGjaqTc/NPeolC9C0jYJkRAED9/RdBikXKcbRsjL
-	YykadjktU9j4gs3r4clq8A==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:33170 helo=server.roeck-us.net)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xg7mb-00000000NTD-047Q;
-	Wed, 23 Dec 2026 03:22:33 +0530
-Date: Tue, 22 Dec 2026 13:52:31 -0800
-From: Guenter Roeck <linux@roeck-us.net>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: =?iso-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>,
-	Lee Jones <lee@kernel.org>, David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Tudor Ambarus <tudor.ambarus@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Joshua Crofts <crofts@kernel.org>, Juan Yescas <jyescas@google.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	kernel-team@android.com, linux-samsung-soc@vger.kernel.org,
-	mfd@lists.linux.dev, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Tue, 22 Dec 2026 22:12:00 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797977486; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=PvH9Sqlrc7EuVMCm1VnN51Q8jASJF/jBwsawVWOAfHZuG9H6cO3ZanAgjBcoX5WQteHxakuGlhq8vWQyrqYWtaVKIzdTfA8/0MH2kJVACM0N1weelh68ylLigs5Q+2V5QKEukzFQcrgG5csHIryH3kROeVEC8+YvKa1LtuUiqFk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797977486; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; 
+	b=M06q5AmBgm6ZOZWS9V+IZjC/gDHX+VGazNhR4tTYR3Grv9RfIRZTvFvCzChk/U336NJQIw+K6zuJOCo+Co0S6NH+hrN6Du/4el8+3UgRYqHU1QpH41qHzUzdItE6BP2lXfq5kuUUn60Z7Xp2YHqXdMcfKWMPHax+l+MerEymsMg=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=bmak.me;
+	spf=pass  smtp.mailfrom=brian@bmak.me;
+	dmarc=pass header.from=<brian@bmak.me>
+DKIM-Signature: a=rsa-sha256; b=NkkqQi27MPN7LOfSpnyk/cFT12P4ZSvd1bQeJFrUiY4FrwE50NGxClEdf0/hYE8Yr6lEzXSgfioo3cwCC3T8rgfDlJcrCjdY+kxSxT4+B2q21oAONmo7wB84iXRmB3D93qcxNwZrVVI+eKEmxOGMb9mSq470z61+Cf7pAlb3NWg=; c=relaxed/relaxed; s=zmail; d=bmak.me; v=1; bh=lGzSI7V2pgUtO1XQTUxLHdGEevyaDCZ/mXuxKHKesqc=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797977485044579.1093844996008;
+	Tue, 22 Dec 2026 14:11:25 -0800 (PST)
+From: Brian Mak <brian@bmak.me>
+To: Kees Cook <kees@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Jan Kara <jack@suse.cz>,
+	Max Filippov <jcmvbkbc@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	=?UTF-8?q?Thomas=20Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
 	linux-arm-kernel@lists.infradead.org,
-	Conor Dooley <conor.dooley@microchip.com>
-Subject: Re: [PATCH v2 00/18] iio: adc: add Samsung S2MPG10/S2MPG11 power
- meter
-Message-ID: <5caf8346-dfc4-4020-892b-3f8118d91d2e@roeck-us.net>
-References: <20261217-s2mpg1x-odpm-v2-0-662d53412758@linaro.org>
- <20261220182029.64e4080f@jic23-hlaptop>
+	linux-kernel@vger.kernel.org,
+	Brian Mak <brian@bmak.me>,
+	stable@vger.kernel.org
+Subject: [PATCH] binfmt_elf_fdpic: Size the stack from the filled auxv
+Date: Tue, 22 Dec 2026 14:10:42 -0800
+Message-ID: <20261222221042.660336-1-brian@bmak.me>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261220182029.64e4080f@jic23-hlaptop>
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - lists.infradead.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xg7mb-00000000NTD-047Q
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:33170
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 9
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfPHi4X7uOYQrWwxmrLcTHzP8HLKV5nj7pVssnLyK4lGbb54PXs1ORLYzPWljSi0Ly8BOd7IJaddsKLHE+M1sm0nuogX1QxBA06wC6tYaz3e3S0jk64J0
- Qvaj2LXnzoSQc05ErSvfJ1VK8C6PK+aiVql2LWEgyZOw0IlkGM95nWmFDWZfYzJrJchJdjkXK/MxsbTZn507pLPPMzJBhvjqpFczZCLCUYk7hpi1FECyFX/Y
+X-ZohoMailClient: External
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_135249_891517_E945F690 
-X-CRM114-Status: GOOD (  16.61  )
-X-Spam-Score: -0.1 (/)
+X-CRM114-CacheID: sfid-20261222_141159_120664_37EB6DDE 
+X-CRM114-Status: GOOD (  13.54  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,50 +79,107 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 06:20:29PM +0000, Jonathan Cameron wrote:
-> On Thu, 17 Dec 2026 22:34:01 +0000
-> André Draszik <andre.draszik@linaro.org> wrote:
-> 
-> > The Samsung S2MPG10 and S2MPG11 PMICs, used on Google Pixel 6 (oriole)
-> > and Pixel 6 Pro (raven), contain an on-chip power meter. Each PMIC
-> > measures the power or current of up to eight of its buck converter and
-> > LDO outputs, and of three external rails sensed across shunt resistors,
-> > using a multiplexed 12-bit ADC, and accumulates the power samples.
-> > 
-> > This series adds DT bindings, an IIO driver, and Pixel DT support for
-> > the power meters, providing:
-> >   * single-shot power and current readings for all regulator outputs
-> >     and the external rails described in DT, the voltage of the external
-> >     rails, and the battery voltage;
-> >   * a triggered buffer with up to eight inputs and the accumulated
-> >     energy of each buffered rail;
-> >   * hwmon support through iio-hwmon nodes in the Pixel DT.
-> 
-> There are some hints at possible reasons in here, but in general for
-> a device that is clearly meant for hardware monitoring, please add
-> some description of why an IIO driver makes more sense than a HWMON one.
-> 
-> Also, please +CC Hmwon list and maintainers. It is good to make sure
-> they are aware and accept the reasoning.  A few times we've made what
-> with hindsight were somewhat dubious decisions on this!
-> 
-> +CC Guenter.
-> 
+On 32-bit ARM with an MMU, CONFIG_VDSO=y, and CONFIG_BINFMT_ELF_FDPIC=y,
+executing any FDPIC program hits BUG_ON(csp != sp) in
+create_elf_fdpic_tables(). Any user who can run a program can trigger it.
 
-I gave up arguing about this. In my experience, anyone who wants to
-implement an IIO driver will insist to do so, and nothing will convince
-them otherwise. That the iio-hwmon interface is broken (it was not one
-of my best ideas) will most definitely not be accepted. On top of that,
-nowadays you can simply ask some AI "give me arguments for implementing
-support for this chip as IIO driver and not as hwmon driver", and it will
-provide you with a large number of compelling sounding arguments.
+The stack is sized from a count of the auxv entries that is made before
+they are written. The count includes AT_VECTOR_SIZE_ARCH for ARCH_DLINFO,
+but ARM doesn't define it, so AT_SYSINFO_EHDR isn't counted.
 
-Guenter
+Commit c6a09e342f8e ("binfmt_elf_fdpic: fix AUXV size calculation when
+ELF_HWCAP2 is defined") fixed a similar bug for another uncounted entry.
+Instead of fixing the count again, fill saved_auxv first and take the
+size from it. The layout of the stack doesn't change where the count was
+right.
+
+The entry has been missing from the count since commit 382e67aec6a7 ("ARM:
+enable elf_fdpic on systems with an MMU"). At first, AT_SYSINFO_EHDR only
+overwrote AT_HWCAP. It became a crash when the loader started to copy
+saved_auxv.
+
+Fixes: 10e29251be0e ("binfmt_elf_fdpic: fix /proc/<pid>/auxv")
+Cc: stable@vger.kernel.org
+Signed-off-by: Brian Mak <brian@bmak.me>
+---
+ fs/binfmt_elf_fdpic.c | 40 ++++++++++++----------------------------
+ 1 file changed, 12 insertions(+), 28 deletions(-)
+
+diff --git a/fs/binfmt_elf_fdpic.c b/fs/binfmt_elf_fdpic.c
+index d3872169f55e..3254ec4f1977 100644
+--- a/fs/binfmt_elf_fdpic.c
++++ b/fs/binfmt_elf_fdpic.c
+@@ -507,7 +507,7 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
+ 				   struct elf_fdpic_params *interp_params)
+ {
+ 	const struct cred *cred = current_cred();
+-	unsigned long sp, csp, nitems;
++	unsigned long sp, csp;
+ 	elf_caddr_t __user *argv, *envp;
+ 	size_t platform_len = 0, len;
+ 	char *k_platform, *k_base_platform;
+@@ -591,33 +591,6 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
+ 		current->mm->context.interp_fdpic_loadmap = (unsigned long) sp;
+ 	}
+ 
+-	/* force 16 byte _final_ alignment here for generality */
+-#define DLINFO_ITEMS 15
+-
+-	nitems = 1 + DLINFO_ITEMS + (k_platform ? 1 : 0) +
+-		(k_base_platform ? 1 : 0) + AT_VECTOR_SIZE_ARCH;
+-
+-	if (bprm->have_execfd)
+-		nitems++;
+-#ifdef ELF_HWCAP2
+-	nitems++;
+-#endif
+-#ifdef ELF_HWCAP3
+-	nitems++;
+-#endif
+-#ifdef ELF_HWCAP4
+-	nitems++;
+-#endif
+-
+-	csp = sp;
+-	sp -= nitems * 2 * sizeof(unsigned long);
+-	sp -= (bprm->envc + 1) * sizeof(char *);	/* envv[] */
+-	sp -= (bprm->argc + 1) * sizeof(char *);	/* argv[] */
+-	sp -= 1 * sizeof(unsigned long);		/* argc */
+-
+-	csp -= sp & 15UL;
+-	sp -= sp & 15UL;
+-
+ 	/* Create the ELF interpreter info */
+ 	elf_info = (elf_addr_t *)mm->saved_auxv;
+ 	/* update AT_VECTOR_SIZE_BASE if the number of NEW_AUX_ENT() changes */
+@@ -677,6 +650,17 @@ static int create_elf_fdpic_tables(struct linux_binprm *bprm,
+ 	elf_info += 2;
+ 
+ 	ei_index = elf_info - (elf_addr_t *)mm->saved_auxv;
++
++	csp = sp;
++	sp -= ei_index * sizeof(elf_addr_t);
++	sp -= (bprm->envc + 1) * sizeof(char *);	/* envv[] */
++	sp -= (bprm->argc + 1) * sizeof(char *);	/* argv[] */
++	sp -= 1 * sizeof(unsigned long);		/* argc */
++
++	/* force 16 byte _final_ alignment here for generality */
++	csp -= sp & 15UL;
++	sp -= sp & 15UL;
++
+ 	csp -= ei_index * sizeof(elf_addr_t);
+ 
+ 	/* Put the elf_info on the stack in the right place.  */
+
+base-commit: 36a892d0dc65d9e8720dba821643dd267079a54e
+-- 
+2.56.1
+
 
