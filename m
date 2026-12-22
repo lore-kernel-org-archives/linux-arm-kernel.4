@@ -2,113 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08C7F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 11:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09970606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 11:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zdd9uAkI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kDEzUaBR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bVCxRAP5;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fHt4C4wB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=WtzH+uxcNerC50zHRiqhJtyQlk9ufHiOreitzPfDAWc=; b=Zdd9uAkIzPd5RQI4srorhhRuPU
-	ljeWBeA0m1kL4AhDsWxvggCFaCTMf6DuOVJUXdCeylqg2sVvePHtzBSkPKBvyq3BRklJ3pxBmX4Wz
-	TynAtJDEP1Yi/9Zu122P4s0x1hJUFjVQZCqxjCLkAGpN7jDkHI4J81Z0KEIgRG1VSBnEsWIgZFC45
-	rdc9rfVmvDCwo0ozmQBFyVIH6VPGcx8MoUfvWZ4diH6tDLQVmGduH40MQKr9111/wpN69+5pvhgC4
-	RckrXsXYe32J9g5h5sWhMqzxOwoBsU8kxkcZ2c243W4e/VGdUyUiYDTcyqWY5ehZ8AjsCFjjJRegm
-	6r8NqPTA==;
+	bh=pVeOCzvGyXvhqdFvfcdkX0f1u9KK1UvxidjuzJu8kvI=; b=bVCxRAP5NjRuwm8dNXxhbfZlGA
+	sTYUSa/5GFmQWu5H6GLBWMvV32QIpayZbdqbI94WRxD8/ImqnKcduiUBkwxDXUTLJwMs0+r5emQNM
+	skBLUYzgPicIE3p1feiPKp8ibuZXL/uqGB44Rw/0PYTfp68YYvjcH9K/kertmVCoY6sXPCnBThVd6
+	4GsIwbqzhtVoL4FFh8oIEj+ysfkUralVjMW7e63/ruxwswob6kJlzQqss3V5FMw75Ha7MBAbKHu9v
+	+VpZOTAx//yiXcywkW982+c2Fv4FZeydo+XuiPtlpRlXGZmFBo3poFQctk8ZKDS4p+qrz7NpHwFTI
+	xNqT4/bg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxuX-0000000ATjF-29Cw;
-	Tue, 22 Dec 2026 11:20:05 +0000
+	id 1xfxxT-0000000ATtv-3xCH;
+	Tue, 22 Dec 2026 11:23:07 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfxuV-0000000ATj5-3qkm
+	id 1xfxxS-0000000ATtd-0d3e
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 11:20:03 +0000
+	Tue, 22 Dec 2026 11:23:06 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A3E6842E2A;
-	Tue, 22 Dec 2026 11:20:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0591F000D9;
-	Tue, 22 Dec 2026 11:19:48 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id CF53140993;
+	Tue, 22 Dec 2026 11:23:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF5081F000D9;
+	Tue, 22 Dec 2026 11:23:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797938401;
-	bh=WtzH+uxcNerC50zHRiqhJtyQlk9ufHiOreitzPfDAWc=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=kDEzUaBRjzPmEOZYFlAY3bS7SlSmRJ8QkwcU+pVAix0rBtZsSWnG0eW0BDYX4ZB82
-	 7z/OnroeXhFfAm1rvqzxrsmAU4Yir6GS3qeBQBb/G/iYy2+9B548A7ZeV69DjswfBr
-	 JXn1JUMjfLNhItNZUHWPpPhzL/DQdfyjQmaNWPDTRCTDA+YdGFUeuEsTO1t2pA0Co2
-	 X9AJQD4+Iuj/etL4nNWfAFkhiNtBSGwqiNeqxxgjObt5HW7kPGtCAlIeqkn7id8iH+
-	 hH8FAn2B/TIZ4fza91gtH4UBGbqYTcNdQn43EjrROSzMU0MisQzlVPwGMdZ+Wi0cFJ
-	 UAF7iH/u+WNOQ==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>, "Reshetova,
-	Elena" <elena.reshetova@intel.com>,
-	Jason Gunthorpe <jgg@nvidia.com>,
-	Alexey Kardashevskiy <aik@amd.com>
-Cc: "Hansen, Dave" <dave.hansen@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>, "Edgecombe,
-	Rick P" <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
+	s=k20260515; t=1797938585;
+	bh=pVeOCzvGyXvhqdFvfcdkX0f1u9KK1UvxidjuzJu8kvI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fHt4C4wB8Rk3ltUdVncQLTrdIZb2m/Bn5wAykoP/5jVEzLrrpvJHBFHXZVFcotrmZ
+	 EDyrF+TvxcqrE8DGkiaUG2YaPp/VLLp17IZ+1M8N6mupJ7Fz92xe7ZQ3HhFJ/4z+09
+	 62UWc4b83Pk5ieuhtVTADF+iFp/hnzF2hINzyUqHDhO/DmWyGtd4T/0epiODb7KkrZ
+	 DSi6z566aeBmxD7bYLO+R8RU+RBfGBdJx8Xta5801ruJfE6wnBAwkfz9trs7tjCFcz
+	 vS5NmGO6/WpWNxKle9xsq938dm4brNgl5QDI7F1u2L6XBNjpc5AIChQKQ8HdsRNVEL
+	 kQnuxZArj1wUA==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xfxxP-0000000EUo9-16qM;
+	Tue, 22 Dec 2026 11:23:03 +0000
+Date: Tue, 22 Dec 2026 11:22:54 +0000
+Message-ID: <8633rp4l0x.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Tomohiro Misono <misono.tomohiro@fujitsu.com>, Catalin Marinas <catalin.marinas@arm.com>
+Cc: Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
 	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, "Cui,
-	Dexuan" <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-In-Reply-To: <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
- <20261221151744.GD130723@nvidia.com>
- <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
- <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
-Date: Tue, 22 Dec 2026 16:49:45 +0530
-Message-ID: <yq5awlp1k1f2.fsf@kernel.org>
+	Radu Rendec <radu@rendec.net>,
+	Oliver Upton <oupton@kernel.org>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Vladimir Murzin <vladimir.murzin@arm.com>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Subject: Re: [PATCH v4 5/5] arm64: Add workaround to replace WFE with NOP for FUJITSU-MONAKA Erratum E#030004
+In-Reply-To: <ayLlXOXFdRqzCBUG@arm.com>
+References: <20261127-monaka-fix-for-upstream-v4-0-3395c415bbe4@fujitsu.com>
+	<20261127-monaka-fix-for-upstream-v4-5-3395c415bbe4@fujitsu.com>
+	<ayLlXOXFdRqzCBUG@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: misono.tomohiro@fujitsu.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, tglx@kernel.org, radu@rendec.net, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, vladimir.murzin@arm.com, enju.kohei@fujitsu.com, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org, linux-perf-users@vger.kernel.org, kvmarm@lists.linux.dev
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,45 +106,55 @@ X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Suzuki K Poulose <suzuki.poulose@arm.com> writes:
+On Wed, 16 Dec 2026 19:24:12 +0000,
+Catalin Marinas <catalin.marinas@arm.com> wrote:
+> 
+> On Fri, Nov 27, 2026 at 02:36:34PM +0900, Tomohiro Misono wrote:
+> > This option adds a workaround for FUJITSU-MONAKA erratum E#030004.
+> > 
+> > On affected CPUs, if a wake-up event generated by clearing the
+> > global exclusive monitor or by a SEV instruction arrives in the
+> > same cycle as a WFE instruction commits, the CPU may fail to
+> > advance the program counter and re-execute the same WFE
+> > instruction. If no further wake-up event occurs, the CPU may
+> > remain waiting indefinitely (for example, in spinlock code).
+> > This may cause a system hang before the generic timer event stream
+> > is enabled. WFI, WFIT, and WFET instructions are not affected.
+> > 
+> > After the event stream is enabled (shortly after the secondary CPU
+> > bring-up), event stream could wake up affected cores.
+> > However, in order to prevent the condition during secondary CPU
+> > bring-up, the workaround replaces all WFE instructions in host kernel
+> > code with NOP using the boot alternative framework before the secondary
+> > CPU bring-up on the MONAKA CPU.
+> 
+> Are there power implications with this change or you don't care for such
+> deployment? All waiters become busy polling.
+> 
+> The event stream is currently only enabled from a core_initcall(), after
+> smp_init(), so it doesn't cover secondary CPU bring-up. An alternative
+> may be to enable the event stream in .cpu_enable() for this erratum. At
+> a quick look, we don't have any locks on this path before the
+> secondaries reach it. For the primary CPU, we don't care anyway since
+> there's no contention to trigger the WFE. We also need to avoid clearing
+> the event stream in arch_counter_set_user_access().
+> 
+> Anyway, not saying it is simpler/better, just wondering whether it has
+> been considered as an alternative to NOPs.
 
-> On 22/12/2026 06:15, Reshetova, Elena wrote:
->>   
->>> On Mon, Dec 21, 2026 at 05:27:28PM +1100, Alexey Kardashevskiy wrote:
->>>> I'd add that there are two distinct cases for zeroing 1) hiding
->>>> secrets or 2) getting guaranteed zeroed memory. And 2) did not
->>>> really work but everyone knows to not trust __GFP_ZERO so we have
->>>> memset(0) right after conversions all over the place.
->>>
->>> What? That's not true at all. GFP_ZERO works in the kernel.
->>>
->>> When we have an proper allocator API For shared memory places will use
->>> it with GFP_ZERO and it better return 0'd memory back. We can hide any
->>> arch optimizations here about how many zeroings are required inside
->>> the allocation. For now we should zero during allocation and zero
->>> after set_memory_decrypted in common code. Does TDX require zeroing
->>> after set_memory_encrypted too? Or is it safe to read from that kind
->>> of memory?
->> 
->> On conversions from shared to private, TDX Module will zero the memory
->> during TDH.MEM.PAGE.AUG so that guest always gets a zero page when
->> it accepts it. So zeroying it not needed in this case.
->
-> For reference, on CCA, when a page is converted back from Shared to
-> Private, it is not guaranteed that the contents are zero. RMM spec
-> calls it "UNKNOWN". It is certainly scrubbed, but not necessarily
-> zero. So, a guest would need to do memset()
->
+Honestly, I don't really understand why SCR_EL3.TWE is not considered
+here. The EL3 firmware could perfectly handle the traps and emulate a
+non-blocking WFE. Alternatively, a chicken bit that NOPs WFE would be
+even better (I don't know if this implementation has something like
+it, but it would really surprise me if it didn't...).
 
-In the free path, shared-to-private conversion restores pages to private
-memory before returning them to the buddy allocator. That path does not
-require zeroed contents, so an explicit memset() is unnecessary there. A
-subsequent allocation requesting __GFP_ZERO will zero the pages.
+But this should be hidden from the operating system, as the list of
+restrictions is both pretty long and non-enforceable.
 
-If a caller instead reuses the converted pages as private memory and
-needs zeroed contents, it would need explicit zeroing. I don't think we
-have a caller that relies on shared-to-private conversion providing
-zeros.
+Thanks,
 
--aneesh
+	M.
+
+-- 
+Without deviation from the norm, progress is not possible.
 
