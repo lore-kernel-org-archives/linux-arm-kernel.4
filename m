@@ -2,98 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8490606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 07:49:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B392606A69A
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 07:49:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m6gJ6Qyp;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j7wB9JHo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zTcQVmuq;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=YTk0C+tP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=uS13qqQOzPzKkVP4F9NOWQ/EjiXX40ukjGmP5Xyct58=; b=m6gJ6QypjkgIFR
-	vS6yhj+7ZCuPswr2Iz7G8atLq+CmHsUdP+6Y00JTOwF3ePu95tJaMJ0Ze3ilzeM89ux0HWgtIozKt
-	VPUhjKkSubji3H3y6NZ/YDa/JXVv8JEWb9ltdCg3k+CNp8qyDyjBAn3sroJPJxkRr7+YGa7yogoM4
-	WlIdRjaxYM3XeULBd1KLTrl5PCZ4uRdOfrxE74bLPhvPAdjntinP6OGl5yxgYgDJe/Lg2cceMyhDu
-	WNSYEGpCviLDl5wf3Wx1tk6H1WCfOv4p5oXgpCinOE/eLOlkxjqdmYX/E3ucQhjikRGx6+YxRtq35
-	7aDafTedLb8BB++5ptDA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=HAmW5485QArjue5FnNRrWmahdQLuyyfmsHd2chTzMMU=; b=zTcQVmuqXKr2qHmTE5T5Ed5blX
+	s+BfPHdL+ZHSvR5n3qPe9rLK2RZ42Aoa4slLtkQ5NAfGXZYZjnO21RI1diKuWZx63+7QfrsznuWH7
+	9YjXf//VoaEC39dcXzoBPW2KBK1CUYCjxrqtKvacGTRAKdceCk8dUBG6Lc9f9IhD6s0xQ7ighFHTP
+	0ykKUzJ5dkEGs+/Cw3T2OEOSYlrlqxMjp4xE471cbhsWbOWceDJfxIp3ERsguke2dPkxF3dGZPBfd
+	CEVhdb8g3GnPJcQ6GgWN39hxWFUsyTLeDzmMhqnkK781p7h/hn5eigKhJxTSgnIUnR1qO1k9lkaL1
+	y6aoZ3+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfucN-00000009zQW-1XSk;
-	Tue, 22 Dec 2026 07:49:07 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xfucd-00000009zgX-10JU;
+	Tue, 22 Dec 2026 07:49:23 +0000
+Received: from mailgw01.mediatek.com ([216.200.240.184])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfuak-00000009y9o-2I6a
-	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 07:47:27 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4efb90d8790so237383f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 21 Dec 2026 23:47:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797925645; x=1798530445; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uS13qqQOzPzKkVP4F9NOWQ/EjiXX40ukjGmP5Xyct58=;
-        b=j7wB9JHoDtE8bYwkN0A1yYVwX16feInSzHAqc/BDBwgz1MxbrokiPSQEkqYMqQG6Lu
-         5WRw716OyxXpRl/nqWI2C7jsvZ1YlYbA/hMwaoVat//oVt7K3lQwlpncnxxhqspZxO/u
-         Tnr2yFRFQtpRb7sW4VPCziU//0CaW1m89C/kFOK7luY1mWK87FyGlJ/rrj4k6f/Dvh26
-         jYZh8w9A1YFDHYnoNfb/gYHQZwgr4jybffUdeCAYmPpwE/1loiB6ibFNbBwQ6KoGEo2q
-         ycFjaa7CfBKweE6LRFPhxB+/sAnxewPa8+HOue+Ffjis0EgVfwUwUrMOJR19yiJgoo4Z
-         ySDQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797925645; x=1798530445;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uS13qqQOzPzKkVP4F9NOWQ/EjiXX40ukjGmP5Xyct58=;
-        b=G89S5vHy2Bt7PVi5vxzmDZzWNtc48t5p9tVA5MtgFkkWATwBMGsDbBv+8w03kg38Ll
-         gYNx8aklkfmtnHOF+KycZyrYUDMlPFi+3/N5LJ/GEQjqpcL93NjPwO9V4Cs0qkvng9vp
-         AvDT+B9/2zYt+oJqZNFfvzdwlx93dnrYTwui/qcJ9ROm13J9SBYuaI7GigLn7PkcwF2v
-         AZCxHcOde4ElV77PIhFCFE5hitfdf6JYcqqW9ec1H4biLu67yrt1XT6/NAN13MO9ETEV
-         ciJlePSzpgyUSS0TKXJ2Pus2xEn9gkH7iKqB0qO1T6y7n2nayut99kUut9IKZsC5Nosu
-         r49w==
-X-Forwarded-Encrypted: i=1; AL+hErHdSYRx4pbXuk9DhzUUUhkUgkoPixf3a38O3PRHlHl/GGCwNfJZPcDMK4d2npszWfhzgL2n6KT8+x4oUaxfy817@lists.infradead.org
-X-Gm-Message-State: AB4q+uFyou8Rh32kKeRqlxWdCojGEbxp+4JMNLW3KKZNJ4R7HTXjewY7
-	qP2ZBe71Z9ogjmv14a8S4cVhB7vfeQAVXh9VUoFlJnf66zI8/dVA/d0i
-X-Gm-Gg: AZFdTZfXyZBwAnTR8mad6bxVUaw0bvur6RZyzCkjmyVzgif/PIq3EuIGQFo5HeKtWu8
-	aw67T30iOcuM7x3mhmms/zGFtj5rtSgk+Fbct8CM3P/zJLazaJnd8G3GnCLUUTKNkfldEylmTaW
-	Tku5CbBv5TRg+pHok54zblZflJaa0L8wquTHwI6dyiHnTPwCD5MYhj0ISgRdM6g39l7guh9SGr8
-	1NZti0KeFWH27MtNvcEMphwGT83LUTIMRGmJH49kg5OsaI/rK5h7DRxVvfEe9oTEDiCyJB1+zho
-	5J4VDDar9cmOim6KV3haObhfx2aHwIDjBE3jFf29wSR4nsxddI6bVirBjpR7nkEbpx/s/7ZkSE7
-	NADi4nTjJXtF9ne/Ukz8hux5MY396rzrEmJSXaTPQfA4wf23GvlubkK8cljAIgh9dS4Mws0JXZ8
-	gFYTgJyst/GMTRN2zYC1jXvfd/cWbjuXzmIp+57/psr/lYivhPDu8pCctmM7uxq4+k2m184J1vA
-	DDybbwPZnwG8rdcwGprlvI/OM4fwx184v8hMGaZoIGqUa5KNoNGEh5hLGByJLHTCtBn5XUL4oeG
-	Fu3djtgVchsHf2TLW7XUyBStQVD3ATokEmgwddE/7AZj96/WEgIo6E1+opdZMD54Bey5jIoQp+d
-	7tfHhOLt5asxQkn/f7zbURwr8eA==
-X-Received: by 2002:a05:6000:2997:10b0:4b7:760c:70db with SMTP id ffacd0b85a97d-4effb7a700cmr1342665f8f.4.1797925644742;
-        Mon, 21 Dec 2026 23:47:24 -0800 (PST)
-Received: from raspberrypi.tail8df3e9.ts.net ([5.195.128.145])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efa439c8b8sm18540519f8f.19.2026.12.21.23.47.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 23:47:24 -0800 (PST)
-From: Jizon S Arakka <asjizon@gmail.com>
-To: asjizon@gmail.com,
-	Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH 1/2] platform/raspberrypi: vchiq: Deliver a completion before releasing it
-Date: Tue, 22 Dec 2026 11:47:04 +0400
-Message-Id: <20261222074705.175565-2-asjizon@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261222074705.175565-1-asjizon@gmail.com>
-References: <n>
- <20261222074705.175565-1-asjizon@gmail.com>
+	id 1xfuam-00000009yD1-2DBM;
+	Tue, 22 Dec 2026 07:47:29 +0000
+X-UUID: ec6cce56fddb11f1a36277631523a8d6-20261222
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From; bh=HAmW5485QArjue5FnNRrWmahdQLuyyfmsHd2chTzMMU=;
+	b=YTk0C+tP5tlNOSQzw1802LDEoPBXFSnd4+t5sksxLvqJxFNmdhw4gKJPkuBZITV19bR0JNgymK1g6fmbdxir1p62Ls95M/5KjNV/qCk0gEugfYwftCGv4joQWDD6Y+ssmVgNL8SLMAPENTYXR7xyyHS0LoR3UawhckQXU73wtZk=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:e495823c-83e6-43b3-ac27-2aea6d6ea685,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:feb3a007-9bf4-4507-81f2-4adb1cba84dc,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|102|160|836|865|888|898,TC:-5,Content:0|
+	15|50|99,EDM:-3,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:nil
+	,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ec6cce56fddb11f1a36277631523a8d6-20261222
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw01.mediatek.com
+	(envelope-from <kyrie.wu@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 2059624396; Tue, 22 Dec 2026 00:47:23 -0700
+Received: from mtkmbs11n1.mediatek.inc (172.21.101.185) by
+ mtkmbs10n2.mediatek.inc (172.21.101.183) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 22 Dec 2026 15:47:20 +0800
+Received: from gcnsap21.gcn.mediatek.inc (10.17.81.22) by
+ mtkmbs11n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Tue, 22 Dec 2026 15:47:19 +0800
+From: Kyrie Wu <kyrie.wu@mediatek.com>
+To: Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, Bin Liu <bin.liu@mediatek.com>,
+	kyrie wu <kyrie.wu@mediatek.corp-partner.google.com>, Hans Verkuil
+	<hverkuil@kernel.org>, irui wang <irui.wang@mediatek.com>, Nicolas Dufresne
+	<nicolas.dufresne@collabora.com>, <linux-media@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>
+CC: Kyrie Wu <kyrie.wu@mediatek.com>
+Subject: [PATCH v21 13/13] media: mediatek: jpeg: add jpeg smmu sid setting
+Date: Tue, 22 Dec 2026 15:47:03 +0800
+Message-ID: <20261222074704.2813744-14-kyrie.wu@mediatek.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
+References: <20261222074704.2813744-1-kyrie.wu@mediatek.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_234726_614897_725964A7 
-X-CRM114-Status: GOOD (  18.77  )
+X-CRM114-CacheID: sfid-20261221_234728_582313_22901215 
+X-CRM114-Status: GOOD (  18.93  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,86 +92,271 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-vchiq_ioc_await_completion() releases the message of a completion and
-drops the service reference taken for a CLOSED notification before it
-copies the completion record to userspace with vchiq_put_completion().
+Configure the JPEG decoder and encoder SMMU stream IDs through the
+dedicated MT8196 JPEG SMMU configuration syscon.
 
-If that copy fails, the loop breaks without advancing
-completion_remove, so the same completion is handled again by the next
-VCHIQ_IOC_AWAIT_COMPLETION call, or by vchiq_release() when the file is
-closed. The message is then released a second time, and the reference
-of a CLOSED notification is dropped a second time, which can free the
-service while it is still in use.
+Complete failure-prone SMMU initialization before reserving hw_index
+and publishing child pointers and register bases. Failed or deferred
+probes then leave parent bookkeeping unchanged.
 
-Release the message and drop the reference only once the completion
-has been copied to userspace, so that a completion that is handled
-again still owns both.
-
-This was found by code review with an AI assistant (Claude) while
-auditing the VCHIQ character device. It has been build tested only
-(W=1, arm64 defconfig with VCHIQ_CDEV): there is no runtime test or
-reproducer, as it needs the VideoCore firmware on real hardware.
-
-Fixes: 71bad7f08641 ("staging: add bcm2708 vchiq driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jizon S Arakka <asjizon@gmail.com>
+Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
 ---
- .../raspberrypi/vchiq-interface/vchiq_dev.c   | 22 +++++++++++++------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ .../platform/mediatek/jpeg/mtk_jpeg_core.c    | 29 +++++++++++++++++++
+ .../platform/mediatek/jpeg/mtk_jpeg_core.h    | 15 ++++++++++
+ .../platform/mediatek/jpeg/mtk_jpeg_dec_hw.c  | 26 ++++++++++++++++-
+ .../platform/mediatek/jpeg/mtk_jpeg_enc_hw.c  | 26 ++++++++++++++++-
+ 4 files changed, 94 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-index f1c9c0d4b..ac81014fe 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-@@ -539,17 +539,10 @@ static int vchiq_ioc_await_completion(struct vchiq_instance *instance,
- 				break;
- 			}
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+index 31a0fbc07..5d3242a1c 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.c
+@@ -15,6 +15,7 @@
+ #include <linux/of_platform.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/regmap.h>
+ #include <linux/slab.h>
+ #include <linux/spinlock.h>
+ #include <media/v4l2-event.h>
+@@ -1610,6 +1611,22 @@ static irqreturn_t mtk_jpeg_enc_done(struct mtk_jpeg_dev *jpeg)
+ 	return IRQ_HANDLED;
+ }
  
--			/* Now it has been copied, the message can be released. */
--			vchiq_release_message(instance, service->handle, header);
--
- 			/* The completion must point to the msgbuf. */
- 			user_completion.header = msgbuf;
- 		}
- 
--		if ((completion->reason == VCHIQ_SERVICE_CLOSED) &&
--		    !instance->use_close_delivered)
--			vchiq_service_put(service);
--
- 		user_completion.cb_userdata = completion->cb_userdata;
- 
- 		if (vchiq_put_completion(args->buf, &user_completion, ret)) {
-@@ -558,6 +551,21 @@ static int vchiq_ioc_await_completion(struct vchiq_instance *instance,
- 			break;
- 		}
- 
-+		/*
-+		 * The completion has been delivered, so it will not be seen
-+		 * again: only now release the message and drop the reference
-+		 * that was taken for a CLOSED notification. Doing this before
-+		 * the copy above would do it twice if the copy fails, because
-+		 * the same completion is then handled again by the next call
-+		 * or by vchiq_release().
-+		 */
-+		if (header)
-+			vchiq_release_message(instance, service->handle, header);
++static void mtk_jpeg_set_smmu_sid(struct regmap *smmu_regmap, unsigned int sid)
++{
++	if (sid == JPG_REG_GUSER_ID_DEC_SID)
++		regmap_update_bits(smmu_regmap, JPEG_DEC_SMMU_SID,
++				   JPG_REG_GUSER_ID_MASK <<
++				   JPG_REG_DEC_GUSER_ID_SHIFT,
++				   JPG_REG_GUSER_ID_DEC_SID <<
++				   JPG_REG_DEC_GUSER_ID_SHIFT);
++	else
++		regmap_update_bits(smmu_regmap, JPEG_ENC_SMMU_SID,
++				   JPG_REG_GUSER_ID_MASK <<
++				   JPG_REG_ENC_GUSER_ID_SHIFT,
++				   JPG_REG_GUSER_ID_ENC_SID <<
++				   JPG_REG_ENC_GUSER_ID_SHIFT);
++}
 +
-+		if (completion->reason == VCHIQ_SERVICE_CLOSED &&
-+		    !instance->use_close_delivered)
-+			vchiq_service_put(service);
+ static void mtk_jpegenc_worker(struct work_struct *work)
+ {
+ 	struct mtk_jpegenc_comp_dev *comp_jpeg[MTK_JPEGENC_HW_MAX];
+@@ -1674,6 +1691,11 @@ static void mtk_jpegenc_worker(struct work_struct *work)
+ 	jpeg_dst_buf->frame_num = ctx->total_frame_num;
+ 	ctx->total_frame_num++;
+ 	mtk_jpeg_enc_reset(comp_jpeg[hw_id]->reg_base);
 +
- 		/*
- 		 * Ensure that the above copy has completed
- 		 * before advancing the remove pointer.
--- 
-2.39.5
-
++	if (jpeg->variant->support_smmu && comp_jpeg[hw_id]->smmu_regmap)
++		mtk_jpeg_set_smmu_sid(comp_jpeg[hw_id]->smmu_regmap,
++				      JPG_REG_GUSER_ID_ENC_SID);
++
+ 	mtk_jpeg_set_enc_dst(ctx,
+ 			     comp_jpeg[hw_id]->reg_base,
+ 			     &dst_buf->vb2_buf);
+@@ -1790,6 +1812,11 @@ static void mtk_jpegdec_worker(struct work_struct *work)
+ 
+ 	spin_lock_irqsave(&comp_jpeg[hw_id]->hw_lock, flags);
+ 	mtk_jpeg_dec_reset(comp_jpeg[hw_id]->reg_base);
++
++	if (jpeg->variant->support_smmu && comp_jpeg[hw_id]->smmu_regmap)
++		mtk_jpeg_set_smmu_sid(comp_jpeg[hw_id]->smmu_regmap,
++				      JPG_REG_GUSER_ID_DEC_SID);
++
+ 	mtk_jpeg_dec_set_config(comp_jpeg[hw_id]->reg_base,
+ 				jpeg->variant->support_34bit,
+ 				&jpeg_src_buf->dec_param,
+@@ -1983,6 +2010,7 @@ static struct mtk_jpeg_variant mtk8196_jpegenc_drvdata = {
+ 	.multi_core = true,
+ 	.jpeg_worker = mtk_jpegenc_worker,
+ 	.support_34bit = true,
++	.support_smmu = true,
+ };
+ 
+ static const struct mtk_jpeg_variant mtk8195_jpegdec_drvdata = {
+@@ -2010,6 +2038,7 @@ static const struct mtk_jpeg_variant mtk8196_jpegdec_drvdata = {
+ 	.multi_core = true,
+ 	.jpeg_worker = mtk_jpegdec_worker,
+ 	.support_34bit = true,
++	.support_smmu = true,
+ };
+ 
+ static const struct of_device_id mtk_jpeg_match[] = {
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h
+index 148fd4175..186cd1862 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_core.h
+@@ -11,6 +11,7 @@
+ 
+ #include <linux/clk.h>
+ #include <linux/interrupt.h>
++#include <linux/mfd/syscon.h>
+ #include <media/v4l2-ctrls.h>
+ #include <media/v4l2-device.h>
+ #include <media/v4l2-fh.h>
+@@ -34,6 +35,14 @@
+ 
+ #define MTK_JPEG_MAX_EXIF_SIZE	(64 * 1024)
+ 
++#define JPEG_DEC_SMMU_SID				0
++#define JPEG_ENC_SMMU_SID				0
++#define JPG_REG_GUSER_ID_MASK			0x7
++#define JPG_REG_GUSER_ID_DEC_SID		0x4
++#define JPG_REG_GUSER_ID_ENC_SID		0x5
++#define JPG_REG_DEC_GUSER_ID_SHIFT		8
++#define JPG_REG_ENC_GUSER_ID_SHIFT		4
++
+ #define MTK_JPEG_ADDR_MASK GENMASK(1, 0)
+ 
+ /**
+@@ -65,6 +74,7 @@ enum mtk_jpeg_ctx_state {
+  * @multi_core:		mark jpeg hw is multi_core or not
+  * @jpeg_worker:		jpeg dec or enc worker
+  * @support_34bit:	flag to check support for 34-bit DMA address
++ * @support_smmu:	flag to check if support smmu
+  */
+ struct mtk_jpeg_variant {
+ 	struct clk_bulk_data *clks;
+@@ -82,6 +92,7 @@ struct mtk_jpeg_variant {
+ 	bool multi_core;
+ 	void (*jpeg_worker)(struct work_struct *work);
+ 	bool support_34bit;
++	bool support_smmu;
+ };
+ 
+ struct mtk_jpeg_src_buf {
+@@ -150,6 +161,7 @@ struct mtk_jpegdec_clk {
+  * @hw_param:		jpeg encode hw parameters
+  * @hw_state:		record hw state
+  * @hw_lock:		spinlock protecting the hw device resource
++ * @smmu_regmap:	SMMU registers mapping
+  */
+ struct mtk_jpegenc_comp_dev {
+ 	struct device *dev;
+@@ -163,6 +175,7 @@ struct mtk_jpegenc_comp_dev {
+ 	enum mtk_jpeg_hw_state hw_state;
+ 	/* spinlock protecting the hw device resource */
+ 	spinlock_t hw_lock;
++	struct regmap *smmu_regmap;
+ };
+ 
+ /**
+@@ -177,6 +190,7 @@ struct mtk_jpegenc_comp_dev {
+  * @hw_param:			jpeg decode hw parameters
+  * @hw_state:			record hw state
+  * @hw_lock:			spinlock protecting hw
++ * @smmu_regmap:		SMMU registers mapping
+  */
+ struct mtk_jpegdec_comp_dev {
+ 	struct device *dev;
+@@ -190,6 +204,7 @@ struct mtk_jpegdec_comp_dev {
+ 	enum mtk_jpeg_hw_state hw_state;
+ 	/* spinlock protecting the hw device resource */
+ 	spinlock_t hw_lock;
++	struct regmap *smmu_regmap;
+ };
+ 
+ /**
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
+index 6b636ec63..508ed4ff5 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_dec_hw.c
+@@ -613,6 +613,25 @@ static int mtk_jpegdec_hw_init_irq(struct mtk_jpegdec_comp_dev *dev)
+ 	return 0;
+ }
+ 
++static int mtk_jpegdec_smmu_init(struct mtk_jpegdec_comp_dev *dev)
++{
++	struct mtk_jpeg_dev *master_dev = dev->master_dev;
++
++	if (!master_dev->variant->support_smmu)
++		return 0;
++
++	dev->smmu_regmap =
++		syscon_regmap_lookup_by_phandle(dev->plat_dev->dev.of_node,
++						"mediatek,smmu-config");
++	if (IS_ERR(dev->smmu_regmap)) {
++		return dev_err_probe(dev->dev, PTR_ERR(dev->smmu_regmap),
++				     "mmap smmu_base failed(%pe)\n",
++				     dev->smmu_regmap);
++	}
++
++	return 0;
++}
++
+ static int mtk_jpegdec_hw_probe(struct platform_device *pdev)
+ {
+ 	struct mtk_jpegdec_clk *jpegdec_clk;
+@@ -660,10 +679,15 @@ static int mtk_jpegdec_hw_probe(struct platform_device *pdev)
+ 		return dev_err_probe(&pdev->dev, ret,
+ 				     "Failed to register JPEGDEC irq handler.\n");
+ 
++	dev->master_dev = master_dev;
++
++	ret = mtk_jpegdec_smmu_init(dev);
++	if (ret)
++		return ret;
++
+ 	i = atomic_add_return(1, &master_dev->hw_index) - 1;
+ 	master_dev->dec_hw_dev[i] = dev;
+ 	master_dev->reg_decbase[i] = dev->reg_base;
+-	dev->master_dev = master_dev;
+ 
+ 	platform_set_drvdata(pdev, dev);
+ 	pm_runtime_enable(&pdev->dev);
+diff --git a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
+index c2de272d7..8830480a4 100644
+--- a/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
++++ b/drivers/media/platform/mediatek/jpeg/mtk_jpeg_enc_hw.c
+@@ -338,6 +338,25 @@ static int mtk_jpegenc_hw_init_irq(struct mtk_jpegenc_comp_dev *dev)
+ 	return 0;
+ }
+ 
++static int mtk_jpegenc_smmu_init(struct mtk_jpegenc_comp_dev *dev)
++{
++	struct mtk_jpeg_dev *master_dev = dev->master_dev;
++
++	if (!master_dev->variant->support_smmu)
++		return 0;
++
++	dev->smmu_regmap =
++		syscon_regmap_lookup_by_phandle(dev->plat_dev->dev.of_node,
++						"mediatek,smmu-config");
++	if (IS_ERR(dev->smmu_regmap)) {
++		return dev_err_probe(dev->dev, PTR_ERR(dev->smmu_regmap),
++				     "mmap smmu_base failed(%pe)\n",
++				     dev->smmu_regmap);
++	}
++
++	return 0;
++}
++
+ static int mtk_jpegenc_hw_probe(struct platform_device *pdev)
+ {
+ 	struct mtk_jpegenc_clk *jpegenc_clk;
+@@ -383,10 +402,15 @@ static int mtk_jpegenc_hw_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
+ 
++	dev->master_dev = master_dev;
++
++	ret = mtk_jpegenc_smmu_init(dev);
++	if (ret)
++		return ret;
++
+ 	i = atomic_add_return(1, &master_dev->hw_index) - 1;
+ 	master_dev->enc_hw_dev[i] = dev;
+ 	master_dev->reg_encbase[i] = dev->reg_base;
+-	dev->master_dev = master_dev;
+ 
+ 	platform_set_drvdata(pdev, dev);
+ 	pm_runtime_enable(&pdev->dev);
 
