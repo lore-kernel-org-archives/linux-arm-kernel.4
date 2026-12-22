@@ -2,117 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EDB4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:10:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E31606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 09:10:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pco3/57e;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDsCeV+O
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eWVAkTDf;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ES8wGN84
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:References:In-Reply-To:Message-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1eN6SiGIrUQN/Ds1EIV/J/phghBWo6fmFXK7DdmjE2E=; b=Pco3/57epjxXpxgfsPhX2RBiCE
-	YTw2PadZWyOmQNdX0c0nnG+qJOPS3c35afCTArPl5nkZQmsSgCKjDnCXUU+tdKtt8EF5+zirJe6Kp
-	Kb40iN0AfkuTOtpKFRuO3yAg+xP8UhFj+a2UYU8mt+r+olozjjRA/jSKr9boFOjDOKDgWc4t21wh+
-	vXyyZh0lX5EL/ekEwj4XivJ38MerZePpMQ52RSKm3mG2jtycicVZUi32moI9aJdyIsZ9Bzrnb9nrs
-	CLPDp14cRxPwIGxu68zcXEFBrzBpJXYpIHIeSz2UUKj7HkIIz7wHVaLe8V2uYvSZoh06rQFJNM542
-	/pfXWQIw==;
+	bh=TwGHGDuEfxL9TH8ST9MBmrLigCgbPNGNMxGqa4tmqRw=; b=eWVAkTDf3qXI5z34Qc9IDAFRzn
+	lsP2q8iXYurdj3Ojit9lkBNA4I6fo9WvD1RdkQXuicQtLvdQF672Pgt84Y1B3OsLDOFTOWFSCtwTg
+	T5yoe2rJLlY0jlBOaZTLmlQlRbTd1F0ywl267T2t1JwGJUCwA4zw0AviHEs7JlL6235pZxClPlIEp
+	TIm5y6utPXnWREC0W5s05jjBv3oitXv015RPzxjaujxKLNBvJeE22gNpO/IDWD8BavcNuIT8L3rMw
+	liIegEGlcZpKMjB0vZjjoOiMBPTI+8ndGZIc9J9nVb9KgJjN8gY30MnH1MNpoLnWJk9E3Z8tUcGf+
+	Daq78icA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvsq-0000000ADcr-3GsC;
+	id 1xfvsq-0000000ADc9-1TI3;
 	Tue, 22 Dec 2026 09:10:12 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvrE-0000000ACPY-4ADL;
-	Tue, 22 Dec 2026 09:08:33 +0000
+	id 1xfvr4-0000000ACCQ-30TS;
+	Tue, 22 Dec 2026 09:08:22 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6F09F61FBD;
-	Tue, 22 Dec 2026 09:08:32 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7298A45237;
+	Tue, 22 Dec 2026 09:08:22 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797930512;
-	b=rAixXgcVi4FPeXAj/PXOG/8Ay3dvnPjWefw7z824npSPMilwv8b52oYXtVOJ8Yr01ATF
-	 7txoTl+Yc+0Oa5YzaOgQ+SrwsN/nHA7AQLkEake8jecN0Ua6vgki32Rq3MIEVFKACww9u
-	 L+hrdEfNC5jLZaqHi3gsEhiH9LrHKwPPwmilzsxTlWnZbPruMzgBlMHpnSAJ+lcaNz+Sk
-	 BR9hwMd89+Ak3RISQuiD4F2qh1e8RmftSZ6p4EgLmSDfSSAgH1lSNTJaqF7h0p0T/LNCV
-	 5YHNAxqxk0R0hqSQlAAvxQ9CAkdnKn9SjqNXGzYAL/sAREgqLWya3yXO7J9Mc81FACA==
+	t=1797930502;
+	b=RAujxp7BonAmkvKTsf40LTktl2JwIq2ErtOpQTyp33KiQFdsoHcdt2E/SeMI3pNrTJZn
+	 9vbX7+vecQSAIPKR1ApuuyUitQIckCmrtv3We8usG61p5+K4bLLO1y3Pw8E1WrrZLlhmu
+	 tkviJYoGt2sYWP8LmhWTWE/La1bICUxwkPJl+P7Bo0P/tT1XAgDm8aBV4CIl3U/qEHgkT
+	 iZHdP/ZuHFFnCIx3ptlxrjpm1SMQSI5SfCwgn8vnmP1Ig2aubeckCoTih3XeRFiwyraxs
+	 xO4Um9lSmed6tdfPDp6Zt5PgbKCSnOAf344D63/xbClf/XlD1WWiLBemxOMkPy2QWtg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797930512;
+	c=relaxed/relaxed; t=1797930502;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:In-Reply-To:References:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=1eN6SiGIrUQN/Ds1EIV/J/phghBWo6fmFXK7DdmjE2E=;
-	b=Tuw7iD4umbkim8tGtKF4QFDDFCvlmnLPc0S3xXRirVWQGHH/sr44yK4TOxgJTAkSmeNN
-	 kAq/R+F1T2fn3EMz/8h2mcIVT+cdzjzeQYjGWtzUxk61iAk7B/pi8HAER4CzREqW5TYZ6
-	 lbFHppLJAv+HsgD0a53z4sBkhay2FBqqHyL26qMthNbDVQMS64cz57BsW74Dkz+Yssh/8
-	 /pHTJtg6ZOm8tlu8V0oiD6Mh/0a7Sh/+VxU5f5wb+eaknS3DKus29z+24uiRYa4aIAxTi
-	 wjSfGJSnvWrN7niQb3qhcO0BFbRzv6cnaosvrPsLWP7tkk+sQHj69OuXeRfTul3T95A==
+	bh=TwGHGDuEfxL9TH8ST9MBmrLigCgbPNGNMxGqa4tmqRw=;
+	b=DP1xk6Anl71WuXWCvkKm9vr0pKbwbyDcjoIXMw+J2DySdJucGlN+BV23mLcT1bynih26
+	 K4ttCnhjEf0eLWk+2bNjjWgwRxFojABUWAnVZk4891Tl3VEAMZn458ECSR+zmIPkWRJbp
+	 JY3bieFepDlFuSbowzdXZvFhCXNhrIXpUJURJJKiZBbN5zUW9/QwVNlLOC846mzWtXXbb
+	 7s7T1z8jiEQVf2x6/VMKGYEqldAEUslqsUDNyY6FMgftSJ5g+XfLvGIGv9ekJqdQjzswD
+	 uSLKE5Tj/SK2dXL7s1H0xfKUwBfNJ74eCrLEyCKPDkX3seY3wXZm4g/gSIPbcr2EhXQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 9DFC91F000E4;
-	Tue, 22 Dec 2026 09:08:31 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id B4BFD1F000DE;
+	Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930512;
-	bh=1eN6SiGIrUQN/Ds1EIV/J/phghBWo6fmFXK7DdmjE2E=;
-	h=From:Date:Subject:In-Reply-To:References:To:Cc:Reply-To;
-	b=TDsCeV+O3Nfe4ylu6x6FNUM32c5WGbtoRlQUuR8fXXvZMfqR70qb5PzlFWJDMYcc1
-	 ZJp7BSgjXGgmh7n+hEZEjeGfqpCInp6KnWjqHlCsNVqhuAeZIif5emjk1Tc4pcL0Ej
-	 ZQggXpeNqK/2lGpSiIJ1FhDoXTsw/+0vi28Mcsdq05ZDn+ZYxWy6Dezr6vsKgKC1Yf
-	 dCEkKg5WIvY8GLHsy66GRzs7Rk1MADRDGbufAowZTyvRy4rPT3low9g92zg6uoyXNs
-	 oKpU08O0tpbqBaRdxrTvj8xSaraqvZ2lIiIV6jWSfc5SCfsYgd4DyuPxWCe9mxP18T
-	 7S5RyF26qhQEQ==
+	s=k20260515; t=1797930502;
+	bh=TwGHGDuEfxL9TH8ST9MBmrLigCgbPNGNMxGqa4tmqRw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=ES8wGN841+0PA9/O2/ulwwaS7V1TIqxj2CsH9TkZgENugPuGPQLPK3a29Fd/J56LS
+	 GlBwUS4GlDS2E1aXzDF0wh90IW+zkhWnVlJlj7yHnq6MhTNilNCTn0EybwXwmgMOZF
+	 IPX3CREpKrCzZKN/zbP03PQGTvMLAScrz/f6KJj7MF6E4xPAWLaXP6SF7ZC5QNsire
+	 eArRkCKESdG3Balm54yOv6ob2hn6yjTtxPH7ig/QCwX8WF8LwFPprCpo8d6CQzstW+
+	 DvlKTtPvVS1L36Nm5KO3B+SVLRCtrNgw7oe+DFxrrlF1hyiWpjzyW6nlvvbJ/eU4vd
+	 K7Q5WVjD4GvHg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2A598566C5;
-	Tue, 22 Dec 2026 09:08:31 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3F156566FC;
+	Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:08:28 +0000
-Subject: [PATCH v2] dt-bindings: iio: adc: amlogic,meson-saradc: Add
- Amlogic SC2
+Date: Tue, 22 Dec 2026 09:08:20 +0000
+Subject: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
+ pin controller
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-sc2-saradc-v2-1-4ed21f1f5039@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAs+KmsC/22OQQ6CMBBFr0K6dkw7IaCuvIdhMR2mUCNgWiQYw
- t2lsHX5Jv+/P4uKErxEdcsWFWTy0Q/9BnjKFLfUNwK+3lihxsIgGoiMEClQzeCslKIvV8bCqa3
- wDuL8vMse1cHxY5/CYzKkhKUoYAP13KZTctkceplHOAZMmWKtj+MQvvtTk0m6v/uTAQMuz5HEW
- taa7k1H/nXmoVPVuq4/xn4H090AAAA=
-X-Change-ID: 20261221-sc2-saradc-fbe7e089c26f
-In-Reply-To: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
-References: <20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>, 
- David Lechner <dlechner@baylibre.com>, 
- =?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, 
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
+Message-Id: <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com>
+References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+In-Reply-To: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
+To: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
  Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>
 Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
  Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-iio@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Nick Xie <nick@khadas.com>, 
- Christian Marangi <ansuelsmth@gmail.com>, 
- Mauro Carvalho Chehab <mchehab+huawei@kernel.org>
+ Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930511; l=2453;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930500; l=3842;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=96IQK8RKa1tD1MH6N8LNvC1X4wiiJT/xf5T549v4GTU=;
- b=I47MznOXIia5ggEWL4q9QK2YWjVFNMxZ6ASIpussWEA3JriZ6LiU95C1MOJSthqmzuz2s/xG7
- +4zE4KLkHxfC15fWe88tzjBEMHJFaQouEKfchtuamn5SYwLHp+MowB/
+ bh=wN9/5GRP2x+Lgm6iTLkyLEMvBj7pskAjs5VbJZDBoDw=;
+ b=itSkI0Uxbqt+DJyDhJq2HgsK9M6jXxKFtFClrTDVu0SPXKgFCt7IXna8fqett8igYC8UgQpoV
+ nJi0GM71zG0Cl4S8iAYGMpUqEKXSh0SWY5ilyrbOtOrhMONAG5kExSP
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
  auth_id=1898
 X-Original-From: Mayank Raut <msingh2127@gmail.com>
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -134,67 +124,154 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Mayank Raut <msingh2127@gmail.com>
 
-The SAR ADC on the Amlogic SC2 (S905X4) has the same programming model
-as on G12A and S4. Document amlogic,sc2-saradc with
-amlogic,meson-g12a-saradc as the fallback, as for S4.
+Add the compatible and the GPIO line numbers of the peripherals pin
+controller of the Amlogic SC2 (S905X4) SoC (87 lines).
+
+Adapt the IDs from the dual-licensed meson-sc2-gpio.h in Amlogic's
+Linux 5.4 tree, retaining the copyright and using the GPL-2.0-only
+and MIT alternatives.
 
 Signed-off-by: Mayank Raut <msingh2127@gmail.com>
 ---
-Testing: Booted the combined SC2 series on next-20261217 on a Jio
-JMSC200A. Unused clock and power domain shutdown were disabled.
-The Jio JMSC200A leaves the SAR ADC disabled. ADC conversions were
-not tested.
+ .../bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml |   3 +-
+ .../dt-bindings/gpio/amlogic,sc2-periphs-pinctrl.h | 105 +++++++++++++++++++++
+ 2 files changed, 107 insertions(+), 1 deletion(-)
 
-Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
-review, builds, hardware tests and drafting the submission.
----
-Changes in v2:
-- State that the programming model matches G12A and S4 instead of
-  citing the vendor device tree, and drop the Link (Conor).
-- Link to v1: https://lore.kernel.org/r/20261221-sc2-saradc-v1-1-f442aebbc00a@gmail.com
-
-To: Jonathan Cameron <jic23@kernel.org>
-To: David Lechner <dlechner@baylibre.com>
-To: Nuno Sá <nuno.sa@analog.com>
-To: Andy Shevchenko <andy@kernel.org>
-To: Rob Herring <robh@kernel.org>
-To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-To: Conor Dooley <conor+dt@kernel.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-To: Kevin Hilman <khilman@baylibre.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-iio@vger.kernel.org
-Cc: devicetree@vger.kernel.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-amlogic@lists.infradead.org
----
- Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-index 535213ba0c5e..863146a98155 100644
---- a/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-+++ b/Documentation/devicetree/bindings/iio/adc/amlogic,meson-saradc.yaml
-@@ -30,7 +30,9 @@ properties:
-           # Usage of this generic fallback is not allowed for new devices
-           - const: amlogic,meson-saradc
-       - items:
--          - const: amlogic,meson-s4-saradc
-+          - enum:
-+              - amlogic,meson-s4-saradc
-+              - amlogic,sc2-saradc
-           - const: amlogic,meson-g12a-saradc
+diff --git a/Documentation/devicetree/bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml b/Documentation/devicetree/bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml
+index d9e0b2c48e84..9c11c12bdc3c 100644
+--- a/Documentation/devicetree/bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml
++++ b/Documentation/devicetree/bindings/pinctrl/amlogic,meson-pinctrl-a1.yaml
+@@ -19,6 +19,7 @@ properties:
+       - amlogic,t7-periphs-pinctrl
+       - amlogic,meson-a1-periphs-pinctrl
+       - amlogic,meson-s4-periphs-pinctrl
++      - amlogic,sc2-periphs-pinctrl
  
-   reg:
+ required:
+   - compatible
+@@ -40,7 +41,7 @@ patternProperties:
+ 
+       gpio-line-names:
+         minItems: 62 # A1
+-        maxItems: 82 # S4
++        maxItems: 87 # SC2
+ 
+ unevaluatedProperties:
+   type: object
+diff --git a/include/dt-bindings/gpio/amlogic,sc2-periphs-pinctrl.h b/include/dt-bindings/gpio/amlogic,sc2-periphs-pinctrl.h
+new file mode 100644
+index 000000000000..2bee12fa14b2
+--- /dev/null
++++ b/include/dt-bindings/gpio/amlogic,sc2-periphs-pinctrl.h
+@@ -0,0 +1,105 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR MIT) */
++/*
++ * Copyright (c) 2019 Amlogic, Inc. All rights reserved.
++ */
++
++#ifndef _DT_BINDINGS_AMLOGIC_SC2_PERIPHS_PINCTRL_H
++#define _DT_BINDINGS_AMLOGIC_SC2_PERIPHS_PINCTRL_H
++
++#define	GPIOA_14	0
++#define	GPIOA_15	1
++
++#define	GPIOB_0		2
++#define	GPIOB_1		3
++#define	GPIOB_2		4
++#define	GPIOB_3		5
++#define	GPIOB_4		6
++#define	GPIOB_5		7
++#define	GPIOB_6		8
++#define	GPIOB_7		9
++#define	GPIOB_8		10
++#define	GPIOB_9		11
++#define	GPIOB_10	12
++#define	GPIOB_11	13
++#define	GPIOB_12	14
++#define	GPIOB_13	15
++#define	GPIOB_14	16
++#define	GPIOB_15	17
++
++#define	GPIOC_0		18
++#define	GPIOC_1		19
++#define	GPIOC_2		20
++#define	GPIOC_3		21
++#define	GPIOC_4		22
++#define	GPIOC_5		23
++#define	GPIOC_6		24
++#define	GPIOC_7		25
++
++#define	GPIOE_0		26
++#define	GPIOE_1		27
++#define	GPIOE_2		28
++
++#define	GPIOD_0		29
++#define	GPIOD_1		30
++#define	GPIOD_2		31
++#define	GPIOD_3		32
++#define	GPIOD_4		33
++#define	GPIOD_5		34
++#define	GPIOD_6		35
++#define	GPIOD_7		36
++#define	GPIOD_8		37
++#define	GPIOD_9		38
++#define	GPIOD_10	39
++#define	GPIOD_11	40
++
++#define	GPIOH_0		41
++#define	GPIOH_1		42
++#define	GPIOH_2		43
++#define	GPIOH_3		44
++#define	GPIOH_4		45
++#define	GPIOH_5		46
++#define	GPIOH_6		47
++#define	GPIOH_7		48
++#define	GPIOH_8		49
++
++#define	GPIOX_0		50
++#define	GPIOX_1		51
++#define	GPIOX_2		52
++#define	GPIOX_3		53
++#define	GPIOX_4		54
++#define	GPIOX_5		55
++#define	GPIOX_6		56
++#define	GPIOX_7		57
++#define	GPIOX_8		58
++#define	GPIOX_9		59
++#define	GPIOX_10	60
++#define	GPIOX_11	61
++#define	GPIOX_12	62
++#define	GPIOX_13	63
++#define	GPIOX_14	64
++#define	GPIOX_15	65
++#define	GPIOX_16	66
++#define	GPIOX_17	67
++#define	GPIOX_18	68
++#define	GPIOX_19	69
++
++#define	GPIOZ_0		70
++#define	GPIOZ_1		71
++#define	GPIOZ_2		72
++#define	GPIOZ_3		73
++#define	GPIOZ_4		74
++#define	GPIOZ_5		75
++#define	GPIOZ_6		76
++#define	GPIOZ_7		77
++#define	GPIOZ_8		78
++#define	GPIOZ_9		79
++#define	GPIOZ_10	80
++#define	GPIOZ_11	81
++#define	GPIOZ_12	82
++#define	GPIOZ_13	83
++#define	GPIOZ_14	84
++#define	GPIOZ_15	85
++
++#define	GPIO_TEST_N	86
++
++#endif /* _DT_BINDINGS_AMLOGIC_SC2_PERIPHS_PINCTRL_H */
 
----
-base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
-change-id: 20261221-sc2-saradc-fbe7e089c26f
-
-Best regards,
---  
-Mayank Raut <msingh2127@gmail.com>
+-- 
+2.43.0
 
 
 
