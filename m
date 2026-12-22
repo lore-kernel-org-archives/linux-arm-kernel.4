@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15AD1606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 13:45:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34FF9606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 13:45:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MFFn3jPx;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E9ZxIO5x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wyxZ8eqB;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xrg5VPKF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hZT98k1q5WjvEKxFogVWUqoWmF2wNPm5DtB0WheQBtY=; b=MFFn3jPxbQQZGc
-	hX0Kyu2oTAD2Y4Pt1YQtyd0FR5sl9yWKTGD7fZfJ/ACGZdAhs+WYmosrOUAg0ajMFvZg+GrZNWcbh
-	L7b0oIIWSFFYnUYOx/MUl4VZSD3XyTPpHGPCVmcvp56qhsjrJUg51Zv8doQQnqXlQPLOh9KwmM5JK
-	SBmsHjs6wpVmFOfjczWwgw+rahiudxoVxYlUbqt9/CWgwL/Xt7aS6DRgA8M5dK1onWXy3ZcqiJp6z
-	8RDuozj+Pkdpi7iZaIyb2rX3RTIuRwC/Be5a1aHuLxA933mYuHbMEt1OOaPTVrW9ytLwxiMLiQReG
-	ygK+vzHdW8mPVDfsVQVg==;
+	List-Owner; bh=ozZ4NlSJBisZL2z/sFsbl8E1bocVKj5D4dgRrM5nUvw=; b=wyxZ8eqBWeDLoz
+	bPmVLHlkbzIKQuXM0RTWltvogIlhxxJezIkdfyDU/POb8C84Cg2vodVciAuXy4kNGUTDgi5r/nMcb
+	xJJO23EE6LkUF9iOnaB0LnP9AVSMh+Hl2m6CQ3xvUnUzrLkF8P+ai8v7bWPs3yGtpt7SU4TSHPG9P
+	sEFMGec9rUmtmG+J5gwQLpBxj4XCjiMHTWDwczPZrgWQ61HvuYx1Ef72kEVoltNAxS3q/6CI+8OiO
+	9zLZqRn29g1kXEpwzXygLgbRN6y4+yMqsHri7ASLteBYY2b7f+stCbhJ8RM2itaGgJQqyuCS+Wrwj
+	SbLmrPE/0A5ZLy2C9Kow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0Az-0000000AnDq-1vrH;
-	Tue, 22 Dec 2026 13:45:13 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xg0B1-0000000AnKE-3af6;
+	Tue, 22 Dec 2026 13:45:15 +0000
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg0AZ-0000000Amfp-2JXs
+	id 1xg0Aa-0000000AmgJ-1zk7
 	for linux-arm-kernel@lists.infradead.org;
-	Tue, 22 Dec 2026 13:44:48 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4ee39ea767aso642952f8f.1
+	Tue, 22 Dec 2026 13:44:49 +0000
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4f13ac1b76bso134316f8f.1
         for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 05:44:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=gmail.com; s=20260707; t=1797947086; x=1798551886; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hZT98k1q5WjvEKxFogVWUqoWmF2wNPm5DtB0WheQBtY=;
-        b=E9ZxIO5xF/oQ37FoXZeymSPPLmzppO7I0NWzAQejfrnIz5XifdojHRYOctZy9OnPBQ
-         m8jCjiEX10N6K2TPxB87MKsNd7wHaJB8udHhuQRYI1owhzqCl4Wy+pKCXTlEthpS22BQ
-         81loRiUNrTxHGXlsP2gvAFF9gF4jc1T5PVJtvIYoEFci1fo3+jlswabm8HGw8vSuKGJu
-         vNPLMzxrq4kikSo0E5+X48+0ZgHu9bVWI7O23vDIlpPPcMSuwqV2STtp64b5NVAMF9F5
-         5hqKZuq3ZdlRevCVVwPBwHSjp1ovkncwQoS+M0Sx4cbWs5ycQxcJipnX2zDK3KOo38P+
-         wtNg==
+        bh=ozZ4NlSJBisZL2z/sFsbl8E1bocVKj5D4dgRrM5nUvw=;
+        b=xrg5VPKFsUSzgNjfPtxFExMhM88ex4MyrK9aLW587Pr4XKHH8ZMPkTw9BDxSUbqGil
+         CaPfZXusLTcZCv1pvImC/2rRwaVbQdf7eOrbmDtZ65GFLR9GnQNKrAmCg8Xi8SUsypq1
+         kiHSjSArBklJmkIgDklcUY2BWkkB0gGGyntDy5GzzpxNUO3fqE94xCCe5Edgg2EOoExN
+         Bc5xGgMkQzeg9Fcuf9zf0exGRms+ANNKgr4ILrf/QipO4hx3KPOa+/jHw0P2W7RB3IO0
+         EMD2pK68ADVxMA6pp2Qum+vA32i7XkZvRa5ENicc64e6SbwXGeyT1+T2ZQNOcDJfcRxJ
+         zTjQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797947086; x=1798551886;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hZT98k1q5WjvEKxFogVWUqoWmF2wNPm5DtB0WheQBtY=;
-        b=J/eqp+fzyrzPnINHjK4dHbwi2N7UJbOetl789Plw3i+jD9DSTzN9DA7lpHep4In5Y5
-         3QNa14JtRk9Mb6eOdnjQVhLdiI3e45Gm4ZVr0MVoJQdbIbHorJM9GudjLcZYVmuRKmcL
-         De85d7pFFrIp5Kr9h61iq5PQok3EoxASykvHXvCI2mzNZc8oVGeHdE7iHHoGFlVN1TwY
-         xYwbn71NhVlcaVW8DIasdWpkrC6/6/tfvyHbBrDVhqNskZFgQSriyJt9gzA2jCqm6a+J
-         GjutGA2Qm1R0ayoDkHY2GgucjkfQnPAUWyCKIORMmgzEWqyto6sHZpAtpMtu3FwgkKmw
-         9roA==
-X-Forwarded-Encrypted: i=1; AL+hErFKwga2XYI7zBVCYVSObW0w8hU0HrtAwQqzhKu66lAdPeIj9ZPcGflprgku8nP12KJX3ZJtJ2scASOO2P4nAC6+@lists.infradead.org
-X-Gm-Message-State: AB4q+uF9ib0s93wL+HNDGMBEZQxU+dci9SYqWVEGHuLorGXm1SPSohhZ
-	iPORVmEynnPqVpzS7EC0KYsydxgBJO0ZQFWJq0D5CYegLPlwgiz5Bl/3
-X-Gm-Gg: AZFdTZfRFlw6zX3Mz+r+9BYAukILhQEvj6rIPKaU23NSMytkeSTDInd9zGCr8Qcx/1Y
-	1ORxA6gUPEFwiFXEfpqFEIY/LHotcYov3mE8Hrp40Ocgz4EwLdfEtPDADbUVW7JSPCYwMSpj69e
-	Gvc34yzRIv6FSVuO44fzCeLXTvGpl+uOwRqQhK63mKp7v/FG+/sPtf112a4tACJjadiCVNcJ/wD
-	QA/cHfteOHbt/5muRGg2ksIVdz5oBjuBm8eKQZylMi3qCgbuwJDqDOXvWmv27cheouwKc0m2/wm
-	dGasEl64NBBvgJDHEX/GR73teRN2xRb4cB5nZzUroFlCXdbXGS0WnPv/7P/sdXysTx1TFuGFcXL
-	IN+Buf9lgNyf+6Y+giLWr0ag6PuhQVARjeUO4w/C7kxPHBVMF3oMqBcyomBPJLAumPqlt1Wcl26
-	whiiDOnrbdaliyyRi4e2VWrDuwDzMgOJ/obw2xDHGv6HF5TGYX0dBBjV3HEQjqRV9g4htRMkizp
-	MrHnQ3tGas8coWuhetUfVX+0gNCU7S9aBu7WJGbG/p5aM0d79VlVl03mVseBJZ30ZSiug3Sj2aX
-	YCjyRnb4yJGloqT1fWtHO9OUHsTPraicCgIaXk3j8x71kXWjujf+z2Vt1oaN9xuACllZ9uA60pa
-	BuOzXQ/AwiRo2Y4W1Vi2C
-X-Received: by 2002:a05:6000:4a12:b0:4f1:3640:a85b with SMTP id ffacd0b85a97d-4f13640a991mr2784325f8f.39.1797947085867;
-        Tue, 22 Dec 2026 05:44:45 -0800 (PST)
+        bh=ozZ4NlSJBisZL2z/sFsbl8E1bocVKj5D4dgRrM5nUvw=;
+        b=0xvKc1nMyRHjmaMhwh2RDaldM7+x1n5Y3aCUzfp6w6MGQnPqGaEG3v2BA3iGnEmOjA
+         SU76FWzWJrQJv/AuXU1hrGBGLBgbhHXUcZhu1pMqzVwWgM+BkXwwsIC/16R62MefF3GE
+         4PovG4/S5JxV+W//vcs9gYHAB4rlKNZctGjR2CqHx++N2MEbY/5hJSV4qSf1baeR2W/d
+         njYOzluxMlV5pAyvMPrYBao8Xdf1vDhcIX/YtBZjNN6rCNhx+XsoaMWO8CBd44TDGRvt
+         RiJhL/HedjPL4nOPoN0V0Fz6H1N900AzZU2vIfIfsckImqM4xKrOJLPtbew9uGOoEOPi
+         e3Gw==
+X-Forwarded-Encrypted: i=1; AL+hErGF131Qxlc5OMJvsE1o7kpQ3eUt8rsJuaMHGCm3Rq9leUBS1VohKzHBaoEryDnwULWPek3a44Lb6ZCw/NzBsTM6@lists.infradead.org
+X-Gm-Message-State: AB4q+uHmXu6U+eHhlfSzXktu/Xw6ZtHXYiZMKBNcCF6Hv04JjhF4XQZp
+	2+ATo7Lb4nGtwDopTOOZfQNcxFb8X3TGjkCimS35bysKAQBoJTPyviz1
+X-Gm-Gg: AZFdTZd6ilg0Rf1MBJvZKCew+UkF9UstlVS7fzhNHUXLB5R2o+1qPXP/vYW/HVBXE4W
+	NOnHcuTdYoy3EwzSAvtfCp1wbagSBurlhCQwSdt/hGKqaDOdo8G9DhYLSPSBIayIsr9xuFBm/62
+	ZBKaOucgGqc+nyHohW5D8Dk4mBYxurxLhwsIoFZtllDp2Um6YcvAIxQHJ9Cj2F65s6cHllRcI8X
+	zv85+zLu2f+o/hx3f/8I/cSKLJrdMAJLzuuWdiwZ4ceAuPGs4wf5aG8lZdOkuUrjI5rZs5T065V
+	lN0HJuqFVldnXW42zqr70B+j2HvclBRRjyNgrMo9HV4s6WtamhBrllkEFMRF8thuRR/IgH/6zG1
+	Na+cZJb+fwxfTIdkadhpf1Us5Wf+NYLIbdAwQ7+RDnYPy+ni56MPRCGjO98gChVIYco91TN/EED
+	+SH4igQ1gVkeExUlkuDumDXaXw58E6azrIvIA6WnsKqj4uBmsbfuF6DE/V6d8BvbMDBjriLg4CV
+	gJSNBu5QE3X61VIEndDC059LQia/fBoPvE9l8Syvm0iirNIS5mivWzqefmsshU2EE4C7darORxk
+	Kit3y33SP0/VSg8sMEEbUIbMPk8P3DnmyailL24JZzpycFPAa3V1rBoLSTwmvsZQYN4mXTYYHdV
+	J8ts7AzXjrHAEEbYkbjKIajQce40GB4yIKtwPrRIsgw==
+X-Received: by 2002:a05:6000:29da:b0:4ac:4592:19ab with SMTP id ffacd0b85a97d-4effbcc91b6mr3009608f8f.18.1797947086376;
+        Tue, 22 Dec 2026 05:44:46 -0800 (PST)
 Received: from debian.tailb81abf.ts.net ([213.152.28.84])
         by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm19280295f8f.58.2026.12.22.05.44.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:44:45 -0800 (PST)
+        Tue, 22 Dec 2026 05:44:46 -0800 (PST)
 From: Midgy BALON <midgy971@gmail.com>
 To: linux-kernel@vger.kernel.org,
 	devicetree@vger.kernel.org,
@@ -85,9 +85,9 @@ Cc: Heiko Stuebner <heiko@sntech.de>,
 	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
 	Jonas Karlman <jonas@kwiboo.se>,
 	Midgy BALON <midgy971@gmail.com>
-Subject: [PATCH v13 02/05] arm64: dts: rockchip: rk356x: Add the NPU and its IOMMU
-Date: Tue, 22 Dec 2026 14:44:40 +0100
-Message-Id: <20261222134443.120120-3-midgy971@gmail.com>
+Subject: [PATCH v13 03/05] arm64: dts: rockchip: rk3568-rock-3b: Enable the NPU
+Date: Tue, 22 Dec 2026 14:44:41 +0100
+Message-Id: <20261222134443.120120-4-midgy971@gmail.com>
 X-Mailer: git-send-email 2.39.5
 In-Reply-To: <20261222134443.120120-1-midgy971@gmail.com>
 References: <20261222134443.120120-1-midgy971@gmail.com>
@@ -95,8 +95,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_054447_667828_5E0D56D9 
-X-CRM114-Status: GOOD (  16.82  )
+X-CRM114-CacheID: sfid-20261222_054448_533069_C26E1769 
+X-CRM114-Status: GOOD (  13.93  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,115 +116,73 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The RK3568 has an NVDLA-derived NPU at fde40000 with its own IOMMU at
-fde4b000. Add both nodes (disabled by default) and the NPU power-domain
-child under the PMU power-controller, in its own VD_NPU group.
+Enable the NPU and its IOMMU on ROCK 3B and wire vdd_npu as the NPU
+power domain's domain-supply, so genpd brings the rail up and down with
+the domain (the domain is marked need_regulator). The PVTPLL compute
+clock is brought up later by the device tree's assigned-clocks.
 
-The nodes live in rk3568.dtsi rather than rk356x-base.dtsi. The RK3566
-has an NPU too and works with this driver (verified by Jiaxing Hu on a
-TaishanPi 1M), but its MMU is a v2 revision using the generic
-rockchip,rk3568-iommu compatible, while the RK3568 NPU MMU is an
-earlier v1 revision with 32-bit DTE/PT fetch (the NPU-specific
-compatible added later in this series); keeping the nodes here avoids
-giving the other SoCs sharing rk356x-base.dtsi an NPU node wired to the
-wrong MMU. (rk3562.dtsi does not include rk356x-base.dtsi.)
+vdd_npu's minimum is raised from 500 mV to 825 mV, the NPU's operating
+floor: the bootloader can leave the rail at the 500 mV default, and
+PD_NPU must be able to power the domain up from that state.  No
+regulator-boot-on is needed: the RK809 supports state readback, and the
+domain powers the rail via domain-supply when it powers up.
+regulator-enable-ramp-delay is an enable time in microseconds, unlike
+regulator-ramp-delay which is a slew rate in uV/us, so set it to 500 us
+(the RK809 enable ramp time) instead of copying the 6001 uV/us slew
+rate, which would add ~6 ms of synchronous latency on every PD_NPU
+power-on.
 
-pd_npu also gets PCLK_NPU_PRE: PD_NPU contains an APB NIU
-(SRST_P_NPU_NIU) that needs this gateable non-critical clock.
-
-Besides the SCMI compute clock, assign the CRU CLK_NPU to 200 MHz so the
-NPU AXI bus clock comes up at 200 MHz rather than the 12 MHz boot
-default (ACLK_NPU_PRE/ACLK_NPU are pure gates fed by CLK_NPU).  CLK_NPU
-is listed BEFORE SCMI_CLK_NPU on purpose: __set_clk_rates() applies
-assigned-clock-rates in order, and CLK_NPU is a writable mux, so
-writing it after the SCMI clock could reparent it away from its
-PVTPLL parent and clobber the firmware's clock configuration.
-
-The power-domain deliberately carries no pm_qos: qos_npu sits behind
-the NPU NoC, which is gated until the domain powers up.
+The RK3568 NPU has no dedicated SRAM rail, so no sram-supply is added.
+Keep the new phandle overrides in alphabetical order.
 
 Signed-off-by: Midgy BALON <midgy971@gmail.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3568.dtsi      | 45 +++++++++++++++++++
- arch/arm64/boot/dts/rockchip/rk356x-base.dtsi |  9 ++++
- 2 files changed, 54 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568.dtsi b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-index 2f42bf26f..185595250 100644
---- a/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3568.dtsi
-@@ -8,6 +8,51 @@
- / {
- 	compatible = "rockchip,rk3568";
+diff --git a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+index b9f09087b..bb3ca4cb6 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3568-rock-3b.dts
+@@ -384,9 +384,10 @@ regulator-state-mem {
+ 			vdd_npu: DCDC_REG4 {
+ 				regulator-name = "vdd_npu";
+ 				regulator-initial-mode = <0x2>;
+-				regulator-min-microvolt = <500000>;
++				regulator-min-microvolt = <825000>;
+ 				regulator-max-microvolt = <1350000>;
+ 				regulator-ramp-delay = <6001>;
++				regulator-enable-ramp-delay = <500>;
  
-+	/*
-+	 * NPU and its dedicated MMU. The RK3566 has an NPU too and works
-+	 * with this driver, but its MMU is a v2 revision using the generic
-+	 * rockchip,rk3568-iommu compatible; the RK3568 NPU MMU is an
-+	 * earlier v1 revision with 32-bit DTE/PT fetch (see the
-+	 * rockchip,rk3568-npu-iommu compatible), so these nodes stay in
-+	 * rk3568.dtsi and must not move to the shared rk356x-base.dtsi.
-+	 */
-+	rknn_core_0: npu@fde40000 {
-+		compatible = "rockchip,rk3568-rknn-core";
-+		reg = <0x0 0xfde40000 0x0 0x1000>,
-+		      <0x0 0xfde41000 0x0 0x1000>,
-+		      <0x0 0xfde43000 0x0 0x1000>;
-+		reg-names = "pc", "cna", "core";
-+		interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
-+		clocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>,
-+			 <&scmi_clk SCMI_CLK_NPU>, <&cru PCLK_NPU_PRE>;
-+		clock-names = "aclk", "hclk", "npu", "pclk";
-+		/*
-+		 * Only the CRU clock is assigned here: the PVTPLL compute
-+		 * clock is SCMI/TF-A managed and must only be programmed while
-+		 * PD_NPU is powered on, but of_clk_set_defaults() runs before
-+		 * the PM domain is attached at probe.  The rocket driver sets
-+		 * it in its runtime resume callback instead.
-+		 */
-+		assigned-clocks = <&cru CLK_NPU>;
-+		assigned-clock-rates = <200000000>;
-+		resets = <&cru SRST_A_NPU>, <&cru SRST_H_NPU>;
-+		reset-names = "srst_a", "srst_h";
-+		power-domains = <&power RK3568_PD_NPU>;
-+		iommus = <&rknn_mmu_0>;
-+		status = "disabled";
-+	};
-+
-+	rknn_mmu_0: iommu@fde4b000 {
-+		compatible = "rockchip,iommu";
-+		reg = <0x0 0xfde4b000 0x0 0x40>;
-+		interrupts = <GIC_SPI 151 IRQ_TYPE_LEVEL_HIGH>;
-+		clock-names = "aclk", "iface";
-+		clocks = <&cru ACLK_NPU>, <&cru HCLK_NPU>;
-+		power-domains = <&power RK3568_PD_NPU>;
-+		#iommu-cells = <0>;
-+		status = "disabled";
-+	};
-+
- 	cpu0_opp_table: opp-table-0 {
- 		compatible = "operating-points-v2";
- 		opp-shared;
-diff --git a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-index 1a4562df2..76ffb110b 100644
---- a/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk356x-base.dtsi
-@@ -512,6 +512,15 @@ power-domain@RK3568_PD_GPU {
- 				#power-domain-cells = <0>;
- 			};
+ 				regulator-state-mem {
+ 					regulator-off-in-suspend;
+@@ -620,6 +621,10 @@ &pcie3x2 {
+ 	status = "okay";
+ };
  
-+			/* These power domains are grouped by VD_NPU */
-+			pd_npu: power-domain@RK3568_PD_NPU {
-+				reg = <RK3568_PD_NPU>;
-+				clocks = <&cru ACLK_NPU_PRE>,
-+					 <&cru HCLK_NPU_PRE>,
-+					 <&cru PCLK_NPU_PRE>;
-+				#power-domain-cells = <0>;
-+			};
++&pd_npu {
++	domain-supply = <&vdd_npu>;
++};
 +
- 			/* These power domains are grouped by VD_LOGIC */
- 			power-domain@RK3568_PD_VI {
- 				reg = <RK3568_PD_VI>;
+ &pinctrl {
+ 	bluetooth {
+ 		bt_reg_on_h: bt-reg-on-h {
+@@ -721,6 +726,15 @@ &pwm8 {
+ 	status = "okay";
+ };
+ 
++&rknn_core_0 {
++	npu-supply = <&vdd_npu>;
++	status = "okay";
++};
++
++&rknn_mmu_0 {
++	status = "okay";
++};
++
+ &saradc {
+ 	vref-supply = <&vcca_1v8>;
+ 	status = "okay";
 -- 
 2.39.5
 
