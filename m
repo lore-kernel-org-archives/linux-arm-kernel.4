@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A468D606A6A9
-	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:51:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 584DA606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Tue, 22 Dec 2026 20:52:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ai25vr3t;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HkrIfNzY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jW4QAqsq;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PYDIZAR5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n14iDWLvUie1dXn+ssQ+AcQbX9xUYKXxq3Q2K8nGvog=; b=Ai25vr3tZyP7ATexlt1HAyQsPk
-	Fy+OgG4UZlDvHQ3lISLpXo69nRIp/WatTeUTO/heMMTCQt4mF/rdkSA5gtZVo+rtkq09FqC0mvdba
-	9u3VYI3uZ36d8oxD8pcuGV05EefFeVCU8mHwNbT/H6TBKmdlUtCsvmN5vGWlc+m161nKpbOGxQb/z
-	2r9VdwoP8aM6jE+IlXzdYAy/Sca+uuJF96FFYi0BEwI+Z7jCb6gJrMj/ApJ/sN4tXIpPbNm1xhbcJ
-	BSXrEW8NL7m7rq3+uM0vwBNv3yG1sqIhaxwrJdQQScCBfmdSccJMJs6TLgzvywxFDGre/nrMR4nlP
-	bIGg6GsA==;
+	bh=laUbRzr+OjraGomrJCMhCuohdV0zCaLwMiQoZoGaBXQ=; b=jW4QAqsqC67NC956Kjb7z//tIN
+	DUJzLGlIfd9It/eWsrFs1T3yvpbFrBMiDyeN51NHKqYQBqytwETgwe/9Ck2t6Gd7oCZlLAu8430OO
+	prvKVeji2IYUy0HhVUviRgNxMyPq6VVkcyF6DzO1psNm+CiczavChLawpNOgSYU4ui0NdLzH+v//R
+	BiANIWZFvOHvbNqKZiPlmAF9EC5T09x9ADd/1X75r8U3Qf697T/iNxaeUx2J32aYWxXDj4xlOaOFV
+	kOyt61yR4s/L+vsmZGqqY6bIOtoQF/B0+schChIions/6EkWp5Gv9bTsaBrMpXPWgE8IoMVPfoN4q
+	Fjf43uqQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6pH-0000000BXwb-1C1p;
-	Tue, 22 Dec 2026 20:51:15 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xg6pw-0000000BYdw-0ssb;
+	Tue, 22 Dec 2026 20:51:56 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6pF-0000000BXtR-1DOz;
-	Tue, 22 Dec 2026 20:51:13 +0000
+	id 1xg6pG-0000000BXuW-0hf5;
+	Tue, 22 Dec 2026 20:51:14 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D82CC408B1;
-	Tue, 22 Dec 2026 20:51:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E54F545472;
+	Tue, 22 Dec 2026 20:51:13 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797972672;
-	b=I6tMlhVsZPBsT6HtNkxNSXKItcgRnwhgvcQTBSKpPBPv9N0n+/znKyEIeP/vvCAmElXr
-	 R2NApt19b7Bh3uNrenz5duOwzUBmOrz8m9FBXvRzIN0NucSX4XXqgJfyDol1N82vV7kX5
-	 UB7QxUn0KbeWcVhGYN3jnRu5fWpi1VfMHcyOwmSOven6CcvGOsDkKFFj6yg1g4vPvkSmx
-	 Mk/PcEWDq85YOd8pzqebdqAo7yb3aMH++AGyY6/1eOOA6DhVkD9KuQnFjUjKbyd5RlIuO
-	 ljfs3EW7nYquAiWqmcWIMuyUGx75NEcOzsq65PEUmY53LYQXseFWyEugQcUp9VXM1NA==
+	t=1797972673;
+	b=y3Uv4l681wngtFQEzIFUA9Zm83zzPVagI02EALUTKz1t6qDxTyXtXLuMWRGvkgyX+3ls
+	 K0CC1ehEmGebKJsujHTqW5vgMYBnZP2V3KNEG1czM/+HHhdhsErCpnHhyQXBufsDAY7hv
+	 1L+tdmUrMHn7WjsdIVa2rY4FV5BDOkG8l+3VarGEy/1dfH9tlq9opFNHhf8BfhjGPr63i
+	 kYVJhEFCKuz0Th1zZHrJg5kexe67mJUn8vj3tZsHQjZVA6qQ/o5MT1gBKte0niVNNxtOP
+	 3PVKQ1AF0evbECUOmA2coEIN/sz5YkoJOVwdJFw1Hr06GpdI4rh9LKyFJBEldxJ9Bxw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797972672;
+	c=relaxed/relaxed; t=1797972673;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=n14iDWLvUie1dXn+ssQ+AcQbX9xUYKXxq3Q2K8nGvog=;
-	b=uokxq8PE824yONSwhkB1M7+j3I4dhPeQSJT8A5PL6RCWmJoCGiYe8ILlQYR1yvhNhGs2
-	 E+Hrm/uegwZaHAen1uariOriAzCwH6AAke7XOAw3FXVlwLvh9DhUnQjPodKw0ofXOL/tg
-	 0p0ZBG2BQsaIN8HzSQIjdbGFIMAiX7EkkYK34nhcODmGs/ZnXYMi9VEFmm+sa+9oy3ecM
-	 xo/JxEeCOgpTL5RDSZ8pvsRstIBQrlU9bIMnU1aiChSUxDC4gfdMRJrxx9F/cr6nPIvcW
-	 IwdmdavT2G0z9tFztZSclbtvJ8+U7Uat3sFt7pZJR/596Bo+6HP4QlqXoIbHs8P8aKw==
+	bh=laUbRzr+OjraGomrJCMhCuohdV0zCaLwMiQoZoGaBXQ=;
+	b=vAasfGPRUL9jYMtCURUX7C40BLvgtJCVbZQn/lTkFTFZkLQLSlRidFdC4cTN//1JAMFq
+	 J4VvAHaJo6w3tmpwU824aYT+QPQe7BetT/ojUJvsViG4ItDuxe+nDSG1BodBWhwXf9x7D
+	 l/t2tN620TTp/nU0pyp0kPFjrVnPtHxVB/dw7LwLb/ryKbnMKRTV5O600NoRrpdTqPMIR
+	 XxSOncTv6tOPVLG8TTioqgdWvQg1OrLE6z10sGhWDnca1ramG7lAspXyMYFbPPKfIUMMg
+	 9M8BfjjH7LR+/lkPBppgLo95yCk3pUon7LFJA7Wd9XZzlGLup8lkbRQa06q9lYHerCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DCA9A1F000E4;
-	Tue, 22 Dec 2026 20:51:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C214B1F008B4;
+	Tue, 22 Dec 2026 20:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972672;
-	bh=n14iDWLvUie1dXn+ssQ+AcQbX9xUYKXxq3Q2K8nGvog=;
+	s=k20260515; t=1797972673;
+	bh=laUbRzr+OjraGomrJCMhCuohdV0zCaLwMiQoZoGaBXQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=HkrIfNzY7BGyS1r1ueEgQDR/KapuPxRXzMe5/5Kt3JsuJble/YTKxC2FpQWd5EFkh
-	 v+tFb4s03zSP13vbrWVc/HdYe2uR6zskYCJuPl266W3kV4S2U1vzsKHnkVniPURMt8
-	 UVfu5dURWMaLru4h+pdHGE2Zku4yQOyrA0DZivwZeCoOIcWiKVRezKmA8fiSAUGMQy
-	 THa2j8xdw3Hmf1pKbJ6em8O31EuPAzC9I73mM9l2doBZqJZs9703+ut4SecKwdyOIH
-	 TP3HKgXxsdGLSJ715b0Mtr7gFTK9Jtq1gISsiexNX/Y//8kdrM5KTgLbGNTE9PMl2L
-	 AuGdh8iLW00iA==
+	b=PYDIZAR5jgABrRrGcX2T43i+FyxYyWRCnCdSbTW/zEPdqJwsRA7QXWqbiTRO8auGV
+	 C/+Q/KAwen/fqiRgDrZPmUrUVy/xH0iGENAFB3iqEFyO4MJLCCS0E8t6UACXQNm110
+	 BMhRw1vALbH1bhQmUfcGCRmBoyPiRqm1bYCTGGRod3YK4ANjRJ5qn4G5U90P2xF0Tt
+	 AGQHXEUxij4fdNrGTQIFTSKUy6UyUWx38bpFzFqgZ6v+GtqtzU74IbE+0+Eijb0kGx
+	 sQyK845xQC1GqC8BVG3YaaBiFLLQYT8YONSNb19edeItzYR8RfWRlcjpPe9GyEtUEc
+	 xmrjGPaGe/2OA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 67D2B56ADA;
-	Tue, 22 Dec 2026 20:51:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4BF0F56AE5;
+	Tue, 22 Dec 2026 20:51:12 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 22 Dec 2026 21:50:16 +0100
-Subject: [PATCH RFT v4 04/13] clk: meson: gxbb: enable rate setting for
- HDMI PLL
+Date: Tue, 22 Dec 2026 21:50:19 +0100
+Subject: [PATCH RFT v4 07/13] clk: meson: pll: avoid infinite recursion
+ when rolling back rate
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261222-aml_pll_clock-v4-4-ea35e7707803@aliel.fr>
+Message-Id: <20261222-aml_pll_clock-v4-7-ea35e7707803@aliel.fr>
 References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
 In-Reply-To: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -91,13 +91,13 @@ Cc: Lucas Tanure <tanure@linux.com>, linux-amlogic@lists.infradead.org,
  linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4993;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2651;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=XJG48u4mRBoANi+O4NZBy1UNYSCX4+cJa2T3bksViHQ=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWo02X957/d9Ixu+d9foz0jPDjrGZqfXlN2mzZxVs0l
- 3zcna/TUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAEwk/y0jw0FZkyNe2bnszB8e
- luwWq7rgxPJEVbbloN33g1sKy1ovBjP8L6m3qah795RPi2tnJ0/Y8gVBbOLGbq68/j8sPxzc+FW
- EBQA=
+ bh=48vc7T8qJp/kjxMVIk+TGYP/TFC9Qa+ObsvREmGlil4=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWo21zA5XMFhc8XDNbh3PJXYapi/K/Rmx52xrqxLNHu
+ /FERG5XRykLgxgXg6yYIkv/XMsT7y4fPfN1j3oKzBxWJpAhDFycAjARpVpGhquKtnkt5VHiK/Nu
+ bLkrd+jYsrj8fXZKtSbhWzZ9ZT+59hzD/5pb2xRTz8msmBNV3fhZPzf+7rsl99/ub9P2cdaxj15
+ RxQ4A
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -125,156 +125,76 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Currently, the GXBB HDMI PLL and its output dividers are registered
-with read-only operations, leaving HDMI clock configuration to the
-display driver via direct register writes.
+When the PLL fails to lock after a rate change, meson_clk_pll_set_rate()
+tries to restore the old rate by calling itself. If the PLL cannot lock
+on the old rate either, this recurses indefinitely, as noted by the
+existing FIXME.
 
-Configure the multiplier range, initialization register sequence, and
-`frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
-the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-only
-to read-write clock ops.
+Remove the part of the FIXME about infinite recursion
 
-Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
-scale independently without always propagating rate changes up to the
-DCO.
-
-Now that init_regs is set, meson_clk_pll_init() resets the PLL and
-rewrites HHI_HDMI_PLL_CNTL2..6 when the clock controller probes.
-
-The bootloader may have already enabled the HDMI PLL, in which case the
-display it set up keeps running until the display driver takes over.
-Resetting the PLL at probe time would interrupt it.
-
-Set CLK_MESON_PLL_NOINIT_ENABLED so that a PLL found enabled at probe
-time is left untouched, and init_regs is only applied when it is off.
-
+Fixes: 7a29a869434e ("clk: meson: Add support for Meson clock controller")
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/clk/meson/gxbb.c | 45 ++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 34 insertions(+), 11 deletions(-)
+ drivers/clk/meson/clk-pll.c | 34 +++++++++++++++++++++++-----------
+ 1 file changed, 23 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-index 69ba06c367f2..9ed33ca9e96f 100644
---- a/drivers/clk/meson/gxbb.c
-+++ b/drivers/clk/meson/gxbb.c
-@@ -233,6 +233,19 @@ static struct clk_regmap gxbb_hdmi_prediv = {
- 	},
- };
+diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
+index 72092e477c69..0f729ac1f9da 100644
+--- a/drivers/clk/meson/clk-pll.c
++++ b/drivers/clk/meson/clk-pll.c
+@@ -467,8 +467,9 @@ static void meson_clk_pll_disable(struct clk_hw *hw)
+ 		meson_parm_write(clk->map, &pll->current_en, 0);
+ }
  
-+static const struct pll_mult_range gxbb_hdmi_pll_mult_range = {
-+	.min = 53,
-+	.max = 123,
-+};
+-static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+-				  unsigned long parent_rate)
++static int __meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
++				    unsigned long parent_rate,
++				    bool try_rollback)
+ {
+ 	struct clk_regmap *clk = to_clk_regmap(hw);
+ 	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
+@@ -505,20 +506,31 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+ 
+ 	ret = meson_clk_pll_enable(hw);
+ 	if (ret) {
+-		pr_warn("%s: pll %s didn't lock, trying to set old rate %lu\n",
+-			__func__, clk_hw_get_name(hw), old_rate);
+-		/*
+-		 * FIXME: Do we really need/want this HACK ?
+-		 * It looks unsafe. what happens if the clock gets into a
+-		 * broken state and we can't lock back on the old_rate ? Looks
+-		 * like an infinite recursion is possible
+-		 */
+-		meson_clk_pll_set_rate(hw, old_rate, parent_rate);
++		if (try_rollback)
++			pr_warn("%s: pll %s didn't lock with rate %lu\n",
++				__func__, clk_hw_get_name(hw), rate);
++		else
++			pr_err("%s: pll %s didn't lock with rate %lu\n",
++				__func__, clk_hw_get_name(hw), rate);
 +
-+static const struct reg_sequence gxbb_hdmi_pll_init_regs[] = {
-+	{ .reg = HHI_HDMI_PLL_CNTL2, .def = 0x00000000 },
-+	{ .reg = HHI_HDMI_PLL_CNTL3, .def = 0x0d5c5091 },
-+	{ .reg = HHI_HDMI_PLL_CNTL4, .def = 0x801da72c },
-+	{ .reg = HHI_HDMI_PLL_CNTL5, .def = 0x71486980 },
-+	{ .reg = HHI_HDMI_PLL_CNTL6, .def = 0x00000e55 },
-+};
++		/* FIXME: Do we really need/want this HACK ? */
++		if (try_rollback && old_rate) {
++			pr_warn("%s: trying to restore old rate %lu\n",
++				__func__, old_rate);
++			__meson_clk_pll_set_rate(hw, old_rate, parent_rate,
++						 false);
++		}
+ 	}
+ 
+ 	return ret;
+ }
+ 
++static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
++				  unsigned long parent_rate)
++{
++	return __meson_clk_pll_set_rate(hw, rate, parent_rate, true);
++}
 +
- static struct clk_regmap gxbb_hdmi_pll_dco = {
- 	.data = &(struct meson_clk_pll_data){
- 		.en = {
-@@ -250,6 +263,11 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
- 			.shift   = 0,
- 			.width   = 12,
- 		},
-+		.frac_mode = {
-+			.reg_off = HHI_HDMI_PLL_CNTL2,
-+			.shift   = 14,
-+			.width   = 1,
-+		},
- 		.l = {
- 			.reg_off = HHI_HDMI_PLL_CNTL,
- 			.shift   = 31,
-@@ -260,10 +278,15 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
- 			.shift   = 28,
- 			.width   = 1,
- 		},
-+		.range = &gxbb_hdmi_pll_mult_range,
-+		.init_regs = gxbb_hdmi_pll_init_regs,
-+		.init_count = ARRAY_SIZE(gxbb_hdmi_pll_init_regs),
-+		.flags = CLK_MESON_PLL_ROUND_CLOSEST |
-+			 CLK_MESON_PLL_NOINIT_ENABLED,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_dco",
--		.ops = &meson_clk_pll_ro_ops,
-+		.ops = &meson_clk_pll_ops,
- 		.parent_hws = (const struct clk_hw *[]) {
- 			&gxbb_hdmi_prediv.hw
- 		},
-@@ -272,7 +295,7 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
- 		 * Display directly handle hdmi pll registers ATM, we need
- 		 * NOCACHE to keep our view of the clock as accurate as possible
- 		 */
--		.flags = CLK_GET_RATE_NOCACHE,
-+		.flags = CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED,
- 	},
- };
- 
-@@ -356,16 +379,16 @@ static struct clk_regmap gxbb_hdmi_pll_od = {
- 		.offset = HHI_HDMI_PLL_CNTL2,
- 		.shift = 16,
- 		.width = 2,
--		.flags = CLK_DIVIDER_POWER_OF_TWO,
-+		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_od",
--		.ops = &clk_regmap_divider_ro_ops,
-+		.ops = &clk_regmap_divider_ops,
- 		.parent_hws = (const struct clk_hw *[]) {
- 			&gxbb_hdmi_pll_dco.hw
- 		},
- 		.num_parents = 1,
--		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
-+		.flags = CLK_GET_RATE_NOCACHE,
- 	},
- };
- 
-@@ -374,16 +397,16 @@ static struct clk_regmap gxbb_hdmi_pll_od2 = {
- 		.offset = HHI_HDMI_PLL_CNTL2,
- 		.shift = 22,
- 		.width = 2,
--		.flags = CLK_DIVIDER_POWER_OF_TWO,
-+		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll_od2",
--		.ops = &clk_regmap_divider_ro_ops,
-+		.ops = &clk_regmap_divider_ops,
- 		.parent_hws = (const struct clk_hw *[]) {
- 			&gxbb_hdmi_pll_od.hw
- 		},
- 		.num_parents = 1,
--		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
-+		.flags = CLK_GET_RATE_NOCACHE,
- 	},
- };
- 
-@@ -392,16 +415,16 @@ static struct clk_regmap gxbb_hdmi_pll = {
- 		.offset = HHI_HDMI_PLL_CNTL2,
- 		.shift = 18,
- 		.width = 2,
--		.flags = CLK_DIVIDER_POWER_OF_TWO,
-+		.flags = CLK_DIVIDER_POWER_OF_TWO | CLK_DIVIDER_ROUND_CLOSEST,
- 	},
- 	.hw.init = &(struct clk_init_data){
- 		.name = "hdmi_pll",
--		.ops = &clk_regmap_divider_ro_ops,
-+		.ops = &clk_regmap_divider_ops,
- 		.parent_hws = (const struct clk_hw *[]) {
- 			&gxbb_hdmi_pll_od2.hw
- 		},
- 		.num_parents = 1,
--		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
-+		.flags = CLK_GET_RATE_NOCACHE,
- 	},
- };
- 
+ /*
+  * The Meson G12A PCIE PLL is fined tuned to deliver a very precise
+  * 100MHz reference clock for the PCIe Analog PHY, and thus requires
 
 -- 
 2.56.1
