@@ -2,68 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 547B0606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 08:55:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 284FE606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 09:01:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HXEFxhKO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFW0Mldl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lP98SfWw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTtxbFkO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=; b=HXEFxhKOKzW+3tIwEJ7C3zggDH
-	PBMLhiGoyjZSHtsMVtXhSyclEjqkoPBOu+0cl8000ILjORtALnGs4pAU8RT2A1dhK6+Zbu2uOscG9
-	6u2q6pRv0GQFnszHqd1B1diXs31/Mdfs8IbKohCdu6X6Ne2tw4uZTV3obcbOe/G7+DbyFp/kvgx5F
-	qhU3Zyn54WlDJGDvBIF8/AVPeGOJNjpjCpOvbuGQDpzeENxRX+cWXEANlRnIRC8bJ4yHu8LRJTa1R
-	lntjrJZCL1J530upy7MZoiImp844J2x9FsN0DphcBOy9/hzeZqyORECwRyqP+iGxhg9NBTYvecgEC
-	CkrJ9J1w==;
+	bh=Vq8DH7W6/hgMu0Yjj2CPI2sHlorOAl/PT8euSKHBIGo=; b=lP98SfWwfSA66T1xNzIdAYYxb2
+	s0c3odwAawmVcQam6FwDVLQiOU0No724+gDiGsqRsvrLRo3/F0thRMsVRWDnm2kaT2clcuz3Whf+U
+	ctpmARlpuE+qXxN1x5JcACBLAPcjDJvEswJM7gsR74Kj7ziGM6uSySzj8TIw+BjbqoTqI+kMcwszN
+	vOkmqbGgqLgRHi4/g5kjO8on6NnXo3AENbX7Bz3C6GlPpQkToAmfBcV8ZUuiyHquxF5bBfg5J26b0
+	lamwJtLs02FfBwomQ8+b0P73LabnHID+DU73KnpYzdh/40UJzJZTJhfn9HdxP0twDmMEuw7vip8+1
+	F32hw/rw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgI8F-0000000Cr9q-1g0f;
-	Wed, 23 Dec 2026 08:55:35 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgIDX-0000000CrcF-1oPk;
+	Wed, 23 Dec 2026 09:01:04 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgI89-0000000Cr8Y-34Ww;
-	Wed, 23 Dec 2026 08:55:34 +0000
+	id 1xgIDW-0000000Crc3-0GxI;
+	Wed, 23 Dec 2026 09:01:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1D00F43596;
-	Wed, 23 Dec 2026 08:55:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15FDD1F000DA;
-	Wed, 23 Dec 2026 08:55:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 1444B60D25;
+	Wed, 23 Dec 2026 09:01:01 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2EFC51F000D9;
+	Wed, 23 Dec 2026 09:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798016129;
-	bh=sS9FIrfW22SIhehTvpH3rdvmtslwIeEYozBr0OvaZe8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=IFW0MldlQS/2z+mo1Y5zqUerH3NjNZszz4whL2+U7lcghYy/16DFj4oACauT9ARkf
-	 3LcsJv7TqorkldSUWmo+wuzCM/YnAWQVXJeM9ZoxytiXQnLzDNtQ3R4XP8NExX1613
-	 kwKOg9iuU14Y14cjc9G3R2L/T8VKKMrx+7tc78cg6ynf5J+Stbr1bnjfOwTvz3lqaA
-	 OdoHNIvGdrxbfeQPRe4L3A5BSOfTREytI5M8uUa08AbMAkyRjfPtonN5UZFLXkv85J
-	 u+0R0HNdghwr8FwEc5cEbIfyEe5UY6J4vzA9tKzRhw77NzXLBKpBfz3u+cenyXn6pa
-	 xrDNkjNQC9KLg==
-From: netdev-bot+sinfo@kernel.org
-To: Gleb Pesin <dormancygrace@gmail.com>
-Cc: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Pablo Neira Ayuso <pablo@netfilter.org>, Elad Yifee <eladwf@gmail.com>,
- netdev@vger.kernel.org, linux-mediatek@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net 0/3] net: ethernet: mtk_eth_soc: balance PPE resource
- lifetimes
-Date: Wed, 23 Dec 2026 08:55:27 +0000
-Message-ID: <179801612757.3287.5526043399293969789@kernel.org>
-In-Reply-To: <20261223-mtk-ppe-fixes-v1-0-a77496249fd8@gmail.com>
-References: <20261223-mtk-ppe-fixes-v1-0-a77496249fd8@gmail.com>
-Auto-Submitted: auto-generated
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	s=k20260515; t=1798016460;
+	bh=Vq8DH7W6/hgMu0Yjj2CPI2sHlorOAl/PT8euSKHBIGo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=XTtxbFkOP2Dp7QrlABjREv0vE5xGgYhOJXoEOKdXHWOS/M2VGWFC40MJJIz9hjAQi
+	 sb732XFKFCaFawPJVi4qj7fgUvC2WPTZr6ikxrJVx+xNHaacmQlDGmVR7b0YTGFFRG
+	 Qr+AM1/5gYwnoaFknPA5TYZQSTolKPla0/cxRyc0/L7siuO+YsiK1iXG7v00XC2PL2
+	 8y4vcnBj5vGtcVzroPW/z1PdSbCwbEgtF59UZznH/bi9R/PUZyB83yq2cV7xrBQGPD
+	 VU2TArRFtFOGiJfLJKZ9w7v5WmZQQejovJlueHVfZhXAbnUPuaiTAmDPoBj6m05bFn
+	 nGz8udNBUGSeg==
+Date: Wed, 23 Dec 2026 10:00:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Christian Marangi <ansuelsmth@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Lorenzo Bianconi <lorenzo@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next v3 1/2] dt-bindings: net: airoha: npu: add clock
+ and OPP property
+Message-ID: <20261223-remarkable-quail-of-opposition-ab5b30@quoll>
+References: <20261222153711.369425-1-ansuelsmth@gmail.com>
+ <20261222153711.369425-2-ansuelsmth@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222153711.369425-2-ansuelsmth@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,29 +73,84 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
+On Tue, Dec 22, 2026 at 04:37:08PM +0100, Christian Marangi wrote:
+> Permit to attach the NPU clock and OPP table to the NPU node to permit
+> scaling it with the 3 state of idle, nominal and turbo mode.
+> 
+> Signed-off-by: Christian Marangi <ansuelsmth@gmail.com>
+> ---
+>  .../bindings/net/airoha,en7581-npu.yaml       | 30 +++++++++++++++++++
+>  1 file changed, 30 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> index aefa19c5b424..105ef76efacd 100644
+> --- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> +++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> @@ -23,6 +23,9 @@ properties:
+>    reg:
+>      maxItems: 1
+>  
+> +  clocks:
+> +    maxItems: 1
+> +
+>    interrupts:
+>      items:
+>        - description: mbox host irq line
+> @@ -64,18 +67,43 @@ properties:
+>        - description: Firmware name of RiscV core
+>        - description: Firmware name of Data section
+>  
+> +  operating-points-v2:
+> +    maxItems: 1
+> +
 
-This is an automated message. This series looks like a fix, but its
-commit messages seem to be missing some information:
+Missing opp-table
 
- - How the issue was discovered, e.g. hit in production, hit during
-   development, syzbot report, manual code inspection, LLM or static
-   analysis tool scan.
+>  required:
+>    - compatible
+>    - reg
+>    - interrupts
+>    - memory-region
+>  
+> +dependentRequired:
+> +  clocks: [operating-points-v2]
+> +  operating-points-v2: [clocks]
+> +
+>  additionalProperties: false
+>  
+>  examples:
+>    - |
+> +    #include <dt-bindings/clock/en7523-clk.h>
+>      #include <dt-bindings/interrupt-controller/arm-gic.h>
+>      #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    npu_opp_table: opp-table-npu {
+> +      compatible = "operating-points-v2";
+> +
+> +      opp-400000000 {
+> +        opp-hz = /bits/ 64 <400000000>;
+> +      };
+> +
+> +      opp-600000000 {
+> +        opp-hz = /bits/ 64 <600000000>;
+> +      };
+> +
+> +      opp-720000000 {
+> +        opp-hz = /bits/ 64 <720000000>;
+> +      };
+> +    };
 
-Please do not repost the series just to address the above. Instead,
-reply to this email with the missing information, so that reviewers
-can take it into account.
+Opp table outside of device node is also outside of scope, so drop.
 
-*IMPORTANT*: If you do repost (for other reasons) - please include
-the relevant info in the cover letter or commit messages.
--- 
-The evaluation is done by an LLM so it may be wrong, if you think
-that is the case please reply and explain.
+Best regards,
+Krzysztof
+
 
