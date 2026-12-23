@@ -2,106 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63E3E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 11:00:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E4B0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 11:00:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hgtyu6T3;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RQ3e8BUk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=WOkZtMJD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qai27HgQ;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Obg2KT6N;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GZjr/GOi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PvLyza/ZiSP+IjZ3bQCsh+QlcQnrCvy/kTI691CieSE=; b=Hgtyu6T37F2rcN
-	mT1r/BV9yP2u2sRxSagc2dj6p3+0P4J5HB0yPD+ijVwWDx6DBar4kleuZDDh2yapjVyQ/RLBFlQwT
-	hvsJ865Pl+zFSQxrjkqzM7SLYlxiF30xFMnlO+G7Kqw2VtNFrICWdihxAMCOTpxwhqwMYqD3IpTAf
-	4yABv7c8k7CbL626XF8m9rhGqpysbzcRTY/kqvW1YSn+qAYl5DC9AWHleVUQWgyM4WQGUdzwBnJhr
-	EZfAlQmIqjI6wthM/CFYVJPIl8ZaGADQGuZcYhP0HRR8wLGDMvjY0MZ0UGuxU8/8lcCgVCNSJxfg/
-	vvduf3Oba+xg21lpkF5Q==;
+	List-Owner; bh=KVDVerEsRMCShyb9iRjH6GbDDatMHcjDJV0ECJdglUA=; b=Qai27HgQ+aVxW3
+	vcrqnL7JfY+zegp85lqgEEwKObo2KMvb1ljAkarflneoc970wY1YWq9KGDfB1QXqmHzZY6dXWW/9K
+	Qlod9Hu41yKrxtQkespzYnYxdL9AKZjU2AeJXpzVNYz460jlvoVL50crgmaKH6UNX+FKdQvO4R2QQ
+	+3H1idkBEYPRAX/pyWlBRhSwi9vsEnmdyIjg+rKg5k0yLaHNNweSJMr+miUiuFVPNicy3BxaYZcoA
+	8UTBvbc2EOclMFX0DKUaDW4GLyCUs6u/68Xc5C2j0Sp0k6c7/b7dKfS/7XpLo8BFXgHJt1yPkZoYv
+	yVA/SmkyVaIoHabYxDRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgK5J-0000000D1nl-1JDM;
-	Wed, 23 Dec 2026 11:00:41 +0000
+	id 1xgK5R-0000000D1r5-1rh2;
+	Wed, 23 Dec 2026 11:00:49 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgK57-0000000D1jo-2RQG
+	id 1xgK5J-0000000D1nd-1dwS
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 11:00:30 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pHoX1864195
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 11:00:28 GMT
+	Wed, 23 Dec 2026 11:00:42 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7pEEd2160392
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 11:00:40 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PvLyza/ZiSP+IjZ3bQCsh+QlcQnrCvy/kTI691CieSE=; b=RQ3e8BUkM8QmuQut
-	spzOT50HVXVs6oaxD9wp4D5yqT+hiDu53Ycne+U0F8equCD+l8tHvSevOYt3xYtc
-	vUPLn4zkYW6sAvQvE9/K0CseMYk5vN7UG6WkJYQ2sUxvmFcrhMr6bTq9xMz/Sd6t
-	EhaaIhODTPmlX2jSiaG22hLbx+WXOPsMXLYyF8fLozA4+ZuSG4OLlTVNjED2dBfs
-	zsQ1gqx9Pza/35HgZCMmh45Nu6xW4MsfwJPvrthtNdoxbkNORaAKtCjijeRPQwru
-	nP/zhwaP84CjQ/Lln11LxU9oSj/QsDwkHTGtpczfMvMEdn1LcxjU9/C51MOmMS6+
-	GiP1xg==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr0bganr9-1
+	KVDVerEsRMCShyb9iRjH6GbDDatMHcjDJV0ECJdglUA=; b=Obg2KT6Nn1Yma4go
+	raBMOdag8Kxb5EF50LJwd2Im6g/ii5CaDIRL50eNbiRL/Z8TUckBWMoFiOPyw1hb
+	IbET8U49Mv/IKYAoUT8d+MkY8RW90D1fBuzfjpZHtRid70tzictuXR5T7XMHNrpV
+	z/HOs5gXDGINpir+gakRB4XETDmUXYYQ3Zs5L5hyNerGBxHHCbp2VB2tWHD7t0Km
+	lwShbNUo8ClVCS5s3IIUPCp/z5D6SZRrisVbNaP780U4ricIsbmUjTqFwdkXiI+V
+	EXhkQ/erkrU5tJh1nqQTh1043lYN2dkRS6dh/2NIdFh4hD0+IsmGwTkraeXsMy6o
+	QlsSig==
+Received: from mail-pj1-f71.google.com (mail-pj1-f71.google.com [209.85.216.71])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9st8qyk-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 11:00:28 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e410e4b8adso1501434b3a.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 03:00:28 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 11:00:40 +0000 (GMT)
+Received: by mail-pj1-f71.google.com with SMTP id 98e67ed59e1d1-3b4ca90ed93so1506836a91.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 03:00:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798023628; x=1798628428; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1798023639; x=1798628439; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PvLyza/ZiSP+IjZ3bQCsh+QlcQnrCvy/kTI691CieSE=;
-        b=WOkZtMJD/US/mTn5o+yRtDp7Ixki3TIToZWWypZl5dxYVWAXDjFe5VAwE60pr+4wMc
-         9lrfpuYYRSU7ILyH4pkiIf4hzeJHujsFpbQkV7moILdoaC4om+mcKxzSUxb4pUyWDUvF
-         VA6MNBYFTq5doVhghiXSYLlCnvuxt9MUEfcl9klTB+zygjmwu2NY/P2RKSZfElHp9n81
-         Q8ptxHI8QWgunKz8zQS5gNq1I5jpCXGaCveG6OdYoo6LGK6H/N2XIm+zzMSsH6ntL0Tb
-         BnNbWlB6wprYyXPVQ21xVdXBDYhpxAAU4h6IvuxE1VwRjCL9CYZIj/AkoLW9/Un8qjMv
-         ObAA==
+        bh=KVDVerEsRMCShyb9iRjH6GbDDatMHcjDJV0ECJdglUA=;
+        b=GZjr/GOiar1PFx8qtEIYE2jcDfbKZchWGX0/LBGPsht8w5JMpyEd4ga15kL9HqyVg2
+         5m9n0D5RsZrMz+YmoiKkN7n3c5EwkYCKmywgrFJEjy51SL2EH+cIzZ5BtziemrZXL31J
+         wRp+fPl8lX8+B9zOkqCGWF+pPqdeva8iU75K5rYRpjkJQZhGPyrw0boqoTEu062WHNcN
+         gjLj7MhhfQG6QUksXAxwiDinKGnP0SvsLugVAqTG+3LuPAGqZHbsuSU+jTF06sTHfdid
+         65XENehqJRGCLukkMuFPBbZFmmFQ7qzbYgUrPOiOXDu+g2vsaMlnXebGOoBzwQw0b65g
+         kk6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798023628; x=1798628428;
+        d=1e100.net; s=20260707; t=1798023639; x=1798628439;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PvLyza/ZiSP+IjZ3bQCsh+QlcQnrCvy/kTI691CieSE=;
-        b=s04KXiXCabONHQAGLkkn8KA0tLUbK1eVeXnedDGA0H7WmlMXw4qTy/4bhnXzEYb6dE
-         RflqJYhwjEajImuLIIhaElhX+Lmjf4OjKr/bgoqL8fFI3RuUCwkRuRHg0/7++rPLCUNi
-         ycxP3aSliJ9dXLOr1u60x7RG98REKreQONlBYMa8ZPAf2MhVwKMkkRpCbZJhmi+Tw8x1
-         gr7OZqJ43Y+/m6TnXQC8y51Vr87MKQSqAyplLFtDJl1K5xsCen+Fkexnm7d+wLSXQh+x
-         QqRiaoqyWuDwfBGJTVlVJGmDyYvrpd1VQZz7zPYi4qOApUC0AeNqUul5NVXsXeezDxe/
-         6BVQ==
-X-Forwarded-Encrypted: i=1; AL+hErGYyFzqKOptuC9bQJi9YsUnwGcAdnVyAP04sUpTTSvnk1SlXWr60IMi/c1y9IseSZ80448rW0Hg7Vz+bRt8/nDI@lists.infradead.org
-X-Gm-Message-State: AB4q+uGSSAw2vSBGGCerpIakoOBfTyCOL28GHUto3CGuedcgb4UuLnhd
-	SL94M2/b71GdoXIUZMxJgFhgyY+5Jre74dg8lfIGVBoRLNpNJQ007ac8k6EMADdyJX4W/dwVsYE
-	NUMukJ2XnwAonC7kcOpNAK3Hoh1qdhoUarCuxSgb0LvkgRpis8zShS7dBKgKo7AAl4bQVcOOke2
-	D3PA==
-X-Gm-Gg: AZFdTZf+KbeSjeTcWNHyzhRs25HuCSMM/+I/IzanItVk8Vkpl8oATA0Xy4m1Y7iq9Xd
-	w4Kmy06KMlFPkqfNtonKlZaKewdxZ3cRwa4av+TNJy7TIJ6bElyay3E66Kgf/ZRoZUfdQCipV/N
-	E6wY6gvM1ii7yk5G2XrSiCRNgETatp6zGqlO4d1u0uvtviAZnjfQlIMj5cGlQ2NcvrTi3SfeJ27
-	lio/zb5qV+pLI6Psqo2EJRGCYSgMRhuhflZTIZVmmKeqRgmlM17JS+16Ufe2xgqjMnGIqgzD9R5
-	fCukEijfpU/EsGyl5Xj2mlJqjbAEuer055bWNMcRZ8+zhIy/2+Z8oG7gd1DuH8hZ/I2vW42PUf6
-	mczL1wJ9mpCxVpyjacmXa+aiUtmba0NM91+ZRvPQGn0t5TT9tFNrS6Vmu1g5XUo6uWEcH039f85
-	72X8fdSX47O87O3uQ=
-X-Received: by 2002:a17:90b:268a:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3bbbb7c6913mr4730504a91.62.1798023627573;
-        Wed, 23 Dec 2026 03:00:27 -0800 (PST)
-X-Received: by 2002:a17:90b:268a:b0:3b0:9a1b:b708 with SMTP id 98e67ed59e1d1-3bbbb7c6913mr4730445a91.62.1798023626761;
-        Wed, 23 Dec 2026 03:00:26 -0800 (PST)
+        bh=KVDVerEsRMCShyb9iRjH6GbDDatMHcjDJV0ECJdglUA=;
+        b=g7v9HbTQ81vqIuSY32P7mjrnkr80+bWOE/Fk0OLQgOVTeYVs/Lrb9RcGji75w/giLW
+         806zbdfWnsC54fj0BVDgds7Tw2B9T2Sk2h0zxiqyXNU2oVCFZ9g2IjysDCDXwb2rmeES
+         ZcP7zoWA/nh4PXSqwNM0qk0DvLQVOcAh+6GIolcajhopy96+x6j2l45Exyq1bZOcaW4V
+         iW2run2kONXatx+XJULQA1ZsoX+dV85ySjfkNPAWpGvCHsctI1EgggYEbDMpfru72qkt
+         G8hSMKHrQlEh+So/lgPRAF8dLPUbKodj7yakVI5KZoBT2MsccBShvcOagSm/daSErP1m
+         El6A==
+X-Forwarded-Encrypted: i=1; AL+hErFo38vBdMM7doh5jAlqk3jfQzvEFlFV+Yj6M/f9efW5+PmDGbr0UxtEOaPfLTA5jsbwvCmj+NU2FuIlqfi6Dfsz@lists.infradead.org
+X-Gm-Message-State: AB4q+uFUQSQcEvp1aOqiltUNo2ZaCSCDZyzlrTsI3TmbuABZ8x4JGHWb
+	5EJhG9kk7I9VsImC0XwENaznkKoIal+UO+n3/8XNA4jv5VqPEJVaLhjbyDW1CoPYylxZ1+N6JX2
+	KjJR6JTXcPIkdFz2k2C75DVo74Cc+QQkBiFMpnTf3cAnX4Ndv1UL0T9vsynjq+eXNLBgZdTh/24
+	9gkA==
+X-Gm-Gg: AZFdTZfweC1i2zjzhiwHiSE4scQVj9h++AGSOu+herdbo91Bx8uN4u+MNXYc1Ix31XI
+	bWcEUWoBzuoBQu7ICsQDOpyn/E3Yw3+l2ycxN/evTR7Jaedv/b+JHQIV0wBMmQDvbj3oHnAIzZd
+	spatDeZa07i1SIsEkx9Aa2huzBKqtulZNwTSfQlf2XAzTijlw4OqSGOJCvh5DhiEvyoIg6DGsrb
+	D93+YegshVLMX7kX2B4X9Hjjxvr0s3ut3Wac9TQbZ2Z1n3b7jiM6+cAbzexVleaHTyhD0vgVjUY
+	a+sLw/9qOq10PHBmbz0x+7J1578Id3Ig8GiF8pl/jKXxdr3yP2bqLIOH9rjfedGqSpbweyWv2uo
+	IojRNznuaKHcaTmGGzDBn5THfRAFOaXHMtXOqhiG7v0baswPcfpGTM/PrKSgfjZacXg+Y2ELW4z
+	ymO8ehVKpFi7XA7xI=
+X-Received: by 2002:a17:90b:1847:b0:3b8:b65e:264b with SMTP id 98e67ed59e1d1-3bbbb8e08bdmr4420594a91.55.1798023634287;
+        Wed, 23 Dec 2026 03:00:34 -0800 (PST)
+X-Received: by 2002:a17:90b:1847:b0:3b8:b65e:264b with SMTP id 98e67ed59e1d1-3bbbb8e08bdmr4420544a91.55.1798023633736;
+        Wed, 23 Dec 2026 03:00:33 -0800 (PST)
 Received: from hu-nihalkum-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm3296897a91.1.2026.12.23.03.00.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm3296897a91.1.2026.12.23.03.00.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 03:00:26 -0800 (PST)
+        Wed, 23 Dec 2026 03:00:33 -0800 (PST)
 From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 16:30:04 +0530
-Subject: [PATCH v2 2/3] arm64: dts: qcom: monaco-arduino-monza: Add camera
- reset pinctrl
+Date: Wed, 23 Dec 2026 16:30:05 +0530
+Subject: [PATCH v2 3/3] arm64: dts: qcom:
+ monaco-arduino-monza-camera-imx577: Add DT overlay
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-monza_sensor-v2-2-b1abc59269db@oss.qualcomm.com>
+Message-Id: <20261223-monza_sensor-v2-3-b1abc59269db@oss.qualcomm.com>
 References: <20261223-monza_sensor-v2-0-b1abc59269db@oss.qualcomm.com>
 In-Reply-To: <20261223-monza_sensor-v2-0-b1abc59269db@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
@@ -123,43 +123,43 @@ Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>,
         Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798023605; l=1557;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798023605; l=3758;
  i=nihal.gupta@oss.qualcomm.com; s=20260608; h=from:subject:message-id;
- bh=a1cp8dwXc4aQuVQkH9jR5AAqHV3DEtVG2DRZbT6vaYo=;
- b=O5vsTVZ4Ek2i4ZY2HsUVXmc5wNlp5dhXXGwfyTm2zOJybL1BFTgABPLBOw08RihMRHmSJmuz0
- J/bg//NZDGFDWH8ObKlddBcWFshl2AwYF50/s0D01xS3QDG9fJYyenl
+ bh=27ouODUoPKgnCna07k6yZjmWSyMJ74QBwIbppQFhNVE=;
+ b=46QJEgduSy1sNx5RfMdHza02wuKdYiSzvzzaSVprAbYpSLrDQmCWHMPAzrquWTYOCvhgXVecc
+ CUAQSShbz1iBBp1BK4U1XKLNEStizGWYnTwv6+4N0m7r3YpBqKFjSOp
 X-Developer-Key: i=nihal.gupta@oss.qualcomm.com; a=ed25519;
  pk=DIbyFMNwqU/iMvU/0pCQp2wmRVgtHFBT3PcSu+A+Ncw=
-X-Proofpoint-ORIG-GUID: 1kThHmpdoAKllspP-lgQ-FJh2341WWzj
-X-Authority-Analysis: v=2.4 cv=c/0+0h9l c=1 sm=1 tr=0 ts=6b2ba9cc cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0MSBTYWx0ZWRfX/SF1UHM8O5gb
+ stD0aAzK7FON7FQ7jxEP0IVSr1cM3KPngQf2fPW3UyAwRDjCzP4SKXSIzFlR8+xA4pjMOn7qm4A
+ 1GJyIFS3rd4o4LSM45GYWj3DRe2PUXA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0MSBTYWx0ZWRfX7FrVDzTDEoUE
+ iKS15yftSCU63kF97xpsC0EXSag7koJvFV+xY/C4IVQ32ye8fRiny6u9JrrDxL8wt29OB3kwpR8
+ 60GLiDvWAdaF1s9ZpNYGM80PytRQJ44nticeFvZGx23bV+w8+uSIMkjCO2ypPa78TkxXb6THc5/
+ eY8PrjKe2IvlQ1ZFoTTuu8tPY8BB5I2N8Yai4EdtkOCEsEgHcU6FzA4OQ/mNCS54/ztzou9qaf9
+ xU8RQ85rZ7oahLkw5bQ/WGyoJwT6ys0FibYZtE5+LNryUji4D41GKt+CLj+BwX3DFOU3NSkraf9
+ iaOOtUYePu+wPwfge2TQpesRx4YqWl7OTKcxRae1bPN7ixGzRt2iBjndsjZYUS1ucEmEs3JFgbZ
+ CqmajzMaRxcbPw6S0MrpDlCMgAJ+hHo0vOTcCh/0seDijHc55b4nrelaUqClV/DlGLlFWKnJNQX
+ t0q1/xsek7T5UFF98Ug==
+X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2ba9d8 cx=c_pps
+ a=UNFcQwm+pnOIJct1K4W+Mw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=eIGfae2yBcxxGB5RXN8A:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-GUID: 1kThHmpdoAKllspP-lgQ-FJh2341WWzj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA0MSBTYWx0ZWRfX3XgfxmjBd/zu
- iv07yTT7Bhl4ztnd9rAgBvaPzUs+P5o13ZeJS46vk7CGyMfjRVw1HbHD4I28C/LIstSmxTbEhwq
- cHN+arWUSJZu2eOIcQdnzvpcq/SWPVA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA0MSBTYWx0ZWRfXw9bycXscbaTf
- vYOnXnbE0W5fgI++FS+JsbhI0YdStTcaZBYvmdJmHaprV8mH46RtbYdxDHBnZ4MJY2hDSCol9hm
- PGRKK+I2PN+QqHMeVBAN/0LcVAFJo80wsa6XoL8ElyNWIEeJUnIbDHNc36WnZryGnFJApvwN2oO
- UyWB5kBtA5X0MiMzEQDiYIh+SEwd5HdajQDL9Ya/gPsKhVR7HEU7eKt9j2GHerUGgUaTw17+UE5
- jkPQU3i70Q53kA3wqYzqSNBBNj5vAedP25wuBk+8CyzliyYxZ0dlKCp/ooScUp3tqZkb9+yCpOR
- mt+TpgpFPoB+qTdc3J5UXH8Uj0INY91pUI3ZHGah6wivIL9YhksRLsQVQjAE7D5GaZY6BIKrfAK
- 8QyzLVSNfvrCK3Tb5NQKEPulgLIHETw1ILp+0jRtIWMAjPCwpI8wAlwJlNV1U9kjjsqAC0nKFQM
- ImG0kdA5a+AtLe0q6wA==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22
+ a=EUspDBNiAAAA:8 a=nFBmfCUKH4FirDOTGbYA:9 a=QEXdDO2ut3YA:10
+ a=uKXjsCUrEbL0IQVhDsJ9:22
+X-Proofpoint-ORIG-GUID: sXq6ruwgW-kymdHsxtHuN_0_QLl2DNdR
+X-Proofpoint-GUID: sXq6ruwgW-kymdHsxtHuN_0_QLl2DNdR
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 priorityscore=1501
+ adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
+ lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230041
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_030029_760181_95219BFF 
-X-CRM114-Status: GOOD (  12.93  )
+X-CRM114-CacheID: sfid-20261223_030041_575498_44F5E1C0 
+X-CRM114-Status: GOOD (  18.71  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -179,57 +179,126 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Monaco Arduino Monza exposes three flat camera connectors, each with a
-dedicated camera reset line.
+Monaco Arduino Monza board does not include a camera sensor in its
+default hardware configuration. Introducing a device tree overlay
+to support optional integration of the IMX577 sensor via CSIPHY0.
 
-Add pinctrl states for the three camera reset GPIOs so camera sensor
-overlays can reference the board-level reset pins.
+The IMX577 module provides the sensor clock from its on-board oscillator.
 
+Co-developed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Signed-off-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
 Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
 ---
- arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ arch/arm64/boot/dts/qcom/Makefile                  |  3 +
+ .../qcom/monaco-arduino-monza-camera-imx577.dtso   | 71 ++++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/monaco.dtsi               |  2 +-
+ 3 files changed, 75 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-index 70df8f9e66129574c62ec7060742733898d26ad9..94c85b60115e84ea1d9f7e8473e791c38567fefd 100644
---- a/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-+++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza.dts
-@@ -729,6 +729,13 @@ perst-pins {
- 		};
- 	};
+diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
+index 61659615615ea764d10ce2682d58c810a9cda087..0ddf349fbdaf8f2edef9455d84cdec597084baa9 100644
+--- a/arch/arm64/boot/dts/qcom/Makefile
++++ b/arch/arm64/boot/dts/qcom/Makefile
+@@ -94,6 +94,9 @@ dtb-$(CONFIG_ARCH_QCOM)	+= milos-fairphone-fp6.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= milos-nothing-asteroids.dtb
+ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-arduino-monza.dtb
  
-+	cam0_reset_default: cam0-reset-default-state {
-+		pins = "gpio64";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
++monaco-arduino-monza-camera-imx577-dtbs	:= monaco-arduino-monza.dtb monaco-arduino-monza-camera-imx577.dtbo
++dtb-$(CONFIG_ARCH_QCOM)	+= monaco-arduino-monza-camera-imx577.dtb
 +
- 	gpio_keys_default: gpio-keys-default-state {
- 		horizontal-button-pins {
- 			pins = "gpio69";
-@@ -743,6 +750,20 @@ vertical-button-pins {
- 		};
- 	};
+ monaco-arduino-monza-el2-dtbs	:= monaco-arduino-monza.dtb monaco-el2.dtbo
  
-+	cam1_reset_default: cam1-reset-default-state {
-+		pins = "gpio75";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
+ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-arduino-monza-el2.dtb
+diff --git a/arch/arm64/boot/dts/qcom/monaco-arduino-monza-camera-imx577.dtso b/arch/arm64/boot/dts/qcom/monaco-arduino-monza-camera-imx577.dtso
+new file mode 100644
+index 0000000000000000000000000000000000000000..dee2f4d8cb5876b677fac0ca641704ba90d2ee9e
+--- /dev/null
++++ b/arch/arm64/boot/dts/qcom/monaco-arduino-monza-camera-imx577.dtso
+@@ -0,0 +1,71 @@
++// SPDX-License-Identifier: BSD-3-Clause
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
 +
-+	cam2_reset_default: cam2-reset-default-state {
-+		pins = "gpio82";
-+		function = "gpio";
-+		drive-strength = <2>;
-+		bias-disable;
-+	};
++/dts-v1/;
++/plugin/;
 +
- 	adv7535_default: adv7535-default-state {
- 		pins = "gpio93";
- 		function = "gpio";
++#include <dt-bindings/gpio/gpio.h>
++
++&camss {
++	vdda-phy-supply = <&vreg_l4a>;
++	vdda-pll-supply = <&vreg_l5a>;
++
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			csiphy0_ep: endpoint {
++				data-lanes = <0 1 2 3>;
++				remote-endpoint = <&imx577_ep0>;
++			};
++		};
++	};
++};
++
++&cci0 {
++	status = "okay";
++};
++
++&cci0_i2c0 {
++	#address-cells = <1>;
++	#size-cells = <0>;
++
++	camera@1a {
++		compatible = "sony,imx577";
++		reg = <0x1a>;
++
++		reset-gpios = <&tlmm 64 GPIO_ACTIVE_LOW>;
++		pinctrl-0 = <&cam0_reset_default>;
++		pinctrl-names = "default";
++
++		clocks = <&cam_clk>;
++
++		/*
++		 * The IMX577 module derives its supply rails from the connector's
++		 * 3.3 V input using on-board regulators, so the sensor supplies
++		 * are not controlled by the SoC.
++		 */
++		port {
++			imx577_ep0: endpoint {
++				link-frequencies = /bits/ 64 <600000000>;
++				data-lanes = <1 2 3 4>;
++				remote-endpoint = <&csiphy0_ep>;
++			};
++		};
++	};
++};
++
++&clocks {
++	cam_clk: cam-clk {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++	};
++};
+diff --git a/arch/arm64/boot/dts/qcom/monaco.dtsi b/arch/arm64/boot/dts/qcom/monaco.dtsi
+index a4943cbcc96c72e46af1e0ba4a249a77e6490311..95f467a333b793c2903bd641cfd57efb5e24bb0f 100644
+--- a/arch/arm64/boot/dts/qcom/monaco.dtsi
++++ b/arch/arm64/boot/dts/qcom/monaco.dtsi
+@@ -29,7 +29,7 @@ / {
+ 	#address-cells = <2>;
+ 	#size-cells = <2>;
+ 
+-	clocks {
++	clocks: clocks {
+ 		xo_board_clk: xo-board-clk {
+ 			compatible = "fixed-clock";
+ 			#clock-cells = <0>;
 
 -- 
 2.34.1
