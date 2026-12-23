@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 163FE606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:31:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB40C606A33D
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:31:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OF5wuPyh;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=IuaOiGF5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VwT/ZFs0;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=dNpw+hP1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=nJFAr58P7TxpwRr5JwR9aK33o7xThyM1sayHM7i0gtg=; b=OF5wuPyh5/L4kVpYUaDhkUqYG1
-	hTnpqbQBtvYbeZ8uk282Jl3EKSbaTk6uYaTErWC6Gnu3+80hfroWTmu/KHZxcJjePPOOpFo41Ymzq
-	oWYJX3XNUEAlAZbGYAoHSOPLVJmHOpqGL+IegZaZhwSbYWyNT8SoH7gRdCqYw1kFEJXu1ryia2JtT
-	/5ZiuyPkxZ6SasYVxv1W7vOs7cM0r2f1ICy/YeKax7e4nKqh2hB3W6/mYu79AOOC3o+drT0T4yuYW
-	AEzDwidQ9XC6cxjd10m0fAyZ+ItgUbFfFy+FU2O7SuVyxRGpS9WkImdyPB9V6cIEk9GJN0o9CUCEE
-	qImd2Bpw==;
+	bh=zv5gOEt7vyf8lu+T19fP6Q1AEopL1xUI+lBeHF8OIeI=; b=VwT/ZFs0RrtcU8uK1tv/6vbK64
+	t1cThuPIGbgPv4VxqfhQ2QKqVAKAtURcqPMOCxeZYPwQMmxb1187Z91IW9QCP3pGkmymYgQsaMNig
+	OGqhfN/fVYKYPN1BwKTmqtai4qjsWkTkMDGzRD4HiNsx+SjlyNXPkHkGRS9EciLrb0OExWvkyOBnQ
+	4EKZaTCmy+NEDLttO/Fdq3m2s5AOGZerasI1Z9YBw6NmS2ld8zAHtTJ5Do85d5OXVy8p5TRcX8DkM
+	JQMFMuMWzGjAAxqIPgs7aq6oQjEV/N3szpl46+bZAJUMrJ/BuKNx9dx87IItYiRLk4KpbyCfVekwZ
+	yUfATWiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD42-0000000C4vb-14Tm;
-	Wed, 23 Dec 2026 03:30:54 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xgD40-0000000C4qq-1IS2;
+	Wed, 23 Dec 2026 03:30:52 +0000
+Received: from canpmsgout08.his.huawei.com ([113.46.200.223])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD3t-0000000C4l9-048H
+	id 1xgD3f-0000000C4fH-1RAI
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:30:46 +0000
+	Wed, 23 Dec 2026 03:30:32 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=nJFAr58P7TxpwRr5JwR9aK33o7xThyM1sayHM7i0gtg=;
-	b=IuaOiGF5EZkcr+Tp7fr7MsN+QYQq3bHvNhW1vSMIkoOYphkuJNULQ2x3La4FdWMvhpbHNQGWJ
-	GT73L7q1A/jy+n4we0q8qLGS8rLrMviyp3/ho/cuHv6FGtevZ4iWoXqaY7SKljYh1Kn538eTYmK
-	N2bidGVoqiQwW4nDEngs1Ac=
-Received: from mail.maildlp.com (unknown [172.19.163.214])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXd6WZbznTV6;
-	Wed, 23 Dec 2026 11:29:05 +0800 (CST)
+	bh=zv5gOEt7vyf8lu+T19fP6Q1AEopL1xUI+lBeHF8OIeI=;
+	b=dNpw+hP1tSTehFumu1WXPP43hPUiNO3HR/4bX32fAcXmXtLAml0f7tLyWDXhBuae71QkvGHoC
+	toN2PL1Y94hPIkiS4ZHjn1/vZ1Of2DJ1hKC0NGafZ0h8i27tPWot8DRs3AICZl4MbGEZ1/n1eBJ
+	6OLo3ZyQk+jP3lRECrzMFpo=
+Received: from mail.maildlp.com (unknown [172.19.163.200])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXF23q4zmV6v;
+	Wed, 23 Dec 2026 11:28:45 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id B60F64057C;
-	Wed, 23 Dec 2026 11:30:41 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id B59AB40563;
+	Wed, 23 Dec 2026 11:30:28 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:39 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:26 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -57,9 +57,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 17/86] KVM: arm64: pvm: Reflect SVC, BRK and PC/SP alignment faults to EL1
-Date: Wed, 23 Dec 2026 11:28:25 +0800
-Message-ID: <20261223032939.2588-18-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 11/86] KVM: arm64: pvm: Load guest FPSIMD state before entry
+Date: Wed, 23 Dec 2026 11:28:19 +0800
+Message-ID: <20261223032939.2588-12-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193045_374955_8464749C 
-X-CRM114-Status: GOOD (  16.74  )
+X-CRM114-CacheID: sfid-20261222_193031_723970_87322D28 
+X-CRM114-Status: GOOD (  23.86  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,143 +91,142 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SVC, BRK and PC/SP alignment faults reach the host's EL1 vectors from
-both guest modes. Queue a synchronous exception for guest EL1 with the
-original syndrome and return address.
+PVM has no EL2 first-use trap to load the guest's FPSIMD state.
+Reloading it unconditionally on entry could overwrite live guest
+registers with a stale copy from memory.
 
-BRK leaves the PC on the breakpoint (DDI0487M.c D2.7.3.2), whereas SVC
-advances it past the instruction (Arm ARM, R_DKWPP). If a pending
-physical SError defers the SVC, rewind the PC so the guest retries it.
+Load the guest state only when TIF_FOREIGN_FPSTATE is set and mark the
+registers as guest-owned. The existing exit path then binds the live
+state to the vCPU.
 
-A PC alignment fault reports the full misaligned PC in both ELR and
-FAR (Arm ARM, R_MVTQT). Save FAR in hyp before a host fault can
-overwrite it and copy it to the guest's FAR_EL1.
+Restore FPMR as part of that load if the host supports it, matching
+the host save path. PVM has no EL2 trap for FPMR accesses even when
+the guest ID registers hide the feature.
+
+On a host with FPSIMD, an FP/ASIMD trap now belongs to the guest.
+Inject it with the original syndrome and leave the PC at the faulting
+instruction so the guest can enable FP and retry.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/handle_exit.c            | 29 +++++++++++++++++++++++++
- arch/arm64/kvm/hyp/include/hyp/switch.h | 27 +++++++++++++++++------
- arch/arm64/kvm/hyp/vhe/switch.c         |  1 +
- 3 files changed, 50 insertions(+), 7 deletions(-)
+ arch/arm64/kvm/fpsimd.c                 | 17 +++++++++++++++--
+ arch/arm64/kvm/handle_exit.c            | 14 ++++++++++++--
+ arch/arm64/kvm/hyp/include/hyp/switch.h |  2 +-
+ arch/arm64/kvm/hyp/vhe/switch.c         |  6 ++++--
+ 4 files changed, 32 insertions(+), 7 deletions(-)
 
+diff --git a/arch/arm64/kvm/fpsimd.c b/arch/arm64/kvm/fpsimd.c
+index 3f6b1e29cd6b..f62010b9b84b 100644
+--- a/arch/arm64/kvm/fpsimd.c
++++ b/arch/arm64/kvm/fpsimd.c
+@@ -9,6 +9,7 @@
+ #include <linux/sched.h>
+ #include <linux/kvm_host.h>
+ #include <asm/fpsimd.h>
++#include <asm/virt.h>
+ #include <asm/kvm_asm.h>
+ #include <asm/kvm_hyp.h>
+ #include <asm/kvm_mmu.h>
+@@ -16,7 +17,8 @@
+ 
+ /*
+  * Prepare vcpu for saving the host's FPSIMD state and loading the guest's.
+- * The actual loading is done by the FPSIMD access trap taken to hyp.
++ * The actual loading is done by the FPSIMD access trap taken to hyp,
++ * or before guest entry in PVM mode.
+  *
+  * Here, we just set the correct metadata to indicate that the FPSIMD
+  * state in the cpu regs (if any) belongs to current on the host.
+@@ -62,11 +64,22 @@ void kvm_arch_vcpu_load_fp(struct kvm_vcpu *vcpu)
+  * FP while we were preemptible (such as off the back of an interrupt),
+  * then neither the host nor the guest own the FP hardware (and it was the
+  * responsibility of the code that used FP to save the existing state).
++ *
++ * PVM cannot trap the first FP access at EL2. Reload the guest state
++ * only if the registers have been invalidated. Otherwise they still
++ * hold the live guest state, which may be newer than the memory copy.
+  */
+ void kvm_arch_vcpu_ctxflush_fp(struct kvm_vcpu *vcpu)
+ {
+-	if (test_thread_flag(TIF_FOREIGN_FPSTATE))
++	if (test_thread_flag(TIF_FOREIGN_FPSTATE)) {
+ 		*host_data_ptr(fp_owner) = FP_STATE_FREE;
++		if (is_pvm_mode()) {
++			fpsimd_load_state(&vcpu->arch.ctxt.fp_regs);
++			if (system_supports_fpmr())
++				write_sysreg_s(__vcpu_sys_reg(vcpu, FPMR), SYS_FPMR);
++			*host_data_ptr(fp_owner) = FP_STATE_GUEST_OWNED;
++		}
++	}
+ }
+ 
+ /*
 diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
-index 58f23cbe9a1d..e842fd02ff15 100644
+index 9931192735d4..58f23cbe9a1d 100644
 --- a/arch/arm64/kvm/handle_exit.c
 +++ b/arch/arm64/kvm/handle_exit.c
-@@ -203,6 +203,11 @@ static int kvm_handle_guest_debug(struct kvm_vcpu *vcpu)
- 	struct kvm_run *run = vcpu->run;
- 	u64 esr = kvm_vcpu_get_esr(vcpu);
- 
-+	if (is_pvm_mode() && ESR_ELx_EC(esr) == ESR_ELx_EC_BRK64) {
-+		kvm_inject_sync(vcpu, esr);
-+		return 1;
-+	}
-+
- 	if (!vcpu->guest_debug && forward_debug_exception(vcpu))
- 		return 1;
- 
-@@ -305,6 +310,11 @@ static int kvm_handle_eret(struct kvm_vcpu *vcpu)
- 
- static int handle_svc(struct kvm_vcpu *vcpu)
+@@ -99,14 +99,24 @@ static int handle_smc(struct kvm_vcpu *vcpu)
+  * we are running nested virtualization and the guest hypervisor is trapping
+  * FP/ASIMD accesses by its guest guest.
+  *
+- * All other handling of guest vs. host FP/ASIMD register state is handled in
+- * fixup_guest_exit().
++ * In PVM mode, this also handles traps caused by the guest's CPACR_EL1.
++ * On VHE and nVHE, fixup_guest_exit() handles the first-use trap to load
++ * the guest's FP/ASIMD state.
+  */
+ static int kvm_handle_fpasimd(struct kvm_vcpu *vcpu)
  {
-+	if (is_pvm_mode()) {
+ 	if (guest_hyp_fpsimd_traps_enabled(vcpu))
+ 		return kvm_inject_nested_sync(vcpu, kvm_vcpu_get_esr(vcpu));
+ 
++	/*
++	 * PVM has already loaded the guest FP state. Reflect the access
++	 * trap to the guest at the faulting instruction.
++	 */
++	if (is_pvm_mode() && system_supports_fpsimd()) {
 +		kvm_inject_sync(vcpu, kvm_vcpu_get_esr(vcpu));
 +		return 1;
 +	}
 +
- 	/*
- 	 * So far, SVC traps only for NV via HFGITR_EL2. A SVC from a
- 	 * 32bit guest would be caught by vpcu_mode_is_bad_32bit(), so
-@@ -383,6 +393,23 @@ static int handle_other(struct kvm_vcpu *vcpu)
+ 	/* This is the case when the system doesn't support FP/ASIMD. */
+ 	kvm_inject_undefined(vcpu);
  	return 1;
- }
- 
-+/*
-+ * A PVM guest runs at physical EL0, so its alignment faults trap to the host
-+ * instead of reaching the guest kernel's vector.  Reflect them, along with the
-+ * faulting PC that the hypervisor recorded for a PC alignment fault.
-+ */
-+static int handle_align_fault(struct kvm_vcpu *vcpu)
-+{
-+	if (!is_pvm_mode())
-+		return kvm_handle_unknown_ec(vcpu);
-+
-+	if (kvm_vcpu_trap_get_class(vcpu) == ESR_ELx_EC_PC_ALIGN)
-+		__vcpu_assign_sys_reg(vcpu, FAR_EL1, kvm_vcpu_get_hfar(vcpu));
-+
-+	kvm_inject_sync(vcpu, kvm_vcpu_get_esr(vcpu));
-+	return 1;
-+}
-+
- static exit_handle_fn arm_exit_handlers[] = {
- 	[0 ... ESR_ELx_EC_MAX]	= kvm_handle_unknown_ec,
- 	[ESR_ELx_EC_WFx]	= kvm_handle_wfx,
-@@ -402,7 +429,9 @@ static exit_handle_fn arm_exit_handlers[] = {
- 	[ESR_ELx_EC_SVE]	= handle_sve,
- 	[ESR_ELx_EC_ERET]	= kvm_handle_eret,
- 	[ESR_ELx_EC_IABT_LOW]	= kvm_handle_guest_abort,
-+	[ESR_ELx_EC_PC_ALIGN]	= handle_align_fault,
- 	[ESR_ELx_EC_DABT_LOW]	= kvm_handle_guest_abort,
-+	[ESR_ELx_EC_SP_ALIGN]	= handle_align_fault,
- 	[ESR_ELx_EC_DABT_CUR]	= kvm_handle_vncr_abort,
- 	[ESR_ELx_EC_SOFTSTP_LOW]= kvm_handle_guest_debug,
- 	[ESR_ELx_EC_WATCHPT_LOW]= kvm_handle_guest_debug,
 diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
-index 1177cba49909..2db3c27e294b 100644
+index 13d7ecdfbc8f..1177cba49909 100644
 --- a/arch/arm64/kvm/hyp/include/hyp/switch.h
 +++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
-@@ -851,6 +851,20 @@ static inline bool kvm_hyp_handle_memory_fault(struct kvm_vcpu *vcpu,
- #define kvm_hyp_handle_iabt_low		kvm_hyp_handle_memory_fault
- #define kvm_hyp_handle_watchpt_low	kvm_hyp_handle_memory_fault
+@@ -610,7 +610,7 @@ static inline bool kvm_hyp_handle_fpsimd(struct kvm_vcpu *vcpu, u64 *exit_code)
+ 	bool sve_guest;
+ 	u8 esr_ec;
  
-+/*
-+ * A PC alignment fault of a PVM guest reports the faulting PC in FAR, which
-+ * the host may overwrite with faults of its own before handle_exit() reflects
-+ * the exception, so record it here.
-+ */
-+static inline bool kvm_hyp_handle_pc_align(struct kvm_vcpu *vcpu,
-+					   u64 *exit_code)
-+{
-+	if (is_pvm_mode())
-+		vcpu->arch.fault.far_el2 = read_sysreg_el2(SYS_FAR);
-+
-+	return false;
-+}
-+
- static inline bool kvm_hyp_handle_dabt_low(struct kvm_vcpu *vcpu, u64 *exit_code)
- {
- 	if (kvm_hyp_handle_memory_fault(vcpu, exit_code))
-@@ -931,14 +945,13 @@ static inline bool __fixup_guest_exit(struct kvm_vcpu *vcpu, u64 *exit_code,
- 		u8 esr_ec = kvm_vcpu_trap_get_class(vcpu);
+-	if (!system_supports_fpsimd())
++	if (!system_supports_fpsimd() || is_pvm_mode())
+ 		return false;
  
- 		/*
--		 * HVC already have an adjusted PC, which we need to
--		 * correct in order to return to after having injected
--		 * the SError.
--		 *
--		 * SMC, on the other hand, is *trapped*, meaning its
--		 * preferred return address is the SMC itself.
-+		 * HVC and a guest SVC taken at EL1 in PVM leave the PC
-+		 * past the instruction. Rewind it for replay after SError.
-+		 * A trapped SMC already points at the instruction itself.
- 		 */
--		if (esr_ec == ESR_ELx_EC_HVC32 || esr_ec == ESR_ELx_EC_HVC64)
-+		if (esr_ec == ESR_ELx_EC_HVC32 || esr_ec == ESR_ELx_EC_HVC64 ||
-+		    (is_pvm_mode() && esr_ec == ESR_ELx_EC_SVC64 &&
-+		     ARM_EXCEPTION_IS_TRAP(*exit_code)))
- 			write_sysreg_el2(read_sysreg_el2(SYS_ELR) - 4, SYS_ELR);
- 	}
- 
+ 	sve_guest = vcpu_has_sve(vcpu);
 diff --git a/arch/arm64/kvm/hyp/vhe/switch.c b/arch/arm64/kvm/hyp/vhe/switch.c
-index c60c52eac314..d5dd0fc05a7f 100644
+index 6ce1f2261546..8f1eedaa7989 100644
 --- a/arch/arm64/kvm/hyp/vhe/switch.c
 +++ b/arch/arm64/kvm/hyp/vhe/switch.c
-@@ -638,6 +638,7 @@ static bool kvm_hyp_handle_impdef(struct kvm_vcpu *vcpu, u64 *exit_code)
+@@ -652,7 +652,8 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ 	host_ctxt = host_data_ptr(host_ctxt);
+ 	guest_ctxt = &vcpu->arch.ctxt;
  
- static const exit_handler_fn hyp_exit_handlers[] = {
- 	[0 ... ESR_ELx_EC_MAX]		= NULL,
-+	[ESR_ELx_EC_PC_ALIGN]		= kvm_hyp_handle_pc_align,
- 	[ESR_ELx_EC_CP15_32]		= kvm_hyp_handle_cp15_32,
- 	[ESR_ELx_EC_SYS64]		= kvm_hyp_handle_sysreg_vhe,
- 	[ESR_ELx_EC_SVE]		= kvm_hyp_handle_fpsimd,
+-	fpsimd_lazy_switch_to_guest(vcpu);
++	if (!is_pvm_mode())
++		fpsimd_lazy_switch_to_guest(vcpu);
+ 
+ 	sysreg_save_host_state_vhe(host_ctxt);
+ 
+@@ -695,7 +696,8 @@ static int __kvm_vcpu_run_vhe(struct kvm_vcpu *vcpu)
+ 	 */
+ 	isb();
+ 
+-	fpsimd_lazy_switch_to_host(vcpu);
++	if (!is_pvm_mode())
++		fpsimd_lazy_switch_to_host(vcpu);
+ 
+ 	if (guest_owns_fp_regs())
+ 		__fpsimd_save_fpexc32(vcpu);
 
