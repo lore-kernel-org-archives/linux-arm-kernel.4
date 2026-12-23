@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 447C5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 06:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D1D606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 06:04:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y6ejDNMx;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sgxLPNDB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G64a308Y;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tJN7Cb6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,48 +14,89 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NQuEJL3wqCJWps2DFx3BYfh9Z5lxq7oIQ3ysXetvbyA=; b=Y6ejDNMxr+1TDSwKQXnt/1GY8x
-	7QBMcGH9aNSsiazie5Z0XZpAMTh+pJnR249EKdlZKq5tp//25/U66nHZoI6GyRmbgb8q9fE9rfWlU
-	x3pCsMzfQWNQ+jmlrJdDOuxeqqmNTLIrmDFiWiDS9nLOuC8Ljg+dnYuBb07upWrlWTWSmeI9ZDrBV
-	lxSTkp/hC4RJ4Rw08TVyGBAy2td/hWW8luijmMpHC+yuUMy/ekRw9iVNM2wydp8NiyYIPcttZpoxT
-	lIBRuKXdXdIARQ6ucZvWCfXGD+RwErIEBsB11K0du1zvmQOFmia6zf+3T1hYTt/v2gokFqRNxJnom
-	PO1HSgAw==;
+	bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=; b=G64a308YLZYddjpxEIsuzTx6n5
+	tzzlkB/V0/wdw86yrA0JJRB/sZ8eiyd7uiUIxe8g5zPuwQpEZUD65T8D6TWyOB/KGq/2cc4NiOwsC
+	OnkOnZuJJ3s18oUI09p72k7+uG94v5lBeNowVGDfFzJOuHBDeliFiVaHoRRNokIm7QRuzDn16PTb5
+	LuVH/Nmgc+XKKnwU7I02EJeAPmZmKj+VvUvZr3NDkw1xiUJB3H7aTFHdtTZ2LGmtzF7l3IjsFMazE
+	z0x8/LGZwTrcxnz+6Gjojyfbj7D6GuiFNiz3kWQT+C6Qrz+t0G9Rs4fgwtiwpKpLgCdk7kSfDqhMn
+	lInx2wRQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFSD-0000000CWkm-3Lum;
-	Wed, 23 Dec 2026 06:04:01 +0000
-Received: from out30-119.freemail.mail.aliyun.com ([115.124.30.119])
+	id 1xgFT1-0000000CWvR-3zha;
+	Wed, 23 Dec 2026 06:04:51 +0000
+Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFS9-0000000CWjV-0oh0
+	id 1xgFSz-0000000CWu9-06gg
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 06:04:00 +0000
+	Wed, 23 Dec 2026 06:04:50 +0000
+Received: by mail-ot1-x334.google.com with SMTP id 46e09a7af769-865e37abe77so1001871a34.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 22:04:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798005831; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=NQuEJL3wqCJWps2DFx3BYfh9Z5lxq7oIQ3ysXetvbyA=;
-	b=sgxLPNDBXsp1A0t4N/WhjBofs0qzVh2gDux/4V4f8F0LHBY+gL56d2wMFsgD28Fa6uSLUAZqzPxI23Hw/Qj49uF0yHAjpuhic+pcyq5AbfWFm1zPRwwQr5bynQIMRtaHUfnW9YLbosal5OLMjic9enXFbnKHAyFWjJWH4drJIMQ=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R141e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037045043;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIDVaLQ_1798005808;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIDVaLQ_1798005808 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 14:03:50 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: sudeep.holla@kernel.org
-Cc: bertrand.marquis@arm.com,
-	viresh.kumar@linaro.org,
+        d=gmail.com; s=20260707; t=1798005888; x=1798610688; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
+        b=0tJN7Cb6ENRl73XS7CX+K65a0XqD7SgBNPv7GUe408jD4q3tFwrz9zN5pNij0QB0G5
+         F1W55mkNGA3gN6x9gK5T2zZAjIfu759FwNY9kve0dvxM8TGW2eT1opnBCd0/idY9XHkC
+         mdTUAfkqZQEEWAh4Ysf0tecqVJeQgn0ZYpq9WEulI0OfhJ0rzRJelgfNoDZhSjVINxNG
+         VeEAkymLhZKz3xPdqxdZPFVUOfNY4++AlJdZ0rqpcciJZupanpXk2nSMytb/lGY73/j2
+         KwKNXixaGv/mO1rofpbz4ILTYF3ryB5eGR7nI85ZKpt7iCfH4cn3tsDJ3ob721wzKRi7
+         UIfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798005888; x=1798610688;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
+        b=kGNAPAeqweZm74kr5bPinXQdXilB2GehPukrVkLraFL829sq0X52K+zfR4tG8j8Q2y
+         YAgNw8dSQko2VinKeYHm7cfYnGyzFaSP4bhA8dwjH8nBpluRO0z6gF3Trsp/Tw9aXSm3
+         WEYU0hMWOOmTeMFBleOR7JjMQr8CdLq06+fTHKxaiQqOaIrdRhXVSyBn0hpOht5z70Mm
+         45DH6GHlPSFcuLB02sC12FrMJFLa3SoedM8nB8jvv//Nm+/zpKshId7fDLP+40zaaTcn
+         d1iN58PKmSfw3kbWClzk06gqrijpLx/iXzSAGxT0EOOfpk2uo8irU0DWdOteA6O/nFqf
+         r6Mg==
+X-Forwarded-Encrypted: i=1; AL+hErG3qlTRXz7MYy2+xDirAbLBdMUuiwCzaSYXg3X4mWkWDPiL71uJOimXias41oJK9BP0noBcGJCYr5o5QvUmfR0z@lists.infradead.org
+X-Gm-Message-State: AB4q+uFEKqZc5f+SRz2tvgUQUR+1PA5Ch+gy0qtDBogx1EhmTbxurY01
+	GBQH5ryP1LOOw5M/yY8I09w6I726RMZ+dglHp6Y3t1tM+kuRMGP+pjlG
+X-Gm-Gg: AZFdTZey5FbNvzx9yenJG7oG4G+khJa6zozsFCXQlpGwauoP8+wGct+8FciSoTG/FGp
+	XCfdi+ub1mIwxGu431JGAE1uNieFFX+oVIY0YZeZrenAOskZ8G3N+06Fzd0zT6lCCkZJ/M/yKIN
+	FqZb4HVwloJvK1gfGhdOjBLtcVdxcw+WkSURh+gmJSb2/watRoX2QuV+CjpMQJoGVGNV8G6qSUh
+	Y17KiYvZMid3BvGGqECmMUHwT+2xdw0z1gAmvlnYSOL2oNmkMqjXbGhkfN8NwOgSFGjv6iEunSs
+	s8B1vkZ14TietFmWSOdQLAx8OGHU4OJ1SucLNmXr7f+d9AL/rySiAX5PXmbn4Xe3R3Xj4nTowP1
+	01rOk1T6BfIgqnx7kShgJa5r+GVZDGB3gNUzG5s6CvPgJAtIVgyIT+rTDIHMoCHTCdQcHlTK2ab
+	iD6aWQLCeSa0mz1mefguJFtqwcrnp7tcY8zSJYMKNsiiiYrN/omk69UpLEcGqaO/REQBj/5GFfl
+	JoL9MKVR+RUoC6RDq+RrgRLC03nLlRCagVgTksBdv4+exQUU3Matr4Bvyujb6CRtaCYkKHwPXlO
+	PiufaQGMxlMKoGEdkbsJCLw4cz0AonjtEjTwWMkUz8OK8w+HEN6oH5BQjZAH4sHBSLrfeQir8ZV
+	8BL++ME2RxRu1neEw7fPyNTAltXQjV8inOLpdhcsV6Quo6a5YmtWKUY/Ob660W3IXJM9MmYg6qb
+	LflnNMCJEBt6xKlS86jdLbYhSnC8lNycxBQQ==
+X-Received: by 2002:a05:6808:5395:b0:586:be71:4deb with SMTP id 5614622812f47-589a2a29970mr4122287b6e.20.1798005887848;
+        Tue, 22 Dec 2026 22:04:47 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm8851113b6e.0.2026.12.22.22.04.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 22:04:47 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>
+Cc: Gary Yang <gary.yang@cixtech.com>,
+	Fugang Duan <fugang.duan@cixtech.com>,
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+	Joakim Zhang <joakim.zhang@cixtech.com>,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>,
+	linux-sound@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH] firmware: arm_ffa: Clear indirect message reserved field
-Date: Wed, 23 Dec 2026 14:03:26 +0800
-Message-ID: <20261223060326.543966-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH 0/3] ALSA: hda: cix-ipbloq: Fix teardown and runtime PM
+Date: Wed, 23 Dec 2026 06:04:18 +0000
+Message-ID: <20261223060443.2802765-5-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_220359_394429_CF1E931B 
-X-CRM114-Status: UNSURE (   7.25  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261222_220449_067508_6CB61DA3 
+X-CRM114-Status: GOOD (  10.63  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,46 +107,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-ffa_msg_send2() initializes res0 but leaves res1 with previous TX
-buffer contents. The reserved field is then sent to firmware, violating
-the reserved-field ABI and exposing stale data.
-
-Set res1 to zero along with res0.
-
-Fixes: 4c46a471be12 ("firmware: arm_ffa: Fix the missing entry in struct ffa_indirect_msg_hdr")
-Qoder, an AI coding assistant, helped identify and validate the issue.
-A synthetic production-function test observed res1=0xa5a5a5a5 before
-this fix and zero afterwards. Real FF-A firmware was not tested.
-
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+On the CIX HDA controller, codecs can outlive the controller buffers,
+and the probe and remove paths can leave runtime PM in the wrong
+state. This series lets ALSA free the codecs first, rolls back the
+clocks on reset errors, and keeps the controller powered until ALSA
+teardown is complete.
 ---
- drivers/firmware/arm/ffa/driver.c | 1 +
- 1 file changed, 1 insertion(+)
+An LLM helped write and run the tests.
 
-diff --git a/drivers/firmware/arm/ffa/driver.c b/drivers/firmware/arm/ffa/driver.c
-index cae45ca2e800..b71ac2818fbb 100644
---- a/drivers/firmware/arm/ffa/driver.c
-+++ b/drivers/firmware/arm/ffa/driver.c
-@@ -527,6 +527,7 @@ static int ffa_msg_send2(struct ffa_device *dev, u16 src_id, void *buf, size_t s
- 	msg = drv_info->tx_buffer;
- 	msg->flags = 0;
- 	msg->res0 = 0;
-+	msg->res1 = 0;
- 	msg->offset = sizeof(*msg);
- 	msg->send_recv_id = src_dst_ids;
- 	msg->size = sz;
+Tested on this base with KASAN in a QEMU/KVM x86 guest. No Sky1 system
+is available, so the driver was bound to the registers of QEMU's
+intel-hda, with test-only changes to the register offset, the access
+width and the interrupt setup.
 
-base-commit: 204d9a62039b78714199e4e77b03d07618af1f3e
+- Unbind with a codec: 44 KASAN reports (use-after-free in
+  snd_hdac_bus_send_cmd) before the series, none with it.
+- Reset failures forced in probe: the clocks stay on before, not after.
+- Probe without a codec: runtime PM stays enabled and the clocks on
+  before, not after.
+- 24 unbinds with only patches 1 and 2: 3 clock enables are left. With
+  patch 3 there are none.
+
+Built with W=1 on arm64 and x86-64 with CONFIG_PM=y and CONFIG_PM=n.
+CONFIG_PM=n was otherwise only run in a userspace test with stubs.
+
+Yuho Choi (3):
+  ALSA: hda: cix-ipbloq: Free the codecs before the controller
+  ALSA: hda: cix-ipbloq: Disable clocks when reset fails
+  ALSA: hda: cix-ipbloq: Balance runtime PM on teardown
+
+ sound/hda/controllers/cix-ipbloq.c | 62 +++++++++++++++++++++++-------
+ 1 file changed, 48 insertions(+), 14 deletions(-)
+
+
+base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
 -- 
-2.47.3
+2.56.1
 
 
