@@ -2,179 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 747DE606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:59:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4688E606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:59:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XmnQ0Y0t;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ANFe/+74
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Yg2gr6gc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TtYPpIPB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:
-	Content-Type:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NCtWwmKtfRVJSzXrz69TTFBYb8gULG93+4NC6Nt7EZk=; b=XmnQ0Y0tyaQ2ydlSqf6h4f3sw5
-	tEtWGxbxzzqiKgLxBqw9EO3T9AVetH47SX0WnhKaVmFLKlp1L17zpE443Q67bc9EDwFHxWkm8d9zH
-	xClTKl2mYlhXBjGhBuTIKRM5uIVmQ5Hjmg9aWVXSnzUZNrR4lPzQPiLGRL+X+cjOl6RSN0CLScfd8
-	vWP4HlypIp49jwh4H3zL88eIC6jzJRI2qD3d8zq6atM94RBIgdUOVwJ+MrtOautr/IZycS0rTnIzM
-	kpLlsIFuLfFcTkct3C2+q6wtoUCrO4pciUMCk7wipuVtUm/sK2OAVAWRCdRJlScWg+21JXDsIPc20
-	Fg+aX/ag==;
+	bh=hwO9fEjiEg7rFVfyqnqwmmULyh3fN0onegryBlsQwBc=; b=Yg2gr6gc9UmkwiB9iyI6aR5A6c
+	F5/XJrhop/losXcOY7Hm5eudPUgnkAgAxCXRkxzMrno427IMaCdFsCGQpXHrHKBZ+MeUvFW5buMpW
+	Bi8SKkAsFe5CqNEbnHb4cIgkcW5jlcEar0yhFZ+BGUYiMOxfnGlUby42sCsPja/d3GLvDiFrWsioH
+	ZMo9YBeHyIM7VBbONUBardXIcDT+ICBanlQAwg351wEY93YWaOfGSMSfCK61uiZxy2JRUryprrO8J
+	mVp/Gtj5JKIrIKlF8u6iosd6ItybozCC/Pyz6dTxvDp5Qxcs9S1iztSgInAWiwCs2JxDOnB1ANcpn
+	ReqfqiTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLw3-0000000DPUT-0M8r;
-	Wed, 23 Dec 2026 12:59:15 +0000
-Received: from mail-westus2azlp170100005.outbound.protection.outlook.com ([2a01:111:f403:c005::5] helo=CO1PR03CU002.outbound.protection.outlook.com)
+	id 1xgLwK-0000000DPYX-0oSw;
+	Wed, 23 Dec 2026 12:59:32 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLw0-0000000DPTd-35qj
+	id 1xgLwJ-0000000DPYE-0JVf
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 12:59:14 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kSechc7pNNdKil0kfCmxVCh4G3YoE60nRjBxWWK7x9eF4Yl63h+OyDbFkA+6kpLHdP4hGicPh4sJypo+X8TCak5p/K0ss3EA0E6oES6zh5WmEj58a+X6N6PekLbS0OUeSN8lxBJMtRSWVIr1t6giAyH+ReZQjCkJAMcIgjoyF4LffmjxbOWV2TsIa0e1jzgFj11Mp5TY/OPlchFXFYo4nZ1IUdsNhACcM0qJVVe+l2Jq4juAqpQZ9vFZsJGGDqSSiZKQyBnJF3gJskj/uoJwKOAacu865GwRO3tMl/0CjRERktx+gGxSFuf3K9HMUY5rH+aXEOf0PUmblqXvioCzXg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NCtWwmKtfRVJSzXrz69TTFBYb8gULG93+4NC6Nt7EZk=;
- b=CfrtomFSyz5DGLsWT1FiYnQzFLjLcAkWKsvIjbOjwhEllvAQknpvKU4LuYFWfLerhPiLXDYQUxnLU81UuoD2aweFOe5hVKWj14tE4BXtgMnCSVX2FG9psFJME08xW/f1GJRk7CuFYSrbM0sgkLo0qCEKZHefdyFpP3evQBdcBHFj5rie3rBRntQioKBRfZ0G/zAzZwRYOizR4Pqj6bP29xoeonnrJgbfSH0TXekVfHwi6KdEDRsmMD/EeJa+8gKOPjnFMEQDn7P2U+NN3BTGbV3rl+y0i8SXnmovK20rfS4ZvYAI2HlW1HYA4/9jy/DLSMalGbNQxnlO4HV5Rq9TAw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=NCtWwmKtfRVJSzXrz69TTFBYb8gULG93+4NC6Nt7EZk=;
- b=ANFe/+74upjXezLnqfzzjQR+VCECbowr0Uv7yJIn5kalgmRDDrH1Ih8enFJU/rx7pPh3+1zenEp9PXPio7sg9sFnlgwDswUikyk2JUS5DoIeHd9NJKU2kLVSTPua9chK0ioHQTjDUfDcHmjHY/k5dDlWCGmTCjT4opQBdxZnGs0EyO/9SZZ6oqZpJGqNAZ0efMITKsztiBvFK0ECktyue6wa0MX7tMUwyvIHianxrp1MEv47NDZ4NkFiQgNOTrTspM4ER5spvzhOQxRNnAFHo23z9lYoyYrqdqtPStts06WzhDw8dObN2tudbFi2gPc0nBHNLq7hVki26doDZl0JFw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by DS2PR12MB9661.namprd12.prod.outlook.com
- (2603:10b6:8:27b::17) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
- 2026 12:59:05 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
- 12:59:05 +0000
-Date: Wed, 23 Dec 2026 08:59:04 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
-Cc: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	Alexey Kardashevskiy <aik@amd.com>,
-	"Hansen, Dave" <dave.hansen@intel.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
-	Joerg Roedel <joro@8bytes.org>, Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>, "Cui, Dexuan" <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	"x86@kernel.org" <x86@kernel.org>,
-	"dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
-	"iommu@lists.linux.dev" <iommu@lists.linux.dev>,
-	"linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>,
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>,
-	"linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
-	"linux-mm@kvack.org" <linux-mm@kvack.org>,
-	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
-	"patches@lists.linux.dev" <patches@lists.linux.dev>
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-Message-ID: <20261223125904.GB407842@nvidia.com>
-References: <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <785450e3-7cd0-4ed2-99d6-85abb82d4b9f@intel.com>
- <bb45d726-52d9-47c9-ac91-9083bd88bdfe@amd.com>
- <20261221151744.GD130723@nvidia.com>
- <IA0PR11MB83027546D22CB22D699D4710E758A@IA0PR11MB8302.namprd11.prod.outlook.com>
- <921fd4ef-4241-4fb3-965f-0ef70bac35e5@arm.com>
- <yq5awlp1k1f2.fsf@kernel.org>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <yq5awlp1k1f2.fsf@kernel.org>
-X-ClientProxiedBy: YT4PR01CA0219.CANPRD01.PROD.OUTLOOK.COM
- (2603:10b6:b01:eb::24) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	Wed, 23 Dec 2026 12:59:31 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9C67943801;
+	Wed, 23 Dec 2026 12:59:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649991F000DA;
+	Wed, 23 Dec 2026 12:59:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798030770;
+	bh=hwO9fEjiEg7rFVfyqnqwmmULyh3fN0onegryBlsQwBc=;
+	h=From:To:Cc:Subject:Date;
+	b=TtYPpIPB0JNpo7fPVX7q/0AkXcn1kL8aodYszpMYhsCeR92+MtEK5bNQBTIz3voWl
+	 QeF68uh6PsXhnuQT2QHIRXIgAJ5lRqo8GkWsQbtPpQL7xsDnocGBRlsEKxBYJr5l3e
+	 T04sgI0qYYccx+EEHCiX/ngqOrvGJHWHsJc5gsnDy9rCGIkz/NFn7UEUQZbanyaqXr
+	 dX9i0MoFGkWIv/fUMxZUNO2mzLlXulap8TbmCSTYIWMkHzGRPptUi5eUfJHrdbv2M+
+	 G1tJD0lTHYLyeuGPYiz+pVFMHcC0NfncliRI9AUerHaLcCVAjAo31+Xr+2L+BG/4oN
+	 SXylhWnWk1tkg==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	=?UTF-8?q?Matti=20Lehtim=C3=A4ki?= <matti.lehtimaki@gmail.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Eduardo Valentin <edubezval@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	imx@lists.linux.dev,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+	Lina Iyer <lina.iyer@linaro.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	Luca Weiss <luca@lucaweiss.eu>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Muzaffer Kadir <muzafferkadir@mainlining.org>,
+	Peng Fan <peng.fan@nxp.com>,
+	Pengfei Li <pengfei.li_1@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Priyansh Jain <priyansh.jain@oss.qualcomm.com>,
+	Rajendra Nayak <quic_rjendra@quicinc.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shawn Guo <shawn.guo@linaro.org>,
+	Stephan Gerhold <stephan.gerhold@kernkonzept.com>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	Zhang Rui <rui.zhang@intel.com>
+Subject: [PATCH v4 0/5] thermal: Fix 5 remaining critical and high bugs across thermal drivers
+Date: Wed, 23 Dec 2026 12:58:25 +0000
+Message-ID: <20261223125922.157209-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|DS2PR12MB9661:EE_
-X-MS-Office365-Filtering-Correlation-Id: 51fbc4ea-6617-4625-730f-08df60f48625
-X-LD-Processed: 43083d15-7273-40c1-b7db-39efd9ccc17a,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|376014|7416014|366016|261102123227099003|10067099003|4143699003|56012099006|11063799006|261026121527099003|261021121427099003|22082099003|18002099003;
-X-Microsoft-Antispam-Message-Info: 63VdRVDXOMY3A0smBqFpBiWyULWWC8ERkn2kK11JfZ3wbzdIAvNR0SGEk1HgnVuwkFvYEfIoDM3YFvviQeW02yC6sft3TZlsTzRxwi1ABsaycW+ZbAkiCGuu8CblQj3ptgYkOi8JIksL/gKVehDTxhTEji4BWOS8c+RELCEuK67U+Fu4BwKK2tbi55n8lpM1yo5pdofVbYXztSg/7l4B4mg+vl2qJFbtDEXiy1SnBFCiriX0NF601fI0Nqv9/haM/RV0tpufiEQvSEoMDrOS420zi/EzIpCFCInz+r4VL2wdH3U9pNquRlKSNnmlaL7/6YzoXRUOw2hW0MqHUXzVghRvcamcYRp19bz+2uIpZGantCPUOGhzMm80FZkbJBOfA6JYnLKX71uLM/ha0U6Ay16r7jcxkEPQ2w78oM/fk2Bb+0ZHI9a7xcWGbLNYG/H4J7NhIsh3H1JKLi0oHRNNMD12aNRztOFEC2g2UR0rnuO0TraxEJixTsLsXqP6vJNIExz674VMu4WX8z8gYahRWBASTWuXI4GDZceXF51ZwBru7SvQxP/KMjuK5kpqu84cEw5nK6fhriEmCUqWUECTJ2EPhVwoZG1NR+eKqRbOFJIMd7Y9pdURmfXRkefSwAsCbUl6P1p7W9cKvvnvL5aQdT9Zy1F5yF/jty5P4LZJcrE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(7416014)(366016)(261102123227099003)(10067099003)(4143699003)(56012099006)(11063799006)(261026121527099003)(261021121427099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?j9dD0qenYRnDWgXQZeYyZ20jy1RHEfA7pfKOLBf/4OJE4gHEEoYxojPG9O9F?=
- =?us-ascii?Q?FsM0qh6+UKQAqPJAKlNk8dC5CYLO3Jzq2GghGZwKz4kU6oUxEKlsczViZsaW?=
- =?us-ascii?Q?BchUrmEH2PrwVtca+JUTDD9otMYofRIOf2GYwfmIdEt0XalmI3cN2ITNcsw3?=
- =?us-ascii?Q?IgU+5OpPnjZTR1guhWPNgUXKw1I0pqib3c4kKvVJ4ff0OEOdarVn9+TeykcS?=
- =?us-ascii?Q?AC/PUEaTFvgzHiv7KeXblbxbTQSSSK7s0Ql30yOm3v8SjdeuWItZR4nwTj86?=
- =?us-ascii?Q?j4Qo0GVPA+i36HV7h9RMKSGWy8BzOef4LPbaALyEpt+Df3rZeFPGd+uGR3sj?=
- =?us-ascii?Q?qMfhwZtCoxRwGtCc5uqwOfhXevdwMMs/fmiGPyUiD/gGCR9cKEVm53Tj1wYW?=
- =?us-ascii?Q?zw9aO9d+w9vMrUCIaqas9hcpODDMuplfH8XjL1eqfJklMmla7A/Kt6/aC26r?=
- =?us-ascii?Q?P7u7ka57k0BJ1JjzkS3D4UnBTFEpBdmpBZ2Bk6jRpSy4yfUs43mxTWEAy7Vc?=
- =?us-ascii?Q?8PnkF9xNrXquanOo15PqpWJn8u+Vr/wRkYsEZvo6nmVouMt9MwqUi2va3b4y?=
- =?us-ascii?Q?wP6G6tdK5xn1OWoalDrr7Rz79j//yW6OsP853niVANBJ2B+uvgNHl7crh7U3?=
- =?us-ascii?Q?mphoTJz1cSf3sZmptX3grXkMNsAYoBd6ts0ziDN0enlfb7HJH9ySNahDoi1z?=
- =?us-ascii?Q?8L4wjDNQiKhI5WOgN0s4WbvrM+KA95tAK2Lr2xQb9mXgDOQBQyo3zXAhBLhi?=
- =?us-ascii?Q?s7ziCptTd7zrskmr3DZCHe7wzp/uyH/2mvZYg9PyHkg/KiBSGq5oqBVfWZaI?=
- =?us-ascii?Q?rL6nXt4FYsj7Fy9PuAYINYubTj5ePWjLY/dZmDjALZW79ol2bFgYqgC7oVVu?=
- =?us-ascii?Q?QjcA5SxBIxGuMHytHvVK8/gfaZB3I/NcdGu7cnUnm/c1M8P0JHE1yjCW6kG0?=
- =?us-ascii?Q?aGhkQBPjr+emYrbtRo+RhRpSSTPFb1vKzZQbiNnPmCOyNOziztWlXJihOpXi?=
- =?us-ascii?Q?R2Jm4C5WFXPkzwxfMnWO2c/Ar1Kdi656klQhDoMr+RcAHuKKjaHPusAqlU2o?=
- =?us-ascii?Q?PHm8CS9MGB5YebYu/fC1gvvUtD7VL98H/ouymnOF0gF3vGCUCABANyW6+aeQ?=
- =?us-ascii?Q?7XAIYumDX9PjlhOsLejY2lSDb33eTtfDNlRiz+6iaQHNZUQf+gKufyx/rd2g?=
- =?us-ascii?Q?fTiLfkDW92df8FZO3t3Qdv5eddP+zgfWVwu+0XHsZXfs17GBHX4RTmxwTR91?=
- =?us-ascii?Q?cXGswrmMBDNTLyhsf39LqUQ2f+MlxrvlsW1F6gvZtp8/XMPEvdQPiRUYWVFC?=
- =?us-ascii?Q?qTLskz673Erg5Jzjzdjg/zkN2GpOLw9kS5oA/IHUA/Gjlu9+Bpn6Afst9ngz?=
- =?us-ascii?Q?0mImdKrx7gRDpeSlXf5cSHV9A88KVoE/HTB7QZXQ3kHk4lau9F80/eXTy811?=
- =?us-ascii?Q?cdTz9p2dnQcU9tDjMQtVMOE/ptwKKoDhMULUgq7sdPxtGhUtQnNqSqlx1j2w?=
- =?us-ascii?Q?c7gfdYmEuovLNroi8jWZY8tf7w5vl5SI7pLR7Ot2pupkfdRw5fo4eGp56qGN?=
- =?us-ascii?Q?t/Rie6Q84zcantYpjOw2nL+sn/iXUkV9ek2ifbCwfRzej+mNey+bRp7/VmYH?=
- =?us-ascii?Q?08sRRxqCJum7awxtF8vWCJuXS0sKGOx2M/0M2U70mB03Vza+evwLQwHxWUOl?=
- =?us-ascii?Q?9ZiH4qDiNVOhj9HCQk0QIbZ6R70vIXAurYTLdkvIKyz5f+BH?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 51fbc4ea-6617-4625-730f-08df60f48625
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 12:59:05.0050
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: +4ij7F7EQQxpsCiwe6A+WYoCqQNElzxKkJ9fpBdVJf2cOOofvvHGC/L1/8itmkkG
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS2PR12MB9661
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_045912_775564_05543E6E 
-X-CRM114-Status: UNSURE (   7.00  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -3.2 (---)
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -185,26 +99,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026 at 04:49:45PM +0530, Aneesh Kumar K.V wrote:
+These issues were reported by Sashiko.
 
-> In the free path, shared-to-private conversion restores pages to private
-> memory before returning them to the buddy allocator. That path does not
-> require zeroed contents, so an explicit memset() is unnecessary there. A
-> subsequent allocation requesting __GFP_ZERO will zero the pages.
+This series resolves the five remaining bugs across the Qualcomm TSENS,
+Renesas R-Car, and i.MX91 thermal drivers.
 
-My concern was the VM crashes if it touches the newly private memory
-if it hasn't also filled it with something. eg because some crypto
-doesn't validate or something like that.
+v3 => v4:
+ - Rebase onto latest linux-next
+ - rcar (patch 4): switch from devm_request_irq()/devm_free_irq() to
+   plain request_irq()/free_irq() and cap the probe loop with
+   min(chip->nirqs, RCAR_THERMAL_MAX_IRQS) per Niklas Söderlund
+ - imx91 (patch 5): collect Reviewed-by tag from Frank Li
 
-If so we need to make it non-crashing before returning it to the buddy
-allocator.
+v2 => v3:
+ - Rebase onto latest linux-next and drop the two already-applied
+   patches (intel_hfi and imx91 pm_runtime_resume_and_get())
+ - qcom/tsens-v1 (patch 1): only fall back to legacy calibration when
+   tsens_calibrate_common() returns -ENOENT, propagating 0,
+   -EPROBE_DEFER, and other nvmem errors
+ - rcar (patch 4): disable delayed work via disable_delayed_work_sync()
+   first, then disable hardware interrupts and call devm_free_irq() per
+   Niklas Söderlund
+ - imx91 (patch 5): drop redundant pm_runtime calls from
+   imx91_tmu_get_temp() per Frank Li and clarify disabled-zone clock
+   gating in the commit message
 
-Jason
+v1 => v2:
+ - Rebase onto thermal/linux-next
+ - Drop 3 patches already applied (intel_hfi alloc_pages_exact byte size,
+   int3400, tmon)
+ - Rework intel_hfi to keep info->hfi_instance linked for DPTI recovery
+   and publish hdr with release/acquire semantics
+ - Track thermal zone mode in imx91_thermal and return -EAGAIN when
+   disabled
+ - Collect Reviewed-by and Tested-by tags
+
+Cc: "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>
+Cc: "Matti Lehtimäki" <matti.lehtimaki@gmail.com>
+Cc: "Niklas Söderlund" <niklas.soderlund@ragnatech.se>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Amit Kucheria <amitk@kernel.org>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Daniel Lezcano <daniel.lezcano@kernel.org>
+Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: Eduardo Valentin <edubezval@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: imx@lists.linux.dev
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
+Cc: Lina Iyer <lina.iyer@linaro.org>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: Luca Weiss <luca@lucaweiss.eu>
+Cc: Lukasz Luba <lukasz.luba@arm.com>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Muzaffer Kadir <muzafferkadir@mainlining.org>
+Cc: Peng Fan <peng.fan@nxp.com>
+Cc: Pengfei Li <pengfei.li_1@nxp.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Priyansh Jain <priyansh.jain@oss.qualcomm.com>
+Cc: Rajendra Nayak <quic_rjendra@quicinc.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shawn Guo <shawn.guo@linaro.org>
+Cc: Stephan Gerhold <stephan.gerhold@kernkonzept.com>
+Cc: Thara Gopinath <thara.gopinath@gmail.com>
+Cc: Zhang Rui <rui.zhang@intel.com>
+
+Lee Jones (5):
+  thermal/drivers/qcom/tsens-v1: Validate sensor count before legacy
+    calibration
+  thermal/drivers/qcom/tsens: Drop __init from ops init callbacks
+  thermal/drivers/qcom/tsens: Bound sensor initialisation by num_sensors
+  thermal/drivers/rcar: Disable delayed work and free IRQs on remove
+  thermal/drivers/imx91: Return -EAGAIN when disabled in
+    imx91_tmu_get_temp()
+
+ drivers/thermal/imx91_thermal.c        |  7 +++
+ drivers/thermal/qcom/tsens-v0_1.c      | 73 ++++++++++----------------
+ drivers/thermal/qcom/tsens-v1.c        | 60 ++++++++-------------
+ drivers/thermal/qcom/tsens-v2.c        |  2 +-
+ drivers/thermal/qcom/tsens.c           |  2 +-
+ drivers/thermal/renesas/rcar_thermal.c | 20 +++++--
+ 6 files changed, 76 insertions(+), 88 deletions(-)
+
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
 
