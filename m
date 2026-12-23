@@ -2,66 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39984606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 11:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DFA606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 11:30:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=r/pnL6rF;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Nucd8na7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UCACQ6eE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JmqydHOh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
+	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YCJda5ZaOJ9k4aWJQKgc64/JjtDXG9nzPV+PNvh34Qc=; b=r/pnL6rFoTk4G53XPsfvt+qdAY
-	qzSKy9Ilan0m3N2Zy0UAn0UaPmxpEzL4TWnLTBXNkdzHDoV3JU8F8jOXcwQekPpiH5c0Gi43el3kO
-	Imq1z3eB6/T2zPJG2atHfir6qv35w44jtfPHKWYebQrPfdiqnxQxuTDN4Nk9ZMdiyYOfiB7sSPWb7
-	YxrmB4k7SUmfXeeZVf06ZG7KsLz37CuXufJsF1qyAe+34RWECwQ10PZU5MTInmRA3iR4AvLFz74z+
-	tA9LGFGhAXyXr9Kf9+fBHA0lXvcdv4U7guBA6VJ8Y0qYC/bRBEf89Ep0sP57a1jlrzM/5hhEnKk1+
-	QMp+zywQ==;
+	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=; b=UCACQ6eEyUpmtYf3eXwQ3tMnNg
+	1jwqPYwHwNuR7wcBrFnLNV3n2y0TZjKEzaNfSUe5Mf5s0hwsdo+xD1r0xXnzZo+lQl08r0FMSURYo
+	a8z6cuCSKq67MJizEVrw50GX4+j2Bqun8AnnTk2dp4O4WlJVCek9DGcaTy91uib3Wj5TnGRT7wndm
+	8ZIBxmKF6qTZYqukVIQFMreEVHfE5a9WJgsa0P5J+ubGN+jvLd6Ux5VHW2ncQYbN3bt0HEgOkWLeO
+	qSIQ4qLYFaI2MOdqSVxwCB1XkLmGU+oxUPWgz8SkIVu7Jsd6FjmPFv7KGIokXV9690D5VADmmZOri
+	CkeMJK6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgKSY-0000000D34x-3bis;
-	Wed, 23 Dec 2026 11:24:42 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgKSV-0000000D34E-43th
+	id 1xgKXq-0000000D3fI-1rQe;
+	Wed, 23 Dec 2026 11:30:10 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgKXo-0000000D3f9-2oLZ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 11:24:41 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C1908152B;
-	Wed, 23 Dec 2026 03:24:34 -0800 (PST)
-Received: from localhost (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0A30B3F85F;
-	Wed, 23 Dec 2026 03:24:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798025077; bh=LsYX94aKuqSex2c62KHuWrICHt4o3sGeOeG1N8mHRZo=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=Nucd8na7KEsf7BggyIcnt+WCsBTHNQkmU9e0/vFvwpGwaCT72TaScZq1kby8cKUMC
-	 KcrzsCsnb5xbF2aD9EAGo5/+9mlR4Hky2Ddz0ADddiyeBB/RfC6rLCr+mFaB4Gi5uN
-	 TuqsSqmDRJGpKiiANUdF2XltvbcbuzUBz7LITDlA=
-Date: Wed, 23 Dec 2026 11:24:34 +0000
-From: Leo Yan <leo.yan@arm.com>
-To: Liu Chao <liuc63@xiaopeng.com>
-Cc: Robin Murphy <robin.murphy@arm.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Lin Qiaojie <linqj@xiaopeng.com>,
+	Wed, 23 Dec 2026 11:30:09 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2534541905;
+	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 051CD1F000D9;
+	Wed, 23 Dec 2026 11:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798025408;
+	bh=6i9VG2chCKOHnir2R76tcAt7SW3y0cs3dyCAKtx0CoE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=JmqydHOh/6TSc7eD7QwkG4Tc8Sash+65DDXgFk4YHRfu0Da3LRIyWJ+L6IlXYbVjT
+	 gcUUG1biuDvYxsvOBY/4sn9UCUFhXl706PylXN3RdS1Eoh2QEDmV/ruRv+0Jfg1x4l
+	 DwCdmG9c2cpIXbUyrG+Wcch4NLA2nh6JR0Y2/tQIvqPLcygkRKPDKQuQUSVvRtusVa
+	 fG3Sx6j1Ww+UPrmCFcv+N78U7ThG4jucpYvpaaO/TwRDvRHmBDvMxXcHZeMgetnZmu
+	 so8RX8bUT61yBWfOa+UOepITXvrXUloNcawoI/2fuUntCgsg7pYNa0qdQhvJ59UoYR
+	 /HrAH0GXEZoAg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgKXl-0000000Et46-3Rd8;
+	Wed, 23 Dec 2026 11:30:05 +0000
+Date: Wed, 23 Dec 2026 11:30:05 +0000
+Message-ID: <861p7844le.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Jia He <justin.he@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd@arm.com,
+	Wei-Lin Chang <weilin.chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	kvmarm@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: Re: [PATCH] perf: arm-cmn: bound the DTM offset of a watchpoint
-Message-ID: <20261223112434.GV7232@e132581.arm.com>
-References: <20261219084644.1667953-1-liuc63@xiaopeng.com>
+Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+In-Reply-To: <20261223102653.63935-1-justin.he@arm.com>
+References: <20261223102653.63935-1-justin.he@arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261219084644.1667953-1-liuc63@xiaopeng.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_032440_044766_92A5B389 
-X-CRM114-Status: GOOD (  13.76  )
-X-Spam-Score: -4.4 (----)
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, weilin.chang@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,57 +92,172 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 19, 2026 at 04:46:44PM +0800, Liu Chao wrote:
+On Wed, 23 Dec 2026 10:26:53 +0000,
+Jia He <justin.he@arm.com> wrote:
+>=20
+> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
+> KVM reports every invalid LR as empty, including software LRs with
+> EOI set. If L1 reuses such an LR before reading ICH_EISR_EL2, it
+> loses the EOI indication for the previous interrupt.
 
-> @@ -2006,8 +2007,12 @@ static int arm_cmn_event_init(struct perf_event *event)
->  		if (eventid != CMN_WP_UP && eventid != CMN_WP_DOWN)
->  			return -EINVAL;
->  		/* ...but the DTM may depend on which port we're watching */
-> -		if (cmn->multi_dtm)
-> +		if (cmn->multi_dtm) {
->  			hw->dtm_offset = CMN_EVENT_WP_DEV_SEL(event) / 2;
-> +			/* An XP carries at most three DTMs */
-> +			if (hw->dtm_offset > 2)
-> +				return -EINVAL;
+What is a "software LR"? An LR without the HW bit set doesn't make it
+a "software" register. Consider writing:
 
-Is this check necessary?
+	KVM reports all invalid LRs as empty, including LRs that have
+	the EOI bit set.
 
-I think the check against dn->dtm_count below should be sufficient.
-It would also avoid hardcoding the maximum number of DTMs per XP.
+>=20
+> Arm IHI 0069G, sections 12.4.3 and 12.4.4, excludes these LRs from
 
-> +		}
+0069G was released in 2021, is missing all the NMI fun, and is full of
+bugs. 0069H.c was released this month, and hopefully has fewer bugs.
+Please try to use current documentation.
 
->  		hw->wp_idx = arm_cmn_alloc_wp_idx();
->  		if (!hw->wp_idx)
->  			return -ENOMEM;
-> @@ -2035,6 +2040,10 @@ static int arm_cmn_event_init(struct perf_event *event)
->  			hw->dn++;
->  			continue;
->  		}
-> +		if (CMN_EVENT_TYPE(event) == CMN_TYPE_WP &&
-> +		    hw->dtm_offset >= dn->dtm_count)
-> +			return -EINVAL;
-> +
->  		hw->num_dns++;
->  		if (dn->dtc < 0)
->  			memset(hw->dtc_idx, 0, cmn->num_dtcs);
-> @@ -2668,6 +2677,8 @@ static int arm_cmn_discover(struct arm_cmn *cmn, unsigned int rgn_offset)
->  		if (cmn->multi_dtm && (xp_ports > 0xf))
->  			arm_cmn_init_dtm(dtm++, xp, 2);
->  
-> +		xp->dtm_count = dtm - cmn->dtms - xp->dtm;
+> the empty list. Report each invalid LR in either EISR or ELRSR.
+> Count both sets of invalid LRs when checking for underflow, which
+> depends only on the number of valid LRs.
+>=20
+> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesse=
+s")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jia He <justin.he@arm.com>
+> ---
+>=20
+>  arch/arm64/kvm/vgic/vgic-v3-nested.c | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/v=
+gic-v3-nested.c
+> index 82bfc4d4f122..2e1fdbbad83a 100644
+> --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
+pu, struct mi_state *mi_sta
+> =20
+>  		if (lr_triggers_eoi(lr))
+>  			eisr |=3D BIT(i);
+> -		if (!(lr & ICH_LR_STATE))
+> +		else if (!(lr & ICH_LR_STATE))
 
-I find the following expression slightly clearer:
+This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
 
-    xp->dtm_count = dtm - &cmn->dtms[xp->dtm];
+<quote>
+	For any List register <n>, the corresponding status bit is set
+	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
+	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
+
+	Otherwise the status bit takes the value 0.
+</quote>
+
+Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
+which contradicts the spec. Yes, this is a bit odd, but that's what it
+says. Effectively, an invalid LR is not empty, but an empty LR has an
+invalid state.
+
+>  			elrsr |=3D BIT(i);
+>  		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
+>  	}
+> @@ -192,7 +192,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+>  	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+>  		int used_lrs =3D kvm_vgic_global_state.nr_lr;
+> =20
+> -		used_lrs -=3D hweight16(mi_state.elrsr);
+> +		used_lrs -=3D hweight16(mi_state.elrsr | mi_state.eisr);
+
+=46rom 12.5.13:
+
+<quote>
+	This maintenance interrupt is asserted when ICH_HCR_EL2.UIE=3D=3D1
+	and zero or one of the List register entries are marked as a
+	valid interrupt, that is, if the corresponding
+	ICH_LR<n>_EL2.State bits do not equal 0x0.
+</quote>
+
+So what you have here is not correct either, as it is missing the case
+described above (LR.{State,HW,EOI}=3D=3D{00,0,0} is neither part of EISR
+nor ELRSR).
+
+What this means is that we need separate tracking for LRs carrying an
+invalid state. It also means that contrary to what the spec says,
+ELRSR cannot be used to track "empty LRs". Yes, GICv3 is *that* good.
+
+I've hacked the following (untested) patch, which I expect does the
+trick. Can you please test it, and resubmit with a selftest that
+checks for all the possible combinations of State/HW/EOI and the
+validity of the ELRSR/EISR/MISR registers, for any given configuration
+of HCR?
 
 Thanks,
-Leo
+
+	M.
+
+diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgi=
+c-v3-nested.c
+index 82bfc4d4f122f..d0605b6cc4904 100644
+--- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
++++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+@@ -22,6 +22,7 @@
+ struct mi_state {
+ 	u16	eisr;
+ 	u16	elrsr;
++	u16	invlr;
+ 	bool	pend;
+ };
+=20
+@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
+ 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
+ }
+=20
++static bool lr_is_empty(u64 lr)
++{
++	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr & ICH_LR_EOI));
++}
++
+ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *=
+mi_state)
+ {
+-	u16 eisr =3D 0, elrsr =3D 0;
++	u16 eisr =3D 0, elrsr =3D 0, invlr =3D 0;
+ 	bool pend =3D false;
+=20
+ 	for (int i =3D 0; i < kvm_vgic_global_state.nr_lr; i++) {
+@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vc=
+pu, struct mi_state *mi_sta
+=20
+ 		if (lr_triggers_eoi(lr))
+ 			eisr |=3D BIT(i);
+-		if (!(lr & ICH_LR_STATE))
++		else if (lr_is_empty(lr))
+ 			elrsr |=3D BIT(i);
++		if (!(lr & ICH_LR_STATE))
++			invlr |=3D BIT(i);
+ 		pend |=3D (lr & ICH_LR_STATE) =3D=3D ICH_LR_PENDING_BIT;
+ 	}
+=20
+ 	mi_state->eisr	=3D eisr;
+ 	mi_state->elrsr	=3D elrsr;
++	mi_state->invlr =3D invlr;
+ 	mi_state->pend	=3D pend;
+ }
+=20
+@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
+ 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
+ 		int used_lrs =3D kvm_vgic_global_state.nr_lr;
+=20
+-		used_lrs -=3D hweight16(mi_state.elrsr);
++		used_lrs -=3D hweight16(mi_state.invlr);
+ 		reg |=3D (used_lrs <=3D 1) ? ICH_MISR_EL2_U : 0;
+ 	}
+=20
+
+--=20
+Without deviation from the norm, progress is not possible.
 
