@@ -2,72 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7792606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 00:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4079606A68B
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 00:34:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bnb05owL;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Tu+AUHb3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qOHBAahw;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jve6j4n4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MYBzvIZ+9lMBUrHP6aiIGyuIhQztxfwejHECqmtJhRo=; b=bnb05owL6kjjou1PuhhKIwZMbP
-	oUvciXdnOAUHruQ7lzjD0dBEs7V8L+1DmT57zpyroLeh4/WfnrXx3tFhbs36HNxflhovCBXFNAAyn
-	eclUy55PqHX9Z9dA4YnaKQI8XaKTkUjejFqmPrNtciT1sFH8oLqTcGWb1P2JxGWkjWe+IEXHqR35M
-	GvcoytAqJQgMqK7WAUEzc8q4xtxWyt9lU57BiHdqdgyiQu3c1XRHbTHkEdyZ0a7VbPR+yZjRPB2q1
-	8soyjZQww9thGUIns47LkR6sLLJ5W1+CqIUP0guBIQ3l+ZF4AxWlpar9bLKFDmSS2mRXf22dOQZpg
-	cvTAzA5A==;
+	bh=2w7QWnn9/fbbPMA4f6mLpPI+ueg1RfGPomJ8SyGvsPU=; b=qOHBAahwyqx3sitCOHaysEp6q6
+	Slotvu64/fcGA6RZakkQYmbwEX10wtn7duho7WYXG7KRnVXbilLx9p8N0eXPiusTpB0EpBZsB/hBY
+	2ADNMu6bFWnmbN62GrlI0NBvqMzy0zOsvvdzv1HcPAiOw45DGO1JJWt+oGkYTvV953CB0CLzChAYO
+	3dCXUHy+Ls4WaI3H4NicD8mSg2XStU4Jj3hatWdHHfv1i7GyvGzS+Ffwg68sJ2ssFsu41Dmu7q0e1
+	xgrPWBd/6uqbhRN/LjBq2frP61Ia23xK5z4F8o+BEZaklIoYKO7KJdjiLz/nS2Ch++FDePUlgFlQH
+	EKUCqw2g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgACz-0000000BrDy-43BE;
-	Wed, 23 Dec 2026 00:27:57 +0000
-Received: from m16.mail.163.com ([220.197.31.3])
+	id 1xgAJC-0000000Brjp-2fqu;
+	Wed, 23 Dec 2026 00:34:22 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgACr-0000000BrCU-1nRH
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 00:27:51 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=MY
-	BzvIZ+9lMBUrHP6aiIGyuIhQztxfwejHECqmtJhRo=; b=Tu+AUHb3zTU1IlK1n0
-	AbVpoXQWPPHZo8ROsx5+qJXc514IcYfzdo+jqHKnljoq5bjjdFEH/77m1uQ0uETU
-	7hXSzvmCZtDc8BeKPPqnKgwOEIlkXeQwoXm+CQvjTl3ZiQ0ZsD0njLGywyk3mtGo
-	QPz6jbGyFRxUwzg7os7xeJWhM=
-Received: from SYPC (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wDXtCFzFStr1WKEQg--.40947S2;
-	Wed, 23 Dec 2026 08:27:32 +0800 (CST)
-From: Yang Siyuan <hsyysy@163.com>
-To: Maxime Ripard <mripard@kernel.org>,
-	Paul Kocialkowski <paulk@sys-base.io>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	linux-media@vger.kernel.org,
-	linux-staging@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] media: cedrus: align linear YUV output stride to 64 bytes
-Date: Wed, 23 Dec 2026 08:27:24 +0800
-Message-ID: <20261223002724.1901229-1-hsyysy@163.com>
-X-Mailer: git-send-email 2.56.1
+	id 1xgAJA-0000000BriT-12OI;
+	Wed, 23 Dec 2026 00:34:20 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E29FE41B42;
+	Wed, 23 Dec 2026 00:34:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797986059;
+	b=hiB2xxdsIcaoRflLBJZQWM4XFCkQ/HmLakPh7t7dGTDvRkgCeKtpWc6Zn20GB282ugc5
+	 G89UNYE5usOCRuOOzPGVaqBtLdHjZKsYIXrT0GoSO+nbmZsGjNP1j+PZtUxqfE6jZtCOI
+	 fn1iibOXNMNHJ5mNSnEYhYQWyWkfdakgqWSiHWH9Ov1LNwCiziSVM6t80XbX2Ngx3syMP
+	 vXRagPRqBTqQV6VZ0PC91xZhJEqJtCYmozq3PlAAH9Cq6G92C1SIfdkUDlgC3RBoUYK0Y
+	 fiPuX0iBM97D5TSmO54tjD35eIXfmVlriF12MWqTfuZz7UVdBl7BfGZj4EMbti+kWSA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797986059;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=2w7QWnn9/fbbPMA4f6mLpPI+ueg1RfGPomJ8SyGvsPU=;
+	b=3LKX3N/MmiDTWD//ZJ/ENrnO2VJNzckOUAJwuIWD6wQvhMxv/7RnSzd0q/WUQWKbyP1T
+	 mvT4znCB08DLZEFkNDnIBgJ2i/eqMQHSiwraMc7QaSE+5qelYKQClf3qgfr/B0R0X9OOi
+	 LpW6PdSvj5kT/WA8riieUAeUk1qkefxxU6yMM5nedqL8PyIVVzNWoiK0y5twOdz4pENl0
+	 43eJU9j3wQ8a9aOhJgu1vRIac1HadeM4xZJXoAr7fnr+4sMlB+ZNnb1hQpXppp3nioaH2
+	 z8KBLb02GrJTUy3HQltJYVkDIYuwUgTqkY3ylNB8UPAuM2U2d9keCZeRAg1VH5jIysQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 039201F000D9;
+	Wed, 23 Dec 2026 00:34:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797986059;
+	bh=2w7QWnn9/fbbPMA4f6mLpPI+ueg1RfGPomJ8SyGvsPU=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Jve6j4n4DVKiw8yqoKkfXEF/pL6WwEU0kMn/GxceTq1ncKz1OzqX2pcbgHUkfbT9L
+	 SWNxo3aYgvO7rwXVKQa0xaminOXQnxGCAiOccjACrIP9uogt+YVS3CcxaKl8ZUiDI7
+	 91JRUqhJn7hxf7sIU5Z3TwyUZyR244JX3jCu+y6Qr9H/Rjs6dfRjFNB7nLNi0lelKZ
+	 toHcmIhFnSSZsBJ2GjHywhvULH+1CMxgMpUqeizn5CkfZsqOoFF3fEd1cIzjKlY1T1
+	 UXZU5ZXWkUydnXnU9RXNrnUuhw803o1w0JMW7HMe+MOC+a6cGUjdwmpNwTb2RuLF0d
+	 JMSrIyZ8YSdqw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 20FBD56C8F;
+	Wed, 23 Dec 2026 00:34:18 +0000 (UTC)
+From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 00:34:16 +0000
+Subject: [PATCH net v3 7/8] net: ethernet: mtk_eth_soc: keep XDP programs
+ per MAC
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wDXtCFzFStr1WKEQg--.40947S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxuryDWry3Wr1xCFWxuryUKFg_yoW5Cr1rpr
-	4jka1qya9rJa1rK3y7JF18XFy5W34kXFyF93s3A3W7uFyrJF97Xryfta4UArs8u393u342
-	yF15Gw1xCw1vyFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07U6GQgUUUUU=
-X-CM-SenderInfo: 5kv152r16rljoofrz/xtbC7hQIPGsrFXR7GAAA3M
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_162749_824389_105AD0C0 
-X-CRM114-Status: GOOD (  10.52  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-mtk-eth-resource-fixes-v3-7-1d01af3e6104@gmail.com>
+References: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Russell King <linux@armlinux.org.uk>, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, Sean Wang <sean.wang@mediatek.com>
+Cc: Frank Wunderlich <frank-w@public-files.de>, 
+ =?utf-8?q?Ar=C4=B1n=C3=A7_=C3=9CNAL?= <arinc.unal@arinc9.com>, 
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ John Crispin <john@phrozen.org>, Michael Lee <igvtee@gmail.com>, 
+ Stefan Roese <sr@denx.de>, bpf@vger.kernel.org, 
+ Piotr Kubik <piotr@kubik.pl>, Gleb Pesin <dormancygrace@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797986055; l=4007;
+ i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
+ bh=PB8B2wKYYa6wyrfomE8tI1s5MpV7v9SSXlvS9qwM+SI=;
+ b=1oYAjlYO4Eql3kKuyHL1kn523zGLwQmU+WkofEEmO3a9MLBSXRYm2KizJcqqWuy51XXLG//nE
+ rVMtSIvlaTfDghd95/bM5GlBdUJLVLHfMyuL6nyv6n5e+zY0+dCztUW
+X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
+ pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
+X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
+ auth_id=1799
+X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,90 +121,126 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On H616, a 720-pixel-wide H.264 stream decodes I-frames correctly but
-P/B frames are corrupted with the current 16-byte aligned stride, while
-widths that are already 32-byte aligned (704, 736, 768) work.
+From: Gleb Pesin <dormancygrace@gmail.com>
 
-Align the linear NV12/NV21/YUV420/YVU420 stride to 64 bytes in
-cedrus_prepare_format().  cedrus_dst_format_set() now uses the
-negotiated bytesperline for the chroma plane size and stride registers,
-so the hardware configuration always matches the buffer layout.
+Native XDP is attached to each net_device, but mtk_eth_soc
+stores one program pointer on the shared frame engine.
+Attaching to one MAC changes what runs on the other. The
+netdev core tracks a separate program and BPF link for each
+device, so the pointer also needs per-MAC ownership.
 
-Tested on RG35XX-SP (H616): 720x480, 720x540 and 720x544 H.264 P/B now
-match software decode 60/60; 640x480, 704x480, 736x480, 768x480 and
-1280x720 are unchanged.
+Move the RCU program pointer into struct mtk_mac and use the
+RX source MAC to select it. NETSYS v1 has no page pool and
+cannot attach native XDP; remove the unrelated program
+check from its DSA setup.
 
-AI assistance: the code change and commit message were drafted with
-the help of an AI coding assistant (Claude), then reviewed and edited
-by the submitter.
+An AI code review agent flagged the XDP reopen path. OpenAI
+Codex (GPT-6) found this shared-program error while testing
+the fix. In QEMU, real BPF links on two synthetic MACs showed
+the same program ID on both with the old driver. With the
+change, replacing and detaching one program left the other
+port's ID unchanged. The test used fake hardware, and kernel
+selftests did not cover this driver. No NETSYS v2/v3 hardware
+was available.
 
-Signed-off-by: Yang Siyuan <hsyysy@163.com>
+Fixes: 7c26c20da5d4 ("net: ethernet: mtk_eth_soc: add basic XDP support")
+Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
 ---
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_hw.c b/drivers/staging/media/sunxi/cedrus/cedrus_hw.c
-index fd22115..f43dfb2 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_hw.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_hw.c
-@@ -84,8 +84,8 @@ void cedrus_engine_disable(struct cedrus_dev *dev)
- void cedrus_dst_format_set(struct cedrus_dev *dev,
- 			   struct v4l2_pix_format *fmt)
- {
--	unsigned int width = fmt->width;
- 	unsigned int height = fmt->height;
-+	unsigned int stride = fmt->bytesperline;
- 	u32 chroma_size;
- 	u32 reg;
+ drivers/net/ethernet/mediatek/mtk_eth_soc.c | 10 +++++-----
+ drivers/net/ethernet/mediatek/mtk_eth_soc.h |  4 ++--
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+index f8d36e0271d3..503651209071 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+@@ -2164,7 +2164,7 @@ static u32 mtk_xdp_run(struct mtk_eth *eth, struct mtk_rx_ring *ring,
  
-@@ -94,7 +94,7 @@ void cedrus_dst_format_set(struct cedrus_dev *dev,
- 	case V4L2_PIX_FMT_NV21:
- 	case V4L2_PIX_FMT_YUV420:
- 	case V4L2_PIX_FMT_YVU420:
--		chroma_size = ALIGN(width, 16) * ALIGN(height, 16) / 2;
-+		chroma_size = stride * ALIGN(height, 16) / 2;
+ 	rcu_read_lock();
  
- 		switch (fmt->pixelformat) {
- 		case V4L2_PIX_FMT_NV12:
-@@ -116,8 +116,8 @@ void cedrus_dst_format_set(struct cedrus_dev *dev,
- 		reg = chroma_size / 2;
- 		cedrus_write(dev, VE_PRIMARY_CHROMA_BUF_LEN, reg);
+-	prog = rcu_dereference(eth->prog);
++	prog = rcu_dereference(mac->prog);
+ 	if (!prog)
+ 		goto out;
  
--		reg = VE_PRIMARY_FB_LINE_STRIDE_LUMA(ALIGN(width, 16)) |
--		      VE_PRIMARY_FB_LINE_STRIDE_CHROMA(ALIGN(width, 16) / 2);
-+		reg = VE_PRIMARY_FB_LINE_STRIDE_LUMA(stride) |
-+		      VE_PRIMARY_FB_LINE_STRIDE_CHROMA(stride / 2);
- 		cedrus_write(dev, VE_PRIMARY_FB_LINE_STRIDE, reg);
+@@ -3656,7 +3656,7 @@ static int mtk_open(struct net_device *dev)
+ 	ppe_num = eth->soc->ppe_num;
  
- 		break;
-diff --git a/drivers/staging/media/sunxi/cedrus/cedrus_video.c b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-index 2521315..e9db601 100644
---- a/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-+++ b/drivers/staging/media/sunxi/cedrus/cedrus_video.c
-@@ -148,8 +148,12 @@ void cedrus_prepare_format(struct v4l2_pix_format *pix_fmt)
- 	case V4L2_PIX_FMT_NV21:
- 	case V4L2_PIX_FMT_YUV420:
- 	case V4L2_PIX_FMT_YVU420:
--		/* 16-aligned stride. */
--		bytesperline = ALIGN(width, 16);
-+		/*
-+		 * Use a 64-byte aligned stride.  With the previous 16-byte
-+		 * alignment a 720-pixel-wide H.264 stream on H616 decodes
-+		 * I-frames but corrupts P/B frames.
-+		 */
-+		bytesperline = ALIGN(width, 64);
+ 	if (!mtk_is_netsys_v2_or_greater(eth) &&
+-	    mtk_uses_dsa(dev) && !eth->prog) {
++	    mtk_uses_dsa(dev)) {
+ 		err = mtk_dsa_metadata_init(eth);
+ 		if (err)
+ 			return err;
+@@ -3725,7 +3725,7 @@ static int mtk_open(struct net_device *dev)
+ 	if (mtk_is_netsys_v2_or_greater(eth))
+ 		return 0;
  
- 		/* 16-aligned height. */
- 		height = ALIGN(height, 16);
+-	if (!mtk_uses_dsa(dev) || eth->prog) {
++	if (!mtk_uses_dsa(dev)) {
+ 		/* Hardware DSA untagging and VLAN RX offloading need to be
+ 		 * disabled if at least one MAC does not use DSA.
+ 		 */
+@@ -3826,7 +3826,7 @@ static int mtk_xdp_setup(struct net_device *dev, struct bpf_prog *prog,
+ 		return -EOPNOTSUPP;
+ 	}
+ 
+-	old_prog = rcu_replace_pointer(eth->prog, prog, lockdep_rtnl_is_held());
++	old_prog = rcu_replace_pointer(mac->prog, prog, lockdep_rtnl_is_held());
+ 	if (old_prog)
+ 		bpf_prog_put(old_prog);
+ 
+@@ -4384,7 +4384,7 @@ static int mtk_change_mtu(struct net_device *dev, int new_mtu)
+ 	struct mtk_eth *eth = mac->hw;
+ 	int max_mtu, i;
+ 
+-	if (rcu_access_pointer(eth->prog) &&
++	if (rcu_access_pointer(mac->prog) &&
+ 	    length > MTK_PP_MAX_BUF_SIZE) {
+ 		netdev_err(dev, "Invalid MTU for XDP mode\n");
+ 		return -EINVAL;
+diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.h b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+index 2778bceeb577..db6fb55bf8cc 100644
+--- a/drivers/net/ethernet/mediatek/mtk_eth_soc.h
++++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.h
+@@ -1347,8 +1347,6 @@ struct mtk_eth {
+ 	struct mtk_ppe			*ppe[3];
+ 	struct rhashtable		flow_table;
+ 
+-	struct bpf_prog			__rcu *prog;
+-
+ 	struct {
+ 		struct delayed_work monitor_work;
+ 		u32 wdidx;
+@@ -1365,6 +1363,7 @@ struct mtk_eth {
+  * @dma_user:		This MAC holds a reference to the shared DMA engine
+  * @of_node:		Our devicetree node
+  * @hw:			Backpointer to our main datastruture
++ * @prog:		XDP program attached to this MAC
+  * @hw_stats:		Packet statistics counter
+  */
+ struct mtk_mac {
+@@ -1374,6 +1373,7 @@ struct mtk_mac {
+ 	bool				dma_user;
+ 	int				speed;
+ 	struct device_node		*of_node;
++	struct bpf_prog			__rcu *prog;
+ 	struct phylink			*phylink;
+ 	struct phylink_config		phylink_config;
+ 	struct mtk_eth			*hw;
 
 -- 
-2.56.1
+2.53.0
+
 
 
