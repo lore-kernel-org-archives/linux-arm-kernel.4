@@ -2,104 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87A5A606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95CCD606A33E
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:40:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PpwvAcG1;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pAocCEsE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hU5SBa/5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=fmMoiz5d;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=vfXQSQKg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pQoEqyyy8IyJ68566Nt0iLaJgxYvwnZCyXdNWZV0E30=; b=PpwvAcG1mo4Dcs
-	Fp4xtHDrUbkVTRAkxhYxtqhRtrZFPW0+jdra46dpCYi9DU+1eGXOyvTPH+UOFsAAOYKayAdhQ8j08
-	kc7eaLGeMjAKKH/ZQ10YuUiYjbHbnXiK8Hs78T6d2Up8G31lPCN3rwcx/HcFJawK+v+ymTT+GqU7E
-	oqvolkJbeh4p4RSMdsL1wgbOb69rZmcsTFAt0GRX6WklGPTgZMWmGhI/rUtkPd/6ZT3jZpXUAiE+2
-	MBiuY4cb0/+mi5F6rJz4NSGSvklCo82lJmxpy6GvjxxPdwXJgsEs8cJobSYyF30mKoe2c6ZQ5Nos0
-	h302ISM1TP4QNQhyJ6Hg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=elq5nU/QiQmVz+dOuKhTLRuSiSWJrwKR0WY9mSLXr78=; b=hU5SBa/53SQcaEDHOw78tH0bnO
+	xHUim5peBkNmeCqJjHD6/hyzAtdzwZyYb4EOC/5ssSxZu4NGXVagpazkkqg2OeKZUeGQMCYHdHyYU
+	D0KMA6YwKseCy1zQncVC7Z73I5808Mvl771UhL6bQpq4cyxdEqSv3ulUHSAS4m7wNghC7kC/u9FIm
+	W41yebVRZ2Fc5KI+M+0TjJciY8hRbVPPFvkvHzCFHOyGr2o6d0gIVqj+CQrEsh2LDXvmAJ+Vtk0oo
+	4PC4XOLOgcD49oG6wermVnSQEnnFBnH5r0qN1dyrXqSRbTcLa8tg1ORujYTkFjmXJp0wUG4c7dGCA
+	6Sfbx3dw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDCq-0000000CAel-25rm;
-	Wed, 23 Dec 2026 03:40:00 +0000
-Received: from mail-ot1-x330.google.com ([2607:f8b0:4864:20::330])
+	id 1xgDCt-0000000CAnX-3tQC;
+	Wed, 23 Dec 2026 03:40:03 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD5T-0000000C6K9-3q78
+	id 1xgD5j-0000000C6Rz-0kLp
+	for linux-arm-kernel@bombadil.infradead.org;
+	Wed, 23 Dec 2026 03:32:39 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Type:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=elq5nU/QiQmVz+dOuKhTLRuSiSWJrwKR0WY9mSLXr78=; b=fmMoiz5duNHiDST3peCtyvB20I
+	4uCkX56VhWa63agpw6zyTHHNJo3/NY7kXEeT6DdpmdhRMy1KWB5hG8mhUYHjJn5x+0TqevR8hlhNk
+	aEBb6N2H30PMJOzAjiYiJvax9YTozDldmAMCl+VM6NZHhvlHgpWBsaG406GLojBYIRru9Nbx4Q2hF
+	TuUfgCsTxW5vX8HLS2uQCl+Gng8jucaw69iFjPNH8gF3NDNJRRuFQX+rJa2tv1wAPCTTitKJFMD0/
+	FSrqJankw5/alNHrDjOq+pb19toBWIaQnHaofORP+MaePJlx1Voq9Bk/hAMVtlulVzU/HQXKwzoFX
+	vhVolM3Q==;
+Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgD5e-000000073Ex-2Hjx
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:32:26 +0000
-Received: by mail-ot1-x330.google.com with SMTP id 46e09a7af769-866668b9765so680607a34.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:32:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996743; x=1798601543; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pQoEqyyy8IyJ68566Nt0iLaJgxYvwnZCyXdNWZV0E30=;
-        b=pAocCEsEHh+kkQjC5VWXsvmPp/bXJ6D/LvrxrSeQJIEg5AIyTAxA68JEic974++NCY
-         praDjMoDlidH8tdI4rjjkQ3D5kCiMlFxsg6jRZjpxR+al9NmeXzsUcVo6Zyr3BPnzojB
-         e+DNzu+z8hc3DtzqjUckAF9Kv6FEOPOrXaAf9bTXAqCxXu7XgZrD4GK6ogvpTgziGh1v
-         tymjf8I+pHHuY1g+doDP8rXMLqE4rWCnFd+Bxf1/CJyuE/cBe4eMv+UOw5vNpxbPDdAc
-         wD1GQGdVJzQf6f+/0XKrxfK8nsV+cYz6vghQFtkzHCw/LHSIaoC9qPI1IvL6rA06yr32
-         DnNQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996743; x=1798601543;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pQoEqyyy8IyJ68566Nt0iLaJgxYvwnZCyXdNWZV0E30=;
-        b=L0VXOnvrlqpzkd9Q9L0P2EWsQ+9U0q0chpWu7/kQ3ku7qzJvGibqv38z33NbuAz+cn
-         z4LI4KLEaroEEgfjv81nOYSn+eQXTdDy6ib4kkSHuQ6NS5GvkdJmNKDx9desPi358X+N
-         RX2pHw0LW06lg5uFUwSM0GCKbCwI7ogrk3ZkCTJ6AMDNv2qxilwTijpCGYgE0r37k5So
-         K7Ob/EjIBRBN7E8pQbMuYhEBI81YioX9PsqWRVjOx0Rc3PZy2Qz7bKKEhXwyjPPVlf8k
-         kzO2oSw5F4I5PShVeDgPYUcVAk87l1DG67QkDV9TPEXB29ov04oDJqam7nDlSTRNWZWq
-         5qYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFrl1MIr1xg3VSFO3UBhgErs9Z6z22QBFgzGaW4+0/XosObrvPWHfPii3uDW8akAqGlypWGJh1sT6h2jhz0ZE2i@lists.infradead.org
-X-Gm-Message-State: AB4q+uGcejpDYs7fiqRYJnekjFJzAOwkuKvabn7e+1mKQf6LdOGjx6ER
-	R0OIgtZYdN0+j+fLB15feuKw7SK7CFGnKH8jN/edXeDNPUSJenagLKmZX/+Bn5/DudA=
-X-Gm-Gg: AZFdTZfcsHhUnUutILyCJUDhZbbZ3YyaqM6DDN2YdlCmgkJt0LGCX3UvwKF02+kRAGE
-	KR2dWMnmTfPaH0JXu2rPdrChKWUuSdE34/XW2TcW9Sipb1vXgcmV1qtl9VN/SAyBnjWmRwx/Mpc
-	G2CkMazCJFqGL/U6akOrlqwzy5XQPD5Edq5VQ3AzCv96bO96r0QeyEmnjHU9u9gKNpPzd6tDnHH
-	9LjZ4d8EXicaPObW81xg0opfMikuU6Kvs1LHz0FS/2w9RYfKFH5a1bIZpzoalNjRmieZcmTgj4Q
-	WMP00NIveV3TTyu5sqqI/ionqOqbHoHBPn8eZqM6SZBCp8ompYb++RV/MFMTiTxoByuHoN5I28D
-	NoN5kCsy3ypfKU6k6RlpOtTc6MasX+yU+pIgoGhcsVYF8+FbgeX/Z/L9jLH2lNB6urrnyB9kxea
-	LtHvVgDkQDKupEGvqirq/ITIyR2auBNDp2UAI+acwqjnKx83lrNnbp36fEKydw2tSBepnB0Ybe3
-	M0Pn7fxbhLKHQ63EX+XKSSCJ3kQnlXGDzir7pXkYDqvcnljNeXj2AGTWKqDwfKucR/W0wK7+sw4
-	RhVDtn2/wznCJt4DyXaLXPSOzy9zRYl45a+h9GDhTgbui7R+bTC/i7xwMTLgzcSReh22wgXEkIM
-	IYdXtRzApVWplf7usKyyeF4+An8Q+q+VtAmB7m7ow0rXHuHyrlVTAopQ3ZmWfoPs5s10zmU90F4
-	w1OXQ225Z6RLjOk3yIVlYiZjUIQRgIBc0Pwhnl4S3ceBCQyZtTv9N86fqSoQAVdH//LEPtHmJ7b
-	Yc=
-X-Received: by 2002:a05:6830:a14a:10b0:866:8a69:a73c with SMTP id 46e09a7af769-8668a69aa52mr1992469a34.31.1797996742785;
-        Tue, 22 Dec 2026 19:32:22 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:22 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:31:54 -0700
-Subject: [PATCH v19 12/26] serial: 8250: separate explicit receiver stops
- from temporary RX masking
+	Wed, 23 Dec 2026 03:32:37 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=elq5nU/QiQmVz+dOuKhTLRuSiSWJrwKR0WY9mSLXr78=;
+	b=vfXQSQKg2E2+Ghcryh5rs+/v9RhPJRtZigi9opq1FwVsc1pLcstapXcoFhgk/2eapii4XtJk8
+	8iFteXFcDp8IDASkE+1VUGItlsWwJHuoyIfMxtCtb10aDt9DCjxY8paeLLOQe0f6UFaE6FeiviS
+	9hOcMmqYJQ6FXmpT0XAAFPY=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZk3bvwznTV6;
+	Wed, 23 Dec 2026 11:30:54 +0800 (CST)
+Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
+	by mail.maildlp.com (Postfix) with ESMTPS id 52A6C4057C;
+	Wed, 23 Dec 2026 11:32:30 +0800 (CST)
+Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
+ whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:28 +0800
+From: Kunkun Jiang <jiangkunkun@huawei.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
+ Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
+	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+	<yuzenghui@huawei.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Will Deacon <will@kernel.org>
+CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<kvm@vger.kernel.org>, <xiexiaodong16@huawei.com>, <chenlijun42@huawei.com>,
+	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
+	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
+	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
+Subject: [RFC PATCH 67/86] KVM: arm64: pvm: Enable PVM on compatible EL1 hosts
+Date: Wed, 23 Dec 2026 11:29:15 +0800
+Message-ID: <20261223032939.2588-68-jiangkunkun@huawei.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
+References: <20261223032939.2588-1-jiangkunkun@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-12-40097e38d7bc@gmail.com>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- Ray Jui <ray.jui@broadcom.com>, Scott Branden <scott.branden@broadcom.com>, 
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193224_036803_CEDE8D8E 
-X-CRM114-Status: GOOD (  23.90  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261223_033235_110419_DD590D7E 
+X-CRM114-Status: GOOD (  34.65  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,411 +99,505 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Half-duplex RS-485 transmission, software throttling and overrun
-backoff all mask RX interrupts temporarily, whereas stop_rx() and
-shutdown stop the receiver explicitly. Conflating these lets RS-485
-turnaround or overrun backoff re-enable RX on a stopped or throttled
-port, and dropping the TX runtime PM reference before the RS-485 stop
-timer fires can suspend the UART before turnaround completes.
+Without EL2, KVM would ignore kvm-arm.mode=pvm and fail to initialize.
+Handle the request before the EL2 checks, rejecting it unless the kernel
+was built with the PVM layout. If EL2 is available, run ordinary KVM.
 
-Track explicit stops in rx_stopped and temporary masks in rx_throttled
-and serial8250_rx_backoff(), draining overrun backoff work on shutdown
-and backing off retries on transient runtime PM errors. Keep the TX
-runtime PM reference held through the RS-485 post-send stop timer and
-update 8250_bcm2835aux, 8250_fsl and 8250_mxpcie to preserve explicit
-RX stops across temporary masking.
+CPU capabilities are enabled before KVM initializes the PVM static
+key. Check the boot mode when selecting the Spectre-v2 vector slot on
+CPUs that need the firmware workaround.
 
-Fixes: 6d7f677a2afa ("serial: 8250: Rate limit serial port rx interrupts during input overruns")
-Cc: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
-Cc: Ray Jui <ray.jui@broadcom.com>
-Cc: Scott Branden <scott.branden@broadcom.com>
-Cc: linux-rpi-kernel@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+The shadow TTBR1 root includes host mappings. Require hierarchical
+permissions to prevent guest access to these mappings. Require
+FEAT_E0PD to prevent guest EL0 from accessing the guest kernel address
+space. This does not provide full privilege isolation within a guest.
+
+Indirect permissions and permission overlays disable hierarchical
+permissions (Arm ARM, R_JHSVW and R_BVXDG). PVM uses direct permissions
+and leaves TCR2_EL1 unchanged. Trapping POR_EL0 alone would still let
+the host's overlays restrict guest accesses. Reject hosts implementing
+FEAT_S1PIE or FEAT_S1POE even when these features are disabled.
+
+Enable the static key after the host checks and software timer
+initialization. Use VM_PVM for new VMs. Guest entry does not
+require a physically contiguous struct kvm, so allow kvzalloc() to
+fall back to vmalloc().
+
+An outer hypervisor may report no 4 KiB stage-2 support. PVM uses 4
+KiB stage-1 mappings, so skip the stage-2 granule check and VMID
+allocation but retain the IPA limit calculation.
+
+Document how to configure an EL1 host and boot an L2 guest.
+
+Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- drivers/tty/serial/8250/8250.h            | 27 ++++++++++++++++++++
- drivers/tty/serial/8250/8250_bcm2835aux.c |  6 +++--
- drivers/tty/serial/8250/8250_core.c       | 42 +++++++++++++++++++++++--------
- drivers/tty/serial/8250/8250_fsl.c        |  2 +-
- drivers/tty/serial/8250/8250_mxpcie.c     |  6 +++--
- drivers/tty/serial/8250/8250_omap.c       |  7 +++---
- drivers/tty/serial/8250/8250_port.c       | 35 ++++++++++++++++++++------
- include/linux/serial_8250.h               |  3 +++
- 8 files changed, 102 insertions(+), 26 deletions(-)
+ .../admin-guide/kernel-parameters.txt         |  9 ++
+ Documentation/virt/kvm/arm/index.rst          |  1 +
+ Documentation/virt/kvm/arm/pvm.rst            | 59 ++++++++++++
+ arch/arm64/include/asm/kvm_host.h             |  1 +
+ arch/arm64/include/asm/kvm_pvm.h              |  4 +
+ arch/arm64/kernel/proton-pack.c               |  7 +-
+ arch/arm64/kvm/Kconfig                        | 14 ++-
+ arch/arm64/kvm/arm.c                          | 55 +++++++++---
+ arch/arm64/kvm/pvm/pvm.c                      | 90 +++++++++++++++++++
+ arch/arm64/kvm/reset.c                        |  5 ++
+ 10 files changed, 224 insertions(+), 21 deletions(-)
+ create mode 100644 Documentation/virt/kvm/arm/pvm.rst
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index cbd793e4c41b..b24da2dae5b6 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -215,6 +215,33 @@ void serial8250_console_tty_busy(struct uart_8250_port *up, bool busy);
- DEFINE_GUARD(serial8250_rpm, struct uart_8250_port *,
- 	     serial8250_rpm_get(_T), serial8250_rpm_put(_T));
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 176648941aec..0ac0b4685118 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -3274,6 +3274,15 @@ Kernel parameters
+ 				virtualization. Requires at least ARMv8.4
+ 				hardware (with FEAT_NV2).
  
-+/* Throttle, overrun backoff and half duplex only mask RX temporarily. */
-+static inline bool serial8250_rx_backoff(struct uart_8250_port *up)
-+{
-+	return up->overrun_backoff_time_ms && delayed_work_pending(&up->overrun_backoff);
-+}
++			pvm: software hypervisor mode that does not rely on EL2.
++			     Requires CONFIG_KVM_PVM on a 4 KiB, VA48 EL1 host.
++			     Supported Linux guests use 4 KiB pages and a
++			     39-bit TTBR1 region. A 48-bit TTBR0 identity map
++			     can be used for early boot within the low 47 bits
++			     covered by the user shadow tables.
++			     If the host enables TCR_EL1.TBI1, the guest must
++			     also enable TBI1 when it enables its MMU.
 +
-+static inline bool serial8250_rx_masked(struct uart_8250_port *up)
-+{
-+	return up->rx_stopped || up->rx_throttled || serial8250_rx_backoff(up);
-+}
+ 			Defaults to VHE/nVHE based on hardware support. Setting
+ 			mode to "protected" will disable kexec and hibernation
+ 			for the host. To force nVHE on VHE hardware, add
+diff --git a/Documentation/virt/kvm/arm/index.rst b/Documentation/virt/kvm/arm/index.rst
+index 0856b4942e05..43c6fe971608 100644
+--- a/Documentation/virt/kvm/arm/index.rst
++++ b/Documentation/virt/kvm/arm/index.rst
+@@ -11,6 +11,7 @@ ARM
+    hyp-abi
+    hypercalls
+    pkvm
++   pvm
+    pvtime
+    ptp_kvm
+    vcpu-features
+diff --git a/Documentation/virt/kvm/arm/pvm.rst b/Documentation/virt/kvm/arm/pvm.rst
+new file mode 100644
+index 000000000000..806c94281521
+--- /dev/null
++++ b/Documentation/virt/kvm/arm/pvm.rst
+@@ -0,0 +1,59 @@
++.. SPDX-License-Identifier: GPL-2.0
 +
-+static inline bool serial8250_rx_blocked(struct uart_8250_port *up)
-+{
-+	return serial8250_rx_masked(up) ||
-+	       (up->dma && up->dma->shutting_down) ||
-+	       (up->em485 && !up->em485->tx_stopped &&
-+		!(up->port.rs485.flags & SER_RS485_RX_DURING_TX));
-+}
++==================================
++Running an arm64 guest without EL2
++==================================
 +
-+static inline void serial8250_mask_rx(struct uart_8250_port *up)
-+{
-+	lockdep_assert_held_once(&up->port.lock);
++PVM lets KVM run an AArch64 guest when the host kernel runs at EL1
++and has no usable EL2. For example, an outer hypervisor can run a Linux
++VM without exposing virtual EL2. That VM can then use PVM to run a
++second Linux guest. This mode is distinct from protected KVM (pKVM).
 +
-+	up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
-+	serial_out(up, UART_IER, up->ier);
-+}
++Execution model
++===============
 +
- static inline u32 serial_dl_read(struct uart_8250_port *up)
++Both the guest kernel and guest userspace execute at physical EL0.
++KVM tracks the guest exception level in software. It handles privileged
++instructions and exceptions at EL1 and projects the guest state back
++onto EL0 on return. The guest uses a software GICv3 CPU interface and
++one timer per vCPU.
++
++KVM walks guest page tables in software and installs 4 KiB stage-1
++shadow mappings. The shadow tables combine permissions needed by guest
++EL0 and EL1. A guest kernel cannot rely on the usual hardware privilege
++boundary between itself and its userspace. Use this mode only with
++workloads that can tolerate this limitation.
++
++Host and guest requirements
++===========================
++
++Build the host with CONFIG_KVM_PVM, 4 KiB pages and 48-bit virtual
++addresses. Boot it with kvm-arm.mode=pvm. If EL2 is available, KVM
++uses its ordinary hardware backend instead. The virtual address
++reservation described in Documentation/arch/arm64/memory.rst applies
++even when the boot parameter is absent.
++
++The host needs FEAT_E0PD and hierarchical permissions for TTBR1.
++PVM does not support hosts with FEAT_S1PIE or FEAT_S1POE.
++Hardware stage-2 translation is not required.
++
++Use a little-endian AArch64 Linux guest with 4 KiB pages, a 39-bit
++kernel virtual address space and the EL1h kernel stack. If the host
++enables TCR_EL1.TBI1, the guest must enable it when turning on its MMU.
++The guest need not use the same kernel configuration as the host.
++
++Userspace considerations
++========================
++
++* Create an in-kernel GICv3 before running the vCPUs. Probe the virtual
++  timer IRQ attribute and save only the virtual timer state as described
++  in Documentation/virt/kvm/devices/vcpu.rst.
++* For a 48-bit IPA space, keep memory slots below the reserved upper
++  512 GiB. PVM does not support guest_memfd. Pause all
++  guest memory writers for dirty bitmap snapshots. See
++  Documentation/virt/kvm/api.rst for the address and logging constraints.
++* When a data abort lacks a valid syndrome, KVM can recover the transfer
++  for single integer LDR and STR instructions with an unsigned immediate
++  or an X-register offset. Other forms can require userspace emulation.
++  Enable KVM_CAP_ARM_NISV_TO_USER to receive KVM_EXIT_ARM_NISV for these
++  accesses. Otherwise KVM_RUN can return -ENOSYS.
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index b90c4717d846..a2a0906f8caf 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -120,6 +120,7 @@ enum kvm_mode {
+ 	KVM_MODE_DEFAULT,
+ 	KVM_MODE_PROTECTED,
+ 	KVM_MODE_NV,
++	KVM_MODE_PVM,
+ 	KVM_MODE_NONE,
+ };
+ #ifdef CONFIG_KVM
+diff --git a/arch/arm64/include/asm/kvm_pvm.h b/arch/arm64/include/asm/kvm_pvm.h
+index ab1c45603bed..04ffa6bf1b39 100644
+--- a/arch/arm64/include/asm/kvm_pvm.h
++++ b/arch/arm64/include/asm/kvm_pvm.h
+@@ -16,6 +16,8 @@ u64 kvm_rv_timer_get_reg(struct kvm_vcpu *vcpu, u64 regid);
+ bool kvm_pvm_vgic_cpuif_access(struct kvm_vcpu *vcpu, u32 sysreg,
+ 			       bool is_write, u64 *val);
+ 
++void __init kvm_arm_init_pvm(void);
++
+ #define PVM_SHADOW_S1_VA_BITS 48
+ #define PVM_GUEST_S1_MAX_VA_BITS 48
+ #define PVM_SHADOW_S1_USER_MAX_VA_BITS 47
+@@ -27,6 +29,8 @@ bool kvm_pvm_vgic_cpuif_access(struct kvm_vcpu *vcpu, u32 sysreg,
+ #define PVM_SHADOW_S1_KERNEL_BASE \
+ 	(BIT_ULL(PVM_SHADOW_S1_VA_BITS) - BIT_ULL(PVM_GKERNEL_VA_BITS))
+ 
++void kvm_arm_destroy_pvm(void);
++
+ bool kvm_pvm_vgic_vcpu_pending_irq(struct kvm_vcpu *vcpu);
+ void kvm_pvm_vgic_flush_hwstate(struct kvm_vcpu *vcpu);
+ 
+diff --git a/arch/arm64/kernel/proton-pack.c b/arch/arm64/kernel/proton-pack.c
+index 3bcf86154d95..ef2231f4eb4e 100644
+--- a/arch/arm64/kernel/proton-pack.c
++++ b/arch/arm64/kernel/proton-pack.c
+@@ -28,6 +28,7 @@
+ 
+ #include <asm/debug-monitors.h>
+ #include <asm/insn.h>
++#include <asm/kvm_host.h>
+ #include <asm/spectre.h>
+ #include <asm/traps.h>
+ #include <asm/vectors.h>
+@@ -220,10 +221,10 @@ static void install_bp_hardening_cb(bp_hardening_cb_t fn)
+ 	__this_cpu_write(bp_hardening_data.fn, fn);
+ 
+ 	/*
+-	 * Vinz Clortho takes the hyp_vecs start/end "keys" at
+-	 * the door when we're a guest. Skip the hyp-vectors work.
++	 * CPU capabilities are enabled before KVM initializes the PVM
++	 * static key. Use the boot mode to select the EL1 vector slot.
+ 	 */
+-	if (!is_hyp_mode_available())
++	if (!is_hyp_mode_available() && kvm_get_mode() != KVM_MODE_PVM)
+ 		return;
+ 
+ 	__this_cpu_write(bp_hardening_data.slot, HYP_VECTOR_SPECTRE_DIRECT);
+diff --git a/arch/arm64/kvm/Kconfig b/arch/arm64/kvm/Kconfig
+index 03f671b9e6d1..499995029f20 100644
+--- a/arch/arm64/kvm/Kconfig
++++ b/arch/arm64/kvm/Kconfig
+@@ -45,11 +45,17 @@ config KVM_PVM
+ 	bool "Software virtualization without EL2"
+ 	depends on ARM64_4K_PAGES && ARM64_VA_BITS_48
+ 	help
+-	  Allow KVM to run guests on an EL1 host without usable EL2.
+-	  Reserve the highest 512 GiB of kernel virtual address space for
+-	  guest kernel mappings.
++	  Allow KVM to run guests on an EL1 host without usable EL2. PVM
++	  executes guests at physical EL0 and uses shadow stage-1 page
++	  tables, a software GICv3 CPU interface and software timers.
+ 
+-	  Say N if unsure.
++	  This reserves the highest 512 GiB of kernel virtual address space
++	  for guest kernel mappings and moves vmemmap, PCI I/O and fixmap
++	  below that window. Enable the mode with kvm-arm.mode=pvm. Hosts
++	  also need FEAT_E0PD.
++
++	  PVM does not provide complete privilege isolation between the
++	  userspace and kernel of one guest. Say N if unsure.
+ 
+ config PTDUMP_STAGE2_DEBUGFS
+ 	bool "Present the stage-2 pagetables to debugfs"
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 4a99546f5dcb..a33218d29e08 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -44,6 +44,7 @@
+ #include <asm/kvm_ptrauth.h>
+ #include <asm/sections.h>
+ #include <asm/stacktrace/nvhe.h>
++#include <asm/kvm_pvm.h>
+ 
+ #include <kvm/arm_hypercalls.h>
+ #include <kvm/arm_pmu.h>
+@@ -243,6 +244,8 @@ static int kvm_init_vm_flavor(struct kvm *kvm, unsigned long type)
+ 			kvm->arch.vm_flavor = VM_PKVM;
+ 	} else if (protected) {
+ 		return -EINVAL;
++	} else if (is_pvm_mode()) {
++		kvm->arch.vm_flavor = VM_PVM;
+ 	} else if (has_vhe()) {
+ 		kvm->arch.vm_flavor = VM_VHE;
+ 	} else {
+@@ -577,7 +580,7 @@ struct kvm *kvm_arch_alloc_vm(void)
  {
- 	return up->dl_read(up);
-diff --git a/drivers/tty/serial/8250/8250_bcm2835aux.c b/drivers/tty/serial/8250/8250_bcm2835aux.c
-index 8624c46ade64..9bacbfcb2d55 100644
---- a/drivers/tty/serial/8250/8250_bcm2835aux.c
-+++ b/drivers/tty/serial/8250/8250_bcm2835aux.c
-@@ -91,6 +91,8 @@ static void bcm2835aux_enable_rx_irq(struct uart_port *port)
- {
- 	struct uart_8250_port *up = up_to_u8250p(port);
+ 	size_t sz = sizeof(struct kvm);
  
-+	if (serial8250_rx_blocked(up))
-+		return;
- 	up->ier |= UART_IER_RLSI | UART_IER_RDI;
- 	serial_out(up, UART_IER, up->ier);
- }
-@@ -113,7 +115,7 @@ static void bcm2835aux_set_autoflow(struct uart_port *port, tcflag_t cflag,
- 		/* Restore the throttle state lost in startup/resume/rs485 paths */
- 		if (bcm2835aux_tty_throttled(port)) {
- 			/* let the FIFO fill up and de-assert RTS in hardware */
--			port->ops->stop_rx(port);
-+			serial8250_mask_rx(up_to_u8250p(port));
- 			/* reclaim an RTS lowered by software flow control */
- 			if ((cflag & CBAUD) != B0)
- 				port->mctrl |= TIOCM_RTS;
-@@ -162,7 +164,7 @@ static void bcm2835aux_throttle(struct uart_port *port)
- {
- 	guard(uart_port_lock_irqsave)(port);
+-	if (!has_vhe())
++	if (!has_vhe() && !is_pvm_mode())
+ 		return kzalloc(sz, GFP_KERNEL_ACCOUNT);
  
--	port->ops->stop_rx(port);
-+	serial8250_mask_rx(up_to_u8250p(port));
- }
+ 	return kvzalloc(sz, GFP_KERNEL_ACCOUNT);
+@@ -3352,7 +3355,13 @@ static __init int kvm_arm_init(void)
+ 	int err;
+ 	bool in_hyp_mode;
  
- static void bcm2835aux_unthrottle(struct uart_port *port)
-diff --git a/drivers/tty/serial/8250/8250_core.c b/drivers/tty/serial/8250/8250_core.c
-index 38835378d525..e7e9a585dea6 100644
---- a/drivers/tty/serial/8250/8250_core.c
-+++ b/drivers/tty/serial/8250/8250_core.c
-@@ -849,9 +849,25 @@ static void serial_8250_overrun_backoff_work(struct work_struct *work)
- {
- 	struct uart_8250_port *up = container_of(to_delayed_work(work), struct uart_8250_port,
- 						 overrun_backoff);
-+	int err;
- 
-+	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(up->port.dev, pm);
- 	guard(uart_port_lock_irqsave)(&up->port);
-+	if ((up->port.flags & UPF_DEAD) || !up->port.state || serial8250_rx_blocked(up))
-+		return;
- 	up->ier |= UART_IER_RLSI | UART_IER_RDI;
-+	err = PM_RUNTIME_ACQUIRE_ERR(&pm);
-+	if (err == -EAGAIN || err == -EBUSY || err == -EACCES) {
-+		/* A failed parent resume can keep returning -EBUSY. */
-+		unsigned int delay = up->overrun_retry_ms ?: 100;
-+
-+		up->overrun_retry_ms = min(delay * 2, 10000U);
-+		mod_delayed_work(system_wq, &up->overrun_backoff, msecs_to_jiffies(delay));
-+		return;
+-	if (!is_hyp_mode_available()) {
++	if (kvm_get_mode() == KVM_MODE_PVM) {
++		kvm_arm_init_pvm();
++		if (is_hyp_mode_available())
++			kvm_mode = KVM_MODE_DEFAULT;
 +	}
-+	up->overrun_retry_ms = 0;
-+	if (err)
-+		return;
- 	serial_out(up, UART_IER, up->ier);
- }
- 
-@@ -862,6 +878,7 @@ static void serial8250_reset_slot(struct uart_8250_port *uart)
- 	uart->capabilities = 0;
- 	uart->bugs = 0;
- 	uart->overrun_backoff_time_ms = 0;
-+	uart->overrun_retry_ms = 0;
- 	uart->lsr_save_mask = LSR_SAVE_FLAGS;
- 	uart->port.membase = NULL;
- 	uart->port.mapbase = 0;
-@@ -875,6 +892,8 @@ static void serial8250_reset_slot(struct uart_8250_port *uart)
- 	uart->rpm_tx_active = 0;
- 	uart->console_suspending = false;
- 	uart->tx_shutdown = false;
-+	uart->rx_throttled = false;
-+	uart->rx_stopped = true;
- 	uart->port.console_pm_off = false;
- 	uart->port.serial_in = NULL;
- 	uart->port.serial_out = NULL;
-@@ -944,6 +963,8 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	uart->tx_shutdown	= false;
- 	uart->console_suspending = false;
- 	uart->port.throttle	= up->port.throttle;
-+	uart->rx_throttled	= false;
-+	uart->rx_stopped	= true;
- 	uart->port.unthrottle	= up->port.unthrottle;
- 	uart->port.rs485_config	= up->port.rs485_config;
- 	uart->port.rs485_supported = up->port.rs485_supported;
-@@ -1023,6 +1044,17 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	if (up->dl_write)
- 		uart->dl_write = up->dl_write;
- 
-+	/* Initialise interrupt backoff work if required */
-+	if (up->overrun_backoff_time_ms > 0) {
-+		uart->overrun_retry_ms = 0;
-+		uart->overrun_backoff_time_ms =
-+			up->overrun_backoff_time_ms;
-+		INIT_DELAYED_WORK(&uart->overrun_backoff,
-+				serial_8250_overrun_backoff_work);
-+	} else {
-+		uart->overrun_backoff_time_ms = 0;
-+	}
 +
- 	/* Check the type (again)! It might have changed by the port.type assignment above. */
- 	if (uart->port.type != PORT_8250_CIR) {
- 		if (serial8250_isa_config != NULL)
-@@ -1045,16 +1077,6 @@ static int __serial8250_register_8250_port(struct uart_8250_port *uart,
- 	if (!uart->lsr_save_mask)
- 		uart->lsr_save_mask = LSR_SAVE_FLAGS;	/* Use default LSR mask */
++	if (!is_hyp_mode_available() && !is_pvm_mode()) {
+ 		kvm_info("HYP mode not available\n");
+ 		return -ENODEV;
+ 	}
+@@ -3365,7 +3374,7 @@ static __init int kvm_arm_init(void)
+ 	err = kvm_sys_reg_table_init();
+ 	if (err) {
+ 		kvm_info("Error initializing system register tables");
+-		return err;
++		goto out_pvm;
+ 	}
  
--	/* Initialise interrupt backoff work if required */
--	if (up->overrun_backoff_time_ms > 0) {
--		uart->overrun_backoff_time_ms =
--			up->overrun_backoff_time_ms;
--		INIT_DELAYED_WORK(&uart->overrun_backoff,
--				serial_8250_overrun_backoff_work);
--	} else {
--		uart->overrun_backoff_time_ms = 0;
--	}
--
+ 	in_hyp_mode = is_kernel_in_hyp_mode();
+@@ -3377,19 +3386,21 @@ static __init int kvm_arm_init(void)
+ 
+ 	err = kvm_set_ipa_limit();
+ 	if (err)
+-		return err;
++		goto out_pvm;
+ 
+ 	err = kvm_arm_init_sve();
+ 	if (err)
+-		return err;
++		goto out_pvm;
+ 
+-	err = kvm_arm_vmid_alloc_init();
+-	if (err) {
+-		kvm_err("Failed to initialize VMID allocator.\n");
+-		return err;
++	if (!is_pvm_mode()) {
++		err = kvm_arm_vmid_alloc_init();
++		if (err) {
++			kvm_err("Failed to initialize VMID allocator.\n");
++			goto out_pvm;
++		}
+ 	}
+ 
+-	if (!in_hyp_mode) {
++	if (!in_hyp_mode && !is_pvm_mode()) {
+ 		err = init_hyp_mode();
+ 		if (err)
+ 			goto out_err;
+@@ -3405,7 +3416,8 @@ static __init int kvm_arm_init(void)
+ 	if (err)
+ 		goto out_hyp;
+ 
+-	kvm_info("%s%sVHE%s mode initialized successfully\n",
++	if (!is_pvm_mode())
++		kvm_info("%s%sVHE%s mode initialized successfully\n",
+ 		 in_hyp_mode ? "" : (is_protected_kvm_enabled() ?
+ 				     "Protected " : "Hyp "),
+ 		 in_hyp_mode ? "" : (cpus_have_final_cap(ARM64_KVM_HVHE) ?
+@@ -3424,20 +3436,26 @@ static __init int kvm_arm_init(void)
+ 	 * This should be called after initialization is done and failure isn't
+ 	 * possible anymore.
+ 	 */
+-	if (!in_hyp_mode)
++	if (!in_hyp_mode && !is_pvm_mode())
+ 		finalize_init_hyp_mode();
+ 
+ 	kvm_arm_initialised = true;
++	if (is_pvm_mode())
++		kvm_info("PVM mode initialized successfully\n");
+ 
  	return 0;
+ 
+ out_subs:
+ 	teardown_subsystems();
+ out_hyp:
+-	if (!in_hyp_mode)
++	if (!in_hyp_mode && !is_pvm_mode())
+ 		teardown_hyp_mode();
+ out_err:
+-	kvm_arm_vmid_alloc_free();
++	if (!is_pvm_mode())
++		kvm_arm_vmid_alloc_free();
++out_pvm:
++	if (is_pvm_mode())
++		kvm_arm_destroy_pvm();
+ 	return err;
  }
  
-diff --git a/drivers/tty/serial/8250/8250_fsl.c b/drivers/tty/serial/8250/8250_fsl.c
-index 3578d70594ed..b2c261b7941f 100644
---- a/drivers/tty/serial/8250/8250_fsl.c
-+++ b/drivers/tty/serial/8250/8250_fsl.c
-@@ -74,7 +74,7 @@ int fsl8250_handle_irq(struct uart_port *port)
+@@ -3451,6 +3469,15 @@ static int __init early_kvm_mode_cfg(char *arg)
+ 		return 0;
+ 	}
  
- 		up->ier = serial_port_in(port, UART_IER);
- 		if (up->ier & (UART_IER_RLSI | UART_IER_RDI)) {
--			port->ops->stop_rx(port);
-+			serial8250_mask_rx(up);
- 		} else {
- 			/* Keep restarting the timer until
- 			 * the input overrun subsides.
-diff --git a/drivers/tty/serial/8250/8250_mxpcie.c b/drivers/tty/serial/8250/8250_mxpcie.c
-index 3b2c3e7b034e..3a31bf33f6d8 100644
---- a/drivers/tty/serial/8250/8250_mxpcie.c
-+++ b/drivers/tty/serial/8250/8250_mxpcie.c
-@@ -319,7 +319,7 @@ static void mxpcie8250_throttle(struct uart_port *port)
- {
- 	guard(uart_port_lock_irqsave)(port);
++	if (strcmp(arg, "pvm") == 0) {
++		if (!kvm_pvm_is_configured()) {
++			pr_warn_once("PVM support is not enabled in this kernel\n");
++			return -EINVAL;
++		}
++		kvm_mode = KVM_MODE_PVM;
++		return 0;
++	}
++
+ 	if (!is_hyp_mode_available()) {
+ 		pr_warn_once("KVM is not available. Ignoring kvm-arm.mode\n");
+ 		return 0;
+diff --git a/arch/arm64/kvm/pvm/pvm.c b/arch/arm64/kvm/pvm/pvm.c
+index dd505a2d8381..b89b4d14f224 100644
+--- a/arch/arm64/kvm/pvm/pvm.c
++++ b/arch/arm64/kvm/pvm/pvm.c
+@@ -6,8 +6,98 @@
  
--	port->ops->stop_rx(port);
-+	serial8250_mask_rx(up_to_u8250p(port));
- }
+ #include <linux/kvm_host.h>
  
- static void mxpcie8250_unthrottle(struct uart_port *port)
-@@ -328,8 +328,10 @@ static void mxpcie8250_unthrottle(struct uart_port *port)
++#include <asm/cpufeature.h>
++#include <asm/kvm_pvm.h>
++#include <asm/memory.h>
++#include <asm/pgtable-hwdef.h>
++#include <asm/sysreg.h>
+ #include <asm/virt.h>
  
- 	guard(uart_port_lock_irqsave)(port);
- 
--	up->ier |= UART_IER_RLSI | UART_IER_RDI;
- 	port->read_status_mask |= UART_LSR_DR;
-+	if (serial8250_rx_blocked(up))
++#include "rv_timer.h"
++
+ #ifdef CONFIG_KVM_PVM
+ DEFINE_STATIC_KEY_FALSE(kvm_pvm_is_available);
+ #endif
++
++void __init kvm_arm_init_pvm(void)
++{
++	u64 mmfr2, mmfr3;
++	int ret;
++
++	/*
++	 * PVM requires the L1 kernel to run at EL1, so it only supports
++	 * hosts without a usable EL2: with EL2 available the host kernel
++	 * either runs at EL2 itself (VHE) or leaves EL2 to a hypervisor
++	 * (nVHE), and neither matches the EL1-based shadow entry path.
++	 */
++	if (is_hyp_mode_available()) {
++		kvm_err("PVM: not supported when EL2 is available\n");
 +		return;
-+	up->ier |= UART_IER_RLSI | UART_IER_RDI;
- 	serial_out(up, UART_IER, up->ier);
- }
- 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index b88e0db5718a..0dacc039d2bb 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -694,7 +694,7 @@ static irqreturn_t omap8250_irq(int irq, void *dev_id)
- 		uart_port_lock(port);
- 		up->ier = serial_port_in(port, UART_IER);
- 		if (up->ier & (UART_IER_RLSI | UART_IER_RDI)) {
--			port->ops->stop_rx(port);
-+			serial8250_mask_rx(up);
- 		} else {
- 			/* Keep restarting the timer until
- 			 * the input overrun subsides.
-@@ -822,11 +822,12 @@ static void omap_8250_shutdown(struct uart_port *port)
- static void omap_8250_throttle(struct uart_port *port)
- {
- 	struct omap8250_priv *priv = port->private_data;
-+	struct uart_8250_port *up = up_to_u8250p(port);
- 
--	guard(serial8250_rpm)(up_to_u8250p(port));
-+	guard(serial8250_rpm)(up);
- 	guard(uart_port_lock_irqsave)(port);
- 
--	port->ops->stop_rx(port);
-+	serial8250_mask_rx(up);
- 	priv->throttled = true;
- }
- 
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 92df792a2f92..a3fbdaab6025 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1285,8 +1285,8 @@ static void serial8250_stop_rx(struct uart_port *port)
- 
- 	guard(serial8250_rpm)(up);
- 
--	up->ier &= ~(UART_IER_RLSI | UART_IER_RDI);
--	serial_port_out(port, UART_IER, up->ier);
-+	up->rx_stopped = true;
-+	serial8250_mask_rx(up);
- }
- 
- /**
-@@ -1306,6 +1306,10 @@ void serial8250_em485_stop_tx(struct uart_8250_port *p, bool toggle_ier)
- 		mcr &= ~UART_MCR_RTS;
- 	serial8250_out_MCR(p, mcr);
- 
-+	/* Idle reconfiguration sets RTS only; no TX disabled the receiver. */
-+	if (toggle_ier && (!p->em485 || p->em485->tx_stopped))
++	}
++	if (PAGE_SHIFT != 12) {
++		kvm_info("PVM: only the 4K host page granule is supported\n");
 +		return;
++	}
++
++	/*
++	 * Kernel shadow roots retain the host's fixed 48-bit TTBR1
++	 * layout. Do not enable PVM with an incompatible host layout.
++	 */
++	if (VA_BITS != 48) {
++		kvm_info("PVM: only a 48-bit host VA layout is supported\n");
++		return;
++	}
++
++	/*
++	 * PVM borrows the host kernel's TTBR1 mappings for its kernel shadow
++	 * root. Keep hierarchical permissions enabled to prevent L2 from
++	 * accessing those L1 mappings.
++	 */
++	if (read_sysreg(tcr_el1) & TCR_HPD1) {
++		kvm_err("PVM: TTBR1 hierarchical permissions are required\n");
++		return;
++	}
++
++	/*
++	 * Shadow tables project guest EL1 permissions onto physical EL0, so
++	 * TCR_EL1.E0PD1 keeps the reserved kernel-address window inaccessible
++	 * to guest EL0. Without FEAT_E0PD the bit is RES0, so refuse to
++	 * enable PVM without that boundary. This does not restore complete
++	 * privilege isolation within an L2.
++	 */
++	mmfr2 = read_sanitised_ftr_reg(SYS_ID_AA64MMFR2_EL1);
++	if (!cpuid_feature_extract_unsigned_field(mmfr2, ID_AA64MMFR2_EL1_E0PD_SHIFT)) {
++		kvm_err("PVM: FEAT_E0PD is required for the guest kernel window\n");
++		return;
++	}
++
++	/*
++	 * Shadow entries use direct permissions. PVM leaves TCR2_EL1
++	 * unchanged and does not switch the host's permission overlays.
++	 * Assume uniform S1PIE and S1POE support across CPUs.
++	 */
++	mmfr3 = read_sanitised_ftr_reg(SYS_ID_AA64MMFR3_EL1);
++	if (cpuid_feature_extract_unsigned_field(mmfr3, ID_AA64MMFR3_EL1_S1PIE_SHIFT)) {
++		kvm_err("PVM: FEAT_S1PIE hosts are not supported\n");
++		return;
++	}
++
++	if (cpuid_feature_extract_unsigned_field(mmfr3, ID_AA64MMFR3_EL1_S1POE_SHIFT)) {
++		kvm_err("PVM: FEAT_S1POE hosts are not supported\n");
++		return;
++	}
++
++	ret = kvm_rv_timer_hyp_init();
++	if (ret) {
++		pr_err("pvm: failed to init kvm rv timer, err = %d\n", ret);
++		return;
++	}
++	if (kvm_pvm_is_configured())
++		static_branch_enable(&kvm_pvm_is_available);
++}
++
++void kvm_arm_destroy_pvm(void)
++{
++	if (kvm_pvm_is_configured())
++		static_branch_disable(&kvm_pvm_is_available);
++}
+diff --git a/arch/arm64/kvm/reset.c b/arch/arm64/kvm/reset.c
+index 10eb7249aa9e..bedd0f01f3ed 100644
+--- a/arch/arm64/kvm/reset.c
++++ b/arch/arm64/kvm/reset.c
+@@ -245,6 +245,10 @@ int __init kvm_set_ipa_limit(void)
+ 	if (!kvm_lpa2_is_enabled() && PAGE_SIZE != SZ_64K)
+ 		parange = min(parange, (unsigned int)ID_AA64MMFR0_EL1_PARANGE_48);
+ 
++	/* PVM uses stage-1 shadow tables and never installs a stage-2 root. */
++	if (is_pvm_mode())
++		goto set_limit;
 +
  	/*
- 	 * Empty the RX FIFO, we are not interested in anything
- 	 * received during the half-duplex transmission.
-@@ -1325,7 +1329,8 @@ void serial8250_em485_stop_tx(struct uart_8250_port *p, bool toggle_ier)
- 			 */
- 			lockdep_assert_held_once(&p->port.lock);
- 
--			p->ier |= UART_IER_RLSI | UART_IER_RDI;
-+			if (!serial8250_rx_masked(p))
-+				p->ier |= UART_IER_RLSI | UART_IER_RDI;
- 			serial_port_out(&p->port, UART_IER, p->ier);
- 		}
- 	}
-@@ -1352,12 +1357,13 @@ static enum hrtimer_restart serial8250_em485_handle_stop_tx(struct hrtimer *t)
- 			stop_tx_timer);
- 	struct uart_8250_port *p = em485->port;
- 
--	guard(serial8250_rpm)(p);
- 	guard(uart_port_lock_irqsave)(&p->port);
- 
- 	if (serial8250_em485_consume_timer(em485, t)) {
-+		/* Keep the TX reference through the post-send delay. */
- 		p->rs485_stop_tx(p, true);
- 		em485->tx_stopped = true;
-+		serial8250_rpm_put_tx(p);
+ 	 * Check with ARMv8.5-GTG that our PAGE_SIZE is supported at
+ 	 * Stage-2. If not, things will stop very quickly.
+@@ -264,6 +268,7 @@ int __init kvm_set_ipa_limit(void)
+ 		return -EINVAL;
  	}
  
- 	return HRTIMER_NORESTART;
-@@ -1446,7 +1452,8 @@ static inline void __stop_tx(struct uart_8250_port *p)
- 		__stop_tx_rs485(p, stop_delay);
- 	}
- 
--	if (serial8250_clear_THRI(p))
-+	if (serial8250_clear_THRI(p) &&
-+	    (!em485 || em485->active_timer != &em485->stop_tx_timer))
- 		serial8250_rpm_put_tx(p);
- }
- 
-@@ -1515,7 +1522,7 @@ void serial8250_em485_start_tx(struct uart_8250_port *up, bool toggle_ier)
- 	unsigned char mcr = serial8250_in_MCR(up);
- 
- 	if (!(up->port.rs485.flags & SER_RS485_RX_DURING_TX) && toggle_ier)
--		serial8250_stop_rx(&up->port);
-+		serial8250_mask_rx(up);
- 
- 	if (up->port.rs485.flags & SER_RS485_RTS_ON_SEND)
- 		mcr |= UART_MCR_RTS;
-@@ -2443,7 +2450,11 @@ int serial8250_do_startup(struct uart_port *port)
- 	 * enable until after the FIFOs are enabled; otherwise, an already-
- 	 * active sender can swamp the interrupt handler with "too much work".
- 	 */
--	up->ier = UART_IER_RLSI | UART_IER_RDI;
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		/* Backoff may expire as soon as the RX shadow is published. */
-+		up->rx_stopped = false;
-+		up->ier = UART_IER_RLSI | UART_IER_RDI;
-+	}
- 
- 	if (port->flags & UPF_FOURPORT) {
- 		unsigned int icp;
-@@ -2503,6 +2514,7 @@ static int serial8250_startup(struct uart_port *port)
- 	if (!ret) {
- 		guard(uart_port_lock_irqsave)(port);
- 		up->tx_shutdown = false;
-+		up->rx_stopped = false;
- 	} else {
- 		serial8250_console_tty_busy(up, false);
- 	}
-@@ -2654,8 +2666,10 @@ static void serial8250_shutdown(struct uart_port *port)
- 	struct uart_8250_em485 *em485 = up->em485;
- 
- 	guard(serial8250_rpm)(up);
--	scoped_guard(uart_port_lock_irqsave, port)
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		up->rx_stopped = true;
- 		serial8250_quiesce_tx(up);
-+	}
- 
- 	if (em485) {
- 		/* tx_shutdown freezes active_timer until the final drain. */
-@@ -2668,6 +2682,11 @@ static void serial8250_shutdown(struct uart_port *port)
- 	else
- 		serial8250_do_shutdown(port);
- 
-+	if (up->overrun_backoff_time_ms) {
-+		cancel_delayed_work_sync(&up->overrun_backoff);
-+		up->overrun_retry_ms = 0;
-+	}
-+
- 	scoped_guard(uart_port_lock_irqsave, port)
- 		serial8250_rpm_put_tx(up);
- 	/* Console setup can resume the device only after shutdown is complete. */
-diff --git a/include/linux/serial_8250.h b/include/linux/serial_8250.h
-index e0094ffc6155..eb792859a665 100644
---- a/include/linux/serial_8250.h
-+++ b/include/linux/serial_8250.h
-@@ -134,6 +134,8 @@ struct uart_8250_port {
- 	unsigned char		cur_iotype;	/* Running I/O type */
- 	unsigned int		rpm_tx_active;
- 	bool			tx_shutdown;	/* TX stopped across shutdown */
-+	bool			rx_throttled;	/* Keep RX off on RS-485 turnaround */
-+	bool			rx_stopped;	/* Preserve an explicit stop_rx() request */
- 	unsigned char		canary;		/* non-zero during system sleep
- 						 *   if no_console_suspend
- 						 */
-@@ -180,6 +182,7 @@ struct uart_8250_port {
- 	/* Serial port overrun backoff */
- 	struct delayed_work overrun_backoff;
- 	u32 overrun_backoff_time_ms;
-+	unsigned int overrun_retry_ms;
- };
- 
- static inline struct uart_8250_port *up_to_u8250p(struct uart_port *up)
-
--- 
-2.53.0
-
++set_limit:
+ 	kvm_ipa_limit = id_aa64mmfr0_parange_to_phys_shift(parange);
+ 	kvm_info("IPA Size Limit: %d bits%s\n", kvm_ipa_limit,
+ 		 ((kvm_ipa_limit < KVM_PHYS_SHIFT) ?
 
