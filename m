@@ -2,118 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F8D3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:52:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68848606A681
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:56:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ML5uceL0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=AL2RghE8;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ydtmK3a+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Lx+ri+rq;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k+s7unQm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=; b=ML5uceL0jPpBok
-	602VmwUM+YQGZ/bRXTkU4hAwl9/t7pdgzzkCVUCWgSLaFpUDzJmrmT03C6PkCa4gD5eRwF+MrstJt
-	PtwgbsHeW+K5ElimDT+qpUP/QxAM5/4oC1VXHC2BbTRaLkCNRGdOz3F+itifccwKEnBATi5pRXTvr
-	4WBnBSmHF7feDKBuFWOoYF/YOtOoJw26U/TIFOHDbPz62VyQOEdSvICyZb42ues/PyAcwri1f5lJw
-	Ay9Imu/vbM5n2T3WXM34z4mvqj/npSdevQBcnFXvUEjkARovUilmQ+SYc18WdS2dwN2z/qaWNaX7u
-	5J6R3plNIKvYMlTwPEZA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=; b=Lx+ri+rqKSwAHKF0Oqc4lpXQh1
+	sve4GnOIZIr8uupETP5SVZUbub24TwUoarPEoqhOTwhzuedxYPG8kBniCNvpvWk8cXFzTRrCQTOub
+	pKWccGmYuo2JzVukXon+ZnklMahNCR5xCNNT5Hj1CC/LtFLOrl8xTQCWO76d5WhM7vIwddv21D+qk
+	jFu9JC3miD1Ll3Fy1XeUvvZDJw4yYQu4uHvHYgagyfSWVogcYf7A7Ibyro1xxUwZJWT1+w4aMHB1N
+	4Hk4/vc95XDST2yqPZw/bACtCpLXiXuajEwWOnj0LG54wpV5mjjSqG2FwLBHgIXNt5YhBgO09D557
+	kXaNKhZQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLpt-0000000DNva-02q0;
-	Wed, 23 Dec 2026 12:52:53 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xgLsq-0000000DOZn-2pyx;
+	Wed, 23 Dec 2026 12:55:56 +0000
+Received: from mail-pl1-x62f.google.com ([2607:f8b0:4864:20::62f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLpU-0000000DNiC-0DWw
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 23 Dec 2026 12:52:28 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=; b=AL2RghE8QgCL72fLxZ8lazWjPR
-	+qJEA4x/qj/NHqSL0obux+BVekjKwgkaD3GzNpDYYeXxccJ/uVxzZBQ6s0QRC5YP0Ve8G5n2OslGq
-	+Uvcj3ZNsdstK7BBcJFxnjOI991TIzeVNp+FB+Iculv0y/gN3lyasA8wvFzgICgR57Pf2jZXIbNgx
-	HPY7Ss2K/8gVPNtu1EAM4QXopmD/ik0s3G989WTZpg4AzoKieGe2TjXjQznNSajdErHh+uNnqFilr
-	psHsz/gQI7qe4W2yeeaI6lyE99jCz7G/YfpP4ujX7ch2B53fOFIR6NQJyu/trl8H3b1JjbeF0lPoj
-	98WZ8jRw==;
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLpQ-0000000CEzT-0Tl0
+	id 1xgLsp-0000000DOYz-07XZ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 12:52:26 +0000
-Received: by mail-pj1-x102a.google.com with SMTP id 98e67ed59e1d1-3b9c0600071so1130445a91.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 04:52:23 -0800 (PST)
+	Wed, 23 Dec 2026 12:55:56 +0000
+Received: by mail-pl1-x62f.google.com with SMTP id d9443c01a7336-2f71d900664so15621695ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 04:55:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798030342; x=1798635142; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=;
-        b=ydtmK3a+JGlUUWV38t5lGjy0GrgJo5TWaOUlnThBpjXGnOUpQYQNm2N5/8vGxPaBXH
-         mEWX2+FAscJMrikq6SaHjbcA3SdLPtz0xbV3Heh9TUKZ9v/zyhhKFxQEmMT8KSnxLAlA
-         Nxn/4724kR+VixJjb7pBRmTCwjz891Yp4Sd/s4omylNnTAj1UrrRiPGPu3Jm3XYOv50F
-         Y9SPgB7a5LKqeehKdTRTMubpMKZyp/JSNmlpNKGIEyc0r1HBzWnkp99T1tBIuMpxkxxm
-         3DX/KVdlWgSfnqZrv1elrSLZq6455uFr16WmeI3SmhLTVjWIhIGPGT16c2torWcMU4nE
-         Eo9Q==
+        d=gmail.com; s=20260707; t=1798030554; x=1798635354; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+        b=k+s7unQmVcJeQeKXl49DfrXy+BqtvsZ4EdTJp/7g9dzA76iPnvFwhVdsCjY7RuaWYI
+         s5sHfMBuGkIv/I9zmvJpwZeAQu73Vl158dyGpnpUoUW1ccsFqldmlfojKH7soreaWTQY
+         XRAcYdtGEtKutjUZfAKWT4kCH/K1t0dy9YOlJ3Pujomg0oLi7q3chBgM9b6EIShCnECW
+         pi0K8q4+RoyfOcdJysEsqlr27Ssw/nLwiXGXljdjKXRCGmM5GWoFR+4Id7ur3eBNfQ6/
+         puslmMBKx9+/07Rfg/LzWUU37pwF3wl/GSPcX/Pj3MRqChvPeUey8GjC9shIu3RBytcl
+         KZ9Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798030342; x=1798635142;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SOg9rP6t1smsONLdO/NqLHgvUc+aUid7u4+lSLibJBw=;
-        b=XehO+98ePgIOCdvDnXm4YZR5Yqwo/Nr36xn8PXSq/9HJCqrEg2m6uxP1p76WS6ifT6
-         yEZ6rHfqfGZJEmi6rDYKbfD2ZSp5bgml2xeid8dFM2uCq00twk3Jb0gsGkpMNjVXwzVm
-         NzppYxEPoih0htWLunTicucQSbKWXKScCXj0v1MZQ80oTjRrF7eXsdQN9sJ1YL9TvtVL
-         OZX8RuqwwkgfSqCNZmsNAKpXcByK2NSGPQreH23gOODEnu9JQTK0Wy8NzL7ah+KIqWBE
-         uZen/XLah2v4eueY5h1KVMNwtY2VYacAZrIr+qvIix9Agdceyw8mqZoPLSFcavNtg+t/
-         ReUg==
-X-Forwarded-Encrypted: i=1; AL+hErFCBcKIAcDCWsFGkqrz5MKeu3J0qrNpMWmFHIgfRykAEFn1PDo0wIvS+LfWU3G+mGl0fVAyTUaCBwINKQxEg0z0@lists.infradead.org
-X-Gm-Message-State: AB4q+uEi0QdNWNcVkvqcq3eIgjEkzpeJegfiRNQClSL3gSP+ri6hu2Tx
-	6nux1WYdVoGbpOyXJg5P8B9kHWbMq+/F6BFma1tPJSx+XtcCcvBCet6T
-X-Gm-Gg: AZFdTZeO/w7PDbJE5mCtBIVczTGVOtXm8YpfpyBPWPSMFj4rm7t3peckGVq9d7Bg2Xw
-	9sQkVIBtYk7PW2ra6AeZ7sqOqskB3maGGQ+vkSTk///TPoynUo+7JHMIHTcKz2g13QWblNZGvaz
-	GHWGpGvvhsIo8vG5CNWyC9AwdiNIqfQ3ulXp9uqbOv531LTNNW2BzNgDLV+rHeVxwDmeKBFYeaU
-	mk0IfytPjGBaM0nQwVBm97XuZ3keNQzDx6x1t943J2C5fIqC1PsOLMi/iOxXEnrMQxCiID8rduk
-	UGEdX7W374mAdVIrTtAC3tmPV5gJUEafofU215gpYTB8wCE/DKZn8eFtzCWZO8OrgqgyA6HU6dZ
-	rQvTROLo1AzU/WZ6v1GglLtY8r8VuxKhfMeEaq/axaHjfiFgjs0cADnpCDlS8cBeJFjPIWtAij6
-	YaPNNIe5eH1Ne6g835suF2EyAiF5BedYrtwh8L42DK7mq3YJPFA3oOzGDii1+DvXLM3uOGPehD1
-	Tr/ryG6A1bXvMck34Wg3CCxyQX0TMYKnvd/ICanSsRC3SABLasgfaRACQTN4W+ZYPVSvd4QJwjx
-	eHbmt+s5pt10629vQ64ume0OXUFWUVl4Mtsqi6gisbQwKHnBw0bQPbliqPjuaI7x/0xtRtcqFxC
-	JjMWpajuwvUlC8VeMK7cDA60717bkPLM1e5WULLmpn5aT7ed6g4/s4uUjGCgQnvIto97CH30P5c
-	Wj5nKW+Yvxe+dMoC9ZuBkQuGLxRA==
-X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr4780581a91.67.1798030341869;
-        Wed, 23 Dec 2026 04:52:21 -0800 (PST)
-Received: from localhost.localdomain ([2001:ee0:8204:a678:9405:1f05:96b:3d8d])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm18758346a91.17.2026.12.23.04.52.18
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 23 Dec 2026 04:52:21 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	linux-sound@vger.kernel.org,
+        d=1e100.net; s=20260707; t=1798030554; x=1798635354;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2C1a2LFuG3ihE+U80tRDEjZFowekDX+kYmH6jD2QerY=;
+        b=sWdZHA92JHtvwkcDGR2+igfgZ6IqlcIGYqxJThl98ivGOq7TpWc4UzciQOm6sSFi3/
+         yplaWG9sk25QvSZLgJZsUX+u1JT09ylIbky/MZkWIl0+XFXSPnUDQWEkWzosnS1W55GI
+         M+a7E8zsUI62yvY6y7UH2YnMmIFGm9hfUa/2cjJef5tjhRu86RuXYso+9bxvHo5hAnTh
+         Rsk6qbau9lCHNuU91FutNp6J6br2qCNBi+8pTby65V8cKSZrZamDH8n8MqujwqzRu1vr
+         IGcNtdCBNllj6U6uhiWUw0IHIBfLG3s/ZX5xyW3VYAIDQX3u9PHW6CdZJ8mVJi6X7Dik
+         O8gg==
+X-Forwarded-Encrypted: i=1; AL+hErHU5sPhgO8nQejA2OXsYrrboSVMGen6mXEKEtR524klK/BeopZVytImEaqU+dm8LoHzkLyObKH64BY/GvF97CrW@lists.infradead.org
+X-Gm-Message-State: AB4q+uHAQFIa81LTS/q2Uuc2GJJ3PN7mb0Dc2732xXNXrg56Qz/NASVO
+	DB5gm3unAMvWiMgEu52XM1JvtIzvY3DUEBlayOPi0iildu6WY77U5/vD
+X-Gm-Gg: AZFdTZfoN+AZKH6WnzhG+BcPXVdaEAp7tCl11lqOsklmWfiQSQmDqBtO+n7LwxcSpOk
+	vo9+SU4mB+a12aRu2xD3p7vEDwcIs9kXXRJwo0s5cP4R0fot8084ODWZyPhLvDPqlwFAgKIGsH0
+	5/FKQOCcMk0iH1g0B43xzu7O+GBpPWIjlIEOD17BDF+RYj6lNrPv7y1g+gBexMdx7fp3EBE25qC
+	762fv72hZ3nsfKWI1PNCxQvAsx9gwtIfc/7QGr6YdYKO1XfD/S64/C3N4ILmi9qDIzliYpNrhom
+	W4XBnHD933wN/EE8eyKyyBhzIs+Eyrn2SKCmhnnXWiRdeh6ynee8/3ywh/7LzKqwgHz2ArxJVKq
+	ygwpy5MvZ+ctSCFfy4EFV4kRxMAKUPy8OPikjugKG+2NgYhJmbA49hWQI9/Ff5QGpVqayBTZSSS
+	yxSWnFO/AkZbJNA3nPoaf51PXPWGJN95xSmE5+8VKnMlEsYPRTn9obcPTidZdEOKTe79jLNgQxg
+	k6YgzLH+omBSjBsOitaLfZh2QgJnPEVjzgp3HHPfPrO6vIZH6YB0AEdsw4zegoLQbyb81ld5N9L
+	n/tdb7UAmqmL8rByAdHFAOgRi29TZ6GHY9uwrVk0RKmbthHvNY+y1ZO2+tsC4WweK0922KC1dEh
+	fGUD9NHupjAQTW5TwVhS82A==
+X-Received: by 2002:a17:902:fc85:b0:2f5:34d5:54ee with SMTP id d9443c01a7336-2f772356d9amr45959095ad.36.1798030553821;
+        Wed, 23 Dec 2026 04:55:53 -0800 (PST)
+Received: from cosmo-ubuntu-2404.. (61-220-246-151.hinet-ip.hinet.net. [61.220.246.151])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f74abc8134sm62820715ad.35.2026.12.23.04.55.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 04:55:53 -0800 (PST)
+From: Cosmo Chou <chou.cosmo@gmail.com>
+To: robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	joel@jms.id.au,
+	andrew@codeconstruct.com.au
+Cc: ryan_chen@aspeedtech.com,
+	billy_tsai@aspeedtech.com,
+	tan.siewert@9elements.com,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 2/2] ASoC: rockchip: i2s-tdm: Let runtime PM manage clocks
-Date: Wed, 23 Dec 2026 19:52:01 +0700
-Message-Id: <20261223125201.4888-3-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.37.1 (Apple Git-137.1)
-In-Reply-To: <20261223125201.4888-1-phucduc.bui@gmail.com>
-References: <20261223125201.4888-1-phucduc.bui@gmail.com>
+	linux-aspeed@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org,
+	cosmo.chou@quantatw.com,
+	Cosmo Chou <chou.cosmo@gmail.com>
+Subject: [PATCH] ARM: dts: aspeed: bletchley: enable PWM and TACH support
+Date: Wed, 23 Dec 2026 20:55:27 +0800
+Message-ID: <20261223125527.1800305-1-chou.cosmo@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_125224_489669_4CE96BC5 
-X-CRM114-Status: GOOD (  19.55  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261223_045555_068222_C8862E15 
+X-CRM114-Status: UNSURE (   9.09  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -128,139 +114,89 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+Enable the PWM/TACH controller for the four dual-rotor fan modules and
+add the corresponding pwm-fan nodes (PWM0-PWM3 at 25 kHz). Each fan
+module is driven by one PWM output and reports its two rotors on a pair
+of tach channels (TACH0-TACH7).
 
-The driver currently enables the clocks manually during probe and
-then marks the device active before enabling runtime PM.
+PWM8 to PWM13 are not fan outputs; they provide the step clock to each
+of the six sleds' stepper motor drivers, so only their pins are muxed.
 
-Use devm_pm_runtime_enable() and a devm action to manage runtime PM
-and clock cleanup. Keep the device active while initializing the
-hardware registers, then suspend it before registering the PCM and
-DAI component. This also eliminates the driver's remove() callback.
-
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Cosmo Chou <chou.cosmo@gmail.com>
 ---
- sound/soc/rockchip/rockchip_i2s_tdm.c | 71 ++++++++++++---------------
- 1 file changed, 32 insertions(+), 39 deletions(-)
+ .../aspeed/aspeed-bmc-facebook-bletchley.dts  | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
 
-diff --git a/sound/soc/rockchip/rockchip_i2s_tdm.c b/sound/soc/rockchip/rockchip_i2s_tdm.c
-index 270a72da804d..201db44defe4 100644
---- a/sound/soc/rockchip/rockchip_i2s_tdm.c
-+++ b/sound/soc/rockchip/rockchip_i2s_tdm.c
-@@ -1288,6 +1288,14 @@ static int rockchip_i2s_tdm_rx_path_prepare(struct rk_i2s_tdm_dev *i2s_tdm,
- 	return rockchip_i2s_tdm_path_prepare(i2s_tdm, np, 1);
- }
+diff --git a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+index aaf7450f57ed..a394fac10df6 100644
+--- a/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
++++ b/arch/arm/boot/dts/aspeed/aspeed-bmc-facebook-bletchley.dts
+@@ -205,6 +205,26 @@ iio-hwmon {
+ 			      <&adc1 4>, <&adc1 5>, <&adc1 6>, <&adc1 7>;
+ 	};
  
-+static void i2s_tdm_runtime_suspend_action(void *data)
-+{
-+	struct device *dev = data;
++	pwm-fan0 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 0 40000 0>;	/* 25 kHz */
++	};
 +
-+	if (!pm_runtime_status_suspended(dev))
-+		i2s_tdm_runtime_suspend(dev);
-+}
++	pwm-fan1 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 1 40000 0>;	/* 25 kHz */
++	};
 +
- static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- {
- 	struct device_node *node = pdev->dev.of_node;
-@@ -1396,20 +1404,27 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 
- 	dev_set_drvdata(&pdev->dev, i2s_tdm);
- 
--	ret = clk_prepare_enable(i2s_tdm->hclk);
--	if (ret) {
--		return dev_err_probe(i2s_tdm->dev, ret,
--				     "Failed to enable clock hclk\n");
--	}
-+	ret = devm_add_action(&pdev->dev, i2s_tdm_runtime_suspend_action,
-+			      &pdev->dev);
-+	if (ret)
-+		return ret;
- 
--	ret = i2s_tdm_prepare_enable_mclk(i2s_tdm);
--	if (ret) {
--		dev_err_probe(i2s_tdm->dev, ret, "Failed to enable one or more mclks\n");
--		goto err_disable_hclk;
-+	ret = devm_pm_runtime_enable(&pdev->dev);
-+	if (ret)
-+		return ret;
-+	if (!pm_runtime_enabled(&pdev->dev)) {
-+		ret = i2s_tdm_runtime_resume(&pdev->dev);
-+		if (ret) {
-+			devm_remove_action(&pdev->dev,
-+					   i2s_tdm_runtime_suspend_action,
-+					   &pdev->dev);
-+			return dev_err_probe(&pdev->dev, ret, "Failed to resume device\n");
-+		}
- 	}
- 
--	pm_runtime_set_active(&pdev->dev);
--	pm_runtime_enable(&pdev->dev);
-+	ret = pm_runtime_resume_and_get(&pdev->dev);
-+	if (ret)
-+		return ret;
- 
- 	regmap_update_bits(i2s_tdm->regmap, I2S_DMACR, I2S_DMACR_TDL_MASK,
- 			   I2S_DMACR_TDL(16));
-@@ -1421,6 +1436,8 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	if (i2s_tdm->soc_data && i2s_tdm->soc_data->init)
- 		i2s_tdm->soc_data->init(&pdev->dev, res->start);
- 
-+	pm_runtime_put_sync(&pdev->dev);
++	pwm-fan2 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 2 40000 0>;	/* 25 kHz */
++	};
 +
- 	/*
- 	 * Register the PCM before the DAI: adding the DAI component can bind a
- 	 * waiting card right away, and the card must find the PCM component
-@@ -1428,34 +1445,11 @@ static int rockchip_i2s_tdm_probe(struct platform_device *pdev)
- 	 */
- 	ret = devm_snd_dmaengine_pcm_register(&pdev->dev, NULL, 0);
- 	if (ret)
--		goto err_suspend;
-+		return ret;
++	pwm-fan3 {
++		compatible = "pwm-fan";
++		pwms = <&pwm_tach 3 40000 0>;	/* 25 kHz */
++	};
++
+ 	sled1_gpio_leds {
+ 		compatible = "gpio-leds";
  
--	ret = devm_snd_soc_register_component(&pdev->dev,
--					      &rockchip_i2s_tdm_component,
--					      i2s_tdm->dai, 1);
--	if (ret)
--		goto err_suspend;
--
--	return 0;
--
--err_suspend:
--	pm_runtime_disable(&pdev->dev);
--	if (!pm_runtime_status_suspended(&pdev->dev))
--		i2s_tdm_runtime_suspend(&pdev->dev);
--	return ret;
--
--err_disable_hclk:
--	clk_disable_unprepare(i2s_tdm->hclk);
--
--	return ret;
--}
--
--static void rockchip_i2s_tdm_remove(struct platform_device *pdev)
--{
--	if (!pm_runtime_status_suspended(&pdev->dev))
--		i2s_tdm_runtime_suspend(&pdev->dev);
--
--	pm_runtime_disable(&pdev->dev);
-+	return devm_snd_soc_register_component(&pdev->dev,
-+					       &rockchip_i2s_tdm_component,
-+					       i2s_tdm->dai, 1);
- }
+@@ -1582,3 +1602,34 @@ &wdt1 {
  
- static int rockchip_i2s_tdm_suspend(struct device *dev)
-@@ -1488,7 +1482,6 @@ static const struct dev_pm_ops rockchip_i2s_tdm_pm_ops = {
- 
- static struct platform_driver rockchip_i2s_tdm_driver = {
- 	.probe = rockchip_i2s_tdm_probe,
--	.remove = rockchip_i2s_tdm_remove,
- 	.driver = {
- 		.name = DRV_NAME,
- 		.of_match_table = rockchip_i2s_tdm_match,
+ 	status = "okay";
+ };
++
++&pwm_tach {
++	pinctrl-0 = <&pinctrl_pwm0_default &pinctrl_pwm1_default
++		     &pinctrl_pwm2_default &pinctrl_pwm3_default
++		     &pinctrl_pwm8g0_default &pinctrl_pwm9g0_default
++		     &pinctrl_pwm10g0_default &pinctrl_pwm11g0_default
++		     &pinctrl_pwm12g0_default &pinctrl_pwm13g0_default
++		     &pinctrl_tach0_default &pinctrl_tach1_default
++		     &pinctrl_tach2_default &pinctrl_tach3_default
++		     &pinctrl_tach4_default &pinctrl_tach5_default
++		     &pinctrl_tach6_default &pinctrl_tach7_default>;
++	pinctrl-names = "default";
++
++	status = "okay";
++
++	fan-0 {
++		tach-ch = /bits/ 8 <0x00 0x01>;
++	};
++
++	fan-1 {
++		tach-ch = /bits/ 8 <0x02 0x03>;
++	};
++
++	fan-2 {
++		tach-ch = /bits/ 8 <0x04 0x05>;
++	};
++
++	fan-3 {
++		tach-ch = /bits/ 8 <0x06 0x07>;
++	};
++};
 -- 
 2.43.0
 
