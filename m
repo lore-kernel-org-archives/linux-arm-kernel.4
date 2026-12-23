@@ -2,77 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0E9E606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D5EC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3vcznAay;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=Z8DDgI0h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tuVAmOuY;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=GiLnk88n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=04/u92SuqkE5N3RQPS60tH/8YlXd+s+lU0ueAMIoC44=; b=3vcznAayCu35+b
-	/RAGy3s7Vcom0uWm8CFLtoNwB6Cm3X8Ppio00HsjUv6v2myCPqJjMTWZyk8C/4S4WQUmUMP2O1WOY
-	fKK54pZME2C2fXodETOIn6zKsyLLCDtH8Y/RNRjJO4Y+xDLMBnLj76UeIUgOTveZLNVPu3hbITVOI
-	ja51R4d3+M7g6c+k1YE/fk3L8BCLeVWoTwkQjdAh1ZrJz16BOzOzyLuTsSWjDE/2YpkAzmkqarKAL
-	keRXYEtqkDF6i8GnMAh7VyLsx7WfaBrOzNQCgLE25SbefF7/83AwZWJZLFKnPt2agsAcIc13hpcxz
-	Xd4/NuedsDaADVLAIT9A==;
+	List-Owner; bh=BVpvCbsUbTW9Hqi09bg5adSHvXdFrQoaQ5uObu6sKF8=; b=tuVAmOuYj1X4rt
+	WiGKVUemUvvcRF5NMLt8xXgI6HTPL+mLDnB1bGi5mVD31VcyIzNA+oBirztl5JfDPkshKERIyt3sV
+	FM4g43zGtmKAT/zT4N+6NDQ+eRZng9Q6b0JVzjUM/fJt2bROiZ++co9N+b8zYRGY4WkPWwSMSK0Q3
+	MBN1rqmnk6RjU9MWlzls1mMczVWmdORhXqwFXgX+ebGHOOhill9f333kT+9pxAp0VJSIjGQ85dc40
+	SIouzNDBrxc0HGtPzslD4qHbHE6cdIJxSlZWyWzPt8KvaJbUGS64WHmiXMoR95pxo6xi6mf6+NL8a
+	wkni8sdmB1nYN1HXAJ5Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDKZ-0000000CGRr-3Vc5;
-	Wed, 23 Dec 2026 03:47:59 +0000
-Received: from mail-pf1-f170.google.com ([209.85.210.170])
+	id 1xgDKa-0000000CGSw-2dI6;
+	Wed, 23 Dec 2026 03:48:00 +0000
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDEm-0000000CDcD-0DcC
+	id 1xgDFY-0000000CERE-0B4o
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:42:01 +0000
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8f23e273f34so687546b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:41:59 -0800 (PST)
+	Wed, 23 Dec 2026 03:42:49 +0000
+Received: by mail-pf1-x432.google.com with SMTP id d2e1a72fcca58-8f262056765so751397b3a.0
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:42:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997319; x=1798602119; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1797997367; x=1798602167; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=04/u92SuqkE5N3RQPS60tH/8YlXd+s+lU0ueAMIoC44=;
-        b=Z8DDgI0hwPeHO6bzm3tUEYpzjvd35L5zNFtwEicKoVW8mfmD1WPeKjeUKxffR5Ts9d
-         bSayNL6xqgJYppe4ajAz6WkQmkEYTALkwI2xrc23Uq4HdJPkurWfWpDueHAOLo2qlM5A
-         B84jUA8tjAoSSZzvmTUJoK3K7gAzzv17VqfvJJsSOCyRHrtCfQKKRAnPts6BxMgMPpdr
-         H1/o+IFEMCA74SPspRwF82PNV24oavfpZj0Y+EzL3gsxno9PugO8CPH7KnBaEbUOcUNR
-         pB5FQAlJfbJiR59uEcJjm3TPC7mcSgtRTpdtVYEMJCQU7qbqryVrsKRHu63ogwLX+88R
-         vkwg==
+        bh=BVpvCbsUbTW9Hqi09bg5adSHvXdFrQoaQ5uObu6sKF8=;
+        b=GiLnk88nFzSn/NvBDZJUWYUGJwV1b0z7EYKeQS6zSIrknBnGbVYmsNBLjsRYGRnXdz
+         e1zAt94FiZQzn5r2B6HOFiWkEd2sDNDw/jvnrLAXjCxxGXGNM+l+tYd3fjbGYFr58jTf
+         DCq5hQf3FTktPHV4CFBlwcAN00tGkLTFYkFMrYEvH7h3YKsM5swx5ZnLrZHRx0kBpDd2
+         FHIB7hZ9kgZSKh36LwioBWSJqJw9q2+BKEKl5TpVbPlzDaKQskFCfrQ3RjSwYv9sE0+R
+         5t4/KUzF5x50tmomRlAL5PXHqtQnwR/td7z2hNpppFQm5R6AZO9zQhLLGvyJJOStBpXv
+         UvnQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997319; x=1798602119;
+        d=1e100.net; s=20260707; t=1797997367; x=1798602167;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=04/u92SuqkE5N3RQPS60tH/8YlXd+s+lU0ueAMIoC44=;
-        b=THtBB+PqyMtvm+NZN2Y+CxK6KiLeGi+sCiXjw4yrLJ1Jfm/XmHTKzu5hWIB9rL1Tvn
-         qUlt/OK+PLqhARYE72nqYDdRoP4BnR8RZ9ZfJ5fCZ8hwqI0t0ZXKQGrMVBFgGfdOlO9L
-         1CQ+dmD+pyERU7QY+ZwBBdLQpyHaHXgVuvLr/FQ/fTwJFp+WTo9dk/HrG9IxQp0RoIQf
-         JhvX4BjNxlOIhRF+ozNSqs5RSgk3TSY3A4KFKRDC8wNtqOcG3mH7z83Ndj91CTFGy62P
-         7tGXWUIx+RZTdzDVg1CkUN8nRHVr+NtRNFTSOYCruPp6jHh/VPk+JgRFiolN2JKxGxwV
-         ZH6g==
-X-Forwarded-Encrypted: i=1; AL+hErHSXkmd+NAaFxO9ODSWHTk3tw9LD1HRHOe+nYgU7XYpUWxFQh8WHDRvae/kVXaZuIt4IA2xiJVNz5zV21wIcf0S@lists.infradead.org
-X-Gm-Message-State: AB4q+uHMhtyhiKvHqgkwkJJKFexigZkoJ0Z3sSZntff8Xx0ViOlowcTX
-	r4hDBHJlWysfed9i9IzLTAuMhgmsJwPT2k+OM06m+pRP1WUqPkmS6wVCe+ZJZKyLg3I=
-X-Gm-Gg: AZFdTZea20JDP5fRgaP6abrm3oB+VndpBGbY3O2LDwe2P0PBXTcHN5E7BB18ON7+Ja8
-	vhw8xD+yl2ivAz4i+GQj8tpFFKQ6hwo2QzRn+VyPIz8/tmlnCPQb7WhgszfitcV5r8tnRvVNDWN
-	7x4TjyeBDJT4xPQTL/BU/Q5U8nyYUZvX3j8H1RCJaEvrfnjxF2HHal3nFARz7BZLbO+w9+FUo2h
-	juoVFlrDsA9uno+MYFYJQqp9hV+Xb7rs5c0oq322xqVRbD6IKH0a74hoZGVCl8zy/wV/GbOqOKW
-	RPR+XPG9fHyb0LUJ69/Un5q4wPu2M5q8XDwutr6iscRwrj7DsB6d1j2CUfTDGZwJTHiUHQ7sY8m
-	PY6lmWpPrSsLoOEN7TLiEnhBBhyxxBE9SZdDf1XsNpJOoqKbpuO8oYvCJT9gC8IUPGW7LrgoFzl
-	E19kZmRb/s00OjV9xKiPWk2/hExy0RKbQUb9jKq0ysfQHOETvEo7oBnabhBM2vyTyea9ACJvPdC
-	MynKsMW7H3RpWTFiofbI0c9SoVSOLTfnvZoVAGkDn/mO0Xfa/fVkbyv3G1fqXwyULJDJn+1kShP
-	6p5NOaIEBnCdrZ41f+Z0rZhA4dfYUUI9L65rxVJTyoAgjlmbthuFucaDF4gVlyT6SCXAMRiU2xU
-	bHNpUSUs98gJNZ+sPtX0kCClZH9AbOyBkrt0=
-X-Received: by 2002:a05:6a00:f87:b0:8f2:3cdd:b8a9 with SMTP id d2e1a72fcca58-8f274b9f4afmr3403327b3a.6.1797997318834;
-        Tue, 22 Dec 2026 19:41:58 -0800 (PST)
+        bh=BVpvCbsUbTW9Hqi09bg5adSHvXdFrQoaQ5uObu6sKF8=;
+        b=zFdXK73vr3B34VvLVYk0KGVbcGcnxkTUmUx+PDaWK8jNNISn9fTh4JYah8JjS3HWIV
+         +B0bV56dEVwMpCtuGOAGXVVS49sZ1ns4WjTvNYDSdRixodidYJHrTCV9C77ktojmhTiI
+         /+okuWeEAK3L/mKai9V3lXvoI3+vjN4Y9fCrYgKqxqQv42uWiFhFkOio8MOr2yd1iFGu
+         42aXcTSLoD5rTY2Ky2Y1ZPXlFi1weKWoNg7RBMxXqmfZzy+9teJGubuO15iGjGI1MzDU
+         vz4rkWJJdIwUh8hjljyamh4YaaBOS7DIlz3hDC6y5+rSSfGfDH/Bpm8neQnOtGzZs3XA
+         FVtA==
+X-Forwarded-Encrypted: i=1; AL+hErHZUMJqlNagUJGefcscg4txcMqbcqIIesDbBBy3EAN2iTL4aOo6lm6i0qVf35/Ro8dHIhDgC7T4WMFt0GwIvhhz@lists.infradead.org
+X-Gm-Message-State: AB4q+uFV7Rdi4OwNRo57cjn5yMqzlRXT4dVvS/i70IF4HRdToqMJ+a+M
+	FIe6zKS8gk60OE1P4Xz5zNpxl11KVIPlgd/SDgtaGYuJgcmB7ItJlrF9Xcg7wU921is=
+X-Gm-Gg: AZFdTZd+y+yUdovGlLhSgyK9guD61pBdXcXeor6faN0imdWrz5YV73yfXFe5iPevit5
+	0LV+AedPDIKJLc/mr3hvx6GoEYbQ7JnTWlVxsW6aLjEUh4wO6DSoM5bJqYdh8OTn3UzStr35y7X
+	DpVvDdioNV8uMBuo2LaBXBDOE/+YHfgmA9745TUYgrT0jxnU20Yd63X9GGgKDTCLcWxQOTrxQ23
+	h/K8UFu7rDq9kra4g405gsrqvttDXkDB6Q5/HYsmyW6K6/nSdbyvt6ORS07G0tEFQ0rUJf0ND38
+	HlwVTxqh0k8U2RW+ArJqiLIenc0CBytXVJci4anIMqT1Mdm+EiNSLNFd84CKb/UJQltVeUCU/fl
+	1fSlvpkYjSS6wj/tph3ZWtRknp7krXyQq7MkMUhTFEK6snhNbIqSk4Esv/mWXbxbapjMrT9BTf/
+	m7jBCOZR8z4wjNEWMKu69xXNMPF3cuGTVdEFd/pXWcAr8RBJZ8nRYDUtlpsUS39UvuVLPBIiY5C
+	6TgcFJ8tv9zU8REz7iGFOc2uW3VZjwtjeMaz99u7r7Y/rjfvwcLs3NxsEtm0n6hvfG14QSLzLD9
+	kWQUuAhISGewX8BF4qHXbIVQ0H/+93cmhhegaZs3GPwt7qeJANkkCcAcqGYitTcJpvTqFPiJcrd
+	OjHkodHWVu/Zq
+X-Received: by 2002:a05:6a00:181c:b0:8f2:3809:5782 with SMTP id d2e1a72fcca58-8f274e34a36mr3061416b3a.58.1797997366960;
+        Tue, 22 Dec 2026 19:42:46 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.41.49
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.42.37
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:41:58 -0800 (PST)
+        Tue, 22 Dec 2026 19:42:46 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -101,9 +101,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 15/25] arm_mpam: Unbind a request PARTID from a policy entry
-Date: Wed, 23 Dec 2026 11:39:10 +0800
-Message-Id: <20261223033920.69380-16-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 20/25] arm_mpam: Map multiple request PARTIDs in one update
+Date: Wed, 23 Dec 2026 11:39:15 +0800
+Message-Id: <20261223033920.69380-21-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -111,8 +111,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_194200_117709_B6A7AF6E 
-X-CRM114-Status: GOOD (  17.47  )
+X-CRM114-CacheID: sfid-20261222_194248_090783_B774418A 
+X-CRM114-Status: GOOD (  18.95  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,166 +132,215 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A policy entry can be reused once its requests have been redirected.
-Restore identity mappings for retired legacy PARTIDs and the default
-mapping for retired extended PARTIDs before releasing the old binding.
+An edit to a shared policy can change the allocations of several groups.
+Apply their request mappings as one batch so a failed write can be
+rolled back for all affected groups.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  | 83 +++++++++++++++++++++++++++------
- drivers/resctrl/mpam_internal.h |  1 +
- 2 files changed, 69 insertions(+), 15 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 78 +++++++++++++++++++++++++--------
+ drivers/resctrl/mpam_internal.h |  9 ++++
+ 2 files changed, 68 insertions(+), 19 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index bce7a91b0..e2d57a5c5 100644
+index bf209ddff..b703b81d5 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -3160,6 +3160,17 @@ static int mpam_access_policy_map(struct mpam_msc *msc, u16 reqpartid,
- 	return ret;
- }
+@@ -4,6 +4,7 @@
+ #define pr_fmt(fmt) "%s:%s: " fmt, KBUILD_MODNAME, __func__
  
-+static u16 mpam_legacy_partid_max(void)
-+{
-+	return READ_ONCE(mpam_partid_max);
-+}
-+
-+static u16 mpam_retired_intpartid(u16 reqpartid)
-+{
-+	/* Only the legacy range is safe for an identity mapping on every MSC. */
-+	return reqpartid <= mpam_legacy_partid_max() ? reqpartid : 0;
-+}
-+
- struct mpam_map_change {
+ #include <linux/acpi.h>
++#include <linux/overflow.h>
+ #include <linux/atomic.h>
+ #include <linux/arm_mpam.h>
+ #include <linux/bitfield.h>
+@@ -3251,6 +3252,7 @@ struct mpam_map_update {
+ 	struct mpam_component	*scope;
+ 	void			*old;
+ 	void			*target;
++	u16			reqpartid;
+ 	bool			prepared;
+ };
+ 
+@@ -3269,6 +3271,7 @@ struct mpam_map_change {
  	struct list_head	list;
  	struct mpam_msc		*msc;
-@@ -3230,14 +3241,15 @@ static int mpam_commit_policy_maps(struct mpam_component *scope, u16 reqpartid,
- 	return scope->policy_mapping_failed ? -EIO : ret;
+ 	struct mpam_component	*scope;
++	u16			reqpartid;
+ 	u16			old_intpartid;
+ 	u16			target_intpartid;
+ 	bool			attempted;
+@@ -3365,6 +3368,7 @@ static int mpam_snapshot_policy_maps(struct mpam_map_update *update,
+ 
+ 		change->msc = msc;
+ 		change->scope = scope;
++		change->reqpartid = reqpartid;
+ 		change->target_intpartid = target;
+ 		list_add_tail(&change->list, changes);
+ 		ret = mpam_access_policy_map(msc, reqpartid, &change->old_intpartid,
+@@ -3380,7 +3384,7 @@ static int mpam_snapshot_policy_maps(struct mpam_map_update *update,
+ 	return 0;
  }
  
--static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
--				  struct mpam_policy *policy,
--				  struct list_head *mscs)
-+static int mpam_change_policy_scope(struct mpam_component *comp, u16 reqpartid,
-+				    struct mpam_policy *policy, bool unbind,
-+				    struct list_head *mscs)
+-static int mpam_commit_policy_maps(u16 reqpartid, struct list_head *changes)
++static int mpam_commit_policy_maps(struct list_head *changes)
  {
- 	struct mpam_component *scope = comp->partid_scope;
--	void *target = policy ? (void *)policy : xa_mk_value(0);
- 	struct mpam_map_change *change, *tmp;
--	void *old;
-+	struct mpam_policy *previous;
-+	void *old, *target;
-+	u16 intpartid;
+ 	struct mpam_map_change *change;
  	int ret;
+@@ -3390,7 +3394,7 @@ static int mpam_commit_policy_maps(u16 reqpartid, struct list_head *changes)
+ 			continue;
+ 
+ 		change->attempted = true;
+-		ret = mpam_access_policy_map(change->msc, reqpartid,
++		ret = mpam_access_policy_map(change->msc, change->reqpartid,
+ 					     &change->target_intpartid, true);
+ 		if (ret)
+ 			goto restore;
+@@ -3403,7 +3407,7 @@ static int mpam_commit_policy_maps(u16 reqpartid, struct list_head *changes)
+ 	list_for_each_entry_reverse(change, changes, list) {
+ 		if (!change->attempted)
+ 			continue;
+-		if (mpam_access_policy_map(change->msc, reqpartid,
++		if (mpam_access_policy_map(change->msc, change->reqpartid,
+ 					   &change->old_intpartid, true)) {
+ 			change->scope->policy_mapping_failed = true;
+ 			ret = -EIO;
+@@ -3437,6 +3441,7 @@ static int mpam_prepare_policy_maps(u16 reqpartid,
+ 			return -EINVAL;
+ 
+ 		update->scope = scope;
++		update->reqpartid = reqpartid;
+ 		update->target = policy;
+ 		if (!policy && !unbind)
+ 			update->target = xa_mk_value(0);
+@@ -3485,42 +3490,53 @@ static void mpam_publish_policy_binding(struct mpam_map_update *update,
+ 		new->nr_bindings++;
+ }
+ 
+-static int mpam_change_policy_scopes(u16 reqpartid,
+-				     const struct mpam_policy_selection *selection,
+-				     unsigned int count, bool unbind,
+-				     struct list_head *mscs)
++/* Each binding set owns a distinct request PARTID. */
++static int mpam_change_policy_sets(const struct mpam_policy_binding *bindings,
++				   unsigned int count, struct list_head *mscs)
+ {
+ 	struct mpam_map_change *change, *tmp;
+ 	struct mpam_map_update *updates;
++	unsigned int total = 0, prepared = 0, i;
  	LIST_HEAD(changes);
+-	unsigned int i;
+ 	int ret;
  
-@@ -3252,27 +3264,54 @@ static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
- 	if (policy && list_empty(&policy->configs))
- 		return -EINVAL;
- 
-+	/*
-+	 * A live group selecting the default is tracked for replay. A
-+	 * retired group restores its unused mapping without a replay record.
-+	 */
-+	target = policy;
-+	if (!policy && !unbind)
-+		target = xa_mk_value(0);
-+
- 	old = xa_load(&scope->policy_bindings, reqpartid);
- 	if (old == target)
+-	if (!reqpartid)
+-		return -EINVAL;
+-	if (!count)
++	for (i = 0; i < count; i++) {
++		if (!bindings[i].reqpartid)
++			return -EINVAL;
++		if (check_add_overflow(total, bindings[i].count, &total))
++			return -EOVERFLOW;
++	}
++	if (!total)
  		return 0;
-+	previous = xa_is_value(old) ? NULL : old;
  
- 	/* Reserve metadata before touching registers. */
--	ret = xa_reserve(&scope->policy_bindings, reqpartid, GFP_KERNEL);
--	if (ret)
--		return ret;
-+	if (target) {
-+		ret = xa_reserve(&scope->policy_bindings, reqpartid, GFP_KERNEL);
+-	updates = kcalloc(count, sizeof(*updates), GFP_KERNEL);
++	updates = kcalloc(total, sizeof(*updates), GFP_KERNEL);
+ 	if (!updates)
+ 		return -ENOMEM;
+ 
+ 	guard(mutex)(&mpam_policy_lock);
+-	ret = mpam_prepare_policy_maps(reqpartid, selection, count, unbind, mscs,
+-				       updates, &changes);
++	ret = 0;
++	for (i = 0; i < count; i++) {
++		const struct mpam_policy_binding *binding = &bindings[i];
++
++		ret = mpam_prepare_policy_maps(binding->reqpartid, binding->selection,
++					       binding->count, binding->retire, mscs,
++					       &updates[prepared], &changes);
++		prepared += binding->count;
 +		if (ret)
-+			return ret;
++			break;
 +	}
+ 	if (!ret)
+-		ret = mpam_commit_policy_maps(reqpartid, &changes);
++		ret = mpam_commit_policy_maps(&changes);
  
- 	ret = mpam_snapshot_policy_maps(scope, mscs, reqpartid, &changes);
- 	if (ret)
- 		goto release;
+-	for (i = 0; i < count; i++) {
++	for (i = 0; i < prepared; i++) {
+ 		struct mpam_map_update *update = &updates[i];
  
--	ret = mpam_commit_policy_maps(scope, reqpartid,
--				      policy ? policy->intpartid : 0, &changes);
-+	if (old) {
-+		u16 expected = previous ? previous->intpartid : 0;
-+
-+		list_for_each_entry(change, &changes, list) {
-+			if (change->old_intpartid != expected) {
-+				scope->policy_mapping_failed = true;
-+				ret = -EIO;
-+				goto release;
-+			}
-+		}
-+	}
-+
-+	if (unbind)
-+		intpartid = mpam_retired_intpartid(reqpartid);
-+	else
-+		intpartid = policy ? policy->intpartid : 0;
-+
-+	ret = mpam_commit_policy_maps(scope, reqpartid, intpartid, &changes);
- 	if (ret)
- 		goto release;
- 
- 	xa_store(&scope->policy_bindings, reqpartid, target, GFP_NOWAIT);
--	if (old && !xa_is_value(old))
--		((struct mpam_policy *)old)->nr_bindings--;
-+	if (previous)
-+		previous->nr_bindings--;
- 	if (policy)
- 		policy->nr_bindings++;
- 	goto free;
-@@ -3287,15 +3326,29 @@ static int mpam_bind_policy_scope(struct mpam_component *comp, u16 reqpartid,
+ 		if (!update->prepared)
+ 			continue;
+-
+ 		if (ret)
+-			xa_release(&update->scope->policy_bindings, reqpartid);
++			xa_release(&update->scope->policy_bindings, update->reqpartid);
+ 		else
+-			mpam_publish_policy_binding(update, reqpartid);
++			mpam_publish_policy_binding(update, update->reqpartid);
+ 	}
+ 	list_for_each_entry_safe(change, tmp, &changes, list) {
+ 		list_del(&change->list);
+@@ -3530,6 +3546,30 @@ static int mpam_change_policy_scopes(u16 reqpartid,
  	return ret;
  }
  
--int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
--		     struct mpam_policy *policy)
-+static int mpam_change_policy_binding(struct mpam_component *comp,
-+				      u16 reqpartid, struct mpam_policy *policy,
-+				      bool unbind)
- {
- 	lockdep_assert_cpus_held();
- 	if (!mpam_is_enabled())
- 		return -EIO;
- 
- 	guard(srcu)(&mpam_srcu);
--	return mpam_bind_policy_scope(comp, reqpartid, policy, &mpam_all_msc);
-+	return mpam_change_policy_scope(comp, reqpartid, policy, unbind,
-+					&mpam_all_msc);
++static int mpam_change_policy_scopes(u16 reqpartid,
++				     const struct mpam_policy_selection *selection,
++				     unsigned int count, bool retire,
++				     struct list_head *mscs)
++{
++	const struct mpam_policy_binding binding = {
++		.selection = selection, .count = count,
++		.reqpartid = reqpartid, .retire = retire,
++	};
++
++	return mpam_change_policy_sets(&binding, 1, mscs);
 +}
 +
-+int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
-+		     struct mpam_policy *policy)
++int mpam_change_policy_batch(const struct mpam_policy_binding *bindings,
++			     unsigned int count)
 +{
-+	return mpam_change_policy_binding(comp, reqpartid, policy, false);
++	lockdep_assert_cpus_held();
++	if (!mpam_is_enabled())
++		return -EIO;
++
++	guard(srcu)(&mpam_srcu);
++	return mpam_change_policy_sets(bindings, count, &mpam_all_msc);
 +}
 +
-+/* The caller has moved the CPUs and tasks off this request PARTID. */
-+int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid)
-+{
-+	return mpam_change_policy_binding(comp, reqpartid, NULL, true);
- }
- 
- static char *mpam_errcode_names[16] = {
+ int mpam_change_policy_bindings(u16 reqpartid,
+ 				const struct mpam_policy_selection *selection,
+ 				unsigned int nr_selections, bool unbind)
 diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index f25c5ec5d..3c87051c5 100644
+index 60bd83393..cbf8af481 100644
 --- a/drivers/resctrl/mpam_internal.h
 +++ b/drivers/resctrl/mpam_internal.h
-@@ -542,6 +542,7 @@ struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp);
- int mpam_free_policy(struct mpam_policy *policy);
- int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
- 		     struct mpam_policy *policy);
-+int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid);
- int mpam_configure_policy(struct mpam_policy *policy, struct mpam_component *comp,
- 			  const struct mpam_config *cfg);
+@@ -392,6 +392,13 @@ struct mpam_policy_control {
+ 	struct mpam_config	cfg;
+ };
  
++struct mpam_policy_binding {
++	const struct mpam_policy_selection	*selection;
++	unsigned int				count;
++	u16					reqpartid;
++	bool					retire;
++};
++
+ struct mpam_component {
+ 	u32			comp_id;
+ 
+@@ -559,6 +566,8 @@ int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
+ 		     struct mpam_policy *policy);
+ int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid);
+ void mpam_policy_disable(void);
++int mpam_change_policy_batch(const struct mpam_policy_binding *bindings,
++			     unsigned int count);
+ struct mpam_policy *mpam_get_shared_policy(struct mpam_component *scope,
+ 					   const struct mpam_policy_control *controls,
+ 					   unsigned int count);
 -- 
 2.39.2 (Apple Git-143)
 
