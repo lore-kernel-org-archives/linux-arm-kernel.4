@@ -2,94 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06FD7606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 167C2606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a3Z3RFUZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=oAlNrkT9;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VzcYKIR0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X8adm4TM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Vxt/tq/7;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MRv0katY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=rdssAP76iu8TvA4XaquKn7w8fF7pPTURjxuLEPBAuGc=; b=a3Z3RFUZvRkPtG
-	TCgdGj1+KiWMgBi/Yy3MZZ3fES4R8tB10nCOGMwkRV5usBUGtmdqkss1JxdzWE3sG0FfRFEcIGqaf
-	PGdH32+K3nYeBrjdiGRCuv0JuTzJiCwEHklQUY2xHvHhw4wZrzVQ7LjMC6cHT7L3oyRkF2C165nK3
-	Fafz+H2Hd6hY0l/wjhhEoxl86W2+hribJqYnnj+9UyC9Ehx/hrjshiWERxFz4Svlq5UuZZ/W26HvM
-	lKSg9mKoUlYm8KkEm+BsVoCKrrUFC/CXkH2r304xDrusk6n4E9vb2f5Lro4Oh9g9ZL0Yiqn99dmeV
-	KZWgYUFfEWxtXJ5d2QgA==;
+	List-Owner; bh=hf+62QAXBCtc+nyPPy8Rz3jORrjqNQX7sDjjGBiXzdQ=; b=X8adm4TMXo7u2M
+	M+W85VVioC1dTjLMRwqxbrlY6/Z6h6t0YnasATamZH0HZ09M03ZgEZCPUbTsVBtLG8dLrAImTqyc0
+	lBMGHaAwCgVQQsGzHdIJhgKfT5pxTvk6pg6QTnxm64uHCbz4bEmJbP2VHQf7Ekk3vDyX3/V6Y7Kao
+	zPpX20ylRCHPt23b/PnZNvKutsI/h8GUS3sXFeuLVDCL+JrQFFLIL4XcCntbeA6eQ5IXHCJN2mq+b
+	WTvdScpt/9DZ4gj8VsUfCmcoNoqcahaWWjTJGi2LmRiz70LSmwTEd9DWSmnJde/IzxHZN4yMGIaz6
+	AD2j+47QSKDhga2UUrEQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDN6-0000000CIh0-19PS;
-	Wed, 23 Dec 2026 03:50:36 +0000
+	id 1xgDN5-0000000CIfC-37Ze;
+	Wed, 23 Dec 2026 03:50:35 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDLp-0000000CHti-2BBl
+	id 1xgDLi-0000000CHr4-1OHy
 	for linux-arm-kernel@bombadil.infradead.org;
 	Wed, 23 Dec 2026 03:49:26 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
 	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
 	Content-Type:Content-ID:Content-Description;
-	bh=rdssAP76iu8TvA4XaquKn7w8fF7pPTURjxuLEPBAuGc=; b=oAlNrkT9wAMwkJgU8KE6WTnkiY
-	Va4VRY3gKpKMgDzsNrcIGp0v4A592am/pBSdzVlUF0E0xB5elLdAlEvVkhTbD42QUXYz//UhKYtsu
-	nI2nWr2vZTmz98lFQZquj8CEic4omRjpMfpfB2CnkNu/PAf+PxQh65mTMkCb9/KeR6/ZZS+CwLRu/
-	k6HoXH+9Mzlu/LV9v+0ter6a6SiK+PYf7dcX48O7Y/WEbLmwvFcRNT8Jt2Z9HcneguLXwXA16Rbhn
-	KDR0bFFBUkdt/Q/5uybnbFKDjNFlmen45fTpy0JXtjTEMJtX1FGA1IFuidQeQOntcHw61kXtVFC+X
-	ePoQSGTw==;
-Received: from mail-ua1-x935.google.com ([2607:f8b0:4864:20::935])
+	bh=hf+62QAXBCtc+nyPPy8Rz3jORrjqNQX7sDjjGBiXzdQ=; b=Vxt/tq/78mWZLiyKGxTjpi9s0c
+	pADwg3qnc4xs7hIDj4YR6MMoB57UOLGF8/TyGO8yr8BeTiwN6uR94PZjPQSKYmRnz7CgaKsOv5SgE
+	mnblyX89MiiTQrXk33mcXRtvKkOs47ajkCHa0NMjwR4vmD0XNrnWyseI2u/mA0fNwtu9D17NmAFUa
+	MeN6kD3NWPF7OXMUdTU3vUFx3cDB49Pk6EXCEDNsuHSU2ofIbJNmcgJXQALQYMkrEhc0HAGl96I6U
+	hz0owNwWM7SBIf5pQ+RwYfcz5iA4O9OydrprHtDzUY3J1uDzMei31F/0QxeKun5zdZySyxIAcPAY/
+	x5c+2jlg==;
+Received: from mail-pl1-f173.google.com ([209.85.214.173])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDLk-0000000BtKj-1LxZ
+	id 1xgDLR-0000000BtH3-3TGt
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:49:15 +0000
-Received: by mail-ua1-x935.google.com with SMTP id a1e0cc1a2514c-9a3703e7e96so728834241.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:49:11 -0800 (PST)
+	Wed, 23 Dec 2026 03:49:04 +0000
+Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f776e574d7so8656045ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:48:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997750; x=1798602550; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1797997731; x=1798602531; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rdssAP76iu8TvA4XaquKn7w8fF7pPTURjxuLEPBAuGc=;
-        b=VzcYKIR03sv5nCUw2nGxM3jKhRevAfWnkch+MIe/1n3Jf5v2KPuF/LjqB7WRYVobgB
-         Hsk0/KS+KToIR18tLW/f0oyNbIbLlvbkYUSQICvBZWIgXHOJkkGGK8eLuNUuYQWI6rf4
-         Y7GLFN2GSiBDFqytAzP8WvZ7iVNbgnYMMh10qeLL5sZHTUk0RgM0sovvxTYhAplTW4Sr
-         hyPnvgOQO2yFJNI3S73BZirDQ7KNLVWvu9xZGdhwTKrZnPQtk0KswrzKVdi3F7HP/L31
-         FtxuFCmGIh/BKJ/8uHMsIIrwxuLwzqdjKB/o79lrawCZ6sTV0zaake7D+xqTyCEAjRat
-         JxRg==
+        bh=hf+62QAXBCtc+nyPPy8Rz3jORrjqNQX7sDjjGBiXzdQ=;
+        b=MRv0katY2AaETW9015Vpe++1MUIVEwN3wSkWPMoCXTsnqHW8sSFGEszGCOZtNsx8yF
+         jCAIU9QuX0/H1cvas2r8TkbqL8WPLhs0ZaeO+rMeGTGFNhlJpg/1/9gCTmzhgLbUf5Yj
+         Pp1xWKWtU+lImPHT7BawcGj1ffYecAs8Jb7Ezvk7S+JgdwxJVI73aOkZgm8HbQ3GzYLI
+         GXv+rl6I7cXYZ+E2lazpwahVaYvb1OlJdqDsdF9VdbP8tgF7F8HrjbLAobLog5WwSqWZ
+         sesHbSiQWt9f+aTtvQfa/akIAhu6gRojBxgIOaEmabrWghGr9g7A9+MEN1M7fXSRcbRP
+         9UKw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997750; x=1798602550;
+        d=1e100.net; s=20260707; t=1797997731; x=1798602531;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rdssAP76iu8TvA4XaquKn7w8fF7pPTURjxuLEPBAuGc=;
-        b=PAr6HHPVQrdQ3Piy5wn52Je9xGTlk15Mr5v3aC5EvB3VV7O8pMkIRdAYgnD/8PDtCm
-         F+/KsUF/vmxrUewpy4pVH8RDEDAt2ruufnUmmIfvbk4ehwWomERg9pf/EEiotcWV+8Sh
-         cCi7yoAtRQBEWUIr96W2v6ipI5mOImjDmZey5G1pgAhSwiJVHinakj2XXuY4Xfi93sxq
-         SOsySFlwOTjQjJs7SxLY0abf6E9trvuk1rR/ex9Sv2NB+oNsjOLmrqMVLXl9nrVzlPKZ
-         vFBPXjY2K+4cVbmVCtWqLRyrG8zQNefmJknVxV3VFkArAMfwKxWKhLjGiwY9ZBaSM7Ry
-         F8yQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaqVX5ocw3CDHh/3EVvGlf/pOS+GXmxQszGmd9KDPsrQJCkm3/O5u4EUGwkRwxF/rhbq7+PrEj9HYnVLI0ZOiO@lists.infradead.org
-X-Gm-Message-State: AB4q+uFZvAsoXxdkNqYFeJDaJwPwhJv2QqxZHPxkUqqwuQAPhx2xqkCP
-	V8C3Zl4kD7Za+Qf2cgJ4XMqgHZo0TN4m241VEKGzrgwuLnfg9s2XZ346FRBEB69CGv6Ehrg/Q1d
-	Tdvc5PZo=
-X-Gm-Gg: AZFdTZfx+uUxzbPafcnw4K9ju3mc9rZBmSmQ1XDEpKrwZzUUYsQPcC/qR6rjrC8Sd1p
-	d344EnK3BbxdP9U8qCuxT1uyPVkshDp3639Y5poWZi9dNkJHB4I1875V67u6BSBOhylG7ZXTqFD
-	wU61ob8OSG31lK52+FOkARPqfK60m6umjO+Z1pexcJN0E0xYALDOceHGZQzrRmcwhB1YfLrnEBU
-	a8aIRKgPYCE5TpZFmbVBidn8bwdY5cKCzUE2I1LqqS2Jyglkv4IwoxEAxyimXjupFsqFFtKHpiB
-	kD3O6raUaRI9FV8lhCTADP3sG7CzA9O1olQWMR3ASEAm/BCOTbpvqVTFegSX//361zjy3VGek2C
-	vGkc6AohRhEQtHrGNJh4k8x4S8nCgBz7GElMzT3EVmBSWVs/dVnjvTeo+NnpIQ+CaRD7FV7xF2H
-	TT4jDqEQlJtP5+L+1pQh+f2c/qYNfKKM/5DSPAF3ielZomw/ALMf62eDHEiC/eotjb7a1GnKgdU
-	kwnozvPfaPZq6RburHk3oELvpvP+1jStfVE6UYaM5SDGHoorb1EMO48EdcObGC0lPDUZ+FPzDUz
-	uzzFAlSedR0vRmgOBW8o+gVRZ7i/gm6QZHnDzzRCiWi9SmQlY25XxwqoXS0QGQY5lt2bJjWhQfg
-	xGNQobYqDhLVH
-X-Received: by 2002:a05:6a00:4219:b0:8df:f722:c19c with SMTP id d2e1a72fcca58-8f274e0dafdmr3449876b3a.57.1797997280666;
-        Tue, 22 Dec 2026 19:41:20 -0800 (PST)
+        bh=hf+62QAXBCtc+nyPPy8Rz3jORrjqNQX7sDjjGBiXzdQ=;
+        b=TKzECOhXHYoyXEKrI79oH56TW7ijAYY9ygDAVhKKAElkiwOznGCi1k29ns9zNjes01
+         l3Vw/jq4Z1xrm9CJAW7i0Nl7VbaXRmjKIHe+TrKo1O6Arj7xoTrFnkcV6LXxrmiHHtOe
+         GLxgH2R7JC+khNEDKCsifC3gpLgOGYyGj1f/i0ewiii6+nnnuX0/p3zP9e0VsVIoKoj6
+         YeuymKYbF7n9GCUmwCWI2O40HnlfyKFhUVECmdnMRb5WCal+u/tRRVENrTU4YdKxm+c3
+         3tgvO/DYTM9xCzmXK5FnTS8uekbUpJNzUV0PaQihfL+1jINR4vxU4dwRbkKqWHtLBMQo
+         CuaA==
+X-Forwarded-Encrypted: i=1; AL+hErFrUGyQunicR7z/o5b6X8HJaBe6IVOX039WmOogwYDSdrViuE8qtFcvnsjhDxbh+TgbXu+FqdAERYvq6vS4LDqN@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlJYnP66Bwqg4aHl7KJWlLT17nV6Q8JkJG1sx8DfzjL8UXsp0e
+	nC8ysfKaNYXDXV4JJ764+n5mA7k+Xs6PnaCLCCu+0TUNjkGMqmaO7yC4PrNs9tXFLcB8W0JhXMA
+	RjmL7+LM=
+X-Gm-Gg: AZFdTZccL0Hd/Rpw7/KYPLUW2I/9964yQlne3MG2dPsWd86buboXcX/caL4fQggOyGy
+	HwHYel6qlIV7SNxWszrGvuHQLpIZeOStAG/+wExqirDNFnHOp1+l9zGit79B3D+ZbkyFvLNx5cn
+	3fWtNrl7WHZOjtmRDNVKLR2kLnV5b1+Td+dis7DtXTOw38UJjBGuq2mzS3VwfzMbqjr4ezfxnIM
+	SS541p/e4SJSKY+lzMVz+YAWpAOq6mIc708e3nDuL1123UU2iLk7EFJyVq7TF439mbgLnEtJ92A
+	IhNARSX/MzI4MutyT8+rFamjqfzmh2kc1VcKZBAkaHecPkKuSfd3ljbThuSWmJKi2YfxWyxvTnx
+	4FyWcU6tKsUrjCpHg1Yw2PVlgYAOwCRcUcoJzh1jHptlVb49T8t5Og2LVwidFG5g84DWgHzSsls
+	tF4kO8h+Na0fioY2xi+p60+/DC8ZoMbLua4T+f3qVjbYeKX8qW5BjrzvfMoZLJUJFLVO1wQtOQN
+	t8Ap1LSUCpw/iw9Szfal99uRoH0mAuQbeL0SSpC35bl0xySCe403Bvq8gdGSvv9nCQs8FDxt7rZ
+	GWTX9v1UowD71TEhMjgYGk17K6FNZlmJS3Uyru45JNbimdbVKIU/Mr9GFC6DWyaZi+MgihGVwfV
+	Cp+W5GbdB1wuc
+X-Received: by 2002:a17:90b:1c09:b0:3b9:bda1:a6bb with SMTP id 98e67ed59e1d1-3bbbb7df0a3mr3983631a91.58.1797997242400;
+        Tue, 22 Dec 2026 19:40:42 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.41.11
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.40.32
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:41:20 -0800 (PST)
+        Tue, 22 Dec 2026 19:40:41 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -118,9 +118,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 11/25] arm_mpam: Set the request PARTID limit for policy groups
-Date: Wed, 23 Dec 2026 11:39:06 +0800
-Message-Id: <20261223033920.69380-12-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 07/25] resctrl: Report errors when group allocation reads fail
+Date: Wed, 23 Dec 2026 11:39:02 +0800
+Message-Id: <20261223033920.69380-8-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -128,8 +128,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_034912_807364_9F5ACBD4 
-X-CRM114-Status: GOOD (  19.20  )
+X-CRM114-CacheID: sfid-20261223_034854_826481_C588483B 
+X-CRM114-Status: GOOD (  19.10  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -149,187 +149,146 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Separating request PARTIDs from allocation entries gives policy groups a
-wider request range. That range still has to fit all requestors and
-MSCs, including the internal range of any narrowing resource that
-requires identity mappings.
+A failed allocation lookup can otherwise appear as a valid default in
+schemata. Return the error so users can distinguish the failure from a
+group using its default settings.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  | 68 ++++++++++++++++++++++++++-------
- drivers/resctrl/mpam_internal.h |  1 +
- 2 files changed, 56 insertions(+), 13 deletions(-)
+ fs/resctrl/ctrlmondata.c | 26 ++++++++++++++++++--------
+ fs/resctrl/internal.h    |  2 ++
+ fs/resctrl/policy.c      | 12 ++++++++++++
+ include/linux/resctrl.h  |  3 +++
+ 4 files changed, 35 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index bf62b5cb2..ffa4e542f 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -158,6 +158,7 @@ static DEFINE_MUTEX(mpam_cpuhp_state_lock);
-  * Generating traffic outside this range will result in screaming interrupts.
-  */
- u16 mpam_partid_max;
-+u16 mpam_policy_partid_max;
- u8 mpam_pmg_max;
- static bool partid_max_init, partid_max_published;
- static DEFINE_SPINLOCK(partid_max_lock);
-@@ -287,6 +288,14 @@ static void mpam_assert_partid_sizes_fixed(void)
- 		WARN_ON_ONCE(!partid_max_published);
+diff --git a/fs/resctrl/ctrlmondata.c b/fs/resctrl/ctrlmondata.c
+index 718cda02a..3d39139c1 100644
+--- a/fs/resctrl/ctrlmondata.c
++++ b/fs/resctrl/ctrlmondata.c
+@@ -399,13 +399,14 @@ ssize_t rdtgroup_schemata_write(struct kernfs_open_file *of,
+ 	return ret ?: nbytes;
  }
  
-+static u16 mpam_component_cfg_max(struct mpam_component *comp)
-+{
-+	if (!comp->partid_scope || comp->partid_scope->scope_nr_intpartids > 1)
-+		return mpam_partid_max;
-+
-+	return mpam_policy_partid_max;
-+}
-+
- static int __mpam_read_reg(struct mpam_msc *msc, u16 reg, u32 *res)
+-static void show_doms(struct seq_file *s, struct resctrl_schema *schema,
+-		      char *resource_name, int closid)
++static int show_doms(struct seq_file *s, struct resctrl_schema *schema,
++		     char *resource_name, u32 closid, bool group)
  {
+ 	struct rdt_resource *r = schema->res;
+ 	struct rdt_ctrl_domain *dom;
+ 	bool sep = false;
+ 	u32 ctrl_val;
++	int ret;
  
-@@ -469,14 +478,16 @@ int mpam_register_requestor(u16 partid_max, u8 pmg_max)
- 	guard(spinlock)(&partid_max_lock);
- 	if (!partid_max_init) {
- 		mpam_partid_max = partid_max;
-+		mpam_policy_partid_max = partid_max;
- 		mpam_pmg_max = pmg_max;
- 		partid_max_init = true;
- 	} else if (!partid_max_published) {
- 		mpam_partid_max = min(mpam_partid_max, partid_max);
-+		mpam_policy_partid_max = min(mpam_policy_partid_max, partid_max);
- 		mpam_pmg_max = min(mpam_pmg_max, pmg_max);
- 	} else {
- 		/* New requestors can't lower the values */
--		if (partid_max < mpam_partid_max || pmg_max < mpam_pmg_max)
-+		if (partid_max < mpam_policy_partid_max || pmg_max < mpam_pmg_max)
- 			return -EBUSY;
- 	}
+ 	/* Walking r->domains, ensure it can't race with cpuhp */
+ 	lockdep_assert_cpus_held();
+@@ -416,16 +417,22 @@ static void show_doms(struct seq_file *s, struct resctrl_schema *schema,
+ 		if (sep)
+ 			seq_puts(s, ";");
  
-@@ -2121,7 +2132,7 @@ static int mpam_reset_ris(void *arg)
- 		return 0;
- 
- 	spin_lock(&partid_max_lock);
--	partid_max = mpam_partid_max;
-+	partid_max = mpam_component_cfg_max(ris->vmsc->comp);
- 	spin_unlock(&partid_max_lock);
- 	for (u32 partid = 0; partid <= partid_max; partid++) {
- 		ret = mpam_reprogram_ris_partid(ris, partid, &reset_cfg);
-@@ -2189,6 +2200,8 @@ static void mpam_reprogram_msc(struct mpam_msc *msc)
- 	mutex_lock(&msc->cfg_lock);
- 	list_for_each_entry_srcu(ris, &msc->ris, msc_list,
- 				 srcu_read_lock_held(&mpam_srcu)) {
-+		u16 partid_max = mpam_component_cfg_max(ris->vmsc->comp);
-+
- 		if (!mpam_is_enabled() && !ris->in_reset_state) {
- 			mpam_touch_msc(msc, &mpam_reset_ris, ris);
- 			ris->in_reset_state = true;
-@@ -2198,7 +2211,7 @@ static void mpam_reprogram_msc(struct mpam_msc *msc)
- 		arg.comp = ris->vmsc->comp;
- 		arg.ris = ris;
- 		reset = true;
--		for (u32 partid = 0; partid <= mpam_partid_max; partid++) {
-+		for (u32 partid = 0; partid <= partid_max; partid++) {
- 			cfg = &ris->vmsc->comp->cfg[partid];
- 			if (!bitmap_empty(cfg->features, MPAM_FEATURE_LAST))
- 				reset = false;
-@@ -2949,6 +2962,35 @@ static void mpam_build_partid_scopes(struct list_head *classes,
- 				comp->scope_nr_intpartids = 0;
- }
- 
-+static u16 mpam_limit_policy_partids(struct list_head *mscs, u16 legacy_max)
-+{
-+	struct mpam_msc_ris *ris;
-+	struct mpam_msc *msc;
-+	u16 max = U16_MAX;
-+	bool capable = false;
-+
-+	lockdep_assert_held(&mpam_list_lock);
-+	list_for_each_entry(msc, mscs, all_msc_list) {
-+		max = min(max, msc->partid_max);
-+		list_for_each_entry(ris, &msc->ris, msc_list) {
-+			struct mpam_component *scope = ris->vmsc->comp->partid_scope;
-+
-+			if (!FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr))
-+				continue;
-+
-+			/* The firmware-described RIS could not be configured. */
-+			if (!ris->nr_intpartids)
-+				return legacy_max;
-+			if (scope->scope_nr_intpartids > 1)
-+				capable = true;
-+			else
-+				max = min_t(u16, max, ris->nr_intpartids - 1);
+-		if (is_mba_sc(r))
++		if (is_mba_sc(r)) {
+ 			ctrl_val = dom->mbps_val[closid];
+-		else
++		} else if (group) {
++			ret = resctrl_policy_get_config(schema, dom, closid, &ctrl_val);
++			if (ret)
++				return ret;
++		} else {
+ 			ctrl_val = resctrl_arch_get_config(r, dom, closid,
+ 							   schema->conf_type);
 +		}
-+	}
+ 
+ 		seq_printf(s, schema->fmt_str, dom->hdr.id, ctrl_val);
+ 		sep = true;
+ 	}
+ 	seq_puts(s, "\n");
++	return 0;
+ }
+ 
+ int rdtgroup_schemata_show(struct kernfs_open_file *of,
+@@ -455,9 +462,12 @@ int rdtgroup_schemata_show(struct kernfs_open_file *of,
+ 		} else {
+ 			closid = rdtgrp->closid;
+ 			list_for_each_entry(schema, &resctrl_schema_all, list) {
+-				if (closid < schema->num_closid ||
+-				    resctrl_policy_managed(rdtgrp))
+-					show_doms(s, schema, schema->name, closid);
++				if (closid >= schema->num_closid &&
++				    !resctrl_policy_managed(rdtgrp))
++					continue;
++				ret = show_doms(s, schema, schema->name, closid, true);
++				if (ret)
++					break;
+ 			}
+ 		}
+ 	} else {
+@@ -968,7 +978,7 @@ int resctrl_io_alloc_cbm_show(struct kernfs_open_file *of, struct seq_file *seq,
+ 	 * either CDP resource are identical and accurately represent the CBMs
+ 	 * used for I/O.
+ 	 */
+-	show_doms(seq, s, NULL, resctrl_io_alloc_closid(r));
++	ret = show_doms(seq, s, NULL, resctrl_io_alloc_closid(r), false);
+ 
+ out_unlock:
+ 	info_kn_unlock(of->kn);
+diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
+index cf5f5594f..b04b84e9d 100644
+--- a/fs/resctrl/internal.h
++++ b/fs/resctrl/internal.h
+@@ -336,6 +336,8 @@ int resctrl_policy_add_info(struct kernfs_node *info);
+ int resctrl_policy_online_domain(struct rdt_resource *r, struct rdt_ctrl_domain *d);
+ bool resctrl_policy_managed(struct rdtgroup *group);
+ bool resctrl_policy_supports_domain(struct rdt_resource *r, struct rdt_ctrl_domain *d);
++int resctrl_policy_get_config(struct resctrl_schema *s, struct rdt_ctrl_domain *d,
++			      u32 closid, u32 *value);
+ int rdtgroup_kn_set_ugid(struct kernfs_node *kn);
+ 
+ static inline const char *rdt_kn_name(const struct kernfs_node *kn)
+diff --git a/fs/resctrl/policy.c b/fs/resctrl/policy.c
+index 073444dfe..735da62f8 100644
+--- a/fs/resctrl/policy.c
++++ b/fs/resctrl/policy.c
+@@ -202,6 +202,18 @@ bool resctrl_policy_supports_domain(struct rdt_resource *r, struct rdt_ctrl_doma
+ 	       policy_ops->supports_domain(r, d);
+ }
+ 
++int resctrl_policy_get_config(struct resctrl_schema *s, struct rdt_ctrl_domain *d,
++			      u32 closid, u32 *value)
++{
++	lockdep_assert_held(&rdtgroup_mutex);
 +
-+	return capable ? max : legacy_max;
++	if (policy_ops && policy_ops == s->res->policy_ops && policy_ops->get_config)
++		return policy_ops->get_config(s->res, d, closid, s->conf_type, value);
++
++	*value = resctrl_arch_get_config(s->res, d, closid, s->conf_type);
++	return 0;
 +}
 +
- static char *mpam_errcode_names[16] = {
- 	[MPAM_ERRCODE_NONE]			= "No error",
- 	[MPAM_ERRCODE_PARTID_SEL_RANGE]		= "PARTID_SEL_Range",
-@@ -3190,7 +3232,7 @@ static void mpam_reset_component_cfg(struct mpam_component *comp)
- 	if (!comp->cfg)
- 		return;
- 
--	for (i = 0; i <= mpam_partid_max; i++) {
-+	for (i = 0; i <= mpam_component_cfg_max(comp); i++) {
- 		comp->cfg[i] = (struct mpam_config) {};
- 		if (cprops->cpbm_wd)
- 			comp->cfg[i].cpbm = GENMASK(cprops->cpbm_wd - 1, 0);
-@@ -3210,7 +3252,7 @@ static int __allocate_component_cfg(struct mpam_component *comp)
- 	if (comp->cfg)
- 		return 0;
- 
--	comp->cfg = kvzalloc_objs(*comp->cfg, mpam_partid_max + 1);
-+	comp->cfg = kvzalloc_objs(*comp->cfg, mpam_component_cfg_max(comp) + 1);
- 	if (!comp->cfg)
- 		return -ENOMEM;
- 
-@@ -3274,16 +3316,9 @@ static int mpam_allocate_config(void)
- 
- static void mpam_enable_once(struct work_struct *work)
+ u32 resctrl_policy_request_count(void)
  {
-+	u16 policy_limit;
- 	int err;
+ 	lockdep_assert_held(&rdtgroup_mutex);
+diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+index 6b2a69a08..7bbdb9a0f 100644
+--- a/include/linux/resctrl.h
++++ b/include/linux/resctrl.h
+@@ -353,6 +353,7 @@ struct resctrl_policy_update {
+  * omitted controls using the default. It must retain the previous bindings
+  * if preparation or programming fails. A backend unable to restore a
+  * binding must prevent reuse of the affected hardware state.
++ * An optional get_config() can return errors for effective allocations.
+  * retire() runs once the group has no assigned tasks or CPUs. An optional
+  * retire() releases backend-only state. An optional disable() handles
+  * an unrecoverable retirement failure at teardown.
+@@ -369,6 +370,8 @@ struct resctrl_policy_ops {
+ 	int (*apply)(const struct resctrl_policy_update *updates, unsigned int count);
+ 	int (*retire)(u32 closid, bool private);
+ 	void (*disable)(void);
++	int (*get_config)(struct rdt_resource *r, struct rdt_ctrl_domain *d,
++			  u32 closid, enum resctrl_conf_type type, u32 *value);
+ };
  
--	/*
--	 * Once the cpuhp callbacks have been changed, mpam_partid_max can no
--	 * longer change.
--	 */
--	spin_lock(&partid_max_lock);
--	partid_max_published = true;
--	spin_unlock(&partid_max_lock);
--
- 	/*
- 	 * If all the MSC have been probed, enabling the IRQs happens next.
- 	 * That involves cross-calling to a CPU that can reach the MSC, and
-@@ -3295,6 +3330,13 @@ static void mpam_enable_once(struct work_struct *work)
- 		mpam_enable_merge_features(&mpam_classes);
- 		mpam_build_partid_scopes(&mpam_classes, &mpam_all_msc);
- 
-+		policy_limit = mpam_limit_policy_partids(&mpam_all_msc,
-+							 READ_ONCE(mpam_partid_max));
-+		spin_lock(&partid_max_lock);
-+		mpam_policy_partid_max = min(mpam_policy_partid_max, policy_limit);
-+		partid_max_published = true;
-+		spin_unlock(&partid_max_lock);
-+
- 		err = mpam_register_irqs();
- 		if (err) {
- 			pr_warn("Failed to register irqs: %d\n", err);
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 8bfc67997..e5a06aaeb 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -510,6 +510,7 @@ extern struct list_head mpam_classes;
- 
- /* System wide partid/pmg values */
- extern u16 mpam_partid_max;
-+extern u16 mpam_policy_partid_max;
- extern u8 mpam_pmg_max;
- 
- void mpam_disable(struct work_struct *work);
+ /*
 -- 
 2.39.2 (Apple Git-143)
 
