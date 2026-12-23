@@ -2,73 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B245606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:36:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3F1606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:41:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JieDq6T2;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yz6fUg25
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwizClic;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvPSB9TJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=lpcD/aEa4Cbmw4p2BVYRjkIOnibACiqtewYTQpS4uAk=; b=JieDq6T2cOCn4J4R6Qwg1LaaKX
-	+zfWK+Z5srSuABpV7g5XiW+m77i/2wDOSkZs61fDIQCjJpyNNysB4WdFBYisp4TgOprgCh0dLe6ZN
-	+ZragilCiWw3B/VyM/totRkzP6qtqVg2T63vJY1ji8KxqPdaP4WCuQNOrqS5locyCuFCnA84c+0in
-	CUk9YpkMISwWApTcaTOcQTE31hlSczTbnZOatzpMw5lw7g8BYgKd0c2T8Xg0hLGMTbdew2X+7ziUP
-	KpSaa4JgQqBpKXULPeYUI+Df/UO3vV5MQ6m4ZcqKAV2gKfpQHnV5WAIo8Z+TGe1WnTuDb8UIqEU/q
-	zifyhvkQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=PUWpeVUMkKJZ6Yb11k0ZC+tUzBjZpSpMgDYiCEwTMzY=; b=hwizClickWaj7y
+	Qvh9+vL8OtBQlZBKedvp34zk03dZ2OpVG0s28698u2xVjbZsbaouV2S07im5/Ul83+Xt+zGfzlcvC
+	gkFgP5ayqs0Hc3pX+5d/+OPk05S427HENvpWYMyGXrR/4NaqlvAwfD5hXwL9fEyx/Ctvy/5cw4IY8
+	zJtJTNybZ/dsfQBZ7ysMIACeS4lweXQHkX86Z8JgxbkgaGqfE9gdUQZr0xcxrQGqYjSbOEjZWE00p
+	OOk6ZsYuNWt5DyNJO/82UVMnhQ8up+Gv3sud0W6wFp4lWP3wP+8wLVyd7ExKfULx+byW0dfTOOesk
+	uwJ03TlmTEBmTCVe6F6w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJhd-0000000CzaF-1b8P;
-	Wed, 23 Dec 2026 10:36:13 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgJmv-0000000D057-1NEB;
+	Wed, 23 Dec 2026 10:41:41 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJhb-0000000CzZm-3FvX;
-	Wed, 23 Dec 2026 10:36:11 +0000
+	id 1xgJmt-0000000D051-3sps
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 23 Dec 2026 10:41:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2548A4432D;
-	Wed, 23 Dec 2026 10:36:11 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7A1891F000D9;
-	Wed, 23 Dec 2026 10:36:03 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id E124A605C2;
+	Wed, 23 Dec 2026 10:41:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEAC1F000DA;
+	Wed, 23 Dec 2026 10:41:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022171;
-	bh=lpcD/aEa4Cbmw4p2BVYRjkIOnibACiqtewYTQpS4uAk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yz6fUg25M2n2ne4SLk7JPZxkl/V20eqe7xtjKt78K8fSD0gs3FCXmul5NLVokNFbU
-	 Vk2g5pEcdzgm9ovf+OdydwHNAzg1tszMvw9wlitWJyWdcmSkSX9LSp8HVXCjl6E8VZ
-	 zEcmWzxdpLlrMrXHYm8tPanj0T3LCgPZNB639wHwF7sW815H4TpvJBRmfv7/ewLkKq
-	 +KwfDsHUEFeV2oD2xfbC0JPr4C8GJi437fg3/6Wmu9QiOc1Vj0W8zcYqcviQH7R+l+
-	 HtIKVD6zGJRf4rrqz69T3TyC2ho3roCFrxfA94S7FA0elgH/mEeZg0Cqr3he5VtDj2
-	 iocZk1SO5yVDw==
-Date: Wed, 23 Dec 2026 16:05:59 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Michal Wilczynski <m.wilczynski@samsung.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
-	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>, 
-	Byron Stanoszek <gandalf@winds.org>
-Subject: Re: [PATCH v8 3/5] phy: rockchip: inno-hdmi: Use the common
- Innosilicon PHY helpers
-Message-ID: <ayujvK0G7F0ZBU4j@debian>
-References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
- <CGME20261124095557eucas1p2c0a2eb2c433a7fdb2b9535674b10906f@eucas1p2.samsung.com>
- <20261124-jh7110-inno-hdmi-phy-v8-3-5e3008122cba@samsung.com>
+	s=k20260515; t=1798022498;
+	bh=PUWpeVUMkKJZ6Yb11k0ZC+tUzBjZpSpMgDYiCEwTMzY=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=hvPSB9TJGa0VlKKKn5qPACkekJ7zJp+tKtyubGfvPK4hOm80SWKGh4Iybg99s9Jjf
+	 LWGdGs+1VyUIyJJf6rU8JEOF9Fx9cnqVQFe7aUlhgnjU3xmsNOtuxWbRkvXDgXR23u
+	 vwKErsXI9Vnp+ofA2Mo0/MtXX5DM+7EParqsrRsfU71TlLtSDrFAUudDRnVfaIJJki
+	 5cKGcIqBsWMVC0FYN4dhF4RqI42wNvyO5faH0duh7aPd+xiRNjwEffPerGfqhGnS0k
+	 5v1V8kjs5Zaaa/VAfrSge35Nt8hhs2LncgvBZhVFGzljRaTsDHM3UCqJdbASL0qKsB
+	 MmSVqK6296E1g==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-3-5e3008122cba@samsung.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v5 13/22] objtool: Refactor elf_add_data() to use a
+ growable data buffer
+From: Miroslav Benes <mbenes@kernel.org>
+To: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org, 
+ live-patching@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, 
+ Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>, 
+ Petr Mladek <pmladek@suse.com>, Miroslav Benes <mbenes@kernel.org>
+In-Reply-To: <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
+Date: Wed, 23 Dec 2026 11:41:34 +0100
+Message-Id: <179802249415.22970.17238209467953024747.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=344; i=mbenes@kernel.org;
+ h=from:subject:message-id; bh=f0yddKSgQg8IT2/aHUhywteIwjFzvPs6x9T3humhZ58=;
+ b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmztpfGvTrjZhefd6jx65P775IwlJ2ZJ+WdPmTd/waQLa
+ 2uMjUVedjL6szAwcjBYiimyvN7rLGc4JddAs/rdXZhBrEwgU6RFGhiAgIWBLzcxr9RIx0jPVNtQ
+ zxDI0DFi4OIUgKnOOsz+P2rrKom5U0VnTH7NICPA8crbKufbB6W9c84vTZB4c/XxcyeT6ue/jOX
+ fnTjMdFG5+/zUDcvsq/YuLtHXmmff/nvF5wmH4sRVBfbwrNcuTXa6YrZonZ2F+YYHDSelT//vN8
+ s66+uRcbf8Sle9BI+Mh/lV8x1/Fh1fHSVWnuqX8CQm9+UGo30TOayvGpbvz4hi/KzwVFhDbP/sg
+ rT0vSpmevMCfoa8n6U+q/9ScWqTU1F+SOvlghf5rpX9CodWa5/jzuquPzpPyuP54ZvsEt8vasSo
+ FqyOOeSj6D1Bqe315O81/T+uWPDJMM62/nl/58RWxyCOR/ea9zmte6FwPrSPUc6Z1/0v77HkBoe
+ LintmAwA=
+X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
+ fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,41 +87,22 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 24, 2026 at 10:54:00AM +0100, Michal Wilczynski wrote:
-> The RK3328 pre-PLL programming, its table lookup and its recalc_rate and
-> determine_rate implementations are the generic Innosilicon ones, so drop
-> the local copies and use the shared helpers instead.
-> 
-> The RK3228 pre-PLL sits at different register addresses, so it keeps its
-> own register level code and only shares the table lookup.
-> 
-> The now unused RK3328 pre-PLL register macros go with it, as does the
-> local pre-PLL config lookup wrapper; both call sites already have the
-> TMDS clock to hand and call inno_hdmi_phy_pre_pll_lookup() directly.
-> 
-> The RK3328 recalc_rate used to log the pre-PLL output as "vco". The
-> shared helper logs it too, and reports the actual VCO frequency
-> alongside the rate, which is the value with the 1.4-3.2 GHz constraint.
-> 
-> The register writes, their order and the values written are unchanged.
-> No functional change intended.
-> 
-> Reviewed-by: Heiko Stuebner <heiko@sntech.de>
-> Reviewed-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-> Tested-by: Byron Stanoszek <gandalf@winds.org>
-> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+On Sun, 13 Dec 2026 23:28:05 -0800, Josh Poimboeuf <jpoimboe@kernel.org> wrote:
+> Instead of calling elf_newdata() for each new piece of data with its own
+> separate buffer, keep it all in the same growable buffer so the
+> section's entire data can be accessed if needed.
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
-
-- Mani
+Reviewed-by: Miroslav Benes <mbenes@kernel.org>
 
 -- 
-மணிவண்ணன் சதாசிவம்
+Miroslav
+
 
