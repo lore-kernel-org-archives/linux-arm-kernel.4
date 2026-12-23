@@ -2,73 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E4D4606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0A9606A31A
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:00:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4iTjYRSB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YCj1qc3e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TVmTqH/k;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=U9j9Hfu5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=CTutHBLAQ6mPJvJW2W+ii1wUANB6ClSbwx7HUaf1g2U=; b=4iTjYRSBK2qO1d
-	3Rx2SxYj8aJjoM7hzN/dti0h5fQERV2Kzt/U2F2rqpSoRsL+ifxKrxtOQ7z3sAR2BDK+AenxZ9l0H
-	K2CCgmLk4yVakZ4NgOFSISv8vzNu7gsrdg57Xa1hp82rxc557LtiJFdPi4t35S+AZ+wyXTVp/oWen
-	BckUD1eSCEsmiM4NzjDSF+/dGWtZiM8yau8io8RcCs2SiRm36F/fLp5KyM4gMvzUfQWPSZ2zoNmyZ
-	f6QT7LOGedrskNakAm4waIhX2Xylao1Axrm45+4ldawk/GGj3bQBHVc34hpmSV1jtmLt7B697xBFL
-	j89830pRbigFO0m/Mx6g==;
+	List-Owner; bh=24uRJCDyauPKDuNa+IFeM+AB14md6Uo7Xuir6h/YvJY=; b=TVmTqH/kpFfIni
+	/lzsrwiZBqkHW79behfD33g4TsnVmFm4Hdo5X8fd/3EtHuhr3oekkALsrVMr9V9pgKAVOOIut5tL6
+	dIlzdMrnGNGvhhltHJje1/5cLO0wi6J+oscnXsNu3YBoPfExSyKFJOjF9HbbdS+FvGC4T75RG1Svr
+	yeXqayh4ceaFltTJ3vXcrjpJGaDEFnPjqg7P9v8by4qmZSkWLvIyM91btbJSlzQZUsWP7Njp2DVKC
+	K3R+MGFBjvobp/Q5cSH7oPnA+Tw2HCwEkcM8BshsOoLm2gNixQGZyPOKa7t9JtDTuwnWr5p1dLe/D
+	gZDp9UjNPmWU2whGlM8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLxZ-0000000DPyD-0dKL;
+	id 1xgLxZ-0000000DPy3-0By6;
 	Wed, 23 Dec 2026 13:00:49 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+Received: from mail-pl1-x62d.google.com ([2607:f8b0:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLxN-0000000DPuo-0rNY
+	id 1xgLxH-0000000DPtj-0qlb
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 13:00:37 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 884CF62049;
-	Wed, 23 Dec 2026 13:00:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01E981F000E8;
-	Wed, 23 Dec 2026 13:00:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798030836;
-	bh=CTutHBLAQ6mPJvJW2W+ii1wUANB6ClSbwx7HUaf1g2U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YCj1qc3eT548ggQseIeETdkbMxi2lJFQoLa7Z2xwvjEC0dZVJijCDQ39ayIMJnPJf
-	 YEH7DUuyH8h1y+o6BvFhWkxN3XFGLCzXhitkzDDqxNktel+F5QU6v8Z8iI88kw+PL2
-	 qeP1s+aML2FLrkOfkevCy4qUqNqXozkrD76LF5hMnANln5wRq3havqJ5zHfdWFt1IY
-	 btpt63ppFDVBNE1eQ2c2iIYZvxV7OQzRk9pakUhrPOCrjWVrUFrg4bDVoggoNyOtkE
-	 xv+0tyz6s9tIRtcVht1vI+5kAX+n0KsFeIty+P0WmjuLV/CrUJbvYd9sk18admqm5O
-	 c4SBHZjrjQllg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Peng Fan <peng.fan@nxp.com>,
-	Pengfei Li <pengfei.li_1@nxp.com>,
-	linux-pm@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v4 5/5] thermal/drivers/imx91: Return -EAGAIN when disabled in imx91_tmu_get_temp()
-Date: Wed, 23 Dec 2026 12:58:30 +0000
-Message-ID: <20261223125922.157209-6-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc2.307.g244b56dba8-goog
-In-Reply-To: <20261223125922.157209-1-lee@kernel.org>
-References: <20261223125922.157209-1-lee@kernel.org>
+	Wed, 23 Dec 2026 13:00:36 +0000
+Received: by mail-pl1-x62d.google.com with SMTP id d9443c01a7336-2f7607efdb3so15911805ad.3
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 05:00:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798030830; x=1798635630; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=24uRJCDyauPKDuNa+IFeM+AB14md6Uo7Xuir6h/YvJY=;
+        b=U9j9Hfu5kJWt039Uxk5+dnkEEN7qbe3Tcz+dKt38vX+RpgAQMvsToa54/7+rs/QPIr
+         AbaIuyLvG3QH93yhr87qsl+BiHIPA0EHPwYtEhKRkksWWUD+nXygr8FYPrhKfYLZ2xYo
+         zswMJCl2J0cPhFNY2dm7XyIKSTrQSsNWHqlOYNBtaWTGJyqnkYDTPtg0aPVVfTEvjScM
+         bGluV9bOQRKsffsP+BghUGQPpmroXtshfWw69Sf2iJHuMxC1L/mHUkgfD0VjagWghyBC
+         HD2eMbNbl6GaOJ1/H13+T61Eq+42rB4fBE3ge1IvST5vbvCxhyHHSx/Z/15JRfy+KBcB
+         i9tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798030830; x=1798635630;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=24uRJCDyauPKDuNa+IFeM+AB14md6Uo7Xuir6h/YvJY=;
+        b=LTTEMs5XjBn2fYfIvnGRJUn2ijo71T7/ug9zpaMFXp3RVR83CWTpiMOMVpPRHZbto1
+         wCqgDqfsYT6/t8wKjRT9QMfqZhqII9iqNWSJLeudbyP7X9MkD94FmprdwHz/dbWoWoK4
+         aev59XXEDTaLQmCpUngdJ3BFZApKy836iVy9Xmp38svUo+0hC9/m3/ni24ZgK8qI4uNr
+         Gnueafv2eFufhijBnlYxtSl5Urls8gsJ6HPdohtEUTCsul2+TPE12/6RJCQkih9LARiT
+         QMwCPp5bOuMTTH5J1r2Z7OcCemsfYYFQOwo78/zEWbZs3kb+r/eUpqzmZpTRQgkdTJBU
+         BQ9g==
+X-Gm-Message-State: AB4q+uGEvtKWahcAUFoN/3GEqaqO3zOuo9WfLL+XNtxEWEEuzDRsfupD
+	pHV/pKSvltlQUKPcW12NynsqqQIrQd57/V00GkO9pjq/QupqSpmgnI1S
+X-Gm-Gg: AZFdTZcyFfEQMh86MIHIcK3ZEmqw9uIUO0aLiRrGu6mvM0VHkmiX0XkIx4/vCBxk4YP
+	ggck3CuKsjvpIw3O5wP+30wp7YAWnfKh+LEnbw+QWa3CtkomfwG0WZSaaWsghdxsFm6kqiD9MGp
+	jiQf9g1F3BHiTur/dpl49Ps1s5c+G9uEL/AL7oaKto5PvpMo0DMHG+ik0utfAWJVCr21dmtfb7w
+	NNSlystlzkZ8GM6HRCp7cnK1nK8K1c7uzxN91Af3ujmzmCQ5FSVZ5JtGf96SHNwCsGZwEkBReLD
+	7fCvvmBX/nyWVK351M3snSLVZNbMhEknsmCtg6O6oezVHXglSC+7iunOMr1OWOF3e3RqLeNYSyS
+	kD4RCx3L+kCIFkh1es6nEf62lrM4rB9E94yGKTJOMJiwIO6RqG1MCdgGdDzgBnS7VTjAFYEr3CG
+	EOLsGE/o4dUbH7EwyXSPKSUkk7P47l9a5Ldo5Cd3ejx0mEFjuwc2/mpXN/c41tM+Vmz6c77zFW5
+	Mbn1iWQtgHU5fCRV7uWKqdji6IA9J386m3ER6Y5+rJFqQJIvzcAlfdEiLl+wkPV/ucbW7c3A8ve
+	HDHNx2CqhPk6eDGIgLPDs8NYDBhbqSfnsJ8UpnT8/F7YTk7cTaOV2nE=
+X-Received: by 2002:a17:903:9cc:b0:2f7:2f5f:a030 with SMTP id d9443c01a7336-2f772388ba3mr54859915ad.58.1798030830226;
+        Wed, 23 Dec 2026 05:00:30 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24626801bsm10888295b3a.31.2026.12.23.05.00.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 05:00:29 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 1/1] arm64: errata: Add Cortex-A720AE 4679312 workaround
+Date: Wed, 23 Dec 2026 21:00:22 +0800
+Message-Id: <342d7c7b32982c714a2f75507451c29a8626351a.1798027350.git.leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <cover.1798027350.git.leeonion.muyu@gmail.com>
+References: <20261223021822.934843-1-leeonion.muyu@gmail.com> <cover.1798027350.git.leeonion.muyu@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_050034_402716_060BA320 
+X-CRM114-Status: GOOD (  25.03  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,96 +101,236 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the thermal zone is disabled via imx91_tmu_change_mode(), the TMU
-is stopped and its runtime PM reference is dropped, allowing
-imx91_tmu_runtime_suspend() to gate tmu->clk.  Subsequent temperature
-reads via thermal_zone_get_temp() (which does not check tz->mode) then
-access IMX91_TMU_DATA0 while clocks are gated, risking an imprecise
-external abort or stale data.  The same stale read can occur during the
-brief registration window before thermal_of_zone_register() enables the
-zone.
+On A720AE r0p0/r0p1, PMSEVFR_EL1[15:13] and
+PMSNEVFR_EL1[15:13] are writable although they should be RAZ/WI.
+Setting the PMSEVFR_EL1 bits can discard SPE records when event
+filtering is enabled. The SPE PMU probe also advertises these bits as
+supported after writing all ones to PMSEVFR_EL1.
 
-Track the current thermal device mode in struct imx91_tmu (initialised
-to THERMAL_DEVICE_DISABLED in imx91_tmu_probe() and updated in
-imx91_tmu_change_mode()) and return -EAGAIN from imx91_tmu_get_temp()
-whenever the zone is not enabled.  Because change_mode() and get_temp()
-are serialised under the thermal zone lock and imx91_tmu_change_mode()
-already holds a runtime PM reference while enabled, no additional
-runtime PM calls are needed in imx91_tmu_get_temp().
+Add a weak-local CPU capability for A720AE r0p0-r0p1 so that a late
+affected CPU is accepted when earlier CPUs are unaffected. Exclude
+these bits from the probe write and the PMU capability mask.
 
-Fixes: c411d8bf0699 ("thermal/drivers/imx91: Add support for i.MX91 thermal monitoring unit")
-Closes: https://sashiko.dev/#/bug/linux-366503cb-0dfd-43b0-9c97-f75af5382e66
-Cc: stable@vger.kernel.org
-Suggested-by: Frank Li <Frank.Li@nxp.com>
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
+The SPE driver shares its probed RES0 mask across all supported CPUs.
+Fold the reserved bits into the mask from each affected CPU's startup
+callback before enabling its SPE IRQ, covering a PMU initially probed
+on an unaffected CPU. Use atomic updates and consistent snapshots for
+readers as the mask may change after registration.
+
+Mask the probed RES0 bits from final filter writes so events created
+before a late mask update cannot program these bits on either register.
+Include the current CPU's reserved bits in this final check because
+perf comes online before the dynamic SPE hotplug callback. The original
+values remain subject to existing event filter validation, which
+rejects them with -EOPNOTSUPP.
+
+Tested with the v1 backport on Cortex-A720AE r0p1 with Linux 6.18.34+:
+  - bits [15:13] are cleared in the advertised event_filter caps;
+  - perf rejects all six positive and inverted filters using any
+    reserved bit with -EOPNOTSUPP;
+  - perf record succeeds without a filter and with event_filter=0x2.
+
+Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
 ---
+ Documentation/arch/arm64/silicon-errata.rst |  2 ++
+ arch/arm64/Kconfig                          | 16 +++++++++
+ arch/arm64/kernel/cpu_errata.c              |  9 +++++
+ arch/arm64/tools/cpucaps                    |  1 +
+ drivers/perf/arm_spe_pmu.c                  | 37 +++++++++++++++++----
+ 5 files changed, 58 insertions(+), 7 deletions(-)
 
-v3 => v4:
- - Collect Reviewed-by tag from Frank Li
- - Rebase onto latest linux-next
-
-v2 => v3:
- - Drop redundant runtime PM calls from imx91_tmu_get_temp() per Frank
-   Li, add Suggested-by, and describe disabled-zone clock gating
-   accurately in the commit message
- - Rebase onto latest linux-next
-
-v1 => v2:
- - Track tmu->mode and return -EAGAIN from imx91_tmu_get_temp() when the
-   thermal zone is disabled
-
- drivers/thermal/imx91_thermal.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/thermal/imx91_thermal.c b/drivers/thermal/imx91_thermal.c
-index 081e9f812886..b5d3d5850a1d 100644
---- a/drivers/thermal/imx91_thermal.c
-+++ b/drivers/thermal/imx91_thermal.c
-@@ -78,6 +78,7 @@ struct imx91_tmu {
- 	struct clk *clk;
- 	struct device *dev;
- 	struct thermal_zone_device *tzd;
-+	enum thermal_device_mode mode;
- };
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index bffaa46c664b..073f60774b1a 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -181,6 +181,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720AE   | #4679312        | ARM64_ERRATUM_4679312       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..8b131d02dee1 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -1248,6 +1248,22 @@ config ARM64_ERRATUM_4193714
  
- static void imx91_tmu_start(struct imx91_tmu *tmu, bool start)
-@@ -111,6 +112,9 @@ static int imx91_tmu_get_temp(struct thermal_zone_device *tz, int *temp)
- 	struct imx91_tmu *tmu = thermal_zone_device_priv(tz);
- 	s16 data;
+ 	  If unsure, say Y.
  
-+	if (tmu->mode != THERMAL_DEVICE_ENABLED)
-+		return -EAGAIN;
++config ARM64_ERRATUM_4679312
++	bool "Cortex-A720AE: 4679312: Reserved SPE event filter bits are writable"
++	depends on ARM_SPE_PMU
++	default y
++	help
++	  This option adds the workaround for ARM Cortex-A720AE erratum 4679312.
 +
- 	/* DATA0 is 16bit signed number */
- 	data = readw_relaxed(tmu->base + IMX91_TMU_DATA0);
- 	*temp = imx91_tmu_to_mcelsius(data);
-@@ -222,6 +226,8 @@ static int imx91_tmu_change_mode(struct thermal_zone_device *tz, enum thermal_de
- 		pm_runtime_put(tmu->dev);
++	  On affected Cortex-A720AE r0p0 and r0p1 cores, PMSEVFR_EL1 and
++	  PMSNEVFR_EL1 bits 15:13 are writable instead of RAZ/WI. Setting
++	  PMSEVFR_EL1 bits 15:13 may incorrectly discard SPE records.
++
++	  Work around this problem by treating these bits as reserved and
++	  clearing them before writing either event filter register.
++
++	  If unsure, say Y.
++
+ config ARM64_ERRATUM_4118414
+ 	bool "Various: Completion of affected memory accesses might not be guaranteed by completion of a TLBI"
+ 	default y
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 0ded97d7cbec..9a57b0d1219b 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -1071,6 +1071,15 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
+ 		MIDR_FIXED(MIDR_CPU_VAR_REV(1, 2), BIT(0)),
+ 	},
+ #endif
++#ifdef CONFIG_ARM64_ERRATUM_4679312
++	{
++		.desc = "ARM erratum 4679312",
++		.capability = ARM64_WORKAROUND_4679312,
++		.type = ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE,
++		/* Cortex-A720AE r0p0 - r0p1 */
++		CAP_MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
++	},
++#endif
+ #ifdef CONFIG_ARM64_WORKAROUND_SPECULATIVE_UNPRIV_LOAD
+ 	{
+ 		.desc = "ARM errata 2966298, 3117295",
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd09..2933457d270a 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -110,6 +110,7 @@ WORKAROUND_2645198
+ WORKAROUND_2658417
+ WORKAROUND_4193714
+ WORKAROUND_4311569
++WORKAROUND_4679312
+ WORKAROUND_AMPERE_AC03_CPU_38
+ WORKAROUND_AMPERE_AC04_CPU_23
+ WORKAROUND_TRBE_OVERWRITE_FILL_MODE
+diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
+index 707778c67dab..0f91f5191bed 100644
+--- a/drivers/perf/arm_spe_pmu.c
++++ b/drivers/perf/arm_spe_pmu.c
+@@ -91,6 +91,8 @@ struct arm_spe_pmu {
+ #define SPE_PMU_FEAT_DEV_PROBED			(1UL << 63)
+ 	u64					features;
+ 
++#define SPE_PMU_PMSEVFR_RESERVED		GENMASK(15, 13)
++
+ 	u64					pmsevfr_res0;
+ 	u16					max_record_sz;
+ 	u16					align;
+@@ -140,7 +142,7 @@ static u64 arm_spe_pmu_cap_get(struct arm_spe_pmu *spe_pmu, int cap)
+ 	case SPE_PMU_CAP_MIN_IVAL:
+ 		return spe_pmu->min_period;
+ 	case SPE_PMU_CAP_EVENT_FILTER:
+-		return ~spe_pmu->pmsevfr_res0;
++		return ~READ_ONCE(spe_pmu->pmsevfr_res0);
+ 	default:
+ 		WARN(1, "unknown cap %d\n", cap);
+ 	}
+@@ -803,7 +805,7 @@ static irqreturn_t arm_spe_pmu_irq_handler(int irq, void *dev)
+ /* Perf callbacks */
+ static int arm_spe_pmu_event_init(struct perf_event *event)
+ {
+-	u64 reg;
++	u64 reg, pmsevfr_res0;
+ 	struct perf_event_attr *attr = &event->attr;
+ 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
+ 
+@@ -815,10 +817,11 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
+ 	    !cpumask_test_cpu(event->cpu, &spe_pmu->supported_cpus))
+ 		return -ENOENT;
+ 
+-	if (arm_spe_event_to_pmsevfr(event) & spe_pmu->pmsevfr_res0)
++	pmsevfr_res0 = READ_ONCE(spe_pmu->pmsevfr_res0);
++	if (arm_spe_event_to_pmsevfr(event) & pmsevfr_res0)
+ 		return -EOPNOTSUPP;
+ 
+-	if (arm_spe_event_to_pmsnevfr(event) & spe_pmu->pmsevfr_res0)
++	if (arm_spe_event_to_pmsnevfr(event) & pmsevfr_res0)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (arm_spe_event_to_pmsdsfr(event) != U64_MAX &&
+@@ -879,7 +882,7 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
+ 
+ static void arm_spe_pmu_start(struct perf_event *event, int flags)
+ {
+-	u64 reg;
++	u64 reg, pmsevfr_res0;
+ 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	struct perf_output_handle *handle = this_cpu_ptr(spe_pmu->handle);
+@@ -895,11 +898,18 @@ static void arm_spe_pmu_start(struct perf_event *event, int flags)
+ 	reg = arm_spe_event_to_pmsfcr(event);
+ 	write_sysreg_s(reg, SYS_PMSFCR_EL1);
+ 
++	/* Perf comes online before the dynamic SPE hotplug callback. */
++	pmsevfr_res0 = READ_ONCE(spe_pmu->pmsevfr_res0);
++	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
++	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
++		pmsevfr_res0 |= SPE_PMU_PMSEVFR_RESERVED;
+ 	reg = arm_spe_event_to_pmsevfr(event);
++	reg &= ~pmsevfr_res0;
+ 	write_sysreg_s(reg, SYS_PMSEVFR_EL1);
+ 
+ 	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
+ 		reg = arm_spe_event_to_pmsnevfr(event);
++		reg &= ~pmsevfr_res0;
+ 		write_sysreg_s(reg, SYS_PMSNEVFR_EL1);
  	}
  
-+	tmu->mode = mode;
+@@ -1108,6 +1118,7 @@ static void __arm_spe_pmu_dev_probe(void *info)
+ {
+ 	int fld;
+ 	u64 reg;
++	u64 pmsevfr_res0 = 0;
+ 	struct arm_spe_pmu *spe_pmu = info;
+ 	struct device *dev = &spe_pmu->pdev->dev;
+ 
+@@ -1225,8 +1236,11 @@ static void __arm_spe_pmu_dev_probe(void *info)
+ 	}
+ 
+ 	/* Write all 1s and then read back. Unsupported filter bits are RAZ/WI. */
+-	write_sysreg_s(U64_MAX, SYS_PMSEVFR_EL1);
+-	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1);
++	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
++	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
++		pmsevfr_res0 = SPE_PMU_PMSEVFR_RESERVED;
++	write_sysreg_s(U64_MAX & ~pmsevfr_res0, SYS_PMSEVFR_EL1);
++	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1) | pmsevfr_res0;
+ 
+ 	dev_info(dev,
+ 		 "probed SPEv1.%d for CPUs %*pbl [max_record_sz %u, align %u, features 0x%llx]\n",
+@@ -1277,6 +1291,15 @@ static int arm_spe_pmu_cpu_startup(unsigned int cpu, struct hlist_node *node)
+ 	if (!cpumask_test_cpu(cpu, &spe_pmu->supported_cpus))
+ 		return 0;
+ 
++	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312)) {
++		preempt_disable();
++		if (this_cpu_has_cap(ARM64_WORKAROUND_4679312))
++			set_mask_bits(&spe_pmu->pmsevfr_res0,
++				      SPE_PMU_PMSEVFR_RESERVED,
++				      SPE_PMU_PMSEVFR_RESERVED);
++		preempt_enable();
++	}
 +
+ 	__arm_spe_pmu_setup_one(spe_pmu);
  	return 0;
  }
- 
-@@ -244,6 +250,7 @@ static int imx91_tmu_probe(struct platform_device *pdev)
- 		return -ENOMEM;
- 
- 	tmu->dev = dev;
-+	tmu->mode = THERMAL_DEVICE_DISABLED;
- 
- 	tmu->base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(tmu->base))
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.34.1
 
 
