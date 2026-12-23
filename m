@@ -2,74 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BE6B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 20:56:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E866606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 21:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WzhaFbiw;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zimh0ihQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cHT2JUUx;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4+BZyqk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=2cTVLhk5mHslMCP5gyJUipHPWIe5c4qT2DevbcwpPxo=; b=WzhaFbiwdDMIbs
-	wYFd2Z2/ei87ML2OXbxMaEWgqSQi4+GoyrOHzz8OrRSFZLwAjFyakY+8g3Q0bpMcjJ8/UZ2uOB4hb
-	tJ4dSUhVXqX4VzjOfKu/k0O7VMRGXhQGweT+cJfHwjPLFxkcdOkVueTaUaHfdqkDFe5kbGbdgKbhW
-	DIp3rpSI7GGnwas200ZJWTNa8vXTvChlL/o4mCi8JFU3QyOlWnblBOaZIDO5ZGNVjI8z8J8Jtjbbw
-	C2ZuC5vYjgzN1v3qzwNsrDnz27I/8LdwQ2JoqWWauB/LcFkrdPf8sxidB5ofXT+WEFEKc7aWnmlMS
-	CjQewrU4tE9iobrdUItA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=cwi3FJa5b4+NMftHkgh7fnnTDPqpkq5WlBQ2r2xM+fA=; b=cHT2JUUxpVko2ZS204qSM89USO
+	WJfq0cuN8/1zO4hI07OuuIrpWeo8taM4LP4uIceqsKT+UeXc0HeppnA9TYOB30pk0jFEiuaLsSCL3
+	v7dZShMvAwF8gGr8sa/40EVOGYlV6kKLsuOMsXgErlc9HitMYPlca/oYTRW+mGkeJEr0bkGGsuGqb
+	XB5PxGZ1nfGWAkxkrG9uXGrdSh6kRUqHz47vfdmJlZ8B1i8OMi5bG6t0mYhPRy75hUPA+HJA34fFk
+	05qZFLL0Soo9LnGPPbb8S5DJQH9RfpUExYAZd3xCY8dpQVWANuZVohlvomsHZPs2fYTU5xnARA2CR
+	0WP9Iq0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgTO8-0000000E6lI-3Jyg;
-	Wed, 23 Dec 2026 20:56:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgUME-0000000E8V9-211N;
+	Wed, 23 Dec 2026 21:58:50 +0000
+Received: from mgamail.intel.com ([192.198.163.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgTO7-0000000E6lC-1ODL
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 20:56:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4F7DB612D3;
-	Wed, 23 Dec 2026 20:56:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D54DF1F000DA;
-	Wed, 23 Dec 2026 20:56:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798059402;
-	bh=2cTVLhk5mHslMCP5gyJUipHPWIe5c4qT2DevbcwpPxo=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=Zimh0ihQQAvSnc9FJct/fphuXrwA8ZzeEBlY70ddUjT0vOdTcjjwOq28sShkiPC+M
-	 4hTWoAisU5RcsGWYrJ6q8QRuMDrmpv8HSJW530nbcthn1mDsf6dxRK+UPiOIdhA7rC
-	 /7zT1sauZSBVxdd1EhyA47cMtFCLWN+CEWM2IGg3S0E4ZNDyetZX+z4tOtEX7GzzQV
-	 afAjLyzmg8K+PVTkg4CfV7sjyf7avKks7s9SjceCXQ80iZ7RV8dovtLJB3541yHAj0
-	 v7wvvus2MbxU0D00ucAlbkjf70VBMf5hiGdBER9GcHztFunzkpTuxNvWh+hCIZi8f6
-	 Vdf9Ox/E1+oSA==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id E05F93B9CFDC;
-	Wed, 23 Dec 2026 20:56:39 +0000 (GMT)
+	id 1xgUMB-0000000E8Ug-0VVj;
+	Wed, 23 Dec 2026 21:58:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798063127; x=1829599127;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7OdvkxkKsprdS2aE3+6DZpIKWxJrSvvsqchliZ5jwxE=;
+  b=d4+BZyqkow12MFpp6S5v5ZCOgdL+JB2F6pHivgEUO8gST6nCZ1eSf/bV
+   1kCLNFmRPyCRe8/fAR4eWqwBg2Dt7tSKe5mXJtKbV0+NTrDVl2omogw1Y
+   6P0a80lqFBzOZ/ep7AefeqINcXGGyM6SblMVGqnvNBrbRP2mCN5SRl+sK
+   IMYhjXZVL0BuCl0AuGtlGyYYKzAUAN1DdgNfmS8NXoUcP++CVV46+GZTZ
+   32H+T9lcvak5o7jAqsptJG5Xp+TkxdyESARdL7wdb/9dIeV2r60PY0d7F
+   BHjfcYKvgAHQ1gLmIX30SKKSkSqRanLMeuRykWqvHkdzcQvWk43cjO7hA
+   Q==;
+X-CSE-ConnectionGUID: KrNmBMHlQPa2HyP1ttlXLA==
+X-CSE-MsgGUID: 3AVUbX2LRkuex1Z2ngS9Ow==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1089608"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="1089608"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 13:58:43 -0800
+X-CSE-ConnectionGUID: p65RhsrNQTq444lgRdNUew==
+X-CSE-MsgGUID: BVRTaM5GT7e6qKol0qDUMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="21104000"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 23 Dec 2026 13:58:39 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgUM1-000000001Uh-0eJv;
+	Wed, 23 Dec 2026 21:58:37 +0000
+Date: Wed, 23 Dec 2026 22:58:15 +0100
+From: kernel test robot <lkp@intel.com>
+To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	Wenjie Qiao <wenjie.qiao@amlogic.com>
+Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+Message-ID: <20261223224817.TUDoHAlI-lkp@intel.com>
+References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] spi: airoha-snfi: strip plane select bit from dirmap
- offs
-From: Mark Brown <broonie@kernel.org>
-To: Vikrant Yadav <vikrantyadav4802@gmail.com>
-Cc: lorenzo@kernel.org, ray.liu@airoha.com, broonie@kernel.org, 
- mikhail.kshevet@gmail.com, linux-arm-kernel@lists.infradead.org, 
- linux-spi@vger.kernel.org
-In-Reply-To: <20261130162743.12168-1-vikrantyadav4802@gmail.com>
-References: <20261130162743.12168-1-vikrantyadav4802@gmail.com>
-Date: Wed, 23 Dec 2026 20:56:39 +0000
-Message-Id: <179805939926.962067.7228703610746560116.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1183; i=broonie@kernel.org;
- h=from:subject:message-id; bh=ktvZgWq7WmBISsrgIsHu6AQeTzgX8ouz11Fp4OA1IJQ=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1TNv9Nvzc9G9DgZmh9KqulhjVw8+kjbbV2e7XjbOsv
- +xwebtPRykLgxgXg6yYIktcFvfL+pLXa/gOLmyDmcPKBDKEgYtTACayIImR4WPtjabIkJyk7s9V
- Dr8tZv2TdPCU3/zGsXT+bAajJdsDuxj+F4U9miIYn/ZIjlGji8Xry+1THAeqxLKlpNmOv5tvIyf
- CBAA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_135847_201548_17560FEE 
+X-CRM114-Status: UNSURE (   8.85  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -3.2 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,43 +100,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> When a SPI NAND chip sets SPINAND_HAS_READ_PLANE_SELECT_BIT or
-> SPINAND_HAS_PROG_PLANE_SELECT_BIT (e.g. Macronix MX35LF2GE4AB), the
-> SPI NAND core ORs the plane into the column address it passes to the
-> dirmap callbacks as offs:
-> 
->     offs = (plane << fls(page_size)) | column
-> 
-> For a 2048-byte page, plane 1 sets bit 12, so offs is 0x1000 for a
-> data or data+OOB access and 0x1800 for an OOB-only read.
+Hi Wenjie,
 
-> @@ -565,6 +565,9 @@ static ssize_t airoha_snand_dirmap_read(struct spi_mem_dirmap_desc *desc,
->  
->  	as_ctrl = spi_controller_get_devdata(spi->controller);
->  
-> +	/* offs may carry the plane select bit, keep only the column */
-> +	offs &= ~desc->info.offset;
+kernel test robot noticed the following build errors:
 
-Does this work with SPINAND_HAS_READ_PLANE_SELECT_BIT?
-REG_SPI_NFI_RD_CTL3 still gets written with just plain offset.
+[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
 
-> @@ -758,6 +761,9 @@ static ssize_t airoha_snand_dirmap_write(struct spi_mem_dirmap_desc *desc,
->  
->  	as_ctrl = spi_controller_get_devdata(spi->controller);
->  
-> +	/* offs may carry the plane select bit, keep only the column */
-> +	offs &= ~desc->info.offset;
+url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
+base:   204d9a62039b78714199e4e77b03d07618af1f3e
+patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
+patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+config: csky-randconfig-2000-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223224817.TUDoHAlI-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223224817.TUDoHAlI-lkp@intel.com/reproduce)
 
-Similarly with SPINAND_HAS_PROG_PLANE_SELECT_BIT.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223224817.TUDoHAlI-lkp@intel.com/
+
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+>> ERROR: modpost: drivers/gpu/drm/meson/meson_ivcs_hdmi.ko: symbol '__udivdi3' undefined!
 
 -- 
-Mark Brown <broonie@kernel.org>
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
