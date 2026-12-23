@@ -2,60 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B280606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:52:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D199606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:58:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SpXgahH/;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Pxl2z80H
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xbw9uYMP;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zTcerhXd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=osv3XhvdfXdERR0RmeG+y5ih3ORaNuAT8YyuH5P8s0Y=; b=SpXgahH/Ng/KL9
-	9tOM7YfX+Lhv+hA0QZoHINvGdT6qa28LIgc1P0i5Gbzo8uRlQsv02vWQfaaygNeOtX/C/FEImC/xy
-	kOY75Sr7kqfhT3htCzjKpEgsMTACb2ql+LkADokceF4AaXrFXxVw745Ajac4wVZtEYF8NtVm/8Wfc
-	JEdG0IWm4UHBJCIbRY9IMGFuY/TV7xQtfH5aPMY37L+PwouOZghnXgua+X1AQCRJY7EJ9TtavqZBf
-	s24OGptjF9K/CKfghxY2YFYzgha+O3wz/M6E/aMEt8oKTOjEIybnMGf07vCwm6xstxCTFnUfavDR1
-	7eAoXNJaHnNSMRxMyBcw==;
+	List-Owner; bh=7Ed97L4zLWB7WqwF2h0V83ps2ZJkDMOp5419jtyg0GM=; b=xbw9uYMPI/mcK7
+	X6tzoAe9AWil65d0fDNLKmqwsibc5CQOL4iwH8DLjAUD4Ih3Chc2VW8Vk/m+HKhGINzqnSUjpU5Ss
+	Kk1WDYdDJXPJe2eq6h2aUnSpbRGM324n48Zz0XoCnNEt6djK8cXI5piirDtsfkkH/6BigP4FWr6uw
+	WQyXD++wk9+i+OsTrXpeADYwFPHzynKrvop5SWArt9A0Em2RNFJ1S3jcwVq+q3z/7/d7JYJ5qUqCV
+	8nH/UDgGncvNd8ZwSzIL40d1lxow5IAopN2Q77UXnHpodJRY0Q4QtFrlOjwqY5EfTQ2wnZeZ/hX7M
+	r0dLDK7y20MfC5zfdDQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMlT-0000000DZg9-0uF6;
-	Wed, 23 Dec 2026 13:52:23 +0000
-Received: from out30-119.freemail.mail.aliyun.com ([115.124.30.119])
+	id 1xgMrf-0000000Da2L-3Y5q;
+	Wed, 23 Dec 2026 13:58:47 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMlP-0000000DZfN-1Hy8
+	id 1xgMrc-0000000Da1c-2Lvo
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 13:52:21 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1798033937; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=osv3XhvdfXdERR0RmeG+y5ih3ORaNuAT8YyuH5P8s0Y=;
-	b=Pxl2z80HLYvi6P8fvUOUq7h6RzZBIWmO45ahO8X+BdJ0uvho5nIGxxuLx8gCVSIEm7C/xdFubqyuqqsYBsGUovYdP/FeQfcMYrHYCk5xwHN35qWUAle+QovbN4jbA/xTXMK/1OPN1QRryni1lnVDTmzykX040OnUlyNrpghOouM=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=5;SR=0;TI=SMTPD_---0XIHOZFi_1798033924;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIHOZFi_1798033924 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 21:52:16 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: will@kernel.org,
-	mark.rutland@arm.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v2] perf: nvidia: Fix sparse and unavailable C2C GPU filters
-Date: Wed, 23 Dec 2026 21:52:04 +0800
-Message-ID: <20261223135204.3238104-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261223115752.2334645-1-jiangtianfeng@linux.alibaba.com>
-References: <20261223115752.2334645-1-jiangtianfeng@linux.alibaba.com>
+	Wed, 23 Dec 2026 13:58:46 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 377F64E41A87;
+	Wed, 23 Dec 2026 13:58:41 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 090F46088F;
+	Wed, 23 Dec 2026 13:58:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 99CB0103C1210;
+	Wed, 23 Dec 2026 14:58:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798034319; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=7Ed97L4zLWB7WqwF2h0V83ps2ZJkDMOp5419jtyg0GM=;
+	b=zTcerhXdw1Sd+wLnZ0IW9TOSVZwbdAWcNQTQy39g8tjgl54C3UXQtNdKP+FtOqSmZV37RT
+	Hdd1GuCRjYtB3l17VeLGLRwClsJYRVDSAxlhRgHXTHJ2VAGo0MOqIGDm/0gNIIK8xQEmHV
+	sfs1J4bqSrDSgkMjbq1Br1Biw64eLmjs6S57b4XtySp/ji9pLCkm1GS4rnPe6ffz8B4qsL
+	BATmZ2ziQlxD5Meobb9zY2Uk46JMZZ3XEbwCaQX06vGcDeBH/mf6iqsLk65BQBVuymj8wd
+	lLVQZZf+0Myt1Ze7mVRsFSHvEvyF9VgnjKC2P8BHs3rogtPyFQG21TXo3fZ2nA==
+Message-ID: <03a6c55e-1447-4a3b-8cce-f676958c4720@bootlin.com>
+Date: Wed, 23 Dec 2026 14:58:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v4 2/2] net: stmmac: Stop Tx queue when
+ (en|dis)abling XSK pools
+To: Kurt Kanzenbach <kurt@linutronix.de>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Eric Dumazet <edumazet@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Song Yoong Siang <yoong.siang.song@intel.com>,
+ Mohd Faizal Abdul Rahim <faizal.abdul.rahim@intel.com>,
+ Ong Boon Leong <boon.leong.ong@intel.com>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+ Nicolai Buchwitz <nb@tipi-net.de>, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
+References: <20261022-stmmac_xsk_crashes-v4-0-15c0c750bb96@linutronix.de>
+ <20261022-stmmac_xsk_crashes-v4-2-15c0c750bb96@linutronix.de>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261022-stmmac_xsk_crashes-v4-2-15c0c750bb96@linutronix.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_055220_285244_B0E4B96E 
-X-CRM114-Status: GOOD (  14.04  )
-X-Spam-Score: -17.6 (-----------------)
+X-CRM114-CacheID: sfid-20261223_055844_742097_9D1DBD10 
+X-CRM114-Status: GOOD (  21.20  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,127 +92,129 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-27.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT,USER_IN_DEF_DKIM_WL autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The C2C driver stores GPU instance masks in peer_insts[] by physical GPU
-index, matching the documented gpu_mask ABI. However, filter_default and
-the read-side iteration use nr_peer as both a count and an index bound.
+Hi Kurt,
 
-If GPU0 is absent and GPU1 is enabled, peer_insts[1] is populated while
-nr_peer is 1. The default mask and iteration are therefore limited to
-peer 0, so default and explicit GPU1 reads return zero even though the
-hardware counters are enabled.
+On 10/22/26 09:01, Kurt Kanzenbach wrote:
+> When enabling or disabling XSK pools in parallel to Tx traffic, kernel
+> crashes occur. For VLAN tagged frames that happens in stmmac_xmit() ->
+> dwmac4_set_vlan_tag() and for normal frames in stmmac_xmit() ->
+> dwmac4_set_addr(). Both of these functions access the Tx DMA descriptors.
+> 
+> The XDP pool (en|dis)ablement frees and reallocates the Tx DMA resources:
+> 
+>  stmmac_disable_tx_queue:
+>    __free_dma_tx_desc_resources
+> 
+>  stmmac_enable_tx_queue:
+>    __alloc_dma_tx_desc_resources
+>    __init_dma_tx_desc_rings
+> 
+> NAPI is disabled during that allocation window, but the Tx queue is not
+> stopped. Therefore, add the stopping of the Tx queue during the enabling
+> and disabling of XSK pools.
+> 
+> The issue can be easily reproduced by:
+> 
+>  1. Run iperf
+>  2. Run application which opens an AF_XDP/ZC socket
+> 
+> Also add a dedicated queue check for the XDP Tx paths.
 
-The same fallback also applies whenever an explicit mask has no enabled
-intersection. A request for an absent GPU can consequently select the
-default peers and report their counts instead of returning no count.
+I've been able to reproduce the issue.
 
-Keep peer_insts indexed by physical GPU slot. Build filter_default from
-the enabled slots and iterate the full peer bitmap. Keep nr_peer as the
-actual peer count for sysfs reporting.
+Patch 1/2 of this series has been re-sent by Wen Yang, do you plan to
+resping this one with the sashiko issues addressed ?
 
-Use the low 32 bits of config1 when deciding whether to apply the
-default. Apply filter_default only when those bits are zero or the PMU is
-not connected to GPUs, preserving the existing CPU and CXLMEM behavior.
-For GPU PMUs, a nonzero low 32-bit request with no enabled intersection
-now selects no peers and returns zero. Bits 32-63 of config1 remain
-ignored, and partially valid requests continue to select their enabled
-subset.
+Thanks,
 
-Direct production-function KUnit covers GPU0-only, GPU1-only, both GPUs,
-default and valid masks, absent and reserved bits, high 32 bits, partial
-masks, CPU and NVDLINK controls, with 19/19 tests passing. Real
-perf_event_open leader/sibling tests using a registered mock PMU show
-the index-only change returning {0x1234, 0x1234, 0x1234} for a default
-leader, an absent-GPU0 sibling and a valid-GPU1 sibling, while the fixed
-code returns {0x1234, 0, 0x1234}. A group with an absent-GPU0 leader
-and a valid sibling returns {0, 0x1234}. All events are released,
-used_ctrs is empty and no MMIO faults are observed.
+Maxime
 
-Qoder, an AI coding assistant, helped analyze the issues and ABI
-alternatives, develop the fix and direct and perf-core tests, and draft
-this description.
-
-Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
-
-v1 -> v2:
-- Preserve physical GPU peer indices and return zero for unavailable GPU filters.
-- Preserve high-bit, partial-mask, CPU and NVDLINK behavior.
-- Add direct KUnit and real perf_event_open group validation.
- drivers/perf/nvidia_t410_c2c_pmu.c | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
-index 8130dac67154..5174b98156a2 100644
---- a/drivers/perf/nvidia_t410_c2c_pmu.c
-+++ b/drivers/perf/nvidia_t410_c2c_pmu.c
-@@ -169,11 +169,13 @@ static inline u32 get_event_type(struct perf_event *event)
- 
- static inline u32 get_filter_mask(struct perf_event *event)
- {
--	u32 filter;
-+	u32 filter, request;
- 	struct nv_c2c_pmu *c2c_pmu = to_c2c_pmu(event->pmu);
- 
--	filter = ((u32)event->attr.config1) & c2c_pmu->filter_default;
--	if (filter == 0)
-+	request = (u32)event->attr.config1;
-+	filter = request & c2c_pmu->filter_default;
-+	if (filter == 0 &&
-+	    (request == 0 || c2c_pmu->peer_type != C2C_PEER_TYPE_GPU))
- 		filter = c2c_pmu->filter_default;
- 
- 	return filter;
-@@ -342,12 +344,12 @@ static u64 nv_c2c_pmu_read_counter(struct perf_event *event)
- 	u64 val = 0;
- 
- 	filter_mask = get_filter_mask(event);
--	bitmap_from_arr32(filter_bitmap, &filter_mask, c2c_pmu->nr_peer);
-+	bitmap_from_arr32(filter_bitmap, &filter_mask, C2C_NR_PEER_MAX);
- 
- 	ctr_id = event->hw.config;
- 	ctr_offset = nv_c2c_ctr_offset[ctr_id];
- 
--	for_each_set_bit(filter_idx, filter_bitmap, c2c_pmu->nr_peer) {
-+	for_each_set_bit(filter_idx, filter_bitmap, C2C_NR_PEER_MAX) {
- 		inst_mask = c2c_pmu->peer_insts[filter_idx];
- 		for_each_set_bit(inst_idx, inst_mask, c2c_pmu->data->nr_inst) {
- 			nv_c2c_pmu_check_status(c2c_pmu, inst_idx);
-@@ -831,6 +833,7 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
- 		bitmap_from_arr32(c2c_pmu->peer_insts[0], &cpu_en, data->nr_inst);
- 
- 		c2c_pmu->nr_peer = 1;
-+		c2c_pmu->filter_default = BIT(0);
- 		c2c_pmu->attr_groups = nv_c2c_pmu_cpu_attr_groups;
- 	} else {
- 		u32 i;
-@@ -850,6 +853,7 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
- 						data->nr_inst);
- 
- 				c2c_pmu->nr_peer++;
-+				c2c_pmu->filter_default |= BIT(i);
- 			}
- 		}
- 
-@@ -862,8 +866,6 @@ static int nv_c2c_pmu_init_filter(struct nv_c2c_pmu *c2c_pmu)
- 		c2c_pmu->attr_groups = nv_c2c_pmu_gpu_attr_groups;
- 	}
- 
--	c2c_pmu->filter_default = (1 << c2c_pmu->nr_peer) - 1;
--
- 	return 0;
- }
- 
--- 
-2.47.3
+> 
+> Fixes: 132c32ee5bc0 ("net: stmmac: Add TX via XDP zero-copy socket")
+> Suggested-by: Nicolai Buchwitz <nb@tipi-net.de> # XDP Tx checks
+> Reviewed-by: Nicolai Buchwitz <nb@tipi-net.de>
+> Tested-by: Nicolai Buchwitz <nb@tipi-net.de> # stm32mp215
+> Signed-off-by: Kurt Kanzenbach <kurt@linutronix.de>
+> ---
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c |  4 ++++
+>  drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c  | 13 +++++++++++++
+>  2 files changed, 17 insertions(+)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 27c4a249e560..2083520179a6 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -5270,6 +5270,10 @@ static int stmmac_xdp_xmit_xdpf(struct stmmac_priv *priv, int queue,
+>  	if (unlikely(xdp_frame_has_frags(xdpf)))
+>  		num_frames += sinfo->nr_frags;
+>  
+> +	/* Ring may be torn down for an XSK pool switch */
+> +	if (netif_tx_queue_stopped(netdev_get_tx_queue(priv->dev, queue)))
+> +		return STMMAC_XDP_CONSUMED;
+> +
+>  	if (stmmac_tx_avail(priv, queue) < max(num_frames, txq_thr))
+>  		return STMMAC_XDP_CONSUMED;
+>  
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
+> index 9af9e0cb366c..14445683a5c3 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_xdp.c
+> @@ -6,6 +6,15 @@
+>  #include "stmmac.h"
+>  #include "stmmac_xdp.h"
+>  
+> +static void stmmac_xdp_stop_tx_queue(struct stmmac_priv *priv, u16 queue)
+> +{
+> +	struct netdev_queue *nq = netdev_get_tx_queue(priv->dev, queue);
+> +
+> +	__netif_tx_lock_bh(nq);
+> +	netif_tx_stop_queue(nq);
+> +	__netif_tx_unlock_bh(nq);
+> +}
+> +
+>  static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
+>  				  struct xsk_buff_pool *pool, u16 queue)
+>  {
+> @@ -36,6 +45,7 @@ static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
+>  	if (need_update) {
+>  		napi_disable(&ch->rx_napi);
+>  		napi_disable(&ch->tx_napi);
+> +		stmmac_xdp_stop_tx_queue(priv, queue);
+>  		stmmac_disable_rx_queue(priv, queue);
+>  		stmmac_disable_tx_queue(priv, queue);
+>  	}
+> @@ -46,6 +56,7 @@ static int stmmac_xdp_enable_pool(struct stmmac_priv *priv,
+>  		stmmac_enable_rx_queue(priv, queue);
+>  		stmmac_enable_tx_queue(priv, queue);
+>  		napi_enable(&ch->rxtx_napi);
+> +		netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, queue));
+>  
+>  		err = stmmac_xsk_wakeup(priv->dev, queue, XDP_WAKEUP_RX);
+>  		if (err)
+> @@ -73,6 +84,7 @@ static int stmmac_xdp_disable_pool(struct stmmac_priv *priv, u16 queue)
+>  
+>  	if (need_update) {
+>  		napi_disable(&ch->rxtx_napi);
+> +		stmmac_xdp_stop_tx_queue(priv, queue);
+>  		stmmac_disable_rx_queue(priv, queue);
+>  		stmmac_disable_tx_queue(priv, queue);
+>  		synchronize_rcu();
+> @@ -87,6 +99,7 @@ static int stmmac_xdp_disable_pool(struct stmmac_priv *priv, u16 queue)
+>  		stmmac_enable_tx_queue(priv, queue);
+>  		napi_enable(&ch->rx_napi);
+>  		napi_enable(&ch->tx_napi);
+> +		netif_tx_wake_queue(netdev_get_tx_queue(priv->dev, queue));
+>  	}
+>  
+>  	return 0;
+> 
 
 
