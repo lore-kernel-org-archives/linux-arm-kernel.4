@@ -2,72 +2,119 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DFE8606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 08:40:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11EA8606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 08:41:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lW5UsukG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RqzKxcpZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=z4o2+/T2;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sd4Z4tIB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=H3Vduk4NuTr4wVo8MRAV9fp9UiLFT3qvHsrdixmbXNE=; b=lW5UsukGBmZZh7VVKWSzH58wTg
-	xDWUHai4nIS2WFbXczhsbAAxHcgCfJ8oQtXDwqs0abPFCEizQ9XkAjs2lXqA8yI6SV+m+WM4jSU7E
-	ol6vFU5e6J/fNHUlrG14y43pBYsKtcGqiObP3/Pp5ZvPe3sLP94+dxFwLuZlO/OD+YmMTHdX7yEWQ
-	Niqef9N2mKQlJj6oKFtUteSJK2ELWglL52z6D06z7K2KovPTBI5K2G+YaiJM+8KGaKFpLO8G70Kc0
-	iLZJvYeOv+TDtF00hh0Mxnv0bfzuLTah+hDmJDBPVk7UL44yW7NGTxWWo9abWN52sjCx1pP2u3bid
-	Z6vKdwLQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=; b=z4o2+/T2SVh79y
+	6gkpG/yxKOGp/IYwxvVkrM0i1I0cKLIBmIZnbeR0H07/DJJ1hbdHxFwj7ddzA3wwqRzGutZnI734Q
+	nbQZWYmMceXOGqC+xpWqG48/FuVhDjAz4pA0X9fFfhKGEX+K67jdY9zOy6dgRAEFyKTpdhc0dVjkR
+	Aidu9ztrcyEGjKLUi/uBQ2hbiEkJZiaYI6jvgWqjJKsSfaL47RmhRuK4IjxFZDQWa1qPToSRJz74C
+	3y3K4bAjfHvktEGIRqsWQHapXV2yp1Xnti3gTdEO3lELwz8DvTGD9CQcIBtUdzLleSVHp8N25U5yY
+	M1v9Z0nm8/m6Sobt6EnQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgHtH-0000000Cp7y-2nGo;
-	Wed, 23 Dec 2026 08:40:07 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xgHuT-0000000CpIK-03Gy;
+	Wed, 23 Dec 2026 08:41:21 +0000
+Received: from mail-qt1-x836.google.com ([2607:f8b0:4864:20::836])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgHtF-0000000Cp7J-2yen;
-	Wed, 23 Dec 2026 08:40:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 16FCE61DC4;
-	Wed, 23 Dec 2026 08:40:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 231A71F000DA;
-	Wed, 23 Dec 2026 08:40:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798015204;
-	bh=H3Vduk4NuTr4wVo8MRAV9fp9UiLFT3qvHsrdixmbXNE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RqzKxcpZdL024en012nKuhbijr0D0P9PFVkflrq3//DtmW1gn4ovaHuL95+s74oAJ
-	 AUiRlNb4ecdioe1/jDefjN/12RUJay9mvTOTWzOq6tTkzuQYLLDYrI1cjIBmDfH/Nc
-	 G6XYDYuolmnDXZxbO7oO4CB7bLk5QtkTkjWj6JwNIYgh+SPmvCEq5EiGfENbl1M4yY
-	 h77G+TbPTExb/WnT//QxqvfedJyLThhmuGACPQocL+7h1wx8M2L97tQQXnWpv88irx
-	 CeTcuItLjR36HeFgYVHNAre0qpdafJCGI+AA04TrgZiuyfCMOKqv9LB9mgD7F87s+M
-	 EuJTOJ0Mo80/Q==
-Date: Wed, 23 Dec 2026 09:40:02 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Kyrie Wu <kyrie.wu@mediatek.com>
-Cc: Tiffany Lin <tiffany.lin@mediatek.com>, 
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>, Yunfei Dong <yunfei.dong@mediatek.com>, 
-	Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Hans Verkuil <hverkuil@xs4all.nl>, 
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>, Nathan Hebert <nhebert@chromium.org>, 
-	Arnd Bergmann <arnd@arndb.de>, Irui Wang <irui.wang@mediatek.com>, 
-	George Sun <george.sun@mediatek.com>, linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Andrzej Pietrasiewicz <andrzejtp2010@gmail.com>, Yilong Zhou <yilong.zhou@mediatek.com>
-Subject: Re: [PATCH v14 01/10] dt-bindings: media: mediatek: decoder: Add
- MT8189 mediatek,vcodec-decoder
-Message-ID: <20261223-cocky-indefinable-pronghorn-a2463b@quoll>
-References: <20261220091337.2622229-1-kyrie.wu@mediatek.com>
- <20261220091337.2622229-2-kyrie.wu@mediatek.com>
+	id 1xgHuQ-0000000CpHZ-1CV2
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 23 Dec 2026 08:41:19 +0000
+Received: by mail-qt1-x836.google.com with SMTP id d75a77b69052e-5602618c178so15209851cf.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 00:41:17 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798015276; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VpLLfFkBnCMeuQ1HS9crHqHgHzk9SlEwlndPgYWVIgRorrewSyKghR0nfBQ71IeFhw
+         foDcRpVG3M5WIn1U1k/8RpTWgbuSmm8FoCo60JCvVLhZMvyvk0NAevNfGFCgoj1qfNSw
+         Z1v5BMKu78+5qKO+BEj9QD+uF9U2cwAj3yLN04X0FBM86+JuZ5WdhyBB8zWPN+gAA6Xr
+         AbwaytT6oVGFHnpU9Rg9M0llbc2I1QYiuVzM7Uv3nui1zrgk9naYCVQJM459n/Ji3N3Z
+         /MxwcFhLKCmzgFu/RwoSU8UywfCyPHCqYLJzd5pMvY1OrteaSflR1AwBqjxEtSUHp5vC
+         tVbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
+        fh=mEs9d/YPzD+v/cKrYesWKd4NHUdoyn5si7+m40Xd0gQ=;
+        b=igCiiXqJis7QSg8e4vq3TiZ/tmtH57fa0LF2ukHNTQ11nInnwH31f94WW/qilFv1Zl
+         TXZvX2sdouTs+rWO0UyoJKO3163PG2GbKobxJBE4MEeB5W2I3r61IFfyIrSUbV/L3ird
+         aJdHEZzcl0FB1IpcpzMVxLNkMtdsmBHMeSoEEOV/gzDJ8mJwewGNMbSTX667vQH2qLvG
+         VS3yyo528fysCKCV68t+0vGzibxEITWQfi5L69AHkwD70s7YC4tGtpy50vQgkwQHoSje
+         /SkHEA7fYYJwpyg2DMw82UysMY8mPUM7EmPWORt34WX5BchvqQU/ri9fR/VtqrfDQQlN
+         Q9bA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798015276; x=1798620076; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
+        b=sd4Z4tIBmxK4w8uvjAlXuE+XHzqrDyDgHBxcvRMF9wZX76pbpHWttuDxTZHu5Q04Qh
+         dQHCrMphYlLGEBn00CxhdJpWPlQEBNyA3+iMbnnIy+5A/DftMWQPxk0RrtekJt2TusEC
+         is3pa0a3jWONLMxBp+uvYippUxcjolsWu1XgLxAU9JGY25/BZd48Pbp0bhwvd/1EJW7X
+         y6jUNnHsyOIz9+MnTkQVnD4u9K9okmRei5Syxqj76evEjoel248ubfFXSRMk2NfYXyG3
+         kyfSt2A4+E2gVdjQ0Yb0R3TqxPnNX5chqO8gHx+rozZNGcpwSl1HAnuVWHLEDoUlPS9H
+         DUlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798015276; x=1798620076;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=4OTv+LegNyQKA9ClgXtHmITEgh3pUasJv3UAydMPQyc=;
+        b=hkIVCxsi4Ng9ES2fkFqCUjmPD4DjGOF7vO1bOY32SBV1TFLORVZZIe/iIYuzXR1noG
+         IDCt/Ai/OyMa1+tmxl5D+uCdBOGhrqD5bAkXSB9Uw3CWOeabQe/nNlI40BBvIG/VNC9O
+         DsKeRCBPgAMU8X3Mu8hNQ19Y3iK4M0iaYuoKrtWy9derLoZRVESs9y8o0A6e8CaVNm+U
+         +36Zmdra+Gk+e+HOqHLjbEsVoMaOjJh6BB34fFBKmzYA4b0Jbhrv8tCsRy0sHCNlbQo8
+         8e+7/eswz/JWc4M1F7KXp/K8R8GnOI/ohsw5yyY2PADbP75iK6DlbFMfj8n7NCKU0NYP
+         0gTw==
+X-Forwarded-Encrypted: i=1; AL+hErHst7jFjNbsyT4GISysDsPX2Or7n/bfcOLScesWpnD6doTByAR1ErKLXC3BgoRtsXvBxXj1YRVci28iuAPaZHfj@lists.infradead.org
+X-Gm-Message-State: AB4q+uFSJm+Z5C/VGwGV02GhhhbJN02pnTkiaDmDkHoVcXVe3FHaDTa0
+	WSPwwU95avtoN+II++9SDxWvGeuDd06Kx9v0qoBxozb1w+07vqHRZgE7Bov1CECl6bV2BGyGJhc
+	b3TUmrLvZr9XwW2Y5TndNnTMYiKwaXH8=
+X-Gm-Gg: AZFdTZcW3i6kL4lkN/0LikzuHEDJy9XX1T0n0toOI7QFMBGtGFYyyVOjHe+hMUmvOgX
+	Oav29gTEcoCRXOWBBiO+oAQUmBC22sbwjQGmfUR07PB4MyN3K8GjbdD/5rUMl94xjEXivNd4I/f
+	BVMqAOciJ300yIdSFZwGV/2u4L3mxEUo2qSNnWGLcuwBYhhzXXQUBYuI8Utvk79evByaY6OU+nM
+	mds1tp9mUvWhoTmL1zTg8aVwm46XzMhOum2ERvfvKF8QVYhZ36s/qzDEJ+XnkuJr9B2MavPH46G
+	wsnM5Q1Q7D5a5VJNrlY+KO1pVd523O+O4jGWvoKv9vIzoUrc4lA+EbIeXpnPZmlXaNAcw133in4
+	afKzxJBpvzvP7zE6zQNIbRhrmPapuZACeIxNe8BVyaLrJicL5daXErAmMjkV0lS+pJDesvsB4YM
+	E=
+X-Received: by 2002:ac8:5f82:0:b0:55f:bbc0:7d22 with SMTP id
+ d75a77b69052e-5608f525c8emr92473731cf.61.1798015276636; Wed, 23 Dec 2026
+ 00:41:16 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261220091337.2622229-2-kyrie.wu@mediatek.com>
+References: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798009238.git.ryder.lee@mediatek.com>
+In-Reply-To: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798009238.git.ryder.lee@mediatek.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Wed, 23 Dec 2026 17:41:15 +0900
+X-Gm-Features: Aa3M54r1JH_EmEgsPOatdAkkkP4K3N4fLkz9ByWqdguP8cxV2nz-xJ1YJE9eFe0
+Message-ID: <CAKr_iV4Xb+yB=UP3sq_Jdut-pxSFeuT8Yf=aLuJFLJ6Zc4-FKg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/2] watchdog: mediatek: add MT7629 reset controller support
+To: Ryder Lee <ryder.lee@mediatek.com>
+Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-watchdog@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+	Sam Shih <sam.shih@mediatek.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_004118_338436_B62B19DA 
+X-CRM114-Status: UNSURE (   9.50  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,63 +125,32 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 20, 2026 at 05:13:28PM +0800, Kyrie Wu wrote:
-> Add compatible for video decoder on MT8189 platform. Compared with
-> former ICs, the MT8189 decoder use iommu to instead of smmu, and
-> use scp architecture, the frequency is only 406MHZ, and cannot reach
-> more than 700MHZ. It uses two clocks named soc-vdec and vdec. At the
-> same time, the decoder supports the vp9 decoding protocol for the first
-> time in single IC.
-> 
-> Signed-off-by: Kyrie Wu <kyrie.wu@mediatek.com>
-> Reviewed-by: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-> Reviewed-by: Nicolas Dufresne <nicolas.dufresne@collabora.com>
-> ---
->  .../bindings/media/mediatek,vcodec-subdev-decoder.yaml   | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
-> diff --git a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> index 90722552d..2fdffce82 100644
-> --- a/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> +++ b/Documentation/devicetree/bindings/media/mediatek,vcodec-subdev-decoder.yaml
-> @@ -76,6 +76,7 @@ properties:
->        - mediatek,mt8192-vcodec-dec
->        - mediatek,mt8186-vcodec-dec
->        - mediatek,mt8188-vcodec-dec
-> +      - mediatek,mt8189-vcodec-dec
->        - mediatek,mt8195-vcodec-dec
->        - mediatek,mt8196-vcodec-dec
->  
-> @@ -138,7 +139,7 @@ patternProperties:
->            Refer to bindings/iommu/mediatek,iommu.yaml.
->  
->        clocks:
-> -        minItems: 4
-> +        minItems: 2
->          maxItems: 5
->  
->        clock-names:
-> @@ -163,6 +164,11 @@ patternProperties:
->                - const: lat
->                - const: top
->  
-> +          - description: MT8189 clocks
-> +            items:
-> +              - const: soc-vdec
-> +              - const: vdec
+Hi Ryder,
 
-This should be finally fixed and properly constrained per device in
-allOf:if:then.
+On Wed, Dec 23, 2026 at 4:10=E2=80=AFPM Ryder Lee <ryder.lee@mediatek.com> =
+wrote:
+> @@ -68,6 +68,7 @@
+>  #define DRV_NAME               "mtk-wdt"
+>  #define DRV_VERSION            "1.0"
+>
+> +#define MT7629_TOPRGU_SW_RST_NUM       13
+>  #define MT6589_TOPRGU_SW_RST_NUM       12
+>  #define MT7988_TOPRGU_SW_RST_NUM       24
+
+Please sort by model number.
+
+> +static const struct mtk_wdt_data mt7629_data =3D {
+> +       .toprgu_sw_rst_num =3D MT7629_TOPRGU_SW_RST_NUM,
+> +};
 
 Best regards,
-Krzysztof
-
+Akari
 
