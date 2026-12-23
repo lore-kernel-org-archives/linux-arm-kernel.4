@@ -2,105 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA226606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:23:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C51606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:30:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fxGhHwa/;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xZQ23a55
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LWpmcyOK;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bz0TSoWj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=; b=fxGhHwa/xFPKU3
-	85nryGw7cOPMaUq/s1E6Fx5c6wwP0yC2waCXsjGNs2TkdD2/zPa8OAa7tLF60ruT/HLQOpAK5WKnz
-	vqehoD/nRwcY4G/Oi8DPcgBmoBdQJ89bFsF8OUOcPj7AceMfkQo1kLhNLRtO1cPRv2biXv0l/3UuR
-	3oc+mm9VQVsuozJliVntrXx26eZ/G7N20xpvkq/vszs4PZ5o4v0wXJHD+/sk/yOb6/BStfINDrpHK
-	Vk4vBSjPV2K0RpNVYKB/p1UxkuNeupJ/qStHbnmi78zl8s8XearZi4COZNxHznjZmUAuPtvLs/iQy
-	rI4LjSIgluFSY1BBDg2A==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+uF8+49mFHHzfZWJvLgi1UUOKaciC7Jh4EIlksNKsm0=; b=LWpmcyOKP+uc8PAjRwK0S4NMfq
+	RBdg63JaoLp/aOgWAJKpDSPXWRuFBgXDW/73krRpOuX+XuvRIMPrsm6yB4HJJ9nYNLewoioSgxIzm
+	TL3CRMTkrYDaq0Ay5pPOwp+Phvo3+iUz3RLzrGozrifC25OZhfPRkl5S6rCNTzZRYzTLH6DfmTtRh
+	FH8st2RVYDgB3/K2A1zn2U/7AyEHSLZl9rEkSmG00JKs3OyCZln96KiZ0TJrBZ78no1kaYjl4il6V
+	GzTcziawUrWnEhs9c46vM6mjnF1R4QmbenxDlv0aUkikKNt+eYb4NkkQXerD2r/mET1HhX/XW4Jm9
+	VD0WaLaQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCx6-0000000C3ra-2bxF;
-	Wed, 23 Dec 2026 03:23:44 +0000
-Received: from mail-wr1-x436.google.com ([2a00:1450:4864:20::436])
+	id 1xgD3a-0000000C4dt-3eWA;
+	Wed, 23 Dec 2026 03:30:26 +0000
+Received: from [113.46.200.218] (helo=canpmsgout03.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgCx3-0000000C3pA-0NAo
+	id 1xgD3W-0000000C4ae-2YqN
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:23:42 +0000
-Received: by mail-wr1-x436.google.com with SMTP id ffacd0b85a97d-4efc3dab70bso780485f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:23:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996219; x=1798601019; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
-        b=xZQ23a55pfLqz7WuFWbQSqNu7OmXGSvUKiX5gyS0oSEovvyWwblDU46Kdu7uicWCgu
-         q7rBrZLsHYrIzEKHXrIvi4EfBqcSEwQqwqUqlweypaZr1queIXdsOq5nTwaqgjHAOsUO
-         8umaR9gFpV+oke+wE0XA7azorBKsUjvD4IQH2YkMYHx42PWRgIY+9kuJmw6v5fon/D6F
-         tOrznLqQ9HOEIUP83d3VStL24UA8qLXW5m7kuDm0ydOBFvJwNtow1Mct7Z03DN1PnwqC
-         K4sbMNXJSVqTSIPV+fSPAx1CHL8Hl/p9DwyulkbHvsdGSwVnylB090CyCamNN7udnabI
-         R/+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996219; x=1798601019;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yCjvGjCh6seYEN0K3ftXlZ0g9avYJaZcqneTijwW2+4=;
-        b=RwoWazNt2DQ2KtnbHrQTBLnnWYRKVI2FJxnbSSW8qE4ltUf3aOEzY8yANRMr+bluNX
-         lMpCxhEr0eJC+250TuUlbT8B/c7P3EoRRJSjFAtg5dQES+xSIFsEn4ZkXAtfMyFe193U
-         Kdztb4HxcTCX9oYWflwlcpDk1SQBiH5daSzmQgSxlzVJHrYE7QCfenRTRiShC+cOZoiu
-         ri3GtD86yT7C+AWuByp2wSR5C8haZ3PtUOOwVg0RDG3xwMnZ87QGGZJUIWpSCnySiLOD
-         k0IwqhtSxkzR9b/ZbDjOiQ87s+W3Jn8GLC3SsDH5DifrYYxHmvRT1Puo3gsCMnuYeyjc
-         WjiQ==
-X-Forwarded-Encrypted: i=1; AL+hErEKPbhS608kW+t4OzPyGd/KD9AAJ0Yj4epEuL0LuxPaCw2y18/UDCZjI67+fHpWADk9lIeLkMvoEdfySFYARXwG@lists.infradead.org
-X-Gm-Message-State: AB4q+uERsbZ4gkrql5F7vgiZuCMe/0zPU4Ln0H7Uu9L01+TwCIPMrNk/
-	6xNQo03M3vuDZflG3kReJaCr90oUeVKz1WytIJXeiKVn19ykRdkczvYF
-X-Gm-Gg: AZFdTZcYubY6IA5E8vrKN7yRrko3JRMfcjj0fmt4GLabn+GEqVyeH72tPpe5aSSbA+G
-	Aro3pLb3zW/KBpao3mzNJWPSVCLskQwmjziGto/7bPOfls66dGTbfl2wdjpcTOLUydWfLIoE5mN
-	+8LHBmw7gxkDbVAmBpg4X5N9TSWUX57S1Z4/SCKLpLNnznTEYY9yv0kxawjwIN5AbhMPK0ltY9i
-	6ZPQAqhsfXwLb75fBvivPFLeAMjqW6tagFKcsAV7mT6tLjL9zHdvtLlsAX8FK5FdHcNuwDxYCkL
-	mCNfzV+ZbEp0ak1Tqqh3COb9F3jzzNKXHJWLzVLg01aTepio3CdFqVUl1QEUy2zBqbcEs298uAJ
-	69AhW8NM843Ap5Eq081uM5Oss8+KLqQNevs9Pu+Wzt5wfC534wu/RjE675qhZJSHq8Nnz0EBMnp
-	v2xBQmi9nDyNkjIYplYvKjOwwf1BYT4iaep9J40BMrJI29X2jUlpvI7wgZaFtbUy+/KypP5BC2v
-	p3L1stU4eL15r0cK3C/ngM+4twYWdlJUEhgKSbTPSmQrytUQaEiFwMpv4rA+XOqqx1qn+QS4nm1
-	9k6v34fyTKiOoSXIP/5URfRPw2BAjQH0IonOIzEn/Hq/Ge7g/rxHPGR3lXwG
-X-Received: by 2002:a05:6000:1887:b0:4eb:d1b:e52a with SMTP id ffacd0b85a97d-4effb7972admr7617501f8f.6.1797996219172;
-        Tue, 22 Dec 2026 19:23:39 -0800 (PST)
-Received: from shan-YTG-XXX.. ([191.40.27.22])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1413a3713sm1330037f8f.11.2026.12.22.19.23.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:23:38 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: ulfh@kernel.org
-Cc: neil.armstrong@linaro.org,
-	khilman@baylibre.com,
-	jbrunet@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	carlo@endlessm.com,
-	bigeasy@linutronix.de,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com,
-	ShanShanZhang <shanshanzhang711@gmail.com>
-Subject: [PATCH v3 2/2] mmc: meson-mx-sdio: Handle command IRQs in the IRQ thread
-Date: Wed, 23 Dec 2026 11:23:07 +0800
-Message-ID: <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797996154.git.shanshanzhang711@gmail.com>
-References: <cover.1797996154.git.shanshanzhang711@gmail.com>
+	Wed, 23 Dec 2026 03:30:25 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=+uF8+49mFHHzfZWJvLgi1UUOKaciC7Jh4EIlksNKsm0=;
+	b=bz0TSoWjL0JRlY8AvN/dfw4e5X8zgcoMCLvCevUv8PXSBH7bKNq62zMqTQgwfHbCua8buRLYa
+	69QN6htKfzaWd/NWa3RlDa3+jAq0MBbqb1JbxdPKOzzh22OVT0wkGLxdgjCWUKc5wVEVt0eAT7l
+	rNNewXycB10mQjyeEt6q/WY=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jvHWw1g4vzpStH;
+	Wed, 23 Dec 2026 11:28:28 +0800 (CST)
+Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
+	by mail.maildlp.com (Postfix) with ESMTPS id 067DF4057D;
+	Wed, 23 Dec 2026 11:30:20 +0800 (CST)
+Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
+ whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:17 +0800
+From: Kunkun Jiang <jiangkunkun@huawei.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
+ Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
+	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+	<yuzenghui@huawei.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Will Deacon <will@kernel.org>
+CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<kvm@vger.kernel.org>, <xiexiaodong16@huawei.com>, <chenlijun42@huawei.com>,
+	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
+	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
+	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
+Subject: [RFC PATCH 07/86] KVM: arm64: pvm: Preserve the virtual PSTATE mode across guest runs
+Date: Wed, 23 Dec 2026 11:28:15 +0800
+Message-ID: <20261223032939.2588-8-jiangkunkun@huawei.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
+References: <20261223032939.2588-1-jiangkunkun@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_192341_142808_274DAE97 
-X-CRM114-Status: GOOD (  17.54  )
-X-Spam-Score: 1.5 (+)
+X-CRM114-CacheID: sfid-20261222_193023_139612_46519B2D 
+X-CRM114-Status: GOOD (  13.27  )
+X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,105 +83,130 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The primary IRQ handler takes irq_lock and accesses an MMIO
-regmap protected by its own lock. Both are spinlock_t locks,
-which can sleep on PREEMPT_RT. Since the driver requests
-IRQF_ONESHOT, the IRQ core does not force-thread this primary
-handler on PREEMPT_RT, and those accesses remain in hard IRQ
-context.
+SPSR_EL1 records EL0t on exit even if the guest was running at EL1h.
+Keep the guest mode in the vCPU and substitute EL0t only when writing
+SPSR_EL1.
 
-Use the default primary handler to wake the IRQ thread and keep
-IRQF_ONESHOT. Move status reads, response reads and interrupt
-acknowledgment into the IRQ thread, removing the command handoff
-between handlers. The IRQ thread still reads the response before
-acknowledging the interrupt and synchronizes with the timer
-before starting the next command.
+Restore the saved guest mode when reading SPSR_EL1. Use the same
+helpers in __kvm_skip_instr() to preserve the virtual mode when
+advancing the guest PC.
 
-Found by static analysis. No runtime trace is available.
+An indirect branch followed by a fault fetching its target can leave
+BTYPE set in SPSR_EL1 (Arm ARM, R_YWFHD and R_PMQBM). Clear BTYPE in
+both directions. PVM hides FEAT_BTI, making this field RES0 for the
+guest (DDI0487M.c C5.2.21).
 
-Fixes: ed80a13bb4c4 ("mmc: meson-mx-sdio: Add a driver for the Amlogic Meson8 and Meson8b SoCs")
-Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register access")
-Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- drivers/mmc/host/meson-mx-sdio.c | 29 ++++++-----------------------
- 1 file changed, 6 insertions(+), 23 deletions(-)
+ arch/arm64/include/asm/kvm_emulate.h       | 39 ++++++++++++++++++++++
+ arch/arm64/kvm/hyp/include/hyp/adjust_pc.h |  4 +--
+ arch/arm64/kvm/hyp/include/hyp/switch.h    |  4 +--
+ arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h |  2 +-
+ 4 files changed, 44 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index 1ee0d28db100..83ae13106092 100644
---- a/drivers/mmc/host/meson-mx-sdio.c
-+++ b/drivers/mmc/host/meson-mx-sdio.c
-@@ -119,7 +119,6 @@ struct meson_mx_mmc_host {
+diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+index 334211b8b2ee..4d9b4924b516 100644
+--- a/arch/arm64/include/asm/kvm_emulate.h
++++ b/arch/arm64/include/asm/kvm_emulate.h
+@@ -169,6 +169,45 @@ static __always_inline __u32 *vcpu_fpcr(struct kvm_vcpu *vcpu)
+ 	return &vcpu->arch.ctxt.fp_regs.fpcr;
+ }
  
- 	struct mmc_request		*mrq;
- 	struct mmc_command		*cmd;
--	struct mmc_command		*irq_cmd;
- 	int				error;
- };
- 
-@@ -401,38 +400,23 @@ static void meson_mx_mmc_process_cmd_irq(struct meson_mx_mmc_host *host,
- static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
++/* Keep the virtual mode in memory, never in the EL0 target. */
++#define PVM_PSTATE_VIRT_MASK	(PSR_MODE_MASK | PSR_MODE32_BIT)
++
++/* A branch can set BTYPE on the host even though PVM hides FEAT_BTI. */
++static __always_inline u64 pvm_sanitize_pstate(u64 pstate)
++{
++	return pstate & ~PSR_BTYPE_MASK;
++}
++
++static __always_inline unsigned long pvm_restore_virtual_pstate(unsigned long phys,
++								unsigned long virt)
++{
++	return (pvm_sanitize_pstate(phys) & ~PVM_PSTATE_VIRT_MASK) |
++	       (virt & PVM_PSTATE_VIRT_MASK);
++}
++
++static __always_inline unsigned long pvm_to_phys_pstate(unsigned long virt)
++{
++	return (pvm_sanitize_pstate(virt) & ~PVM_PSTATE_VIRT_MASK) | PSR_MODE_EL0t;
++}
++
++static __always_inline u64 kvm_read_guest_pstate(struct kvm_vcpu *vcpu)
++{
++	u64 pstate = read_sysreg_el2(SYS_SPSR);
++
++	if (is_pvm_mode())
++		pstate = pvm_restore_virtual_pstate(pstate, *vcpu_cpsr(vcpu));
++
++	return pstate;
++}
++
++static __always_inline void kvm_write_guest_pstate(u64 pstate)
++{
++	if (is_pvm_mode())
++		pstate = pvm_to_phys_pstate(pstate);
++
++	write_sysreg_el2(pstate, SYS_SPSR);
++}
++
+ static __always_inline bool vcpu_mode_is_32bit(const struct kvm_vcpu *vcpu)
  {
- 	struct meson_mx_mmc_host *host = data;
--	struct mmc_command *cmd = NULL;
-+	struct mmc_command *cmd = NULL, *next_cmd;
-+	unsigned long flags;
- 	u32 irqs, send;
+ 	return !!(*vcpu_cpsr(vcpu) & PSR_MODE32_BIT);
+diff --git a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
+index d2b9a98bf703..71669364911f 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
++++ b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
+@@ -61,11 +61,11 @@ static inline void kvm_skip_instr(struct kvm_vcpu *vcpu)
+ static inline void __kvm_skip_instr(struct kvm_vcpu *vcpu)
+ {
+ 	*vcpu_pc(vcpu) = read_sysreg_el2(SYS_ELR);
+-	*vcpu_cpsr(vcpu) = read_sysreg_el2(SYS_SPSR);
++	*vcpu_cpsr(vcpu) = kvm_read_guest_pstate(vcpu);
  
--	spin_lock(&host->irq_lock);
-+	spin_lock_irqsave(&host->irq_lock, flags);
+ 	kvm_skip_instr(vcpu);
  
- 	regmap_read(host->regmap, MESON_MX_SDIO_IRQS, &irqs);
- 	regmap_read(host->regmap, MESON_MX_SDIO_SEND, &send);
+-	write_sysreg_el2(*vcpu_cpsr(vcpu), SYS_SPSR);
++	kvm_write_guest_pstate(*vcpu_cpsr(vcpu));
+ 	write_sysreg_el2(*vcpu_pc(vcpu), SYS_ELR);
+ }
  
- 	if (irqs & MESON_MX_SDIO_IRQS_CMD_INT) {
- 		cmd = meson_mx_mmc_take_cmd(host);
--		if (cmd) {
-+		if (cmd)
- 			meson_mx_mmc_process_cmd_irq(host, cmd, irqs, send);
--			host->irq_cmd = cmd;
--		}
- 	}
+diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
+index 4b40c0461b37..13d7ecdfbc8f 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/switch.h
++++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
+@@ -910,9 +910,9 @@ static inline void synchronize_vcpu_pstate(struct kvm_vcpu *vcpu)
+ 	    vcpu->guest_debug & KVM_GUESTDBG_SINGLESTEP			&&
+ 	    *vcpu_cpsr(vcpu) & DBG_SPSR_SS				&&
+ 	    ESR_ELx_EC(read_sysreg_el2(SYS_ESR)) == ESR_ELx_EC_PAC)
+-		write_sysreg_el2(*vcpu_cpsr(vcpu), SYS_SPSR);
++		kvm_write_guest_pstate(*vcpu_cpsr(vcpu));
  
- 	/* ACK pending interrupts even for a duplicate command interrupt. */
- 	regmap_write(host->regmap, MESON_MX_SDIO_IRQS, irqs);
--	spin_unlock(&host->irq_lock);
--
--	return cmd ? IRQ_WAKE_THREAD : IRQ_HANDLED;
--}
--
--static irqreturn_t meson_mx_mmc_irq_thread(int irq, void *data)
--{
--	struct meson_mx_mmc_host *host = data;
--	struct mmc_command *cmd, *next_cmd;
--	unsigned long flags;
--
--	spin_lock_irqsave(&host->irq_lock, flags);
--	cmd = host->irq_cmd;
--	host->irq_cmd = NULL;
- 	spin_unlock_irqrestore(&host->irq_lock, flags);
+-	vcpu->arch.ctxt.regs.pstate = read_sysreg_el2(SYS_SPSR);
++	*vcpu_cpsr(vcpu) = kvm_read_guest_pstate(vcpu);
+ }
  
- 	if (!cmd)
-@@ -681,9 +665,8 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
- 		goto error_unregister_slot_pdev;
- 	}
+ /*
+diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+index c382848d3194..a0fa1f475561 100644
+--- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
++++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
+@@ -336,7 +336,7 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
+ 		pstate = PSR_MODE_EL2h | PSR_IL_BIT;
  
--	ret = devm_request_threaded_irq(host->controller_dev, irq,
--					meson_mx_mmc_irq,
--					meson_mx_mmc_irq_thread, IRQF_ONESHOT,
-+	ret = devm_request_threaded_irq(host->controller_dev, irq, NULL,
-+					meson_mx_mmc_irq, IRQF_ONESHOT,
- 					NULL, host);
- 	if (ret)
- 		goto error_unregister_slot_pdev;
--- 
-2.43.0
-
+ 	write_sysreg_el2(ctxt->regs.pc,			SYS_ELR);
+-	write_sysreg_el2(pstate,			SYS_SPSR);
++	kvm_write_guest_pstate(pstate);
+ 
+ 	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
+ 		return;
 
