@@ -2,102 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A15B606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 05:40:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DDC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 05:59:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Q84Fmmz;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZNRV0J/c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IbjjC/g+;
+	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=B62H9gRl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5uiRaHL+YUYGA6plPwbyTgIbt9UOG+wN3Q1JJgFHfFg=; b=0Q84Fmmz52JTAD
-	KihO2TBt5OetGKIXLNN7P+hFd5l9GgC6Vr9BmL3s3VEDdPUQXaNVUBhmEiQwWEqnff72Rl9xTbbVU
-	Qh5iCOn1/UHnUObPsB+lKKG/OQDOpteVuil/2vp9AsL8g4PrzV3E47R3K9OTe3LHhbc7DS6CNumeO
-	z1cEWdCchWRSz0Cu21UXBRQN7mqTPiN0JDkxW8qi+eUvTUA5bG1D92kIsktH5e1p3sHxBjvEQAqAy
-	82hQ8jFE4VILU9cAEj4QOHWIGHRcPLTaSg7xSiSWY3eWLWn9EooD2vyEhurX5foG8c7IQSm0J4iZ2
-	CXtxtEOA/YUZkn7GaGkQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=SUhIfMvlY1D4fGqnSWNsvJV6/ItJCrkjErgL6Nk98gs=; b=IbjjC/g+ok1cVcZ/G/cCkuS1+3
+	7CbtsTty70VoVudlB5tAJSqvWWkPk/7+vD6i89uAbr1hDaqXNorjGSoZsKMp+RbBGH47pywPndOe5
+	8QauFv8vbPthzKbQlb+FxsrGbDvuHzbXwnBbdyQ3/2SqSJPGpRC9WqVZVHtk7z+k6Ke6qfmTjChL4
+	MThhc7648f89Aar4OdVUHrzf8GkqhwBYFrklBwPxBhrT67Yw7KPMzdVNl44iAd0icZuCy+4nWuW6s
+	NFR1aQFHP3Vl7pTC0ZogbLaEwgJrzFS+8QAWiq1Yq63t3uqsJMYc87Ptx8YG4Ju/T4VlRvopf6Q7U
+	ytjOGkNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgF4y-0000000CTZB-2uHR;
-	Wed, 23 Dec 2026 05:40:00 +0000
-Received: from mail-pg1-x52f.google.com ([2607:f8b0:4864:20::52f])
+	id 1xgFNM-0000000CW58-3Hxx;
+	Wed, 23 Dec 2026 05:59:00 +0000
+Received: from mailgw02.mediatek.com ([216.200.240.185])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgF4i-0000000CTR4-1Je8
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 05:39:45 +0000
-Received: by mail-pg1-x52f.google.com with SMTP id 41be03b00d2f7-ce1d97764b4so1149922a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 21:39:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798004383; x=1798609183; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5uiRaHL+YUYGA6plPwbyTgIbt9UOG+wN3Q1JJgFHfFg=;
-        b=ZNRV0J/czeFJ1o7AMlCXOsO9WKVOo1D4ZNJXVjJNgZKMJFtEZdUeIyFB9hgc79l/K2
-         gNUXXO23DW+xSvZ1OtUUl61X+guwwP62thwtmSYuQKK4RpZLiKNwhA/zNrP+rosAX1AM
-         mq9uUppGSzONHEEjVuM1bnyEv5QIHkoEpSt7gJbeHn5QE4QomLd9H9Vdt9/s3nsNfjU+
-         aYhuza/eRlrfsEA3gvloj6pcKR1xSyMmhyhr0VXUxo4FZzkYc8vcNna/pyP/1hlz11qh
-         H9x8QfUXPMoIZBkSpxcP3o0uTxYSIB57kkC0I2ED3NnfyBDUyTlshQShJfmlyD2b0wZe
-         mO4Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798004383; x=1798609183;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5uiRaHL+YUYGA6plPwbyTgIbt9UOG+wN3Q1JJgFHfFg=;
-        b=iJ8a09H7DBTnVQWS4fjZRR9rq1ZqnxeGOVqBsvhrim5U/tGB9GYLJt0+EScZz7Tefi
-         oFYn/n41YtED9rPsjceFnWNA/wakW6ofEo+CzZWa4x14Rr6/yh3xUCKZ9kGGUJRM5Jge
-         +D8nURjvdAxnsLnbQ3CDoz6chUy4BXC67WuJPu5kFcb4Edyx7aU3gfmSAvrVzN97WxDq
-         B9LzfR+tb7opreK0UXtEn+Iq2OBYrtBZtG/jqsFajh7yVZeUu9ZaD9E+YIHqcWr1rAJZ
-         Hsv/npVlYmFQNhMtwcEzFPEP0H1nm3tLUMotDLwJbpN2RfBmtm+qUvy5iGME9QI+0fWF
-         sH7g==
-X-Forwarded-Encrypted: i=1; AL+hErHqZN7hvz9e5MC+lOEczMYvG4nZ1xeRr9GswTmXwWHbLhNBeTRn6O6J9dRBtubwo7RdZ7S7wHz4gublf0rW8+6P@lists.infradead.org
-X-Gm-Message-State: AB4q+uEh6DDsr757vTe80KFL9PiZBoYIWe0ipevwqNe9tly3WhVGnA6s
-	gWZgR9SVmGOYDOuZwmkTs/iMTcrQMCtYy6UUpRvzGxcqWKktVQE/nZHH
-X-Gm-Gg: AZFdTZfhA2Jc75DVRN6QMXrllsQTA12YvpR1HTSz/P2m88U3UgEZWkiH8Y22fb+gzC5
-	HB0uxyd8a79KcjXiyygFrGHpaF3wdP3zeAeyaHL/89mzAxiXYdlYSqcn/qwIbH19C0d/b/TNF2l
-	6CL4/5TfvhGbmP7LuqajwrMO+YqandqhdkiWjKagV/fkfR3S+r2ZuZWpkhizRPFKl9QBN1pig8S
-	mdCGYWq0EfeHIg/D8yeYPbN8c5pYPlu9YXcKWeGCUnpBCtGCl/IkdjWdrCrwQUrSVCt5ImY5W0x
-	44Y9o5R7HHVxGuZyaZtZLR8kKRhZ2RCboCZ2eAQtFuOk2+qFqiZDLLqqwrCRObi78i5S8qACnTs
-	gjT53rxsQ2DfjpaK3GLB6787p6/9F3BnxT6LtTtjLDK+F0sjGgFkI16P1tqHgSByNMa8OI6SitZ
-	xv8K0zTd/dGDG2Dc4KRJinUbXVSGEtrR4Xfr74TkQDulfc9fDhiDlE6TsU75sWoPXeP734BkvQL
-	TUj2gVVMwmX2CfuGAyZRN6dhgQpEqEGBpfFrIvtVFc9WFK1BgaYT14ETSnspiPyPNDHnexnBYD7
-	g2nA8t7qLB1NhI80x9G7oCLM24R5D2/W2OrPVySlRmCobPGdPfaxuAPZ5/etc+IGEAboJcZ5x10
-	KEQoYa0Y+jO197zFsPLJgB3gWhVmsGHHPkZlf0eJrNRVuKeytE7By3+a7QuYz26IcAA==
-X-Received: by 2002:a17:90b:2801:b0:3b0:9deb:d991 with SMTP id 98e67ed59e1d1-3bbbb7c373cmr3661408a91.35.1798004383168;
-        Tue, 22 Dec 2026 21:39:43 -0800 (PST)
-Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a691f610sm21017520a91.0.2026.12.22.21.39.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 21:39:42 -0800 (PST)
-From: phucduc.bui@gmail.com
-To: Mark Brown <broonie@kernel.org>,
-	Heiko Stuebner <heiko@sntech.de>,
-	linux-rockchip@lists.infradead.org
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	cassiogabrielcontato@gmail.com,
-	linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 3/3] ASoC: rockchip: rockchip_i2s: Let runtime PM control hclk
-Date: Wed, 23 Dec 2026 12:39:05 +0700
-Message-ID: <20261223053905.184995-4-phucduc.bui@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223053905.184995-1-phucduc.bui@gmail.com>
-References: <20261223053905.184995-1-phucduc.bui@gmail.com>
+	id 1xgFNI-0000000CW4B-45eU;
+	Wed, 23 Dec 2026 05:58:59 +0000
+X-UUID: ec88e928fe9511f1a170bf5142e12a73-20261222
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
+	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=SUhIfMvlY1D4fGqnSWNsvJV6/ItJCrkjErgL6Nk98gs=;
+	b=B62H9gRl8lYDGt7YyNlwrxpMH33nYdlFPeVR0FnHT46PO+Me9d5ELW3/LqjfyMZv8O1D+HAno1f2UziBOIhsbGHVM2kWTdPaFUmoTaAriDFIq1xC7KmaKlro2VjcYGsdQ0iQZ0dUsL4stSU4brzX1xpLjojZUNJnzgUXnJiaPpE=;
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.22,REQID:bc488593-64be-4772-beaf-5abfc3f89f6c,IP:0,U
+	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
+	release,TS:0
+X-CID-META: VersionHash:d36851b,CLOUDID:12ccba28-3d5d-44d8-8341-7b56beda557a,B
+	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
+	|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:
+	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: ec88e928fe9511f1a170bf5142e12a73-20261222
+Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
+	(envelope-from <ryder.lee@mediatek.com>)
+	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
+	with ESMTP id 1936570170; Tue, 22 Dec 2026 22:58:49 -0700
+Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
+ MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 13:58:47 +0800
+Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
+ mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
+ 15.2.2562.56 via Frontend Transport; Wed, 23 Dec 2026 13:58:45 +0800
+From: Ryder Lee <ryder.lee@mediatek.com>
+To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
+	<linux@roeck-us.net>, Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+CC: <linux-watchdog@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
+	Sam Shih <sam.shih@mediatek.com>, Ryder Lee <ryder.lee@mediatek.com>
+Subject: [PATCH] watchdog: mediatek: add MT7629 reset controller support
+Date: Tue, 22 Dec 2026 21:58:40 -0800
+Message-ID: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798004862.git.ryder.lee@mediatek.com>
+X-Mailer: git-send-email 2.45.2
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-MTK: N
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_213944_356155_E1E16E44 
-X-CRM114-Status: GOOD (  13.63  )
+X-CRM114-CacheID: sfid-20261222_215857_023316_FA428E69 
+X-CRM114-Status: GOOD (  10.82  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -109,75 +86,55 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: bui duc phuc <phucduc.bui@gmail.com>
+The MT7629 TOPRGU has 13 software reset lines, which the WiFi driver
+needs to control the connsys. Register them through the reset
+controller of the watchdog.
 
-hclk is acquired with devm_clk_get_enabled(), so it stays enabled until
-the driver is unbound, even while the device is runtime suspended. This
-wastes power.
-
-Get hclk with devm_clk_get() and enable it from the runtime PM callbacks
-together with mclk, so that it is only on while the device is active.
-
-Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
+Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
 ---
- sound/soc/rockchip/rockchip_i2s.c | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ drivers/watchdog/mtk_wdt.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/sound/soc/rockchip/rockchip_i2s.c b/sound/soc/rockchip/rockchip_i2s.c
-index 0791045bb790..e9992544f369 100644
---- a/sound/soc/rockchip/rockchip_i2s.c
-+++ b/sound/soc/rockchip/rockchip_i2s.c
-@@ -92,6 +92,7 @@ static int i2s_runtime_suspend(struct device *dev)
+diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
+index f8602d61a084..a5fac6ae1cb2 100644
+--- a/drivers/watchdog/mtk_wdt.c
++++ b/drivers/watchdog/mtk_wdt.c
+@@ -68,6 +68,7 @@
+ #define DRV_NAME		"mtk-wdt"
+ #define DRV_VERSION		"1.0"
  
- 	regcache_cache_only(i2s->regmap, true);
- 	clk_disable_unprepare(i2s->mclk);
-+	clk_disable_unprepare(i2s->hclk);
++#define MT7629_TOPRGU_SW_RST_NUM	13
+ #define MT6589_TOPRGU_SW_RST_NUM	12
+ #define MT7988_TOPRGU_SW_RST_NUM	24
  
- 	return 0;
- }
-@@ -101,9 +102,15 @@ static int i2s_runtime_resume(struct device *dev)
- 	struct rk_i2s_dev *i2s = dev_get_drvdata(dev);
- 	int ret;
+@@ -108,6 +109,10 @@ static const struct mtk_wdt_data mt6795_data = {
+ 	.toprgu_sw_rst_num = MT6795_TOPRGU_SW_RST_NUM,
+ };
  
-+	ret = clk_prepare_enable(i2s->hclk);
-+	if (ret) {
-+		dev_err(i2s->dev, "hclk enable failed %d\n", ret);
-+		return ret;
-+	}
- 	ret = clk_prepare_enable(i2s->mclk);
- 	if (ret) {
--		dev_err(i2s->dev, "clock enable failed %d\n", ret);
-+		clk_disable_unprepare(i2s->hclk);
-+		dev_err(i2s->dev, "mclk enable failed %d\n", ret);
- 		return ret;
- 	}
- 
-@@ -114,6 +121,7 @@ static int i2s_runtime_resume(struct device *dev)
- 	if (ret) {
- 		regcache_cache_only(i2s->regmap, true);
- 		clk_disable_unprepare(i2s->mclk);
-+		clk_disable_unprepare(i2s->hclk);
- 	}
- 
- 	return ret;
-@@ -783,7 +791,7 @@ static int rockchip_i2s_probe(struct platform_device *pdev)
- 	}
- 
- 	/* try to prepare related clocks */
--	i2s->hclk = devm_clk_get_enabled(&pdev->dev, "i2s_hclk");
-+	i2s->hclk = devm_clk_get(&pdev->dev, "i2s_hclk");
- 	if (IS_ERR(i2s->hclk))
- 		return dev_err_probe(&pdev->dev, PTR_ERR(i2s->hclk),
- 				     "Can't retrieve i2s bus clock\n");
++static const struct mtk_wdt_data mt7629_data = {
++	.toprgu_sw_rst_num = MT7629_TOPRGU_SW_RST_NUM,
++};
++
+ static const struct mtk_wdt_data mt7986_data = {
+ 	.toprgu_sw_rst_num = MT7986_TOPRGU_SW_RST_NUM,
+ };
+@@ -597,6 +602,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] = {
+ 	{ .compatible = "mediatek,mt6589-wdt", .data = &mt6589_data },
+ 	{ .compatible = "mediatek,mt6735-wdt", .data = &mt6735_data },
+ 	{ .compatible = "mediatek,mt6795-wdt", .data = &mt6795_data },
++	{ .compatible = "mediatek,mt7629-wdt", .data = &mt7629_data },
+ 	{ .compatible = "mediatek,mt7986-wdt", .data = &mt7986_data },
+ 	{ .compatible = "mediatek,mt7988-wdt", .data = &mt7988_data },
+ 	{ .compatible = "mediatek,mt8167-wdt", .data = &mt8167_data },
 -- 
-2.43.0
+2.45.2
 
 
