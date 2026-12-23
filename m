@@ -2,80 +2,143 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DDC606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 05:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC546606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 06:01:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IbjjC/g+;
-	dkim=pass (1024-bit key) header.d=mediatek.com header.i=@mediatek.com header.a=rsa-sha256 header.s=dk header.b=B62H9gRl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k5vRxtNZ;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=DaMq2zMh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:To:Subject
+	:Date:Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SUhIfMvlY1D4fGqnSWNsvJV6/ItJCrkjErgL6Nk98gs=; b=IbjjC/g+ok1cVcZ/G/cCkuS1+3
-	7CbtsTty70VoVudlB5tAJSqvWWkPk/7+vD6i89uAbr1hDaqXNorjGSoZsKMp+RbBGH47pywPndOe5
-	8QauFv8vbPthzKbQlb+FxsrGbDvuHzbXwnBbdyQ3/2SqSJPGpRC9WqVZVHtk7z+k6Ke6qfmTjChL4
-	MThhc7648f89Aar4OdVUHrzf8GkqhwBYFrklBwPxBhrT67Yw7KPMzdVNl44iAd0icZuCy+4nWuW6s
-	NFR1aQFHP3Vl7pTC0ZogbLaEwgJrzFS+8QAWiq1Yq63t3uqsJMYc87Ptx8YG4Ju/T4VlRvopf6Q7U
-	ytjOGkNQ==;
+	bh=wJgquLQtL7kRmEtPcQpWPVhfP04sn42POgyv99nUNL4=; b=k5vRxtNZmbQkKlfmqCPwbP3Kw+
+	CfqvGSfeI8+QZPiBHwYYodWHzMu+B9XLCSo3EDY0xJPceDk1fs2Ml8gHCSuLQf9n5WP4HIKaQFvx1
+	7xieeRBr2rqe7sIbjg67NS9s+wOnM+3nX6Uc/M2K8+S6bEhhCI6iObVJYFhNjHHClKHZq1p/RyCw5
+	RhQi4pWrsHszPk6Nqsc8M/j0dQX+0LpOrM9wUgZbW1iFcIlXeC7JkO+jKG8h2xslDJ4SHplujAvaL
+	h1lGGOhsbUOmhK9RSmakGXnkJ/6okwcQ7KFIdR6k89Cj2poPbHMRptlkjACkE1R0bI/IytBEHGJ0n
+	fSDSmqvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFNM-0000000CW58-3Hxx;
-	Wed, 23 Dec 2026 05:59:00 +0000
-Received: from mailgw02.mediatek.com ([216.200.240.185])
+	id 1xgFPI-0000000CWKS-1CPs;
+	Wed, 23 Dec 2026 06:01:00 +0000
+Received: from mail-northcentralusazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c105::7] helo=CH4PR04CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFNI-0000000CW4B-45eU;
-	Wed, 23 Dec 2026 05:58:59 +0000
-X-UUID: ec88e928fe9511f1a170bf5142e12a73-20261222
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mediatek.com; s=dk;
-	h=Content-Type:Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:CC:To:From; bh=SUhIfMvlY1D4fGqnSWNsvJV6/ItJCrkjErgL6Nk98gs=;
-	b=B62H9gRl8lYDGt7YyNlwrxpMH33nYdlFPeVR0FnHT46PO+Me9d5ELW3/LqjfyMZv8O1D+HAno1f2UziBOIhsbGHVM2kWTdPaFUmoTaAriDFIq1xC7KmaKlro2VjcYGsdQ0iQZ0dUsL4stSU4brzX1xpLjojZUNJnzgUXnJiaPpE=;
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.22,REQID:bc488593-64be-4772-beaf-5abfc3f89f6c,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:d36851b,CLOUDID:12ccba28-3d5d-44d8-8341-7b56beda557a,B
-	ulkID:nil,BulkQuantity:0,SF:102|136|160|836|865|888|898,TC:-5,Content:0|15
-	|50|99,EDM:-3|-100,IP:nil,URL:0,File:130|132|133,RT:0,Bulk:nil,QS:nil,BEC:
-	nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ec88e928fe9511f1a170bf5142e12a73-20261222
-Received: from mtkmbs14n1.mediatek.inc [(172.21.101.75)] by mailgw02.mediatek.com
-	(envelope-from <ryder.lee@mediatek.com>)
-	(musrelay.mediatek.com ESMTP with TLSv1.2 ECDHE-RSA-AES256-GCM-SHA384 256/256)
-	with ESMTP id 1936570170; Tue, 22 Dec 2026 22:58:49 -0700
-Received: from mtkmbs13n1.mediatek.inc (172.21.101.193) by
- MTKMBS09N2.mediatek.inc (172.21.101.94) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 13:58:47 +0800
-Received: from mussdccf250.eus.mediatek.inc (10.73.250.250) by
- mtkmbs13n1.mediatek.inc (172.21.101.73) with Microsoft SMTP Server id
- 15.2.2562.56 via Frontend Transport; Wed, 23 Dec 2026 13:58:45 +0800
-From: Ryder Lee <ryder.lee@mediatek.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck
-	<linux@roeck-us.net>, Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-CC: <linux-watchdog@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-mediatek@lists.infradead.org>,
-	Sam Shih <sam.shih@mediatek.com>, Ryder Lee <ryder.lee@mediatek.com>
-Subject: [PATCH] watchdog: mediatek: add MT7629 reset controller support
-Date: Tue, 22 Dec 2026 21:58:40 -0800
-Message-ID: <cc09e1bfb22d9a78df97889ccced0fcb39903305.1798004862.git.ryder.lee@mediatek.com>
-X-Mailer: git-send-email 2.45.2
+	id 1xgFPF-0000000CWJF-38wH
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 23 Dec 2026 06:00:59 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tjlBlZwda3I+T8J2Ud525kEKJ9bPkhmgpTSGOhTD34T3WJFPIBj6gwOGgusC/FVAl+ehe4oJizUJycAPyPRPjkHYGikgs2C5hDUzhzJwXkqZBlsRGxkOvFcfhdayeDuje8ZCaF47f063s6/xEbRU8XXBFGAYar4R543R74FyB/djisjQVlZeccrgpP4rbV2ABPT7nbk5+g9aiDVs9gVC651StjZ01bNkT3/57CZm5y5JQaj44XH4g6N4rXgh0FfmlfSljuGKbzXB/R2++Elc3K7bG/m8eLKMkdxNL005SYno2beSdr3/W+6iw3FcVnTcE/xyt6cZ/jwZ5nJn+VcSjA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=wJgquLQtL7kRmEtPcQpWPVhfP04sn42POgyv99nUNL4=;
+ b=gkxokjqkHoSYI54bGeMviWOOkYn5z3HhHK80hYUXbFvsUVWEnXygDU7oCVe7NXubECmHd69dIEzLrqCtZhQirMpUMAie9Wh3klMAPp5Ht4Ijh+weEsktgLaF4CnDmVgZGNyWclT6uIAViSRt557bVVffionpHBLhmuRXmfUL6prjsxgmie0UYFT0HZMf1jnSm16403rVUSFRi6Y68DOMqnBxp2dGGbR0QuwqXFUjHG4To3l9JJLAK4x2y8q7oEYERpP160qKp6Z+k1CeWBfkDvMNWHcZL3tbaexfPpe5ggz517Rzpn5fvxSxudDlFWOAEm/n8X68yUzC/92nCPrMvA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=wJgquLQtL7kRmEtPcQpWPVhfP04sn42POgyv99nUNL4=;
+ b=DaMq2zMhaUScGOb96tuZPFoKuGRXHD3BnIDwDJLfPndgUZuvD7LV3g0XQQrCz8hcs55Vd+AbsweUeR88uGiSAQEMpmSYmvPXoJyHqD6/wDxDxPIdr2AZYp+QmhtANF7ftoTv8wKQf4OPh8MYVOisj2JZDaP7P7B9LztwULEgUFo=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY1PR12MB9697.namprd12.prod.outlook.com (2603:10b6:930:107::6)
+ by CH9PR12MB952423.namprd12.prod.outlook.com (2603:10b6:610:353::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Wed, 23 Dec
+ 2026 06:00:52 +0000
+Received: from CY1PR12MB9697.namprd12.prod.outlook.com
+ ([fe80::3a41:55a0:8203:596d]) by CY1PR12MB9697.namprd12.prod.outlook.com
+ ([fe80::3a41:55a0:8203:596d%6]) with mapi id 15.21.0731.011; Wed, 23 Dec 2026
+ 06:00:51 +0000
+Message-ID: <3deebf48-39a2-4885-8f88-fce53863e7ce@amd.com>
+Date: Wed, 23 Dec 2026 11:30:23 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 5/5] soc: xilinx: Remove redundant percpu IRQ disable
+To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+ jassisinghbrar@gmail.com, michal.simek@amd.com, tanmay.shah@amd.com,
+ saeed.nowshadi@amd.com, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, ssengar@linux.microsoft.com,
+ tgopinath@linux.microsoft.com, srivatsa@csail.mit.edu,
+ jay.buddhabhatti@amd.com, gregkh@linuxfoundation.org
+References: <20261204050453.18005-1-ptsm@linux.microsoft.com>
+ <20261204050453.18005-6-ptsm@linux.microsoft.com>
+Content-Language: en-US
+From: "Pandey, Radhey Shyam" <radheys@amd.com>
+In-Reply-To: <20261204050453.18005-6-ptsm@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: PNYP287CA0003.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:c01:23d::7) To CY1PR12MB9697.namprd12.prod.outlook.com
+ (2603:10b6:930:107::6)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-MTK: N
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY1PR12MB9697:EE_|CH9PR12MB952423:EE_
+X-MS-Office365-Filtering-Correlation-Id: 8d9557ad-da6c-41e1-ddc1-08df60ba197f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|22082099003|921020|18002099003|10067099003|261022075727099003|261021123027099003|261009223027099003|261102123227099003|261021121427099003|261026121527099003|6133799003|4143699003|11063799006|56012099006|5023799004;
+X-Microsoft-Antispam-Message-Info: mT5SjlsRi179UdDbylSM1txINXpKQKj+uRhPcvkSOlwqOXUe19W69h5W8PK9gMlB2sftn2FWy1YhnC5vZqUgXXmkRzDSOlRVAVLuuyKmQyCqCSCafxtLGhpkyOPGITUweCpueUMx0eJZhY2sKronRQvxpLiwGP3ZgZP66wMQ9i6WXl2tvoEo2F0Xb2BOZOT34tyfpUAvvdBaIFZ073bymcjnqqYV+xAsBQeUuc0ypgXTYfOjqgVuJtCGYlNPZYeszxOVg/4Cz/ZA4lQHHhDghtgcSa75wF37bNGLQQ+IbqblcEIX0Nw0mVJSuY1cIxqQWCeAeXuhxhWTgj/XsQyqGaQ0Kxh16ts7Ad3iLLYwHWJOcPb+uOVkrr7ePZtCWM4iLnQaNphrYbFa50Bds62LQ/IjgwNXttIlMLY2Ez1kWGvUQC9D7ruuo5I96KH/sTAatEiea63waqPX+m/onjD8Knb8Lm5TAGq6xcK2hWfDzFCdLoBvanT8Xpx2XDRfcc83rFpnDInIKFtiFvixay6vNZcnOuskDkrXiCtT2srVrwny/S31BkIv3MpoG0AwahriD56v22T/LEq0ba0Jrz36Vj3ysX2uLyE7YhFcwt7SiNBvoAmjF5kB1p3t5VX48jeGiUBKXb8SdiRoU9DAyL/WQhY/g9+vjsLXT5PFPl9m0m011r5+FyR+AQGcQPBaXmQ2AFRcRmYH+DUzVic7eWhGvA==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY1PR12MB9697.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(22082099003)(921020)(18002099003)(10067099003)(261022075727099003)(261021123027099003)(261009223027099003)(261102123227099003)(261021121427099003)(261026121527099003)(6133799003)(4143699003)(11063799006)(56012099006)(5023799004);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?eEpReXR2Yk1hSWQydkxsbXA5MURhSmlZd2kxUGRQWXZBeWVKazQ3elFLdW1L?=
+ =?utf-8?B?eGN2UGRLN29ucHpFWW1iVXhaY0FCVFdzR2JrczFjdHNrZVJtd0FrV0RpMksw?=
+ =?utf-8?B?VXVGYXE4WGRjRlFEcFozR044K2NhaDRINmNRK0ltbzA4bUZhY09rQ200RFd2?=
+ =?utf-8?B?Z05NaEorTFVSNEIvY2g0bEJRSDczVUR4RlJMQWJuQ3BRbmJJcFhNa3hsMkMv?=
+ =?utf-8?B?dzJTMmN5aVJUTHV0TXBjb3FKZXRKQnU3c2lBYVF0WnlFOVZDUks3VTl2VUtR?=
+ =?utf-8?B?aGJiNDNIREVsYTV0c0tLeTdsN25PdVdYMU9mUlpsY1dVRHVPY3FKSUxNOWVK?=
+ =?utf-8?B?d1k0ZkExc3pPNjV0R25RMFRZWGtpVTVpcGhrc0RYWFRXNnpkeUR4cEtmb1dV?=
+ =?utf-8?B?N09MM2NZNlo0ZDQyTkRHQU1Ya0dDdjVucUtwZ2dvZktDYm5JLzBvNnVQRlJn?=
+ =?utf-8?B?eHBGY21adldhTXIxcklITWNvYjRwaHM3eWZPZUxFQWN2S1kxSkRpWFN3cjk2?=
+ =?utf-8?B?MXgyRlJ2ODlYZHFDSHdpYU4vTFJnSWxCSUdqU1F6ZGRGQXl2UVVXbHpWZGRG?=
+ =?utf-8?B?MzcybkJScjVIUHFDZG5YWHNUeHV1YitwZWtJQzg4OEg4UmtjR2dlSFpUbFN6?=
+ =?utf-8?B?OGZ3bFdHNkdoUUd4WkJiQ3lKK1VkaC9wVmlJT2Y4cktXM25YTFQyWEdyUlBj?=
+ =?utf-8?B?SFNDUmQrSThhU1FXdDhaL200WmRKRVRaR1gzMElmd1l2OWtlYlNCRXlCTnJY?=
+ =?utf-8?B?MDJxUXB4MC9MTVllQ1Q5V0F0WFgvUDBjOHdiVGYrSUd5QlVVa3YyVE1QWTZm?=
+ =?utf-8?B?bmhQbHlocUVwazJ3UUJpU2s3THFOZlJnNlhsbHNmdWNabGdrT2U5THExbVFx?=
+ =?utf-8?B?VGhwbTVOazdob2J4elg1RFFnVlhOUVBrLzg4bVpCaGJBRFQrd1puQ29YaGZn?=
+ =?utf-8?B?c3RZQXAreTVQQzMyNnVMaUhjanM1VlFBc2s0S1NWT2VlbWw4SlVaL3BId2lZ?=
+ =?utf-8?B?RWhvK21tNG9xNW1Fdmo0bVN6WStIQWJYbmVsaC8zaU5XWDlkZGpWZThlaXhv?=
+ =?utf-8?B?ZFVRL0lEdkVPTnd4Y0p3dE52blNneG5uL0o3U2dLM0JZNENhOEUvay9xQkVw?=
+ =?utf-8?B?cWhFUWltRlRRTGE2dmFxYTlTOG96Nk54M0M1ZzhHaVZ5WWFwSjZBanNGRTZv?=
+ =?utf-8?B?K1ozMW1pN2pWeGhwWVFJaEd3MFdxV3ArajdIbW1EaGFmMUN2YXY5WU96MlR4?=
+ =?utf-8?B?OGwrQlpLRWVmeDU5M01hRzFWQmdsUDlVUVRMNk9PeWx4NE94d2h1eFdvTEN4?=
+ =?utf-8?B?ek5XeU5tWTFvdjYvY1I5WHRsTkhPYndiMlNGYVZvZ1kzR002U0dPbUJ0YU5q?=
+ =?utf-8?B?a3E3RXRGaUFwZXA5cFZyWDIrdVc4SittVWZZMkhRYWYrOFBUUVh6VUtEaGIz?=
+ =?utf-8?B?dTBLMU55N1N0ZTIwVVRqRWxOMXpTQkR6OUVMYW1CWG5SWUQrY3RuaXhHOW12?=
+ =?utf-8?B?UXRPSzF1dmNJY1ZjZVJNS3BlTFZEanZtSjRPdXFSWG9EanI3RW43UDhlQkJS?=
+ =?utf-8?B?MEo2c3ZibUNFMHNsUlVGZnZuNGVVOXZYQ3hXQUpjUkxwQkt3NkJ1Zk10V3ZG?=
+ =?utf-8?B?cFJnWkU5UEdFa0h6ZytjQkpaWjB3Q1duVzNnS1Bia2VQa0tqNWs1RUhjMEc2?=
+ =?utf-8?B?VFIyMjJDbUhRbzVDL3JSeFlpZHRXQ2xOKytlWk9iMm1taktrWFQvcmc4Zk9N?=
+ =?utf-8?B?bEw4N0EwY3VoT1V5NzlVS3hUcHVjWWFJS3hLZkk3ZElPS1N6eWVYTkdXT2hY?=
+ =?utf-8?B?MDJ0eXZ1aUJWS3Nsa3AwNlJyY3ptZER1VmVuWUNid3J2SHdpSjVoMUx1a3hY?=
+ =?utf-8?B?Vzc5akVMWEF3OXpET3lTUlU3VVdPYlN6Rjd3Mjg3bDFFTExHUlRDSk93NXRH?=
+ =?utf-8?B?RTY1UjdsQnIzSnpsWG56Yi9rejlvdUZDc24rbjNzZ1JjeGluSXAzNm16Ky96?=
+ =?utf-8?B?c2lkb0lTblVqL2hKbU1tVXpiYnhDcjFQcDcxWCtMSVd4NUEwT0k0QXJ0OHhN?=
+ =?utf-8?B?V3ZHcTBIekNkb2FwcWxERjFkUjh4N0QwN2JtNGRLSGlERmphUWhGTFRwNjZY?=
+ =?utf-8?B?bmxsSU4vNmk5NFNQQXF6c2tGM2c3RnRESVZ2Zjc1WXNuWlJqVmRLSUdMNmJm?=
+ =?utf-8?B?bFlWVjRnSHh0WERIa0tmV1loY1hJM3lPQU5ubHZPNnhYL0JyQnpvVW50UG1D?=
+ =?utf-8?B?Z1Fzc01rZ0xRNUpzUU5TWHJhSTRrRU40elFwbzcvVC93UlVINlo1MHM2N3NJ?=
+ =?utf-8?Q?HRXMq0BqMIYh2KdU0N?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 8d9557ad-da6c-41e1-ddc1-08df60ba197f
+X-MS-Exchange-CrossTenant-AuthSource: CY1PR12MB9697.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 23 Dec 2026 06:00:51.9125
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: hXPPhA42/pN7sjeSkltPZKzm32LhmHl3AU5ZUrfcNjHbxd1MjrQDTsnZEcTUMLoQ
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH9PR12MB952423
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_215857_023316_FA428E69 
-X-CRM114-Status: GOOD (  10.82  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261222_220057_802046_7EFE7B9F 
+X-CRM114-Status: GOOD (  13.59  )
+X-Spam-Score: -3.2 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -86,55 +149,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MT7629 TOPRGU has 13 software reset lines, which the WiFi driver
-needs to control the connsys. Register them through the reset
-controller of the watchdog.
+On 12/4/2026 10:34 AM, Prasanna Kumar T S M wrote:
+> Removing the registered CPU hotplug state already invokes the teardown
+> callback on every online CPU disabling the SGI percpu interrupt. The
+> additional on_each_cpu() is redundant.
+> 
+> Remove xlnx_disable_percpu_irq() and its on_each_cpu() call.
+> 
+> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
 
-Signed-off-by: Ryder Lee <ryder.lee@mediatek.com>
----
- drivers/watchdog/mtk_wdt.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+Reviewed-by: Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+Thanks!
 
-diff --git a/drivers/watchdog/mtk_wdt.c b/drivers/watchdog/mtk_wdt.c
-index f8602d61a084..a5fac6ae1cb2 100644
---- a/drivers/watchdog/mtk_wdt.c
-+++ b/drivers/watchdog/mtk_wdt.c
-@@ -68,6 +68,7 @@
- #define DRV_NAME		"mtk-wdt"
- #define DRV_VERSION		"1.0"
- 
-+#define MT7629_TOPRGU_SW_RST_NUM	13
- #define MT6589_TOPRGU_SW_RST_NUM	12
- #define MT7988_TOPRGU_SW_RST_NUM	24
- 
-@@ -108,6 +109,10 @@ static const struct mtk_wdt_data mt6795_data = {
- 	.toprgu_sw_rst_num = MT6795_TOPRGU_SW_RST_NUM,
- };
- 
-+static const struct mtk_wdt_data mt7629_data = {
-+	.toprgu_sw_rst_num = MT7629_TOPRGU_SW_RST_NUM,
-+};
-+
- static const struct mtk_wdt_data mt7986_data = {
- 	.toprgu_sw_rst_num = MT7986_TOPRGU_SW_RST_NUM,
- };
-@@ -597,6 +602,7 @@ static const struct of_device_id mtk_wdt_dt_ids[] = {
- 	{ .compatible = "mediatek,mt6589-wdt", .data = &mt6589_data },
- 	{ .compatible = "mediatek,mt6735-wdt", .data = &mt6735_data },
- 	{ .compatible = "mediatek,mt6795-wdt", .data = &mt6795_data },
-+	{ .compatible = "mediatek,mt7629-wdt", .data = &mt7629_data },
- 	{ .compatible = "mediatek,mt7986-wdt", .data = &mt7986_data },
- 	{ .compatible = "mediatek,mt7988-wdt", .data = &mt7988_data },
- 	{ .compatible = "mediatek,mt8167-wdt", .data = &mt8167_data },
--- 
-2.45.2
+> ---
+>   drivers/soc/xilinx/xlnx_event_manager.c | 7 -------
+>   1 file changed, 7 deletions(-)
+> 
+> diff --git a/drivers/soc/xilinx/xlnx_event_manager.c b/drivers/soc/xilinx/xlnx_event_manager.c
+> index e09a315b65a6..42ec6149d870 100644
+> --- a/drivers/soc/xilinx/xlnx_event_manager.c
+> +++ b/drivers/soc/xilinx/xlnx_event_manager.c
+> @@ -565,11 +565,6 @@ static int xlnx_event_cpuhp_down(unsigned int cpu)
+>   	return 0;
+>   }
+>   
+> -static void xlnx_disable_percpu_irq(void *data)
+> -{
+> -	disable_percpu_irq(virq_sgi);
+> -}
+> -
+>   static int xlnx_event_init_sgi(struct platform_device *pdev)
+>   {
+>   	int ret = 0;
+> @@ -626,8 +621,6 @@ static int xlnx_event_init_sgi(struct platform_device *pdev)
+>   
+>   static void xlnx_event_cleanup_sgi(struct platform_device *pdev)
+>   {
+> -	on_each_cpu(xlnx_disable_percpu_irq, NULL, 1);
+> -
+>   	irq_clear_status_flags(virq_sgi, IRQ_PER_CPU);
+>   	free_percpu_irq(virq_sgi, &dummy_cpu_number);
+>   	irq_dispose_mapping(virq_sgi);
 
 
