@@ -2,67 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7022D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 18:50:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8298E606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 18:53:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ax7B2bgV;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UV+WdFqX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VA1NKtnk;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Da6KuJl5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=; b=ax7B2bgVZrVmr0SUjbxSRgXL+D
-	xBqub5WzdUKgnki7kowqizJD16LZlD76ZzYIHXIC/R2uvpYvn51MivTjYKHtGMRRi2GRF7uLxcfV4
-	E+fOKJQ697HN5VsuWXxcPmUFaRguwusBsJP0C+FTSs3Gfd/2QZ6m2iyDXWBLzIAyGCcMJPFjIxEY7
-	+ZYa06+XGkJl88lVn5gRTcBOiYNY1ZYbqDzHeRRWxcEQEc1NwMaxMwhx3hYzpRT+l7pOCuAW1Ln9y
-	ywrDXsblTVOElRk9MpVNQjNM+1ZDHDZJ4Mw3Pew0iCK+PLBtCnAA19sNaTXTP+vdPaoiT5iI91R6L
-	es1CuhCw==;
+	bh=r88DmF9jCBfe6V4iDejz22PjnRvwrA9RzODp6w3NDFA=; b=VA1NKtnkdHZTIGjIfmn4wtS7jI
+	HLAJ4InbMQ0ZXT/Ydha7STMK2DxUdpnhaA5+WBN5nQR3PNk6ZRUg1oPsAIdgarY25S9tWPh7Dm4Ln
+	SloaW38BEyBDdjQY8v4F/LHcPjkJ3GMnfV56PPGwAEb0q3rXe1QJOxHUSRksDz4XCgcEXQ9HGFTG1
+	KsA0zINgfHRP5HFq7/orkmMbgJk1EMcHG+Dm7RKuSKD0FKBEpw89D1Ya94Nk+v11RxnpmyZwnAVcQ
+	/oXqlEezAhPGhx3FfDCG94li1L4L7kkO6g61VCgX6nYxBU3+58lH2P3sHRNzYl8zhfITwlQs4YENG
+	rmBVWw7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgRPN-0000000E0LJ-30hQ;
-	Wed, 23 Dec 2026 18:49:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgRT5-0000000E0gu-0CgF;
+	Wed, 23 Dec 2026 18:53:43 +0000
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgRPM-0000000E0LB-2zIJ
+	id 1xgRT0-0000000E0fu-0WWz
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 18:49:52 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 2B5B240258;
-	Wed, 23 Dec 2026 18:49:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D9D1F000DA;
-	Wed, 23 Dec 2026 18:49:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798051792;
-	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=UV+WdFqX3Ndlg4qer4J9Is1lJ3wyHZWZkDptBeUCMXXhcQQ9QpPjRoUxMfvUBBPdr
-	 2shI+kZSufcdt7PInQJYI70/+Kqt7JMNcf+2YiRKGEKodNx7EdY3OqYIQKAtNSAioY
-	 IJvg/SuvgcVST3YGUo3ZiSm4wTDbqqerOsS1FsAcMHWQR91cdkVCfAJwXr9vO/eipV
-	 uaHuHT+A2IpPcPq9gc177qxKhNK0JqgGnq+/uX3hnHRagcMd2KYI8LXqyN2DEgB+Rr
-	 HQa0DSxJIZtQYBlXBihbxKevlvEgPnTHKHcTYyzr7vLtZp+07rrLJ9R52n+IdHbIpd
-	 yNp0aJkOdtJ7g==
-Subject: Re: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal
- descriptor buffer sizes
-From: netdev-bot+sashiko@kernel.org
-To: wens@kernel.org
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- aiyengar1990@gmail.com, david.laight.linux@gmail.com,
- james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
- stable@vger.kernel.org
-Date: Wed, 23 Dec 2026 18:49:50 +0000
-Message-ID: <179805179088.179043.10855891034718382255@kernel.org>
-In-Reply-To: <20261221184837.3003136-2-wens@kernel.org>
-References: <20261221184837.3003136-2-wens@kernel.org>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	Wed, 23 Dec 2026 18:53:39 +0000
+Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8b271e573adso1031477b3a.2
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 10:53:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798052017; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aP37nIoW7sX6d0TlilNknhhUaaa7TlfGky/7fQWnmBH1VtzMnU6esOvLqSVzKUYZVB
+         JpXb5VD8MRrAAElzXKOBm2i0XGPFmTeCzbbbQDnRkG1Z0ZGRf7/kBOl/Yaoj5tQay/9+
+         a4ZyCPL6KcsNwm4fHQCytJZojJyWgd+J9MqrO/Xe1pfnp5g/hMUcDGnqJ+RblJgEQeGs
+         1DtUw1FSr6Vz4BCNOuqrj9RpIoK/LHZC0s3vc1EVddqBhYjVAv7c/WOt9wAhBqshLEJN
+         534GqKta9FtYHtJGOxq14c2nvnhYLjqGM4KHIjE0HgZVjqMAZunr9hfCEw1Mdqz7ZuJ2
+         bIvw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=r88DmF9jCBfe6V4iDejz22PjnRvwrA9RzODp6w3NDFA=;
+        fh=Vq0A9YsoYzq5hOGJQXwmmQOR/GRFQDKpyMv0CSjrxew=;
+        b=M0ty0ep5CLMQETfibL9uuWNgpqP6TC2+c7wcpPwRgwTzt7MP5psUPgnrjaMC/hhIqg
+         SeDmRnEjHIo4XZ2/dO0psaCWG0OMtDVK3CN9LTFNHDbdps+BQkQCxF0FNt0+cbKbRROp
+         DxnqPROG6qk/6jj4RcPzyi2Otx7DKCe6gsTkPYUS3VjWImnutFewCd6nY/57HwEEdpBg
+         pbz/HnhmR8Pln64Ljrc17mXwYQ6FDtW4RFIvpy6+XD28uABzLYC0FNA7nSk+WkbuCEDP
+         NvzBbxoVzOhXNkwVrvce6dGqlhWeGhKhx2c45CoafEd2TlWAJi/wpUUcVhVEzdZs2gc5
+         /+IA==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798052017; x=1798656817; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=r88DmF9jCBfe6V4iDejz22PjnRvwrA9RzODp6w3NDFA=;
+        b=Da6KuJl5tCvCM3Em+BMUVnt48jmkLcgc/r7/Wq3mQwxiD9SMkfUa0pL6S0Lpa/7y6i
+         Als1xiobqs95Ae/quHZuxrndQxgEubGs2qgUowTW4wXN5sqjpvSUtV86LfXSUuRrKRph
+         3u+ONtMO21Rh1hN5LOURl7KF0t1YrCxBAOS75YDsFoa6NU9rxrDNNkoKGeJSw7AGOYI7
+         BJayUynJ2N65uLQd4sizkgq0qrIq+OyAKTP/O2WF9XcdSO5odjGEAJ8PsU4ohoiZPDBG
+         wruK5d8Jr6k9BVQUlWbAE1hDxmdPm48B88NDA0PtnNMFaPt1C0eoT/AEnPLsc8o1m1ju
+         eGMw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798052017; x=1798656817;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=r88DmF9jCBfe6V4iDejz22PjnRvwrA9RzODp6w3NDFA=;
+        b=Nmfl3gpebEtlyU5a0cvlYSbJLf7eaauibFUmTuLXjnP9y41BQFGA2OXL4OF+dPJ8vH
+         YJr38YaalDTM0fxibm/CmPLKObPi7wQqbLUT0JfSuIH4OBGUjkqBb6qHy34hbvW/a137
+         zw0M9q9qyqyvym4YD5iNfMAxGR3+5LZehmCVw23F8kis0Ato0RGccYqhYG7RjupKYVfi
+         +u7Bl2+xYh4pLJ6z4ByaKmvX5AFdoVXxxy3U4+VwjNskAienHUucABPRTwC6BYlSiLU5
+         aZyCqgdGIK+0ogkqSvVJD+pdBNs3SP58BJWS1KFmE3slh499RnZKGstxfQqmuCSonVxa
+         Nqvg==
+X-Forwarded-Encrypted: i=1; AL+hErG4RFq/kELnZKn9fYEVbtvfbLrObfPiMVlqmOgcn+dFEw/jEnpGFW25G06UPSyJDUxeli2+wG0837+Snpq7XC7x@lists.infradead.org
+X-Gm-Message-State: AB4q+uEqg9tkJCVA1rejZSHJLsXEs82Gcp1r5U77BZUAFhc4OPJ8LhNw
+	Um3Wb6kPUmZMkkl671o7kv8rYGe+iUihGGuUP0C9Q96ixrw5rYiw5xSr7A47hth8fh3Ge1WVe1c
+	ivd9cGWtkgsUoCDvLHsoo6FFZ/keZCF4=
+X-Gm-Gg: AZFdTZfnREplbM3z/L87HY42M1WBlbaXoWZIn/fgTDi9V9EpKhKU9C4bEb9E4H6dxAW
+	gyiZLTTJ7b+kVsNLytS3cKdA/3SsE7QGKNXPyiivadk1lHz5sFi7Z0WCm51N2oUdOCxD0J4CTox
+	gK7lAzMKcEBnyxHkId8NA42yiMbPT5+H+ggEQBJMvp63njgtmUdHqc6GepkYJx248pFdIkKoTbR
+	qEE+/qLe47VWpJ0SAMo7aIKauVY/VD8dESXqyZIU5dZel4CpWZMV+3teHOhh8XMv4piqMF1adPW
+	+E+VvSh0+yp85/rHketKs7LMctEOgKVugFKlMOhnUtTyVjU8XGWBkn6RQJK4v07Za+GWaVR0TGJ
+	1N8XqgJjo8DjLBjzXTwDEbxPlHrBKvzFUHzCvxApwDwQzNMWF+/aSzNXnG4BUcabQq/SdDtylfO
+	NgGh5sMZifx38sY7jw6Iz7pF2fT5Lw3FULC7ttH+L3iZ1Xa4Q5gYV78KBo4tLSrRyozwNsQWbol
+	fcRqUY82ALVGeDPZJHGzuekhh2+YfrdmV1XuA==
+X-Received: by 2002:a05:6a00:288c:b0:8f2:50bc:d284 with SMTP id
+ d2e1a72fcca58-8f274dadf44mr5540357b3a.52.1798052016580; Wed, 23 Dec 2026
+ 10:53:36 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
+ <20261201-dw-hdmi-qp-bridge_attach-v2-1-a00c3e230898@gmail.com> <t2Q4iuKtTVe_1xb2exldCg@collabora.com>
+In-Reply-To: <t2Q4iuKtTVe_1xb2exldCg@collabora.com>
+From: Joachim Eastwood <joachim.eastwood@gmail.com>
+Date: Wed, 23 Dec 2026 19:53:24 +0100
+X-Gm-Features: Aa3M54qT83zu-G6IY9fKqgQoLIfVQu5J2Sy4ZWQExTn0mU55dQ2jjB7Zrv2wQHs
+Message-ID: <CAPSPb=sSLJLyg63U4X4W7Ar2HmF26-xmBeNfY9sCkj+g6DanWg@mail.gmail.com>
+Subject: Re: [PATCH v2 1/4] drm/bridge: synopsys: dw-hdmi-qp: Propagate the
+ bus format to the bridge input
+To: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Cc: Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+	Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Robert Foss <rfoss@kernel.org>, Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Alexey Charkov <alchark@gmail.com>, Cristian Ciocaltea <cristian.ciocaltea@collabora.com>, 
+	Dmitry Baryshkov <lumag@kernel.org>, dri-devel@lists.freedesktop.org, 
+	linux-rockchip@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_105338_199319_74CFAD73 
+X-CRM114-Status: GOOD (  22.72  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,138 +129,86 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Hi Nicolas,
 
-Critical: 0 · High: 1 · Medium: 0 · Low: 0
+On Wed, 23 Dec 2026 at 18:07, Nicolas Frattaroli
+<nicolas.frattaroli@collabora.com> wrote:
+>
+> On Tuesday, 1 December 2026 17:34:41 Central European Standard Time Joachim Eastwood via B4 Relay wrote:
+> > From: Joachim Eastwood <joachim.eastwood@gmail.com>
+> >
+> > Propagate the output format to the input, so the negotiated format is
+> > available no matter what follows the bridge.
+>
+> Why? Wouldn't the MEDIA_BUS_FMT_FIXED case already handle this case?
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+This is error I got without drm_atomic_helper_bridge_propagate_bus_fmt:
 
-- [High] The patch fixes only the RX half of the normal-descriptor
-  problem.
+[drm:drm_atomic_helper_check_modeset] [CRTC:83:video_port0] needs all
+connectors, enable: y, active: y
+[drm:drm_atomic_add_affected_connectors] Adding all current connectors
+for [CRTC:83:video_port0] to 00000000bb6b4cd1
+[drm:drm_atomic_add_affected_planes] Adding all current planes for
+[CRTC:83:video_port0] to 00000000bb6b4cd1
+[drm:drm_atomic_add_encoder_bridges] Adding all bridges for
+[encoder:84:TMDS-84] to 00000000bb6b4cd1
+[drm:drm_atomic_get_private_obj_state] Added new private object
+0000000065d096b1 state 00000000558f815d to 00000000bb6b4cd1
+[drm:drm_atomic_get_private_obj_state] Added new private object
+00000000903ba0d9 state 00000000e0a09c87 to 00000000bb6b4cd1
+[drm:drm_atomic_bridge_chain_check] Found bridge chain ending with bus
+format 0x1018
+[drm:drm_atomic_helper_check_modeset] [ENCODER:84:TMDS-84] check failed
+[drm:drm_atomic_check_only] atomic driver check for 00000000bb6b4cd1 failed: -22
+[drm:drm_atomic_commit_default_clear] Clearing atomic state 00000000bb6b4cd1
+[drm:__drm_atomic_commit_free] Freeing atomic state 00000000bb6b4cd1
 
---
+Note that the HDMI failure on the H96 has been resolved by fiddling the pinctrl
+settings. See [1].
 
-net: stmmac: Explicitly limit normal descriptor buffer sizes
+So if you think these patches for dw-hdmi-qp is useless, please don't spend any
+time on. I know the drm maintainers are swamped with patches already.
 
-The patch caps normal-descriptor RX buffers at a 16-byte-aligned 11-bit
-limit (NDESC_RX_BUF_MAX, 2032 bytes). It also removes the RBS2
-programming from ndesc_rx_set_on_ring(), since no RDES3 buffer 2
-address is ever set. On the TX side it only replaces BUF_SIZE_2KiB - 1
-with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) in
-norm_set_tx_desc_len_on_ring().
+[1] https://lists.infradead.org/pipermail/linux-rockchip/2026-December/082517.html
 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> index 9d1a94a4fa49c..9ac37f53d556f 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
-> @@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  }
->  
->  /* Normal descriptors */
-> -static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
-> +static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
->  {
-> -	if (bfsize >= BUF_SIZE_2KiB) {
-> -		int bfsize2;
-> -
-> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
-> -		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
-> -						  bfsize2));
-> -	}
-> -
->  	if (end)
->  		p->des1 |= cpu_to_le32(RDES1_END_RING);
->  }
-> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
->  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
->  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
->  {
-> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
-> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
->  
->  	if (unlikely(len > buffer1_max_length)) {
->  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+best regards,
+Joachim Eastwood
 
-[Severity: High]
 
-The RBS2 programming is removed from ndesc_rx_set_on_ring() above
-because the buffer 2 address is never programmed for normal
-descriptors. Does the same problem remain on the TX side here?
 
-FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) and BUF_SIZE_2KiB - 1 are both 2047,
-so this hunk doesn't change behavior. For len > 2047,
-norm_set_tx_desc_len_on_ring() still writes a non-zero TBS2.
-
-In stmmac_xmit(), the jumbo path is only taken for enhanced
-descriptors:
-
-	if (enh_desc)
-		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
-
-This means every normal-descriptor frame goes through
-stmmac_set_desc_addr()->ndesc_set_addr(), which only writes des2.
-stmmac_prepare_tx_desc() is then called with the full nopaged_len, or
-with frag_size for each frag.
-
-Nothing on this path writes TDES3. It is either 0 (zeroed memory, or
-reset by clean_desc3()) or a timestamp value written back by the
-hardware.
-
-In ring mode, would the DMA fetch TBS2 bytes from that TDES3 bus
-address? If so, those bytes go on the wire in place of skb bytes
-2047..len-1. Without an IOMMU this reads memory near physical address
-0. With an IOMMU it would fault.
-
-In chain mode, for example dwmac-sun8i, norm_set_tx_desc_len_on_chain()
-only masks the length:
-
-	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
-
-A 2048-byte buffer becomes 0 and a 3000-byte buffer becomes 952. Is
-the frame silently truncated there?
-
-This looks reachable. For normal descriptors, max_mtu is
-SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7KiB.
-stmmac_change_mtu() only checks the TX FIFO size, which is 2048 on
-dwmac-rk and 4096 on dwmac-sun8i.
-
-With an MTU above roughly 2033, any local UDP or ICMP sender can
-produce a linear skb with headlen > 2047. The listed tests only cover
-RX frames of 2032..2047 bytes at MTU 2022/2030 on RK3328. None of them
-put more than 2047 bytes into a single TX buffer.
-
-The mode-specific jumbo_frm() helpers in chain_mode.c and ring_mode.c
-would not help even if they were reached. They use bmax =
-BUF_SIZE_2KiB, which also does not fit the 11-bit TBS1 field.
-
-The commit message says the patch will:
-
-  explicitly limit normal descriptor buffer sizes from their 11-bit
-  descriptor masks
-
-It also says the TX buffer 1 limit "is likewise derived directly from
-the 11-bit mask".
-
-Could normal-descriptor TX buffers be limited to 2047 bytes and split
-across descriptors, each with its own des2? Alternatively, could
-max_mtu be capped for normal descriptors? Either way, TBS2 would no
-longer be programmed without a TDES3 address.
-
-This matters because the patch is tagged for stable, and the TX
-corruption would go there with it.
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221184837.3003136-1-wens%40kernel.org
+> > There is no functional
+> > change when dw-hdmi-qp is the last bridge, as the glue already uses the
+> > output format in that case.
+> >
+> > Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+> > ---
+> >  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 1 +
+> >  1 file changed, 1 insertion(+)
+> >
+> > diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> > index 9842209288369..eed249aca1e23 100644
+> > --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> > +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
+> > @@ -1026,6 +1026,7 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
+> >
+> >  static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
+> >       .atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
+> > +     .atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
+> >       .atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
+> >       .atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
+> >       .atomic_create_state = drm_atomic_helper_bridge_create_state,
+> >
+> >
+>
+>
+>
+>
 
