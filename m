@@ -2,52 +2,53 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916AD606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:37:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49690606A68A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:37:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4ESLZUlW;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rZnbBSAv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xnnfLEi3;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qto/lbok
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=hXGqCsemvXP9EaVdmnZO/kt6HwfXU6BCIz5Lg0s4ls0=; b=4ESLZUlWYVVDHw
-	RUsp7DrfDQwrTPo0BFqAJKKQlhaKfDKcOP7vIxmc4p4i02UfMsFIYs8cvlAhjkKyC2Qd9Ptu1BIGo
-	/0+USVoA4PB5UuDZuRS3UcxcIFVfB03IQy8gFw+FrLPMPMI7S5JM8iG66EY/oE/Sp1VoKNl6DwsRu
-	lcL5As7aUSZ2BK0A/yg9v6r1wnNixR6QSjgBUK8i12y6FxJwn7eQGTRUxK7v28gMYLoNpsLhQ0X6X
-	t6+9LmJlyj1iTQD4O6KYLWof3kRWvfZVnJeylFiIBx7KWbEZxVjH+5KUYsLWerUrazPOi7n9zeS/w
-	o/tPZSefXCxUGAXHoYbQ==;
+	List-Owner; bh=qfNdo6y2ZYSETx5rlUemcTmcxXJFZ1nE3iw5u3RF7wM=; b=xnnfLEi3xv08N6
+	W99DTRXVZkBHSsu4tMRlPMRe408wieRxtP8kh0oTuUF8k2InkTKsMxtUvnYp5gr6kOPia4K5tVWaQ
+	59yAzWBcsuvSBnhBXAYbpWL4/1xZlvu5mEknia4e55r3kUWMIRN/XulRQgTRPnXe68HOE/KOQDbcZ
+	WHfjmddMJA2dQN1cObKakx87tqKx8fvgfpZ9cOgDBu2LSGmY3myWZ0T4/E7fks9wgf6UFevwFpzIN
+	4DliWcIMKzLgMqaehAX1C4y4bIcsaBBUc8+WGsSDElZkMXmzs3pXQyE1HffIlShjhVGaLMIt1wngR
+	s/zjK3fsVAmODMUgtujQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMWm-0000000DWfX-1ROp;
-	Wed, 23 Dec 2026 13:37:12 +0000
+	id 1xgMWz-0000000DWlV-2HmC;
+	Wed, 23 Dec 2026 13:37:25 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgMWi-0000000DWdy-3nG9
+	id 1xgMWj-0000000DWcp-0rGb
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 13:37:10 +0000
+	Wed, 23 Dec 2026 13:37:12 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id A96FF1575;
-	Wed, 23 Dec 2026 05:37:05 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7FDCF152B;
+	Wed, 23 Dec 2026 05:37:03 -0800 (PST)
 Received: from e132581.arm.com (unknown [10.2.196.114])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7FD873F85F;
-	Wed, 23 Dec 2026 05:37:06 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 55BCE3F85F;
+	Wed, 23 Dec 2026 05:37:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798033028; bh=mZ/+lZBwwlSmm0zcI+XRh8VlQO+72dnudizMGY8VPyc=;
+	t=1798033026; bh=ZAYpjuEb4W5geNeJXU90IkuLxbgum+nInO554Jc3KvQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=rZnbBSAvO4i3Ffvezy7NvsFzSO6Iwn+HV3vGhjabVJeIfCKshLiqUlAlb3j4iErOd
-	 SrjplaGuQNdhDLkyr9gMTBq5PlNtqsef4PiWN0BIecf7s9WS8Gr3s5XT3sSOvVmN0e
-	 +coZk3/+5uecJtBR+VwqqL1+FG4knS6ncZCOmIw8=
+	b=qto/lbok58AuQ+f6TvtxSBGKaUuO/CQwb5TnCrq7AsITnR24viSvRXq0pPrpxZHsY
+	 TDsdopRxjqDYt0beH41N5QRfoYUCXNh1NJIr2xAwI4ZpMIE1MrwdUq6EpS6emhSLz9
+	 aUR6B+Esu1f2d2M3aiMoSN0SxHrrr5Mv2lBO+IYg=
 From: Leo Yan <leo.yan@arm.com>
-Date: Wed, 23 Dec 2026 13:36:46 +0000
-Subject: [PATCH v4 02/20] coresight: trbe: Pad snapshot buffers
+Date: Wed, 23 Dec 2026 13:36:45 +0000
+Subject: [PATCH v4 01/20] coresight: trbe: Make watermark range check
+ overflow safe in __trbe_normal_offset()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-trbe_enable_disable_irq_handle_refactor-v4-2-584bcc1bd974@arm.com>
+Message-Id: <20261223-trbe_enable_disable_irq_handle_refactor-v4-1-584bcc1bd974@arm.com>
 References: <20261223-trbe_enable_disable_irq_handle_refactor-v4-0-584bcc1bd974@arm.com>
 In-Reply-To: <20261223-trbe_enable_disable_irq_handle_refactor-v4-0-584bcc1bd974@arm.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>, 
@@ -59,16 +60,16 @@ To: Suzuki K Poulose <suzuki.poulose@arm.com>,
 Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  coresight@lists.linaro.org, Leo Yan <leo.yan@arm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798033021; l=2637;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798033021; l=1506;
  i=leo.yan@arm.com; s=20250604; h=from:subject:message-id;
- bh=mZ/+lZBwwlSmm0zcI+XRh8VlQO+72dnudizMGY8VPyc=;
- b=CCQNN5mF9DY3k2dMVFYJ92BCinWCSQO20MpsBsv4CARtuFBOE14531u/SyttjDGwF0dNLywYV
- KU8wtSFmdDyBi2tyMPnP6yY23I9dwyqd0UViGgavSrpblGDC/Tz4wgP
+ bh=ZAYpjuEb4W5geNeJXU90IkuLxbgum+nInO554Jc3KvQ=;
+ b=akhI5d9BGE/IFfRGXcUbnWdI9WFNet0VsuMzUQ1Q0WnhQHrt8/VhQ56UZYdo8UYvstN2oivhk
+ Pn96EUqSmPHDv7kWTFwGke6YqVMI/192O+f+LCkqTGr3z4Dp8ufukyA
 X-Developer-Key: i=leo.yan@arm.com; a=ed25519;
  pk=k4BaDbvkCXzBFA7Nw184KHGP5thju8lKqJYIrOWxDhI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_053709_029667_B2F4029B 
-X-CRM114-Status: GOOD (  14.83  )
+X-CRM114-CacheID: sfid-20261223_053709_292400_70DCD902 
+X-CRM114-Status: GOOD (  11.06  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,77 +89,37 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Snapshot buffers use the head as the write pointer without checking its
-alignment or the space remaining before the limit. After a stop or a
-move to another CPU, the head can be misaligned for the current TRBE.
-It can also leave too little space for the Fill mode out-of-range
-workaround.
+The current code checks whether the wakeup point lies before the current
+tail by comparing against handle->head + handle->size. That addition can
+overflow when the monotonically increasing perf AUX head is close to
+ULONG_MAX, causing a valid wakeup point in the current writable range to
+be missed.
 
-Pad the head to the current CPU's alignment. If the remaining buffer
-cannot hold the minimum trace region, pad to the end of buffer. Update
-the head for setting next write pointer.
+Use unsigned subtraction to compare the distance from head to wakeup
+against the buffer size instead. This keeps the check correct across
+potential wrap.
 
 Fixes: 3fbf7f011f24 ("coresight: sink: Add TRBE driver")
 Reviewed-by: James Clark <james.clark@linaro.org>
+Reviewed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
 Signed-off-by: Leo Yan <leo.yan@arm.com>
 ---
- drivers/hwtracing/coresight/coresight-trbe.c | 36 ++++++++++++++++++----------
- 1 file changed, 24 insertions(+), 12 deletions(-)
+ drivers/hwtracing/coresight/coresight-trbe.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/drivers/hwtracing/coresight/coresight-trbe.c b/drivers/hwtracing/coresight/coresight-trbe.c
-index 02d12445763a86d58c79bdf5143f761827456bc3..9f4cdb6a208e7970ba8a2fc2ba4a35a7d842ec89 100644
+index eca8e13a97447b46a4b383049aacb3fa7ad3c329..02d12445763a86d58c79bdf5143f761827456bc3 100644
 --- a/drivers/hwtracing/coresight/coresight-trbe.c
 +++ b/drivers/hwtracing/coresight/coresight-trbe.c
-@@ -374,18 +374,6 @@ static void trbe_pad_buf(struct perf_output_handle *handle, int len)
- 		perf_aux_output_skip(handle, len);
- }
+@@ -526,7 +526,7 @@ static unsigned long __trbe_normal_offset(struct perf_output_handle *handle)
+ 	 * +----|---------------|-------|-------+
+ 	 * trbe_base		limit		trbe_base + nr_pages
+ 	 */
+-	if (handle->wakeup < (handle->head + handle->size) && head <= wakeup)
++	if ((handle->wakeup - handle->head) < handle->size && head <= wakeup)
+ 		limit = min(limit, round_up(wakeup, PAGE_SIZE));
  
--static unsigned long trbe_snapshot_offset(struct perf_output_handle *handle)
--{
--	struct trbe_buf *buf = etm_perf_sink_config(handle);
--
--	/*
--	 * The ETE trace has alignment synchronization packets allowing
--	 * the decoder to reset in case of an overflow or corruption.
--	 * So we can use the entire buffer for the snapshot mode.
--	 */
--	return buf->nr_pages * PAGE_SIZE;
--}
--
- static u64 trbe_min_trace_buf_size(struct perf_output_handle *handle)
- {
- 	u64 size = TRBE_TRACE_MIN_BUF_SIZE;
-@@ -405,6 +393,30 @@ static u64 trbe_min_trace_buf_size(struct perf_output_handle *handle)
- 	return size;
- }
- 
-+static unsigned long trbe_snapshot_offset(struct perf_output_handle *handle)
-+{
-+	struct trbe_buf *buf = etm_perf_sink_config(handle);
-+	struct trbe_cpudata *cpudata = buf->cpudata;
-+	u64 buf_size = (u64)buf->nr_pages << PAGE_SHIFT;
-+	u64 head = PERF_IDX2OFF(handle->head, buf);
-+	u64 next = round_up(head, cpudata->trbe_align);
-+
-+	/*
-+	 * A task event may migrate to a CPU with a different alignment or
-+	 * errata. Make sure it has enough space, pad up to the alignment
-+	 * required by the current TRBE.
-+	 */
-+	if (buf_size - next < trbe_min_trace_buf_size(handle))
-+		next = buf_size;
-+
-+	if (next != head) {
-+		__trbe_pad_buf(buf, head, next - head);
-+		handle->head += next - head;
-+	}
-+
-+	return buf_size;
-+}
-+
- /*
-  * TRBE Limit Calculation
-  *
+ 	/*
 
 -- 
 2.34.1
