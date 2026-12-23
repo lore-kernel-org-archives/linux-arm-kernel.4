@@ -2,66 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A695A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:47:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AAC0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:49:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZwG4GsmY;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=OwtYEa96
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BDHWcSVv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fs0fi/cP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=M/Eb+R7S1xliNMNU0SrgYCC6gQSkQEZm4SffkoCQje8=; b=ZwG4GsmYKbaapS1SdfTSUyvp8R
-	XN4HJU2PU9qBiE5kGTh6e3MN2a5ProkNeXbfRJ8W8zjA5hsW01e7eMYzlcd+dd+g3wE4v2/OdR9KQ
-	2Wdbqij3TTG5sc9odAGdJFhflfiCXKWhS+EXxz+8VEJ3IuyYO9B7FCDcY4nfqCo+zlF9SDqN9bsDy
-	XPqXa+f9VHUgFFkjqFV7kiacDz+6owh9hKt4OeHNT1LyNHkv69CSGAsPJjQOL6CclfhLt0q1N9mIJ
-	gAukXfpAJCzEKlLwPaS6tSvS0lPe4U4epbFwmax5wnF10KmJFl1bi70XJpH3t/6OX4AapTQEsZbwn
-	1bVQEokQ==;
+	bh=LVNjm5eMYDVlibFIZeq6wrfkBXAr35N9hozlpTCF0cc=; b=BDHWcSVvAwHDKFdTsR8WncQWTQ
+	qSbhn0mYWwOBNiuxaH8LFiupvPW2NYNpFdVIWq9j1i3wTyUg93HMyt8ByTshslBdEY195vehpU4Al
+	XfODWprBZrbFPT91Swub6K+Vcc4SsQS3lit42TJ/u06Iz+fQEStNiaowJRwnbnaEMAmLamSrpcSoY
+	RpzqXhF7VmD2c4/4HFvZicxl5Jiyvsn0tQxnm4OHVTABiO/vOWLyRPzGFtyBP8jQMiYZwV7M9Pry3
+	q6y7Tkwo2+Eddepw70qFDcTrFl2eqH45R6pU6E6SYl62wEyFinRDQJ9Oj527QDYjqbmrG2YEWmaoB
+	sK8YAB+Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJso-0000000D0pJ-3VEi;
-	Wed, 23 Dec 2026 10:47:46 +0000
-Received: from m16.mail.163.com ([117.135.210.4])
+	id 1xgJuZ-0000000D11U-06cE;
+	Wed, 23 Dec 2026 10:49:35 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJsl-0000000D0oV-1jXS
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 10:47:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=M/
-	Eb+R7S1xliNMNU0SrgYCC6gQSkQEZm4SffkoCQje8=; b=OwtYEa9625N5hDjc2p
-	BxE8W7jq2OCCzAkgSgf4x98Mo08d1FJ5BdMTM+Wo5aDiw/RwumeTM7aOKQQo2gxQ
-	QNTxAcSDCEXJobGMmBGIoYL1XSR8bpVeF31JBtGWh5gXi+GOoi7EgPxTqnUcCkuG
-	ibZWFnd8RT5QZCT0uln0S6GIw=
-Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3tz+9pitre8L8QQ--.36722S2;
-	Wed, 23 Dec 2026 18:47:26 +0800 (CST)
-From: Shirong Zhao <shxzhaosr@163.com>
-To: Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	stable@vger.kernel.org,
-	Shirong Zhao <shxzhaosr@163.com>
-Subject: [PATCH] perf/arm_pmuv3: fix branch stack leaks on probe failure
-Date: Wed, 23 Dec 2026 18:47:25 +0800
-Message-ID: <20261223104725.18-1-shxzhaosr@163.com>
-X-Mailer: git-send-email 2.53.0
+	id 1xgJuX-0000000D117-4AJy;
+	Wed, 23 Dec 2026 10:49:34 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 0CC4F605DD;
+	Wed, 23 Dec 2026 10:49:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C02981F000D9;
+	Wed, 23 Dec 2026 10:49:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798022972;
+	bh=LVNjm5eMYDVlibFIZeq6wrfkBXAr35N9hozlpTCF0cc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fs0fi/cPC+6HFs/cR6IDGlzbyN/9dOlX6IkroA5K+OzOF1zLX4XxuJVq+ZW1nMYZp
+	 m/boUndN8bCMqfsNVIwiWo85vmwuBA9Xh/By7GBpcwptwXA3KkaCnBQj2zmBRSzbC2
+	 WRhDrBfa9YP0wqYo4dgHTyFJFd45bZPJ+i+fC3I61UQo5W+D1kcgjQrp9tq5dngVRL
+	 MnvfQDKJcbpPVezWGGLWULpwQYtXp+q+d2zgzW2PJaXcbYVQRpoimUtnxuyC6F0D+g
+	 0rnlkpS5FKnQ2yW1vLmbB7LidiP+E3+AP9IprW2iOcgko8aKacXGoMIWBtIWJFCK44
+	 NGvM+WRoBZGQA==
+Date: Wed, 23 Dec 2026 16:19:20 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Emil Renner Berthing <kernel@esmil.dk>, 
+	Hal Feng <hal.feng@starfivetech.com>, Dominique Belhachemi <db@domibel.de>, 
+	Andy Yan <andyshrk@163.com>, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>, Joshua Peisach <jpeisach@ubuntu.com>, 
+	Byron Stanoszek <gandalf@winds.org>, OOHehir <oo.hehir@gmail.com>
+Subject: Re: [PATCH v8 4/5] phy: starfive: Add jh7110-inno-hdmi-phy driver
+Message-ID: <ayukJZks8nbSOcoB@debian>
+References: <20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com>
+ <CGME20261124095558eucas1p1db26c8f9a467aaeb76446dd73ecaab70@eucas1p1.samsung.com>
+ <20261124-jh7110-inno-hdmi-phy-v8-4-5e3008122cba@samsung.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID: _____wD3tz+9pitre8L8QQ--.36722S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxWr15KrWkCw45GF17GFW7Jwb_yoW5CFyrpF
-	Z3C34akr4rG3Zaq3sxJr4jqa45JaykXF9rWrW0v393ZFn8Jr1jqF40ka95uryDCF4vkFya
-	qr98t347WrWjya7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEfOzJUUUUU=
-X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7h5+vGsrpr6bzwAA3+
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_024744_076331_D795B295 
-X-CRM114-Status: GOOD (  14.23  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261124-jh7110-inno-hdmi-phy-v8-4-5e3008122cba@samsung.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,106 +78,626 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-branch_records_alloc() allocates a perf_branch_stack for each CPU in
-armpmu->supported_cpus.  If an allocation fails partway through, the
-function returns -ENOMEM without freeing the branch stacks already
-allocated for earlier CPUs.
+On Tue, Nov 24, 2026 at 10:54:01AM +0100, Michal Wilczynski wrote:
+> Add the HDMI PHY driver for the StarFive JH7110.
+> 
+> This driver binds to the starfive,jh7110-inno-hdmi-phy node and
+> gets its regmap from the parent. Its only clock input is the reference
+> oscillator (xin24m); it does not depend on voutcrg.
+> 
+> This driver provides two main functions:
+>  - Clock Provider: It registers clk_ops to provide the variable pixel
+>    clock. The .set_rate operation configures the Pre-PLL registers
+>    (0x1a0+) based on the requested rate. The bias and RX blocks feeding
+>    the Pre-PLL follow the prepare state of this clock.
+> 
+>  - PHY Provider: It registers phy_ops for the controller. The .power_on
+>    op configures and enables the Post-PLL and the remaining analog
+>    blocks (LDO, serializer, TMDS drivers).
+> 
+> The clock ops reach registers in the window shared with the HDMI
+> controller, and access to that window is gated by the controller's
+> system clock, which only the sibling controller driver holds. The clock
+> framework walks every registered clock regardless of which drivers have
+> bound, so deliberately do not implement .is_prepared, which lets the
+> framework fall back to the software prepare count, and return the cached
+> rate from .recalc_rate whenever the clock is not prepared. Without this,
+> clk_disable_unused() reads a PHY register with that clock gated and the
+> resulting stalled bus transaction wedges the CPU hard enough that it
+> stops responding to NMIs. It is reproducible by building the bridge
+> driver as a module so that the controller has not bound by then.
+> 
+> The JH7110 instantiates the same Innosilicon IP as the Rockchip RK3328,
+> with the PHY register block shifted by 0x100 because it sits behind the
+> HDMI controller in the shared register space. The pre-PLL programming
+> therefore comes from the common Innosilicon helpers; this driver adds
+> the JH7110 pixel clock table, the post-PLL and the analog configuration.
+> 
+> Co-developed-by: Dominique Belhachemi <db@domibel.de>
+> Signed-off-by: Dominique Belhachemi <db@domibel.de>
+> Tested-by: Byron Stanoszek <gandalf@winds.org>
+> Tested-by: OOHehir <oo.hehir@gmail.com>
+> Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+> ---
+>  drivers/phy/starfive/Kconfig                |  20 +
+>  drivers/phy/starfive/Makefile               |   1 +
+>  drivers/phy/starfive/phy-jh7110-inno-hdmi.c | 561 ++++++++++++++++++++++++++++
+>  3 files changed, 582 insertions(+)
+> 
+> diff --git a/drivers/phy/starfive/Kconfig b/drivers/phy/starfive/Kconfig
+> index d0cdd7cb4a13de22ff643c89a79d99cce57284d7..1da417ffbf224c13224e42a3ce322e3d0c272824 100644
+> --- a/drivers/phy/starfive/Kconfig
+> +++ b/drivers/phy/starfive/Kconfig
+> @@ -25,6 +25,26 @@ config PHY_STARFIVE_JH7110_DPHY_TX
+>  	  system. If M is selected, the module will be called
+>  	  phy-jh7110-dphy-tx.ko.
+>  
+> +config PHY_STARFIVE_JH7110_INNO_HDMI
+> +	tristate "Starfive JH7110 INNO HDMI PHY"
+> +	select PHY_INNO_HDMI
+> +	depends on COMMON_CLK
+> +	select GENERIC_PHY
+> +	help
+> +	  This option enables the driver for the analog HDMI PHY (Physical
+> +	  Layer) on the StarFive JH7110 SoC.
+> +
 
-If allocation succeeds but a later probe step fails (IRQ request or PMU
-registration), armpmu_free() releases hw_events with free_percpu() but
-does not free the separately allocated per-CPU branch_stack buffers,
-leaking them as well.
 
-Add branch_records_free() for the partial-allocation failure, and free
-the per-CPU branch_stack pointers in armpmu_free() before releasing
-hw_events.  Clear the pointers so both cleanup paths remain idempotent.
+> +	  This driver binds to a child node of the 'starfive,jh7110-hdmi-subsystem'
+> +	  parent driver and gets its register map from that parent.
+> +
 
-Fixes: 58074a0fce66 ("perf: arm_pmuv3: Add support for the Branch Record Buffer Extension (BRBE)")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
----
- drivers/perf/arm_pmu.c   | 16 ++++++++++++++++
- drivers/perf/arm_pmuv3.c | 22 +++++++++++++++++++++-
- 2 files changed, 37 insertions(+), 1 deletion(-)
+These details are not relevant in the Kconfig helper text. Please drop them.
 
-diff --git a/drivers/perf/arm_pmu.c b/drivers/perf/arm_pmu.c
-index 1150695..a8d563f 100644
---- a/drivers/perf/arm_pmu.c
-+++ b/drivers/perf/arm_pmu.c
-@@ -916,6 +916,22 @@ out:
- 
- void armpmu_free(struct arm_pmu *pmu)
- {
-+	int cpu;
-+
-+	/*
-+	 * PMUv3 branch stack buffers are allocated per CPU separately from
-+	 * hw_events; release them before freeing the per-CPU area.  This also
-+	 * covers a successful branch_records_alloc() followed by a later probe
-+	 * failure.
-+	 */
-+	for_each_cpu(cpu, &pmu->supported_cpus) {
-+		struct pmu_hw_events *events_cpu;
-+
-+		events_cpu = per_cpu_ptr(pmu->hw_events, cpu);
-+		kfree(events_cpu->branch_stack);
-+		events_cpu->branch_stack = NULL;
-+	}
-+
- 	free_percpu(pmu->hw_events);
- 	kfree(pmu);
- }
-diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 03359e0..2d18795 100644
---- a/drivers/perf/arm_pmuv3.c
-+++ b/drivers/perf/arm_pmuv3.c
-@@ -1397,6 +1397,24 @@ static void __armv8pmu_probe_pmu(void *info)
- 	brbe_probe(cpu_pmu);
- }
- 
-+/*
-+ * Free branch stacks allocated so far after a partial allocation failure.
-+ * The loop follows the same supported_cpus mask as the allocator; NULL
-+ * pointers from CPUs not reached yet are safe to pass to kfree().
-+ */
-+static void branch_records_free(struct arm_pmu *armpmu)
-+{
-+	int cpu;
-+
-+	for_each_cpu(cpu, &armpmu->supported_cpus) {
-+		struct pmu_hw_events *events_cpu;
-+
-+		events_cpu = per_cpu_ptr(armpmu->hw_events, cpu);
-+		kfree(events_cpu->branch_stack);
-+		events_cpu->branch_stack = NULL;
-+	}
-+}
-+
- static int branch_records_alloc(struct arm_pmu *armpmu)
- {
- 	size_t size = struct_size_t(struct perf_branch_stack, entries,
-@@ -1408,8 +1426,10 @@ static int branch_records_alloc(struct arm_pmu *armpmu)
- 
- 		events_cpu = per_cpu_ptr(armpmu->hw_events, cpu);
- 		events_cpu->branch_stack = kzalloc(size, GFP_KERNEL);
--		if (!events_cpu->branch_stack)
-+		if (!events_cpu->branch_stack) {
-+			branch_records_free(armpmu);
- 			return -ENOMEM;
-+		}
- 	}
- 	return 0;
- }
+> +	  It is responsible for two main functions:
+> +	  1. PHY Provider: It provides standard PHY operations (.power_on,
+> +	     .power_off) for the HDMI controller (bridge) driver. This
+> +	     involves configuring the Post-PLL and analog TMDS blocks.
+> +	  2. Clock Provider: It registers as a clock provider to supply the
+> +	     variable pixel clock (hdmi_pclk) to the HDMI controller and
+> +	     the VOUT subsystem, which it generates using the Pre-PLL.
+> +
+
+Same here, but just shorten the text instead of dropping.
+
+>  config PHY_STARFIVE_JH7110_PCIE
+>  	tristate "Starfive JH7110 PCIE 2.0/USB 3.0 PHY support"
+>  	depends on HAS_IOMEM
+> diff --git a/drivers/phy/starfive/Makefile b/drivers/phy/starfive/Makefile
+> index eedc4a6fec156320c99ac0a0da609083b6a6a695..e7b13f00880b500f933f21b6037384d5c6884e3e 100644
+> --- a/drivers/phy/starfive/Makefile
+> +++ b/drivers/phy/starfive/Makefile
+> @@ -1,5 +1,6 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_PHY_STARFIVE_JH7110_DPHY_RX)	+= phy-jh7110-dphy-rx.o
+>  obj-$(CONFIG_PHY_STARFIVE_JH7110_DPHY_TX)	+= phy-jh7110-dphy-tx.o
+> +obj-$(CONFIG_PHY_STARFIVE_JH7110_INNO_HDMI)	+= phy-jh7110-inno-hdmi.o
+>  obj-$(CONFIG_PHY_STARFIVE_JH7110_PCIE)		+= phy-jh7110-pcie.o
+>  obj-$(CONFIG_PHY_STARFIVE_JH7110_USB)		+= phy-jh7110-usb.o
+> diff --git a/drivers/phy/starfive/phy-jh7110-inno-hdmi.c b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
+> new file mode 100644
+> index 0000000000000000000000000000000000000000..dced35c5c884b5348c575799f64ec349901ef371
+> --- /dev/null
+> +++ b/drivers/phy/starfive/phy-jh7110-inno-hdmi.c
+> @@ -0,0 +1,561 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + * Copyright (c) 2017 Rockchip Electronics Co. Ltd.
+> + * Copyright (c) 2025 Samsung Electronics Co., Ltd.
+
+Don't you need to update the year to 2026? I think by the time this series gets
+merged it will be 2027.
+
+> + *
+> + * Author: Zheng Yang <zhengyang@rock-chips.com>
+> + * Author: Michal Wilczynski <m.wilczynski@samsung.com>
+> + *
+> + * The register layout and programming sequence derive from
+> + * drivers/phy/rockchip/phy-rockchip-inno-hdmi.c; the JH7110 places the
+> + * same Innosilicon PHY block at a 0x100 register offset.
+> + *
+> + * This driver handles the PHY portion of the StarFive Innosilicon HDMI IP,
+> + * which is part of a monolithic HDMI block. It provides the variable pixel
+> + * clock (from the Pre-PLL) and the PHY operations (for the Post-PLL/analog).
+> + */
+> +
+> +#include <linux/array_size.h>
+> +#include <linux/bitfield.h>
+> +#include <linux/bits.h>
+> +#include <linux/clk.h>
+> +#include <linux/clk-provider.h>
+> +#include <linux/delay.h>
+> +#include <linux/io.h>
+> +#include <linux/iopoll.h>
+> +#include <linux/math64.h>
+> +#include <linux/module.h>
+> +#include <linux/of.h>
+> +#include <linux/platform_device.h>
+> +#include <linux/regmap.h>
+> +#include <linux/phy/inno-hdmi-phy.h>
+> +#include <linux/phy/phy.h>
+> +#include <linux/slab.h>
+> +
+> +/*
+> + * StarFive (JH7110) Innosilicon HDMI PHY Register Definitions
+> + */
+> +
+> +/* REG: 0x1aa */
+
+If you do not have definite register names, then there is no need to duplicate
+the register address in comment.
+
+> +#define STF_INNO_POST_PLL_DIV_1		0x1aa
+> +#define STF_INNO_POST_PLL_POST_DIV_ENABLE	GENMASK(3, 2)
+> +#define STF_INNO_POST_PLL_REFCLK_SEL_TMDS	BIT(1)
+> +#define STF_INNO_POST_PLL_POWER_DOWN		BIT(0)
+> +
+> +/* REG: 0x1ab */
+> +#define STF_INNO_POST_PLL_DIV_2		0x1ab
+> +#define STF_INNO_POST_PLL_PRE_DIV(x)		FIELD_PREP(GENMASK(5, 0), x)
+> +#define STF_INNO_POST_PLL_FB_DIV_8(x)		FIELD_PREP(BIT(7), (x) >> 8)
+> +
+> +/* REG: 0x1ac */
+> +#define STF_INNO_POST_PLL_DIV_3		0x1ac
+> +#define STF_INNO_POST_PLL_FB_DIV_7_0(x)	FIELD_PREP(GENMASK(7, 0), x)
+> +
+> +/* REG: 0x1ad */
+> +#define STF_INNO_POST_PLL_DIV_4		0x1ad
+> +
+> +/* REG: 0x1af */
+> +#define STF_INNO_POST_PLL_LOCK_STATUS		0x1af
+> +#define STF_INNO_POST_PLL_LOCK		BIT(0)
+> +
+> +/* REG: 0x1b0 */
+> +#define STF_INNO_BIAS_CONTROL			0x1b0
+> +#define STF_INNO_BIAS_ENABLE			BIT(2)
+> +
+> +/* REG: 0x1b2 */
+> +#define STF_INNO_TMDS_CONTROL			0x1b2
+> +#define STF_INNO_TMDS_CLK_DRIVER_EN		BIT(3)
+> +#define STF_INNO_TMDS_D2_DRIVER_EN		BIT(2)
+> +#define STF_INNO_TMDS_D1_DRIVER_EN		BIT(1)
+> +#define STF_INNO_TMDS_D0_DRIVER_EN		BIT(0)
+> +#define STF_INNO_TMDS_DRIVER_ENABLE		(STF_INNO_TMDS_CLK_DRIVER_EN | \
+> +						 STF_INNO_TMDS_D2_DRIVER_EN | \
+> +						 STF_INNO_TMDS_D1_DRIVER_EN | \
+> +						 STF_INNO_TMDS_D0_DRIVER_EN)
+> +
+> +/* REG: 0x1b4 */
+> +#define STF_INNO_LDO_CONTROL			0x1b4
+> +#define STF_INNO_LDO_ENABLE			(BIT(2) | BIT(1) | BIT(0))
+> +
+> +/* REG: 0x1be */
+> +#define STF_INNO_SERIALIER_CONTROL		0x1be
+> +#define STF_INNO_SERIALIER_ENABLE		(BIT(6) | BIT(5) | BIT(4) | BIT(0))
+> +
+> +/* REG: 0x1cc */
+> +#define STF_INNO_RX_CONTROL			0x1cc
+> +#define STF_INNO_RX_ENABLE			(BIT(3) | BIT(2) | BIT(1) | BIT(0))
+> +
+> +/*
+> + * These tables are copied from the monolithic driver.
+> + * They match the Rockchip PHY driver tables.
+> + */
+> +
+> +struct post_pll_config {
+> +	unsigned long tmdsclock;
+> +	u8 prediv;
+> +	u16 fbdiv;
+> +	u8 postdiv;
+> +	u8 post_div_en;
+> +};
+> +
+> +static const struct inno_hdmi_phy_pre_pll_config pre_pll_cfg_table[] = {
+> +	{ 25175000, 25175000, 1, 100, 2, 3, 3, 12, 3, 3, 4, 0, 0xb33333 },
+> +	{ 25200000, 25200000, 1, 100, 2, 3, 3, 12, 3, 3, 4, 0, 0xcccccc },
+> +	{ 27000000, 27000000, 1, 90, 3, 2, 2, 10, 3, 3, 4, 0, 0 },
+> +	{ 27027000, 27027000, 1, 90, 3, 2, 2, 10, 3, 3, 4, 0, 0x170a3d },
+> +	{ 28320000, 28320000, 1, 28, 2, 1, 1, 3, 0, 3, 4, 0, 0x51eb85 },
+> +	{ 30240000, 30240000, 1, 30, 2, 1, 1, 3, 0, 3, 4, 0, 0x3d70a3 },
+> +	{ 31500000, 31500000, 1, 31, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 33750000, 33750000, 1, 33, 2, 1, 1, 3, 0, 3, 4, 0, 0xc00000 },
+> +	{ 36000000, 36000000, 1, 36, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 40000000, 40000000, 1, 80, 2, 2, 2, 12, 2, 2, 2, 0, 0 },
+> +	{ 46970000, 46970000, 1, 46, 2, 1, 1, 3, 0, 3, 4, 0, 0xf851eb },
+> +	{ 49500000, 49500000, 1, 49, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 49000000, 49000000, 1, 49, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 50000000, 50000000, 1, 50, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 54000000, 54000000, 1, 54, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 54054000, 54054000, 1, 54, 2, 1, 1, 3, 0, 3, 4, 0, 0x0dd2f1 },
+> +	{ 57284000, 57284000, 1, 57, 2, 1, 1, 3, 0, 3, 4, 0, 0x48b439 },
+> +	{ 58230000, 58230000, 1, 58, 2, 1, 1, 3, 0, 3, 4, 0, 0x3ae147 },
+> +	{ 59341000, 59341000, 1, 59, 2, 1, 1, 3, 0, 3, 4, 0, 0x574bc6 },
+> +	{ 59400000, 59400000, 1, 99, 3, 1, 1, 1, 3, 3, 4, 0, 0 },
+> +	{ 65000000, 65000000, 1, 130, 2, 2, 2, 12, 0, 2, 2, 0, 0 },
+> +	{ 68250000, 68250000, 1, 68, 2, 1, 1, 3, 0, 3, 4, 0, 0x3fffff },
+> +	{ 71000000, 71000000, 1, 71, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 74176000, 74176000, 1, 98, 1, 2, 2, 1, 2, 3, 4, 0, 0xe6ae6b },
+> +	{ 74250000, 74250000, 1, 99, 1, 2, 2, 1, 2, 3, 4, 0, 0 },
+> +	{ 75000000, 75000000, 1, 75, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 78750000, 78750000, 1, 78, 2, 1, 1, 3, 0, 3, 4, 0, 0xc00000 },
+> +	{ 79500000, 79500000, 1, 79, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 83500000, 83500000, 2, 167, 2, 1, 1, 1, 0, 0, 6, 0, 0 },
+> +	{ 83500000, 104375000, 1, 104, 2, 1, 1, 1, 1, 0, 5, 0, 0x600000 },
+> +	{ 85500000, 85500000, 1, 85, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 85750000, 85750000, 1, 85, 2, 1, 1, 3, 0, 3, 4, 0, 0xc00000 },
+> +	{ 85800000, 85800000, 1, 85, 2, 1, 1, 3, 0, 3, 4, 0, 0xcccccc },
+> +	{ 88750000, 88750000, 1, 88, 2, 1, 1, 3, 0, 3, 4, 0, 0xc00000 },
+> +	{ 89910000, 89910000, 1, 89, 2, 1, 1, 3, 0, 3, 4, 0, 0xe8f5c1 },
+> +	{ 90000000, 90000000, 1, 90, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 101000000, 101000000, 1, 101, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 102250000, 102250000, 1, 102, 2, 1, 1, 3, 0, 3, 4, 0, 0x3fffff },
+> +	{ 106500000, 106500000, 1, 106, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 108000000, 108000000, 1, 90, 3, 0, 0, 5, 0, 2, 2, 0, 0 },
+> +	{ 119000000, 119000000, 1, 119, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 131481000, 131481000, 1, 131, 2, 1, 1, 3, 0, 3, 4, 0, 0x7b22d1 },
+> +	{ 135000000, 135000000, 1, 135, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 136750000, 136750000, 1, 136, 2, 1, 1, 3, 0, 3, 4, 0, 0xc00000 },
+> +	{ 147180000, 147180000, 1, 147, 2, 1, 1, 3, 0, 3, 4, 0, 0x2e147a },
+> +	{ 148352000, 148352000, 1, 98, 1, 1, 1, 1, 2, 2, 2, 0, 0xe6ae6b },
+> +	{ 148500000, 148500000, 1, 99, 1, 1, 1, 1, 2, 2, 2, 0, 0 },
+> +	{ 154000000, 154000000, 1, 154, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 156000000, 156000000, 1, 156, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 157000000, 157000000, 1, 157, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 162000000, 162000000, 1, 162, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 174250000, 174250000, 1, 145, 3, 0, 0, 5, 0, 2, 2, 0, 0x355555 },
+> +	{ 174500000, 174500000, 1, 174, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 174570000, 174570000, 1, 174, 2, 1, 1, 3, 0, 3, 4, 0, 0x91eb84 },
+> +	{ 175500000, 175500000, 1, 175, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 185590000, 185590000, 1, 185, 2, 1, 1, 3, 0, 3, 4, 0, 0x970a3c },
+> +	{ 187000000, 187000000, 1, 187, 2, 1, 1, 3, 0, 3, 4, 0, 0 },
+> +	{ 201000000, 201000000, 1, 134, 1, 1, 1, 1, 2, 2, 2, 0, 0 },
+> +	{ 235690000, 235690000, 1, 235, 2, 1, 1, 3, 0, 3, 4, 0, 0xb0a3d6 },
+> +	{ 241500000, 241500000, 1, 161, 1, 1, 1, 4, 0, 2, 2, 0, 0 },
+> +	{ 241700000, 241700000, 1, 241, 2, 1, 1, 3, 0, 3, 4, 0, 0xb33332 },
+> +	{ 262750000, 262750000, 1, 262, 2, 1, 1, 3, 0, 3, 4, 0, 0xc00000 },
+> +	{ 296500000, 296500000, 1, 296, 2, 1, 1, 3, 0, 3, 4, 0, 0x7fffff },
+> +	{ 296703000, 296703000, 1, 98, 0, 1, 1, 1, 0, 2, 2, 0, 0xe6ae6b },
+> +	{ 297000000, 297000000, 1, 99, 0, 1, 1, 1, 0, 2, 2, 0, 0 },
+> +	{ 594000000, 594000000, 1, 99, 0, 2, 0, 1, 0, 1, 1, 0, 0 },
+> +	{ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+> +};
+> +
+> +static const struct post_pll_config post_pll_cfg_table[] = {
+> +	{ 25200000, 1, 80, 13, 3 },
+> +	{ 27000000, 1, 40, 11, 3 },
+> +	{ 27027000, 1, 40, 11, 3 },
+> +	{ 33750000, 1, 40, 11, 3 },
+> +	{ 49000000, 1, 20, 1, 3 },
+> +	{ 65000000, 1, 20, 1, 3 },
+> +	{ 74250000, 1, 20, 1, 3 },
+> +	{ 88750000, 1, 20, 1, 3 },
+> +	{ 108000000, 1, 20, 1, 3 },
+> +	{ 148500000, 1, 20, 1, 3 },
+> +	{ 162000000, 1, 20, 1, 3 },
+> +	{ 174250000, 1, 20, 1, 3 },
+> +	{ 187000000, 1, 20, 1, 3 },
+> +	{ 241700000, 1, 20, 1, 3 },
+> +	{ 297000000, 4, 20, 0, 0 },
+> +	{ 594000000, 4, 20, 0, 0 }, /* postpll_postdiv_en = 0 */
+> +};
+> +
+> +struct starfive_hdmi_phy {
+> +	struct device *dev;
+> +	struct regmap *regmap;
+> +	struct phy *phy;
+> +	struct clk *refoclk;
+
+refclk?
+
+> +
+> +	struct inno_hdmi_phy_pre_pll pre_pll;
+> +
+> +	struct clk_hw hw;
+> +	/* Last rate programmed into the pre-PLL, protected by the clk core. */
+> +	unsigned long pixclock;
+> +};
+> +
+> +static inline void inno_write(struct starfive_hdmi_phy *inno, u32 reg, u8 val)
+> +{
+
+No inline keyword in .c file please. Compiler will inline the function on its
+own.
+
+> +	regmap_write(inno->regmap, reg * 4, val);
+
+Is this 4 byte a register stride? Wondering why it is not computed directly in
+the offset.
+
+> +}
+> +
+> +static inline void inno_update_bits(struct starfive_hdmi_phy *inno, u16 reg,
+> +				    u8 mask, u8 val)
+> +{
+> +	regmap_update_bits(inno->regmap, reg * 4, mask, val);
+> +}
+> +
+> +#define inno_poll(inno, reg, val, cond, sleep_us, timeout_us) \
+> +	regmap_read_poll_timeout((inno)->regmap, (reg) * 4, val, cond, \
+> +				 sleep_us, timeout_us)
+
+Drop the macro please. It adds no value.
+
+> +
+> +static inline struct starfive_hdmi_phy *to_starfive_hdmi_phy(struct clk_hw *hw)
+> +{
+> +	return container_of(hw, struct starfive_hdmi_phy, hw);
+> +}
+> +
+> +static int starfive_hdmi_phy_pre_pll_power_up(struct starfive_hdmi_phy *inno)
+> +{
+> +	int ret;
+> +
+> +	inno_hdmi_phy_pre_pll_power_down(&inno->pre_pll, false);
+> +
+> +	if (inno_hdmi_phy_pre_pll_is_locked(&inno->pre_pll))
+> +		return 0;
+> +
+> +	ret = inno_hdmi_phy_pre_pll_wait_locked(&inno->pre_pll, 100000);
+> +	if (ret) {
+> +		dev_err(inno->dev, "Timeout waiting for pre-PLL lock\n");
+> +		inno_hdmi_phy_pre_pll_power_down(&inno->pre_pll, true);
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+> +/*
+> + * The bias and RX blocks feed the pre-PLL, so they follow the prepare state
+> + * of the pixel clock rather than the PHY power state: the clock can stay
+> + * prepared across a PHY power cycle, and the clk core skips .set_rate when
+> + * the rate does not change.
+> + */
+> +static int starfive_hdmi_phy_clk_prepare(struct clk_hw *hw)
+> +{
+> +	struct starfive_hdmi_phy *inno = to_starfive_hdmi_phy(hw);
+> +	int ret;
+> +
+> +	inno_update_bits(inno, STF_INNO_BIAS_CONTROL,
+> +			 STF_INNO_BIAS_ENABLE, STF_INNO_BIAS_ENABLE);
+> +	inno_write(inno, STF_INNO_RX_CONTROL, STF_INNO_RX_ENABLE);
+> +
+> +	ret = starfive_hdmi_phy_pre_pll_power_up(inno);
+> +	if (ret) {
+> +		inno_write(inno, STF_INNO_RX_CONTROL, 0x00);
+> +		inno_update_bits(inno, STF_INNO_BIAS_CONTROL,
+> +				 STF_INNO_BIAS_ENABLE, 0x00);
+> +	}
+> +
+> +	return ret;
+> +}
+> +
+> +static void starfive_hdmi_phy_clk_unprepare(struct clk_hw *hw)
+> +{
+> +	struct starfive_hdmi_phy *inno = to_starfive_hdmi_phy(hw);
+> +
+> +	inno_hdmi_phy_pre_pll_power_down(&inno->pre_pll, true);
+> +	inno_write(inno, STF_INNO_RX_CONTROL, 0x00);
+> +	inno_update_bits(inno, STF_INNO_BIAS_CONTROL, STF_INNO_BIAS_ENABLE, 0x00);
+> +}
+> +
+> +static unsigned long starfive_hdmi_phy_clk_recalc_rate(struct clk_hw *hw,
+> +						       unsigned long parent_rate)
+> +{
+> +	struct starfive_hdmi_phy *inno = to_starfive_hdmi_phy(hw);
+> +
+> +	/*
+> +	 * Reading the PLL back requires the HDMI controller's system clock,
+> +	 * which the sibling controller driver holds and this driver cannot
+> +	 * request without creating a probe cycle with voutcrg. The clock
+> +	 * framework walks every registered clock regardless of which drivers
+> +	 * have bound, so fall back to the cached rate whenever this clock is
+> +	 * not prepared; an unclocked access to the shared register window
+> +	 * wedges the bus hard enough that the CPU stops taking NMIs.
+> +	 */
+> +	if (!clk_hw_is_prepared(hw))
+> +		return inno->pixclock;
+> +
+> +	inno->pixclock = inno_hdmi_phy_pre_pll_recalc_rate(&inno->pre_pll,
+> +							   parent_rate);
+> +
+> +	return inno->pixclock;
+> +}
+> +
+> +static int starfive_hdmi_phy_clk_determine_rate(struct clk_hw *hw,
+> +						struct clk_rate_request *req)
+> +{
+> +	struct starfive_hdmi_phy *inno = to_starfive_hdmi_phy(hw);
+> +
+> +	return inno_hdmi_phy_pre_pll_determine_rate(&inno->pre_pll, req);
+> +}
+> +
+> +static int starfive_hdmi_phy_clk_set_rate(struct clk_hw *hw, unsigned long rate,
+> +					  unsigned long parent_rate)
+> +{
+> +	struct starfive_hdmi_phy *inno = to_starfive_hdmi_phy(hw);
+> +	const struct inno_hdmi_phy_pre_pll_config *cfg;
+> +
+> +	/*
+> +	 * The JH7110 only drives 8bpc, so the TMDS clock always matches the
+> +	 * pixel clock.
+> +	 */
+> +	cfg = inno_hdmi_phy_pre_pll_lookup(&inno->pre_pll, rate, rate);
+> +	if (IS_ERR(cfg))
+> +		return PTR_ERR(cfg);
+> +
+> +	dev_dbg(inno->dev, "%s rate %lu tmdsclk %lu\n",
+> +		__func__, rate, cfg->tmdsclock);
+> +
+> +	inno_hdmi_phy_pre_pll_power_down(&inno->pre_pll, true);
+> +	inno_hdmi_phy_pre_pll_configure(&inno->pre_pll, cfg);
+> +	inno->pixclock = rate;
+> +
+> +	/* An unprepared clock stays powered down until .prepare. */
+> +	if (!clk_hw_is_prepared(hw))
+> +		return 0;
+> +
+> +	return starfive_hdmi_phy_pre_pll_power_up(inno);
+> +}
+> +
+> +static const struct clk_ops starfive_hdmi_phy_clk_ops = {
+> +	.prepare = starfive_hdmi_phy_clk_prepare,
+> +	.unprepare = starfive_hdmi_phy_clk_unprepare,
+> +	.recalc_rate = starfive_hdmi_phy_clk_recalc_rate,
+> +	.determine_rate = starfive_hdmi_phy_clk_determine_rate,
+> +	.set_rate = starfive_hdmi_phy_clk_set_rate,
+> +};
+> +
+> +static void starfive_hdmi_phy_power_down(struct starfive_hdmi_phy *inno)
+> +{
+> +	inno_write(inno, STF_INNO_TMDS_CONTROL, 0x00);
+> +	inno_write(inno, STF_INNO_SERIALIER_CONTROL, 0x00);
+> +	inno_write(inno, STF_INNO_LDO_CONTROL, 0x00);
+> +
+> +	/* Power down Post-PLL */
+> +	inno_update_bits(inno, STF_INNO_POST_PLL_DIV_1,
+> +			 STF_INNO_POST_PLL_POWER_DOWN,
+> +			 STF_INNO_POST_PLL_POWER_DOWN);
+> +}
+> +
+> +static int starfive_hdmi_phy_power_on(struct phy *phy)
+> +{
+> +	struct starfive_hdmi_phy *inno = phy_get_drvdata(phy);
+> +	const struct post_pll_config *cfg = NULL;
+> +	const struct inno_hdmi_phy_pre_pll_config *pre_cfg;
+> +	unsigned long tmdsclock;
+> +	u8 reg_1ad_value;
+> +	u8 reg_1aa_value;
+> +	unsigned int i;
+> +
+> +	u32 v;
+> +	int ret;
+> +
+> +	tmdsclock = clk_hw_get_rate(&inno->hw);
+> +	pre_cfg = inno_hdmi_phy_pre_pll_lookup(&inno->pre_pll, tmdsclock,
+> +					       tmdsclock);
+> +	if (IS_ERR(pre_cfg)) {
+> +		dev_err(inno->dev, "no pre-PLL config for current pixel clock\n");
+> +		return PTR_ERR(pre_cfg);
+> +	}
+> +	tmdsclock = pre_cfg->tmdsclock;
+> +
+> +	/* Find Post-PLL config */
+> +	for (i = 0; i < ARRAY_SIZE(post_pll_cfg_table); i++) {
+> +		if (tmdsclock <= post_pll_cfg_table[i].tmdsclock) {
+> +			cfg = &post_pll_cfg_table[i];
+> +			break;
+> +		}
+> +	}
+> +
+> +	if (!cfg) {
+> +		dev_err(inno->dev, "Failed to find Post-PLL config\n");
+> +		ret = -EINVAL;
+> +		goto err_power_down;
+> +	}
+> +	dev_dbg(inno->dev, "Inno HDMI PHY Power On: tmdsclk %lu\n", tmdsclock);
+
+Driver name should get printed with 'dev' name.
+
+> +
+> +	/* The post divider value is written to the register as-is. */
+> +	reg_1ad_value = cfg->post_div_en ? cfg->postdiv : 0x00;
+> +	reg_1aa_value = STF_INNO_POST_PLL_REFCLK_SEL_TMDS;
+> +	if (cfg->post_div_en)
+> +		reg_1aa_value |= STF_INNO_POST_PLL_POST_DIV_ENABLE;
+> +
+> +	/*
+> +	 * Pre-PLL is already prepared and running via the clk_set_rate and
+> +	 * prepare calls from the controller/bridge. Now, configure and enable
+> +	 * the Post-PLL and TMDS outputs, keeping the Post-PLL powered down
+> +	 * while its dividers change.
+> +	 */
+> +	inno_update_bits(inno, STF_INNO_POST_PLL_DIV_1,
+> +			 STF_INNO_POST_PLL_POWER_DOWN,
+> +			 STF_INNO_POST_PLL_POWER_DOWN);
+> +
+> +	inno_write(inno, STF_INNO_POST_PLL_DIV_2,
+> +		   STF_INNO_POST_PLL_FB_DIV_8(cfg->fbdiv) |
+> +		   STF_INNO_POST_PLL_PRE_DIV(cfg->prediv));
+> +	inno_write(inno, STF_INNO_POST_PLL_DIV_3,
+> +		   STF_INNO_POST_PLL_FB_DIV_7_0(cfg->fbdiv));
+> +	inno_write(inno, STF_INNO_POST_PLL_DIV_4, reg_1ad_value);
+> +
+> +	/* Power up Post-PLL */
+> +	inno_write(inno, STF_INNO_POST_PLL_DIV_1, reg_1aa_value);
+> +
+> +	/* Wait for post PLL lock */
+> +	ret = inno_poll(inno, STF_INNO_POST_PLL_LOCK_STATUS, v,
+> +			v & STF_INNO_POST_PLL_LOCK, 1000, 100000);
+> +	if (ret) {
+> +		dev_err(inno->dev, "Post-PLL locking failed\n");
+> +		goto err_power_down;
+> +	}
+> +
+> +	inno_write(inno, STF_INNO_LDO_CONTROL, STF_INNO_LDO_ENABLE);
+> +	inno_write(inno, STF_INNO_SERIALIER_CONTROL,
+> +		   STF_INNO_SERIALIER_ENABLE);
+> +	/* Bit 7 is undocumented but set by the vendor sequence. */
+> +	inno_write(inno, STF_INNO_TMDS_CONTROL,
+> +		   BIT(7) | STF_INNO_TMDS_DRIVER_ENABLE);
+> +
+> +	return 0;
+> +
+> +	/*
+> +	 * The PHY core leaves power_count at zero when .power_on fails and
+> +	 * never calls .power_off, so undo the blocks enabled above here.
+> +	 */
+> +err_power_down:
+> +	starfive_hdmi_phy_power_down(inno);
+> +	return ret;
+> +}
+> +
+> +static int starfive_hdmi_phy_power_off(struct phy *phy)
+> +{
+> +	struct starfive_hdmi_phy *inno = phy_get_drvdata(phy);
+> +
+> +	dev_dbg(inno->dev, "Inno HDMI PHY Power Off\n");
+> +
+> +	starfive_hdmi_phy_power_down(inno);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct phy_ops starfive_hdmi_phy_ops = {
+> +	.owner = THIS_MODULE,
+> +	.power_on = starfive_hdmi_phy_power_on,
+> +	.power_off = starfive_hdmi_phy_power_off,
+> +};
+> +
+> +static int starfive_hdmi_phy_probe(struct platform_device *pdev)
+> +{
+> +	struct device *dev = &pdev->dev;
+> +	struct device *parent = dev->parent;
+> +	struct starfive_hdmi_phy *inno;
+> +	struct phy_provider *phy_provider;
+> +	struct regmap *regmap;
+> +	struct clk_init_data init = {};
+> +	const char *refoclk_name;
+> +	int ret;
+> +
+> +	inno = devm_kzalloc(dev, sizeof(*inno), GFP_KERNEL);
+> +	if (!inno)
+> +		return -ENOMEM;
+> +
+> +	inno->dev = dev;
+> +
+> +	/* Get the regmap from the parent device */
+> +	regmap = dev_get_regmap(parent, NULL);
+> +	if (!regmap) {
+> +		dev_err(dev, "Failed to get parent regmap\n");
+
+Use dev_err_probe() throughout probe.
+
+- Mani
+
 -- 
-2.53.0
-
+மணிவண்ணன் சதாசிவம்
 
