@@ -2,91 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5C0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 20:10:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6055A606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 20:23:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vE1mN3g/;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CbsE2UPi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VqlsN0Su;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MmVdPTFO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=n6CYrNI4IJ+BJ9wH4ClY1JfYyCpg5UmAqHcZ1/thYdw=; b=vE1mN3g/qTeI5/YCbKhxLK6QKI
-	qNSu4BM4zDcZJIidxf/9hqdVj62u8UUdQqe09c5LTvXYdbYqblBs7n4uFHuBBrsv2NlauspXz5R8z
-	oo2JDoo/r3ltMBGzVi6GwVMQZbvfhQ1SMa2ku7sJNR/FZrGpiWZZn+CDrCYciA82zU3uwR+RLdvOI
-	ovhSygLPrN8MPlKujepQEAr89IVH0uHmJ7oWCoAr9HEDkwTJrs0noK8etll6JPdBuXYvleB6mBBk0
-	ipX0kG77T0yQNE1kTVD4bsBkxmvgltRtXwr+Q3AANIiky4slVEAmcva79zBMgP5S2ILg7nCXoy4gR
-	pYzcYHLg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=RdzYfr46OidJyadz9Yi8hh1LOKtub5vxUE+owTTMosc=; b=VqlsN0SuLe6uIJ
+	eMY3PDhDLxCvWojADhMWbYP+sabABAaKxd9s6JGnsQQ42hheHTXojKveuZQMvV9FrZOCGRtf+YlYj
+	yYm6s0fhTsnqmgnV3Ia5ZmiAcwv8etlptZ4i9+MxALfgviAVDUnxBlCg4qlZC2rF0gAHR+8+hkbLW
+	PYLH/E6IbHvF5NTR8hFLnk/GSVFpYNh885kChy7DQZdp04aBpAaT0aw2liO6N1mft0Y9C8dRiVJNW
+	q+dOgnpUSPlOYCdVAcJ3xk0n+ctxRFSjyZpWhj8RrRT67xM5P9QGd/yDyCUHzXNKs75RE5ShTkOXt
+	NSJfMKPtT3FwZs47TCjA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgSfd-0000000E4c1-2IU2;
-	Wed, 23 Dec 2026 20:10:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgSrZ-0000000E4wB-2R8G;
+	Wed, 23 Dec 2026 20:23:05 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgSfb-0000000E4bt-0spd
+	id 1xgSrY-0000000E4vz-1fjL
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 20:10:43 +0000
+	Wed, 23 Dec 2026 20:23:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 45FEA609E5;
-	Wed, 23 Dec 2026 20:10:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E95011F000D9;
-	Wed, 23 Dec 2026 20:10:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8AF6D60D9A;
+	Wed, 23 Dec 2026 20:23:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4D41F000D9;
+	Wed, 23 Dec 2026 20:23:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798056642;
-	bh=n6CYrNI4IJ+BJ9wH4ClY1JfYyCpg5UmAqHcZ1/thYdw=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=CbsE2UPifBRz4LUOePVdLd2REE+Q3vjQ3VsjA9YoI6weEu8I23yY0SFohYc46IgUE
-	 NW2t0eqeUIoRi6lTRKuQy0PcEX8e/pIHfk5IpPt03bW0a3QVn4u2TG/f8T+ioNlDs8
-	 pFzTbwTEFq8p0F26RJDCaYHN8Vki1gD0XGN0P4USosPfzR5FzH6KqsuH8YxAyBknl+
-	 uKXPO+oiMrhKkcI8w/n6BrQSRDdjHI0hrPB0/1naIfM9T06LqW/zdtCa+wrdVI/OHV
-	 ghWRhjED6ACJiG92UACdUuq8kN4bx6EYpY+mMgGS87+Z0JNS0hTSOtNpBi85tEnmUJ
-	 cDUbgHixZqKxw==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgSfX-0000000F0sm-31mL;
-	Wed, 23 Dec 2026 20:10:39 +0000
-Date: Wed, 23 Dec 2026 20:12:34 +0000
-Message-ID: <87sdznn4ct.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Kunkun Jiang <jiangkunkun@huawei.com>, Oliver Upton <oupton@kernel.org>
-Cc: Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Will Deacon <will@kernel.org>,
-	kvmarm@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org,
-	xiexiaodong16@huawei.com,
-	chenlijun42@huawei.com,
-	liangjiechao@huawei.com,
-	huyuyi1@huawei.com,
-	lutong14@huawei.com,
-	yangqinxiong@huawei.com,
-	wanghaibin.wang@huawei.com,
-	wangyanan55@huawei.com
-Subject: Re: [RFC PATCH 00/86] KVM: arm64: Run guests at EL0 when EL2 is unavailable (PVM)
-In-Reply-To: <aywkoI1J3m1yS_4A@kernel.org>
-References: <20261223032939.2588-1-jiangkunkun@huawei.com>
-	<aywkoI1J3m1yS_4A@kernel.org>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798057383;
+	bh=RdzYfr46OidJyadz9Yi8hh1LOKtub5vxUE+owTTMosc=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=MmVdPTFOMkXEfS2/BdkNEZMV0Oi1o68Sx5PdejMY9cWm3aoDA6cSYaB975l2TtZkM
+	 WGmzQt65LGWnxz4q0T8iQWTaDpWhjqMUiqsBQ42sQXplO942lW84tlgortD7yUIZnM
+	 7BHm1NFRjoByPHE0Rkb39KKv7ZuuRu/509Dlhqm6wqIrwsPmaOWYaWFZRHBe/EJ5vp
+	 pt3JkGND/wndX3atS0JYJH3W+K+kODYuk6GyKag3arM9hDl026ZPa94JXfylUBhdcw
+	 fUGnyyKmKdDJgwSCXZ0TtYFAO21SWzk7uD9b6zZpTYqtwfHhS6u9dGKLlPsx5Fopvy
+	 mgjQfpCJJ4ehQ==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id E59293B82974;
+	Wed, 23 Dec 2026 20:23:00 +0000 (GMT)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: jiangkunkun@huawei.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, pbonzini@redhat.com, seanjc@google.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, xiexiaodong16@huawei.com, chenlijun42@huawei.com, liangjiechao@huawei.com, huyuyi1@huawei.com, lutong14@huawei.com, yangqinxiong@huawei.com, wanghaibin.wang@huawei.com, wangyanan55@huawei.com
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] spi: xilinx: Fix broken PM suspend/resume
+From: Mark Brown <broonie@kernel.org>
+To: tumic@gpxsee.org
+Cc: Mark Brown <broonie@kernel.org>, Michal Simek <michal.simek@amd.com>, 
+ =?utf-8?q?Martin_T=C5=AFma?= <martin.tuma@digiteqautomotive.com>, 
+ linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261130163715.4835-1-tumic@gpxsee.org>
+References: <20261130163715.4835-1-tumic@gpxsee.org>
+Date: Wed, 23 Dec 2026 20:23:00 +0000
+Message-Id: <179805738005.962067.7921125647846401361.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1022; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=ZjUUJjfaQkFZiQrsAJ8Ii3jeDYg3+/4J7rf6XeN67uA=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLJ1dJdMvFA915//35WLM+6dv2xWmGuZkrnggmUH1/Err
+ 5zjSzKFO0pZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCRlD0MfwXaI206ktO5mE4+
+ qjSX0nSyC/nHJNasMquzXjQvxHEzA8MfjpVtR5brdW0OYHX/4C0WsPd5ovrlSXmTglYacXGsEJv
+ NCQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,88 +79,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 19:44:32 +0000,
-Oliver Upton <oupton@kernel.org> wrote:
-> 
-> Hi,
-> 
-> On Wed, Dec 23, 2026 at 11:28:08AM +0800, Kunkun Jiang wrote:
-> > Hi all,
-> > 
-> > Running KVM-based sandboxes inside an arm64 cloud VM (L1) normally
-> > requires access to virtual EL2. The underlying CPU may lack support
-> > for nested virtualization, or the cloud provider may not expose
-> > virtual EL2 to L1.
-> > 
-> > This RFC introduces PVM (Pagetable-based Virtual Machine), a new
-> > KVM/arm64 mode that allows a VMM in L1 to run an AArch64 guest
-> > (L2) through /dev/kvm without virtual EL2 or changes to the
-> > underlying hypervisor (L0). The name PVM is borrowed from the
-> > x86 proposal [1].
->
-> I really wish you stated intentions on list prior to sinking time into a
-> full blown implementation if your goal is upstreaming. The x86 PVM
-> implementation hasn't gone anywhere and I'm not sure why the expectation
-> is for it to be any different on another architecture.
+> Add the missing PM suspend/resume callbacks that properly reconfigure
+> the xilinx spi HW on PCIe suspend/resume.
 
-Christoffer looked in this in 2010, and quickly realised this was a
-huge waste of time. Honestly, this stuff, despite being quite the
-engineering feat, is plain nonsense, and makes everything look like a
-Cortex-A9. Surely that's the future of the ARM architecture...
+> This is required in cases where the HW is on a PCIe card connected using
+> one of the Xilinx PCIe cores (e.g. XDMA) like in the case of the Digiteq
+> Automotive FG4 grabber card (mgb4 module).
 
-I'm actually quite sad looking at the patches. People have gone
-through a lot of effort to build something that so much at odds with
-the path of the architecture it almost looks like the VAX idea of
-virtualisation. Yeah, that bad.
+> +static int xilinx_spi_suspend(struct device *dev)
+> +{
+> +	struct spi_controller *host = dev_get_drvdata(dev);
+> +	struct xilinx_spi *xspi = spi_controller_get_devdata(host);
+> +	void __iomem *regs_base = xspi->regs;
+> +
+> +	xspi->write_fn(0, regs_base + XIPIF_V123B_IIER_OFFSET);
+> +	xspi->write_fn(0, regs_base + XIPIF_V123B_DGIER_OFFSET);
 
-Imagine what could have been done if that effort had been spent on
-improving the /current/ code...
+This should call spi_controller_suspend() to shut down the message queue
+before we touch the hardware.
 
-> 
-> > PVM aims to protect L1 and other L2 VMs from a compromised sandbox.
-> > Within a sandbox, the L2 kernel and its userspace form a single
-> > trust domain. Mutually untrusted workloads require separate VMs.
-> 
-> Does this actually accomplish the stated goal in the end? The usual
-> argument against nested holds here IMO: doing PV requires a bunch of
-> emulation and shadow paging, both of which are prime candidates for
-> hypervisor escape bugs. Seriously, look at the track record for the past
-> year.
+> +static const struct dev_pm_ops xilinx_spi_dev_pm_ops = {
+> +	SET_NOIRQ_SYSTEM_SLEEP_PM_OPS(xilinx_spi_suspend,
+> +				      xilinx_spi_resume)
 
-It is even worse when you look at the future plans: PV context switch.
-Kill me now.
-
-> >   1. PVM allows cloud tenants to isolate sandboxes in separate KVM
-> >      guests within a single cloud VM. It requires neither virtual EL2
-> >      nor changes to the underlying hypervisor. Would the KVM/arm64
-> >      community be open to supporting PVM upstream?
-> >
-> 
-> Ultimately this is a problem best solved in the L0. That can either be a
-> fine-grained implementation of the architecture (i.e. nested virt) or
-> some coarse-grained PV interface exposed to the L1.
-> 
-> I don't see a lot of appetite for this upstream. You're a paying customer
-> for your cloud infrastructure and can ask your provider to do the right
-> thing instead. We are barely treading water on maintaining the *current*
-> pile of crap that actually sees a bit of usage.
-
-+1. Even the so-called plane horror is better than this.
-
-On the bright side of things, we're so backlogged that I can foresee
-the reviewing of this stuff by the year 2035. And if the people behind
-this are really so enamoured with it, they can deploy it on their own
-systems and have good fun. I have a large bag of pop-corn...
-
-	M.
+Does this avoid -Werror with CONFIG_PM_SLEEP=n?
 
 -- 
-Jazz isn't dead. It just smells funny.
+Mark Brown <broonie@kernel.org>
 
