@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5870606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 07:45:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F8A3606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 07:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GtpvDgPB;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GjGH2cnB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L4Wr4MyR;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=xZ/jpkuk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=8O1KDgyBvG3VO1yL/D7hyF3+pN5hgABou9+5YDIbq2w=; b=GtpvDgPBc5t8Ai
-	utnCPqERn259LbYBkJYzWUBkUbmtTmRkeiVuLoBrNiyR6Rt+i39Jgyq4vin9LcHfkeLEfPi8bk+c+
-	ekGnrepXMj1t01IiY3e9SA41h9+x3+WHXGtZNqOLQ/I9CIbm5MdNxPWWGGJDMSgSxpnYrgJsuK3Lc
-	6yzcFELQUDMtJexR91KjvI993hJzV28foPD5PwB3EwUFTARbxEEq+xLZcP+/JwuyQMXogwO0nkEAn
-	mAMLB7lEiLe8Wefs3mbOeBJ/LsYDjhMOPMpIUcmhtRJ0VToKj3R/2yL4npz+scpKp/q+Q8BNRwUna
-	Kl64AqOmCDSUGUf3kYbg==;
+	List-Owner; bh=W7CkIAwTV9BsqeNh0anBm/BT29G2nz/Kps+/cgSAWyE=; b=L4Wr4MyR0bWCbs
+	q71ZcR7myz1cvxih95JfeEuReXKB59t6JFXHW1J+uSjAbYKVb5/r/Tn4VQKsLfOSL+YR+oLvSvKlY
+	gt1IC1Dup2K8jfae0Rn+cdOIYXQdVSDNuVZEz8cGsAGxB3XwZ8VA1QDnbmzcJdzJYmh28GSdjYVRW
+	L3ZWRdXX+owpv/6MfpSvPWaUP5lUpbT0WbVd/0tv0ygYZPnDuGI2Bzx0/ZRuG9S80Y9cGz612K+JL
+	JBjI1HmOYvG6HnLiP61z6b+bnNzsrZA9TamaNu3A9g5FWl2OKps0yw8VjX4IshoVKlFx1uxaFgPjq
+	2Sy+nhLliJNGC1PCL1Yw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgH1w-0000000Cj2b-2BPJ;
-	Wed, 23 Dec 2026 07:45:00 +0000
-Received: from out30-131.freemail.mail.aliyun.com ([115.124.30.131])
+	id 1xgH3q-0000000CjZy-03Qz;
+	Wed, 23 Dec 2026 07:46:59 +0000
+Received: from out199-18.us.a.mail.aliyun.com ([47.90.199.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgH0t-0000000Cild-0p7K
+	id 1xgH1B-0000000Ciou-2evC
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 07:44:38 +0000
+	Wed, 23 Dec 2026 07:44:50 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798011833; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=8O1KDgyBvG3VO1yL/D7hyF3+pN5hgABou9+5YDIbq2w=;
-	b=GjGH2cnBED3geScbfskinJNzgh6EBvckUZX7D8vNN7Nc+hWLaO2v5d7XDLY5IL9QSFReaHqv2Fkh0uY064RTQ444mDpGIHnBc4JX+VJnKoUxYEwQ5AwyTvIx7Q+vXOtArU1tVmvYnhQ9QQ595Kxqn+8gze5+MCfAqA0cKlfOAOo=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0hq_1798011828;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0hq_1798011828 cluster:ay36)
+	t=1798011849; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=W7CkIAwTV9BsqeNh0anBm/BT29G2nz/Kps+/cgSAWyE=;
+	b=xZ/jpkukWISJAJiipWEcZyRM7eKS/G50jULRncMrIHQeMVU/FeYe7mzKebORdisQwQ8Q26mJcsVNlyuJ7tHm55Plia96HOmBOyL9HUdD5z1kM0r1h1xXBoQUxeLfrfPTTiF3QB0jTM4VO8Te7kR5Iy85x5T3h7jSbFc3fT0irD8=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R211e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037038246;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0oY_1798011845;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0oY_1798011845 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:43:51 +0800
+          Wed, 23 Dec 2026 15:44:07 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -75,9 +75,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 1/9] IOMMU: Add safe group handling for PCI resets
-Date: Wed, 23 Dec 2026 15:43:27 +0800
-Message-ID: <20261223074336.1022834-2-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 8/9] VFIO: PCI: Retain reset slot references
+Date: Wed, 23 Dec 2026 15:43:34 +0800
+Message-ID: <20261223074336.1022834-9-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
@@ -85,8 +85,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_234356_933347_647C5176 
-X-CRM114-Status: GOOD (  17.50  )
+X-CRM114-CacheID: sfid-20261222_234417_505958_48F05001 
+X-CRM114-Status: GOOD (  18.40  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,279 +107,167 @@ X-Spam-Status: No, score=-27.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-PCI reset preparation and restoration can race with group removal and
-handle replacement. Serialize group lookup with iommu_probe_device_lock
-and hold a group reference and the group mutex through each operation.
+Device-set registration and reset probing must use the same PCI slot
+object throughout the VFIO device lifetime. Switch all reset probes to
+the device-based helpers and retain the slot kobject returned by
+pci_probe_reset_dev_slot().
 
-Add predicates for devices requiring reset handling and for DMA-alias
-topologies that cannot be reset safely. This lets the PCI reset rework
-block and restore IOMMU activity without losing the group midway.
+Release that reference after the device set is torn down, while holding
+pci_slot_mutex, and keep the PCI-specific pointer in
+vfio_pci_core_device so non-PCI configurations are unaffected.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/iommu/iommu.c | 140 +++++++++++++++++++++++++++++++++++++-----
- include/linux/iommu.h |  12 ++++
- 2 files changed, 138 insertions(+), 14 deletions(-)
+ drivers/pci/pci.c                |  1 +
+ drivers/vfio/pci/vfio_pci_core.c | 41 +++++++++++++++++++++++++-------
+ include/linux/vfio_pci_core.h    |  1 +
+ 3 files changed, 35 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
-index ad84d450eb92..1c3cb3691864 100644
---- a/drivers/iommu/iommu.c
-+++ b/drivers/iommu/iommu.c
-@@ -757,6 +757,7 @@ static void __iommu_group_remove_device(struct device *dev)
- 	struct iommu_group *group = dev->iommu_group;
- 	struct group_device *device;
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index a32623b2f78a..5738e76d7035 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -38,6 +38,7 @@
+ #include "pci.h"
  
-+	guard(mutex)(&iommu_probe_device_lock);
- 	mutex_lock(&group->mutex);
- 	for_each_group_device(group, device) {
- 		if (device->dev != dev)
-@@ -4124,6 +4125,9 @@ int iommu_replace_group_handle(struct iommu_group *group,
- }
- EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
+ DEFINE_MUTEX(pci_slot_mutex);
++EXPORT_SYMBOL_GPL(pci_slot_mutex);
  
-+
-+static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev);
-+
- /**
-  * pci_dev_reset_iommu_prepare() - Block IOMMU to prepare for a PCI device reset
-  * @pdev: PCI device that is going to enter a reset routine
-@@ -4150,27 +4154,42 @@ EXPORT_SYMBOL_NS_GPL(iommu_replace_group_handle, "IOMMUFD_INTERNAL");
-  */
- int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
+ const char *pci_power_names[] = {
+ 	"error", "D0", "D1", "D2", "D3hot", "D3cold", "unknown",
+diff --git a/drivers/vfio/pci/vfio_pci_core.c b/drivers/vfio/pci/vfio_pci_core.c
+index 677d44d0b892..dc2d0c6f1614 100644
+--- a/drivers/vfio/pci/vfio_pci_core.c
++++ b/drivers/vfio/pci/vfio_pci_core.c
+@@ -961,6 +961,7 @@ struct vfio_pci_walk_info {
+ 	int (*fn)(struct pci_dev *pdev, void *data);
+ 	void *data;
+ 	struct pci_dev *pdev;
++	struct pci_slot *slot_obj;
+ 	bool slot;
+ 	int ret;
+ };
+@@ -969,7 +970,8 @@ static int vfio_pci_walk_wrapper(struct pci_dev *pdev, void *data)
  {
--	struct iommu_group *group = pdev->dev.iommu_group;
-+	struct iommu_group *group = NULL;
- 	struct group_device *gdev;
- 	unsigned long pasid;
- 	void *entry;
+ 	struct vfio_pci_walk_info *walk = data;
+ 
+-	if (!walk->slot || vfio_pci_dev_below_slot(pdev, walk->pdev->slot))
++	if (!walk->slot ||
++	    (walk->slot_obj && vfio_pci_dev_below_slot(pdev, walk->slot_obj)))
+ 		walk->ret = walk->fn(pdev, walk->data);
+ 
+ 	return walk->ret;
+@@ -984,7 +986,14 @@ static int vfio_pci_for_each_slot_or_bus(struct pci_dev *pdev,
+ 		.fn = fn, .data = data, .pdev = pdev, .slot = slot, .ret = 0,
+ 	};
+ 
++	mutex_lock(&pci_slot_mutex);
++	walk.slot_obj = pdev->slot;
++	if (walk.slot_obj)
++		kobject_get(&walk.slot_obj->kobj);
+ 	pci_walk_bus(pdev->bus, vfio_pci_walk_wrapper, &walk);
++	if (walk.slot_obj)
++		kobject_put(&walk.slot_obj->kobj);
++	mutex_unlock(&pci_slot_mutex);
+ 
+ 	return walk.ret;
+ }
+@@ -1351,7 +1360,7 @@ static int vfio_pci_ioctl_get_pci_hot_reset_info(
+ 	hdr.flags = 0;
+ 
+ 	/* Can we do a slot or bus reset or neither? */
+-	if (!pci_probe_reset_slot(vdev->pdev->slot))
++	if (!pci_probe_reset_dev(vdev->pdev))
+ 		slot = true;
+ 	else if (pci_probe_reset_bus(vdev->pdev->bus))
+ 		return -ENODEV;
+@@ -1503,7 +1512,7 @@ static int vfio_pci_ioctl_pci_hot_reset(struct vfio_pci_core_device *vdev,
+ 		return -EINVAL;
+ 
+ 	/* Can we do a slot or bus reset or neither? */
+-	if (!pci_probe_reset_slot(vdev->pdev->slot))
++	if (!pci_probe_reset_dev(vdev->pdev))
+ 		slot = true;
+ 	else if (pci_probe_reset_bus(vdev->pdev->bus))
+ 		return -ENODEV;
+@@ -2331,6 +2340,12 @@ void vfio_pci_core_release_dev(struct vfio_device *core_vdev)
+ 	struct vfio_pci_core_device *vdev =
+ 		container_of(core_vdev, struct vfio_pci_core_device, vdev);
+ 
++	if (vdev->slot_kobj) {
++		mutex_lock(&pci_slot_mutex);
++		kobject_put(vdev->slot_kobj);
++		vdev->slot_kobj = NULL;
++		mutex_unlock(&pci_slot_mutex);
++	}
+ 	vfio_pci_free_excluded_ranges(vdev);
+ 	mutex_destroy(&vdev->igate);
+ 	mutex_destroy(&vdev->ioeventfds_lock);
+@@ -2343,6 +2358,7 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
+ {
+ 	struct pci_dev *pdev = vdev->pdev;
+ 	struct device *dev = &pdev->dev;
++	struct pci_slot *reset_slot = NULL;
  	int ret;
  
--	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
--		return 0;
+ 	/* Drivers must set a name.  Required for sequestering SR-IOV VFs */
+@@ -2380,8 +2396,10 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
  
--	guard(mutex)(&group->mutex);
-+	if (!pci_dev_reset_iommu_required(pdev))
-+		return 0;
-+	group = pci_reset_group_lock(pdev);
-+	if (IS_ERR(group))
-+		return PTR_ERR(group);
-+	if (!group)
-+		return 0;
- 
- 	gdev = __dev_to_gdev(&pdev->dev);
--	if (WARN_ON(!gdev))
-+	if (WARN_ON(!gdev)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return -ENODEV;
-+	}
- 
--	if (gdev->reset_depth++)
-+	if (gdev->reset_depth++) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return 0;
-+	}
- 
- 	ret = __iommu_group_alloc_blocking_domain(group);
- 	if (ret) {
- 		gdev->reset_depth--;
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return ret;
- 	}
- 
-@@ -4185,6 +4204,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- 					    old_domain);
- 		if (ret) {
- 			gdev->reset_depth--;
-+			mutex_unlock(&group->mutex);
-+			iommu_group_put(group);
-+			mutex_unlock(&iommu_probe_device_lock);
- 			return ret;
- 		}
- 	}
-@@ -4212,6 +4234,9 @@ int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- 	}
- 
- 	group->recovery_cnt++;
-+	mutex_unlock(&group->mutex);
-+	iommu_group_put(group);
-+	mutex_unlock(&iommu_probe_device_lock);
- 	return ret;
- }
- EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_prepare);
-@@ -4251,6 +4276,70 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
- 	return false;
- }
- 
-+static struct iommu_group *pci_reset_group_lock(struct pci_dev *pdev)
-+{
-+	struct iommu_group *group;
-+
-+	mutex_lock(&iommu_probe_device_lock);
-+	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev)) {
-+		mutex_unlock(&iommu_probe_device_lock);
-+		return NULL;
-+	}
-+	group = pdev->dev.iommu_group;
-+	if (!group) {
-+		mutex_unlock(&iommu_probe_device_lock);
-+		return ERR_PTR(-ENODEV);
-+	}
-+	iommu_group_ref_get(group);
-+	mutex_lock(&group->mutex);
-+	return group;
-+}
-+
-+bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
-+{
-+	guard(mutex)(&iommu_probe_device_lock);
-+	return pci_ats_supported(pdev) && dev_has_iommu(&pdev->dev);
-+}
-+EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_required);
-+
-+bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
-+{
-+	struct iommu_group *group = NULL;
-+	struct group_device *gdev, *sibling;
-+
-+	group = pci_reset_group_lock(pdev);
-+	if (IS_ERR(group))
-+		return true;
-+	if (!group)
-+		return false;
-+	gdev = __dev_to_gdev(&pdev->dev);
-+	if (WARN_ON(!gdev)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
-+		return true;
-+	}
-+
-+	for_each_group_device(group, sibling) {
-+		if (sibling == gdev || !dev_is_pci(sibling->dev) ||
-+		    !pci_ats_supported(to_pci_dev(sibling->dev)) ||
-+		    !dev_has_iommu(sibling->dev))
-+			continue;
-+		if (pci_for_each_dma_alias(pdev, group_device_cmp_dma_alias,
-+					   to_pci_dev(sibling->dev))) {
-+			mutex_unlock(&group->mutex);
-+			iommu_group_put(group);
-+			mutex_unlock(&iommu_probe_device_lock);
-+			return true;
-+		}
-+	}
-+	mutex_unlock(&group->mutex);
-+	iommu_group_put(group);
-+	mutex_unlock(&iommu_probe_device_lock);
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_alias_unsupported);
-+
- /**
-  * pci_dev_reset_iommu_done() - Restore IOMMU after a PCI device reset is done
-  * @pdev: PCI device that has finished a reset routine
-@@ -4267,28 +4356,48 @@ static bool group_device_dma_alias_is_blocked(struct iommu_group *group,
-  */
- void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- {
--	struct iommu_group *group = pdev->dev.iommu_group;
-+	struct iommu_group *group = NULL;
- 	struct group_device *gdev;
- 	unsigned long pasid;
- 	void *entry;
- 
--	if (!pci_ats_supported(pdev) || !dev_has_iommu(&pdev->dev))
--		return;
- 
--	guard(mutex)(&group->mutex);
-+	if (!pci_dev_reset_iommu_required(pdev))
-+		return;
-+	group = pci_reset_group_lock(pdev);
-+	if (IS_ERR(group))
-+		return;
-+	if (!group)
-+		return;
- 
- 	gdev = __dev_to_gdev(&pdev->dev);
--	if (WARN_ON(!gdev))
-+	if (WARN_ON(!gdev)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
-+	}
- 
- 	/* Unbalanced done() calls would underflow the counter */
--	if (WARN_ON(gdev->reset_depth == 0))
-+	if (WARN_ON(gdev->reset_depth == 0)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
--	if (--gdev->reset_depth)
-+	}
-+	if (--gdev->reset_depth) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
-+	}
- 
--	if (WARN_ON(!group->blocking_domain))
-+	if (WARN_ON(!group->blocking_domain)) {
-+		mutex_unlock(&group->mutex);
-+		iommu_group_put(group);
-+		mutex_unlock(&iommu_probe_device_lock);
- 		return;
-+	}
- 
- 	if (group_device_dma_alias_is_blocked(group, gdev)) {
+ 	if (pci_is_root_bus(pdev->bus) || pdev->is_virtfn) {
+ 		ret = vfio_assign_device_set(&vdev->vdev, vdev);
+-	} else if (!pci_probe_reset_slot(pdev->slot)) {
+-		ret = vfio_assign_device_set(&vdev->vdev, pdev->slot);
++	} else if (!pci_probe_reset_dev_slot(pdev, &reset_slot)) {
++		ret = vfio_assign_device_set(&vdev->vdev, reset_slot);
++		if (reset_slot)
++			vdev->slot_kobj = &reset_slot->kobj;
+ 	} else {
  		/*
-@@ -4341,6 +4450,9 @@ void pci_dev_reset_iommu_done(struct pci_dev *pdev)
+ 		 * If there is no slot reset support for this device, the whole
+@@ -2390,8 +2408,15 @@ int vfio_pci_core_register_device(struct vfio_pci_core_device *vdev)
+ 		ret = vfio_assign_device_set(&vdev->vdev, pdev->bus);
+ 	}
  
- 	if (!WARN_ON(group->recovery_cnt == 0))
- 		group->recovery_cnt--;
-+	mutex_unlock(&group->mutex);
-+	iommu_group_put(group);
-+	mutex_unlock(&iommu_probe_device_lock);
+-	if (ret)
++	if (ret) {
++		if (reset_slot) {
++			mutex_lock(&pci_slot_mutex);
++			kobject_put(&reset_slot->kobj);
++			mutex_unlock(&pci_slot_mutex);
++			vdev->slot_kobj = NULL;
++		}
+ 		return ret;
++	}
+ 	ret = vfio_pci_vf_init(vdev);
+ 	if (ret)
+ 		return ret;
+@@ -2586,12 +2611,12 @@ vfio_pci_dev_set_resettable(struct vfio_device_set *dev_set)
+ 				vdev.dev_set_list)->pdev;
+ 
+ 	/* pci_reset_bus() is supported */
+-	if (pci_probe_reset_slot(pdev->slot) && pci_probe_reset_bus(pdev->bus))
++	if (pci_probe_reset_dev(pdev) && pci_probe_reset_bus(pdev->bus))
+ 		return NULL;
+ 
+ 	if (vfio_pci_for_each_slot_or_bus(pdev, vfio_pci_is_device_in_set,
+ 					  dev_set,
+-					  !pci_probe_reset_slot(pdev->slot)))
++					  !pci_probe_reset_dev(pdev)))
+ 		return NULL;
+ 	return pdev;
  }
- EXPORT_SYMBOL_GPL(pci_dev_reset_iommu_done);
- 
-diff --git a/include/linux/iommu.h b/include/linux/iommu.h
-index ef5043752a36..7682cd7e6d9f 100644
---- a/include/linux/iommu.h
-+++ b/include/linux/iommu.h
-@@ -1225,6 +1225,8 @@ void iommu_free_global_pasid(ioasid_t pasid);
- /* PCI device reset functions */
- int pci_dev_reset_iommu_prepare(struct pci_dev *pdev);
- void pci_dev_reset_iommu_done(struct pci_dev *pdev);
-+bool pci_dev_reset_iommu_required(struct pci_dev *pdev);
-+bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev);
- #else /* CONFIG_IOMMU_API */
- 
- struct iommu_ops {};
-@@ -1557,6 +1559,16 @@ static inline int pci_dev_reset_iommu_prepare(struct pci_dev *pdev)
- static inline void pci_dev_reset_iommu_done(struct pci_dev *pdev)
- {
- }
-+
-+static inline bool pci_dev_reset_iommu_required(struct pci_dev *pdev)
-+{
-+	return false;
-+}
-+
-+static inline bool pci_dev_reset_iommu_alias_unsupported(struct pci_dev *pdev)
-+{
-+	return false;
-+}
- #endif /* CONFIG_IOMMU_API */
- 
- #ifdef CONFIG_IRQ_MSI_IOMMU
+diff --git a/include/linux/vfio_pci_core.h b/include/linux/vfio_pci_core.h
+index e1c5dfb8b193..4737e04cc032 100644
+--- a/include/linux/vfio_pci_core.h
++++ b/include/linux/vfio_pci_core.h
+@@ -110,6 +110,7 @@ static inline int vfio_pci_core_get_dmabuf_phys(
+ struct vfio_pci_core_device {
+ 	struct vfio_device	vdev;
+ 	struct pci_dev		*pdev;
++	struct kobject		*slot_kobj;
+ 	const struct vfio_pci_device_ops *pci_ops;
+ 	void __iomem		*barmap[PCI_STD_NUM_BARS];
+ 	bool			bar_mmap_supported[PCI_STD_NUM_BARS];
 -- 
 2.47.3
 
