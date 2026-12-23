@@ -2,57 +2,57 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26A19606A6AF
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D07606A69C
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:39:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k+OyFPJb;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=b2Hjup2e
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pNhuBozs;
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=IH0iGCRM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tO1vZPU6M/zIAbK94ukwdz0bMeL+f+Isi6r9eoza5bA=; b=k+OyFPJbzHH5Gf
-	VSfYBvY4kzDMPBFXQDwt3QZLTo+Udw65T4UlgFsfchi9yyhpUmmfOW9QlxtCvJj5VP68HR7irqBta
-	j7ECzLvSai8RL06eoTaZgHhfhDs/4W33XXdhx8Vzrc0eBJmkHd7zLSXgQ1JKE86fpXNoKfrvuQAMF
-	NjR7Nb9+mzV4iusk8N1WBBJHrNMmENkF69DXZXC2SOfWKmvyj9C7pjBXIsRfHUUwMGIQeI6gTvG63
-	bv5EP5oxbiSwEnv9WSHQomrxjIbrrUaCfm0zG/tmFpblF+j/zBODLsLj6syM69t0Wp5n0vNLjH+n+
-	2D2AoBZe/PpL1a2lF63w==;
+	List-Owner; bh=Ysh9jLw9WXhoGZI7BvxgC7RZXhXcwHHwqA9Yf/RoUcw=; b=pNhuBozs2HO5e1
+	h8ROktUA60v79q/9jg0fEIeIAaj1JwaXKCGlpzvGNI4/ufADScA0u+9iChife8Zk9o1iAVoJsWvnG
+	8cw3uBVhGoO5aph1N4qF+CQtmde5GL6OggKAEw2gM+N1oeBYEBrc90CcWuFTHINtDb46oczFLHLw0
+	3pddZ1bOnbyLSe4zhdL+4CDWVue9uE2635V29lmT1NluTcO4zxSUeHrEr2KmBn4cNYSZcaaPTfr5i
+	HU34+WEzmYnJDSSy4+ihtUwspSnWiceHxlkP9wCpAMAgIKII4uT5Uyd581k7r3cTmRKJlPSVn0tSm
+	Si2Si1YUJAOI3BPldWTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcH-0000000DIIy-3kgC;
-	Wed, 23 Dec 2026 12:38:49 +0000
-Received: from bali.collaboradmins.com ([2a01:4f8:201:9162::2])
+	id 1xgLcZ-0000000DIYx-0Rid;
+	Wed, 23 Dec 2026 12:39:07 +0000
+Received: from bali.collaboradmins.com ([148.251.105.195])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLcE-0000000DIHS-4A4S;
-	Wed, 23 Dec 2026 12:38:48 +0000
+	id 1xgLcI-0000000DIIl-2qSw;
+	Wed, 23 Dec 2026 12:38:52 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1798029524;
-	bh=UPv9E6g1VZAcI4h+/c9N6Lh+9zbSJxyd/XsSTeRkwCg=;
+	s=mail; t=1798029525;
+	bh=aSpb31Cja8duIHJOvCz8dvDkAGHsh7IN/NR+wld3q+A=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=b2Hjup2eu9Y/8hvZRzE0bZExrOFKXReS0SJ5RJ4KH5Y/wFDmQGonFDslMRuNMWn4A
-	 En3NisTv0R2iUiihx3DeoEsCTok7ZMJvnuuVWidjDSaYirC0PpzLzvD627fanhOD2d
-	 7q6juUgaKOMyy925t24+SUj1gM0kmOu4F2SLSQI7EjQoVRSv4S6NhUaNTVimJ9+7LQ
-	 tS8XnT2ouk1iakP1vTHIgs/P3SVR5SyCDX02Sq+otxQA06aZHQ2Y22uq39wanNC2LO
-	 188qKZYWuTWgD9QkNlBMgXJ7PYLRTCyCIMvRA3MmJp4/YPGK0T0HqRCtJ8csz5lp1l
-	 mIGXICykvQJ2w==
+	b=IH0iGCRMv8Se6MQEmA98Rbitv7/wHdbKwl6V1xfEl2x8EPABxAMjmszZbq+8jjBn9
+	 UPLCdxuL7LE86BtT2FnLSGQ5S6r2UaC/0VGrLvayH552Yw3qC9BUgtJkmVm+3+J/wR
+	 P8TEi6WXdsQEO9eEW0N3U0CqUJ+NZO74FH+ClsQbQioULrQ5kzE5FmmZma/1vrog4V
+	 6E9JYzrNy4n4PAJf8A6y9WMqh79AHUhbSKodV0MXEduUCc9GJRh5mzWZ6vJX6ZcOUc
+	 ScDrAvdK0Ew0vuZJ/lvEzrOKo66cY2IZje641XLA95YYkhtRu1mPF2uHEEsi/bphPR
+	 C6kLkBWJbxiWg==
 Received: from localhost (unknown [100.64.0.241])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
 	(Authenticated sender: cristicc)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4EA6A17E0F9F;
-	Wed, 23 Dec 2026 13:38:44 +0100 (CET)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id BF76617E11EF;
+	Wed, 23 Dec 2026 13:38:45 +0100 (CET)
 From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Date: Wed, 23 Dec 2026 14:38:31 +0200
-Subject: [PATCH 03/27] drm/display: scdc: Convert bit-field macros to use
- BIT() and GENMASK()
+Date: Wed, 23 Dec 2026 14:38:33 +0200
+Subject: [PATCH 05/27] drm/display: scdc-helper: Add FRL link training
+ control functions
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-hdmi21-frl-v1-3-ec4c74878c2e@collabora.com>
+Message-Id: <20261223-hdmi21-frl-v1-5-ec4c74878c2e@collabora.com>
 References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 In-Reply-To: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com>
 To: Helge Deller <deller@gmx.de>, 
@@ -71,9 +71,8 @@ Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_043847_234352_44368A74 
-X-CRM114-Status: UNSURE (   8.62  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261223_043850_980549_DC1AB394 
+X-CRM114-Status: GOOD (  17.35  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -88,174 +87,203 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UPPERCASE_50_75,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the open-coded bit shifts and masks with the BIT() and GENMASK()
-macros, and realign the definitions so that the values line up
-consistently across the file.
+Provide the SCDC primitives required by the source to run the FRL link
+training procedure:
 
-While at it, drop SCDC_TMDS_BIT_CLOCK_RATIO_BY_10, which is defined as
-(0 << 1) to denote a cleared bit.  BIT() cannot meaningfully express
-this, and the symbol has no users in the tree.
+- drm_scdc_set_frl() to program the FRL rate and TxFFE levels into the
+  sink's SCDC CONFIG_1 register
+- drm_scdc_get_ltp_req() to read the per-lane Link Training Patterns
+  requested by the sink
+- drm_scdc_calc_lower_frl() to compute the next lower FRL rate, as
+  needed when the sink requests a rate fallback
 
-No functional change intended.
+Note that only the HDMI 2.1 FRL rates are supported for now, as the
+encoding of the HDMI 2.2 specific ones in the SCDC FRL_Rate field is
+left as reserved in the current definitions.
 
 Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
 ---
- include/drm/display/drm_scdc.h | 118 +++++++++++++++++++++--------------------
- 1 file changed, 60 insertions(+), 58 deletions(-)
+ drivers/gpu/drm/display/drm_scdc_helper.c | 142 ++++++++++++++++++++++++++++++
+ include/drm/display/drm_scdc_helper.h     |   7 ++
+ 2 files changed, 149 insertions(+)
 
-diff --git a/include/drm/display/drm_scdc.h b/include/drm/display/drm_scdc.h
-index 7f0b05b2f280..3532f2ee771d 100644
---- a/include/drm/display/drm_scdc.h
-+++ b/include/drm/display/drm_scdc.h
-@@ -24,84 +24,86 @@
- #ifndef DRM_SCDC_H
- #define DRM_SCDC_H
- 
--#define SCDC_SINK_VERSION 0x01
-+#include <linux/bits.h>
- 
--#define SCDC_SOURCE_VERSION 0x02
-+#define SCDC_SINK_VERSION			0x01
- 
--#define SCDC_UPDATE_0 0x10
--#define  SCDC_RSED_UPDATE (1 << 6)
--#define  SCDC_FLT_UPDATE (1 << 5)
--#define  SCDC_READ_REQUEST_TEST (1 << 2)
--#define  SCDC_CED_UPDATE (1 << 1)
--#define  SCDC_STATUS_UPDATE (1 << 0)
-+#define SCDC_SOURCE_VERSION			0x02
- 
--#define SCDC_UPDATE_1 0x11
-+#define SCDC_UPDATE_0				0x10
-+#define  SCDC_RSED_UPDATE			BIT(6)
-+#define  SCDC_FLT_UPDATE			BIT(5)
-+#define  SCDC_READ_REQUEST_TEST			BIT(2)
-+#define  SCDC_CED_UPDATE			BIT(1)
-+#define  SCDC_STATUS_UPDATE			BIT(0)
- 
--#define SCDC_TMDS_CONFIG 0x20
--#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_40 (1 << 1)
--#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_10 (0 << 1)
--#define  SCDC_SCRAMBLING_ENABLE (1 << 0)
-+#define SCDC_UPDATE_1				0x11
- 
--#define SCDC_SCRAMBLER_STATUS 0x21
--#define  SCDC_SCRAMBLING_STATUS (1 << 0)
-+#define SCDC_TMDS_CONFIG			0x20
-+#define  SCDC_TMDS_BIT_CLOCK_RATIO_BY_40	BIT(1)
-+#define  SCDC_SCRAMBLING_ENABLE			BIT(0)
- 
--#define SCDC_CONFIG_0 0x30
--#define  SCDC_READ_REQUEST_ENABLE (1 << 0)
-+#define SCDC_SCRAMBLER_STATUS			0x21
-+#define  SCDC_SCRAMBLING_STATUS			BIT(0)
- 
--#define SCDC_CONFIG_1 0x31
--#define  SCDC_FRL_RATE   0x0f
--#define  SCDC_FFE_LEVELS 0xf0
-+#define SCDC_CONFIG_0				0x30
-+#define  SCDC_READ_REQUEST_ENABLE		BIT(0)
- 
--#define SCDC_STATUS_FLAGS_0 0x40
--#define  SCDC_DSC_FAIL (1 << 7)
--#define  SCDC_FLT_READY (1 << 6)
--#define  SCDC_LN3_LOCK (1 << 4)
--#define  SCDC_CH2_LOCK (1 << 3)
--#define  SCDC_CH1_LOCK (1 << 2)
--#define  SCDC_CH0_LOCK (1 << 1)
--#define  SCDC_CH_LOCK_MASK (SCDC_LN3_LOCK | SCDC_CH2_LOCK | SCDC_CH1_LOCK | \
--			    SCDC_CH0_LOCK)
--#define  SCDC_CLOCK_DETECT (1 << 0)
-+#define SCDC_CONFIG_1				0x31
-+#define  SCDC_FRL_RATE				GENMASK(3, 0)
-+#define  SCDC_FFE_LEVELS			GENMASK(7, 4)
- 
--#define SCDC_STATUS_FLAGS_1 0x41
--#define  SCDC_LN_EVEN_TRAIN_PTRN 0x0f
--#define  SCDC_LN_ODD_TRAIN_PTRN 0xf0
--#define SCDC_STATUS_FLAGS_2 0x42
-+#define SCDC_STATUS_FLAGS_0			0x40
-+#define  SCDC_DSC_FAIL				BIT(7)
-+#define  SCDC_FLT_READY				BIT(6)
-+#define  SCDC_LN3_LOCK				BIT(4)
-+#define  SCDC_CH2_LOCK				BIT(3)
-+#define  SCDC_CH1_LOCK				BIT(2)
-+#define  SCDC_CH0_LOCK				BIT(1)
-+#define  SCDC_CH_LOCK_MASK			(SCDC_LN3_LOCK | SCDC_CH2_LOCK | \
-+						 SCDC_CH1_LOCK | SCDC_CH0_LOCK)
-+#define  SCDC_CLOCK_DETECT			BIT(0)
- 
--#define SCDC_ERR_DET_0_L 0x50
--#define SCDC_ERR_DET_0_H 0x51
--#define SCDC_ERR_DET_1_L 0x52
--#define SCDC_ERR_DET_1_H 0x53
--#define SCDC_ERR_DET_2_L 0x54
--#define SCDC_ERR_DET_2_H 0x55
--#define  SCDC_CHANNEL_VALID (1 << 7)
-+#define SCDC_STATUS_FLAGS_1			0x41
-+#define  SCDC_LN_EVEN_TRAIN_PTRN		GENMASK(3, 0)
-+#define  SCDC_LN_ODD_TRAIN_PTRN			GENMASK(7, 4)
- 
--#define SCDC_ERR_DET_CHECKSUM 0x56
-+#define SCDC_STATUS_FLAGS_2			0x42
- 
--#define SCDC_ERR_DET_3_L 0x57
--#define SCDC_ERR_DET_3_H 0x58
-+#define SCDC_ERR_DET_0_L			0x50
-+#define SCDC_ERR_DET_0_H			0x51
-+#define SCDC_ERR_DET_1_L			0x52
-+#define SCDC_ERR_DET_1_H			0x53
-+#define SCDC_ERR_DET_2_L			0x54
-+#define SCDC_ERR_DET_2_H			0x55
-+#define  SCDC_CHANNEL_VALID			BIT(7)
- 
--#define SCDC_ERR_DET_RS_L 0x59
--#define SCDC_ERR_DET_RS_H 0x5a
-+#define SCDC_ERR_DET_CHECKSUM			0x56
- 
--#define SCDC_TEST_CONFIG_0 0xc0
--#define  SCDC_TEST_READ_REQUEST (1 << 7)
--#define  SCDC_TEST_READ_REQUEST_DELAY(x) ((x) & 0x7f)
-+#define SCDC_ERR_DET_3_L			0x57
-+#define SCDC_ERR_DET_3_H			0x58
- 
--#define SCDC_MANUFACTURER_IEEE_OUI 0xd0
--#define SCDC_MANUFACTURER_IEEE_OUI_SIZE 3
-+#define SCDC_ERR_DET_RS_L			0x59
-+#define SCDC_ERR_DET_RS_H			0x5a
- 
--#define SCDC_DEVICE_ID 0xd3
--#define SCDC_DEVICE_ID_SIZE 8
-+#define SCDC_TEST_CONFIG_0			0xc0
-+#define  SCDC_TEST_READ_REQUEST			BIT(7)
-+#define  SCDC_TEST_READ_REQUEST_DELAY(x)	((x) & 0x7f)
- 
--#define SCDC_DEVICE_HARDWARE_REVISION 0xdb
-+#define SCDC_MANUFACTURER_IEEE_OUI		0xd0
-+#define SCDC_MANUFACTURER_IEEE_OUI_SIZE		3
+diff --git a/drivers/gpu/drm/display/drm_scdc_helper.c b/drivers/gpu/drm/display/drm_scdc_helper.c
+index 74388481fc55..cda1269d4b74 100644
+--- a/drivers/gpu/drm/display/drm_scdc_helper.c
++++ b/drivers/gpu/drm/display/drm_scdc_helper.c
+@@ -25,6 +25,7 @@
+ #include <linux/debugfs.h>
+ #include <linux/delay.h>
+ #include <linux/export.h>
++#include <linux/hdmi.h>
+ #include <linux/i2c.h>
+ #include <linux/minmax.h>
+ #include <linux/overflow.h>
+@@ -595,3 +596,144 @@ void drm_scdc_debugfs_init(struct drm_connector *connector, struct dentry *root)
+ 	debugfs_create_file("scdc_status", 0444, root, connector, &scdc_status_fops);
+ }
+ EXPORT_SYMBOL(drm_scdc_debugfs_init);
 +
-+#define SCDC_DEVICE_ID				0xd3
-+#define SCDC_DEVICE_ID_SIZE			8
++/*
++ * FRL rate/lanes pairs indexed by the SCDC FRL_Rate field values.
++ * Only the HDMI 2.1 configurations are supported for now.
++ */
++static const struct {
++	u8 rate_per_lane;
++	u8 lanes;
++} drm_scdc_frl_rates[] = {
++	[SCDC_FRL_RATE_OFF]  = {  0, 0 },
++	[SCDC_FRL_RATE_3X3]  = {  3, 3 },
++	[SCDC_FRL_RATE_6X3]  = {  6, 3 },
++	[SCDC_FRL_RATE_6X4]  = {  6, 4 },
++	[SCDC_FRL_RATE_8X4]  = {  8, 4 },
++	[SCDC_FRL_RATE_10X4] = { 10, 4 },
++	[SCDC_FRL_RATE_12X4] = { 12, 4 },
++};
 +
-+#define SCDC_DEVICE_HARDWARE_REVISION		0xdb
- #define  SCDC_GET_DEVICE_HARDWARE_REVISION_MAJOR(x) (((x) >> 4) & 0xf)
- #define  SCDC_GET_DEVICE_HARDWARE_REVISION_MINOR(x) (((x) >> 0) & 0xf)
++static int drm_scdc_frl_rate_to_config(u8 rate_per_lane, u8 lanes)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(drm_scdc_frl_rates); i++) {
++		if (drm_scdc_frl_rates[i].rate_per_lane == rate_per_lane &&
++		    drm_scdc_frl_rates[i].lanes == lanes)
++			return i;
++	}
++
++	return -EINVAL;
++}
++
++/**
++ * drm_scdc_set_frl - set FRL rate and FFE
++ * @connector: connector
++ * @rate_per_lane: FRL rate for a single lane (Gbps)
++ * @lanes: FRL lane count (3 or 4)
++ * @max_ffe_level: max TxFFE level for the indicated FRL rate (0..3)
++ *
++ * Writes the FRL_Rate and FFE_Levels fields of the sink's SCDC CONFIG_1
++ * register, according to @rate_per_lane x @lanes and @max_ffe_level,
++ * respectively.  Passing 0 for both @rate_per_lane and @lanes disables FRL.
++ *
++ * Note that only the HDMI 2.1 FRL rates are currently supported.
++ *
++ * Returns:
++ * True if write is successful, false otherwise.
++ */
++bool drm_scdc_set_frl(struct drm_connector *connector,
++		      u8 rate_per_lane, u8 lanes, u8 max_ffe_level)
++{
++	u8 config;
++	int ret;
++
++	ret = drm_scdc_frl_rate_to_config(rate_per_lane, lanes);
++	if (ret < 0 || max_ffe_level > HDMI_2_1_FRL_FFE_LEVEL_MAX) {
++		drm_scdc_dbg(connector, "Invalid FRL config: rate=%ux%u ffe=%u\n",
++			     rate_per_lane, lanes, max_ffe_level);
++		return false;
++	}
++
++	config = FIELD_PREP(SCDC_FRL_RATE, ret) |
++		 FIELD_PREP(SCDC_FFE_LEVELS, max_ffe_level);
++
++	ret = drm_scdc_writeb(connector->ddc, SCDC_CONFIG_1, config);
++	if (ret < 0) {
++		drm_scdc_dbg(connector, "Failed to set FRL: %d\n", ret);
++		return false;
++	}
++
++	return true;
++}
++EXPORT_SYMBOL(drm_scdc_set_frl);
++
++/**
++ * drm_scdc_calc_lower_frl - compute a reduced bandwidth FRL rate
++ * @in_rate_per_lane: input FRL rate for a single lane (Gbps)
++ * @in_lanes: input FRL lane count (3 or 4)
++ * @out_rate_per_lane: output FRL rate for a single lane (Gbps)
++ * @out_lanes: output FRL lane count (3 or 4)
++ *
++ * Determines the FRL rate configuration with the highest bandwidth that is
++ * still lower than the bandwidth of the given input configuration, and
++ * stores it in @out_rate_per_lane and @out_lanes.
++ *
++ * Note that only the HDMI 2.1 FRL rates are currently supported.
++ *
++ * Returns:
++ * True if computation was successful, false otherwise.
++ */
++bool drm_scdc_calc_lower_frl(u8 in_rate_per_lane, u8 in_lanes,
++			     u8 *out_rate_per_lane, u8 *out_lanes)
++{
++	int ret;
++
++	ret = drm_scdc_frl_rate_to_config(in_rate_per_lane, in_lanes);
++	if (ret <= SCDC_FRL_RATE_3X3)
++		return false;
++
++	*out_rate_per_lane = drm_scdc_frl_rates[ret - 1].rate_per_lane;
++	*out_lanes = drm_scdc_frl_rates[ret - 1].lanes;
++
++	return true;
++}
++EXPORT_SYMBOL(drm_scdc_calc_lower_frl);
++
++/**
++ * drm_scdc_get_ltp_req - read LTP requested by the sink for FRL lanes
++ * @connector: connector
++ * @ln0: output LTP request for FRL lane 0
++ * @ln1: output LTP request for FRL lane 1
++ * @ln2: output LTP request for FRL lane 2
++ * @ln3: output LTP request for FRL lane 3
++ *
++ * Reads over SCDC the Link Training Pattern (LTP) requested by the sink for
++ * each of the four FRL lanes and stores the values in @ln0..@ln3.
++ *
++ * Returns:
++ * True on success, false otherwise.
++ */
++bool drm_scdc_get_ltp_req(struct drm_connector *connector,
++			  u8 *ln0, u8 *ln1, u8 *ln2, u8 *ln3)
++{
++	u8 status[2];
++	int ret;
++
++	/* STATUS_FLAGS_1 and STATUS_FLAGS_2 are adjacent, read both at once */
++	ret = drm_scdc_read(connector->ddc, SCDC_STATUS_FLAGS_1, status,
++			    sizeof(status));
++	if (ret < 0) {
++		drm_scdc_dbg(connector, "Failed to read LTP requests: %d\n", ret);
++		return false;
++	}
++
++	*ln0 = FIELD_GET(SCDC_LN_EVEN_TRAIN_PTRN, status[0]);
++	*ln1 = FIELD_GET(SCDC_LN_ODD_TRAIN_PTRN, status[0]);
++	*ln2 = FIELD_GET(SCDC_LN_EVEN_TRAIN_PTRN, status[1]);
++	*ln3 = FIELD_GET(SCDC_LN_ODD_TRAIN_PTRN, status[1]);
++
++	return true;
++}
++EXPORT_SYMBOL(drm_scdc_get_ltp_req);
+diff --git a/include/drm/display/drm_scdc_helper.h b/include/drm/display/drm_scdc_helper.h
+index 6a8be1f16ce0..d8007e9d8ebf 100644
+--- a/include/drm/display/drm_scdc_helper.h
++++ b/include/drm/display/drm_scdc_helper.h
+@@ -174,4 +174,11 @@ int drm_scdc_read_state(struct drm_connector *connector,
+ 			struct drm_scdc_state *state);
+ void drm_scdc_debugfs_init(struct drm_connector *connector, struct dentry *root);
  
--#define SCDC_DEVICE_SOFTWARE_MAJOR_REVISION 0xdc
--#define SCDC_DEVICE_SOFTWARE_MINOR_REVISION 0xdd
-+#define SCDC_DEVICE_SOFTWARE_MAJOR_REVISION	0xdc
-+#define SCDC_DEVICE_SOFTWARE_MINOR_REVISION	0xdd
- 
--#define SCDC_MANUFACTURER_SPECIFIC 0xde
--#define SCDC_MANUFACTURER_SPECIFIC_SIZE 34
-+#define SCDC_MANUFACTURER_SPECIFIC		0xde
-+#define SCDC_MANUFACTURER_SPECIFIC_SIZE		34
- 
++bool drm_scdc_set_frl(struct drm_connector *connector,
++		      u8 rate_per_lane, u8 lanes, u8 max_ffe_level);
++bool drm_scdc_calc_lower_frl(u8 in_rate_per_lane, u8 in_lanes,
++			     u8 *out_rate_per_lane, u8 *out_lanes);
++bool drm_scdc_get_ltp_req(struct drm_connector *connector,
++			  u8 *ln0, u8 *ln1, u8 *ln2, u8 *ln3);
++
  #endif
 
 -- 
