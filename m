@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34E5A606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:34:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC4EB606A6A5
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:34:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2/i7rz5V;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=jmfovD6E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x9qXaYTt;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sDee1vwy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rfiSmfA3gqX0yhFet+UfohjQaSpKLNiomhiChnQc48o=; b=2/i7rz5VJEH5xN0sLuIj61CEhV
-	wTXCHJlHX5d0OD/tnRJjeneJT/1Z3YgWRI4p5UvDmGJUaMAPh5syRS6yg06jO9X2KvYpYdezSfiqX
-	U2moXMszODJCEunPB/IxQi/I/P9MoogYkDOz3L2bQ0zHmPb5jG1ArfBGMjKMdnLu3H0Ju4XPzXP2R
-	P/9ummz5b8Qk48BDeK+/SfnIW7FQPqdIgjzijZv15ubjqw6/KJsGygqep2wyhZly00NNH6AxSE4ik
-	72b/w4zmR3pt5Wwjsa+sL5K2Uq4e0zmXYuGH43aMoI7qXHOugrprkkrZLCZ+Z7UuvqCY2/L8hTj+5
-	9Bj1xqcA==;
+	bh=V72Dm8jcbeXlYLcYytWKGh2WHRg5L0jjyR6+1s68arY=; b=x9qXaYTtWRCAloaexcOAA1xvYG
+	JI/OhqIsXwFFsPv+GxIIxoQAuHxQGEDA8c4/pyn6u4eVli3mnGNA+ehYZpuqaMMBzGJy0BBCc0BsN
+	HVCS/HM2B7HvD7kTfTnyBfEuT6bnoUqXeeI6Cwv6aR1hfbRVF2/E+JUavTTPHZxY1F10u9+Z+NaBe
+	VrGjAY8k/9piajj6xoh/pxy6s5fdTEMKwGqIdNzBgqoMmV2DEU5dUlfJxJzb4yM65nVEuTYpmsUEm
+	dajWxqZ6V6lRmXl0QjjZpGEpZGnOBjeZBFFCHvSEpSOAPAuC51Tz4xWvss/QaMy6h3bPIsHcUqLa7
+	CTC+UWpw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD6w-0000000C6uv-1TAz;
-	Wed, 23 Dec 2026 03:33:54 +0000
-Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
+	id 1xgD6q-0000000C6iw-1w1o;
+	Wed, 23 Dec 2026 03:33:48 +0000
+Received: from canpmsgout05.his.huawei.com ([113.46.200.220])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD4q-0000000C5xp-1q0o
+	id 1xgD4d-0000000C5jy-2HFJ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:31:55 +0000
+	Wed, 23 Dec 2026 03:31:36 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=rfiSmfA3gqX0yhFet+UfohjQaSpKLNiomhiChnQc48o=;
-	b=jmfovD6Eq96I/c61ZVzATtvTnWyQLS1DCyE4QHAOB4/Gj2URjgof/HTv/M24Inv4U+qY1/loB
-	PDW00tccD76S2TFnRHc2uccwBVww3+UvMBMnffEoTZ2Vm8dWoiQW8PFz+SGFhhMdBqcUwJLw8gn
-	ugUki6Kai1I8pDju2hntsSk=
-Received: from mail.maildlp.com (unknown [172.19.162.144])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jvHYV5VSZzpTJb;
-	Wed, 23 Dec 2026 11:29:50 +0800 (CST)
+	bh=V72Dm8jcbeXlYLcYytWKGh2WHRg5L0jjyR6+1s68arY=;
+	b=sDee1vwywdwr761XvhwpFvUHYGe6QQkoYMemFnlU+5htqs1UW+i6TvZVFFsKqzchipfWzSrBU
+	5+LTGqWXpU7SQvY8JyVlgLropKTT7iS6yroo3BOrqVQOxXDo4mte115Pn2+MAVDqt+y3X2n9Hrb
+	VDvRCpZKL0pknaOhpDmNT0Y=
+Received: from mail.maildlp.com (unknown [172.19.162.140])
+	by canpmsgout05.his.huawei.com (SkyGuard) with ESMTPS id 4jvHYb6p6Sz12LDM;
+	Wed, 23 Dec 2026 11:29:55 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 8B69140538;
-	Wed, 23 Dec 2026 11:31:42 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 8CAC5202E6;
+	Wed, 23 Dec 2026 11:31:29 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:31:40 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:31:27 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -57,9 +57,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 45/86] KVM: arm64: pvm: Encode shadow permissions in stage-1 descriptors
-Date: Wed, 23 Dec 2026 11:28:53 +0800
-Message-ID: <20261223032939.2588-46-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 39/86] KVM: arm64: pvm: Handle WFx traps and virtual timer wakeups
+Date: Wed, 23 Dec 2026 11:28:47 +0800
+Message-ID: <20261223032939.2588-40-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193153_343405_B97D6C59 
-X-CRM114-Status: GOOD (  19.44  )
+X-CRM114-CacheID: sfid-20261222_193131_944767_C6762CD3 
+X-CRM114-Status: GOOD (  23.67  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,208 +91,236 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A guest kernel page can be executable at EL1 with UXN set. Copying UXN
-to the shadow leaf would prevent the kernel from executing that page,
-as both guest modes run at physical EL0. PXN controls execution at EL1
-(Arm ARM, R_RBDFT and R_LWPVL).
+From: Tong Lu <lutong14@huawei.com>
 
-Encode the union of guest EL0 and EL1 permissions in the shadow leaf.
-Leave UXN clear if either mode can execute the page and test UXN when
-checking for executable mappings.
+Before forwarding a WFI trap from guest EL0 to guest EL1, check for a
+wakeup condition (DDI0487M.c J1.4.3.458). Complete WFI if HCR_EL2.VSE
+is set or the software VGIC can signal an IRQ. PSTATE masks can prevent
+exception delivery without preventing the wakeup (Arm ARM, R_NLVGY).
 
-The CPU walks the shadow tables at stage 1. Use stage-1 encodings for
-data access, memory type and the access flag. When relaxing
-permissions, preserve existing write access.
+Otherwise, forward trapped EL0 WFI and WFE instructions to guest EL1
+at the faulting PC when requested by SCTLR_EL1 (DDI0487M.c J1.2.2.50).
+Handle other waits in KVM. Inject UNDEF for trapped WFIT and WFET as
+the guest lacks FEAT_WFxT.
 
+Putting a vCPU cancels its running timer. If the vCPU blocks in WFI,
+arm a background hrtimer to wake it at the virtual timer deadline.
+Cancel it on load, reset and teardown.
+
+Once the timer has asserted its IRQ line, leave wakeups to the VGIC.
+If the VGIC masks the IRQ, rearming the background timer at an expired
+deadline would wake the vCPU repeatedly without making it runnable.
+
+Signed-off-by: Tong Lu <lutong14@huawei.com>
+Co-developed-by: Haibin Wang <wanghaibin.wang@huawei.com>
+Signed-off-by: Haibin Wang <wanghaibin.wang@huawei.com>
+Co-developed-by: Kunkun Jiang <jiangkunkun@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_pgtable.h |  10 ++-
- arch/arm64/kvm/hyp/pgtable.c         | 105 ++++++++++++++++++++++++---
- 2 files changed, 103 insertions(+), 12 deletions(-)
+ arch/arm64/kvm/arch_timer.c   |  3 ++
+ arch/arm64/kvm/handle_exit.c  | 17 +++++++++
+ arch/arm64/kvm/pvm/rv_timer.c | 68 +++++++++++++++++++++++++++++++++++
+ arch/arm64/kvm/pvm/rv_timer.h |  4 +++
+ 4 files changed, 92 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
-index 1c9c57cd6ae4..d2ab7ee914a6 100644
---- a/arch/arm64/include/asm/kvm_pgtable.h
-+++ b/arch/arm64/include/asm/kvm_pgtable.h
-@@ -83,6 +83,11 @@ typedef u64 kvm_pte_t;
- #define KVM_PTE_LEAF_ATTR_LO_S1_SH	GENMASK(9, 8)
- #define KVM_PTE_LEAF_ATTR_LO_S1_SH_IS	3
- #define KVM_PTE_LEAF_ATTR_LO_S1_AF	BIT(10)
-+#define KVM_PTE_LEAF_ATTR_LO_S1_NG	BIT(11)
-+#define KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RW	1
-+#define KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RO	3
-+#define KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_NONE	2
-+#define KVM_PTE_LEAF_ATTR_LO_S1_AP2	BIT(7)
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index 8fa9a12cecf1..855b3307e78d 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -411,6 +411,9 @@ static bool kvm_timer_pending(struct arch_timer_context *timer_ctx)
  
- #define KVM_PTE_LEAF_ATTR_LO_S2_MEMATTR	GENMASK(5, 2)
- #define KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R	BIT(6)
-@@ -294,6 +299,9 @@ enum kvm_pgtable_prot {
- 	KVM_PGTABLE_PROT_SW3			= BIT(58),
- };
- 
-+/* Access flag for PVM stage-1 shadow leaves. */
-+#define KVM_PGTABLE_PROT_AF	BIT(8)
+ int kvm_cpu_has_pending_timer(struct kvm_vcpu *vcpu)
+ {
++	if (is_pvm_mode())
++		return 0;
 +
- #define KVM_PGTABLE_PROT_RW	(KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W)
- #define KVM_PGTABLE_PROT_RWX	(KVM_PGTABLE_PROT_RW | KVM_PGTABLE_PROT_X)
- 
-@@ -793,7 +801,7 @@ bool kvm_pgtable_stage2_test_clear_young(struct kvm_pgtable *pgt, u64 addr,
-  * relax the permissions in that entry according to the read, write and
-  * execute permissions specified by @prot. No permissions are removed, and
-  * TLB invalidation is performed after updating the entry. Software bits cannot
-- * be set or cleared using kvm_pgtable_stage2_relax_perms().
-+ * be changed.
-  *
-  * Return: 0 on success, negative error code on failure.
-  */
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 642735ad00c0..70a4cea5b9ad 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -11,8 +11,10 @@
- #include <linux/kvm_host.h>
- #include <asm/kvm_pgtable.h>
- #include <asm/kvm_pvm.h>
-+#include <asm/memory.h>
- #include <asm/stage2_pgtable.h>
- 
-+
- struct kvm_pgtable_walk_data {
- 	struct kvm_pgtable_walker	*walker;
- 
-@@ -747,6 +749,65 @@ static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot p
- 	return 0;
+ 	return vcpu_has_wfit_active(vcpu) && wfit_delay_ns(vcpu) == 0;
  }
  
-+static int pvm_s1_set_prot_attr(enum kvm_pgtable_prot prot,
-+				kvm_pte_t *ptep)
-+{
-+	bool device = prot & KVM_PGTABLE_PROT_DEVICE;
-+	bool write = prot & KVM_PGTABLE_PROT_W;
-+	bool read = prot & KVM_PGTABLE_PROT_R;
-+	u32 mtype;
-+	u32 ap;
-+	kvm_pte_t attr;
-+
-+	if (prot & KVM_PGTABLE_PROT_NORMAL_NC)
-+		mtype = MT_NORMAL_NC;
-+	else if (device)
-+		mtype = MT_DEVICE_nGnRnE;
-+	else
-+		mtype = MT_NORMAL;
-+
-+	if (device && (prot & KVM_PGTABLE_PROT_X))
-+		return -EINVAL;
-+
-+	if (write && !read)
-+		return -EINVAL;
-+
-+	/*
-+	 * The caller supplies the union of the virtual EL0/EL1 permissions.
-+	 * Project data access onto physical EL0, retaining no-data-access
-+	 * leaves for execute-only mappings. E0PD1 isolates the kernel window.
-+	 */
-+	if (!read)
-+		ap = KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_NONE;
-+	else
-+		ap = write ? KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RW :
-+			     KVM_PTE_LEAF_ATTR_LO_S1_AP_EL0_RO;
-+
-+	attr = FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_ATTRIDX, mtype);
-+	attr |= FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_AP, ap);
-+	attr |= FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_SH,
-+			   KVM_PTE_LEAF_ATTR_LO_S1_SH_IS);
-+	/*
-+	 * A leaf executable by either guest privilege stays executable
-+	 * at EL0: the virtual EL1 consumes the UXN bit too.
-+	 */
-+	if (!(prot & KVM_PGTABLE_PROT_X)) {
-+		attr |= KVM_PTE_LEAF_ATTR_HI_S1_PXN;
-+		attr |= KVM_PTE_LEAF_ATTR_HI_S1_UXN;
-+	}
-+	if (prot & KVM_PGTABLE_PROT_AF)
-+		attr |= KVM_PTE_LEAF_ATTR_LO_S1_AF;
-+	attr |= prot & KVM_PTE_LEAF_ATTR_HI_SW;
-+
-+	*ptep = attr;
-+	return 0;
-+}
-+
-+/*
-+ * PVM installs only 4 KiB leaves and does not reach the block-split
-+ * path that uses this decoder and creates unlinked child tables.
-+ * Both helpers therefore handle stage-2 attributes only.
-+ */
- enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
- {
- 	enum kvm_pgtable_prot prot = pte & KVM_PTE_LEAF_ATTR_HI_SW;
-@@ -928,7 +989,11 @@ static bool stage2_pte_cacheable(struct kvm_pgtable *pgt, kvm_pte_t pte)
+diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
+index 6a61a76e73fd..14088eacd68d 100644
+--- a/arch/arm64/kvm/handle_exit.c
++++ b/arch/arm64/kvm/handle_exit.c
+@@ -156,6 +156,11 @@ static int kvm_handle_wfx(struct kvm_vcpu *vcpu)
+ 	}
  
- static bool stage2_pte_executable(kvm_pte_t pte)
- {
--	enum kvm_pgtable_prot prot = kvm_pgtable_stage2_pte_prot(pte);
-+	enum kvm_pgtable_prot prot;
+ 	if (esr & ESR_ELx_WFx_ISS_WFxT) {
++		if (is_pvm_mode()) {
++			kvm_inject_undefined(vcpu);
++			return 1;
++		}
 +
-+	if (is_pvm_mode())
-+		return !(pte & KVM_PTE_LEAF_ATTR_HI_S1_UXN);
-+	prot = kvm_pgtable_stage2_pte_prot(pte);
+ 		if (esr & ESR_ELx_WFx_ISS_RV) {
+ 			u64 val, now;
  
- 	return prot & (KVM_PGTABLE_PROT_UX | KVM_PGTABLE_PROT_PX);
- }
-@@ -1119,7 +1184,10 @@ int kvm_pgtable_stage2_map(struct kvm_pgtable *pgt, u64 addr, u64 size,
- 	if (WARN_ON((pgt->flags & KVM_PGTABLE_S2_IDMAP) && (addr != phys)))
- 		return -EINVAL;
- 
--	ret = stage2_set_prot_attr(pgt, prot, &map_data.attr);
-+	if (is_pvm_mode())
-+		ret = pvm_s1_set_prot_attr(prot, &map_data.attr);
-+	else
-+		ret = stage2_set_prot_attr(pgt, prot, &map_data.attr);
- 	if (ret)
- 		return ret;
- 
-@@ -1370,19 +1438,34 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
- 	if (prot & KVM_PTE_LEAF_ATTR_HI_SW)
- 		return -EINVAL;
- 
--	if (prot & KVM_PGTABLE_PROT_R)
--		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
--
--	if (prot & KVM_PGTABLE_PROT_W)
--		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
-+	if (is_pvm_mode()) {
-+		kvm_pte_t attr;
- 
--	if (prot & KVM_PGTABLE_PROT_X) {
--		ret = stage2_set_xn_attr(prot, &xn);
-+		ret = pvm_s1_set_prot_attr(prot, &attr);
- 		if (ret)
- 			return ret;
-+		/* Grants must not revoke an existing write permission. */
-+		if (prot & KVM_PGTABLE_PROT_R)
-+			set |= FIELD_PREP(KVM_PTE_LEAF_ATTR_LO_S1_AP, 1);
-+		if (prot & KVM_PGTABLE_PROT_W)
-+			clr |= KVM_PTE_LEAF_ATTR_LO_S1_AP2;
-+		clr |= ~attr & (KVM_PTE_LEAF_ATTR_HI_S1_UXN |
-+				KVM_PTE_LEAF_ATTR_HI_S1_PXN);
-+	} else {
-+		if (prot & KVM_PGTABLE_PROT_R)
-+			set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+@@ -173,6 +178,18 @@ static int kvm_handle_wfx(struct kvm_vcpu *vcpu)
+ 			/* Treat WFxT as WFx if RN is invalid */
+ 			esr &= ~ESR_ELx_WFx_ISS_WFxT;
+ 		}
++	} else if (pvm_vcpu_in_user_ctxt(vcpu)) {
++		u64 mask = is_wfe ? SCTLR_EL1_nTWE : SCTLR_EL1_nTWI;
 +
-+		if (prot & KVM_PGTABLE_PROT_W)
-+			set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
- 
--		set |= xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
--		clr |= ~xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
-+		if (prot & KVM_PGTABLE_PROT_X) {
-+			ret = stage2_set_xn_attr(prot, &xn);
-+			if (ret)
-+				return ret;
++		if (!(vcpu_read_sys_reg(vcpu, SCTLR_EL1) & mask)) {
++			/* WFI checks for a wakeup before trapping to EL1. */
++			if (!is_wfe && ((*vcpu_hcr(vcpu) & HCR_EL2_VSE) ||
++					kvm_vgic_vcpu_pending_irq(vcpu)))
++				goto out;
 +
-+			set |= xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
-+			clr |= ~xn & KVM_PTE_LEAF_ATTR_HI_S2_XN;
++			kvm_inject_sync(vcpu, esr);
++			return 1;
 +		}
  	}
  
- 	ret = stage2_update_leaf_attrs(pgt, addr, 1, set, clr, NULL, &level, flags);
+ 	if (esr & ESR_ELx_WFx_ISS_WFE) {
+diff --git a/arch/arm64/kvm/pvm/rv_timer.c b/arch/arm64/kvm/pvm/rv_timer.c
+index 8a29e523f8f8..5fe4fa27bcc0 100644
+--- a/arch/arm64/kvm/pvm/rv_timer.c
++++ b/arch/arm64/kvm/pvm/rv_timer.c
+@@ -29,6 +29,7 @@ static void kvm_rv_timer_update_irq(struct kvm_vcpu *vcpu, bool new_level,
+ 				    struct rv_timer_context *timer_ctx);
+ static bool kvm_rv_timer_should_fire(struct rv_timer_context *timer_ctx);
+ static void rv_timer_emulate(struct rv_timer_context *ctx);
++static bool kvm_rv_timer_irq_can_fire(struct rv_timer_context *timer_ctx);
+ 
+ static struct timecounter *timecounter;
+ 
+@@ -140,6 +141,13 @@ static enum hrtimer_restart kvm_hrtimer_expire(struct hrtimer *hrt)
+ 	return HRTIMER_NORESTART;
+ }
+ 
++static void kvm_rv_timer_unblocking(struct kvm_vcpu *vcpu)
++{
++	struct rv_timer_cpu *timer = vcpu_rv_timer(vcpu);
++
++	soft_timer_cancel(&timer->bg_timer);
++}
++
+ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
+ {
+ 	struct rv_timer_cpu *timer = vcpu_rv_timer(vcpu);
+@@ -148,6 +156,8 @@ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
+ 	if (unlikely(!timer->enabled))
+ 		return;
+ 
++	kvm_rv_timer_unblocking(vcpu);
++
+ 	/*
+ 	 * Update the timer output so that it is likely to match the
+ 	 * state we're about to restore. If the timer expires between
+@@ -161,6 +171,47 @@ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu)
+ 	rv_timer_emulate(ctx);
+ }
+ 
++static enum hrtimer_restart kvm_bg_timer_expire(struct hrtimer *hrt)
++{
++	struct rv_timer_cpu *timer;
++	struct kvm_vcpu *vcpu;
++	u64 ns;
++
++	timer = container_of(hrt, struct rv_timer_cpu, bg_timer);
++	vcpu = timer->vtimer.vcpu;
++
++	/*
++	 * Check that the timer has really expired from the guest's
++	 * PoV (NTP on the host may have forced it to expire
++	 * early). If we should have slept longer, restart it.
++	 */
++	ns = kvm_rv_timer_compute_delta(&timer->vtimer);
++	if (unlikely(ns)) {
++		hrtimer_forward_now(hrt, ns_to_ktime(ns));
++		return HRTIMER_RESTART;
++	}
++
++	kvm_vcpu_wake_up(vcpu);
++	return HRTIMER_NORESTART;
++}
++
++/*
++ * Schedule the background timer before calling kvm_vcpu_halt, so that this
++ * thread is removed from its waitqueue and made runnable when there's a timer
++ * interrupt to handle.
++ */
++static void kvm_rv_timer_blocking(struct kvm_vcpu *vcpu)
++{
++	struct rv_timer_cpu *timer = vcpu_rv_timer(vcpu);
++	struct rv_timer_context *ctx = vcpu_rv_vtimer(vcpu);
++
++	/* An asserted IRQ already has a pending state in the VGIC. */
++	if (ctx->irq.level || !kvm_rv_timer_irq_can_fire(ctx))
++		return;
++
++	soft_timer_start(&timer->bg_timer, kvm_rv_timer_compute_delta(ctx));
++}
++
+ void kvm_rv_timer_vcpu_put(struct kvm_vcpu *vcpu)
+ {
+ 	struct rv_timer_cpu *timer = vcpu_rv_timer(vcpu);
+@@ -169,7 +220,19 @@ void kvm_rv_timer_vcpu_put(struct kvm_vcpu *vcpu)
+ 	if (unlikely(!timer->enabled))
+ 		return;
+ 
++	/*
++	 * Cancel soft timer emulation, because the only case where we
++	 * need it after a vcpu_put is in the context of a sleeping VCPU, and
++	 * in that case we already factor in the deadline for the virtual
++	 * timer when scheduling the bg_timer.
++	 *
++	 * In any case, we re-schedule the hrtimer for the virtual timer when
++	 * coming back to the VCPU thread in kvm_timer_vcpu_load().
++	 */
+ 	soft_timer_cancel(&ctx->hrtimer);
++
++	if (kvm_vcpu_is_blocking(vcpu))
++		kvm_rv_timer_blocking(vcpu);
+ }
+ 
+ static inline bool userspace_irqchip(struct kvm *kvm)
+@@ -354,6 +417,7 @@ int kvm_rv_timer_vcpu_reset(struct kvm_vcpu *vcpu)
+ 	struct rv_timer_cpu *timer = vcpu_rv_timer(vcpu);
+ 	struct rv_timer_context *ctx = vcpu_rv_vtimer(vcpu);
+ 
++	soft_timer_cancel(&timer->bg_timer);
+ 	soft_timer_cancel(&ctx->hrtimer);
+ 
+ 	/*
+@@ -397,6 +461,7 @@ void kvm_rv_timer_vcpu_terminate(struct kvm_vcpu *vcpu)
+ {
+ 	struct rv_timer_cpu *timer = vcpu_rv_timer(vcpu);
+ 
++	soft_timer_cancel(&timer->bg_timer);
+ 	soft_timer_cancel(&vcpu_rv_vtimer(vcpu)->hrtimer);
+ 	kfree(timer);
+ 	vcpu->arch.rv_timer_cpu = NULL;
+@@ -425,6 +490,9 @@ int kvm_rv_timer_vcpu_init(struct kvm_vcpu *vcpu)
+ 
+ 	rv_timer_context_init(vcpu);
+ 
++	hrtimer_setup(&timer->bg_timer, kvm_bg_timer_expire, CLOCK_MONOTONIC,
++		      HRTIMER_MODE_ABS_HARD);
++
+ 	return 0;
+ }
+ 
+diff --git a/arch/arm64/kvm/pvm/rv_timer.h b/arch/arm64/kvm/pvm/rv_timer.h
+index 17dc9f45bb36..2f51a04864d1 100644
+--- a/arch/arm64/kvm/pvm/rv_timer.h
++++ b/arch/arm64/kvm/pvm/rv_timer.h
+@@ -43,6 +43,9 @@ struct rv_timer_context {
+ struct rv_timer_cpu {
+ 	struct rv_timer_context vtimer;
+ 
++	/* Background timer used when the guest is not running */
++	struct hrtimer			bg_timer;
++
+ 	/* Is the timer enabled */
+ 	bool			enabled;
+ };
+@@ -66,6 +69,7 @@ void kvm_rv_timer_write_sysreg(struct kvm_vcpu *vcpu,
+ void kvm_rv_timer_vcpu_load(struct kvm_vcpu *vcpu);
+ void kvm_rv_timer_vcpu_put(struct kvm_vcpu *vcpu);
+ 
++
+ /* Needed for tracing */
+ u32 rv_timer_get_ctl(struct rv_timer_context *ctxt);
+ u64 rv_timer_get_cval(struct rv_timer_context *ctxt);
 
