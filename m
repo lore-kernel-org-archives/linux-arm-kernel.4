@@ -2,84 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9ABA606A333
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 08:54:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D820606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 08:54:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N2nycaYJ;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=aa23I6+z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nRsXa2TX;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=b22G2sUZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=aVCDzZfdubTMrazAULn99l2QPoEGNsN+rlwQ8/4NI0o=; b=N2nycaYJuTPNa2
-	2au6oW40j46C2Twb2WSe+E4fDeMiizxwVYvg9yS/UZ3QNT1+2GCokrKU2+Rpy8OqMlVKIkrLqGwa0
-	AejPInrxMAUYrR8z4JCoi4xReiy+Uv6oEcWIrBRScw6bw0dpxJzR5Dm1X/+zt15Rb8TYg5GzCKlFA
-	j/Wa/hpyoTfpbc1bT7pGLGseI81HL1yciCouZxbbi98O1Gu8GJM8bTfKa32qQWwuT4D9QASaTGVYs
-	K0GV5oljo/K46Bi4M/J4+uQPDWOO8+e76NuAqgZaLGdT34uSM0L98tiBkZCBJ4RqsSSOxlONhXS8N
-	eCouXr1nn3K1+Z/a0mhQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=8zZs9ulYTKXjR20P6MXWpxYTtBUZGSYGEWl2EKAgJQ4=; b=nRsXa2TXwO2B6fQtNeWPUn3b3V
+	8DOedEr0GzEo9zq7IO43r3CxBp3I/EN3v+NGTtUCK5V8ktRh48rCF/H2k66hgtTQryAnRsO2NVtSk
+	INTV5SrzhtwGWjbT6l7mQdFLZjdtc951qqr+pXSUbHdZmu5fVh0EAdOSvEXtnWUfP9H//oA6/faYP
+	I5NjoPZxJjoKYjdhNUTcVF2A6uMUmYGOUG+p7YRLPqAQwhJkk0Xu+GY4LP3OlMZhKklotxU0/mshV
+	EgHcUyDoNmZMh/aqJmCAuNMouzulN4HHW9Wd8rO786G3rLcIlQiBmRzjL4Tu14ASSfHgwosob4b2S
+	HcGbo7GQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgI7A-0000000Cqnx-2UDm;
-	Wed, 23 Dec 2026 08:54:28 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xgI7S-0000000Cqvp-3Z6W;
+	Wed, 23 Dec 2026 08:54:46 +0000
+Received: from m16.mail.163.com ([220.197.31.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgI6q-0000000Cqj7-1AHN
+	id 1xgI7N-0000000Cqs6-0r9U
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 08:54:10 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id B9DD61A1AD7;
-	Wed, 23 Dec 2026 08:54:06 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8F15E6088F;
-	Wed, 23 Dec 2026 08:54:06 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id F10CE103C1306;
-	Wed, 23 Dec 2026 09:53:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798016044; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=aVCDzZfdubTMrazAULn99l2QPoEGNsN+rlwQ8/4NI0o=;
-	b=aa23I6+zH/+my6mGhsmtGjJ0gNeCV0ytX1xUtm+UsKbS0L7WpkwFztnTIOEF/TyEN0Q1xH
-	aa24jlz4LgVXr+W/OiFuSl1ThSI775v152ogOAFkfRvVn8eqCNcxY5fIY9JKqPmZLVaQU6
-	ShESU2+9Ph6trb0s08XPI/w0CPG+azpP0So0FE5KFsDhZJWe2j4r/zBMZkKmdUkzrtswIf
-	Aw+OQpVG5/hlQADJ4v94BQHZ7TGJpVUrxdyqkcFEJZZ/a8jMWr3okXOMnvYiqpgReHBJhe
-	Khd9e5SAUnV0owIVW3XP0GUDBk20KPVlWSRctymAsYIaqqtMALh/6h9vRpEAAg==
+	Wed, 23 Dec 2026 08:54:42 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8z
+	Zs9ulYTKXjR20P6MXWpxYTtBUZGSYGEWl2EKAgJQ4=; b=b22G2sUZtb1BRi8YVP
+	SkIfhDdBsU91pigM02XEIIVD14gsCdlr92cpPDt8YWSVl98/NhoGFO9fU/c9Cao1
+	VnmAmPJc210kWDi0N68bQZV3sgQ0EM3RljHKb9sRrU85Bw/Rjjx6BYns2GpuzmbY
+	VL/eFoFhfTPAfN5cjDs1EXyqI=
+Received: from WIN-TOG0NDEIICD.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3H+U9jCtrvRGQRw--.51610S2;
+	Wed, 23 Dec 2026 16:54:21 +0800 (CST)
+From: Shirong Zhao <shxzhaosr@163.com>
+To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Bjorn Helgaas <bhelgaas@google.com>
+Cc: Michal Simek <michal.simek@amd.com>,
+	linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	Shirong Zhao <shxzhaosr@163.com>
+Subject: [PATCH] PCI: xilinx-dma-pl: free MSI bitmap on IRQ domain teardown
+Date: Wed, 23 Dec 2026 16:54:21 +0800
+Message-ID: <20261223085421.18-1-shxzhaosr@163.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v2 4/4] ARM: dts: imx6ull-colibri-emmc: Add Toradex
- Capacitive Touch Display 10" LVDS
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Francesco Dolcini <francesco@dolcini.it>
-Cc: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- Francesco Dolcini <francesco.dolcini@toradex.com>, 
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261005095006.20290-5-francesco@dolcini.it>
-References: <20261005095006.20290-1-francesco@dolcini.it>
- <20261005095006.20290-5-francesco@dolcini.it>
-Date: Wed, 23 Dec 2026 09:53:25 +0100
-Message-Id: <179801600546.362218.14065403140750118829.b4-review@b4>
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: _____wD3H+U9jCtrvRGQRw--.51610S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWrZryfJF17Gw17GF15Kr13twb_yoW8JF13pF
+	4DJw1xWrZ5JFW5ur47Ga109a45Wa9Iyr9Fy39I9wnxA3ZxA34DWa4UWFyF9r4UuF48JF1f
+	CFnxtF1rGFy7JFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRFks3UUUUU=
+X-CM-SenderInfo: hvk06xhdrv2qqrwthudrp/xtbC7h7XFmsrjD7P4gAA3u
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_005408_934481_F1EC20AA 
-X-CRM114-Status: UNSURE (   9.47  )
+X-CRM114-CacheID: sfid-20261223_005441_590142_6D9086C7 
+X-CRM114-Status: UNSURE (   7.73  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -92,32 +76,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham autolearn_force=no
 	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 05 Oct 2026 11:50:04 +0200, Francesco Dolcini <francesco@dolcini.it> wrote:
-> Add a device tree overlay for the Toradex Capacitive Touch Display 10.1"
-> LVDS connected through the DPI to LVDS transmitter on the Iris v2 carrier
-> board. The panel is a LogicTechno LT170410-2WHC 10.1" WXGA IPS LCD and
-> the touch input is provided by an Atmel MaxTouch capacitive touch
-> controller.
-> 
-> The LVDS transmitter, panel, backlight and LCDIF description is shared
-> with the Colibri iMX7 overlay, only the LVDS transmitter control GPIOs
-> and the Atmel MaxTouch controller wiring are SoC specific.
-> 
-> [...]
+xilinx_pl_dma_pcie_init_msi_irq_domain() allocates msi->bitmap, but
+xilinx_pl_dma_pcie_free_irq_domains() never frees it.  The teardown
+helper is called on the probe error path after IRQ domain initialization
+has succeeded (for example when pci_host_probe() fails), leaking the
+bitmap.
 
-Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
+Free msi->bitmap in the shared IRQ-domain teardown helper and clear the
+pointer so repeated teardown remains safe.
 
+Fixes: 8d786149d78c ("PCI: xilinx-xdma: Add Xilinx XDMA Root Port driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Shirong Zhao <shxzhaosr@163.com>
+---
+ drivers/pci/controller/pcie-xilinx-dma-pl.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/pci/controller/pcie-xilinx-dma-pl.c b/drivers/pci/controller/pcie-xilinx-dma-pl.c
+index e18eeec..d33ddb6 100644
+--- a/drivers/pci/controller/pcie-xilinx-dma-pl.c
++++ b/drivers/pci/controller/pcie-xilinx-dma-pl.c
+@@ -458,6 +458,9 @@ static void xilinx_pl_dma_pcie_free_irq_domains(struct pl_dma_pcie *port)
+ 		irq_domain_remove(msi->dev_domain);
+ 		msi->dev_domain = NULL;
+ 	}
++
++	kfree(msi->bitmap);
++	msi->bitmap = NULL;
+ }
+ 
+ static int xilinx_pl_dma_pcie_init_msi_irq_domain(struct pl_dma_pcie *port)
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.53.0
 
 
