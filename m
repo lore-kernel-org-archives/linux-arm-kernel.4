@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07CFD606A33B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F703606A33C
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 07:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gsc9T8XZ;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=r9cprQfB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2BQ7FIkQ;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oD9JCOoT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=mqKOXwcYcf/ctw0I6DgghDoGFHbVP3yvMNnrTlSvSDk=; b=gsc9T8XZmU5fEd
-	oKhUXm4F/gu8Yn3FhhpN+GU+syi8vuXC7+byPF98CMiK/0QgCkQBNIE+NDzdaIFnePUXYLeEH+OaK
-	HzPRIY4K0s6NuBlFufL5q/c74M0fFJ6ewkaLbsEun+uJ9ZYC3iK6k1ETNtx9ERheWhQie3rz5HCwJ
-	v84hIQsDXUmO4PCx9uD5f4e4Rdnta1yyLUqpMB9GDDsfR+Bk7XUWwJ6rHWGVtYTD2Jj1znYh9891O
-	7b6gl+t9gfo5myzJcvOcaJrEKiro+Ykdz+Z3KgoxwPr+sdtDnhzlxovwHt3/BCJAqyVWWfMvl+Ddv
-	q5v4o42n/ANOChS2boAg==;
+	List-Owner; bh=SU2w2Jgbq9TQzZthqTi4kBTHCeh1isOC58ugFkM+wkE=; b=2BQ7FIkQ+Tys8+
+	mlkU1g/VlC2KE4uEmy2ZXMxnm2vpx+ImMau/q6WsKN+VEZuRX0+LQEhbOmTc6ZhKw/f+IZsdipjJd
+	LFyLCk3Jw+OXWdd9q4U8Vsrl7YwY7YfNixFaWqxypjFLkp56EN9PQlm43faiuQQZb0snA1zgOAoki
+	Gn9lj61oGKLv3KtOGnXq+fPUxyTvCbDh0A36K9t9965dgrJ4UTZXNfZFnDHemH3lC52DpbMnE8ni4
+	or3pzc+nXKBHUWZQGu7SKi50X3wpC0xqq3rPHyJBfwjM4FPImhPEQGOkitLpozpIBheTK04tidltA
+	BrTVnzQdED9cKvH93jgw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgH1v-0000000Cj19-1szf;
+	id 1xgH1v-0000000Cj0y-18hX;
 	Wed, 23 Dec 2026 07:44:59 +0000
-Received: from out30-119.freemail.mail.aliyun.com ([115.124.30.119])
+Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgH0x-0000000Cilf-2xK6
+	id 1xgH14-0000000Cimr-1Nam
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 07:44:29 +0000
+	Wed, 23 Dec 2026 07:44:28 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798011836; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=mqKOXwcYcf/ctw0I6DgghDoGFHbVP3yvMNnrTlSvSDk=;
-	b=r9cprQfB0hs8H5FKzpRdT5VHdMTwYPx12Rz8m8c2+LV+cITfHBtH2x7ro6WNO+YcKK4Ru/8/E7G1m35ElO6H1yS4NcvA7LGFv+z997FF0XC2EZb5gLiav2k7Yw9PXx31J+E2vXe9d+cJx5zym+RpGnP88M8KBNtnfwpeU0nt40I=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R601e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068066194;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0jA_1798011832;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0jA_1798011832 cluster:ay36)
+	t=1798011844; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=SU2w2Jgbq9TQzZthqTi4kBTHCeh1isOC58ugFkM+wkE=;
+	b=oD9JCOoTZdJ7TfODdChKKSzOLFSn16wnSpbqCkcuXlRShxoXX88d4koFTGFdY+f2MtBVykjUBRrml2gjGrx2leXqhpTxrOKUhWYdN/6HBIb87hORRAt3nm/VOo2mWVwR8nwbodjVkZ3ua3VkrW8t78sr7i3h+uxtnmanihp6smU=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0mq_1798011841;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0mq_1798011841 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:43:53 +0800
+          Wed, 23 Dec 2026 15:44:02 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -75,9 +75,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 2/9] PCI: Retain slot and bus references during resets
-Date: Wed, 23 Dec 2026 15:43:28 +0800
-Message-ID: <20261223074336.1022834-3-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 6/9] PCI: Serialize public bridge resets with rescan/remove
+Date: Wed, 23 Dec 2026 15:43:32 +0800
+Message-ID: <20261223074336.1022834-7-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
@@ -85,8 +85,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_234409_580267_6F31DE6E 
-X-CRM114-Status: GOOD (  17.04  )
+X-CRM114-CacheID: sfid-20261222_234409_607390_C1947F79 
+X-CRM114-Status: GOOD (  11.09  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,279 +107,67 @@ X-Spam-Status: No, score=-27.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Slot and subordinate bus objects can be destroyed while reset probing or
-execution is outside the topology locks. Hold slot kobjects across the
-probe/reset calls, snapshot bridge slot lists, and retain the subordinate
-bus through slot and bus fallback paths.
+A bridge's subordinate pointer and bus slots are protected by the
+rescan/remove topology lock. Require that lock in pci_reset_bridge()
+and acquire it in the public error-reset and try-reset wrappers.
 
-When restoring a bus with multiple slots, use a single whole-bus reset
-instead of partially resetting individual slots. This keeps the recovery
-scope uniform while the referenced snapshots cover probe and fallback.
-
-Add device-based probing helpers so VFIO and the public reset entry can
-use the same referenced slot rather than reading dev->slot twice.
+Host-common and PowerNV normal-event paths use the locked entry point
+added earlier, while AER and sysfs retain the public wrappers.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/pci/pci.c   | 167 +++++++++++++++++++++++++++++++++++++++-----
- drivers/pci/pci.h   |   1 +
- include/linux/pci.h |   3 +
- 3 files changed, 152 insertions(+), 19 deletions(-)
+ drivers/pci/pci.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
 diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index 7c6f2aba8144..4771a863a550 100644
+index ce385c9b0478..a1119444239d 100644
 --- a/drivers/pci/pci.c
 +++ b/drivers/pci/pci.c
-@@ -5643,11 +5643,68 @@ static int pci_slot_reset(struct pci_slot *slot, bool probe)
-  */
- int pci_probe_reset_slot(struct pci_slot *slot)
- {
--	return pci_slot_reset(slot, PCI_RESET_PROBE);
-+	int rc;
-+
-+	mutex_lock(&pci_slot_mutex);
-+	if (slot)
-+		kobject_get(&slot->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	rc = pci_slot_reset(slot, PCI_RESET_PROBE);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
- }
- EXPORT_SYMBOL_GPL(pci_probe_reset_slot);
- 
--/**
-+
-+int pci_probe_reset_dev(struct pci_dev *pdev)
-+{
-+	struct pci_slot *slot;
-+	int rc;
-+
-+	mutex_lock(&pci_slot_mutex);
-+	slot = pdev->slot;
-+	if (slot)
-+		kobject_get(&slot->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	rc = pci_probe_reset_slot(slot);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
-+}
-+EXPORT_SYMBOL_GPL(pci_probe_reset_dev);
-+
-+
-+int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp)
-+{
-+	struct pci_slot *slot;
-+	int rc;
-+
-+	*slotp = NULL;
-+	mutex_lock(&pci_slot_mutex);
-+	slot = pdev->slot;
-+	if (slot)
-+		kobject_get(&slot->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	rc = pci_probe_reset_slot(slot);
-+	if (rc) {
-+		if (slot) {
-+			mutex_lock(&pci_slot_mutex);
-+			kobject_put(&slot->kobj);
-+			mutex_unlock(&pci_slot_mutex);
-+		}
-+		return rc;
-+	}
-+	*slotp = slot;
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(pci_probe_reset_dev_slot);/**
-  * pci_try_reset_slot - Try to reset a PCI slot
-  * @slot: PCI slot to reset
-  *
-@@ -5682,6 +5739,26 @@ static int pci_try_reset_slot(struct pci_slot *slot)
- 	return rc;
- }
- 
-+static int pci_slot_reset_ref(struct pci_slot *slot, bool probe, bool try_reset)
-+{
-+	int rc;
-+
-+	mutex_lock(&pci_slot_mutex);
-+	if (slot)
-+		kobject_get(&slot->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	if (try_reset)
-+		rc = pci_try_reset_slot(slot);
-+	else
-+		rc = pci_slot_reset(slot, probe);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
-+	return rc;
-+}
-+
- static int pci_bus_reset(struct pci_bus *bus, bool probe)
- {
- 	int ret;
-@@ -5743,39 +5820,73 @@ static int pci_try_reset_bus(struct pci_bus *bus)
+@@ -5905,6 +5905,8 @@ static int pci_try_reset_bus(struct pci_bus *bus)
+  * This function will first try to reset the slots on this bus if the method is
+  * available. If slot reset is not available, this will fall back to a
+  * secondary bus reset.
++ *
++ * Context: The caller must hold pci_rescan_remove_lock.
   */
  static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
  {
--	struct pci_bus *bus = bridge->subordinate;
-+	struct pci_bus *bus;
-+	struct pci_slot **slots = NULL;
- 	struct pci_slot *slot;
-+	unsigned int nr_slots = 0, i;
+@@ -5914,6 +5916,7 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+ 	unsigned int nr_slots = 0, i;
  	int ret = 0;
  
-+	bus = pci_bus_get(bridge->subordinate);
++	lockdep_assert_held(&pci_rescan_remove_lock);
+ 	bus = pci_bus_get(bridge->subordinate);
  	if (!bus)
  		return -ENOTTY;
- 
- 	mutex_lock(&pci_slot_mutex);
--	if (list_empty(&bus->slots))
--		goto bus_reset;
--
- 	list_for_each_entry(slot, &bus->slots, list)
--		if (pci_probe_reset_slot(slot))
--			goto bus_reset;
--
-+		nr_slots++;
-+	if (!nr_slots || (restore && nr_slots > 1)) {
-+		mutex_unlock(&pci_slot_mutex);
-+		goto bus_reset;
-+	}
-+	slots = kcalloc(nr_slots, sizeof(*slots), GFP_KERNEL);
-+	if (!slots) {
-+		mutex_unlock(&pci_slot_mutex);
-+		ret = -ENOMEM;
-+		goto out_bus;
-+	}
-+	i = 0;
- 	list_for_each_entry(slot, &bus->slots, list) {
-+		slots[i++] = slot;
-+		kobject_get(&slot->kobj);
-+	}
-+	mutex_unlock(&pci_slot_mutex);
+@@ -5983,7 +5986,12 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
+  */
+ int pci_bus_error_reset(struct pci_dev *bridge)
+ {
+-	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
++	int rc;
 +
-+	for (i = 0; i < nr_slots; i++) {
-+		ret = pci_slot_reset_ref(slots[i], PCI_RESET_PROBE, false);
-+		if (ret)
-+			goto out_fallback;
-+	}
-+	for (i = 0; i < nr_slots; i++) {
- 		if (restore)
--			ret = pci_try_reset_slot(slot);
-+			ret = pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
-+						 true);
- 		else
--			ret = pci_slot_reset(slot, PCI_RESET_DO_RESET);
--
-+			ret = pci_slot_reset_ref(slots[i], PCI_RESET_DO_RESET,
-+						 false);
- 		if (ret)
- 			break;
- 	}
- 
-+	mutex_lock(&pci_slot_mutex);
-+	for (i = 0; i < nr_slots; i++)
-+		kobject_put(&slots[i]->kobj);
- 	mutex_unlock(&pci_slot_mutex);
--	return ret;
--bus_reset:
--	mutex_unlock(&pci_slot_mutex);
-+	kfree(slots);
-+	goto out_bus;
- 
-+out_fallback:
-+	mutex_lock(&pci_slot_mutex);
-+	for (i = 0; i < nr_slots; i++)
-+		kobject_put(&slots[i]->kobj);
-+	mutex_unlock(&pci_slot_mutex);
-+	kfree(slots);
-+bus_reset:
- 	if (restore)
--		return pci_try_reset_bus(bus);
--	return pci_bus_reset(bridge->subordinate, PCI_RESET_DO_RESET);
-+		ret = pci_try_reset_bus(bus);
-+	else
-+		ret = pci_bus_reset(bus, PCI_RESET_DO_RESET);
-+out_bus:
-+	pci_bus_put(bus);
-+	return ret;
- }
- 
- /**
-@@ -5788,6 +5899,12 @@ int pci_bus_error_reset(struct pci_dev *bridge)
++	pci_lock_rescan_remove();
++	rc = pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
++	pci_unlock_rescan_remove();
++	return rc;
  }
  EXPORT_SYMBOL_GPL(pci_bus_error_reset);
  
-+
-+int pci_bus_error_reset_locked(struct pci_dev *bridge)
-+{
-+	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
-+}
-+EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
+@@ -5995,7 +6003,12 @@ int pci_bus_error_reset_locked(struct pci_dev *bridge)
+ EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
  int pci_try_reset_bridge(struct pci_dev *bridge)
  {
- 	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-@@ -5813,8 +5930,20 @@ EXPORT_SYMBOL_GPL(pci_probe_reset_bus);
-  */
- int pci_reset_bus(struct pci_dev *pdev)
- {
--	return (!pci_probe_reset_slot(pdev->slot)) ?
--	    pci_try_reset_slot(pdev->slot) : pci_try_reset_bus(pdev->bus);
-+	struct pci_slot *slot;
+-	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
 +	int rc;
 +
-+	rc = pci_probe_reset_dev_slot(pdev, &slot);
-+	if (!rc)
-+		rc = pci_slot_reset_ref(slot, PCI_RESET_DO_RESET, true);
-+	else
-+		rc = pci_try_reset_bus(pdev->bus);
-+	if (slot) {
-+		mutex_lock(&pci_slot_mutex);
-+		kobject_put(&slot->kobj);
-+		mutex_unlock(&pci_slot_mutex);
-+	}
++	pci_lock_rescan_remove();
++	rc = pci_reset_bridge(bridge, PCI_RESET_RESTORE);
++	pci_unlock_rescan_remove();
 +	return rc;
  }
- EXPORT_SYMBOL_GPL(pci_reset_bus);
  
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 77efa4c5c960..97060012eb7f 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -244,6 +244,7 @@ bool pci_reset_supported(struct pci_dev *dev);
- void pci_init_reset_methods(struct pci_dev *dev);
- int pci_bridge_secondary_bus_reset(struct pci_dev *dev);
- int pci_bus_error_reset(struct pci_dev *dev);
-+int pci_bus_error_reset_locked(struct pci_dev *dev);
- int pci_try_reset_bridge(struct pci_dev *bridge);
- 
- struct pci_cap_saved_data {
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index 4c1b1e557a60..59b399d67a05 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -1491,7 +1491,10 @@ int __pci_reset_function_locked(struct pci_dev *dev);
- int pci_reset_function(struct pci_dev *dev);
- int pci_reset_function_locked(struct pci_dev *dev);
- int pci_try_reset_function(struct pci_dev *dev);
-+extern struct mutex pci_slot_mutex;
- int pci_probe_reset_slot(struct pci_slot *slot);
-+int pci_probe_reset_dev(struct pci_dev *pdev);
-+int pci_probe_reset_dev_slot(struct pci_dev *pdev, struct pci_slot **slotp);
- int pci_probe_reset_bus(struct pci_bus *bus);
- int pci_reset_bus(struct pci_dev *dev);
- void pci_reset_secondary_bus(struct pci_dev *dev);
+ /**
 -- 
 2.47.3
 
