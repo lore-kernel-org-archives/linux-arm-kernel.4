@@ -2,170 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0C76606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2247606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=frczEC07;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OC5N1INy;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S0z2z/cD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kEmxTTTh;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=HfOIxAft
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:From:
+	Subject:Message-ID:References:Mime-Version:In-Reply-To:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=; b=frczEC07X7qA3C6nBOMQwLdOXZ
-	YDh2tXbZj1H7L+JN7EzOoJ63FpOhMQm39VVI6sGb/e10I2UhEMRGX9OeBqk23Fw+O3fAtVsfUFNlb
-	x9kYDWyVmjS0QsBMOwbGuLWA9c5UHakTfqz0/s03YB5GGkYtUUNdon/uYysstzXCvHuyl4vEPyg5E
-	4SoUmSPI4/L81qZErJ+H3d/WtNViCNmxDQC8eDVTKloC3dP8ql10Ouw/qrj9GqD2TmIaD4Km3N8It
-	GTgo2DmDTzVioGwfVWtFb1GgokuvxHAzEOzs8TsaWBY1bcF3t/wLRj++qLMEoeJCx0eX/ce46HkJS
-	NeGqyezg==;
+	bh=GisSgArgLBXu58ZXlj0LUi9CLaPPSg0huw36p6gNGlM=; b=kEmxTTThUsP6lnC2B1hdQNVwMF
+	gntAgtvuxRxQKEhfojkkjbl28fCuM2TyKGtsBfEV3GAy1B/6KHmCqC1nLM8esQjGQic3fxUCq5Ris
+	ZakYf01KcOQGJHAaOE390C2ih3xBigEhhZMU24YkyJLbNwzbQuj0YXRJejAcxO7cXz255vo71bR4m
+	hNBFmvKj9t1gT2uh7a+5FAI9V5V7+aW6X9QOHO0/HEZsncQ2JCgtQ4aTL/aZtUrvdcP/cbFlEfFeZ
+	4lwe4CdWGtfs+Ya/5E82RszqbfwtCqnFbErLJ5LiyxnvfJ4DgglvbfDrBzbsEhlkVIRMONdoVzOAf
+	zKMGd8fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQEw-0000000DwLD-3Y5b;
-	Wed, 23 Dec 2026 17:35:02 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xgQF8-0000000DwQx-2ogY;
+	Wed, 23 Dec 2026 17:35:14 +0000
+Received: from mail-dy1-x1348.google.com ([2607:f8b0:4864:20::1348])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQEs-0000000DwIy-0d5l
+	id 1xgQF2-0000000DwO9-1Pr1
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 17:35:00 +0000
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFprxK3233204
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 17:34:57 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=37m+T6AwKE0uZUkhMqHWAewE
-	TjCCS72D6V7DKiWgKfk=; b=OC5N1INygtu0meQTzzrdkjb76x7EQTXJKRoT7O1Y
-	POlQYe76/Dz7Y3bKisBCo4nVcjssSgmUKXjrwFqsbXWMAwkrbyBeVRU4Ddsk6GyS
-	DERiVzREaprBNOmtngH7X4c4EYPG6GzoelYtd0Gz/EBTiLcpltGACQS9fiQj7UF6
-	F/1OI5Eddw8cwTqz2RLaTcVZkNJI8NgxDLYx8UGeJXM3rlNsXIe2EIPoKnEi71/a
-	ZDGjtr7PvhDQPaIvL01e2sUTGwktGbsG/5aTgFEXCGwUrmiaj41h3tmGoPXMZAe/
-	9eXjU/cdVV3J0FpGtgDrApnyXPXxF+DdjDyPkPgsPw5ggQ==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr9sta11h-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 17:34:57 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-94b075c37beso481332285a.1
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 09:34:56 -0800 (PST)
+	Wed, 23 Dec 2026 17:35:13 +0000
+Received: by mail-dy1-x1348.google.com with SMTP id 5a478bee46e88-389fc8cd3c2so2901687eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 09:35:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798047296; x=1798652096; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
-        b=S0z2z/cDYOx8ZFH0mJA3Z2ViqlFeKJTMQpkR1m/YbBRU/hjqV2OY9t8xpoWd7xdosY
-         SUH+IC/vU1vL/Z2NOazuI0kQsgExfGi+A9FaCAliKR9c4dSV/ugAlFCamXWxgKqzzSzu
-         Loo/PRd7erQwtG6fYKolBdhjxF2r+gpoVoSQskbp88qa9dLirmRlrTtGYe89EWXHTh8Y
-         PK7vsFZsqunPTbJoGNhhJlkOz0vnZyp4OQ1E0XV1eJIkGW1dTT7WsU+oBN9bXZ/W3txx
-         +Uo6hh/0ztZl404PuzkllM8qxHIKSBkpynecglCS5INxFPcB/EB9xsvTbL+mioAtxQBJ
-         Id8w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798047296; x=1798652096;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1798047307; x=1798652107; darn=lists.infradead.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=37m+T6AwKE0uZUkhMqHWAewETjCCS72D6V7DKiWgKfk=;
-        b=Sk5UcEPXCMghC5LM60kK3rvJc45MGFaWc7w6Z67koch/bFG9trzzlOcRoNuDODBl6r
-         shlyYuTv6thenK7LBVi4dZ523yLqMeZHBTllhENW4k5wKfvyYSQdeXFnTj1DhioR0rIL
-         LSoS0k2f4wDfe5r4+EqBYI2DRwU5vwyHb4Gsb/a2ENoI5MiVdp5vxY17jymyMW38/B9O
-         UeBMO3LBUFQkKf3tJwegoYOknP9J9ZeP279xQQXbOvEhi2iGjz/+tb09hLXQNCUq4hPT
-         Wsi2t2mI2+exM8LEFhNsnmoKbia50R9FdWpLkNNwzXrQ5sW/0wpni5jBGQc1oWasFKUz
-         lodQ==
-X-Forwarded-Encrypted: i=1; AL+hErHvpxd45qVjwZfCLTbpbmdaaIPd/GneQlCUJj+SoYEtLpeLg3fcJUR11Gd6S5H93jkQ83dxiqTkGN7IRHMIzyzD@lists.infradead.org
-X-Gm-Message-State: AB4q+uF09eRmTJT3LNahenuNW84JK9q6DmbOOg/9YTSoZk3nNX9v9X1E
-	oITYL7nrAy49286ctfINco1rtq5LcEdN+NTwdJAENuEAIfqXvMa3tP78RwdK72EpRI2R+1VAYv2
-	UNPd5fIGqf2LNI6TOf27S/Nm3FNmMmKvykOdKs2DQYUL/YzofsT/eW7VcFmotx3jGPz98I35BdI
-	b7qg==
-X-Gm-Gg: AZFdTZd9ckqXcCo5DSgNnw1MuoF9q8joefXOiwoNMefbMA+xbn1WrQk4OMtl8DrCkna
-	hJEvmU7EKdjonRbEiMPtyngXgHYsf/ZPasxXMkQR3S7wKv6EbpnB+8fGn3LLRxBbVBT/WAt965i
-	FowORXFTBIZn/6gpNDgSlxMFZAgqB32SEBqyo8+X6YTToOecplZbZkMleeibcEh9dTF8O4kfOo/
-	r7BABb+qej0Nm6TmrkKQ5kr7S6OlHn6ws0G/RSOFo2d15ytcc9Cv6CFTyFhfXGojXTEQ2LSZokp
-	4uUSlh37hhDd6u7TTXMSatEGA8ySwCZsO+ld6Zqx5lL7aCPKMmryj7DECKZiI7OgWRko61/Aqnq
-	D66BVH4JsiGhcVtrZrzfKvtlJ3MiItoLMaLDYK3SlMQFNtBGvi1HvhS7R3NT++CetXmYnIue7QX
-	Q=
-X-Received: by 2002:a05:620a:44c9:b0:93f:3120:6c82 with SMTP id af79cd13be357-9562d74d2b7mr1057307985a.78.1798047296198;
-        Wed, 23 Dec 2026 09:34:56 -0800 (PST)
-X-Received: by 2002:a05:620a:44c9:b0:93f:3120:6c82 with SMTP id af79cd13be357-9562d74d2b7mr1057301385a.78.1798047295428;
-        Wed, 23 Dec 2026 09:34:55 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4f6307sm397391635e9.13.2026.12.23.09.34.53
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 09:34:54 -0800 (PST)
-Date: Wed, 23 Dec 2026 18:34:53 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Serge Semin <fancer.lancer@gmail.com>, Andrew Lunn <andrew@lunn.ch>,
-        Heiner Kallweit <hkallweit1@gmail.com>,
-        Russell King <linux@armlinux.org.uk>,
-        Richard Cochran <richardcochran@gmail.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Giuseppe Cavallaro <peppe.cavallaro@st.com>,
-        Jose Abreu <joabreu@synopsys.com>,
-        Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
-        netdev@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-        Shawn Guo <shengchao.guo@oss.qualcomm.com>,
-        Zhangfei Gao <zhangfei.gao@oss.qualcomm.com>,
-        Jitendra Vegiraju <jitendra.vegiraju@broadcom.com>,
-        linux-rockchip@lists.infradead.org,
-        bcm-kernel-feedback-list@broadcom.com
-Subject: Re: [PATCH RFC net-next v2 11/11] net: stmmac: qcom-ethqos: Add
- Qualcomm Nord support
-Message-ID: <aywGPSfRthyBDVzs@lore-desk>
-References: <20261222-qcom_xpcs_nord_emac-v2-0-8c0578d96f8a@oss.qualcomm.com>
- <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
+        bh=GisSgArgLBXu58ZXlj0LUi9CLaPPSg0huw36p6gNGlM=;
+        b=HfOIxAftOI55DcWV5eZc00CmjV0mA8IFR0WVIEXgsJb162qA3mWrBXQiU6TJ7zzQbq
+         bJKkCR8O36jfxfmADsjcD/SQ5TNOk0zgCQvpPONiApuy8Tru461v7yxv6YJh4kN8LKPH
+         f8drjVPYtK2BRhaAqkhSAFdXHc4pMvAY8DAZbjS5jT06tful03C3iI77/4VaA3EPCjzU
+         GpRYnL9YZdwGGgEKe5vo6fIRTAX5rQyERsaqqu5agpehucTWXbj4JNFYcOyrcgu8RmGf
+         pXUdMZ5sMT8lWjy9xvNmte9K+on1l/ht67ewypQW9ow1M9KQS6FSXrGOPX73n1aRYn6u
+         p8PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798047307; x=1798652107;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GisSgArgLBXu58ZXlj0LUi9CLaPPSg0huw36p6gNGlM=;
+        b=vnkyp/vldEjrx5jK67z9HR64pUeKrMKqyv17X1qwM4IEKucZvRw5999O/Z1ZYPJYL4
+         Md0+m3ADBcJkL1wLHWlbpHkS3zsrAj+oFdEVMUc3Ok1oGCJOunMG71W+scAAQ8AYsF95
+         ZXr/C/GXs+OIqcHesTOYOrBQHsrsnfzUxG38+tgwcczRZwCfm7f2vL6gqle8uqIrqp2q
+         VJAGeQZWPZEP2rg05t7oXTkMiczASQ8/Pj0hBTCN5hBITLeIUAKCw8V/hx2Etnd2FZhO
+         EKAP3boD21GTeZ8CFQpL8KhNww6GYEEv/Mt0Wl8Oy+7LHqgIzIrZwN3s4zGnB2+tlRBd
+         +CwA==
+X-Forwarded-Encrypted: i=1; AL+hErGFlg1FULL9UuHQfJGKMAzf2FrkdTjmL9K0MPR4vRkSkwkYA1RRRkFf+wdgMX1LIBSlNNZvHw5BnHYvlToVNoVW@lists.infradead.org
+X-Gm-Message-State: AB4q+uG8GP8h5+WVc94IcmoYqy3YjvAXfK7GzYpj/ISFZD7vQvdsEhGO
+	+DPCDDluVG1e68bvgZnNI7fUvG+c1rCJtlKlhJW9OUNnKHa6dthO/VixywDzK0DUyGAHypifE6R
+	ZCedXhhTdbuP0lQ==
+X-Received: from dybsy14.prod.google.com ([2002:a05:7301:700e:b0:38a:6edf:5fc7])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:80c8:b0:38d:ae9:2fcb with SMTP id 5a478bee46e88-38d0ae936ddmr4123704eec.26.1798047306567;
+ Wed, 23 Dec 2026 09:35:06 -0800 (PST)
+Date: Wed, 23 Dec 2026 17:35:05 GMT
+In-Reply-To: <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="pBHzB30s507IBh3W"
-Content-Disposition: inline
-In-Reply-To: <20261222-qcom_xpcs_nord_emac-v2-11-8c0578d96f8a@oss.qualcomm.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfXwdU/rCZyLarX
- 0GbeoKlmL7sehLwkX5AaQRVYhV7FaKt9/LB9Y9vvIwGrmZ7j5v6WtCceamH//OuMnMa8GYuCMY5
- FSaBvzUN6P83WUPginP3Auh9QgggCKo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2NyBTYWx0ZWRfXzcGwxtBZ97JU
- 6UuiNxj5hb6qTvw7Vcf0nWI5L9dlBxM23TLMfQv4fqvchC26OrOzDYXCYyS12yjkNo2j4wE1ViP
- htfWL2Ls+yGRHBD9dU9aRyKiAgLq+FVCOWSq7BqkhaAgtTsSIw8a4jor6X8pw5lmvJ/LCsv1Mpm
- HW3IHeRPuEGjzRMOgsFkum3XmFWbki9Z2tOLJLdgWk0zoriQAyWoI7zJXEhrigOv9MPYk/Jg9Ie
- f9dpfgimzmG+ilTsT7sfwFlG/R4vc2494kS7kn8uw41KsZR10OB44BNu4oT5LOU0jeSa68trTc5
- jmTRkvu3atFujAsHABLGvY8Dh/Cal7KG5fobKcDuwkXmTW7yuIoTExBwLjYWuoHtdqG+RrFNhLO
- AICIPirA+YhqFeO7kOayNTByCPuZcPEGYpf7n67V7J6pUA2slvaCzg3mlGEsAGGDGu5DS8ivMYQ
- k6UckWKCPU60ZQz+chA==
-X-Authority-Analysis: v=2.4 cv=Tv1zFzXh c=1 sm=1 tr=0 ts=6b2c0641 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=EKleleW2qPxs09qVnT8A:9 a=CjuIK1q_8ugA:10 a=X_XEsEo1HjQtIMFiV-IA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: UNhdg7qyQj1vMF9BI5ua7WXQsbXoYgIg
-X-Proofpoint-GUID: UNhdg7qyQj1vMF9BI5ua7WXQsbXoYgIg
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 suspectscore=0 spamscore=0 impostorscore=0 clxscore=1015
- lowpriorityscore=0 bulkscore=0 priorityscore=1501 malwarescore=0 phishscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230067
+Mime-Version: 1.0
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+ <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com> <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+ <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+ <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com> <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+ <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
+Message-ID: <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
+Subject: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock gate parents
+From: Mo Elbadry <elbadrym@google.com>
+To: Ryan Chen <ryan_chen@aspeedtech.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+Cc: Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Yongbing Chen <yongbingchen@google.com>, linux-clk@vger.kernel.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_093458_338196_EC8B3629 
-X-CRM114-Status: GOOD (  28.02  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261223_093508_456303_F75BE9A8 
+X-CRM114-Status: GOOD (  18.43  )
+X-Spam-Score: -9.5 (---------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -176,387 +97,163 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIMWL_WL_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_IN_DEF_DKIM_WL
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---pBHzB30s507IBh3W
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In drivers/clk/aspeed/clk-ast2700.c, SCU0_CLK_GATE_BCLK ("bclk-gate")
+and SCU1_CLK_GATE_MAC{0,1,2}CLK ("mac{0,1,2}clk-gate") are registered
+with parent_id = -1, leaving them as parentless root gates that report
+0 Hz in the Common Clock Framework.
 
-> Qualcomm Nord provides two ETHQOS controllers based on the Synopsys
-> DesignWare 25GMAC IP.
->=20
-> The Nord integration uses platform-specific MTL queue, DMA channel and
-> timestamp register addresses. Add the Nord platform data, describe its
-> register layout and configure the wrapper for the negotiated USXGMII
-> speed.
->=20
-> Add the platform-specific loopback control needed while the MAC is being
-> initialized, and configure the Ethernet SerDes for USXGMII.
->=20
-> Disable EEE since it results in an unstable datapath with the AQR113C
-> PHY on the Nord RRD platform.
->=20
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+On AST2700:
+- SCU0_CLK_SEL1[22:20] (SCU0 0x280) selects the P-Bus BCLK divider from
+  MPLL as MPLL / ((div + 1) * 4) (divisors 4..32, default 0 = MPLL/4),
+  gated by SCU0_CLK_STOP[4] (SCU0 0x240).
+- SCU1_CLK_STOP[10:8] (SCU1 0x240) gate the MAC controller bus clock
+  (SCU1_CLK_MACHCLK, selected by SCU1_CLK_SEL1[31:29]) for all three
+  MAC controllers (MAC0/MAC1/MAC2).
 
-Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Register an internal read-only "soc0-bclk" divider using a dedicated
+ast2700_bclk_div_table ((div + 1) * 4) via
+devm_clk_hw_register_divider_table_parent_hw() parented to
+hws[SCU0_CLK_MPLL] when registering SCU0_CLK_GATE_BCLK, and reparent
+SCU1_CLK_GATE_MAC{0,1,2}CLK to SCU1_CLK_MACHCLK. The "soc0-bclk"
+divider is kept internal because no consumer needs it directly. Since
+ast2700_clk_hw_register_gate() is already devm-managed on clk-next,
+LIFO devres teardown unregisters bclk-gate before soc0-bclk,
+soc0-mpll, and clk_ctrl.
 
-> ---
->  .../ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c    | 182 +++++++++++++++=
-+++++-
->  1 file changed, 177 insertions(+), 5 deletions(-)
->=20
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c b/dr=
-ivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> index 8ae1fe3beffd..11fe754de03b 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-qcom-ethqos.c
-> @@ -24,8 +24,14 @@
->  #define RGMII_IO_MACRO_CONFIG2		0x1C
->  #define RGMII_IO_MACRO_DEBUG1		0x20
->  #define EMAC_SYSTEM_LOW_POWER_DEBUG	0x28
-> +#define RGMII_IO_MACRO_SCRATCH_2	0x44
->  #define EMAC_WRAPPER_SGMII_PHY_CNTRL1	0xf4
-> =20
-> +#define RGMII_IO_MACRO_BYPASS			0x16C
-> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL0		0x170
-> +#define EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4	0x174
-> +#define EMAC_WRAPPER_USXGMII_MUX_SEL		0x1D0
-> +
->  /* RGMII_IO_MACRO_CONFIG fields */
->  #define RGMII_CONFIG_FUNC_CLK_EN		BIT(30)
->  #define RGMII_CONFIG_POS_NEG_DATA_SEL		BIT(23)
-> @@ -33,6 +39,7 @@
->  #define RGMII_CONFIG_GPIO_CFG_TX_INT		GENMASK(19, 17)
->  #define RGMII_CONFIG_MAX_SPD_PRG_9		GENMASK(16, 8)
->  #define RGMII_CONFIG_MAX_SPD_PRG_2		GENMASK(7, 6)
-> +#define RGMII_CONFIG_MAX_SPD_PRG_2_V4		GENMASK(9, 6)
->  #define RGMII_CONFIG_INTF_SEL			GENMASK(5, 4)
->  #define RGMII_CONFIG_BYPASS_TX_ID_EN		BIT(3)
->  #define RGMII_CONFIG_LOOPBACK_EN		BIT(2)
-> @@ -78,6 +85,27 @@
->  #define RGMII_CONFIG2_RX_PROG_SWAP		BIT(7)
->  #define RGMII_CONFIG2_DATA_DIVIDE_CLK_SEL	BIT(6)
->  #define RGMII_CONFIG2_TX_CLK_PHASE_SHIFT_EN	BIT(5)
-> +#define RGMII_CONFIG2_MODE_EN_VIA_GMII		BIT(21)
-> +#define RGMII_CONFIG2_MAX_SPD_PRG_3		GENMASK(20, 17)
-> +
-> +/* RGMII_IO_MACRO_SCRATCH_2 fields */
-> +#define RGMII_SCRATCH2_MAX_SPD_PRG_4		GENMASK(5, 2)
-> +#define RGMII_SCRATCH2_MAX_SPD_PRG_5		GENMASK(9, 6)
-> +#define RGMII_SCRATCH2_MAX_SPD_PRG_6		GENMASK(13, 10)
-> +
-> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL0 fields */
-> +#define SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL	GENMASK(6, 5)
-> +
-> +/* EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4 fields */
-> +#define SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL	BIT(4)
-> +#define SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL		BIT(0)
-> +
-> +/* RGMII_IO_MACRO_BYPASS fields */
-> +#define RGMII_BYPASS_EN				BIT(0)
-> +
-> +/* EMAC_WRAPPER_USXGMII_MUX_SEL fields */
-> +#define USXGMII_CLK_BLK_GMII_CLK_BLK_SEL	BIT(1)
-> +#define USXGMII_CLK_BLK_CLK_EN			BIT(0)
-> =20
->  /* EMAC_WRAPPER_SGMII_PHY_CNTRL1 bits */
->  #define SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN	BIT(3)
-> @@ -97,14 +125,19 @@ struct ethqos_emac_driver_data {
->  	bool rgmii_config_loopback_en;
->  	bool has_emac_ge_3;
->  	u8 dma_addr_width;
-> +	u32 flags;
->  	const char *link_clk_name;
-> -	struct dwmac4_addrs dwmac4_addrs;
-> +	union {
-> +		struct dwmac4_addrs dwmac4_addrs;
-> +		struct dwxgmac_addrs dwxgmac_addrs;
-> +	};
->  	void (*set_sgmii_loopback)(struct qcom_ethqos *ethqos, bool enable);
->  	/* Fixed PTP reference clock rate, used on SCMI platforms where
->  	 * firmware does not implement the clock protocol allowing linux to
->  	 * query it.
->  	 */
->  	unsigned long ptp_clk_rate;
-> +	enum dwmac_core_type core_type;
->  	int (*setup)(struct qcom_ethqos *ethqos,
->  		     struct plat_stmmacenet_data *plat_dat);
->  };
-> @@ -207,6 +240,18 @@ qcom_ethqos_set_sgmii_loopback(struct qcom_ethqos *e=
-thqos, bool enable)
->  		      EMAC_WRAPPER_SGMII_PHY_CNTRL1);
->  }
-> =20
-> +static void
-> +qcom_ethqos_set_sgmii_loopback_nord(struct qcom_ethqos *ethqos, bool ena=
-ble)
-> +{
-> +	if (ethqos->phy_mode !=3D PHY_INTERFACE_MODE_USXGMII)
-> +		return;
-> +
-> +	rgmii_updatel(ethqos,
-> +		      SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN,
-> +		      enable ? SGMII_PHY_CNTRL1_SGMII_TX_TO_RX_LOOPBACK_EN : 0,
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-> +}
-> +
->  static void ethqos_set_func_clk_en(struct qcom_ethqos *ethqos)
->  {
->  	rgmii_setmask(ethqos, RGMII_CONFIG_FUNC_CLK_EN, RGMII_IO_MACRO_CONFIG);
-> @@ -231,6 +276,7 @@ static const struct ethqos_emac_driver_data emac_v2_3=
-_0_data =3D {
->  	.num_rgmii_por =3D ARRAY_SIZE(emac_v2_3_0_por),
->  	.rgmii_config_loopback_en =3D true,
->  	.has_emac_ge_3 =3D false,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.setup =3D ethqos_hlos_setup,
->  };
-> =20
-> @@ -248,6 +294,7 @@ static const struct ethqos_emac_driver_data emac_v2_1=
-_0_data =3D {
->  	.num_rgmii_por =3D ARRAY_SIZE(emac_v2_1_0_por),
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D false,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.setup =3D ethqos_hlos_setup,
->  };
-> =20
-> @@ -265,6 +312,7 @@ static const struct ethqos_emac_driver_data emac_v3_0=
-_0_data =3D {
->  	.num_rgmii_por =3D ARRAY_SIZE(emac_v3_0_0_por),
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D true,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.dwmac4_addrs =3D {
->  		.dma_chan =3D 0x00008100,
->  		.dma_chan_offset =3D 0x1000,
-> @@ -299,6 +347,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
->  	.rgmii_config_loopback_en =3D false,
->  	.has_emac_ge_3 =3D true,
->  	.link_clk_name =3D "phyaux",
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dma_addr_width =3D 36,
->  	.dwmac4_addrs =3D {
-> @@ -323,6 +372,7 @@ static const struct ethqos_emac_driver_data emac_v4_0=
-_0_data =3D {
->  static const struct ethqos_emac_driver_data emac_v4_0_0_scmi_data =3D {
->  	.has_emac_ge_3 =3D true,
->  	.dma_addr_width =3D 36,
-> +	.core_type =3D DWMAC_CORE_GMAC4,
->  	.ptp_clk_rate =3D 230400000,
->  	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback,
->  	.dwmac4_addrs =3D {
-> @@ -344,6 +394,32 @@ static const struct ethqos_emac_driver_data emac_v4_=
-0_0_scmi_data =3D {
->  	.setup =3D ethqos_scmi_setup,
->  };
-> =20
-> +static const struct ethqos_emac_por emac_nord_por[] =3D {
-> +	{ .offset =3D RGMII_IO_MACRO_CONFIG,    .value =3D 0x00C04D03 },
-> +	{ .offset =3D SDCC_HC_REG_DLL_CONFIG,   .value =3D 0x2004642C },
-> +	{ .offset =3D RGMII_IO_MACRO_CONFIG2,   .value =3D 0x00222060 },
-> +	{ .offset =3D RGMII_IO_MACRO_SCRATCH_2, .value =3D 0x4c },
-> +};
-> +
-> +static const struct ethqos_emac_driver_data emac_nord_data =3D {
-> +	.rgmii_por =3D emac_nord_por,
-> +	.num_rgmii_por =3D ARRAY_SIZE(emac_nord_por),
-> +	.dma_addr_width =3D 40,
-> +	.flags =3D STMMAC_FLAG_EEE_DISABLE,
-> +	.link_clk_name =3D "phyaux",
-> +	.core_type =3D DWMAC_CORE_XGMAC,
-> +	.set_sgmii_loopback =3D qcom_ethqos_set_sgmii_loopback_nord,
-> +	.setup =3D ethqos_hlos_setup,
-> +	.dwxgmac_addrs =3D {
-> +		.dma_even_chan_base =3D 0x00008500,
-> +		.dma_odd_chan_base  =3D 0x00008580,
-> +		.dma_chan_offset    =3D 0x00001000,
-> +		.mtl_chan_base      =3D 0x00008000,
-> +		.mtl_chan_offset    =3D 0x00001000,
-> +		.timestamp_base     =3D 0x00007000,
-> +	},
-> +};
-> +
->  static int ethqos_dll_configure(struct qcom_ethqos *ethqos)
->  {
->  	struct device *dev =3D &ethqos->pdev->dev;
-> @@ -524,6 +600,92 @@ static int ethqos_rgmii_macro_init(struct qcom_ethqo=
-s *ethqos, int speed)
->  	return 0;
->  }
-> =20
-> +static void
-> +ethqos_fix_mac_speed_usxgmii(void *bsp_priv, phy_interface_t interface,
-> +			     int speed, unsigned int mode)
-> +{
-> +	struct qcom_ethqos *ethqos =3D bsp_priv;
-> +	unsigned int i;
-> +
-> +	for (i =3D 0; i < ethqos->data->num_rgmii_por; i++)
-> +		rgmii_writel(ethqos, ethqos->data->rgmii_por[i].value,
-> +			     ethqos->data->rgmii_por[i].offset);
-> +
-> +	ethqos_set_func_clk_en(ethqos);
-> +
-> +	rgmii_updatel(ethqos, RGMII_BYPASS_EN, RGMII_BYPASS_EN,
-> +		      RGMII_IO_MACRO_BYPASS);
-> +	rgmii_updatel(ethqos, RGMII_CONFIG2_MODE_EN_VIA_GMII, 0,
-> +		      RGMII_IO_MACRO_CONFIG2);
-> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL,
-> +		      FIELD_PREP(SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 1),
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_RGMII_SGMII_CLK_MUX_SEL, 0,
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-> +	rgmii_updatel(ethqos, SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
-> +		      SGMII_PHY_CNTRL1_USXGMII_GMII_MASTER_CLK_MUX_SEL,
-> +		      EMAC_WRAPPER_SGMII_PHY_CNTRL1_V4);
-> +
-> +	rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL |
-> +		      USXGMII_CLK_BLK_CLK_EN, 0,
-> +		      EMAC_WRAPPER_USXGMII_MUX_SEL);
-> +
-> +	switch (speed) {
-> +	case SPEED_10000:
-> +		rgmii_updatel(ethqos, USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
-> +			      USXGMII_CLK_BLK_GMII_CLK_BLK_SEL,
-> +			      EMAC_WRAPPER_USXGMII_MUX_SEL);
-> +		break;
-> +	case SPEED_5000:
-> +		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
-> +			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-> +		rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-> +			      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4, 3),
-> +			      RGMII_IO_MACRO_CONFIG);
-> +		rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
-> +			      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 3),
-> +			      RGMII_IO_MACRO_CONFIG2);
-> +		break;
-> +	case SPEED_2500:
-> +		rgmii_updatel(ethqos, SGMII_PHY_CNTRL0_2P5G_1G_CLK_SEL, 0,
-> +			      EMAC_WRAPPER_SGMII_PHY_CNTRL0);
-> +		rgmii_updatel(ethqos, RGMII_CONFIG_SGMII_CLK_DVDR,
-> +			      FIELD_PREP(RGMII_CONFIG_SGMII_CLK_DVDR, 3),
-> +			      RGMII_IO_MACRO_CONFIG);
-> +		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_4,
-> +			      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_4, 3),
-> +			      RGMII_IO_MACRO_SCRATCH_2);
-> +		rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_5, 0,
-> +			      RGMII_IO_MACRO_SCRATCH_2);
-> +		break;
-> +	case SPEED_1000:
-> +	case SPEED_100:
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
-> +			      RGMII_IO_MACRO_CONFIG2);
-> +		if (speed =3D=3D SPEED_100) {
-> +			rgmii_updatel(ethqos, RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-> +				      FIELD_PREP(RGMII_CONFIG_MAX_SPD_PRG_2_V4,
-> +						 8),
-> +				      RGMII_IO_MACRO_CONFIG);
-> +			rgmii_updatel(ethqos, RGMII_CONFIG2_MAX_SPD_PRG_3,
-> +				      FIELD_PREP(RGMII_CONFIG2_MAX_SPD_PRG_3, 8),
-> +				      RGMII_IO_MACRO_CONFIG2);
-> +			rgmii_updatel(ethqos, RGMII_SCRATCH2_MAX_SPD_PRG_6,
-> +				      FIELD_PREP(RGMII_SCRATCH2_MAX_SPD_PRG_6, 1),
-> +				      RGMII_IO_MACRO_SCRATCH_2);
-> +		}
-> +		break;
-> +	case SPEED_10:
-> +		rgmii_setmask(ethqos, RGMII_CONFIG2_RGMII_CLK_SEL_CFG,
-> +			      RGMII_IO_MACRO_CONFIG2);
-> +		break;
-> +	default:
-> +		dev_err(&ethqos->pdev->dev,
-> +			"unsupported USXGMII speed %d\n", speed);
-> +		break;
-> +	}
-> +}
-> +
->  static void ethqos_fix_mac_speed_rgmii(void *bsp_priv,
->  				       phy_interface_t interface, int speed,
->  				       unsigned int mode)
-> @@ -643,7 +805,8 @@ static int qcom_ethqos_serdes_powerup(struct net_devi=
-ce *ndev, void *priv)
->  		return ret;
-> =20
->  	if (ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_SGMII ||
-> -	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_2500BASEX) {
-> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_2500BASEX ||
-> +	    ethqos->phy_mode =3D=3D PHY_INTERFACE_MODE_USXGMII) {
->  		ret =3D phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
->  				       ethqos->phy_mode);
->  		if (ret)
-> @@ -686,7 +849,8 @@ static int ethqos_mac_finish_serdes(struct net_device=
- *ndev, void *priv,
->  	ethqos->phy_mode =3D interface;
-> =20
->  	if (interface =3D=3D PHY_INTERFACE_MODE_SGMII ||
-> -	    interface =3D=3D PHY_INTERFACE_MODE_2500BASEX)
-> +	    interface =3D=3D PHY_INTERFACE_MODE_2500BASEX ||
-> +	    interface =3D=3D PHY_INTERFACE_MODE_USXGMII)
->  		ret =3D phy_set_mode_ext(ethqos->serdes_phy, PHY_MODE_ETHERNET,
->  				       interface);
-> =20
-> @@ -947,6 +1111,10 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
->  	case PHY_INTERFACE_MODE_SGMII:
->  		plat_dat->mac_finish =3D ethqos_mac_finish_serdes;
->  		break;
-> +	case PHY_INTERFACE_MODE_USXGMII:
-> +		plat_dat->fix_mac_speed =3D ethqos_fix_mac_speed_usxgmii;
-> +		plat_dat->mac_finish =3D ethqos_mac_finish_serdes;
-> +		break;
->  	default:
->  		dev_err(dev, "Unsupported phy mode %s\n",
->  			phy_modes(ethqos->phy_mode));
-> @@ -977,8 +1145,11 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
->  	plat_dat->clk_csr =3D STMMAC_CSR_60_100M;
->  	plat_dat->bsp_priv =3D ethqos;
->  	plat_dat->ptp_clk_freq_config =3D ethqos_ptp_clk_freq_config;
-> -	plat_dat->core_type =3D DWMAC_CORE_GMAC4;
-> -	if (data->has_emac_ge_3)
-> +	plat_dat->core_type =3D data->core_type;
-> +	plat_dat->flags |=3D data->flags;
-> +	if (data->core_type =3D=3D DWMAC_CORE_XGMAC)
-> +		plat_dat->dwxgmac_addrs =3D &data->dwxgmac_addrs;
-> +	else if (data->has_emac_ge_3)
->  		plat_dat->dwmac4_addrs =3D &data->dwmac4_addrs;
->  	plat_dat->pmt =3D true;
->  	if (of_property_read_bool(np, "snps,tso"))
-> @@ -1007,6 +1178,7 @@ static int qcom_ethqos_probe(struct platform_device=
- *pdev)
->  }
-> =20
->  static const struct of_device_id qcom_ethqos_match[] =3D {
-> +	{ .compatible =3D "qcom,nord-ethqos", .data =3D &emac_nord_data },
->  	{ .compatible =3D "qcom,qcs404-ethqos", .data =3D &emac_v2_3_0_data},
->  	{ .compatible =3D "qcom,sa8255p-ethqos", .data =3D &emac_v4_0_0_scmi_da=
-ta},
->  	{ .compatible =3D "qcom,sa8775p-ethqos", .data =3D &emac_v4_0_0_data},
->=20
-> --=20
-> 2.34.1
->=20
+Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
+---
+Changes in v5:
+- Added Fixes: fdc1eb624ddc ("clk: aspeed: add AST2700 clock driver")
+  trailer (per Sashiko AI).
+- v4: https://lore.kernel.org/r/1798046763.series_2_clk_ast2700.v4.elbadrym@google.com
 
---pBHzB30s507IBh3W
-Content-Type: application/pgp-signature; name=signature.asc
+Changes in v4:
+- Renamed internal divider clock from "bclk" to "soc0-bclk" to match the
+  other SCU0 clocks (per Ryan Chen).
+- Dropped the DT binding ABI / __counted_by rationale from the commit
+  message; kept "soc0-bclk" internal simply because no consumer needs it
+  directly (per Ryan Chen).
+- Wrapped the comment and MAC gate table lines to <=80 columns. (Note: the v3 email reached
+  vger.kernel.org / Patchwork unwrapped, so the wrapping seen on reply
+  appears to have happened on the receiving mail client side; Patchwork
+  v3: https://patchwork.kernel.org/project/linux-clk/patch/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com/)
+- v3: https://lore.kernel.org/r/1797617040.series_2_clk_ast2700.v3.elbadrym@google.com
+- v2: https://lore.kernel.org/r/1797374303.series_2_clk_ast2700.v2.elbadrym@google.com
+- v1: https://lore.kernel.org/r/1797372954.series_2_clk_ast2700.00.elbadrym@google.com
 
------BEGIN PGP SIGNATURE-----
+Testing: compile-tested only against clk-next (ARM64, W=1 with -Werror,
+both CONFIG_PM=y + CONFIG_UBSAN_BOUNDS=y and CONFIG_PM=n). Runtime
+/sys/kernel/debug/clk/clk_summary on AST2700 hardware has not been
+exercised yet.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaywGPQAKCRA6cBh0uS2t
-rGVOAQCvxJXX1yuX/CbguzfN9aneTott6Qggj4aT5s7y9Lw7QAEA3QZBqWONKhYZ
-Fh2h42Dkn9VvPzR9SXsh4shTErFHMgc=
-=oA9r
------END PGP SIGNATURE-----
+Disclosure: An AI coding assistant (Gemini) assisted with drafting and
+compile verification against clk-next; code and register definitions
+were reviewed by the author.
 
---pBHzB30s507IBh3W--
+ drivers/clk/aspeed/clk-ast2700.c | 51 +++++++++++++++++++++++++++-----
+ 1 file changed, 44 insertions(+), 7 deletions(-)
+
+diff --git a/drivers/clk/aspeed/clk-ast2700.c b/drivers/clk/aspeed/clk-ast2700.c
+index 963cc271e..d73a62e87 100644
+--- a/drivers/clk/aspeed/clk-ast2700.c
++++ b/drivers/clk/aspeed/clk-ast2700.c
+@@ -183,6 +183,18 @@ static const struct clk_div_table ast2700_clk_div_table2[] = {
+ 	{ 0 }
+ };
+ 
++static const struct clk_div_table ast2700_bclk_div_table[] = {
++	{ 0x0, 4 },
++	{ 0x1, 8 },
++	{ 0x2, 12 },
++	{ 0x3, 16 },
++	{ 0x4, 20 },
++	{ 0x5, 24 },
++	{ 0x6, 28 },
++	{ 0x7, 32 },
++	{ 0 }
++};
++
+ static const struct clk_div_table ast2700_hclk_div_table[] = {
+ 	{ 0x0, 6 },
+ 	{ 0x1, 5 },
+@@ -413,6 +425,7 @@ static const struct ast2700_clk_info ast2700_scu0_clk_info[] __initconst = {
+ 	GATE_CLK(SCU0_CLK_GATE_ECLK, CLK_GATE_ASPEED, "eclk-gate", -1, SCU0_CLK_STOP, 1, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_2DCLK, CLK_GATE_ASPEED, "gclk-gate", -1, SCU0_CLK_STOP, 2, 0),
+ 	GATE_CLK(SCU0_CLK_GATE_VCLK, CLK_GATE_ASPEED, "vclk-gate", -1, SCU0_CLK_STOP, 3, 0),
++	/* Parent overridden with internal "soc0-bclk" divider during probe */
+ 	GATE_CLK(SCU0_CLK_GATE_BCLK, CLK_GATE_ASPEED, "bclk-gate", -1,
+ 		 SCU0_CLK_STOP, 4, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU0_CLK_GATE_VGA0CLK,  CLK_GATE_ASPEED, "vga0clk-gate", -1,
+@@ -540,12 +553,12 @@ static const struct ast2700_clk_info ast2700_scu1_clk_info[] __initconst = {
+ 		 SCU1_CLK_STOP, 6, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_LPCHCLK, CLK_GATE_ASPEED, "lpchclk-gate", -1,
+ 		 SCU1_CLK_STOP, 7, CLK_IS_CRITICAL),
+-	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate", -1,
+-		 SCU1_CLK_STOP, 8, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate", -1,
+-		 SCU1_CLK_STOP, 9, 0),
+-	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate", -1,
+-		 SCU1_CLK_STOP, 10, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC0CLK, CLK_GATE_ASPEED, "mac0clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 8, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC1CLK, CLK_GATE_ASPEED, "mac1clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 9, 0),
++	GATE_CLK(SCU1_CLK_GATE_MAC2CLK, CLK_GATE_ASPEED, "mac2clk-gate",
++		 SCU1_CLK_MACHCLK, SCU1_CLK_STOP, 10, 0),
+ 	GATE_CLK(SCU1_CLK_GATE_UART0CLK, CLK_GATE_ASPEED, "uart0clk-gate", SCU1_CLK_UART0,
+ 		 SCU1_CLK_STOP, 11, CLK_IS_CRITICAL),
+ 	GATE_CLK(SCU1_CLK_GATE_UART1CLK, CLK_GATE_ASPEED, "uart1clk-gate", SCU1_CLK_UART1,
+@@ -873,6 +886,20 @@ static inline const struct clk_hw *get_parent_hw_or_null(struct clk_hw **hws, in
+ 		return hws[idx];
+ }
+ 
++static struct clk_hw *
++ast2700_soc0_register_bclk_div(struct device *dev,
++			       struct ast2700_clk_ctrl *clk_ctrl,
++			       const struct clk_hw *mpll_hw)
++{
++	return devm_clk_hw_register_divider_table_parent_hw(dev, "soc0-bclk",
++							    mpll_hw, 0,
++							    clk_ctrl->base + SCU0_CLK_SEL1,
++							    20, 3,
++							    CLK_DIVIDER_READ_ONLY,
++							    ast2700_bclk_div_table,
++							    &clk_ctrl->lock);
++}
++
+ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ {
+ 	const struct ast2700_clk_data *clk_data;
+@@ -1000,7 +1027,17 @@ static int ast2700_soc_clk_probe(struct platform_device *pdev)
+ 		} else if (clk->type == CLK_GATE_ASPEED) {
+ 			const struct ast2700_clk_gate_data *gate = &clk->data.gate;
+ 
+-			phw = get_parent_hw_or_null(hws, gate->parent_id);
++			if (!clk_data->scu && id == SCU0_CLK_GATE_BCLK) {
++				struct clk_hw *bclk_hw;
++
++				bclk_hw = ast2700_soc0_register_bclk_div(dev, clk_ctrl,
++									 hws[SCU0_CLK_MPLL]);
++				if (IS_ERR(bclk_hw))
++					return PTR_ERR(bclk_hw);
++				phw = bclk_hw;
++			} else {
++				phw = get_parent_hw_or_null(hws, gate->parent_id);
++			}
+ 			reg = clk_ctrl->base + gate->reg;
+ 			hws[id] = ast2700_clk_hw_register_gate(dev, clk->name, phw, reg, gate->bit,
+ 							       gate->flags, &clk_ctrl->lock);
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
+
+base-commit: b8fd42bc9aa0277d658e13ec485df7eabf04772e
 
