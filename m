@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEA14606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:33:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0942E606A693
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:33:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2QZvVVeA;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=gkHDU+2w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u56YAnfG;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=JoSus/xi
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bRRf7zC8xE/R2LC9eLiKkJhJXIJrWtRfsSlG1169FtE=; b=2QZvVVeAyLwqtHWg0r0ligHS5d
-	oy2d970G4A9o7GAAxWn4M0XizKaVnaOkeiNayI1CK6OwoO+GXRGI2qGhgxcMMp1edcSa/sboDmriI
-	Naj9GIxchlwCG0IObBW64ZNcSqK5/S35mKQrlpb50iqZEtBhIHvBqpBz4Qfk3xAmwXFlb1LDziOUR
-	p6/jflwEiMfqZxu0JhlaUBCktSkUvSuyAQXKUEP8g/Sddkcbmyk6CXsQpWWkrakju+EjnHl675GQq
-	gjonD4JFoCgNqYqaUKeNFbUKyFFaN8h0v/B7gnwW6XQfx9sYDireHZ0JRGNDqmC7LtKpO38C5E2Sa
-	uNiqr0+Q==;
+	bh=OmLhk44bClY5NFK535S5ngAhBBL2hJMOjxC5BbHAhXI=; b=u56YAnfGDLpljfh9O1RB7bFvml
+	syWY85ZkuQKqQRgJm/SOT+WGQ59HyvDuiFkT+ivRr51t5L/e/WsEq1cVDxkd+eOBPFrevhOoHXs6G
+	9e5oTCd1ib4Tuzx72bqh5qeWcu4Md1h6ziBHywGIU9uzNuxImNUdXjR38139SS41sa6Mz1dnXZ7JE
+	4X4yaaz4Ujtq3HLbZ26Sla2Muee4ADSwh0h3oAyiHFMhH7TijW3YHHJuBdftQuS+FRu0EVKvmJYbQ
+	WSzyzhIlDN097ioUS5pyb5/K4XXrvLsWGSaqI34LLNZb/vIFUDDT48mLGYAbvcIr3lC1vjmOmGlQJ
+	Njn9QoSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD6l-0000000C6g2-3GgC;
+	id 1xgD6l-0000000C6fs-2sIR;
 	Wed, 23 Dec 2026 03:33:43 +0000
-Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD4F-0000000C5IN-2G2b
+	id 1xgD4B-0000000C59T-1uml
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:31:12 +0000
+	Wed, 23 Dec 2026 03:31:05 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=bRRf7zC8xE/R2LC9eLiKkJhJXIJrWtRfsSlG1169FtE=;
-	b=gkHDU+2wFDy9h8PiGPY3DVXrUat5x67fSg6Ys7wP6wM/1598r0hTjg3QiEYjRP3J8qGpODlYY
-	6cWUWLaNQhOof4rzCk+TafTBbQCjt9i//Wgf2nQpoaphU6KQM7/iJBQnT3rt5s5QEduIscvEerd
-	5oNixXBk9sPfJaY0DR+ZXw4=
-Received: from mail.maildlp.com (unknown [172.19.163.163])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY356bCzKmSx;
-	Wed, 23 Dec 2026 11:29:27 +0800 (CST)
+	bh=OmLhk44bClY5NFK535S5ngAhBBL2hJMOjxC5BbHAhXI=;
+	b=JoSus/xij4pG47lxDmUt2JplfEnAQJn2yYQipPKvih7ldHJ0S2wMuBOXgIcgB5jFjwaWltlL/
+	DKsyxnngI09tgFElk/nYA0TrM/IL5LS8PHeGYX94kmA0nSEQM9mjwGT4rDQH6R2H4zchBxost/R
+	G5xecEWdU0ch1OvpiKyUrBg=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY05w5tz1prM0;
+	Wed, 23 Dec 2026 11:29:24 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9EDF740563;
-	Wed, 23 Dec 2026 11:31:05 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 2810D4057B;
+	Wed, 23 Dec 2026 11:31:01 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:31:03 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:59 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -57,9 +57,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 28/86] KVM: arm64: pvm: Emulate CPACR_EL1
-Date: Wed, 23 Dec 2026 11:28:36 +0800
-Message-ID: <20261223032939.2588-29-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 26/86] KVM: arm64: pvm: Emulate EL1 translation registers
+Date: Wed, 23 Dec 2026 11:28:34 +0800
+Message-ID: <20261223032939.2588-27-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193107_942408_6C2B53A7 
-X-CRM114-Status: GOOD (  12.13  )
+X-CRM114-CacheID: sfid-20261222_193103_837422_BC9A8442 
+X-CRM114-Status: GOOD (  13.50  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,62 +93,91 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xiaodong Xie <xiexiaodong16@huawei.com>
 
-Preserve CPACR_EL1.FPEN in the vCPU context so PVM can enforce the
-guest's FP/SIMD permissions on entry.
+The guest's TTBRs point to its own page tables while the hardware
+TTBRs point to the shadow tables. Emulate TTBR0_EL1, TTBR1_EL1,
+TCR_EL1 and MAIR_EL1 from the vCPU context used by the shadow MMU.
 
-PVM exposes neither SVE nor SME, so ZEN and SMEN are RES0
-(DDI0487M.c D24.2.35). Clear both fields on guest writes and
-userspace restore.
+The shadow walker uses non-LPA2 descriptors and applies hierarchical
+permissions. Clear TCR_EL1.DS, HPD0 and HPD1 on both guest writes and
+userspace restore. PVM hides FEAT_HPDS, making HPD0 and HPD1 RES0
+(DDI0487M.c D24.2.193).
+
+Hide TCR2_EL1 from userspace as the shadow MMU has no guest TCR2_EL1
+state to apply or restore.
 
 Signed-off-by: Xiaodong Xie <xiexiaodong16@huawei.com>
 Co-developed-by: Kunkun Jiang <jiangkunkun@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/sys_regs.c | 26 +++++++++++++++++++++++++-
- 1 file changed, 25 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/sys_regs.c | 36 +++++++++++++++++++++++++++++++-----
+ 1 file changed, 31 insertions(+), 5 deletions(-)
 
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index d69d7491f579..f9a4d224e464 100644
+index aaa8ba000056..a2467bc59760 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -664,6 +664,29 @@ static int set_sctlr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
- 	return 0;
+@@ -539,6 +539,28 @@ static bool access_rw(struct kvm_vcpu *vcpu,
+ 	return true;
  }
  
-+static int set_cpacr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
-+		     u64 val)
++static int set_tcr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
++		   u64 val)
 +{
-+	/* ZEN and SMEN are RES0 because PVM exposes neither SVE nor SME. */
++	/* PVM uses non-LPA2 descriptors and applies hierarchical permissions. */
 +	if (is_pvm_mode())
-+		val &= ~(CPACR_EL1_ZEN_EL0EN | CPACR_EL1_ZEN_EL1EN |
-+			 CPACR_EL1_SMEN_EL0EN | CPACR_EL1_SMEN_EL1EN);
++		val &= ~(TCR_EL1_DS | TCR_EL1_HPD0 | TCR_EL1_HPD1);
 +
 +	__vcpu_assign_sys_reg(vcpu, r->reg, val);
 +	return 0;
 +}
 +
-+static bool pvm_access_cpacr(struct kvm_vcpu *vcpu,
-+			     struct sys_reg_params *p,
-+			     const struct sys_reg_desc *r)
++static bool pvm_access_tcr(struct kvm_vcpu *vcpu,
++			  struct sys_reg_params *p,
++			  const struct sys_reg_desc *r)
 +{
 +	if (!p->is_write)
 +		return access_rw(vcpu, p, r);
 +
-+	set_cpacr(vcpu, r, p->regval);
++	set_tcr(vcpu, r, p->regval);
 +	return true;
 +}
 +
- /*
-  * Generic accessor for VM registers. Only called as long as HCR_EL2_TVM
-  * is set. If the guest enables the MMU, we stop trapping the VM
-@@ -3614,7 +3637,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078,
- 	  .set_user = set_sctlr, .pvm_access = pvm_access_sctlr },
- 	{ SYS_DESC(SYS_ACTLR_EL1), access_actlr, reset_actlr, ACTLR_EL1 },
--	{ SYS_DESC(SYS_CPACR_EL1), NULL, reset_val, CPACR_EL1, 0 },
-+	{ SYS_DESC(SYS_CPACR_EL1), NULL, reset_val, CPACR_EL1, 0,
-+	  .set_user = set_cpacr, .pvm_access = pvm_access_cpacr },
- 	{ SYS_DESC(SYS_SCTLR2_EL1), access_vm_reg, reset_val, SCTLR2_EL1, 0,
- 	  .visibility = sctlr2_visibility },
+ static int set_vbar(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
+ 		    u64 val)
+ {
+@@ -3112,7 +3134,7 @@ static unsigned int s1poe_el2_visibility(const struct kvm_vcpu *vcpu,
+ static unsigned int tcr2_visibility(const struct kvm_vcpu *vcpu,
+ 				    const struct sys_reg_desc *rd)
+ {
+-	if (kvm_has_tcr2(vcpu->kvm))
++	if (!is_pvm_mode() && kvm_has_tcr2(vcpu->kvm))
+ 		return 0;
  
+ 	return REG_HIDDEN;
+@@ -3573,9 +3595,12 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	{ SYS_DESC(SYS_TRFCR_EL1), undef_access },
+ 	{ SYS_DESC(SYS_SMPRI_EL1), undef_access },
+ 	{ SYS_DESC(SYS_SMCR_EL1), undef_access },
+-	{ SYS_DESC(SYS_TTBR0_EL1), access_vm_reg, reset_unknown, TTBR0_EL1 },
+-	{ SYS_DESC(SYS_TTBR1_EL1), access_vm_reg, reset_unknown, TTBR1_EL1 },
+-	{ SYS_DESC(SYS_TCR_EL1), access_vm_reg, reset_val, TCR_EL1, 0 },
++	{ SYS_DESC(SYS_TTBR0_EL1), access_vm_reg, reset_unknown, TTBR0_EL1,
++	  .pvm_access = access_rw },
++	{ SYS_DESC(SYS_TTBR1_EL1), access_vm_reg, reset_unknown, TTBR1_EL1,
++	  .pvm_access = access_rw },
++	{ SYS_DESC(SYS_TCR_EL1), access_vm_reg, reset_val, TCR_EL1, 0,
++	  .set_user = set_tcr, .pvm_access = pvm_access_tcr },
+ 	{ SYS_DESC(SYS_TCR2_EL1), access_vm_reg, reset_val, TCR2_EL1, 0,
+ 	  .visibility = tcr2_visibility },
+ 
+@@ -3648,7 +3673,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	{ PMU_SYS_REG(PMMIR_EL1), .access = access_pmmir, .reset = NULL,
+ 	  .get_user = get_pmmir, .set_user = set_pmmir },
+ 
+-	{ SYS_DESC(SYS_MAIR_EL1), access_vm_reg, reset_unknown, MAIR_EL1 },
++	{ SYS_DESC(SYS_MAIR_EL1), access_vm_reg, reset_unknown, MAIR_EL1,
++	  .pvm_access = access_rw },
+ 	{ SYS_DESC(SYS_PIRE0_EL1), NULL, reset_unknown, PIRE0_EL1,
+ 	  .visibility = s1pie_visibility },
+ 	{ SYS_DESC(SYS_PIR_EL1), NULL, reset_unknown, PIR_EL1,
 
