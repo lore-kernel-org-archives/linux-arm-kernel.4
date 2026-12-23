@@ -2,79 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26DF1606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:53:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6F4606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:54:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h1oumb1k;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=PaWgKxJ/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MPLMA3M+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CRIL2sjy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=384pkbUqKbBGjEGDKTBbW2xWswS+/HZRUd6BaPoS/eU=; b=h1oumb1kAw4emx
-	WSWnR+PPyQfBgwQGmDZWoI/hezhPzlVi8SeGKn/p9/SNMbLPhlEIE8Knuwlx780IZM9tBNEgzej/3
-	UEheSyWBrSvZdzjDlZ0lE8nb5efo5bElGP85Ge0IpWV8cA8fQW1Bf6ga8rPlEsAfzVX8q5ayIScMV
-	NqhLYLbm9UTR706V4WHGd7jBv5epQ5Q2eKH4xBG11c0kEqrfl6RKfBWpUuSZiOnhsyG9q0qPe0vjO
-	01t6hXht8MHidvHvlmCxWnh25Qw7hrhWBVfWouTmiqODVc4IGecmNf7KoOb2Arpn1K2r/QncKOM7o
-	JukyqU78lnsldOl7yKOQ==;
+	List-Owner; bh=LVq8EvgjEWij6BTSxv6avrRePxIQ8GpzEBAp7R+ubgM=; b=MPLMA3M+VFXZOi
+	ejffBXDfZd/muqnPCEmJkHeSe1M604I6+MgBf9HgYCBXj6+8aTSbPsymh2X0IIXhTpBkQod3k4WIb
+	ZAOZPVaYlpmCmVbz6NfDYQjL6WoCLBamhxLCGrx+o1PiokIa+YpVKLv30ZTasTNz0x3XbINCgrCN8
+	YInYwRcfQofBB4U76Sgh63SRnded1bT8YtX2m4c3tKLjp6broAs+jg1C0I6IydmtWRmWKgwqpSUcN
+	XNYNCfMNm9HucAfJoBYE3z0e0pKzLu1D2tcbhaIB8rvDFdAtVsM5D3erqOVzfsxBhYHS12b1vwOhC
+	jls4OpaPtFuDxSTmJZRw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJyU-0000000D1Pr-43AD;
-	Wed, 23 Dec 2026 10:53:38 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xgJzY-0000000D1Vp-0bL6;
+	Wed, 23 Dec 2026 10:54:44 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJyR-0000000D1PU-2Hn1
+	id 1xgJzW-0000000D1Vj-0gBl
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 10:53:37 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 9133EC0D605;
-	Wed, 23 Dec 2026 10:53:31 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2B9C46088F;
-	Wed, 23 Dec 2026 10:53:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 66DB7103C100A;
-	Wed, 23 Dec 2026 11:53:22 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798023210; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=384pkbUqKbBGjEGDKTBbW2xWswS+/HZRUd6BaPoS/eU=;
-	b=PaWgKxJ/Ihx6amMHWZoFkd6FpcKgmckxGuoAlv6BP4pVnMyXram5iIDZwUTpHgb+LG4sYo
-	jAT0d+OQC7bLj53eq4iX2GRJNkBUX2n8L+ryq6P2BUopMMT+SQveQ57vcTpve332S8fj6A
-	kPlkg/IyzuLqc6YObmGaCaWsNo/EnBEWMvpX5dqKUFpmKfhhceP8y4n4fc59Hl5RS5zAWQ
-	yo7SRA4HPk3HDLWBk4QxGhS//I1BOi+jMnn7O5FChLopa3v4Mmz/Cs6WNy3cIozwWWQzJJ
-	X+1QFfmaO+rZygC2A5Ro8IjnaghZ65u9QjdXRurMMAnDKVww1iBf1qjSBcYuVA==
-Message-ID: <4667e6e5-410f-42d3-bd69-99060647f0ee@bootlin.com>
-Date: Wed, 23 Dec 2026 11:53:20 +0100
+	Wed, 23 Dec 2026 10:54:42 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A679F41FF4;
+	Wed, 23 Dec 2026 10:54:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0ED8A1F000D9;
+	Wed, 23 Dec 2026 10:54:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798023281;
+	bh=LVq8EvgjEWij6BTSxv6avrRePxIQ8GpzEBAp7R+ubgM=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=CRIL2sjy/+oKSbetUIvFDt7qUeH2RDVlJocHyTgtASaVIkq3fA9JyTfvKSspgGfs/
+	 zy7DgkOKa41fg3zVUA+7//lBPmIjrAaL8OC0Mw/rJzGaTi2XhFwqsGM48tIJYATtZe
+	 gOfs8zk1MZ4ZAZPPJuoIghZiFtbU8bUER3bj2cvK0xCVBf5IJhLM8uXTkKhErBUhvr
+	 f1g6GW1WhZJtLTVD6nCpT4p4e/a3oYBskmuLBzTScblKfGZidtn/kq/jZu0cnVF4hf
+	 M+6Im3jHQZKtkuhcHg4QyhTBA+aVdiTW6aQEUFHemdBRxgkPMWx3uXRHymGDqju9Rx
+	 7G/jw+/LD3tLA==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
- is pending
-To: charjenkins@tesla.com, Andrew Lunn <andrew+netdev@lunn.ch>,
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Maxime Coquelin <mcoquelin.stm32@gmail.com>,
- Alexandre Torgue <alexandre.torgue@foss.st.com>,
- Sasha Levin <sashal@kernel.org>, Johan Alvarado <contact@c127.dev>,
- =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>,
- Christian Marangi <ansuelsmth@gmail.com>,
- "Nazle Asmade, Muhammad Nazim Amirul"
- <muhammad.nazim.amirul.nazle.asmade@altera.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
- linux-arm-kernel@lists.infradead.org
-References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_025335_908610_AB2D7BF6 
-X-CRM114-Status: GOOD (  29.32  )
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH v5 14/22] objtool: Reuse string references
+From: Miroslav Benes <mbenes@kernel.org>
+To: x86@kernel.org
+Cc: linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
+ Peter Zijlstra <peterz@infradead.org>, 
+ Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
+ Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
+ Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, Petr Mladek <pmladek@suse.com>, 
+ Miroslav Benes <mbenes@kernel.org>
+In-Reply-To: <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <250e72a3868f6302566a9b41f8bcca6499a98e24.1797232818.git.jpoimboe@kernel.org>
+Date: Wed, 23 Dec 2026 11:54:36 +0100
+Message-Id: <179802327634.22970.16347335833279295523.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5043; i=mbenes@kernel.org;
+ h=from:subject:message-id; bh=7BzUbjtdxmwmNUG4vxLG1TRDebyqQOJjkNMx81P9wLo=;
+ b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmztFXm7/jqW3ltUwHrO8pPGzJcnJKZ0aTyV7jcUepawM
+ mDtlhNXOhn9WRgYORgsxRRZXu91ljOckmugWf3uLswgViaQKdIiDQxAwMLAl5uYV2qkY6Rnqm2o
+ Zwhk6BgxcHEKwFTrmrL/L+05lh/g3vLu2P8jRrd2uvtrB6h+/8nAli7jEL5jy9bi5c/fG7Ve0Hq
+ idbYk+EnX5uTLZkdZKpmuGgla/tlqfORC0YPKT0cFGB3Yq+Kf8G+yCuVP7LM4uq1PYfETTplNK9
+ SPnJFxOWGocOtk8tei1HUzXXnfmt07vep9wNTO/43b0gp3hK5JD2Bp/5foos+hdMNc3i9bZCXrp
+ ZXyXT0a7wPf/haIVP8ll3jppFjKXtEnr07LRN6+fFGS9ZFxTWN837MCkWOTgzRKAuTvXJK90ON9
+ NDllkuTPV4lchp6fXSa+2n1gY9yHNpF7L4o/Za0PuOP3Vfhg9zctox2bdt7NjjgZ0l31Z425jhv
+ rtsJzAA==
+X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
+ fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,142 +86,144 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Charlie,
-
-On 12/23/26 05:47, Charlie Jenkins via B4 Relay wrote:
-> From: Charlie Jenkins <charjenkins@tesla.com>
+> For duplicate strings, elf_add_string() just blindly adds duplicates.
 > 
-> Commit d21a374995df ("net: stmmac: raise TX completion interrupt at the end
-> of an xmit burst") sets the IC bit on the last frame of every xmit burst.
-> Traffic that is sent one frame per xmit then gets an IC on every frame and
-> tx-frames coalescing no longer has any effect. Without coalescing, these
-> extra interrupts can start starving other processes.
+> That can be a problem for arm64 which often uses two consecutive
+> instructions (and corresponding relocations) to put an address into a
+> register, like:
 > 
-> If the TX coalescing timer is already pending, a TX clean is guaranteed
-> within tx-usecs, so the end-of-burst IC is not needed. Only set it when the
-> timer is idle. A frame sent after an idle period will complete immediately.
+>   d8:   90000001        adrp    x1, 0 <meminfo_proc_show>       d8: R_AARCH64_ADR_PREL_PG_HI21  .rodata.meminfo_proc_show.str1.8
+>   dc:   91000021        add     x1, x1, #0x0    dc: R_AARCH64_ADD_ABS_LO12_NC   .rodata.meminfo_proc_show.str1.8
 > 
-> Fixes: d21a374995df ("net: stmmac: raise TX completion interrupt at the end of an xmit burst")
-> Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
+> Referencing two different addresses in the ADRP+ADD pair would corrupt
+> the memory access.  Avoid that by detecting and reusing duplicates when
+> cloning string relocs.
+> 
+> Acked-by: Song Liu <song@kernel.org>
+> Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
 > ---
-> On my hardware with a udp/tcp mixed workload:
-> 
->                                pkts/irq   pkts/ic
->   Before d21a374995df           24.20      24.41
->   After d21a374995df            2.22       2.11
->   After this series             8.23       6.18
-> 
-> Before commit d21a374995df ("net: stmmac: skip end-of-burst TX IC while the
-> TX timer is pending"), the IC rate was close to the default tx-frames
-> setting of 25. After it, every burst raises its own interrupt, one for
-> every ~2 packets here, and one per packet for traffic that is never
-> batched.
-> 
-> This series is a middle ground. Packets sent while the TX coalescing timer
-> is already pending are coalesced, while a packet sent after an idle period
-> still raises an interrupt and completes promptly.
-
-There's still the possibility that this regresses the BBR use-case that
-d21a374995df fixed though ?
-
-If we want to even things out even further, I think we could lower the default
-value for the tx coalescing to something like 1ms now.
-
-The value of 5ms that was problematic for Johan came from another performance
-regression on ipq806x, reported by Christian [1]. However, this problem has
-been solved since then by Nazim [2], I tested on ipq806x and indeed the perf
-regression is gone on ipq806x even with a 1ms coalescing timer.
-
-I haven't tested BBR with this series though, but it'd make sense to lower
-the default timer to 1ms alongside this change.
-
-[1]: https://lore.kernel.org/netdev/20231018123550.27110-1-ansuelsmth@gmail.com/
-[2]: https://lore.kernel.org/netdev/20260529064659.32287-1-muhammad.nazim
-
-
-Side note, you're missing the tree name in the patch, please follow this :
-
-https://docs.kernel.org/process/maintainer-netdev.html
-
-net-next is closed for now, it'll re-open in 2 weeks, please re-send at that moment.
-
-Thanks,
-
-Maxime
-
-> ---
->  drivers/net/ethernet/stmicro/stmmac/stmmac_main.c | 20 +++++++++++++++-----
->  1 file changed, 15 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> index 296ada1990f90..2b6c91dae3b71 100644
-> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
-> @@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
->  	return ret;
+>  tools/objtool/elf.c                 | 34 ++++++++++++++++++++++++-----
+>  tools/objtool/include/objtool/elf.h |  3 ++-
+>  tools/objtool/klp-diff.c            |  4 +++-
+>  3 files changed, 33 insertions(+), 8 deletions(-)
+>
+> diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+> index 8bf225d70d91..f7dda8ce95d2 100644
+> --- a/tools/objtool/elf.c
+> +++ b/tools/objtool/elf.c
+> @@ -1379,9 +1379,32 @@ struct elf *elf_create_file(GElf_Ehdr *ehdr, const char *name)
+>  	return elf;
 >  }
 >  
-> +static struct napi_struct *stmmac_tx_napi(struct stmmac_priv *priv,
-> +					  struct stmmac_tx_queue *tx_q)
-> +{
-> +	struct stmmac_channel *ch = &priv->channel[tx_q->queue_index];
+> -unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
+> +int elf_find_string(struct elf *elf, struct section *strtab, const char *str)
+>  {
+> -	unsigned int offset;
+> +	char *d_buf;
+> +	int i;
 > +
-> +	return tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
+> +	if (!strtab->data)
+> +		return -1;
+> +
+> +	d_buf = strtab->data->d_buf;
+> +
+> +	for (i = 0; i < strtab->data->d_size; i += strlen(d_buf + i) + 1) {
+> +		if (!strcmp(d_buf + i, str))
+> +			return i;
+> +	}
+> +
+> +	return -1;
 > +}
 > +
->  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
->  {
->  	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
->  	u32 tx_coal_timer = priv->tx_coal_timer[queue];
-> -	struct stmmac_channel *ch;
->  	struct napi_struct *napi;
+> +/*
+> + * Add a static string to the strtab section.
+> + *
+> + * Returns string offset on success, -1 on error.
+> + */
+> +int elf_add_string(struct elf *elf, struct section *strtab, const char *str)
+> +{
+> +	void *data;
 >  
->  	if (!tx_coal_timer)
->  		return;
+>  	if (!strtab)
+>  		strtab = find_section_by_name(elf, ".strtab");
+> @@ -1395,12 +1418,11 @@ unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char
+>  		return -1;
+>  	}
 >  
-> -	ch = &priv->channel[queue];
-> -	napi = tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
-> +	napi = stmmac_tx_napi(priv, tx_q);
+> -	offset = ALIGN(sec_size(strtab), strtab->sh.sh_addralign);
+> -
+> -	if (!elf_add_data(elf, strtab, str, strlen(str) + 1))
+> +	data = elf_add_data(elf, strtab, str, strlen(str) + 1);
+> +	if (!data)
+>  		return -1;
 >  
->  	/* Arm timer only if napi is not already scheduled.
->  	 * Try to cancel any timer if napi is scheduled, timer will be armed
-> @@ -4707,7 +4713,9 @@ static netdev_tx_t stmmac_tso_xmit(struct sk_buff *skb, struct net_device *dev)
->  		set_ic = true;
->  	else if (!tx_coal)
->  		set_ic = false;
-> -	else if (!netdev_xmit_more())
-> +	else if (!netdev_xmit_more() &&
-> +		 (!hrtimer_active(&tx_q->txtimer) ||
-> +		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
->  		set_ic = true;
->  	else if (tx_packets > tx_coal)
->  		set_ic = true;
-> @@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
->  		set_ic = true;
->  	else if (!tx_coal)
->  		set_ic = false;
-> -	else if (!netdev_xmit_more())
-> +	else if (!netdev_xmit_more() &&
-> +		 (!hrtimer_active(&tx_q->txtimer) ||
-> +		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
->  		set_ic = true;
->  	else if (tx_packets > tx_coal)
->  		set_ic = true;
-> 
-> ---
-> base-commit: 8092f60a2062c617212ef365fc78259a89286a02
-> change-id: 20261221-stmmac_burst-de28b76f9d71
-> 
-> Best regards,
-> --  
-> Charlie Jenkins <charjenkins@tesla.com>
+> -	return offset;
+> +	return data - strtab->data->d_buf;
+>  }
+>  
+>  void *elf_add_data(struct elf *elf, struct section *sec, const void *data, size_t size)
+> diff --git a/tools/objtool/include/objtool/elf.h b/tools/objtool/include/objtool/elf.h
+> index 092c7c8baaa0..34572d8fccc6 100644
+> --- a/tools/objtool/include/objtool/elf.h
+> +++ b/tools/objtool/include/objtool/elf.h
+> @@ -189,7 +189,8 @@ struct symbol *elf_create_section_symbol(struct elf *elf, struct section *sec);
+>  void *elf_add_data(struct elf *elf, struct section *sec, const void *data,
+>  		   size_t size);
+>  
+> -unsigned int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
+> +int elf_find_string(struct elf *elf, struct section *strtab, const char *str);
+> +int elf_add_string(struct elf *elf, struct section *strtab, const char *str);
+>  
+>  struct reloc *elf_create_reloc(struct elf *elf, struct section *sec,
+>  			       unsigned long offset, struct symbol *sym,
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index e7ebbc153add..b5010ac738dd 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
+> @@ -1593,7 +1593,9 @@ static int clone_reloc(struct elfs *e, struct reloc *patched_reloc,
+>  
+>  		__dbg_clone("\"%s\"", escape_str(str));
+>  
+> -		addend = elf_add_string(e->out, out_sym->sec, str);
+> +		addend = elf_find_string(e->out, out_sym->sec, str);
+> +		if (addend == -1)
+> +			addend = elf_add_string(e->out, out_sym->sec, str);
+>  		if (addend == -1)
+>  			return -1;
+
+I did not check but I guess the compiler will optimize this nicely :)
+
+>  	}
+
+> sashiko-bot@kernel.org <sashiko-bot@kernel.org>:
+>
+> [Severity: Low]
+> Does calling elf_find_string() on every cloned string relocation make string
+> cloning quadratic in klp-diff?
+>
+> Previously elf_add_string() appended via elf_add_data() with power-of-two
+> overallocation for amortized linear scaling.  Now clone_sym_relocs() ->
+> clone_reloc() linearly scans the entire section from offset 0 on each string
+> relocation, calling both strcmp() and strlen() on every prior string.
+>
+> When many functions share a string section like .rodata.str1.1, this makes
+> large livepatch builds quadratic, and the second half of each arm64 adrp+add
+> pair for a new string always rescans to the tail.  Indexing section strings
+> in a hash table would keep lookup and insertion amortized linear.
+>
+> via: https://patch.msgid.link/sashiko-outbox-268032@kernel.org
+
+I think that the optimization could be done later in a separate patch.
+
+-- 
+Miroslav
 
 
