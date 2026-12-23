@@ -2,77 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C995C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC15606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qv2q8+fi;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=ICWZP515
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mpPTjYcf;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=asukR4lv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=gcLYjicUZI0xIncqMFmM9l1e3T+aX3/HAjEQkhXTTjQ=; b=Qv2q8+fiLoJu7M
-	VxcKeM51gAJcl+rfAqaBL4VDL4vfX2/JMMYhgnc16/7XN2YuXP7h/n+tlAQwFHqxMW8aVp3Kt1nnR
-	IJAWsEYdhE6LsKiIWq+B/ELHi3RH5+IbLO08ACSwheTtxXgOTmiZT9CK6HZPdeot/e8uXevaPBEi7
-	g3nOa/kgJGYaFOIgB7+1F5g3bEIfuGy+o2uYDwDhkfz4fX4p5SPkaoXILJj63LT5i0paz4InEDYE1
-	H6rHX1Y5UFPyS1EKkjMb+BNt+qvZgj794115O9Pd4B+91TQTidEyoyLOvxvK4I64siOzzRpccVzlI
-	kZb78SN7YeTvKHStNiAw==;
+	List-Owner; bh=xfmGM6dlWj6q8dN/MRiN8RV/v2hz1rhrVtK7qi2E2Ok=; b=mpPTjYcfPtM9Uk
+	9T0fQAdmlqALonCuc8Ky/9LV5l19Yxsb4lUk+a5Vcbm8z51yOb3UjTy0GNUnfyQc+/sripAQ/SvOR
+	Bbw53GZSqCRXKzuMKyLbXKuZNz58tR85egVRRrncit91WBgAsmvk3EQGfrEoKk/7m7UrFp1g67YLP
+	9Kuxayx1ysEFgchz2MFBMsQQm3+3RhUXGi8bkKpH62dGwM3bFSbez+ZmCOPg9l3aTVYV17Cko08ak
+	TULus3BVgnlgcCwecqGXI758yKg9ExTc778em++VpPi7hY3Uy00GFDf+zCZ12ihTcj98FCDLn77zS
+	uz2mjo+poLnJ/mbLw1uQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDKl-0000000CGcV-3QTn;
-	Wed, 23 Dec 2026 03:48:11 +0000
-Received: from mail-pf1-x430.google.com ([2607:f8b0:4864:20::430])
+	id 1xgDKn-0000000CGhC-45ZU;
+	Wed, 23 Dec 2026 03:48:14 +0000
+Received: from mail-ot1-x332.google.com ([2607:f8b0:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDGB-0000000CEp5-09eI
+	id 1xgDIf-0000000CFoX-36FW
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:43:30 +0000
-Received: by mail-pf1-x430.google.com with SMTP id d2e1a72fcca58-8e0aee413c2so519606b3a.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:43:26 -0800 (PST)
+	Wed, 23 Dec 2026 03:46:07 +0000
+Received: by mail-ot1-x332.google.com with SMTP id 46e09a7af769-86649c37069so964433a34.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:46:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997406; x=1798602206; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1797997561; x=1798602361; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gcLYjicUZI0xIncqMFmM9l1e3T+aX3/HAjEQkhXTTjQ=;
-        b=ICWZP515GRPaeGjruG1cC4T61uljBzxmwoFhsfIu4OkMY12bTYHytb+lL5zXfJSYDR
-         w2Tz73dKxK1ctPzhhvGiDbt5RfJTxMzPn6oW+RqV9aFLDoIw3qCeGXkPbrNa+a+htsNu
-         LGO93HrafIQx77/8EsdS95s/YOlMbb6iDYU16H1DOsPM2pD5WJygsTkvYBuxYxWS3KGo
-         Tk5vnqBtwpDC11CpZZfYZl115y8KFkJLuoVKzkSuPv2FtpB3lvZMgaH6ltFLBwnzgeVn
-         p7Y7XUpnCIvlAeprfZJaS9xoCvr3t8C3t6LXf0dtC/gQ0107r0LALpcChhirowBuqQXM
-         5NWQ==
+        bh=xfmGM6dlWj6q8dN/MRiN8RV/v2hz1rhrVtK7qi2E2Ok=;
+        b=asukR4lv3shPDY425IGXIN5sGSci9w5XfAnkfMEDOTmE/7MuYUcUxnxzv/zuK+mxyN
+         gyBt+8F3NJVsw8QnxAurUUHoAbT6/7X+F+Ht6ce4SuxXZFpGsFa2Dct3BN/zbmYsEcGz
+         tAEeGPGJN4CsObKbXmk3h93a0eJ9YJACVlkilQKg5+wCtU+JWIT4VY67XWOMgdK0oY59
+         ctUsk5D6wFieepsBATtxRq0n3YtzEbysI9buRzWQqwXEQ75Du5Iy9jAbaOFpyxyYab6V
+         xM9r6dD5L4iqduu2GD531ToWVP7195FrY9A5xUCHljP0jslVsdgTKki2nZ4MN7oQ2DuI
+         oS3g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997406; x=1798602206;
+        d=1e100.net; s=20260707; t=1797997561; x=1798602361;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gcLYjicUZI0xIncqMFmM9l1e3T+aX3/HAjEQkhXTTjQ=;
-        b=tq9nrqh2RjADGJCbiI50+JK30OPVHdlKtLGUFh2TEOhAwByyuohgKb/0oZA6mhZ5V+
-         c2v2LYVgWVB+X+iBeLXQjiG0YRmRGMv3zYmJ1ALYEVYcnnvTXrxYpB+kLwTo5LZu0b03
-         TA9kKOrMW/8VfAt3SMHc3UCrnT+iL0FIM4t+s4QiEMqFqPMHALOx3Yr6rKFV6hye///O
-         Vb4vpR/9cyjQpRjSFVt5L1wNxNuu95O4Zw1ufn8D4XwIGswADRxvR1c0KNw/Ptrp0ood
-         HiEAncRVyBpC26Y1x4RbsC7Hzgj8UpIuv+4noSeIanoSPl/MbpqIwIeenj7T9eejf5FZ
-         H7ig==
-X-Forwarded-Encrypted: i=1; AL+hErFHl1sEfdOgEpDFBzNlZQFUmS+sSmydcMXUOoAowuHQqWTRFXbQ7SZTkMRvEx2T9KcmFVenAqGoJe3NfdjW7pbE@lists.infradead.org
-X-Gm-Message-State: AB4q+uEmGe1PiRaAl37o7+oAMFrW3oe7l+1yhzllgGlTgRWEEu95U0ON
-	0bBnf3Jaclsk4zX4UylPb1t5+XXV+qfbH1DGAnoQUZtJCGSCJv+wZz7QgQBP4+q7qhA=
-X-Gm-Gg: AZFdTZfxSohURBg08AmWhEJwO6Otk/1RM4EM3QouMc29nw9FmevRipWFOPw9NhfFbbA
-	h9iP1ukAT5E4ToYrqfr5fXlWA3RQcGRQR+Ea1ASo/SAW2qjXGTd9M59/3+4hFdoo1Tiqx3F6XDp
-	h9cyPZ6ev+B8UVR+46EHkyVeUgRK7Ln65TnQjeqvBCrhdHUAUKnNhTNtBxXc5PLI3JcsC2a5UF5
-	vMTNcpdWaSJ5A4O2VSCjrMmJMmaXIEK7hy5PhfOK+Z7/IkjKepKj9jFW4+jVXgGaQoww08KjTEA
-	qxBXMNgfg08Ipaf56a5jAgT3G04I0SOIzFC/OSkqnEnsw3+899QnSA5JNVSOqY1eG8d5JMoq7yP
-	J6P1lZ7DWCwNCxyxV5wtfNNElzq+XiKXnnVvzE5tO+0tM8KFPkwsLadPTyfKVSbgp7wPqnyLYET
-	+s5ZbPVbDjo0aG7ALUrDqyPPT9G+zXOBabN7da9LMFE2lfV2pislduXgwWMJM+c+NwbiieAo6UC
-	Y2O3l/kRD1UEzm50tE6bpHHPH7wx6FngcxOz/cxd2iisT086/C+vva/P01BT5Z4v2RU1IxBbk1O
-	gDyRC2x2QSXSX96kd4XXs31ThkMvpjPLR5hGh8N//LpZpsOCFkrOLSle8ch/3Xg7jIzSbqaGucg
-	LdJvCX3wOIL4G
-X-Received: by 2002:a05:6a00:14d5:b0:8f2:37f8:685e with SMTP id d2e1a72fcca58-8f274c10764mr3569966b3a.3.1797997405592;
-        Tue, 22 Dec 2026 19:43:25 -0800 (PST)
+        bh=xfmGM6dlWj6q8dN/MRiN8RV/v2hz1rhrVtK7qi2E2Ok=;
+        b=c2KrROCv56i0xDkaWxVBL+z8zLpRuwLNPYU+WjrWLSs8vY9zG2IpIy7S0UscEbP1aX
+         rMMdjNgue8Mb2xAp2xodGNH6KpAW9t9xJB0WFD5r/EygnsgCFUOGAMZ/J1VnWxtGbMwU
+         09vIzYXIp/3TrvJTQcUmDxyJCiCvipPZcQmC5TfEaQ8kr9aqPct41q25WjSXgZP3E1Si
+         L5yyXu+9CeF5sSxJ1ghRK/v9jcGj+7rtIWlB6vPypfJoIYcCqtAol4AHS+QQ9XeKsjaJ
+         ZqeifvXuTNbnGfNtiDMaMuSC4W/5FV2wSN2WTCoOCorS1wvjrvf1c22V11v5wvIO1Q6l
+         7GCQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeJMfTw70nAm+k8dzUCFDG8+sSwJAicWIlo7toOkf2cSYFTiLupAorcx9jOxFhGwJnnC5V2/jJWpCaufgFFM63@lists.infradead.org
+X-Gm-Message-State: AB4q+uEcftjeypZHMMpBZi2z6VQxFSuDH2CgDHBbWa34dIpgqS0eJy9K
+	Bvf7RPN++ixZHiJhN+XdL/5oTe5+UzN7SBOIZPOLghv4OCb+vnrPIcmOrX3wZ4UHIl5vLmTVPdT
+	qG6No5ic=
+X-Gm-Gg: AZFdTZdnjAjfPsZBGq4BNEO858KczBgnali1NzTZWT+tT+9ep1xBqnoIX89ET4NtDD1
+	IXq0DtJ0vF9zpcGPuFtNYQkEmiWbx3QmTOl2YYcT2wAbyaEUILngQhSopCG+Jl52AXWGcLOjpCl
+	RMSsE7a7HWUG3zziZu73PAVd/MPt0agFa2LSPErZGVL7jNteKVhEAVFZQHN+HkboxAGsIwPnjbi
+	pjFKIbMGTuPNsPnluE4ycC134vCckjfT9U1Pa5Rogm9jhJnXg3xnhj6MwLp8XnBE4aQS8rLD2HJ
+	wNeYHZ3PmYT+s91MIIM3J26fKBCCyGkvi8AQPyk+H01TO4IEfIKvNKj+OWhTG5qHshqIX31xVB2
+	z9mflNyMVbhMBdrJelAuK0jZAQO/CAqcyzXWlXVthQENU88VsFto2CFTK0NIVuAm7f1NI+X4AD8
+	JujMf+spVtNFgN9aqABSlYDzmCMB7R0sa5lfVIbVRd6CHofI/vaUk6CFo8U6fkJC+m4RH2NwTCm
+	7VNadQRPnxIrqFkKegOgsADZv2IzbJluf/uQYuTCCaBz8/Dh64dP4D7cF8QWTBfC93lebfn4fCr
+	EBnjTaLN/mViY9Yd/MJY5SDlCe/BB86dCuZTZdIiQikogIVq66Nw+eipS3XpeUVbSEIEfujhbdh
+	k+pZ0W+P+fHWh
+X-Received: by 2002:a17:90b:5109:b0:3bb:96bb:d146 with SMTP id 98e67ed59e1d1-3bbbbbd6d7cmr3775238a91.67.1797997252236;
+        Tue, 22 Dec 2026 19:40:52 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.43.16
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.40.42
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:43:25 -0800 (PST)
+        Tue, 22 Dec 2026 19:40:51 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -101,9 +102,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 24/25] resctrl: Add KUnit tests for named policies
-Date: Wed, 23 Dec 2026 11:39:19 +0800
-Message-Id: <20261223033920.69380-25-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 08/25] arm_mpam: Record MSC request PARTID limits and RIS entry counts
+Date: Wed, 23 Dec 2026 11:39:03 +0800
+Message-Id: <20261223033920.69380-9-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -111,8 +112,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_194327_147148_15CF12A8 
-X-CRM114-Status: GOOD (  22.92  )
+X-CRM114-CacheID: sfid-20261222_194604_586515_6F3D4F44 
+X-CRM114-Status: GOOD (  15.48  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,971 +133,104 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test parsing, composition and failure handling in the generic policy
-layer independently of allocation hardware.
+An MSC can accept more request PARTIDs than a narrowing RIS has entries.
+Record the limits separately so policy groups can use the larger request
+range and identity mappings fit the internal range.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- fs/resctrl/.kunitconfig  |   6 +
- fs/resctrl/Kconfig       |  12 +
- fs/resctrl/internal.h    |   4 +
- fs/resctrl/policy.c      |   4 +
- fs/resctrl/policy_test.c | 865 +++++++++++++++++++++++++++++++++++++++
- fs/resctrl/rdtgroup.c    |   9 +
- 6 files changed, 900 insertions(+)
- create mode 100644 fs/resctrl/.kunitconfig
- create mode 100644 fs/resctrl/policy_test.c
+ drivers/resctrl/mpam_devices.c  | 23 ++++++++++++++---------
+ drivers/resctrl/mpam_internal.h |  5 +++++
+ 2 files changed, 19 insertions(+), 9 deletions(-)
 
-diff --git a/fs/resctrl/.kunitconfig b/fs/resctrl/.kunitconfig
-new file mode 100644
-index 000000000..e3340f3a8
---- /dev/null
-+++ b/fs/resctrl/.kunitconfig
-@@ -0,0 +1,6 @@
-+CONFIG_KUNIT=y
-+CONFIG_ARM64_MPAM=y
-+CONFIG_ARM64_MPAM_DRIVER=y
-+CONFIG_ARM64_MPAM_RESCTRL_FS=y
-+CONFIG_RESCTRL_FS=y
-+CONFIG_RESCTRL_FS_KUNIT_TEST=y
-diff --git a/fs/resctrl/Kconfig b/fs/resctrl/Kconfig
-index 21671301b..2724bb7ba 100644
---- a/fs/resctrl/Kconfig
-+++ b/fs/resctrl/Kconfig
-@@ -37,3 +37,15 @@ config RESCTRL_RMID_DEPENDS_ON_CLOSID
- 	  Enabled by the architecture when the RMID values depend on the CLOSID.
- 	  This causes the CLOSID allocator to search for CLOSID with clean
- 	  RMID.
-+
-+config RESCTRL_FS_KUNIT_TEST
-+	bool "KUnit tests for resctrl named policies" if !KUNIT_ALL_TESTS
-+	depends on KUNIT=y
-+	depends on RESCTRL_FS
-+	default KUNIT_ALL_TESTS
-+	help
-+	  Tests generic named allocation policies, composition, parser
-+	  validation, group bindings and backend error propagation using
-+	  a mock policy backend. This does not add a filesystem ABI.
-+
-+	  If unsure, say N.
-diff --git a/fs/resctrl/internal.h b/fs/resctrl/internal.h
-index b04b84e9d..9562d55e4 100644
---- a/fs/resctrl/internal.h
-+++ b/fs/resctrl/internal.h
-@@ -353,6 +353,10 @@ extern enum resctrl_event_id mba_mbps_default_event;
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 02ae535be..6daf19914 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -1140,24 +1140,20 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+ 	}
  
- void rdt_last_cmd_clear(void);
+ 	/*
+-	 * RIS with PARTID narrowing don't have enough storage for one
+-	 * configuration per PARTID. If these are in a class we could use,
+-	 * reduce the supported partid_max to match the number of intpartid.
+-	 * If the class is unknown, just ignore it.
++	 * Record internal PARTID (physical) capacity for usable narrowing
++	 * RIS. The MSC retains its separate request PARTID (logical) limit.
+ 	 */
+ 	if (FIELD_GET(MPAMF_IDR_HAS_PARTID_NRW, ris->idr) &&
+ 	    class->type != MPAM_CLASS_UNKNOWN) {
+-		u16 partid_max;
+ 		u32 nrwidr;
  
-+#ifdef CONFIG_RESCTRL_FS_KUNIT_TEST
-+void rdt_last_cmd_init(void);
-+#endif
-+
- void rdt_last_cmd_puts(const char *s);
+ 		err = mpam_read_partsel_reg(msc, PARTID_NRW_IDR, &nrwidr);
+ 		if (err)
+ 			return err;
  
- __printf(1, 2)
-diff --git a/fs/resctrl/policy.c b/fs/resctrl/policy.c
-index 735da62f8..19defed89 100644
---- a/fs/resctrl/policy.c
-+++ b/fs/resctrl/policy.c
-@@ -970,3 +970,7 @@ void resctrl_policy_teardown(void)
- 	WRITE_ONCE(policies_dir, NULL);
- 	WRITE_ONCE(policy_ops, NULL);
- }
-+
-+#ifdef CONFIG_RESCTRL_FS_KUNIT_TEST
-+#include "policy_test.c"
-+#endif
-diff --git a/fs/resctrl/policy_test.c b/fs/resctrl/policy_test.c
-new file mode 100644
-index 000000000..0175a839a
---- /dev/null
-+++ b/fs/resctrl/policy_test.c
-@@ -0,0 +1,865 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * This file is included into policy.c so it can exercise the generic policy
-+ * model directly without adding test-only interfaces to the production code.
-+ */
-+
-+#include <linux/cpu.h>
-+#include <kunit/test.h>
-+
-+struct policy_test_fixture {
-+	struct rdt_resource res;
-+	struct rdt_ctrl_domain dom[2];
-+	struct resctrl_schema schema;
-+	struct rdt_resource mb_res;
-+	struct rdt_ctrl_domain mb_dom;
-+	struct resctrl_schema mb_schema;
-+	struct rdtgroup group[2];
-+	struct resctrl_policy policy;
-+	struct resctrl_group_policy state[2];
-+	struct resctrl_policy *selected[2][2];
-+	bool l3_schema_added;
-+	bool mb_schema_added;
-+	bool state_added[2];
-+};
-+
-+static bool mock_supports = true;
-+static u32 mock_num_closid = 8;
-+static int mock_init_ret;
-+static int mock_apply_ret;
-+static int mock_retire_ret;
-+static int mock_get_ret;
-+static u32 mock_get_value;
-+static unsigned int mock_init_calls;
-+static unsigned int mock_apply_calls;
-+static unsigned int mock_retire_calls;
-+static u32 mock_init_closid;
-+static u32 mock_retire_closid;
-+static bool mock_init_private;
-+static bool mock_retire_private;
-+static unsigned int mock_update_count;
-+static u32 mock_update_closids[2];
-+static struct resctrl_policy_control mock_seen[8];
-+static unsigned int mock_seen_count;
-+
-+static bool mock_supports_domain(struct rdt_resource *r, struct rdt_ctrl_domain *d)
-+{
-+	return mock_supports;
-+}
-+
-+static u32 mock_num_closid_fn(void)
-+{
-+	return mock_num_closid;
-+}
-+
-+static int mock_init(u32 closid, bool private)
-+{
-+	mock_init_calls++;
-+	mock_init_closid = closid;
-+	mock_init_private = private;
-+	return mock_init_ret;
-+}
-+
-+static int mock_apply(const struct resctrl_policy_update *updates, unsigned int count)
-+{
-+	unsigned int i, j;
-+
-+	mock_apply_calls++;
-+	mock_update_count = count;
-+	mock_seen_count = 0;
-+	for (i = 0; i < count && i < ARRAY_SIZE(mock_update_closids); i++) {
-+		mock_update_closids[i] = updates[i].closid;
-+		for (j = 0; j < updates[i].num_controls &&
-+		     mock_seen_count < ARRAY_SIZE(mock_seen); j++)
-+			mock_seen[mock_seen_count++] = updates[i].controls[j];
-+	}
-+	return mock_apply_ret;
-+}
-+
-+static int mock_retire(u32 closid, bool private)
-+{
-+	mock_retire_calls++;
-+	mock_retire_closid = closid;
-+	mock_retire_private = private;
-+	return mock_retire_ret;
-+}
-+
-+static int mock_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
-+			   u32 closid, enum resctrl_conf_type type, u32 *value)
-+{
-+	if (mock_get_ret)
-+		return mock_get_ret;
-+	*value = mock_get_value;
-+	return 0;
-+}
-+
-+static const struct resctrl_policy_ops mock_ops = {
-+	.supports_domain	= mock_supports_domain,
-+	.num_closid		= mock_num_closid_fn,
-+	.init			= mock_init,
-+	.apply			= mock_apply,
-+	.retire			= mock_retire,
-+	.get_config		= mock_get_config,
-+};
-+
-+static void mock_reset(void)
-+{
-+	mock_supports = true;
-+	mock_num_closid = 8;
-+	mock_init_ret = 0;
-+	mock_apply_ret = 0;
-+	mock_retire_ret = 0;
-+	mock_get_ret = 0;
-+	mock_get_value = 0;
-+	mock_init_calls = 0;
-+	mock_apply_calls = 0;
-+	mock_retire_calls = 0;
-+	mock_init_closid = 0;
-+	mock_retire_closid = 0;
-+	mock_init_private = false;
-+	mock_retire_private = false;
-+	mock_update_count = 0;
-+	mock_seen_count = 0;
-+	memset(mock_update_closids, 0, sizeof(mock_update_closids));
-+	memset(mock_seen, 0, sizeof(mock_seen));
-+}
-+
-+static void policy_test_lock(void)
-+{
-+	cpus_read_lock();
-+	mutex_lock(&rdtgroup_mutex);
-+}
-+
-+static void policy_test_unlock(void)
-+{
-+	mutex_unlock(&rdtgroup_mutex);
-+	cpus_read_unlock();
-+}
-+
-+static void policy_test_cleanup(void *ctx)
-+{
-+	struct policy_test_fixture *fx = ctx;
-+	int i;
-+
-+	policy_test_lock();
-+	if (!policy_ops)
-+		policy_ops = &mock_ops;
-+	for (i = 0; i < 2; i++)
-+		if (fx->group[i].policy)
-+			resctrl_policy_retire_group(&fx->group[i]);
-+	for (i = 0; i < 2; i++) {
-+		if (fx->state_added[i])
-+			list_del_init(&fx->state[i].list);
-+		list_del_init(&fx->dom[i].hdr.list);
-+	}
-+	if (fx->l3_schema_added)
-+		list_del_init(&fx->schema.list);
-+	if (fx->mb_schema_added)
-+		list_del_init(&fx->mb_schema.list);
-+	list_del_init(&fx->mb_dom.hdr.list);
-+
-+	INIT_LIST_HEAD(&resctrl_policies);
-+	INIT_LIST_HEAD(&resctrl_policy_groups);
-+	policy_ops = NULL;
-+	policy_cleanup_failed = false;
-+	policies_dir = NULL;
-+	policy_groups_dir = NULL;
-+	kfree(fx->policy.controls);
-+	fx->policy.controls = NULL;
-+	policy_test_unlock();
-+}
-+
-+static struct policy_test_fixture *policy_fixture_init(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx;
-+	int i;
-+
-+	fx = kunit_kzalloc(test, sizeof(*fx), GFP_KERNEL);
-+	if (!fx)
-+		return NULL;
-+
-+	mock_reset();
-+	policy_test_lock();
-+	if (resctrl_mounted || rdtgroup_default.kn || policy_cleanup_failed) {
-+		policy_test_unlock();
-+		kunit_skip(test, "resctrl is mounted or quarantined");
-+	}
-+	rdt_last_cmd_init();
-+	INIT_LIST_HEAD(&resctrl_policies);
-+	INIT_LIST_HEAD(&resctrl_policy_groups);
-+	policy_ops = &mock_ops;
-+	policy_cleanup_failed = false;
-+	policies_dir = NULL;
-+	policy_groups_dir = NULL;
-+
-+	INIT_LIST_HEAD(&fx->res.ctrl_domains);
-+	fx->res.rid = RDT_RESOURCE_L3;
-+	fx->res.name = "L3";
-+	fx->res.alloc_capable = true;
-+	fx->res.schema_fmt = RESCTRL_SCHEMA_BITMAP;
-+	fx->res.cache.cbm_len = 8;
-+	fx->res.cache.min_cbm_bits = 1;
-+	fx->res.cache.arch_has_sparse_bitmasks = true;
-+	fx->res.policy_ops = &mock_ops;
-+	for (i = 0; i < 2; i++) {
-+		fx->dom[i].hdr.id = i;
-+		fx->dom[i].hdr.type = RESCTRL_CTRL_DOMAIN;
-+		fx->dom[i].hdr.rid = RDT_RESOURCE_L3;
-+		INIT_LIST_HEAD(&fx->dom[i].hdr.list);
-+		list_add_tail(&fx->dom[i].hdr.list, &fx->res.ctrl_domains);
-+	}
-+	strscpy(fx->schema.name, "L3", sizeof(fx->schema.name));
-+	fx->schema.fmt_str = "%d=%x";
-+	fx->schema.conf_type = CDP_NONE;
-+	fx->schema.res = &fx->res;
-+	fx->schema.num_closid = 8;
-+	INIT_LIST_HEAD(&fx->schema.list);
-+	list_add_tail(&fx->schema.list, &resctrl_schema_all);
-+	fx->l3_schema_added = true;
-+
-+	INIT_LIST_HEAD(&fx->mb_res.ctrl_domains);
-+	fx->mb_res.rid = RDT_RESOURCE_MBA;
-+	fx->mb_res.name = "MB";
-+	fx->mb_res.alloc_capable = true;
-+	fx->mb_res.schema_fmt = RESCTRL_SCHEMA_RANGE;
-+	fx->mb_res.membw.min_bw = 0;
-+	fx->mb_res.membw.max_bw = 100;
-+	fx->mb_res.membw.bw_gran = 1;
-+	fx->mb_res.policy_ops = &mock_ops;
-+	fx->mb_dom.hdr.id = 0;
-+	fx->mb_dom.hdr.type = RESCTRL_CTRL_DOMAIN;
-+	fx->mb_dom.hdr.rid = RDT_RESOURCE_MBA;
-+	INIT_LIST_HEAD(&fx->mb_dom.hdr.list);
-+	list_add_tail(&fx->mb_dom.hdr.list, &fx->mb_res.ctrl_domains);
-+	strscpy(fx->mb_schema.name, "MB", sizeof(fx->mb_schema.name));
-+	fx->mb_schema.fmt_str = "%d=%u";
-+	fx->mb_schema.conf_type = CDP_NONE;
-+	fx->mb_schema.res = &fx->mb_res;
-+	fx->mb_schema.num_closid = 8;
-+	INIT_LIST_HEAD(&fx->mb_schema.list);
-+	list_add_tail(&fx->mb_schema.list, &resctrl_schema_all);
-+	fx->mb_schema_added = true;
-+
-+	for (i = 0; i < 2; i++) {
-+		fx->group[i].closid = 3 + i;
-+		fx->state[i].group = &fx->group[i];
-+		INIT_LIST_HEAD(&fx->state[i].list);
-+	}
-+	INIT_LIST_HEAD(&fx->policy.list);
-+	policy_test_unlock();
-+
-+	if (kunit_add_action_or_reset(test, policy_test_cleanup, fx))
-+		return NULL;
-+	return fx;
-+}
-+
-+static void fixture_add_group(struct policy_test_fixture *fx, int idx,
-+			      struct resctrl_policy *policy)
-+{
-+	fx->selected[idx][0] = policy;
-+	fx->state[idx].selected = fx->selected[idx];
-+	fx->state[idx].num_selected = 1;
-+	fx->state[idx].managed = true;
-+	policy_test_lock();
-+	list_add_tail(&fx->state[idx].list, &resctrl_policy_groups);
-+	fx->state_added[idx] = true;
-+	policy_test_unlock();
-+}
-+
-+static struct resctrl_policy_control *
-+find_control(struct resctrl_policy_control *controls, unsigned int count,
-+	     struct rdt_resource *res, u32 domain)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < count; i++)
-+		if (controls[i].res == res && controls[i].domain_id == domain)
-+			return &controls[i];
-+	return NULL;
-+}
-+
-+static void test_parse_line_valid(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control *controls = NULL;
-+	unsigned int count = 0;
-+	char buf[] = " L3 :0= 3 ;";
-+	char *line = buf;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	ret = resctrl_policy_parse_line(line, &controls, &count);
-+	policy_test_unlock();
-+
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, count, 1U);
-+	KUNIT_ASSERT_NOT_NULL(test, controls);
-+	KUNIT_EXPECT_PTR_EQ(test, controls[0].res, &fx->res);
-+	KUNIT_EXPECT_EQ(test, controls[0].domain_id, 0U);
-+	KUNIT_EXPECT_EQ(test, controls[0].value, 3U);
-+	kfree(controls);
-+}
-+
-+KUNIT_DEFINE_ACTION_WRAPPER(policy_test_kfree, kfree, const void *);
-+
-+static void test_parse_line_multiple_domains(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control *controls = NULL;
-+	struct resctrl_policy_control *found;
-+	unsigned int count = 0;
-+	char buf[] = "L3:0=1;1=2";
-+	char *line = buf;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	ret = resctrl_policy_parse_line(line, &controls, &count);
-+	policy_test_unlock();
-+
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, policy_test_kfree,
-+							controls), 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_EQ(test, count, 2U);
-+	found = find_control(controls, count, &fx->res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 1U);
-+	found = find_control(controls, count, &fx->res, 1);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 2U);
-+}
-+
-+static void test_parse_line_bandwidth(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control *controls = NULL;
-+	unsigned int count = 0;
-+	char valid[] = "MB:0=50";
-+	char invalid[] = "MB:0=101";
-+	char *line;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	line = valid;
-+	policy_test_lock();
-+	ret = resctrl_policy_parse_line(line, &controls, &count);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, count, 1U);
-+	KUNIT_ASSERT_NOT_NULL(test, controls);
-+	KUNIT_EXPECT_PTR_EQ(test, controls[0].res, &fx->mb_res);
-+	KUNIT_EXPECT_EQ(test, controls[0].value, 50U);
-+	kfree(controls);
-+
-+	controls = NULL;
-+	count = 0;
-+	line = invalid;
-+	policy_test_lock();
-+	ret = resctrl_policy_parse_line(line, &controls, &count);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+	kfree(controls);
-+}
-+
-+static void test_parse_line_invalid_resource(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control *controls = NULL;
-+	unsigned int count = 0;
-+	char unknown[] = "L2:0=1";
-+	char missing_colon[] = "L3";
-+	char empty[] = "";
-+	char *line;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	line = unknown;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EINVAL);
-+	policy_test_unlock();
-+	line = missing_colon;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EINVAL);
-+	policy_test_unlock();
-+	line = empty;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EINVAL);
-+	policy_test_unlock();
-+	kfree(controls);
-+}
-+
-+static void test_parse_line_invalid_domain(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control *controls = NULL;
-+	unsigned int count = 0;
-+	char missing_domain[] = "L3:2=1";
-+	char empty_mask[] = "L3:0=0";
-+	char wide_mask[] = "L3:0=100";
-+	char unsupported[] = "L3:0=1";
-+	char *line;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	line = missing_domain;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -ENOENT);
-+	policy_test_unlock();
-+	line = empty_mask;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EINVAL);
-+	policy_test_unlock();
-+	line = wide_mask;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EINVAL);
-+	policy_test_unlock();
-+
-+	mock_supports = false;
-+	line = unsupported;
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EOPNOTSUPP);
-+	policy_test_unlock();
-+	mock_supports = true;
-+	kfree(controls);
-+}
-+
-+static void test_parse_line_duplicate_domain(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control *controls = NULL;
-+	unsigned int count = 0;
-+	char buf[] = "L3:0=1;0=2";
-+	char *line = buf;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	KUNIT_EXPECT_EQ(test, resctrl_policy_parse_line(line, &controls, &count), -EINVAL);
-+	policy_test_unlock();
-+	kfree(controls);
-+}
-+
-+static void test_merge_controls(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control old_controls[2];
-+	struct resctrl_policy policy = { 0 };
-+	struct resctrl_policy_control *controls;
-+	struct resctrl_policy_control *found;
-+	unsigned int count;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	old_controls[0].res = &fx->res;
-+	old_controls[0].domain_id = 0;
-+	old_controls[0].value = 1;
-+	old_controls[1].res = &fx->res;
-+	old_controls[1].domain_id = 1;
-+	old_controls[1].value = 2;
-+	policy.controls = old_controls;
-+	policy.num_controls = 2;
-+
-+	controls = kmalloc_array(1, sizeof(*controls), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, controls);
-+	controls[0].res = &fx->res;
-+	controls[0].domain_id = 0;
-+	controls[0].value = 3;
-+	count = 1;
-+	ret = resctrl_policy_merge_controls(&policy, &controls, &count);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, policy_test_kfree,
-+							controls), 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_EQ(test, count, 2U);
-+	found = find_control(controls, count, &fx->res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 3U);
-+	found = find_control(controls, count, &fx->res, 1);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 2U);
-+
-+	controls = kmalloc_array(2, sizeof(*controls), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, controls);
-+	controls[0].res = &fx->res;
-+	controls[0].domain_id = 0;
-+	controls[0].value = 7;
-+	controls[1].res = &fx->res;
-+	controls[1].domain_id = 1;
-+	controls[1].value = 8;
-+	count = 2;
-+	ret = resctrl_policy_merge_controls(&policy, &controls, &count);
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, policy_test_kfree,
-+							controls), 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_EQ(test, count, 2U);
-+	found = find_control(controls, count, &fx->res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 7U);
-+	found = find_control(controls, count, &fx->res, 1);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 8U);
-+}
-+
-+static void test_compose_disjoint(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control cache_control;
-+	struct resctrl_policy_control bw_control;
-+	struct resctrl_policy cache = { 0 };
-+	struct resctrl_policy bw = { 0 };
-+	struct resctrl_policy *selected[2] = { &cache, &bw };
-+	struct resctrl_policy_update update = { 0 };
-+	struct resctrl_policy_control *found;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	cache_control.res = &fx->res;
-+	cache_control.domain_id = 0;
-+	cache_control.value = 1;
-+	bw_control.res = &fx->mb_res;
-+	bw_control.domain_id = 0;
-+	bw_control.value = 2;
-+	cache.controls = &cache_control;
-+	cache.num_controls = 1;
-+	bw.controls = &bw_control;
-+	bw.num_controls = 1;
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_compose(selected, 2, NULL, NULL, 0, &update);
-+	policy_test_unlock();
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, policy_test_kfree,
-+							(void *)update.controls), 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_EQ(test, update.num_controls, 2U);
-+	found = find_control((struct resctrl_policy_control *)update.controls,
-+			     update.num_controls, &fx->res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 1U);
-+	found = find_control((struct resctrl_policy_control *)update.controls,
-+			     update.num_controls, &fx->mb_res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 2U);
-+}
-+
-+static void test_compose_overlap(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control first_control;
-+	struct resctrl_policy_control second_control;
-+	struct resctrl_policy first = { 0 };
-+	struct resctrl_policy second = { 0 };
-+	struct resctrl_policy *selected[2] = { &first, &second };
-+	struct resctrl_policy_update update = { 0 };
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	first_control.res = &fx->res;
-+	first_control.domain_id = 0;
-+	first_control.value = 1;
-+	second_control.res = &fx->res;
-+	second_control.domain_id = 0;
-+	second_control.value = 2;
-+	first.controls = &first_control;
-+	first.num_controls = 1;
-+	second.controls = &second_control;
-+	second.num_controls = 1;
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_compose(selected, 2, NULL, NULL, 0, &update);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, -EINVAL);
-+	KUNIT_EXPECT_NULL(test, update.controls);
-+}
-+
-+static void test_compose_edited_pending(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control cache_control;
-+	struct resctrl_policy_control bw_control;
-+	struct resctrl_policy_control pending;
-+	struct resctrl_policy cache = { 0 };
-+	struct resctrl_policy bw = { 0 };
-+	struct resctrl_policy *selected[2] = { &cache, &bw };
-+	struct resctrl_policy_update update = { 0 };
-+	struct resctrl_policy_control *found;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	cache_control.res = &fx->res;
-+	cache_control.domain_id = 0;
-+	cache_control.value = 1;
-+	bw_control.res = &fx->mb_res;
-+	bw_control.domain_id = 0;
-+	bw_control.value = 2;
-+	pending.res = &fx->res;
-+	pending.domain_id = 0;
-+	pending.value = 9;
-+	cache.controls = &cache_control;
-+	cache.num_controls = 1;
-+	bw.controls = &bw_control;
-+	bw.num_controls = 1;
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_compose(selected, 2, &cache, &pending, 1, &update);
-+	policy_test_unlock();
-+	KUNIT_ASSERT_EQ(test, kunit_add_action_or_reset(test, policy_test_kfree,
-+							(void *)update.controls), 0);
-+	KUNIT_ASSERT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_EQ(test, update.num_controls, 2U);
-+	found = find_control((struct resctrl_policy_control *)update.controls,
-+			     update.num_controls, &fx->res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 9U);
-+	found = find_control((struct resctrl_policy_control *)update.controls,
-+			     update.num_controls, &fx->mb_res, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, found);
-+	KUNIT_EXPECT_EQ(test, found->value, 2U);
-+}
-+
-+static void test_edit_propagates_to_groups(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control pending[2];
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	pending[0].res = &fx->res;
-+	pending[0].domain_id = 0;
-+	pending[0].value = 5;
-+	pending[1].res = &fx->mb_res;
-+	pending[1].domain_id = 0;
-+	pending[1].value = 7;
-+	fixture_add_group(fx, 0, &fx->policy);
-+	fixture_add_group(fx, 1, &fx->policy);
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_edit(&fx->policy, pending, 2);
-+	policy_test_unlock();
-+
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, mock_apply_calls, 1U);
-+	KUNIT_EXPECT_EQ(test, mock_update_count, 2U);
-+	KUNIT_EXPECT_EQ(test, mock_update_closids[0], 3U);
-+	KUNIT_EXPECT_EQ(test, mock_update_closids[1], 4U);
-+	KUNIT_EXPECT_EQ(test, mock_seen_count, 4U);
-+}
-+
-+static void test_edit_without_groups(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control pending;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	pending.res = &fx->res;
-+	pending.domain_id = 0;
-+	pending.value = 5;
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_edit(&fx->policy, &pending, 1);
-+	policy_test_unlock();
-+
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, mock_apply_calls, 0U);
-+}
-+
-+static void test_edit_apply_failure(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	struct resctrl_policy_control pending;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	pending.res = &fx->res;
-+	pending.domain_id = 0;
-+	pending.value = 5;
-+	fixture_add_group(fx, 0, &fx->policy);
-+	mock_apply_ret = -EIO;
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_edit(&fx->policy, &pending, 1);
-+	policy_test_unlock();
-+
-+	KUNIT_EXPECT_EQ(test, ret, -EIO);
-+	KUNIT_EXPECT_EQ(test, mock_apply_calls, 1U);
-+}
-+
-+static void test_init_retire_group(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	ret = resctrl_policy_init_group(&fx->group[0], true);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, fx->group[0].policy);
-+	KUNIT_EXPECT_TRUE(test, fx->group[0].policy->managed);
-+	KUNIT_EXPECT_EQ(test, mock_init_calls, 1U);
-+	KUNIT_EXPECT_EQ(test, mock_init_closid, 3U);
-+	KUNIT_EXPECT_FALSE(test, mock_init_private);
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_retire_group(&fx->group[0]);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_NULL(test, fx->group[0].policy);
-+	KUNIT_EXPECT_EQ(test, mock_retire_calls, 1U);
-+	KUNIT_EXPECT_EQ(test, mock_retire_closid, 3U);
-+	KUNIT_EXPECT_FALSE(test, mock_retire_private);
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_init_group(&fx->group[1], false);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_ASSERT_NOT_NULL(test, fx->group[1].policy);
-+	KUNIT_EXPECT_FALSE(test, fx->group[1].policy->managed);
-+	KUNIT_EXPECT_EQ(test, mock_init_closid, 4U);
-+	KUNIT_EXPECT_TRUE(test, mock_init_private);
-+
-+	policy_test_lock();
-+	ret = resctrl_policy_retire_group(&fx->group[1]);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_NULL(test, fx->group[1].policy);
-+	KUNIT_EXPECT_EQ(test, mock_retire_closid, 4U);
-+	KUNIT_EXPECT_TRUE(test, mock_retire_private);
-+}
-+
-+static void test_init_group_without_policy_ops(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	policy_ops = NULL;
-+	ret = resctrl_policy_init_group(&fx->group[0], false);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_NULL(test, fx->group[0].policy);
-+	ret = resctrl_policy_init_group(&fx->group[0], true);
-+	KUNIT_EXPECT_EQ(test, ret, -EOPNOTSUPP);
-+	policy_test_unlock();
-+}
-+
-+static void test_retire_failure_quarantines(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	ret = resctrl_policy_init_group(&fx->group[0], true);
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	mock_retire_ret = -EIO;
-+	ret = resctrl_policy_retire_group(&fx->group[0]);
-+	policy_test_unlock();
-+
-+	KUNIT_EXPECT_EQ(test, ret, -EIO);
-+	KUNIT_EXPECT_NULL(test, fx->group[0].policy);
-+	policy_test_lock();
-+	KUNIT_EXPECT_TRUE(test, resctrl_policy_broken());
-+	policy_test_unlock();
-+}
-+
-+static void test_get_config(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	u32 value = 0;
-+	int ret;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	mock_get_ret = -EIO;
-+	policy_test_lock();
-+	ret = resctrl_policy_get_config(&fx->schema, &fx->dom[0], 3, &value);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, -EIO);
-+
-+	mock_get_ret = 0;
-+	mock_get_value = 0x5a;
-+	policy_test_lock();
-+	ret = resctrl_policy_get_config(&fx->schema, &fx->dom[0], 3, &value);
-+	policy_test_unlock();
-+	KUNIT_EXPECT_EQ(test, ret, 0);
-+	KUNIT_EXPECT_EQ(test, value, 0x5aU);
-+}
-+
-+static void test_request_count_and_supports_domain(struct kunit *test)
-+{
-+	struct policy_test_fixture *fx = policy_fixture_init(test);
-+	u32 count;
-+
-+	KUNIT_ASSERT_NOT_NULL(test, fx);
-+	policy_test_lock();
-+	mock_num_closid = 12;
-+	count = resctrl_policy_request_count();
-+	KUNIT_EXPECT_EQ(test, count, 12U);
-+
-+	policy_ops = NULL;
-+	count = resctrl_policy_request_count();
-+	KUNIT_EXPECT_EQ(test, count, 0U);
-+
-+	policy_ops = &mock_ops;
-+	fx->res.policy_ops = &mock_ops;
-+	mock_supports = true;
-+	KUNIT_EXPECT_TRUE(test, resctrl_policy_supports_domain(&fx->res, &fx->dom[0]));
-+	mock_supports = false;
-+	KUNIT_EXPECT_FALSE(test, resctrl_policy_supports_domain(&fx->res, &fx->dom[0]));
-+	policy_ops = NULL;
-+	KUNIT_EXPECT_FALSE(test, resctrl_policy_supports_domain(&fx->res, &fx->dom[0]));
-+	policy_test_unlock();
-+}
-+
-+static void test_managed_and_broken(struct kunit *test)
-+{
-+	struct resctrl_group_policy state = { 0 };
-+	struct rdtgroup group = { 0 };
-+
-+	state.managed = true;
-+	group.policy = &state;
-+	KUNIT_EXPECT_TRUE(test, resctrl_policy_managed(&group));
-+	state.managed = false;
-+	KUNIT_EXPECT_FALSE(test, resctrl_policy_managed(&group));
-+	group.policy = NULL;
-+	KUNIT_EXPECT_FALSE(test, resctrl_policy_managed(&group));
-+
-+	policy_test_lock();
-+	if (policy_cleanup_failed) {
-+		policy_test_unlock();
-+		kunit_skip(test, "resctrl has quarantined request IDs");
-+	}
-+	policy_cleanup_failed = true;
-+	KUNIT_EXPECT_TRUE(test, resctrl_policy_broken());
-+	policy_cleanup_failed = false;
-+	KUNIT_EXPECT_FALSE(test, resctrl_policy_broken());
-+	policy_test_unlock();
-+}
-+
-+static struct kunit_case resctrl_policy_test_cases[] = {
-+	KUNIT_CASE(test_parse_line_valid),
-+	KUNIT_CASE(test_parse_line_multiple_domains),
-+	KUNIT_CASE(test_parse_line_bandwidth),
-+	KUNIT_CASE(test_parse_line_invalid_resource),
-+	KUNIT_CASE(test_parse_line_invalid_domain),
-+	KUNIT_CASE(test_parse_line_duplicate_domain),
-+	KUNIT_CASE(test_merge_controls),
-+	KUNIT_CASE(test_compose_disjoint),
-+	KUNIT_CASE(test_compose_overlap),
-+	KUNIT_CASE(test_compose_edited_pending),
-+	KUNIT_CASE(test_edit_propagates_to_groups),
-+	KUNIT_CASE(test_edit_without_groups),
-+	KUNIT_CASE(test_edit_apply_failure),
-+	KUNIT_CASE(test_init_retire_group),
-+	KUNIT_CASE(test_init_group_without_policy_ops),
-+	KUNIT_CASE(test_retire_failure_quarantines),
-+	KUNIT_CASE(test_get_config),
-+	KUNIT_CASE(test_request_count_and_supports_domain),
-+	KUNIT_CASE(test_managed_and_broken),
-+	{}
-+};
-+
-+static struct kunit_suite resctrl_policy_test_suite = {
-+	.name = "resctrl_policy_test_suite",
-+	.test_cases = resctrl_policy_test_cases,
-+};
-+
-+/* The fixture installs global policy state. Do not let it race with mounts. */
-+kunit_test_init_section_suite(resctrl_policy_test_suite);
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 915785186..8cb2eaf61 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -109,6 +109,15 @@ void rdt_last_cmd_printf(const char *fmt, ...)
- 	va_end(ap);
- }
+-		partid_max = FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr);
+-
++		ris->nr_intpartids =
++			FIELD_GET(MPAMF_PARTID_NRW_IDR_INTPARTID_MAX, nrwidr) + 1;
+ 		mpam_set_feature(mpam_feat_partid_nrw, props);
+-		msc->partid_max = min(msc->partid_max, partid_max);
+ 	}
  
-+#ifdef CONFIG_RESCTRL_FS_KUNIT_TEST
-+void rdt_last_cmd_init(void)
-+{
-+	lockdep_assert_held(&rdtgroup_mutex);
-+	seq_buf_init(&last_cmd_status, last_cmd_status_buf,
-+		     sizeof(last_cmd_status_buf));
-+}
-+#endif
-+
- void rdt_staged_configs_clear(void)
+ 	return 0;
+@@ -1165,6 +1161,7 @@ static int mpam_ris_hw_probe(struct mpam_msc_ris *ris)
+ 
+ static int mpam_msc_hw_probe(struct mpam_msc *msc)
  {
- 	struct rdt_ctrl_domain *dom;
++	u16 intpartid_max = U16_MAX;
+ 	int ret;
+ 	u64 idr;
+ 	u16 partid_max;
+@@ -1231,6 +1228,10 @@ static int mpam_msc_hw_probe(struct mpam_msc *msc)
+ 			if (ret)
+ 				return ret;
+ 		}
++
++		if (ris->nr_intpartids)
++			intpartid_max = min_t(u16, intpartid_max,
++					      ris->nr_intpartids - 1);
+ 	}
+ 
+ 	/* Clear any stale errors */
+@@ -1239,7 +1240,11 @@ static int mpam_msc_hw_probe(struct mpam_msc *msc)
+ 		return ret;
+ 
+ 	spin_lock(&partid_max_lock);
+-	mpam_partid_max = min(mpam_partid_max, msc->partid_max);
++	/*
++	 * Legacy controls use the same number for the request PARTID
++	 * (logical) and the internal PARTID (physical).
++	 */
++	mpam_partid_max = min3(mpam_partid_max, msc->partid_max, intpartid_max);
+ 	mpam_pmg_max = min(mpam_pmg_max, msc->pmg_max);
+ 	spin_unlock(&partid_max_lock);
+ 
+diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
+index 774df774a..c0f5f849a 100644
+--- a/drivers/resctrl/mpam_internal.h
++++ b/drivers/resctrl/mpam_internal.h
+@@ -93,6 +93,9 @@ struct mpam_msc {
+ 	 */
+ 	struct mutex		probe_lock;
+ 	bool			probed;
++	/*
++	 * Maximum request PARTID (logical) accepted by the MSC and its RIS.
++	 */
+ 	u16			partid_max;
+ 	u8			pmg_max;
+ 	unsigned long		ris_idxs;
+@@ -412,6 +415,8 @@ struct mpam_vmsc {
+ struct mpam_msc_ris {
+ 	u8			ris_idx;
+ 	u64			idr;
++	/* Number of internal PARTIDs (physical) provided by narrowing. */
++	u32			nr_intpartids;
+ 	struct mpam_props	props;
+ 	bool			in_reset_state;
+ 
 -- 
 2.39.2 (Apple Git-143)
 
