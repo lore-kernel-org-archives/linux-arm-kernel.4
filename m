@@ -2,89 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CDDC606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 00:49:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71CBD606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 01:10:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HMibzFMe;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=DAdeOpX+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B/5qGcoN;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GQUmDT5k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:To:Subject:Cc:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=; b=HMibzFMe9+Nr5X
-	NvXJtFT0a8cIpTNQClmQHl7l86e6t5FP3HSWInNvz5k1g3HDfakfUtehhki0Ax5pIW5mz31ei+Xkw
-	TPbOHFti2apdJPntqfPQP/XE0Dpt3ymkwT1m3kkv088757BOuuV7v61NCq9UYL2Ca5QRmBpDv9KnQ
-	iDgWUTUAloK3AWgOn4uPXoCElEq5FKVMVZOTIWacG6xPrr1QF4DhQEZwje7hxmLKlCsPtBwYxS1ej
-	/Yo2NluWJXbQ8fuu/GWNrk1qJDdHGde6m/b9fJq0ACFUVscLC5NGRaohu46aiV5wwYGw+RCMZjsgk
-	XmsSvmfkWFkYhzlwfCyA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=; b=B/5qGcoNu5xqqzlI/eMqLRZpiD
+	ldNyHRX5sm7rlVGsYBndrh5GrxvbsQ47S3+2kNmAA9L++Dd5hyaZ05r3z2JcdKBK7LVh0MyCvNO8e
+	jjopFeAZAkJbHOsEvKfTFtihfnXFhgyIPyIQSHwZjnJoLIxNWZNpq+fV34j9WOdCbKawIy+lrkRjA
+	OcUXq6mznZ5qLTcoZeGp1+aCyv7G51LUJStTVgzTIaUSKXJzZqSPJXJI31mekqhTeHADNrTRDcEqU
+	RL3EcnD/y1LtLRNibPsK6nv3gCaLiL6VPEg3Tr4XGv/o4Sfmr6N1rDFrOD94JKuZMqTXwRTt4WMZ2
+	xwg6r+GA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAXR-0000000BtTT-26BL;
-	Wed, 23 Dec 2026 00:49:05 +0000
-Received: from mail-m128162.netease.com ([103.209.128.162])
+	id 1xgArz-0000000BuUj-2u4r;
+	Wed, 23 Dec 2026 01:10:19 +0000
+Received: from mail-ot1-x330.google.com ([2607:f8b0:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgAXO-0000000BtSk-0CMn;
-	Wed, 23 Dec 2026 00:49:03 +0000
-Received: from [172.16.12.48] (unknown [61.154.14.86])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71e506c7b;
-	Wed, 23 Dec 2026 08:48:56 +0800 (GMT+08:00)
-Message-ID: <9faf03ba-ecc9-44f6-ab97-4d5e84e5fe09@rock-chips.com>
-Date: Wed, 23 Dec 2026 08:48:53 +0800
+	id 1xgArv-0000000BuTL-4C3w
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 23 Dec 2026 01:10:18 +0000
+Received: by mail-ot1-x330.google.com with SMTP id 46e09a7af769-86667bee4d4so803476a34.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797988214; x=1798593014; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
+        b=GQUmDT5k2OB21wyuvIXmicFjZMO7zA4cud5ek8mVgHUOHw9o7+5WtNYW3PnPinVemw
+         REkJesvwCjp+/PA4Y8z9Jqph9uqalYQjxJZ4PsXtX1krHTumnaRZsXNzhWHdgAr7Jy02
+         kqbD9VxZCO5n4iRu3li4hP48vyuup2jbC6/sVzwdYGk0/cBZ41RNC8Rnhn3PVPKyb5kI
+         kxlbgEWCUUpyusUse5F1h2J7ZONws2jNjB4Iu0UAtx5cFKRvkv9XS8yKmukXfDiPRQ8K
+         OQcSq/ILkSJ6GL+iFf9nqbbequsDbnWpmECgPGVrsjJ0YXFFw+w4/6n6F1EWHoOwjr4Q
+         eqLw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797988214; x=1798593014;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=04vwtmSONZPENBAsF9OYTCHlTdlZ5MYH+KbTjyhlYHU=;
+        b=zkJn3VbdDbht+hgWlxAMhAjG38N3YAKklNwO7nEfhXoNf6CzQ8d6PmPgblFk7iy9Qy
+         7Ttbyjuc/cZkKuexPd3C5EKzIDzJ6i5U+getYZs7VXP/25LkkPSd2D7S8REoAn0ZHd13
+         KV17NJPPJpVDHtrzZzLYnuxhZaFKbIBu1c7WCsGKz4c/Y2xq+rOwPqgWIhok6dj7pMzw
+         dedvijeQq+Fk+UZf1VS0SoKA1vcJtkoHXFKChurcNz6A7p9a/M34amJ8PgjcY3QAWpA0
+         Ew0Yl7Xs0F+cT2Mkdn5Urx9/2nlxUiL7LFo25r3ZA/ElPMJcnDiBVTGIOKmYLRWp2nWQ
+         PFkA==
+X-Forwarded-Encrypted: i=1; AL+hErHnW07bXQMWP+abKAGgBfRgQnNX21c2RqY8TlcFvK+h0/jCHt02I8NpG0aXgTKKx42+L7pbMZipePcwpKKKACcF@lists.infradead.org
+X-Gm-Message-State: AB4q+uEV5t1B8PsxZFg3V+oH7irY3b39wQT62aX1fwgrq5qbU3S2E1/q
+	EPTxbtkGiPAT2LaA9yG/87UnWf/DHIf0w/kdqHanUlWL4XpFt+igf1Si
+X-Gm-Gg: AZFdTZesbuxOG5IrQ/IEJfgZ7i5ps+m71WD/9C0dVQqhKb4yzQ50MRcQ7Gv35lRYXN4
+	GNItAjNOxgfDD0G7GYbpYLn+oRuswKAOmapGLzgef0/o+StG1u/Yakv77h9x3rE52RR9wmmqk4A
+	ZDxNBsciGXKvHh8lF+3T/JLl5EaKlUit1LYQ4BmY3fQDoYzbrqPvLsLw+lLNhvfm0L0ebnabbTS
+	Ttzlgjs2amhMl2cJMKVyRaeUtnkcZAsmO8UCDjcLNNAvdX+ygxYD9AFWLXVLhp8vhfsZVj0TTay
+	X25839BIn3AqlHrKuyyoHJMv24FAuURRAt9fpZ9Y9NUCQvTkrtxFdi2zTifGGPmcpc7s3hu16wl
+	2zXhdoMImwmjPkXHH0wz+ffjSmOjSYXiSR++DZjA/6jX8cPxyBDhvQJiUWDHPnSSH8gDyk4s+jg
+	TjA5xSAsLXUODDmy7I4ulM2pzpz8ARFHJNWJBeEvIDF/JguEkWYxd57GQLzjmc3PvaVvYHx4zA2
+	ANK5nqpppJ/bpvCqCFDFXc+3+BEVlgDDLfQhNEbskqROMnRyHh6VwaznWaG/CyloynMqy2YmAIt
+	SrDP8ZCGv0BdnfHXBZ127RblrNzllI45vQmCXgdtoD7PM3jOXsFPUpJC7/AxW4CCnWSV0Alw
+X-Received: by 2002:a05:6830:4407:b0:866:67be:e167 with SMTP id 46e09a7af769-86683ff3995mr3185510a34.8.1797988214088;
+        Tue, 22 Dec 2026 17:10:14 -0800 (PST)
+Received: from blossom (97-117-2-174.slkc.qwest.net. [97.117.2.174])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8665b79ebdbsm10299853a34.9.2026.12.22.17.10.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 17:10:13 -0800 (PST)
+From: Michael Peterson <madmathmike@gmail.com>
+X-Google-Original-From: Michael Peterson <MadMathMike@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>
+Cc: Michael Peterson <MadMathMike@gmail.com>,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] phy: rockchip: inno-hdmi: add 82.58 and 93.24 MHz pre-pll configs
+Date: Tue, 22 Dec 2026 17:52:21 -0700
+Message-ID: <20261223010925.312258-1-MadMathMike@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: shawn.lin@rock-chips.com, linux-scsi@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org,
- linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
- linux-rockchip@lists.infradead.org, imx@lists.linux.dev,
- devicetree@vger.kernel.org, clizzi@redhat.com, aruizrui@redhat.com,
- eballetb@redhat.com, echanude@redhat.com
-Subject: Re: [PATCH v14 11/15] ufs: pltfrm: Add a flags argument to
- ufshcd_pltfrm_init()
-To: Larisa Grigore <larisa.grigore@oss.nxp.com>,
- Alim Akhtar <alim.akhtar@samsung.com>, Bart Van Assche <bvanassche@acm.org>,
- Bean Huo <beanhuo@micron.com>, Stanley Jhu <stanleyjhu@google.com>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Asutosh Das <quic_asutoshd@quicinc.com>, Can Guo <quic_cang@quicinc.com>,
- Pedro Sousa <pedrom.sousa@synopsys.com>,
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>,
- Ajay Neeli <ajay.neeli@amd.com>, Manivannan Sadhasivam <mani@kernel.org>,
- Peter Griffin <peter.griffin@linaro.org>,
- Krzysztof Kozlowski <krzk@kernel.org>, Peter Wang <peter.wang@mediatek.com>,
- Chaotian Jing <chaotian.jing@mediatek.com>,
- Stanley Jhu <chu.stanley@gmail.com>,
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
- Heiko Stuebner <heiko@sntech.de>, Orson Zhai <orsonzhai@gmail.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Chunyan Zhang <zhang.lyra@gmail.com>,
- Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- NXP S32 Linux Team <s32@nxp.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
-References: <20261222-b4-ufs-s32n7-v14-0-3de35659645a@oss.nxp.com>
- <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-From: Shawn Lin <shawn.lin@rock-chips.com>
-In-Reply-To: <20261222-b4-ufs-s32n7-v14-11-3de35659645a@oss.nxp.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2a05f65cb03a4kunm2e77598054b59
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSEMfVk0aGk4fTx4YGB4aGFYVFA
-	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	tNT01VSktLVUpCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=DAdeOpX+agHkwe6ge7QnRAasB7SAtsihHGMBnY6mxhEzSCGu9PDI5ylt9KxHbTCx+YP/uM7HJo4UTMg9z0Cky7oqUvlzLCnh/NoRUe1sLqu3hP67Pfrciaxnh4sZdfkTuebKmAL4IhHE4bRb413QOcdYK7wiXtjE+UF/u8fB8SI=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
-	bh=Q7+U1wSN8EDEX6GNJPdde3IReJtcswL4GwGB87FncIY=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_164902_368693_C7E640B2 
-X-CRM114-Status: GOOD (  18.50  )
+X-CRM114-CacheID: sfid-20261222_171016_037242_24D81ACC 
+X-CRM114-Status: GOOD (  12.31  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -96,203 +104,76 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-在 2026/12/22 星期二 19:34, Larisa Grigore 写道:
-> Add a flags argument to ufshcd_pltfrm_init() so that glue drivers can
-> request optional behavior from the common platform code without
-> affecting the other users of the helper.
-> 
-> No flags are defined yet, so all callers pass 0. No functional change.
-> 
-> Signed-off-by: Larisa Grigore <larisa.grigore@oss.nxp.com>
-> ---
->   drivers/ufs/host/cdns-pltfrm.c        | 2 +-
->   drivers/ufs/host/tc-dwc-g210-pltfrm.c | 2 +-
->   drivers/ufs/host/ufs-amd-versal2.c    | 2 +-
->   drivers/ufs/host/ufs-exynos.c         | 2 +-
->   drivers/ufs/host/ufs-hisi.c           | 2 +-
->   drivers/ufs/host/ufs-mediatek.c       | 2 +-
->   drivers/ufs/host/ufs-qcom.c           | 2 +-
->   drivers/ufs/host/ufs-renesas.c        | 2 +-
->   drivers/ufs/host/ufs-rockchip.c       | 2 +-
+Some 12.3" 1920x720 bar displays advertise these preferred timings in
+their EDID:
 
-Acked-by: Shawn Lin <shawn.lin@rock-chips.com> # rockchip
+  1920x720@60: 93.24 MHz, htotal 2100, vtotal 740
+  1680x720@60: 82.58 MHz, htotal 1860, vtotal 740
 
->   drivers/ufs/host/ufs-sprd.c           | 2 +-
->   drivers/ufs/host/ufshcd-pltfrm.c      | 4 +++-
->   drivers/ufs/host/ufshcd-pltfrm.h      | 3 ++-
->   12 files changed, 15 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/ufs/host/cdns-pltfrm.c b/drivers/ufs/host/cdns-pltfrm.c
-> index 3ef62acb04fa..f6a19a5d7f14 100644
-> --- a/drivers/ufs/host/cdns-pltfrm.c
-> +++ b/drivers/ufs/host/cdns-pltfrm.c
-> @@ -292,7 +292,7 @@ static int cdns_ufs_pltfrm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/tc-dwc-g210-pltfrm.c b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> index 454ac88c357d..5ac1bc8ee7ce 100644
-> --- a/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> +++ b/drivers/ufs/host/tc-dwc-g210-pltfrm.c
-> @@ -62,7 +62,7 @@ static int tc_dwc_g210_pltfm_probe(struct platform_device *pdev)
->   	vops = (struct ufs_hba_variant_ops *)of_id->data;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-amd-versal2.c b/drivers/ufs/host/ufs-amd-versal2.c
-> index d9dc6716257d..03f5ded60d3e 100644
-> --- a/drivers/ufs/host/ufs-amd-versal2.c
-> +++ b/drivers/ufs/host/ufs-amd-versal2.c
-> @@ -385,7 +385,7 @@ static int ufs_versal2_probe(struct platform_device *pdev)
->   	int ret;
->   
->   	/* Perform generic probe */
-> -	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops);
-> +	ret = ufshcd_pltfrm_init(pdev, &ufs_versal2_hba_vops, 0);
->   	if (ret)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", ret);
->   
-> diff --git a/drivers/ufs/host/ufs-exynos.c b/drivers/ufs/host/ufs-exynos.c
-> index 265e01467a9b..c96ebf12c218 100644
-> --- a/drivers/ufs/host/ufs-exynos.c
-> +++ b/drivers/ufs/host/ufs-exynos.c
-> @@ -2137,7 +2137,7 @@ static int exynos_ufs_probe(struct platform_device *pdev)
->   	if (drv_data && drv_data->vops)
->   		vops = drv_data->vops;
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufs-hisi.c b/drivers/ufs/host/ufs-hisi.c
-> index 5217e2e294f8..8537602a594a 100644
-> --- a/drivers/ufs/host/ufs-hisi.c
-> +++ b/drivers/ufs/host/ufs-hisi.c
-> @@ -528,7 +528,7 @@ static int ufs_hisi_probe(struct platform_device *pdev)
->   
->   	of_id = of_match_node(ufs_hisi_of_match, pdev->dev.of_node);
->   
-> -	return ufshcd_pltfrm_init(pdev, of_id->data);
-> +	return ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   }
->   
->   static void ufs_hisi_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-mediatek.c b/drivers/ufs/host/ufs-mediatek.c
-> index 1a25fa0814d1..af3d61ae858d 100644
-> --- a/drivers/ufs/host/ufs-mediatek.c
-> +++ b/drivers/ufs/host/ufs-mediatek.c
-> @@ -2457,7 +2457,7 @@ static int ufs_mtk_probe(struct platform_device *pdev)
->   
->   skip_phy:
->   	/* perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops);
-> +	err = ufshcd_pltfrm_init(pdev, &ufs_hba_mtk_vops, 0);
->   	if (err) {
->   		dev_err(dev, "probe failed %d\n", err);
->   		goto out;
-> diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
-> index 059be29f32c6..9e7785cffb76 100644
-> --- a/drivers/ufs/host/ufs-qcom.c
-> +++ b/drivers/ufs/host/ufs-qcom.c
-> @@ -2980,7 +2980,7 @@ static int ufs_qcom_probe(struct platform_device *pdev)
->   		vops = &ufs_hba_qcom_vops;
->   
->   	/* Perform generic probe */
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init() failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-renesas.c b/drivers/ufs/host/ufs-renesas.c
-> index e418c5878038..4267202185d8 100644
-> --- a/drivers/ufs/host/ufs-renesas.c
-> +++ b/drivers/ufs/host/ufs-renesas.c
-> @@ -535,7 +535,7 @@ MODULE_DEVICE_TABLE(of, ufs_renesas_of_match);
->   
->   static int ufs_renesas_probe(struct platform_device *pdev)
->   {
-> -	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops);
-> +	return ufshcd_pltfrm_init(pdev, &ufs_renesas_vops, 0);
->   }
->   
->   static void ufs_renesas_remove(struct platform_device *pdev)
-> diff --git a/drivers/ufs/host/ufs-rockchip.c b/drivers/ufs/host/ufs-rockchip.c
-> index a97d1523f016..20336d9a8d1f 100644
-> --- a/drivers/ufs/host/ufs-rockchip.c
-> +++ b/drivers/ufs/host/ufs-rockchip.c
-> @@ -254,7 +254,7 @@ static int ufs_rockchip_probe(struct platform_device *pdev)
->   	if (!vops)
->   		return dev_err_probe(dev, -ENODATA, "ufs_hba_variant_ops not defined.\n");
->   
-> -	err = ufshcd_pltfrm_init(pdev, vops);
-> +	err = ufshcd_pltfrm_init(pdev, vops, 0);
->   	if (err)
->   		return dev_err_probe(dev, err, "ufshcd_pltfrm_init failed\n");
->   
-> diff --git a/drivers/ufs/host/ufs-sprd.c b/drivers/ufs/host/ufs-sprd.c
-> index c812eb3e6b11..4ccba216fb03 100644
-> --- a/drivers/ufs/host/ufs-sprd.c
-> +++ b/drivers/ufs/host/ufs-sprd.c
-> @@ -423,7 +423,7 @@ static int ufs_sprd_probe(struct platform_device *pdev)
->   	const struct of_device_id *of_id;
->   
->   	of_id = of_match_node(ufs_sprd_of_match, dev->of_node);
-> -	err = ufshcd_pltfrm_init(pdev, of_id->data);
-> +	err = ufshcd_pltfrm_init(pdev, of_id->data, 0);
->   	if (err)
->   		dev_err(dev, "ufshcd_pltfrm_init() failed %d\n", err);
->   
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.c b/drivers/ufs/host/ufshcd-pltfrm.c
-> index c238f6073ad0..f8b2d64b6b4b 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.c
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.c
-> @@ -641,11 +641,13 @@ EXPORT_SYMBOL_GPL(ufshcd_init_host_params);
->    * ufshcd_pltfrm_init - probe routine of the driver
->    * @pdev: pointer to Platform device handle
->    * @vops: pointer to variant ops
-> + * @flags: bitmask of UFSHCD_PLTFRM_* flags
->    *
->    * Return: 0 on success, non-zero value on failure.
->    */
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops)
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags)
->   {
->   	struct ufs_hba *hba;
->   	void __iomem *mmio_base;
-> diff --git a/drivers/ufs/host/ufshcd-pltfrm.h b/drivers/ufs/host/ufshcd-pltfrm.h
-> index 0a18a8aed94d..0dc48c8d89d5 100644
-> --- a/drivers/ufs/host/ufshcd-pltfrm.h
-> +++ b/drivers/ufs/host/ufshcd-pltfrm.h
-> @@ -31,7 +31,8 @@ int ufshcd_negotiate_pwr_params(const struct ufs_host_params *host_params,
->   void ufshcd_init_host_params(struct ufs_host_params *host_params);
->   void ufshcd_parse_gear_limits(struct ufs_hba *hba, struct ufs_host_params *host_params);
->   int ufshcd_pltfrm_init(struct platform_device *pdev,
-> -		       const struct ufs_hba_variant_ops *vops);
-> +		       const struct ufs_hba_variant_ops *vops,
-> +		       unsigned int flags);
->   void ufshcd_pltfrm_remove(struct platform_device *pdev);
->   int ufshcd_populate_vreg(struct device *dev, const char *name,
->   			 struct ufs_vreg **out_vreg, bool skip_current);
-> 
+The RK3328 pre-pll only accepts pixel clocks listed in
+pre_pll_cfg_table, so dw_hdmi_rockchip_mode_valid() rejects both modes
+with MODE_NOCLOCK, and these displays fall back to a scaled 1920x1080.
+
+Add 8-bit and 10-bit entries for both clocks. They reuse the divider
+settings of the existing 94.5 MHz (8-bit) and 88.75 MHz (10-bit)
+entries and use the fractional divider to reach the exact rate. That
+puts the VCO at 1321.28, 1491.84, 2477.40 and 2797.20 MHz, inside the
+range the existing entries already use. The resulting pixel and TMDS
+clocks are within 0.1 Hz of the requested rates.
+
+The RK3228 skips fractional entries, so it is not affected.
+
+The table entries were derived with the help of an AI coding assistant:
+it inferred the divider formula from
+inno_hdmi_phy_rk3328_clk_recalc_rate(), verified it against the
+existing table rows, and calculated the new fbdiv/fracdiv values. The
+rows and resulting clocks were reviewed and tested by me.
+
+Tested on a Libre Computer ROC-RK3328-CC with a 12.3" 1920x720 HDMI
+display: 1920x720@60Hz and 1680x720@59.997Hz work at 8 bpc (TMDS clock
+equal to the pixel clock). The 10-bit entries were calculated with the
+same method but not tested on hardware.
+
+If this is accepted, can this be marked for stable? I'd love to see 
+this in 6.18 and 7.3, if possible.
+
+Assisted-by: LLM
+Signed-off-by: Michael Peterson <MadMathMike@gmail.com>
+---
+ drivers/phy/rockchip/phy-rockchip-inno-hdmi.c | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+index c3d257a0f..9d51694a7 100644
+--- a/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
++++ b/drivers/phy/rockchip/phy-rockchip-inno-hdmi.c
+@@ -338,6 +338,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
+ 	{ 78750000,  98437500,  1,  164, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
+ 	{ 79500000,  79500000,  1,   53, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+ 	{ 79500000,  99375000,  1,  199, 2, 2, 2, 15, 0, 2,  2, 0,      0x0},
++	{ 82580000,  82580000,  1,   55, 0, 2, 2,  1, 0, 3,  4, 0,  0xda741},
++	{ 82580000, 103225000,  1,  103, 2, 1, 1, 15, 0, 1,  1, 0, 0x39999a},
+ 	{ 83500000,  83500000,  2,  167, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
+ 	{ 83500000, 104375000,  1,  104, 2, 1, 1, 15, 0, 1,  1, 0, 0x600000},
+ 	{ 85500000,  85500000,  1,   57, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+@@ -346,6 +348,8 @@ static const struct pre_pll_config pre_pll_cfg_table[] = {
+ 	{ 85750000, 107187500,  1,  143, 0, 3, 3,  1, 3, 3,  4, 0,      0x0},
+ 	{ 88750000,  88750000,  3,  355, 0, 3, 3,  1, 2, 3,  4, 0,      0x0},
+ 	{ 88750000, 110937500,  1,  110, 2, 1, 1, 15, 0, 1,  1, 0, 0xf00000},
++	{ 93240000,  93240000,  1,   62, 0, 2, 2,  1, 0, 3,  4, 0, 0x28f5c3},
++	{ 93240000, 116550000,  1,  116, 2, 1, 1, 15, 0, 1,  1, 0, 0x8ccccd},
+ 	{ 94500000,  94500000,  1,   63, 0, 2, 2,  1, 0, 3,  4, 0,      0x0},
+ 	{ 94500000, 118125000,  1,  197, 3, 1, 1, 25, 0, 1,  1, 0,      0x0},
+ 	{101000000, 101000000,  1,  101, 2, 1, 1,  1, 1, 3,  4, 0,      0x0},
+-- 
+2.56.1
 
 
