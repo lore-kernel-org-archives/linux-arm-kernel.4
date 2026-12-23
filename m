@@ -2,81 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF3F1606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:41:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 261EA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 10:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hwizClic;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hvPSB9TJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UaRqVW7A;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=zv2h9fxE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
-	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PUWpeVUMkKJZ6Yb11k0ZC+tUzBjZpSpMgDYiCEwTMzY=; b=hwizClickWaj7y
-	Qvh9+vL8OtBQlZBKedvp34zk03dZ2OpVG0s28698u2xVjbZsbaouV2S07im5/Ul83+Xt+zGfzlcvC
-	gkFgP5ayqs0Hc3pX+5d/+OPk05S427HENvpWYMyGXrR/4NaqlvAwfD5hXwL9fEyx/Ctvy/5cw4IY8
-	zJtJTNybZ/dsfQBZ7ysMIACeS4lweXQHkX86Z8JgxbkgaGqfE9gdUQZr0xcxrQGqYjSbOEjZWE00p
-	OOk6ZsYuNWt5DyNJO/82UVMnhQ8up+Gv3sud0W6wFp4lWP3wP+8wLVyd7ExKfULx+byW0dfTOOesk
-	uwJ03TlmTEBmTCVe6F6w==;
+	List-Owner; bh=KF05g4Q5qP5tPIvryIbwiTKZyrmfOuM7LnRLMUS+9Go=; b=UaRqVW7AZoICr7
+	yVr3Djbd/idnJBQjxHwtV69c6vMYZcaHeLmV0sujMCbi12tYCFPW05HRfNd5bCULehT7dvRzaPG1B
+	MMAcBrBvIbLC10cebZlSUmajWfTACOzc6jlXyf4MAG/L2DM5YafyMpzj/EQHw60dlKZRuZ94ZijVS
+	Uo9IE29Urzn9RfRr1t0fQxJ6o0m3JV+MoS8UCYPQo4F6+oG8XNUm1aqij0q8jaySpusOVxilobsWM
+	rgP18YdKs7ZikhCcJDGVs2thAOsteMlWoCn8luivDNZ5m2a/PzaA4wHJENprtMAM3csrgwBdnHTK3
+	mRSN89+DcdMROjblcg3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJmv-0000000D057-1NEB;
-	Wed, 23 Dec 2026 10:41:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgJnF-0000000D09S-1yc6;
+	Wed, 23 Dec 2026 10:42:01 +0000
+Received: from mail11.truemail.it ([217.194.8.81])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgJmt-0000000D051-3sps
+	id 1xgJnB-0000000D06T-1U8c
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 10:41:40 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E124A605C2;
-	Wed, 23 Dec 2026 10:41:38 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEAC1F000DA;
-	Wed, 23 Dec 2026 10:41:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798022498;
-	bh=PUWpeVUMkKJZ6Yb11k0ZC+tUzBjZpSpMgDYiCEwTMzY=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=hvPSB9TJGa0VlKKKn5qPACkekJ7zJp+tKtyubGfvPK4hOm80SWKGh4Iybg99s9Jjf
-	 LWGdGs+1VyUIyJJf6rU8JEOF9Fx9cnqVQFe7aUlhgnjU3xmsNOtuxWbRkvXDgXR23u
-	 vwKErsXI9Vnp+ofA2Mo0/MtXX5DM+7EParqsrRsfU71TlLtSDrFAUudDRnVfaIJJki
-	 5cKGcIqBsWMVC0FYN4dhF4RqI42wNvyO5faH0duh7aPd+xiRNjwEffPerGfqhGnS0k
-	 5v1V8kjs5Zaaa/VAfrSge35Nt8hhs2LncgvBZhVFGzljRaTsDHM3UCqJdbASL0qKsB
-	 MmSVqK6296E1g==
+	Wed, 23 Dec 2026 10:41:59 +0000
+Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
+	by mail11.truemail.it (Postfix) with ESMTPA id D69BB213A8;
+	Wed, 23 Dec 2026 11:41:49 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1798022510;
+	bh=KF05g4Q5qP5tPIvryIbwiTKZyrmfOuM7LnRLMUS+9Go=; h=From:To:Subject;
+	b=zv2h9fxEQqAtOusMyYwRwXZAYUApfaTBGcRzV87zv7QLuFwWTIq8U1OWYIBE0rvxq
+	 sMDWlgXsmaZlLsiJJg3OqrEmHBUVom9w4+S55XkqW3Jjxv/ZwN88X3uHPR55rzNrRA
+	 jkuqA75xPrz8rtL9zMcbZEME7uAc3mx1MYYe+h1ZjlH9yJJuwors8vCv3/wqDht1vi
+	 A3TZWQc5RuCTs1cJ1ow5iZmZelybUkVN/H68fJEVrnM4LEhh5igwre7UFeJJh0lqGm
+	 7f3ISQOmcdjoK5jyQ2+LCS3snA1uPetIlfRJuwRApgCuOB6mcqfzYYZt/ef6fM4V/G
+	 u8OHidx63uyxA==
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Francesco Dolcini <francesco.dolcini@toradex.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Linus Walleij <linusw@kernel.org>
+Cc: linux-bsp@toradex.com,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and GPIORHB COMP_CTL pad macros
+Date: Wed, 23 Dec 2026 11:41:37 +0100
+Message-ID: <20261223104142.130916-2-francesco@dolcini.it>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261223104142.130916-1-francesco@dolcini.it>
+References: <20261223104142.130916-1-francesco@dolcini.it>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v5 13/22] objtool: Refactor elf_add_data() to use a
- growable data buffer
-From: Miroslav Benes <mbenes@kernel.org>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org, 
- live-patching@vger.kernel.org, Peter Zijlstra <peterz@infradead.org>, 
- Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>, 
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>, 
- Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>, 
- Petr Mladek <pmladek@suse.com>, Miroslav Benes <mbenes@kernel.org>
-In-Reply-To: <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <30172a41e4e4c3647a016c8294e79d2d38dbc3b3.1797232818.git.jpoimboe@kernel.org>
-Date: Wed, 23 Dec 2026 11:41:34 +0100
-Message-Id: <179802249415.22970.17238209467953024747.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=344; i=mbenes@kernel.org;
- h=from:subject:message-id; bh=f0yddKSgQg8IT2/aHUhywteIwjFzvPs6x9T3humhZ58=;
- b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmztpfGvTrjZhefd6jx65P775IwlJ2ZJ+WdPmTd/waQLa
- 2uMjUVedjL6szAwcjBYiimyvN7rLGc4JddAs/rdXZhBrEwgU6RFGhiAgIWBLzcxr9RIx0jPVNtQ
- zxDI0DFi4OIUgKnOOsz+P2rrKom5U0VnTH7NICPA8crbKufbB6W9c84vTZB4c/XxcyeT6ue/jOX
- fnTjMdFG5+/zUDcvsq/YuLtHXmmff/nvF5wmH4sRVBfbwrNcuTXa6YrZonZ2F+YYHDSelT//vN8
- s66+uRcbf8Sle9BI+Mh/lV8x1/Fh1fHSVWnuqX8CQm9+UGo30TOayvGpbvz4hi/KzwVFhDbP/sg
- rT0vSpmevMCfoa8n6U+q/9ScWqTU1F+SOvlghf5rpX9CodWa5/jzuquPzpPyuP54ZvsEt8vasSo
- FqyOOeSj6D1Bqe315O81/T+uWPDJMM62/nl/58RWxyCOR/ea9zmte6FwPrSPUc6Z1/0v77HkBoe
- LintmAwA=
-X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
- fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_024158_262712_95591702 
+X-CRM114-Status: UNSURE (   8.59  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -87,22 +80,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, 13 Dec 2026 23:28:05 -0800, Josh Poimboeuf <jpoimboe@kernel.org> wrote:
-> Instead of calling elf_newdata() for each new piece of data with its own
-> separate buffer, keep it all in the same growable buffer so the
-> section's entire data can be accessed if needed.
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Reviewed-by: Miroslav Benes <mbenes@kernel.org>
+Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
+pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
+configure them by name in fsl,pins.
 
+Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+---
+ include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/include/dt-bindings/pinctrl/pads-imx8qxp.h b/include/dt-bindings/pinctrl/pads-imx8qxp.h
+index fbfee7ecf844..35474d15f93e 100644
+--- a/include/dt-bindings/pinctrl/pads-imx8qxp.h
++++ b/include/dt-bindings/pinctrl/pads-imx8qxp.h
+@@ -747,5 +747,8 @@
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_QSPI1A_SS1_B                     IMX8QXP_QSPI0B_SS1_B                  1
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_KPP0_ROW3                        IMX8QXP_QSPI0B_SS1_B                  2
+ #define IMX8QXP_QSPI0B_SS1_B_LSIO_GPIO3_IO24                       IMX8QXP_QSPI0B_SS1_B                  4
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0_PAD              IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB0 0
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1_PAD              IMX8QXP_COMP_CTL_GPIO_1V8_3V3_ENET_ENETB1 0
++#define IMX8QXP_COMP_CTL_GPIO_1V8_3V3_GPIORHB_PAD                  IMX8QXP_COMP_CTL_GPIO_1V8_3V3_GPIORHB     0
+ 
+ #endif /* _IMX8QXP_PADS_H */
 -- 
-Miroslav
+2.47.3
 
 
