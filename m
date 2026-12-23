@@ -2,93 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BAED606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 23:33:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36E3D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 23:49:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dAVf8D8T;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dx/Hfue5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eUTZbwW+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fnuvftPT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=; b=dAVf8D8TbEDaMkzZLfwjD8ukqR
-	WMflDGqHp5qANGUJmirBi4DPMmHDKgrmlll/3fXV6dCGMAd9qihzrgnTMtyNgDNYItWfpMtoZE0Sk
-	2UThP4X6vWKvWuI77ntog4uq1708nXGVP6nIe+yMT1dm3OKHFibPTVxgSwN+gsWj7Mwxye8zs1Dj6
-	mx+6IWshKDz90t8N/Zpkfy6kE2jooYTZJ+ziSb6lOBHOiUg8dVfkoykmsm+hTkkmZVA6kRgN4CUtn
-	m61EDs4gTm1sC1xYvlTLlRYq+A7VbEVs8v1cLmT8CLc9GteCU6OwSebk4mevLJRAXPN91SoYpszNg
-	25Rvakug==;
+	bh=d9BUetVTXBZdl6Fyl3ezXcCPYbG/6TW/oyPZa7W4qeE=; b=eUTZbwW+GtYvgKGUOHX349MS5T
+	G+DB88/EXLiZxqjRLEX7Xr5tBHxvJkUadLY5y12t4CYO5e2xayRkTUkPYzTG8l5E/8froGrzV8FaC
+	UC7060gXBFLaR6N1xTfVKKUlH125+v1+ztXQw3ILbCi1HeG5fnlEMQoUbN/hGWec/RKPTqxYXWn2j
+	tIFmLGxsNqA/gHDQZcmNKBhUVTnuXYnBiwp8Avnf/VK1H/onOWeQFX/406vSM9iX+i8AbmrhKUDD8
+	mB/tZtCaWS3mNLv8QTsk7DuCA9DfVkp10TqwMqOa2+En0jg7Z+vFl79WCxUg9tkrN/tLfDEaAXiBD
+	gyy0hhDg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgVpF-0000000ED2d-3S4l;
-	Wed, 23 Dec 2026 23:32:53 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xgW58-0000000EDKS-0p8K;
+	Wed, 23 Dec 2026 23:49:18 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgVpC-0000000ED29-0Spx;
-	Wed, 23 Dec 2026 23:32:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798068771; x=1829604771;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
-  b=dx/Hfue55P6SBq9XR8gaJ+oNqGHgGrdM9UTb6V4QCUG1X5/2VlkXpGi3
-   WGyTMOgpAQPB7XNtizFQieA/DhxPJI2qskfLUvvqtyB+m+121IXDg8gYr
-   HLkK2WOXc0mS4Fgnx2u5raL5RX1OmYLF6682wmiBG24QBD53BmEwxDQF4
-   RdHiNeWiTgN2MMViDmxKQKcw8pubGOfPyaaqSCGqBC7sGBHDoGM8e2wcC
-   dX4KFbbQ+Sj+bPI4DQPoHwNiy4z9OaEj5YI9BfxYh5U3iIHvpKiAbgN1V
-   UBhY1yMEcn1s5Kp/VFGccrNTtEoPX/3QB6edireJiqkK49g6sZj7Ma62S
-   Q==;
-X-CSE-ConnectionGUID: qX5B0i4MTGqzVLCoWuNMsA==
-X-CSE-MsgGUID: 5XG3qwuQT6+kbCpRZn1h+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7083864"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7083864"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:32:49 -0800
-X-CSE-ConnectionGUID: 0mv6PSN/SK2GJB1WNLip7g==
-X-CSE-MsgGUID: VH8twePkRsuUmUGj+qLRlA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19166537"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 15:32:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgVp4-000000001Yt-0WFp;
-	Wed, 23 Dec 2026 23:32:42 +0000
-Date: Thu, 24 Dec 2026 00:32:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	Wenjie Qiao <wenjie.qiao@amlogic.com>
-Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-Message-ID: <20261224002602.nQiOEdhd-lkp@intel.com>
-References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+	id 1xgW56-0000000EDJu-2spP;
+	Wed, 23 Dec 2026 23:49:16 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 69F986129A;
+	Wed, 23 Dec 2026 23:49:15 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798069755;
+	b=puVIf5WS6qEyyvW6xR5TnNLnNtG1yvgQyGe/8psNuKiwb+e7GF1EUWybxWXLEcZwEgCH
+	 oNOuKidMf7iZOk2WSk2s42GABAjIMuz6jIWNyXsh+6bEI6oKlGT7e0NIVt73JwUSrdNx5
+	 l/JL4m3dh01FkuB9CPypljRoEEzk/t0F+YoyamvCKYlGh+CH7NztY8OzTse7TgE9BjHk3
+	 KOGdHJBc5avPrIq5GBFmtnwU01/B23itcf/DI0KMO+O+pImx8BIfzwl24C0mgiv3cPtpO
+	 udrgzh0MnU7UNtXHxuVB6dIdGZnwvUtNagw+qVLMt1SflFRLJFAbmEPdqPsqUaQ8myA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798069755;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=d9BUetVTXBZdl6Fyl3ezXcCPYbG/6TW/oyPZa7W4qeE=;
+	b=d3zt3V7gOs37w2OzDH6/hCZv/HLb+53LbjomasPVOmRFTHRjIlCrWvSDeyXWJZlYSNmZ
+	 uZ+K39oOGeseAPyNIIYgYXcHGQ/6XauWjrt0JhekvSbNiUGTO/amP2usxgFf18fKy5vrf
+	 c/QTyNQaRjKq7TiUk2YpRonBG7jO0kGXjGdhFd5T9YiM3v9FBSzIp4prOhLDGBRN2lunT
+	 IwGTknWzmEJMB18PHqh2EYOa04atewQfQlWS9mOkFgfvP19Ql0RguLHhjlbRnzxL1Kf+h
+	 awipSW9tVjpIKbpALdzPBUxsHRC79dUFWwfq5D0Yjt6nsEMUlHMn45qQkUBu7Y8xHWA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2338D1F000DA;
+	Wed, 23 Dec 2026 23:49:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798069755;
+	bh=d9BUetVTXBZdl6Fyl3ezXcCPYbG/6TW/oyPZa7W4qeE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=fnuvftPTXg7ErBskdBD8+huWTtAocS+ZthDloNlVdq4XnRfXtZTHOSyy1TcLiDqdX
+	 SYJOHKTC3iXSq3uV1xxgzlouAz6hVc+pcKzfkF1Xsaoua3Tra6XFlsUPLOzRbqMiMH
+	 mIagtIsLPcfDyIHKwe202j049NGhoKsoRe/sfApL/kWX2qSL/KXjHbDZFEMgbJUwgd
+	 4cfP87xsTa6woEjsHklXuU2Z4stuPctS7Jt9NAMISzpGiWa+qq4/0g/UpmrageH+eS
+	 TTBLEm/N11mMHgpEBeVRK0+Rgwvs5+qicC4K4adDSFOXhIE7hlyzWNxUr3fhuyf8cY
+	 Br7UR2c5mpDwg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A6E6D57231;
+	Wed, 23 Dec 2026 23:49:13 +0000 (UTC)
+From: Will Martindale via B4 Relay <devnull+wmartindale.gmail.com@kernel.org>
+Date: Wed, 23 Dec 2026 15:49:06 -0800
+Subject: [PATCH v2 1/2] arm64: dts: broadcom: bcm2712: rpi-5: Make Wifi MAC
+ address unique
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_153250_200302_37B81192 
-X-CRM114-Status: GOOD (  11.98  )
-X-Spam-Score: -5.5 (-----)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261223-rpi5-wifi-bt-address-v2-1-59039f70c480@gmail.com>
+References: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com>
+In-Reply-To: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, Stefan Wahren <wahrenst@gmx.net>, 
+ "Ivan T. Ivanov" <iivanov@suse.de>, 
+ Andrea della Porta <andrea.porta@suse.com>, 
+ Stanimir Varbanov <svarbanov@suse.de>, 
+ Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>, 
+ Dave Stevenson <dave.stevenson@raspberrypi.com>, 
+ linux-kernel@vger.kernel.org, Luciano Nery <luciano@lucianonery.dev>, 
+ Simon Mikuda <simon.mikuda@streamunlimited.com>, 
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>, 
+ linux-bluetooth@vger.kernel.org, Will Martindale <wmartindale@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798069753; l=1390;
+ i=wmartindale@gmail.com; s=20261211; h=from:subject:message-id;
+ bh=003wAhi1K5Pazhsba+NBP/lQvzdQ8DzluwS6J5wwZHA=;
+ b=bNEdFVTmZB/R0ZF9r8gtPjLyVA3KZKYX0j973QfMzfH4ytXFyHab7+JjyTslwK/KeoNuXud73
+ 0SERB5a30oMDNmHw3rZ/ciAkRObsYUgKwiL86n8FMCE494F3KrmEm5e
+X-Developer-Key: i=wmartindale@gmail.com; a=ed25519;
+ pk=9AYVTFwIAYubaIQFzHClG/JF10FmJwR8KY7CJ9qkaFs=
+X-Endpoint-Received: by B4 Relay for wmartindale@gmail.com/20261211 with
+ auth_id=1846
+X-Original-From: Will Martindale <wmartindale@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,90 +118,58 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wmartindale@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Wenjie,
+From: Will Martindale <wmartindale@gmail.com>
 
-kernel test robot noticed the following build errors:
+Every Raspberry Pi 5 comes up with the same Wi-Fi MAC address,
+b8:27:eb:74:f2:6c, from the NVRAM file in linux-firmware.
 
-[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
+The bootloader passes the board's own address in local-mac-address,
+but only fills in a property that is already there, in the node that
+the wifi0 alias points to. The property was in the first posting of
+this node [1] and was dropped in review.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
-base:   204d9a62039b78714199e4e77b03d07618af1f3e
-patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
-patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-config: m68k-randconfig-r2109-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/reproduce)
+Link: https://lore.kernel.org/all/20240731062814.215833-7-iivanov@suse.de/ [1]
+Fixes: 55ec7b1b9726 ("arm64: dts: broadcom: bcm2712: Add second SDHCI controller node")
+Tested-by: Luciano Nery <luciano@lucianonery.dev>
+Signed-off-by: Will Martindale <wmartindale@gmail.com>
+---
+ arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 3 +++
+ 1 file changed, 3 insertions(+)
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224002602.nQiOEdhd-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.o: in function `meson_ivcs_hdmi_audio_set_acr':
->> drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1499: undefined reference to `__udivdi3'
->> m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1497: undefined reference to `__udivdi3'
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1504: undefined reference to `__udivdi3'
-
-
-vim +1499 drivers/gpu/drm/meson/meson_ivcs_hdmi.c
-
-  1473	
-  1474	/*
-  1475	 * ACR configuration, ports the vendor set_aud_acr_pkt(). The N tables
-  1476	 * are keyed by the pixel clock: it equals the TMDS char rate for
-  1477	 * YUV422, is scaled by 16/bpc for YUV420 and by 8/bpc for RGB/YUV444.
-  1478	 * N must be a multiple of 4 for Dolby Digital Plus, but the audio
-  1479	 * codec type is not conveyed by the DRM bridge audio API, so that
-  1480	 * case is skipped.
-  1481	 */
-  1482	static void meson_ivcs_hdmi_audio_set_acr(struct meson_ivcs_hdmi *priv,
-  1483						  unsigned int sample_rate,
-  1484						  enum drm_output_color_format cs,
-  1485						  unsigned int bpc,
-  1486						  unsigned long long tmds_char_rate)
-  1487	{
-  1488		unsigned long long pixel_freq = tmds_char_rate;
-  1489		u32 n;
-  1490	
-  1491		/* CTS is generated from the measured TMDS clock, no FRL */
-  1492		regmap_clear_bits(priv->regmap_core, ACR_CTS_CLK_DIV_IVCTX,
-  1493				  ACR_CTS_CLK_DIV_IVCTX_FRL_SEL);
-  1494	
-  1495		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1496			/* half of the pixels are carried by the TMDS link */
-> 1497			pixel_freq = tmds_char_rate * 16 / bpc;
-  1498		else if (cs != DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-> 1499			pixel_freq = tmds_char_rate * 8 / bpc;
-  1500	
-  1501		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-  1502			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate,
-  1503							      COLORDEPTH_24B,
-  1504							      pixel_freq / 1000);
-  1505		else if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1506			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1507							      pixel_freq / 2 / 1000);
-  1508		else
-  1509			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1510							      pixel_freq / 1000);
-  1511	
-  1512		/* reg_aud_n is a 24 bits value, programmed as 3 bytes, little endian */
-  1513		regmap_write(priv->regmap_core, N_SVAL1_IVCTX, n & 0xff);
-  1514		regmap_write(priv->regmap_core, N_SVAL2_IVCTX, (n >> 8) & 0xff);
-  1515		regmap_write(priv->regmap_core, N_SVAL3_IVCTX, (n >> 16) & 0xff);
-  1516	}
-  1517	
+diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+index d81498fd5..6c5bd1016 100644
+--- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
++++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+@@ -12,6 +12,7 @@ / {
+ 
+ 	aliases {
+ 		serial10 = &uart10;
++		wifi0 = &wifi;
+ 	};
+ 
+ 	chosen: chosen {
+@@ -225,6 +226,8 @@ &sdio2 {
+ 	wifi: wifi@1 {
+ 		reg = <1>;
+ 		compatible = "brcm,bcm4329-fmac";
++		/* MAC address will be overwritten by the bootloader */
++		local-mac-address = [00 00 00 00 00 00];
+ 	};
+ };
+ 
 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.56.1
+
+
 
