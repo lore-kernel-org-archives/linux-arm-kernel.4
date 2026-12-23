@@ -2,78 +2,83 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFBAB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:26:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BDF606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bqEwbCZ7;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=dr4wBTp2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/dCylXl;
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=MSrHjHqx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=U4bsassMF8NNWNSXMwaIwXr/T76xbJ1Bcbc8PTWxG6c=; b=bqEwbCZ7r73wuaKb03nfbMyOuo
-	JWTZJhu99niSyCu/iNPBwX4vLK8/YThVMzMIwMF0W5o6dzc+xeSQkMC6xbr8fbx00yoloHoVks6J0
-	WwqZ96jajtBcierygXqnUO2b49TDtLmkV+MEHcvM1AvwvBG8S0PkFICeYA9wXg2B6D8ikvVj+MUPL
-	9HYgg3/zViwpPLiPx+14nSPL+u6bM4jfclP3rNC4LLw9ZeKQ81H5+APKx+M0tiW6MIILOZH8b4uD/
-	Khu3IeIcDv3paxccvycRKglI1jq0sKSiBpvWru1W37zCMh0qiIuh2Z2aEuiZW8MWMr/2KbvJ53nEo
-	nqjuLOMg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=RrUaSv7W6z7P+SEGd0RKBMZYnrgyYmRG4+yZgWlXqbI=; b=a/dCylXlRnlOX4
+	UXA55s9cxEA5dlOoxn/vljAlupVl0ICMLT7LXQ33ok1fqeqb5DJt4krInhzjfNw4ur2TIuryn+pAr
+	rv9b4rYY6IEaN80Q7aFU3G9CCayG7pOUgu8jz764Y7IVmXKCz9o0JukGdoQ6D11hzQd1cqgD+zua9
+	IviGJ1r2NcLnZY6cuoD+9m7EG/RQrVU4GYMcjG1muIE8OEzYqBvpQ+4QS92ZUA099byo0/Yj0r3a/
+	Oa4HKBVna71Lgfvvu3DwZd3LIGvNDldxVQnhFfKzKURPgsk2c9xNlocQJJOearmIWSQyXLZr633h5
+	wWswNii+7zBEcpsvRXXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ6p-0000000DuSa-2npL;
-	Wed, 23 Dec 2026 17:26:39 +0000
-Received: from sender6-op-o11.zoho.com ([165.173.180.11])
+	id 1xgQ8A-0000000DutX-1BIv;
+	Wed, 23 Dec 2026 17:28:02 +0000
+Received: from out162-62-58-211.mail.qq.com ([162.62.58.211])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ6m-0000000DuQY-3q0h;
-	Wed, 23 Dec 2026 17:26:38 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1798046765; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=DTvX/yIEdo8O202+tAhmG9H4cKP+sOILO3kO/WagPVHRl6y2VNdOnXQPaxaV7MsSgeqJMexwAgYKV2mAPPeyy9g9XmAAvEp05PtP7iriAZqikglSl41nDktbEevpzKCiAsVKjBF0p66TzQNAb+4UFB/5veCGh43c8UJTj6COCJw=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1798046765; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=U4bsassMF8NNWNSXMwaIwXr/T76xbJ1Bcbc8PTWxG6c=; 
-	b=Lk0me+oOHTQgk3yAmN23t84MrcbUEIsZGPZegINuz3PDPcIgoczq/tF+cye+zMulVbqNF2lzxVm6KBs3yY3zmQlCkc8JM4H5xl5lLpheQ8qFF99BgPRWBm8jFG5l8pUoRZSkTukBWpaEFDoCSZgNEHIBfhCopa7dbONs9Bt6n9c=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=nicolas.frattaroli@collabora.com;
-	dmarc=pass header.from=<nicolas.frattaroli@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=dr4wBTp2qJ+lw2UMQRuxS9O2gxeEB5jpTVOMLF6TdDneQElR9dZcj7eLYPHih9JSnNhDgY26J+j+7dMYs8UX1Ow7gX6hMoKdyWgz9MrX8GwsEvooMoNhtifEtZkd4caB80G2YU8LGMPNFtrK7+3vanKoe39r0Vy+pBlUhD02/GY=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=U4bsassMF8NNWNSXMwaIwXr/T76xbJ1Bcbc8PTWxG6c=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:MIME-Version:Message-ID:Reply-To:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179804676273733.47694277982714;
-	Wed, 23 Dec 2026 09:26:02 -0800 (PST)
-From: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
-To: Sandy Huang <hjc@rock-chips.com>,
- Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>,
- Andy Yan <andyshrk@163.com>, Neil Armstrong <neil.armstrong@linaro.org>,
- Robert Foss <rfoss@kernel.org>,
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Luca Ceresoli <luca.ceresoli@bootlin.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Alexey Charkov <alchark@gmail.com>,
- Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
- Dmitry Baryshkov <lumag@kernel.org>, joachim.eastwood@gmail.com
-Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- Joachim Eastwood <joachim.eastwood@gmail.com>
-Subject: Re: [PATCH v2 2/4] drm/bridge: synopsys: dw-hdmi-qp: Attach the next bridge
- in the chain
-Date: Wed, 23 Dec 2026 18:25:55 +0100
-Message-ID: <2ipmidVaTPeMzhICxvxcVA@collabora.com>
-In-Reply-To: <20261201-dw-hdmi-qp-bridge_attach-v2-2-a00c3e230898@gmail.com>
-References: <20261201-dw-hdmi-qp-bridge_attach-v2-0-a00c3e230898@gmail.com>
- <20261201-dw-hdmi-qp-bridge_attach-v2-2-a00c3e230898@gmail.com>
+	id 1xgQ85-0000000Dupc-0D9j;
+	Wed, 23 Dec 2026 17:28:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798046870;
+	bh=RrUaSv7W6z7P+SEGd0RKBMZYnrgyYmRG4+yZgWlXqbI=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=MSrHjHqxtzaF6koA8N/UpKfzlm1praZV1QCqVhgo5FAc3mwtJkoycpA9j4ilGkElb
+	 9SgcjedzsdepZb7Agjcw1ZrYEJIANwqbXA9iJN8vtIXiKG94OGJYA9PFmqzx3saRNE
+	 aKUVURx0vE4XnJJpnznmpYWS9myVYWzOhk1dQeEU=
+Received: from localhost ([122.4.67.128])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 6F09FAAE; Thu, 24 Dec 2026 01:27:48 +0800
+X-QQ-mid: xmsmtpt1798046868tpyn7lq2o
+Message-ID: <tencent_732A4B40ECE3E84C5800F6BE73687ED0A505@qq.com>
+X-QQ-XMAILINFO: OATpkVjS499un24rp7gGfVSF+fQRUK/LIJjPamSy7Jo51E6VyBrgOWp+L4C0LZ
+	 /sJfaEqsvv98QYf7lYe4JYc9UrYiqr+iLaOItuRzxASlwuoUSVzR3flB2UeMR4KIwSk3TNc2wzsW
+	 GeQKGQBbLsoa7FgfqbnD8EFaJ/xLMGf2rIcd7OwvhtnLWmMpAIGk/Ub0PcQO7z5UpnCQBhukn7RT
+	 YAZ9TmczaVHvc+kzr1jsh95JiI6IcZlrUSmROVgOHdSh0qsuyW3g+JU9I0Ez4zHj2TVffNTvuoN9
+	 Rv/OZIk/amAqRBEgsWLWxJAgs6rc4KNS/fTUYdSbMGeYV65r7fridTLOGQ9QkA+LRWTgP6a65JBC
+	 4mF1ATvPn7DT0Vy3/JGfNGKJL9xVxviUNOIHoISR608BjWry6/DzZQpPg7gbtEycIntWNC5PMOIH
+	 7Ej+DfgD2BSihUNYKUoPGD9sZpF4pgniY71mSqiK1+AP7K6NhgcORQY1u/6H7dLNqZT8BuC+oLGR
+	 e4G4BhZ2/pdr5/v5vrLhA8Vg5qcGoF7/31k6CRmHnOsCsnmj2NeNGOQg6twUfkNi9UJ653Rw8w6b
+	 LKJpL1PbDC/QMa1t6Zp5d0qp7eqtDiyzlxqnGr1LF1x3JIn0SMRglUk9i/7/FfYbx6ilnGQfLoYT
+	 YjDU8L1rLKM9cdt/lQoimEs3M/Co09/ex7zsWMvJ72jwztIigV/TxkWHZn0B3AK4zYqiv6tXqYrk
+	 AjMZXNBzpf1reulG+961DZtJFh6TLxU8oPbythfOELnuBnOZGRpcyVEICzHSTsGfzYv2MJOcGJ7g
+	 7x+VROAmUKcOsJ52FgPFbNVGM/COvRGeYOetUGiVa5KWT02tSvBY1UDkpSzQPHM/fD/N/AWuqdT7
+	 XY3wojNdkkSYMOmm+Zo9b9Eoyz5OA1IbZP/QoOX0E3rhLkv3Ps/TKBFDRjAw8zFQ7Z0U15kGF72V
+	 lbpska1HJqlrpfkXaRfvhRlmi3E/JW9Xeye0ZiIk9J8JHtewMyRfH8l/L7zlg0rcdpAftVPJuX1b
+	 C3JBybvpSCtlbGXOmrDFKdu+Ka61oO/QnN9CqwPTBKwAMjk92q6r/NexKTrffPva5jDIvH6f0n15
+	 xtdK6OW03qM4O7PkE=
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Heiko Stuebner <heiko@sntech.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Andy Yan <andyshrk@163.com>,
+	Ruiqi Liu <Pnut@vip.qq.com>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org
+Subject: [PATCH 2/5] arm64: dts: rockchip: Add lid switch to Cool Pi CM5 GenBook
+Date: Thu, 24 Dec 2026 01:27:44 +0800
+X-OQ-MSGID: <20261223172747.41301-2-Pnut@vip.qq.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261223172747.41301-1-Pnut@vip.qq.com>
+References: <20261223172747.41301-1-Pnut@vip.qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_092637_014283_D63B9BDC 
-X-CRM114-Status: GOOD (  24.40  )
+X-CRM114-CacheID: sfid-20261223_092757_631004_0B7FCF87 
+X-CRM114-Status: UNSURE (   9.03  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -85,111 +90,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tuesday, 1 December 2026 17:34:42 Central European Standard Time Joachim Eastwood via B4 Relay wrote:
-> From: Joachim Eastwood <joachim.eastwood@gmail.com>
-> 
-> Implement the drm_bridge_funcs attach function so dw-hdmi-qp will attach
-> to the next bridge in the chain. This will allow the properties on the
-> next bridge be used. In the case of hdmi-connector this will make
-> properties like ddc-i2c-bus and hpd-gpios can override the on-chip
-> functions in dw-hdmi-qp.
-> 
-> Select DRM_DISPLAY_CONNECTOR to ensure the functionality is present.
-> 
-> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
-> ---
->  drivers/gpu/drm/bridge/synopsys/Kconfig      |  1 +
->  drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c | 30 ++++++++++++++++++++++++++++
->  2 files changed, 31 insertions(+)
-> 
-> diff --git a/drivers/gpu/drm/bridge/synopsys/Kconfig b/drivers/gpu/drm/bridge/synopsys/Kconfig
-> index a46df7583bcf9..16360325c50fb 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/Kconfig
-> +++ b/drivers/gpu/drm/bridge/synopsys/Kconfig
-> @@ -55,6 +55,7 @@ config DRM_DW_HDMI_CEC
->  
->  config DRM_DW_HDMI_QP
->  	tristate
-> +	select DRM_DISPLAY_CONNECTOR
->  	select DRM_DISPLAY_HDMI_HELPER
->  	select DRM_DISPLAY_HDMI_STATE_HELPER
->  	select DRM_DISPLAY_HELPER
-> diff --git a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> index eed249aca1e23..200229e5d9afc 100644
-> --- a/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> +++ b/drivers/gpu/drm/bridge/synopsys/dw-hdmi-qp.c
-> @@ -16,6 +16,7 @@
->  #include <linux/module.h>
->  #include <linux/mutex.h>
->  #include <linux/of.h>
-> +#include <linux/of_graph.h>
->  
->  #include <drm/bridge/dw_hdmi_qp.h>
->  #include <drm/display/drm_hdmi_helper.h>
-> @@ -39,6 +40,9 @@
->  #define DDC_CI_ADDR		0x37
->  #define DDC_SEGMENT_ADDR	0x30
->  
-> +/* OF graph port carrying the output towards the HDMI connector */
-> +#define DW_HDMI_QP_OUTPUT_PORT	1
-> +
->  struct dw_hdmi_qp_i2c {
->  	struct i2c_adapter	adap;
->  
-> @@ -1024,7 +1028,33 @@ static void dw_hdmi_qp_bridge_hpd_disable(struct drm_bridge *bridge)
->  		hdmi->phy.ops->disable_hpd(hdmi, hdmi->phy.data);
->  }
->  
-> +static int dw_hdmi_qp_bridge_attach(struct drm_bridge *bridge,
-> +				    struct drm_encoder *encoder,
-> +				    enum drm_bridge_attach_flags flags)
-> +{
-> +	struct dw_hdmi_qp *hdmi = bridge->driver_private;
-> +	struct device_node *remote __free(device_node) =
-> +		of_graph_get_remote_node(hdmi->dev->of_node,
-> +					 DW_HDMI_QP_OUTPUT_PORT, -1);
-> +
-> +	/*
-> +	 * The HDMI connector node is optional. When present, chain its bridge
+Describe the Hall-effect lid switch on the Cool Pi CM5 GenBook carrier
+board using gpio-keys.  The sensor is wired to GPIO0_PB0 (active-low)
+with internal pull-up, 20 ms debounce, EV_SW / SW_LID reporting, and
+wakeup-source with wakeup-event-action = <EV_ACT_DEASSERTED> (matching
+rk3399-pinebook-pro.dts and rk3566-pinenote.dtsi so opening the lid
+can wake the laptop while closing it does not).
 
-Is it? rockchip,rk3588-dw-hdmi-qp.yaml, ports property. required.
+Testing:
+- Static checks: make ARCH=arm64 W=1 CHECK_DTBS=y passes with zero
+  new warnings on rk3588-coolpi-cm5-genbook.dtb and
+  rk3588-coolpi-cm5-evb.dtb (EVB DTB byte-identical to Patch 1).
+- Physical hardware (Cool Pi CM5 GenBook via equivalent DT overlay on
+  Armbian 7.3.10-edge-rockchip64, sleep targets masked, 2026-12-23):
+  * 4 consecutive single-boot physical close -> open cycles captured
+    with evtest: 8 clean EV_SW / SW_LID events (0 -> 1 -> 0 x 4),
+    evtest --query returned 0 (open) -> 10 (closed) -> 0 (open),
+    gpio-8 (GPIO0_PB0) toggled in hi -> in lo -> in hi (ACTIVE LOW),
+    and IRQ 94 incremented cleanly from 7 to 15 (+8, zero bounce).
+  * systemd-logind (LidClosed false/true/false) and UPower
+    (lid-is-present=yes, lid-is-closed no/yes/no) tracked every
+    transition cleanly; wlan0 remained up uninterrupted; reopening
+    the lid cleanly woke the blanked GDM eDP panel to 511/1666.
+- Untested scope:
+  * S3 suspend/resume wakeup (and runtime EV_ACT_DEASSERTED wake
+    filtering during S3) remains untested because sleep targets were
+    masked; wakeup-event-action = <EV_ACT_DEASSERTED> is verified
+    against gpio-keys.yaml and dt-bindings/input/gpio-keys.h.
+  * 6.18.70-current was tested offline via fdtoverlay only.
 
-Besides, wouldn't you want to act on the DRM_BRIDGE_ATTACH_NO_CONNECTOR flag?
+Tool-assisted development disclosure (per
+Documentation/process/generated-content.rst):
+- Initial DTS/DTBO drafting, automated boots, 2026-12-23 4-cycle
+  physical verification, EV_ACT_DEASSERTED schema verification, and
+  v5 patch packaging: Antigravity CLI (Gemini Neon / gemini-4-neon).
+- Earlier interim 4-boot script phase: Claude Code (claude-opus-5-6).
+- OpenAI Codex (GPT-6 and gpt-6.3-astra): completed independent
+  reviews and offline audits across v1-v4; final v5 cross-vendor
+  audit (covering EV_ACT_DEASSERTED and physical test updates) is
+  scheduled prior to upstream submission.
 
-What's the actual thing you're trying to solve here? It seems to involve hpd
-and ddc properties on the connector rather than the dw_hdmi_qp bridge, but I'd
-like to know why they're there.
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+---
+ arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts | 24 ++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-> +	 * so that properties such as ddc-i2c-bus, hpd-gpios and supplies are
-> +	 * honoured by the DRM bridge connector.
-> +	 */
-> +	if (!remote)
-> +		return 0;
-> +
-> +	struct drm_bridge *next_bridge __free(drm_bridge_put) =
-> +		of_drm_find_and_get_bridge(remote);
-> +	if (!next_bridge)
-> +		return -EPROBE_DEFER;
-> +
-> +	return drm_bridge_attach(encoder, next_bridge, bridge, flags);
-> +}
-> +
->  static const struct drm_bridge_funcs dw_hdmi_qp_bridge_funcs = {
-> +	.attach = dw_hdmi_qp_bridge_attach,
->  	.atomic_get_output_bus_fmts = drm_atomic_helper_bridge_get_hdmi_output_bus_fmts,
->  	.atomic_get_input_bus_fmts = drm_atomic_helper_bridge_propagate_bus_fmt,
->  	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-> 
-> 
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
+index 37d7b82..66e641d 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
+@@ -6,6 +6,8 @@
+ 
+ /dts-v1/;
+ 
++#include <dt-bindings/input/gpio-keys.h>
++#include <dt-bindings/input/input.h>
+ #include <dt-bindings/leds/common.h>
+ #include <dt-bindings/soc/rockchip,vop2.h>
+ #include "rk3588-coolpi-cm5.dtsi"
+@@ -36,6 +38,22 @@
+ 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
+ 	};
+ 
++	gpio-keys {
++		compatible = "gpio-keys";
++		pinctrl-names = "default";
++		pinctrl-0 = <&lid_pin>;
++
++		switch-lid {
++			debounce-interval = <20>;
++			gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
++			label = "Lid";
++			linux,code = <SW_LID>;
++			linux,input-type = <EV_SW>;
++			wakeup-event-action = <EV_ACT_DEASSERTED>;
++			wakeup-source;
++		};
++	};
++
+ 	hdmi-con {
+ 		compatible = "hdmi-connector";
+ 		type = "a";
+@@ -296,6 +314,12 @@
+ 		};
+ 	};
+ 
++	lid {
++		lid_pin: lid-pin {
++			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
++		};
++	};
++
+ 	usb {
+ 		usb_pwren: usb-pwren {
+ 			rockchip,pins = <1 RK_PD5 RK_FUNC_GPIO &pcfg_pull_up>;
 
-
-
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
+-- 
+2.47.0
 
 
