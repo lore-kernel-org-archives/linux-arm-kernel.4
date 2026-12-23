@@ -2,131 +2,146 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12B44606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 09:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55B4E606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 09:36:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dVSt3Xi8;
-	dkim=pass (2048-bit key, unprotected) header.d=gahingwoo.com header.i=@gahingwoo.com header.a=rsa-sha256 header.s=fm3 header.b=XNmY8U5e;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=lXg/jjZv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=aUGF7FCV;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HTdlNbFq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BMdAe1WB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=X2CffZwm0mJRnNnaK3tll2hcDGeXdeyyEakmIzeA8Ag=; b=dVSt3Xi85XgHcb
-	kNxndkH45hccTg6EmRHP9MswYil1qxrEQp1pGaODS8A032BjFinPotsdJSlsTzSRCfO2mF9CsAJpx
-	S+9zYqPojAB6EXkJi3qs0XnCURBjKMoeEmDlKTTm8G+Qd+QZqRrk6i7HKl4eBPSUnyJyWmZWq8i+G
-	6Q4Y9tQ39ehgnoxDIOitYqP6E+TTsdFKhMP5Omze1E5Oih59WtUuMFErszHXe6y34g3rrjpE8Jl9x
-	YZH8mDz9unKwU34t1iK8GpzGmD6iy83LkOyRe7Zga83/70pLzDBkvKodiDkgR3NgB18ADZwjwcT4V
-	MyseCQe2IO01wzDLHpbA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=376FnHpZwb4aGUgIzKTP8aQnCB0Z/C4vddC4Ur8MP6E=; b=aUGF7FCVB3cGlYmjXFE4/ZUQZp
+	C/YFGMFcIypF7b+VQomjsXbzfHCnw5Vi7P1DD3SllacEzr4XW4y3bhfpwuumwJv/xyBXtElaDuE1O
+	0htc/x4Aq1jJmNmYdEcnmyZEzr8NAZ/BAV398UwR4Aeq9Y19r3sNIQeMiXtYPESt8jSCGXb7kvq4H
+	RhJfZ6wV/qKSr5hU98I9C+iyirGkpY7U6DcaoUi1dBJXgR8Ap4P7V4x4lCI3n/h1w+K42smRh4SWZ
+	S2aqrRCObUUt0SAWS/Pg1f1nAW2LQycSS/kKiIGiiobIqQWHC9iMxI+o7cVHMYR0HNQUdU6/shsLu
+	+Sh5245w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIeO-0000000CtNo-3nP3;
-	Wed, 23 Dec 2026 09:28:51 +0000
-Received: from fhigh-b7-smtp.messagingengine.com ([202.12.124.158])
+	id 1xgIlS-0000000Cttg-1Ux6;
+	Wed, 23 Dec 2026 09:36:06 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgIeL-0000000CtMp-326T
+	id 1xgIlP-0000000CttJ-3U92
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 09:28:47 +0000
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 100B47A0355
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 04:28:45 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 23 Dec 2026 04:28:45 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gahingwoo.com;
-	 h=cc:cc:content-transfer-encoding:content-type:date:date:from
-	:from:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1798018123; x=
-	1798104523; bh=X2CffZwm0mJRnNnaK3tll2hcDGeXdeyyEakmIzeA8Ag=; b=X
-	NmY8U5eVzYTsJVuB2UlgknyDF9XOu4von1EkJ9ZUVRpmmYPMvvke37JK4fvduH/I
-	gicHA5z/jVKJZqW+XO7XnoOBBxiX5uNYaY6lZj94qf6b7BDNGQlnuiKTrXmtQbm3
-	Z55rDbyx+HhFyoIzfngkhyhjeNcjqK7D8+4YmrxNioN4DFbF+YSjOQlRYO3rwBBg
-	xEAIZgi4trfXPn8kuubbfKjhrNuUoLQpiF9qxBZmuN+jDwUbLGLDK4LnEIoqrUqV
-	SPZK9s6MXQJVsNfsUE6oax02TbenYQaOjAQbZ50NjD3JjYTEdnF5cJR/aDMFqQ/g
-	sRZguREEymhnAx58EG/eg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm1; t=1798018123; x=1798104523; bh=X
-	2CffZwm0mJRnNnaK3tll2hcDGeXdeyyEakmIzeA8Ag=; b=lXg/jjZv3yW38qxpo
-	RQ5oBhl1419u5TvRHUAQRm7E0I+UHDUNbnWGnHv2FvL0gJR8/7gJO2t4CBCaKQ1D
-	O/krdfsh31DTEx+qoNZtw9qRa09vB1J6DZwY0+cVZ3JVZrGXFDjMXbdlhdOsF8Tp
-	7DWRCooKLXnGHAD90GVNgEzQ3PH/qU2Ho+YS6t/KcRRRzdFynAbc96k/grtRx4YF
-	AqKy6xNjFyDPpfPJccP4KRHk3SFVjfFDIqaSNv82ttZi1XCrjem+PTe0p2ptpbsI
-	X5l70c6+qEo5q+mDgQKeT/t+5j/IAkvZJ/s1Zdz71FNOll4aualX/edYyHOETDKi
-	GScMg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=gahingwoo.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1798018123; d=gahingwoo.com;
-	mf=PGdhaGluZ0BnYWhpbmd3b28uY29tPg==;
-	rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
-	s=fm3:rsa-sha256:KaxVJdHMa37ao/xT3IdzJXukZDgfnsTzPARiqstXbDzB4yc
-	iRXUwhQHLkaFCE7x3Y7D3IMtC4jvZ49HjOqMKLAeIPfR9dxFkyDtCzi/824jIB5B
-	AEnsgRLp7KHmPZ3UxpTNn8CRnS0+8bKbRZXS7YgB3ncPkYA2UBgQSFxFr0YfIdrf
-	YrYsD2tM+TOC6zi4z7XuZmNnNU8NaLTFindGVIhatlq5Kk5DDkyWfA+UZ7skqXwc
-	CGYCNjmQfJWNqp6p6H4Th6LTAbNVgaP6JSCYLxwFteQFAtPLMZXbRq5SeUmewKSO
-	wtp+y/n/KfUEf/G/2BWcRvBO0Sbsht/XtAp64MA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:cbhxwrejNn9lgqI1ZO3iNDwWWjEUGbkB2qiVF0y1sww=:X2CffZwm0mJRnNnaK3tll2hcDGeXdeyyEakmIzeA8Ag=;
-X-ME-Sender: <xms:SpQrax6rT1PUbuvUzaqrL3d2yw_Bpubwmqs_Yn6aNiduAHftxNiIOw>
-    <xme:SpQra5TkhVeX9WZJ5F5QdE3DxFbnY8mqIhLB8YEWcbTsV0GOUdcIrIpTDTDOdheUJ
-    U4tAUIkBFhqV6NLgZxltq-IkxKIKuT5XrRllL7dO2xK3JvdUeIxbEo>
-X-ME-Received: <xmr:SpQra-nqlUz2rTJvppHkEHV71rpPKTPsaADv-wqkiUzuEz8aXQnoYYp9o3_E01v0s1sGOSxHaPRocBHVw7FY8dkmswh9fZ_q4cqTl526Pg>
-X-ME-Proxy-Cause: dmFkZTFQIFqK+Gx/yK4j16+7VZK85joRGMJLtopV83nryAlxfcViyqL3/akkNiFHndSVZS
-    JimlttwIYLtal8L0bG3tsvn2iZz0eAtttOr/Jj2yXqzGZYdcnac9mg1uVqz1by0CDcvM0V
-    8MMV2iV7aFShA3aw8adAmZgAhcHvDZ0rinFpvZpKVciwXiTagfklSOHU4xKMywRhFJhUk5
-    cZgjd7wtaPFsjVqYW5a80t4yV4qVN2/hdlIWwfMBod4yXT+9XjIt9OimjvWiMdqBcq0u8Z
-    eMiCeHAoEJN+BrSXMrEiopeB5UeJ1n0IidsHmSKmZ/P6Dqw/OsF2PqAwT2iKRmy6hVLwsP
-    wJo0SaBg5PMp8w5u5yHbFh6kG+LplDCobgjDx+cVv1WxIg4rq14Bl/IbGqNLvcE4LDBSI8
-    XhK3/vB89nA1Nzzg98RmUY0628v+0HIQ0woHDTUe1quMuq6oJEZE11fsFs7d06oXRsKV4q
-    Z2PbgFJPRRpAKS5Hx3gtkSsUuu9lmmpRk0rvSRUAaSuwvvLn1k8jw8xisv2fxxJWc9qP24
-    NGRP5sebR9GirYq2wSh3iwlegaY3HddRCRLoBwe1FBaINIzWh7M8V0zbNaIz7WV9TXxzbO
-    m5a71RqwSSqOUE3WRPRi368RZBw4m0XJlM/1U0KxuWJ9yg3IuBqCRpNx+dDA
-X-ME-Proxy: <xmx:SpQra1R_FQUARxNVvUKC_jwHjk1ZPLnL53cUkErw_GcEL80mu4GbCA>
-    <xmx:SpQra9uzJ0h6bmVsW24bJbUN8P0Mm7xtLasCxXEa81H44cmk7puBhQ>
-    <xmx:SpQra27JDFBsWAfvuSlsJylvxrt7k6UVeD_ApUaX6lTrXd_Z7RT94w>
-    <xmx:SpQrawgItggJHAJLQ4CnmfOdcjxVUoaQxliktnmlDvA2tRSdDxyW5g>
-    <xmx:S5QrazzF2n1VWgOJBAbjV23rjZo2O9XeTTFI6s2DAbC8BAh-aSwcq2b_>
-Feedback-ID: i7a5e4b5f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 23 Dec 2026 04:28:39 -0500 (EST)
-From: Jiaxing Hu <gahing@gahingwoo.com>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Jiaxing Hu <gahing@gahingwoo.com>,
-	Midgy BALON <midgy971@gmail.com>,
-	Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Oded Gabbay <ogabbay@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v19 2/7] dt-bindings: npu: rockchip: add rockchip,rk3576-rknn-core
-Date: Wed, 23 Dec 2026 22:28:17 +1300
-Message-ID: <20261223.reply-v19-2-rebase@gahingwoo.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <179795421476.221401.13470484182166941515.b4-reply@b4>
-References: <179795421476.221401.13470484182166941515.b4-reply@b4>
+	Wed, 23 Dec 2026 09:36:05 +0000
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BN7p3Nw4111749
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 09:36:02 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=376FnHpZwb4aGUgIzKTP8aQn
+	CB0Z/C4vddC4Ur8MP6E=; b=HTdlNbFqU22xVfGcFDurbDyoMtXE3Nx4fx8xSCOL
+	wKFi2aBwgDodkqgaItdrDf5/ziribEpTuEqxUYYobjDvp/rhBGabzHpl/2mptEjT
+	FUqwUK/DLm4CDTQDM+WlkjJBp8qzjxK4Abdx2VCT2iEeKL2VyWQp1ppfb/c44XC+
+	EA/TyMTk0QwZMQDccDbO/+0W1FOF+81O/i6r1MzDi9eXPzfJ5WFBn2j9ZpvhJ5t+
+	98U2ecPKSlqickd7QxhCVjDrEEtsWySDtTJPSyMte9+vubth9AiROcl/lRXH3QT0
+	R8+H08XFkV2PC1Ia5zQcTxA9VwBPlYv6uev/MqKb/qSB0g==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqtmquqtb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 09:36:02 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b6202bd000so3579073c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 01:36:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1798018561; x=1798623361; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=376FnHpZwb4aGUgIzKTP8aQnCB0Z/C4vddC4Ur8MP6E=;
+        b=BMdAe1WBGsSSdtQTUEpaS4kdtcRCNjkK7RnOncuo13zmJUJpFjwD2ZsuZwnT83L4IM
+         diLagcmJUyLV3bX0Xt2GCZkmWFNUOE6284L7Qc+dAmrsm+UP95zDaByO5T7uHRB1qdOa
+         h8JhjmlCqk/pKwDaCn7mY5SJbmJkRtBTZ8+jZ19JQXmS/vOxzGppu9BGkvtCtTlAdejy
+         jvskNLFKO8vrmKnZjLp2Qf560n/VWJVDr2MA2CHxcC3J1H080gnrgW8ZMnWt0O4VfO9o
+         VIzuGkGrbmj808AWa5wVd9JWfcbOnT9mJIRDqX8QYHFFnyfjb5LcrHelV/reyNN/7BOT
+         Rt+g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798018561; x=1798623361;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=376FnHpZwb4aGUgIzKTP8aQnCB0Z/C4vddC4Ur8MP6E=;
+        b=vDU/tUIc8kSOb8ED7wirdlzJ69cA/2bMbIwRwD56oFdS1RvNV47fI+FtkXhimWWydb
+         /aJqX/uujQT9FFsLptrpPcSgKydog3ITh5BJIfpDOEG71kJ1BL+vpVhkNXiSYrvsxSwI
+         JMJiTGCgnAHGnoualFE/b965CPoylSv4MHy10MjFXHfkjtmk46gcFl3RsDmFCQUnOI0c
+         vxig8L7HHCxzLka2r+j1jxeiiCVmeUlDpq/7ZXQBP/YTrj5CSiP+K0BLHS6aAuCiWswC
+         J/c/QYfnyXYJDMHaD1csH0EuwRFK+TNdgUl0xH0pjAOTQRcKgPIl4HmDVVWR4s0ZHwuf
+         6Tpw==
+X-Forwarded-Encrypted: i=1; AL+hErHiGWlWb+Wzp0JW1/+yzE8zVYxX5RWyQjSV9kvqiQ0jPQzTDmN/N3L+Rpbg17/2C7wJ7VcIJ/lJahrKl2BVf6BR@lists.infradead.org
+X-Gm-Message-State: AB4q+uE4gI9+E41Uy7+nBlstZiAI3jVCqCcyUhtbmUZcSrfsqm9X7Vgn
+	sJE89iqAtvhQ70iwPe0MMXdLBABSGR7P8/rqvs3E5WT48s0i+Et44PCAYYjdhenC1vzkiD9wbWL
+	Xek51F1BU2sd4xBfYOmRu7saQjZk0NSx7yBMiPAsu6qlfOIrt+hixloTkGS7iHvVD3dPIuyNAnr
+	8vPQ==
+X-Gm-Gg: AZFdTZdc78tfUbTAdYbtbdD0twlNs81WbfMgQypZUwjfq85Xyc2Ris6jXZREImk1CQh
+	WDomL+K0e8kUkXposCNDno8ehPtyuH1+uz1vI06q4yp30zsgIB2g9MiOgaW9u4tSqsT79MU29ax
+	gU9SGjR18Exlug1+QHwFRFCOfSD6lamaRQpsYYdsP/w5kRx1s37vGmPKJXHn8CJ9KjZJdYGO27N
+	3GeYibqoC+ftGISEk41LrJLQZKrCRL32D+iNGvj60P7TGel7dCrBAqQYxLURBtdQsPm/lTPGAVY
+	16yfVI7LIebALMVtt7aQ5AhBBbiObfgBfoVhOOFAavYUSsOLH/u4NsSk1rBiy/ZUzzIGgeyWKyf
+	8pwKcpOJOp1b0IEMyB/zcb+vmGj21obbisiJibskulgtpXtgegoZYY2tkglHSJmttaufE5BCPkM
+	5L7jLFZ+CmSseN8WYXRN3sssMVodVdRpdTaw==
+X-Received: by 2002:a05:7023:c9da:10b0:1b6:2f11:662 with SMTP id a92af1059eb24-1c9b3734733mr4480218c88.2.1798018561345;
+        Wed, 23 Dec 2026 01:36:01 -0800 (PST)
+X-Received: by 2002:a05:7023:c9da:10b0:1b6:2f11:662 with SMTP id a92af1059eb24-1c9b3734733mr4480183c88.2.1798018560727;
+        Wed, 23 Dec 2026 01:36:00 -0800 (PST)
+Received: from hu-petche-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c160189a4csm39148066c88.13.2026.12.23.01.35.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 23 Dec 2026 01:36:00 -0800 (PST)
+Date: Wed, 23 Dec 2026 01:35:57 -0800
+From: Peter Chen <peter.chen@oss.qualcomm.com>
+To: Xu Yang <xu.yang_2@oss.nxp.com>
+Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, Frank.Li@nxp.com,
+        s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
+        linux-usb@vger.kernel.org, imx@lists.linux.dev,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        jun.li@nxp.com, advaitd@mechasystems.com
+Subject: Re: [PATCH v4] usb: dwc3: wait for the port to leave RxDetect before
+ xHCI reset
+Message-ID: <ayuV_d0lLVbgJSVA@hu-petche-lv.qualcomm.com>
+References: <20261221072544.4187664-1-xu.yang_2@oss.nxp.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261221072544.4187664-1-xu.yang_2@oss.nxp.com>
+X-Proofpoint-GUID: -tZFohf9qVAlLZ9aXTIykqINK9sA-qsB
+X-Authority-Analysis: v=2.4 cv=S+NMU4sP c=1 sm=1 tr=0 ts=6b2b9602 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=hEdfcAjkDTFuX0a5:21 a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=8AirrxEcAAAA:8 a=1sDxc9piAAAA:8
+ a=EUspDBNiAAAA:8 a=7l2gB5CsgU559HODsBwA:9 a=CjuIK1q_8ugA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22 a=ST-jHhOKWsTCqRlWije3:22 a=SbZ2-jNbB10f3ECG57Fo:22
+X-Proofpoint-ORIG-GUID: -tZFohf9qVAlLZ9aXTIykqINK9sA-qsB
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfXzTw/oUtKml0W
+ 8ThZTjUiIOz0oSMeOgqYYTYdxGqzzyz7nG8VzWbRcmtfAaxRz6DHqEDo8kHxkk9FPbyUPD3U136
+ 0IlZPRBrYJhUMREribphznru+iQ2dl8=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAzNiBTYWx0ZWRfX2BMeSvSriM0n
+ MJdC0q0ixknJhPHQpcrAXrKfFcrv9aWtHnJEMGMy8q/vB4KMItHeQGD91KlKTEehyXcPZpSA5c8
+ 8M71yB0Yd19DgteYqiZGkvfW3iwT8djK7DzinFKHt9bB79Q4VTAf9ksEW9yb4tZO/oC/+dewHg2
+ B2ExV5ghaNpI4/SVb21iAu+m2aRnhLiuGTx7T5Iq7aiywYS9IjVoxzSqJ//aTz0xMfJQE2QMna6
+ /IT2bXNb642ITlfAuaamccxo81KLSioPGqaXscc6hVATvhnFGMB3rzwWhh42SXUL//dsHihMK87
+ 4PlF9/gHm4//mCZqF2sSxQfftOJdL9tA1gj8JcIc4i8xiKLdzwLNosif47Ags/F/nHMqm5yePaA
+ BCFKUrENu+npllocsJebOFDj3IB7ULjJF8M58s2GrBgaTQ4cGC5SK+jQPMMNm6RuFlsk3ifEzDD
+ FHjPtiaQ+/QiN9vuVvQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-23_03,2026-12-22_02,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 adultscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
+ suspectscore=0 phishscore=0 clxscore=1015 impostorscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230036
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_012845_846045_9E009031 
-X-CRM114-Status: UNSURE (   6.87  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261223_013603_911751_9DCC63B7 
+X-CRM114-Status: GOOD (  40.20  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,18 +152,141 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 22, 2026, Krzysztof Kozlowski wrote:
-> All this will conflict with other patches in-flight, so be sure one of
-> you rebase that part correctly.
+On 26-12-21 15:25:44, Xu Yang wrote:
+> From: Xu Yang <xu.yang_2@nxp.com>
+> 
+> When the host controller loses power during system suspend, the port
+> state is not retained. After power is restored, the port starts in the
+> Disconnected (RxDetect) state instead of its previous Enabled (U3)
+> state.
+> 
+> After the controller is switched back to host mode, testing on an i.MX8/9
+> SoC shows that it takes about 2 ms for the port to leave RxDetect and
+> enter Polling.
 
-Yes. If the RK3568 series goes in first, I will rebase this on top of it.
+At Qualcomm platform, if I assert/de-assert reset to controller during
+system suspend/resume, I can see your results, it takes ~1.8ms for
+port enter Polling after set host mode.
 
-Jiaxing
+After calling dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true):
+DBG-PLS usb3 port1 t=+0us: 0x00000280 0x00000280 Speed=0 Link=Disabled PP
+DBG-PLS usb3 port1 t=+309us: 0x000002a0 0x000002a0 Speed=0 Link=RxDetect PP
+DBG-PLS usb3 port1 t=+1774us: 0x000002e0 0x000002e0 Speed=0 Link=Polling PP
+DBG-PLS usb3 port1 t=+25951us: 0x00021203 0x00021203 Speed=4 Link=U0 CCS PP PED CSC
+
+At default Qualcomm platform, although we power off controller, the register
+content has NOT lost, it seems there are retention logic for it.
+
+> If xHCI is reset while the port is still in RxDetect, the
+> port does not issue a Warm Reset.
+
+I have also tried this, it is common behaviours.
+
+- PLS=RxDetect before issue HCRST = 1
+t0: PRTCAPDIR=host written
+early: t=0 PRTCAPDIR=host, RxDetect at +357us, dwell 0us, HCRST written at +358us, done at +2801us (ret=0), traced until +52803us
+early: usb3 port1 W t=+2us PORTSC=0x00000280 0x00000280 Speed=0 Link=Disabled PP
+early: usb3 port1 W t=+357us PORTSC=0x000002a0 0x000002a0 Speed=0 Link=RxDetect PP
+early: usb3 port1 D t=+359us PORTSC=0x00000000 0x00000000 Speed=0 Link=U0 /* HCRST = 1 */
+early: usb3 port1 D t=+2800us PORTSC=0x000002a0 0x000002a0 Speed=0 Link=RxDetect PP
+early: usb3 port1 D t=+2802us PORTSC=0x000002a0 0x000002a0 Speed=0 Link=RxDetect PP
+early: usb3 port1 A t=+4756us PORTSC=0x000002e0 0x000002e0 Speed=0 Link=Polling PP
+early: usb3 port1 A t=+29085us PORTSC=0x00021203 0x00021203 Speed=4 Link=U0 CCS PP PED CSC
+
+- PLS=Polling before issue HCRST = 1
+trace: usb3 port1 B t=+0us PORTSC=0x000002e0 0x000002e0 Speed=0 Link=Polling PP
+trace: usb3 port1 D t=+0us PORTSC=0x00000000 0x00000000 Speed=0 Link=U0 /* HCRST = 1 */
+trace: usb3 port1 D t=+2355us PORTSC=0x000002b0 0x000002b0 Speed=0 Link=RxDetect PP PR
+trace: usb3 port1 D t=+2357us PORTSC=0x000002b0 0x000002b0 Speed=0 Link=RxDetect PP PR
+trace: usb3 port1 H t=+20006us PORTSC=0x000002b0 0x000002b0 Speed=0 Link=RxDetect PP PR
+trace: usb3 port1 R t=+104958us PORTSC=0x000002f0 0x000002f0 Speed=0 Link=Polling PP PR
+trace: usb3 port1 R t=+110374us PORTSC=0x002a1203 0x002a1203 Speed=4 Link=U0 CCS PP PED CSC WRC PRC
+
+I was wrong before, it looks like a common requirement that we need ~2ms to
+wait PLS for Polling, and Polling status is the pre-requirement for port
+reset when issue HCRST.
+
+> 
+> This prevents the link from recovering because the USB3 device may
+> still be in U3. Once the port enters Polling, it sends LFPS.Polling, but
+> the device does not respond as expected. After three Polling attempts,
+> each taking about 360 ms (tPollingLFPSTimeout), the controller reports
+> the device as disconnected.
+> 
+> If xHCI is reset after the port has entered Polling, the port issues a
+> Warm Reset and the link recovers quickly after the device responds.
+> 
+> Note that the link keep at U3 in system suspend state because the analog
+> circuit of PHY still remains powered on i.MX8/9 SoCs, while the digital
+> part of controller and PHY are powered down. Also between the controller
+> and PHY, there is an isolation module which preserve certain signal states
+> before they are powered down.
+> 
+> Add a 2 ms delay in dwc3_resume_common() right after PRTCAPDIR is restored
+> to host, since that's where the issue start. This allows the port to leave
+> RxDetect so that a Warm Reset can be issued, avoiding an unnecessary device
+> disconnect during system resume.
+> 
+> Closes: https://lore.kernel.org/linux-usb/CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com/
+> Tested-by: Advait Dhamorikar <advaitd@mechasystems.com>
+> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
+
+Reviewed-by: Peter Chen <peter.chen@oss.qualcomm.com>
+
+Peter
+> 
+> ---
+> Change in v4:
+>  - Move fsleep() into dwc3_resume_common()
+>  - Improve commit message
+>  - Keep Advait's test as no big change
+> Changes in v3:
+>  - Check dwc->xhci_power_lost as suggested by Sashiko AI, it's more
+>    meaningful than previous check condition.
+>  - Drop the addition of the needs_full_reinit flag in dwc3-imx8mp.c
+>  - Use fsleep() as suggested by Frank.
+>  - Add Advait's tag
+> Changes in v2:
+>  - Rebase to latest usb-testing branch
+>  - Add it to newly added dwc3_xhci_resume_quirk()
+> ---
+>  drivers/usb/dwc3/core.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index 46d793d20576..6b8c3d35bbc9 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -2713,6 +2713,14 @@ static int dwc3_resume_common(struct dwc3 *dwc, pm_message_t msg)
+>  			if (ret)
+>  				return ret;
+>  			dwc3_set_prtcap(dwc, DWC3_GCTL_PRTCAP_HOST, true);
+> +
+> +			/*
+> +			 * Give the usb3 port some time to leave RxDetect before
+> +			 * the xhci driver issues HCRST so a connected device in
+> +			 * U3 can receive a warm reset.
+> +			 */
+> +			if (dwc->num_usb3_ports)
+> +				fsleep(2000);
+>  			break;
+>  		}
+>  		/* Restore GUSB2PHYCFG bits that were modified in suspend */
+> -- 
+> 2.34.1
+> 
+> 
+
+-- 
+
+Thanks,
+Peter Chen
 
