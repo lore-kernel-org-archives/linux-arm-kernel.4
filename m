@@ -2,85 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AEDA606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 531AD606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:07:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ajyrvur0;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OvZEPdEp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sk5L3wcj;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DeOXOtp/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
-	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=TH31jAh+3/yEzXMv3q5Mk3kLI6tHDxBMtM2tJv9bRIc=; b=Ajyrvur0uYKpCjE0a2+l7lQd5i
-	XTCzcWWJr7P+mZMQeGkZdIK1ZOJuo97CtFIIDJchP2gKtuhWyBBLvEe6IVlRsY1LW++kdz+VMYltu
-	TSr2n9ekB+YIvnjuYBHmEJtAhTLeXIFlqyRX9ABh8D8Qd4M6rFKNLA+e0JjIAr5nthw49mhoTybF3
-	WLAeCMLcQfOeNCW6QmDxzj4gmojvdSzHTbj+GQT+toQ4m8Fmrv+cOtwWrsMiCwHkhz15+zrPOppR6
-	e3Ag2S0ol7mGev7UvvtD7vCbCjfHpEI4ZOhD3FF37kGZs0GrM7R2s3fEhvrxwAMuHnoGNqb48Jplb
-	S++BN/WA==;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=; b=Sk5L3wcjiXtxhxavvuh3ZzRjx9
+	TSNdv6VISKiIOM9Lc0P4Do1SjlU/3xf+e2SjnOKPTumDhuFW/9ty4Gf222a1kIzKglyKtuNlVhPYC
+	+vaqKOllG/QuQN74qkQ9grZIodcdZHLvH28jEAhwqUDgofxLmb6fZpE4w6FEi2XvhDN9Af61MuFU3
+	4rKGkrlDjEIfU6a2lYv5+CO8ehTQE2VLkrGjrLm+eNZ0BYEiVH5e5Qu+YD4MrKIdhG8lMjMzx5esp
+	5J1eaa86H+5L9KqB5lUWtni9F2KPQx25z9rKqi4oBi5h1+i4fQZVZ634OFLlG4EJghp/mFM+GdKG4
+	EcaD2VOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM3C-0000000DQmx-2XZZ;
-	Wed, 23 Dec 2026 13:06:38 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xgM44-0000000DQyA-0T73;
+	Wed, 23 Dec 2026 13:07:32 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM3A-0000000DQmd-2rOJ
+	id 1xgM42-0000000DQxh-2QC4
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 13:06:36 +0000
+	Wed, 23 Dec 2026 13:07:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CC23162095;
-	Wed, 23 Dec 2026 13:06:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F5CC1F00AC4;
-	Wed, 23 Dec 2026 13:06:35 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1B34940778;
+	Wed, 23 Dec 2026 13:07:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 093B91F000D9;
+	Wed, 23 Dec 2026 13:07:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031195;
-	bh=TH31jAh+3/yEzXMv3q5Mk3kLI6tHDxBMtM2tJv9bRIc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OvZEPdEpLLIieCQ8kmn5XVAhF2DLPGTvWPqCR31krOBXl0xyADgVu3tjzA6ijyE09
-	 YYD1TC+/kU51upte3cQTjsxmMAPvpTv81iNgZydyijGrcvjEFyXaMakxCL7VX2Wke0
-	 D93GA/kQo2pyDAY00WVxteU6f807+eIN34IKQNsDscP8FCE8fkqNSK+At/sA6DCuv4
-	 4HbU+YmI4G/0q/LKJoi1w3VY65ZXJDoYjdCgWSzlAl3AT5CRjcRXCciH6eViJi3czP
-	 VHxdDqO03gKNg+ZkDBGgakRbI3k8caz8rek3dbd1kiHUWB3ZoN8Wl5E1BSqGsJcqiL
-	 vFkhSUYAfPN5Q==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xgM37-0000000EvIk-18oQ;
-	Wed, 23 Dec 2026 13:06:33 +0000
-Date: Wed, 23 Dec 2026 13:08:28 +0000
-Message-ID: <87wlp0m9f7.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Mayank Rungta <mrungta@google.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Radu Rendec <radu@rendec.net>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-watchdog@vger.kernel.org,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	Douglas Anderson <dianders@chromium.org>
-Subject: Re: [PATCH v5 1/5] irqchip/gic-v3: Make NMI EOI safe against concurrent affinity updates
-In-Reply-To: <CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-References: <20261216182337.2106581-1-mrungta@google.com>
-	<20261216182337.2106581-2-mrungta@google.com>
-	<86zeu4tfge.wl-maz@kernel.org>
-	<CABz7rdDUE1GXB3BhH44VuZwSC_RGBPOC=-u75hjJYj_yMyYN2g@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798031250;
+	bh=Ld9+YyGfs/W/wYUchYl+G0tuTdeNOsMW/DqiAiz5bT8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=DeOXOtp/2kd6+idG8Ik3u5XqFFqvnR94OBHpOV/+GzCNQfDjG5vfhUNOeRxrGt6/Y
+	 A319eQhyUwf+Da3gZEgIi69NK0K8/MoCZWgqM6Znw19repJVDC25ABRV0Fw+zL1lI8
+	 r0u2YZi2LihGrDqlURXTzwcoZkHXCJJZZhUMlu7UocwjpJ0BuLnsAgj0RL8/NbIQU7
+	 7AbcORwAn7QLj1ctX3MNsqlYUP2gaIYG2z77at2FMErpmlbvX9QQwsdFfoHi8NZZTz
+	 rh+PNQMpwzK53mF7WhnItjJFY1EGPjowrSKe3lsTSzrBG+kXmg82JosEkcisN+NMI6
+	 R4VLxOz21R84w==
+From: netdev-bot+sinfo@kernel.org
+To: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>,
+ Ong Boon Leong <boon.leong.ong@intel.com>, Chen-Yu Tsai <wens@kernel.org>,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ bpf@vger.kernel.org
+Subject: Re: [PATCH net v4] net: stmmac: bound XDP TX buffers to the
+ descriptor length limits
+Date: Wed, 23 Dec 2026 13:07:28 +0000
+Message-ID: <179803124857.3287.1220194533431381083@kernel.org>
+In-Reply-To: <20261223-stmmac_xdp_tx_unmap_fix-v4-1-b0358259cbd8@oss.qualcomm.com>
+References: <20261223-stmmac_xdp_tx_unmap_fix-v4-1-b0358259cbd8@oss.qualcomm.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: mrungta@google.com, tglx@kernel.org, radu@rendec.net, wim@linux-watchdog.org, linux@roeck-us.net, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-watchdog@vger.kernel.org, konrad.dybcio@oss.qualcomm.com, dianders@chromium.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,54 +79,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 20:58:40 +0000,
-Mayank Rungta <mrungta@google.com> wrote:
->=20
-> On Thu, Dec 17, 2026 at 1:38=E2=80=AFAM Marc Zyngier <maz@kernel.org> wro=
-te:
-> > [...]
-> > > @@ -688,10 +692,12 @@ static void gic_eoi_irq(struct irq_data *d)
-> > >  static void gic_eoimode1_eoi_irq(struct irq_data *d)
-> > >  {
-> > >       /*
-> > > -      * No need to deactivate an LPI, or an interrupt that
-> > > -      * is getting forwarded to a vcpu.
-> > > +      * No need to deactivate an LPI, or an interrupt that is getting
-> > > +      * forwarded to a vcpu. Use data_race() because handle_fasteoi_=
-nmi()
-> > > +      * runs EOI without desc->lock while sibling state bits may upd=
-ate
-> > > +      * concurrently (e.g. during affinity migration).
-> > >        */
-> > > -     if (irqd_to_hwirq(d) >=3D 8192 || irqd_is_forwarded_to_vcpu(d))
-> > > +     if (irqd_to_hwirq(d) >=3D 8192 || data_race(irqd_is_forwarded_t=
-o_vcpu(d)))
-> > >               return;
-> >
-> > As I said above, I don't think this belongs here. Either the helpers
-> > are always safe and the annotation belongs to the helper, or this
-> > isn't safe at all.
-> >
->=20
-> Understood. I will drop the data_race() annotations from irq-gic-v3.c
-> and leave gic_eoimode1_eoi_irq() untouched. I'll defer to Thomas on
-> whether the helper in include/linux/irq.h should be annotated.
+Hi!
 
-More importantly, is accessing any of the irqd bits safe when no lock
-is taken? This is the question you need to ask yourself. My take is
-that it isn't, but you should be able to solve the problem in a
-different way: should an NMI be forwarded to a vcpu? Probably not.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
-	M.
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
 
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
 
---=20
-Jazz isn't dead. It just smells funny.
+ - What hardware the change was tested on. For driver fixes please
+   mention the device (and if relevant firmware version) used for
+   testing, or say that the change was not tested on real hardware.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
+-- 
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
 
