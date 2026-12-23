@@ -2,69 +2,79 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB0D6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:23:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1D1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 12:27:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3TYgqkkY;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UxnFu15y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2ljBTjXp;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=ii+9VO2L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=MD7nDw8LEEHhSomFmXDTVaqWAcyhAPvA/jshOP3jVBs=; b=3TYgqkkYUvICgDfpkKJGOFh0iz
-	N0xek39xR6gvy9kI/Xxmyt76nH+gXtixrxfaOKxorzstwKzDegUlpUHfz58JUc4DHy9ifJqSIE25V
-	9fOSiKQXb8jD0v3fJ9zs+vOYTEYHeG/i62tivCZugHPATwrKyK/SgQWcMHknOfGhqqZyAjSW2Teh/
-	tktDqwCMb0PMvwyGP+VJ3F3n+veC+zcCVDvOVoIPyk+yADXv0hs3in6Faf0RwWqxZRkwNn94wp/3H
-	6hdhp4J4TlYm04uvmk1YTe6OHLXQEx8Fhh27d6A2m5/Vy8GhaapeK5RgqAoT+Egb9cu3EDX0gbpaY
-	ffIYqrIw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=4t3rf+MDerOE4C6m3DBL8yutrzJQ1xoGN5Ly7HAyEq8=; b=2ljBTjXpPTpBXE
+	CkLq9DWtkH0K/4c6TVDDaeYNE9v1urdtMqjDwlSoNhWKWUH1OzGXMIVjo2+tbvC78uPW9Zq5MjC9e
+	UyF0rcTFyl92QtH0VNtrZ/gtEarNIeDSo46PHa3yIE7RVTxR+b5BJqIA9AMwD6j0REhmlQO32JeZL
+	R0gDSEYzZyWxGV+NnFx4qZ25Q3ELkXkuYAdD4mTVCWyKC8aQQ7kIOq8KdAAooQywWzq69G30j/h5p
+	pVqn3Zy6VCroCt1coPm8EtbQ0CufZgQRwp+g8YuuQdD7Tn4LgmTUdxvfQr2LrCgzv+teTCGZpX5En
+	jj8yG46kfrIg8SJLCw+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLNL-0000000DCuV-2Iv7;
-	Wed, 23 Dec 2026 12:23:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgLRe-0000000DEee-1GD8;
+	Wed, 23 Dec 2026 12:27:50 +0000
+Received: from mail-m121162.qiye.163.com ([115.236.121.162])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgLNJ-0000000DCtH-2Hgg;
-	Wed, 23 Dec 2026 12:23:21 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 336F6414E7;
-	Wed, 23 Dec 2026 12:23:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8EBBC1F000DD;
-	Wed, 23 Dec 2026 12:23:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798028601;
-	bh=MD7nDw8LEEHhSomFmXDTVaqWAcyhAPvA/jshOP3jVBs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UxnFu15ysHuscu54KHJatDoBER4266WJUjc4x42KxKlH4rXw0f//P8RTOlvgcciq8
-	 mtwC4gBbOoc5aThu8gwHwY97MuVkIJSzxVgEcUDC/obySLSrChJ4RUpjaCaU+B6V0r
-	 CnAWk3rG7IdChAgXM4GURz1hXL2DWKhCxZCOCJ67a5l55ABtHltYgXmN71+ZhA7ITD
-	 LhwsPVmvUBvG8c0FEBM+6hOx6XYxsImqzOcyGYE411eWnNy/3qqDyqOBvZb4jFCskN
-	 7PdCNShsEVrULjIZKAwsMSSG7aDnE1uYthx6mu6P3BecbOk7EyheEqc3wbzEkZpbZP
-	 4fOyf6lRGdB3w==
-Date: Wed, 23 Dec 2026 17:53:10 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
-Cc: Bin Liu <b-liu@ti.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, Felipe Balbi <balbi@ti.com>, Hans de Goede <hansg@kernel.org>, 
-	Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Maxime Ripard <mripard@kernel.org>, Kishon Vijay Abraham I <kishon@kernel.org>, 
-	Andre Przywara <andre.przywara@arm.com>, linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org
-Subject: Re: [PATCH v3 3/3] phy: sun4i-usb: Fix phy2->clk2 reference
- imbalance in sun4i_usb_phy_init()
-Message-ID: <ayu9INgFPN9NP7iW@debian>
-References: <20261125-usb-sunxi-reset-fix-v3-0-855c43694f78@roadbobek.com>
- <20261125-usb-sunxi-reset-fix-v3-3-855c43694f78@roadbobek.com>
+	id 1xgLRD-0000000DDiu-0cTN;
+	Wed, 23 Dec 2026 12:27:31 +0000
+Received: from [172.16.12.74] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71fe5c2d7;
+	Wed, 23 Dec 2026 20:22:16 +0800 (GMT+08:00)
+Message-ID: <66dda457-7d94-4c19-993f-5f479f5065dd@rock-chips.com>
+Date: Wed, 23 Dec 2026 20:22:15 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261125-usb-sunxi-reset-fix-v3-3-855c43694f78@roadbobek.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 4/4] drm/bridge: analogix_dp: Propagate errors from
+ runtime resume
+To: Nikita Zhandarovich <n.zhandarovich@fintech.ru>,
+ Andrzej Hajda <andrzej.hajda@intel.com>,
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>
+Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+ Sandy Huang <hjc@rock-chips.com>, =?UTF-8?Q?Heiko_St=C3=BCbner?=
+ <heiko@sntech.de>, Andy Yan <andyshrk@163.com>,
+ Alexandre Marquet <tb@a-marquet.fr>,
+ Marek Szyprowski <m.szyprowski@samsung.com>,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ lvc-project@linuxtesting.org
+References: <20261207154227.574409-1-n.zhandarovich@fintech.ru>
+ <20261207154227.574409-5-n.zhandarovich@fintech.ru>
+Content-Language: en-US
+From: Damon Ding <damon.ding@rock-chips.com>
+In-Reply-To: <20261207154227.574409-5-n.zhandarovich@fintech.ru>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa2a2da28fa03a8kunm19169f6935698a
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCShoYVk4fHR1JSklJTB5JSFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=ii+9VO2LJZmlibaCNMK157uV1SdUa+IwPGLT7c3/EBbktURFPbxqvPqj2Hru+P73mZWdUgaDBqQO8l9V50IqsANvqSWOEqbG6TbC0xGvdZmagQ8ezA4TA8z+rzI4Kb+Mqzfb0cQRMAr04wPETXH5cHYzLI5DsX6cbtf+REMpWqg=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=4t3rf+MDerOE4C6m3DBL8yutrzJQ1xoGN5Ly7HAyEq8=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_042723_734327_90E19353 
+X-CRM114-Status: GOOD (  19.35  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,31 +85,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, Nov 25, 2026 at 02:11:18PM +0000, Bobek Brzeczyszczykiewicz wrote:
-> In sun4i_usb_phy_init(), the needs_phy2_siddq path enables phy2->clk2
-> to access the REG_HCI_PHY_CTL PMU register for PHY2, but then disables
-> phy->clk2 instead of phy2->clk2.
+On 12/7/2026 11:42 PM, Nikita Zhandarovich wrote:
+> Stop controller initialization when platform or PHY power-on fails and
+> return the original error to the resume caller. Unwind the platform
+> power callback only after it has completed successfully, then release
+> the controller clock. Do not call phy_power_off() after a failed
+> phy_power_on(), since no successful PHY power reference was acquired.
 > 
-> This leaks a prepare/enable reference on phy2->clk2 while prematurely
-> disabling phy->clk2, causing a clock disable/unprepare underflow when
-> sun4i_usb_phy_exit() later runs.
+> Also stop and unwind platform power if setting the PHY mode fails.
 > 
-> Disable and unprepare phy2->clk2 instead of phy->clk2.
+> Fixes: 73f613908eb1 ("drm/bridge: analogix_dp: move platform and PHY power handling into runtime PM")
+> Fixes: 2c0883459ed6 ("drm/bridge: analogix_dp: Add support for phy configuration.")
+> Signed-off-by: Nikita Zhandarovich <n.zhandarovich@fintech.ru>
+> ---
+> v1 -> v2: Improve on chosen Fixes: tag to mitigate Sashiko's concerns.
 > 
-> Fixes: b45c6d80325b ("phy: sun4i-usb: Introduce port2 SIDDQ quirk")
-> Signed-off-by: Bobek Brzeczyszczykiewicz <admin@roadbobek.com>
+> v2 -> v3: no code changes.
+> 
+> Depends on patches 1, 2, 3 of this series, also on Alexandre Marquet's
+> Exynos pipe-clock conversion [1], or Marek Szyprowski's equivalent [2].
+> Without [1] or [2], propagating errors from old Exynos power_on() step
+> may break AUX access. Neither [1] or [2] is a part of this series on
+> purpose - therefore, these 4 patches must only be applied after
+> improvement [1] or [2] is committed.
+> 
+> This is an updated version of the patch suggested by "Pengpeng Hou"
+> <pengpeng@iscas.ac.cn> in [3]. It takes into account issues brought
+> up by Sashiko, specifically, an issue of possible unbalanced clock
+> disables. Development used Marquet's v1 conversion; its code is
+> unchanged in v2 [1].
+> 
+> [1] https://lore.kernel.org/all/20261206-drm-misc-next-manta-auxbus-v2-2-390b739ce0db@a-marquet.fr/
+> [2] https://lore.kernel.org/all/20261119223843.3694307-1-m.szyprowski@samsung.com/
+> [3] https://lore.kernel.org/all/20260828091334.5793-1-pengpeng@iscas.ac.cn/
+> 
+>   .../drm/bridge/analogix/analogix_dp_core.c    | 23 +++++++++++++++----
+>   1 file changed, 19 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> index 9d77c1d54a6d..3326b51aaeb5 100644
+> --- a/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> +++ b/drivers/gpu/drm/bridge/analogix/analogix_dp_core.c
+> @@ -1538,15 +1538,30 @@ int analogix_dp_resume(struct analogix_dp_device *dp)
+>   		return ret;
+>   	}
+>   
+> -	if (dp->plat_data->power_on)
+> -		dp->plat_data->power_on(dp->plat_data);
+> +	if (dp->plat_data->power_on) {
+> +		ret = dp->plat_data->power_on(dp->plat_data);
+> +		if (ret)
+> +			goto err_disable_clk;
+> +	}
+>   
+> -	phy_set_mode(dp->phy, PHY_MODE_DP);
+> -	phy_power_on(dp->phy);
+> +	ret = phy_set_mode(dp->phy, PHY_MODE_DP);
+> +	if (ret)
+> +		goto err_power_off;
+> +
+> +	ret = phy_power_on(dp->phy);
+> +	if (ret)
+> +		goto err_power_off;
+>   
+>   	analogix_dp_init_dp(dp);
+>   
+>   	return 0;
+> +
+> +err_power_off:
+> +	if (dp->plat_data->power_on && dp->plat_data->power_off)
+> +		dp->plat_data->power_off(dp->plat_data);
+> +err_disable_clk:
+> +	clk_disable_unprepare(dp->clock);
+> +	return ret;
+>   }
+>   EXPORT_SYMBOL_GPL(analogix_dp_resume);
+>   
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Reviewed-by: Damon Ding <damon.ding@rock-chips.com>
 
-- Mani
-
--- 
-மணிவண்ணன் சதாசிவம்
 
