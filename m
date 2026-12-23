@@ -2,78 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D1D606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 06:04:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9AE2606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 06:05:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=G64a308Y;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0tJN7Cb6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WywMRbez;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WdsSy/T/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=; b=G64a308YLZYddjpxEIsuzTx6n5
-	tzzlkB/V0/wdw86yrA0JJRB/sZ8eiyd7uiUIxe8g5zPuwQpEZUD65T8D6TWyOB/KGq/2cc4NiOwsC
-	OnkOnZuJJ3s18oUI09p72k7+uG94v5lBeNowVGDfFzJOuHBDeliFiVaHoRRNokIm7QRuzDn16PTb5
-	LuVH/Nmgc+XKKnwU7I02EJeAPmZmKj+VvUvZr3NDkw1xiUJB3H7aTFHdtTZ2LGmtzF7l3IjsFMazE
-	z0x8/LGZwTrcxnz+6Gjojyfbj7D6GuiFNiz3kWQT+C6Qrz+t0G9Rs4fgwtiwpKpLgCdk7kSfDqhMn
-	lInx2wRQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OU7Q1IkLvH0shzheLgaPrKe3jwHCqcF/7QeTyJtSl4E=; b=WywMRbezZDDPzo
+	eDii/QOBKUcOq9TlE6UFr4tw0CbNg3B31O4+TQZwP9Y1G3yQMhDk3DLyixv5FfcqjDWyrdUz2stdD
+	Zz1wOW1x9U7z5FB7iQmkg4e6IuSWlCQDtsUOf5oeE5GQeCF1DbdJ+SKBQ2AorcPMfAjQrWyU+aSv0
+	TMlt/lpJGSZaU8WUHlkr4QT79TyzTFaHLsAPmiaJ2r33UBmKos/10GsF/WiEU/v4A8VvshUhLx/Oj
+	YsBxMbFtoy18JEzSQ+SH2ZpJE+eI+eCOf7qp4DZXroEkc9ZY1vQKPT+TaUGR9fMt0XWdPC2T14ZoJ
+	uI4vxUz0bSTUpxmVschg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFT1-0000000CWvR-3zha;
-	Wed, 23 Dec 2026 06:04:51 +0000
-Received: from mail-ot1-x334.google.com ([2607:f8b0:4864:20::334])
+	id 1xgFTB-0000000CX0k-0kiN;
+	Wed, 23 Dec 2026 06:05:01 +0000
+Received: from mail-oi1-x232.google.com ([2607:f8b0:4864:20::232])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgFSz-0000000CWu9-06gg
+	id 1xgFT1-0000000CWux-0FFl
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 06:04:50 +0000
-Received: by mail-ot1-x334.google.com with SMTP id 46e09a7af769-865e37abe77so1001871a34.2
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 22:04:48 -0800 (PST)
+	Wed, 23 Dec 2026 06:04:52 +0000
+Received: by mail-oi1-x232.google.com with SMTP id 5614622812f47-582f369f7fcso920893b6e.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 22:04:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798005888; x=1798610688; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
-        b=0tJN7Cb6ENRl73XS7CX+K65a0XqD7SgBNPv7GUe408jD4q3tFwrz9zN5pNij0QB0G5
-         F1W55mkNGA3gN6x9gK5T2zZAjIfu759FwNY9kve0dvxM8TGW2eT1opnBCd0/idY9XHkC
-         mdTUAfkqZQEEWAh4Ysf0tecqVJeQgn0ZYpq9WEulI0OfhJ0rzRJelgfNoDZhSjVINxNG
-         VeEAkymLhZKz3xPdqxdZPFVUOfNY4++AlJdZ0rqpcciJZupanpXk2nSMytb/lGY73/j2
-         KwKNXixaGv/mO1rofpbz4ILTYF3ryB5eGR7nI85ZKpt7iCfH4cn3tsDJ3ob721wzKRi7
-         UIfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798005888; x=1798610688;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798005890; x=1798610690; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=8roNMk5qSbtw9XmUvlrgMCVgrBNeihGnB1OfIWiQwRI=;
-        b=kGNAPAeqweZm74kr5bPinXQdXilB2GehPukrVkLraFL829sq0X52K+zfR4tG8j8Q2y
-         YAgNw8dSQko2VinKeYHm7cfYnGyzFaSP4bhA8dwjH8nBpluRO0z6gF3Trsp/Tw9aXSm3
-         WEYU0hMWOOmTeMFBleOR7JjMQr8CdLq06+fTHKxaiQqOaIrdRhXVSyBn0hpOht5z70Mm
-         45DH6GHlPSFcuLB02sC12FrMJFLa3SoedM8nB8jvv//Nm+/zpKshId7fDLP+40zaaTcn
-         d1iN58PKmSfw3kbWClzk06gqrijpLx/iXzSAGxT0EOOfpk2uo8irU0DWdOteA6O/nFqf
-         r6Mg==
-X-Forwarded-Encrypted: i=1; AL+hErG3qlTRXz7MYy2+xDirAbLBdMUuiwCzaSYXg3X4mWkWDPiL71uJOimXias41oJK9BP0noBcGJCYr5o5QvUmfR0z@lists.infradead.org
-X-Gm-Message-State: AB4q+uFEKqZc5f+SRz2tvgUQUR+1PA5Ch+gy0qtDBogx1EhmTbxurY01
-	GBQH5ryP1LOOw5M/yY8I09w6I726RMZ+dglHp6Y3t1tM+kuRMGP+pjlG
-X-Gm-Gg: AZFdTZey5FbNvzx9yenJG7oG4G+khJa6zozsFCXQlpGwauoP8+wGct+8FciSoTG/FGp
-	XCfdi+ub1mIwxGu431JGAE1uNieFFX+oVIY0YZeZrenAOskZ8G3N+06Fzd0zT6lCCkZJ/M/yKIN
-	FqZb4HVwloJvK1gfGhdOjBLtcVdxcw+WkSURh+gmJSb2/watRoX2QuV+CjpMQJoGVGNV8G6qSUh
-	Y17KiYvZMid3BvGGqECmMUHwT+2xdw0z1gAmvlnYSOL2oNmkMqjXbGhkfN8NwOgSFGjv6iEunSs
-	s8B1vkZ14TietFmWSOdQLAx8OGHU4OJ1SucLNmXr7f+d9AL/rySiAX5PXmbn4Xe3R3Xj4nTowP1
-	01rOk1T6BfIgqnx7kShgJa5r+GVZDGB3gNUzG5s6CvPgJAtIVgyIT+rTDIHMoCHTCdQcHlTK2ab
-	iD6aWQLCeSa0mz1mefguJFtqwcrnp7tcY8zSJYMKNsiiiYrN/omk69UpLEcGqaO/REQBj/5GFfl
-	JoL9MKVR+RUoC6RDq+RrgRLC03nLlRCagVgTksBdv4+exQUU3Matr4Bvyujb6CRtaCYkKHwPXlO
-	PiufaQGMxlMKoGEdkbsJCLw4cz0AonjtEjTwWMkUz8OK8w+HEN6oH5BQjZAH4sHBSLrfeQir8ZV
-	8BL++ME2RxRu1neEw7fPyNTAltXQjV8inOLpdhcsV6Quo6a5YmtWKUY/Ob660W3IXJM9MmYg6qb
-	LflnNMCJEBt6xKlS86jdLbYhSnC8lNycxBQQ==
-X-Received: by 2002:a05:6808:5395:b0:586:be71:4deb with SMTP id 5614622812f47-589a2a29970mr4122287b6e.20.1798005887848;
-        Tue, 22 Dec 2026 22:04:47 -0800 (PST)
+        bh=OU7Q1IkLvH0shzheLgaPrKe3jwHCqcF/7QeTyJtSl4E=;
+        b=WdsSy/T/QfbKjLJc/S+ZLIIglYxeKhScQdHm40iu8nY3rSL8ccQPpBzu47JIhz9xak
+         u8WUTrDWLV3lYIe+SKxoGpG72OwstnLMiZRJ1ErfvPe/kCY9h8O42kE+6JAZeyKxpU0y
+         kOpxAFZTlvgPB28MPG3BKX7tEoKGd5FSVCcCUwKXrFQW/N0JqMCEcdjyHZ/jpC+3KNrt
+         n7EJUKbr2yjUMs/NaU3KD5q13Pqviszwb2GiQq34WYeYnnXwcbYgnV3yYrlb0Rjul54E
+         8C57kDueW0mHGIh6KbvwleMf/SEKSQ3Edh0bTFRY7mYU/bsMSyov0A7fI5G1cbgfUcnF
+         p8ag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798005890; x=1798610690;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OU7Q1IkLvH0shzheLgaPrKe3jwHCqcF/7QeTyJtSl4E=;
+        b=xklTnaXzKKn4zhjfCZi03lfF71mk+1+2S9CxFbct6WjpA88594/dZrvGa3Phc0EJQZ
+         Zc4uwaOOvMtathOF4iNGvQMJx1MrSh4Jw7ZSzLglnJOgKW6l0Xhd2ykWL00IdazwgPc2
+         s1M0miPG05yZP8Nz/ymmglZ7EsG5QB3J/Xu37O+febubFzxm2iuybmP274FrGTS4UQQD
+         xxnpXuxc+wOqazOBb6poQpRBImjD0E2N3jOQv+jeRQj5DQsyb2N1Kp2UH4OexQ9jVbfk
+         uXb07V2yO/kswmuQmcxRohcWAr9D/mL2B7tC3ZFKi2L03OrE5+fOAkj3qvPS8kyYCmqW
+         QrPw==
+X-Forwarded-Encrypted: i=1; AL+hErFpVGBTJvIUZ65JQblrqqh22dEkHLE18qx4CHrNTMxQmlPYQjL8uAIJWDsa4gZlJdARYbNrBhjLRkwtCr+0bBQh@lists.infradead.org
+X-Gm-Message-State: AB4q+uHixZjdb7Q3eAi5ATIs9kvhABQFTdQsXLVKfBpd+wcUlChMgjY/
+	gRlPLUK2VzXRm4iNnYkBHk05Ci58vOQM/vzmg9KkAExnko0N7yP10bnK
+X-Gm-Gg: AZFdTZcHXeTsfl/TMd5f+W+5mjn+Anb0GZJscTsBYmgCLE1F723lyQD5gXrTIP0m3XE
+	urhXd0aXA1X6YDDbegfIWZ3IkmEx57jFK5xpJ0SFbXglrX0tSnd+/BARxk/6T7CbghX7tXEWs7B
+	IGtZrhDsBL/8xp4YCi9LwvslGt79FlKw14v0PVoNRhQYCnpMI7tPxvNUB7yZF1F6CacmAedfP9L
+	Wg/aV1nkVGa+A0b6PVE3KQ04sWXEnYHuj+MFfyJPIuBaF7kmU4enbfmdJH8lLACWuPpEMT4H6Ap
+	Xymi6h/IpLCH1F3ekdNIPMCh7pjyBGNhc4wIWkd7O87KAsSJRUF46cA9g/K8c4y6WrnRWBKFW7S
+	V78yROuaMNUGbTOnO9lURZdV0ywuLbkW1tF485xQUMiSoOMEARgmSqiqa71j0dvLK1cgYCJ+XBD
+	4ue6JNYKbv81tjFlMlzeASh/beHEBl8atbiqVbDuJDHoqHJK2+Lcao9Rq4pnUMd0TCPT8s45Ump
+	Qk5380uPW3Re7k2SB2IO5/ZOqpf4ooaVFJXOL9kPyoE2oCyN807fa1R2u2K+cN6tAmWrE6Md/r0
+	1mGCj21bHLhv5f3kBqd3o+JZTCZZNjWE9xujBCa2mZseHiaFW+6zew73tznF6TAjKULSvxHa+1Y
+	Byew38tB9yVHZvdbWU9LgBLDcmTChC15GCMzn+IYgB8mnalVQQcF1IAkMsfSAS+ocGHdytmXD23
+	AklmXhoXqd37vg
+X-Received: by 2002:a05:6808:bce:b0:587:a8d9:c7d4 with SMTP id 5614622812f47-589a3ea4799mr3274144b6e.10.1798005889939;
+        Tue, 22 Dec 2026 22:04:49 -0800 (PST)
 Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm8851113b6e.0.2026.12.22.22.04.47
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-5855fce4002sm8851113b6e.0.2026.12.22.22.04.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 22:04:47 -0800 (PST)
+        Tue, 22 Dec 2026 22:04:49 -0800 (PST)
 From: Yuho Choi <oss.patchbox@gmail.com>
 To: Jaroslav Kysela <perex@perex.cz>,
 	Takashi Iwai <tiwai@suse.com>
@@ -86,16 +86,18 @@ Cc: Gary Yang <gary.yang@cixtech.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 0/3] ALSA: hda: cix-ipbloq: Fix teardown and runtime PM
-Date: Wed, 23 Dec 2026 06:04:18 +0000
-Message-ID: <20261223060443.2802765-5-oss.patchbox@gmail.com>
+Subject: [PATCH 1/3] ALSA: hda: cix-ipbloq: Free the codecs before the controller
+Date: Wed, 23 Dec 2026 06:04:19 +0000
+Message-ID: <20261223060443.2802765-6-oss.patchbox@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261223060443.2802765-5-oss.patchbox@gmail.com>
+References: <20261223060443.2802765-5-oss.patchbox@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_220449_067508_6CB61DA3 
-X-CRM114-Status: GOOD (  10.63  )
+X-CRM114-CacheID: sfid-20261222_220451_105692_3F51F18A 
+X-CRM114-Status: GOOD (  12.61  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,48 +109,68 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the CIX HDA controller, codecs can outlive the controller buffers,
-and the probe and remove paths can leave runtime PM in the wrong
-state. This series lets ALSA free the codecs first, rolls back the
-clocks on reset errors, and keeps the controller powered until ALSA
-teardown is complete.
+The driver's remove and probe error paths free the controller before
+snd_card_free() unregisters the codecs. Codec teardown can still send
+verbs through the controller after its CORB/RIRB buffers are freed.
+
+Let snd_card_free() release the controller along with the codecs. It
+frees the low-level device after the codec devices.
+
+Fixes: d91e9bd10125 ("ALSA: hda: add CIX IPBLOQ HDA controller support")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
-An LLM helped write and run the tests.
+ sound/hda/controllers/cix-ipbloq.c | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-Tested on this base with KASAN in a QEMU/KVM x86 guest. No Sky1 system
-is available, so the driver was bound to the registers of QEMU's
-intel-hda, with test-only changes to the register offset, the access
-width and the interrupt setup.
-
-- Unbind with a codec: 44 KASAN reports (use-after-free in
-  snd_hdac_bus_send_cmd) before the series, none with it.
-- Reset failures forced in probe: the clocks stay on before, not after.
-- Probe without a codec: runtime PM stays enabled and the clocks on
-  before, not after.
-- 24 unbinds with only patches 1 and 2: 3 clock enables are left. With
-  patch 3 there are none.
-
-Built with W=1 on arm64 and x86-64 with CONFIG_PM=y and CONFIG_PM=n.
-CONFIG_PM=n was otherwise only run in a userspace test with stubs.
-
-Yuho Choi (3):
-  ALSA: hda: cix-ipbloq: Free the codecs before the controller
-  ALSA: hda: cix-ipbloq: Disable clocks when reset fails
-  ALSA: hda: cix-ipbloq: Balance runtime PM on teardown
-
- sound/hda/controllers/cix-ipbloq.c | 62 +++++++++++++++++++++++-------
- 1 file changed, 48 insertions(+), 14 deletions(-)
-
-
-base-commit: c912c0c963de8cfd561de2f7711a06eb3a623f6c
+diff --git a/sound/hda/controllers/cix-ipbloq.c b/sound/hda/controllers/cix-ipbloq.c
+index f73d6216bce3..accab933f4b2 100644
+--- a/sound/hda/controllers/cix-ipbloq.c
++++ b/sound/hda/controllers/cix-ipbloq.c
+@@ -284,23 +284,21 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
+ 	err = pm_runtime_resume_and_get(hda->dev);
+ 	if (err < 0) {
+ 		dev_err(hda->dev, "runtime resume and get failed, err = %d\n", err);
+-		goto out_free_device;
++		goto out_free_card;
+ 	}
+ 
+ 	err = cix_ipbloq_hda_init(hda, chip, pdev);
+ 	if (err < 0)
+-		goto out_free_device;
++		goto out_free_card;
+ 
+ 	err = cix_ipbloq_hda_probe_codec(hda);
+ 	if (err < 0)
+-		goto out_free_device;
++		goto out_free_card;
+ 
+ 	pm_runtime_put(hda->dev);
+ 
+ 	return 0;
+ 
+-out_free_device:
+-	snd_device_free(card, chip);
+ out_free_card:
+ 	snd_card_free(card);
+ 
+@@ -310,9 +308,7 @@ static int cix_ipbloq_hda_probe(struct platform_device *pdev)
+ static void cix_ipbloq_hda_remove(struct platform_device *pdev)
+ {
+ 	struct snd_card *card = dev_get_drvdata(&pdev->dev);
+-	struct azx *chip = card->private_data;
+ 
+-	snd_device_free(card, chip);
+ 	snd_card_free(card);
+ 
+ 	pm_runtime_disable(&pdev->dev);
 -- 
 2.56.1
 
