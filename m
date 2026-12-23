@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96C51606A337
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:30:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4132B606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:30:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LWpmcyOK;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=bz0TSoWj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T+nD+ymZ;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=wWITznD4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+uF8+49mFHHzfZWJvLgi1UUOKaciC7Jh4EIlksNKsm0=; b=LWpmcyOKP+uc8PAjRwK0S4NMfq
-	RBdg63JaoLp/aOgWAJKpDSPXWRuFBgXDW/73krRpOuX+XuvRIMPrsm6yB4HJJ9nYNLewoioSgxIzm
-	TL3CRMTkrYDaq0Ay5pPOwp+Phvo3+iUz3RLzrGozrifC25OZhfPRkl5S6rCNTzZRYzTLH6DfmTtRh
-	FH8st2RVYDgB3/K2A1zn2U/7AyEHSLZl9rEkSmG00JKs3OyCZln96KiZ0TJrBZ78no1kaYjl4il6V
-	GzTcziawUrWnEhs9c46vM6mjnF1R4QmbenxDlv0aUkikKNt+eYb4NkkQXerD2r/mET1HhX/XW4Jm9
-	VD0WaLaQ==;
+	bh=R3OSlxB+pSY/txeLF9Wkkm3MrCglapim/UOliOKDseU=; b=T+nD+ymZHQK2t+FYgq4iPRllHv
+	wuSf+4jCuCvC0VvhOJKC5xj7s52CWH2DjkfcYgs5wybWULdwlK2kfTqNMktpOALtXp6KHnt0E0G1j
+	8Ne80pMRhvxBBobabDBSCcCblcLzzkW4cvE/R2MT2pxRFdZ8Hg7TJK8+mH+TfYcV3oVmkzu0hDnpC
+	jDU55w5BI8KWkksPe+gkontymQXMYQEi3ZfQ7M1IaVRHoeqpliqKYQoidqC9SNC933wq2TJOeUyc0
+	Pzr4BvMuwBrp6qT/AJWUmI9p9m41bXVySzE6YGDT+FtwZ0oMGwB6HgWk6i9E1Xjzf4mt9P+DU+mvn
+	2HIRxgEA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD3a-0000000C4dt-3eWA;
+	id 1xgD3a-0000000C4dc-3FRb;
 	Wed, 23 Dec 2026 03:30:26 +0000
-Received: from [113.46.200.218] (helo=canpmsgout03.his.huawei.com)
+Received: from [113.46.200.223] (helo=canpmsgout08.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD3W-0000000C4ae-2YqN
+	id 1xgD3W-0000000C4Yc-1sd4
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:30:25 +0000
+	Wed, 23 Dec 2026 03:30:24 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=+uF8+49mFHHzfZWJvLgi1UUOKaciC7Jh4EIlksNKsm0=;
-	b=bz0TSoWjL0JRlY8AvN/dfw4e5X8zgcoMCLvCevUv8PXSBH7bKNq62zMqTQgwfHbCua8buRLYa
-	69QN6htKfzaWd/NWa3RlDa3+jAq0MBbqb1JbxdPKOzzh22OVT0wkGLxdgjCWUKc5wVEVt0eAT7l
-	rNNewXycB10mQjyeEt6q/WY=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jvHWw1g4vzpStH;
-	Wed, 23 Dec 2026 11:28:28 +0800 (CST)
+	bh=R3OSlxB+pSY/txeLF9Wkkm3MrCglapim/UOliOKDseU=;
+	b=wWITznD4XDW5XsVVCkeAu6faa48dO16Sso7szgNj55gB7ObLB8Pim1WRDyONpFiI9zcpNNbvf
+	vKdDwVc7sb42KG4FmHxnXQ14L3c8/0raGljEAGyEvnMHRzBUK7tZENUW4nFLhQemIyYU32ySu/h
+	iOm/nMYMmiTPU/IVI4LyWVU=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jvHWm42g6zmVCj;
+	Wed, 23 Dec 2026 11:28:20 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 067DF4057D;
-	Wed, 23 Dec 2026 11:30:20 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 039C140561;
+	Wed, 23 Dec 2026 11:30:04 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:17 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:30:01 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -57,9 +57,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 07/86] KVM: arm64: pvm: Preserve the virtual PSTATE mode across guest runs
-Date: Wed, 23 Dec 2026 11:28:15 +0800
-Message-ID: <20261223032939.2588-8-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 01/86] KVM: arm64: pvm: Add a static key for PVM mode
+Date: Wed, 23 Dec 2026 11:28:09 +0800
+Message-ID: <20261223032939.2588-2-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193023_139612_46519B2D 
-X-CRM114-Status: GOOD (  13.27  )
+X-CRM114-CacheID: sfid-20261222_193023_132829_3E7D3E46 
+X-CRM114-Status: GOOD (  14.37  )
 X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,122 +91,78 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SPSR_EL1 records EL0t on exit even if the guest was running at EL1h.
-Keep the guest mode in the vCPU and substitute EL0t only when writing
-SPSR_EL1.
+Pagetable-based Virtual Machine (PVM) lets an arm64 host run an
+AArch64 guest without a usable EL2. The host kernel runs at EL1.
+Both the guest kernel and its userspace execute at physical EL0.
 
-Restore the saved guest mode when reading SPSR_EL1. Use the same
-helpers in __kvm_skip_instr() to preserve the virtual mode when
-advancing the guest PC.
-
-An indirect branch followed by a fault fetching its target can leave
-BTYPE set in SPSR_EL1 (Arm ARM, R_YWFHD and R_PMQBM). Clear BTYPE in
-both directions. PVM hides FEAT_BTI, making this field RES0 for the
-guest (DDI0487M.c C5.2.21).
+An nVHE host kernel also runs at EL1. It can issue a hypercall to EL2,
+whereas a PVM host must call the host implementation directly. Add an
+initially disabled static key and an is_pvm_mode() helper so KVM can
+select the call path. The helper returns false in nVHE hypervisor code.
 
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_emulate.h       | 39 ++++++++++++++++++++++
- arch/arm64/kvm/hyp/include/hyp/adjust_pc.h |  4 +--
- arch/arm64/kvm/hyp/include/hyp/switch.h    |  4 +--
- arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h |  2 +-
- 4 files changed, 44 insertions(+), 5 deletions(-)
+ arch/arm64/include/asm/virt.h |  9 +++++++++
+ arch/arm64/kvm/Makefile       |  2 ++
+ arch/arm64/kvm/pvm/pvm.c      | 11 +++++++++++
+ 3 files changed, 22 insertions(+)
+ create mode 100644 arch/arm64/kvm/pvm/pvm.c
 
-diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index 334211b8b2ee..4d9b4924b516 100644
---- a/arch/arm64/include/asm/kvm_emulate.h
-+++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -169,6 +169,45 @@ static __always_inline __u32 *vcpu_fpcr(struct kvm_vcpu *vcpu)
- 	return &vcpu->arch.ctxt.fp_regs.fpcr;
- }
+diff --git a/arch/arm64/include/asm/virt.h b/arch/arm64/include/asm/virt.h
+index b546703c3ab9..9631fd16662c 100644
+--- a/arch/arm64/include/asm/virt.h
++++ b/arch/arm64/include/asm/virt.h
+@@ -87,6 +87,7 @@ void __hyp_reset_vectors(void);
+ bool is_kvm_arm_initialised(void);
  
-+/* Keep the virtual mode in memory, never in the EL0 target. */
-+#define PVM_PSTATE_VIRT_MASK	(PSR_MODE_MASK | PSR_MODE32_BIT)
-+
-+/* A branch can set BTYPE on the host even though PVM hides FEAT_BTI. */
-+static __always_inline u64 pvm_sanitize_pstate(u64 pstate)
-+{
-+	return pstate & ~PSR_BTYPE_MASK;
-+}
-+
-+static __always_inline unsigned long pvm_restore_virtual_pstate(unsigned long phys,
-+								unsigned long virt)
-+{
-+	return (pvm_sanitize_pstate(phys) & ~PVM_PSTATE_VIRT_MASK) |
-+	       (virt & PVM_PSTATE_VIRT_MASK);
-+}
-+
-+static __always_inline unsigned long pvm_to_phys_pstate(unsigned long virt)
-+{
-+	return (pvm_sanitize_pstate(virt) & ~PVM_PSTATE_VIRT_MASK) | PSR_MODE_EL0t;
-+}
-+
-+static __always_inline u64 kvm_read_guest_pstate(struct kvm_vcpu *vcpu)
-+{
-+	u64 pstate = read_sysreg_el2(SYS_SPSR);
-+
-+	if (is_pvm_mode())
-+		pstate = pvm_restore_virtual_pstate(pstate, *vcpu_cpsr(vcpu));
-+
-+	return pstate;
-+}
-+
-+static __always_inline void kvm_write_guest_pstate(u64 pstate)
-+{
-+	if (is_pvm_mode())
-+		pstate = pvm_to_phys_pstate(pstate);
-+
-+	write_sysreg_el2(pstate, SYS_SPSR);
-+}
-+
- static __always_inline bool vcpu_mode_is_32bit(const struct kvm_vcpu *vcpu)
+ DECLARE_STATIC_KEY_FALSE(kvm_protected_mode_initialized);
++DECLARE_STATIC_KEY_FALSE(kvm_pvm_is_available);
+ 
+ static inline bool is_pkvm_initialized(void)
  {
- 	return !!(*vcpu_cpsr(vcpu) & PSR_MODE32_BIT);
-diff --git a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
-index d2b9a98bf703..71669364911f 100644
---- a/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/adjust_pc.h
-@@ -61,11 +61,11 @@ static inline void kvm_skip_instr(struct kvm_vcpu *vcpu)
- static inline void __kvm_skip_instr(struct kvm_vcpu *vcpu)
- {
- 	*vcpu_pc(vcpu) = read_sysreg_el2(SYS_ELR);
--	*vcpu_cpsr(vcpu) = read_sysreg_el2(SYS_SPSR);
-+	*vcpu_cpsr(vcpu) = kvm_read_guest_pstate(vcpu);
- 
- 	kvm_skip_instr(vcpu);
- 
--	write_sysreg_el2(*vcpu_cpsr(vcpu), SYS_SPSR);
-+	kvm_write_guest_pstate(*vcpu_cpsr(vcpu));
- 	write_sysreg_el2(*vcpu_pc(vcpu), SYS_ELR);
+@@ -175,6 +176,14 @@ static inline bool is_hyp_nvhe(void)
+ 	return is_hyp_mode_available() && !is_kernel_in_hyp_mode();
  }
  
-diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
-index 4b40c0461b37..13d7ecdfbc8f 100644
---- a/arch/arm64/kvm/hyp/include/hyp/switch.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
-@@ -910,9 +910,9 @@ static inline void synchronize_vcpu_pstate(struct kvm_vcpu *vcpu)
- 	    vcpu->guest_debug & KVM_GUESTDBG_SINGLESTEP			&&
- 	    *vcpu_cpsr(vcpu) & DBG_SPSR_SS				&&
- 	    ESR_ELx_EC(read_sysreg_el2(SYS_ESR)) == ESR_ELx_EC_PAC)
--		write_sysreg_el2(*vcpu_cpsr(vcpu), SYS_SPSR);
-+		kvm_write_guest_pstate(*vcpu_cpsr(vcpu));
++static __always_inline bool is_pvm_mode(void)
++{
++	if (is_nvhe_hyp_code())
++		return false;
++
++	return static_branch_likely(&kvm_pvm_is_available);
++}
++
+ #endif /* __ASSEMBLER__ */
  
--	vcpu->arch.ctxt.regs.pstate = read_sysreg_el2(SYS_SPSR);
-+	*vcpu_cpsr(vcpu) = kvm_read_guest_pstate(vcpu);
- }
+ #endif /* ! __ASM__VIRT_H */
+diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
+index 7aaeeb84e788..eedee13f4bcb 100644
+--- a/arch/arm64/kvm/Makefile
++++ b/arch/arm64/kvm/Makefile
+@@ -27,6 +27,8 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
+ 	 vgic/vgic-v5.o vgic/vgic-v5-tables.o vgic/vgic-irs-v5.o \
+ 	 vgic-sys-reg-v5.o
  
- /*
-diff --git a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-index c382848d3194..a0fa1f475561 100644
---- a/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/sysreg-sr.h
-@@ -336,7 +336,7 @@ static inline void __sysreg_restore_el2_return_state(struct kvm_cpu_context *ctx
- 		pstate = PSR_MODE_EL2h | PSR_IL_BIT;
- 
- 	write_sysreg_el2(ctxt->regs.pc,			SYS_ELR);
--	write_sysreg_el2(pstate,			SYS_SPSR);
-+	kvm_write_guest_pstate(pstate);
- 
- 	if (!cpus_have_final_cap(ARM64_HAS_RAS_EXTN))
- 		return;
++kvm-y += pvm/pvm.o
++
+ kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
+ kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
+ kvm-$(CONFIG_PTDUMP_STAGE2_DEBUGFS) += ptdump.o
+diff --git a/arch/arm64/kvm/pvm/pvm.c b/arch/arm64/kvm/pvm/pvm.c
+new file mode 100644
+index 000000000000..302b20b2ff58
+--- /dev/null
++++ b/arch/arm64/kvm/pvm/pvm.c
+@@ -0,0 +1,11 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
++ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
++ */
++
++#include <linux/kvm_host.h>
++
++#include <asm/virt.h>
++
++DEFINE_STATIC_KEY_FALSE(kvm_pvm_is_available);
 
