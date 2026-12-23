@@ -2,151 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E73F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 15:51:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B85C1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 15:56:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oBciJaeh;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=G41sezOE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=U1XYazQ7
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AZd+hD2z;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=PgXcnZzN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=DQcnV5RLwOzMt2AG4FZt0/8A6EJdQ4yJ/UIcrRX0KcE=; b=oBciJaehtu4qRHVhzAiStkITzh
-	uIjD/Bk/fCyxFz8QDova8sm9HRV2/9ndDNUqO2RhW+x0rT8IHzzkYcOpBV9eDOVG/oToLdVCHcInh
-	z5FKqyy06gLSaT8Koyw27o74XmHNQyI+HcAlhwl3bFBDfHUKSBbTLb81o2iz3ggvEBCg1oUKkXKbO
-	q6gw3LnhT9d0O/E9DLDmb5+UPlKClPo/+qjOstzvy3Mh0YRReHa48Z2uk7qTFtbuN/bGwxFwthd36
-	iLsmYgUhsoZNaRYHvHaY88mNmD8AZAg/AFanVkmqFHZFcYUvuWF7h8x19ulB95q5+8F0kxDku7/Z0
-	IJK8QEGA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Subject:References:In-Reply-To:Message-Id:Cc:To:From:Date:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=/7P0PFvNrS13HEcnU9bkujXTYCWL/uLZSAMdm6pkAvs=; b=AZd+hD2zpCiShe
+	ROALbxtx16KLSAFFnFJyf6pqLBs+VaQvJctTAgQJjfdaNrfosQWFGWfBzD/GEf4pJM6k8fhUJ4ezu
+	ED9pxYSKA16SXOuDh3Zi5EbqRKcbOp/EsMQyLJB+G07mpnfS9X61BR/Y+z368jAymTI5Je7PdNA6V
+	ixBRTSmav0LD9SgkyJ0x1fH5nJFbG97YRq27o0NquBYoswpF4baElW9E9gyglNOAAh3yvLmnH06ri
+	vKJvF0NeSb2nKOaph/GUfUtQC0cniGCC9FyE7PjEsAFkqWNbJR/9wex58nVSdQEJQ6P++4kElw+Xm
+	FglIrkmfD6GxG3YYrYlQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgOcu-0000000DkLX-12HU;
-	Wed, 23 Dec 2026 15:51:40 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xgOh9-0000000DkiA-0yYg;
+	Wed, 23 Dec 2026 15:56:03 +0000
+Received: from fout-b1-smtp.messagingengine.com ([202.12.124.144])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgOcs-0000000DkLD-0dn3
+	id 1xgOh5-0000000Dkhm-3eFK
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 15:51:39 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BNFpWQc2941486
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 15:51:37 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=DQcnV5RLwOzMt2AG4FZt0/8A
-	6EJdQ4yJ/UIcrRX0KcE=; b=G41sezOEdCFXSTxZSSIKRhngyl00rr1Q2kV0kNkw
-	qWsNyvf2QjQHICIdK4xStMsag6LewpnsT5r6NY3FG5Srzda9Jf6Wd5gge9n9qP6h
-	q7Y78SAjxBVYD5CAZZGEYjfiDDqw4B766sNJdWJepJd4n6EI7msSdLDlL06npfVs
-	y9+SXky8Zol/5HyDkDCQ8K/La96vEU15FWeVkz367vMWzm3sm3fvhTG+WnV5E5pp
-	vLnLXpdfmOpG3x7Ewygq6AP1sO8230zVBUDdwUul7InjPzUhh1qMnr5SYAiad4EK
-	Eas+kzlh8g/GCIdFqgwR90gACzuhl75Vd8iNkn/4Emlbmg==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jr0bgbk8f-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 15:51:37 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-9525571f5ccso471129385a.3
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 07:51:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798041096; x=1798645896; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DQcnV5RLwOzMt2AG4FZt0/8A6EJdQ4yJ/UIcrRX0KcE=;
-        b=U1XYazQ7dO1eLpqXjgOIgk+q2jCTgJz9oFw5/yNd6HVputpt+Hpy45aX5fcNTR0wij
-         REjRrSiYX1RnqQsTKLE2kyipA2NRYWoVS8OrFLFV4tdCyg+nZ8fiOZWI1HEv0Zl1LOgJ
-         mzWku6Khlia4lEfvJEI/BrZx6sJrkEVAtArkslfoit7nKSe5ISKF/82AUBZ/eO3DE9iw
-         xIycLT+KZ/OHGT6EnRZZrASV9lgJPZbmjXaBWxDgT/1mG3LoAiUc6vt2F+T1UeOwzI84
-         hFKirqi1ah6BiKqNiHIZOJbRldkOAt6sVtRn2joD/1HITEaangni2owyLcKxgcBk6oK+
-         Yv5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798041096; x=1798645896;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DQcnV5RLwOzMt2AG4FZt0/8A6EJdQ4yJ/UIcrRX0KcE=;
-        b=ACp1UyJrZXUgv9Z+7Gz99RMCmdXIRSMW43Z/oRSDLdEBag0kUhrF3ugabGIpwYquEa
-         9wZzqyq1vKK6QzbbHk+TrxEt9efOFTN4JVPy6jvmGY/tV5ofVY4dOsQoX2ocMwdk3wwQ
-         wOikkO2kRrd5+v5L82giWOqOu+XBAJNmdUe0d/XMDCd/LDlv6IsH5LiBSmFRIYT1I7+Z
-         lZoYpcxZ7xbtmBXJBqX8bIXSVgVPrfJz7IzPqlnFhS3cZcymz0sfwt5DdlJ1osp1pAMC
-         7zJZD6S8pqia/Vdj64G4aI8V/aru0/WaUHhYYlt1RmDTtyPK17RlPC90TgaY+gsKDG1U
-         +tEw==
-X-Forwarded-Encrypted: i=1; AL+hErFB2INt0Hzc0/DW5DKnuDiZoJDHsQhO05kd62rooyKlvIUy9FNIrv9/wZXLo/UoMdQZvIXp1GG+JYDIsmQ0CG4v@lists.infradead.org
-X-Gm-Message-State: AB4q+uFBMiZjRriBuW6+M05BYXmtldWssJWxgS1K32tWXS/1W5g7SVp8
-	bgug6eLzJc2/IjVDcvK6TyoOEYama7FrZII+k0+XFcIS2/ugYrdxccYh36lKCgOUVzXuiec8BDl
-	OIL8B2XUuG5w2hDqGTNHEM4g8NNWKydMpri4midElDusxTQsR1ZirWNNHrcChMghNI75GNOhqsN
-	Noog==
-X-Gm-Gg: AZFdTZfy87tzAIutNWla6nvO5OMYz9Ej35RVtlBNMpaNvSD0b0v6LSAGx+Z72hELpG5
-	HqBglbtGcGHrUUn1TKaTmmo55TZRGQE+IQRffZEMMs+imQbUn5dggkVIiF5pjJq9mDizlYhdYqu
-	W4s+VUNiFsV4GXXli0QyVzjPu+H+Fmx3HLNOXq0hdBybfHjnQQ0e7HHkbHqEzBDTYS9SyvlBW6s
-	xC4dLWsdJi0tWwqbFioH1SWhaWXiKzsXLkeHSRfez8u6hqOkTtoyKAQ85VLP0wkjE5wr+NivAty
-	EZEjkiNCIHXZ6UGoQYgm43u4QjGUv3dCMr5Akpqm+Gl3A8JbBz3su7k4IxrvNS/cAzxhPH2ANnP
-	7PgXTfoXQNoQNGayZoDQlXoBpefHXQvt2NF6UnJ8iT5q/ulzFgFH2nQERgnD8cwx5dvU0zRWEx7
-	M=
-X-Received: by 2002:a05:620a:414f:b0:94c:978e:6776 with SMTP id af79cd13be357-9562c003ffcmr1037762685a.77.1798041096370;
-        Wed, 23 Dec 2026 07:51:36 -0800 (PST)
-X-Received: by 2002:a05:620a:414f:b0:94c:978e:6776 with SMTP id af79cd13be357-9562c003ffcmr1037755885a.77.1798041095730;
-        Wed, 23 Dec 2026 07:51:35 -0800 (PST)
-Received: from localhost ([130.25.106.143])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5d788e9sm255024925e9.5.2026.12.23.07.51.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 07:51:34 -0800 (PST)
-Date: Wed, 23 Dec 2026 16:51:34 +0100
-From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
-To: netdev-bot+sinfo@kernel.org
-Cc: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Peilin He <he.peilin@zte.com.cn>, netdev@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH net] net: stmmac: restore xmac RX checksum depth limit
- for DWXLGMAC
-Message-ID: <ayvuBsN6YQJSIVke@lore-desk>
-References: <20261223-stmmac-fix-vlan-coe-dwxlgmac-v1-1-f02b13b92346@oss.qualcomm.com>
- <179803234069.3287.10655544732108432756@kernel.org>
+	Wed, 23 Dec 2026 15:56:01 +0000
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.stl.internal (Postfix) with ESMTP id 01F741D001CC;
+	Wed, 23 Dec 2026 10:55:54 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Wed, 23 Dec 2026 10:55:55 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1798041354; x=
+	1798127754; bh=/7P0PFvNrS13HEcnU9bkujXTYCWL/uLZSAMdm6pkAvs=; b=P
+	gXcnZzN4+2OWzNrAErPB4CdCFF7MuaCa2v9GXBKghtEvvFZdiM6qVH70Q9B6UP5D
+	kWJUzrS6lrXXAKq4R0JcVzrJL6pLzH37UM+t5nkaB44PzL1042DwAS23FeOiadTl
+	oiJ6DACVShFHcx0gO4y3naOUDbQFCsxHkEluBF1Xy1Sp6+rmBeMR2Wnt72DBtpOb
+	o6rgnAXWsH3oDSrN9ydkxfUckQfbajrPQ1O/ZGxhfYA0IW0vKP3fMfzsT8GBziEJ
+	5GEJvNWEJ8wDfFYcpCkwcOEkSk52TeCUw3zz5xP8Mc0IrCuXxFQvb6oXTSK116YR
+	6cVGVsk9jG4SLWjkZ+0sw==
+X-ME-Sender: <xms:Be8ra-KfA8tt87qZIV2qQZJ63tmMP_do8T0zqw3RQ6wvq4Xt6LxivA>
+    <xme:Be8raw_zFu5tdKUWkR-4jSx5Lqy9i4J4f4ARHyAL8c1xfgTAvgCRdT1Gp4FmnwYer
+    ETncqbUPekFq5IF2q5q5ShO1DosBoRHbIeillNc3BiSmgxVBe0RZw>
+X-ME-Proxy-Cause: dmFkZTFNpyyXLdodoRZxFmdLMx//U0g5zVNPyDowhe4XGmSt0N4l0cmA+yFBAa1MFnmaMJ
+    ffYCP2izXyVgLR6VIZWLTEtQTai9xBbop2cHRgzEhnVw6isf78OGTiys5jT+eSGUp8oker
+    w7f3efqIvH66tbAHnVsr4NrSyyxFB1A9aPRXVwj+4wSijxwg9tGZfQ50MePYWnptazNEvP
+    WGmxbWLqZZNm1EB3MUsHHuUc5GE5069eMVJdRlflDZlIBe+dBJJabzycFqvh9KQ02NEbD1
+    TRNPhBF1zc1RjRmwpeUTX/ZPEt6O2ZMBj1z0qS7Tzit99YRpbnDK3byjafQF9XDtGlT6so
+    y37+zuDjYpK5pBKF6LiW9mPITUl+nmNJQ0+QaDDaXEm3nsBDATinvLnG4ecZCje+w5im3V
+    Osa8jPlnU+lTMEbJMtcEU4D+wAzouiq+Rb7kUCjGrvOQvbXzZPH1qi5YdJw6Mb8N8YICD5
+    h9HqmEa7szg1O7seGanCe95E1lpanFfwIk0F1pfyzouK/mFD8QGb6FGOpFSvAv9VKGUGkV
+    AS7prprTy5ttNERSLG92ZcIK2qE3s2QEgW/U2QufEG0nr21w6pLBquYmHdzEolkpl+oHKP
+    ZM+IZXSyQ9dTOftgUsx8Lg/cmfDC/L7PLJOKy9hHHqcyx1iJUBBTd0rSTwvg
+X-ME-Proxy: <xmx:B-8ra-Otz8JNMCxWQtLHvhyqBkxIazE_VDYgzFgjGCQ5kPHb0DuHmg>
+    <xmx:B-8rayKKKdg4mkEu9UvktkcJ1CB58K9Ts-y71Mlsotl2gl7bPqbyuw>
+    <xmx:B-8ra2Ja2g-5tycvEvBbrMe5UwzJ4i_lWmE-NM2YKLpQ3sigxnkcvw>
+    <xmx:B-8ra07YR75Exp5nK954bcLDHz5H2tAI-gyPO6NktQiyaJvqGalYPw>
+    <xmx:Cu8ra2IGLMTbPChBZeS80EwRO4snLO5DXkqbNfIL6wil8OGzJ5dp4-Jm>
+Feedback-ID: i59e84a84:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 6678EF800A1; Wed, 23 Dec 2026 10:55:49 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="a9RQAcrNlZV2dNuf"
-Content-Disposition: inline
-In-Reply-To: <179803234069.3287.10655544732108432756@kernel.org>
-X-Proofpoint-ORIG-GUID: e5tDv2yHD4m-KR2FKYJgbAwCrdtSbXB5
-X-Authority-Analysis: v=2.4 cv=c/0+0h9l c=1 sm=1 tr=0 ts=6b2bee09 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=S00WxFU/ru2S6GfaO9xsmw==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=VwQbUJbxAAAA:8
- a=jeKYxtEjmYGD5WCmXysA:9 a=CjuIK1q_8ugA:10 a=HN9EFXHyHOq-MI2gXscA:9
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-GUID: e5tDv2yHD4m-KR2FKYJgbAwCrdtSbXB5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDA2MSBTYWx0ZWRfX7tQ4Fnoda87B
- QgOD1Ms4B4keDa++oYtrutOpK10GeovPejZ8Wy+8wv7/ylZ8Jv1GGqy/eTztf/ngS2es3HFVsKt
- jQVhqpAvdvaVcDTvWgFe2AtN/exaNuw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDA2MSBTYWx0ZWRfX6tP5DJhvcqff
- uahHVPflhj2XR2bO+SamJoq7sZeUmc2IZb5e1L3nhyPlVlyNOIGIulxR4B/FJUM7H3MnOKyd2j1
- 8xMIj/jCTbmHDeCu4WXHDYJ7EWTMa6P1+SHjO7BsDp30e9bBXqPEoSt0YT99NuE3ly2yeBI32DR
- tyeDUAbBWUUbV4eyTDytp1vsB5eQq4+v2eqVrfaxb6e/PZ6cZKxYb5B88pUn1MCKWsvUgLSmRmP
- BNXtb59EOgC8ERJX6Aa9PKmdfR2UJwguMzhzhm//qId+9iZuvcEkDaqUZgZmnICJmwuyH0yJ1fl
- NWaHUmM5kX87hBmIR41G40391v9JM58v/JX1aA6c5FkywB5hwpe72L8rkQiJaCaFxVdo9QdD1Fl
- meuwKdurBtN8zw7pCn5O5I4hKoINVe6jm67rZXI197q/nPCBOFmS9yuVvu13aesbkmh2kjeYOLv
- y9O4AMe4nQvv4shc/zA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-23_05,2026-12-23_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 malwarescore=0 suspectscore=0 clxscore=1015 lowpriorityscore=0
- impostorscore=0 spamscore=0 bulkscore=0 adultscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612230061
+X-ThreadId: Awqfo2SuMPc7
+Date: Wed, 23 Dec 2026 16:53:11 +0100
+From: "Geert Uytterhoeven" <geert@linux-m68k.org>
+To: "Linus Walleij" <linusw@kernel.org>
+Cc: "Russell King" <linux@armlinux.org.uk>,
+ "Mark Rutland" <mark.rutland@arm.com>, "Arnd Bergmann" <arnd@arndb.de>,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ Linux-Renesas <linux-renesas-soc@vger.kernel.org>
+Message-Id: <b6aa08ee-07a9-48cf-a096-d915f14b2701@app.fastmail.com>
+In-Reply-To: <CAD++jL=bqO+cvAH=kTNedOyLMGBmXs9aXXhoGOhviOg=RjKUSQ@mail.gmail.com>
+References: <20261117-arm-lazy-preempt-v1-1-b5a9b0824b59@kernel.org>
+ <CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com>
+ <CAD++jL=bqO+cvAH=kTNedOyLMGBmXs9aXXhoGOhviOg=RjKUSQ@mail.gmail.com>
+Subject: Re: [PATCH] ARM: enable PREEMPT_LAZY
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_075138_308934_6100E3FF 
-X-CRM114-Status: GOOD (  26.43  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261223_075600_101756_A75DF42D 
+X-CRM114-Status: GOOD (  45.18  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -157,71 +100,200 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-4.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---a9RQAcrNlZV2dNuf
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Linus,
 
-> Hi!
->=20
-> This is an automated message. This series looks like a fix, but its
-> commit messages seem to be missing some information:
->=20
->  - How the issue was discovered, e.g. hit in production, hit during
->    development, syzbot report, manual code inspection, LLM or static
->    analysis tool scan.
+On Wed, Dec 23, 2026, at 15:39, Linus Walleij wrote:
+> On Tue, Dec 22, 2026 at 5:21=E2=80=AFPM Geert Uytterhoeven <geert@linu=
+x-m68k.org> wrote:
+>> > Tested with Debian armhf on QEMU virt with four Cortex-A15 CPUs, in
+>> > both lazy and full modes: 45 futex, 21 POSIX timer and 12 nanosleep
+>> > checks passed, along with CPU/syscall, affinity and signal stress.
+>> > A temporary test module verified scheduling on lazy-only syscall
+>> > return requests. Single-CPU lazy-mode boot and stress also passed.
+>> > ARMv5 and Thumb-2 static-lazy return-path build checks passed.
+>>
+>> Cortex-A15 has the arch timer...
+>
+> I tested on stuff with TWD as well (such as the U8500).
+>
+> Also on Gemini (custom timer drivers/clocksource/timer-fttmr010.c)
+> and IXP4xx (custom timer drivers/clocksource/timer-ixp4xx.c)
+>
+> Tested again on the Gemini now, and managed to enable all the
+> RCU tests and it worked fine.
+>
+>> On R-Mobile A1 (Cortex-A9, sh-tmu instead of arch timer), the boot
+>> hangs at:
+>>
+>>     Running RCU Tasks wait API self tests
+>
+> So the RCU self-tests.
+> CONFIG_PROVE_RCU=3Dy
+> CONFIG_TASKS_RCU=3Dy
+> ?
+>
+> This requires CONFIG_RCU_EXPERT and kernel debugging
+> to even get here, right.
+>
+> Does this mean the system actually boots fine and works if you
+> don't enable expert debug options? (They should work of course,
+> just checking how serious this is.)
 
-The issue has been reported by sashiko in
-https://lore.kernel.org/netdev/179772814015.3147.13873630655765076704@kerne=
-l.org/
+No, CONFIG_RCU_EXPERT is disabled in all my ARM configs.
+I do have CONFIG_EXPERT enabled in some configs, but not on R-Mobile A1.
 
->=20
->  - Whether the issue was actually triggered, or is only theoretical
->    (e.g. found by LLM and not proven at runtime). If it was triggered
->    please include the symptoms, like the stack trace or kernel messages.
+> Were these RCU tests even *configurable* and *runnable*
+> before this patch? I.e. is it really a regression in the sense
+> that something that used to work is now no longer working?
 
-This is a theoretical problem, I have not been able to reproduce it since I=
- do
-not have the specific hw.
+The tests run if CONFIG_TASKS_RCU=3Dy, which was not set before.
+But as I said below, choosing PREEMPT instead of PREEMPT_VOLUNTARY
+before does enable it, runs the test, and hangs, too.
 
->=20
->  - What hardware the change was tested on. For driver fixes please
->    mention the device (and if relevant firmware version) used for
->    testing, or say that the change was not tested on real hardware.
+The regression is in that now both of the offered preempt options
+hang the system, while before the system booted with the default
+option (PREEMPT_VOLUNTARY).
 
-I tested the patch on a Qualcomm rb3-gen2 board.
+>> Presumably this hangs because the test is run before the sh-tmu timer
+>> is initialized (timestamps are still "[    0.000000]").
+>
+> Yeah... I think it is safe to assume the RCU tests think they
+> have a clocksource when they run.
+>
+>> ARCH_HAS_PREEMPT_LAZY has impact on kernel/Kconfig.preempt:
+>>
+>>     choice:
+>>          prompt "Preemption Model"
+>>         default PREEMPT_LAZY if ARCH_HAS_PREEMPT_LAZY
+>>         default PREEMPT_NONE
+>>
+>> and on kernel/rcu/Kconfig:
+>>
+>>     config TASKS_RCU
+>>         bool
+>>         default NEED_TASKS_RCU && PREEMPTION
+>>
+>> and on kernel/rcu/tasks.h:
+>>
+>>     #ifdef CONFIG_TASKS_RCU
+>>             pr_info("Running RCU Tasks wait API self tests\n");
+>>             tests[0].runstart =3D jiffies;
+>>             synchronize_rcu_tasks();
+>>             call_rcu_tasks(&tests[0].rh, test_rcu_tasks_callback);
+>>      #endif
+>>
+>> Before, I was offered:
+>>
+>>     Preemption Model
+>>     > 1. Voluntary Kernel Preemption (Desktop) (PREEMPT_VOLUNTARY)
+>>       2. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
+>>     choice[1-2?]:
+>>
+>> The default was PREEMPT_VOLUNTARY, and TASKS_RCU stayed disabled.
+>>
+>> After, I am offered:
+>>
+>>     Preemption Model
+>>       1. Preemptible Kernel (Low-Latency Desktop) (PREEMPT)
+>>     > 2. Scheduler controlled preemption model (PREEMPT_LAZY)
+>>     choice[1-2?]:
+>>
+>> The default is PREEMPT_LAZY, and TASKS_RCU becomes enabled,
+>> thus the RCU Tasks wait API self tests are run =3D> hang.
+>>
+>> Note that chosing PREEMPT triggers the hang before/after, as it
+>> enables TASKS_RCU, and thus runs the test.
+>
+> I had to select the self tests manually, it sound wrong that the self
+> test are run constantly, maybe this is a Kconfig issue then?
 
-Regards,
-Lorenzo
+Apparently these tests are not optional, but come with the TASKS_RCU
+feature...
 
->=20
-> Please do not repost the series just to address the above. Instead,
-> reply to this email with the missing information, so that reviewers
-> can take it into account.
->=20
-> *IMPORTANT*: If you do repost (for other reasons) - please include
-> the relevant info in the cover letter or commit messages.
-> --=20
-> The evaluation is done by an LLM so it may be wrong, if you think
-> that is the case please reply and explain.
+>> I guess sh-tmu should be switched to TIMER_OF_DECLARE(), too?
+>
+> Yeah you bet it should. :D
+>
+> To me the entire implementation in sh_tmu.c seems to assume that
+> there is another timer available.
+>
+> Then there is this:
+>
+> static struct platform_driver sh_tmu_device_driver =3D {
+>         .probe          =3D sh_tmu_probe,
+>         .driver         =3D {
+>                 .name   =3D "sh_tmu",
+>                 .of_match_table =3D of_match_ptr(sh_tmu_of_table),
+>                 .suppress_bind_attrs =3D true,
+>         },
+>         .id_table       =3D sh_tmu_id_table,
+> };
+>
+> subsys_platform_driver(sh_tmu_device_driver);
+>
+> #ifdef CONFIG_SUPERH
+> sh_early_platform_init("earlytimer", &sh_tmu_device_driver);
+> #endif
+>
+> Eh... if this is also used as the *only* timer on *ARM* systems,
+> why is this only early initialized for superH?
 
---a9RQAcrNlZV2dNuf
-Content-Type: application/pgp-signature; name=signature.asc
+subsys_platform_driver() is rather early, but no longer sufficient ;-)
 
------BEGIN PGP SIGNATURE-----
+> #ifdef CONFIG_ARM
+> TIMER_OF_DECLARE()
+> #endif
+> should do the trick I think.
 
-iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCayvuBgAKCRA6cBh0uS2t
-rKTSAQDxurbvnz+jrdhXkQM19HtJDq2ZOxyXqE5mzYFK6khDnwD9FQFJLvOqWPxg
-X6Ok59TPL0XmKztl82EBg7qU2wZaWQk=
-=aPAa
------END PGP SIGNATURE-----
+I'll look into align sh_tmu with ostm, which already combines early
+and platform device probing, after the holidays...
 
---a9RQAcrNlZV2dNuf--
+>> Regardless, I expect more fall-out on other SoCs lacking the arch or
+>> global timer...
+>
+> I have just tested on Gemini and it has neither.
+>
+> The real issue is lack of early timer, which is something of a bug,
+> because at least one timer should by definition be available early.
+> The affected systems should be possible to patch up like above
+> I think.
+
+Until now, these systems could do without an earlier timer as long as
+they set preset_lpj, and thus delay loop calculation is skipped:
+
+    Calibrating delay loop (skipped) preset value.. 1600.00 BogoMIPS (lp=
+j=3D8000000)
+
+preset_lpj is set from shmobile_init_delay() on all Renesas SoCs
+that lack an arch or global timer.
+
+> But I have been known to be overly enthusiastic.
+
+No worries, the devil is in the details, as usual ;-)
+
+> I will ask an LLM to analyze the situation for a second opinion.
+
+Thanks!
+
+Gr{oetje,eeting}s,
+
+                                                Geert
+
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m=
+68k.org
+
+In personal conversations with technical people, I call myself a hacker.=
+ But
+when I'm talking to journalists I just say "programmer" or something lik=
+e that.
+                                                            -- Linus Tor=
+valds
 
