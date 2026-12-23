@@ -2,77 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0E2E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D20606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H/lzRlqo;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=c9lBkKQA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lhNWJF/a;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=EgXC1+c1;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=baQi6FlQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HKxWdwxmct+rr/YaCltMeNlIxAZ1Dptg70GVMluZNds=; b=H/lzRlqoVXlpGy
-	cvlGBivvU0ABPF0WYAfnG3SeO2zTAb0JOCi8KOgASM8RZAor0DGs+tIp6nk8YAiD6YvdaXzWL9Wni
-	+phHsbT1Ks4EYiuczQKdG815W8sIlA0E4lv8UEMH8YA2pv3JpFMvC0CNvcloeLL1bcKudAine36kb
-	dRfwQ+mUoZweNP9EQ0Ip/WavQuSSzH0280+icHZeMc2+xz6o/EZQYb7s/CkZenF4r0Z7JWUonon8p
-	6aChAivqmMnjJ5vrTS0rJoV2toZITntOJgCnHEC3RPeTDi041PF8GCaSUaVC0OPWbEz1/s5Kc7wgN
-	9z60RBaA8SBLx4mXWTjw==;
+	List-Owner; bh=Mc/CCFGotUgXo8U5bEP4SSoOmAfGsQDyT+9cw7tJBL0=; b=lhNWJF/aORvHrk
+	ELeHbvhfI8I3jzm/4uYx+uF0uq0ONRKVsDh8JWVWcblHWBbenARvxpDx7jKhJ41Icc/FQr5ztbJKO
+	/GPIrY10Xno5z90FEFpTPCOHlHEQgQDKJNFajWubThNiVsPjwpMXcNXsrk8GR8tvLh+r59tT8QxfK
+	Gb+9t4p9ENh5dp6AYj86DdVa64rQ5CnPrIAoTsLgKkpEUEhIE4+jm1RDnn9auTTPxd+/blHeDjkjU
+	mSi++G1mflL0VFFQF1DV8bBZAtGLjUDeWBb20BzxA51W41plYXJvbUiNsfd40aKDzzoB2kszZ+YPk
+	DjTpsq3XUWJVQnZ2Hgng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDKa-0000000CGSF-0b5s;
-	Wed, 23 Dec 2026 03:48:00 +0000
-Received: from mail-pf1-x435.google.com ([2607:f8b0:4864:20::435])
+	id 1xgDKZ-0000000CGRX-2tX9;
+	Wed, 23 Dec 2026 03:47:59 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDFE-0000000CEA5-3CeF
+	id 1xgDEM-0000000CD23-3T5L
+	for linux-arm-kernel@bombadil.infradead.org;
+	Wed, 23 Dec 2026 03:41:37 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=Mc/CCFGotUgXo8U5bEP4SSoOmAfGsQDyT+9cw7tJBL0=; b=EgXC1+c1xOcWZ497b/NiTpZ01+
+	FKszCWARZ8TYgnlK7IjPkwdJpy0uuCSlx20nFC5M1Ncd5PR5shu8zajK6OpKkXYEC+sPQB2xgEG+s
+	gRidvsNQD/n6OF9r2dE0Ko0vw4Npes9Sk+Y8g2oj6Qkkeb5pSUz4NyCWlwnu23VQvUT9ewNxUPge1
+	dzEMvtoSXJlbl6DcyWc9kdIVyZCBDmDg7d7up8lO27XAkEYShgtnlI3Ao2jQi5H+gCaSPY6WHa1F/
+	zuomJ93YnSqyIB9k1+r/UsPWL5COR1FMj3zNcCM9TqkW7NyfieW8ZIfObf8Y9HJ9pCOHYdrivPV97
+	4bBgypcw==;
+Received: from mail-pf1-x42e.google.com ([2607:f8b0:4864:20::42e])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgDE2-0000000BsZE-0poj
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:42:31 +0000
-Received: by mail-pf1-x435.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso946618b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:42:28 -0800 (PST)
+	Wed, 23 Dec 2026 03:41:19 +0000
+Received: by mail-pf1-x42e.google.com with SMTP id d2e1a72fcca58-8e9fb9ca464so683556b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:41:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997348; x=1798602148; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1797997271; x=1798602071; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=HKxWdwxmct+rr/YaCltMeNlIxAZ1Dptg70GVMluZNds=;
-        b=c9lBkKQAnkbLgMQ7pw4RlcPVmp7UMe5F38EOOZeqpwkRMNqgXepa4/WXDiY8YNsoWT
-         78PGI9aQl4OWpMHk9EDNKqNa7JPGnzyfAetQeJsflwk9tOvo8qX49i8HLeStllu1UTSQ
-         Gq0i4kERn2BBuc+B4ps+JHRKr6oCKM3X6yzU0fKKN5vFPAJ68nrw8wh7GDEte60jv5kw
-         JnQmFn5Y8G4ZDmsh3SeukrQUT5XSNx5zPdtM1cPMiTYXM895YCxrKxFBYQfHbLM/EGcN
-         2I5mDoeXWuq2IPqD8Z4DTOAPo+aOwxnKmww6CLkV3vMIl6EZmpnPbVGfle7Cb653jlyo
-         p/Cw==
+        bh=Mc/CCFGotUgXo8U5bEP4SSoOmAfGsQDyT+9cw7tJBL0=;
+        b=baQi6FlQqDNi1R3TQ2JFSszx3nyoD3DHMl5JPwvRo3uY+jOPSMFVsCEAHJ6xLEBYqX
+         KA0np12M92Z7qeZolFX2ZvpvDmJMuCNadRQ+WukuOwG1fpzgqPvW1CDN7rwhG77hzBZE
+         0+tzL4j/4ZpAwyeA9XpqQ7aKM91L8/mvLyyUG4AOmMSXu3axvt+37U18d3N9+QSwdTHp
+         3u1LJogsaGYYuaF7yCHCc4kMEGh5JAXYvBsUgToZvfTrxnm3nkhISuGdHcXoyLIV+Nnw
+         NZ9yQhfgAuPQxwpA5Fa+/8vT70D/e0cGrybV94ZCyS5ZWxWgwb2ERnwbT3AkVcs5Jiho
+         ItbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997348; x=1798602148;
+        d=1e100.net; s=20260707; t=1797997271; x=1798602071;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HKxWdwxmct+rr/YaCltMeNlIxAZ1Dptg70GVMluZNds=;
-        b=hQYR9yutttoAtAM4PK1GV1rUuAjZ+uDBuFuP8raDYbPnrAEHEzLli+941oN7GUGB+T
-         xTzMwSIxj6OlPRgZk74IXyKonhUR8MLpg4DmlNgxlnGliINn4kjCF0YHJiZ8i2qqm6mp
-         qanUBzctnhOp2PALR9lh4n2vUMtLpmfSaJWWueUyX3b88mXdJt938ssrdIgwvVX6YCVb
-         4JcTZ1NRn2/2fKi5NJcnVdFd6L/YEiA2UHJC1Vls3c2chFMYyySB3NJLiNYYR6FpCssy
-         JBMZE+eX3BHTpZ4RkkkwXy5u79k9KWRNzQcoRCZWbhoxZot5itFncTKHioS9ukUk0Kg5
-         R7Zg==
-X-Forwarded-Encrypted: i=1; AL+hErGIAv0IIbq521tFdkkB7husQyRsCcMPzlFuao3Z0X1dFp7LqnaFVr/X3LZVVUWa4wmIQGr9yT2ckZ3bQEcuJFXw@lists.infradead.org
-X-Gm-Message-State: AB4q+uHvr1oET7xZ1f/bjY4f6SZ7PcPXDMEh4AddDlqSmnFnWz9sQeVZ
-	/JYntB+/gSmIujjVFjb9YGqGjfplhbZTIUIx2HXFBCth8yNuCTRCujT+jY1uiDyeiUA=
-X-Gm-Gg: AZFdTZcH7jpphZRtlLLFPjEZhu9KNE7G7PQ7UvmgOJgB52CNFxwQbGLRL546EbNPeqR
-	tgfXEZFVkZmiuYJfuTHrbPqk7kAA/yQevnFLhXSxcMrqwGTce94UC4YUZ1ZdgTVDTIn9K7t5LW2
-	f5LDaikqLLrcwigT1BJ+qy6mzbK85SrxVY3K/cwdJez9nxovtL2ygldjNmq4iPfYh/bH5LLGRMX
-	DpVaFGe7T2zTJTIt7w2UAm0ciuhifldsm3jWFGY81TUA9X5YuPCEOtGmz34EZnEL5U1c5GblS+K
-	mWuB/PrSfUE3zekZRq0H+Sx5xFk7QCyPKIiKj/eQKEbOZic+NxtaLQIbMiqSPbC6bVYSLDIobma
-	TKwEP8H8f/icHQ6ej1cN4vsEe6gTmWmyOYcfUPkjTCJTSH7Jc5TdZ4DsQSc0jTjPLuHOtdlXBzo
-	LHVHOa4nqR5JbDyKK0GSN3bI868qhdSjDqBiNM2oDkFC1VEBaS3My9ApDtI9KbTdYVOJ4wlISDr
-	RWJGpBkvDL1O5Ga66tLO7f5dIGMlcLpCI8Srmbx+yLC4lend24kuvRC2Ej6WTykMNWQl3L00uyg
-	XnwR42veaXJCiEl5ANqF0CykyWbUsQsc9fwv4Fqsa8rznFt9pllK/Fh7e33q9rpBgzxhJ9F4Rxz
-	iuW/OevBr7sfr
-X-Received: by 2002:a05:6a00:aa89:b0:8df:d313:9f44 with SMTP id d2e1a72fcca58-8f26fc40030mr3496536b3a.34.1797997347676;
-        Tue, 22 Dec 2026 19:42:27 -0800 (PST)
+        bh=Mc/CCFGotUgXo8U5bEP4SSoOmAfGsQDyT+9cw7tJBL0=;
+        b=xPq9k3mo2n4ViOtkEexI5SG6p7Qa1YkdzzgJhEOHhqk4B3lcXZPUdPsa0xXv/5fRjg
+         aDGHVFdH/ER/2vbSEPdwGeOgG3/3eeWw28Ih1OW6y3T3I2HXZejYAvCYrFUG4Xi7r0Wj
+         kp6RKXKAa41lKR00ONYMc5M6iV7DsVotLJrgrSWI66CEZpQTW4cAocvjWPObnyjLogw3
+         0wNkjNXo8/KfrFuUPGyHtsTD2ldaHDYoKTfXT1lBpaKcn2zhcYk7a1sQSvAjdVXxcy6j
+         JL4VehyNkSZcMx3ZWDis3a26CDuXni9pbHafoHPCgstjWZgqF8bQkHmj/rLIsi7XUGjE
+         NEGg==
+X-Forwarded-Encrypted: i=1; AL+hErHzYVhta3EoCSUZue3X6BRZ6NQfwgVv52pTskPAAmVQMv+xV077T5hoZhWdfYkYrnCJ5B0kRqKKDEvTcJzaO90k@lists.infradead.org
+X-Gm-Message-State: AB4q+uFGW0fgfrMxjpSTNalY1s6IXL4qVkAy/C/3Hix7ThBk97v3Cumr
+	dNwjAYcdZgZoOP6luzZoWlMQmIHE6NngEe/+F0N99z8JQ8Y0kv/VqS8uzTH5LjZLxY8=
+X-Gm-Gg: AZFdTZfxTLh0Vec81jAbSAvW21UvszmJoJwra0dpKuWL8INtqcB2tBrwtDl8HBjTUyG
+	mXhaF+Uflmb//+pgyR/aye4CIPQEIpvUyqErw0mBUJLolOjmOisyd7++X4TefCSU6ewjW/o5RAs
+	pwdhLZfe5N6nqqh0LK2a9TqhLTEX75IghwDN4r2iyEAYN07f1osKQrQkfoYb9VUJQNArFsKxbbu
+	M2tIMzi3vkk4xWxcCCHti+6NQC8IO82luCJnIA/1fJ6dBSwPTLxSGAXSiR7QObXXFRarUGJprSm
+	V/bshB8wYNjBt00qaacuFL8rYmIztXb6mWiUQdkoX4AvqbgqafZiC14+gjg490XMcR8O1KLkQDb
+	AJUb/mFIjWNk3LsvPYgP8VLtvIsMM4G8BkNi/xG5Z4WQQ8/OZ6ypJ/MjSQyAKLwNKMEWzzfbSZi
+	8/O+gQPukIcDGUWBvRBBDAPCgXeffFwx1wZd1HYh92uc5KvkO4s+iP9TXc09zhkN2Vfkr4BtTg8
+	TiQ2xKCfCmK15M0sepiCyBM9pzBjp5PHehb4jqktTbLbgk9gH9mb+2d95FhXHrnr7VHfYeQmw07
+	xXe0fq/34DaS4btHUSwgnzYPALANsdxp6CTCwPSkmJrtgC7PWpj6by5EHV5fT43GXrKys4lo+ky
+	ZOvftIq5fio++
+X-Received: by 2002:a05:6a00:22c5:b0:8f2:3b60:ff71 with SMTP id d2e1a72fcca58-8f274d80b04mr3933177b3a.19.1797997270976;
+        Tue, 22 Dec 2026 19:41:10 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.42.18
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.41.01
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:42:27 -0800 (PST)
+        Tue, 22 Dec 2026 19:41:10 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -101,9 +117,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 18/25] arm_mpam: Read and write allocation settings using the mapped PARTID
-Date: Wed, 23 Dec 2026 11:39:13 +0800
-Message-Id: <20261223033920.69380-19-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 10/25] arm_mpam: Use the smallest internal PARTID count in each scope
+Date: Wed, 23 Dec 2026 11:39:05 +0800
+Message-Id: <20261223033920.69380-11-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -111,9 +127,9 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_194228_844323_F322D523 
-X-CRM114-Status: GOOD (  24.13  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261223_034117_842936_2DFD3F9E 
+X-CRM114-Status: GOOD (  15.65  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,382 +148,92 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A request PARTID can select a different internal PARTID. Resolve the
-mapping so reads of schemata show the group's effective settings and
-writes update the entry it actually uses.
+MSCs in a scope can have different internal PARTID capacities. An entry
+must exist on every member that uses it, so the smallest table sets the
+usable range.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  |  60 +++++++++-
- drivers/resctrl/mpam_internal.h |   6 +
- drivers/resctrl/mpam_resctrl.c  | 204 ++++++++++++++++++--------------
- 3 files changed, 182 insertions(+), 88 deletions(-)
+ drivers/resctrl/mpam_devices.c  | 35 ++++++++++++++++++++++++++++++---
+ drivers/resctrl/mpam_internal.h |  2 ++
+ 2 files changed, 34 insertions(+), 3 deletions(-)
 
 diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index 4bb3ff3fc..dac19c62c 100644
+index c94dfcc98..bf62b5cb2 100644
 --- a/drivers/resctrl/mpam_devices.c
 +++ b/drivers/resctrl/mpam_devices.c
-@@ -291,7 +291,7 @@ static void mpam_assert_partid_sizes_fixed(void)
- 		WARN_ON_ONCE(!partid_max_published);
+@@ -2881,6 +2881,24 @@ static struct mpam_component *mpam_partid_scope_root(struct mpam_component *comp
+ 	return comp;
  }
  
--static u16 mpam_component_cfg_max(struct mpam_component *comp)
-+u16 mpam_component_cfg_max(struct mpam_component *comp)
- {
- 	if (!comp->partid_scope || comp->partid_scope->scope_nr_intpartids > 1)
- 		return mpam_partid_max;
-@@ -3281,6 +3281,55 @@ static u16 mpam_binding_intpartid(void *binding)
- 	return policy ? policy->intpartid : 0;
- }
- 
-+/*
-+ * The resctrl group lock protects the returned policy from being removed
-+ * while the caller is using it. A tracked default binding has a NULL policy.
-+ */
-+int mpam_lookup_policy(struct mpam_component *comp, u16 reqpartid,
-+		       struct mpam_policy **policy)
++static void mpam_limit_partid_scope(struct mpam_component *comp)
 +{
 +	struct mpam_component *scope = comp->partid_scope;
-+	void *binding;
++	struct mpam_msc_ris *ris;
++	struct mpam_vmsc *vmsc;
 +
-+	*policy = NULL;
-+	if (!reqpartid || !scope || scope->scope_nr_intpartids < 2)
-+		return 0;
-+
-+	guard(mutex)(&mpam_policy_lock);
-+	if (scope->policy_mapping_failed)
-+		return -EIO;
-+
-+	binding = xa_load(&scope->policy_bindings, reqpartid);
-+	*policy = mpam_binding_policy(binding);
-+
-+	return !!binding;
++	/*
++	 * The driver assigns one internal PARTID (physical) index across
++	 * all MSCs in the scope. Each member needs to support that index.
++	 * A direct-index or unprobed RIS in any member rules out policies
++	 * on this scope.
++	 */
++	list_for_each_entry(vmsc, &comp->vmsc, comp_list)
++		list_for_each_entry(ris, &vmsc->ris, vmsc_list)
++			scope->scope_nr_intpartids =
++				min(scope->scope_nr_intpartids, ris->nr_intpartids);
 +}
 +
-+int mpam_read_policy_config(struct mpam_policy *policy, struct mpam_component *comp,
-+			    struct mpam_config *cfg)
-+{
-+	struct mpam_policy_config *config;
-+
-+	guard(mutex)(&mpam_policy_lock);
-+	if (comp->partid_scope->policy_mapping_failed)
-+		return -EIO;
-+	if (!policy) {
-+		*cfg = comp->cfg[0];
-+		return 0;
+ /*
+  * MPAMCFG_INTPARTID is shared by the narrowing RIS in an MSC. If a
+  * component uses more than one MSC, its mapping must agree in all of them.
+@@ -2895,9 +2913,12 @@ static void mpam_build_partid_scopes(struct list_head *classes,
+ 
+ 	lockdep_assert_held(&mpam_list_lock);
+ 
+-	list_for_each_entry(class, classes, classes_list)
+-		list_for_each_entry(comp, &class->components, class_list)
++	list_for_each_entry(class, classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list) {
+ 			comp->partid_scope = comp;
++			comp->scope_nr_intpartids = U32_MAX;
++		}
 +	}
-+	if (policy->scope != comp->partid_scope)
-+		return -EINVAL;
-+
-+	list_for_each_entry(config, &policy->configs, list) {
-+		if (config->comp == comp) {
-+			*cfg = config->cfg;
-+			return 0;
+ 
+ 	list_for_each_entry(msc, mscs, all_msc_list) {
+ 		struct mpam_component *scope = NULL;
+@@ -2915,9 +2936,17 @@ static void mpam_build_partid_scopes(struct list_head *classes,
+ 		}
+ 	}
+ 
++	list_for_each_entry(class, classes, classes_list) {
++		list_for_each_entry(comp, &class->components, class_list) {
++			comp->partid_scope = mpam_partid_scope_root(comp);
++			mpam_limit_partid_scope(comp);
 +		}
 +	}
 +
-+	return -ENODATA;
-+}
-+
- static int mpam_snapshot_policy_maps(struct mpam_map_update *update,
- 				     struct list_head *mscs, u16 reqpartid,
- 				     struct list_head *changes)
-@@ -3505,6 +3554,15 @@ int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid)
- 	return mpam_change_policy_bindings(reqpartid, &selection, 1, true);
+ 	list_for_each_entry(class, classes, classes_list)
+ 		list_for_each_entry(comp, &class->components, class_list)
+-			comp->partid_scope = mpam_partid_scope_root(comp);
++			if (comp->scope_nr_intpartids == U32_MAX)
++				comp->scope_nr_intpartids = 0;
  }
  
-+void mpam_policy_disable(void)
-+{
-+	if (!mpam_is_enabled())
-+		return;
-+
-+	mpam_disable_reason = "Failed to retire resctrl policies";
-+	schedule_work(&mpam_broken_work);
-+}
-+
  static char *mpam_errcode_names[16] = {
- 	[MPAM_ERRCODE_NONE]			= "No error",
- 	[MPAM_ERRCODE_PARTID_SEL_RANGE]		= "PARTID_SEL_Range",
 diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index a9f019be7..610a140c1 100644
+index 53de5d3ba..8bfc67997 100644
 --- a/drivers/resctrl/mpam_internal.h
 +++ b/drivers/resctrl/mpam_internal.h
-@@ -542,11 +542,17 @@ int mpam_reset_class_locked(struct mpam_class *class);
+@@ -379,6 +379,8 @@ struct mpam_component {
  
- int mpam_apply_config(struct mpam_component *comp, u16 partid,
- 		      struct mpam_config *cfg);
-+u16 mpam_component_cfg_max(struct mpam_component *comp);
-+int mpam_lookup_policy(struct mpam_component *comp, u16 reqpartid,
-+		       struct mpam_policy **policy);
-+int mpam_read_policy_config(struct mpam_policy *policy, struct mpam_component *comp,
-+			    struct mpam_config *cfg);
- struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp);
- int mpam_free_policy(struct mpam_policy *policy);
- int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
- 		     struct mpam_policy *policy);
- int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid);
-+void mpam_policy_disable(void);
- int mpam_change_policy_bindings(u16 reqpartid,
- 				const struct mpam_policy_selection *selection,
- 				unsigned int nr_selections, bool unbind);
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index a2ccd25c6..1e79b03e3 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -1409,136 +1409,166 @@ static int mpam_resctrl_monitor_init(struct mpam_resctrl_mon *mon,
- 	return 0;
- }
+ 	/* Representative of components coupled by PARTID narrowing. */
+ 	struct mpam_component	*partid_scope;
++	/* Valid on the scope representative. Zero if narrowing is unusable. */
++	u32			scope_nr_intpartids;
  
--u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
--			    u32 closid, enum resctrl_conf_type type)
-+static u32 mpam_control_value(struct rdt_resource *r, struct mpam_config *cfg)
-+{
-+	struct mpam_resctrl_res *res = container_of(r, struct mpam_resctrl_res,
-+						    resctrl_res);
-+	struct mpam_props *props = &res->class->props;
-+
-+	switch (r->rid) {
-+	case RDT_RESOURCE_L2:
-+	case RDT_RESOURCE_L3:
-+		if (mpam_has_feature(mpam_feat_cpor_part, cfg))
-+			return cfg->cpbm;
-+		break;
-+	case RDT_RESOURCE_MBA:
-+		if (mpam_has_feature(mpam_feat_mbw_max, props) &&
-+		    mpam_has_feature(mpam_feat_mbw_max, cfg))
-+			return mbw_max_to_percent(cfg->mbw_max, props);
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return resctrl_get_default_ctrl(r);
-+}
-+
-+static int mpam_control_config(struct rdt_resource *r, u32 value,
-+			       struct mpam_config *cfg)
-+{
-+	struct mpam_resctrl_res *res = container_of(r, struct mpam_resctrl_res,
-+						    resctrl_res);
-+	struct mpam_props *props = &res->class->props;
-+
-+	switch (r->rid) {
-+	case RDT_RESOURCE_L2:
-+	case RDT_RESOURCE_L3:
-+		cfg->cpbm = value;
-+		mpam_set_feature(mpam_feat_cpor_part, cfg);
-+		return 0;
-+	case RDT_RESOURCE_MBA:
-+		if (!mpam_has_feature(mpam_feat_mbw_max, props))
-+			return -EINVAL;
-+		cfg->mbw_max = percent_to_mbw_max(value, props);
-+		mpam_set_feature(mpam_feat_mbw_max, cfg);
-+		return 0;
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static int mpam_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
-+			   u32 closid, enum resctrl_conf_type type, u32 *value)
- {
-+	struct mpam_resctrl_dom *dom = container_of(d, struct mpam_resctrl_dom,
-+						    resctrl_ctrl_dom);
-+	struct mpam_component *comp = dom->ctrl_comp;
-+	struct mpam_policy *policy;
-+	struct mpam_config cfg;
- 	u32 partid;
--	struct mpam_config *cfg;
--	struct mpam_props *cprops;
--	struct mpam_resctrl_res *res;
--	struct mpam_resctrl_dom *dom;
--	enum mpam_device_features configured_by;
-+	int ret;
+ 	cpumask_t		affinity;
  
- 	lockdep_assert_cpus_held();
- 
- 	if (!mpam_is_enabled())
--		return resctrl_get_default_ctrl(r);
--
--	res = container_of(r, struct mpam_resctrl_res, resctrl_res);
--	dom = container_of(d, struct mpam_resctrl_dom, resctrl_ctrl_dom);
--	cprops = &res->class->props;
-+		return -EIO;
-+	if (!r->alloc_capable)
-+		return -EOPNOTSUPP;
- 
- 	/*
--	 * When CDP is enabled, but the resource doesn't support it,
--	 * the control is cloned across both partids.
--	 * Pick one at random to read:
-+	 * If the control is duplicated for CDP, either copy represents it.
- 	 */
- 	if (mpam_resctrl_hide_cdp(r->rid))
- 		type = CDP_DATA;
--
- 	partid = resctrl_get_config_index(closid, type);
--	cfg = &dom->ctrl_comp->cfg[partid];
-+	if (partid > mpam_policy_partid_max)
-+		return -EINVAL;
- 
--	switch (r->rid) {
--	case RDT_RESOURCE_L2:
--	case RDT_RESOURCE_L3:
--		configured_by = mpam_feat_cpor_part;
--		break;
--	case RDT_RESOURCE_MBA:
--		if (mpam_has_feature(mpam_feat_mbw_max, cprops)) {
--			configured_by = mpam_feat_mbw_max;
--			break;
--		}
--		fallthrough;
--	default:
--		return resctrl_get_default_ctrl(r);
-+	ret = mpam_lookup_policy(comp, partid, &policy);
-+	if (ret < 0)
-+		return ret;
-+	if (ret) {
-+		ret = mpam_read_policy_config(policy, comp, &cfg);
-+		if (ret)
-+			return ret;
-+	} else {
-+		if (partid > mpam_component_cfg_max(comp))
-+			return -EINVAL;
-+		cfg = comp->cfg[partid];
- 	}
- 
--	if (!r->alloc_capable || partid >= resctrl_arch_get_num_closid(r) ||
--	    !mpam_has_feature(configured_by, cfg))
--		return resctrl_get_default_ctrl(r);
-+	*value = mpam_control_value(r, &cfg);
-+	return 0;
-+}
- 
--	switch (configured_by) {
--	case mpam_feat_cpor_part:
--		return cfg->cpbm;
--	case mpam_feat_mbw_max:
--		return mbw_max_to_percent(cfg->mbw_max, cprops);
--	default:
-+u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
-+			    u32 closid, enum resctrl_conf_type type)
-+{
-+	u32 value;
-+
-+	if (mpam_get_config(r, d, closid, type, &value))
- 		return resctrl_get_default_ctrl(r);
--	}
-+
-+	return value;
- }
- 
- int resctrl_arch_update_one(struct rdt_resource *r, struct rdt_ctrl_domain *d,
- 			    u32 closid, enum resctrl_conf_type t, u32 cfg_val)
- {
--	int err;
--	u32 partid;
-+	struct mpam_resctrl_dom *dom = container_of(d, struct mpam_resctrl_dom,
-+						    resctrl_ctrl_dom);
-+	struct mpam_component *comp = dom->ctrl_comp;
-+	struct mpam_policy *policy;
- 	struct mpam_config cfg;
--	struct mpam_props *cprops;
--	struct mpam_resctrl_res *res;
--	struct mpam_resctrl_dom *dom;
-+	u32 partid;
-+	int ret;
- 
- 	lockdep_assert_cpus_held();
- 	lockdep_assert_irqs_enabled();
- 
--	if (!mpam_is_enabled())
-+	if (!mpam_is_enabled() || !r->alloc_capable)
- 		return -EINVAL;
- 
--	/*
--	 * No need to check the CPU as mpam_apply_config() doesn't care, and
--	 * resctrl_arch_update_domains() relies on this.
--	 */
--	res = container_of(r, struct mpam_resctrl_res, resctrl_res);
--	dom = container_of(d, struct mpam_resctrl_dom, resctrl_ctrl_dom);
--	cprops = &res->class->props;
--
- 	if (mpam_resctrl_hide_cdp(r->rid))
- 		t = CDP_DATA;
- 
- 	partid = resctrl_get_config_index(closid, t);
--	if (!r->alloc_capable || partid >= resctrl_arch_get_num_closid(r)) {
--		pr_debug("Not alloc capable or computed PARTID out of range\n");
-+	if (partid > mpam_policy_partid_max)
- 		return -EINVAL;
--	}
- 
--	/*
--	 * Copy the current config to avoid clearing other resources when the
--	 * same component is exposed multiple times through resctrl.
--	 */
--	cfg = dom->ctrl_comp->cfg[partid];
-+	ret = mpam_lookup_policy(comp, partid, &policy);
-+	if (ret < 0)
-+		return ret;
-+	if (ret) {
-+		if (!policy)
-+			return -EPERM;
-+		cfg = (struct mpam_config) {};
-+		ret = mpam_control_config(r, cfg_val, &cfg);
-+		if (ret)
-+			return ret;
-+		return mpam_configure_policy(policy, comp, &cfg);
-+	}
- 
--	switch (r->rid) {
--	case RDT_RESOURCE_L2:
--	case RDT_RESOURCE_L3:
--		cfg.cpbm = cfg_val;
--		mpam_set_feature(mpam_feat_cpor_part, &cfg);
--		break;
--	case RDT_RESOURCE_MBA:
--		if (mpam_has_feature(mpam_feat_mbw_max, cprops)) {
--			cfg.mbw_max = percent_to_mbw_max(cfg_val, cprops);
--			mpam_set_feature(mpam_feat_mbw_max, &cfg);
--			break;
--		}
--		fallthrough;
--	default:
-+	if (partid > mpam_component_cfg_max(comp))
- 		return -EINVAL;
--	}
-+
-+	cfg = comp->cfg[partid];
-+	ret = mpam_control_config(r, cfg_val, &cfg);
-+	if (ret)
-+		return ret;
- 
- 	/*
--	 * When CDP is enabled, but the resource doesn't support it, we need to
--	 * apply the same configuration to the other partid.
-+	 * When CDP is enabled, but the resource doesn't support it, apply
-+	 * the same configuration to the other PARTID.
- 	 */
- 	if (mpam_resctrl_hide_cdp(r->rid)) {
--		partid = resctrl_get_config_index(closid, CDP_CODE);
--		err = mpam_apply_config(dom->ctrl_comp, partid, &cfg);
--		if (err)
--			return err;
--
--		partid = resctrl_get_config_index(closid, CDP_DATA);
--		return mpam_apply_config(dom->ctrl_comp, partid, &cfg);
-+		ret = mpam_apply_config(comp, resctrl_get_config_index(closid, CDP_CODE),
-+					&cfg);
-+		if (ret)
-+			return ret;
- 	}
- 
--	return mpam_apply_config(dom->ctrl_comp, partid, &cfg);
-+	return mpam_apply_config(comp, partid, &cfg);
- }
- 
- int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
 -- 
 2.39.2 (Apple Git-143)
 
