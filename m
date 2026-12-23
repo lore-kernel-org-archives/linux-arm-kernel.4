@@ -2,82 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06300606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:29:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C67F6606A336
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OkaV4sfZ;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=nniJTigK
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rSqPKzOz;
+	dkim=pass (1024-bit key) header.d=tuxtab.com header.i=@tuxtab.com header.a=rsa-sha256 header.s=2016050301 header.b=PsP9vLjW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Kt64imybIaEUX2CFenFpEZx/KONQADDMmCc25xDle34=; b=OkaV4sfZatzUHK
-	fiuG/3xpEDozvmn0fNX8eF/pS/p24qurN078XCKPZuS/lulInUxfCooWgzaStFLDkHSJ5xAx3OBp0
-	L6MPsSfkBbh9zbJHt8r/vIpBICHxv1RRS4ZYCi3OSFSzFEU9vKgRqkFvn0p7KT51nmYVIRZOgFx46
-	RbqDm2hMjsAvRylBaiSkh2dYAtHpyYoZI9QYT3j8ZEx9YFpYZzrxtSMElGD/L7O6m/wDK65Ib/0P9
-	MSyOPsjogkhbNdBJ+ZPXf/cEf776L7NafJy9ukWYSCp1N5exvymWCRvmopuQQbXfKdXFECSS/4UU6
-	Tush0CIgCnahJtDF2gAQ==;
+	Content-Type:In-Reply-To:From:References:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From
+	:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=; b=rSqPKzOza7Jy1p
+	4qTlphyXve6fVs5hT+dO9anYoxYMk0vozYVeaaAIKu9dZeqZ43Y7AMGDGEX7Uhz6Vs0YCtVZpiQb9
+	1zIGf3qq8KMCI+Ub5koT05Mr9bPSbj1JVdfSMbJiIBZc/jlnpdP+fIiey0HT8MbKLXdQ9L9Caa9fx
+	IJxo+s/E9MOdpLoCC6On1TDY9C3lWf+qWE5nFY3qjPYkrTmqoCvnts/4cKHdfGYERXaYEtwAMXgnB
+	c3ZxLNaVUIlq8YmbzMHGx3QmyCqMD4Ae2YYHAiwGpHpSEGmH8bFfzWSCThTNb6FvV86Yvi1zwsfMw
+	kP3OAQrGDU1ZivwveaOw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ9B-0000000DvYu-0Blj;
-	Wed, 23 Dec 2026 17:29:05 +0000
-Received: from out203-205-221-242.mail.qq.com ([203.205.221.242])
+	id 1xgQDE-0000000Dw1Y-3Ara;
+	Wed, 23 Dec 2026 17:33:16 +0000
+Received: from mx.pscan.uk ([51.195.150.36])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ98-0000000DvWA-1HHf;
-	Wed, 23 Dec 2026 17:29:04 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798046939;
-	bh=Kt64imybIaEUX2CFenFpEZx/KONQADDMmCc25xDle34=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=nniJTigK06a1qrGO0eEQAqtAFFyG7xnQ/KRkLKJ/9B+KmXjJDgG+o9BcTrcVZqrWB
-	 XQdEU8Ha5elJ7NBf8wFwFGkzrzSTdnTTPd9B8yNr5WshoKTa/pNrYSWhw4aqsPtBxT
-	 PSOxT6MDGFZ+N811G/KxIq8nYZiX2wyd01Thb55Y=
-Received: from localhost ([122.4.67.128])
-	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
-	id 6F2198C8; Thu, 24 Dec 2026 01:27:50 +0800
-X-QQ-mid: xmsmtpt1798046870tdabe2kvx
-Message-ID: <tencent_9F78DECAE539EB5ACCEA08433809F6A67305@qq.com>
-X-QQ-XMAILINFO: MllZffuBkEb5cZbx4wIQXu8D1l+P8SsxdD/h+oe1YzOTa+0rD14BvfloGJIWBp
-	 bYIArMhiAECQzMYGkIWkH8hIHIHMlvY2fwJETHIp6Tyui+lbCpLO5QiuUSAz07XI2qOb1qEXuuUb
-	 DFvFRsIuCNUGpgH4c2Ngtd/mDlNL49J2CLYVFqgnM+DVQZwCCwAHkWyzXBkgV76HRSUNBs11rrA1
-	 82YcQwoKU0Ugk7DfrpQuVndBvL6apxzFALGWb2WpGyJAbLceHTROjo98BwXRWJSgp1iI41tH4RKV
-	 6bq/dNMgwsNzbJPHNEagE9nb3pfjAkhqAq5YsIoWeLmbiuCwlp9Xu+A/JXviV/tSTSNJ3eZYNN0Q
-	 SXk/tCWGgreNyPfTK2eoHvTdlJSNH4lePylH/1xpx/98rDyfjoC8EZhulAqpYpCQZTy4FMsnjftg
-	 gTxE4rAFQTU04pncLE4kBrcankVN06Ch2eDJjABQzKyu1CorkBfVmmi09+8co9ic3ZzamWI29ans
-	 vSD4R5ywgUVvVoKXaXmbNPh+TBbA4ZEOsAjgLeUpfmUwTHQ70Gy6SYVSkreOdCiQC3fGzugkvuMG
-	 TGQjdXsDaZXRpylTIMItqfGawIZnhIe3cMtPAf+17/aoTrwFdEwjiC+PePQ9BoYPnsTc85QnL/zs
-	 4kwAlGy5CtvisaJcDzvwLz1tClZMLRX7lHlFgxIGTYKtX1ZkiVZsgjPzG5Xa3zlfIGyT7C5Rf7MN
-	 w3KWoHDkzRw/ynALpmixm1bzjH1dIq1qzttyvPlT02mtLpCXMmrIg0vmcjaL4JOBIDDqiLheAgiv
-	 GcWzyxr7CwdrauVYV7nICica3ruzdgnn12Ry8gZO6/+QDZxHGNAhRlDZXXpfLKAQQiUOHeXuxmP3
-	 BbMFsBsLgU6FCipFYSUchM5/pm8DeCfsrbSyi4vPXnMYUXsGuw0hwKv0lHMyI8oEfbofc2U0ZJsF
-	 r8G3iLVbV/c035QWVCg27pqVciN8/OjQf9+WUNs8/sxg4DVpWvY9Wn2CoxUFxv7oZf5BFL6CyEUf
-	 udO85z9nFwI2u4WYKwb/9BdKAR6Oaj5Gpi4Jb4b4C3/dghkqZrvLVt7L7V2lCqz8umBeL1wib3NS
-	 xT6rer4i5cyqN3jyM=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Andy Yan <andyshrk@163.com>,
-	Ruiqi Liu <Pnut@vip.qq.com>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Subject: [PATCH 3/5] arm64: dts: rockchip: Add speaker amp and HP detect on Cool Pi CM5 GenBook
-Date: Thu, 24 Dec 2026 01:27:45 +0800
-X-OQ-MSGID: <20261223172747.41301-3-Pnut@vip.qq.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223172747.41301-1-Pnut@vip.qq.com>
-References: <20261223172747.41301-1-Pnut@vip.qq.com>
+	id 1xgQDC-0000000Dw15-1YH6;
+	Wed, 23 Dec 2026 17:33:15 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=tuxtab.com;
+	s=2016050301; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:To:Subject:MIME-Version:Date:Message-ID:Cc;
+	bh=bnfF9NGpXLz8/dvV095KTX75h7XPNk+C9sSQnGKmvvc=; b=PsP9vLjWPKeX+djTUC8OS7nKpP
+	zdDpBIepIg5F9BqA/g+Pg9es7uN8J8e27TO5JXuSCSO/oZZTrC+fKW8YoFbchaTH3ttnG1ES/NHUH
+	Stja2CDos37SruHKNXr70eFgyK/1oK15NQBjCt+/PpLnnqoQxpnU0Zl5SiVLN1HPK1KY=;
+Received: from [2a00:23c8:5aa4:901:2011:13a3:8c88:a057]
+	by mx.pscan.uk with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3 (FreeBSD))
+	(envelope-from <dieselnutjob@tuxtab.com>)
+	id 1xgQCz-00000000Dol-3p2Y;
+	Wed, 23 Dec 2026 17:33:01 +0000
+Message-ID: <099a18c3-2fcd-4fa6-b3fe-17defee0e85f@tuxtab.com>
+Date: Wed, 23 Dec 2026 17:32:55 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND 5/7] dt-bindings: iio: accel: Add MEMSIC MXC4005
+ and MXC6655
+To: Jonathan Cameron <jic23@kernel.org>, Andy Shevchenko <andy@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, David Airlie <airlied@gmail.com>,
+ David Lechner <dlechner@baylibre.com>, Heiko Stuebner <heiko@sntech.de>,
+ Jagan Teki <jagan@edgeble.ai>, Jessica Zhang <jesszhan0024@gmail.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>, =?UTF-8?Q?Nuno_S=C3=A1?=
+ <nuno.sa@analog.com>, Rob Herring <robh@kernel.org>,
+ Simona Vetter <simona@ffwll.ch>, Thomas Zimmermann <tzimmermann@suse.de>,
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linux-arm-kernel@lists.infradead.org, linux-iio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org
+References: <5cf7137f-7ff2-4476-b715-8d4ff0e23a99@tuxtab.com>
+ <zLDeZOZ-Q8WcuO_e9__rhg@sntech.de>
+ <80106852-1f82-4b0a-9ca1-11739d759a37@tuxtab.com>
+ <20261223163938.75bda5aa@jic23-hlaptop>
+Content-Language: en-GB
+From: Philip Christian <dieselnutjob@tuxtab.com>
+In-Reply-To: <20261223163938.75bda5aa@jic23-hlaptop>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_092902_685343_7D4B13E2 
-X-CRM114-Status: GOOD (  10.52  )
+X-CRM114-CacheID: sfid-20261223_093314_644718_59FD58FB 
+X-CRM114-Status: GOOD (  27.01  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -89,160 +82,133 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Replace the inherited generic audio-graph-card node ("rk3588-es8316")
-on Cool Pi CM5 GenBook with a dedicated simple-audio-card node named
-"coolpi-genbook" so the laptop can describe its GPIO-controlled stereo
-speaker amplifier (GPIO1_PA6, active-high), 3.5 mm headphone jack
-detection (GPIO1_PB5, active-high with pull-up), and separate internal
-(MIC1) and headset (MIC2) microphone inputs without breaking the
-shared rk3588-es8316 ALSA UCM2 profile used by other RK3588 boards.
+Hi all, looping the lists back in as requested.
 
-VCC-supply is intentionally omitted on speaker-amplifier (falling back
-to a dummy regulator) because no carrier-board schematic is available
-to verify the exact physical power rail feeding the amplifier.
+For v2, Jonathan asked for vdd-supply to be required in the new
+memsic,mxc4005 binding. There are two in-tree users:-
 
-Testing:
-- Static checks: make ARCH=arm64 W=1 CHECK_DTBS=y passes with zero
-  new warnings on rk3588-coolpi-cm5-genbook.dtb and
-  rk3588-coolpi-cm5-evb.dtb (EVB DTB byte-identical to Patch 1).
-- Physical hardware (Cool Pi CM5 GenBook via equivalent DT overlay on
-  Armbian 7.3.10-edge-rockchip64, PipeWire 1.6.2 + WirePlumber,
-  companion coolpi-genbook ALSA UCM2, 2026-12-23):
-  * Sound card probes as card0 simple-card - coolpi-genbook
-    (id=coolpigenbook) exposing all 37 ALSA controls including
-    Speaker Switch and Headphones Jack.
-  * Built-in stereo speakers: clean, pop-free playback; centered
-    stereo phase comparison confirmed Playback Polarity 'Normal' is
-    louder and in-phase vs 'R Invert'; amp gpio-6 transitions
-    out lo -> out hi -> out lo cleanly after 5 s DAPM pmdown_time.
-  * 3.5 mm headphone jack: GPIO_ACTIVE_HIGH polarity confirmed
-    (gpio-13 in lo -> in hi -> in lo; Headphones Jack off -> on ->
-    off); headphone playback clean while speakers stay 100% silent
-    (gpio-6 out lo); a 2.5 s forced Speaker Switch=on probe confirmed
-    no mechanical speaker disconnect in the 3.5 mm jack.
-  * Internal microphone (MIC1 / lin1-rin1): clear 5 s voice capture
-    (-19.6 dBFS RMS, -3.8 dBFS voice peak after initial 200 ms ADC
-    startup transient).
-  * PipeWire auto-switching: unplugged defaults to Speaker + Internal
-    Microphone (lin1-rin1); plug/unplug cleanly switches between
-    Headphones (Speaker Switch=off, gpio-6 out lo) and Speaker.
-- Untested scope:
-  * 4-pole TRRS headset microphone capture on MIC2 (lin2-rin2) was
-    not physically tested (only a 3-pole TRS headphone was available).
-  * 6.18.70-current was tested offline via fdtoverlay only; full
-    rebuilt DTB boot (replacing overlay testing) remains follow-up.
+  - px30-pp1516.dtsi (MXC4005): Heiko has confirmed the supply is
+    vcc_1v8, so v2 will add a patch for that board.
 
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- DTS/DTBO authoring, offline dtbs_check/UCM2 validation, automated
-  non-physical HIL, 2026-12-23 live physical audio verification, and
-  v5 patch packaging: Antigravity CLI (Gemini Neon / gemini-4-neon).
-- OpenAI Codex (gpt-6.3-astra): completed prior v2 UCM isolation
-  review and non-physical HIL audit; final v5 cross-vendor audit is
-  scheduled prior to upstream submission.
+  - rk3566-higole-f8r.dts (MXC6655, new in this series): I have no
+    schematics, and the vendor device tree gives no supply for the
+    sensor, so I can't say for certain which rail feeds VDD.
 
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
----
- arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts | 54 ++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+What I can show is that the sensor's I2C bus runs at 1.8 V:-
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-index 66e641d..dfb53b3 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-@@ -16,6 +16,8 @@
- 	model = "CoolPi CM5 GenBook";
- 	compatible = "coolpi,pi-cm5-genbook", "coolpi,pi-cm5", "rockchip,rk3588";
- 
-+	/delete-node/ analog-sound;
-+
- 	backlight: backlight {
- 		compatible = "pwm-backlight";
- 		enable-gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
-@@ -38,6 +40,40 @@
- 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
- 	};
- 
-+	es8316-sound {
-+		compatible = "simple-audio-card";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hp_det>;
-+		simple-audio-card,name = "coolpi-genbook";
-+		simple-audio-card,aux-devs = <&speaker_amp>;
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,hp-det-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		simple-audio-card,mclk-fs = <256>;
-+		simple-audio-card,pin-switches = "Speaker";
-+		simple-audio-card,widgets =
-+			"Microphone", "Mic Jack",
-+			"Microphone", "Internal Mic",
-+			"Headphone", "Headphones",
-+			"Speaker", "Speaker";
-+		simple-audio-card,routing =
-+			"MIC1", "Internal Mic",
-+			"MIC2", "Mic Jack",
-+			"Headphones", "HPOL",
-+			"Headphones", "HPOR",
-+			"Speaker Amplifier INL", "HPOL",
-+			"Speaker Amplifier INR", "HPOR",
-+			"Speaker", "Speaker Amplifier OUTL",
-+			"Speaker", "Speaker Amplifier OUTR";
-+
-+		simple-audio-card,cpu {
-+			sound-dai = <&i2s0_8ch>;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&es8316>;
-+		};
-+	};
-+
- 	gpio-keys {
- 		compatible = "gpio-keys";
- 		pinctrl-names = "default";
-@@ -164,6 +200,14 @@
- 		pinctrl-0 = <&usb_host_pwren>;
- 		vin-supply = <&vcc5v0_usb>;
- 	};
-+
-+	speaker_amp: speaker-amplifier {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&spk_amp_en>;
-+		sound-name-prefix = "Speaker Amplifier";
-+	};
- };
- 
- &edp1 {
-@@ -298,6 +342,16 @@
- };
- 
- &pinctrl {
-+	es8316 {
-+		hp_det: hp-det {
-+			rockchip,pins = <1 RK_PB5 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+
-+		spk_amp_en: spk-amp-en {
-+			rockchip,pins = <1 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
- 	hdmi {
- 		hdmi0_tx_on_h: hdmi0-tx-on-h {
- 			rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
+  1. the vendor device tree puts I2C5 on GPIO3_B3/B4 (i2c5m0-xfer);
+  2. the RK3566 datasheet puts those pins in the VCCIO5 domain;
+  3. the vendor device tree and boot log give VCCIO5 as vcc_1v8.
 
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
--- 
-2.47.0
+The MXC6655 datasheet allows a VDD of 1.62-3.6 V and requires the
+I2C level to be no higher than VDD. That fits either 1.8 V or 3.3 V
+for VDD. Both candidate rails are always-on.
+
+For the Higole F8R, I can see three options:-
+
+  a) vdd-supply = <&vcc_1v8>, with a comment that this is inferred from
+     the bus voltage, not taken from schematics;
+  b) Jonathan's suggestion: a regulator-fixed node, with a comment that
+     the real rail is not 100% certain;
+  c) keep vdd-supply optional in the binding.
+
+Which would folks prefer? I lean towards (a), because it points at a
+real rail on the board rather than a node that describes no hardware.
+I'm happy to do whichever maintainers think is right.
+
+To address some other comments about the series that I hadn't signed 
+with my full name, I'm happy to do that for V2 so that problem will also 
+go away.
+
+Thanks,
+Philip
+
+On 23/12/2026 16:39, Jonathan Cameron wrote:
+> On Tue, 22 Dec 2026 18:32:19 +0000
+> Philip Christian <dieselnutjob@tuxtab.com> wrote:
+> 
+>> Hi Jonathan,
+>>
+>> So now I have a slightly different problem.
+>>
+>> As Heiko has replied back about px30-pp1516.dtsi, I could now set
+>> vdd-supply to be required in mxc4005, and then set vdd-supply =
+>> <&vcc_1v8> in px30-pp1516.dtsi and px30-pp1516 will then be fine.
+>>
+>> Concerning the Higole F8R I have no certain way to know whether the
+>> accelerometer is supplied 1.8 or 3.3V because the original vendor DTB
+>> doesn't specify it. The chip data sheet says Min 1.62V, typical 1.8V and
+>> max 3.6V, but it also says that the I2C bus must not be a higher voltage
+>> than the chip supply.
+>>
+>> I can only infer that it runs from 1.8V in the F8R as well because:-
+>> 1. the vendor DTB says that it uses pins GPIO3_B3/B4 for I²C5 (i2c5m0-xfer)
+>> 2. According to the RK3566 datasheet those pins belong to VCCIO5.
+>> 3. The vendor DTB and boot log says that VCCIO5 runs at 1.8 V (vcc_1v8).
+>>
+>> It's the best that I can do without schematics which I don't have.
+>>
+>> Are you happy for me to also put vdd-supply = <&vcc_1v8> in the Higole
+>> F8R dtsi and document how I inferred that?
+> If it's always on, maybe add a fixed power supply to the dt with a note
+> saying we don't know what it is.
+> 
+> In general keep this discussion on list rather that private.
+> That provides all the context to anyone else reviewing the driver.
+> 
+> In this particular case we would want the devicetree maintainers viewpoint
+> on how we should resolve this.
+> 
+> Thanks,
+> 
+> Jonathan
+> 
+>>
+>> thanks, Philip
+>>
+>> On 22/12/2026 14:00, Heiko Stübner wrote:
+>>> Hi Philip,
+>>>
+>>> Am Dienstag, 22. Dezember 2026, 12:43:21 Mitteleuropäische Normalzeit schrieb Philip Christian:
+>>>> Hello Heiko,
+>>>>
+>>>> Apologies if this arrives twice. I have had some mail problems (my
+>>>> server shares a subnet with someone else's that got listed by
+>>>> Spamhaus), so I'm not sure my earlier message reached you.
+>>>>
+>>>> I'm also new to submitting kernel patches, so please bear with me if
+>>>> I get the process wrong.
+>>>>
+>>>> My series moves memsic,mxc4005 and memsic,mxc6655 out of
+>>>> trivial-devices.yaml into a dedicated binding
+>>>> (Documentation/devicetree/bindings/iio/accel/memsic,mxc4005.yaml), and
+>>>> for v2 Jonathan has asked for vdd-supply to be required.
+>>>>
+>>>> arch/arm64/boot/dts/rockchip/px30-pp1516.dtsi is the only other in-tree
+>>>> user (accel@15), and it has no supply property. Do you happen to know
+>>>> which regulator feeds the MXC4005 VDD pin on that board?
+>>>>
+>>>> If you can confirm the rail, I'd be happy to include a patch adding
+>>>> vdd-supply to px30-pp1516.dtsi, so that the new binding can require it
+>>>> without a dtbs_check regression.
+>>>
+>>> vcc_1v8 is the correct supply  for the MXC4005 on pp1516.
+>>> And thanks in advance for including that :-)
+>>>
+>>>
+>>> Heiko
+>>>
+>>>
+>>>    
+>>
+> 
 
 
