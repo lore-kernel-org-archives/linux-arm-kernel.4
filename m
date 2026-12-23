@@ -2,66 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97EB606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:11:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F956606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 13:17:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4oI7RtcL;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGBuwoVt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FfNOZzwB;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aF/eYQr/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:
+	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ViySeN8pk6G+BSMYR2lT3t295/00ItD2+HRSaA064Fk=; b=4oI7RtcL4hXfNK+RjoK4MWqBZj
-	m9rVGS0YAYS3zzfbPuKg+nJccdvKxJK68WylJZ6CR6A7mgeVvO7Us6M2DADXX42hybNxawtkRi/IX
-	O15FCPZ9f8XIB3nxklSVUKsm6YyKKhbYN0S8N9q6mwyryJa+AVAv5bIrG6MfwdAf2OdjFuu5aefZw
-	gtC/k3skaJOCaPzisMxgWb5/d+V/aHW/ez3WP2EYEIuAqfqtg8mKNLinqABaxuK9XXCWUD9E9j4nO
-	qFhPH1Aa+doQwBlsT7Aex2ko6TILbw7ur6nWQLO05GaD8kvrOjdjQQRbFtKBJAfauGK7wq31wOkoy
-	+pcsl0sw==;
+	bh=CMm5QrWUmpnIcOfAMF5+Je8NUW9G/qTWkBasf7IXBy0=; b=FfNOZzwBl3vngrC0e27QKq2vrk
+	BuWFmJtZp2ji1dWYadHab0RIe5vwiedF9cHl5ZFwW00dFVYjCaNHaPMII6cC/OfFuMF1G/ofcFRkZ
+	faZw6M/U/GAtoL9h6Fu1AVryfVQO3Hg9HydR0BHJHdNcAuHH62GDzclek/7jDVqn6FegwXIqhjsZY
+	s1DEwno7HlDOIzxtapges07hzHPBlmTIb3nAo6Pq4uPdg4Wd9PuM2HwnmLpOTKyjM2tLI8FOc/Wrh
+	m8Xb1YpvBxgRvIJr9xQqP9ugozJoLubQMk5teBisRwgc6T3Pnwo4MaFQCXK5d2ZYogSDqnxK+wOFs
+	8MayEj+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM7X-0000000DRXz-3bWU;
-	Wed, 23 Dec 2026 13:11:07 +0000
+	id 1xgME3-0000000DSC8-2gOq;
+	Wed, 23 Dec 2026 13:17:51 +0000
 Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM7V-0000000DRXk-2ywh;
-	Wed, 23 Dec 2026 13:11:06 +0000
+	id 1xgME1-0000000DSBq-0jWX
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 23 Dec 2026 13:17:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5B8F61CD6;
-	Wed, 23 Dec 2026 13:11:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 561421F000D9;
-	Wed, 23 Dec 2026 13:10:59 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6725160115;
+	Wed, 23 Dec 2026 13:17:47 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19EF31F000D9;
+	Wed, 23 Dec 2026 13:17:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798031464;
-	bh=ViySeN8pk6G+BSMYR2lT3t295/00ItD2+HRSaA064Fk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XGBuwoVteRYHlBu8XmKr3bbadqvZ5Q1zTL1t7EPPwa30NNvDHQYmPzZsepN2ucZMU
-	 78pA7Syv6dLhIBi0TlvCswOlM1i0m89q6MaR29PsVe2QZ2MVEg0qiLoNCIalo9yIyQ
-	 GxzGmQFXFv9DWixHxA2urt+URoFLOlMqy1X+AfRd27DVlvKMURVPr5W7nS4TVg7ZOw
-	 +k7Z4iUT1svZhTKFMqVtCMVt3+7pJp2hizwQmMx4iyay/GYOZJ1zb8a57VCeInOulL
-	 PHEYXFFCmzx97QSCobp1uPDXXK25mul5y/VUroAKCz6+W/Y78/+Ar10bewWarjKmmE
-	 tbO64O/pCAQww==
-Date: Wed, 23 Dec 2026 18:40:55 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Hank Liou <hank.liou@mediatek.com>
-Cc: Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Chunfeng Yun <chunfeng.yun@mediatek.com>, 
-	Chun-Kuang Hu <chunkuang.hu@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Markus Schneider-Pargmann <msp@baylibre.com>, 
-	CK Hu <ck.hu@mediatek.com>, linux-phy@lists.infradead.org, 
-	linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] phy: phy-mtk-dp: Suppress sysfs bind/unbind
-Message-ID: <ayvINtKHfSm1n5IM@debian>
-References: <20261127-phy-mtk-dp-suppress-bind-v1-1-eb64c6e39240@mediatek.com>
+	s=k20260515; t=1798031867;
+	bh=CMm5QrWUmpnIcOfAMF5+Je8NUW9G/qTWkBasf7IXBy0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=aF/eYQr/kw4T55tuezamUMGQ67fwt/ym7qs4XNodj9BaAwexMXarwAJEtahGaKAZ7
+	 4tNLmbUAtSfOkiAoR3nqZ24xFufDQHKA5mXAwuVKAn50bDCDTPPmn2rJVPvtur17Q0
+	 qwknYVYUs2zH1KgM/5nwRlloLs9DL79cp9Sl5f6KeOa4GuCw8Yq9X3GEZFhwXGizHZ
+	 8X8MQxXIGBZ2nLmOpH6fVG+z/8/0dTP35j1xiNyoSbX95lSjy5EHy7/djtJYN7dP9p
+	 u8OyMJ6Qqay7HCYvSgwei6QxqFHnlRsJfXy098qyrpS4J9Dtu7OgNTaDX2Cu5BkjL/
+	 Wbp6YRFPYuKOg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xgMDx-0000000EvUr-0qIS;
+	Wed, 23 Dec 2026 13:17:45 +0000
+Date: Wed, 23 Dec 2026 13:19:40 +0000
+Message-ID: <87v74km8wj.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Justin He <Justin.He@arm.com>
+Cc: Oliver Upton <oupton@kernel.org>,
+	nd <nd@arm.com>,
+	Wei Lin Chang
+	<WeiLin.Chang@arm.com>,
+	Fuad Tabba <fuad.tabba@linux.dev>,
+	Joey Gouly
+	<Joey.Gouly@arm.com>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Suzuki Poulose
+	<Suzuki.Poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas
+	<Catalin.Marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"kvmarm@lists.linux.dev" <kvmarm@lists.linux.dev>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>,
+	"linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>,
+	"stable@vger.kernel.org"
+	<stable@vger.kernel.org>
+Subject: Re: [PATCH] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
+In-Reply-To: <AS2PR08MB9786D7A973D63EA42A800153F727A@AS2PR08MB9786.eurprd08.prod.outlook.com>
+References: <20261223102653.63935-1-justin.he@arm.com>
+	<861p7844le.wl-maz@kernel.org>
+	<AS2PR08MB9786D7A973D63EA42A800153F727A@AS2PR08MB9786.eurprd08.prod.outlook.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261127-phy-mtk-dp-suppress-bind-v1-1-eb64c6e39240@mediatek.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: Justin.He@arm.com, oupton@kernel.org, nd@arm.com, WeiLin.Chang@arm.com, fuad.tabba@linux.dev, Joey.Gouly@arm.com, seiden@linux.ibm.com, Suzuki.Poulose@arm.com, yuzenghui@huawei.com, Catalin.Marinas@arm.com, will@kernel.org, kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,39 +103,78 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Nov 27, 2026 at 02:12:56PM +0800, Hank Liou wrote:
-> mtk_dp_register_phy() registers the "mediatek-dp-phy" platform device
-> as a child of mtk_dp and caches the struct phy returned by
-> devm_phy_get() in mtk_dp->phy. The PHY driver still exposes the sysfs
-> unbind attribute, so root can unbind the child while mediatek-drm-dp
-> stays bound. devres then frees the struct phy, and the next
-> phy_configure(), phy_reset() or phy_init() call from mtk_dp uses freed
-> memory.
-> 
-> This was observed on a MT8188 Chromebook running a ChromeOS 6.1 kernel:
-> after unbinding the PHY device from sysfs, plugging in a DP monitor
-> panics in phy_reset() from the HPD IRQ thread.
-> 
-> The legacy PHY device is only created and destroyed by its parent, so
-> set suppress_bind_attrs to drop the bind/unbind attributes and let the
-> PHY go away only together with mtk_dp.
->
+On Wed, 23 Dec 2026 12:58:58 +0000,
+Justin He <Justin.He@arm.com> wrote:
+>=20
+> > > diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > > index 82bfc4d4f122..2e1fdbbad83a 100644
+> > > --- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > > +++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
+> > > @@ -150,7 +150,7 @@ static void vgic_compute_mi_state(struct kvm_vcpu
+> > *vcpu, struct mi_state *mi_sta
+> > >
+> > >  		if (lr_triggers_eoi(lr))
+> > >  			eisr |=3D BIT(i);
+> > > -		if (!(lr & ICH_LR_STATE))
+> > > +		else if (!(lr & ICH_LR_STATE))
+> >=20
+> > This doesn't seem enough. IHI0069H.c 12.5.6 clearly says:
+> >=20
+> > <quote>
+> > 	For any List register <n>, the corresponding status bit is set
+> > 	to 1 if ICH_LR<n>_EL2.State is =E2=80=9800=E2=80=99 and either
+> > 	ICH_LR<n>_EL2.HW is 1 or ICH_LR<n>_EL2.EOI (bit [41]) is 0.
+> >=20
+> > 	Otherwise the status bit takes the value 0.
+> > </quote>
+> >=20
+> > Here, you'd flag as "empty" an LR that has both HW and EOI set to 0,
+> > which contradicts the spec. Yes, this is a bit odd, but that's what it
+> > says. Effectively, an invalid LR is not empty, but an empty LR has an
+> > invalid state.
+> >=20
+>=20
+> I think {State=3D00, HW=3D0, EOI=3D0} does satisfy "HW is 1 or EOI is 0",=
+ so
+> its ELRSR bit is 1. The only invalid case excluded from ELRSR is
+> {State=3D00, HW=3D0, EOI=3D1}, which is the EISR case. Am I understanding
+> well?
 
-Sigh! Someone needs to fix the mtk_dp to use OF based PHY lookup.
- 
-> Fixes: f70ac097a2cf ("drm/mediatek: Add MT8195 Embedded DisplayPort driver")
-> Signed-off-by: Hank Liou <hank.liou@mediatek.com>
+Here's the pseudocode:
 
-Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+<quote>
+	var rval : bits(32) =3D Zeros{32};
 
-- Mani
+	for i =3D 0 to NumListRegs() - 1 do
+	    if (ICH_LR_EL2(i).State =3D=3D IntState_Invalid &&
+		(ICH_LR_EL2(i).HW =3D=3D '1' || ICH_LR_EL2(i).EOI =3D=3D '0')) then
+		    rval[i] =3D '1';
+</quote>
 
--- 
-மணிவண்ணன் சதாசிவம்
+So yes, I now think you are correct (I should have started with the
+pseudocode...). But please write it as such so that we don't have to
+worry about it anymore.
+
+> > +static bool lr_is_empty(u64 lr)
+> > +{
+> > +	return !(lr & ICH_LR_STATE) && ((lr | ICH_LR_HW) || !(lr &
+> > ICH_LR_EOI));
+> > +}
+>=20
+> should `lr | ICH_LR_HW` be `lr & ICH_LR_HW`?
+
+Duh. Yes.
+
+Thanks,
+
+	M.
+
+--=20
+Jazz isn't dead. It just smells funny.
 
