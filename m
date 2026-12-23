@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20614606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:33:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8DB606A693
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:33:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bkJgCB6E;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PEescwPw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UtjdmJxk;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LfQGlLRC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6mUbhdXUH24FXL5Kf2QcQP9FEIvhHubimM3z5IhjEM4=; b=bkJgCB6E4AZQ+HrxNR7vNzy3lW
-	JSCUOXL40d1pZ7YWo8quWPRLfM1swpaLsFhDsy6o8HnVdOcYyQpCJbO7441ESOM3jr+gTWR3067SY
-	SgWy54l9n75tgIxSLZ2IHdqXiqMijtRMEkIEandzMojqsh+LIQ3LP9Xoqt0neE+19Uv8I5G5afVoP
-	n8ny+ndSxru/kfRhOUHZ91mulEaoFPaXKQYKVwKkwgUtKI60xFztZboJE0ksMjrcITZN9Qe5RtW/M
-	zg62SbMrA5rp7wM5RX1qKgl+uVwvwpLIlhfeLgQf9oaodFt1WnK2gh4yD2K4WPhQ1XZUTXcprKfre
-	eVWHo12g==;
+	bh=hqOHv/P0FHiCZAJQztdCjU2cgx0iyj+79swf4PrNejk=; b=UtjdmJxk/wEE/NNlMcUxJS01rP
+	RilbosMPgOPN7IgWWp9EK1ukwV8MFKTjB4G0GfDwONVQ6rAg1ZsKMDkDtP3a491oV04qTU7pSBrok
+	RgXB9mOrngruxs+BodAMDrXzac/5N4Mq4iwO2f/GDNLfDYzMRt7JcWDX6O43wL27+LDLVwSt7hgTY
+	bmH9zZdxbq5dgszvpUctAQrY47DGSDaxYEdfaZro7wx+LDxibjtXZ6Oho8xa3MjS46I6nnpSGXgfA
+	38Qrh2S7gHqqgo16C+SXnWkGA4pFpVVuLgkbGFQWVaQgpxpICRsxT+nXunxgLEtHqnARlvSycpyig
+	IzNvWIjw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD6l-0000000C6fd-1elR;
-	Wed, 23 Dec 2026 03:33:43 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+	id 1xgD6l-0000000C6gC-3k5G;
+	Wed, 23 Dec 2026 03:33:46 +0000
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD49-0000000C55Y-0Zx6
+	id 1xgD4E-0000000C5Ec-2KSB
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:31:03 +0000
+	Wed, 23 Dec 2026 03:31:13 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=6mUbhdXUH24FXL5Kf2QcQP9FEIvhHubimM3z5IhjEM4=;
-	b=PEescwPwRT3R4VvFUQmGcThzFhKFo0owURLwLuzuVQc4sEX8H2ri5w86kklkLeqVFxMebL1va
-	9v3SKpfrn6fQL1CZGJ5/r6AxQysGiyYNVKhm9czEOu2HU2PM4PxpO7YwIeUY2w62OXF+rXXtOfH
-	iniHxqjG4LMLe3+WKWh7RFc=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvHXy4vS4z1K99M;
-	Wed, 23 Dec 2026 11:29:22 +0800 (CST)
+	bh=hqOHv/P0FHiCZAJQztdCjU2cgx0iyj+79swf4PrNejk=;
+	b=LfQGlLRCIod3Igi8mqTkFO5zafbHpBpAKI/1mliZYmekjBenVcrXyimPG8FoRyE4QQKYe26z/
+	AOzxR2GkIPLnxuLta2KgqimEcPuHx/1RajZ0Rg9HdRaLcWxC1z1n3wJoHiedWVmLZPhbRrDoh5C
+	sEf8QcIe+5rkV1UHCWHXK3o=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY1401qzKmZQ;
+	Wed, 23 Dec 2026 11:29:25 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 2F33D40586;
-	Wed, 23 Dec 2026 11:30:59 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 763A440561;
+	Wed, 23 Dec 2026 11:31:03 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:30:56 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:31:01 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -57,9 +57,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 25/86] KVM: arm64: pvm: Virtualize guest DAIF accesses
-Date: Wed, 23 Dec 2026 11:28:33 +0800
-Message-ID: <20261223032939.2588-26-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 27/86] KVM: arm64: pvm: Emulate SCTLR_EL1
+Date: Wed, 23 Dec 2026 11:28:35 +0800
+Message-ID: <20261223032939.2588-28-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193102_145755_59E3C193 
-X-CRM114-Status: GOOD (  17.54  )
+X-CRM114-CacheID: sfid-20261222_193107_626969_E7AFEC24 
+X-CRM114-Status: GOOD (  12.09  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,188 +91,71 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Masking IRQs in the guest must leave the host free to preempt the
-vCPU. PVM traps DAIF accesses in both guest modes by clearing
-SCTLR_EL1.UMA in hardware.
+From: Xiaodong Xie <xiexiaodong16@huawei.com>
 
-If the guest's UMA is clear, a DAIF access from guest EL0 traps
-with EC=0x18 for both register and immediate forms (DDI0487M.c
-C5.2.3 and J1.2.3.370). Reflect the SYS64 exception to guest EL1 at
-the trapping PC.
+The shadow walker expects little-endian descriptors and both guest
+modes run little-endian. SCTLR_EL1.A must stay clear as its alignment
+checks would also apply to the host exit path (DDI0487M.c D24.2.174).
 
-Otherwise, emulate MRS and MSR DAIF, DAIFSet and DAIFClr in hyp using
-the virtual PSTATE. Advance the PC before checking for interrupts.
+Clear EE, E0E and A on guest writes and treat the controls for BTI,
+MTE, LS64, MOPS, SPECRES and FPMR as RES0. Reject a userspace restore
+with any of these bits set, as PVM cannot honour that state.
 
-If a write unmasks a pending SError or a potentially deliverable IRQ,
-return to the host before the next guest instruction. For IRQs, hyp
-only checks whether the VGIC active and pending list is empty. An
-active or masked IRQ can cause an extra exit.
-
+Signed-off-by: Xiaodong Xie <xiexiaodong16@huawei.com>
+Co-developed-by: Kunkun Jiang <jiangkunkun@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/include/asm/kvm_emulate.h    | 34 +++++++++++++++
- arch/arm64/include/asm/sysreg.h         |  3 ++
- arch/arm64/kvm/hyp/include/hyp/switch.h | 56 +++++++++++++++++++++++++
- arch/arm64/kvm/sys_regs.c               |  6 +++
- 4 files changed, 99 insertions(+)
+ arch/arm64/kvm/sys_regs.c | 32 +++++++++++++++++++++++++++++++-
+ 1 file changed, 31 insertions(+), 1 deletion(-)
 
-diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
-index 549b035b9c78..0db168a0fef9 100644
---- a/arch/arm64/include/asm/kvm_emulate.h
-+++ b/arch/arm64/include/asm/kvm_emulate.h
-@@ -171,6 +171,20 @@ static __always_inline __u32 *vcpu_fpcr(struct kvm_vcpu *vcpu)
- 	return &vcpu->arch.ctxt.fp_regs.fpcr;
+diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
+index a2467bc59760..d69d7491f579 100644
+--- a/arch/arm64/kvm/sys_regs.c
++++ b/arch/arm64/kvm/sys_regs.c
+@@ -635,6 +635,35 @@ static void get_access_mask(const struct sys_reg_desc *r, u64 *mask, u64 *shift)
+ 	}
  }
  
-+/*
-+ * Whether the guest may have an interrupt to take, for the hypervisor, which
-+ * does not query the vGIC itself.  Every pending and enabled interrupt is
-+ * queued on the AP list, so an empty list rules one out.  The list may also
-+ * hold interrupts the guest cannot take yet, such as active or masked ones;
-+ * these only cost an exit to the host, which makes the exact decision.  As in
-+ * kvm_vgic_flush_hwstate(), the check is lockless: an interrupt queued after
-+ * it kicks the vCPU out of the guest.
-+ */
-+static __always_inline bool pvm_vcpu_irq_queued(const struct kvm_vcpu *vcpu)
++/* PVM requires little-endian guests with A clear and hides these features. */
++#define PVM_SCTLR_UNSUPPORTED	(SCTLR_ELx_A | SCTLR_ELx_EE | SCTLR_EL1_E0E | \
++				 SCTLR_EL1_BT0 | SCTLR_EL1_BT1 | \
++				 SCTLR_EL1_ATA | SCTLR_EL1_ATA0 | \
++				 SCTLR_EL1_TCF_MASK | SCTLR_EL1_TCF0_MASK | \
++				 SCTLR_EL1_EnALS | SCTLR_EL1_EnASR | \
++				 SCTLR_EL1_EnAS0 | SCTLR_EL1_MSCEn | \
++				 SCTLR_EL1_EnRCTX | SCTLR_EL1_EnFPM)
++
++static bool pvm_access_sctlr(struct kvm_vcpu *vcpu,
++			     struct sys_reg_params *p,
++			     const struct sys_reg_desc *r)
 +{
-+	return !list_empty(&vcpu->arch.vgic_cpu.ap_list_head);
++	if (p->is_write)
++		p->regval &= ~PVM_SCTLR_UNSUPPORTED;
++
++	return access_rw(vcpu, p, r);
++}
++
++static int set_sctlr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
++		     u64 val)
++{
++	if (is_pvm_mode() && (val & PVM_SCTLR_UNSUPPORTED))
++		return -EINVAL;
++
++	__vcpu_assign_sys_reg(vcpu, r->reg, val);
++	return 0;
 +}
 +
  /*
-  * The physical ERET always targets EL0t. Check the virtual return mode
-  * before projecting it onto EL0t. EL1t is valid but unsupported by PVM.
-@@ -232,6 +246,12 @@ static __always_inline unsigned long pvm_to_phys_pstate(unsigned long virt)
- 	return (pvm_sanitize_pstate(virt) & ~PVM_PSTATE_VIRT_MASK) | PSR_MODE_EL0t;
- }
+  * Generic accessor for VM registers. Only called as long as HCR_EL2_TVM
+  * is set. If the guest enables the MMU, we stop trapping the VM
+@@ -3582,7 +3611,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
+ 	ID_UNALLOCATED(7,6),
+ 	ID_UNALLOCATED(7,7),
  
-+static __always_inline unsigned long pvm_set_daif(unsigned long pstate,
-+						  unsigned long daif)
-+{
-+	return (pstate & ~DAIF_MASK) | (daif & DAIF_MASK);
-+}
-+
- static __always_inline u64 kvm_read_guest_pstate(struct kvm_vcpu *vcpu)
- {
- 	u64 pstate = read_sysreg_el2(SYS_SPSR);
-@@ -454,6 +474,20 @@ static __always_inline bool pvm_vcpu_in_user_ctxt(const struct kvm_vcpu *vcpu)
- 	return is_pvm_mode() && !vcpu_mode_priv(vcpu);
- }
- 
-+static __always_inline bool pvm_vcpu_traps_daif(const struct kvm_vcpu *vcpu)
-+{
-+	return pvm_vcpu_in_user_ctxt(vcpu) &&
-+	       !(ctxt_sys_reg(&vcpu->arch.ctxt, SCTLR_EL1) & SCTLR_EL1_UMA);
-+}
-+
-+static inline bool pvm_sysreg_is_daif(u32 sysreg)
-+{
-+	u32 imm = sys_reg_CRm(sysreg);
-+
-+	return sysreg == SYS_DAIF || sysreg == SYS_DAIFSET(imm) ||
-+	       sysreg == SYS_DAIFCLR(imm);
-+}
-+
- /* Resolve the guest's FP/SIMD permission for its current virtual EL. */
- static __always_inline bool pvm_vcpu_fp_enabled(const struct kvm_vcpu *vcpu)
- {
-diff --git a/arch/arm64/include/asm/sysreg.h b/arch/arm64/include/asm/sysreg.h
-index 143b65e176b9..a3d3dad33f5a 100644
---- a/arch/arm64/include/asm/sysreg.h
-+++ b/arch/arm64/include/asm/sysreg.h
-@@ -182,6 +182,9 @@
- 
- #define SYS_SPSel_EL0			sys_reg(0, 0, 4, 0, 5)
- #define SYS_SPSel_EL1			sys_reg(0, 0, 4, 1, 5)
-+#define SYS_DAIFSET(imm)		sys_reg(0, 3, 4, (imm), 6)
-+#define SYS_DAIFCLR(imm)		sys_reg(0, 3, 4, (imm), 7)
-+#define SYS_DAIF			sys_reg(3, 3, 4, 2, 1)
- #define SYS_SP_EL0			sys_reg(3, 0, 4, 1, 0)
- #define SYS_SPSel			sys_reg(3, 0, 4, 2, 0)
- #define SYS_CurrentEL			sys_reg(3, 0, 4, 2, 2)
-diff --git a/arch/arm64/kvm/hyp/include/hyp/switch.h b/arch/arm64/kvm/hyp/include/hyp/switch.h
-index 95056f9bb3d7..2790b87e6e39 100644
---- a/arch/arm64/kvm/hyp/include/hyp/switch.h
-+++ b/arch/arm64/kvm/hyp/include/hyp/switch.h
-@@ -812,8 +812,64 @@ static bool handle_ampere1_tcr(struct kvm_vcpu *vcpu)
- 	return true;
- }
- 
-+/*
-+ * With SCTLR_EL1.UMA clear, DAIF accesses at physical EL0 trap to EL1.
-+ * DAIFSet and DAIFClr encode their immediate in CRm. Update the virtual
-+ * masks before __kvm_skip_instr() so it preserves them while clearing
-+ * DAIF in the physical return state.
-+ */
-+static bool kvm_hyp_handle_daif(struct kvm_vcpu *vcpu, u64 *exit_code)
-+{
-+	u64 esr = kvm_vcpu_get_esr(vcpu);
-+	u32 sysreg = esr_sys64_to_sysreg(esr);
-+	u32 imm = sys_reg_CRm(sysreg);
-+	u64 old = *vcpu_cpsr(vcpu);
-+	u64 daif;
-+
-+	/* Let the host reflect traps caused by the guest's SCTLR_EL1.UMA. */
-+	if (pvm_vcpu_traps_daif(vcpu))
-+		return false;
-+
-+	if (sysreg == SYS_DAIF) {
-+		int rt = kvm_vcpu_sys_get_rt(vcpu);
-+
-+		if (esr & ESR_ELx_SYS64_ISS_DIR_READ) {
-+			vcpu_set_reg(vcpu, rt, old & DAIF_MASK);
-+			__kvm_skip_instr(vcpu);
-+			return true;
-+		}
-+		daif = vcpu_get_reg(vcpu, rt);
-+	} else if (sysreg == SYS_DAIFSET(imm)) {
-+		daif = old | FIELD_PREP(DAIF_MASK, imm);
-+	} else if (sysreg == SYS_DAIFCLR(imm)) {
-+		daif = old & ~FIELD_PREP(DAIF_MASK, imm);
-+	} else {
-+		return false;
-+	}
-+
-+	*vcpu_cpsr(vcpu) = pvm_set_daif(old, daif);
-+	__kvm_skip_instr(vcpu);
-+
-+	if (((old & PSR_I_BIT) && !(daif & PSR_I_BIT) &&
-+	     pvm_vcpu_irq_queued(vcpu)) ||
-+	    ((old & PSR_A_BIT) && !(daif & PSR_A_BIT) &&
-+	     (*vcpu_hcr(vcpu) & HCR_EL2_VSE))) {
-+		/*
-+		 * The write has retired. Return to the host to deliver the
-+		 * newly unmasked exception before the next instruction.
-+		 */
-+		*exit_code = ARM_EXCEPTION_IRQ;
-+		return false;
-+	}
-+
-+	return true;
-+}
-+
- static inline bool kvm_hyp_handle_sysreg(struct kvm_vcpu *vcpu, u64 *exit_code)
- {
-+	if (is_pvm_mode() && kvm_hyp_handle_daif(vcpu, exit_code))
-+		return true;
-+
- 	if (cpus_have_final_cap(ARM64_WORKAROUND_CAVIUM_TX2_219_TVM) &&
- 	    handle_tx2_tvm(vcpu))
- 		return true;
-diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index 5b64f3cc0874..aaa8ba000056 100644
---- a/arch/arm64/kvm/sys_regs.c
-+++ b/arch/arm64/kvm/sys_regs.c
-@@ -5538,6 +5538,12 @@ int kvm_handle_sys_reg(struct kvm_vcpu *vcpu)
- 
- 	trace_kvm_handle_sys_reg(esr);
- 
-+	if (pvm_vcpu_traps_daif(vcpu) &&
-+	    pvm_sysreg_is_daif(esr_sys64_to_sysreg(esr))) {
-+		kvm_inject_sync(vcpu, esr);
-+		return 1;
-+	}
-+
- 	if (triage_sysreg_trap(vcpu, &sr_idx))
- 		return 1;
- 
+-	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078 },
++	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078,
++	  .set_user = set_sctlr, .pvm_access = pvm_access_sctlr },
+ 	{ SYS_DESC(SYS_ACTLR_EL1), access_actlr, reset_actlr, ACTLR_EL1 },
+ 	{ SYS_DESC(SYS_CPACR_EL1), NULL, reset_val, CPACR_EL1, 0 },
+ 	{ SYS_DESC(SYS_SCTLR2_EL1), access_vm_reg, reset_val, SCTLR2_EL1, 0,
 
