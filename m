@@ -2,41 +2,41 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F703606A33C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63EC4606A333
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 07:45:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2BQ7FIkQ;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=oD9JCOoT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=p38b7NgW;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=CQ35Itdn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=SU2w2Jgbq9TQzZthqTi4kBTHCeh1isOC58ugFkM+wkE=; b=2BQ7FIkQ+Tys8+
-	mlkU1g/VlC2KE4uEmy2ZXMxnm2vpx+ImMau/q6WsKN+VEZuRX0+LQEhbOmTc6ZhKw/f+IZsdipjJd
-	LFyLCk3Jw+OXWdd9q4U8Vsrl7YwY7YfNixFaWqxypjFLkp56EN9PQlm43faiuQQZb0snA1zgOAoki
-	Gn9lj61oGKLv3KtOGnXq+fPUxyTvCbDh0A36K9t9965dgrJ4UTZXNfZFnDHemH3lC52DpbMnE8ni4
-	or3pzc+nXKBHUWZQGu7SKi50X3wpC0xqq3rPHyJBfwjM4FPImhPEQGOkitLpozpIBheTK04tidltA
-	BrTVnzQdED9cKvH93jgw==;
+	List-Owner; bh=Fusmm4ZBwc53bEgVozgLi8jt0VxswxTuDomLYl2ZkDc=; b=p38b7NgWqFakms
+	hLa7wUI4ATKPlE4FREZK/Ou1cqPPb8NginsPwffiEvqLWksl3tspCdWAX8E4DUiBT2oa6uXL97Stw
+	eLOA4idQEuJIidL4pCrDCuWZYKp3189R8uCh4F2T0CswByipVAZl23sPn7ELCmfgn+1Tvjvx7YF7e
+	qTTicCGkNa80fwH5k0BkS2l80PE0yiVBNRVlVKNJ2tAHz5LHaneew2Q3R5yI0iyANEoTAVrTo9/MM
+	s6DFMrR6GU06q0zUxPr0V6UZBqEVka5BJ7a67hnEhSJ7HIdZ7fG2oSPICwq6huoEQtp8kzFvJ0tOP
+	4gQ0ZPpwDDgiKgT+iKcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgH1v-0000000Cj0y-18hX;
+	id 1xgH1v-0000000Cj1L-2h9J;
 	Wed, 23 Dec 2026 07:44:59 +0000
-Received: from out30-99.freemail.mail.aliyun.com ([115.124.30.99])
+Received: from out30-132.freemail.mail.aliyun.com ([115.124.30.132])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgH14-0000000Cimr-1Nam
+	id 1xgH13-0000000Cimn-2VAw
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 07:44:28 +0000
+	Wed, 23 Dec 2026 07:44:29 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798011844; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=SU2w2Jgbq9TQzZthqTi4kBTHCeh1isOC58ugFkM+wkE=;
-	b=oD9JCOoTZdJ7TfODdChKKSzOLFSn16wnSpbqCkcuXlRShxoXX88d4koFTGFdY+f2MtBVykjUBRrml2gjGrx2leXqhpTxrOKUhWYdN/6HBIb87hORRAt3nm/VOo2mWVwR8nwbodjVkZ3ua3VkrW8t78sr7i3h+uxtnmanihp6smU=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0mq_1798011841;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0mq_1798011841 cluster:ay36)
+	t=1798011842; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Fusmm4ZBwc53bEgVozgLi8jt0VxswxTuDomLYl2ZkDc=;
+	b=CQ35ItdnX84kkemGkOQ+lHeIaqTQcfYjthALVxWkKSCdz2F65ghZ/HC1CRjbdcJbTo7XwhfhSfzKTtVtW/MFfGWV5AMDUphqQ8SL6E37aAY5DL7+jL2oVqVOTj1opVqyzILF3w/bsi5zBGp9YMvvUi9WHUQjrjtBqT95mN/eUiQ=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R191e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=37;SR=0;TI=SMTPD_---0XIEc0lt_1798011839;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIEc0lt_1798011839 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 23 Dec 2026 15:44:02 +0800
+          Wed, 23 Dec 2026 15:44:00 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: linux-pci@vger.kernel.org
 Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
@@ -75,9 +75,9 @@ Cc: Sourabh Jain <sourabhjain@linux.ibm.com>,
 	linux-s390@vger.kernel.org,
 	kvm@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v3 6/9] PCI: Serialize public bridge resets with rescan/remove
-Date: Wed, 23 Dec 2026 15:43:32 +0800
-Message-ID: <20261223074336.1022834-7-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v3 5/9] powerpc/EEH: Propagate rescan lock state through PE resets
+Date: Wed, 23 Dec 2026 15:43:31 +0800
+Message-ID: <20261223074336.1022834-6-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
 References: <20261223074336.1022834-1-jiangtianfeng@linux.alibaba.com>
@@ -85,8 +85,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_234409_607390_C1947F79 
-X-CRM114-Status: GOOD (  11.09  )
+X-CRM114-CacheID: sfid-20261222_234409_602613_8C880D24 
+X-CRM114-Status: GOOD (  20.14  )
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,67 +107,265 @@ X-Spam-Status: No, score=-27.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A bridge's subordinate pointer and bus slots are protected by the
-rescan/remove topology lock. Require that lock in pci_reset_bridge()
-and acquire it in the public error-reset and try-reset wrappers.
+EEH normal-event recovery already holds pci_rescan_remove_lock, while
+manual recovery and VFIO reset paths enter the same platform callback
+without it. Pass the lock context explicitly through the internal full
+reset helpers and eeh_ops.reset.
 
-Host-common and PowerNV normal-event paths use the locked entry point
-added earlier, while AER and sysfs retain the public wrappers.
+PowerNV uses the no-lock bus lookup and locked PCI error reset only when
+the caller already owns the lock. Existing public EEH entry points keep
+the original locking behavior, and pseries remains unchanged apart from
+the callback signature.
 
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
- drivers/pci/pci.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ arch/powerpc/include/asm/eeh.h               |  2 +-
+ arch/powerpc/include/asm/ppc-pci.h           |  1 +
+ arch/powerpc/kernel/eeh.c                    | 46 +++++++++++++++-----
+ arch/powerpc/kernel/eeh_driver.c             |  2 +-
+ arch/powerpc/platforms/powernv/eeh-powernv.c | 13 ++++--
+ arch/powerpc/platforms/pseries/eeh_pseries.c |  3 +-
+ 6 files changed, 49 insertions(+), 18 deletions(-)
 
-diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
-index ce385c9b0478..a1119444239d 100644
---- a/drivers/pci/pci.c
-+++ b/drivers/pci/pci.c
-@@ -5905,6 +5905,8 @@ static int pci_try_reset_bus(struct pci_bus *bus)
-  * This function will first try to reset the slots on this bus if the method is
-  * available. If slot reset is not available, this will fall back to a
-  * secondary bus reset.
-+ *
-+ * Context: The caller must hold pci_rescan_remove_lock.
-  */
- static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- {
-@@ -5914,6 +5916,7 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
- 	unsigned int nr_slots = 0, i;
- 	int ret = 0;
+diff --git a/arch/powerpc/include/asm/eeh.h b/arch/powerpc/include/asm/eeh.h
+index b7ebb4ac2c71..33ded0705bc7 100644
+--- a/arch/powerpc/include/asm/eeh.h
++++ b/arch/powerpc/include/asm/eeh.h
+@@ -217,7 +217,7 @@ struct eeh_ops {
+ 	struct eeh_dev *(*probe)(struct pci_dev *pdev);
+ 	int (*set_option)(struct eeh_pe *pe, int option);
+ 	int (*get_state)(struct eeh_pe *pe, int *delay);
+-	int (*reset)(struct eeh_pe *pe, int option);
++	int (*reset)(struct eeh_pe *pe, int option, bool rescan_locked);
+ 	int (*get_log)(struct eeh_pe *pe, int severity, char *drv_log, unsigned long len);
+ 	int (*configure_bridge)(struct eeh_pe *pe);
+ 	int (*err_inject)(struct eeh_pe *pe, int type, int func,
+diff --git a/arch/powerpc/include/asm/ppc-pci.h b/arch/powerpc/include/asm/ppc-pci.h
+index a8b7e8682f5b..38f6262d2976 100644
+--- a/arch/powerpc/include/asm/ppc-pci.h
++++ b/arch/powerpc/include/asm/ppc-pci.h
+@@ -56,6 +56,7 @@ struct eeh_dev *eeh_addr_cache_get_dev(unsigned long addr);
+ void eeh_slot_error_detail(struct eeh_pe *pe, int severity);
+ int eeh_pci_enable(struct eeh_pe *pe, int function);
+ int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed);
++int eeh_pe_reset_full_locked(struct eeh_pe *pe, bool include_passed);
+ void eeh_save_bars(struct eeh_dev *edev);
+ void eeh_pe_state_mark(struct eeh_pe *pe, int state);
+ void eeh_pe_mark_isolated(struct eeh_pe *pe);
+diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
+index 2d7898ef6b8c..679f07016653 100644
+--- a/arch/powerpc/kernel/eeh.c
++++ b/arch/powerpc/kernel/eeh.c
+@@ -745,7 +745,7 @@ int pcibios_set_pcie_reset_state(struct pci_dev *dev, enum pcie_reset_state stat
  
-+	lockdep_assert_held(&pci_rescan_remove_lock);
- 	bus = pci_bus_get(bridge->subordinate);
- 	if (!bus)
- 		return -ENOTTY;
-@@ -5983,7 +5986,12 @@ static int pci_reset_bridge(struct pci_dev *bridge, bool restore)
-  */
- int pci_bus_error_reset(struct pci_dev *bridge)
- {
--	return pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
-+	int rc;
-+
-+	pci_lock_rescan_remove();
-+	rc = pci_reset_bridge(bridge, PCI_RESET_NO_RESTORE);
-+	pci_unlock_rescan_remove();
-+	return rc;
+ 	switch (state) {
+ 	case pcie_deassert_reset:
+-		eeh_ops->reset(pe, EEH_RESET_DEACTIVATE);
++		eeh_ops->reset(pe, EEH_RESET_DEACTIVATE, false);
+ 		eeh_unfreeze_pe(pe);
+ 		if (!(pe->type & EEH_PE_VF))
+ 			eeh_pe_state_clear(pe, EEH_PE_CFG_BLOCKED, true);
+@@ -759,7 +759,7 @@ int pcibios_set_pcie_reset_state(struct pci_dev *dev, enum pcie_reset_state stat
+ 		eeh_pe_dev_traverse(pe, eeh_disable_and_save_dev_state, dev);
+ 		if (!(pe->type & EEH_PE_VF))
+ 			eeh_pe_state_mark(pe, EEH_PE_CFG_BLOCKED);
+-		eeh_ops->reset(pe, EEH_RESET_HOT);
++		eeh_ops->reset(pe, EEH_RESET_HOT, false);
+ 		break;
+ 	case pcie_warm_reset:
+ 		eeh_pe_mark_isolated(pe);
+@@ -768,7 +768,7 @@ int pcibios_set_pcie_reset_state(struct pci_dev *dev, enum pcie_reset_state stat
+ 		eeh_pe_dev_traverse(pe, eeh_disable_and_save_dev_state, dev);
+ 		if (!(pe->type & EEH_PE_VF))
+ 			eeh_pe_state_mark(pe, EEH_PE_CFG_BLOCKED);
+-		eeh_ops->reset(pe, EEH_RESET_FUNDAMENTAL);
++		eeh_ops->reset(pe, EEH_RESET_FUNDAMENTAL, false);
+ 		break;
+ 	default:
+ 		eeh_pe_state_clear(pe, EEH_PE_ISOLATED | EEH_PE_CFG_BLOCKED, true);
+@@ -816,10 +816,14 @@ static void eeh_pe_refreeze_passed(struct eeh_pe *root)
+ 	}
  }
- EXPORT_SYMBOL_GPL(pci_bus_error_reset);
  
-@@ -5995,7 +6003,12 @@ int pci_bus_error_reset_locked(struct pci_dev *bridge)
- EXPORT_SYMBOL_GPL(pci_bus_error_reset_locked);
- int pci_try_reset_bridge(struct pci_dev *bridge)
- {
--	return pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	int rc;
++static int __eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed,
++			  bool rescan_locked);
 +
-+	pci_lock_rescan_remove();
-+	rc = pci_reset_bridge(bridge, PCI_RESET_RESTORE);
-+	pci_unlock_rescan_remove();
-+	return rc;
+ /**
+- * eeh_pe_reset_full - Complete a full reset process on the indicated PE
++ * __eeh_pe_reset_full - Complete a full reset process on the indicated PE
+  * @pe: EEH PE
+  * @include_passed: include passed-through devices?
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * This function executes a full reset procedure on a PE, including setting
+  * the appropriate flags, performing a fundamental or hot reset, and then
+@@ -829,7 +833,8 @@ static void eeh_pe_refreeze_passed(struct eeh_pe *root)
+  *
+  * This function will attempt to reset a PE three times before failing.
+  */
+-int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
++static int __eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed,
++			       bool rescan_locked)
+ {
+ 	int reset_state = (EEH_PE_RESET | EEH_PE_CFG_BLOCKED);
+ 	int type = EEH_RESET_HOT;
+@@ -851,10 +856,10 @@ int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
+ 
+ 	/* Make three attempts at resetting the bus */
+ 	for (i = 0; i < 3; i++) {
+-		ret = eeh_pe_reset(pe, type, include_passed);
++		ret = __eeh_pe_reset(pe, type, include_passed, rescan_locked);
+ 		if (!ret)
+-			ret = eeh_pe_reset(pe, EEH_RESET_DEACTIVATE,
+-					   include_passed);
++			ret = __eeh_pe_reset(pe, EEH_RESET_DEACTIVATE,
++					     include_passed, rescan_locked);
+ 		if (ret) {
+ 			ret = -EIO;
+ 			pr_warn("EEH: Failure %d resetting PHB#%x-PE#%x (attempt %d)\n\n",
+@@ -890,6 +895,16 @@ int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
+ 	return ret;
  }
+ 
++int eeh_pe_reset_full(struct eeh_pe *pe, bool include_passed)
++{
++	return __eeh_pe_reset_full(pe, include_passed, false);
++}
++
++int eeh_pe_reset_full_locked(struct eeh_pe *pe, bool include_passed)
++{
++	return __eeh_pe_reset_full(pe, include_passed, true);
++}
++
+ /**
+  * eeh_save_bars - Save device bars
+  * @edev: PCI device associated EEH device
+@@ -1438,16 +1453,18 @@ static int eeh_pe_reenable_devices(struct eeh_pe *pe, bool include_passed)
+ 
  
  /**
+- * eeh_pe_reset - Issue PE reset according to specified type
++ * __eeh_pe_reset - Issue PE reset according to specified type
+  * @pe: EEH PE
+  * @option: reset type
+  * @include_passed: include passed-through devices?
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * The routine is called to reset the specified PE with the
+  * indicated type, either fundamental reset or hot reset.
+  * PE reset is the most important part for error recovery.
+  */
+-int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
++static int __eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed,
++			  bool rescan_locked)
+ {
+ 	int ret = 0;
+ 
+@@ -1460,7 +1477,7 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
+ 
+ 	switch (option) {
+ 	case EEH_RESET_DEACTIVATE:
+-		ret = eeh_ops->reset(pe, option);
++		ret = eeh_ops->reset(pe, option, rescan_locked);
+ 		eeh_pe_state_clear(pe, EEH_PE_CFG_BLOCKED, include_passed);
+ 		if (ret)
+ 			break;
+@@ -1477,7 +1494,7 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
+ 		eeh_ops->set_option(pe, EEH_OPT_FREEZE_PE);
+ 
+ 		eeh_pe_state_mark(pe, EEH_PE_CFG_BLOCKED);
+-		ret = eeh_ops->reset(pe, option);
++		ret = eeh_ops->reset(pe, option, rescan_locked);
+ 		break;
+ 	default:
+ 		pr_debug("%s: Unsupported option %d\n",
+@@ -1487,6 +1504,11 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
+ 
+ 	return ret;
+ }
++
++int eeh_pe_reset(struct eeh_pe *pe, int option, bool include_passed)
++{
++	return __eeh_pe_reset(pe, option, include_passed, false);
++}
+ EXPORT_SYMBOL_GPL(eeh_pe_reset);
+ 
+ /**
+diff --git a/arch/powerpc/kernel/eeh_driver.c b/arch/powerpc/kernel/eeh_driver.c
+index 0e183214f1ab..354e6c654651 100644
+--- a/arch/powerpc/kernel/eeh_driver.c
++++ b/arch/powerpc/kernel/eeh_driver.c
+@@ -665,7 +665,7 @@ static int eeh_reset_device(struct eeh_pe *pe, struct pci_bus *bus,
+ 	 * config accesses. So we prefer to block them. However, controlled
+ 	 * PCI config accesses initiated from EEH itself are allowed.
+ 	 */
+-	rc = eeh_pe_reset_full(pe, false);
++	rc = eeh_pe_reset_full_locked(pe, false);
+ 	if (rc)
+ 		return rc;
+ 
+diff --git a/arch/powerpc/platforms/powernv/eeh-powernv.c b/arch/powerpc/platforms/powernv/eeh-powernv.c
+index db3370d1673c..4f71dc097e6e 100644
+--- a/arch/powerpc/platforms/powernv/eeh-powernv.c
++++ b/arch/powerpc/platforms/powernv/eeh-powernv.c
+@@ -1022,6 +1022,7 @@ static int pnv_eeh_reset_vf_pe(struct eeh_pe *pe, int option)
+  * pnv_eeh_reset - Reset the specified PE
+  * @pe: EEH PE
+  * @option: reset option
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * Do reset on the indicated PE. For PCI bus sensitive PE,
+  * we need to reset the parent p2p bridge. The PHB has to
+@@ -1030,7 +1031,7 @@ static int pnv_eeh_reset_vf_pe(struct eeh_pe *pe, int option)
+  * through FLR. For now, we don't have OPAL APIs to do HARD
+  * reset yet, so all reset would be SOFT (HOT) reset.
+  */
+-static int pnv_eeh_reset(struct eeh_pe *pe, int option)
++static int pnv_eeh_reset(struct eeh_pe *pe, int option, bool rescan_locked)
+ {
+ 	struct pci_controller *hose = pe->phb;
+ 	struct pnv_phb *phb;
+@@ -1078,7 +1079,10 @@ static int pnv_eeh_reset(struct eeh_pe *pe, int option)
+ 	if (pe->type & EEH_PE_VF)
+ 		return pnv_eeh_reset_vf_pe(pe, option);
+ 
+-	bus = eeh_pe_bus_get(pe);
++	if (rescan_locked)
++		bus = eeh_pe_bus_get_nolock(pe);
++	else
++		bus = eeh_pe_bus_get(pe);
+ 	if (!bus) {
+ 		pr_err("%s: Cannot find PCI bus for PHB#%x-PE#%x\n",
+ 			__func__, pe->phb->global_number, pe->addr);
+@@ -1108,7 +1112,10 @@ static int pnv_eeh_reset(struct eeh_pe *pe, int option)
+ 		if (option == EEH_RESET_DEACTIVATE)
+ 			return 0;
+ 
+-		rc = pci_bus_error_reset(bus->self);
++		if (rescan_locked)
++			rc = pci_bus_error_reset_locked(bus->self);
++		else
++			rc = pci_bus_error_reset(bus->self);
+ 		if (!rc)
+ 			return 0;
+ 	}
+diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c b/arch/powerpc/platforms/pseries/eeh_pseries.c
+index b12ef382fec7..19267ccb51a5 100644
+--- a/arch/powerpc/platforms/pseries/eeh_pseries.c
++++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
+@@ -616,10 +616,11 @@ static int pseries_eeh_get_state(struct eeh_pe *pe, int *delay)
+  * pseries_eeh_reset - Reset the specified PE
+  * @pe: EEH PE
+  * @option: reset option
++ * @rescan_locked: caller holds pci_rescan_remove_lock
+  *
+  * Reset the specified PE
+  */
+-static int pseries_eeh_reset(struct eeh_pe *pe, int option)
++static int pseries_eeh_reset(struct eeh_pe *pe, int option, bool rescan_locked)
+ {
+ 	return pseries_eeh_phb_reset(pe->phb, pe->addr, option);
+ }
 -- 
 2.47.3
 
