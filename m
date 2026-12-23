@@ -2,118 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C76F606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:50:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEF17606A685
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:59:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ojx7GucY;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=CJtyMkW9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L+ku20Xo;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=Mu/rNUHh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=zT1qlorJs4X0thEF19/9ftoqfFyETER3OeA8z+oyD34=; b=ojx7GucYtYcgoH
-	ziTUyq7vErp1vn8d69O3/JNLmnIUnvos2rrZmX5g5YTpfPcO3QKYgokJyi+2oyIhKWROLxRa+L/Sl
-	Mr/src+wL9CAR3wYewM9VPOn5UWSQF4OVpKBKMGa/CmTEZWcTnwE4FxbXqDBeDnS56q6/26sidWRl
-	cwJ5AH+Jw0Q+av6ebDpch/i0D9H34pWiWLmOXkUwpbmnUuWsHSyULR/Tjf+7nxSfNie3/M1a+iFAe
-	39SoxbQXv++WeOxcx0/Jw6/JE0i3QYfu4BopbfeFvcunutD5oGdj0Oh+gRg9cK3glu328ECzHQg7u
-	KvY86A+OHt/1Elv4vY0A==;
+	List-Owner; bh=ZJOI7zdtPX1EKLZWTWP0T7K3un3wEHrUDqdHqjR+JQg=; b=L+ku20XoARumIt
+	hOChQX6e7Y64QiFEZ7ZyCOPbmRyGNXOhEKV68agOOR0cvY0qM4/U4hVZ17ZjSP2ZFunSImReAbQxI
+	EzELTuI97dsY8Zp+MIf6ewpYBiN4aQ+XOz6k/lVVcIr0UKe2UOyPgbxnkZRQESuiKe0QLXB4lEOrV
+	luObNEQ0rXV0JCF969uhnakmRSe8GimZPLaT8B/bmgr+Efpk705ZE0s52EpGHq26vbPEjWzCntSZ+
+	3BACXZj/NpoOVlsQgHZa3eTxMAUnnsoxzSmqw/iIg3lPmaePfPn8kygK5H5dKDSId+XrIYR2ftepi
+	7NuAg9guxBwe3YtKXouA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDN6-0000000CIhQ-21wg;
-	Wed, 23 Dec 2026 03:50:36 +0000
-Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
+	id 1xgDV6-0000000CJy7-2c2Z;
+	Wed, 23 Dec 2026 03:58:52 +0000
+Received: from mail-m128183.netease.com ([103.209.128.183])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDML-0000000CIJI-0CRb
-	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:50:01 +0000
-Received: by mail-qt1-x82d.google.com with SMTP id d75a77b69052e-55eba406428so15733741cf.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:49:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997788; x=1798602588; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zT1qlorJs4X0thEF19/9ftoqfFyETER3OeA8z+oyD34=;
-        b=CJtyMkW9o7kPXqkc9eWDELkL9B8tx/6y9F8ORMxTLVk+vOHj1xY32NdTogsruOXNAD
-         H1lzJa+NLsiUc2BETaAxqNAiPUE33s3aPtdEnKxM0u8EH+NaMtsvHU/aGlh+MTsuTDqb
-         E+HjnEkLQFsW1pZsNUjSuQwtYrJb2kCtiIXoycHX/XxN7S7i48Dg75a3Ss9gdPtDFQzB
-         NrQ6tHCI48TIppg5YQs8b8tiWvrgNHlndJgnRKQdg4W8t8u7fd05w2x+V+0USjByyreA
-         3dMhfiSEnHEpyYBAlKMlGou7I8lRQstbfKUEbxT2dBSl70rycYo/9vEa0t5scXJPfioV
-         Ajxw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997788; x=1798602588;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zT1qlorJs4X0thEF19/9ftoqfFyETER3OeA8z+oyD34=;
-        b=D4toHJUJwdloC7IvtBag1zI8HM7nRb5BOoWkcukx4AljllHQZD2mT7PGbC/1LMZjly
-         c+9XkjpL6q0PM2SR5FKMJoFYzaCpLNhqKgpJHX8K7yzDGW5KyJK2R0cp41dTw5r4kUl/
-         02y1iNMLcCXgTLlB+vanBynrmKUuNvMYWV/5Ab6c/jpxg29WOdjpjeWuMrtNy3/vcoZv
-         wR9QOjPmcNySg0rj+rZz/fQ//MdyNPLAQ75HBBoxvhv51pay8yzFjDDsDX31VihLTFBV
-         nniYiqeUiDwSvq3xyLFPG5nbAsKsEYxsddjoe3NGrLxmRlr8p15rAcfB/i+DbDco7pZf
-         XMzA==
-X-Forwarded-Encrypted: i=1; AL+hErG8QTWIpcqOdj0wnEFoi8aUAtG9KI0GKjNzU/81xKAACxgB1wwkk71TTTEhVqY4sC93SzVAtPCWpTUdh4j3zIxQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uE6SEEjw7T2LpFBCTh1kLHbBCg2rWfg+iiSTZQVeOnjqv3D9r5H
-	CzD72J31ZYUtOHzOXFHPoMMe0vEtq9cqYgTmBaJZFkJAlfiLd50POUg7KWNRjOXlFewfx55C77d
-	7CixD/e0=
-X-Gm-Gg: AZFdTZdRwhOh40LpkQeem64GxPsSCpb0itjrId1tUzdSUQpSa2a+Lsl9bKE8Jb10l6N
-	Gsr3C+LBhzuSZGOEWYm+lOAMoEJ+gAlVWY68KMfNanECJ3oVkqPGA+RkxrzXQAYS/jBO9+i4Gjb
-	Z9PLCwDWCIroW/NKZHlxYUjpTlZ0YHnH20Mh7mqyTfq+zip7iE0Gf9J9+UhnxPpmiDHYGcXVniC
-	XV4/ORiI/4c5twFKAvGiDweg80e7ceYw3l+c1zynNEbdzqZwbOWP2Xu3HLC5sJ6JwW/H7p3z/Pj
-	Z6ErEhojbbzQqnX7owNV3QLScf2tgqc4SCoCaFHobV9npIGcIegNqe9TQVaZCd4zC5nwHZyCoO1
-	BLRho7+WIEEaw4EAZ3S2R1q9PCqFhpMdOaqvU9+TB78rTMwhoTXNXOyPCiQKD/9H5xhR8H93IQB
-	9j78+byEGkvFOrCfmjefSfpNnWo/cCnlZy6eZ6XfcDMC2aqFfmJEe6qDRQS6iTiLJEqZ+4FW72G
-	NsewBbEkxGJxem3l16JP9Mwe3YIl5gujbAq1Z1MOP9x/WfWpuE3csmW9AFslvpjJIjHGr9b9CBF
-	IirWVmaK3tl+gk94ZOH8YmoD9RLqlcyGeHqazl9EqY7bJzCtufLcX/lfOVdUO0szrW7ESdWrRTG
-	Lvtb0Kr04ROYJ
-X-Received: by 2002:a05:6a00:1816:b0:8e0:632:bfe with SMTP id d2e1a72fcca58-8f274b9f829mr3706290b3a.8.1797997290075;
-        Tue, 22 Dec 2026 19:41:30 -0800 (PST)
-Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.41.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:41:29 -0800 (PST)
-From: Yunhui Cui <cuiyunhui@bytedance.com>
-To: tony.luck@intel.com,
-	reinette.chatre@intel.com,
-	ben.horgan@arm.com,
-	james.morse@arm.com
-Cc: Dave.Martin@arm.com,
-	babu.moger@amd.com,
-	fustini@kernel.org,
-	tglx@kernel.org,
-	mingo@redhat.com,
-	bp@alien8.de,
-	dave.hansen@linux.intel.com,
-	hpa@zytor.com,
-	fenghuay@nvidia.com,
-	shuah@kernel.org,
-	skhan@linuxfoundation.org,
-	corbet@lwn.net,
-	rdunlap@infradead.org,
-	brendan.higgins@linux.dev,
-	david@davidgow.net,
-	raemoar63@gmail.com,
-	x86@kernel.org,
-	linux-kernel@vger.kernel.org,
+	id 1xgDV2-0000000CJwG-3UC5;
+	Wed, 23 Dec 2026 03:58:51 +0000
+Received: from zyb-HP-ProDesk-680-G2-MT.. (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71ecdf1da;
+	Wed, 23 Dec 2026 11:58:43 +0800 (GMT+08:00)
+From: Damon Ding <damon.ding@rock-chips.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	William Breathitt Gray <wbg@kernel.org>,
+	Lee Jones <lee@kernel.org>
+Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Amin Gattout <amin.gattout@gmail.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Michael Riesch <michael.riesch@collabora.com>,
+	Alexey Charkov <alchark@flipper.net>,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Shawn Lin <shawn.lin@rock-chips.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-rockchip@lists.infradead.org,
+	linux-pwm@vger.kernel.org,
+	linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-riscv@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	kunit-dev@googlegroups.com,
-	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 12/25] arm_mpam: Add a per-scope allocator for policy entries
-Date: Wed, 23 Dec 2026 11:39:07 +0800
-Message-Id: <20261223033920.69380-13-cuiyunhui@bytedance.com>
-X-Mailer: git-send-email 2.39.2 (Apple Git-143)
-In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
-References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
+	linux-kernel@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Damon Ding <damon.ding@rock-chips.com>
+Subject: [PATCH v11 2/6] mfd: rockchip-pwm-v4: Add Rockchip PWMv4 core driver
+Date: Wed, 23 Dec 2026 11:58:28 +0800
+Message-Id: <20261223035832.3903082-3-damon.ding@rock-chips.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223035832.3903082-1-damon.ding@rock-chips.com>
+References: <20261223035832.3903082-1-damon.ding@rock-chips.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a10d258e03a8kunmfc93c332313413
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZGB9IVkodSkpJHkNOQkMaS1YVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQk1VSktLVUpCWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=Mu/rNUHhDlZ6XEBtCkE7cXxCAZfLGODWehtuUSfNsjTq4Wf6XIfU35+qowpiujAWj8VVfLN0S3IzbKkh6d5q3s+DOSZtpbWR7UtTo9sV9bMUFKaxAuAu+q4eZ+hZQK882oaX73s5lsecoXggy93olHsUUXE/rMgNwyhGOf+yMI4=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=ZJOI7zdtPX1EKLZWTWP0T7K3un3wEHrUDqdHqjR+JQg=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_194950_129300_DE63BEB7 
-X-CRM114-Status: GOOD (  16.68  )
+X-CRM114-CacheID: sfid-20261222_195849_313042_1971E3F9 
+X-CRM114-Status: GOOD (  32.71  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,173 +96,448 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Several request PARTIDs can share one allocation. Allocate entries
-within each policy scope independently of the request IDs so they can be
-shared and later reused.
+The PWMv4 hardware exposes several functions (PWM generation, capture,
+...) that share the same register range, clocks and interrupt, while
+their drivers live in different subsystems. Add a core driver owning
+these shared resources, which registers the function device selected
+by the "rockchip,pwm-mode" property of the channel node.
 
-Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
+The working clock source is selected statically from the
+"rockchip,clk-src" property.
+
+Co-developed-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
+Signed-off-by: Damon Ding <damon.ding@rock-chips.com>
+
 ---
- drivers/resctrl/mpam_devices.c  | 72 +++++++++++++++++++++++++++++++++
- drivers/resctrl/mpam_internal.h | 13 ++++++
- 2 files changed, 85 insertions(+)
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index ffa4e542f..651a65c34 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -543,6 +543,12 @@ mpam_class_find(u8 level_idx, enum mpam_class_types type)
- 	return mpam_class_alloc(level_idx, type);
- }
+Changes in v10:
+- Only get and prepare the APB clock and the selected working clock,
+  and drop the unused clock pointers from the shared header. (Sashiko)
+
+Changes in v9:
+- Wrap .pm with pm_sleep_ptr(), so the empty struct dev_pm_ops no
+  longer stays in .rodata when CONFIG_PM_SLEEP is disabled. (Sashiko)
+- Drop the rockchip_pwm_v4_is_enabled() helper from the shared header,
+  as each function driver decides differently whether its channel is
+  enabled.
+
+Changes in v8:
+- Select MFD_CORE, as the probe registers the function device through
+  the MFD cell helpers. (Sashiko)
+- Save the clock source selector written at probe and restore it on
+  resume. (Sashiko)
+- Drop the redundant dev_err_probe() after platform_get_irq(), which
+  already reports the error. (Sashiko)
+
+Changes in v7:
+- Bind to the "rockchip,pwm-mode" property of the channel node instead
+  of populating function child devices, following the single-node
+  binding rework; modes without a driver yet are rejected with
+  -EOPNOTSUPP.
+- Select REGMAP_MMIO, as the core uses the regmap MMIO API. (Sashiko)
+- Require both enable bits in rockchip_pwm_v4_is_enabled(). (Sashiko)
+- Program the clock source through the regmap instead of registering a
+  regmap-unaware clock mux over the controller registers, and use the
+  selected clock directly. (Sashiko)
+- Drop the rockchip_pwm_v4_from_dev() helper; the function drivers use
+  dev_get_drvdata() directly. (Sashiko)
+
+Changes in v6:
+- Replace the runtime MFD cell based feature arbitration with a static
+  device-tree selection: the core owns the shared resources and
+  populates real function child devices.
+- Select the working clock source statically from "rockchip,clk-src"
+  property instead of allowing it to be switched at runtime.
+- Provide a regmap to the function drivers and drop readl()/writel()
+  wrappers.
+- Register the clock mux with devm_clk_hw_register_mux_parent_hws() and
+  obtain the consumer clock with devm_clk_hw_get_clk(), removing the
+  manual unregister path.
+- Use dev_err_probe() on the clock mux prepare failure, drop the
+  redundant ioremap error message, and acquire the clocks in a loop.
+- Rename the instance data to "ddata" and name the header and Kconfig
+  symbol after PWMv4 (rockchip-pwm-v4.h, MFD_ROCKCHIP_PWM_V4).
+- Condense the shared register header to short Rockchip-style
+  definitions.
+- Refuse to probe if more than one function child is enabled, since the
+  hardware mode is shared between functions.
+- Enable the bus clock around the clock mux registration, since the
+  common clock core reads the current parent from the controller's
+  CLK_CTRL register while registering the mux.
+---
+ MAINTAINERS                         |   2 +
+ drivers/mfd/Kconfig                 |  17 +++
+ drivers/mfd/Makefile                |   1 +
+ drivers/mfd/rockchip-pwm-v4.c       | 176 ++++++++++++++++++++++++++++
+ include/linux/mfd/rockchip-pwm-v4.h | 120 +++++++++++++++++++
+ 5 files changed, 316 insertions(+)
+ create mode 100644 drivers/mfd/rockchip-pwm-v4.c
+ create mode 100644 include/linux/mfd/rockchip-pwm-v4.h
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 6de17b066071..1038fc4d4261 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -24419,7 +24419,9 @@ L:	linux-iio@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/pwm/pwm-rockchip.yaml
+ F:	Documentation/devicetree/bindings/pwm/rockchip,rk3576-pwm.yaml
++F:	drivers/mfd/rockchip-pwm-v4.c
+ F:	drivers/pwm/pwm-rockchip.c
++F:	include/linux/mfd/rockchip-pwm-v4.h
  
-+static void mpam_init_policies(struct mpam_component *comp)
-+{
-+	mutex_init(&comp->policy_lock);
-+	xa_init_flags(&comp->policies, XA_FLAGS_ALLOC);
-+}
+ ROCKCHIP RK3568 RANDOM NUMBER GENERATOR SUPPORT
+ M:	Daniel Golle <daniel@makrotopia.org>
+diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+index 87ed55c155f0..520562e7e763 100644
+--- a/drivers/mfd/Kconfig
++++ b/drivers/mfd/Kconfig
+@@ -1433,6 +1433,23 @@ config MFD_RN5T618
+ 	  additional drivers must be enabled in order to use the
+ 	  functionality of the device.
+ 
++config MFD_ROCKCHIP_PWM_V4
++	tristate "Rockchip PWMv4 multi-function core"
++	depends on ARCH_ROCKCHIP || COMPILE_TEST
++	depends on OF
++	depends on HAS_IOMEM
++	depends on COMMON_CLK
++	select MFD_CORE
++	select REGMAP_MMIO
++	help
++	  Core driver for the multi-function PWMv4 hardware block. It owns
++	  the shared registers, clocks and interrupt, and registers the
++	  individual function devices whose drivers live in their respective
++	  subsystems.
 +
- static struct mpam_component *
- mpam_component_alloc(struct mpam_class *class, int id)
- {
-@@ -557,6 +563,7 @@ mpam_component_alloc(struct mpam_class *class, int id)
- 
- 	comp->comp_id = id;
- 	INIT_LIST_HEAD_RCU(&comp->vmsc);
-+	mpam_init_policies(comp);
- 	/* Affinity is updated when RIS are added */
- 	INIT_LIST_HEAD_RCU(&comp->class_list);
- 	comp->class = class;
-@@ -568,6 +575,17 @@ mpam_component_alloc(struct mpam_class *class, int id)
- 
- static void __destroy_component_cfg(struct mpam_component *comp);
- 
-+static void mpam_destroy_policies(struct mpam_component *comp)
-+{
-+	struct mpam_policy *policy;
-+	unsigned long index;
++	  Only one function can be active per channel at a time; the function
++	  is selected statically in the device tree.
 +
-+	xa_for_each(&comp->policies, index, policy)
-+		kfree(policy);
-+	xa_destroy(&comp->policies);
-+	mutex_destroy(&comp->policy_lock);
-+}
-+
- static void mpam_component_destroy(struct mpam_component *comp)
- {
- 	struct mpam_class *class = comp->class;
-@@ -575,6 +593,7 @@ static void mpam_component_destroy(struct mpam_component *comp)
- 	lockdep_assert_held(&mpam_list_lock);
- 
- 	__destroy_component_cfg(comp);
-+	mpam_destroy_policies(comp);
- 
- 	list_del_rcu(&comp->class_list);
- 	add_to_garbage(comp);
-@@ -2991,6 +3010,59 @@ static u16 mpam_limit_policy_partids(struct list_head *mscs, u16 legacy_max)
- 	return capable ? max : legacy_max;
- }
- 
+ config MFD_SEC_CORE
+ 	tristate
+ 	select MFD_CORE
+diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
+index f8101d2a9ce9..a67f9ec9404b 100644
+--- a/drivers/mfd/Makefile
++++ b/drivers/mfd/Makefile
+@@ -235,6 +235,7 @@ obj-$(CONFIG_MFD_RK8XX)		+= rk8xx-core.o
+ obj-$(CONFIG_MFD_RK8XX_I2C)	+= rk8xx-i2c.o
+ obj-$(CONFIG_MFD_RK8XX_SPI)	+= rk8xx-spi.o
+ obj-$(CONFIG_MFD_RN5T618)	+= rn5t618.o
++obj-$(CONFIG_MFD_ROCKCHIP_PWM_V4)	+= rockchip-pwm-v4.o
+ sec-core-objs			:= sec-common.o sec-irq.o
+ obj-$(CONFIG_MFD_SEC_CORE)	+= sec-core.o
+ obj-$(CONFIG_MFD_SEC_ACPM)	+= sec-acpm.o
+diff --git a/drivers/mfd/rockchip-pwm-v4.c b/drivers/mfd/rockchip-pwm-v4.c
+new file mode 100644
+index 000000000000..82c80194a1ed
+--- /dev/null
++++ b/drivers/mfd/rockchip-pwm-v4.c
+@@ -0,0 +1,176 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
 +/*
-+ * Allocate at the same internal index on all MSCs in a scope. Index zero
-+ * belongs to its default policy. A request PARTID is allocated separately.
++ * Copyright (c) 2025 Collabora Ltd.
++ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
++ *
++ * Core driver for Rockchip's PWMv4 hardware block.
++ *
++ * This hardware exposes several functions (PWM output, capture, ...) that
++ * share the same register range, clocks and interrupt. The core driver owns
++ * these shared resources and registers the function device selected by the
++ * device tree.
++ *
++ * Only one function can be active on a channel at a time; the function is
++ * selected statically through the "rockchip,pwm-mode" property, which
++ * defaults to PWM output.
++ *
++ * Authors:
++ *     Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
++ *     Damon Ding <damon.ding@rock-chips.com>
 + */
-+struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp)
++
++#include <linux/array_size.h>
++#include <linux/clk.h>
++#include <linux/mfd/core.h>
++#include <linux/mfd/rockchip-pwm-v4.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/property.h>
++#include <linux/regmap.h>
++#include <linux/string.h>
++
++static const struct regmap_config rockchip_pwm_v4_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = PWMV4_REG_BLOCK_SIZE - 4,
++};
++
++static const struct mfd_cell rockchip_pwm_v4_output_cell =
++	MFD_CELL_NAME("rockchip-pwm-v4-output");
++
++static const struct mfd_cell rockchip_pwm_v4_capture_cell =
++	MFD_CELL_NAME("rockchip-pwm-v4-capture");
++
++static const struct {
++	const char *mode;
++	const struct mfd_cell *cell;
++} rockchip_pwm_v4_functions[] = {
++	{ "pwm", &rockchip_pwm_v4_output_cell },
++	{ "capture", &rockchip_pwm_v4_capture_cell },
++	{ "freq-meter", NULL },
++	{ "ab-counter", NULL },
++	{ "ir-tx", NULL },
++	{ "ir-rx", NULL },
++};
++
++static int rockchip_pwm_v4_set_clk_src(struct rockchip_pwm_v4 *ddata)
 +{
-+	struct mpam_component *scope = comp->partid_scope;
-+	struct mpam_policy *policy;
-+	u32 intpartid;
-+	int ret;
++	struct device *dev = ddata->dev;
++	const char *src;
 +
-+	if (!scope || !scope->scope_nr_intpartids)
-+		return ERR_PTR(-EOPNOTSUPP);
-+	if (scope->scope_nr_intpartids == 1)
-+		return ERR_PTR(-ENOSPC);
++	if (device_property_read_string(dev, "rockchip,clk-src", &src))
++		src = "pwm";
 +
-+	guard(mutex)(&scope->policy_lock);
-+	if (scope->policy_mapping_failed)
-+		return ERR_PTR(-EIO);
++	if (!strcmp(src, "pwm"))
++		ddata->clk_ctrl = PWMV4_CLK_SRC(PWMV4_CLK_SRC_PLL);
++	else if (!strcmp(src, "osc"))
++		ddata->clk_ctrl = PWMV4_CLK_SRC(PWMV4_CLK_SRC_CRYSTAL);
++	else if (!strcmp(src, "rc"))
++		ddata->clk_ctrl = PWMV4_CLK_SRC(PWMV4_CLK_SRC_RC);
++	else
++		return dev_err_probe(dev, -EINVAL, "invalid 'rockchip,clk-src' value '%s'\n", src);
 +
-+	policy = kzalloc_obj(*policy);
-+	if (!policy)
-+		return ERR_PTR(-ENOMEM);
++	ddata->core = devm_clk_get_prepared(dev, src);
++	if (IS_ERR(ddata->core))
++		return dev_err_probe(dev, PTR_ERR(ddata->core),
++				     "couldn't get and prepare '%s' clock\n", src);
 +
-+	ret = xa_alloc(&scope->policies, &intpartid, policy,
-+		       XA_LIMIT(1, scope->scope_nr_intpartids - 1), GFP_KERNEL);
-+	if (ret) {
-+		kfree(policy);
-+		return ERR_PTR(ret == -EBUSY ? -ENOSPC : ret);
-+	}
-+
-+	policy->scope = scope;
-+	policy->intpartid = intpartid;
-+
-+	return policy;
-+}
-+
-+int mpam_free_policy(struct mpam_policy *policy)
-+{
-+	struct mpam_component *scope = policy->scope;
-+
-+	guard(mutex)(&scope->policy_lock);
-+	if (scope->policy_mapping_failed)
-+		return -EIO;
-+	if (policy->nr_bindings)
-+		return -EBUSY;
-+
-+	xa_erase(&scope->policies, policy->intpartid);
-+	kfree(policy);
++	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
 +
 +	return 0;
 +}
 +
- static char *mpam_errcode_names[16] = {
- 	[MPAM_ERRCODE_NONE]			= "No error",
- 	[MPAM_ERRCODE_PARTID_SEL_RANGE]		= "PARTID_SEL_Range",
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index e5a06aaeb..f09431cf8 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -17,6 +17,7 @@
- #include <linux/spinlock.h>
- #include <linux/srcu.h>
- #include <linux/types.h>
-+#include <linux/xarray.h>
- 
- #include <asm/mpam.h>
- 
-@@ -371,6 +372,12 @@ struct mpam_config {
- 	struct mpam_garbage	garbage;
- };
- 
-+struct mpam_policy {
-+	struct mpam_component	*scope;
-+	u16			intpartid;
-+	unsigned int		nr_bindings;
++static int rockchip_pwm_v4_resume(struct device *dev)
++{
++	struct rockchip_pwm_v4 *ddata = dev_get_drvdata(dev);
++
++	regmap_write(ddata->map, PWMV4_REG_CLK_CTRL, ddata->clk_ctrl);
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(rockchip_pwm_v4_pm_ops, NULL, rockchip_pwm_v4_resume);
++
++static int rockchip_pwm_v4_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct rockchip_pwm_v4 *ddata;
++	const struct mfd_cell *cell = NULL;
++	const char *mode;
++	int i;
++	int ret;
++
++	ddata = devm_kzalloc(dev, sizeof(*ddata), GFP_KERNEL);
++	if (!ddata)
++		return -ENOMEM;
++
++	ddata->dev = dev;
++
++	if (device_property_read_string(dev, "rockchip,pwm-mode", &mode))
++		mode = "pwm";
++
++	for (i = 0; i < ARRAY_SIZE(rockchip_pwm_v4_functions); i++) {
++		if (!strcmp(mode, rockchip_pwm_v4_functions[i].mode)) {
++			cell = rockchip_pwm_v4_functions[i].cell;
++			break;
++		}
++	}
++
++	if (i == ARRAY_SIZE(rockchip_pwm_v4_functions))
++		return dev_err_probe(dev, -EINVAL,
++				     "invalid 'rockchip,pwm-mode' value '%s'\n", mode);
++
++	if (!cell)
++		return dev_err_probe(dev, -EOPNOTSUPP,
++				     "function '%s' is not supported yet\n", mode);
++
++	ddata->base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(ddata->base))
++		return PTR_ERR(ddata->base);
++
++	ddata->map = devm_regmap_init_mmio_clk(dev, "pclk", ddata->base,
++					       &rockchip_pwm_v4_regmap_config);
++	if (IS_ERR(ddata->map))
++		return dev_err_probe(dev, PTR_ERR(ddata->map), "failed to init regmap\n");
++
++	ddata->pclk = devm_clk_get_prepared(dev, "pclk");
++	if (IS_ERR(ddata->pclk))
++		return dev_err_probe(dev, PTR_ERR(ddata->pclk),
++				     "couldn't get and prepare 'pclk' clock\n");
++
++	ddata->irq = platform_get_irq(pdev, 0);
++	if (ddata->irq < 0)
++		return ddata->irq;
++
++	ret = rockchip_pwm_v4_set_clk_src(ddata);
++	if (ret)
++		return ret;
++
++	platform_set_drvdata(pdev, ddata);
++
++	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, cell, 1, NULL, 0, NULL);
++}
++
++static const struct of_device_id rockchip_pwm_v4_of_match[] = {
++	{ .compatible = "rockchip,rk3576-pwm" },
++	{ /* sentinel */ }
++};
++MODULE_DEVICE_TABLE(of, rockchip_pwm_v4_of_match);
++
++static struct platform_driver rockchip_pwm_v4_driver = {
++	.probe = rockchip_pwm_v4_probe,
++	.driver = {
++		.name = "rockchip-pwm-v4",
++		.of_match_table = rockchip_pwm_v4_of_match,
++		.pm = pm_sleep_ptr(&rockchip_pwm_v4_pm_ops),
++	},
++};
++module_platform_driver(rockchip_pwm_v4_driver);
++
++MODULE_AUTHOR("Nicolas Frattaroli <nicolas.frattaroli@collabora.com>");
++MODULE_AUTHOR("Damon Ding <damon.ding@rock-chips.com>");
++MODULE_DESCRIPTION("Rockchip PWMv4 Core Driver");
++MODULE_LICENSE("GPL");
+diff --git a/include/linux/mfd/rockchip-pwm-v4.h b/include/linux/mfd/rockchip-pwm-v4.h
+new file mode 100644
+index 000000000000..85035b09a321
+--- /dev/null
++++ b/include/linux/mfd/rockchip-pwm-v4.h
+@@ -0,0 +1,120 @@
++/* SPDX-License-Identifier: GPL-2.0-or-later */
++/*
++ * Copyright (c) 2025 Collabora Ltd.
++ * Copyright (c) 2026 Rockchip Electronics Co., Ltd.
++ *
++ * Definitions shared by the core driver and the function drivers of
++ * Rockchip's PWMv4 hardware block.
++ *
++ * Authors:
++ *     Nicolas Frattaroli <nicolas.frattaroli@collabora.com>
++ *     Damon Ding <damon.ding@rock-chips.com>
++ */
++
++#ifndef __LINUX_MFD_ROCKCHIP_PWM_V4_H__
++#define __LINUX_MFD_ROCKCHIP_PWM_V4_H__
++
++#include <linux/bits.h>
++#include <linux/clk.h>
++#include <linux/device.h>
++#include <linux/hw_bitfield.h>
++#include <linux/regmap.h>
++#include <linux/types.h>
++
++#define PWMV4_REG_BLOCK_SIZE		0x1000
++
++#define PWMV4_REG_VERSION		0x000
++#define PWMV4_REG_ENABLE		0x004
++#define PWMV4_REG_CLK_CTRL		0x008
++#define PWMV4_REG_CTRL			0x00c
++#define PWMV4_REG_PERIOD		0x010
++#define PWMV4_REG_DUTY			0x014
++#define PWMV4_REG_OFFSET		0x018
++#define PWMV4_REG_RPT			0x01c
++#define PWMV4_REG_FILTER_CTRL		0x020
++#define PWMV4_REG_CNT			0x024
++#define PWMV4_REG_ENABLE_DELAY		0x028
++#define PWMV4_REG_HPC			0x02c
++#define PWMV4_REG_LPC			0x030
++#define PWMV4_REG_BIPHASIC_CNT_CTRL0	0x040
++#define PWMV4_REG_BIPHASIC_CNT_CTRL1	0x044
++#define PWMV4_REG_BIPHASIC_CNT_TIMER	0x048
++#define PWMV4_REG_BIPHASIC_CNT_RES	0x04c
++#define PWMV4_REG_BIPHASIC_CNT_RES_S	0x050
++#define PWMV4_REG_INTSTS		0x070
++#define PWMV4_REG_INT_EN		0x074
++#define PWMV4_REG_INT_MASK		0x078
++
++/* ENABLE */
++#define PWMV4_CHN_CNT_RD_EN(v)		FIELD_PREP_WM16(BIT(5), (v))
++#define PWMV4_GLOBAL_CTRL_EN(v)		FIELD_PREP_WM16(BIT(4), (v))
++#define PWMV4_FORCE_CLK_EN(v)		FIELD_PREP_WM16(BIT(3), (v))
++#define PWMV4_CTRL_UPDATE_EN		FIELD_PREP_WM16(BIT(2), 1)
++#define PWMV4_EN_MASK			BIT(1)
++#define PWMV4_EN(v)			FIELD_PREP_WM16(PWMV4_EN_MASK, (v))
++#define PWMV4_CLK_EN_MASK		BIT(0)
++#define PWMV4_CLK_EN(v)			FIELD_PREP_WM16(PWMV4_CLK_EN_MASK, (v))
++#define PWMV4_EN_BOTH_MASK		(PWMV4_EN_MASK | PWMV4_CLK_EN_MASK)
++
++/* CLK_CTRL */
++#define PWMV4_CLK_GLOBAL(v)		FIELD_PREP_WM16(BIT(15), (v))
++#define PWMV4_CLK_SRC_PLL		0x0U
++#define PWMV4_CLK_SRC_CRYSTAL		0x1U
++#define PWMV4_CLK_SRC_RC		0x2U
++#define PWMV4_CLK_SRC(v)		FIELD_PREP_WM16(GENMASK(14, 13), (v))
++#define PWMV4_CLK_SCALE_F(v)		FIELD_PREP_WM16(GENMASK(12, 4), (v))
++#define PWMV4_CLK_PRESCALE_F(v)		FIELD_PREP_WM16(GENMASK(2, 0), (v))
++
++/* CTRL */
++#define PWMV4_CTRL_IN_SEL(v)		FIELD_PREP_WM16(GENMASK(8, 6), (v))
++#define PWMV4_CTRL_UNALIGNED(v)		FIELD_PREP_WM16(BIT(5), (v))
++#define PWMV4_LEFT_ALIGNED		0x0U
++#define PWMV4_CENTRE_ALIGNED		0x1U
++#define PWMV4_CTRL_OUT_MODE(v)		FIELD_PREP_WM16(BIT(4), (v))
++#define PWMV4_POLARITY_N		0x0U
++#define PWMV4_POLARITY_P		0x1U
++#define PWMV4_INACTIVE_POL(v)		FIELD_PREP_WM16(BIT(3), (v))
++#define PWMV4_DUTY_POL(v)		FIELD_PREP_WM16(BIT(2), (v))
++#define PWMV4_MODE_ONESHOT		0x0U
++#define PWMV4_MODE_CONT			0x1U
++#define PWMV4_MODE_CAPTURE		0x2U
++#define PWMV4_MODE_MASK			GENMASK(1, 0)
++#define PWMV4_MODE(v)			FIELD_PREP_WM16(PWMV4_MODE_MASK, (v))
++#define PWMV4_CTRL_COM_FLAGS		(PWMV4_INACTIVE_POL(PWMV4_POLARITY_N) |	\
++					 PWMV4_DUTY_POL(PWMV4_POLARITY_P) |	\
++					 PWMV4_CTRL_OUT_MODE(PWMV4_LEFT_ALIGNED) | \
++					 PWMV4_CTRL_UNALIGNED(true))
++#define PWMV4_CTRL_CONT_FLAGS		(PWMV4_MODE(PWMV4_MODE_CONT) | PWMV4_CTRL_COM_FLAGS)
++#define PWMV4_CTRL_CAP_FLAGS		(PWMV4_MODE(PWMV4_MODE_CAPTURE) | PWMV4_CTRL_COM_FLAGS)
++#define PWMV4_CTRL_COM_MASK		GENMASK(5, 0)
++#define PWMV4_CTRL_CONT_CONF		(PWMV4_CTRL_CONT_FLAGS & PWMV4_CTRL_COM_MASK)
++#define PWMV4_CTRL_CAP_CONF		(PWMV4_CTRL_CAP_FLAGS & PWMV4_CTRL_COM_MASK)
++
++/* INTSTS / INT_EN */
++#define PWMV4_INT_LPC			BIT(0)
++#define PWMV4_INT_HPC			BIT(1)
++#define PWMV4_INT_LPC_W(v)		FIELD_PREP_WM16(PWMV4_INT_LPC, ((v) ? 1 : 0))
++#define PWMV4_INT_HPC_W(v)		FIELD_PREP_WM16(PWMV4_INT_HPC, ((v) ? 1 : 0))
++#define PWMV4_CAPTURE_INT_MASK		(PWMV4_INT_LPC | PWMV4_INT_HPC)
++
++/**
++ * struct rockchip_pwm_v4 - shared state of a single PWMv4 channel
++ * @dev: the core platform device
++ * @base: pointer to the MMIO registers
++ * @map: regmap for the function drivers to access the registers
++ * @pclk: the APB bus clock needed for MMIO register access
++ * @core: the working clock selected from "pwm", "osc" and "rc"
++ * @clk_ctrl: the CLK_CTRL value written at probe, restored after suspend
++ * @irq: the shared interrupt of this channel
++ */
++struct rockchip_pwm_v4 {
++	struct device *dev;
++	void __iomem *base;
++	struct regmap *map;
++	struct clk *pclk;
++	struct clk *core;
++	u32 clk_ctrl;
++	int irq;
 +};
 +
- struct mpam_component {
- 	u32			comp_id;
- 
-@@ -381,6 +388,10 @@ struct mpam_component {
- 	struct mpam_component	*partid_scope;
- 	/* Valid on the scope representative. Zero if narrowing is unusable. */
- 	u32			scope_nr_intpartids;
-+	/* Serializes entry ownership and binding changes in this scope. */
-+	struct mutex		policy_lock;
-+	struct xarray		policies;
-+	bool			policy_mapping_failed;
- 
- 	cpumask_t		affinity;
- 
-@@ -523,6 +534,8 @@ int mpam_reset_class_locked(struct mpam_class *class);
- 
- int mpam_apply_config(struct mpam_component *comp, u16 partid,
- 		      struct mpam_config *cfg);
-+struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp);
-+int mpam_free_policy(struct mpam_policy *policy);
- 
- int mpam_msmon_read(struct mpam_component *comp, struct mon_cfg *ctx,
- 		    enum mpam_device_features, u64 *val);
++#endif /* __LINUX_MFD_ROCKCHIP_PWM_V4_H__ */
 -- 
-2.39.2 (Apple Git-143)
+2.34.1
 
 
