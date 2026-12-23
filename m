@@ -2,84 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CFCC0606A686
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 18:40:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7022D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 18:50:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=np2cgGL3;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=pAypDIPa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ax7B2bgV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UV+WdFqX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lJFdCdrzSVNOo3/gBQFN7vLRJ9C2/eCQOlIOmm2m+fM=; b=np2cgGL3j5C89wH6GBIqfzLHQe
-	xc8gaDNUvBV/hO8YmKZMkNicZAHvxXhxFL+GXH/l/IVOLUuKZo68HQgTm8rPthKGRNhUZG1uiqcd4
-	sdV1zlMz2ngdYqMwIdKSMUNA+7xIgPw/4PdJYzAFepjrvI6nL6OPidasaoR014EGr/dzNvklxQQFx
-	zcnwaMICdricid3DsKJijTZ/cW0dPKFXIrfYQEYlViUEipIthMFRDpbZ6lfooUOPy8ze7XcaY8FhB
-	Z0p/ANFLRjbEVphTdUlRnU6+dg8Jfx6B79ZWMBBa75SHri+8rAdLNuhZhaSH1MEUcreg2Y1YI//pw
-	yaOoJ6nw==;
+	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=; b=ax7B2bgVZrVmr0SUjbxSRgXL+D
+	xBqub5WzdUKgnki7kowqizJD16LZlD76ZzYIHXIC/R2uvpYvn51MivTjYKHtGMRRi2GRF7uLxcfV4
+	E+fOKJQ697HN5VsuWXxcPmUFaRguwusBsJP0C+FTSs3Gfd/2QZ6m2iyDXWBLzIAyGCcMJPFjIxEY7
+	+ZYa06+XGkJl88lVn5gRTcBOiYNY1ZYbqDzHeRRWxcEQEc1NwMaxMwhx3hYzpRT+l7pOCuAW1Ln9y
+	ywrDXsblTVOElRk9MpVNQjNM+1ZDHDZJ4Mw3Pew0iCK+PLBtCnAA19sNaTXTP+vdPaoiT5iI91R6L
+	es1CuhCw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgRG5-0000000DzwD-3yXD;
-	Wed, 23 Dec 2026 18:40:17 +0000
-Received: from esa.microchip.iphmx.com ([68.232.154.123])
+	id 1xgRPN-0000000E0LJ-30hQ;
+	Wed, 23 Dec 2026 18:49:53 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgRG0-0000000DzvB-33mo
+	id 1xgRPM-0000000E0LB-2zIJ
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 18:40:15 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1798051212; x=1829587212;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=zrCxTRoeYYOC5u4yIFSGFav8477Y0807C86xnVO6YYE=;
-  b=pAypDIPabT8YV62Db5A+2o+jzfFKIQqSTR1m5kCo6tIJwk+WFJH2MeFP
-   rZBrqZnRVo9AzC7ag6giQBiV/zeXvmeYf018FBF/yF44hSDjqht191jr+
-   WzxI1j0fth2jMz0fPEZpD5FWUCOKUSvimuJ/6iqHCDCozu0EZQjN4qMYz
-   /UYfWyDqS6Y0pTB5pIUiQ7MU6KwxApOaZi0ewAETs1G9FMBeyyv+TXSzi
-   IUH5nwOJTRACzAZotEU9HFR+yKqjInSfdYWows/DFPuqjsyktOS5xXL+5
-   XUyi2jxo4Hc8LKLknhlMeqNzJ5ed7cTn9jgOLWfFF7oR2s5fqNK6WuA86
-   g==;
-X-CSE-ConnectionGUID: nGsVssOwQGa99FJRR+Ywnw==
-X-CSE-MsgGUID: pIpxKgD8ROChXUXmpjvbdQ==
-X-IronPort-AV: E=Sophos;i="6.29,123,1794898800"; 
-   d="scan'208";a="68503753"
-X-Amp-Result: SKIPPED(no attachment in message)
-Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 23 Dec 2026 11:40:12 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 23 Dec 2026 11:40:11 -0700
-Received: from ROU-LL-M51280.microchip.com (10.10.85.11) by
- chn-vm-ex01.mchp-main.com (10.10.85.143) with Microsoft SMTP Server id
- 15.1.2507.58 via Frontend Transport; Wed, 23 Dec 2026 11:40:08 -0700
-From: Aubin Constans <aubin.constans@microchip.com>
-To: Robert Marko <robert.marko@sartura.hr>, Adrian Hunter
-	<adrian.hunter@intel.com>, Ulf Hansson <ulfh@kernel.org>, Claudiu Beznea
-	<claudiu.beznea@tuxon.dev>
-CC: Eugen Hristev <ehristev@kernel.org>, Romain Sioen
-	<romain.sioen@microchip.com>, Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Ludovic Desroches <ludovic.desroches@microchip.com>, Alexandre Belloni
-	<alexandre.belloni@bootlin.com>, Ryan Wanner <ryan.wanner@microchip.com>,
-	<linux-mmc@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, Aubin Constans <aubin.constans@microchip.com>
-Subject: [PATCH v3 1/1] mmc: sdhci-of-at91: disable selectively clocks on pm runtime
-Date: Wed, 23 Dec 2026 19:39:19 +0100
-Message-ID: <20261223183920.421213-2-aubin.constans@microchip.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261223183920.421213-1-aubin.constans@microchip.com>
-References: <20261223183920.421213-1-aubin.constans@microchip.com>
+	Wed, 23 Dec 2026 18:49:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 2B5B240258;
+	Wed, 23 Dec 2026 18:49:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 56D9D1F000DA;
+	Wed, 23 Dec 2026 18:49:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798051792;
+	bh=ysy+p7Zf1fhWryM3VEYjJHnusEMchtdlAIU82gJGXlQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=UV+WdFqX3Ndlg4qer4J9Is1lJ3wyHZWZkDptBeUCMXXhcQQ9QpPjRoUxMfvUBBPdr
+	 2shI+kZSufcdt7PInQJYI70/+Kqt7JMNcf+2YiRKGEKodNx7EdY3OqYIQKAtNSAioY
+	 IJvg/SuvgcVST3YGUo3ZiSm4wTDbqqerOsS1FsAcMHWQR91cdkVCfAJwXr9vO/eipV
+	 uaHuHT+A2IpPcPq9gc177qxKhNK0JqgGnq+/uX3hnHRagcMd2KYI8LXqyN2DEgB+Rr
+	 HQa0DSxJIZtQYBlXBihbxKevlvEgPnTHKHcTYyzr7vLtZp+07rrLJ9R52n+IdHbIpd
+	 yNp0aJkOdtJ7g==
+Subject: Re: [PATCH net v3 1/2] net: stmmac: Explicitly limit normal
+ descriptor buffer sizes
+From: netdev-bot+sashiko@kernel.org
+To: wens@kernel.org
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
+ netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ aiyengar1990@gmail.com, david.laight.linux@gmail.com,
+ james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com,
+ stable@vger.kernel.org
+Date: Wed, 23 Dec 2026 18:49:50 +0000
+Message-ID: <179805179088.179043.10855891034718382255@kernel.org>
+In-Reply-To: <20261221184837.3003136-2-wens@kernel.org>
+References: <20261221184837.3003136-2-wens@kernel.org>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_104012_840977_6076FD3B 
-X-CRM114-Status: GOOD (  18.69  )
-X-Spam-Score: -5.5 (-----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,165 +73,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Claudiu Beznea <claudiu.beznea@microchip.com>
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-SDMMC run-time clock disabling is not supported in newer SoCs, including
-SAMA7G54, SAMA7D65 and LAN969x.
-Disabling the SDMMC input clocks in sdhci_at91_runtime_suspend() starts by
-disabling "multclk", also referred to as gck, and that may trigger the
-"GCLK cannot be stopped" silicon erratum [1] which leads to unpredictable
-behavior.
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-Make the clock disabling scenario conditional:
-- still enabled for the sama5d2 and sam9x60 compatibles (which are all
-  those implemented at present),
-- otherwise avoided by default, for subsequent SoC families.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-[1] Microchip document DS80001016:
-https://onlinedocs.microchip.com/oxy/GUID-CFE060D6-6076-46C0-B8FD-60B6DA382A42-en-US-11/GUID-3205B886-CA92-4E43-9495-A4B882B5DBE0.html
+- [High] The patch fixes only the RX half of the normal-descriptor
+  problem.
 
-Signed-off-by: Claudiu Beznea <claudiu.beznea@microchip.com>
-[Romain: Fix unbalanced clock activation/deactivation]
-Co-developed-by: Romain Sioen <romain.sioen@microchip.com>
-Signed-off-by: Romain Sioen <romain.sioen@microchip.com>
-[Aubin: Rebase before sama7g5 support and edit the commit msg]
-Signed-off-by: Aubin Constans <aubin.constans@microchip.com>
-Tested-by: Robert Marko <robert.marko@sartura.hr>
----
- drivers/mmc/host/sdhci-of-at91.c | 48 ++++++++++++++++++++++----------
- 1 file changed, 33 insertions(+), 15 deletions(-)
+--
 
-diff --git a/drivers/mmc/host/sdhci-of-at91.c b/drivers/mmc/host/sdhci-of-at91.c
-index 8acf2ddf5885..c0e73deed3d9 100644
---- a/drivers/mmc/host/sdhci-of-at91.c
-+++ b/drivers/mmc/host/sdhci-of-at91.c
-@@ -39,6 +39,7 @@ struct sdhci_at91_soc_data {
- 	const struct sdhci_pltfm_data *pdata;
- 	bool baseclk_is_generated_internally;
- 	unsigned int divider_for_baseclk;
-+	bool pm_runtime_disable_clks;
- };
- 
- struct sdhci_at91_priv {
-@@ -149,12 +150,14 @@ static const struct sdhci_pltfm_data sdhci_sama5d2_pdata = {
- static const struct sdhci_at91_soc_data soc_data_sama5d2 = {
- 	.pdata = &sdhci_sama5d2_pdata,
- 	.baseclk_is_generated_internally = false,
-+	.pm_runtime_disable_clks = true,
- };
- 
- static const struct sdhci_at91_soc_data soc_data_sam9x60 = {
- 	.pdata = &sdhci_sama5d2_pdata,
- 	.baseclk_is_generated_internally = true,
- 	.divider_for_baseclk = 2,
-+	.pm_runtime_disable_clks = true,
- };
- 
- static const struct of_device_id sdhci_at91_dt_match[] = {
-@@ -164,7 +167,7 @@ static const struct of_device_id sdhci_at91_dt_match[] = {
- };
- MODULE_DEVICE_TABLE(of, sdhci_at91_dt_match);
- 
--static int sdhci_at91_set_clks_presets(struct device *dev)
-+static int sdhci_at91_set_clks_presets(struct device *dev, bool start_clks)
- {
- 	struct sdhci_host *host = dev_get_drvdata(dev);
- 	struct sdhci_pltfm_host *pltfm_host = sdhci_priv(host);
-@@ -175,9 +178,16 @@ static int sdhci_at91_set_clks_presets(struct device *dev)
- 	unsigned int			preset_div;
- 	int				ret;
- 
--	ret = clk_prepare_enable(priv->hclock);
--	if (ret)
--		return ret;
-+	/*
-+	 * Manage clock prepare/enable procedure depending on if the board
-+	 * support runtime clock disabling and if we come from the probing
-+	 * or restoring procedure (for backup+self refresh).
-+	 */
-+	if (start_clks) {
-+		ret = clk_prepare_enable(priv->hclock);
-+		if (ret)
-+			return ret;
-+	}
- 
- 	caps0 = readl(host->ioaddr + SDHCI_CAPABILITIES);
- 	caps1 = readl(host->ioaddr + SDHCI_CAPABILITIES_1);
-@@ -227,13 +237,16 @@ static int sdhci_at91_set_clks_presets(struct device *dev)
- 	writew(SDHCI_AT91_PRESET_COMMON_CONF | preset_div,
- 	       host->ioaddr + SDHCI_PRESET_FOR_DDR50);
- 
--	ret = clk_prepare_enable(priv->mainck);
--	if (ret)
--		goto err_hclock;
-+	/* Same clock management as for hclock */
-+	if (start_clks) {
-+		ret = clk_prepare_enable(priv->mainck);
-+		if (ret)
-+			goto err_hclock;
- 
--	ret = clk_prepare_enable(priv->gck);
--	if (ret)
--		goto err_mainck;
-+		ret = clk_prepare_enable(priv->gck);
-+		if (ret)
-+			goto err_mainck;
-+	}
- 
- 	return 0;
- 
-@@ -269,9 +282,11 @@ static int sdhci_at91_runtime_suspend(struct device *dev)
- 	if (host->tuning_mode != SDHCI_TUNING_MODE_3)
- 		mmc_retune_needed(host->mmc);
- 
--	clk_disable_unprepare(priv->gck);
--	clk_disable_unprepare(priv->hclock);
--	clk_disable_unprepare(priv->mainck);
-+	if (priv->soc_data->pm_runtime_disable_clks) {
-+		clk_disable_unprepare(priv->gck);
-+		clk_disable_unprepare(priv->hclock);
-+		clk_disable_unprepare(priv->mainck);
-+	}
- 
- 	return 0;
- }
-@@ -284,7 +299,7 @@ static int sdhci_at91_runtime_resume(struct device *dev)
- 	int ret;
- 
- 	if (priv->restore_needed) {
--		ret = sdhci_at91_set_clks_presets(dev);
-+		ret = sdhci_at91_set_clks_presets(dev, priv->soc_data->pm_runtime_disable_clks);
- 		if (ret)
- 			return ret;
- 
-@@ -292,6 +307,9 @@ static int sdhci_at91_runtime_resume(struct device *dev)
- 		goto out;
- 	}
- 
-+	if (!priv->soc_data->pm_runtime_disable_clks)
-+		goto out;
-+
- 	ret = clk_prepare_enable(priv->mainck);
- 	if (ret) {
- 		dev_err(dev, "can't enable mainck\n");
-@@ -359,7 +377,7 @@ static int sdhci_at91_probe(struct platform_device *pdev)
- 		return dev_err_probe(&pdev->dev, PTR_ERR(priv->gck),
- 				     "failed to get multclk\n");
- 
--	ret = sdhci_at91_set_clks_presets(&pdev->dev);
-+	ret = sdhci_at91_set_clks_presets(&pdev->dev, true);
- 	if (ret)
- 		return ret;
- 
+net: stmmac: Explicitly limit normal descriptor buffer sizes
+
+The patch caps normal-descriptor RX buffers at a 16-byte-aligned 11-bit
+limit (NDESC_RX_BUF_MAX, 2032 bytes). It also removes the RBS2
+programming from ndesc_rx_set_on_ring(), since no RDES3 buffer 2
+address is ever set. On the TX side it only replaces BUF_SIZE_2KiB - 1
+with FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) in
+norm_set_tx_desc_len_on_ring().
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/descs_com.h b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> index 9d1a94a4fa49c..9ac37f53d556f 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/descs_com.h
+> @@ -55,16 +55,8 @@ static inline void enh_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  }
+>  
+>  /* Normal descriptors */
+> -static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end, int bfsize)
+> +static inline void ndesc_rx_set_on_ring(struct dma_desc *p, int end)
+>  {
+> -	if (bfsize >= BUF_SIZE_2KiB) {
+> -		int bfsize2;
+> -
+> -		bfsize2 = min(bfsize - BUF_SIZE_2KiB + 1, BUF_SIZE_2KiB - 1);
+> -		p->des1 |= cpu_to_le32(FIELD_PREP(RDES1_BUFFER2_SIZE_MASK,
+> -						  bfsize2));
+> -	}
+> -
+>  	if (end)
+>  		p->des1 |= cpu_to_le32(RDES1_END_RING);
+>  }
+> @@ -80,7 +72,7 @@ static inline void ndesc_end_tx_desc_on_ring(struct dma_desc *p, int end)
+>  /* The maximum buffer 1 size is 2KiB - 1, limited by the mask width */
+>  static inline void norm_set_tx_desc_len_on_ring(struct dma_desc *p, int len)
+>  {
+> -	unsigned int buffer1_max_length = BUF_SIZE_2KiB - 1;
+> +	unsigned int buffer1_max_length = FIELD_MAX(TDES1_BUFFER1_SIZE_MASK);
+>  
+>  	if (unlikely(len > buffer1_max_length)) {
+>  		p->des1 |= cpu_to_le32(FIELD_PREP(TDES1_BUFFER2_SIZE_MASK,
+
+[Severity: High]
+
+The RBS2 programming is removed from ndesc_rx_set_on_ring() above
+because the buffer 2 address is never programmed for normal
+descriptors. Does the same problem remain on the TX side here?
+
+FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) and BUF_SIZE_2KiB - 1 are both 2047,
+so this hunk doesn't change behavior. For len > 2047,
+norm_set_tx_desc_len_on_ring() still writes a non-zero TBS2.
+
+In stmmac_xmit(), the jumbo path is only taken for enhanced
+descriptors:
+
+	if (enh_desc)
+		is_jumbo = stmmac_is_jumbo_frm(priv, skb->len, enh_desc);
+
+This means every normal-descriptor frame goes through
+stmmac_set_desc_addr()->ndesc_set_addr(), which only writes des2.
+stmmac_prepare_tx_desc() is then called with the full nopaged_len, or
+with frag_size for each frag.
+
+Nothing on this path writes TDES3. It is either 0 (zeroed memory, or
+reset by clean_desc3()) or a timestamp value written back by the
+hardware.
+
+In ring mode, would the DMA fetch TBS2 bytes from that TDES3 bus
+address? If so, those bytes go on the wire in place of skb bytes
+2047..len-1. Without an IOMMU this reads memory near physical address
+0. With an IOMMU it would fault.
+
+In chain mode, for example dwmac-sun8i, norm_set_tx_desc_len_on_chain()
+only masks the length:
+
+	p->des1 |= cpu_to_le32(len & TDES1_BUFFER1_SIZE_MASK);
+
+A 2048-byte buffer becomes 0 and a 3000-byte buffer becomes 952. Is
+the frame silently truncated there?
+
+This looks reachable. For normal descriptors, max_mtu is
+SKB_MAX_HEAD(NET_SKB_PAD + NET_IP_ALIGN), about 3.7KiB.
+stmmac_change_mtu() only checks the TX FIFO size, which is 2048 on
+dwmac-rk and 4096 on dwmac-sun8i.
+
+With an MTU above roughly 2033, any local UDP or ICMP sender can
+produce a linear skb with headlen > 2047. The listed tests only cover
+RX frames of 2032..2047 bytes at MTU 2022/2030 on RK3328. None of them
+put more than 2047 bytes into a single TX buffer.
+
+The mode-specific jumbo_frm() helpers in chain_mode.c and ring_mode.c
+would not help even if they were reached. They use bmax =
+BUF_SIZE_2KiB, which also does not fit the 11-bit TBS1 field.
+
+The commit message says the patch will:
+
+  explicitly limit normal descriptor buffer sizes from their 11-bit
+  descriptor masks
+
+It also says the TX buffer 1 limit "is likewise derived directly from
+the 11-bit mask".
+
+Could normal-descriptor TX buffers be limited to 2047 bytes and split
+across descriptors, each with its own des2? Alternatively, could
+max_mtu be capped for normal descriptors? Either way, TBS2 would no
+longer be programmed without a TDES3 address.
+
+This matters because the patch is tagged for stable, and the TX
+corruption would go there with it.
+
 -- 
-2.43.0
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261221184837.3003136-1-wens%40kernel.org
 
