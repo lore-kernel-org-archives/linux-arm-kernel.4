@@ -2,77 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E62A606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21B82606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:34:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xayarnL/;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=BrFL/5Cv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Vy6vC2Da;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=lq/8Nz0s;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/C/ITPp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
-	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
-	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=+0kFc1uH72QcY8B53CzMX2EokDYNIFryAoqfTwIsuKM=; b=xayarnL/nlOhVOAtbu76dAId0z
-	AslPqRyZMI4VUyXKWhmn1DjSTjOTrTS4SRz8ZzP94tOzuqR3yJ/eZAAaR+/j06aU9QVi2xpbtE/Nn
-	/XDeK64tgCFFfe6lzyiM8JCffdhzE/sLC0fKI6WWtcQx+djbZkKGUMbPI1TzmjWmpiMyxSUgPjjrn
-	qeTFtx293cXxUQ8X6QteygdzEtZhK+5c406NcFzQTbuL9QFSQn15yfTpzAEd5umq+b/SVYUan+eKG
-	LOEc7hB24rzsCbLntEwWb8z+z9QzaGm9h3QyKUcFhIRb1honba3Dv/kJquRsiPgBj3yk4zS9YXh5E
-	Kox5WFKw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=; b=Vy6vC2DaHBo1H5
+	yy1qxQOG9a8OhlOgbLal7M01HQW006ov3eaXPVOYHjp5fkt7K0FDzRdwcQxX14LrVii2xV/OJf22p
+	+svK2IxrQGRFT3h3hv57YvdK4XDcdE3DE5+HaeVwk7p0XkdrwC7AdnUbP//h8vtCJg/AfTrIoccUt
+	c/SR1cNV0OOpoTuQc997kWlKtv4a0B2/vkeOqmqMiIATBSmYp+1aMIvutuGg+nGOOE7reY40QoJMB
+	txiARlJWR06P4fJVgtu02HZDEFfUSwLtjQuaxgw/M5aXLzx0rZ9kx0Zmr4I9W7U+wYQy5ckUqUoVz
+	z0vVDt7VHX2/hbM5i3og==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD7U-0000000C7m7-0oWl;
-	Wed, 23 Dec 2026 03:34:28 +0000
-Received: from canpmsgout10.his.huawei.com ([113.46.200.225])
+	id 1xgD7V-0000000C7pS-1ZFK;
+	Wed, 23 Dec 2026 03:34:29 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD5L-0000000C6EA-0J6u
-	for linux-arm-kernel@lists.infradead.org;
+	id 1xgD5P-0000000C6Fb-2Pwq
+	for linux-arm-kernel@bombadil.infradead.org;
 	Wed, 23 Dec 2026 03:32:19 +0000
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=+0kFc1uH72QcY8B53CzMX2EokDYNIFryAoqfTwIsuKM=;
-	b=BrFL/5Cv14OBccgIs75dx0egXuSA1LqqhAS8DnQtK7YCD+sc1QtT1g0OjsCcBymyu27KrV8lU
-	V9nn7xiexe8LziPAd2akFOkc2gO4x9YHO2gzUUABcPojWVzt9j4+P7raFTtA0kDv58cc/f0W+rx
-	YoUDVFVr3mJTTFiQcAl56uk=
-Received: from mail.maildlp.com (unknown [172.19.163.15])
-	by canpmsgout10.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZN3Jw5z1K99M;
-	Wed, 23 Dec 2026 11:30:36 +0800 (CST)
-Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id ECE4140586;
-	Wed, 23 Dec 2026 11:32:12 +0800 (CST)
-Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
- whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:32:10 +0800
-From: Kunkun Jiang <jiangkunkun@huawei.com>
-To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
- Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
-	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
-	<yuzenghui@huawei.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
- Christopherson <seanjc@google.com>, Will Deacon <will@kernel.org>
-CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
-	<kvm@vger.kernel.org>, <xiexiaodong16@huawei.com>, <chenlijun42@huawei.com>,
-	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
-	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
-	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 59/86] KVM: arm64: pvm: Emulate basic EL1 TLBI operations
-Date: Wed, 23 Dec 2026 11:29:07 +0800
-Message-ID: <20261223032939.2588-60-jiangkunkun@huawei.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
-References: <20261223032939.2588-1-jiangkunkun@huawei.com>
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=; b=lq/8Nz0seVzwoTaR48MV7f8bUy
+	hp1Z1zk0kInaRICBRqJTK0eJdjvImH2FD7D70Rw7mV3rJCtQPRq6iNVZ9LJVs9LlJELrN2zZpWPQi
+	pZXoWdb/8gVj5rMMuI3YnrUgD/MFYIME2riCPtNMn25iY+8pfA1jEIMlrfnT1lY+T44pPAF/ARsy0
+	08KfFE0eFmVSgZhdEHXp2LfxWhF7s/hcHpvEdxuVQfJgHg17XLx/kPFzj9DyddshWCqA98ySPk88m
+	kTpl5f1LZ/wXVDBBTkHuP8aJ1k4AjPHvSkqYZWHHV5tesmvmXRTXgXjoLqwJimUOwrKUDBOzNNBsR
+	/R3TDHOw==;
+Received: from mail-ot1-x32f.google.com ([2607:f8b0:4864:20::32f])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgD5J-0000000Brhq-26T7
+	for linux-arm-kernel@lists.infradead.org;
+	Wed, 23 Dec 2026 03:32:15 +0000
+Received: by mail-ot1-x32f.google.com with SMTP id 46e09a7af769-86653b3fa1aso576849a34.2
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:32:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797996731; x=1798601531; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=;
+        b=g/C/ITPp5pRByFr98hx51okun+yCw2ILSCvTUS2xwSm8dbuL+sJgNlpYFdvBzJk6K0
+         qlt9wyfMnnMjWwvwxOARgTYtKxkJNkDHOpoFzWSjGfiov/VGD1+6suZWuopsesoqlBdG
+         gsAJH4NKrzFHplOSzQGFpKVHLbNp6TM/c5WPny3d4tqoYrR+mB6yZyalnjgvP9ct8K6l
+         wkACC9Bf+Oz2zEa+Pa044DfAQNWU6Nxef4vf75madWcl5bbkKnWu0y7w5EdKg1PjWIDK
+         6s9N36Wq52XQEHJ7eJW7P1y2laVfvFJFsT8xx3lL/zxg90Agl/eCh5jFoN9U878WpjG/
+         H4Fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797996731; x=1798601531;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I7R4F5qtxh+hEc1Ar7VpmYx4i2e76Hr7XhjH3iq2bF8=;
+        b=CXauVIUAaXw0OH2iShLjcHdD0aDpb+dQP9OrchH5grGM1jjoAtK+o3NycugteKnGFv
+         LC8qVC4PYib47VgI8mt8HST+7CWHcZfS3LiJrS33MaL8SvYQ6+4DoEoymjexloq25sJR
+         lc0zNTLTaNDF1VIybuyLMkMHfvLr1u1KU8dNYTT0iALgNa3aqnDq434otBdmck6qsM1f
+         PznrL61GnMEnNHc9La0oENd3chq+8HGdtwxQVVZSck5wf2rNnEnR5APwcRTYSxAtvnhV
+         IMXMNfDMt7jYKWSWL/bcHIuIbJKy3r3+vnbf+0hf41JHRtHUEDeOSlBxofKEchR1UTMz
+         cV7g==
+X-Forwarded-Encrypted: i=1; AL+hErE/SMwRfgkNvgHMPiYXgA3XHnqrPr4uVRqAP7PRMYjD6b3DZ/qVQ3Xk6x0d2b9qp+038v/9EgDTElJtoBxVcSc2@lists.infradead.org
+X-Gm-Message-State: AB4q+uForrZecbW0w43e0xwoJ/wM+s3qbBKXFzJoQe0FhOjruoLKbPrn
+	erEDvDWR0GTNmpKFZBBUKSaOl4lTrQOegwxRDPMrEpE/1Cl0Ytxi+73h
+X-Gm-Gg: AZFdTZfU457rj0Hn1nKGN6JTsSqsBouG+ZBv0Rh7w45ikv7ZE0e86LYyrVw0kIO5TwV
+	fN6LrUDilMhdYDQGhgZZ8lix4ypRsxrzju3UVPm7ikJbHkjGFQqCMz6az5HWjGSYbs4iJLPc/Ps
+	7eK8IcnUUTlA4KcFxhyach0TyHuXILACpj+s52k8jZ4KWoQXmdryC5Anhdos4+dSMLTd/TEP2+H
+	8S/1cCtgxtpHieEvib4jpNaOeV6DOhDxDaPj8rAimwCkHJCO58kpSfTFDqtGY8pxBBNtFH49Rto
+	hLxUNxugCoQeur68Ue+SPRcV8B+amU1xk/BpQuOI5LIiEFged4SvvXiF9z+ZHXaGKF7rQVj+HA7
+	0DuzntZt7IS4cYHjojWxRuzOumnDC6/LaPiJrtEylyoSAMQW+Orkgycg1i098qAo7bnJugOtjx3
+	PvD33/dAwiu/1GZPHCKlYyf/vILTACSzXQspyCXVsWFLbHaIOBUVKrulNihQST7U2wCr9UQ0kyk
+	irRDXax/CEfl7av28ZKK0+nvIcb1ABfumK2kjVY3YYgABe/ddcDRjJdST7uzGxpwiGZFUoJtLF4
+	aUmW8uZvbnQeiDLdmjte6gxZgxMbX49fPElL5YaAXadtiqWifnYlYiyWGHYrXotTDwy4SCXmmjH
+	/C7NmYzpgqautvLwi7eXHJMq6hkXvMNqQVUS1Yoa6ttVruNoohrPZWA5zftvXFX/dXyn2+Y40RN
+	BHMslzO9Ow6M/tHYqpKOeIr0LV4zUrDtp8gxaKutOMZIi50TaWmyIgrS7nr5I1nk+14Id4yWW1J
+	TY=
+X-Received: by 2002:a05:6830:640f:b0:862:e7cf:187b with SMTP id 46e09a7af769-86683ff69f5mr3061528a34.7.1797996731081;
+        Tue, 22 Dec 2026 19:32:11 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 19:32:10 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Date: Tue, 22 Dec 2026 20:31:43 -0700
+Subject: [PATCH v19 01/26] serial: 8250: prevent DMA callbacks from
+ restarting a closing port
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
- whupemk300006.china.huawei.com (7.152.184.9)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-1-40097e38d7bc@gmail.com>
+References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
+In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Tony Lindgren <tony@atomide.com>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193217_702384_AC94F5AA 
-X-CRM114-Status: GOOD (  18.93  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261223_033214_008602_797AF545 
+X-CRM114-Status: GOOD (  32.58  )
+X-Spam-Score: 0.1 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,204 +128,400 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	TVD_PH_BODY_ACCOUNTS_PRE,USER_AGENT_GIT autolearn=unavailable
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-After a guest page table update, invalidating the hardware TLB alone
-would allow stale shadow mappings to refill it. Handle the local and
-Inner Shareable forms of the base EL1 TLBI instructions by discarding
-the guest's user and kernel shadows and their cached translations.
+Disabling UART interrupts does not prevent a DMA completion callback
+from running. A TX callback can submit more data or enable THRI after
+shutdown has cleared IER, and an RX callback can submit a new transfer
+whose buffer is about to be freed.
 
-The architecture allows a TLBI operation to invalidate additional
-unlocked TLB entries (Arm ARM, R_KKDKL).
+Mark DMA as shutting down under the port lock before releasing the
+port and check that state in the completion and submission paths.
+Account for completed TX before checking shutdown so suspend does not
+retransmit a completed block on resume. On suspend and live
+reconfiguration flush RX under the port lock before stopping DMA; on
+close or hangup discard pending RX and clear rx_running even if pause
+or status fails.
 
-Preserve the identity mappings used with the guest MMU off, as they
-do not depend on the guest page tables.
+Track inline DW DMA status completions by task so a locked caller
+accounts for them without recursive locking, even under PREEMPT_RT
+preemption. On OMAP clear IER2 even when discarding RX, and on
+MediaTek check the shutdown flag under the port lock before rearming.
+On hangup also shut down ports waiting for carrier and flush the line
+discipline after stopping RX.
 
-Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
+Fixes: 9ee4b83e51f7 ("serial: 8250: Add support for dmaengine")
+Fixes: 56dc5074cbec ("serial: 8250_dma: Rearm DMA Rx if more data is pending")
+Cc: Matthias Brugger <matthias.bgg@gmail.com>
+Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mediatek@lists.infradead.org
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- arch/arm64/include/asm/insn.h |  1 +
- arch/arm64/kvm/Makefile       |  2 +-
- arch/arm64/kvm/handle_exit.c  |  7 +++++++
- arch/arm64/kvm/pvm/mmu.c      | 19 +++++++++++++++----
- arch/arm64/kvm/pvm/mmu.h      |  1 +
- arch/arm64/kvm/pvm/tlbi.c     | 34 ++++++++++++++++++++++++++++++++++
- arch/arm64/kvm/pvm/tlbi.h     | 23 +++++++++++++++++++++++
- 7 files changed, 82 insertions(+), 5 deletions(-)
- create mode 100644 arch/arm64/kvm/pvm/tlbi.c
- create mode 100644 arch/arm64/kvm/pvm/tlbi.h
+ drivers/tty/serial/8250/8250.h      | 21 ++++++++++++++
+ drivers/tty/serial/8250/8250_dma.c  | 55 ++++++++++++++++++++++++++++++-------
+ drivers/tty/serial/8250/8250_mtk.c  |  3 +-
+ drivers/tty/serial/8250/8250_omap.c | 34 +++++++++++++++++++----
+ drivers/tty/serial/8250/8250_port.c |  8 ++++++
+ drivers/tty/serial/serial_core.c    | 14 +++++++---
+ 6 files changed, 114 insertions(+), 21 deletions(-)
 
-diff --git a/arch/arm64/include/asm/insn.h b/arch/arm64/include/asm/insn.h
-index 1bfcf0edb939..6a9255897722 100644
---- a/arch/arm64/include/asm/insn.h
-+++ b/arch/arm64/include/asm/insn.h
-@@ -453,6 +453,7 @@ __AARCH64_INSN_FUNCS(clrex,	0xFFFFF0FF, 0xD503305F)
- __AARCH64_INSN_FUNCS(ssbb,	0xFFFFFFFF, 0xD503309F)
- __AARCH64_INSN_FUNCS(pssbb,	0xFFFFFFFF, 0xD503349F)
- __AARCH64_INSN_FUNCS(bti,	0xFFFFFF3F, 0xD503241f)
-+__AARCH64_INSN_FUNCS(tlbi,	0xFFF8E000, 0xD5088000)
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index c3fef712d42a..a41702db9701 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -11,6 +11,7 @@
+ #include <linux/serial_8250.h>
+ #include <linux/serial_core.h>
+ #include <linux/dmaengine.h>
++#include <linux/tty.h>
  
- #undef	__AARCH64_INSN_FUNCS
+ #include "../serial_mctrl_gpio.h"
  
-diff --git a/arch/arm64/kvm/Makefile b/arch/arm64/kvm/Makefile
-index 5478bcd9597d..cac942053ba4 100644
---- a/arch/arm64/kvm/Makefile
-+++ b/arch/arm64/kvm/Makefile
-@@ -28,7 +28,7 @@ kvm-y += arm.o mmu.o mmio.o psci.o hypercalls.o pvtime.o \
- 	 vgic-sys-reg-v5.o
+@@ -42,6 +43,7 @@ struct uart_8250_dma {
  
- kvm-y += pvm/pvm.o pvm/exception.o pvm/vgic.o pvm/rv_timer.o \
--	 pvm/mmu.o pvm/walk.o
-+	 pvm/mmu.o pvm/walk.o pvm/tlbi.o
+ 	dma_cookie_t		rx_cookie;
+ 	dma_cookie_t		tx_cookie;
++	struct task_struct	*rx_query;
  
- kvm-$(CONFIG_HW_PERF_EVENTS)  += pmu-emul.o pmu.o
- kvm-$(CONFIG_ARM64_PTR_AUTH)  += pauth.o
-diff --git a/arch/arm64/kvm/handle_exit.c b/arch/arm64/kvm/handle_exit.c
-index 5bbc61837b30..4ad8cb0c16ba 100644
---- a/arch/arm64/kvm/handle_exit.c
-+++ b/arch/arm64/kvm/handle_exit.c
-@@ -25,6 +25,7 @@
+ 	void			*rx_buf;
  
- #include <kvm/arm_hypercalls.h>
- #include <pvm/pvm.h>
-+#include <pvm/tlbi.h>
+@@ -51,8 +53,27 @@ struct uart_8250_dma {
+ 	unsigned char		tx_running;
+ 	unsigned char		tx_err;
+ 	unsigned char		rx_running;
++	/* Protected by the UART port lock. */
++	bool			shutting_down;
+ };
  
- #define CREATE_TRACE_POINTS
- #include "trace_handle_exit.h"
-@@ -296,6 +297,12 @@ static int kvm_handle_unknown(struct kvm_vcpu *vcpu)
- 		return 1;
- 	}
- 
-+	if (aarch64_insn_is_tlbi(insn)) {
-+		ret = kvm_pvm_emulate_tlbi(vcpu, insn);
-+		if (ret)
-+			return ret;
-+	}
-+
- 	if (aarch64_insn_is_mrs(insn) || aarch64_insn_is_msr_reg(insn) ||
- 	    aarch64_insn_is_msr_imm(insn) || aarch64_insn_is_sys(insn))
- 		return kvm_pvm_emulate_sysreg(vcpu, insn);
-diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
-index 5e749ee10974..d624b2c1150e 100644
---- a/arch/arm64/kvm/pvm/mmu.c
-+++ b/arch/arm64/kvm/pvm/mmu.c
-@@ -607,7 +607,7 @@ void kvm_pvm_vcpu_put_mmu(struct kvm_vcpu *vcpu)
- 	write_unlock(&vcpu->kvm->mmu_lock);
- }
- 
--void kvm_pvm_unmap_all(struct kvm *kvm, bool may_block)
-+static void pvm_unmap(struct kvm *kvm, bool identity, bool may_block)
- {
- 	struct kvm_arch *arch = &kvm->arch;
- 	size_t i;
-@@ -642,9 +642,20 @@ void kvm_pvm_unmap_all(struct kvm *kvm, bool may_block)
- 		pvm_unmap_mmu(mmu, may_block);
- 		pvm_put_mmu(mmu);
- 	}
--	kvm_stage2_unmap_range(&kvm->arch.mmu, 0,
--			   min_t(u64, kvm_phys_size(&kvm->arch.mmu),
--				 PVM_SHADOW_S1_KERNEL_BASE), may_block);
-+	if (identity)
-+		kvm_stage2_unmap_range(&kvm->arch.mmu, 0,
-+				   min_t(u64, kvm_phys_size(&kvm->arch.mmu),
-+					 PVM_SHADOW_S1_KERNEL_BASE), may_block);
- 	arch->invalidate_seq++;
- 	arch->invalidating--;
- }
-+
-+void kvm_pvm_unmap_all(struct kvm *kvm, bool may_block)
++/* Suspend and live port reconfiguration retain the receiving tty. */
++static inline bool serial8250_keep_rx(struct uart_port *port)
 +{
-+	pvm_unmap(kvm, true, may_block);
++	struct tty_port *tport = &port->state->port;
++	struct tty_struct *tty = tty_port_tty_get(tport);
++	bool keep;
++
++	/* Final close drops the last user before invoking the driver shutdown. */
++	scoped_guard(spinlock_irqsave, &tport->lock)
++		keep = tport->count > 0;
++	keep = keep && tty && !test_bit(TTY_HUPPING, &tty->flags) &&
++	       !test_bit(TTY_HUPPED, &tty->flags);
++
++	tty_kref_put(tty);
++	return keep;
 +}
 +
-+void kvm_pvm_unmap_shadows(struct kvm *kvm, bool may_block)
-+{
-+	pvm_unmap(kvm, false, may_block);
-+}
-diff --git a/arch/arm64/kvm/pvm/mmu.h b/arch/arm64/kvm/pvm/mmu.h
-index e816e4073e63..071444104d9f 100644
---- a/arch/arm64/kvm/pvm/mmu.h
-+++ b/arch/arm64/kvm/pvm/mmu.h
-@@ -103,6 +103,7 @@ int kvm_pvm_init_mmu(struct kvm *kvm);
- int kvm_pvm_init_vcpu_mmu(struct kvm_vcpu *vcpu);
- void kvm_pvm_destroy_mmu(struct kvm *kvm);
- void kvm_pvm_unmap_all(struct kvm *kvm, bool may_block);
-+void kvm_pvm_unmap_shadows(struct kvm *kvm, bool may_block);
- int kvm_pvm_vcpu_select_mmu(struct kvm_vcpu *vcpu, bool may_block);
- int kvm_pvm_select_private_kernel(struct kvm_vcpu *vcpu, unsigned long shadow_seq,
- 				  unsigned long walk_seq);
-diff --git a/arch/arm64/kvm/pvm/tlbi.c b/arch/arm64/kvm/pvm/tlbi.c
-new file mode 100644
-index 000000000000..05d6b1a9f290
---- /dev/null
-+++ b/arch/arm64/kvm/pvm/tlbi.c
-@@ -0,0 +1,34 @@
-+// SPDX-License-Identifier: GPL-2.0-only
+ struct old_serial_port {
+ 	unsigned int uart;
+ 	unsigned int baud_base;
+diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
+index ec4e69e5104e..0853f1fed038 100644
+--- a/drivers/tty/serial/8250/8250_dma.c
++++ b/drivers/tty/serial/8250/8250_dma.c
+@@ -31,14 +31,37 @@ static void __dma_tx_complete(void *param)
+ 	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+ 		uart_write_wakeup(&p->port);
+ 
++	if (dma->shutting_down)
++		goto out;
++
+ 	ret = serial8250_tx_dma(p);
+ 	if (ret || !dma->tx_running)
+ 		serial8250_set_THRI(p);
+ 
++out:
+ 	uart_port_unlock_irqrestore(&p->port, flags);
+ }
+ 
+-static void __dma_rx_complete(struct uart_8250_port *p)
 +/*
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
-+ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
++ * Some controllers (notably classic DW DMA) can invoke the callback
++ * inline from tx_status(). The caller already owns the port lock and
++ * handles that completion. Another task must wait, even on the same
++ * CPU when the port lock is preemptible on PREEMPT_RT.
 + */
-+
-+#include <linux/kvm_host.h>
-+
-+#include <asm/insn.h>
-+#include <asm/kvm_emulate.h>
-+#include <asm/virt.h>
-+
-+#include "mmu.h"
-+#include "tlbi.h"
-+
-+int kvm_pvm_emulate_tlbi(struct kvm_vcpu *vcpu, u32 insn)
++static enum dma_status serial8250_rx_dma_status(struct uart_8250_port *p,
++					       struct dma_tx_state *state)
 +{
-+	u32 crm = sys_reg_CRm(insn);
-+	u32 op2 = sys_reg_Op2(insn);
++	struct uart_8250_dma *dma = p->dma;
++	enum dma_status status;
 +
-+	/* Base EL1 operations; range and OS extensions are not advertised. */
-+	if (!is_pvm_mode() || !vcpu_mode_priv(vcpu) ||
-+	    !aarch64_insn_is_tlbi(insn) || sys_reg_Op1(insn) != 0 ||
-+	    sys_reg_CRn(insn) != 8 || (crm != 3 && crm != 7) ||
-+	    !(op2 <= 3 || op2 == 5 || op2 == 7))
++	lockdep_assert_held_once(&p->port.lock);
++	WRITE_ONCE(dma->rx_query, current);
++	status = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, state);
++	WRITE_ONCE(dma->rx_query, NULL);
++	return status;
++}
++
++static void __dma_rx_complete(struct uart_8250_port *p, bool flush)
+ {
+ 	struct uart_8250_dma	*dma = p->dma;
+ 	struct tty_port		*tty_port = &p->port.state->port;
+@@ -51,10 +74,15 @@ static void __dma_rx_complete(struct uart_8250_port *p)
+ 	 * could acquire port's lock and it might still be ongoing. Don't to
+ 	 * anything in such case.
+ 	 */
+-	dma_status = dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
++	dma_status = serial8250_rx_dma_status(p, &state);
+ 	if (dma_status == DMA_IN_PROGRESS)
+ 		return;
+ 
++	/* Only an explicit flush can consume a paused transfer at shutdown. */
++	if (dma->shutting_down && dma_status != DMA_COMPLETE &&
++	    !(flush && dma_status == DMA_PAUSED))
++		return;
++
+ 	count = dma->rx_size - state.residue;
+ 
+ 	copied = tty_insert_flip_string(tty_port, dma->rx_buf, count);
+@@ -71,15 +99,15 @@ static void dma_rx_complete(void *param)
+ 	struct uart_8250_dma *dma = p->dma;
+ 	unsigned long flags;
+ 
++	if (READ_ONCE(dma->rx_query) == current)
++		return;
++
+ 	uart_port_lock_irqsave(&p->port, &flags);
+ 	if (dma->rx_running)
+-		__dma_rx_complete(p);
++		__dma_rx_complete(p, false);
+ 
+-	/*
+-	 * Cannot be combined with the previous check because __dma_rx_complete()
+-	 * changes dma->rx_running.
+-	 */
+-	if (!dma->rx_running && (serial_lsr_in(p) & UART_LSR_DR))
++	/* Deliver a completed block on suspend, but don't rearm the UART. */
++	if (!dma->shutting_down && !dma->rx_running && (serial_lsr_in(p) & UART_LSR_DR))
+ 		p->dma->rx_dma(p);
+ 	uart_port_unlock_irqrestore(&p->port, flags);
+ }
+@@ -96,6 +124,9 @@ int serial8250_tx_dma(struct uart_8250_port *p)
+ 	int i;
+ 	int ret;
+ 
++	if (dma->shutting_down)
 +		return 0;
 +
-+	/* Discard software translations too, or hardware can refill stale data. */
-+	write_lock(&vcpu->kvm->mmu_lock);
-+	kvm_pvm_unmap_shadows(vcpu->kvm, true);
-+	write_unlock(&vcpu->kvm->mmu_lock);
-+	kvm_incr_pc(vcpu);
-+	return 1;
-+}
-diff --git a/arch/arm64/kvm/pvm/tlbi.h b/arch/arm64/kvm/pvm/tlbi.h
-new file mode 100644
-index 000000000000..614f5494b347
---- /dev/null
-+++ b/arch/arm64/kvm/pvm/tlbi.h
-@@ -0,0 +1,23 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+/*
-+ * Copyright (C) 2026 Huawei Technologies Co., Ltd.
-+ * Author: Kunkun Jiang <jiangkunkun@huawei.com>
-+ */
+ 	if (dma->tx_running) {
+ 		if (up->x_char) {
+ 			dmaengine_pause(dma->txchan);
+@@ -185,7 +216,7 @@ int serial8250_rx_dma(struct uart_8250_port *p)
+ 	struct uart_8250_dma		*dma = p->dma;
+ 	struct dma_async_tx_descriptor	*desc;
+ 
+-	if (dma->rx_running)
++	if (dma->shutting_down || dma->rx_running)
+ 		return 0;
+ 
+ 	serial8250_do_prepare_rx_dma(p);
+@@ -214,7 +245,9 @@ void serial8250_rx_dma_flush(struct uart_8250_port *p)
+ 		return;
+ 
+ 	dmaengine_pause(dma->rxchan);
+-	__dma_rx_complete(p);
++	__dma_rx_complete(p, true);
++	/* A terminated cookie may later report COMPLETE with no valid residue. */
++	dma->rx_running = 0;
+ 	dmaengine_terminate_async(dma->rxchan);
+ }
+ EXPORT_SYMBOL_GPL(serial8250_rx_dma_flush);
+@@ -311,6 +344,8 @@ int serial8250_request_dma(struct uart_8250_port *p)
+ 		goto err;
+ 	}
+ 
++	scoped_guard(uart_port_lock_irqsave, &p->port)
++		dma->shutting_down = false;
+ 	dev_dbg_ratelimited(p->port.dev, "got both dma channels\n");
+ 
+ 	return 0;
+diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
+index 3b6444f42221..c6809c02383d 100644
+--- a/drivers/tty/serial/8250/8250_mtk.c
++++ b/drivers/tty/serial/8250/8250_mtk.c
+@@ -129,7 +129,8 @@ static void mtk8250_dma_rx_complete(void *param)
+ 
+ 	tty_flip_buffer_push(tty_port);
+ 
+-	mtk8250_rx_dma(up);
++	if (!dma->shutting_down)
++		mtk8250_rx_dma(up);
+ 
+ 	uart_port_unlock_irqrestore(&up->port, flags);
+ }
+diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
+index 181916d964f9..a8f7b3751d35 100644
+--- a/drivers/tty/serial/8250/8250_omap.c
++++ b/drivers/tty/serial/8250/8250_omap.c
+@@ -767,12 +767,11 @@ static void omap_8250_shutdown(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
+ 	struct omap8250_priv *priv = port->private_data;
++	bool keep_rx = serial8250_keep_rx(port);
+ 
+ 	guard(serial8250_rpm)(up);
+ 
+ 	flush_work(&priv->qos_work);
+-	if (up->dma)
+-		omap_8250_rx_dma_flush(up);
+ 
+ 	serial_out(up, UART_OMAP_WER, 0);
+ 	if (priv->habit & UART_HAS_EFR2)
+@@ -780,12 +779,25 @@ static void omap_8250_shutdown(struct uart_port *port)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	scoped_guard(uart_port_lock_irq, port) {
++		if (up->dma) {
++			/* Prevent a completion from rearming RX after the flush. */
++			up->dma->shutting_down = true;
++			if (keep_rx)
++				omap_8250_rx_dma_flush(up);
++			else
++				up->dma->rx_running = 0;
++		}
+ 		up->ier = 0;
+ 		serial_out(up, UART_IER, 0);
+ 	}
+ 
+ 	disable_irq_nosync(port->irq);
+ 
++	/* Discarding RX bypasses the normal end-of-transfer unmask. */
++	if (priv->habit & UART_HAS_RHR_IT_DIS)
++		serial_out(up, UART_OMAP_IER2, serial_in(up, UART_OMAP_IER2) &
++			   ~UART_OMAP_IER2_RHR_IT_DIS);
 +
-+#ifndef __ARM64_KVM_PVM_TLBI_H__
-+#define __ARM64_KVM_PVM_TLBI_H__
+ 	serial8250_release_dma(up);
+ 	up->dma = NULL;
+ 
+@@ -963,6 +975,8 @@ static void __dma_rx_complete(void *param)
+ 
+ 	/* Synchronize UART_IER access against the console. */
+ 	guard(uart_port_lock_irqsave)(&p->port);
++	if (dma->shutting_down)
++		return;
+ 
+ 	/*
+ 	 * If the tx status is not DMA_COMPLETE, then this is a delayed
+@@ -1019,6 +1033,9 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
+ 	/* Port locked to synchronize UART_IER access against the console. */
+ 	lockdep_assert_held_once(&p->port.lock);
+ 
++	if (dma->shutting_down)
++		return 0;
 +
-+#include <linux/types.h>
+ 	if (priv->rx_dma_broken)
+ 		return -EINVAL;
+ 
+@@ -1088,14 +1105,19 @@ static void omap_8250_dma_tx_complete(void *param)
+ 
+ 	uart_xmit_advance(&p->port, dma->tx_size);
+ 
++	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
++		uart_write_wakeup(&p->port);
 +
-+struct kvm_vcpu;
++	if (dma->shutting_down) {
++		priv->delayed_restore = 0;
++		return;
++	}
 +
-+/*
-+ * Validate base EL1 operations and perform conservative full invalidation.
-+ * Range and Outer Shareable extensions are not accepted.
-+ * Return one after full invalidation and PC advancement, or zero if rejected.
-+ * Call from a sleepable host context without mmu_lock held. This function
-+ * acquires mmu_lock, and the full unmap may drop the lock and reschedule.
-+ */
-+int kvm_pvm_emulate_tlbi(struct kvm_vcpu *vcpu, u32 insn);
-+
-+#endif /* __ARM64_KVM_PVM_TLBI_H__ */
+ 	if (priv->delayed_restore) {
+ 		priv->delayed_restore = 0;
+ 		omap8250_restore_regs(p);
+ 	}
+ 
+-	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+-		uart_write_wakeup(&p->port);
+-
+ 	if (!kfifo_is_empty(&tport->xmit_fifo) && !uart_tx_stopped(&p->port)) {
+ 		int ret;
+ 
+@@ -1122,7 +1144,7 @@ static int omap_8250_tx_dma(struct uart_8250_port *p)
+ 	int skip_byte = -1;
+ 	int ret;
+ 
+-	if (dma->tx_running)
++	if (dma->shutting_down || dma->tx_running)
+ 		return 0;
+ 	if (uart_tx_stopped(&p->port) || kfifo_is_empty(&tport->xmit_fifo)) {
+ 
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 5647ea54d585..3aa7973abc83 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -2424,6 +2424,7 @@ static int serial8250_startup(struct uart_port *port)
+ void serial8250_do_shutdown(struct uart_port *port)
+ {
+ 	struct uart_8250_port *up = up_to_u8250p(port);
++	bool keep_rx = serial8250_keep_rx(port);
+ 	u32 lcr;
+ 
+ 	serial8250_rpm_get(up);
+@@ -2433,6 +2434,13 @@ void serial8250_do_shutdown(struct uart_port *port)
+ 	 * Synchronize UART_IER access against the console.
+ 	 */
+ 	scoped_guard(uart_port_lock_irqsave, port) {
++		if (up->dma) {
++			up->dma->shutting_down = true;
++			if (keep_rx)
++				serial8250_rx_dma_flush(up);
++			else
++				up->dma->rx_running = 0;
++		}
+ 		up->ier = 0;
+ 		serial_port_out(port, UART_IER, 0);
+ 	}
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index 0b588273f947..5b7895a5bb57 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -10,6 +10,7 @@
+ #include <linux/module.h>
+ #include <linux/tty.h>
+ #include <linux/tty_flip.h>
++#include <linux/tty_ldisc.h>
+ #include <linux/slab.h>
+ #include <linux/sched/signal.h>
+ #include <linux/init.h>
+@@ -1878,11 +1879,14 @@ static void uart_hangup(struct tty_struct *tty)
+ 
+ 	pr_debug("uart_hangup(%d)\n", tty->index);
+ 
+-	guard(mutex)(&port->mutex);
+-	uport = uart_port_check(state);
+-	WARN(!uport, "hangup of detached port!\n");
++	scoped_guard(mutex, &port->mutex) {
++		uport = uart_port_check(state);
++		WARN(!uport, "hangup of detached port!\n");
++		/* An open waiting for carrier has started RX but is not active yet. */
++		scoped_guard(spinlock_irqsave, &port->lock)
++			if (!tty_port_active(port) && !port->blocked_open)
++				return;
+ 
+-	if (tty_port_active(port)) {
+ 		uart_flush_buffer(tty);
+ 		uart_shutdown(tty, state);
+ 		scoped_guard(spinlock_irqsave, &port->lock)
+@@ -1894,6 +1898,8 @@ static void uart_hangup(struct tty_struct *tty)
+ 		wake_up_interruptible(&port->open_wait);
+ 		wake_up_interruptible(&port->delta_msr_wait);
+ 	}
++	/* Discard RX queued after ldisc hangup. The tty lock excludes reopen. */
++	tty_ldisc_flush(tty);
+ }
+ 
+ /* uport == NULL if uart_port has already been removed */
+
+-- 
+2.53.0
+
 
