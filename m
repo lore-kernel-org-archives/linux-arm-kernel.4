@@ -2,106 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52528606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 00:17:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A408606A334
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 00:18:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WO6hmSoW;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RVV8aKxm;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XqJCW5o0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lpsW4BBT;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SELKVjjy;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fVy3XXHV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+tu3vfV8pAIp3dC0Nn9E1QjrepyTZsOqQ38Y1baLDxA=; b=WO6hmSoWS5S2u0
-	FlE5kLY8Cn0Zxpo3UzkD9Iwr8SqpF575NS6OMzQRmzY213bBFvquvQxUj4ky4ry6Sbp1i60g/HzTR
-	thc0MI6qtEZYjvtfetj8Yq7THnH3Fb/ZfchafMfOxCpBYwfuI0MYTE3MHoeGBCmv6Xt8j1ov7aMmK
-	x7Dh+zAowYnY+VDuwAnxDd+gw2Gx5R8P73OTabR5Fs0WBE0PcXvc73nUqGlIFpK63SwvEQEyLrA4T
-	+74fWEJED3gZeXDw0ARgXYTHOU14SQ0C5in1mnedJ7tpxaU7yiBNLOxrzQnc9BwHVO7rO7eqBN9Xf
-	EzAld1gIwBat+FXiU5MA==;
+	List-Owner; bh=/88ucOxvRqtrO8lVVhyXojBYM5BWO3tqoK26ja1UxT0=; b=lpsW4BBTouucqp
+	XbjODw1zfzO4ApXwvVXKy1fyM6a5yrkUV62ot81NM44zWB2brWrYuxTUr4pWWtXlYSy5l8R/onRQo
+	/jgpPhUON7Y8ccHNSkBrJPtcTUdzh9qlwkprxEe6WklOeKra7L04/KsI8B0vvcTQZCqVSGf6bJqUg
+	Qmos8QzN32QGOfEAkqPQumz81u16qFczQH0YZxsAfnRLbdcZ03M7+4oOs5kFLat1RQm7TcHYt4kf0
+	Ts2RfXIsFmORuTez1k/8wMk70MCFAvOzRVadw0zIcRGXXD7r5sOaWhkg64Nm/cE8UFY95BApep+6H
+	9XdrSmQ63lfLhq89imwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgA32-0000000BosY-1DTs;
-	Wed, 23 Dec 2026 00:17:40 +0000
+	id 1xgA3P-0000000BpAr-2eUx;
+	Wed, 23 Dec 2026 00:18:03 +0000
 Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgA2z-0000000Boq8-39oF
+	id 1xgA37-0000000BowK-38aH
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 00:17:39 +0000
+	Wed, 23 Dec 2026 00:17:47 +0000
 Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKawme134675
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 00:17:36 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BMKawmg134675
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 00:17:44 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	+tu3vfV8pAIp3dC0Nn9E1QjrepyTZsOqQ38Y1baLDxA=; b=RVV8aKxmxVj0t7vj
-	0hHipuy4OheKxaK6adG3lFT5IV00tHxvh/9+D5FNxWDH8i/oVgLM6mNmVOq4WKOj
-	7Vc3aultEzmEgKBzpn77gmeGq5McEt2e8MLYt+Q/qvs8clrYQGEzVBOwNGFWdbcy
-	Co3VElfiAVmdzcqZDxHftelAcRDVWpnaS6uHWnwMjK3gAtTWUAghJPQTQarDmS1T
-	f0Y3DT8KIKyJt+NLRawjV7iIBd4u2mUHdRqkkeHX/QO1svjrCf/IlGJmUDNeuYmq
-	l4A7EALV/waXLlQZWDfluCmdXQrGgPMgJZbc9btBRitFVkrVFVL4Z6quY2dnMWd3
-	GKWk9A==
-Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb1qu2-1
+	/88ucOxvRqtrO8lVVhyXojBYM5BWO3tqoK26ja1UxT0=; b=SELKVjjyGt8Q/wbL
+	Z8dtIeFQm9/u4ne8hrPmAJWVZfpZyIdRn9atILUaRGKDpK/voP7dhsDhqFTU4yKq
+	jjf682pg5TYer602jm7b7wW01ZTUV8Ah1cXteEwiXZy4HIz+X3Soun+u+v1KCIck
+	x70QmC2x8R4arLMe9Pis1/Sam3wBO+9cBrNczdinCJkkRqKaLEmYVxRdPfpB2QGr
+	ej/3Xv7KivsJ8WuhTFSvx4HBVBrjG8Ntm32uKnlJbv4fV+CASlBRt6QwuNX7jJ52
+	mLZrXlgXWuqvgz92JUFT4LzkjODku6mYBMeFNAdBcY6Z7p9ys8AI2PsmNSkRPahD
+	4CtNIQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jqujb1qva-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 00:17:36 +0000 (GMT)
-Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-9531089004bso239433685a.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 16:17:36 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 00:17:44 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-953314b4437so262711985a.3
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 16:17:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797985056; x=1798589856; darn=lists.infradead.org;
+        d=oss.qualcomm.com; s=google; t=1797985064; x=1798589864; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+tu3vfV8pAIp3dC0Nn9E1QjrepyTZsOqQ38Y1baLDxA=;
-        b=XqJCW5o0TYICUXGpgqXPlqGSzJYqCn5T91M1PfF4vIl6lfNffSOnPdRiG+FwiNkdGf
-         T/nb3l4MwSY5KUA9iB3Pdc5bUvqYR9Ohzyi6SXa0MZtuHOmsNhAuukRXvptK/4l2k7G2
-         EC9AUulfxDXlmFigxYDc+Fh/m0biwFLv0C/CKxgCIJiAPHOVsabHkpBTu9yoDD/3bkdA
-         hDsN5FOxu4xf/6zhzW07gHW0nIQvqzLnbngO+Ytowu5233Z+GB/h69WX0Cfdk3qEtwd5
-         dOYnpm3D4OJUhN0PhlNrw7p3tAAiTdMMmvH3prETtxdn6GZN1IpzYVKjO9OJjrOqIXoX
-         bWqQ==
+        bh=/88ucOxvRqtrO8lVVhyXojBYM5BWO3tqoK26ja1UxT0=;
+        b=fVy3XXHVbDFVTbO9i2xYq9LzKu5/JcO8p6r6S0zGDzLn7Qi6tqvOMC9EXV6sd5AqJY
+         wVDxtLHzNztJb5MykrKCAlMPZKIRCzdOBM0cpJDcdBHzat511QE9jSDrOZDQpxkHwTLF
+         Im6mTCKlqG99iwNqYirYxmvQQJ1t2ob+Otl9oglUpEUfpJZXJ14gBGkHKYit7aVfp5aE
+         3una278tDfd9nKSJg4TUih3DO0SVWfgIOzW8np+cAIoZL5NtLq3aOXkBU2QHFyFPIZg8
+         19MM0AaKSyPRJTCMOuCPW105du0HMHZX3hBQUP7JK4+pbVjerOtbpEWLD5ykxSLrZqGm
+         J9eA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797985056; x=1798589856;
+        d=1e100.net; s=20260707; t=1797985064; x=1798589864;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+tu3vfV8pAIp3dC0Nn9E1QjrepyTZsOqQ38Y1baLDxA=;
-        b=x5Dq82u66xOhStY6DucMKHXV2dDFLBFed08kBjfBZFfIi8upkDW7eHp1OvZQniFluV
-         uhbMHfocy5bfLiA1cWWSMZ7mH7oSw36b66+mTDz/GKruAyMRHUvT6uIPG9cDFxnT/2kc
-         T0hl03wcOAo0Lt8x+BdNu3Xmewa4x7JE7EDlzdEBxP1305uDpUp8SQ0uZ0yGWrQ73Nwb
-         hsG4eHoLzz3uyqXWSKvzyfBvBbSX6URsr6AsY4bQ6m+wVojpghtNKfjoO/qGxgXbSEU6
-         5uHpHWIsFnOzC15utc+50D3Sai5JaxGfOiK8PPAdy8NH4Ed9S+MImZzk5NcNsmUsXXqZ
-         s0hQ==
-X-Forwarded-Encrypted: i=1; AL+hErHkAMZtYqTOw7vqkBBBbf652k7yjMz0sni4tgEPu5IJDS9YJms9n/0cta21qv4g5LrcgSW2ZRyDxxvHIN4+Q11/@lists.infradead.org
-X-Gm-Message-State: AB4q+uHB+TfFI+2VbecAyQXqayS3e26mjkEPeV9T473il07FDLp2fOIQ
-	WOXANhvNGLaqEB3kwgOZlKxLdzpJADvCaWDPmFX6N/4UB+gXhxzTIbhOAx5qxdFW02NIP4ou7sQ
-	/c6Rj6+jra5eUzxip2E6CMMnGjhASmhcCcEd1SbaJ8BqoxH5JL7oksBTDm1WgsLxHuO++5tiACA
-	p8SQ==
-X-Gm-Gg: AZFdTZd4TKATB4tZCKtec+Fpaf5aJI1V/r/Xgms1Yt9L62dqvKsLcaKSaYwaJojBwNI
-	C3b0UcyIWeopcvL6BFbC7QZImOgMp8DyPEKnT/RLVtWhauEeaWMRMETBtY0gt+ITYGRnplh0Mlz
-	bksWQZXH108eJeWqv5zQmmr2M6aB/ObCTvlNYNX0S5lsjtPTjOrsjMYG8s3pPP2Qe0jSm08aAsz
-	UMFGgBEPIvPIwQgLDqy/MYAMv6cdHfSLavNUTNOoqicIg1JLY/lesgfVW9x3AGMbV+TE3K1vkwP
-	wEYSNmiG7xn8WqNWWhCqaWbRTKmAlfnm66AVSktVtvS9yhJRiALjy3qqJYdhegLXmo67nCT2Keh
-	d7kSKwZOwDI1VXEov6Cm7Pgbg/2CfKXdE58Vj3W5ND6qA+7VDlC0E1jrSF7vcya0E/6Wx0x+eyQ
-	qHCX9crJpwf1oZfWDiV3G9YOJ7cyO+A3yqHTMO5UCrkoUhWSygqJ3SwlHrhYX2GoPryQj8Rd2j
-X-Received: by 2002:a05:620a:541b:10b0:954:3482:d5ca with SMTP id af79cd13be357-955a1c82e6cmr737019285a.21.1797985055814;
-        Tue, 22 Dec 2026 16:17:35 -0800 (PST)
-X-Received: by 2002:a05:620a:541b:10b0:954:3482:d5ca with SMTP id af79cd13be357-955a1c82e6cmr737015985a.21.1797985055342;
-        Tue, 22 Dec 2026 16:17:35 -0800 (PST)
+        bh=/88ucOxvRqtrO8lVVhyXojBYM5BWO3tqoK26ja1UxT0=;
+        b=cQfhPReA7uH2hN5tsPCqRObVKW3guGkibuLrpxlGHd1Vo4gHZOc+PhLX73QahPzpp6
+         lySPCvB1RZj+B0aHaKCH0qb/X24as079lGnMvWoc+//h0ChSw7gLU/AG4Ebvq5xWkQ5c
+         RX8VXYCvJo1RNtuxJE8fewhEHgH92EcT4hO1+iyH2OxToLr8B4FCn1UZc2D+M9Ic5eNj
+         VDkQDqjQGsOuR3j16bIsgzSDVyCLBRFK+Tky868jEWQA848bAnRMqnAoTfWduXmUtkwm
+         3U7x8rO+TUCE1uCTOzTZE/Mrt1ym/CpL4fNI3hl62wGnWSnPB7ikwcXdmJXMpcumQ8o7
+         pLuQ==
+X-Forwarded-Encrypted: i=1; AL+hErFMO0f6ESr2Ks6W80ESj8BMn+MsGI6K2D6+ZwiRuQJ5z8KtzNe+u6rturQPBxcQEilzXP95RrtPOgWLHQBTmQJ2@lists.infradead.org
+X-Gm-Message-State: AB4q+uFl2iGWFak8fNdbngo2xxhRbdamahku2/atbY5BiaZx26BZOkxt
+	JBhCCYti4OKa9jif5EDNCPDEVAxzCGo3ivWV8YZEvBzg6DAypGjpZdwIp7hq46YPLwE/YP3W4nG
+	SXC3Ta7CKZk8R5JoRxOEZ8gDpcWMf45qfRkVgCv1CyIO4oDnRHKAHZpe3JU9sr4S19oaXRBGchA
+	wFJQ==
+X-Gm-Gg: AZFdTZdUFZH6/s2W8zsCPsEmoyzCq/xfmGEnpFfonFwG7JXVaJE4ThI78Sf66cnjcvM
+	5EbwftU7A8EaMogiiHdAs1oyf9kfjmJnZekhr7uTh3cPe/V3f39nZmrE2Odxvr+el4ehYrqcRFb
+	p6DzX/u6Dj9UzBUf1DsCyvxOpGRuDNLFR8/Cd8wYc6IQVl4G8nb5IVD5tBflbq1XyZWinaHj9U6
+	3J1r3oizsqKoR1W0Ls94aKyTbDRN12gXKSwd/iS1dEdcpFUJlCyfbiL85FScC9XywJQfpWpsgoP
+	5dkkn2lMaZI+9LG/d5GsXfa1r9EGnAuVOskDqKdJ0iQVJesdGd3WROLyI1NE8nsHUJ3groLZwQz
+	qNfl8Ghvl5VVUT30gf5H+KdGO/jkH4H+TMZ9KbGd2F7NELyHoUMbi3YrSOv3d0NDQM/euzMLi6m
+	4imypZY5sfw85Pq3d3RGxvBcbduQRjbxMSjEIpmeYeEjCDhqFUxpR4VIP6q6CnrdLucUGea+HE
+X-Received: by 2002:a05:620a:198b:b0:94c:4b89:2e5b with SMTP id af79cd13be357-9562c002d8bmr692437385a.56.1797985063965;
+        Tue, 22 Dec 2026 16:17:43 -0800 (PST)
+X-Received: by 2002:a05:620a:198b:b0:94c:4b89:2e5b with SMTP id af79cd13be357-9562c002d8bmr692433785a.56.1797985063564;
+        Tue, 22 Dec 2026 16:17:43 -0800 (PST)
 Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm28488521fa.22.2026.12.22.16.17.32
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3be4b65e1bdsm28488521fa.22.2026.12.22.16.17.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 16:17:32 -0800 (PST)
+        Tue, 22 Dec 2026 16:17:41 -0800 (PST)
 From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Wed, 23 Dec 2026 02:16:58 +0200
-Subject: [PATCH v3 04/19] iommu/qcom: don't report faults on context banks
- without a domain
+Date: Wed, 23 Dec 2026 02:17:00 +0200
+Subject: [PATCH v3 06/19] iommu/qcom: keep the driver data until the
+ context banks are removed
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261223-msm8974-iommu-upstream-v3-4-4a3c5e71e61f@oss.qualcomm.com>
+Message-Id: <20261223-msm8974-iommu-upstream-v3-6-4a3c5e71e61f@oss.qualcomm.com>
 References: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
 In-Reply-To: <20261223-msm8974-iommu-upstream-v3-0-4a3c5e71e61f@oss.qualcomm.com>
 To: Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>,
@@ -121,36 +121,37 @@ Cc: iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org,
         linux-clk@vger.kernel.org,
         =?utf-8?q?Micha=C5=82_Szczepaniak?= <m.szczepaniak.000@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3172;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1276;
  i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=Diec0FN16Zz06FBQAS4twfdqfyZScZvxh8xHgDYweRA=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxL+I/IKrLnA4Hr5JXUnLv6OxlGeSKVf1xGFd
- KmXO17XexyJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysS/gAKCRCLPIo+Aiko
- 1XY6CACMXUm0dGhLwl5tr7LHcEWirrYZNLfzzDquR78Ml2/6WyltqWh1qcw59f0PffCDexKg3HV
- 2eqW0r62ByUU5fNhFbmzWTLtS+nll5MAERd9h2dJf/MSZX69zfxYC7BfzydbeIZotRT79dtZaml
- 7dBLBxI6QxCA9sHUxaaMenOu3M/0wTxZqPf6pRs+6FGGDUFrwq6yJQQMo0g4y2nznDHCPttb8V6
- ztqeOqz7RFuZyDPsznUF2x+4IHIdgpc7H0++j47vSC/R8faHqbWVnLUwBk8HVXQ5E3GohsVdY5N
- WQGlny5vevQdsxW2CVox4dry0hQi2bW/d59huAtNIGkxDP5O
+ bh=CQqwn9Cyn/QEJQkDiJICVrXeiyXgT5VKyZE4oNUJoNU=;
+ b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrKxL/9uyZ3LJP0yP1hCYhjpZ9zkIlDP5sRAmBj
+ Tqx1N3Q8oqJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCaysS/wAKCRCLPIo+Aiko
+ 1SEzB/9Pranr9bZuFaph3AcM0gLqmAjTV/h09AhSBbuLg+2NSHJ10vB5v2/W6BtR2yXWROHuKza
+ O49lM5rkDRr5JYJVsgi3kStQM6kC4Ems0/FXwJ9dEQYkB5QroU/FTKKjiHcJETNjfKjUUi8nzRA
+ 1c/chhshjh1v7w9vwc5yCC1+PwtL6XYwEpf41q6yqqY9FugyOMBqZmXujxHHS4trNysHdgYNMl9
+ ROn2odeK0a0r5xxr89OJ3MrhMCuzOq3T0OyvGvOFjnvvloLyNE/PG0jbI8kE5gIg77/p+ppDKHt
+ ojr4KUZPn3r8xcCI6sC8D5wBozRFCBxNTcdY79lM7QuYmP2L
 X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
  fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-GUID: UV1VS-5XuQLmLo9ywbQiNUdmEz7bkrkW
-X-Proofpoint-ORIG-GUID: UV1VS-5XuQLmLo9ywbQiNUdmEz7bkrkW
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX2ZjYf88l4zs6
- QfyC5UrHhM1Ri3GhjowQFF3TLh51aJ0OYswhLTyLscTNt3Yyp1KPDCPmsv9G2L8w1jr3c3F1VJf
- k0Q91Qj8ogdardAonzz3fIDKM344gEM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX5N0cc+8skB0x
- oihS0NPEJVFnLs3upWflr5Tz3GMO1SdkQfz75AVQo/D2AojLK9HMB+MNUrbsn99YS6y8jqeAaxU
- kBZQ/C8SjhIRKg5zKToLmYQ/nFT64Mn544Id8FofWcrQjaHBQaH9kJpWVPPKlxy//1tVUE/hdEX
- +ai22Sp6uX2Cauda9n8RFRIwIrGwCe+56hqtpcjlzoSULiOc8CH/C5g/CrvM06g0f1cSS18gOxg
- U/xeRrfR8kuYkwdlew3iWP0MaXBi0iGTMc0mllicKiMwIUapptV3H71RCY7mN+Vd2PN+iqZ0v9R
- Aw+KMoM0Ix40P1MJPebu+P+x+9yXR938S4OoI/kK5qhH99Lkd37posaO/Rb6OQYHzFWCF/oL0ss
- QwyGb+Se9cxGYqv2+asjSOYtRQI0lBKej/9CW9qx6zQx9SB6g0sHx3UX4WpgR7TBL14tgXzQr8F
- ypD2UmKju9NdlXCVXYg==
-X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b1320 cx=c_pps
- a=HLyN3IcIa5EE8TELMZ618Q==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22 a=EUspDBNiAAAA:8
- a=bieYQG2z9jeEDpsVe9MA:9 a=QEXdDO2ut3YA:10 a=bTQJ7kPSJx9SKPbeHEYW:22
+X-Proofpoint-GUID: CjNL065U4Jq4rIryX-jzIrsd2PspNgQH
+X-Proofpoint-ORIG-GUID: CjNL065U4Jq4rIryX-jzIrsd2PspNgQH
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX2YATY64jeOSc
+ iKvrIMEe0KyCk6Q2HP+9JsIjqNWuWun6amXftDwiXfwKaf9qVFp3/31LjEb2Nyv+kCSbLEvOdZk
+ O1lrfs0W0wP6/0B+tljxBw3mskp8JUI=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIzMDAwMCBTYWx0ZWRfX5FMKdcFP7eoe
+ JZl6XslkTqM1j4DDdSepBJ5f+wU1U4S+pp0twAbMsJOGF6U4fRTMSwIDTgY+sc5sF/nvlov+YQz
+ EDB/SoI2A5e2xlEJhjG61/M3LYTuc6Il1szNJ1GnEL1jdo5g9K4Mmc1u1Mply8FDBhQHl+YcvEX
+ w19WJJv/qHjG889B3JSW5Rko0fkdL5cqv0FG7cWbRgR8efFqMqIGa/MBdyvm9BQSjd8odaiQ2St
+ 6z8IEanUuhyroN8Y8hkFQaCb+MvIorc/bEOUVdXDlT6Hi5508oYpMkhLh1dYNJeVaBBDDfAQoV3
+ dik1Iz/yKtNFhgij570M6+BbHyQxMoJHDZ+wSbwiCNHVbc2aYE4leHFnhkzv9QrmRDlBy8QkZc3
+ 4XIMkEOC/MrFm/bxLJyMnTwuNtFxkRdQQoIdTPlw3q2u1VAFQXO1usD8eXdbHZhRRMcXahdTJXU
+ OdPZgjlcddbqrSkX6ow==
+X-Authority-Analysis: v=2.4 cv=KKrPn1Fo c=1 sm=1 tr=0 ts=6b2b1328 cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=6ZCeNK5MqKdK-BKm:21 a=xqWC_Br6kY4A:10
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=EUspDBNiAAAA:8 a=ikV5Ti71GcHY-YUSzksA:9 a=QEXdDO2ut3YA:10
+ a=PEH46H7Ffwr30OY-TuGO:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-22_07,2026-12-22_02,2025-10-01_01
@@ -161,8 +162,8 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612230000
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_161737_935521_4CCA00F3 
-X-CRM114-Status: GOOD (  21.75  )
+X-CRM114-CacheID: sfid-20261222_161745_907920_2F0D4C49 
+X-CRM114-Status: GOOD (  15.76  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -182,90 +183,33 @@ X-Spam-Status: No, score=-20.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A context bank can raise a fault before any domain has been attached to
-it, for example if the bootloader left it enabled. The fault handler
-passes ctx->domain to report_iommu_fault() unconditionally, which then
-dereferences the NULL domain. Detaching the domain races with the
-handler in the same way: nothing stops the handler from loading the
-pointer before the detach clears it and using it after the core has
-freed the domain.
+Unbinding the IOMMU oopses in qcom_iommu_ctx_remove(): the context bank
+devices are children populated with devm_of_platform_populate(), so they
+are only removed by devres after qcom_iommu_device_remove() has already
+cleared the parent's driver data, and ctx_remove dereferences the NULL
+it gets from dev_get_drvdata(pdev->dev.parent).
 
-Read the domain pointer once in the handler and only report the fault
-if a domain is attached, log it otherwise. When detaching, wait for a
-running handler to finish after clearing the pointer.
+Drop the explicit platform_set_drvdata(pdev, NULL). The driver core
+clears the driver data itself, after releasing the devres resources.
 
-Fixes: 049541e178d5 ("iommu: qcom: wire up fault handler")
+Fixes: 0ae349a0f33f ("iommu/qcom: Add qcom_iommu")
 Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
 ---
- drivers/iommu/arm/arm-smmu/qcom_iommu.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/iommu/arm/arm-smmu/qcom_iommu.c | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/drivers/iommu/arm/arm-smmu/qcom_iommu.c b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-index 8e2fb0fd22ff..32dfbb04b002 100644
+index 2277ab8263fa..26a8a94c64b0 100644
 --- a/drivers/iommu/arm/arm-smmu/qcom_iommu.c
 +++ b/drivers/iommu/arm/arm-smmu/qcom_iommu.c
-@@ -61,6 +61,7 @@ struct qcom_iommu_ctx {
- 	bool			 secure_init;
- 	bool			 secured_ctx;
- 	u8			 asid;      /* asid and ctx bank # are 1:1 */
-+	int			 irq;
- 	struct iommu_domain	*domain;
- };
+@@ -936,7 +936,6 @@ static void qcom_iommu_device_remove(struct platform_device *pdev)
+ 	struct qcom_iommu_dev *qcom_iommu = platform_get_drvdata(pdev);
  
-@@ -191,6 +192,7 @@ static const struct iommu_flush_ops qcom_flush_ops = {
- static irqreturn_t qcom_iommu_fault(int irq, void *dev)
- {
- 	struct qcom_iommu_ctx *ctx = dev;
-+	struct iommu_domain *domain;
- 	u32 fsr, fsynr;
- 	u64 iova;
- 
-@@ -202,7 +204,8 @@ static irqreturn_t qcom_iommu_fault(int irq, void *dev)
- 	fsynr = iommu_readl(ctx, ARM_SMMU_CB_FSYNR0);
- 	iova = iommu_readq(ctx, ARM_SMMU_CB_FAR);
- 
--	if (report_iommu_fault(ctx->domain, ctx->dev, iova, 0)) {
-+	domain = READ_ONCE(ctx->domain);
-+	if (!domain || report_iommu_fault(domain, ctx->dev, iova, 0)) {
- 		dev_err_ratelimited(ctx->dev,
- 				    "Unhandled context fault: fsr=0x%x, "
- 				    "iova=0x%016llx, fsynr=0x%x, cb=%d\n",
-@@ -270,7 +273,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
- 
- 		/* Secured QSMMU-500/QSMMU-v2 contexts cannot be programmed */
- 		if (ctx->secured_ctx) {
--			ctx->domain = domain;
-+			WRITE_ONCE(ctx->domain, domain);
- 			continue;
- 		}
- 
-@@ -310,7 +313,7 @@ static int qcom_iommu_init_domain(struct iommu_domain *domain,
- 
- 		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, reg);
- 
--		ctx->domain = domain;
-+		WRITE_ONCE(ctx->domain, domain);
- 	}
- 
- 	/* Publish page table ops for map/unmap */
-@@ -418,7 +421,8 @@ static int qcom_iommu_identity_attach(struct iommu_domain *identity_domain,
- 		/* Disable the context bank: */
- 		iommu_writel(ctx, ARM_SMMU_CB_SCTLR, 0);
- 
--		ctx->domain = NULL;
-+		WRITE_ONCE(ctx->domain, NULL);
-+		synchronize_irq(ctx->irq);
- 	}
- 	pm_runtime_put_sync(qcom_iommu->dev);
- 	return 0;
-@@ -727,6 +731,7 @@ static int qcom_iommu_ctx_probe(struct platform_device *pdev)
- 	irq = platform_get_irq(pdev, 0);
- 	if (irq < 0)
- 		return irq;
-+	ctx->irq = irq;
- 
- 	if (of_device_is_compatible(dev->of_node, "qcom,msm-iommu-v2-sec"))
- 		ctx->secured_ctx = true;
+ 	pm_runtime_force_suspend(&pdev->dev);
+-	platform_set_drvdata(pdev, NULL);
+ 	iommu_device_sysfs_remove(&qcom_iommu->iommu);
+ 	iommu_device_unregister(&qcom_iommu->iommu);
+ }
 
 -- 
 2.47.3
