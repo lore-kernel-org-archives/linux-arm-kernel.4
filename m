@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D40C606A336
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 16:45:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7560606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 16:45:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EarCQlKh;
-	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=YssqcvI5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EtLnKdzX;
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=t9V+HLUD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=cRFNF4/52htwpNA6LeyL4ec8mVNqm6ATvLbKitZQLTE=; b=EarCQlKhg/ppTg
-	y60xUBn3VUTQBahmFOpsaKAnu+de3tQLIznJQtu+bDIxuGPMA4aYw+RycpC1jIQ6g2axZF0JcxY3d
-	QFDkCA42kGiLsmlMD/UN10wfQ2hSakP0G/mGZN6MOI+G4XsTLAh13C3kUFV4NMfzcMPol512q+z4t
-	tit3T5KPRF7Z/KY3eHx0MQJdVITQtACAH/mxIVNVx5PO/Q65ZBAEyp7ix6wjeL6HdKNGqNy+ijOPv
-	Z9vcPvmFf6mEsXvzzNwzc2zwegq0/cESxRiauXbzSuVShLTJjY7bk36HvjCYJ/aiXbLjbkffunrU+
-	78BXX6KWnc3gO5YncGYQ==;
+	List-Owner; bh=tZih03h01jQ3Ls+eiz9rXWXzlEu3/khSRfItK8S4u5c=; b=EtLnKdzX3XwfM/
+	lNIIvfaplpspEUcRPP5eIFsq8xD4WR7QiOKjr0jjdOtHngGhZUDYfEB+bTZAG1C/QBI1RC8f/ymnq
+	RSPhxLjdUPTAmkfAeWZGvKcrw//bakaDtKOomD7H+qzgByELP2Si3H55rTUokfM/OX/0F76bNpnQM
+	OpjNEFaDlw/s1BNTEEDaI700D0qq2L/B+3hzo8jMvmRI5JWIJu7SsB6073GmUBFBH/HWBHBfWLBjr
+	vc1uPPV47s9IKa1hlbxHFlGDmpiGQmjFYeShqKKSa8sZfPKdL+Gd9L810NKF88Le8TrgO75obXaaJ
+	+YVmiQ24g1V7kHX1KA8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgPSQ-0000000DqSB-2eJb;
-	Wed, 23 Dec 2026 16:44:54 +0000
-Received: from mail11.truemail.it ([2001:4b7e:0:8::81])
+	id 1xgPSs-0000000Dqeo-1gex;
+	Wed, 23 Dec 2026 16:45:22 +0000
+Received: from mail11.truemail.it ([217.194.8.81])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgPSM-0000000DqQI-0AXz
+	id 1xgPSO-0000000DqQz-1dGa
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 16:44:53 +0000
+	Wed, 23 Dec 2026 16:44:54 +0000
 Received: from francesco-nb.. (xcpe-178-82-167-143.dyn.res.sunrise.net [178.82.167.143])
-	by mail11.truemail.it (Postfix) with ESMTPA id 90E9F205D1;
-	Wed, 23 Dec 2026 17:44:47 +0100 (CET)
+	by mail11.truemail.it (Postfix) with ESMTPA id 9504B20760;
+	Wed, 23 Dec 2026 17:44:49 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
-	s=default; t=1798044288;
-	bh=cRFNF4/52htwpNA6LeyL4ec8mVNqm6ATvLbKitZQLTE=; h=From:To:Subject;
-	b=YssqcvI5O78PE9/oV7SVCJI7tXc8T94Nq1/m4OPfuz3jaK4S7Vl/H8OiT7Cm/Th6P
-	 +eIMsfCer7PcTP1fJeoq0imd/MjpkfoEUgrfQMEqBtLQC2nUdRQYy//we3cXi0grV8
-	 787/owvdBoLjg9GRLV7gsKZwUlhErtsLesf6Oc1AcQ27KiHh44Jl4uHCKVQAGbLg9M
-	 Yr13jOo+BEuobGzsQAJESzKAz9G319VMmZCVuABNaXXj8xNTbQI71uKirkQj+RGPPh
-	 TstjxxgEe+gGI/NIQv/phsQFyxnUcUamU1lkBEyLpUZmrJMCxtx7IxoPv6/MxCzxdr
-	 GCJV++dSIfBBg==
+	s=default; t=1798044290;
+	bh=tZih03h01jQ3Ls+eiz9rXWXzlEu3/khSRfItK8S4u5c=; h=From:To:Subject;
+	b=t9V+HLUD/EvytfEvBIDPWoKZzmD0pj92jVRxIGNKNos+gEWQcG4V4BAv5u8+2a7ug
+	 RP5MLmAtDDQbxG6nSG/+VX78XnAhS4JRyuBjGOe1cw5pghTF8wcRzpfDqZSFgufHFp
+	 ISySCn9lxjYSSOc8cGxsaj7ubHk5yiAxGAfcest6BtG7LoMDhDaM9fk1mdUX7XymZF
+	 K3XY9UKXHDttQj7CcXngS/gHjI4AFO11huizh6+P8Nu5aDlBOb95Q0L60SpY/IkCa0
+	 BBEGqiJDQdY1/SiyaKtSvZNqox5OADePntFkyY/uJWkJv4nKOmMNwfMyJLElnaaAEq
+	 1TzkjWeGOdsiA==
 From: Francesco Dolcini <francesco@dolcini.it>
 To: Francesco Dolcini <francesco@dolcini.it>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -67,9 +67,9 @@ Cc: Francesco Dolcini <francesco.dolcini@toradex.com>,
 	imx@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
 	linux-bsp@toradex.com
-Subject: [PATCH v3 2/4] drm/bridge: Add THine THC63LVD827 LVDS encoder
-Date: Wed, 23 Dec 2026 17:44:33 +0100
-Message-ID: <20261223164437.382072-3-francesco@dolcini.it>
+Subject: [PATCH v3 4/4] ARM: dts: imx6ull-colibri-emmc: Add Toradex Capacitive Touch Display 10" LVDS
+Date: Wed, 23 Dec 2026 17:44:35 +0100
+Message-ID: <20261223164437.382072-5-francesco@dolcini.it>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261223164437.382072-1-francesco@dolcini.it>
 References: <20261223164437.382072-1-francesco@dolcini.it>
@@ -77,8 +77,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_084450_390199_D0149B0D 
-X-CRM114-Status: GOOD (  24.79  )
+X-CRM114-CacheID: sfid-20261223_084452_743072_B2D3F9CD 
+X-CRM114-Status: GOOD (  18.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -100,318 +100,118 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Francesco Dolcini <francesco.dolcini@toradex.com>
 
-Add THC63LVD827 DPI to LVDS bridge driver. The driver supports
-configuring the LVDS data mapping. As of now only single link LVDS is
-supported, dual link support can be added if/when needed.
+Add a device tree overlay for the Toradex Capacitive Touch Display 10.1"
+LVDS connected through the DPI to LVDS transmitter on the Iris v2 carrier
+board. The panel is a LogicTechno LT170410-2WHC 10.1" WXGA IPS LCD and
+the touch input is provided by an Atmel MaxTouch capacitive touch
+controller.
 
+The LVDS transmitter, panel, backlight and LCDIF description is shared
+with the Colibri iMX7 overlay, only the LVDS transmitter control GPIOs
+and the Atmel MaxTouch controller wiring are SoC specific.
+
+The overlay is also combined with the Iris v2 carrier board device tree
+to provide a ready-to-use DTB.
+
+Link: https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-lvds
+Acked-by: Luca Ceresoli <luca.ceresoli@bootlin.com>
 Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
 ---
 v3:
- - name the struct drm_atomic_commit parameter commit (Luca)
- - do not disable the regulators in atomic_post_disable when
-   atomic_pre_enable failed to enable them (Luca)
-v2:
- - use bridge.next_bridge with of_drm_get_bridge_by_endpoint() instead
-   of a private pointer from devm_drm_of_get_bridge()
- - drop unused platform_set_drvdata()
- - add power supplies support
- - enforce the input pixel clock sampling edge via atomic_check
+ - add the tdx vendor prefix and the -v1 display version to the file
+   names, as for the other Toradex display overlays
+ - add the display datasheet link
+ - update the GPIO comments to match the Iris datasheet
+ - add Acked-by from Luca
+v2: new patch
 ---
- MAINTAINERS                          |   1 +
- drivers/gpu/drm/bridge/Kconfig       |  11 ++
- drivers/gpu/drm/bridge/Makefile      |   1 +
- drivers/gpu/drm/bridge/thc63lvd827.c | 236 +++++++++++++++++++++++++++
- 4 files changed, 249 insertions(+)
- create mode 100644 drivers/gpu/drm/bridge/thc63lvd827.c
+ arch/arm/boot/dts/nxp/imx/Makefile            |  6 +++
+ ...is-tdx-panel-cap-touch-10inch-lvds-v1.dtso | 50 +++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 arch/arm/boot/dts/nxp/imx/imx6ull-colibri-emmc-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtso
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 20b9f5b32879..85fbeb4006ee 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -8986,6 +8986,7 @@ DRM DRIVER FOR THINE THC63LVD827 DPI TO LVDS BRIDGE
- M:	Francesco Dolcini <francesco@dolcini.it>
- S:	Maintained
- F:	Documentation/devicetree/bindings/display/bridge/thine,thc63lvd827.yaml
-+F:	drivers/gpu/drm/bridge/thc63lvd827.c
+diff --git a/arch/arm/boot/dts/nxp/imx/Makefile b/arch/arm/boot/dts/nxp/imx/Makefile
+index 4f2a1e061f4a..e6be3c6daa6d 100644
+--- a/arch/arm/boot/dts/nxp/imx/Makefile
++++ b/arch/arm/boot/dts/nxp/imx/Makefile
+@@ -525,6 +525,10 @@ dtb-$(CONFIG_SOC_IMX6SX) += \
+ 	imx6sx-udoo-neo-extended.dtb \
+ 	imx6sx-udoo-neo-full.dtb
  
- DRM DRIVER FOR TI DLPC3433 MIPI DSI TO DMD BRIDGE
- M:	Jagan Teki <jagan@amarulasolutions.com>
-diff --git a/drivers/gpu/drm/bridge/Kconfig b/drivers/gpu/drm/bridge/Kconfig
-index 43f4e0cc9bd2..488d5d634358 100644
---- a/drivers/gpu/drm/bridge/Kconfig
-+++ b/drivers/gpu/drm/bridge/Kconfig
-@@ -363,6 +363,17 @@ config DRM_THINE_THC63LVD1024
- 	help
- 	  Thine THC63LVD1024 LVDS/parallel converter driver.
- 
-+config DRM_THINE_THC63LVD827
-+	tristate "THine THC63LVD827 DPI/LVDS bridge"
-+	depends on OF
-+	select DRM_KMS_HELPER
-+	help
-+	  Enable support for the THine THC63LVD827 DPI to LVDS bridge.
++imx6ull-colibri-emmc-iris-v2-tdx-panel-cap-touch-10inch-lvds-v1-dtbs := \
++	imx6ull-colibri-emmc-iris-v2.dtb \
++	imx6ull-colibri-emmc-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtbo
 +
-+	  The device converts a parallel RGB display interface to an LVDS
-+	  output for connection to LVDS display panels.
-+	  The bridge supports configurable JEIDA and VESA LVDS data mapping.
-+
- config DRM_THEAD_TH1520_DW_HDMI
- 	tristate "T-Head TH1520 DesignWare HDMI bridge"
- 	depends on OF
-diff --git a/drivers/gpu/drm/bridge/Makefile b/drivers/gpu/drm/bridge/Makefile
-index 15cc821d85b7..5d578f7112c8 100644
---- a/drivers/gpu/drm/bridge/Makefile
-+++ b/drivers/gpu/drm/bridge/Makefile
-@@ -33,6 +33,7 @@ obj-$(CONFIG_DRM_SIMPLE_BRIDGE) += simple-bridge.o
- obj-$(CONFIG_DRM_SOLOMON_SSD2825) += ssd2825.o
- obj-$(CONFIG_DRM_THEAD_TH1520_DW_HDMI) += th1520-dw-hdmi.o
- obj-$(CONFIG_DRM_THINE_THC63LVD1024) += thc63lvd1024.o
-+obj-$(CONFIG_DRM_THINE_THC63LVD827) += thc63lvd827.o
- obj-$(CONFIG_DRM_TOSHIBA_TC358762) += tc358762.o
- obj-$(CONFIG_DRM_TOSHIBA_TC358764) += tc358764.o
- obj-$(CONFIG_DRM_TOSHIBA_TC358767) += tc358767.o
-diff --git a/drivers/gpu/drm/bridge/thc63lvd827.c b/drivers/gpu/drm/bridge/thc63lvd827.c
+ imx6ull-colibri-emmc-aster-tdx-panel-cap-touch-7inch-parallel-dtbs := \
+ 	imx6ull-colibri-emmc-aster.dtb \
+ 	imx6ull-colibri-emmc-tdx-panel-cap-touch-7inch-parallel.dtbo
+@@ -592,8 +596,10 @@ dtb-$(CONFIG_SOC_IMX6UL) += \
+ 	imx6ull-colibri-emmc-eval-v3-tdx-panel-res-touch-7inch-parallel.dtb \
+ 	imx6ull-colibri-emmc-eval-v3-vga.dtb \
+ 	imx6ull-colibri-emmc-iris.dtb \
++	imx6ull-colibri-emmc-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtbo \
+ 	imx6ull-colibri-emmc-iris-vga.dtb \
+ 	imx6ull-colibri-emmc-iris-v2.dtb \
++	imx6ull-colibri-emmc-iris-v2-tdx-panel-cap-touch-10inch-lvds-v1.dtb \
+ 	imx6ull-colibri-emmc-iris-v2-tdx-panel-cap-touch-7inch-parallel.dtb \
+ 	imx6ull-colibri-emmc-iris-v2-vga.dtb \
+ 	imx6ull-colibri-emmc-tdx-panel-cap-touch-7inch-parallel.dtbo \
+diff --git a/arch/arm/boot/dts/nxp/imx/imx6ull-colibri-emmc-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtso b/arch/arm/boot/dts/nxp/imx/imx6ull-colibri-emmc-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtso
 new file mode 100644
-index 000000000000..43d9e47559a9
+index 000000000000..5b7657313e00
 --- /dev/null
-+++ b/drivers/gpu/drm/bridge/thc63lvd827.c
-@@ -0,0 +1,236 @@
-+// SPDX-License-Identifier: GPL-2.0-only
++++ b/arch/arm/boot/dts/nxp/imx/imx6ull-colibri-emmc-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtso
+@@ -0,0 +1,50 @@
++// SPDX-License-Identifier: GPL-2.0-only OR MIT
 +/*
 + * Copyright (c) Toradex
-+ * Author: Francesco Dolcini <francesco.dolcini@toradex.com>
++ *
++ * Toradex Capacitive Touch Display 10.1" LVDS
++ *
++ * Toradex Capacitive Touch Display 10.1" on Iris v2 carrier board X7 / X5
++ * connectors through on-carrier LVDS transmitter
++ *
++ * https://docs.toradex.com/105952-10-1-inch-lvds-capacitive-touch-display-1280x800-datasheet.pdf
++ * https://developer.toradex.com/hardware/accessories/displays/capacitive-touch-display-101inch-lvds
++ * https://www.toradex.com/accessories/capacitive-touch-display-10.1-inch-lvds
++ * https://developer.toradex.com/hardware/colibri-som-family/carrier-boards/iris-carrier-board/
++ * https://www.toradex.com/products/carrier-board/iris-carrier-board
++ * https://docs.toradex.com/108421-colibri_arm_iris_carrier_board_datasheet.pdf
 + */
 +
-+#include <linux/gpio/consumer.h>
-+#include <linux/media-bus-format.h>
-+#include <linux/module.h>
-+#include <linux/of.h>
-+#include <linux/of_graph.h>
-+#include <linux/platform_device.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/slab.h>
++/dts-v1/;
++/plugin/;
 +
-+#include <drm/drm_atomic_helper.h>
-+#include <drm/drm_bridge.h>
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
 +
-+static const struct regulator_bulk_data thc63lvd827_supplies[] = {
-+	{ .supply = "vcc" },
-+	{ .supply = "pllvcc" },
-+	{ .supply = "lvdsvcc" },
-+	{ .supply = "iovcc" },
++#include "imx6ull-imx7-colibri-iris-tdx-panel-cap-touch-10inch-lvds-v1.dtsi"
++
++&atmel_mxt_ts {
++	pinctrl-0 = <&pinctrl_atmel_conn &pinctrl_atmel_snvs_conn>;
++	/* SODIMM 107 / TOUCH_INT# */
++	interrupt-parent = <&gpio5>;
++	interrupts = <4 IRQ_TYPE_EDGE_FALLING>;
++	/* SODIMM 106 / TOUCH_RST# */
++	reset-gpios = <&gpio1 10 GPIO_ACTIVE_LOW>;
++
++	status = "okay";
 +};
 +
-+struct thc63lvd827 {
-+	struct device *dev;
-+	struct drm_bridge bridge;
-+	struct regulator_bulk_data *supplies;
-+
-+	struct gpio_desc *map_gpio;
-+	struct gpio_desc *mode_gpio;
-+	struct gpio_desc *b6b8_gpio;
-+	struct gpio_desc *pd_gpio;
-+
-+	struct drm_bridge_timings timings;
-+	bool powered;
++/*
++ * The LVDS transmitter control pins are muxed as GPIO by the pinctrl_gpio1,
++ * pinctrl_gpio7 and pinctrl_snvs_gpio1 groups of the module device tree.
++ */
++&lvds_encoder {
++	/* SODIMM 63 / 6B/8B */
++	b6b8-gpios = <&gpio2 1 GPIO_ACTIVE_HIGH>;
++	/* SODIMM 95 / MAP */
++	map-gpios = <&gpio5 3 GPIO_ACTIVE_HIGH>;
++	/* SODIMM 55 / MODE */
++	mode-gpios = <&gpio2 0 GPIO_ACTIVE_HIGH>;
++	/* SODIMM 99 / /PWRDN */
++	powerdown-gpios = <&gpio1 14 GPIO_ACTIVE_LOW>;
 +};
-+
-+static struct thc63lvd827 *bridge_to_thc63lvd827(struct drm_bridge *bridge)
-+{
-+	return container_of(bridge, struct thc63lvd827, bridge);
-+}
-+
-+static int thc63lvd827_attach(struct drm_bridge *bridge,
-+			      struct drm_encoder *encoder,
-+			      enum drm_bridge_attach_flags flags)
-+{
-+	return drm_bridge_attach(encoder, bridge->next_bridge, bridge, flags);
-+}
-+
-+static u32 *
-+thc63lvd827_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
-+				      struct drm_bridge_state *bridge_state,
-+				      struct drm_crtc_state *crtc_state,
-+				      struct drm_connector_state *conn_state,
-+				      u32 output_fmt,
-+				      unsigned int *num_input_fmts)
-+{
-+	u32 *input_fmts;
-+
-+	*num_input_fmts = 0;
-+
-+	input_fmts = kmalloc_obj(*input_fmts);
-+	if (!input_fmts)
-+		return NULL;
-+
-+	input_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
-+	*num_input_fmts = 1;
-+
-+	return input_fmts;
-+}
-+
-+static int thc63lvd827_atomic_check(struct drm_bridge *bridge,
-+				    struct drm_bridge_state *bridge_state,
-+				    struct drm_crtc_state *crtc_state,
-+				    struct drm_connector_state *conn_state)
-+{
-+	struct thc63lvd827 *thc63lvd827 = bridge_to_thc63lvd827(bridge);
-+
-+	bridge_state->input_bus_cfg.flags = thc63lvd827->timings.input_bus_flags;
-+
-+	return 0;
-+}
-+
-+static void thc63lvd827_atomic_pre_enable(struct drm_bridge *bridge,
-+					  struct drm_atomic_commit *commit)
-+{
-+	struct thc63lvd827 *thc63lvd827 = bridge_to_thc63lvd827(bridge);
-+	const struct drm_bridge_state *bridge_state;
-+	int b6b8_val, map_val, ret;
-+
-+	ret = regulator_bulk_enable(ARRAY_SIZE(thc63lvd827_supplies),
-+				    thc63lvd827->supplies);
-+	if (ret) {
-+		dev_err(thc63lvd827->dev, "failed to enable regulators: %d\n", ret);
-+		return;
-+	}
-+
-+	thc63lvd827->powered = true;
-+
-+	bridge_state = drm_atomic_get_new_bridge_state(commit, bridge);
-+
-+	/*
-+	 * 6B/8B: H = 6-bit (21-bit) mode, L = 8-bit (27-bit) mode.
-+	 * MAP: H = Mapping Mode 1, L = Mapping Mode 2.
-+	 */
-+	switch (bridge_state->output_bus_cfg.format) {
-+	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
-+		b6b8_val = 1;
-+		map_val = 1;
-+		break;
-+	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
-+		b6b8_val = 0;
-+		map_val = 1;
-+		break;
-+	default:
-+	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
-+		b6b8_val = 0;
-+		map_val = 0;
-+		break;
-+	}
-+
-+	gpiod_set_value_cansleep(thc63lvd827->b6b8_gpio, b6b8_val);
-+	gpiod_set_value_cansleep(thc63lvd827->map_gpio, map_val);
-+	gpiod_set_value_cansleep(thc63lvd827->pd_gpio, 0);
-+}
-+
-+static void thc63lvd827_atomic_post_disable(struct drm_bridge *bridge,
-+					    struct drm_atomic_commit *commit)
-+{
-+	struct thc63lvd827 *thc63lvd827 = bridge_to_thc63lvd827(bridge);
-+	int ret;
-+
-+	if (!thc63lvd827->powered)
-+		return;
-+
-+	thc63lvd827->powered = false;
-+
-+	gpiod_set_value_cansleep(thc63lvd827->pd_gpio, 1);
-+
-+	ret = regulator_bulk_disable(ARRAY_SIZE(thc63lvd827_supplies),
-+				     thc63lvd827->supplies);
-+	if (ret)
-+		dev_err(thc63lvd827->dev, "failed to disable regulators: %d\n", ret);
-+}
-+
-+static const struct drm_bridge_funcs thc63lvd827_bridge_funcs = {
-+	.attach = thc63lvd827_attach,
-+	.atomic_check = thc63lvd827_atomic_check,
-+	.atomic_pre_enable = thc63lvd827_atomic_pre_enable,
-+	.atomic_post_disable = thc63lvd827_atomic_post_disable,
-+	.atomic_get_input_bus_fmts = thc63lvd827_atomic_get_input_bus_fmts,
-+	.atomic_duplicate_state = drm_atomic_helper_bridge_duplicate_state,
-+	.atomic_destroy_state = drm_atomic_helper_bridge_destroy_state,
-+	.atomic_create_state = drm_atomic_helper_bridge_create_state,
-+};
-+
-+static int thc63lvd827_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct thc63lvd827 *thc63lvd827;
-+	struct device_node *ep;
-+	u32 pclk_sample = 0;
-+	int ret;
-+
-+	thc63lvd827 = devm_drm_bridge_alloc(dev, struct thc63lvd827, bridge,
-+					    &thc63lvd827_bridge_funcs);
-+	if (IS_ERR(thc63lvd827))
-+		return PTR_ERR(thc63lvd827);
-+
-+	thc63lvd827->dev = dev;
-+
-+	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(thc63lvd827_supplies),
-+					    thc63lvd827_supplies, &thc63lvd827->supplies);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "failed to get regulators\n");
-+
-+	thc63lvd827->map_gpio = devm_gpiod_get_optional(dev, "map", GPIOD_OUT_LOW);
-+	if (IS_ERR(thc63lvd827->map_gpio))
-+		return dev_err_probe(dev, PTR_ERR(thc63lvd827->map_gpio),
-+				     "failed to get MAP GPIO\n");
-+
-+	thc63lvd827->mode_gpio = devm_gpiod_get_optional(dev, "mode", GPIOD_OUT_HIGH);
-+	if (IS_ERR(thc63lvd827->mode_gpio))
-+		return dev_err_probe(dev, PTR_ERR(thc63lvd827->mode_gpio),
-+				     "failed to get MODE GPIO\n");
-+
-+	thc63lvd827->b6b8_gpio = devm_gpiod_get_optional(dev, "b6b8", GPIOD_OUT_LOW);
-+	if (IS_ERR(thc63lvd827->b6b8_gpio))
-+		return dev_err_probe(dev, PTR_ERR(thc63lvd827->b6b8_gpio),
-+				     "failed to get 6B/8B GPIO\n");
-+
-+	thc63lvd827->pd_gpio = devm_gpiod_get_optional(dev, "powerdown", GPIOD_OUT_HIGH);
-+	if (IS_ERR(thc63lvd827->pd_gpio))
-+		return dev_err_probe(dev, PTR_ERR(thc63lvd827->pd_gpio),
-+				     "failed to get /PDWN GPIO\n");
-+
-+	thc63lvd827->bridge.next_bridge = of_drm_get_bridge_by_endpoint(dev->of_node, 1, 0);
-+	if (IS_ERR(thc63lvd827->bridge.next_bridge))
-+		return dev_err_probe(dev, PTR_ERR(thc63lvd827->bridge.next_bridge),
-+				     "failed to get downstream bridge\n");
-+
-+	ep = of_graph_get_endpoint_by_regs(dev->of_node, 0, 0);
-+	of_property_read_u32(ep, "pclk-sample", &pclk_sample);
-+	of_node_put(ep);
-+
-+	if (pclk_sample == 1)
-+		thc63lvd827->timings.input_bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_POSEDGE;
-+	else
-+		thc63lvd827->timings.input_bus_flags = DRM_BUS_FLAG_PIXDATA_SAMPLE_NEGEDGE;
-+
-+	thc63lvd827->bridge.of_node = dev->of_node;
-+	thc63lvd827->bridge.timings = &thc63lvd827->timings;
-+	thc63lvd827->bridge.type = DRM_MODE_CONNECTOR_LVDS;
-+
-+	return devm_drm_bridge_add(dev, &thc63lvd827->bridge);
-+}
-+
-+static const struct of_device_id thc63lvd827_of_match[] = {
-+	{ .compatible = "thine,thc63lvd827" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, thc63lvd827_of_match);
-+
-+static struct platform_driver thc63lvd827_driver = {
-+	.probe = thc63lvd827_probe,
-+	.driver = {
-+		.name = "thc63lvd827",
-+		.of_match_table = thc63lvd827_of_match,
-+	},
-+};
-+module_platform_driver(thc63lvd827_driver);
-+
-+MODULE_DESCRIPTION("THine THC63LVD827 DPI to LVDS bridge driver");
-+MODULE_LICENSE("GPL");
 -- 
 2.47.3
 
