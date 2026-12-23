@@ -2,59 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27BDF606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8433B606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 17:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a/dCylXl;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=MSrHjHqx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wxW9M8VV;
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=Xiw0ixEp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:Message-ID:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=RrUaSv7W6z7P+SEGd0RKBMZYnrgyYmRG4+yZgWlXqbI=; b=a/dCylXlRnlOX4
-	UXA55s9cxEA5dlOoxn/vljAlupVl0ICMLT7LXQ33ok1fqeqb5DJt4krInhzjfNw4ur2TIuryn+pAr
-	rv9b4rYY6IEaN80Q7aFU3G9CCayG7pOUgu8jz764Y7IVmXKCz9o0JukGdoQ6D11hzQd1cqgD+zua9
-	IviGJ1r2NcLnZY6cuoD+9m7EG/RQrVU4GYMcjG1muIE8OEzYqBvpQ+4QS92ZUA099byo0/Yj0r3a/
-	Oa4HKBVna71Lgfvvu3DwZd3LIGvNDldxVQnhFfKzKURPgsk2c9xNlocQJJOearmIWSQyXLZr633h5
-	wWswNii+7zBEcpsvRXXg==;
+	MIME-Version:Date:Subject:Cc:To:From:Message-ID:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=gVt03dSpfIvuhr3MmKZRjFJJFhyimniRoyjRUESvTdM=; b=wxW9M8VV+evDJjSRgSJNOB7o1N
+	+G+Dkllcu2/uCMqp21MsSVfQ5LEFC1Bk5op1FSXWjTfwOPDNqXG0lilQjwjOB+tFxRTC5xGD1gez6
+	pmwWrE7OD4UJTNqGIa40Lh8Y9be1JLB6vNY58pfsNt97CTNlklONaZggnRIt3GeYE/dgc7B8Q4/9C
+	tN1PGdj0SNFxp3ix++5C6QE3T91ntkROsnEo/qv9yUO5P5ZgEJoVkbms/Chb1bUf2kAWNpPP8hgF+
+	tzZAHT7d4TntOSTkrdKyZ5nqvHy4M9TJz46B6pVIkpBLIQoB/bKbgVQvVmBBseJhMHxjPQF9/sL1p
+	KB1YP1kw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ8A-0000000DutX-1BIv;
-	Wed, 23 Dec 2026 17:28:02 +0000
-Received: from out162-62-58-211.mail.qq.com ([162.62.58.211])
+	id 1xgQ8B-0000000Dutu-1aYE;
+	Wed, 23 Dec 2026 17:28:03 +0000
+Received: from out162-62-58-216.mail.qq.com ([162.62.58.216])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgQ85-0000000Dupc-0D9j;
-	Wed, 23 Dec 2026 17:28:00 +0000
+	id 1xgQ85-0000000Dupb-0AJ3;
+	Wed, 23 Dec 2026 17:28:01 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798046870;
-	bh=RrUaSv7W6z7P+SEGd0RKBMZYnrgyYmRG4+yZgWlXqbI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=MSrHjHqxtzaF6koA8N/UpKfzlm1praZV1QCqVhgo5FAc3mwtJkoycpA9j4ilGkElb
-	 9SgcjedzsdepZb7Agjcw1ZrYEJIANwqbXA9iJN8vtIXiKG94OGJYA9PFmqzx3saRNE
-	 aKUVURx0vE4XnJJpnznmpYWS9myVYWzOhk1dQeEU=
+	s=s201512; t=1798046869;
+	bh=gVt03dSpfIvuhr3MmKZRjFJJFhyimniRoyjRUESvTdM=;
+	h=From:To:Cc:Subject:Date;
+	b=Xiw0ixEpz9w252LFEZEINp5G8e9EMDIaV7cpMmIffkxYJolVaWmeqWYSAF1ScnjGb
+	 YM1CV22aVclCm23+wlg7cigjCbOzhCmSTeEmc3L5eWOa88SIuxMI1L2hyhsbf7+gIh
+	 TaeFhKwVKqkEuLapGGRVK1IdUsI6nXEyLJgGqA4E=
 Received: from localhost ([122.4.67.128])
-	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
-	id 6F09FAAE; Thu, 24 Dec 2026 01:27:48 +0800
-X-QQ-mid: xmsmtpt1798046868tpyn7lq2o
-Message-ID: <tencent_732A4B40ECE3E84C5800F6BE73687ED0A505@qq.com>
-X-QQ-XMAILINFO: OATpkVjS499un24rp7gGfVSF+fQRUK/LIJjPamSy7Jo51E6VyBrgOWp+L4C0LZ
-	 /sJfaEqsvv98QYf7lYe4JYc9UrYiqr+iLaOItuRzxASlwuoUSVzR3flB2UeMR4KIwSk3TNc2wzsW
-	 GeQKGQBbLsoa7FgfqbnD8EFaJ/xLMGf2rIcd7OwvhtnLWmMpAIGk/Ub0PcQO7z5UpnCQBhukn7RT
-	 YAZ9TmczaVHvc+kzr1jsh95JiI6IcZlrUSmROVgOHdSh0qsuyW3g+JU9I0Ez4zHj2TVffNTvuoN9
-	 Rv/OZIk/amAqRBEgsWLWxJAgs6rc4KNS/fTUYdSbMGeYV65r7fridTLOGQ9QkA+LRWTgP6a65JBC
-	 4mF1ATvPn7DT0Vy3/JGfNGKJL9xVxviUNOIHoISR608BjWry6/DzZQpPg7gbtEycIntWNC5PMOIH
-	 7Ej+DfgD2BSihUNYKUoPGD9sZpF4pgniY71mSqiK1+AP7K6NhgcORQY1u/6H7dLNqZT8BuC+oLGR
-	 e4G4BhZ2/pdr5/v5vrLhA8Vg5qcGoF7/31k6CRmHnOsCsnmj2NeNGOQg6twUfkNi9UJ653Rw8w6b
-	 LKJpL1PbDC/QMa1t6Zp5d0qp7eqtDiyzlxqnGr1LF1x3JIn0SMRglUk9i/7/FfYbx6ilnGQfLoYT
-	 YjDU8L1rLKM9cdt/lQoimEs3M/Co09/ex7zsWMvJ72jwztIigV/TxkWHZn0B3AK4zYqiv6tXqYrk
-	 AjMZXNBzpf1reulG+961DZtJFh6TLxU8oPbythfOELnuBnOZGRpcyVEICzHSTsGfzYv2MJOcGJ7g
-	 7x+VROAmUKcOsJ52FgPFbNVGM/COvRGeYOetUGiVa5KWT02tSvBY1UDkpSzQPHM/fD/N/AWuqdT7
-	 XY3wojNdkkSYMOmm+Zo9b9Eoyz5OA1IbZP/QoOX0E3rhLkv3Ps/TKBFDRjAw8zFQ7Z0U15kGF72V
-	 lbpska1HJqlrpfkXaRfvhRlmi3E/JW9Xeye0ZiIk9J8JHtewMyRfH8l/L7zlg0rcdpAftVPJuX1b
-	 C3JBybvpSCtlbGXOmrDFKdu+Ka61oO/QnN9CqwPTBKwAMjk92q6r/NexKTrffPva5jDIvH6f0n15
-	 xtdK6OW03qM4O7PkE=
+	by newxmesmtplogicsvrszc43-0.qq.com (NewEsmtp) with SMTP
+	id 6EF15A52; Thu, 24 Dec 2026 01:27:47 +0800
+X-QQ-mid: xmsmtpt1798046867tm54hf3bu
+Message-ID: <tencent_FCD6A53367FED165354B496CE9885D380D05@qq.com>
+X-QQ-XMAILINFO: OD7sWu+CaVecwQhh5mqm9Lb1qBb13Bfw2Veim+LPvitytIQs+wkkjzrlpa1fEk
+	 C9Ptye+uzu8JSw/m5wBHiqHjkrbZbd/1tvbVCqa/TKh+7sYWkB/91YiCc4cv5RusAhnIBr4Vn/k3
+	 gCiIrVahO6O8vKhMe5AA1rSq1AT5ounfPNmOQ960a6ZHaDmrgtAeuUUWJfVu/OWCCF8fZhObn8Et
+	 xzQcu5MlwQuJu8hItwYx+QHfTtEbcyfo8nNC3IKGgBUkufjqZGll/81xyLk5q+gfASDZV+wIn/oW
+	 G1VfgkYkW/Junjz5ECiZFiqTtyOPVdggqjtMqCfe+Qz2fiKiPULCpzPQZ0WXu7FqTm6rx6MIG8uo
+	 lQF1Szat8oykI7RDhGAJD9Db8yId788tO6JqZbbna/mpZrh7TwWFyqwHgiShsMDvEQJ+LtoAR7Gy
+	 QLtjtAVKTJ8oSc52XSKsbATMcxmsQOtjw0Kh00ffJwZVlBjdnMerzT1QUgGj3HlWWtEWeYTQA4d+
+	 EQHsJ3KG5dth6e/93s8MiQf1a2Gr76pCLWgfeSXRfRL7/F7QgXvq5gc4oPxm+vJP4LJljMmFL+8T
+	 bK7l+yqhc5AkL9KrAEgIxClBT9cetrCBM+s7PzKgXDcNjcRFl9cwyyCqMUoIjOoKMtcThPat9hEx
+	 kxyTmd/zBd3nR4ZB/0kaBKjxNfYiWVi2OPHWANaLzyOwk3IAbxhI6frTjeEZZfEFB6OgLlCLdTjb
+	 f02J9znYnC+xu+bed+bXzBhDR69KC26ixIfki+GCQYZe6RaKDh1SUSZdJdvRUEfL6k7hDSI8cZgj
+	 NmQVwq7VT6IIsATY839S6qC7ci63Lhb0dVj/aWneZBPeBMux8z7gXssQoYwvsA9UauEHBDQwQzPj
+	 vtrn1DRAqWi9xJWkOfGkxHE9Wy07UNwLGwiwcpWSMSLRVsQ2h0Hq+0385s10NCh/VF9ogTbVOrsM
+	 ghLRUadPXK9RLaxxWo+UpYd+1mqstdWO43Q+KzuIfokVSJ57hELu8vlYbibP73+5BnuUwZ/o/a19
+	 U0hbDq4fObeGInp7Ldsn6xOI8BbZDj3Rvtz4xUXQiz0xWZIWAC1PMt03qOhHHlH2VpMMeBxJGA+p
+	 loqZ6NwNlvZl4dtY8q3R/qmbxc3bnG6peSTWWELQsOqRdenKmJ+jK6JMeSOw==
 X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Ruiqi Liu <Pnut@vip.qq.com>
 To: Heiko Stuebner <heiko@sntech.de>,
@@ -66,18 +67,16 @@ Cc: Andy Yan <andyshrk@163.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-rockchip@lists.infradead.org
-Subject: [PATCH 2/5] arm64: dts: rockchip: Add lid switch to Cool Pi CM5 GenBook
-Date: Thu, 24 Dec 2026 01:27:44 +0800
-X-OQ-MSGID: <20261223172747.41301-2-Pnut@vip.qq.com>
+Subject: [PATCH 1/5] arm64: dts: rockchip: Mark RK806 as system-power-controller on Cool Pi CM5
+Date: Thu, 24 Dec 2026 01:27:43 +0800
+X-OQ-MSGID: <20261223172747.41301-1-Pnut@vip.qq.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261223172747.41301-1-Pnut@vip.qq.com>
-References: <20261223172747.41301-1-Pnut@vip.qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_092757_631004_0B7FCF87 
-X-CRM114-Status: UNSURE (   9.03  )
+X-CRM114-CacheID: sfid-20261223_092757_654133_ACF9D203 
+X-CRM114-Status: UNSURE (   8.86  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -98,100 +97,56 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the Hall-effect lid switch on the Cool Pi CM5 GenBook carrier
-board using gpio-keys.  The sensor is wired to GPIO0_PB0 (active-low)
-with internal pull-up, 20 ms debounce, EV_SW / SW_LID reporting, and
-wakeup-source with wakeup-event-action = <EV_ACT_DEASSERTED> (matching
-rk3399-pinebook-pro.dts and rk3566-pinenote.dtsi so opening the lid
-can wake the laptop while closing it does not).
+Add the missing system-power-controller property to the RK806 PMIC
+node on the Cool Pi CM5 SoM.
+
+Without this property, drivers/mfd/rk8xx-core.c does not register the
+rk808_power_off handler (RK806_SYS_CFG3 DEV_OFF).  As a result,
+invoking software poweroff on Cool Pi CM5 boards falls back to PSCI
+and immediately reboots the board instead of powering it off, even
+when running solely on battery power with DC and USB-C disconnected.
 
 Testing:
 - Static checks: make ARCH=arm64 W=1 CHECK_DTBS=y passes with zero
   new warnings on rk3588-coolpi-cm5-genbook.dtb and
-  rk3588-coolpi-cm5-evb.dtb (EVB DTB byte-identical to Patch 1).
-- Physical hardware (Cool Pi CM5 GenBook via equivalent DT overlay on
-  Armbian 7.3.10-edge-rockchip64, sleep targets masked, 2026-12-23):
-  * 4 consecutive single-boot physical close -> open cycles captured
-    with evtest: 8 clean EV_SW / SW_LID events (0 -> 1 -> 0 x 4),
-    evtest --query returned 0 (open) -> 10 (closed) -> 0 (open),
-    gpio-8 (GPIO0_PB0) toggled in hi -> in lo -> in hi (ACTIVE LOW),
-    and IRQ 94 incremented cleanly from 7 to 15 (+8, zero bounce).
-  * systemd-logind (LidClosed false/true/false) and UPower
-    (lid-is-present=yes, lid-is-closed no/yes/no) tracked every
-    transition cleanly; wlan0 remained up uninterrupted; reopening
-    the lid cleanly woke the blanked GDM eDP panel to 511/1666.
-- Untested scope:
-  * S3 suspend/resume wakeup (and runtime EV_ACT_DEASSERTED wake
-    filtering during S3) remains untested because sleep targets were
-    masked; wakeup-event-action = <EV_ACT_DEASSERTED> is verified
-    against gpio-keys.yaml and dt-bindings/input/gpio-keys.h.
-  * 6.18.70-current was tested offline via fdtoverlay only.
+  rk3588-coolpi-cm5-evb.dtb.
+- Physical hardware (Cool Pi CM5 GenBook, Armbian
+  7.3.10-edge-rockchip64, RED -> GREEN verification on 2026-12-23):
+  * Baseline (without system-power-controller): running poweroff on
+    battery (dc-charger online=0, Type-C unplugged) consistently
+    rebooted back into Linux.
+  * With system-power-controller applied via equivalent DT overlay:
+    running poweroff cleanly powered the laptop off and kept it off,
+    even with a 5 V USB-C host connection attached.
+- Untested scope: Cool Pi CM5 EVB hardware was statically checked
+  only (both boards share the CM5 SoM RK806 PMIC in
+  rk3588-coolpi-cm5.dtsi).
 
 Tool-assisted development disclosure (per
 Documentation/process/generated-content.rst):
-- Initial DTS/DTBO drafting, automated boots, 2026-12-23 4-cycle
-  physical verification, EV_ACT_DEASSERTED schema verification, and
-  v5 patch packaging: Antigravity CLI (Gemini Neon / gemini-4-neon).
-- Earlier interim 4-boot script phase: Claude Code (claude-opus-5-6).
-- OpenAI Codex (GPT-6 and gpt-6.3-astra): completed independent
-  reviews and offline audits across v1-v4; final v5 cross-vendor
-  audit (covering EV_ACT_DEASSERTED and physical test updates) is
-  scheduled prior to upstream submission.
+- Antigravity CLI (Gemini Neon): root-cause diagnosis, overlay
+  RED->GREEN hardware verification, static DTB/checkpatch validation,
+  and patch authoring.
+- OpenAI Codex (gpt-6.3-astra, medium): independent cross-vendor static
+  and privacy review (PASS, 2026-12-23).
 
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-index 37d7b82..66e641d 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-@@ -6,6 +6,8 @@
- 
- /dts-v1/;
- 
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/soc/rockchip,vop2.h>
- #include "rk3588-coolpi-cm5.dtsi"
-@@ -36,6 +38,22 @@
- 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
- 	};
- 
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&lid_pin>;
-+
-+		switch-lid {
-+			debounce-interval = <20>;
-+			gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
-+			label = "Lid";
-+			linux,code = <SW_LID>;
-+			linux,input-type = <EV_SW>;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+			wakeup-source;
-+		};
-+	};
-+
- 	hdmi-con {
- 		compatible = "hdmi-connector";
- 		type = "a";
-@@ -296,6 +314,12 @@
- 		};
- 	};
- 
-+	lid {
-+		lid_pin: lid-pin {
-+			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
- 	usb {
- 		usb_pwren: usb-pwren {
- 			rockchip,pins = <1 RK_PD5 RK_FUNC_GPIO &pcfg_pull_up>;
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
+index 48aeb22..1791de3 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
+@@ -352,6 +352,7 @@
+ 		pinctrl-0 = <&pmic_pins>, <&rk806_dvs1_null>,
+ 			    <&rk806_dvs2_null>, <&rk806_dvs3_null>;
+ 		spi-max-frequency = <1000000>;
++		system-power-controller;
+ 		vcc1-supply = <&vcc5v0_sys>;
+ 		vcc2-supply = <&vcc5v0_sys>;
+ 		vcc3-supply = <&vcc5v0_sys>;
 
 base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
 -- 
