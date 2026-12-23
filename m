@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8DB606A693
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28FF6606A695
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:34:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UtjdmJxk;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LfQGlLRC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ebsk1CLF;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=A9/rm29l
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hqOHv/P0FHiCZAJQztdCjU2cgx0iyj+79swf4PrNejk=; b=UtjdmJxk/wEE/NNlMcUxJS01rP
-	RilbosMPgOPN7IgWWp9EK1ukwV8MFKTjB4G0GfDwONVQ6rAg1ZsKMDkDtP3a491oV04qTU7pSBrok
-	RgXB9mOrngruxs+BodAMDrXzac/5N4Mq4iwO2f/GDNLfDYzMRt7JcWDX6O43wL27+LDLVwSt7hgTY
-	bmH9zZdxbq5dgszvpUctAQrY47DGSDaxYEdfaZro7wx+LDxibjtXZ6Oho8xa3MjS46I6nnpSGXgfA
-	38Qrh2S7gHqqgo16C+SXnWkGA4pFpVVuLgkbGFQWVaQgpxpICRsxT+nXunxgLEtHqnARlvSycpyig
-	IzNvWIjw==;
+	bh=wjLljPz0YdZODMLPANS3g/sd6pYGkXa9XTNm9+8MbFc=; b=ebsk1CLFxrr0u7LRG3/vIGkTuQ
+	zEB0nYKW1FolWkxBGSqDBENGA5O3sXL8B2p1h1M23+0GI5m5CYNJ7V0X3Xee5CJN3fWfL3bxgxyq3
+	+4LCC+ibKHZE0967cKf24gAFREp5tFP3U32mHU6reBzIYfMXyJAyRoAvaqpk+Rx1CWLibY1cU3XRJ
+	oVSHB06zMil2H61x1x0DUhBtuUngrt4b/gsgbkqbzP7o1zMZI29RcPlzWQKKqIwvUC69iBPktB8cT
+	L11pMdLGmbJn1wD5FCGr30q6up3d8HQTqcwZAzEE41EchqKqMeDEUFlXVr8CbIWVP0CSjZ41S1Nt8
+	h9hjoItg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD6l-0000000C6gC-3k5G;
-	Wed, 23 Dec 2026 03:33:46 +0000
+	id 1xgD6p-0000000C6i1-3xzM;
+	Wed, 23 Dec 2026 03:33:47 +0000
 Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD4E-0000000C5Ec-2KSB
+	id 1xgD4Z-0000000C5f3-0z5r
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:31:13 +0000
+	Wed, 23 Dec 2026 03:31:33 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=hqOHv/P0FHiCZAJQztdCjU2cgx0iyj+79swf4PrNejk=;
-	b=LfQGlLRCIod3Igi8mqTkFO5zafbHpBpAKI/1mliZYmekjBenVcrXyimPG8FoRyE4QQKYe26z/
-	AOzxR2GkIPLnxuLta2KgqimEcPuHx/1RajZ0Rg9HdRaLcWxC1z1n3wJoHiedWVmLZPhbRrDoh5C
-	sEf8QcIe+5rkV1UHCWHXK3o=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHY1401qzKmZQ;
-	Wed, 23 Dec 2026 11:29:25 +0800 (CST)
+	bh=wjLljPz0YdZODMLPANS3g/sd6pYGkXa9XTNm9+8MbFc=;
+	b=A9/rm29lBMLBjdNV1J9ZJPvXKOmSRm/gHmBgHnQNUxn/H6Jjj2ZfULH6WXq92wKeNkgZZh7hL
+	Yqng3++kGHdDx3ehiKpTBfeN64X8GP+MNg4Mse6VsqY5wjZ89W+bBTIpKDnQy03ToM+kp5oNg1e
+	N43dtY0oPZqVmim/x5OVC3w=
+Received: from mail.maildlp.com (unknown [172.19.162.92])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHYR26sLzKmVL;
+	Wed, 23 Dec 2026 11:29:47 +0800 (CST)
 Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
-	by mail.maildlp.com (Postfix) with ESMTPS id 763A440561;
-	Wed, 23 Dec 2026 11:31:03 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 34BDE4058F;
+	Wed, 23 Dec 2026 11:31:25 +0800 (CST)
 Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
  whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 23 Dec 2026 11:31:01 +0800
+ 15.2.2562.56; Wed, 23 Dec 2026 11:31:22 +0800
 From: Kunkun Jiang <jiangkunkun@huawei.com>
 To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
  Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
@@ -57,9 +57,9 @@ CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
 	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
 	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
 	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
-Subject: [RFC PATCH 27/86] KVM: arm64: pvm: Emulate SCTLR_EL1
-Date: Wed, 23 Dec 2026 11:28:35 +0800
-Message-ID: <20261223032939.2588-28-jiangkunkun@huawei.com>
+Subject: [RFC PATCH 37/86] KVM: arm64: pvm: Emulate ISR_EL1 accesses
+Date: Wed, 23 Dec 2026 11:28:45 +0800
+Message-ID: <20261223032939.2588-38-jiangkunkun@huawei.com>
 X-Mailer: git-send-email 2.50.1.windows.1
 In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
 References: <20261223032939.2588-1-jiangkunkun@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
  whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193107_626969_E7AFEC24 
-X-CRM114-Status: GOOD (  12.09  )
+X-CRM114-CacheID: sfid-20261222_193127_634140_624B6985 
+X-CRM114-Status: GOOD (  10.30  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,71 +91,60 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xiaodong Xie <xiexiaodong16@huawei.com>
+Reads of ISR_EL1 trap at physical EL0. Without a PVM access handler,
+KVM injects UNDEF when the guest kernel checks for a pending SError.
+Emulate ISR_EL1.A from the saved HCR_EL2.VSE.
 
-The shadow walker expects little-endian descriptors and both guest
-modes run little-endian. SCTLR_EL1.A must stay clear as its alignment
-checks would also apply to the host exit path (DDI0487M.c D24.2.174).
+PSTATE.I masks IRQ delivery without changing ISR_EL1.I (DDI0487M.c
+D24.2.117 and D1.4.6.4.2). ICC_PMR_EL1 can mask the IRQ at the GIC CPU
+interface (IHI0069H.b section 4.8.6).
 
-Clear EE, E0E and A on guest writes and treat the controls for BTI,
-MTE, LS64, MOPS, SPECRES and FPMR as RES0. Reject a userspace restore
-with any of these bits set, as PVM cannot honour that state.
+Set ISR_EL1.I if the software VGIC can signal an IRQ, without
+acknowledging it. PVM signals only Group 1 IRQs and does not
+expose FEAT_NMI.
 
-Signed-off-by: Xiaodong Xie <xiexiaodong16@huawei.com>
-Co-developed-by: Kunkun Jiang <jiangkunkun@huawei.com>
 Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- arch/arm64/kvm/sys_regs.c | 32 +++++++++++++++++++++++++++++++-
- 1 file changed, 31 insertions(+), 1 deletion(-)
+ arch/arm64/kvm/sys_regs.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
 diff --git a/arch/arm64/kvm/sys_regs.c b/arch/arm64/kvm/sys_regs.c
-index a2467bc59760..d69d7491f579 100644
+index 605a8373cbb7..90e99ccbd97a 100644
 --- a/arch/arm64/kvm/sys_regs.c
 +++ b/arch/arm64/kvm/sys_regs.c
-@@ -635,6 +635,35 @@ static void get_access_mask(const struct sys_reg_desc *r, u64 *mask, u64 *shift)
- 	}
+@@ -3238,6 +3238,25 @@ static bool access_spsr(struct kvm_vcpu *vcpu,
+ 	return true;
  }
  
-+/* PVM requires little-endian guests with A clear and hides these features. */
-+#define PVM_SCTLR_UNSUPPORTED	(SCTLR_ELx_A | SCTLR_ELx_EE | SCTLR_EL1_E0E | \
-+				 SCTLR_EL1_BT0 | SCTLR_EL1_BT1 | \
-+				 SCTLR_EL1_ATA | SCTLR_EL1_ATA0 | \
-+				 SCTLR_EL1_TCF_MASK | SCTLR_EL1_TCF0_MASK | \
-+				 SCTLR_EL1_EnALS | SCTLR_EL1_EnASR | \
-+				 SCTLR_EL1_EnAS0 | SCTLR_EL1_MSCEn | \
-+				 SCTLR_EL1_EnRCTX | SCTLR_EL1_EnFPM)
-+
-+static bool pvm_access_sctlr(struct kvm_vcpu *vcpu,
-+			     struct sys_reg_params *p,
-+			     const struct sys_reg_desc *r)
++static bool pvm_access_isr(struct kvm_vcpu *vcpu,
++			   struct sys_reg_params *p,
++			   const struct sys_reg_desc *r)
 +{
++	u64 isr = 0;
++
 +	if (p->is_write)
-+		p->regval &= ~PVM_SCTLR_UNSUPPORTED;
++		return write_to_read_only(vcpu, p, r);
 +
-+	return access_rw(vcpu, p, r);
++	if (*vcpu_hcr(vcpu) & HCR_EL2_VSE)
++		isr |= ISR_EL1_A;
++
++	if (kvm_vgic_vcpu_pending_irq(vcpu))
++		isr |= ISR_EL1_I;
++
++	p->regval = isr;
++	return true;
 +}
 +
-+static int set_sctlr(struct kvm_vcpu *vcpu, const struct sys_reg_desc *r,
-+		     u64 val)
-+{
-+	if (is_pvm_mode() && (val & PVM_SCTLR_UNSUPPORTED))
-+		return -EINVAL;
-+
-+	__vcpu_assign_sys_reg(vcpu, r->reg, val);
-+	return 0;
-+}
-+
- /*
-  * Generic accessor for VM registers. Only called as long as HCR_EL2_TVM
-  * is set. If the guest enables the MMU, we stop trapping the VM
-@@ -3582,7 +3611,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
- 	ID_UNALLOCATED(7,6),
- 	ID_UNALLOCATED(7,7),
+ static bool access_cntkctl_el12(struct kvm_vcpu *vcpu,
+ 				struct sys_reg_params *p,
+ 				const struct sys_reg_desc *r)
+@@ -3988,6 +4007,8 @@ static const struct sys_reg_desc sys_reg_descs[] = {
  
--	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078 },
-+	{ SYS_DESC(SYS_SCTLR_EL1), access_vm_reg, reset_val, SCTLR_EL1, 0x00C50078,
-+	  .set_user = set_sctlr, .pvm_access = pvm_access_sctlr },
- 	{ SYS_DESC(SYS_ACTLR_EL1), access_actlr, reset_actlr, ACTLR_EL1 },
- 	{ SYS_DESC(SYS_CPACR_EL1), NULL, reset_val, CPACR_EL1, 0 },
- 	{ SYS_DESC(SYS_SCTLR2_EL1), access_vm_reg, reset_val, SCTLR2_EL1, 0,
+ 	{ SYS_DESC(SYS_VBAR_EL1), access_rw, reset_val, VBAR_EL1, 0,
+ 	  .set_user = set_vbar, .pvm_access = pvm_access_vbar },
++	{ SYS_DESC(SYS_ISR_EL1), undef_access,
++	  .pvm_access = pvm_access_isr },
+ 	{ SYS_DESC(SYS_DISR_EL1), NULL, reset_val, DISR_EL1, 0 },
+ 
+ 	{ SYS_DESC(SYS_ICC_IAR0_EL1), undef_access,
 
