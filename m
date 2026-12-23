@@ -2,93 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42205606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A37606A31A
 	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:48:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u1Fi7eOh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=OPCUrhVe;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=VQcE2WY0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yJaGHgJ2;
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=MMnI3Fh4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=irzzhUn3dg+8oqnIbd9ByvN9sF8QHDFN7rkvQ6wFGZI=; b=u1Fi7eOh3+aEdw
-	bX8LKA8E9QFReWHpUoxzTMtjHhuFgUT79TMFtkUPuqkZaFA3sccXmB3sYsQqPoTKFH/UnpEhdF7X8
-	QK0Gw9or4PzIyRXropsUepBy5024SbpXzTSzmz88vy+gr4f+HrWhyebrwOVPd3/Y+0l090XZRlmCt
-	LtfavjJe1/neEcLkCal7i8Lwc5oab1CMf3IESU4eC/gzAZSSrTVbA6AcVi1IBgLumd2w/OVV/uT94
-	zEHKBwBKOkOCqCpbGe2ogmoWtDKYnS9woMPGllGinRyCo4TabXUWxl+aP8Q75pExxW31HUv2ayZ+T
-	hmAYeqhbc6YVvzLQMI6A==;
+	List-Owner; bh=kjXzqLaJT72FFmj0LRQb1DriP1Atbdq2Y5KxeioS/0g=; b=yJaGHgJ2BlL/NA
+	pQyT1BnMgWKcuk/Ywq6KpmaCdgrIEHRmp90+qha0HqXiUx8Srqawivo4rkEV3GPbV1Jmu4wozf/Jw
+	A2eLkG2JfLg9ZOCy+KTzuYCpw9NSxeOsfa1eVAJTvVNLGPqpv/BGAujr1/6vDHZgEWUMC6v2PgUyI
+	C9X0m7Ali3rBa0CH43OoKNGgSQ+LcfP4XXKoujEw3az4gZ5p+3qMu675oQ6xfOK1Tqe6Fc4VoIcuL
+	643IbA0p6a6OwSegZgDijZHd8RjchjYIgRr/tGDPu5OSdZSH9BeAMsZzsgtyYc9QB/Nv0ugTBH5wg
+	mwjCISk2S+85CuPhZY1g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDKa-0000000CGSg-1erl;
-	Wed, 23 Dec 2026 03:48:00 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xgDKl-0000000CGat-0554;
+	Wed, 23 Dec 2026 03:48:11 +0000
+Received: from mail-pf1-x431.google.com ([2607:f8b0:4864:20::431])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDFV-0000000CEMH-1D0M
-	for linux-arm-kernel@bombadil.infradead.org;
-	Wed, 23 Dec 2026 03:42:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=irzzhUn3dg+8oqnIbd9ByvN9sF8QHDFN7rkvQ6wFGZI=; b=OPCUrhVey1pKGoRe7XBEcaaxdq
-	QlJWbz1e1mikMId0E6REh3af2Tm89A20lI3J/oN9GR1Qv0fTVEWEvayFpvBCpDaqxdYrju0PQ0BZ2
-	GpMTYIyiviwXalpAwtdNGgxySdHqDyN59xpuyrSC1xN9dA6RKUxPXg+yTWc91iQUJmB3X5DRI2JA9
-	Nk3Hy2ALYyoo391apHCJmhMmZZAMliZWKpA2MGvjld4XOMfCPEPggVBosPaBGIycLDhXKfVs35K6y
-	9kIpRe5hJumQrgIgwjLK61ZarFaN9HpZnLVx4KthEDkFZR3WTURS7VYiNc+fdiGBNf4VCWDovG4SL
-	lirjwKBQ==;
-Received: from mail-pf1-x429.google.com ([2607:f8b0:4864:20::429])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDFP-000000075YO-2YtR
+	id 1xgDG1-0000000CEjy-0vG5
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:42:41 +0000
-Received: by mail-pf1-x429.google.com with SMTP id d2e1a72fcca58-8dc85e3adb1so685106b3a.0
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:42:39 -0800 (PST)
+	Wed, 23 Dec 2026 03:43:22 +0000
+Received: by mail-pf1-x431.google.com with SMTP id d2e1a72fcca58-8e32ddf6faaso946920b3a.1
+        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:43:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797997357; x=1798602157; darn=lists.infradead.org;
+        d=bytedance.com; s=google; t=1797997396; x=1798602196; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=irzzhUn3dg+8oqnIbd9ByvN9sF8QHDFN7rkvQ6wFGZI=;
-        b=VQcE2WY0kJR9MdsqLLXPb0G632pvA83BuDKQh4+qbG7t3+ThGgCrf6LFUkU5rdzJQV
-         xowJZIPG+YIoNpZTkhnSwikVREmdv9pQaB0FOt3aUl8cFQnAeAclj+UJnBzfOh6Imyl3
-         hOuB/UojlwOkoi4GwvqDb+b0rESbldYw9NqtPVspUhGbUds5Ej4U++8btodYuu9cWrqH
-         UVSJoidWIvJ0a51mJ9CagXPJKcrOrnUQqfN27DbTDyffO5HlWVMn2V6pPhTJd7Wy4QhI
-         gxfT7SDKTw47rfkcxjKceMOpgWlPVqVnB6C1I9nwSjiSkPnEKaMqu+7sw23bV8i2wRn0
-         q5Yg==
+        bh=kjXzqLaJT72FFmj0LRQb1DriP1Atbdq2Y5KxeioS/0g=;
+        b=MMnI3Fh4DDRWG2GFKd3q6xLniQ6KgWuPfgFLYd+hU/t/Ztj4bt4/nQ56cB6Rz4HksS
+         XTT7dkM5atFBUYKKj67qxco5JdorBfeK/evaNW/9YnbT1BNSxHUDZznpaZoZwbiHdtwA
+         IEMBRRJN5f5MsYWiJEu24BwI7GmTegqLYIUeUUmxmCVeqwvvSET50exmjHhFVU/MDZQ7
+         kKScREEvfCKky0514cV+F8vPmezOisMz+k489qWzb31L2mLEgz5OF8aXSXI+fFvfa0+e
+         egstxFtV9yTeE7D0WkuS5VcnQvursm9a3gLuDmY9l0kmfBwlmjVIDqFlZFFpTZS9AKkw
+         GupQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797997357; x=1798602157;
+        d=1e100.net; s=20260707; t=1797997396; x=1798602196;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=irzzhUn3dg+8oqnIbd9ByvN9sF8QHDFN7rkvQ6wFGZI=;
-        b=v7EohKSFZru4vTtNo+syjDcB5Me5rkipZntqMXNBgDJLW2oKOG1kC8bihgq9uL2fli
-         zVPkmcjUmooKqrGj/zAkHDMCvKUY6nj1ROTvzePej/vBrKOau2vUTLDbeh/NfdmpZ8VS
-         bozd9L5ZpH2TSedd81H6CZ4kT8QzyxBF8IIge52i/QGplRmHMyuDS+CxgDDWgNplraVs
-         Lo8pLgEWcwEadPdHSxil3/Idk3LgaQVdAoPOIJSwS/QQhTuzxIfyqIG+ReWPvjXR7XXn
-         k/160e/yZjGSWJnQUdELt5mT/Tov6uiL602hiqES6AXfwEA8sN1cu7W4QihR1BHg5cjN
-         U5kw==
-X-Forwarded-Encrypted: i=1; AL+hErHpwX2nGFH8olBud4vAI+pjYaLuVmD7csMZniIPA9OUi55To6zWpEBTmFVhZYJP1OMGSxPyZTduTybdRGtpM3j2@lists.infradead.org
-X-Gm-Message-State: AB4q+uFh6JH9BGIBOATe3Ce54pLLxPoGRBWF8JiVqRPLXApRkUYSxZND
-	qdsLkuKqY7Tl9KxDKebIkzKHw+Ye3gxl4fAmRV/qGhwsCbtfw0zhOKYmRuo2Fcpma3I=
-X-Gm-Gg: AZFdTZeBTm2r8LWHXt3z7c9fMZF/3JNk95XMuj4mgIab1QPPjze3PUVj1ZjC82zZU2Z
-	ZDDRuZqxNxmBcZlgT7uxKDGnvWwe8F2cUIquYpk2Z1zR5TJyXOGf104FlsDEtljFePexhkdVPwr
-	A8bf8/k3wSR9YmANsOLwt9sLqpamOEl813MkVJWC9c0ck7aJhgeUPCumNNJczmkn0ljleoG+NUR
-	pZi49TXv2jWknMhS0Y5txNM1WynfgOeGa4Xb5DqNx1/8FVSj7RGxZMJp+HvvdiN7CHz6yyvOo+7
-	klNeAUSV9L21ZcWr78Lyon/WIOUTZ8pF57tlmYqih5iCKTzkOGj2fzfyAt6Vz0Aj6TQeDYiIyxo
-	pSwqHxayrNXaCHfYCRmAfneXWlsgXatfNm78AhOeLD4109ZmQ7CxOjdJAElN3Q9L3avlyvYcM42
-	D/UyMnLKtUMxUbEprYMTg07ZSe5uAtSdyVBAOlLS+HKLpLzUAcmou4YQrJCQYFuusF+q6g2lDFx
-	wMfWwwGVhfQmmteea60ZispJt7isVO3WEnRKTtPkp2jnUCVUVHxDo29wwEIDvfTsHR0+ucHY3Md
-	ih2U/IWA0Qx6+CBnDKDZs7Bq+Mb+Nm8Gd1ZbxkVuhhCD07Semuriw/yiKrwlSj23ijno02Qm0bG
-	C23HME+DkCiKL
-X-Received: by 2002:a05:6a00:1816:b0:8e0:632:bfe with SMTP id d2e1a72fcca58-8f274b9f829mr3708643b3a.8.1797997357210;
-        Tue, 22 Dec 2026 19:42:37 -0800 (PST)
+        bh=kjXzqLaJT72FFmj0LRQb1DriP1Atbdq2Y5KxeioS/0g=;
+        b=jswlnKjA1URaHO3um0IptyHL08+bAdIYCwPR3nInz6JDJLtTg+qE+XpCySezVs+XVe
+         IBijUaSWEKQJ53Ijxyz2oD3sx+5pHBfo7tpsCzw1UeG5hqK2jyzQCVmSGzS9agJwwbag
+         IpT38rqJUf4hxfMeG8z4e7/hHPWhA0HfUAh4Se0TnGo0Q1iE59seB4WbrrhRNeDrRor9
+         iMds4s4h+NOVKYSZO6Yvdy1Ge1QedQO2mFrHB1cvVDuZwVq8K9P0xhl1dT/mga6ylSiZ
+         QXQ8HIImD7FONyFUXGVd6fS3EwMnQR/Qk7sF1u50gtSITHeP1ANkYUhjJ/DTt5/BgI+V
+         2WJQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJnejT1cM3ChTNcbI4zxN80ScviTwrdiA8EZ//bX2bIruIPRCKPCp0xcvyCwZpdNdSUWN3fwSKesiF5xQVefKp@lists.infradead.org
+X-Gm-Message-State: AB4q+uGCL9t7vgg2FsPlekw8Bzz/cfJ7/GOvUrot4+F1+Ollf/nfYV6D
+	o6bCbYWGpqF+GR8khYPbN35sxqY2ORC+dL9AcoSfjn1XkShIgs6DLTftiETfA+0HrVHoZpsuM3m
+	awBgF5lw=
+X-Gm-Gg: AZFdTZeSCdDw6xv/lbuwbMwEibHshhmqkx4mpuUxvWvC3hkk82pmLmufcAqBCTw922j
+	DDNTWMm+TF34afQKBZYA10gLriL4PyJh3n1AiItc7bavv0CeOQRXLOXo92b7pr8PslBnVmNYSC8
+	xgWS7qopkZhKKfabYOlRRAIjnKZhadLZO4GIqJ4g7R1f3NsqGzsCmbWx38I+aD3tCimRTFUx8xl
+	hYk1L/K1tMZoneW0gkgbytSK/6p6nD9daFYONjm3KMaRA36k5XxV8vHmU7UsAq9zdy2w80n9Fdx
+	Gi5Oc9WIhjwm551lWbBbh9OipQp3wxNpauusMW1hStE+1GR/jNBv9Hhy4Yv7BTiJ2R3Ch1Hdtf8
+	RIRjXRsMiHmGcYnljDW4B6+LDJaUJLep8yVdvdkaqBnoG95Ij6cdmemRPEUqV41dz3QR26qdIl7
+	rO7AqkGhHjMdXW3nye4gmEcer2Yt59mzFezYYlubbmBQVcrwtDupIhCAGW1YRPiD4Z/NjuESSq0
+	ehP21qYQxs9pIJyVJfMoLB7xhs8z7mKM2WcPpZ7DsLEk+PNsc5ST0HPoHIDnl1VlvWCMSd9t5Sy
+	pSzYn3E7OkWeQsO6LDe+MyotEKQreKhXtdJABn0HOYdZ0GSGsqLx1b8iyBlighMTz6jNQYmoFT3
+	xqwQi+W1GmrQl7dHDkGoNyjC8UtWxuEJxEQ==
+X-Received: by 2002:a05:6a00:94c1:b0:8f2:39f0:5d86 with SMTP id d2e1a72fcca58-8f274dfbaf2mr2512097b3a.18.1797997396132;
+        Tue, 22 Dec 2026 19:43:16 -0800 (PST)
 Received: from FR9WL0RHKY.bytedance.net ([139.177.225.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.42.28
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097e7bsm9603991b3a.4.2026.12.22.19.43.06
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 22 Dec 2026 19:42:36 -0800 (PST)
+        Tue, 22 Dec 2026 19:43:15 -0800 (PST)
 From: Yunhui Cui <cuiyunhui@bytedance.com>
 To: tony.luck@intel.com,
 	reinette.chatre@intel.com,
@@ -117,9 +102,9 @@ Cc: Dave.Martin@arm.com,
 	linux-kselftest@vger.kernel.org,
 	kunit-dev@googlegroups.com,
 	linux-doc@vger.kernel.org
-Subject: [RFC PATCH v2 19/25] arm_mpam: Reuse entries with matching policy settings
-Date: Wed, 23 Dec 2026 11:39:14 +0800
-Message-Id: <20261223033920.69380-20-cuiyunhui@bytedance.com>
+Subject: [RFC PATCH v2 23/25] selftests: resctrl: Add a test for combining named policies
+Date: Wed, 23 Dec 2026 11:39:18 +0800
+Message-Id: <20261223033920.69380-24-cuiyunhui@bytedance.com>
 X-Mailer: git-send-email 2.39.2 (Apple Git-143)
 In-Reply-To: <20261223033920.69380-1-cuiyunhui@bytedance.com>
 References: <20261223033920.69380-1-cuiyunhui@bytedance.com>
@@ -127,8 +112,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_034239_680408_1BB044A4 
-X-CRM114-Status: GOOD (  19.54  )
+X-CRM114-CacheID: sfid-20261222_194318_906431_D5262FCA 
+X-CRM114-Status: GOOD (  23.96  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -148,278 +133,508 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Groups can reach identical allocation settings through different policy
-selections. Reuse entries with matching effective settings to conserve
-the limited internal PARTIDs in each scope.
+Exercise policy composition through the resctrl filesystem. Verify that
+edits reach all groups selecting a shared policy and that overlapping
+controls are rejected.
 
 Signed-off-by: Yunhui Cui <cuiyunhui@bytedance.com>
 ---
- drivers/resctrl/mpam_devices.c  | 165 +++++++++++++++++++++++++++-----
- drivers/resctrl/mpam_internal.h |  10 ++
- 2 files changed, 151 insertions(+), 24 deletions(-)
+ tools/testing/selftests/resctrl/policy_test.c | 301 ++++++++++++++++++
+ tools/testing/selftests/resctrl/resctrl.h     |   6 +-
+ .../testing/selftests/resctrl/resctrl_tests.c |  16 +-
+ tools/testing/selftests/resctrl/resctrlfs.c   |  49 +--
+ 4 files changed, 345 insertions(+), 27 deletions(-)
+ create mode 100644 tools/testing/selftests/resctrl/policy_test.c
 
-diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
-index dac19c62c..bf209ddff 100644
---- a/drivers/resctrl/mpam_devices.c
-+++ b/drivers/resctrl/mpam_devices.c
-@@ -3133,9 +3133,8 @@ static u16 mpam_limit_policy_partids(struct list_head *mscs, u16 legacy_max)
-  * Allocate at the same internal index on all MSCs in a scope. Index zero
-  * belongs to its default policy. A request PARTID is allocated separately.
-  */
--struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp)
-+static struct mpam_policy *mpam_alloc_policy_locked(struct mpam_component *scope)
- {
--	struct mpam_component *scope = comp->partid_scope;
- 	struct mpam_policy *policy;
- 	u32 intpartid;
- 	int ret;
-@@ -3145,7 +3144,7 @@ struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp)
- 	if (scope->scope_nr_intpartids == 1)
- 		return ERR_PTR(-ENOSPC);
- 
--	guard(mutex)(&mpam_policy_lock);
-+	lockdep_assert_held(&mpam_policy_lock);
- 	if (scope->policy_mapping_failed)
- 		return ERR_PTR(-EIO);
- 
-@@ -3167,6 +3166,12 @@ struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp)
- 	return policy;
- }
- 
-+struct mpam_policy *mpam_alloc_policy(struct mpam_component *comp)
+diff --git a/tools/testing/selftests/resctrl/policy_test.c b/tools/testing/selftests/resctrl/policy_test.c
+new file mode 100644
+index 000000000..b9fa48521
+--- /dev/null
++++ b/tools/testing/selftests/resctrl/policy_test.c
+@@ -0,0 +1,301 @@
++// SPDX-License-Identifier: GPL-2.0
++#include <limits.h>
++
++#include "resctrl.h"
++
++#define POLICY_CACHE	RESCTRL_PATH "/policies/cache"
++#define POLICY_SECOND	RESCTRL_PATH "/policies/secondary"
++#define POLICY_OVERLAP	RESCTRL_PATH "/policies/overlap"
++#define POLICY_TEMP	RESCTRL_PATH "/policies/temp"
++#define GROUP_A		RESCTRL_PATH "/policy_groups/a"
++#define GROUP_B		RESCTRL_PATH "/policy_groups/b"
++#define LEGACY_GROUP	RESCTRL_PATH "/legacy"
++
++struct policy_setting {
++	char resource[3];
++	unsigned int domain;
++	unsigned long value;
++};
++
++static int read_settings(const char *group, struct policy_setting **settings,
++			 size_t *count)
 +{
-+	guard(mutex)(&mpam_policy_lock);
-+	return mpam_alloc_policy_locked(comp->partid_scope);
++	char path[PATH_MAX], *line = NULL;
++	size_t len = 0;
++	FILE *fp;
++	int ret = 0;
++
++	snprintf(path, sizeof(path), "%s/schemata", group);
++	fp = fopen(path, "r");
++	if (!fp)
++		return -errno;
++
++	while (getline(&line, &len, fp) > 0) {
++		char *fields = line, *resource, *field;
++		bool bandwidth;
++
++		resource = strsep(&fields, ":");
++		while (isspace((unsigned char)*resource))
++			resource++;
++		bandwidth = !strcmp(resource, "MB");
++		if (!bandwidth && strcmp(resource, "L2") && strcmp(resource, "L3"))
++			continue;
++
++		while ((field = strsep(&fields, ";\n"))) {
++			struct policy_setting setting;
++			struct policy_setting *next;
++			const char *fmt = bandwidth ? "%u=%lu" : "%u=%lx";
++
++			if (sscanf(field, fmt, &setting.domain, &setting.value) != 2)
++				continue;
++			snprintf(setting.resource, sizeof(setting.resource), "%s", resource);
++			next = realloc(*settings, (*count + 1) * sizeof(*next));
++			if (!next) {
++				ret = -ENOMEM;
++				goto out;
++			}
++			*settings = next;
++			(*settings)[(*count)++] = setting;
++		}
++	}
++	if (ferror(fp))
++		ret = -EIO;
++out:
++	free(line);
++	fclose(fp);
++	return ret;
 +}
 +
- int mpam_free_policy(struct mpam_policy *policy)
- {
- 	struct mpam_component *scope = policy->scope;
-@@ -4255,56 +4260,168 @@ static bool mpam_replay_msc_policies(struct mpam_msc *msc)
- 	return true;
- }
- 
--static int mpam_init_policy_configs(struct mpam_policy *policy,
--				    struct mpam_component *target,
--				    const struct mpam_config *cfg,
--				    struct list_head *classes)
-+static int mpam_build_policy_configs(struct mpam_component *scope,
-+				     const struct mpam_policy_control *controls,
-+				     unsigned int count, struct list_head *classes,
-+				     struct list_head *configs)
- {
- 	struct mpam_policy_config *config;
- 	struct mpam_component *comp;
- 	struct mpam_class *class;
--	LIST_HEAD(configs);
--	int ret = -ENOMEM;
-+	unsigned int i;
- 
- 	list_for_each_entry_srcu(class, classes, classes_list,
- 				 classes != &mpam_classes || srcu_read_lock_held(&mpam_srcu)) {
- 		list_for_each_entry_srcu(comp, &class->components, class_list,
- 					 classes != &mpam_classes ||
- 					 srcu_read_lock_held(&mpam_srcu)) {
--			if (comp->partid_scope != policy->scope)
-+			if (comp->partid_scope != scope)
- 				continue;
- 
- 			config = kzalloc_obj(*config);
- 			if (!config)
--				goto out;
-+				return -ENOMEM;
- 			config->comp = comp;
- 			config->cfg = comp->cfg[0];
--			if (comp == target)
--				mpam_update_config(&config->cfg, cfg);
--			list_add_tail(&config->list, &configs);
-+			for (i = 0; i < count; i++)
-+				if (controls[i].comp == comp)
-+					mpam_update_config(&config->cfg, &controls[i].cfg);
-+			list_add_tail(&config->list, configs);
- 		}
- 	}
- 
--	/*
--	 * The entry cannot be bound yet. Initialize all its controls before
--	 * publishing the configuration, including controls sharing the same
--	 * mapping but omitted from this write.
--	 */
--	list_for_each_entry(config, &configs, list) {
-+	return list_empty(configs) ? -ENODEV : 0;
++static int write_setting(const char *group, const struct policy_setting *setting,
++			 unsigned long value)
++{
++	char path[PATH_MAX], buf[64];
++	const char *fmt = !strcmp(setting->resource, "MB") ?
++			  "%s:%u=%lu\n" : "%s:%u=%lx\n";
++
++	snprintf(path, sizeof(path), "%s/schemata", group);
++	snprintf(buf, sizeof(buf), fmt, setting->resource, setting->domain, value);
++	return resctrl_write_file(path, buf);
 +}
 +
-+static int mpam_program_policy_configs(struct mpam_policy *policy,
-+				       struct list_head *configs)
++static bool same_setting(const struct policy_setting *a, const struct policy_setting *b)
 +{
-+	struct mpam_policy_config *config;
-+	int ret;
++	return a->domain == b->domain && !strcmp(a->resource, b->resource);
++}
 +
-+	/* Program every shared control before publishing the entry. */
-+	list_for_each_entry(config, configs, list) {
- 		ret = mpam_write_policy_config(config->comp, policy->intpartid,
- 					       &config->cfg);
- 		if (ret)
--			goto out;
++static bool expect_setting(const char *group, const struct policy_setting *setting,
++			   unsigned long expected)
++{
++	struct policy_setting *actual = NULL;
++	size_t count = 0, i;
++	bool match = false;
++
++	if (!read_settings(group, &actual, &count)) {
++		for (i = 0; i < count; i++) {
++			if (!same_setting(setting, &actual[i]))
++				continue;
++			match = actual[i].value == expected;
++			break;
++		}
++	}
++	free(actual);
++	if (!match)
++		ksft_print_msg("%s: unexpected value for %s:%u\n",
++			       group, setting->resource, setting->domain);
++	return match;
++}
++
++static int pick_setting(const char *policy, const struct policy_setting *settings,
++			size_t count, const struct policy_setting *exclude,
++			bool bandwidth, struct policy_setting *selected,
++			unsigned long *value)
++{
++	size_t i;
++
++	for (i = 0; i < count; i++) {
++		const struct policy_setting *s = &settings[i];
++		unsigned long candidate;
++		unsigned int step;
++		int ret;
++
++		if (bandwidth != !strcmp(s->resource, "MB") ||
++		    (exclude && same_setting(exclude, s)))
++			continue;
++
++		if (bandwidth) {
++			unsigned int min_bw;
++
++			if (resource_info_unsigned_get("MB", "bandwidth_gran", &step))
++				return -EIO;
++			if (!step || s->value < step)
++				continue;
++			candidate = s->value - step;
++			if (resource_info_unsigned_get("MB", "min_bandwidth", &min_bw))
++				return -EIO;
++			if (candidate < min_bw)
++				continue;
++		} else {
++			if (resource_info_unsigned_get(s->resource, "min_cbm_bits", &step))
++				return -EIO;
++			/* Keep the test allocation nonempty when zero bits are allowed. */
++			if (!step)
++				step = 1;
++			if (step >= sizeof(candidate) * CHAR_BIT || !s->value)
++				continue;
++			candidate = create_bit_mask(__builtin_ctzl(s->value), step);
++			if (candidate == s->value || (candidate & s->value) != candidate)
++				continue;
++		}
++		ret = write_setting(policy, s, candidate);
++		if (ret == -EOPNOTSUPP || ret == -EINVAL)
++			continue;
++		if (ret)
 +			return ret;
- 	}
--
--	list_splice_init(&configs, &policy->configs);
-+	list_splice_init(configs, &policy->configs);
- 	return 0;
++		*selected = *s;
++		*value = candidate;
++		return 0;
++	}
++	return -EOPNOTSUPP;
 +}
- 
--out:
-+static int mpam_init_policy_configs(struct mpam_policy *policy,
-+				    struct mpam_component *target,
-+				    const struct mpam_config *cfg,
-+				    struct list_head *classes)
++
++static bool expect_text(const char *path, const char *expected)
 +{
-+	struct mpam_policy_control control = { .comp = target, .cfg = *cfg };
-+	LIST_HEAD(configs);
++	char line[128];
++	FILE *fp = fopen(path, "r");
++	bool match;
++
++	if (!fp)
++		return false;
++	match = fgets(line, sizeof(line), fp) && !strcmp(line, expected);
++	fclose(fp);
++	if (!match)
++		ksft_print_msg("%s: expected %s", path, expected);
++	return match;
++}
++
++static bool root_has_test_task(void)
++{
++	FILE *fp = fopen(RESCTRL_PATH "/tasks", "r");
++	int pid;
++	bool found = false;
++
++	if (!fp)
++		return false;
++	while (fscanf(fp, "%d", &pid) == 1) {
++		if (pid == getpid()) {
++			found = true;
++			break;
++		}
++	}
++	fclose(fp);
++	return found;
++}
++
++static bool policy_feature_check(const struct resctrl_test *test)
++{
++	return !access(RESCTRL_PATH "/policies", F_OK);
++}
++
++static int run_policy_test(const struct resctrl_test *test,
++			   const struct user_params *uparams)
++{
++	struct policy_setting *settings = NULL, cache, second;
++	unsigned long cache_val, second_val, wanted;
++	size_t count = 0;
 +	int ret;
 +
-+	ret = mpam_build_policy_configs(policy->scope, &control, 1, classes, &configs);
++	if (mkdir(POLICY_CACHE, 0755) || mkdir(POLICY_SECOND, 0755) ||
++	    mkdir(POLICY_OVERLAP, 0755))
++		return -errno;
++
++	ret = read_settings(RESCTRL_PATH, &settings, &count);
 +	if (!ret)
-+		ret = mpam_program_policy_configs(policy, &configs);
- 	mpam_free_policy_configs(&configs);
++		ret = pick_setting(POLICY_CACHE, settings, count, NULL, false,
++				   &cache, &cache_val);
++	if (!ret) {
++		ret = pick_setting(POLICY_SECOND, settings, count, &cache, true,
++				   &second, &second_val);
++		if (ret == -EOPNOTSUPP)
++			ret = pick_setting(POLICY_SECOND, settings, count, &cache, false,
++					   &second, &second_val);
++	}
++	free(settings);
++	if (ret == -EOPNOTSUPP)
++		return KSFT_SKIP;
++	if (ret)
++		return ret;
++
++	if (resctrl_write_file(POLICY_CACHE "/schemata", "bad\n") != -EINVAL ||
++	    mkdir(POLICY_TEMP, 0755) || !expect_text(INFO_PATH "/last_cmd_status", "ok\n") ||
++	    resctrl_write_file(POLICY_CACHE "/schemata", "bad\n") != -EINVAL ||
++	    rmdir(POLICY_TEMP) || !expect_text(INFO_PATH "/last_cmd_status", "ok\n"))
++		return -EIO;
++
++	if (mkdir(GROUP_A, 0755) || mkdir(GROUP_B, 0755))
++		return errno == ENOSPC ? KSFT_SKIP : -errno;
++	if (!expect_text(GROUP_A "/policy", "default\n") ||
++	    !expect_text(GROUP_B "/policy", "default\n"))
++		return -EIO;
++
++	ret = resctrl_write_file(GROUP_A "/policy", "cache secondary\n");
++	if (!ret)
++		ret = resctrl_write_file(GROUP_B "/policy", "cache\n");
++	if (ret)
++		return ret == -ENOSPC ? KSFT_SKIP : ret;
++
++	if (!expect_setting(GROUP_A, &cache, cache_val) ||
++	    !expect_setting(GROUP_B, &cache, cache_val) ||
++	    !expect_setting(GROUP_A, &second, second_val) ||
++	    !expect_setting(GROUP_B, &second, second.value))
++		return -EIO;
++
++	if (write_setting(POLICY_OVERLAP, &cache, cache.value) ||
++	    resctrl_write_file(GROUP_A "/policy", "cache overlap\n") != -EINVAL ||
++	    !expect_text(GROUP_A "/policy", "cache secondary\n"))
++		return -EIO;
++	if (rmdir(POLICY_CACHE) != -1 || errno != EBUSY)
++		return -EIO;
++
++	wanted = cache.value;
++	ret = write_setting(POLICY_CACHE, &cache, cache.value);
++	if (ret == -ENOSPC) {
++		if (!expect_text(INFO_PATH "/last_cmd_status",
++				 "No free hardware policy entries\n"))
++			return -EIO;
++		wanted = cache_val;
++	} else if (ret) {
++		return ret;
++	}
++	if (!expect_setting(GROUP_A, &cache, wanted) ||
++	    !expect_setting(GROUP_B, &cache, wanted))
++		return -EIO;
++
++	if (resctrl_write_file(GROUP_A "/policy", "default\n") ||
++	    !expect_text(GROUP_A "/policy", "default\n") ||
++	    !expect_setting(GROUP_A, &cache, cache.value) ||
++	    !expect_setting(GROUP_A, &second, second.value))
++		return -EIO;
++
++	if (!mkdir(LEGACY_GROUP, 0755)) {
++		if (write_setting(LEGACY_GROUP, &cache, cache_val) ||
++		    !expect_setting(LEGACY_GROUP, &cache, cache_val) ||
++		    !expect_setting(GROUP_A, &cache, cache.value) ||
++		    rmdir(LEGACY_GROUP))
++			return -EIO;
++	} else if (errno != ENOSPC) {
++		return -errno;
++	}
++
++	if (resctrl_write_file(GROUP_A "/tasks", "0\n") ||
++	    rmdir(GROUP_A) || !root_has_test_task() || rmdir(GROUP_B) ||
++	    rmdir(POLICY_CACHE) || rmdir(POLICY_SECOND) || rmdir(POLICY_OVERLAP))
++		return -EIO;
++	return 0;
++}
++
++struct resctrl_test policy_test = {
++	.name = "policy",
++	.mount_options = "policy",
++	.feature_check = policy_feature_check,
++	.run_test = run_policy_test,
++};
+diff --git a/tools/testing/selftests/resctrl/resctrl.h b/tools/testing/selftests/resctrl/resctrl.h
+index 03b4500c1..6661fd71a 100644
+--- a/tools/testing/selftests/resctrl/resctrl.h
++++ b/tools/testing/selftests/resctrl/resctrl.h
+@@ -97,6 +97,7 @@ struct user_params {
+  * @group:		Test group - a common name for tests that share some characteristic
+  *			(e.g., L3 CAT test belongs to the CAT group). Can be NULL
+  * @resource:		Resource to test (e.g., MB, L3, L2, etc.)
++ * @mount_options:	Options to pass when mounting resctrl
+  * @vendor_specific:	Bitmask for vendor-specific tests (can be 0 for universal tests)
+  * @disabled:		Test is disabled
+  * @feature_check:	Callback to check required resctrl features
+@@ -107,6 +108,7 @@ struct resctrl_test {
+ 	const char	*name;
+ 	const char	*group;
+ 	const char	*resource;
++	const char	*mount_options;
+ 	unsigned int	vendor_specific;
+ 	bool		disabled;
+ 	bool		(*feature_check)(const struct resctrl_test *test);
+@@ -166,8 +168,9 @@ unsigned int get_vendor(void);
+ bool check_resctrlfs_support(void);
+ int filter_dmesg(void);
+ int get_domain_id(const char *resource, int cpu_no, int *domain_id);
+-int mount_resctrlfs(void);
++int mount_resctrlfs(const char *options);
+ int umount_resctrlfs(void);
++int resctrl_write_file(const char *path, const char *text);
+ bool resctrl_resource_exists(const char *resource);
+ bool resctrl_mon_feature_exists(const char *resource, const char *feature);
+ bool resource_info_file_exists(const char *resource, const char *file);
+@@ -245,5 +248,6 @@ extern struct resctrl_test cmt_test;
+ extern struct resctrl_test l3_cat_test;
+ extern struct resctrl_test l3_noncont_cat_test;
+ extern struct resctrl_test l2_noncont_cat_test;
++extern struct resctrl_test policy_test;
+ 
+ #endif /* RESCTRL_H */
+diff --git a/tools/testing/selftests/resctrl/resctrl_tests.c b/tools/testing/selftests/resctrl/resctrl_tests.c
+index 02894ea79..6e887b84b 100644
+--- a/tools/testing/selftests/resctrl/resctrl_tests.c
++++ b/tools/testing/selftests/resctrl/resctrl_tests.c
+@@ -21,6 +21,7 @@ static struct resctrl_test *resctrl_tests[] = {
+ 	&l3_cat_test,
+ 	&l3_noncont_cat_test,
+ 	&l2_noncont_cat_test,
++	&policy_test,
+ };
+ 
+ static bool detect_aarch64(void)
+@@ -124,7 +125,7 @@ static int test_prepare(const struct resctrl_test *test)
+ 		return res;
+ 	}
+ 
+-	res = mount_resctrlfs();
++	res = mount_resctrlfs(test->mount_options);
+ 	if (res) {
+ 		signal_handler_unregister();
+ 		ksft_print_msg("Failed to mount resctrl FS\n");
+@@ -170,7 +171,13 @@ static void run_single_test(const struct resctrl_test *test, const struct user_p
+ 		return;
+ 	}
+ 
+-	if (test_prepare(test)) {
++	ret = test_prepare(test);
++	if (test->mount_options && (ret == -EOPNOTSUPP || ret == -ENODEV ||
++				    ret == -EINVAL)) {
++		ksft_test_result_skip("Mount options unavailable for %s\n", test->name);
++		return;
++	}
++	if (ret) {
+ 		ksft_exit_fail_msg("Abnormal failure when preparing for the test\n");
+ 		return;
+ 	}
+@@ -182,7 +189,10 @@ static void run_single_test(const struct resctrl_test *test, const struct user_p
+ 	}
+ 
+ 	ret = test->run_test(test, uparams);
+-	ksft_test_result(!ret, "%s: test\n", test->name);
++	if (ret == KSFT_SKIP)
++		ksft_test_result_skip("%s: required controls unavailable\n", test->name);
++	else
++		ksft_test_result(!ret, "%s: test\n", test->name);
+ 
+ cleanup:
+ 	test_cleanup(test);
+diff --git a/tools/testing/selftests/resctrl/resctrlfs.c b/tools/testing/selftests/resctrl/resctrlfs.c
+index b9c1bfb6c..810e60dee 100644
+--- a/tools/testing/selftests/resctrl/resctrlfs.c
++++ b/tools/testing/selftests/resctrl/resctrlfs.c
+@@ -54,24 +54,27 @@ static int find_resctrl_mount(char *buffer)
+ 
+ /*
+  * mount_resctrlfs - Mount resctrl FS at /sys/fs/resctrl
++ * @options: mount options, or NULL for a default mount
+  *
+  * Mounts resctrl FS. Fails if resctrl FS is already mounted to avoid
+  * pre-existing settings interfering with the test results.
+  *
+  * Return: 0 on success, < 0 on error.
+  */
+-int mount_resctrlfs(void)
++int mount_resctrlfs(const char *options)
+ {
+ 	int ret;
+ 
+ 	ret = find_resctrl_mount(NULL);
+ 	if (ret != -ENOENT)
+-		return -1;
++		return ret ?: -EBUSY;
+ 
+ 	ksft_print_msg("Mounting resctrl to \"%s\"\n", RESCTRL_PATH);
+-	ret = mount("resctrl", RESCTRL_PATH, "resctrl", 0, NULL);
+-	if (ret)
++	ret = mount("resctrl", RESCTRL_PATH, "resctrl", 0, options);
++	if (ret) {
++		ret = -errno;
+ 		ksft_perror("mount");
++	}
+ 
+ 	return ret;
+ }
+@@ -689,6 +692,21 @@ int write_bm_pid_to_resctrl(pid_t bm_pid, const char *ctrlgrp, const char *mongr
  	return ret;
  }
  
-+static bool mpam_policy_configs_match(struct list_head *left,
-+				      struct list_head *right)
++int resctrl_write_file(const char *path, const char *text)
 +{
-+	struct mpam_policy_config *a, *b;
++	size_t len = strlen(text);
++	int fd, ret;
++	ssize_t written;
 +
-+	b = list_first_entry(right, struct mpam_policy_config, list);
-+	list_for_each_entry(a, left, list) {
-+		struct mpam_config cfg = a->cfg;
-+
-+		if (list_entry_is_head(b, right, list) || a->comp != b->comp ||
-+		    !bitmap_equal(a->cfg.features, b->cfg.features, MPAM_FEATURE_LAST) ||
-+		    mpam_update_config(&cfg, &b->cfg))
-+			return false;
-+		b = list_next_entry(b, list);
-+	}
-+	return list_entry_is_head(b, right, list);
++	fd = open(path, O_WRONLY);
++	if (fd < 0)
++		return -errno;
++	written = write(fd, text, len);
++	ret = written < 0 ? -errno : written == len ? 0 : -EIO;
++	close(fd);
++	return ret;
 +}
 +
-+static struct mpam_policy *
-+mpam_get_shared_policy_locked(struct mpam_component *scope,
-+			      const struct mpam_policy_control *controls,
-+			      unsigned int count, struct list_head *classes)
-+{
-+	struct mpam_policy *policy;
-+	unsigned long index;
-+	unsigned int i;
-+	LIST_HEAD(configs);
-+	int ret;
-+
-+	lockdep_assert_held(&mpam_policy_lock);
-+	if (scope->policy_mapping_failed)
-+		return ERR_PTR(-EIO);
-+
-+	for (i = 0; i < count; i++)
-+		if (controls[i].comp->partid_scope == scope)
-+			break;
-+	if (i == count)
-+		return NULL;
-+
-+	ret = mpam_build_policy_configs(scope, controls, count, classes, &configs);
-+	if (ret) {
-+		policy = ERR_PTR(ret);
-+		goto out;
-+	}
-+
-+	xa_for_each(&scope->policies, index, policy)
-+		if (policy->shared && mpam_policy_configs_match(&policy->configs, &configs))
-+			goto out;
-+
-+	policy = mpam_alloc_policy_locked(scope);
-+	if (IS_ERR(policy))
-+		goto out;
-+
-+	ret = mpam_program_policy_configs(policy, &configs);
-+	if (ret) {
-+		xa_erase(&scope->policies, policy->intpartid);
-+		mpam_destroy_policy(policy);
-+		policy = ERR_PTR(ret);
-+	} else {
-+		policy->shared = true;
-+	}
-+
-+out:
-+	mpam_free_policy_configs(&configs);
-+	return policy;
-+}
-+
-+struct mpam_policy *mpam_get_shared_policy(struct mpam_component *scope,
-+					   const struct mpam_policy_control *controls,
-+					   unsigned int count)
-+{
-+	lockdep_assert_cpus_held();
-+	if (!mpam_is_enabled())
-+		return ERR_PTR(-EIO);
-+	guard(srcu)(&mpam_srcu);
-+	guard(mutex)(&mpam_policy_lock);
-+	return mpam_get_shared_policy_locked(scope, controls, count, &mpam_classes);
-+}
-+
-+void mpam_free_unused_policies(struct mpam_component *scope)
-+{
-+	struct mpam_policy *policy;
-+	unsigned long index;
-+
-+	guard(mutex)(&mpam_policy_lock);
-+	if (scope->policy_mapping_failed)
-+		return;
-+
-+	xa_for_each(&scope->policies, index, policy) {
-+		if (!policy->shared || policy->nr_bindings)
-+			continue;
-+		xa_erase(&scope->policies, index);
-+		mpam_destroy_policy(policy);
-+	}
-+}
-+
- static int mpam_configure_policy_scope(struct mpam_policy *policy,
- 				       struct mpam_component *comp,
- 				       const struct mpam_config *cfg,
-diff --git a/drivers/resctrl/mpam_internal.h b/drivers/resctrl/mpam_internal.h
-index 610a140c1..60bd83393 100644
---- a/drivers/resctrl/mpam_internal.h
-+++ b/drivers/resctrl/mpam_internal.h
-@@ -379,6 +379,7 @@ struct mpam_policy {
- 	struct list_head	configs;
- 	u16			intpartid;
- 	unsigned int		nr_bindings;
-+	bool			shared;
- };
+ /*
+  * write_schemata - Update schemata of a con_mon grp
+  * @ctrlgrp:		Name of the con_mon grp
+@@ -705,7 +723,7 @@ int write_schemata(const char *ctrlgrp, char *schemata, int cpu_no,
+ 		   const char *resource)
+ {
+ 	char controlgroup[1024], reason[128], schema[1024] = {};
+-	int domain_id, fd, schema_len, ret = 0;
++	int domain_id, schema_len, ret = 0;
  
- struct mpam_policy_selection {
-@@ -386,6 +387,11 @@ struct mpam_policy_selection {
- 	struct mpam_policy	*policy;
- };
+ 	if (!schemata) {
+ 		ksft_print_msg("Skipping empty schemata update\n");
+@@ -734,25 +752,10 @@ int write_schemata(const char *ctrlgrp, char *schemata, int cpu_no,
+ 		goto out;
+ 	}
  
-+struct mpam_policy_control {
-+	struct mpam_component	*comp;
-+	struct mpam_config	cfg;
-+};
-+
- struct mpam_component {
- 	u32			comp_id;
- 
-@@ -553,6 +559,10 @@ int mpam_bind_policy(struct mpam_component *comp, u16 reqpartid,
- 		     struct mpam_policy *policy);
- int mpam_unbind_policy(struct mpam_component *comp, u16 reqpartid);
- void mpam_policy_disable(void);
-+struct mpam_policy *mpam_get_shared_policy(struct mpam_component *scope,
-+					   const struct mpam_policy_control *controls,
-+					   unsigned int count);
-+void mpam_free_unused_policies(struct mpam_component *scope);
- int mpam_change_policy_bindings(u16 reqpartid,
- 				const struct mpam_policy_selection *selection,
- 				unsigned int nr_selections, bool unbind);
+-	fd = open(controlgroup, O_WRONLY);
+-	if (fd < 0) {
+-		snprintf(reason, sizeof(reason),
+-			 "open() failed : %s", strerror(errno));
+-		ret = -1;
+-
+-		goto err_schema_not_empty;
+-	}
+-	if (write(fd, schema, schema_len) < 0) {
++	ret = resctrl_write_file(controlgroup, schema);
++	if (ret)
+ 		snprintf(reason, sizeof(reason),
+-			 "write() failed : %s", strerror(errno));
+-		close(fd);
+-		ret = -1;
+-
+-		goto err_schema_not_empty;
+-	}
+-	close(fd);
+-
+-err_schema_not_empty:
++			 "write failed: %s", strerror(-ret));
+ 	schema[schema_len - 1] = 0;
+ out:
+ 	ksft_print_msg("Write schema \"%s\" to resctrl FS%s%s\n",
 -- 
 2.39.2 (Apple Git-143)
 
