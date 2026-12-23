@@ -2,103 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860E5606A682
-	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:40:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2EAA606A33B
+	for <linux-arm-kernel@archiver.kernel.org>; Wed, 23 Dec 2026 03:40:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w+Ai76FE;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KdcxB0rY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qhDNtNrB;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=sgoHtmap
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=3p2mDWJczDw7Pkfp/in10uPfFspQqb4ORw7lAQE8H7w=; b=w+Ai76FEhWPJkz
-	fKFR1AxLpyuUZzQm/M+hs3RJ2h1pj6SIzcDpGE2ao+1EA8rwpmAnVWOBTfOSxLdB1D1WomYz9ArvK
-	hfHk/G3fgEb15bNN5hB3LqhdUjlggCnmpx3Stycunw3RGLG8yB4lEtBGFT61gvjE3pX6J9YTDWk0F
-	IQjDVmyWek8usR7+Skztlo6D/9NZMDkvId9Gu/K+JvxoOKfp7eUWj1U6hkGyqUtYtJioop79UMxPc
-	5c8Kja2O5ysOSUMVZSrqssy8u+wDUAy4KIQbY4P61Kdvlrei8YciqWcT9LlQQXGIy3XSWjBRdEhbN
-	FxwWINoPEzfJCrAg2VTg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=QnJHiU+2SqevckZUsvEnt39QNUTZrR5JcyAL7fNWMcM=; b=qhDNtNrB0F+N9zZq60D6zSAr/m
+	a5q08/SVO19jRExQo/Gq8vgQAh+M2wAquMNhiqazG2OI1DEipMQHM/t7wQvIj4qBjIsm4Znhr7nQs
+	PCrwMvW/YRAHssoBQoltHSK7ZC24hN2Pkbk2SfOwqs6w8QNHYwyc8wzIDp5NBq8oWZgdk4oaX9VlJ
+	Mc/9LcPgcLBHLRE9UPo6yU01It7zNoHieq67sBZBU1CSn/YG6qRImP44aaMFtiJDXOSVRlnAEQsCs
+	VqXUtwU3P6EpwEcWMcfj+oN/4kvexGDkPcreCzg21o1xvAPg/YpVuuVaSPVUwKk/C+kQhsopQDHBX
+	F/wEzCvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDCt-0000000CAmR-2kmd;
-	Wed, 23 Dec 2026 03:40:03 +0000
-Received: from mail-ot1-x336.google.com ([2607:f8b0:4864:20::336])
+	id 1xgDCv-0000000CAqX-08af;
+	Wed, 23 Dec 2026 03:40:05 +0000
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgD5W-0000000C6MW-3H33
+	id 1xgD5e-0000000C6QM-2cmP
 	for linux-arm-kernel@lists.infradead.org;
-	Wed, 23 Dec 2026 03:32:37 +0000
-Received: by mail-ot1-x336.google.com with SMTP id 46e09a7af769-8665dbe1d36so927147a34.1
-        for <linux-arm-kernel@lists.infradead.org>; Tue, 22 Dec 2026 19:32:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797996746; x=1798601546; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=3p2mDWJczDw7Pkfp/in10uPfFspQqb4ORw7lAQE8H7w=;
-        b=KdcxB0rYY4IluznETJhGcUoFYKoycyZkpuH3kFm5wsupBJmehSdmLF+dGkTQbnorGX
-         WGpdlAVT45eQcyUshiHbU1NSe6pqtZZ+7cHHch0Z13pGOa7z08E85J1VPyqsuss0XK0w
-         SE/KtosPTcAPAZ+PQIKvzrFWwU0+tqHqjKIDEOzxjjW4NiUq7Hu5s8wiF4vtbMnONSTu
-         UcDaupaujv87qDxjH5xPNrUdDwG9YjhJBXxTvD6aqJWV9eeCCRTbZYYqauOiMe+9CoQf
-         onG2JHgd/Kfr5MFha6+MP+KP9/RxGwbjG5x3luPfwUB8UT7CVCh94RUjckYzRk6bD7H1
-         rx/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797996746; x=1798601546;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3p2mDWJczDw7Pkfp/in10uPfFspQqb4ORw7lAQE8H7w=;
-        b=WeotnPScyxZ2BPro4fXj+f2p+5UeyYo5YeS9M/Eys5ZlSh7bXf3OnanQxAOZUZsloQ
-         YUoCZB4B4rNQsokwRL3rVDCbF8C1JL2QXQYnhKNHO4U88PfidDdqb3VS/Gys2rRMN+Wb
-         jGNa/0H+sJBCJbVL+FgjjEVx6cAIUtj67inX7MrfrUSuiaBjcRGZ6Hbp7zs7nljzgCu5
-         kic6R9+Es5eRQsqNKwkd8HjOxGLmQ72EvKGLlw41n1/Ti5ZSBFdQN5FsL8NlRaVyM9sJ
-         MJldQwO5VUCVN9Gvq01aVJsVsAibTdlW/gagtatKGmPgYD8FqglW/HDXWxJsjX7VQ6b1
-         FKQA==
-X-Forwarded-Encrypted: i=1; AL+hErFC9vQN7te3WUNZC/Zg9r00TMW4k8VbX/ThJcuG0QZ1xWX70IHUdo6gd5wuBdgS0gD02spNzkYWZ88WbvIgcscw@lists.infradead.org
-X-Gm-Message-State: AB4q+uE0BetzuAmLpzkL7A3aUaOwVaGhK26sKBbwzCC7EBVSeOLV0G1v
-	HhwVDdkzpXRpgM0WlwqYdgUJ1GA1HgxbYKPWy7efD7LhHI4esoM1GDYv
-X-Gm-Gg: AZFdTZdz4IWHfjuQ4Q0ntzngtuE/i0eiOZCyBjDEi/c6vKqiMD/0YDyRlTZr6UEM2Lj
-	GBhr9a8y40p3V6WZWVoKVRCqtSA8z7Z/K2EfIi9wS8p+t5i9Rj723lYq5i107TGT1RPYkAu/K7v
-	z/u18SGZFTXEW0HlZwCEpspuIag3It0TrWJgT8uX80rO9B2sAn9ZdTnJysBea+ajQbsmVUF4LM7
-	PMJcKWiHBMRhmzxP5AAX2Boxec2XpyXj4PqV/7gp1mcenUKs9OBpX00kF6r/gpKVJ71IFrdyS4X
-	JyvIZ9Ca/Cim8i7gOTlnrf/wPHmmlrTZmN32lgnVf1FuDp2bt+Se/84uc7PWMtfSPIiG/s/8mIw
-	NgA3ykFca57XlgEUaPpk6Yslp6cuHu21blsqXGexK2DMsKtm8UUGWlg9wmeyzHNuO3mjBafp7dj
-	sTcBYsqTFHVpxqZ5NstP0q3qCw7UR5R5cePepQIFupEOBuVhFqRxtTjeaGQX5avqiuJehe3CksO
-	kkS+W3iXtEtQTxgotmxTcbFZImzzwPgJNDPHHGybjDJIdsyP+B/ON06kR2MZHahxocrhxZ+jwxO
-	WygYjJm2pQJLkkdESfJRWz99Km2zGVEKYqo7l3N37G0kCUOYph9GgAEOiwD/34P6KHGrRVyYb/0
-	Vsi7MO77K05qcOROI1DDEihlvr0ISfuEM9gQP7CCKtY4mtxRo+xLwg72UuCcML3d57ORsm9ycez
-	Ac4MZhDjLlJuozhPhTga8nsrLDq101c3iSzhp+7fNxU4SxWMCdKZqw3LRqN6M4+ITMnBUTpQRj4
-	mg=
-X-Received: by 2002:a05:6820:6ad0:b0:71b:123b:9ab1 with SMTP id 006d021491bc7-73ac79c3973mr3029084eaf.78.1797996745890;
-        Tue, 22 Dec 2026 19:32:25 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8664d1ab624sm12978470a34.4.2026.12.22.19.32.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 19:32:25 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 22 Dec 2026 20:31:57 -0700
-Subject: [PATCH v19 15/26] serial: core: restart pending output when the
- port becomes ready
+	Wed, 23 Dec 2026 03:32:40 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=QnJHiU+2SqevckZUsvEnt39QNUTZrR5JcyAL7fNWMcM=;
+	b=sgoHtmapwR3EJ8aLoLLzz+TOWQ+XzX4stJbE3aWU7HAVq5b2XQ3bsm83WLchiSyV3aq4AmlzQ
+	kClNwwVdiEaWPQHGPTFnGJvbPa6/+J4lNTX7xBc2dDLNa4d17bWPFXG41h/VdCLA4LVo3ocfoSY
+	KvJZIddHxygcnvA3Gk6xqgg=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jvHZk4T2TzKmYv;
+	Wed, 23 Dec 2026 11:30:54 +0800 (CST)
+Received: from whupemk300006.china.huawei.com (unknown [7.152.184.9])
+	by mail.maildlp.com (Postfix) with ESMTPS id 83E5940561;
+	Wed, 23 Dec 2026 11:32:32 +0800 (CST)
+Received: from DESKTOP-6NKE0BC.china.huawei.com (10.174.177.36) by
+ whupemk300006.china.huawei.com (7.152.184.9) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 23 Dec 2026 11:32:30 +0800
+From: Kunkun Jiang <jiangkunkun@huawei.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>, Fuad
+ Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, Steffen Eiden
+	<seiden@linux.ibm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu
+	<yuzenghui@huawei.com>, Paolo Bonzini <pbonzini@redhat.com>, Sean
+ Christopherson <seanjc@google.com>, Will Deacon <will@kernel.org>
+CC: <kvmarm@lists.linux.dev>, <linux-arm-kernel@lists.infradead.org>,
+	<kvm@vger.kernel.org>, <xiexiaodong16@huawei.com>, <chenlijun42@huawei.com>,
+	<liangjiechao@huawei.com>, <huyuyi1@huawei.com>, <lutong14@huawei.com>,
+	<yangqinxiong@huawei.com>, <wanghaibin.wang@huawei.com>,
+	<wangyanan55@huawei.com>, Kunkun Jiang <jiangkunkun@huawei.com>
+Subject: [RFC PATCH 68/86] KVM: arm64: pvm: Set the user shadow pool multiplier for new VMs
+Date: Wed, 23 Dec 2026 11:29:16 +0800
+Message-ID: <20261223032939.2588-69-jiangkunkun@huawei.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261223032939.2588-1-jiangkunkun@huawei.com>
+References: <20261223032939.2588-1-jiangkunkun@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-submit-serial-8250-dma-cancel-v1-v19-15-40097e38d7bc@gmail.com>
-References: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-In-Reply-To: <20261222-submit-serial-8250-dma-cancel-v1-v19-0-40097e38d7bc@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>
-Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>, 
- Russell King <linux@armlinux.org.uk>, Krzysztof Kozlowski <krzk@kernel.org>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ whupemk300006.china.huawei.com (7.152.184.9)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_193226_977352_A8415BE2 
-X-CRM114-Status: GOOD (  25.67  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261222_193235_839357_E19A8847 
+X-CRM114-Status: GOOD (  24.91  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,808 +83,232 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+X-Spam-Status: No, score=-25.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
 	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-A CTS change can restart TX while a port is still starting or after
-shutdown has begun. Conversely, if CTS rises after runtime resume
-checks for work but before the PM core marks the device active, the
-restart request can be dropped until another event kicks TX.
+A larger user shadow pool can reduce reclamation for guests with many
+active address spaces at the cost of more host memory.
 
-Publish TX readiness and record deferred CTS restarts under the port
-lock across startup, shutdown, runtime PM and system resume. Accept
-echoes and priority flow-control characters once startup has set up
-the port, keep flush_buffer active while shutdown drains DMA, check
-write wakeups on restart and DMA completion, and skip unnecessary PM
-requests on idle 8250, PL010 and PXA ports.
+Let administrators choose 2, 4, 8 or 16 contexts per vCPU through
+mmus_per_vcpu in sysfs while PVM is active. The default remains eight.
 
-Release the transmit buffer and power down non-console ports on failed
-activation (unwinding Samsung's TX mapping if IRQ setup fails), and
-hold runtime power across startup and initial line programming.
+All vCPUs share the pool. Sample the multiplier at VM creation so later
+writes affect only new VMs, even if an existing VM adds more vCPUs.
 
-Fixes: 84a9582fd203 ("serial: core: Start managing serial controllers to enable runtime PM")
-Cc: Russell King <linux@armlinux.org.uk>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Peter Griffin <peter.griffin@linaro.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-samsung-soc@vger.kernel.org
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Kunkun Jiang <jiangkunkun@huawei.com>
 ---
- drivers/tty/serial/8250/8250_dma.c  |   4 +-
- drivers/tty/serial/8250/8250_port.c |  27 ++++--
- drivers/tty/serial/amba-pl010.c     |   7 ++
- drivers/tty/serial/pxa.c            |   7 ++
- drivers/tty/serial/samsung_tty.c    |   2 +
- drivers/tty/serial/serial_base.h    |   7 ++
- drivers/tty/serial/serial_core.c    | 184 ++++++++++++++++++++++++++++--------
- drivers/tty/serial/serial_port.c    |  75 +++++++++++----
- include/linux/serial_core.h         |  34 ++++++-
- 9 files changed, 276 insertions(+), 71 deletions(-)
+ Documentation/ABI/testing/sysfs-kernel-pvm | 18 ++++++
+ MAINTAINERS                                |  1 +
+ arch/arm64/include/asm/kvm_host.h          |  1 +
+ arch/arm64/kvm/arm.c                       |  8 +++
+ arch/arm64/kvm/pvm/mmu.c                   | 65 +++++++++++++++++++++-
+ arch/arm64/kvm/pvm/mmu.h                   |  2 +
+ arch/arm64/kvm/pvm/pvm.c                   |  2 +
+ 7 files changed, 95 insertions(+), 2 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-kernel-pvm
 
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index ffca3dbcab2d..6541c32b5d41 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -15,7 +15,6 @@ static void serial8250_tx_dma_callback(void *param)
- {
- 	struct uart_8250_port	*p = param;
- 	struct uart_8250_dma	*dma = p->dma;
--	struct tty_port		*tport = &p->port.state->port;
- 
- 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
- 				UART_XMIT_SIZE, DMA_TO_DEVICE);
-@@ -26,8 +25,7 @@ static void serial8250_tx_dma_callback(void *param)
- 
- 	uart_xmit_advance(&p->port, dma->tx_size);
- 
--	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
--		uart_write_wakeup(&p->port);
-+	uart_write_wakeup_if_needed(&p->port);
- 
- 	serial8250_tx_dma_restart(p, dma->tx_dma == serial8250_tx_dma);
- }
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 5f3f2c8d3a92..8b492913e3c0 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1498,22 +1498,29 @@ static void serial8250_stop_tx(struct uart_port *port)
- 	}
- }
- 
--static inline void __start_tx(struct uart_port *port)
-+static bool serial8250_tx_restart_needed(struct uart_port *port)
- {
- 	struct uart_8250_port *up = up_to_u8250p(port);
- 
--	if (up->dma && !up->dma->tx_dma(up))
--		return;
-+	/* An idle TCOOFF also sets TXDIS. Don't switch a receiver to TX. */
-+	return port->type == PORT_16C950 && (up->acr & UART_ACR_TXDIS) &&
-+	       (!up->em485 || !up->em485->tx_stopped);
-+}
- 
--	serial8250_set_THRI(up);
-+static inline void __start_tx(struct uart_port *port)
-+{
-+	struct uart_8250_port *up = up_to_u8250p(port);
- 
--	/*
--	 * Re-enable the transmitter if we disabled it.
--	 */
--	if (port->type == PORT_16C950 && up->acr & UART_ACR_TXDIS) {
-+	/* A CTS stop can leave data in the 16C950 hardware FIFO. */
-+	if (port->type == PORT_16C950 && (up->acr & UART_ACR_TXDIS)) {
- 		up->acr &= ~UART_ACR_TXDIS;
- 		serial_icr_write(up, UART_ACR, up->acr);
- 	}
+diff --git a/Documentation/ABI/testing/sysfs-kernel-pvm b/Documentation/ABI/testing/sysfs-kernel-pvm
+new file mode 100644
+index 000000000000..e8a2831e1025
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-kernel-pvm
+@@ -0,0 +1,18 @@
++What:		/sys/module/kvm/pvm/mmus_per_vcpu
++Date:		October 2026
++Contact:	Kunkun Jiang <jiangkunkun@huawei.com>
++Description:
++		Read or set the default number of user translation contexts per
++		vCPU in a PVM VM's user shadow context pool. The kernel side
++		uses one pool shared by all vCPUs, sized for two contexts per
++		vCPU, and is not affected by this value.
++		The code default is 8. Accepted values are 2, 4, 8 and 16.
++		Invalid writes return an error and leave the default unchanged.
 +
-+	if (up->dma && !up->dma->tx_dma(up))
-+		return;
++		Each VM snapshots this default at creation and uses that value
++		when growing its user pool. Writes affect only subsequently
++		created VMs; existing VMs are not resized or reconfigured.
 +
-+	serial8250_set_THRI(up);
- }
- 
- /**
-@@ -1595,7 +1602,8 @@ static void serial8250_start_tx(struct uart_port *port)
- 	lockdep_assert_held_once(&port->lock);
- 
- 	if (up->tx_shutdown ||
--	    (!port->x_char && kfifo_is_empty(&port->state->port.xmit_fifo)))
-+	    (!port->x_char && kfifo_is_empty(&port->state->port.xmit_fifo) &&
-+	     !serial8250_tx_restart_needed(port)))
- 		return;
- 
- 	if (up->rpm_suspended) {
-@@ -3420,6 +3428,7 @@ static const struct uart_ops serial8250_pops = {
- 	.get_mctrl	= serial8250_get_mctrl,
- 	.stop_tx	= serial8250_stop_tx,
- 	.start_tx	= serial8250_start_tx,
-+	.tx_restart_needed = serial8250_tx_restart_needed,
- 	.throttle	= serial8250_throttle,
- 	.unthrottle	= serial8250_unthrottle,
- 	.stop_rx	= serial8250_stop_rx,
-diff --git a/drivers/tty/serial/amba-pl010.c b/drivers/tty/serial/amba-pl010.c
-index 362620b7f6ff..30ebc3e775e5 100644
---- a/drivers/tty/serial/amba-pl010.c
-+++ b/drivers/tty/serial/amba-pl010.c
-@@ -67,6 +67,12 @@ static void pl010_stop_tx(struct uart_port *port)
- 	writel(cr, uap->port.membase + UART010_CR);
- }
- 
-+static bool pl010_tx_restart_needed(struct uart_port *port)
-+{
-+	/* stop_tx() masks only the FIFO refill interrupt. */
-+	return false;
-+}
-+
- static void pl010_start_tx(struct uart_port *port)
- {
- 	struct uart_amba_port *uap =
-@@ -512,6 +518,7 @@ static const struct uart_ops amba_pl010_pops = {
- 	.get_mctrl	= pl010_get_mctrl,
- 	.stop_tx	= pl010_stop_tx,
- 	.start_tx	= pl010_start_tx,
-+	.tx_restart_needed = pl010_tx_restart_needed,
- 	.stop_rx	= pl010_stop_rx,
- 	.enable_ms	= pl010_enable_ms,
- 	.break_ctl	= pl010_break_ctl,
-diff --git a/drivers/tty/serial/pxa.c b/drivers/tty/serial/pxa.c
-index 581048a930fd..c2c6c9563c4e 100644
---- a/drivers/tty/serial/pxa.c
-+++ b/drivers/tty/serial/pxa.c
-@@ -181,6 +181,12 @@ static void transmit_chars(struct uart_pxa_port *up)
- 		({}));
- }
- 
-+static bool serial_pxa_tx_restart_needed(struct uart_port *port)
-+{
-+	/* stop_tx() masks THRI but leaves the hardware FIFO running. */
-+	return false;
-+}
-+
- static void serial_pxa_start_tx(struct uart_port *port)
- {
- 	struct uart_pxa_port *up = (struct uart_pxa_port *)port;
-@@ -716,6 +722,7 @@ static const struct uart_ops serial_pxa_pops = {
- 	.get_mctrl	= serial_pxa_get_mctrl,
- 	.stop_tx	= serial_pxa_stop_tx,
- 	.start_tx	= serial_pxa_start_tx,
-+	.tx_restart_needed = serial_pxa_tx_restart_needed,
- 	.stop_rx	= serial_pxa_stop_rx,
- 	.enable_ms	= serial_pxa_enable_ms,
- 	.break_ctl	= serial_pxa_break_ctl,
-diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
-index 57f52887e7f3..0200ec3f00c8 100644
---- a/drivers/tty/serial/samsung_tty.c
-+++ b/drivers/tty/serial/samsung_tty.c
-@@ -1225,6 +1225,8 @@ static int s3c64xx_serial_startup(struct uart_port *port)
- 			  s3c24xx_serial_portname(port), ourport);
- 	if (ret) {
- 		dev_err(port->dev, "cannot get irq %d\n", port->irq);
-+		if (ourport->dma)
-+			s3c24xx_serial_release_dma(ourport);
- 		return ret;
- 	}
- 
-diff --git a/drivers/tty/serial/serial_base.h b/drivers/tty/serial/serial_base.h
-index 0d50db5b660b..f2920f79fa5b 100644
---- a/drivers/tty/serial/serial_base.h
-+++ b/drivers/tty/serial/serial_base.h
-@@ -23,8 +23,15 @@ struct serial_port_device {
- 	struct device dev;
- 	struct uart_port *port;
- 	unsigned int tx_enabled:1;
-+	unsigned int tx_pm_ready:1;	/* resume inspected the queue under the port lock */
-+	unsigned int tx_restart:1;	/* start_tx() deferred by runtime PM */
- };
- 
-+static inline bool uart_xmit_can_start(const struct uart_port *port)
-+{
-+	return port->state->xmit_ready;
-+}
-+
- int serial_base_ctrl_init(void);
- void serial_base_ctrl_exit(void);
- 
-diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
-index 8f5ee692f995..324e1148d64b 100644
---- a/drivers/tty/serial/serial_core.c
-+++ b/drivers/tty/serial/serial_core.c
-@@ -104,6 +104,12 @@ static inline struct uart_port *uart_port_check(struct uart_state *state)
- 	return state->uart_port;
- }
- 
-+static bool uart_xmit_writable(const struct uart_state *state)
-+{
-+	/* RX can already echo into the allocated FIFO during ->startup(). */
-+	return state->xmit_ready || state->xmit_starting || tty_port_suspended(&state->port);
-+}
-+
- /**
-  * uart_write_wakeup - schedule write processing
-  * @port: port to be processed
-@@ -118,15 +124,30 @@ static inline struct uart_port *uart_port_check(struct uart_state *state)
- void uart_write_wakeup(struct uart_port *port)
- {
- 	struct uart_state *state = port->state;
-+
++		The file is readable by everyone and writable by root. It is
++		present when PVM is initialized and sysfs is enabled. There is
++		no corresponding boot command-line or module parameter.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..2bfacb1d6694 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14634,6 +14634,7 @@ L:	linux-arm-kernel@lists.infradead.org (moderated for non-subscribers)
+ L:	kvmarm@lists.linux.dev
+ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/kvmarm/kvmarm.git
++F:	Documentation/ABI/testing/sysfs-kernel-pvm
+ F:	Documentation/virt/kvm/arm/
+ F:	Documentation/virt/kvm/devices/arm*
+ F:	arch/arm64/include/asm/kvm*
+diff --git a/arch/arm64/include/asm/kvm_host.h b/arch/arm64/include/asm/kvm_host.h
+index a2a0906f8caf..ed05be6f5428 100644
+--- a/arch/arm64/include/asm/kvm_host.h
++++ b/arch/arm64/include/asm/kvm_host.h
+@@ -519,6 +519,7 @@ struct kvm_arch {
+ 	struct kvm_pvm_mmu **suser_mmus;
+ 	size_t suser_mmus_size;
+ 	size_t suser_mmus_next;
++	unsigned int mmus_per_vcpu;
  	/*
- 	 * This means you called this function _after_ the port was
- 	 * closed.  No cookie for you.
+ 	 * Kernel contexts form a VM-wide pool. vCPUs with matching translation
+ 	 * regimes share a context; different regimes use independent roots.
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index a33218d29e08..69faf07478d7 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -3428,6 +3428,14 @@ static __init int kvm_arm_init(void)
+ 	 * FIXME: Do something reasonable if kvm_init() fails after pKVM
+ 	 * hypervisor protection is finalized.
  	 */
- 	BUG_ON(!state);
-+	/* Some drivers notify unlocked. Writers recheck under the port lock. */
-+	if (!READ_ONCE(state->xmit_ready))
-+		return;
- 	tty_port_tty_wakeup(&state->port);
- }
- EXPORT_SYMBOL(uart_write_wakeup);
- 
-+static void uart_xmit_enable(struct uart_port *port)
-+{
-+	struct uart_state *state = port->state;
-+
-+	lockdep_assert_held_once(&port->lock);
-+	if (state->xmit_ready)
-+		return;
-+	WRITE_ONCE(state->xmit_ready, true);
-+	uart_write_wakeup_if_needed(port);
-+}
-+
- static void uart_stop(struct tty_struct *tty)
- {
- 	struct uart_state *state = tty->driver_data;
-@@ -144,9 +165,15 @@ static void uart_port_start_tx(struct uart_port *port)
- 	struct serial_port_device *port_dev = port->port_dev;
- 	int err;
- 
-+	if (!uart_xmit_can_start(port))
-+		return;
-+
- 	/* Increment the runtime PM usage count for the active check below */
- 	err = pm_runtime_get(&port_dev->dev);
- 	if (err < 0 && err != -EINPROGRESS) {
-+		/* A wake-capable UART can receive XON during system sleep. */
-+		if (err == -EACCES)
-+			port_dev->tx_restart = true;
- 		pm_runtime_put_noidle(&port_dev->dev);
- 		return;
- 	}
-@@ -156,9 +183,15 @@ static void uart_port_start_tx(struct uart_port *port)
- 	 * enabled, serial_port_runtime_resume() calls start_tx() again
- 	 * after enabling the device.
- 	 */
--	if (!pm_runtime_enabled(port->dev) || pm_runtime_active(&port_dev->dev))
-+	if (!pm_runtime_enabled(port->dev) || pm_runtime_active(&port_dev->dev) ||
-+	    port_dev->tx_pm_ready) {
-+		if (port_dev->tx_restart)
-+			port_dev->tx_restart = false;
- 		port->ops->start_tx(port);
--	pm_runtime_mark_last_busy(&port_dev->dev);
-+	} else {
-+		/* Flow control can stop bytes already owned by the driver. */
-+		port_dev->tx_restart = true;
-+	}
- 	pm_runtime_put_autosuspend(&port_dev->dev);
- }
- 
-@@ -172,6 +205,23 @@ static void __uart_start(struct uart_state *state)
- 	uart_port_start_tx(port);
- }
- 
-+static void uart_restart_tx(struct uart_state *state, bool cts)
-+{
-+	struct uart_port *port = state->uart_port;
-+
-+	if (!port || port->flags & UPF_DEAD || !uart_xmit_can_start(port))
-+		return;
-+
-+	if (!port->x_char && uart_tx_stopped(port))
-+		return;
-+
-+	/* A driver may have dequeued the whole FIFO before CTS dropped. */
-+	if (!port->x_char && kfifo_is_empty(&state->port.xmit_fifo) &&
-+	    (!cts || (port->ops->tx_restart_needed && !port->ops->tx_restart_needed(port))))
-+		return;
-+	uart_port_start_tx(port);
-+}
-+
- static void uart_start(struct tty_struct *tty)
- {
- 	struct uart_state *state = tty->driver_data;
-@@ -179,7 +229,8 @@ static void uart_start(struct tty_struct *tty)
- 	unsigned long flags;
- 
- 	port = uart_port_ref_lock(state, &flags);
--	__uart_start(state);
-+	if (port)
-+		__uart_start(state);
- 	uart_port_unlock_deref(port, flags);
- }
- 
-@@ -286,7 +337,7 @@ static bool uart_change_line_settings(struct tty_struct *tty, struct uart_state
- 		if (!old_hw_stopped)
- 			uport->ops->stop_tx(uport);
- 		else
--			__uart_start(state);
-+			uart_restart_tx(state, true);
- 	}
- 	return true;
- }
-@@ -338,6 +389,8 @@ static void uart_free_xmit_buf(struct tty_port *port)
- 	 * can end up in printk() recursion.
- 	 */
- 	uport = uart_port_ref_lock(state, &flags);
-+	if (uport)
-+		uport->x_char = 0;
- 	xmit_buf = port->xmit_buf;
- 	port->xmit_buf = NULL;
- 	INIT_KFIFO(port->xmit_fifo);
-@@ -346,23 +399,15 @@ static void uart_free_xmit_buf(struct tty_port *port)
- 	kfree(xmit_buf);
- }
- 
--/*
-- * Startup the port.  This will be called once per open.  All calls
-- * will be serialised by the per-port mutex.
-- */
--static int uart_port_startup(struct tty_struct *tty, struct uart_state *state,
--			     bool init_hw)
-+static int __uart_port_startup(struct tty_struct *tty, struct uart_state *state,
-+			       struct uart_port *uport, bool init_hw)
- {
--	struct uart_port *uport = uart_port_check(state);
- 	int retval;
- 
--	if (uport->type == PORT_UNKNOWN)
--		return 1;
--
--	/*
--	 * Make sure the device is in D0 state.
--	 */
--	uart_change_pm(state, UART_PM_STATE_ON);
-+	/* Keep the device active from startup through the initial line setup. */
-+	CLASS(uart_mctrl_pm, dev)(uport);
-+	if (IS_ERR(dev))
-+		return PTR_ERR(dev);
- 
- 	retval = uart_alloc_xmit_buf(&state->port);
- 	if (retval)
-@@ -389,19 +434,47 @@ static int uart_port_startup(struct tty_struct *tty, struct uart_state *state,
- 		 */
- 		if (init_hw && C_BAUD(tty))
- 			uart_port_dtr_rts(uport, true);
-+		return 0;
- 	}
- 
-+	/* A failed activation never reaches the normal shutdown callback. */
-+	uart_free_xmit_buf(&state->port);
-+
- 	/*
- 	 * This is to allow setserial on this port. People may want to set
- 	 * port/irq/type and then reconfigure the port properly if it failed
- 	 * now.
- 	 */
--	if (retval && capable(CAP_SYS_ADMIN))
-+	if (capable(CAP_SYS_ADMIN))
- 		return 1;
- 
- 	return retval;
- }
- 
-+/*
-+ * Startup the port.  This will be called once per open.  All calls
-+ * will be serialised by the per-port mutex.
-+ */
-+static int uart_port_startup(struct tty_struct *tty, struct uart_state *state,
-+			     bool init_hw)
-+{
-+	struct uart_port *uport = uart_port_check(state);
-+	int retval;
-+
-+	if (uport->type == PORT_UNKNOWN)
-+		return 1;
-+
-+	/*
-+	 * Make sure the device is in D0 state.
-+	 */
-+	uart_change_pm(state, UART_PM_STATE_ON);
-+
-+	retval = __uart_port_startup(tty, state, uport, init_hw);
-+	if (retval && !uart_console_registered(uport))
-+		uart_change_pm(state, UART_PM_STATE_OFF);
-+	return retval;
-+}
-+
- static int uart_startup(struct tty_struct *tty, struct uart_state *state,
- 			bool init_hw)
- {
-@@ -412,9 +485,18 @@ static int uart_startup(struct tty_struct *tty, struct uart_state *state,
- 	if (tty_port_initialized(port))
- 		goto out_base_port_startup;
- 
-+	/* RX can request XOFF before ->startup() returns. */
-+	uport = uart_port_check(state);
-+	if (!uport)
-+		return -EIO;
-+	scoped_guard(uart_port_lock_irqsave, uport)
-+		state->xmit_starting = true;
- 	retval = uart_port_startup(tty, state, init_hw);
- 	if (retval) {
- 		set_bit(TTY_IO_ERROR, &tty->flags);
-+		guard(uart_port_lock_irqsave)(uport);
-+		state->xmit_starting = false;
-+		uport->x_char = 0;
- 		return retval;
- 	}
- 
-@@ -424,6 +506,12 @@ static int uart_startup(struct tty_struct *tty, struct uart_state *state,
- 		return -EIO;
- 
- 	serial_base_port_startup(uport);
-+	scoped_guard(uart_port_lock_irq, uport) {
-+		state->xmit_starting = false;
-+		clear_bit(TTY_IO_ERROR, &tty->flags);
-+		uart_xmit_enable(uport);
-+		uart_restart_tx(state, false);
-+	}
- 
- 	return 0;
- }
-@@ -446,8 +534,13 @@ static void uart_shutdown(struct tty_struct *tty, struct uart_state *state)
- 	if (tty)
- 		set_bit(TTY_IO_ERROR, &tty->flags);
- 
--	if (uport)
-+	if (uport) {
-+		scoped_guard(uart_port_lock_irq, uport) {
-+			state->xmit_draining = state->xmit_ready;
-+			WRITE_ONCE(state->xmit_ready, false);
++	if (is_pvm_mode()) {
++		err = kvm_pvm_sysfs_init();
++		if (err) {
++			kvm_err("Failed to initialize PVM sysfs: %d\n", err);
++			goto out_subs;
 +		}
- 		serial_base_port_shutdown(uport);
-+	}
- 
- 	if (tty_port_initialized(port)) {
- 		tty_port_set_initialized(port, false);
-@@ -469,6 +562,11 @@ static void uart_shutdown(struct tty_struct *tty, struct uart_state *state)
- 		uart_port_shutdown(port);
- 	}
- 
-+	if (uport) {
-+		guard(uart_port_lock_irq)(uport);
-+		state->xmit_draining = false;
 +	}
 +
- 	/*
- 	 * It's possible for shutdown to be called after suspend if we get
- 	 * a DCD drop (hangup) at just the right time.  Clear suspended bit so
-@@ -654,12 +752,7 @@ static int uart_put_char(struct tty_struct *tty, u8 c)
- 	int ret = 0;
+ 	err = kvm_init(sizeof(struct kvm_vcpu), 0, THIS_MODULE);
+ 	if (err)
+ 		goto out_subs;
+diff --git a/arch/arm64/kvm/pvm/mmu.c b/arch/arm64/kvm/pvm/mmu.c
+index d624b2c1150e..18bebb2544ec 100644
+--- a/arch/arm64/kvm/pvm/mmu.c
++++ b/arch/arm64/kvm/pvm/mmu.c
+@@ -5,8 +5,11 @@
+  */
  
- 	port = uart_port_ref_lock(state, &flags);
--	if (!state->port.xmit_buf) {
--		uart_port_unlock_deref(port, flags);
--		return 0;
--	}
--
--	if (port)
-+	if (port && state->port.xmit_buf && uart_xmit_writable(state))
- 		ret = kfifo_put(&state->port.xmit_fifo, c);
- 	uart_port_unlock_deref(port, flags);
- 	return ret;
-@@ -685,12 +778,12 @@ static ssize_t uart_write(struct tty_struct *tty, const u8 *buf, size_t count)
- 		return -EL3HLT;
+ #include <linux/kvm_host.h>
++#include <linux/kobject.h>
+ #include <linux/mm.h>
+ #include <linux/memory_hotplug.h>
++#include <linux/module.h>
++#include <linux/sysfs.h>
  
- 	port = uart_port_ref_lock(state, &flags);
--	if (!state->port.xmit_buf) {
-+	if (!port || !state->port.xmit_buf) {
- 		uart_port_unlock_deref(port, flags);
- 		return 0;
- 	}
+ #include <asm/kvm_mmu.h>
+ #include <asm/kvm_emulate.h>
+@@ -23,7 +26,64 @@
+  */
+ #define PVM_SKERN_MMUS_PER_VCPU 2
  
--	if (port)
-+	if (uart_xmit_writable(state))
- 		ret = kfifo_in(&state->port.xmit_fifo, buf, count);
- 
- 	__uart_start(state);
-@@ -706,7 +799,7 @@ static unsigned int uart_write_room(struct tty_struct *tty)
- 	unsigned int ret;
- 
- 	port = uart_port_ref_lock(state, &flags);
--	if (!state->port.xmit_buf)
-+	if (!port || !state->port.xmit_buf || !uart_xmit_writable(state))
- 		ret = 0;
- 	else
- 		ret = kfifo_avail(&state->port.xmit_fifo);
-@@ -746,7 +839,8 @@ static void uart_flush_buffer(struct tty_struct *tty)
- 	if (!port)
- 		return;
- 	kfifo_reset(&state->port.xmit_fifo);
--	if (port->ops->flush_buffer)
-+	/* Stop new TX before shutdown, but still invalidate outstanding DMA. */
-+	if ((state->xmit_ready || state->xmit_draining) && port->ops->flush_buffer)
- 		port->ops->flush_buffer(port);
- 	uart_port_unlock_deref(port, flags);
- 	tty_port_tty_wakeup(&state->port);
-@@ -783,10 +877,14 @@ static void uart_send_xchar(struct tty_struct *tty, u8 ch)
- 		port->ops->send_xchar(port, ch);
- 	else {
- 		guard(uart_port_lock_irqsave)(port);
--		port->x_char = ch;
--		/* It goes out even if the transmission is stopped */
--		if (ch && !(port->flags & UPF_DEAD))
--			uart_port_start_tx(port);
-+		/* A failed restart must not leave a character for the next open. */
-+		if ((state->xmit_starting || (uart_xmit_writable(state) && !tty_io_error(tty))) &&
-+		    !test_bit(TTY_HUPPING, &tty->flags)) {
-+			port->x_char = ch;
-+			/* It goes out even if the transmission is stopped */
-+			if (ch && !(port->flags & UPF_DEAD))
-+				uart_port_start_tx(port);
-+		}
- 	}
- 	uart_port_deref(port);
- }
-@@ -1931,11 +2029,16 @@ static void uart_tty_port_shutdown(struct tty_port *port)
- 	if (WARN(!uport, "detached port still initialized!\n"))
- 		return;
- 
--	scoped_guard(uart_port_lock_irq, uport)
-+	scoped_guard(uart_port_lock_irq, uport) {
-+		state->xmit_draining = state->xmit_ready;
-+		WRITE_ONCE(state->xmit_ready, false);
- 		uport->ops->stop_rx(uport);
-+	}
- 
- 	serial_base_port_shutdown(uport);
- 	uart_port_shutdown(port);
-+	scoped_guard(uart_port_lock_irq, uport)
-+		state->xmit_draining = false;
- 
- 	/*
- 	 * It's possible for shutdown to be called after suspend if we get
-@@ -2659,9 +2762,11 @@ int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
- 		unsigned int mctrl;
- 
- 		tty_port_set_suspended(port, true);
--		tty_port_set_initialized(port, false);
- 
- 		scoped_guard(uart_port_lock_irq, uport) {
-+			state->xmit_draining = state->xmit_ready;
-+			WRITE_ONCE(state->xmit_ready, false);
-+			tty_port_set_initialized(port, false);
- 			ops->stop_tx(uport);
- 			if (!(uport->rs485.flags & SER_RS485_ENABLED))
- 				ops->set_mctrl(uport, 0);
-@@ -2681,6 +2786,8 @@ int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
- 				uport->name);
- 
- 		ops->shutdown(uport);
-+		scoped_guard(uart_port_lock_irq, uport)
-+			state->xmit_draining = false;
- 		uport->mctrl = mctrl;
- 	}
- 
-@@ -2768,8 +2875,9 @@ int uart_resume_port(struct uart_driver *drv, struct uart_port *uport)
- 					if (!(uport->rs485.flags & SER_RS485_ENABLED))
- 						ops->set_mctrl(uport, uport->mctrl);
- 					ops->start_tx(uport);
-+					tty_port_set_initialized(port, true);
-+					uart_xmit_enable(uport);
- 				}
--				tty_port_set_initialized(port, true);
- 			} else {
- 				/*
- 				 * Failed to resume - maybe hardware went away?
-@@ -3867,7 +3975,7 @@ void uart_handle_cts_change(struct uart_port *uport, bool active)
- 		if (uport->hw_stopped) {
- 			if (active) {
- 				uport->hw_stopped = false;
--				uport->ops->start_tx(uport);
-+				uart_restart_tx(uport->state, true);
- 				uart_write_wakeup(uport);
- 			}
- 		} else {
-diff --git a/drivers/tty/serial/serial_port.c b/drivers/tty/serial/serial_port.c
-index a78862536cc1..36ce49136b6c 100644
---- a/drivers/tty/serial/serial_port.c
-+++ b/drivers/tty/serial/serial_port.c
-@@ -23,8 +23,10 @@
- /* Only considers pending TX for now. Caller must take care of locking */
- static int __serial_port_busy(struct uart_port *port)
- {
-+	if (!uart_xmit_can_start(port))
-+		return 0;
- 	return port->x_char || (!uart_tx_stopped(port) &&
--		!kfifo_is_empty(&port->state->port.xmit_fifo));
-+		(port->port_dev->tx_restart || !kfifo_is_empty(&port->state->port.xmit_fifo)));
- }
- 
- static int serial_port_runtime_resume(struct device *dev)
-@@ -40,10 +42,14 @@ static int serial_port_runtime_resume(struct device *dev)
- 
- 	/* Flush any pending TX for the port */
- 	uart_port_lock_irqsave(port, &flags);
-+	/* Cover the interval before the PM core publishes RPM_ACTIVE. */
-+	port_dev->tx_pm_ready = true;
- 	if (!port_dev->tx_enabled)
- 		goto unlock;
--	if (__serial_port_busy(port))
-+	if (__serial_port_busy(port)) {
-+		port_dev->tx_restart = false;
- 		port->ops->start_tx(port);
-+	}
- 
- unlock:
- 	uart_port_unlock_irqrestore(port, flags);
-@@ -64,22 +70,14 @@ static int serial_port_runtime_suspend(struct device *dev)
- 	if (port->flags & UPF_DEAD)
- 		return 0;
- 
--	/*
--	 * Nothing to do on pm_runtime_force_suspend(), see
--	 * DEFINE_RUNTIME_DEV_PM_OPS.
--	 */
--	if (!pm_runtime_enabled(dev))
--		return 0;
--
- 	uart_port_lock_irqsave(port, &flags);
--	if (!port_dev->tx_enabled) {
--		uart_port_unlock_irqrestore(port, flags);
--		return 0;
--	}
--
--	busy = __serial_port_busy(port);
--	if (busy)
-+	/* Do not restart TX during pm_runtime_force_suspend(). */
-+	busy = pm_runtime_enabled(dev) && port_dev->tx_enabled && __serial_port_busy(port);
-+	port_dev->tx_pm_ready = busy;
-+	if (busy) {
-+		port_dev->tx_restart = false;
- 		port->ops->start_tx(port);
-+	}
- 	uart_port_unlock_irqrestore(port, flags);
- 
- 	if (busy)
-@@ -96,6 +94,8 @@ static void serial_base_port_set_tx(struct uart_port *port,
- 
- 	uart_port_lock_irqsave(port, &flags);
- 	port_dev->tx_enabled = enabled;
-+	if (!enabled)
-+		port_dev->tx_restart = false;
- 	uart_port_unlock_irqrestore(port, flags);
- }
- 
-@@ -113,9 +113,46 @@ void serial_base_port_shutdown(struct uart_port *port)
- 	serial_base_port_set_tx(port, port_dev, false);
- }
- 
--static DEFINE_RUNTIME_DEV_PM_OPS(serial_port_pm,
--				 serial_port_runtime_suspend,
--				 serial_port_runtime_resume, NULL);
-+static int serial_port_system_resume(struct device *dev)
+-#define PVM_SUSER_MMUS_PER_VCPU 8
++static unsigned int pvm_mmus_per_vcpu = 8;
++static struct kobject *pvm_kobj;
++
++static ssize_t mmus_per_vcpu_show(struct kobject *kobj,
++				  struct kobj_attribute *attr, char *buf)
 +{
-+	struct serial_port_device *port_dev = to_serial_base_port_device(dev);
-+	struct uart_port *port = port_dev->port;
-+	unsigned long flags;
-+	bool restart;
++	return sysfs_emit(buf, "%u\n", READ_ONCE(pvm_mmus_per_vcpu));
++}
++
++static ssize_t mmus_per_vcpu_store(struct kobject *kobj,
++				   struct kobj_attribute *attr,
++				   const char *buf, size_t count)
++{
++	unsigned int factor;
 +	int ret;
 +
-+	ret = pm_runtime_force_resume(dev);
++	ret = kstrtouint(buf, 0, &factor);
 +	if (ret)
 +		return ret;
-+
-+	/* force_resume() may leave a previously idle child runtime-suspended. */
-+	uart_port_lock_irqsave(port, &flags);
-+	restart = !(port->flags & UPF_DEAD) && port_dev->tx_enabled &&
-+		  port_dev->tx_restart;
-+	uart_port_unlock_irqrestore(port, flags);
-+	if (!restart)
-+		return 0;
-+
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0)
-+		return ret;
-+	/* A request after the force-resume callback can find PM still disabled. */
-+	scoped_guard(uart_port_lock_irqsave, port) {
-+		if (port_dev->tx_restart && port_dev->tx_enabled &&
-+		    !(port->flags & UPF_DEAD) && __serial_port_busy(port)) {
-+			port_dev->tx_restart = false;
-+			port->ops->start_tx(port);
-+		}
-+	}
-+	pm_runtime_put_autosuspend(dev);
-+
-+	return 0;
++	if (factor != 2 && factor != 4 && factor != 8 && factor != 16)
++		return -EINVAL;
++	WRITE_ONCE(pvm_mmus_per_vcpu, factor);
++	return count;
 +}
 +
-+static _DEFINE_DEV_PM_OPS(serial_port_pm, pm_runtime_force_suspend,
-+			  serial_port_system_resume,
-+			  serial_port_runtime_suspend,
-+			  serial_port_runtime_resume, NULL);
- 
- static int serial_port_probe(struct device *dev)
- {
-diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
-index 078b3aa9141a..a4b6d66ca581 100644
---- a/include/linux/serial_core.h
-+++ b/include/linux/serial_core.h
-@@ -109,6 +109,11 @@ struct gpio_desc;
-  *	Interrupts: locally disabled.
-  *	This call must not sleep
-  *
-+ * @tx_restart_needed: Optional test for output held by the driver when
-+ *	the core transmit FIFO and priority character are empty. Called with
-+ *	the port lock held and interrupts disabled, before runtime resume.
-+ *	Use cached state only. If omitted, assume a restart is needed.
-+ *
-  * @throttle: ``void ()(struct uart_port *port)``
-  *
-  *	Notify the serial driver that input buffers for the line discipline are
-@@ -208,8 +213,10 @@ struct gpio_desc;
-  *	Flush any write buffers, reset any DMA state and stop any ongoing DMA
-  *	transfers.
-  *
-- *	This will be called whenever the @port->state->xmit circular buffer is
-- *	cleared.
-+ *	This is called after the transmit FIFO has been cleared, with @port->lock
-+ *	still held. Drivers cancelling a transfer asynchronously must provide
-+ *	writable storage before returning, without overwriting data that DMA
-+ *	can still access.
-  *
-  *	Locking: @port->lock taken.
-  *	Interrupts: locally disabled.
-@@ -378,6 +385,7 @@ struct uart_ops {
- 	unsigned int	(*get_mctrl)(struct uart_port *);
- 	void		(*stop_tx)(struct uart_port *);
- 	void		(*start_tx)(struct uart_port *);
-+	bool		(*tx_restart_needed)(struct uart_port *port);
- 	void		(*throttle)(struct uart_port *);
- 	void		(*unthrottle)(struct uart_port *);
- 	void		(*send_xchar)(struct uart_port *, char ch);
-@@ -844,6 +852,10 @@ enum uart_pm_state {
-  */
- struct uart_state {
- 	struct tty_port		port;
-+	/* TX readiness; protected by the UART port lock. */
-+	bool			xmit_starting;
-+	bool			xmit_ready;
-+	bool			xmit_draining;
- 
- 	enum uart_pm_state	pm_state;
- 
-@@ -920,6 +932,24 @@ struct uart_driver {
- 
- void uart_write_wakeup(struct uart_port *port);
- 
-+/**
-+ * uart_write_wakeup_if_needed - notify writers when queued output is low
-+ * @port: port to be processed
-+ *
-+ * Keep one-shot write-wakeup notifications pending until fewer than
-+ * %WAKEUP_CHARS remain in the transmit FIFO. This also applies to output
-+ * retained across suspend and resume.
-+ *
-+ * Context: @port->lock held.
-+ */
-+static inline void uart_write_wakeup_if_needed(struct uart_port *port)
++static struct kobj_attribute mmus_per_vcpu_attr = __ATTR_RW(mmus_per_vcpu);
++
++int __init kvm_pvm_sysfs_init(void)
 +{
-+	lockdep_assert_held_once(&port->lock);
-+	if (kfifo_len(&port->state->port.xmit_fifo) < WAKEUP_CHARS)
-+		uart_write_wakeup(port);
++	struct module_kobject *mk;
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_SYSFS))
++		return 0;
++	/* Built-in module attributes may not have created the KVM node yet. */
++	mk = lookup_or_create_module_kobject(KBUILD_MODNAME);
++	if (!mk)
++		return -ENOMEM;
++	pvm_kobj = kobject_create_and_add("pvm", &mk->kobj);
++	kobject_put(&mk->kobj);
++	if (!pvm_kobj)
++		return -ENOMEM;
++	ret = sysfs_create_file(pvm_kobj, &mmus_per_vcpu_attr.attr);
++	if (ret) {
++		kobject_put(pvm_kobj);
++		pvm_kobj = NULL;
++	}
++	return ret;
 +}
 +
-+
- /**
-  * enum UART_TX_FLAGS -- flags for uart_port_tx_flags()
-  *
-
--- 
-2.53.0
-
++void kvm_pvm_sysfs_exit(void)
++{
++	if (!pvm_kobj)
++		return;
++	sysfs_remove_file(pvm_kobj, &mmus_per_vcpu_attr.attr);
++	kobject_put(pvm_kobj);
++	pvm_kobj = NULL;
++}
+ 
+ /*
+  * Shadow TTBR1 roots share the host's PUD tables. Populate the host
+@@ -97,6 +157,7 @@ int kvm_pvm_init_mmu(struct kvm *kvm)
+ 	}
+ 	kvm->arch.kern_pgd_phys = page_to_phys(page);
+ 	kvm->arch.kern_pgd_page = page;
++	kvm->arch.mmus_per_vcpu = READ_ONCE(pvm_mmus_per_vcpu);
+ 	return 0;
+ }
+ 
+@@ -215,7 +276,7 @@ int kvm_pvm_init_vcpu_mmu(struct kvm_vcpu *vcpu)
+ 	struct kvm *kvm = vcpu->kvm;
+ 	struct kvm_arch *arch = &kvm->arch;
+ 	size_t vcpus = atomic_read(&kvm->online_vcpus);
+-	size_t user_size = vcpus * PVM_SUSER_MMUS_PER_VCPU;
++	size_t user_size = vcpus * arch->mmus_per_vcpu;
+ 	size_t kern_size;
+ 	int ret;
+ 
+diff --git a/arch/arm64/kvm/pvm/mmu.h b/arch/arm64/kvm/pvm/mmu.h
+index 4a2b889489ca..789d3ba8855a 100644
+--- a/arch/arm64/kvm/pvm/mmu.h
++++ b/arch/arm64/kvm/pvm/mmu.h
+@@ -100,6 +100,8 @@ struct kvm_pvm_mmu {
+ };
+ 
+ int kvm_pvm_init_mmu(struct kvm *kvm);
++int kvm_pvm_sysfs_init(void);
++void kvm_pvm_sysfs_exit(void);
+ int kvm_pvm_init_vcpu_mmu(struct kvm_vcpu *vcpu);
+ void kvm_pvm_destroy_mmu(struct kvm *kvm);
+ void kvm_pvm_unmap_all(struct kvm *kvm, bool may_block);
+diff --git a/arch/arm64/kvm/pvm/pvm.c b/arch/arm64/kvm/pvm/pvm.c
+index b89b4d14f224..cf89e25f4187 100644
+--- a/arch/arm64/kvm/pvm/pvm.c
++++ b/arch/arm64/kvm/pvm/pvm.c
+@@ -13,6 +13,7 @@
+ #include <asm/sysreg.h>
+ #include <asm/virt.h>
+ 
++#include "mmu.h"
+ #include "rv_timer.h"
+ 
+ #ifdef CONFIG_KVM_PVM
+@@ -98,6 +99,7 @@ void __init kvm_arm_init_pvm(void)
+ 
+ void kvm_arm_destroy_pvm(void)
+ {
++	kvm_pvm_sysfs_exit();
+ 	if (kvm_pvm_is_configured())
+ 		static_branch_disable(&kvm_pvm_is_available);
+ }
 
