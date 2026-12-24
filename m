@@ -2,114 +2,100 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8B43606A33E
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 01:33:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2492606A337
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 02:48:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OUoIf7YK;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XHpO1SkJ
+	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=igKzvoli;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T3Eqiilq
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0/GM6ndOagr0ncw/0GwCgLfSxbb9AK2XinsIApxAYOQ=; b=OUoIf7YKk6OWL4
-	Oig7u+e6hVnxu87CFJ4oPkTAXx4R9MtV1d9NmYUIDJ+TEuYrSt4xszqJsuSFBMnTIBrj4mdnGbHb+
-	HCefKsC0t48qrmcdQYcts+XyarjrstZcLVjhl5ZHKF0aUBkbSKAaV5Ka6GvSo0Mj2hMRiNCyg0gel
-	jQhcc+knIM5goCNE13PM/UU2SvQ/4tH8sWEDE8DUdjRNDubiUfrvvKPUDdiAEzcABHEb2KX1twNP4
-	0lf78uZy+kmwtMn9P2ojcBF3kcG1kxINpolmpSi7mgBIAVUrgZfTeVDKQ61+rTq9mo0ZdhGOXKu6A
-	etZUZPqG1T6dX0hUk4Ug==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=; b=igKzvolis+hh3F9WMznN0pflKc
+	8X7ekIR1BDocr1fWmciGktMabAyv0N/PG8zE0+KBk3+QZYmGHM8b9qSjTqjePyuzG9aPwtZAe+XlT
+	nNK8GlAZ4lkEYlXJQnVfJS+Lp4RKiedi46QJtt3abAN8WLF0umrJtuok8eQ0VwY2OMshN1zfIG/c6
+	i6FipyACKemJ5Lk7fiVho8OqpyDQ2i4s2QsBMe5z7fw9gyiLyH2RK9hhUmSvzqTATA87oyYoJVZVz
+	ZJW8O4/fg+Plmow2gCnXaBeBi6HIm3aq9dI44dv8b2OEHjfzbQDqIopYy7MnhJgT1R8tccjb/oYMJ
+	W7YyRHng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgXhR-0000000EIQ9-3jnK;
-	Thu, 24 Dec 2026 01:32:58 +0000
-Received: from mail-ot1-x333.google.com ([2607:f8b0:4864:20::333])
+	id 1xgYs8-0000000ELee-2M0o;
+	Thu, 24 Dec 2026 02:48:04 +0000
+Received: from mail-pj1-x1029.google.com ([2607:f8b0:4864:20::1029])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgXgB-0000000EHK1-2ysP
+	id 1xgYs5-0000000ELeE-4Av2
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 01:31:44 +0000
-Received: by mail-ot1-x333.google.com with SMTP id 46e09a7af769-866a9a463b2so286412a34.2
-        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 17:31:39 -0800 (PST)
+	Thu, 24 Dec 2026 02:48:03 +0000
+Received: by mail-pj1-x1029.google.com with SMTP id 98e67ed59e1d1-3bb73499772so1495162a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Wed, 23 Dec 2026 18:48:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798075899; x=1798680699; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0/GM6ndOagr0ncw/0GwCgLfSxbb9AK2XinsIApxAYOQ=;
-        b=XHpO1SkJddjQlTNE6phOm/oonlwSd5oCE3dT0dlUhbOFLlM2IlYvBs+zaQvELLLS38
-         3LVWXwnkdp6TqK0OPvZ+0WiZ3eFWpBzXW0sKlK0vVBa2OrNKZyW36bZfD7MLOyhsnadP
-         qNwyS/6dEiQxoAQbRXpo0RNQ9L+fjFiqEy/EsX3AhOoDLuSGGzC+fxX/srhtDlSMryZP
-         NDTYNVr5l2JHRYq8Rerm3aj+XdlBYSUXK6KMtjLZCA/SrsIJuAsr6qrqoSFX1H7pZfTV
-         vhkv8MH/VAV0u7o36xOihkospfuFnbZxd2djc+nn+XeP4KmqYiNfYl+q4/+VL+E5WMhG
-         XiPQ==
+        d=gmail.com; s=20260707; t=1798080481; x=1798685281; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
+        b=T3EqiilqYRxrlwvbD8uvcJ8G4Lb2JuEidkP+7lwvOXcCp4BDUDc6psC4SH85ZvUSie
+         p6LiFVdRNO6eYXqAwUXSQsYJ4b0/8PUEQ97dgPRx8SaxkyLQl4p7/ptEou4prewel9mX
+         6/oRGyqMaAGTuZ7rzyvIhgQv0HS4LBBKVbfUCDqgTTde91KKJvQCiZZZHGfhcHLhw+5u
+         IfKYMgflOTlP59EEl6tBI60QJMoU5nRl82UhQyoH8oKCExZj6N2yIjiO5MuVFjhZjuPy
+         6plTDjHmw4MmOPUNEMy0t22KurN0R4RoXwOhjo+wua3Htmeq7rdzzGPUiMIXMh6c+pvw
+         00+A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798075899; x=1798680699;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0/GM6ndOagr0ncw/0GwCgLfSxbb9AK2XinsIApxAYOQ=;
-        b=AcIytczBxQgfA8W+fwyY/MxIsbNTv79ip1SYJ8BJAxPszFA+PzljXZwPP9sqMdMSfv
-         HFC9pIBTNLKdf8Q/or5DKdgb6qr4a/p8ICVE8K3y7b/JpebWPKg6eXTv7DMdD3cgmlaP
-         ZtXJotST6orQ00KECKLv6B6W3jefUz3P/A1meGqBaOmOXgUVRY5LKW6LjIiD3R9KtS5C
-         cZ/h2k1uz38VJhHcVtgPDdVHLVbSsQdmksX0YsQYMaea2g1Y5efq464x0xodtXCTsHHv
-         p8SnsEWSN+agf3Lc1scfLGCZqksM8GIsswRbmotxrOqQS/65y2lKUSxStzYzpPsawtyo
-         zQzA==
-X-Forwarded-Encrypted: i=1; AL+hErEVol0HETAvlJ6sMglk6z98JZs+S3YQCpAUVQrlbo5j/LULeW6bG8M6GfPiWIziTvReMULDcJhIqKUCDt2X4S14@lists.infradead.org
-X-Gm-Message-State: AB4q+uENsG8j8UaAO6zClcP4k1NVyhvJNdQQGg6QPW4Ya9+8PtpBdY9L
-	y+wfhsbmCQlFAYXikbFPF8pudQiMsyyc4GwlHhgUAZQbqCLZZLA5lLIL
-X-Gm-Gg: AZFdTZcy6pVurkFus5sFEispn5d27LrOPK04iLwRWiCnAL8P5yl5tk3wAhF6BAgPv+n
-	gXa8Eb//Wf2UloDaOOmLnkgQp5E05zmOXGNlOuDHYoTnx8gVWT6JjDjI/mlRgLye80S5hpnkfUI
-	pRZZ7IvSL7KVenQknOcNVmrp526WWSZthk/ljkgS6OhnSiZ2/NT0OW7ZE/4soR1qhgItGEUcVp3
-	UzEMQC6pcF8seoWavid9ZTxE6KX0sD6Ae2szyxbQQIg8Ov94rTdx1vYgCiMcjtvdmF7vTYdznqo
-	OwIFyz6Wqk4osea96UjxRhGOekCKH7hzzVQqdNqzBZXf6TrhuwlCnitEJx712JaIqY57a+YROK8
-	8WGUxwmLoDoqtT8Pa69NIpl1JfTSA2cKqNhhC0PgkidhSqfJpJtLQiiAZs0CPWiZSZlD8leGyoV
-	rk2bRV1rjzcmZuawiak17Ase4U31JRSfL/kFsRvq5SH//6tKGBbG2KfJ+oTWdOkueqDjfdDrtrk
-	b1M0gShYJps9bnxloXbxqsJw9LghbF9EZzTd7G5f3WLdvYGH2yrGmEcBeaZ5BMDRle54sg4xiZg
-	cBpHpygD+doikpNbflO6Acrfhn15jQBsN/geVNcf6iipgyi249GkLc7rjQqa9CFIR0Tl1UphxHB
-	75+Dqgzse8yq7eeLdnmuIdUgPUx4BlxRYIxBnamNEnhMzz1Gy4fAQxpPOZBbNEiZ5YWQn4Kiasq
-	A4M7DXA3bjpdNq
-X-Received: by 2002:a05:6830:264c:b0:866:6b2d:67a9 with SMTP id 46e09a7af769-86684080f2cmr6193235a34.28.1798075898967;
-        Wed, 23 Dec 2026 17:31:38 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-866802b66b6sm6477851a34.16.2026.12.23.17.31.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 17:31:38 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
+        d=1e100.net; s=20260707; t=1798080481; x=1798685281;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pd4HzXk1X2lI/hFejYvU9nPgiViM1mtFwVilRx6xwd8=;
+        b=bPGoNNffd0jB0Hdnsk8ySbtzTsWD7LqIA1pZXf2dRX+ThOACBj/Io6zSfF608cbVSw
+         lOgmG9rqDC4b77yE3vwkmqUzteqkQ1KwXARz5NEFjPgR+0YsgNxGJT4/ooKKbVl/T9Ok
+         MzSl3waNqhjJw/U/kFE2KWpj63oNOo2mAoJtbybkT2bR81GkQjM3AwQoK4DTQ5g9LkLZ
+         rn0PB6sUVkblxDcImUDIt0QlXhsZx4d4Kko2nW4oe9qgOmVWiFl0ViYht7VktUhvfd95
+         Jt6B2wPbMc2VZELexGojEDH4JGy2m+P4CkpRsBcW7NuFaFwFDKdZ0E/S/EfPYhfJ3Rz5
+         0CEw==
+X-Forwarded-Encrypted: i=1; AL+hErG2HXjDfMJCP6XBSJuzVJe8md8ozhY8WzO/ht10XU0JIXkcrxUTV4K0u25sHQeWJlgqCs1R1HC+J7IyW/wZxOPB@lists.infradead.org
+X-Gm-Message-State: AB4q+uEdfzBLqq+F4Yd+dzBJIFSZUo4JSN5IKigBVVkfDZ8aXl1IO6NE
+	1j/Z6ojbO7NLaBNV8PLxpuWS3CbWzykDd6R5/7KgEkJxSACDd/zzDS1b
+X-Gm-Gg: AZFdTZfIizLO8CUHLxnUlaFoYo/Lk7z8La0xpBspzzFNsw9yCybSt5e9odvCqZnTKvt
+	CgQDfwd9/tzjOonbSfRxcfaioZqgbnSlOROXZhVR7IdZ7fPF26Yr7qePsPNw67WwrXGHBfQ+VfF
+	jzP3esokuvFtxM8lhtVKZ33QIfxC3EaLMppxzM5sCO+Aq6KXcDK8QQCOcoGFfyG9lawWr8OLuXe
+	9xOLVVvjTte64zzvWoxqsYe/c9KyyrXjNOY238yznyIy5LEHb8rd5IKzm4fKrJ95j8yRrerbXes
+	17qFLZskMk+br/xxzJQ8aLBy1B3GVyjlW2KnGaNu6Swtmb2XZZtVAH1p0rvnGe3/CmC56P2wZvE
+	ZmmDJl+VRSB96IGUP7PRYpu67a+VHS6O3lYb2pyRAHp6M29BIxF/ZyDvxpETtgOWTXfsc68atG9
+	OkyK8ZF8YlnJEF/c74Hp6091l+u6vikSANQ/yCq7nZ9wR/bjVnSb2HtyhX+e+WGo39Y2NY05USP
+	YR1Lzf7dfZtPpBgEjhJSPK6fTG0Wf0dSUzjMvfp8iQCzVqjY9d/7m30y/w+F2lv9Sm1UpaBsJIC
+	xgWCg7Z6T+Kw7qZMYAHnMVL/6uMkaR5b99nHdTUeoTUS+Of9zEMsKLtZe8kKogfVcoazpsNvKnI
+	yWf2DNggCHx207JD3lLSVfE8=
+X-Received: by 2002:a17:90b:1c91:b0:3b7:e5d3:2f29 with SMTP id 98e67ed59e1d1-3bbbb8e30d5mr6392610a91.58.1798080480534;
+        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
+Received: from [127.0.0.1] ([2a09:bac1:76a0:450::57b:76])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb75416c47sm20908486a91.13.2026.12.23.18.47.53
+        (version=TLS1_2 cipher=ECDHE-ECDSA-CHACHA20-POLY1305 bits=256/256);
+        Wed, 23 Dec 2026 18:48:00 -0800 (PST)
+From: Zhiqi Zhang <zhiqizhangg@gmail.com>
+To: Frank Li <Frank.li@nxp.com>,
+	Xu Yang <xu.yang_2@nxp.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>,
 	Pengutronix Kernel Team <kernel@pengutronix.de>,
 	Fabio Estevam <festevam@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Linus Walleij <linusw@kernel.org>,
-	Alexander Kochetkov <al.kochet@gmail.com>,
-	Srinivas Kandagatla <srini@kernel.org>,
-	Vineet Gupta <vgupta@kernel.org>,
-	linux-snps-arc@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
 	imx@lists.linux.dev,
-	linux-arm-msm@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH 12/12] clocksource/drivers/arm_global_timer: Put the clock on init errors
-Date: Thu, 24 Dec 2026 01:30:28 +0000
-Message-ID: <20261224013057.3518964-26-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261224013057.3518964-14-oss.patchbox@gmail.com>
-References: <20261224013057.3518964-14-oss.patchbox@gmail.com>
+	Zhiqi Zhang <zhiqizhangg@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] perf: imx9_perf: Check ida_alloc() result
+Date: Thu, 24 Dec 2026 10:47:50 +0800
+Message-ID: <20261224024750.33264-1-zhiqizhangg@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_173140_440640_EAA882CF 
-X-CRM114-Status: GOOD (  13.28  )
+X-CRM114-CacheID: sfid-20261223_184802_068662_D4B0313C 
+X-CRM114-Status: GOOD (  13.89  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -129,40 +115,47 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-global_timer_of_register() disables the clock on errors but does not put
-it, and when the clock cannot be enabled it is not put either.
+ida_alloc() returns a negative errno on failure. ddr_perf_probe()
+stores the result directly in pmu->id and keeps initializing the PMU.
 
-Put it in both cases.
+If the allocation fails, the driver can create a name such as
+"imx9_ddr-12" and try to register a PMU without owning an ID. Check
+the allocation result before assigning pmu->id and return the error
+immediately, matching the pattern used by the i.MX8 DDR PMU driver.
 
-Fixes: c1b40e447af8 ("clocksource: arm_global_timer: Add ARM global timer support")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Fixes: 55691f99d417 ("drivers/perf: imx_ddr: Add support for NXP i.MX9 SoC DDRC PMU driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Xu Yang <xu.yang_2@nxp.com>
+Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
 ---
- drivers/clocksource/arm_global_timer.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+AI assistance: I found this bug. Codex changed the code; I reviewed the patch.
 
-diff --git a/drivers/clocksource/arm_global_timer.c b/drivers/clocksource/arm_global_timer.c
-index 5e3d6bb7e437..18983f387ba9 100644
---- a/drivers/clocksource/arm_global_timer.c
-+++ b/drivers/clocksource/arm_global_timer.c
-@@ -404,7 +404,7 @@ static int __init global_timer_of_register(struct device_node *np)
- 	if (!IS_ERR(gt_clk)) {
- 		err = clk_prepare_enable(gt_clk);
- 		if (err)
--			goto out_unmap;
-+			goto out_put_clk;
- 	} else {
- 		pr_warn("global-timer: clk not found\n");
- 		err = -EINVAL;
-@@ -460,6 +460,8 @@ out_clk_nb:
- 	clk_notifier_unregister(gt_clk, &gt_clk_rate_change_nb);
- out_clk:
- 	clk_disable_unprepare(gt_clk);
-+out_put_clk:
-+	clk_put(gt_clk);
- out_unmap:
- 	iounmap(gt_base);
- 	WARN(err, "ARM Global timer register failed (%d)\n", err);
--- 
-2.56.1
+Changes in v2:
+- Add Cc: stable@vger.kernel.org as requested by Xu Yang.
+- Add Xu Yang's Reviewed-by tag.
+- No code changes.
+
+v1: https://lore.kernel.org/all/20261222082138.2240-1-zhiqizhangg@gmail.com/
+
+ drivers/perf/fsl_imx9_ddr_perf.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/perf/fsl_imx9_ddr_perf.c b/drivers/perf/fsl_imx9_ddr_perf.c
+index 739c6567cd..2fc4d35009 100644
+--- a/drivers/perf/fsl_imx9_ddr_perf.c
++++ b/drivers/perf/fsl_imx9_ddr_perf.c
+@@ -797,7 +797,11 @@ static int ddr_perf_probe(struct platform_device *pdev)
+ 
+ 	platform_set_drvdata(pdev, pmu);
+ 
+-	pmu->id = ida_alloc(&ddr_ida, GFP_KERNEL);
++	ret = ida_alloc(&ddr_ida, GFP_KERNEL);
++	if (ret < 0)
++		return ret;
++
++	pmu->id = ret;
+ 	name = devm_kasprintf(&pdev->dev, GFP_KERNEL, DDR_PERF_DEV_NAME "%d", pmu->id);
+ 	if (!name) {
+ 		ret = -ENOMEM;
 
 
