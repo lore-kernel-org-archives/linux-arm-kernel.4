@@ -2,102 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D18AA606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 15:03:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D24C606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 15:04:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=07Tpmbfg;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UXiC3vUj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oTbDEeJ1;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ks2l/m7f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=s5E40Z684LcT36Hv1qIctfBRr/wWcSvLvNKue215J5Q=; b=07Tpmbfg2wOTOU
-	Immcgebmej0PvJ5xACM6hs2NIYJnFaGpJgc/hJEkc9u22wYc58ZMT5lbkGQBCtKMqo/ppdHJU9T3b
-	2yhw77d3UYuREPlTToJdoSfI6t9kOUi8SuteBHTobuYRuxC9KR7IU7Mb3onj8o8kti/oOvOVAVhNS
-	nUFSw9eKizXstlmb8+/iKGVsfoJD0TguqtD53uVUgopcwp0fuKyPtSeve2+56Md9CykO6Y+99OzYl
-	QxDslK7C5I/feTVMLes2BZ9aKWbmCkR6lJyfCNKu1S+8n9V9B4mQLCKeZPoq8AnOsPconQEUhCi8S
-	80vktRLcFOkwwxFEiUVg==;
+	List-Owner; bh=zTeaCySuh0Uhe5OKE7alLlm5Oxb+HItYJfVLJ6VFKtg=; b=oTbDEeJ1/5h4Ik
+	LsSwTD+eAXXCX9NH/WLd1N9atr+2bfEsIDvYyaz3UcK8Ia6srDBZxatxo859wK7BNU32rWJ8B1kTj
+	MD+y80RwKh3LuAby3Yj4p0yBirYLbCcEkc2Ak86hTBQVPVzvRLn0/zo2TWFdUyiXEMouaFax8ZLbN
+	yuHZHAbxceCt7Je1MIHWN/XlHoq52Jxezem1H28Ye4ELi/nm6aE+VTRRZwOKVjkXIQ8M+SJPOkkdj
+	xvhi1kB6dkkz/aTlmJ10FAMc+aJwf8XKnbxF/xdrO1MCq4JzS9lMTubiiSlHdTKF0k425Vl7jmCAl
+	OxhTL4fIuzpzmP8nnAUw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgkMC-0000000FK8A-3DwS;
-	Thu, 24 Dec 2026 15:03:52 +0000
-Received: from mail-dl1-x122e.google.com ([2607:f8b0:4864:20::122e])
+	id 1xgkMj-0000000FKFY-3lbS;
+	Thu, 24 Dec 2026 15:04:25 +0000
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgkLw-0000000FK2Z-3K9W
+	id 1xgkMh-0000000FKEZ-3tnk
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 15:03:41 +0000
-Received: by mail-dl1-x122e.google.com with SMTP id a92af1059eb24-1b546061d58so1007395c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 07:03:36 -0800 (PST)
+	Thu, 24 Dec 2026 15:04:25 +0000
+Received: by mail-pg1-x530.google.com with SMTP id 41be03b00d2f7-ce3fbd1c7a1so1353394a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 07:04:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798124615; x=1798729415; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s5E40Z684LcT36Hv1qIctfBRr/wWcSvLvNKue215J5Q=;
-        b=UXiC3vUjxvY1hg18ba98k7Js2LB8Tl+yWREuHeCzKeBlpm8yGNaxlWS7PrEkkGBLgO
-         nNZvzqXc3zegYZoV3iIe4NXrAvm5RqENWv0vbyXNjrMJJ/jcGJFpcbV7wm4MXpgOZWP2
-         cavySSg22LKbrkcs/UCV7j0G5yZ+/S0vtl1gjc6JD2H6w8kRz4Yg1fGzhBPQl4gi6oln
-         v9+l0oyIdAKJNp0UdizUuV4pETCqKPwZKnmVemh7n0qq0PLfLV0foYfY5GdHYqLVsdO5
-         TSs08v2ltPCZfBYAntXnl3hnVHsnGv3oe2S3fES/16QdsjxYt4XiSaOZyAme0EPJaxhc
-         I3jA==
+        d=gmail.com; s=20260707; t=1798124663; x=1798729463; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zTeaCySuh0Uhe5OKE7alLlm5Oxb+HItYJfVLJ6VFKtg=;
+        b=ks2l/m7fapRr25lSYtxM4mIvj0+qXE/Gh0mJ747te+MWqaCe9UiTdyS9Khb2Ns7TZu
+         7Ssn+iFcWYw+hp49BR5SiqIQ216M/7ML7JJafv28d78IDQI0ElluI5/CBref2ARayRAo
+         +h9mEyEOGpA4Bj3Kq1CQNXeSjT8sZTmTFDMnVKJltqzGodxtiwZ0qkaIYCYMf4u20syI
+         aTa1bScLCb84nhVHC6W6GZ5jRcbeZ5bwegifd7//IowmoH1P96EGRUEfBznf45Hi9gUq
+         qT+u+NE6OO2mIWVQXvbuVeOjcp9TN+iRr+SF4k89wKJRWNL9DBwCbbhbeLp/foHcYong
+         qpNA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798124615; x=1798729415;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s5E40Z684LcT36Hv1qIctfBRr/wWcSvLvNKue215J5Q=;
-        b=1+SKBPALTptDk5nUsF5Ei89GVcmgVWJEaCNpD/M4ZsaSuhPdVx2vNQC5yQNBLDuUf1
-         7XaRcH2jJCjD0oGPuQu/hs8JuulAFa+tChudWkOmjqpz8OxtQkk52eCQWJ2BYlWVlH9z
-         Mp6P6gUOMqOY1454mTg+oOIU3ox56UTDaAw/+AEJOiWew8nsFh3X/KvJyaRe8HIMp171
-         5tX6L0ZhyThWmdncQclx2EFnhlJxWNOKgtIDuXeiJM7S0skoCu4ZZvqyPwkA3OPgBtBe
-         BGKpbRZ4GiG10USGbQC10NCG8q8ygCHtAn0Yyi4n+CevzF2NIvbVYGB7XKmCz20pUOjc
-         tMZA==
-X-Forwarded-Encrypted: i=1; AL+hErHMg0mY8CwJK/gp6eQ5XXOV1A2ljxjDYzDtyNJ+b/WzU5t9jHO+GRYdqvRFR/8GZFQ07FzUySfpBZjZ6BzvQi73@lists.infradead.org
-X-Gm-Message-State: AB4q+uHI4b/vrkPWAFWpGhJ0+8+b3aTCAejhs7TAsBvLsKX2t3TRxGl3
-	VvwwgVCz3ZGPpQiRQPKIjn21PlyS3yKQrQEYhiiFlcbemeOM7EgXGwQAckdfoCQ6mWs=
-X-Gm-Gg: AZFdTZdRmFkjdqu0RFbfTXIPMQJ9WID7n2yG8/UDGMhgjRBGchHF3WzqEcwLGsewWAc
-	PJQmJ0LRm9YUBm2mAgJZYHxsfw+K+zp+zdncM/mEMZ59+TXKM3CvWXOhZ8MwB4oqozGb3cNJA9a
-	pWG2h40I+QPKm/alG0FUU5i3XHm0zdJcyCjSx+MtMcAU7cTjB2RLUGKH4MPa5v493978Ldw0fVz
-	2tXvRAQoQcWbOFRSivFtJyTTyLKPlJaEDaF6cjc5Tldgqs5Vu7lLuYc1TFUfRR8GyaZ7T+wJghv
-	GiDUpNS1mrhd+UJed7rIaMcqLxlpBtDJtVV/rAZOQvnbvahjNwwKGK4CfkziY7OBQ3T5Hfxw3qF
-	gMC/Hc0fEJaZhLVCt/jE+dCtuzL0dM1bL6Fb2rRqNo3Dko7sDiLBMwW3FIM2VPfX/k+cx21GDld
-	QoJ65Lpul64KanRFXqpqEmwN44qAaIi8GWpy1ktPSicMXvyh6tmiej5D1E/MUNfm2aIxzjdYIO1
-	TBj+UU23Hm+ciXwUA0h1fr+nuK9ezbOcqGMKrlyARIyHK68iQbrsdwlYGBPAmxZN0s9r55zzFzj
-	7Tfifb1Y0pJqqV57T3p18Mn6ixmD+vhGyb22n7X+yPTMVW6rvPsCl0/KrBAGoLACN6cNDnsQNUZ
-	qVhkzw5Ws23ZZ4WPvPfkWdQqfdX4k1FfiMvaJoyzYzogOivmfBdvAoVU1T1aMYKcaiyVGOZVngM
-	I=
-X-Received: by 2002:a05:7300:8196:b0:38a:5525:9f9b with SMTP id 5a478bee46e88-38b278cf02cmr12987116eec.20.1798124615460;
-        Thu, 24 Dec 2026 07:03:35 -0800 (PST)
-Received: from localhost.localdomain ([177.37.182.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d267a474csm3430251eec.22.2026.12.24.07.03.32
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 07:03:34 -0800 (PST)
-From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Jernej Skrabec <jernej@kernel.org>,
-	Samuel Holland <samuel@sholland.org>,
-	Andre Przywara <andre.przywara@arm.com>,
-	linux-gpio@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
-Date: Thu, 24 Dec 2026 12:03:29 -0300
-Message-ID: <20261224150329.30461-1-paulojjj@gmail.com>
-X-Mailer: git-send-email 2.54.1
-In-Reply-To: <20261221131357.2904549-1-wens@kernel.org>
-References: <20261221131357.2904549-1-wens@kernel.org>
+        d=1e100.net; s=20260707; t=1798124663; x=1798729463;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zTeaCySuh0Uhe5OKE7alLlm5Oxb+HItYJfVLJ6VFKtg=;
+        b=Gw9IQ6gKye+jfTGLwoLep8C3M4a/B4UoQ0bDfpz/PCMI0w6p50oJrPWzqxQV7lcY45
+         9K1cuuBVGjssqsH+5t07IKotyRec9DKpTQh/Z8Ld0PUOik2nC5nxJmMbQq6k3Ck8eFDd
+         9ohoZTEXmfyvLXEjh6yp6G4t3iRoY3nwx7DE0oA74kkMPSzfoEdjb16tT2q0KMXhkJ/X
+         cWXLd1jhJvJ/AuIXblVDEzO1xSBYkxZUzZS03ZETdBUaDtwqN/CqPapSmv1nCDPzywns
+         3hP1dvq89Z5eaWTx815jHdMUn+XdaBdFrJ5Y8Zj9tUblMx4HzxnRAdSrbKcKbXzlnUqs
+         EVNQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeBY4iToiebueEkGfVvbb2+NIXeGu8SuGyYhWRzlYo1BgmaEt1q1QUA+R/RKjaj0eC14vcaFNGuT6DwwUYMUKh@lists.infradead.org
+X-Gm-Message-State: AB4q+uF+JjsGrYCpareKvjJ9oIoRx24xL86k0P3YnP50nyS4TnfHTK7B
+	vOgjyaaBm8cSRvKVWlViRmvABH471QlYYu7r6xAbjfFyPilbuH7UF5ko
+X-Gm-Gg: AZFdTZcd7q7f24b1K88NAdGD9CjdFZVsMMW+GAMJy334GZWXXuGwfy11sUNdHTbZuQP
+	EsVQGmC9OeaVZOujgzqhjlL25qPlNyqig1hurWqONK54mnxMQ7rYTttc1zAxH9dtv0O6qlphyfr
+	h7GfLuPLi+UVeb9xHtmv4XpkSAjGf0QkmSGoSnDonp5NuKI+knTui4PYOBLkcj8KTv8KQJIslcK
+	iuLXsK7f6KSCgaq4w2URPNdz+Yqi9aaW2v4YJHowYp6/RsTmUJiL0dzwYcz3OqSItul/UUWls25
+	U6gmdKXliCYVosOxwWpB/Cr5nw1QvPc1NdvL5H7YvJr5+2IHMYT+qdFTOqgLy3mf+Lkm91lsmkc
+	2pR0U3pdvv7xDuV9m2DNZId6NDHosxYElyMjR6Hg6V9SDyFWvbZEltNg8h81PhDQbiMxe/r0JPH
+	VpFDl09bZbyky9l9MuK4yzRqIzvw1/ps/O4YTAuYu9fkZ3yIBU4P9bRN33tCb2u09dAqH2wOM3p
+	PAVi3OHcRSHMnNA3wH1RVsjHpRDKh2/03Ve9CcP+5b9bgprEHY93Ti0r9iDewGf77dttEAn8Vdo
+	BKpJtJhSK5miPY6zQi32Z78xaO8wcHtKF70kG3WGNEwhDb0bT6Sq2ogCRd/MI+vVes2ZTHf+Gq2
+	eHQShNtR7XKiR8s9UyTwfLnjoDAuUVJcODom/9Y43ubxqFFgQhw==
+X-Received: by 2002:a17:90a:e7c7:b0:3bb:8691:cc99 with SMTP id 98e67ed59e1d1-3bbbbbc87f3mr7913721a91.59.1798124662769;
+        Thu, 24 Dec 2026 07:04:22 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:18ea:31bc:2e02:6ee1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd1ef9af6sm6797720a91.1.2026.12.24.07.04.19
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 07:04:22 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Jai Luthra <jai.luthra@ideasonboard.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH 3/3] platform/raspberrypi: vc-sm-cma: Drop unused fd import path
+Date: Thu, 24 Dec 2026 20:33:36 +0530
+Message-ID: <0b3d77c48ede41bc669f95f4a0d18ed964c74c16.1798124500.git.sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
+In-Reply-To: <cover.1798124500.git.sinha.aryan03@gmail.com>
+References: <cover.1798124500.git.sinha.aryan03@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_070336_839744_28D0FD87 
-X-CRM114-Status: GOOD (  12.40  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_070423_969240_6EDD7E57 
+X-CRM114-Status: GOOD (  13.51  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,39 +105,63 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 21 Dec 2026 21:13:56 +0800, Chen-Yu Tsai wrote:
-> Write 0xaaaaaaaa (0b10 per bank) instead of 0x55555555 for
-> BIAS_VOLTAGE_PIO_POW_AUTO. Hardware-tested on Radxa Cubie A7A (A733).
+The only caller of vc_sm_cma_import_dmabuf_internal() passes -1 as the
+fd and has already checked that the dma_buf, is not NULL. The
+dma_buf_get() branch is never used, and it also checks for NULL where
+dma_buf_get() returns an error pointer.
 
-Thank you for this fix. It also cures the SPI-NOR on the 1.8 V bank PC
-of my Radxa Cubie A7A (V1.10).
+Hence, Remove the fd argument and the dead code from here.
 
-I compared two kernels that differ only by this patch, alternating them
-over warm boots. Both are v7.4 + sunxi/for-next (c9700803) + Jerome's
-A733 DMA/SPI v1 and other A733 series, with the same config and DTB.
-Each boot reads the whole 8 MiB flash 6 times.
+Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+---
+ drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-- spi-max-frequency lowered to 24 MHz, 10 boots each: without the patch
-  the flash is never detected ("unrecognized JEDEC id bytes: ff f0 1f 80
-  00 00"); with it, it is detected every time and all 60 reads are
-  identical.
-- 40 MHz, as in the SPI series, 2 boots each: without the patch 11 of 12
-  reads are corrupted; with it all 12 are identical. This one is
-  intermittent: I have also had clean boots at 40 MHz without the patch.
+diff --git a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
+index d9535b88f..e40c801f0 100644
+--- a/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
++++ b/drivers/platform/raspberrypi/vc-sm-cma/vc_sm.c
+@@ -404,7 +404,6 @@ static const struct dma_buf_ops dma_buf_import_ops = {
+ /* Import a dma_buf to be shared with VC. */
+ static int
+ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_buf,
+-				 int fd,
+ 				 struct dma_buf **imported_buf)
+ {
+ 	DEFINE_DMA_BUF_EXPORT_INFO(exp_info);
+@@ -420,13 +419,7 @@ vc_sm_cma_import_dmabuf_internal(struct dma_buf *dma_buf,
+ 	int status;
+ 
+ 	/* Setup our allocation parameters */
+-	if (fd < 0)
+-		get_dma_buf(dma_buf);
+-	else
+-		dma_buf = dma_buf_get(fd);
+-
+-	if (!dma_buf)
+-		return -EINVAL;
++	get_dma_buf(dma_buf);
+ 
+ 	attach = dma_buf_attach(dma_buf, &sm_state->device->dev);
+ 	if (IS_ERR(attach)) {
+@@ -770,7 +763,7 @@ int vc_sm_cma_import_dmabuf(struct dma_buf *src_dmabuf, void **handle)
+ 		return -EPERM;
+ 	}
+ 
+-	ret = vc_sm_cma_import_dmabuf_internal(src_dmabuf, -1, &new_dma_buf);
++	ret = vc_sm_cma_import_dmabuf_internal(src_dmabuf, &new_dma_buf);
+ 
+ 	if (!ret) {
+ 		/* Assign valid handle at this time.*/
+-- 
+2.46.0
 
-With the patch, the 3.3 V banks still work: SD card reads have no
-errors, and Gigabit Ethernet runs at 938-939 Mbit/s in both directions.
-
-Not tested: eMMC (none fitted), writes to the flash, and I did not read
-the register back.
-
-Tested-by: Paulo José Rolim Braga Filho <paulojjj@gmail.com> # Radxa Cubie A7A, SPI-NOR
 
