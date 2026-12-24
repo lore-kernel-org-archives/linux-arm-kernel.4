@@ -2,172 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E443606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2059B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:15:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oYXocBhs;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=QFdgt5kS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wLkNW/D1;
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=VWPAV7ct
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=O8JqVj5f9o7tzFaOmP02Ue8BUWtMO09vStZQG9Gg+k0=; b=oYXocBhsVgF9v8RGsptebW7tdZ
-	qJm5NpdHJ0TdxlhDlOIc6gNlf8APFp5VnoKr6CxbT4ZIVZMhuQ43/Oa9XboYFFwSyGBWK0+iHfQ2W
-	RRyQfAd7MTfPlBesFHf3Edn51RD6FVM3ynsbtclt0fakqdwROzwvwwHf4bRgFyz4nfNlyupxIjpsP
-	tU3uI+v4KPXUfyeRZ/KiPNl6/xmWD+WdhWWpcky34e6QsPbBR9JxhTyJn7pQvajuNwCW4FR9/yjbL
-	pAXWdNngdBqwySYlmgZ0W0ImMLheUXgFvozZf4Kz+zHseYzOo3bkB055FyauJP2kTqbkVuwfSL5Tr
-	rlAUw5dg==;
+	bh=84KvovpmAqqndaT3O4VA/1Rz1adIbIpJApjbLjdKGBQ=; b=wLkNW/D103qFhDnIaRwo9Z9pIQ
+	smzNf3SF6q26yLDrJI7TAB5f6/d1GQ8cJOjYJbVtFwQuFWBanFtgIlIpWOouGBtiwCBEH9ZCi222c
+	/kCTf8bc+mwNqmelpO6HxiLjikHP+ItpeaMaufzSb4nX7et0S/wbdk9gbYydPaNTqhTsMNQqeveu+
+	JYWJtC2mSpTfh576T57WDyK2hQZJ7UBneHW2nNtMCBdRGNrXoqt6HdR6CS9UWN0s1ZOl2faVxu3qy
+	kJLr+PJm14Pumf5hfQgCriYzaXOYM1beklmGgqVJzAfZvu0sNcANHTLf5+Tz6gPyboqmGJ5rRn7+s
+	9hxh0Zvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgeoP-0000000EjhW-1qsl;
-	Thu, 24 Dec 2026 09:08:37 +0000
-Received: from mail-southcentralusazlp170130001.outbound.protection.outlook.com ([2a01:111:f403:c10c::1] helo=SA9PR02CU001.outbound.protection.outlook.com)
+	id 1xgev1-0000000Ejxx-3xUk;
+	Thu, 24 Dec 2026 09:15:27 +0000
+Received: from mail-m158208.netease.com ([47.251.158.208])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgeoM-0000000Ejh9-0TNc
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 09:08:35 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ijQ0Tf0C8koRzoZDulV7rouP/jc0BXzCtbCh7QZ6Cu8q2RmmVVlw+R1oxFqKh6mWYAlqR7NjxrSRbWDTHQCQ1d0SRgShOgRaqXrHOQ7nMTXMH/G1kcKm55/ZS0hKwmAGY5aG0mtStu4oUZ7xSXkyd5FKSH4+vSB0Mor4C8MSiBaZ3AyRcQvamD9YqJgoGIJL829BE1wUD52pE1QlsiaMkX2ZZTjMODVnnt+C10Yj2WDxBllUBkiWSl6pPE441NVEEjZZa1OG6pLtwpTwitYww4GXU0Kx0/t504ztvbR6h/TcUTO3W5Jlw/bFE/FHkoB70oru8hmkpxIHd1pnT8Fb/A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=O8JqVj5f9o7tzFaOmP02Ue8BUWtMO09vStZQG9Gg+k0=;
- b=HNNk0GBKAba73xmy/dJUULQoK9zoMltjSUID/NJ8oanwJiDWCPWpjQPzkzh/ZjVkNn8h1jFAlDZtmfUnkh9fqI9BbcGlh1oYyhLFS1XI17cSHkOKM09T4lJaUF+wKKxYKuWtPySogSv9LQqYLbd8+/meJFNyls5pDWE72A3QL95aXrINDe5m1uK7U0BDywA7PSdixt1KUQhao2AzQ/E0mJN9xQhwLGlrPWeDwGLjXlDNJQVQi3/cT7bMSqL8OHVrIXfJUTOxGSJ8q3aR9XY2iAg6J6AvDa2g1PkAQ72I9klZoDRJprjc8MdTx13L0gJKlFGQG70fEybulr6vju6q7Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=O8JqVj5f9o7tzFaOmP02Ue8BUWtMO09vStZQG9Gg+k0=;
- b=QFdgt5kSXAv4TD0nVT18sCdgFZ6wwidtYncMVE0qDO1Q0hE0mgwOaNt5XewtkY1SzcXNXGw1BUQ/fhK9WuNbXV/GRXqet+fq2zRIVIZhODbe0DZkJgTYyz2CWWsRNLZe4y0SKniKz90kbMp2ydiF/4OR5l/tBe0utkxGUDbZxp8=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10) by DS0PR12MB7876.namprd12.prod.outlook.com
- (2603:10b6:8:148::9) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.12; Thu, 24 Dec
- 2026 09:08:26 +0000
-Received: from SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3]) by SA1PR12MB999228.namprd12.prod.outlook.com
- ([fe80::4dba:119e:8e7c:37b3%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
- 09:08:26 +0000
-Message-ID: <db20ac7d-a1f1-4031-b5b2-ff592128d274@amd.com>
-Date: Thu, 24 Dec 2026 20:08:11 +1100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/37] x86/mm: Clear memory after successful
- decryption transitions
-To: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Borislav Petkov <bp@alien8.de>
-Cc: Catalin Marinas <catalin.marinas@arm.com>,
- Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
- Andrew Morton <akpm@linux-foundation.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Jason Gunthorpe <jgg@ziepe.ca>, Joerg Roedel <joro@8bytes.org>,
- Marc Zyngier <maz@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
- Robin Murphy <robin.murphy@arm.com>, Steven Price <steven.price@arm.com>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Will Deacon <will@kernel.org>,
- "T.J. Mercier" <tjmercier@google.com>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Heiko Carstens
- <hca@linux.ibm.com>, Christian Borntraeger <borntraeger@linux.ibm.com>,
- Sven Schnelle <svens@linux.ibm.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Haiyang Zhang <haiyangz@microsoft.com>,
- Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
- Andy Lutomirski <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Alexander Gordeev <agordeev@linux.ibm.com>,
- Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
- Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
- dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
- linaro-mm-sig@lists.linaro.org, linux-arm-kernel@lists.infradead.org,
- linux-media@vger.kernel.org, linux-mm@kvack.org, kvmarm@lists.linux.dev,
- patches@lists.linux.dev
-References: <20261216053807.127524-1-aneesh.kumar@kernel.org>
- <20261216053807.127524-10-aneesh.kumar@kernel.org>
- <20261216071955.GBayI7m4XXa4-E-SsL@fat_crate.local>
- <yq5aecbhk4hk.fsf@kernel.org>
- <20261217024238.GDayNMHjH8Um-igPVF@fat_crate.local>
- <yq5a4iccjt8z.fsf@kernel.org>
- <20261218184545.GGayV_WW4WhTcAQoC6@fat_crate.local>
- <yq5asdztiytb.fsf@kernel.org>
-From: Alexey Kardashevskiy <aik@amd.com>
-Content-Language: en-US
-In-Reply-To: <yq5asdztiytb.fsf@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: SY0PR01CA0012.ausprd01.prod.outlook.com
- (2603:10c6:10:1bb::20) To SA1PR12MB999228.namprd12.prod.outlook.com
- (2603:10b6:806:4db::10)
+	id 1xgeux-0000000EjxS-2GhQ;
+	Thu, 24 Dec 2026 09:15:26 +0000
+Received: from localhost.localdomain (unknown [61.154.14.87])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 721d5e2ee;
+	Thu, 24 Dec 2026 17:15:11 +0800 (GMT+08:00)
+From: Shawn Lin <shawn.lin@rock-chips.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>
+Cc: linux-rockchip@lists.infradead.org,
+	netdev@vger.kernel.org,
+	Marius Dinu <marius@psihoexpert.ro>,
+	Heiko Stuebner <heiko@sntech.de>,
+	Coia Prant <coiaprant@gmail.com>,
+	Eric Dumazet <edumazet@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	Shawn Lin <shawn.lin@rock-chips.com>
+Subject: [PATCH] net: pcs: xpcs: rockchip: fix RK3288 regression from PM_GENERIC_DOMAINS
+Date: Thu, 24 Dec 2026 17:15:01 +0800
+Message-Id: <20261224091501.1182434-1-shawn.lin@rock-chips.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA1PR12MB999228:EE_|DS0PR12MB7876:EE_
-X-MS-Office365-Filtering-Correlation-Id: 89619661-8bad-4c87-5adc-08df619d77e6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|261223233116899003|23010399003|376014|366016|1800799024|4143699003|56012099006|11063799006|261009223027099003|22082099003|18002099003|261022105027099003|261102123227099003|261026140227099003|261021121427099003|261026121527099003|261028144727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: jOpqLdce6d6+Gk7pLbGVnblrHrDCN2rWF/zfHLieY4IKwF2wqT9LFjHB6DRKmWNWyvaArdHNPaFEfpYkoFM0Oz9qJyH8Aj2zGGYvLIcpRCn+PJUdU7Az5UaCeMtqnOnkIOyJLycMbyepVXswnLkEki11oW+vYIcG1+otMKw7EFPIWeUUshKqhzoc/NfNAERLE0Q3euOWwyBEp6/FF/URKJ1hz4cZIc99virREVTlC9uFkOgmMUkC7pBcgknZB4CV3b4AJgbLj4i5fVP2Dy4cfVAp3yzh5/XgyfkwIgYRmZ+9fRkv+5yTv+wvup4bT4umGQmZBXODy7AtSSnpuQHFcUJaJeAs1Xnafjmj4LafAoFjvtGfj4Bnfp24zB05LqTJ+TRypzgZmHj/LVb5NIWR+jUhc9FHpYRpr7mgEKRCgLnnR0jynVqfClBoMXxlr3HYvXZ/7XiYFVVtbe08tydCG1/oOTti8O3yicYp4GsPnFa9Am7nNn1g2vbgf7YiBm2sDrvKmT6ruRqjdt4m9Fb1zQoOCoNbRClBn2qhx1dZZSN1FiXAAsUWOUls9Stglcb4ZWW1UWN+ONWvo/K2etXvjMQ4BV7hA0xe9UdnjyPp80wVWGBpO181ymJJJtN2sLdpTHe9lbXsh+zyccFS3mzx2DRB/Lmb9isqYCWMfzbyoEM=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA1PR12MB999228.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(261223233116899003)(23010399003)(376014)(366016)(1800799024)(4143699003)(56012099006)(11063799006)(261009223027099003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261026121527099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QVV0dzk2QnA3Q1BnNG90TVZROEJZWXFDdnFSMkdmQ28xenhQdFZlMWZBQk1B?=
- =?utf-8?B?Zy90V29QR0IzMmZwNUF2UzBzR2VGMnN4dlF0dVVzR2dUSU9uSmMyb1pyaTZy?=
- =?utf-8?B?YU9LVTdUVHdGMVloL1dDSnkxYllHSVZwOVlCU00xdWVvb2J0QVdNMDNmREdZ?=
- =?utf-8?B?RHdDbW50eU5BSGRjNUtIL2ZNQkJWQkh3cHlNTlFJdlRraUpDYjBpZEt6eG1h?=
- =?utf-8?B?MWFlV2FlWWlNMVZlZ0MxQkVrVVp6dzNoc3BPQ0FEQTM4MENybFlKQ2J2bGYv?=
- =?utf-8?B?b0VUQURrejVTcEMwUVdWTHROSEtzUWtwWENtN05UYkNtS1NzZU1QZkEvUWJL?=
- =?utf-8?B?ZUFKLzVPaFEvTm8xYWZLdnp6NXBFeUtFaFA4dkxHNkgrV2JEcWdyY1JWalJN?=
- =?utf-8?B?YjhRWnJLMzdMUzUvcFZaUFJGV29FWGxibjN2RTdVSmE4MGVWd3RKSnFKVDZX?=
- =?utf-8?B?SkkzTXVTUlFpMk5OanNQZm5hMlpadUUwZTh0dEc0U0tvNGVELzgyWHVybzBv?=
- =?utf-8?B?bUFlYWxFeFc5T0FGTEprMitqellsaHgvWHEwZUpQMjlsU0ZySk4rdEpNYWlm?=
- =?utf-8?B?NkdPL1dacGFqUklVZTkxUDJUOGlmUkNQN3ZuN1I5S1dBTVA2ZFJBWnZLSnhF?=
- =?utf-8?B?ZHQyR3Joc21kN0xXcWN5dzhhU0t3QlAwWkNINjVEQXZxeHFEM0daZEsvYytC?=
- =?utf-8?B?Yjl2YnZLTG5HUW5YSHNCT1ZCNVlyN0pXK0JJUm41TmNjREhvQkdZdmdmUCs2?=
- =?utf-8?B?QlZmR2VVNi9YMEJ6cm5tem1iSHBuY3dTeTBPb2tmWWNYelZybkswZk1wK3hy?=
- =?utf-8?B?aEZ3b21VdFJuT0lqQkJaN25uYW5lNGRnUGFGRE5Ya1pwSXpvbTI5ZllGNWdt?=
- =?utf-8?B?bGs1Q3E3ai9DOExvR1JPdUYrZmVEdndTN2FNUHptVUpYeUdGWHlKMUVZVGZI?=
- =?utf-8?B?cWd1M3hNSkFJd0YyemlCaEFIY0M4MHZiSGlRZFdQVU52SUlNRWMveFloQmUr?=
- =?utf-8?B?bTZnZ0FtOWs0V1NBbno4VXFxR0wwbUhML3JVc0tYcm9WMVIzUTZLWkR2RUVr?=
- =?utf-8?B?MmV6dS8xYXJPWVFJd0JyUnlDL2RBUHozdHY1OEtINnA2Y3pKYzZIMUVzeVA4?=
- =?utf-8?B?YXYrVFVHQ1JiQ3JwSWtzQTQ5NzFHK2M2TDBRZXlvTGJWelhrMmd1K0VIcGNN?=
- =?utf-8?B?N0NTRmVKNDRORm81YWVzTHI4b0hhdGhUZS9SN1BoZHdncTJzVExrcnZiOC84?=
- =?utf-8?B?d1V6TzkvcmNKQ1pXQXBIWkVVTXk3anYvZXpyRHViMys0cTRSR3loeGNkcjlq?=
- =?utf-8?B?M0hJZm9ZNDVSa0Zybk1SMGZiMkR0UTYwVE44VmREUldrNlk1TzhZbXQzTEYv?=
- =?utf-8?B?UWQ2ZHpGOS9sdTg3V2FPcGh6VndoR3ZKdmtUVzdvL1JiWEpzSVBRcHAzTEY3?=
- =?utf-8?B?MnRUZmZzL3ZtODlNSS9BcTVnaUUxR1NqTmJXT21xTzk1SStrdzlzQ3FXL2Rj?=
- =?utf-8?B?ZWJkc3dMSWxuYUtZcEp6bFNneUFuaVpyajZLNStDNFR1RGtpV280TWV1U3J0?=
- =?utf-8?B?ZDQ2Tk5RWklPYy9lMnAyRTZYeWdIR1drVVBFcnV3bXB2TjJBNlIvQ3doWlVZ?=
- =?utf-8?B?TG55WFlKUVdXdk5ZRVB2MkFOTlcxeW1sRDhEWXpvMVdYMzFnZHdtZ2VsamJs?=
- =?utf-8?B?cGdvQ2lrUjRKWGFNNnh0VUlka3hza1VBb3B0N3AxRzB1TG1hUUl5M1Y5bzg5?=
- =?utf-8?B?VjBMbG80MWUzU2srL0s2K2JxWGNjVVlXVmhGUTFPVXhrQUFCZVBYTWFXOUFM?=
- =?utf-8?B?U3NDWStJMGVKazlJZnlkemFKeEpkaUNlSGdRTlJIdEFhN2NrQml3WmlEZHRu?=
- =?utf-8?B?VURIeUlrVXVEcTJEMDU1RDhucG9YSDl3RVd3UzJ6NjJYdTRhQ2UyQXVEQWFM?=
- =?utf-8?B?WmxRMlVVZ2swTEhDYjhEUW1KQ21oMEJFdVlRNlBlZmo2R0hHaE9uUzcvUi93?=
- =?utf-8?B?eTQySTl3SklaS1RLR2hWRk54Sjd0RUhVSzFvQW90TGNJODJuWG4yaS9tR09k?=
- =?utf-8?B?Yk1Oc0ZpUkl5WVpRRktXbmlyTTIzSXAreitwVjBxOFpNSEN0YXNPVTFMcHZj?=
- =?utf-8?B?MzNlZUE2Y2UxNE91M0FHQ0x3VkNDNGZKUGV5UTQ4MGszZC83N0FmR3IyaVRy?=
- =?utf-8?B?VEVLY0NBZjBlOUtMcVhUZ0RhbDZGTHErTlhZeTgwZHBsRHQ4MVFlSzl5MmN4?=
- =?utf-8?B?cDgzVjJlbnNjQkoxVnlNRGFPRVc2K3pyRmN0bEREKzhIdDVHQzdPYXJqU1dv?=
- =?utf-8?Q?0QLP6CBHetHnxOqTLH?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 89619661-8bad-4c87-5adc-08df619d77e6
-X-MS-Exchange-CrossTenant-AuthSource: SA1PR12MB999228.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 09:08:26.0314
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: bmmf8jhoOmj21BEKjFEbQLXvtC5ZXxW4xxERv8jWVwknVJdRCWUK/Mo1OYJCxMfOGdZ85shkLolDuX9RQ/nF0A==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7876
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2a755400d03a4kunmcafc8623b5b1d
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHx1LVk4YGR9JHkoaH0gfGFYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ0xZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pOTE5VSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=VWPAV7ct0kzU1hnkBMDN7wCzTSzOJqNXzhn1M+1bSa6dYjmT54FVSKqbab8FjfBh99D/10gwTEy18O8QIVJAETi+rlwZKBLlt+J8keyQ6/nU6zvJ4aVUh4lPI8Ev9io5PyTAe9scL9VGMVVuRw+zj/qtGCcN/mnnLqCV/F4CK40=; c=relaxed/relaxed; s=default; d=rock-chips.com; v=1;
+	bh=84KvovpmAqqndaT3O4VA/1Rz1adIbIpJApjbLjdKGBQ=;
+	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_010834_159934_E884F815 
-X-CRM114-Status: GOOD (  30.36  )
-X-Spam-Score: -3.5 (---)
+X-CRM114-CacheID: sfid-20261224_011524_478980_BACDF2C0 
+X-CRM114-Status: GOOD (  11.53  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -178,95 +73,99 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 19/12/26 17:12, Aneesh Kumar K.V wrote:
-> Borislav Petkov <bp@alien8.de> writes:
-> 
->> On Thu, Dec 17, 2026 at 12:20:20PM +0530, Aneesh Kumar K.V wrote:
->>> By “CoCo firmware stack”, I meant the entity that assists with the
->>> private-to-shared conversion.
->>
->> No entity like that on SEV. Only for some special handling.
->>
->>> The connection to zeroing is that the contents seen through the shared
->>> mapping need not match what the guest wrote through the private mapping.
->>
->> I get the feeling you're making assumptions without looking at everyone else
->> and imposing some of your rules on them. Stop it already.
->>
-> 
-> It is not clear to me whether you are questioning the description of a
-> “firmware entity”, or saying that a zero-filled private page remains
-> zero-filled after conversion to shared on SEV.
-> 
-> If your feedback is about the comment being too abstract, I agree it can
-> be more precise. I didn't want to capture all the architecture-specific
-> conversion details in that code comment. As Dave suggested, I can
-> capture my understanding of those details in the cover letter.
-> 
-> For SME, IIUC, setting the C-bit selects encrypted access, and clearing
-> it selects unencrypted access. Reads through the encrypted mapping
-> decrypt the stored data. Reads through the unencrypted mapping bypass
-> that decryption.
-> 
-> set_memory_decrypted() clears the C-bit through
-> __set_memory_enc_pgtable():
-> 
-> cpa.mask_set = enc ? pgprot_encrypted(empty) : pgprot_decrypted(empty);
-> cpa.mask_clr = enc ? pgprot_decrypted(empty) : pgprot_encrypted(empty);
-> 
-> I agree changing that attribute does not itself decrypt the existing
-> contents in place. So if we write zeros through the encrypted mapping, I
-> don't see how we can expect to read zeros through the unencrypted
-> mapping afterwards. A caller requiring zero-filled memory needs to
-> initialize the resulting mapping.
-> 
-> For SEV, my understanding is that the guest C-bit similarly selects
-> private or shared access(similarly vTOM also select shared or private).
-> set_memory_decrypted() here first calls amd_enc_status_change_prepare().
-> That calls snp_set_memory_shared(), which issues the GHCB Page State
-> Change request. After that completes, __change_page_attr_set_clr()
-> clears the C-bit in the guest mapping.
-> 
-> I don't see anything in that sequence that guarantees zeros written
-> through the private mapping remain zeros through the shared mapping.
-> That is the reason for clearing the memory after conversion when the
-> allocator is asked to return zero-filled memory.
-> 
-> I am sure you already know all the above details. Hence it is not clear
-> to me how to interpret your feedback. Are you objecting to the wording
-> of the comment, or saying that SEV guarantees that zeros written before
-> conversion remain zeros afterwards?
+PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+PM_GENERIC_DOMAINS_OF.
 
-Nah, SEV guarantees that the content before and after flipping the Cbit (or switching ASID) will differ (because of a different encryption key or no key at all).
+RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
+HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
+PSCI. All devices with power-domains then fail to attach to a domain and
+fail probe when CONFIG_MODULES=n:
 
-It is as simple as: if there is no GFP_ZERO anywhere in the memory allocation path, then, on AMD, there should be no memset(0).
+  rockchip-rga ff920000.rga: ignoring dependency for device,
+  assuming no driver
+  ...
+  panfrost ffa30000.gpu: ignoring dependency for device,
+  assuming no driver
 
-But your set_memory_decrypted() enforces memset(0) on AMD, always.
+Make PCS_XPCS_ROCKCHIP depend on PM_GENERIC_DOMAINS instead of selecting
+it. Since select ignores dependencies, only select PCS_XPCS_ROCKCHIP from
+DWMAC_ROCKCHIP when the dependency is met, and provide a stub for
+xpcs_rk_create() so DWMAC_ROCKCHIP still builds on RK3288 without the XPCS
+driver. RK356x already gets PM_GENERIC_DOMAINS from ROCKCHIP_PM_DOMAINS.
 
-I noticed that so far when the guest needs shared memory - it most likely wants it zeroed (hence GFP_ZERO) but not always.
+Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
+Reported-by: Marius Dinu <marius@psihoexpert.ro>
+Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+Tested-by: Marius Dinu <marius@psihoexpert.ro>
+Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+---
 
-For example, when the guest allocates shared memory for SPDM/TDISP evidence which comes from the host - the guest does not need to zero that shared memory as the guest should be ready for any garbage the (malicious) host puts in there.
+ drivers/net/ethernet/stmicro/stmmac/Kconfig | 2 +-
+ drivers/net/pcs/Kconfig                     | 2 +-
+ include/linux/pcs/pcs-xpcs-rk.h             | 9 +++++++++
+ 3 files changed, 11 insertions(+), 2 deletions(-)
 
-Makes sense? Thanks,
-
-
-> If SEV provides such a guarantee, can you point me to the specification
-> or code for it? Is it conditional on a particular mode or conversion
-> path? That would help me understand what I am missing and how it differs
-> from the sequence above.
-> 
-> 
-> -aneesh
-
+diff --git a/drivers/net/ethernet/stmicro/stmmac/Kconfig b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+index c3346b686999..b87f3516128f 100644
+--- a/drivers/net/ethernet/stmicro/stmmac/Kconfig
++++ b/drivers/net/ethernet/stmicro/stmmac/Kconfig
+@@ -170,7 +170,7 @@ config DWMAC_ROCKCHIP
+ 	default ARCH_ROCKCHIP
+ 	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+ 	select MFD_SYSCON
+-	select PCS_XPCS_ROCKCHIP
++	select PCS_XPCS_ROCKCHIP if PM_GENERIC_DOMAINS || COMPILE_TEST
+ 	help
+ 	  Support for Ethernet controller on Rockchip RK3288 SoC.
+ 
+diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+index 108d47257bee..da06b0a11f97 100644
+--- a/drivers/net/pcs/Kconfig
++++ b/drivers/net/pcs/Kconfig
+@@ -26,8 +26,8 @@ config PCS_XPCS_PLATFORM
+ config PCS_XPCS_ROCKCHIP
+ 	tristate "Rockchip XPCS controller support"
+ 	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
++	depends on PM_GENERIC_DOMAINS || COMPILE_TEST
+ 	select GENERIC_PHY
+-	select PM_GENERIC_DOMAINS if PM
+ 	help
+ 	  Support for XPCS controller on Rockchip RK356x SoC.
+ 
+diff --git a/include/linux/pcs/pcs-xpcs-rk.h b/include/linux/pcs/pcs-xpcs-rk.h
+index e3ca3d51f7c7..34f421a76ebd 100644
+--- a/include/linux/pcs/pcs-xpcs-rk.h
++++ b/include/linux/pcs/pcs-xpcs-rk.h
+@@ -3,9 +3,18 @@
+ #define __LINUX_PCS_XPCS_ROCKCHIP_H
+ 
+ #include <linux/device.h>
++#include <linux/err.h>
+ #include <linux/of.h>
+ #include <linux/pcs/pcs-xpcs.h>
+ 
++#if IS_ENABLED(CONFIG_PCS_XPCS_ROCKCHIP)
+ struct dw_xpcs *xpcs_rk_create(struct device *dev, struct device_node *pcs, int port);
++#else
++static inline struct dw_xpcs *xpcs_rk_create(struct device *dev,
++					     struct device_node *pcs, int port)
++{
++	return ERR_PTR(-ENODEV);
++}
++#endif
+ 
+ #endif /* __LINUX_PCS_XPCS_ROCKCHIP_H */
 -- 
-Alexey
+2.25.1
 
 
