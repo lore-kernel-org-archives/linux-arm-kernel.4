@@ -2,81 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C8D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 22:31:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62E48606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 23:31:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fEGd2KyB;
-	dkim=pass (2048-bit key) header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=KxHjIjXm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BgdDz/2O;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIYmP/ME
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7qjWhmz+NoIBFtFzSbLLObUHaQmVgqZWUmem4We1Rrc=; b=fEGd2KyB7fLw/kfeGya/GNPmCq
-	cilIQN3fK0xIw9Jo5EA8LafT5Te0f/RBpbLu25QU1J4KyC0FOzq4BXyhbh8KIH2zgymw+LoSmr7rT
-	HfrxHXcPBfWoBtu3yErdI84ARcjrbGRKxUyuOQT+5jsU0BjKLYN2LG2foFrE/7Lt9KUB+j7+fBu2A
-	enznmlf97eqpHrZXDyAzu2h3bpQIJvRvs5n2Rsec0f+rauIHvp6SwiklRNU7VVnzFo5iwVGc1I86A
-	nSruloPmqjnQ/LbhsL+NibOthL/17tsNdO06U8VfE4Xxq5ZMSNCTvi1r0xmoMM4vWX5NqjU3kgm0V
-	5dA0J6qA==;
+	bh=ZbFc2/0q/kWSynYNDLu3W6SFZ5lxUi0ya4gjj/BKvPA=; b=BgdDz/2ORcEvfquzK452IuI5N7
+	e2G2+OamWaIi1tlWdneY0n6/SkfYBpY6jP5rGIOEcyMDw4rQ8zxDU2WDADbzWbSAP9nfT1u0jg4pL
+	zN4JoDqxVfR46Aiqj1hBjs8+cRhQeZ+Ztj5nYd7Ux/AWxuFyhI9Al8Vyxvxdm8QJlHBxYaXS0qtNN
+	C046DDVzrR48W0LBNCV/MlqigghKgHS0azkGeAEpuwqqksXsx/vjnt96SRn3Poy57MNrbNj5LEVqb
+	aktAosm6bT10Ii/bbWXU4YlrvSyLX/Yq9rHMQYNDwo9Y6oMAAavoFfB7yc7WLOc17qgAAt48wu4Hn
+	YX/cs/1Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgrLT-0000000FkfN-20I6;
-	Thu, 24 Dec 2026 22:31:35 +0000
-Received: from mx1.wiredblade.com ([162.216.242.35])
+	id 1xgsH2-0000000Flnb-1YhP;
+	Thu, 24 Dec 2026 23:31:06 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgrLP-0000000Fked-2QUd;
-	Thu, 24 Dec 2026 22:31:33 +0000
-DKIM-Signature: v=1; a=rsa-sha256; d=psihoexpert.ro; s=dynu;
-	c=relaxed/relaxed; q=dns/txt; h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
-	bh=7qjWhmz+NoIBFtFzSbLLObUHaQmVgqZWUmem4We1Rrc=;
-	b=KxHjIjXmN4anBLciGSF2u/2AeJUO1MsuplqAroW1JndT9FOgnqYWR042i9K857/RrON0Cho5ahQ027zZUN9NhFB4A2Fq2zpecdrpUHa3RxP4XauwarX+OGjHtn38DdUVEFhg+TOds8TjBwCcJwdrYA1iSX3x6qMzHCfTpZTwpSXWlC5WNoGZIINK+OLtS2CXgoNQ5B288MJXua4MXCzPgTc0OiFU2fMEHSfAGH1mTVBNVWdhsbdF3roELc
-	W0ydeV0uHKNCwPUdw4TEowPInNob4AA3DenJlQ2bC4F194ayX38Pw2svnH1agwXzI4TisDOrxh2KnUiQXHCzMXxM9zhw==
-ARC-Seal: i=1; a=rsa-sha256; cv=none;
-	d=dynu.com; s=mail;
-	b=Idf2iAZUYatJZpCEPMO2CtS0yFo9zOWewXUzQ+Pfu5Jno+5/uG8TxrGkUlzEXWfOaPImIMrBDzue1lBBwec5vzvjCm421Sj5rKrRvX99LNZKwYehG6GTC3e1XbwdUDcPeZNvqVCacD5X2pyAgxmRsQ+wLet2ORza69DkcHXbPO8fEMz9Eq1d61D9ht2t0bhzsHd3zBcRruScB66sLYUkiY0imDqZw8W1ZZccfHhtesaA/3u0Rh/nfmwFu8
-	r4cVlTsCjt0suVMcC2PZwcbRKbpcpeoP/cNVqg8U1Je7J5sPv5xDRz2RPNORN4o8xoizaDfbhj4uBe6G+Ca70/3k9Xkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=dynu.com; s=mail;
-	h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
-	bh=7qjWhmz+NoIBFtFzSbLLObUHaQmVgqZWUmem4We1Rrc=;
-	b=xrPesXUZ+ykbRfAwPOyvay2GSk5SwmnO2ElFr7iBW5FAs76LRP3qEwSWnUzqkp6P8H/5fYDoi3IR7rYO506S88zFyHvX23GFLvqlPj6sXRrX8i73SyVKsSHRVX1PEkssdCd2acXPNXc43g3SOx27o1AtCX6ayt5iFdbN1GIsGB2uAg21ORI2h4tK9wGNsf12w1X3xaeA1L8GIXKmhVChCdCeeW85bCQ4N3hJkc/lpsb0tY5ibg/ZdO78k0
-	er7AKA0FT4jD2KvgUxy/plJheZ0FIZxyfSHKidnrVSY8mK+LKXdH6Xgy4MHE7eYWJFAzGr0UmD2CCW8kp1Q2evJ0sfcQ==
-ARC-Authentication-Results: i=1; mx.dynu.com;
-	dkim=none;
-	dmarc=fail
-Received: from GRAPHRT (188-24-193-1.rdsnet.ro [188.24.193.1])
-	by mx1.wiredblade.com with ESMTPSA
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256)
-	; Thu, 24 Dec 2026 22:31:18 +0000
-Date: Fri, 25 Dec 2026 00:31:14 +0200
-From: Marius Dinu <marius@psihoexpert.ro>
-To: Heiko =?iso-8859-1?Q?St=FCbner?= <heiko@sntech.de>
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
-	Shawn Lin <shawn.lin@rock-chips.com>,
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
-	Coia Prant <coiaprant@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
- PM_GENERIC_DOMAINS
-Message-ID: <ay2dMrHm04OVbaD8@GRAPHRT>
-References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
- <5ljOGcDtQRqnzBeiimrIVQ@sntech.de>
+	id 1xgsH1-0000000FlnV-2s6S
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 24 Dec 2026 23:31:03 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 27DD442222;
+	Thu, 24 Dec 2026 23:31:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6630E1F000DA;
+	Thu, 24 Dec 2026 23:31:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798155063;
+	bh=ZbFc2/0q/kWSynYNDLu3W6SFZ5lxUi0ya4gjj/BKvPA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HIYmP/ME8K/M4+5d/1LBMOtiC1uLu8dQ4noa/CbRQgHXmlN0pH7Fz8i0hsU0gDC99
+	 CStBXtja34ig+YINYk/SaNCKw6EMN1yhQD8YiMPS5S9Q4cFKOlLsDH97ULyACBQQzE
+	 dfxH0Pnpw+Y7CqMrI9m5JbycYT+RWxtYvVsNwvYwVFmPSS4G2vphpX9ogOZJNV828c
+	 ukkRUE6oBTXMoLT4mHccuH7BmbjTw/CuCQdfYSPw9Cl1BiVd0A9upqZISrdUPdDpS3
+	 SonXBPuQXYara1QLqaC34BCvsAmws6/4Wif+Ho5Iq5SQ8aL2TmNEw6bSH8boRXHfD4
+	 rUUbzO42j7vQw==
+Date: Fri, 25 Dec 2026 00:30:59 +0100
+From: Andi Shyti <andi.shyti@kernel.org>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Michal Simek <michal.simek@amd.com>, 
+	Manikanta Guntupalli <manikanta.guntupalli@amd.com>, linux-arm-kernel@lists.infradead.org, linux-i2c@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i2c: cadence: fix clk disable/unprepare underflow
+ warning on remove
+Message-ID: <ay2qDhZIHgz_f3Pk@zenone.zhora.eu>
+References: <20260918164500.2726242-1-congnt264@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <5ljOGcDtQRqnzBeiimrIVQ@sntech.de>
-Authentication-Results: mx.dynu.com;
-	dkim=none;
-	dmarc=fail
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_143131_674718_F4D78479 
-X-CRM114-Status: GOOD (  29.56  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20260918164500.2726242-1-congnt264@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,95 +77,77 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 2026-12-24 15.38.19 ++0100, Heiko Stübner wrote:
-> Am Donnerstag, 24. Dezember 2026, 12:27:37 Mitteleuropäische Normalzeit schrieb Shawn Lin:
-> > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
-> > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
-> > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
-> > PM_GENERIC_DOMAINS_OF.
-> > 
-> > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
-> > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
-> > PSCI. All devices with power-domains then fail to attach to a domain and
-> > fail probe when CONFIG_MODULES=n:
-> > 
-> >   rockchip-rga ff920000.rga: ignoring dependency for device,
-> >   assuming no driver
-> >   ...
-> >   panfrost ffa30000.gpu: ignoring dependency for device,
-> >   assuming no driver
-> > 
-> > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
-> > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returning
-> > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
-> > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
-> > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requires.
-> > 
-> > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds the
-> > glue driver, but it no longer forces genpd on. If the XPCS device is never
-> > instantiated the driver simply never probes; if it is probed without genpd,
-> > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
-> > 
-> > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
-> > Reported-by: Marius Dinu <marius@psihoexpert.ro>
-> > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
-> > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
-> > 
-> > ---
-> > 
-> > Changes in v2:
-> > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instead of
-> >   adding a Kconfig dependency, a conditional select and an xpcs_rk_create()
-> >   stub.
-> > 
-> >  drivers/net/pcs/Kconfig | 1 -
-> >  1 file changed, 1 deletion(-)
-> > 
-> > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
-> > index 108d47257bee..19ae5af2335a 100644
-> > --- a/drivers/net/pcs/Kconfig
-> > +++ b/drivers/net/pcs/Kconfig
-> > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
-> >  	tristate "Rockchip XPCS controller support"
-> >  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
-> >  	select GENERIC_PHY
-> > -	select PM_GENERIC_DOMAINS if PM
-> >  	help
-> >  	  Support for XPCS controller on Rockchip RK356x SoC.
-> 
-> hmm, I'd disagree with the solution I guess.
-> 
-> RK3288 also has power-domains, which I guess are currently broken due
-> to the HAVE_ARM_SMCCC_DISCOVERY thing there?
-> (same for rk3188, rk3066, etc)
-> 
-> Disabling PM_GENERIC_DOMAINS is just hacking around the actual issue
-> that the arm32 power-domains are currently broken I guess?
-> 
-> 
-> arm_smccc_1_1_get_conduit() has stubs for when 
-> CONFIG_HAVE_ARM_SMCCC_DISCOVERY is not enabled.
-> So I guess the nicer option would be to just set 
-> drivers/pmdomain/rockchip/Kconfig to
-> 
->     depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64
-> 
-> I guess, as the ARM32 SoCs do not care about the SIP call to
-> trusted-firmware at all.
-> 
-> 
-> Heiko
-> 
+Hi Cong,
 
-The rockchip power domains driver does support RK3288, but it's not visible
-in menuconfig because of HAVE_ARM_SMCCC_DISCOVERY dependency. I removed that,
-built the kernel with the driver, and everything works, net and video. No
-errors at all.
-My system doesn't have SMCCC/PSCI/TEE-OS/BL31.
+On Fri, Sep 18, 2026 at 11:45:00PM +0700, Cong Nguyen wrote:
+> cdns_i2c_probe() enables id->clk via devm_clk_get_enabled(), which
+> auto-disables/unprepares it on unbind. Runtime PM autosuspend
+> separately enables/disables the same clock as the device idles and
+> wakes. remove() never forces the device back active first -- if it's
+> runtime-suspended at removal (routine after any idle period, not a
+> rare race), the devm cleanup then disables an already-disabled clock,
+> hitting the "already disabled"/"already unprepared" WARN().
+> 
+> i2c-imx.c has the identical shape and already gets this right:
+> pm_runtime_get_sync() first, balanced with pm_runtime_put_noidle()
+> before the final disable. Apply the same fix here.
 
-However, "depends on HAVE_ARM_SMCCC_DISCOVERY if ARM64" does not make it
-visible. I had to comment it out entirely to see the driver.
+I reworded the commit log a bit as the driver core already
+resumes the device before removal. The issue can still occur,
+for example, when the autosuspend delay is zero.
 
-Marius
+> Fixes: 3d36dd1161ca ("i2c: cadence: Simplify using devm_clk_get_enabled()")
 
+I think this commit is a proper fix reference:
+
+Fixes: db3fad841d9b ("i2c: cadence: Fix power management order of operations")
+
+> Assisted-by: LLM
+
+This tag is not required anymore.
+
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
+>  drivers/i2c/busses/i2c-cadence.c | 11 +++++++++--
+>  1 file changed, 9 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-cadence.c b/drivers/i2c/busses/i2c-cadence.c
+> index da8770182a18..d0919593456b 100644
+> --- a/drivers/i2c/busses/i2c-cadence.c
+> +++ b/drivers/i2c/busses/i2c-cadence.c
+> @@ -1625,14 +1625,21 @@ static int cdns_i2c_probe(struct platform_device *pdev)
+>  static void cdns_i2c_remove(struct platform_device *pdev)
+>  {
+>  	struct cdns_i2c *id = platform_get_drvdata(pdev);
+> +	int ret;
+> +
+> +	ret = pm_runtime_get_sync(&pdev->dev);
+> +	if (ret < 0)
+> +		dev_err(&pdev->dev, "Failed to resume device (%pe)\n", ERR_PTR(ret));
+>  
+> -	pm_runtime_disable(&pdev->dev);
+> -	pm_runtime_set_suspended(&pdev->dev);
+>  	pm_runtime_dont_use_autosuspend(&pdev->dev);
+>  
+>  	i2c_del_adapter(&id->adap);
+>  	clk_notifier_unregister(id->clk, &id->clk_rate_change_nb);
+>  	reset_control_assert(id->reset);
+> +
+> +	pm_runtime_put_noidle(&pdev->dev);
+> +	pm_runtime_disable(&pdev->dev);
+
+The two above need to be swapped.
+
+I applied in i2c/i2c your patch with the changes I suggested.
+
+Thanks,
+Andi
+
+> +	pm_runtime_set_suspended(&pdev->dev);
+>  }
+>  
+>  /**
+> -- 
+> 2.25.1
+> 
 
