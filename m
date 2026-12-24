@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF724606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 11:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02485606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 11:03:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HjVY+HjI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzQXjjqq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gR8Nkcz3;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AH6aALL8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,50 +14,56 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/pwHFAXRcMVh6VwoARl6EWu77aw2ncjrUswBx+VXF4g=; b=HjVY+HjIL7DHpTht7Y2d0L5xIL
-	p328ifJpn0Gw5gYXPdc4aFDk+2tcvvOstR4DMuOYC9n1JVMEE6L7yReWigauHLvlTXn1uSn4q4Siz
-	CtY11RnJ/bI8W3r7315YO1ea7rjZwkjsZ3iCFyM1mZPy6ozTV8e9lrfAgsESRDte0HB5gy4VK/pLc
-	8erO5lLWkpAlsQ0VIHfIeurvqVJZdG6hRotsnVSSRILHBHO/I7kySV9AwqxxutFr2PfYe17q/qfje
-	39hI57878nuQ8RIZYIhPq4WbmryB9iUSZNAMGIbCQaT9KSXjAbzNpY3eE6zoQs73/bjbjOeaOsbqz
-	whmqTn/w==;
+	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=; b=gR8Nkcz3MorLwOd07f2T+fnB8H
+	rjWCL+RzAcID8a/FYczvo4KsZtpSzjpVfSgh9TkZyrBnmELn1LRcO7xISDOB/l6tYqHh/2N7K1+aY
+	a1YhNhPaqCIVlTmWcplNpRHOg8cgjnk+J09Qv/03DX65vjhBRWKZ4xVvkMld5bz1vP/3KQyWGGMyZ
+	RqPHWxOQv+kOFUt8b/j4PFHlLcMOgp+++7ko9qZVvqTf0BFifq9rTb+SvHfcNPmc07U9RFZA5veKb
+	M3dmKN2slOqiz9vPNZvPFs09w4hX396iWsg6UufVWb0RSkN74LUdO/tO2E9zVWi6SrJOnEGbBWO3k
+	QDTezfpg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggZg-0000000EwmR-1zYX;
-	Thu, 24 Dec 2026 11:01:32 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xggb0-0000000Ex6g-0CBp;
+	Thu, 24 Dec 2026 11:02:54 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggZd-0000000EwkK-3eSM;
-	Thu, 24 Dec 2026 11:01:29 +0000
+	id 1xggay-0000000Ex6W-0sTq
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 24 Dec 2026 11:02:52 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B4A1543252;
-	Thu, 24 Dec 2026 11:01:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56391F000DB;
-	Thu, 24 Dec 2026 11:01:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7D4D4612B1;
+	Thu, 24 Dec 2026 11:02:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F0971F000DA;
+	Thu, 24 Dec 2026 11:02:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798110086;
-	bh=/pwHFAXRcMVh6VwoARl6EWu77aw2ncjrUswBx+VXF4g=;
+	s=k20260515; t=1798110171;
+	bh=ZV9yRXuFJfarDPtS2fwYiyqYP47fb2dRaaKkBGndatY=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SzQXjjqqb1voVUCefr/vioZO3Y8/1mTuW2Gij+Nq2aNcVU4Y8KWr8YWBKF5cWZGNo
-	 huQPFY6+kH3mH2jNsytocwZd5eArF5kTZ2sG7IW2KJ69J3l+RIWMJTWoaoWAvK7Uri
-	 Xt7hj+gViWVr+bOSSrMjgyPFeeT4bicyiUhveT0ahCF05gzmUvxjV9goKLTLwnq6GU
-	 e2O5q7V/o8cskPlMK8TeuaSYU/d1Ro07gXcULXNeTzDU4p1gzTPWWy7+YF0mdoSTbI
-	 y02Nq34AXppRRMF2bL7RnbW/fbbVqbzUY5emldYCMpPRp1DcA+lpK6GFWJBrAL0Hf9
-	 olgJCrXD46yZA==
-Date: Thu, 24 Dec 2026 12:01:23 +0100
+	b=AH6aALL83c4BfLYtC+f3DxUZ7rPilF+HODYU7ZV2zT03PFEOFPYvBqPrIH32AI0jY
+	 Sipi7K12Nx2whp1WN4DjbujIijiDpzyfVZXaSknx9xzznyjcfJlVcVnZ7LBJbwY4Wh
+	 C7bD+eADXcomefp0Hf/rYuFbG3suExILKj3pjszhOTUMV9agXRllIgnTaQHXcDC6tq
+	 Rg0wO1dLZAkkAFLH9QRBwYqkY+0lZNLBwQI9msDfaKmXlq53RCoPcHM0CulUeLhfxe
+	 HuIIHujwJPp33exOhZMlKmpYqBJZylfLhAFLG/mhyN10TkyYMteS4Nzre3Z5CJ+3Vq
+	 twPaw46zcP/KA==
+Date: Thu, 24 Dec 2026 12:02:48 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ruiqi Liu <Pnut@vip.qq.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org
-Subject: Re: [PATCH 1/2] dt-bindings: soc: rockchip: grf: add RK3588 PMU0 GRF
- and UMS
-Message-ID: <20261224-sly-chowchow-of-glamour-3bc344@quoll>
-References: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
+To: Francesco Dolcini <francesco@dolcini.it>
+Cc: linux-kernel@vger.kernel.org, Fabio Estevam <festevam@gmail.com>, 
+	linux-bsp@toradex.com, imx@lists.linux.dev, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-kernel@lists.infradead.org, Rob Herring <robh@kernel.org>, devicetree@vger.kernel.org, 
+	Francesco Dolcini <francesco.dolcini@toradex.com>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Frank Li <Frank.Li@nxp.com>, linux-gpio@vger.kernel.org, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Linus Walleij <linusw@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v1 1/3] dt-bindings: pinctrl: imx8qxp: add ENET and
+ GPIORHB COMP_CTL pad macros
+Message-ID: <20261224-spectral-wakeful-guan-fcaa1f@quoll>
+References: <20261223104142.130916-1-francesco@dolcini.it>
+ <20261223104142.130916-2-francesco@dolcini.it>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com>
+In-Reply-To: <20261223104142.130916-2-francesco@dolcini.it>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,43 +82,26 @@ X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 24, 2026 at 01:27:58AM +0800, Ruiqi Liu wrote:
-> Add the "rockchip,rk3588-pmu0-grf" compatible for the RK3588 PMU0
-> General Register File syscon, which hosts the persistent boot-mode
-> scratch register (PMU0_GRF_OS_REG0 at offset 0x80) used across warm
-> reboots by the BootROM and U-Boot.
-> 
-> Also add BOOT_UMS (REBOOT_FLAG + 12, 0x5242c30c) to
-> include/dt-bindings/soc/rockchip,boot-mode.h and allow "mode-ums" in
-> grf.yaml's reboot-mode patternProperties.  Upstream U-Boot already
-> defines BOOT_UMS with the same value in
-> arch/arm/include/asm/arch-rockchip/boot_mode.h and handles it in
-> arch/arm/mach-rockchip/boot_mode.c to enter USB Mass Storage recovery
-> mode on "reboot ums".
-> 
-> Testing:
-> - Verified with "make ARCH=arm64 DT_SCHEMA_FILES=soc/rockchip/grf.yaml
->   dt_binding_check" (0 errors, 0 warnings).
-> - Verified with "make ARCH=arm64 W=1 CHECK_DTBS=y" and explicit
->   "dt-validate -m" on rk3588-coolpi-cm5-genbook.dtb and
->   rk3588-coolpi-cm5-evb.dtb together with patch 2/2 (0 new warnings).
-> 
-> Tool-assisted development disclosure (per
-> Documentation/process/generated-content.rst):
-> - Research, binding/header drafting, and static schema validation:
->   Antigravity CLI.
-> - Independent cross-vendor audit: completed via OpenAI Codex
->   (gpt-6.3-astra, medium; static & privacy review PASS, 2026-12-23).
-> 
-> Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
-> ---
->  Documentation/devicetree/bindings/soc/rockchip/grf.yaml | 4 +++-
->  include/dt-bindings/soc/rockchip,boot-mode.h            | 2 ++
->  2 files changed, 5 insertions(+), 1 deletion(-)
 
-And this is 1/2, so where is the rest?
+On Wed, 23 Dec 2026 11:41:37 +0100, Francesco Dolcini wrote:
+> From: Francesco Dolcini <francesco.dolcini@toradex.com>
+> 
+> Add _PAD macros for the ENETB0, ENETB1 and GPIORHB compensation control
+> pads, as pads-imx8qm.h does for its ENET ones, so that a devicetree can
+> configure them by name in fsl,pins.
+> 
+> Signed-off-by: Francesco Dolcini <francesco.dolcini@toradex.com>
+> ---
+>  include/dt-bindings/pinctrl/pads-imx8qxp.h | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
 
