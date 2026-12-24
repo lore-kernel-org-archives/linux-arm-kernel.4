@@ -2,110 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AF48606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 20:32:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77D64606A326
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 21:02:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EpoxAkp2;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QyCJC33I
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IRQ9yjkJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O/5xGmN0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=; b=EpoxAkp2ZnsqLQ
-	0DjPmKK7beUsZt/LPf3p5JiVDtPg/wHZ3pkGcrwdM2pwYfPy31z+9w1JmgSpUb5G9mAhP1YVj3tiX
-	RwqdZoPxf7xiwo3rIACjEv6UDQDaPYczb+sdjbWMY2f3SYUbmz909RrM6p/Z/E3WJu+2ocYcfDomU
-	wxAstbVDUVpQCmS43N06FQP3rpaR0xb+NUMhb8RwTFSxo2qEfrszWYT7vUpt2ajkdLR0LzgDcTdS3
-	E4y0JrheaKj4IR9yk5IFVQpdiwfHI4sDuRx4D7mqsa6lvMiGCE1kxXvz/s3LOTFARHa8ZG1kSH5ds
-	wnXt4yeupwMEMa+6MN9g==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=; b=IRQ9yjkJ6UPz5yMfYh5kFtZT4X
+	MtEm0oK3YYzrNSn5yUfT8yAp51Wv2ol1zAgsAuvXMQsz9ClhCssFDviggDOJ7xN32BsdDR/q5lcMV
+	61j3ICkm+QvrVc/Jqos/g45uDGCKwFyJv2PKqih7AD0fNEwYYIOSwWMcxkI4x7JX2F5jgr8cLhmii
+	pY+qle1MYhNQ220HjSJgfY3VOW+nwNRI44hyL9mDu82weNmiKbGB58x/oY4YCF0WaTMAciaTaRo0d
+	tkUKxCnOuSHH/emTgfZV5cCLpSkwS3FF9qCU6ET4DhUnfczD7fsGvXIDLyINu81d/EDdo0xWvJUK6
+	ao7BbsHA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgpTm-0000000FhFR-44vU;
-	Thu, 24 Dec 2026 20:32:02 +0000
-Received: from mail-pj1-x1030.google.com ([2607:f8b0:4864:20::1030])
+	id 1xgpx6-0000000FiAX-0wUs;
+	Thu, 24 Dec 2026 21:02:20 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgpTg-0000000FhD8-0qrc
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 20:31:57 +0000
-Received: by mail-pj1-x1030.google.com with SMTP id 98e67ed59e1d1-3bb73409ab1so2053268a91.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 12:31:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798144315; x=1798749115; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
-        b=QyCJC33I9wCKJhYJwr5u5UmtY39ygN0GOzNMFU40iTtUYiSpjLr/PTeNWAA0lbMInu
-         vKGp9WyWs95fb1Cz9oDc8lulC2hI7lpXfpqd1fQC79VNNyNY66gY1jyV+zXIAgq6f6yl
-         8XB1EcFmCTRlxI0gBd/AI1bRaNhk2U7DHI895ucM1vhRLJTYCGVoQrMGY0SPlLTJP4H+
-         MeGscHIZ3mYqxR2XKdYFenaxFjo66+Jiu9tS2olOPkAJBTjWprGY7fPHMVN1Kj5eDvlj
-         aeYrNZNxpIwFVi82pwclR3i5YXMRT4+69g+k9m86eP+ZR7zBHKITY9JhV3xNilbxDVH2
-         mlkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798144315; x=1798749115;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NjZFLDrEyQR6bhePtETK2xkZM+GS4kGtZnybPp9fkwo=;
-        b=Lu4/Awe9QS0XWm/XQ+WiGeN9LSy97IhmeOn+UtVl8XmCPjWgJr7s/MOtjCDLZEnCXF
-         1UrUDq45uaU6IJjpiHfJAGiyQZ5ufv+UwPNYLPIT4oMU3ZDuL/32IKgaZJQ0F7TPvFVo
-         BJqX5vEDW0IL9kQGmXahh+CObC0323dmZTFQkD3Hi54LGc8g99edHATcJXehn43EtBSL
-         D1p8OkPIvuuRJF7oH+hmFI+/EMYKB1Sr6o954ImjZ0qrt5qGo5UPQZ3NEsOZQbiK8SYs
-         qB5Lixz7VPPxWuGFtbrjmo1uNO7XoutRM3QrlCnMV6dy22xJ87qSMrVLVrST0BM5rOkx
-         Qiag==
-X-Forwarded-Encrypted: i=1; AL+hErFUhSzJQHG0eHTO8rZS87o14qqO7SxJdk4nZCcU9h3aeMdKTuF+nb7wecjvFr4vME3fHXRa1ELKJK8AvmVfXbGk@lists.infradead.org
-X-Gm-Message-State: AB4q+uF/uh3AB0pyA/MVzAhjtz48VLsiXGuJaKWlqhoad3cArhbZMTe8
-	5Jj7Okn87mgt8mbaQMnhE84P0WtMiCLv45vxOtZTfV62CnYG5Pp1YwMq
-X-Gm-Gg: AZFdTZf559jv/JlkOqmHXAWu3U7uY0J1Wz0zLN3F+h7230YmHg1QWumIxaYkFTy7qcP
-	6QiGXtraYcCvCGlhTWMcaNU+ZR8ugVza7h3GTPpZCdtGAR4vKpEojjn5rhLfJieYm+kyL4JnOYo
-	8O5LMfTF8Vty2h0VyU+yBf7FPAZJW0EBtYxUF6nfNVuvgj6LumzQe9YV7X+V9dHOcjHI+YrsNKu
-	uHL2dmklIiPcr1LnCJsViie3+p7AONwGVzwPpExNTFcqJWqnM+UtpOTkTAgF8WyG5dnoNsbJQAX
-	AUEN7YkV2jvWoRDsoH2L4Q4+bpLwuSAK/raaLPu/ff7Skcjy2CwcpDqAEvO4repooBvIm0GIprL
-	LLnFbKnT1/f7/9JQ1Z8d5OPbGBZYGY6dRbbrLGhfVm5qPkMCCQvuy+GUXUv1+O/zAyYQUbXiWMC
-	5WYTpeAITi2ZU/6uPYi39rVz2wz/e16qTKymb3mUaHLJzuuWlv4BXz1SDQR/dz/0tzaRZo/c55N
-	Ix9Wa9a6AgcnbN4Z7MUXVTUtrcSz+QBdrL0laEc4GJCCxsYMGOJtI+jWJmQcaj+v9QLGzArdIDn
-	YLfMYoxGPLf2sHc161fqmWBXJoI1ydjP7NLI4gFRkVsC+qkl3bXQeGQfjItzzX227hDyrP4PgHD
-	3+M3jWIv4lfRoY5RZIsN56c70f8In5RYqaU/fgT7r
-X-Received: by 2002:a17:90a:d00d:b0:3bb:96bb:d149 with SMTP id 98e67ed59e1d1-3bbbb7c653dmr8797196a91.37.1798144315312;
-        Thu, 24 Dec 2026 12:31:55 -0800 (PST)
-Received: from localhost (32.16.125.34.bc.googleusercontent.com. [34.125.16.32])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bbd376a0c2sm13457009a91.13.2026.12.24.12.31.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 12:31:54 -0800 (PST)
-From: Chia-I Wu <olvaffe@gmail.com>
-Date: Thu, 24 Dec 2026 12:31:43 -0800
-Subject: [PATCH 3/3] remoteproc: qcom_q6v5_pas: decouple has_iommu and
- use_tzmem
+	id 1xgpx5-0000000FiAO-0Qwy;
+	Thu, 24 Dec 2026 21:02:19 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2F8536017D;
+	Thu, 24 Dec 2026 21:02:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798146137;
+	b=ILQEhivpSaWQ2ZA2l4bl/VRWqATksueRQT7L53sC0ko11Xn/k5+OXVlTumZyB4rRTjgB
+	 R74Sh71ZNIg6G88Gikfarh0IzxSzbabQg4g3ecBV3F/Up4c4vz51fXm4R9faiPccHyaOQ
+	 D3d2gwHrtPSp3bhN3IRfz5iI7RqRAS2fmyeB3HM10El0Zdqjt/vuI4c+KYZRpjTsJyx2z
+	 LplUf828afSb37LTiPXZbP7I02DQyqWfnvg+bCA7KWA5VdmfpFJP6uno/Ji/Js6M+CQZB
+	 w1ySoTT2KQ4Piy3UBmxAgjacKJtD4yZyXNCCBZDeUSfSodqNrjgNk00b/JBCoX8xOWA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798146137;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
+	b=OOsz0GAFklme10XgboGFnn7SuoXaNixPDTcp4SGmnA9Qs43Vf1AEBEsYoa1T6OH9VuW/
+	 b5R412Pnw8aNnBJjna/yspblEsQUfOnXYDF4kYbxETK2bnWL/BtufN7TkUCgLHvEw/qtE
+	 Qt3Q8/ug5G2sY5dwyIVlmsCAnu5ZvPUtMbd53o2+OXITZar/llUOMsB67VufkpbqJN4qw
+	 x/s2mN1jh0KRl/Mcszc7X9Fa4OAxM5oXN/AVh/d8UxHVDhfTtmuskT25UbV/CUwvthDnE
+	 zW/DUlzpQLzq6hkV0mULJ9k2kh9xcpe5uj771ZEmKuwqpfbI2cNdSvZFYjsEIhCFSrA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 26AC71F000D9;
+	Thu, 24 Dec 2026 21:02:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798146137;
+	bh=FfFGU0loUz8YWq7tgaZPU39GV33buKZlDMfkBnyYHM0=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=O/5xGmN0w1yiPp8VavLdjDLQR1m+e8YnbHjw+3qgv1v/jcyESILmA1DtUsazoSNYl
+	 aD0M7EVrdF7Iw/ihCAMC9F+ag34JUKtH+v9dNbIoyYiicYxQHgYyF+EOg3UOJEsweI
+	 7Tcf5R0eD7s0QN4+Vpgcy5V7ClAWZw0Wfrs+GHviK3Rj+ADVeLPLNLCvHhq/SVoTqH
+	 WAyjtaBYL/Dxdj/4yK4PS+HL8izrxKjXXFzlearp2qFc6MghqZCoNObbx9hAFhxrJq
+	 7YFtjyDT//VqWj6Vaabhh588EenAlznPVSynFjYQ7QgBgAkf/zAprjnf1pVUzfiBPV
+	 Egxt+NQWERf/w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 70A7D576AE;
+	Thu, 24 Dec 2026 21:02:16 +0000 (UTC)
+From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
+Date: Fri, 25 Dec 2026 05:02:15 +0800
+Subject: [PATCH] regulator: of: Use node parameter in of_get_regulator()
+ fallback
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-mica-adsp-v1-3-798e8b7f7390@gmail.com>
-References: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
-In-Reply-To: <20261224-mica-adsp-v1-0-798e8b7f7390@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Will Deacon <will@kernel.org>, 
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-arm-msm@vger.kernel.org, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-remoteproc@vger.kernel.org, 
- Chia-I Wu <olvaffe@gmail.com>
+Message-Id: <20261225-b4-regulator-of-get-node-v1-1-60bbd92f572d@vip.qq.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMQQ7CMAwEv1L5jKXUKT3wFcQhSd02CBJkpwip6
+ t9J4DirndlBWSIrXLodhN9RY04V+lMHYXVpYYxTZSBDY090Rj+g8LI9XMmCecaFC6Y8MY5k2Zr
+ BULAOqv4SnuPnl77e/qybv3Mordce3imjF5fC2qan08ICx/EFMNO3d5UAAAA=
+X-Change-ID: 20261225-b4-regulator-of-get-node-623e30402c3a
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
+Cc: Chen-Yu Tsai <wenst@chromium.org>, 
+ Sebastian Reichel <sebastian.reichel@collabora.com>, 
+ Heiko Stuebner <heiko@sntech.de>, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ stable@vger.kernel.org, Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1888; i=olvaffe@gmail.com;
- h=from:subject:message-id; bh=Z3Ai9yLDhJmIcfoqp8cN516QdzJUUxSDLX3Glpz9gLA=;
- b=owGbwMvMwCV2uuv6dHcvAWnG02pJDNm6jabRDVWKWXxP0iL2VFjPTpnhMcEoU/9OiKhgZsqpr
- 6lmM706SlkYxLgYZMUUWXYqff4amFF4+Y5w4zqYOaxMIEMYuDgFYCKxXxkZNiask9JKzNt/+cq3
- PYI/ZE3/cKp88VUQ3T3Dc3/My29OkowMtzm+MYvu8Nd6k7vYd6604Zx2EZZLx7WMDBNFeM3r2hW
- 5AA==
-X-Developer-Key: i=olvaffe@gmail.com; a=openpgp;
- fpr=8C8F791802BBB330399230F27CB6CD58BE1B6831
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_123156_255722_8E7166E4 
-X-CRM114-Status: GOOD (  12.95  )
-X-Spam-Score: -2.1 (--)
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146135; l=5206;
+ i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
+ bh=K8jjLAH954LGJfBJVJu3FRHwPzz3cGB9jN0rKicVkqM=;
+ b=pc5xC7BNJ8ZklBdDeorKmFo9k64OyxQNTQlj/G7RBn3n2kTG+iRrPEqHXfnnHwKELutChEJQc
+ t/Xmw/Twn6LDlkgC/uJlla86ZOkQ4CVE4i9zF+D8wTQP3FWBsvkLwlO
+X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
+ pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
+X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
+ auth_id=1990
+X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,70 +111,127 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: Pnut@vip.qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-rproc->has_iommu forces IOMMU_DOMAIN_UNMANAGED. When there is iommu but
-the domain type is IOMMU_DOMAIN_IDENTITY, we want to keep use_tzmem but
-clear rproc->has_iommu.
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Assisted-by: LLM
-Signed-off-by: Chia-I Wu <olvaffe@gmail.com>
+Commit 5441b6975adc ("regulator: Add of_regulator_get_optional() for
+pure DT regulator lookup") added a separate device_node parameter to
+of_get_regulator() and updated the initial dev_dbg() and
+of_parse_phandle() calls to use @node instead of dev->of_node, but
+missed the fallback of_get_child_regulator() call and the failure
+dev_dbg() message.
+
+When callers such as devm_of_regulator_get() or
+of_regulator_get_optional() pass a child device_node that does not have
+the requested "<supply>-supply" property, of_get_child_regulator()
+walks all children of dev->of_node instead of @node and silently
+returns the first sibling's supply. For example, on RK3588
+rockchip-pm-domain, power-domain@13 (pd_vcodec) omits domain-supply
+and instead of falling back to the dummy regulator, silently binds to
+a sibling domain's supply (vdd_gpu_s0 on power-domain@12, or
+vdd_npu_s0 on power-domain@8 when enabled), causing VPU decode to
+toggle the GPU or NPU buck regulator.
+
+Passing dev == NULL, which is permitted since @dev is only used for
+dev_printk() messages, also triggers a NULL pointer dereference on
+dev->of_node if the direct property lookup misses.
+
+Use @node in both of_get_child_regulator() and the failure dev_dbg()
+message.
+
+Fixes: 5441b6975adc ("regulator: Add of_regulator_get_optional() for pure DT regulator lookup")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- drivers/remoteproc/qcom_q6v5_pas.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge + this patch, with
+of_regulator.dyndbg=+p):
+- Static / compile:
+  * make ARCH=arm64 W=1 drivers/regulator/of_regulator.o: 0 warnings.
+  * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
+- RED (unpatched 7.3.10-edge, stock DTB):
+  * vdd_gpu_s0 open_count=3 (mali + pd_gpu + hijacking pd_vcodec);
+    regulator-dummy has no power-controller-domain consumer.
+  * H.264/H.265/VP9 hardware decode (rkvdec0 -> pd_vcodec) increments
+    vdd_gpu_s0 num_users 1 -> 2 -> 1.
+- RED (unpatched 7.3.10-edge, DTB with &pd_npu domain-supply and
+  vdd_npu_s0 minus regulator-always-on, rocket unloaded so vdd_npu_s0
+  is disabled/users=0):
+  * pd_vcodec migrates to vdd_npu_s0 (open_count=2 with rocket
+    unloaded, 3 with rocket loaded); every H.264/H.265/VP9 decode
+    toggles vdd_npu_s0 disabled(0) -> enabled(1) -> disabled(0).
+- GREEN (patched 7.3.10-edge-regfix, stock DTB):
+  * dmesg captures:
+      rockchip-pm-domain fd8d8000.power-management:power-controller:
+        Looking up domain-supply property in node
+        /power-management@fd8d8000/power-controller/power-domain@13
+        failed
+      rockchip-pm-domain fd8d8000.power-management:power-controller:
+        supply domain not found, using dummy regulator
+  * vdd_gpu_s0 open_count drops 3 -> 2; regulator-dummy gains
+    power-controller-domain (open_count 7 -> 8).
+  * 6-codec VPU hardware decode (H.264/H.265/VP9/AV1/VP8/MPEG-2,
+    60/60 bit-exact frames each, 0 dmesg errors): vdd_gpu_s0 stays
+    enabled(675000uV,users=1) strictly throughout while regulator-dummy
+    transitions 8 -> 9 -> 8 on H.264/H.265/VP9.
+- GREEN (patched 7.3.10-edge-regfix, rebuilt DTB with &pd_npu enabled
+  and vdd_npu_s0 minus regulator-always-on):
+  * vdd_npu_s0 open_count drops 3 -> 2 (with rocket loaded) and 2 -> 1
+    (with rocket unloaded, state=disabled, num_users=0).
+  * Rocket 3-core runtime PM, 200-1000 MHz / 700-850 mV DVFS, DRM BO
+    IOCTLs, and Mesa Teflon delegate load all pass.
+  * With rocket unloaded (vdd_npu_s0=disabled, users=0), all 6 VPU
+    decoders decode 60/60 bit-exact frames with 0 dmesg errors while
+    vdd_npu_s0 remains disabled(700000uV,users=0) and vdd_gpu_s0
+    remains enabled(675000uV,users=1) before, during, and after every
+    decode (regulator-dummy transitions 8 -> 9 -> 8 on H.264/H.265/VP9).
+  * modprobe rocket cleanly restores all 3 cores and /dev/accel/accel0.
 
-diff --git a/drivers/remoteproc/qcom_q6v5_pas.c b/drivers/remoteproc/qcom_q6v5_pas.c
-index ff2483529d739..eda35ee2ed6dd 100644
---- a/drivers/remoteproc/qcom_q6v5_pas.c
-+++ b/drivers/remoteproc/qcom_q6v5_pas.c
-@@ -914,6 +914,7 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	struct device_node *node;
- 	const char *fw_name, *dtb_fw_name = NULL;
- 	const struct rproc_ops *ops = &qcom_pas_ops;
-+	bool use_tzmem;
- 	int ret;
- 
- 	desc = of_device_get_match_data(&pdev->dev);
-@@ -948,6 +949,18 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 	}
- 
- 	rproc->has_iommu = of_property_present(pdev->dev.of_node, "iommus");
-+	use_tzmem = desc->needs_tzmem;
-+
-+	if (rproc->has_iommu) {
-+		const struct iommu_domain *domain =
-+			iommu_get_domain_for_dev(&pdev->dev);
-+
-+		if (domain && domain->type == IOMMU_DOMAIN_IDENTITY)
-+			rproc->has_iommu = false;
-+
-+		use_tzmem = true;
-+	}
-+
- 	rproc->auto_boot = desc->auto_boot;
- 	rproc_coredump_set_elf_info(rproc, ELFCLASS32, EM_NONE);
- 
-@@ -1022,9 +1035,9 @@ static int qcom_pas_probe(struct platform_device *pdev)
- 
- 	qcom_add_ssr_subdev(rproc, &pas->ssr_subdev, desc->ssr_name);
- 
--	pas->pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
-+	pas->pas_ctx->use_tzmem = use_tzmem;
- 	if (pas->dtb_pas_id)
--		pas->dtb_pas_ctx->use_tzmem = desc->needs_tzmem || rproc->has_iommu;
-+		pas->dtb_pas_ctx->use_tzmem = use_tzmem;
- 
- 	if (desc->early_boot)
- 		pas->rproc->state = RPROC_DETACHED;
+Tool-assisted development disclosure (per
+Documentation/process/generated-content.rst):
+- Root-cause discovery during RK3588 hardware testing, patch authoring,
+  and live hardware-in-the-loop verification: Antigravity CLI (Gemini
+  Neon).
+- Independent adversarial caller, code, and raw HIL log audit:
+  Antigravity CLI (Gemini Carbon, High).
+---
+ drivers/regulator/of_regulator.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
--- 
-2.98.0.rc2.307.g244b56dba8-goog
+diff --git a/drivers/regulator/of_regulator.c b/drivers/regulator/of_regulator.c
+index 81d4f8b64..f009c9bdd 100644
+--- a/drivers/regulator/of_regulator.c
++++ b/drivers/regulator/of_regulator.c
+@@ -625,11 +625,11 @@ static struct device_node *of_get_regulator(struct device *dev, struct device_no
+ 	if (regnode)
+ 		return regnode;
+ 
+-	regnode = of_get_child_regulator(dev->of_node, prop_name);
++	regnode = of_get_child_regulator(node, prop_name);
+ 	if (regnode)
+ 		return regnode;
+ 
+-	dev_dbg(dev, "Looking up %s property in node %pOF failed\n", prop_name, dev->of_node);
++	dev_dbg(dev, "Looking up %s property in node %pOF failed\n", prop_name, node);
+ 	return NULL;
+ }
+ 
+
+---
+base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
+change-id: 20261225-b4-regulator-of-get-node-623e30402c3a
+
+Best regards,
+--  
+Ruiqi Liu <Pnut@vip.qq.com>
+
 
 
