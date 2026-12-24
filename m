@@ -2,104 +2,94 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78A4606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 12:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B6C7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 12:31:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OMPd1w5Q;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BfNldhOw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MD9vig/o;
+	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=MTEsQgNG;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=QAUoLqBx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:References:
+	In-Reply-To:Content-Transfer-Encoding:Content-Type:Mime-Version:Date:Cc:To:
+	From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=; b=OMPd1w5Q3RVIsB
-	GSqa2w/Cyod7wnkjkSp44Z2DOp4+fKwFhhVR1D3lJfvz6Hz9j1Kp7Y+Qw27nPNkQIH3LX/ev9FtMp
-	CnkGJu/XuBQrL7E772DuyhqXDk5WTZuqZbSzwj++FzP0PlSM+OWFTbywTKg5FCHxWVyptjlMgvGPw
-	W3ruT8VTv7p0UrxNxpyIHE16C1MVzTcYVnqgd46HXmNyBw9rVSuI3ne5YxGQpT5SDp1/WhNUDU5uD
-	pkwLP7f+tyO4BR2CCysZTJNnEyDVmeAQ7TJZayKwq22AVaUv6B/TYovNzNp0iql3Nar+KAr0qWZIR
-	v5ebjsNwmp0a+bFjNYMQ==;
+	List-Owner; bh=dzrDXARYhCw8LaGyVXhL8NVycmoMXk2J5HUWnzLSP3Y=; b=MD9vig/oWIkO4A
+	avfModvbqbqJntSc3N3ZX1YPUiTNjtr45KSGm/b9XfR9siDPprNCMg7jl8tf50ui2O43UQufOeuvW
+	2eBn3hU4NjtmYj+ETSp3Z/VHIzxlIyhm8gg9Mpnbav+bmg6MExU24fJt7hMp6cB7Q92ykwwtXYczS
+	WDtwVjsHVG5VEu8HjhcN2AFfn4up/Kv+r6sxcYMUZrKhMH1MbVUfIjyadx4aYfzxTBiB1F2hcZJwa
+	SrrlPpqCqR77eys1DVk3IbriO+ezlwmKOsnPL5bJCjD9F+E2chChk48oXou4et7Y64HPTMZrnktdO
+	ECZ1R9Un3QhdhCZhSsnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xghxT-0000000F53U-3rs4;
-	Thu, 24 Dec 2026 12:30:11 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xghz2-0000000F5EU-0u0S;
+	Thu, 24 Dec 2026 12:31:48 +0000
+Received: from a27-221.smtp-out.us-west-2.amazonses.com ([54.240.27.221])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xghxQ-0000000F52A-0kmG
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 12:30:09 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4ee4098b973so1718961f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 04:30:07 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798115406; x=1798720206; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-        b=BfNldhOwKWqVRYmeV8fTUx7p9p4MT/nDYDpvFgL+B1aZ0N1Pt9+T7iNZg/V7jJAjDw
-         XO2x1276IP50HG2/syf928G08Qm2mKjxYzbrR+qLqiFm2eAMedheY3DMTjQKyNs8CGSD
-         6kJtK6msIY1a3Gxgbm+FtV2Y+elQsdeyYsGU+tgmn8vN/ysk+XNo/7bOCpWgl5zKPYDp
-         wlb17CCEFmCS8IulZGppqAxgFMe70P9Kfp7ntaWNgIi8PCFLCj5eecrJDVnPAc9jVjfk
-         WxihFzX7QFPHtTb9C6zpgqSxImXpYGWG/RzB0/vFuYk2BzoixAEkxFgHa5Fs4B8O/DHl
-         F7Rw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798115406; x=1798720206;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Q7M0w/XWtMAX+I57gz9CCihB8N8a6tiUdeMj00EnDHA=;
-        b=UWZtbuinDVb4VfC4e7eozjEQ5xMAWLzBUpqgVNF9TGV4cBbaVisF542PhgTJsOqNpb
-         69Ap6eNZk/jLeXEEWD7FhwSRf/tVoyGfV6nu/7fkvzD7HrdlStjsg02IJSr/+94P9Gkg
-         24Mj0DRDhTdJf7XZYf9cTTZhutBw089kNyzDHEeVU4zcrbAwy4PSvRkt84uPF+qPo6Qg
-         rf3whcZFVcBZtNHiGT0qtggm6gpmiYjG9wBSp/wmWl4s9Uy2TQodesI4W1sfTvYdKq/V
-         zcThUaUoQWhYd1MUwVmrixE7fzfYT+aoCfTp87TGGUdkOkJGSix/MlJWGMS4ZtjixfLj
-         8ZXA==
-X-Forwarded-Encrypted: i=1; AL+hErE6WuF5FaWmJTZPNbpf3kG75VTW8H3a4DgsT1KHCCjrt8TAOgYPibLHffGDuIFILs0eSZUdQ5HvHGDjdMc/6xMF@lists.infradead.org
-X-Gm-Message-State: AB4q+uFkjBts7nl+nmMTyGgVIz5ZsT8TY+1RsRT59S+6PPBFIUa8SZWC
-	WmL/8EH/4BJlcCzI4wKj0AjOs++R6R5UIulvEf2iWtEFVe80qGBA405/
-X-Gm-Gg: AZFdTZffHSQjtF1iDkebtIKo8t5mf/Eu7ts5IcpdFX9vP06KWtemfv8LVl2lga5eWNB
-	v3V2v/0hJ0AhSUm3UrBt/rOvceYx8LM8IZPIw6aheJDZXQ0NOb74VY3JP0sqp6wsYmbUuXXEetI
-	qChass3idHLkyAkjjvuWYZ9eFrgREjqJF91M8XJG8ruZ/4hdxRHrtdDAE4dqFMMa/d8LeuMRceF
-	RVpKaGyz99EJpko6LGBiKG8aogWt+YtfTd5sfeTZP2PTFYkIypJxBujCd+KKwVr10KtQrIS47M3
-	G+JByabfFjThJt9R8zjQ/bI2Jb4Pt4IcFni1hSI1PS2tA0x4Dyt6FHCOuOludHG+K+c7sz96nQW
-	wrdGzd35QmX0C2SIUKgsKUcaYaT7ipyvj8ofGTWPdTCe6Ar/j/QpHb3qBCM7/QBPfEEPN7vEa8P
-	caQSSNz125w+ZbCnSrQdKejoXXh2HMph0JnCLTMAH1sBj8/POjSYmJIo4hvZmj8Zf+EyitQvwC2
-	kgWNAYFC4n3Go5+aHJAvO9TLoIXx5fDTIlCyq5Bstcz03Lz2UGu2Aa3W7vpw7HTDTeiYTjzuXEi
-	/cEFu3oPyeJu3mK2HuJhvWG7hnLs5ROJT+sYJXSCpAqJOyJApmX0tCOA
-X-Received: by 2002:a05:6000:652:b0:4ef:f2ca:97a0 with SMTP id ffacd0b85a97d-4f00e1d50f6mr13788478f8f.41.1798115405823;
-        Thu, 24 Dec 2026 04:30:05 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f134464036sm15501991f8f.10.2026.12.24.04.30.04
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 04:30:04 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <stefan.eichenberger@toradex.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH] i2c: imx: keep the error of a failed read
-Date: Thu, 24 Dec 2026 13:30:03 +0100
-Message-ID: <20261224123003.221478-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <ayt8_a0UDoGJroBl@zenone.zhora.eu>
-References: <20261116125940.1368194-1-mehmet.fide@gmail.com> <ayt8_a0UDoGJroBl@zenone.zhora.eu>
+	id 1xghyz-0000000F5Dy-3kwW;
+	Thu, 24 Dec 2026 12:31:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798115503;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
+	bh=7zUOkMUBIp68/qS8c2L5SfZXEjfIaduz/em/8BXHxbY=;
+	b=MTEsQgNGY2BhyMWKCQ8b38apegvFFVdblps8HhXa9UA5PPlijJjZ+sYq7xzVOd1E
+	d+tQEebJTmf+AqZdhJVnm8Qxef+wBd7z87r+nDfV91XcbiS4JSmgX9kwzBOxtmmkjeZ
+	AECePVgFJffnC1rXbk6FtH0qn/5Qt2AICp3bf8lY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798115503;
+	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
+	bh=7zUOkMUBIp68/qS8c2L5SfZXEjfIaduz/em/8BXHxbY=;
+	b=QAUoLqBxBTHL0CUxCHkH5XB/rRkjnBNSpSYfqF7bZhgW200ViPR4C5aTDUqwh1U4
+	h0WBALy8xq6XntqzoXCdIXwEiirBHkepCzab7f8f6as2ZMMPNEYMltLV11GXwYHVCgA
+	NVouPYF6ZkUpf34aH2XG8AlzG7S7Q3JMchnayjis=
+Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
+From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
+To: =?UTF-8?Q?Christian_Marangi?= <ansuelsmth@gmail.com>
+Cc: =?UTF-8?Q?Russell_King?= <linux@armlinux.org.uk>, 
+	=?UTF-8?Q?Andrew_Lunn?= <andrew@lunn.ch>, 
+	=?UTF-8?Q?Heiner_Kallweit?= <hkallweit1@gmail.com>, 
+	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
+	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
+	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
+	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
+	=?UTF-8?Q?Maxime_Chevallier?= <maxime.chevallier@bootlin.com>, 
+	=?UTF-8?Q?Willem_de_Bruijn?= <willemb@google.com>, 
+	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
+	=?UTF-8?Q?Rob_Herring?= <robh@kernel.org>, 
+	=?UTF-8?Q?Krzysztof_Kozlowski?= <krzk+dt@kernel.org>, 
+	=?UTF-8?Q?Conor_Dooley?= <conor+dt@kernel.org>, 
+	=?UTF-8?Q?Philipp_Zabel?= <p.zabel@pengutronix.de>, 
+	=?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo@kernel.org>, 
+	=?UTF-8?Q?John_Crispin?= <john@phrozen.org>, 
+	=?UTF-8?Q?Andrew_Lunn?= <andrew+netdev@lunn.ch>, 
+	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
+	=?UTF-8?Q?linux-kernel=40vger=2Ekernel=2Eorg?= <linux-kernel@vger.kernel.org>, 
+	=?UTF-8?Q?devicetree=40vger=2Ekernel=2Eorg?= <devicetree@vger.kernel.org>, 
+	=?UTF-8?Q?linux-arm-kernel=40lists=2Einfradead=2Eorg?= <linux-arm-kernel@lists.infradead.org>, 
+	=?UTF-8?Q?linux-mediatek=40lis?= =?UTF-8?Q?ts=2Einfradead=2Eorg?= <linux-mediatek@lists.infradead.org>
+Date: Thu, 24 Dec 2026 12:31:43 +0000
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+In-Reply-To: <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com>
+References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com> 
+ <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com> 
+ <20261224123049.34460-1-john@morkel.me>
+X-Mailer: Amazon WorkMail
+Thread-Index: AQHdk6K6VHksi1h3R7WvKUJhia3rxw==
+Thread-Topic: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
+ support for Airoha Ethernet PCS
+X-Original-Mailer: git-send-email 2.54.0
+X-Wm-Sent-Timestamp: 1798115502
+Message-ID: <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com>
+Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
+X-SES-Outgoing: 2026.12.24-54.240.27.221
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_043008_226814_3F003636 
-X-CRM114-Status: UNSURE (   7.97  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_043146_014539_D17B28BC 
+X-CRM114-Status: GOOD (  14.46  )
+X-Spam-Score: -2.0 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,21 +101,70 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andi,
+Hi Christian
 
-> this issue became visible only after b126097b0327 ("i2c: imx:
-> preserve error state in block data length handler"), as the error
-> state is now preserved and the next interrupt ends up in the
-> default case, hence your patch.
+Thanks for your work on this. I'm working on an out-of-tree GPON
+driver for the AN7581 in my Quantum Fiber Q1000K. It uses the same
+SerDes as your pcs-pon instance.
 
-Right, before b126097b0327 the state went to READ_CONTINUE. Thanks.
+> +additionalProperties: false
 
-Mehmet
+1) Could airoha,an7581-pcs-pon leave out the "mac" reset?
+
+14/15 requests "mac" and "phy" as optional exclusive resets, but
+the binding doesn't allow them. This also came up during review
+of v22 [1].
+
+OpenWrt's an7581.dtsi sets "mac" to EN7581_XPON_MAC_RST for pcs-pon.
+That resets the GPON/XGS-PON MAC. While pcs-pon is bound, a PON MAC
+driver can't get that reset.
+
+If you add resets to the binding, could pcs-pon list only "phy"? Or do
+the Ethernet modes on that port need the XPON MAC reset too? I'd like
+to sort this out before the binding is merged.
+
+2) Which driver should own the PON SerDes?
+
+> +      reg-names = "pcs_mac", "hsgmii_an", "hsgmii_pcs",
+> +                  "multi_sgmii", "usxgmii",
+> +                  "hsgmii_rate_adp", "pcs_ana", "pcs_pma";
+
+My PHY driver and pcs-pon both map pcs_ana and pcs_pma and request
+EN7581_XPON_PHY_RST, so they can't both be enabled. For now I disable
+the pcs-pon node, but that leaves two DT nodes describing the same
+registers. I'd rather build on your binding.
+
+Both drivers also write WAN_SEL in the SCU. pcs-pon sets it to 0x10,
+0x11 or 0x12, and PON_XSI_SEL to 1 or 2. For GPON my driver sets
+WAN_SEL to 0. I read both fields on my Q1000K running the vendor
+firmware with GPON in service. Both were 0.
+
+Would you be open to adding a PON mode to pcs-airoha? pcs-pon could
+register as a generic PHY for the PON MAC to use. I'd build on the
+PON mode John Crispin mentions in his net/pon RFC [2]. A board
+would use the port for either Ethernet or PON.
+
+I'm happy to implement and test the GPON side. That can come later
+without holding up the Ethernet work.
+
+If you'd prefer to keep PON out of pcs-airoha, how would you
+suggest sharing the registers?
+
+John, your RFC says the AN7581 PON MAC and PHY drivers depend on
+this series. How are you planning to share the SerDes with pcs-pon?
+
+Disclaimer: An AI coding assistant helped with the register comparison
+and with drafting this mail, but I reviewed all the output.
+
+Thanks
+John
+
+[1] https://lore.kernel.org/netdev/20261121232654.1365615-1-kuba@kernel.org/
+[2] https://lore.kernel.org/netdev/20261008143249.3439762-1-john@phrozen.org/
 
