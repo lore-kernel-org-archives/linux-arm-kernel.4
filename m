@@ -2,87 +2,87 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CFC2606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D99EE606A327
 	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:26:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pcbDRjU1;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wfAV2g3L
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rA9nO0J4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T1FdEsmm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=vVUbsKHc/obfsWc4pcvfZT1uNredbPjt4EkPtnmHX5k=; b=pcbDRjU1shm0bx
-	fmyi+VosSQE8d16BoC7pQQd45+rcjNFO8JxkosUgmsYBhGTN4x8fbvtlPajglErP9p6CyMIr7a2go
-	kTXEp5b0qPKyC8wfp+kkluc7p6LY82u/QQpofsqKz5y7myPixcD+ms+XKgiCWm+dy+FXt+c+FLBbV
-	emCHhPLsh0+kDpTaZaVRUerftk3QmF99/Njtk9jY2ZHuwlqjetjRQKnUiCUVgcyYA0kQc2jfQLLtS
-	30JDn0gnf0iwKWYWjYhlp9YuYQ2iw+btUj4pu24vZR9N++rZi3s7IAZ4WX2zr3QcrqU+hu3hB+WLE
-	798OnGqKEaxGEIcijGtg==;
+	List-Owner; bh=xhanf0+17TqCDL3aHU3UDMgkW2j/tmSxPUbxJZjlhY0=; b=rA9nO0J4yzZDox
+	OegVSZSB+dN1nUFNCPJqHaRy3vnafL5wys3TIR2mVUgtKcOSoYSY1hpqcM9Wz7JRy0pWhS338hwc5
+	5LNOmrUuslrG433qaIP2oVaKOlIyRAZK+FM2veaDoBdf7I4U7a0Dh+bVs9v8Hg3e+ycG0krZllbqt
+	DOm3rq6MARh2VtxqNdMRcONct/15gyTM8fQfMAKpR/G+bK3KIjOmAGd4xBnTZlTpBRBJlib3BFJXl
+	Pb8+VN7kEndS0/EJnNRGMgA8+JJ29fY7xQDJe1FrszPzF1fE6eEO49Wu2JMqB2ZHp7Yty5yLt9WZH
+	QwJGMBrlLmDXnXsxbZmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgf5R-0000000ElYb-1YBM;
+	id 1xgf5R-0000000ElYu-2HPc;
 	Thu, 24 Dec 2026 09:26:13 +0000
-Received: from mail-pj1-x102a.google.com ([2607:f8b0:4864:20::102a])
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgf5D-0000000ElFp-2PJF
+	id 1xgf5H-0000000ElJR-1Eog
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 09:26:03 +0000
-Received: by mail-pj1-x102a.google.com with SMTP id 98e67ed59e1d1-3b53c453402so390993a91.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 01:25:59 -0800 (PST)
+	Thu, 24 Dec 2026 09:26:04 +0000
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3bb7a9e2d1bso419330a91.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 01:26:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798104359; x=1798709159; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798104362; x=1798709162; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vVUbsKHc/obfsWc4pcvfZT1uNredbPjt4EkPtnmHX5k=;
-        b=wfAV2g3LJSkgCU/sHYgsdjMXY/9rASwqDMcYZ33VsR7VyJ4t8wvh15caUlKW2Z8ZMd
-         KCNxMnqzAFpU7pneHMwu3JA7d40E/VBadPVRp8DqLLOq2R0EVPlULQoKn9XqPUHAcry4
-         2JFtjQdnvSweIXqxn9dOMiMCiYhDBl0O34XYCFDBNmR5E+gMNDc1kky8tPXeSuIJR44Z
-         +9uvv0Pwotn6FyjmsZKuPJ+gH5z56hNGCcEMwbWkz+Hs6jFTe7nZSC5fSc0l/b6ykMRR
-         mMb698qiLCgmwLxyKMZCWiadIHUisq7gHx3Ay8dQmIIFS6f7Byy0ght7+RU90q77S9LO
-         4edg==
+        bh=xhanf0+17TqCDL3aHU3UDMgkW2j/tmSxPUbxJZjlhY0=;
+        b=T1FdEsmmKEoGH/kfG0yWLfoF8qyo0AQgaWXui3jDu86VivrX/f4xJNQSytDDSV+w/D
+         MxFlBQNL131y5XKtGtnmCgqprwK7aIioZMU8cd+J3EAVv9V+8CGgctVVkh0DWrfCRImV
+         W1fFiUu4qYkw5+Z9wFOy7F8gcUP/c1wQowMjBm8f8+IRZmc6LTmHxipE9vgNY+NjTGLc
+         MzzZtnoqrDMzw596vB2ORmnaQHAGIBukif7ahfoM2Oox0k5v6iRhm6+Zq34ABLZlLIHG
+         2sKoNYNZz4j9tAOnuiL6LMJYuyQMERqXLEUSRtkTmqHCvz0eOeoU0j3yBCKSdQINsxnr
+         1VZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798104359; x=1798709159;
+        d=1e100.net; s=20260707; t=1798104362; x=1798709162;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vVUbsKHc/obfsWc4pcvfZT1uNredbPjt4EkPtnmHX5k=;
-        b=uKgCoHwVsGc6IUHxFcFwPCLl24P3TxhtsuTGL8kVjC15vrR+UKXxmPs1iiPxTcgsET
-         GZUKA1ShBr9Ei/cvDdWOJjrjvDvW0sumRXGYz5Ll084dKY5qZGfqXpkQ9SWUwbfnbbLN
-         VBJ0EOotbbPkmZFhYRhoyil3Iu5IfvZxZcLF530qSJLnoW/vXqzNS6mZyc2Lnfn4oK6o
-         T2CfxIWQljBwrbW59ImitwMB2LcdcdwhJv+zu4gZES80RK7nsg8a+mPc7I2f16tczFCq
-         Yr8Lr+zeddpMvFgXSAWLFPZC8Scp758FgG1foUybxSgezxEps1RqhzvszzzmYukvX6xY
-         xERQ==
-X-Forwarded-Encrypted: i=1; AL+hErHRlnIePXIO9yLC+lU+8FMAG204O/xpYbxZ+4eNpss5JpqgcXr0mahRruy4QNnYtJRxT4V6l+UqeuVl2wCstWfb@lists.infradead.org
-X-Gm-Message-State: AB4q+uGeGSXGeqYxAHcHI8svJX+qFTpCcSS7ZQK9iRRQFmZwT30SHVMQ
-	zPkEZFAZktjGwQ8uwg4IeagdZvsy5N+s7bgRQQohT4cb72ARSWB7GvA8
-X-Gm-Gg: AZFdTZfTlKiiYpNCEehseF6axU9MjGZFZhoUpt8R7G5OK7Wv4UG+RS6DRfmDxkWexHv
-	bqRURl9ZrW8N8B35MnABIQOW4kCFK68stVuNowGwPx6mT3OwP5pQ/XP2GhI+/nTHL2Xs8QfHMm5
-	JVUmtQE2+ajOTy4NLjKsv5QJzKw3IekR8qh4UDI1eUquL31nCHBJ4tGePmKBIbmvpPJzedjNN2k
-	ef7j4o+l0+bPHAUg9XF2FtoGtiUwtcPCC2CCswJcU3/FAKMT6y1HD/+/Qjtuje8R+Z5l+/vw/Hu
-	uQxfivnJogNwAa/FSuf1g2093iFMieSf+GYGmaKC1R8jGkcgfk2T+7GpPnuIZNfXi04qqh3tyrx
-	LnEiSz4KJd72a0ptPcTrKizipnsjPTaaheXxxEpHZV9H76MAxCRE+VIpiggEc6nAwfAQp/dIlaH
-	iJ5Gr/zY5ffu9T+EJbptw4mqI1DgmabOD0X7RAO6apWBQf1AJvEyjYEjrT8HbFLzKX56IlsPEzP
-	yxi2nmSmElhmQwVGHOXaPgispT0MhsjHM4NcHvQeTKMlz8bz67dC3DgWG6e461Bw+bIS2PGKZYw
-	4SJ6P8fBxkf0UgHjFHyBeN+yi0ZYpwTWfXAww+lkD52Wz/RfKxP5aF8DLi8RVU9Hb0d6sGsCodg
-	tMUugFGgoisTnXkS6Y5b01GxcIuxbkWRy4aKxpgzzF+mQrFdnuCSn380h0KyCrY4=
-X-Received: by 2002:a17:90b:3f87:b0:3b3:bcc2:490 with SMTP id 98e67ed59e1d1-3bbbaec49d7mr12581661a91.1.1798104358279;
-        Thu, 24 Dec 2026 01:25:58 -0800 (PST)
+        bh=xhanf0+17TqCDL3aHU3UDMgkW2j/tmSxPUbxJZjlhY0=;
+        b=Rl9TN2yJNxzwUrZY0I4RGFgwBMV/gYv8TJW4RKgozzapR9jEzXptSsGKeW7FNP7iN5
+         N6oNt2fYH0EsgOISEOQRiVEcuWQgdUYyykzAB+utnyoeS1yxF2xYfPv3kzXjYS95NkJn
+         SGG07pIVmGXmB+d5dushIVeDVaNHC60Tzw13DqVMNbLCsK8CubyU2fEpFsF300Uh+k6Z
+         Rfh3+fFcyhAGc3X3ZnQCjSRs3lGlcRMiBMrVplSQ/bNozhcJQTORQQLjuQeQNRClJEj2
+         +FAj62Uf6YaUkrGurD5xM5udU4kqzEP9FccKfD+CPQ8ojFBrbEvHDEnDEhAA5l0rzouO
+         951Q==
+X-Forwarded-Encrypted: i=1; AL+hErFm1l6tXgHmnfa5TKfJ+en7F0NDwUXdRW0ksSITfVzvop8zYO2l3iCYiYKzUQJyYCS/TSwLNz8+nCGVdYDR0qU5@lists.infradead.org
+X-Gm-Message-State: AB4q+uE11yv3NJws817ljOIYqMHhZdU4QLmXTIivuu8WwSUUfYcj5hqJ
+	jC1Fs68WZCK3phuFI7YQ4dZxk8LCiVeR8eHy1G0Zq1gnzoTMUcQSMztJ
+X-Gm-Gg: AZFdTZeSDB0E6t4MfbYokSG4qcfbi3Nxv8njP69DzYT7xx+DabikekW4hYuOZAx8ZB/
+	HNCsniSFCeWA4U13AMrHmdjyo3yMDH8uEDcauGq3dZ4fg3ynS7ny0CEuhKD8B7EugRL0NSzG3Lu
+	iWsuKXtyJvEI+Jo7gtM8nBqFj03Po4Frxz3E7KowBhSb6diVMOHJky6kMJQ+pJX6wJwgizpqosS
+	JKHB/yfQ+x7kAcuCBieRT3+MGgAFbNcq/vaq2z2tjJfFQWqjRBKix4LcAAGi6PW73xMepX8ps/j
+	NyiKX671zEMOxJ/1IYYGP69CnHkx5FOt3yOaZNkB/CaZBoKmf8JkKqOGTFhHjFGVpiXE4qIQcxt
+	pfjpdOW9jEnv10VyNJm5HUYIc9+tV8LxnG/KjDBgtO006PvWmQgKeQBkTj8nvdtzuyfT5rpsOlp
+	viYohqcvMoRaZscIMnCt9q4fo4HfHURvEzpYXZHx89feJ/1O880t1Jkc16zbGQK4ZXDtcykwGgg
+	lPjonTczl+KSt1PaMrCRFmfcpDnXzLNxfxnMEgtXRttW0NNjU8vZkh2gf8zNH5N9yy+9ettvgeU
+	QwBIuAsKFnZ+tJmEskc+eRpLJ9yGE52QHEC4ZNBilaoUgc0thqJrvOwbcJ+GhW6FG/yulEd5D9N
+	nfNIGyNPRNRv6SPpmuRx04NcMo0uXtm9fvzQisGasug==
+X-Received: by 2002:a17:90b:2745:b0:3bb:f37d:efec with SMTP id 98e67ed59e1d1-3bbf37df3f3mr5392278a91.0.1798104361976;
+        Thu, 24 Dec 2026 01:26:01 -0800 (PST)
 Received: from [127.0.1.1] (211-23-39-77.hinet-ip.hinet.net. [211.23.39.77])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm25381716a91.10.2026.12.24.01.25.53
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3ba0f1dd4a6sm25381716a91.10.2026.12.24.01.25.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:25:57 -0800 (PST)
+        Thu, 24 Dec 2026 01:26:01 -0800 (PST)
 From: Jason Yang <jason98166@gmail.com>
-Date: Thu, 24 Dec 2026 17:25:08 +0800
-Subject: [PATCH v10 03/10] phy: rockchip-samsung-dcphy: Unwind power-on on
- PLL lock failure
+Date: Thu, 24 Dec 2026 17:25:09 +0800
+Subject: [PATCH v10 04/10] phy: rockchip-samsung-dcphy: Always write the
+ rate-dependent registers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-dcphy-rx-v1-v10-3-cbec238464e8@gmail.com>
+Message-Id: <20261224-dcphy-rx-v1-v10-4-cbec238464e8@gmail.com>
 References: <20261224-dcphy-rx-v1-v10-0-cbec238464e8@gmail.com>
 In-Reply-To: <20261224-dcphy-rx-v1-v10-0-cbec238464e8@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -98,19 +98,19 @@ Cc: Michael Riesch <michael.riesch@collabora.com>,
  Quentin Schulz <quentin.schulz@cherry.de>, linux-phy@lists.infradead.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>, Jason Yang <jason98166@gmail.com>, 
+ Jason Yang <jason98166@gmail.com>, 
  Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798104342; l=1805;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798104342; l=2946;
  i=jason98166@gmail.com; s=20260721; h=from:subject:message-id;
- bh=pakcFtBtt+O8jU7ziEaV42XDA8xQmwA1YpWxMz5BpEU=;
- b=6vgnEAOFtJie4hJKxp1d8x3Q5bjWhg7h4iV017fwlmH3LevC005qLwXwu/thIgnOV04JcJOQ3
- nFR8JuSg+npBFQ9FwmsIHqE+1U7zwDW5eSQFaOSXzc6RbM3WbXUaiI6
+ bh=rcNPNIK3lwPqMgAsso2GLtMzRe7L2hBY6m09ZEBThrw=;
+ b=AFrl5wMHkiSREpOoSvQrdXU9RsaK1Ait2xCgBHIYT6WXmubPwDvDvMSOWKyxcfodQCBG8MRT0
+ dvK9cMo/kaqCm4QmRsEAoObxcDpHeRXMIJryVAAr5+U3+tAn7QYzZi5
 X-Developer-Key: i=jason98166@gmail.com; a=ed25519;
  pk=xQmD001Q/ooHl39PxyQtusbUQmgbOsSfpFryRVWZ/k4=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_012559_669643_01D51F00 
-X-CRM114-Status: GOOD (  13.89  )
+X-CRM114-CacheID: sfid-20261224_012603_358773_8B2480BE 
+X-CRM114-Status: GOOD (  11.89  )
 X-Spam-Score: 1.5 (+)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -130,46 +130,78 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-samsung_mipi_dphy_power_on() returns on a PLL lock timeout with PLL_EN
-set and m_phy_rst still asserted, and the PHY core does not call
-power_off after a failed power_on.
+The lane timing init functions write DPHY_MC_ANA_CON1, the four data
+lane ANA_CON1 registers and DPHY_MC_DESKEW_CON0 only above a data
+rate threshold, and the registers have to be zero below it [1].
 
-Today the APB reset at the start of the next power_on cleans this up.
+Today the APB reset at the start of every power_on provides the zero.
 
-A later change moves that reset to runtime resume, so the leftover
-PLL_EN would stay set, and regmap_update_bits() would not even write
-it again.
+A later change moves that reset to runtime resume, so a power_on at a
+lower rate after a higher one would keep the old values.
 
-Unwind the power-on before returning the error.
+Write the registers on every power_on, with zero below the threshold.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/linux-phy/sashiko-outbox-174059@kernel.org/
+[1] RK3588 TRM: sections 22.4.2 (reset values) and 22.4.3
+    (DPHY_MC_ANA_CON1, DPHY_MC_DESKEW_CON0)
+
 Signed-off-by: Jason Yang <jason98166@gmail.com>
 Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
 Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
 Tested-by: Quentin Schulz <quentin.schulz@cherry.de> # RK3588 Tiger CSI1 2-lane IMX219, CSI0 2-lane OV5675+DSI
 Tested-by: Sebastian Reichel <sebastian.reichel@collabora.com> # RK3588 EVB1
 ---
- drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c | 24 +++++++++++++++--------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
 
 diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-index 7382043e1f31..ce1bc62497c5 100644
+index ce1bc62497c5..7a009d87a665 100644
 --- a/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
 +++ b/drivers/phy/rockchip/phy-rockchip-samsung-dcphy.c
-@@ -1343,8 +1343,11 @@ static int samsung_mipi_dphy_power_on(struct samsung_mipi_dcphy *samsung)
- 	samsung_mipi_dphy_clk_lane_timing_init(samsung);
- 	samsung_mipi_dphy_data_lane_timing_init(samsung);
- 	ret = samsung_mipi_dcphy_pll_enable(samsung);
--	if (ret < 0)
-+	if (ret < 0) {
-+		samsung_mipi_dcphy_pll_disable(samsung);
-+		reset_control_deassert(samsung->m_phy_rst);
- 		return ret;
-+	}
+@@ -1228,7 +1228,10 @@ samsung_mipi_dphy_clk_lane_timing_init(struct samsung_mipi_dcphy *samsung)
+ 	regmap_write(samsung->regmap, DPHY_MC_ANA_CON0, val);
  
- 	samsung_mipi_dphy_lane_enable(samsung);
+ 	if (lane_hs_rate >= 4500)
+-		regmap_write(samsung->regmap, DPHY_MC_ANA_CON1, 0x0001);
++		val = 0x0001;
++	else
++		val = 0;
++	regmap_write(samsung->regmap, DPHY_MC_ANA_CON1, val);
  
+ 	val = 0;
+ 	/*
+@@ -1259,7 +1262,10 @@ samsung_mipi_dphy_clk_lane_timing_init(struct samsung_mipi_dcphy *samsung)
+ 	 * under 1.5Gbps or equal to 1.5Gbps.
+ 	 */
+ 	if (lane_hs_rate > 1500)
+-		regmap_write(samsung->regmap, DPHY_MC_DESKEW_CON0, 0x9cb1);
++		val = 0x9cb1;
++	else
++		val = 0;
++	regmap_write(samsung->regmap, DPHY_MC_DESKEW_CON0, val);
+ }
+ 
+ static void
+@@ -1284,12 +1290,14 @@ samsung_mipi_dphy_data_lane_timing_init(struct samsung_mipi_dcphy *samsung)
+ 	regmap_write(samsung->regmap, COMBO_MD2_ANA_CON0, val);
+ 	regmap_write(samsung->regmap, DPHY_MD3_ANA_CON0, val);
+ 
+-	if (lane_hs_rate >= 4500) {
+-		regmap_write(samsung->regmap, COMBO_MD0_ANA_CON1, 0x0001);
+-		regmap_write(samsung->regmap, COMBO_MD1_ANA_CON1, 0x0001);
+-		regmap_write(samsung->regmap, COMBO_MD2_ANA_CON1, 0x0001);
+-		regmap_write(samsung->regmap, DPHY_MD3_ANA_CON1, 0x0001);
+-	}
++	if (lane_hs_rate >= 4500)
++		val = 0x0001;
++	else
++		val = 0;
++	regmap_write(samsung->regmap, COMBO_MD0_ANA_CON1, val);
++	regmap_write(samsung->regmap, COMBO_MD1_ANA_CON1, val);
++	regmap_write(samsung->regmap, COMBO_MD2_ANA_CON1, val);
++	regmap_write(samsung->regmap, DPHY_MD3_ANA_CON1, val);
+ 
+ 	val = 0;
+ 	/*
 
 -- 
 2.56.1
