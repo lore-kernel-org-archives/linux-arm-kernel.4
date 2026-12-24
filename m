@@ -2,62 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F710606A6B7
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 06:53:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE494606A333
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 06:53:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rzF69nKS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e7WS/AAx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bQyIaiOn;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hfQhnbmA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=hnp/y+y9KEw0F4P65jLQbVtua2VR/ildLtuGBPGxf04=; b=rzF69nKStiFXmtmjjfajlEe88Z
-	FOEH5Ns82m1jnMDYms7N2t0tE9PioQQ+IDkndk4Xj/Fsq1XJhjGjS7bGkL37ZIQ/M9vEa8tMBprZx
-	Enib8lKNuauM5ne2AThJ80FPwhl+YuTi2PnigqVo68+zXxUD9D/7BMzNdIhMtZkgf1S+LdzWm755P
-	YOC4DaetPsdS9Lw/xowTGd3FvWkbBu1dbnyaVlp7VDDD1JJy61LOI99ihb6iDFwWQbnNIQn7kBbIr
-	MeL2asVyhaGDSNm64L2tJzewhpIOFtasO7Izpo7tEasMpLKOlcdkNuuZIbsGXoLwmcArLa2fmbNb3
-	FkHkiTHQ==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=7f4WF/hRfrFvIoszJ0B+Dr+I4XywRxPP1iilLgV1f3A=; b=bQyIaiOnOUGdix
+	OT7pKXUUeGh3lR10WqBnGRJRdgpKBVjUGTFYi6Oh6yUViGNUnLth0eDXh8agcXHe8kJ6SOcaowj+A
+	IyFbvJEVRvSEiBArqEv4av5+115X6jJOKvvW+9fy2RDlKo3o/rbVnkHDEUzmACNHZmxRsUFjNaXYr
+	nmX6GjOLc8eD1uagDKYf+8dgY9gBlvuGx/qZSFW1APbTOxSVS2RJy7eg+VeqZcRGrFCdH4gM6H+yv
+	93rLkK2sOSschkHw+B+hfFp8/YXUREbq97h3pcoZ3mbWjGlB3VyaxrtnWeGerevt3nvjjcNeKqL5H
+	AvkiNmufZkjKHIdLYT7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgchd-0000000EaM3-03sy;
-	Thu, 24 Dec 2026 06:53:29 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xgchj-0000000EaNA-0VPe;
+	Thu, 24 Dec 2026 06:53:35 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgchb-0000000EaLx-1ySe
+	id 1xgche-0000000EaMC-1ZRl
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 06:53:27 +0000
+	Thu, 24 Dec 2026 06:53:30 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D21246021C;
+	by sea.source.kernel.org (Postfix) with ESMTP id B76C643637;
+	Thu, 24 Dec 2026 06:53:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CD061F000E7;
 	Thu, 24 Dec 2026 06:53:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3419A1F000D9;
-	Thu, 24 Dec 2026 06:53:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798095206;
-	bh=hnp/y+y9KEw0F4P65jLQbVtua2VR/ildLtuGBPGxf04=;
-	h=From:Subject:Date:To:Cc;
-	b=e7WS/AAxoP4E2RFzCHaygExjLRGlfWICBJOUmTzh7yyQf1a7HWD5/gl5tUZUhomRF
-	 5yWnfykz8Aa01DxFUWaCF8rnA6MUWt2tLnyA0DxZ0TSq8ZTJhdRS4p/ztl8DBYnze3
-	 yIDUi+QLNXoPmuYtA0yG5+u+lM23wk5JtxPH+1EQ9eILFt8OhH/rJkREAmu002V/tk
-	 UeDarfFYtDQ5RHydxb3O3kkTKHWAP3SGdN6IaL6um0Wz5fZwaRx91f/nhe7xzZ5k6A
-	 ZE4V7vwIx9PmVUVGjU/Gl18rhNEMrh4JGuuLsImAiBmAeWwatn2BKacCLNYBaTy+Zs
-	 PkLqdqS2N7p9g==
+	s=k20260515; t=1798095209;
+	bh=7f4WF/hRfrFvIoszJ0B+Dr+I4XywRxPP1iilLgV1f3A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=hfQhnbmAjn0z7+SZjgIYOnAhZe9Q2C32DpyX7ktTy73p8le6y70NEonkrZumxd5O9
+	 MkXFLgh1Hakv1XE8zsFrYVH6kD4550lWhaYJtr8xzb0+9syQsPsUoh8vHd8Uwb2QL6
+	 RWLpIUqdUruEun+rulA+/hJNrl/CVoM4oy8hqHH0gIorwFbpS9mS3EItucoifYXrfF
+	 0Z2MJBgdhePDbC4GR+Yiidoy8u187OVoXqIUwFNgDL5N5OwXIXlL4n2vW+omIIpXzq
+	 9wBCMSEYl1NPXK7kgEz/ZYkPVX/1yjF4egVlJE79ANoat4uN4EzewlRP6SjIrgtdrL
+	 9CxEYGVA8ZJMA==
 From: Linus Walleij <linusw@kernel.org>
-Subject: [PATCH v2 0/3] clocksource/drivers: Start timers early on three
- Renesas ARM SoCs
-Date: Thu, 24 Dec 2026 07:53:13 +0100
-Message-Id: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
+Date: Thu, 24 Dec 2026 07:53:14 +0100
+Subject: [PATCH v2 1/3] clocksource/drivers/sh_cmt: Start CMT1 early on
+ R-Mobile A1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/33NSwqDMBCA4auEWTvFPDDoqvcoLgY7aqgvJhJqJ
- Xcv9QDd/ovvPyGyBI7QqBOEU4hhXaBRplDQjbQMjOEJjQJTmkob45Bkxok+B27CPG87auet83X
- fOVtBoWAT7sP7Ih9toWAMcV/luA5J/+ofLGnUWPuaqKSSPNv7i2Xh6bbKAG3O+Qtt+dAbsQAAA
- A==
-X-Change-ID: 20261224-arm-lazy-preempt-1473479fc436
+Message-Id: <20261224-arm-lazy-preempt-v2-1-7bb3620396e0@kernel.org>
+References: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
+In-Reply-To: <20261224-arm-lazy-preempt-v2-0-7bb3620396e0@kernel.org>
 To: Daniel Lezcano <daniel.lezcano@kernel.org>, 
  Thomas Gleixner <tglx@kernel.org>, 
  Geert Uytterhoeven <geert+renesas@glider.be>, 
@@ -77,58 +73,377 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Merry Christmas!
+On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
+time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
+at core_initcall() time. The first grace period can sleep for HZ / 10
+ticks to recheck runnable tasks, but no timer interrupt can wake it up.
 
-Geert discovered the R-Mobile A1 boot hang in linux-next after commit
-f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY"). As of this writing,
-the commit is not yet upstream but is queued for mainline in
-arm/for-next.
+Enabling lazy preemption on ARM exposes this with the default preemption
+model. Full preemption already triggered the same hang.
 
-The boot hangs exposed by this change appear to be confined to
-32-bit ARM platforms from Renesas.
+Set up CMT1 in the always-on C5 domain from timer_probe(). Register
+the clock event at early_initcall() time so that the delays between
+register writes use the calibrated delay loop. Reuse the running timer
+when the platform driver probes and attaches to the power domain.
 
-Geert, could you test patch 1 on R-Mobile A1 with PROVE_LOCKING
-enabled? CMT1 is in the always-on C5 domain and can provide the
-tick before the TMU platform driver probes.
-
-Bock-W and KZM9D also rely on timers that probe after the RCU
-Tasks self-test. Patches 2 and 3 start those timers early. Tests
-on both boards would be welcome.
-
-Assisted by an LLM.
-
+Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
+Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
+Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42rP4izMTwddA@mail.gmail.com/
+Signed-off-by: Linus Walleij <linusw@kernel.org>
 ---
-Changes in v2:
-- Keep the R-Mobile A1 CMT1 fix unchanged.
-- Start TMU0 early on R-Car M1A (Bock-W).
-- Start the STI early on EMMA Mobile EV2 (KZM9D).
-- Link to v1: https://patch.msgid.link/20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org
-
----
-Linus Walleij (3):
-      clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile A1
-      clocksource/drivers/sh_tmu: Start TMU0 early on R-Car M1A
-      clocksource/drivers/em_sti: Start the system timer early on EMMA Mobile EV2
-
- drivers/clocksource/Kconfig  |   3 +-
- drivers/clocksource/em_sti.c | 140 ++++++++++++++------------------------
  drivers/clocksource/sh_cmt.c | 157 ++++++++++++++++++++++++++++++++-----------
- drivers/clocksource/sh_tmu.c | 151 ++++++++++++++++++++++++++++++++---------
- 4 files changed, 288 insertions(+), 163 deletions(-)
----
-base-commit: f9cff208a8a7337d5627f14b907f30e76a845aef
-change-id: 20261224-arm-lazy-preempt-1473479fc436
+ 1 file changed, 118 insertions(+), 39 deletions(-)
 
-Best regards,
---  
-Linus Walleij <linusw@kernel.org>
+diff --git a/drivers/clocksource/sh_cmt.c b/drivers/clocksource/sh_cmt.c
+index 0bca806f8405..24abbd2bca8e 100644
+--- a/drivers/clocksource/sh_cmt.c
++++ b/drivers/clocksource/sh_cmt.c
+@@ -18,6 +18,8 @@
+ #include <linux/irq.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
++#include <linux/of_address.h>
++#include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_domain.h>
+ #include <linux/pm_runtime.h>
+@@ -109,7 +111,9 @@ struct sh_cmt_channel {
+ };
+ 
+ struct sh_cmt_device {
+-	struct platform_device *pdev;
++	struct platform_device *pdev;	/* NULL until platform probe */
++	struct device_node *np;
++	const char *name;
+ 
+ 	const struct sh_cmt_info *info;
+ 
+@@ -353,7 +357,8 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
+ {
+ 	int ret;
+ 
+-	dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
++	if (ch->cmt->pdev)
++		dev_pm_syscore_device(&ch->cmt->pdev->dev, true);
+ 
+ 	/* make sure channel is disabled */
+ 	sh_cmt_start_stop_ch(ch, 0);
+@@ -374,8 +379,7 @@ static int sh_cmt_enable(struct sh_cmt_channel *ch)
+ 	ret = sh_cmt_write_cmcnt(ch, 0);
+ 
+ 	if (ret || sh_cmt_read_cmcnt(ch)) {
+-		dev_err(&ch->cmt->pdev->dev, "ch%u: cannot clear CMCNT\n",
+-			ch->index);
++		pr_err("%s ch%u: cannot clear CMCNT\n", ch->cmt->name, ch->index);
+ 		return -ETIMEDOUT;
+ 	}
+ 
+@@ -392,7 +396,8 @@ static void sh_cmt_disable(struct sh_cmt_channel *ch)
+ 	/* disable interrupts in CMT block */
+ 	sh_cmt_write_cmcsr(ch, 0);
+ 
+-	dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
++	if (ch->cmt->pdev)
++		dev_pm_syscore_device(&ch->cmt->pdev->dev, false);
+ }
+ 
+ /* private flags */
+@@ -482,8 +487,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
+ 			delay = 1;
+ 
+ 		if (!delay)
+-			dev_warn(&ch->cmt->pdev->dev, "ch%u: too long delay\n",
+-				 ch->index);
++			pr_warn("%s ch%u: too long delay\n",
++				ch->cmt->name, ch->index);
+ 
+ 	} while (delay);
+ }
+@@ -491,8 +496,8 @@ static void sh_cmt_clock_event_program_verify(struct sh_cmt_channel *ch,
+ static void __sh_cmt_set_next(struct sh_cmt_channel *ch, unsigned long delta)
+ {
+ 	if (delta > ch->max_match_value)
+-		dev_warn(&ch->cmt->pdev->dev, "ch%u: delta out of range\n",
+-			 ch->index);
++		pr_warn("%s ch%u: delta out of range\n",
++			ch->cmt->name, ch->index);
+ 
+ 	ch->next_match_value = delta;
+ 	sh_cmt_clock_event_program_verify(ch, 0);
+@@ -705,7 +710,8 @@ static void sh_cmt_clocksource_suspend(struct clocksource *cs)
+ 		return;
+ 
+ 	sh_cmt_stop_clocksource(ch);
+-	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
+ }
+ 
+ static void sh_cmt_clocksource_resume(struct clocksource *cs)
+@@ -715,7 +721,8 @@ static void sh_cmt_clocksource_resume(struct clocksource *cs)
+ 	if (!ch->cs_enabled)
+ 		return;
+ 
+-	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
+ 	sh_cmt_start_clocksource(ch);
+ }
+ 
+@@ -734,8 +741,7 @@ static int sh_cmt_register_clocksource(struct sh_cmt_channel *ch,
+ 	cs->mask = CLOCKSOURCE_MASK(ch->cmt->info->width);
+ 	cs->flags = CLOCK_SOURCE_IS_CONTINUOUS;
+ 
+-	dev_info(&ch->cmt->pdev->dev, "ch%u: used as clock source\n",
+-		 ch->index);
++	pr_info("%s ch%u: used as clock source\n", name, ch->index);
+ 
+ 	clocksource_register_hz(cs, ch->cmt->rate);
+ 	return 0;
+@@ -773,8 +779,8 @@ static int sh_cmt_clock_event_set_state(struct clock_event_device *ced,
+ 	if (clockevent_state_oneshot(ced) || clockevent_state_periodic(ced))
+ 		sh_cmt_stop_clockevent(ch);
+ 
+-	dev_info(&ch->cmt->pdev->dev, "ch%u: used for %s clock events\n",
+-		 ch->index, periodic ? "periodic" : "oneshot");
++	pr_info("%s ch%u: used for %s clock events\n", ced->name, ch->index,
++		periodic ? "periodic" : "oneshot");
+ 	sh_cmt_clock_event_start(ch, periodic);
+ 	return 0;
+ }
+@@ -813,7 +819,8 @@ static void sh_cmt_clock_event_suspend(struct clock_event_device *ced)
+ {
+ 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
+ 
+-	dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_suspend(&ch->cmt->pdev->dev);
+ 	clk_unprepare(ch->cmt->clk);
+ }
+ 
+@@ -822,7 +829,8 @@ static void sh_cmt_clock_event_resume(struct clock_event_device *ced)
+ 	struct sh_cmt_channel *ch = ced_to_sh_cmt(ced);
+ 
+ 	clk_prepare(ch->cmt->clk);
+-	dev_pm_genpd_resume(&ch->cmt->pdev->dev);
++	if (ch->cmt->pdev)
++		dev_pm_genpd_resume(&ch->cmt->pdev->dev);
+ }
+ 
+ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
+@@ -832,16 +840,18 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
+ 	int irq;
+ 	int ret;
+ 
+-	irq = platform_get_irq(ch->cmt->pdev, ch->index);
+-	if (irq < 0)
+-		return irq;
++	if (ch->cmt->pdev)
++		irq = platform_get_irq(ch->cmt->pdev, ch->index);
++	else
++		irq = of_irq_get(ch->cmt->np, ch->index);
++	if (irq <= 0)
++		return irq ?: -ENXIO;
+ 
+ 	ret = request_irq(irq, sh_cmt_interrupt,
+ 			  IRQF_TIMER | IRQF_IRQPOLL | IRQF_NOBALANCING,
+-			  dev_name(&ch->cmt->pdev->dev), ch);
++			  name, ch);
+ 	if (ret) {
+-		dev_err(&ch->cmt->pdev->dev, "ch%u: failed to request irq %d\n",
+-			ch->index, irq);
++		pr_err("%s ch%u: failed to request irq %d\n", name, ch->index, irq);
+ 		return ret;
+ 	}
+ 
+@@ -865,9 +875,10 @@ static int sh_cmt_register_clockevent(struct sh_cmt_channel *ch,
+ 	ced->min_delta_ns = clockevent_delta2ns(0x1f, ced);
+ 	ced->min_delta_ticks = 0x1f;
+ 
+-	dev_info(&ch->cmt->pdev->dev, "ch%u: used for clock events\n",
+-		 ch->index);
+-	clockevents_register_device(ced);
++	pr_info("%s ch%u: used for clock events\n", name, ch->index);
++	/* Early CMT1 registration is completed by sh_cmt_early_clockevent(). */
++	if (ch->cmt->pdev)
++		clockevents_register_device(ced);
+ 
+ 	return 0;
+ }
+@@ -942,11 +953,9 @@ static int sh_cmt_setup_channel(struct sh_cmt_channel *ch, unsigned int index,
+ 	ch->match_value = ch->max_match_value;
+ 	raw_spin_lock_init(&ch->lock);
+ 
+-	ret = sh_cmt_register(ch, dev_name(&cmt->pdev->dev),
+-			      clockevent, clocksource);
++	ret = sh_cmt_register(ch, cmt->name, clockevent, clocksource);
+ 	if (ret) {
+-		dev_err(&cmt->pdev->dev, "ch%u: registration failed\n",
+-			ch->index);
++		pr_err("%s ch%u: registration failed\n", cmt->name, ch->index);
+ 		return ret;
+ 	}
+ 	ch->cs_enabled = false;
+@@ -958,6 +967,11 @@ static int sh_cmt_map_memory(struct sh_cmt_device *cmt)
+ {
+ 	struct resource *mem;
+ 
++	if (!cmt->pdev) {
++		cmt->mapbase = of_iomap(cmt->np, 0);
++		return cmt->mapbase ? 0 : -ENXIO;
++	}
++
+ 	mem = platform_get_resource(cmt->pdev, IORESOURCE_MEM, 0);
+ 	if (!mem) {
+ 		dev_err(&cmt->pdev->dev, "failed to get I/O memory\n");
+@@ -1027,17 +1041,21 @@ static const struct of_device_id sh_cmt_of_table[] __maybe_unused = {
+ };
+ MODULE_DEVICE_TABLE(of, sh_cmt_of_table);
+ 
+-static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
++static int sh_cmt_setup(struct sh_cmt_device *cmt)
+ {
++	struct platform_device *pdev = cmt->pdev;
+ 	unsigned int mask, i;
+ 	unsigned long rate;
+ 	int ret;
+ 
+-	cmt->pdev = pdev;
+ 	raw_spin_lock_init(&cmt->lock);
+ 
+-	if (IS_ENABLED(CONFIG_OF) && pdev->dev.of_node) {
+-		cmt->info = of_device_get_match_data(&pdev->dev);
++	if (cmt->np) {
++		const struct of_device_id *match = of_match_node(sh_cmt_of_table, cmt->np);
++
++		if (!match)
++			return -ENODEV;
++		cmt->info = match->data;
+ 		cmt->hw_channels = cmt->info->channels_mask;
+ 	} else if (pdev->dev.platform_data) {
+ 		struct sh_timer_config *cfg = pdev->dev.platform_data;
+@@ -1051,9 +1069,12 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 	}
+ 
+ 	/* Get hold of clock. */
+-	cmt->clk = clk_get(&cmt->pdev->dev, "fck");
++	if (pdev)
++		cmt->clk = clk_get(&pdev->dev, "fck");
++	else
++		cmt->clk = of_clk_get_by_name(cmt->np, "fck");
+ 	if (IS_ERR(cmt->clk)) {
+-		dev_err(&cmt->pdev->dev, "cannot get clock\n");
++		pr_err("%s: cannot get clock\n", cmt->name);
+ 		return PTR_ERR(cmt->clk);
+ 	}
+ 
+@@ -1107,8 +1128,6 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 		mask &= ~(1 << hwidx);
+ 	}
+ 
+-	platform_set_drvdata(pdev, cmt);
+-
+ 	return 0;
+ 
+ err_unmap:
+@@ -1123,6 +1142,51 @@ static int sh_cmt_setup(struct sh_cmt_device *cmt, struct platform_device *pdev)
+ 	return ret;
+ }
+ 
++static struct sh_cmt_device *early_cmt __ro_after_init;
++
++#ifdef CONFIG_ARCH_R8A7740
++/* CMT1 is in the always-on C5 domain on R-Mobile A1. */
++static int __init sh_cmt_early_init(struct device_node *np)
++{
++	struct sh_cmt_device *cmt;
++	int ret;
++
++	if (early_cmt)
++		return -EBUSY;
++
++	cmt = kzalloc_obj(*cmt);
++	if (!cmt)
++		return -ENOMEM;
++
++	cmt->np = of_node_get(np);
++	cmt->name = of_node_full_name(np);
++	ret = sh_cmt_setup(cmt);
++	if (ret) {
++		of_node_put(cmt->np);
++		kfree(cmt);
++		return ret;
++	}
++
++	early_cmt = cmt;
++	return 0;
++}
++
++TIMER_OF_DECLARE(sh_cmt, "renesas,r8a7740-cmt1", sh_cmt_early_init);
++
++/*
++ * Starting the clock event requires calibrated delays between CMT writes.
++ * Wait until after calibrate_delay(), but before the RCU Tasks self-tests.
++ */
++static int __init sh_cmt_early_clockevent(void)
++{
++	if (early_cmt)
++		clockevents_register_device(&early_cmt->channels[0].ced);
++
++	return 0;
++}
++early_initcall(sh_cmt_early_clockevent);
++#endif
++
+ static int sh_cmt_probe(struct platform_device *pdev)
+ {
+ 	struct sh_cmt_device *cmt = platform_get_drvdata(pdev);
+@@ -1133,6 +1197,17 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 		pm_runtime_enable(&pdev->dev);
+ 	}
+ 
++	/* Let the platform device take over PM for the running timer. */
++	if (early_cmt && early_cmt->np == pdev->dev.of_node) {
++		struct sh_cmt_channel *ch = &early_cmt->channels[0];
++
++		cmt = early_cmt;
++		platform_set_drvdata(pdev, cmt);
++		guard(raw_spinlock_irqsave)(&ch->lock);
++		cmt->pdev = pdev;
++		dev_pm_syscore_device(&pdev->dev, ch->flags & FLAG_CLOCKEVENT);
++	}
++
+ 	if (cmt) {
+ 		dev_info(&pdev->dev, "kept as earlytimer\n");
+ 		goto out;
+@@ -1142,12 +1217,16 @@ static int sh_cmt_probe(struct platform_device *pdev)
+ 	if (cmt == NULL)
+ 		return -ENOMEM;
+ 
+-	ret = sh_cmt_setup(cmt, pdev);
++	cmt->pdev = pdev;
++	cmt->np = pdev->dev.of_node;
++	cmt->name = dev_name(&pdev->dev);
++	ret = sh_cmt_setup(cmt);
+ 	if (ret) {
+ 		kfree(cmt);
+ 		pm_runtime_idle(&pdev->dev);
+ 		return ret;
+ 	}
++	platform_set_drvdata(pdev, cmt);
+ 	if (is_sh_early_platform_device(pdev))
+ 		return 0;
+ 
+
+-- 
+2.56.1
 
 
