@@ -2,75 +2,120 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E873B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 17:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2123C606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 17:38:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gQZ0JJgK;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e+lkk0g8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Fh9wG6wP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gTdPUIb2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dTU0cLACwixf2luUw5zN5MBksi9848cq0iAv8yFb8bU=; b=gQZ0JJgKHnlerGwDMtQJONUzZj
-	BU3NsgJi1kD2Dc6hPflc7R9r86CI7TT/u7pYQSwUQezxlUbV06PQic8gotCHQm51ERMm1w+LLSs+z
-	92fX97NNKOO1D08Xe56oXlvGUW4V5Z6uBV8b0R/56j9BZOfp7XBs/rSG7Io+EQN0V3YtCaCA2PKEZ
-	C+g8PieyuI4dNb8b0hGurAlV+Z+NTF+8xHh4a3jHwMk4tUdiZd3AzhH/2l1tpwSlCZw5BIR5ri1fq
-	xY46bK6KSVB5km3n9THEukRk2qYfh+YClgcvdQI/4aDeC6KmHJii9q12B+vs+hTuM5Xl5FoQKPHuH
-	W/7nz93A==;
+	bh=xZBZpJOXrdkaHuOpn0w2zetzH5/HkJnAy7D1BBguuaY=; b=Fh9wG6wPd0mB6AiK8ojXm4Kx6c
+	hTJNNgk5NBQk5aaPjzNXxMhHzZfobNol/KNJDWfgUM1o6tckLCt/WAyRtzykF8StC4xIL4TjsRBLN
+	iDG050monPEZ0RpLaqpf/ebuiIk1I8XAM4p+6+JOBMw+vOdUfNBPRKVeliaLnOz+iHAKQqGVI3GzL
+	LBYumTiv3lCOisN3W2EX5LT9q6uLn7NZKTb6m4px6mWZKGD/h9QpEha/8wQrgMM7jHi4UGmUVjENN
+	D1D2YUZcj2lvCpuDOSqAdPda26mZiQRS5JcXEfSOzOUiWzX8yhltx+Jnz3AF+qQm3XxqsTnP53aOy
+	zJB69Rsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgmdp-0000000FXtl-1cxW;
-	Thu, 24 Dec 2026 17:30:13 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xgmlV-0000000FZFU-3GNK;
+	Thu, 24 Dec 2026 17:38:09 +0000
+Received: from mail-dy1-x1329.google.com ([2607:f8b0:4864:20::1329])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgmdn-0000000FXtZ-2iyE
+	id 1xgmlT-0000000FZEp-2k0U
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 17:30:11 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F2E2D444D8
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 17:30:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA98C1F000DC
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 17:30:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798133409;
-	bh=dTU0cLACwixf2luUw5zN5MBksi9848cq0iAv8yFb8bU=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=e+lkk0g8IrlarQgBRqh5QDB9gtdOVt3rQE2SdjYt8w4DYlTVA2RMWu88qsiwb11hd
-	 WFXWIqBLsQSDsrWKt1VUCYzeteQYCyKpGiTjOGhBG4BAI4K14ZtjN5XaksQ3sZBNuz
-	 U4psqmlH3nLoR87S48B1wp1julZSy8O5s/q1iEFd9PvQDrG9clPmgdTXPY51b1Kv3b
-	 gus8Y/mKh76l/AlecRSyW+a724Zn078N6J1L6ZPpIokjuJOqRF6BhHZSZxkUV3NC1c
-	 3of9VMz+bD4fYjrsUwME9Rw0XOOq6+qg1v1IZo/cIgLCvCg0e+UBCBT8gQnJjfo9Mb
-	 WDTeFdd+v0i4w==
-Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-9a35cdd70d1so750667241.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 09:30:09 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGgMAmM1OjIRjaE8bQcxX+Xqt8yBRKruLRDIJXt9b1jJkZCrQxyQRYpSxP0qfvGT7G6w1MTQ6bQLsDzBKIJINIQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uGkIG2nRno5ohk4CX0OgwqhKn36H6hURP1/L2dZfwJRS4pCAR8s
-	76wABK1FBZmf3QrJNTH565qqFLPHMt5NcnH4yZJAcFg9TSudR+PZ4czbHTmld4/pkZWgIsFqvxN
-	ViZt1l/wwfWcqDwSrMgOk3Jqt0+8iZAw=
-X-Received: by 2002:a05:6102:dd3:b0:7d2:cc5a:f0bd with SMTP id
- ada2fe7eead31-7ddc000aed2mr3267788137.19.1798133408906; Thu, 24 Dec 2026
- 09:30:08 -0800 (PST)
+	Thu, 24 Dec 2026 17:38:09 +0000
+Received: by mail-dy1-x1329.google.com with SMTP id 5a478bee46e88-38a3a7cb097so5875659eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 09:38:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798133887; x=1798738687; darn=lists.infradead.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=xZBZpJOXrdkaHuOpn0w2zetzH5/HkJnAy7D1BBguuaY=;
+        b=gTdPUIb27O4G/iLLmBq0zBKRqgblOsHGt7qMMTxXsJfZI2xkxh9ErWOSbAVAHF9t88
+         ZOKAqUDJk/LWdUTBC4jT+XYw0xgTuMXxcmT0cy1I0IqM2h5aAX9w9yoPAg3+5kcwzuRp
+         H86LZBQRIN7NtTdpmn/e6XwgCmbviqzww8lquxWOxc0P1q4Pe7krClrUk9WbwAG+iw4i
+         O+8LCZp2MsmnqmiffbRygXvryBc/M9+qK1z2hTvdOf4hdGeIIgiKq+0f8SGiBURHtB/x
+         9JoXdMPz9n2TrQhFPmNaaWMkHNwyIbyDOBJrLwijgoAWKPujFpM1+J0QQF/6f5Vh8USF
+         ZbHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798133887; x=1798738687;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xZBZpJOXrdkaHuOpn0w2zetzH5/HkJnAy7D1BBguuaY=;
+        b=U9StXkm2siO1NmlHFl7HJuiqhnR1iy/kvcDtVBN3gpD7jEAz6MK8FhEnZ1w0zSJa9S
+         ugbeUup3MCkE5NPZLscbQhH0YGN7W16nS8E/+4DQCmMlQnaCXJWm2wYhceom5UAMi3Ie
+         ros4T2xX+nQD6x1uf0jiTC6mn83iUptzh9laxA7UQP7F4+g18UG2eXhMcdWmKManOiDA
+         QRpwFB2E/Kcr67BwIuH5Kx30vIRBqgWOgIWcySfJ0az8Af7pXr+qVKJIlKnqes8SalBE
+         qE9Tqt1IOACGpRKpE/PFkB6XQ8QdPmW1WzkQb+32qxXIUZBT1d0lf8t+MsJxI7NhbgWA
+         bx2Q==
+X-Forwarded-Encrypted: i=1; AL+hErE9/5BtFzNL6PxjGRf/wsSoEexm0qO0h/CZXq/QNiwNpLkpXAN5sZZLl8RYK+5ojiFOXF3U1mbxAWYj/8YY6PA+@lists.infradead.org
+X-Gm-Message-State: AB4q+uGBlnuTwwJrHqqkB9TBNMncDnS1vQkiX/tILXvRswR6ED3v4OIB
+	Ml7SZNjDtMl1ghhBmU0pu9q9MUN+yM9fU/Qpr+6sgC+EQCyzB5Lb2mDf
+X-Gm-Gg: AZFdTZf4BL4DrsFkxncZdsbhNkzNMT9G1fC/rYnvOlmGFitZSvV5/zZGCjzx3vsmZ0s
+	avF09Wpe7afoCVmb9RC1Uws932WFot2Akg6nwRMnjtRylmxx8jJoV/DArVaqtTmJm90XES6v8kw
+	Jv489AKU8VbO60ajThAM0zv14u1FTI9mh6oiwp2ZS/ee3UAH4XdUQfKXId6kbX/zdwtf0j28LJ9
+	6jg/XpH+F1Im+M/8E5Xd4VkQYpCaZWJmkEH20B+uc2yWy2CIF4iUFsEEWS11cb3EDvYHjV60xjN
+	eULLnQC35v/v/yzpPMDbmgTs8DnVqEKPf1fdr6U495TcOPo9FjnnxaoHZSt8VmiZQwLGO9ur8Nk
+	9i8fX5bUp4juXJb8ZumamJhPXiBmtEca5EZufV/hKrdjLKJGzMJyD9kX8a+8b6RSFH+/uOSwYUP
+	yRHZoNYTvbHm/Xna6FUGhje6DamXtREj08XrlssaAZCH4ht6iOKpbx0EcUb+Z4SIEy9Om3DgDdB
+	G0f34ktOqDz93HrvRgs8RzHdwQCVxl2QdeRLrkAchrMkshN+wtVOaU7adZDcq6qxQtyluUtKmsr
+	ht+bFEtrKkhbf3xM1NE481PfnDr4RrggGkVqWfxk0i2mAPUnOdqFu6MANnHXju5NBg11u3kC6JZ
+	3hNVacQ==
+X-Received: by 2002:a05:701a:cc5c:10b0:1b5:8f22:9803 with SMTP id a92af1059eb24-1c9b3734a21mr8070641c88.1.1798133886452;
+        Thu, 24 Dec 2026 09:38:06 -0800 (PST)
+Received: from [192.168.0.108] ([179.218.228.110])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm49907083c88.12.2026.12.24.09.38.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 09:38:06 -0800 (PST)
+From: Fabricio Akio <fabricioakio@gmail.com>
+Subject: [PATCH 0/4] iommu/arm-smmu-qcom: Vote for the MMSS SMMU's bus on
+ SDM630
+Date: Thu, 24 Dec 2026 14:37:55 -0300
+Message-Id: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
-In-Reply-To: <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Fri, 25 Dec 2026 01:29:57 +0800
-X-Gmail-Original-Message-ID: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-X-Gm-Features: Aa3M54qMtWES9C7U5XIA_jSLwxHkBszXCXEn2tIfJ6Py31glbLcDJn2ZmAXNy6c
-Message-ID: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
-To: Enzo Adriano <enzo.adriano.code@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Jernej Skrabec <jernej@kernel.org>, 
-	Samuel Holland <samuel@sholland.org>, Andre Przywara <andre.przywara@arm.com>, 
-	Norman Herms <dockseed@proton.me>, Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Oy2rDMBBFf8Vo3QnWw4+YUvofJQt5NGpUKjnRy
+ KEQ8u+V42wGDty599wFUw7EYmruItMtcFhSBfnWCDzb9E0QXGWhWtVLpQywi71uIUZm4BhXuNh
+ yhmPbjtY6ZaTXov5eMvnw9+z9Ou3M6/xDWLayVyLTda2DZY+J2TIBLjGGMjWDUTN2s5colTNox
+ 96RdqbzqLUZhlFqrZzrzFYVidk+Tafm/SWqYTa7X0iFMi4p1XGoUnCTIMF67cirI444fC7Mh+t
+ qf7fxQz0f4vR4/AP54RgvGwEAAA==
+X-Change-ID: 20261224-sdm630-mmss-smmu-path-9008aad241f3
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>, 
+ Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>, 
+ Dmitry Baryshkov <lumag@kernel.org>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
+ Martin Botka <martin.botka@somainline.org>, 
+ Alexey Minnekhanov <alexeymin@minlexx.ru>, iommu@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Fabricio Akio <fabricioakio@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798133881; l=2846;
+ i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
+ bh=AeXPuIUC+fY4tXXz8rAJBNjrgoI1hm85judL70Oy7n0=;
+ b=9GVtwNtOr0dsQUTxmkwJ+BasndeEF0VNl7Vk7DXfzdYakLkYxNwmeZuA1ZBqWaOFGJ0+FQzZj
+ cHfpJ8Y5kC9CYXiC3rgkvyDckG1zLUu+Jl4hZzIWT8Kut7AINRMvngB
+X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
+ pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_093807_702997_80693995 
+X-CRM114-Status: GOOD (  14.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,133 +125,70 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
-<enzo.adriano.code@gmail.com> wrote:
->
-> Hi Chen-Yu,
->
-> On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
-> > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restorin=
-g
-> >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
-> >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
->
-> Could we check PC on the Cubie A7S before changing all the banks on
-> both PIO controllers? Norman reported that with PC left at 0b10 by
-> the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
-> Both 0b01 and 0b11 worked for him.
+On SDM630 and SDM660 the MMSS SMMU sits behind the multimedia NoC and
+needs that NoC's bus clock: the vendor kernel lists it,
+MMSSNOC_AXI_CLK, among the SMMU's clocks [1]. In mainline the
+interconnect driver manages that clock, and the SMMU has no path to
+request it with.
 
-AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
-enough test case.
+With no other vote on that NoC, a Motorola Moto X4 (SDM630) hangs in
+system resume when the SMMU's clocks are enabled again.
 
-> That's a different failure from the -EILSEQ at 50 MHz on the A7A.
-> Norman, could you check whether your A7S still reaches HS400ES with
-> this patch, and whether HS200 works if you limit it to that mode?
->
-> > which states that the GPIO groups default to adaptive mode and that
-> > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
->
-> Which revision are you using? In A733 User Manual V1.00, section
-> 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
-> mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
-> for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
-> 0b01 as auto and 0b10 as 3.3 V.
+Give the SMMU its interconnect path, and vote on it with the helpers
+the driver has for the Adreno SMMU-500. Patch 1 allows the property in
+the binding, patch 2 renames the helpers, patch 3 uses them for
+Qualcomm's non-Adreno SMMU-v2 and patch 4 adds the path.
 
-Mine is v0.92.
+Tested on the Moto X4, whose board file is not in mainline yet, on
+sdm660-mainline's 7.3 kernel with the helpers backported. To leave the
+NoC with no other vote, the test kernel releases the boot-time votes
+and has no bandwidth in the MDP's OPP table. It resumes from 3 of 3
+suspends; without patch 4 it does not come back from the first. No
+other SMMU-v2 platform was tested; a node without the property gets no
+path and no vote.
 
-> Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
-> (0x02000048) on the A7A for the failing and working cases, and check
+Relation to other patches:
 
-On my Radxa Cubie A7A:
-- VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =3D =
-0
-  (Rev A)
-- GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
-  GPIO_POW_MOD_SEL settings):
-    PC/PE/PK (1.8 V)             =3D 00
-    PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
-- SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
+- Mainline does not show the hang today: the SDM660 interconnect driver
+  never releases the boot-time votes. [2] proposes to, with a floor kept
+  on this NoC; the SMMU is the consumer that needs it.
+- The series applies on top of [3], which moves two lines that patch 2
+  changes. Without [3], patch 2 applies to the wrong struct with no
+  error.
 
-> whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+[1] https://github.com/LineageOS/android_kernel_motorola_msm8998/blob/ce9ea8f125c7302ae9b2fec84f23a69271e957c3/arch/arm/boot/dts/qcom/msm-arm-smmu-660.dtsi#L131
+[2] https://lore.kernel.org/r/20261009-sdm660-icc-sync-state-v1-1-77b8d2501cb2@gmail.com
+[3] https://lore.kernel.org/r/20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com
 
-Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
-(PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
+Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
+---
+Fabricio Akio (4):
+      dt-bindings: iommu: arm,smmu: Allow interconnects on non-Adreno SDM630 SMMUs
+      iommu/arm-smmu-qcom: Rename the interconnect voting helpers
+      iommu/arm-smmu-qcom: Vote for the interconnect path of SMMU-v2
+      arm64: dts: qcom: sdm630: Add the MMSS SMMU's interconnect path
 
-  value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
-  ------+-----------------+------------------+---------------
-   0b00 | PASS            | FAIL             | forced 1.8 V
-   0b01 | FAIL (-110)     | PASS             | forced 3.3 V
-   0b10 | PASS            | PASS             | auto (default)
-   0b11 | FAIL (-110)     | PASS             | forced 3.3 V
+ .../devicetree/bindings/iommu/arm,smmu.yaml          | 20 +++++++++++++-------
+ arch/arm64/boot/dts/qcom/sdm630.dtsi                 |  4 ++++
+ drivers/iommu/arm/arm-smmu/arm-smmu-qcom.c           | 15 +++++++++------
+ 3 files changed, 26 insertions(+), 13 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261224-sdm630-mmss-smmu-path-9008aad241f3
+prerequisite-message-id: <20261223-b4-smmu-interconnect-fix-v1-1-af3def29c8c7@oss.qualcomm.com>
+prerequisite-patch-id: 0396387d2b7662f98e51e6b6ab954be97a4c7717
 
-Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
-passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) mat=
-ch
-the Rev B table in 18.14.6.1 -- including on PC.
+Best regards,
+--  
+Fabricio Akio <fabricioakio@gmail.com>
 
-> PF and PH working at 3.3 V would be consistent with either fixed
-> 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
-> sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
-
-Well that only narrowly covers the current boards. The driver should
-work regardless of what the board wants. Maybe some board wants 1.8V
-for other pin groups.
-
-The crazy part is that it seems there are different revisions for the
-chip, as seen in the vendor BSP:
-
-A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) change=
-d
-the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
-- BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
-  SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
-- U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
-  except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V,
-  1 =3D 3.3 V on all banks.
-
-Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
-bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
-your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
-
-  ORIG=3D$(devmem 0x03000024)
-  devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
-  devmem 0x03000024
-  devmem 0x03000024 32 $ORIG
-  devmem 0x02000040
-  devmem 0x02000048
-  devmem 0x07025340
-  devmem 0x07025348
-
-Once we confirm the Rev A vs Rev B split across boards, we can select
-0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
-mode per revision) based on the SoC version.
-
-Getting the SoC version over to the pinctrl driver is a separate issue
-though.
-
-
-Thanks
-ChenYu
-
-
-Rant: Who thought it was a good idea to change hardware behavior
-mid-production?
-
-> I haven't tested this patch. I don't have eMMC on my A7S to check PC.
->
-> [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf-O=
-S3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proton.=
-me
->
-> Thanks,
-> Enzo
 
