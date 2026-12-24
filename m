@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64B47606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F498606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:20:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z+YT40eh;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fc/FB+T+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3msLYm2a;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZODGVwcz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,72 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ztIMG411KyOQp9/cpBD1R8xE5G44M7q2URApGYaG3xc=; b=Z+YT40ehssuxeidFmHveFQi3Zo
-	yHUXGLo3h4OSsKpDcxlwh/nc32GSD9LJdno2fuyRZDiuZRVALvMd6Kzu2RD17pmN4TJfRWQbTBVjk
-	H2GxlvxgBYwbFfWRF12j7I6NXxh+N4VMlvIXxIrS5pFummbsyRXG7blMjC89gXDMr5NyHP5hIXnG4
-	xbaqPaHEBP06+iK9TuZ482ISeAT5wzKJ9DBaPoto2wka5pSzYVFt3QImPtASfeRlTgb37j8SnigyX
-	QEguLPnDDW8/boJKUgZLzjZg3Epl6KhgMemo8eF0gAYTtykQBeiHYrF3CG3BD6KrWozCvDXcyjz0l
-	B9dpNrAw==;
+	bh=CO3xksDEgtwHyGMqL4cQmxTgaHPbGV6t9oMo2bWcKzY=; b=3msLYm2aoPPbI84x/TLTOlBkDX
+	bUBEpINyjzWYWN0tPquMpactVYpOWJBh6fru+sR8bdCdzUQypiEmpWiemc7PQJgXF2//ZUn0+aNRh
+	1AdUzK+XvTPGB4n1vpIMDPfWBdMTBpyPIc4Dgff7H3bRSRSBEEr6i2b65T9ZmPZyxMDIgx1riGCWo
+	2gT1Clm46k/JIePTEmUNHPbgfgThidpuduTh75RL1KEh3eLEYiB9Ee6YEqtWh5Blkh9Ee2nmlm72j
+	11+CnqyZtw95BeCX9a97GCaGOtzBrUWz7tnle9XCcbIJZnPjekmV6jDbi6aPVQt+x5wbkeXNJJThO
+	ChaNiZcQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglXt-0000000FSc0-3npV;
-	Thu, 24 Dec 2026 16:20:01 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xglY6-0000000FSml-2Ccp;
+	Thu, 24 Dec 2026 16:20:14 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglXa-0000000FSKF-2zb2;
-	Thu, 24 Dec 2026 16:19:42 +0000
+	id 1xglXa-0000000FSKa-4407;
+	Thu, 24 Dec 2026 16:19:43 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 29D2A447E1;
+	by sea.source.kernel.org (Postfix) with ESMTP id AC1CF4482A;
 	Thu, 24 Dec 2026 16:19:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798129182;
-	b=fwInpW4n8C4+WxsTFrzbGq4rhGUWFrP3j1GpugJCrDoG4QovGniMDq1gw1kcGm8+KM8+
-	 80p6ZVd9azj5qRMS7M4FgtXLVpBAe4Ah4b3aCHxxei2z56qSi5qFOq3L5+0j5kebw1HRl
-	 VRw6l4j5Bu9Zcdk8z5zGkOKz+873kgXRjAy8iCFYdsHlAxmHQ6w+7hOKsRh8wvaf7OMQw
-	 D/53301hbPopdN8ggLgCoLMLg8Ik2SOIbkkLtIDkfhRrskYyARgsqw3w1Shf1YmcV0+hs
-	 9sZWkLdMbdLqHAhpPtsdHcJmHSMRpHoQe/L+odUXT20u6eW1ANalfemxDbRt5vOfIiQ==
+	b=iUH11WHoykl+M1A7YhnKiY/4c5twgtQPOssUYibMrLA91aERvvai5nsnf61Wwu8qJvfT
+	 k5pDBSHwn9xTSnx86cZ0WG3t7wjivWrC+MJnrD8v4d6ccQ2Bcd5jKLBxFuBqP9aIZ2em4
+	 90CxneNnSzlT+muiEFIupmj3iGVAeGJJnHui3Jk8TEybMq9f7DGbO8zG/TWzMVaU37ArD
+	 poGpZQtBkg0UVSe/7Zr+TSSVr8coKhG4xK14zKWPsv0d/h2+GZPBOvrbnsfSvtlVwNmue
+	 v1G1EfoFYOGwjS4FL2y1J0orNlEayAQ/23CAoJYRZoIDBmbnWqFdDj1G1pm2xxFf5Kw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798129182;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ztIMG411KyOQp9/cpBD1R8xE5G44M7q2URApGYaG3xc=;
-	b=pTrkIrgUBujfZ+0vurCqVEx1+MeqNNXY+0llWy1FBUkrArTr/VWNEJbFp3ux8dfL0efa
-	 POqEf3Iv1YxJ/yClVSq/6Ba7k08s4BiCXE6DisjC/VsaDI9kycBqS5b3e3JOtEMdap4w/
-	 NmTAqWLJhTVb8L5pFhBp4cVuYfpHxyTuu+KfyLrYgUuVbh7xQ48BZVknlePfeNRFwdI7T
-	 E4axcabDEHTYSjsczqn0xoYBVGnT1kfCsaHtohOJPYTEbtyQ27vFvGxlfDq1mSnbFkbPt
-	 td54zmwFHFgv3ottYoR7gUTkd7Orjim06vGh2TYPYoIX9g5WLZum7Rdjt0Dg4vYjPBg==
+	bh=CO3xksDEgtwHyGMqL4cQmxTgaHPbGV6t9oMo2bWcKzY=;
+	b=uDbZTbkFXqdZNRNHGiIH3jJoBsdluh0Pq3v+m6VBCN/DzsMAO3t5g5Fqa4go8+HqWiaV
+	 ZMZDu5wRqvFjE4veWQju6AN5t/Fr4V/wOandOsXzmsaLW7/YjknfRpEBe9BiqMKKAdLOg
+	 pEQzutBILO66zLdN/5rBpVhW3L5+ryPmA8+r/Qi7MsKnSyXVImbew5K9QWlhqSJxiXBWE
+	 SXaVFObSHhdAiZRTd3yFaahuAPyEKVHmZQTY/ZQgW3z3PyzbgOYqMhiqM4z3sRNRyzlDF
+	 mFKZZc8SYNwPFB2Dl/kePM1eyMgyE5p5bz2yGJskRVBxWMk1h9KBJY/rn1mSkyASDqw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 64B3C1F000DC;
+	by smtp.kernel.org (Postfix) with ESMTPS id E52941F000E4;
 	Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798129182;
-	bh=ztIMG411KyOQp9/cpBD1R8xE5G44M7q2URApGYaG3xc=;
+	bh=CO3xksDEgtwHyGMqL4cQmxTgaHPbGV6t9oMo2bWcKzY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fc/FB+T+apCG5shAoxGRKYuO0Tj7X3YfMF81bxZF+LQeiS6D5CBwbmJDLA8w/8rbh
-	 MXgxUjJKswqe5HdE/cmq1vwiv2IUtPtgKac9i29gWjlLk3B36P4FMxQkxsi7/gO0Jc
-	 +STaSAh02VsHCxtSC3aLhVSMz8JCFQCg7Cmw+03mEYgAyad2mCEZVavTYP9jZczaK2
-	 DwAD3cEBdtC/lCicxqUHx1mY8y0qGhwN+5NWDlOdtVOhlJ0tn6cooSmI5NGwjo55Vy
-	 8+68XkOn6nHBmvcrXKzO8O+qoi5RAVc/TBrIOM5h7Zkz6TrMpvp/kzZFx5d4xuz41d
-	 yXy9Iy3V1R03g==
+	b=ZODGVwcze+lQreYag2uMa/GSk9o2UO2hqUzgLPulSTmm4BRpJKwP/EK79/j+kuzur
+	 447yp4HkgxBxNQqF5QT9XuwdaRy9RmgKuAbzYZQwv3hVz3WgBYnQCKLrCgQUlysUyN
+	 Q+5W2j9U+bhyD6kGbldYQcYcRTck1kEK0eLit3ybUAzP9qWk5xS3X+DJITa1gIvQxD
+	 QAM9gxHBIzNPrqvqMOFrEmoBjkTlesU457vb8J9C/Mw6yw2jCVlLogQ/AMUcvOKbOy
+	 7SpcWUhHn6D3DIK6V0G2iuPPVFl0H3W7MIK1wJaWmkQ/IH4SHkiWi8PYLP5zdZHh6t
+	 ilHwGLOD49kdQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EBB305760D;
-	Thu, 24 Dec 2026 16:19:40 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 768B057615;
+	Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
 From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 00:19:40 +0800
-Subject: [PATCH v2 3/5] arm64: dts: rockchip: Add speaker amp and HP detect
- on Cool Pi CM5 GenBook
+Date: Fri, 25 Dec 2026 00:19:42 +0800
+Subject: [PATCH v2 5/5] arm64: dts: rockchip: Enable the NPU on Cool Pi CM5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-coolpi-genbook-dts-v2-3-ecb1fac4b5aa@vip.qq.com>
+Message-Id: <20261225-b4-coolpi-genbook-dts-v2-5-ecb1fac4b5aa@vip.qq.com>
 References: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
 In-Reply-To: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
 To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
@@ -89,11 +88,11 @@ Cc: Andy Yan <andyshrk@163.com>, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129179; l=3392;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129179; l=1775;
  i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=eTrJhCdK4MLIrreSQGuYgnpC5PuOseXl9aFqLw8JTNo=;
- b=F027NrWObT3IC4H+KnY7xcb5oTmDMDd51mF7CyMNt/n1itjnMxJT5QlxktIiwZtxAbE2vSjFM
- 9LeW0hxjR06DTpzRYgFd2sVIOByUqPKtEmSZDa8Hg9TuiiIJDMZJan2
+ bh=+KOr3xyCiYnk5BliDOTPJCAfyBSjjP6XWmF/yoBLgRw=;
+ b=auqYFnrlvPzMFU/xqm6ILIazYSRvkUy4/AEuZx1wOq4CL5sMTMXeGAM2qGgF45kR+/DMt9+2S
+ NK3O8dAMJGWB0CfSHKhH8PfEIbRbhRFur81nUlkpF7WRV176Pr9YbYF
 X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
  pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
 X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
@@ -121,109 +120,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Replace the inherited generic audio-graph-card node ("rk3588-es8316")
-on Cool Pi CM5 GenBook with a dedicated simple-audio-card node named
-"coolpi-genbook" to describe its GPIO-controlled stereo speaker
-amplifier (GPIO1_PA6, active-high), 3.5 mm headphone jack detection
-(GPIO1_PB5, active-high with pull-up), and separate internal (MIC1)
-and headset (MIC2) microphone inputs without breaking the shared
-rk3588-es8316 ALSA UCM2 profile used by other RK3588 boards.
+Enable the three RK3588 RKNN NPU cores and their corresponding IOMMUs
+on the Cool Pi CM5 SoM, and wire the existing vdd_npu_s0 regulator
+(RK8602 at i2c2 0x42) as domain-supply on pd_npu and as both npu-supply
+and sram-supply on rknn_core_0/1/2.
 
-VCC-supply is intentionally omitted on speaker-amplifier because no
-carrier-board schematic is available to verify the exact physical power
-rail feeding the amplifier.
+The vendor devicetree shows that the single RK8602 buck regulator on
+i2c2 feeds both NPU logic and NPU SRAM on the CM5 SoM shared by Cool Pi
+CM5 GenBook and CM5 EVB.  Leave regulator-always-on unchanged on
+vdd_npu_s0 for now since dropping it has not been verified with a full
+rebuilt DTB yet.
 
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
- .../dts/rockchip/rk3588-coolpi-cm5-genbook.dts     | 54 ++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
+ .../arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi | 34 ++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-index 66e641d99..dfb53b360 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-@@ -16,6 +16,8 @@ / {
- 	model = "CoolPi CM5 GenBook";
- 	compatible = "coolpi,pi-cm5-genbook", "coolpi,pi-cm5", "rockchip,rk3588";
- 
-+	/delete-node/ analog-sound;
-+
- 	backlight: backlight {
- 		compatible = "pwm-backlight";
- 		enable-gpios = <&gpio4 RK_PA3 GPIO_ACTIVE_HIGH>;
-@@ -38,6 +40,40 @@ charger: dc-charger {
- 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
- 	};
- 
-+	es8316-sound {
-+		compatible = "simple-audio-card";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&hp_det>;
-+		simple-audio-card,name = "coolpi-genbook";
-+		simple-audio-card,aux-devs = <&speaker_amp>;
-+		simple-audio-card,format = "i2s";
-+		simple-audio-card,hp-det-gpios = <&gpio1 RK_PB5 GPIO_ACTIVE_HIGH>;
-+		simple-audio-card,mclk-fs = <256>;
-+		simple-audio-card,pin-switches = "Speaker";
-+		simple-audio-card,widgets =
-+			"Microphone", "Mic Jack",
-+			"Microphone", "Internal Mic",
-+			"Headphone", "Headphones",
-+			"Speaker", "Speaker";
-+		simple-audio-card,routing =
-+			"MIC1", "Internal Mic",
-+			"MIC2", "Mic Jack",
-+			"Headphones", "HPOL",
-+			"Headphones", "HPOR",
-+			"Speaker Amplifier INL", "HPOL",
-+			"Speaker Amplifier INR", "HPOR",
-+			"Speaker", "Speaker Amplifier OUTL",
-+			"Speaker", "Speaker Amplifier OUTR";
-+
-+		simple-audio-card,cpu {
-+			sound-dai = <&i2s0_8ch>;
-+		};
-+
-+		simple-audio-card,codec {
-+			sound-dai = <&es8316>;
-+		};
-+	};
-+
- 	gpio-keys {
- 		compatible = "gpio-keys";
- 		pinctrl-names = "default";
-@@ -164,6 +200,14 @@ vcc5v0_usb_host0: vcc5v0_usb30_host: regulator-vcc5v0-usb-host {
- 		pinctrl-0 = <&usb_host_pwren>;
- 		vin-supply = <&vcc5v0_usb>;
- 	};
-+
-+	speaker_amp: speaker-amplifier {
-+		compatible = "simple-audio-amplifier";
-+		enable-gpios = <&gpio1 RK_PA6 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&spk_amp_en>;
-+		sound-name-prefix = "Speaker Amplifier";
-+	};
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
+index 1791de390..3c7aaddb7 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
+@@ -284,6 +284,10 @@ &pd_gpu {
+ 	domain-supply = <&vdd_gpu_s0>;
  };
  
- &edp1 {
-@@ -298,6 +342,16 @@ &pcie3x4 {
- };
- 
++&pd_npu {
++	domain-supply = <&vdd_npu_s0>;
++};
++
  &pinctrl {
-+	es8316 {
-+		hp_det: hp-det {
-+			rockchip,pins = <1 RK_PB5 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
+ 	hym8563 {
+ 		hym8563_int: hym8563-int {
+@@ -304,6 +308,36 @@ yt8531_rst: yt8531-rst {
+ 	};
+ };
+ 
++&rknn_core_0 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_s0>;
++	status = "okay";
++};
 +
-+		spk_amp_en: spk-amp-en {
-+			rockchip,pins = <1 RK_PA6 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
++&rknn_core_1 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_s0>;
++	status = "okay";
++};
 +
- 	hdmi {
- 		hdmi0_tx_on_h: hdmi0-tx-on-h {
- 			rockchip,pins = <4 RK_PB0 RK_FUNC_GPIO &pcfg_pull_none>;
++&rknn_core_2 {
++	npu-supply = <&vdd_npu_s0>;
++	sram-supply = <&vdd_npu_s0>;
++	status = "okay";
++};
++
++&rknn_mmu_0 {
++	status = "okay";
++};
++
++&rknn_mmu_1 {
++	status = "okay";
++};
++
++&rknn_mmu_2 {
++	status = "okay";
++};
++
+ &saradc {
+ 	vref-supply = <&vcc_1v8_s0>;
+ 	status = "okay";
 
 -- 
 Git-157)
