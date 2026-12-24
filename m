@@ -2,90 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B957606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98280606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t9vErXRo;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=aD/2oyIu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sLgvORGS;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=0eQKr/J+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=9DA/IWCO/qlshMsJuv55GQGkuOukPTXTzJcA+6uyTgY=; b=t9vErXRoo+de5YM2JL0NZ4FLFp
-	pGx89LXn392Lh2RowQaVZYc/F8Lg8gY2P3TT36lPkVqMCMIqoeAwamwO+ETQdYdfsREzF3Yd8Apdt
-	GvnAZ5iLaUcJXstuYYGWPpyPPEByGHl37fMvxzb6EWlgwD+ASltZ7Jc1Pn6v3VEinpXm37yO+cnIj
-	GYi9Z22S71RObHQ6l9OKs6REFjDK0YCS8x2+GLXSR2CuuKRnp2d1balgCTidOmh+e7p50eyg6bz9S
-	lG3kYRGu+s3/uP95tMy1t8vGu4Um8qbCXT5DOEqiDHIZGT9OhRE6Kc/DVWMqPCgY1BAgPKXCSFpJW
-	fK/S566g==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=; b=sLgvORGSkYj3YN
+	paKVrezj2FeglFnO3V5lBlW5dWBatdbDmzXijNOA+Y3Th7N4S7ie/sq7lgOU50NI25uHYypvXJGMC
+	20anAAfmwjDEWSoA36jGYsh0m8PIl68uOYg8CfZrdpPOyrqS4yfPJXpSXQTa4kLFgV5Er5wjov6sG
+	LXUa1VCpvq5Yj8MAM2FKKAIkjQOgmBbLOjGErX/3HnoexulmBCgPCJpkkBuu5tgaCLTusxOLP8Wem
+	yPneJ82o2SR01ern1Dh9iZoHvLINe+P2LbAVk0JzEQzEEm2m6a7hicbg/HO0FbtzGrGG+dGZPTC+h
+	qCxhv2Uh6dhnxwTOoqlw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiX8-0000000FAE0-18CB;
-	Thu, 24 Dec 2026 13:07:02 +0000
-Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
+	id 1xgiXG-0000000FAJU-2CPu;
+	Thu, 24 Dec 2026 13:07:10 +0000
+Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiX4-0000000FACH-2MQX
+	id 1xgiX8-0000000FADP-1TqH
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 13:07:00 +0000
-Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4efcbe2087dso1823454f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 05:06:57 -0800 (PST)
+	Thu, 24 Dec 2026 13:07:03 +0000
+Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so26060945e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 05:07:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1798117616; x=1798722416; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=9DA/IWCO/qlshMsJuv55GQGkuOukPTXTzJcA+6uyTgY=;
-        b=aD/2oyIuwqj/KQ+A4zZSmBSPGVk/OTj1ZwWVaUAum4mhzDek5bnp7uByc2yzI5jUTR
-         GfOB+DNpNSA8vK6yMHVLvduBxPcSgBK3w4cqcuE3hKLwO3GjwuTdesBSWxGhNVq7Qgbo
-         bdLgu0PSeZthpWYJK0E/qA5x7A5q32kE801RUcqpe8x53Uw6dUBghs+YSlE+flqsXI46
-         sJnkRhdmL9SA0GVECNRFSv18xmu9+rxvof6NyQw7++l8p0WNLQCdAdUVVlaJYO4DEphl
-         HlpvswhNKagjhTKL5CEeaYxNSZdM4cYm2jQvMmbggDdMN+SULrgPlbeLvtNTWQqx6n6s
-         ATDQ==
+        d=flipper.net; s=google; t=1798117620; x=1798722420; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
+        b=0eQKr/J+h8uJ89ID0Yobrm3/j3KcMu2RtMdM5FCcm5AV91x7f7RFO6xnuXj2iAXvCt
+         mgnp+mU61qDazrD7AnXZheUVRvlssp5vF8/yQxEurlcnZMwr69ZXGDrWhvmjteSnNVq3
+         nNCQCF/ESBva0ijtzdndsiwFFytMbzPN45wAIDLz+jr2r0g7+bfX1SZXpB8OgtivDG3+
+         KPjS0i0cG+GG76W0nIyb5mctpbd7aYeNXOc7x866JNhoYhs4XH7T09XA5fUcXAYgwqq1
+         nfIOIgeZoEIZwftfy++xg7r6TR9vOWlui/67AESVDHDEzdFRCmX8os2b8zfNurrj4PMO
+         31IA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117616; x=1798722416;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9DA/IWCO/qlshMsJuv55GQGkuOukPTXTzJcA+6uyTgY=;
-        b=Cbj73DDaH14mAvOEiA47Gsw+MoG5DASFT7HNwTFq4YNw4vy1GB7bEcY3RNVNIo9caR
-         grugUymbUqz3UNnKNmmfUIkRChOlOtaNmk+r6wRXVSJuSGdZa4ziBVpwKM8z91RUkuLs
-         TBOjw81GyHkoIb9+mFBxGgOqMOYyANKUb3O2KaMOwTlqbPGOpdwuf6hL2A3kv5hSTpx7
-         bX4nvHt54wcv8QRvE8ZgB/qPhXTbWRWfuLq0i0Lgp/bGxVeuLSTSBAqRm0hEFgLNdMro
-         HEZLNh6Sg0nIutSYCpsAJOt8Oit5lMNmFJGRgBt1iaamCcLma2chjA3ngAKftELXToDl
-         Wsgg==
-X-Forwarded-Encrypted: i=1; AL+hErH7vFI8d8J8QaVQnNGSUKqA8kEXeaUj0ACo4BCG7B/PxPKrbKeZQSD3ewW8ZK/7J76iJq5pmGzEgNxu6vVFDuZN@lists.infradead.org
-X-Gm-Message-State: AB4q+uHg7IylN2kxiknxmBF5WIC+hDWZpi6UzTwdLOPiBk/sMabmi0oP
-	CNTp4N+YIcGEeAZXnrHI5zLyA3UHyA6wPdnE/Va06Voomy4xBs1cqZFBKrlsZg6lizo=
-X-Gm-Gg: AZFdTZcvQ6Ln0b15ARuy7cNczfw1z9dQtc/YJDQ99s3opx/ObsdnGbYZ55LeQA8hZ98
-	OE4XTuXXyJvxySwvrjlxaOIgAWJQxx3qFgki/5jNpjBHrP0xzf9Fulr2TbbWNowpXFMVfkL2z9s
-	e1WLuv2Z68gNRvmFz/USM1AbMhyhzzRUx716DirJ+Whhg3CvecBwf0kwNHUCTpsmdhLR2SQ8gSW
-	yidOY/ExeFtJuyMJ3Nb9f/Hc8a67s5dxp6y+6XVxvVqFOU2BEBzxG27TL7KG/EeP3KQeIzL1ezI
-	yDX01hqh5c7zrZbvwkt9sNCgtWErx/Udz+ZBIEtdfy8OxDfiHAZf6JXJGyPXurQo6jhhN3wQDew
-	HQxtGGCRHJu/9XX7z2IHwlZD7f29DBsfi0TITja2TubDhjsTwjmuvJEpxJWBitwdAr8UBbpRwJX
-	kRs99Un7/YzJJ5MMBXT3Eh4PPqxIs0ucBMVNIA//zMzuSfw9ulKAnpZ718SGOqJciIl7yuqeNJN
-	JjJIN8ifANUwR9Mn71b4RHGTpykPJzmWgx6bLJQeylNEfrL3MepCxyn+l8hOYv98++juAgAROIm
-	7tLLprhHmWydMQay0au5qnC0+W+G/bCmWRd9XA/Rhkx3ZgGyvY+yC3OeKhwrKLoK/c8=
-X-Received: by 2002:a05:6000:4283:b0:4f1:5210:8d0a with SMTP id ffacd0b85a97d-4f152108ea2mr2161513f8f.2.1798117616304;
-        Thu, 24 Dec 2026 05:06:56 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798117620; x=1798722420;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Shrsb6ttcAlgZtZK0VBAnvj/jFVDKrn8g8fAYSfeHr4=;
+        b=tVTrsPgTAsuLSLzX8adEFyv7/ALM702C5d7xpeBfVqqcc8uvVjxSptYIBruI+lAvmc
+         TXKGGeeZKmWhNUokQLQcGNRtUzJfgzjLqBOMraaNTCvxEL/cNRbkBu7n3UC6QJEMJunW
+         mqqxpJ/J9Qyn700uGguKf2tSt0xTjTwAHVCuGZ5d9+jR59sXbqzKiRiTMpvjEBCK1nmJ
+         yKpFm5x5WZLLJISd33QOpP+PTyywuxAWekUD0g7+moba1EdNFAGtEPhxoY08/KYfSEta
+         WvgmxM15oT923a+Gl3Lj0gw0OoVJpBX5yr1XsC4BUHC2h4A+6p+UitLTzORn0aaW+y4s
+         UO+g==
+X-Forwarded-Encrypted: i=1; AL+hErEcNrvj4Ha4ctZl+nkiEZX59uJz+QNSgP/8MXKBYHVNGDBkYlftonD0zNVFT3r1ARrJbCzcyZQBUpqZKPpLr5Pr@lists.infradead.org
+X-Gm-Message-State: AB4q+uGPO1n9cpvokbWJg8ZBSEpZcmRe3mmncs7Y6pz5FORGi5G1BKNV
+	2tejoIPEiC+zeElVm/XXvg8cTHLL2aDQ1SnplnHc1OTeSv+gQ28H5uHhPjZEucsWM6Y=
+X-Gm-Gg: AZFdTZdCVbUevTFGaEyhlaxj9yqdHxw0U8oQ0Ra3Elp2KSqHEW0WTcrY/0B3j4ynsRz
+	A5XXHb1kv2dc4r5HiytDBXQj/EWlZtzTocbSlrnC9wQpxx9AUq/6vU4TSYh4YUXyAe8uWNO6wfw
+	IO1HQdPm4HC+F9wWohcTF9uW3CNBJdDdfDk80OKUWSqwamNZLUqiRd1n4X7EaGCd+JB7BzlRmVX
+	KcDAjd4G4e7VyR3P/CcEdpEP3v89QJEGcZNtoH146E4k7E3YsRh7zV9Q2TCQAfm2H3w5B1FvErV
+	VCpjVgseiAxxhyxzWE0SlRyagvia/e1OW5wuFRnEjFyvEZfM/AbKsxqJkOOd/YZDUEkwsKHmFUy
+	L+lzb8iTB/t2BNuXjZ801ChMMCdUn3PWQ798UsLQdYNdOvI+0/QSAczvjwZI+ppv2YtXWFpYxAt
+	7OeelS7nyjcjRUMy6p3yCpwu7NWHrrCB8MK5wiN8geJxSuvsdAnvVf/fd8Oxd+4y6uNCq6dGVFn
+	9nofVMwGbbQJ6oQ1mbN8CXTKFFYdZq27IAEJzmITJHPg95E4DpelB7f51OsyvW0r6B846NlpsDy
+	LXCk7N8ChCboKJPHWjbTPhNF3yjbh8J3GFiYSdEEsylQOmM0u5YatwX0eGxZurzSw4s=
+X-Received: by 2002:a05:600c:a114:b0:4bd:97b4:bf3c with SMTP id 5b1f17b1804b1-4bdcce21d0dmr157789905e9.1.1798117620423;
+        Thu, 24 Dec 2026 05:07:00 -0800 (PST)
 Received: from alchark-surface.localdomain ([5.194.92.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.06.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.06.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:06:56 -0800 (PST)
+        Thu, 24 Dec 2026 05:07:00 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Subject: [PATCH 0/6] phy: rockchip: samsung-hdptx: Describe and manage the
- PHY supplies
-Date: Thu, 24 Dec 2026 17:06:45 +0400
-Message-Id: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+Date: Thu, 24 Dec 2026 17:06:46 +0400
+Subject: [PATCH 1/6] dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add
+ supplies
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ6CMBBA0auQWTNJO9gavQphAWWUUcCmY40J4
- e5WXb7F/xsoJ2GFc7VB4peoPNYCW1cQpn69MspYDGTIW6IDpnvjjh6ncRHUHONcamzMifzALvT
- WQElj4ou8f9u2+1vzcOPw/L5g3z9rRNTCeAAAAA==
-X-Change-ID: 20261224-rk3576-hdmi-supplies-30926be5ca10
+Message-Id: <20261224-rk3576-hdmi-supplies-v1-1-de2670cf7eb9@flipper.net>
+References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
+In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 To: Vinod Koul <vkoul@kernel.org>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
  Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
@@ -102,17 +100,18 @@ Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  dri-devel@lists.freedesktop.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2915; i=alchark@flipper.net;
- h=from:subject:message-id; bh=G8iBAw8wb4LFGWgBymDzVhW5ZOAcn+oYV64XduN+hww=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSryWTC/4YW6UGLo7+oyJ7f2oLVl2ay79FpOcFdL+7
- Kv5HcuGjoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- 0EjHWMeIgYtTAKY6l5GR4dlTHQmFyRsbH0/6a//Mc55v4A+mNRvuegm98n3z0y8yQI+Rocvtxbz
- Tix2/xSxcd8vypV7Twpe1G6P1uL13TtydNaf4CgsA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1827; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=PRtOLUds8f+0KMTfQkSnEGkmgdszyI1pUUxCTRzZ1HI=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSrxm5/a/8OHDcf0Upe7jTNkd52qiX3DwCwbt3s4ks
+ PGt8PPejoksDGJcDJZiiixzvy2xnWrEN2uXh8dXmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
+ 0EjHWMeIgYtTAKY68yXDX/EtSS/Zv+6NEKj4oB6jKlfZEJostajtwYaMHoZXJk/UzRn+cGxTEjT
+ gic/m8DezXvPrfYdVWKyGG4/qd9WlXqJtZ4w4AQ==
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_050658_620971_950EA98F 
-X-CRM114-Status: GOOD (  15.08  )
+X-CRM114-CacheID: sfid-20261224_050702_444774_B4223964 
+X-CRM114-Status: UNSURE (   9.53  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,62 +131,51 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The HDMI/eDP TX PHY on RK3588 and RK3576 is powered from a 0.75V and a
-1.8V rail, which neither the binding nor the driver know about. The rails
-have only stayed on because most boards mark them as always-on, or, on the
-remaining ones, because the RK806 regulator driver always reports its LDOs
-as disabled, so they escape the cleanup of unused regulators.
+The HDMI/eDP TX PHY on RK3588 and RK3576 has two supply domains: a 0.75V
+one feeding its digital and analog parts, and a 1.8V one feeding its
+common and I/O parts. Boards typically power them from switchable PMIC
+regulators, so they can be controlled at runtime.
 
-Three boards depend on the latter: RK3576 EVB1, RK3576 EVB2 and Khadas
-Edge 2L. Their 0.75V rail is not marked as always-on and has no consumer.
-Once the regulator driver reads the LDO state correctly, the cleanup
-switches the rail off under an active HDMI link. On RK3576 EVB1 the
-display then loses its signal for good, and the system locks up once the
-display gets switched off.
-
-Describe the supplies, make the PHY driver request them, keep them enabled
-for as long as the HDMI controller is bound, as its registers and DDC
-depend on them too, and add them to the three affected boards.
-
-All other RK3576 and RK3588 boards with an RK806 PMIC mark these rails as
-always-on, so they are not affected.
-
-The patches do not depend on each other at build time, and nothing changes
-for boards without the new properties. The RK806 regulator fix will be
-sent separately once these changes have landed.
-
-Tested on RK3576 EVB1 on top of next-20261221 with the regulator fix
-applied: the 0.75V rail stays on through the cleanup of unused regulators
-and while the display is off, the EDID remains readable with the PHY
-suspended, and the picture returns after hotplug and after switching the
-display off and on. Unbinding and rebinding the display and PHY drivers
-works too. With the supplies removed from the device tree, the same kernel
-fails as described above. The RK3576 EVB2 and Khadas Edge 2L changes are
-only build-tested.
+Describe both supplies.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
-Alexey Charkov (6):
-      dt-bindings: phy: rockchip,rk3588-hdptx-phy: Add supplies
-      phy: rockchip: samsung-hdptx: Manage the PHY supplies
-      drm/rockchip: dw_hdmi_qp: Keep the PHY initialized while bound
-      arm64: dts: rockchip: Add HDMI PHY supplies to RK3576 EVB1
-      arm64: dts: rockchip: Add HDMI PHY supplies to RK3576 EVB2
-      arm64: dts: rockchip: Add HDMI PHY supplies to Khadas Edge 2L
+ .../devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml  | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
- .../bindings/phy/rockchip,rk3588-hdptx-phy.yaml    | 13 ++++++
- arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts   |  2 +
- arch/arm64/boot/dts/rockchip/rk3576-evb2-v10.dts   |  2 +
- .../boot/dts/rockchip/rk3576-khadas-edge-2l.dts    |  2 +
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c     | 21 ++++++++++
- drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c  | 47 +++++++++++++++++++++-
- 6 files changed, 86 insertions(+), 1 deletion(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261224-rk3576-hdmi-supplies-30926be5ca10
+diff --git a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+index 7a307f45cdec..70233e923d1d 100644
+--- a/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/rockchip,rk3588-hdptx-phy.yaml
+@@ -46,6 +46,17 @@ properties:
+     minItems: 4
+     maxItems: 7
+ 
++  avdd-0v75-supply:
++    description:
++      Supply for the 0.75V digital and analog power pins of the PHY, i.e.
++      VDD_0V75 and AVDD_0V75 on RK3588, AVDDD0V75 and AVDDC0V75 on RK3576.
++
++  vddio-1v8-supply:
++    description:
++      Supply for the 1.8V common and I/O power pins of the PHY, i.e.
++      VDD_CMN_1V8 and VDD_IO_1V8 on RK3588, AVDDCMN1V8 and AVDDIO1V8 on
++      RK3576.
++
+   rockchip,grf:
+     $ref: /schemas/types.yaml#/definitions/phandle
+     description: Some PHY related data is accessed through GRF regs.
+@@ -115,6 +126,8 @@ examples:
+                  <&cru SRST_HDPTX0_LANE>, <&cru SRST_HDPTX0_ROPLL>,
+                  <&cru SRST_HDPTX0_LCPLL>;
+         reset-names = "phy", "apb", "init", "cmn", "lane", "ropll", "lcpll";
++        avdd-0v75-supply = <&avdd_0v75_s0>;
++        vddio-1v8-supply = <&avcc_1v8_s0>;
+         rockchip,grf = <&hdptxphy_grf>;
+       };
+     };
 
-Best regards,
---  
-Alexey Charkov <alchark@flipper.net>
+-- 
+2.56.1
 
 
