@@ -2,44 +2,44 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C17D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 08:09:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C30A0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 08:09:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YSsRl2XM;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WKIgzEL0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eSYZzIg8;
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f/S+TDfB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VJJP+j3B/CyzbLCuxwjF0SZJItTP27+/4D5k+FtsjZY=; b=YSsRl2XMJvY7zX
-	DpJ1cTtL95YTuCJetvWBOUHpbc//axupC2qkJkxpEnCYhOCP1OfY0GJ+rITugIeFM3s41Vb3UJ4eK
-	eY8jT6Tud2/1f59D+ONFTWsCAEAkGPE93iAqkjefSEpHxva0nSAT8WiRWNt0i2vD7KCdafiyEdhr/
-	TQBUkmtrHEWTpMY35PGfMWqa3B3ZfZqroCDwr9lmW1NSA5L26w7zqQGz3EHc255kRhqysXsB/zZY7
-	7EUkDIoOIbKIVBGqi8/7zlXJuj0l8TxHuXRbR2ljuxNc8nNPUo1BnuZFYasSFJX5V4YEWW6h2yYoU
-	K5bYaELvWWtmtrW4R7fg==;
+	List-Owner; bh=YlU4CDD4qDwy1WrDxuZi3185mht/muEJMRslsRgsN4E=; b=eSYZzIg8Vrytpo
+	+rBThRsVQIn4v59dSCUOjD7MYak5NBaCswUWut8B09/PXPkJT90NmPEKfhDwzznxiDtbPpxyjYl7S
+	8ElDUJvDULRejDG25PyPwLVnCsbtM8Els+6QyIqcRFqCPO2ORQj8YhrMIbVwSYK5aWHIMGi9ENIpQ
+	ebLEgz5SDi2Gl1d2IpcREpHHjkXfmh9xn6pimD5bpDCeWyno1Iay0wjMshfHDJQyxk1z5rZI6TI9c
+	+J6j4Y/iJpv+6pkI5ePhrZYv56DgVWahGNndalb0tS3AX7pVBFT39CuibZM1rJqlvHVVQ4myye3VS
+	Qq2seZK3cqVOlKmBSGKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdsi-0000000Eejm-2C1q;
-	Thu, 24 Dec 2026 08:09:00 +0000
+	id 1xgdsq-0000000EemG-35OD;
+	Thu, 24 Dec 2026 08:09:08 +0000
 Received: from foss.arm.com ([217.140.110.172])
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdsd-0000000Eein-2Grk
+	id 1xgdsk-0000000Eeke-3fV9
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 08:08:56 +0000
+	Thu, 24 Dec 2026 08:09:04 +0000
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 256361476;
-	Thu, 24 Dec 2026 00:08:52 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 6E2C81476;
+	Thu, 24 Dec 2026 00:08:59 -0800 (PST)
 Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id D88283F85F;
-	Thu, 24 Dec 2026 00:08:47 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 75EAB3F85F;
+	Thu, 24 Dec 2026 00:08:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798099734; bh=9N+/i+BHNt5Qpi8moArzuQ4PLrsFyu9DGToX4HFLu6A=;
+	t=1798099742; bh=k9kioY5UKk8lwdeedsuhxmPuvTgGnWrqpXc/8ExzjWI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=WKIgzEL0KP0mR1Cozz05FDroD1TqMB2oQR1rgtc7z9G4eZYRjsbajx+ITYuX+3lf9
-	 IyrDY9MKfBikcrp58tvwW4gFn8uyKSprdWL8iCv8ZnszGC9vUQR1IIE2L//rrhS7Uj
-	 gYQQxTWJhZYds1jGxVsi2ngz/+UNaWQ3dDwV5yw0=
+	b=f/S+TDfBlCm2e/iAPZnnkBXUxW//wuMIccuklyGoct9DDQx+p/OUV2/vspCa3M6fW
+	 RkX1hSbQzsOF3uP6E+JWs1PXz0fGFxsz8o3jLLYTPXyidwPJ2Z9BgmwZEefp95UC6R
+	 FMQQEXBYViJboQ4tyTGXA/qkZ/BfBM9fk7c331R0=
 From: Jia He <justin.he@arm.com>
 To: Marc Zyngier <maz@kernel.org>,
 	Oliver Upton <oupton@kernel.org>
@@ -60,11 +60,10 @@ Cc: nd@arm.com,
 	kvm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-Date: Thu, 24 Dec 2026 08:08:31 +0000
-Message-Id: <20261224080832.2582690-2-justin.he@arm.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
+Date: Thu, 24 Dec 2026 08:08:32 +0000
+Message-Id: <20261224080832.2582690-3-justin.he@arm.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261224080832.2582690-1-justin.he@arm.com>
 References: <20261224080832.2582690-1-justin.he@arm.com>
@@ -72,8 +71,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_000855_662356_9739192C 
-X-CRM114-Status: GOOD (  13.35  )
+X-CRM114-CacheID: sfid-20261224_000903_000161_EF28824B 
+X-CRM114-Status: GOOD (  19.52  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -93,82 +92,290 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-KVM reports all invalid LRs as empty, including LRs that have the EOI
-bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
-the EOI indication for the previous interrupt.
+Test how KVM reports invalid LRs with a pending EOI. They must appear
+in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
+valid interrupts for underflow.
 
-Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
-State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
-ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
-valid state (State != 00).
+Give each LR a distinct vINTID. Configure 576 interrupts so that LR
+bit 41 can also be tested as pINTID[9] when HW is set.
 
-Check the empty condition explicitly for ICH_ELRSR_EL2, and track
-invalid LRs separately in struct mi_state so underflow detection does
-not depend on ICH_ELRSR_EL2.
-
-Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
-Cc: stable@vger.kernel.org
 Signed-off-by: Jia He <justin.he@arm.com>
 ---
- arch/arm64/kvm/vgic/vgic-v3-nested.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+ tools/testing/selftests/kvm/Makefile.kvm      |   1 +
+ .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
+ 2 files changed, 253 insertions(+)
+ create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
 
-diff --git a/arch/arm64/kvm/vgic/vgic-v3-nested.c b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-index 82bfc4d4f122..b6f3d0f19b94 100644
---- a/arch/arm64/kvm/vgic/vgic-v3-nested.c
-+++ b/arch/arm64/kvm/vgic/vgic-v3-nested.c
-@@ -22,6 +22,7 @@
- struct mi_state {
- 	u16	eisr;
- 	u16	elrsr;
-+	u16	invlr;
- 	bool	pend;
- };
- 
-@@ -140,9 +141,14 @@ static bool lr_triggers_eoi(u64 lr)
- 	return !(lr & (ICH_LR_STATE | ICH_LR_HW)) && (lr & ICH_LR_EOI);
- }
- 
-+static bool lr_is_empty(u64 lr)
+diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
+index 283c59d7649c..194c31363cc9 100644
+--- a/tools/testing/selftests/kvm/Makefile.kvm
++++ b/tools/testing/selftests/kvm/Makefile.kvm
+@@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
+ TEST_GEN_PROGS_arm64 += arm64/vgic_irq
+ TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
+ TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
++TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
+ TEST_GEN_PROGS_arm64 += arm64/vgic_v5
+ TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
+ TEST_GEN_PROGS_arm64 += arm64/no-vgic
+diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+new file mode 100644
+index 000000000000..fa1dea8018d2
+--- /dev/null
++++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+@@ -0,0 +1,252 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Check nested GICv3 list register and maintenance interrupt status. */
++#include "kvm_util.h"
++#include "gic.h"
++#include "processor.h"
++#include "test_util.h"
++#include "ucall.h"
++#include "vgic.h"
++
++#include <asm/sysreg.h>
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++
++#define MAX_LRS		16
++#define HCR_IE_MASK	GENMASK_ULL(7, 1)
++#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
++#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
++
++struct lr_case {
++	u8 state;
++	bool hw;
++	bool bit41;
++};
++
++/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
++static const struct lr_case lr_cases[] = {
++	{ 0, false, false },
++	{ 0, false, true  },
++	{ 1, false, false },
++	{ 1, false, true  },
++	{ 2, false, false },
++	{ 2, false, true  },
++	{ 3, false, false },
++	{ 3, false, true  },
++	{ 0, true,  false },
++	{ 0, true,  true  },
++	{ 1, true,  false },
++	{ 1, true,  true  },
++	{ 2, true,  false },
++	{ 2, true,  true  },
++};
++
++static u64 make_lr(unsigned int slot, const struct lr_case *c)
 +{
-+	return !(lr & ICH_LR_STATE) && ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI));
++	u32 intid = MIN_SPI + slot;
++	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
++
++	if (c->hw) {
++		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
++
++		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
++	} else if (c->bit41) {
++		lr |= ICH_LR_EOI;
++	}
++
++	return lr;
 +}
 +
- static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_state)
- {
--	u16 eisr = 0, elrsr = 0;
-+	u16 eisr = 0, elrsr = 0, invlr = 0;
- 	bool pend = false;
- 
- 	for (int i = 0; i < kvm_vgic_global_state.nr_lr; i++) {
-@@ -150,13 +156,16 @@ static void vgic_compute_mi_state(struct kvm_vcpu *vcpu, struct mi_state *mi_sta
- 
- 		if (lr_triggers_eoi(lr))
- 			eisr |= BIT(i);
--		if (!(lr & ICH_LR_STATE))
-+		else if (lr_is_empty(lr))
- 			elrsr |= BIT(i);
-+		if (!(lr & ICH_LR_STATE))
-+			invlr |= BIT(i);
- 		pend |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
- 	}
- 
- 	mi_state->eisr	= eisr;
- 	mi_state->elrsr	= elrsr;
-+	mi_state->invlr	= invlr;
- 	mi_state->pend	= pend;
- }
- 
-@@ -192,7 +201,7 @@ u64 vgic_v3_get_misr(struct kvm_vcpu *vcpu)
- 	if (__vcpu_sys_reg(vcpu, ICH_HCR_EL2) & ICH_HCR_EL2_UIE) {
- 		int used_lrs = kvm_vgic_global_state.nr_lr;
- 
--		used_lrs -= hweight16(mi_state.elrsr);
-+		used_lrs -= hweight16(mi_state.invlr);
- 		reg |= (used_lrs <= 1) ? ICH_MISR_EL2_U : 0;
- 	}
- 
++static void program_lrs(const u64 *lrs, unsigned int nr_lr)
++{
++#define WRITE_LR(n)							\
++	do {								\
++		if (nr_lr > (n))					\
++			write_sysreg_s(lrs[n], SYS_ICH_LR##n##_EL2);	\
++	} while (0)
++
++	WRITE_LR(0);
++	WRITE_LR(1);
++	WRITE_LR(2);
++	WRITE_LR(3);
++	WRITE_LR(4);
++	WRITE_LR(5);
++	WRITE_LR(6);
++	WRITE_LR(7);
++	WRITE_LR(8);
++	WRITE_LR(9);
++	WRITE_LR(10);
++	WRITE_LR(11);
++	WRITE_LR(12);
++	WRITE_LR(13);
++	WRITE_LR(14);
++	WRITE_LR(15);
++#undef WRITE_LR
++	isb();
++}
++
++static void check_state(const u64 *lrs, unsigned int nr_lr, u64 hcr, u64 vmcr)
++{
++	u64 eisr = 0, elrsr = 0, misr = 0;
++	u64 actual_eisr, actual_elrsr, actual_misr;
++	unsigned int valid = 0;
++	bool pending = false;
++
++	write_sysreg_s(vmcr, SYS_ICH_VMCR_EL2);
++	write_sysreg_s(hcr, SYS_ICH_HCR_EL2);
++	isb();
++
++	for (unsigned int i = 0; i < nr_lr; i++) {
++		u64 lr = lrs[i];
++
++		if (lr & ICH_LR_STATE) {
++			valid++;
++			pending |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
++			continue;
++		}
++		if (!(lr & ICH_LR_HW) && (lr & ICH_LR_EOI))
++			eisr |= BIT_ULL(i);
++		if ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI))
++			elrsr |= BIT_ULL(i);
++	}
++
++	if (eisr)
++		misr |= ICH_MISR_EL2_EOI;
++	if ((hcr & ICH_HCR_EL2_UIE) && valid <= 1)
++		misr |= ICH_MISR_EL2_U;
++	if ((hcr & ICH_HCR_EL2_LRENPIE) &&
++	    FIELD_GET(ICH_HCR_EL2_EOIcount_MASK, hcr))
++		misr |= ICH_MISR_EL2_LRENP;
++	if ((hcr & ICH_HCR_EL2_NPIE) && !pending)
++		misr |= ICH_MISR_EL2_NP;
++	if ((hcr & ICH_HCR_EL2_VGrp0EIE) && (vmcr & ICH_VMCR_EL2_VENG0))
++		misr |= ICH_MISR_EL2_VGrp0E;
++	if ((hcr & ICH_HCR_EL2_VGrp0DIE) && !(vmcr & ICH_VMCR_EL2_VENG0))
++		misr |= ICH_MISR_EL2_VGrp0D;
++	if ((hcr & ICH_HCR_EL2_VGrp1EIE) && (vmcr & ICH_VMCR_EL2_VENG1))
++		misr |= ICH_MISR_EL2_VGrp1E;
++	if ((hcr & ICH_HCR_EL2_VGrp1DIE) && !(vmcr & ICH_VMCR_EL2_VENG1))
++		misr |= ICH_MISR_EL2_VGrp1D;
++
++	actual_eisr = read_sysreg_s(SYS_ICH_EISR_EL2);
++	actual_elrsr = read_sysreg_s(SYS_ICH_ELRSR_EL2);
++	actual_misr = read_sysreg_s(SYS_ICH_MISR_EL2);
++
++	GUEST_ASSERT_EQ(actual_eisr, eisr);
++	GUEST_ASSERT_EQ(actual_elrsr, elrsr);
++	GUEST_ASSERT_EQ(actual_misr, misr);
++}
++
++static void test_matrix(const u64 *lrs, unsigned int nr_lr)
++{
++	program_lrs(lrs, nr_lr);
++	for (unsigned int vmcr = 0; vmcr <= VMCR_GROUPS; vmcr++) {
++		for (unsigned int count = 0; count < 2; count++) {
++			for (unsigned int en = 0; en < 2; en++) {
++				u64 base = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count) |
++					   (en ? ICH_HCR_EL2_En : 0);
++
++				for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
++					check_state(lrs, nr_lr,
++						    base | FIELD_PREP(HCR_IE_MASK, ie),
++						    vmcr);
++			}
++		}
++	}
++}
++
++static void guest_code(void)
++{
++	static const struct lr_case eoi_invalid = { 0, false, true };
++	static const struct lr_case valid_cases[] = {
++		{ 1, false, false },
++		{ 2, false, false },
++		{ 3, false, false },
++	};
++	u64 lrs[MAX_LRS] = {};
++	unsigned int nr_lr;
++
++	GUEST_ASSERT_EQ(get_current_el(), 2);
++	asm volatile("msr daifset, #0x3" ::: "memory");
++	nr_lr = FIELD_GET(ICH_VTR_EL2_ListRegs_MASK, read_sysreg_s(SYS_ICH_VTR_EL2)) + 1;
++	GUEST_ASSERT(nr_lr <= MAX_LRS);
++
++	for (unsigned int i = 0; i < nr_lr; i++) {
++		for (unsigned int c = 0; c < ARRAY_SIZE(lr_cases); c++) {
++			lrs[i] = make_lr(i, &lr_cases[c]);
++			program_lrs(lrs, nr_lr);
++			check_state(lrs, nr_lr, 0, 0);
++			check_state(lrs, nr_lr, HCR_IE_MASK | ICH_HCR_EL2_En, VMCR_GROUPS);
++		}
++		lrs[i] = 0;
++	}
++
++	/* All LRs clear, then no empty LR with zero, one and two valid LRs. */
++	test_matrix(lrs, nr_lr);
++	for (unsigned int i = 0; i < nr_lr; i++)
++		lrs[i] = make_lr(i, &eoi_invalid);
++	test_matrix(lrs, nr_lr);
++	for (unsigned int s = 0; s < ARRAY_SIZE(valid_cases); s++) {
++		lrs[0] = make_lr(0, &valid_cases[s]);
++		test_matrix(lrs, nr_lr);
++	}
++	if (nr_lr >= 2) {
++		static const struct lr_case hw_pending = { 1, true, false };
++
++		lrs[0] = make_lr(0, &valid_cases[1]);
++		lrs[nr_lr - 1] = make_lr(nr_lr - 1, &hw_pending);
++		test_matrix(lrs, nr_lr);
++	}
++
++	/* With three or more LRs, split invalid entries between EISR and ELRSR. */
++	lrs[nr_lr - 1] = 0;
++	program_lrs(lrs, nr_lr);
++	for (unsigned int count = 0; count <= FIELD_MAX(ICH_HCR_EL2_EOIcount_MASK); count++)
++		check_state(lrs, nr_lr, ICH_HCR_EL2_UIE | ICH_HCR_EL2_LRENPIE |
++			    FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count), 0);
++
++	/* Rotate the encodings across the LRs. */
++	for (unsigned int base = 0; base < ARRAY_SIZE(lr_cases); base++) {
++		u64 count = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, base & 1);
++		u64 vmcr = (base >> 1) & VMCR_GROUPS;
++
++		for (unsigned int i = 0; i < nr_lr; i++)
++			lrs[i] = make_lr(i, &lr_cases[(base + i) % ARRAY_SIZE(lr_cases)]);
++		program_lrs(lrs, nr_lr);
++		for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
++			check_state(lrs, nr_lr, count | FIELD_PREP(HCR_IE_MASK, ie), vmcr);
++	}
++
++	write_sysreg_s(0, SYS_ICH_HCR_EL2);
++	isb();
++	GUEST_DONE();
++}
++
++int main(void)
++{
++	struct kvm_vcpu *vcpu;
++	struct kvm_vm *vm;
++	struct ucall uc;
++	u64 cmd;
++
++	ksft_print_header();
++	TEST_REQUIRE(test_supports_el2());
++	test_disable_default_vgic();
++	vm = vm_create(1);
++	vm->arch.gic_fd = __vgic_v3_setup(vm, 1, NR_IRQS);
++	TEST_ASSERT(vm->arch.gic_fd >= 0, "Failed to create VGICv3");
++	vm->arch.has_gic = true;
++	vcpu = vm_vcpu_add(vm, 0, guest_code);
++	kvm_arch_vm_finalize_vcpus(vm);
++	vm_init_descriptor_tables(vm);
++	vcpu_init_descriptor_tables(vcpu);
++	ksft_set_plan(1);
++
++	vcpu_run(vcpu);
++	cmd = get_ucall(vcpu, &uc);
++	if (cmd == UCALL_ABORT)
++		REPORT_GUEST_ASSERT(uc);
++	TEST_ASSERT_EQ(cmd, UCALL_DONE);
++	kvm_vm_free(vm);
++	ksft_test_result_pass("Nested GICv3 ELRSR, EISR and MISR\n");
++	ksft_finished();
++}
 -- 
 2.34.1
 
