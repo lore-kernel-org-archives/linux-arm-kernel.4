@@ -2,112 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 982D7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:04:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6266606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:19:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M0DaE908;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VYfizVPd;
-	dkim=pass (1024-bit key, unprotected) header.d=morkel.me header.i=@morkel.me header.a=rsa-sha256 header.s=7oifpgmfn7jta425joldfbiugvoaoocy header.b=FQ0pKTFQ;
-	dkim=neutral header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=FTYUS8wF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CjWVd1O/;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGPw7ACv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:References:
-	In-Reply-To:Content-Transfer-Encoding:Content-Type:Mime-Version:Date:Cc:To:
-	From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=; b=M0DaE908//XThI
-	CXaP22sn/uBvcGSQXCtIcRFvpSjyvQ/mAylpUPBlhpASBe/n2+0zPr0OSAT6IvUinNoYNs6N9gZLx
-	7v77TAfDvtuGyb5g8j/7rmDZDdnwBPFluT0UjUYHre3Lsvn2j5AynwqRrh3Aq2KpRSrtQU/AfSDVp
-	WckMmYS2CzsccbAzUT9Kfp9urxGdPdEAuDnfL+rpliZ89D/sX61798cU/WeijeIX2EG8STGGOIJy9
-	Hhxm8lDHi95X1WLubmsqI+XmwmcwoL3Dcllw7y19/Opc+isnt8KfpxQzsnSV77GK78RdnjXwVyHf7
-	S970y+WemfWNR+0QiRtg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=+Dh/cKl572Fz+gkaA6DQ1+RD6JW0/0hWidI5+g/AAhg=; b=CjWVd1O/HY3lhNO8HdwcRDlw1b
+	fYViCfxwHwA0Y4NPekLBITCi5saeQN6xpjgcg8WqO5/7JyADfXyRQqH0/6N22xxEey4s5xHXbd0rW
+	GLTU+xKcC50gvgSEm28VigLkpiM8vC4ZHMIzYp5++2rVrs5pgl8nnxTclTj+db2T+p5lnNCti8SkQ
+	CtmLnwN96/KI7QOH++cRwv+5ZLnHN5XLccEOtrIHfCav4dmDQJvhztWfhBiv9VMusH1elTediC7DR
+	Bd3vcwo+vngFE3swawH11VzZE02hhMHh0MJBgdhIg36+QVX5Q7ohlIoq8qkVHaXlwLg2ajLg52xLW
+	RJA6mmQw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglIN-0000000FQTP-2rxZ;
-	Thu, 24 Dec 2026 16:03:59 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xglXH-0000000FS1e-35k9;
+	Thu, 24 Dec 2026 16:19:23 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglIM-0000000FQSm-02Qw;
-	Thu, 24 Dec 2026 16:03:58 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Message-ID:References:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:Mime-Version:Date:Cc:To:From:Subject:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=; b=VYfizVPdxfzktfp51wSch9g1nS
-	KjpX4T4Jk9WCk5+/VUKtarxDuMPyX9ktTcgMuxhIJ1IVUOXin/LGahrmvABrojledxu6uzx+v6iT6
-	eIDRAQhxXLyvdIDDHUCYZXloNnXBLPz/IdX77TWMbTvTZswr5/yQ5qjrAJD9yTWWMiuVZ8hSU4M/N
-	tF4UtPIh3EPkiyXv3OQkcHxwjdfm62tVfcSLRRxWFX7GavKymuKYkWtscz5ERMPEiQ2X6Ru+wRzCn
-	p3mTKuNBeMbgwZe2J449ZDddDGHTShenho7/1EHQRmyWLMnrIeY1j4aZ6QJF3f5Xm1iUPnpGwPPOp
-	DxM2g6pg==;
-Received: from a27-12.smtp-out.us-west-2.amazonses.com ([54.240.27.12])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglIB-0000000D3UI-2Xqe;
-	Thu, 24 Dec 2026 16:03:49 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=7oifpgmfn7jta425joldfbiugvoaoocy; d=morkel.me; t=1798128221;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id;
-	bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=;
-	b=FQ0pKTFQvSuZ3f3pHfPwmyQLWOZb8NGR1IXmAVJlX/Guk+9/pyJXavL5+xSKqjCU
-	cz5RPUI/+L/lDoE76hBx2CDRISBck9qRU5PP+8hQxScWzNyKFuNx7kmYyA583tcEBES
-	FwI6btMHT6iUzwdRJkU0LFndp9z/eZqoQ5ebyYjw=
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
-	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1798128221;
-	h=Subject:From:To:Cc:Date:Mime-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References:Message-Id:Feedback-ID;
-	bh=JCtt1X64Ku3wrBabfTh/snQ6Az0ZRsXi5qR2SPqKPi8=;
-	b=FTYUS8wF5uokBPnXjjP93LyHmuTVMGCHkWKz/qnJeHuPJTGDgtmjnkztUiCMpU0u
-	haGn80b/fKh9Jd0PBA4BxbXgvt54FL99cew1d/1fvRqT1nSzYW6I96aAL5zCJFAq++u
-	qujm9lmtHTYlmock0WaZ54SbGn/FLQ5wIDlmt60w=
-Subject: Re: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-From: =?UTF-8?Q?John_Morkel?= <john@morkel.me>
-To: =?UTF-8?Q?Andrew_Lunn?= <andrew@lunn.ch>
-Cc: =?UTF-8?Q?Christian_Marangi?= <ansuelsmth@gmail.com>, 
-	=?UTF-8?Q?Russell_King?= <linux@armlinux.org.uk>, 
-	=?UTF-8?Q?Heiner_Kallwe?= =?UTF-8?Q?it?= <hkallweit1@gmail.com>, 
-	=?UTF-8?Q?David_S=2E_Miller?= <davem@davemloft.net>, 
-	=?UTF-8?Q?Eric_Dumazet?= <edumazet@kernel.org>, 
-	=?UTF-8?Q?Jakub_Kicinski?= <kuba@kernel.org>, 
-	=?UTF-8?Q?Paolo_Abeni?= <pabeni@redhat.com>, 
-	=?UTF-8?Q?Maxime_Chevallier?= <maxime.chevallier@bootlin.com>, 
-	=?UTF-8?Q?Willem_de_Bruijn?= <willemb@google.com>, 
-	=?UTF-8?Q?Simon_Horman?= <horms@kernel.org>, 
-	=?UTF-8?Q?Rob_Herring?= <robh@kernel.org>, 
-	=?UTF-8?Q?Krzysztof_Kozlowski?= <krzk+dt@kernel.org>, 
-	=?UTF-8?Q?Conor_Dooley?= <conor+dt@kernel.org>, 
-	=?UTF-8?Q?Philipp_Zabel?= <p.zabel@pengutronix.de>, 
-	=?UTF-8?Q?Lorenzo_Bianconi?= <lorenzo@kernel.org>, 
-	=?UTF-8?Q?John_Crispin?= <john@phrozen.org>, 
-	=?UTF-8?Q?Andrew_Lunn?= <andrew+netdev@lunn.ch>, 
-	=?UTF-8?Q?netdev=40vger=2Ekernel=2Eorg?= <netdev@vger.kernel.org>, 
-	=?UTF-8?Q?linux-kernel=40vger=2Ekernel=2Eorg?= <linux-kernel@vger.kernel.org>, 
-	=?UTF-8?Q?devicetree=40vger=2Ekernel=2Eorg?= <devicetree@vger.kernel.org>, 
-	=?UTF-8?Q?linux-arm-kernel=40lists=2Einfradead=2Eorg?= <linux-arm-kernel@lists.infradead.org>, 
-	=?UTF-8?Q?linux-mediatek=40lis?= =?UTF-8?Q?ts=2Einfradead=2Eorg?= <linux-mediatek@lists.infradead.org>
-Date: Thu, 24 Dec 2026 16:03:41 +0000
+	id 1xglXF-0000000FS08-3ihx;
+	Thu, 24 Dec 2026 16:19:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1A3CF60F09;
+	Thu, 24 Dec 2026 16:19:21 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798129160;
+	b=iK1zNVohLtPgaMJe91iLabOgbB0p0VBXfPmvNpmuTpEwlvZyP/JuIIu1da+6Jeu2cuWC
+	 RwE9y54UMktkNABLMNM6q2g3uc0kWS07aVqmSg6OqKvqgy4J8me5SxIeFjvzmxMWDnqpO
+	 BqgdQ0R8djhMt8sFJKGBmA+/phAjmnM+o8St7BXeweG5o5jyjBzO/iUQWzs01sdZunWEf
+	 5PD7ivnVOt5+81DwoR2QnR36ysgpAGMl2XKcxvaEW+MPBYQw80Wl21tFe1XZA0T2Omoj2
+	 BypOBOJNQ5YUrluCxICxFo5XqBm57Rv8I3zlW8PisrhgSGiak395y2i1n79l5vGGKVA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798129160;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+Dh/cKl572Fz+gkaA6DQ1+RD6JW0/0hWidI5+g/AAhg=;
+	b=bcMC8VG6N0qyM5otz6KP+XkK0auxXMMfVRFhj9m7NJGScRwqtshLAIC1BaFyX4VbpIcm
+	 DHrwdq5tTa84Ki7N50i0MSa4fjobJjDabYcRCfTV8HUr5629/x6yH1IMLUVNMZ08KsuPb
+	 7xeogEYZYKY05GV7blPsiIf1WbA3GJ9AVCOi4qqgLWraEHJ6OG3gWg+F4W4vRyqWvOA9M
+	 DQEi4G/dqSwmfThDbfsiZnNa295hQ12cZbsPwJIbzm3LOgRTaIS5Z5jc1q2baBXU++9Kx
+	 DPZKjiXgwu5mzsvnycep8mqjMT8Uj8iTbaRBCOiO2hU33HWDHKtRX/sAxUQ1bEx0KzQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3FD161F000E8;
+	Thu, 24 Dec 2026 16:19:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798129160;
+	bh=+Dh/cKl572Fz+gkaA6DQ1+RD6JW0/0hWidI5+g/AAhg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=XGPw7ACvb9sYbX6UxwYnitPymPwtCrtucMSFMCKGL2jQR3+ZG073j+p23HMslfCGA
+	 ks5qKT0XayR/wbcqHrxkFifAUl1BULcjxhCftj8WTodHErpK1KqLVGs6qTn1su8Rp/
+	 htOyhxyrWp1SJRPY3u9YiQs+AA47Om534hgtZG39TNMmCcJcy6sE9JRP9d/ACGBxT4
+	 CTWYTGlyDN7dUyW1IvyeTkA8CcuukwEomUvgjUnuZc2O+heH9XlgxrxSt08ddkjxH8
+	 eDc2WTTwsfmKBmlw/88JRodQwrMXi0AJrj2Yh6v3kh7oWVNyiFn0KoK5Ky/nj4YEas
+	 DwboapLoFzsAw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C1E8E57601;
+	Thu, 24 Dec 2026 16:19:19 +0000 (UTC)
+From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
+Date: Fri, 25 Dec 2026 00:19:19 +0800
+Subject: [PATCH v2 3/3] arm64: dts: rockchip: Add PMU0 GRF and reboot-mode
+ for RK3588
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-b4-rk3588-reboot-mode-v2-3-0135b767204d@vip.qq.com>
+References: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
+In-Reply-To: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Ruiqi Liu <Pnut@vip.qq.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129158; l=1777;
+ i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
+ bh=w4cwnf3e3Awnr8Y8YZuZ5WOKa+f1WAEG1A9u36N/mMo=;
+ b=7Na/aiFy+3SB6T6B7vidg+Dg1RxN/9aTTVDv3AXl7HnYzF89RjflcVNotSObtiWwAJ7fxWbHq
+ NNB0JfEj+w1BTqMYzmwveulpcWpMhLiAOUSop5ypMwgd7eGUPgXgCrN
+X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
+ pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
+X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
+ auth_id=1990
+X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
 Content-Transfer-Encoding: 7bit
-In-Reply-To: <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch>
-References: <20261222-phylink-generic-pcs-v27-0-b8ad23a7bcc1@gmail.com> 
- <20261222-phylink-generic-pcs-v27-13-b8ad23a7bcc1@gmail.com> 
- <010101a2a8092d0e-ca6b6bf7-5ef2-4631-ae37-4140a04f1321-000000@us-west-2.amazonses.com> 
- <60bc3a0e-715e-4d63-bbb3-1e7cc2c537db@lunn.ch> 
- <20261224160306.84177-1-john@morkel.me>
-X-Mailer: Amazon WorkMail
-Thread-Index: AQHdk8BXl/X7yc9JTB2Tza12vqtxJA==
-Thread-Topic: [PATCH net-next v27 13/15] dt-bindings: net: pcs: Document
- support for Airoha Ethernet PCS
-X-Original-Mailer: git-send-email 2.54.0
-X-Wm-Sent-Timestamp: 1798128220
-Message-ID: <010101a2a8cb3d67-5460a76e-2be3-4a94-9404-224d877d70b1-000000@us-west-2.amazonses.com>
-Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
-X-SES-Outgoing: 2026.12.24-54.240.27.12
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_160348_253207_935C404B 
-X-CRM114-Status: UNSURE (   9.54  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.1 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,31 +107,70 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: Pnut@vip.qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 24, 2026 at 03:27:09PM +0100, Andrew Lunn wrote:
-> Also, in theory, out of tree drivers do exist, but for mainline we
-> don't care about them, or take any account of them. Only once merged
-> into mainline does backward/forward compatibility kick in.
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-Hi Andrew
+Add the RK3588 PMU0 GRF syscon (0xfd588000, size 0x2000) and its
+syscon-reboot-mode child at offset 0x80 (PMU0_GRF_OS_REG0) in
+rk3588-base.dtsi.
 
-Understood. I'm happy to adapt my driver to whatever gets merged
-into mainline.
+The 0xfd588080 scratch register is fixed in RK3588/RK3588S silicon and
+shared across RK3588 boards in upstream U-Boot
+(CONFIG_ROCKCHIP_BOOT_MODE_REG=0xfd588080).  Placing reboot-mode in the
+SoC base dtsi follows existing Rockchip SoCs such as px30 and rk3308.
 
-I mentioned OpenWrt because that's where I saw the XPON MAC reset
-assigned to the PCS. What I'm looking to establish is whether the
-Ethernet modes on that port actually need to reset the XPON MAC.
+Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+---
+ arch/arm64/boot/dts/rockchip/rk3588-base.dtsi | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-John Crispin's net/pon RFC mentions that his first driver is for
-the AN7581 PON MAC and depends on this series. That's what prompted
-me to ask how the two would fit together.
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+index aa69fd379..4d4b926a1 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-base.dtsi
+@@ -11,6 +11,7 @@
+ #include <dt-bindings/reset/rockchip,rk3588-cru.h>
+ #include <dt-bindings/phy/phy.h>
+ #include <dt-bindings/ata/ahci.h>
++#include <dt-bindings/soc/rockchip,boot-mode.h>
+ #include <dt-bindings/thermal/thermal.h>
+ 
+ / {
+@@ -574,6 +575,22 @@ mmu600_php: iommu@fcb00000 {
+ 		status = "disabled";
+ 	};
+ 
++	pmu0_grf: syscon@fd588000 {
++		compatible = "rockchip,rk3588-pmu0-grf", "syscon", "simple-mfd";
++		reg = <0x0 0xfd588000 0x0 0x2000>;
++
++		reboot_mode: reboot-mode {
++			compatible = "syscon-reboot-mode";
++			offset = <0x80>;
++			mode-bootloader = <BOOT_BL_DOWNLOAD>;
++			mode-fastboot = <BOOT_FASTBOOT>;
++			mode-loader = <BOOT_BL_DOWNLOAD>;
++			mode-normal = <BOOT_NORMAL>;
++			mode-recovery = <BOOT_RECOVERY>;
++			mode-ums = <BOOT_UMS>;
++		};
++	};
++
+ 	pmu1grf: syscon@fd58a000 {
+ 		compatible = "rockchip,rk3588-pmugrf", "syscon", "simple-mfd";
+ 		reg = <0x0 0xfd58a000 0x0 0x10000>;
 
-John
+-- 
+Git-157)
+
+
 
