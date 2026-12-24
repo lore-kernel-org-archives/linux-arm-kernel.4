@@ -2,117 +2,141 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7077D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 19:00:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DC2E606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 19:50:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yTOE7VO3;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yRE6XBZn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tDi0lCCG;
+	dkim=pass (2048-bit key, unprotected) header.d=nxp.com header.i=@nxp.com header.a=rsa-sha256 header.s=selector1 header.b=B+1Sqc84
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=; b=yTOE7VO3lB83ZA
-	M5QOkNLmsW143zGcTuTisbVwMx/RTkvslacu693HqLtmvfyZtC0fbQIOPFV9K9obJuRVN8Rs+7kgt
-	fbVlOPxhzsIGDB3lgjHAwfZBvqwqEI9/heEGabeSJEDb3D+U2Uv/1kORSrjCfxktUje/WBysqQBLY
-	nNVpNFNBwA56XGc/UZG/vN0r8c3NfKTI2q7ZZArNYkGabp9HwBNq8ilHjtAmWnXkYpjBRzFBsHDwf
-	YI4AzTHee8EVU+pvRCbuMiolKYGrz1rUZYJwh1jl7/hYkHwg/ZRmFmdGJZSISrXrZeYrQ/Ecw9PZh
-	UpOYyOp1HIpmW7ZEPrZw==;
+	List-Owner; bh=ZZak4H5HOh+X5q3H5CQl9HQUbFSx+SyulQw2/490FdU=; b=tDi0lCCG/+COwO
+	eu8OgS2TFS1ciLHdN952KZdo0HyMk9O/4Fgz9AwuDvDK79KAABwP22gm9WWjG8QXp6oUcM2pZYr8G
+	VzJi1e5V3W5+K0POlg+koA7/lRsE2sjdf9gFx2lwS8n6ZCNsSg4gNOKhWUQ4qwNQiVWlJOj/Kdakp
+	qu0LXXJY20JhLo65i9bV+dOGywuqYHUt+FZvEh1+NmA4/Ib/XjZ0NCs3IKioTuGAPb4qZcYnA9wn1
+	dAArhdWth9sTar4nBkGv9S0Q1tOsVwvLu9HMo62UxVEQBjuM9a1mA1H2yol8UfHSPrfILVgHe+5B8
+	UkSPDK0HtdNo+MwL3y6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgo3Z-0000000Fdqb-0aSD;
-	Thu, 24 Dec 2026 19:00:53 +0000
-Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
+	id 1xgopY-0000000Ffcu-0Bzo;
+	Thu, 24 Dec 2026 19:50:28 +0000
+Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgo3X-0000000FdqF-0WtE
+	id 1xgopV-0000000Ffbj-14sD
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 19:00:52 +0000
-Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so3388585a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 11:00:50 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798138849; cv=none;
-        d=google.com; s=arc-20260327;
-        b=H41+FM397UF4R2kEi3OmwtAjK6tVPH5T7l3R+gQg/5SIQVxwJwR/VDaSGOyBndJp/g
-         +Fs/jhSvOdbxTJFrpRjF2mbaFHkHMaVQahGdOhXABnHd7wjZfJiaifCCfn38z4ViNkGI
-         Jjk4YdXYsG9bv2+mdwy4gSbkoJvR0v78qbpXBMV0XDPat10S7Ike7omCAYi8FLLVAgd7
-         Mmj4MZVg2+MQuCtOchgRaNOilcxJGtR9wZD9P0QXnXC5AB8vlIcwu4A1CCAQUic5BGNa
-         OL7yJC2d30KePnc41+RtdR5eww7uV5jVj6+M7OzIqzLyugDofoLjpTB4RiWiQGPYfvQu
-         oTiQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=;
-        fh=k9mNjBJNpVlNcTvAP0p/tE7CxZD1T/dRRiBr8YpTDOM=;
-        b=DG0uYISH0xz7NQDNofOKxrr+C4pyw5dZrBNgnoYDeuC7YAcoFmE3NMfYGVXt6XILL6
-         Vfis2kUGlL39y/gZ1P4ooAxsp63H2K8KZqCIcChbeOdykMZNuG2sEs4AjNdbLzLsuCkN
-         VvmYyOtbX2icXCla+00BW+xgWhhIilRh+GfKTUDdg/dxHDUO7DjGI//Zj4mvIKOwdNYL
-         nwzUTA2AC4sCJ/lG1rk0ew8LiFQcKtnZ8P+/ewnO7HgJctqOG+7/3c9L16kbVRe1WN4b
-         balJ8d02P5ZUPbah6ybIeaiWWu6r0izQH5ofqLEkF6Uui22Ju/vFtrxtbOO6FpCwc6yk
-         js8Q==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798138849; x=1798743649; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=;
-        b=yRE6XBZnWVYC+L/U+P7BljA5JGiHqels3UK3NED7zd2OJfmopePu9535L2OFBU4Yi2
-         tBVrTrX/Z/cIjI4YL/nEb4+JtctWyhoxDMP3nhGGYjWtDtzZRDUMqQ8j/CRyZ+kXQTFX
-         oyvds5b/0eQd2AOD82nJXMTaZyZIZn8YqcYoIUeO1R3LM3W7XhT0CVE+wfeRNXEc0T2N
-         B3telo+30I6uICzHpX4PpHDaMpNwbbWp8HLKWZiY3fm76t72/fM2j6SRmq3dtLBF0Bvd
-         uES7nPt30MS+w61eSEYVhaUsPY+1utKefJYoKX+FMHce3l77GXp02AJugO7IE0EO1qnz
-         M9zA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798138849; x=1798743649;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=;
-        b=xc60Z3iGgKbPxziR7MHS2JE/tKlmv2/rDPI5IYk2vyRLzBFIwD4hAUciIEZVtkqYUt
-         S9skVj4+uhvG5UnENvtGUOiYTiE2MjOgM/EdKtl3pjBkeKX4DROxXn4wNwNyr39B6icw
-         FurKzcPSzB3NT+ztVPUVuS0KMV4buTOWrXOIuhv6CbzGrELHRhs9lRUgXBhoQvQV+FTI
-         zOI0dlgpZ5TWo+Dvyv2r6yG17t0TkhSY7mh1svnfkKnf6tpgidqt0WIDqUXa0oYH391x
-         6q9AGQwi9Q7xJT+Ve56Pmbyca7mPePpY1WgBaltbrIdigs/NDD0sMxXV6BknNCJ7anph
-         u/gg==
-X-Forwarded-Encrypted: i=1; AL+hErGz6C6Y2W/XGJ5r5gdoyC2KYsdLTOL37kc0LDCvS2PMq2UkHDnYmIYM8N9RVCEfY3gHt+FRMSHcyVj7PYYvJhkH@lists.infradead.org
-X-Gm-Message-State: AB4q+uGGUtKDOoIY5GBHV4LFkSr7eib06uD1NP5zXAXFpk2FFnFH88x0
-	JjcdLvzsLQ7Ixx8oq0RZ4PjcSOrYJZ1a+qULyrm8PwjmruGrYh6nkOZ7gtvzVnh1mQ97fxb+UHy
-	FtBXwvbIzAMGGKnYneOo7oh5iNynWB20=
-X-Gm-Gg: AZFdTZcN3TkRXAWoV5ryS88gqu2dRKrlbsWpawWplMpiZo15FFqnhO//z31ZzTDtOLr
-	Jjqij7mte1yQ+E6bZiGbl7zfSjRpLeGfwxj6inEe/rgN5lXXL6Nq6Ayk0vrJujx/nUkh6Z3TL2K
-	qvP5xmKOdwfMdVI8IRjGYUqQTi9MOfXG2mv5knykPifPKS+e08+01BVL52gcZ//eWu7d4sZPoy4
-	1UcAAH0/cLqNX7I/yu8HZxNX/zFDA8+XkbikQOj1n31+HeV38RDs4IKDEPb05ta9ru1fMTNks3+
-	g9wBywXmhZn2zEKh3aWRfwbbJY94Gris/39GAsSChTd4xMW68sWQTvRORZ2sy9O05fQP5iZ1kAK
-	EYsm53io0/jNGzOQMVUigElVsOxRB7+4CEa8OMuolDEr/Klj9+KYo0sA38SRfi459KCOdhEBM2J
-	zJ3qeZ9fWA6HKHIXn8D9Gk+wlqkPqAJQ4gavi6GNE4A3FNFsYbrvSKcnxmD9l3Wzy3e1RWL7NKH
-	eDRfw==
-X-Received: by 2002:a05:6402:c9f0:b0:6c6:7d64:4bfa with SMTP id
- 4fb4d7f45d1cf-6d2ff5e6d67mr5739166a12.23.1798138848552; Thu, 24 Dec 2026
- 11:00:48 -0800 (PST)
+	Thu, 24 Dec 2026 19:50:27 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RoXQ6kP7M+IQdkbk51gi3RRZX7UfJnLJZSMA7Hajdy+S2vYKbAzl37UhwUoepe/MGWLeBbhQtcRtfoZnq/8eg/y4sqJgAqVFC0ULnF3j+/fObovCHhLlwCEI+/YChKvzYfZlAfQz5mDVK4R/wXEaGjp4hEO3hY5JC8lzDHX7SCXRGPfANnEJL5RA3iYSzyB10jsbPFYsNxSbdZkz/hyhBiO5mVWWT7FSzzge4fvS8vEQSJyPWMET2H5DceMxJBURU/zsrpDmLPvEIDgP0cYPBz6G5rB2djijwtHVjcrtDBJWK9E+tEppvhoJKgpnxGsZwII9NzEdXhLYs3yCeXs/1w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZZak4H5HOh+X5q3H5CQl9HQUbFSx+SyulQw2/490FdU=;
+ b=uxdnQb1wP+d9efep1M0XmY8Ka5FyaUkPTleSDKp39hJ/PdvfQibnHXv41D12tR7FK6X1feA3pF6rk5BqmPR4f+qJFrkudlO/EO2fpuh3rT60ff7aQKAQ+aG1fCyzcKEdSMgKUoXG8iMqp/YI1EnrtAwgpn28j6hea2Ih+bB5KeYHhg4127s+6pDbPVJNakVNtVC3pNPEHP96QZE4Qn9fNRnTBRxE7/9oXa5hLecMaX0IOoK2Ge9+KUK/uSvIvMCvF+S/7LMTMG89J/0QsYjGLj7MDhUmLZQLrXcJbpaiAQdhaAmYexsIME2p67ANKtb80kUwnw+D4USIzHRim7TUFA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nxp.com; dmarc=pass action=none header.from=nxp.com; dkim=pass
+ header.d=nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nxp.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZZak4H5HOh+X5q3H5CQl9HQUbFSx+SyulQw2/490FdU=;
+ b=B+1Sqc84cea5Xab26Oy+nnTGkvYWeoKb3NyaoG9F6Fhk8/IPCpeBFcR4vcdHlEf+JagAJSmwVC2mrWqtA34nL/rc9ZBntC5TRizoze1Wvb4BuzvkfqGvJNNcvOI+P2bwefGO/Z94lcQkcHflNYc+9ItdeaqAnK0rROytRcx/YLGqlsrigaRynuxwxLfO2Mz3S1etdvugdSry9uNRdhQxzs1oZkvHa4/KEwyi2A6n2OA4J2uk0+EmJST2mZXT41L41g4M/FsYMiGlg75+WvuJSbs4tmTyYxF2Cqrj5oNXZ24qGW6Yhnb3RAs7dyM5VrFsQOtbrBi+GbYbjVQjbyrAOg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nxp.com;
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com (2603:10a6:20b:23::20)
+ by PAWPR04MB11708.eurprd04.prod.outlook.com with HTTP via P2P; Thu, 24 Dec
+ 2026 19:50:20 +0000
+Received: from AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0]) by AM6PR04MB4472.eurprd04.prod.outlook.com
+ ([fe80::aed9:e8b9:c352:9ba0%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 19:50:20 +0000
+From: Stefan Ghetu <stefan.ghetu@nxp.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>,
+	Peng Fan <peng.fan@nxp.com>,
+	Daniel Baluta <daniel.baluta@nxp.com>,
+	Lucas Stach <l.stach@pengutronix.de>,
+	Mark Brown <broonie@kernel.org>,
+	linux-pm@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	LnxRevLi@nxp.com,
+	stable@vger.kernel.org,
+	Stefan Ghetu <stefan.ghetu@nxp.com>
+Subject: [PATCH v3 1/3] pmdomain: imx8mp-blk-ctrl: Put regmap in cache-only mode while powered off
+Date: Thu, 24 Dec 2026 21:50:06 +0200
+Message-ID: <20261224195008.2517673-2-stefan.ghetu@nxp.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261224195008.2517673-1-stefan.ghetu@nxp.com>
+References: <20261224195008.2517673-1-stefan.ghetu@nxp.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: FR2P281CA0055.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:93::14) To AM6PR04MB4472.eurprd04.prod.outlook.com
+ (2603:10a6:20b:23::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
- <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Date: Thu, 24 Dec 2026 16:00:36 -0300
-X-Gm-Features: Aa3M54qXh-v63yvyWc5QHo8YSHZ3mPuzv8G0AYIMKuaip--323Agjqhgnb1uxU8
-Message-ID: <CAAc-3v+iYy9kK-O1wZnQVQ=D99jQxw6jFa=N6xiZK7NQ3NxFPA@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, Linus Walleij <linusw@kernel.org>, 
-	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: AM6PR04MB4472:EE_|PAWPR04MB11708:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 28edaf5a-d0be-4d5f-b837-6de0a908b9f3
+request-id: feeb38ad-7bee-41be-50a1-08df61f7240b
+X-MS-Office365-Filtering-Correlation-Id: feeb38ad-7bee-41be-50a1-08df61f7240b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|261223233116899003|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|22082099003|18002099003|261021123027099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|261022105027099003|261026121527099003|261026140227099003|10067099003;
+X-Microsoft-Antispam-Message-Info: pow8fNTMSYCAiEExzfS1A6yTLcd0huKa9LVWtbUOJkTdBEYC6rdBFdjeHfriSyXQGNbGVTiznw29fqhcWcnIF8Gh/9KPYFhuFq8gFRRqBMLwuf3yUU8QKGmHLWJMtKnIx5ukS35XcXXEijCIcjDOkh+kmaylfRr3V7KMDlZmpek92YQXvpmre583jCirnRAYN7hZz+erVRO6IPrqgMon7z4IadRRqXHn5cZYvn0cNW4y4wkTGbUsVLLRJwT2p5dGlwEM367mMj/yF95fIZfR5Yr5joVnLh8/i/Ouf8eM146boigfntGeNIeenmdUzDoYwMm4Mb/6JRuLenlWPoSdbVpf/xB0BPVgRF9vuTclSkmmsO/0+ni25l4AzMaxssQ9R39LxIlq90R/V/qjTPbd14m9tI7dU0/CYGB5pjkKXGjNrTHWQ3wA++vLxez80+8Mi9AwEYdbJ+jG3Vs8eKBYJXhSfxIIo4F7zdOzCM0bQKF7HQhhntn9K4KrMSYHHfSlCnWOgOUKZKEBoIgid0ejf8/BSj2ux54ynPLJd0xMh7BbGG67dSyU6n5rYBuLPPXuCRkqvvFTkVWwnFVYG50W8g5hmaFR8TkmlbhG5+QKV16KWA32PwK5GYxRMkUuNb6x
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(261223233116899003)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(22082099003)(18002099003)(261021123027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(261022105027099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?423yxwWlL2qBTdedogWHx4zSdSBZXdRPJ+DkCKOFhzl7RuAOjMRw1xJNqFPC?=
+ =?us-ascii?Q?Ax64Ni5Z0rFPm7aJxZR8f/3WK7Pjbi8TnVf9TBzRphh6IIBpA0OdErYr4XCJ?=
+ =?us-ascii?Q?PtEsWFtln/I30N2L79RS7LqVP0ewjWdtafvK4B9VrSOKG8Lu5zl7ZCkW68D/?=
+ =?us-ascii?Q?GKw9FITFzY2Q27hwq9XFqANL5W9XVHSfHw8MhzacowZZGKMSAHJloiPxxTFg?=
+ =?us-ascii?Q?tHLIMmivUo3QTkJXPhYPanImqgbAXz8/PAL0gMWZwQkg6D0gsviw8+p5+gVX?=
+ =?us-ascii?Q?rcjuwfQBrtPsp3vAmCLqhgkEBf1Da3rXKHK8AtwuC+KOhqQ5pTG5HGN+ufTo?=
+ =?us-ascii?Q?0daob13fm9l5tQ6PO2VZFD2EkbPgQTs+WAwvQVfkkGbE32rCWfo0ukxdLZSw?=
+ =?us-ascii?Q?xqq+nOLz1y5xFM6Jeb6pxxJ6kpG6En1nW5IRHZ00ThnaMSJjQ6Qw03fHwQEr?=
+ =?us-ascii?Q?OhcbphoSMsTvkElMKlD6Uq6klvw+aqcLGM+xKXLekH9FreT1OgsAAm3hyb3X?=
+ =?us-ascii?Q?M/GNrLaQQyR2bHCfMfCVEPsvlM931cNiC6N+luHCv7MPV90p98LZUuPNaxNk?=
+ =?us-ascii?Q?adGFLzmvwod5t2iEYb7RJNO9GWdH86RHUdKWVR43m+qVLixLo5dKfR3VVWVM?=
+ =?us-ascii?Q?Z0UAdPjpVVY7+hjsdFyOBsXJ3iaAEQX1/LWJRKTvbybkKo0AQYgCOSaXGC89?=
+ =?us-ascii?Q?s8Hky8ET605m59nB+whAprKT+3vnSaLrczGVgBU0LtALUOxMuugLb6/AsKxj?=
+ =?us-ascii?Q?2nWXH5+DcSb3FwTF1h32/4A35F11vXOmqv1ZhurB0ltA+nYCA4RQIX18AHwZ?=
+ =?us-ascii?Q?2ObV78A8vjN2x03NpsSN9DfrIS5sQfP+TFWuK4rujsVzJP0LocMqPVEo1LNs?=
+ =?us-ascii?Q?gLOuqlsQg9LRQiI+/sHnVXGEcEwxAL9/o+idx4ANvoP5zQDG4qV2QWCuV6Y4?=
+ =?us-ascii?Q?/874vrMFfp9q2yj7Q19h6X6OuxYl7IV5C8vkbj/JH03DwKL+cmt0OMOCZ++J?=
+ =?us-ascii?Q?2fRudXE03PmXO4WRtNEecDby9mWIGzz5PpjvTsG6vR8HiJb4GFtQogj5HkOz?=
+ =?us-ascii?Q?ZERiwKu7TFQTIpDq9npUm91l1291W8gtqG5Vy+nzGKdRQ9eBkXbUjgLw9nlF?=
+ =?us-ascii?Q?7Tg32ZWrNC2fFnE2zVsDdgBanlqvoPkZ8Bc4WbBuL39xSJnuvRAqfBgA64ao?=
+ =?us-ascii?Q?Hucpz1EPg0RU3gjh/clFjZzMZ4h/8Gdcbqk6u4DW49xVxLn1qo2ibXIXY1df?=
+ =?us-ascii?Q?jE5EhVbs12HIx6Ldarisn90NUj1C8RmSU+JvGD4Mk7qRKKW+UCA86ydesAjB?=
+ =?us-ascii?Q?WKcUeu1bv5Xq/HDk7N0vBP794i6USsHh9lXv/Uaq+OlTo1rlP+Hvshu/zOHx?=
+ =?us-ascii?Q?jKmGU2LLT8MNR0DD+pUtmj1A07BrCfD4Wzy6pLx/1Kr4ANGCgkGCCq9pT2Gv?=
+ =?us-ascii?Q?b7C4wHjJfS2ucJ1Kj0i9qnH915FhXmI1Gd03p7Qhj3vST+SyBLiPrMDNb7v7?=
+ =?us-ascii?Q?FUJcjSseLsscF+Sn9rLm3cQwzdeYXQiMuxS5j2gNKfoknrYxz5oiYGrE3f42?=
+ =?us-ascii?Q?CdPpl4DIy5kZDKR1GMO6mZnUGK/RmIsIR5OzoP8eIYoDKOdlPXmOqSEYIFOk?=
+ =?us-ascii?Q?O4TxPFjiqM3+awOlgGzJsrVMB7TagGfbhF7Z2clneYC+F/vA6R0pvY/8VxDj?=
+ =?us-ascii?Q?aqttupezN/9IOzJTobgQqWIBhld1pWVxlpyBTr1gbRc08gCneyvgWn1rb82V?=
+ =?us-ascii?Q?wIxwtYPs8Q=3D=3D?=
+X-OriginatorOrg: nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: feeb38ad-7bee-41be-50a1-08df61f7240b
+X-MS-Exchange-CrossTenant-AuthSource: AM6PR04MB4472.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 24 Dec 2026 19:50:20.0875
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: EUoQ43DDYKM+gv5nYg1mFO/NLplSVCEFzyj28vOfm+nH4ErnrKKQ6PL8swBZSrCYgOif5kL+3mfHhw88agc2jQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB11708
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_110051_217714_6E12F767 
-X-CRM114-Status: GOOD (  39.78  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_115025_660183_16FC9EEA 
+X-CRM114-Status: GOOD (  26.52  )
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,192 +147,220 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Chen-Yu,
+From: Daniel Baluta <daniel.baluta@nxp.com>
 
-> Getting the SoC version over to the pinctrl driver is a separate issue
-> though.
+The blk-ctrl registers are only accessible while the bus power domain is
+on. Accessing them while the domain is off, e.g. through regmap debugfs,
+can hang the SoC.
 
-In my original A733 pinctrl series [1] I used
-arm_smccc_get_soc_id_version() and arm_smccc_get_soc_id_revision()
-for this. My Cubie A7Z reported revision 1 (Rev B). I'm not sure
-how widely SMCCC_SOC_ID is supported across A733 firmware versions.
+Put the regmap in cache-only mode while the bus domain is off, so that
+stray reads fail with -EBUSY instead. Leave cache-only mode on
+GENPD_NOTIFY_ON and GENPD_NOTIFY_PRE_OFF before the per-SoC notifier
+runs, as the bus domain is on at both points, and enter it again once
+the GENPD_NOTIFY_PRE_OFF handling is done.
 
-Back in October I noticed the different POW_VAL polarities in the
-BSP and the revision check in boot0 [2]. I only had Rev B hardware,
-so I couldn't tell whether the SEL encoding itself differed. Your
-Rev A results seem to explain the discrepancy.
+The registers can be read through debugfs as soon as the regmap exists,
+so create it only after the bus domain was resumed, and keep the domain
+on until the probe is done. The per-SoC notifier needs the regmap: if
+the bus domain was powered on before the regmap was created, run the
+GENPD_NOTIFY_ON handling right after creating it.
 
-I don't have access to the board at the moment, but here are some
-readings from earlier tests on my Cubie A7Z.
+The notifier is registered before the power domain provider is added, so
+a consumer never powers on a domain while the notifier is missing.
 
-  GPIO_POW_MOD_SEL
-    Cold FEL, no SD card              0x0aaaa69a
-    SPL/TF-A/U-Boot, no vendor boot0  0x0aaaa6aa
-    After vendor boot0                0x01155550
+On remove, suspend the bus domain while its notifier is still
+registered. A pending asynchronous put would otherwise be cancelled when
+the domain is detached, and the bus powered off without the ADB400
+handshake. Then put the regmap in cache-only mode for good, even if
+another consumer powers on the bus domain at the same time. Do the same
+on a probe failure.
 
-  With Enzo's v3
-    GPIO_POW_MOD_SEL                  0x05555555
-    SGPIO_POW_MOD_SEL                 0x00055555
+Fixes: 556f5cf9568a ("soc: imx: add i.MX8MP HSIO blk-ctrl")
+Cc: stable@vger.kernel.org
+Suggested-by: Mark Brown <broonie@kernel.org>
+Link: https://lore.kernel.org/all/20220620134758.1286480-1-aisheng.dong@nxp.com/
+Signed-off-by: Daniel Baluta <daniel.baluta@nxp.com>
+Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
+---
+ drivers/pmdomain/imx/imx8mp-blk-ctrl.c | 100 +++++++++++++++++++++----
+ 1 file changed, 87 insertions(+), 13 deletions(-)
 
-One thing to watch for when comparing POW_VAL across boards is
-whether Linux has already disabled unused regulators. In November
-I saw the following on the A7Z:
+diff --git a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+index e967ae7eda309..a4b655364dfaa 100644
+--- a/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
++++ b/drivers/pmdomain/imx/imx8mp-blk-ctrl.c
+@@ -42,6 +42,9 @@ struct imx8mp_blk_ctrl {
+ 	struct regmap *regmap;
+ 	struct imx8mp_blk_ctrl_domain *domains;
+ 	struct genpd_onecell_data onecell_data;
++	notifier_fn_t power_notifier_fn;
++	bool missed_on;	/* bus powered on before the regmap existed */
++	bool removing;	/* the bus notifier is going away */
+ 	void (*power_off) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ 	void (*power_on) (struct imx8mp_blk_ctrl *bc, struct imx8mp_blk_ctrl_domain *domain);
+ };
+@@ -608,11 +611,53 @@ static int imx8mp_blk_ctrl_gpc_notifier(struct notifier_block *nb,
+ 
+ static struct lock_class_key blk_ctrl_genpd_lock_class;
+ 
++/*
++ * The blk-ctrl registers are only accessible while the bus power domain is
++ * on. Keep the regmap in cache-only mode while the bus domain is off, so
++ * that stray accesses fail with -EBUSY instead of hanging the SoC.
++ */
++static int imx8mp_blk_ctrl_bus_notifier(struct notifier_block *nb,
++					unsigned long action, void *data)
++{
++	struct imx8mp_blk_ctrl *bc = container_of(nb, struct imx8mp_blk_ctrl,
++						 power_nb);
++	int ret;
++
++	/* The regmap is created with the bus on, probe() catches up then */
++	if (!bc->regmap) {
++		if (action == GENPD_NOTIFY_ON)
++			bc->missed_on = true;
++		return NOTIFY_OK;
++	}
++
++	if (action == GENPD_NOTIFY_ON || action == GENPD_NOTIFY_PRE_OFF)
++		regcache_cache_only(bc->regmap, false);
++
++	ret = bc->power_notifier_fn(nb, action, data);
++
++	if ((action == GENPD_NOTIFY_PRE_OFF && ret != NOTIFY_BAD) ||
++	    READ_ONCE(bc->removing))
++		regcache_cache_only(bc->regmap, true);
++
++	return ret;
++}
++
++static void imx8mp_blk_ctrl_remove_bus_notifier(struct imx8mp_blk_ctrl *bc)
++{
++	/* A concurrent GENPD_NOTIFY_ON must not leave cache-only mode for good */
++	WRITE_ONCE(bc->removing, true);
++	if (bc->regmap)
++		regcache_cache_only(bc->regmap, true);
++
++	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
++}
++
+ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ {
+ 	const struct imx8mp_blk_ctrl_data *bc_data;
+ 	struct device *dev = &pdev->dev;
+ 	struct imx8mp_blk_ctrl *bc;
++	struct regmap *regmap;
+ 	void __iomem *base;
+ 	int num_domains, i, ret;
+ 
+@@ -635,12 +680,6 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 	if (IS_ERR(base))
+ 		return PTR_ERR(base);
+ 
+-	regmap_config.max_register = bc_data->max_reg;
+-	bc->regmap = devm_regmap_init_mmio(dev, base, &regmap_config);
+-	if (IS_ERR(bc->regmap))
+-		return dev_err_probe(dev, PTR_ERR(bc->regmap),
+-				     "failed to init regmap\n");
+-
+ 	bc->domains = devm_kzalloc_objs(dev, struct imx8mp_blk_ctrl_domain,
+ 					num_domains);
+ 	if (!bc->domains)
+@@ -670,6 +709,7 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 
+ 	bc->power_off = bc_data->power_off;
+ 	bc->power_on = bc_data->power_on;
++	bc->power_notifier_fn = bc_data->power_notifier_fn;
+ 
+ 	for (i = 0; i < num_domains; i++) {
+ 		const struct imx8mp_blk_ctrl_domain_data *data = &bc_data->domains[i];
+@@ -768,17 +808,42 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 		bc->onecell_data.domains[i] = &domain->genpd;
+ 	}
+ 
+-	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
++	/*
++	 * Register the bus notifier before the domains become reachable by
++	 * consumers, so that the regmap cache-only state always tracks the
++	 * bus domain state when a blk-ctrl domain is powered on.
++	 */
++	bc->power_nb.notifier_call = imx8mp_blk_ctrl_bus_notifier;
++	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
+ 	if (ret) {
+-		dev_err_probe(dev, ret, "failed to add power domain provider\n");
++		dev_err_probe(dev, ret, "failed to add power notifier\n");
+ 		goto cleanup_pds;
+ 	}
+ 
+-	bc->power_nb.notifier_call = bc_data->power_notifier_fn;
+-	ret = dev_pm_genpd_add_notifier(bc->bus_power_dev, &bc->power_nb);
++	/* Keep the bus domain on for the rest of the probe */
++	ret = pm_runtime_resume_and_get(bc->bus_power_dev);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to power up bus domain\n");
++		goto cleanup_bus_notifier;
++	}
++
++	/* The debugfs registers file appears here, so the bus must be on */
++	regmap_config.max_register = bc_data->max_reg;
++	regmap = devm_regmap_init_mmio(dev, base, &regmap_config);
++	if (IS_ERR(regmap)) {
++		ret = dev_err_probe(dev, PTR_ERR(regmap),
++				    "failed to init regmap\n");
++		goto cleanup_bus_pm;
++	}
++	bc->regmap = regmap;
++
++	if (bc->missed_on)
++		bc->power_notifier_fn(&bc->power_nb, GENPD_NOTIFY_ON, NULL);
++
++	ret = of_genpd_add_provider_onecell(dev->of_node, &bc->onecell_data);
+ 	if (ret) {
+-		dev_err_probe(dev, ret, "failed to add power notifier\n");
+-		goto cleanup_provider;
++		dev_err_probe(dev, ret, "failed to add power domain provider\n");
++		goto cleanup_bus_pm;
+ 	}
+ 
+ 	if (bc_data->probe) {
+@@ -789,10 +854,17 @@ static int imx8mp_blk_ctrl_probe(struct platform_device *pdev)
+ 
+ 	dev_set_drvdata(dev, bc);
+ 
++	pm_runtime_put(bc->bus_power_dev);
++
+ 	return 0;
+ 
+ cleanup_provider:
+ 	of_genpd_del_provider(dev->of_node);
++cleanup_bus_pm:
++	/* Sync, to power down the bus domain before its notifier is removed */
++	pm_runtime_put_sync(bc->bus_power_dev);
++cleanup_bus_notifier:
++	imx8mp_blk_ctrl_remove_bus_notifier(bc);
+ cleanup_pds:
+ 	for (i--; i >= 0; i--) {
+ 		pm_genpd_remove(&bc->domains[i].genpd);
+@@ -823,7 +895,9 @@ static void imx8mp_blk_ctrl_remove(struct platform_device *pdev)
+ 		dev_pm_domain_detach(domain->power_dev, true);
+ 	}
+ 
+-	dev_pm_genpd_remove_notifier(bc->bus_power_dev);
++	/* Power down with the notifier in place, a put may still be pending */
++	pm_runtime_suspend(bc->bus_power_dev);
++	imx8mp_blk_ctrl_remove_bus_notifier(bc);
+ 
+ 	device_link_remove(&pdev->dev, bc->bus_power_dev);
+ 	dev_pm_domain_detach(bc->bus_power_dev, true);
+-- 
+2.53.0
 
-  GPIO_POW_VAL
-    Before regulator cleanup          0x020bb880
-    After regulator cleanup           0x020fb8c0
-
-PD and PJ both changed from 0b10 to 0b11 when their shared supply
-(SWOUT1) was disabled. PG, the bank Enzo asked about, read 0b11
-with its supply both on and off. PC/PE/PK read 0b00 with their
-1.8 V supplies enabled.
-
-I also tried changing just the PF field in GPIO_POW_MOD_SEL from
-U-Boot before booting the vendor 5.15 kernel. With 0b10 I got 22
-SDR104 read timeouts and couldn't mount the rootfs. With 0b01 and
-0b11 I reached the login prompt. That was one run per setting
-with the same card.
-
-I'll check the full set of registers you asked for in early January
-when I have access to the board again.
-
-[1] https://lore.kernel.org/r/20261012184130.548261-2-vinicius.eduardo.pedr=
-osa@gmail.com
-[2] https://lore.kernel.org/r/20261014183516.172060-1-vinicius.eduardo.pedr=
-osa@gmail.com
-
-Thanks,
-Vinicius
-
-
-On Fri, 25 Dec 2026 01:29:57 +0800, Chen-Yu Tsai <wens@kernel.org> wrote:
-> On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
-> <enzo.adriano.code@gmail.com> wrote:
-> >
-> > Hi Chen-Yu,
-> >
-> > On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
-> > > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restor=
-ing
-> > >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD car=
-d
-> > >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
-> >
-> > Could we check PC on the Cubie A7S before changing all the banks on
-> > both PIO controllers? Norman reported that with PC left at 0b10 by
-> > the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
-> > Both 0b01 and 0b11 worked for him.
->
-> AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
-> enough test case.
->
-> > That's a different failure from the -EILSEQ at 50 MHz on the A7A.
-> > Norman, could you check whether your A7S still reaches HS400ES with
-> > this patch, and whether HS200 works if you limit it to that mode?
-> >
-> > > which states that the GPIO groups default to adaptive mode and that
-> > > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
-> >
-> > Which revision are you using? In A733 User Manual V1.00, section
-> > 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
-> > mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
-> > for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
-> > 0b01 as auto and 0b10 as 3.3 V.
->
-> Mine is v0.92.
->
-> > Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
-> > (0x02000048) on the A7A for the failing and working cases, and check
->
-> On my Radxa Cubie A7A:
-> - VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =
-=3D 0
->   (Rev A)
-> - GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
->   GPIO_POW_MOD_SEL settings):
->     PC/PE/PK (1.8 V)             =3D 00
->     PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
-> - SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
->
-> > whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
->
-> Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
-> (PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
->
->   value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
->   ------+-----------------+------------------+---------------
->    0b00 | PASS            | FAIL             | forced 1.8 V
->    0b01 | FAIL (-110)     | PASS             | forced 3.3 V
->    0b10 | PASS            | PASS             | auto (default)
->    0b11 | FAIL (-110)     | PASS             | forced 3.3 V
->
-> Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
-> passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) m=
-atch
-> the Rev B table in 18.14.6.1 -- including on PC.
->
-> > PF and PH working at 3.3 V would be consistent with either fixed
-> > 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
-> > sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
->
-> Well that only narrowly covers the current boards. The driver should
-> work regardless of what the board wants. Maybe some board wants 1.8V
-> for other pin groups.
->
-> The crazy part is that it seems there are different revisions for the
-> chip, as seen in the vendor BSP:
->
-> A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) chan=
-ged
-> the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
-> - BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
->   SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
-> - U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
->   except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V=
-,
->   1 =3D 3.3 V on all banks.
->
-> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
-> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
-> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
->
->   ORIG=3D$(devmem 0x03000024)
->   devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
->   devmem 0x03000024
->   devmem 0x03000024 32 $ORIG
->   devmem 0x02000040
->   devmem 0x02000048
->   devmem 0x07025340
->   devmem 0x07025348
->
-> Once we confirm the Rev A vs Rev B split across boards, we can select
-> 0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
-> mode per revision) based on the SoC version.
->
-> Getting the SoC version over to the pinctrl driver is a separate issue
-> though.
->
->
-> Thanks
-> ChenYu
->
->
-> Rant: Who thought it was a good idea to change hardware behavior
-> mid-production?
->
-> > I haven't tested this patch. I don't have eMMC on my A7S to check PC.
-> >
-> > [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf=
--OS3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proto=
-n.me
-> >
-> > Thanks,
-> > Enzo
 
