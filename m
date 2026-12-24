@@ -2,95 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213B8606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 10:15:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D3A0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 10:15:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BGuhQWLn;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ud7ZwVcF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RUTOl9L/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=c4hiuIbi;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DlvA0cWY;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d7qfxj7B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2ZffG3sCVs=; b=BGuhQWLn0F1v1xSnpOcHfJK7MP
-	zTjOAP3j5Z63W9zfX0FEsiS5bRhv6123lYo9yDjFWDsWORf7JHXG60Ws7aIgG+r+ef2w4bXDLYU8p
-	UmBABQ0uZa4CWRVQjcDsuzG2hrwMVjCWF1ee4fBPvFYuGiPUG7N8/Vppr1VJzo3cUzQGseO0tWfBE
-	yLpxYudjih6MLpjEJv/G0kLYcgnk77Co2436iTQ1z0Wkso8kIAR/Wrood0S//r538bLN8xD8AtAxe
-	60qE4vULwMpGVaqyka4NLFG+LzmXBklXQA/9/zbw82EyuFgGaPrHkhzqAXOS565Z7YS0X3YtvzU71
-	Sb3cPqSQ==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Rkixsbh4AqcfmdBvsh9YWRUVFJLCjRawPUnEPoW9waU=; b=c4hiuIbia2SPnZ
+	nUshGTr7xexf/2BiWtXSLoLumKMu/3Od5Lvm5Bxr2QyERILPqIX7Lg+DGoc9NRHoNdhD1HPSzXz/n
+	d8pivFBCsaJvTaZwJRyhgNF5VFivMnxOZCFBR4D+UeeipaVYAr0q+RNTVtyP+k9W+A3Sr9SUvoqJF
+	50eLY6I5/VZPtCjM8bO5W93V4FnHXycF4U5PxT/XhceCX4Qwq6Uqazlz2QeeO8HAlgg7fyqfb/x2R
+	3ZB120whlZmfiYVifMDcRplag+d6WB/TTHK90AmOcbFm4JjTJZDphkZmELygH7cxsRqyLqRnenM2X
+	FLPscvESQIfWcs1RYCPA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfr6-0000000Erjp-09Jk;
-	Thu, 24 Dec 2026 10:15:28 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xgfrG-0000000Ermo-155L;
+	Thu, 24 Dec 2026 10:15:38 +0000
+Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfr3-0000000ErjT-2Tti
+	id 1xgfr7-0000000ErkL-1xuh
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 10:15:26 +0000
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93NkD1000144
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 10:15:24 GMT
+	Thu, 24 Dec 2026 10:15:30 +0000
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BO93rh32177307
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 10:15:29 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2Z
-	ffG3sCVs=; b=Ud7ZwVcFvemf5LJptqDoxJBSEszj3NU+rclrjCkt+Lv4+gFBi6A
-	C4LWrGpBgMQRRjwaNhF3MkjJY8eoxHSvWYio074WEtHV2c7cJGDpUrD8MfDZnRI8
-	G++ilLlNjWuU/ykVyvSNcWom0lzPQ8Lu5Nb0hKQvT5uQpsZDb4fA1XDym/zy0WjY
-	cCwyWnZFmuA5LnE7ohB5eJLPWXAV0FReTRhfaIQmksLPv9LFfug8jM/vRs/leApv
-	McdQeulH2yVw83IjkakmhOW2g3z+NgYNEeDbOoSpUY0/YkZgXujVzL2En9T8BAsm
-	rtTatElBg9kgc9TUF0IQ43JviIVNzg/Ocaw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrmamtd57-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=Rkixsbh4Aqc
+	fmdBvsh9YWRUVFJLCjRawPUnEPoW9waU=; b=DlvA0cWY8eI+TvKDcbFuJFHUcWl
+	YesDJAuubIx6cM47p8yfMuNKiPdkNFWj/Fmcw1DNxWOMGtLVA5OYiJQz4PjpfaOw
+	Rii+rgtaALOVTJZvsstmZFgbJSs26CXf6imqp5nJB5rksPqO+F+Gs1dqqKrI85cA
+	6J4QnzKGTDyiuSgaFRi/u4ifWLVw3oQNCju8FJSaxYaWa8SFZBBSLf7slif9hUYL
+	i/iTApt+gPgt2rSSUptBGz/+qoWXETIyzL8M/MweNE1mvzfFce8wdvtLsaZjljGz
+	20DkmDwDsbMsLr5H5952YUxb9JG4ddGHT/UZ2BFl1Avvk5IwCuAr5VWqW7A==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jrb3yvaaa-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 10:15:24 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f4d184de76so24770315ad.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 02:15:23 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 10:15:28 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b5dd3ea77eso2150126a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 02:15:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798107323; x=1798712123; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2ZffG3sCVs=;
-        b=RUTOl9L/mZOvfzcWaedQ2qj+sVT1pYAnUTxVbAVBZiMihH1Qz7CphKY8x/K0sUKmnn
-         OuCmfoxvXNd2Kzr9BEuVU687d1sYp0lyY+4Vce6uqT0Y+sdgRU2B/5bFULGV5X47nPzG
-         ANJS3nVg7tkQHwTHAex3AaREMNZQth4MDXSrOWzNuXRMAqi1UUQbEfRqf7lZvoVF4Ek8
-         v6PS4oHt/xt+N2fmXyk1/Eg52En1ZnQV8NS4AvZHJW4C+7mwa+u3r79SomaZVt23UpCV
-         7l3Ma8ACgxSSZJM5xYgOFtFDZxH7zvqi+pg2nHmU1CgDVImpEv432o1fL6IGhWRZv0yw
-         hxYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798107323; x=1798712123;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1798107328; x=1798712128; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=rhgWctQ6H0z0e12XuMtgWc4a458YdhWkQ2ZffG3sCVs=;
-        b=1rS3G/UPjyjQ+7dINuVCz6r5G9H7TvDLnIglvNWX+c5yzH9F0T9XL8vRWGR202Xqvn
-         Ca7Q48CnFQftHT9CqJN5ZTNeisJCZ2qPVU9rQq67hgdBKFgVbTGS4LnkgrjdZpOrhp8t
-         O8cG4rlEFcn22FR0JhJcx65V39VORRvEzFKeLuBW0m5D6mtCLuiz/v2fAnQ03Oi74VLI
-         /wwuzIPWFqWxRbZC+sdm+AluxvxIvqJBw92qlTpYks1cRud1Bl+EIvXnLCnJ0qre8o26
-         15wV5dmT+tt23ZDT31VK9KMmiUgJI4U/+gFYJVut/Cunwm/v7fHn7dguAVgUyvvw7PBz
-         6Aaw==
-X-Forwarded-Encrypted: i=1; AL+hErFCP5WUfeqaVK82r+zkZOC4i9YEjuJXHT4gz+ug8napqWMAUINKNfSzJxNiW+Nh890aFE436elWL0G+PeGygHSf@lists.infradead.org
-X-Gm-Message-State: AB4q+uHsrk83VU1kRhDEjECgc98QS8sdAk99Sed3113K71eUp+yxcjiQ
-	IBU6kTIvni/nFplK/8/FRz3j6Wc0EWIzI3fZAEo2lzjbkLEGROrq+zE1czXPS0wJwsZUR45nyw+
-	GvcaYPQ6Y0utvVM/LFuRYklWX5uOmEYg87KJ6z4DxhLB5hMdlR9nEKAGCfQkE0FXz3kSY/U6jT3
-	AS6g==
-X-Gm-Gg: AZFdTZdwh7iaT7YoRaI5V9bdwxZ7tFGuQ/fPDcj2nBjN+UOflQJb6ZAMUFMZGLc03H/
-	ybCGZGkXCR9THYgHzQCvHZbE1enQP45CmMcszIY16RP0GoX6vT6e4fV7nGvt3nu5fbd+UoCHj1o
-	gqcepo0HwTuGwhOgkuLLwahSJo0VHsnjSgBhm6hT0wDMCWVh0S/BCPwX88UHqBZQ1JMNAeS0vBf
-	SH8tmCUXuAXQMsWCaDQUTgtexFI0vZh/yTUiFX6WJxI5MzHEsBylG0MP8+dmABB1vLXM795n88K
-	mnTDRwFBA/VTTx+FCZpFL480Hn29Q9g8pjhI+hXzBCmVyp7ZDpG+BTDI/2nYJ4TWNXyJvnV6RkL
-	xSn0+hxZ0X7fq5HPtTljl6FLCOpRfB9XYZEwRs7UDKcj/hyekkb4BcTrDBskKrEwL1riEh7JNQl
-	ZrnBI=
-X-Received: by 2002:a17:902:db07:b0:2f7:2f2e:4280 with SMTP id d9443c01a7336-2f7723d8ff1mr66080035ad.56.1798107323120;
-        Thu, 24 Dec 2026 02:15:23 -0800 (PST)
-X-Received: by 2002:a17:902:db07:b0:2f7:2f2e:4280 with SMTP id d9443c01a7336-2f7723d8ff1mr66079725ad.56.1798107322571;
-        Thu, 24 Dec 2026 02:15:22 -0800 (PST)
+        bh=Rkixsbh4AqcfmdBvsh9YWRUVFJLCjRawPUnEPoW9waU=;
+        b=d7qfxj7Bv2CSQWa87bU1ggE9CWVvs+9HUbsM61osk+7JD4Fwhu7LXPihniWq/6Rhdc
+         gYfGpbbqy5cRDlQG8OGiuXWUpoXimaSFya22N3YRCQigBl6/qa3wvUYE+KC80q2mo0rK
+         twh49JFuWQiFjtRLVwunkpU9eT13zyDdyE9jxAWiMMu6hnVcIXBtGTJ8wYNKN61EmyyF
+         KQ0+atac5tKoWcFbG4xaaiZxOFCreDhoZrAIMDKPXhaN98KyON2FyLKjfIFLT53kDbdH
+         X9z+yEOIEM1YxcopYQrjeTRjLJsmBYTCY5STvmRtaUu4EFsTpc590IZYGydH33lYe9+p
+         dQtA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798107328; x=1798712128;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rkixsbh4AqcfmdBvsh9YWRUVFJLCjRawPUnEPoW9waU=;
+        b=HVwhwJWaRPxS/Mf3KLbYLQwq2C3ghpsAVJ1PkwLVqk9YPnUR21uds3Ws1oXARSgcI+
+         /PU5Okr7kkHfYyt5xZ9JynKKRspAFVe/wYhSwJUfuXvOdhlsFSoEcCmh7aFHvYazEEiB
+         AXDXFouwft8IzFULSSkhHnkly9wQcViny84+X+MGQ9EjiuvegeQQhn83uq/vc2zSmDfA
+         V43gFdCwN6RvhpxmkVW50a75OgQsc2+KxY9CdUz6wMu4hSwd1ucngj0wn0MNaghE0eRm
+         rS1uN6vbRoZUEXmWPZAaNcueHd1e0rA41SLUriGUDmnVDPTSUhWMgv/rpcbNSFP6kRqJ
+         CzIg==
+X-Forwarded-Encrypted: i=1; AL+hErGY7AHGv4h/Tp9K7RDVzexAYjKNVVcG5JUJboxNLz8yf7gl2x3ftY4VB00rBhOgRh0Snp8MoR1mqPKyunkNtwus@lists.infradead.org
+X-Gm-Message-State: AB4q+uFxR+/a79h2uNR4h4iXYDlmOjgRQxoXlCfVmidzS/xfCRHMKhU7
+	Y5V5J2X+Wn6m+ZuHrqjj3HKcfr7dXQxMtnuDLtXHsh6wg3oLaIOTvccq+f67WR9gTg4CdcLEBnc
+	ewspkY471/S0X/aonIlKdG5oBlHIEvI2P29gV2/yXqUwy0oDdgXzlEjr7mttL6vKeCDZPcsIAqg
+	/r3Q==
+X-Gm-Gg: AZFdTZdKtBdRlRFbuVtvISF0INkCzdkfqgkjikUxQDGsaxJzfpkGeNJX43akxnYVxmW
+	H5yQjtN4ID6SqSrplpcs1s+RAdRiZ2JKozolSmHEkGaul7PoyvD87fpLBj24izvj7VUBA/xJO71
+	5TLxMdNv5ZG/4MZxCgUd3WiBzbRNuaJC1O8gbEzVsiIZUT2LG/0isWlI6t51/Jj5wJQ6SDxPEc4
+	qbij3GVPWk5cXVZei3pTHQxFnvRnUs9ucDbXDMQA64DolbTH/Ii69begz8sxRmHJRnQK7TiCNY8
+	ScfDy74mo3TTU/zfTKW04/YPrnwN2C5MlvkZvrFedYc9zpZuuIy/z/MvHbhMd+BOMciwqVeYltF
+	UX/fZV5HMiggHFWLqgPpWTv3L0WakPV1YJ3T1RNl/NryjKHADlk6udV95wWJ+MrwrJcHYET1BZe
+	PeO30=
+X-Received: by 2002:a17:903:37c4:b0:2df:ad58:cf54 with SMTP id d9443c01a7336-2f7721278a8mr73432295ad.34.1798107328106;
+        Thu, 24 Dec 2026 02:15:28 -0800 (PST)
+X-Received: by 2002:a17:903:37c4:b0:2df:ad58:cf54 with SMTP id d9443c01a7336-2f7721278a8mr73431995ad.34.1798107327606;
+        Thu, 24 Dec 2026 02:15:27 -0800 (PST)
 Received: from le-cd01-lnx.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm105993755ad.49.2026.12.24.02.15.17
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5a0f80c0asm105993755ad.49.2026.12.24.02.15.22
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 02:15:22 -0800 (PST)
+        Thu, 24 Dec 2026 02:15:27 -0800 (PST)
 From: Xin Liu <xin.liu@oss.qualcomm.com>
 To: sudeep.holla@kernel.org, cristian.marussi@arm.com
 Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
@@ -99,42 +99,44 @@ Cc: arm-scmi@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
         sumit.garg@oss.qualcomm.com, justin.chen@broadcom.com,
         tingwei.zhang@oss.qualcomm.com, jie.gan@oss.qualcomm.com,
         linux-kernel@vger.kernel.org
-Subject: [RFC PATCH 0/3] firmware: arm: scmi: Fix Raw mode channel lock release on PREEMPT_RT
-Date: Thu, 24 Dec 2026 18:15:05 +0800
-Message-ID: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
+Subject: [RFC PATCH 1/3] firmware: arm: scmi: mailbox: Use a semaphore for chan_lock
+Date: Thu, 24 Dec 2026 18:15:06 +0800
+Message-ID: <20261224101510.787235-2-xin.liu@oss.qualcomm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
+References: <20261224101510.787235-1-xin.liu@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX/HaRCFcLTgeh
- pTSnZjLnj3jESdQKAQmhi51UQHwvGlF/ke3mRUBpazncUAzFWZ4mp+/qEPttX8gskXTEeADh7jD
- EO0JkiwaiCMx92WuEdhlaYr/zgJmcW4=
-X-Authority-Analysis: v=2.4 cv=ULBIjyfy c=1 sm=1 tr=0 ts=6b2cf0bc cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+X-Proofpoint-GUID: s2E9RqQnmQ4fNdf15e_XfHGKX9_bPxRn
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX8wfpRKWhyqan
+ 08Bd/ECXiVVqu7CRODkzoAHSvhd5IUfxKJb08VMf9sDRMihHlHbq6Uh2pPcJDLptBG+uvmcSITa
+ KWAhLA9ngL/6HuCUHldPRaLxF7rlsLVts9xItFm4Qz5gKByUxckrOdmcDcMPwjHCNX2vsQP+7fO
+ QyIrmcYl1yfdw2YR5/3bhZeqCMaGRrk+97lMPY53QBTRxAMmkziEqztJ3ZD/zpO7W3tMbiojN6y
+ nqMGrpbKugtlAEjoNlmVjpnkhuQ9iGrexTfvfwuu85lAaHrDeve55VI5iPnfgAU41AUDHX6eyjB
+ YePVd109xDWG51S9kgzvGIY3IPrv5FIBvyLaa6Gbz40ZqcliGqL6RKsILv03piaggVmmDpC1VE1
+ ZCW9RDITUI0bfhKR+IiO/1C5wSWUjWVKvVWQdednbxDG5LUq2DB02oTs9BVb2fB2v0lY8eIkjQN
+ e599gmffTIhJQ1yYyBQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfX5j/Wnx8Y8pf8
+ sECGY1+abF9Yx1yf+WOSzEZf0ykcHR+pNeifMlO9b8fVdl7ThcFFl6bh4Zi2SCzfRZupzVFU5uo
+ Dd4bF7mkpyKK6phEMU2cnjY9SQS5jQE=
+X-Proofpoint-ORIG-GUID: s2E9RqQnmQ4fNdf15e_XfHGKX9_bPxRn
+X-Authority-Analysis: v=2.4 cv=c78+0h9l c=1 sm=1 tr=0 ts=6b2cf0c0 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=Rrgid8c2OMFFLz05GL4A:9
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-GUID: naFIfTOr2axcPQ8v0FlCva0N38XyAByR
-X-Proofpoint-ORIG-GUID: naFIfTOr2axcPQ8v0FlCva0N38XyAByR
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI0MDA0MCBTYWx0ZWRfXxQX+dHu/Zx+E
- 0N+jd3UQcoaN9kTuuUMlemNF1QsFSAVZn0LGMVxXUXDSlUZHgvBck9KA7PuwXaK/i5avIrYX4l9
- lza7q9Y1CfWrt/5TxncU0J+Xx5wgL8qXFMXzHN9WDvSIfozQ1x5kzdsw6pi8JtCE5+hDJH6kMjB
- 6Ko2sLuZGZDVMZpSyqGd/7akFhDhPPterqHSvB8/O37IP0QGyfUQHMD4oc1QEWQ1ROxKupdMrfa
- /PnwOCe66ATzkmtficvxtqsv/lx5+8CaKikbefg6c47KZ1Cy+4Jtys5SwHdwLR0FAsrDfnc71fb
- EIaG5LqoKjeNtw0X4oa+Y0jX/oGmZFK9r8sFdehi5bctiiQB5zEiGRqF9JZ7RaeRy8IW58adcfc
- Tm61Vb3ctWL+RfpSSMpr/PYxEupVaF8brhBGqLQm2nAc+A/gMCAHineueeNCzff8nyOnFlFmzav
- Pmg3VRy5jbs5Utyi4eA==
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=EUspDBNiAAAA:8
+ a=GsLh-GQzOUoLrTaVa2AA:9 a=iS9zxrgQBfv6-_F4QbHw:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-24_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- spamscore=0 phishscore=0 clxscore=1011 adultscore=0 lowpriorityscore=0
- bulkscore=0 priorityscore=1501 suspectscore=0 malwarescore=0 impostorscore=0
+ spamscore=0 bulkscore=0 impostorscore=0 priorityscore=1501 malwarescore=0
+ adultscore=0 clxscore=1011 suspectscore=0 lowpriorityscore=0 phishscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612240040
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_021525_745566_A31CCF67 
-X-CRM114-Status: GOOD (  19.10  )
+X-CRM114-CacheID: sfid-20261224_021529_516128_E03A8D43 
+X-CRM114-Status: GOOD (  20.68  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -146,94 +148,138 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The mailbox, OP-TEE and (non-atomic) SMC transports all take a channel
-lock in .send_message() and release it in .mark_txdone(), and all use a
-mutex for it. That is fine on the regular path, where both calls are made
-by the task doing the transfer. SCMI Raw mode, however, calls
-.mark_txdone() from its deferred worker, scmi_xfer_raw_worker(), so the
-mutex is released by a task that does not own it.
+chan_lock is taken in mailbox_send_message() and released in
+mailbox_mark_txdone(). On the regular transfer path both run in the
+same task, but SCMI Raw mode calls .mark_txdone() from its deferred
+worker, scmi_xfer_raw_worker(), so the mutex is released by a task that
+does not own it.
 
-On PREEMPT_RT this is a real hang: when one task writes two Raw messages
-back to back, before the worker has released the lock taken for the
-first one, the second .send_message() blocks on an rtmutex that the same
-task still owns, the rtmutex code prints "rtmutex deadlock detected" and
-the task never returns. On a Qualcomm Hamoa (x1e80100) board with the
-mailbox transport (CONFIG_ARM_SCMI_RAW_MODE_SUPPORT_COEX=y) two BASE
-PROTOCOL_VERSION commands written back to back from one task are enough:
+On PREEMPT_RT, where the mutex is an rtmutex, a task that writes two Raw
+messages back to back, before the worker has released the lock taken
+for the first one, then blocks on a lock it owns itself. On a Qualcomm
+Hamoa IoT EVK with CONFIG_ARM_SCMI_RAW_MODE_SUPPORT_COEX=y, two BASE
+PROTOCOL_VERSION commands written from one shell:
 
   ( exec 3<>/sys/kernel/debug/scmi/0/raw/message
     printf '\000\100\000\000' >&3; printf '\000\100\004\000' >&3 ) &
 
-The subshell is left in rt_mutex_schedule with the WARN shown in patch 1.
-The commands never read the replies, so after a few runs Raw mode also
-logs "RAW[0] - Buffers exhausted. Dropping report."; that is expected and
-unrelated.
+trigger:
 
-Without PREEMPT_RT the same sequence does not hang, but the release by
-the worker is still wrong, and CONFIG_DEBUG_MUTEXES reports it (also
-shown in patch 1).
+  WARNING: kernel/locking/rtmutex.c:1698 at __rt_mutex_slowlock_locked.constprop.0+0x158/0x188, CPU#2: sh/1003
+  rtmutex deadlock detected
+  CPU: 2 UID: 0 PID: 1003 Comm: sh Not tainted 7.4.0-next-20261221 #1 PREEMPT_{RT,(full)}
+  Hardware name: Qualcomm Technologies, Inc. Hamoa IoT EVK (DT)
+  Call trace:
+    __rt_mutex_slowlock_locked.constprop.0+0x158/0x188 (P)
+    rt_mutex_slowlock.constprop.0+0x60/0xe8
+    mutex_lock+0x58/0x64
+    mailbox_send_message+0x2c/0x7c
+    scmi_dbg_raw_mode_common_write.isra.0+0x2cc/0x4c0
+    scmi_dbg_raw_mode_message_write+0x20/0x2c
+    full_proxy_write+0x70/0xac
+    vfs_write+0xd4/0x43c
 
-This series takes the smallest route: one patch per transport, replacing
-the mutex with a binary semaphore, which may be released from another
-context. The cost is that the lock is no longer tracked by lockdep and
-gets no priority inheritance on PREEMPT_RT; on the Raw path the lock is
-not released by its owner anyway, so PI could not work there. The PCC and
-virtio transports hold no lock across .send_message() and .mark_txdone()
-and are not affected.
+and the writer never returns.
 
-This is sent as RFC because the root cause is arguably in Raw mode: its
-.mark_txdone() call from another task breaks an assumption that three
-transports make. An alternative would be to keep send, wait and
-.mark_txdone() of a Raw transfer in the same task (for instance by moving
-the send into the worker), which would leave the transports alone but
-changes how Raw mode reports send errors. Feedback on which way is
-preferred is welcome; I can respin either way.
+Without PREEMPT_RT the same sequence does not hang, as the second
+mutex_lock() just waits for the worker, but the release is still done
+by a task that does not own the mutex. With CONFIG_DEBUG_MUTEXES=y:
 
-Tested on a Qualcomm Hamoa IoT EVK with the mailbox transport and Raw
-mode with COEX, on PREEMPT_RT unless noted:
-- next-20261221 without this series: the two writes above hang at the
-  first try ("rtmutex deadlock detected", trace in patch 1, untainted
-  kernel);
-- next-20261221 with this series: the two writes 20 times in a row
-  complete, nothing left blocked, no WARN; SCMI cpufreq keeps working;
-- next-20261221 without PREEMPT_RT, CONFIG_DEBUG_MUTEXES=y: without this
-  series the two writes 20 times do not hang, but the first release in
-  mailbox_mark_txdone() from scmi_xfer_raw_worker() triggers
-  DEBUG_LOCKS_WARN_ON(__owner_task(owner) != get_current()); with this
-  series there is no warning;
-- the same three changes on a v7.0 based PREEMPT_RT kernel (before the
-  arm/ directory move): without them the two writes hang on 5 out of 5
-  boots, and a loop that opens, writes, reads and closes the Raw message
-  file per message hits it within its first 100 messages; with them the
-  two writes 20 times, the loop for 10000 and 100000 messages, and 200
-  bursts of four vendor protocol messages after each of three boots
-  complete, cpufreq and the downstream memlat devfreq driver keep
-  working, and a 2 minute cyclictest run under CPU and GPU load that sets
-  a DDR floor through Raw mode passes.
+  DEBUG_LOCKS_WARN_ON(__owner_task(owner) != get_current())
+  WARNING: kernel/locking/mutex.c:1009 at __mutex_unlock_slowpath.isra.0+0x240/0x404, CPU#9: kworker/u55:0/148
+  CPU: 9 UID: 0 PID: 148 Comm: kworker/u55:0 Not tainted 7.4.0-next-20261221 #2 PREEMPT(full)
+  Hardware name: Qualcomm Technologies, Inc. Hamoa IoT EVK (DT)
+  Workqueue: scmi-raw-wait-wq-0 scmi_xfer_raw_worker
+  Call trace:
+    __mutex_unlock_slowpath.isra.0+0x240/0x404 (P)
+    mutex_unlock+0x54/0x60
+    mailbox_mark_txdone+0x28/0x38
+    scmi_xfer_raw_worker+0x9c/0x234
+    process_one_work+0x18c/0x2ec
 
-Build tested on next-20261221: arm64, W=1, mailbox, SMC with atomic mode
-off, OP-TEE as a module. Not tested on OP-TEE or SMC hardware.
+Fix this by using a binary semaphore for chan_lock: it serializes the
+channel in the same way and may be released from another context.
 
-Xin Liu (3):
-  firmware: arm: scmi: mailbox: Use a semaphore for chan_lock
-  firmware: arm: scmi: optee: Use a semaphore for the channel lock
-  firmware: arm: scmi: smc: Use a semaphore for shmem_lock
-
+Fixes: da1642bc97c4 ("firmware: arm_scmi: Queue in scmi layer for mailbox implementation")
+Signed-off-by: Xin Liu <xin.liu@oss.qualcomm.com>
+---
  drivers/firmware/arm/scmi/transports/mailbox.c | 16 ++++++++++------
- drivers/firmware/arm/scmi/transports/optee.c   | 16 ++++++++++------
- drivers/firmware/arm/scmi/transports/smc.c     | 15 +++++++++------
- 3 files changed, 29 insertions(+), 18 deletions(-)
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+diff --git a/drivers/firmware/arm/scmi/transports/mailbox.c b/drivers/firmware/arm/scmi/transports/mailbox.c
+index b12bd07c2867..6f0f008930fb 100644
+--- a/drivers/firmware/arm/scmi/transports/mailbox.c
++++ b/drivers/firmware/arm/scmi/transports/mailbox.c
+@@ -12,6 +12,7 @@
+ #include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/platform_device.h>
++#include <linux/semaphore.h>
+ #include <linux/slab.h>
+ 
+ #include "../common.h"
+@@ -25,7 +26,10 @@
+  * @chan_platform_receiver: Optional Platform Receiver mailbox unidirectional channel
+  * @cinfo: SCMI channel info
+  * @shmem: Transmit/Receive shared memory area
+- * @chan_lock: Lock that prevents multiple xfers from being queued
++ * @chan_lock: Lock that prevents multiple xfers from being queued. A semaphore
++ *	       rather than a mutex: it is taken in .send_message() and released in
++ *	       .mark_txdone(), which SCMI Raw mode calls from its deferred worker,
++ *	       not from the task that sent the message.
+  * @io_ops: Transport specific I/O operations
+  */
+ struct scmi_mailbox {
+@@ -35,7 +39,7 @@ struct scmi_mailbox {
+ 	struct mbox_chan *chan_platform_receiver;
+ 	struct scmi_chan_info *cinfo;
+ 	struct scmi_shared_mem __iomem *shmem;
+-	struct mutex chan_lock;
++	struct semaphore chan_lock;
+ 	struct scmi_shmem_io_ops *io_ops;
+ };
+ 
+@@ -221,7 +225,7 @@ static int mailbox_chan_setup(struct scmi_chan_info *cinfo, struct device *dev,
+ 
+ 	cinfo->transport_info = smbox;
+ 	smbox->cinfo = cinfo;
+-	mutex_init(&smbox->chan_lock);
++	sema_init(&smbox->chan_lock, 1);
+ 
+ 	smbox->chan = mbox_request_channel(cl, tx ? 0 : p2a_chan);
+ 	if (IS_ERR(smbox->chan)) {
+@@ -300,12 +304,12 @@ static int mailbox_send_message(struct scmi_chan_info *cinfo,
+ 	 * messages are queued up the clock starts on all messages instead of
+ 	 * only the one inflight.
+ 	 */
+-	mutex_lock(&smbox->chan_lock);
++	down(&smbox->chan_lock);
+ 
+ 	ret = mbox_send_message(smbox->chan, xfer);
+ 	/* mbox_send_message returns non-negative value on success */
+ 	if (ret < 0) {
+-		mutex_unlock(&smbox->chan_lock);
++		up(&smbox->chan_lock);
+ 		return ret;
+ 	}
+ 
+@@ -320,7 +324,7 @@ static void mailbox_mark_txdone(struct scmi_chan_info *cinfo, int ret,
+ 	mbox_client_txdone(smbox->chan, ret);
+ 
+ 	/* Release channel */
+-	mutex_unlock(&smbox->chan_lock);
++	up(&smbox->chan_lock);
+ }
+ 
+ static void mailbox_fetch_response(struct scmi_chan_info *cinfo,
 -- 
 2.43.0
 
