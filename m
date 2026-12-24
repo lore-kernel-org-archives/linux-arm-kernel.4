@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10787606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8C4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 13:07:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IN+7vWEd;
-	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=zpAucAnu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2YLKThRX;
+	dkim=pass (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=xu4sw+9m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=JIAJ2nQJKZrsNib3yQ/FpWnT75yuAfaHJ9KMOs93zxI=; b=IN+7vWEdqankYF
-	jJdPOT4SJTYlWbsV7zmNRD8RPhyYSo3Fv+JK3NtlZiNrTD69Mv9w3nt/8zkC7/JN0vN/Z5AZdIOIe
-	IAF6yEEcMFBQDeOP53yyOG9gHIFMlhOO6u5CeR1LvYwslcM/1vm/+Ng/tsaj8uqiihX5CvdcO/kVx
-	NtY15ME+14Js7boqGAi2qU5ZDYBBPPrgnpPfwmf/2Xiuf9F7mFcT2GoqI+d9rcniftSSeSmaaOd58
-	YbgFaqRJMCjCvb0RIYgyBKvrLYjO8cNS/VYNMnB8G0WUDJ5ua9htQ3cNg7XL5CDhsrMxYaSHqPV2P
-	yQsMQWlKkCheDO4bQajw==;
+	List-Owner; bh=EY+ngGNHpqRCHoztdLyXs/pWl+tcyD/I3x5/pVOtuP0=; b=2YLKThRXWi2zTa
+	ES8qZfF02vp7EnRzmE8IfAQnvdTPHEY2ZidwSwauSZFE7/EbXSbfEwh6OFakbvaNhTWaNHhJ8c/eX
+	hp+qJav8wyxLaqKFcRKnq+D6RelNKBkYSkC4YM4Bt5enFR7I0JjOHo/jE8SadaM5CV4JK39rFYPli
+	vP7Z+amns9c+V2XUwZLyfujaL1lb/HCVRxk/TwfoA641A8ytK3jlIuyklldcPZ5IRo7ZQMlFdJ5Ny
+	/iTDy1BiY/UIdpjceZb9XKDpiEdw9XUueWlAfea1M17EBo+e+DWVvxch8Sf1WrXdyJF13vI7OKB8b
+	WTXOsznmwpgpNcZDbzeA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiXW-0000000FAa4-3lOw;
-	Thu, 24 Dec 2026 13:07:26 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xgiXZ-0000000FAcR-1RED;
+	Thu, 24 Dec 2026 13:07:29 +0000
+Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiXG-0000000FAJL-3ekg
+	id 1xgiXL-0000000FAOg-0mis
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 13:07:12 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4f151f8c807so399821f8f.3
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 05:07:10 -0800 (PST)
+	Thu, 24 Dec 2026 13:07:16 +0000
+Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4efee1d20d1so1439387f8f.2
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 05:07:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1798117629; x=1798722429; darn=lists.infradead.org;
+        d=flipper.net; s=google; t=1798117633; x=1798722433; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=JIAJ2nQJKZrsNib3yQ/FpWnT75yuAfaHJ9KMOs93zxI=;
-        b=zpAucAnusAxdUth4xVokPIroT8cK4u/fYzCB6ty21krBTAfJLbjpVYAcAGr9lhxIwE
-         KptgExzNKohrwBoBLQgICl5tYaO5LNdpVohCaGViYpoP/fVdFCBk+58UQbmkdDjVTQUf
-         dhlIeYpJEKViSkSdZwKshHSAzpMt9DAzacKI+HGY2eS0KR+FYsAvQI7MDlb24cVL7F1R
-         D80JGyR4LZMaiTy9LX3E306HS4SRWEXwRHZ6RCtM7RRadJOeqt7G1sm57dGT4R1F9lXR
-         bHDz7KV6y5jy3QiY/pgd4iTXtEO1L1inJUuqcxgZMrB2q4tme9a0+m8eaVZg+tsIR+DE
-         1alg==
+        bh=EY+ngGNHpqRCHoztdLyXs/pWl+tcyD/I3x5/pVOtuP0=;
+        b=xu4sw+9mneCEpUFINqciBTZjGX8M/wahfPSRwznIONbzKBRv4Zif2O5IQj/edufDNL
+         KlJiGKp0xGTen4U4W3AlldP9ZG2xOVeW/HBJD6S1GqTycp2/Be0T3+0z/97znqs78Ujj
+         Or0/H4/FTZjVre0vWnoesb6SqvoFR4MyJSbBApwmdGOz4DLbAJHq8gO+DDznxVusUacB
+         qTvdNkWNAggsCwycGI/GlAvmh0xsLr/z+TJLS2gs3JMJZiEjVq50BgoPw+Fn5DokNYa8
+         /Wh0MwBH3i0NnFuZJnQYkKcMoxPxpq9Fmqov00xQQiG3yyJxxkiKq+BHXjI4yA5kaoie
+         Se7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798117629; x=1798722429;
+        d=1e100.net; s=20260707; t=1798117633; x=1798722433;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=JIAJ2nQJKZrsNib3yQ/FpWnT75yuAfaHJ9KMOs93zxI=;
-        b=WYpV+qaOyi0fUVbbqsclecilSv1One76enUinNSsd2C9VdC1iXKyNeNo9NIQfi+s45
-         gPDbxhl6uinZ3lrPt13qmB1gjkzauKRakq+62VyD8Lt+8vtPwJR5did1E3i/gNbAeGEh
-         GjEkmDRNsjLgvdTZBZTWPBIu1HeAoN311K26GAqIxEDueIXbAA9Tp134kqweeDhota22
-         XhwHsfc3tTO4nE54z56WHDOvdKJqOkqYcxs3+m3erRVA8YyG3dkzTKijrWnPwmN7rzd6
-         s4JX6UKdSIenBoKkk0414Eo0Tvx8v62rJXOFKk7xbiY21FpEM5Qrq0i1vyiySLuXZlg0
-         8EcA==
-X-Forwarded-Encrypted: i=1; AL+hErHERQf8q9NpVx82oOYn6sJN5jELkwQ081LEtN/PpoV18NLotvB4v1mZuAVVY9JCDtvhi96jJoXfkr2zsIMrDLv6@lists.infradead.org
-X-Gm-Message-State: AB4q+uFgJGGDOzUe8z3qmggPoG9pxOV+Z/aYZAj2gcG0MDbMCvWLDsqA
-	AGm5IhYHC1QfPfBUsX7Br4UqnI51VHbCtSZvu2M59fzwDnMi9TuSNpdpbApjf9nJKMU=
-X-Gm-Gg: AZFdTZefEwJbu3M6htJEQ7GQb6cBmSEJBSj6KR0UiRW4fCx4gAVCbt4VaSeBVWHu2FZ
-	tvWOB2XkhzlSlJGx79OTIaDgZNScYCwYVHdCsqYtVl/v2XPbEJI93QfzmeP54lNSWYP0T1nCrc3
-	ujAPJ/1mCCnEWf5E6MreAH5L/eR/5t3G3i3mB8tqv6nfmYlm7mxigRfwqYC98ORtK9xloQwK4sY
-	9vDxYKazLYLOwG0OUpPvjuDoYTvs65u5If2p+ZwayTiFpwDNd+VMjT4Kw1+BtAmBLHp0KsYzm+n
-	YP9f6rM9E7TVw8yx4ScJEfm8isGwPfo4SDj12PoL5qsF/2h84X6XwiTR/6cWBjRZOV6IIQXTXgW
-	a17cTmj37/f5WtxFzZsIzdKvfv84cn8fZUQAi4kDblkxr/ETL5OgXya+9Z3Zl8MbmfcORaYNWLz
-	t8DQSWnURk7lAyk29aquXvcaU9JtsJ2M1YQVLwrt/13HymrCMtyIElTRB1qLWrnXd5UIqZz69b5
-	1OA+5582uEpfeSQ4qGUvuRuU3Ot/aFRk0gCO8QARZI0q6j7kyxVH30xkJD727NoQN4IkGo59ICQ
-	HifLuBDaNT9ZMjnCY/dGSdCjleyNHdUYzxV7ed//5jLsanMI+jr1JBVfKXvpdZLEPDgX1P7J8ZU
-	cE7eZzz25zZv8
-X-Received: by 2002:a5d:59c5:0:b0:4e9:b74e:67e with SMTP id ffacd0b85a97d-4f00dbfc844mr14701637f8f.21.1798117629121;
-        Thu, 24 Dec 2026 05:07:09 -0800 (PST)
+        bh=EY+ngGNHpqRCHoztdLyXs/pWl+tcyD/I3x5/pVOtuP0=;
+        b=NxGCzS0sRYlJDoOS0aLksqrHo7rKnvKuApll55Pg64BLu7rYdiH2RRTL7owR9QQyDd
+         uoyLarxC4GRCejMtcKT4TdNFR671npL0kSXQLjOkOMfMYr1JgNZt/0d2NyIQTOY3YUot
+         dBVORkhNacTEb3ibiCJDnFbce2eSBOyIwHt4CTB/3YM3B0fusdzeDP3S42uw1uubM/S1
+         A7YqKlpZ90Zb8KJk4oVPwannHbxAyuVsJ61SBBpYc/FeyNRSZmrstdrNx4HBDSZQiOVJ
+         f07CIc1MuUQ8WIdFNZo24DPTqF+csXUcAVtEY9dTPgbqLFFeFHwaKF7MjMJ+/GGh85YV
+         DrPw==
+X-Forwarded-Encrypted: i=1; AL+hErHczqaeqt7x6cNcraX39kvZ9waKXNSUIlCWumY9LXX1Nqi9MCYFoBGuSMy0Ui8VkzBmSZuL0abQcrvqQOlAkYxy@lists.infradead.org
+X-Gm-Message-State: AB4q+uHylipNMJBJoKtjYMnXY0kUlUcZCNDSTGqD+6pqX/oOH1Xlb+BE
+	WwwrBXwsCdq+wv9IZoX5KZ+i7RNoyXO54BbjlmXmz7511ElwNymsM6rIsap3Y/whrn8=
+X-Gm-Gg: AZFdTZcSJbvFh3uruP1buQU4sGDBBY9z0ribGIOwe7j/Ps8B6EtAweqOTS7DeB9RazA
+	NgSRgp9iMoHVaggJQEccZ1hRil6p1bPrgKZIm8NNisBEdOKjaqmH9PPBKrLfDwRxBCzJAy8Jd/A
+	ObzhoRJfIYk4y49ne9hphodT6zScsX3iEOpwEC7nAfZBNcKQLgK3PkCGJ78eFciu2DY8uCzyazQ
+	xhZvpqF+APkjDp4BpkJ0fnE+GZOk56TBfGO9q0iDCbvctyNM3x0Cqm10Zq68vKJ4JXYx+dSjv7m
+	/e0w7MA4Yr09y4jHoeMD+f2fhCCJitbT86CPoNws/fOxjRL46AuGQ7iPaSEDC5srk00Qnwp+l+N
+	5HtXhXPGk4f2ecexiZxNrVwR51pKAg2i9BGMu1aYYnlsXSQlJ/NW+Zt1ItodPlyOfTKZ+gJpWuO
+	QVe2VHs+0kY8jUPIwCagblTAyH/btXftjQe8zhvivC8sWPcSpXWcDZpIpvC6n2IvEMI017xgB5l
+	rs5am22wS6aboMp/Nk/F6Zp6cuu37KVJX0YxWE2Mvkg00Gamg+gkIdJX2WFdD9wQdf+nH5mOuw3
+	bGECGKaaNGd5YXfaERLduQrfj/qKk5PobVBiFYO9AExhbp8p9YW82o7CqQLUgdLl7KM=
+X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr15535888f8f.33.1798117633274;
+        Thu, 24 Dec 2026 05:07:13 -0800 (PST)
 Received: from alchark-surface.localdomain ([5.194.92.14])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.07.04
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f0a61d2a20sm15678455f8f.7.2026.12.24.05.07.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 05:07:08 -0800 (PST)
+        Thu, 24 Dec 2026 05:07:13 -0800 (PST)
 From: Alexey Charkov <alchark@flipper.net>
-Date: Thu, 24 Dec 2026 17:06:48 +0400
-Subject: [PATCH 3/6] drm/rockchip: dw_hdmi_qp: Keep the PHY initialized
- while bound
+Date: Thu, 24 Dec 2026 17:06:49 +0400
+Subject: [PATCH 4/6] arm64: dts: rockchip: Add HDMI PHY supplies to RK3576
+ EVB1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-rk3576-hdmi-supplies-v1-3-de2670cf7eb9@flipper.net>
+Message-Id: <20261224-rk3576-hdmi-supplies-v1-4-de2670cf7eb9@flipper.net>
 References: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 In-Reply-To: <20261224-rk3576-hdmi-supplies-v1-0-de2670cf7eb9@flipper.net>
 To: Vinod Koul <vkoul@kernel.org>, 
@@ -101,17 +100,18 @@ Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
  dri-devel@lists.freedesktop.org, Alexey Charkov <alchark@flipper.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2470; i=alchark@flipper.net;
- h=from:subject:message-id; bh=z3IVHw4xzXMLGRE31irvIuy7PSoeD9RZ/sfRCFoAjuo=;
- b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSry5tpLb/LPRFqUDWaJFGR9Y2YMW/z2ofbQ0T3ujX
- er9E2GJHRNZGMS4GCzFFFnmfltiO9WIb9YuD4+vMHNYmUCGSIs0MAABCwNfbmJeqZGOkZ6ptqGe
- oZGOsY4RAxenAEz1KSOGf+bvTv/Q0Z23qSVH5XvHhyDtS9rz7YuWP/rV6r1i6/7ehtOMDFcXf4q
- 715nPFXs5fW3FiZhKa5VfV35caTuXdpD/zhelUhYA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=729; i=alchark@flipper.net;
+ h=from:subject:message-id; bh=AyeFRfuoezOh5w7CKsmhdBF/X3mHUwHcYpJxEDHHLUk=;
+ b=owGbwMvMwCW2adGNfoHIK0sZT6slMWTrSry5/SXFaM3RvOPBywrXn1BmZZ5oOFtafxuDUlD7x
+ +VXVk2J6ZjIwiDGxWAppsgy99sS26lGfLN2eXh8hZnDygQyRFqkgQEIWBj4chPzSo10jPRMtQ31
+ DI10jHWMGLg4BWCq60wZ/qmn6JXeTou0+fTa3jg+juuzcmHyebnGTd9TL6z45m99W4vhf6RhgpD
+ InwXb85aerfD/lykRvHu/0r7zeW8es3K/uZnuywMA
 X-Developer-Key: i=alchark@flipper.net; a=openpgp;
  fpr=9DF6A43D95320E9ABA4848F5B2A2D88F1059D4A5
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_050711_009307_C1CC415C 
-X-CRM114-Status: GOOD (  13.92  )
+X-CRM114-CacheID: sfid-20261224_050715_230221_D8D76832 
+X-CRM114-Status: UNSURE (   9.57  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -131,66 +131,27 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The controller depends on the supplies of its PHY for more than driving
-the link: with the PHY's 0.75V rail off, EDID reads over the controller's
-DDC fail, and its register accesses lock up the system, even while the
-PHY itself is powered off. That is the case on hotplug, on CEC traffic
-and right after a display gets disabled, as the PHY only gets powered
-while a display is enabled.
-
-Initialize the PHY for as long as the controller is bound, which keeps
-the PHY supplies enabled without powering the PHY itself. Keeping the
-0.75V rail on with HDMI idle costs about 4mW, as measured on an RK3576
-board with a power monitor on this rail.
-
-Release the PHY through devres rather than in unbind, so that its
-supplies outlast the controller's interrupts, whose handlers access the
-controller registers.
+The HDMI/eDP TX PHY on RK3576 EVB1 is powered from vdda0v75_hdmi_s0
+(0.75V) and vcca_1v8_s0 (1.8V). Describe these supplies.
 
 Signed-off-by: Alexey Charkov <alchark@flipper.net>
 ---
- drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-index 8ce991a5275c..033072b20438 100644
---- a/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-+++ b/drivers/gpu/drm/rockchip/dw_hdmi_qp-rockchip.c
-@@ -605,6 +605,13 @@ static const struct of_device_id dw_hdmi_qp_rockchip_dt_ids[] = {
+diff --git a/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts b/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts
+index a9b27cdb2dfa..6ffd03771b01 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3576-evb1-v10.dts
+@@ -410,6 +410,8 @@ &hdmi_sound {
  };
- MODULE_DEVICE_TABLE(of, dw_hdmi_qp_rockchip_dt_ids);
  
-+static void dw_hdmi_qp_rockchip_phy_exit(void *data)
-+{
-+	struct rockchip_hdmi_qp *hdmi = data;
-+
-+	phy_exit(hdmi->phy);
-+}
-+
- static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
- 				    void *data)
- {
-@@ -740,6 +747,20 @@ static int dw_hdmi_qp_rockchip_bind(struct device *dev, struct device *master,
- 	if (ret)
- 		return dev_err_probe(dev, ret, "Failed to init encoder\n");
+ &hdptxphy {
++	avdd-0v75-supply = <&vdda0v75_hdmi_s0>;
++	vddio-1v8-supply = <&vcca_1v8_s0>;
+ 	status = "okay";
+ };
  
-+	/*
-+	 * The controller relies on supplies of the PHY for more than the
-+	 * link itself: without them, its DDC and register accesses fail even
-+	 * while the PHY is powered off. Keep the PHY initialized until the
-+	 * interrupts requested by dw_hdmi_qp_bind() are freed.
-+	 */
-+	ret = phy_init(hdmi->phy);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to init phy\n");
-+
-+	ret = devm_add_action_or_reset(dev, dw_hdmi_qp_rockchip_phy_exit, hdmi);
-+	if (ret)
-+		return ret;
-+
- 	hdmi->hdmi = dw_hdmi_qp_bind(pdev, encoder, &plat_data);
- 	if (IS_ERR(hdmi->hdmi))
- 		return dev_err_probe(dev, PTR_ERR(hdmi->hdmi),
 
 -- 
 2.56.1
