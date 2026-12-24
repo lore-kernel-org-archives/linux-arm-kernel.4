@@ -2,76 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D72C606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:23:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 678E2606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:24:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lmQSolZe;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YEIIc7vy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2DzYhBvo;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KNYZHBSr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=1L++hJAkrcFzqM1CtM3nqlXyVWqerFdQl77ZtaMnqgk=; b=lmQSolZeXmixIQ
-	yw+N3EeKfXNq1ov64NSetzfJVHTwZ8H+4e/3jp9ZVs3B8jWtyeByQ6a4p3/MzfLCjsJsTOcdJVAKU
-	q7amzUNmO3AzTne5R9FtJUbNMZYGPirdLQRgPeQIidtadF0Xnb/eDtp7q8h5WM7qAt1NmFI03eWGU
-	GmbduGtAUfyhkqMbQIxcVcKn7872B0ZfJNy/vh/GEGBjSOg0YlAurBSY+Nr+xDbik+QZzj7LUUs/B
-	5VOA4J3IeaP+wY9s6SJR+FreKcles0eIUjnNcIjiNDzmnP1J7faG1eNPGXDqLU5lyYoq7fgcll2Ix
-	6sQFuzs768h+2SNLkG5g==;
+	List-Owner; bh=c4E0oJKIom7NTYOnUTmIY3rMYIHMlKdmQMhlYBY0d4k=; b=2DzYhBvoQRKBm1
+	S/rTnNPN+ghlLHtSbaEfEzfGvpmOgKwiyRvdQfrOVBS6l1Kts2YOqlv2twuZbMvrJBa9zsQXejtSE
+	PYi6ePSVXUYRBrjaS8lmd7RWSBCS+p0Vy+mGWAy6nwfe9GtJKXo57vkU9yJKcb+BgRjm6gI4MCi95
+	9SQvb2/kBv6l7jGXhbdh7wDCcbMSGBYwNWPzCUG7sYwm5wBuNVA/r6zivcGcF/IpTqw5BO580kLs9
+	ZiTaz6uaTw5sX/y/DyJSG3sS4MC8mRw4nCYO8A0+dhli3HkYJioYgreWnUh3PqI+v+HuYpliOlsPy
+	NGlXTt5GYLGzqNlQAC+A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgf36-0000000Ekje-1Ano;
-	Thu, 24 Dec 2026 09:23:48 +0000
-Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
+	id 1xgf3H-0000000Ekmc-1YgH;
+	Thu, 24 Dec 2026 09:23:59 +0000
+Received: from mail-pf1-x432.google.com ([2607:f8b0:4864:20::432])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgf34-0000000EkjE-2Cd8
+	id 1xgf37-0000000Ekjq-0jsk
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 09:23:47 +0000
-Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3bb73499772so1658135a91.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 01:23:46 -0800 (PST)
+	Thu, 24 Dec 2026 09:23:50 +0000
+Received: by mail-pf1-x432.google.com with SMTP id d2e1a72fcca58-8d1aec63541so1141393b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 01:23:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798104225; x=1798709025; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798104228; x=1798709028; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1L++hJAkrcFzqM1CtM3nqlXyVWqerFdQl77ZtaMnqgk=;
-        b=YEIIc7vy4Pk9+kKgSSlKxpKgXSLSgMiauPDIArHhDkQYtEk68HnMnjfTISjnHzcF3k
-         a+GOvCiNTJbzrvSoHIOnHKnE5WBkGFY/1KTJqgomG8p/jkfDCiWXggLJKl7/hOp54KGt
-         pvQx/FWaJ66heDkcx0Vpcczvwdt7eeMjUoaWSs6BOrG+IXkjZv9qPV809CzqPDnMz9vF
-         vozv1krTkHgP4CKEPxlAqds3Cpyva+mEkT3RTo50GsiNUfp2DtBrD/4J+xWU/v8/kuqI
-         nMssxsSQaRjpi5c03PAUyF6ZOBmYMMlhREdAQjYXpMmJbGf6eQUqwyVPJ/oS/GpHIQB/
-         LGZg==
+        bh=c4E0oJKIom7NTYOnUTmIY3rMYIHMlKdmQMhlYBY0d4k=;
+        b=KNYZHBSrZ2tqFF3aHBLPxQ5yYPBt5ks7LHLAh1ICygKKCJiU+qzWMsSaf2dQLKjiP2
+         cO7QoAqK5V5TydkW+DEu7kkydA5th9a6qVwStd1jjwmxKw0q8/qfB4QJon4sQH1L5ZTB
+         9CLc4aAsgF26p+CS/X/N58JRQ3dwb+uGTE8my4z1jG71o4P3bq7epeqvkMTzIu/YHbAs
+         gRK3xsoXScHdpBNhEmSL3qWelfpIU7nd0t4iysv/wb/FdkXi/m3IW8Pi4HX1vC3LmGa0
+         iXpWXUeH0A2KcImsXGMOdPJV8o0EW0Px5JwnqkJ5UCejHmJhjtXpQFeif2NI0qMBKwI3
+         v21Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798104225; x=1798709025;
+        d=1e100.net; s=20260707; t=1798104228; x=1798709028;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1L++hJAkrcFzqM1CtM3nqlXyVWqerFdQl77ZtaMnqgk=;
-        b=ljwXtk9yH73bRFqrMApBuHdj9o/zSxCVlnsXIT54aUq4wI1MEi0McUakZvVomgeQR9
-         jtzkiWfscTcstCyTtiPK7TgqJ86RjtkAyULEnow5LmC0qbCO310TPr5qSUMiIzEa1DDs
-         aAsj0ilvWyYyhd8Q+HaUYPwuxJODvhAg8yVnAAhy9Gr51Vx2n1Jq4l2quX8/g+hN2vWA
-         ODtV/1l6vUUrl4Yyn+XZFsgC49Fqivk3r/uQlZqa3J2F6GHsmBbwEZW0swic7Bvuf0Le
-         H0arinDVlbAz5twPaQiqEM798mTJ9OrfZ7J36yEdf8b2dhX45+6umkmtWaYCU8v/2SpZ
-         OWJg==
-X-Gm-Message-State: AB4q+uHgQtyJwofK+mrnctfXpo6jVVLfg8R/UWkyi5/lOcN5frHPfUeK
-	y2bMcJ4mKurcjmZ53YQNOEvtffbW97/cWG1dARFwEywMdqrRxCz0vfRr
-X-Gm-Gg: AZFdTZdPmDBmPW7O0Q6udHwdLZV2WOupcaKEFlgXynmHr1lW1nNNaWlVxiiPGqh4apR
-	drU1Y6j5VOPwgYLG/gG6EbRJl/yqKG2s7U9U7aH8LiYLTkaPqkbqMx41HKiRBXi0rHJOEFR/juQ
-	l100FMLijdIxBjvH4Bdz+IEUAcvaN7jGqlSJrESw5oLA3v19lfN+3sErWL8cbjgmbgRr7iSdCsC
-	iWQnj+JljmonRlC64JTKVlvVVMN+e8Ytrru+aSUrcYFDiRqJ5LVuka6YhJqA6CdskyMtP5Ii4+8
-	rnnPw+ozGsg5VL5c7yPhEoMSD/hl+9VYn683bHida4lAc46beSX46ORQR1xuw7sdPGErrU7KtcD
-	mShMzN9vyM6Ia4FsMpFkqA9mcsFCJtT9vA6WQJ9MA+cS4gevJNXAJXPQ00MySYwxCMZ7c+tyTel
-	P1+xqI89QLHyOLgywTbRUTowBmBNZby3p8/VG5pk8VAkpKU2AuJIHM+BJIWUNRbccAoVpKEMEXT
-	AVLzAt07M8MWd6IK13f7C/VN4tN6MpK39jhkBu80/oSgWSi++g+4gTHBIJFwI6lHV/uKcU0iZB3
-	d4htCfWWdSQGww7o0ePQp/OTJb7HM14lOaL9MjmkP6dqXv87kP5vCc0BScDkgaaakQ+cGN0SePK
-	j
-X-Received: by 2002:a17:90a:da8f:b0:3bb:7744:67d2 with SMTP id 98e67ed59e1d1-3bbbb7e0de7mr7190103a91.54.1798104225410;
-        Thu, 24 Dec 2026 01:23:45 -0800 (PST)
+        bh=c4E0oJKIom7NTYOnUTmIY3rMYIHMlKdmQMhlYBY0d4k=;
+        b=oW+Z0qK/WgPEqCk8HOKnaWO4NqmHUXaOrSYMnZSY+I95TbGjhSWcK76NYgRyAR6r1R
+         9EkDivSuqJ/C/kyH7V4vq601mSsrFXo/XabtFpOoOD6tRusSn3tzThWb9jgkC1R8mdAM
+         ykEg1zGSVoq5w9rbYTmYNo2pGrYIOxrJXEwEL2u9j9Qjv/Dj3LpSVxOU6o/BpEtBCfkS
+         h/cWVi8tK+1jJ93/7qlkIwLgZ8GzT/5uJkDQ5jestJ64JwZjVAtwsrxqPnFb+hOzAREs
+         hZrqbH6Ti2ux3JwLhJ3pixMKMQ+ulzFCPwOA30Kab5WgqzxP1xTfxZ2iIzZo/Zvx8A90
+         tHhQ==
+X-Gm-Message-State: AB4q+uEwqjL74KmMMeSQK1hgGAl88o8cgTQCOD/KT7/soU04aV8PtjlV
+	/xYotriLL9LFHpOZm2V17rNKcJy0fpcE6BHzKIYCUb2s+hSDT0jEnmqx
+X-Gm-Gg: AZFdTZcq94daVpSUKq8f1KpiuAIQtwBQTHaRO4Ur4fP5YVEdbZs1+bXwKA2m1c+AH5T
+	+NC5aJadqtJWjPUAIjEVm5eWZ/rHkAzJsfuTc0wkb5k5iuqQYWwy2h3d09n6Fu0NTPUs4CNQ/FH
+	7Ua9A78zE7q3wRMzycMpr50v5vOWqkJOil1/PfkSpueL4y2JMbKCfM2N+SI+Rb3fJDI6rwmdKfw
+	AyV8a75vSw0vme+C6e5UcIR5dtacKPiUZAcF5WGvoRQj6NskSPCf/WUDhovJ7u7stVKkN3cKYM2
+	0qLCFtaSdQsrnLIPaxe3AqSKNSIYMaCT7bg3Zqz2jsW0ZH9eyLLu43JYJO/ZuMEvfZ0IuPXvZid
+	WOB2cSBw+dVB9kAYSkmVCxG7fttRjm4sa64Rt+N32u801O/dr4OV0nu0uL/JLoP0OErwGJ80iuQ
+	/CcILFr93AMdG/RZhLpO101HHvJlrp5nri7hJImS/dT/snbCy3pFeLtK8+tt+DG82jy+gu41mmz
+	JvjLM/0/xCIvTtK4JM0iBlfwqLItaONs6E7tRbpZYQ1nqtXIJrfuQsaJy4CJBp/4vS0zVNA2i0w
+	wuoyHjszF6SLzuiUDIuTiV4mPQaKqATBT5ysjzQJoxQ6YodK+Zb7XYs=
+X-Received: by 2002:a05:6a00:28c5:b0:8e1:4e60:edb3 with SMTP id d2e1a72fcca58-8f274e238b8mr6608066b3a.47.1798104228130;
+        Thu, 24 Dec 2026 01:23:48 -0800 (PST)
 Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm12701815b3a.7.2026.12.24.01.23.42
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm12701815b3a.7.2026.12.24.01.23.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:23:45 -0800 (PST)
+        Thu, 24 Dec 2026 01:23:47 -0800 (PST)
 From: Ping Li <leeonion.muyu@gmail.com>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -80,19 +79,18 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Ping Li <leeonion.muyu@gmail.com>
-Subject: [PATCH v3 0/1] arm64: errata: Add Cortex-A720AE 4679312 workaround
-Date: Thu, 24 Dec 2026 17:23:39 +0800
-Message-Id: <cover.1798094270.git.leeonion.muyu@gmail.com>
+Subject: [PATCH v3 1/1] arm64: errata: Add Cortex-A720AE 4679312 workaround
+Date: Thu, 24 Dec 2026 17:23:40 +0800
+Message-Id: <7c37993a4a46c087c86c2c041f8c078d1d6e583d.1798094271.git.leeonion.muyu@gmail.com>
 X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261223021822.934843-1-leeonion.muyu@gmail.com>
-References: <20261223021822.934843-1-leeonion.muyu@gmail.com>
+In-Reply-To: <cover.1798094270.git.leeonion.muyu@gmail.com>
+References: <20261223021822.934843-1-leeonion.muyu@gmail.com> <cover.1798094270.git.leeonion.muyu@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_012346_563831_6479E7C0 
-X-CRM114-Status: UNSURE (   9.42  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261224_012349_228369_4F98EF1A 
+X-CRM114-Status: GOOD (  25.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,46 +102,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+On A720AE r0p0/r0p1, PMSEVFR_EL1[15:13] and
+PMSNEVFR_EL1[15:13] are writable although they should be RAZ/WI.
+Setting the PMSEVFR_EL1 bits can discard SPE records when event
+filtering is enabled. The SPE PMU probe also advertises these bits as
+supported after writing all ones to PMSEVFR_EL1.
 
-v1 is available at:
-https://lore.kernel.org/linux-arm-kernel/20261223021822.934843-1-leeonion.muyu@gmail.com/
+Add a weak-local CPU capability for A720AE r0p0-r0p1 so that a late
+affected CPU is accepted when earlier CPUs are unaffected. Exclude
+these bits from the probe write and the PMU capability mask.
 
-v2 is available at:
-https://lore.kernel.org/linux-arm-kernel/cover.1798027350.git.leeonion.muyu@gmail.com/
+The SPE driver shares its probed RES0 mask across all supported CPUs.
+Fold the reserved bits into the mask from each affected CPU's startup
+callback before enabling its SPE IRQ, covering a PMU initially probed
+on an unaffected CPU. Use atomic updates and consistent snapshots for
+readers as the mask may change after registration.
 
-Changes in v3:
-- Skip the local capability lookup when the shared RES0 mask already
-  contains the erratum's reserved bits.
-- Clear the event and inverted event filter enables when their final
-  masked filter registers are empty, avoiding CONSTRAINED UNPREDICTABLE
-  behavior.
-- Reuse the event-init temporary for the shared-mask snapshot and simplify
-  redundant probe and inverted-filter handling.
+Mask the probed RES0 bits from final filter writes so events created
+before a late mask update cannot program these bits on either register.
+Include the current CPU's reserved bits in this final check because
+perf comes online before the dynamic SPE hotplug callback. The original
+values remain subject to existing event filter validation, which
+rejects them with -EOPNOTSUPP.
 
-For v2, I tested the SPE filtering path on an affected
-Cortex-A720AE r0p1 CPU0:
-- All six positive and inverted reserved-bit filters were rejected with
-  -EOPNOTSUPP.
-- No-filter and event_filter=0x2 captures contained SPE AUX data and
-  decoded into instruction samples.
-- Active same-CPU observations confirmed the expected filter registers
-  and local CPU erratum capability.
+If masking leaves the event or inverted event filter empty, clear its
+PMSFCR_EL1 enable to avoid the architecture-defined CONSTRAINED
+UNPREDICTABLE behavior. Skip the local capability check when the shared
+mask already contains the reserved bits; otherwise retain the check for
+the window before the dynamic SPE hotplug callback.
 
-Thanks,
-Ping
+Tested with the v1 backport on Cortex-A720AE r0p1 with Linux 6.18.34+:
+  - bits [15:13] are cleared in the advertised event_filter caps;
+  - perf rejects all six positive and inverted filters using any
+    reserved bit with -EOPNOTSUPP;
+  - perf record succeeds without a filter and with event_filter=0x2.
 
-Ping Li (1):
-  arm64: errata: Add Cortex-A720AE 4679312 workaround
-
+Signed-off-by: Ping Li <leeonion.muyu@gmail.com>
+---
  Documentation/arch/arm64/silicon-errata.rst |  2 +
  arch/arm64/Kconfig                          | 16 +++++++
  arch/arm64/kernel/cpu_errata.c              |  9 ++++
@@ -151,6 +154,190 @@ Ping Li (1):
  drivers/perf/arm_spe_pmu.c                  | 46 +++++++++++++++++----
  5 files changed, 66 insertions(+), 8 deletions(-)
 
+diff --git a/Documentation/arch/arm64/silicon-errata.rst b/Documentation/arch/arm64/silicon-errata.rst
+index bffaa46c664b..073f60774b1a 100644
+--- a/Documentation/arch/arm64/silicon-errata.rst
++++ b/Documentation/arch/arm64/silicon-errata.rst
+@@ -181,6 +181,8 @@ stable kernels.
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720     | #4689339        | ARM64_ERRATUM_3821522       |
+ +----------------+-----------------+-----------------+-----------------------------+
++| ARM            | Cortex-A720AE   | #4679312        | ARM64_ERRATUM_4679312       |
+++----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A720AE   | #4689340        | ARM64_ERRATUM_3821522       |
+ +----------------+-----------------+-----------------+-----------------------------+
+ | ARM            | Cortex-A725     | #3456106        | ARM64_ERRATUM_3194386       |
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..8b131d02dee1 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -1248,6 +1248,22 @@ config ARM64_ERRATUM_4193714
+ 
+ 	  If unsure, say Y.
+ 
++config ARM64_ERRATUM_4679312
++	bool "Cortex-A720AE: 4679312: Reserved SPE event filter bits are writable"
++	depends on ARM_SPE_PMU
++	default y
++	help
++	  This option adds the workaround for ARM Cortex-A720AE erratum 4679312.
++
++	  On affected Cortex-A720AE r0p0 and r0p1 cores, PMSEVFR_EL1 and
++	  PMSNEVFR_EL1 bits 15:13 are writable instead of RAZ/WI. Setting
++	  PMSEVFR_EL1 bits 15:13 may incorrectly discard SPE records.
++
++	  Work around this problem by treating these bits as reserved and
++	  clearing them before writing either event filter register.
++
++	  If unsure, say Y.
++
+ config ARM64_ERRATUM_4118414
+ 	bool "Various: Completion of affected memory accesses might not be guaranteed by completion of a TLBI"
+ 	default y
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index 0ded97d7cbec..9a57b0d1219b 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -1071,6 +1071,15 @@ const struct arm64_cpu_capabilities arm64_errata[] = {
+ 		MIDR_FIXED(MIDR_CPU_VAR_REV(1, 2), BIT(0)),
+ 	},
+ #endif
++#ifdef CONFIG_ARM64_ERRATUM_4679312
++	{
++		.desc = "ARM erratum 4679312",
++		.capability = ARM64_WORKAROUND_4679312,
++		.type = ARM64_CPUCAP_WEAK_LOCAL_CPU_FEATURE,
++		/* Cortex-A720AE r0p0 - r0p1 */
++		CAP_MIDR_RANGE(MIDR_CORTEX_A720AE, 0, 0, 0, 1),
++	},
++#endif
+ #ifdef CONFIG_ARM64_WORKAROUND_SPECULATIVE_UNPRIV_LOAD
+ 	{
+ 		.desc = "ARM errata 2966298, 3117295",
+diff --git a/arch/arm64/tools/cpucaps b/arch/arm64/tools/cpucaps
+index a0a0ee33fd09..2933457d270a 100644
+--- a/arch/arm64/tools/cpucaps
++++ b/arch/arm64/tools/cpucaps
+@@ -110,6 +110,7 @@ WORKAROUND_2645198
+ WORKAROUND_2658417
+ WORKAROUND_4193714
+ WORKAROUND_4311569
++WORKAROUND_4679312
+ WORKAROUND_AMPERE_AC03_CPU_38
+ WORKAROUND_AMPERE_AC04_CPU_23
+ WORKAROUND_TRBE_OVERWRITE_FILL_MODE
+diff --git a/drivers/perf/arm_spe_pmu.c b/drivers/perf/arm_spe_pmu.c
+index 707778c67dab..f698f6c20875 100644
+--- a/drivers/perf/arm_spe_pmu.c
++++ b/drivers/perf/arm_spe_pmu.c
+@@ -91,6 +91,8 @@ struct arm_spe_pmu {
+ #define SPE_PMU_FEAT_DEV_PROBED			(1UL << 63)
+ 	u64					features;
+ 
++#define SPE_PMU_PMSEVFR_RESERVED		GENMASK(15, 13)
++
+ 	u64					pmsevfr_res0;
+ 	u16					max_record_sz;
+ 	u16					align;
+@@ -140,7 +142,7 @@ static u64 arm_spe_pmu_cap_get(struct arm_spe_pmu *spe_pmu, int cap)
+ 	case SPE_PMU_CAP_MIN_IVAL:
+ 		return spe_pmu->min_period;
+ 	case SPE_PMU_CAP_EVENT_FILTER:
+-		return ~spe_pmu->pmsevfr_res0;
++		return ~READ_ONCE(spe_pmu->pmsevfr_res0);
+ 	default:
+ 		WARN(1, "unknown cap %d\n", cap);
+ 	}
+@@ -815,10 +817,11 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
+ 	    !cpumask_test_cpu(event->cpu, &spe_pmu->supported_cpus))
+ 		return -ENOENT;
+ 
+-	if (arm_spe_event_to_pmsevfr(event) & spe_pmu->pmsevfr_res0)
++	reg = READ_ONCE(spe_pmu->pmsevfr_res0);
++	if (arm_spe_event_to_pmsevfr(event) & reg)
+ 		return -EOPNOTSUPP;
+ 
+-	if (arm_spe_event_to_pmsnevfr(event) & spe_pmu->pmsevfr_res0)
++	if (arm_spe_event_to_pmsnevfr(event) & reg)
+ 		return -EOPNOTSUPP;
+ 
+ 	if (arm_spe_event_to_pmsdsfr(event) != U64_MAX &&
+@@ -879,7 +882,7 @@ static int arm_spe_pmu_event_init(struct perf_event *event)
+ 
+ static void arm_spe_pmu_start(struct perf_event *event, int flags)
+ {
+-	u64 reg;
++	u64 reg, pmsevfr, pmsevfr_res0;
+ 	struct arm_spe_pmu *spe_pmu = to_spe_pmu(event->pmu);
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	struct perf_output_handle *handle = this_cpu_ptr(spe_pmu->handle);
+@@ -893,13 +896,27 @@ static void arm_spe_pmu_start(struct perf_event *event, int flags)
+ 	perf_event_itrace_started(event);
+ 
+ 	reg = arm_spe_event_to_pmsfcr(event);
+-	write_sysreg_s(reg, SYS_PMSFCR_EL1);
+ 
+-	reg = arm_spe_event_to_pmsevfr(event);
+-	write_sysreg_s(reg, SYS_PMSEVFR_EL1);
++	/* Perf comes online before the dynamic SPE hotplug callback. */
++	pmsevfr_res0 = READ_ONCE(spe_pmu->pmsevfr_res0);
++	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
++	    (pmsevfr_res0 & SPE_PMU_PMSEVFR_RESERVED) !=
++	    SPE_PMU_PMSEVFR_RESERVED &&
++	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
++		pmsevfr_res0 |= SPE_PMU_PMSEVFR_RESERVED;
++	pmsevfr = arm_spe_event_to_pmsevfr(event) & ~pmsevfr_res0;
++
++	/* Empty filter registers require their enables to be clear. */
++	if (!pmsevfr)
++		reg &= ~PMSFCR_EL1_FE;
++	if (!(arm_spe_event_to_pmsnevfr(event) & ~pmsevfr_res0))
++		reg &= ~PMSFCR_EL1_FnE;
++	write_sysreg_s(reg, SYS_PMSFCR_EL1);
++	write_sysreg_s(pmsevfr, SYS_PMSEVFR_EL1);
+ 
+ 	if (spe_pmu->features & SPE_PMU_FEAT_INV_FILT_EVT) {
+ 		reg = arm_spe_event_to_pmsnevfr(event);
++		reg &= ~pmsevfr_res0;
+ 		write_sysreg_s(reg, SYS_PMSNEVFR_EL1);
+ 	}
+ 
+@@ -1108,6 +1125,7 @@ static void __arm_spe_pmu_dev_probe(void *info)
+ {
+ 	int fld;
+ 	u64 reg;
++	u64 pmsevfr_res0 = 0;
+ 	struct arm_spe_pmu *spe_pmu = info;
+ 	struct device *dev = &spe_pmu->pdev->dev;
+ 
+@@ -1225,7 +1243,10 @@ static void __arm_spe_pmu_dev_probe(void *info)
+ 	}
+ 
+ 	/* Write all 1s and then read back. Unsupported filter bits are RAZ/WI. */
+-	write_sysreg_s(U64_MAX, SYS_PMSEVFR_EL1);
++	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312) &&
++	    this_cpu_has_cap(ARM64_WORKAROUND_4679312))
++		pmsevfr_res0 = SPE_PMU_PMSEVFR_RESERVED;
++	write_sysreg_s(U64_MAX & ~pmsevfr_res0, SYS_PMSEVFR_EL1);
+ 	spe_pmu->pmsevfr_res0 = ~read_sysreg_s(SYS_PMSEVFR_EL1);
+ 
+ 	dev_info(dev,
+@@ -1277,6 +1298,15 @@ static int arm_spe_pmu_cpu_startup(unsigned int cpu, struct hlist_node *node)
+ 	if (!cpumask_test_cpu(cpu, &spe_pmu->supported_cpus))
+ 		return 0;
+ 
++	if (IS_ENABLED(CONFIG_ARM64_ERRATUM_4679312)) {
++		preempt_disable();
++		if (this_cpu_has_cap(ARM64_WORKAROUND_4679312))
++			set_mask_bits(&spe_pmu->pmsevfr_res0,
++				      SPE_PMU_PMSEVFR_RESERVED,
++				      SPE_PMU_PMSEVFR_RESERVED);
++		preempt_enable();
++	}
++
+ 	__arm_spe_pmu_setup_one(spe_pmu);
+ 	return 0;
+ }
 -- 
 2.34.1
 
