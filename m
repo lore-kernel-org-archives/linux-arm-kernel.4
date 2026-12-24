@@ -2,120 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C326606A320
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 11:21:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD419606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 11:21:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IOhQkUoH;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYTgMP5t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=agAIreD5;
+	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=ZFs2eqoA
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BVE7xvoOwLexrFYML4hvmOP0zIU4Mfeu3KlvmgCOoDQ=; b=IOhQkUoHBm5+sv
-	FC6Yto7KvHzv3KuT/3/HmF2xQtQNWrzMkxo3g4NTRVg/8Nuzr9i3w6XG5AjCjNjI3hRKMDUvFz5XB
-	fI0anGPJeEgv9K9Je1+ezncHgVTWU9DB3jti+GjmwNPx7My3MuQD0CMFZKSyCsIz9EREvvC7GgilM
-	EfbQEu6GHHmdBtDPU0nf2Tjbp7zf1ZAONwPAfBk6JmVFxGnZf/gU/2Q77AyYBnnggVpB20ATwz2xv
-	tArTR9ZwH27B31mChD1Mt5ygiaNwA5l3K/eFXSn/430pbcOcZi6Qc+pV7tjpZjjRMFYDW9dZs3w8W
-	rpbzF1uKZkuKnNl1fxbg==;
+	List-Owner; bh=fsZCP2JYLGsZaZySHOqCazcnsLMEv4ksm1/79dmEHFk=; b=agAIreD5FxrFjy
+	HynZ0RUlULkas/hHpK6wRDFbgobU+LBIGg8A6ohCTlAk+f68ef8m4Ec4Am8kqZrUxSoUSyu6Kl502
+	SDLSs/CVneOox3mCkIpF06oikJ6VwLsxfs1K+eWHUp7chJ2n9PMppZfZwyT0fBBOyd4T/jAwdK9Pt
+	2zVoRMPHqWnSN6mb+TBZiEi+BNNjiFIXpSrFsXRDn5KwJ2VYHDXrCEgzf5reLQuO0BOFu7ercrC5m
+	Q6F56QFmVjruN4kcrsyMElt8V0YDO715ufIvvVZERjwAvy2MNqKHPKfpwIY+scHY1+xG3VDjBaarY
+	0uR3GsgoqLW7URTkdZzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggsU-0000000Exmz-1G2N;
-	Thu, 24 Dec 2026 11:20:58 +0000
-Received: from mail-oi1-x233.google.com ([2607:f8b0:4864:20::233])
+	id 1xggsi-0000000Exqv-2FW0;
+	Thu, 24 Dec 2026 11:21:12 +0000
+Received: from mout.gmx.net ([212.227.15.18])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggsS-0000000ExmJ-0eE4
+	id 1xggsU-0000000Exmn-1IIK
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 11:20:57 +0000
-Received: by mail-oi1-x233.google.com with SMTP id 5614622812f47-4d198f1a591so1352950b6e.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 03:20:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798111255; cv=none;
-        d=google.com; s=arc-20260327;
-        b=o/NioTC1A3p2063/HxpMpkbx+vhF31UyDs0daDdnUPeCKQ3X8NCdSEsA6PiXjOpXn2
-         Sq6cwmK8G2lZwbR0uBYlbiMtz5AWcu12iywTnpFB5HWL+oLzdnRpqFVdHe/A261NpHbd
-         vltnW4ECynBlAN1Gx2AxS/GgVPmvUJvePIKDpaA/tL19koG5F2b9iFPXkW3CnXlHs2wC
-         ajI8Ul6P9+arbl2npc9R6PZk5e8TBEUPNkdN7nSUhZ9lFAmeca7JqXhMh4yNfmaXYVCx
-         pF5eIm+slpXvmsYaEbIGMYQliSXexRGO4V5oGJgUO8mpY1d7w3vcoEs0TLo4yqvBBOja
-         LTAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=BVE7xvoOwLexrFYML4hvmOP0zIU4Mfeu3KlvmgCOoDQ=;
-        fh=sCVSAfnqBc3uE5Ik2v5n6tl5PsHv6FxGap5u7Tb4DeY=;
-        b=Ch6tSw+QNNgl1bNjCytzVe2TrF9EG0XzZA025/uJvbrkDk1RbD6ynO4/dEbz3kRHcF
-         OOJrIEGcu4PQ+/ZMFHFQIia3qs/bISUJrkjEj1GcKKHlnLHCuZuO8JZoLWRBJ0fKkB1a
-         z4qYxVSsqkYz7D6XZ9/Rt7jIV+jPbqEknddEP8MyxYHfg+uGZlwAy/AOAO9ulom5YIAv
-         tswNOBDlda4RnfP1pbrgT5x/+50w5njcWUDGhSpx4UF7Cfl+NgUF3nYEMW8sXFMj/8vA
-         lkfz3pyyRr1X3N1saUges3325vR85v/cSmK6N7/PEA2JK8+IRi8VnBIMVxKvZzbAuQFJ
-         CvAw==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798111255; x=1798716055; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=BVE7xvoOwLexrFYML4hvmOP0zIU4Mfeu3KlvmgCOoDQ=;
-        b=SYTgMP5t5MvQPeW7Om7cHDkO7oxAoFD/Jv2wg5RxKDUsd1d0GVHJOEIeP932IbVR7w
-         u22EDbCD2Jqt69Ln8+VWECq2BqA89venb7piua2YtNMQqALiqYW4qvyjTnCkuQQmbdWj
-         B9PafA0lh4++kgIFVM/NPVb3tKVtH+zRhGOxAaZ9Wt1YF+Whmn0BMAOr8IuCGsPfEqFI
-         vSBOYLHOLsM7BApkLbv8So3WUGWh+SKGxh2OmU87ik/xjTV54wvWCRr/t1uofJ7au2IK
-         vfCQxfSJ5uyPhN6jzv4/VelLtgW2cAh+mpLY7D5DPK2kwvsmUBTlS6MWD8u86GX3whV+
-         f98w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798111255; x=1798716055;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BVE7xvoOwLexrFYML4hvmOP0zIU4Mfeu3KlvmgCOoDQ=;
-        b=Xh2JcER38D9ebSAispKwhGz2m06R6iaXxS6CNKuYRxm963qxEoWW/DUMk3tyb3BaKg
-         zKxWPcb2cBu6N8qLGZp2ogm4HdfGs6ftIjNDlmFi8atsUqwWsW2r6RflVgpFYD42btW4
-         wctCHOuOi5ET2v7BCbcl/OwjERcKigkNE+21TsTeKzqiut6xM5By9VKtMnwpOsddXIvL
-         6aXld3gXIJ53qlY5VQIxw6H4KYF/IO5cVZ4d47A0QevWXeZFvuTGx1S5lfL198fwPu/1
-         bwKpoJldtx667bBSWciUdv+UyZ92BHaJ2F2/kC18ErJ6+bFVHySu+csa9GrscLARYo3F
-         dKjw==
-X-Forwarded-Encrypted: i=1; AL+hErF9mg0LV25/YbMSTGnGECrP4o38ELUEaSfFu+TTvgL4oKLpoeXcd09T7pyXm1NtpsIJSIuvdmph4TGsMlr8KOd9@lists.infradead.org
-X-Gm-Message-State: AB4q+uFNkwtQrpBBI6tWlNcIR78+Cbq9aIx3jygfby2n+7tx/Vvm8KEE
-	1Oernq+CdrWfNHIcxL1iG9XOIcL+dqWmQZv59MrgApMO/s29kf/+3fql5VjLElENn62XH7WbqEv
-	EkqO9Fa6b5yE2Ii4nM8DfKeGIi+8957c=
-X-Gm-Gg: AZFdTZeRK9zI5EOZMikEEM6ayOHjzhEysVi6K7J9C8vNHmJO8ZyPDLvohq07v4t/42X
-	7q4+5msqFbnvUeQ11bAnqwC3YbCMts+btv6DFJ8RufQmuyQ5B9OJuzsZf7F9TzzUJYaqVTbjpdJ
-	9a4J9bFAV0Spr27Zki9HqxlB/7hWIq5s4T+LIMFImZSBFKMUJuaWGqcm0qFODyvw8QUlsVMHgvh
-	O54gGgxJApJGAVZ6aiNwgnHVq9Y/qs/nFjHS8i+XhP+qQGmDM+JA3K6vIJ8jTAsO4PbQsaldzGy
-	3kA6P5g8qBd1eCmmkLs/Zi5nj3ICQrozcIFCy1DW8dvIXd+ldhCQPv2lLqSfHgN51dPKDXJY3X3
-	Dr8giP7Uo5Je7euNXJZvmPWET37HYEhDuNAxw7X8XqWDIIXNvHE3pN/q9jEV/YNK0sPXvZSeZTV
-	22wqO/mIyk+p/i1Iv6ywsArXMr
-X-Received: by 2002:a05:6808:164c:b0:50a:6fcf:d287 with SMTP id
- 5614622812f47-589a3345400mr8465557b6e.37.1798111254896; Thu, 24 Dec 2026
- 03:20:54 -0800 (PST)
+	Thu, 24 Dec 2026 11:20:59 +0000
+DKIM2-Signature: i=1; m=1; t=1798111256;
+ mf=PHdhaHJlbnN0QGdteC5uZXQ+;
+ rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
+ d=gmx.net;
+ s=s31663417:rsa-sha256:MDRfEy9wFO7IWsda7RRxE80pR/2+
+   g+hS1LhcNSg9wPHaTRUG/9CODFcephS7xiRNMhJFcLEsXjiZakZjMmioJzW3C3TgJMVLUTsGiqa
+   UtfX7DZd1FVrLJsQmkY717oaLqU0N6kWRxLaOgnYoZkJw9Cnkp9gn0VrPsLCpejZr3eQFJ+UPOG
+   MmRA7KHHsFgh+0Z5J+ssjxp6bWV3xNVAyoZw7Rp7I5648fT330CX/EW1tanRMeCjZRpCrvI0Xwk
+   J34g8xgZTgM1ks1pfcH953WgajEWaa0iPlJvgUWHJecoClEBi4qFidsEGNh0jVcREdm7q1bqziA
+   xhTZSdmIdoZSOg==;
+Message-Instance: m=1;
+ h=sha256:
+   l6es2u7OBN9ZcyrVnT0aB6qjYaajx9mKSqPpg0iI1EQ=:
+   4/VbjGbdelBIfn3cc3Eu2Q9sWD7gCTKnpCQAGjbzjwY=,
+  sha512:
+   z75Wh1qJgPmGjg8XEY2W+hBbivyO7boiH5/h9mj6ixPcCgdgGJYnz7QrW+5qW7ZCiuC4CC7If5Imx9Voz3LSnw==:
+   85iV+ry5Qn59jEnIPqft/PfBchhO22+qdsQDRwI92Ap0yA1nWOkel5on6DbrrMtItV/EWLfxJpRk1F+cWKPzJQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
+	s=s31663417; t=1798111228; x=1798716028; i=wahrenst@gmx.net;
+	bh=fsZCP2JYLGsZaZySHOqCazcnsLMEv4ksm1/79dmEHFk=;
+	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
+	 References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:cc:content-transfer-encoding:
+	 content-type:date:from:message-id:mime-version:reply-to:subject:
+	 to;
+	b=ZFs2eqoAjX18eq3kXUxcRS6jZiDiwg9of5/cRh6dUtj0h4sgQuZaK0RMKaDgglUH
+	 5wOY3PoPpusqEWff3SJVGe1mFwqa49rMg008ojxMWlt9L3AqX3hoktde+EiC+OEug
+	 OvN9sOqQV+bxOkpGp8rZbm3GHPhl2u5Hkfl2FmieBwz2iU0DtoZS16yh0RRmSr2La
+	 JdFIofds17g2Qob96imvDYyGMHJBV/iLuQ6TGnB/I2JCoNXvOXEPvlYrOoe7uRqZG
+	 2bXGpWp1UbbwOmVaSNj4a/4+tc1lNVA6j4ekc6B0GooELg9ZfSWk27vk+lCXdD2Ui
+	 3hEJw14gvJsyhU5MmQ==
+X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
+Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
+ [212.227.17.190]) with ESMTPSA (Nemesis) id 1MjS5A-1y5FuD3Jta-00buf8; Thu, 24
+ Dec 2026 12:20:27 +0100
+Message-ID: <e82de86d-8b71-4ac4-ae7a-aebc0b9a6739@gmx.net>
+Date: Thu, 24 Dec 2026 12:20:26 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261223095529.953352-1-akkun11.open@gmail.com> <20261223095529.953352-2-akkun11.open@gmail.com>
-In-Reply-To: <20261223095529.953352-2-akkun11.open@gmail.com>
-From: Chuanhong Guo <gch981213@gmail.com>
-Date: Thu, 24 Dec 2026 19:20:43 +0800
-X-Gm-Features: Aa3M54pW6aKVwwCkbC88rTf9bUIib1fhc3GSKQad7_dTLBRljciQF4VpxZocFxw
-Message-ID: <CAJsYDVJGSQSTKX+nzA98CZMzuD6CPSHzOC4Ngsege-+UJ6_3og@mail.gmail.com>
-Subject: Re: [PATCH 1/2] dt-bindings: watchdog: mediatek,mtk-wdt: Fix MT7629 compatible
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Ryder Lee <ryder.lee@mediatek.com>, 
-	"open list:WATCHDOG DEVICE DRIVERS" <linux-watchdog@vger.kernel.org>, 
-	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
-	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
-	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] arm64: dts: broadcom: bcm2712: rpi-5: Make
+ Bluetooth address unique
+To: wmartindale@gmail.com, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>,
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
+Cc: devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, "Ivan T. Ivanov" <iivanov@suse.de>,
+ Andrea della Porta <andrea.porta@suse.com>,
+ Stanimir Varbanov <svarbanov@suse.de>, Peter Robinson
+ <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>,
+ Dave Stevenson <dave.stevenson@raspberrypi.com>,
+ linux-kernel@vger.kernel.org, Luciano Nery <luciano@lucianonery.dev>,
+ Simon Mikuda <simon.mikuda@streamunlimited.com>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org
+References: <20261223-rpi5-wifi-bt-address-v2-0-59039f70c480@gmail.com>
+ <20261223-rpi5-wifi-bt-address-v2-2-59039f70c480@gmail.com>
+Content-Language: en-US
+From: Stefan Wahren <wahrenst@gmx.net>
+Autocrypt: addr=wahrenst@gmx.net; keydata=
+ xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
+ IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
+ NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
+ JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
+ TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
+ f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
+ V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
+ aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
+In-Reply-To: <20261223-rpi5-wifi-bt-address-v2-2-59039f70c480@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:uIaj2KekGbiISQSCvl6fsbgyNuE0kTjGkveVhCOxj7FQnqqGtCC
+ hCe8lW95dll1kFVgf06EPMzAHyn3ldhrM0qvDBXTAMdH7LpGXYw7NXpUFuMXudmVdrzWS4G
+ Y4wOP91rn2Wi/Zl9Wdz2dgbZI1Ie341iSJtiiAZYsC2+nVTI48Ey++jN/tgidVwW1mIMfsD
+ d3kTjJ8jFdO2h9NRSRvuQ==
+UI-OutboundReport: notjunk:1;M01:P0:oUpfvu6GY2I=;HyBuBOect6yt9Y71pqdMvKVR+6L B0BpmbRbWFEruCHq1HWU8SJLN8vbQ7HtZIFi6X8ndMRLYE8UteBkEm8StrHXMfDWYo7R6b2Eh i/oqiYe6TXv1UZMKOVlRLQ9WUz04lq2Z4GJi0HQySLFE40MVKgyFb86mdztSMlZpJo6R+hUgn VzBkfQDrbha7s7omM30cbfe2hTv9YXGijwsCI4MWD9ZFdzpObGL38J5uubUTppYHSs+hNqf6H 1TaLn2eaPETebrEp1SJ2rJyiFR59qtXXveZBclkv9cdFK+BoO+zU+hO7bzjJs/KYHkNu86cX8 QKcmBiIqyCvjMvc9h0rZoh434yMm+YdAge5dIIu/oqedxozgvDsODva2owmFIc9OHjNOv+QV/ PdCRuq7ADAkDGrAbS9FtcCIfEdKpVCpb8X83fYn0TtdUjgiaHxkxrnXY+bocDEmY9OekWTrnC uPgkcu8KcrlPmA4u3PEBdHyAJruoOEgMu0VtTqaHwZytenHBLXsBPuO8gk6Eu2V0M7u0Q6eaV +qLagVtIqYMlnd5thV+Pt7JKLPUOyZed3XjCYSfwq6Y47a/7xDHIQsx6+4IJ3fPrCuqcTxFuK r8Q5VYY7wNjbsjJnjbfwzm9STIcMGCBPC85n7Z8DCOEq/U0owklWtwQ/obJQbzfkbYUvqw7dB CKSh0WeYKNwc1m9iRdQXpeYmDKcMKtQO0J6JvvF7dhy4NB19w5IRRwh6KFL/STdL1O3W5wK12 smGkjrpPGswuo/YNXgp9GEYVSlUscHDRZl6OxYFo0E6sDxdDLPPadfsu5Gs30s1i60/qdh47J kmr6jfaHrpuoFN85xHtx1k5NmdCj+v4lG/FdFfPVLIANIuhb1USbwTPP6nEsh+FQxGagFI9Qp JGiwnEBYMnPoM5uCFHpyjfTGSXINaLft4RvUltUyVcvWYQXl5lQzXOXDhIg8vatxTA/tk+VqS hSeTkZ2O5gmuF34P+X1av6FHbrrBgqHxDRtQYw17eXHGtUZ9pHDcueOt0JZiBewJUkb1Zmqy0 MK8nBgqxOjtxGFU+1HGJfZyAEbTJ9FzIlHkxI4RsPFC0tiKbf4B9OYybQ9HpOHmhZOO1kczDj Z6vrKXyuKNedV9y9pKvqOm9xjFwbK/ZWzDP9EYWoYMnjp5F464Aa4z9bVzjPPqo3fe2UgbIDe JnDszxN4qwOH4zDWO9BdJK7yUAnVdNf4LYxCDgty1xkZaPZfT/EDipksB2enOG8x88GPTrL38 fS2TQo6J9a2SIGIUmHC/vOHKZp/8YEKk70Siuk+aQ00jmzL8YGEQw2atQKIrux39sgnmSUjRS UK++sE5hSVjn1Pou+3cdq0SnEpaQHP6CT83W6TXRtOdNAZrEk92xYfPwBIBAoWQvnK4W1sq8M N/3l8eI5Yu2LKGuQ6CZeCS4Dvdr0rJAxSujZgXZa7ZraaQvKtNsZ5hvPn11wS2aozvT9EvWeZ FSHeVNMSsFKwlAvDl6pthHubhQUVXvX13jpNYJZBb0UIgJ/xM5+WmoD8hreDKvNGdoHOP4Xvt dCV5Hxb87t76ZiSXdk6WwkGOm5R+fEWgfjCwFojczH2LA/Yq+Kbfqc65SXAsHAa4EcIxguyLN Sytwwt3DKmI4XWkenf7W7AFoAtviT8C4bA6fHDD/zDPTUxvvMw5sy33sGuAbu35cNA4owdcIy h8NLV7yqt7GjOgZjxp2qiZfUZL6Y93l4vjKH8QCfhC+NJNEWnoextRD/VaboOK9lp6++YDXs3 khFHT9uenOmAsWBYteFQX2cC3bSyitOEY82cSh9gUoV0k2wSpe+qOVAkuWYk+fe4ci425jlTd nejr2axXwHotXtpG7iU6i+CDk0S54qHLUbVEW6g2n5zXrWMFSG2F2OH/4EvJzvPofDkjcHGQV 3T1yTCYu1Xb4imOX1jJFlVhvzUl63Z1CwQ1u2ZWsVP6fHjONQnJeREordq8V2IEcuEEbj5U4I pRxpl8yx58bO+oW0ZK87TICXE2OcP697U/9iYBwzEpSW9QGKuuSKLco5e2HK0DIf8q9oDnVvh e16EQRoq1mUXnpODN1gi1o3ibfr0URoS2MiDaUoC0EEaPeKxcaPueAVfzfd/A2DtzYpRV47SG tKnJWn5bstFBNDCNZdEABmbPCd8elsK+P/NYttILnhXE/4C7TM6UzRcVrU5HLaZSQ9Ez+C0Yg CT4NTU5dpT8bS33FgZjwNEaJDKEoUjdkSb0zrnEW//1R299LEmzza9OXPeoeEcNk+ahM7sy3y be7+gDcW+9FBkV84BZiuo5RGbXRlPf53+02Dt6ZwXMrHSV7sOgUn7hccoQNzg9ZmRglgXn0RM mUk6iSFXpLyzHSNxlNjLFNmei8sS/HwrVafjV28hqrQiKDorZARUKXoOvNJsbHYYM+M41pfQx K6w5rZebhyhm8xac9pKuiL64wRr1s47KTtVD/YSMag/+Gaq6ztSBgvv+sp0g/9K3CtVhluhzJ Vm0YsYlMd+X540vH9ZUkabMrjCdviL84MCIk7yT603qfr4O0J1XpMyq8+gu3V94mFfshpSTmS R76x31lbrt/Kx4xmsrsrPHtkeHucs1gPoDr2d+O2U6ne4BgYXJaX8RBixUctlJGQ6tzNm3VP/ /fOoJGY4kYaTyNnAqW/0iq4MYB9MiCQutmC3QNzG3T9E4vMAwSOs1SUW8nITAogGI0y5XwEIn Q7373UQBLrVLOCv6QZ9mALrqZajy8f+TSQacAUVbUuny4nkQ4nhgLiVHLwZ04w3rrq4DdauMA fXOdL1WbyLykKrejdRSef4m9Xp3Gpfe6sOzWOZOBliajrO169EU/p0tITsfPZ+6hzi6BiurhK cbTD8Iqts6zutgrnT7XCdeJUVjHJXTFYi5e2wxppwfS4MpuPxmdnVtTGhkEEkAWUdNBzNaoUl 4DBYj0s+kEuoB7mL/2PU8JmJ+bNNbiYh+qgbv+OiCxWNqf9K0fwJBgSkugH4Kshj+i1h2J3G9 PLpVaFbJA+rHkScdAqUVKEEWJ1MQunTqNnjQfyFVgVBZcByNU+DwS9pt1N+XaatLpg27gJ8E9 X2AxB3TB4bHEVox1ztp6Oy1ymWiqgYnuTjM8R32cbFkXcHSrISgyKmCA3zMTpolP1GpJjfLGX itjulxGeGYJdYqmfWxP1USEFong75jzGC0OjUEBXXv6lsYx+3ox6kK7ByLf/8Gty4yVPvznqN 00RnCpDAKF+M5zj+jfIU4mfT7hKxk+FEmoImS7wOdGLszWQa/fSEKgGiUfMjOVvtwfuo/MDrN 60kgW4CwT8sDDjG1fk5HqNM/o9x30bf94OE+GcUdzYbYE3S/69M5v/zAgBIvd5vYyWHx94kkM X6tTsBNQHwK4VhXL/PqNOhRpA420+PTctG4we8Wq/Hoy0erIzqFqTX7ulcU9Ji9oluQez8rmr S0CE1HGGUkIU500mO/p+9YIm3tTCnN5SKQUhtIImYEthAUgEtSwh5ZgGR9/Ugkkl3JtoIe/Ag cdmmQ0kp82hhoJMwP35MCmJOKjLAzvC/mUvyn4C5+bZ6jdixNHe7Oc0c1nTDGghbeGFbh8hIY G9tOdPIAcHekIiRVhA++QAw42NnuqR2IRJ+zOe6BIJokkdNNEhzi9vXXy8M1IUb5Wsn0YBtAK CLixcz9vZlvVx78sIOYrqMMxXFIt+plNnXJmZ2u2SFs2/bPT9DHXQ9oF2tPbdRZStjnf7mkTL Wfaa1ysKn8ydIMnuG/DofAIyJCAW3aDkVfZDJT9cwzypGxemRBhw2I0j5ru4xqcnnUgZOLh1O UvswOZv8W0i3hbfkF1B5oZRXZoHPZmeQOlfGDgR0by/E+AhR6AB6Xz2R6blx1DyqjX28i5pL+ 6N1WYf4cwCXseEujUYK5fjl/+LfjD9ezHgh4P2ylk50+cgucivgt0pXrYTv3jpOcEiaK+OqZx
+ pRWNp9FEvnq3qjBtflmo0yB48AhZP53C4i/m7SW7J3tBFp4V/dgBh6efEJarYrBAx2xCtsM+a ayJoGEfJwS02DUx9Wch12Ks5qqWZbUHw1enJjdZg0GgKyfVwvCvPj+/vP4bdSaBJxic040Dhc TcTozGi0zFq3jFPyg41FRgBNyZCw9q5OspvUlOGG39YvsfynX2LUsSrQ85oTviPIlA5AjKnP5 yHU7n+VNycIzkajcKX74rczed0ThgDo/1KQuzeKyBuMB7p/lTRx8AnDHbL0QdKhFfnJu0YcQS 7fvWcMe7Y1CWwSFV9K4K5xvH6qtpBPsfKGasVEH2Xg/Nq5yP9hgnNuLIRR1tuvg7zXWeiUYzv 9FV5VCu/UKv/IOYKWCs1aWGKnPn0s9sVW1YXE76wMV/AnmjPfIire9U5EOORiU6MVhzlP16QE 3o8cBzxtLHkNTC5ZGJshMAgHyebW4fZBMlEhRogF02Wzy0wN6J/oH41OX85w+MEWM+5IF7YeM ni8BNzceWQAlssngdnf37QvRRQcORH1uToClXrZYQTgauvuI8AaVU5EPFPTsdXymHGCq04k2P 135Sa551ioacOUtw2cn+9WybfeTilHQbEenrR72VIRgLtWR1hPGAAuNE3Q/R+w6Eg72UYt9rs OQOULcWn2E0B8eauZ4agVdd8PvSe7XKw3r31fZx4Z9E0SV4mvbopJG45zcB0CGGeeJ6Zc3zRI v5M2wejGD8SRMtn733A8mpn5SFoEgpUTT/ku+fGSBLxgL6XCGIr+dDZGjiXFYokmUUhGYl2en 2MmCnBte6v6sB1V1YzEUYilTNxgcbC7E01d8VTycmfvxQ3o01yGZAKX1N698jB0RsVmCsS29B py1OrdDesckS26CPF/glayKYq1GZopUeUiX4DZGbKcr62e+FJF2ajeJJR42UKz4SJiMaDw1nm zyKNVywdX2I4Y41meZNTN+Ge3uFXcL4htC4hreCNTvfEyPwI+AveiSPuylyCp2RaOtoDL5ef3 SNdFyzPBruiOH7fyyTZNfSzjIp60qevEnf9bh9dFss1x9kJX/ZOnlBYA0JEPrBvDYGEU88zc1 4QSHZvpzBynnxhDLK3ZrEFXBNrL/FDmEOGd3v1y9xv3ZnZxnBIfrWRSpnaAf8F9P24npm01nL SZzJctoJAh0T+DaAHO0bLbyZX5bv23LGcFkUXRv/qhdY9QVmkcVs+T8MDu8DiIUeC7Oqxfv6M 4bf8fRsHS+t2du+sdvgJfwIe08TJrym84RUTEh2RoBCMJlgGEnnpPuxEV3D0O3OJ8daZpTMHG f5tjkhyM9S5H7EXGm2iH5Wajp0wQB/a1UVFlvXfxM4h0/7fa2XQbP5BJCs54FaVATGKuGVLtq NlgCF6O38h8yDa7jmWGv8/I9hFYw+eRx7XKjcFywXdFaycG1wTeFSuX22FRAUI32pS2elUknT n4H5wH3FXwCQRl8rg0DeNFcF3R7A8MYJoz/gqP6Y3hw1uAcDunu+vZfW/Djs4BSoaR0FC99IN Sya2pLL/mRyyUNwSxS7DBoslchoLTGuhYvm9kuyENh7J2LopggyBzImE2z3cL3UiQr42mHwDp lx9TQmp8bL58l5HMqEYTVDYodqU/J3X/xj2AX4Pnb7F7wUcrgEuIFkZCEESMtJmOF3gPO9IAh D4t5PAfQiqEEyPn7keiLc84u9V6VR50QyihIffRY8UbWiRyi+qTK1c1lz43BLffSDzFpVcupX RaU9MMDE/YY484+SWIPP/+V4TudpHc0ykyWkm2AMe+gpx6sR97KNmmB+PrJdz7HcTVOX1QSBk XfDZF8IipkxZQRril67qdgGvw2imo9CRzOd3KyhoqmQCwlBRMLuQ06YvwYBYoCnFmBmEPbb4/ qTX5YIz8eBj8I+kP5o27c2iDGwrxDF5kgnA2IBAAXy74iGujy1EKQyolERgPa7mT89c48q/zE GRghGMwTjBEunC4gVInfnkULWAqsVsLMBPOY4lEro2QNBQOITB+Bc6zPHNw9sgfSrfFe4/z3V gFDF70rNU344YlDidHAQIVD7PNYRozouv/3A3e7KFgRxiFjU40JZ8fqCb88kQaDztFOM3KHQx i4+K350tQnnQOFpJJh/EEUyFFd9x0W0iRDEjKmj45Nw5heKDkv6j/d6WvzxV0rd166Z+1xFVM sjOA9pTwmUSj4RGt6CPGRs73hFJMMbsm7YqoWsZ+Z2yCYSodDSA/nhcFbHfcpA83AcFHTZbtW NVRVi0Am05aDuE1WC3q0MBdOoE1ucx5+or3/uvHR6vaE/V/cqtNQMpNf115q5u2K7K7VlAKow ERTIhSGlyaVrOejqXpZihk7Om6CSRmCIHKEm7ehv8CNcE7w9ibBMKxHNxrXZie2+RMXHl32lq SWpe9Yis8Pd+UM7HUjqcKwmJOmD4D6Fnx86jVt1N5vwZvA4hFdbqWqVXcZHV8Ut9R6LGFAwyx 1Xaykdwj3Dhr8d9vTkg/CQliaEsL11GtZ9lxfOtfr09HO7owLoAh5JV7WX9TkIq7xEgi5KHaf SuHOzyp27hUBkQL0NEueE2jJXqB2kGcIB1Bu2PwY23Ds6V3Eze8jTyJmf+f9m2nt+FHNT2kEy 1W0c9S9Q8PNQCI2gcsvG6SAmFlBOMCqA+YbGTbofrDHgB5XAp+hSiDS05ybwtnhnjDmDZr8MA ZWhpcKLmdsXBGgkicWMMq0QEU3ax8qwI7vZl6GY43JRxQ2dhvsETqzKQMxbd105K5wsEmCeFC GgfcuvEM0fGMiQSILTvFnf9eWoQUnkdeYaJewDmtFFSEHUDBoEPY0qKFv3GOfOC6cuIPHv7Rq MVrhNBH2NaX6bgSxs8D5NodUEC665Wcr03xUQMHEdeo5VGca5x0uMwjvcgBzGSo0tG3NjTn8M A3WMpLHqwe5HEp6JhGZR135AImM2kOH0EZZMO2eYuDq5szqNxUjkqFxSk7KLgr2DQ3G+kN3wX 0rFzaxtLWxgIB41poIaFLynH/TZVKBYuYdFG+awgqIbH+jnDq2xxqJ+7UTJazKXaoklMW2XA0 8rrH0qQjfkQIZ+2E6xnDeZMU5EKap0PWud56V2ijMMNwoYlCwA+3rSmYUu5Wsl3J93feP157b /ow/Q6PChWCYulQYfZTpT4rcuKeTpkgDxIMm7+XGXhWB+VN301asUCc7fZRjbXhN2kG2EG2eo HHOAQOldUbpqsIbCCzPk3Pa/YXw60ZCEP7EcDud9WemeBk2WLipajwvDEtpAuCuzXXH8XhoGN e9jvNSiGlIz6B4heqr/tUAsCU0kFbssdke/l99cHImMGKDjKi+K8dCXvPOqI2fmg0H9PAumfl rgw3UrX4aECk4Q6EMuIUeav0yhyv2jWqvKr9tcAxx5GS6J2leYTcVMSurSTYJ/U11vfZGi2Fy Y81ZM6AZj2klWwIiIOt7m6VBYOhmLHDHrfZefUrPV6dvj8HZ2+4ohuK8EwTlS2nrqjlZpJxTu 9W6nHHQup0UnNM7YlqdySJCvvur215e+l4uB0670+FH3JvuA2cMOfEfdHB1SYVfQCR5s0608g /nV2XTuufkL0zIziLs1UIFBEO4Dw==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_032056_236233_48C0CDAB 
-X-CRM114-Status: GOOD (  10.90  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261224_032058_639179_579378F3 
+X-CRM114-Status: GOOD (  17.60  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -126,33 +120,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-14.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi!
-
-On Wed, Dec 23, 2026 at 5:56=E2=80=AFPM Akari Tsuyukusa <akkun11.open@gmail=
-.com> wrote:
+Am 24.12.26 um 00:49 schrieb Will Martindale via B4 Relay:
+> From: Will Martindale <wmartindale@gmail.com>
 >
-> Since MT7629's TOPRGU reset layout is not compatible with that of
-> MT6589, so commit f20038554558 ("watchdog: mediatek: add MT7629 reset
-> controller support") added dedicated reset support for MT7629.
-> As a result, `mediatek,mt7629-wdt` is no longer compatible with
-> `mediatek,mt6589-wdt`.
+> Since commit e0658261d1d2 ("Bluetooth: btbcm: Add default address for
+> BCM4345C0") the kernel no longer uses the controller's default address,
+> which is the same on every board, and without an address from the
+> device tree BlueZ lists no controller on the Raspberry Pi 5.
 >
-> Move `mediatek,mt7629-wdt` to a standalone compatible and mark the
-> fallback as deprecated.
-
-I would consider mt7629 wdt hardware compatible with the mt6589-wdt
-driver, as everything mt6589-wdt has is available on mt7629.
-You just don't get to control the extra reset line without the new reset
-number patch.
-
---=20
-Regards,
-Chuanhong Guo
+> The bootloader passes the board's own address in local-bd-address, but
+> only fills in a property that is already there, in the node that the
+> unnumbered bluetooth alias points to (it does not follow bluetooth0).
+> The property was in the first posting of this node [1] and was dropped
+> in review.
+>
+> Link: https://lore.kernel.org/all/20240731062814.215833-8-iivanov@suse.d=
+e/ [1]
+> Fixes: e0658261d1d2 ("Bluetooth: btbcm: Add default address for BCM4345C=
+0")
+> Tested-by: Luciano Nery <luciano@lucianonery.dev>
+> Signed-off-by: Will Martindale <wmartindale@gmail.com>
+> ---
+>   arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi | 3 +++
+>   1 file changed, 3 insertions(+)
+>
+> diff --git a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi b/ar=
+ch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> index 6c5bd1016..aab52d53d 100644
+> --- a/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> +++ b/arch/arm64/boot/dts/broadcom/bcm2712-rpi-5-b-base.dtsi
+> @@ -11,6 +11,7 @@ / {
+>   	model =3D "Raspberry Pi 5";
+>  =20
+>   	aliases {
+> +		bluetooth =3D &bluetooth;
+>   		serial10 =3D &uart10;
+>   		wifi0 =3D &wifi;
+>   	};
+> @@ -240,6 +241,8 @@ &uarta {
+>  =20
+>   	bluetooth: bluetooth {
+>   		compatible =3D "brcm,bcm43438-bt";
+> +		/* BD address will be overwritten by the bootloader */
+> +		local-bd-address =3D [00 00 00 00 00 00];
+>   		max-speed =3D <3000000>;
+>   		shutdown-gpios =3D <&gio 29 GPIO_ACTIVE_HIGH>;
+>   	};
+>
+Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
 
