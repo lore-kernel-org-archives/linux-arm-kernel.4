@@ -2,62 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22A43606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 07:35:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C219D606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 07:35:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Qsw1HzEM;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=E0geyj/Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=T7dR1wIB;
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=NOyWmTXj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=PdMnVmM8hg40Q6/+q/ko5js2DowAEcoe5LMroLQxOJc=; b=Qsw1HzEMsYV4YP
-	to8e+HSejI2diuH6oBgnDksOfJMiK3Dvap7xk1soo4PdBHI5xUu50cEbDn7vkHNgPR4umK3PsJO8l
-	xhbp6o7gFvzlsCKW01JFs71OIwOlVtV6NWvcvgS75VYcVeSAD7p+85c3fBoKaXyjr1varyIe5ZBHv
-	Jdk/Fi3kUmGlr1+EkW9ez2h5USieiGEru/vz+6km65ifqgVL+FfJ9zpHlJxkl9cjG7sQ8J4zArLkg
-	/V6lCIJu4CNrjWR/b8huxIIG6BGfso4WQrDyZzoLeOt1tdvHF/sOZ+qdM755WFngyuiKpylN3/T82
-	MPinCaSBKcH+/KLYPncg==;
+	List-Owner; bh=Jf7iL+VALzuTTidW5NaSk1shtPyQRQwr38aT/lnbRFk=; b=T7dR1wIB4PMTC9
+	Qa2fzXY2/gxUOVbijPhbKXPPOc0a2qzGjDs2mzOtpS0Q0CXIabPTcUX4Oq27lT8Dv4oHXA367tYVN
+	Ci0MK1e4gz6zvUOlQ6c2/hfOdJMl6coSuXO7qXjooGPlpnf2ugvcu2OsuRVmHIYrlGlYeZK806utX
+	Kiwzy6oeXO4Ar9DiTE+SB3awswuYhyOCbhlnC5zIAo/ZC6D6klC8D5FOE9eBbYGXLMp9LqdDm54DG
+	F0Ba5QUV/jprmcdcK03HIX0O4tnAxvfh5M+UR0HKdp0Qx4eFdSF/jX8Nr3liKuP5+45XSJEHvnEE/
+	dfLIehs18kGbjK48QUqg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdMD-0000000EdD6-0BwS;
-	Thu, 24 Dec 2026 07:35:25 +0000
-Received: from out30-119.freemail.mail.aliyun.com ([115.124.30.119])
+	id 1xgdMM-0000000EdHe-1YYZ;
+	Thu, 24 Dec 2026 07:35:34 +0000
+Received: from out30-100.freemail.mail.aliyun.com ([115.124.30.100])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgdLr-0000000Ed4e-19CZ
+	id 1xgdMH-0000000EdE3-1HV1
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 07:35:13 +0000
+	Thu, 24 Dec 2026 07:35:30 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1798097700; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=PdMnVmM8hg40Q6/+q/ko5js2DowAEcoe5LMroLQxOJc=;
-	b=E0geyj/Qd4OcC/UX9p0/Itc8WUN4ql4Sk0qAthhNacyo9KuVGQwy2sS6Mpyq6G0TuzNq36sywD8nd+qB+zRHUlvyA+W6Pw293vk8A8Ga5UHjWZyw96inkCYYIgt6qMhrYkB71BMuxoNCjFRxZldUPTsqNHYABplPM53FqiYdYP4=
-X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R151e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033068157011;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XIPoVyF_1798097694;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIPoVyF_1798097694 cluster:ay36)
+	t=1798097726; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Jf7iL+VALzuTTidW5NaSk1shtPyQRQwr38aT/lnbRFk=;
+	b=NOyWmTXjSbeVhV4nB0g6JJ09E+DcBWae2/Zpa85fXq2vfgdj3Qus1cFrHk6ZRgARPXbJjLsB+oPlahyT6cbdnnMUphI2d+UisF6bcjoJtrr4eu0sWsIz0i5tQwe7f5JAFCr8fFVo/ME8J5S9Sup/fa3UOaOkGpEjAACcs1T8dU0=
+X-Alimail-AntiSpam: AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033032031034;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XIPoW8s_1798097723;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XIPoW8s_1798097723 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 24 Dec 2026 15:34:59 +0800
+          Thu, 24 Dec 2026 15:35:23 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: will@kernel.org,
-	mark.rutland@arm.com
-Cc: bwicaksono@nvidia.com,
-	ilkka@os.amperecomputing.com,
+To: Will Deacon <will@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Besar Wicaksono <bwicaksono@nvidia.com>,
+	Ilkka Koskinen <ilkka@os.amperecomputing.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Saurav Sachidanand <sauravsc@amazon.com>,
+	aghayev@amazon.com,
+	juew@amazon.com,
 	linux-arm-kernel@lists.infradead.org,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v2] perf/arm_cspmu: nvidia: Preserve legacy PMU matching
-Date: Thu, 24 Dec 2026 15:34:54 +0800
-Message-ID: <20261224073454.2881625-1-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH v2 2/2] perf: nvidia_t410_c2c: fix cpuhp state leak on init failure
+Date: Thu, 24 Dec 2026 15:35:06 +0800
+Message-ID: <20261224073506.2881836-3-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
-References: <20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com>
+In-Reply-To: <20261224073506.2881836-1-jiangtianfeng@linux.alibaba.com>
+References: <ah2gKxlr8mBSSg9f@willie-the-truck>
+ <20261224073506.2881836-1-jiangtianfeng@linux.alibaba.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_233503_666115_FEBDF894 
-X-CRM114-Status: GOOD (  12.16  )
+X-CRM114-CacheID: sfid-20261223_233529_484201_3FC3C235 
+X-CRM114-Status: UNSURE (   9.21  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -17.6 (-----------------)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,126 +84,40 @@ X-Spam-Status: No, score=-27.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Commit 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id
-matching") included variant and revision bits in every match. This
-dropped the existing product-only behavior for legacy PMUs when either
-field is nonzero.
+From: Saurav Sachidanand <sauravsc@amazon.com>
 
-Restrict product-only matching to legacy products that have no exact
-variant/revision entries: 0x104, 0x105 and 0x106. Keep exact matching for
-0x103 and 0x2CF, which are shared by legacy and newer implementations,
-so an unknown version of those products selects the generic
-terminator entry rather than inheriting another implementation's events
-or operations. Add the observed SCF variant/revision 0x2CF7B000 as an
-exact entry.
+If platform_driver_register() fails, the cpuhp multi-state registered
+by cpuhp_setup_state_multi() is never cleaned up. Add
+cpuhp_remove_multi_state() on the error path, mirroring the cleanup
+in nv_c2c_pmu_exit().
 
-Use the existing single-pass per-entry prodid_mask lookup without new
-helpers or hardcoded mask checks. Document the table invariant that
-products with exact entries do not also carry product-only entries.
-
-Qoder, an AI coding assistant, helped analyze the matching policy, develop
-the fix and draft this description.
-
-Fixes: 82dfd72bfb03 ("perf/arm_cspmu: nvidia: Add revision id matching")
+Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+Reviewed-by: Besar Wicaksono <bwicaksono@nvidia.com>
+Link: https://lore.kernel.org/all/20260514010629.76558-3-sauravsc@amazon.com/
+Signed-off-by: Saurav Sachidanand <sauravsc@amazon.com>
 Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 ---
+ drivers/perf/nvidia_t410_c2c_pmu.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-v2: Drop nv_cspmu_product_has_exact_entry() and nv_cspmu_match_get() in favor of
-    the original single-pass per-entry prodid_mask loop, addressing Sashiko's
-    review of hardcoded mask equality and overlapping-entry shadowing. Add the
-    table invariant comment above nv_cspmu_match[] so exact-mask and legacy
-    product-only mask products stay disjoint. Table masks and 0x2CF7B000 entry
-    are unchanged from v1. Rebased onto current mainline 902b6b938e50 (v1 applied
-    cleanly with no code change).
-    Link: https://lore.kernel.org/all/sashiko-outbox-281935@kernel.org/
-v1: https://lore.kernel.org/all/20261221161658.4036085-1-jiangtianfeng@linux.alibaba.com/
-
-Validation (ARM64): W=1 nvidia_cspmu.o, full Image/modules and W=1
-M=drivers/perf/arm_cspmu modules pass. Direct production nv_cspmu_init_ops()
-KUnit in QEMU passes 10/10; identical test on pre-fix base fails exactly the
-4 legacy recovery cases (6/10 pass). Separate exhaustive C check over all
-2^32 pmiidr values shows 0 mismatches between this lookup and v1's policy.
-Real hardware NOT_RUN.
-
-
- drivers/perf/arm_cspmu/nvidia_cspmu.c | 29 ++++++++++++++++++++++++---
- 1 file changed, 26 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/perf/arm_cspmu/nvidia_cspmu.c b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-index 1e9e52cbec09..7315d6bcfa36 100644
---- a/drivers/perf/arm_cspmu/nvidia_cspmu.c
-+++ b/drivers/perf/arm_cspmu/nvidia_cspmu.c
-@@ -63,6 +63,7 @@
- #define NV_GENERIC_FILTER_ID_MASK    GENMASK_ULL(31, 0)
+diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
+index 8130dac67154..8939daad5c51 100644
+--- a/drivers/perf/nvidia_t410_c2c_pmu.c
++++ b/drivers/perf/nvidia_t410_c2c_pmu.c
+@@ -1034,7 +1034,12 @@ static int __init nv_c2c_pmu_init(void)
+ 		return ret;
  
- #define NV_PRODID_MASK	(PMIIDR_PRODUCTID | PMIIDR_VARIANT | PMIIDR_REVISION)
-+#define NV_PRODID_LEGACY_MASK	PMIIDR_PRODUCTID
+ 	nv_c2c_pmu_cpuhp_state = ret;
+-	return platform_driver_register(&nv_c2c_pmu_driver);
++
++	ret = platform_driver_register(&nv_c2c_pmu_driver);
++	if (ret)
++		cpuhp_remove_multi_state(nv_c2c_pmu_cpuhp_state);
++
++	return ret;
+ }
  
- #define NV_FORMAT_NAME_GENERIC	0
- 
-@@ -802,6 +803,10 @@ struct nv_cspmu_match {
- 	struct arm_cspmu_impl_ops ops;
- };
- 
-+/*
-+ * Products with NV_PRODID_MASK entries must not also use NV_PRODID_LEGACY_MASK,
-+ * so an unknown version selects the generic terminator entry.
-+ */
- static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	{
- 	  .prodid = 0x10300000,
-@@ -823,7 +828,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	},
- 	{
- 	  .prodid = 0x10400000,
--	  .prodid_mask = NV_PRODID_MASK,
-+	  .prodid_mask = NV_PRODID_LEGACY_MASK,
- 	  .name_pattern = "nvidia_nvlink_c2c1_pmu_%u",
- 	  .name_fmt = NAME_FMT_SOCKET,
- 	  .template_ctx = {
-@@ -841,7 +846,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	},
- 	{
- 	  .prodid = 0x10500000,
--	  .prodid_mask = NV_PRODID_MASK,
-+	  .prodid_mask = NV_PRODID_LEGACY_MASK,
- 	  .name_pattern = "nvidia_nvlink_c2c0_pmu_%u",
- 	  .name_fmt = NAME_FMT_SOCKET,
- 	  .template_ctx = {
-@@ -859,7 +864,7 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 	},
- 	{
- 	  .prodid = 0x10600000,
--	  .prodid_mask = NV_PRODID_MASK,
-+	  .prodid_mask = NV_PRODID_LEGACY_MASK,
- 	  .name_pattern = "nvidia_cnvlink_pmu_%u",
- 	  .name_fmt = NAME_FMT_SOCKET,
- 	  .template_ctx = {
-@@ -893,6 +898,24 @@ static const struct nv_cspmu_match nv_cspmu_match[] = {
- 		.init_data = NULL
- 	  },
- 	},
-+	{
-+	  .prodid = 0x2CF7B000,
-+	  .prodid_mask = NV_PRODID_MASK,
-+	  .name_pattern = "nvidia_scf_pmu_%u",
-+	  .name_fmt = NAME_FMT_SOCKET,
-+	  .template_ctx = {
-+		.event_attr = scf_pmu_event_attrs,
-+		.format_attr = scf_pmu_format_attrs,
-+		.filter_mask = 0x0,
-+		.filter_default_val = 0x0,
-+		.filter2_mask = 0x0,
-+		.filter2_default_val = 0x0,
-+		.get_filter = nv_cspmu_event_filter,
-+		.get_filter2 = NULL,
-+		.data = NULL,
-+		.init_data = NULL
-+	  },
-+	},
- 	{
- 	  .prodid = 0x2CF20000,
- 	  .prodid_mask = NV_PRODID_MASK,
+ static void __exit nv_c2c_pmu_exit(void)
 -- 
 2.47.3
 
