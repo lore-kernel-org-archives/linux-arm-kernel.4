@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D52E606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 12:42:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD50606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 12:43:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3RlVyttI;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=CQCpuP1D
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P+rmyETT;
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=IbTQn9mD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AFM01VatpCB5fKGPExqIaN3l6yEdByx5Rt41StBM5P0=; b=3RlVyttI5k+aoxdRNqt1Z5BsCP
-	CXC/1HP6AUfGaAotC5Ipjuki1pmx+1u0t9bWz3i+8BTqQEIpwO63EH3cPhRri+/JQ7bnr/a2jadq4
-	gXk0ZmFK6LC+G12ryTI/Qs5T/b0hexuZzGXTvxZoKkaBZHvw9jrkZ2yg9k8ibEvHIM6XLLggspLsf
-	JSkaofijwvJg2r4YLSshI+E3Krzy/utE+2anL9amE/nANkcREfolmFUSh8UTorTx2Jzy/6PBdveuC
-	5iEyF7kgxpIWBr22uzyR5370sq2aPKK3FJj9YYqG4tYAzMeKcfJZsvzpBnymhmPAnPKyX8SwNFosg
-	B0CpqQ+w==;
+	bh=ObqB+ROYraLSO2jVWGCj+blSSstZY1852y4AFPqzghM=; b=P+rmyETTQKrGUEVvZ22LOpsAUi
+	iCdiXAx34z5CLxhatL60oLpbCZaqLUXWtCviijHcF8U8Jx/+VJ6yn5Hoov9k9x/JSg00JzDDWxoD5
+	ofjslLFDq/oqEKrShyCwgeQ5f7p064gLvO4mpGywVkuJ/wI3MA1vJYksmzhKMfc7QCY10I1PvxBOd
+	tVmTA7vHsNXoQJElCbHnFIm/O/mbXmRKcibhUpzFnw6OH9Jf2ZelJ60A0iPJoP8QSaR8H8MkfkQAP
+	VMaG635e+mMtM05Q6UivlYR/MArpTWvef6iufbCZYq+RDxTIexZ06/6HbIm87Pz3vmO5w0NUivvND
+	gKMygvDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgi9f-0000000F6GX-1E6X;
-	Thu, 24 Dec 2026 12:42:47 +0000
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com ([44.246.77.92])
+	id 1xgi9o-0000000F6Og-37cH;
+	Thu, 24 Dec 2026 12:42:56 +0000
+Received: from pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com ([52.34.181.151])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgi9J-0000000F62Y-0sLO;
-	Thu, 24 Dec 2026 12:42:27 +0000
+	id 1xgi9e-0000000F6F4-0KBH;
+	Thu, 24 Dec 2026 12:42:48 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1798116145; x=1829652145;
+  t=1798116166; x=1829652166;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=AFM01VatpCB5fKGPExqIaN3l6yEdByx5Rt41StBM5P0=;
-  b=CQCpuP1D1AH1RdDjy/wa+CbK836sHiToJAK63s//lur0IBCZuhNcmHXx
-   oOAE1RKIOsveg9KVax82FjRR4TAzKAPFqcuFtWoUxt4BOWF+buurOYzdh
-   nQqn8PMlw1ksJ8FSy+TEq1VPyzSifABEyIIWWDljD6X6D9a19f8YcXQqy
-   dV+6R7M/prH3KLrfnFgEYDFKrRl0N1e6iUryNHiXyHIpRJJWSieO8K+sI
-   RDsnsg3Ic1jUQTLi7hHRdzt9PcWBN09zw0eADFmmz4WjF9bYADqe2g+m+
-   iNvBlsOsIOCG/qu9vwhNVXnsznwn6S062uzqqLIvzlcM1BsVU2PChD6px
-   Q==;
-X-CSE-ConnectionGUID: 29FpEdc+R1mN01tCcqCxNg==
-X-CSE-MsgGUID: zhIq/rUhTm6+i6qLWIC3Cg==
+  bh=ObqB+ROYraLSO2jVWGCj+blSSstZY1852y4AFPqzghM=;
+  b=IbTQn9mDsv8IW+Ts0ofWdOcM4wE1R8vAPjpvZZ/14bCdmSA/Ma2qXTAA
+   eqA9Cc+aLsjoKNcswcj6uNF6aIMH0xqPWcYhfPFYTll/2xVxuck3Utnv2
+   PXVFV4BDQQ7VHlAW3YMOOgCUmEMJwSp3b3WM9u3PJ/dHV2gtaYs+cFDIw
+   Ou15ikMj+pt7X46RKDmRKVDXq4bHwvy/AA8CHoEXsRtZZ0j+2R99OsV3N
+   hSC85XJGPkPP3lp0wVYHY1MF08LrW4mLXEtg60Hq/QQikNP+Ag9Osgfvr
+   lpuE0LNHaJ8yJ/Y3oxqM99jv4X9DrYTFDAs2fHXaQVlVV3QjQM9++L9cb
+   w==;
+X-CSE-ConnectionGUID: oVKjve5KSveVmCWV1KSKfQ==
+X-CSE-MsgGUID: ct1F79YZQH+EtJ5JFY1rjg==
 X-IronPort-AV: E=Sophos;i="6.29,124,1794873600"; 
-   d="scan'208";a="37837555"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:42:21 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:3821]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.20:2525] with esmtp (Farcaster)
- id 6765b5af-6cc9-44fb-8cca-01d8c28e47eb; Thu, 24 Dec 2026 12:42:21 +0000 (UTC)
-X-Farcaster-Flow-ID: 6765b5af-6cc9-44fb-8cca-01d8c28e47eb
+   d="scan'208";a="37870424"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-007.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 24 Dec 2026 12:42:45 +0000
+Received: from EX19MTAUWA002.ant.amazon.com [205.251.233.234:24047]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.17.185:2525] with esmtp (Farcaster)
+ id 3865242e-787f-4d13-8c2b-e3ec21d5e0b9; Thu, 24 Dec 2026 12:42:45 +0000 (UTC)
+X-Farcaster-Flow-ID: 3865242e-787f-4d13-8c2b-e3ec21d5e0b9
 Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ EX19MTAUWA002.ant.amazon.com (10.250.64.202) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
- Thu, 24 Dec 2026 12:42:20 +0000
+ Thu, 24 Dec 2026 12:42:44 +0000
 Received: from dev-dsk-ddinoiu-1a-72ab907a.eu-west-1.amazon.com
  (172.19.107.143) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Thu, 24 Dec 2026
- 12:42:18 +0000
+ 12:42:42 +0000
 From: Damian Dinoiu <ddinoiu@amazon.de>
 To: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
 	Pratyush Yadav <pratyush@kernel.org>, Andrew Morton
@@ -69,9 +69,9 @@ CC: David Woodhouse <dwmw@amazon.co.uk>, Evangelos Petrongonas
 	<epetron@amazon.de>, <nh-open-source@amazon.com>,
 	<liveupdate@lists.linux.dev>, <kexec@lists.infradead.org>,
 	<linux-arm-kernel@lists.infradead.org>
-Subject: [RFC PATCH 01/13] liveupdate: cpu_preserve: Drop an unused include
-Date: Thu, 24 Dec 2026 12:41:20 +0000
-Message-ID: <20261224124132.27270-2-ddinoiu@amazon.de>
+Subject: [RFC PATCH 02/13] liveupdate: cpu_preserve: Drop the On-Core condition on CPU files
+Date: Thu, 24 Dec 2026 12:41:21 +0000
+Message-ID: <20261224124132.27270-3-ddinoiu@amazon.de>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261224124132.27270-1-ddinoiu@amazon.de>
 References: <20261224124132.27270-1-ddinoiu@amazon.de>
@@ -79,12 +79,11 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA003.ant.amazon.com (10.13.139.47) To
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
  EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_044225_322784_4C86C40A 
-X-CRM114-Status: UNSURE (   9.01  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261224_044246_164358_E0BEE77F 
+X-CRM114-Status: GOOD (  13.27  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,29 +103,39 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Drop the include of <linux/kho_block.h> that RFC 14/46 [1] adds to
-cpu_preserve.c, as nothing in the file uses it. Commit 9d2b30554d36
-("kho: move kho_{block,radix_tree}.h into include/linux/kho/") moved
-the header, so the include breaks the build.
+Drop the CONFIG_LIVEUPDATE_ONCORE condition that RFC 18/46 [1] puts on
+CPU files, as this series does not carry On-Core, the scheduler for
+preserved workloads in [2], and the park loop does not need it. With
+the condition, LUO finds no handler for a CPU file, and preserving any
+CPU fails with -ENOENT.
 
-Link: https://lore.kernel.org/all/20260920193650.3373435-15-pasha.tatashin@soleen.com/ [1]
+This exposes three faults of [2] that this series does not fix: an
+unpreserve that times out reports success and strands the CPU, an
+offline CPU is accepted but never parks, and a reboot that is not a
+kexec can free the array a concurrent preserve reads.
+
+Link: https://lore.kernel.org/all/20260920193650.3373435-19-pasha.tatashin@soleen.com/ [1]
+Link: https://lore.kernel.org/all/20260920193650.3373435-1-pasha.tatashin@soleen.com/ [2]
+Co-developed-by: David Woodhouse <dwmw@amazon.co.uk>
+Signed-off-by: David Woodhouse <dwmw@amazon.co.uk>
 Signed-off-by: Damian Dinoiu <ddinoiu@amazon.de>
 ---
- kernel/liveupdate/cpu_preserve.c | 1 -
- 1 file changed, 1 deletion(-)
+ kernel/liveupdate/cpu_preserve.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/kernel/liveupdate/cpu_preserve.c b/kernel/liveupdate/cpu_preserve.c
-index 9a039ba9e912c..74a811ec6ba2f 100644
+index 74a811ec6ba2f..6d5f32927ce19 100644
 --- a/kernel/liveupdate/cpu_preserve.c
 +++ b/kernel/liveupdate/cpu_preserve.c
-@@ -174,7 +174,6 @@
- #include <linux/kexec.h>
- #include <linux/kexec_handover.h>
- #include <linux/kho/abi/cpu.h>
--#include <linux/kho_block.h>
- #include <linux/liveupdate.h>
- #include <linux/mm.h>
- #include <linux/objtool.h>
+@@ -1534,7 +1534,7 @@ static bool cpu_preserve_can_preserve(struct liveupdate_file_handler *handler,
+ {
+ 	unsigned int cpu;
+ 
+-	return IS_ENABLED(CONFIG_LIVEUPDATE_ONCORE) && file_to_cpu(file, &cpu) == 0;
++	return file_to_cpu(file, &cpu) == 0;
+ }
+ 
+ static int cpu_preserve_preserve(struct liveupdate_file_op_args *args)
 -- 
 2.47.3
 
