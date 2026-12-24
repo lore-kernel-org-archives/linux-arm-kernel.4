@@ -2,99 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEEC606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 18:57:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7077D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 19:00:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gTjIVy8W;
-	dkim=pass (2048-bit key) header.d=public-files.de header.i=frank-w@public-files.de header.a=rsa-sha256 header.s=s31663417 header.b=i3uY1DeE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=yTOE7VO3;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yRE6XBZn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Message-ID:References:In-Reply-To:Subject:CC:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=g0kgsq0p5XBJOF50ox6mDUi+yYy4rN62p4Dp++GCWOU=; b=gTjIVy8WHGoMir
-	50DZAGjr/PWOaHzxQb70FaYRR7HZxig+e5ccjsW6QUiylepz1UaRjO9KcoSxiHL5rl/S5Vs1Ti2aw
-	Yw6ausYweJO1b/MMFwPRUO/IX1f5K1xGmUJZCa8octNKwGpkiw7BWdqMxt/KU7b4M30TIS+9wPNh/
-	KMsW28ewXYp9k4lfRCIroS85G2+FivtsDKO1MH4c7DqLBeBcX2uL8tRH5lcFgUp3WOaT1ZMXqoq9N
-	Zgfq1WUwKMLisWhhrSPwI1LkGJbewzNDlCXmDXsbL+KS3SDBgRkZOoGfguOYJ4BGjdcHn8Teh8igV
-	9NZXuqijajEnaTZT/uNw==;
+	List-Owner; bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=; b=yTOE7VO3lB83ZA
+	M5QOkNLmsW143zGcTuTisbVwMx/RTkvslacu693HqLtmvfyZtC0fbQIOPFV9K9obJuRVN8Rs+7kgt
+	fbVlOPxhzsIGDB3lgjHAwfZBvqwqEI9/heEGabeSJEDb3D+U2Uv/1kORSrjCfxktUje/WBysqQBLY
+	nNVpNFNBwA56XGc/UZG/vN0r8c3NfKTI2q7ZZArNYkGabp9HwBNq8ilHjtAmWnXkYpjBRzFBsHDwf
+	YI4AzTHee8EVU+pvRCbuMiolKYGrz1rUZYJwh1jl7/hYkHwg/ZRmFmdGJZSISrXrZeYrQ/Ecw9PZh
+	UpOYyOp1HIpmW7ZEPrZw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgo0M-0000000Fdjf-30a7;
-	Thu, 24 Dec 2026 18:57:34 +0000
-Received: from mout.gmx.net ([212.227.15.18])
+	id 1xgo3Z-0000000Fdqb-0aSD;
+	Thu, 24 Dec 2026 19:00:53 +0000
+Received: from mail-ed1-x536.google.com ([2a00:1450:4864:20::536])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgo0I-0000000Fdim-0uVA
+	id 1xgo3X-0000000FdqF-0WtE
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 18:57:32 +0000
-DKIM2-Signature: i=1; m=1; t=1798138645;
- mf=PGZyYW5rLXdAcHVibGljLWZpbGVzLmRlPg==;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=public-files.de;
- s=s31663417:rsa-sha256:Bxfn9DCyhSIyZCAmXBKxB6BZTicI
-   t2v5X3iuSzc9WttUrYhAWQ+yK6vXx781pbT7x4T98M2jeeCwwUI2SKUzBOxfj+NyWJyco3gSSHB
-   wR1ChWMu3/uyQ6MlFbCV7wGyfSzaLpWNUEg8n18dbNel730J7L1uGp14jlUF3tq7xrXJxVlsIsA
-   Nnh6nkODfESur2EfF5FU4z2QsQ9aKFwcTp+3MbuGuhTOVT8njwdF3G313ujFvvISxES1/o5j1+C
-   rMnozUPw1JFPFq+CJblc9LuMH7xNsSk+CboMHDDh9jBL/1u6BMaUTqSbC0o7GhIec+O/+E17bp4
-   F7rRPXL5SLftrQ==;
-Message-Instance: m=1;
- h=sha256:
-   1gI0Y4yFTc5u6ZH41KoSs2qJ8GtjJA+lZEe2V0yseiA=:
-   NbOiUo7330UMJeIUBk7PjuX50OdZ451bfH1zEDjHVXI=,
-  sha512:
-   99ki3qe7fNE7iVKMao1/wTesR14c4Fdd9UYH0LfprTWKp2jfDGtOKuDF8Ds7fF8OLQe+g7ekztSEYvx2O88SpQ==:
-   GmeO14z7JyBIbyKqU+M6xdA1o9YhVXiJZRAi612IcFJjwDguJ+l7elHj7cSqJ1Dw/gE8Yn/oX/bjeA13HSWUow==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=public-files.de;
-	s=s31663417; t=1798138617; x=1798743417; i=frank-w@public-files.de;
-	bh=g0kgsq0p5XBJOF50ox6mDUi+yYy4rN62p4Dp++GCWOU=;
-	h=X-UI-Sender-Class:Date:From:To:CC:Subject:In-Reply-To:References:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
-	 content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=i3uY1DeEJ7WtVjSs3BL88pqmKWCK4xzgvMJqtFpqgTOjeX73dX/eb2MrodJNfAz1
-	 xb9yzpe0B/akcx3Aai6ZzxD3c9oAIIK+SajBhH9+e3za9j6ma+cxNOintvXaHJ33N
-	 6BJ8YGcn4HT3V2byqsd87jqP1HhtrzFS3bEan/N4cf6eJraFumWon6k5KDe/LRvs5
-	 spML+sZG0K4I3AWy7OnT5mq5NTAljXk0xOIM/RM3tNc/l3HS4SsSbONmn1JpMA6sd
-	 rZPsr3oX9yxbRG8fWZMVl9fsqUevMfZx+sG1KqEbdG7BUxbJPHau4AkCMQ46gOmJo
-	 sk7Mn7vHzBeDNfxRNA==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx005
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MeCpR-1yFJnj17d1-00cadG; Thu, 24
- Dec 2026 19:56:56 +0100
-Date: Thu, 24 Dec 2026 19:55:13 +0100
-From: Frank Wunderlich <frank-w@public-files.de>
-To: Sandeep Haemoon <sandeeph@loljews.com>, netdev@vger.kernel.org
-CC: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>,
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Russell King <linux@armlinux.org.uk>, Daniel Golle <daniel@makrotopia.org>,
- Mason Chang <mason-cw.chang@mediatek.com>,
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_net-next_v10_0/2=5D_net=3A_ether?=
- =?US-ASCII?Q?net=3A_mtk=5Feth=5Fsoc=3A_9K_jumbo_frame_support?=
-User-Agent: K-9 Mail for Android
-In-Reply-To: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
-References: <patch-c389a2c7359fa031d97b153db89af4c8@loljews.com>
-Message-ID: <5ECDAC31-D6D9-4780-8617-94C680847707@public-files.de>
+	Thu, 24 Dec 2026 19:00:52 +0000
+Received: by mail-ed1-x536.google.com with SMTP id 4fb4d7f45d1cf-6ceed510723so3388585a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 11:00:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798138849; cv=none;
+        d=google.com; s=arc-20260327;
+        b=H41+FM397UF4R2kEi3OmwtAjK6tVPH5T7l3R+gQg/5SIQVxwJwR/VDaSGOyBndJp/g
+         +Fs/jhSvOdbxTJFrpRjF2mbaFHkHMaVQahGdOhXABnHd7wjZfJiaifCCfn38z4ViNkGI
+         Jjk4YdXYsG9bv2+mdwy4gSbkoJvR0v78qbpXBMV0XDPat10S7Ike7omCAYi8FLLVAgd7
+         Mmj4MZVg2+MQuCtOchgRaNOilcxJGtR9wZD9P0QXnXC5AB8vlIcwu4A1CCAQUic5BGNa
+         OL7yJC2d30KePnc41+RtdR5eww7uV5jVj6+M7OzIqzLyugDofoLjpTB4RiWiQGPYfvQu
+         oTiQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=;
+        fh=k9mNjBJNpVlNcTvAP0p/tE7CxZD1T/dRRiBr8YpTDOM=;
+        b=DG0uYISH0xz7NQDNofOKxrr+C4pyw5dZrBNgnoYDeuC7YAcoFmE3NMfYGVXt6XILL6
+         Vfis2kUGlL39y/gZ1P4ooAxsp63H2K8KZqCIcChbeOdykMZNuG2sEs4AjNdbLzLsuCkN
+         VvmYyOtbX2icXCla+00BW+xgWhhIilRh+GfKTUDdg/dxHDUO7DjGI//Zj4mvIKOwdNYL
+         nwzUTA2AC4sCJ/lG1rk0ew8LiFQcKtnZ8P+/ewnO7HgJctqOG+7/3c9L16kbVRe1WN4b
+         balJ8d02P5ZUPbah6ybIeaiWWu6r0izQH5ofqLEkF6Uui22Ju/vFtrxtbOO6FpCwc6yk
+         js8Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798138849; x=1798743649; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=;
+        b=yRE6XBZnWVYC+L/U+P7BljA5JGiHqels3UK3NED7zd2OJfmopePu9535L2OFBU4Yi2
+         tBVrTrX/Z/cIjI4YL/nEb4+JtctWyhoxDMP3nhGGYjWtDtzZRDUMqQ8j/CRyZ+kXQTFX
+         oyvds5b/0eQd2AOD82nJXMTaZyZIZn8YqcYoIUeO1R3LM3W7XhT0CVE+wfeRNXEc0T2N
+         B3telo+30I6uICzHpX4PpHDaMpNwbbWp8HLKWZiY3fm76t72/fM2j6SRmq3dtLBF0Bvd
+         uES7nPt30MS+w61eSEYVhaUsPY+1utKefJYoKX+FMHce3l77GXp02AJugO7IE0EO1qnz
+         M9zA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798138849; x=1798743649;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=UBfYc4CIsUgISg3xgekB9wUpy5SX/2f1rtTRRkbyX+0=;
+        b=xc60Z3iGgKbPxziR7MHS2JE/tKlmv2/rDPI5IYk2vyRLzBFIwD4hAUciIEZVtkqYUt
+         S9skVj4+uhvG5UnENvtGUOiYTiE2MjOgM/EdKtl3pjBkeKX4DROxXn4wNwNyr39B6icw
+         FurKzcPSzB3NT+ztVPUVuS0KMV4buTOWrXOIuhv6CbzGrELHRhs9lRUgXBhoQvQV+FTI
+         zOI0dlgpZ5TWo+Dvyv2r6yG17t0TkhSY7mh1svnfkKnf6tpgidqt0WIDqUXa0oYH391x
+         6q9AGQwi9Q7xJT+Ve56Pmbyca7mPePpY1WgBaltbrIdigs/NDD0sMxXV6BknNCJ7anph
+         u/gg==
+X-Forwarded-Encrypted: i=1; AL+hErGz6C6Y2W/XGJ5r5gdoyC2KYsdLTOL37kc0LDCvS2PMq2UkHDnYmIYM8N9RVCEfY3gHt+FRMSHcyVj7PYYvJhkH@lists.infradead.org
+X-Gm-Message-State: AB4q+uGGUtKDOoIY5GBHV4LFkSr7eib06uD1NP5zXAXFpk2FFnFH88x0
+	JjcdLvzsLQ7Ixx8oq0RZ4PjcSOrYJZ1a+qULyrm8PwjmruGrYh6nkOZ7gtvzVnh1mQ97fxb+UHy
+	FtBXwvbIzAMGGKnYneOo7oh5iNynWB20=
+X-Gm-Gg: AZFdTZcN3TkRXAWoV5ryS88gqu2dRKrlbsWpawWplMpiZo15FFqnhO//z31ZzTDtOLr
+	Jjqij7mte1yQ+E6bZiGbl7zfSjRpLeGfwxj6inEe/rgN5lXXL6Nq6Ayk0vrJujx/nUkh6Z3TL2K
+	qvP5xmKOdwfMdVI8IRjGYUqQTi9MOfXG2mv5knykPifPKS+e08+01BVL52gcZ//eWu7d4sZPoy4
+	1UcAAH0/cLqNX7I/yu8HZxNX/zFDA8+XkbikQOj1n31+HeV38RDs4IKDEPb05ta9ru1fMTNks3+
+	g9wBywXmhZn2zEKh3aWRfwbbJY94Gris/39GAsSChTd4xMW68sWQTvRORZ2sy9O05fQP5iZ1kAK
+	EYsm53io0/jNGzOQMVUigElVsOxRB7+4CEa8OMuolDEr/Klj9+KYo0sA38SRfi459KCOdhEBM2J
+	zJ3qeZ9fWA6HKHIXn8D9Gk+wlqkPqAJQ4gavi6GNE4A3FNFsYbrvSKcnxmD9l3Wzy3e1RWL7NKH
+	eDRfw==
+X-Received: by 2002:a05:6402:c9f0:b0:6c6:7d64:4bfa with SMTP id
+ 4fb4d7f45d1cf-6d2ff5e6d67mr5739166a12.23.1798138848552; Thu, 24 Dec 2026
+ 11:00:48 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
+References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+ <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Date: Thu, 24 Dec 2026 16:00:36 -0300
+X-Gm-Features: Aa3M54qXh-v63yvyWc5QHo8YSHZ3mPuzv8G0AYIMKuaip--323Agjqhgnb1uxU8
+Message-ID: <CAAc-3v+iYy9kK-O1wZnQVQ=D99jQxw6jFa=N6xiZK7NQ3NxFPA@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Enzo Adriano <enzo.adriano.code@gmail.com>, Linus Walleij <linusw@kernel.org>, 
+	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ym26fcuYTZzHSldtKDJb9v/xTIE5dhktI2Q/5bJdnf9Wq39ncZM
- h+kf2EiT/M3I6GLzxhPeY+YljvqaA+kc6ThqpixU+9lskWAiicczce00LfnbZYLFNM9W4kv
- Rii5Jlt9EDoyRvQes50jzL4DRE2v5lLGTx/3R/pc77KNRMwtqsPHuJhWcHg5VaGCNrWf3tk
- YjbUJx32+XuEGYhB3xhQA==
-UI-OutboundReport: notjunk:1;M01:P0:up6mYNLIxt4=;XpCiW9xIDaCti+jFg+ybpqNtfT8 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 zMhHFTxFEyowuxgMoRLuQJ6K9obA==
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_105730_557339_BB258770 
-X-CRM114-Status: UNSURE (   9.79  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261224_110051_217714_6E12F767 
+X-CRM114-Status: GOOD (  39.78  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -106,35 +123,192 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Am 18=2E Dezember 2026 03:52:24 MEZ schrieb Sandeep Haemoon <sandeeph@lolje=
-ws=2Ecom>:
+Hi Chen-Yu,
 
->This work is a forward-port of the MediaTek downstream jumbo work:
->Mason Chang's "change default rx buffer length" and "add 9k jumbo
->frame support" (MediaTek OpenWrt feed 999-eth-30/31, carried in
->frank-w/BPI-Router-Linux), plus Frank Wunderlich's "try to fix crash
->the right way"=2E  The runtime reallocation of Mason's "dynamic rx
->buffer adjustment" (feed 999-eth-33) is not included and will be sent
->separately=2E  Attribution is prose plus Link: tags: Co-developed-by
->requires the original authors' own Signed-off-by lines, which we do
->not have, and the port diverges from the downstream implementation
->(2K buffer floor, per-ring pool gate, the -EBUSY rule, the XDP checks
->and the truesize fix are not in the downstream patches)=2E
+> Getting the SoC version over to the pinctrl driver is a separate issue
+> though.
+
+In my original A733 pinctrl series [1] I used
+arm_smccc_get_soc_id_version() and arm_smccc_get_soc_id_revision()
+for this. My Cubie A7Z reported revision 1 (Rev B). I'm not sure
+how widely SMCCC_SOC_ID is supported across A733 firmware versions.
+
+Back in October I noticed the different POW_VAL polarities in the
+BSP and the revision check in boot0 [2]. I only had Rev B hardware,
+so I couldn't tell whether the SEL encoding itself differed. Your
+Rev A results seem to explain the discrepancy.
+
+I don't have access to the board at the moment, but here are some
+readings from earlier tests on my Cubie A7Z.
+
+  GPIO_POW_MOD_SEL
+    Cold FEL, no SD card              0x0aaaa69a
+    SPL/TF-A/U-Boot, no vendor boot0  0x0aaaa6aa
+    After vendor boot0                0x01155550
+
+  With Enzo's v3
+    GPIO_POW_MOD_SEL                  0x05555555
+    SGPIO_POW_MOD_SEL                 0x00055555
+
+One thing to watch for when comparing POW_VAL across boards is
+whether Linux has already disabled unused regulators. In November
+I saw the following on the A7Z:
+
+  GPIO_POW_VAL
+    Before regulator cleanup          0x020bb880
+    After regulator cleanup           0x020fb8c0
+
+PD and PJ both changed from 0b10 to 0b11 when their shared supply
+(SWOUT1) was disabled. PG, the bank Enzo asked about, read 0b11
+with its supply both on and off. PC/PE/PK read 0b00 with their
+1.8 V supplies enabled.
+
+I also tried changing just the PF field in GPIO_POW_MOD_SEL from
+U-Boot before booting the vendor 5.15 kernel. With 0b10 I got 22
+SDR104 read timeouts and couldn't mount the rootfs. With 0b01 and
+0b11 I reached the login prompt. That was one run per setting
+with the same card.
+
+I'll check the full set of registers you asked for in early January
+when I have access to the board again.
+
+[1] https://lore.kernel.org/r/20261012184130.548261-2-vinicius.eduardo.pedr=
+osa@gmail.com
+[2] https://lore.kernel.org/r/20261014183516.172060-1-vinicius.eduardo.pedr=
+osa@gmail.com
+
+Thanks,
+Vinicius
+
+
+On Fri, 25 Dec 2026 01:29:57 +0800, Chen-Yu Tsai <wens@kernel.org> wrote:
+> On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
+> <enzo.adriano.code@gmail.com> wrote:
+> >
+> > Hi Chen-Yu,
+> >
+> > On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
+> > > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restor=
+ing
+> > >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD car=
+d
+> > >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
+> >
+> > Could we check PC on the Cubie A7S before changing all the banks on
+> > both PIO controllers? Norman reported that with PC left at 0b10 by
+> > the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
+> > Both 0b01 and 0b11 worked for him.
 >
-Hi
-
-Thank you for working on this=2E If i understand it correctly your series =
-has still the problem,that the mac must be put down to increase MTU,right? =
-I added a patch from Mihai Ordean to fix this in my 7=2E3-jumbo branch=2E
-
-The RFB is the smallest issue :)
-
-regards Frank
+> AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
+> enough test case.
+>
+> > That's a different failure from the -EILSEQ at 50 MHz on the A7A.
+> > Norman, could you check whether your A7S still reaches HS400ES with
+> > this patch, and whether HS200 works if you limit it to that mode?
+> >
+> > > which states that the GPIO groups default to adaptive mode and that
+> > > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
+> >
+> > Which revision are you using? In A733 User Manual V1.00, section
+> > 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
+> > mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
+> > for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
+> > 0b01 as auto and 0b10 as 3.3 V.
+>
+> Mine is v0.92.
+>
+> > Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
+> > (0x02000048) on the A7A for the failing and working cases, and check
+>
+> On my Radxa Cubie A7A:
+> - VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =
+=3D 0
+>   (Rev A)
+> - GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
+>   GPIO_POW_MOD_SEL settings):
+>     PC/PE/PK (1.8 V)             =3D 00
+>     PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
+> - SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
+>
+> > whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+>
+> Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
+> (PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
+>
+>   value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
+>   ------+-----------------+------------------+---------------
+>    0b00 | PASS            | FAIL             | forced 1.8 V
+>    0b01 | FAIL (-110)     | PASS             | forced 3.3 V
+>    0b10 | PASS            | PASS             | auto (default)
+>    0b11 | FAIL (-110)     | PASS             | forced 3.3 V
+>
+> Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
+> passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) m=
+atch
+> the Rev B table in 18.14.6.1 -- including on PC.
+>
+> > PF and PH working at 3.3 V would be consistent with either fixed
+> > 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
+> > sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
+>
+> Well that only narrowly covers the current boards. The driver should
+> work regardless of what the board wants. Maybe some board wants 1.8V
+> for other pin groups.
+>
+> The crazy part is that it seems there are different revisions for the
+> chip, as seen in the vendor BSP:
+>
+> A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) chan=
+ged
+> the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
+> - BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
+>   SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
+> - U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
+>   except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V=
+,
+>   1 =3D 3.3 V on all banks.
+>
+> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
+>
+>   ORIG=3D$(devmem 0x03000024)
+>   devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
+>   devmem 0x03000024
+>   devmem 0x03000024 32 $ORIG
+>   devmem 0x02000040
+>   devmem 0x02000048
+>   devmem 0x07025340
+>   devmem 0x07025348
+>
+> Once we confirm the Rev A vs Rev B split across boards, we can select
+> 0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
+> mode per revision) based on the SoC version.
+>
+> Getting the SoC version over to the pinctrl driver is a separate issue
+> though.
+>
+>
+> Thanks
+> ChenYu
+>
+>
+> Rant: Who thought it was a good idea to change hardware behavior
+> mid-production?
+>
+> > I haven't tested this patch. I don't have eMMC on my A7S to check PC.
+> >
+> > [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf=
+-OS3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proto=
+n.me
+> >
+> > Thanks,
+> > Enzo
 
