@@ -2,104 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A4D8606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:20:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1ADD606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:34:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2nT+ssK1;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FkzpwPpB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tpsK9wMj;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYmNe54k
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=; b=2nT+ssK1EIWsU5ks3X7EQbPiC4
-	RaRXCxNkwczNAClZTYOVqJZH8j//9UdGYT92DEuZgfFgLfehdYwjFRNx1hzDty/2EdZDel36cYDwd
-	ONMWSfmvr/mpmxc2/GHLWo6yEHpXobj+LfqgIfGuOQPjhgtP1pWJaW+ggMg4ZLFxbp1hQIXJZWBe3
-	cmrKfR5DNoBmrIj4f/z6M0sPKmFCiUNdnpkJxlNQocRE67C6w9dTu45/Nm38aGx8SfQcWUc1Wq8kH
-	ulevfXH51Fu+EdCKzI2GztXIWTmQ+hIJyhjDjAgEJ/AD/W7cbJMjUrG9K6HHUxLC/NSbrWzrS3BVd
-	4eatCBow==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Content-Type:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0vhlSZAD4V8q3YDVrrwHjFnQzXsKKGDa+NNgrySTiLU=; b=tpsK9wMj27rWlk
+	G/EVf/4jgCxGnn1VEQMvrvllWCeG5jRnocLGTR9SBp34uxQ8a7FcVTI+/aGKPERfyjVpAmOxTPpDv
+	mYoF/l7zSUiUBvDGSSKdG36pQnYyNfJ6ygGBAobDXpl0tc+pDOG39X2yEGxFT74NpLO+IE9nrEN5m
+	kd/ki4Nrtux2eLIarYXwNLOKQ0O780PBuoRxnL3Rx41NN6hV4ELmwRMOl8XvqxEbkqkeWj1jhgf2Y
+	sUgBfDWdF0OOFla75KJJNr3wB9JyWKEpV6yTdtGjIkODKaFhKVCrCNcrLC9xzMoIKN3e/n1i1U2Eb
+	tCFOjOixCBgz42WrxZGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglYb-0000000FTCO-3zEb;
-	Thu, 24 Dec 2026 16:20:47 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xglly-0000000FVAb-2drI;
+	Thu, 24 Dec 2026 16:34:34 +0000
+Received: from mail-qk1-x732.google.com ([2607:f8b0:4864:20::732])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglXb-0000000FSKd-0u7U;
-	Thu, 24 Dec 2026 16:19:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id EEE9A6187A;
-	Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798129181;
-	b=o6YD56LcpN8XtWPpxr/sgIHkfCWpMDxguZAx231AuaQq95DNzTpfPcz2GzFjQTycLWli
-	 pcUxF/GOWLvVoI7OtagcVXyxm+kZ+Nmfb0PZbv5IsgN6F2uzGDOu4dyjR6s30aLmTDwMk
-	 JuMG/y09vHuTmEeR70bPuIjcPuiyKKbN9vre8a7Px3QdiPoOXQ0W5N3ARDEnOmoUPNInT
-	 kXQhM0NLe608OcBDd/KZj4vg0o7IbTx4sYFnm4jEp1J1q9oLF8Hss2zxH/WhiP+Xuucf/
-	 FAxIQvfVrkOKAV8GzwuRkYSwgzvDWr7TfwaEayCqRrblZR1I/uG52nRPTUHefyHtN2g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798129181;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
-	b=H6n+dtAMVDcvpw6Vx8ZWSrK6AuG0ysmfzcOpm5lKJrsO4OVSVE9n4TM588KUuAHU3xSo
-	 I8/jgtBFvZtr2WVW2JuMIX8JBp2Wm2JHzNsXJDfdngH4a+TY00GCYZrwLPGF9nTmFeVnv
-	 kgeFRr5MixxKSRJ+rUKOdXKU0stxQU3fBZ8OCoGGVy4llv5QCWxI4J1ijqFaKdhmM0RO5
-	 09gf3vnauFzQ+kfJPchuelgAa0YTvDDHyTfEX4HAcqPDsZU5wkMcin6BGuxr6o/wPFxuo
-	 Cx6M6pajdGx4Fh7PMPP7FLbt7d6s3n1YLqJAct/hMJ38IN8/ueF0jbhmD19zBVkpbkA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 23D9A1F000DB;
-	Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798129181;
-	bh=cGodelc2QhSoXKaEQeRQbozd9dxbuGAEviYJKNd6y4o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FkzpwPpBH4lbPdf55f6P7q4cBsmCvIQRCHs3JiTsy3r6qSRU/IfUxudi6Y1QaOzXS
-	 gf4gP5IXcQVsi3MR10rZ8HQS7xvWokx9Sf+f08sokVJkie/G2GB3hVeIdxn5bgcpvs
-	 rnMvWJErus6QRQVD2JD6DMa1jZArxSS3EUF26jhf9QMPSDX0tZn2BpHdV3qoHY/RzX
-	 zVdVVQpdolApVZMQBQZ1pha6e+SJ5QMq1p5h31IZ9sy1K0lEbinQmqzPCe+zYn8I9d
-	 URYsslXpSgGjXZ76aF8DpNjw33n4907N4QZemjkeCZuUudl6IIohW2CuvwXKL6Bhqi
-	 6eZpeC/66LiCA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id AB24C57605;
-	Thu, 24 Dec 2026 16:19:40 +0000 (UTC)
-From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 00:19:39 +0800
-Subject: [PATCH v2 2/5] arm64: dts: rockchip: Add lid switch to Cool Pi CM5
- GenBook
+	id 1xgllv-0000000FV9r-3sVx
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 24 Dec 2026 16:34:33 +0000
+Received: by mail-qk1-x732.google.com with SMTP id af79cd13be357-9545d18b1bdso314852185a.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 08:34:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798130070; x=1798734870; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0vhlSZAD4V8q3YDVrrwHjFnQzXsKKGDa+NNgrySTiLU=;
+        b=SYmNe54kY6ByocSjvTFFHolDUfnSWeji7uI7lf3sdLprarAU1v7R5UgHWwqMf+IVpl
+         o6Y2AFTD4pBJ1r8L+aoEoLBd1Z51LIpYDGtoY8+aIOZuwpUZjy+gynjiRmfexuEj/VfX
+         sP/QcFf0rj8h6JovVtWE+BDdjEaaLjwxiKy7mJpj5xvdy4qnZI8d7xNS7uT0Ap7r3JUj
+         h9TUYXkfSs/WmhxUrf/EISsM6Az8NrvPQlc3tnxRxSCrL9g1TfecRiizI8fEkneYdpEY
+         mGuinB3AF4kSD6i8ELKqFx6ihlfxzUcBFazAi45OSC8fZnrxvT6uVDL7NoivxqNlQJ/9
+         EH4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798130070; x=1798734870;
+        h=content-transfer-encoding:mime-version:content-type:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0vhlSZAD4V8q3YDVrrwHjFnQzXsKKGDa+NNgrySTiLU=;
+        b=sizqxPXYQHCe0riBBfOyeOpxfNAaYNQelsIqYFsKauftBpl2cbpRdnr7MySonD7kYF
+         xwZhjJo8LvxTAdVB6zMoD2fF7qkEbrvNs4Ru9xBl7wsn9KeJkpeLN6hed6ksLuUmvOuC
+         5yE8Uo4mTx70iqtca1R2okwVRr1Z5bt9vGLotjL807dndl9/GRdY9vFv1IQP3Tw0hCct
+         Zpiq7R95auVL5RhPu1uJiPb6v0AvSVQvgdfuVoRA25kZ01F36R0WOiCRUZypTsv8jhUZ
+         w8T4l6YZM7weTXz9XmbavLTFFlphi1vhhCWGDbWthAdUITrYXPAzT0fCixTgzGYKsQwC
+         VjiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzulDPkUNRz8pqp+siwQ1172jvZ/gCfI32ihFQf8Cyd8I+KExdx4ohpIxtvCsZUrfq9nhzBcBOuqatl2/ibSGS@lists.infradead.org
+X-Gm-Message-State: AB4q+uHUA5Wpaj52uc18KFZ30i/NNekwjh1ZIdzD814LEpNxrLVeodtp
+	rRLucMyMnWm9pn9OkVaTbgVt2wa16hPAu0Y6X/HAuU5lwlCz9GAg9EPj2ZutGUv1
+X-Gm-Gg: AZFdTZcVs00AL2W7YTE1Z5TsE9Jqh8KmH3AbQD9S9lZqfkND8iyQbfcwrBYJJrm764k
+	tCATwTt8YT4JRN3KBRMrMZI9IUAIG3hh5djRSIjh9L/bGhxV30JP+wMRUfsMNQCsQIXc/sT/d5Z
+	sGbS88hYAb2vXodgSnyTYRpx6AqZsRjRY89F2Udw2Ryf3UBWER01ataRcASTCsd9ZQDrDuDRBCk
+	To6dsNfBVOKP9FMocqOtzFUyXr3ELoKwOk+vG02LHN2U/0yv2sAWM+YBjP3XU7LrvjOWglJIE/z
+	NkOSOxsjSjVlhwEud+TBjD3248uo7FLC5uEILUyOXCugK109F9QgqZdifNWNvXnxkw10Hp9Mp/e
+	icrSHbUK/j0/w4TOCBJMLGmK9F1+agUlwtMybgGuSbY4FN6xXPgW8CmGoOIpzyC/t7Bfe8U9Sse
+	TZoB1qO1X9BMH56C/DBKzCvxo2PPC/KjeKl8JQzXWS7q26GEvLDVERY5rdxFOAyKIK84ImyWg2v
+	7zLLraNOi/4GfquvcrPRZ0OvNIQTo3Ksymvq/jd5yMynMrd1w1a+RW9oJ+QUDJpgJVksp2GxtPZ
+	UBSvFnGSmLz+32LjmxrVcbzTvM2JH48CM2fzwp7/U6VwInsuz8tnIDoURE6ag/EHLfUrGQxnIsu
+	Vf+aMcUUMlTk3ka8OpV98R6A=
+X-Received: by 2002:a05:620a:1a04:b0:95c:5f1f:88c0 with SMTP id af79cd13be357-95c5f1f89c5mr44608785a.80.1798130070479;
+        Thu, 24 Dec 2026 08:34:30 -0800 (PST)
+Received: from AMD.home.local (dhcp-9-244-10-60.gobrightspeed.net. [9.244.10.60])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df9f6b37sm1324694885a.25.2026.12.24.08.34.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 08:34:30 -0800 (PST)
+From: Enzo Adriano <enzo.adriano.code@gmail.com>
+To: wens@kernel.org
+Cc: Linus Walleij <linusw@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Norman Herms <dockseed@proton.me>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	"Alastair D'Silva" <alastair@d-silva.org>,
+	linux-gpio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Date: Thu, 24 Dec 2026 11:34:28 -0500
+Message-ID: <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261221131357.2904549-1-wens@kernel.org>
+References: <20261221131357.2904549-1-wens@kernel.org>
+Content-Type: text/plain; charset="us-ascii"
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-coolpi-genbook-dts-v2-2-ecb1fac4b5aa@vip.qq.com>
-References: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
-In-Reply-To: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
-To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: Andy Yan <andyshrk@163.com>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129179; l=1908;
- i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=EOYyTt3RyqPns7gt3bQT5rGRJ83BxI0uweP+IMt9TVE=;
- b=erG7SdKeKq+uC0GIUAK2tu0POtu8r/rwsJvAcDuGaInG5w8dOjwPQg2QIMGjKVwLmKT3eoXo2
- qphgxTW7muTBvvVYen0bGlli0Fa30lX/pzvU8beC0h1twmJq3Ex2d/4
-X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
- pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
-X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
- auth_id=1990
-X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_083432_004554_96237263 
+X-CRM114-Status: GOOD (  12.63  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,82 +109,51 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: Pnut@vip.qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ruiqi Liu <Pnut@vip.qq.com>
+Hi Chen-Yu,
 
-Describe the Hall-effect lid switch on the Cool Pi CM5 GenBook carrier
-board using gpio-keys.  The sensor is wired to GPIO0_PB0 (active-low)
-with internal pull-up, 20 ms debounce, EV_SW / SW_LID reporting, and
-wakeup-source with wakeup-event-action = <EV_ACT_DEASSERTED> (matching
-rk3399-pinebook-pro.dts and rk3566-pinenote.dtsi so opening the lid
-wakes the laptop while closing it does not).
+On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
+> - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restoring
+>   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD card
+>   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
 
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
----
- .../dts/rockchip/rk3588-coolpi-cm5-genbook.dts     | 24 ++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+Could we check PC on the Cubie A7S before changing all the banks on
+both PIO controllers? Norman reported that with PC left at 0b10 by
+the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
+Both 0b01 and 0b11 worked for him.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-index 37d7b82ad..66e641d99 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5-genbook.dts
-@@ -6,6 +6,8 @@
- 
- /dts-v1/;
- 
-+#include <dt-bindings/input/gpio-keys.h>
-+#include <dt-bindings/input/input.h>
- #include <dt-bindings/leds/common.h>
- #include <dt-bindings/soc/rockchip,vop2.h>
- #include "rk3588-coolpi-cm5.dtsi"
-@@ -36,6 +38,22 @@ charger: dc-charger {
- 		gpios = <&gpio1 RK_PC0 GPIO_ACTIVE_LOW>;
- 	};
- 
-+	gpio-keys {
-+		compatible = "gpio-keys";
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&lid_pin>;
-+
-+		switch-lid {
-+			debounce-interval = <20>;
-+			gpios = <&gpio0 RK_PB0 GPIO_ACTIVE_LOW>;
-+			label = "Lid";
-+			linux,code = <SW_LID>;
-+			linux,input-type = <EV_SW>;
-+			wakeup-event-action = <EV_ACT_DEASSERTED>;
-+			wakeup-source;
-+		};
-+	};
-+
- 	hdmi-con {
- 		compatible = "hdmi-connector";
- 		type = "a";
-@@ -296,6 +314,12 @@ bl_en: bl-en {
- 		};
- 	};
- 
-+	lid {
-+		lid_pin: lid-pin {
-+			rockchip,pins = <0 RK_PB0 RK_FUNC_GPIO &pcfg_pull_up>;
-+		};
-+	};
-+
- 	usb {
- 		usb_pwren: usb-pwren {
- 			rockchip,pins = <1 RK_PD5 RK_FUNC_GPIO &pcfg_pull_up>;
+That's a different failure from the -EILSEQ at 50 MHz on the A7A.
+Norman, could you check whether your A7S still reaches HS400ES with
+this patch, and whether HS200 works if you limit it to that mode?
 
--- 
-Git-157)
+> which states that the GPIO groups default to adaptive mode and that
+> "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
 
+Which revision are you using? In A733 User Manual V1.00, section
+18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
+mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
+for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
+0b01 as auto and 0b10 as 3.3 V.
 
+Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
+(0x02000048) on the A7A for the failing and working cases, and check
+whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+PF and PH working at 3.3 V would be consistent with either fixed
+3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
+sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
+
+I haven't tested this patch. I don't have eMMC on my A7S to check PC.
+
+[1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf-OS3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=@proton.me
+
+Thanks,
+Enzo
 
