@@ -2,94 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A57606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:19:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D72C606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 09:23:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GiCDHz+x;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=igVtzBZg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lmQSolZe;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YEIIc7vy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=DeHzKv81q4jc9BLxvRdZ62yX9qF6lW13Qf0fSUC5xLg=; b=GiCDHz+xocyYCt
-	JHIPj1N6as+4epeynkVfr4qT3PmAl9QAAfZVHgV1QePlE3XNVmoWuIyd7GQq7fhGt3cFYsbMgSc2c
-	jID/aYfnBULobxpBIILI4pJzMqwsmLjNKGja9YeTg5vJm2wn9XlCQxGhzx2upnSjM1gRxl3S4jbJ/
-	pHSKPfOp0Zf1qA+YP0fK9CckxOwnwLrb0SR3YmqDXLs07VwqZjOo4qRMxrs38zYDk0NQJdOafR+Cw
-	zyED5gLvg00x4x/BHuEiCBHp/qXAzncaAsElajnQM5N6M5JdYn05GFKebw2k9jqyuNXmyNFZOYmSg
-	A9bz1lCQvQ+E2vcg8UVA==;
+	List-Owner; bh=1L++hJAkrcFzqM1CtM3nqlXyVWqerFdQl77ZtaMnqgk=; b=lmQSolZeXmixIQ
+	yw+N3EeKfXNq1ov64NSetzfJVHTwZ8H+4e/3jp9ZVs3B8jWtyeByQ6a4p3/MzfLCjsJsTOcdJVAKU
+	q7amzUNmO3AzTne5R9FtJUbNMZYGPirdLQRgPeQIidtadF0Xnb/eDtp7q8h5WM7qAt1NmFI03eWGU
+	GmbduGtAUfyhkqMbQIxcVcKn7872B0ZfJNy/vh/GEGBjSOg0YlAurBSY+Nr+xDbik+QZzj7LUUs/B
+	5VOA4J3IeaP+wY9s6SJR+FreKcles0eIUjnNcIjiNDzmnP1J7faG1eNPGXDqLU5lyYoq7fgcll2Ix
+	6sQFuzs768h+2SNLkG5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgez4-0000000EkOX-3c1H;
-	Thu, 24 Dec 2026 09:19:38 +0000
-Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
+	id 1xgf36-0000000Ekje-1Ano;
+	Thu, 24 Dec 2026 09:23:48 +0000
+Received: from mail-pj1-x102d.google.com ([2607:f8b0:4864:20::102d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgez1-0000000EkO2-3jrX
+	id 1xgf34-0000000EkjE-2Cd8
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 09:19:37 +0000
-Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c59b602888cso414310466b.2
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 01:19:35 -0800 (PST)
+	Thu, 24 Dec 2026 09:23:47 +0000
+Received: by mail-pj1-x102d.google.com with SMTP id 98e67ed59e1d1-3bb73499772so1658135a91.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 01:23:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798103974; x=1798708774; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DeHzKv81q4jc9BLxvRdZ62yX9qF6lW13Qf0fSUC5xLg=;
-        b=igVtzBZgcZ3GMMvTXqMtUmsoB0gP/xewxk1wbEuigRcbrKfNpbPtn1w5xqCqeTkum+
-         rZR5jmqDfBnBCNKx43Co8VehP7poSKZv3I80cjgGgOCTWZgtqHbtaUyG14XKK2/YdVzH
-         Ssf40QfjWVsNEWx7jSwA9KXaJyog4xzAZdnLOjwOelAAoJ/j4A6mEIUfsi8t+xp9g632
-         7LVzrSG8Nrl2gtdCbI9Av20icVvR/6b+abjRLEH9cjvxrmzAttgmLWjmQOiX2kiTN/Rv
-         I5igwHv3AmHTjiJGrVMD+9ZEp5LsBCf1orIPrn3Iuva2/DsVrSTawh1pQ2MK5X2Elf1c
-         qzuA==
+        d=gmail.com; s=20260707; t=1798104225; x=1798709025; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1L++hJAkrcFzqM1CtM3nqlXyVWqerFdQl77ZtaMnqgk=;
+        b=YEIIc7vy4Pk9+kKgSSlKxpKgXSLSgMiauPDIArHhDkQYtEk68HnMnjfTISjnHzcF3k
+         a+GOvCiNTJbzrvSoHIOnHKnE5WBkGFY/1KTJqgomG8p/jkfDCiWXggLJKl7/hOp54KGt
+         pvQx/FWaJ66heDkcx0Vpcczvwdt7eeMjUoaWSs6BOrG+IXkjZv9qPV809CzqPDnMz9vF
+         vozv1krTkHgP4CKEPxlAqds3Cpyva+mEkT3RTo50GsiNUfp2DtBrD/4J+xWU/v8/kuqI
+         nMssxsSQaRjpi5c03PAUyF6ZOBmYMMlhREdAQjYXpMmJbGf6eQUqwyVPJ/oS/GpHIQB/
+         LGZg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798103974; x=1798708774;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DeHzKv81q4jc9BLxvRdZ62yX9qF6lW13Qf0fSUC5xLg=;
-        b=vRlerY1B+IueLbtaKFK2El6vXy+bqrTXuB7ukSGJYlwUSoQFYwIRLcFRR8/VrpcxLp
-         f79I5ZasyxrDisweisXKQFmOLwktRlYK3PZr+nXrgbJ3Mdh0oSpFRVf9CK8sYnT8FS9a
-         T3ZY8znEALd9Iqypslq8HA0JMt2ngy7dBhemmwQJtCpx1YAAIJAxftC8c5yS1sjtIZkY
-         RWF5o3IamgjPsjJ6TB+Ujr6Cnb7lv7p1e11G/Hss7ADxEjUTGcOlEFyYylEKIHEelxCR
-         vZbTptM1r56ODLNhhkZsm1scHEWAwtOD+c0C8Cj1mWxxfZ0KvY8CWDqWmwF/AHgi5hbX
-         PB/w==
-X-Forwarded-Encrypted: i=1; AL+hErGCCMygPA+mqwPNhuEynrmskxa7wBd+SMaoSTqWzecpPOZkp8xXj3SNcr4I9ek2BJglpiwWEIzq+ulbnVyLCED/@lists.infradead.org
-X-Gm-Message-State: AB4q+uFpRhPXq3WomwwBi0Jk/quT0am4ILiTdOm3ZEfUYpyt2MfjraFZ
-	ADRt4cckqwJkI9AtMOWEd9CN9hNq35iDFWS3GRSP7NjG0dn8cIOL93IR
-X-Gm-Gg: AZFdTZd5I1eF+ghuZQVTWsBHCqB+AK0xZSKiKvMO/A0dMTh5bG4n50sYyxZNQv9nowb
-	+nWmzJjt6/itFUXgjOfMuSUdk3ijbztieS2VDxfJYfbOetT9d5Oi/qolxYLVNb13nFpIIEDXoCn
-	Uy53JKvdzzcsjlnciXyEIH+vBt99Hb+kgAv4gc1iZbhG71l3F7KmyesMASIjMoCif78xxDJWNQb
-	5+wlyEPqw2iW77ZzCEVAsIjpJnEEpuxrjTrq45cHtUU3CAYNMtlbvuS3xQGW5UDQI7iZKmgJEwv
-	/7YTAwtQ+RJrUweHCJv+HHVNfsOJevhIyuRpgU0zm/iOVgITmJ39GFeyo06WvCds2ggtjUi/ERj
-	Mji6KE8ubp2vgjSZyeX/65yuQvbGakWNlOAkts9iXIT9CBfOSrW+2o+ARbKEGWn0CbnBe2gq4+e
-	P4PCjuv/j4VoM4uoFZnr8NeQZukXEYL/XiWr6mVb0WT2qBTfy1TwR7mOWxqGyUaxR+Qt6Zy8apv
-	vbT272C8CIpb6+Ra5gXsn4wlNmyW5DBc31IjN8lT/mak45hs0KELVct3xx0bXTsowfsXCOfpvz1
-	atTrGBI2cuyW+ToA6XVfw15eSXk4WTYKJo1d+/m0DANmw3tklvGoj/ReF/tO7g==
-X-Received: by 2002:a17:907:1991:b0:c56:7a27:5989 with SMTP id a640c23a62f3a-c59ea80cd6cmr554417066b.18.1798103973292;
-        Thu, 24 Dec 2026 01:19:33 -0800 (PST)
-Received: from dev.Default ([2a0c:5a86:4d07:5000:3c0f:a5ff:fe86:2946])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a6374f0sm417230566b.59.2026.12.24.01.19.30
+        d=1e100.net; s=20260707; t=1798104225; x=1798709025;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1L++hJAkrcFzqM1CtM3nqlXyVWqerFdQl77ZtaMnqgk=;
+        b=ljwXtk9yH73bRFqrMApBuHdj9o/zSxCVlnsXIT54aUq4wI1MEi0McUakZvVomgeQR9
+         jtzkiWfscTcstCyTtiPK7TgqJ86RjtkAyULEnow5LmC0qbCO310TPr5qSUMiIzEa1DDs
+         aAsj0ilvWyYyhd8Q+HaUYPwuxJODvhAg8yVnAAhy9Gr51Vx2n1Jq4l2quX8/g+hN2vWA
+         ODtV/1l6vUUrl4Yyn+XZFsgC49Fqivk3r/uQlZqa3J2F6GHsmBbwEZW0swic7Bvuf0Le
+         H0arinDVlbAz5twPaQiqEM798mTJ9OrfZ7J36yEdf8b2dhX45+6umkmtWaYCU8v/2SpZ
+         OWJg==
+X-Gm-Message-State: AB4q+uHgQtyJwofK+mrnctfXpo6jVVLfg8R/UWkyi5/lOcN5frHPfUeK
+	y2bMcJ4mKurcjmZ53YQNOEvtffbW97/cWG1dARFwEywMdqrRxCz0vfRr
+X-Gm-Gg: AZFdTZdPmDBmPW7O0Q6udHwdLZV2WOupcaKEFlgXynmHr1lW1nNNaWlVxiiPGqh4apR
+	drU1Y6j5VOPwgYLG/gG6EbRJl/yqKG2s7U9U7aH8LiYLTkaPqkbqMx41HKiRBXi0rHJOEFR/juQ
+	l100FMLijdIxBjvH4Bdz+IEUAcvaN7jGqlSJrESw5oLA3v19lfN+3sErWL8cbjgmbgRr7iSdCsC
+	iWQnj+JljmonRlC64JTKVlvVVMN+e8Ytrru+aSUrcYFDiRqJ5LVuka6YhJqA6CdskyMtP5Ii4+8
+	rnnPw+ozGsg5VL5c7yPhEoMSD/hl+9VYn683bHida4lAc46beSX46ORQR1xuw7sdPGErrU7KtcD
+	mShMzN9vyM6Ia4FsMpFkqA9mcsFCJtT9vA6WQJ9MA+cS4gevJNXAJXPQ00MySYwxCMZ7c+tyTel
+	P1+xqI89QLHyOLgywTbRUTowBmBNZby3p8/VG5pk8VAkpKU2AuJIHM+BJIWUNRbccAoVpKEMEXT
+	AVLzAt07M8MWd6IK13f7C/VN4tN6MpK39jhkBu80/oSgWSi++g+4gTHBIJFwI6lHV/uKcU0iZB3
+	d4htCfWWdSQGww7o0ePQp/OTJb7HM14lOaL9MjmkP6dqXv87kP5vCc0BScDkgaaakQ+cGN0SePK
+	j
+X-Received: by 2002:a17:90a:da8f:b0:3bb:7744:67d2 with SMTP id 98e67ed59e1d1-3bbbb7e0de7mr7190103a91.54.1798104225410;
+        Thu, 24 Dec 2026 01:23:45 -0800 (PST)
+Received: from server225.. ([39.170.101.209])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f246097ed7sm12701815b3a.7.2026.12.24.01.23.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 01:19:32 -0800 (PST)
-From: Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>
-To: =?UTF-8?q?Stefan=20D=C3=B6singer?= <stefandoesinger@gmail.com>
-Cc: Navid Ghahremani <ghahramani.navid@gmail.com>,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: zx279128s pinmux questions
-Date: Thu, 24 Dec 2026 10:19:30 +0100
-Message-Id: <20261224091930.141300-1-isasmendi.agus@gmail.com>
-X-Mailer: git-send-email 2.30.2
-In-Reply-To: <1788cYgeQXGFPznZDYNvNQ@gmail.com>
-References: <fWpK6nqqTOKOq96a3X8SYQ@gmail.com> <t3-pikmoRouYvbxuO07nTw@gmail.com> <20261222151252.981074-1-isasmendi.agus@gmail.com> <1788cYgeQXGFPznZDYNvNQ@gmail.com>
+        Thu, 24 Dec 2026 01:23:45 -0800 (PST)
+From: Ping Li <leeonion.muyu@gmail.com>
+To: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ping Li <leeonion.muyu@gmail.com>
+Subject: [PATCH v3 0/1] arm64: errata: Add Cortex-A720AE 4679312 workaround
+Date: Thu, 24 Dec 2026 17:23:39 +0800
+Message-Id: <cover.1798094270.git.leeonion.muyu@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261223021822.934843-1-leeonion.muyu@gmail.com>
+References: <20261223021822.934843-1-leeonion.muyu@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_011935_978934_19492074 
-X-CRM114-Status: GOOD (  17.95  )
+X-CRM114-CacheID: sfid-20261224_012346_563831_6479E7C0 
+X-CRM114-Status: UNSURE (   9.42  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -101,49 +104,54 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stefan,
+Hi,
 
-On Tue, Dec 22, 2026 at 21:30, Stefan Dösinger wrote:
-> I think in my submission I'll move the pinconf code (but not pinmux code) into
-> the zx297520v3 specific file.
+v1 is available at:
+https://lore.kernel.org/linux-arm-kernel/20261223021822.934843-1-leeonion.muyu@gmail.com/
 
-That works for us.
+v2 is available at:
+https://lore.kernel.org/linux-arm-kernel/cover.1798027350.git.leeonion.muyu@gmail.com/
 
-> Though I recommend poking the CRM registers to see if you spot clocks or
-> resets here. On zx297520v3, the pinctrl does not get reset on reboots.
+Changes in v3:
+- Skip the local capability lookup when the shared RES0 mask already
+  contains the erratum's reserved bits.
+- Clear the event and inverted event filter enables when their final
+  masked filter registers are empty, avoiding CONSTRAINED UNPREDICTABLE
+  behavior.
+- Reuse the event-init temporary for the shared-mask snapshot and simplify
+  redundant probe and inverted-filter handling.
 
-I tried both on my H3600.
+For v2, I tested the SPE filtering path on an affected
+Cortex-A720AE r0p1 CPU0:
+- All six positive and inverted reserved-bit filters were rejected with
+  -EOPNOTSUPP.
+- No-filter and event_filter=0x2 captures contained SPE AUX data and
+  decoded into instruction samples.
+- Active same-CPU observations confirmed the expected filter registers
+  and local CPU erratum capability.
 
-The configuration does not survive a reboot here.  I changed the pull and
-the input enable of GPIO6, a free pin, and rebooted with syscon-reboot.
-In U-Boot both were back at the values they have after a power cycle.  I
-don't know if the reset clears them or the first boot stage writes them.
-I did not try a watchdog reset.
+Thanks,
+Ping
 
-There is a clock: bit 0 of the top CRM register 0x14, which Navid's
-driver has as ZX279128S_TOP_SYS_CTRL_PCLK.  With it off, accessing the
-pinctrl registers hangs the board.  If nothing touches them the board
-keeps running, and the configuration is still there when the clock is
-back on.  It is marked critical now, so nothing turns it off.  I'll use
-it as pclk in our pinctrl node.  I did not find a wclk.
+Ping Li (1):
+  arm64: errata: Add Cortex-A720AE 4679312 workaround
 
-I found no reset that a driver could use.  From U-Boot I flipped the bits
-of the top CRM registers 0x04, 0x08, 0x14, 0x48 and 0x4c in both
-directions, as far as they are writable, and the GPIO6 settings did not
-change.  The exceptions are bits 1 and 7 of 0x08: clearing either one
-hangs the board, even if it is set again right away, so I could not read
-the pins after that.  Clearing bit 6 or 12 hangs it too, but only after I
-had read the pins.
+ Documentation/arch/arm64/silicon-errata.rst |  2 +
+ arch/arm64/Kconfig                          | 16 +++++++
+ arch/arm64/kernel/cpu_errata.c              |  9 ++++
+ arch/arm64/tools/cpucaps                    |  1 +
+ drivers/perf/arm_spe_pmu.c                  | 46 +++++++++++++++++----
+ 5 files changed, 66 insertions(+), 8 deletions(-)
 
-So for the zx279128s the reset should stay optional in the driver.
+-- 
+2.34.1
 
-Agustin
 
