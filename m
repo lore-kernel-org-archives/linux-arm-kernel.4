@@ -2,92 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1847B606A321
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 10:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED4E5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 10:42:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2nyuHHdK;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=jNaUqakU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dlob7kF4;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YDwgTgyp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Date:References:In-Reply-To:Subject:Cc:To:From:Reply-To:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uL73P5K2Y4Fa6DiklIwMM7onPQ2BPIWI27gJVJIZ9/I=; b=2nyuHHdKJTAGJpr7s9C6nCLfK0
-	9YD+rSlxCSzU8lgEBsgnnLhFK0zkGgUzIOAmWNg6TPpyYzpYYKs8BDQxWJlXbXoZzTbF5iqQqn45a
-	5A1LKkPWnUgiUvAm3A6FqnLGfNbH5mbRkK7wYASOHsupJoirPK2JyAiIUIgGW8HGH9x5DUe/SYwn2
-	ENZF96DDmfId08pzkgBizYX4n4hrxcXEXf55v02N+FLJ+HSwSzNgKD6LELY3bzM96s9R5DZ1pRcWv
-	oMdCVfvZkMNUFrVrBPI9Y/Hi2uaOOteJDVbA5hATGy24lXdoFLZ48+yNBz5ezMouKeysGDyhfNxUD
-	oMRxUpHA==;
+	bh=pzJB5wVoyW+8nXGm0BsF166hs9HkN9BStgbTJKum7w8=; b=Dlob7kF4IwnRpJtBmp5xFYsKoc
+	Gdi4X/O5vNgiW6dM+4lVbI1/lIpWYQzmxbykyLpGdnhUC6y9lSYBYUuXjOEI1B9Puv+TBGhDvbtc4
+	zGUXK8MwpeS3rSsNdk8Die0hTX1gK9M0h7KLRrI6ZgYSsFIXL5IKt1kBYyebpegIq03IWP2VooLc4
+	KSv4jA7ZJJAfvaKz9Aw94PQST3qKxHN57Jw42Fpm65/EqdL1kzcKmAuDqxswdIIPDsrnG6rqiUSPY
+	LzPowlycSYY7yD6IsaXUrZY2XoUtxb0fDLWo0BBJCzEmBsb1NUNYpUC4Xsl50IQ5b0wbh7ozKKoTX
+	E/4nz0pA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfzs-0000000Est2-3zOM;
-	Thu, 24 Dec 2026 10:24:32 +0000
-Received: from smtpout-03.galae.net ([185.246.85.4])
+	id 1xggHR-0000000Ev94-15wh;
+	Thu, 24 Dec 2026 10:42:41 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgfzq-0000000Esrb-0Bau;
-	Thu, 24 Dec 2026 10:24:31 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 450E94E41A3A;
-	Thu, 24 Dec 2026 10:24:26 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C8B8604ED;
-	Thu, 24 Dec 2026 10:24:26 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 23807103C0F75;
-	Thu, 24 Dec 2026 11:24:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798107863; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=uL73P5K2Y4Fa6DiklIwMM7onPQ2BPIWI27gJVJIZ9/I=;
-	b=jNaUqakUhovHgyI/szOzNrFSDdWKrBMQI0pG8IR7+BbYLaZSlQyCSN82OYAZXHWFJkuJJ8
-	5Qt7GNpHbTertmKeoviH3smz9MceVkz9r+ipEzcO0dRv3zfKqRYbj3h7uVBG4HqYztxcTM
-	YB/a8CMlTlijcOH8w38HmVQ8rucWmPr+9NWC0OFd2jI2NiCsjE8JBK1yIT3J3BMkHU7QRu
-	sPr3fVxEGUPFnZOGUsLYSKGp4dVWVO9/fbdj2r/P9UEjy6Er6xOSCvV6Hpq7OjO5XGgKjO
-	mWw4xUQkdpl97cTF3P3Wx3gZ9N7RJSSuQp1lTn+z/UMwmNVVM9NEzFQCfsRCMw==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: <Takahiro.Kuwano@infineon.com>
-Cc: <mwalle@kernel.org>,  <broonie@kernel.org>,  <liang.yang@amlogic.com>,
-  <feng.chen@amlogic.com>,  <xianwei.zhao@amlogic.com>,  <han.xu@nxp.com>,
-  <conor.dooley@microchip.com>,  <valentina.fernandezalanis@microchip.com>,
-  <daire.mcnamara@microchip.com>,  <haibo.chen@nxp.com>,
-  <jyanchou@realtek.com>,  <eleanor.lin@realtek.com>,
-  <mcoquelin.stm32@gmail.com>,  <alexandre.torgue@foss.st.com>,
-  <pratyush@kernel.org>,  <richard@nod.at>,  <vigneshr@ti.com>,
-  <tudor.ambarus@linaro.org>,  <rostedt@goodmis.org>,
-  <mhiramat@kernel.org>,  <mathieu.desnoyers@efficios.com>,
-  <nicolas.ferre@microchip.com>,  <alexandre.belloni@bootlin.com>,
-  <claudiu.beznea@tuxon.dev>,  <matthias.bgg@gmail.com>,
-  <angelogioacchino.delregno@collabora.com>,  <yogeshgaur.83@gmail.com>,
-  <chris.packham@alliedtelesis.co.nz>,  <j.neuschaefer@gmx.net>,
-  <michal.simek@amd.com>,  <thomas.petazzoni@bootlin.com>,
-  <alvinzhou@mxic.com.tw>,  <chengminglin@mxic.com.tw>,
-  <linux-spi@vger.kernel.org>,  <linux-kernel@vger.kernel.org>,
-  <linux-amlogic@lists.infradead.org>,  <imx@lists.linux.dev>,
-  <linux-riscv@lists.infradead.org>,
-  <linux-stm32@st-md-mailman.stormreply.com>,
-  <linux-arm-kernel@lists.infradead.org>,  <linux-mtd@lists.infradead.org>,
-  <linux-trace-kernel@vger.kernel.org>,
-  <linux-mediatek@lists.infradead.org>,  <openbmc@lists.ozlabs.org>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-In-Reply-To: <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
-	(Takahiro Kuwano's message of "Thu, 24 Dec 2026 09:17:37 +0000")
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
-	<DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com>
-	<DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com>
-	<DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-	<MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 11:24:03 +0100
-Message-ID: <874ic3564c.fsf@bootlin.com>
+	id 1xggHQ-0000000Ev8v-2tGi
+	for linux-arm-kernel@lists.infradead.org;
+	Thu, 24 Dec 2026 10:42:40 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1D61141420;
+	Thu, 24 Dec 2026 10:42:40 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 394CE1F000D9;
+	Thu, 24 Dec 2026 10:42:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798108960;
+	bh=pzJB5wVoyW+8nXGm0BsF166hs9HkN9BStgbTJKum7w8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YDwgTgypXxAxl45RVORDDkU+n1Tm2GJKx/T7Bk02S0M/0ou0Judq0hymHtgAH6v5R
+	 6xKJHLlzOkEU8xXHf9LhMwUZQLTEDyouxeaDzC60yHKtFLFvHvIvRKQ6FgsT9w1UNX
+	 gFG70DAQTb5eMz+1eIlrezgafO9hr7N8on/jV5tFImX8dXc+WHoaOCjMs3ROseDCKm
+	 3fQdUqexnK1l4Lriu+MY/S2WWQr7CYkVo3g/0OSGtCKb5p9szD4PGFMm3gkGwyczyZ
+	 cNG5DhZwa4HzDaU/9eepdePZQIhKw6bV/KuUShoWzH4DsPlwP3g4Opwnbr76r/Nb1g
+	 w5QwZ+B3jNxBA==
+Date: Thu, 24 Dec 2026 11:42:36 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: "William A. Kennington III" <william@wkennington.com>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	Jacky Chou <jacky_chou@aspeedtech.com>, linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: clock: ast2600: Fix PCIe reset definitions
+Message-ID: <20261224-memorable-numbat-of-drama-f90683@quoll>
+References: <20261222205600.1-1-william@wkennington.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_022430_241937_8829B26F 
-X-CRM114-Status: GOOD (  11.43  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261222205600.1-1-william@wkennington.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,35 +73,83 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Wed, Dec 23, 2026 at 05:02:12AM +0000, William A. Kennington III wrote:
+> According to the AST2600 datasheet (SCU040 Reset Control Set Register #1),
+> the PCIe reset output and output-enable bit assignments are:
+>   - bit 21: PCIe device PERST# output enable (active-high OE)
+>   - bit 20: PCIe device PERST# output control
+>   - bit 19: PCIe RC SSPRST# output enable (active-high OE)
+>   - bit 18: PCIe RC SSPRST# output control
+> 
+> Commit d3d04f6c330a ("clk: Add support for AST2600 SoC") swapped the
+> output-control (*_O) and output-enable (*_OEN) bit numbers and named the
+> active-high output-enable bits *_OEN.
+> drivers/pinctrl/aspeed/pinctrl-aspeed-g6.c already programs SCU040 bit 19
+> as the PCIERC1 output-enable bit, while
+> Documentation/devicetree/bindings/pci/aspeed,ast2600-pcie.yaml uses
+> ASPEED_RESET_PCIE_RC_O for PERST# reset control. With the swapped values,
+> any DTS referencing ASPEED_RESET_PCIE_RC_O (19) toggles the pinmux
+> output-enable bit instead of the reset output bit (18), breaking PCIe RC
+> reset on hardware.
+> 
+> Fix the bit numbers for ASPEED_RESET_PCIE_DEV_O (20) and
 
->> >>>>> That being said, there is another angle to this: mode bits. At the
->> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
->> >>>>> assuming they are only used for xip, which we don't support or ever
->> >>>>> intent to support. *But* the jedec standard says the controller
->> >>>>> shall tristate their output during dummy cycles, so they are not
->> >>>>> just wait states but also a turnaround time for bidirectional signal
->> >>>>> lines (so you don't have two drivers on one signal line). So if a
->> >>>>> controller will tristate it's output the (conflated) mode bits might
->> >>>>> sample as random values. Thus I think we must not conflate the mode
->> >>>>> cycles and the dummy cycles. During mode cycles the controller has
->> >>>>> to drive a known value on the bus; that is also what the standard
->
-> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
-> bits match with the pattern, the device enters continuous mode [1].
+These are not bit numbers but ABI. You need to fix your drivers.
 
-Aouch.
+> ASPEED_RESET_PCIE_RC_O (18), and replace the misnamed *_OEN macros with
+> active-high ASPEED_RESET_PCIE_DEV_OE (21) and ASPEED_RESET_PCIE_RC_OE
+> (19).
+> 
+> ABI impact rationale:
+> - Pre-compiled binary DTBs are unaffected because
+>   drivers/clk/aspeed/clk-ast2600.c maps numeric reset IDs directly 1:1
+>   to SCU040 bits without referencing these macros.
+> - No in-tree DTS or C driver currently references these four macros.
+> - External or out-of-tree DTS files rebuilding against this header that
+>   referenced *_O for PERST# previously compiled the wrong hardware bit
+>   (OE instead of reset output) and are fixed by the corrected numbering.
+> - The *_OEN names are intentionally removed rather than retained as
+>   aliases for bits 21/19: aliasing *_OEN to flipped numeric values would
+>   silently break any out-of-tree DTS that worked around the swapped 2019
+>   header via *_OEN (20/18), whereas removal forces a loud compile-time
+>   error so affected consumers are audited.
+> 
+> Tested on real Aspeed AST2600 hardware with PCIe root complex enabled:
+> verified live DT reset cells (18/20), PCIe RC link up, and downstream
+> NIC traffic passing with 0 errors.
+> 
+> Fixes: d3d04f6c330a ("clk: Add support for AST2600 SoC")
+> Signed-off-by: William A. Kennington III <william@wkennington.com>
+> ---
+>  include/dt-bindings/clock/ast2600-clock.h | 8 ++++----
+>  1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/include/dt-bindings/clock/ast2600-clock.h b/include/dt-bindings/clock/ast2600-clock.h
+> index f60fff261130e..262b98a5a869e 100644
+> --- a/include/dt-bindings/clock/ast2600-clock.h
+> +++ b/include/dt-bindings/clock/ast2600-clock.h
+> @@ -118,10 +118,10 @@
+>  #define ASPEED_RESET_DEV_MCTP		24
+>  #define ASPEED_RESET_RC_MCTP		23
+>  #define ASPEED_RESET_JTAG_MASTER	22
+> -#define ASPEED_RESET_PCIE_DEV_O		21
+> -#define ASPEED_RESET_PCIE_DEV_OEN	20
+> -#define ASPEED_RESET_PCIE_RC_O		19
+> -#define ASPEED_RESET_PCIE_RC_OEN	18
+> +#define ASPEED_RESET_PCIE_DEV_OE	21
 
-This would require a lot more than just identifying the mode bits. It
-requires a buffer attached to the dummy operation or, as hinted on the
-wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
+And where do you update any users of this? If there are no users, that's
+not even a binding.
 
-I will have a look this afternoon, I saw the Cadence xspi also seems to
-support mode bits. We will see if I can do something useful with it.
+Best regards,
+Krzysztof
+
 
