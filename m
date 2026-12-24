@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59716606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 12:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C80B606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 12:42:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WGX32fpq;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SSMy0G8c
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X4G02+jT;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=t1zwOOuz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ih97kxpo3FOVKhIlTlHbCjTSPSfYIVug4lu5Oqt1Z6A=; b=WGX32fpqalIp/aZEIRzoOCWMef
-	ih7weTG7pE/RYs+BC3i4hLBl8mcbMHBwjrw1bTk74cyI8L4EWkxKVbZMUbPaZ34m66fTv4hahNBsv
-	OO3uA5SO8Eoe2j9c/1EIDmreOw+P5BwmftQ2sCJ6R/G3PRZDW5TOpYP06C9scpNrpeSMEJZ2K8o2C
-	So5nADqEs78L1v97toQHncvh6QQq7ojQjUmUt8neuo7gEMnCUgI6rx73rKXghA8REJDBD0bSooOzR
-	S0l+w621ShFPy0L0NhWrK41tSWXRk7cS98DwrgKupqpaJt1oMaZ1jzb66bZDsOD16mG92Yzd+XT87
-	1zyRXccQ==;
+	bh=TNALMV6ZfRg8B66zHV8dXvZtFD0NGAt4EajN+7IJORk=; b=X4G02+jTk+0E7x8SljRLVao75D
+	earLalwwEjFiBmZMba2sKTtcOc0U8q+D2lO6WrbPgUGci0JwwlM/mIoE8keJAoIzf44ZE07QTtb1Q
+	Fxoht3cLoc/hjo6rb0P8u9svQ8535uZh3A6EBbSY9T0fAFUhK76mFdS5fi4GP3xusVC10fRr0Z5Ix
+	vpE34ypQW999Bl2T2DU2JlzFuWjgZ/yq+Xby/E5/bnDMwR9oiDpK92YXOJt6doPhdlFKRDS4iQdxz
+	3YjoY+82tow9noYr52vAFstY4DecBbvudrQOuT+W5j7HymVeNcwq5V1T9yeqdHWKUjpylLodLM2GX
+	yzWTK9CQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgi8u-0000000F5m0-1nhS;
-	Thu, 24 Dec 2026 12:42:00 +0000
-Received: from canpmsgout08.his.huawei.com ([113.46.200.223])
+	id 1xgi92-0000000F5of-2JhY;
+	Thu, 24 Dec 2026 12:42:08 +0000
+Received: from canpmsgout07.his.huawei.com ([113.46.200.222])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgi8q-0000000F5k1-0RO5
+	id 1xgi8q-0000000F5jx-0wNs
 	for linux-arm-kernel@lists.infradead.org;
 	Thu, 24 Dec 2026 12:41:59 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=ih97kxpo3FOVKhIlTlHbCjTSPSfYIVug4lu5Oqt1Z6A=;
-	b=SSMy0G8coq2sQVC5KZKg5EbyvsZXrt+Qmh/Yb1ybD5IJoeSgvmT6cahKYltsTsykgXDMfWsjZ
-	Tv8xoZOUPYEE1WWEGTrTvq084fs1bEPjFeXVqmmh5s+DixC230sPqrp44rR+Z8kcKHZ2iqnHPr0
-	+VHLEui0VEtka6/aBM6aNzc=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout08.his.huawei.com (SkyGuard) with ESMTPS id 4jw7js1WnJzmV7q;
-	Thu, 24 Dec 2026 20:40:01 +0800 (CST)
+	bh=TNALMV6ZfRg8B66zHV8dXvZtFD0NGAt4EajN+7IJORk=;
+	b=t1zwOOuz5jsgd/hR+XaMA77EQwf9X/wT/0vsqGKTroKUNP0eeFnEJWgXl3lYCmtME1uDoDUot
+	eKPlOt2t3sHw9cqTSJ/+sVqG9tqV92Q/3hdHPZhuyZgRVBxmRAkO+Y0w7rmnBPhdFJlVG2PQlls
+	t2NeEE2Yys3C8EPYdhbzfgQ=
+Received: from mail.maildlp.com (unknown [172.19.163.163])
+	by canpmsgout07.his.huawei.com (SkyGuard) with ESMTPS id 4jw7jt2ZSwzLlTS;
+	Thu, 24 Dec 2026 20:40:02 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id 7FF0D40561;
-	Thu, 24 Dec 2026 20:41:45 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 3E42C40563;
+	Thu, 24 Dec 2026 20:41:46 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:41:44 +0800
+ 2026 20:41:45 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
@@ -57,9 +57,9 @@ To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-doc@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [RFC PATCH 1/4] fs/resctrl: Reject an empty event_filter configuration
-Date: Thu, 24 Dec 2026 20:41:59 +0800
-Message-ID: <20261224124202.2712922-2-ruanjinjie@huawei.com>
+Subject: [RFC PATCH 2/4] arm_mpam: Save and restore the MBWU read/write filter
+Date: Thu, 24 Dec 2026 20:42:00 +0800
+Message-ID: <20261224124202.2712922-3-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261224124202.2712922-1-ruanjinjie@huawei.com>
 References: <20261224124202.2712922-1-ruanjinjie@huawei.com>
@@ -70,8 +70,9 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_044156_998559_29FF2714 
-X-CRM114-Status: GOOD (  10.25  )
+X-CRM114-CacheID: sfid-20261224_044156_999022_7448365F 
+X-CRM114-Status: UNSURE (   8.43  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,38 +92,33 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The event_filter file in mbm_event mode accepts a comma-separated list of
-memory transactions. An empty input contains no transaction.
+MSMON_CFG_MBWU_FLT.RWBW selects whether a monitor counts all traffic, only
+reads, or only writes. mpam_save_mbwu_state() records the filter fields of
+each enabled monitor, but omits RWBW, so mpam_restore_mbwu_state()
+reprograms every monitor with RWBW set to 0 (count both) after a power
+management reset.
 
-resctrl_parse_mem_transactions() returns success with evt_cfg 0 when no
-transaction is parsed. On x86 this programs bw_type 0, which selects no
-transaction type. On MPAM the selected filter maps to RWBW 0b00, which
-counts both directions while event_filter reads back empty.
+Save RWBW in mon_cfg.opts when the MSC supports the filter.
 
-Return -EINVAL when no memory transaction is parsed. A counter that
-should stop counting is unassigned through mbm_L3_assignments.
-
-Fixes: f9ae5913d47c ("fs/resctrl: Provide interface to update the event configurations")
+Fixes: 41e8a14950e1 ("arm_mpam: Track bandwidth counter state for power management")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- fs/resctrl/monitor.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/resctrl/mpam_devices.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index b9336464cc53..2b5615bf488a 100644
---- a/fs/resctrl/monitor.c
-+++ b/fs/resctrl/monitor.c
-@@ -1395,6 +1395,10 @@ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
+diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+index 02ae535be692..6b63424152fb 100644
+--- a/drivers/resctrl/mpam_devices.c
++++ b/drivers/resctrl/mpam_devices.c
+@@ -2069,6 +2069,8 @@ static int mpam_save_mbwu_state(void *arg)
+ 		cfg->pmg = FIELD_GET(MSMON_CFG_x_FLT_PMG, cur_flt);
+ 		cfg->match_pmg = FIELD_GET(MSMON_CFG_x_CTL_MATCH_PMG, cur_ctl);
+ 		cfg->partid = FIELD_GET(MSMON_CFG_x_FLT_PARTID, cur_flt);
++		if (mpam_has_feature(mpam_feat_msmon_mbwu_rwbw, &ris->props))
++			cfg->opts = FIELD_GET(MSMON_CFG_MBWU_FLT_RWBW, cur_flt);
+ 		mbwu_state->enabled = FIELD_GET(MSMON_CFG_x_CTL_EN, cur_ctl);
  
- next_config:
- 	if (!tok || tok[0] == '\0') {
-+		if (!temp_val) {
-+			rdt_last_cmd_puts("No memory transaction configured\n");
-+			return -EINVAL;
-+		}
- 		*val = temp_val;
- 		return 0;
- 	}
+ 		if (!mbwu_state->enabled)
 -- 
 2.34.1
 
