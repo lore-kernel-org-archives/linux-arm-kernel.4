@@ -2,91 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 371E4606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 11:21:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD52606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 11:23:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jL3Hw5Ib;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e808F8r8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q+5ViXK9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=; b=jL3Hw5IbG3sxgLplosWSc7uPp6
-	+qbKLg2Nc0RGzHSvrE5M4EWHiy4TK7vnWWc++ky4JnaeoSUbch2p7raK+1J5EGuDG1oJiqCuSGItS
-	bMvSxc/zEIGYQc1imluuUkcuO0tITNaTVVFBSBH3Vju1lYcIv0Bron8NlQx2zmZ64UXbIDP2ssj/6
-	nXve40UfX6c21XXktL401f6PY5lnyuOjOBC8ZOhVCu+FkiEdDDdhqNPfDEO1l/9u7piV94VlUleCO
-	SM8cNv6jliO2nET8+PdP8hjTIGp5O8Nt346Qi6Jn74rW/sBu4Cg5A4P57s+Hl9SkjoTcbiuA5zKXm
-	GqoP3nbg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Sc1h4z7AivLc/eFjm5xKjrXqB7MzGxkU4NO3nqP6h/U=; b=Q+5ViXK9sbtGWj
+	0RZNA5JV6L61X0/s3DeJAUwuUxuxi6glXsk0PcJqTQGC9V25gAeMQ7NJSRtRXNAEtzhOigqQ2wuEs
+	EnOPY0Z5SOTsQIKHYyi6BPGgts7Szmfm237YS0IPzZixp9SEK4dchzcj/2mZ1maIwW5XWzobt4cpg
+	bZt+NvTfB0XhZMWu3sdcDKELCquib1SsPe9MwUa7VZ+yGm4qeHDfDVNug+DVPryTo1Ygazs8G6cZF
+	Xd7JeTEpgkbcu0n+dOyjhjm7L0p3ZdoPCFfR8wGOwQtf64VyhiUKXMy8EFLXBWdk6/ugbZxvdt+RO
+	2BSaCimqC1T+MBU+PjIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggsq-0000000ExuA-3FcV;
-	Thu, 24 Dec 2026 11:21:20 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xggsf-0000000Exq8-2XWw
+	id 1xgguV-0000000EyCp-0PH5;
+	Thu, 24 Dec 2026 11:23:03 +0000
+Received: from zg8tmtu5ljg5lje1ms4xmtka.icoremail.net ([159.89.151.119])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xgguO-0000000EyBZ-2qk3
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 11:21:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BE5BA60D5D;
-	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A1F1F000D9;
-	Thu, 24 Dec 2026 11:21:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798111268;
-	bh=1bPvX21jAu4nZ9/JmIUNEcQkrHCSCAjSiwo8RqHWzdk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=e808F8r8J41fxHxYmD41VL8rl5YQmsPjQ25uVuoDdrTYDkgL5gZohfFmcvqGlFtkw
-	 3gX6PjeCVjbaG1G22cJtiJ8NS1UtXxdo5YZ1+MctwNzTOzEzTOppEfYd+jSbiK7bX4
-	 PiwECjQDyrz1mrx9zO4rXSH/JWBQf58J5HWfBkdSKGpYjC4Ws9WYSwqeV6iDAwOp1R
-	 o8BMB2wWgPi22o2nPZOAqZQa6sjmuqFfJmFNwEHJ6Cp2w2P6ccyt3UFk88MLVZ2v06
-	 ambGt9YqhOp1TeL43ylOTEO5yHNPaJh8HhacV5BJ8/pkDvnBCsFGDQssfz4gdC71gx
-	 5eD87JcSw7tQA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xggsc-0000000FAco-0ZyX;
-	Thu, 24 Dec 2026 11:21:06 +0000
-Date: Thu, 24 Dec 2026 11:21:05 +0000
-Message-ID: <86tsk23owu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
+	Thu, 24 Dec 2026 11:23:01 +0000
+Received: from prodtpl.icoremail.net (unknown [10.12.1.20])
+	by hzbj-icmmx-7 (Coremail) with UTF8SMTP id AQAAfwDHLCiEAC1rTq91AA--.45299S2;
+	Thu, 24 Dec 2026 19:22:44 +0800 (CST)
+Received: from WIN-B62RPRBL2BM.localdomain (unknown [218.76.62.144])
+	by mail (Coremail) with SMTP id AQAAf8DwFXWBAC1rObINAQ--.65283S3;
+	Thu, 24 Dec 2026 19:22:41 +0800 (CST)
+From: Zhu Ling <zhuling2709@phytium.com.cn>
+To: maz@kernel.org
+Cc: Zhu Ling <zhuling2709@phytium.com.cn>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Radu Rendec <radu@rendec.net>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] KVM: arm64: nv: Exclude LRs with a pending EOI from ICH_ELRSR_EL2
-In-Reply-To: <20261224080832.2582690-2-justin.he@arm.com>
-References: <20261224080832.2582690-1-justin.he@arm.com>
-	<20261224080832.2582690-2-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/1] irqchip/gic-v3: Preserve SPI state across hibernation
+Date: Thu, 24 Dec 2026 19:22:33 +0800
+Message-ID: <20261224112233.10625-1-zhuling2709@phytium.com.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
+References: <20261024144720.113165-1-zhuling2709@phytium.com.cn>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID: AQAAf8DwFXWBAC1rObINAQ--.65283S3
+X-CM-SenderInfo: x2kxzxlqjsliuz6sx5pwlxzhxfrphubq/1tbiAQASAWsqz80D+wABso
+Authentication-Results: hzbj-icmmx-7; spf=neutral smtp.mail=zhuling270
+	9@phytium.com.cn;
+X-Coremail-Antispam: 1Uk129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7KY7
+	ZEXasCq-sGcSsGvfJ3UbIjqfuFe4nvWSU8nxnvy29KBjDU0xBIdaVrnUUvcSsGvfC2Kfnx
+	nUUI43ZEXa7xR_UUUUUUUUU==
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_032256_714718_6DB6CE2F 
+X-CRM114-Status: UNSURE (   5.60  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,38 +73,23 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 24 Dec 2026 08:08:31 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> An L1 hypervisor can use ICH_ELRSR_EL2 to find a free list register.
-> KVM reports all invalid LRs as empty, including LRs that have the EOI
-> bit set. If L1 reuses such an LR before reading ICH_EISR_EL2, it loses
-> the EOI indication for the previous interrupt.
-> 
-> Arm IHI 0069H.c, section 12.5.6, sets the ICH_ELRSR_EL2 bit when
-> State == 00 and either HW == 1 or EOI == 0. Section 12.5.13 asserts
-> ICH_MISR_EL2.U when ICH_HCR_EL2.UIE is set and at most one LR has a
-> valid state (State != 00).
-> 
-> Check the empty condition explicitly for ICH_ELRSR_EL2, and track
-> invalid LRs separately in struct mi_state so underflow detection does
-> not depend on ICH_ELRSR_EL2.
-> 
-> Fixes: 96c2f03311de ("KVM: arm64: nv: Plumb handling of GICv3 EL2 accesses")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jia He <justin.he@arm.com>
+Hi Marc,
 
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+I wanted to follow up on the v2 hibernation patch. So far I've only
+observed this failure on chained SPI 189 on the Phytium E2000Q.
 
-	M.
+Could PPIs, SGIs or LPIs run into a similar problem after restoring a
+hibernation image? If they can, would you prefer this series to cover
+them as well, or should any fixes for those go in separately?
 
--- 
-Without deviation from the norm, progress is not possible.
+Thanks,
+Zhu Ling
+
 
