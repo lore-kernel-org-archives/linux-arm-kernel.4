@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98CC9606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 08:39:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C19B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 08:48:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X+2NEYpd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QsaWfFcg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DC0+Yjql;
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=raNsXYmX;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=77KFr9UP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,89 +15,72 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=; b=X+2NEYpdsnQCneOsld42bj/KJG
-	W/EnsRJzIhKAm2rPEYlJf2dP4ms6lq46Y8z8kOnP4phjSRmQzrjhG4Km8t3FOYk/eAX52TWlNkxep
-	YL0/tJyjVeAlxUZWDFBy4cT00jyxm81ZMy1CirZdSnPeeN5sa+dw9hlp80J6zRrincvUPwKaYgzla
-	1dc6Y6143fUXfMrc9jKhHsR609LddTnyz3vkjmUDgu6qzV2mM9W1zUD1M02SXMpQu4bamZM8jDPIa
-	yFRCxvgzNI/8KV0FEwrb4D7aLHNVa1ldW2DF0Aafpnn8l/ui/A/8Aq6pJ/z/f9bvszZ8sikcBQoGh
-	pMxQzIdA==;
+	bh=od/pcMK4cXwIYCLlhkN05eUoOO7vDHMqjvysqrMZD8Q=; b=DC0+Yjql/xt4tyRnMxZwwAGtJL
+	+Xw1dqjiz9AyBfqhm2NrPHdcI+v6AuGOEsQapvOyPGcMJgjBoZDJSJu7H30xFGcJhFvGMaEu7jWIY
+	XE+bg1aTaEIw0SjNuQuAvXTV5tUPxXnRaKYsz56wNiFM6dPy9/2Rzvj8LCVpKCoeUz5VOlgZj4LbK
+	gOzY3FQkDhLHvST/eVIwCvEwY8Vm3J28E9/cDswNRCHLoqmWpn0Nbv9p9HRD8njacFQhBXafABZ2n
+	CgmV4q0zm0IM8oLEcdFZXTZSdk5llyMLppDI723iG9qzWep/Vxma+ewFRea9voM6L+LO5qvRaMjdX
+	0KDDrE1w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgeLy-0000000EhWs-2MBu;
-	Thu, 24 Dec 2026 08:39:14 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgeUe-0000000EiE2-3N32;
+	Thu, 24 Dec 2026 08:48:12 +0000
+Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgeLr-0000000EhVp-2NvG
+	id 1xgeUb-0000000EiDG-3u9V
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 08:39:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5122D40B8B;
-	Thu, 24 Dec 2026 08:39:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3A4881F000D9;
-	Thu, 24 Dec 2026 08:38:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798101547;
-	bh=kgkf5YMfM1as9R1fRiS+3a4JtuuBI00TDJbI8jjmE0s=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=QsaWfFcgYcl5y8187nZUkiVg3t0YM8nen6yPQ5vK9L3LLCeee20Gj5IAXbNCZdtmH
-	 dSWAb898vAKa1+2oWKpb0aUZjt4PKNH3uf5cUqjvO1dlT/rPlbUtxKZC2tG39aQ29c
-	 +PjowSNePfILCIR8GYO7+I+Evf8pJv4pDXo5c20jQ2R+BH1grL1G7ZZiIPn6G67nkD
-	 /SupwUr0k+8QdV9YTrzjoQQ+BsDYXDCueYjTQ31unFSAxGFPLPq7lpjgOxQhsyqOIb
-	 i8rNgqfvlypMbScaUS1Ysc7RgIn4EUZk2HAc15/+1YO1Umc1b8bc7Yig0UAsa71t5+
-	 vUHbMT0NJv0wA==
-X-Mailer: emacs 31.1 (via feedmail 11-beta-1 I)
-From: Aneesh Kumar K.V <aneesh.kumar@kernel.org>
-To: Alexey Kardashevskiy <aik@amd.com>, linux-coco@lists.linux.dev
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Joerg Roedel <joro@8bytes.org>,
-	Marc Zyngier <maz@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Steven Price <steven.price@arm.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Will Deacon <will@kernel.org>,
-	"T.J. Mercier" <tjmercier@google.com>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Haiyang Zhang <haiyangz@microsoft.com>,
-	Wei Liu <wei.liu@kernel.org>,
-	Dexuan Cui <decui@microsoft.com>,
-	Andy Lutomirski <luto@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>, x86@kernel.org,
-	dri-devel@lists.freedesktop.org, iommu@lists.linux.dev,
-	linaro-mm-sig@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-media@vger.kernel.org, linux-mm@kvack.org,
-	kvmarm@lists.linux.dev, patches@lists.linux.dev
-Subject: Re: [PATCH v11 23/23] swiotlb: Make rounded shared pool capacity
- allocatable
-In-Reply-To: <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
-References: <20261202095446.2029567-1-aneesh.kumar@kernel.org>
- <20261202095446.2029567-24-aneesh.kumar@kernel.org>
- <305d14a8-a67d-4ec7-8fa7-574633e03758@amd.com>
- <yq5ah5gdk794.fsf@kernel.org>
- <69043123-0cfb-422f-9452-54e1ab3545b7@amd.com>
-Date: Thu, 24 Dec 2026 14:08:52 +0530
-Message-ID: <yq5ah5g33wf7.fsf@kernel.org>
+	Thu, 24 Dec 2026 08:48:11 +0000
+From: Kurt Kanzenbach <kurt@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1798102085;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=od/pcMK4cXwIYCLlhkN05eUoOO7vDHMqjvysqrMZD8Q=;
+	b=raNsXYmXW7DrQeMAB7HwuxPeusWp/l4Py5F3NOo8fwaLwoX8GGmN3tOUVLGOXsBFbXahMX
+	6VLRDiPaiCAAR1ks7c7vPw+1kQQI/rx97w62vGECLSNZ1bkV1m31QWs6fzsumje2dW0MA/
+	a/w3aJhpQoASTh8c4nDBoxa20YwVw+iBDBxUEMTnkdWDacJyr9p0msX0PyPJHRRv3ZWvLp
+	4OQcZKFTo2+AcI78bwtjzIvP76EOJ+h0APhn9QO2sST3G8fYIfpRa3CUMu4CIiJuAT8vw+
+	FnGyEpKOCl4Ktu1BNKgiau3Ca54mrd++SEnsTr2QEpBxiW4D3GwFTR8DnS2vbw==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1798102085;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=od/pcMK4cXwIYCLlhkN05eUoOO7vDHMqjvysqrMZD8Q=;
+	b=77KFr9UPvRLm4vKh7PgkY4mGz1ByFrj/5XWuOQNRrB9l5bBLGu4IQttOc8fofEZA+UiU/t
+	DWndHmjC40q1lcDw==
+To: Maxime Chevallier <maxime.chevallier@bootlin.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Jakub
+ Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Eric Dumazet
+ <edumazet@kernel.org>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Jesper Dangaard Brouer
+ <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, Stanislav
+ Fomichev <sdf@fomichev.me>, Song Yoong Siang <yoong.siang.song@intel.com>,
+ Mohd Faizal Abdul Rahim <faizal.abdul.rahim@intel.com>, Ong Boon Leong
+ <boon.leong.ong@intel.com>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Maciej Fijalkowski
+ <maciej.fijalkowski@intel.com>, Nicolai Buchwitz <nb@tipi-net.de>,
+ netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, bpf@vger.kernel.org
+Subject: Re: [PATCH net-next v4 2/2] net: stmmac: Stop Tx queue when
+ (en|dis)abling XSK pools
+In-Reply-To: <03a6c55e-1447-4a3b-8cce-f676958c4720@bootlin.com>
+References: <20261022-stmmac_xsk_crashes-v4-0-15c0c750bb96@linutronix.de>
+ <20261022-stmmac_xsk_crashes-v4-2-15c0c750bb96@linutronix.de>
+ <03a6c55e-1447-4a3b-8cce-f676958c4720@bootlin.com>
+Date: Thu, 24 Dec 2026 09:48:04 +0100
+Message-ID: <87ecb7t67v.fsf@jax.kurt.home>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain
+Content-Type: multipart/signed; boundary="=-=-=";
+	micalg=pgp-sha512; protocol="application/pgp-signature"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_004810_109689_05E56269 
+X-CRM114-Status: GOOD (  14.10  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,80 +91,79 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Alexey Kardashevskiy <aik@amd.com> writes:
+--=-=-=
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
 
-> On 16/12/26 18:35, Aneesh Kumar K.V wrote:
->> Alexey Kardashevskiy <aik@amd.com> writes:
->> 
->>> On 2/12/26 20:54, Aneesh Kumar K.V (Arm) wrote:
->> 
->>   [ ... 117 lines skipped ... ]
->> 
->>>> @@ -496,14 +508,16 @@ void __init swiotlb_init_remap(bool addressing_limit, unsigned int flags,
->>>>    		swiotlb_adjust_nareas(num_possible_cpus());
->>>>    
->>>>    	nslabs = default_nslabs;
->>>> -	nareas = limit_nareas(default_nareas, nslabs);
->>>> -	while ((tlb = swiotlb_memblock_alloc(nslabs, flags, remap)) == NULL) {
->>>> +	while ((tlb = swiotlb_memblock_alloc(nslabs, &alloc_nslabs, flags,
->>>> +					     remap)) == NULL) {
->>>>    		if (nslabs <= IO_TLB_MIN_SLABS)
->>>>    			return;
->>>>    		nslabs = ALIGN(nslabs >> 1, IO_TLB_SEGSIZE);
->>>
->>>
->>> The loop is trying to allocate 2 times fewer memory on every iteration
->>> but swiotlb_memblock_alloc() bumps the nslabs to the granule size if
->>> the requested memory for nslabs is smaller than
->>> cc_shared_granule_size()). Hardly possible in the real life I suppose
->>> (although I am considering making cc_shared_granule_size() return 2MB
->>> on AMD) but confusing, do I miss something?
->>>
->> 
->> 
->> No, you are correct. Once the request becomes smaller than the sharing
->> granule, reducing it further does not necessarily reduce the backing
->> allocation.
->> 
->> In the series, rounding to cc_shared_granule_size() is internal to the
->> allocation APIs. Callers retain their requested sizes and existing
->> fallback policies. After a successful allocation, callers that can use
->> the additional capacity obtain the actual size with
->> cc_shared_alloc_size().
->> 
->> The dma-buf system heap is the other example. alloc_largest_available()
->> tries the existing candidate orders even when rounding produces the same
->> backing size. Those attempts are still useful because the final fallback
->> allows reclaim and does not set __GFP_NORETRY.
->> 
->> Other examples are atomic_pool_expand(), which reduces the requested
->> order, and the SWIOTLB allocation loops, which retain their
->> IO_TLB_MIN_SLABS limits. swiotlb_init_late() also bases remap retries on
->> the requested order rather than the rounded allocation size.
+Hi Maxime,
+
+On Wed Dec 23 2026, Maxime Chevallier wrote:
+> On 10/22/26 09:01, Kurt Kanzenbach wrote:
+>> When enabling or disabling XSK pools in parallel to Tx traffic, kernel
+>> crashes occur. For VLAN tagged frames that happens in stmmac_xmit() ->
+>> dwmac4_set_vlan_tag() and for normal frames in stmmac_xmit() ->
+>> dwmac4_set_addr(). Both of these functions access the Tx DMA descriptors.
+>>=20
+>> The XDP pool (en|dis)ablement frees and reallocates the Tx DMA resources:
+>>=20
+>>  stmmac_disable_tx_queue:
+>>    __free_dma_tx_desc_resources
+>>=20
+>>  stmmac_enable_tx_queue:
+>>    __alloc_dma_tx_desc_resources
+>>    __init_dma_tx_desc_rings
+>>=20
+>> NAPI is disabled during that allocation window, but the Tx queue is not
+>> stopped. Therefore, add the stopping of the Tx queue during the enabling
+>> and disabling of XSK pools.
+>>=20
+>> The issue can be easily reproduced by:
+>>=20
+>>  1. Run iperf
+>>  2. Run application which opens an AF_XDP/ZC socket
+>>=20
+>> Also add a dedicated queue check for the XDP Tx paths.
 >
+> I've been able to reproduce the issue.
+
+Great :).
+
 >
-> May be make IO_TLB_MIN_SLABS = max(IO_TLB_MIN_SLABS, cc_shared_granule_size()) ? thanks,
->
+> Patch 1/2 of this series has been re-sent by Wen Yang, do you plan to
+> resping this one with the sashiko issues addressed ?
 
-The intent, as mentioned in my earlier reply, is to keep rounding to
-cc_shared_granule_size() inside the allocation APIs. Callers retain
-their requested sizes and existing fallback policies. After a successful
-allocation, callers that can use the additional capacity obtain the
-actual size through cc_shared_alloc_size(). Allocating more than the
-requested size is an implementation detail;
+I do get some hardware (imx93) in January and wanted to see if this is
+still an issue with v7.4. If yes, I'm going to respin.
 
-Using a granule-aware minimum would avoid some repeated attempts, as you
-suggest. I would prefer to keep that as a separate optimization rather
-than make callers depend on the rounding policy as part of this series.
+Thanks,
+Kurt
 
--aneesh
+--=-=-=
+Content-Type: application/pgp-signature; name="signature.asc"
 
+-----BEGIN PGP SIGNATURE-----
+
+iQJHBAEBCgAxFiEEvLm/ssjDfdPf21mSwZPR8qpGc4IFAmss3EQTHGt1cnRAbGlu
+dXRyb25peC5kZQAKCRDBk9HyqkZzgtfBD/0fGdU8ZeYaR5f5/Y4WlfaY7ye30uf8
+Rfy7x4K5xd7VeQvn99jXi/2YAgvMfJCIuBF9R3kOaHOLGz8uj9/NaokutUjsYkJY
+j/BR1FlVbVv3tc/xnIEGWF1HwtaE+y4qRCsn+PzpAZ1xNfSD++A/+9E9fakjs8nC
+U8RLy1v956hCrZGcn7L2OIYiI259kff5AGoYgfB+JdEVk238IB6fCdQGKI7ByA4D
+5Pk5i6Kap6qoXUj3lEjQmG+ij39JlmMLpbDkeP10XsPp68ZtRUBoxBmAHYW6chng
+L/gCsaJMNR/xqmxNHxX75S/+T6xgUArtsXMXx25qY3lbJjBjaSq6ic4XIIj2hQYJ
+aYO7Ztk8VxGyDCvT4KJw5y/ZnFe1UhtzFNq6slc2kq7EFPeBFAe+meLrqLBd2rqk
+68MOoAAUIzVv6u9c8VLCXzF8uyjgLLwT8S0uQh27sjqH/0qdRfDn/qKKL1AXLKbr
+iXL2ZyGM1MuQ4VkqPVg4yv1SVN2Gqndf24w1SGxEHMYn/v+2oejrmHUdoISAXW1m
+GNTor3rBaDHmB1MGUD4H4lu8i3Ha3CorsT8X8HF4PmluP2Vr1eF89SyIqukCosoA
+N4gBxFrWUeT3MRlfE6Xd4genBm8+4BIF2ilFN/nvV2uC1KmpxvL5+HQg5QrV5uUV
+/QmxMRyhTsGjDg==
+=MQcP
+-----END PGP SIGNATURE-----
+--=-=-=--
 
