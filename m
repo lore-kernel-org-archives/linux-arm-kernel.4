@@ -2,104 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F291D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:19:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F0DF606A33E
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 16:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uK9RZGOn;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iXjmUCXa
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D8UUygtc;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GUw9uFkj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RrMXkpPrmfMlw8vKjQEmkYrGBXub2TVQc4CfYmaYweg=; b=uK9RZGOnhTsjWpp/4wdF5DlUYp
-	jyxoGJAHme10AxLreztLlFRSlTERyiLd24UcxvT0OiMzS65F9dv2/SALzaKEj7kJBeG7CoXbRaij1
-	Nv5LnNdr56bU4g2lkEVjTKSNED4I7oRFMvWDGDCeLUph+94IVuwj80OHq85Abxwvjd4BmvehKrwQc
-	BabCa+xT3dNbpYLHZlZQpUiD5UDYsTnnWD0k2wMNAq10Ak5IbvePqFqUIAgRSWBBwk1npbrFnwbC7
-	/4F0ph6QdDZihfLMK6CM/GsmHUbON/nnKSEvAxE9h0WTurKWhDOFanN8US3+EVbvaM8HlwA0sl2jI
-	GYIToq2w==;
+	bh=iYjirhDFK+6gG2ZhB8RitokkUqqmzbm2RZ53PPUJh1g=; b=D8UUygtcVLDl597Dkzzapu9PCQ
+	R1Bk6UQ9dncL4dnK8ggrU6njlsx6ledcd/8jZ+RmVlo4cJfrrWYWBkFcdREXudPORq7zzh5U1az0d
+	RuBGSYwN81Lk91hDXUYBOuJdivGvzI9Yl4B9rkKUS/m6VhKvifOYF/LaxPFE7tffyjSHmFabWCMLW
+	3IxQpKr+IC7cjJsjw8lUDXloT5Y5VOr6g3VAWejoKgmaICDXARjL4iA8jc9KbD9VooY3tyjIULQeb
+	M4HGP7OxIK5K2ppev9sa77lfCfSkZyvYZru6iV9B1Lk87mdGj3x1+0PkadCvlIFEYa2EHs58iAMPC
+	WHe+a7sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglXH-0000000FS1v-46lA;
-	Thu, 24 Dec 2026 16:19:23 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xglXi-0000000FSRd-2HNs;
+	Thu, 24 Dec 2026 16:19:50 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xglXG-0000000FS0V-0FIG;
-	Thu, 24 Dec 2026 16:19:22 +0000
+	id 1xglXa-0000000FSJT-0uym;
+	Thu, 24 Dec 2026 16:19:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 7EF4F618F6;
-	Thu, 24 Dec 2026 16:19:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6F16C446A6;
+	Thu, 24 Dec 2026 16:19:41 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798129161;
-	b=asmTjPq3ZUAXJrmobP4eXzWeTpIFUvb+hOURqvEm0C6ayRzyfG2kvPct2I+ScLCuXCQQ
-	 7fzFJeIyVtqrYF0P2VtOi0BhMiNm6h1ihWksn2bwb05kdgvzVxGxwACOwbASS89T4pwW6
-	 5x5gz2HxdSUzS/hwo6+oZD/omJiCb23TThR1jldWGVbbgDWf9fd9Ueb1xYCB1i/iMiudj
-	 OSZ34HtcYGqahZmkacVRCoK/kg2fD3NeFhj+2qKGqnC47wGOQBjmzO0U3stDb9ZXKYUhK
-	 tVk2oiPeMkUQipG4nmCXKSbwNPyT9CWs2gE5vHSb6CXkoXYALfbJ46MvX1NBkp+6yPA==
+	t=1798129181;
+	b=hTCo+sL7C4B/gMxPUGFn9EHZByS0K70wGSTZEk9FLiu/wp65V/XE05afrBPTZc1FKdB1
+	 WumSK+X08+lipLQPsz3//zLFHaoGp8lzg7Y/KW7RKpEnGBU9uKWXcZ5C5Fvk7iqj+Z2Zd
+	 jZPPcTEu1JJsvKe/CI1s0TK2zUp9roWv2A4UPXdceT529fkiATOEJ9lgqs+SzZrXsLd2S
+	 qm558EpNTpv+gtjscx08zPV0nspWCml/gv6YjpjgoJ+TJJRn89uIB2/PyhS0kd9da4IMm
+	 FDPR8JPZKGJr933UJecpo3Y0HAkk/+u15KnTTNmUwfXRE7x0AGGwboNm5WGj3jUyRkw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798129161;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=RrMXkpPrmfMlw8vKjQEmkYrGBXub2TVQc4CfYmaYweg=;
-	b=MlTgIv9xcA5ZaPlTiwKI3kRwpUT1wGkw6kSHhOEHE4HWYW1Vb6czPM/MaauxnNzr7mTv
-	 FsKJ72BTkvkMtisflgcxiB3r+K532NQZy1/A5+pW3XD7Cj7xQUHjtD3hOQ6HWxZQhRYi4
-	 IppLmV07Qbt+wsjBFF4auCsqFAw83jONlaldWyYhZ56242w6MmLupqT42Rs+x0hEByn61
-	 K9hqv+aWFDuSDLf+xyNJ607T4EuZO26huZvR14FcdTM/Q8+06bnJyaSvvLmuXy+2p2GBP
-	 qniLJBvPM2HdQ9a4cLfijFYCEpxqYpk5xJ0FCMsJrzJv0AUOVhAlUMdUpO/ym9HkeXQ==
+	c=relaxed/relaxed; t=1798129181;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iYjirhDFK+6gG2ZhB8RitokkUqqmzbm2RZ53PPUJh1g=;
+	b=gSOCTBEOGPRaEaEmr2BV6rlVOuUOT8pawJyOoJGUQ0DRjibyAfcE1ZbY3wwtH4yVVWCc
+	 NIeI5DvUfI580S+aPDinjfWCpW35/MGMBs9+AEBTRSVnL4RgMNHksIyBH9djVl0iZY4Md
+	 Mwc/bypB5XvKoFMowyFjED6v38Y1+r7RQFjdtCr5Jsu4n0H64dzE56iveqHJA3SCCH+9S
+	 sJfht+03VxDqdZzmtMPFcNEfIpHnJtEHdHxa6KVOjb+fyN4uvtjgl2Stt6GndWrysnxym
+	 JBFO2NavlylQ5+dS+VVvXaFPA7ElxnKbpMkS9GKWCZJeYP4MvPLz2/hROnlQzW1GrqQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 93A931F000D9;
-	Thu, 24 Dec 2026 16:19:19 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D39241F000DA;
+	Thu, 24 Dec 2026 16:19:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798129161;
-	bh=RrMXkpPrmfMlw8vKjQEmkYrGBXub2TVQc4CfYmaYweg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=iXjmUCXa2Ejq2JIjzwExNP8Cm6dPd+sgYY/UOwkwGYWryUxhXAezqxZ8HdLVKEjnL
-	 kHvdZ3CHorvcuBbCOSNCQa9I01ZYLR+A2g16moINiTpJbkdA+t5ctGJl/8fPG5aiaQ
-	 BEL0hfa6de2Kzke20PX98rFajQRP1FJaL+nClylml2ieQz3Hl2So9PYgkdcQTTWol7
-	 w8O5NONaw72I93ExzB0JggJZcC3C7aP3eUx2uBJlCwTZY08sFKCNJILLYlawOf/uE+
-	 MtxOqCZpe5PjK7unI3jOCeIViByOA/nJ32x/Xy+1LjMmOH9G/1uO9P0kCXTss7eMNl
-	 jHRt5a4QXcZaw==
+	s=k20260515; t=1798129181;
+	bh=iYjirhDFK+6gG2ZhB8RitokkUqqmzbm2RZ53PPUJh1g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=GUw9uFkjuD7sDc5gmNSTKeBcJFRuxCTyKhBTtymlgV+misgS/9qx6O+LjjDfMpqut
+	 B1MmSLB40edFyhVmCiiymMosmKfKLqr5LW1gvXIN98gs7JEDGTBnAq8oBuIni+9szr
+	 TpaacE4HypjQacb9cBMR8noFd02+AzD8zDuOH/8AGTfSN+Ayc+yaElCwmrYRWmCIlz
+	 eNLzzrXDeEkFj6ODGfGDaD96K8UH09z6oYCJPkLsuDpTWMWS8aDu0G3VBVcpkNqfIM
+	 GwGcD9pQ3gefvvyoF+Vp1c6MlSUhjVIrYisLmjKaK9JMxZ6VzCGC5Cqg3rUHFeTCZH
+	 2MwOlQFk+yvWg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E5CDD575EF;
-	Thu, 24 Dec 2026 16:19:18 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 67AAC57609;
+	Thu, 24 Dec 2026 16:19:40 +0000 (UTC)
 From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Subject: [PATCH v2 0/3] arm64: dts: rockchip: Add PMU0 GRF and reboot-mode
- for RK3588
-Date: Fri, 25 Dec 2026 00:19:16 +0800
-Message-Id: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
+Date: Fri, 25 Dec 2026 00:19:38 +0800
+Subject: [PATCH v2 1/5] arm64: dts: rockchip: Mark RK806 as
+ system-power-controller on Cool Pi CM5
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWMSw7CMAwFr1J5jaViaNVyFdRFPi4NqAmyA0Kqe
- ncSWM7Tm9lAWQIrXJoNhN9BQ4oF6NCAW0y8MQZfGKil/kjUoT2jPE7dMKCwTSnjmjyjpXlkcr1
- veYTiPoXn8Pl1r9Of9WXv7HKN1Yc1WjQx0S11Wo1mFtj3L5TpaUWSAAAA
-X-Change-ID: 20261225-b4-rk3588-reboot-mode-b2f9e2c6d0e9
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, Ruiqi Liu <Pnut@vip.qq.com>
+Message-Id: <20261225-b4-coolpi-genbook-dts-v2-1-ecb1fac4b5aa@vip.qq.com>
+References: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
+In-Reply-To: <20261225-b4-coolpi-genbook-dts-v2-0-ecb1fac4b5aa@vip.qq.com>
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Andy Yan <andyshrk@163.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ Ruiqi Liu <Pnut@vip.qq.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129158; l=3157;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798129179; l=1057;
  i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=0Q5E4DvzhTj1Avg6ZqHfq3y0C1EmFlbgXtMaFya+t84=;
- b=MlD+V72aLGiKlGi9LNeUCL0Wa7vvTtGV1z0VxEAq2Kqp6bpgKsYgR13Q8ldr/voYCfo+L7paT
- hkkSRz5ZlVtCJi/i8kGy5gfHDufxtkAAQ9VhdGJydRDCWUYZWVi2Hhz
+ bh=vH8a+Xbju4GW9A57X/aZ+0DfLAnQ3fi/AegZyH1XOyo=;
+ b=jYl8/++/W0NiUgLOI5ncZ5AnYLVowEG1gfg8s2yPFIzcynma4HLtCk87C5R0hcW/uQpidEwh/
+ 4tIEPgZDmgnBNK5PWKTCFFV97fWu3YnAMNZMN672YiRWNWb9ViYvCKb
 X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
  pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
 X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
  auth_id=1990
 X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,72 +119,36 @@ X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the RK3588 PMU0 GRF syscon (0xfd588000, size 0x2000), the
-Rockchip BOOT_UMS reboot-mode constant (REBOOT_FLAG + 12, 0x5242c30c),
-and the SoC-level syscon-reboot-mode child at offset 0x80
-(PMU0_GRF_OS_REG0) in rk3588-base.dtsi.
+From: Ruiqi Liu <Pnut@vip.qq.com>
 
-This enables warm-reboot boot-mode selection (including "reboot ums")
-across RK3588 boards using upstream U-Boot's
-CONFIG_ROCKCHIP_BOOT_MODE_REG=0xfd588080.
+Add the missing system-power-controller property to the RK806 PMIC
+node on the Cool Pi CM5 SoM.
 
-Changes in v2:
-- Split v1 patch 1/2 into separate patches for adding the
-  "rockchip,rk3588-pmu0-grf" compatible (patch 1/3) and adding
-  BOOT_UMS / mode-ums (patch 2/3) (Heiko Stuebner).
-- Clarified in patch 2/3 why BOOT_UMS uses REBOOT_FLAG + 12 instead of
-  + 10, matching the existing upstream U-Boot Rockchip boot_mode.h ABI
-  (+10 unused, +11 BOOT_CHARGING, +12 BOOT_UMS) (Krzysztof Kozlowski).
-- Removed Testing and tool-assisted development sections from
-  individual commit messages and moved them to this cover letter
-  (Krzysztof Kozlowski).
-- Added a cover letter and switched to b4 web submission to avoid
-  QQ Mail rewriting Message-ID headers and breaking series threading
-  (Heiko Stuebner, Krzysztof Kozlowski).
-- Link to v1:
-  https://patchwork.kernel.org/project/linux-rockchip/patch/tencent_E35C5AB2C2C4E68E1A852560293A9DE6B509@qq.com/
-  https://patchwork.kernel.org/project/linux-rockchip/patch/tencent_BE3BE1E6255C34B25CC4068FEC855B60F709@qq.com/
-
-Testing:
-- Static checks: dt_binding_check on soc/rockchip/grf.yaml after
-  patch 1/3 and patch 2/3, plus W=1 CHECK_DTBS=y and dt-validate -m on
-  rk3588-coolpi-cm5-genbook.dtb and rk3588-coolpi-cm5-evb.dtb after
-  patch 3/3 (0 errors, 0 new warnings).
-- Hardware verification (Cool Pi CM5 GenBook RK3588, Armbian
-  7.3.10-edge-rockchip64 via equivalent DT overlay + SPI NOR mainline
-  U-Boot v2025.04): syscon-reboot-mode bound cleanly; "reboot ums"
-  wrote 0x5242c30c to 0xfd588080 and entered U-Boot ums mmc 0 on both
-  USB-C orientations (exposing eMMC to host and cleanly returning to
-  Linux upon eject; companion U-Boot CONFIG_USE_PREBOOT=y patch sent
-  separately).
-- Scope note: Cool Pi CM5 EVB and full rebuilt mainline DTB boot were
-  validated statically only.
-
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Research, binding/DTS drafting, and static validation: Antigravity
-  CLI (Gemini Neon).
-- Independent cross-vendor static and privacy audit: OpenAI Codex
-  (gpt-6.3-astra, medium).
+Without this property, drivers/mfd/rk8xx-core.c does not register the
+rk808_power_off handler (RK806_SYS_CFG3 DEV_OFF), causing software
+poweroff on Cool Pi CM5 boards to fall back to PSCI and reboot instead
+of powering off.
 
 Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
 ---
-Ruiqi Liu (3):
-      dt-bindings: soc: rockchip: grf: Add RK3588 PMU0 GRF
-      dt-bindings: soc: rockchip: grf: Add USB mass storage reboot mode
-      arm64: dts: rockchip: Add PMU0 GRF and reboot-mode for RK3588
+ arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
 
- Documentation/devicetree/bindings/soc/rockchip/grf.yaml |  4 +++-
- arch/arm64/boot/dts/rockchip/rk3588-base.dtsi           | 17 +++++++++++++++++
- include/dt-bindings/soc/rockchip,boot-mode.h            |  2 ++
- 3 files changed, 22 insertions(+), 1 deletion(-)
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-rk3588-reboot-mode-b2f9e2c6d0e9
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
+index 48aeb222c..1791de390 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-coolpi-cm5.dtsi
+@@ -352,6 +352,7 @@ pmic@0 {
+ 		pinctrl-0 = <&pmic_pins>, <&rk806_dvs1_null>,
+ 			    <&rk806_dvs2_null>, <&rk806_dvs3_null>;
+ 		spi-max-frequency = <1000000>;
++		system-power-controller;
+ 		vcc1-supply = <&vcc5v0_sys>;
+ 		vcc2-supply = <&vcc5v0_sys>;
+ 		vcc3-supply = <&vcc5v0_sys>;
 
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
+-- 
+Git-157)
 
 
 
