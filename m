@@ -2,106 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F532606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 21:02:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96DC3606A324
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 21:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pxkav3dI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vn4sR9eu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xH46k67B;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WNsU8INY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=; b=pxkav3dIMs/A2bPmpcGEXdK8E6
-	Jc0p0UskJhLUfVZJtDxziWuPl1y2Xz7suOyZ+j3CYE7vm6RIGDwfaWpoENPnrgDJIxtyg6ormoJZV
-	b3CINj7hX6IK/S9gKW0V1JgXJgs63m2vDh0BJrMD269vGOV57FDYvOS+/Rz8nkhqJsVp7dZTE9X/1
-	s4o+aGXbcW7bhyohizlZHpO1nIk8K4jhm9ZqwVo8et84FIAZomijHbVfL0x33NOEhGILMojRsfQlD
-	n1jB+XaWj5oKUcRI5fp8CWkF3h6k3sSomoTifLail9XttPFET8mis4D6YyTILbtrAWmSajv62yQrH
-	8zCrcPog==;
+	bh=03JUoytEd4ZWp/+i3MlTeeDtxSWRvNmQIylH6QA1+A8=; b=xH46k67BX1Vja1UmSUoJaj3SVW
+	cH5ohGDEayNWY4sPIZtNEZ9Toq7JCo4OCDvGGZi31TmAEGUHMpGqeYappBZxLz8ks5XeycVgspQ+4
+	NyclQPEQZOtc/UJJuMgQ+3VFR13b7dxzRq3G2uMGU9D4flrL7T1smDbdynVbV2V6S6QLaQAFng365
+	MS5e1f796QK+In9H4fXafmGAhaO5iXIu6wHHAG207JEzE855sSs27sCUnUaQ0FQC2nO9/kEL48n8N
+	7xlsy6+N6d2AXPaIflyMgnjxRVcrZ+cZw3xl2uog64JHpEqr0/qpajtPxQ//+fdrxCYXv7SPwfqYr
+	zYSNFDrA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgpxG-0000000FiCf-1fqh;
-	Thu, 24 Dec 2026 21:02:30 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xgqUz-0000000Fj5g-14PP;
+	Thu, 24 Dec 2026 21:37:21 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgpx8-0000000FiAj-0pqi;
-	Thu, 24 Dec 2026 21:02:22 +0000
+	id 1xgqUx-0000000Fj5M-2OXH;
+	Thu, 24 Dec 2026 21:37:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5A3E543DB5;
-	Thu, 24 Dec 2026 21:02:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798146141;
-	b=SULt7XYUNK5hMiDevHzcA93nAbjyGcztF4xJuImwgcwYhV0hhi2T7DY8N8xHjr8J2cUa
-	 n8h1kiCrXV3eSsRNezxBi+lKLpxLK/3PIC5rhAUN4wWWZ+J6qvxI8WB8hcU1qyAST1Egt
-	 vR42G8cyEXp+AQ3p3+6q2GwkiBcNSwwv+O8JCvVdf1NUOublUWRSCDe2tUMLEG9Tsc6rk
-	 ggMNYSTCDcrp2D2RIkWGOT0dK932s9wmsD++Ysd/gHzDyLOzfHhsxH/S0ZOPY8jmYhgu9
-	 VZbXInCXQodZu/80OGIq160oGLrOtw8QS5EIVf+vDXNENIruV+IHbLUmB6ZdggaQo0w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798146141;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
-	b=Mtff90If+mIYz4Edc7dtCr98Ox+9ygxMcr3QS4t8lxNV473T7O0swfW1g6fNQEXzikpc
-	 wl5POeYugZjTtOV8MPjcu2B3qEtZClJ++2c6hM18ExnqJ8n1zSGa720iuoskoEvOvMg0g
-	 546YCQ82ARnk5vxvmL8sWcKzoiJ34AQ4DPuTjSm0r/6TqIM9YIB+teJExMjYG+QGgM/k2
-	 wk262XbVtX48bowOlwQBGwac89ofJT1eyySy8W14ggENN91JKWKKuMXjmC4i6Spa9o4+g
-	 XV0DFlIdNBSjRmjRtmqTPYRduU/FmcYteRmW1JMEvp+CWWmexUxAW4S2VRfL/C7/F9g==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 906DB1F000DA;
-	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 8C6AD60D76;
+	Thu, 24 Dec 2026 21:37:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 802781F000DD;
+	Thu, 24 Dec 2026 21:37:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798146141;
-	bh=Lrm9rDGhIoOuMvZxBkLzf5aDiLGwNHjiPD+Xc5FMGHo=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Vn4sR9eu159oHHFRzckWE7cRqAvkukTEReYtp/QXq63A+RA0M9ileZrW0zFap9nxT
-	 9HGFBRgbvbWxiWE4XWMWfG1hBtHPZEI2ee/esm1CvParTb2gG8N3j6y9mQRGJecSIs
-	 /v3lu+ggc4bB9e9cJT/CV+RDc6nEfXmtdUDFlxXw6GKOyr0zy1aGbD5GxSPFBc5/Ec
-	 6GOTbGmpnrq8Q98owLmGf6hvPoPe37p2lfrMKOwAkY08XxpYDXh7ZZyZcXGiu2rr6l
-	 fhdCYY+tzSRgq91TkYfhI1swW93K9hsvA/UVVIzrNywxDA7r2lRn8Yo656LpCxoJKx
-	 QqKGaUktuczbQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 208D6576A7;
-	Thu, 24 Dec 2026 21:02:20 +0000 (UTC)
-From: Ruiqi Liu via B4 Relay <devnull+Pnut.vip.qq.com@kernel.org>
-Date: Fri, 25 Dec 2026 05:02:19 +0800
-Subject: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806
- LDOs
+	s=k20260515; t=1798148238;
+	bh=03JUoytEd4ZWp/+i3MlTeeDtxSWRvNmQIylH6QA1+A8=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=WNsU8INY0r9QOG21e2lJZdXJAulPNnyAy6Dj3gR5Jrd4AGDkcfx2ZuepdSqfrPOkQ
+	 srQMUjyP9eowyqzAsFqhM0F8hTckNRg8N6IC7CSEH8xoMpt95EPZuw9nmdVU9z4zC6
+	 hijbmYHhgnTP1mOuYrHpzS0qldMSANf6luMMLVW3sG/M1xwPIJzRSkP1HkJtRTOfGf
+	 Xz1bSAMHeHwQ45QrtCoXFmxBYflX21a7c2hJ5YjVg0t379QEt6145E3U7Ek0q1k5Y2
+	 76AoZAQwpyWctnQ2pel5cr4xt80js4gBEv/6a73996VGlERelkLtB2+ALEiG9xScdb
+	 07jqJwhmGtRBw==
+Subject: Re: [PATCH net-next v3 1/2] dt-bindings: net: airoha: npu: add clock
+ and OPP property
+From: netdev-bot+sashiko@kernel.org
+To: ansuelsmth@gmail.com
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, lorenzo@kernel.org, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org
+Date: Thu, 24 Dec 2026 21:37:17 +0000
+Message-ID: <179814823706.179043.5059959421086090985@kernel.org>
+In-Reply-To: <20261222153711.369425-2-ansuelsmth@gmail.com>
+References: <20261222153711.369425-2-ansuelsmth@gmail.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/yWM0QrCMAxFf2Xk2UBX1iH+iviQtpmLzk6SKcLYv
- 7vq47ncc1YwVmGDU7OC8ltM5rJDe2ggjVSujJJ3Bu9833ofMHao96PrccoziiEXihNn5C65RC6
- FkAfY7afyIJ9f+Xz5s73ijdNSc/URyRijUkljnR5kCyts2xcDLmQGlAAAAA==
-X-Change-ID: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>, 
- Shengfei Xu <xsf@rock-chips.com>, Heiko Stuebner <heiko@sntech.de>, 
- linux-kernel@vger.kernel.org, linux-rockchip@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, stable@vger.kernel.org, 
- Ruiqi Liu <Pnut@vip.qq.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798146139; l=4037;
- i=Pnut@vip.qq.com; s=20261224; h=from:subject:message-id;
- bh=k942xcHDGKzido7eW6jPyvphRNmGo0LjfWodZZjbk68=;
- b=+ooppXBkeiE+2pkyIoYvtm7fh9zI2v0F/W45K76YN4RcxMPDfhL2BjcQEpzTSWFV1MqEswKS3
- JTop9HQ6tgKBEhJs4v+Gn07ta1GOPgpAUGpDHqwTjAsQDHIBgLeaokF
-X-Developer-Key: i=Pnut@vip.qq.com; a=ed25519;
- pk=CdIoF9l3A1vHgPJXQ58zcWntxB44bGqWSczMOfSm8Xk=
-X-Endpoint-Received: by B4 Relay for Pnut@vip.qq.com/20261224 with
- auth_id=1990
-X-Original-From: Ruiqi Liu <Pnut@vip.qq.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,105 +70,177 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: Pnut@vip.qq.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ruiqi Liu <Pnut@vip.qq.com>
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-All RK806 regulators (DCDC1-10, NLDO1-5, and PLDO1-6) use write-masked
-enable registers (RK806_POWER_EN0..5), where bits [7:4] are
-self-clearing write-enable mask bits that always read back as zero and
-bits [3:0] hold the enable state. Because RK806_POWER_EN0..5 are marked
-volatile in the RK806 regmap and RK806_REGULATOR() sets both
-enable_mask and enable_val to BIT(ctrl_bit) | BIT(4 + ctrl_bit),
-regulator_is_enabled_regmap() compares (val & enable_mask) against
-enable_val and unconditionally returns 0.
+Critical: 0 · High: 0 · Medium: 1 · Low: 2
 
-While rk806_ops_dcdc already uses rk8xx_is_enabled_wmsk_regmap(), both
-rk806_ops_nldo and rk806_ops_pldo were wired to
-regulator_is_enabled_regmap(). As a result, all RK806 NLDO and PLDO
-regulators always report disabled, which also causes the regulator core
-to skip voltage ramp settling delays in _regulator_do_set_voltage(),
-bypass unused-regulator cleanup in regulator_late_cleanup(), and return
-0 from regulator_is_enabled().
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Switch rk806_ops_nldo and rk806_ops_pldo to
-rk8xx_is_enabled_wmsk_regmap() to match rk806_ops_dcdc.
+- [Medium] The binding (and the series) promise NPU frequency scaling
+  between idle/nominal/turbo through `clocks = <&scuclk EN7523_CLK_NPU>`…
+- [Low] In Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml,
+  `dependentRequired: clocks: [operating-points-v2]` (line 80) makes it…
+- [Low] Concern: the binding documents `clocks` and `operating-points-v2`
+  for airoha,en7581-npu, but drivers/net/ethernet/airoha/airoha_npu.c…
 
-Fixes: f991a220a447 ("regulator: rk808: add rk806 support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
----
-Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
-patch and the orthogonal suspend_*_state sysfs fix, 2 boots:
-initial boot + warm reboot, sampled past 30s regulator_late_cleanup):
-- Static / compile:
-  * make ARCH=arm64 W=1 drivers/regulator/rk808-regulator.o: 0 warnings.
-  * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
-- RED (unpatched 7.3.10-edge, stock DTB):
-  * All 10/10 RK806 DCDCs (dcdc-reg1..10) report state=enabled.
-  * All 11/11 RK806 LDOs (nldo-reg1..5, pldo-reg1..6) erroneously
-    report state=disabled despite regulator-always-on and active users.
-- GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2):
-  * All 11/11 RK806 LDOs (nldo-reg1..5: vdd_0v75_s3, vdd_ddr_pll_s0,
-    avdd_0v75_s0, vdd_0v85_s0, vdd_0v75_s0; pldo-reg1..6: avcc_1v8_s0,
-    vcc_1v8_s0, avdd_1v2_s0, vcc_3v3_s0, vccio_sd_s0, pldo6_s3) flip
-    disabled -> enabled on both boots; all 10/10 DCDCs remain enabled.
-  * Zero unexpected regulator_late_cleanup() disables (all 11 RK806
-    LDOs declare regulator-always-on in rk3588-coolpi-cm5.dtsi).
-  * Full subsystem non-regression sweep across both boots (Wi-Fi,
-    Bluetooth, NVMe, eMMC, eDP/backlight PWM, Panthor GPU/panvk,
-    ES8316 audio, i2c-hid touchpad, cw2015 battery, dc-charger, lid
-    GPIO, USB hubs): 0 regressions, 0 failed units, 0 Oops/BUG/SError.
+--
 
-Tool-assisted development disclosure (per
-Documentation/process/generated-content.rst):
-- Root-cause audit, patch authoring, static/compile validation, and
-  live RK3588 hardware-in-the-loop verification: Antigravity CLI
-  (Gemini Neon).
-- Independent adversarial bit-mask, code, and raw HIL log audit:
-  Antigravity CLI (Gemini Carbon, High).
----
- drivers/regulator/rk808-regulator.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+dt-bindings: net: airoha: npu: add clock and OPP property
 
-diff --git a/drivers/regulator/rk808-regulator.c b/drivers/regulator/rk808-regulator.c
-index 3e51a758c..f4a7b0415 100644
---- a/drivers/regulator/rk808-regulator.c
-+++ b/drivers/regulator/rk808-regulator.c
-@@ -975,7 +975,7 @@ static const struct regulator_ops rk806_ops_nldo = {
- 
- 	.enable			= regulator_enable_regmap,
- 	.disable		= regulator_disable_regmap,
--	.is_enabled		= regulator_is_enabled_regmap,
-+	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
- 
- 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
- 
-@@ -994,7 +994,7 @@ static const struct regulator_ops rk806_ops_pldo = {
- 
- 	.enable			= regulator_enable_regmap,
- 	.disable		= regulator_disable_regmap,
--	.is_enabled		= regulator_is_enabled_regmap,
-+	.is_enabled		= rk8xx_is_enabled_wmsk_regmap,
- 
- 	.set_ramp_delay		= regulator_set_ramp_delay_regmap,
- 
+This commit adds optional clocks and operating-points-v2 properties to the
+Airoha EN7581 NPU binding. It makes the two properties depend on each other
+through dependentRequired. It also extends the example with a three-entry
+OPP table (400/600/720 MHz) and the EN7523_CLK_NPU clock.
 
----
-base-commit: f0457033b41dc8e59db6532666f1f9024c1b4418
-change-id: 20261225-b4-rk806-ldo-is-enabled-e4c0ca0c55df
+> diff --git a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> index aefa19c5b4246..105ef76efacd3 100644
+> --- a/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
+> +++ b/Documentation/devicetree/bindings/net/airoha,en7581-npu.yaml
 
-Best regards,
---  
-Ruiqi Liu <Pnut@vip.qq.com>
+[ ... ]
 
+> @@ -64,18 +67,43 @@ properties:
+>        - description: Firmware name of RiscV core
+>        - description: Firmware name of Data section
+>  
+> +  operating-points-v2:
+> +    maxItems: 1
+> +
+>  required:
+>    - compatible
+>    - reg
+>    - interrupts
+>    - memory-region
+>  
+> +dependentRequired:
+> +  clocks: [operating-points-v2]
+> +  operating-points-v2: [clocks]
 
+[Severity: Low]
+Is the forward direction of this dependency (clocks: [operating-points-v2])
+needed?
+
+The NPU clock is an input to the block whether or not the OS scales it.
+With this rule, a node that describes only the clock, for enabling and
+gating without DVFS, fails dt_binding_check. The same applies to
+airoha,an7583-npu, which uses this schema.
+
+Later in the series, "net: airoha: npu: attach passive devfreq scaling"
+handles exactly that case.
+
+airoha_npu_probe():
+    clk = devm_clk_get_optional_enabled(dev, NULL);
+
+airoha_npu_devfreq_probe():
+    ret = dev_pm_opp_of_add_table(dev);
+    if (ret) {
+        devres_free(ctx);
+        if (ret == -ENODEV)
+            return 0;
+
+So the driver accepts a clock with no OPP table, but the schema rejects it.
+
+The reverse direction (operating-points-v2: [clocks]) makes sense, since a
+clock-scaled OPP table needs the clock. Would keeping only that direction be
+enough? The commit message also doesn't mention the two-way requirement.
+
+> +
+>  additionalProperties: false
+>  
+>  examples:
+>    - |
+> +    #include <dt-bindings/clock/en7523-clk.h>
+>      #include <dt-bindings/interrupt-controller/arm-gic.h>
+>      #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    npu_opp_table: opp-table-npu {
+> +      compatible = "operating-points-v2";
+> +
+> +      opp-400000000 {
+> +        opp-hz = /bits/ 64 <400000000>;
+> +      };
+> +
+> +      opp-600000000 {
+> +        opp-hz = /bits/ 64 <600000000>;
+> +      };
+> +
+> +      opp-720000000 {
+> +        opp-hz = /bits/ 64 <720000000>;
+> +      };
+> +    };
+> +
+>      soc {
+>        #address-cells = <2>;
+>        #size-cells = <2>;
+> @@ -83,6 +111,7 @@ examples:
+>        npu@1e900000 {
+>          compatible = "airoha,en7581-npu";
+>          reg = <0 0x1e900000 0 0x313000>;
+> +        clocks = <&scuclk EN7523_CLK_NPU>;
+
+[Severity: Medium]
+Can this clock actually switch between the OPPs in the example table?
+
+In drivers/clk/clk-en7523.c, en7581_register_clocks() reads
+REG_NPU_CLK_DIV_SEL once at probe. It then registers EN7523_CLK_NPU as a
+fixed-rate clock:
+
+drivers/clk/clk-en7523.c:en7581_register_clocks() {
+    ...
+		rate /= en7523_get_div(desc, val);
+
+		hw = clk_hw_register_fixed_rate(dev, desc->name, NULL, 0, rate);
+    ...
+}
+
+The clock has no rate ops and no CLK_SET_RATE_PARENT, so clk_round_rate()
+always returns the rate set at boot.
+
+The later patch "net: airoha: npu: attach passive devfreq scaling" adds
+this to airoha_npu_devfreq_target():
+
+    rounded_rate = clk_round_rate(ctx->clk, rate);
+    if (rounded_rate < 0)
+        return rounded_rate;
+    if (rounded_rate != rate)
+        return -EINVAL;
+
+So every OPP except the rate the bootloader programmed fails. The passive
+governor sets an initial target when it starts. If that target is a
+different OPP, governor start fails and so does probe:
+
+airoha_npu_probe()
+  airoha_npu_devfreq_probe()
+    devm_devfreq_add_device()
+      passive governor DEVFREQ_GOV_START
+        devfreq_update_target()
+          airoha_npu_devfreq_target()
+            -> -EINVAL
+
+When that happens, the NPU is not available. If the initial OPP does match
+the boot rate, each later CPU frequency change that maps to another NPU OPP
+logs "failed to update the frequency" and the NPU frequency stays the same.
+
+The binding requires clocks and operating-points-v2 together. Does
+clk-en7523 first need rate-setting support for the NPU mux/divider? The
+commit message doesn't mention that dependency.
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222153711.369425-1-ansuelsmth%40gmail.com
 
