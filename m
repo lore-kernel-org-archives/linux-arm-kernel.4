@@ -2,64 +2,157 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F3E6606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 00:08:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E76606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 01:01:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3QHMmz2D;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZdAbObzx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UuYzIrHz;
+	dkim=pass (2048-bit key, unprotected) header.d=aspeedtech.com header.i=@aspeedtech.com header.a=rsa-sha256 header.s=selector1 header.b=RDFzB3Xk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
-	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=48heefLwa6Sjhmxf89ICBOU3DnvnSeuYFq8w0yKlupE=; b=3QHMmz2DgmfWAvm+553Jhd0Z9u
-	ny2kDzZto1zL6LnEr231ze4OSac/47jBtNDhCb9V0KOJkEavcK5Uw5T1etbfY3cTlsBqT3Xai18ND
-	IVvzVbSzGjIcG4MzENFGbOLl14Geu6kwcqkhldC9y98s8nXaQmPs67lIvyyT7gT4IhFTEkKcA5tkV
-	WQl7WedfvoJgRaRuiwP7gGngwoK5vv9drb5jp1h+85MRBXkRCa8ov+3r9d3t4FtYQHh6Ahv4A6zsA
-	fzSTKkjYLGo1gmJw61cmox4SR3L8nKvkNQfrKyBJYugB+pwag8enonUUC4GnkSZL210MUqqddDXfO
-	POucfYWg==;
+	bh=VSJvv9xtleoKZkwHVOm/be+jSnxrLhA+DlhjF2bT0ks=; b=UuYzIrHzrcUcPDcS4+rGJLRix7
+	3a6OM3P7lte07/IPvwXsVEtsZIvz7Z3fcJvJKyhISLG4DEtIvaBbzqVWoQMHv3Hl9+gfkwxqw9qRW
+	yaIdf3hfY7OGI5tzIqOc1adFKxFqq7UNpSR9PcasiEFF2lNIJXy9uNL8FbX8SIcLHZd+KLphyy26b
+	1WmgfdO5K1h1K1dKSZqJHgz1sLxg2t/Qny78fLPDND50WQPI/Cb/sIoYXl9FpNpbPrSJ1R1RlWdmC
+	U1YML473HGvOuxsAk9M32MVQe+Q4HOb1AIZpQzfD7dRwUk3vwlutzm7RquZ5XCaIwcHT9uu6btAqb
+	qufwbx2w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgWND-0000000EDti-086s;
-	Thu, 24 Dec 2026 00:07:59 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xgXCv-0000000EFZ8-2gvD;
+	Thu, 24 Dec 2026 01:01:27 +0000
+Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgWN3-0000000EDsj-2nj2
+	id 1xgXCn-0000000EFYa-193Z
 	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 00:07:49 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 31A794408F;
-	Thu, 24 Dec 2026 00:07:49 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 76BD11F000DA;
-	Thu, 24 Dec 2026 00:07:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798070869;
-	bh=48heefLwa6Sjhmxf89ICBOU3DnvnSeuYFq8w0yKlupE=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZdAbObzxq9eIqn6LR6slcQUziibaXC3bIcj8Kz3WpzeJWbx9IHRP/VGsKtGISfzln
-	 rXPhT6wMcyRW8noe1UEvfVPGsHacT+bXKjsDW9NdrYJKwEcYklJjvfk4oYWBs1op/J
-	 eVR11MvRCwQZSUWArtZvwzPm1Sk4Sj34XvEl+QHUWIdqrKBzxm/KtwUHWWV8GqOJm3
-	 D7Sas49u7UMdUZnRjkWTjpn525Z/i79YuW1Ch2YSHL7ZXdFFmioTvu0tFetzBPwsIq
-	 KGMDKTb532oFaUkB5EkZFPBIhwj25vp7bhamUjzHMkwKrfgC+Vjh/u5RNkN9+m1X62
-	 btnQg9F9xenrw==
-Subject: Re: [PATCH can-next v4 2/2] can: sun4i_can: add system suspend and resume
-From: netdev-bot+sashiko@kernel.org
-To: angelo.compagnucci@gmail.com
-Cc: mkl@pengutronix.de, mailhol@kernel.org, wens@kernel.org,
- jernej.skrabec@gmail.com, samuel@sholland.org, linux-can@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev,
- kuba@kernel.org
-Date: Thu, 24 Dec 2026 00:07:48 +0000
-Message-ID: <179807086803.3130.7861720596636807398@kernel.org>
-In-Reply-To: <20261222105708.1119102-3-angelo.compagnucci@gmail.com>
-References: <20261222105708.1119102-3-angelo.compagnucci@gmail.com>
-X-sashiko-severity: Medium
+	Thu, 24 Dec 2026 01:01:21 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=rYn2CaDIXK2OHKKaD97DdfXvuVDAwiC1sUS+B0gvCay4xHT/6x+xqCZBHSzTkalwVvLsFQJ3ou5tbd21s1pH3A8/TYrJ/TlRIf9ppZ0UR6eme0bsQkUQSrIg21r3FlzQ8GUM9hKmqJOXXtxCIXgj2+mAOQOYcz+L64JU+hX2sZScU+8kgw7w5gc8P2ZALuOvYmq9qmq4j4Jt2kYWjqhz7zOHQk5it4fLjeXEfiXIC0FNCjT8/Jes22A2IY6h+lN3fj+7QYlt+JFUACQHEtwWnD5nVR3217YCqGh/SwGcZgmuJ7O2hiHG6wKtGAnCTPF/fMydFBejg3rNnt70iC4YiA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=VSJvv9xtleoKZkwHVOm/be+jSnxrLhA+DlhjF2bT0ks=;
+ b=C/jeIsNSk1GIQErVdpv46R1Pvrze1FtxSqrDdsRVMbyRVFBNxBBj6ZWdOfmfbu1qaghtMLg9YNn/1D+4KRDQADlZjvdBkwJJmGc/DD1iKbSzKIg0Z2g6GX2D+uhFdCS4QL0xn6vHuY17tnczFmsRK5aEx3GUocRa/wrqSDPJfJB7R2COpvBb/MWFEyMpf0LjbDg+bnRlnWGfBeyutm84If05rtdyXtJq8TNyV1FKKiUjC/HQdkVC71ARZ231kmpukfT0juvmZPhd5wjcKp1SVHfdYyxlMIXPnFoK/+Xrla0QcNwXHEj728fqG3RZIApiMdUVx+ITiZbqqweSLq3c6Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=aspeedtech.com; dmarc=pass action=none
+ header.from=aspeedtech.com; dkim=pass header.d=aspeedtech.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=aspeedtech.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=VSJvv9xtleoKZkwHVOm/be+jSnxrLhA+DlhjF2bT0ks=;
+ b=RDFzB3XkVGg9hdf61gCJvPH9aANACpGQLrsZvnLC9SzcKL3Q5WbD39QaLouxmAA0r6pPJ148inbR9N0DegzAsNj8wWrKLrLUm/LjbtiSYxNdv370jy0dbHrOXMtdcP36bCWBjyAmiAapKOrmDq10bXgheZUX186h0aFLsDG9yoqfK4xa8K8THtzMhSeTPFrSUxcYVa9i7fdZA58yPq35P0PUea5IMrQpM4Kk4EI6TNvoa1vBOdBJu0cXdmaCFOMwZ55zuab95RNZXaqHpa/Oxd3JMlOl2flOjvxy8eDMBbCZJAthV0nDJvF1ucZljYqIW0Qg2OQUkUq53I00z4+VZg==
+Received: from PUZPR06MB787491.apcprd06.prod.outlook.com
+ (2603:1096:301:ca::11) by KU2PPFD77119BF5.apcprd06.prod.outlook.com with HTTP
+ via P2P; Thu, 24 Dec 2026 01:00:47 +0000
+Received: from PUZPR06MB787491.apcprd06.prod.outlook.com
+ ([fe80::cb54:55d9:42a2:acac]) by PUZPR06MB787491.apcprd06.prod.outlook.com
+ ([fe80::cb54:55d9:42a2:acac%4]) with mapi id 15.21.0755.012; Thu, 24 Dec 2026
+ 01:00:47 +0000
+From: Ryan Chen <ryan_chen@aspeedtech.com>
+To: Mo Elbadry <elbadrym@google.com>, Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>
+CC: Cooper Huang <cooper_huang@aspeedtech.com>, Joel Stanley <joel@jms.id.au>,
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Billy Tsai
+	<billy_tsai@aspeedtech.com>, Yongbing Chen <yongbingchen@google.com>,
+	"linux-clk@vger.kernel.org" <linux-clk@vger.kernel.org>,
+	"linux-aspeed@lists.ozlabs.org" <linux-aspeed@lists.ozlabs.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock
+ gate parents
+Thread-Topic: [PATCH v5] clk: aspeed: ast2700: Fix orphaned BCLK and MAC clock
+ gate parents
+Thread-Index: AQHdkwP2F5gDxoSIcU+etp+lVyFRBbdrXjbg
+Date: Thu, 24 Dec 2026 01:00:47 +0000
+Message-ID: <PUZPR06MB78749120FCBB93731CC4F1BD26F226A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+References: <1797372954.series_2_clk_ast2700.00.elbadrym@google.com>
+ <1797374303.series_2_clk_ast2700.v2.elbadrym@google.com>
+ <1797378648.series_2_clk_ast2700.withdraw.elbadrym@google.com>
+ <1797531294.series_2_clk_ast2700.ping.elbadrym@google.com>
+ <1797617040.series_2_clk_ast2700.v3.elbadrym@google.com>
+ <PUZPR06MB7874918CEECE8D6FFC9333586FF258A@PUZPR06MB787491.apcprd06.prod.outlook.com>
+ <1798046763.series_2_clk_ast2700.v4.elbadrym@google.com>
+ <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
+In-Reply-To: <1798047305.series_2_clk_ast2700.v5.elbadrym@google.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach: 
+X-MS-TNEF-Correlator: 
+authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=aspeedtech.com;
+x-ms-traffictypediagnostic: PUZPR06MB787491:EE_|KU2PPFD77119BF5:EE_
+x-ms-publictraffictype: Email
+client-request-id: 56245251-723b-41c0-acb2-70bda8463d44
+request-id: acd46892-529f-46dd-f6bb-08df6159584a
+x-ms-office365-filtering-correlation-id: acd46892-529f-46dd-f6bb-08df6159584a
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam: BCL:0;ARA:13230040|366016|23010399003|7416014|376014|1800799024|260925021311599003|18002099003|22082099003|38070700021|10067099003|260925021911599003|260925022911599003|261028144727099003|261026121527099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261102123227099003|261026140227099003|261009221227099003|261009223027099003|56012099006|5023799004|4143699003|3023799007;
+x-microsoft-antispam-message-info: rjYY7OPu++sMS3o4Ut5UJU7BXl8VCCK3i6Kn5BVu5Uh0WOV6DUgyQLRpOCSTzMv/UETDC1M8n2MKPhik3iDbDMoiLBXW0NWMFbcq7nc0mPH3c/S9psGHYKRh+xQ28BbGzSj0AX6ziCty3HER4ldHpYw56OFoWtGozQfFU6M8G7sbMxIKtkGh6Kwoj+OuP6qTh0BKsPy3p83nMUKXwwC5lc17RUCMkD5y+ipO00NiXrZr4vspdBSOhDEc35ozMreWfHLtrvUBbwPOajLYb35qmQgkDtVwTA+mMFP5yGNgP7ru+Ay2TILA6X1xctclYxm2gj5sBgBbc4VwuTfqagstW8o401xEtzMSLYTk+BZdHa1USr4b426rWOEzrwwPd+t61AloTmEbBi/WTcSamXefOQc4uKODOgg6Qz8OQhFu2fPhDxwM0iqP0RRQ25MawWFmdgi/8nrxwwawFpoRHKO3QZDaWuyAVlPkgdBdd8j7YTaVJo2ZUd/Lai8srSFplITYMRHYZHvNMvSKImd6dcCi0n4YUlcJyZ6czIzSeFmTzxCv3DcA4qIjONTDY49eX0lHP9da6hYBNoCdKcEZr5ZmtQpStSblMzxYs4/o/xgmzmitirRnphZQ6/E0mdCgfP+Fh+LH/hijwA3TjYtoPrmEDM+xiWj5raWwd5W7bUFMgYI=
+x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:zh-tw;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(7416014)(376014)(1800799024)(260925021311599003)(18002099003)(22082099003)(38070700021)(10067099003)(260925021911599003)(260925022911599003)(261028144727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261102123227099003)(261026140227099003)(261009221227099003)(261009223027099003)(56012099006)(5023799004)(4143699003)(3023799007);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0: =?utf-8?B?UUVBZ0JxdlM5Ny9oWDl1ditaeEg4Mkt3VU5OcVNhU05BRTVpRmJZMW1ONlE0?=
+ =?utf-8?B?TGllTjdIWCtzbEduTGhacWhxRjJCY1ltWGZCMUNpcitKOFoxcHcvbGNhSGJ6?=
+ =?utf-8?B?MmhSVGh2eWZkVk43Y3pYZlA0VThWcHl0Z0RVRyt5N29RenZDN3Fad2JzMnda?=
+ =?utf-8?B?Y0Q0dUc0cXVuVS8ycnc0Yk1yMXBIMmdoc1l2SzMwS3hUZWdDNm41TEJBcnZt?=
+ =?utf-8?B?REladjUxNi9SaEE5Wlo4aDFubDhrYW5DcGsxbTZOWWl5R3dsSHRrRE5aWjFi?=
+ =?utf-8?B?Z0tVckp1WFZVeitLQjh6THZXVHYwSU5YTWhNYVVrejlWa09YNUFOTnRzMVMy?=
+ =?utf-8?B?dC9YYVdoYU1kS1FFWXVKV3F3WEV3WEtFMkpHbk5Gcm1YWVM2aEoxQ2xHc0tj?=
+ =?utf-8?B?aVhNRVRkTm9vY2dpYjd3aW1zVjNxR0hIMnZSZDBBWERMZ0Nxemd5WGpCcmQy?=
+ =?utf-8?B?MU1WeDJzZnRrSkZuNHpsL2VCQ2FmNzdVQlpmK2Z5eGx2c2tiMzlSeGFaRmlQ?=
+ =?utf-8?B?LzJiV0lySEhCcjFLUnJRbXFJWUowQk9iSVk3b1FFM0VjY0dxZk5LVkRLQjQy?=
+ =?utf-8?B?ZkQ0S1Y3V0d4T3M3eDFQT0RmaHN2dHBxY2Fra2JyNnE5UngzNDk3Z1pIQXlF?=
+ =?utf-8?B?MktrbHAyL1dhRVVNQnBiTGN0U01veG1PWnZLdVl4Y0dqb2VJVnRBWUVTbWow?=
+ =?utf-8?B?WHFRSWRYZ012SFE3ZnZxeDhxbDBrVEFzZlAwbFFwVHBaRmdUOWVOQWIxTDVx?=
+ =?utf-8?B?RU9aMlFwT2lVRUlrQlFnQkNFaGVqbUFUSHVwVTNRZDFrcFM4YWZxbmNJc2Rh?=
+ =?utf-8?B?NXBGaUhWZllhYVBFekN0bDJuZkVoTkdZN2ZOYmZTdm16NmtNQncxeFNzSzh0?=
+ =?utf-8?B?elRZa3RzMUpBMk8zMkU1OVhRNDFPbU5wK1REdHBJek9Zb0l3eVlXZXErK2FQ?=
+ =?utf-8?B?RHNXQjhIcW9nM1FuWGVSREF3WnlCbmJ2ZDFlRkZva2drRHBQTlM3S0JYZENt?=
+ =?utf-8?B?aWxHaTJxeDd1OEZoWVFnWnBrT3BYbUNDaU9zVFZtaEZMcG1saFFSZjU2T0pz?=
+ =?utf-8?B?enlKM0xtNWJkU284ZktDbFlrYjJuVnZDcTRHMnJqbFlUOFp1MHZ4QWlhK1Vo?=
+ =?utf-8?B?bmtlbnNvMUMvRG5GSWF1Q3AvWkZKWWpaYnhJNXpmb1drRE5sTmtKUmY4U01S?=
+ =?utf-8?B?NVZseGZzL3huRllrWHkwaDc2L2p0N0t0eG1ETG9oRUtXclpHUkFlR1FDVnRI?=
+ =?utf-8?B?aDc1elNhd1BFOG5VYXNneDYvYmM0d3psQWJmYlNHWHQ1MVYxMjZtcmowT1dG?=
+ =?utf-8?B?TTRieERyd3J4TnM1dDJ4Mk0wWnZGcndNUjc2QW1FQ0VoMEdiMFFYQzhNUUpU?=
+ =?utf-8?B?eFprYzRTZjNhZVBuelBYb0c0TUtFNEtCa2FBdzBiSk5nck93T1MwWjZHV3o1?=
+ =?utf-8?B?R09WL0ZIVmFPbzl1d2grY1VRZ2llQmVsalZOZHp1RUJBQmYxbXdQUkJkYU8w?=
+ =?utf-8?B?dDBsa0lsYXBPbTZyZk9WRjVXcmNnTVRwenNNUXNCcTVFN3dDbkVkRkdUbW9r?=
+ =?utf-8?B?ZFNQQVhFelJaTW5qeEM5ckNHRGhLYW9OS3MxZVNPU0YvbHpBRWNzUHlLOVFi?=
+ =?utf-8?B?RDgxNjJJRjlnU3RnclNMbEllbERrRHhRSjRIOVEybVMyTmJUbUU2K3crazZQ?=
+ =?utf-8?B?emw3MmUwei9LSytjUWEzOXVJMnl5ekxtOHJURWdXc2dudHpiU1h2SXZWakZX?=
+ =?utf-8?B?VXo0T0NIM1RLRE5xVVpkMU9xVnJSVFVNQzVieEtaSk02NDBSajJzNGtkY3B3?=
+ =?utf-8?B?Y1ZYdHBaWmZ3eW82L3UwTHRTRGlBdjljQUlod2MxQ0VTeUYwSTIzQWpZbGtO?=
+ =?utf-8?B?SnFHYm5IbGNPT1didStKSmM4Ym9Kd1VaSEZwNDc1VjRpSlFleDgrN3d6dWxX?=
+ =?utf-8?B?ZFdSN3JwdWJJWEU2N3dqNzJHR0RSZlBrYm5BK1o5c0hpYmZGNC9lTTdCczFM?=
+ =?utf-8?B?S1lOUXlJVTlzeHlac0hDK2lNZlluLzJxN1VXdmgwaGdCY05yL2lRSHAvQkcw?=
+ =?utf-8?B?M0h0cFhhNEVFQUk1cERkSVA1WTBSYmNQV2ZkbnpsTnJDVk1sYk1POHNpbXVt?=
+ =?utf-8?B?UjJzZVFIQWlHaUs0TElTN2NsVy9BYk1hMnl3U21NdDBzMXFMZkY3aGEwNzRW?=
+ =?utf-8?B?V0VybGZpVUZ5VmM3emdyS3R5TE8rTHJWSXZTRGViT0EyM1h2TlJwTTNLT1hO?=
+ =?utf-8?B?OVFRVVQ4OEQ3QituL3lJOWJNT04rTE5WRTA1QlUwTFh1UWpWb3U3RlZ5eDhJ?=
+ =?utf-8?B?RndDVHp4eFA4blc5enJIRUdyNzl6NzNKVUFDVEZyRXptbFJZUU8wUT09?=
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: base64
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-OriginatorOrg: aspeedtech.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: PUZPR06MB787491.apcprd06.prod.outlook.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: acd46892-529f-46dd-f6bb-08df6159584a
+X-MS-Exchange-CrossTenant-originalarrivaltime: 24 Dec 2026 01:00:47.0961
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: 43d4aa98-e35b-4575-8939-080e90d5a249
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: WPKfOsLk2NOjN4sPAyDBgECi4XBI2Sjp3cjMwSOT1vd+/64hfgtlUS1jPriSoYzCcZ270lG4GdwTAo/8NvYTdaRuIcGREWHUSkIUgGQq2XU=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: KU2PPFD77119BF5
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_170118_637412_586C6304 
+X-CRM114-Status: GOOD (  25.45  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,387 +163,145 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thank you for your contribution! Sashiko AI review found 8 potential
-issue(s) to consider.
-
-Critical: 0 · High: 0 · Medium: 5 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] sun4ican_suspend() calls disable_irq() first, then issues
-  SUN4I_CMD_ABORT_REQ and polls until !SUN4I_STA_TRANS_BUSY.
-- [Medium] sun4ican_resume() returns early at line 964 if
-  reset_control_deassert() fails and at line 971 if clk_prepare_enable()…
-- [Medium] sun4ican_suspend() masks the IRQ line (disable_irq(), line
-  924) and then issues SUN4I_CMD_ABORT_REQ and polls while…
-- [Medium] sun4ican_suspend() and sun4ican_resume() check netif_running()
-  and then change the clock enable count, the reset line, the IRQ…
-- [Medium] can: sun4i_can: TX abort poll in sun4ican_suspend() skips
-  SUN4I_STA_TBUF_RDY
-- [Low] The commit message says a bus-off controller "starts again too,
-  and gets its carrier back, as the other CAN drivers do on resume".
-- [Low] In sun4ican_suspend() the comment above
-  clk_disable_unprepare()/reset_control_assert() says "As in close.
-- [Low] can: sun4i_can: missing netif_carrier_off() on resume start
-  failure
-
---
-
-can: sun4i_can: add system suspend and resume
-
-This commit adds system sleep callbacks to the sun4i_can driver. On
-suspend it masks the IRQ, detaches the device, aborts a pending TX
-request, enters reset mode, flushes the echo skb and gates the clock and
-reset. On resume it releases the reset, enables the clock, restarts the
-controller (also after bus-off), turns the carrier on and reattaches the
-device.
-
-> diff --git a/drivers/net/can/sun4i_can.c b/drivers/net/can/sun4i_can.c
-> index 7765f4ef6ac89..f846293fa7131 100644
-> --- a/drivers/net/can/sun4i_can.c
-> +++ b/drivers/net/can/sun4i_can.c
-
-[ ... ]
-
-> @@ -911,10 +912,95 @@ static int sun4ican_probe(struct platform_device *pdev)
->  	return err;
->  }
->  
-> +static int sun4ican_suspend(struct device *device)
-> +{
-> +	struct net_device *dev = dev_get_drvdata(device);
-> +	struct sun4ican_priv *priv = netdev_priv(dev);
-> +	u32 sta;
-> +
-> +	if (!netif_running(dev))
-> +		return 0;
-> +
-> +	disable_irq(dev->irq);
-
-[Severity: Medium]
-Can this netif_running() check race with sun4ican_close()?
-
-sun4ican_suspend() and sun4ican_resume() check netif_running() and then
-change the clock enable count, the reset line, the IRQ disable depth and
-the present/queue state without holding RTNL. sun4ican_open() and
-sun4ican_close() change the same state under RTNL.
-
-During system suspend only userspace and freezable threads and workqueues
-are frozen. netns_wq is created with create_singlethread_workqueue("netns")
-and is not freezable. That means cleanup_net() can call dev_close() on a
-CAN device that is being moved back to init_net while these callbacks run,
-or between suspend and resume.
-
-If sun4ican_close() runs after sun4ican_suspend():
-
-sun4ican_close()
-    netif_stop_queue(dev);
-    sun4i_can_stop(dev);               <- MMIO with clock gated / in reset
-    clk_disable_unprepare(priv->clk);  <- second disable, clk core WARNs
-    reset_control_assert(priv->reset);
-
-The device is then left detached, and a later dev_open() fails with
--ENODEV in __dev_open().
-
-The changelog says rtnl_lock() was left out on purpose, to match flexcan,
-rcar_can and bxcan. Some other network drivers, for example
-fec_suspend(), take rtnl_lock() around this check. Would that make sense
-here?
-
-> +	cancel_delayed_work_sync(&priv->can.restart_work);
-> +	netif_device_detach(dev);
-> +	netif_tx_disable(dev);
-> +
-> +	/* Reset mode keeps a pending TX request, and the controller would
-> +	 * send it again on resume. Cancel it, and wait for the end of the
-> +	 * frame on the bus.
-> +	 */
-> +	sun4i_can_write_cmdreg(priv, SUN4I_CMD_ABORT_REQ);
-> +	if (readl_poll_timeout(priv->base + SUN4I_REG_STA_ADDR, sta,
-> +			       !(sta & SUN4I_STA_TRANS_BUSY) ||
-> +			       (sta & SUN4I_STA_BUS_OFF), 100,
-> +			       20 * USEC_PER_MSEC))
-> +		netdev_warn(dev, "could not abort the TX request\n");
-
-[Severity: Medium]
-Does this poll wait for the abort to take effect?
-
-SUN4I_STA_TRANS_BUSY only says that the controller is sending on the
-bus right now. A request that sun4ican_start_xmit() has queued, but
-that is still waiting because another node is sending, or the bus is
-in intermission or arbitration, has both SUN4I_STA_TBUF_RDY and
-SUN4I_STA_TRANS_BUSY clear.
-
-In that case the first readl() after SUN4I_CMD_ABORT_REQ already
-meets the exit condition. sun4i_can_stop() then enters reset mode
-before the abort has released the TX buffer.
-
-On A10 and A20, priv->reset is NULL, so the request stays latched.
-can_flush_echo_skb() has just counted the frame as dropped, but it
-could still be sent on resume. That is the case the abort was added
-for.
-
-Waiting for SUN4I_STA_TBUF_RDY (or bus-off) seems closer to what the
-comment describes. Would that work on this controller?
-
-There is a second case. If sun4i_can_start() failed in an earlier
-sun4ican_resume(), sun4i_can_stop() left the controller in reset mode
-while netif_running() is still true. The status register is
-documented as:
-
-    /* status register (r)
-     * offset:0x0008 default:0x0000_003c
-     */
-
-0x3c has SUN4I_STA_TRANS_BUSY (BIT(5)) set and SUN4I_STA_BUS_OFF
-clear, as on the SJA1000 in reset mode. The next sun4ican_suspend()
-would then always wait the full 20 ms and print "could not abort the
-TX request" for a controller that has nothing to abort.
-
-0x3c also has SUN4I_STA_TBUF_RDY set, so a poll on that bit would
-return at once in this state. Alternatively, should the abort and
-poll be skipped when priv->can.state is CAN_STATE_STOPPED?
-
-[Severity: Medium]
-Can the abort and poll here latch interrupt flags that are never
-acknowledged?
-
-At this point disable_irq() has masked the IRQ line, but
-SUN4I_REG_INTEN_ADDR is still armed (0xFF or 0x7F). It is only cleared
-later, by sun4i_can_stop().
-
-When the TX buffer is released, either by the abort or by a frame that
-finishes during the poll, SUN4I_INT_TBUF_VLD (and possibly error flags)
-could latch in SUN4I_REG_INT_ADDR.
-
-The only write-1-to-clear of SUN4I_REG_INT_ADDR in the driver is in
-sun4i_can_interrupt(). On R40/D1 the reset pulse resets the block. On
-A10/A20 priv->reset is NULL, and neither sun4i_can_stop() nor
-sun4i_can_start() clears INT.
-
-On resume, sun4i_can_start() re-arms INTEN, and the queue is woken before
-the IRQ is enabled:
-
-sun4ican_resume()
-    __netif_tx_lock_bh(txq);
-    netif_device_attach(dev);       <- wakes the queue
-    ...
-    __netif_tx_unlock_bh(txq);      <- NET_TX softirq may run xmit,
-                                       filling echo_skb[0]
-    enable_irq(dev->irq);           <- stale TBUF_VLD serviced
-
-sun4i_can_interrupt() then does:
-
-    if (isrc & SUN4I_INT_TBUF_VLD) {
-        /* transmission complete interrupt */
-        stats->tx_bytes += can_get_echo_skb(dev, 0, NULL);
-        stats->tx_packets++;
-        netif_wake_queue(dev);
-    }
-
-Wouldn't this complete the new frame's echo before the frame is sent,
-and wake the queue while the hardware TX buffer is still busy? The next
-xmit would overwrite the buffer, and later TX-done interrupts would be
-charged to the wrong echo.
-
-This depends on the controller keeping SUN4I_REG_INT_ADDR across reset
-mode and clock gating. I couldn't confirm that from public documentation,
-but the v3 changelog does mention stale TX done and error interrupts on
-resume.
-
-Would clearing INTEN before the abort, or clearing SUN4I_REG_INT_ADDR in
-sun4i_can_start(), avoid this?
-
-> +	sun4i_can_stop(dev);
-> +	can_flush_echo_skb(dev);
-
-[Severity: Medium]
-Does this count a frame that was actually sent as dropped?
-
-The comment above says the poll waits for "the end of the frame on the
-bus", so a frame already on the wire is expected to finish. After the
-poll, can_flush_echo_skb() runs unconditionally:
-
-can_flush_echo_skb()
-    kfree_skb(priv->echo_skb[i]);
-    priv->echo_skb[i] = NULL;
-    stats->tx_dropped++;
-    stats->tx_aborted_errors++;
-
-The IRQ is disabled, so the TBUF_VLD path in sun4i_can_interrupt() cannot
-call can_get_echo_skb() for this frame. A frame that was ACKed on the bus
-is therefore freed and counted in tx_dropped and tx_aborted_errors.
-tx_packets and tx_bytes miss it, and its local echo never reaches
-CAN_RAW_RECV_OWN_MSGS, ISO-TP or J1939 users.
-
-The commit message says only "the frame still waiting in the TX buffer"
-is dropped. Should the code check whether the transmission completed,
-for example through SUN4I_STA_TRANS_OVER or a latched SUN4I_INT_TBUF_VLD,
-and deliver the echo in that case?
-
-> +
-> +	/* As in close. The reset also clears the error counters. */
-> +	clk_disable_unprepare(priv->clk);
-> +	reset_control_assert(priv->reset);
-
-[Severity: Low]
-Is this comment accurate on A10 and A20?
-
-Both "allwinner,sun4i-a10-can" and "allwinner,sun7i-a20-can" use
-sun4ican_quirks_a10, which has .has_reset = false. priv->reset stays
-NULL, and reset_control_assert(NULL) just returns 0.
-
-sun4ican_get_berr_counter() also enables the clock itself before it
-reads SUN4I_REG_ERRC_ADDR, so gating the clock doesn't hide the counters
-either.
-
-On those SoCs the counters are only cleared when sun4i_can_start()
-writes 0 to SUN4I_REG_ERRC_ADDR on resume. The same goes for the commit
-message ("The reset also clears the error counters") and the v4
-changelog ("The error counters read 0 in the meantime").
-
-> +
-> +	priv->can.state = CAN_STATE_SLEEPING;
-> +
-> +	return 0;
-> +}
-> +
-> +static int sun4ican_resume(struct device *device)
-> +{
-
-[ ... ]
-
-> +	err = reset_control_deassert(priv->reset);
-> +	if (err) {
-> +		netdev_err(dev, "could not deassert CAN reset\n");
-> +		return err;
-> +	}
-> +
-> +	err = clk_prepare_enable(priv->clk);
-> +	if (err) {
-> +		netdev_err(dev, "could not enable CAN peripheral clock\n");
-> +		reset_control_assert(priv->reset);
-> +		return err;
-> +	}
-
-[Severity: Medium]
-What state is the device left in when either of these early returns is
-taken?
-
-Both returns skip netif_device_attach() and enable_irq(). They leave the
-clock gated and the reset asserted, while netif_running() is still true.
-
-If the interface is then brought down, sun4ican_close() calls
-sun4i_can_stop() on a gated block. It then calls clk_disable_unprepare()
-on a clock that is already disabled, which triggers the clk core "already
-disabled" WARN and underflows the prepare count.
-
-If the interface is brought up again, __dev_open() returns -ENODEV
-because the device isn't present:
-
-    if (!netif_device_present(dev))
-        return -ENODEV;
-
-Both PM callbacks return early on !netif_running(), so nothing calls
-netif_device_attach() again until the driver is rebound.
-
-If the interface stays up through another suspend/resume cycle,
-sun4ican_suspend() calls disable_irq() again (depth 2) and
-clk_disable_unprepare() again. A successful resume then calls
-enable_irq() only once, so the IRQ stays masked.
-
-The changelog says these calls don't fail on sunxi. Could these error
-paths still leave the device in a state that sun4ican_close() and a
-later suspend can handle, as the sun4i_can_start() failure path does?
-
-> +
-> +	/* Start the controller again, also if it was bus-off */
-> +	err = sun4i_can_start(dev);
-> +	if (err) {
-> +		netdev_err(dev, "could not start CAN peripheral\n");
-> +		sun4i_can_stop(dev);
-> +	} else {
-> +		netif_carrier_on(dev);
-> +	}
-
-[Severity: Low]
-If sun4i_can_start() fails here, sun4i_can_stop() leaves the
-controller in reset mode, priv->can.state is CAN_STATE_STOPPED, and
-the TX queue is stopped below. Nothing turns the carrier off, though.
-
-sun4ican_suspend() doesn't touch the carrier either. For an interface
-that was not bus-off before the suspend, netif_carrier_ok() stays
-true. Userspace then sees LOWER_UP and IFF_RUNNING for a controller
-that is off the bus. This lasts until the interface is brought down
-and up and open_candev() sets the carrier again.
-
-The CAN core handles the same failure in can_restart() like this:
-
-    netif_carrier_on(dev);
-    err = priv->do_set_mode(dev, CAN_MODE_START);
-    if (err) {
-        netdev_err(dev, "Restart failed, error %pe\n", ERR_PTR(err));
-        netif_carrier_off(dev);
-
-        return err;
-    }
-
-Should this error branch call netif_carrier_off() too? The link state
-would then match what the commit message says happens when the
-controller doesn't start.
-
-[Severity: Low]
-The commit message says:
-
-    A controller that was bus-off starts again too, and gets its carrier
-    back, as the other CAN drivers do on resume.
-
-The v4 changelog names flexcan, rcar_can and bxcan as the precedent. Is
-that accurate for the carrier part? None of those drivers calls
-netif_carrier_on() on resume. For example, rcar_can_resume() does:
-
-    rcar_can_start(ndev);
-
-    netif_device_attach(ndev);
-    netif_start_queue(ndev);
-
-In drivers/net/can/ the only other callers of netif_carrier_on() are
-grcan, vxcan, kvaser_usb_leaf and the CAN core in can_restart() and
-open_candev().
-
-This also restarts a bus-off controller outside can_restart(), which
-does:
-
-    skb = alloc_can_err_skb(dev, &cf);
-    if (skb) {
-        cf->can_id |= CAN_ERR_RESTARTED;
-        netif_rx(skb);
-    }
-
-    /* Now restart the device */
-    netif_carrier_on(dev);
-    err = priv->do_set_mode(dev, CAN_MODE_START);
-    ...
-        priv->can_stats.restarts++;
-
-So with restart-ms set to 0, where the user is expected to restart the
-controller by hand, a suspend/resume cycle restarts it with no
-CAN_ERR_RESTARTED frame and no increment of can_stats.restarts.
-
-Could the commit message be corrected, and also mention that the core
-restart notification is skipped?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222105708.1119102-1-angelo.compagnucci%40gmail.com
+PiBTdWJqZWN0OiBbUEFUQ0ggdjVdIGNsazogYXNwZWVkOiBhc3QyNzAwOiBGaXggb3JwaGFuZWQg
+QkNMSyBhbmQgTUFDIGNsb2NrDQo+IGdhdGUgcGFyZW50cw0KPiANCj4gSW4gZHJpdmVycy9jbGsv
+YXNwZWVkL2Nsay1hc3QyNzAwLmMsIFNDVTBfQ0xLX0dBVEVfQkNMSyAoImJjbGstZ2F0ZSIpIGFu
+ZA0KPiBTQ1UxX0NMS19HQVRFX01BQ3swLDEsMn1DTEsgKCJtYWN7MCwxLDJ9Y2xrLWdhdGUiKSBh
+cmUgcmVnaXN0ZXJlZCB3aXRoDQo+IHBhcmVudF9pZCA9IC0xLCBsZWF2aW5nIHRoZW0gYXMgcGFy
+ZW50bGVzcyByb290IGdhdGVzIHRoYXQgcmVwb3J0DQo+IDAgSHogaW4gdGhlIENvbW1vbiBDbG9j
+ayBGcmFtZXdvcmsuDQo+IA0KPiBPbiBBU1QyNzAwOg0KPiAtIFNDVTBfQ0xLX1NFTDFbMjI6MjBd
+IChTQ1UwIDB4MjgwKSBzZWxlY3RzIHRoZSBQLUJ1cyBCQ0xLIGRpdmlkZXIgZnJvbQ0KPiAgIE1Q
+TEwgYXMgTVBMTCAvICgoZGl2ICsgMSkgKiA0KSAoZGl2aXNvcnMgNC4uMzIsIGRlZmF1bHQgMCA9
+IE1QTEwvNCksDQo+ICAgZ2F0ZWQgYnkgU0NVMF9DTEtfU1RPUFs0XSAoU0NVMCAweDI0MCkuDQo+
+IC0gU0NVMV9DTEtfU1RPUFsxMDo4XSAoU0NVMSAweDI0MCkgZ2F0ZSB0aGUgTUFDIGNvbnRyb2xs
+ZXIgYnVzIGNsb2NrDQo+ICAgKFNDVTFfQ0xLX01BQ0hDTEssIHNlbGVjdGVkIGJ5IFNDVTFfQ0xL
+X1NFTDFbMzE6MjldKSBmb3IgYWxsIHRocmVlDQo+ICAgTUFDIGNvbnRyb2xsZXJzIChNQUMwL01B
+QzEvTUFDMikuDQo+IA0KPiBSZWdpc3RlciBhbiBpbnRlcm5hbCByZWFkLW9ubHkgInNvYzAtYmNs
+ayIgZGl2aWRlciB1c2luZyBhIGRlZGljYXRlZA0KPiBhc3QyNzAwX2JjbGtfZGl2X3RhYmxlICgo
+ZGl2ICsgMSkgKiA0KSB2aWENCj4gZGV2bV9jbGtfaHdfcmVnaXN0ZXJfZGl2aWRlcl90YWJsZV9w
+YXJlbnRfaHcoKSBwYXJlbnRlZCB0bw0KPiBod3NbU0NVMF9DTEtfTVBMTF0gd2hlbiByZWdpc3Rl
+cmluZyBTQ1UwX0NMS19HQVRFX0JDTEssIGFuZCByZXBhcmVudA0KPiBTQ1UxX0NMS19HQVRFX01B
+Q3swLDEsMn1DTEsgdG8gU0NVMV9DTEtfTUFDSENMSy4gVGhlICJzb2MwLWJjbGsiDQo+IGRpdmlk
+ZXIgaXMga2VwdCBpbnRlcm5hbCBiZWNhdXNlIG5vIGNvbnN1bWVyIG5lZWRzIGl0IGRpcmVjdGx5
+LiBTaW5jZQ0KPiBhc3QyNzAwX2Nsa19od19yZWdpc3Rlcl9nYXRlKCkgaXMgYWxyZWFkeSBkZXZt
+LW1hbmFnZWQgb24gY2xrLW5leHQsIExJRk8NCj4gZGV2cmVzIHRlYXJkb3duIHVucmVnaXN0ZXJz
+IGJjbGstZ2F0ZSBiZWZvcmUgc29jMC1iY2xrLCBzb2MwLW1wbGwsIGFuZA0KPiBjbGtfY3RybC4N
+Cg0KSGVsbG8gTW8sDQpQbGVhc2Uga2VlcCB0aGUgY29tbWl0IG1lc3NhZ2Ugc2hvcnQgYW5kIG9u
+bHkgc2F5IHdoeSB0aGUgY2hhbmdlIGlzDQpuZWVkZWQ7IHRoZSBjb2RlIGFscmVhZHkgc2hvd3Mg
+aG93IGl0IGlzIGRvbmUuDQoNCkFsc28gcGxlYXNlIHRlc3QgaXQgb24gQVNUMjcwMCBoYXJkd2Fy
+ZSBhbmQgcHV0IHRoZSBjbGtfc3VtbWFyeQ0Kb3V0cHV0IGZyb20gYmVmb3JlIGFuZCBhZnRlciB0
+aGUgcGF0Y2ggYmVsb3cgdGhlIC0tLSBsaW5lLg0KDQo+IA0KPiBGaXhlczogZmRjMWViNjI0ZGRj
+ICgiY2xrOiBhc3BlZWQ6IGFkZCBBU1QyNzAwIGNsb2NrIGRyaXZlciIpDQo+IFNpZ25lZC1vZmYt
+Ynk6IE1vIEVsYmFkcnkgPGVsYmFkcnltQGdvb2dsZS5jb20+DQo+IC0tLQ0KPiBDaGFuZ2VzIGlu
+IHY1Og0KPiAtIEFkZGVkIEZpeGVzOiBmZGMxZWI2MjRkZGMgKCJjbGs6IGFzcGVlZDogYWRkIEFT
+VDI3MDAgY2xvY2sgZHJpdmVyIikNCj4gICB0cmFpbGVyIChwZXIgU2FzaGlrbyBBSSkuDQo+IC0g
+djQ6DQo+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3JnL3IvMTc5ODA0Njc2My5zZXJpZXNfMl9jbGtf
+YXN0MjcwMC52NC5lbGJhZHJ5bUBnb29nDQo+IGxlLmNvbQ0KPiANCj4gQ2hhbmdlcyBpbiB2NDoN
+Cj4gLSBSZW5hbWVkIGludGVybmFsIGRpdmlkZXIgY2xvY2sgZnJvbSAiYmNsayIgdG8gInNvYzAt
+YmNsayIgdG8gbWF0Y2ggdGhlDQo+ICAgb3RoZXIgU0NVMCBjbG9ja3MgKHBlciBSeWFuIENoZW4p
+Lg0KPiAtIERyb3BwZWQgdGhlIERUIGJpbmRpbmcgQUJJIC8gX19jb3VudGVkX2J5IHJhdGlvbmFs
+ZSBmcm9tIHRoZSBjb21taXQNCj4gICBtZXNzYWdlOyBrZXB0ICJzb2MwLWJjbGsiIGludGVybmFs
+IHNpbXBseSBiZWNhdXNlIG5vIGNvbnN1bWVyIG5lZWRzIGl0DQo+ICAgZGlyZWN0bHkgKHBlciBS
+eWFuIENoZW4pLg0KPiAtIFdyYXBwZWQgdGhlIGNvbW1lbnQgYW5kIE1BQyBnYXRlIHRhYmxlIGxp
+bmVzIHRvIDw9ODAgY29sdW1ucy4gKE5vdGU6IHRoZQ0KPiB2MyBlbWFpbCByZWFjaGVkDQo+ICAg
+dmdlci5rZXJuZWwub3JnIC8gUGF0Y2h3b3JrIHVud3JhcHBlZCwgc28gdGhlIHdyYXBwaW5nIHNl
+ZW4gb24gcmVwbHkNCj4gICBhcHBlYXJzIHRvIGhhdmUgaGFwcGVuZWQgb24gdGhlIHJlY2Vpdmlu
+ZyBtYWlsIGNsaWVudCBzaWRlOyBQYXRjaHdvcmsNCj4gICB2MzoNCj4gaHR0cHM6Ly9wYXRjaHdv
+cmsua2VybmVsLm9yZy9wcm9qZWN0L2xpbnV4LWNsay9wYXRjaC8xNzk3NjE3MDQwLnNlcmllc18y
+X2Nsaw0KPiBfYXN0MjcwMC52My5lbGJhZHJ5bUBnb29nbGUuY29tLykNCj4gLSB2MzoNCj4gaHR0
+cHM6Ly9sb3JlLmtlcm5lbC5vcmcvci8xNzk3NjE3MDQwLnNlcmllc18yX2Nsa19hc3QyNzAwLnYz
+LmVsYmFkcnltQGdvb2cNCj4gbGUuY29tDQo+IC0gdjI6DQo+IGh0dHBzOi8vbG9yZS5rZXJuZWwu
+b3JnL3IvMTc5NzM3NDMwMy5zZXJpZXNfMl9jbGtfYXN0MjcwMC52Mi5lbGJhZHJ5bUBnb29nDQo+
+IGxlLmNvbQ0KPiAtIHYxOg0KPiBodHRwczovL2xvcmUua2VybmVsLm9yZy9yLzE3OTczNzI5NTQu
+c2VyaWVzXzJfY2xrX2FzdDI3MDAuMDAuZWxiYWRyeW1AZ29vDQo+IGdsZS5jb20NCj4gDQo+IFRl
+c3Rpbmc6IGNvbXBpbGUtdGVzdGVkIG9ubHkgYWdhaW5zdCBjbGstbmV4dCAoQVJNNjQsIFc9MSB3
+aXRoIC1XZXJyb3IsIGJvdGgNCj4gQ09ORklHX1BNPXkgKyBDT05GSUdfVUJTQU5fQk9VTkRTPXkg
+YW5kIENPTkZJR19QTT1uKS4gUnVudGltZQ0KPiAvc3lzL2tlcm5lbC9kZWJ1Zy9jbGsvY2xrX3N1
+bW1hcnkgb24gQVNUMjcwMCBoYXJkd2FyZSBoYXMgbm90IGJlZW4NCj4gZXhlcmNpc2VkIHlldC4N
+Cj4gDQo+IERpc2Nsb3N1cmU6IEFuIEFJIGNvZGluZyBhc3Npc3RhbnQgKEdlbWluaSkgYXNzaXN0
+ZWQgd2l0aCBkcmFmdGluZyBhbmQgY29tcGlsZQ0KPiB2ZXJpZmljYXRpb24gYWdhaW5zdCBjbGst
+bmV4dDsgY29kZSBhbmQgcmVnaXN0ZXIgZGVmaW5pdGlvbnMgd2VyZSByZXZpZXdlZCBieSB0aGUN
+Cj4gYXV0aG9yLg0KPiANCj4gIGRyaXZlcnMvY2xrL2FzcGVlZC9jbGstYXN0MjcwMC5jIHwgNTEg
+KysrKysrKysrKysrKysrKysrKysrKysrKysrLS0tLS0NCj4gIDEgZmlsZSBjaGFuZ2VkLCA0NCBp
+bnNlcnRpb25zKCspLCA3IGRlbGV0aW9ucygtKQ0KPiANCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMv
+Y2xrL2FzcGVlZC9jbGstYXN0MjcwMC5jIGIvZHJpdmVycy9jbGsvYXNwZWVkL2Nsay1hc3QyNzAw
+LmMNCj4gaW5kZXggOTYzY2MyNzFlLi5kNzNhNjJlODcgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMv
+Y2xrL2FzcGVlZC9jbGstYXN0MjcwMC5jDQo+ICsrKyBiL2RyaXZlcnMvY2xrL2FzcGVlZC9jbGst
+YXN0MjcwMC5jDQo+IEBAIC0xODMsNiArMTgzLDE4IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3QgY2xr
+X2Rpdl90YWJsZQ0KPiBhc3QyNzAwX2Nsa19kaXZfdGFibGUyW10gPSB7DQo+ICAJeyAwIH0NCj4g
+IH07DQo+IA0KPiArc3RhdGljIGNvbnN0IHN0cnVjdCBjbGtfZGl2X3RhYmxlIGFzdDI3MDBfYmNs
+a19kaXZfdGFibGVbXSA9IHsNCj4gKwl7IDB4MCwgNCB9LA0KPiArCXsgMHgxLCA4IH0sDQo+ICsJ
+eyAweDIsIDEyIH0sDQo+ICsJeyAweDMsIDE2IH0sDQo+ICsJeyAweDQsIDIwIH0sDQo+ICsJeyAw
+eDUsIDI0IH0sDQo+ICsJeyAweDYsIDI4IH0sDQo+ICsJeyAweDcsIDMyIH0sDQo+ICsJeyAwIH0N
+Cj4gK307DQo+ICsNCj4gIHN0YXRpYyBjb25zdCBzdHJ1Y3QgY2xrX2Rpdl90YWJsZSBhc3QyNzAw
+X2hjbGtfZGl2X3RhYmxlW10gPSB7DQo+ICAJeyAweDAsIDYgfSwNCj4gIAl7IDB4MSwgNSB9LA0K
+PiBAQCAtNDEzLDYgKzQyNSw3IEBAIHN0YXRpYyBjb25zdCBzdHJ1Y3QgYXN0MjcwMF9jbGtfaW5m
+bw0KPiBhc3QyNzAwX3NjdTBfY2xrX2luZm9bXSBfX2luaXRjb25zdCA9IHsNCj4gIAlHQVRFX0NM
+SyhTQ1UwX0NMS19HQVRFX0VDTEssIENMS19HQVRFX0FTUEVFRCwgImVjbGstZ2F0ZSIsIC0xLA0K
+PiBTQ1UwX0NMS19TVE9QLCAxLCAwKSwNCj4gIAlHQVRFX0NMSyhTQ1UwX0NMS19HQVRFXzJEQ0xL
+LCBDTEtfR0FURV9BU1BFRUQsICJnY2xrLWdhdGUiLCAtMSwNCj4gU0NVMF9DTEtfU1RPUCwgMiwg
+MCksDQo+ICAJR0FURV9DTEsoU0NVMF9DTEtfR0FURV9WQ0xLLCBDTEtfR0FURV9BU1BFRUQsICJ2
+Y2xrLWdhdGUiLCAtMSwNCj4gU0NVMF9DTEtfU1RPUCwgMywgMCksDQo+ICsJLyogUGFyZW50IG92
+ZXJyaWRkZW4gd2l0aCBpbnRlcm5hbCAic29jMC1iY2xrIiBkaXZpZGVyIGR1cmluZyBwcm9iZSAq
+Lw0KPiAgCUdBVEVfQ0xLKFNDVTBfQ0xLX0dBVEVfQkNMSywgQ0xLX0dBVEVfQVNQRUVELCAiYmNs
+ay1nYXRlIiwgLTEsDQo+ICAJCSBTQ1UwX0NMS19TVE9QLCA0LCBDTEtfSVNfQ1JJVElDQUwpLA0K
+PiAgCUdBVEVfQ0xLKFNDVTBfQ0xLX0dBVEVfVkdBMENMSywgIENMS19HQVRFX0FTUEVFRCwNCj4g
+InZnYTBjbGstZ2F0ZSIsIC0xLCBAQCAtNTQwLDEyICs1NTMsMTIgQEAgc3RhdGljIGNvbnN0IHN0
+cnVjdA0KPiBhc3QyNzAwX2Nsa19pbmZvIGFzdDI3MDBfc2N1MV9jbGtfaW5mb1tdIF9faW5pdGNv
+bnN0ID0gew0KPiAgCQkgU0NVMV9DTEtfU1RPUCwgNiwgQ0xLX0lTX0NSSVRJQ0FMKSwNCj4gIAlH
+QVRFX0NMSyhTQ1UxX0NMS19HQVRFX0xQQ0hDTEssIENMS19HQVRFX0FTUEVFRCwgImxwY2hjbGst
+Z2F0ZSIsDQo+IC0xLA0KPiAgCQkgU0NVMV9DTEtfU1RPUCwgNywgQ0xLX0lTX0NSSVRJQ0FMKSwN
+Cj4gLQlHQVRFX0NMSyhTQ1UxX0NMS19HQVRFX01BQzBDTEssIENMS19HQVRFX0FTUEVFRCwNCj4g
+Im1hYzBjbGstZ2F0ZSIsIC0xLA0KPiAtCQkgU0NVMV9DTEtfU1RPUCwgOCwgMCksDQo+IC0JR0FU
+RV9DTEsoU0NVMV9DTEtfR0FURV9NQUMxQ0xLLCBDTEtfR0FURV9BU1BFRUQsDQo+ICJtYWMxY2xr
+LWdhdGUiLCAtMSwNCj4gLQkJIFNDVTFfQ0xLX1NUT1AsIDksIDApLA0KPiAtCUdBVEVfQ0xLKFND
+VTFfQ0xLX0dBVEVfTUFDMkNMSywgQ0xLX0dBVEVfQVNQRUVELA0KPiAibWFjMmNsay1nYXRlIiwg
+LTEsDQo+IC0JCSBTQ1UxX0NMS19TVE9QLCAxMCwgMCksDQo+ICsJR0FURV9DTEsoU0NVMV9DTEtf
+R0FURV9NQUMwQ0xLLCBDTEtfR0FURV9BU1BFRUQsDQo+ICJtYWMwY2xrLWdhdGUiLA0KPiArCQkg
+U0NVMV9DTEtfTUFDSENMSywgU0NVMV9DTEtfU1RPUCwgOCwgMCksDQo+ICsJR0FURV9DTEsoU0NV
+MV9DTEtfR0FURV9NQUMxQ0xLLCBDTEtfR0FURV9BU1BFRUQsDQo+ICJtYWMxY2xrLWdhdGUiLA0K
+PiArCQkgU0NVMV9DTEtfTUFDSENMSywgU0NVMV9DTEtfU1RPUCwgOSwgMCksDQo+ICsJR0FURV9D
+TEsoU0NVMV9DTEtfR0FURV9NQUMyQ0xLLCBDTEtfR0FURV9BU1BFRUQsDQo+ICJtYWMyY2xrLWdh
+dGUiLA0KPiArCQkgU0NVMV9DTEtfTUFDSENMSywgU0NVMV9DTEtfU1RPUCwgMTAsIDApLA0KPiAg
+CUdBVEVfQ0xLKFNDVTFfQ0xLX0dBVEVfVUFSVDBDTEssIENMS19HQVRFX0FTUEVFRCwNCj4gInVh
+cnQwY2xrLWdhdGUiLCBTQ1UxX0NMS19VQVJUMCwNCj4gIAkJIFNDVTFfQ0xLX1NUT1AsIDExLCBD
+TEtfSVNfQ1JJVElDQUwpLA0KPiAgCUdBVEVfQ0xLKFNDVTFfQ0xLX0dBVEVfVUFSVDFDTEssIENM
+S19HQVRFX0FTUEVFRCwNCj4gInVhcnQxY2xrLWdhdGUiLCBTQ1UxX0NMS19VQVJUMSwgQEAgLTg3
+Myw2ICs4ODYsMjAgQEAgc3RhdGljIGlubGluZSBjb25zdA0KPiBzdHJ1Y3QgY2xrX2h3ICpnZXRf
+cGFyZW50X2h3X29yX251bGwoc3RydWN0IGNsa19odyAqKmh3cywgaW4NCj4gIAkJcmV0dXJuIGh3
+c1tpZHhdOw0KPiAgfQ0KPiANCj4gK3N0YXRpYyBzdHJ1Y3QgY2xrX2h3ICoNCj4gK2FzdDI3MDBf
+c29jMF9yZWdpc3Rlcl9iY2xrX2RpdihzdHJ1Y3QgZGV2aWNlICpkZXYsDQo+ICsJCQkgICAgICAg
+c3RydWN0IGFzdDI3MDBfY2xrX2N0cmwgKmNsa19jdHJsLA0KPiArCQkJICAgICAgIGNvbnN0IHN0
+cnVjdCBjbGtfaHcgKm1wbGxfaHcpIHsNCj4gKwlyZXR1cm4gZGV2bV9jbGtfaHdfcmVnaXN0ZXJf
+ZGl2aWRlcl90YWJsZV9wYXJlbnRfaHcoZGV2LCAic29jMC1iY2xrIiwNCj4gKwkJCQkJCQkgICAg
+bXBsbF9odywgMCwNCj4gKwkJCQkJCQkgICAgY2xrX2N0cmwtPmJhc2UgKyBTQ1UwX0NMS19TRUwx
+LA0KPiArCQkJCQkJCSAgICAyMCwgMywNCj4gKwkJCQkJCQkgICAgQ0xLX0RJVklERVJfUkVBRF9P
+TkxZLA0KPiArCQkJCQkJCSAgICBhc3QyNzAwX2JjbGtfZGl2X3RhYmxlLA0KPiArCQkJCQkJCSAg
+ICAmY2xrX2N0cmwtPmxvY2spOw0KPiArfQ0KPiArDQo+ICBzdGF0aWMgaW50IGFzdDI3MDBfc29j
+X2Nsa19wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNlICpwZGV2KSAgew0KPiAgCWNvbnN0IHN0
+cnVjdCBhc3QyNzAwX2Nsa19kYXRhICpjbGtfZGF0YTsgQEAgLTEwMDAsNyArMTAyNywxNyBAQA0K
+PiBzdGF0aWMgaW50IGFzdDI3MDBfc29jX2Nsa19wcm9iZShzdHJ1Y3QgcGxhdGZvcm1fZGV2aWNl
+ICpwZGV2KQ0KPiAgCQl9IGVsc2UgaWYgKGNsay0+dHlwZSA9PSBDTEtfR0FURV9BU1BFRUQpIHsN
+Cj4gIAkJCWNvbnN0IHN0cnVjdCBhc3QyNzAwX2Nsa19nYXRlX2RhdGEgKmdhdGUgPSAmY2xrLT5k
+YXRhLmdhdGU7DQo+IA0KPiAtCQkJcGh3ID0gZ2V0X3BhcmVudF9od19vcl9udWxsKGh3cywgZ2F0
+ZS0+cGFyZW50X2lkKTsNCj4gKwkJCWlmICghY2xrX2RhdGEtPnNjdSAmJiBpZCA9PSBTQ1UwX0NM
+S19HQVRFX0JDTEspIHsNCj4gKwkJCQlzdHJ1Y3QgY2xrX2h3ICpiY2xrX2h3Ow0KPiArDQo+ICsJ
+CQkJYmNsa19odyA9IGFzdDI3MDBfc29jMF9yZWdpc3Rlcl9iY2xrX2RpdihkZXYsIGNsa19jdHJs
+LA0KPiArCQkJCQkJCQkJIGh3c1tTQ1UwX0NMS19NUExMXSk7DQo+ICsJCQkJaWYgKElTX0VSUihi
+Y2xrX2h3KSkNCj4gKwkJCQkJcmV0dXJuIFBUUl9FUlIoYmNsa19odyk7DQo+ICsJCQkJcGh3ID0g
+YmNsa19odzsNCj4gKwkJCX0gZWxzZSB7DQo+ICsJCQkJcGh3ID0gZ2V0X3BhcmVudF9od19vcl9u
+dWxsKGh3cywgZ2F0ZS0+cGFyZW50X2lkKTsNCj4gKwkJCX0NCj4gIAkJCXJlZyA9IGNsa19jdHJs
+LT5iYXNlICsgZ2F0ZS0+cmVnOw0KPiAgCQkJaHdzW2lkXSA9IGFzdDI3MDBfY2xrX2h3X3JlZ2lz
+dGVyX2dhdGUoZGV2LCBjbGstPm5hbWUsIHBodywNCj4gcmVnLCBnYXRlLT5iaXQsDQo+ICAJCQkJ
+CQkJICAgICAgIGdhdGUtPmZsYWdzLCAmY2xrX2N0cmwtPmxvY2spOw0KPiAtLQ0KPiAyLjk4LjAu
+cmMyLjMwNy5nMjQ0YjU2ZGJhOC1nb29nDQo+IA0KPiBiYXNlLWNvbW1pdDogYjhmZDQyYmM5YWEw
+Mjc3ZDY1OGUxM2VjNDg1ZGY3ZWFiZjA0NzcyZQ0K
 
