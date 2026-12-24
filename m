@@ -2,115 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5401B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 17:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD008606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 17:56:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TnemJqtR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUhN4K6d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mr99DHD8;
+	dkim=pass (2048-bit key) header.d=psihoexpert.ro header.i=@psihoexpert.ro header.a=rsa-sha256 header.s=dynu header.b=CoqXshLe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=edr3OErzV/YEC1K22n1nG+pD1QRnf/V6Db4sPjZ+0lI=; b=TnemJqtRa2xCpT
-	L7TtKosCEWGszu4+fOi/zR/4NSxwc64IYEaEGFcHAFFLSKaUqKXVSwnt0Ur2KeshEcuwohYMI6AmC
-	mOSMSrw1aqbl8x8XFLNE1RpKit0FTDlsO0bJH6G5VkMr9TkISYFuoA5gufAIPCWNZqF6sY//Tbqgp
-	x1OqLTOjxGN8/PlgrXELqs9bFEkOXTHBObBRYZRU9wzIturMrA3cBFdPDmIe/wlwZN3l0ZbEZOYsL
-	Z8sIvpg2558mPvNEL22OUVZrof9AjK4FjmYD3Irk5qJGMO5ALjfwPDlFjyWxMwmCm2fnAl8iaRist
-	SylaGYyEfJvXB/K/QWEQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=a5P5aQnFoQzKkMbtzsdzGDbkHR0TaQCo66dX75vhNpU=; b=Mr99DHD8U9MDSUTmjWluBnFoED
+	DMhK+FrXnqvFhKI2I7TissVmSegKNEs/W1/Ubcw66viIiPdegMS+lXi8LPMyW3R4X9EdgU4yCL843
+	VGb+PEYJKdRQdP/pukE5FoaE4YRglLVwVNbnCo6jyonG6y5Brd2rqP8sAfyjU2QhU2hVVmkye/G7p
+	JdQ3aeyhxXe40Rx6D0++UF4be4ThhvYfCVORvkc/uFkAxkbkGsGZgKyKJg2kFoJ4TdAkHVza9zLug
+	SCwVf5WACAIR2k6kcyAWNsQPX/3L4WOmo7uSJGTWQQLjvItuV3kFZGyHEbcCxcN9VGiHAMlBeiii2
+	D4ve94Xg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgmm6-0000000FZVL-1AlZ;
-	Thu, 24 Dec 2026 17:38:46 +0000
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+	id 1xgn3F-0000000Fa40-2wjS;
+	Thu, 24 Dec 2026 17:56:29 +0000
+Received: from mx1.wiredblade.com ([162.216.242.36])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgmly-0000000FZRN-1Z8M
-	for linux-arm-kernel@lists.infradead.org;
-	Thu, 24 Dec 2026 17:38:40 +0000
-Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-38af265f23cso6030339eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 09:38:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798133917; x=1798738717; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=edr3OErzV/YEC1K22n1nG+pD1QRnf/V6Db4sPjZ+0lI=;
-        b=WUhN4K6d0Df7skehL6BfClvW0zWBs6E+v5DobkLon+izT6F57CLWHe+hqwiHHTMosa
-         u0PkUQg3Tek63pBxDwn7OFe9aKid0D+7bu7tIAf09d7IIn2gjzFqG5DdzrJTCn9SnLt5
-         PPTSmhxELaifG16X9v/ip6CeIejhsqCex45xxWGDjoUC3LsKEcDBtUMnYsKxxEHKPUn6
-         g9CKx2dOGXZ514dFppo9gLKUY2C7NtvkIx/xpGdjJtjvEeInAZFQ0AK3wTaZUgGuegkS
-         NOX1oIioXYvjJPPn71H8kuvWQO+7QCwFpPQVrNRahALmxHaPa0lQAnLuUJZ1YUkg4J5H
-         9wJQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798133917; x=1798738717;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=edr3OErzV/YEC1K22n1nG+pD1QRnf/V6Db4sPjZ+0lI=;
-        b=GtXvWySFvWIMYi7XEBudw0rXl5c/fGLcUdQNAVGg2AS3cchTSkQv1ymhrICJJF7SOo
-         aPyGhVBr8C1HkcKsBUDPmWNX4mKGU5lpklZD3ROEwg7L5H1DO2uuOpl/jpv1IJO3xyJv
-         T3jQwZmfA9+DzMkmpcfAdOq35zy3k18PB4iKV+Qxf6mvZmGbsze9NfhCjrQsGodCK3VN
-         Y60mrgvemLQ0k3ZHR/2oEIoTmoAP8dN51Gxd4ay39DfEQ/F7hx0LZ8VFUC6jrX/FyfM6
-         dgfvIqB0ByV3a0ZkRjc9P+ygwEbHYnf+Ii/2HfMxdWspbuHdnDhftRMc/N7pE23rrxYR
-         W8Cw==
-X-Forwarded-Encrypted: i=1; AL+hErHXYOQQ1/R/3LLje86lcI2epH11VUA5wSgZHy9jOv+pGNe1Dc/kixAraOxKbShg/ja92ip+NXlEFRVPPoqZ2IVi@lists.infradead.org
-X-Gm-Message-State: AB4q+uHKu/PbaUvkNnbyIphmiXp5RdYMYGvS7br6wpivDbrpoy8jI3XK
-	ejGgOqvheL5OykKwx9rrF7MLesYmnRZadBdEhw+cqoL0N96NCss/EcWt
-X-Gm-Gg: AZFdTZfQKaku0MgmQr0bgxVxkZF2LOZ4BkTCTnkk6t2nTobA3crV3X25PVCZ+havYNm
-	yvGD2E+Ps+GD6DntOEUvVM3z9MMVfymswNWxm/iCzHuTyz2vOP+JMdeOCUaZJYwMvRRkRcnOZgz
-	fMjd+r3HNl+Oj3kFF6iM66EfUT1hSYeGQ3S46jxe5EPMCoWMPAxCYVz0IlCi0XhTNqKnhNqOW3r
-	Q1V5P88rcOtAOYg/v+KKnNhqOVraeq+7fwqdPbI8BbOmuH5Defi8ItGjZXQkyGfvNVmv1bsO0I/
-	wkYzu5vV6zx5A+zl/YVU03Sc9reRGNy8bKUIFGidbzIH1vbCjI1oB3g3D3JedErJLoRBWfUsk45
-	bE5sejaJeXooFdWQQS3ONS9TgH672GsnJsKTktarFlP9CaDyK/74/cgI9vJ7dynaOogum1ZFGRn
-	l2+MaeBmOt2uzG8mw8NnGUbbiWq3yPu/l2/n+XFyUR6FoiCZc17OMkCGPK41izbcYcqrzpAw5pG
-	LfBcBaT3XrRn0MlVElHqrD8RGDioScdKX9+wyyUXl+IsjV0PiWrZQK/k/b0lOIt+jacmk/VUN15
-	nyea6+dNQKGP116MHS0DYnUUG8NgVnOV/zJ1n1XuSvO0ZcQJ6mb8IsZ2sfbc
-X-Received: by 2002:a05:701a:699f:10b0:1b5:f642:c9ac with SMTP id a92af1059eb24-1c9b8b31eb3mr8578052c88.19.1798133917366;
-        Thu, 24 Dec 2026 09:38:37 -0800 (PST)
-Received: from [192.168.0.108] ([179.218.228.110])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm49907083c88.12.2026.12.24.09.38.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 09:38:37 -0800 (PST)
-From: Fabricio Akio <fabricioakio@gmail.com>
-Date: Thu, 24 Dec 2026 14:37:59 -0300
-Subject: [PATCH 4/4] arm64: dts: qcom: sdm630: Add the MMSS SMMU's
- interconnect path
+	id 1xgn3C-0000000Fa3Y-3ccs;
+	Thu, 24 Dec 2026 17:56:28 +0000
+DKIM-Signature: v=1; a=rsa-sha256; d=psihoexpert.ro; s=dynu;
+	c=relaxed/relaxed; q=dns/txt; h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
+	bh=a5P5aQnFoQzKkMbtzsdzGDbkHR0TaQCo66dX75vhNpU=;
+	b=CoqXshLejcYZ3MW4rgLoy37QgffGRokQlle+jroZ2FcoJTDWjc9gb1dhr0sAxTdaN8GVCJPe96nRiQt8JRMg3Ok/xDfJDIMvNJkZeNQvkGX5UQOOXvaFClAR5dfwd1H++UeRdZ14fb7e3JxGHXo2/HVzhbK5PmkFwRD4uHMjS/Igcce390rp78u2JIM+Dzuh1KaM2hliuF2QEBqNtw/2RjjQLlcKPMLmdo/v++ylg8OggBWb5+EZ5rH1m6
+	Btf68pH4biExh/z1mOrC8/qhQcmqQcRhJSseTI48R0yXu+HmPC6k/1ZI5tFCHW5e+0DDMgkKRXOlaKo50lSSL7RvFeoA==
+ARC-Seal: i=1; a=rsa-sha256; cv=none;
+	d=dynu.com; s=mail;
+	b=w3vsUsSPYjY4K7Xr96zZ2v8BdfRo6apQlvheM442s5N9dYV2GSsGGff8TsCW9XdYCiMYB779RGoUP7LoFwQrZ8I+wdsrlLUdr1i8AV3e6nq9RTYJgaTxy6Bk/qlR37KWwOCAzKCKJeEQkFBMKIMy1WG+bmQieRMzW0dAUec+XdvLCcXlZ3ZIo3xq+w4trJws3O3JqLImAxJdBEwUet3DPbHqXAA97wzTGj4+fl1Ce8fPaPvDRUhBYiJ8RJ
+	Xt/XjJ7OHKPZdMApAyQ4SP4KEJFhKeM8yeZxQ4uKUreZnhtceVhegSfV0LCbG6aBByy19IH6zF3Yt4C9EnZThSCd8HWA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=dynu.com; s=mail;
+	h=From:Subject:Date:Message-ID:To:CC:MIME-Version:Content-Type:Content-Transfer-Encoding:In-Reply-To:References;
+	bh=a5P5aQnFoQzKkMbtzsdzGDbkHR0TaQCo66dX75vhNpU=;
+	b=Nlgo3xpFZMf1aNP6aj8x/7qO8V5WqntFNNMxcg2VGZ7ShE4lvuiHYaXna6fRJxLvrdG/QF3k88nAIr+JrlYp8550QqVHCx5600ipI5wIBBy5nARIz2cLROnIMDUyiGQ/VpSNZKH+fPmVEzE9/79WtDxV2Meoc4K+sRVu8VcOYXJY8cKpFQlGrtHpI80YpuM5si286+sWH20+eCKULOTEM/N9E9Xs7zoBbZsYIsEMJ/O1QGYVfeht2bmqnd
+	WkWYSoznK7YyGIWgsWjgqrZKf6IxT0w9VR7pt8krpqVD1dnSuuVcCVuZ5FNlXXFc10NO1iqcv8wYa0aX8151yfifHb3A==
+ARC-Authentication-Results: i=1; mx.dynu.com;
+	dkim=none;
+	dmarc=fail
+Received: from GRAPHRT (188-24-193-1.rdsnet.ro [188.24.193.1])
+	by mx1.wiredblade.com with ESMTPSA
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256)
+	; Thu, 24 Dec 2026 17:56:21 +0000
+Date: Thu, 24 Dec 2026 19:56:17 +0200
+From: Marius Dinu <marius@psihoexpert.ro>
+To: Coia Prant <coiaprant@gmail.com>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	Jakub Kicinski <kuba@kernel.org>,
+	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org,
+	Heiko Stuebner <heiko@sntech.de>,
+	Eric Dumazet <edumazet@kernel.org>,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+Message-ID: <ay1cwSvy4QuLQ1nA@GRAPHRT>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+ <ay0l+bar8oBmrjYD@GRAPHRT>
+ <CALj3r0gCXHh7z86+ujJrSdc=FuDmJgLgN7CYK05iCuvtiKH-gQ@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261224-sdm630-mmss-smmu-path-v1-4-59eb5f9fc6d7@gmail.com>
-References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
-In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
-To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>
-Cc: Abel Vesa <abelvesa@kernel.org>, 
- Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>, 
- Martin Botka <martin.botka@somainline.org>, 
- Alexey Minnekhanov <alexeymin@minlexx.ru>, iommu@lists.linux.dev, 
- linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Fabricio Akio <fabricioakio@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798133881; l=978;
- i=fabricioakio@gmail.com; s=20260928; h=from:subject:message-id;
- bh=PZ9oOWrMfpUH3pd2tHmqB081QmNluUJy4DU5MLio1eU=;
- b=QVnypLfxzMokcWuFU1AP2cO0GtEuXb430aNp8RJJ91DUPePfG9VaBRDWj6OvNg47xvGQoXdc4
- jGK+YoqvqqRCNBM/tgwonuS5IZvTvQauRtUNIh33r76XMAFWQlkK8gz
-X-Developer-Key: i=fabricioakio@gmail.com; a=ed25519;
- pk=TlMUT8bPI/ZQzp2q24BIQTb2qSx/jdUTBlGEXIRCm54=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CALj3r0gCXHh7z86+ujJrSdc=FuDmJgLgN7CYK05iCuvtiKH-gQ@mail.gmail.com>
+Authentication-Results: mx.dynu.com;
+	dkim=none;
+	dmarc=fail
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_093838_437517_CCDBD1D4 
-X-CRM114-Status: UNSURE (   9.80  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261224_095626_959715_5E63AB3B 
+X-CRM114-Status: GOOD (  29.45  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,43 +89,97 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MMSS SMMU sits behind the multimedia NoC and needs its bus clock:
-the vendor kernel lists MMSSNOC_AXI_CLK among that SMMU's clocks. With
-no vote on that NoC a Motorola Moto X4 hangs in system resume when the
-SMMU's clocks are enabled again.
+On Thu, 2026-12-24 22.13.52 ++0800, Coia Prant wrote:
+> Marius Dinu <marius@psihoexpert.ro> 于2026年12月24日周四 22:02写道：
+> >
+> > On Thu, 2026-12-24 19.27.37 ++0800, Shawn Lin wrote:
+> > > PCS_XPCS_ROCKCHIP selects PM_GENERIC_DOMAINS if PM. Since
+> > > DWMAC_ROCKCHIP now selects PCS_XPCS_ROCKCHIP on all Rockchip platforms,
+> > > enabling DWMAC on 32-bit RK3288 turns on PM_GENERIC_DOMAINS and
+> > > PM_GENERIC_DOMAINS_OF.
+> > >
+> > > RK3288 has no usable genpd provider because ROCKCHIP_PM_DOMAINS depends on
+> > > HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses rockchip,rk3066-smp instead of
+> > > PSCI. All devices with power-domains then fail to attach to a domain and
+> > > fail probe when CONFIG_MODULES=n:
+> > >
+> > >   rockchip-rga ff920000.rga: ignoring dependency for device,
+> > >   assuming no driver
+> > >   ...
+> > >   panfrost ffa30000.gpu: ignoring dependency for device,
+> > >   assuming no driver
+> > >
+> > > Drop the select from PCS_XPCS_ROCKCHIP instead of pulling genpd in. The
+> > > driver only uses dev_pm_genpd_rpm_always_on(), which has a stub returning
+> > > -EOPNOTSUPP when CONFIG_PM_GENERIC_DOMAINS is disabled, so no Kconfig
+> > > dependency is needed. RK356x still gets PM_GENERIC_DOMAINS from
+> > > ROCKCHIP_PM_DOMAINS, which provides the PD_PIPE domain the XPCS requires.
+> > >
+> > > On RK3288, DWMAC_ROCKCHIP still selects PCS_XPCS_ROCKCHIP and builds the
+> > > glue driver, but it no longer forces genpd on. If the XPCS device is never
+> > > instantiated the driver simply never probes; if it is probed without genpd,
+> > > dev_pm_genpd_rpm_always_on() fails and probe exits cleanly.
+> > >
+> > > Fixes: b9e7cb89aac8 ("net: pcs: xpcs: add Rockchip RK3568 platform glue driver")
+> > > Reported-by: Marius Dinu <marius@psihoexpert.ro>
+> > > Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
+> > > Signed-off-by: Shawn Lin <shawn.lin@rock-chips.com>
+> > >
+> > > ---
+> > >
+> > > Changes in v2:
+> > > - Only drop the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP instead of
+> > >   adding a Kconfig dependency, a conditional select and an xpcs_rk_create()
+> > >   stub.
+> > >
+> > >  drivers/net/pcs/Kconfig | 1 -
+> > >  1 file changed, 1 deletion(-)
+> > >
+> > > diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> > > index 108d47257bee..19ae5af2335a 100644
+> > > --- a/drivers/net/pcs/Kconfig
+> > > +++ b/drivers/net/pcs/Kconfig
+> > > @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+> > >       tristate "Rockchip XPCS controller support"
+> > >       depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+> > >       select GENERIC_PHY
+> > > -     select PM_GENERIC_DOMAINS if PM
+> > >       help
+> > >         Support for XPCS controller on Rockchip RK356x SoC.
+> > >
+> > > --
+> > > 2.25.1
+> >
+> > Tested on RK3288 (Asus Tinkerboard S). This works too, but I don't agree with
+> > the dependecy. It forces RK3288 kernels to include a driver that will never
+> > be used.
+> >
+> > Marius
+> 
+> Thanks for testing on RK3288.
+> 
+> Agreed that RK3288 shouldn't build a driver it can never use. But for this
+> regression fix I'd like to keep the change minimal: just drop the select,
+> so we don't pull PM_GENERIC_DOMAINS into RK3288 configs.
+> 
+> The "don't build PCS_XPCS_ROCKCHIP on RK3288" part needs a conditional
+> select in DWMAC_ROCKCHIP plus a stub for xpcs_rk_create(), and that is a
+> separate net-next patch rather than something to fold into the fix.
+> 
+> - Coia
 
-Add the path from the CPU to the SMMU's registers.
+RK3288 (and armv7 in general) is practically abandoned. If you don't do it
+now, it will remain like this forever. I hope you reconsider.
+Thank you.
 
-Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
----
- arch/arm64/boot/dts/qcom/sdm630.dtsi | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-index 327a8049f707..1f628bf5151b 100644
---- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
-+++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
-@@ -2289,6 +2289,10 @@ mmss_smmu: iommu@cd00000 {
- 				 <&mmcc BIMC_SMMU_AXI_CLK>;
- 			clock-names = "iface-mm", "iface-smmu",
- 				      "bus-smmu";
-+
-+			interconnects = <&gnoc MASTER_APSS_PROC
-+					 &mnoc SLAVE_SMMU_CFG>;
-+
- 			#global-interrupts = <2>;
- 			#iommu-cells = <1>;
- 
-
--- 
-2.56.1
+Marius
 
 
