@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9469606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 782C9606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 09:15:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JhzKnC2I;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=4kHCZTGj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YztAz4F9;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=SSMy0G8c
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/t5/1q4KLfH4WqaA4Y3GUuVGUk6cLyX7czk4q39gDBU=; b=JhzKnC2IrHAjyx8wmsrTeF7sKm
-	icXasiEhe1TOzIxPHu72jrx3FyYQGJP6TbAGX7NRf5ZrCsRbpNBmmQ+vqVGhu4UNVYD4fTth4q5KE
-	VTCqYZRgddDbbNKSWk3rZD9u6RO9bWsm8IARp50lZRvmYKhrE8BERUqRGhzgZApptmw/utraPAVAn
-	loJrOB8LoHhPg1oxOA8F3ICeKnhwmMjDfz8YJHCtsy1Kwfx7sTyr2SKnviMYIadcFaLZV4uLyYELm
-	4wr0aGRDql2oAkJV9pevtpUKhy2Lq8/6xj1SOSfqnfhCRYPOJIRHlAwuOvgbwke56yBu2hE7uFG4u
-	7ga5wXmw==;
+	bh=ih97kxpo3FOVKhIlTlHbCjTSPSfYIVug4lu5Oqt1Z6A=; b=YztAz4F9eJqRyJW9yTVdZ87+mG
+	lz+lqelkhktFxtSK6TAfwrcJCXZg0w4SqWFYnz9Bm9+iNglCFlmvdj2UibDW+1XdBQlE2jlKdh0Cr
+	0XkMV9FqFCbuO0oaTBKkJDCLQvoKAfuT3TVldlL5W7LwavZswnyXxRA/ckUlK3KJR3a4svRT2qHvc
+	NmP1Bg4/XenQAt8rp7v98265IvDwugd6ZqggF9Em8X113bS+AIjNTwLJh/z9liEBMCwbquJf5vunX
+	VEYGHyUINDJASz5wwg4dZM/KyZolNocOe/IqCYGgh7Lf807xd5x4hl4lonupMBxiYMXs+7mJWIE5c
+	0kzykOoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh1Oq-0000000GAn7-49XO;
+	id 1xh1Or-0000000GAnh-1Q4c;
 	Fri, 25 Dec 2026 09:15:45 +0000
-Received: from [113.46.200.217] (helo=canpmsgout02.his.huawei.com)
+Received: from [113.46.200.219] (helo=canpmsgout04.his.huawei.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh1Oe-0000000GAgp-1jbd
+	id 1xh1Oe-0000000GAgl-1m0U
 	for linux-arm-kernel@lists.infradead.org;
 	Fri, 25 Dec 2026 09:15:36 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=/t5/1q4KLfH4WqaA4Y3GUuVGUk6cLyX7czk4q39gDBU=;
-	b=4kHCZTGjnNpwTxF1CfFp8aMLORdaYJbg8H+SV/WFzDpl5TVhHGDpYhSGzhWPeeMcd8QyIPJ6c
-	GZyBQwJwOT4RXcfgGQJM/HBtHN+aZbgmVXBg6g54/OFF5lEeAJZHesrwFgR3P+EWuRPYtM348j9
-	7zYO+RbwE8VKi831jgXOdo4=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout02.his.huawei.com (SkyGuard) with ESMTPS id 4jwg4s6gnGzcZy0;
-	Fri, 25 Dec 2026 17:13:17 +0800 (CST)
+	bh=ih97kxpo3FOVKhIlTlHbCjTSPSfYIVug4lu5Oqt1Z6A=;
+	b=SSMy0G8coq2sQVC5KZKg5EbyvsZXrt+Qmh/Yb1ybD5IJoeSgvmT6cahKYltsTsykgXDMfWsjZ
+	Tv8xoZOUPYEE1WWEGTrTvq084fs1bEPjFeXVqmmh5s+DixC230sPqrp44rR+Z8kcKHZ2iqnHPr0
+	+VHLEui0VEtka6/aBM6aNzc=
+Received: from mail.maildlp.com (unknown [172.19.163.104])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jwg5G6n2xz1prQ0;
+	Fri, 25 Dec 2026 17:13:38 +0800 (CST)
 Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id C729E40591;
-	Fri, 25 Dec 2026 17:15:18 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 9B4524058C;
+	Fri, 25 Dec 2026 17:15:16 +0800 (CST)
 Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
  (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Fri, 25 Dec
- 2026 17:15:17 +0800
+ 2026 17:15:15 +0800
 From: Jinjie Ruan <ruanjinjie@huawei.com>
 To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<fenghuay@nvidia.com>, <catalin.marinas@arm.com>, <will@kernel.org>,
@@ -57,9 +57,9 @@ To: <james.morse@arm.com>, <ben.horgan@arm.com>, <reinette.chatre@intel.com>,
 	<jic23@kernel.org>, <x86@kernel.org>, <linux-arm-kernel@lists.infradead.org>,
 	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
 CC: <ruanjinjie@huawei.com>
-Subject: [RFC PATCH v2 4/6] arm,x86,fs/resctrl: Make MBM event transactions architecture specific
-Date: Fri, 25 Dec 2026 17:15:32 +0800
-Message-ID: <20261225091534.2823633-5-ruanjinjie@huawei.com>
+Subject: [RFC PATCH v2 1/6] fs/resctrl: Reject an empty event_filter configuration
+Date: Fri, 25 Dec 2026 17:15:29 +0800
+Message-ID: <20261225091534.2823633-2-ruanjinjie@huawei.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261225091534.2823633-1-ruanjinjie@huawei.com>
 References: <20261225091534.2823633-1-ruanjinjie@huawei.com>
@@ -70,8 +70,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
  kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_011532_758280_4C803011 
-X-CRM114-Status: GOOD (  18.10  )
+X-CRM114-CacheID: sfid-20261225_011532_640403_0F4B23A8 
+X-CRM114-Status: GOOD (  10.01  )
 X-Spam-Score: -3.6 (---)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -91,190 +91,38 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The event_filter file shows and accepts the memory transactions that an
-MBM event can track.
+The event_filter file in mbm_event mode accepts a comma-separated list of
+memory transactions. An empty input contains no transaction.
 
-The table of transaction names and bits is defined in fs/resctrl and
-describes x86 transactions. On MPAM, event_filter exposes these x86
-names even though the filter implemented by MSMON_CFG_MBWU_FLT.RWBW
-selects reads, writes, or both, and an architecture with a different
-filter cannot expose its own options.
+resctrl_parse_mem_transactions() returns success with evt_cfg 0 when no
+transaction is parsed. On x86 this programs bw_type 0, which selects no
+transaction type. On MPAM the selected filter maps to RWBW 0b00, which
+counts both directions while event_filter reads back empty.
 
-Move the table behind resctrl_arch_mbm_transactions(), keep the existing
-transactions on x86, and provide an empty implementation on arm64.
+Return -EINVAL when no memory transaction is parsed. A counter that
+should stop counting is unassigned through mbm_L3_assignments.
 
+Fixes: f9ae5913d47c ("fs/resctrl: Provide interface to update the event configurations")
 Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
 ---
- arch/x86/kernel/cpu/resctrl/monitor.c | 18 +++++++++++++++
- drivers/resctrl/mpam_resctrl.c        |  7 ++++++
- fs/resctrl/monitor.c                  | 33 ++++++++-------------------
- include/linux/resctrl.h               | 21 +++++++++++++++++
- include/linux/resctrl_types.h         |  3 ---
- 5 files changed, 55 insertions(+), 27 deletions(-)
+ fs/resctrl/monitor.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/x86/kernel/cpu/resctrl/monitor.c b/arch/x86/kernel/cpu/resctrl/monitor.c
-index 62f2abf3c1c4..48fe2a25f3dd 100644
---- a/arch/x86/kernel/cpu/resctrl/monitor.c
-+++ b/arch/x86/kernel/cpu/resctrl/monitor.c
-@@ -617,3 +617,21 @@ void resctrl_arch_mbm_cntr_assign_set_one(struct rdt_resource *r)
- 
- 	resctrl_abmc_set_one_amd(&hw_res->mbm_cntr_assign_enabled);
- }
-+
-+/* Decoded values for each type of memory transaction. */
-+static const struct resctrl_mbm_transaction mbm_transactions[] = {
-+	{"local_reads", READS_TO_LOCAL_MEM},
-+	{"remote_reads", READS_TO_REMOTE_MEM},
-+	{"local_non_temporal_writes", NON_TEMP_WRITE_TO_LOCAL_MEM},
-+	{"remote_non_temporal_writes", NON_TEMP_WRITE_TO_REMOTE_MEM},
-+	{"local_reads_slow_memory", READS_TO_LOCAL_S_MEM},
-+	{"remote_reads_slow_memory", READS_TO_REMOTE_S_MEM},
-+	{"dirty_victim_writes_all", DIRTY_VICTIMS_TO_ALL_MEM},
-+};
-+
-+const struct resctrl_mbm_transaction *
-+resctrl_arch_mbm_transactions(unsigned int *num)
-+{
-+	*num = ARRAY_SIZE(mbm_transactions);
-+	return mbm_transactions;
-+}
-diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
-index a2ccd25c6727..6c00ebd86abb 100644
---- a/drivers/resctrl/mpam_resctrl.c
-+++ b/drivers/resctrl/mpam_resctrl.c
-@@ -48,6 +48,13 @@ static struct mpam_resctrl_res mpam_resctrl_controls[RDT_NUM_RESOURCES];
- #define MPAM_MAX_EVENT QOS_L3_MBM_TOTAL_EVENT_ID
- static struct mpam_resctrl_mon mpam_resctrl_counters[MPAM_MAX_EVENT + 1];
- 
-+const struct resctrl_mbm_transaction *
-+resctrl_arch_mbm_transactions(unsigned int *num)
-+{
-+	*num = 0;
-+	return NULL;
-+}
-+
- #define for_each_mpam_resctrl_mon(mon, eventid)					\
- 	for (eventid = QOS_FIRST_EVENT, mon = &mpam_resctrl_counters[eventid];	\
- 	     eventid <= MPAM_MAX_EVENT;						\
 diff --git a/fs/resctrl/monitor.c b/fs/resctrl/monitor.c
-index 2b5615bf488a..4cffcaf8384a 100644
+index b9336464cc53..2b5615bf488a 100644
 --- a/fs/resctrl/monitor.c
 +++ b/fs/resctrl/monitor.c
-@@ -1079,31 +1079,11 @@ u32 resctrl_get_mon_evt_cfg(enum resctrl_event_id evtid)
- 	return mon_event_all[evtid].evt_cfg;
- }
+@@ -1395,6 +1395,10 @@ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
  
--/**
-- * struct mbm_transaction - Memory transaction an MBM event can be configured with.
-- * @name:	Name of memory transaction (read, write ...).
-- * @val:	The bit (eg. READS_TO_LOCAL_MEM or READS_TO_REMOTE_MEM) used to
-- *		represent the memory transaction within an event's configuration.
-- */
--struct mbm_transaction {
--	char	name[32];
--	u32	val;
--};
--
--/* Decoded values for each type of memory transaction. */
--static struct mbm_transaction mbm_transactions[NUM_MBM_TRANSACTIONS] = {
--	{"local_reads", READS_TO_LOCAL_MEM},
--	{"remote_reads", READS_TO_REMOTE_MEM},
--	{"local_non_temporal_writes", NON_TEMP_WRITE_TO_LOCAL_MEM},
--	{"remote_non_temporal_writes", NON_TEMP_WRITE_TO_REMOTE_MEM},
--	{"local_reads_slow_memory", READS_TO_LOCAL_S_MEM},
--	{"remote_reads_slow_memory", READS_TO_REMOTE_S_MEM},
--	{"dirty_victim_writes_all", DIRTY_VICTIMS_TO_ALL_MEM},
--};
--
- int event_filter_show(struct kernfs_open_file *of, struct seq_file *seq, void *v)
- {
-+	const struct resctrl_mbm_transaction *mbm_transactions;
- 	struct mon_evt *mevt = rdt_kn_parent_priv(of->kn);
-+	unsigned int num_mbm_transactions;
- 	struct rdt_resource *r;
- 	bool sep = false;
- 	int ret = 0, i;
-@@ -1119,7 +1099,8 @@ int event_filter_show(struct kernfs_open_file *of, struct seq_file *seq, void *v
- 		goto out_unlock;
- 	}
- 
--	for (i = 0; i < NUM_MBM_TRANSACTIONS; i++) {
-+	mbm_transactions = resctrl_arch_mbm_transactions(&num_mbm_transactions);
-+	for (i = 0; i < num_mbm_transactions; i++) {
- 		if (mevt->evt_cfg & mbm_transactions[i].val) {
- 			if (sep)
- 				seq_putc(seq, ',');
-@@ -1388,11 +1369,15 @@ void rdtgroup_unassign_cntrs(struct rdtgroup *rdtgrp)
- 
- static int resctrl_parse_mem_transactions(char *tok, u32 *val)
- {
-+	const struct resctrl_mbm_transaction *mbm_transactions;
-+	unsigned int num_mbm_transactions;
- 	u32 temp_val = 0;
- 	char *evt_str;
- 	bool found;
- 	int i;
- 
-+	mbm_transactions = resctrl_arch_mbm_transactions(&num_mbm_transactions);
-+
  next_config:
  	if (!tok || tok[0] == '\0') {
- 		if (!temp_val) {
-@@ -1406,7 +1391,7 @@ static int resctrl_parse_mem_transactions(char *tok, u32 *val)
- 	/* Start processing the strings for each memory transaction type */
- 	evt_str = strim(strsep(&tok, ","));
- 	found = false;
--	for (i = 0; i < NUM_MBM_TRANSACTIONS; i++) {
-+	for (i = 0; i < num_mbm_transactions; i++) {
- 		if (!strcmp(mbm_transactions[i].name, evt_str)) {
- 			temp_val |= mbm_transactions[i].val;
- 			found = true;
-diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
-index b6b4519a5190..eb911b2629c6 100644
---- a/include/linux/resctrl.h
-+++ b/include/linux/resctrl.h
-@@ -419,6 +419,27 @@ bool resctrl_is_mon_event_enabled(enum resctrl_event_id eventid);
- 
- bool resctrl_arch_is_evt_configurable(enum resctrl_event_id evt);
- 
-+/**
-+ * struct resctrl_mbm_transaction - Memory transaction an MBM event can be
-+ *				    configured with.
-+ * @name:	Name of the memory transaction.
-+ * @val:	Bit representing the memory transaction in an event's
-+ *		configuration.
-+ */
-+struct resctrl_mbm_transaction {
-+	const char *name;
-+	u32 val;
-+};
-+
-+/**
-+ * resctrl_arch_mbm_transactions() - Get the supported MBM transactions.
-+ * @num:	Set to the number of supported MBM transactions.
-+ *
-+ * Return: Array of the memory transactions supported by the architecture.
-+ */
-+const struct resctrl_mbm_transaction *
-+resctrl_arch_mbm_transactions(unsigned int *num);
-+
- static inline bool resctrl_is_mbm_event(enum resctrl_event_id eventid)
- {
- 	return (eventid >= QOS_L3_MBM_TOTAL_EVENT_ID &&
-diff --git a/include/linux/resctrl_types.h b/include/linux/resctrl_types.h
-index e2e2cf3d9ff6..7af37aa00d0c 100644
---- a/include/linux/resctrl_types.h
-+++ b/include/linux/resctrl_types.h
-@@ -34,9 +34,6 @@
- /* Max event bits supported */
- #define MAX_EVT_CONFIG_BITS		GENMASK(6, 0)
- 
--/* Number of memory transactions that an MBM event can be configured with */
--#define NUM_MBM_TRANSACTIONS		7
--
- /* Event IDs */
- enum resctrl_event_id {
- 	/* Must match value of first event below */
++		if (!temp_val) {
++			rdt_last_cmd_puts("No memory transaction configured\n");
++			return -EINVAL;
++		}
+ 		*val = temp_val;
+ 		return 0;
+ 	}
 -- 
 2.34.1
 
