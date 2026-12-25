@@ -2,90 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1778B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 11:06:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9A38606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 11:29:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GYg51o5n;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8JghCGc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3pk0Qd3M;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U3442FHa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=; b=GYg51o5nInU+TaGg515VEZhunt
-	kXpAm2p13k1z4JxQcGaYDjiVfcQYyvO9xq3z2YawPKYnPhg7QG+PrU+/j3xeffedBmcw5HfWE2qgu
-	akeuTjWNjRtTl1qNHpoAgDS62n5x/g4G63JQb0GBAou8gevGm3NL1yaS7buEMyeE60/Ka+sxJfiFb
-	dB2PM6GTdYxCtbpL3aihCnamj1/+ZmWkmBdbWTrdbKIgufQhLwgB2I+dM8w3uSwHpiuOdLkOxM5L+
-	CwIeV/BY+61r6OA05trEKm5D7wrp0KtqBVfplwpUWyIGNwP1VOMS7cax2s7P+kSWoo6+uC6Z/YUN1
-	XpbCqCAA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=1JtALkWlnloE+ifajVgeAu7R4J/Q3zQXnO0RRiSe5hM=; b=3pk0Qd3M+69/6+
+	MEA9bq/jqslPjVtjsbhmgWg8nRQPMHN7+1Zrkf6d1Hq5ShR/dURbgbz7VW+Us5L3ThJRApSi2sC2D
+	rqi8rTSxiCasaodTMuQdnuzYKbzV5wQ3p91QipfwH9nD3duhno13BUUCXwbtVo5DdBmAFd8cAAJYm
+	DOA3y9yVmBcs7SJtrBGoBmoR12WS3jc94Xyzhi02wLlCb6bOV1/gIfpiGsyGZQNf7JfokkaK1+yDV
+	VhAqYJUGlkn3YsgD39vKrOXdMlpqygmW2a8hlTTQ87lA1Z/Q+HL+IQHjmxGUUcPpGhHowysyzWgda
+	aR+da7j8ZlH/SuqS4PwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh37k-0000000GGnf-48ZE;
-	Fri, 25 Dec 2026 11:06:13 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xh3UM-0000000GIpI-31oU;
+	Fri, 25 Dec 2026 11:29:34 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh37j-0000000GGnV-0i3b
+	id 1xh3UL-0000000GIp9-0bTP
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 11:06:11 +0000
+	Fri, 25 Dec 2026 11:29:33 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 97A5860EEA;
-	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 489C21F000D9;
-	Fri, 25 Dec 2026 11:06:09 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9102544468
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 11:29:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 652FA1F008B4
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 11:29:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798196769;
-	bh=xWNYPtzgEE9sfNG7nwrbsnj7RvcmvCofMaSU5l0iyac=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=U8JghCGcB56bseNEJB9zTUB0yHFC3JYVpegGtiW+GJU9IF0DodR3LWScoc746Xpd9
-	 T3faofxQSGrARQQnM0s4ppVoYBqlfpyKXW8Wlg98J5XQUODkJ0LYi11BHqM1WZcxcs
-	 jEuskV3FkYyVZDePRFIVRoFqjQLymAE9tQF9CO8ayHva5OxbxzT4vtK2E5wQa447K7
-	 UEduJlnPs/Psl//PYFpfvvIiyu/Rq1NmwwCnlLQ6N1pyDlrAiWlySdMsZnLvA+Gxzp
-	 BRFHpp1Hv/6E9EP3NzcORBuTZ1qtlj+OCc/5rVJ20BEJQHfVejNL7wI/nfsOOZPema
-	 wFVX8gv5/CX7w==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xh37e-0000000FNyJ-3X3Y;
-	Fri, 25 Dec 2026 11:06:06 +0000
-Date: Fri, 25 Dec 2026 11:06:06 +0000
-Message-ID: <86sdzl39i9.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	nd@arm.com,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
-In-Reply-To: <20261224080832.2582690-3-justin.he@arm.com>
-References: <20261224080832.2582690-1-justin.he@arm.com>
-	<20261224080832.2582690-3-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	s=k20260515; t=1798198172;
+	bh=1JtALkWlnloE+ifajVgeAu7R4J/Q3zQXnO0RRiSe5hM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=U3442FHa4YbTwTkfiaBnT23f1+Wiqo6xu+0QwQWo1rlT26O1iFQaDyojkb7p4f1WX
+	 /o0UAmq53jYrAsOvd27opjrvrRwEib/LcopwaoM10DRFSqeLdABofI3BP4tlg4IJLH
+	 mT6CDyp14Q2kuUXo1GEnBDvnOVUdBXmzt/r1rZRkKasYL2TxR3zgHxlMuJUsXoyQkb
+	 b/nEBTCYEJ4y2bNm3UpsD1BAzqHt0JLMovCwbc2HZMAWMJu5l1ltSn8YxN/2TNL2bD
+	 pfdXatHsgCIsJeGvEPQPiMXnH1Zysge1tUc0hU7bAc4aze6SpVpIcXhJGdSVbXdoIR
+	 FZm0ZcXzxckTA==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3bca49451cdso29738581fa.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 03:29:32 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGFoU0QWtOTxsZxGvMSaHs+BK85dm4N+K+gV/9H954TVrdanH8CYZZFW/TJyqsV7nM7Dhs4hk84A55SSsP1MfIu@lists.infradead.org
+X-Gm-Message-State: AB4q+uHYllQbuQ4vIEf4fevIo2ueCcQ+MFrgKO7scO9SrO5ZheXxxlvI
+	T7sjPSL6idqCT1gZeJHlsJMkfT3A5XxBN2W7vfo71YEgV/+kq0dytGBfMDjG8D31PKZRzSMKVUa
+	6gru5gtBPry3srLLinKGiRZbKy3Brf7I=
+X-Received: by 2002:a05:6512:158d:b0:5c5:819c:e843 with SMTP id
+ 2adb3069b0e04-5c5a3f1b29cmr2834451e87.53.1798198171121; Fri, 25 Dec 2026
+ 03:29:31 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, nd@arm.com, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+References: <20261220061151.1717174-1-liuc63@xiaopeng.com>
+In-Reply-To: <20261220061151.1717174-1-liuc63@xiaopeng.com>
+From: Linus Walleij <linusw@kernel.org>
+Date: Fri, 25 Dec 2026 12:29:19 +0100
+X-Gmail-Original-Message-ID: <CAD++jL=xaiopxOvcQ2smSB26ZLnn4n_tDP8_913F8UL27vQLqQ@mail.gmail.com>
+X-Gm-Features: Aa3M54ovf85QAKxt7d8QUg_MUROjLyqxggiEZkwnfdmwuwLjik1GcfuImL_zwGI
+Message-ID: <CAD++jL=xaiopxOvcQ2smSB26ZLnn4n_tDP8_913F8UL27vQLqQ@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: microchip-sgpio: reject an ill-formed port range
+To: Liu Chao <liuc63@xiaopeng.com>
+Cc: Steen Hegelund <Steen.Hegelund@microchip.com>, 
+	Daniel Machon <daniel.machon@microchip.com>, UNGLinuxDriver@microchip.com, 
+	Lin Qiaojie <linqj@xiaopeng.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Lars Povlsen <lars.povlsen@microchip.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,131 +81,50 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, 24 Dec 2026 08:08:32 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> Test how KVM reports invalid LRs with a pending EOI. They must appear
-> in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
-> valid interrupts for underflow.
-> 
-> Give each LR a distinct vINTID. Configure 576 interrupts so that LR
-> bit 41 can also be tested as pINTID[9] when HW is set.
+Hi Liu,
 
-It took me 10 minutes to work out what you meant by this. This test
-only deals with at most 32 interrupt, but because you want to make use
-of the HW bit, you need to program pINTID, and the EOI bit is part of
-that field and needs to be interpreted differently.
+thanks for your patch!
 
-So you effectively have two SPI ranges ([32,47], [544,559]), and
-that's rounded up to 576 because of the 32 SPI alignment requirement.
+On Sun, Dec 20, 2026 at 7:12=E2=80=AFAM Liu Chao <liuc63@xiaopeng.com> wrot=
+e:
 
-Probably worth making explicit.
+> microchip_sgpio_get_ports() validates every range it reads from the devic=
+e
+> tree and then folds it into the mask of the ports:
+>
+>     if (start > end || end >=3D SGPIO_BITS_PER_WORD) {
+>             dev_err(dev, "Ill-formed port-range [%d:%d]\n",
+>                     start, end);
+>     }
+>     priv->ports |=3D GENMASK(end, start);
+>
+> The error is only reported. With end past the width of the word GENMASK()
+> shifts by more than the width of the operand, and the resulting mask no
+> longer describes any port of the device.
+>
+> Reject the range instead of using it.
+>
+> Fixes: 7e5ea974e61c ("pinctrl: pinctrl-microchip-sgpio: Add pinctrl drive=
+r for Microsemi Serial GPIO")
+> Cc: stable@vger.kernel.org
 
-> 
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  tools/testing/selftests/kvm/Makefile.kvm      |   1 +
->  .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 252 ++++++++++++++++++
->  2 files changed, 253 insertions(+)
->  create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-> 
-> diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-> index 283c59d7649c..194c31363cc9 100644
-> --- a/tools/testing/selftests/kvm/Makefile.kvm
-> +++ b/tools/testing/selftests/kvm/Makefile.kvm
-> @@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
->  TEST_GEN_PROGS_arm64 += arm64/vgic_irq
->  TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
->  TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-> +TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
->  TEST_GEN_PROGS_arm64 += arm64/vgic_v5
->  TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
->  TEST_GEN_PROGS_arm64 += arm64/no-vgic
-> diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-> new file mode 100644
-> index 000000000000..fa1dea8018d2
-> --- /dev/null
-> +++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-> @@ -0,0 +1,252 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/* Check nested GICv3 list register and maintenance interrupt status. */
-> +#include "kvm_util.h"
-> +#include "gic.h"
-> +#include "processor.h"
-> +#include "test_util.h"
-> +#include "ucall.h"
-> +#include "vgic.h"
-> +
-> +#include <asm/sysreg.h>
-> +#include <linux/bitfield.h>
-> +#include <linux/bits.h>
-> +
-> +#define MAX_LRS		16
-> +#define HCR_IE_MASK	GENMASK_ULL(7, 1)
-> +#define VMCR_GROUPS	(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
-> +#define NR_IRQS		576	/* Include pINTIDs 544 through 559. */
-> +
-> +struct lr_case {
-> +	u8 state;
-> +	bool hw;
-> +	bool bit41;
-> +};
-> +
-> +/* Bit 41 is EOI for HW=0 and pINTID[9] for HW=1. Omit HW=1, State=11. */
-> +static const struct lr_case lr_cases[] = {
-> +	{ 0, false, false },
+It's certainly not that serious. Tell your agent to be more
+conservative in slapping
+on stable tags to stuff.
 
-Consider writing the state as 0b00, 0b01..., visually matching the
-spec.
+> Signed-off-by: Liu Chao <liuc63@xiaopeng.com>
+> Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
 
-> +	{ 0, false, true  },
-> +	{ 1, false, false },
-> +	{ 1, false, true  },
-> +	{ 2, false, false },
-> +	{ 2, false, true  },
-> +	{ 3, false, false },
-> +	{ 3, false, true  },
-> +	{ 0, true,  false },
-> +	{ 0, true,  true  },
-> +	{ 1, true,  false },
-> +	{ 1, true,  true  },
-> +	{ 2, true,  false },
-> +	{ 2, true,  true  },
-> +};
-> +
-> +static u64 make_lr(unsigned int slot, const struct lr_case *c)
-> +{
-> +	u32 intid = MIN_SPI + slot;
-> +	u64 lr = FIELD_PREP(ICH_LR_STATE, c->state) | intid;
-> +
-> +	if (c->hw) {
-> +		u32 pintid = intid | (c->bit41 ? BIT(9) : 0);
-> +
-> +		lr |= ICH_LR_HW | FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid);
-> +	} else if (c->bit41) {
-> +		lr |= ICH_LR_EOI;
-> +	}
-> +
-> +	return lr;
-> +}
+This patch is a bit overzealous, I won't apply it until I get confirmation
+from the Microchip people that this is something they want in their driver.
 
-This really is over-complicated. Why can't you simply iterate over the
-two ranges independently, and simply drive the EOI bit as needed?
-Being able to reason about a test is important, and having to guess
-what this is doing doesn't strike me as a very good move.
-
-Thanks,
-
-	M.
-
--- 
-Without deviation from the norm, progress is not possible.
+Yours,
+Linus Walleij
 
