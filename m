@@ -2,64 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A221606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Thu, 24 Dec 2026 23:37:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF0606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 02:36:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FYXyEq1i;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iQIiTB5d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P38udmBp;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hi+Zsk8Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=fXlyWcwzZzlUiL2o7jRlDleKeBrAuNuR1UE03//Lyn8=; b=FYXyEq1icKwvyY
-	TtfBUUvZTEClw1u4zx2pyJv8tFUf7Ig3hU5kipOKXm/JkNiyCu/AK8+YuRCOGZT2vTzYA7Cgv5eY3
-	/jbRYxt5wxa4K5U8MzjBBEZLxJpVAnd0wUsokYYkHO9r80q+zAIySgvWbVGJXfMU85rRGUb1AxaGe
-	UquKoUuD2cyOyjFH8+O50aDBXqgBflsKcfb6nmIVEsCbYTBoCAyh+79EjjkfEjSGKCUwt/bWrFbm+
-	uzQ31r2jMk8w3syb0njALZwKnCIT5gxsVU8L9uWISz2Pc0xIMxM2fUAkHS0F60cMmTJTcuUnZIvX8
-	+CQhgPwrAoKBfmH1dRjg==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=; b=P38udmBp5wwRh8eU9bxsTOtsJC
+	FxiUzlgAwJ1uANn9jhoGztzavv9J0va4l0Zb2mHOf9WGEivQ524idCWwLza5C4l34vs4t0pB/Anix
+	LSldeMAGHZeGu6so09bv0yJlP73BH2e4VUPYP5PGNmesOiGWI35vo7s+jZLR2t5x6GFmfX8U+6cpO
+	Ery16nVsXTiWfuKR6Kn3tV94EGvKvMXagIxK/1oP/BVWYiPdfuK0hWWX2Fe57avSFw5xYOMzw9yMF
+	ffXgp8u0KP3FWEI/XLP+w7Y1Rh1utlFO8dIl/h/ScolU/vWE6//Y2zmDsX8WrDhJSvOwvpTUiovtP
+	zIIzqCTA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgsNK-0000000FnLl-0Dva;
-	Thu, 24 Dec 2026 23:37:34 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xgvA0-0000000FuYg-0MTS;
+	Fri, 25 Dec 2026 02:36:00 +0000
+Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgsN2-0000000FnHO-3AHw;
-	Thu, 24 Dec 2026 23:37:16 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4135E43681;
-	Thu, 24 Dec 2026 23:37:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1DA1F000E4;
-	Thu, 24 Dec 2026 23:37:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798155436;
-	bh=fXlyWcwzZzlUiL2o7jRlDleKeBrAuNuR1UE03//Lyn8=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=iQIiTB5dWLQ84coAycETVce0bfB0irIjbfqXugm4saMqKHrBemaDndpFt/2xVM+hu
-	 +nFgm1eTxYfnLj2g3tigRSJgkAcuyg2SonxMsst3tguco1+zFKkBrgHm3IaA0/PK1W
-	 fPh3hJmLR0ylGSPu02adup4MEUpAcfByNW7NvjAsF5rTFDDOGxX5yFHL7TQS1sqh+B
-	 mp6ZReJ1XrPsIkeSw0lejnowpqmGRTOfXoJ4hXKharR1ksgMPZ2yiM7fV7WIVeeOw5
-	 +IMTah9JmGgpHWMGwKUQKmv2aLN5RNBQhVkxNO4n7wIQtg9q8S24o2qT3pJpbj+CNY
-	 SJMARCOxL8nHg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id 581843E69298;
-	Thu, 24 Dec 2026 23:37:14 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Heiko Stuebner <heiko@sntech.de>, Wendi Mao <maowendi230@gmail.com>
-Cc: linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org
-In-Reply-To: <20261223120116.607-1-maowendi230@gmail.com>
-References: <20261223120116.607-1-maowendi230@gmail.com>
-Subject: Re: [PATCH 0/2] spi: rockchip: Preset mode polarity before
- asserting chip select
-Message-Id: <179811694025.962067.13158704849032751454.b4-ty@b4>
-Date: Thu, 24 Dec 2026 12:55:40 +0000
+	id 1xgv9w-0000000FuXl-3Vgg
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 25 Dec 2026 02:35:58 +0000
+Received: by mail-dy1-x1333.google.com with SMTP id 5a478bee46e88-38a3a7cb097so6398018eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 18:35:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798166156; x=1798770956; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+        b=Hi+Zsk8ZQ4jC3dLLqZTjebvJCAAQxjgwQ6b5oEYWtVqsWONRcnpEfc3RJ8nf6XhxhM
+         J/Ty+0GhBc0SXaB6BI7JAdHoSQ4Bp337przbh9tHkfsDoGFRnoaRqI5nax5XfjfUbTfj
+         PLKiuMgyPwV8iSeuO03pssQxn1Ebq6Sb9Bkca6g1fxjOAT0olNKvAQq2KYraiZaAd+EL
+         9Gtl3Ra70s92EhJHCMZf5/UN6EwZYIHaFcB2R721Ra8o6SSK0AT9rJhJrYRf9rMFZmwN
+         7GdxE8V0Ege81JsYPfWaBbJE+IeHzmJSBduAPXKTFNTerVw97ux8FFnjXao/lBPDkXhu
+         2ipQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798166156; x=1798770956;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
+        b=hXmFYeANiD366FIQzx3W9or4WDeE7a6mHQCkdGjhjISVRWPiJoibkMJMF+vqdegpI+
+         WPdroFzmwcJpAW6bYopKnc7Nrx1NjFZ7wx4YMWe3Pd+OFrXEKPpBTGqAWVKh40ufp2J6
+         Wm1GK7K0WHCi0wkTMU0V8JCX2kM0bTIDFKeTpnVLgFzOg2sqDIocwM84zApXxy7SSs68
+         IYUrhsyDw+nFDw/gCR9VltQYun0SQ/jHLvx8HZJ2nBCDgL199pUm6VNGwo9Hn+hutN2k
+         MJWwowDtXw4MDvooS5VA+/eKRXw9LfZcD571ScwDFPs8YoyUiJTVk4U7RyfdximoSPIR
+         /pZA==
+X-Forwarded-Encrypted: i=1; AL+hErENnqobp1S4wT2COyGJ8yCkCaq0kMTcUIiWgGhA2u4pLDzP5sk49YA+aMc09DdlcseSYZQz7DnCPupaNEbB/prd@lists.infradead.org
+X-Gm-Message-State: AB4q+uFTe44QIOG06vwwNtR/6T86cZsDWo4Oho7Bpgs2Ms1GLRuNqV62
+	922Ac1KBqRoiU3735o2IJgEVgh5nLS7BeSzSz5TL7079FSIc5ZPCHi1t
+X-Gm-Gg: AZFdTZevu+x0oy4NcGTwuOixscqBqfLrgwKoiJhbNE0Pe/o0kg/yobzOMIyjPTAMmiB
+	VJlqOhGQj5gIiqJ9cbPx0VqOWfUncPOJMqPGikv5V2+FaEMrrfwjemc21dVwZZud57GyRfrvAmY
+	6uBn+rLvOUXnikBR5H9cHFTb6uAWYxTptZ9/guudXDMOF26vkXEdS5DrinURYc0DZwBD9x6NUC5
+	+X34WAtZ5RfzYiPqxvV8EOjviaDgfVHGILKwbuBfazne8K+V9xOkBvCdjm6Dl8QW3mRLjZKzyV/
+	8hW1nusTQTqwnMWRs9yB5Nivx/aswx77U0hZ/x5kwkZzFr0d7u234mbPXSNAP0Hf67ET1rtcgsU
+	TgizQ9GpHv/CsZ/j2vFSiEqgclEadDWL9QYKNMK0zKkhbiGyAkepKi6UYFpFCtWk5nDHHRbNE/r
+	tlsSuXDWmVU6Wa5hGKyswKipylx/BbsT6Y1ZY+zBYFI9i6o70klarIF1OdXLsMlqxyPUuOGvpD4
+	5wxBERH+lp/G0VE6q58lLBbAeGWeNsRhf4WtxuBDnXq4Y9oGCSq2gDwgBdy4/kDbQWN3ce9C4Az
+	bU+Uhv7Axy3gTvPUPUbcrSmxdTDC073kPPWtsQ641KWhCfUwmhwEvQTVg/qwJCP5xYV/+wxmlSR
+	D4dr3UoRq+G79CXBlKygGuxCukJ2bfP9Fvez03cZ02Isvp0o+GtoqRgGA
+X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr13476081eec.17.1798166155658;
+        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
+Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm52647896c88.9.2026.12.24.18.35.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
+From: Gris Ge <cnfourt@gmail.com>
+To: Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Gris Ge <cnfourt@gmail.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	JB Tsai <jb.tsai@mediatek.com>,
+	Quan Zhou <quan.zhou@mediatek.com>,
+	Charlie-cy Wu <charlie-cy.wu@mediatek.corp-partner.google.com>,
+	Mark Anthony Agarro <markanthonyagarro@gmail.com>,
+	Leon Yen <leon.yen@mediatek.com>,
+	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
+Date: Fri, 25 Dec 2026 10:35:28 +0800
+Message-ID: <20261225023530.75263-1-cnfourt@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261224_183556_894295_794C020C 
+X-CRM114-Status: GOOD (  14.61  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,52 +115,95 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DATE_IN_PAST_06_12,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Wed, 23 Dec 2026 20:01:14 +0800, Wendi Mao wrote:
-> spi: rockchip: Preset mode polarity before asserting chip select
-> 
-> This two-patch series ensures CPOL/CPHA and native SPI_CS_HIGH
-> (CR0_SOI) are programmed into ROCKCHIP_SPI_CTRLR0 before chip select
-> is asserted in both the normal and atomic host transfer paths of
-> drivers/spi/spi-rockchip.c:
-> 
-> [...]
+`mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
+`mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
+without holding that mutex. The worker therefore races with a concurrent
+teardown: mac80211 frees the reserved channel context (calling
+`drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
+worker, so it can use a context that was just cleared and freed.
 
-Applied to
+`mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
+wiphy mutex; the worker is not.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
+remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
+Keep a local pointer so the context can neither become NULL nor be freed
+while it is being used.
 
-Thanks!
+`mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
+back to the current phy chandef, so this race does not always crash, but
+it can still dereference a freed context and silently program the wrong
+channel.
 
-[1/2] spi: rockchip: Preset mode polarity in prepare_message before CS
-      https://git.kernel.org/broonie/spi/c/2a369109a0fb
-[2/2] spi: rockchip: Preset mode polarity before CS in atomic transfers
-      https://git.kernel.org/broonie/spi/c/1854e6ff2326
+Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
+Cc: stable@vger.kernel.org # 6.14+
+Signed-off-by: Gris Ge <cnfourt@gmail.com>
+---
+Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
+Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+ drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
+diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+index 9b13e9c25cf3..6a575a2763f0 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
++++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
+@@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 
++	mutex_lock(&dev->mt76.mutex);
+ 	dev->new_ctx = ctx;
++	mutex_unlock(&dev->mt76.mutex);
++
+ 	return 0;
+ }
+ 
+@@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
+ {
+ 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 
++	mutex_lock(&dev->mt76.mutex);
+ 	if (dev->new_ctx == ctx)
+ 		dev->new_ctx = NULL;
++	mutex_unlock(&dev->mt76.mutex);
+ }
+ 
+ static void
+@@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
+ 
+ void mt7921_csa_work(struct work_struct *work)
+ {
++	struct ieee80211_chanctx_conf *ctx;
+ 	struct mt792x_vif *mvif;
+ 	struct mt792x_dev *dev;
+ 	struct ieee80211_vif *vif;
+@@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
+ 	vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
+ 
+ 	mt792x_mutex_acquire(dev);
++	ctx = dev->new_ctx;
++	if (!ctx) {
++		mt792x_mutex_release(dev);
++		return;
++	}
++
+ 	ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
+-					    dev->new_ctx);
++					    ctx);
+ 	mt792x_mutex_release(dev);
+ 
+ 	ieee80211_chswitch_done(vif, !ret, 0);
+-- 
+2.98.0
 
 
