@@ -2,148 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 277F7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:21:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA58606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:21:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PlFSAQPZ;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UgxvRphZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IQDRWtdL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHGt/UVT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
-	In-Reply-To:References:Message-Id:Content-Transfer-Encoding:Content-Type:
-	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=rE9DMLQ1uYqQcKIhQk7OiLQgNhDoM1FsZgb/jBr8jLU=; b=PlFSAQPZ/ycH/Pf7qL9PDJaGbJ
-	O8+qgDf1UbKWKNLqG3eY3vEAfrtehqUNiybl3ecBoyahbso/7SV94gz2JrQG9Dtfdj1pQ3ZFQHh3K
-	AjS3NkemTxyayokrQrarhlGvW+POH+HQHFrEV67FzJvjX4Qo3dpoeVpmytI2od4GMJmvMYX2Fb70U
-	ovZRRQbSbg7kCaAv74xoHrqO0b7pn+i5FhL7tkQSp/R7Ncfd9hOeVZmfTQ4HXaTv8zhN5dW6DYtGM
-	8wQSh6yRQ/UIIU0TZccVOsAzeIZEJlB6Rj3uuLBb2zMKh/3lt7UI9OfFRygAiRV7Y2iqth5IiZaiP
-	RaN/Mv0Q==;
+	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=; b=IQDRWtdLMfv7y+/09QBtHsYpTO
+	Q01BBNSxPdo46+BaCKVfpLDNIZg5wBdrR6bnptbSD+bynonrTyJqSyju8820OFAg2+kZ+NKJiU38X
+	gSoke952sFkQ6pPUfjiE0MH0Dugdx/tzRaHbnuJNQtbmkgQh3tQRrTL3334/SzqA2DBYZtcgvOho+
+	CrH1P6tjc1lT5pykRf41bNZuVZF3IamGVjPJpaQ7LbiZm1x3DbOLztztr11U48x4CgT5L2m/fGrIJ
+	ThkM5AWOqXFdlvWcwh0rSV9xycL6UpbBdyAf18twFs8SAu6d3CRp94vzWW7yCEGz/nXp3gqKDErvm
+	ruNsqtoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0YT-0000000G7iP-3cKg;
-	Fri, 25 Dec 2026 08:21:37 +0000
-Received: from mail-northeuropeazlp170100001.outbound.protection.outlook.com ([2a01:111:f403:c200::1] helo=DB3PR0202CU003.outbound.protection.outlook.com)
+	id 1xh0Yj-0000000G7q4-0fCn;
+	Fri, 25 Dec 2026 08:21:53 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0Y9-0000000G7XV-0t99
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 08:21:19 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dJUFxvDpVr1bCOuLNtLKmAjADgbZ7IBfDrpvXIpH82N0KNbyzucDkrH+04iPHxQtQAhHxnAByFxu0whd4Ejt+ZUHjZlk5GvbJ3F+7ht/tDEQzl3HIHNnxs8EQKoil4xAHollusnnbsrzXTZxQtZBA1K2fM+YsTCP6NKrfDDTqWo2PsK/N5ks2mWCKOkF6xqExtgWorKFcwAg9qfRqbKzqupp5xwxydqgChLIRu7PPwlmIAwOzR/XmK3wMfzXm9PbYi4G3pUi+xE0fFH/RpT6jT+i2uNstqjZoQC6EAZx3pQduSX7upwB8WRfqXZbp1mQiW6bPAYiDs0X5tpg4Uc/KA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=rE9DMLQ1uYqQcKIhQk7OiLQgNhDoM1FsZgb/jBr8jLU=;
- b=btgkvqTc3PdjuFA71IiVSMuZIBhAO8kYQBb8C9+ej19kScD+DbqAbDnypYxOihb4D71ltKAu/oltje8B22d/QfN/NyJFZuOXFs4vPSG9ihvd8baHtTnDk9hBaE1kQ42rWRBhuvGZJpiprbsOAtChVGfMqgPSV5Wj860XZzOsYm5AehqZo8h6wXngFnEt8Fb9+MnRd4uF/U4DLXDuPRaQ2pHSu133RUgovdQ6Q1T0SxVxJC9dW8brS0XzsZHBCIXZyAQ1vMha62Kye7iJRcEOBDif/gFZN5RFhMuHkcLCL4Pt9ryBygkX0Sc/0Z4G/3dNm1eMHcLGA1oUxPNA1tI4QA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rE9DMLQ1uYqQcKIhQk7OiLQgNhDoM1FsZgb/jBr8jLU=;
- b=UgxvRphZesaMeV7tpIqrBMqMy1PyzvmAV1EAGpFqLyDXd+vBxQ5E2lnl3bQqJOrR2Y4bjD6Nvb3V0tpUMqnl1ij1uad8EwHLEPFbQp3rnx68t9Y7FXuB5KoBHnk2JYC57g+M5iSMEe6qZ60S46kb0V/+TMIgjQS01tUg777qgeMrZheUSm3vjOt3kUU3/+o7SIzE03LuMS+Dqxbh1EdaihPooi9nN20/eI1FhWOOGMPAH+xWxuWuqSaGR3VktVsUj+Z5UFJzWwJgjI1J6g644OwRNyEuygxkP99P9gI7GtrjgwI556soU/7eezJEj2At6fKVEDQB1cNSs2mKtOKJTA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
- (2603:10a6:150:112::20) by DBAPR04MB7448.eurprd04.prod.outlook.com with HTTP
- via P2P; Fri, 25 Dec 2026 08:21:12 +0000
-Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
- ([fe80::d247:853:3e16:1994]) by GVXPR04MB10021.eurprd04.prod.outlook.com
- ([fe80::d247:853:3e16:1994%3]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
- 08:21:12 +0000
-From: Chancel Liu <chancel.liu@oss.nxp.com>
-Date: Fri, 25 Dec 2026 17:20:03 +0900
-Subject: [PATCH 8/8] ASoC: generic: Remove the unused jack initialization
- helper
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-for-next-v1-8-2fb051092f4e@nxp.com>
-References: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
-In-Reply-To: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
- Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>, 
- Shengjiu Wang <shengjiu.wang@gmail.com>, Xiubo Li <Xiubo.Lee@gmail.com>, 
- Fabio Estevam <festevam@gmail.com>, Nicolin Chen <nicoleotsuka@gmail.com>, 
- Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>
-Cc: linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
- Chancel Liu <chancel.liu@nxp.com>
-X-Mailer: b4 0.14.3
-X-ClientProxiedBy: SL2P216CA0073.KORP216.PROD.OUTLOOK.COM (2603:1096:101:2::6)
- To GVXPR04MB10021.eurprd04.prod.outlook.com (2603:10a6:150:112::20)
+	id 1xh0Yi-0000000G7pA-0S32;
+	Fri, 25 Dec 2026 08:21:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 625834051B;
+	Fri, 25 Dec 2026 08:21:51 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798186911;
+	b=sVwCN/m0k+uysobXY/0gymqZeoT7T4mS+pW8LcvIG8dQpBHQW5WvOMO1iE4cpTt+oOIJ
+	 EtJ6M5eXK5CM4Ae/fNwwLgLHOO1xfuRqdZZ0Mmo+0geILJs72TpgP2tNVmclpZA8XmWQ8
+	 39zWtuX4bIxw9QNZzBjav8FGV2t1JEtHWP+GvdwRy6lOirSiTce7oUM+AkMiHS5L4jwRh
+	 IBbiEUIaJbLkC89iYQLrFBX1p9dUkXSamy1QjvayM5O1FIUCWREYCAz2x6lcs2d/+urKR
+	 1/oXJ348/up3sW2+2v3XZqHj5kHWpuw+cq8prbsSfG7wrXT+/xITLR0Hvunv3qoxi0g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798186911;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
+	b=DJAt3SyMpavFXeSUFUnBVTkXxNpPaCBR78cZSP+YSMjB8tQTMGuQJ4oAUBy6o8y5ne1b
+	 yv6vr8HmLJzGwdWHg4dyQDAmLRTp3GOe3tabKkT+GrXNOF3p5pnkHjTF/GXBh2IWBcgbo
+	 NU+gfYxZLDzzKwykUr81wH7Ct/iQXM8dxGsXJSH+ZUPCrocBJJPrZ8rBzieun90SmULX+
+	 feZCH8njfQI7QyopiXOV0GKAXibOaqvMCmiJW2rM+gp0KUfXH0ZJZDYFgOUO21F/EXJrE
+	 2OH5aDf6URO/mFjxoHPWqAeYyZ9y4riZRX2IcxF452lge8kfZyY80N8odCSOTAJLIAw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id A4F901F000DA;
+	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798186911;
+	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PHGt/UVTRk9mU0670RFmM/aPYWIHiH3t3SoIGjMHjovLIWHAVwjiDurAiIh2voBvV
+	 m+qTLjNp5t+CNfPqUya16am61thNWPpa1BGiuXnZXCFXmwguCB5PjZRPAkNCXrURUd
+	 d3M1q6sCnMthgoxlSqu0MpkypUc4ZF6iCzxZmCjBcCL4C76Ikv7Mr7bXtFkqC2Hcxa
+	 bX9ZC2SnIAXgo4wAeI1wk73v4il8aBIsukReGvyoVlEeSTOHYNDiV07ytWDZLEtk2r
+	 O55poRxgeGgi34uv98ur50AJ0sTIcna/5xICqnL8hnja6Ym9u/tQSRqUeazGqJBlK5
+	 EblsIkJRLGB/g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 05F8C578DC;
+	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
+From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
+Date: Fri, 25 Dec 2026 16:21:24 +0800
+Subject: [PATCH] pwm: amlogic: Avoid changing clock rate of enabled PWM
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GVXPR04MB10021:EE_|DBAPR04MB7448:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 9088df67-0319-4942-af88-f5654b4e242e
-request-id: 96d7b74d-bafb-474d-0edd-08df62600926
-X-MS-Office365-Filtering-Correlation-Id: 96d7b74d-bafb-474d-0edd-08df62600926
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|23010399003|376014|7416014|261223233116899003|19092799006|22082099003|18002099003|921020|10067099003|261021123027099003|261026121527099003|261102130727099003|261009223027099003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: I7HKfWu7Gvz0137kMqUY4sw3zQsrtqSKXhwVVMkc9c8NRXHaLPSSxu9RRV3zZJiDAPMdPAXDO7TXTC58iJInHaOW7sRNzqqgYelF3PnW4cXy9vAGShsp/FK1rYazatsip9P8HmadLapoipVmZbt+y5B7QpneJj0vaj+ZMS2RWP4lA9f+GZzEinGbI7NeuBnXNCyhGuO57p9SJ5ebt9RclPfHX0cBEmVWf6f4gRLTq1Zp8p4vvbiH9MSga1LvlTgLjlHLp0qHmEMg0CuDvyPcjEIyz/B6i6Uukmnqi39NZuiswcNhgFdP9RZNRcAL7i50Vs7KZNGzGUzKQM42IvKwg+Koh5u5wst3kBYXEKOaNECy9O4b1/hQTUndk3u8aGm99DuFSLwjASicisg5O2pB0QlKoXcNq53b/GVXFrfXKPT2qpC9k+E/vhzJhIb0A54GpR2ovE64EXL0QKzzizy2JqQWi0aFcRJSD74w28bIW0jvLhasa8sYnc8Fp286EMLFq1kilOHAcL54sEcLX/x9+ffuLv1Gw+MVhjnAF2ZDRPEbyvF5Ku2KRFcO+xzA9I2cyY+ic7zj9UP9NbbGMPJtJT7YZgsnZ+QkoZLQxuE+0zU6lUQeEF6gNpaSt10whu+DAWRmYriDE7bEf5Q+noDN7Pq5MU6xhVyufTmrSOHat/HWpbFKJT79Dc/tPSUK3BFtZW+AuWTQ06yZGG3Tt3XU+Q==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(23010399003)(376014)(7416014)(261223233116899003)(19092799006)(22082099003)(18002099003)(921020)(10067099003)(261021123027099003)(261026121527099003)(261102130727099003)(261009223027099003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?cjFubk84VVNNUS9lUEpad1lwM1hjY2NzZjJIem5maXliSGZYOE1CQWcycUlD?=
- =?utf-8?B?TjRvL0xXOW5NYldYdmFiQlBxSUhuZFBXWFFOTDdESkkvQlNnVG9kL3RhZE1T?=
- =?utf-8?B?bGNJcUJjTVlYb2x0bzVTdTVEQUFxNmFKQUc2QTJNV0JmNS9hc3NwL3ErZEpC?=
- =?utf-8?B?MFlYMUVSM3FoUEhuTnRxMjdSVmNWcVRVZGdjS1gzbEF6UDV3UlZlTTc1ZXhR?=
- =?utf-8?B?cDcxMUg1bE5qRzF0K29NVGE0V3A1M3Nqdmk4YlZoNHpxdFBNNUVRZ3pEYmlL?=
- =?utf-8?B?ZnNDMTRmNEhNbWVVMlhrMi82aVN2aGkyNEx0c1YzMnRodFN5TzZMd2VtSm9r?=
- =?utf-8?B?djhWVDVlZ3l4WUJlZ0JDUzJhL21VV0NXRWFZbkpzMWVTY2VRaTl1blhJak1W?=
- =?utf-8?B?aU1tcE9FWldLMFVKZ0xGamE1WkZoOTRHQ1FVYkJmV25NWHNRTzJvb1Z0WlFv?=
- =?utf-8?B?cUdXcFlmTnN0MjBkb0o4VFJYS1JMcmRGb2pIY1oxaktKcGwvN0VRVVlHZWh0?=
- =?utf-8?B?QnlHTUlxaFNNZzVZcGVWQjNPeHpmTTZKNTFrUXRLWC9nWjBzejBpcy9uaFNE?=
- =?utf-8?B?YzhJWXhObU93UHJjeWpiR2gyb3ZLNTliNDVlTDFvaWZ1UFRDaVBENGVLVFl6?=
- =?utf-8?B?eER1WktOc0gwa0Q0N2kxVjBXZ1ZHdHdVWFVCZXhxZnV0a0QwZ0Jva3lTWmR3?=
- =?utf-8?B?WVlhNUh3eEJPMy9rUXVoYjRTU1l3WFRNT2NONXJ6ckMzRHFFbWZWTXg3dS9q?=
- =?utf-8?B?clZLQnFrUmlmNlVEcHZrdEUxOGhXYXNKZk8wczhJSFl5Qk45TzB2Rmo3TFdn?=
- =?utf-8?B?bm9KWnpDQ0x3MXM3L1BPWUpBTUsyZnN1UVdRZ05hYmYvOVc1dVNIN01rSVNo?=
- =?utf-8?B?WURycGIwK29lUUkzaktXYk5NYnp5MG55UVhiL3pQOVFnYjVHK3o4ckJNRFJt?=
- =?utf-8?B?QWJMaTZ6cTg0Q3JmYXdEbUR4ZzVmSlA2SFA5L1dvN1A5azhUQ3EyMUM0M1Rw?=
- =?utf-8?B?Qks0aDRaQnlLR2pDMjR6bFVvMjhOSmtlSHQzSC93N0FnNmVYT05MWnpPMlcx?=
- =?utf-8?B?V1pxQU01TUYyN09mV1RmNGVLNjdIQ01IeTNhRENlVzh1bE9kZ1JLSk9tWmNW?=
- =?utf-8?B?RGtySU5KemFoanpUU1J5dGZpTzJ6MUdETE5KeStQelBMV2M4dTRpUkRsZ3pN?=
- =?utf-8?B?LzZ5R0U3UjAzTGY2Y1Jmc2FZdlR2a2hUMDREbElOMFBud0ZqeTZqeENhK29i?=
- =?utf-8?B?cmlVT3h5QjA5Tm9acTNzWjVEbkpmOGN2cHNJUWp6MjNCVElXbWQ4K2hiVGJm?=
- =?utf-8?B?cUVIWmx1VVJhakhhWFNZRzFmNldwV2ZycU5QeHRjZElsa2NlZUhHRlloNjU4?=
- =?utf-8?B?Q2FqTFJSQlRTUm1aVDFuY2p3OWZZTllCM1hJZ1VZTjFZYzIzWk1uUlQxOGxN?=
- =?utf-8?B?U1dWT01yMmpHQkg1OU5QNmhRY0ZxWTZSaVZXdkdIWHBjRkdzTWVJUHUrYzNQ?=
- =?utf-8?B?cHAwOEcvZlhpS1dyMWxBWXYvZ3pobHNQTmcvcyt0Y0hvUGlJSzI1enYxK040?=
- =?utf-8?B?VzVnKzNZWWVrZkN3elFEeU1TbzVaSFdla2V3NUw5cVRuK0QwVTJtRUpueEJD?=
- =?utf-8?B?eUE2REdXSGRmMVVDWUJ0amtrQnVXN01TY2JBVlBsVGlWRWFiRnMzNUxBTE4y?=
- =?utf-8?B?OWFvTlJOODJJMkRXS1FXWGpFVlBuUFhnL2orc2RnUzYwc2psZ2FEM2I1VGZL?=
- =?utf-8?B?OVFGZmYwOFMyeXZ0YUxnU2IxOWNDWUlkVHl4bko1aVRpdEZKVmF4azNJbTR2?=
- =?utf-8?B?VU5RT1ZQRllhL1gramwyaDkwUDBGU2t1WGVEWUQwc0ptQUR0dzdYRExqekM5?=
- =?utf-8?B?aytCK1BpMmFhODJtYnNodlV4UXNVeE83NFFyQ0d4T0x5SzdnUk40VlY2UnZB?=
- =?utf-8?B?VjBSdUVHLzBpR09pNDNvZVozemdWN0JlM1ZEZlAvSG1DL2hhTWl6RFBwNElG?=
- =?utf-8?B?ak5YMWlhYzY4OXB4RWprQkYxMUd6aTQ2WEdISkMxckE5b0wzazMrcnc0SGQz?=
- =?utf-8?B?QXhUaXFyUHZXUklreXRmU0E0RG12VGt1S3lUQXBjeXg3NmswZllmV2lZbG9w?=
- =?utf-8?B?M0c2Z1BJREM0dEFXTW91eVF1bXhwT2xFMThxK3JWS2dVVmVjUTlnMlhhQmZR?=
- =?utf-8?B?N0hqeFFUZGcvU1FvMjJLN0VhWFc2UG1jUG5hanY2RUorcHpHUkNTMUVVb0o1?=
- =?utf-8?B?ZGhtN3R1dVZqZ1pRNGVWVUVZZ01XNjhtVFRzSkpkcGoyaSs4dkx0UkVnUUlr?=
- =?utf-8?B?UGhoY1NORzJQenBlblg1elVhdWZaVXR2TWVtOThyOXowUDVRNm0wcDh5T0Fa?=
- =?utf-8?Q?TqVlpXIKV0cQ9/P2ipTnd4x9l4Mw7lGxR04eq?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 96d7b74d-bafb-474d-0edd-08df62600926
-X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB10021.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 08:21:12.1244
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: z3lBO3qht78l43YtOfTBP/hXYocYxE7mnZ2SuOxrd/iRTbE/6CR6tsa65Aky39fQKgDolTvthcwoR6epBLFh6mriCigZYpnXJlvls3w/BuCizzcu3MOCjrjyHAseRjZT
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DBAPR04MB7448
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_002117_355193_70CCE3D0 
-X-CRM114-Status: UNSURE (   9.15  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 0.0 (/)
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
+X-B4-Tracking: v=1; b=H4sIAIMnLmsC/x3M0QqDMAxA0V+RPFtoMlbBXxEpQaMGtUo73KD47
+ ys+Hi7cDEmiSoK2yhDl0qRHKMC6gmHhMIvRsRjIkkOitzm/u+fr0NE/XcPsh231kT9iGsvI8iK
+ 0DqEcziiT/p5719/3H1WV0A9tAAAA
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Junyi Zhao <junyi.zhao@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>
+X-Mailer: b4 0.14.1
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798186906; l=5180;
+ i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
+ bh=e+x9RM20afgS5RoorQ43JatLZT8uSh6fukRPnGoT9wg=;
+ b=5kEITyFnI5z2xigmyVLV4m3dbPblMIvaa5+P7iQzrx43vGByi7zj3zEVmYERAUr+ncXBMazcJ
+ 23XwFfXYWaLDybzT29DBzMxX737FyyVGHrsX+EcxjQvonqQW2M919l/
+X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
+ pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
+X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
+ auth_id=203
+X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,121 +111,162 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: chuan.liu@amlogic.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chancel Liu <chancel.liu@nxp.com>
+From: Chuan Liu <chuan.liu@amlogic.com>
 
-All callers now acquire jack GPIOs separately from card binding.
-Remove the superseded helper and its headphone and microphone macros.
+The Amlogic PWM driver may change the input clock rate when configuring a
+channel that is already enabled.
 
-Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
+This can disturb a PWM output that was configured by the bootloader and
+is still driving a consumer, such as a pwm-regulator.
+
+Use the current input clock rate when calculating the parameters for an
+enabled channel, and avoid changing its clock rate when applying an
+enabled state. Preserve the clock-rate setup needed for the special
+inverted-disabled state.
+
+Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
+Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
 ---
- include/sound/simple_card_utils.h     |  8 -----
- sound/soc/generic/simple-card-utils.c | 56 -----------------------------------
- 2 files changed, 64 deletions(-)
+The Amlogic PWM driver unconditionally calls clk_set_rate() when
+configuring a PWM channel, even if the channel is already enabled.
 
-diff --git a/include/sound/simple_card_utils.h b/include/sound/simple_card_utils.h
-index 49696b0507a0..7157a296101a 100644
---- a/include/sound/simple_card_utils.h
-+++ b/include/sound/simple_card_utils.h
-@@ -11,11 +11,6 @@
- #include <linux/clk.h>
- #include <sound/soc.h>
- 
--#define simple_util_init_hp(card, sjack, prefix)		\
--	simple_util_init_jack(card, sjack, 1, prefix, NULL)
--#define simple_util_init_mic(card, sjack, prefix)		\
--	simple_util_init_jack(card, sjack, 0, prefix, NULL)
--
- struct simple_util_tdm_width_map {
- 	u8 sample_bits;
- 	u8 slot_count;
-@@ -216,9 +211,6 @@ static inline int simple_util_parse_aux_devs(struct simple_util_priv *priv, char
- 					  prefix, "aux-devs");
+This can cause unexpected changes to the PWM output waveform when Linux
+takes over a PWM channel that was configured and enabled by the
+bootloader.
+
+A typical example is pwm-regulator with regulator-boot-on and
+regulator-always-on. During initialization, pwm-regulator may apply a
+new PWM state while the PWM is already driving the regulator output.
+
+Changing the input clock rate in this situation can cause voltage
+fluctuations. This is particularly critical when the regulator supplies
+the CPU, as it may lead to system instability or even a system crash.
+
+This patch checks the hardware enable state before changing the input
+clock rate. For an already enabled PWM channel, the current input clock
+rate is used to calculate the PWM parameters, and the clock rate is left
+unchanged.
+
+The existing clock configuration behavior is retained for disabled
+channels, including the special inverted-disabled state.
+---
+ drivers/pwm/pwm-meson.c | 47 ++++++++++++++++++++++++++++++++++++-----------
+ 1 file changed, 36 insertions(+), 11 deletions(-)
+
+diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
+index 20e6cd07127c..8b673caea8c1 100644
+--- a/drivers/pwm/pwm-meson.c
++++ b/drivers/pwm/pwm-meson.c
+@@ -156,6 +156,22 @@ static void meson_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
+ 	clk_disable_unprepare(channel->clk);
  }
  
--int simple_util_init_jack(struct snd_soc_card *card,
--			       struct simple_util_jack *sjack,
--			       int is_hp, char *prefix, char *pin);
- int simple_util_get_jack_gpio(struct device *dev, struct simple_util_jack *sjack,
- 			      bool is_hp, const char *prefix);
- int simple_util_attach_jack_gpio(struct snd_soc_card *card,
-diff --git a/sound/soc/generic/simple-card-utils.c b/sound/soc/generic/simple-card-utils.c
-index 2235bf05f7a5..d5254648c1e4 100644
---- a/sound/soc/generic/simple-card-utils.c
-+++ b/sound/soc/generic/simple-card-utils.c
-@@ -777,62 +777,6 @@ void simple_util_clean_reference(struct simple_util_priv *priv)
- }
- EXPORT_SYMBOL_GPL(simple_util_clean_reference);
- 
--int simple_util_init_jack(struct snd_soc_card *card,
--			  struct simple_util_jack *sjack,
--			  int is_hp, char *prefix,
--			  char *pin)
--{
--	struct device *dev = card->dev;
--	struct gpio_desc *desc;
--	char prop[128];
--	char *pin_name;
--	char *gpio_name;
--	int mask;
--	int error;
--
--	if (!prefix)
--		prefix = "";
--
--	if (is_hp) {
--		snprintf(prop, sizeof(prop), "%shp-det", prefix);
--		pin_name	= pin ? pin : "Headphones";
--		gpio_name	= "Headphone detection";
--		mask		= SND_JACK_HEADPHONE;
--	} else {
--		snprintf(prop, sizeof(prop), "%smic-det", prefix);
--		pin_name	= pin ? pin : "Mic Jack";
--		gpio_name	= "Mic detection";
--		mask		= SND_JACK_MICROPHONE;
--	}
--
--	desc = gpiod_get_optional(dev, prop, GPIOD_IN);
--	error = PTR_ERR_OR_ZERO(desc);
--	if (error)
--		return error;
--
--	if (desc) {
--		error = gpiod_set_consumer_name(desc, gpio_name);
--		if (error)
--			return error;
--
--		sjack->pin.pin		= pin_name;
--		sjack->pin.mask		= mask;
--
--		sjack->gpio.name	= gpio_name;
--		sjack->gpio.report	= mask;
--		sjack->gpio.desc	= desc;
--		sjack->gpio.debounce_time = 150;
--
--		snd_soc_card_jack_new_pins(card, pin_name, mask, &sjack->jack,
--					   &sjack->pin, 1);
--
--		snd_soc_jack_add_gpios(&sjack->jack, 1, &sjack->gpio);
--	}
--
--	return 0;
--}
--EXPORT_SYMBOL_GPL(simple_util_init_jack);
--
- int simple_util_get_jack_gpio(struct device *dev, struct simple_util_jack *sjack,
- 			      bool is_hp, const char *prefix)
++static bool meson_pwm_is_enabled(struct pwm_chip *chip, struct pwm_device *pwm)
++{
++	struct meson_pwm *meson = to_meson_pwm(chip);
++	struct meson_pwm_channel_data *channel_data;
++	unsigned long flags;
++	u32 value;
++
++	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
++
++	spin_lock_irqsave(&meson->lock, flags);
++	value = readl(meson->base + REG_MISC_AB);
++	spin_unlock_irqrestore(&meson->lock, flags);
++
++	return value & channel_data->pwm_en_mask;
++}
++
+ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			  const struct pwm_state *state)
  {
+@@ -177,14 +193,19 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	if (state->polarity == PWM_POLARITY_INVERSED && !meson->data->has_polarity)
+ 		duty = period - duty;
+ 
+-	freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
+-	if (freq > ULONG_MAX)
+-		freq = ULONG_MAX;
++	if (meson_pwm_is_enabled(chip, pwm)) {
++		fin_freq = clk_get_rate(channel->clk);
++	} else {
++		freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
++		if (freq > ULONG_MAX)
++			freq = ULONG_MAX;
++
++		fin_freq = clk_round_rate(channel->clk, freq);
++	}
+ 
+-	fin_freq = clk_round_rate(channel->clk, freq);
+ 	if (fin_freq <= 0) {
+ 		dev_err(pwmchip_parent(chip),
+-			"invalid source clock frequency %llu\n", freq);
++			"invalid source clock frequency %lu\n", fin_freq);
+ 		return fin_freq ? fin_freq : -EINVAL;
+ 	}
+ 
+@@ -221,7 +242,8 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
+ 	return 0;
+ }
+ 
+-static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
++static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm,
++			     bool force_rate)
+ {
+ 	struct meson_pwm *meson = to_meson_pwm(chip);
+ 	struct meson_pwm_channel *channel = &meson->channels[pwm->hwpwm];
+@@ -232,9 +254,12 @@ static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
+ 
+ 	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
+ 
+-	err = clk_set_rate(channel->clk, channel->rate);
+-	if (err)
+-		dev_err(pwmchip_parent(chip), "setting clock rate failed\n");
++	if (force_rate || !meson_pwm_is_enabled(chip, pwm)) {
++		err = clk_set_rate(channel->clk, channel->rate);
++		if (err)
++			dev_err(pwmchip_parent(chip),
++				"setting clock rate failed\n");
++	}
+ 
+ 	spin_lock_irqsave(&meson->lock, flags);
+ 
+@@ -316,7 +341,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 			channel->lo = 0;
+ 			channel->constant = true;
+ 
+-			meson_pwm_enable(chip, pwm);
++			meson_pwm_enable(chip, pwm, true);
+ 		} else {
+ 			meson_pwm_disable(chip, pwm);
+ 		}
+@@ -325,7 +350,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+ 		if (err < 0)
+ 			return err;
+ 
+-		meson_pwm_enable(chip, pwm);
++		meson_pwm_enable(chip, pwm, false);
+ 	}
+ 
+ 	return 0;
 
+---
+base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
+change-id: 20261225-pwm_avoid_changing_clk_rate-70a1ae321061
+
+Best regards,
 -- 
-2.50.1
+Chuan Liu <chuan.liu@amlogic.com>
+
 
 
