@@ -2,100 +2,147 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AFD0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 02:57:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C668606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 03:07:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bF593oVl;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hfxHD6f1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0i70zOBf;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fwnYoGPO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:In-Reply-To:From:References:Cc:To:
+	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GjXKriF3oD7ueI0tdnQ2tIzySD2uOdTsU2O5yUQ1ktM=; b=bF593oVlmXxbgo3JYDXe0n2+Dl
-	v/yEG01IhRf1ziHxH/oST5wRfCMmCiBM2gffXLqkuFQ0jQAEZxa9UyzxgoEofgVEqzb1fpO5jervg
-	zb5SCI5XuoyndjzKQDNfpAGaOOQjQUuGgExLUJRouByWk/lwiCBRjq1snTWbiuIijDdBNsB6Qod0V
-	QXeF2Zbqb84oboPV6UzFuViWAVwl8X3CT7jluGC2BkestQfm2WD8gbnyUtaprzfDCBe+lkoTaMKeX
-	iPUW960ATJ8lMhUS7L6tgkExC2L9rdvEWMsBn94+69SMqSExsa22yfuMwquhL4wed7ZJF+lBaNQPt
-	pw80yJaA==;
+	bh=lyYipw507+C5C7XB3Lp0xzeAIc4B1AUEOOoDY0vVlPA=; b=0i70zOBfjCVSy1xGy6ybAU3pcw
+	nCmPo1Tm1QlylNj7Ks60Hb91wUzin3+b5zN+SifAd+evRyQDDcpE19Kdya888Pcd4UuQymbjBxX8Q
+	MXYJj9IL7YlU+n/3IFT/i4iKOlXI47G0+cdVrPKkaCE0944RmOY9oBGs40ALjLmnRY9iLA+DFp07W
+	FkWVyvUoRMGvBiF+u5RonlVEstrTFzfoIAiCyJsXMS+l8I5UMlrZbenp+fCXYKLfXFUBG9f2RDG7m
+	6lJlu1Pu0sES8Wqkg1KBuOvakLwAIG/JxFSTCr+L6hVJbUUAySOTMun6/R5BzVRuNbDDQUKtxEpFr
+	NY4Tqliw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvUy-0000000Fvcz-1KbQ;
-	Fri, 25 Dec 2026 02:57:40 +0000
-Received: from mail-dl1-x1229.google.com ([2607:f8b0:4864:20::1229])
+	id 1xgveD-0000000Fw12-2uYp;
+	Fri, 25 Dec 2026 03:07:13 +0000
+Received: from mail-swedencentralazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c202::7] helo=GVXPR05CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvUq-0000000FvZx-2zoo
+	id 1xgveA-0000000Fw0X-2Fve
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 02:57:35 +0000
-Received: by mail-dl1-x1229.google.com with SMTP id a92af1059eb24-15ea896ddc8so3912242c88.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 18:57:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798167452; x=1798772252; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GjXKriF3oD7ueI0tdnQ2tIzySD2uOdTsU2O5yUQ1ktM=;
-        b=hfxHD6f1WFjrKlZBUljq6JN2drfTteeSviHzbgC9SOffTA8ULwVDjT1fwd3EKY8CVY
-         Lh8H+GV4NwkgiHcokA2kvDcT6Se8Xht/ZNmaUD2aw6JKeJMhfn5oKf3D14BSye/LyHKK
-         ogXKQ7YS18TUd9JICRkLbZ7tOzK9p8xz7wPaWS28ShOWRjMdKeBC3qxoqPV39Gmc3MOl
-         BRcEb6+oTijC4UG6Ie1nvzY3NaZkYVFHom/H3ElR9l2faKbLeMR3VDYGRFFoUt3NuwKB
-         8LD3oHb/fcZMVP2m9v/ee1fnd1VCfkSUZTsvrV1TFUhhxCUvlVxxd304BKhGkTchmjjM
-         vjgA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798167452; x=1798772252;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=GjXKriF3oD7ueI0tdnQ2tIzySD2uOdTsU2O5yUQ1ktM=;
-        b=WADm47ARMidPrxu//cUHQAcjmE2HUXWd9TQ02esAOenIUwxOMVugxj6QJZz8M/B+Bu
-         t6OVXTSBjESsIr56o7EWYjpSnnjyF5BVyRKYM67j9dxOE8kqBRYV+nVVS075Bd4yAlU1
-         Z2FKVkMZCBApSGGJ66flrtfYiCvcevh6786l5BmqK4ADpasovUIAJMF/uDkqAplTsKzP
-         jNjrOg2X4/kDKB8x+zIvz0z1h8i8uFZ0ixUguHYI0jnAWDej3FgAyCLxJ1ql9CxPOWjt
-         L7TCak2OqG1lrEMi7Jie09MUa4sSPJgdIDdXqNrESEZNPCVAASXIx/YqEdMlSscFc6w3
-         HMfQ==
-X-Forwarded-Encrypted: i=1; AL+hErG0ungRbtQBF1xGltAPU+/LNiw6Wk8E8LPmXzjjyEV3tzOThfla3LLCkW5wcfMKfhTkAUvIZCpRerbN+2ApNZsG@lists.infradead.org
-X-Gm-Message-State: AB4q+uExhDscZUVHwKMJ7ODzjDu3zK0gXfLIygawb85hOgv0Z7liVPXC
-	Iw65VT6mGFzlZkdjFbUm5mmr5SienFwQs3N8ehlE8ZrTeBqzvlkMl4Uv
-X-Gm-Gg: AZFdTZcnDxCDaA058IH4VyQhTGpAjTlYxAJRLy0sq4kbMAWe52ga7RweO9aiaMqzo2S
-	s30rRXbGHySYIsbd0jgymoaSxg/SGuIx5d33JquUOCSmmgUFGMowUewT5lIgyWD1q6uygHjODAk
-	bCbtzLSIWDM+fIBQnZhtQ2tDmLq0T+EE0r0FM8imgKYEjeIXLOJQsHQMmOjdvNMEU20fAYpxJfR
-	rC5ZMwDQCL6i9EVwOjxV/NWGE7OUMEQh64c553vrjVzorDta0XZMKCwv90oL8XZX+eFYV3exyaD
-	K/JBvMSALAvYIJBbRBTbtsbTqH7sGqbMplxk2vf+dnWb/CmqC1Yj2Y/BDLPDo9oSVWlD36Y+LxU
-	RPEc0KH0tLeZlCZr/466gyc4IR4IcyGQQ4CCnNB6PqhdLCa0+wwV5dXXgQT9as5veZ5+X7kqCaI
-	aJvd3mTgIJh2KYGc/CyhvqPCrpQRa0UOu2yH963Ejbt0pDdt+w+1P88qF5R3UacXEDYS/KXCm9h
-	fEhUaE+dbTgb0AS6SXducQBvI9QZILct0nF/uOZUM0cnAlxLZhpTORy0AarfBWYupz69nL5yXTj
-	fhPcwHq53LpTGlOHwMhXyAeSaVPKSWypU/E7QcOBth8jAkXntyW/UOyjqYvrdtt6RrpNFk064R6
-	d
-X-Received: by 2002:a05:7022:b1a2:20b0:1c9:88ba:1d3f with SMTP id a92af1059eb24-1c9b7db111cmr9584860c88.22.1798167451580;
-        Thu, 24 Dec 2026 18:57:31 -0800 (PST)
-Received: from yyh-VMware20-1.. ([45.32.131.238])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15eb451f9sm54476517c88.7.2026.12.24.18.57.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:57:31 -0800 (PST)
-From: Yanghan Ye <yyh94306@gmail.com>
-To: Lorenzo Bianconi <lorenzo@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Yanghan Ye <yyh94306@gmail.com>
-Subject: [PATCH net] net: airoha: ppe: track PPE flow slot ownership
-Date: Thu, 24 Dec 2026 18:57:25 -0800
-Message-ID: <20261225025725.103374-1-yyh94306@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Fri, 25 Dec 2026 03:07:12 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=le0AE1BgtepTLCKJFFCiqZqSH89DH7/Wth0R/NYKSODvaoJaUGcuSaR4/HDuapt+wLWDtxckrnnUw68cDRSCJ/ayocUboTRhV0xKBEjq9HJ+9Tr2OdC67xX5NiurenL6bRXjz5aPY7HG+4NW0cNDF1EFyDjPZdUSGksbQzHQxxBJQPzPjWeM+UVTOCZpV9pX5+mlccBgt6PuVVbJtFsOTQCE4EyF0TSdNo1f9BhYbN1MPdbWWl66m4tyAK7pwuHDfMryO+HCKPBuDYvGnsAOwjDOR0Y6ZPl9MY6P9xJkZe7Q7NMsFmiSJ92Ts+AKJyM8hqQWINfdz5K0HKp1lb/mWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=lyYipw507+C5C7XB3Lp0xzeAIc4B1AUEOOoDY0vVlPA=;
+ b=YNCfdQpKt6CEZiAyx0bTJfyCig2by3HIpw2VB20KrKARZVQP5S4KwzFmeqR0AWHyaruna2A9HJ+b4ITdVaaD38aaFx6Q3qcLKRC2ZFKqglez3EbjblE/QsruCJc6FcRMJQ0bZsUf5WT+e/uPbyfUhMcrl3VZd0ZOrvy15edqkNhPVED17CJ+8HmVZO1gibLBidhYHdtYDBo30vCYHTxwvnVnbyQs1c6U2mA1zkkrOG365aErA3ctF/oMHgN2Hm0OiNfQ2QfuD+YgYJlL+8aD4jGb6gTo6KzX2S1cYxGHZTXvVpgLtsdDFeXl3OCnAh81OdbPoZSciiBhhEchGdHXnA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=lyYipw507+C5C7XB3Lp0xzeAIc4B1AUEOOoDY0vVlPA=;
+ b=fwnYoGPOsaN0QJoWNrcgnVXWb6BiBAb+pke9CDtu8lkxwsb2H5PZXyIr+kRyTjvHTB0MHXKBYJ1Y9tYHsCas6jy+/PwykdED3CbZNDtiYOoZLpoV/AJaXDkOU3BXcl4Dy3coHXg9b7Fg+iYQ5o61m5czmx1yG621gSA8OayJV7GzgZNXtTjZu3tEhPdkCOQM+oWTPwCKmHYMYvWk+ICdEPKelyr734L/O9IIFzEUBj+j6B07vJrx3rirBPDn1vcKgzYVTlUAtPq+I9QLM5UCuD9tmqRJ+UMZaIMWVW5ta14SjO97AYir0f48I3GprwDwtS5cCYanyNtY7InkWjotoQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AM0PR04MB6802.eurprd04.prod.outlook.com (2603:10a6:208:184::17)
+ by MRWPR04MB12093.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 25 Dec
+ 2026 03:07:00 +0000
+Received: from AM0PR04MB6802.eurprd04.prod.outlook.com
+ ([fe80::dc36:17b6:e5b1:fa51]) by AM0PR04MB6802.eurprd04.prod.outlook.com
+ ([fe80::dc36:17b6:e5b1:fa51%4]) with mapi id 15.21.0755.011; Fri, 25 Dec 2026
+ 03:07:00 +0000
+Message-ID: <50f6cbd6-25e0-48d0-af3d-884a487b3e79@oss.nxp.com>
+Date: Fri, 25 Dec 2026 11:06:50 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7] i2c: imx: honour I2C_M_IGNORE_NAK
+To: Haobin Jiang <lemonoutput@foxmail.com>, Andi Shyti
+ <andi.shyti@kernel.org>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ linux-i2c@vger.kernel.org
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>, Vincent Jardin <vjardin@free.fr>,
+ dillon.minfei@gmail.com, imx@lists.linux.dev,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+Content-Language: en-US
+From: Carlos Song <carlos.song@oss.nxp.com>
+In-Reply-To: <tencent_F0EFC5F395D25F28650064F4175F534BD608@qq.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SI2P153CA0005.APCP153.PROD.OUTLOOK.COM
+ (2603:1096:4:140::11) To AM0PR04MB6802.eurprd04.prod.outlook.com
+ (2603:10a6:208:184::17)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AM0PR04MB6802:EE_|MRWPR04MB12093:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 52794c17-4acf-48ef-8ba8-7dc5831aeea8
+request-id: ea2fb0f2-8a55-4304-cbe1-08df623424b6
+X-MS-Office365-Filtering-Correlation-Id: ea2fb0f2-8a55-4304-cbe1-08df623424b6
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|366016|7416014|1800799024|19092799006|376014|261223233116899003|18002099003|22082099003|10067099003|261021123027099003|261021130227099003|261022105027099003|261022113327099003|261021121427099003|261022075727099003|261009221227099003|261009223027099003|261022115727099003|261102123227099003|261026140227099003|261026121527099003|261028144727099003|6133799003|56012099006|11063799006|3023799007|41080700001;
+X-Microsoft-Antispam-Message-Info: HEuVmRQT0Eo8oOC2FJlzZi+rkM4UUEGCkKY0KQRTd18/OoP/hrUDX2Co8ZK8SfvmNzmyMhdpyceUczEdxfHTtxauIodtC3+QGV3S7QnBz70gXoyObih/pNzbnEgRF6D7YqLnGgcuETdhDBhHMP/+bQUWSdBMKZTNM83O/42Vr+HaTMSUzozgdO4fOZFFHyGPD9v86i6hhAJx9u6qtyGfU94KNFjOL2uQbvVLaaaCB9RjVSxAnMxDOo+ob0X320Awr9kBu+1M98dAsWG5xuUXDVtuRA047FV9UTZ10+xvFyNCp9CR/BF+w9h9CmFuY+LRnoVI+IE1f0GxS5h6g3xBDKMb0rm2MJfRaBHCAGmw7c5alRXGwSWyqjGjLqVgdbycE4eIVx1lgp0O7+lugxwK1WjSdG16mkZ3T7zGuXOkNFRwFan/woTCikMxNvtO8aVsw3AO13TUP27zONhoK87yknQ4RG4wKZjZZ21lpgQcWTSmMuopPO9A9zpRMWBm8ZmbPgnyVm9JDn2FNWz1MsoKmMLOrphULMeb3+5kwE0LY6zHP/TRK0SMIzY+ZPKf2/tXEAMg5+7X5378k2qzT8HuT9Qu6RrTni1WrJItQEZplOJDjJ2/Q5QNtP+gZ08UK6pHYefDNh4bo/ULVKLmPlMt+QYP1j5hWEJ0WlbXiHpDe94=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(7416014)(1800799024)(19092799006)(376014)(261223233116899003)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021130227099003)(261022105027099003)(261022113327099003)(261021121427099003)(261022075727099003)(261009221227099003)(261009223027099003)(261022115727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(3023799007)(41080700001);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Rjg3Z0RkbHFEYWczSHhTZHJGY1k0R1A1TGluSGFoL0RRR3FWZmtQZ1pyU0FE?=
+ =?utf-8?B?eFMyK2V4bFgvVStkY0FsbXN5QU0zSXFKSUNTS2g5VC9aUi80elc3SWpFb0xz?=
+ =?utf-8?B?QVVIRkxXQlA5VmlYek5zSklWMnNaUnl2VTdYOGE2bjVTbFo4ek9GdklDd2g5?=
+ =?utf-8?B?eDhWVzc4cDRGM0c3bVMvVk00RjNZSHY0OTlJekxscWpyQ2JlK0FVSU9KMU55?=
+ =?utf-8?B?RU96eVBza3U4QnJ1VHR0ZS8zODl5bGJVbU4vRVNRbFNPcm5UUVBOK0M1S0p2?=
+ =?utf-8?B?eEI3SEt2eUJXWjVxQWxzbmlSbmxlaVNrbHVDQmQweXY4SlF4aUdNYzhNMTV0?=
+ =?utf-8?B?NElVMkQxWGJJcHBtUjJjYkpWS3l5L2ZIWVVZNXordnF2M2NyYjRPb0hlUHJV?=
+ =?utf-8?B?T1ZjN0hQRFNSU2xMRUJha3FrWWpmOEVWWmsvcm51Ym1jVWhBUWUzQ1BVUjhj?=
+ =?utf-8?B?eUVSOXNJQTBOSXVxdjg5ZjBYY1ZJbUpXcHNPQ2k3NGppNTB2dmh1Mkd6b2Iw?=
+ =?utf-8?B?WXZVcCt2ZGJBSitlYXRaMXU0Q1pqS3djOC83ZVo0Rm90MDJHM3kxSkV0Ylpi?=
+ =?utf-8?B?S2lEcm1tTlJ3MFBqNTduYm0zcDBwNjNIM3kvREtGUUtUQjFybWo1Z3Qwc2pY?=
+ =?utf-8?B?cjByTnRzQ1FtSEtZbFRUeHFWb2paKzBoUGlXdzczd0NsdEF2c0paNGJycEky?=
+ =?utf-8?B?QWFkeXYxczVTejJrVHdDMTI4TGRxQnBzekRaQVpRNjB4OEJ3bGlpL3psdTYr?=
+ =?utf-8?B?UzBlUDdFaDZsdGRmSEtndVc4QUlBVXh5N0dxd2t3TnFsRTNUWVpORmQySXQx?=
+ =?utf-8?B?S3FPSUd0WDFVNklQN0RzdXFrRTFDNmxMS0l6SW50cllBdElUSGI1WFZmRy9T?=
+ =?utf-8?B?a0tLNndWbnVMenpWcjBUcitRTW5YVHhGbnpnaVhFV0hwU1VvbFJJS2lLeExX?=
+ =?utf-8?B?aTltK1BQVS9YTFRETUpGcjZ4QWpUKzZhYitZRWFaT1FaTUFQdWxlbVEvMzJx?=
+ =?utf-8?B?ZTUvUWpRWENFNGgyYlNNd3YvU0k0R3pnelllck94QjFBS3dxQ29aS1BnNE03?=
+ =?utf-8?B?eUZOK3lhRFFPWWV5aCt1N1djNEw2SnFXTHVTYU41WXdubFFudzFNOWhVV3VS?=
+ =?utf-8?B?NUZka0RmWDFPMnpmN29rZ3VuUHhZTG9sckRPUlJBM051c2JyUUJ6RWhEZ3Nk?=
+ =?utf-8?B?V3Z2cURmbTAySkdrdmJwaG12NTNNL0RYUEQ5Y1dIRUp6emt3SHpXQzhVcHJI?=
+ =?utf-8?B?YTRkTGgwSnZ6RHh0dmFrNHFYdU1ycU9BL2dzVlVuWSt2Qkt4YklKb2JFQnhE?=
+ =?utf-8?B?U3k5YXpnUmZKWHlIM2htQWpYYzVjdVdSVGJzbVZSZVlUcEtUVXZDVDFzOG1y?=
+ =?utf-8?B?dWkycHh3Z2dYTlMvWEl6Wkd5MzBSSDVwcXl5RFhtcFBnQVV3MCt1NWpVQmpk?=
+ =?utf-8?B?YjlzWkFYOEhRU1g1RnJya3FESkM1Zk9xNndZa2lNMzdUT2NkZHBrZDRSV3Bw?=
+ =?utf-8?B?YWp1MXRzTCtiR3FBSlBCdnhYcUtEWUNsaDJYMnlpUXlQRWhIN1NZb091d0dm?=
+ =?utf-8?B?aXFwTkNBT1NXTmVVUHYzLzZEWmVFSENVV0xrcXdwTDdJL2xTN2NQREdzbVRF?=
+ =?utf-8?B?SWVyUFZaY1BwdWt3RDdPdy9xdXZZK1B3ajFzQjh2TWhKeVBqWXQwUG5tbzVp?=
+ =?utf-8?B?MUdkZzF3REVQNE50Sk5KaDlNVm5JMmhubGRVclpTL0V6WTdST29PUWJWenh1?=
+ =?utf-8?B?eDRPTHQrZTZIOFZYVHRjc0Fyb0E2cVcrcmNOK3VKc0dRaHlHL3h4U0pQNUx2?=
+ =?utf-8?B?ZlNhaC9MS0N1STFsVXRaL3krVTZtUlpZd0JYcUExSnRwMnlEZ2FUazVIZi81?=
+ =?utf-8?B?OGIwcnowZ1NhN2NGQUdwcjJaZmFWb0JsdTRaWlRLR1BYSjI1eUNpL1cxL1Nk?=
+ =?utf-8?B?RFpMZ0dpd3JpbUxENnlsdFVGVkxUYWZFY0VFQWRXN2wyYnZMMkRZbzA4V3k4?=
+ =?utf-8?B?MVlJWEd3eVVCVTJROGZPTCthSkd0ejVTVWhya00xSWVkbjJWR1lST2lUQjNT?=
+ =?utf-8?B?WElyOGlmb2Fubzg0WTRYL0dzeDdicHJLUW5PUGRqaEk5YTVQUTFVZ3JnWEJ1?=
+ =?utf-8?B?d0xUWWVVajBkMkI4Z3JWNlk2VXVZVFN6d0VZdTdkaFV1clVoM0ZNZGp3TWxs?=
+ =?utf-8?B?dVZ0RFViZDJiY2Q5OWNZMFA2cmZOM014TTZNcWtLZ1plSGIxN3RCNkZudDd1?=
+ =?utf-8?B?b2xEbWJud29tOXVSem9IUUdhTHVRaDBuZWpuOTJNNUhSMFRpWUZrMlp5ZThG?=
+ =?utf-8?B?M0ZnZ0orNFZKWVpVa1ZtMFd1anVEV2luaURLampQTnJsTEYrUFpBZz09?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ea2fb0f2-8a55-4304-cbe1-08df623424b6
+X-MS-Exchange-CrossTenant-AuthSource: AM0PR04MB6802.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 03:07:00.7478
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vwxjrNSRRzd0F+y2foGQxWlbuV+c9WY9USUTtV3czSRAhoH6lxgGpYOX/4K/08BL/+Cypza0JUtN/9zfXMP4Yw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MRWPR04MB12093
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_185733_312966_797A83D0 
-X-CRM114-Status: GOOD (  23.73  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261224_190710_768020_B0E9ECC3 
+X-CRM114-Status: GOOD (  22.25  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -106,483 +153,207 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-20.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When a hardware PPE entry ages out and transitions out of BIND, a new L3
-flow or L2 subflow can reuse the same hardware slot while the previous
-software flow entry still caches that slot index in e->hash.
+Hi，
 
-This causes three bugs:
-1. When the stale software entry is torn down,
-   airoha_ppe_foe_remove_flow() unconditionally invalidates e->hash and
-   clobbers the active flow that reused the slot.
-2. In airoha_ppe_foe_flow_l2_entry_update(), a stale FLOW_TYPE_L2_SUBFLOW
-   (whose software e->data is zeroed and cannot be verified with
-   airoha_ppe_foe_compare_entry()) reads the replacement flow's BIND
-   state and fresh timestamp, keeping the dead subflow alive.
-3. In airoha_ppe_flow_update_stats() (called from both
-   airoha_ppe_flow_offload_stats() and airoha_ppe_flow_offload_destroy()),
-   e->hash is read without ppe_lock and without verifying ownership (or
-   FLOW_TYPE_L4), so concurrent slot reassignment can attribute a
-   replacement flow's counters or read an invalidated sentinel.
+LGTM. Thank you very much, Haobin!
 
-In addition, airoha_ppe_foe_commit_entry() mutates hwe before checking
-whether eth->npu is still present, and its callers ignore commit errors.
+Acked-by: Carlos Song <carlos.song@nxp.com>
 
-Track the active software owner of each hardware PPE slot in
-ppe->foe_owner[] under ppe_lock:
-- Check eth->npu before mutating hwe for non-INVALID commits in
-  airoha_ppe_foe_commit_entry() (while still allowing INVALID teardown
-  writes when eth->npu is absent), and report whether hardware flow
-  stats were reset.
-- In airoha_ppe_foe_insert_entry(), check slot ownership and the
-  subflow's own hardware slot state before retiring a stale subflow
-  (clearing ppe->foe_owner[] before resetting e->hash so removal never
-  leaves a dangling owner pointer), preserve upstream oldest-match L4
-  rule selection and commit the selected entry once. When moving an L4
-  entry to a new hash, invalidate any still-BIND old slot first and
-  abort on failure so the old slot remains tracked for teardown.
-- Claim ownership whenever a hardware commit was actually issued (i.e.
-  err != -ENODEV, including an SRAM ACK timeout whose write may still
-  complete late), detaching any displaced prior owner, starting
-  e->stats at zero when hardware counters were reset (avoiding lost
-  early packets or post-reset underflow) or snapshotting the current
-  counter baseline when they were not reset, and freeing a subflow
-  entry on -ENODEV.
-- Invalidate hardware state in airoha_ppe_foe_remove_flow() only when
-  the entry still owns ppe->foe_owner[e->hash] (always clearing the
-  pointer before the caller frees e).
-- Verify ownership under ppe_lock in airoha_ppe_foe_flow_l2_entry_update()
-  and airoha_ppe_foe_flow_entry_update(), collecting the final L4
-  counter delta for a matching tuple before detaching aged-out non-BIND
-  entries without overwriting e->data.ib1 with UNBIND.
-
-The slot-reuse race was spotted by code inspection while auditing
-Airoha AN7581 PPE offload lifetimes; compile-tested against net with
-aarch64 GCC 15.3.0 -Werror and hardware-verified on an Airoha AN7581
-board (Gemtek XR1710G, Linux 6.18.68) with 61 bidirectional IPv4 NAT
-flowtable-offloaded flows (122 hardware BND PPE entries, 39k+ packets
-sustained plus 60-flow churn) binding, updating, and tearing down
-cleanly to 0 entries without kernel warnings.
-
-Fixes: 00a7678310fe ("net: airoha: Introduce flowtable offload support")
-Fixes: cd53f622611f ("net: airoha: Add L2 hw acceleration support")
-Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
----
- drivers/net/ethernet/airoha/airoha_eth.h |   1 +
- drivers/net/ethernet/airoha/airoha_ppe.c | 211 ++++++++++++++++++-----
- 2 files changed, 166 insertions(+), 46 deletions(-)
-
-diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ethernet/airoha/airoha_eth.h
-index d270729..5699b4d 100644
---- a/drivers/net/ethernet/airoha/airoha_eth.h
-+++ b/drivers/net/ethernet/airoha/airoha_eth.h
-@@ -637,6 +637,7 @@ struct airoha_ppe {
- 
- 	struct rhashtable l2_flows;
- 
-+	struct airoha_flow_table_entry **foe_owner;
- 	struct hlist_head *foe_flow;
- 	u16 *foe_check_time;
- 
-diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
-index e1f7a90..ee1550a 100644
---- a/drivers/net/ethernet/airoha/airoha_ppe.c
-+++ b/drivers/net/ethernet/airoha/airoha_ppe.c
-@@ -630,7 +630,7 @@ static void airoha_ppe_foe_flow_stats_reset(struct airoha_ppe *ppe,
- 		airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, i);
- }
- 
--static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
-+static bool airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 					     struct airoha_npu *npu,
- 					     struct airoha_foe_entry *hwe,
- 					     u32 hash)
-@@ -642,13 +642,13 @@ static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 
- 	ppe_num_stats_entries = airoha_ppe_get_total_num_stats_entries(ppe);
- 	if (ppe_num_stats_entries < 0)
--		return;
-+		return false;
- 
- 	if (airoha_ppe_foe_get_flow_stats_index(ppe, hash, &index))
--		return;
-+		return false;
- 
- 	if (index >= ppe_num_stats_entries)
--		return;
-+		return false;
- 
- 	if (type == PPE_PKT_TYPE_BRIDGE) {
- 		data = &hwe->bridge.data;
-@@ -666,7 +666,7 @@ static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 
- 	pse_port = FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2);
- 	if (pse_port == FE_PSE_PORT_CDM4)
--		return;
-+		return false;
- 
- 	airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, index);
- 
-@@ -683,6 +683,8 @@ static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
- 		  AIROHA_FOE_IB2_PSE_QOS);
- 	*ib2 |= FIELD_PREP(AIROHA_FOE_IB2_PSE_PORT, 6) |
- 		FIELD_PREP(AIROHA_FOE_IB2_NBQ, nbq);
-+
-+	return true;
- }
- 
- static struct airoha_foe_entry *
-@@ -769,32 +771,39 @@ static int airoha_ppe_foe_commit_sram_entry(struct airoha_ppe *ppe, u32 hash)
- 
- static int airoha_ppe_foe_commit_entry(struct airoha_ppe *ppe,
- 				       struct airoha_foe_entry *e,
--				       u32 hash, bool rx_wlan)
-+				       u32 hash, bool rx_wlan,
-+				       bool *stats_reset)
- {
- 	u32 sram_num_entries = airoha_ppe_get_total_sram_num_entries(ppe);
- 	struct airoha_foe_entry *hwe = ppe->foe + hash * sizeof(*hwe);
- 	u32 ts = airoha_ppe_get_timestamp(ppe);
- 	struct airoha_eth *eth = ppe->eth;
- 	struct airoha_npu *npu;
-+	bool invalid = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, e->ib1) ==
-+		       AIROHA_FOE_STATE_INVALID;
-+	bool reset = false;
- 	int err = 0;
- 
--	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
--	wmb();
--
--	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
--	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
--	hwe->ib1 = e->ib1;
--
- 	rcu_read_lock();
- 
- 	npu = rcu_dereference(eth->npu);
--	if (!npu) {
-+	if (!npu && !invalid) {
- 		err = -ENODEV;
- 		goto unlock;
- 	}
- 
--	if (!rx_wlan)
--		airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
-+	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
-+	/* Ensure entry payload is visible before publishing ib1. */
-+	wmb();
-+
-+	e->ib1 &= ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
-+	e->ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
-+	hwe->ib1 = e->ib1;
-+
-+	if (npu && !rx_wlan)
-+		reset = airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
-+	if (stats_reset)
-+		*stats_reset = reset;
- 
- 	if (hash < sram_num_entries)
- 		err = airoha_ppe_foe_commit_sram_entry(ppe, hash);
-@@ -804,6 +813,61 @@ unlock:
- 	return err;
- }
- 
-+static int airoha_ppe_foe_invalidate_old_slot(struct airoha_ppe *ppe,
-+					      struct airoha_flow_table_entry *e,
-+					      u32 new_hash)
-+{
-+	struct airoha_foe_entry *old_hwe;
-+
-+	lockdep_assert_held(&ppe_lock);
-+
-+	if (e->hash == 0xffff || e->hash == new_hash ||
-+	    ppe->foe_owner[e->hash] != e)
-+		return 0;
-+
-+	old_hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
-+	if (!old_hwe)
-+		return -EIO;
-+
-+	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, old_hwe->ib1) ==
-+	    AIROHA_FOE_STATE_BIND) {
-+		struct airoha_foe_entry invalid = *old_hwe;
-+		int err;
-+
-+		invalid.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
-+		invalid.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
-+					  AIROHA_FOE_STATE_INVALID);
-+		err = airoha_ppe_foe_commit_entry(ppe, &invalid, e->hash,
-+						  true, NULL);
-+		if (err)
-+			return err;
-+	}
-+
-+	ppe->foe_owner[e->hash] = NULL;
-+	e->hash = 0xffff;
-+
-+	return 0;
-+}
-+
-+static void airoha_ppe_foe_set_owner(struct airoha_ppe *ppe,
-+				     struct airoha_flow_table_entry *e,
-+				     u32 hash, bool stats_reset)
-+{
-+	struct airoha_flow_table_entry *prev;
-+
-+	lockdep_assert_held(&ppe_lock);
-+
-+	prev = ppe->foe_owner[hash];
-+	if (prev && prev != e)
-+		prev->hash = 0xffff;
-+
-+	ppe->foe_owner[hash] = e;
-+	e->hash = hash;
-+	memset(&e->stats, 0, sizeof(e->stats));
-+	if (e->type == FLOW_TYPE_L4 && !stats_reset)
-+		airoha_ppe_foe_entry_get_stats(ppe, hash, &e->stats);
-+}
-+
- static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
- 				       struct airoha_flow_table_entry *e)
- {
-@@ -811,10 +875,15 @@ static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
- 
- 	hlist_del_init(&e->list);
- 	if (e->hash != 0xffff) {
--		e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
--		e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
--					  AIROHA_FOE_STATE_INVALID);
--		airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash, false);
-+		if (ppe->foe_owner[e->hash] == e) {
-+			e->data.ib1 &= ~AIROHA_FOE_IB1_BIND_STATE;
-+			e->data.ib1 |= FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
-+						  AIROHA_FOE_STATE_INVALID);
-+			airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash,
-+						    false, NULL);
-+			/* Always detach owner before the caller frees e. */
-+			ppe->foe_owner[e->hash] = NULL;
-+		}
- 		e->hash = 0xffff;
- 	}
- 	if (e->type == FLOW_TYPE_L2_SUBFLOW) {
-@@ -858,7 +927,8 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
- 	u32 mask = AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
- 	struct airoha_foe_entry *hwe_p, hwe;
- 	struct airoha_flow_table_entry *f;
--	int type;
-+	bool stats_reset;
-+	int type, err;
- 
- 	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, hash);
- 	if (!hwe_p)
-@@ -868,10 +938,6 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
- 	if (!f)
- 		return -ENOMEM;
- 
--	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
--	f->type = FLOW_TYPE_L2_SUBFLOW;
--	f->hash = hash;
--
- 	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
- 	hwe.ib1 = (hwe.ib1 & mask) | (e->data.ib1 & ~mask);
- 
-@@ -894,19 +960,28 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe *ppe,
- 	}
- 
- 	hwe.bridge.data = e->data.bridge.data;
--	airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
-+	err = airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan,
-+					  &stats_reset);
-+	if (err == -ENODEV) {
-+		kfree(f);
-+		return err;
-+	}
- 
--	return 0;
-+	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
-+	f->type = FLOW_TYPE_L2_SUBFLOW;
-+	f->hash = 0xffff;
-+	airoha_ppe_foe_set_owner(ppe, f, hash, stats_reset);
-+
-+	return err;
- }
- 
- static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
- 					struct sk_buff *skb,
- 					u32 hash, bool rx_wlan)
- {
--	struct airoha_flow_table_entry *e;
-+	struct airoha_flow_table_entry *e, *target = NULL;
- 	struct airoha_foe_bridge br = {};
- 	struct airoha_foe_entry *hwe;
--	bool commit_done = false;
- 	struct hlist_node *n;
- 	u32 index, state;
- 
-@@ -923,8 +998,21 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
- 	index = airoha_ppe_foe_get_entry_hash(ppe, hwe);
- 	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
- 		if (e->type == FLOW_TYPE_L2_SUBFLOW) {
--			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
-+			struct airoha_foe_entry *sub_hwe;
-+
-+			if (e->hash == 0xffff ||
-+			    ppe->foe_owner[e->hash] != e) {
-+				airoha_ppe_foe_remove_flow(ppe, e);
-+				continue;
-+			}
-+			sub_hwe = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
-+			if (!sub_hwe)
-+				continue;
-+
-+			state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE,
-+					  READ_ONCE(sub_hwe->ib1));
- 			if (state != AIROHA_FOE_STATE_BIND) {
-+				ppe->foe_owner[e->hash] = NULL;
- 				e->hash = 0xffff;
- 				airoha_ppe_foe_remove_flow(ppe, e);
- 			}
-@@ -934,13 +1022,19 @@ static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
- 		if (!airoha_ppe_foe_compare_entry(e, hwe))
- 			continue;
- 
--		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
--		commit_done = true;
--		e->hash = hash;
-+		target = e;
- 	}
- 
--	if (commit_done)
-+	if (target) {
-+		bool stats_reset;
-+
-+		if (!airoha_ppe_foe_invalidate_old_slot(ppe, target, hash) &&
-+		    airoha_ppe_foe_commit_entry(ppe, &target->data, hash,
-+						rx_wlan, &stats_reset) != -ENODEV)
-+			airoha_ppe_foe_set_owner(ppe, target, hash,
-+						 stats_reset);
- 		goto unlock;
-+	}
- 
- 	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
- 	e = rhashtable_lookup_fast(&ppe->l2_flows, &br,
-@@ -1025,6 +1119,12 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_ppe *ppe,
- 		u32 ib1, state;
- 		int idle;
- 
-+		if (iter->hash == 0xffff ||
-+		    ppe->foe_owner[iter->hash] != iter) {
-+			airoha_ppe_foe_remove_flow(ppe, iter);
-+			continue;
-+		}
-+
- 		hwe = airoha_ppe_foe_get_entry_locked(ppe, iter->hash);
- 		if (!hwe)
- 			continue;
-@@ -1032,6 +1132,7 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_ppe *ppe,
- 		ib1 = READ_ONCE(hwe->ib1);
- 		state = FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
- 		if (state != AIROHA_FOE_STATE_BIND) {
-+			ppe->foe_owner[iter->hash] = NULL;
- 			iter->hash = 0xffff;
- 			airoha_ppe_foe_remove_flow(ppe, iter);
- 			continue;
-@@ -1048,9 +1149,11 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_ppe *ppe,
- }
- 
- static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
--					     struct airoha_flow_table_entry *e)
-+					     struct airoha_flow_table_entry *e,
-+					     struct flow_cls_offload *f)
- {
- 	struct airoha_foe_entry *hwe_p, hwe = {};
-+	struct airoha_foe_stats64 stats = {};
- 
- 	spin_lock_bh(&ppe_lock);
- 
-@@ -1062,12 +1165,30 @@ static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
- 	if (e->hash == 0xffff)
- 		goto unlock;
- 
-+	if (ppe->foe_owner[e->hash] != e) {
-+		e->hash = 0xffff;
-+		goto unlock;
-+	}
-+
- 	hwe_p = airoha_ppe_foe_get_entry_locked(ppe, e->hash);
- 	if (!hwe_p)
- 		goto unlock;
- 
- 	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
- 	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
-+		ppe->foe_owner[e->hash] = NULL;
-+		e->hash = 0xffff;
-+		goto unlock;
-+	}
-+
-+	airoha_ppe_foe_entry_get_stats(ppe, e->hash, &stats);
-+	f->stats.pkts += (stats.packets - e->stats.packets);
-+	f->stats.bytes += (stats.bytes - e->stats.bytes);
-+	e->stats = stats;
-+
-+	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=
-+	    AIROHA_FOE_STATE_BIND) {
-+		ppe->foe_owner[e->hash] = NULL;
- 		e->hash = 0xffff;
- 		goto unlock;
- 	}
-@@ -1078,9 +1199,10 @@ unlock:
- }
- 
- static int airoha_ppe_entry_idle_time(struct airoha_ppe *ppe,
--				      struct airoha_flow_table_entry *e)
-+				      struct airoha_flow_table_entry *e,
-+				      struct flow_cls_offload *f)
- {
--	airoha_ppe_foe_flow_entry_update(ppe, e);
-+	airoha_ppe_foe_flow_entry_update(ppe, e, f);
- 
- 	return airoha_ppe_get_entry_idle_time(ppe, e->data.ib1);
- }
-@@ -1289,17 +1411,9 @@ static void airoha_ppe_flow_update_stats(struct airoha_eth *eth,
- 					 struct flow_cls_offload *f,
- 					 struct airoha_flow_table_entry *e)
- {
--	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e);
-+	u32 idle = airoha_ppe_entry_idle_time(eth->ppe, e, f);
- 
- 	f->stats.lastused = jiffies - idle * HZ;
--	if (e->hash != 0xffff) {
--		struct airoha_foe_stats64 stats = {};
--
--		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
--		f->stats.pkts += (stats.packets - e->stats.packets);
--		f->stats.bytes += (stats.bytes - e->stats.bytes);
--		e->stats = stats;
--	}
- }
- 
- static int airoha_ppe_flow_offload_destroy(struct airoha_eth *eth,
-@@ -1625,6 +1739,11 @@ int airoha_ppe_init(struct airoha_eth *eth)
- 	if (!ppe->foe)
- 		return -ENOMEM;
- 
-+	ppe->foe_owner = devm_kcalloc(eth->dev, ppe_num_entries,
-+				      sizeof(*ppe->foe_owner), GFP_KERNEL);
-+	if (!ppe->foe_owner)
-+		return -ENOMEM;
-+
- 	ppe->foe_flow = devm_kzalloc(eth->dev,
- 				     ppe_num_entries * sizeof(*ppe->foe_flow),
- 				     GFP_KERNEL);
--- 
-2.43.0
+> The driver rejects I2C_M_IGNORE_NAK with -EOPNOTSUPP. This prevents
+> sending wake-tokens that need to continue after an address NACK.
+> Honour the flag in both interrupt-driven and polled PIO transfers.
+> Keep these messages off DMA to avoid DMA stalls.
+> 
+> Allowing the I2C_M_STOP flag preserves existing behavior and
+> backward compatibility [1]. Reject flagged zero-length reads before
+> START with -EOPNOTSUPP to avoid an existing receive-path overrun [2].
+> Unflagged zero-length reads are unchanged. Tested on an ALIENTEK
+> i.MX6ULL mini board [3].
+> 
+> AI assistance: GLM 5.3 assisted with driver code; GPT-6.1Sol/Codex
+> assisted with test plan and submission text.
+> 
+> Link: https://lore.kernel.org/linux-i2c/392c76a6-1ba5-4bc1-bfba-524025359042@oss.nxp.com/ # [1]
+> Link: https://lore.kernel.org/imx/sashiko-outbox-187010@kernel.org/ # [2]
+> Link: https://github.com/JHB11Hinson/i2c-imx-ignore-nak-test # [3]
+> 
+> Signed-off-by: Haobin Jiang <lemonoutput@foxmail.com>
+> ---
+> Changes in v7:
+> - Rebase onto 95793dd6f77d and rework the commit message following
+>   Carlos Song's review; no functional change from v6.
+> - Link to v6: https://lore.kernel.org/linux-i2c/tencent_D0E2628A4AA62FB8B265B2A28BBFA9566B07@qq.com/
+> 
+> Changes in v6:
+> - Clarify the I2C_M_STOP comment; no functional change from v5.
+> - Rebase onto f7813d226107; the base driver is unchanged from
+>   123cffeca4a3.
+> - Rework the commit message and review history following Carlos Song's
+>   feedback, and document AI assistance.
+> - Retest on an ALIENTEK i.MX6ULL mini board on the new base.
+> - Link to v5: https://lore.kernel.org/linux-i2c/tencent_E6D69775D91AD9FE45C994B3755CB1452506@qq.com/
+> 
+> Changes in v5:
+> - Reject zero-length reads carrying I2C_M_IGNORE_NAK before START,
+>   following Sashiko's review of v4.
+> - Link to v4: https://lore.kernel.org/linux-i2c/tencent_877C99956190215D644EB959DF1663542A0A@qq.com/
+> 
+> Changes in v4:
+> - Rebase onto i2c/i2c after Vincent Jardin's series was merged as
+>   c2867bb0fa1d ("i2c: imx: add I2C_M_REV_DIR_ADDR and I2C_M_NOSTART").
+> - No functional change from v3.
+> - Link to v3: https://lore.kernel.org/linux-i2c/tencent_342A87BFCECA70C9982E68A79AAD878B6909@qq.com/
+> 
+> Changes in v3:
+> - Rebase onto Vincent Jardin's I2C_M_REV_DIR_ADDR and I2C_M_NOSTART
+>   series; move flag checks to i2c_imx_check_msgs().
+> - Keep ignore_nak=false in the DMA write ACK check and leave
+>   I2C_M_STOP unhandled for compatibility, as agreed during review.
+> - Fix spacing, disclose AI assistance and record v6.6.44 backport tests.
+> - Link to v2: https://lore.kernel.org/linux-i2c/tencent_E6A52FBBB25132C90B8E296FEB96E2C8CA07@qq.com/
+> 
+> Changes in v2:
+> - Honour I2C_M_IGNORE_NAK on reads and force flagged messages to PIO.
+> - Reject I2C_M_NO_RD_ACK; leave I2C_M_STOP unhandled for ov2659/SCCB.
+> - Link to v1: https://lore.kernel.org/linux-i2c/tencent_0D2E46A782AC418BC52A1BBF04CA1AC98E09@qq.com/
+> 
+>  drivers/i2c/busses/i2c-imx.c | 37 +++++++++++++++++++++++++++---------
+>  1 file changed, 28 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+> index 38d15a8253c7..e91c0fb2573f 100644
+> --- a/drivers/i2c/busses/i2c-imx.c
+> +++ b/drivers/i2c/busses/i2c-imx.c
+> @@ -611,9 +611,12 @@ static int i2c_imx_trx_complete(struct imx_i2c_struct *i2c_imx, bool atomic)
+>  	return 0;
+>  }
+>  
+> -static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx)
+> +static int i2c_imx_acked(struct imx_i2c_struct *i2c_imx, bool ignore_nak)
+>  {
+>  	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
+> +		if (ignore_nak)
+> +			return 0;
+> +
+>  		dev_dbg(&i2c_imx->adapter.dev, "<%s> No ACK\n", __func__);
+>  		return -ENXIO;  /* No ACK */
+>  	}
+> @@ -970,11 +973,15 @@ static int i2c_imx_unreg_slave(struct i2c_client *client)
+>  	return ret;
+>  }
+>  
+> -static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx)
+> +static inline int i2c_imx_isr_acked(struct imx_i2c_struct *i2c_imx,
+> +				    bool ignore_nak)
+>  {
+>  	i2c_imx->isr_result = 0;
+>  
+>  	if (imx_i2c_read_reg(i2c_imx, IMX_I2C_I2SR) & I2SR_RXAK) {
+> +		if (ignore_nak)
+> +			return 0;
+> +
+>  		i2c_imx->state = IMX_I2C_STATE_FAILED;
+>  		i2c_imx->isr_result = -ENXIO;
+>  		wake_up(&i2c_imx->queue);
+> @@ -987,7 +994,7 @@ static inline int i2c_imx_isr_write(struct imx_i2c_struct *i2c_imx)
+>  {
+>  	int result;
+>  
+> -	result = i2c_imx_isr_acked(i2c_imx);
+> +	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+>  	if (result)
+>  		return result;
+>  
+> @@ -1016,7 +1023,7 @@ static inline int i2c_imx_isr_read(struct imx_i2c_struct *i2c_imx)
+>  {
+>  	int result;
+>  
+> -	result = i2c_imx_isr_acked(i2c_imx);
+> +	result = i2c_imx_isr_acked(i2c_imx, i2c_imx->msg->flags & I2C_M_IGNORE_NAK);
+>  	if (result)
+>  		return result;
+>  
+> @@ -1248,7 +1255,8 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+>  	if (result)
+>  		return result;
+>  
+> -	return i2c_imx_acked(i2c_imx);
+> +	/* I2C_M_IGNORE_NAK messages never take the DMA path. */
+> +	return i2c_imx_acked(i2c_imx, false);
+>  }
+>  
+>  static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+> @@ -1267,7 +1275,7 @@ static int i2c_imx_prepare_read(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, !use_dma);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1400,7 +1408,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, true);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1415,7 +1423,7 @@ static int i2c_imx_atomic_write(struct imx_i2c_struct *i2c_imx,
+>  		result = i2c_imx_trx_complete(i2c_imx, true);
+>  		if (result)
+>  			return result;
+> -		result = i2c_imx_acked(i2c_imx);
+> +		result = i2c_imx_acked(i2c_imx, msgs->flags & I2C_M_IGNORE_NAK);
+>  		if (result)
+>  			return result;
+>  	}
+> @@ -1612,8 +1620,9 @@ static int i2c_imx_read(struct imx_i2c_struct *i2c_imx, struct i2c_msg *msgs,
+>  	return ret;
+>  }
+>  
+> +/* I2C_M_STOP is not implemented between messages; leave it unhandled. */
+>  #define I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS \
+> -	(I2C_M_IGNORE_NAK | I2C_M_NO_RD_ACK | I2C_M_STOP)
+> +	I2C_M_NO_RD_ACK
+>  
+>  static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+>  {
+> @@ -1624,6 +1633,12 @@ static int i2c_imx_check_msgs(struct i2c_msg *msgs, int num)
+>  		if (msgs[i].flags & I2C_IMX_UNSUPPORTED_PROTOCOL_MANGLING_FLAGS)
+>  			return -EOPNOTSUPP;
+>  
+> +		/* The receive path cannot handle zero-length reads. */
+> +		if ((msgs[i].flags & I2C_M_RD) &&
+> +		    (msgs[i].flags & I2C_M_IGNORE_NAK) &&
+> +		    msgs[i].len == 0)
+> +			return -EOPNOTSUPP;
+> +
+>  		if (msgs[i].flags & I2C_M_NOSTART) {
+>  			/*
+>  			 * NOSTART continues an already open frame. The first
+> @@ -1711,6 +1726,10 @@ static int i2c_imx_xfer_common(struct i2c_adapter *adapter,
+>  		use_dma = i2c_imx->dma && msgs[i].len >= DMA_THRESHOLD &&
+>  			msgs[i].flags & I2C_M_DMA_SAFE &&
+>  			!(msgs[i].flags & I2C_M_NOSTART);
+> +
+> +		/* A NAK'd byte may not generate a further DMA request. */
+> +		if (msgs[i].flags & I2C_M_IGNORE_NAK)
+> +			use_dma = false;
+>  		if (msgs[i].flags & I2C_M_RD) {
+>  			int block_data = msgs->flags & I2C_M_RECV_LEN;
+>  
+> 
+> base-commit: 95793dd6f77dffe55ebc81c06df5880a5af88126
 
 
