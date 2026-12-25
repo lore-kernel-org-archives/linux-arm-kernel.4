@@ -2,149 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69510606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 06:08:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC43D606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 07:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cF9PxpGB;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=P8yswxXV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=38UpnjsH;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PW08fhE0
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:In-Reply-To:References:Cc:To:From:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=; b=cF9PxpGBiib7VT22Q938dUG2Gu
-	AWXGUE4am7XKka89oqagRqg/vdEOp+2EKDSVdRDCSADTAvNDaWktX6rR3m/nqzP/OOamybKT4Gi6s
-	HjOSXMfrDcXyHekJw67NrUucEBIM/tnFaT0jrau8bYM8NJUte2qWu5fGWHMP2aYh8FTHVwFRSvGAP
-	kNCtU45NtW/5Qy0NzQbf4bw6BG5EicxP1fTBiBqM8ub8FT3govv++3ZWKY4xB8/Dwl2cqLho3flfg
-	sGbdYqdcNCKRg3u+GAILzh1sw9Oe060sjlgTuvsm5Khl9hBMYPjT+/b8FHOqXBCYb8PiG4JBvHHIB
-	Skz1FqLw==;
+	bh=giQkJAoILGWVg4mFAg61tJEZK21SVb53Qeq4LapG6Wc=; b=38UpnjsHGocgAvZuRgkIUDknye
+	FB69Nw+bai+kCuMOmPb25bYmY1ZKa2j66ttp1WoZG/CSrV9ZwIGuF2Oe8OGaMMb4sjs85K4by29kE
+	brKQkk2c1dzxLz5w40eKuNfMlqWXz8MQjUokGZw5al++bxOnPVX7C6qCtqwjd9KytsMvAazOwPRcx
+	H/GnJwFajIQzLZ/XfBa2w38oTn7i1GR9o+JCzpuXczufe6M899QYv0+pFDKYYUwGTW7qtrWnFMG0I
+	oIZuqGcplQtUxWAzTRwBSqIJHMFjkFWRCCZiljYglK23bb0suSJ0Mg4fxlxR/lVy+MnN0nO32Fucg
+	DZCk+XvQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgyTZ-0000000G4LD-2CvC;
-	Fri, 25 Dec 2026 06:08:25 +0000
-Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+	id 1xgzam-0000000G5i5-2ui2;
+	Fri, 25 Dec 2026 07:19:56 +0000
+Received: from mail-pj1-x1036.google.com ([2607:f8b0:4864:20::1036])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgyTW-0000000G4Kk-1Z8B;
-	Fri, 25 Dec 2026 06:08:23 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=i9Td2LKXyG1TkI8Jc24QnT/8MZBO+A6PCuqFuY/CmUlGrt3FPZjYwqGHTh5n7aiA1GgwjlhD5qHDdSUz0mn3O4kGxQwWrGRTdnHo/jIKZ8CQrb4daDw4RPuKkju/lX+RMIwewddc8KPHXPbrKNUWNW6BHigEycB2iUvEvkDwqKEY3q41WBIlrm3g/ZiMpilzJ089mTFO0wr8jQ0Wta2AycosARwaSTh4sNFkzQk499VIGDwANYE8r9z/+qSd2emRbn1i9Av0/hMQvMRhqUy7QQeFmgtyjdtLDNLrDJNbLAca3fdzEHubMJuegmPvgl/RO1itofUR5T+HrtySkQu7gg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
- b=fxLT5oY8UiUHN9uNRpCjizDpNVF0oqfN/q9ztHu0gPq/5uoOj29yzROipFoqegaCsWemmvrLwcLRFTZAwFck8KbyqUuCwbcxUPEvN3MoJRpH8lrp4ImWRJt3iS1VkIOhs+uCZ0XMjJwBzMNbhE83Cm5ji901Xa6yzARxnRqwPS0SRg2M2oOxJaoUjiXTzfYxdgn6XFEYveDqU22z6lDw2aDGiGapqT9/OC+0WViPvVwBOxD4P1DcqZ9Kpeslv8LN9cOjyV52x18WMMNgMmJ7TsY3RcsQtLY0jOvtt/ibtuwL6k9g/mS5tas8tKp3KQ38U+VKfJ8DExeX44yG2EGm9w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MRl9gbWO82Y8hk/SYrMP3FarIIFFn5yNf4bPEl0EAgY=;
- b=P8yswxXVIoHJx4q+kIJB5XjpENFEpasaTCev2rDtBAg12jmgZhnnHttX5eFtB4Q20ITfMfeHS48ZGySgKP+FTQ4NKGDObC14tgZzZl55KIUKwQ+IO15ZMxa+pxbLXDpHr6BTGGqdozIN9vbNo3RsEFwUgok6ffPo24o1FK/4PNoDzZY8inPd3O5Db/kazRlHUAM3GKhNBivvLGmoNBEFS+2gXrAb0Sif7mf2e53inyJrGylB+9PJAPlCbLRiTkuImbYtlY6QoCCZnWwLbXhG/cIZtY7gKpxStxAO6Jh1w6s+l8n4p5UosLg/C0n+L2y3BA6vis3zLeWr0zP8JNuFYA==
-Received: from PUZPR03MB6888.apcprd03.prod.outlook.com (2603:1096:301:100::7)
- by JH0PR03MB8667.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 25 Dec
- 2026 06:08:08 +0000
-Received: from PUZPR03MB6888.apcprd03.prod.outlook.com
- ([fe80::5fc1:b7a:831:340f]) by PUZPR03MB6888.apcprd03.prod.outlook.com
- ([fe80::5fc1:b7a:831:340f%5]) with mapi id 15.21.0755.012; Fri, 25 Dec 2026
- 06:08:08 +0000
-Message-ID: <30369e77-376a-4886-85b5-172b65022905@amlogic.com>
-Date: Fri, 25 Dec 2026 14:08:03 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: amlogic: Add SC2 peripherals
- pin controller
-Content-Language: en-US
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-To: Mayank Raut <msingh2127@gmail.com>
-Cc: Conor Dooley <conor@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Bartosz Golaszewski <brgl@kernel.org>, linux-gpio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261222-sc2-pinctrl-v2-0-1c5966113162@gmail.com>
- <20261222-sc2-pinctrl-v2-1-1c5966113162@gmail.com>
- <20261223-bazooka-mantra-61d57d5ce88e@spud>
- <CAEsGsFnOomk53qAh4h+Y7oBvnjXay-5hBZt3mmcQbpV6t3uVLg@mail.gmail.com>
- <5516705e-6ebf-43e8-b923-c6ddad5bba39@amlogic.com>
- <CAEsGsFm5Ptp-f2s3D4m2G75yqF8=W7s96ia4x4m0S5dxjM+ByQ@mail.gmail.com>
- <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com>
-In-Reply-To: <2263aff6-6cac-4bfd-968e-fd695f9c3f16@amlogic.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: TP0P295CA0029.TWNP295.PROD.OUTLOOK.COM (2603:1096:910:5::9)
- To PUZPR03MB6888.apcprd03.prod.outlook.com (2603:1096:301:100::7)
+	id 1xgzak-0000000G5hl-20ED
+	for linux-arm-kernel@lists.infradead.org;
+	Fri, 25 Dec 2026 07:19:55 +0000
+Received: by mail-pj1-x1036.google.com with SMTP id 98e67ed59e1d1-3bb719a2acdso2135496a91.1
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 23:19:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798183193; x=1798787993; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=giQkJAoILGWVg4mFAg61tJEZK21SVb53Qeq4LapG6Wc=;
+        b=PW08fhE0n8OnuHDMSWQsRiEg/ND5+B4vAYPczUyxsWx4rfaS/e66ksYAP/7wE53mKs
+         Bh5XHntzqzm74/iPhK4FvEQyC4la+qxv7Wpw0J8rRql2mHhiaM+uD6TmDIeo/3ZkSipN
+         E02NdOrz3Frf5io2Hs/Nr5sj6AiGQC+fv3U3GJZTzP0SDJI6nELvHXM/w5zbh+P/Hjd/
+         behw6OAQoTqs6QbQScWmVRuoZrUzWBCS1OSwWA/o5k0TS9Q9wIbJ2RrDQmACk5OidPuj
+         Ip6UHRHNuhfCzgxscyX7z2J486MvnKVEQLqYgG7zXOH8xJrOQFblr7r0JrJD4rf2n2he
+         A89g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798183193; x=1798787993;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=giQkJAoILGWVg4mFAg61tJEZK21SVb53Qeq4LapG6Wc=;
+        b=E+/gNI5oHzMfXzVpKngLGjunyLt3nnqpwRtFuPNK4CfQXwu5l80KBSIDgGgSp7JEo0
+         LzOOvoG7ny9dpU2H1mB8knfXDYONuUpjj0LkGnKE3dqeC+b+0WTO3rIPZPJqp5QP/Ez+
+         fc1dtj0C+6OpNjIAYkwifIoO8lncDy9BgYXs+TMejKsWIwD1AtT7gMf0A5BKPZJpCtwP
+         hKOzG/2w23pWeeapseCJZe3Uba9Jv15N/1erSGzpBHUeyEP+IN17p+Dy/oLu9+HN6Q+8
+         /KDoVUKvxYDB0hh/QRk1jckp1WxKd68m7Bpl7GleXknPE2HrOCr9HnuiEqe2GIbFm/ZO
+         eeHQ==
+X-Forwarded-Encrypted: i=1; AL+hErGw/6ciK3xFNgy5y24e27JgUD8pB9bmS8eS6V3JFKaKtTblrqLReAfLDUlzhWvDfhPbO1UAMgNK+RvE0J/P/FRM@lists.infradead.org
+X-Gm-Message-State: AB4q+uHszq7Ihd1PRX47RnVXzZMa7YopYKgYQcbzAG43ATYtbHUubTXC
+	x/5jKoXLTZGPt2jqHKYX9ljICH3GkoIn2AIOa5d9iJi7pDdNfc1SCS//
+X-Gm-Gg: AZFdTZe/Tt343Gk2K3RJCOEGpVO6RQazD93YBUE2wznfG4dTtj2zf6htQ8BwhAH6k9c
+	qPV/TDyCIyok6WLPrBEojTMu4Rpyn9QAQB5cuM2ZY1nngkRID8u4qIU1gexTv0ount9WYukAmK8
+	Sam8wdlYFrtBxvUowIQy90aw9I2pGanjIRVX4d3xkpsUG5gIBLvwgVo4guktrd70P6rD9NxbYrL
+	Icxfv2oC87/MYTAj4iK9NaXjdJWuJov4c2lNOLJCgVTW97syt8uDL8seLTLmiBr3l3IKEhsNgSS
+	/hclEt5rzSi73EbrYFVt9w+vvYUoDoYrI/UYLEcKLeRZN53CYPZTMtHLanFdC+zxMqs07E97oFF
+	TxncXA4ldX9SbVQeHZW/TLJwilH8JS4s9PGPsEcA7NcfIhkPYv/jpPT8/Bfytd3hDYuFZi2/8lo
+	VxqA5rh0SXhqlbfdOLHugPKI5qKv/UEW8rs2tRFxyBwdUovcmGG27rm8Reiz8Ui0NN6BKIiE3cP
+	3S3C7+R/czV4cj93jF8vBBukv+mx8S3Yx6lIlaHz1lIThMZG6vWjQt+66FQK7hqd5QYfxiIMr3G
+	JEKcv922fEGKxyuH2s0gCyO6tMQDVJIjUUepQKFfjYlhf01L4/nYzzPwPnqCNW1fnRs1Z3cdhFE
+	4ttEEplM=
+X-Received: by 2002:a17:90b:578b:b0:3bc:2859:d807 with SMTP id 98e67ed59e1d1-3bc2859db53mr1955707a91.30.1798183193132;
+        Thu, 24 Dec 2026 23:19:53 -0800 (PST)
+Received: from localhost.localdomain ([175.159.215.10])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9a6afb8aesm32481794a91.3.2026.12.24.23.19.51
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 24 Dec 2026 23:19:52 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: vz@mleia.com,
+	piotr.wojtaszczyk@timesys.com
+Cc: linux-usb@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] usb: gadget: lpc32xx_udc: Disable interrupts in lpc32xx_stop()
+Date: Fri, 25 Dec 2026 15:19:51 +0800
+Message-ID: <20261225071951.34237-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PUZPR03MB6888:EE_|JH0PR03MB8667:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 30b982e7-62fc-4bf8-8aff-79173a2528a4
-request-id: 90a9ac75-9fbd-4bd6-b125-08df624d7286
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|7416014|261223233116899003|1800799024|376014|4143699003|11063799006|56012099006|6133799003|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261022105027099003|261102123227099003|261026140227099003|261026121527099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 8k9bTQRkta5qJkBw1y7zMixeUkFYGEyE2evgP3URgiHwZolHqpzxULPRR1PBCatwbsNXXBGgH6yPZpT8kDYwiovUHsoCXpDN4iw56RJ/KDlg2Be40rh7S204Th5gOAW4BaEhfs7v7elQisvDop6tYK3YDDJnMyTEErrQ6D78k9W4yFIz7pph5ZohV5eBgyyDQi8M89SSQ/eta533B0Y1DOXfxmpIQwFwO5uT6FwNGsGO3cjZNxo9rxVYX8GGtfeW1GLvFN3ZlUH8Y9ldkMAJxZwneah4fOfof1jrwETYNwyLmlBVQo9uv7iHrc+txsg0mJW/SoEzVsMEmKK2CDYv5NG6tbibqD+ONjx/tQ3BMIHUCcLFr85vJPfE0FmXBZHm/F8XNCcC+PUg3DkpRr4DKqd2XceU9+kguqGH9/S/4ml/YZesuofDe8bl6vvDj+gBGtwN5Wfcu3njGGSRT3gyePka8QOZ7dwn+pM0tUWOR4/vOvtjDz+MU7jSBnneoLdDzkbka6mmbS5rIhyruyyJRt5g+IeSXBnB6y5Pj9cRoaRHcLaqX2hYHXvQFKjrCl9dNkeKlBDZ13S6CQyHDVg5Ydj/hRCZlRGEPTWk+bk7f6w9MCigc2roAtRBlt06di3MTGCsZ7Fmf8jsKpulPOgbULEN8fztqkmqKt0+xrErjC4=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(261223233116899003)(1800799024)(376014)(4143699003)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261022105027099003)(261102123227099003)(261026140227099003)(261026121527099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?VXZnZUpDME1YZC9XSCs3TVd2Q00zV3JwK1N4ZlpTYmlUUHN1TEgrY09Rb0hv?=
- =?utf-8?B?OXhCRVp5R2hQRnVIM3ljOXJod1RxcUFhaVh0ZnlIVlFndzBVUThFanpScFBX?=
- =?utf-8?B?SnJsalMyRXF1TmYzcTIxWkRsT2tERXhuODVYYlJsb0kzU0hsMHFIZUZ0WGli?=
- =?utf-8?B?dlBOT05ScmExMUwwYW5Ba3I0UUdhT2xOT0U0MGd1eW43SzkvSElORFFXdy9q?=
- =?utf-8?B?Y3JRaDk5ZVlTZVZmNHVWMnVwZkVSNWdCT3lDc2dEM09tNXk4RVcwWDVDZndq?=
- =?utf-8?B?UXZ5Nk10Y0ZxV0FwNGxYY2kvSXNkVWRzVTlxU0VRQ2g1eldhWDFJQno3SGJB?=
- =?utf-8?B?SWowaEF0M2tCR1NrV0s3WjFPSEluU2J5R0lKVHR5b1JBOG9scGJHUkVtS1o3?=
- =?utf-8?B?azIvUTlCdXpJcm8wUG9mM0dPUDJWbmhSSGw5SlFKaEZZNDNFMDF2S1A0alV0?=
- =?utf-8?B?cWtYME00dXNNd3A2T3FqV1JaRldQamVST2x0MjhLTHJRd2VmOFpIQVkxbFJR?=
- =?utf-8?B?VVFuam5LRi9ZSXA5WkY2Y1dScUtlZVF2bnJVM0hhSi90eFVmZDJpMTNxM2NC?=
- =?utf-8?B?aXpDNDF2eHp6VXE1U2dqNGt4V0swUGhKVzRPRkc1cVRiVnNTUVhJbllGWG5z?=
- =?utf-8?B?ZzdOZXpoZG50cTFPRWo4c3Z1ZVVsbTJINjNzejBVU2ZRaE05MUZFcEhybzRh?=
- =?utf-8?B?eGJQYmtTNnpTaWVleW0rVEFlamptUStUM2tJQU1IS3B6SE9zS2NSMnQ4N1hr?=
- =?utf-8?B?RlpCdGp4TUtJU0tzbFo0em5UYy9GdWZsQXpqSnpqdHhSQUxnQ3Jqb1ZGZHZz?=
- =?utf-8?B?RzdjNTVpcWJSR1c3WVpraWE4Wk0zUlNMc1ZqWHpvK3pIN1F1QmN3aDBhRHVu?=
- =?utf-8?B?cVgycFRHTVhJSC9NeHExemFmOUhDQXZnYUVGTTNDdmhOaTN2TkFhSXpaOTQ0?=
- =?utf-8?B?cDlJUE5ERUpLalFtNHVTdWpMS2RsOXU1dmFvRldKakZUdCtaN0FLdVpkNTZw?=
- =?utf-8?B?K21TNDZZQlp0TFM5NTNYZTRmamVNTzljVFR5aHVwaWNlMFpZRjBXTGJ0ZUUr?=
- =?utf-8?B?K1Q1MDlYakMzaWkvaGMvL0YxUzZHdGRYaVhYbzZiUXluR1hSMDNPcmgrTW1X?=
- =?utf-8?B?M3FzQko0RnJCTGQ2TWIxMS9BU2d5L29MM1JKczRBM3ltMG84eFplZjd1M1pu?=
- =?utf-8?B?NTlzaTE5QXpmUytZTmxtVk9IZElXU0FFMnRHYU1oM1h5QnJvb2pSa0cxSzVO?=
- =?utf-8?B?eFNnYVVTdHduSThyS0txTjFrSllqRjM0K1NVMWw4SHoyeFgrd05IWUJPSmlo?=
- =?utf-8?B?a2VZVUlralIyZ09reXYxNVFudUc3eDhoYnN2ZmROb2Z5MzFLRWM2L2tZMWZF?=
- =?utf-8?B?ZDFOc2d1bUxrS2VsOWZkbHhXWlFGYllPZFlsb2hiTko3RHNqeU5ZOEdWRHlt?=
- =?utf-8?B?eU9Qd1VEcmVoTjM5SDkzbTQ2Z2JUazkzNHNhU3JZUUY2eTB1aFBOTnVrWFYz?=
- =?utf-8?B?WGV5b20rOHBTWVJ3c2MzSFdqVU1ZaUNMbVV3ZS9ERVFpenZzbEJxcEhhOXc2?=
- =?utf-8?B?QU1EMWNHaldHQTNtem8zU0xsWEdNMkNBVENsNnlUQm9BK0VMR1FkZFY2bXpl?=
- =?utf-8?B?NCtkc0JDeHR3dDJabzMxQWNaVHZSZzdNeFQzU1VDK1VsVS82bTAra2hVc0VO?=
- =?utf-8?B?dVJxdTlDQ0FyUVRHekdRYmc1VENzWlp0ZVBpMU9EZDBmcXcwYlNwYm93UEMr?=
- =?utf-8?B?Wng0OFFpa2M0N1g0dzJ5RmNlanlxa1E1c0h4OEZ0emhUKzRpMTVUTzRENm9l?=
- =?utf-8?B?d3RTTEg2OHZoSTkzV0hoL1lUc2pLcGlSRDc5ZytqWkRwbEtVU3oxY2NmeENr?=
- =?utf-8?B?U3NVMStRR0xpMGxreTRQNmF5Tnh6dXd4OVRXY21yb043Zjh4NWY4Z1VzM0NE?=
- =?utf-8?B?aCs4a1hxOXA0NUhNRm9DQjNFVWNQQVJyNkxWZmhCT2hZcnhRY0trNHF4U1h3?=
- =?utf-8?B?YjlZU0dTS09Ta0FRaHJPS3FQaFZJejZHZ2Z2YUxDYzVlL09oc09hK1gyTDNR?=
- =?utf-8?B?QlRiaTQvVEVZeHRrUEdabzlkRENhVUpOcEIxbXRQLzVBaENOUkEydjdZRk9o?=
- =?utf-8?B?TDlMOEMxNzIrWFl4Q3BncTY2aVdzckIrWk5yY1dNVlQ5RHQ4RHJGY0kxb2Vo?=
- =?utf-8?B?MDN1cVA3U2ZKUXFyQ1ZaR1RFSGtVdVk2QkRQZE1rMWVBTytYNmZCMnpxS2NV?=
- =?utf-8?B?KzdQREVhV1k3Mm1aT3ZMZTUwNHpGMW5KM0JGcmxnM1FUZ0RDa0tpcit5dlkv?=
- =?utf-8?B?bEh3a1pYQndtR1liMmZlcTM0ZWowaVRmYXRtUkVWb0hKL2ZQQ0xWeUNaVDky?=
- =?utf-8?Q?2w0lBR4j7OGhbmqY=3D?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 90a9ac75-9fbd-4bd6-b125-08df624d7286
-X-MS-Exchange-CrossTenant-AuthSource: PUZPR03MB6888.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 06:08:08.5241
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 7IUe7uNk/OnWYK5a1d6EsemHHJsYN+FYP90WIM9c6gx0orEgMnl1wD6Vvp7v6mfnT9K5hPsUv5s/+q2c9lBy9lWz5g9bn2RWOW0WhsUBT10=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: JH0PR03MB8667
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_220822_569617_8406A993 
-X-CRM114-Status: GOOD (  18.33  )
+X-CRM114-CacheID: sfid-20261224_231954_520935_AB4CC489 
+X-CRM114-Status: GOOD (  10.67  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -156,105 +99,65 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Mayank,
+lpc32xx_stop() runs in process context and takes udc->lock with interrupts
+enabled, while the LP, HP, and DMA hard-IRQ handlers take the same lock.
+This creates an IRQ-unsafe lock context. On an SMP build, an interrupt
+delivered to a CPU holding udc->lock in lpc32xx_stop() spins forever.
 
-     I've looked into the code. Regarding pinctrl support for the GPIO_A 
-bank, we could modify some code to allow the DTS to handle this case 
-similarly, without introducing any special handling in the pinctrl 
-configuration.
+Take udc->lock with spin_lock_irqsave() in both critical sections and
+release it with spin_unlock_irqrestore(), matching the other
+process-context users of udc->lock in the driver.
 
-  sc2_pinctrl: pinctrl@4000 {
-	compatible = "amlogic,pinctrl-sc2";
-	#address-cells = <2>;
-	#size-cells = <2>;
-	ranges = <0x0 0x0 0x0 0x4000 0x0 0x?>;
+This potential bug was found by an experimental static analyzer 
+for concurrency bugs.
 
-	gpio_a: gpio@? {
-		reg = <0 0x? 0 0x40>, <0 0x? 0 0x8>;
-		reg-names = "gpio", "mux";
-		gpio-controller;
-		#gpio-cells = <2>;
-		gpio-ranges = <&sc2_pinctrl 0 (AMLOGIC_GPIO_A<<8)+14 2>;
-	};
+Fixes: 24a28e428351 ("USB: gadget driver for LPC32xx")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+---
+ drivers/usb/gadget/udc/lpc32xx_udc.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-	func-xxx {
-		group-xxx {
-			pinmux = <AML_PINMUX(AMLOGIC_GPIO_A, 14, 1)>,
-				 <AML_PINMUX(AMLOGIC_GPIO_A, 15, 1)>;
-		};
-	};
-};
+diff --git a/drivers/usb/gadget/udc/lpc32xx_udc.c b/drivers/usb/gadget/udc/lpc32xx_udc.c
+--- a/drivers/usb/gadget/udc/lpc32xx_udc.c
++++ b/drivers/usb/gadget/udc/lpc32xx_udc.c
+@@ -2910,6 +2910,7 @@ static int lpc32xx_stop(struct usb_gadget *gadget)
+ static int lpc32xx_stop(struct usb_gadget *gadget)
+ {
+ 	struct lpc32xx_udc *udc = to_udc(gadget);
++	unsigned long flags;
+ 
+ 	i2c_smbus_write_byte_data(udc->isp1301_i2c_client,
+ 		ISP1301_I2C_INTERRUPT_FALLING | ISP1301_I2C_REG_CLEAR_ADDR, ~0);
+@@ -2919,6 +2920,6 @@ static int lpc32xx_stop(struct usb_gadget *gadget)
+ 	if (udc->clocked) {
+-		spin_lock(&udc->lock);
++		spin_lock_irqsave(&udc->lock, flags);
+ 		stop_activity(udc);
+-		spin_unlock(&udc->lock);
++		spin_unlock_irqrestore(&udc->lock, flags);
+ 
+ 		/*
+@@ -2929,9 +2930,9 @@ static int lpc32xx_stop(struct usb_gadget *gadget)
+ 		if (atomic_read(&udc->enabled_ep_cnt))
+ 			wait_event_interruptible(udc->ep_disable_wait_queue,
+ 				(atomic_read(&udc->enabled_ep_cnt) == 0));
+ 
+-		spin_lock(&udc->lock);
++		spin_lock_irqsave(&udc->lock, flags);
+ 		udc_clk_set(udc, 0);
+-		spin_unlock(&udc->lock);
++		spin_unlock_irqrestore(&udc->lock, flags);
+ 	}
+ 
+-- 
+2.46.0
 
-However, when GPIO_A is used as a general-purpose GPIO, its offset still 
-needs to start from 0. Otherwise, we would have to modify the GPIO core 
-code, which would involve a significant amount of work.
-{
-	gpios = <&gpio_a 0 xx>; //GPIOA_14
-	gpios = <&gpio_a 1 xx>; //GPIOA_15
-}
-This brings us back to the inconsistency: GPIO_A14 would use an offset 
-of 14 for pinconf, but an offset of 0 when used as a GPIO. That's quite 
-confusing.
-
-Therefore, I would not recommend making this change. Keeping the offset 
-starting from 0 would result in minimal code changes, and we could 
-simply add a brief explanation in the DTS comments. What do you think?
-
-  sc2_pinctrl: pinctrl@4000 {
-	compatible = "amlogic,pinctrl-sc2";
-	#address-cells = <2>;
-	#size-cells = <2>;
-	ranges = <0x0 0x0 0x0 0x4000 0x0 0x?>;
-
-	gpio_a: gpio@? {
-		reg = <0 0x? 0 0x40>, <0 0x? 0 0x8>;
-		reg-names = "gpio", "mux";
-		gpio-controller;
-		#gpio-cells = <2>;
-		/* datasheet name GPIOA_14 & GPIOA_15 */*/
-		gpio-ranges = <&sc2_pinctrl 0 (AMLOGIC_GPIO_A<<8) 2>;
-	};
-
-	func-xxx {
-		group-xxx {
-			/* datasheet name GPIOA_14 & GPIOA_15 */
-			pinmux = <AML_PINMUX(AMLOGIC_GPIO_A, 0, 1)>,
-				 <AML_PINMUX(AMLOGIC_GPIO_A, 1, 1)>;
-		};
-	};
-};
-On 2026/12/24 18:09, Xianwei Zhao wrote:
-> Hi Mayank,
-> 
-> On 2026/12/24 17:44, Mayank Raut wrote:
->> On Thu, Dec 24, 2026, Xianwei Zhao wrote:
->>> SC2 can reuse the existing pinctrl driver for the new architecture,
->>> pinctrl-amlogic-a4.c. You only need to provide the corresponding
->>> bindings and DTS changes to support it. There is no need to add a new
->>> driver. You can try it out locally.
->> Hi Xianwei,
->>
->> Thanks, that is much better. The per-bank GPIO registers on SC2 are laid
->> out the same way as on S7, so I'll move SC2 to pinctrl-amlogic-a4.c,
->> test it on the board and drop the new driver in v3.
->>
->> One question before I do: SC2 bank A only has GPIOA_14 and GPIOA_15.
->> They use bits 14 and 15 of the bank A GPIO registers and bits 31:24 of
->> PIN_MUX_E, but the driver maps the first pin of a bank to bit 0. Would
->> you rather have bank A described as 16 pins in the DTS, or a small
->> driver change so that a bank can start at a pin other than 0?
->>
-> The mux register sharing is also present in other chip implementations, 
-> so you can use them as a reference. However, GPIO A starts from pin 14, 
-> and this case has not been explicitly handled in the current code. I'll 
-> give it some further thought.
->> Mayank
 
