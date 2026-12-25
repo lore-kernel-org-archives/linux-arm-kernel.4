@@ -2,111 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDD4606A33B
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 17:39:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97EDA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 17:54:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CSJBr9k/;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IykyNJik
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CzNo/d+U;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYO+rqXT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=39DeoyUtKF6348rCPwACclktOVqHjr9OlZhdeC41B+Q=; b=CSJBr9k/alloMCPabRgwSysFzx
-	20B4ziX5jBOlOhZt+XFP6YX2K038olqw8i4eIU5sGu4nU16TaLQvtvHFgYU9a13YwSzkErehZv2gW
-	nVgPUaPthxgr5TngmomwkTqI73lOPlGbdQeivu6YRfCFqT5zaISA4/8fakyQKz2EukAyeCR+nw/re
-	PZ7VFqOM+pEXSgCYZLmsId7r+9Geyc4QHKLNcvf2xV5SnSfdE51/MLXwSObJR9NZazcsBY7jKmLLX
-	jrUNOpK9u6pYR7I+FMN8aWSG1kwn8LaLdGv0TtOU+mqGMRTDecnk2S5i8LBn8pPsEOH5Cff0mrLNb
-	I2k/b1hw==;
+	bh=aXRbfuVsQBi1nol+6ITkajO1kKasVFwsOyve6A1tAUI=; b=CzNo/d+UwdNHr5EPV4FVjhnIqw
+	eXnyYwh9bBKe9PUtkGv7szK7BH54ZcOqRsXIGmNAnZTtb6qTZr9d/hhZPF/8UYBFVGngDngVnl92g
+	8NKSpGMbUnkhrxzHejHC/CsjAO3Tio+ViOZOI+vUx/MiCCtRcRXoLHAX97c+BmDpxAz/A04WRiAc3
+	AooVV6juVTB5UmI2tqN9S6UVcQeDgKUIAUZ/c1MYVoZxy77mj+JwNcU5jznJ+Y39S49ofl6jAk6y3
+	DKu1NS+dwjPdyEmgSw6xduJvHAjuq/8MCNLcXAXR9YEpVmHytgG3wzNUdatSbi53y6qJRTVbDph6a
+	rbeYQpMw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh9GF-0000000GboS-1TBD;
-	Fri, 25 Dec 2026 17:39:23 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xh9Uh-0000000Gchv-1fAz;
+	Fri, 25 Dec 2026 17:54:19 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh9GE-0000000GboC-0VTG;
-	Fri, 25 Dec 2026 17:39:22 +0000
+	id 1xh9Ug-0000000Gchm-1yKx;
+	Fri, 25 Dec 2026 17:54:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B24F443BBB;
-	Fri, 25 Dec 2026 17:39:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798220361;
-	b=2YC0vnDc35BMQYignkqV+St3MVegLOPL+M8BIAsld/8PHnrfx6bwJA2WbTdyXiHsXmdu
-	 Frk8dZB5gGnWyVCKPUnkVL5wSuJnoFlWbSd01SlRE++HA71g2Mc3xxqwxKjL4fiq4g37y
-	 6KBeYWb54bUci9zSSf3Qg9PknJI5syVUipoAj5uzleECn2zxuY3wfmmLgQw7cx31OqaJq
-	 T0N4wKHZ2cE4oslKh6GzCehzlLeCClD27oS+xh3RDtubBSzOX6XNZoQ7xQUKPDOHH5nxg
-	 py7cfRL6bJ6c+crbitxBcypZPV1jy99U4vyf8HTTZanHq66OkK5r3sdVqUe+lcSIgYA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798220361;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=39DeoyUtKF6348rCPwACclktOVqHjr9OlZhdeC41B+Q=;
-	b=aOWMvJ+lcDHJkHP4khgi8TSOOagyJPRrpCQhKMnVdKx36HUwWkn8Tr5gvX3lilWDQdz6
-	 jU+iCnzTgL0BXFTbZ/6vw96eB6DCWa34fM1YCIUrV6uxDbqFxFcoSi7/4ffybRMcKKV0j
-	 WWqdLuKao+JHCeYLEJn4tkvBDeExc6nEKxE3JLKs4b4v/bceSLPABUijG5cNpQuBjkn1k
-	 z+e/toEAwPZSORe4/vr31FIGg4NovFboAVfZagFaIBy8A1CU+moxNQltj3YVDi8qayAUF
-	 vNLUN5zbfyoa+9r1ozngVyT4uuRAd1uNptGnaFvdraU75IdIZbbLEsryQTKG21q1kpg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0CAFF1F000DA;
-	Fri, 25 Dec 2026 17:39:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C7FB0444F3;
+	Fri, 25 Dec 2026 17:54:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BAB31F000DA;
+	Fri, 25 Dec 2026 17:54:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798220361;
-	bh=39DeoyUtKF6348rCPwACclktOVqHjr9OlZhdeC41B+Q=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=IykyNJik9hIPUfld4gasSN8WJARPJdI9axguhd7vVoXqFxL6/Ntry7F4P0EK7INTN
-	 kAjmQWSumdmt34KbP4rRmatcq8QiMz1skxa760mcqUzQjreIdellINeDe0nNJA1XOp
-	 gRF4hW3lTnLjlBshpUwPD40H5MzKV6nFSm0zYzxcdi/YiMgCYB+VirRtH2h2cRD+yI
-	 6cqe2H/eN+2Hp4rgNtT0Oy15113Sjs3BN9w4fHxgDaqDKNt2Mu2ch8TETixUwmuqcb
-	 Z8FnXJ2btgBDSgaChOJFB9Ngl2qHkfwGjiX2RuXzFSobJYygTHCqSEyRYgMr8f2HYE
-	 HbQr9qavJ9NTg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9381D579D8;
-	Fri, 25 Dec 2026 17:39:20 +0000 (UTC)
-From: Gleb Pesin via B4 Relay <devnull+dormancygrace.gmail.com@kernel.org>
-Date: Fri, 25 Dec 2026 17:39:19 +0000
-Subject: [PATCH net] net: ethernet: mtk_eth_soc: look up offloaded flows
- under RCU
+	s=k20260515; t=1798221257;
+	bh=aXRbfuVsQBi1nol+6ITkajO1kKasVFwsOyve6A1tAUI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AYO+rqXTiPoAS5BSQtzeoKovdk0dmMWrL72ttqsutzMqHV8ktk4J+ITcl+jKoNfcT
+	 qh6iYrCbjuFLCKsI1sOmgq4USitUwOPm1VsUsxJRZ98nppjs64s+vXeWiwGmqMEkNN
+	 vHGpJ+XGgbeTnu8pMYGh8LTYt1Y8D0X8srqiDatsGemsJQxFwGgOKekrP/NcOsWOeR
+	 +kx9sDWlgM/qOfBizehR30Rhfb+NkLFZq5wJfIbRtBJqHjches/0UQAH89a0sTsjJZ
+	 GGIT+TJSmM/47YMerPfJWWYGN/YELIBqxHSpvnNeF6K3YzYzz/p8LIGztnz2WjAXA3
+	 PLzdgkB3lnJBw==
+Date: Fri, 25 Dec 2026 18:54:14 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Joachim Eastwood <joachim.eastwood@gmail.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Heiko Stuebner <heiko@sntech.de>, Viktor Oreshkin <imselfish@stek29.rocks>, 
+	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, linux-gpio@vger.kernel.org, Alexey Charkov <alchark@gmail.com>, 
+	Linus Walleij <linusw@kernel.org>, devicetree@vger.kernel.org, linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v5 1/3] dt-bindings: pinctrl: rockchip: Add
+ input-schmitt-disable property
+Message-ID: <20261225-rich-earthworm-of-vigor-04eef2@quoll>
+References: <20261212-dw-hdmi-qp-bridge_attach-v5-0-7cd2428bc15c@gmail.com>
+ <20261212-dw-hdmi-qp-bridge_attach-v5-1-7cd2428bc15c@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261225-mt7620-rcu-net-1225-v1-1-a97796ac6030@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMSw7CMAxEr1J5jUUa0Q9cpWLhpC4NEgHZKUKqe
- vcmZTfzNPNWUJbACrdqBeFv0PCOudSnCvxM8cEYxtzBGtvW1jb4Sl1rDYpfMHLCg9H1Mva+MzT
- 1DPn5EZ7C77AOkFdw/0Nd3JN9Kr4yc6SMTij6uSDHOZw1kaSih23bAeAQlJmeAAAA
-X-Change-ID: 20261225-mt7620-rcu-net-1225-a94d8c70af8e
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Pablo Neira Ayuso <pablo@netfilter.org>, 
- Ilya Lipnitskiy <ilya.lipnitskiy@gmail.com>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Gleb Pesin <dormancygrace@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798220360; l=4811;
- i=dormancygrace@gmail.com; s=netdev; h=from:subject:message-id;
- bh=8DbfZOzGt3Y6UXJkR3mp7knjSISs8u6FMSuBWZ/5BfQ=;
- b=LkC9Sj/KhluPOFhn9SznDjTU4wMcxkskYSFcEYxT0yLDVkrulNZ6l0KMCsxiBxS6sUmDfMWUQ
- 4EewNHCMoK0D7OL8+VmFOdiBEFiDLOHtfn6RmMTeUN+JTNiJQv3sF2Q
-X-Developer-Key: i=dormancygrace@gmail.com; a=ed25519;
- pk=A9dcnfxBrYDlj5dPQTucdRt6lwNSvfpq1s18faLUrSk=
-X-Endpoint-Received: by B4 Relay for dormancygrace@gmail.com/netdev with
- auth_id=1799
-X-Original-From: Gleb Pesin <dormancygrace@gmail.com>
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212-dw-hdmi-qp-bridge_attach-v5-1-7cd2428bc15c@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,133 +70,31 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: dormancygrace@gmail.com
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Gleb Pesin <dormancygrace@gmail.com>
 
-mtk_flow_offload_replace(), mtk_flow_offload_destroy() and
-mtk_flow_offload_stats() call rhashtable_lookup() without holding the
-RCU read lock. With PROVE_RCU the first offloaded flow reports:
+On Sat, 12 Dec 2026 15:24:58 +0100, Joachim Eastwood wrote:
+> Property is already supported by the Rockchip pinctrl driver.
+> 
+> Signed-off-by: Joachim Eastwood <joachim.eastwood@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/pinctrl/rockchip,pinctrl.yaml | 2 ++
+>  1 file changed, 2 insertions(+)
+> 
 
-  WARNING: suspicious RCU usage
-  include/linux/rhashtable.h:638 suspicious rcu_dereference_check() usage!
-   lockdep_rcu_suspicious
-   mtk_flow_offload_replace
-   mtk_flow_offload_cmd
-
-mtk_flow_offload_mutex serializes the driver's own users of the table,
-but not its resizing. The rhashtable worker can replace the bucket table
-and free the old one after an RCU grace period. The callers run in
-preemptible context, so with preemptible RCU a lookup may still be
-walking the old table when it is freed.
-
-Use rhashtable_lookup_fast(), which takes the RCU read lock around the
-lookup. The returned entry stays valid after that, since entries are only
-removed and freed under mtk_flow_offload_mutex.
-
-I saw the warning on a WE826-T2 (MT7620A) while testing PPE cleanup
-fixes with lock debugging. Claude analysed it and helped write
-and test this change.
-
-On the board I forwarded TCP between two DSA user ports bound to an
-nftables flowtable with hardware offload, using iperf3 with four
-parallel bidirectional streams. Without this patch each of two boots
-logged four warnings, at rhashtable.h lines 638, 390, 661 and 646, all
-from mtk_flow_offload_replace() and starting with the first offloaded
-flow. With it, one boot with 82 successful FLOW_CLS_REPLACE calls logged
-none. Offload, five driver unbind/rebind cycles and kmemleak showed no
-change in behaviour. The kernel used PROVE_RCU, TINY_RCU and
-PREEMPT_VOLUNTARY.
-
-The board kernel was a local net-next based stack with MT7620 frame
-engine, DSA and PPE support and other pending fixes. None of them change
-these three lookups.
-
-No warning was seen for the destroy and stats lookups. The checks in
-rhashtable.h warn only once and replace runs first. A local KUnit test
-under QEMU (x86_64, PREEMPT, PROVE_LOCKING) on the net tree calls all
-three paths. It logged three warnings without this patch and none with
-it.
-
-The use after free itself was found by inspection and was not
-reproduced. It cannot happen with the board's TINY_RCU. I did not test
-other SoCs. On the net tree this patch was only built and run under
-KUnit.
-
-Fixes: 502e84e2382d ("net: ethernet: mtk_eth_soc: add flow offloading support")
-Fixes: e68daf61ed13 ("net: ethernet: mtk_eth_soc: avoid creating duplicate offload entries")
-Signed-off-by: Gleb Pesin <dormancygrace@gmail.com>
----
-Steps used on the WE826-T2 (addresses are examples):
-
-  echo 1 > /proc/sys/net/ipv4/ip_forward
-  nft -f - <<EOF
-  table inet t {
-   flowtable f { hook ingress priority 0; devices = { lan1, wan }; flags offload; }
-   chain transit { type filter hook forward priority 0; policy accept; meta l4proto tcp flow add @f; }
-  }
-  EOF
-  # behind wan:  iperf3 -s -1 -B 192.0.2.2 -p 5301
-  # behind lan1: iperf3 -B 198.51.100.2 -c 192.0.2.2 -p 5301 -P 4 --bidir -b 10M
-  cat /sys/kernel/debug/ppe0/bind            # 16 BND entries
-  dmesg | grep "suspicious RCU"
-
-The warning appears during the iperf3 step.
----
- drivers/net/ethernet/mediatek/mtk_ppe_offload.c | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-index 8ca694bb5e1b..816fd1cfdc1e 100644
---- a/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-+++ b/drivers/net/ethernet/mediatek/mtk_ppe_offload.c
-@@ -289,7 +289,7 @@ mtk_flow_offload_replace(struct mtk_eth *eth, struct flow_cls_offload *f,
- 	int err = 0;
- 	int i;
- 
--	if (rhashtable_lookup(&eth->flow_table, &f->cookie, mtk_flow_ht_params))
-+	if (rhashtable_lookup_fast(&eth->flow_table, &f->cookie, mtk_flow_ht_params))
- 		return -EEXIST;
- 
- 	if (flow_rule_match_key(rule, FLOW_DISSECTOR_KEY_META)) {
-@@ -549,8 +549,8 @@ mtk_flow_offload_destroy(struct mtk_eth *eth, struct flow_cls_offload *f)
- {
- 	struct mtk_flow_entry *entry;
- 
--	entry = rhashtable_lookup(&eth->flow_table, &f->cookie,
--				  mtk_flow_ht_params);
-+	entry = rhashtable_lookup_fast(&eth->flow_table, &f->cookie,
-+				       mtk_flow_ht_params);
- 	if (!entry)
- 		return -ENOENT;
- 
-@@ -571,8 +571,8 @@ mtk_flow_offload_stats(struct mtk_eth *eth, struct flow_cls_offload *f)
- {
- 	struct mtk_flow_entry *entry;
- 
--	entry = rhashtable_lookup(&eth->flow_table, &f->cookie,
--				  mtk_flow_ht_params);
-+	entry = rhashtable_lookup_fast(&eth->flow_table, &f->cookie,
-+				       mtk_flow_ht_params);
- 	if (!entry)
- 		return -ENOENT;
- 
-
----
-base-commit: 1652daa01848c9abdb134ff73fcaa2b8dff9e647
-change-id: 20261225-mt7620-rcu-net-1225-a94d8c70af8e
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
---  
-Gleb Pesin <dormancygrace@gmail.com>
+Krzysztof
+
+
 
 
 
