@@ -2,101 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3097606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:58:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B48C5606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:59:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rs95awyC;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UCU+Tb5T
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SzphtKq2;
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=kPaRN7Ap
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cRNOLR1ptZmjCyM+uk25i6DhNv5FfE7XiOEmmzZ+BJ4=; b=rs95awyCPMZz5V/hLtFYeQZm0t
-	RQr42+K4PUvWzpC0TeJj7Osl1gWcAcAsRSVdPOM5/C1kuEFqpKs68X7KBQ6RR7caR+mCjtYXWPCYV
-	KD6KMx5xoWFG1M812SrGqYcKFxH9s4y1VB6dcebC8lLZAYNUDeFkVVlAD7f5+S9E5yLhyPQZtqkeZ
-	DY5G9JNXCWaNOU2C/yWvBvXoZ4Eg7KJXRI2K4UukaFuN7LhIZJfebPEelR/R3UErSQ609vs9yN1Ew
-	tM999tiRcLYNyy6a7dEfWknlBDMBa6dekkoQcZPv9krYE/MSdhbNCwlel5JyD9m6+QfJiuEI+Fm2q
-	KjFEJC6w==;
+	Content-Type:MIME-Version:References:In-Reply-To:Date:Subject:Cc:To:From:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=6G7PJUdyLa3xtEHEp/xfsj9KEWLNY8sBIpJmlvFV92U=; b=SzphtKq2fSa9/r
+	FuWR5u59G2AcIbg2krOD35QgqMwuaHTwX9xDg992EaUMMuHCL+tyfyUnvCJ9MGh+vbn8M2wxM5fMC
+	1VAMaCmgD3ZuLp43wU/HIYjhMKiRooyOIFqvDvwK4ndJrLH+gp3eN4D11thx9X8m/phWIlyOFWY9O
+	dFYvJEl+cxHfW9Ww3Ci2UJekVsSmipRCXpkGyJVEhFfDkCEfhFfC5izu0b/Guwk5c9nwcN3QdX1Z+
+	HtFq9nTh0hZ9fdovCxGqGyDx8IJPHBmtAtgkF1cmjoa/8CFl3awItXcobmWczjq2wd9jD54zLfqrk
+	/E9vLydFyOw7B5n0gX8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh17m-0000000G9kM-2bVP;
-	Fri, 25 Dec 2026 08:58:06 +0000
-Received: from mail-pg1-x536.google.com ([2607:f8b0:4864:20::536])
+	id 1xh18Y-0000000G9pu-3B8b;
+	Fri, 25 Dec 2026 08:58:54 +0000
+Received: from out203-205-221-233.mail.qq.com ([203.205.221.233])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh17k-0000000G9jt-0OAu
-	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 08:58:05 +0000
-Received: by mail-pg1-x536.google.com with SMTP id 41be03b00d2f7-ce3f051738eso2086737a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 00:58:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798189083; x=1798793883; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cRNOLR1ptZmjCyM+uk25i6DhNv5FfE7XiOEmmzZ+BJ4=;
-        b=UCU+Tb5T65xihislDHK8/f2h9pMW1Wn20DgNajs52tgzINbPHcFo+sIisMdU5G6oJM
-         roftoxiumSjuyjPwiQ7scyi5cAX2nFsFGM/QgbN8rmgkFXYsJg+OxcHdu05DSV2b3Ibr
-         Ujf2TpNAQaaJseBx7OHNjAZERVbMG4hIBVomGC5a7TtYW83X1os3t6rqKoBFWwAmUHOa
-         5XIzDpJBYNIsmaw2VubhIi0rL5SbCBIcmZqRAH2RKCIlDLnHgLCSa/MEfulriEK3pQqP
-         xUkIQzVyXYrfA/w+JXCrDxXEMeGUIA2KUm/iMTB2yYFv66RVpPD9KHXkwfOd1zEX2hLG
-         8x2Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798189083; x=1798793883;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=cRNOLR1ptZmjCyM+uk25i6DhNv5FfE7XiOEmmzZ+BJ4=;
-        b=o0AuXZqLVxl/nEnxawoWu7tVB8zESisqs0EItHoYGaDTFVp+xY21je+cRG+C9UsYYH
-         3OpCAHUPHaeJjC0WwWYkPjXX0QFlscmlTybxnwY0CLbsHeRwNx773urXX2oE8kQC7LCI
-         BNymtDyjQUtIyg4ANoeuw5Vdh3ZjQtcSfc1zfoWvrjA4UzVzvyNq/is1koR/qmsbnAdE
-         jlkUHXECqmZcOXCtYUa/9r8wL1gie0tE9wWp7p0GFKm0X0B90qKumXO1szPP7AxWHFK6
-         GgNz3+/REnEUZoLCyVA5QIfVUdar6Kot2kiOlfyviS0sm7vSf9TZN0DHyckS8zUkWWwA
-         ixVw==
-X-Forwarded-Encrypted: i=1; AL+hErGuAH1l7sedbQKYkhrsGLwE+zePAPYfgEZ1f2pOVHRrDNQXBe6SCShgSCqv72Ak3ItJMOP16rD0OjGaeKudGf9r@lists.infradead.org
-X-Gm-Message-State: AB4q+uEUHozl1TLUDUzOFPtb2qS1wKLurIHYKHM/UySlgVVu7hEPtEeO
-	hnSIfrg7KLdhdMdLt5t8JK5pzYMWIoheRgipt0PWwknPhkHZLiFBM21f
-X-Gm-Gg: AZFdTZdew6JX//6NnFzDXPjzXQVu/ngxiOcezZ3Y3XfqPud9jSJ/a2VULL0cqe8/RCr
-	29muhNpeUQ5Kps67Uq5Elmlym/hl8ZZu0N1t34ghg/XE2AXIBI25hjNBJK+LcY1Y5fdiOMbQNZ4
-	otSR7TE+FqUG/cY3XHX7Qd35nYsA3uZXhAd/gtn3fn2mfl3ePaCdVlKbZ8yepj77l++yJGk386u
-	AJlStxLZXdfoFasBQUlIOpfFlZwNiusO/8PZY9QkINeTBR3ZV8vPImppGwR4GtAFmWT2UCcOwUK
-	6d9f7i7/+XkXTglVvAln3dmMNACxkezcfXgrmCIHmNMoMJ08D8xADRncFQPdjsO5Ft5+IDQTFEl
-	zO1/OjJVZgEsvNw8Q9srsOe6gQf02maoBpjzI+4BjVFM/qzDCPepOjcAbCtL/zIeiySvkUjXQ8U
-	YRsNe3j2Jojs+sdtOz/j7xNerVF/a7IZYPpW/ADkyVU+q4NBj6kidFSMGmLAA21wag2iov+NoAt
-	vdIAQNrge5WNzViNI8MQEXvFVTha5SR90ag/g6s9/lUoZFGKN+5Diy/iS89mEgT6j5KD4zbELeb
-	npJpMzN/0aWIbv3PvBTPhyYQGPgrVE5TbbseQlzl7NvSIrRjm2s=
-X-Received: by 2002:a05:6a20:2586:b0:42d:2212:c957 with SMTP id adf61e73a8af0-430dd031ff7mr10499809637.35.1798189082832;
-        Fri, 25 Dec 2026 00:58:02 -0800 (PST)
-Received: from xa-004773.. ([187.54.48.131])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce43c12aed8sm9553215a12.27.2026.12.25.00.57.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 00:58:02 -0800 (PST)
-From: Xingbang Liu <liu.airalert@gmail.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org
-Cc: mark.rutland@arm.com,
-	david@kernel.org,
-	rppt@kernel.org,
-	weilin.chang@arm.com,
-	ljs@kernel.org,
-	anshuman.khandual@arm.com,
-	kas@kernel.org,
-	akpm@linux-foundation.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Xingbang Liu <liu.airalert@gmail.com>
-Subject: [PATCH] arm64: ptdump: make page table callbacks static
-Date: Fri, 25 Dec 2026 16:57:52 +0800
-Message-Id: <20261225085752.4125819-1-liu.airalert@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	id 1xh18V-0000000G9p2-1r1S;
+	Fri, 25 Dec 2026 08:58:53 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798189122;
+	bh=6G7PJUdyLa3xtEHEp/xfsj9KEWLNY8sBIpJmlvFV92U=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kPaRN7ApRGeQfbcFsTsx1ah3G8z36bqmNVDbARZMp07nAySuL7WGpSFmmY8q6ohZt
+	 2n5K1W2XTeEXtiExYs0mON2IZZA3nt0P6oqNZK1ePN6L+aJMyufAyAmCSgXX8UjRz4
+	 PtgdveyQG/2UTiIOKn7c0MMugU6RU/GGCYooGcH8=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrszb51-0.qq.com (NewEsmtp) with SMTP
+	id EA83EA7F; Fri, 25 Dec 2026 16:58:40 +0800
+X-QQ-mid: xmsmtpt1798189120tng362s9o
+Message-ID: <tencent_8947A8C2DDB05D9D71F3492E205903624808@qq.com>
+X-QQ-XMAILINFO: MMwjR1C73eIs7Cej2W7RhRK+EMnZjNRm/MxRboSetFN49umai7KrpLkEvRMCYb
+	 FS17v6XdmdvJN/BtbPuiYA283NWiluxafF/n7uKpqWlW7e+FfrxkpQJEC6XD/cDKElF8IT+zzc9o
+	 BQHfOCDQUVJe4xQDMpClbhELE57T/YfQ1YwQfMUlpRwWc22jvNRiYkD16+MlHtgfZ9hMleNZRMHV
+	 D1T3hSjbGXdj171sCbov2/s405nCSKxYjDbpNfek7m1dlEh3Zx9tGP8bItfQoU5hAq0vnThaaT9e
+	 /slPHbeQkqq46PPBT8Gz2l86zJHY7Hh8+F38mCOL9sjqMJI1FIu0P1/uvGMVzHNuFN431gkZ/vAe
+	 DYrlRbPRsGM/W4smlldYhQosny7mL4gmuYRLUAWHLLT+17Fe/hkcEEWiZDASHlVCwd7e7nyGqgJK
+	 FwEHm0Ee0l7IhnjjI/6n7KL5uO2oM2/UbYNv5tzp1IjPIn3zx/FSLRFpfSnCQIsauVPckeHlA6ng
+	 LVFS8YbR7dSW9NQYiaqSbZoLWwI4pXsUNXMimgVXCXAmdnWNdjpGMld8zfQFmyZbs0D5ZpHumaJR
+	 bevEQTZLEAWKijDs1BxHji4zHwCoM2vhk+Fhomj5KCcDK5rG54Cc1etxAqNeTmDsJUMQ9V3j71Kz
+	 X/fqclT6a2gPUVyoV2rix5ObTXG7ApJ5Dg8R1EETGdtu9U66iW4FhgMdJZuxs9NkFco10YOc6T0B
+	 FZrHbT/oDec43PWjcqqAs9E2NLroA5HbGE89iboYO3T+rLc4LkRfrowdZNq6j2qq9RxJHUGivBjJ
+	 OPcdVjs4stQS1FijdRPr4uO9Rj3G2UCxpFoyTk78ZhLJeY2gv+3yKp5iaEgvuRv+UKrpyYfwExrL
+	 MoKqwOQqlAd9mlydwZ2bqGNQcHELUxKeNQ25wsBD4JQBp7o6CDO/6BhzV/9SR71WL4qsF+K0IEBv
+	 XOvVEftjCi3Go4Jyq6C2eEY4DiNXsAkrfKfA4oNVIYkhWFVHhoa/KVtJWUCXkhQaU7qsc1zCGAOo
+	 GXlyomSt4FvcY/9lIunfhzX8nJrURJTqPGTNeB+u+ImxzVsetyeYXmafzTYqzFIF1I3jWZZQ==
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+X-OQ-MSGID: <0fa2286b51c2740b57332a6ea3fa624a@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>,
+ devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v2 2/3] dt-bindings: soc: rockchip: grf: Add USB mass storage reboot mode
+Date: Fri, 25 Dec 2026 16:58:39 +0800
+In-Reply-To: <179818817042.33409.33747274689612406.b4-reply@b4>
+References: <20261225-b4-rk3588-reboot-mode-v2-0-0135b767204d@vip.qq.com>
+ <20261225-b4-rk3588-reboot-mode-v2-2-0135b767204d@vip.qq.com>
+ <179818817042.33409.33747274689612406.b4-reply@b4>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_005804_155578_85549C0C 
-X-CRM114-Status: UNSURE (   9.12  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261225_005851_807187_E2154D26 
+X-CRM114-Status: GOOD (  10.53  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,98 +89,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The note_page_{pte,pmd,pud,p4d,pgd} helpers are only used within
-arch/arm64/mm/ptdump.c. Make them static and remove their unused
-declarations and CONFIG_PTDUMP stubs from the arm64 ptdump header.
+On Fri, Dec 25, 2026 at 09:42:50AM +0100, Krzysztof Kozlowski wrote:
+> No, ABI is not fixed. Whatever bindings U-Boot contributors wanted, they
+> HAD TO consult it with Linux first if they want that to be ABI for
+> Linux.
+>
+> rock-chips adding some random ABI bypassing Linux is therefore not an
+> ABI for us. Even if it was added in 2016.
+>
+> You never responded to comments, so I need to keep repeating myself.
+>
+> I will not repeat more, just NAK.
 
-note_page() and note_page_flush() remain externally visible for the
-KVM stage-2 ptdump path.
+Hi Krzysztof,
 
-Signed-off-by: Xingbang Liu <liu.airalert@gmail.com>
----
- arch/arm64/include/asm/ptdump.h | 10 ----------
- arch/arm64/mm/ptdump.c          | 15 ++++++++++-----
- 2 files changed, 10 insertions(+), 15 deletions(-)
+Apologies for sending v2 without first replying on the v1 thread to
+discuss your comment.
 
-diff --git a/arch/arm64/include/asm/ptdump.h b/arch/arm64/include/asm/ptdump.h
-index 3aa8fa2fcec7..be37c848a223 100644
---- a/arch/arm64/include/asm/ptdump.h
-+++ b/arch/arm64/include/asm/ptdump.h
-@@ -62,11 +62,6 @@ struct ptdump_pg_state {
- void ptdump_walk(struct seq_file *s, struct ptdump_info *info);
- void note_page(struct ptdump_state *pt_st, unsigned long addr, int level,
- 	       pteval_t val);
--void note_page_pte(struct ptdump_state *st, unsigned long addr, pte_t pte);
--void note_page_pmd(struct ptdump_state *st, unsigned long addr, pmd_t pmd);
--void note_page_pud(struct ptdump_state *st, unsigned long addr, pud_t pud);
--void note_page_p4d(struct ptdump_state *st, unsigned long addr, p4d_t p4d);
--void note_page_pgd(struct ptdump_state *st, unsigned long addr, pgd_t pgd);
- void note_page_flush(struct ptdump_state *st);
- #ifdef CONFIG_PTDUMP_DEBUGFS
- #define EFI_RUNTIME_MAP_END	DEFAULT_MAP_WINDOW_64
-@@ -78,11 +73,6 @@ static inline void ptdump_debugfs_register(struct ptdump_info *info,
- #else
- static inline void note_page(struct ptdump_state *pt_st, unsigned long addr,
- 			     int level, pteval_t val) { }
--static inline void note_page_pte(struct ptdump_state *st, unsigned long addr, pte_t pte) { }
--static inline void note_page_pmd(struct ptdump_state *st, unsigned long addr, pmd_t pmd) { }
--static inline void note_page_pud(struct ptdump_state *st, unsigned long addr, pud_t pud) { }
--static inline void note_page_p4d(struct ptdump_state *st, unsigned long addr, p4d_t p4d) { }
--static inline void note_page_pgd(struct ptdump_state *st, unsigned long addr, pgd_t pgd) { }
- static inline void note_page_flush(struct ptdump_state *st) { }
- #endif /* CONFIG_PTDUMP */
- 
-diff --git a/arch/arm64/mm/ptdump.c b/arch/arm64/mm/ptdump.c
-index 9d9bcb6738f4..a27acdaf96de 100644
---- a/arch/arm64/mm/ptdump.c
-+++ b/arch/arm64/mm/ptdump.c
-@@ -251,27 +251,32 @@ void note_page(struct ptdump_state *pt_st, unsigned long addr, int level,
- 
- }
- 
--void note_page_pte(struct ptdump_state *pt_st, unsigned long addr, pte_t pte)
-+static void note_page_pte(struct ptdump_state *pt_st, unsigned long addr,
-+			  pte_t pte)
- {
- 	note_page(pt_st, addr, 4, pte_val(pte));
- }
- 
--void note_page_pmd(struct ptdump_state *pt_st, unsigned long addr, pmd_t pmd)
-+static void note_page_pmd(struct ptdump_state *pt_st, unsigned long addr,
-+			  pmd_t pmd)
- {
- 	note_page(pt_st, addr, 3, pmd_val(pmd));
- }
- 
--void note_page_pud(struct ptdump_state *pt_st, unsigned long addr, pud_t pud)
-+static void note_page_pud(struct ptdump_state *pt_st, unsigned long addr,
-+			  pud_t pud)
- {
- 	note_page(pt_st, addr, 2, pud_val(pud));
- }
- 
--void note_page_p4d(struct ptdump_state *pt_st, unsigned long addr, p4d_t p4d)
-+static void note_page_p4d(struct ptdump_state *pt_st, unsigned long addr,
-+			  p4d_t p4d)
- {
- 	note_page(pt_st, addr, 1, p4d_val(p4d));
- }
- 
--void note_page_pgd(struct ptdump_state *pt_st, unsigned long addr, pgd_t pgd)
-+static void note_page_pgd(struct ptdump_state *pt_st, unsigned long addr,
-+			  pgd_t pgd)
- {
- 	note_page(pt_st, addr, 0, pgd_val(pgd));
- }
--- 
-2.34.1
+Understood regarding the DT bindings ABI policy; I will drop patch 2/3
+(BOOT_UMS / mode-ums) from this series. Before sending v3, do patch 1/3
+(rockchip,rk3588-pmu0-grf) and patch 3/3 (rk3588-base.dtsi pmu0_grf with
+only the existing standard reboot-mode properties) look okay to you and
+Heiko?
+
+Best regards,
+Ruiqi
 
 
