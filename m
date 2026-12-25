@@ -2,78 +2,112 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868E6606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 15:34:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9E7606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 16:21:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AOk4I538;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+t87JJ/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oZb7P0V4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kY6anJWu
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Content-Type:Cc:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:MIME-Version:Reply-To:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=dQu9PoO2kCObMpbJKSDbbzZVP8SVFpP8wqLphPNtCB8=; b=AOk4I538fBycAqBFkpr4AlVhD2
-	3ursUpCqcHGTdO7nTWOSEvkYZk+gPLB/mz/gChnw6Zqrx7gip3UHErpXUW7nCs1B8ZMsCpZlTXWJq
-	uKjiY6e1PgZOUMgETsiHZH8j9lE+BpHmFCL1o6It97m3gvZ3bWRyRngw6Ug0uQXt2AqFAyxNm8Xrf
-	0SSJacdV5mI8+dZrgE4WAD/NRgP6uAyyTKQnVEFUeb3IlEINLo8555mp5u/8GHEXVtYflUdyQll2P
-	JzA/03EolIIPfAXckjyVQK9UTKZG6Ile8w12qY6o6ymc86YLj4y/PEGTorNRP1YG6iLS5U5oheMJl
-	vVGGJ9fg==;
+	bh=W0vMmI1clLMzwGO5Pa6geNf71DsOSE8wRsgWLgxvRpY=; b=oZb7P0V4mAwVLifsReHSomycyj
+	VyFAuxf1cYysx8rO/ngXWybcXofkHAX8yzlF1eqy+4w0sejrotADCewOmbID8+mkleY7Gf5FQIncR
+	B38Bg85SRyuG0WmdVGoqQnf1WvWd4utHBRgASmKEWS6bbhySBcMXvZZha7/W93XEtkiIJv7IJQ6BQ
+	gP79uW1+p/4ak8iSTK7swwZd2/efBHtfJCOuRw3253ABhfCyLQBVSk+CWwmt4Y0dbH4FSfUB6zami
+	bUI63XDPr7z+zkKn2kttxZEvbjU0HtlxzcpNZ0JAQs6UNzlTYShvUssnl82M+/4vYXrQL8/CHkNsu
+	nMhGSlew==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh7JS-0000000GUOb-3kuA;
-	Fri, 25 Dec 2026 15:34:34 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xh82s-0000000GXBH-2Dcd;
+	Fri, 25 Dec 2026 16:21:30 +0000
+Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh7JR-0000000GUOT-1bxv
+	id 1xh82o-0000000GXAS-48TA
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 15:34:33 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AE5F84433D
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 15:34:31 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944481F008B0
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 15:34:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798212871;
-	bh=dQu9PoO2kCObMpbJKSDbbzZVP8SVFpP8wqLphPNtCB8=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:Cc;
-	b=B+t87JJ/4QNiOnx2maXv0QKOCoDmksk2is9wjv0j/qsyPFHNOtys+syVlqCYHwoOc
-	 gkjK5L2u23b9/GjHW4Jops89pClS/69kJEgNHl1lFACvKtqOXiKFvUbyBPUve5yv4G
-	 qCxtU0l0w4TMFvKYJozRRyS0DeNTFk0AzKbSg91HnFjkzBvIADAdofhSr+gReGiOEV
-	 R0xojK3lhiEG2Y9y5QtY4BOmeCl5wZvh3qXCqPekq4QnLgJ/Hb7EtKOcVMcDtHVhTv
-	 l0kJNVWNrXk5UyhH4PWnlfwiQYbvCwINzuuo6zhfTEAo7O72zEhYzgDPRTjZPVTimo
-	 SHYGqdBSlsxPQ==
-Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7dbbe2c9569so1114902137.2
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 07:34:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGDGy+OUV1Yp0tLj6xCSlm7N1edrOw0fEefg/w9YI55ujytvGlI+SZESlOui+F2Z5GnScOdjraqo9YxmsmEGqZe@lists.infradead.org
-X-Gm-Message-State: AB4q+uHTrXDIU4xWedmPX+Fu2q6rvbh+3XN68S42fKWnpzwiRSHX2VwC
-	Ka+nlQxtjFMpYaHTZcOTSZeOg0QQeLkegx22RBb9GQ1CwH3pp9YwfaD7DOFcsoU+l0pvcNFtVpt
-	t5XMbTdlBYrbfAHug3gKvxPJ/+CZJeKA=
-X-Received: by 2002:a05:6102:3749:b0:7c3:2b19:6266 with SMTP id
- ada2fe7eead31-7ddc00bb56bmt2228519137.22.1798212870621; Fri, 25 Dec 2026
- 07:34:30 -0800 (PST)
+	Fri, 25 Dec 2026 16:21:29 +0000
+Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6b8627e0eb2so4402162a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 08:21:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798215685; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZcD9tTzGGm0GFABO3sN4yJwWM0W8mpFlnjWZDQExWG7UAUW/3BZZtwJ66nw9I4TkFM
+         BYphWrkfUJ/Fc6R5xWvPZUdDThLl9gxvEy8e0K4ubKrag2Tf6ZXh14LEOJwhxF+eeH1F
+         mCpIdBjQBlr4G0HqSsCT6lGu8YMBYng3oLvy+YhO7yLfKLPcEEuwQeUbyxbfHjqDPT3P
+         Iq0rJuumQQYxwv38oJOYZ8BqTdzVKSZZowYvueiHDNGCXR/UWPa/h+qbB/IUED6guBaG
+         p5Xq/FOuhNqIkkZfs5+tbMt/O4Ia1zzTUkFDlPsG9S2CQv8/WzEYzyW10Be4Z/BjUKv1
+         IPJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=W0vMmI1clLMzwGO5Pa6geNf71DsOSE8wRsgWLgxvRpY=;
+        fh=m/FC+CCeDpeYl0rhVMxgFzbLXlJSZrUIxIcjMMrNj6k=;
+        b=AleOtW+YdeQnCoGzKl6UUAcg6iKdkJW90azTFcg+SvAaTpBnFLbNL76QpScXykrsXT
+         lfV6TM2hFiAk074gxRjWr90ptMTZWKvn5pJdLk09YWYpTyq603lMAHwKQcU6CG8r/S6f
+         Zb7c0zMGIpt4eSwLO3kZBd+UPYT2WWOxIhGXH/gVzcAXgjkgRmYsQNBg1+odcNcyXp7R
+         SA6/5r28F1QikwyIYEWOSK14qcGWIf+LUFFE3MYeINyzXGM/nSpIP6LdwrC92+iuV4bL
+         QGahsl8D07JtVTYWFPzbv9fMIkJBZTcFGl0dGXHviez/eg1Qv5R7WL/Rw7RaVC8VmyKy
+         2kXw==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798215685; x=1798820485; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=W0vMmI1clLMzwGO5Pa6geNf71DsOSE8wRsgWLgxvRpY=;
+        b=kY6anJWu6jz9FEPUST24eXDm6NiLQpDWKxPwlPonaNyYMrc+WBa45YKtYamWxX24DX
+         flkmUzsopMeit7Gofhs5haVOvMlALaF/eLb8n3vwSsH25gXXslyZrggBL+mNtwt/8gNY
+         zOM4LNN/K2lp96Wx+rP/I+shUFnRZPGaSeFa2mE+hq1jkPDhlbRLmg48V92vXS9pA/BV
+         +9nJBXxk8D7BzbnpPvKHChRBcDgntwNYBu8K62PbyomOA/KwGz7Wc8GaX2scx4eFOTBe
+         raaumt4UMBDQw5OWRGwBzbwyAI/c9o6SAdv35OVNaPFVcNFrPh85rNlwMYKUeHv22e+X
+         YjHw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798215685; x=1798820485;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=W0vMmI1clLMzwGO5Pa6geNf71DsOSE8wRsgWLgxvRpY=;
+        b=1T2kJpav7XvNklxidtVKfXSniqXLvS928qlnd0jm4ZLtFh7lgM7rd12FMn1qcbXzao
+         iSKI0RD/bU9WASP76qZUrhZ+vblOlQ5ZT43MSw8upWg2Xw6cD1kI7LwytW2Z6LO4xBUY
+         EvNszIEHRTbKK7Zgkc6W4wVIyIkH4kTDi5yldQ879LBEPemctx+77NAEMAO+gah5XtKw
+         29WmmI07j6hYHkMUb0Ge4sRSK0tHovX10XkhwFCbouINjFUZMICVMqSf9tc4/ImvEhZU
+         Xf7VBckm/QngaJUInqYFmEsuwRzgorks296vf6Qc+tbpAnoQr3tRpehihflqWOut/+31
+         kWrQ==
+X-Forwarded-Encrypted: i=1; AL+hErGubUr5uoCvA31I42ARv4fGDzsXc35r0qR8nJRQsI2omqkLB3zbOO15H5x1LdfxhjLkUlVmdo+1989WiJmoDMEw@lists.infradead.org
+X-Gm-Message-State: AB4q+uFpyFWRDl8XZMvMK0qbHH4R2Weea2pHE3ufD9dh5C6v5Rq2jMD8
+	E833THZkFtaQ7YUeoZ2D+JtmJ7Ry+Lmzn3XojCJ2l5bEc0xVbCRf4v105W971esw6A2x8Ay0QFt
+	AYqCi54yZzn2tYnOe3ne+mkwtYrohVqw=
+X-Gm-Gg: AZFdTZeORq9DlaC8IWwiN+3X1lJ3sCZdGtXZ4GMX+hGS0GrX+ApPDqVSEJdsUIjHtcN
+	9YyD8FaTZ8tB/E4YMsmAzvmxbzODjcE6wCl0nzU2zt0qyf2BDektJPChR0cI1McsClyyZTnN/qZ
+	1CAaxLDhkULdR3L0GZSkFcTM9nY24cCE0L5CRUPXVBgdZT2uRKp6pWtD9+nkUjaaP/MYGHI9IuF
+	VuhZeNqH50HvQ3/iGJKjGgxfXUDOncV+OG5+sQV18ycADoXf/vL9alrOMMt4B4UZwr5tmunYeuI
+	vggKwdyh+O9vBBhc7F+w+tXjILvHsD3MS0askDM5pHztS+XwCoTAOO+AfIJMZOR/3Rtli9B/s5Q
+	lKFp4WaUk4neFhdIKvAScERRvNpCB+SKDXTMMyyUx6a5Go4pmn5c/Ny2VkHhHKSeH+Fb51oDEBO
+	L5ARDFggqkAfu6fCMn+8C+FtBoLvqho75Clg6lQlcC8lZYC20eopFiv9bQlzbpEsTTGOb0GE8lo
+	cKK
+X-Received: by 2002:a05:6402:3554:b0:6c5:54d3:abee with SMTP id
+ 4fb4d7f45d1cf-6d2ff01b7a5mr5741894a12.10.1798215684653; Fri, 25 Dec 2026
+ 08:21:24 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
- <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Sat, 26 Dec 2026 00:34:30 +0900
-X-Gmail-Original-Message-ID: <CAGb2v66SPP4rKPT6H4hLwH3kPUSO8VeX8jDAZ1wS0xRUOBWtkw@mail.gmail.com>
-X-Gm-Features: Aa3M54psOco7deRLSfdvSVYVwMkIiLcijSCkoVuGdiuf3s00EFuJNv1StNpFfNQ
-Message-ID: <CAGb2v66SPP4rKPT6H4hLwH3kPUSO8VeX8jDAZ1wS0xRUOBWtkw@mail.gmail.com>
-Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
-Cc: Linus Walleij <linusw@kernel.org>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
-	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
-	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, 
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
-	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
-	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	Daniel Golle <daniel@makrotopia.org>, 
-	=?UTF-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>
+From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Date: Fri, 25 Dec 2026 13:21:11 -0300
+X-Gm-Features: Aa3M54rQ6x3jOWQIGoyl3o3PHpxQmjkYVrbkq36CepZXFim4P4AmCyY7o892QCQ
+Message-ID: <CAAc-3vKjH8vBuLmgP1KV_MLTa9yGXVyeTsN0RXVi-ciM+Jv9Lg@mail.gmail.com>
+Subject: [PATCH v2] phy: sun4i-usb: don't touch PHY0 from the detect work
+ after phy_exit()
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-phy@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261225_082127_057743_6B804E9B 
+X-CRM114-Status: GOOD (  16.42  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,156 +117,97 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MISSING_HEADERS,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Linus,
+sun4i_usb_phy0_id_vbus_det_scan() drops the PHY0 mutex before it
+forces the session end, sets the PMU passby bits and re-routes PHY0,
+and doesn't check phy0_init again. phy_exit() takes the same mutex and
+can finish in that window: the work then writes PMU and OTG routing
+registers of a PHY that was already shut down, and sets the passby bits
+sun4i_usb_phy_exit() has just cleared.
 
-Please hold off on applying this.
+Do those accesses under the mutex and only while phy0_init is still
+set. The extcon notifications stay outside the lock as before. A
+work that was already running when PHY0 is exited and initialised
+again may still apply one sample taken before the exit, as it did
+before. The run that init queues samples again and corrects it.
 
-On Fri, Dec 25, 2026 at 2:29=E2=80=AFAM Chen-Yu Tsai <wens@kernel.org> wrot=
-e:
->
-> On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
-> <enzo.adriano.code@gmail.com> wrote:
-> >
-> > Hi Chen-Yu,
-> >
-> > On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
-> > > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restor=
-ing
-> > >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD car=
-d
-> > >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
-> >
-> > Could we check PC on the Cubie A7S before changing all the banks on
-> > both PIO controllers? Norman reported that with PC left at 0b10 by
-> > the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
-> > Both 0b01 and 0b11 worked for him.
->
-> AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
-> enough test case.
->
-> > That's a different failure from the -EILSEQ at 50 MHz on the A7A.
-> > Norman, could you check whether your A7S still reaches HS400ES with
-> > this patch, and whether HS200 works if you limit it to that mode?
-> >
-> > > which states that the GPIO groups default to adaptive mode and that
-> > > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
-> >
-> > Which revision are you using? In A733 User Manual V1.00, section
-> > 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
-> > mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
-> > for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
-> > 0b01 as auto and 0b10 as 3.3 V.
->
-> Mine is v0.92.
->
-> > Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
-> > (0x02000048) on the A7A for the failing and working cases, and check
->
-> On my Radxa Cubie A7A:
-> - VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =
-=3D 0
->   (Rev A)
-> - GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
->   GPIO_POW_MOD_SEL settings):
->     PC/PE/PK (1.8 V)             =3D 00
->     PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
-> - SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
->
-> > whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
->
-> Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
-> (PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
->
->   value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
->   ------+-----------------+------------------+---------------
->    0b00 | PASS            | FAIL             | forced 1.8 V
->    0b01 | FAIL (-110)     | PASS             | forced 3.3 V
->    0b10 | PASS            | PASS             | auto (default)
->    0b11 | FAIL (-110)     | PASS             | forced 3.3 V
->
-> Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
-> passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) m=
-atch
-> the Rev B table in 18.14.6.1 -- including on PC.
->
-> > PF and PH working at 3.3 V would be consistent with either fixed
-> > 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
-> > sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
->
-> Well that only narrowly covers the current boards. The driver should
-> work regardless of what the board wants. Maybe some board wants 1.8V
-> for other pin groups.
->
-> The crazy part is that it seems there are different revisions for the
-> chip, as seen in the vendor BSP:
->
-> A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) chan=
-ged
-> the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
-> - BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
->   SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
-> - U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
->   except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V=
-,
->   1 =3D 3.3 V on all banks.
->
-> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
-> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
-> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
->
->   ORIG=3D$(devmem 0x03000024)
->   devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
->   devmem 0x03000024
->   devmem 0x03000024 32 $ORIG
->   devmem 0x02000040
->   devmem 0x02000048
->   devmem 0x07025340
->   devmem 0x07025348
->
-> Once we confirm the Rev A vs Rev B split across boards, we can select
-> 0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
-> mode per revision) based on the SoC version.
+This race was found by code inspection while reviewing the PHY0
+clock lifetime. It has not been reproduced on hardware. The change
+was checked with an interleaving model and a W=1 build.
 
-So many thanks to all of you that replied. I think we have enough data
-to figure out a change that is compatible with both revisions.
+Fixes: 1aedf3a7a47b ("phy-sun4i-usb: Add support for boards with
+broken Vusb-detection")
+Fixes: 3ecc25e12f0e ("phy: sun4i-usb: support automatically switch
+PHY0 route to MUSB/HCI")
+Fixes: e6f32efb1b12 ("phy: sun4i-usb: Make sure to disable PHY0 passby
+for peripheral mode")
+Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+---
+v2: add the three Fixes tags. The diff is unchanged.
+    v1: https://lore.kernel.org/r/20261208135332.2032644-1-vinicius.eduardo.pedrosa@gmail.com/
 
-> Getting the SoC version over to the pinctrl driver is a separate issue
-> though.
+ drivers/phy/allwinner/phy-sun4i-usb.c | 34 +++++++++++++++++----------
+ 1 file changed, 21 insertions(+), 13 deletions(-)
 
-Vinicius mentioned using SMCCC for the SoC ID. Sadly the vendor TF-A
-doesn't seem to implement it, and mainline TF-A, or basically the whole
-bootloader, hasn't landed yet.
+diff --git a/drivers/phy/allwinner/phy-sun4i-usb.c
+b/drivers/phy/allwinner/phy-sun4i-usb.c
+index e2fbf8ccf99e..097dcd3e9e75 100644
+--- a/drivers/phy/allwinner/phy-sun4i-usb.c
++++ b/drivers/phy/allwinner/phy-sun4i-usb.c
+@@ -633,21 +633,29 @@ static void
+sun4i_usb_phy0_id_vbus_det_scan(struct work_struct *work)
+        if (id_notify) {
+                extcon_set_state_sync(data->extcon, EXTCON_USB_HOST,
+                                        !id_det);
+-               /* When leaving host mode force end the session here */
+-               if (force_session_end && id_det == 1) {
+-                       mutex_lock(&phy0->mutex);
+-                       sun4i_usb_phy0_set_vbus_detect(phy0, 0);
+-                       msleep(1000);
+-                       sun4i_usb_phy0_set_vbus_detect(phy0, 1);
+-                       mutex_unlock(&phy0->mutex);
+-               }
 
-Good news is that my coding agent seems to have figured out a pattern in
-the values of GPIO_POW_VAL and SGPIO_POW_VAL that can be used to determine
-the revision. I'll send a new version next week.
+-               /* Enable PHY0 passby for host mode only. */
+-               sun4i_usb_phy_passby(phy, !id_det);
++               /*
++                * phy_exit() may have run since the unlock above, and it
++                * holds the same mutex: only touch PHY0 while it is still
++                * initialised.
++                */
++               mutex_lock(&phy0->mutex);
++               if (data->phy0_init) {
++                       /* When leaving host mode force end the session here */
++                       if (force_session_end && id_det == 1) {
++                               sun4i_usb_phy0_set_vbus_detect(phy0, 0);
++                               msleep(1000);
++                               sun4i_usb_phy0_set_vbus_detect(phy0, 1);
++                       }
++
++                       /* Enable PHY0 passby for host mode only. */
++                       sun4i_usb_phy_passby(phy, !id_det);
 
+-               /* Re-route PHY0 if necessary */
+-               if (data->cfg->phy0_dual_route)
+-                       sun4i_usb_phy0_reroute(data, id_det);
++                       /* Re-route PHY0 if necessary */
++                       if (data->cfg->phy0_dual_route)
++                               sun4i_usb_phy0_reroute(data, id_det);
++               }
++               mutex_unlock(&phy0->mutex);
+        }
 
-ChenYu
+        if (vbus_notify)
 
-
-> Thanks
-> ChenYu
->
->
-> Rant: Who thought it was a good idea to change hardware behavior
-> mid-production?
->
-> > I haven't tested this patch. I don't have eMMC on my A7S to check PC.
-> >
-> > [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf=
--OS3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proto=
-n.me
-> >
-> > Thanks,
-> > Enzo
+base-commit: 6bdfbe223ed4735073c299a6645ebd3faac3f51f
+--
+2.43.0
 
