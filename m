@@ -2,103 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8094D606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 12:27:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 043A6606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 12:32:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MCOKvX1s;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WM4aZoOY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L2LDV9Gg;
+	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=d0BuBwuU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:Mime-Version:In-Reply-To:References:Message-Id:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=eAqAQioh2HYbv+C930GhON7uFGueaik42R3Yund78M4=; b=MCOKvX1s7JmeaI
-	0t83HdyHRBuEkStCnGz9zGNjOiWZiJRMJfzjMeut0Ms50LyrvQ+drAzEbYhBwrfEQ2T7K/YvF3wHW
-	Svzn6My07JxauapJo28jfGBO+vZEiE6dPMOZ5qrj7YKA9+oe9eYvENgwfU8i3cIJmKxGXGc1wP2f6
-	3BJFIZcWnjTvcJ0mFlOPZ2aXRjwogcW0pQbXBxFd4+MrmX96ywi7+fktnAspGt9cOzqocagg3sUnv
-	k8j1G/l+SFmIIROlMRN6bZuIII/oaHHJ+Cc66Dq37qSf8xosgRYoGH7+zXkIGTakbolMTv6FuBVC7
-	3rFmoKVUs3t78RcL88rA==;
+	List-Owner; bh=44AVK5uaj2Lagxtz/vG8xA7EKV/05mmaEJ1KJCI8llY=; b=L2LDV9GghWgoww
+	8JOnaTroRlXS154TkJ2egNHkGWBOQGib/eChYKaT4PG1/6HgcqqZTXea7xDEcpSXw6EOzmWO9x9OS
+	cipTh4jlgdTlKdxdbNFky49nRo845/XgFWYneDyJmFZOFIWRWY37jsMNFH0jyQIdAYAfxOUxhJ65T
+	rw3zRVUOGUf4apLZ0H1onH+qjWMDius9/dclnEMq8ZN1cIDmFirz/y17/OknSWB2oIjIa4MotsqHQ
+	//QkpKOoftaV0g343IIZYdGIgprB2eGzI1Yy929qFZYW/P4NTeVqECOlHT6lmhdGPTNvM71ACvk8v
+	mt9kMmxgMf+nG6UcWnAA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh4OC-0000000GML4-1sCI;
-	Fri, 25 Dec 2026 12:27:16 +0000
-Received: from mail-wr1-x42d.google.com ([2a00:1450:4864:20::42d])
+	id 1xh4TI-0000000GMnC-0Ahc;
+	Fri, 25 Dec 2026 12:32:32 +0000
+Received: from mxc-3-597.seznam.cz ([2a02:598:96:8a00::1200:597])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh4OA-0000000GMKY-0r7q
+	id 1xh4TE-0000000GMly-27Pj
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 12:27:15 +0000
-Received: by mail-wr1-x42d.google.com with SMTP id ffacd0b85a97d-4f154008758so677300f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 04:27:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798201632; x=1798806432; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eAqAQioh2HYbv+C930GhON7uFGueaik42R3Yund78M4=;
-        b=WM4aZoOYqRb++sYxJ0lx4+D/wXqoITMuFtsCAs/9wmBuB1Uji9U3Ykb8S3m7FtjP9o
-         Y1tOS/x7Ci0GuaHTC7QSkUAKJ66oLVBLFo1wHW2nHdAXH+IvEoDvQBck4wtuNOPBjXvH
-         GGYgeAkz+OV8mTz9ue+aQBx4Bncx8zEOew0K7Hl4YKV0MOFrogrt7TDE+R1inG4wQ36y
-         XkjAwF5EIPGUVTDKfTyrDfmNLlkRiOdBptTosWWaW5oO9seVkAZ5HcCfZMNE+LI4NytH
-         E8SyHDek5V6SI2/e6p2orpk0SdNqY8MzqXSu09nZx4JQQQ7MMipB5+W/q7FT0UGBwbB1
-         iFEg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798201632; x=1798806432;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eAqAQioh2HYbv+C930GhON7uFGueaik42R3Yund78M4=;
-        b=uTVCbpV9PZdwSarh46OFQMKucfpRjJizF2Q+ULjahyCtNklFpT1ui6pIwRc2cI+THB
-         KdzhBZbnb37jBh3tdlXmfL4rJjxYoTwBwJOiOwRtdWkdO7HuoEy4M3bu6QacUX5rftyP
-         K8PzD/P9jw9ZXelV3HAYD3YVZSaRWPufYDG9zxI7A571fbCGTr/+OpPrRxlx3ffOv9lL
-         G4nylswpeP27oZ7XZIVlFYK4FrgGZWVcDea0jz1dPlVWuMwe6NKLUpkZMOaw6zSiiW4G
-         sXS4K1vD3C4LcuQ+sC4bDJt/Wn2plR6vpa6pL+hvXvDKdhVyPG/qe/7crPMJx4S6FChI
-         GEdw==
-X-Forwarded-Encrypted: i=1; AL+hErE1C87eq4cwBKBcOKzy4DKr8GOu2O3hSPEuGLLq7tQYoagjfviT1GW+ZA9BoBozf4LrEKYUm6FoxFSG8gASogCo@lists.infradead.org
-X-Gm-Message-State: AB4q+uG3PkDeI2qNSWCGL9hbJN39F6b5nhFJP5tY7VrnHYA5Y+CauB2I
-	SGA4Wl+OVSWZHwuY06Sy1ctEm00lsnh4qoqtv9qX1nq5uufM8jobCLFe
-X-Gm-Gg: AZFdTZddNAC9v4oU/dbfXqhmKtIjtIpR0/PxvXVTqD2T53XCDqjI4r3Ta9bbsgBla+k
-	6OsMxhZAiIgiuzCHGONfnVTl8rwDNWWpzv6grdfqcLEKkxq2PwX/a6WJBtmOBU0Tc1DIB3oLbul
-	315LqiS5utJ+0TGCVJbRdePYkCp7WEdN8ri2sVK2PoleU8r5/X8jXhwdJ4PidBBp9J9f4Dal6wW
-	iMKEL1/6zqbEliPFWiLrlOx0ILPu7xSAGneuXLSh9G0JF/6MCeSQioyw8SYosqRbdwbP6A1C/rz
-	iNhT1SvGlHIMxV9z9BbHj9KuNtSKuDGnP4egD0WskbJvto1kPY/Ga72kNTWVjz4tMUkX6JyBBW6
-	MEDAO0PSNC9iewaIGfZksVxDjNRiWEVH0/87zPqbX4LoDATU3MaBx3Yoe57loJt+SvM+WquzXcu
-	4MvcQWrKdZTpoETT1wBt8U2a1rdWE8Ytl5SsESmMMfoV6Ptxab62N3T2WIeLDFYgOnRoK6TXGOD
-	+JwtzTSNL6efvTcvVjYdfnTivwGl+NkStcamC+V3XIh0EZLAGz97826G/+4j1MMM+7lHgeAWQ5Q
-	ax3LNj2hUSHvpXPX+dVOIZHw/388iILOU4iYDbya/UsghYTgxRvDVbtV
-X-Received: by 2002:a05:6000:2c05:b0:4ec:ba9e:bce4 with SMTP id ffacd0b85a97d-4f005e129b4mr20404934f8f.14.1798201632145;
-        Fri, 25 Dec 2026 04:27:12 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1420635cfsm16115543f8f.29.2026.12.25.04.27.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 04:27:11 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Andi Shyti <andi.shyti@kernel.org>,
-	Oleksij Rempel <o.rempel@pengutronix.de>
-Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Stefan Eichenberger <eichest@gmail.com>,
-	Wolfram Sang <wsa@kernel.org>,
-	linux-i2c@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: Re: [PATCH v7 1/2] i2c: imx: end a transfer under the lock of the interrupt handler
-Date: Fri, 25 Dec 2026 13:27:10 +0100
-Message-ID: <20261225122710.1360276-1-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <sashiko-outbox-288174@kernel.org>
-References: <20261225104133.1249134-1-mehmet.fide@gmail.com> <20261225104133.1249134-2-mehmet.fide@gmail.com> <sashiko-outbox-288174@kernel.org>
+	Fri, 25 Dec 2026 12:32:30 +0000
+Received: from email.seznam.cz
+	by smtpc-mxc-6cd498db94-s8jmp
+	(smtpc-mxc-6cd498db94-s8jmp [2a02:598:96:8a00::1200:597])
+	id 4e51b29ab0a500304edf3c82;
+	Fri, 25 Dec 2026 13:31:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
+	t=1798201907; bh=44AVK5uaj2Lagxtz/vG8xA7EKV/05mmaEJ1KJCI8llY=;
+	h=From:To:Cc:Subject:Date:Message-Id:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	b=d0BuBwuUkifUYse3nx0wNaQEeRVA/LwLcXZ/+QCGsjZuDN3Mdt5ln4egpVl1KK5CV
+	 3PdGo5TuYtdwC4DG+EhJ3zZylDf3sS+dh/WGU0Hjegfl8z/7dm+cqp796v7DkfAMvE
+	 K9NzKEmSsAaEK8W1zNvnortLTZfak37K1w3uID1jeRh6gFLOgg57OpHfI74dSnjNrC
+	 j9OAzaFa+kapQUXaU78ilT4b1H1LnRQ4huYMdT79Itd5uqI7pP0PDsNofWGGO+8h9C
+	 YYPpbMNpOCjCwFYGlihmvtU93QcwIfNuBYLJIjWoM8FZk7N4hP2AmL1+j7EZWnbVWT
+	 l4BpYWS41MFJQ==
+Received: from 184-143.ktuo.cz (184-143.ktuo.cz [82.144.143.184])
+	by email.seznam.cz (szn-email-ebox-5.1.48) with HTTP;
+	Fri, 25 Dec 2026 13:31:31 +0100 (CET)
+From: "Tomas Paukrt" <tomaspaukrt@email.cz>
+To: "Eric Biggers" <ebiggers@kernel.org>
+Cc: "Herbert Xu" <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	"Frank Li" <Frank.Li@nxp.com>,
+	"Sascha Hauer" <s.hauer@pengutronix.de>,
+	"Pengutronix Kernel Team" <kernel@pengutronix.de>,
+	"Fabio Estevam" <festevam@gmail.com>,
+	"Radu Solea" <radu.solea@nxp.com>,
+	"Franck LENORMAND" <franck.lenormand@nxp.com>,
+	"Leonard Crestez" <cdleonard@gmail.com>,
+	"Marek Vasut" <marex@denx.de>,
+	<linux-crypto@vger.kernel.org>,
+	<imx@lists.linux.dev>,
+	<linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>
+Subject: =?utf-8?q?Re=3A_=5BPATCH_v2_6/7=5D_crypto=3A_mxs-dcp_-_Keep_the_s?=
+	=?utf-8?q?tate_of_a_hash_in_the_request?=
+Date: Fri, 25 Dec 2026 13:31:30 +0100 (CET)
+Message-Id: <}j.Zswl.10M0COO36{J.1hBc8Y@seznam.cz>
+References: <20261220190011.313877-1-tomaspaukrt@email.cz>
+	<20261220190011.313877-7-tomaspaukrt@email.cz>
+	<20261220194742.GA6798@quark>
+	<1L5.Zr0R.1Vp80ygTzAJ.1hABmf@seznam.cz>
+	<20261222211847.GC1103432@google.com>
+In-Reply-To: <20261222211847.GC1103432@google.com>
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0 (szn-mime-2.2.28)
+X-Mailer: szn-email-ebox-5.1.48
+Content-Type: text/plain;
+	charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_042714_249642_25D51A18 
-X-CRM114-Status: UNSURE (   7.53  )
+X-CRM114-CacheID: sfid-20261225_043229_258722_B5DD4B5B 
+X-CRM114-Status: UNSURE (   8.08  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
@@ -111,23 +93,34 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Does this Fixes: tag point to the commit that introduced the race?
+Hi Eric,
 
-No. v8 names aa11e38ce6fe ("i2c: iMX/MXC support").
+You are right, and I was wrong about digest(). I had only tested it from=
 
-> Does leaving I2CR_IIEN enabled in i2c_imx_end_xfer() race with disabling
-> the controller at the end of i2c_imx_stop()?
+one thread. When a thread and a timer in softirq context both call
+digest() on the same tfm, about 1 % of the digests on my i.MX6ULL board
+are wrong, and all of the calls return 0. The mutex in atomic context
+and the broken export() / import() are real as well.
 
-Yes, the controller is disabled there anyway. v8 clears I2CR_IIEN in
-i2c_imx_end_xfer() and corrects the comment.
+So the first patch of v3 will remove the current hashes, with Cc stable.=
 
-Mehmet
+
+I would still like to add them back with a new implementation, as the
+last patch of the series, so it can be left out if it is not wanted. It
+keeps the state of a hash in the request, has no mutex, and
+export() / import() work. The same test gives no wrong digests with it.
+
+It can also speed up IPsec, although it is not used there by default.
+With AES and HMAC in hardware, my board receives about 70 Mbit/s. With
+only AES in hardware it is 53, and with everything in software 47. When
+sending, the gain is smaller.
+
+Tomas
 
