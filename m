@@ -2,163 +2,154 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21096606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:59:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D559C606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 09:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lECBxLZw;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OWiozThH;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CXbFi0rp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4OjO1Z62;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nI0lNKWZ;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=I4chD3SV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6XXEE0wrDcetqV7OAM55joEH/KgGH1y7OFeRYyTTlao=; b=lECBxLZwU8JxG/9DxJat+vupoj
-	QhI9WMFN+OUaljfXVqpvIlnfXQV8nYx6Stm/10QjwKqIi50qKGVDd+7nQkp/vBrHP3ZWKxlrlXvVX
-	3jNFR2+43/4z6fNRM/XQkrAnY/Idt9qy8MxCnSPxD6hzAevwsO6LGKZlPdTDZcwkh+lGvNo36pi04
-	2x7nfsZ7mSwwR1pGlPRzReXquWXsDzwa70+corNCzi0olsjaiQ6wEvmQ458Y71UfGI2RYB7qftH+V
-	2YXtS9s3DNZepqCWu0rcaPFcnWdef70D9SWmBoCkKIFeNWWE+wHUBD3uqOLWg1VSr7s3nYNsTmKCu
-	QuUCBFNw==;
+	bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vmi/SmGzco=; b=4OjO1Z62vIcGrveeprMaqqrpWx
+	vcyUMPdifZm98U+d9U6OL+PlAI7Cjpc0M/Q5zwJHm7L46bG9eKR9utYe3HpavQ0z/t0Bun5ZvvLGY
+	zi6P2xYhplfdspT1qp6L2zGFMI/VQ8OVuLY3lc1c6fe0oXHj0ml9zyFTb0a3jBaYeaRjSFcRoHKEi
+	aLLsx6gDT1gPTz4LIF4I6RaGyE6ZS2qZatNbC0VG2YriDR6dsaTJHwEEyjTzyQMQ2MPbPb4eTVTA+
+	pWPhzcHurK5fio9wuFus47Syi4GCoEXhIbE9ZkeAYczPxZ8X+kOKb8B1d9L/X0Fj3pMnZ+H7v886J
+	91AVtuQg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh19S-0000000G9zp-4Aq9;
-	Fri, 25 Dec 2026 08:59:51 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xh1G3-0000000GANs-31hs;
+	Fri, 25 Dec 2026 09:06:39 +0000
+Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh19P-0000000G9yp-41tl
+	id 1xh1G0-0000000GANX-0eUG
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 08:59:49 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP86Fsa4171792
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 08:59:46 GMT
+	Fri, 25 Dec 2026 09:06:37 +0000
+Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BP86HxD037073
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 09:06:34 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=6XXEE0wrDcetqV7OAM55jo
-	EH/KgGH1y7OFeRYyTTlao=; b=OWiozThHLyJbrYv64kw/Sq17rLb455jt3aR+cr
-	/XVcNgL4DwPLWALUrMNJFyeeqf6Kn5JYaGCzwtFVs4wbtNaoQI8874vK6kWC1Icy
-	fEFmKZl4b+qjcGWNjHB3S2kFJk+4fWGl81VARpx4p0g0XshIaMvvlow0931sgaJY
-	TxGe2h9rfg2UCVAdRDVavDH3iovGHcQF7BQ7zxirHZClVdm+rKPMwf3tT852L/1t
-	7FmYew60RiKehRfa1ewusQp+rv+ipftgtjerilC3yOt9FmDiphnL+NC3WN7b9p/+
-	4YEGjQO4Tfm3HQUfRF99en9dHRWTbSwt3i1eYcjaLlkhIoJw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js86b9qjj-1
+	cc:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=qcppdkim1; bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vm
+	i/SmGzco=; b=nI0lNKWZ/aXh/zk24NivFXiTLuQ4SuoyL3eL6mWx1ZWhECKJvjC
+	Ke1oABz0ipdVk9eaeO7cic3Dbjqyo1HC9R9sPY8wIwCIROdnFC5KReERydbnR59r
+	QMdlP+o2whjhHQohhtG+zCnVsmD9yACSQ77FDe3Xv6j/fO3fUT7BnqMcrZO9zpti
+	NbeuNsoZ/PBVKiqObh5GA3dp3sc1vmBePC3DnB3uKVd5svkn7lCLpwoZk6Rw4cfa
+	BuI4lYnDRvDkUMXKywmSxnPhrPk7qAyTvtIWEkAJBl3VwOwxIwDxmckUhYycDv5b
+	0cq5HcrTGocLlz6T/GBqsD/wdE4pIPafhZQ==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4js278avts-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 08:59:46 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8ea828e2415so1976438b3a.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 00:59:46 -0800 (PST)
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 09:06:34 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-949b0d3232fso512962385a.1
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 01:06:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1798189186; x=1798793986; darn=lists.infradead.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=6XXEE0wrDcetqV7OAM55joEH/KgGH1y7OFeRYyTTlao=;
-        b=CXbFi0rpFcrN0NPJIiJ2+u21E6hnYe2lTEIi+10gkW/AobJN9tz9kTL2vCBBBCcW8l
-         +dk/2WI/SA1A3/f+jatorQyua9/tHDE13hb3+AmyY+Vny50FCVHT5XNWqs68NPxT6DcF
-         oOT/mwsLyxHa4cznHcfob3lWjoZWRtc6LcCx1THzZ9wv2sCF0MTxrZ2ozswmQ8+PRw07
-         q5OsKsw5N5Hpx407STmnV9VjHj4HuRkOp2k735WxIlwqML9hHqsBUcJnNlAP6P1T0+3m
-         8OBmoXIaq16+X66RNOmbh9BgAr3Syf5aRBlDKuTpRHhkbMg/L/KPjQG6LSz+2LkXYamr
-         XDnw==
+        d=oss.qualcomm.com; s=google; t=1798189594; x=1798794394; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vmi/SmGzco=;
+        b=I4chD3SVGiLuSosaygsOBAQxH67kAT8/Ldv3CQ7GnciQ4XDZ1zPOzzHQUjLhkHi4Oo
+         XwMFBvD+yT3T33gZXlQR8rQb1KX2ZqnO3R4ON4Uvf5B29SzaQSaYIanMProxS1wfycyN
+         mf/nCJZh1mD84cwo6ip5a0tEbmOWbAheYJBcLE3zoN0KiXJ28dPsvLT9RmidSMYSomMN
+         dpBsGbtfrSp+J4NsTl3AkdPQU+cZgXwptlRHp/r/BqGRGKuED+qGfSw57vNSmzg/hlh5
+         00WxoozWZglN8HllPUyR9vGeaxaVMEukIFKfY8PFUWWLSViGXXgV9m9n2j4LlZXQNcWX
+         rcPA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798189186; x=1798793986;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=6XXEE0wrDcetqV7OAM55joEH/KgGH1y7OFeRYyTTlao=;
-        b=bWY9oeFtusAgSB1+Pw29MlOZp6CqV7yzJZpkh9Pf5Zw3mR2AE+/QuKJ4fhMlv5Av7m
-         uDToA6WtgkJcakAIDYLJI3i9zhsTO7/ZlotFAJITJgWtWNWEJv4ZErDpMK0s2Fat3KWh
-         BaLUl/qTh9APMhBHR/ZiDbu1DhJc3y1FIOfgXHXzJRgSQfJ1XC1rQI5vwto064EMmd2q
-         UkTND0laLRv72iGXQxvgOLzMhiKxALmxv4dJKvBbvHop7LWt35Jtpf1rBsQ6QtNv1hCg
-         QdaslaB2koqNGR+c6MCSZUcYuMTpb7BpIsSf1YIgsxDaZARt/feE5bOEwLlwVuEpljMu
-         lQ7Q==
-X-Forwarded-Encrypted: i=1; AL+hErEBRAoSVX4LGUbEIeIWVSbdwkBPYAoXjvm3mOvRy6qR6e+gkiLtCdPE8ydRPvnI+v33N79Q8QyrpPw+Ik27keHf@lists.infradead.org
-X-Gm-Message-State: AB4q+uHZdjqNQMIl3x15E5QE/txEeUchoSMB8CvY5RO6NcbbyOhdHH0T
-	Ju5rvS5MsgwY5YPg+oalJe0s4TCGZQ3RlZguVjvb4Jn5jcxMGWF8UIHlC3WsdU9Zq37vdteqTW7
-	Q17+2oiJBOJu2t7z1K0QSVyIkLypX5wJj6jactopItV0cJRVK4mFphYBQi9wyRfKq1IUGxXrR1P
-	u8Yw==
-X-Gm-Gg: AZFdTZdRQ2iCcBjZDHh5zgfhTbjMVpMYbOCGNQhJ4+eRePQL+Kp5pSaEH80YxPO5nFQ
-	2n+kj3gj9kjlBEHyzvalrxytyoNL5oJZpQqYJZ1gt33P+QlqICFB04kNfHlFPPyyiml+LiopzQt
-	j7ExVpBOnU+eMUnfT8xvlXABsLsgdn6YKc8sh+z+H2bKqlap1+73KI63wsYpmrPhvESAStJN7RJ
-	3MSOqtT94jFo9wKKivYjXl+ITAraVzhTIy4dmifwDnMThixb+xe84IfDh1cmfLa9cWXAGnneUNF
-	V2YUjDq2+wn+5gMTzjhsCAqFrscgwLZ/PCLp5R7crL2i62I/dtBnI/3dx7zH181F8Dz+4YeAoeg
-	hAP7o2/Ss5rUJepzXFRx+RPGonZSNdDOB5pu7X6Zy1eDofMyBfKeVIh4BNVivjA8ebLH3vov3Y2
-	BJdc8HxRd7hT3ZPQIl
-X-Received: by 2002:a05:6a00:2ea3:b0:8e0:b503:ad94 with SMTP id d2e1a72fcca58-8f274ba1d02mr9633750b3a.1.1798189185943;
-        Fri, 25 Dec 2026 00:59:45 -0800 (PST)
-X-Received: by 2002:a05:6a00:2ea3:b0:8e0:b503:ad94 with SMTP id d2e1a72fcca58-8f274ba1d02mr9633732b3a.1.1798189185445;
-        Fri, 25 Dec 2026 00:59:45 -0800 (PST)
-Received: from alfred-sh01-lnx.ap.qualcomm.com ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f24623b244sm14546611b3a.12.2026.12.25.00.59.40
+        d=1e100.net; s=20260707; t=1798189594; x=1798794394;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CRsQGrOIW08Ux4pbLwuMcbT7Hd8+VD1j9vmi/SmGzco=;
+        b=CQ92/5x/HUal8WdYxGoWz7BKfSglOuc5hstQkizC5D66+zzLk8ye/vacVUBTbwc6nI
+         WIPgJvNXyF5gwppsURhxhvr4lmbqOe3e7+A4jP33lwIBn23OPwyUG3YX2xS9mMCWhlWN
+         nqf4BZJXxpufZMbqD39DqghiZuIauTMg0yLfdajGiXlw9bVge1VnkttNPC1L7ZzNoNFr
+         nOWWSxxwNYIBlpgsOTaGObqKbqXm3B8cGGEqYsn5ta9xlyOy+BcL8O/z86mLn/ZDyFMm
+         wvX9RHJhobQtVA49Sv7qHMAXBjPNoru7TUIdtkzReRVJrStO0w0cPs/4QpD1zWm8s4FG
+         SXKw==
+X-Forwarded-Encrypted: i=1; AL+hErGPQrfAcWMBpUcfImSbjRdIZBhB6WOLUzj8gkN7wHwW64J/sbRKm0Vhx8g74xyp9CqqAjyMbhJRyXgOI1yx/EmH@lists.infradead.org
+X-Gm-Message-State: AB4q+uHqEh3L+GEXnfK4iqvyzAxh4HX70A94JaVEf0it0idvUXtvCmze
+	8c+Q/00wACDX1wIIX5rWhKx0Sw1Bs22Jw+1jdKThVwjc9w8GP67Bkt86LqN1tIGogQoQHg4294R
+	658Zgg3ojQfoNtMb8Y0soeLkuu8r56jma/5exf3o/AI+FNUZYrERwv8uVLCUnn/J5NaIZL8GRGe
+	cXzw==
+X-Gm-Gg: AZFdTZcywDKVCmXykXUohDzyhjU8RwMKGCFU9qUeFe18xpZ+aJa4j3g2+WmfIw6Yg2p
+	NTe0w64mPg5L1xBSVsMUXZEd5ehXRjUUyMD3iky2xyOYaCtNg2om2iG2hvXLe8G73lubvywBSxi
+	7Tltf6rPvHTbh400vQ4+n2vgOWpItpCI2MbLhBPm5Uqf6SSK/vjr4/QBDbkGbWUwgf1M7T4Zms5
+	23VVXUUQqsYkwe3Z7rjmfjJ58NCAdPz65Uh5BV9xKkjSCH1Wzba5KV+LHiKke3kdqANANOzZFS9
+	nfpZUep+1pigle+9X446d9+SzyWBCO91AkyMRBBSSqVbkXJIYWusCP/0+bkvzLJCEcxRWznofXG
+	g1fuhJcho4psuJTdIhn63uTTB1kNKywjfECfutv33jefaLAUc1YF2Q+8htUUogTg93cq6AMcADx
+	ZNoBgIrS64VW/V5FncUIqw08iMPM6f4nGbaGU=
+X-Received: by 2002:a05:620a:258f:b0:949:94ff:9967 with SMTP id af79cd13be357-9562c000a09mr1902377785a.82.1798189593954;
+        Fri, 25 Dec 2026 01:06:33 -0800 (PST)
+X-Received: by 2002:a05:620a:258f:b0:949:94ff:9967 with SMTP id af79cd13be357-9562c000a09mr1902373885a.82.1798189593470;
+        Fri, 25 Dec 2026 01:06:33 -0800 (PST)
+Received: from quoll.NAT.warszawa.vectranet.pl ([2a02:2a40:7e76:200:8f25:f83e:5cd0:769a])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f3312sm526815866b.42.2026.12.25.01.06.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 00:59:45 -0800 (PST)
-From: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-Date: Fri, 25 Dec 2026 16:59:22 +0800
-Subject: [PATCH net] net: stmmac: xgmac: add missing dma_rmb() after RX
- descriptor OWN check
+        Fri, 25 Dec 2026 01:06:31 -0800 (PST)
+From: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+        Peter Griffin <peter.griffin@linaro.org>,
+        Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        linux-arm-kernel@lists.infradead.org,
+        linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH] dt-bindings: arm: samsung: Document preferred naming convention for compatibles
+Date: Fri, 25 Dec 2026 10:06:25 +0100
+Message-ID: <20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-stmmac-fix-dma-own-v1-1-d09d20abf9f2@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAGkwLmsC/yWMyw6CMBBFf4XM2klkDA34K8ZFH6OMSYvpFDAh/
- DtVl+fenLOBchZWuDYbZF5EZUoV2lMDfrTpySihMtCZTEtEqCVG6/EhHwzR4rQm9GYIjs3g+u4
- CVXxnrvcveoPEBe7/UWf3Yl++Odj3AwiIlzF7AAAA
-X-Change-ID: 20261222-stmmac-fix-dma-own-c69dbe69b853
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni <pabeni@redhat.com>,
-        Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-        Alexandre Torgue <alexandre.torgue@foss.st.com>,
-        Jose Abreu <Jose.Abreu@synopsys.com>,
-        Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>,
-        Rohan G Thomas <rohan.g.thomas@altera.com>,
-        Jacob Keller <jacob.e.keller@intel.com>
-Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
-        linux-arm-kernel@lists.infradead.org, hongmei.xu@oss.qualcomm.com,
-        sagar.cheluvegowda@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
-        abhishek.chauhan@oss.qualcomm.com, stable@vger.kernel.org,
-        Jichao Zhu <jichao.zhu@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798189179; l=2614;
- i=jichao.zhu@oss.qualcomm.com; s=20261021; h=from:subject:message-id;
- bh=wIVqQONSFAjTq25fqTMmRwKz9CeFnZSLB7gulU7CEGI=;
- b=oMKTaHA/B3oRKLf8NNwWDgFXw08CWeA7Zv42sKq6PSIizEABRsr0npgQ81kNGuNPTqn94Hu1L
- VrN1XWg+fBVBtA/LH5PVt8EebeAeoJBzHny7Gc7vlbRCT6H1mJf8hMH
-X-Developer-Key: i=jichao.zhu@oss.qualcomm.com; a=ed25519;
- pk=1s8jEyvQad1T6Qyynddcck8l8aRFphzV1wjxMOmG4NE=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAzNSBTYWx0ZWRfX/2yrTjDynH0N
- 6DbEBcBa9Ygn0v/aPxIxqJkQr5Kp131gKqwcESoH10z1T/QJmFCOQOqNPx7gixThFzuBCAqSRv4
- cH6QSJCuS6Ymzfg35QuNoSCMQV6kGos=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAzNSBTYWx0ZWRfX8zNOFUGyc1Ic
- D/6FiZ+dCaAnkqy0IbDOM7/HNeNRG90UVdkAOCwhkCHAM3XVQF8lL/BJBI1hTj4kmrV9Ei+2+aK
- lHkBweeJJ/1TrqlsOCvg4ABZHaLg9DDfO/lgsvVxWVixqc0oxK4kUpRhe7tSWCJvI210QgHCP+T
- BEkoUxV+O0K1xDH451gdBkC01T90cbJbjq1fFs+aE+vaeDCwDajdBjgY/dNMidvAh/jp7DFFwcP
- BOS+MzaFYNrpc9bZgV/QXMlY6JrKZkXyfJizbrbZsQJGkoK1nDUQpsAKjxurqS8yVzOv1rSxBOq
- iAucShnIV81P3l4dV8sTsIdmNYD6eNr8oW6Vbmm6mgjuM0T0WCKWeDe4eRQ+uH7+kp1s1JyXh99
- UjJQEg+7/yDC9GUVuBqE/UHvz+vKisJTa4r9H1edApIKkNUAS1QvDLIRvpn9FBgULhwZinBXj+k
- GKXpAZMYZXO04PkmYNQ==
-X-Proofpoint-ORIG-GUID: EL44E-d6ImMkp0hjSQx19a4oX_Vi_Zrj
-X-Authority-Analysis: v=2.4 cv=Cr8q4X4D c=1 sm=1 tr=0 ts=6b2e3082 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=FSO4RzhUsW31MTrQ83wA:9 a=QEXdDO2ut3YA:10
- a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-GUID: EL44E-d6ImMkp0hjSQx19a4oX_Vi_Zrj
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1857; i=krzysztof.kozlowski@oss.qualcomm.com;
+ h=from:subject; bh=fIK9OSXdJH03+X8tHcRDnBbP46Zh0QoHyJu6ytG0j6U=;
+ b=owEBbQKS/ZANAwAKAcE3ZuaGi4PXAcsmYgBrLjIQzSkJ9D+GGEl3MW6cuXlf1T9Od7q3rGN9r
+ fHstvbF882JAjMEAAEKAB0WIQTd0mIoPREbIztuuKjBN2bmhouD1wUCay4yEAAKCRDBN2bmhouD
+ 172RD/97r+L7harejH+gzy+NBZ6SP8+EzjZ9cOir7JoSNUfIf7KpH8VMwoKI8X6HhNnIl6GAOjp
+ YI1PPz8on7xPLB7xDMHVv6AnErFlxjVxZns1uxd7xah36TCCy2p4suF6PfTnQlrNlIxOSwF6WiK
+ CFrpE7S4ncGcQ4p6Qq60/HDBlIFTHeI2CC7r3m1GhlMw1aKsxS7v4yf7hxme+MoM1hCCztvhAnp
+ CpqC3FJBMeY3bEwmmVVR3W1+TLqoVUpZM7H/IwnZbhWpi2Fbjh1bnKmSo+cTyqFCRUBkZZT7MB+
+ 7KZ3mRwCgW1fWgfoO2wfpalOF31m+bhjxfhvHF31EoXe6nXT1kKLibcpdnV4h2SW79lSAfPMez8
+ TYPYci9JAb51k3EbRL/TDNsgqnYzkuXmnve9ZHKWBzHuCIyjhBsnCnFGOE8CpY+tsiZXxCpQYUY
+ a9FWJA7iEZbmV6Xnw0iIZHMo/qo2Lk1SgmWE4Q5GhcPhSIgzKCbLewWUoowJ1Uv+zrqZQchh3WO
+ sunyT/4gaHqzRlKUP0HbhIDBwpj7yYT0TekgYc0VbHpDY8fOa+jbGrCGaGX9YRaGuSR16/SNnAz
+ Oa+hmzbIi/iY0fovsIR8rxX1FXp1bpyUAs6pz9jVMRCoTq3ZtGnp4as/Xi4WRN4X8oVm9FcO2qY uV161HwaNAGT47A==
+X-Developer-Key: i=krzysztof.kozlowski@oss.qualcomm.com; a=openpgp; fpr=9BD07E0E0C51F8D59677B7541B93437D3B41629B
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjI1MDAzNiBTYWx0ZWRfX9ck522WKO4/h
+ VAZhcGz3g8Rxx4/NMbKkZO5qHogyFgUJKYAa+3mC+ycVvMzNBCnp9WBc7WJaCASxuy6quufdh26
+ qeF8qJA1gFLI1Y0+5n9PrrdntsbKTUlxBVHEJ8ciqT5ooRvjkDZGRXaX8GVXQpNqI7m0iwa4Fia
+ W1BLJLQApvXokbBu+bgGzg2Cswfu9QkzkXMUYVpM+W7g3dBODtx485k4AC+Ic/PvQkBI3+Z84Vi
+ PYG8ggONPm1tFpQMoK2+Xus/bpn4XRJ+dHR0NfxtJIfGkQ3q58IWC2M4RGL8G/AjL6/+bj/+zeP
+ ES2pzqtOlutkKIL8r+0xCYWwW8jZ/jFHM4+K3ZKxTD5C8gJd4FlFqW+aWsscSGhTYWBmM2PYFYt
+ PmFmeRejwv4IojpdvYNQjag0Jt9iX3Off6M3J43En+jGGx3SP1zKKajomiDRcIZobxoLeowgdl1
+ YzVrx1ApcI9rzDWfJtQ==
+X-Authority-Analysis: v=2.4 cv=FP6OVOos c=1 sm=1 tr=0 ts=6b2e321a cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=xqWC_Br6kY4A:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8
+ a=eXzIMewI1v87hcfJOacA:9 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjI1MDAzNiBTYWx0ZWRfXzPVJ1k0Fij5P
+ y71bo12fQZGGP44l8pJplwjbVcwWC758hf2cgCh4DNYTcq0Lks2yf6raiqbjPHibvMIcdwQWMb2
+ TISlP/sVyX7sNpY08zGpon1DmF1W+5o=
+X-Proofpoint-ORIG-GUID: tJOdoN-91otnPrJiQA0Za3otQr4EoORt
+X-Proofpoint-GUID: tJOdoN-91otnPrJiQA0Za3otQr4EoORt
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-25_03,2026-12-23_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 spamscore=0 malwarescore=0 suspectscore=0 priorityscore=1501
- lowpriorityscore=0 impostorscore=0 clxscore=1011 adultscore=0 phishscore=0
+ clxscore=1015 priorityscore=1501 lowpriorityscore=0 bulkscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 phishscore=0 malwarescore=0 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250035
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612250036
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_005948_014942_06C5E2E4 
-X-CRM114-Status: GOOD (  17.58  )
+X-CRM114-CacheID: sfid-20261225_010636_330914_C48E0B53 
+X-CRM114-Status: GOOD (  11.39  )
 X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -178,69 +169,49 @@ X-Spam-Status: No, score=-20.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dwxgmac2_get_rx_status() checks the OWN bit in RDES3 with no dma_rmb()
-after it, and since commit 903db046d557 ("net: stmmac: xgmac: report
-L3/L4 filter match count in ethtool stats") it also reads RDES2 before
-the check. stmmac_rx() and stmmac_rx_zc() then read more words of the
-descriptor, such as RDES1 and RDES2, and the packet data in the RX
-buffer, without a dma_rmb() in between. Documentation/memory-barriers.txt
-says "do not read data until we own descriptor", so these reads can
-return stale data.
+Samsung changed naming of Exynos chips around 2020 and SoCs released after
+that have marketing name which does not match product ID register in
+ChipID.  A few chipsets were accepted with such marketing name for the
+compatible (e.g. Exynos850 reporting S5E3830), however preference for
+new devices being upstreamed is to use compatible derived from the
+product ID.
 
-On SA8797P, IEEE 1722 audio stream tests showed corrupted frames that
-were longer than expected on the receiver in about 1 out of 50 runs.
-PCAPs on both ends showed that the frames were sent correctly and were
-corrupted on the receive path.
-
-Add a dma_rmb() after the OWN check and move the RDES2 read after it.
-This also orders the reads done by the callers.
-
-Tested on SA8797P with a downstream kernel, where the same dma_rmb()
-fixed the corruption.
-
-Fixes: 874dfb65a484 ("net: stmmac: Add descriptor related callbacks for XGMAC2")
-Fixes: 903db046d557 ("net: stmmac: xgmac: report L3/L4 filter match count in ethtool stats")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jichao Zhu <jichao.zhu@oss.qualcomm.com>
----
- drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-index c9231948dc33..f9dd0d2e667f 100644
---- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-+++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
-@@ -27,10 +27,14 @@ static int dwxgmac2_get_rx_status(struct stmmac_extra_stats *x,
- 				  struct dma_desc *p)
- {
- 	u32 rdes3 = le32_to_cpu(p->des3);
--	u32 rdes2 = le32_to_cpu(p->des2);
-+	u32 rdes2;
- 
- 	if (unlikely(rdes3 & XGMAC_RDES3_OWN))
- 		return dma_own;
-+
-+	/* Make sure the other descriptor fields are read after the OWN bit. */
-+	dma_rmb();
-+
- 	if (unlikely(rdes3 & XGMAC_RDES3_CTXT))
- 		return discard_frame;
- 	if (likely(!(rdes3 & XGMAC_RDES3_LD)))
-@@ -38,6 +42,7 @@ static int dwxgmac2_get_rx_status(struct stmmac_extra_stats *x,
- 	if (unlikely((rdes3 & XGMAC_RDES3_ES) && (rdes3 & XGMAC_RDES3_LD)))
- 		return discard_frame;
- 
-+	rdes2 = le32_to_cpu(p->des2);
- 	if (rdes2 & XGMAC_RDES2_L3FM)
- 		x->l3_filter_match++;
- 	if (rdes2 & XGMAC_RDES2_L4FM)
+Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 ---
-base-commit: 4fce10a18a46651e1994b112e8fb44038d1c02b3
-change-id: 20261222-stmmac-fix-dma-own-c69dbe69b853
 
-Best regards,
---  
-Jichao Zhu <jichao.zhu@oss.qualcomm.com>
+We had different opinions and different choices recently. See also
+discussion at:
+https://lore.kernel.org/all/CADrjBPp+fyNoPdix6=Wp4cDCRFq2Mui8NS6WENejcHn+H1M-jA@mail.gmail.com/
+
+Latest accepted SoC was by product ID name Exynos8855 (marketing:
+Exynos1580), so shall we continue this?
+
+Currently upstreamed is:
+https://lore.kernel.org/all/179818892435.33409.7695376578219695679.b4-reply@b4/
+---
+ .../devicetree/bindings/arm/samsung/samsung-boards.yaml    | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml b/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
+index 40ccfa7fa0ba..0273e6156f0e 100644
+--- a/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
++++ b/Documentation/devicetree/bindings/arm/samsung/samsung-boards.yaml
+@@ -9,6 +9,13 @@ title: Samsung Exynos and S5P SoC based boards
+ maintainers:
+   - Krzysztof Kozlowski <krzk@kernel.org>
+ 
++description:
++  Samsung changed naming of Exynos chips around 2020 and SoCs released after
++  that have marketing name which does not match product ID register in ChipID.
++  A few chipsets were accepted with such marketing name for the compatible,
++  however preference for new devices being upstreamed is to use compatible
++  derived from the product ID.
++
+ properties:
+   $nodename:
+     const: '/'
+-- 
+2.53.0
 
 
