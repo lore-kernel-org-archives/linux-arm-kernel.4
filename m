@@ -2,77 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C7DD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B79F606A320
 	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 10:41:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1u9rq/Tw;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BBZnjgq8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=boQIZ9Tf;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=su3SnBTL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=OixJmzInzLoui4p847skzVU/xAEYaUIzGK1LAIN5fQc=; b=1u9rq/Tw1aMAA8orVIwhdlwzxd
-	EJsW6BdWao/JkNqYwxopryfcf9Wa8TMjGv3R5UkXurqpM5Kf7FiCwXrk0wPxC1leuAxhvDQ2ThYOS
-	fUkjcyvaG0rgiFXwJH8gRBJWk2lwWCNBEMCtZlFXaZl3KEBnYX2z/w9s3qH5MJoZCbKQZ4KOXubNy
-	My+xjciIbElM9J5fwp9j986SXVHvSJuGVL+UwJNI5HEY2blB4MAo6cUezoC9mx8IdLk5jz4Sqnvx8
-	jt7dZGeJGyHAE7nsojOwvTaxMWYXpFpIXn6VGmqPcXH61otGwt563IhQqHjgyyPtXH0wkqYNBy4yH
-	CU+iK/nA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=2L9y+0Z71+ifoADp+kP/dt5hToQAqRjRHky5Ov5gteg=; b=boQIZ9TfiUG+A+
+	WypYCH2PInUiRU1omje/fJwFRMkCUkeRp+bRYARbDusR1UX8MuPMp9NajGCbx/Gvnx8dWdXoRLrSr
+	abRx3zXewwczz+tCJh0nn8n/nBkFSrpmVHiUPTV26VWQVuisKih3QHADygiQg50EDSHaXDAVwrYlU
+	1FOAteXL0lsXkyAlpMAw/S89+R+fHOebNvS2E6fNGLIeHn5fsLnSgVrAE6HLm+VUUVzMSwib7BgpC
+	fRo56uhmY+kaqBpRJpWCFJCg4dQLRgwrS4v4WpZeSAhK05yvFW714q9nR5jGL4urOYOr+RoVoR3HU
+	K8MWo5knPNGkyoYHxbtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh2k1-0000000GFKW-1xVA;
+	id 1xh2k1-0000000GFKf-2phj;
 	Fri, 25 Dec 2026 10:41:41 +0000
 Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh2jx-0000000GFJK-2U4J
+	id 1xh2jy-0000000GFJe-3IeD
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 10:41:39 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bdc46187d0so23591065e9.3
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 02:41:36 -0800 (PST)
+	Fri, 25 Dec 2026 10:41:40 +0000
+Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso31918565e9.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 02:41:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798195295; x=1798800095; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=OixJmzInzLoui4p847skzVU/xAEYaUIzGK1LAIN5fQc=;
-        b=BBZnjgq8geHOxsxNYVZFOrYU8RUBQsQkA7rxvKkvrlFCtmxgB8EQGBR+MwE5b26cNB
-         myrJUsk1fQGJJLHAYOkRgLjLi15/nt2BYSNgLsnpEYiMT5nJi5QGWQBomX/Gd4F1Yv77
-         wiAg7Nn43BNGv+M8XM/CcNYZ6xmzA6CteCQo+Dj4dJCEdvvXT1NOJDZhZWdNQHtmja9m
-         MSV7rousKY6GROlvjQdHhmVJk3bWS5x8N2jvtLjbiL7jBCv8C14qm2g5qxhhRN8TyAkP
-         qPZYZ5SddRAPABDb/p+PIzuFHFPMmYXwXBYfiEP0Jkea0rT2k5cQ8VrMKltw5HCfhFno
-         eZjg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798195295; x=1798800095;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1798195297; x=1798800097; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OixJmzInzLoui4p847skzVU/xAEYaUIzGK1LAIN5fQc=;
-        b=ErnCoi3lwGtIfgZAynEW68HXhOLim85pepu9XyFMmqHVc9wbe/Wmth0OoPi9LeAbg8
-         uBi+WnkHAypNIzYtOgwZYA5TG5EecxWdpWR+81HrUN40CyyuIVJERuRUNm3+yPc/IsSx
-         CKuMWjr1AJXZzTBDtcHZqAUACRSsPfWNKiAr9Vl9Pb4sY96v1qyCnLP7xTrkcDbhaPca
-         wbuNQ8PZsLvEivsL2CKlaLuUhoaew21ShX7Nq5IA5TpwHbAMgMlCUYM1y5iAsf3knydq
-         7uasNhdqQqQBM1lVWC6+fsMp87zQWBF7u7VhomiP1I6WxH+3ASyIMHbLYckbDbjiCWzY
-         SE5w==
-X-Forwarded-Encrypted: i=1; AL+hErF0eojWt5pQCt60kn4GJFRYihAVqnOT4uQR2VEqZ4VJwO4lTgRZzoyhCGv7OdYI9utgB6upNKWdHQxf8HF8HeaR@lists.infradead.org
-X-Gm-Message-State: AB4q+uHr/P7NpvZ8AXQMZTpWTPLOCLlb6oFPSVsxRmCNZxe5+fUyfObE
-	036i27f+TM4/2V8RpnxOort4M/XzLWIkH5qG+DNgFRI4ugXqmcGi6ZuK
-X-Gm-Gg: AZFdTZcT7Kd2Z07NV+5Kq4s/osJNGxImJRizGv0x9HrskPhxqxmH+UT6RCEyVM6jNp9
-	ALfwLPNUxgk/ZPoAnKaHFBn8YF1PcIbsDcq7GsU2oDrtmxZSeCjmFTohwAdunnXbI8SHopn9sxF
-	nBI/JyblIS1TXXZ4GciBgWII3yEyT+3O2kt+0ACP5ryqhMv2dEpzHOg+Nn/Q73A83yc9dDtp/bW
-	OCzAduoPFVagteIZX3eroIgAPg0jySK+WSU/Vd+gbvqAG8K2KE7tGqcmVSmmR5ylg1ubZPw/5xU
-	Af3ykQgQuSJG5P5f4beX2i3DxHRID2DwNZ5Lg2ve6cg0kk8dg1oVZ6zIkLBvvR4q/igvxeOYHz7
-	HB3B/ZsMGbDcgU15NP4w54ikydLtG8bMAhuZ44mFDrHtqYoso9w8rV1WE2A31VTXniRA8gMK9+F
-	jkhf8KpmYRFWYS9W5TQDjVI0wuekh+jQ907s37zTH82oFge9DjJ3By618JFA+Vltsp7Bs/Q82bN
-	EbI+exgLRc36xVCdKRw3px+fLKI6cypnlaGnZmTerRTfSlTUFODRoAohpSeaxwCh87xqDBhTwqV
-	fCLNprJotolHqUuiei9oCwQkv56jLmLaeF9WdqKhPDxPjBPiUC3kqp4NJq+vSga5Et2qdT+zifh
-	/vg==
-X-Received: by 2002:a05:600c:3acf:b0:4bd:8956:753a with SMTP id 5b1f17b1804b1-4bdcf8b091emr200767375e9.24.1798195295167;
-        Fri, 25 Dec 2026 02:41:35 -0800 (PST)
+        bh=2L9y+0Z71+ifoADp+kP/dt5hToQAqRjRHky5Ov5gteg=;
+        b=su3SnBTL9fiUkRK1sHGOvarazytItvuWIcwdvVRgsWXlwD8qCiF/n2KaJCf8Lpxcyk
+         3Ih5tr5/+s4LEKrarwg43/Yyln8ds4Pq5uIaWhfs2/8Wa5U0C33Fu42EeBIRK3WopfwI
+         lclsUQGTKes+0kKsm3nIgD5xbEdzJbOsV3CgBe6zim7nMdm7gzqdwbMo64MbdlkMucug
+         a+Tqw6cFAcgFX05HS47/4K4oQe+Ez9f/MyeyrGnVdSSsXkRzvIiudDgkwERPBMaOG4zy
+         UDi612IcK4IFb2n4MwVCX6LDIDIR6CzzlOOGUjvvQsUIWqekI5cv08XWdGL5gdpA1KwI
+         cTMg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798195297; x=1798800097;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2L9y+0Z71+ifoADp+kP/dt5hToQAqRjRHky5Ov5gteg=;
+        b=2W6nbfjstbhTJGyDlBY9sVGd/xy8+7ZbRavwz+jWyFtr0GC1sZTG9o6IbVcH54ZlGS
+         5QqCR17mQYxukX0wLfBqZuQQz4rzTtwcfArZCTNTfE9T/oxAkCrRyI4fZ3/yQN2XjA56
+         X5nXI5p/VGbFUacl/GV0c+t385IaxdjpbBfcCKlm5K8Ea44KNJuIy/Y7apKC1eGKEkMX
+         6I/eWp2yg7T8O1Fd4ESANVR8olYiWg4dJQzKOHq+PGP0ezaZ0NIEDzrcqa7QQs///pe+
+         4JF31sEGdyvooe0OwpKAAQPc1qBlFBPnRA1RQJxK0MhZwJ7NUA1bdix6Ph87JviBwuhi
+         9ReQ==
+X-Forwarded-Encrypted: i=1; AL+hErEqUXChdRAqosuzfz4yo8hdepf5EHtE4V8nFXu+pMgoO4rr1uqGS1fL0QzYJyRGc7QGdXrezqYqjWqTmzKmmHcU@lists.infradead.org
+X-Gm-Message-State: AB4q+uEjkq9ghVn23dhdODHeIzNVqemRFLGct2Ewz62RVHsF+Y+5bGDn
+	UxuuQw8SN+VRS8BOmOXNXRPKcAoA3LXdFBSTr7li0tHgi77XFsOlcZZI
+X-Gm-Gg: AZFdTZfoHnLs1C8ze0uPuyp5efYql40WYXPNWEhDTx2T249KLTSBfh377BBNdEDebBB
+	yXbAnNgRqVKQ+tfP28pz5g2RPxGPP+f2c3c7tGiKQR4WhIj7PDfDkej3XU+o9xH8D7tpecYd70Q
+	ckTscafv1ozcU2gYIqai8HJz9cT3/Hk4NgZFmFI7e6RtZG0wwVwbpBwOn68Swuml1bUjhb34Uyy
+	O2Qhv5tyS4SwRcj7kfWCHYbv5ORexJzYZtLpUgmer/m3wwb8J1DPBPPeQ4u7Gz/rwXK9BYntSbk
+	zGuf/lhKdczfbcKgMjq376ALQ5j9HVchAsjIUVWsDwMUz9kJpzzxMiP/1TLiI3y30u4N83xQ2r5
+	4w+6rGrLMXqpIgTtOACppL9X2NW5J6uERLvRzgXtuzdSssbA2ZGACkWcpkHaFE8yNW8VIzMEahP
+	GmzSVlKvY2iQ8xZOOPZkt1QsgNiZBsZPhp2ZFv0vVosFeZ/2TPO0OiTwXAQbdtOAo6ATiehqEEt
+	gQWLrKgLNc5S+VXW5P2W0TgvKhgH8sCB0eMYzS1jfA+BSADKqtDEcQeNzE5DD/UMe021thSy/0+
+	cpGmHZRpvWZpzTaO3wpHA5EX6kc52EysqOYTbNY4eHvh4jFBIo23niMj
+X-Received: by 2002:a05:600c:3e87:b0:4bd:945e:e134 with SMTP id 5b1f17b1804b1-4bdcf8cfb56mr184125995e9.25.1798195297136;
+        Fri, 25 Dec 2026 02:41:37 -0800 (PST)
 Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm57155215e9.9.2026.12.25.02.41.34
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bf2bab3baesm57155215e9.9.2026.12.25.02.41.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 02:41:34 -0800 (PST)
+        Fri, 25 Dec 2026 02:41:36 -0800 (PST)
 From: Mehmet Fide <mehmet.fide@gmail.com>
 To: Andi Shyti <andi.shyti@kernel.org>,
 	Oleksij Rempel <o.rempel@pengutronix.de>
@@ -88,17 +87,18 @@ Cc: Pengutronix Kernel Team <kernel@pengutronix.de>,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
 	mehmet.fide@screeningeagle.com
-Subject: [PATCH v7 0/2] i2c: imx: fixes for a DMA write that is not acknowledged
-Date: Fri, 25 Dec 2026 11:41:31 +0100
-Message-ID: <20261225104133.1249134-1-mehmet.fide@gmail.com>
+Subject: [PATCH v7 2/2] i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
+Date: Fri, 25 Dec 2026 11:41:33 +0100
+Message-ID: <20261225104133.1249134-3-mehmet.fide@gmail.com>
 X-Mailer: git-send-email 2.56.0
+In-Reply-To: <20261225104133.1249134-1-mehmet.fide@gmail.com>
+References: <20261225104133.1249134-1-mehmet.fide@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_024137_674546_159B3E8F 
-X-CRM114-Status: UNSURE (   9.40  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261225_024138_849436_0904E022 
+X-CRM114-Status: GOOD (  15.05  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,62 +110,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Mehmet Fide <mehmet.fide@screeningeagle.com>
 
-Patch 2 makes a NACKed DMA write fail with -ENXIO at once instead of
--ETIMEDOUT after DMA_TIMEOUT. Patch 1 ends a transfer under the lock of
-the interrupt handler, so that a late handler cannot end the DMA wait of
-the next transfer.
+A DMA write whose byte is not acknowledged gets no DMA request, so it
+waits DMA_TIMEOUT (1 s) and fails with -ETIMEDOUT, where the interrupt
+driven write fails with -ENXIO.
 
-Tested on a Colibri VF50 with PREEMPT_RT and with lockdep.
+End the wait from the interrupt on a NACK while the DMA runs and check
+the acknowledge of the last DMA byte before the final byte is sent, so
+that the write returns -ENXIO at once.
 
-Changes in v7:
-- 1/2: start leaves the state idle and clears I2SR_IIF (Sashiko)
-- 2/2: keep the NACK in the state instead of i2csr (Sashiko)
+Fixes: ce1a78840ff7 ("i2c: imx: add DMA support for freescale i2c driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
+---
+ drivers/i2c/busses/i2c-imx.c | 20 +++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-Changes in v6:
-- 1/2: handler lock instead of synchronize_irq() (Sashiko)
-- 2/2: read i2csr under that lock (Sashiko), Reviewed-by dropped
-
-Changes in v5:
-- 1/2: new, synchronize_irq() in i2c_imx_stop() (Sashiko)
-- 2/2: was 4/4; 1/4 to 3/4 are in i2c/i2c-fixes
-
-Changes in v4:
-- 4/4: end the wait only while I2CR_DMAEN is set (Sashiko)
-- 2/4: no Cc stable (Frank)
-
-Changes in v3:
-- 2/3 split into 2/4 and 3/4 (Frank)
-
-Changes in v2:
-- 2/3: new, unmap the buffer of a terminated transfer (Sashiko)
-- 3/3: check the acknowledge of the last DMA byte (Sashiko)
-
-v6: https://lore.kernel.org/linux-i2c/20261224153537.321345-1-mehmet.fide@gmail.com/
-v5: https://lore.kernel.org/linux-i2c/20261215182952.2883404-1-mehmet.fide@gmail.com/
-v4: https://lore.kernel.org/linux-i2c/20261208181036.1795541-1-mehmet.fide@gmail.com/
-v3: https://lore.kernel.org/linux-i2c/20261207172344.3616028-1-mehmet.fide@gmail.com/
-v2: https://lore.kernel.org/linux-i2c/20261119134225.265242-1-mehmet.fide@gmail.com/
-v1: https://lore.kernel.org/linux-i2c/20261113073250.1037215-1-mehmet.fide@gmail.com/
-
-Mehmet Fide (2):
-  i2c: imx: end a transfer under the lock of the interrupt handler
-  i2c: imx: return -ENXIO at once when a DMA write is not acknowledged
-
- drivers/i2c/busses/i2c-imx.c | 75 +++++++++++++++++++++++++++---------
- 1 file changed, 57 insertions(+), 18 deletions(-)
-
-
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+diff --git a/drivers/i2c/busses/i2c-imx.c b/drivers/i2c/busses/i2c-imx.c
+index d0e2b5d2edbf..7c0359a8a087 100644
+--- a/drivers/i2c/busses/i2c-imx.c
++++ b/drivers/i2c/busses/i2c-imx.c
+@@ -479,8 +479,13 @@ static int i2c_imx_dma_wait(struct imx_i2c_struct *i2c_imx)
+ 	int result = 0;
+ 
+ 	if (!wait_for_completion_timeout(&dma->cmd_complete,
+-					 msecs_to_jiffies(DMA_TIMEOUT)))
++					 msecs_to_jiffies(DMA_TIMEOUT))) {
+ 		result = -ETIMEDOUT;
++	} else if (dma->dma_transfer_dir == DMA_MEM_TO_DEV) {
++		guard(spinlock_irqsave)(&i2c_imx->slave_lock);
++		if (i2c_imx->state == IMX_I2C_STATE_FAILED)
++			result = -ENXIO;
++	}
+ 
+ 	if (result)
+ 		dmaengine_terminate_sync(dma->chan_using);
+@@ -1135,7 +1140,8 @@ static inline void i2c_imx_isr_read_block_data_len(struct imx_i2c_struct *i2c_im
+ 	i2c_imx->msg->buf[i2c_imx->msg_buf_idx++] = len;
+ }
+ 
+-static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned int status)
++static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx,
++				      unsigned int status, unsigned int ctl)
+ {
+ 	/*
+ 	 * This state machine handles I2C reception and transmission in non-DMA
+@@ -1149,6 +1155,11 @@ static irqreturn_t i2c_imx_master_isr(struct imx_i2c_struct *i2c_imx, unsigned i
+ 
+ 	case IMX_I2C_STATE_DMA:
+ 		i2c_imx->i2csr = status;
++		if ((status & I2SR_RXAK) && (ctl & I2CR_DMAEN) &&
++		    i2c_imx->dma->dma_transfer_dir == DMA_MEM_TO_DEV) {
++			i2c_imx->state = IMX_I2C_STATE_FAILED;
++			complete(&i2c_imx->dma->cmd_complete);
++		}
+ 		wake_up(&i2c_imx->queue);
+ 		break;
+ 
+@@ -1215,7 +1226,7 @@ static irqreturn_t i2c_imx_isr(int irq, void *dev_id)
+ 		i2c_imx_slave_finish_op(i2c_imx);
+ 	}
+ 
+-	return i2c_imx_master_isr(i2c_imx, status);
++	return i2c_imx_master_isr(i2c_imx, status, ctl);
+ }
+ 
+ static u8 i2c_imx_addr_byte(struct i2c_msg *msg)
+@@ -1273,6 +1284,9 @@ static int i2c_imx_dma_write(struct imx_i2c_struct *i2c_imx,
+ 		schedule();
+ 	}
+ 
++	if (temp & I2SR_RXAK)
++		return -ENXIO;
++
+ 	temp = imx_i2c_read_reg(i2c_imx, IMX_I2C_I2CR);
+ 	temp &= ~I2CR_DMAEN;
+ 	imx_i2c_write_reg(temp, i2c_imx, IMX_I2C_I2CR);
 -- 
 2.56.0
 
