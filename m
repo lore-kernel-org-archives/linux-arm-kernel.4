@@ -2,79 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FEBA606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 12:52:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08F89606A321
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 12:52:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kP5ixNdJ;
-	dkim=pass (2048-bit key, unprotected) header.d=email.cz header.i=@email.cz header.a=rsa-sha256 header.s=szn1 header.b=kF6J3JRH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PR4IWPDP;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tuABxyw8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=oG8gN3/KlEnU/Z0uMXOyeDCivg4cJib3SzKGLTP3flc=; b=kP5ixNdJzv1LTx7j9GcYe78frg
-	XZKxUTXXAg8LO4OyJGRvneIseU9fDEI/pc70WRJ4v+q9l8HFxda1gqbnpG/Q72f8z9wqO1uYg5uJK
-	LlIEHerLqhJ3UfM0yVz6/wQ78meS0YwzVhbqkNIZNxKIoHG9JmoqH9e4WiNFc501fXhOy4BEyl3sP
-	ZxtMW0Pvxqa5yc8Xh2MEip9bWIMuRaqVxGV+YEPGJVxsAc1+hgVq2TOUKPtSZUQu6PjMXsRK3EIeR
-	GoBW/wWgjfKGGubpmABPAXtyK8I2G4xx0K+YxdTwYIkLJOnbDyEEPTVCYlIZBpShVixXEpiBTKSpi
-	WBdBP5DQ==;
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Lab3nOm1ZVGko38IPXyz/6nUbXtZXPZ8W+Rc34M1lI0=; b=PR4IWPDPqqh7QX
+	ayA/SHM2hECkM0vWDWoYn/X/EiOaCJ7OwR04R3JJwIsfJf+upBR21IHdtAlRxRywLEKrjSIRf4+rp
+	H00RFEghBDhPjZni4sjpUtAGjNxQtY15dx+gPEUrfvMBgBwsZ445ZzJQUGwvXJGEM2yHyPq+v8Ce2
+	WtoWrmjbTBUnKdHqlah/8csZ1/GE0LmnXSmPpK7MaveuRT83q2eaIcOfOZoINorKMyUIGTzjI1SeF
+	wSrRT5H/1xmVQPowt2nkeIa0eULWMo5EtcT73mvHioyMZgXrLcP/GGLlzi2HgWKQMd6mf67ouwUT2
+	5UeWoUlEH3f3AtDHc1Iw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh4m2-0000000GNwT-3YwB;
-	Fri, 25 Dec 2026 12:51:54 +0000
-Received: from mxd-3-713.seznam.cz ([2a02:598:96:8a00::1200:713])
+	id 1xh4mH-0000000GNzS-40Lx;
+	Fri, 25 Dec 2026 12:52:09 +0000
+Received: from mail-dl1-x122a.google.com ([2607:f8b0:4864:20::122a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh4lz-0000000GNvU-2yo4
+	id 1xh4mD-0000000GNy4-1Ogq
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 12:51:54 +0000
-Received: from email.seznam.cz
-	by smtpc-mxd-6d8fb8bb44-lmf29
-	(smtpc-mxd-6d8fb8bb44-lmf29 [2a02:598:96:8a00::1200:713])
-	id 1215db4dece169e7129b5555;
-	Fri, 25 Dec 2026 13:51:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.cz; s=szn1;
-	t=1798203079; bh=oG8gN3/KlEnU/Z0uMXOyeDCivg4cJib3SzKGLTP3flc=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	b=kF6J3JRHfEAq6a8pDHAQtDtYYRrtJZ2I6R9lNRBEOSEEZT+3o9rxM5uPVYi13ZqCS
-	 0EVZBoEhJe6xr88kU7Faa8VUr/FHE7KHKiXoHk8ilUUIVSG8IJgqMAVFsOV/4iwpkE
-	 VUQlJAZhODgW0FoZS3EuG6PWZI4qPuCY8vZNBjwJvMso1E/DJ5pgUUyrkCevP+DPbJ
-	 /Y9O8w++GUCEOJTboyB29NZsEfUO1QIGVYRz8p2a7KB4+zcYmxEUIYEcviFqEjiFJb
-	 z3mqBiLkrISzy3Tg7TN8GHsbKXFjKBMwQDWcel29wx4W0v0wjOXLB+wGOmKS9utkIj
-	 DrZc+QuCe907Q==
-Received: from localhost.localdomain (184-143.ktuo.cz [82.144.143.184])
-	by smtpd-relay-5dfd47847-bx6cb (szn-email-smtpd/2.1.9) with ESMTPSA
-	id 2afa0755-0192-49cb-a910-1db4c8444eac;
-	Fri, 25 Dec 2026 13:51:19 +0100
-From: Tomas Paukrt <tomaspaukrt@email.cz>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>
-Cc: Tomas Paukrt <tomaspaukrt@email.cz>,
-	Eric Biggers <ebiggers@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Radu Solea <radu.solea@nxp.com>,
-	Franck LENORMAND <franck.lenormand@nxp.com>,
-	Leonard Crestez <cdleonard@gmail.com>,
-	Marek Vasut <marex@denx.de>,
-	linux-crypto@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/6] crypto: mxs-dcp - Fixes and faster request processing
-Date: Fri, 25 Dec 2026 13:48:31 +0100
-Message-ID: <20261225124926.3025114-1-tomaspaukrt@email.cz>
-X-Mailer: git-send-email 2.43.0
+	Fri, 25 Dec 2026 12:52:06 +0000
+Received: by mail-dl1-x122a.google.com with SMTP id a92af1059eb24-1d46385cc95so158902c88.0
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 04:52:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798203124; x=1798807924; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lab3nOm1ZVGko38IPXyz/6nUbXtZXPZ8W+Rc34M1lI0=;
+        b=tuABxyw8vDgY+xAW8JcMJGfVe/eedxNpmIFF1i25NuzRRDRHyf9xsD2KuPHnmXq8+p
+         /vnmbIdI7dSSw8WIJ93WqkT5zFfCalspwo5mE0btzSCXg+PYEbpTQPqT7oG2MAEZ2JVo
+         vIarggF9Vrp6V/R1CxQGYdvt2SIXt5aXzdYi2tG9NC9grL5QzC+jebMOHTWV0Cud3tWv
+         gEA+odA43eOg47TziunH7UcJljl/QcMRHfgkWDCuPVQn7dVOLxtNwgB9TZxM/z6c7XzO
+         i7TnsaH17gcYWtXEYjdrCR8lIrCB/YxAeQeeUA6T32iW954KmMlwQwVjNlg7L4aaNMMH
+         r30w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798203124; x=1798807924;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lab3nOm1ZVGko38IPXyz/6nUbXtZXPZ8W+Rc34M1lI0=;
+        b=KQjZ0n1c7SQ4GPIl1JeNmvDdd4LxNOxFCKomSGT+/n15ocuQiY0nAhvS0IzdyWLBlT
+         kSuBSObmGIxTZywu+bEYwajLuQ99La1bLuPHGE371QPPqZ6XhV1HFtixvGzW+K6AoxQA
+         FThXxlpa9s7OIkUjRRPHi5dJnci4oMw2VfDmexF++T4dI1lR1HtSlVISv/ece6JUxP3f
+         9mdv8Y6uidlqwKGlpTq731879wyWamNhnNMgpVw09p9z3aysmiWHVezJIeQZ62Rxsohj
+         8KI67YWKcw9X18qZCyG+d7exKXDC0ErGNSEgQf830kCC2Z6AntklIuXv58Wmsc8+uJND
+         kW1g==
+X-Forwarded-Encrypted: i=1; AL+hErFLbM4K0YgW8VKiVNHBGO50dpADgpB84mvIjZAx2Bm00yTXRnBzOcdUsXbGHb0/fnO3s/iFWLhOom6pFo9X+AsK@lists.infradead.org
+X-Gm-Message-State: AB4q+uH7/yOYuE+AaNtDDThue1Uhi+QsSZ7xGf6YHmgOb71ubqcnvd1w
+	/faZLORFAX1thfj9bUQtwvSrwOGVEJxCpqQx1HsLnJWhzUxUB3i0ONvY
+X-Gm-Gg: AZFdTZcfDj0DEgpr4l8w/8E1ZZ7CkePu1G9Tbfu9VA4ozUPQbmCL3o1jeS/NWXA1Gga
+	iwMXHq/X55GNH8rCqKDwdr4XuXVWGyp9MKUEhaNQOWJimPXyogrd68Q1SjQX6V7CC8fRLSFDaQG
+	H7BonMzB6TyXFMuyyZU6V/dZ1P/D1tmd+oi5mK6kCyXCie+EkvXVXFRe2Jej4rG0rmKN2OSR94L
+	eK3Sb51Lcl9n2Rkly6C+qLNi0ZfUkiECRrLI5DGuq1BNeZhrFYG6N9llSePrbGBOYg4N44GJXuT
+	4XapQ70RQSlFfJQ2Nu/mwiD9ZoWoU/SvYed/xLrtewuu4Dn4CeZxYRolw+HgYi/Nlw1yvTcQ6N7
+	1RZAGNnraJIbK7+PVKZErA0mOf3WtOtxbItSxEd0h1Y7nMf55JrQ57a8wU6yh5EcB28kR/ksNts
+	tNUYYmZIuXdBNvk09e36ASOLck/NAVrrTswCLUj7a0/dNI6w7178/8WeRHbNyheaKBmbDP176Yl
+	e8tigLDrVkFqORPFEp2JN98rcJYQKi0g+lhR/3swsvhI3YfumgtaNyDxMGeiUVovDXAjP0yzdDG
+	1F1wUo+cpkHKO1JEw1M6kXjs7F2vcG2RCGKJcHHkdYijbfOXkgpIMDfeLI+LreRPaU7hxalcCLl
+	9nNxd59tIYJhmT97q5gt8XRcR+YAIhmb1dYBOMtZmQpHyjS/BwEwKd+qiCNBlU+Zw8joCPavc7M
+	g=
+X-Received: by 2002:a05:701b:451a:20b0:1bb:163b:d71a with SMTP id a92af1059eb24-1c9b76f9574mr9632114c88.6.1798203124293;
+        Fri, 25 Dec 2026 04:52:04 -0800 (PST)
+Received: from localhost.localdomain ([177.37.182.76])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c1601896besm56683185c88.12.2026.12.25.04.51.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 25 Dec 2026 04:52:02 -0800 (PST)
+From: =?UTF-8?q?Paulo=20Jos=C3=A9=20Rolim=20Braga=20Filho?= <paulojjj@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>
+Cc: Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Norman Herms <dockseed@proton.me>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Alastair D'Silva <alastair@d-silva.org>,
+	linux-gpio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Date: Fri, 25 Dec 2026 09:51:56 -0300
+Message-ID: <20261225125156.9655-1-paulojjj@gmail.com>
+X-Mailer: git-send-email 2.54.1
+In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com> <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_045151_894789_688F5917 
-X-CRM114-Status: GOOD (  39.85  )
+X-CRM114-CacheID: sfid-20261225_045205_377875_44E7E55C 
+X-CRM114-Status: UNSURE (   7.17  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -86,186 +113,36 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Hi Chen-Yu,
 
-this series fixes several bugs of the i.MX DCP driver and removes most
-of the overhead that the driver adds to each request.
+On Fri, 25 Dec 2026 01:29:57 +0800, Chen-Yu Tsai wrote:
+> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+> your A7S / A7A / A7Z / Orange Pi 4 Pro boards?
 
-Patches 1 to 3 are fixes:
+My Cubie A7A (V1.10) is Rev A as well, and matches yours:
 
- - Patch 1 removes the hashes, as they return wrong digests for
-   concurrent requests.
- - Patch 2 fixes a wrong CBC output IV of requests whose length is a
-   multiple of the bounce buffer size and whose data ends at the end of
-   a scatterlist entry that is not the last one.
- - Patch 3 does not allow unbinding the device through sysfs, as the
-   transforms that exist at that time keep using the freed device.
+  VER_REG           0x03000024  0x19038100
+  GPIO_POW_MOD_SEL  0x02000040  0x05555555
+  GPIO_POW_VAL      0x02000048  0x01045440
+  SGPIO_POW_MOD_SEL 0x07025340  0x00055555
+  SGPIO_POW_VAL     0x07025348  0x00000005
 
-Patches 4 and 5 speed up the AES path. The buffers are no longer mapped
-and unmapped for each transfer, and the requests are started from the
-context of the caller and completed from a BH work item instead of the
-kernel thread.
+This was read on v7.4 without your patch, hence the 0b01 fields.
 
-Patch 6 adds the hashes again with a new implementation, which keeps the
-state of a hash in the request, using the context switching of the
-hardware. The hashes of concurrent requests are correct with it, there
-is no mutex, and export() and import() carry the state of the hash, so
-the hmac template can be used on top of the driver. Patches 1 to 5 do
-not depend on it, so it can be left out if the hashes are not wanted.
+My SPI-NOR results agree with your Rev A table for PC: failures at 0b01,
+no failures at 0b10. So please take my Tested-by as covering Rev A only.
 
-Results on i.MX6ULL (single Cortex-A7), software, current driver and the
-series:
+I am happy to test a revision-aware version on this board.
 
-                                      software  current   series
-  cbc(aes), 1424 B requests [MB/s]        17.7     23.0     39.4
-  sha256, 1424 B requests [MB/s]          25.8     34.6     61.7
-  IPsec ESP, board sends [Mbit/s]         25.5     24.4     29.2
-  IPsec ESP, board receives [Mbit/s]      46.6     24.9     53.0
-
-The first two lines are measured by a kernel module with 8 requests in
-flight. The IPsec lines are iperf3 with one TCP stream over 100 Mbit/s
-Ethernet, transport mode, AES-128-CBC with HMAC-SHA256. The HMAC is
-calculated by hmac-sha256-lib, which is the default. With
-hmac(sha256-dcp), which needs patch 6 and has to be instantiated by this
-name first, the board sends 32.7 Mbit/s and receives 69.9 Mbit/s.
-
-The series was tested on an i.MX6ULL board with v7.4-rc1:
-
- - the crypto self-tests including the full tests,
- - a test module comparing random requests with the software
-   implementation, after each patch,
- - concurrent digests on one transform from threads and softirq context,
- - IPsec traffic, also for one hour together with the test module,
- - injected errors and timeouts, also with a transfer that is still
-   running after the timeout,
- - injected failures of the reset,
- - stopping the device under load the way remove() does it,
- - requests after a resume from hibernation,
- - lockdep, DMA-API debugging and KFENCE.
-
-Changes in v3, from the review by Eric Biggers:
-
- - Patch 1 is new. It removes the current hashes and is meant for
-   stable. Patch 6 adds the new implementation, as in v2. It also
-   contains the check for the software fallback (patch 2 of v2).
-
-Changes in v3, from the review by Sashiko:
-
- - Patch 5: After a failed reset, no result is trusted until a reset
-   succeeds. A transfer that finished after the failed reset could
-   complete a new request with wrong data.
- - Patch 6: The copies of the hash state and of the digest on the stack
-   are cleared.
-
-Other changes in v3:
-
- - Patch 5: It contains the reset after a timeout (patch 7 of v2). The
-   message of that patch was wrong. After an error, a channel works
-   again as soon as its error status is cleared, which the current
-   driver does before each transfer. So an error no longer resets the
-   block, and it fails only the requests of its channel.
- - Patch 5: The block is not reset while a transfer is still in
-   progress, as this can hang the system. The reset is tried again
-   later.
- - Patch 5: Requests are refused after a failed probe instead of using
-   a NULL pointer.
- - Patch 6: The hashes are not registered on i.MX23, where the layout of
-   the context is different, and the context switching stays disabled
-   there.
- - Patch 6: A hash that cannot be registered no longer makes the probe
-   fail.
- - Patch 6: The digests are correct also after a resume from
-   hibernation.
- - Patch 6: The hashes are registered without copies and without
-   CRYPTO_ALG_DUP_FIRST, as the device can no longer be unbound.
- - Patches 2 and 3: Added the stable tag.
-
-Changes in v2, with the patch numbers of v2:
-
- - Patch 2: The hashes are registered also when their software
-   implementation is built as a module, as the core loads it when it
-   allocates the fallback. Because of this change, I dropped the
-   Reviewed-by tag of Frank Li.
- - Patch 3 is new.
-
-Changes in v2, from the review by Frank Li:
-
- - Patch 1: Added the Reviewed-by tag.
- - Patch 4: Added measurements to the commit message.
- - Patch 5: DCP_TIMEOUT is now DCP_TIMEOUT_MS, the value in
-   milliseconds.
-
-Changes in v2, from the review by Sashiko:
-
- - Patch 5: The status of the interrupts is read, cleared and passed to
-   the work item under a lock, as both interrupt lines share it. The
-   interrupts are requested after the reset of the block. When the
-   device goes away, new requests are refused, the interrupts, the
-   timers and the work item are stopped before the block is reset, the
-   transfer in progress is allowed to finish and the requests that are
-   left are failed. The first transfer of a request is started before
-   the second one is prepared.
- - Patch 6: The hash algorithms are registered with
-   CRYPTO_ALG_DUP_FIRST, so the core does not use the copies in the
-   memory of the device. Messages of 512 MB or more are passed to the
-   software fallback instead of being rejected with -EOVERFLOW, and so
-   are empty messages. The commit message no longer claims that
-   requests with virtual addresses work: updates of such requests give
-   wrong digests because of a bug of the core, for which I sent a
-   separate patch [1].
- - Patch 7: All channels are checked before any transfer is started,
-   so nothing is started right before the reset, and the first error is
-   reported. The channels are disabled while the driver waits for the
-   transfer in progress. The block is reset under the lock of the
-   interrupt status, so no interrupt of an aborted transfer is taken for
-   an interrupt of a new one.
-
-Not changed, with the current patch numbers:
-
- - Patch 4: On ARMv5 (i.MX23, i.MX28) coherent memory is neither cached
-   nor buffered, so I tried input buffers allocated with
-   dma_alloc_noncoherent() and synchronized for the length of each
-   transfer. On i.MX6ULL this takes 8 to 19 % more CPU time per 1424 B
-   request and 30 to 45 % more per 4096 B request, so the series keeps
-   the coherent input buffers. I have no i.MX23 or i.MX28 board to
-   measure it there. With the coherent memory mapped on i.MX6ULL the way
-   ARMv5 maps it, the patch is still faster than the code before it, and
-   the non-coherent input buffers are still slower.
- - Patch 5: The lock is still held while the data is copied to and from
-   the bounce buffers. All SoCs with the DCP have a single core, and
-   copying outside of the lock would need the kernel thread back.
- - Patch 5: The driver still waits up to 1 ms for the transfer in
-   progress with the lock held. This only happens after a timeout, and a
-   reset during a transfer can hang the system.
-
-v2: https://lore.kernel.org/linux-crypto/20261220190011.313877-1-tomaspaukrt@email.cz/
-v1: https://lore.kernel.org/linux-crypto/20261213231310.397182-1-tomaspaukrt@email.cz/
-
-[1] https://lore.kernel.org/linux-crypto/20261214055008.542404-1-tomaspaukrt@email.cz/
-
-Tomas Paukrt (6):
-  crypto: mxs-dcp - Remove the broken hashes
-  crypto: mxs-dcp - Do not submit an empty bounce buffer
-  crypto: mxs-dcp - Do not allow unbinding the device
-  crypto: mxs-dcp - Do not map the bounce buffers for each transfer
-  crypto: mxs-dcp - Process the requests without a kernel thread
-  crypto: mxs-dcp - Add a new implementation of the hashes
-
- drivers/crypto/Kconfig   |    4 +
- drivers/crypto/mxs-dcp.c | 1497 +++++++++++++++++++++++---------------
- 2 files changed, 899 insertions(+), 602 deletions(-)
-
-
-base-commit: b4ad2021a7c1b66188b13649a5b6c10c13dd6f56
--- 
-2.43.0
-
+Thanks,
+Paulo
 
