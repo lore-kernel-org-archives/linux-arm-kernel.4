@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5FF7606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:21:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D325606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 08:21:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t9yd+0NK;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=T/4UjreX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KcxxayY+;
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=RhBCD4gN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Cc:To:
@@ -14,52 +14,52 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Subject:Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JSC/t8Rhv337af2am7aDRy+Y0mEC2P69Rvz2KcphUPY=; b=t9yd+0NKu2Y1Buu/FhDaW/QFe+
-	2I6jc+QwPy0hwCTexAm9cGh8UJ8z+o8vrLHXzVZRvfYMCunT0uQ6mkoFCL7oYfK+iTotqCR0GomYj
-	6CiCdKrGGFeyTEFaczNnsbceqB05BHe87oB8XSCnKSr9kuxUFSUKcRy2a/xZMhb7PVpp7RBAVwsU1
-	MlWl6LhqCRj6bZbFjdOXcy7vsuPClglrjLO+Lw1cBtRwnE6ROtAF4DAQuGhorGPdGFgisG42RPXQs
-	H8zwilkdeb64zeVKtJDzfnLo5B8+s6/yZzBv6pHEGP6KTZmEqDrue599eYf67SPsFqNtm28ZYe86V
-	WXmOQ/PA==;
+	bh=AXwnK0WOyrLlwnR38oJiP5xTc5k8DTvUqrYXFNDIfv8=; b=KcxxayY+ohBMa1Ey2OvqKy0SwY
+	Lbms54vfotRUOa4iS3nIcDLrrRSastwzTfa99+rdXuL3ATt0aEKZYvr+HbVE8LccqdUl5pb47tyV0
+	+usjZtlzKh5HmbzOJQ5r7mYrzw9AmdtrWQ9DA2Tg5VEkioAihSKX8BPRRYKFc8Y2juhWbmfgsEz44
+	/LwsOb+kL8lH5PJ9Sg4fuOM/20KCLPlY5lozdWl7s9sYhzqEVlXWzyiIl9D47QWDE2P5KXRvHTgxs
+	rC8o2Kfy2hdBfrtNQM+uVwXvqlLxggrIIykl2xOpcBLLAKoIChBIloYFn7q6TUtSy9IK3uqDIQlNM
+	XE06D2bQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0Xs-0000000G7OD-1s2Q;
-	Fri, 25 Dec 2026 08:21:00 +0000
-Received: from mail-westeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c201::3] helo=AS8PR04CU009.outbound.protection.outlook.com)
+	id 1xh0YA-0000000G7ZE-10xz;
+	Fri, 25 Dec 2026 08:21:18 +0000
+Received: from mail-francesouthazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c207::3] helo=MRWPR03CU001.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0Xl-0000000G7Kv-2Stm
+	id 1xh0Y3-0000000G7US-0zI3
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 08:20:54 +0000
+	Fri, 25 Dec 2026 08:21:12 +0000
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TlsH+VzWp/CpQ7rcdTC/5lyCGaXEdCVm559yiJRIE+FtbdSIz0y+vz45HzAkOdaeJpLY64stem+Zr9Q3lxdUr2etIEZX04BK52L83JpzXncMwBRXgTg464cwmkgK9EX2XN5aJ0p4vUjkOG7JaUiNcxmZl4yO77MlQWhI/4mO3y8ASw+qEkCxBsCd3cMq7CzWugXapkhbOKNreFsymgEO/8C7ATKruCCBzoklKoW8275vayZhhX4ChXN/x0Ph7L1QNynVDCvSiU0D+Srujv1dFRruoaewNq0TKAU8ov+LUyMHZiDi61Pg3YjMUqV5yOtbcASaqNc6Im5DqaHARGQQ3A==
+ b=rffYg4rWJnjOerifLgOcMxHu88srGxSJ/Ok0hgn6a3vyXM35QiXDcKUy6mhJH7vQ/dqe1p5wFyuDWhBNszZt1I0RDtAKvbdNURaNR+Lz7J9xjwFoOgHmPEDGH3Wyd654vTQMbn89kVwmCuMamQEZSA5FMAace20ufRJdPqAggCujRYEUmkT5RdoDvAjmlHooqOrlzrf5xe3gReeiwiAJR0tf8SpOR8p3PtYLJCE+EWCDw2Bbp0309B9VUy5bTUKkEJfwu7VFatT9onSyw0UH+RI82eixlfF6YPjyLV2ZDfu6XOcxxdx72dUl/2lDrF/PkHKHs0tiGptT/8FjL+yVCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JSC/t8Rhv337af2am7aDRy+Y0mEC2P69Rvz2KcphUPY=;
- b=OQbgVmyVjPYch4/MrOSc9AC3QDjhfOGRQCpSvOYXYN8vj3fAxaudgeJHBCk3qdFKW/MZBN/I8uPKO5IGmfx1klD/OZkhm2O3dpQs5WV6fmjTuKm5sskbqyjz8se/TIEjbawE7Q+7SaOfDltNzmTfTKNfks3lcqzCbhmfU93tenB5kfvuNfM5+zdpS7QiBa4qxOH3p7CG4+j5scPaItj3qofBMkW/bD1I4gK8+GGF+oSEQ82mxVxko7Ak3tIipZq4l5+xohqMbCvrFtqUSSBWQXiJFRoaDGji5b+1pEicpPzyGCV1D5S+7O84/exwplChTgjl4TzJhcOEHF2PvH1FOg==
+ bh=AXwnK0WOyrLlwnR38oJiP5xTc5k8DTvUqrYXFNDIfv8=;
+ b=zVLj/WJzYXnVgDxPP8EQ8+k5gBmREdFMlBDaft+1j7q9spServ0p4ZXiB80vHlf4HwUTamhTAe5xF7Q0xxzJo08yt4avQUPjn1K8JCF1TopuWTJv4K6VN3mYii3e+8iLeF9VOBOB3pQGXU4MS7VHF3Yyof5CjiKGGpf3CfyeSg7vBcJTQt0O5gRJzsC7BOXAXQwzTk9Kt4RXhGaIBwU9ulXhMDLKGVrtLqYjECoQK5liX9ZaH/K1KqdEnBf9228zkNKZWanLZsoR2HizU/n6gM+qm0JuVwa1rLotKM9XRgVvs+riOZFiEnDH+qs9L1tUu6CNdjYay/D9xQFdr4GxBA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JSC/t8Rhv337af2am7aDRy+Y0mEC2P69Rvz2KcphUPY=;
- b=T/4UjreXAAN2RAqU57ig8F9dgTAD332ISvxpXgmTTRDsaULcKuzUMwdIcHnf+z7Adw13Hf7at1+sm9n9LDyO5NsJ3BUIUVDTV8nSbiuc+kF/NqekuYDNs+4OVjaWy/oxlRRpkCtEx5S87cGSfOpOG6n6qxBskZAuyA1p76OyGGbCM6RHSMT1B0J5gJdYM1LHxA3TkNzWchrXyTLrZcP3SYJzdlvNj5P1jQQeChjkZfReUWp2JXuJC2YesBPKdQJxW2OtTGRyrcQ9mYGFNI2Ah4SDlca/VNIDZIW+CzhejKkHdIy3CEtsy6EyPlAqMhS0a9co0QIkSsZ/LvaykQiMAQ==
+ bh=AXwnK0WOyrLlwnR38oJiP5xTc5k8DTvUqrYXFNDIfv8=;
+ b=RhBCD4gNBU2uHYbW+8Igsgff2KGFqjrlOvg3TdajSp44GbGdO05HDTjTxFp9Xl+zBys+9gPtdZ/FeTwXYqwXN9fJg46ekqlEbmjz3Xl3FXn3F+OuKeHo+nCKvvXVNuBW04JrMXVpPMC9dmVUgipIsf5aPP2DdvCiqdLOniqSIYbizMyATHG8Ft80xA9d8vQeL+TLvlj1S40wNRcGt/Hwxc1V2JS4iaIF/cIWIW/vzV3qgeKtJI3bvFve3dWO/eaEPPjt/oDtCNpkwBodKNmYZ63o47H83lPiVKImrqGqi/A4uVAd/dNGfKLFHQN/jfTRuQ3WCHFCX7YQpG9SAgHmyw==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
- (2603:10a6:150:112::20) by DU4PR04MB11792.eurprd04.prod.outlook.com with HTTP
- via P2P; Fri, 25 Dec 2026 08:20:50 +0000
+ (2603:10a6:150:112::20) by DU2PR04MB8710.eurprd04.prod.outlook.com with HTTP
+ via P2P; Fri, 25 Dec 2026 08:21:05 +0000
 Received: from GVXPR04MB10021.eurprd04.prod.outlook.com
  ([fe80::d247:853:3e16:1994]) by GVXPR04MB10021.eurprd04.prod.outlook.com
  ([fe80::d247:853:3e16:1994%3]) with mapi id 15.21.0731.011; Fri, 25 Dec 2026
- 08:20:50 +0000
+ 08:21:05 +0000
 From: Chancel Liu <chancel.liu@oss.nxp.com>
-Date: Fri, 25 Dec 2026 17:20:00 +0900
-Subject: [PATCH 5/8] ASoC: fsl-asoc-card: Defer machine probe for jack GPIO
- providers
+Date: Fri, 25 Dec 2026 17:20:02 +0900
+Subject: [PATCH 7/8] ASoC: imx-rpmsg: Acquire the headphone GPIO before
+ card registration
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261225-for-next-v1-5-2fb051092f4e@nxp.com>
+Message-Id: <20261225-for-next-v1-7-2fb051092f4e@nxp.com>
 References: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
 In-Reply-To: <20261225-for-next-v1-0-2fb051092f4e@nxp.com>
 To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
@@ -73,76 +73,76 @@ Cc: linux-sound@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
  imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
  Chancel Liu <chancel.liu@nxp.com>
 X-Mailer: b4 0.14.3
-X-ClientProxiedBy: SE2P216CA0166.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:2cb::6) To GVXPR04MB10021.eurprd04.prod.outlook.com
+X-ClientProxiedBy: SL2P216CA0088.KORP216.PROD.OUTLOOK.COM
+ (2603:1096:101:2::21) To GVXPR04MB10021.eurprd04.prod.outlook.com
  (2603:10a6:150:112::20)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: GVXPR04MB10021:EE_|DU4PR04MB11792:EE_
+X-MS-TrafficTypeDiagnostic: GVXPR04MB10021:EE_|DU2PR04MB8710:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 89f924dd-ae4a-4fe5-b582-09050b74e727
-request-id: 4c99edce-4fea-4699-4eac-08df625ffc01
-X-MS-Office365-Filtering-Correlation-Id: 4c99edce-4fea-4699-4eac-08df625ffc01
+client-request-id: 3b9be6bb-ceed-4752-a027-2024b53ff5fa
+request-id: c78c8c9c-a348-4f47-0d3c-08df626004e9
+X-MS-Office365-Filtering-Correlation-Id: c78c8c9c-a348-4f47-0d3c-08df626004e9
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|261223233116899003|1800799024|23010399003|366016|376014|7416014|19092799006|18002099003|921020|22082099003|261102123227099003|10067099003|260925022911599003|260925021311599003|260925021911599003|261021123027099003|261022105027099003|261026140227099003|261028144727099003|261026121527099003|261021121427099003|261009223027099003|6133799003|56012099006|11063799006|5023799004;
-X-Microsoft-Antispam-Message-Info: GQNgWJsDmgWKX+K3LZ74Q/STjRzo8G9+vdh+9fuGbwBR98XE6V4hpUvO08+u8AyEESdwnmSA0pNIAeY9/Dbk+v8O/9KG6Ivo4KH0QsGlalEdoIeasfQuBeilBG2sWanWceZ7wK6NUN9AhxS7rqlWsSP2Ey15N7EnFJyEXeQb6fbcdGXtAvlmR2XulBObP8u7SizzltyC+v9a0F+IQlEhEeW4lpu9rA6jzlS0PdUnkjC95g3ZeoGmWSjETAv2VePUUGgqGAmOHaiP8RHo9R79gQyI2TxureZe1R/6ONrctd3NGS5ar28/bJ4k07GSywd7KoLWuD6bzRchcS5dE+AMcI05NzRtWzKxgM+xEQ28sPVDO7AQhFlVBJR67H5l5ElrZiwKxn+Z8mAU3Rnmidub163L+F9VOEogwl1u6w0LBvqb4o7eudf+E/S/hvOv8EpWYACOFBCWAV8Qfbur/C2qAzz5QY4WfgWmI0SOcFWJBKQtDBWIf3YBT28Ot6yTYeZ6shByj/V+oHhC7ZLhCYz0vBxddQ+k10vPFp7bzBXanvnVBdGlGkgl2Um1QECVUA3gnVEcabx60DhAml4df4YhlfI2YkxB1dm88fK1O6yuBn/hq6GxPqYRbOlmGOvrNtuojbMcXl8PWR8HOseSTla3yHD/k93YR13GqS6+rqqi0I8aI8Rhny5XJ9+virz3LtfPqCRrnCa10pf+DgDjxG1yAg==
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(261223233116899003)(1800799024)(23010399003)(366016)(376014)(7416014)(19092799006)(18002099003)(921020)(22082099003)(261102123227099003)(10067099003)(260925022911599003)(260925021311599003)(260925021911599003)(261021123027099003)(261022105027099003)(261026140227099003)(261028144727099003)(261026121527099003)(261021121427099003)(261009223027099003)(6133799003)(56012099006)(11063799006)(5023799004);DIR:OUT;SFP:1101;
+X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|376014|7416014|261223233116899003|23010399003|366016|1800799024|11063799006|56012099006|921020|18002099003|22082099003|261021123027099003|261021121427099003|261028144727099003|261102123227099003|261009223027099003|261026140227099003|261026121527099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: vCa5EDGEN76LQEknT2qEkebD7pIUDK6he8fse4I7t7V86PlnaNs/hP53gzqrRMxhxQTdGsMzcPsmBDxIv6BVAbs0XrM1j8ZQ4UrlX6iFksN0lO3a89yBb9t1uDKJebP321yAPTgOhyZuCgM8wiFVKcVG9eNdcmRSHyNf4v6Q+d6QxM4L1GYAwgiTQnFW1QTfc4OfBgi40Z52anEd1KwvZxGs1qNRBjejsN8/MS8K4rn5X8d+pc+dEx8lHOxgULN5pBxXaek5z7a36XG+UrX6VC2IStkcFVK3hNmM44rwEhrF/IBurjWg9CsadvOlUco10BMZ6P1hzuML20nsjzsSOGQlKZTztp/6PaQPLLBymqV5L5rKhd4Zhi+3zThDZ1jEqTbv9GjtYJiZ68zkKnt+0QWDxVJoRB23tkG3ko2S/C/a4DT1Zkc/JlkB5hGHvMt0apFdCqs0V1VSFYLs47LF0KNW4jCInrv4nm6TrUsyBN+AE5u0Egkwd/767CpVi0o+uWRv1Jy1o3arp1Z11P2H0TKLBYtfeuLD4ohfUtCiieUWtPbnfEYf5D+y1ABnF+Vr74+zKNyxbNUkrtNOf0j7doLMjlEQSocG+ZBeQ7RlBaWyUSyVSG+izUn4gA3+Ioa8B0WOwgWxGM1/AuStMBsBNq9+P/lWqj8lL8UMShco2B8BkuLh/E2cmheDsMHCfyqTC2A8t3N9gwBB/DXTGSYdaw==
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(261223233116899003)(23010399003)(366016)(1800799024)(11063799006)(56012099006)(921020)(18002099003)(22082099003)(261021123027099003)(261021121427099003)(261028144727099003)(261102123227099003)(261009223027099003)(261026140227099003)(261026121527099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?V08wNzMrZ0xYQlJ4T2hLWW9ieWNMYWk0N2ZkQmM1V0poU0RNK3BwdjVjMUpT?=
- =?utf-8?B?YTdRd1JoL1dUOTd3WVpMYjcrRHJ0dndUYXYyRjdqNzlxSjUyc09lcnNTcFlD?=
- =?utf-8?B?VC9oYkNySU9paXl1VUFhRmg1eWlWVkFhL1pHNm0zdy9sRzJCSkQwUjc3Tlh4?=
- =?utf-8?B?VEc0M3BWc0NqQXg5OUQyekE5SzJycXdTMFgxNm14Snh5U25KZjFIUXhsYmpM?=
- =?utf-8?B?K2Rabys0V0F3bEVSSjZGNWxiWVBPRWkyY2V6Um5QTGZ4Q2NxTDJTaXl6b1NG?=
- =?utf-8?B?RmdhUWVjeHg2NnBGTWIrTXFYSXpmTE5NQjVNcWtESjZWRHREc3JXM0ZNeVhS?=
- =?utf-8?B?U3BuMSt1bFlDOFJJdEc4VFBaOG1rV1FxcFpXWDgwM1B5M2VpWGpHdXNKVGpI?=
- =?utf-8?B?TUpVKzZPYTRsS0dKbHMxak1SV2Z0WGpmbnRzdVl1TERQRENBV20zcExMYWs5?=
- =?utf-8?B?QUQ3bEhBcUViUkRTV0s3dFRvRHAwTzhxeDVoMkhESjl0MmNCeFpSU3h1U1VR?=
- =?utf-8?B?SDBXVHNFWmU2ck9HSi81Zi8zaUNTeGpCUUVxekhEREYyVVRaTmdxam1YbGEy?=
- =?utf-8?B?UXlRaFhjTVZieElmUDI5VXdsZzUxQlROSDBYWHJIWWdjdmVwdjV5MlNwUTZ5?=
- =?utf-8?B?R0MyQytJaVBXdXp1NHJ3bUlRbzV5SHczOCt0RnZNVUYzZVpDTWJrcWkxSTlD?=
- =?utf-8?B?L3NkT0pXTkVwY1plVncvaXZvN2VVUmY0Zyt5WDNqdlUreXhvR2daeklFMGdj?=
- =?utf-8?B?aHJvNTUvdWxQWTE3UG5wZDlQNnVCbzFXaFpyZVJpNExqbkZGMzN4QlVEVFcw?=
- =?utf-8?B?ZzVTSmJLaE5lVHhLaDczdTZuNkt6NGtwZlEwSGNJK25BWW9OQnRtWHdxakl0?=
- =?utf-8?B?WWdCU01oTTNwS1N2TkpMaG9wZ00xdWNmbDRMZDJYamkvckFlbkhoc1lBY2pl?=
- =?utf-8?B?T3VmOGlhREdvUkwzSWd0bHdFLzZlV1ozbUJwblpyZHRqQU5Mek5vQ3o4dURm?=
- =?utf-8?B?WmtJZE0zOXcrVzkxaEVOaGprRk1JWVpoc3Q2dUw5M0ovRXNlRXV6eVJpNVB0?=
- =?utf-8?B?d1BFQ3FMbW5LdHkreTN2cHEwY1lTYXplcGtXYVhLTGVTOThDRlZvYlR1NFZ0?=
- =?utf-8?B?cXNzQko2SktFbGNoNlpNNWtYeTdMWWxBRjEzcWZ6S2N3U0lreDlRNnZKSUNW?=
- =?utf-8?B?ZnRvRFNSaUpFN2xSbUlnK2Z4VlNRVGFRUmhzdXFSeldLTzYxVkRCdGViYk9h?=
- =?utf-8?B?TXI0ekJtY1dRemRkU29UVTBMWVpEUzd1T2M5bXNBdEt4T3Y3YTBHUzNDWHFl?=
- =?utf-8?B?THdDOTNPOXpZUThEaks3SEtHeUhFaUNOME12ekQwcUN1MlpiTjA0aGFJNjJv?=
- =?utf-8?B?Sy82T2ljdmxFV2UrWDFHNW5nZFdxL0xkNXErQVFuMFVVY1Frd050YmhOa25W?=
- =?utf-8?B?L3duLzE3U2U4MEhOTXlud0Q4S1JDNUdkSWdXWnFLSXBuU0pjSm1WbzdaMU95?=
- =?utf-8?B?YVo5VTA3Yjc1cDNwck9tNm9JSlZmSGE5Sm9SZmtpOW9VVVhEWDNWNVcrTkdp?=
- =?utf-8?B?cUFNUDV3SU5PMmczOWt4bkRJS0Q3cWtzMit0SjVnODhHdmNCc2J2K28wMTJB?=
- =?utf-8?B?ME9Mc1BZSVNZckRPRElXaitZakpEYkU5MkY2bU9oaHppUEN5TmIyYmZzSmJz?=
- =?utf-8?B?YjZXVlBkSEpZODErQmlxclNHM2w0YlNjbjByZlJoMnFRM2FERGlKZWVETldq?=
- =?utf-8?B?YzJqcVhqZDZvMnlRN3NEY2JVUUdxc0l3L3JoLzFaYzlMR0RLa0ZsV2k3L0Nx?=
- =?utf-8?B?TE9vSTBEdUtxS3h4MXFRejNWeHJrc25aWjJzcnhYSGdhb2tQRzdLVnZpZXhv?=
- =?utf-8?B?aWxEbWlqNVJSYnBhVnNQdVpmcy8xeHFIN0RnbVRKNTNOV2RsQ3JrZWxzU1B5?=
- =?utf-8?B?RVdtYzk4S3d2RGNEWGFuM1h2VURPZ2J2d25CWVRQUHJFbDB2ZjU5RWh1L2s5?=
- =?utf-8?B?RmpFL3d6QWhXdzFRQ3cydnBXSmpKRmlMVTdZK2FQVURHSTdrV3NXU0pmUndo?=
- =?utf-8?B?U1BzWUJwcXJ0RU5uanRPV2dNSGltYUo0dlFZRUxyR2FsTXZjK2dnUS83OXdu?=
- =?utf-8?B?OWRCUjVQWnNzWjQ4YjJYM2NLUzYwTjY0NUVSNVhjMjhZV1JTejgzREMwZ0dZ?=
- =?utf-8?B?UDE3OXh6eFowaUVSaWxBQ3EzcjlqdTZqcm9zMEVvZURQdFlPU0R6MUV0ZFg4?=
- =?utf-8?B?QkRNcW9LWW1tRGVzQmlqU2JPbnJMUjFNQmEyU2Q1WERBNTZsUjdyS1NMWVZR?=
- =?utf-8?B?MGVqZWJPRzV2U1FIQzExM3crR2JDM09sYmVHTkpqOHRRU0l1MnUwVUx0S3Z5?=
- =?utf-8?Q?T63kGBPFT86+E0F+VxFGAhsrhn9PWfDJ4idS2?=
+X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?TWQ2MmIrL3BLK1FqSzh1Ky9RZFJqdGQyRlNNVllhRGZ0Q0J0K3VUUEtDOERW?=
+ =?utf-8?B?d2dKbGZFb1VpVXU4cTdYVUZMME5YaDJsR2gvZVd2VkZSWGl2bnY5cVMrbGUz?=
+ =?utf-8?B?bW1wbEQ1YjF6YTZsMGV2b3J3ckxYOFpkQkRGTDJLZ2dPNjRnQ0FSelNVZVV0?=
+ =?utf-8?B?cU9MSzhQcEwyVldmZHNxUkJvOG41aTNlL2NSbjUxM1RZQ2lGczNkTFVnanBG?=
+ =?utf-8?B?U1ZQd3hJeEFpazRSaVMwakMvSHFCSzZsenVvUVRiL2dyRkswc3lxemhiaHZp?=
+ =?utf-8?B?YlJra2hUQVNVYVZBbGJIWUFZZEFuR0pGNEo5cC9PbE96RkFZamliUXUycnJS?=
+ =?utf-8?B?eEg2c0JqT0pnRU5VVThqbStjMmJnWjF5VmRFU2lUSFcvWUl0RHlMOUFNUGc5?=
+ =?utf-8?B?V3dtdU5JSXVEUDQ2SUt6WFY3UllXR0gyaFBrMlBkRm0wN2MxbDNZZ3hXTHZC?=
+ =?utf-8?B?UkZQdys3cUVCdVZWYU5nbWhnRVhMVTdodjRNQktySGQxOSt0aWQzRU1GekYr?=
+ =?utf-8?B?dW5KWTMvWlRSK0NZUjBaZFk5M084Vi9Ma08xUXlhaXB6OXNTblRSM2FDQXFn?=
+ =?utf-8?B?aTRReFJ2aldJV2pVYTZ3NXRGNlRmM1dxSG05VVYvZ1JxUFRjSyt1S3FIajF3?=
+ =?utf-8?B?ckJQd3phZTZVTyswY2dicy9uQUcrbE9XaG9FQzZNNFNnc095L0l5ZzdPVEJq?=
+ =?utf-8?B?N3BiTjY0eTQ5TCtNdjYxdHZZbEdDZ09GVTBSSFE3VnUrL3ZKVk4vL2hjWjkv?=
+ =?utf-8?B?djBDRW5sRnluRTNlcTZlNEVndEdZanNzeWgvRWk5T05zc1lMZXYvN1NSeHVS?=
+ =?utf-8?B?cHJEaitWRE1CMTM4RDBCbzc0T285d2cyVWpVSWxZcUFpZUFGMXgyQVcwRVhq?=
+ =?utf-8?B?dnlNWkJxV0IvNEI4YkFLUWZhbTlibjFyMTNmMmlSZDB4a2t3MTU2YmdqdUJW?=
+ =?utf-8?B?UEw3bG4raWRDNXoxYnBKUjAxTkZ5dVkrUVg1bjUwRnhiWFdzRUwzVUFUUUQy?=
+ =?utf-8?B?OVR0YkZLa296V2NwT083MlVFMkJKTFRzK1ZOYU4yRTVJNkoyUnNwQ0ZnZU9y?=
+ =?utf-8?B?Qi9JK1gwQTlJazIzS2s4M0lSQmVteUJlMTY2dzFYbkxFQzhUdTZuQmh5ZlQv?=
+ =?utf-8?B?SkVQWVorVHo5UXhCL002a08rVVdNSVpNYTBqNUxoY0l1U3VYQlhmUDFKQ2FB?=
+ =?utf-8?B?SFlpU3NXYlJGSGNlMUVENTY2WVhKdWxpeWM0Snh2S21hNXl3L2xoTHBtVXVk?=
+ =?utf-8?B?QTFhcU5QREJrZGREaGhCVjJRb01vNTYycWRockNTN3VleG1sYk9KVStNdWNv?=
+ =?utf-8?B?VjNuU01iM29WVmQrUllnRjRQenBreDdJTXMzRDFRSml3R3hvVlBFV040TGlF?=
+ =?utf-8?B?aG1ZWElPWFNSVU13cmJWb1ArY0tXSW5zeE9zVDZWU29TK0hTaGpqRVU4Vzd5?=
+ =?utf-8?B?MzNFT1ArMXBmMDl6b1hweVQ1ODNiLzlCSzIwYmJOaFp2UUd0SE5hU1piTnVq?=
+ =?utf-8?B?TFhheDkxcG1ZTitaTEoyNW1TU1VnV3ppZTY3d2dZR3hNZDNqR0szR0lNMkth?=
+ =?utf-8?B?UGI4SzhEdUFrcEVlMDQxdDVjNXlrTHJLRkowU0NKY0g1SXJiU1FKN3JsNkNP?=
+ =?utf-8?B?RHc4K1hncDFpUk5ZMktISEJuZ1BoOW9xUHJRbFVnK3lSMEg0c1NFbHRYTnZ3?=
+ =?utf-8?B?QzdKNFFxQUVIR3YzNE55MTV5WjFFcythZzU3MzBsMXhDQy9hVkljK0JId2hN?=
+ =?utf-8?B?K2NWckNFOEtyVGVqcFltRXY4ZEFxYUxFUGltWFo0Q1gyRy9CZmM4MkZ3MjNP?=
+ =?utf-8?B?RXBpZ3RGY0pKaWRIRDF2bE50OGlsRHI4aUpIWTVCaTAvTWpHdXgwN2RGWEQ1?=
+ =?utf-8?B?VHFRTmpnY3ZvNzVxYVJYaFkxMFZZK0JUZjM3eGp1bk1HRzV4Z2Y5K1FJN1o4?=
+ =?utf-8?B?eEFQWWx6QUduUWV4cEFiQ1ZtT3prQTFyczB6WmxwVmN2RXE1T3BaY2p6SklD?=
+ =?utf-8?B?SHByUGZGb2Z3cVBhVlNKQ296VjRybTNQNnRjOUluZDI1by9vd0tyUUJhVWhU?=
+ =?utf-8?B?QzY5Z1FiY2sreDFPcy9MTll3MjBlc1FyZkYxeHJYdVhvVEc1TXFyRERUc0hs?=
+ =?utf-8?B?K0FEdDdLNHpVaHR5czFzZU9zKzIwaUc3MkhXOEZRcDNvcmF1S3NsWkVrSDRN?=
+ =?utf-8?B?YnVMRDEvL2RYbXZEOUMweSt5MUNiVzdKVkNMSjVhdSt6VzNMOWVIR2pGTjFh?=
+ =?utf-8?B?MG9Hd2tSWmZSaU1aZWx4RDhiSmRQamw5eVdHc01zV1J1U29XMEtRMWNhWTlK?=
+ =?utf-8?B?WU4rQzF4RitNbjl2ellrRHo2RlhQdExWQWk5RUs0TEdXelN3bFlpN3p5NWRI?=
+ =?utf-8?Q?/J11ia6oTKIrnkpbBqCdld5B4NpnjdHXbR3EP?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4c99edce-4fea-4699-4eac-08df625ffc01
+X-MS-Exchange-CrossTenant-Network-Message-Id: c78c8c9c-a348-4f47-0d3c-08df626004e9
 X-MS-Exchange-CrossTenant-AuthSource: GVXPR04MB10021.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 08:20:50.0689
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 25 Dec 2026 08:21:05.0178
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Iy9xDtb5f/laA9W3ZKf3IZ7Xxzd0FjZKIT4hvpfsw6DcVDKHa8MO/3ZdO4luhLyDSoc6dYIPe7R6QBJFG6iWYTEVz8FM6WKtmxNUfmEM8WPEC+S4AFEGlSRcNLi2WSpp
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU4PR04MB11792
+X-MS-Exchange-CrossTenant-UserPrincipalName: zCU9FBalB+vmDnxj6jlY7kor3IUI1ZB/JsmaDS8rY/+5og4ivucj6bn20DOjYmlFOt5Ll2WxI/nkxYi+LvD47clIjiKftc3df15clRmxiisVPKr3WjIuVpct6EYG0Q+Z
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8710
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_002053_831317_80C20A91 
-X-CRM114-Status: GOOD (  16.96  )
+X-CRM114-CacheID: sfid-20261225_002111_308218_524A382A 
+X-CRM114-Status: GOOD (  14.41  )
 X-Spam-Score: 0.0 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -157,223 +157,86 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-17.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 From: Chancel Liu <chancel.liu@nxp.com>
 
-Looking up a jack GPIO in late_probe can defer card binding without
-leaving the machine device on the driver core's deferred-probe list.
-Binding the GPIO provider later does not trigger an ASoC card retry.
+The RPMsg machine device temporarily uses the CPU DAI's DT node to
+parse card properties. If ASoC defers card binding, that node is no
+longer available from the machine device when late_probe runs.
 
-Acquire the optional descriptors before registering the card so the
-driver core can retry machine probe when the GPIO provider binds.
-
-Keep jack creation in late_probe and stop detection before DAPM
-teardown. Use per-card jack notifiers and unregister them after
-stopping detection.
+Acquire the descriptor while the node is available, attach detection
+in late_probe, and detach it before DAPM teardown. This also lets GPIO
+provider deferral reach the driver core.
 
 Signed-off-by: Chancel Liu <chancel.liu@nxp.com>
 ---
- sound/soc/fsl/fsl-asoc-card.c | 106 ++++++++++++++++++++----------------------
- 1 file changed, 50 insertions(+), 56 deletions(-)
+ sound/soc/fsl/imx-rpmsg.c | 28 ++++++++++++++++++++--------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-diff --git a/sound/soc/fsl/fsl-asoc-card.c b/sound/soc/fsl/fsl-asoc-card.c
-index e0153dbc0b17..3f2228658798 100644
---- a/sound/soc/fsl/fsl-asoc-card.c
-+++ b/sound/soc/fsl/fsl-asoc-card.c
-@@ -157,6 +157,8 @@ struct fsl_asoc_card_pdata {
-  * @dai_link: DAI link structure including normal one and DPCM link
-  * @hp_jack: Headphone Jack structure
-  * @mic_jack: Microphone Jack structure
-+ * @hp_jack_nb: Headphone jack notifier
-+ * @mic_jack_nb: Microphone jack notifier
-  * @pdev: platform device pointer
-  * @pdata: pointer to the per-compatible card platform data
-  * @codec_priv: CODEC private data
-@@ -178,6 +180,8 @@ struct fsl_asoc_card_priv {
- 	struct snd_soc_dai_link dai_link[3];
- 	struct simple_util_jack hp_jack;
- 	struct simple_util_jack mic_jack;
-+	struct notifier_block hp_jack_nb;
-+	struct notifier_block mic_jack_nb;
- 	struct platform_device *pdev;
- 	const struct fsl_asoc_card_pdata *pdata;
- 	struct codec_priv codec_priv[2];
-@@ -869,10 +873,6 @@ static int hp_jack_event(struct notifier_block *nb, unsigned long event,
- 		return snd_soc_dapm_enable_pin(dapm, "Ext Spk");
- }
+diff --git a/sound/soc/fsl/imx-rpmsg.c b/sound/soc/fsl/imx-rpmsg.c
+index 9a0746a65dd9..eda2041b475d 100644
+--- a/sound/soc/fsl/imx-rpmsg.c
++++ b/sound/soc/fsl/imx-rpmsg.c
+@@ -79,6 +79,15 @@ static const struct snd_soc_ops imx_rpmsg_ops = {
+ 	.hw_params = imx_rpmsg_hw_params,
+ };
  
--static struct notifier_block hp_jack_nb = {
--	.notifier_call = hp_jack_event,
--};
--
- static int mic_jack_event(struct notifier_block *nb, unsigned long event,
- 			  void *data)
- {
-@@ -886,10 +886,6 @@ static int mic_jack_event(struct notifier_block *nb, unsigned long event,
- 		return snd_soc_dapm_enable_pin(dapm, "DMIC");
- }
- 
--static struct notifier_block mic_jack_nb = {
--	.notifier_call = mic_jack_event,
--};
--
- /*
-  * fsl_asoc_card_init_cpu - configure CPU DAI-specific settings.
-  *
-@@ -983,21 +979,26 @@ static int fsl_asoc_card_init_codecs(struct snd_soc_card *card,
- 	return 0;
- }
- 
--static void fsl_asoc_card_free_jack(struct snd_soc_card *card)
-+static int fsl_asoc_card_remove_pre(struct snd_soc_card *card)
- {
- 	struct fsl_asoc_card_priv *priv = snd_soc_card_get_drvdata(card);
- 
--	if (priv->hp_jack.gpio.desc) {
--		snd_soc_jack_notifier_unregister(&priv->hp_jack.jack, &hp_jack_nb);
--		snd_soc_jack_free_gpios(&priv->hp_jack.jack, 1, &priv->hp_jack.gpio);
--		priv->hp_jack.gpio.desc = NULL;
-+	simple_util_remove_jack(&priv->hp_jack);
-+	simple_util_remove_jack(&priv->mic_jack);
++static int imx_rpmsg_remove_pre(struct snd_soc_card *card)
++{
++	struct imx_rpmsg *data = snd_soc_card_get_drvdata(card);
 +
-+	if (priv->hp_jack_nb.notifier_call) {
-+		snd_soc_jack_notifier_unregister(&priv->hp_jack.jack,
-+						 &priv->hp_jack_nb);
-+		priv->hp_jack_nb.notifier_call = NULL;
- 	}
- 
--	if (priv->mic_jack.gpio.desc) {
--		snd_soc_jack_notifier_unregister(&priv->mic_jack.jack, &mic_jack_nb);
--		snd_soc_jack_free_gpios(&priv->mic_jack.jack, 1, &priv->mic_jack.gpio);
--		priv->mic_jack.gpio.desc = NULL;
-+	if (priv->mic_jack_nb.notifier_call) {
-+		snd_soc_jack_notifier_unregister(&priv->mic_jack.jack,
-+						 &priv->mic_jack_nb);
-+		priv->mic_jack_nb.notifier_call = NULL;
- 	}
++	simple_util_remove_jack(&data->hp_jack);
 +
 +	return 0;
- }
- 
- /*
-@@ -1008,32 +1009,26 @@ static void fsl_asoc_card_free_jack(struct snd_soc_card *card)
- static int fsl_asoc_card_init_jack(struct snd_soc_card *card)
++}
++
+ static int imx_rpmsg_late_probe(struct snd_soc_card *card)
  {
- 	struct fsl_asoc_card_priv *priv = snd_soc_card_get_drvdata(card);
--	struct device_node *np = priv->pdev->dev.of_node;
+ 	struct imx_rpmsg *data = snd_soc_card_get_drvdata(card);
+@@ -88,14 +97,10 @@ static int imx_rpmsg_late_probe(struct snd_soc_card *card)
+ 	struct device *dev = card->dev;
  	int ret;
  
--	/*
--	 * Properties "hp-det-gpios" and "mic-det-gpios" are optional.
--	 * simple_util_init_jack() checks for the GPIO property and
--	 * does nothing if it is absent.
--	 */
--	if (of_property_present(np, "hp-det-gpios") ||
--	    of_property_present(np, "hp-det-gpio") /* deprecated */) {
--		ret = simple_util_init_jack(card, &priv->hp_jack,
+-	if (of_property_present(card->dev->of_node, "hp-det-gpios")) {
+-		ret = simple_util_init_jack(card, &data->hp_jack,
 -					    1, NULL, "Headphone Jack");
--		if (ret)
+-		if (ret) {
+-			dev_err(dev, "failed to init hp jack\n");
 -			return ret;
-+	ret = simple_util_attach_jack_gpio(card, &priv->hp_jack, true, "Headphone Jack");
+-		}
+-	}
++	ret = simple_util_attach_jack_gpio(card, &data->hp_jack,
++					   true, "Headphone Jack");
 +	if (ret)
 +		return ret;
  
--		snd_soc_jack_notifier_register(&priv->hp_jack.jack, &hp_jack_nb);
-+	if (priv->hp_jack.gpio.jack) {
-+		priv->hp_jack_nb.notifier_call = hp_jack_event;
-+		snd_soc_jack_notifier_register(&priv->hp_jack.jack,
-+					       &priv->hp_jack_nb);
- 	}
- 
--	if (of_property_present(np, "mic-det-gpios") ||
--	    of_property_present(np, "mic-det-gpio") /* deprecated */) {
--		ret = simple_util_init_jack(card, &priv->mic_jack,
--					    0, NULL, "Mic Jack");
--		if (ret)
--			return ret;
-+	ret = simple_util_attach_jack_gpio(card, &priv->mic_jack, false, "Mic Jack");
-+	if (ret)
-+		return ret;
- 
--		snd_soc_jack_notifier_register(&priv->mic_jack.jack, &mic_jack_nb);
-+	if (priv->mic_jack.gpio.jack) {
-+		priv->mic_jack_nb.notifier_call = mic_jack_event;
-+		snd_soc_jack_notifier_register(&priv->mic_jack.jack,
-+					       &priv->mic_jack_nb);
- 	}
- 
- 	return 0;
-@@ -1051,11 +1046,11 @@ static int fsl_asoc_card_late_probe(struct snd_soc_card *card)
- 
- 	ret = fsl_asoc_card_init_jack(card);
- 	if (ret)
--		goto jack_fail;
-+		return ret;
- 
- 	ret = fsl_asoc_card_init_cpu(card, rtd);
- 	if (ret)
--		goto jack_fail;
-+		return ret;
- 
- 	if (fsl_asoc_card_is_ac97(priv)) {
- #if IS_ENABLED(CONFIG_SND_AC97_CODEC)
-@@ -1074,22 +1069,7 @@ static int fsl_asoc_card_late_probe(struct snd_soc_card *card)
- 		return 0;
- 	}
- 
--	ret = fsl_asoc_card_init_codecs(card, rtd);
--	if (ret)
--		goto jack_fail;
--
--	return 0;
--
--jack_fail:
--	fsl_asoc_card_free_jack(card);
--	return ret;
--}
--
--static int fsl_asoc_card_card_remove(struct snd_soc_card *card)
--{
--	fsl_asoc_card_free_jack(card);
--
--	return 0;
-+	return fsl_asoc_card_init_codecs(card, rtd);
- }
- 
- static int fsl_asoc_card_probe(struct platform_device *pdev)
-@@ -1286,7 +1266,7 @@ static int fsl_asoc_card_probe(struct platform_device *pdev)
- 	}
- 	priv->card.dai_link = priv->dai_link;
- 	priv->card.late_probe = fsl_asoc_card_late_probe;
--	priv->card.remove = fsl_asoc_card_card_remove;
-+	priv->card.remove_pre = fsl_asoc_card_remove_pre;
- 	priv->card.dapm_widgets = fsl_asoc_card_dapm_widgets;
- 	priv->card.num_dapm_widgets = ARRAY_SIZE(fsl_asoc_card_dapm_widgets);
- 
-@@ -1383,6 +1363,20 @@ static int fsl_asoc_card_probe(struct platform_device *pdev)
+ 	if (data->lpa) {
+ 		struct device_node *codec_np;
+@@ -246,6 +251,7 @@ static int imx_rpmsg_probe(struct platform_device *pdev)
+ 	data->card.dapm_widgets = imx_rpmsg_dapm_widgets;
+ 	data->card.num_dapm_widgets = ARRAY_SIZE(imx_rpmsg_dapm_widgets);
+ 	data->card.late_probe = imx_rpmsg_late_probe;
++	data->card.remove_pre = imx_rpmsg_remove_pre;
+ 	data->card.driver_name = "imx-audio-rpmsg";
+ 	/*
+ 	 * Inoder to use common api to get card name and audio routing.
+@@ -279,6 +285,12 @@ static int imx_rpmsg_probe(struct platform_device *pdev)
  		}
  	}
  
-+	if (of_property_present(np, "hp-det-gpios") ||
-+	    of_property_present(np, "hp-det-gpio") /* deprecated */) {
-+		ret = simple_util_get_jack_gpio(&pdev->dev, &priv->hp_jack, true, NULL);
++	if (of_property_present(np, "hp-det-gpios")) {
++		ret = simple_util_get_jack_gpio(&pdev->dev, &data->hp_jack, true, NULL);
 +		if (ret)
-+			goto asrc_fail;
++			goto fail;
 +	}
 +
-+	if (of_property_present(np, "mic-det-gpios") ||
-+	    of_property_present(np, "mic-det-gpio") /* deprecated */) {
-+		ret = simple_util_get_jack_gpio(&pdev->dev, &priv->mic_jack, false, NULL);
-+		if (ret)
-+			goto asrc_fail;
-+	}
-+
- 	/* Finish card registering */
- 	platform_set_drvdata(pdev, priv);
- 	snd_soc_card_set_drvdata(&priv->card, priv);
+ 	platform_set_drvdata(pdev, &data->card);
+ 	snd_soc_card_set_drvdata(&data->card, data);
+ 	ret = devm_snd_soc_register_card(&pdev->dev, &data->card);
 
 -- 
 2.50.1
