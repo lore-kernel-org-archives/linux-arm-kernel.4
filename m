@@ -2,99 +2,78 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA94606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 15:23:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 868E6606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 15:34:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BsPTfott;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KU0gFEq9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AOk4I538;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B+t87JJ/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Content-Type:Cc:Subject:Message-ID:Date:From:
+	In-Reply-To:References:MIME-Version:To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5cExc22XAmaQyEIdzvhen1Zk26iX+wbmCr5MZsK6z0I=; b=BsPTfottZFOvZqWRbN7CZZwZbP
-	7fab+l2/opM2T8YY4SvIRx5GK569el9ysf/fbLtT9lLnW3mtQ/f78Xb0gxyquOMWClOmmIxVbUC3d
-	YzSs0d63FLHjI8AQJcBI2JqAtJIrEAoJQ8N3VPuva8YDsXfcRc5++x0Ppqn7h1xLwth6pncRsfDTv
-	RoErwyDGny+6It+iFthyJWXXvxCvbyWMDN5bfSDB92yQWds5xZfYBTK2jAchepdkM/Q70xT7aU0R3
-	zCTITlySeU9x9+FVJ4jUxClGh5jqaFRQpqpATbizU2fOu8+TGzCFY64FRUUMxDNHrpidzL2lcwwTK
-	waSrYw2g==;
+	bh=dQu9PoO2kCObMpbJKSDbbzZVP8SVFpP8wqLphPNtCB8=; b=AOk4I538fBycAqBFkpr4AlVhD2
+	3ursUpCqcHGTdO7nTWOSEvkYZk+gPLB/mz/gChnw6Zqrx7gip3UHErpXUW7nCs1B8ZMsCpZlTXWJq
+	uKjiY6e1PgZOUMgETsiHZH8j9lE+BpHmFCL1o6It97m3gvZ3bWRyRngw6Ug0uQXt2AqFAyxNm8Xrf
+	0SSJacdV5mI8+dZrgE4WAD/NRgP6uAyyTKQnVEFUeb3IlEINLo8555mp5u/8GHEXVtYflUdyQll2P
+	JzA/03EolIIPfAXckjyVQK9UTKZG6Ile8w12qY6o6ymc86YLj4y/PEGTorNRP1YG6iLS5U5oheMJl
+	vVGGJ9fg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh78A-0000000GTk7-41rd;
-	Fri, 25 Dec 2026 15:22:54 +0000
-Received: from mail-dy2-x07.google.com ([2607:f8b0:4864:36::7])
+	id 1xh7JS-0000000GUOb-3kuA;
+	Fri, 25 Dec 2026 15:34:34 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh787-0000000GTjC-1Itd
+	id 1xh7JR-0000000GUOT-1bxv
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 15:22:52 +0000
-Received: by mail-dy2-x07.google.com with SMTP id 5a478bee46e88-38d397221d8so10326eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 07:22:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798212170; x=1798816970; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5cExc22XAmaQyEIdzvhen1Zk26iX+wbmCr5MZsK6z0I=;
-        b=KU0gFEq9wIjXlDmB70YqE/nEIhJ8fqI7jwpyBek23R1oHCAQmp9Mhq1huaIp84n93V
-         e9n3hZt52lgtPS1pxAKo8rp4qNt7jvO9egjntLMNNF2nM1DMsvXn4MhIQx76XJL/b7lm
-         izpNd46JRwyImka0n0zyU3iaId2g0LDYSnYUYUBlOm2kiSIlCEcKcLYu7IGkSLPFA8lq
-         P9Rl4AXkh3Bn74xrNnpEYY6jdtvu+C7Wd/H2q0m+KJPW2b3lem5t/AhLynuGshxoYesb
-         +IlwCYsXTZbdnzLS7qruCxiuQW/rVLkGQZowNcv8dg1NJ5TDXwjOIe7guj1Ry3vc6jb0
-         E5Aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798212170; x=1798816970;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5cExc22XAmaQyEIdzvhen1Zk26iX+wbmCr5MZsK6z0I=;
-        b=yLUuzeMhSvAtmq0RFcg49Z+2tzZpRsJw3BOeQBGPuOlpwJcb4wj1iJqQpSjusg1Ls/
-         KiLWvri8rxpznyAcmeLJjnyDndYHW0QBF9oBHY45/ukwBHTNNDa48N45haf1rom6im1W
-         L4ws5JT0I79b7UGVb3fXe7SKorVZx6b2T1JT0jAzVGrxSP9Hqh5+OgOtNrSYbE/kcEAl
-         zIfO4hPfGQ0FPlN5PZVTXVnYCLa6MoSgkdDSAZuH0JNYljNfnL+F3rVeDvR8QVM6LwTH
-         dRMgGXmDd+DRcAgAZ4P98KGVZZg1LHbsnH90VgOLS63WYzkvsWA/aByuEch/ZPyvpsTO
-         VOzw==
-X-Forwarded-Encrypted: i=1; AL+hErGztVqzY7PNsc6mEu4LFM7E3ng+/Z19nz6gvAdOTeqIEdqNUpgHyAoX5C3cQaTieFY4SfNxXiLC1IdikDg649/R@lists.infradead.org
-X-Gm-Message-State: AB4q+uGUT8GqyMPFceUW9NW78kQ9JQhNn0Jw/ZiNqQu7dolN6dAkr+1m
-	RZCbwQPvagToa+guhpmllSPwyCsrfzYMueHf7HoiTQJqQOwik+4jcfv/
-X-Gm-Gg: AZFdTZebG9qp5ZzVq4GtaaEg2/teRf2MfCGhZUlMz2NRCSQAaW+u70zHgqHb8UrpwVT
-	sGu1Es57dd5GJZeik+6XoCvYPmfCTq00/WWobqHFnR4w8see0pye5bN/eTrIMDwD1NFSRrHOJaI
-	LrJsxFHQYAqfHxH64ZhCBIfopwMYWqDW1L1a7DU2AQqZWPFEqyrDPY0zMgvntfa8LCaemPIDlCL
-	j+pQAi7QpQiCdLHjQvaj9LXfaU9L1aArhfdqTMxgPkyCnVRA1m8CrN6T5/daFHRwSSFayIERJ5c
-	GjLn8gRmqt8/4lvhx7J2NLVgtW/iz9KDpcCPsyKz+sJzEDl1YpEMQBaeZyNfgPDvM0xyO/bjkFR
-	4aeZ0JVMkxfmzP4CQteBXBNMwiAqik4yUJ0Frjhhvh1Gs0WL8oL7rh2r9L+zRXkeTsXOWqPDNmT
-	JrFsocmS672ZP58vkMWwllr3zcs9xv8xYj3yICTtc1Hq2mYEMHhLCJJy799EZyIowmqcYVdgmT9
-	6LufrSv5PT8vQErTUeFYXcdVHcInSk1WlV4nT7Azh7wbxouxpF9B26xWRQLuTWldCXcEdlrwYq3
-	XYeI/mT2kXKigvxWsFN3ZAs/v9RLSFQqli76BMdgun0ac0J0xP8DOWkUyfK3J+x18zEjcjA+RAB
-	j
-X-Received: by 2002:a05:7300:6ca8:b0:38a:7c33:acb0 with SMTP id 5a478bee46e88-38b27895efamr15361432eec.6.1798212170090;
-        Fri, 25 Dec 2026 07:22:50 -0800 (PST)
-Received: from server.lan ([103.213.4.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d38c24c0asm1057923eec.18.2026.12.25.07.22.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 07:22:49 -0800 (PST)
-From: Coia Prant <coiaprant@gmail.com>
-To: heiko@sntech.de
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	bigfoot@classfun.cn,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	Coia Prant <coiaprant@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] arm64: dts: rockchip: fix USB OTG power on Photonicat in battery mode
-Date: Fri, 25 Dec 2026 23:21:11 +0800
-Message-ID: <20261225152110.4089097-2-coiaprant@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	Fri, 25 Dec 2026 15:34:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id AE5F84433D
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 15:34:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 944481F008B0
+	for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 15:34:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798212871;
+	bh=dQu9PoO2kCObMpbJKSDbbzZVP8SVFpP8wqLphPNtCB8=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:Cc;
+	b=B+t87JJ/4QNiOnx2maXv0QKOCoDmksk2is9wjv0j/qsyPFHNOtys+syVlqCYHwoOc
+	 gkjK5L2u23b9/GjHW4Jops89pClS/69kJEgNHl1lFACvKtqOXiKFvUbyBPUve5yv4G
+	 qCxtU0l0w4TMFvKYJozRRyS0DeNTFk0AzKbSg91HnFjkzBvIADAdofhSr+gReGiOEV
+	 R0xojK3lhiEG2Y9y5QtY4BOmeCl5wZvh3qXCqPekq4QnLgJ/Hb7EtKOcVMcDtHVhTv
+	 l0kJNVWNrXk5UyhH4PWnlfwiQYbvCwINzuuo6zhfTEAo7O72zEhYzgDPRTjZPVTimo
+	 SHYGqdBSlsxPQ==
+Received: by mail-vs1-f44.google.com with SMTP id ada2fe7eead31-7dbbe2c9569so1114902137.2
+        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 07:34:31 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGDGy+OUV1Yp0tLj6xCSlm7N1edrOw0fEefg/w9YI55ujytvGlI+SZESlOui+F2Z5GnScOdjraqo9YxmsmEGqZe@lists.infradead.org
+X-Gm-Message-State: AB4q+uHTrXDIU4xWedmPX+Fu2q6rvbh+3XN68S42fKWnpzwiRSHX2VwC
+	Ka+nlQxtjFMpYaHTZcOTSZeOg0QQeLkegx22RBb9GQ1CwH3pp9YwfaD7DOFcsoU+l0pvcNFtVpt
+	t5XMbTdlBYrbfAHug3gKvxPJ/+CZJeKA=
+X-Received: by 2002:a05:6102:3749:b0:7c3:2b19:6266 with SMTP id
+ ada2fe7eead31-7ddc00bb56bmt2228519137.22.1798212870621; Fri, 25 Dec 2026
+ 07:34:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_072251_348244_F3FF5FD8 
-X-CRM114-Status: GOOD (  15.29  )
-X-Spam-Score: -2.1 (--)
+References: <20261221131357.2904549-1-wens@kernel.org> <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+ <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Sat, 26 Dec 2026 00:34:30 +0900
+X-Gmail-Original-Message-ID: <CAGb2v66SPP4rKPT6H4hLwH3kPUSO8VeX8jDAZ1wS0xRUOBWtkw@mail.gmail.com>
+X-Gm-Features: Aa3M54psOco7deRLSfdvSVYVwMkIiLcijSCkoVuGdiuf3s00EFuJNv1StNpFfNQ
+Message-ID: <CAGb2v66SPP4rKPT6H4hLwH3kPUSO8VeX8jDAZ1wS0xRUOBWtkw@mail.gmail.com>
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on A733
+Cc: Linus Walleij <linusw@kernel.org>, Enzo Adriano <enzo.adriano.code@gmail.com>, 
+	Jernej Skrabec <jernej@kernel.org>, Samuel Holland <samuel@sholland.org>, 
+	Andre Przywara <andre.przywara@arm.com>, Norman Herms <dockseed@proton.me>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, 
+	"Alastair D'Silva" <alastair@d-silva.org>, linux-gpio@vger.kernel.org, 
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
+	Daniel Golle <daniel@makrotopia.org>, 
+	=?UTF-8?Q?Paulo_Jos=C3=A9_Rolim_Braga_Filho?= <paulojjj@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -104,103 +83,156 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: wens@kernel.org
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MISSING_HEADERS,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-When the Ariaboard Photonicat runs on battery, the USB port has no power
-output and attached devices are not detected. With the external supply
-connected, the same port works fine.
+Hi Linus,
 
-Per the schematic, the USB load switch (U12, enabled by USB_HOST_PWREN_H)
-is powered from the 5V_OUT rail. When running from battery, 5V_OUT is
-provided by the VBAT boost converter (U16), which is enabled by BOOST_EN
-(GPIO4_D2). However, the boost converter is currently not modelled, so it
-is never enabled and the USB power path remains unpowered in battery
-mode.
+Please hold off on applying this.
 
-Model the boost converter as a fixed regulator supplied by VBAT, and make
-the USB power switch depend on it through its vin-supply. When external
-5V is present, the hardware automatically supplies the USB power path via
-the diode-OR circuit, so no additional software modelling is required.
+On Fri, Dec 25, 2026 at 2:29=E2=80=AFAM Chen-Yu Tsai <wens@kernel.org> wrot=
+e:
+>
+> On Fri, Dec 25, 2026 at 12:34=E2=80=AFAM Enzo Adriano
+> <enzo.adriano.code@gmail.com> wrote:
+> >
+> > Hi Chen-Yu,
+> >
+> > On Mon, Dec 21, 2026 at 09:13:56PM +0800, Chen-Yu Tsai wrote:
+> > > - Writing 0b10 (0xaaaaaaaa) enables adaptive mode as intended, restor=
+ing
+> > >   1.8 V eMMC at 150 MHz 8-bit HS200 while keeping 3.3 V banks (SD car=
+d
+> > >   on PF and RGMII Gigabit Ethernet on PH) working simultaneously.
+> >
+> > Could we check PC on the Cubie A7S before changing all the banks on
+> > both PIO controllers? Norman reported that with PC left at 0b10 by
+> > the boot chain, mmc_select_hs400es failed with -110 on his A7S [1].
+> > Both 0b01 and 0b11 worked for him.
+>
+> AFAIK, HS400 is not supported in mainline, but HS200 is probably a good
+> enough test case.
+>
+> > That's a different failure from the -EILSEQ at 50 MHz on the A7A.
+> > Norman, could you check whether your A7S still reaches HS400ES with
+> > this patch, and whether HS200 works if you limit it to that mode?
+> >
+> > > which states that the GPIO groups default to adaptive mode and that
+> > > "In adaptive mode, each bit is set as 10 in GPIO_POW_MOD_SEL."
+> >
+> > Which revision are you using? In A733 User Manual V1.00, section
+> > 18.14.4.6 gives 3.3 V as the default and says to use 0b01 for adaptive
+> > mode except on C/E/K, where it says 0b10. Section 18.14.3.6 gives 2
+> > for adaptive mode, but the tables in 18.14.6.1 and 18.14.7.20 list
+> > 0b01 as auto and 0b10 as 3.3 V.
+>
+> Mine is v0.92.
+>
+> > Could you share GPIO_POW_MOD_SEL (0x02000040) and GPIO_POW_VAL
+> > (0x02000048) on the A7A for the failing and working cases, and check
+>
+> On my Radxa Cubie A7A:
+> - VER_REG (0x03000024, read with bit 15 set): 0x19038100 -> bits [2:0] =
+=3D 0
+>   (Rev A)
+> - GPIO_POW_VAL (0x02000048): 0x01045440 (unchanged across all
+>   GPIO_POW_MOD_SEL settings):
+>     PC/PE/PK (1.8 V)             =3D 00
+>     PD/PF/PG/PH/PJ/VCCIO (3.3 V) =3D 01
+> - SGPIO_POW_VAL (0x07025348): 0x00000005 (PL/PM 3.3 V =3D 01)
+>
+> > whether changing just PC (bits 5:4 of GPIO_POW_MOD_SEL) is enough?
+>
+> Testing all four 2-bit values in GPIO_POW_MOD_SEL on both a 1.8 V bank
+> (PC, eMMC 150 MHz HS200) and a 3.3 V bank (PH, RGMII GbE):
+>
+>   value | PC (1.8 V eMMC) | PH (3.3 V RGMII) | Rev A meaning
+>   ------+-----------------+------------------+---------------
+>    0b00 | PASS            | FAIL             | forced 1.8 V
+>    0b01 | FAIL (-110)     | PASS             | forced 3.3 V
+>    0b10 | PASS            | PASS             | auto (default)
+>    0b11 | FAIL (-110)     | PASS             | forced 3.3 V
+>
+> Meanwhile, Norman's Cubie A7S results (PC failing HS400ES at 0b10 and
+> passing at 0b01/0b11; PF using 0b01=3Dauto, 0b10=3D3.3 V, 0b11=3D1.8 V) m=
+atch
+> the Rev B table in 18.14.6.1 -- including on PC.
+>
+> > PF and PH working at 3.3 V would be consistent with either fixed
+> > 3.3 V or auto. One other bank to check is PG on the Cubie A7Z, where
+> > sun60i-a733-cubie-a7z.dts specifies a 1.8 V supply.
+>
+> Well that only narrowly covers the current boards. The driver should
+> work regardless of what the board wants. Maybe some board wants 1.8V
+> for other pin groups.
+>
+> The crazy part is that it seems there are different revisions for the
+> chip, as seen in the vendor BSP:
+>
+> A733 Rev B (SUNXI_SOC_VER_B, VER_REG 0x03000024 bits [2:0] =3D=3D 1) chan=
+ged
+> the withstand-voltage logic compared to Rev A (bits [2:0] =3D=3D 0):
+> - BSP pinctrl-sun60iw2.c switches from SUNXI_PCTL_HW_TYPE_4 (Rev A) to
+>   SUNXI_PCTL_HW_TYPE_10 (Rev B, setting auto_power_detect_mode_reverse).
+> - U-Boot board_sun60iw2.c inverts GPIO_POW_VAL on Rev B for every bank
+>   except C/E/K (0 =3D 3.3 V, 1 =3D 1.8 V), whereas Rev A uses 0 =3D 1.8 V=
+,
+>   1 =3D 3.3 V on all banks.
+>
+> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
+>
+>   ORIG=3D$(devmem 0x03000024)
+>   devmem 0x03000024 32 $(printf "0x%08x" $((ORIG | 0x8000)))
+>   devmem 0x03000024
+>   devmem 0x03000024 32 $ORIG
+>   devmem 0x02000040
+>   devmem 0x02000048
+>   devmem 0x07025340
+>   devmem 0x07025348
+>
+> Once we confirm the Rev A vs Rev B split across boards, we can select
+> 0xaaaaaaaa on Rev A and 0x55555555 on Rev B (or handle per-bank manual
+> mode per revision) based on the SoC version.
 
-This restores USB host functionality when the board runs on battery,
-matching the vendor firmware behaviour.
+So many thanks to all of you that replied. I think we have enough data
+to figure out a change that is compatible with both revisions.
 
-Link: https://github.com/immortalwrt/immortalwrt/issues/1534
-Link: https://github.com/photonicat/photonicat-hardware/blob/main/Photonicat_rk3568_sch_20221116.pdf (Page 15,18)
-Fixes: ba124e06ce7b ("arm64: dts: rockchip: add dts for Ariaboard Photonicat RK3568")
-Cc: stable@vger.kernel.org
-Signed-off-by: Coia Prant <coiaprant@gmail.com>
----
-Changed since previous:
-- Drop 5V_OUT.
+> Getting the SoC version over to the pinctrl driver is a separate issue
+> though.
 
-Link: https://lore.kernel.org/all/20261102174450.3000397-1-coiaprant@gmail.com/
+Vinicius mentioned using SMCCC for the SoC ID. Sadly the vendor TF-A
+doesn't seem to implement it, and mainline TF-A, or basically the whole
+bootloader, hasn't landed yet.
 
- .../boot/dts/rockchip/rk3568-photonicat.dts   | 29 ++++++++++++++++++-
- 1 file changed, 28 insertions(+), 1 deletion(-)
+Good news is that my coding agent seems to have figured out a pattern in
+the values of GPIO_POW_VAL and SGPIO_POW_VAL that can be used to determine
+the revision. I'll send a new version next week.
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts b/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
-index 0de422d67342..ce680428bf88 100644
---- a/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3568-photonicat.dts
-@@ -59,6 +59,27 @@ hdmi_con_in: endpoint {
- 		};
- 	};
- 
-+	regulator_5v_boost: regulator-5v-boost {
-+		compatible = "regulator-fixed";
-+		enable-active-high;
-+		gpio = <&gpio4 RK_PD2 GPIO_ACTIVE_HIGH>;
-+		pinctrl-names = "default";
-+		pinctrl-0 = <&boost_en>;
-+		regulator-name = "5v_boost";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		vin-supply = <&vbat>;
-+	};
-+
-+	vbat: regulator-vbat {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vbat";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
- 	vcc_1v8: regulator-vcc-1v8 {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vcc_1v8";
-@@ -148,7 +169,7 @@ vcc5v0_usb30_otg0: regulator-vcc5v0-usb30-otg0 {
- 		regulator-name = "vcc5v0_usb30_otg0";
- 		regulator-min-microvolt = <5000000>;
- 		regulator-max-microvolt = <5000000>;
--		vin-supply = <&vccin_5v>;
-+		vin-supply = <&regulator_5v_boost>;
- 	};
- 
- 	vccin_5v: regulator-vccin-5v {
-@@ -447,6 +468,12 @@ pcie_pwren_h: pcie-pwren-h {
- 		};
- 	};
- 
-+	power {
-+		boost_en: boost-en {
-+			rockchip,pins = <4 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
-+		};
-+	};
-+
- 	sdmmc0 {
- 		sdmmc0_pwren: sdmmc0-pwren {
- 			rockchip,pins = <0 RK_PB6 RK_FUNC_GPIO &pcfg_pull_none>;
--- 
-2.47.3
 
+ChenYu
+
+
+> Thanks
+> ChenYu
+>
+>
+> Rant: Who thought it was a good idea to change hardware behavior
+> mid-production?
+>
+> > I haven't tested this patch. I don't have eMMC on my A7S to check PC.
+> >
+> > [1] https://lore.kernel.org/r/wzwsbUKM-fEhYpTIhswvHly5oyuMCPDOExJEWjbSf=
+-OS3Lrwx2H_l9CUfuMITJUK5CyEz4pNojUFRzjDDczUQmX_LmSWwF7DVSceD34XeHY=3D@proto=
+n.me
+> >
+> > Thanks,
+> > Enzo
 
