@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36AF0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 02:36:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CE77606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 02:57:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P38udmBp;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hi+Zsk8Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cYfplni0;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tJNgjTZC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,97 +14,87 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=; b=P38udmBp5wwRh8eU9bxsTOtsJC
-	FxiUzlgAwJ1uANn9jhoGztzavv9J0va4l0Zb2mHOf9WGEivQ524idCWwLza5C4l34vs4t0pB/Anix
-	LSldeMAGHZeGu6so09bv0yJlP73BH2e4VUPYP5PGNmesOiGWI35vo7s+jZLR2t5x6GFmfX8U+6cpO
-	Ery16nVsXTiWfuKR6Kn3tV94EGvKvMXagIxK/1oP/BVWYiPdfuK0hWWX2Fe57avSFw5xYOMzw9yMF
-	ffXgp8u0KP3FWEI/XLP+w7Y1Rh1utlFO8dIl/h/ScolU/vWE6//Y2zmDsX8WrDhJSvOwvpTUiovtP
-	zIIzqCTA==;
+	bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=; b=cYfplni09yKArsozwGqfBBbD1B
+	bpeOjhQ7rGIiP8GKj4k3p1rMSK4hU8pH4Vw1lYE91CtoEeZ2AZ2RTOkCSTicslNbo+dyDI401bFrs
+	1Lq314mm5Diu5gQ6o7QFr9lo3IAebZKw60CSBd9jh0jf9xDODGYxpRSJFx6aY21CGpBWBOUGtL9VU
+	RR8t/SBGu9T73mRCXC82nRr85J6SUkODFwt6JH9R1Yy59gn8sWIuBFkEgY0bVaoQ7AdYpbHVw1jgt
+	FL8uo2jL7zMQYGkyXBaAMJNPuLnA4HbS49ZBV37IG8HcDkJfxcB+t80hJpq52Ds8M61QZHHgdLHCR
+	pkJtx0KA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgvA0-0000000FuYg-0MTS;
-	Fri, 25 Dec 2026 02:36:00 +0000
-Received: from mail-dy1-x1333.google.com ([2607:f8b0:4864:20::1333])
+	id 1xgvUn-0000000FvY6-0FeP;
+	Fri, 25 Dec 2026 02:57:29 +0000
+Received: from mail-dy1-x132e.google.com ([2607:f8b0:4864:20::132e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgv9w-0000000FuXl-3Vgg
+	id 1xgvUj-0000000FvX4-3dPh
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 02:35:58 +0000
-Received: by mail-dy1-x1333.google.com with SMTP id 5a478bee46e88-38a3a7cb097so6398018eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 18:35:56 -0800 (PST)
+	Fri, 25 Dec 2026 02:57:27 +0000
+Received: by mail-dy1-x132e.google.com with SMTP id 5a478bee46e88-38a3a7cb097so6415335eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Thu, 24 Dec 2026 18:57:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798166156; x=1798770956; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798167445; x=1798772245; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-        b=Hi+Zsk8ZQ4jC3dLLqZTjebvJCAAQxjgwQ6b5oEYWtVqsWONRcnpEfc3RJ8nf6XhxhM
-         J/Ty+0GhBc0SXaB6BI7JAdHoSQ4Bp337przbh9tHkfsDoGFRnoaRqI5nax5XfjfUbTfj
-         PLKiuMgyPwV8iSeuO03pssQxn1Ebq6Sb9Bkca6g1fxjOAT0olNKvAQq2KYraiZaAd+EL
-         9Gtl3Ra70s92EhJHCMZf5/UN6EwZYIHaFcB2R721Ra8o6SSK0AT9rJhJrYRf9rMFZmwN
-         7GdxE8V0Ege81JsYPfWaBbJE+IeHzmJSBduAPXKTFNTerVw97ux8FFnjXao/lBPDkXhu
-         2ipQ==
+        bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+        b=tJNgjTZCJK4IW7JMbTBMg7Y3nG3lieyuLe4JaFZxzFovMPa7T9oZbg8D2bk51B1fhg
+         3B5qQHcLa1lK6LuhBDGpZtT8P1tmmMp7y9RFUDeJjehgMTT1NxAEu7EH3OasJdhJGdhJ
+         HIkaVRWHAAEiX+9HMm3IWPX4JCISyjWkDFecXF5ih5tB4IKIpxnFDT2C9oNeLE92wuGY
+         S2UvW6XJi/LlMkklVpOS25i9QuPV/F2+gddXWj2zTeOKdjKp/ssT3bAWOQynfPOPAME4
+         KnWTbxq/u60FOrRt5tEKQOKuLJR5qJIxABTqWo3s3QrKENspN4nxtCrmKBjgrPzWqLhi
+         zquw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798166156; x=1798770956;
+        d=1e100.net; s=20260707; t=1798167445; x=1798772245;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=E93lkHn5AIivabH5o49N5gbXfHQFpNRdd0lUAW34DCE=;
-        b=hXmFYeANiD366FIQzx3W9or4WDeE7a6mHQCkdGjhjISVRWPiJoibkMJMF+vqdegpI+
-         WPdroFzmwcJpAW6bYopKnc7Nrx1NjFZ7wx4YMWe3Pd+OFrXEKPpBTGqAWVKh40ufp2J6
-         Wm1GK7K0WHCi0wkTMU0V8JCX2kM0bTIDFKeTpnVLgFzOg2sqDIocwM84zApXxy7SSs68
-         IYUrhsyDw+nFDw/gCR9VltQYun0SQ/jHLvx8HZJ2nBCDgL199pUm6VNGwo9Hn+hutN2k
-         MJWwowDtXw4MDvooS5VA+/eKRXw9LfZcD571ScwDFPs8YoyUiJTVk4U7RyfdximoSPIR
-         /pZA==
-X-Forwarded-Encrypted: i=1; AL+hErENnqobp1S4wT2COyGJ8yCkCaq0kMTcUIiWgGhA2u4pLDzP5sk49YA+aMc09DdlcseSYZQz7DnCPupaNEbB/prd@lists.infradead.org
-X-Gm-Message-State: AB4q+uFTe44QIOG06vwwNtR/6T86cZsDWo4Oho7Bpgs2Ms1GLRuNqV62
-	922Ac1KBqRoiU3735o2IJgEVgh5nLS7BeSzSz5TL7079FSIc5ZPCHi1t
-X-Gm-Gg: AZFdTZevu+x0oy4NcGTwuOixscqBqfLrgwKoiJhbNE0Pe/o0kg/yobzOMIyjPTAMmiB
-	VJlqOhGQj5gIiqJ9cbPx0VqOWfUncPOJMqPGikv5V2+FaEMrrfwjemc21dVwZZud57GyRfrvAmY
-	6uBn+rLvOUXnikBR5H9cHFTb6uAWYxTptZ9/guudXDMOF26vkXEdS5DrinURYc0DZwBD9x6NUC5
-	+X34WAtZ5RfzYiPqxvV8EOjviaDgfVHGILKwbuBfazne8K+V9xOkBvCdjm6Dl8QW3mRLjZKzyV/
-	8hW1nusTQTqwnMWRs9yB5Nivx/aswx77U0hZ/x5kwkZzFr0d7u234mbPXSNAP0Hf67ET1rtcgsU
-	TgizQ9GpHv/CsZ/j2vFSiEqgclEadDWL9QYKNMK0zKkhbiGyAkepKi6UYFpFCtWk5nDHHRbNE/r
-	tlsSuXDWmVU6Wa5hGKyswKipylx/BbsT6Y1ZY+zBYFI9i6o70klarIF1OdXLsMlqxyPUuOGvpD4
-	5wxBERH+lp/G0VE6q58lLBbAeGWeNsRhf4WtxuBDnXq4Y9oGCSq2gDwgBdy4/kDbQWN3ce9C4Az
-	bU+Uhv7Axy3gTvPUPUbcrSmxdTDC073kPPWtsQ641KWhCfUwmhwEvQTVg/qwJCP5xYV/+wxmlSR
-	D4dr3UoRq+G79CXBlKygGuxCukJ2bfP9Fvez03cZ02Isvp0o+GtoqRgGA
-X-Received: by 2002:a05:7300:2148:b0:38d:1c2:d945 with SMTP id 5a478bee46e88-38d01c2dae6mr13476081eec.17.1798166155658;
-        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
-Received: from Gris-Laptop.cdoffice.cucloud.cn ([112.193.201.195])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f6d75a8sm52647896c88.9.2026.12.24.18.35.50
+        bh=WNrV/XAquRUL+a1nIdv1SG31j5q44uKSL6vJzxg+a0o=;
+        b=qeu+y8X5HdlXcvcHOS431lxUm37oI7QWiE/7vl7c8S2j6I69I61ENl9nw8hhUTnJHK
+         LgWMmAdA3H+4SNPZ0hLBxqcBa0wlqEuv4MAnlVIkJVMCnQhuPh11AxV4hfGUpsjnHkO8
+         KwrvvCrh7kR2HwQyHQY5drWp+A1dxsCUS8JNCbEYDBKf0E8WSU35yavIgwOybXTKCCCM
+         CiO+gTC9Vv7Q/uwuyj8al89B7tyV413364CGWuLXURnfqj3GAMqn7NqXFgkOFBRs2gfN
+         W1k26sVmGUYmsMNm9Ynoe5Y+pOGOubXpct1ZNT0wVK3wS9S5LRwyDPjbyAQF9uK+4Ja6
+         VzVA==
+X-Forwarded-Encrypted: i=1; AL+hErFQsMl1vskQoDWAHZO56qNomYl9pVcQRYPDxcOE1QZkGWJIVzJA4NZn2UBr0jjPgt+NE+es1sh01Ztw9MZIdy3A@lists.infradead.org
+X-Gm-Message-State: AB4q+uHlbsaGBfgb8YyJkvOEtI+M+kDJUab4gJmdldGWvDDsKPn9BBAt
+	D6vnUv+Cl/wdlPPMqd+xlsfk0bl3mfWhV7cibMQDOjzYysK4pdb2pIyK
+X-Gm-Gg: AZFdTZe/6J1OpMUhwanitPBnEQ9ypwRc3TPvbJdWPO6U7CL2iJm5eY9LEm8ACVHShZh
+	8dSe/bo8sv95NyW6qTMbYIpHzDzx21ISVOy7taIa5dEpOpjHaiDl9rhxc3ix0zkCANk/BeaSGTS
+	SgYaXpkN0Pd2jklABU+rMk3ksYPc7TxMpE1fhVQAlaNRJY4TGePjfgerk2DTCSTD2UCfTVoqQAO
+	4rcAt9zRug3FnaKCxAaY6PuLl19A/YoOZbvdFSoQHfVTLpApRPQYVu0MMWpHwQ1BMO9kRP0vcER
+	VDptkj+Cwof1WvGAWN89v0eF27N3df3Iq5/Q34DlSQd6nImwXcwgXdzWSrTrcEHV+f70iqrilr+
+	aO4cKZ0+yunOZLvaO8ZNzwi1mui0jwTURpTUxkYuP1h3xbvIwvYMROGCgSd/jQqKsqIMOz2XxHP
+	lE/1VZbW198uHzXVABSIpMO2lf3RkXvjeCROPtTMyFw27CwHG9MosWPHXL6YRBcKkZO8W/jR1NH
+	o66l9akesRWQj6I8WjCdVYd0cuQ8COKc8QXYARL7FBARvHoaOLUqeKfto0jhCc1GxcIhTBGYFaI
+	4nqStesEgTtndPbZmjtQtHEfqUy2z2wKXJi97mSGe+Ks/NAV0Yn/HL0=
+X-Received: by 2002:a05:7300:8c2c:b0:386:ab5a:d3f6 with SMTP id 5a478bee46e88-38b278e3623mr13458752eec.19.1798167444798;
+        Thu, 24 Dec 2026 18:57:24 -0800 (PST)
+Received: from yyh-VMware20-1.. ([45.32.131.238])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm11324537eec.20.2026.12.24.18.57.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 24 Dec 2026 18:35:55 -0800 (PST)
-From: Gris Ge <cnfourt@gmail.com>
-To: Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
-Cc: Gris Ge <cnfourt@gmail.com>,
-	Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	JB Tsai <jb.tsai@mediatek.com>,
-	Quan Zhou <quan.zhou@mediatek.com>,
-	Charlie-cy Wu <charlie-cy.wu@mediatek.corp-partner.google.com>,
-	Mark Anthony Agarro <markanthonyagarro@gmail.com>,
-	Leon Yen <leon.yen@mediatek.com>,
-	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
+        Thu, 24 Dec 2026 18:57:24 -0800 (PST)
+From: Yanghan Ye <yyh94306@gmail.com>
+To: Lorenzo Bianconi <lorenzo@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH] wifi: mt76: mt7921: fix use-after-free in CSA worker
-Date: Fri, 25 Dec 2026 10:35:28 +0800
-Message-ID: <20261225023530.75263-1-cnfourt@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	linux-kernel@vger.kernel.org,
+	Yanghan Ye <yyh94306@gmail.com>
+Subject: [PATCH net] net: airoha: ppe: filter shared GDM port MTU by PPE
+Date: Thu, 24 Dec 2026 18:57:17 -0800
+Message-ID: <20261225025717.103336-1-yyh94306@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_183556_894295_794C020C 
-X-CRM114-Status: GOOD (  14.61  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_185725_985770_B9D2FC2F 
+X-CRM114-Status: GOOD (  12.17  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -123,87 +113,78 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-`mt7921_csa_work()` reads `dev->new_ctx` under `dev->mt76.mutex`, but
-`mt7921_add_chanctx()` and `mt7921_remove_chanctx()` update the pointer
-without holding that mutex. The worker therefore races with a concurrent
-teardown: mac80211 frees the reserved channel context (calling
-`drv_remove_chanctx()`) before `drv_abort_channel_switch()` cancels the
-worker, so it can use a context that was just cleared and freed.
+airoha_ppe_set_xmit_frame_size() aggregates the maximum MTU across all
+running net_devices attached to a GDM port and writes the result only
+to the calling device's REG_PPE_MTU(ppe_id, index). When a single GDM
+port hosts both LAN and WAN net_devices and PPE1 is enabled, LAN
+devices use PPE0 while WAN devices use PPE1, so aggregating across all
+port->devs[] leaks a WAN interface's MTU into PPE0 (or vice versa), and
+a WAN/LAN role swap (via airoha_enable_qos_for_gdm34() /
+airoha_disable_qos_for_gdm34()) leaves the vacated PPE instance stale.
 
-`mt7921_channel_switch_rx_beacon()` is serialized with the writers by the
-wiphy mutex; the worker is not.
+Snapshot airoha_ppe_is_enabled(eth, 1) once, track the maximum running
+MTU per mapped PPE instance across port->devs[], and update every
+enabled PPE instance's MTU register for that port. When PPE1 is
+disabled, all running devices still map to and update PPE0 together.
 
-Protect `dev->new_ctx` with `dev->mt76.mutex` in add_chanctx() and
-remove_chanctx(), and validate it under the lock in `mt7921_csa_work()`.
-Keep a local pointer so the context can neither become NULL nor be freed
-while it is being used.
+Spotted by code inspection while auditing Airoha AN7581 PPE offload;
+compile-tested against net with aarch64 GCC 15.3.0 -Werror and
+hardware-verified on an Airoha AN7581 board (Gemtek XR1710G, Linux
+6.18.68) by reading REG_PPE_MTU(0/1, index) across GDM1/GDM2/GDM4 MTU
+updates, confirming both PPE0 and PPE1 registers stay initialized and
+isolated.
 
-`mt76_connac_mcu_uni_set_chctx()` tolerates a NULL context by falling
-back to the current phy chandef, so this race does not always crash, but
-it can still dereference a freed context and silently program the wrong
-channel.
-
-Fixes: 8aa2f59260eb ("wifi: mt76: mt7921: introduce CSA support")
-Cc: stable@vger.kernel.org # 6.14+
-Signed-off-by: Gris Ge <cnfourt@gmail.com>
+Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
+Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
 ---
-Compile-tested only; I do not have MT7921 hardware to exercise the CSA path.
-Reference: https://lore.kernel.org/linux-wireless/20261025140123.12056-1-cnfourt@gmail.com/
+ drivers/net/ethernet/airoha/airoha_ppe.c | 24 ++++++++++++++----------
+ 1 file changed, 14 insertions(+), 10 deletions(-)
 
- drivers/net/wireless/mediatek/mt76/mt7921/main.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/net/wireless/mediatek/mt76/mt7921/main.c b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-index 9b13e9c25cf3..6a575a2763f0 100644
---- a/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-+++ b/drivers/net/wireless/mediatek/mt76/mt7921/main.c
-@@ -1394,7 +1394,10 @@ mt7921_add_chanctx(struct ieee80211_hw *hw,
+diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ethernet/airoha/airoha_ppe.c
+index e1f7a90..f055df7 100644
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -104,8 +104,10 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
  {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
+ 	struct airoha_gdm_port *port = dev->port;
+ 	struct airoha_eth *eth = dev->eth;
+-	int i, ppe_id, index;
+-	u32 len = 0;
++	bool ppe1_en = airoha_ppe_is_enabled(eth, 1);
++	int index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
++	u32 len[2] = {};
++	int i, ppe_id;
  
-+	mutex_lock(&dev->mt76.mutex);
- 	dev->new_ctx = ctx;
-+	mutex_unlock(&dev->mt76.mutex);
+ 	for (i = 0; i < ARRAY_SIZE(port->devs); i++) {
+ 		struct airoha_gdm_dev *d = port->devs[i];
+@@ -115,16 +117,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+ 			continue;
+ 
+ 		netdev = netdev_from_priv(d);
+-		if (netif_running(netdev))
+-			len = max_t(u32, len, netdev->mtu);
++		if (!netif_running(netdev))
++			continue;
 +
- 	return 0;
++		ppe_id = !airoha_is_lan_gdm_dev(d) && ppe1_en;
++		len[ppe_id] = max_t(u32, len[ppe_id], netdev->mtu);
+ 	}
+-	len += VLAN_ETH_HLEN;
+ 
+-	ppe_id = !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+-	index = port->id == AIROHA_GDM4_IDX ? 7 : port->id;
+-	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+-		      FP_EGRESS_MTU_MASK(index),
+-		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
++	for (ppe_id = 0; ppe_id <= ppe1_en; ppe_id++)
++		airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
++			      FP_EGRESS_MTU_MASK(index),
++			      __field_prep(FP_EGRESS_MTU_MASK(index),
++					   len[ppe_id] + VLAN_ETH_HLEN));
  }
  
-@@ -1404,8 +1407,10 @@ mt7921_remove_chanctx(struct ieee80211_hw *hw,
- {
- 	struct mt792x_dev *dev = mt792x_hw_dev(hw);
- 
-+	mutex_lock(&dev->mt76.mutex);
- 	if (dev->new_ctx == ctx)
- 		dev->new_ctx = NULL;
-+	mutex_unlock(&dev->mt76.mutex);
- }
- 
- static void
-@@ -1501,6 +1506,7 @@ static int mt7921_switch_vif_chanctx(struct ieee80211_hw *hw,
- 
- void mt7921_csa_work(struct work_struct *work)
- {
-+	struct ieee80211_chanctx_conf *ctx;
- 	struct mt792x_vif *mvif;
- 	struct mt792x_dev *dev;
- 	struct ieee80211_vif *vif;
-@@ -1512,8 +1518,14 @@ void mt7921_csa_work(struct work_struct *work)
- 	vif = container_of((void *)mvif, struct ieee80211_vif, drv_priv);
- 
- 	mt792x_mutex_acquire(dev);
-+	ctx = dev->new_ctx;
-+	if (!ctx) {
-+		mt792x_mutex_release(dev);
-+		return;
-+	}
-+
- 	ret = mt76_connac_mcu_uni_set_chctx(mvif->phy->mt76, &mvif->bss_conf.mt76,
--					    dev->new_ctx);
-+					    ctx);
- 	mt792x_mutex_release(dev);
- 
- 	ieee80211_chswitch_done(vif, !ret, 0);
+ static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
 -- 
-2.98.0
+2.43.0
 
 
