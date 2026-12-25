@@ -2,105 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE020606A334
-	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 14:57:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DEE4606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Fri, 25 Dec 2026 15:06:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KmbbrBva;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EVt5KsnS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=labCcYF7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=LN+y7pN2yA8sLI+sDY3G3W1mVnp5H8TWu7xX/k6xDO8=; b=KmbbrBvaeRqBzd
-	neKUpAz+AX+LhV12szzLsOFKEv+C5ECnGL4MrTXPjw6xfVaowGbqP+gQ+ks9DVzny+an0JMdmDHVL
-	B4GXxQ/Wej9bx8zyElUGuEdic8eHRPN7OXhzhxdnULa5IAIPYgC9BlEzVmuY07LKEdqXObaXsJ5ld
-	LrxIygwrMILz4RXsDRiyfGyaD5F9F4swtusEQ/HOIAOGG8KV9OpRK6lu9+FwiD7ZVD/GEF1Y8xQXF
-	y6DG8oy7CEw6OfdfqLIOMg83rNkvS4MK6SziySfwitwIQXML9PolZ7wc1pR3Cj0ph/6Eql47tmY+u
-	MjhNEyAxT3dX/VuzZMVg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=9+uJJ9aQEfAEK5agYhYEW1SgalxaGyT1jK8bx3uZdOk=; b=labCcYF7apHG9aM5LK84ajaz37
+	Ynu4dzVHEhgieP5l9NTlHXTRGHrtqYPcl4qWb2y1QJ2Nj4mcdj+DWwZdb3R+5Ag8XrVQNbGcbsBux
+	Qf0oq54lcGk5JNOlAueh8tfhz/KwQsZ8vTul391a8vlpNXp6H9Vv9tMzwOlcNXNTyDW6SI6ztSEZt
+	I5pPRmHECR6ss1g+4RjyA2ITmtFa6ZjsaPsj7Pn9fI0yyMMZ4fMvhhUcoOBqenAm2M14OPakZ4ik7
+	ob8UyvrADhyh05mYCIFOYF10QnV8EWSCJUZzsa5U05xQcD1pjZfDAchZkioif8UlxXzHaec3po/sp
+	hRpOexbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh6jD-0000000GSYL-3nzr;
-	Fri, 25 Dec 2026 14:57:07 +0000
-Received: from mail-dy2-x0a.google.com ([2607:f8b0:4864:36::a])
+	id 1xh6rl-0000000GSlr-0L7P;
+	Fri, 25 Dec 2026 15:05:57 +0000
+Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh6jB-0000000GSXd-1AMD
+	id 1xh6ri-0000000GSlS-0k3R
 	for linux-arm-kernel@lists.infradead.org;
-	Fri, 25 Dec 2026 14:57:07 +0000
-Received: by mail-dy2-x0a.google.com with SMTP id 5a478bee46e88-38a757dabf8so1262785eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Fri, 25 Dec 2026 06:57:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798210624; x=1798815424; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LN+y7pN2yA8sLI+sDY3G3W1mVnp5H8TWu7xX/k6xDO8=;
-        b=EVt5KsnSQYekvHCqtSgwoZVoluRyweMJBHhzsXewOeVOmLvXxdl2bSieaxaKCmS1Dq
-         2e60ODXE0XhHDSRrMfFPTYzGzuYVHat7iOYW6EA7lQvjJjaoAIcfcF7/VLylHT+MMiBY
-         9MbtYgmrMW2BRWrX/hiR7YsUbfZUD/wVEJfi4XPiEiyeeai/RCg/h9vv84W6ukdshG+w
-         3f6DvJWkY1TXXSeUipmiTUPK4UpzmVQVAIb3dZfgE2jcmSupWUK5nNcktmkp1lepw+Yy
-         fLi+5BEG1kh8TAOssFPBQBuD3kHpvN/RJH8rha/yw7RI4pNFTbZ+UY//LriOxnpTbwSy
-         CmRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798210624; x=1798815424;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LN+y7pN2yA8sLI+sDY3G3W1mVnp5H8TWu7xX/k6xDO8=;
-        b=UKizmQL8F7r9E4y6FsS2wUKcoXsot9uHIPsPccmWLkzjNHA7LGr3YtTvmXvGk0D8lC
-         vLjRYvwrfjSQV+EAlAnHPd/ttJ6a5JI4Jtysg8emRn3LGnvWlFz1iDLFgai8S/jKpYgC
-         AxI+veGk2h1oS2CL3/xzPgiiTLTpzKVoSezapLafa9kpnZ4XTp5KTLlW+3fdIPgnhiKQ
-         frMRxocQOKX1LhfxI4tSLvIP87RW59pfv9atr25Rc5EfLzTeiO3LTTsVVQ6a2prVZA8B
-         7LQ9gVXcrw8kgkht2ZK48RoZfU9nddmyBY5RX1hykraoDE3KBWAcn9PWn6gJ3W23FeoN
-         ETzA==
-X-Forwarded-Encrypted: i=1; AL+hErHJMCrtlafQbFtsHgwa+yLj51Apz0k+ejTe0yhXXk0idtAgrawG/wfWrebx6C6h9BCQsaeib3zsNvH2NijNOZ+f@lists.infradead.org
-X-Gm-Message-State: AB4q+uFdKU2etObQDvMY83rnN8Wu6uTylGA/K1kM60IoUJ+PugKrzSrt
-	7Qwl+Hb8gB4OW6K/U/kPmyt/M9sNXDVLgA9QWyWqzRUyVUQRosHZUvxX
-X-Gm-Gg: AZFdTZdyDdoldT+jMr5Msa4Au57YUOgO8ZHrXKzgXVWZuHj2JlZ13xAdH98AyQQABri
-	O1JCRup31Q+gW8HUioE0iUD47bZYEmv1RePwGBoZX6WZVavqBQs9+NdgWSOM/jCxS8PWSNHQyE8
-	bYrqa39NSXL18x8grExQzbCS3vK6q9F5kguLdguv5s+vyuWl2obIfZy7NZ5/eiJLV7mzuVD/vwz
-	rQ2w3J0kQs60jEpvTnaqFALsaKmLNIMcOn1Uq8fb58m5VmPHmQgSYHZaRxhqKk/gdtp07IyURe5
-	HEd9vCQ+lRXcxRx5xS1NwAlGCOEBuu7D8Qcr4H5c1ryWu4xsjXIg9gk8wSVLuzTtLjjdYfCb522
-	l+8sYdk2mYjKvXnXdf053PX9InntU3AzrtwRIiQiTSdmEUQz7I9T1mvSC6WT+Tu4mhKCB2Pr/qq
-	cLkv5Bg390spCKGz6G1T7lDukdH517+GmZfxF5n7div6xByiUNE7Jq2kRGA4vGEuGCmvDeu8Do7
-	iIbnOxKj2iMgei+AmWKZVVLlHxNMZo8hPvs6tUL9quMPHYyhxRzL4503XxXoakMYT6SZd605GA5
-	2JEN+Aq6uIfnC79zs31v/tvWiyB+ua4OaEI29g/sDkhmGQgfVTU9XUKVz+6phCKaE38RTfpOd7Y
-	v
-X-Received: by 2002:a05:7300:434b:b0:386:b745:ac60 with SMTP id 5a478bee46e88-38b27831528mr16352472eec.18.1798210623678;
-        Fri, 25 Dec 2026 06:57:03 -0800 (PST)
-Received: from server.lan ([103.213.4.52])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm58724035eec.4.2026.12.25.06.56.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 25 Dec 2026 06:57:03 -0800 (PST)
-From: Coia Prant <coiaprant@gmail.com>
-To: heiko@sntech.de
-Cc: andrew@lunn.ch,
-	bigfoot@classfun.cn,
-	coiaprant@gmail.com,
-	conor+dt@kernel.org,
-	devicetree@vger.kernel.org,
-	frank-w@public-files.de,
-	krzk+dt@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	linux-rockchip@lists.infradead.org,
-	pgwipeout@gmail.com,
-	robh@kernel.org
-Subject: Re: (subset) [PATCH v3 0/6] arm64: dts: rockchip: fix GMAC clocks and USB OTG power on RK3568 boards
-Date: Fri, 25 Dec 2026 22:56:50 +0800
-Message-ID: <20261225145649.3883587-2-coiaprant@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <179538782477.3150822.9311810146574826911.b4-ty@b4>
-References: <179538782477.3150822.9311810146574826911.b4-ty@b4>
+	Fri, 25 Dec 2026 15:05:55 +0000
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xh59Q-000000002z7-1P6L;
+	Fri, 25 Dec 2026 15:05:42 +0000
+Date: Fri, 25 Dec 2026 15:05:21 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: wens@kernel.org
+Cc: Enzo Adriano <enzo.adriano.code@gmail.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Jernej Skrabec <jernej@kernel.org>,
+	Samuel Holland <samuel@sholland.org>,
+	Andre Przywara <andre.przywara@arm.com>,
+	Norman Herms <dockseed@proton.me>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>,
+	Alastair D'Silva <alastair@d-silva.org>, linux-gpio@vger.kernel.org,
+	linux-sunxi@lists.linux.dev, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH] pinctrl: sunxi: Fix automatic voltage detection value on
+ A733
+Message-ID: <179821109342.3559438.2839600250701466742@makrotopia.org>
+References: <20261221131357.2904549-1-wens@kernel.org>
+ <20261224-0345Z-a733-pinctrl-auto-reply@gmail.com>
+ <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGb2v64589urv4Uwek-i_j_7ZZWysQRos6d2joO9-Bi0vN+G1Q@mail.gmail.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_065705_319638_36F08E56 
-X-CRM114-Status: UNSURE (   8.30  )
+X-CRM114-CacheID: sfid-20261225_070554_220789_D785B881 
+X-CRM114-Status: UNSURE (   8.55  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,24 +72,61 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Heiko,
+Hi Chen-Yu,
 
-Thanks for applying the series.
+On Fri, Dec 25, 2026 at 01:29:57AM +0800, Chen-Yu Tsai wrote:
+> Norman, Paulo, Enzo, Alastair: could you check VER_REG (0x03000024 with
+> bit 15 set), GPIO_POW_VAL (0x02000048) and SGPIO_POW_VAL (0x07025348) on
+> your A7S / A7A / A7Z / Orange Pi 4 Pro boards? For example:
 
-I noticed that patch 5 ("arm64: dts: rockchip: fix USB OTG power on Photonicat in battery mode") was not included in the applied subset.
+Orange Pi 4 Pro (schematic v1.3.2), your sequence, read on a running
+Linux after the regulator core had disabled unused supplies:
 
-Could you share your thoughts on that patch? If there are any concerns or changes you'd like to see, I'd be happy to update it accordingly.
+  VER_REG (bit 15 set)  0x19038101 -> bits [2:0] = 1 (Rev B)
+  GPIO_POW_MOD_SEL      0x056dfaa9 (as set by the kernel, see below)
+  GPIO_POW_VAL          0x020ff880
+  SGPIO_POW_MOD_SEL     0x0005555d
+  SGPIO_POW_VAL         0x0000000e
 
-Thanks!
+GPIO_POW_VAL and SGPIO_POW_VAL per bank, with the supplies from the
+schematic:
 
-Best regards,
-Coia Prant
+  PC, PE, PK      00  1.8 V (CLDO5, BLDO1)
+  PD, PF, VCC-IO  10  3.3 V
+  PG, PH, PJ      11  1.8 V (BLDO5, CLDO5, BLDO2)
+  PI              11  1.8 or 3.3 V, fitting option not checked
+  PL              10  3.3 V (ALDO1)
+  PM              11  1.8 V (CLDO1)
+
+So the low bit follows your Rev B description, 0 = 3.3 V and 1 = 1.8 V
+outside C/E/K, and the high bit is set on every bank with a field
+outside C/E/K.
+
+PH is a 1.8 V bank on this board: RGMII to a YT8531C whose RGMII I/O
+runs from the 1.8 V rail. Writing only PH's field at runtime, and with
+a kernel that sets PH from its 1.8 V supply for 0b11:
+
+  0b10  no frames in either direction, stmmac TX watchdog
+  0b01  traffic passes
+  0b11  traffic passes (35 MB copy, checksum match)
+
+That fits the Rev B table: 01 auto, 10 3.3 V, 11 1.8 V. So 0xaaaaaaaa
+breaks Ethernet here, while 0x55555555, or 11 taken from the bank
+supply, works.
+
+PC carries a 16 MiB SPI NOR at 50 MHz; there is no eMMC. Full-chip
+reads passed with PC at 0b10 and at 0b11, and write, erase and
+read-back passed at 0b10, so the NOR does not tell PC's modes apart
+the way Norman's HS400ES does.
+
+The values were read with the help of a coding agent; I reviewed them.
+
+Daniel
 
