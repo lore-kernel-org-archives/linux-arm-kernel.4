@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90FF0606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 17:00:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A600606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 17:03:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ykmdye2S;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g9AC84MR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jKjPeSzu;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bSwFeg1z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,82 +14,87 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Dmw3fr76LEO+sadKyAbaipgyHxIVb0Bnp+cLHUvy1XY=; b=ykmdye2Ss6lqmsAECsAjK2ZDR9
-	r3QVdyfZYeqiTrdyOHvtS/KGdk5Gfgn9UmpT7Vx0Z+X8NYKpPrC4PzWiEY+PXMmwrDKs20YDyyDx0
-	cy/pI2ScKRZYNdWZpTu3kOZ9PE+WjIbUzcNqOEaBrF54zuL7kAvOMCBshaD9i+u8nNhI+KPl6VZDB
-	48SEwW09a9sN6Fu7N/ZogTZ1qAxIvsowEZy5BBuPx/5slPQU7zSr0c5/mxL79p/437nFt6D9pb1t1
-	kL6kwEvhkeD2WvTBGMOL6HtgCBIX9i72cd3x0lkTbHU+LmVhhLC3lJZMkRMrtV0NrPfiOLMK9EphH
-	dmgVRuVA==;
+	bh=ojypssfMUTkMzEX7fMR3a35QPIJgawf6MT7coS/N7Uw=; b=jKjPeSzu6JUa4zQTNEFR/cEZrr
+	TYg+GTwv/FxsW6fBnpbDMr5U5Pp1u0xsNm/9SBps6QPM1SoCgzHNFnoQ0qnfPRWRkurP4CsP55cPi
+	/eUNqpJFTB4Fg1ktRwEgSUIamiVf7PD1+6KTZXQNdABR4PI3mzYQQOOEWbaY2SIns+3w/hK4jQG/O
+	yjRkE1r4jQ90YylCA2idANXKW/HS88upwvPXHTTq+85ihKocGr1pnRgcI82N4FduJ2TmhVUSao7Rp
+	L4G+kF4wBB5DgLYh9zTEYPTQDUAWs5zsD747x7eAFcR/THIHV+3eR+t/70AC8JRocigoHCJ4WW/MA
+	/AlZJmgg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhV7p-000000001FN-3e5U;
-	Sat, 26 Dec 2026 17:00:09 +0000
-Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
+	id 1xhVB1-000000001Si-36UG;
+	Sat, 26 Dec 2026 17:03:27 +0000
+Received: from mail-dy1-x132d.google.com ([2607:f8b0:4864:20::132d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhV79-000000000ws-3rda
+	id 1xhVAy-000000001SH-2yiy
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 16:59:31 +0000
-Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-38aa42d64daso6840843eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 08:59:27 -0800 (PST)
+	Sat, 26 Dec 2026 17:03:26 +0000
+Received: by mail-dy1-x132d.google.com with SMTP id 5a478bee46e88-38adbe81e8dso5141618eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 09:03:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798304366; x=1798909166; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798304604; x=1798909404; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Dmw3fr76LEO+sadKyAbaipgyHxIVb0Bnp+cLHUvy1XY=;
-        b=g9AC84MRfe5saOp5+VFg45lnuAo2nn/U6vZEHgj2cVdmMglpEDPrG/qOASdaimIS3y
-         Ylx1/Ub31B8t4xLy1wnTpN5k56Hl3PCSwRve8rnNK/K96tpxW8B4RxI4s1sAvCYdm+ct
-         PuvYEXroQ2oLCJ5FSdl65yvfGw0XfMfDkwOv5iInYhKGLxk74NMAa+jdNCncuwQJZuA4
-         TDquuN0gQca7PmHgEHusY0LTodBtEGk5Fj2Fc2NGSKiWa3MmxSlQmD789v18MNapJ6DZ
-         xcD5cfs18qOh5/qbEnj7asO/MOrhCNifZ7fKtgxsppnMRD6LceRflISwg/kQWyfDO6KB
-         ZgmA==
+        bh=ojypssfMUTkMzEX7fMR3a35QPIJgawf6MT7coS/N7Uw=;
+        b=bSwFeg1zY7zoEW/MeKJ92Vo7SIpUyS2wPmR4Sk2BcEIWSXRXEBjteB/0KTaAz6Bl7S
+         Pj6BZCUE5xLOhNdiTWy1d0MWBcFai2zWAMxfrAwyegLHglTqC6UzlmDZYNOO3aThUNks
+         UAw7EvK31yhn8VkD7Q5i4AF8Oo9UL1MSY33PgjcM0kzgI4qY9OqSgpQC9DAgFUPZ7qxn
+         sdIl85T1fOLQkRV+fYDVSktozQJ7g6lRLUO9lvdk2qgsrTJ0mkn32MWTUZs1ztlUeYjw
+         n7TMPPzl2Udk4hLItbZ8qOQuhOHBatmdm96BN2ktwe96iILbQmWVbC5UKKIPBW1NK5B/
+         uFAw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798304366; x=1798909166;
+        d=1e100.net; s=20260707; t=1798304604; x=1798909404;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Dmw3fr76LEO+sadKyAbaipgyHxIVb0Bnp+cLHUvy1XY=;
-        b=rd0lbQs6oyVXh1u3Vh5ftg7m+tDUK2QGjTfV3gAXZBLYhrRYeFY9AboH/xb+CwszRu
-         JtD6MSfEI07p9NbWQLMvkY7J/oEUJeF31RDej/WlObVrqHG1VuTqGxkBvsBqMJEWUzJ/
-         3qvwG9trigLyYEjxjz1HyZqVpF2ZSrte2EDDLjGxo0/rLIg7czCrgkSA0IGEfxJdZrXP
-         jEau7RCQket1SQoY/tLwY5J74Gp1nmXLWampSvFqu6n74e+K+T1pZ3smd4HykNgWHdDT
-         m/py2M6eheSBky78d9Q7nKs3TJqxuURo7PYxlxzJiMcYb/tfu4SLr3sNNb4YknwwQybR
-         TRrA==
-X-Forwarded-Encrypted: i=1; AL+hErEQUt+OJOiqjokx/D5uTop0CBG/q+WBVqhT2dWlbbrgQY4hYpMMqLj/EAXL93I0yX4gG8moQNOFSQ8Mrfy241Hx@lists.infradead.org
-X-Gm-Message-State: AB4q+uHF84CFlIeaM3JrzE4e9II68pDezQOmwifn6pL+E1Is5EEwskdS
-	GPKYQCV3FI7MJ8y3OF8keWdriJagVbPTba/xJVrcrvWHANF7TzBcEh1x
-X-Gm-Gg: AZFdTZffjQVlTVcG8ADhCFUfMxi6TncC9fzKpgHcMmEf2d+6d2K8WIzsDmeXOFT59jO
-	sFfQcxn9cgFgGhh2WCv9cpDUKq19TJthSA07LjxqdsgK6lFxmaj0268mds2vxds3pM0J08+TY9R
-	7XH2aJbqpQ0A8oT+r7a376d7/8pTiC+l9usiaNE9fWTlRa8rEYU/Z0frlRI8P+BW+oa+I7At3q0
-	A9ufvGDCR6cL8kqy+G/kmtOm/pQk/OY9+0BS/DshuchtYQeyW7JilPn67ZCquvGE8X62t7Yl2KN
-	G8aWxYloA8lgJEA7xPrkWhd2Z79Slp6v5Ar0WGPZw/NAQunaMV/hH7GnxHZXLVnMBvqc4+pmmN1
-	qcU7C7cIb7IaPXAyG6A8r9LgGqYc5z2bWwOegaslE1rv2fgOHc7ke7anlTbTp2zwI6P278od9m4
-	ocpsNR9lFswLknrDQqkhup0j9tVWgWLajj57cOv5bnJXv7LWlcs5d/+V6NiJbeuxIFA+LLpWh9o
-	Vck+N7Q7kbbPHVjx2eRx5+iXYvNv1MZ+w012T1H6wRjpwnwNixi1vK3z+yTnXrg1M/j7xsNhdge
-	gQtkUJfSHvMlgWCsEysiqjpW26N6AsUtmStTdikE60haJ2MlHZZttanxxguh+vvUNuuWYpE8c/B
-	gPnyF1tVKObSmcTLj5crMvgF5t0Te5oGfqPb88CvvijsSqGYwA3ZmpTu/ttK6SN49q1MoKw==
-X-Received: by 2002:a05:7022:b151:20b0:1c1:56af:d37a with SMTP id a92af1059eb24-1c9b75ff024mr12959126c88.11.1798304366326;
-        Sat, 26 Dec 2026 08:59:26 -0800 (PST)
+        bh=ojypssfMUTkMzEX7fMR3a35QPIJgawf6MT7coS/N7Uw=;
+        b=OqMrJfiAAyNrMuyrA6XFu2VH77RHXda1s0JaDpKEHn5pZvVSAGp/7ISHHu8JC0mFNc
+         Se57+04w0vr4UQVirkXBm2me2dMKOm2a970xXL7YRT6rUu1D8uoOazgV16Cd56li8L5y
+         XmlgSjXbi7GlZuwGNDEFdEOFR+xiVU+q0DdyNEpJKv4jfjL7v/TS3IGIYV9N98hw8R+p
+         zB+bbPfmvHCpDRIN3W3EdVfTz7BqJpYNiioMdNDiI8HwLAuyBBgk42gBuoysviWlYJ2y
+         yMIUeePCgU/97yot4nk6buEdBX9V25LejKCX++telqHdU+vrcXShdPX9O1D+FGrWKQNw
+         a9CA==
+X-Forwarded-Encrypted: i=1; AL+hErEXtfje2tAUI/1yjbFrHQZ0g6Y72mQYoM1zYfoCNiYE3q09lE0RKB9e+L9RyWUBQhBNsyDCniN6wHyeP3T4qQlM@lists.infradead.org
+X-Gm-Message-State: AB4q+uEfprSHUkZEAzIqgFYGBrZdyN3cAk6Z+qxFRJFz8rAnIHPEO//i
+	38EPglfDj+0OBkyICWXLXmamBHT07358zZ9X2UTmRp8MauKAF4Lo5syH
+X-Gm-Gg: AZFdTZfoo0rfGEJhHD2OalgW4WDH74UnH6lFYiutGsrk9SCYBhN4qEJppspRVTx7nBH
+	eJFnvv9XTGWAGv+quJsavrHkkEPHvfIjjqEVgv99lKv2Fai5+8FtNmmxUNiy6mGVHmR86on7yvh
+	y7/sUhbHvNMj5aOWHjL8xRgWg9cgc8UCEShTuvqQXnvpVwOv6Y60NowqPQjwM1gUSOOiYZ2sjuW
+	avF2oR1RntY9duNENZKF8RwAF3HxjX7geXOhSToFks/Gu2jdwOzfGpRdLIgEHLFQCNtYxINc4eT
+	en/+TOK+jg7HMGUP7o9I9LNXs758L1W7H7bM75XLMU7sQJHCP6KLThlhIB9ChlzqFcw6NZxDnZk
+	uUxWvBM1Lgk23xf5VS8VBJBHYXvx2BpjuPaKTSTXizJjBQ6pOmQ0FLipwnKQWod9DnUxgD5sszm
+	Za+7xUhrkDWJu09vgC6PD+IgpODnQeb3gylJcNR8RdNivYM1ZUj0zGhuB0nWLSPJB/qwI9kmity
+	p2h3yWurzC6+PkHiaFpAKSmINuvXkZCXo5hJQh2GiL5NZd6/jLaaPQu1FR4fr7ruYaSYgRp5eRu
+	JoPEruo3o/bUORCT0lVHlVcuZfmRZ7/1ElNUYNiZDy9nVxnvNeexTQgLHGlhA6Y16qZxVfgyb3c
+	81RfVKoYiyyXT9ehfJaw3fGbHTejbME5G7Tud9NhsDH8ld0rS
+X-Received: by 2002:a05:7300:8b2c:b0:38a:b5cc:97f7 with SMTP id 5a478bee46e88-38b2787bab6mr20757092eec.28.1798304603529;
+        Sat, 26 Dec 2026 09:03:23 -0800 (PST)
 Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15e18dd03sm69912860c88.5.2026.12.26.08.59.23
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38ab4b131c0sm69829899eec.4.2026.12.26.09.03.19
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 08:59:25 -0800 (PST)
+        Sat, 26 Dec 2026 09:03:23 -0800 (PST)
 From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: linux-usb@vger.kernel.org
+To: linux-sound@vger.kernel.org
 Cc: Aryan Sinha <sinha.aryan03@gmail.com>,
-	Chunfeng Yun <chunfeng.yun@mediatek.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: [PATCH] usb: mtu3: Fix unterminated strings in debugfs writes
-Date: Sat, 26 Dec 2026 22:27:09 +0530
-Message-ID: <20261226165919.2901-1-sinha.aryan03@gmail.com>
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Andrei Simion <andrei.simion@microchip.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] ASoC: mchp-i2s-mcc: Don't let signals skip the wait in hw_free
+Date: Sat, 26 Dec 2026 22:32:10 +0530
+Message-ID: <20261226170314.3166-1-sinha.aryan03@gmail.com>
 X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_085928_032263_C7FC1411 
-X-CRM114-Status: GOOD (  13.99  )
+X-CRM114-CacheID: sfid-20261226_090324_845058_EC4238E3 
+X-CRM114-Status: GOOD (  13.32  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,46 +110,67 @@ X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
 	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=unavailable autolearn_force=no version=4.0.1
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-mtu3_probe_write() and ssusb_vbus_write() funnctions copy the user data to a buffer
-on the stack and then parses it as an string, but nothing adds the NUL
-terminator. Depending on what is it on the stack, a valid value can get
-rejected or read wrong.
+the hw_free waits for the last samples to be transferred before it turns off
+the clock, but the wait is interruptible & the result is only checked when timeout, With a signal pending, the wait returns once and clock can be cut in middle of a transfer.
 
-hence to fix this issue, lets zero the buffers, the copy already leaves the last byte alone.
+So, lets make the wait uninterruptible, it is limited to 500 ms.
 
-Fixes: ae07809255d3 ("usb: mtu3: add debugfs interface files")
-Fixes: 4aab6ad24a10 ("usb: mtu3: move vbus and mode debugfs interfaces into mtu3_debugfs.c")
+Fixes: b87d37d0231f ("ASoC: mchp-i2s-mcc: add driver for I2SC Multi-Channel Controller")
 Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
 ---
- drivers/usb/mtu3/mtu3_debugfs.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ sound/soc/atmel/mchp-i2s-mcc.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/usb/mtu3/mtu3_debugfs.c b/drivers/usb/mtu3/mtu3_debugfs.c
-index 165161423..def1b7dc6 100644
---- a/drivers/usb/mtu3/mtu3_debugfs.c
-+++ b/drivers/usb/mtu3/mtu3_debugfs.c
-@@ -300,7 +300,7 @@ static ssize_t mtu3_probe_write(struct file *file, const char __user *ubuf,
- 	struct seq_file *sf = file->private_data;
- 	struct mtu3 *mtu = sf->private;
- 	const struct debugfs_reg32 *regs = debugfs_get_aux(file);
--	char buf[32];
-+	char buf[32] = {};
- 	u32 val;
+diff --git a/sound/soc/atmel/mchp-i2s-mcc.c b/sound/soc/atmel/mchp-i2s-mcc.c
+index 6a54d3d67..b6a0b46a5 100644
+--- a/sound/soc/atmel/mchp-i2s-mcc.c
++++ b/sound/soc/atmel/mchp-i2s-mcc.c
+@@ -301,7 +301,7 @@ static irqreturn_t mchp_i2s_mcc_interrupt(int irq, void *dev_id)
+ 	     (idra & MCHP_I2SMCC_INT_TXRDY_MASK(dev->channels))) ||
+ 	    (dev->soc->has_fifo && imrb & MCHP_I2SMCC_INT_TXFFRDY)) {
+ 		dev->tx_rdy = 1;
+-		wake_up_interruptible(&dev->wq_txrdy);
++		wake_up(&dev->wq_txrdy);
+ 	}
+ 	if ((!dev->soc->has_fifo &&
+ 	     (imra & MCHP_I2SMCC_INT_RXRDY_MASK(dev->channels)) &&
+@@ -309,7 +309,7 @@ static irqreturn_t mchp_i2s_mcc_interrupt(int irq, void *dev_id)
+ 	     (idra & MCHP_I2SMCC_INT_RXRDY_MASK(dev->channels))) ||
+ 	    (dev->soc->has_fifo && imrb & MCHP_I2SMCC_INT_RXFFRDY)) {
+ 		dev->rx_rdy = 1;
+-		wake_up_interruptible(&dev->wq_rxrdy);
++		wake_up(&dev->wq_rxrdy);
+ 	}
+ 	if (dev->soc->has_fifo)
+ 		regmap_write(dev->regmap, MCHP_I2SMCC_IDRB, idrb);
+@@ -765,9 +765,8 @@ static int mchp_i2s_mcc_hw_free(struct snd_pcm_substream *substream,
+ 	long err;
  
- 	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
-@@ -470,7 +470,7 @@ static ssize_t ssusb_vbus_write(struct file *file, const char __user *ubuf,
- 	struct seq_file *sf = file->private_data;
- 	struct ssusb_mtk *ssusb = sf->private;
- 	struct otg_switch_mtk *otg_sx = &ssusb->otg_switch;
--	char buf[16];
-+	char buf[16] = {};
- 	bool enable;
- 
- 	if (copy_from_user(&buf, ubuf, min_t(size_t, sizeof(buf) - 1, count)))
+ 	if (is_playback) {
+-		err = wait_event_interruptible_timeout(dev->wq_txrdy,
+-						       dev->tx_rdy,
+-						       msecs_to_jiffies(500));
++		err = wait_event_timeout(dev->wq_txrdy, dev->tx_rdy,
++					 msecs_to_jiffies(500));
+ 		if (err == 0) {
+ 			dev_warn_once(dev->dev,
+ 				      "Timeout waiting for Tx ready\n");
+@@ -781,9 +780,8 @@ static int mchp_i2s_mcc_hw_free(struct snd_pcm_substream *substream,
+ 			dev->tx_rdy = 1;
+ 		}
+ 	} else {
+-		err = wait_event_interruptible_timeout(dev->wq_rxrdy,
+-						       dev->rx_rdy,
+-						       msecs_to_jiffies(500));
++		err = wait_event_timeout(dev->wq_rxrdy, dev->rx_rdy,
++					 msecs_to_jiffies(500));
+ 		if (err == 0) {
+ 			dev_warn_once(dev->dev,
+ 				      "Timeout waiting for Rx ready\n");
 -- 
 2.46.0
 
