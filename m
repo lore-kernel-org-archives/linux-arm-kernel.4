@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 989AB606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 21:33:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5728606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 21:39:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dn4SXa6a;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eMtD2jG2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AOOF3PxF;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0dE4Y1bO
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
@@ -14,69 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1wPk4/AOcXJ3zqcKuRoQWkE/XOREQ5bcx5+WHY5oJD4=; b=dn4SXa6aK3deC9bouD/oC5nJYx
-	wFsX5FjSm4FStu2gh0Wl+meN8YFHS6eKXW4ICHxhYfNUu5dvgeTdal2U944E9+OJjwgGeQ/Au8oLK
-	KhxQ76bruRiNB9C0bw+SIYC9vvW+x5Jt4SkOG6V9dkIzBBkrPkbVCR/HlRz13BvtSpoydVWfcWA+P
-	s9m/9h55zP+EKC4799Ko7vOexReaBzOebgGZPgXNfWQWm1cAedEbFmSWsjUvsM6XrpnWClfpaDXzJ
-	LUF/CVBjTHMMZLfZc9MIHypqWZaYGGoqlAtzpy9f0sl4ZhEWneSJkC1CghsHv+LSQpk+4rco0XN1B
-	WvbKdgPw==;
+	bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=; b=AOOF3PxFWhac8UvXtqWqbNKqz9
+	vkL2YboOYSkJ7xKtMS7H1yI/3C1JQKQ/w9dJoShIcTGOCfe9qMYPUWb97zC3V969rjm2Ul04EbBry
+	eV7Lo8IduVO098R7VvNiQwy4dXlrYHW4DWeI2Hgxw0L7nEeF7S+XMd4ZgU2ARf+YeUMGoUir1rE/l
+	qaDPrF1uWhlTJ527lkFXBR1rNendP7aSexdTTZ10cUDj9PEatGuOmI3MyKHZ985hU4OnJ72/vG1rx
+	kiaTvz+NZKgjfw5azIfcMjfa2/eoQG9m+ZRYIxUipd7nAreP/h0JKvQCGgRsOUEl7FkpveIKMg0fo
+	KpgZKfbw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhZOb-00000000Eg9-3n2z;
-	Sat, 26 Dec 2026 21:33:45 +0000
-Received: from mail-dl1-x1236.google.com ([2607:f8b0:4864:20::1236])
+	id 1xhZUH-00000000ErQ-2HEW;
+	Sat, 26 Dec 2026 21:39:37 +0000
+Received: from mail-dy1-x1332.google.com ([2607:f8b0:4864:20::1332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhZOY-00000000EfO-1NNH
+	id 1xhZUF-00000000Eqi-1V7e
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 21:33:43 +0000
-Received: by mail-dl1-x1236.google.com with SMTP id a92af1059eb24-1b546061d58so4127543c88.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 13:33:41 -0800 (PST)
+	Sat, 26 Dec 2026 21:39:36 +0000
+Received: by mail-dy1-x1332.google.com with SMTP id 5a478bee46e88-38ab8092b33so6676991eec.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 13:39:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798320821; x=1798925621; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798321174; x=1798925974; darn=lists.infradead.org;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1wPk4/AOcXJ3zqcKuRoQWkE/XOREQ5bcx5+WHY5oJD4=;
-        b=eMtD2jG2PX40af59MtNRo8lep5I2itn0LDrenYGqDCpSRYz16Lfu1yw89XkaNK+BKZ
-         Jcc9vTVDlXwGmIoyT4HEw6pA5qZgObsClpIL/4NKPLb45jGu2HiH2ENPlhqUDL1dpvdh
-         4yUvx/WXZkeBzcTIgvfNpnTIYPhIriSA7Q+j3IRFqnMr+NHHCNDPZ7pNqYM5t3NlRHga
-         g9pWqe6ayD1r/+4iIw5ptMrIdo3Fr5v9CNtpOSbTqT5X34A/5luwTSwwHWU3l3ltv5w4
-         cwruqPRBtPtIOQGwtkYYmRjNTY1D+0oGVXSQ3OlG4KI6+b4oZslUg9ngnclaOcRSsGpM
-         anSg==
+        bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
+        b=0dE4Y1bOIqJfv+BlhwkUtZBhzKFMcTGLEpRG7cJHQhcVMvsC3GwTqxhrs5hNfP3c4v
+         BJ24SvtHcSnzdQbUE4P9Z3mh+mBiFakHx3DZTaUROCsK2GYW3ntVK4lbqBzR6xNsMwur
+         EqBbnfig9hmxXXTsT/ZlkF6aOv+ZAl3lrnm4YqV88Sp1+TqXk/+o1GqWYjVc24dd496T
+         DGoGz73F1/KobMKpUdAMUVElSC0PWJz0qJz+l+BdkA/ZAtrTvgQ39cF1AR3vAVm2EASU
+         Am61krbmLXntvr1lsAJC+5WFBedwB3qVWNVBavUvxPGXqfRS5HEtxISOmLeIJzgZa4jy
+         URsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798320821; x=1798925621;
+        d=1e100.net; s=20260707; t=1798321174; x=1798925974;
         h=content-disposition:content-transfer-encoding:content-type
          :mime-version:references:in-reply-to:subject:cc:to:from:message-id
          :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=1wPk4/AOcXJ3zqcKuRoQWkE/XOREQ5bcx5+WHY5oJD4=;
-        b=NicqglFML47/E2z5k889Na9+3AO2fts55WsuQz0f4uD5soH9m1pMhQrbPLZetpK+eJ
-         WDYvhHPOaF6OUAWRifaKEiSSiFMOh0qmgjP6DN25px+/ZOkUEBAmdC+3+YArYqzJz59L
-         1mgBx9HxH4BKbpFwOR6zyZZJA3ulTi2L1RCy2msjUBmuXf5ek8e0I0oAvRnj9bOIXJFH
-         NqWs5G26xy+ROhaTvKYC/2dkXbM6/15wHXfv3BOkObvP5Ah+D3t1iU/nVv4sY8pDVkIS
-         JWKmwMRuSkW7pn0BqCcpibFqdOxmNGMlRs9KATteq3BU8ygaz4HxqSfIA4rUTd8U2pUe
-         aIPg==
-X-Forwarded-Encrypted: i=1; AL+hErEy2G3XH409JkeIPBkRVSUj742tvoZQO7c32xaIIVsiokcLCkdQZJ2Vu9PvbBq2jgAygyxAg3oCJ0xu2bGtUxct@lists.infradead.org
-X-Gm-Message-State: AB4q+uGJHXIt4AFen7GiIZTFgfdeV6yuu0oZ7n5HZqSfwRvqtl2H7mFW
-	JEuWOKvSb8Qdh5/cgDmzEhTOVEXjyOuHGqxoR4iZo9rZpiSd/XyY9Tp+
-X-Gm-Gg: AZFdTZdJyNqZ2/grudsT8T2UTvcRRWWCSKDpijS5fOkpHofj7rLatBe3L8X0kTdWFqX
-	9X9Rs6SD5zIyORxksQ+fmbCDqoGEAFIiFjg1qBkmOAARbvQEwIjMqksiIy7DZw+9HhduxtPS3pu
-	uLQHc8s7t76biJPBg9zTsu7kiiY5wqnSd97W9ko7ZIffsm4Ccs0c2I321XRFsLF8Ga88sbBjxLd
-	dkPiLwRpCOsbiv5geeeiFoOly8aJdJYsl7dyH2cAs9Oty12zQojSqm/B0pKsE2KG2ACS7eiL3hH
-	uUFgD2lKTPQBp3P3H3OCUpUmHt6YVDdqrS+3wo8bNW9Z+K9XrsmMgJvevYhdJo/SKc10Au7finT
-	nSd3dotMDcaS4kZbc7srKzDL1Zk1e5zMrLJ5pacpwMgiX99RPHIVQ8vLQ4gx/6+DgK0rPxOLx0k
-	CI5CxpXxFStdlbG3/ycFdFnvxQUeHPzlu/WHg1mSnRJKSYQdN6+kVkoXmVFXJWpccxStJFxrCTJ
-	LUrIqfsPV2OydzsPeTE8/Xn+U+agwS6ORpRRHydpPJpKGdYUZhtV8iok1agbMSfi7toWMth9SDn
-	Q2HAlG4LOSPPn6iPHHcJwgx+kq9pUuDYkAtWcDU8Lg8i05dkb1jmS4tq6wa5AeIEYckCxKyumAP
-	8KRc+g1n3Z45+E9A=
-X-Received: by 2002:a05:7023:c9c6:10b0:1c3:bf29:9e2f with SMTP id a92af1059eb24-1c9b373834dmr16269546c88.3.1798320820868;
-        Sat, 26 Dec 2026 13:33:40 -0800 (PST)
+        bh=Czi6EwUEDroB+zbuUwdmBX8mLvqRkfehL3XGD4CqsA0=;
+        b=pToWWJXXwJHlpBncz9CUIQMCLAdpMEvNoP56NYCQGxy0ExXllEzkD7JffTWosfvW/6
+         Q7d84ULRqOYz2Mfq1ITHjWipO69Rkrklv9BF85VnwD5FwBLW0xbkNrz4NbiuhS7L7lKh
+         agxfyJZDwQKe4cyInYrzWPioAW1DofGTFLB0k5Rq3+4RPSpTYGebCnA/EuaypLm3R/IA
+         4VbvJyZU6x0k8Jk7pP+GIDkEyiWB7myl1OKpdmGFXq8X7joNiaPKR68HCygcb5l90ttT
+         QlO08Hnft9wJCDou6fCC3+p1KilAzNYPhVmJRgVLJJ3eBTlw17IcQAMCAE6K3eVAdeKu
+         ptHA==
+X-Forwarded-Encrypted: i=1; AL+hErHiCj72zr0NPEYcJy7qZr2vt3ePIr5G52RAavBwvYip8ryH4YpR2wiGQPN8K2eZoWkJdwAmqNrxi1dFxsHLktCH@lists.infradead.org
+X-Gm-Message-State: AB4q+uFlz5lEGvbyYPCvsfvpt7MMnbwjq9vQngPKyURbh48QIB3xjwjE
+	ym0AV+/bqM9g3cQ5WFTz1M3Zsh2BQvoLA5Tk6sRvArfBmqCI+kmkCSsg
+X-Gm-Gg: AZFdTZcao8Bokp9MuRa5spRhMTJlDMgHa7O5lUAWbUmtaykwnfl8cAjVCv/cLuY4Va3
+	W/E9mPj0geodQxEnA+frvnfRJSXjkGSG2g3domU+Eo/USWluj+aduuyNXoP49D7PPASKwm7zpPm
+	aJHy862OIEmHyT7asshzfqF7vxk8sqQd/3YeNB/GQMZj5ZDNX6lItZlLGKACoNYbF/1JLV2xK2i
+	ltnt9NNBxpPlNcq207OvgFHfqidaJaiE9TJrxyL/FTmrbdbrXSDdUN/3zTz80QfaqfoEZ8o3i40
+	t443OpQYhLU5VLDk30iPjk/aXm1vBnelpMou7KzCvqo1O6wDNvB4j+8fzJ1genfaGfaIbU4ml/K
+	SHJ2hadO2f1VHKzeRX6e9Rc+ZsuuIG0l13xsnZMXsRNhLTNom3b9ru6UMKh2hr/OkrPxYOP/HSt
+	0UsQO8yexHHq5rqZTCLf5vY5KLlcurRi70oO4A083rcf8GTTZCPFL3k7p03Cv1O1ZzZPQ4f6AJb
+	VFKruu9Fzc2YyEcvVbTZQixIUqAG2NuQfi4g9e+Fom1uGXvXRtUxMu2lCHhF4eEusAAZ8ydSVcG
+	ypLq/9wjGf/rNU90hllJGtIM63vuyhDqDJPm9fdUQF/ujuW4Ld/LNmBMfQkp9hIXHNQ8tutjUvN
+	CiwnbD0tu0HJJbQ==
+X-Received: by 2002:a05:7300:d70b:b0:38a:a854:b707 with SMTP id 5a478bee46e88-38b2787b7edmr21401290eec.9.1798321174181;
+        Sat, 26 Dec 2026 13:39:34 -0800 (PST)
 Received: from localhost ([2a00:79e0:2ebe:8:9448:3a1:219d:d761])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c452cdfcaesm59249201c88.2.2026.12.26.13.33.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d1d542840sm28498601eec.20.2026.12.26.13.39.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 13:33:40 -0800 (PST)
-Date: Sat, 26 Dec 2026 13:33:39 -0800
-Message-ID: <6fcdd8397a4c5eec22b7ff32a02c39c8@gmail.com>
+        Sat, 26 Dec 2026 13:39:33 -0800 (PST)
+Date: Sat, 26 Dec 2026 13:39:33 -0800
+Message-ID: <405e3f13529784cb852e5a11a01a1e1c@gmail.com>
 From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
 To: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 Cc: Rob Herring <robh@kernel.org>,
@@ -91,17 +91,17 @@ Cc: Rob Herring <robh@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-mediatek@lists.infradead.org,
 	phone-devel@vger.kernel.org
-Subject: Re: [PATCH 1/3] dt-bindings: input: mediatek,pmic-keys: Add MT6363
-In-Reply-To: <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
-References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-1-1ba26a95e838@yahoo.com>
+Subject: Re: [PATCH 2/3] Input: mtk-pmic-keys - Tell press from release by the interrupt
+In-Reply-To: <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
+References: <20261213-aries-keys-v1-0-1ba26a95e838@yahoo.com> <20261213-aries-keys-v1-2-1ba26a95e838@yahoo.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Transfer-Encoding: 7bit
 Content-Disposition: inline
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_133342_366873_D1C15396 
-X-CRM114-Status: GOOD (  17.18  )
+X-CRM114-CacheID: sfid-20261226_133935_435140_8FFC4DD8 
+X-CRM114-Status: GOOD (  21.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,76 +121,55 @@ X-Spam-Status: No, score=-13.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Venkat,
-
-On Sun, Dec 13, 2026 at 02:04:19PM +0530, Venkat Yadlapati wrote:
-> Add the keys of the MT6363 SPMI PMIC. Their press and release interrupts
-> come from the interrupt controller of the PMIC and, unlike on the MT6397
-> family, are described in the keys node.
+On Sun, Dec 13, 2026 at 02:04:20PM +0530, Venkat Yadlapati wrote:
+> With separate press and release interrupts, the interrupt already says
+> what happened. The debounced status read back may have changed again by
+> the time the threaded handler runs, which is likely on a slow bus such
+> as SPMI, and a quick press is then reported as two releases or two
+> presses.
+>
+> Use the interrupt when there is a release interrupt.
 >
 > Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
 > ---
-> diff --git a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> index 140a862ecfbe..920f6510fb2a 100644
-> --- a/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> +++ b/Documentation/devicetree/bindings/input/mediatek,pmic-keys.yaml
-> @@ -11,6 +11,21 @@ maintainers:
+> diff --git a/drivers/input/keyboard/mtk-pmic-keys.c b/drivers/input/keyboard/mtk-pmic-keys.c
+> index 6f14318f3b87..401e7143185e 100644
+> --- a/drivers/input/keyboard/mtk-pmic-keys.c
+> +++ b/drivers/input/keyboard/mtk-pmic-keys.c
+> @@ -207,11 +207,18 @@ static irqreturn_t mtk_pmic_keys_irq_handler_thread(int irq, void *data)
+>  	struct mtk_pmic_keys_info *info = data;
+>  	u32 key_deb, pressed;
 >  
->  allOf:
->    - $ref: input.yaml#
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          const: mediatek,mt6363-keys
-> +    then:
-> +      description:
-> +        The interrupts of the MT6363 keys come from the interrupt controller
-> +        of the SPMI PMIC, and are given in the keys node.
-> +      required:
-> +        - interrupts
-> +        - interrupt-names
-> +    else:
-> +      properties:
-> +        interrupts: false
-> +        interrupt-names: false
-
-Why put interrupts on the parent keys node instead of reusing
-"interrupts" and "interrupt-names" that patternProperties already
-defines on each child key node? Right now MT6363 allows interrupts in
-both places even though the driver only checks the parent. Looking them
-up on the child node first with of_irq_get_byname() and falling back to
-platform_get_irq_byname() would match the existing schema and avoid the
-unpaired 3-interrupt gap below.
-
-> @@ -31,12 +46,25 @@ properties:
->            - mediatek,mt6357-keys
->            - mediatek,mt6358-keys
->            - mediatek,mt6359-keys
-> +          - mediatek,mt6363-keys
->            - mediatek,mt6397-keys
->        - items:
->            - enum:
->                - mediatek,mt6365-keys
->            - const: mediatek,mt6359-keys
+> -	regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> -
+> -	key_deb &= info->regs->deb_mask;
+> -
+> -	pressed = !key_deb;
+> +	/*
+> +	 * With separate press and release interrupts the interrupt tells
+> +	 * what happened; the debounced status may already have changed again
+> +	 * by the time a slow bus (SPMI) gets to read it.
+> +	 */
+> +	if (info->irq_r > 0) {
+> +		pressed = irq == info->irq;
+> +	} else {
+> +		regmap_read(info->keys->regmap, info->regs->deb_reg, &key_deb);
+> +		key_deb &= info->regs->deb_mask;
+> +		pressed = !key_deb;
+> +	}
 >  
-> +  interrupts:
-> +    minItems: 2
-> +    maxItems: 4
-> +
-> +  interrupt-names:
-> +    minItems: 2
-> +    items:
-> +      - const: powerkey
-> +      - const: powerkey_r
-> +      - const: homekey
-> +      - const: homekey_r
+>  	input_report_key(info->keys->input_dev, info->keycode, pressed);
+>  	input_sync(info->keys->input_dev);
 
-If DT maintainers prefer keeping these on the parent node for MT6363,
-then child-node interrupts should be forbidden for MT6363 and this needs
-to reject a 3-interrupt configuration.
+Sashiko's concern about IRQ ordering seems valid. Both
+mt6358_irq_sp_handler() and the SPMI PMIC IRQ handler dispatch latched
+bits in ascending order, so a quick release and re-press can run press
+before release and leave the key stuck released while held.
 
-We will also need to coordinate with Angelo's SPMI MFD series once v13
-is posted so the keys child node is described in mediatek,mt6363.yaml.
+Did you hit missed presses on regular taps, or mainly on power key
+wakeup from s2idle? If MT6363_TOPSTATUS reflects live debounced state,
+we could report the edge from the interrupt and then check deb_reg to
+reconcile if the key has already moved to the opposite state.
 
 Thanks.
 
