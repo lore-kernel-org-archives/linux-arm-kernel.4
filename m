@@ -2,73 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C9B3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 02:18:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A698E606A33C
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 02:27:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PXzwKvSP;
-	dkim=pass (2048-bit key) header.d=lucidmail.xyz header.i=@lucidmail.xyz header.a=rsa-sha256 header.s=dkim header.b=AajPhV8q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JOARPYll;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GpZqzQ90
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=/316ZFHaqCGmezNsbXCZrt1zC3ALaSfe4W86lHnvCKg=; b=PXzwKvSP21kNTZ
-	f71oaOcnXtjPgdqTY08XCRS840E8gyGv+zcaBzmpPm1kxLfqaJzdLT9b6139WYNPZKkf6RGKc7JJ7
-	WvdtH+oj22AZjAqcj1+WPT/Jg+3lC2XeUmNGXQi5NrHLV7EiL2r7aqbcNUfw+k8pAtChZ+H1E/rXv
-	xqa/wrPn32n8RW/cSkhCOnrP+JZyBQkbCEMR2YlndIvjySNlhzQ3vN0yand3QdN/IwiQ6StC1Uccc
-	QiSkDPJY/mbzK5gv0bL/xf/YCgZkznMWiK9keS8JFASGdZZRgXJprxNHvWHLO8q40KAGAyHthr7rQ
-	5Hgz0Lxfbx++H1bmGfuA==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=JCdYI1d27RlLya2pHn7YimRRrMm3i1N0VN7lrEPm5Uk=; b=JOARPYllF6ogzRhyicV4W8bye0
+	CCWOKRpgbQ9CTZdxNBCmpdmtVh0cm9DFrH7bp4AMzothE91TF4TxydLnWZjqdhE6lhF3d+RQbE5aJ
+	aC6iG0NInk6qva9mnxigTeeERTQR2BQxoZwbcl6EAdnsIjbayGsB3GfcV5fZ+1q0COaQqMqjwfT90
+	9uCjhU2i+y4c+xL3NkG/FZf+wwk7o2ZR5aTEYG4GT6hxgD436bs91FHOA1gQByAnhf9tkJJvNvFiR
+	Xmcmnp0/SzeMOpkZNUHJI9qPgyDrGkQ5aG9Unkf5Hngn5m0qDAi5+HiQsobKyUZveXmm0vdkzUfDG
+	sFL61xdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhHMi-0000000Gv92-3aIp;
-	Sat, 26 Dec 2026 02:18:36 +0000
-Received: from mail.lucidmail.xyz ([2a01:4f8:1c1a:5a04::1])
+	id 1xhHUj-0000000GvZn-2iaR;
+	Sat, 26 Dec 2026 02:26:53 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhHMf-0000000Gv8c-2a9w
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 02:18:34 +0000
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 443BE17803E;
-	Sat, 26 Dec 2026 03:18:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lucidmail.xyz;
-	s=dkim; t=1798251502; h=from:subject:date:message-id:to:cc:mime-version:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=/316ZFHaqCGmezNsbXCZrt1zC3ALaSfe4W86lHnvCKg=;
-	b=AajPhV8qGyvFtxrd2OumPT4WWAqtoePJ/aHLexMeSL+IahaMHZ1beOPnDA714ea/rPvnVV
-	BEduVCDyoqcBUZMcsLRRyL2XAbj2DpU/ldGy72EWs36ne9wULJj5xJcVWN6Jxg/lusQku0
-	E/lslWEkU9Nsvl4J82UR80T6dLtIvy5+Wgr5kUu1UM5lu+9s63LDZ24Nu/beY2Zj7S3m2O
-	5Or/Pvhq3R/2qDJ0p+TlwEFqJmURyn+Khgg4CHPa79quk0nJFUwhs0gbX0LjtMhm2A0kn7
-	1SXT9g8fgtf6oZZSSZ2EOkt3ze0L/jK4S7ZG+eUdxq7UEaAVQWXI7uhIdO7mOg==
-From: Leonard Widler <leow149@lucidmail.xyz>
-To: Rajan Yadav <rajanyadav0307@gmail.com>
-Cc: Andre Przywara <andre.przywara@arm.com>,
-	Alexander Sverdlin <alex@sverdlin.org>,
-	Viresh Kumar <viresh.kumar@linaro.org>,
-	Yangtao Li <tiny.windzz@gmail.com>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Cody Eksal <masterr3c0rd@epochal.quest>,
-	Paul Kocialkowski <paulk@sys-base.io>,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/6] sunxi: A133: Add CPU speed grade detection and OPP table
-Date: Sat, 26 Dec 2026 03:18:15 +0100
-Message-ID: <20261226021815.451136-1-leow149@lucidmail.xyz>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261118-a133-series-v2-0-8bcec9c9aadf@gmail.com>
-References: <20261118-a133-series-v2-0-8bcec9c9aadf@gmail.com>
+	id 1xhHUi-0000000GvZd-28k4;
+	Sat, 26 Dec 2026 02:26:52 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8CDC9600F1;
+	Sat, 26 Dec 2026 02:26:51 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED8D21F000D9;
+	Sat, 26 Dec 2026 02:26:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798252011;
+	bh=JCdYI1d27RlLya2pHn7YimRRrMm3i1N0VN7lrEPm5Uk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=GpZqzQ90Gn4Em0acDcVPPhJ4DI42TdizR2uY1SNEwZYmO3X/YZIjN0MH12/Qq4189
+	 YgTLEeiHAFaapBym5sXX9wNXLq6cWyl7zbfbv59Qosf+QTt+sLjkcfZhuNrjfUJ1NU
+	 2MmYqQbKQjG7btsrmGgWgTilu6HGcweS2q+nASsgyvvcQvlCu83SxmRrjZYmyEF5Es
+	 1hRADCd662OmT1HkjDyycFaM+IkzmHsmO+9Rc4nuEU1NfYUlrmv9WqD8mYhAFCwGdQ
+	 lzNwkyXv8yCYsxLgogyxmmhebe7g+1lIOaGr/zXzN1OgnkJKzJQsv8qQWIAprQ5oAb
+	 9SNYKNUM8tWRw==
+Subject: Re: [PATCH net v3 1/8] net: ethernet: mtk_eth_soc: allocate DSA
+ metadata before starting DMA
+From: netdev-bot+sashiko@kernel.org
+To: dormancygrace@gmail.com
+Cc: nbd@nbd.name, lorenzo@kernel.org, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com,
+ linux@armlinux.org.uk, ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
+ john.fastabend@gmail.com, sdf@fomichev.me, sean.wang@mediatek.com, sr@denx.de,
+ arinc.unal@arinc9.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, john@phrozen.org, bpf@vger.kernel.org,
+ igvtee@gmail.com, piotr@kubik.pl, linux-arm-kernel@lists.infradead.org
+Date: Sat, 26 Dec 2026 02:26:49 +0000
+Message-ID: <179825200951.179043.474475951409542612@kernel.org>
+In-Reply-To: <20261223-mtk-eth-resource-fixes-v3-1-1d01af3e6104@gmail.com>
+References: <20261223-mtk-eth-resource-fixes-v3-1-1d01af3e6104@gmail.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Last-TLS-Session-Version: TLSv1.3
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261225_181833_852921_D8DE99A4 
-X-CRM114-Status: GOOD (  14.12  )
-X-Spam-Score: -1.6 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,59 +74,191 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,BULK_RE_SUSP_NTLD,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FROM_SUSPICIOUS_NTLD,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,T_PDS_OTHER_BAD_TLD,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Rajan,
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-> - A133P: the TrimUI Smart Pro (an "A133 Plus") stock kernel selects a
->   grade named "c0", which neither vendor table I have contains. I found
->   no published table or selection rule for it, so the A133P is not
->   covered; it can be added when such data appears.
+Critical: 0 · High: 1 (1) · Medium: 0 (1) · Low: 0
 
-I have a TrimUI Smart Pro and can provide both.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Selection rule, from disassembling the stock kernel: if the marking ID
-(low 16 bits of the SID word at 0x00) is 0x8000, it uses c0, regardless of
-the bin. My device reads 0x8000, with die revision 6, and the stock kernel
-logs "using table: c0". If I read patch 3 right, it would treat this chip
-as a normal part and use one of a3-a6.
+- [High] Real in this patch taken alone, but resolved by the end of the
+  series.
 
-The c0 voltages, from the device tree of the running stock kernel
-(target, min, max in uV where it lists three values):
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but mtk_cleanup()
+  in drivers/net/ethernet/mediatek/mtk_eth_soc.c frees the netdevs…
+- [Medium] This problem wasn't introduced by this patch, but mtk_remove()
+  in drivers/net/ethernet/mediatek/mtk_eth_soc.c calls mtk_stop() at…
 
-   408 MHz   900000
-   600 MHz   900000
-   816 MHz   900000
-  1008 MHz   900000
-  1200 MHz   937500  937500  940000
-  1416 MHz  1020000 1020000 1025000
-  1608 MHz  1100000
-  1800 MHz  1180000 1180000 1187500
-  2000 MHz  1250000 1250000 1257500
+--
 
-There is no 1320, 1464 or 1512 MHz in c0.
+net: ethernet: mtk_eth_soc: allocate DSA metadata before starting DMA
 
-I use this table up to 1800 MHz on my device, with a 7.4 based kernel. It
-passed short load tests with checked results, but no long-term tests. I
-left out 2000 MHz, because 1.25 V is above the 1.2 V recommended maximum
-for VDD_CPU in the A133 datasheet. I haven't found a datasheet for the
-A133P.
+This commit moves the DSA metadata allocation in mtk_open() ahead of the PHY
+connection and DMA setup, so that an allocation failure on NETSYS v1 no longer
+leaves the PHY attached and a DMA reference held. The allocation loop becomes
+a new helper, mtk_dsa_metadata_init(), and the per-engine cache is kept so a
+retry can reuse entries that were already allocated.
 
-The CPU supply on this device is a TCS4838, not the PMIC. It has 12.5 mV
-steps, so I had to allow 1025000 as the target for 1416 MHz.
+Link: https://lore.kernel.org/r/20261213-mt7620-dsa-rfc-draft-20261208-v5-3-04f79bebed10@gmail.com
 
-Would you like to add this to your series? Otherwise I can send a patch on
-top of it. I'm happy to test either on my device.
+> diff --git a/drivers/net/ethernet/mediatek/mtk_eth_soc.c b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> index 2acadebb036e5..31f056ff75ee0 100644
+> --- a/drivers/net/ethernet/mediatek/mtk_eth_soc.c
+> +++ b/drivers/net/ethernet/mediatek/mtk_eth_soc.c
 
-I used an AI assistant (Claude Code) to analyze the stock firmware and to
-draft this mail.
+[ ... ]
 
-Thanks,
-Leonard
+> @@ -3629,10 +3651,17 @@ static int mtk_open(struct net_device *dev)
+>  	struct mtk_mac *mac = netdev_priv(dev);
+>  	struct mtk_eth *eth = mac->hw;
+>  	struct mtk_mac *target_mac;
+> -	int i, err, ppe_num, mtu;
+> +	int err, ppe_num, mtu;
+>  
+>  	ppe_num = eth->soc->ppe_num;
+>  
+> +	if (!mtk_is_netsys_v2_or_greater(eth) &&
+> +	    mtk_uses_dsa(dev) && !eth->prog) {
+> +		err = mtk_dsa_metadata_init(eth);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+
+[Severity: High]
+Can this early return leave eth->dma_refcnt unbalanced for the callers that
+stop and reopen a running MAC internally?
+
+For ndo_open the new ordering looks correct, since IFF_UP is not set on
+failure. However, mtk_xdp_setup() and mtk_pending_work() in mtk_eth_soc.c
+call mtk_stop() and then mtk_open() with IFF_UP still set.
+
+If metadata_dst_alloc() fails during that reopen, mtk_open() now returns
+before taking a DMA reference. mtk_xdp_setup() restores only the program
+pointer:
+
+	err = mtk_open(dev);
+	if (err) {
+		rcu_assign_pointer(eth->prog, old_prog);
+
+		return err;
+	}
+
+and mtk_pending_work() closes the device:
+
+	if (mtk_open(eth->netdev[i])) {
+		netif_alert(eth, ifup, eth->netdev[i],
+			    "Driver up/down cycle failed\n");
+		dev_close(eth->netdev[i]);
+	}
+
+In both cases dev_close() or a later ifdown reaches mtk_stop() a second time,
+and it drops the reference unconditionally:
+
+	if (!refcount_dec_and_test(&eth->dma_refcnt))
+		return 0;
+
+If a second MAC holds the last reference, would this free the shared rings
+through mtk_dma_free()->mtk_tx_clean() while that MAC is still running and can
+enter mtk_start_xmit()->mtk_tx_map()?
+
+With a single MAC, does dma_refcnt underflow and saturate, so that later opens
+skip mtk_start_dma()?
+
+This needs a NETSYS v1 device with MTK DSA tagging, a failed GFP_KERNEL
+allocation, and an eth->dsa_meta[] cache that is not fully populated at reopen
+time. The cache can be empty if the MAC was first opened with XDP attached or
+before the DSA switch was bound.
+
+This appears to be resolved later in the series by these commits:
+
+  net: ethernet: mtk_eth_soc: track DMA ownership per MAC
+  net: ethernet: mtk_eth_soc: update XDP without reopening the MAC
+  net: ethernet: mtk_eth_soc: gate TX on per-MAC DMA ownership
+
+The first makes mtk_stop() return early when mac->dma_user is false. Could
+that ownership check come before this patch, so the intermediate state is
+balanced too?
+
+[Severity: High]
+This is a pre-existing issue and was not introduced by this patch, but can
+mtk_pending_work() run on freed netdevs during driver removal?
+
+mtk_cleanup() in mtk_eth_soc.c frees the netdevs before cancelling the work
+items that use them:
+
+	mtk_unreg_dev(eth);
+	mtk_free_dev(eth);
+	cancel_work_sync(&eth->pending_work);
+	cancel_delayed_work_sync(&eth->reset.monitor_work);
+
+mtk_free_dev() calls free_netdev() without clearing eth->netdev[i]. If a frame
+engine reset is queued or running at that point, this check in
+mtk_pending_work() dereferences a stale pointer:
+
+	if (!eth->netdev[i] || !netif_running(eth->netdev[i]))
+		continue;
+
+mtk_stop() and mtk_open() could then be called on the same freed netdev.
+
+Is the cancel order also reversed? mtk_hw_reset_monitor_work() can call
+schedule_work(&eth->pending_work) after pending_work has been cancelled.
+
+This appears to be resolved later in the series by "net: ethernet:
+mtk_eth_soc: drain reset work before teardown", which disables the monitor
+work and then pending_work before the netdevs are unregistered and freed.
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but does mtk_remove() drop
+eth->dma_refcnt references that a MAC does not hold?
+
+mtk_remove() in mtk_eth_soc.c stops every netdev that exists, whether or not
+it is running:
+
+	if (!eth->netdev[i])
+		continue;
+	mtk_stop(eth->netdev[i]);
+
+For a MAC that was never opened, mtk_stop() has no matching reference to drop.
+
+For a MAC that is up, IFF_UP stays set after this direct call, so mtk_stop()
+runs again through:
+
+mtk_remove()
+  mtk_cleanup()
+    mtk_unreg_dev()
+      unregister_netdev()
+        ndo_stop
+
+Can this underflow dma_refcnt when the driver is unbound with an interface up,
+or on a board where only some of the MACs are open? If a MAC that was never
+opened is stopped first, could shared DMA also be torn down while the running
+MAC's queues are still active?
+
+This appears to be resolved later in the series by "net: ethernet:
+mtk_eth_soc: unregister MACs together on removal", which removes the direct
+mtk_stop() loop, and by the mac->dma_user check from "net: ethernet:
+mtk_eth_soc: track DMA ownership per MAC".
+
+>  	err = phylink_of_phy_connect(mac->phylink, mac->of_node, 0);
+>  	if (err) {
+>  		netdev_err(dev, "%s: could not attach PHY: %d\n", __func__,
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261223-mtk-eth-resource-fixes-v3-0-1d01af3e6104%40gmail.com
 
