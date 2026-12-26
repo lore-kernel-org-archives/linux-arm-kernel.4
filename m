@@ -2,108 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9FE5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:47:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26BAC606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 09:15:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=s75yYr20;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jhQTvj9J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3Ieo+u6Y;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JPpK70rL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=; b=s75yYr20+xVDgr
-	O8Dzr0tf+OydYutmkCtHB/S1zXNmNjHqLXaK1ZZfahQyf/g1vfzB8Oy7/XIDaItz8qrNj4J2/QrFj
-	GWjqUCIlz6Al3UpB7yTodKtByULsbveRIjO6yBH0ek+dWNP1mRxf73lwKPnvSqpBSUmjJwsW7FmRd
-	ZBEHYe+3A6/cxPCDVCpxlDUSv7tvelkxxOsBGPYmKCIaaZ96YACnU0zqVdrgjVWGEh9/GoCxc/1zg
-	mM5lAnfYZNt3RYFEon/h1AoGnhiJxo4B1h9AH5Ap/Ne5G0F1A9hj5pTHCI3y609ex3yfqYH+34bZb
-	9k7oZsSkt2vnjVZR22Kg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=CqRxQCMa3YMMN9F8weaoflVdwFZRL2hyuoRltax+O9A=; b=3Ieo+u6YLmWfHSnYxola3dG7Tl
+	92FRA1s5NZvwyMbwQrKpKgCuHP3fYwSi+YwXRDNoPqMob/xYavhFsG50vc96tOh8Mcez5Wf/+arTJ
+	XLcm2pdvnaRhCngDVgBlQat9hlSzr/OIp0Alep7cA6Y9018Qsen2bP1LpFJ/tR/vfmxWimMnrzHLy
+	PgFiiwHatgqGQwWXU6wasIX+N9GTyGbIMoMgeEwLagwmoRegURL1yOlr/3cSHpS5sPJp74K8EvwKs
+	1dTm/JHyypfg1h9kRFXnipB6vr2op2X2tItve4IjqY7WRwyEag4GUjED4soBimfLm655GBIE02VMm
+	OQp/Ioig==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhNQj-0000000HEU9-3QWy;
-	Sat, 26 Dec 2026 08:47:09 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xhNrd-0000000HFo9-3P6d;
+	Sat, 26 Dec 2026 09:14:57 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhNQP-0000000HENB-0fIQ
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:46:51 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4f10ba7c9beso2939774f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:46:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798274807; x=1798879607; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-        b=jhQTvj9Jm9mNdnFOnWwJVmLAmFyqWEHP93ggc0NKtUuDQHElCZT7KWDPAMC+7ZRNmB
-         DkQYQIxtj8QLbcpDvUubqT1j7E2atCgBhjg7QuSS5atXkrvxm/Zy2PaRDNY3gHI0IkMS
-         QVfeNxTTbk73vDOaD8hBmkIYo9v5vk/R8kJUco8C16lAseLb21HJvKUfrAnsebBXt+ox
-         lTZFW7m2UlRaPe/iZb6nvfSGFxxfS4bIQdZ98N0uwjc1kndvM4ks7ufS2e6OsZ/ADalG
-         uIAcsGeK5a1GWt8MlTqAGX7NfbU2hizPHtQH7ZpJiwSCnrlOJmcWgP/uPB2SnCoYi1Ry
-         sFyw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798274807; x=1798879607;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FjWXZ6nsc+ePzkjcss8H17/3m4FJGNe3P1q+HV3GEi8=;
-        b=qXSnYVzICoYzqVpQuZGmzO0geEoL/UZCTN+jGR8UzG+pBk3wz53uS80YQAxM1luNFU
-         QNBuH+MoOnHgaVKpMGMVJxKxmDF5UnmlZj1aW1gI2XO4X+3dmUF0JrE3eWO3zjGEKALP
-         TZyjN7ockITDU/VMqHXw4jiIIMzwy9KdsuaW7eyA7m2sVKY8a62NYo0v5Z25PPpZoYhd
-         sYpC8nkooDEclyU2W1fnASxLUt3R4djxyXMojNtGcQWAw6aPF9HDEU8xoR/6cfuYc/G3
-         RRs06WE7Cz0dDyHGmrzj9JpslNG+AmAnizGrg1LLS7qwa5VrJ89nW+PwtL1qV14D1yrT
-         YmXw==
-X-Forwarded-Encrypted: i=1; AL+hErH5Disq0u9lh7g/Nuj6hxryfkJSN+10YQ3RNMgmL3MmgRQ1kVD4x9QemL/5AOLj3z8yL2I/yPHLyg00NQsOJFSd@lists.infradead.org
-X-Gm-Message-State: AB4q+uHF2OzE3ktqgNqHFGimXMGV7tbvYsaFXifJo0W1q0AkPRIDHdSW
-	K0xJpMSHTc8VxvkswcYR3Qe9zW8gNRyzFiV+5RQEzbfQqoKb4Fh/uJHX
-X-Gm-Gg: AZFdTZfqeLA/rl9lGrKCaduBfFfbTuSxw2b7NA2uN/keTGBSc7O3p0dZ6636oA64eZC
-	iqCVakuwz7yZ+LymHGT3o6tAV41XwHcj6IV32RxBM113pQwBYTagDg6xzcDN9Rgb40N560LgwkP
-	ON43A18Aa7lr+h5YWE6cA+zTb8SpbdLqNS65y1Yayw/9q4Qxlwvy+PRGn5cB5MgucM51aSws0tA
-	pNlA1/S9ApvLqvZdrWOT2H1f0AKFge/eRIvvMhN/dK/8egphHM7xxJqOGRkdH/pC8NoBjMIgT/V
-	/aI4QRKRfkLlH7UlmCq9gVGS8B4vGjU2e1aZchWnOsEOUWT2ExCsBiOIfyTx6Vr6h5Vmqjh/0uT
-	XfmpIQ25tIH8rtxFDIrDUFfU9+SEyiKbbtNdcOmQFxIMSPNQE/wICPh2vfKNynkIVTmlGUpRKoM
-	HIXwqGY19XNo8Ya8FwzrmbqH3+E+jInA3hLCbBcK+7wsu10Mc40WJYtkyWf4NmKA+aARoCP9FYN
-	Iu+p9MxANVxoqcOIrPcAhbXwr2VQBQ92++E2kaK1EOZB0hujP6VuufuXXbUYLkzTxKSXoTR50pJ
-	WL0ipDXJhQd5bb58HUSqF1nx1B4gQesxcetW8prI8KAVVBcgL36R+3pFm+MIKyj3cnUUo7F5
-X-Received: by 2002:a05:6000:4308:b0:4f0:29a4:e36f with SMTP id ffacd0b85a97d-4f029a4e3e4mr24853879f8f.1.1798274807152;
-        Sat, 26 Dec 2026 00:46:47 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm43877926f8f.58.2026.12.26.00.46.44
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:46:46 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lukas Schmid <lukas.schmid@netcube.li>,
-	Michal Piekos <michal.piekos@mmpsystems.pl>,
-	Alex Studer <alex@studer.dev>,
-	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Subject: [PATCH v3 2/2] ARM: dts: allwinner: t113s: Add CPU OPP table
-Date: Sat, 26 Dec 2026 09:46:39 +0100
-Message-ID: <20261226084639.784618-3-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
-References: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
+	id 1xhNrc-0000000HFo0-1yJ7;
+	Sat, 26 Dec 2026 09:14:56 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E924F43433;
+	Sat, 26 Dec 2026 09:14:55 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6CC1F000D9;
+	Sat, 26 Dec 2026 09:14:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798276495;
+	bh=CqRxQCMa3YMMN9F8weaoflVdwFZRL2hyuoRltax+O9A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JPpK70rLCqJ0a0Wh+ot3RzvrBkTYXiZW0BZeYEa3ldWgEG7MSRqny5I7xEGF1C1Ta
+	 fdDkmUHGAhBxSezlgArmYU8fBOeU41QqDh1U01DmM73zlf37fOp1olRDSBZVKI5yrp
+	 EykfDeZcHpBFFnIzPSFHq+h1iNoQiA/+wzUYtkS0lDy2pMgfUGTyVx2wlECj4HDoVe
+	 rp9cnCJYAGka8mt5nHSdN0U9Z3mlTv4/EViAd0bZtUgfgY6Jw4RxZ2F2npSsjeeRxe
+	 aE4LR0qe6XihXq2O8k3tM6W7vIqOUvo94LrSz0F+nCVw8wyiAJNUI5ISumtU41EPxD
+	 5XJLXFXEhJpdg==
+Date: Sat, 26 Dec 2026 10:14:52 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: Felix Fietkau <nbd@nbd.name>, Ryder Lee <ryder.lee@mediatek.com>,
+	Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Deren Wu <deren.wu@mediatek.com>,
+	Wang Zhao <wang.zhao@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH v2 2/4] wifi: mt76: mt7663s: park the TX worker across
+ suspend
+Message-ID: <ay-FjKKCMPSlu-5G@lore-qca>
+References: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-0-1ee107d895d8@gmail.com>
+ <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-2-1ee107d895d8@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_004649_940034_BE5FD3B5 
-X-CRM114-Status: GOOD (  13.34  )
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fR42qCXUSlmaNlRB"
+Content-Disposition: inline
+In-Reply-To: <20261224-rbrue-sheldon-upstreaming-mt76-sdio-suspend-v2-2-1ee107d895d8@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -114,103 +76,99 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T113-S3 dtsi has CPU cooling maps but no OPP table. So cpufreq
-does not run, and the thermal zone has nothing to throttle.
+--fR42qCXUSlmaNlRB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Add an OPP table from 480 MHz to 1104 MHz.
+> During a WoWLAN suspend the TX worker keeps running and takes the chip
+> back from the firmware. Every MCU command in mt7615_resume() then times
+> out after 20 s, and the resume hangs. Park the worker across suspend, as
+> the mt7615 PCIe driver does.
+>=20
+> Fixes: a66cbdd6573d ("mt76: mt7615: introduce mt7663s support")
+> Signed-off-by: Ryan Brue <ryanbrue.dev@gmail.com>
 
-The table stops at 1104 MHz:
+Reviewed-by: Lorenzo Bianconi <lorenzo@kernel.org>
 
-- The datasheet gives no maximum CPU frequency.
-- U-Boot already runs the CPU at 1008 MHz on all T113 boards.
-- 1104 MHz is the highest frequency tested: 1 hour of load on
-  both cores at a fixed 0.9 V, with no errors.
-- 1200 MHz is not stable at 0.9 V: the same test gives data
-  errors.
+> ---
+>  drivers/net/wireless/mediatek/mt76/mt7615/sdio.c | 15 +++++++++++----
+>  1 file changed, 11 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c b/drivers/n=
+et/wireless/mediatek/mt76/mt7615/sdio.c
+> index 51cfd5951cc5..c4806723892f 100644
+> --- a/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
+> +++ b/drivers/net/wireless/mediatek/mt76/mt7615/sdio.c
+> @@ -201,20 +201,21 @@ static int mt7663s_suspend(struct device *dev)
+>  	struct mt7615_dev *mdev =3D sdio_get_drvdata(func);
+>  	int err;
+> =20
+> +	/* The TX worker would take the chip back from the firmware. */
+> +	mt76_worker_disable(&mdev->mt76.tx_worker);
+> +
+>  	if (!test_bit(MT76_STATE_SUSPEND, &mdev->mphy.state) &&
+>  	    mt7615_firmware_offload(mdev)) {
+> -		int err;
+> -
+>  		err =3D mt76_connac_mcu_set_hif_suspend(&mdev->mt76, true, true);
+>  		if (err < 0)
+> -			return err;
+> +			goto restore_tx_worker;
+>  	}
+> =20
+>  	sdio_set_host_pm_flags(func, MMC_PM_KEEP_POWER);
+> =20
+>  	err =3D mt7615_mcu_set_fw_ctrl(mdev);
+>  	if (err)
+> -		return err;
+> +		goto restore_tx_worker;
+> =20
+>  	mt76_worker_disable(&mdev->mt76.sdio.txrx_worker);
+>  	mt76_worker_disable(&mdev->mt76.sdio.status_worker);
+> @@ -226,6 +227,11 @@ static int mt7663s_suspend(struct device *dev)
+>  	mt76_tx_status_check(&mdev->mt76, true);
+> =20
+>  	return 0;
+> +
+> +restore_tx_worker:
+> +	mt76_worker_enable(&mdev->mt76.tx_worker);
+> +
+> +	return err;
+>  }
+> =20
+>  static int mt7663s_resume(struct device *dev)
+> @@ -234,6 +240,7 @@ static int mt7663s_resume(struct device *dev)
+>  	struct mt7615_dev *mdev =3D sdio_get_drvdata(func);
+>  	int err;
+> =20
+> +	mt76_worker_enable(&mdev->mt76.tx_worker);
+>  	mt76_worker_enable(&mdev->mt76.sdio.txrx_worker);
+>  	mt76_worker_enable(&mdev->mt76.sdio.status_worker);
+>  	mt76_worker_enable(&mdev->mt76.sdio.net_worker);
+>=20
+> --=20
+> 2.56.1
+>=20
 
-VDD-CORE also supplies the rest of the SoC. The datasheet gives
-0.85 V to 0.99 V for it, 0.95 V typical. The T113-S3 boards in mainline
-use a fixed 0.88 V regulator. So each OPP asks for the typical 0.95 V,
-but accepts the whole datasheet range.
+--fR42qCXUSlmaNlRB
+Content-Type: application/pgp-signature; name=signature.asc
 
-Only the 1104 MHz OPP needs at least 0.9 V, the lowest voltage tested
-at that frequency. The boards at 0.88 V stop at 1008 MHz.
+-----BEGIN PGP SIGNATURE-----
 
-Tested on a T113-S3 board only.
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay+FjAAKCRA6cBh0uS2t
+rCJGAQCcB++JzhGPpuTmH2i4DZkM7i5oMxIdanBOkFOZpHX0HQD/dHn1h09f0wK6
+niSs2pdwzo0Dj9JpZWe/+5vV5pM18Qo=
+=HtiU
+-----END PGP SIGNATURE-----
 
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
- 1 file changed, 37 insertions(+)
-
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-index 3ca0897353bec..766c1b4557dd9 100644
---- a/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-+++ b/arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi
-@@ -21,6 +21,7 @@ cpu0: cpu@0 {
- 			reg = <0>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 
-@@ -30,10 +31,46 @@ cpu1: cpu@1 {
- 			reg = <1>;
- 			clocks = <&ccu CLK_CPUX>;
- 			clock-names = "cpu";
-+			operating-points-v2 = <&cpu_opp_table>;
- 			#cooling-cells = <2>;
- 		};
- 	};
- 
-+	cpu_opp_table: opp-table-cpu {
-+		compatible = "operating-points-v2";
-+		opp-shared;
-+
-+		opp-480000000 {
-+			opp-hz = /bits/ 64 <480000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-720000000 {
-+			opp-hz = /bits/ 64 <720000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-912000000 {
-+			opp-hz = /bits/ 64 <912000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1008000000 {
-+			opp-hz = /bits/ 64 <1008000000>;
-+			opp-microvolt = <950000 850000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+
-+		opp-1104000000 {
-+			opp-hz = /bits/ 64 <1104000000>;
-+			opp-microvolt = <950000 900000 990000>;
-+			clock-latency-ns = <244144>; /* 8 32k periods */
-+		};
-+	};
-+
- 	gic: interrupt-controller@1c81000 {
- 		compatible = "arm,gic-400";
- 		reg = <0x03021000 0x1000>,
--- 
-2.53.0
-
+--fR42qCXUSlmaNlRB--
 
