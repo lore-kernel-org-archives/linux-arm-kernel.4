@@ -2,113 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3257606A322
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 09:41:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A43D1606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 09:43:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PsYSYYX6;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=G3TQ0reh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=m7IHztX4;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=mOSKlVF5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5BkiPPVTNbzfi8pt/Y+BjOgZ0JbIZy7N2WSrzoGIeC0=; b=PsYSYYX6pxYNDw
-	zmUSLN8RJ5Vd1HXnKF/bQkgLNwFA9x334a7CY3m3yAwcSt2yk+uQt8PHfErM48g4FBw6xbRaOPwbK
-	7t8yvJ32OKLzQkUG5NPLIyGvHzTDTp/eAq1Y8NDW0r2tCuuSe1YuR8QoMMqwHEJBp0PdK7VEsVKf4
-	TVV6LsSQJAaZz6oYKlg0Wli4J8wPTZNrZOsMZAMbsJIQBHu+I9d+3Qmz+9gQab9vOx4Qq1p9dJBS5
-	yPd4/18JcUudNt+Os1kYYq1y6cEXOeNjbOleihtMV0Mwf/uaVAYhnyxxIS3hx7MNE0lWGYdmhs5bS
-	1i+5cnePlEaXMhbFzjgg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:Message-ID:Date:Subject:To:From:
+	Reply-To:Cc:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=mg80huHocl5PdVK5k8S8cRqYxXCrKK/F/lPk5c+axsQ=; b=m7IHztX4ylaV1qY9xX6xnpQKIo
+	0XDEL9c4Bsr81It+Cj0C0G9aCeA5JiScNC5Th1nXm9kJUlLkzae3j1egXX5Pzm0g3XXmmj02k6Avf
+	HQUYE9f8g0RZ+iRYX0ZxVFistHHThsoFL/IuctGbCuha/hmDrb+biTykgxd2thz/aIApBy3D2c/QS
+	/jep1URzi+bG0TCQ3LSQ4SjwMZAQkLWyS/v4nZOphAoPzYXf8SEdVkG41+fYblaYts83dN3xcnQL2
+	alMWHy7KnSLIolU9cg26R2YVTYePGp8g2ZcnjQpvT0LvJdSzzl4ofv0r1l4K86NYJoxL/0r+WZsPw
+	nsfnRPyQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhOHa-0000000HHO4-3b84;
-	Sat, 26 Dec 2026 09:41:47 +0000
-Received: from mout.gmx.net ([212.227.17.22])
+	id 1xhOJ2-0000000HHWB-0kaS;
+	Sat, 26 Dec 2026 09:43:16 +0000
+Received: from canpmsgout04.his.huawei.com ([113.46.200.219])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhOHX-0000000HHNJ-0fot
+	id 1xhOIx-0000000HHVq-3wzr
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 09:41:45 +0000
-DKIM2-Signature: i=1; m=1; t=1798278100;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:dQJEmeaJFp1Fxkwda4z531PlnIkp
-   Y5383cEVp9bibSad4/JjtryH9QWIV2LIws/iYXvd1sgmxlFE/5nBUM2wNy5gXDLOYFTCHnaZH7a
-   EwCGM/UNzVHlgHejIC5+Ex7zZbQdRyfDRIkp064tvzDhqRL/rcr5Fcp3VruLtqEc3MOFt0q+0Lt
-   gBPGSnUSjgt6OGOizmOPp24TLmLwCNeJrM10v5Ntc4hpCzNrIB3CX+E5oujMV+ZG5xwobzWZd9G
-   qg35UGozMq0VYtlLKbNBsk55sr5xlG38P7+spiQLKarKDJOK5b/wtamq6jPrbh8OcNo0uBwC0jx
-   MlyhM+nvteL5Ww==;
-Message-Instance: m=1;
- h=sha256:
-   96IdtTK2HKabuPyLUsh2ianU1tufhQko6DYoGDrvq8c=:
-   lzVykv24INIcUM2sa+u7Z25b9JgG3rn49Yz0XrWHZX0=,
-  sha512:
-   Xhp1IpaHFYK92pkj4UCcCwIDIe+97FeNVwjcLLrqnNVBfHY6kkSukxg67SuFQIa1erBaKiiUmK7GP7BO7lGh9g==:
-   bxsoDkzgST9axdj6VNmVJ7jV5pAYxACt3X20qSiMCuxQ2Qoh3z+wtSbjY8qN3SgNkKavWNmejMvtO83W759i8w==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798278073; x=1798882873; i=wahrenst@gmx.net;
-	bh=5BkiPPVTNbzfi8pt/Y+BjOgZ0JbIZy7N2WSrzoGIeC0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=G3TQ0rehYtK4OUs0mi31JN+235GMMLIgAq84Vf65JzYTkMESicuLu9hegiw6Qd2/
-	 CrztwchaP575sJb5aFwnRmUzoZ4kqGCfiC9FVc1OuSTQEkur907s7oyCHZbwrff55
-	 FNKZwFRmAXrOglGKfVN5d2Nc1v4DtPfP6XDG89N3+O0xwGpkyb0GGqmWbpruqtiIq
-	 HtH5krqvYQYAWOs24Z3mD7yccfrWVPeEcaWUnKvNHe8aWzgx6g+QG+aPTmlO+jol+
-	 1e+xWZHkg0bJMhQuz5/JZco4dwXWSMcc15869XSUvbDx0cTtam+nF4018bicPsjA3
-	 OXDXENhx2VewNMBQxg==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1M3DJl-1xdoIv39bB-000T70; Sat, 26
- Dec 2026 10:41:12 +0100
-Message-ID: <a2d72262-88c4-4bf7-a8cc-ac3a2054b060@gmx.net>
-Date: Sat, 26 Dec 2026 10:41:11 +0100
+	Sat, 26 Dec 2026 09:43:14 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=mg80huHocl5PdVK5k8S8cRqYxXCrKK/F/lPk5c+axsQ=;
+	b=mOSKlVF5dqjOX2Lz0FAKiUIBcMb3s4qLol1onm5tNdVgqTZKlWmJsFzwWUFcrfijbq/BJhs/Y
+	Dw8vX/KZEAX3WowX0SxyF5Kd4s722YEMEC3Iexm5Cg8m5T8vllOHS6fWi20T3q4mNVC+zHFMbJM
+	Hazh3QXEU+W8j1g/VB0MHVs=
+Received: from mail.maildlp.com (unknown [172.19.162.144])
+	by canpmsgout04.his.huawei.com (SkyGuard) with ESMTPS id 4jxHfs74c0z1prL2;
+	Sat, 26 Dec 2026 17:41:25 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 43C9940538;
+	Sat, 26 Dec 2026 17:43:04 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
+ 2026 17:43:03 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<kees@kernel.org>, <gustavoars@kernel.org>,
+	<jonathan.cameron@oss.qualcomm.com>, <tan.shaopeng@jp.fujitsu.com>,
+	<vladimir.murzin@arm.com>, <ardb@kernel.org>, <ruanjinjie@huawei.com>,
+	<kmehltretter@gmail.com>, <aneesh.kumar@kernel.org>, <hppiscas@163.com>,
+	<james.morse@arm.com>, <peterz@infradead.org>, <ada.coupriediaz@arm.com>,
+	<kas@kernel.org>, <linusw@kernel.org>, <yeoreum.yun@arm.com>,
+	<ryan.roberts@arm.com>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-hardening@vger.kernel.org>, <tglx@kernel.org>
+Subject: [PATCH] arm64: entry: Randomize the kernel stack offset at syscall entry
+Date: Sat, 26 Dec 2026 17:43:23 +0800
+Message-ID: <20261226094323.2905807-1-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
- multi-beat burst
-To: Andrea della Porta <andrea.porta@suse.com>, Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
- <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
- Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-6-andrea.porta@suse.com>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <20261127122236.4976-6-andrea.porta@suse.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:zrlZ/I2FL0mq5VDt/GGAQnAfiRvZXsY2pAeT5Z0IaEaiFnJ7L50
- I0h22lXuZygY2MZCApatbvYETFx78p5QwgpywJCBsytde3nZKkw7FAztUHBGtJIkv1bzbpg
- zVsv90lf3T1KvudyOKYMnWxMkFm+svUOQWVtcLYNJyoY0gjtrclfj/m+ukpwpXY6EH27L5W
- WCvxQOiTSCc9v7A3KdNrQ==
-UI-OutboundReport: notjunk:1;M01:P0:tBsHVvJpl0Q=;3zfVeWtVira5enD+k1oEioaUhZj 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 jXRIEKorjynpbCOEF69737qXNQAg==
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200002.china.huawei.com (7.221.188.68) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_014143_494732_E1B90B46 
-X-CRM114-Status: GOOD (  16.36  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261226_014312_707591_5C5334E2 
+X-CRM114-Status: GOOD (  12.65  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -119,85 +80,117 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andrea,
+arm64 takes the offset in invoke_syscall(), after the ptrace
+syscall-enter stop, seccomp and audit, so those paths run at a fixed
+stack offset above pt_regs. Take it at the start of syscall entry
+instead, via enter_from_user_mode_randomize_stack(), as x86, s390,
+RISC-V and LoongArch do, and drop it from invoke_syscall(). arm64
+has work between enter_from_user_mode() and the syscall work
+handling (MTE, SME, Cortex-A76 erratum 1463225), so use the split
+variant rather than the combined macro.
 
-Am 27.11.26 um 13:21 schrieb Andrea della Porta:
-> From: Dom Cobley <popcornmix@gmail.com>
->
-> Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
-> This improves DMA performance and is required for HDMI audio.
->
-> Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-in order to provide more context for "required for HDMI audio" this=20
-applies to the vc4 part [1] ?
-Maybe we should provide at least a link to this pull request.
+The offset is still taken once per syscall, now with DAIF masked,
+before local_daif_restore(DAIF_PROCCTX). A syscall skipped by the
+tracer consumes an offset too, bounded by KSTACK_OFFSET_MAX() (1008
+bytes).
 
-After this:
+Move the -fno-stack-protector exemption from syscall.o to
+entry-common.o, where the alloca() now lives: stack-protector-strong
+canaries every function that uses alloca(), regardless of the
+static key state, and entry-common.o takes no canaries today.
 
-Reviewed-by: Stefan Wahren <wahrenst@gmx.net>
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ arch/arm64/kernel/Makefile       |  4 ++--
+ arch/arm64/kernel/entry-common.c | 15 ++++++---------
+ arch/arm64/kernel/syscall.c      |  3 ---
+ 3 files changed, 8 insertions(+), 14 deletions(-)
 
-[1] - https://github.com/raspberrypi/linux/pull/5458
-> ---
->   drivers/dma/bcm2835-dma.c | 12 ++++++++----
->   1 file changed, 8 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> index 7bd1fbb2c36d..d65a93be5fa1 100644
-> --- a/drivers/dma/bcm2835-dma.c
-> +++ b/drivers/dma/bcm2835-dma.c
-> @@ -165,6 +165,8 @@ struct bcm2835_desc {
->   			BCM2835_DMA_S_WIDTH : 0)
->   #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
->   		      BCM2835_DMA_D_WIDTH : 0)
-> +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
-> +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
->  =20
->   /* debug register bits */
->   #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_p=
-rep_dma_memcpy(
->   	struct bcm2835_chan *c =3D to_bcm2835_dma_chan(chan);
->   	struct bcm2835_desc *d;
->   	u32 info =3D BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
->   	u32 extra =3D BCM2835_DMA_INT_EN;
->   	size_t max_len =3D bcm2835_dma_max_frame_length(c);
->   	size_t frames;
-> @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_p=
-rep_slave_sg(
->   	struct bcm2835_chan *c =3D to_bcm2835_dma_chan(chan);
->   	struct bcm2835_desc *d;
->   	dma_addr_t src =3D 0, dst =3D 0;
-> -	u32 info =3D WAIT_RESP(c->dreq) |
-> -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> +	u32 info =3D WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
->   	u32 extra =3D BCM2835_DMA_INT_EN;
->   	size_t frames;
->  =20
-> @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_p=
-rep_dma_cyclic(
->   	struct bcm2835_chan *c =3D to_bcm2835_dma_chan(chan);
->   	struct bcm2835_desc *d;
->   	dma_addr_t src, dst;
-> -	u32 info =3D WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->=
-dreq);
-> +	u32 info =3D WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
->   	u32 extra =3D 0;
->   	size_t max_len =3D bcm2835_dma_max_frame_length(c);
->   	size_t frames;
+diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
+index 442f628bf9ce..cad6d3b334bf 100644
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -10,8 +10,8 @@ CFLAGS_REMOVE_return_address.o = $(CC_FLAGS_FTRACE)
+ 
+ # Remove stack protector to avoid triggering unneeded stack canary
+ # checks due to randomize_kstack_offset.
+-CFLAGS_REMOVE_syscall.o	 = -fstack-protector -fstack-protector-strong
+-CFLAGS_syscall.o	+= -fno-stack-protector
++CFLAGS_REMOVE_entry-common.o = -fstack-protector -fstack-protector-strong
++CFLAGS_entry-common.o += -fno-stack-protector
+ 
+ # When KASAN is enabled, a stack trace is recorded for every alloc/free, which
+ # can significantly impact performance. Avoid instrumenting the stack trace
+diff --git a/arch/arm64/kernel/entry-common.c b/arch/arm64/kernel/entry-common.c
+index 4c480e9379e0..3d79dcf7a8f7 100644
+--- a/arch/arm64/kernel/entry-common.c
++++ b/arch/arm64/kernel/entry-common.c
+@@ -121,13 +121,6 @@ static void noinstr arm64_exit_to_kernel_mode(struct pt_regs *regs,
+ 	__arm64_exit_to_kernel_mode(regs, state);
+ }
+ 
+-static __always_inline void arm64_syscall_enter_from_user_mode(struct pt_regs *regs)
+-{
+-	enter_from_user_mode(regs);
+-	mte_disable_tco_entry(current);
+-	sme_enter_from_user_mode();
+-}
+-
+ /*
+  * Handle IRQ/context state management when entering from user mode.
+  * Before this function is called it is not safe to call regular kernel code,
+@@ -790,7 +783,9 @@ static void noinstr el0_brk64(struct pt_regs *regs, unsigned long esr)
+ 
+ static void noinstr el0_svc(struct pt_regs *regs)
+ {
+-	arm64_syscall_enter_from_user_mode(regs);
++	enter_from_user_mode_randomize_stack(regs);
++	mte_disable_tco_entry(current);
++	sme_enter_from_user_mode();
+ 	cortex_a76_erratum_1463225_svc_handler();
+ 	fpsimd_syscall_enter();
+ 	local_daif_restore(DAIF_PROCCTX);
+@@ -942,7 +937,9 @@ static void noinstr el0_cp15(struct pt_regs *regs, unsigned long esr)
+ 
+ static void noinstr el0_svc_compat(struct pt_regs *regs)
+ {
+-	arm64_syscall_enter_from_user_mode(regs);
++	enter_from_user_mode_randomize_stack(regs);
++	mte_disable_tco_entry(current);
++	sme_enter_from_user_mode();
+ 	cortex_a76_erratum_1463225_svc_handler();
+ 	local_daif_restore(DAIF_PROCCTX);
+ 	do_el0_svc_compat(regs);
+diff --git a/arch/arm64/kernel/syscall.c b/arch/arm64/kernel/syscall.c
+index 2535cae9413d..5132a259106d 100644
+--- a/arch/arm64/kernel/syscall.c
++++ b/arch/arm64/kernel/syscall.c
+@@ -6,7 +6,6 @@
+ #include <linux/errno.h>
+ #include <linux/nospec.h>
+ #include <linux/ptrace.h>
+-#include <linux/randomize_kstack.h>
+ #include <linux/syscalls.h>
+ 
+ #include <asm/debug-monitors.h>
+@@ -42,8 +41,6 @@ static void invoke_syscall(struct pt_regs *regs, unsigned int scno,
+ {
+ 	long ret;
+ 
+-	add_random_kstack_offset();
+-
+ 	if (likely(scno < sc_nr)) {
+ 		syscall_fn_t syscall_fn;
+ 		syscall_fn = syscall_table[array_index_nospec(scno, sc_nr)];
+-- 
+2.34.1
 
 
