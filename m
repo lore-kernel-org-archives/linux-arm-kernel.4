@@ -2,101 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29159606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:05:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99893606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:06:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=trd1QepV;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gLnDHNQ8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F9tx9RYJ;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eq56QhzQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Alb9Z0pJHpc32wyZT0YIglbBXmI/Z8oIhi11px0coMc=; b=trd1QepVn3xISd
-	3q5lKtdzWMDq8iRtmc5Nr+Ze31/EWRJHhMOd4bNq7o0RS0xHo9Xus03R6VsoBUt/CYCvaSlsUopsL
-	GI3YrLk8RVq8wnZSNxAbaKw0KxsCPvl5TiOqTIWDzfFH3J91ZgoaubvfNuXP1C7YvE/S7J3+UGBTN
-	uMLDNkrSY1KH6eowVoDysguhKNPTtRBpWQSseWoKghnjMsg95Vo7uela4b27yml5OdZaVH1qpmRsf
-	lh00BnB/Vw/D58McwN4FN2Q/ON/dtJ9vWNmsgydVN85IaWuLdXuvqsdxqu2R9C34K2dRPyeFnpUQr
-	7qrioYXqZvwgySfY9yKA==;
+	List-Owner; bh=INGzRWdTwuLRa6jpMsBeo9Z/b3T45rIUgweJPrJGBf8=; b=F9tx9RYJ8kevPs
+	IQei7Q/sHd0u2p0q/r75CBcjGpZOqEV+wRXveWg1P8Pu/Fa+fXHoazzvsuLh667W2Wt24uVFgDtfc
+	yGd1M9acD1ijSh4NS8hq4Nc+jcCs4j4Kbk/IACcF6T74c/aTbvRROHBB0gZ8Iv3mDb2/YnTWj+rwk
+	JYzkOGviphGO0XTvQIJYMmgp1hJHyiE3P21gScmKxiB6oTgr891YTFJE4ee5R8cnwzzFuFZQ1qZlX
+	UZwqgsnYG2n09yWIadbi/GmhXTgwEbaZJx/CtwyfKS/YbQ+3gyRawhxh/i4AZZbfhYD00QbwjkRHZ
+	8wJ+80ZBIpSqmubXPMZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMmk-0000000H8Ui-2YST;
-	Sat, 26 Dec 2026 08:05:50 +0000
-Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
+	id 1xhMmo-0000000H8Yi-0Eyq;
+	Sat, 26 Dec 2026 08:05:54 +0000
+Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMm5-0000000H8OE-0dIr
+	id 1xhMmG-0000000H8QI-3Cp4
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:05:11 +0000
-Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4efa6ffc0efso2422511f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:05:08 -0800 (PST)
+	Sat, 26 Dec 2026 08:05:23 +0000
+Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bdbf05de88so28233135e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:05:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798272307; x=1798877107; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Alb9Z0pJHpc32wyZT0YIglbBXmI/Z8oIhi11px0coMc=;
-        b=gLnDHNQ8KrNWc2FOhLpwyL55xKlrq4bhlT8LJ+KMZSbiqh2wIkM2F+FDYcjXGuMttu
-         uwqxBhJZJ7ws8nlAuGygqiZFCVNY1KtAiZVDTA/3Xp+ZZkNPgFOZEXnMsg/n7YaOF+YT
-         XS6TWhCwbzufYtaexR4VNKmaPZc8vYjIarlxGKBQ+Ufc5WlU+JqsDhm0wwrxpilrv8oE
-         radhLYjJr3LrDL3Aw+D2YPZPlSXwqasH1KlG8ZIHulJMkw2bjsGP8zNxwvd+rqz1kEti
-         rOHU+ReuujWKkccqLtksfpvD5/EnAn9lwRKfuE1q+Cb5wpy9obwaN9rbHoaeYorzdFib
-         cqxA==
+        d=gmail.com; s=20260707; t=1798272319; x=1798877119; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=INGzRWdTwuLRa6jpMsBeo9Z/b3T45rIUgweJPrJGBf8=;
+        b=eq56QhzQytfn/207AYW6TmiptcCuhPkTwh2wqKQs5nmQDFkTix91VIwcTb3nUCmBo1
+         ubinNSyxdoSUhTlLjdUqL/PxNWmgTLH1MEj3THGtglHXR10/Fl+4BhKBGE/V42SHJE2C
+         /O27q1xGnyiu/Af8rk1CuXxMnOCwTvd0CYnR/zRlLPcNp32u32s1XZqUi5XLZtPCIQ3x
+         I2PAdDZrhE5daUhAfwFq8rlHDM7uwFuaNqdXN9FBh8dPvO6UH3Z0JSg9FNxhdkET41rm
+         1j70spqdPKM+kMLIQfrFY9yi8SIlfyEsNyzMb59CXIooMzLG82Zo3a92+8dkkJX79QUV
+         N+yw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798272307; x=1798877107;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Alb9Z0pJHpc32wyZT0YIglbBXmI/Z8oIhi11px0coMc=;
-        b=wXnI5gLFsybFOTJv9k8bSzUDy5EM2ZezbKZELV3EYgYF4dS2vFj5SvVQ/nJ8t28zW8
-         RmpAddaX58H6q3DD6r/Sx7aezmwmHmDXdIXJeajyr/wkwgunLYs5UXjBBVqNIzF3vBt7
-         2v5COf9XjnyAIopa9qbJGgfzk2aK0SYd4nLOKh0BBaaq4uRftx5JSfvm2gJ9TB0c5QWO
-         nEa5QnehL4MckfE2Bdbg59t08o0Ti1PpRYqvNXY0gyhwwAwPl3WJG7/+BTbGVD6N7KLg
-         GhPUJNyTTRn4jq2h3oHQwz7jQIIdL0dGReXMtjYwDRb9prGHy7zN+DOn0d8P7KfdguPu
-         Ec6g==
-X-Forwarded-Encrypted: i=1; AL+hErGDdxZtZfAmj59IhX4P2ZKOyVuCr+TbFp6o0Ag1xqFla0AdnKnbnavct5ysF5ZD0qT6nFYidrOWWH0XOd+V83jo@lists.infradead.org
-X-Gm-Message-State: AB4q+uEWc6sLZ5BNDCmHCfUC8FWd+LAHOWdB2XvS+8TmiNDZgfev5U/8
-	DURUIBSRvngDlggtN8qSUpmkIStOThm6Fc2arBO7EXS/J5UviNWWa18=
-X-Gm-Gg: AZFdTZexkKNapYq80e0jM7zCSiEhMog/jMI8rlrYIT/9LojD67/MAkM1r2h24XdMHxi
-	rDWNaazvGQ7KGsIQIw5kKXmryL9X0m130xCh3nwMs/oCUzrZSuTKN7/cGi7JMRmIcHBGzppaIVG
-	5LK3WQnFp+AzlJMHMSWn3C/fRK315HXs4Muydy33dZ2GQ0wABHXGG3FN0YLgRFmOzuc3enTTc0F
-	W9yh2OskYXPRZeMSklXJF7xg6IzQRJ58BGg3sfrMTQL45FcrNJyFzrPH+PJXJU7ARCmeYXkuysi
-	iCy7wxSbKSMSBl9gzzElmJ5x1jF9i1/wUyh05Fk9WOxgWugsb5I0FJgiN/hSRGhHo5n/g7zI2Nz
-	VM3S/6/mulCttCpTO5hswTveb4zYdTFagI7G4SFlmVbl5o9PMU2DeCOwjJgaDj8dFbfxKRPMP83
-	y6YM6xjZJpZMR5O8nemMRGnLErW5V/DqeuuI73FNakCVENUZAJk3sXNVPQvzu+t2ohf4wypYFBv
-	jYqQvW0WQte6jeB+4YW1UbPguqBFwjNMxUdFIyqo3jjRscwvnVXxnthSNQRtlrrrkP5TY720rOf
-	q/GRks40O0ZQ60sd0uleYFTFq2MWe1IbkGk21XyShei4XPi7C6n97nXggnmmabNUiVCTaVOBSz/
-	aAJLEWE8l6d0BOyi2db5WHdhuRYB/X4EKaFeKD0wXTVxmDRyoziU=
-X-Received: by 2002:a05:6000:29d2:b0:4f1:4d43:28ee with SMTP id ffacd0b85a97d-4f14d432af5mr9327453f8f.0.1798272307083;
-        Sat, 26 Dec 2026 00:05:07 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798272319; x=1798877119;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=INGzRWdTwuLRa6jpMsBeo9Z/b3T45rIUgweJPrJGBf8=;
+        b=QzDS7WUDpv+1KObkChwWKViyk7ke0xSJ/QCEj9UG117meaqPdapOnbJ6NzR+oymA7j
+         0yuf2TZLNoOmaztzLewqpw/QhQTKV3GYa2Z9QXFDGD0t8704WlVhcrcfhb+hMUPsBJxX
+         eQ5buDYycyzRGHF/9XisN7J+hV21jRy4Tg3dkKW9C1TWam13UqCamRJ2nmIJRrvHg/I0
+         NhrqYM91rbyDA2+F4vg5CkKyO997bKvQ0fal2ASmrDBQK8rDbcUidDJGGdp1alqoEG3D
+         o3Q5YfTg1LIpzc5vT5giPWxTFoMTK3oRkm5ct7hQjdxXQ/psXncJOdbeb2nSlZ6SDMEW
+         535g==
+X-Forwarded-Encrypted: i=1; AL+hErHq8BCz+KUDQakG42/knwAzE44ai8woYfRyLhTvEoPrZgyFeqgxKrEKmhHyzS9jCAv16Lw4WGDwBIx1celyR2sN@lists.infradead.org
+X-Gm-Message-State: AB4q+uHVVg6IHXCF2/LtgNqiDq2zFupQ8nLIkjctIjbXXLgC43bIZPAm
+	tNHuF68BJXADRlGLSIvyLiIEVcp0crRXyNyN6llIX4B/FskGFYa42+A=
+X-Gm-Gg: AZFdTZermwHyaQZd5aSJWjyHkmJWUPcf47wgo93FLWeogpdVUHagHDZ9hev+19S7Vlm
+	OYkrY/ItLuodLE4BO6DeeuYcM39tqL1Hk6p9No7zJxgPQl8tnBvk+ktCW5hQKq298xUt//gAUPF
+	RxwDZiNdFopknXMIJGs3A+BCdArJt9MNNBEWCaX5k+n0eP8CDhGCnsBpCPGD40nY0dz8rdaqe88
+	uGPFrU2pBdwwtkfruxf9PsC2deX1RrSY7QcljaoOKTl0XeuXSawGrYCTxRBXjBzQvDDXypGhJ9k
+	305qZkqMJYHick7PglGXwHMwuczjGfnGpWol0gApnN2sEOmzrGHrBjeJBtRxBMtSASmQtqQmvlt
+	FQSGJiXc/LpeqLCX5OUCx5Co2kuscBKNDNqnEylRJJonZQLq28yjI1Fd04JJjih+LK3xFHRQrYE
+	k+D1lZnnb35o/kN+t3AcWspHRXOhw5y8CDdNFkaN3wRGZdfretyJ2Gl8xxtyUnSlxknhk+6p8dW
+	qQWiN9DkqhRrCMy2VyE2qtY7aKVc2tiLgk/nETf3t88YCmt+urKct0gE+NHj/TXjQAgYT748nBZ
+	GbbAy7NjU8e5FthE6aWNQ5og7C+vzoxIoPr15YIGBFrfdQWbhoNlu4Im8d4XR64N3w0z7XY5CmG
+	sgU/c7U8P9cTid/7l8IWqNT//Sjfkrw==
+X-Received: by 2002:a05:600c:3e19:b0:4bd:b783:56d8 with SMTP id 5b1f17b1804b1-4bdcf8b913bmr218045555e9.26.1798272319020;
+        Sat, 26 Dec 2026 00:05:19 -0800 (PST)
 Received: from localhost.localdomain ([151.57.14.6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f13c5eb94asm20892089f8f.43.2026.12.26.00.05.04
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb95c42e5sm374582695e9.10.2026.12.26.00.05.16
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 00:05:05 -0800 (PST)
+        Sat, 26 Dec 2026 00:05:17 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Venkata Atchuta Bheemeswara Sarma Darbha <vdarbha0473@gmail.com>
-Cc: Detlev Casanova <detlev.casanova@collabora.com>,
+To: =?UTF-8?q?Sven=20P=C3=BCschel?= <s.pueschel@pengutronix.de>
+Cc: Jacob Chen <jacob-chen@iotwrt.com>,
 	Ezequiel Garcia <ezequiel@vanguardiasur.com.ar>,
 	Mauro Carvalho Chehab <mchehab@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
 	linux-media@vger.kernel.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Nicolas Dufresne <nicolas.dufresne@collabora.com>,
-	Igor Paunovic <royalnet026@gmail.com>
-Subject: Re: [PATCH 3/4] media: rkvdec: Add VP9 support for VDPU381 variant
-Date: Sat, 26 Dec 2026 09:04:56 +0100
-Message-ID: <20261226080458.59986-1-pavone.lawyer@gmail.com>
+	kernel@pengutronix.de,
+	Detlev Casanova <detlev.casanova@collabora.com>,
+	Michael Tretter <m.tretter@pengutronix.de>,
+	Guangshuo Li <lgs201920130244@gmail.com>
+Subject: Re: [PATCH v2 14/17] media: rockchip: rga: move video device to the master
+Date: Sat, 26 Dec 2026 09:05:07 +0100
+Message-ID: <20261226080509.60007-1-pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20260726-b4-add-rkvdec2-vp9-vdpu381-v1-3-180fb2d1f10c@gmail.com>
-References: <20260726-b4-add-rkvdec2-vp9-vdpu381-v1-0-180fb2d1f10c@gmail.com> <20260726-b4-add-rkvdec2-vp9-vdpu381-v1-3-180fb2d1f10c@gmail.com>
+In-Reply-To: <20260916-spu-rga3multicore-v2-14-23aa2cb74e61@pengutronix.de>
+References: <20260916-spu-rga3multicore-v2-0-23aa2cb74e61@pengutronix.de> <20260916-spu-rga3multicore-v2-14-23aa2cb74e61@pengutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_000509_427591_36571D1C 
-X-CRM114-Status: GOOD (  17.12  )
+X-CRM114-CacheID: sfid-20261226_000521_151682_49DDB363 
+X-CRM114-Status: GOOD (  17.45  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -108,57 +113,51 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sarma,
+Hi Sven,
 
-As a co-developer of this patch, I run an older version of the code in a
-7.4 tree. While working on that I found four things that also apply here.
+On 2026-09-16, Sven Püschel wrote:
+> +	v4l2_m2m_release(rga->m2m_dev);
+> +	video_unregister_device(rga->vfd);
 
-On 2026-07-26, Venkata Atchuta Bheemeswara Sarma Darbha wrote:
-> +	rkvdec_run_preamble(ctx, &run->base);
+By this point the cores are unbound and m2m_dev is freed, but a job may
+still be running and files may still be open. rga_remove() in 7.4 has
+the same kind of problem, and there I could reproduce it.
 
-This drops the error of v4l2_ctrl_request_setup(). If the bit depth
-changes while CAPTURE has buffers, the new header is refused, and the
-frame is decoded with the previous one. I'll send a fix that makes
-rkvdec_run_preamble() return the error, so VP9 could check it too.
+On a ROCK 5B+ (RK3588), unbinding the driver during a 4K stream
+leaves the program in D state in v4l2_m2m_cancel_job(), because the
+interrupt is freed before the job ends. The log also has
 
-> +	if (aligned_width != ctx->decoded_fmt.fmt.pix_mp.width ||
-> +	    aligned_height != ctx->decoded_fmt.fmt.pix_mp.height) {
+  rockchip-pm-domain fd8d8000.power-management:power-controller: failed to set idle on domain 'vdpu', val=0
 
-The bit depth needs a check here as well. As it is, a 10-bit header with
-NV12 buffers is decoded with the 8-bit stride.
+and a few minutes later disk writes were blocked too.
 
-> +		ctx->image_fmt = RKVDEC_IMG_FMT_420_8BIT;
+I first tried the small fix, v4l2_m2m_suspend() under rga->mutex before
+freeing the interrupt. The hang is gone, but it isn't enough: with
+init_on_free=1 the board froze. The console log I have starts later and
+only shows RCU stalls. One CPU stopped answering during the test, a
+second one about two minutes after it. It doesn't say where they were
+stuck.
 
-This runs on every S_FMT(OUTPUT). If userspace then sets the same 10-bit
-header again, the control framework sees no change and doesn't call
-s_ctrl, so CAPTURE stays on NV12. I set V4L2_CTRL_FLAG_EXECUTE_ON_WRITE
-on the VP9 frame control for this. Weihong Guan proposed the same flag
-for the HEVC RPS controls [1].
+From reading the code, when the running job ends, the context is queued
+again if it has more buffers. Then m2m_dev and rga are freed, and closing
+the file takes job_spinlock and does a list_del() in freed memory.
 
-> +#define RKVDEC_VP9_MAX_SEGMAP_SIZE 524288
+So I think the driver has to wait for the running job, and m2m_dev and
+rga have to stay allocated until the last file is closed, for example by
+freeing them in v4l2_device.release.
 
-That is enough for 8192 blocks of 64x64. 7680x4320 needs 8160, but
-8192x4320 needs 8704, and the format allows up to 65472x65472. Larger
-frames should be refused, or the map sized from the format.
-
-I saw the first on a ROCK 5B+ (RK3588). The other three come from reading
-the code. My versions of the first three are in [2].
-
-Are you planning a v2? I can test it.
+I have only read v2, not run it. I can test a new version on RK3588.
 
 I worked on this with the help of an LLM (Claude), which also ran the
 tests on my board.
-
-[1] https://lore.kernel.org/all/20261212013742.1736179-1-weihong.guan@gmail.com/
-[2] https://github.com/beryllium-org/linux-beryllium/pull/16
 
 Regards,
 Francesco
