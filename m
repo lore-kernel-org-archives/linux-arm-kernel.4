@@ -2,102 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57267606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96218606A32A
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:48:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ni62REbd;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TIQuu4tj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Jr5AcchJ;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lfl/qrpv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yzTDQ0dUKlYSKBIGei5mSbWMEsgt9TLJa20P2drJDhI=; b=Ni62REbdcJp8N2i/qB7DrwoqDa
-	pPmx/62RFPSaGkc7YM8g897jfP4x3MEb30KJpdlObI5n2QIIOb53T9jZBXs6x1KEcTb7SV4BGDNNy
-	5qzWLCb7UQkfx7qNqEpWHOr3dBPLgnlFHez0CAUmvcvTvLG/SiW2tOAzqkFitfx5DyvLD1bMRtgKd
-	W6StAJaqxvgMDmdJ0HzFVFrvGbw8z/0ux5ILxUwWZXcnvKO/cx4ch4ukZehGP9xGHId7cf7apWF2l
-	Smf3SL3arxCv8X4hJwA+QYKNgncf0sj6krLSKFTKrpdOVDTQDeoLjSpLuwDQiGPu98U1Ec6InZDUL
-	VNB+SM9Q==;
+	bh=w5G1pNmDsIHIyss5inFHoi3SsqH0Qyuy2oN+eOcvzJw=; b=Jr5AcchJ1lfRMR4PMrpBvtBmPW
+	+U0evdpkv/XaelXuCbJiL7EYhd//1p+j/74bJxxG404KHjge6rO/6jiETvzsNl4wfGhEkWVsBg518
+	h9sSYG1NJCbKcHq7sa7oJ/foTjXakD4Wvw9MvsX0DMuYteLtje+PACvNb2KCG4yViXeQOHM5IxbDE
+	XUk+1Wr2S4vgmlV5vr7ve4AN7WTu25u7dZf6R5e+3sPu15DIUtQyOg0gZZEGIj7I3Eh0Pc7e/2qhW
+	aUD8fnytgsmAZamtMXvNcwF4P3zwlVWPEmb3hoMUkWowd0al9oFRLgKWtxWCxCQSs5LOR35wc7wDd
+	xbtjMP4g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQGP-0000000HO6A-0tRs;
+	id 1xhQGP-0000000HO6d-2Q5H;
 	Sat, 26 Dec 2026 11:48:41 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQFw-0000000HNo2-2mTb
+	id 1xhQGF-0000000HO1s-2XKd
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 11:48:12 +0000
+	Sat, 26 Dec 2026 11:48:31 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 5EE20410CE;
-	Sat, 26 Dec 2026 11:48:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5FA6341429;
+	Sat, 26 Dec 2026 11:48:31 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285692;
-	b=AV/X6rL2K2+DlXwv0w2ZOIsjKPwZiU/bSwulImDnakjrWLhwH4NseMWgT783zrjgmzQn
-	 6RdfrCSbXJjEyVECR9DoRyPhujarwrvcPT7y8lmtWWHFubeBK047ekdSaCAQLRShYAIL4
-	 p2D1nlC52tmRfrzqW75rtCW/wT+BRkEtr1L6fYSKDHMD4tM/zdckh7DKKoVPDK/Nh/4Wt
-	 lcMP42cdpPxUlB/Tq2ZZJcvmpC73IevoXmsCb9UbJGkf/u//OBF9hLZxRhVUFJk61Q1vn
-	 2zzvMRvvYMouVhJKc8lg6C+EhPHt/YPwVhV/eBz+NV7/tjg4dnjcTITtlxAoGJ9RxUw==
+	t=1798285711;
+	b=uQ8sDb76AtMkt57m/a6tYa/xj7qPkfw9nWomTl7PUig1BVyzfjZo1tP2+BK8o84OiY31
+	 ZAhuiIMV7z57/zd6lpggstpzfv3LXTnZtjNfop23xNcVQP8+XbgOCDbjUe8AWPdrZYdK4
+	 ugGzQZ7CJ9DaR7KnCRGNh+jAYUzHU6gbDG6PA70ZKNUoBnvHGNiwb6Wo/wAAi65UOu5em
+	 c8RWS9Y0rFm7JUGGtWTqDfcLs4bR1trew7slExDFjX5n70Qa+UPpIidN8j1UEmpGZTx4C
+	 tlWq6oSp2t+ued3Vf7sCvWJ8ayz3Ac6hR8gjuzrVDnoTrGdA0EmAZqkDmO+4knwDkJg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285692;
+	c=relaxed/relaxed; t=1798285711;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=yzTDQ0dUKlYSKBIGei5mSbWMEsgt9TLJa20P2drJDhI=;
-	b=HtMi+2Bx96ZT6S8jjE5tc97jh2DtkDbQLvXlmlZZdUb3PqpFeKGOknXcL8WP9DRJhhQM
-	 T77plHWEXXcEEm0SN/fII+SxLgoxD5mgUwr3dkxegStNDMH1xGoTU02AwCBLwNGJwHLKk
-	 QgzdPWLNIBk5uo95JdmdROs6moYjLjczAEkZCB56al/HAfTN5ylW0l+oDVb2J850yqb2s
-	 +Kd5S7ey1onYVjxLcy37u636dU98PqPXzY+lTESPh6bDX2eD1vQMD0zb7htCcPMAlomkH
-	 2aCPtfXXwmtkgVvOQu/klKYfzWeYaxlwMFzZ73QW11sFl+1odz1O/c9umutz8loZnWQ==
+	bh=w5G1pNmDsIHIyss5inFHoi3SsqH0Qyuy2oN+eOcvzJw=;
+	b=A+rqSvr27t+RzasqTzUttKkTiiR7UdLCZV3IcIfrDKF92Lu1udKFYK9a/W1tl8EQM+sK
+	 UqzEEtSsK9cj8FAH9O1QdMLq9uR8aCryYDbaisvxNU61HTOm82w3rSgtf5/V0xXRtrc7a
+	 VmzgC3LVEFeyLA4qBfnLOVsBmJ8V2ycn4/dX3GqvAST9J5Mf3Oi9frI0FLBCJ4yQzsKU7
+	 fSpddfpterPFAJMpapK6o+KwMil9dEFW+vEd6E3WthduJO5ZXO1YyTSAXOE6eYb3jZICB
+	 gqu47xfPqRz7OrLUtQ79vBRl+0a6z+eUtcALINm3udtzyLAb0Vzgkfi90xVFfDgfzwA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id AEE261F000D9;
-	Sat, 26 Dec 2026 11:48:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id BDD3B1F000D9;
+	Sat, 26 Dec 2026 11:48:30 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285692;
-	bh=yzTDQ0dUKlYSKBIGei5mSbWMEsgt9TLJa20P2drJDhI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=TIQuu4tjtqnANCnh+Bu3NCinPrbOso197XsCgqMxmLxhd2Ca4svepkqm1786BFZP+
-	 vYahYOry/bX2fFs3eASc6MjGstN5qFIK7/dhd/d51+LhDY1nJuwoyFc81UfU7EiT3W
-	 bq1sIapuHvcGpVxtlICLEGgVS3XAQoHyyE2IIeX/1dGb4mp7ptlld0uRk7cVThT5lP
-	 3Yndr3l6C57PjYdPX6jm2Z6itXpQsnq09gDEL+YcbSzUOSuYroYmgrQzLNevEvh1v9
-	 QgZnqbDyabAxXIfHZRR4OsM4B9At2lnpJP8c60d15NowZwcmFSO/V7oBeMsJ376xmz
-	 ueoUwKP1u+LWA==
+	s=k20260515; t=1798285711;
+	bh=w5G1pNmDsIHIyss5inFHoi3SsqH0Qyuy2oN+eOcvzJw=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=Lfl/qrpvV+VvocortsmBElYcmY+cLmFK4+Mz3buQ26PKuj+1BCIYt6lW3MRcGE/HX
+	 1SYEaskY8+CPG5RoaU3mjxHKzF1QHMzt4yda2t6rw65JtIiQLeH0fiDRAyl4nrSmXQ
+	 6ACkzW4MKCS4LMxRh+xVz4/rKxAy4orPvBw+vo1n3DHJoFO/8CnGG/Fig0/1rrY4QU
+	 3E3IMh9bpa29y3JK/GKimuzZf4w6bncfOwMaynaG80CjXhWdntuAUUWSabZfSprCoj
+	 1N0ONiBokdOut18ZmLttNItAxZLkUe2cBzAPz0zHVN9NkF32Gpw2awLs9YX1IpPRI/
+	 1Q+MtBE9rRbsA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3B43557BE6;
-	Sat, 26 Dec 2026 11:48:11 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 4A9E957C3B;
+	Sat, 26 Dec 2026 11:48:30 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:48:10 +0000
-Subject: [PATCH] clk: samsung: Fix 1000x timeout inflation in
- samsung_pll_lock_wait()
+Date: Sat, 26 Dec 2026 11:48:29 +0000
+Subject: [PATCH 1/2] drm/exynos: dpi: Fix OF node refcount leak for
+ panel_node
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-clk-samsung-pll-lock-timeout-v1-1-7a9036e8666c@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2OWw6DIBQFt2Lud0kUUaxbafyAy9VSH1jApolx7
- 6W1n5NM5pwdAnlLAdpsB08vG6xbEhSXDPCuloGYNYmB57wuOK8ZTiMLag7bMrB1mtjkcGTRzuS
- 2yBqBHMtrharRkBKrp96+f/lbd3LY9IMwfpt/w9NzS7vx1ECrQAzdPNvYZjlyjZKk7Bsl0oHK1
- EaVUuWiSdSTNEZo4gK64/gARShtJ8wAAAA=
-X-Change-ID: 20261226-clk-samsung-pll-lock-timeout-84c2c395ca8b
-To: s.nawrocki@samsung.com, peter.griffin@linaro.org, cw00.choi@samsung.com, 
- jbrunet+clk@baylibre.com, krzk@kernel.org, bmasney+clk@redhat.com, 
- sboyd@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org, alim.akhtar@samsung.com, 
- linux-arm-kernel@lists.infradead.org
+Message-Id: <20261226-drm-exynos-dpi-lifecycle-v1-1-caa6323f5202@gmail.com>
+References: <20261226-drm-exynos-dpi-lifecycle-v1-0-caa6323f5202@gmail.com>
+In-Reply-To: <20261226-drm-exynos-dpi-lifecycle-v1-0-caa6323f5202@gmail.com>
+To: sw0312.kim@samsung.com, krzk@kernel.org, inki.dae@samsung.com, 
+ airlied@gmail.com, simona@ffwll.ch, alim.akhtar@samsung.com
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285689; l=2829;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285709; l=1334;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=PCr4opLN4GFUx1j6K/xaYNm56zdfB1chWw0BySGdSH0=;
- b=y3YoYKWzPmIn3G2fjqUwgoh1HTPsNrhPQfetKA8ELwiWHrh30DWv3dbDgJTmkE6oBulRrwZF4
- Xkdb01hWKbQC9IonRRg/8TehKqOvZjQdb4HKzCI/cFJPkDL4ZKDmw1C
+ bh=XeLUVUO81gUa5OOJWm26R34jZM8TRIVvnImuWv+Dr6Y=;
+ b=LWrLJEehFiVW9z4QYZVET+QD81kV80cpj/LRKPptIPD3LIVkdn0TPoPDEOyOarRMLQY6pBadv
+ IpQv9Qe233KB2tBcOemUmymLLB4odxrTnC7v3Nz9EGLJN/HxyNzb3hy
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -125,85 +120,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-samsung_pll_lock_wait() calls readl_relaxed_poll_timeout_atomic() with
-delay_us = 0 and timeout_us = PLL_TIMEOUT_LOOPS (20000).
+exynos_dpi_parse_dt() acquires a reference to ctx->panel_node via
+of_graph_get_remote_node(), but exynos_dpi_probe() never drops it on
+any path: parse errors (-ENOMEM or of_get_videomode() failure),
+of_drm_find_panel() errors (including -EPROBE_DEFER), display-timings
+with a remote panel node, or normal probe success.
 
-In include/linux/iopoll.h, poll_timeout_us_atomic() initializes
-__left_ns = timeout_us * NSEC_PER_USEC (20,000,000). When delay_us is
-zero, the udelay() branch is skipped and each loop iteration only
-decrements __left_ns by 1 rather than NSEC_PER_USEC. Because
-__expired = __timeout_us && __left_ns < 0 is evaluated before each read
-and checked after it, a PLL that fails to lock causes 20,000,002 MMIO
-reads (~8-30 seconds of atomic spinning given the 0.4-1.5 us single-read
-range documented in the comment) instead of the intended 20,000
-iterations (~8-30 ms derived from that range).
-
-Replace the misleading readl_relaxed_poll_timeout_atomic() call with an
-explicit bounded loop of PLL_TIMEOUT_LOOPS iterations using
-readl_relaxed() and cpu_relax(), returning -ETIMEDOUT on expiry, and
-drop the now-unused <linux/iopoll.h> include.
+ctx->panel_node is never used after of_drm_find_panel(). Call
+of_node_put(ctx->panel_node) on the parse-error path and immediately
+after of_drm_find_panel(), clearing the pointer to NULL.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-clk: samsung: Fix 1000x timeout inflation in samsung_pll_lock_wait()
----
- drivers/clk/samsung/clk-pll.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-index 3d837bd..85793ac 100644
---- a/drivers/clk/samsung/clk-pll.c
-+++ b/drivers/clk/samsung/clk-pll.c
-@@ -8,8 +8,8 @@
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_dpi.c b/drivers/gpu/drm/exynos/exynos_drm_dpi.c
+index 53b012a..a489322 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_dpi.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_dpi.c
+@@ -235,12 +235,15 @@ struct drm_encoder *exynos_dpi_probe(struct device *dev)
  
- #include <linux/errno.h>
- #include <linux/hrtimer.h>
--#include <linux/iopoll.h>
- #include <linux/delay.h>
-+#include <linux/processor.h>
- #include <linux/slab.h>
- #include <linux/clk-provider.h>
- #include <linux/io.h>
-@@ -73,8 +73,7 @@ static int samsung_pll_determine_rate(struct clk_hw *hw,
- static int samsung_pll_lock_wait(struct samsung_clk_pll *pll,
- 				 unsigned int reg_mask)
- {
--	int ret;
--	u32 val;
-+	unsigned int loops = PLL_TIMEOUT_LOOPS;
+ 	ret = exynos_dpi_parse_dt(ctx);
+ 	if (ret < 0) {
++		of_node_put(ctx->panel_node);
+ 		devm_kfree(dev, ctx);
+ 		return NULL;
+ 	}
  
- 	/*
- 	 * This function might be called when the timekeeping API can't be used
-@@ -88,13 +87,15 @@ static int samsung_pll_lock_wait(struct samsung_clk_pll *pll,
- 	 * register read time was usually in range 0.4...1.5 us, never less than
- 	 * 0.4 us.
- 	 */
--	ret = readl_relaxed_poll_timeout_atomic(pll->con_reg, val,
--						val & reg_mask, 0,
--						PLL_TIMEOUT_LOOPS);
--	if (ret < 0)
--		pr_err("Could not lock PLL %s\n", clk_hw_get_name(&pll->hw));
-+	while (loops--) {
-+		if (readl_relaxed(pll->con_reg) & reg_mask)
-+			return 0;
-+		cpu_relax();
-+	}
-+
-+	pr_err("Could not lock PLL %s\n", clk_hw_get_name(&pll->hw));
- 
--	return ret;
-+	return -ETIMEDOUT;
- }
- 
- static int samsung_pll3xxx_enable(struct clk_hw *hw)
+ 	if (ctx->panel_node) {
+ 		ctx->panel = of_drm_find_panel(ctx->panel_node);
++		of_node_put(ctx->panel_node);
++		ctx->panel_node = NULL;
+ 		if (IS_ERR(ctx->panel))
+ 			return ERR_CAST(ctx->panel);
+ 	}
 
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261226-clk-samsung-pll-lock-timeout-84c2c395ca8b
-
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
+-- 
+2.98.0
 
 
 
