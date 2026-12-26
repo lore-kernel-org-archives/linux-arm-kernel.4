@@ -2,113 +2,96 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C588606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96725606A31F
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:05:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IqcGgBmK;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVZ0taVr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZkQowgXn;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ey9EhQZo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=; b=IqcGgBmKp8wafK
-	Dd9U4dweXNAVdnaJ1HQN+SUpFLRUXej+PMXmPtOJ/V4LJOSVIHAExJS+aJOy3XyGMFXkbBBtzMBUz
-	/umkux2tM5LV0ydQJop/cncbdOVwGoljJLR0bFDu9ENTaTxWAT9FlbDrUfqk16KCH7GzT1s9uWpwN
-	nuSr9q5cNGlueiG1yEeB9cZp3ocHjN4TMIrsB6/RwBjmCsy5md5aZo+MZPG7Y1rWey4zFCZCHUrQn
-	C7ZImt7TavbQ1F0a8F4kyMYNr4247CRu+T85E/YHTKKT1pamXCZTsbNZvCZJZSl5K8akkMAyAdsil
-	IV5P6B8Y1+dvmgagOAKA==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=DZjIYmUG0H+AISlcCSHPLVP1OWlpEuZRj8gZF7VahcU=; b=ZkQowgXnb1QCAIG2C2LW27PM+v
+	F+llS79HfsO15IwgoHNfHc2pgaCoyefAMUbUqQ5hzIQBkbMaEpvwzlk1qfQ8cpX6oqeZOrLmr4xdm
+	fAKk5TqGgLje0Ao4aFXe5N5gwIQ2i4LdEd4WcfzCujE7Uq3M6tECFaSzuB+DS3nTjGmyiKCQpwxaO
+	dH0QLire1ERcx74z/V3P9IGyvxqxIEpik6cGtKWOGPvt/0W+X94V0IHoNMKHHlGeDGJbaUGyR+Us0
+	nWYPcce6TS2s5LtV3d1/9ZE0RCsJYQ6Jd0j8Q8QKaPv72+DU4ouclVlpke35uBqxb+a0oMfkILdPw
+	jgrV/uag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMmj-0000000H8TN-3soU;
-	Sat, 26 Dec 2026 08:05:49 +0000
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	id 1xhMmk-0000000H8Tz-0v0G;
+	Sat, 26 Dec 2026 08:05:50 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMlX-0000000H8Ep-0ssE
+	id 1xhMlh-0000000H8Gd-1Lh8
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:04:38 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4efb90d8790so2446519f8f.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:04:34 -0800 (PST)
+	Sat, 26 Dec 2026 08:04:47 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso24792395e9.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:04:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798272273; x=1798877073; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
-        b=GVZ0taVreUO1PocsHCHtOPnXK86QgyoLgn1bnsLycD+IHvBxxQ0JqTWU7GTVukmePJ
-         gX3bAW5+3AO0B8MOZkw/CA2W5JNeTgygRuN/qBYUoWTUdmFksQH5riDpxL/23A7l8jZH
-         /eKQWHPhh0CEtpnIf/ADCCK29nbVouzNybxsMxY5RheXFxUnALpvL3R1ccy8ItNG5Qg2
-         iQNKGbdwlgNb+YVlEuffSKuWrwlnKj29AeLg16Lma45c72rfPAE1I4p5za9KMUsCEtvR
-         XWjCPXNnUMfDcA0zRP0R/23IXFLxXZjsmVOAHqOiwNQSTwZi2BoRwKQ53CDwnbgtfStY
-         zBYw==
+        d=gmail.com; s=20260707; t=1798272283; x=1798877083; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DZjIYmUG0H+AISlcCSHPLVP1OWlpEuZRj8gZF7VahcU=;
+        b=Ey9EhQZovM5PXHA69cgvjHilB8OC2s1hKxIxtGydktOgUVuRIh5tQuUArKg7HttM/J
+         Y/4Nt2u9JbINWx7z/p3tecISeYq40/OhDH1PNIEaS6wY/9/iAAeQ4z9CNH1d3dmMCVeJ
+         LUqoAjJnl+12EXt37kSlMxhMQaJPUvFew2eatlyPstCUiUanAaxajhrpPycT7jnaihSP
+         G4UgVk6MK/1dFAnOYoAKYxbda8fZ6+QSGyBcVNQC7rArEbZ8hFsjriBaLGMUGAc6UXM6
+         OqPAT9CAoOImQvW08Npaj2mBJvMOJTirnJ+OBx8S0BLPRB/+BLyQqS6UjqY6WB+10KX7
+         6Wog==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798272273; x=1798877073;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5OdW0cBPLdPBb5O23Wdy1bN2Wx3Vd+6LMZjf35u+yFU=;
-        b=PHZi/IcRJw7JcKduAS6YEpkYp/euGG+SzksArkut9nRRmntCPvlC/u67nv5W28/zpR
-         xfzm6qB8kkWayWNvISc+SmLKcbSdNEwmkf5ik2qFvEdnuelqFbqJ9XWhb/Qy9MeKLeJF
-         qjJ/D4RIIq2tRSr4iDgSwZhs7Wxdpe9Vr8+atbAnkCMOf3WCVYiTI2RmX7dG1TaL66sP
-         Qg8rCVQiB5iITinBIUdCHh/iZ+XXpH3JRD3agqlHhj02xMhxZ2+hNdQkUKgSOr73aqVv
-         thVmNlAVlyaPFqTli4fgqUTJoSce9zy0/6WkxbwrfNiVhXYqpoO4J8eQfLwySqzaTRnw
-         1eIQ==
-X-Forwarded-Encrypted: i=1; AL+hErHngWsl9eaV0ZuPVX/+fRvZowrRPrCoYTLpLMYsspkPb5rlTf3K177n+qJ2osAK/ByaIawH9LOnugZtRVuw5n0H@lists.infradead.org
-X-Gm-Message-State: AB4q+uEcplwVnmaK5AP4F8jfMPdHGIAR5771Cczab/dDGDPZyfR1lFpk
-	wH4G0iOiSZRzoSiDMUV9omDQ93sswRse2yunj/tfj7IjgKEApL2vMfw=
-X-Gm-Gg: AZFdTZeDiA4tiri0ONh2mdQFVpx84M5PCvVOFwPGFZmZJFsJ0hYBLZy4DcHGZZ5EHzq
-	EGILnGxngX5YoK998ouARdMfK2w51hzsFcUsAH1IUz5Z0idQs/0Dn3gfcwOKGSmHx9lB5vESjYJ
-	Dt5PbGHfN6tapPTRDyEySkILWTaUgJrCH8h6sWUNML9F2qLYfWulk67+kGxhkeNEPnlOOdu9pPu
-	0avUHrZvVqxzFcfDkb1YixGZkNgmvprkJHePMM0t3VAev40HktkPx15GoAT2rDxgFfjobnk78b4
-	PXrfqu2wOE1X88og63Ocksd9BS7Gt6QcF/6C0wdiaTpPZ+cU/oNNMymiHS2OHLaw3AFUaExyyz0
-	tCP8tDpqK4zv4oqtTEAxyhqV0puwPXtJiWYGosDhJ9D+2rTyCPFAEHn31uUwzI9OoEgVzgjqLS+
-	RXWj/1ct+s5K81rgCwWOQx2JHtiGcd+Dte0y77Rv8wUP96HBYm4Xu1T098c4lbbPfvcv1Xa9f10
-	GgY8pmEGB67wHDP8aZD8GgWNvtP0aTX0YH4btxFeF9ibq1QBwOeBVUkER/1fwYMe3Zq2IccE4rh
-	57KytZ/62ABwnGapVHk0w1/hSvZS001wL6nq7Fo9uEH6fxhBaboe8fYUgizol5XYYFxb5hL2G+n
-	nq7kc+1xvcOiv63w6bbBA+CUtY1TcOg==
-X-Received: by 2002:a05:600c:e554:b0:4bd:c1eb:19a1 with SMTP id 5b1f17b1804b1-4bdcf8cd934mr166942135e9.22.1798272272849;
-        Sat, 26 Dec 2026 00:04:32 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798272283; x=1798877083;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DZjIYmUG0H+AISlcCSHPLVP1OWlpEuZRj8gZF7VahcU=;
+        b=xtiz0vqQrXKYGrMaOAZks9teQbUXvgye3muLGvIU2RMxVaJKR+n2zCTRLAk/vwUa0f
+         NxjDAwNF0W2ZsOgrfIkw4XYoOFbUJ4am08sd058wFr/dDpNmQaKL2GyVs4d3KikDmHks
+         E1WgecTJbboUOeQ+AGwRTLoCE3wXp2QCyuolhf7aa//AZ6/GkYK2bSHA68QfDg+QQP+F
+         I5/M0BpvI3bxWMlD/4vf+j0ye+Bk6wbGtaPhqH/hQBI3Yv7+bIH0vDhC2aev8Y6CcdBS
+         a9y+9nGy0bPCkMe/v9azyjtJGK0FhUUInUFhNIKJ1szEQO7Iz+3yIbHhmXKDZwC71h9w
+         zEVg==
+X-Forwarded-Encrypted: i=1; AL+hErE0R9Jb4tZ0TNOT3CbAoiyDXb2JjoZzqhMXlvsi7POqzEvOYY3DKMUAq08VgATp/0cpOfncjl8mOJwBseKy3DZ5@lists.infradead.org
+X-Gm-Message-State: AB4q+uHqUcCWJWs9OWnpPk1fcUW5GVSJkpz8cGYvMXxeKU7hcq/TWn1c
+	Am1Bwi3JcJFS9hlUaxSXQjZXGtlqKdjM9WgGIZWkH73thyIrOv0TghM=
+X-Gm-Gg: AZFdTZdDuirKL4+5MNFj7X5wY8QMer9DEKgHUJ2rju8JkPJGHgA1DCxWqyJBUfuVN4+
+	5h0xUoYu0LpxY+CQtv64KlHP5kNUTLtEjlW0iwNlVrOb49jlGsJo3c3zaTtNz+Vujc4xS+Ud1YG
+	Po1nhODDNAL4HfTZNhzZTdq/1G0KPlvdqA6NQqmWPS/tj0dwd2VkTq1uRIpv9JhciaBlbnzYUJ8
+	eDs0L6vctxQIll+GtZJEbLmP7lXL6+L/nq/ZEo9ifgbZL3vOtT+D4ITQnV7fm0Iz26X+9GG3Tym
+	DoCxBowKsw8PJlLKDUNV4XrRqlMQjqPfDMiINTcLt87B5f3gq+PzMnyhK1cOzIlqsXqY+jT+P79
+	wVmNgegnqeLj9ohMRzicZ5f6HstkfYvucI8d4/LYgJneqAfbQC0NS+8r1uI6dsUdhQ/c0sLMEud
+	sttNznKxZzr+ZNs3+YtVH59ByZw1usMqMvWKX0AlyOxgJDbuhNF1AK0najamYGZdT1iI3xOMVi8
+	siizpBOpM72ElIK419LbvNNX6gUZy8//jYDMCYKm4vAuOGgOA7DWQOmd1CuGAu6AXIQuWmPK7Tp
+	A18bQKn5ZAgO1v3pKF/SHSSGQLFP5bxQdv7IOg1BXmkBJHUYcISqITQo01EcBkf76bD4pbQ4EIP
+	/v6mzuOWiy7RsblzpKutmacJjDRb5Uv4XhIvDDeCHMBmtgzXVgns=
+X-Received: by 2002:a05:600c:1d97:b0:4bd:ae52:3308 with SMTP id 5b1f17b1804b1-4bdcf8d69edmr220410485e9.20.1798272283327;
+        Sat, 26 Dec 2026 00:04:43 -0800 (PST)
 Received: from localhost.localdomain ([151.57.14.6])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb101cc59sm507405395e9.4.2026.12.26.00.04.29
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb5f32ab1sm610340635e9.3.2026.12.26.00.04.41
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 00:04:31 -0800 (PST)
+        Sat, 26 Dec 2026 00:04:42 -0800 (PST)
 From: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
-To: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
-Cc: Helge Deller <deller@gmx.de>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Sandy Huang <hjc@rock-chips.com>,
+To: Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Manivannan Sadhasivam <mani@kernel.org>,
 	Heiko Stuebner <heiko@sntech.de>,
-	Andy Yan <andyshrk@163.com>,
-	kernel@collabora.com,
-	linux-fbdev@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	linux-phy@lists.infradead.org,
 	linux-rockchip@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 16/27] drm/rockchip: dw_hdmi_qp: Wire up FRL operating mode
-Date: Sat, 26 Dec 2026 09:04:09 +0100
-Message-ID: <20261226080411.59917-1-pavone.lawyer@gmail.com>
+Subject: [PATCH] phy: rockchip: samsung-hdptx: Validate against the requested HDMI mode
+Date: Sat, 26 Dec 2026 09:04:33 +0100
+Message-ID: <20261226080434.59946-1-pavone.lawyer@gmail.com>
 X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
-References: <20261223-hdmi21-frl-v1-0-ec4c74878c2e@collabora.com> <20261223-hdmi21-frl-v1-16-ec4c74878c2e@collabora.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_000435_379627_FD3F7DAD 
-X-CRM114-Status: GOOD (  14.86  )
+X-CRM114-CacheID: sfid-20261226_000445_410954_00C3C30F 
+X-CRM114-Status: GOOD (  16.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,59 +103,91 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Cristian,
+rk_hdptx_phy_validate() ignores its submode argument. It checks the
+options against hdptx->hdmi_cfg.mode, the mode that was last set, so
+phy_validate() for an FRL configuration reads the TMDS member of the
+union when the PHY is in TMDS mode, and the other way round.
 
-On 2026-12-23, Cristian Ciocaltea wrote:
-> +	if (conn_state->hdmi.frl_rate_per_lane) {
-> +		s->frl_enabled = true;
-> +		mode = PHY_HDMI_MODE_FRL;
+Pass the mode to rk_hdptx_phy_verify_hdmi_config(). validate() now uses
+submode and refuses values that are neither TMDS nor FRL, while
+configure() still uses the current mode.
 
-On a ROCK 5B+ with an LG C1, sway going from 2560x1440@120 (TMDS) to
-3840x2160@120 (FRL) failed every time I tried:
+Fixes: de5dba833118 ("phy: rockchip: samsung-hdptx: Add HDMI 2.1 FRL support")
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Closes: https://lore.kernel.org/all/20260901201245.C9B701F000E9@smtp.kernel.org/
+Signed-off-by: Francesco Saverio Pavone <pavone.lawyer@gmail.com>
+---
+Nothing in the tree calls phy_validate() on this PHY yet, so I didn't
+tag it for stable. I need it for a fix to the dw-hdmi-qp FRL series,
+where atomic_check() should validate the PHY options instead of applying
+them.
 
-  FRL LTS:3 timed out
-  POST_BUF_EMPTY irq err at vp0
+Compile tested on phy next. The same change runs on my ROCK 5B+ (RK3588)
+in a 7.4 kernel with the FRL patches and that fix, which calls
+phy_validate(), at 4K 60 Hz over TMDS and 4K 120 Hz over FRL.
 
-I tested your branch of 12 December, not v1, but this function is the
-same in both.
+I wrote the patch and this text with the help of an LLM (Claude), which
+also ran the tests on my board.
 
-wlroots tests a mode with DRM_MODE_ATOMIC_TEST_ONLY before it commits
-it. The test switches the PHY to FRL and updates hdmi->tmds_char_rate,
-but frl_enabled is set in a state that is thrown away. The real commit
-then finds the same rate, takes the early return above this hunk, and
-keeps the old frl_enabled. So the frl-enable GPIO stayed off, and
-ACLK_VOP stayed at 500 MHz.
+ drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-What works for me is to fill in the CRTC state on every check, only call
-phy_validate() there, and move phy_set_mode_ext() and phy_configure() to
-atomic_mode_set(). With that, the same switch trains at 10 Gbps on 4
-lanes and runs at 120 Hz:
+diff --git a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+index 6879eecc5a9fd..18a17a1bc0699 100644
+--- a/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
++++ b/drivers/phy/rockchip/phy-rockchip-samsung-hdptx.c
+@@ -1775,13 +1775,13 @@ static int rk_hdptx_phy_power_off(struct phy *phy)
+ 	return rk_hdptx_phy_consumer_put(hdptx, false);
+ }
+ 
+-static int rk_hdptx_phy_verify_hdmi_config(struct rk_hdptx_phy *hdptx,
++static int rk_hdptx_phy_verify_hdmi_config(enum phy_hdmi_mode mode,
+ 					   struct phy_configure_opts_hdmi *hdmi_in,
+ 					   struct rk_hdptx_hdmi_cfg *hdmi_out)
+ {
+ 	int i;
+ 
+-	if (hdptx->hdmi_cfg.mode == PHY_HDMI_MODE_FRL) {
++	if (mode == PHY_HDMI_MODE_FRL) {
+ 		unsigned long long frl_rate = 100000000ULL * hdmi_in->frl.lanes *
+ 					      hdmi_in->frl.rate_per_lane;
+ 
+@@ -2134,7 +2134,8 @@ static int rk_hdptx_phy_configure(struct phy *phy, union phy_configure_opts *opt
+ 	int ret;
+ 
+ 	if (mode != PHY_MODE_DP) {
+-		ret = rk_hdptx_phy_verify_hdmi_config(hdptx, &opts->hdmi, &hdptx->hdmi_cfg);
++		ret = rk_hdptx_phy_verify_hdmi_config(hdptx->hdmi_cfg.mode, &opts->hdmi,
++						      &hdptx->hdmi_cfg);
+ 		if (ret) {
+ 			dev_err(hdptx->dev, "invalid hdmi params for phy configure\n");
+ 		} else {
+@@ -2194,8 +2195,12 @@ static int rk_hdptx_phy_validate(struct phy *phy, enum phy_mode mode,
+ {
+ 	struct rk_hdptx_phy *hdptx = phy_get_drvdata(phy);
+ 
+-	if (mode != PHY_MODE_DP)
+-		return rk_hdptx_phy_verify_hdmi_config(hdptx, &opts->hdmi, NULL);
++	if (mode != PHY_MODE_DP) {
++		if (submode != PHY_HDMI_MODE_TMDS && submode != PHY_HDMI_MODE_FRL)
++			return -EINVAL;
++
++		return rk_hdptx_phy_verify_hdmi_config(submode, &opts->hdmi, NULL);
++	}
+ 
+ 	return rk_hdptx_phy_verify_dp_config(hdptx, &opts->dp);
+ }
 
-https://github.com/beryllium-org/linux-beryllium/commit/49cdc635ea37
+base-commit: 495f98f8dc61da7c5d9ad11ac7d07ee2cd2154cc
+-- 
+2.54.0
 
-It needs a small fix in the PHY driver, where validate() ignores
-submode. I'll send that one separately.
-
-sashiko pointed at the same code [1]. This is how it shows up on
-hardware.
-
-The early return and the phy_configure() in atomic_check() are already in
-7.4. Would you rather fold this into v2, or should I send a TMDS-only
-version first?
-
-I worked on this with the help of an LLM (Claude), which also ran the
-tests on my board.
-
-[1] https://lore.kernel.org/all/sashiko-outbox-286167@kernel.org/
-
-Regards,
-Francesco
 
