@@ -2,117 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F475606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 19:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7849B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 19:57:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Sm8xeOTJ;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pR2sE3X4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=e/K+SRE4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YzHzlfsD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=tutd3hPIFOlumowGIZH6ss4rfHxsjnKdYkYsbw3XJpY=; b=Sm8xeOTJr/zbzi
-	2PhGMXivtX88HXyLjPm4QCefbHQuAo/7cwqeIjGps1KrexITAQexklBSQyeP39MtIAKpGcIb1hqC0
-	OfvUE30/daTvogSfhp6RTtgTpV9F7HW6KDgFYBG0SY5P21VwX6i1bi6GlFioHlUupgrM1eW5KUyHL
-	zdnasNwEN7g27cohcFzFYcw7w3zTKSY/hPgbmfzPWdoGOROxg4FIcGC/aJWU3RnFCjBd/5oCD+Pzf
-	SZY8PK5d25cGycaFhxv4mE/3Dd3a1ViqdazZR+SCjnRQAqPwGdpo+KgXzh787XPdYa2u1Sk4ykXrj
-	O/B4E3KoV0U71wl+FwTg==;
+	List-Owner; bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=; b=e/K+SRE4bbNh+S
+	OPwsoDYijbCgpqIx01WknVt0n2pgP0UbKaY5elmpMxUZQfs8HrB3VCB+js3xT9NXHPY7AQWAJIcWF
+	4zHYRtwsLQ7gZOfLJMZMcdDiqo1NRvhpXpo5TIb094K+QPnXi8Q+2OyePVrTe1Cn+DKLslWUb2AV4
+	ZghXpcP/gCy8NJumeRC3Q4PI75EDdsG6PjOfxYKns/aSYYR/Xw1tdDXAGldUd4t8gyySkRDrxkE5m
+	Gp9zwHAfDSTOQNZ778Oyzeet0c6I2OBc+CmHX2lK9/blv0VU5NLmcZhl1AAIPASmBAxvut3710aEP
+	JcnrIcUmxCnrmamr4WLA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhXXf-000000008M4-4AJr;
-	Sat, 26 Dec 2026 19:34:59 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xhXtd-000000009Dq-3XeR;
+	Sat, 26 Dec 2026 19:57:41 +0000
+Received: from mail-ej1-x62d.google.com ([2a00:1450:4864:20::62d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhXXd-000000008LO-3D1E
+	id 1xhXtb-000000009DD-28gF
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 19:34:59 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so32996475e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 11:34:57 -0800 (PST)
+	Sat, 26 Dec 2026 19:57:40 +0000
+Received: by mail-ej1-x62d.google.com with SMTP id a640c23a62f3a-c566eb60272so660043666b.1
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 11:57:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798313696; x=1798918496; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=tutd3hPIFOlumowGIZH6ss4rfHxsjnKdYkYsbw3XJpY=;
-        b=pR2sE3X4viWw814aYHwO1pVW1vTSzGtMHvq064I/gSTwSDaIdzoOFM3zVmm6XrOgRX
-         JqretqqjxUn4Zgn7Z/SLnOFWBGaxFkr/dsvSKfWhlAFtOZZw/Y/dq5F1jk2zl4Ly8C4j
-         auRINHLZHT2018KLXhNKOQxOLko9Yu32ovb/F2ssh7PqqE9zmeVFuU9xKTEsvf4qz7dc
-         BtgfVpfa0yl1IPKryTKJC3Zz5P2YhBGBpdKoPnzHrRJsNHn8mPj5kr5pOlw5ngoxJ3Fo
-         FAHuy1VLerqQdv31nHeaTl2Y4n0Jk20inec2ZFpywFWQCK8+5LGNfU1DG0zgeIaZ8ch3
-         NTcA==
+        d=gmail.com; s=20260707; t=1798315057; x=1798919857; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
+        b=YzHzlfsDlvNtyuJ5NAK6oc3MIYMrsqnO5IFoACtQCYZRv73mbMy8Zp8RJglKAkJBTN
+         PZcOlhnTPKA3WXIKoC78/mLiISTS9d48INQwKVqkAd4ral1Lq7uLyPLyFr8yRc6b1OXG
+         ca45WX12BI9IXRJB2AW40i7BbKDgCzSOIWksBZj8W0SlWdrego1V2Ew20od+mL+ScjB5
+         DuGWcOY1s8Ig5lX4J4bO9re8HciLZgQIUkMHa1FnPxLo8fJoKIHWzxXfYFy1P1FdZZlJ
+         2w6Ri9B5PcqhpyYDf0XfWNuaF4rpVxL/bCgBs5GTnEVBYlkRg01CExBwzRvuA7uestez
+         22Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798313696; x=1798918496;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=tutd3hPIFOlumowGIZH6ss4rfHxsjnKdYkYsbw3XJpY=;
-        b=bBenziyXjqn0lexjpEIrbDHHrcjPsVGdGRLiutLQKcICoyA9DgzQ2UvVUGtMl3OPGP
-         1+94DE0XrznsnJtNteLw8WPSkDPcLgIziFUQrpAaY6pU3vAVIlFI5sgyo/kEWIAnwwDB
-         UNOJItcNJzvovzOEFVWsmxcGAluPX9KFEZx+xPFn/6Gd01IWWCazpyZFvYIGLgWnNFuf
-         wZJ2CzHyhstTzxonHQFMdUaPtQRuG7xgF0TvmeODQEf3uABMBb9v0esK9rHyP3MJlaLa
-         fCwOCublrmXlRhYHXN9BqGNebegZR1/6Hz07/ouFtR5arbslMShsRaAmRbINPpIzwmgX
-         jtqA==
-X-Forwarded-Encrypted: i=1; AL+hErFbc/Ctdt0tj/B7NKMyUeLQUnJxn7Gues+/zlKmPw768EmtXNQFzPl2rWQFYpLgQWP6rqOQL1+IBXqoMZ5QwuuH@lists.infradead.org
-X-Gm-Message-State: AB4q+uHKXfNQG5YJ+PsyFfFcGXSUzXLuot2iKthZKK/Kr/FUqIJU/xZC
-	Wkx4re+bLj5ueqkjs3oJQ3hdBlR2fwCl9+bJePQV/GWZD4WZTGdSVp3O
-X-Gm-Gg: AZFdTZdI0TiV93oDP4viTTxpOEzycuEmT/qzRCnhUcPFsxwTcOYDrXcuM5ItvRoIxNW
-	SzgmB+1/N1skFubv8l3EY5bbYRKJJDn4A0Otb5kx7qjvKQg45RYJ25f+HhANVjsBl9769YGyeoT
-	1COW5YhUGdhkZ/uMcCftJq9nb/vz1WC5/+YOge5YaySNOT9kMg0ZLpGKDtYQgo/Dvs4q+yqH7kC
-	R66dpaAS8QARUW6bkwZgKMatebeVDsF8jIk/wBoF0iEh6WLUWwYMS2QTPwp+LKSSQU9PQqKdvDs
-	uBCUK6EeO1evgxwlV+JXzpLi4uRNAe6XOV9rOHwT274Iy0LTpZqVzxxhYiZP+6zlRdzuGwSeiUW
-	GIN+TVlzYXhJcCN12I7aT+GJb39YWbGL8T8Ku8tls8V+XJs7QdU95BHfNSrZ0MDgTSlbrBcIzc1
-	Sc9d6Gh1akOQW8kqT7pjZ2qCCR6jmfSAUDc3M4XBaZUSyCtSHX2elfkstVnZ2z1eeQbTlpdnxZW
-	lm5ApX1mY18KhbmsVmRh+2DtCVwp5zPiEIhccZM9s9rX1RpAor/VU/6TF1n1pB3uMVUbjjH4Wux
-	reBqUMiCrGL8/mKpztrlGKmW3mEPwFmG6VeJ8f9e1WtDQAAnjZ9lQ0ef2esvY+MGb8z5LLtBEO3
-	MdBRf4b7jNU/3t3ohcMhTgtiWw27ibgQ9R5pIL0piDldXtw0UFyZJ/sOjFsuAepR/8aPSmVKcq/
-	AP1kVw+IL7LCHia8CD5JczZb0wHHjV75HwO8nWJQvP5f3NNXp1KtnJabpfJg==
-X-Received: by 2002:a05:600c:8b17:b0:4bc:67b9:d1ed with SMTP id 5b1f17b1804b1-4bdcf8e8992mr256262875e9.35.1798313695313;
-        Sat, 26 Dec 2026 11:34:55 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-b07e-9101-0540-8037-8ace-488e.310.pool.telefonica.de. [2a02:3100:b07e:9101:540:8037:8ace:488e])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae4fe89esm537654155e9.15.2026.12.26.11.34.53
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 11:34:54 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-	Gregor Herburger <gregor.herburger@linutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>,
-	Scott Branden <sbranden@broadcom.com>,
-	Eric Anholt <eric@anholt.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	devicetree@vger.kernel.org,
-	linux-rpi-kernel@lists.infradead.org,
+        d=1e100.net; s=20260707; t=1798315057; x=1798919857;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ZwlfIYFVdzhjhAPUp2HUU7QkuUX+izWG1FaVdNy/0sQ=;
+        b=zvBiSgsxzyj2XTfrKPmTHgxX++ZXGXJtF6o+nRXo6aIdvu2oWrBn8oLAQEJUIdj8RM
+         8m0DmFkCak8WXRNsoIOlgAl1ypBXlx7CunNBE9+xVZezwTWiIKREU0670Xaq8/Nvj/xQ
+         gEdmJ/IRpX+GHkg4Bclv9Pz9H2urRhZJyxdV5LJzix1Ap6Oarc6i0E5jtHod63vlceMF
+         IQwSulkREee6ybjbCzvXOjlnm+0LGONf+bHSE+k5Uu0qjD7oHuXsCVMVUgFGIVgv9M7L
+         nKRmHn3nbieb6Xt8VqfTuSr6YCg9mLFhcMe+Vikrn2A9l5PC/WdTi3OstrdJ09IF1+Rz
+         lvlA==
+X-Forwarded-Encrypted: i=1; AL+hErEf/koxWkR1uzOvdPpFTx0guy+SBMKjj4p1Wzzdz34wcpcELPqYjXcXWRsbEyFOGPjxoREmmpzfqkgHs7CZSWnw@lists.infradead.org
+X-Gm-Message-State: AB4q+uHV//E0mmrzIXim5LlZNK/78JbKRJ3Rkr+2Or/Ojy01bzrEJYm9
+	YfPAnfoY4vZM3/1+8ERt1diJI5th65vf4BUildBTYVvIffERTXDF22UM
+X-Gm-Gg: AZFdTZeVp5QL9i9vDpZBBniOPM9drRmcj4f+en9bKC6ZBY8xzYDDn0pl5PqOwbXJhuq
+	P8UDgskyJ5JB+xsvlZp7xQU0ehe3xmNwrZmAlSJglz8znvDCXacalGiHbh3aLMwVNCd7IQJIQL5
+	1m6m62AokJxzO1+s0qKlvBY+/hCefpJ88gAbFcrxoESEWchOItwX1U80tMCGmaQ95lV59TxXBqw
+	uqQndMrLPZHud0bEpQaiYEMNJTVHlOMhg2RRAzfLboUw7sLdE0yHjLVZIoML7tGiY/WqhK1oa5c
+	2guFRSQLYv6U0mIbOdyHsm/SOwDIO5uKzF0dStcMohWVuTkzqw8dd7cn+hmXkrEieGUL8QEaiFq
+	/dOwM4uTP0y4kqFMFngXsW2FYpYGfcgEL6Den1FJBNDYxQvxxDpeBz5WaYNA1EaHViodzV6cQYG
+	QPEy/qlTI8t4FJ7WUUigJ5k6Pk5t7YIm7//vTFoFC7/gRMZI//Vc/quAWix+L40ogZ6RV3YUnrl
+	FLsFh5ju92DgF8S5ozbEavAWplIQJiQismTwrMhnInSztJdneOqq5H7pdegLeyVz2Xs94acXRzj
+	GYW5FeCr/jS9nYrsIDWNIDpGST5bFBv98thKRPL1kKoEUBNs2LOj3lrCV5/K5Wfrf1+XpdRQepc
+	bJ/cGN2hFZt/ZqQ==
+X-Received: by 2002:a17:907:9605:b0:c52:701c:eab3 with SMTP id a640c23a62f3a-c59ea82da53mr849390966b.43.1798315057211;
+        Sat, 26 Dec 2026 11:57:37 -0800 (PST)
+Received: from localhost.localdomain ([195.155.170.199])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a438e2fsm627920866b.5.2026.12.26.11.57.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 11:57:35 -0800 (PST)
+From: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: =?UTF-8?q?Adil=20H=C3=BCsrev=20Tepe?= <tadilhusrev@gmail.com>,
+	Sam Protsenko <joe.skb7@gmail.com>,
+	Alexey Klimov <alexey.klimov@linaro.org>,
+	Sylwester Nawrocki <s.nawrocki@samsung.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Peter Griffin <peter.griffin@linaro.org>,
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	regressions@lists.linux.dev,
-	Sasha Levin <sashal@kernel.org>,
-	Artem Martus <artemmartus2012@gmail.com>,
-	Peter Robinson <pbrobinson@gmail.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Andre Przywara <andre.przywara@arm.com>
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add compatible
-Date: Sat, 26 Dec 2026 20:34:44 +0100
-Message-Id: <20261226193444.71138-1-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de> <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de> <ay5oircIf0RCLGqV@monoceros> <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
+	linux-samsung-soc@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] clk: samsung: exynos850: keep APM RTC PCLK always on
+Date: Sat, 26 Dec 2026 22:57:31 +0300
+Message-ID: <20261226195731.2164182-2-tadilhusrev@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
+References: <20261224-clk-exynos850-rtc-pclk-v3-1-3100b968f26c@gmail.com> <ed714090-fec9-48f2-9e17-545ffd33d962@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_113457_971123_DA6A609D 
-X-CRM114-Status: GOOD (  12.11  )
+X-CRM114-CacheID: sfid-20261226_115739_563027_A870377C 
+X-CRM114-Status: GOOD (  15.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -132,29 +120,39 @@ X-Spam-Status: No, score=-6.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Stefan,
+On 25/12/2026 08:39, Krzysztof Kozlowski wrote:
+> So maybe clock should be taken by APM/ACPM device? Does the firmware
+> operate/needs the clock regardless of kernel driver?
 
-On Sat, Dec 26, 2026 at 09:44:33AM +0100, Stefan Wahren wrote:
-> Could you please check if os_check=0 as mention here [1] avoid the issue?
-[...]
-> I don't have access to a RPi 5 D0 board, could you please test if adding
-> the "brcm,bcm2712" (with os_check=1) as fallback also avoid the issue?
+Yes -- the firmware needs it regardless of any kernel driver. The APM is
+a separate always-on microcontroller; it reads RTC CURTICCNT over APB
+from its own power-sequencing handler, which runs on coprocessor
+(WLBT/GNSS/CP/CHUB) power-up independently of the AP -- before any Linux
+driver has probed, and while the AP is suspended. The consumer is not a
+Linux device.
 
-Both do on a Raspberry Pi 500+ (D0, revision 0x00e04190), which fails
-the same way:
+There is already a Linux node wired to this exact gate: the RTC
+(rtc@11a30000, clocks = <&cmu_apm CLK_GOUT_RTC_PCLK>). But it is
+status = "disabled" in exynos850.dtsi, so in a default config nothing
+claims the clock and clk_disable_unused() turns it off -- at which point
+the firmware's APB read stalls and the SoC warm-resets. Leaning on a
+board happening to enable the RTC to keep a firmware-critical gate alive
+is fragile: the firmware needs it whether or not Linux uses the RTC.
 
-  "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0"                  no boot
-  the same, with os_check=0 in config.txt                        boots
-  "raspberrypi,5-model-b-d0", "brcm,bcm2712-d0", "brcm,bcm2712"  boots
+Modelling it on the ACPM driver instead does not really fit either. The
+Linux ACPM support (drivers/firmware/samsung/exynos-acpm.c and its pmic/
+tmu/dvfs clients) is the message transport to the firmware; it does not
+own CMU_APM gates, and tying this gate to its probe would reintroduce
+the same probe-order and AP-suspend gaps -- the firmware's RTC read is
+internal to the APM and is not driven by any ACPM message from Linux.
 
-All three use bcm2712-d-rpi-5-b.dtb and the kernel from v7.4-rc3.
-Mainline has no dtb for the Pi 500+ yet.
-
-With os_check=0 alone, the RTC is missing on v7.4. The RTC is only
-registered for "brcm,bcm2712".
-Mainline fixed this in e5406ee19475, but linux-7.4.y does not have it yet.
-With the fallback, the RTC works.
+So this is the case CLK_IS_CRITICAL is meant for: an essential clock
+with no manageable Linux consumer. It is also how the two neighbouring
+APM gates in the same table are already handled -- gout_i3c_pclk and
+gout_pmu_alive_pclk are both CLK_IS_CRITICAL for the same
+firmware-owns-it reason. This patch just brings gout_rtc_pclk in line
+with them.
 
 Thanks,
-Karl
+Adil
 
