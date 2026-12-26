@@ -2,106 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38D18606A681
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:48:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839B9606A331
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:49:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qZ7fMbfS;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=duE8zCry
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=f7xzMNPH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=goc8+Kab
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
+	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AlYVOYeZYiDlbbc/2jGjhm1mYI8/ByQHAiBLnJaULoA=; b=qZ7fMbfSHzKsNAvUcYYmXqkRKg
-	S+OVD1CBAmg0TftI2LqANcODn87femSjifpNb0f2Uwmrw8YUyZnmrh0A2CGdgl/TFONSsYHTwnWwe
-	owIK/L2Kw1Et5uID+264IQgCBS2r6QSeq/hsSm9VKlhfWeYczaaVuGad7Qe2XbbrB/K5rT3PajL7w
-	LM4DOdrxq8KMpyMvJJ9vFjJH1612A3DmO76NvylZ7AHJMhHrL2jSHD9Aw32HRZpwhpu7fp3kj4lEb
-	td3A+ZoRGVck/4NiPFhOm5aGlJEvKXxDM8SFPL6VWuKQqd7HtcFHXRwczc1DZzSxBvpdv9etPV/2b
-	vXRDAkyw==;
+	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=; b=f7xzMNPHwvLOyAPgwq0PZI8Xhn
+	JSNshrInbDFrb+EG0pbpbxr7x8bXqYbACrJCPI/oXZgHX+upi80sOaVj0z2L2NuQmwT2+/0c+w8q/
+	IYOB6fBapO1iC+fWPIycB+5S+cRmbg7bebUwe3KW04cWheTe5mIW8WqmtZh2GoxIBRLMvl6NhQAdc
+	W04iR54OWa0NFnE6u4uSD7aM9CblyqP/Ecir05M+GOgkWfSbPZ8lrg+LOcYFv8xRpdn1cY8fRpLpS
+	gFVJriW61XxpQsZnoOgESWiRj15XcEBAXfTi53PBL8NR2IgElZiTP7t32nRZoUcvATIV17xO6WgtM
+	cEf3uKoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQGP-0000000HO5k-0Oh0;
-	Sat, 26 Dec 2026 11:48:41 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xhQHR-0000000HOjI-1u5U;
+	Sat, 26 Dec 2026 11:49:45 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQG6-0000000HNwZ-2N72
+	id 1xhQHO-0000000HOhk-2BPO
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 11:48:22 +0000
+	Sat, 26 Dec 2026 11:49:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 060E360F99;
-	Sat, 26 Dec 2026 11:48:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 3B6F244492;
+	Sat, 26 Dec 2026 11:49:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285701;
-	b=d4Z+knGlfr1Lu1F29ZiUm0JWj340zmnhpjP795+5SE6htA6eda+IKeos0WPAZXd0B4/0
-	 piMJTSiXKV4L8TWo0A8o3pB29j4yys57TPAqclIMPRpwpDeXekMebQYpz223NDaVfF3WZ
-	 854znZSRvoZ6J2XB+3Zl6RIM55PvSsNB+x8vUngAN/wFXpbJg9UIkTMOonQXDcPO2fPnh
-	 0pn8ERXxyWVGpDOJgB5Uj4lJgrDx1imCYMqHfJDxoKvlpQhCb6v5m7iU0rzm96yDNTuwL
-	 6r+3jCpEeimKWpNfBbNTzsssa2Rdf/yoeouFSZJUWhgkB0eglCcNKcS9scGqlmkTweg==
+	t=1798285782;
+	b=UtOno0RKuRVwqmMQGXBPAOMStUoUT/BO4iUTbqDb82bnFPoon92sfNGtBdWpyTuWHDLk
+	 +Nw5G5R6M9pBO8CFJl2AXHbTiN98R/4+wjNszfWZ8vH2XNcX9ZiqBihcnQ/ZyJv9RlGJ8
+	 eYci6nHIndV4WnDeAX8i9W7X0u4HUK+7lYofJ3GMpOvjs3EDXCcn4TwVE1LOnnLQGJONk
+	 DB++IRIibrhhaCtPIbggjNTzOSxVQWrOn0R2Sjo/zgUjcOJeUyDO/E/EaoGjKob4j4eLA
+	 yb2SUeMszx+5EodtWSfI8Z/NLZo7usuFx4yMABwWZ+hbl38PQ1vUbm7AYjxJWr3vzVA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285701;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=AlYVOYeZYiDlbbc/2jGjhm1mYI8/ByQHAiBLnJaULoA=;
-	b=ETJHsk6UUFdaWkOq/x/vEbgf3l1L6Zri5JJozZZJvjKwZeWBrMB2xMA1JUMNb21D25IM
-	 nyt+/a81ru4lvqKKOZoiS83+wb/FeXTA7eydEPeTYrM3qEgMWHrsD2Gcw6VGW28GgIOMA
-	 JIw34cIEftkZX4yVAWtVXpWmqbqu4S08u3mB/1auNnR7tcjPfvu25DdbEMHbgzfFzjj+g
-	 OmZmekBCoAFdfktkBDDbkGlGolcy0kTQgtK+Z2zCcPSbLCxrdzfRJswaupXetmfycsH8a
-	 lQhZoBiA9QJzQE1X2W9QLBMoiKtp4VG3o29N68hJzRM4d20A4T7rUkotM7IG49wdB+g==
+	c=relaxed/relaxed; t=1798285782;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
+	b=K4MgTvluXAJ3DBPgz35hYnabWZEGwgkYR2MYyS+PvKC2YQaXzu9tSyW4KF72nxeGrjRb
+	 /XDzhUsIKCMBCAq3rauqE3VzXGNQVjJhqjbWzsu99xpcHngIpqt/Opmf1dgEb7KtB85+7
+	 V2ZyBvxo7SBH9nmf7pXleTitQ3h1nIO2xwxHH6YT4ysNp0LgOFBYcSO91IEvFb1xQZrKm
+	 hLmaYJ9pIkwRVLhnyhju1fc4rb6te5ZZUN8dOJOg5PuM7LUcTctGnziUVJgCQmbGl7oY+
+	 U0HUoAhcM6JnLPqD67O77N7hp5wi2avaCACk0FBfY+yIg37p8QP2bu4x6j4MHLU4gCw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 454811F000D9;
-	Sat, 26 Dec 2026 11:48:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A97E1F000DA;
+	Sat, 26 Dec 2026 11:49:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285701;
-	bh=AlYVOYeZYiDlbbc/2jGjhm1mYI8/ByQHAiBLnJaULoA=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=duE8zCry4c8vqQrKvYI1qJzmn7AYLPSdMci82/BqM4gGrvLrIq5Q4RMvhfkXZC0vA
-	 lr8GiUA+ULDv5h4Ahwj5fKLEQDFQFE0w/CYw3z/UAGm/hrrxtiEDCY37nkNBenIxOq
-	 gTwFyP0x4dF6ZMr2PTFlmgTEWcbQe0QRV4u7//p58vOkFJi6Rl580/A2yB2EkCbJxD
-	 bCoxxTYoquJa0TLSJPqhx5fd912J1BE2gVnvFuwf351pOj1uWy3IJ323/tQd7NJGTC
-	 t/llGTr8xtXnJFxZd2nFTk9KPcArpGfYb1BMRFrIVOum698quZQ0im6dH83y56BPWz
-	 fUxLSIBdLKp+A==
+	s=k20260515; t=1798285782;
+	bh=ppE/qUp7viQUEGPG5QbE4JhinEe+sS+Gn5MzcXqFcN0=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=goc8+Kabzmoq1wbNAHIUYlyktW8tJAOY/nadNm0zoaDc8WgmwKaVzN7k8HnHc3GUK
+	 xwN+hpO4ffiqtM3/YpQVRvYsCUhy0fktF4nzhKD1rihasSCl1eEwrj1p0JsXo9krNR
+	 wgihB3XaTauCbOcZQL2zvNs6/ppTozI58F7p51riIhnogDfmkSjLzmRxDVrE3kLtOF
+	 zsCg0h9YS35kqVNPbr51Gjw5NbAE7bZ0WO87bH1fWqxxRkVSbi2JU/NfLTDkYb65Q3
+	 Wcu+cw10n1dlkH2mg3FItQnjTkG0T1i4188P/2x2tvIUojmtKIO9/5DqjilVAst25r
+	 +bTKYzX8juHkA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6D9757BF4;
-	Sat, 26 Dec 2026 11:48:20 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 17B1557C7E;
+	Sat, 26 Dec 2026 11:49:41 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Subject: [PATCH 0/2] drm/exynos: fimd: Fix remove ordering and DPI bind
- error handling
-Date: Sat, 26 Dec 2026 11:48:19 +0000
-Message-Id: <20261226-drm-exynos-fimd-fixes-v1-0-0926487bf05e@gmail.com>
+Date: Sat, 26 Dec 2026 11:49:40 +0000
+Subject: [PATCH v5 1/4] clk: samsung: exynos7: Keep the PERIC bus clocks
+ enabled
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw6CMBBFf4XM2ialFlr4FcOij6nWpKAtGAzh3
- x3FzU1O7muDgjligb7aIOMrljiNBPWpAncz4xVZ9MQguGhrIVrmc2K4vsepsBCTJ1mxMKe5xtC
- hbToL1H1k/BlUvQwHl8Xe0c3fsX8i43Ohw/mIgTUFmZtSinNfcSesU6hU0EbSc+Nbb87KcKmJA
- irvpUUhYdj3Dxj2ZLPFAAAA
-X-Change-ID: 20261226-drm-exynos-fimd-fixes-c808ef9eb59b
-To: sw0312.kim@samsung.com, krzk@kernel.org, simona@ffwll.ch, 
- airlied@gmail.com, inki.dae@samsung.com, alim.akhtar@samsung.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+Message-Id: <20261226-clk-exynos7-peric-mct-aud-v5-1-7487c87b6e8a@gmail.com>
+References: <20261226-clk-exynos7-peric-mct-aud-v5-0-7487c87b6e8a@gmail.com>
+In-Reply-To: <20261226-clk-exynos7-peric-mct-aud-v5-0-7487c87b6e8a@gmail.com>
+To: krzk@kernel.org, conor+dt@kernel.org, s.nawrocki@samsung.com, 
+ peter.griffin@linaro.org, cw00.choi@samsung.com, bmasney+clk@redhat.com, 
+ robh@kernel.org, sboyd@kernel.org, jbrunet+clk@baylibre.com
+Cc: linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ alim.akhtar@samsung.com, linux-clk@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285699; l=980;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285779; l=2227;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=Qph1p+iaUN4ytSViRbC+wrne+ow3Rc+4C3SqfvmuP7E=;
- b=dJmG45M74Z01S/kVCsw5eiSBHMrbZ9H9ACMwmwuKSzqcMuK1QQ2v3tOkpulbBA7uZjwMYlEAH
- DK+xbpLq8iVAvsbV8fw/D2HXI5+kzWrTo78bgj/dIaFop8XT3KcsnIp
+ bh=cqmvk+3V9MQp+p49r8DwUy1cwFY+YBEO9aEesrE8W1k=;
+ b=Zhzz+J4kL1Mdyh4VZI4ULSh3o+S4+p+G8S9C1T77KOxsJXhlpdMaTeDIX4xY7ri/hZl7VSQ83
+ DmMDwiBy3SHDkARb1Q5h7DpUvp39dfC8jr4RwRQIKpeeXJQ3RYQfSjU
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -121,33 +120,59 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two small generic fixes in exynos_drm_fimd.c, mirroring the companion
-Exynos7 DECON fixes submitted separately:
+From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-1. Call component_del() before pm_runtime_disable() in fimd_remove().
-2. Propagate exynos_dpi_bind() errors from fimd_bind() without
-   prematurely calling exynos_dpi_remove() (preserving the probe-owned
-   ctx->panel reference).
+When a PERIC user mux selects its bus clock, releasing the last
+peripheral clock (for example, when suspending a UART or I2C controller)
+can propagate a disable to aclk_peric0_66 or aclk_peric1_66. The next
+register access to that CMU can then hang. Skipping unused clock cleanup
+alone does not prevent this last-user transition.
 
-Testing:
-- Compile-tested only on v7.4-rc7 (arm64 W=1 KCFLAGS=-Werror).
-- Not runtime unbind or error-injection tested.
+These CMUs are registered through CLK_OF_DECLARE via
+samsung_clk_init(NULL, ...) and have no runtime PM device. Keep both
+TOP0 gates critical, matching aclk_ccore_133 and clk-exynos5433, while
+retaining rate propagation as for the other bus clocks. Include their
+enable register in the TOP0 sleep state so a restore also covers the
+two gates.
 
+Fixes: 3f54fb1e09da ("clk: samsung: exynos7: Correct CMU_PERIC0 clocks names")
+Fixes: 33b8b739ef5e ("clk: samsung: exynos7: Correct CMU_PERIC1 clocks names")
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
-Jiang Tianyou (2):
-      drm/exynos: fimd: Fix teardown ordering in fimd_remove()
-      drm/exynos: fimd: Check exynos_dpi_bind() return value
+ drivers/clk/samsung/clk-exynos7.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
- drivers/gpu/drm/exynos/exynos_drm_fimd.c | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
----
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-change-id: 20261226-drm-exynos-fimd-fixes-c808ef9eb59b
+diff --git a/drivers/clk/samsung/clk-exynos7.c b/drivers/clk/samsung/clk-exynos7.c
+index 99e3095..15f4e28 100644
+--- a/drivers/clk/samsung/clk-exynos7.c
++++ b/drivers/clk/samsung/clk-exynos7.c
+@@ -277,6 +277,7 @@ static const unsigned long top0_clk_regs[] __initconst = {
+ 	DIV_TOP0_PERIC1,
+ 	DIV_TOP0_PERIC2,
+ 	DIV_TOP0_PERIC3,
++	ENABLE_ACLK_TOP03,
+ 	ENABLE_SCLK_TOP0_PERIC0,
+ 	ENABLE_SCLK_TOP0_PERIC1,
+ 	ENABLE_SCLK_TOP0_PERIC2,
+@@ -347,10 +348,13 @@ static const struct samsung_div_clock top0_div_clks[] __initconst = {
+ };
+ 
+ static const struct samsung_gate_clock top0_gate_clks[] __initconst = {
++	/* CLK_OF_DECLARE CMUs have no runtime PM; keep their bus clocks on. */
+ 	GATE(CLK_ACLK_PERIC0_66, "aclk_peric0_66", "dout_aclk_peric0_66",
+-		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 20, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 	GATE(CLK_ACLK_PERIC1_66, "aclk_peric1_66", "dout_aclk_peric1_66",
+-		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT, 0),
++		ENABLE_ACLK_TOP03, 12, CLK_SET_RATE_PARENT |
++		CLK_IS_CRITICAL, 0),
+ 
+ 	GATE(CLK_SCLK_SPDIF, "sclk_spdif", "dout_sclk_spdif",
+ 		ENABLE_SCLK_TOP0_PERIC0, 4, CLK_SET_RATE_PARENT, 0),
 
-Best regards,
---  
-Jiang Tianyou <jiangtianyou189@gmail.com>
+-- 
+2.98.0
 
 
 
