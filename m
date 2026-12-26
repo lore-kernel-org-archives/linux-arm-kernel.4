@@ -2,73 +2,122 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2153B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 13:29:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2D51606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 14:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=PdKBZPtg;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Oj2Rkf2W
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0E3pVc8t;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CLWgeAop
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:Cc:To:Subject:Message-ID:Date:From:In-Reply-To:References:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=; b=PdKBZPtgj1R6Me
-	GRdosCEf4PLX10gQOMH8O3Ss5+tdc3VvRsqk9ihqekaPyYfOGd8HY4jdb9K5qWxYAhbwXSWs6ycCM
-	3SqnHaS6MY0WQ2PyAtF3af3rQMO2biGeTV93rYtfZofJynxg+g47aETg4M2bzNN7MHEexuBXhVI/D
-	LqlT7BFO9lQRrvS3Fo5GcJlsO8q19OKPLy+AcXxsDd4lh/bw6KIk6Y2hi3CVx+MFpohvq0oNpQeTv
-	ltnkSsKk0Uiu6uDdNBfoy3SOMmo0Z1NEdaHzYM/5j8yjdrk1PtLuDmK5oBwB0K6zQVGv0/aEtBY9+
-	E4FqwzBHz9hEGx1jqHKQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=; b=0E3pVc8tjmZzbhAniSZU1g6Uwp
+	UrHXKZbwZYw3aFPnP2K18oGQbBk6VxbZcgyB5CJOiQIbWD1/w+I4UPnkR0BETd3i4w4pu7w7aHJ8y
+	YxTXlEJO8NVhjt8nQW1iHKdHVkKGolXvESfy2UEtOIOz4w0GsL4nFGlkEc9LsSPV6DjZjBUEVPi5j
+	V5q8ZN/sBp6bx5f9+lI1rx1gdwt9UHcrus/wM8pIy2D3C2hrGAcIcoapMY3dqZBj/W2juv2yq5Owd
+	kvUvNy2v4J76n5BOywqRoW27yYCIB62IDGtliHshQX1cZN8Yt5CeblquhCdcn0NbjbmwlT6mGRh9z
+	bLCu4YSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhRpP-0000000HTmP-0XTW;
-	Sat, 26 Dec 2026 13:28:55 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xhSMQ-0000000HV66-1kDC;
+	Sat, 26 Dec 2026 14:03:02 +0000
+Received: from mail-qt1-x82d.google.com ([2607:f8b0:4864:20::82d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhRpL-0000000HTm8-08bL
+	id 1xhSMM-0000000HV5M-2IC4
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 13:28:51 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7197D4417B
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F10E1F000E8
-	for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 13:28:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798291730;
-	bh=9l5Vq/+42GZX0yFDQFFS655EkgZZaErmJmwhgNnb9No=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Oj2Rkf2WGflhnT1G0w3AVhKMVid/Danak07p83kMfL9MZvWz/pwKmZrxjcHt7GUo8
-	 KjQ/6HnCxMeATMmRNpJKr8JXcWh0o6MXs2yYpA1pQnBPW6HTsIrmVJwjbCEerLMLcq
-	 Iq3dfm0mWK5Mxr09U+gwGLuEyvmbsOatv+YbMzUmGLcvo9qz0mO/BaUljAbX7yJpZl
-	 qU/fEm7sv//PrbHSWqVE8nnM4DVnEs/dGE8pzs7nzVsM5/EMG2A/vwgScOnlDauzqS
-	 KrA/gME15zBSQDTOeT6H2rwAB5Ze1uKv90Q89+gKJ65V3pjy66aCNQ0MqxEFLuD907
-	 0Fg3clM9ZTY8Q==
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3be89e2dd94so28381771fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 05:28:50 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEypHUkEqpJrv8GawVLEzx+0Zeu0tNhy54abBz1AFB5+EA6ZTnIAwPr2N3e178m80IdV3f+v2ER7UK+PDzdSyX5@lists.infradead.org
-X-Gm-Message-State: AB4q+uFQ+qN0sT51GUhhu24gK2QSbRH5FTig7ZTi1eiIHWyk9ojwB313
-	J5mLpMeKq9eaozHJ5UGS6xyXc57PihKYJAFtwhbiwBp+oZ35yYO7TqrPck4cBvnmk2gVJiq33Ra
-	aXgQrBMeavPSvX6fF0Bna5sFqtzmclbM=
-X-Received: by 2002:a05:6512:3c9d:b0:5c4:fead:5f44 with SMTP id
- 2adb3069b0e04-5c5a4013623mr3362815e87.57.1798291728995; Sat, 26 Dec 2026
- 05:28:48 -0800 (PST)
+	Sat, 26 Dec 2026 14:03:00 +0000
+Received: by mail-qt1-x82d.google.com with SMTP id d75a77b69052e-55eba406428so47839111cf.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 06:02:57 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798293777; cv=none;
+        d=google.com; s=arc-20260327;
+        b=OKNls/v03GhCkbaFFZKnDE8DEhxJsBIA33Yp2e3X92POR6fEXgGmZULEAEuWeaLaBa
+         w6Nv5HZaNIXPdmLHHQO5FkPpYI/1FO2PMKP9x58R6RTdU5DXwZCgF3zF73Q9TFIkdYsF
+         2UWynjD7JjC/qL4wF0CFUbKpH7ErlysWX7uxJS6hsXY8cz1vQt1xciSZSXg/rb/wQ+WJ
+         HSNo2DjAfwWuDumtr7oVjbJI/TMTPeTDy6DwQ7SqdbNT94j6X10xoVtxssBPxPtUxSRM
+         RgnFW4CIgX1m4i6ttO9hBhmK9sBDDwbT4xybxJfg9iVganbohRfTQQyOoWByneahe90g
+         gX2w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+        fh=ir0PeBLBiB/yCurNVAskTI2WlGVQAebITAuU/8LxX7A=;
+        b=Y7xUqyOJAsL+PN3Biwat8bTEKPr/XhHDmjRNJZBwjw4RKpV3m8SH3PiNcc3u/26bEj
+         YFzSWTNxO027gY/XOFgpKWrkK+TY2n+Vx9GgWoNpOyQZuKkD1g4ghQikihrJsZ79nKkq
+         uUr91PKje0KCVtUySMqiIQYgI1bpk/bDwGFghseUcCDXCbEUjrEuHojh98zO2gezy1rI
+         t7nB3FLBrSmmIOzwXYvnRkNcA7U855DdWFHOmrAUhgFwVnxJyzpJD4Y51dUXuvZ5US8j
+         sp9a/kPefIcdH8/t1j/YyR91vaiHNfOg9V+BdBR7a9lNgme9Iinnn1YpZOyHXdNFTJgj
+         wKsQ==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798293777; x=1798898577; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+        b=CLWgeAopl7CzNP+PQcxAcIPJuR+b3+8ejiqrfu68AzgwhCQqWdY3oO0Tb2Sd33BII0
+         nxOIe0HQS+jpZ04Kj8vo6ow3ViV4aVTaS1cr8TbDvfXNAAnHBOHhZ4gi+zwtajUxz2cY
+         whZMh2hFgpvaz9zWU2epRT2n3FJ/XGOGevIiph/JCPM1U5w0UtFuSiuyeBej8ZaSWAE5
+         2RYD0Jsun3b6WAZxFIyO042gGujY1Bcmnm2GhN1yGEXaghrh5PKdSyIaG25PmFC5xiDg
+         Vwc3ZoQxQgfAS4gePGKpwLYxwTsYbuB0ZzjKXRxfvuIjC1B9GqNs6IjLsrMyulWr1uWC
+         tS0w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798293777; x=1798898577;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PccpRp/TtyjeSrjVbZ+Ox3Jz+zE2lofJ7IGfzkM2pYg=;
+        b=RSchzOwHyU50Pzk99UgpyUHhPOQTxipL4qIAtD43aA1dCgvCWP8BTvZCNjW4DawrBo
+         Tx0EPdAdJTb/6I4HWkxKpS1vWefVrq4nPbZ8qNYaRYvrFxaX1ex2Ydz9rbddjycLRttx
+         rreQDYVgU0LMrOtadlpx0NLP1RWRvzsyY7kazER54TjLYgYnnAP6RnxuRcOJCF5rTFz7
+         v7Bj8ln29wtK0/N8dIyPg81JJmnUeiRHECGiUx0BQd3xKoKbGFUDe5bBlwwBLuyZsb0l
+         c1Dsr7d0zHTrg0GPg0r1f20yNfgnpAITP18059N1nz0IBIJmNvOakeU3+ICr2HVWhiN2
+         JLlg==
+X-Forwarded-Encrypted: i=1; AL+hErHQ3FYQgQzxzgWCEGYPv7VQmIV32QKIWwj4NeTHIalHia8yKTyL9av1IvyPytYG1GH0saodGDk1MpPyMSSMJAzP@lists.infradead.org
+X-Gm-Message-State: AB4q+uEAuXBONYPAcpkW/Ftu8Tmmy8wCN83xtwXdHYsPxQXhxjWUwipM
+	dCw5xzAGZyhTnQ/ISoIwPShmKduyJxp86RK75Udy0HTcyLsLPbIK6okIvKrQaqbs+sSOuwSLxNn
+	GDaJqm9KmRe1TNBdMs8nhQy1QhhlEUO0=
+X-Gm-Gg: AZFdTZd4YS1K8Oc2RxsU4rJ04vMKhx7Akr7iytdVqeLxrYQlsp8jIekok1EbujmtDFF
+	Acz/YJ+B+C+FV9eD+YcwkFDkIPfpgiLd03xfTrluoREt1RkVz3C9LesrpaEOjvDq1+FqNvu/9ol
+	kchIvf5IT7DXVWhEJFF+ohswbtwR41aExxrOARbb+G9lCTy1o1Dd8xtCoM/iTWZduu4SwS29CNM
+	5YzQwVDAD1PtU6xuTqakemjMgOk3844U4YiIDvcupaJI/dkG7SsDTGC2P6xvd3DIttgHPDOvAPA
+	Z7zItp5P2PfswLeDcGfqKjJTEgTtwEUJFbLqkh1AALIgwIQo+8EsrFkgoIqVQBcRmDmU9wJAwfY
+	LcRmIAgS+vnRzJM0T2unrwaBJGYlEblQO+xuy2ueuIcwLn+Oinf0KwzT3bBVuFv0gR4aUZIoC/D
+	k=
+X-Received: by 2002:a05:622a:8c1b:b0:560:94ee:96e0 with SMTP id
+ d75a77b69052e-56094eeab54mr245806101cf.75.1798293776958; Sat, 26 Dec 2026
+ 06:02:56 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-In-Reply-To: <20261224-arm-lazy-preempt-v1-1-979aa0a0a7e3@kernel.org>
-From: Linus Walleij <linusw@kernel.org>
-Date: Sat, 26 Dec 2026 14:28:36 +0100
-X-Gmail-Original-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
-X-Gm-Features: Aa3M54qerit4A-9cMcrBzOlQrdeV4jSGdi_IXA7XTN4Io7j7Go4qJw8hgXQBKg4
-Message-ID: <CAD++jLm0nWCBT898LJe45mZj212ereC8Aq42CxcoKAgsnbthhw@mail.gmail.com>
-Subject: Re: [PATCH] clocksource/drivers/sh_cmt: Start CMT1 early on R-Mobile A1
-To: Daniel Lezcano <daniel.lezcano@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Linus Walleij <linusw@kernel.org>, Russell King <rmk+kernel@armlinux.org.uk>, soc@lists.linux.dev
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-renesas-soc@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20260716171733.300885-1-akkun11.open@gmail.com>
+ <20260716171733.300885-2-akkun11.open@gmail.com> <4fa4fb82-2118-4ddf-9b8c-510b58835b5f@collabora.com>
+In-Reply-To: <4fa4fb82-2118-4ddf-9b8c-510b58835b5f@collabora.com>
+From: Akari Tsuyukusa <akkun11.open@gmail.com>
+Date: Sat, 26 Dec 2026 23:02:46 +0900
+X-Gm-Features: Aa3M54o86pKbdKNvxs6lfbalsLbbDWzT39tteLjyuQYrGudTYHxIPDrRP1Lwos8
+Message-ID: <CAKr_iV4Gqb2zqh-Dr3RuAWwbWGvahONu5SfwycOc=5vwdLA6fQ@mail.gmail.com>
+Subject: Re: [PATCH 1/3] dt-bindings: soc: mediatek: pwrap: Add compatible for
+ MT6589 SoC
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: Sen Chu <sen.chu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+	Macpaul Lin <macpaul.lin@mediatek.com>, Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, Flora Fu <flora.fu@mediatek.com>, 
+	Alexandre Mergnat <amergnat@baylibre.com>, 
+	"open list:MEDIATEK BOARD LEVEL SHUTDOWN DRIVERS" <linux-pm@vger.kernel.org>, 
+	"open list:MULTIFUNCTION DEVICES (MFD)" <mfd@lists.linux.dev>, 
+	"open list:OPEN FIRMWARE AND FLATTENED DEVICE TREE BINDINGS" <devicetree@vger.kernel.org>, 
+	"open list:ARM/Mediatek SoC support" <linux-kernel@vger.kernel.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-arm-kernel@lists.infradead.org>, 
+	"moderated list:ARM/Mediatek SoC support" <linux-mediatek@lists.infradead.org>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_060258_991364_352E22A4 
+X-CRM114-Status: GOOD (  16.47  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -79,41 +128,44 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-8.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 24, 2026 at 6:20=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
+Hi Angelo,
 
-> On R-Mobile A1 both the CMT and TMU drivers register at subsys_initcall()
-> time. With PROVE_LOCKING enabled, boot hangs in the RCU Tasks self-test
-> at core_initcall() time. The first grace period can sleep for HZ / 10
-> ticks to recheck runnable tasks, but no timer interrupt can wake it up.
+Sorry for the late reply...
+I'm currently working on v2 of this series.
+
+> > @@ -19,8 +19,8 @@ description:
+> >
+> >     IP Pairing
+> >
+> > -  On MT8135 the pins of some SoC internal peripherals can be on the PMIC.
+> > -  The signals of these pins are routed over the SPI bus using the pwrap
+> > +  On MT6589 and MT8135, the pins of some SoC internal peripherals can be on the
 >
-> Enabling lazy preemption on ARM exposes this with the default preemption
-> model. Full preemption already triggered the same hang.
+> Soon, this will become
 >
-> Set up CMT1 in the always-on C5 domain from timer_probe(). Register
-> the clock event at early_initcall() time so that the delays between
-> register writes use the calibrated delay loop. Reuse the running timer
-> when the platform driver probes and attaches to the power domain.
+> "On MT6589, MT8135, MT1234, MT3456, MT...." :-)
 >
-> Fixes: f5b2b08e7157 ("ARM: 9529/1: enable PREEMPT_LAZY")
-> Reported-by: Geert Uytterhoeven <geert@linux-m68k.org>
-> Closes: https://lore.kernel.org/CAMuHMdV0dGTFA08beu16LNS28RHYY6yDjjmuC42r=
-P4izMTwddA@mail.gmail.com/
+> So, perhaps, it's a better idea if we say:
+>
+> "In some SoCs, some of the internal peripherals may be accessible only
+> through the PMIC.
+> The signals of these pins are routed (blahblah)"
 
-Forget about this one, I sent a v2 in a series with other Renesas
-fixes.
+As far as I've researched, only MT6589 and MT8135 support this feature,
+and since they are quite old, it's unlikely to be added to future SoCs.
 
-The idea to initialize timers at subsystem init time seems to be
-confined to three Renesas timers and frankly I consider this
-a bug.
+Since the list won't grow, do we still need to change it?
+Or is your point to improve the overall description of this section
+while adding support for the new SoC?
 
-Yours,
-Linus Walleij
+Best regards,
+Akari
 
