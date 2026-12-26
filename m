@@ -2,86 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F0D8606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FFAF606A321
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:19:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xPohCVA7;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aLg78S4l
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IzJDI6zq;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FZDa69U/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0ao1hV35XDY8CAoQalBFzVBMe6l1ugh3C/On1gs+oFc=; b=xPohCVA7IefoZK
-	agTG89W+9ExVSezQMuhPgSe/dJ0Tdnp42t2OkdJfhUtnAKdSVl2wYaQYkEWB2Yq0Tnxl6+QDHK9YL
-	JpMUsRVRel15qz1fIWRtVKMUHjElI4hpqY+0X0tgx3KwsjYyg2qIQ55Xinw6naEtAIi188oGqNNcy
-	7lgaJoazgL2X4wDXhlLuxJlh1HZz+s4kU7+zjdDhu5erTpd5KGKmiXLCwnSBgI9DBTQ8xfqXnES4H
-	vt5b+4NYYN3e+DeNKBNp9NF1yOiGWhcfHymJwAHTs6ntCO6uBI+O/BdETs8kSivtJdhQQ8xdyUD9l
-	IXW9bKuTs3ESBWsKa8uA==;
+	List-Owner; bh=YsnELRTUoqm16yn+k6a455miKQIijJvbY8acBuJuwog=; b=IzJDI6zqjniByT
+	V4PmsI1FS5oDeymFAlZCtFq+qk08mNkyMhgOBuZULAbGQoMEabkeFmk5yLnq1D8C8xc2ABI0C3wpI
+	fzGk6Wo52j5eaThhHmvWNogidstU8/Say0l0BBrPow0VOzX7+q8SC8J4tq6WHjcLxEZfo0jABc5Ti
+	fG11ApOUE2hnj+z4KATcHByGc8wtz3oe8IPebO2DMmDwb6ra4GbvWD1hMfygj9n6GXoMjsiet98Ng
+	1x2peq9x6l5FCT5TOW4XogaBy1WMqG/ucRbse8wVP1asDjLwI4inZmeyAyPdKR4F/kllkgjagTbh5
+	DEJ8WBOMyUC94+bhR7kw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhN0B-0000000H9Y9-3i2Q;
-	Sat, 26 Dec 2026 08:19:43 +0000
-Received: from mail-ed1-x529.google.com ([2a00:1450:4864:20::529])
+	id 1xhN0F-0000000H9ZZ-05ad;
+	Sat, 26 Dec 2026 08:19:47 +0000
+Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMzj-0000000H9Ai-0B8s
+	id 1xhMzm-0000000H9Cj-2iCG
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:19:16 +0000
-Received: by mail-ed1-x529.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4550612a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:19:14 -0800 (PST)
+	Sat, 26 Dec 2026 08:19:20 +0000
+Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6d30bdc64cdso4449874a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:19:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273153; x=1798877953; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1798273157; x=1798877957; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0ao1hV35XDY8CAoQalBFzVBMe6l1ugh3C/On1gs+oFc=;
-        b=aLg78S4l34vT/ODuLEl7qS8I2s/iy72k/qqpRpkgWm0iOCXFW422AMCx6+id3JpnAa
-         ICYV+7B6XPFfZGHZoDmObHgH/RKFtVCyad3a86IAz935Dz1SMDs/CAnmMI5uNkcVyTAp
-         vc5kHnUPxBbk497BQ7TwvHIpnsIc3EhdNMNSoi3xnvNcBnXNb2NbZ81ouVPDCVmITIOz
-         JbJGjOZXCc8btcHZ1f3Iut+YtzsJE0xqp8GSjXt++2VOERlsUWvDRaee8D1+L0jGztNS
-         Y7jFznyY7EHIdEcb96VQmZ2ViMZq2JxqPAsCNJalnvIzHmHSGfttCFkSz0YqcCXuB0NO
-         QZfA==
+        bh=YsnELRTUoqm16yn+k6a455miKQIijJvbY8acBuJuwog=;
+        b=FZDa69U/RLmcflAS2IGoldZHl8RGLH62rOju1+h0dF1Oq5go+nEQGbM+5eGiyJHgGP
+         UZR+XIEjqOixTl+aHp7/QNC6S57jEYrv7Jglu80cXEoNMbQbH771OKAsEiXfBQqyDlQh
+         7Lt67L9pkqsVHD0eVaeTQQ9hrG34gnus2y1zJbJVQISk8kyEXVfJ4JLGocBgtaAs1eG1
+         G+b0DkmztEAqQWAzHjpt33G1TjoSPPjogweILKrR+mNPnsKzDzi4z3RMiTiqkUm12SQ1
+         5gs9WSwF6aKznC5lC+VAFxD7ci2/KlProGiUvP3tq5Z+g1oKKy8gMuytV6Oz+m3MVxL3
+         /x1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273153; x=1798877953;
+        d=1e100.net; s=20260707; t=1798273157; x=1798877957;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=0ao1hV35XDY8CAoQalBFzVBMe6l1ugh3C/On1gs+oFc=;
-        b=Q/YjZaJrmbPbjleiDtfDmpTQA0Hur4A1sD0cMlFQ9Cy62GlJa/RZD/pfFn+UCPzD8q
-         kXBWsfnA8GxcolkCkdadZQVuoWB/RPeaj/VnSFBdo7+THyEKi1FulCjxuCoBCzYc7e7L
-         0F83T6yKR7xkc6vXs55qc1sZZshvf/fhIGvKZTdLjhKveekwOXOTwOafknX0KF9TIyEm
-         x6eD7YQEC860dlSbG+l3MKvAaE2/0e1S1ajjPjXjkrmSYaNUeVXbAAGOh79UNBFPX5cg
-         Z915vbSSqPwFcvUg2BKWIsGEu3IYn+SMdBgOQZT+pgOU/Ot8QK4KuadnjXB1QrW27ZvR
-         mNFA==
-X-Forwarded-Encrypted: i=1; AL+hErHpoMUI4NYulBcJbPQs+AOGGTMZIXXIQEO8luG9zogc/u7YLb0N1opNuKrNP7h3jkBvJHR9ps0YaUNS+cczNliC@lists.infradead.org
-X-Gm-Message-State: AB4q+uHMS0/49RcwiRd/nf6grwdGY9KBsDwO+3L59lM7JcnA+p2gU9Ta
-	VPDaf8SyLIl+NnbHHT6kwtdoAN28BgC2hji/gJ3pM56yTKpDenTMoaSBuzNWnm2M4tU=
-X-Gm-Gg: AZFdTZeX6ALBZkz1+13Ah4wzbxK1tmirmhD7t4q2jN3VCP0FxJIyJWPxxQa5oCwzkx2
-	EvJcerZallDWj+hse32if4f+o7fAqNL9icuA3kwrEJw7nWrA0GNtU0CBEvQojD8gvh628BpjIvt
-	hJwiOM6FlbXxsa70XDF+IgZTK9VwnGOR6qUaqyiJDOKkJa4jVeV4UBoSUSZJGH0hTXiyWHBQyRW
-	IDl2vQedJsp6JsWq2bGHLH50B9BTKObVygqMEd7mIOQFYO5nr3voMLkry6G7N4c+Adxfu6OiDoC
-	idZpn9tgPOsyHQCAA44m9GX9oljspRfKoe0Lu12Kvla9onYyHN49cn6gL+3t3+1MNj6V4+UFVC1
-	BZj3MG8a3Jh5eBuLnPRg0Zp9rfPUR5/7nQwbtjU6ZjRMhK2D+0K1AXOTOq+6b5G+PQr0c43k76M
-	+INuP1yYn8+liwdevJr9G7X+iEs7IaoGpP3RX3lAZMeYWigipa/WDbrTihzt0mbQgaWOc+pckHD
-	BdRdeuoTQp5+7apFzchylIjCPSh5iqURrlZATsYuj362yIJNTxCkGwKaROFXGijyW/FI/xlcMRn
-	Ca3gb0SUgExO5jb2qw+lXbcefsTbp79X6ycsZWeWzPioA5/KZPQkrB8IDuXUHX+2P6dWS4bjEiN
-	WfGkrXVPTb8v9uPmH2nBCUR24dg/+a5z5UmBh9is=
-X-Received: by 2002:a05:6402:11ce:b0:6d3:e9b:f3a5 with SMTP id 4fb4d7f45d1cf-6d30e9bfc30mr6266460a12.39.1798273153135;
-        Sat, 26 Dec 2026 00:19:13 -0800 (PST)
+        bh=YsnELRTUoqm16yn+k6a455miKQIijJvbY8acBuJuwog=;
+        b=Q3t8fWLNGMuG4ttNU56PnNoiEqOPkvUpMRbczmc1aBtrZvU1DuCtA74ru4T5shfwq6
+         +ZIcEcgdd0pTqt0KXo1F9D7HRBmXy8oFkpeLWw47qHisfIQGxN728pvJrL967WjInvnX
+         wq/cJhbPzewWEDXSCxBvIzfTBEIuieTKr3Lq5v5vIXeW1q7tC6DSLLNHJyUDo/jTlnTW
+         uxogNpD22kPoILGunxukWIZMcifmRkuXtaJ/pt42mhrpXUx1f6JWfob6yKm0AY2Wdu8Q
+         hTUKilLalE4kmwUom79MO2My2Bdp7zHXWHxNa2aHaIZ9UtP9nz7EmBbHXGs0nPpzM5sQ
+         mLzw==
+X-Forwarded-Encrypted: i=1; AL+hErFjWXTEEJLm34M6mNtQvMauDgbB/fjQ7PQDRaP8iWFnR62G6iMKQ7Q4PkFvFDni7HAX8f8el0uIRJSfXa9lnd8g@lists.infradead.org
+X-Gm-Message-State: AB4q+uFAEpvJ53UW6S70qnqGnTYaUwfUPhygp95qs96GaUH+NBdtk4qJ
+	18zyupbIC13Pih68xXHz7FrAvM3LHut+UnOaPZPbSwQtqquFQJAw/h8b7C69onEzn6w=
+X-Gm-Gg: AZFdTZeFHDoRhqXCgOfs3SiR4/qHtGCZbOqc6wgVer+rdOszAYYRqJrJLEiLJjlGBC3
+	gpZ7rWnQENo49WctB1m9KWXBLKir8k8db31dBovt+VgHGlUE2SLQUYdR14G5hcwFAY9KQdFxwka
+	irc7LV0RguEdvR88rtoRM2fqJBXE0pKkshAkbm1eu6E19V08FflxBJpT8SR2AnmJHsOs0HMVCuP
+	TNbpMCncA9NsDkTxTIa1P99YH5KryzLna4Ekqel69/smNp774HGMe335jDWqCaKsMnlJXVW4mPf
+	xU6IqSq+iZguxQg7+4L39a5fMSzNIBT/jeV/PASc88I/xc6M7j6pzLzz/kHxrHi+D/DNCaILbpE
+	IROPXFw2iw/uKAuxTBqA2PHM4XyZji3NegWXqqrQDGJjYL/Z+JKKACsc1fVDjxpyAVFe3uJMbBP
+	QwxGaIBHCl6Um8hXWzvcmuQOBERu8bToHG3YbEKh/nCOxnLSN31yurwMzmhyuOp+8zvETrLwAnL
+	+mH7M+8AGUn3xdj65ojpDW5IIDlxI5KYEc1H4kaT1ktlmDXJviieW+p4ttKUqewhjXsGGnI8Z86
+	y105v25+PJ6qcLxCqI8ks0nQGsFBDQlA7y4HvK1n/hcwKbur5sPTvRw+/alr8h9gUZc0yOThuXo
+	4iqpPjrBgkIBIBjsTIkNE+dh4lIqmOH9HLfjoC4A=
+X-Received: by 2002:a05:6402:4518:b0:6c6:2dec:7017 with SMTP id 4fb4d7f45d1cf-6d2ff20be1emr7236061a12.14.1798273156790;
+        Sat, 26 Dec 2026 00:19:16 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.11
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:12 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:15 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:19:00 +0000
-Subject: [PATCH 02/15] scsi: ufs: dt-bindings: add google,lga-ufs
+Date: Sat, 26 Dec 2026 08:19:02 +0000
+Subject: [PATCH 04/15] scsi: ufs: core: export MCQ IAG register helpers
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-2-b40144510d55@linaro.org>
+Message-Id: <20261226-blazer-ufs-v1-4-b40144510d55@linaro.org>
 References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -101,8 +101,8 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_001915_157098_5B025BE8 
-X-CRM114-Status: GOOD (  14.27  )
+X-CRM114-CacheID: sfid-20261226_001918_768956_DBC908F6 
+X-CRM114-Status: GOOD (  11.04  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,230 +122,95 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the devicetree binding schema for the Google Tensor G5 (Laguna)
-Universal Flash Storage (UFS) host controller, a Synopsys DesignWare
-UFS 4.0 host controller integrated behind a Google wrapper.
+ufshcd_mcq_read_mcqiacr() and ufshcd_mcq_write_mcqiacr() are kept
+private to ufshcd-core and ufshci.h does not define the UFSHCI 4.0
+CQxCFG register (offset 0x34) or its IAG assignment fields, forcing
+modular host drivers that wire per-queue interrupt aggregation groups
+to duplicate those definitions and MMIO helpers.
 
-As in the amd,versal2-ufs and starfive,jhb100-ufs bindings for other SoC
-integrations of the DesignWare UFS IP, no generic Synopsys fallback
-compatible is added.
-
-The controller does not implement MSI-based ESI. Instead, it routes 16
-dedicated interrupt lines directly from MCQ interrupt aggregation groups
-0 through 15 to the GIC in addition to the main UFSHCI interrupt.
-
-The Synopsys DesignWare M-PHY has no register block of its own: its
-control bits live in the wrapper, its firmware SRAM is a separate
-region, and its internal registers are only reachable through the host
-controller's UniPro DME interface. Describe its reset, firmware SRAM,
-and supplies directly in the host controller node rather than in a
-separate PHY node.
+Define REG_CQCFG, CQCFG_IAG_MASK, and CQCFG_IAGVLD in ufshci.h, move
+the ufshcd_mcq_read_mcqiacr() and ufshcd_mcq_write_mcqiacr()
+declarations to ufshcd.h alongside the CQIS helpers, and export both
+functions.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- .../devicetree/bindings/ufs/google,lga-ufs.yaml    | 181 +++++++++++++++++++++
- MAINTAINERS                                        |   1 +
- 2 files changed, 182 insertions(+)
+ drivers/ufs/core/ufs-mcq.c     | 2 ++
+ drivers/ufs/core/ufshcd-priv.h | 2 --
+ include/ufs/ufshcd.h           | 2 ++
+ include/ufs/ufshci.h           | 6 ++++++
+ 4 files changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml b/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
-new file mode 100644
-index 000000000000..6cabc2f94c03
---- /dev/null
-+++ b/Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
-@@ -0,0 +1,181 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/ufs/google,lga-ufs.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+index 0cabb07a1259..9cc8664baf42 100644
+--- a/drivers/ufs/core/ufs-mcq.c
++++ b/drivers/ufs/core/ufs-mcq.c
+@@ -277,11 +277,13 @@ u32 ufshcd_mcq_read_mcqiacr(struct ufs_hba *hba, int i)
+ {
+ 	return readl(mcq_opr_base(hba, OPR_CQIS, i) + REG_MCQIACR);
+ }
++EXPORT_SYMBOL_GPL(ufshcd_mcq_read_mcqiacr);
+ 
+ void ufshcd_mcq_write_mcqiacr(struct ufs_hba *hba, u32 val, int i)
+ {
+ 	writel(val, mcq_opr_base(hba, OPR_CQIS, i) + REG_MCQIACR);
+ }
++EXPORT_SYMBOL_GPL(ufshcd_mcq_write_mcqiacr);
+ 
+ /*
+  * UFSHCI 4.0 MCQ specification doesn't provide a Task Tag or its equivalent in
+diff --git a/drivers/ufs/core/ufshcd-priv.h b/drivers/ufs/core/ufshcd-priv.h
+index 99f654b79035..f94084f7c118 100644
+--- a/drivers/ufs/core/ufshcd-priv.h
++++ b/drivers/ufs/core/ufshcd-priv.h
+@@ -78,8 +78,6 @@ void ufshcd_mcq_compl_all_cqes_lock(struct ufs_hba *hba,
+ bool ufshcd_cmd_inflight(struct scsi_cmnd *cmd);
+ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag);
+ int ufshcd_mcq_abort(struct scsi_cmnd *cmd);
+-u32 ufshcd_mcq_read_mcqiacr(struct ufs_hba *hba, int i);
+-void ufshcd_mcq_write_mcqiacr(struct ufs_hba *hba, u32 val, int i);
+ int ufshcd_try_to_abort_task(struct ufs_hba *hba, int tag);
+ void ufshcd_release_scsi_cmd(struct ufs_hba *hba, struct scsi_cmnd *cmd);
+ int ufshcd_pause_command_processing(struct ufs_hba *hba, u64 timeout_us);
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+index c0f99c08e072..41431b4c690e 100644
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
+@@ -1524,6 +1524,8 @@ void ufshcd_mcq_config_mac(struct ufs_hba *hba, u32 max_active_cmds);
+ unsigned int ufshcd_mcq_queue_cfg_addr(struct ufs_hba *hba);
+ u32 ufshcd_mcq_read_cqis(struct ufs_hba *hba, int i);
+ void ufshcd_mcq_write_cqis(struct ufs_hba *hba, u32 val, int i);
++u32 ufshcd_mcq_read_mcqiacr(struct ufs_hba *hba, int i);
++void ufshcd_mcq_write_mcqiacr(struct ufs_hba *hba, u32 val, int i);
+ unsigned long ufshcd_mcq_poll_cqe_lock(struct ufs_hba *hba,
+ 					 struct ufs_hw_queue *hwq);
+ void ufshcd_mcq_make_queues_operational(struct ufs_hba *hba);
+diff --git a/include/ufs/ufshci.h b/include/ufs/ufshci.h
+index c3537bb544ae..c3d6c3961e61 100644
+--- a/include/ufs/ufshci.h
++++ b/include/ufs/ufshci.h
+@@ -11,6 +11,7 @@
+ #ifndef _UFSHCI_H
+ #define _UFSHCI_H
+ 
++#include <linux/bits.h>
+ #include <linux/types.h>
+ #include <ufs/ufs.h>
+ 
+@@ -98,8 +99,13 @@ enum {
+ 	REG_CQUBA		= 0x28,
+ 	REG_CQDAO		= 0x2C,
+ 	REG_CQISAO		= 0x30,
++	REG_CQCFG		= 0x34,
+ };
+ 
++/* CQxCFG - Completion Queue Configuration Register */
++#define CQCFG_IAG_MASK		GENMASK(4, 0)
++#define CQCFG_IAGVLD		BIT(8)
 +
-+title: Google Tensor G5 (Laguna) Universal Flash Storage (UFS) Controller
-+
-+maintainers:
-+  - André Draszik <andre.draszik@linaro.org>
-+
-+description:
-+  The Google Tensor G5 (Laguna) UFS host controller is a Synopsys DesignWare
-+  UFS 4.0 host controller integrated behind a Google wrapper whose control
-+  registers are in the "top" register region. The integrated Synopsys
-+  DesignWare M-PHY has its control bits in the "top" region, its firmware SRAM
-+  in the "phy-sram" region, and its internal registers accessible only through
-+  the host controller's UniPro DME interface.
-+
-+allOf:
-+  - $ref: ufs-common.yaml
-+
-+properties:
-+  compatible:
-+    const: google,lga-ufs
-+
-+  reg:
-+    items:
-+      - description: UFSHCI registers including MCQ and inline crypto registers.
-+      - description: Top wrapper control registers, including M-PHY control.
-+      - description: M-PHY firmware SRAM.
-+
-+  reg-names:
-+    items:
-+      - const: hci
-+      - const: top
-+      - const: phy-sram
-+
-+  clocks:
-+    items:
-+      - description:
-+          Reference clock output to the external UFS device, distinct from
-+          the internal M-PHY reference clock.
-+      - description: HSIO_S auxiliary clock.
-+
-+  clock-names:
-+    items:
-+      - const: ref
-+      - const: aux
-+
-+  interrupts:
-+    items:
-+      - description: Main UFSHCI interrupt line.
-+      - description: MCQ interrupt aggregation group 0 interrupt.
-+      - description: MCQ interrupt aggregation group 1 interrupt.
-+      - description: MCQ interrupt aggregation group 2 interrupt.
-+      - description: MCQ interrupt aggregation group 3 interrupt.
-+      - description: MCQ interrupt aggregation group 4 interrupt.
-+      - description: MCQ interrupt aggregation group 5 interrupt.
-+      - description: MCQ interrupt aggregation group 6 interrupt.
-+      - description: MCQ interrupt aggregation group 7 interrupt.
-+      - description: MCQ interrupt aggregation group 8 interrupt.
-+      - description: MCQ interrupt aggregation group 9 interrupt.
-+      - description: MCQ interrupt aggregation group 10 interrupt.
-+      - description: MCQ interrupt aggregation group 11 interrupt.
-+      - description: MCQ interrupt aggregation group 12 interrupt.
-+      - description: MCQ interrupt aggregation group 13 interrupt.
-+      - description: MCQ interrupt aggregation group 14 interrupt.
-+      - description: MCQ interrupt aggregation group 15 interrupt.
-+
-+  interrupt-names:
-+    items:
-+      - const: hci
-+      - const: mcq-iag0
-+      - const: mcq-iag1
-+      - const: mcq-iag2
-+      - const: mcq-iag3
-+      - const: mcq-iag4
-+      - const: mcq-iag5
-+      - const: mcq-iag6
-+      - const: mcq-iag7
-+      - const: mcq-iag8
-+      - const: mcq-iag9
-+      - const: mcq-iag10
-+      - const: mcq-iag11
-+      - const: mcq-iag12
-+      - const: mcq-iag13
-+      - const: mcq-iag14
-+      - const: mcq-iag15
-+
-+  power-domains:
-+    maxItems: 1
-+
-+  reset-gpios:
-+    description: Device reset GPIO (active low).
-+    maxItems: 1
-+
-+  resets:
-+    items:
-+      - description: M-PHY reset.
-+
-+  reset-names:
-+    items:
-+      - const: phy
-+
-+  vdd-mphy-supply:
-+    description: M-PHY 0.75 V supply.
-+
-+  vddh-mphy-supply:
-+    description: M-PHY 1.2 V supply.
-+
-+required:
-+  - compatible
-+  - reg
-+  - reg-names
-+  - clocks
-+  - clock-names
-+  - interrupts
-+  - interrupt-names
-+  - power-domains
-+  - reset-gpios
-+  - resets
-+  - reset-names
-+  - vdd-mphy-supply
-+  - vddh-mphy-supply
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/gpio/gpio.h>
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    soc {
-+        #address-cells = <2>;
-+        #size-cells = <2>;
-+
-+        ufs@3c400000 {
-+            compatible = "google,lga-ufs";
-+            reg = <0x0 0x3c400000 0x0 0x10000>,
-+                  <0x0 0x3c410000 0x0 0x10000>,
-+                  <0x0 0x3c700000 0x0 0xa000>;
-+            reg-names = "hci", "top", "phy-sram";
-+            clocks = <&hsios_ufs_ref_clk>,
-+                     <&hsios_ufs_aux_clk>;
-+            clock-names = "ref", "aux";
-+            interrupts-extended = <&hsios_multicast_aggr_6_intr 17>,
-+                                  <&gic GIC_SPI 542 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 543 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 544 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 545 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 546 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 547 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 548 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 549 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 550 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 551 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 552 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 553 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 554 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 555 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 556 IRQ_TYPE_LEVEL_HIGH 0>,
-+                                  <&gic GIC_SPI 557 IRQ_TYPE_LEVEL_HIGH 0>;
-+            interrupt-names = "hci",
-+                              "mcq-iag0", "mcq-iag1", "mcq-iag2",
-+                              "mcq-iag3", "mcq-iag4", "mcq-iag5",
-+                              "mcq-iag6", "mcq-iag7", "mcq-iag8",
-+                              "mcq-iag9", "mcq-iag10", "mcq-iag11",
-+                              "mcq-iag12", "mcq-iag13", "mcq-iag14",
-+                              "mcq-iag15";
-+            pinctrl-0 = <&hsios_stby_ufs_refclk>;
-+            pinctrl-names = "default";
-+            power-domains = <&hsios_ufs_pd>;
-+            reset-gpios = <&hsios_pinctrl 0 GPIO_ACTIVE_LOW>;
-+            resets = <&hsios_ufs_phy_rst>;
-+            reset-names = "phy";
-+            vdd-mphy-supply = <&ldo_1s_reg>;
-+            vddh-mphy-supply = <&ldo_24s_reg>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 89e33ec33fda..9bc4a17418f7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -11615,6 +11615,7 @@ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
- F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
- F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
- F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
-+F:	Documentation/devicetree/bindings/ufs/google,lga-ufs.yaml
- F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
- F:	arch/arm64/boot/dts/exynos/google/
- F:	arch/arm64/boot/dts/google/
+ /* Operation and Runtime Registers - Submission Queues and Completion Queues */
+ enum {
+ 	REG_SQHP		= 0x0,
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
