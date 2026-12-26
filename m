@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AB2B606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CBB7606A6A0
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:48:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=izfyAXxC;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXKaxN/t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M/mdC9HX;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O57oqTId
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,84 +14,85 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HW3PkuuWcrUWgpq8f9ikcEx75OjG5O++ovysArFWLl4=; b=izfyAXxCF6UjjtHwx1cKTRfOAJ
-	TYzLLQU8P8aUVwDtdfzijarT8ih0RoCYbwEYS2nBHMajGBTT78gRv9DkPv1p11yjueP+nQ8KZVT1I
-	SQTvVdQEiUXfmPdW/swDYzQbJ16j8QBDYFxNvYeCqZaYo6vj/AeT+a29YLvh13T4kJhhLVXiBeMKG
-	dpRxDEY+pI0S8TOasalMLzZiKbMWTXAU0yow5TFK9G+BV2tEvarJzcxurYnBSXKPRf9SvTseYvwu9
-	DkcI0+Doq2bObkZEGP3u+icC2NJoYfBUAslcLwvAA9RZgtCRWJks3QQCQCVYLirVeHlptJkZ7djTj
-	LhquM+xw==;
+	bh=+0ftMNcnd3YDKoqN8kuGx9NN6KudQuACZNnWcxCYXCY=; b=M/mdC9HXpmqN+O8JV53FyVc5Qr
+	9YIhBE2hQsDzBr995bIKd+wjQbpO6Mf56FvMWlAD95BhV++i/eDZlX1o9EcJL1ln2qH0ILXFRuba6
+	539mUGIH++AnWwyXySTIBswJmyESjigwnJfePM/fsH+CZ33dbe4T4bN+wQfuDdnNKBZcJWyX4V3dJ
+	8Ojx1bhAXZDPFYUrRN2Pf9CbN3e8wWykguYcLfNdJ3BkUVeppsEpmGrv5KDFYjdj12YqplOeICe6j
+	Ph2WN8cdr1dwgOPIAJi8AzWxyZWEZ6bTqcsRK0zBu0bGov4i4IqZTOL8PcF2t0ypOJM4/a0Fxgvz2
+	nOAXtPSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQGO-0000000HO5O-3fFI;
-	Sat, 26 Dec 2026 11:48:40 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xhQGP-0000000HO7X-3uZx;
+	Sat, 26 Dec 2026 11:48:41 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQG6-0000000HNwd-2joa
+	id 1xhQGG-0000000HO2N-2wVB
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 11:48:22 +0000
+	Sat, 26 Dec 2026 11:48:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 66AA34368A;
-	Sat, 26 Dec 2026 11:48:22 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C56EA61166;
+	Sat, 26 Dec 2026 11:48:31 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285702;
-	b=2I/giKxrv6NAct/Kt8J7SphuiERG6eHL9RrMYxI7dhG8egqMeH5w175GHR2gMQ/dUnd1
-	 QCmIT7VotVJEIBe5oCv7olh0on7rlXUGRtrGWfOXTceUSfaPOWef+Dpxp3SkBu+d2/d6y
-	 uBnIiTOHJkdqZMjdhXGcIadlny5FHTAVzYbuLKDjblOtApCMgPyZNpz4vA1Z5SNSx7iTh
-	 JRuHt0ibMVnVl73z08Bg5uIIcOz/7n4fv3Fds8B7C8PdbTNAQCP3kFBwQyVNGK6cm1mr0
-	 5bWyjqO/Uf23Q6msrxtRj+PWjYRZdGwF2j82MhK+FDQvwJx2ciitubmyaO6bw7190FQ==
+	t=1798285711;
+	b=Atb3D+hrXmJDBSbl3HimjfvfQdc5qhFzr9ghe/IO5hGwJeoiriDxbkOBqywrMlnYOxr+
+	 Ou3lKmmsvsMjtwQy06ziwXHmVOZKEIM2bRhKA9GEFYDqdxbBn2nIiRNj7W2ozUoYzVhsH
+	 SXEUsm+Q7bEqeq7TMNN5JsRS91G5/HVcNRbE24MVn8+wlszZ6C2mVKiSMV9yI+9sMkhKf
+	 Fwwe6RTEfkNJjuXJl9lXpOh2A9Sdr6U0Bu6m+bokwv5g2lwPQuezN8lhpZhhoE9pwDnog
+	 7xvZDD3D74YB/rtB2a3/cKPX9alIz01DAOz0i3/KIYFJa6cxb2HOmYOWdHImXzASHEg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285702;
+	c=relaxed/relaxed; t=1798285711;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HW3PkuuWcrUWgpq8f9ikcEx75OjG5O++ovysArFWLl4=;
-	b=PXdwWiS7QdG5QRT8z3yw3WqC3tLq77oI+75OUCOtYgfvNdOQcqvfXRSABX4TM+u20EUy
-	 F7/dYdwh1/BgtlziyqyKOuAXit+DB8Zr3dXZGwA2lD9XvIEZWnYxc+vHZa7GggrDj+Sb1
-	 U45t3rCx8/FPjCp57ACytoVajnfSQW/kWexCSYiwYLkK1qnghvbm78aUVjWEhdQdQljfm
-	 iEeQJBmeNX9t42X9ko2fZ1X6qjyeAblzaBS+SbaAykb5a4VTpc/zG6vbz71vU+QzC7aAJ
-	 mKn1aTT1FXn23TR7z5to6+OWGMvKe3zvHCXqwIzrbCySt1JkKuvr3zQ+miT3+l/zm9w==
+	bh=+0ftMNcnd3YDKoqN8kuGx9NN6KudQuACZNnWcxCYXCY=;
+	b=dwVd7x4vWVK6OgDkfrkUPmqopa22baSjBHbotI+8zk4tv81jheWmlWFnSzI6eGnBMPVd
+	 9WgCnEdnmn1xAn594x4DRPYCMLKpimFQpkwxDPtHP9JiTUsB0x3pqClttXEfRqbzxggT2
+	 ZmwoaksVWJOYt0JMbGumgTLItOFiGwHJkCIlyniT/6lODOtPLPz306rXTLqATm1FYpF3o
+	 6aFjL2yEeRZNBZhEE5Tr2MKrH7lT2wgJrt/YSqb3PVL1QnemN4DjfDX1evH9+pg/zZzl6
+	 YpdIdU/RM+MYEHxUOkJmIUcmNgqn/XOmr6fUAhR4RwuEmTfABBhPX1nGqs9Ix6IvgnQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB7271F000DD;
-	Sat, 26 Dec 2026 11:48:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0BB1F1F000E4;
+	Sat, 26 Dec 2026 11:48:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285702;
-	bh=HW3PkuuWcrUWgpq8f9ikcEx75OjG5O++ovysArFWLl4=;
+	s=k20260515; t=1798285711;
+	bh=+0ftMNcnd3YDKoqN8kuGx9NN6KudQuACZNnWcxCYXCY=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gXKaxN/tljDO3bnPESBaNu1pZBNRU80wn8nusY2KZSMdqpEliBmtEpavxLkzuf3UZ
-	 Q2BqKPcqCkHOvPP8+/GrVX0hMdnttYjpRd4J1o8LnXQHDt+H/0bUdQq3a79rLnI2xO
-	 o54evHPYCeOwKbONuMmbcCCRpQrrbInJQ5KqEOfibCZnmQ5DHNBiuLQPlNnOO3I0sP
-	 fvSI+lCT5RrI5iklub/N/rx61YL4mrqflJFf9oZ2OKePm87FqVl5Jewroiy3dC32/z
-	 M9n1FN1xXQhP6Gd+PnlCOQtXt3bWcD5ojW2Fh+vfGaP6n+R7Jappue8u8PAZYT7iAs
-	 Cwr3Smp7z2zPg==
+	b=O57oqTIdWvbMdg9JLqJrFnncNm2UG6DTage8s3DNScUpfkuxuyZrLMUj1TMRuLFXj
+	 g8zRwF2tNMWpWsRCPc0oqehToT2TIoyTgykcOcxO1I10F4wW8zACRg1b8rxswhZRN+
+	 kxW63MhcidXeK6rk8XWsAraXOF42A+/0xzyira/qu+wOHw5SJmLJLOkEya8vVV5AXL
+	 6a3Z6gh/6vkJsL9QvuxT6wJ25wG9XqVPJm3fuQk/QvfGLuZa1vHMweSBJpaD5zq6Uu
+	 SX4u0bRIFZmhtrvrOPxlfkZ9DZosYs1KhevXRMN5nL2eHoHVGFizJD5Ql7NLoTmWB8
+	 6LJytMA+n4u+Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 5761957C33;
-	Sat, 26 Dec 2026 11:48:21 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8BEA157C3C;
+	Sat, 26 Dec 2026 11:48:30 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:48:21 +0000
-Subject: [PATCH 2/2] drm/exynos: fimd: Check exynos_dpi_bind() return value
+Date: Sat, 26 Dec 2026 11:48:30 +0000
+Subject: [PATCH 2/2] drm/exynos: dpi: Tie panel reference lifetime to
+ device probe
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-drm-exynos-fimd-fixes-v1-2-0926487bf05e@gmail.com>
-References: <20261226-drm-exynos-fimd-fixes-v1-0-0926487bf05e@gmail.com>
-In-Reply-To: <20261226-drm-exynos-fimd-fixes-v1-0-0926487bf05e@gmail.com>
-To: sw0312.kim@samsung.com, krzk@kernel.org, simona@ffwll.ch, 
- airlied@gmail.com, inki.dae@samsung.com, alim.akhtar@samsung.com
-Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
- linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org
+Message-Id: <20261226-drm-exynos-dpi-lifecycle-v1-2-caa6323f5202@gmail.com>
+References: <20261226-drm-exynos-dpi-lifecycle-v1-0-caa6323f5202@gmail.com>
+In-Reply-To: <20261226-drm-exynos-dpi-lifecycle-v1-0-caa6323f5202@gmail.com>
+To: sw0312.kim@samsung.com, krzk@kernel.org, inki.dae@samsung.com, 
+ airlied@gmail.com, simona@ffwll.ch, alim.akhtar@samsung.com
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285699; l=1373;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285709; l=2315;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=FKRbk3Q6vrc0EJVpir1wHhISQg04nV/5KNa4wg7XGzg=;
- b=Thzimaa1q9hLAZid184vuwtxUrt+4Y+AlyWe4FMFSPNaYrIvwC3xTEd0uzxcm18DSpdRijA7D
- mZSbcmVWVpxBg/X9jDkNf9nsUdbnS11CNcUIahkzFn+CtfsiWqAue/Y
+ bh=c5g5XCVPJR7MX9CFjGaYn0cHqhcZpAo39GZIlsgT7UI=;
+ b=70KrC9wOL4eIrGR+9D9esb+qCbuctsSG0II8Z9lvosPfGj2j9cub/MkrWQB9yJccuHZgT3fOA
+ umswjb+QGh2Bi/blfzBypqbHxMEOwU8T8altD1lugmg8kC1ehTyc8f0
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
@@ -119,41 +120,74 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jiang Tianyou <jiangtianyou189@gmail.com>
 
-fimd_bind() ignores the return value of exynos_dpi_bind(), allowing
-bind to succeed with an uninitialized or connector-less encoder when
-drm_encoder_init(), exynos_drm_set_possible_crtcs(), or
-exynos_dpi_create_connector() fails.
+exynos_dpi_probe() acquires a panel reference via of_drm_find_panel()
+(which calls drm_panel_get()), but releases it in exynos_dpi_remove(),
+which is called from fimd_unbind() and decon_unbind() rather than the
+platform driver's remove path.
 
-Propagate the error from exynos_dpi_bind(). Do not call
-exynos_dpi_remove() on error here because ctx->panel's reference is
-acquired during fimd_probe() and releasing it during bind failure would
-leave a dangling pointer and cause a double-put on rebind; instead,
-exynos_drm_bind() cleans up DRM mode objects via
-drm_mode_config_cleanup().
+This lifetime mismatch causes two bugs:
+1. If component_add() fails or the device is removed without binding,
+   exynos_dpi_remove() never runs and the panel reference leaks.
+2. If the component unbinds and later rebinds while the device stays
+   probed, exynos_dpi_remove() drops the reference without clearing
+   ctx->panel, leaving a dangling pointer and causing a double-put on
+   the next unbind.
+
+Register a kCFI-safe devm action in exynos_dpi_probe() to release
+ctx->panel on device teardown (or probe failure) and drop the
+drm_panel_put() call from exynos_dpi_remove(). Include <linux/device.h>
+for devm_add_action_or_reset().
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/gpu/drm/exynos/exynos_drm_fimd.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/gpu/drm/exynos/exynos_drm_fimd.c b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-index 1b05dc3..22f6faa 100644
---- a/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-+++ b/drivers/gpu/drm/exynos/exynos_drm_fimd.c
-@@ -1148,8 +1148,11 @@ static int fimd_bind(struct device *dev, struct device *master, void *data)
- 		ctx->crtc->pipe_clk = &ctx->dp_clk;
+diff --git a/drivers/gpu/drm/exynos/exynos_drm_dpi.c b/drivers/gpu/drm/exynos/exynos_drm_dpi.c
+index a489322..b8853cb 100644
+--- a/drivers/gpu/drm/exynos/exynos_drm_dpi.c
++++ b/drivers/gpu/drm/exynos/exynos_drm_dpi.c
+@@ -7,6 +7,7 @@
+  * Contacts: Andrzej Hajda <a.hajda@samsung.com>
+ */
+ 
++#include <linux/device.h>
+ #include <linux/of.h>
+ #include <linux/of_graph.h>
+ #include <linux/regulator/consumer.h>
+@@ -222,6 +223,11 @@ int exynos_dpi_bind(struct drm_device *dev, struct drm_encoder *encoder)
+ 	return 0;
+ }
+ 
++static void exynos_dpi_panel_put(void *data)
++{
++	drm_panel_put(data);
++}
++
+ struct drm_encoder *exynos_dpi_probe(struct device *dev)
+ {
+ 	struct exynos_dpi *ctx;
+@@ -246,6 +252,11 @@ struct drm_encoder *exynos_dpi_probe(struct device *dev)
+ 		ctx->panel_node = NULL;
+ 		if (IS_ERR(ctx->panel))
+ 			return ERR_CAST(ctx->panel);
++
++		ret = devm_add_action_or_reset(dev, exynos_dpi_panel_put,
++					       ctx->panel);
++		if (ret)
++			return ERR_PTR(ret);
  	}
  
--	if (ctx->encoder)
--		exynos_dpi_bind(drm_dev, ctx->encoder);
-+	if (ctx->encoder) {
-+		ret = exynos_dpi_bind(drm_dev, ctx->encoder);
-+		if (ret)
-+			return ret;
-+	}
+ 	return &ctx->encoder;
+@@ -257,8 +268,5 @@ int exynos_dpi_remove(struct drm_encoder *encoder)
  
- 	if (is_drm_iommu_supported(drm_dev)) {
- 		int ret;
+ 	exynos_dpi_disable(&ctx->encoder);
+ 
+-	if (ctx->panel)
+-		drm_panel_put(ctx->panel);
+-
+ 	return 0;
+ }
 
 -- 
 2.98.0
