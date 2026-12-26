@@ -2,91 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6FE606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 18:05:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCDA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 18:23:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2DcazZBr;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=jsc72sTc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JIsbvST4;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=I8nTWqGa
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=; b=2DcazZBr0tlB9M
-	Nqzy2fV7cpYeLZcq1RR7//CaWu+bIi68ZfeJCQWeY0dWSDOoBMW3KUOL+tBEuYVI6B9XkChPbZWDk
-	mefKQYSSvwDTwINkuGbaHheJhrVRpcjo/61yteC3NLSpBkDNWlhz0hdCSfBASeQCeCK7W8qANL+LD
-	5IhHEHG8i7FKbkKODyyYiNU4VJ23Diu3Zhp9lfP3ZalSiNKRTHp0epuu6KdcqMQp8Q66FqETsbf85
-	TTkacszDbmwiI7MD6MCSVkfiKZMT3XHT+ur9Kfmlz7msQJY/+icOlNvmqgxvD99rHw835qYKUkU/j
-	yrJfUtOXoKewZtplecew==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Q/neG4+Qifs9hPf1+keVulFUF7pk3UokQnwwRhmi/ZE=; b=JIsbvST4Mn9e1/XYT8uwbfEGSt
+	5vQLRX9QqTl4rz1jZwGvn+zE5K3TFA2wzQ+cDx10kZiW9SnAvP6sdLdA1ZRqPMioQpPtvNIicVhjb
+	1N0wlHS+LCF7/LPlsVK41fD1qWmHCRtcEiU/Yb3iXQfUQkyxAXfOL8e6gpkBVT+rYyQReQiNZg9tl
+	Bpao0TnBfO7Zp+V9+DXUfBbv4dogBTDDJPQMdyyVV5fC3ytTN4iGJR1T01hfwSXZUr+APmHdcvB3C
+	ATa+tmJ57/u6jIhZ+suQD5gB/a0Rq/bvPkYbD+ZLspM9U5ORRXNeC+3/t7n+OPkUvfs/rvVHPRe6g
+	UwrrlQQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhW8X-000000003xh-0WFP;
-	Sat, 26 Dec 2026 18:04:57 +0000
-Received: from out203-205-221-240.mail.qq.com ([203.205.221.240])
+	id 1xhWQ7-000000004b3-3vAG;
+	Sat, 26 Dec 2026 18:23:08 +0000
+Received: from mail-dy1-x1336.google.com ([2607:f8b0:4864:20::1336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhW8L-000000003tw-2PUL;
-	Sat, 26 Dec 2026 18:04:47 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798308282;
-	bh=KtbY2vRFIFpBKAgrG1gu57OHERNcUQOy6Gd4y2eK/5U=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=jsc72sTcocd71g7DSFo5bZAwLket6hHA8vRtll0xhiXQ8QBIo5LH0yTdH+LJAkLfn
-	 8iKxErqvbnzh8KUNndG/rLSeEbU/SeFqcVVin2QzE0P0g7lrssCcyKHMfFJtRxOIuX
-	 mRuKM6PE+BiNI0brAhDd9Ihgs7rpDEzqs/Y/IL9U=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszc50-0.qq.com (NewEsmtp) with SMTP
-	id 1270FE1B; Sun, 27 Dec 2026 02:04:39 +0800
-X-QQ-mid: xmsmtpt1798308279tgznuueg3
-Message-ID: <tencent_EAB2C2B5B07B9D4EF34D2E115911624A4708@qq.com>
-X-QQ-XMAILINFO: NGbyafB8LluuMsOUsih0ln49quFVLKsMnezssAfJTlpRi2dFaK95Rq7LB6wLo2
-	 KwuhW+sAOKa0o6zdrFuzs4jxIszmYh++zQ8Bx46NXhJ60gesbyG6O7Pzcb7lxFukGklp6VIgNziY
-	 SiFi2yfci8lwTDvzNpOdU8HG9desAQXTtP7+q/Ct4Lf3ozJMX+6VDMxlhX391dvti+k73QH81QN1
-	 F5/EehIwlQBOCqa2cJwcUxVuKcM2PAKZnTgnyfO7+9ifw3Kps31uB2VWJ8+Wk7ACLyrJSUJXhief
-	 0OYO65PWe3yBZqAoH94PbzQnJgaFzJT308wNNdA+IHNjUu33r8MqryD0Wtr5xLtSG3xsb/tAhQ3m
-	 6GoZ+I0CqsN8JXknjcGDleVa7U/ce7PaJ652uu0aKtAgcCCdOOIVgZAGfEYfXLWDQdztX/FWmHRq
-	 l1gg/6mtrKWBmfPR/uDMfdlB46t0Xz27NJo5VDv+9etbozAHNAq9IY3U+tuFzls0HcHIjhdhCI5V
-	 jxIDdECu2rjDjQ5kfqZ4IyCVXa8EIfT2aSpMXEUccjyhN48JTcvFYddDBxUA9RgwDB6OwlPUTzxo
-	 3vChgUDA07Ez7RJSwe9w8cEmUfe43M019x3zaFgRJehxUu2f+kca3vvz8KX3BRLubFutGtYgqPa0
-	 hVIaiXlEKirJoDypYPGeQR9lgLrZx71/agri/nxGZlEajV7rDmZUmhu0jJ+bIF7y3h0jIh3t9Naf
-	 3JpBQ3teiIgLBGebYSpqbnHt0Ky2wMQN5F77SSTL8mf6ep4qmgSEY+EfbiaqkXIjuG7Z/OQF6UPz
-	 ZsFQs48zgrOslcd4LSpgr0tsvVrZPUrsnNzz7qPsnJ77zlvwDBhdGFu/8IpbGxu08RbKAy6MkWVy
-	 1p5wN5qKDpgcG32rOGoJbXmCXHq/u8Syh/sspKgBNTkbXcQs5BY0NXkCerUthKnPHhKxJKcs77VO
-	 wDhwoY4hjhVDrKjl5CCsw1mnkcvEXlK8scSaWBYadAR/Gb5+nOXY8mO74Db6Jv7jzVnGvfbsnp5J
-	 1CXYs7GGNa7DHF8QqHQD5WhLaZVyxWwtKFlqnUUw==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-Date: Sun, 27 Dec 2026 02:04:39 +0800
-X-OQ-MSGID: <9d4788e1e3ff59feda5836cdc8cabc5d@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: Sandy Huang <hjc@rock-chips.com>,
-    Heiko Stuebner <heiko@sntech.de>,
-    Andy Yan <andyshrk@163.com>,
-    Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-    Maxime Ripard <mripard@kernel.org>,
-    Thomas Zimmermann <tzimmermann@suse.de>,
-    David Airlie <airlied@gmail.com>,
-    Simona Vetter <simona@ffwll.ch>,
-    Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-    Damon Ding <damon.ding@rock-chips.com>,
-    Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
-    dri-devel@lists.freedesktop.org,
-    linux-rockchip@lists.infradead.org,
-    linux-arm-kernel@lists.infradead.org,
-    linux-kernel@vger.kernel.org,
-    stable@vger.kernel.org
-Subject: Re: [PATCH] drm/rockchip: vop2: Preserve LAYERSEL_REGDONE_SEL on unchanged VPs
-In-Reply-To: <sashiko-outbox-288376@kernel.org>
-References: <20261226-b4-vop2-layersel-regdone-sel-v1-1-da94304db9cb@vip.qq.com> <sashiko-outbox-288376@kernel.org>
+	id 1xhWQ4-000000004Zw-1q8k
+	for linux-arm-kernel@lists.infradead.org;
+	Sat, 26 Dec 2026 18:23:05 +0000
+Received: by mail-dy1-x1336.google.com with SMTP id 5a478bee46e88-38ab58f2d41so9773098eec.0
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 10:23:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798309383; x=1798914183; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q/neG4+Qifs9hPf1+keVulFUF7pk3UokQnwwRhmi/ZE=;
+        b=I8nTWqGayu6oLi9xlUo5JbzvySDP++Ac43+FCh3AHnH2NcN1omudv7bGK9WwwAo6s0
+         NoZR6mJj/tpFM9BEIJXrVoo7rB3c4YcWH93+7QzW4ysfZ1uN1WMZLIcBBc+Kr8Jaz+gr
+         WH/SzJIMc7SwP4KT7N2ZaFE5t+dQ2L88u46VIA7zGRqC9dWWPSsA7cd/PmPgHGTY1ocm
+         swELCZgW46aEBnkSeZ/T431f58hudhJjmehl+nAPoc+R8Is83wXLdHt80yd/Q5bepyF7
+         uT4Y3fgLtPmeN4TId8J/UnwugMuCiIU+AHuecF3E1AQ9t9It68++eIk+Hr/MgRbJp8Dp
+         msGg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798309383; x=1798914183;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q/neG4+Qifs9hPf1+keVulFUF7pk3UokQnwwRhmi/ZE=;
+        b=g0saPYlF7kVIm0JcdRhAQKI+SHHcQQdQSSBKYdZYPQHK4BVlqJZCzETYdO8D+e72Y2
+         YldSZ96KPDyRtDJLMtoXaJ3NAOIAttlQowRqCkiXIPAbi07d3saojHbPRTYQwx1TVlDV
+         zZ0bsb/+3EuLg6thiVxE1ahq43agVoKP8YWcf7CEuScZNQEWV+MzsZmgQuGPLIhoxPpA
+         hjH0ihngVt9W6owL73h+kNpAk+T/KQi/Cup72WTXnUQ1CQlAwtYVSUD8gwC+9ExI4nPY
+         znopQsK49fXGOZ+C70RBppPxtTDSm5MqOLYbO0r8uFU7SxApQhxLBT7mL0EgaQD6N/oc
+         oxcw==
+X-Forwarded-Encrypted: i=1; AL+hErEYu/1JSB4TwoBEnp1PoV6+Y6wiU8bkTt68Al30SFhfdKIHZUgi6qCAHFnUEQ3VLUAxPxjCApbvy4/Cm7LChHYB@lists.infradead.org
+X-Gm-Message-State: AB4q+uGYlrbkn3GS9kMo1buJqOS2FVygDsrJtzhdJCzgJq13L+JP6SHl
+	BA4z6uCIFkFWjzCth7UlGfi8ArUfZugiX2bfx8Kl7dZl+nA1gZUSkGg6
+X-Gm-Gg: AZFdTZdoWpa4LB+sP5O25ox9kTKlGrZqDpl7njZ5dy46TJGMZCKStF/23Fb9klEy79o
+	DyKaMDHCZY6Kl3OkFh2aoql8JEgYC+A/onaMwFfd9NnBlqe1DXlAj+uYEzs44Qneb3SSZAkMiFK
+	6kAHOAONC7uKAUrQWgbtfhCbZPjj2bvw4S1D8NxriyBOUziZPVaYAqalkHE29IVcBhszSf+SVsT
+	fcR6xtp97xxqx4+Dmo2EBdh9rkDryVxeRbYaDtjI9QGyMXJYSX8Pvzu1meYjLyvuvXTVE68L2J2
+	Ebgcwvpz5AdCMGizLDyk091IFq7MaHhikIyq9oS8WubVsk3rbUanZ7wwSOeVlUMQ0Rwo1nBjIiT
+	bmSIVR6x//4YSc9AoWCJ/B/q2R3di9jD5P/ie+x4//KVHS9O6CzdUQdGDN9WBjgBSMGGpY0WXec
+	WpXcND5jy32Yy2pVIOCJ4LAnMAQXLQxIMTVcsRAdnfDPIVlrdfCJaMa+O/3KJPSSJCfWd2VegBc
+	ugvUiXj4h0/QwtTGkPoyZPOmQRuMxfnSBe0+hlZzCTiZjO7nNgNFpB6Bivd+INRnvr209XfDQPq
+	LxT87VqVhp9+NfqbZr47+IYjXrJ4yb697BFd+/LB9eFV0w/ruoLxd416iQUw4/hZFioEttABaiA
+	InYsI/evOB+/RkekDpFgz4Y/H452jkSESup6aTkfHv5PRszxHFA==
+X-Received: by 2002:a05:701a:6999:10b0:1c3:8010:ee2e with SMTP id a92af1059eb24-1c9b5de3a9fmr12376820c88.11.1798309383459;
+        Sat, 26 Dec 2026 10:23:03 -0800 (PST)
+Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1c15f8c8a84sm79050730c88.11.2026.12.26.10.22.57
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Sat, 26 Dec 2026 10:23:03 -0800 (PST)
+From: Aryan Sinha <sinha.aryan03@gmail.com>
+To: catalin.marinas@arm.com,
+	will@kernel.org,
+	maz@kernel.org,
+	oupton@kernel.org
+Cc: fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	sven@kernel.org,
+	j@jannau.net,
+	neal@gompa.dev,
+	michael.reeves077@gmail.com,
+	myrialsarvay@gmail.com,
+	yureka@cyberchaos.dev,
+	linux-arm-kernel@lists.infradead.org,
+	kvmarm@lists.linux.dev,
+	asahi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Aryan Sinha <sinha.aryan03@gmail.com>
+Subject: [PATCH RFT] arm64: Add Apple M5 Max and M6 CPU IDs for KVM
+Date: Sat, 26 Dec 2026 23:52:23 +0530
+Message-ID: <20261226182253.20231-1-sinha.aryan03@gmail.com>
+X-Mailer: git-send-email 2.46.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_100446_173207_13B05813 
-X-CRM114-Status: UNSURE (   8.33  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261226_102304_654034_056A926F 
+X-CRM114-Status: GOOD (  15.53  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,38 +115,110 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-21.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> Can widening this check to ovl_sel_changed cause a guaranteed 50 ms
-> busy-wait timeout on port_sel-only updates when three or more VPs are
-> active?
+M5 Max and M6 (T8152, Komodo) are not in the kernel yet, so KVM
+cannot apply the workarounds which it needs on Apple CPUs. These are the
+PMUv3 traps, the broken SEIS and the TDIR detection.
 
-Yes. I reproduced the extra wait in v1 with mocked register reads.
-VP0 changed only the layer mapping (0x76542130 to 0x76543120), so it
-had not set CFG_DONE yet. VP1 then changed only the Esmart1 route.
-With only BIT(2) pending, VP1 entered the layer poll. The same commit
-thread cannot reach VP0's atomic_flush() until that poll returns,
-so it can burn the full 50 ms. I haven't observed this on hardware.
+Add the part numbers and use them in both the lists, same as it is done
+for M5. The M5 Max numbers are from cpuid.h of xnu, where it is called
+Sotra C, and the M6 numbers are m6 mini.
 
-For v2 I propose reading the previous LAYERSEL_REGDONE_SEL from
-ovl_ctrl before updating it. After excluding the current VP, I would
-wait only for the previous owner's CFG_DONE bit. With this change the
-replay skips the wait and a pending update on another owning VP still
-waits.
+Link: https://github.com/apple-oss-distributions/xnu/blob/xnu-12377.121.6/osfmk/arm/cpuid.h
+Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
+---
 
-On RK3566/RK3568 the two-bit selector can encode 3, but there are
-only three VPs. I'd check prev_vp < nr_vps and keep the old check of
-all other valid VPs for an out-of-range value.
+Notes:
+    This is on top of my series "arm64: KVM support for Apple M4 Pro, M4 Max
+    and M5" [1], as it is touching the same lines.
+    
+    In that series I left out M5 Max because its device tree is not there. But
+    M5 Pro is already in the lists without a device tree, so I am adding M5 Max
+    and M6 also in the same way.
+    
+    I do not have this hardware, so this is NOT tested and it needs a
+    Tested-by.
+    
+    M6 is having three types of cores, but only two part numbers are known. If
+    someone has this machine, please check the MIDR of all the cores.
+    
+    [1] https://lore.kernel.org/r/cover.1798307360.git.sinha.aryan03@gmail.com
 
-Would the maintainers be comfortable with this fallback before I send
-v2?
+ arch/arm64/include/asm/cputype.h | 10 ++++++++++
+ arch/arm64/kernel/cpu_errata.c   |  4 ++++
+ arch/arm64/kernel/cpufeature.c   |  4 ++++
+ 3 files changed, 18 insertions(+)
 
-Thanks,
-Ruiqi
+diff --git a/arch/arm64/include/asm/cputype.h b/arch/arm64/include/asm/cputype.h
+index ce5ea439e..2536f8817 100644
+--- a/arch/arm64/include/asm/cputype.h
++++ b/arch/arm64/include/asm/cputype.h
+@@ -174,6 +174,10 @@
+ #define APPLE_CPU_PART_M5_HIDRA_PCORE	0x063
+ #define APPLE_CPU_PART_M5_PRO_SOTRA_MCORE	0x064
+ #define APPLE_CPU_PART_M5_PRO_SOTRA_PCORE	0x065
++#define APPLE_CPU_PART_M5_MAX_SOTRA_MCORE	0x068
++#define APPLE_CPU_PART_M5_MAX_SOTRA_PCORE	0x069
++#define APPLE_CPU_PART_M6_KOMODO_ECORE	0x072
++#define APPLE_CPU_PART_M6_KOMODO_PCORE	0x073
+ 
+ #define AMPERE_CPU_PART_AMPERE1		0xAC3
+ #define AMPERE_CPU_PART_AMPERE1A	0xAC4
+@@ -296,6 +300,12 @@
+ 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_PRO_SOTRA_MCORE)
+ #define MIDR_APPLE_M5_PRO_SOTRA_PCORE \
+ 	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_PRO_SOTRA_PCORE)
++#define MIDR_APPLE_M5_MAX_SOTRA_MCORE \
++	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_MAX_SOTRA_MCORE)
++#define MIDR_APPLE_M5_MAX_SOTRA_PCORE \
++	MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M5_MAX_SOTRA_PCORE)
++#define MIDR_APPLE_M6_KOMODO_ECORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M6_KOMODO_ECORE)
++#define MIDR_APPLE_M6_KOMODO_PCORE MIDR_CPU_MODEL(ARM_CPU_IMP_APPLE, APPLE_CPU_PART_M6_KOMODO_PCORE)
+ #define MIDR_AMPERE1 MIDR_CPU_MODEL(ARM_CPU_IMP_AMPERE, AMPERE_CPU_PART_AMPERE1)
+ #define MIDR_AMPERE1A MIDR_CPU_MODEL(ARM_CPU_IMP_AMPERE, AMPERE_CPU_PART_AMPERE1A)
+ #define MIDR_MICROSOFT_AZURE_COBALT_100 MIDR_CPU_MODEL(ARM_CPU_IMP_MICROSOFT, MICROSOFT_CPU_PART_AZURE_COBALT_100)
+diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
+index c1837dc40..924d7b46c 100644
+--- a/arch/arm64/kernel/cpu_errata.c
++++ b/arch/arm64/kernel/cpu_errata.c
+@@ -335,6 +335,10 @@ static const struct midr_range apple_cpus[] = {
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
+ 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_MCORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_PCORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_ECORE),
++	MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_PCORE),
+ 	{},
+ };
+ 
+diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
+index acadf08d8..51a0a4492 100644
+--- a/arch/arm64/kernel/cpufeature.c
++++ b/arch/arm64/kernel/cpufeature.c
+@@ -2223,6 +2223,10 @@ static bool can_trap_icv_dir_el1(const struct arm64_cpu_capabilities *entry,
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
+ 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_MCORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_MAX_SOTRA_PCORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_ECORE),
++		MIDR_ALL_VERSIONS(MIDR_APPLE_M6_KOMODO_PCORE),
+ 		{},
+ 	};
+ 	struct arm_smccc_res res = {};
+
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+prerequisite-patch-id: 4c540a39077633f4805a7563adbaf00fd8a30048
+prerequisite-patch-id: 3abac7e7a5083363dff0e436f3a304c046f16f2a
+-- 
+2.46.0
 
 
