@@ -2,111 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED96A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 17:54:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA420606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 18:04:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RAObitrn;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZVDrfPwV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tEgFy3BM;
+	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=eIXR67X7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Date:
+	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NkViYoew7X3VJSkf9gqjbj4Wrtro11JuMk3vRlTq9Ec=; b=RAObitrn38+Lx0
-	7lUy8SQvyVrROq/Pva1tTxkuJmeKrDIOdsJor80n0RHt+CTWDJQOyW/9RGtAFVS1sY1lNeMNpuvwb
-	2M4OQBCgazqeADPU3lsecFnhDyWWBhxFN3zZUkCMcd1qb6qOEqxunYrAtNlHiN9o8FLehC9hGTF5f
-	X3g35vvZG927yGyjNsSoWhXgAnwts1Suh5OOztSPuoezAPXeCJpuD8C16wu3duv+fLnYMDWhXx1ZA
-	nxbioy1s7XuMqiBm3/Uf+oC2jJaK/nKTO3L2bgxM+uG9WouzxEeu/Q1oBAXu3vmHSa2hZ0BmONtT7
-	nFIC68kGxu+uUCjLAuaQ==;
+	List-Owner; bh=bTEPXHiUBg+vFGYPjJEdLJjRi1alhyigKgPxAhu0sSg=; b=tEgFy3BMbjBlxm
+	3bO8KGxe+OYjwc46z8dL7oDnEXuJvhZV3AS3nY7hXyHFzoYmP31ap+L93PfPOh7mhSKTLIJ8aV0fm
+	FEUNj6surhyIckDSLWWSvX+WXMHDGIzqTssLIgH+Cwz4yTJLXC+WBG5JzTPLC3Wq97dUjF9QY6T/H
+	HKHKDybjLOANyYsG3KfhuUMIVAh0IMVLXqSQ/0B3g3lPtA5nN8N7tj+jAyZ5YwCRtV4WZGoOUNMaD
+	9frsB7LcrW3obhEpZ17/tS//o4SwGbQH9GiyM229KGjJnj73E1/8KDdYyO++/wpgkCR4dFAM/pWv/
+	hA84hnh/MqUIPEUnPJOg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhVym-000000003cY-34Xm;
-	Sat, 26 Dec 2026 17:54:52 +0000
-Received: from mail-dy1-x132c.google.com ([2607:f8b0:4864:20::132c])
+	id 1xhW8O-000000003ud-2Si0;
+	Sat, 26 Dec 2026 18:04:48 +0000
+Received: from out203-205-221-239.mail.qq.com ([203.205.221.239])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhVyd-000000003Zt-3XKp
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 17:54:44 +0000
-Received: by mail-dy1-x132c.google.com with SMTP id 5a478bee46e88-38ab327ff1bso2749118eec.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 09:54:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798307683; x=1798912483; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NkViYoew7X3VJSkf9gqjbj4Wrtro11JuMk3vRlTq9Ec=;
-        b=ZVDrfPwVZYs8kOn6pmMQi6HyFpyuoqUBqUS5ZXwCn0YlyEbPQbp2bQ7ASN6zDp27rG
-         dJyiSGPLnPDxcivXRKW76BzJftyycwkfdPgCBsomKYFj8voPe/y8oXPXAovjpRWpRYG5
-         Sig5EaZE3+rjdechpDT0YE6/XAuV/dBF7bDkvsAggBodvOX8ts0pPX32myBzvxplDiIp
-         Fqaxos1JB/bOc4OYlgQIN/8AtS+Y0ChfbbAbZIxlZTbVfFXRibXkgMVHd599Skt9TTgk
-         HIOzCdvdxsjTrPgqSU5wMqDAJzow3wu+i9KkPp8+dNlGXFdH+XZLmzT0clfQ1XHHuavx
-         McSg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798307683; x=1798912483;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NkViYoew7X3VJSkf9gqjbj4Wrtro11JuMk3vRlTq9Ec=;
-        b=owp5T12xkbXEmrnkW286Rz+5ysnUPOMRN2oRHOQuXICdhCYfIBmzw8l1sXPqkzL6Ke
-         IDmsFE2Si8cBFtgPMyeSsy2zFYo2j67XW7otXTcqVmmkhTMQJdPwr4EmTf2Y1jJ5v4Z/
-         +VE7QOeVUgNjqnkfBYCz+Bwrd076yTZhYdOOHyhGD29nhUnZ+PFFQKc/T8zmVu70u+rT
-         SZHORpUI/Cs8AxfFgFHszjrA6JBU7TS8371lTBgnZ9wcxtBDN5jIVAs+PHDiMqCzIZGb
-         1PrFqWUUlPo2wW3yR5XxTkT1Dh7kGidZ2U52PSmoRGfeuuEDKO5yiAcDibMMwknGyRtV
-         DYiQ==
-X-Forwarded-Encrypted: i=1; AL+hErFE5vQnchTRZLLRxlrd0nZXryMT8SFPm8q04NI/fdK3+Dn9LB44M3kWNl56wnmd2L21ktmCQQmqHt2fgEqN/+pd@lists.infradead.org
-X-Gm-Message-State: AB4q+uEGXeyfst32UWPA09FD4tlAELVyLdjBT9NsgXWaukCAmVBv9WEo
-	iNTVvIZS+A54yQZ8o3lsoHgJaJV3TRixdZJEq0suY3wBUBfQSOXLXFCJ
-X-Gm-Gg: AZFdTZdJS3/2qd5lfP7EvlmqwDW2kdr4BleA0JtUzJc5cqwzFpBBCu591MgdTi8FR66
-	LtGeMKGtjJs4LXdc5hAlUzPkZwbJ45OfPCsoCL+KtPAlLzLLDTy4pKfIAPy2wEIfa0sj+R/59DF
-	W1SV6bY9JcNyRln5Y04hQujKm8uNV1LIc7cPNhrocJisZd79LukMw+Nn6aIcY4GQxEGobGfoOzs
-	j22mp/4Kdz+MLDdSPBY9LiLHrgapLVCwjk4tkwMbVY1jRrzq8NikR+sHYIVyB/egpYT6FQWEIDK
-	Et6o/VdXCpPpuLoL0d2jqXwwD6NP4/HrSd5DFXV+zPWwcGVQ5fbtygT3kYd7sKmi+BOiXemvbCw
-	N6Fn/zLVAFHibNMJDcmidsSH7PEY/2HtDbj48Jms0kWqeiyPBylKv+sMeNsb9JqBHI5pxt2gguN
-	5X6CqEJsDoAa8dakCt4fUl6JChEQ7HtEGvIw5Gp6EkoN1KUjDwpdnNx4TC2fS5mPvg25Xttvq9M
-	8wa7rLWQXB2QbKxioEuA37+5Oc2vLYG1yhG5+gz33RZZeFI+15Q6PAxDmSDRW0/1HirIjdQvFY1
-	BwlyiYaFWOTdurV4TaTqh+ryYoxh5iIRhKNIIuZ7q/TjBk/I3kY/k9KoXKcOfim8qREKom5vYbW
-	RJidCZb0r6Q33oYn1ea8P0MDtNolsY3LaOlmVt6COihhf7/Rq
-X-Received: by 2002:a05:7300:115f:20b0:36c:a3ae:936e with SMTP id 5a478bee46e88-38ad4a4aeedmr16472467eec.5.1798307682885;
-        Sat, 26 Dec 2026 09:54:42 -0800 (PST)
-Received: from localhost.localdomain ([2405:201:301c:f8cd:550c:e6fd:8f14:e269])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d20786ef2sm25055411eec.7.2026.12.26.09.54.36
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 26 Dec 2026 09:54:42 -0800 (PST)
-From: Aryan Sinha <sinha.aryan03@gmail.com>
-To: catalin.marinas@arm.com,
-	will@kernel.org,
-	maz@kernel.org,
-	oupton@kernel.org
-Cc: fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	sven@kernel.org,
-	j@jannau.net,
-	neal@gompa.dev,
-	michael.reeves077@gmail.com,
-	myrialsarvay@gmail.com,
-	yureka@cyberchaos.dev,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	asahi@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Aryan Sinha <sinha.aryan03@gmail.com>
-Subject: [PATCH RFT 2/2] arm64: Apply Apple Silicon CPU workarounds to M4 Pro, M4 Max and M5
-Date: Sat, 26 Dec 2026 23:23:59 +0530
-Message-ID: <aff8135f718bcc6a27932ce5ecdf94f79d8dea1a.1798307360.git.sinha.aryan03@gmail.com>
-X-Mailer: git-send-email 2.46.0
-In-Reply-To: <cover.1798307360.git.sinha.aryan03@gmail.com>
-References: <cover.1798307360.git.sinha.aryan03@gmail.com>
+	id 1xhW8L-000000003tv-2wS2;
+	Sat, 26 Dec 2026 18:04:47 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
+	s=s201512; t=1798308283;
+	bh=bTEPXHiUBg+vFGYPjJEdLJjRi1alhyigKgPxAhu0sSg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=eIXR67X7wbgUZLeHpuDgnIrvuOImbBtb6YoQk7eI2X5XNyIVG/p7LYQa5ZKE4Prjl
+	 b6aUNks+5MEtOfepqnmrbByq7LOKddDHcZHhNkbyLhgpfHiTyIbL0MmkIlh7truQnt
+	 dwWUg0jqA4k10zERynvZqUq2i40AzwV3oaUj/OKs=
+Received: from localhost ([122.4.102.198])
+	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
+	id 1290BCB0; Sun, 27 Dec 2026 02:04:41 +0800
+X-QQ-mid: xmsmtpt1798308281t6yu3dmvy
+Message-ID: <tencent_CE727716CC93B94C65F98B991DB90A1BC00A@qq.com>
+X-QQ-XMAILINFO: MwBdWHbzGTf0ZPIbfEs2RxyjIFTKYVk7DQBFSkQOjW60YUFM++N5ROOn+6docm
+	 H91nsLOMkvH1X1gMkvfBjBNbxxpS6kZEbH+Ct5GTFzjZbrsRM48tlIBopue0G89T4Lwxys7qPHhW
+	 CaeQjFZOPCD1T1hsLtH4DFRuGheZNY6mmX9/fMOdydOuran5pd9QesagDMVx69dG5deSctPZr3oG
+	 wqenqLIMItRJpACOJVE748oj5IgUkHB/xyS4UnmZxsinNE9Okqj/0jCku0SowrmhrAuH7A8W5Wf1
+	 Zl+bveOr4XwEQnKNf6U65m/s8766WSOM97mS2UShElAjdhAskZqsuN9t7eWXm3mstkXi8U2jNeb1
+	 TUL7OpWGGpNTEfolrudWqwkJE/76a3q3hfwXUqoPdhsu99H4Vn94fr9hKt51KZqtOPILIsum4Qr/
+	 sQjnp9SDxzo+xhaIy7KvaOdxVqJ/S+SAwjF3Wnh2qjZ5+t7nNdgzBlOBgzP42auVRbBR5Lt9OMK0
+	 3Dx070TopgWtrMvxfm/6tk5OVU1XrS9aW3c+8i38VVZl1lPfdPc57/wW+uaMCJNy5NzsjriNVhSQ
+	 s9+Xy5WzJEKfPgK37eJBRqqhs5SqE2uWkEGmob9CWFDh1cWjL8oxV1oFfSCEZ23nK4Z3UFOnZdaF
+	 AwSn1yqHAj47B7VsZc5d076dbpY8+fhxpViB/y2Km1cd6G/L1lgAcECREUFAcDeQyUyllD0X40Bb
+	 wTV+Yz8ogdUPodSYgyqZpOt+OcMAh+B42qw8MF5smP/AIxNjoKVn/AhP94W5LTIwHwNtcClTcVcH
+	 GI4ZM556FrrnqP/vpJmDbfVqenP/V82FK7PRNDiu7XiPXkQ/rhr/9JPlKUkw8pY5K0rumsxeHu/R
+	 44EdONL7uDE0txsts2vglNlzAGvhWi32I2GQ5iWpY+YFWJe+d1KiSKNC5RvWkxKtiib9zpzsUZbW
+	 3L1XhOSQ4cj1R1frn0WZsvMMdKEd86NmuUrhke/0CINaAxxA8/jFdKgy7R5fIbejEpFwBhmBv0E1
+	 JozvdGQiHFmDuIUUk72hU0HmJ3hpmHlx0CTVWew79zm8dwyXN+
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+Date: Sun, 27 Dec 2026 02:04:40 +0800
+X-OQ-MSGID: <473c5989c52da1cbaf077ab1e8cb524a@vip.qq.com>
+From: Ruiqi Liu <Pnut@vip.qq.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Heiko Stuebner <heiko@sntech.de>,
+ Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Yan <andyshrk@163.com>,
+ devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org,
+ linux-rockchip@lists.infradead.org
+Subject: Re: [PATCH v3 4/5] arm64: dts: rockchip: Enable USB-C sink role on Cool Pi CM5 GenBook
+In-Reply-To: <sashiko-outbox-288658@kernel.org>
+References: <20261226-b4-coolpi-genbook-dts-v3-0-b3988bb49215@vip.qq.com>
+ <20261226-b4-coolpi-genbook-dts-v3-4-b3988bb49215@vip.qq.com>
+ <sashiko-outbox-288658@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_095443_909045_15163DE5 
-X-CRM114-Status: GOOD (  10.67  )
-X-Spam-Score: -1.8 (-)
+X-CRM114-CacheID: sfid-20261226_100446_175049_C6DD4207 
+X-CRM114-Status: UNSURE (   6.16  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,71 +91,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	UPPERCASE_50_75,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Device trees of these Macs got merged for 7.5, but the CPUs are missing
-in the lists which KVM depends on.
+> Should this connector node specify pd-revision for the HUSB311?
 
-Apple CPUs do not advertise the GICv3 CPU interface in the ID registers,
-so without the list entry vgic_ich_vtr() gives 0. KVM then uses only one
-list register and traps all the common registers. The broken SEIS
-workaround is also not applied, and guests do not get a PMU.
+Thanks for pointing this out. In our earlier physical tests, the
+GenBook reached rev3 SNK_READY at 5 V / 1 A in both plug orientations.
+Those tests did not exercise Get_Sink_Cap_Extended.
 
-Add them to apple_cpus and has_vgic_v3, same as it is done for the other
-Apple CPUs.
+The binding describes the HUSB311 as a rebranded RT1711H with PD 2.0
+support. The rt1711h driver leaves extended messages disabled for it,
+but TCPM can negotiate PD 3.0 and try to send an extended response.
 
-Signed-off-by: Aryan Sinha <sinha.aryan03@gmail.com>
----
- arch/arm64/kernel/cpu_errata.c | 6 ++++++
- arch/arm64/kernel/cpufeature.c | 6 ++++++
- 2 files changed, 12 insertions(+)
+I propose adding this line to the usbc0 connector in the GenBook DTS.
 
-diff --git a/arch/arm64/kernel/cpu_errata.c b/arch/arm64/kernel/cpu_errata.c
-index 0ded97d7c..c1837dc40 100644
---- a/arch/arm64/kernel/cpu_errata.c
-+++ b/arch/arm64/kernel/cpu_errata.c
-@@ -325,8 +325,14 @@ static const struct midr_range apple_cpus[] = {
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M3_EVEREST_MAX),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_ECORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_PCORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_ECORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_PCORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_ECORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_PCORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_ECORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_PCORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_ECORE),
-+	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
- 	MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
- 	{},
-diff --git a/arch/arm64/kernel/cpufeature.c b/arch/arm64/kernel/cpufeature.c
-index 866385b49..acadf08d8 100644
---- a/arch/arm64/kernel/cpufeature.c
-+++ b/arch/arm64/kernel/cpufeature.c
-@@ -2213,8 +2213,14 @@ static bool can_trap_icv_dir_el1(const struct arm64_cpu_capabilities *entry,
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M3_EVEREST_MAX),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_ECORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_DONAN_PCORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_ECORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_PRO_BRAVA_PCORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_ECORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M4_MAX_BRAVA_PCORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_ECORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_A18_PRO_TAHITI_PCORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_ECORE),
-+		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_HIDRA_PCORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_MCORE),
- 		MIDR_ALL_VERSIONS(MIDR_APPLE_M5_PRO_SOTRA_PCORE),
- 		{},
--- 
-2.46.0
+        pd-revision = /bits/ 8 <0x2 0x0 0x1 0x2>;
+
+Would you prefer this connector property or a common limit in the
+rt1711h driver for RT1711H and its PD 2.0 variants? Can you confirm
+that PD 2.0 v1.2 is correct for the HUSB311, in particular the last
+two bytes (0x1 0x2)? The binding specifies PD 2.0 but gives no
+version number.
+
+I'll wait for maintainer feedback and retest both orientations and
+dock operation with the agreed change before sending v4.
+
+Thanks,
+Ruiqi
 
 
