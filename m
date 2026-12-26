@@ -2,112 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329F1606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B97C606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:46:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OiMDYZqw;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=AUTMVq1v
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zmed9NkO;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CGFjfToK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=iYUbPtrsMS2K3YCggR9cKl5d4FvRqPgkwnovCiJ20Dg=; b=OiMDYZqwj8X7RF
-	hClqXkO1m2+/+7CjYzDfKovz8rEc8pBM2NOVZ2eRTSJYf5sIty+zJIjeirdengMHbA8bE5KlrkZME
-	235dYEEGNFlsk4WjSd0v1ivS1xqHngPYPZK7FH3IzPmVHQCeT1DbtlIZss4Qao00xfhJfE8l32wd3
-	0JtIli8rZ0Rna9/gNYqDhcVLzb1+oXVILEFAdQtVGwZY9S9vheMdSSfuZ7DazTljVeIT9KsitAEUi
-	e82OHyVVIdUPtEMnrrSnZAi93xR++N7NhuW8xZ2otbI7TCydznhJ1OGi+K9hmFGut6qT1o1VlE5pF
-	87htiWiUya4Ib/PB1wLQ==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=Vlh0FxonJ9NC1KxVBdm0r3FtTYlJgYJSsvSEmzgIcfM=; b=Zmed9NkO44qAMtJSKogXBZU6Mo
+	CUibF7YTRcScoWgrjT/gT9sG2+x1I3Y+QlEh2V0KH9tUZ9leM/iJwqcQWJl8GWrFPnnj2fopcly5N
+	zb7/DqYnS10VxlIXXoChmRlEx+cSYQiq3rPdosf2XKfsoHBGvKp21IE/NKKWVtig5QXF7D49HMCUT
+	H8NeMXBrjtpvYuL4ASfjZuxIMcXzLw8LYndv9SeQYtxURUakHvXnfTfl7Ir5lccBDvgkjP6737K6Z
+	mEY6rOZiIll25qs1umua//BU3+q3QR7tXWZmWDjrD8j9CdbkWb1rt//sub2M8Cb+uejQ77rpJtzcC
+	1eZ8dA9w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhNOa-0000000HE8T-0RBS;
-	Sat, 26 Dec 2026 08:44:56 +0000
-Received: from mout.gmx.net ([212.227.17.22])
+	id 1xhNQP-0000000HENQ-0esm;
+	Sat, 26 Dec 2026 08:46:49 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhNOW-0000000HE7t-35DR
+	id 1xhNQM-0000000HEMH-0Toa
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:44:54 +0000
-DKIM2-Signature: i=1; m=1; t=1798274688;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=;
- d=gmx.net;
- s=s31663417:rsa-sha256:PhMA2/TpfMw0o8T5yXZX0WFMReY4
-   3v4m3IUnXju1MzsVUoeRnQCOtLxzJWGV3edAvrSeTL5y98ETI0hiopPAtJ9lURKSgU7qEYtGbVT
-   pQvTBgsVaSQ1RM10kDeaW46d94Usg3MCsgRbHYbASq5l7hNzyGfxIOJyobuitkBWGOAscCUn9OB
-   xGiknd9VRj0nWuNf8jmn9I52VEctS6gqz3u89NIEwR+dtvxpRlvqY5I/UgVZu/+ItgNfTwFozMT
-   bVHCxWWwAa9LnUwAwUH+L2hz6so+4hM9t/xFC4KImRGWrbXsLbd6IUeA/J7z7gBYNHQP+BdHihr
-   YvO650SoSUi1CQ==;
-Message-Instance: m=1;
- h=sha256:
-   1BcNuKZ9cdgrWZcivZPE+IlCZZZQm9DDAZtgVgoLrhc=:
-   CjSmV+fUn9YJaLZ23aeYCB9mhuHhgLysQ7+toEZdsd8=,
-  sha512:
-   T25Xnwlu0xXo4KhkkGeL0/WX1J8fonHQ+SedLMD+Az92HDUUnwNzWJ8OHUVVUgLymy6/si2sLK30nCMOXQR6eA==:
-   u9uA3ekwOucwbNHRLvzNQaBLWVaIJFHju6H6BBdePEWY9SH6pF57uHp6NUFHy70r3FEWEb+52VZzCItX+Li3xQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1798274675; x=1798879475; i=wahrenst@gmx.net;
-	bh=iYUbPtrsMS2K3YCggR9cKl5d4FvRqPgkwnovCiJ20Dg=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=AUTMVq1vYCC/skOhIX7/Tqsb1ub8eP60AQj+VD3B7uIvEmc/M4Wg7W5054AWagqS
-	 oMzAnsJlrqQ/9Q3xOmoJxTr3W8J1+TjsvqWCoo969Ymt+ntG1MzctdKbvk+wr0wim
-	 NQGJuSw4dNh1sjopGFYROFzktqOjFM8Nrl4cx8fZdJVDDcCqCvtIebonSs+xpWzBN
-	 gxve2RrDzKXMJVv744j25x8p/43ExZAQwKeF4Dg6hAMdue2h4nLcZPjmGWivYd0v3
-	 wYoSpNHQIDw3gjOfQcgD57lAQRice5lfKtTdhtHIXTCxo1st1rDfcvqVMtHwzvvui
-	 ckZ6Jyem7uqVrqjJ7Q==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx105
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1MRTNF-1y1uVj2qAf-00OjA0; Sat, 26
- Dec 2026 09:44:34 +0100
-Message-ID: <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
-Date: Sat, 26 Dec 2026 09:44:33 +0100
+	Sat, 26 Dec 2026 08:46:47 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4f151f8c807so1444964f8f.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:46:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798274803; x=1798879603; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Vlh0FxonJ9NC1KxVBdm0r3FtTYlJgYJSsvSEmzgIcfM=;
+        b=CGFjfToKv7sX7V5ch0QPEAmoBFWeSu5SLysA1oQ+s+Ms6R5QUP5lH8hdouk9Vf3nf9
+         3CPGZx82tt76NTAetXQGckfKj/r5+YBHg01R7IaoPMiVUDu/F8PFQ+lEkWVaX+WwHW7O
+         wk5dG3/J2RuYZaeAQdIOwTAxsBqfTtTWhynSqSWiARfv6moBROqpH/2ZtsarvQmsrzF6
+         aj99wEHFLphrj/AZYyys+8l5pGG+1hF8Ju5422urFFLhokkOi7wHgYgnOXojzd6zs/NQ
+         VDMeEWwtaJ7UlHTtTnMGCMVLUS+QYh02wdF7nLXEJ4lWyJlF6LVO3lsUQMb+ppBmNnFf
+         o0Pw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798274803; x=1798879603;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Vlh0FxonJ9NC1KxVBdm0r3FtTYlJgYJSsvSEmzgIcfM=;
+        b=fCRycXzfqaqy5xQYKtNv6ZL6NBllLN2bVFtKrNWKNqJ2G+oZ91An7G7xIfLqYDalAe
+         joRUhLl1nR/nr3n/gj7yUM0n7atNr1cKpvV5BvrRWdA8f6M3r8EUJqZj70ptx39ln5Ft
+         1WwNBM4GKty5dcQWbsrXK50SUmgWKUBnRGgJne2EK7gVpyoKu9TgeVS8ypnhmYrUVmmN
+         Uc7zd0Ld9vwldV/dOYWl8o3D5wOeYhr0LqMM3bwRhd4LWWZ1SDijI5nnszxRlTYSKCW9
+         Bc3yvlS2x4g/XUqCMsLNFliiAQ00VTea/bBjzsoHLOoxgZD4F37Pmq+ENWlMT25osKT9
+         SrbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEv5iYcLbEAC2+LK/VifU5tP2hCd0usXhO8ReiaYhdH1kyHZr/QZF5ZPxZm+wVsGy5wseb58z4WMmQC/pi1/Fyi@lists.infradead.org
+X-Gm-Message-State: AB4q+uH+AS786uaC1vu65ouJbOW7SVgp8fIMgwj51iTu+5l/aP6+HX2M
+	LX640hbrwNgMgC5l7yyDlc5ZxVcbW4gxyOTQ8EwOV4IKM5OpuvuVyaY3
+X-Gm-Gg: AZFdTZfM2IwBrei3rNvQHWfjg7pmfj0NPDg7rljpQoBw55tt//YdcbMjeSULTirOmo/
+	11J4RCrjB+VPtc2rujP2/lOQFg2tF5atQtkn2o7DaXNJJL+ePWi4zAK3pfFqDbN2VSveFCN0ctr
+	6P+Nl/86Qz8o8ac7ZRUfHxMCLKtcSOPEhLjIi9M/RlIy5Db8aQ7n/NJR/lSqlqDM4D+8rLaVPfe
+	rAG4zAew7k9YO7C5f1BqGqlRYrItnVZ1+yhVKhryoRnf8xjqI0C/EOKeHwm8zm80Uk/2Ubkstpx
+	0v4S7oDpGt6wvjWJtQcyh5Pz63K8KibpxPRzQjAHKpLUN8FAKhEw06V5VqMysh5I7RPgQDqTZGj
+	4zJRh4f0SnWQDBMFYwZuSKfio9oK51EX33rpJGdP0Ncs8+2b+GgOPYG2FLc8PCqwF13sJoqgASl
+	cOJVMRwlBwUDuc4rG3MsrBAcQ1rLKVRVEQe/fhx6ulwGefkNJiL1AjlXxaXgQrh2DEfUGc4I8CU
+	WaGzbv18QRZQvsQVXupRl7M1/qZt/OyzgmBqh6ZSYK8cMYjvaLxbnQd1ax90ar+u9gGmmMi8JJj
+	7DNi96AbRtZA7Gk7L3DbmBimz448Gcfv9J4YKBRL4sZ53aE5waGNGScCe5FEfwqQEJZxEkaP
+X-Received: by 2002:a05:6000:3104:b0:4f1:44bf:fa8e with SMTP id ffacd0b85a97d-4f144bffce3mr15470451f8f.18.1798274803073;
+        Sat, 26 Dec 2026 00:46:43 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef9d2c7288sm43877926f8f.58.2026.12.26.00.46.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 26 Dec 2026 00:46:42 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Lukas Schmid <lukas.schmid@netcube.li>,
+	Michal Piekos <michal.piekos@mmpsystems.pl>,
+	Alex Studer <alex@studer.dev>,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>
+Subject: [PATCH v3 0/2] ARM: allwinner: t113s: Add CPU frequency scaling
+Date: Sat, 26 Dec 2026 09:46:37 +0100
+Message-ID: <20261226084639.784618-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- Gregor Herburger <gregor.herburger@linutronix.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>,
- Florian Fainelli <florian.fainelli@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>, devicetree@vger.kernel.org,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>,
- Peter Robinson <pbrobinson@gmail.com>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
- <ay5oircIf0RCLGqV@monoceros>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <ay5oircIf0RCLGqV@monoceros>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:ahShV+CR5Kvt8y12QT6Hx9+SNZF1QWxGP1UI9JQMcBL7cvDS204
- 6Aqaj8tyGiE/ZWOxv0UkX1oNjb5AZ7IGOhN7JamTqPRTCVfz2Cf1GaJQRBwBOOjjCXrTwAd
- dVO0DK4Cf6fpk9QkUSGaOZ11xUVrLjMMCUB3nRNaU7FuYqlm5bjsNEC0KXYf5sHeXFiytXE
- YpO6GuZ9fhzf2uQAkWdYw==
-UI-OutboundReport: notjunk:1;M01:P0:Ckj1NSodAL8=;272dmQEWBDMFgocHHLe0Zlq2uZ1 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 X/KQctZYndNh3vgjIAGZE1EpSAnlfm6hWMrQg==
+Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_004453_153597_FDE8BA20 
-X-CRM114-Status: GOOD (  17.94  )
+X-CRM114-CacheID: sfid-20261226_004646_531825_D039CD2F 
+X-CRM114-Status: GOOD (  14.41  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -119,82 +112,60 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.6 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-11.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=ham autolearn_force=no version=4.0.1
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Uwe,
+The T113-S3 dtsi has CPU cooling maps but no OPP table, so cpufreq
+does not run. This series adds the OPP table.
 
-[add Artem & Peter]
+The first patch prepares the clock driver. It has no notifiers for the
+Cortex-A7 cpux clock: cpufreq would change PLL_CPUX while the CPUs run
+from it. The patch moves cpux to PLL_PERI(1X) during the change and
+locks the PLL again, as the T113 user manual asks. The OPP table must
+not be applied without it.
 
-Am 25.12.26 um 14:06 schrieb Uwe Kleine-K=C3=B6nig:
-> Hello,
->
-> On Mon, Aug 10, 2026 at 01:46:34PM +0200, Gregor Herburger wrote:
->> The bcm2712 found on the Raspberry Pi 5 is available in the d Stepping
->> and in a c Stepping. There are two separate dts files. The
->> bcm2712-rpi-5-b.dts for the c Stepping and the bcm2712-d-rpi-5-b.dts fo=
-r
->> the d Stepping. The d stepping does not set its own compatible/model
->> string but uses "raspberrypi,5-model-b" through its include.
->>
->> These two steppings are not compatible. Booting with the wrong dtb file
->> causes a crash at boot.
->>
->> Add a compatibles string "raspberrypi,5-model-b-d0" together with a
->> "bcm2712-d0" string to allow us to distinguish between those two
->> steppings.
->>
->> Fixes: 44839e2ac8ec ("arm64: dts: broadcom: Add DT for D-step version o=
-f BCM2712")
->> Signed-off-by: Gregor Herburger <gregor.herburger@linutronix.de>
-> This patch became v7.4-rc1~162^2~19^2~7 =3D ef76568f5191 ("arm64: dts:
-> broadcom: bcm2712-d-rpi-5-b: add compatible"). It was also backported to
-> 7.3.x (as v7.3.6~2456 =3D e5038c8f5007 ("arm64: dts: broadcom:
-> bcm2712-d-rpi-5-b: add compatible"))
->
-> With the new compatible string my rpi5 fails to boot, the bootrom emits:
->
-> 	...
-> 	115.27 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm27=
-12
-> 	115.28 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
-> 	115.88 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm,=
-bcm2712
->
-> and then restarts, yielding a bootloop :-\
->
-> Patching the dtb to use brcm,bcm2712 again makes the machine boot again.
->
-> #regzbot introduced: ef76568f5191
->
-> (Not sure if I'm supposed to also tell regzbot about e5038c8f5007??)
-thanks for reporting to regressions.
+Changes in v3:
+- clk: the D1 and D1s already change PLL_CPUX today. Fix the commit
+  message and add the Fixes tag [Sashiko]
+- dts: the T113-S3 boards in mainline all use 0.88 V, fix the commit
+  message
+- No code changes.
 
-Could you please check if os_check=3D0 as mention here [1] avoid the issue=
-?
+The Sashiko review of v2 had two more remarks on the first patch. I
+left both as they are, because all the sunxi-ng drivers with these
+notifiers work the same way:
+- the return value of the notifier registration is not checked.
+- the clocks are available before the notifiers are registered.
 
-Do you use U-Boot?
+Changes in v2:
+- New patch "clk: sunxi-ng: d1: reparent CPUX during PLL changes".
+  The Sashiko review of v1 found the missing notifiers.
+- "ARM: dts: allwinner: t113s: Add CPU OPP table" is unchanged.
 
-I don't have access to a RPi 5 D0 board, could you please test if adding=
-=20
-the "brcm,bcm2712" (with os_check=3D1) as fallback also avoid the issue?
+Both patches were tested together on a T113-S3 board at a fixed
+0.9 V: 1 hour with the maximum frequency changed at random every
+5 to 55 ms between the five OPPs (30020 changes), with md5sum and
+gzip checksum loops on both cores. No errors. Not tested on a D1.
 
-I want to understand, why Gregor needs "arm64: dts: broadcom:=20
-bcm2712-d-rpi-5-b: add compatible" to fix a crash during boot.
+Link to v2: https://lore.kernel.org/all/20261219171015.1332043-1-angelo.compagnucci@gmail.com/
+Link to v1: https://lore.kernel.org/all/20261218194924.2943690-1-angelo.compagnucci@gmail.com/
 
-Best regards
+Angelo Compagnucci (2):
+  clk: sunxi-ng: d1: reparent CPUX during PLL changes
+  ARM: dts: allwinner: t113s: Add CPU OPP table
 
-[1]=20
-https://lore.kernel.org/linux-arm-kernel/20261214102017.132957-1-artemmart=
-us2012@gmail.com/=20
+ arch/arm/boot/dts/allwinner/sun8i-t113s.dtsi | 37 ++++++++++++++++++++
+ drivers/clk/sunxi-ng/ccu-sun20i-d1.c         | 23 +++++++++++-
+ 2 files changed, 59 insertions(+), 1 deletion(-)
 
->
-> Best regards
-> Uwe
+
+base-commit: c9700803be8261f3f0bb59c6032936a4c54ac95e
+-- 
+2.53.0
 
 
