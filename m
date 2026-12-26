@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28D16606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43187606A327
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:03:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=E0lxSP8s;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=LBE65J42
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xX5OqtBX;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YPsbTvvF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
@@ -14,38 +14,38 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Qp4XbLun1TKm9KhH0a3KdnYTKsZiofBjfnHZiaku3tE=; b=E0lxSP8sYHjLFsmv3gPGleKW9E
-	VjQx/pXZqv8SNWY4Tp9RU2SGKIj1HyG+biy2A46/9qQz6kgvsP2eQlrTBjznl6SK/A67B4WJ6zQIm
-	8se9vRuyRZl+sIAgD4JJoQqZhb5A3d/IxUZmslJuGjoDcv8jysa7bKpXZYKZhfjdzFgWCx7f7PbY9
-	a42SMpz2zZjYiZ1vRFUCgDZ/brTnWQ9gkIjkePPBwH8CBIbTKzGS+NXf9KY0Hmy5glGMqV0tH7B2V
-	lxHbbGzkUoLnX4MunzycxxVMsC16Bh6Je6mKVC4O6nJc5HwE251VI6ty3cxVOSY3rH78bbeLLooB5
-	jJYLG0Sg==;
+	bh=djvHdOhSLl0tfqbpVTCsIATVRw3qadJQ11p7KWx3BSg=; b=xX5OqtBXS2VH9Yd1Fkr2+nCTAa
+	tBI1KkH8gH8QLypDyvad2jW8OcS0BcFSBv18SO2qQFo99aK2Mv7IdKWhX0rLryXjRS2wtnddT5nGp
+	wfWTzo9Yu5zRzuDpajXkk8XxAyfFr3/+gr5ovCvFUM96ly0G3J/99+bz29PmVr7r/KjcL6Bd1jDWR
+	ZIr1z0aSJtgCeDk8Mm1GJInnsKFMfPBeP2LEP9MOKLyY7hI+zQJyMpEBOtdkRxFQHN0qGOHukdsrK
+	HjsTanplLjlhjUkEH159sEm1lyQQZCnUnucBWEP5hFDwEo65//7JzhVbtKPWxqBNODSR98p8JpANW
+	9hLZ95fw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMk1-0000000H77p-144s;
-	Sat, 26 Dec 2026 08:03:01 +0000
-Received: from canpmsgout12.his.huawei.com ([113.46.200.227])
+	id 1xhMk2-0000000H79I-1slT;
+	Sat, 26 Dec 2026 08:03:02 +0000
+Received: from canpmsgout11.his.huawei.com ([113.46.200.226])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMjf-0000000H70G-37WX
+	id 1xhMjg-0000000H70I-37Tf
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:02:51 +0000
+	Sat, 26 Dec 2026 08:02:53 +0000
 dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
 	c=relaxed/relaxed; q=dns/txt;
 	h=From;
-	bh=Qp4XbLun1TKm9KhH0a3KdnYTKsZiofBjfnHZiaku3tE=;
-	b=LBE65J42nLJ1U+dxeQWcI9kCmwzkF2tD8m60pdCDTSAoBbDIVWpXODF1G6dJwyYEDeH/qAcY0
-	hcXk53gF+Yw0eg+eyJPjqXy2Otp9dmcRu0Anv5449CNCUMetOOUHJH/cHbvZJ2QXiIEZQxx19fq
-	fUF4LZ8MbBf5PsyJW+p/4BQ=
-Received: from mail.maildlp.com (unknown [172.19.163.200])
-	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQr5RXgznTV6;
+	bh=djvHdOhSLl0tfqbpVTCsIATVRw3qadJQ11p7KWx3BSg=;
+	b=YPsbTvvFMpt0li908lapXUUnFIxHU4oCriT5qfX9Nje9b/qrvq2OxYawYq80U7nhTp8kEhxpt
+	M+XczRE6kAM1mvMyPwqybZf7juYupwpS03J216YB2J5uStosV/3GVgas7GBTi4Via8TltzuJ2CQ
+	D1Jz4TC+a2AyjSGfnWXYEsw=
+Received: from mail.maildlp.com (unknown [172.19.163.127])
+	by canpmsgout11.his.huawei.com (SkyGuard) with ESMTPS id 4jxFQr2P6SzKm5D;
 	Sat, 26 Dec 2026 16:00:52 +0800 (CST)
 Received: from kwepemr100010.china.huawei.com (unknown [7.202.195.125])
-	by mail.maildlp.com (Postfix) with ESMTPS id B7E2B40563;
-	Sat, 26 Dec 2026 16:02:26 +0800 (CST)
+	by mail.maildlp.com (Postfix) with ESMTPS id 390B940561;
+	Sat, 26 Dec 2026 16:02:32 +0800 (CST)
 Received: from huawei.com (10.50.163.32) by kwepemr100010.china.huawei.com
  (7.202.195.125) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sat, 26 Dec
- 2026 16:02:25 +0800
+ 2026 16:02:31 +0800
 From: Tian Zheng <zhengtian10@huawei.com>
 To: <pbonzini@redhat.com>, <corbet@lwn.net>, <catalin.marinas@arm.com>,
 	<will@kernel.org>, <maz@kernel.org>, <oupton@kernel.org>,
@@ -60,9 +60,9 @@ CC: <seanjc@google.com>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
 	<caijian18@h-partners.com>, <chenxuebin4@huawei.com>,
 	<tangchengchang@huawei.com>, <liuyonglong@huawei.com>,
 	<yezhenyu2@huawei.com>, <yubihong@huawei.com>, <leo.bras@arm.com>
-Subject: [PATCH v6 01/13] KVM: arm64: Add KVM_PGTABLE_PROT_DIRTY
-Date: Sat, 26 Dec 2026 16:02:11 +0800
-Message-ID: <20261226080223.1666764-2-zhengtian10@huawei.com>
+Subject: [PATCH v6 07/13] KVM: arm64: Flush the HDBSS buffer on VM exit
+Date: Sat, 26 Dec 2026 16:02:17 +0800
+Message-ID: <20261226080223.1666764-8-zhengtian10@huawei.com>
 X-Mailer: git-send-email 2.33.0
 In-Reply-To: <20261226080223.1666764-1-zhengtian10@huawei.com>
 References: <20261226080223.1666764-1-zhengtian10@huawei.com>
@@ -73,8 +73,8 @@ Content-Type: text/plain
 X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
  kwepemr100010.china.huawei.com (7.202.195.125)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_000240_599255_9574C836 
-X-CRM114-Status: GOOD (  11.76  )
+X-CRM114-CacheID: sfid-20261226_000241_232592_58087086 
+X-CRM114-Status: GOOD (  15.42  )
 X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,95 +94,140 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Leonardo Bras <leo.bras@arm.com>
+From: Eillon <yezhenyu2@huawei.com>
 
-Introduce the concept of a dirty stage-2 mapping ahead of the
-encoding change. KVM_PGTABLE_PROT_DIRTY aliases to S2AP[1] alongside
-KVM_PGTABLE_PROT_W, so the generated descriptors are unchanged.
+HDBSS entries accumulate in the per-vCPU buffer while the guest runs
+and must be drained into the dirty bitmap or dirty ring before
+userspace can observe them.
 
-With the alias in place, either prot bit maps to S2AP[1], and a
-descriptor with S2AP[1] set decodes to PROT_W | PROT_DIRTY, the
-legacy meaning of the bit, where writable implies dirty.
+Flush at a single point. kvm_arch_vcpu_ioctl_run() flushes the buffer
+on every VM exit, before the exit reason is handled. Flushing in the
+run loop keeps the dirty-ring feedback timely, as a flush that passes
+the ring's soft limit makes the vCPU exit to userspace for the
+harvest before re-entering the guest.
 
-The descriptor encoding is split in the next commit, on systems
-whose hardware supports it.
+kvm_arch_sync_dirty_log() needs no extra synchronization, as kicking
+the vCPUs out of guest mode forces the exit-path flush.
 
-Link: https://lore.kernel.org/all/20260901171558.2674031-3-leo.bras@arm.com/
-Suggested-by: Oliver Upton <oupton@kernel.org>
-Signed-off-by: Leonardo Bras <leo.bras@arm.com>
-[zhengtian: introduce the dirty state ahead of the encoding switch]
+Signed-off-by: Eillon <yezhenyu2@huawei.com>
 Signed-off-by: Tian Zheng <zhengtian10@huawei.com>
 ---
- arch/arm64/include/asm/kvm_pgtable.h | 9 ++++++---
- arch/arm64/kvm/hyp/pgtable.c         | 6 +++---
- 2 files changed, 9 insertions(+), 6 deletions(-)
+ arch/arm64/include/asm/kvm_dirty_bit.h |  5 +++
+ arch/arm64/kvm/arm.c                   | 14 ++++++++
+ arch/arm64/kvm/dirty_bit.c             | 49 ++++++++++++++++++++++++++
+ 3 files changed, 68 insertions(+)
 
-diff --git a/arch/arm64/include/asm/kvm_pgtable.h b/arch/arm64/include/asm/kvm_pgtable.h
-index b674095042d7..808cdec41d8a 100644
---- a/arch/arm64/include/asm/kvm_pgtable.h
-+++ b/arch/arm64/include/asm/kvm_pgtable.h
-@@ -270,6 +270,7 @@ enum kvm_pgtable_stage2_flags {
-  * @KVM_PGTABLE_PROT_X:		Privileged and unprivileged execute permission.
-  * @KVM_PGTABLE_PROT_W:		Write permission.
-  * @KVM_PGTABLE_PROT_R:		Read permission.
-+ * @KVM_PGTABLE_PROT_DIRTY:	Dirty attribute.
-  * @KVM_PGTABLE_PROT_DEVICE:	Device attributes.
-  * @KVM_PGTABLE_PROT_NORMAL_NC:	Normal noncacheable attributes.
-  * @KVM_PGTABLE_PROT_SW0:	Software bit 0.
-@@ -284,9 +285,10 @@ enum kvm_pgtable_prot {
- 						  KVM_PGTABLE_PROT_UX,
- 	KVM_PGTABLE_PROT_W			= BIT(2),
- 	KVM_PGTABLE_PROT_R			= BIT(3),
-+	KVM_PGTABLE_PROT_DIRTY			= BIT(4),
+diff --git a/arch/arm64/include/asm/kvm_dirty_bit.h b/arch/arm64/include/asm/kvm_dirty_bit.h
+index 351f573d4a45..5d89cfe99986 100644
+--- a/arch/arm64/include/asm/kvm_dirty_bit.h
++++ b/arch/arm64/include/asm/kvm_dirty_bit.h
+@@ -15,11 +15,16 @@
 
--	KVM_PGTABLE_PROT_DEVICE			= BIT(4),
--	KVM_PGTABLE_PROT_NORMAL_NC		= BIT(5),
-+	KVM_PGTABLE_PROT_DEVICE			= BIT(5),
-+	KVM_PGTABLE_PROT_NORMAL_NC		= BIT(6),
+ #define KVM_ARM_HDBSS_DEFAULT_SIZE  PAGE_SIZE
 
- 	KVM_PGTABLE_PROT_SW0			= BIT(55),
- 	KVM_PGTABLE_PROT_SW1			= BIT(56),
-@@ -294,7 +296,8 @@ enum kvm_pgtable_prot {
- 	KVM_PGTABLE_PROT_SW3			= BIT(58),
- };
++#define HDBSS_ENTRY_VALID	BIT(0)
++#define HDBSS_ENTRY_IPA	GENMASK_ULL(55, 12)
++
+ static inline bool kvm_hdbss_enabled(struct kvm *kvm)
+ {
+ 	return READ_ONCE(kvm->arch.mmu.vtcr) & VTCR_EL2_HDBSS;
+ }
 
--#define KVM_PGTABLE_PROT_RW	(KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W)
-+#define KVM_PGTABLE_PROT_RW	(KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W | \
-+				 KVM_PGTABLE_PROT_DIRTY)
- #define KVM_PGTABLE_PROT_RWX	(KVM_PGTABLE_PROT_RW | KVM_PGTABLE_PROT_X)
++void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu);
++
+ int kvm_arm_vcpu_alloc_hdbss(struct kvm_vcpu *vcpu);
+ void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu);
+ void __load_hdbss(struct kvm_vcpu *vcpu);
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 89818d327342..4c3579117127 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -1580,6 +1580,8 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
 
- #define PKVM_HOST_MEM_PROT	KVM_PGTABLE_PROT_RWX
-diff --git a/arch/arm64/kvm/hyp/pgtable.c b/arch/arm64/kvm/hyp/pgtable.c
-index 45bb3247312c..48a275eea53c 100644
---- a/arch/arm64/kvm/hyp/pgtable.c
-+++ b/arch/arm64/kvm/hyp/pgtable.c
-@@ -754,7 +754,7 @@ static int stage2_set_prot_attr(struct kvm_pgtable *pgt, enum kvm_pgtable_prot p
- 	if (prot & KVM_PGTABLE_PROT_R)
- 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+ 		trace_kvm_exit(ret, kvm_vcpu_trap_get_class(vcpu), *vcpu_pc(vcpu));
 
--	if (prot & KVM_PGTABLE_PROT_W)
-+	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
- 		attr |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
++		kvm_flush_hdbss_buffer(vcpu);
++
+ 		/* Exit types that need handling before we can be preempted */
+ 		handle_exit_early(vcpu, ret);
 
- 	if (!kvm_lpa2_is_enabled())
-@@ -777,7 +777,7 @@ enum kvm_pgtable_prot kvm_pgtable_stage2_pte_prot(kvm_pte_t pte)
- 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R)
- 		prot |= KVM_PGTABLE_PROT_R;
- 	if (pte & KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W)
--		prot |= KVM_PGTABLE_PROT_W;
-+		prot |= KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY;
+@@ -2217,7 +2219,19 @@ long kvm_arch_vcpu_unlocked_ioctl(struct file *filp, unsigned int ioctl,
 
- 	switch (FIELD_GET(KVM_PTE_LEAF_ATTR_HI_S2_XN, pte)) {
- 	case 0b00:
-@@ -1402,7 +1402,7 @@ int kvm_pgtable_stage2_relax_perms(struct kvm_pgtable *pgt, u64 addr,
- 	if (prot & KVM_PGTABLE_PROT_R)
- 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_R;
+ void kvm_arch_sync_dirty_log(struct kvm *kvm, struct kvm_memory_slot *memslot)
+ {
++	unsigned long i;
++	struct kvm_vcpu *vcpu;
++
++	if (!kvm_hdbss_enabled(kvm))
++		return;
 
--	if (prot & KVM_PGTABLE_PROT_W)
-+	if (prot & (KVM_PGTABLE_PROT_W | KVM_PGTABLE_PROT_DIRTY))
- 		set |= KVM_PTE_LEAF_ATTR_LO_S2_S2AP_W;
++	/*
++	 * The buffer is drained on every VM exit, so kicking running
++	 * vCPUs is enough to flush them; the dirty-log GET/CLEAR
++	 * protocol tolerates bits set concurrently with the snapshot.
++	 */
++	kvm_for_each_vcpu(i, vcpu, kvm)
++		kvm_vcpu_kick(vcpu);
+ }
 
- 	if (prot & KVM_PGTABLE_PROT_X) {
+ static int kvm_vm_ioctl_set_device_addr(struct kvm *kvm,
+diff --git a/arch/arm64/kvm/dirty_bit.c b/arch/arm64/kvm/dirty_bit.c
+index 39029ae89e7c..75dc9dfe6718 100644
+--- a/arch/arm64/kvm/dirty_bit.c
++++ b/arch/arm64/kvm/dirty_bit.c
+@@ -62,3 +62,52 @@ void kvm_arm_vcpu_free_hdbss(struct kvm_vcpu *vcpu)
+ 	__free_pages(pg, order);
+ }
+
++void kvm_flush_hdbss_buffer(struct kvm_vcpu *vcpu)
++{
++	int idx, curr_idx;
++	u64 prod;
++	u64 *hdbss_buf;
++	struct page *pg;
++	struct kvm *kvm = vcpu->kvm;
++	int srcu_idx;
++
++	/*
++	 * Gate on the hardware state, not the shared VTCR. A concurrent
++	 * mode-disable can clear the VTCR field while the hardware is
++	 * still recording, and a flush gated on the mode would skip
++	 * those entries.
++	 */
++	if (!system_supports_hdbss())
++		return;
++
++	pg = READ_ONCE(vcpu->arch.hdbss.hdbss_pg);
++	if (!pg)
++		return;
++
++	prod = read_sysreg_s(SYS_HDBSSPROD_EL2);
++	curr_idx = HDBSSPROD_IDX(prod);
++
++	if (curr_idx == 0)
++		return;
++
++	hdbss_buf = page_address(pg);
++
++	/* kvm_vcpu_mark_page_dirty() resolves the memslot under SRCU. */
++	srcu_idx = srcu_read_lock(&kvm->srcu);
++	for (idx = 0; idx < curr_idx; idx++) {
++		u64 gpa;
++
++		gpa = hdbss_buf[idx];
++		if (!(gpa & HDBSS_ENTRY_VALID))
++			continue;
++
++		gpa &= HDBSS_ENTRY_IPA;
++		kvm_vcpu_mark_page_dirty(vcpu, gpa >> PAGE_SHIFT);
++	}
++	srcu_read_unlock(&kvm->srcu, srcu_idx);
++
++	prod &= ~HDBSSPROD_EL2_INDEX_MASK;
++	write_sysreg_s(prod, SYS_HDBSSPROD_EL2);
++	vcpu->arch.hdbss.hdbssprod_el2 = prod;
++	isb();
++}
 --
 2.33.0
 
