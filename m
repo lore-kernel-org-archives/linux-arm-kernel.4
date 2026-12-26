@@ -2,91 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09909606A323
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:19:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9543606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:19:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XaS+soSF;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T3itsZZH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iCFWkUHQ;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=i/5aW56N
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=l8Zs3tCtFwE3nJhiQhELXzc83EPx8Y7HjMQCv7eQBvE=; b=XaS+soSF4OGrsX1NLbP1vxLw5P
-	v0+i5bEj2wfwOJ8nd+h+ZRNrsMtsqqYJay6TGsib8A1c5cXCE9X1R90IBcnoBO0NY93NAfU9PZEAe
-	K0NMWXb7hTuUw8eUTowl6y2MWMWr2ilZEb7kGcGXL3xVZn1ZQPw3lIXGW3sOPRV+7xZVZiJwJ+ziM
-	ccpzv3dSfTgRniY0wABXuqPUKBBJz2WyyoGQn3Hg0C0w5q0ctBPYAgsmwoFQnX96MyRQri3qUmq9W
-	0AvBBfSM1aK3n4yQJCGsIkUCK4PA9SYhb5ZprWb3gL70g51ki2cHOpcOHesXUMXG/2vGWwPL1F+1d
-	Hf13813g==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=0VuOQSL263VSzD+FwqMNEef4NudviaY9w4Pg9QKX6j8=; b=iCFWkUHQjpmXF0
+	m0wOWjZLBEt8ubcYh2PhdsO/9qGsDKtyAajotr3jWyWcXUCXg60WP5/uiLEFzdGhY5Erq5e8Nd1Eb
+	5ITNwtD7RhZeC9dO52yMZ+shK9zr/eKm1ZLW9GRJqDemlXRlNrjwHM75lYWPhsV3OxwnT5/LimAwc
+	5to9kXFxOzy1GD332bb0gA3J61+mByWlcqSnBfmmmVyzNBvCrO+F0WkWzujtPck6ysJnXbwKIzh+F
+	EAYzMURelDErKYCTbPR2Css/SVALzk0SMVdUJHzan/UOvDVtX45rfDMQU68Pq2mZpHLy4YWnhPn6D
+	lAMXer7TCfjbd12TQEmQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMzl-0000000H9Ch-1GfP;
-	Sat, 26 Dec 2026 08:19:17 +0000
-Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
+	id 1xhN0D-0000000H9Yv-2Zd1;
+	Sat, 26 Dec 2026 08:19:45 +0000
+Received: from mail-ed1-x52d.google.com ([2a00:1450:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMzg-0000000H99S-3rcO
+	id 1xhMzk-0000000H9BW-29B7
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:19:15 +0000
-Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6b4bd3d98bfso4230910a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:19:11 -0800 (PST)
+	Sat, 26 Dec 2026 08:19:17 +0000
+Received: by mail-ed1-x52d.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so4550628a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:19:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273150; x=1798877950; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=l8Zs3tCtFwE3nJhiQhELXzc83EPx8Y7HjMQCv7eQBvE=;
-        b=T3itsZZHBJ89PsZ39REpo16dB4VN3KwFh+j/AHqh0ty6Yf/BLc8iQYSA8QKEu/9Mz1
-         nthJWCTwOIe/F2Nk3fWG5n8zPfu0KMlc1FlW7s6eh5wgKEswikFObxNRRdATxvLJEYR9
-         XP7ktPspPAmomDWUMBJ7cLMQYpgIPe3AOBtZjnAuvpibkv84PZ1Ci5mOTuLolaW52Bt/
-         c1acyKuTD2O/aMw4brJkSgeppVdLXnRjLAJrVXQZGXDymc/f1+kJu3U4T2pMnvrWamuq
-         oBGOy7AQ0piEqRIr4Bo/FMNb6oacYNefh/PSkdtyzhJzWXLea2xnDNHA1swz2IFyz/H1
-         RAlg==
+        d=linaro.org; s=google; t=1798273155; x=1798877955; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0VuOQSL263VSzD+FwqMNEef4NudviaY9w4Pg9QKX6j8=;
+        b=i/5aW56NrKYgR72BroGE9x0K5VTuoaI8r3YUyCf+lsf3l4LPQ/diDtDwW1FsG7/dqF
+         31dLWL9K8g0pGEGzuJLjP133lZ8c46+p6ya2KfFW9TsQVxy9IB584S2Lt6l+esIDULa1
+         +usdpe+d7hdaBlie8iBL4jwGfEl/mEUOZCPXFbkulNwchyfuu1j+XAepHB5hUrMAa2pF
+         RJddzQz+orYl3R2Mvd+awvBgEDvv4H68z9mBJsLXXqVbE1TwGN6lfbh+8yxPmnf4s3cB
+         5vuLymK+44JscXd5+W72mwJZfkcnEBPeHD80Y2hhYx5MoY8PtSG6R1pPBOF339s20IDI
+         xNHQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273150; x=1798877950;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=l8Zs3tCtFwE3nJhiQhELXzc83EPx8Y7HjMQCv7eQBvE=;
-        b=C949IIosZCnv7BqV1Rf5AjhxQAlsHbFMiRBiNwOGo84fsLyakujIt+6PboFvjitY0J
-         ZHkyL765hlbMbSxfpSVGnh7Ewz/eHbQGld0Fkg0UslFeDJ0tzwY0gLa+O/ajqluKO8cG
-         hYJ4aneDuCn6trFBeJXsnL2vKbqmkdnEdJn5law3ateFdTlqgJCzWQP0uNiiiPN3pbpR
-         FIjEe0BY+PCEo42AkVk57Xv+luAnPoM0D96KOzoowdZwlpsubXlUUHqzgX0UDqCajlCu
-         M6ddcV8DOoY+wXwp5PoA2lmDPqAG0AuXPI8/KTnLR8TAuoryp9GR2AzBh4g8uVKSD47/
-         xo1A==
-X-Forwarded-Encrypted: i=1; AL+hErE81JpeZXkig0qKa+hjdMbIr8RnnezSGUFPNups+knbEMswNvU/Gi8b9ZEnSjcSofSdPWvr2NxKO7aWs1nnd2KN@lists.infradead.org
-X-Gm-Message-State: AB4q+uG9VBL2Onby4s0mawAGrXc0i4EEgKPhFy7p1iZA4bFQ4XRvNtr6
-	EIe/QDZH3ZQNKrX9vhrnKjXHm3JYEsuUSYjaTAf8bVKVcgVRj1/xn5jjVAWGgzfzEF0=
-X-Gm-Gg: AZFdTZfQrdS5t6myq5RC7bcs5G5KkZIzvDW0vd5/l37pxE3KRslTHoYmznYqYYc/qG3
-	F+S8sbvy/pANlRLW9iEBe7jg3/LcCIVXGHeky8VGrxwg0qhod46Ld0L6Hth5msxEZ7fp0cA5DAD
-	m+d1QYrF8FLVPsHJhwvI817bJfEk+W+FGRVfR31SAc19DnBNdKzeW9u3+eInnVIqh+fzkh6nD95
-	3EgAr5IQuXhcpVDmJi5LbW3zBgrdVmUOzzJEO1oTFbHx1m9iykuiDIxST0HMUZxZp08pt0fLJPT
-	pstlb9ZF0vj4xe8v+mjubOdNWNIvYANl7Y/cEgP4HbfDJOlh2y7dEOgxYdla0DfwWN2GuhePDEe
-	3Wthf8MPWRok61acRhf/NVIyXbS/T9EmzkoV9DCYvtDxYBZ+x0pMdPhc+boM1njH0nbgbWPsAkD
-	fkJW9biwisT363MN7sgZIcWDOi9un15QBsg3J6qqXE+lL5Ub6gpjh8QnXKonHIc1XNTy2y4lhIH
-	4VML4fIv/z4p4Q0zyclt8lEvQoHRD7zW2hhqFzYEb/LiJckGFIUSLUQs0WckH8fkQEFcTII7pJa
-	3KNFpywHXX1pnbcap9G90WfXNY231Me9Z0lKCY9pfOe6jBKAepVOXU+B2MICG+2WdiZVyx4pGJU
-	ipfluTVSdfsraiEnhcV09QqzAHjko0tAZFpW1Xk7B
-X-Received: by 2002:a05:6402:1d49:b0:6d2:5ae6:fad2 with SMTP id 4fb4d7f45d1cf-6d300745bd1mr6848786a12.35.1798273149240;
-        Sat, 26 Dec 2026 00:19:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798273155; x=1798877955;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0VuOQSL263VSzD+FwqMNEef4NudviaY9w4Pg9QKX6j8=;
+        b=DmCrgJiWZHdraflkOwTme/D/OsAKVdeKzqQZiE2DBisEhU0bq+OUEdnsqbUEhc03lh
+         cJjYCySBI6Jk/XfWy3fv2AXk50pLMIvEqbFhiCbilvWH6AJpR99z6fcklaLt45IPQPZT
+         4hqVNLMYhM7trOWHWG1tZkDeJk25hmLUnwWSnszCk5RdLRNOduG1FfDxGpOuV8ohucnT
+         2c4Xpgc/NThrs2p1ItAANypqJjZnMAD92nfwJ6U19oPdcd9uhwFAz5msEv3vopR3NB0y
+         uOELKAQT7MhBqFFz33AZvAL3G0hCwB63a+vw1zoUwwSiJ/tdVUPZd5B1uRh6u8mL4+/N
+         UNMA==
+X-Forwarded-Encrypted: i=1; AL+hErFLRvRC2+E1ckMoiq8Hl6cymlnZfemasEvYeLjGy4gIuOPBNo5FbJcuhqw2meLjADH+RVifmbywxrP1OOG2ut8Y@lists.infradead.org
+X-Gm-Message-State: AB4q+uFbIWQIta+EV6cpChBIU/MbzKzja6BzHu5Ct5jIH4GTMKa6ghjV
+	EEJQ5tbDP7/6gL5ZlbHpAjpfMf4VbynXfejyoEblYqCwNNZhQVYMRVgGTCffAdy6DfM=
+X-Gm-Gg: AZFdTZd2R+1aK9eA/4IfFpQ+rnWrtdmNEGSJVXONT3Xda657pe4BbSZF8VM2Pl45MqG
+	tRjKv4f6LmCJbdCw+ntumrcG5rs96ZruVZ0vBPvrzaxEgOrbjHb5hAGDMZ+opsgXE7gG8/5n1hs
+	VRwN2S02jl3+R1vC0NYBfMR0LZo+T6AuSqEjGTnPnKquZY/2sjV6fcqtAc9VcmQZts5mLGrOCoW
+	K3y+nUTMuwXnYC0B9EtRSc2SUv54ItFGVfUl3ePUADd4TCKwZt0PSfn7UDcRNFw5YqfQDVummP8
+	dGNPuDsMfd1jwnL5vc95ScCztcwhFa8psjKRpLL2PGmiJvsDCfQIkRZqDiGA+ByK44lni4hJBga
+	onukVz3xF33nphVXiPHFVQHq7SbL1z55AWe7Qq/j69Xxrjzi8c5yqMKxOvcUU0vzaAAnZ+RxpV9
+	OFRg9DQK8MBPhpotkkCBGicFeIeajnEWIN5ZMKY3TuuUpVMleYTlpMbGSdbkecD3grEbWxo70jx
+	zLlLAhUyeRHRYhZpxrKj8v2M+vzbgYc0ys0JK3nZZFoLl0c+6+PUfqsCTI8vxm6z4QdlKv4aKLk
+	ln75G4aa3taPilBtMK8ogPanS1eAWCgRSpwKOW4+7eSZcQ5hU98v162J7oSd3SwKugbbifcaZ7P
+	SeQOnrl0GkTXtSP01PiZftr8vENTjzXRojE+kTQs=
+X-Received: by 2002:a05:6402:a552:20b0:6d3:78fb:1967 with SMTP id 4fb4d7f45d1cf-6d378fb1ed3mr5560664a12.2.1798273154965;
+        Sat, 26 Dec 2026 00:19:14 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.08
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:08 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:13 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH 00/15] scsi: ufs: add Tensor G5 (Laguna) UFS support
-Date: Sat, 26 Dec 2026 08:18:58 +0000
-Message-Id: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
+Date: Sat, 26 Dec 2026 08:19:01 +0000
+Subject: [PATCH 03/15] scsi: ufs: core: mask MCQ IAG interrupt with quirk
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAHN4L2sC/02OSwqDMBBArxJm3UB+GutViot8Jm2gapuolIp3b
- zCbbgbewLx5O2RMETP0ZIeEW8xxngrwCwH3MNMdafSFQTDR8jKofZovJrqGTJ0I0knJuJcCysE
- rYYifU3YbKid8r8W51CVYk5G6eRzj0hOthHWNDdxx4ZUzXetRetWE4lRad1xK4X2j4L+lJ7VES
- GpVrZgT0vMvvaqgGGrPWdD9xmE4jh/uU54s4QAAAA==
-X-Change-ID: 20261202-blazer-ufs-c2f3c3301d32
+Message-Id: <20261226-blazer-ufs-v1-3-b40144510d55@linaro.org>
+References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
+In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
  Bart Van Assche <bvanassche@acm.org>, Bean Huo <beanhuo@micron.com>, 
  Stanley Jhu <stanleyjhu@google.com>, 
@@ -101,24 +98,11 @@ To: Alim Akhtar <alim.akhtar@samsung.com>,
 Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
  google-soc@lists.linux.dev, linux-scsi@vger.kernel.org, 
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Sai Krishna Potthuri <sai.krishna.potthuri@amd.com>, 
- Ajay Neeli <ajay.neeli@amd.com>, Heiko Stuebner <heiko@sntech.de>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, Jan Kotas <jank@cadence.com>, 
- Li Wei <liwei213@huawei.com>, Peter Wang <peter.wang@mediatek.com>, 
- Chaotian Jing <chaotian.jing@mediatek.com>, 
- Bjorn Andersson <andersson@kernel.org>, 
- Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, Zhe Wang <zhe.wang1@unisoc.com>, 
- Avri Altman <avri.altman@sandisk.com>, linux-rockchip@lists.infradead.org, 
- Manivannan Sadhasivam <mani@kernel.org>, linux-arm-msm@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_001913_151888_46A612F4 
-X-CRM114-Status: GOOD (  10.11  )
+X-CRM114-CacheID: sfid-20261226_001916_788370_406C5811 
+X-CRM114-Status: GOOD (  13.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -138,100 +122,59 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add DT bindings, UFS core quirks and MCQ helpers, and a DesignWare UFS
-glue driver for the UFS 4.0 host controller on Google Tensor G5 (Laguna
-/ Pixel 10 family).
+ufshcd_mcq_make_queues_operational() masks only MCQ_CQ_EVENT_STATUS when
+UFSHCD_QUIRK_MCQ_BROKEN_INTR is set, leaving MCQ_IAG_EVENT_STATUS
+enabled on the legacy UFSHCI interrupt line.
 
-Overview:
-- Patches 1-2: extend ufs-common.yaml for per-queue interrupts and add
-  the google,lga-ufs binding.
-- Patch 3: fix UFSHCD_QUIRK_MCQ_BROKEN_INTR to also mask IAGES on the
-  main interrupt line.
-- Patches 4-9: export MCQ IAG helpers, widen hba->quirks to 64 bits, add
-  quirks for IID=1, AH8/DME serialization, and AH8/SQ-abort, and add an
-  mcq_set_irq_state() variant op for host-managed MCQ IRQ teardown.
-- Patch 10: export and parameterize ufshcd_dwc_connection_setup().
-- Patches 11-15: add the ufs-dwc-google glue driver, Auto-Hibern8,
-  runtime PM, 16 per-queue wired MCQ IAG interrupts, and AH8 controller
-  power gating (with M-PHY power gating left disabled).
+Commit 98eff361647e ("scsi: ufs: core: Handle MCQ IAG events") added
+MCQ_IAG_EVENT_STATUS to UFSHCD_ENABLE_MCQ_INTRS without updating the
+UFSHCD_QUIRK_MCQ_BROKEN_INTR mask. Because ufshcd_config_mcq() calls
+ufshcd_mcq_make_queues_operational() after vops->config_esi(), hosts
+that route completions to dedicated per-queue wired IAG interrupts have
+IAGES re-enabled on the main interrupt line, causing duplicate handling
+on both lines.
 
-The companion arm64 DTS patches (lga.dtsi and lga-pixel-common.dtsi) are
-split into a separate series because they depend on unsubmitted Tensor
-G5 platform patches (power domains, clocks, interrupt aggregators,
-pinctrl, and PMIC).
+Mask MCQ_IAG_EVENT_STATUS alongside MCQ_CQ_EVENT_STATUS when
+UFSHCD_QUIRK_MCQ_BROKEN_INTR is set, and update the quirk comment.
 
-Prerequisites:
-- "scsi: ufs: core: fix four concurrency, clock, and MCQ abort bugs"
-  https://patch.msgid.link/20261226-b4-ufs-core-fixes-v1-0-489c59519a1e@linaro.org
-  (change-id: 20261223-b4-ufs-core-fixes-94f40e7d10f7:v1). This series
-  is stacked on it to avoid merge conflicts in
-  ufshcd_dispatch_uic_cmd() and ufshcd_mcq_sqe_search() and because
-  Patch 6 (UFSHCD_QUIRK_SET_IID_TO_ONE) builds on and functionally
-  needs Patch 4 (lrbp->iid in REG_SQCTI) on the abort path.
-
-Testing:
-- Boot-tested on Pixel 10 (Frankel) and Pixel 10 Pro (Blazer) with the
-  companion DTS patches.
-- Verified with checkpatch.pl --strict, W=1 builds, C=2 sparse, and
-  dt_binding_check.
-
+Fixes: 98eff361647e ("scsi: ufs: core: Handle MCQ IAG events")
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-André Draszik (15):
-      scsi: ufs: dt-bindings: allow multiple interrupts
-      scsi: ufs: dt-bindings: add google,lga-ufs
-      scsi: ufs: core: mask MCQ IAG interrupt with quirk
-      scsi: ufs: core: export MCQ IAG register helpers
-      scsi: ufs: core: allow more host quirks
-      scsi: ufs: core: add UFSHCD_QUIRK_SET_IID_TO_ONE
-      scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_DME
-      scsi: ufs: core: add UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
-      scsi: ufs: core: add mcq_set_irq_state variant op
-      scsi: ufs: dwc: export CPort connection setup
-      scsi: ufs: dwc-google: add Tensor G5 glue driver
-      scsi: ufs: dwc-google: enable Auto-Hibern8
-      scsi: ufs: dwc-google: enable runtime PM
-      scsi: ufs: dwc-google: enable per-queue MCQ IRQs
-      scsi: ufs: dwc-google: enable AH8 controller power gating
+ drivers/ufs/core/ufs-mcq.c | 2 +-
+ include/ufs/ufshcd.h       | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
- .../devicetree/bindings/ufs/amd,versal2-ufs.yaml   |   3 +
- .../devicetree/bindings/ufs/cdns,ufshc.yaml        |   3 +
- .../devicetree/bindings/ufs/google,lga-ufs.yaml    | 181 ++++
- .../devicetree/bindings/ufs/hisilicon,ufs.yaml     |   3 +
- .../devicetree/bindings/ufs/mediatek,ufs.yaml      |   3 +
- .../devicetree/bindings/ufs/qcom,ufs-common.yaml   |   3 +
- .../devicetree/bindings/ufs/renesas,ufs.yaml       |   3 +
- .../bindings/ufs/rockchip,rk3576-ufshc.yaml        |   3 +
- .../bindings/ufs/samsung,exynos-ufs.yaml           |   3 +
- .../devicetree/bindings/ufs/snps,tc-dwc-g210.yaml  |   3 +
- .../devicetree/bindings/ufs/sprd,ums9620-ufs.yaml  |   3 +
- .../devicetree/bindings/ufs/ufs-common.yaml        |   6 +-
- MAINTAINERS                                        |   2 +
- drivers/ufs/core/ufs-mcq.c                         |  83 +-
- drivers/ufs/core/ufshcd-priv.h                     |  14 +-
- drivers/ufs/core/ufshcd.c                          |  94 ++-
- drivers/ufs/host/Kconfig                           |  12 +
- drivers/ufs/host/Makefile                          |   1 +
- drivers/ufs/host/ufs-dwc-google.c                  | 916 +++++++++++++++++++++
- drivers/ufs/host/ufs-exynos.h                      |   2 +-
- drivers/ufs/host/ufs-qcom.h                        |   2 +-
- drivers/ufs/host/ufshcd-dwc.c                      |  54 +-
- drivers/ufs/host/ufshcd-dwc.h                      |   1 +
- drivers/ufs/host/ufshci-dwc.h                      |   5 +
- include/ufs/ufshcd.h                               | 112 ++-
- include/ufs/ufshci.h                               |   6 +
- 26 files changed, 1434 insertions(+), 87 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261202-blazer-ufs-c2f3c3301d32
-prerequisite-change-id: 20261223-b4-ufs-core-fixes-94f40e7d10f7:v1
-prerequisite-patch-id: ef6fe4753d1b2fa3504d1ff5e25497b131c89987
-prerequisite-patch-id: cad50be1b524e5b6f5c3c198529da03e76d0522d
-prerequisite-patch-id: 40da0557ad83802621a48b9ecf683f6129df452a
-prerequisite-patch-id: 4e0db8b7d6acbc9c9d50cb3682d2b226f3c23657
+diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
+index 5d3b30a30b6d..0cabb07a1259 100644
+--- a/drivers/ufs/core/ufs-mcq.c
++++ b/drivers/ufs/core/ufs-mcq.c
+@@ -384,7 +384,7 @@ void ufshcd_mcq_make_queues_operational(struct ufs_hba *hba)
+ 	/* Enable required interrupts */
+ 	intrs = UFSHCD_ENABLE_MCQ_INTRS;
+ 	if (hba->quirks & UFSHCD_QUIRK_MCQ_BROKEN_INTR)
+-		intrs &= ~MCQ_CQ_EVENT_STATUS;
++		intrs &= ~(MCQ_CQ_EVENT_STATUS | MCQ_IAG_EVENT_STATUS);
+ 	ufshcd_enable_intr(hba, intrs);
+ 
+ 	for (i = 0; i < hba->nr_hw_queues; i++) {
+diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
+index fda437491eaa..c0f99c08e072 100644
+--- a/include/ufs/ufshcd.h
++++ b/include/ufs/ufshcd.h
+@@ -764,8 +764,9 @@ enum ufshcd_quirks {
+ 
+ 	/*
+ 	 * Some host raises interrupt (per queue) in addition to
+-	 * CQES (traditional) when ESI is disabled.
+-	 * Enable this quirk will disable CQES and use per queue interrupt.
++	 * CQES/IAGES (traditional) when ESI is disabled.
++	 * Enabling this quirk disables CQES and IAGES and uses per-queue
++	 * interrupts.
+ 	 */
+ 	UFSHCD_QUIRK_MCQ_BROKEN_INTR			= 1 << 20,
+ 
 
-Best regards,
---  
-André Draszik <andre.draszik@linaro.org>
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
 
