@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336FE606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4542D606A322
 	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bKqP53un;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=G0LisovI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iTV++s6K;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FdjR4ZJ5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NsJfKgkUlDqf7BLApOUuUX2/jT46ZlmPTLTy83XQVYE=; b=bKqP53unGoY+EA
-	VjPuMTH63QXTkbE/AHUeC35DpGxFMGoLKIheVcWwMmElZ3JzuG5YBdvzVj8how1HRwF8LG6hARow2
-	WWAeck1r71Z9FI4MeXB580vlRC7uhvpAXbO6yOm2IwmKxpy+vt8zKNPn4Xp5NKoNBzrOpJHmMcubL
-	UHutcn8IzHrpTO+PBu+fxkWNocMcXFP3VAmjHGfDfqCojVlWnwLdRxR0RjmWkxOhbCIqc+5QQEt1o
-	o+++fY6qZjR8HPRFHkhZv1YRivQt0QC0CbhKH1cUTqgThTEdG+oIjEdFTZMID7LOOk+z9pvH8rPv1
-	j0O7EYSN9+lPCMMmfb2g==;
+	List-Owner; bh=ZbReEeCiz1a7mESAS4S8NlFq4tKE/B/3sF8HQuXT1fA=; b=iTV++s6Ko5CdCt
+	E55ASs3adgPB3tIKspT9ACbaV6dQlSsclxsjn1NbMGMLi5JglNimEl+UreEq3IZJUEG7T6GG5AFN/
+	sNCum4385fEgYssBBJ4VRiy2y5Co0cas/IlMkeuWLGUdiYMuDcqLK5kUUO1lHBVtDThKWxNidAOPO
+	8KtDgT2rpJhI/N9uPLSs+cO73yxsZnX8hh2H53CySAVvjjkq4ZW8V2CI08VY7aY/kTmFelHatumyL
+	7VXdoH0tUpXak2qjnBQ0EY/O9I9dGauNukL0NpXVx8Qt09WjV4UcrJFju0s3hdD+6kW2cKVLzoBdi
+	J1jUI2RkEJaD14AiWIwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhN9h-0000000HCDE-10tI;
-	Sat, 26 Dec 2026 08:29:33 +0000
-Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
+	id 1xhN9i-0000000HCEZ-2Dft;
+	Sat, 26 Dec 2026 08:29:34 +0000
+Received: from mail-ed1-x52d.google.com ([2a00:1450:4864:20::52d])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhN9P-0000000HC5x-0ob7
+	id 1xhN9Q-0000000HC7b-3g6z
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:29:16 +0000
-Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6d02bc3dc44so4986591a12.0
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:29:14 -0800 (PST)
+	Sat, 26 Dec 2026 08:29:22 +0000
+Received: by mail-ed1-x52d.google.com with SMTP id 4fb4d7f45d1cf-6bcbb79c939so4977203a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:29:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273753; x=1798878553; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1798273755; x=1798878555; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NsJfKgkUlDqf7BLApOUuUX2/jT46ZlmPTLTy83XQVYE=;
-        b=G0LisovIOHjAE2t2jlAG6Y8KhgiOpvbwG7nuLlYLWQ/b2huxKqdpdATWO9rsRABV4U
-         5WPu9a5OgiFl90SbZ/rgQgWflceAo3bFWxUOsgXtrnRyKuRQwOxKjINpmNoD3TykOcWF
-         SntH5hkfU6Xirnx7rE86xWNSdu4lrFKQ1HtGo7ZhrOUL/DpBCQMcPbKVvgvTgytgavkJ
-         f5+x72OrZibAjHCVoQBrWQFWiuVJKzTf5ICNErHJw4YgAB7AfKJbCMJthskM6vdq+AIf
-         Y5XPWg2flCXrHjzxZoUhiLEdRXzvauY+k7F3kMP6aVO9KGfxvFsQxBOldtZpldN3f5ql
-         ZeLw==
+        bh=ZbReEeCiz1a7mESAS4S8NlFq4tKE/B/3sF8HQuXT1fA=;
+        b=FdjR4ZJ5tYWQxUBGfCQZb8QOLWXolwRHy0ewux0X5/9Kp7NLKxUopLJyOLRN2JIneq
+         H6+UlyUcVKmKY4KuaLf42Go28X87+Uq2xrlyj+pgrA4ub2cRwZo6TQIuS8OAN+XVTWDW
+         7hvuuCQDtUMjYHZtShpLjTy+z3OhXpjIWkM79U4zEXwUFD699PGmCP/i3ZqGlhVQf+q+
+         BCSLHmkfz5uefg0vBGp7snqhMpcX2k6Zq6jIo7W6Krr4sax/I9O72KwiSRLG/rfwk6Yw
+         slHKW5hETV55DyXMnWscDsYhrnUxLxSd4mmzvanKDX8RI/Ze5vFxw7OvgJiPnoXlj66E
+         +WKg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273753; x=1798878553;
+        d=1e100.net; s=20260707; t=1798273755; x=1798878555;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NsJfKgkUlDqf7BLApOUuUX2/jT46ZlmPTLTy83XQVYE=;
-        b=H4dqdh5mYy1+S9auotco+Kx6QHgGg+gmEZKd/90uh3mRTsWPKIBCVIytzaOMmY2bGd
-         sFHtaz6fxEuqTetaQr2I/Z1DQilo4wMx9FMc07Q3cd/JtK7bc3DjXeNzHyV+PyQgpeJH
-         wHMOwtAxzRuzfOA027U7tm5u7VApuv/Zc5lGP+No074TLC29b9T6xzKuSctyQ1ygs4CY
-         DTCRo/4ds/JuTYXhnzizXU6fa+1lAIwpOCzAxm4K4CBS2rvNhFIwkdLVJa11/RXi2TAi
-         5NpusKiO8E1l1/DF4rMVDJvF4YmBgbxGNZdphae8jYCKe8XzmaODps3/i+OdMVFRmOXq
-         YlDA==
-X-Forwarded-Encrypted: i=1; AL+hErFr8iZN8sNJwmIjo1exAg5NJcwMWJ7l+a/LNTPVy2GYwbB899EAuRVtRupOEiw8hiF0HNTjarsggy0ZHYPKPvWd@lists.infradead.org
-X-Gm-Message-State: AB4q+uEMFCrzG+bmrDHLAIOvj1unC9Ktlp/WqvnOSCOn8fQ25sYs1ZN4
-	q4Xae7megPJRlvLlUJMc6vnDW2vOxTr0yt/ffOG6Rc9sTfd3pLlxZr97gk8wjvuG1II=
-X-Gm-Gg: AZFdTZftJ0w38Ch2WvrZoeK7xKBvEjDaTP38sSBr/iv6CM/LiIyZxxhanFCodTjc4lO
-	Cw/raWXwIWTynfLBSnGT/YrWy5rhWOSUIkBeRf1yn2ciygK72RqqiEzlu4UJ/wnuJcUqw5FcH2y
-	Cm19wqPeMM2yyT9yG75uENVjsDhcL+17TRcTWM0ai+5GWrCWXBtOv+r41p5yKN2pdt/m51PIwL0
-	JntsItTHIpb2m031nMwnnMgkfna7onmkQC6enjISxsR4gSZqIesHodfiv0rXcGE2Hp0/eq07cbR
-	ES+O6aw2KF2/5QJ5tjQdLz2VAxBC51dOMIcazDO1juHWvXth/zYjV7twFKH+1KwdzN5rSkRYzvN
-	/JoO49qDN7bTP8Z1LpeVWbWgfDDju5C+G+Y3BEtFDyejTZD13sPIyEwf+OLyJtdCHY2HQcpmf/s
-	P6Agg1bER0ghDzZPrSd7x/3LDD+WkNBMR1Ni9HSdVHL0cZwgSFV1r6HKaVMNjW5w7CPdVIZvRL1
-	ej9e0KUj+emzmauvD3hLD8ecDh4kAqgsOb0cW1cxHmzOliSFk+5JFSBAA4vfILbDOHX+BNqYmsN
-	pyAy5YG4Gg05jajbRPRUCk4fjd99VoaQfsi2xHrID/pdD1OCJAbcCuadXA+XLnEI8tSHZ3CLtR2
-	0dpx+F8mrBqE6pWK+reilIbzMXuM3KzpzEcYQUE8=
-X-Received: by 2002:a05:6402:c4c1:10b0:6ce:6a8c:ff5b with SMTP id 4fb4d7f45d1cf-6d2ff8cbbacmr4825084a12.12.1798273753566;
-        Sat, 26 Dec 2026 00:29:13 -0800 (PST)
+        bh=ZbReEeCiz1a7mESAS4S8NlFq4tKE/B/3sF8HQuXT1fA=;
+        b=TGf/Xbj81VBJOkaAt4SgCAa3uSIUBV3+GW89313lHGukvSeRnDOtDkcKOmpwIWs+5G
+         biRyHVTkDzA25x0+UU8Zjf2HyZPSLzTksUleW+5LNXv+bqv3824kuBoXa04mDMa6iKvH
+         WaC/uyquZ5T6iJ2K7hvSyobZl/6YZH+GKeGJBQpxoqGpq3KvVk3FFwq1vr7fdBE1CGE2
+         86EOc2MHOIIQ6OqP2KcIisTt/ilOACyIMRQGgBiS2Q0kkw8u+BLA3DqMXpjTD1P/gE04
+         3HUZXjSFMHBChlEBfMGy8uk//tcg8itKufqqV9do5xOe4AuG2EXeaHuVRyYU6GB0J0v0
+         amHA==
+X-Forwarded-Encrypted: i=1; AL+hErEx5fdapEFw0crBpf+V+n2m0s3evdzZf5CQcQKMzvEpjubUHEiRaqbwrrnCq4VWSyibtQFc+FHpvAvEAJSmnrmB@lists.infradead.org
+X-Gm-Message-State: AB4q+uGS2RU+xmuQssyW/09Xpo16atmh+SV5WWLKItFMftPQ1rgYjoP5
+	4auBQfirsddw9LwDvwJWf66A7Xtt17M7+u6GM87JriY/xzs3MYemeMT1tSVbJxy3cTs=
+X-Gm-Gg: AZFdTZew3pi3+fjeZKu9z7Yy1cu3raLcCO0KZOopIUAR1ZqkPWsfOHRVPvyy3Cn0khp
+	o1jvwQnBM2Dd8TLWZ8xAf4MJLOA1s5NJnV1efUcG+1wSZsPccsI7qkgW053YMY+VBdtW33FNgOE
+	mCo7RmW25PmfoJb+WHDmnFfoTsVzAirqkM+pK8vazcrFBruXnppJmjbkveduKfBif/XYVKkYSvn
+	5mgCxhRfBoJ79xaF+4ac+Vxh8sJGm+iqkyk+9Co4GRoaGg3JJwJbivcwsB7e7lxWui/er7NHG2f
+	JfhJWaQwHEShQbyItLbioGrXttkxK/rpQP3LlRm+GtDQ/22lJl0N2ZI7HthE7puRGgSI3TyU/c8
+	UyrXTnUDdmAvUxtVUV3MR8gA2O4se9xQTr+wrA1jLDb1UJmBwguW1IjEw0gUJYGePwZ0YMsqUGB
+	Xm44tBlCmXtfCOjHgrF6+7LtXhtaBdcOHdP1Q+O1/jlKJ+GSicKg3KOAsIhiUYHzXgZMf8s2wzp
+	r1uhF93snohb/iz6R2AJLV45HmXnxqdxACTtabIUvqxZ8LTkV9M7vLp0QFBnbZSNRxsHIewpEKc
+	Z5yvvVyczCk64fQi0JRzmCF/U4Ff5yMegKwvuZ0LC5kihSzqVZ7wkMFqpqMWlt7sZcNqL2QEGSS
+	6zR7aMVUxGr9JcxS9Plb30h232WCKBMgdaj6TSkE=
+X-Received: by 2002:a05:6402:4597:b0:6bb:3374:42c1 with SMTP id 4fb4d7f45d1cf-6d2ff9c68f0mr7723577a12.19.1798273755291;
+        Sat, 26 Dec 2026 00:29:15 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.11
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d3d4ab5458sm3656519a12.28.2026.12.26.00.29.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:29:12 -0800 (PST)
+        Sat, 26 Dec 2026 00:29:14 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:29:01 +0000
-Subject: [PATCH v9 8/9] pmdomain: samsung: implement domain-supply
- regulator
+Date: Sat, 26 Dec 2026 08:29:02 +0000
+Subject: [PATCH v9 9/9] pmdomain: samsung: add support for google,gs101-pd
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-gs101-pd-v9-8-82aed26e3e52@linaro.org>
+Message-Id: <20261226-gs101-pd-v9-9-82aed26e3e52@linaro.org>
 References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
 In-Reply-To: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
 To: Ulf Hansson <ulfh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
@@ -100,8 +99,8 @@ Cc: Marek Szyprowski <m.szyprowski@samsung.com>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_002915_275964_5A9CCF5F 
-X-CRM114-Status: GOOD (  26.76  )
+X-CRM114-CacheID: sfid-20261226_002917_750853_E95C7A7B 
+X-CRM114-Status: GOOD (  10.24  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -121,228 +120,52 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Some power domains on Exynos are fed by a regulator rail and need
-regulator control during power domain transitions. On Google GS101,
-HSI0 (USB) is one example of such a power domain.
+Now that parent-PMU regmap lookup, driver removal, DTZPC SMC
+save/restore, and optional domain-supply regulator control are in
+place, wire up Google GS101 power domains.
 
-Fetch the optional domain-supply regulator during probe and enable it
-before powering on, and disable it after powering off (including when
-exynos_pd_power_off() finds the hardware already off). If a domain is
-already powered on at probe time, enable the supply after parsing the
-DT access-controller resource and before issuing the probe SMC, so the
-regulator reference count stays balanced across
-regulator_late_cleanup() and the first power-off while DT validation
-errors cannot toggle the rail.
+On GS101, power domain local power configuration and status use a
+single bit (BIT(0)), registers are accessed via the parent PMU's
+regmap, and DTZPC SMC calls use offset 0x0204 from the access
+controller base address.
 
-Track whether the supply is currently enabled by this driver so that:
-- if restoring a domain off fails during exynos_pd_power_on() rollback,
-  the supply is left enabled with a warning rather than cutting power
-  to a domain that may still be on, without double-enabling on retry,
-- on driver removal after pm_genpd_remove() succeeds, a non-always-on
-  domain with an active supply vote is powered off via
-  exynos_pd_power_off() so the supply is released cleanly before
-  devm_regulator_release() calls regulator_put() without cutting the
-  rail under a live block (always-on domains or failed power-offs keep
-  the rail enabled).
+Add gs101_cfg and the google,gs101-pd match table entry.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/pmdomain/samsung/exynos-pm-domains.c | 96 ++++++++++++++++++++++++++--
- 1 file changed, 89 insertions(+), 7 deletions(-)
+ drivers/pmdomain/samsung/exynos-pm-domains.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
 diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdomain/samsung/exynos-pm-domains.c
-index 2aa3ad6cb3fe..6e42ca8f5a4d 100644
+index 6e42ca8f5a4d..ff9976aee88b 100644
 --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
 +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-@@ -24,6 +24,7 @@
- #include <linux/pm_domain.h>
- #include <linux/pm_runtime.h>
- #include <linux/regmap.h>
-+#include <linux/regulator/consumer.h>
- #include <linux/slab.h>
+@@ -10,6 +10,7 @@
+ // based power domain support is included.
  
- #define EXYNOS_SMC_CMD_PREPARE_PD_ONOFF		0x82000410
-@@ -46,12 +47,14 @@ struct exynos_pm_domain_config {
- struct exynos_pm_domain {
- 	struct regmap *regmap;
- 	struct device *dev;
-+	struct regulator *supply;
- 	struct generic_pm_domain pd;
- 	struct of_phandle_args parent;
- 	const struct exynos_pm_domain_config *cfg;
- 	u32 configuration_reg;
- 	u32 status_reg;
- 	phys_addr_t ac_pa;
-+	bool supply_enabled;
+ #include <linux/arm-smccc.h>
++#include <linux/bits.h>
+ #include <linux/container_of.h>
+ #include <linux/delay.h>
+ #include <linux/err.h>
+@@ -265,8 +266,17 @@ static const struct exynos_pm_domain_config exynos5433_cfg = {
+ 	.local_pwr_cfg		= 0xf,
  };
  
- static int exynos_pd_access_controller_power(struct exynos_pm_domain *pd,
-@@ -134,11 +137,49 @@ static int exynos_pd_set_power(struct exynos_pm_domain *pd, bool power_on)
- 	return err;
- }
- 
-+static int exynos_pd_regulator_enable(struct exynos_pm_domain *pd)
-+{
-+	int ret;
++static const struct exynos_pm_domain_config gs101_cfg = {
++	.local_pwr_cfg		= BIT(0),
++	.smc_offset		= 0x0204,
++	.use_parent_regmap	= true,
++};
 +
-+	if (!pd->supply || pd->supply_enabled)
-+		return 0;
-+
-+	ret = regulator_enable(pd->supply);
-+	if (!ret)
-+		pd->supply_enabled = true;
-+
-+	return ret;
-+}
-+
-+static void exynos_pd_regulator_disable(struct exynos_pm_domain *pd)
-+{
-+	int ret;
-+
-+	if (!pd->supply || !pd->supply_enabled)
-+		return;
-+
-+	ret = regulator_disable(pd->supply);
-+	if (ret)
-+		dev_warn(pd->dev,
-+			 "failed to disable supply for power domain %s: %d\n",
-+			 pd->pd.name, ret);
-+	else
-+		pd->supply_enabled = false;
-+}
-+
- static int exynos_pd_power_on(struct generic_pm_domain *domain)
- {
- 	struct exynos_pm_domain *pd = to_exynos_pd(domain);
- 	int err;
- 
-+	err = exynos_pd_regulator_enable(pd);
-+	if (err) {
-+		dev_err(pd->dev,
-+			"failed to enable supply for power domain %s: %d\n",
-+			domain->name, err);
-+		return err;
-+	}
-+
- 	err = exynos_pd_set_power(pd, true);
- 	if (err)
- 		goto err_power_off;
-@@ -154,7 +195,13 @@ static int exynos_pd_power_on(struct generic_pm_domain *domain)
- 	return 0;
- 
- err_power_off:
--	exynos_pd_set_power(pd, false);
-+	if (!exynos_pd_set_power(pd, false))
-+		exynos_pd_regulator_disable(pd);
-+	else if (pd->supply_enabled)
-+		dev_warn(pd->dev,
-+			 "failed to restore power domain %s off, leaving supply enabled\n",
-+			 domain->name);
-+
- 	return err;
- }
- 
-@@ -175,10 +222,11 @@ static int exynos_pd_power_off(struct generic_pm_domain *domain)
- 	/*
- 	 * Skip the EL3 save SMC and power-off write if the domain is already
- 	 * physically off (for example after a failed noirq resume or failed
--	 * rollback), as EL3 must not access an unpowered block.
-+	 * rollback), as EL3 must not access an unpowered block. Still drop any
-+	 * active domain-supply vote below.
- 	 */
- 	if (!(val & pd->cfg->local_pwr_cfg))
--		return 0;
-+		goto disable_supply;
- 
- 	err = exynos_pd_access_controller_power(pd, false);
- 	if (err) {
-@@ -202,6 +250,10 @@ static int exynos_pd_power_off(struct generic_pm_domain *domain)
- 		return err;
- 	}
- 
-+disable_supply:
-+	/* Ignore regulator errors - the domain was disabled after all. */
-+	exynos_pd_regulator_disable(pd);
-+
- 	return 0;
- }
- 
-@@ -395,6 +447,16 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	/* get the domain power supply if required */
-+	pd->supply = devm_regulator_get_optional(dev, "domain");
-+	if (IS_ERR(pd->supply)) {
-+		if (PTR_ERR(pd->supply) != -ENODEV)
-+			return dev_err_probe(dev, PTR_ERR(pd->supply),
-+					     "failed to get domain supply\n");
-+
-+		pd->supply = NULL;
-+	}
-+
- 	/*
- 	 * Some Samsung platforms with bootloaders turning on the splash-screen
- 	 * and handing it over to the kernel, requires the power-domains to be
-@@ -409,17 +471,23 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, ret, "failed to read status\n");
- 
- 	on = val & pd->cfg->local_pwr_cfg;
--	if (on)
-+	if (on) {
-+		ret = exynos_pd_regulator_enable(pd);
-+		if (ret)
-+			return dev_err_probe(dev, ret,
-+					     "failed to enable domain supply\n");
-+
- 		exynos_pd_probe_access_controller(pd);
-+	}
- 
- 	ret = pm_genpd_init(&pd->pd, NULL, !on);
- 	if (ret)
--		return ret;
-+		goto disable_supply;
- 
- 	ret = of_genpd_add_provider_simple(np, &pd->pd);
- 	if (ret) {
- 		pm_genpd_remove(&pd->pd);
--		return ret;
-+		goto disable_supply;
- 	}
- 
- 	if (of_parse_phandle_with_args(np, "power-domains",
-@@ -441,6 +509,10 @@ static int exynos_pd_probe(struct platform_device *pdev)
- 	platform_set_drvdata(pdev, pd);
- 	pm_runtime_enable(dev);
- 	return 0;
-+
-+disable_supply:
-+	exynos_pd_regulator_disable(pd);
-+	return ret;
- }
- 
- static void exynos_pd_remove(struct platform_device *pdev)
-@@ -468,9 +540,19 @@ static void exynos_pd_remove(struct platform_device *pdev)
- 	of_genpd_del_provider(np);
- 
- 	ret = pm_genpd_remove(&pd->pd);
--	if (ret)
-+	if (ret) {
- 		dev_err(dev, "failed to remove power domain %s: %d\n",
- 			pd->pd.name, ret);
-+		return;
-+	}
-+
-+	/*
-+	 * pm_genpd_remove() cancels power_off_work without powering the domain
-+	 * off. Power off a non-always-on domain before dropping its supply so
-+	 * the rail is not cut under a live block.
-+	 */
-+	if (pd->supply_enabled && !(pd->pd.flags & GENPD_FLAG_ALWAYS_ON))
-+		exynos_pd_power_off(&pd->pd);
- }
- 
- static struct platform_driver exynos_pd_driver = {
+ static const struct of_device_id exynos_pm_domain_of_match[] = {
+ 	{
++		.compatible = "google,gs101-pd",
++		.data = &gs101_cfg,
++	}, {
+ 		.compatible = "samsung,exynos4210-pd",
+ 		.data = &exynos4210_cfg,
+ 	}, {
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
