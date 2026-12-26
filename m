@@ -2,87 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62529606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:20:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73611606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 08:20:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dXU8rjEu;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=S1WPz0OH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Uv5bgbHb;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZT8mHz7F
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Mz7qF0QVE9uGDz3EgBXehbj4GKaeUF/uXMdu7m4eabw=; b=dXU8rjEu72K3rZ
-	c4vdtZ6jHn5LPYCh0LJCZGrhL6lGoh5LNIaG8Fl2T8yf308mK+v4I+wS4giTrGmaM7oA/bU1GkWlR
-	Gl6tdrD1L7XGSbSFMT+EtMIe8zWlo0ARWCPT4hgvCYeBds5Mwh8Vd1rhDSdml5bRbfYv0R19lhS+0
-	Dz5QarofGKb8yVAELmd6enxDTCQ6LsS7iUNTKzTxyN40rjyd56V3bpEHOIzcH7qcisdXYxdbLzhol
-	6N6ki+UCsfoSnUzHbxYbcMXDJJ4Ciqw/pBDSazntJFyE3FTwIlkWWdBDcIm+jr1gpXy8yd5g5UlWS
-	1odohTtkh+nwHHhUoXpg==;
+	List-Owner; bh=PpXpBr1o0mUI+Mk4SqXyjYmJV6hPomSaSuhtYAGc5go=; b=Uv5bgbHbIBctsB
+	YyRduG5f1n9ZG6yU22kdwchaXCcKlOoldt+Oa3HX0ussIib+6CQPTJEsbbJkJE/gCJ/Fp++c3mr1H
+	GvGMBvDZ+THqupGqT7JMM8doH1jOwKnf3T+2Bguk/OEO3sJQKiByn2YaH5lEbH1TC+vbav0eZqLFL
+	kE7j0W3fBwmZUmY8W/IYvK4E8z8SV6+GnMkn04HLScBlk0235p7NExeY4y0tRwJXTGzTBYEuGq1uW
+	zf7fEqJ7KiMLQyouTjpETmfRj0MgJDJTs92ZGegwGIApax/Uqf68xNQDNhIbVnelCvRaBXKveetKn
+	/ssimivHSQgM6SVweQwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhN0J-0000000H9dl-2BzN;
-	Sat, 26 Dec 2026 08:19:51 +0000
-Received: from mail-ed1-x532.google.com ([2a00:1450:4864:20::532])
+	id 1xhN0P-0000000H9lx-1n2N;
+	Sat, 26 Dec 2026 08:19:57 +0000
+Received: from mail-ed1-x535.google.com ([2a00:1450:4864:20::535])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhMzt-0000000H9Iz-206W
+	id 1xhN03-0000000H9Sp-2zNA
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 08:19:27 +0000
-Received: by mail-ed1-x532.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso6774452a12.1
-        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:19:25 -0800 (PST)
+	Sat, 26 Dec 2026 08:19:37 +0000
+Received: by mail-ed1-x535.google.com with SMTP id 4fb4d7f45d1cf-6d9f4089debso764130a12.3
+        for <linux-arm-kernel@lists.infradead.org>; Sat, 26 Dec 2026 00:19:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798273164; x=1798877964; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1798273174; x=1798877974; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Mz7qF0QVE9uGDz3EgBXehbj4GKaeUF/uXMdu7m4eabw=;
-        b=S1WPz0OHEl4+A6lts0fAH6BD1lFFycNS7I4qGmMPhgDl5Pwi8fbNyXd7LLp+YELTUQ
-         I0SGdYhQhvX7LiQCLxv8cL++3+JMLxlw6XunFSVf5FGy1qa8r5+OAlgOlq+RCV5S9DGQ
-         /7Mm4qAZO9c8lCicCKhMjTygQXRgs7tWtbiJdhYQ4rrmXVBP2Y8/FvEjNAuQl6dIquco
-         MIcS5jEy3hsgix2P1U/1yuPDPwJr/WfXREdn5cZTuWzvQWKyyK5vS2y30SPUjektCiM1
-         fwCS+bVrH3nM8qF26BXe7Y2eHilOehjZhMc9PqwYOpmr3pCS/Wsy6tDOWB4BAN6ZC+t4
-         Opzg==
+        bh=PpXpBr1o0mUI+Mk4SqXyjYmJV6hPomSaSuhtYAGc5go=;
+        b=ZT8mHz7FR37FyneoHa79T4J6F64iJtIUQVjIZpfbmh3GY8cLAqVaPf4SBB+RhJp70Z
+         UrN9SN/Vi/Lv5TcSVHCTgYkggIpiruYTej561pbzTy928Iq3r7Q1pyv81p4naj3zjR3O
+         vVZPEGWhREd7fEQxCZHabWJxRDxDYOvSNiSFBYIVH3v3Lmvcmm6wq1Ncfvgfn9+pVXIa
+         Spy6uPwtcrMzNB+Ow7Bt5VfqGEca8ByLDKTAlaHgtHK1A/yJkWhCog0sOlN2pUbygRCB
+         HjTN2VGzH1chgymyNyECAEPp4lRt6KPQPmSdORNgU1oAdyG/qlXQbOrVnAYZjbM33rvW
+         ZmJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798273164; x=1798877964;
+        d=1e100.net; s=20260707; t=1798273174; x=1798877974;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Mz7qF0QVE9uGDz3EgBXehbj4GKaeUF/uXMdu7m4eabw=;
-        b=HA7qCSAcxUfVr+BNbsqVZyz9NvnsOhPhf88hPUBWKyovzzIzgH+9hKF8mp0M+kUxge
-         wAdGDcY5mJ3RETMabXdnP2aXkvT5u3FDfMVmGdPUms1uRw0gSGvGdvupjH1/+FY3/q6m
-         xStIiCox8+PxyvPYhbhcWBEx4V+VzysH1iPtMbhlspjd9GRaRQDY6/SzFUJOFKdWqsON
-         gcHoQUXp3OpFaEzaIihGmNA7m18ikFCQzt3TeA4fHZa3ISVGOfvOW7Ai6FzI6FE3lbGR
-         aBKWUtvXSRScm+WmhKcnEaPMljVLWZ+peD4OZHzkmduao5e5iddvGa3HuIiWJmJxgTiY
-         xNyw==
-X-Forwarded-Encrypted: i=1; AL+hErE8S7TrHNwyEWYWtYV5TAd5srNJKf/5WyAzR1RjLBpBOyi9oXg2EpkTXaZeOxtHNXO33P23y7diA8wa8JvD0JfW@lists.infradead.org
-X-Gm-Message-State: AB4q+uE59z0PfqgNe0rZ2eCcR7yitEPNn4kqT2ggiGro+YWtSuwhS9KY
-	ROk8VPfnrW9vefsd6DjpDwrr3IT9ZVRA1jCMcm0jbFWwUFR24U6evvc9ZaADq1zYZLA=
-X-Gm-Gg: AZFdTZdw9LmdQ4UsrpsRCYYjBXdSDwCWtoDu+WDfTv8faetgf+mOClu5sN5Wf+zScp8
-	qXFYTESkmt7KFTfphitDjjeEiW0Q6fmjGc6gp4QMMtNdpC9AbLSwWwBhpUdzOsEqC5OW5FS2seU
-	qSNq6PmVBXsg0Wx90ACQOYeThlP146lrB+jvxDgqCJsSS3hzrN++2kuORLYmorETYJsUFuvz+oI
-	OrPsNFHKUWHdtVPbHIQWj4yP5FR3SvX7HhFMF+/rOWTgQcs4YgpewV2rJumBuurtmaIuB3kOKRc
-	Z4OutQIBy7X8t0nWC9DE1lWzotP1Xhh8YZXKD0bBd7QriarUy+mtZyNjhU8LPswwr/i7lOL7sJL
-	Xyutcz+GFCmRiFm5ZMOBds5wLSdfJRmRB4Z+3QPW1XlfiXcdjgZYoyH3+mXM9KlzwKVfVMm54jS
-	rBMQFLAhuvLDRqnBo4Ngg5hRkxCY6dfNPAzAE5Bx68r6Igtfd7BPSCR40czN0leqz/U8fDxYugJ
-	Pdr2WI1r5T1grbTfdhpwDEdVQYdqGiwSMGX3N+vYVlpshxcsaZ5CIdF7WwS1PWlMmJ3bGaV1OrR
-	+noawFys+Wobw79kOyKBVorf1gHSRE+bv00VXo+f3IYJIXwe2+VqSUjsQosrGnRxMYMojPS7VEb
-	ulzFwed0tg8h5+qqidar+B2oYk8Vq1ZHlD4B6YdU=
-X-Received: by 2002:a05:6402:c88c:b0:6b7:834c:ebaf with SMTP id 4fb4d7f45d1cf-6d264cd53demr6338976a12.12.1798273163901;
-        Sat, 26 Dec 2026 00:19:23 -0800 (PST)
+        bh=PpXpBr1o0mUI+Mk4SqXyjYmJV6hPomSaSuhtYAGc5go=;
+        b=CD+X/n+2zB8e8j5b+jpDgYlDMAYgq9MY00llAmCwUfMVNu9CGGZGwxNN2BqjQ62KMa
+         g6O5pWxvs0g4zv1KATP62G8z825b+W9mUD3AJKwogUJU8qd4kdUx/q/lAXpSgHHGHEkx
+         Wzi5ODp7mry/MER2rZAFocLUX7UovxLjm4K3a+pcYosvpNR6vq99D/iTOB6vNfJbK8Fy
+         /Y4tq4KYsSX4hvNmS1WiywxYIxGYrlSYUIZq7on1znuKgeT/71U7aWo/y/6cp8DnPuH/
+         r7Cxmf0/Gg6bqVO2Lqqda5tmDJ0WG2llEk4ebkvOzgM7dOOJWf425v+zeKdYu3W2jdLG
+         2+4Q==
+X-Forwarded-Encrypted: i=1; AL+hErGkN8dHTLUb7BYDr/plldXiLvboE8RQJQwegdF7HsLL6CX7PVu9QKdqrFwyVev9MsyuapEDMMVlZR0k0GQDtglY@lists.infradead.org
+X-Gm-Message-State: AB4q+uGge8UEKjmky5tbK4MEyvhLEHFYkpQdGxt2oYOVhqg6218tjBI9
+	n1+lXXWriDSdo54hN/VrrRQG4YAonMg8Vi4T1tVVMyvNRA7SR+NYGUtXQ0LNOgP61aQ=
+X-Gm-Gg: AZFdTZfdjqAJfAfcFw7xA3V5r3Enr6r8ltqTb66ibIRW5UBUUDVnrtxb5jUNqJfxIop
+	Btc3tv+fiZzrRvr9Nvd08AfZPW0BsRQVRBDCHI6RSKZAjAF3KK5lVIP1NbOWXV5/VM58lQ96SsM
+	vwYyHtw+gkcj+QOLZmMQtG6/vgrgcwTvggMfcBNEBw0yHHhBIK4Wv/kywrHnxtxDZ3nsvc2v3zU
+	b5mpu1bFqzVCqcBWLzIagDvRxCrDD34NHNGtRmMvS+U40P5uz7DLMWmgBEucn/h2x1Tw70YpVs+
+	AGyONcDcViUSapklgihCx+mEDFIuHhEhSRWRNxSZNky8pIWxfn0bI5ZJrSADUXTRWovD7MyoGWD
+	UnvaQzC6VGVuEaNWaLW7Jxoz1NPDGQy61E9RGgTrYXSiS7RGB5RsH55q+e5nCyT2MIej0oHetWY
+	LHKT75f71POis+gHS2C4frxBlnyLqWnYOIa0O+SMNfk3z5JNFEjJwgmdXN6uDHpdYQa5WLBPSUf
+	b3ycXByePhhJfpZsWptsrlaGKu/iAvVGqJFRV2LDWeN6La2f6UuaWJubDBAIbWtxFxO+N9Ad+xf
+	DdQxEKfDNDqjkC5BiRCV3U+qUFIxmSY54pQn4bacEekCdDSxEYDIUFImWEuA9bVMuijuzu0QYE4
+	vvXqxvVFCmPOde/m766vPr4LpFGU/UAtdtfz/zr+9d5segIbcudRf+lpPu3sb
+X-Received: by 2002:a05:6402:2410:b0:6d1:c8a5:cad1 with SMTP id 4fb4d7f45d1cf-6d2ffda14e8mr7304149a12.26.1798273173973;
+        Sat, 26 Dec 2026 00:19:33 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.22
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d47381a24fsm3257975a12.22.2026.12.26.00.19.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 26 Dec 2026 00:19:22 -0800 (PST)
+        Sat, 26 Dec 2026 00:19:33 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Date: Sat, 26 Dec 2026 08:19:06 +0000
-Subject: [PATCH 08/15] scsi: ufs: core: add
- UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT
+Date: Sat, 26 Dec 2026 08:19:12 +0000
+Subject: [PATCH 14/15] scsi: ufs: dwc-google: enable per-queue MCQ IRQs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261226-blazer-ufs-v1-8-b40144510d55@linaro.org>
+Message-Id: <20261226-blazer-ufs-v1-14-b40144510d55@linaro.org>
 References: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 In-Reply-To: <20261226-blazer-ufs-v1-0-b40144510d55@linaro.org>
 To: Alim Akhtar <alim.akhtar@samsung.com>, 
@@ -102,8 +101,8 @@ Cc: Juan Yescas <jyescas@google.com>, kernel-team@android.com,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_001925_641036_30E4B76B 
-X-CRM114-Status: GOOD (  26.07  )
+X-CRM114-CacheID: sfid-20261226_001936_041377_61C868E1 
+X-CRM114-Status: GOOD (  28.54  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,284 +122,474 @@ X-Spam-Status: No, score=-19.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On some controllers, aborting a command in a submission queue does not
-work while the link is in Auto-Hibern8:
+Enable per-queue MCQ completion interrupts on Tensor G5 so completions
+are handled per hardware queue on the submitting CPUs instead of
+scanning every non-poll queue on the single main UFSHCI interrupt line.
 
- * A submission queue cleanup does not complete while the controller
-   idles in Hibern8, so ufshcd_mcq_sq_cleanup() times out.
- * According to the controller vendor's errata, the controller loses the
-   contents of the submission queue runtime registers (SQRTC, SQCTI and
-   SQRTS) in Hibern8 with power gating. It may then not execute the
-   cleanup, or SQRTS may report a wrong result.
+This Synopsys DesignWare UFSHC revision does not support MSI-based ESI.
+Instead, Tensor G5 routes 16 dedicated level-high interrupts from MCQ
+interrupt aggregation groups 0 through 15 to the GIC. The number of
+hardware queues is only known once MCQ is set up, and the blk-mq queue
+map only once the SCSI host has been added, which happens before the
+core calls vops->config_esi.
 
-The controller only enters Auto-Hibern8 without outstanding commands,
-so this affects the abort of a command that the controller has
-completed in the meantime. Disabling Auto-Hibern8 is not enough, as
-that does not bring the link out of Hibern8.
+Implement vops->config_esi to request one named "mcq-iag<N>" interrupt
+per non-poll hardware queue on first entry (after hba->uhq and MCQ DMA
+rings are allocated, so devres frees them in reverse order) and set
+UFSHCD_QUIRK_MCQ_BROKEN_INTR so the core keeps CQES and IAGES masked on
+the main interrupt.
 
-Add UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT. With the quirk set, disable
-Auto-Hibern8 and read a local UniPro attribute before stopping a
-submission queue in ufshcd_mcq_sq_cleanup() and
-ufshcd_mcq_sqe_search() so the controller exits Hibern8 to process the
-UIC command, then re-enable Auto-Hibern8 once the queue restarts.
-Propagate link wake-up failures so callers do not touch SQ runtime
-registers while still in Hibern8.
+Bind each completion queue to its aggregation group through REG_CQCFG
+and ufshcd_mcq_write_mcqiacr() (threshold 1), and on first use steer
+each interrupt to the online CPUs blk-mq maps to its queue. If the
+device tree supplies fewer interrupts than there are queues, or
+requesting them fails, keep using the main interrupt.
 
-Use hba->ahit_mutex and hba->ahit_disable_depth so nested disablers
-work, sysfs idle-timer updates take effect afterwards, and
-ufshcd_configure_auto_hibern8() cannot re-enable Auto-Hibern8 while an
-abort holds it off. Track hba->ahit_skip_restore so probe-time aborts
-before ufshcd_configure_auto_hibern8() do not arm Auto-Hibern8 early,
-while a concurrent __ufshcd_configure_auto_hibern8() clears the flag.
+Implement vops->mcq_set_irq_state so the core enables the per-queue
+interrupts only after ufshcd_mcq_make_queues_operational() and disables
+and synchronizes them in ufshcd_hba_stop() and probe teardown. Track
+operational state under cq_irq_lock so PM suspend, resume, and shutdown
+never re-enable per-queue interrupts while the controller is stopped.
+
+In the per-queue handler, when CQIS is zero and INT_AGGR_STATUS_BIT is
+set, reset MCQIACR and poll the completion queue so a level-high
+aggregation line cannot stay asserted and no completion arriving between
+CQIS read and MCQIACR reset is lost.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
- drivers/ufs/core/ufs-mcq.c | 79 +++++++++++++++++++++++++++++++++++++++++++++-
- drivers/ufs/core/ufshcd.c  | 33 +++++++++++++------
- include/ufs/ufshcd.h       | 28 +++++++++++++---
- 3 files changed, 126 insertions(+), 14 deletions(-)
+ drivers/ufs/host/ufs-dwc-google.c | 306 +++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 301 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/ufs/core/ufs-mcq.c b/drivers/ufs/core/ufs-mcq.c
-index 9cc8664baf42..c5269e4a2772 100644
---- a/drivers/ufs/core/ufs-mcq.c
-+++ b/drivers/ufs/core/ufs-mcq.c
-@@ -15,7 +15,11 @@
- #include <linux/delay.h>
- #include <scsi/scsi_cmnd.h>
+diff --git a/drivers/ufs/host/ufs-dwc-google.c b/drivers/ufs/host/ufs-dwc-google.c
+index f43fb779b6c0..f706427fa373 100644
+--- a/drivers/ufs/host/ufs-dwc-google.c
++++ b/drivers/ufs/host/ufs-dwc-google.c
+@@ -9,17 +9,23 @@
+ #include <linux/array_size.h>
  #include <linux/bitfield.h>
-+#include <linux/cleanup.h>
-+#include <linux/compiler.h>
- #include <linux/iopoll.h>
-+#include <linux/mutex.h>
-+#include <ufs/unipro.h>
+ #include <linux/bits.h>
++#include <linux/blk-mq.h>
+ #include <linux/cleanup.h>
+ #include <linux/clk.h>
+ #include <linux/compiler.h>
++#include <linux/cpumask.h>
+ #include <linux/delay.h>
+ #include <linux/dev_printk.h>
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
++#include <linux/gfp_types.h>
+ #include <linux/gpio/consumer.h>
++#include <linux/interrupt.h>
+ #include <linux/io.h>
++#include <linux/kconfig.h>
++#include <linux/lockdep.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+ #include <linux/notifier.h>
+@@ -29,8 +35,11 @@
+ #include <linux/pm_runtime.h>
+ #include <linux/regulator/consumer.h>
+ #include <linux/reset.h>
++#include <linux/sprintf.h>
+ #include <linux/types.h>
  
- #define MAX_QUEUE_SUP GENMASK(7, 0)
- #define QCFGPTR GENMASK(23, 16)
-@@ -567,6 +571,64 @@ static enum utp_ocs ufshcd_mcq_poll_ocs(struct ufs_hba *hba,
- 	return lrbp->utr_descriptor_ptr->header.ocs;
++#include <scsi/scsi_host.h>
++
+ #include <ufs/ufshcd.h>
+ #include <ufs/ufshci.h>
+ #include <ufs/unipro.h>
+@@ -58,12 +67,33 @@
+ #define MCQ_CQD_STRIDE			0x8
+ #define MCQ_CQIS_STRIDE			0xc
+ 
++#define UFS_DWC_GOOGLE_MCQIACR_CONFIG	(INT_AGGR_ENABLE | \
++					 INT_AGGR_PARAM_WRITE | \
++					 INT_AGGR_COUNTER_AND_TIMER_RESET | \
++					 INT_AGGR_COUNTER_THLD_VAL(1))
++#define UFS_DWC_GOOGLE_MCQIACR_RESET	(INT_AGGR_ENABLE | \
++					 INT_AGGR_COUNTER_AND_TIMER_RESET)
++
++struct ufs_dwc_google_cq_irq {
++	struct ufs_hba *hba;
++	const char *name;
++	int irq;
++	unsigned int qid;
++};
++
+ struct ufs_dwc_google_host {
+ 	void __iomem *top_mmio;
+ 	struct gpio_desc *reset;
+ 	struct clk *aux;
+ 	struct notifier_block genpd_nb;
++	struct mutex cq_irq_lock;	/* serializes CQ IRQ enable/disable */
++	struct ufs_dwc_google_cq_irq *cq_irqs;
++	unsigned int nr_cq_irqs;
+ 	bool aux_enabled;
++	bool cq_irqs_probed;
++	bool cq_irqs_affinity_set;
++	bool mcq_active;		/* protected by cq_irq_lock */
++	bool cq_irqs_enabled;		/* protected by cq_irq_lock */
+ 	bool ah8_paused;		/* protected by hba->ahit_mutex */
+ };
+ 
+@@ -127,6 +157,45 @@ static void ufs_dwc_google_disable_aux_action(void *host)
+ 	ufs_dwc_google_disable_aux(host);
  }
  
-+static void ufshcd_mcq_ah8_enable(struct ufs_hba *hba)
++static void ufs_dwc_google_set_cq_irqs(struct ufs_dwc_google_host *host,
++				       bool enable)
 +{
-+	if (!(hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT) ||
-+	    !ufshcd_is_auto_hibern8_supported(hba))
++	unsigned int i;
++
++	lockdep_assert_held(&host->cq_irq_lock);
++
++	if (!host->nr_cq_irqs || host->cq_irqs_enabled == enable)
 +		return;
 +
-+	guard(mutex)(&hba->ahit_mutex);
-+	if (!--hba->ahit_disable_depth) {
-+		bool skip = hba->ahit_skip_restore;
-+
-+		hba->ahit_skip_restore = false;
-+		if (!skip && ufshcd_is_link_active(hba))
-+			ufshcd_writel(hba, READ_ONCE(hba->ahit),
-+				      REG_AUTO_HIBERNATE_IDLE_TIMER);
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		if (enable)
++			enable_irq(host->cq_irqs[i].irq);
++		else
++			disable_irq(host->cq_irqs[i].irq);
 +	}
++
++	host->cq_irqs_enabled = enable;
++}
++
++static void ufs_dwc_google_enable_cq_irqs(struct ufs_dwc_google_host *host,
++					  bool enable)
++{
++	guard(mutex)(&host->cq_irq_lock);
++	if (enable && !host->mcq_active)
++		return;
++
++	ufs_dwc_google_set_cq_irqs(host, enable);
++}
++
++static void ufs_dwc_google_mcq_set_irq_state(struct ufs_hba *hba, bool enable)
++{
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++
++	guard(mutex)(&host->cq_irq_lock);
++	host->mcq_active = enable;
++	ufs_dwc_google_set_cq_irqs(host, enable);
++}
++
+ static int ufs_dwc_google_init_mphy(struct device *dev)
+ {
+ 	static const char * const supplies[] = { "vdd-mphy", "vddh-mphy" };
+@@ -166,10 +235,19 @@ static int ufs_dwc_google_init(struct ufs_hba *hba)
+ 	if (!host)
+ 		return -ENOMEM;
+ 
++	ret = devm_mutex_init(dev, &host->cq_irq_lock);
++	if (ret)
++		return ret;
++
+ 	host->top_mmio = devm_platform_ioremap_resource_byname(pdev, "top");
+ 	if (IS_ERR(host->top_mmio))
+ 		return PTR_ERR(host->top_mmio);
+ 
++	/* The per-queue interrupts are requested once MCQ is set up. */
++	ret = platform_irq_count(pdev);
++	if (ret == -EPROBE_DEFER)
++		return ret;
++
+ 	host->reset = devm_gpiod_get(dev, "reset", GPIOD_ASIS);
+ 	if (IS_ERR(host->reset))
+ 		return dev_err_probe(dev, PTR_ERR(host->reset),
+@@ -241,6 +319,7 @@ static void ufs_dwc_google_exit(struct ufs_hba *hba)
+ {
+ 	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
+ 
++	ufs_dwc_google_enable_cq_irqs(host, false);
+ 	gpiod_set_value_cansleep(host->reset, 1);
+ }
+ 
+@@ -443,6 +522,8 @@ static int ufs_dwc_google_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 	if (ret)
+ 		return ret;
+ 
++	ufs_dwc_google_enable_cq_irqs(host, true);
++
+ 	/*
+ 	 * If an earlier resume rollback failed to re-enter Hibern8 after
+ 	 * PRE_CHANGE paused Auto-Hibern8, the link is already active and no
+@@ -454,6 +535,125 @@ static int ufs_dwc_google_resume(struct ufs_hba *hba, enum ufs_pm_op pm_op)
+ 	return 0;
+ }
+ 
++static irqreturn_t ufs_dwc_google_mcq_intr(int irq, void *data)
++{
++	struct ufs_dwc_google_cq_irq *cq_irq = data;
++	struct ufs_hba *hba = cq_irq->hba;
++	unsigned int qid = cq_irq->qid;
++	u32 events;
++
++	events = ufshcd_mcq_read_cqis(hba, qid);
++	if (!events) {
++		if (ufshcd_mcq_read_mcqiacr(hba, qid) & INT_AGGR_STATUS_BIT) {
++			ufshcd_mcq_write_mcqiacr(hba,
++						 UFS_DWC_GOOGLE_MCQIACR_RESET,
++						 qid);
++			ufshcd_mcq_poll_cqe_lock(hba, &hba->uhq[qid]);
++			return IRQ_HANDLED;
++		}
++		return IRQ_NONE;
++	}
++
++	ufshcd_mcq_write_cqis(hba, events, qid);
++	ufshcd_mcq_write_mcqiacr(hba, UFS_DWC_GOOGLE_MCQIACR_RESET, qid);
++
++	if (events & UFSHCD_MCQ_CQIS_TAIL_ENT_PUSH_STS)
++		ufshcd_mcq_poll_cqe_lock(hba, &hba->uhq[qid]);
++
++	return IRQ_HANDLED;
 +}
 +
 +/*
-+ * On affected controllers, aborting a command in a submission queue does not
-+ * work while the link is in Auto-Hibern8. Disable Auto-Hibern8 and bring the
-+ * link out of Hibern8.
++ * Request one interrupt per non-poll MCQ completion queue using the
++ * "mcq-iag<N>" interrupt names wired to MCQ interrupt aggregation groups
++ * 0..N-1. Keep them disabled until the core calls .mcq_set_irq_state() after
++ * making the queues operational. Without enough interrupts, fall back to the
++ * main interrupt.
 + */
-+static int ufshcd_mcq_ah8_disable(struct ufs_hba *hba)
++static void ufs_dwc_google_request_cq_irqs(struct ufs_hba *hba)
 +{
-+	int ret;
++	struct platform_device *pdev = to_platform_device(hba->dev);
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	struct ufs_dwc_google_cq_irq *cq_irqs;
++	struct device *dev = hba->dev;
++	unsigned int nr_irqs, i;
++	int nr_avail, ret;
++	char *name;
 +
-+	if (!(hba->quirks & UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT) ||
-+	    !ufshcd_is_auto_hibern8_supported(hba))
-+		return 0;
++	nr_irqs = hba->nr_hw_queues - hba->nr_queues[HCTX_TYPE_POLL];
++	if (!nr_irqs)
++		return;
 +
-+	scoped_guard(mutex, &hba->ahit_mutex) {
-+		if (!ufshcd_is_link_active(hba))
-+			return -EIO;
-+		if (!hba->ahit_disable_depth++) {
-+			u32 ahit = ufshcd_readl(hba,
-+						REG_AUTO_HIBERNATE_IDLE_TIMER);
++	nr_avail = platform_irq_count(pdev) - 1;
++	if (nr_avail <= 0)
++		return;
 +
-+			hba->ahit_skip_restore =
-+				!FIELD_GET(UFSHCI_AHIBERN8_TIMER_MASK, ahit);
-+			if (!hba->ahit_skip_restore)
-+				ufshcd_writel(hba, 0,
-+					      REG_AUTO_HIBERNATE_IDLE_TIMER);
++	if (nr_irqs > FIELD_MAX(CQCFG_IAG_MASK) + 1) {
++		dev_warn(dev, "%u queues exceed %lu MCQ IAGs, using single interrupt\n",
++			 nr_irqs, FIELD_MAX(CQCFG_IAG_MASK) + 1);
++		return;
++	}
++
++	if (nr_avail < nr_irqs) {
++		dev_warn(dev, "%u queues but %d MCQ interrupts, using single interrupt\n",
++			 nr_irqs, nr_avail);
++		return;
++	}
++
++	cq_irqs = devm_kzalloc_objs(dev, *cq_irqs, nr_irqs);
++	if (!cq_irqs)
++		return;
++
++	for (i = 0; i < nr_irqs; i++) {
++		char irq_name[20];
++
++		snprintf(irq_name, sizeof(irq_name), "mcq-iag%u", i);
++		cq_irqs[i].hba = hba;
++		cq_irqs[i].qid = i;
++		cq_irqs[i].irq = platform_get_irq_byname(pdev, irq_name);
++		if (cq_irqs[i].irq < 0) {
++			ret = cq_irqs[i].irq;
++			goto err;
++		}
++
++		name = devm_kasprintf(dev, GFP_KERNEL, "%s-cq%u",
++				      dev_name(dev), i);
++		if (!name) {
++			ret = -ENOMEM;
++			goto err;
++		}
++		cq_irqs[i].name = name;
++
++		ret = devm_request_irq(dev, cq_irqs[i].irq,
++				       ufs_dwc_google_mcq_intr, IRQF_NO_AUTOEN,
++				       name, &cq_irqs[i]);
++		if (ret) {
++			devm_kfree(dev, name);
++			goto err;
 +		}
 +	}
 +
++	host->cq_irqs = cq_irqs;
++	host->nr_cq_irqs = nr_irqs;
++
 +	/*
-+	 * Disabling Auto-Hibern8 does not bring the link out of Hibern8, but
-+	 * the controller does that to process a UIC command.
++	 * Completions are signalled on the per-queue interrupts only, so keep
++	 * CQES and IAGES masked on the main interrupt.
 +	 */
-+	ret = ufshcd_dme_get(hba, UIC_ARG_MIB(PA_TACTIVATE), NULL);
-+	if (ret) {
-+		ufshcd_mcq_ah8_enable(hba);
-+		return ret < 0 ? ret : -EIO;
++	hba->quirks |= UFSHCD_QUIRK_MCQ_BROKEN_INTR;
++
++	return;
++
++err:
++	while (i--) {
++		devm_free_irq(dev, cq_irqs[i].irq, &cq_irqs[i]);
++		devm_kfree(dev, cq_irqs[i].name);
++	}
++	devm_kfree(dev, cq_irqs);
++	dev_warn(dev, "failed to request MCQ interrupts (%d), using single interrupt\n",
++		 ret);
++}
++
+ static int ufs_dwc_google_mcq_config_resource(struct ufs_hba *hba)
+ {
+ 	hba->mcq_base = hba->mmio_base + ufshcd_mcq_queue_cfg_addr(hba);
+@@ -485,6 +685,90 @@ static int ufs_dwc_google_op_runtime_config(struct ufs_hba *hba)
+ 	return 0;
+ }
+ 
++/*
++ * Steer each per-queue interrupt to the CPUs that blk-mq maps to its hardware
++ * queue, so that completions are handled on the submitting CPUs.
++ */
++static void ufs_dwc_google_set_cq_irq_affinity(struct ufs_hba *hba)
++{
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	struct blk_mq_tag_set *tag_set = &hba->host->tag_set;
++	const struct blk_mq_queue_map *map;
++	unsigned int i, type, cpu;
++	cpumask_var_t mask;
++	int ret;
++
++	if (!IS_ENABLED(CONFIG_SMP))
++		return;
++
++	if (!zalloc_cpumask_var(&mask, GFP_KERNEL))
++		return;
++
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		cpumask_clear(mask);
++		for (type = 0; type < tag_set->nr_maps; type++) {
++			map = &tag_set->map[type];
++			if (type == HCTX_TYPE_POLL || !map->nr_queues)
++				continue;
++
++			for_each_possible_cpu(cpu)
++				if (map->mq_map[cpu] == i)
++					cpumask_set_cpu(cpu, mask);
++		}
++
++		cpumask_and(mask, mask, cpu_online_mask);
++		if (cpumask_empty(mask))
++			continue;
++
++		ret = irq_set_affinity(host->cq_irqs[i].irq, mask);
++		if (ret)
++			dev_warn(hba->dev, "failed to set CQ%u IRQ affinity (%d)\n",
++				 i, ret);
++	}
++
++	free_cpumask_var(mask);
++}
++
++static int ufs_dwc_google_config_esi(struct ufs_hba *hba)
++{
++	struct ufs_dwc_google_host *host = ufshcd_get_variant(hba);
++	unsigned int i;
++
++	/*
++	 * Request the per-queue IRQs here rather than in mcq_config_resource()
++	 * so devres frees them before hba->uhq and MCQ DMA memory, and so an
++	 * SDB fallback never leaves unused IRQs registered.
++	 */
++	if (!host->cq_irqs_probed) {
++		ufs_dwc_google_request_cq_irqs(hba);
++		host->cq_irqs_probed = true;
++	}
++
++	if (!host->nr_cq_irqs)
++		return -EOPNOTSUPP;
++
++	ufs_dwc_google_mcq_set_irq_state(hba, false);
++
++	for (i = 0; i < host->nr_cq_irqs; i++) {
++		u32 events = ufshcd_mcq_read_cqis(hba, i);
++
++		if (events)
++			ufshcd_mcq_write_cqis(hba, events, i);
++
++		ufsmcq_writel(hba, CQCFG_IAGVLD | FIELD_PREP(CQCFG_IAG_MASK, i),
++			      ufshcd_mcq_cfg_offset(REG_CQCFG, i));
++		ufshcd_mcq_write_mcqiacr(hba, UFS_DWC_GOOGLE_MCQIACR_CONFIG, i);
++	}
++
++	/* The blk-mq queue map is known now. This also runs after host reset. */
++	if (!host->cq_irqs_affinity_set) {
++		ufs_dwc_google_set_cq_irq_affinity(hba);
++		host->cq_irqs_affinity_set = true;
 +	}
 +
 +	return 0;
 +}
 +
- /**
-  * ufshcd_mcq_sq_cleanup - Clean up submission queue resources
-  * associated with the pending command.
-@@ -597,7 +659,11 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
+ static const struct ufs_hba_variant_ops ufs_dwc_google_hba_vops = {
+ 	.name			= "ufs-dwc-google",
+ 	.init			= ufs_dwc_google_init,
+@@ -499,6 +783,8 @@ static const struct ufs_hba_variant_ops ufs_dwc_google_hba_vops = {
+ 	.device_reset		= ufs_dwc_google_device_reset,
+ 	.mcq_config_resource	= ufs_dwc_google_mcq_config_resource,
+ 	.op_runtime_config	= ufs_dwc_google_op_runtime_config,
++	.config_esi		= ufs_dwc_google_config_esi,
++	.mcq_set_irq_state	= ufs_dwc_google_mcq_set_irq_state,
+ };
  
- 	id = hwq->id;
+ static int ufs_dwc_google_probe(struct platform_device *pdev)
+@@ -513,8 +799,10 @@ static void ufs_dwc_google_shutdown(struct platform_device *pdev)
  
--	guard(mutex)(&hwq->sq_mutex);
-+	mutex_lock(&hwq->sq_mutex);
-+
-+	err = ufshcd_mcq_ah8_disable(hba);
-+	if (err)
-+		goto unlock;
+ 	host = ufshcd_get_variant(hba);
  
- 	/* stop the SQ fetching before working on it */
- 	err = ufshcd_mcq_sq_stop(hba, hwq);
-@@ -647,6 +713,10 @@ int ufshcd_mcq_sq_cleanup(struct ufs_hba *hba, int task_tag)
- 	if (ufshcd_mcq_sq_start(hba, hwq))
- 		err = -ETIMEDOUT;
- 
-+	ufshcd_mcq_ah8_enable(hba);
-+unlock:
-+	mutex_unlock(&hwq->sq_mutex);
-+
- 	return err;
+-	if (ufshcd_is_link_off(hba) && !hba->is_irq_enabled)
++	if (ufshcd_is_link_off(hba) && !hba->is_irq_enabled) {
++		ufs_dwc_google_enable_cq_irqs(host, false);
+ 		ufs_dwc_google_disable_aux(host);
++	}
  }
  
-@@ -696,6 +766,12 @@ static int ufshcd_mcq_sqe_search(struct ufs_hba *hba,
+ static int ufs_dwc_google_pm_suspend(struct device *dev,
+@@ -525,10 +813,13 @@ static int ufs_dwc_google_pm_suspend(struct device *dev,
+ 	int ret;
  
- 	mutex_lock(&hwq->sq_mutex);
+ 	host = ufshcd_get_variant(hba);
++	ufs_dwc_google_enable_cq_irqs(host, false);
  
-+	ret = ufshcd_mcq_ah8_disable(hba);
+ 	ret = suspend_fn(dev);
+-	if (ret)
 +	if (ret) {
-+		mutex_unlock(&hwq->sq_mutex);
++		ufs_dwc_google_enable_cq_irqs(host, true);
+ 		return ret;
++	}
+ 
+ 	if (!ufshcd_is_link_active(hba))
+ 		ufs_dwc_google_disable_aux(host);
+@@ -550,10 +841,15 @@ static int ufs_dwc_google_pm_resume(struct device *dev,
+ 		return ret;
+ 
+ 	ret = resume_fn(dev);
+-	if (ret && !ufshcd_is_link_active(hba))
+-		ufs_dwc_google_disable_aux(host);
++	if (ret) {
++		if (!ufshcd_is_link_active(hba))
++			ufs_dwc_google_disable_aux(host);
 +		return ret;
 +	}
 +
- 	ret = ufshcd_mcq_sq_stop(hba, hwq);
- 	if (ret)
- 		goto out;
-@@ -723,6 +799,7 @@ static int ufshcd_mcq_sqe_search(struct ufs_hba *hba,
++	ufs_dwc_google_enable_cq_irqs(host, true);
  
- out:
- 	ufshcd_mcq_sq_start(hba, hwq);
-+	ufshcd_mcq_ah8_enable(hba);
- 	mutex_unlock(&hwq->sq_mutex);
- 	return ret;
- }
-diff --git a/drivers/ufs/core/ufshcd.c b/drivers/ufs/core/ufshcd.c
-index fdf81a921e00..fe1719826a3d 100644
---- a/drivers/ufs/core/ufshcd.c
-+++ b/drivers/ufs/core/ufshcd.c
-@@ -4786,12 +4786,29 @@ int ufshcd_uic_hibern8_exit(struct ufs_hba *hba)
- }
- EXPORT_SYMBOL_GPL(ufshcd_uic_hibern8_exit);
- 
-+static void __ufshcd_configure_auto_hibern8(struct ufs_hba *hba)
-+{
-+	lockdep_assert_held(&hba->ahit_mutex);
-+
-+	if (!ufshcd_is_auto_hibern8_supported(hba))
-+		return;
-+
-+	if (hba->ahit_disable_depth) {
-+		hba->ahit_skip_restore = false;
-+		return;
-+	}
-+
-+	ufshcd_writel(hba, READ_ONCE(hba->ahit),
-+		      REG_AUTO_HIBERNATE_IDLE_TIMER);
-+}
-+
- static void ufshcd_configure_auto_hibern8(struct ufs_hba *hba)
- {
- 	if (!ufshcd_is_auto_hibern8_supported(hba))
- 		return;
- 
--	ufshcd_writel(hba, hba->ahit, REG_AUTO_HIBERNATE_IDLE_TIMER);
-+	guard(mutex)(&hba->ahit_mutex);
-+	__ufshcd_configure_auto_hibern8(hba);
+-	return ret;
++	return 0;
  }
  
- void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
-@@ -4807,16 +4824,14 @@ void ufshcd_auto_hibern8_update(struct ufs_hba *hba, u32 ahit)
- 			return;
- 		ufshcd_hold(hba);
- 		/*
--		 * Serialize with the host driver's AHIT control. Skip the
--		 * register write while the driver has AHIT forced off; the
--		 * driver programs hba->ahit back when it re-enables it.
-+		 * Serialize with core and host-driver AHIT control. Skip the
-+		 * register write while any path has AHIT forced off, as the
-+		 * last disabler programs hba->ahit back when it re-enables it.
- 		 * Mutex is taken here (not across the rpm calls above) so it
--		 * never blocks a resume that the driver's path may need.
-+		 * never blocks a resume that a disabler path may need.
- 		 */
--		mutex_lock(&hba->ahit_mutex);
--		if (!hba->ahit_disable_depth)
--			ufshcd_configure_auto_hibern8(hba);
--		mutex_unlock(&hba->ahit_mutex);
-+		scoped_guard(mutex, &hba->ahit_mutex)
-+			__ufshcd_configure_auto_hibern8(hba);
- 		ufshcd_release(hba);
- 		ufshcd_rpm_put_sync(hba);
- 	}
-diff --git a/include/ufs/ufshcd.h b/include/ufs/ufshcd.h
-index e10f671811cd..c0eb33845360 100644
---- a/include/ufs/ufshcd.h
-+++ b/include/ufs/ufshcd.h
-@@ -843,6 +843,16 @@ enum ufshcd_quirks {
- 	 * interruption, so write them with local interrupts disabled.
- 	 */
- 	UFSHCD_QUIRK_AH8_BREAKS_DME			= BIT_ULL(30),
-+
-+	/*
-+	 * Aborting a command in a submission queue does not work while the
-+	 * link is in Auto-Hibern8: a submission queue cleanup does not
-+	 * complete while the controller idles in Hibern8, and the submission
-+	 * queue runtime registers (SQRTC, SQCTI, SQRTS) can lose their
-+	 * contents in Hibern8 with power gating. Disable Auto-Hibern8 and
-+	 * bring the link out of Hibern8 while a submission queue is stopped.
-+	 */
-+	UFSHCD_QUIRK_AH8_BREAKS_SQ_ABORT		= BIT_ULL(31),
- };
- 
- enum ufshcd_caps {
-@@ -1001,6 +1011,9 @@ enum ufshcd_mcq_opr {
-  * @pm_lvl_min: minimum supported power management level.
-  * @pm_op_in_progress: whether or not a PM operation is in progress.
-  * @ahit: value of Auto-Hibernate Idle Timer register.
-+ * @ahit_mutex: serializes AHIT access across core, sysfs, and host drivers.
-+ * @ahit_disable_depth: nesting count of paths that have AHIT forced off.
-+ * @ahit_skip_restore: AHIT was disabled in hardware when first forced off.
-  * @outstanding_tasks: Bits representing outstanding task requests
-  * @outstanding_lock: Protects @outstanding_reqs.
-  * @outstanding_reqs: Bits representing outstanding transfer requests
-@@ -1158,14 +1171,21 @@ struct ufs_hba {
- 
- 	/* Auto-Hibernate Idle Timer register value */
- 	u32 ahit;
--	/* Serializes AHIT register access between sysfs and the host driver */
-+	/* Serializes AHIT access across core, sysfs, and host drivers */
- 	struct mutex ahit_mutex;
- 	/*
--	 * Nesting count of host-driver paths that have AHIT forced off.
--	 * Non-zero blocks sysfs AHIT writes; AHIT is reprogrammed only when
--	 * the last disabler drops it back to zero. Guarded by ahit_mutex.
-+	 * Nesting count of paths that have AHIT forced off. Non-zero blocks
-+	 * AHIT writes from sysfs and ufshcd_configure_auto_hibern8(). AHIT is
-+	 * reprogrammed only when the last disabler drops it back to zero.
-+	 * Guarded by ahit_mutex.
- 	 */
- 	int ahit_disable_depth;
-+	/*
-+	 * Set when the first disabler observed AHIT disabled in hardware so
-+	 * releasing the last disable does not arm AHIT early. Cleared by
-+	 * __ufshcd_configure_auto_hibern8(). Guarded by ahit_mutex.
-+	 */
-+	bool ahit_skip_restore;
- 
- 	unsigned long outstanding_tasks;
- 	spinlock_t outstanding_lock;
+ static int ufs_dwc_google_system_suspend(struct device *dev)
 
 -- 
 2.98.0.rc2.307.g244b56dba8-goog
