@@ -2,55 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16229606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:32:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71136606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:44:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k5jzW2ac
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JICFzSwt;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=antcdOoP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	Message-ID:Subject:To:From:Date:Reply-To:Cc:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IhzLNEXeDDbiAevTi9+eN7jpJb+dzhy5dKpL2zvb1GA=; b=k5jzW2acdBf66b9cWV26WueWxJ
-	oyWvdiEWdJ2BqbpB2yzTF+q09hNG8LxTURNI/o+DHW11ZsHlmfX2gmFkOpqAAOVHOSUsjvCB0u5Cb
-	m1TcNt55Oq2E2qJ4HojSumOvzDfvUYcX6qUmh1Azm/DaPhvUJTPFgA5hZAVqO+H5pyFur2J4t82Am
-	/tkWx1ryP3GfvvS6Qok8IeUbvgDNlAJaA4856nLemxHy9R0Bml6xvHNnUSA7/NQhCUFzBPq+lNGOa
-	xruRswsG5FkL/TkhUaCQi94kPcpX5nyTRip65avfQJ9F5Zy4hAgUdlzNmwUjTD2HpYOjDt3QAFzTS
-	ozdS6f3A==;
+	bh=5v9RrJJuQUiiH0KedqRr0zD8vW/TxXvq0MSW5JuZW7o=; b=JICFzSwtN205deKjoFmxl5K62y
+	oJtQJF2uqA3XH26dXUON8fQXDGdu/yy54let6fjh6uzaIpmQK+3OOPwXzm0xIhGJfC9f7S5yx3A50
+	18UUl/mrRTDxH9uie9vBmGd54eXRFbcbmBnKobDVrLGG7a/iqEoKSo2wIr4ysPfLNjxuAoSfHVNbV
+	yhI82txk+airhxY+FoF015bGpCoydcmprUlWN8NDHb4Bd6oTAeb0wjuH5Wv5rzRwobKhl+avDKjyc
+	2xb5qje4Hmb6zIIl4SOvW2enm8RuBSst5KhkHPYcrPfoUHcE7g/sdyDbmrwJzLnW8AMR+uaZzgQBg
+	9hIowsBw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQ0x-0000000HMpW-3nGk;
-	Sat, 26 Dec 2026 11:32:43 +0000
-Received: from pidgin.makrotopia.org ([2a07:2ec0:3002::65])
+	id 1xhQCG-0000000HNJg-0Z2m;
+	Sat, 26 Dec 2026 11:44:24 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQ0u-0000000HMp8-46cM
-	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 11:32:42 +0000
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.3)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xhQ0q-000000000M4-0Fhk;
-	Sat, 26 Dec 2026 11:32:36 +0000
-Date: Sat, 26 Dec 2026 11:32:33 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Subject: [PATCH] dmaengine: sun6i-dma: Set the DMA mask to the address width
-Message-ID: <60c21975d903a4db8bb208934bebe8627efe2afb.1798166339.git.daniel@makrotopia.org>
+	id 1xhQCF-0000000HNJX-1fCE;
+	Sat, 26 Dec 2026 11:44:23 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 1BB2F438C9;
+	Sat, 26 Dec 2026 11:44:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EF0021F000D9;
+	Sat, 26 Dec 2026 11:44:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798285463;
+	bh=5v9RrJJuQUiiH0KedqRr0zD8vW/TxXvq0MSW5JuZW7o=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=antcdOoPS/rlJG8s6PbLO4SF5S4zob9+nDxiI/Wf8YrLLF9WakpOlJ/NUOH7QEhW/
+	 IBKC4piZpc7+1C6AIh80+HSscK5IWayZPGW9eWbOq2BFJBeIYSkRxZSJuBLS/8JQ9k
+	 xHgfY+BJcPaaLQZyoBh6KGZDXZuswY/76bhRTh+4D4P0yFRLVHL0dzc6jhXkQeLH+R
+	 uAF9wempA+nS14C3d0XUs+CycPxia6GVbbIgHUyK4d0IBAVeRzw1uPoK2V5skuHPUg
+	 qk7VzC6KkKlIlduJKhY70oSsxd3IX9A1cyYeMQssUQBY3jCszpUlibooBg4fuG+wdu
+	 VpjLhah7aR/mQ==
+Date: Sat, 26 Dec 2026 12:44:19 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] net: airoha: ppe: track PPE flow slot ownership
+Message-ID: <ay-ok7JlSrJDt7o1@lore-qca>
+References: <20261225025725.103374-1-yyh94306@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="wNPIlCSDV7EUy1LX"
 Content-Disposition: inline
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_033241_056773_1732ECF2 
-X-CRM114-Status: GOOD (  14.18  )
-X-Spam-Score: -1.9 (-)
+In-Reply-To: <20261225025725.103374-1-yyh94306@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -61,78 +71,531 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-21.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The A100 and A733 configurations, used by the A100, D1, H616, A523 and
-A733, write the high bits of the source and destination addresses into
-the para word of each LLI, but the driver never sets a DMA mask. The
-device keeps the default 32-bit mask, so every buffer above 4 GiB is
-bounced through swiotlb, which maps at most 256 KiB at once
-(IO_TLB_SEGSIZE slots of 2 KiB). On the Orange Pi 4 Pro, whose RAM
-extends above 4 GiB, SPI NOR reads with larger buffers fail with -EIO.
+--wNPIlCSDV7EUy1LX
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Set the streaming mask to 32 bits plus the width of the narrower high
-address field: GENMASK(17, 16) and GENMASK(19, 18) give 34 bits,
-GENMASK(13, 11) and GENMASK(17, 15) give 35 bits, and configurations
-without the fields stay at 32 bits. The coherent mask stays at its
-32-bit default, which keeps the LLIs reachable through the 32-bit link
-address the driver programs.
+> When a hardware PPE entry ages out and transitions out of BIND, a new L3
+> flow or L2 subflow can reuse the same hardware slot while the previous
+> software flow entry still caches that slot index in e->hash.
+>=20
+> This causes three bugs:
+> 1. When the stale software entry is torn down,
+>    airoha_ppe_foe_remove_flow() unconditionally invalidates e->hash and
+>    clobbers the active flow that reused the slot.
+> 2. In airoha_ppe_foe_flow_l2_entry_update(), a stale FLOW_TYPE_L2_SUBFLOW
+>    (whose software e->data is zeroed and cannot be verified with
+>    airoha_ppe_foe_compare_entry()) reads the replacement flow's BIND
+>    state and fresh timestamp, keeping the dead subflow alive.
+> 3. In airoha_ppe_flow_update_stats() (called from both
+>    airoha_ppe_flow_offload_stats() and airoha_ppe_flow_offload_destroy()),
+>    e->hash is read without ppe_lock and without verifying ownership (or
+>    FLOW_TYPE_L4), so concurrent slot reassignment can attribute a
+>    replacement flow's counters or read an invalidated sentinel.
 
-Fixes: ec31c5c59492 ("dmaengine: sun6i: Add support for 34-bit physical addresses")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-Tool use: the cause analysis and the patch were produced with an AI
-coding assistant (Claude Code). One session traced the failing SPI NOR
-reads on the Orange Pi 4 Pro to swiotlb bouncing; this one was asked to
-let the driver declare its address width. The widths are taken from the
-high address field masks in the driver. Compile-tested for arm64
-(defconfig, W=1). Tested on the Orange Pi 4 Pro (A733, 4 GiB of RAM,
-1 GiB of it above 4 GiB) on 6.18.68: full-chip SPI NOR reads with
-512 KiB and 1 MiB buffers, which failed with -EIO before, now complete
-and match.
----
- drivers/dma/sun6i-dma.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+I do not think this is the right way to fix the above problems. Can you ple=
+ase
+check/test the last three patches available in [0]? Please note I have not
+tested the above changes. Thanks in advance.
 
-diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 3b849833e08f4..c274de5c7c9aa 100644
---- a/drivers/dma/sun6i-dma.c
-+++ b/drivers/dma/sun6i-dma.c
-@@ -1386,6 +1386,14 @@ static const struct of_device_id sun6i_dma_match[] = {
- };
- MODULE_DEVICE_TABLE(of, sun6i_dma_match);
- 
-+static u64 sun6i_dma_addr_mask(const struct sun6i_dma_config *cfg)
-+{
-+	unsigned int src_bits = hweight32(cfg->src_high_addr_mask);
-+	unsigned int dst_bits = hweight32(cfg->dst_high_addr_mask);
-+
-+	return DMA_BIT_MASK(32 + min(src_bits, dst_bits));
-+}
-+
- static int sun6i_dma_probe(struct platform_device *pdev)
- {
- 	struct device_node *np = pdev->dev.of_node;
-@@ -1441,6 +1449,12 @@ static int sun6i_dma_probe(struct platform_device *pdev)
- 
- 	dma_set_max_seg_size(&pdev->dev, SZ_32M - 1);
- 
-+	ret = dma_set_mask(&pdev->dev, sun6i_dma_addr_mask(sdc->cfg));
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to set DMA mask\n");
-+		return ret;
-+	}
-+
- 	dma_cap_set(DMA_PRIVATE, sdc->slave.cap_mask);
- 	dma_cap_set(DMA_MEMCPY, sdc->slave.cap_mask);
- 	dma_cap_set(DMA_SLAVE, sdc->slave.cap_mask);
+Regards,
+Lorenzo
 
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
--- 
-2.56.1
+[0] https://github.com/LorenzoBianconi/net-next/tree/b4/airoha-ppe-flow-fix=
+es
+
+>=20
+> In addition, airoha_ppe_foe_commit_entry() mutates hwe before checking
+> whether eth->npu is still present, and its callers ignore commit errors.
+>=20
+> Track the active software owner of each hardware PPE slot in
+> ppe->foe_owner[] under ppe_lock:
+> - Check eth->npu before mutating hwe for non-INVALID commits in
+>   airoha_ppe_foe_commit_entry() (while still allowing INVALID teardown
+>   writes when eth->npu is absent), and report whether hardware flow
+>   stats were reset.
+> - In airoha_ppe_foe_insert_entry(), check slot ownership and the
+>   subflow's own hardware slot state before retiring a stale subflow
+>   (clearing ppe->foe_owner[] before resetting e->hash so removal never
+>   leaves a dangling owner pointer), preserve upstream oldest-match L4
+>   rule selection and commit the selected entry once. When moving an L4
+>   entry to a new hash, invalidate any still-BIND old slot first and
+>   abort on failure so the old slot remains tracked for teardown.
+> - Claim ownership whenever a hardware commit was actually issued (i.e.
+>   err !=3D -ENODEV, including an SRAM ACK timeout whose write may still
+>   complete late), detaching any displaced prior owner, starting
+>   e->stats at zero when hardware counters were reset (avoiding lost
+>   early packets or post-reset underflow) or snapshotting the current
+>   counter baseline when they were not reset, and freeing a subflow
+>   entry on -ENODEV.
+> - Invalidate hardware state in airoha_ppe_foe_remove_flow() only when
+>   the entry still owns ppe->foe_owner[e->hash] (always clearing the
+>   pointer before the caller frees e).
+> - Verify ownership under ppe_lock in airoha_ppe_foe_flow_l2_entry_update()
+>   and airoha_ppe_foe_flow_entry_update(), collecting the final L4
+>   counter delta for a matching tuple before detaching aged-out non-BIND
+>   entries without overwriting e->data.ib1 with UNBIND.
+>=20
+> The slot-reuse race was spotted by code inspection while auditing
+> Airoha AN7581 PPE offload lifetimes; compile-tested against net with
+> aarch64 GCC 15.3.0 -Werror and hardware-verified on an Airoha AN7581
+> board (Gemtek XR1710G, Linux 6.18.68) with 61 bidirectional IPv4 NAT
+> flowtable-offloaded flows (122 hardware BND PPE entries, 39k+ packets
+> sustained plus 60-flow churn) binding, updating, and tearing down
+> cleanly to 0 entries without kernel warnings.
+>=20
+> Fixes: 00a7678310fe ("net: airoha: Introduce flowtable offload support")
+> Fixes: cd53f622611f ("net: airoha: Add L2 hw acceleration support")
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> ---
+>  drivers/net/ethernet/airoha/airoha_eth.h |   1 +
+>  drivers/net/ethernet/airoha/airoha_ppe.c | 211 ++++++++++++++++++-----
+>  2 files changed, 166 insertions(+), 46 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/ether=
+net/airoha/airoha_eth.h
+> index d270729..5699b4d 100644
+> --- a/drivers/net/ethernet/airoha/airoha_eth.h
+> +++ b/drivers/net/ethernet/airoha/airoha_eth.h
+> @@ -637,6 +637,7 @@ struct airoha_ppe {
+> =20
+>  	struct rhashtable l2_flows;
+> =20
+> +	struct airoha_flow_table_entry **foe_owner;
+>  	struct hlist_head *foe_flow;
+>  	u16 *foe_check_time;
+> =20
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
+net/airoha/airoha_ppe.c
+> index e1f7a90..ee1550a 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+> @@ -630,7 +630,7 @@ static void airoha_ppe_foe_flow_stats_reset(struct ai=
+roha_ppe *ppe,
+>  		airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, i);
+>  }
+> =20
+> -static void airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
+> +static bool airoha_ppe_foe_flow_stats_update(struct airoha_ppe *ppe,
+>  					     struct airoha_npu *npu,
+>  					     struct airoha_foe_entry *hwe,
+>  					     u32 hash)
+> @@ -642,13 +642,13 @@ static void airoha_ppe_foe_flow_stats_update(struct=
+ airoha_ppe *ppe,
+> =20
+>  	ppe_num_stats_entries =3D airoha_ppe_get_total_num_stats_entries(ppe);
+>  	if (ppe_num_stats_entries < 0)
+> -		return;
+> +		return false;
+> =20
+>  	if (airoha_ppe_foe_get_flow_stats_index(ppe, hash, &index))
+> -		return;
+> +		return false;
+> =20
+>  	if (index >=3D ppe_num_stats_entries)
+> -		return;
+> +		return false;
+> =20
+>  	if (type =3D=3D PPE_PKT_TYPE_BRIDGE) {
+>  		data =3D &hwe->bridge.data;
+> @@ -666,7 +666,7 @@ static void airoha_ppe_foe_flow_stats_update(struct a=
+iroha_ppe *ppe,
+> =20
+>  	pse_port =3D FIELD_GET(AIROHA_FOE_IB2_PSE_PORT, *ib2);
+>  	if (pse_port =3D=3D FE_PSE_PORT_CDM4)
+> -		return;
+> +		return false;
+> =20
+>  	airoha_ppe_foe_flow_stat_entry_reset(ppe, npu, index);
+> =20
+> @@ -683,6 +683,8 @@ static void airoha_ppe_foe_flow_stats_update(struct a=
+iroha_ppe *ppe,
+>  		  AIROHA_FOE_IB2_PSE_QOS);
+>  	*ib2 |=3D FIELD_PREP(AIROHA_FOE_IB2_PSE_PORT, 6) |
+>  		FIELD_PREP(AIROHA_FOE_IB2_NBQ, nbq);
+> +
+> +	return true;
+>  }
+> =20
+>  static struct airoha_foe_entry *
+> @@ -769,32 +771,39 @@ static int airoha_ppe_foe_commit_sram_entry(struct =
+airoha_ppe *ppe, u32 hash)
+> =20
+>  static int airoha_ppe_foe_commit_entry(struct airoha_ppe *ppe,
+>  				       struct airoha_foe_entry *e,
+> -				       u32 hash, bool rx_wlan)
+> +				       u32 hash, bool rx_wlan,
+> +				       bool *stats_reset)
+>  {
+>  	u32 sram_num_entries =3D airoha_ppe_get_total_sram_num_entries(ppe);
+>  	struct airoha_foe_entry *hwe =3D ppe->foe + hash * sizeof(*hwe);
+>  	u32 ts =3D airoha_ppe_get_timestamp(ppe);
+>  	struct airoha_eth *eth =3D ppe->eth;
+>  	struct airoha_npu *npu;
+> +	bool invalid =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, e->ib1) =3D=3D
+> +		       AIROHA_FOE_STATE_INVALID;
+> +	bool reset =3D false;
+>  	int err =3D 0;
+> =20
+> -	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
+> -	wmb();
+> -
+> -	e->ib1 &=3D ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
+> -	e->ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
+> -	hwe->ib1 =3D e->ib1;
+> -
+>  	rcu_read_lock();
+> =20
+>  	npu =3D rcu_dereference(eth->npu);
+> -	if (!npu) {
+> +	if (!npu && !invalid) {
+>  		err =3D -ENODEV;
+>  		goto unlock;
+>  	}
+> =20
+> -	if (!rx_wlan)
+> -		airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
+> +	memcpy(&hwe->d, &e->d, sizeof(*hwe) - sizeof(hwe->ib1));
+> +	/* Ensure entry payload is visible before publishing ib1. */
+> +	wmb();
+> +
+> +	e->ib1 &=3D ~AIROHA_FOE_IB1_BIND_TIMESTAMP;
+> +	e->ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_TIMESTAMP, ts);
+> +	hwe->ib1 =3D e->ib1;
+> +
+> +	if (npu && !rx_wlan)
+> +		reset =3D airoha_ppe_foe_flow_stats_update(ppe, npu, hwe, hash);
+> +	if (stats_reset)
+> +		*stats_reset =3D reset;
+> =20
+>  	if (hash < sram_num_entries)
+>  		err =3D airoha_ppe_foe_commit_sram_entry(ppe, hash);
+> @@ -804,6 +813,61 @@ unlock:
+>  	return err;
+>  }
+> =20
+> +static int airoha_ppe_foe_invalidate_old_slot(struct airoha_ppe *ppe,
+> +					      struct airoha_flow_table_entry *e,
+> +					      u32 new_hash)
+> +{
+> +	struct airoha_foe_entry *old_hwe;
+> +
+> +	lockdep_assert_held(&ppe_lock);
+> +
+> +	if (e->hash =3D=3D 0xffff || e->hash =3D=3D new_hash ||
+> +	    ppe->foe_owner[e->hash] !=3D e)
+> +		return 0;
+> +
+> +	old_hwe =3D airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+> +	if (!old_hwe)
+> +		return -EIO;
+> +
+> +	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, old_hwe->ib1) =3D=3D
+> +	    AIROHA_FOE_STATE_BIND) {
+> +		struct airoha_foe_entry invalid =3D *old_hwe;
+> +		int err;
+> +
+> +		invalid.ib1 &=3D ~AIROHA_FOE_IB1_BIND_STATE;
+> +		invalid.ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> +					  AIROHA_FOE_STATE_INVALID);
+> +		err =3D airoha_ppe_foe_commit_entry(ppe, &invalid, e->hash,
+> +						  true, NULL);
+> +		if (err)
+> +			return err;
+> +	}
+> +
+> +	ppe->foe_owner[e->hash] =3D NULL;
+> +	e->hash =3D 0xffff;
+> +
+> +	return 0;
+> +}
+> +
+> +static void airoha_ppe_foe_set_owner(struct airoha_ppe *ppe,
+> +				     struct airoha_flow_table_entry *e,
+> +				     u32 hash, bool stats_reset)
+> +{
+> +	struct airoha_flow_table_entry *prev;
+> +
+> +	lockdep_assert_held(&ppe_lock);
+> +
+> +	prev =3D ppe->foe_owner[hash];
+> +	if (prev && prev !=3D e)
+> +		prev->hash =3D 0xffff;
+> +
+> +	ppe->foe_owner[hash] =3D e;
+> +	e->hash =3D hash;
+> +	memset(&e->stats, 0, sizeof(e->stats));
+> +	if (e->type =3D=3D FLOW_TYPE_L4 && !stats_reset)
+> +		airoha_ppe_foe_entry_get_stats(ppe, hash, &e->stats);
+> +}
+> +
+>  static void airoha_ppe_foe_remove_flow(struct airoha_ppe *ppe,
+>  				       struct airoha_flow_table_entry *e)
+>  {
+> @@ -811,10 +875,15 @@ static void airoha_ppe_foe_remove_flow(struct airoh=
+a_ppe *ppe,
+> =20
+>  	hlist_del_init(&e->list);
+>  	if (e->hash !=3D 0xffff) {
+> -		e->data.ib1 &=3D ~AIROHA_FOE_IB1_BIND_STATE;
+> -		e->data.ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> -					  AIROHA_FOE_STATE_INVALID);
+> -		airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash, false);
+> +		if (ppe->foe_owner[e->hash] =3D=3D e) {
+> +			e->data.ib1 &=3D ~AIROHA_FOE_IB1_BIND_STATE;
+> +			e->data.ib1 |=3D FIELD_PREP(AIROHA_FOE_IB1_BIND_STATE,
+> +						  AIROHA_FOE_STATE_INVALID);
+> +			airoha_ppe_foe_commit_entry(ppe, &e->data, e->hash,
+> +						    false, NULL);
+> +			/* Always detach owner before the caller frees e. */
+> +			ppe->foe_owner[e->hash] =3D NULL;
+> +		}
+>  		e->hash =3D 0xffff;
+>  	}
+>  	if (e->type =3D=3D FLOW_TYPE_L2_SUBFLOW) {
+> @@ -858,7 +927,8 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_ppe=
+ *ppe,
+>  	u32 mask =3D AIROHA_FOE_IB1_BIND_PACKET_TYPE | AIROHA_FOE_IB1_BIND_UDP;
+>  	struct airoha_foe_entry *hwe_p, hwe;
+>  	struct airoha_flow_table_entry *f;
+> -	int type;
+> +	bool stats_reset;
+> +	int type, err;
+> =20
+>  	hwe_p =3D airoha_ppe_foe_get_entry_locked(ppe, hash);
+>  	if (!hwe_p)
+> @@ -868,10 +938,6 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_pp=
+e *ppe,
+>  	if (!f)
+>  		return -ENOMEM;
+> =20
+> -	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
+> -	f->type =3D FLOW_TYPE_L2_SUBFLOW;
+> -	f->hash =3D hash;
+> -
+>  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
+>  	hwe.ib1 =3D (hwe.ib1 & mask) | (e->data.ib1 & ~mask);
+> =20
+> @@ -894,19 +960,28 @@ airoha_ppe_foe_commit_subflow_entry(struct airoha_p=
+pe *ppe,
+>  	}
+> =20
+>  	hwe.bridge.data =3D e->data.bridge.data;
+> -	airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan);
+> +	err =3D airoha_ppe_foe_commit_entry(ppe, &hwe, hash, rx_wlan,
+> +					  &stats_reset);
+> +	if (err =3D=3D -ENODEV) {
+> +		kfree(f);
+> +		return err;
+> +	}
+> =20
+> -	return 0;
+> +	hlist_add_head(&f->l2_subflow_node, &e->l2_flows);
+> +	f->type =3D FLOW_TYPE_L2_SUBFLOW;
+> +	f->hash =3D 0xffff;
+> +	airoha_ppe_foe_set_owner(ppe, f, hash, stats_reset);
+> +
+> +	return err;
+>  }
+> =20
+>  static void airoha_ppe_foe_insert_entry(struct airoha_ppe *ppe,
+>  					struct sk_buff *skb,
+>  					u32 hash, bool rx_wlan)
+>  {
+> -	struct airoha_flow_table_entry *e;
+> +	struct airoha_flow_table_entry *e, *target =3D NULL;
+>  	struct airoha_foe_bridge br =3D {};
+>  	struct airoha_foe_entry *hwe;
+> -	bool commit_done =3D false;
+>  	struct hlist_node *n;
+>  	u32 index, state;
+> =20
+> @@ -923,8 +998,21 @@ static void airoha_ppe_foe_insert_entry(struct airoh=
+a_ppe *ppe,
+>  	index =3D airoha_ppe_foe_get_entry_hash(ppe, hwe);
+>  	hlist_for_each_entry_safe(e, n, &ppe->foe_flow[index], list) {
+>  		if (e->type =3D=3D FLOW_TYPE_L2_SUBFLOW) {
+> -			state =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe->ib1);
+> +			struct airoha_foe_entry *sub_hwe;
+> +
+> +			if (e->hash =3D=3D 0xffff ||
+> +			    ppe->foe_owner[e->hash] !=3D e) {
+> +				airoha_ppe_foe_remove_flow(ppe, e);
+> +				continue;
+> +			}
+> +			sub_hwe =3D airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+> +			if (!sub_hwe)
+> +				continue;
+> +
+> +			state =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE,
+> +					  READ_ONCE(sub_hwe->ib1));
+>  			if (state !=3D AIROHA_FOE_STATE_BIND) {
+> +				ppe->foe_owner[e->hash] =3D NULL;
+>  				e->hash =3D 0xffff;
+>  				airoha_ppe_foe_remove_flow(ppe, e);
+>  			}
+> @@ -934,13 +1022,19 @@ static void airoha_ppe_foe_insert_entry(struct air=
+oha_ppe *ppe,
+>  		if (!airoha_ppe_foe_compare_entry(e, hwe))
+>  			continue;
+> =20
+> -		airoha_ppe_foe_commit_entry(ppe, &e->data, hash, rx_wlan);
+> -		commit_done =3D true;
+> -		e->hash =3D hash;
+> +		target =3D e;
+>  	}
+> =20
+> -	if (commit_done)
+> +	if (target) {
+> +		bool stats_reset;
+> +
+> +		if (!airoha_ppe_foe_invalidate_old_slot(ppe, target, hash) &&
+> +		    airoha_ppe_foe_commit_entry(ppe, &target->data, hash,
+> +						rx_wlan, &stats_reset) !=3D -ENODEV)
+> +			airoha_ppe_foe_set_owner(ppe, target, hash,
+> +						 stats_reset);
+>  		goto unlock;
+> +	}
+> =20
+>  	airoha_ppe_foe_set_bridge_addrs(&br, eth_hdr(skb));
+>  	e =3D rhashtable_lookup_fast(&ppe->l2_flows, &br,
+> @@ -1025,6 +1119,12 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_=
+ppe *ppe,
+>  		u32 ib1, state;
+>  		int idle;
+> =20
+> +		if (iter->hash =3D=3D 0xffff ||
+> +		    ppe->foe_owner[iter->hash] !=3D iter) {
+> +			airoha_ppe_foe_remove_flow(ppe, iter);
+> +			continue;
+> +		}
+> +
+>  		hwe =3D airoha_ppe_foe_get_entry_locked(ppe, iter->hash);
+>  		if (!hwe)
+>  			continue;
+> @@ -1032,6 +1132,7 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_p=
+pe *ppe,
+>  		ib1 =3D READ_ONCE(hwe->ib1);
+>  		state =3D FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, ib1);
+>  		if (state !=3D AIROHA_FOE_STATE_BIND) {
+> +			ppe->foe_owner[iter->hash] =3D NULL;
+>  			iter->hash =3D 0xffff;
+>  			airoha_ppe_foe_remove_flow(ppe, iter);
+>  			continue;
+> @@ -1048,9 +1149,11 @@ airoha_ppe_foe_flow_l2_entry_update(struct airoha_=
+ppe *ppe,
+>  }
+> =20
+>  static void airoha_ppe_foe_flow_entry_update(struct airoha_ppe *ppe,
+> -					     struct airoha_flow_table_entry *e)
+> +					     struct airoha_flow_table_entry *e,
+> +					     struct flow_cls_offload *f)
+>  {
+>  	struct airoha_foe_entry *hwe_p, hwe =3D {};
+> +	struct airoha_foe_stats64 stats =3D {};
+> =20
+>  	spin_lock_bh(&ppe_lock);
+> =20
+> @@ -1062,12 +1165,30 @@ static void airoha_ppe_foe_flow_entry_update(stru=
+ct airoha_ppe *ppe,
+>  	if (e->hash =3D=3D 0xffff)
+>  		goto unlock;
+> =20
+> +	if (ppe->foe_owner[e->hash] !=3D e) {
+> +		e->hash =3D 0xffff;
+> +		goto unlock;
+> +	}
+> +
+>  	hwe_p =3D airoha_ppe_foe_get_entry_locked(ppe, e->hash);
+>  	if (!hwe_p)
+>  		goto unlock;
+> =20
+>  	memcpy(&hwe, hwe_p, sizeof(*hwe_p));
+>  	if (!airoha_ppe_foe_compare_entry(e, &hwe)) {
+> +		ppe->foe_owner[e->hash] =3D NULL;
+> +		e->hash =3D 0xffff;
+> +		goto unlock;
+> +	}
+> +
+> +	airoha_ppe_foe_entry_get_stats(ppe, e->hash, &stats);
+> +	f->stats.pkts +=3D (stats.packets - e->stats.packets);
+> +	f->stats.bytes +=3D (stats.bytes - e->stats.bytes);
+> +	e->stats =3D stats;
+> +
+> +	if (FIELD_GET(AIROHA_FOE_IB1_BIND_STATE, hwe.ib1) !=3D
+> +	    AIROHA_FOE_STATE_BIND) {
+> +		ppe->foe_owner[e->hash] =3D NULL;
+>  		e->hash =3D 0xffff;
+>  		goto unlock;
+>  	}
+> @@ -1078,9 +1199,10 @@ unlock:
+>  }
+> =20
+>  static int airoha_ppe_entry_idle_time(struct airoha_ppe *ppe,
+> -				      struct airoha_flow_table_entry *e)
+> +				      struct airoha_flow_table_entry *e,
+> +				      struct flow_cls_offload *f)
+>  {
+> -	airoha_ppe_foe_flow_entry_update(ppe, e);
+> +	airoha_ppe_foe_flow_entry_update(ppe, e, f);
+> =20
+>  	return airoha_ppe_get_entry_idle_time(ppe, e->data.ib1);
+>  }
+> @@ -1289,17 +1411,9 @@ static void airoha_ppe_flow_update_stats(struct ai=
+roha_eth *eth,
+>  					 struct flow_cls_offload *f,
+>  					 struct airoha_flow_table_entry *e)
+>  {
+> -	u32 idle =3D airoha_ppe_entry_idle_time(eth->ppe, e);
+> +	u32 idle =3D airoha_ppe_entry_idle_time(eth->ppe, e, f);
+> =20
+>  	f->stats.lastused =3D jiffies - idle * HZ;
+> -	if (e->hash !=3D 0xffff) {
+> -		struct airoha_foe_stats64 stats =3D {};
+> -
+> -		airoha_ppe_foe_entry_get_stats(eth->ppe, e->hash, &stats);
+> -		f->stats.pkts +=3D (stats.packets - e->stats.packets);
+> -		f->stats.bytes +=3D (stats.bytes - e->stats.bytes);
+> -		e->stats =3D stats;
+> -	}
+>  }
+> =20
+>  static int airoha_ppe_flow_offload_destroy(struct airoha_eth *eth,
+> @@ -1625,6 +1739,11 @@ int airoha_ppe_init(struct airoha_eth *eth)
+>  	if (!ppe->foe)
+>  		return -ENOMEM;
+> =20
+> +	ppe->foe_owner =3D devm_kcalloc(eth->dev, ppe_num_entries,
+> +				      sizeof(*ppe->foe_owner), GFP_KERNEL);
+> +	if (!ppe->foe_owner)
+> +		return -ENOMEM;
+> +
+>  	ppe->foe_flow =3D devm_kzalloc(eth->dev,
+>  				     ppe_num_entries * sizeof(*ppe->foe_flow),
+>  				     GFP_KERNEL);
+> --=20
+> 2.43.0
+>=20
+
+--wNPIlCSDV7EUy1LX
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCay+okwAKCRA6cBh0uS2t
+rMCLAQCE0rSGsjH7P8nmycOGQIdg02SVUj8ksnWae2B2UzJ87wD9E8UC5Xa9xh+z
+BrsVoBinfNaW1yIi1XjueFzrIxtySwA=
+=6kSK
+-----END PGP SIGNATURE-----
+
+--wNPIlCSDV7EUy1LX--
 
