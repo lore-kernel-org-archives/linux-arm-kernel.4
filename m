@@ -2,105 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C5DB606A33A
-	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:47:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5647606A327
+	for <linux-arm-kernel@archiver.kernel.org>; Sat, 26 Dec 2026 11:48:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kSbJwj9c;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aJHyFKUL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NY0ykhan;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cHwBZXBN
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KREEwoQOm0uSVQ588jtNEAQhcPVA0J0aJE6vhUj8v3k=; b=kSbJwj9ccKKj4WkJu2xDv70YRl
-	+5kjS4XIhmQ5XMRr9xaXHqitucTfIGwFe7Ur0SFU6kXF1z34mTVzYIY5feDuLGZ0iBI/8CwyGuvds
-	NchSzTfbk+YuIyj9/PuQwX2+w0ExTWCwKgLKvgEUhHcYAs8gwB3U+347LQW+Oux4AqiPnpTSs49in
-	2tbfxYU14vHENgeVOC5ai12/BsiSwPIgPUxIu63tAzu/E7aaRhSSB108Lvl2Zwx+HB4ET6TaNbQ5A
-	SWJdRSHyvVcqHYGLjZItx4TWbb3Qm7nzKJ12knUY7aQeB8MBTcY9hYFu9QDr5puta6agmeoqhtAD4
-	SApJwKPw==;
+	bh=lPU2QS3zGCZbS3LzojWyMKIpXVjojq7nGiwi1leqXy8=; b=NY0ykhanfyzSHwqtCbaW+C26Ew
+	Gf4QtyECnpv96AzssQGatLACvioSPU79cpkSKizHahHj7BZNFlaWpophlrAkziavFG3r6R1vGrrGM
+	GDtJPejyl8Ugz9IrXoFpAQH4jBH6vQZfTZaXRIxmnJkdrytpLG01szYzHL932QmtVEtk6pLA+Odn/
+	/wFa9/exkNoVNM5LGb/ZaIZyxyMe+r1DiOWRF5ntxrL/Iuc1QZ9/2fIaiawVtB5vRQQ+hmGzRCi5e
+	y2IAzm1jhDyGeU1wKw7few9qy2OTydOZa6pDVFArGgo7xn34x2ZF0JFTevqlT/pUu/BKG6K6WqT6N
+	JDW1oKww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQFC-0000000HNVC-1BrS;
-	Sat, 26 Dec 2026 11:47:26 +0000
+	id 1xhQFq-0000000HNiR-2PwQ;
+	Sat, 26 Dec 2026 11:48:06 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhQFA-0000000HNUa-0ENd
+	id 1xhQFm-0000000HNhA-3P45
 	for linux-arm-kernel@lists.infradead.org;
-	Sat, 26 Dec 2026 11:47:24 +0000
+	Sat, 26 Dec 2026 11:48:02 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B699743EBD;
-	Sat, 26 Dec 2026 11:47:23 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8E6A642B89;
+	Sat, 26 Dec 2026 11:48:02 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798285643;
-	b=Tr4PyQLri1nMqmvhRxoN+Ec+me6FZpsTpuTDymaM4pt1L+3N1m7hlWkcAgoVbPBdDlgV
-	 hcp+7zlGffKNd1lWRX6TRjtJC57hC1dvWQj7tJLQIh6FfgRGB11+B8gvDhaqxO5MrwOWd
-	 CYuYp6oVnBIra9Il9YatQaoj/xvkl0nzf8NpTwjpVPWRDsH4CBYftc+xfGGCKjL/7vTxl
-	 VL5jHoTn33uMkmzyrEEu6EGzyBQqvcdFKOiorU/AxOPuoEev1Yoc1oO3nKss2+eIfA247
-	 9UEp4eOgkuHI2fn9vxv1oRGHaxDQKLGYKvDQKhwT0T1cjwty4ztEgeB4Xct3R8oaLqg==
+	t=1798285682;
+	b=aPoZiYObUJC912LoTUK1dL4RrLu0J+NsshnJHJmHwaQPz9Lv8tfSvDM0rQ0+0cDUh7p1
+	 YX4Xk/3XIskPVGGmlqUNyg1yB4ZrOSDYzO1Z0VzBQXd3S5ZPfRw3UiKRtw5DO00IGLCrt
+	 TiQxmue+1PAREGD/nZeqYmR2Vyhkmtwvr5XjXIJn44KeGHZSRJUTb/px3ubCE3vtTlmf8
+	 NSD68WhktUhL7MR7dwfwuOMtQBwDXCmGLRqJT9MJZOUn3qt9QV1exOQColD+d7B9+Qopr
+	 QQcBm2liqoD/XM+srFyJpwI0NwJWi0q/dckqeoSjJyVVzqHKY4MbAbCrg/HoIs5nytA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798285643;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=KREEwoQOm0uSVQ588jtNEAQhcPVA0J0aJE6vhUj8v3k=;
-	b=RUvCf8AtUSM6DxJKY/XaWB0chANvytpjQolPsuAKo198USvQUIbiEpWrHniA/kL3fhJW
-	 bI6RuRJVm3xKad1hxIrmlCJ2GcCk3isMp4v45yipOWkFcux5+R7UcsuNbfYJ+H3zkuYtk
-	 x6iIcwEroF0+gxk9hF9w8nTipSNRWe/XpDe997bMWJi6X3UUQmZnK88g6REG4B7YxLguv
-	 rLGuIib81/eSY+FZ+tCJqxvKMa0DrSFaLeglHO479Hh4dKXj0K6neakSDQ5p4kuwYT+0v
-	 ZbFGTibFu9Q9IDbN9jt4835l9Yhlfx4WLZU0EeCGoDl68TKAA1o3bvyaSJV4VdZK/MA==
+	c=relaxed/relaxed; t=1798285682;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=lPU2QS3zGCZbS3LzojWyMKIpXVjojq7nGiwi1leqXy8=;
+	b=mdU3EymGMq9BkG9gX6+/Tm1v2Sp1m1xXubbj8aBrWrPJ1nd1MLhBlo/0Eq5AkUepQcgw
+	 CM1iND/OM5DLB7va9K9h62CUQx9d/ZngfwBmvgkXGRhCX2lZ1/woVsVlbhdM1Vynu7ZKg
+	 SyfJUpqu8s8QOb8/CBTygFDwDeU2NnZYFlje8FvueLQZ4TYPJMlWJsNzg1+Yo7NzH+vP4
+	 Qa9T0YJDFbuWIG776aJSh0CfvOj7OPueVsp9sHD8dytke9eojMxCTkGzYAa+09o34XMWd
+	 Lt3Hhj+V4G+f0TxrP/WXz2BRMSVfISwMpbM3q2k3AtTSrrttiBkOLnwTwMcRRTVRIZQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 001971F000DB;
-	Sat, 26 Dec 2026 11:47:22 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id EC0EF1F000DA;
+	Sat, 26 Dec 2026 11:48:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798285643;
-	bh=KREEwoQOm0uSVQ588jtNEAQhcPVA0J0aJE6vhUj8v3k=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=aJHyFKULJ+kuXPJqNc3sNohBJc1PvMe24SFoEOj0aCmR4BDjLzoruNvju0l/F8Ehp
-	 DC5e+o4cT5YD9J1Di3+JqQjjEa2nHh84J6kYL1wp5UaSJrLPfEdpApBZxo6ed/Tno2
-	 +lzLEqzN0lN35RQZq97SkU2xYuxjO3zGibiWWQUGSYZRnyjNlcxz/GsptA6YaI/Ht6
-	 mzkQud7ZHdOvF5UJk3GVdly1e1cmDfvtnWhnHmDxlZPqdBXJp/3ozBHnU10B2V7MvW
-	 HZrNrsDqmbrW8ezWOM4mVLd4jhBH6zfgOI1MINuSaEC70d072EYkTEsNQfeKR54xCs
-	 VY7ri0bYeGppg==
+	s=k20260515; t=1798285682;
+	bh=lPU2QS3zGCZbS3LzojWyMKIpXVjojq7nGiwi1leqXy8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cHwBZXBN9Kx7K2N8ty9kLSGs4j6JR1PhfS32lZvyu7JgR5MDB8EBE7D29J7kBL8fr
+	 KWhye/db4FhZ8733Gz7tzi1A6hZzGaTSh6+70ZE2Rkqqv5QjQCntL+VqSJka557azH
+	 nPd62cZOJLx7sn4XmrmRPVZhkoD6pH+4WAZsGOaDGCCZEO0bpDXX4/ZRcERzIVyhYZ
+	 YEh1PqmZFM1MfIN+muIxnosuurjD5L4ztCHnO8wqaWfG1bt2IDXKPsTBrkW/ocG7D3
+	 GthK7g+3lQR+YL4Eem/YSEL9ysrte6/il7F7FRUKcukyyMxKgDtj0WNZdfJa06FnAA
+	 zxiwQ0wf3ho6w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7CA2257C01;
-	Sat, 26 Dec 2026 11:47:22 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 783DF57C11;
+	Sat, 26 Dec 2026 11:48:01 +0000 (UTC)
 From: Jiang Tianyou via B4 Relay <devnull+jiangtianyou189.gmail.com@kernel.org>
-Date: Sat, 26 Dec 2026 11:47:20 +0000
-Subject: [PATCH 1/2] clk: samsung: pll: Sign-extend KDIV for pll_1460x and
- mask updates
+Subject: [PATCH 0/3] drm/exynos: Fix decon7 teardown and bind error
+ handling
+Date: Sat, 26 Dec 2026 11:47:59 +0000
+Message-Id: <20261226-drm-exynos-decon7-fixes-v1-0-96addf831c89@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261226-clk-samsung-pll1460x-v1-1-b337082de12b@gmail.com>
-References: <20261226-clk-samsung-pll1460x-v1-0-b337082de12b@gmail.com>
-In-Reply-To: <20261226-clk-samsung-pll1460x-v1-0-b337082de12b@gmail.com>
-To: peter.griffin@linaro.org, bmasney+clk@redhat.com, sboyd@kernel.org, 
- krzk@kernel.org, s.nawrocki@samsung.com, jbrunet+clk@baylibre.com, 
- cw00.choi@samsung.com
-Cc: linux-clk@vger.kernel.org, alim.akhtar@samsung.com, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-samsung-soc@vger.kernel.org
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2Nyw7CIBREf6W5a0laQCD9FdMFj4tiUlCgpqbpv
+ 4vW5cnMmdmgYA5YYOw2yPgKJaTYYDh1YG86XpEE1xhoT8VAqSAuzwTXd0yFOLQpSuLDioVw5pk
+ UymhmFTT7kfEXNPkyHVwWc0dbv3P/Rsbn0i7rUQOjCxKb5jnUsestNVailF5p3r7PTjjNpO65a
+ uRROscNUg7Tvn8A3EfcU8cAAAA=
+X-Change-ID: 20261226-drm-exynos-decon7-fixes-43f3768ba3c8
+To: sw0312.kim@samsung.com, alim.akhtar@samsung.com, inki.dae@samsung.com, 
+ airlied@gmail.com, krzk@kernel.org, simona@ffwll.ch
+Cc: dri-devel@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285640; l=6395;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798285679; l=1405;
  i=jiangtianyou189@gmail.com; s=default; h=from:subject:message-id;
- bh=oLi5orF01zr1hKHnVt64PU1HYASxunx5LpRy47CXKYo=;
- b=lw7E6IwZK4iIoEzxWXsrDswP9YXBbO5pPA+CxKojGq+hXqGTc2sUfHkGmpEclgoXHbOGP2Frb
- FEplTdps8JDCkOZgnxRkZmIEmV02AG/BHPEE7ElaSRqccNKKjxYDKwO
+ bh=Y0AOhbCFcGNx7WvQ4yw+p9oRUasy8itca4C5HW5KzAs=;
+ b=/8BhPgfXrVrWtzouFeoqcjj2HF82CNBtfJr/UdNdv+WUYczW4yoLPBdZsR3u+PI0QxyW6GTl4
+ LMsCD6fG/NDBDyqhZD2fCurHIxeM7xNN7xulXXY6eSfb4URAyDqOHW5
 X-Developer-Key: i=jiangtianyou189@gmail.com; a=ed25519;
  pk=4uLehdKTyYvyZDq7e33C2k5cY7Jo95krjI//yU5NOKo=
 X-Endpoint-Received: by B4 Relay for jiangtianyou189@gmail.com/default with
  auth_id=1914
 X-Original-From: Jiang Tianyou <jiangtianyou189@gmail.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -120,159 +121,40 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Jiang Tianyou <jiangtianyou189@gmail.com>
+This small 3-patch series fixes generic teardown ordering and bind error
+handling bugs in the Exynos7 DECON and DPI DRM drivers:
 
-For pll_1460x, the 16-bit fractional K divider in CON1 is a signed
-two's-complement value, matching Samsung's universal7420 vendor driver
-(drivers/clk/samsung/clk-pll.c:799-837) and mainline pll_36xx,
-pll_0831x, pll_2650x and pll_2650xx. Mainline
-samsung_pll46xx_recalc_rate() treats KDIV as unsigned.
+1. Reorder decon_remove() and decon_probe() error teardown so
+   component_del() runs first and the IRQ is freed via devm_free_irq()
+   before disabling runtime PM and calling iounmap(ctx->regs).
+2. Check exynos_dpi_bind() return value and call decon_ctx_remove(ctx)
+   consistently on decon_bind() failure paths.
+3. Call drm_encoder_cleanup() in exynos_dpi_bind() if
+   exynos_drm_set_possible_crtcs() fails.
 
-On a Galaxy S6 (SM-G9209, Exynos7420), the bootloader leaves
-AUD_PLL_CON0 at 0xa0210122 and AUD_PLL_CON1 at 0xffffc49c (M=33, P=1,
-S=2, K=-15204). Unsigned interpretation reports fout_aud_pll as
-202,608,032 Hz instead of 196,608,032 Hz, shifting dout_aud_cdclk
-(101,304,016 -> 98,304,016 Hz) and sclk_i2s1 (12,663,002 ->
-12,288,002 Hz).
+All patches are generic (no board-specific i80/TE/boot-fb changes).
 
-Sign-extend KDIV as s16 for pll_1460x only. Keep pll_4600, pll_4650 and
-pll_4650c unsigned because Exynos4 EPLL uses unsigned KDIV values above
-32767 (for example, k=47710 in clk-exynos4.c). Also guard against
-pdiv == 0 (divide-by-zero in do_div()) and compute m as s64 returning 0
-when m <= 0 (preventing u32 wraparound when mdiv == 0 and kdiv < 0).
-
-Also fix two related bugs in samsung_pll46xx_mpk_change() and
-samsung_pll46xx_set_rate():
-- Pass struct samsung_clk_pll * to samsung_pll46xx_mpk_change() so
-  pll_1460x uses PLL1460X_MDIV_MASK (10 bits) instead of
-  PLL46XX_MDIV_MASK (9 bits), pll_4650c uses PLL4650C_KDIV_MASK, and
-  old_kdiv is compared against (rate->kdiv & kdiv_mask).
-- Use kdiv_mask (PLL4650C_KDIV_MASK for pll_4650c, PLL46XX_KDIV_MASK
-  otherwise) when clearing and writing CON1 so negative values stored
-  in unsigned int do not clobber MFR/MRR or bits [23:22]/[31:29],
-  matching samsung_pll0831x_set_rate() and samsung_pll2650x_set_rate().
-
-The recalc_rate() change was verified live on a Samsung Galaxy S6
-(SM-G9209, Exynos7420). The pdiv/m guards, mpk_change() and set_rate()
-paths, and this v7.4-rc7 patch were compile-tested only.
+Testing:
+- Compile-tested on v7.4-rc7 (arm64 W=1 KCFLAGS=-Werror).
+- Not runtime unbind/error-injection tested.
 
 Signed-off-by: Jiang Tianyou <jiangtianyou189@gmail.com>
 ---
- drivers/clk/samsung/clk-pll.c | 54 +++++++++++++++++++++++++++++++------------
- 1 file changed, 39 insertions(+), 15 deletions(-)
+Jiang Tianyou (3):
+      drm/exynos: decon7: Fix teardown ordering in decon_remove()
+      drm/exynos: decon7: Check exynos_dpi_bind() return and fix cleanup
+      drm/exynos: dpi: Clean up encoder on possible_crtcs failure
 
-diff --git a/drivers/clk/samsung/clk-pll.c b/drivers/clk/samsung/clk-pll.c
-index 3d837bd..e18ecb8 100644
---- a/drivers/clk/samsung/clk-pll.c
-+++ b/drivers/clk/samsung/clk-pll.c
-@@ -777,7 +777,9 @@ static unsigned long samsung_pll46xx_recalc_rate(struct clk_hw *hw,
- 				unsigned long parent_rate)
- {
- 	struct samsung_clk_pll *pll = to_clk_pll(hw);
--	u32 mdiv, pdiv, sdiv, kdiv, pll_con0, pll_con1, shift;
-+	u32 mdiv, pdiv, sdiv, pll_con0, pll_con1, shift;
-+	s32 kdiv;
-+	s64 m;
- 	u64 fvco = parent_rate;
- 
- 	pll_con0 = readl_relaxed(pll->con_reg);
-@@ -786,29 +788,45 @@ static unsigned long samsung_pll46xx_recalc_rate(struct clk_hw *hw,
- 				PLL1460X_MDIV_MASK : PLL46XX_MDIV_MASK);
- 	pdiv = (pll_con0 >> PLL46XX_PDIV_SHIFT) & PLL46XX_PDIV_MASK;
- 	sdiv = (pll_con0 >> PLL46XX_SDIV_SHIFT) & PLL46XX_SDIV_MASK;
--	kdiv = pll->type == pll_4650c ? pll_con1 & PLL4650C_KDIV_MASK :
--					pll_con1 & PLL46XX_KDIV_MASK;
-+	if (pll->type == pll_4650c)
-+		kdiv = pll_con1 & PLL4650C_KDIV_MASK;
-+	else if (pll->type == pll_1460x)
-+		kdiv = (s16)(pll_con1 & PLL46XX_KDIV_MASK);
-+	else
-+		kdiv = pll_con1 & PLL46XX_KDIV_MASK;
- 
- 	shift = ((pll->type == pll_4600) || (pll->type == pll_1460x)) ? 16 : 10;
- 
--	fvco *= (mdiv << shift) + kdiv;
-+	if (!pdiv)
-+		return 0;
-+
-+	m = ((s64)mdiv << shift) + kdiv;
-+	if (m <= 0)
-+		return 0;
-+
-+	fvco *= m;
- 	do_div(fvco, (pdiv << sdiv));
- 	fvco >>= shift;
- 
- 	return (unsigned long)fvco;
- }
- 
--static bool samsung_pll46xx_mpk_change(u32 pll_con0, u32 pll_con1,
--				const struct samsung_pll_rate_table *rate)
-+static bool samsung_pll46xx_mpk_change(struct samsung_clk_pll *pll,
-+				       u32 pll_con0, u32 pll_con1,
-+				       const struct samsung_pll_rate_table *rate)
- {
--	u32 old_mdiv, old_pdiv, old_kdiv;
-+	u32 old_mdiv, old_pdiv, old_kdiv, mdiv_mask, kdiv_mask;
- 
--	old_mdiv = (pll_con0 >> PLL46XX_MDIV_SHIFT) & PLL46XX_MDIV_MASK;
-+	mdiv_mask = (pll->type == pll_1460x) ? PLL1460X_MDIV_MASK :
-+					       PLL46XX_MDIV_MASK;
-+	kdiv_mask = (pll->type == pll_4650c) ? PLL4650C_KDIV_MASK :
-+					       PLL46XX_KDIV_MASK;
-+	old_mdiv = (pll_con0 >> PLL46XX_MDIV_SHIFT) & mdiv_mask;
- 	old_pdiv = (pll_con0 >> PLL46XX_PDIV_SHIFT) & PLL46XX_PDIV_MASK;
--	old_kdiv = (pll_con1 >> PLL46XX_KDIV_SHIFT) & PLL46XX_KDIV_MASK;
-+	old_kdiv = (pll_con1 >> PLL46XX_KDIV_SHIFT) & kdiv_mask;
- 
--	return (old_mdiv != rate->mdiv || old_pdiv != rate->pdiv
--		|| old_kdiv != rate->kdiv);
-+	return (old_mdiv != rate->mdiv || old_pdiv != rate->pdiv ||
-+		old_kdiv != (rate->kdiv & kdiv_mask));
- }
- 
- static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
-@@ -816,7 +834,7 @@ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
- {
- 	struct samsung_clk_pll *pll = to_clk_pll(hw);
- 	const struct samsung_pll_rate_table *rate;
--	u32 con0, con1, lock;
-+	u32 con0, con1, lock, kdiv_mask;
- 
- 	/* Get required rate settings from table */
- 	rate = samsung_get_pll_settings(pll, drate);
-@@ -829,7 +847,7 @@ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
- 	con0 = readl_relaxed(pll->con_reg);
- 	con1 = readl_relaxed(pll->con_reg + 0x4);
- 
--	if (!(samsung_pll46xx_mpk_change(con0, con1, rate))) {
-+	if (!(samsung_pll46xx_mpk_change(pll, con0, con1, rate))) {
- 		/* If only s change, change just s value only*/
- 		con0 &= ~(PLL46XX_SDIV_MASK << PLL46XX_SDIV_SHIFT);
- 		con0 |= rate->sdiv << PLL46XX_SDIV_SHIFT;
-@@ -862,11 +880,17 @@ static int samsung_pll46xx_set_rate(struct clk_hw *hw, unsigned long drate,
- 			(rate->sdiv << PLL46XX_SDIV_SHIFT);
- 
- 	/* Set PLL K, MFR and MRR values. */
-+	kdiv_mask = (pll->type == pll_4650c) ? PLL4650C_KDIV_MASK :
-+					       PLL46XX_KDIV_MASK;
- 	con1 = readl_relaxed(pll->con_reg + 0x4);
--	con1 &= ~((PLL46XX_KDIV_MASK << PLL46XX_KDIV_SHIFT) |
-+	con1 &= ~((kdiv_mask << PLL46XX_KDIV_SHIFT) |
- 			(PLL46XX_MFR_MASK << PLL46XX_MFR_SHIFT) |
- 			(PLL46XX_MRR_MASK << PLL46XX_MRR_SHIFT));
--	con1 |= (rate->kdiv << PLL46XX_KDIV_SHIFT) |
-+	/*
-+	 * pll_1460x kdiv is 16-bit two's complement stored in unsigned int;
-+	 * mask it so negative values do not clobber MFR/MRR or [23:22]/[31:29].
-+	 */
-+	con1 |= ((rate->kdiv & kdiv_mask) << PLL46XX_KDIV_SHIFT) |
- 			(rate->mfr << PLL46XX_MFR_SHIFT) |
- 			(rate->mrr << PLL46XX_MRR_SHIFT);
- 
+ drivers/gpu/drm/exynos/exynos7_drm_decon.c | 31 ++++++++++++++++++++++--------
+ drivers/gpu/drm/exynos/exynos_drm_dpi.c    |  4 +++-
+ 2 files changed, 26 insertions(+), 9 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261226-drm-exynos-decon7-fixes-43f3768ba3c8
 
--- 
-2.98.0
+Best regards,
+--  
+Jiang Tianyou <jiangtianyou189@gmail.com>
 
 
 
