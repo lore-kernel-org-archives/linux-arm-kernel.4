@@ -2,111 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FC7606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 14:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A19BF606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 15:02:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MVrfA0Dv;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUEhg5fS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=w8X/h3Um;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=fz4r0chR
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-Id:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=; b=MVrfA0DvC20HsMQOt5kg7my0el
-	3VBSdWO5o8wNAY0TYdsgFwO6uRQlrEy5Yk793wG2ZPIYFCtGDJ7FtSq5oli5mR5t/q7RVIAm+tHEw
-	dEU5JDY0xj2qkvS9GvVMsgZTe166ul5kz3VixOwWkGkQZql33Ks7cwgBnJc1v62pIeUXubO2AvJRt
-	KANaXD82ckMHJiWjQSat/w316LqQI0EzR1/PsgezUjkerlhwo24CUHHoa7h5Ks2+NBo1HWAb2yM5Q
-	XDcV9158BMisTvWSdZ4o7Q1w/H0qSkDzZyRcW6eHNJnNqCV6VYmnGQ41MWwA48rdShFDEAEsVVWkJ
-	FOVe487g==;
+	bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=; b=w8X/h3UmnV20CKi5b9Ofqqo5Dt
+	ZXy8Y43CbhDZ/7RsuR0bHVD5YzQ8RuO2GqV3FFOqbwB4IRC093esZPGmfQLaZpuaBnmTLIQTi+iGK
+	OIMoMDxmH//VU5ujyAZ3V7xThZvKflDjxFymM1k7rXVWo97PYiZmOFEHv7CSCv3xN/Zgwj9JQhj0x
+	gQSf9qPdNRoS0ANsmHiAHtDhms+ZKuG7rtaGq1+LJMTbppgEs3DTlHOx53Lf+34UvOjDrkaqXHUR/
+	7gZgp0oukjnMMCCecWIRtA6nxeIHwjYlRk8yyYQ8DWnLCNo8qaIYLz1LbYw4C+Aco8YmfSXa9u6ru
+	0IzMbsxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhpfq-00000000qZy-0DnN;
-	Sun, 27 Dec 2026 14:56:38 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xhpl7-00000000qsv-0ss9;
+	Sun, 27 Dec 2026 15:02:05 +0000
+Received: from mail-pl1-x630.google.com ([2607:f8b0:4864:20::630])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhpfo-00000000qZp-3PHQ
+	id 1xhpl3-00000000qsQ-1njV
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 27 Dec 2026 14:56:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3E8B743BCA;
-	Sun, 27 Dec 2026 14:56:36 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798383396;
-	b=ZrgqN7i11pm37+oBG6eTSAOgiyiy8jjC6uZNs6cSXyDTZV6aPyyfVQySdSgdTtdM3O0G
-	 E2v5bAEdTuPiSsUq32ZjRHX2D8Q+D99pQBtCgTbfKyMlPzoOKY2R9x+iJI+zx/sBgj94N
-	 zduuNmmlhE/bOAYNQ6PL344IalusesrXB1w8kN7jo+znovwFYwJfHtYVav3JdycYr90Jt
-	 nJzdoB2fL8O0HfgwADv31Obbv7ijv9y156x+x/GzAYuFHG3liq6YxDUWX2de5E9Vbkt9W
-	 Z2l4NvLpjL45UuruEzw31KYSXYbqfNtknzKCQv4094hCcnTJ8QG36x+1emcLaR4vc8Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798383396;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
-	b=SC1X2YM4xOvtgJodGsYB/hE/Ux8rRM3e2LdI+gLRF2mnsPPqVzO4BD4wyNqY4feK7OF5
-	 QcC+gJ1UqwRj/nvHmWK4XI6ktnPxhr6dbXOjdgOB6y4+G5+Uzi8GuT/xQ+Ch2q0OArOZw
-	 Dgr8g1YBChoptKCYe4aQYZWmEJk5SA6w1Reaxw+ATvbN6Ob2KcIrr3gjHrjOhfhpkHamr
-	 7COJ+t0H0vE3wvIGg7SEKffWR3bN15tKI99GZ9QI9kfbFW7akQDnomnhuUTTaaZbFJiCX
-	 LtMMgDM5l2Ai5o93R+RzX4tdJGe1pCxdhq4aLm+IS7qinMtksLIQF8uELUJgGReFycQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7CB821F000DA;
-	Sun, 27 Dec 2026 14:56:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798383396;
-	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=kUEhg5fSwgvVG4sUTenGF4iMh/p0DyWmwr//di8TNHlX1Pl9EV2+Fx9HifCPc4DFZ
-	 5tfSyG/JM0tHc7+3e65nJaVII4+GEqO28WtMSHSPvJxeutVb25cgZyVPlATpNWBYYb
-	 IoUKcwZzcM5MhhLaRMcHvpNLS2w4l/eDKj8rJT9gWhNuIdcfhBIOg57cxEddsh97M0
-	 uRFccIRk9adWUQ72TgbuQEayzkF6mwvItbMEUI+MgyyXCmW73s5rzKaod95IhD5Mzo
-	 2LJBa7LzUNmdtZp92NflXtGLo5gR+Qay6v2LHcenJW/6yxXHNX0NlNqCiBXYflZP/q
-	 1M3ulA4arcMcw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 07AD1580ED;
-	Sun, 27 Dec 2026 14:56:35 +0000 (UTC)
-From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
-Date: Sun, 27 Dec 2026 15:56:35 +0100
-Subject: [PATCH] arm64: hibernate: clean and invalidate pages to PoC across
- snapshot and restore
+	Sun, 27 Dec 2026 15:02:02 +0000
+Received: by mail-pl1-x630.google.com with SMTP id d9443c01a7336-2f717c964faso37086075ad.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 27 Dec 2026 07:02:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798383720; x=1798988520; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
+        b=fz4r0chRXIVvIccnCemzBSdMTBoqxXh3cF6Iqh+t5VkkIBN25vgC0aylY8nlaPvJ7u
+         7VO0s+8b0+hg9whksVs5eZ5U0HcECklWxKZrNZPWvu8+JjYMDw16dKg0gZHFD3LcnNEk
+         z0Il4Eu0BPc+0Pzy3ngIhhSz2bR0EM8uJ8IqaSuidvfOlUhM/Ahtr0WxjVviv8givK+J
+         0QA/6PrPJg+cAZ/k4lvAoU5PQjv9ai5r0/qHWMkS9fuFlsNzhq+CfAXwQgKi+DahLjtu
+         lp1rAljYcLCSLNn/tdPBvU2BOUAD0obpOa+aDEKnbdMX8Vga3HzzCPddsytM29Fa/xPN
+         CHzA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798383720; x=1798988520;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q1frwHHh36Oxzhhc1ocsCV9ct4RAAuGYUKWJPzg7PjI=;
+        b=ZNSDxnw57MHiEZ2vI3BGv+z+oY/Q47yHZIPlJJgGiKDTjiSe8HEwDeDx9UAjB4/mbl
+         lcpOPOLPzS1lNengXbQWT4dEL1z7HKjFpQZZ93z36pKbph8Lli2IYPN8a1U8ZbFFRcV5
+         vFGxCJ0rbhR3w4e31lX5enRGam/Su6GkPZonUQscuZd6LF6jzmcW3T4YRf9wQkd8O15G
+         Oz2AB0ybI+REi8Y+/RUYFoWm5tTqpd43yVYL7OcSjrvNasfiqibiFk06D9SOmiqd+2l/
+         0RPX8z/YXC7o9pkLY5htrT9ms+p+Np37CKDtUpjP49HvWFjmNqLirccFrlh3/xcWTel+
+         sY8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHJJQCcJzmz9TOh8NrOU9tMGogUVgYD9W0WmqsSnVewzpAQY1Bv/MgH4ah5LIQ7+Gs2kviHsP+7VYPGtjOYFry3@lists.infradead.org
+X-Gm-Message-State: AB4q+uGbVB5CYkWSHsIXvCejc1svNt4ypfvwMigPYb5D55fh4zO+gLJ+
+	m10rMBM3TGntQIpseiGnjqN5cpnY9uH9oaXjkJCZAmm5GvqjBh5pk7mo
+X-Gm-Gg: AZFdTZelGrXGgqn4N0nAvtsCMqqiiNVZOVMhFj68cVnh9rPPS+IZaJO7wfgRAP2iQZC
+	CdiKd4cg4dhbTBGP52zjIxIaU/MoCZVftzkV//1yJ/pXbsX67KjUagXAVY/0/N5tWp2FKFXh/EM
+	TipCoAaF6YRuSQg/DlDaeLQG9XkgUdDSKANVmel1Yy47J/Ip3ejXqhm6j9C65kr8B72tEkQfj0h
+	OuQf1LiSQNMYoq/q+TLSaRIgmUGtRzHkLXk12F9XSnnqzqvDoCN5+qzpmo5XabMzKxhKie3LuJK
+	6P5biHUeTF+WT5BDG7+WjTJh22c8aCqT9xFMZe5xsHB/t0ftziwzXa9OEAImkNB4e2Kn1HVPfKb
+	GWEcTnLscrq/kkkk+kbpEMeXDVjSR/2/AgMQegWwxQhqfiBuV96S72Qba8WEB6bTeITEYtsl9/c
+	fIA1sAF3uV34Narc7wYrUN1i8jMkKno/PRyrNCtmb3Y1BxjqNWQhNZdFUGLw4gg81FdKDk6+Z6A
+	UbJVppA2kU3u/1Mfq1tHEMw7lyZRmffBonqS2OHTNnYzwoLmsl3KMfM4PgklwUQKwBzXW0Co9pc
+	azS3t/DQ0evAg6T62STxeu/IpSWA73Ez0OJhStVfd/+K4w==
+X-Received: by 2002:a17:903:19e5:b0:2f7:273a:1420 with SMTP id d9443c01a7336-2f772382427mr158774975ad.51.1798383720112;
+        Sun, 27 Dec 2026 07:02:00 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5c80:2a::c4])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58d8ad179sm164838415ad.67.2026.12.27.07.01.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 07:01:59 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Shuai Xue <xueshuai@linux.alibaba.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>
+Cc: Hongbo Yao <yaohongbo@linux.alibaba.com>,
+	Neng Chen <nengchen@linux.alibaba.com>,
+	Jonathan Cameron <Jonathan.Cameron@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] perf: alibaba_uncore_drw: Fix shared IRQ use-after-free on error and remove
+Date: Sun, 27 Dec 2026 22:01:51 +0700
+Message-Id: <20261227150151.783506-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-arm64-hibernate-poc-v1-1-244055d0b6b0@how.dk>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgJm2kvUpxkaSjjmCUiS2Ce
- HfTdvkW/++QWYUzPKodlD+SZU4F5lJBHHzqGeVVDFSTM0QNep3cFQcJrMmvjMscsaE6OOusvd0
- NlHJR7mT7XZ/t3/kdRo7rdwXHcQIpJ5JAdwAAAA==
-X-Change-ID: 20261227-arm64-hibernate-poc-720b63633591
-To: Catalin Marinas <catalin.marinas@arm.com>, 
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Len Brown <lenb@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
- linux-pm@vger.kernel.org, James Morse <james.morse@arm.com>, 
- Peter Favrholdt <linux@how.dk>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383394; l=4981;
- i=linux@how.dk; s=20261224; h=from:subject:message-id;
- bh=xqfWxk5mndqKYhNlQL8yQFkgRtFENJ7nzL5CE6DcdQ4=;
- b=gp9HHrucZhyOJp1yJhKsqa7xPgJJz66xahdUEDs5PEBEAyDpCxUXz6igDZb61hA70AMuOpwP0
- m+OzDkq7Cb3DFKt3hco3QVLEffjubE1TdrhgVWYoqzes/XM20dLZV/h
-X-Developer-Key: i=linux@how.dk; a=ed25519;
- pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
-X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
- auth_id=1987
-X-Original-From: Peter Favrholdt <linux@how.dk>
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261227_070201_474614_1BA2B34A 
+X-CRM114-Status: GOOD (  16.39  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,144 +102,133 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: linux@how.dk
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Peter Favrholdt <linux@how.dk>
+__ali_drw_pmu_init_irq() allocates a reference-counted struct
+ali_drw_pmu_irq shared across PMU instances, but registers the shared
+interrupt with devm_request_irq() tied to the first platform device and
+never calls free_irq() before kfree(irq):
 
-On arm64, pages allocated by drivers and mapped as Normal Non-Cacheable
-(MT_NORMAL_NC / pgprot_writecombine) or accessed by non-coherent DMA
-remain mapped as Normal Cacheable (MT_NORMAL) in the kernel linear map.
+- If irq_set_affinity_hint() or cpuhp_state_add_instance_nocalls() fails,
+  the error path jumps to out_free and frees irq while the shared IRQ
+  handler is still registered (and leaves the affinity hint set on cpuhp
+  failure).
+- On device removal, ali_drw_pmu_uninit_irq() calls kfree(irq) before
+  devres releases the IRQ, leaving ali_drw_pmu_isr() with a dangling
+  dev_id pointer. If multiple PMUs share the same IRQ, unbinding the
+  first device also frees the IRQ while remaining PMUs still rely on it,
+  and list_del_rcu() is not followed by synchronize_rcu() before the
+  PMU is torn down.
+- irq->irq_num is assigned after cpuhp_state_add_instance_nocalls(),
+  exposing a zero irq_num if ali_drw_pmu_offline_cpu() runs concurrently,
+  and ali_drw_pmu_uninit_irq() clears the affinity hint before removing
+  the cpuhp instance.
 
-This causes two cache-aliasing hazards across hibernation:
+Switch to explicit request_irq()/free_irq() tied to irq->refcount using
+the static driver name, initialize irq->irq_num before requesting the
+IRQ, unwind the affinity hint and IRQ on init error paths, remove the
+cpuhp instance before clearing the affinity hint and freeing the IRQ on
+teardown, and call synchronize_rcu() after list_del_rcu() when other
+PMUs still hold a reference.
 
-1. During snapshot creation, safe_copy_page() reads pages through the
-   MT_NORMAL linear map, which can hit stale speculative cache lines
-   instead of recent non-cacheable or device writes in DRAM.
-2. During image restore, swsusp_arch_suspend_exit() copies pages through
-   the linear map and only cleans them to the Point of Unification (dc
-   cvau), leaving restored data above the Point of Coherence (PoC) and
-   leaving valid cacheable lines allocated in D-cache over MT_NORMAL_NC
-   buffers.
-
-Add a flush_dcache_hibernate_page() hook implemented on arm64 via
-dcache_clean_inval_poc() before safe_copy_page() reads each page, and
-use dc civac + dsb sy in swsusp_arch_suspend_exit() so every restored
-page is cleaned and invalidated to PoC.
-
-Signed-off-by: Peter Favrholdt <linux@how.dk>
+Fixes: cf7b61073e45 ("drivers/perf: add DDR Sub-System Driveway PMU driver for Yitian 710 SoC")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- arch/arm64/include/asm/cacheflush.h |  8 ++++++++
- arch/arm64/kernel/hibernate-asm.S   | 17 +++++++++++------
- include/linux/cacheflush.h          |  6 ++++++
- kernel/power/snapshot.c             |  1 +
- 4 files changed, 26 insertions(+), 6 deletions(-)
+ drivers/perf/alibaba_uncore_drw_pmu.c | 23 ++++++++++++++---------
+ 1 file changed, 14 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm64/include/asm/cacheflush.h b/arch/arm64/include/asm/cacheflush.h
-index 382b4ac373..6132309a3a 100644
---- a/arch/arm64/include/asm/cacheflush.h
-+++ b/arch/arm64/include/asm/cacheflush.h
-@@ -141,6 +141,14 @@ static __always_inline void icache_inval_all_pou(void)
- 	dsb(ish);
+diff --git a/drivers/perf/alibaba_uncore_drw_pmu.c b/drivers/perf/alibaba_uncore_drw_pmu.c
+index fc934bccf4a6..0a41646c928e 100644
+--- a/drivers/perf/alibaba_uncore_drw_pmu.c
++++ b/drivers/perf/alibaba_uncore_drw_pmu.c
+@@ -419,8 +419,7 @@ static irqreturn_t ali_drw_pmu_isr(int irq_num, void *data)
+ 	return ret;
  }
  
-+static inline void flush_dcache_hibernate_page(void *addr)
-+{
-+	dcache_clean_inval_poc((unsigned long)addr,
-+			       (unsigned long)addr + PAGE_SIZE);
-+}
-+
-+#define flush_dcache_hibernate_page flush_dcache_hibernate_page
-+
- #include <asm-generic/cacheflush.h>
+-static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
+-						      *pdev, int irq_num)
++static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(int irq_num)
+ {
+ 	int ret;
+ 	struct ali_drw_pmu_irq *irq;
+@@ -439,6 +438,7 @@ static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
  
- #endif /* __ASM_CACHEFLUSH_H */
-diff --git a/arch/arm64/kernel/hibernate-asm.S b/arch/arm64/kernel/hibernate-asm.S
-index ef8c0b926d..00e13bf18e 100644
---- a/arch/arm64/kernel/hibernate-asm.S
-+++ b/arch/arm64/kernel/hibernate-asm.S
-@@ -37,8 +37,9 @@
-  * All of memory gets written to, including code. We need to clean the kernel
-  * text to the Point of Coherence (PoC) before secondary cores can be booted.
-  * Because the kernel modules and executable pages mapped to user space are
-- * also written as data, we clean all pages we touch to the Point of
-- * Unification (PoU).
-+ * also written as data, and non-cacheable DMA/driver allocations remain mapped
-+ * as Normal Cacheable in the linear map, we clean and invalidate all pages we
-+ * touch to the Point of Coherence (PoC).
-  *
-  * x0: physical address of temporary page tables
-  * x1: physical address of swapper page tables
-@@ -70,19 +71,23 @@ SYM_TYPED_FUNC_START(swsusp_arch_suspend_exit)
- 	copy_page	x0, x1, x2, x3, x4, x5, x6, x7, x8, x9
+ 	/* Pick one CPU to be the preferred one to use */
+ 	irq->cpu = smp_processor_id();
++	irq->irq_num = irq_num;
+ 	refcount_set(&irq->refcount, 1);
  
- 	add	x1, x10, #PAGE_SIZE
--	/* Clean the copied page to PoU - based on caches_clean_inval_pou() */
-+	/*
-+	 * Clean and invalidate the copied page to PoC so non-cacheable DMA and
-+	 * driver mappings (MT_NORMAL_NC) see restored data in DRAM without
-+	 * stale or dirty linear-map cache aliases.
-+	 */
- 	raw_dcache_line_size x2, x3
- 	sub	x3, x2, #1
- 	bic	x4, x10, x3
--2:	/* clean D line / unified line */
--alternative_insn "dc cvau, x4",  "dc civac, x4",  ARM64_WORKAROUND_CLEAN_CACHE
-+2:	/* clean & invalidate D line / unified line to PoC */
-+	dc	civac, x4
- 	add	x4, x4, x2
- 	cmp	x4, x1
- 	b.lo	2b
+ 	/*
+@@ -447,25 +447,28 @@ static struct ali_drw_pmu_irq *__ali_drw_pmu_init_irq(struct platform_device
+ 	 * successfully, add IRQF_SHARED flag. Howerer, PMU interrupt should not
+ 	 * share with other component.
+ 	 */
+-	ret = devm_request_irq(&pdev->dev, irq_num, ali_drw_pmu_isr,
+-			       IRQF_SHARED, dev_name(&pdev->dev), irq);
++	ret = request_irq(irq_num, ali_drw_pmu_isr, IRQF_SHARED,
++			  ALI_DRW_DRVNAME, irq);
+ 	if (ret < 0)
+ 		goto out_free;
  
- 	ldr	x19, [x19, #HIBERN_PBE_NEXT]
- 	cbnz	x19, 1b
--	dsb	ish		/* wait for PoU cleaning to finish */
-+	dsb	sy		/* wait for PoC cleaning to finish */
+ 	ret = irq_set_affinity_hint(irq_num, cpumask_of(irq->cpu));
+ 	if (ret)
+-		goto out_free;
++		goto out_free_irq;
  
- 	/* switch to the restored kernels page tables */
- 	break_before_make_ttbr_switch	x25, x21, x6, x8
-diff --git a/include/linux/cacheflush.h b/include/linux/cacheflush.h
-index 55f297b2c2..2c5c511631 100644
---- a/include/linux/cacheflush.h
-+++ b/include/linux/cacheflush.h
-@@ -26,4 +26,10 @@ static inline void flush_icache_pages(struct vm_area_struct *vma,
+ 	ret = cpuhp_state_add_instance_nocalls(ali_drw_cpuhp_state_num,
+ 					     &irq->node);
+ 	if (ret)
+-		goto out_free;
++		goto out_clear_affinity;
  
- #define flush_icache_page(vma, page)	flush_icache_pages(vma, page, 1)
+-	irq->irq_num = irq_num;
+ 	list_add(&irq->irqs_node, &ali_drw_pmu_irqs);
  
-+#ifndef flush_dcache_hibernate_page
-+static inline void flush_dcache_hibernate_page(void *addr)
-+{
-+}
-+#endif
-+
- #endif /* _LINUX_CACHEFLUSH_H */
-diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
-index 69e526319f..66bd534e6d 100644
---- a/kernel/power/snapshot.c
-+++ b/kernel/power/snapshot.c
-@@ -1445,6 +1445,7 @@ static int safe_copy_page(void *dst, struct page *s_page, bool *zeros_only)
- 	err = hibernate_map_page(s_page);
- 	if (err)
- 		return err;
-+	flush_dcache_hibernate_page(page_address(s_page));
- 	*zeros_only = do_copy_page(dst, page_address(s_page));
- 	return hibernate_unmap_page(s_page);
+ 	return irq;
+ 
++out_clear_affinity:
++	WARN_ON(irq_set_affinity_hint(irq_num, NULL));
++out_free_irq:
++	free_irq(irq_num, irq);
+ out_free:
+ 	kfree(irq);
+ 	return ERR_PTR(ret);
+@@ -483,7 +486,7 @@ static int ali_drw_pmu_init_irq(struct ali_drw_pmu *drw_pmu,
+ 		return irq_num;
+ 
+ 	mutex_lock(&ali_drw_pmu_irqs_lock);
+-	irq = __ali_drw_pmu_init_irq(pdev, irq_num);
++	irq = __ali_drw_pmu_init_irq(irq_num);
+ 	mutex_unlock(&ali_drw_pmu_irqs_lock);
+ 
+ 	if (IS_ERR(irq))
+@@ -507,15 +510,17 @@ static void ali_drw_pmu_uninit_irq(struct ali_drw_pmu *drw_pmu)
+ 
+ 	if (!refcount_dec_and_test(&irq->refcount)) {
+ 		mutex_unlock(&ali_drw_pmu_irqs_lock);
++		synchronize_rcu();
+ 		return;
+ 	}
+ 
+ 	list_del(&irq->irqs_node);
+ 	mutex_unlock(&ali_drw_pmu_irqs_lock);
+ 
+-	WARN_ON(irq_set_affinity_hint(irq->irq_num, NULL));
+ 	cpuhp_state_remove_instance_nocalls(ali_drw_cpuhp_state_num,
+ 					    &irq->node);
++	WARN_ON(irq_set_affinity_hint(irq->irq_num, NULL));
++	free_irq(irq->irq_num, irq);
+ 	kfree(irq);
  }
-
----
-base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
-change-id: 20261227-arm64-hibernate-poc-720b63633591
-
-Best regards,
---  
-Peter Favrholdt <linux@how.dk>
-
+ 
+-- 
+2.25.1
 
 
