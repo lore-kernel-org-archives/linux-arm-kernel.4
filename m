@@ -2,68 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ECCF606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 00:00:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25382606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 00:12:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2quCqW3q;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PdV0bYeA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=M8/+rtsI;
+	dkim=pass (2048-bit key) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=qXxOIL9A
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Date:Message-Id:From:Subject:Content-Transfer-Encoding:MIME-Version:
-	Content-Type:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VncLX8vQrrUWohlwl3OQwdj/v407ei+zs1GV4hwVZU8=; b=2quCqW3qmqzG9g
-	S0biM81Tyts2VRdKt5Z9oj5u1Hs+D9nDTKvK0d2SclF4xE60mbEHJxS1pIavxZQCWGopNTCe5zBnh
-	5pMDu37c+qFp7G7qCam59SYlbzgCId5ulsjD0H2jnnq1LQeFrLBbVlgfAr0hssbn8cOb/rQCKwTrz
-	TlG5voU1TENWxee/GFV5vHn3gGnm1o1ibZZ+Mkk7D4szNqzQs1rfJYfbUXkBrCduaPUk11cIxsOuj
-	wjuNFL5MCDD0YlggNXB4iwOCFttmlE8VX6N/B1PoctlYeNdrcTDaHUfcwMaQSqpEbD59uKKx4fDgE
-	LVlY2UvCDLSS9uYS3sAw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=VIDvUVQHZszhgW6X64YeJBSGQyidwSzXG15uSpp5HHs=; b=M8/+rtsIdgAoRfawJ5EB/l+5CZ
+	9Nq0GZp5xwPUK78Tc9NcRyNhIjpywxfOkTEDOSRi2QN+amWmUVkHfBfrR/PI79NS74o79KEXt+7VP
+	Ksaam0LVx5hN1mO4rDDEjJTv3szxdbqhhBKPd3G5qB50sBUYShLtCUQvGI8OTA097QYGurRjr7jna
+	dEu6xGl9GMr8pYbNxSOuAkBm4Hx3Rx2pPtHZ6yQUNoL5CBPyVhkT2LOrgqOYJ27Xf3til+t/guI1I
+	fd0IKKI7R/VNGdYf9lP19JcsFBL5e7ekDq/dX9UuHU2/O+Xg3l+7qGtw8YhLhVUfL8pqJImFrrSIp
+	dtITFBNQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhbgJ-00000000Lol-089E;
-	Sun, 27 Dec 2026 00:00:11 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xhbsJ-00000000M5d-13oW;
+	Sun, 27 Dec 2026 00:12:35 +0000
+Received: from gloria.sntech.de ([185.11.138.130])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhbgH-00000000Lod-18zX
-	for linux-arm-kernel@lists.infradead.org;
-	Sun, 27 Dec 2026 00:00:09 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3DFAA41AFF;
-	Sun, 27 Dec 2026 00:00:08 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 130061F000D9;
-	Sun, 27 Dec 2026 00:00:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798329608;
-	bh=VncLX8vQrrUWohlwl3OQwdj/v407ei+zs1GV4hwVZU8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=PdV0bYeAIYh0jdcThrU69U7X/epTZfjNOi3rKimtrGJwodh8/VFNWDfczJcbsmOiW
-	 SUe8ipWZ/y2MhybMR+oCqlUwg63XS87/AlXi4CoewgA7PFoHZHMxME/86tVo3zr+fT
-	 WLaUSrW8HlwjzfDVkFevekcYqQTfz9/tr2Z2j75cv4uvM5FWJXIzCDGQ7Te7+mgr5V
-	 65rXFQN4h7ObTDkPu/zQlfC88VmqGT5agkstQ6viVXmVlJwM66I4ui09VMoViXlEzy
-	 /JcDzqcQoXfmCk3tr8A+yLk/yJoMYzJdTJ4P67DPbgyj2u0x6S7PwQtY5JGqIMh+kP
-	 zJLW3mBekJIZg==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id F3CFC392653D;
-	Sun, 27 Dec 2026 00:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	id 1xhbsF-00000000M53-2fV5;
+	Sun, 27 Dec 2026 00:12:33 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=VIDvUVQHZszhgW6X64YeJBSGQyidwSzXG15uSpp5HHs=; b=qXxOIL9A9pFhDpDBfA/7a3pC6b
+	apTilRUijwMioIsXfAoboWcc1K5HJk/er8KBOdhf6FhF0ocYhtC3Vekqst67+rvwTmga7EwDEHii2
+	CFucNSWA+pKjJGutleBJG9U7kPbrtTzAKC4t95+i6sPF4yZ8C8uxmrQcw3R8A+zir9uuZzxv74iw3
+	Lvt2zMFS/69mP59CULfuVHsk2dIhJGqzzxlqprFnqDyFFBfHaHFRBNCq03gOMEZ5D8Fll4mSEsizF
+	k4ofHhdz6In2NfMm0x9sT61WuTwAytmAdZO8Vxt4eUw/IWbsu9pPYxMoj7ioj2vvSbwAmeeizK7NA
+	yKTrGS3g==;
+From: Heiko Stuebner <heiko@sntech.de>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+ Pnut@vip.qq.com
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Shengfei Xu <xsf@rock-chips.com>, linux-kernel@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ stable@vger.kernel.org, Ruiqi Liu <Pnut@vip.qq.com>
+Subject: Re: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806 LDOs
+Date: Sun, 27 Dec 2026 01:12:16 +0100
+Message-ID: <iNcLXveJRyiNz691t5sfJg@sntech.de>
+In-Reply-To: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
+References: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v3 0/2] net: stmmac: Fix normal descriptor and 8 KiB
- DMA
- buffer sizes
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: <179832960654.1083781.15460722936201967661.git-patchwork-notify@kernel.org>
-Date: Sun, 27 Dec 2026 00:00:06 +0000
-References: <20261221184837.3003136-1-wens@kernel.org>
-In-Reply-To: <20261221184837.3003136-1-wens@kernel.org>
-To: Chen-Yu Tsai <wens@kernel.org>
-Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
- edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- aiyengar1990@gmail.com, david.laight.linux@gmail.com,
- james.hilliard1@gmail.com, lorenzo.bianconi@oss.qualcomm.com
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261226_161231_706980_F27C41E7 
+X-CRM114-Status: GOOD (  12.91  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,44 +69,84 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
 	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello:
+Am Donnerstag, 24. Dezember 2026, 22:02:19 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Ruiqi Liu via B4 Relay:
+> From: Ruiqi Liu <Pnut@vip.qq.com>
+>=20
+> All RK806 regulators (DCDC1-10, NLDO1-5, and PLDO1-6) use write-masked
+> enable registers (RK806_POWER_EN0..5), where bits [7:4] are
+> self-clearing write-enable mask bits that always read back as zero and
+> bits [3:0] hold the enable state. Because RK806_POWER_EN0..5 are marked
+> volatile in the RK806 regmap and RK806_REGULATOR() sets both
+> enable_mask and enable_val to BIT(ctrl_bit) | BIT(4 + ctrl_bit),
+> regulator_is_enabled_regmap() compares (val & enable_mask) against
+> enable_val and unconditionally returns 0.
+>=20
+> While rk806_ops_dcdc already uses rk8xx_is_enabled_wmsk_regmap(), both
+> rk806_ops_nldo and rk806_ops_pldo were wired to
+> regulator_is_enabled_regmap(). As a result, all RK806 NLDO and PLDO
+> regulators always report disabled, which also causes the regulator core
+> to skip voltage ramp settling delays in _regulator_do_set_voltage(),
+> bypass unused-regulator cleanup in regulator_late_cleanup(), and return
+> 0 from regulator_is_enabled().
+>=20
+> Switch rk806_ops_nldo and rk806_ops_pldo to
+> rk8xx_is_enabled_wmsk_regmap() to match rk806_ops_dcdc.
+>=20
+> Fixes: f991a220a447 ("regulator: rk808: add rk806 support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ruiqi Liu <Pnut@vip.qq.com>
+> ---
+> Testing (Cool Pi CM5 GenBook RK3588, 7.3.10-edge-reg23 carrying this
+> patch and the orthogonal suspend_*_state sysfs fix, 2 boots:
+> initial boot + warm reboot, sampled past 30s regulator_late_cleanup):
+> - Static / compile:
+>   * make ARCH=3Darm64 W=3D1 drivers/regulator/rk808-regulator.o: 0 warnin=
+gs.
+>   * scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks.
+> - RED (unpatched 7.3.10-edge, stock DTB):
+>   * All 10/10 RK806 DCDCs (dcdc-reg1..10) report state=3Denabled.
+>   * All 11/11 RK806 LDOs (nldo-reg1..5, pldo-reg1..6) erroneously
+>     report state=3Ddisabled despite regulator-always-on and active users.
+> - GREEN (patched 7.3.10-edge-reg23, Boot 1 + Warm Reboot 2):
+>   * All 11/11 RK806 LDOs (nldo-reg1..5: vdd_0v75_s3, vdd_ddr_pll_s0,
+>     avdd_0v75_s0, vdd_0v85_s0, vdd_0v75_s0; pldo-reg1..6: avcc_1v8_s0,
+>     vcc_1v8_s0, avdd_1v2_s0, vcc_3v3_s0, vccio_sd_s0, pldo6_s3) flip
+>     disabled -> enabled on both boots; all 10/10 DCDCs remain enabled.
+>   * Zero unexpected regulator_late_cleanup() disables (all 11 RK806
+>     LDOs declare regulator-always-on in rk3588-coolpi-cm5.dtsi).
+>   * Full subsystem non-regression sweep across both boots (Wi-Fi,
+>     Bluetooth, NVMe, eMMC, eDP/backlight PWM, Panthor GPU/panvk,
+>     ES8316 audio, i2c-hid touchpad, cw2015 battery, dc-charger, lid
+>     GPIO, USB hubs): 0 regressions, 0 failed units, 0 Oops/BUG/SError.
+>=20
+> Tool-assisted development disclosure (per
+> Documentation/process/generated-content.rst):
+> - Root-cause audit, patch authoring, static/compile validation, and
+>   live RK3588 hardware-in-the-loop verification: Antigravity CLI
+>   (Gemini Neon).
+> - Independent adversarial bit-mask, code, and raw HIL log audit:
+>   Antigravity CLI (Gemini Carbon, High).
+> ---
 
-This series was applied to netdev/net.git (main)
-by Jakub Kicinski <kuba@kernel.org>:
+Looks good, but please follow the suggestions by Sebastian and
+Alexey:
 
-On Tue, 22 Dec 2026 02:48:32 +0800 you wrote:
-> Hi,
-> 
-> This is v3 of the two standalone fixes ensuring stmmac RX DMA buffer
-> sizes fit within their descriptor bitfields and satisfy the 4/8/16-byte
-> DMA bus-width alignment requirement across all DWMAC cores.
-> 
-> Patch 1 leaves BUF_SIZE_2KiB (2048) untouched so enhanced-descriptor,
-> GMAC4, and XGMAC cores are unaffected, defines a new macro for the
-> 16-byte-aligned 11-bit RX buffer size limit (2032 bytes) used in
-> stmmac_setup_dma_desc() (without calling stmmac_set_bfsize()) and
-> ndesc_init_rx_desc(), removes the broken RBS2 programming in
-> ndesc_rx_set_on_ring(), and replaces BUF_SIZE_2KiB - 1 with
-> FIELD_MAX(TDES1_BUFFER1_SIZE_MASK) (2047) in
-> norm_set_tx_desc_len_on_ring().
-> 
-> [...]
+=2D mention in the commit message that it should be part of stable
+  to not break boards retroactively
+=2D drop the stable tag
+=2D as this AI assisted anyway, please let it find the other occurences
+  in other RK8xx variants. TRMs for all variants have already leaked
+  everywhere on the internet and I guess all those LLMs will already
+  have ingested them :-)
 
-Here is the summary with links:
-  - [net,v3,1/2] net: stmmac: Explicitly limit normal descriptor buffer sizes
-    https://git.kernel.org/netdev/net/c/71da2bd997c1
-  - [net,v3,2/2] net: stmmac: Align BUF_SIZE_8KiB to 16 bytes within 13-bit descriptor field
-    https://git.kernel.org/netdev/net/c/3d9d0f41cbc3
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Heiko
 
 
 
