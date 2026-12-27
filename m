@@ -2,85 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 752A5606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 15:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5BD606A320
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 15:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kxgJuhIk;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F17WrP0t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Z/MiDuJe;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zb6QRQIo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	From:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Ga+SgRFBnQU0FN2RIoKPaC8hhzn8FW7JQaOeisjaGoU=; b=kxgJuhIkkiaIq7kzr36R30JAzG
-	qRrVzP9HQSuRpLq/3mM2I4OkDro0PFfi+tsFAPDPkpAIraPRaLX9pBoCe8sv5+XNlZlW0kvD5EdD+
-	Ah8RxxT6MqLyX7AZhEGtolmnscfL1+1J6x6jQvccCG0+hlB5sR/m/lufv8rHP+FpzgFJ/mX6ONBx3
-	LrNr9TZ7idgrFjyPstBjmgtdYn3SaQBmvNiJVNlUNt3pcGnY4eBsoRWOn3npFdm44Uh4lyT50k7GP
-	4OSeMfjUInTZi/S4T9HHO/A9x719jkFxd1blcw6ktgkZQycNrysZaMr2WNjj+NzxV2ISYdu/Zkmm2
-	26lXmKww==;
+	bh=vvTmyJBU2pixP14HOIVdJXYGDx3crkX+efpi3OyqVmw=; b=Z/MiDuJeoItN/VfyWiOKlVW3b0
+	xAwFZlkdDkIg8/idz4jjs3BIcTsKIZKp4YrqvuA/jgZ0DCCeJsP3n+rFObfE6jm8EjLITj3PkqQh/
+	jxI1ekU/5u5gxh5xZLbTsH02/MhlYNSDDRRuBXxFifT/qWASOBsLsGumvOf4PhHkEdccU57oC/1J0
+	/Ejrq5fNEWqxPuhMY3lp1OzwnDjD3+avT+bBMCoAwcfA/sIWxlOL+v8RsOt7gEpw9QXFSk8yJ1ulj
+	Hgppkfs5n7CRiZBOZ+OHDJlA7v4803ZFbyRTXCf8TwSbYGPkv4hEVw0xwpKraGwNmrAlXlRictfXX
+	5gzofheQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhqCA-00000000sOw-0Q5P;
-	Sun, 27 Dec 2026 15:30:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xhqCK-00000000sTr-1mFk;
+	Sun, 27 Dec 2026 15:30:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhqC1-00000000sLM-19QB;
+	id 1xhqC1-00000000sLJ-19RM;
 	Sun, 27 Dec 2026 15:29:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8FC234140B;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1779E60D74;
 	Sun, 27 Dec 2026 15:29:52 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798385392;
-	b=iDJ5k9o8oAH+krBHw19HjO2o3FrIlZOsZa+hakxIEptHRVA8t8X3HPIHj4YduP7vrRcC
-	 GnPavgh+aiutGAIC3dTOzVDa7k5t2n1+hhcYvaiN+GuNiqCKpeqx/EG0V9oZYdOFVCJDR
-	 7O6bWbWwHlQanoRX372YG4r7nUBEu0XvMJoft+4wqksWNWT8ItN9dKSZtUPewjPOF2VkD
-	 f42iBKaINmeKFL4quWJ4zakLVi1/Isl0xgwQ23zJG8pZBL0PhiwygpqHVl6mmkS+sGZdz
-	 heTHlvH/TFIcB7X67lEbanl65YmtVn7SICOay/p7uKcRVbQTo71/+IrXRXtUqVtLNUQ==
+	t=1798385391;
+	b=2LDR265o9eTS4o/3+jw0xbl4edFHGr9klMKDSMqQVyY7DH605psxR8INsE2zCNpEs9xD
+	 U1GsYqDeYflOsz0cppHusyet949ADx8wPPkPp9616JOf3RnDEjK/ZqSehcEyl66pZcYw0
+	 hw7lSzbT4URYU1XfVEP3JXvoVVxPqDgyYVtjm9a+5jZikucOz08cQSCSKAh0935k9ZgmC
+	 bxjjzts0rTHSqJkZP+M66GMl0ZGVaQxR5cZX8u2SWGbOoChHEqspyFm5hk/2ARQQqzCbX
+	 N54ANIVUNJS5pJF4mdruqfePcp5rAgWpXmytMvA1sGSO1xerkhJjEDxY6ug0xSQEGxA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798385392;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ga+SgRFBnQU0FN2RIoKPaC8hhzn8FW7JQaOeisjaGoU=;
-	b=VfEwMqx1+0kqz4Q/SDREa3i14fLzaN5slJWfJPTld+VYkDKpjz/XNcMDSYKZu3Jg7zDx
-	 yEJJCrD1JvwAfiUVFmouEkgBSJz1MQwZYE13FltmqxMgvTD1giNiACl6PuMgn6y5YcJ/b
-	 TzOQvoZJJhOsmQK+erPgSVDA8Iq9oFKEOVb0kSOOhBVPOBha0v+t6EiSwYYrZQITXMbSN
-	 fFqY7TYj5ZOd15pQeEn4q94rpMmdAJPlThh8/LxLK4GlyDydo5Jn5OIjcA6rZIekS1E2e
-	 gMDUSDZKlepjPS5VJnGmXgrtNcJ1BRpjPxg+ZeH+rurDZwD8LpVSp4/5fonKZhrejjA==
+	c=relaxed/relaxed; t=1798385391;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=vvTmyJBU2pixP14HOIVdJXYGDx3crkX+efpi3OyqVmw=;
+	b=u0Wjpe4An6Qq8Hay8XFSkPcrE5T+G1JjVBmiXMQ4SJe08faA8tAqp5c3LCiX+WNa0zjG
+	 HW+fxCKs7u38J0JEThJpe9JhwC4YFldfoF9PRf+DTk2Zen4rvPqmwfjUrrwHRS00Zdlg7
+	 nTf5Pcg8ryWaa5rDckDH2SBTVXmKTkMkkffpEXsfof0n32cNa/Q2IR6fB3IpPpjzbs50k
+	 Fn1KElbGposgoEENe3ZmMbPstWp5lmD8edlxm//HhyAZeL85pPxWg9FGFTpZ0FJM3vvW5
+	 JNv3g/OSpQW2d9VH6rKH63YIroJUhZch7DaNsPesqatqtu+TGAZHrsarFHOLb0QT6qg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8F7971F000DB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D4B51F000DA;
 	Sun, 27 Dec 2026 15:29:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798385392;
-	bh=Ga+SgRFBnQU0FN2RIoKPaC8hhzn8FW7JQaOeisjaGoU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F17WrP0tFyeTPkhHmn8PfjOTO6QDa7a5uEXAAnWLL0BMOn9jdUWSAW9bOvhCHjRTA
-	 Cg6ZTxF5K3AVDHovxyt+ODExZACGlaPdLL3gvSahN4HXzaaWPyFZPbsGcjW+wIx5p7
-	 qQ6RGBA4YjgvvPsIPYFFfejYVLrj0sA7RLmfmwNQQ2mBkE9U9YrGrwhnx3YfkYB64i
-	 nHwH14o0BUWqU6/dNZR1FS5Mf8ri8P0PHEIR8t0eCQAI23Mrxolcsg3fg4EOLg8SPk
-	 o+dVKJqmx5qm/Tr3A1jOXutVdkt7BvZQ///05qYoPtzAtg1XY/YbbDGom29A7G2EdF
-	 muRanxyhXkI6A==
+	s=k20260515; t=1798385391;
+	bh=vvTmyJBU2pixP14HOIVdJXYGDx3crkX+efpi3OyqVmw=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Zb6QRQIoLUFv/NlVjQDi2iVkqFU/xngujB6u1qFQ5Vjhbi8BpTA2z+9rvSABxrST2
+	 vvIKjz0nqIefwHKppy/fEbb5rO0zl3DY/uamEtmJUuXgVb3D84tIlBCQ54w4lsEtwj
+	 SqPHOeP0j/HDF9KJVdpRym+0RqKZiIirVIge2tPQAXlm2QEj+mIP51BLVSgphQrsZs
+	 pD0NRrUYKig7+sJVIvObRNg9gu582RL1UXYeJ2oBEJstPILVKKdBSbQrPr+A0Wc3ch
+	 Di9u1FQVE/nKiz4kKiU/qjpgc16HA76H/IZnWovVspemJsGe/OgJrAO0mlisBAfiRx
+	 0ElRJTMXYuFCQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A06A58119;
-	Sun, 27 Dec 2026 15:29:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 8EC2D58105;
+	Sun, 27 Dec 2026 15:29:50 +0000 (UTC)
 From: Brad Fitzpatrick via B4 Relay <devnull+brad.danga.com@kernel.org>
-Date: Sun, 27 Dec 2026 15:29:52 +0000
-Subject: [PATCH 2/2] arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+Subject: [PATCH 0/2] drm/rockchip: vop2 endpoint ids and NanoPi R3S HDMI
+Date: Sun, 27 Dec 2026 15:29:50 +0000
+Message-Id: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-bradfitz-vop2-endpoint-interface-id-v1-2-e8f250e11f17@danga.com>
-References: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
-In-Reply-To: <20261227-bradfitz-vop2-endpoint-interface-id-v1-0-e8f250e11f17@danga.com>
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAO4uMWsC/yWNywrCMBBFf6XM2oFmsKb4K+Iij4mOiyQksYil/
+ 95UF3dx4HLOCpWLcIXrsELhRaqk2EGdBnBPEx+M4jsDjXRRRBptMT5I++KSMiFHn5PEhn1cgnH
+ HH0c1nz3ZWU9aQzflwkE+v8rt/uf6ti927VDDtu0fm9mShwAAAA==
+X-Change-ID: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
 To: devicetree@vger.kernel.org, Sandy Huang <hjc@rock-chips.com>, 
  =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
  Andy Yan <andyshrk@163.com>, Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
@@ -94,17 +97,16 @@ Cc: Shawn Lin <shawn.lin@rock-chips.com>, dri-devel@lists.freedesktop.org,
  linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
  Shawn Lin <shawn.lin@rock-chips.com>, Brad Fitzpatrick <brad@danga.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798385390; l=1883;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798385390; l=1265;
  i=brad@danga.com; s=20261011; h=from:subject:message-id;
- bh=43fKLQMn11jmT0i7SsHeaYlZEu6LnoqqkvAvDMD+oj4=;
- b=vkCdtnpZf0B0+48zeWixOJ2bSEb0nOQYeqbwUHyJSEEEgmv3oeAqCwM6ZRADo6KPePRrc1Zub
- vSUesCouaVHBDG5Z95Si1ln+TEi3JjjwugZBRMyzFqeQL1nmQsVDtU9
+ bh=bUbgwuxJj1C9n/2N+OwGJXgWq5oiIA6yEbng5FGv0cY=;
+ b=yANmMjeTtujm1bfdZp2bqkN6OpgmO1+OwmFjOFMwkWDUncOKMGx64v3oTPgv0DxBAC9R342tl
+ L6FX4sntfPJBZqIplNz5BBrwmMuO7psSxtj51i1b+dJ1NkOc7UGEu2B
 X-Developer-Key: i=brad@danga.com; a=ed25519;
  pk=RL25YdOUenVJzQaiZDrw/Aqu9ZEwUQBon30yMHGsIKY=
 X-Endpoint-Received: by B4 Relay for brad@danga.com/20261011 with
  auth_id=2018
 X-Original-From: Brad Fitzpatrick <brad@danga.com>
-Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,95 +126,35 @@ X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Brad Fitzpatrick <brad@danga.com>
+Two related pieces from bringing up HDMI on a NanoPi R3S (RK3566),
+whose board dts ships the port disabled with no endpoints.
 
-The board carries an HDMI Type-A output on both the original and the
-LTS revision that share this dts, fed by VP0 from the RK809 image LDOs.
-Enable it the same way the other RK3566 boards do.
+Patch 1 makes the vop2 binding require the output interface id on
+video port endpoints, so an accidentally miswritten zero reg fails
+dtbs_check at build time. (Which is what bit me while trying to write
+an overlay until I wrote patch 2 in the series, leading to mysterious
+port mux timeouts that look like a VOP2 timing bug.)
 
-Verified on an R3S-LTS driving a 4K display.
+Patch 2 wires the R3S's HDMI output. My little SBC's HDMI video and
+audio work on my TV now, both running current Linux master (after the
+7.5 merge window opened, and on 6.18 with the in-tree dts)
 
 Signed-off-by: Brad Fitzpatrick <brad@danga.com>
 ---
+Brad Fitzpatrick (2):
+      dt-bindings: display: vop2: require the output interface id in port endpoints
+      arm64: dts: rockchip: enable HDMI on rk3566-nanopi-r3s
+
+ .../bindings/display/rockchip/rockchip-vop2.yaml   | 18 +++++++++
  arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts | 44 ++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ 2 files changed, 62 insertions(+)
+---
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+change-id: 20261227-bradfitz-vop2-endpoint-interface-id-0184d2b87577
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts
-index 840de1752202d..dc08ce0451ea3 100644
---- a/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3566-nanopi-r3s.dts
-@@ -68,6 +68,17 @@ wan_led: led-2 {
- 		};
- 	};
- 
-+	hdmi-con {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
-+
- 	vcc3v3_sys: regulator-vcc3v3-sys {
- 		compatible = "regulator-fixed";
- 		regulator-name = "vcc3v3_sys";
-@@ -157,6 +168,28 @@ &gpu {
- 	status = "okay";
- };
- 
-+&hdmi {
-+	avdd-0v9-supply = <&vdda0v9_image>;
-+	avdd-1v8-supply = <&vcca1v8_image>;
-+	status = "okay";
-+};
-+
-+&hdmi_in {
-+	hdmi_in_vp0: endpoint {
-+		remote-endpoint = <&vp0_out_hdmi>;
-+	};
-+};
-+
-+&hdmi_out {
-+	hdmi_out_con: endpoint {
-+		remote-endpoint = <&hdmi_con_in>;
-+	};
-+};
-+
-+&hdmi_sound {
-+	status = "okay";
-+};
-+
- &i2c0 {
- 	status = "okay";
- 
-@@ -402,6 +435,10 @@ hym8563: rtc@51 {
- 	};
- };
- 
-+&i2s0_8ch {
-+	status = "okay";
-+};
-+
- &mdio1 {
- 	rgmii_phy1: ethernet-phy@1 {
- 		compatible = "ethernet-phy-ieee802.3-c22";
-@@ -551,3 +588,10 @@ &vop {
- &vop_mmu {
- 	status = "okay";
- };
-+
-+&vp0 {
-+	vp0_out_hdmi: endpoint@ROCKCHIP_VOP2_EP_HDMI0 {
-+		reg = <ROCKCHIP_VOP2_EP_HDMI0>;
-+		remote-endpoint = <&hdmi_in_vp0>;
-+	};
-+};
-
--- 
-2.43.0
+Best regards,
+--  
+Brad Fitzpatrick <brad@danga.com>
 
 
 
