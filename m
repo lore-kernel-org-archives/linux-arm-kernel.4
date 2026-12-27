@@ -2,95 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0138B606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 14:44:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93FC7606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 14:56:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TY1tN1cM;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=623AV8p2;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=qz6Xmaix
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MVrfA0Dv;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kUEhg5fS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JMj1Ucb/B94XXfTvkB/1QHK8HzXivR/xNp76+Wz8dAM=; b=TY1tN1cMVwd+RmP+bPftX2991I
-	K6XFUOm34b1xsMPVSGb9+7JVX6gsSzwxG5ys+WVh9vET8qpflNPbL1smtIxvruyZuMUj3cLa4hFJz
-	578P6wox4vmNKv5/q7SfnIc1nnsHgWfXI5cm7dFlJSlxs5Zq0YAezBdGNJDXO3hOMQddMlYPFHE8J
-	T+5MOdR6xgxInpLtkyLNefgFLP5gnt/lHBaDbLlvkgiXbRhPsHUSIRFdmWFgVAZNqBbYtG3LhHM6A
-	3GJOsfvaQFnVAqvWm98FBRP05y02rWpNy4BY/ShU5itJ+dqxtXqLKFixuh6iiitL8cHAH4zZd+Kbm
-	oEh2cPSg==;
+	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=; b=MVrfA0DvC20HsMQOt5kg7my0el
+	3VBSdWO5o8wNAY0TYdsgFwO6uRQlrEy5Yk793wG2ZPIYFCtGDJ7FtSq5oli5mR5t/q7RVIAm+tHEw
+	dEU5JDY0xj2qkvS9GvVMsgZTe166ul5kz3VixOwWkGkQZql33Ks7cwgBnJc1v62pIeUXubO2AvJRt
+	KANaXD82ckMHJiWjQSat/w316LqQI0EzR1/PsgezUjkerlhwo24CUHHoa7h5Ks2+NBo1HWAb2yM5Q
+	XDcV9158BMisTvWSdZ4o7Q1w/H0qSkDzZyRcW6eHNJnNqCV6VYmnGQ41MWwA48rdShFDEAEsVVWkJ
+	FOVe487g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhpUH-00000000pNT-2yKj;
-	Sun, 27 Dec 2026 14:44:41 +0000
-Received: from mail.mainlining.org ([5.75.144.95])
+	id 1xhpfq-00000000qZy-0DnN;
+	Sun, 27 Dec 2026 14:56:38 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhpUE-00000000pKu-0uVa;
-	Sun, 27 Dec 2026 14:44:39 +0000
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798382573; bh=JMj1Ucb/B94XXfTvkB/1QHK
-	8HzXivR/xNp76+Wz8dAM=; b=623AV8p2XWRWImAYSgMRQ+07MMDg8H0cYQO/bn2e+Zr9TpzlTi
-	KBA9aMn44UsNMYWeOD5CWxPuTeLaJu+kpxDg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1798382573; bh=JMj1Ucb/B94XXfTvkB/1QHK
-	8HzXivR/xNp76+Wz8dAM=; b=qz6XmaixHDI588HOpNzo10rfYzy/Ovq/XbwKgnYa8dPODoD3ig
-	Bew93IR/O1R7SM5M/21eccoH28Cci/fsIzhccztkIzkSvjahshWMhCpzb5xQgxX1TEgl/ANNIEQ
-	PrqXuQo+mqh/AlGTN1i2qWekbl2RTjFHqPSin3V501TJ3gXqzi8rwilvSDXmjC2i3/CmV0w0mqj
-	yXGJ8EI7Ahu9S8IG/5BYyg0+gCan5oh1eBKJ91NBsVJDY3HmGhujHmydWy0EUATgdkrJ1m85LZc
-	cA7SI/Jg70kAxUzrJegNeTRbrzMerxKWBq5Yeg5ALiw1ceoIXs/150TVD3Fbcveon3g==;
-Message-Instance: m=1; h=sha256:0UJNAH3AUim95xFQsCvgVpyw4BVH8dZahEmpjqxL
-	C/I=:PHMxg7VkTtqyufC7fZo78+TfQfYHVn6WQht51f4yCPQ=;
-DKIM2-Signature: i=1; m=1; t=1798382573; d=mainlining.org; mf=PHNldG90YXVA bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHRzYm9nZW5kQGFscGhhLmZy YW5rZW4uZGU+,PGNhdGFsaW4ubWFyaW5hc0Bhcm0uY29tPg==,PG1hcmsucnV0bGFuZEBhcm0u Y29tPg==,PHJvYmluLm11cnBoeUBhcm0uY29tPg==,PHBhbG1lckBkYWJiZWx0LmNvbT4=,PGFv dUBlZWNzLmJlcmtlbGV5LmVkdT4=,PG1wZUBlbGxlcm1hbi5pZC5hdT4=,PGFsZXhAZ2hpdGku ZnI+,PG5waWdnaW5AZ21haWwuY29tPg==,PHJpdGVzaC5saXN0QGdtYWlsLmNvbT4=,PGNobGVy b3lAa2VybmVsLm9yZz4=,PGRpbmd1eWVuQGtlcm5lbC5vcmc+,PGd1b3JlbkBrZXJuZWwub3Jn Pg==,PHBqd0BrZXJuZWwub3JnPg==,PHZndXB0YUBrZXJuZWwub3JnPg==,PHdpbGxAa2VybmVs Lm9yZz4=,PG1hZGR5QGxpbnV4LmlibS5jb20+,PHNzaGVnZGVAbGludXguaWJtLmNvbT4=,PGxp bnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFkZWFkLm9yZz4=,PGxpbnV4LXJpc2N2QGxpc3Rz LmluZnJhZGVhZC5vcmc+,PGxpbnV4LXNucHMtYXJjQGxpc3RzLmluZnJhZGVhZC5vcmc+,PGlv bW11QGxpc3RzLmxpbnV4LmRldj4=,PGxpbnV4cHBjLWRldkBsaXN0cy5vemxhYnMub3JnPg==, PHNldG90YXVAbWFpbmxpbmluZy5vcmc+,PG1vbnN0ckBtb25zdHIuZXU+,PHJvYmluLmNsYXJr QG9zcy5xdWFsY29tbS5jb20+,PHNjaHVzdGVyLnNpbW9uQHNpZW1lbnMtZW5lcmd5LmNvbT4=, PGpyb2VkZWxAc3VzZS5kZT4=,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxp bnV4LWNza3lAdmdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5v cmc+,PGxpbnV4LW1pcHNAdmdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206: ed25519-sha256:md6/HWDIwR5CvxP2LE4IAsnxOaIj0r+ndtnQGdzOwT0HA5J5vTPE7StCSLrj nKRF+Wn9/OwssNbfxVQ+aoByAQ==|v2-mldsa44-20261206:mldsa44:0NVNq8/H/BrXWdJi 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
- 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|v2-rsa-20261206:rsa-sha256: oSTEb3zVY1+grq1h9O2ZdfiTYjBk1SCgG/1jwwSflBh6lxYfELJzZHLLk4EIuzuD9RkByr2h 1Lu7Av5JtlvbKN200mqgAzuKtZ52cHgEVLyu8RfVgVzTx6VRNQfAWFYSEPXxVFRwr+89HqHW pNb1CEv5tE53fAgJgDN3c4Byl76Dt8izG+HxJS+qoRKKN63/o0SwXkkdrtudCXnrPnRziRol zlHVNZ0+sufttXHPf3AFj9tHtXqz9epgc8BwBgxpiBzWNJcyhEhcCJpdxgKNN6WkDjfgpKjy F86LkJ7R/r9wCJaEYxsQ1SFGMsqWAP9Jozv2Ku3FmlwJGVb/GuJVwQ==;
-From: Nickolay Goppen <setotau@mainlining.org>
-Subject: [PATCH 0/3] iommu: preparations for ipa2 support
-Date: Sun, 27 Dec 2026 17:42:49 +0300
-Message-Id: <20261227-qcom-iommu-dma-for-ipa2-v1-0-43b3a124f7bd@mainlining.org>
+	id 1xhpfo-00000000qZp-3PHQ
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 27 Dec 2026 14:56:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 3E8B743BCA;
+	Sun, 27 Dec 2026 14:56:36 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798383396;
+	b=ZrgqN7i11pm37+oBG6eTSAOgiyiy8jjC6uZNs6cSXyDTZV6aPyyfVQySdSgdTtdM3O0G
+	 E2v5bAEdTuPiSsUq32ZjRHX2D8Q+D99pQBtCgTbfKyMlPzoOKY2R9x+iJI+zx/sBgj94N
+	 zduuNmmlhE/bOAYNQ6PL344IalusesrXB1w8kN7jo+znovwFYwJfHtYVav3JdycYr90Jt
+	 nJzdoB2fL8O0HfgwADv31Obbv7ijv9y156x+x/GzAYuFHG3liq6YxDUWX2de5E9Vbkt9W
+	 Z2l4NvLpjL45UuruEzw31KYSXYbqfNtknzKCQv4094hCcnTJ8QG36x+1emcLaR4vc8Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798383396;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
+	b=SC1X2YM4xOvtgJodGsYB/hE/Ux8rRM3e2LdI+gLRF2mnsPPqVzO4BD4wyNqY4feK7OF5
+	 QcC+gJ1UqwRj/nvHmWK4XI6ktnPxhr6dbXOjdgOB6y4+G5+Uzi8GuT/xQ+Ch2q0OArOZw
+	 Dgr8g1YBChoptKCYe4aQYZWmEJk5SA6w1Reaxw+ATvbN6Ob2KcIrr3gjHrjOhfhpkHamr
+	 7COJ+t0H0vE3wvIGg7SEKffWR3bN15tKI99GZ9QI9kfbFW7akQDnomnhuUTTaaZbFJiCX
+	 LtMMgDM5l2Ai5o93R+RzX4tdJGe1pCxdhq4aLm+IS7qinMtksLIQF8uELUJgGReFycQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 7CB821F000DA;
+	Sun, 27 Dec 2026 14:56:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798383396;
+	bh=I++U3sxX+YkfNcNKJZLOirlEYQQEumlSDzufYbb8bjA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=kUEhg5fSwgvVG4sUTenGF4iMh/p0DyWmwr//di8TNHlX1Pl9EV2+Fx9HifCPc4DFZ
+	 5tfSyG/JM0tHc7+3e65nJaVII4+GEqO28WtMSHSPvJxeutVb25cgZyVPlATpNWBYYb
+	 IoUKcwZzcM5MhhLaRMcHvpNLS2w4l/eDKj8rJT9gWhNuIdcfhBIOg57cxEddsh97M0
+	 uRFccIRk9adWUQ72TgbuQEayzkF6mwvItbMEUI+MgyyXCmW73s5rzKaod95IhD5Mzo
+	 2LJBa7LzUNmdtZp92NflXtGLo5gR+Qay6v2LHcenJW/6yxXHNX0NlNqCiBXYflZP/q
+	 1M3ulA4arcMcw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 07AD1580ED;
+	Sun, 27 Dec 2026 14:56:35 +0000 (UTC)
+From: Peter Favrholdt via B4 Relay <devnull+linux.how.dk@kernel.org>
+Date: Sun, 27 Dec 2026 15:56:35 +0100
+Subject: [PATCH] arm64: hibernate: clean and invalidate pages to PoC across
+ snapshot and restore
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgxmLEq0gXaZzoCDGa1FIQ7
- 96oy7f4f4fEUThBW+wQ+StJwpyhHgXY0cwDo/TZQCXVikjjaoNHCd5v2HuDLkSUxRBqx8o8ta5
- sU0Gul8hOfte5e91O23ti+zl3cBx/meNb6HsAAAA=
-X-Change-ID: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
-To: Vineet Gupta <vgupta@kernel.org>, 
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
- Mark Rutland <mark.rutland@arm.com>, Guo Ren <guoren@kernel.org>, 
- Michal Simek <monstr@monstr.eu>, 
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>, 
- Dinh Nguyen <dinguyen@kernel.org>, 
- Simon Schuster <schuster.simon@siemens-energy.com>, 
- Madhavan Srinivasan <maddy@linux.ibm.com>, 
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>, 
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
- Shrikanth Hegde <sshegde@linux.ibm.com>, Paul Walmsley <pjw@kernel.org>, 
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
- Alexandre Ghiti <alex@ghiti.fr>, Robin Murphy <robin.murphy@arm.com>, 
- "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
-Cc: linux-snps-arc@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-csky@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
- iommu@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- Nickolay Goppen <setotau@mainlining.org>
+Message-Id: <20261227-arm64-hibernate-poc-v1-1-244055d0b6b0@how.dk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBBA0avIrDtgJm2kvUpxkaSjjmCUiS2Ce
+ HfTdvkW/++QWYUzPKodlD+SZU4F5lJBHHzqGeVVDFSTM0QNep3cFQcJrMmvjMscsaE6OOusvd0
+ NlHJR7mT7XZ/t3/kdRo7rdwXHcQIpJ5JAdwAAAA==
+X-Change-ID: 20261227-arm64-hibernate-poc-720b63633591
+To: Catalin Marinas <catalin.marinas@arm.com>, 
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, Pavel Machek <pavel@kernel.org>, 
+ Len Brown <lenb@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org, 
+ linux-pm@vger.kernel.org, James Morse <james.morse@arm.com>, 
+ Peter Favrholdt <linux@how.dk>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798382571; l=1307;
- i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=PHMxg7VkTtqyufC7fZo78+TfQfYHVn6WQht51f4yCPQ=;
- b=xpCi3qpFIB4L83CfjFB57LJWliyZdh7Rf2+4gScnqCGWW5BqZSZ2NbJqUMgNhkVuohrFSlly2
- /44++dRCjacCVu9xJKJBHJj93a+3a2XJQ6hROPsXjSHt8U6AK8BOxib
-X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
- pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_064438_419579_0CA4CB56 
-X-CRM114-Status: UNSURE (   6.41  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798383394; l=4981;
+ i=linux@how.dk; s=20261224; h=from:subject:message-id;
+ bh=xqfWxk5mndqKYhNlQL8yQFkgRtFENJ7nzL5CE6DcdQ4=;
+ b=gp9HHrucZhyOJp1yJhKsqa7xPgJJz66xahdUEDs5PEBEAyDpCxUXz6igDZb61hA70AMuOpwP0
+ m+OzDkq7Cb3DFKt3hco3QVLEffjubE1TdrhgVWYoqzes/XM20dLZV/h
+X-Developer-Key: i=linux@how.dk; a=ed25519;
+ pk=cbkfs6tFdODedO7bUx/BY9J8nSjRKU9ajNzIcwblsC8=
+X-Endpoint-Received: by B4 Relay for linux@how.dk/20261224 with
+ auth_id=1987
+X-Original-From: Peter Favrholdt <linux@how.dk>
+Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,45 +116,144 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
+Reply-To: linux@how.dk
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds support for device grouping in qcom_iommu driver to
-support ipa2 on systems such as msm8953 and fixes probe-order bug 
-where ipa driver should be probed first, and then ipa_bam on arm-smmu 
-systems, such as sdm660. This is a prerequisite for upcoming ipa2-series
-respin.
+From: Peter Favrholdt <linux@how.dk>
 
-Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
----
-Nickolay Goppen (3):
-      arch: export arch_dma_prep_coherent
-      iommu/arm-smmu: do not clobber group with ungrouped SID
-      iommu/qcom: Group devices that share context banks
+On arm64, pages allocated by drivers and mapped as Normal Non-Cacheable
+(MT_NORMAL_NC / pgprot_writecombine) or accessed by non-coherent DMA
+remain mapped as Normal Cacheable (MT_NORMAL) in the kernel linear map.
 
- arch/arc/mm/dma.c                       |  1 +
- arch/arm64/mm/dma-mapping.c             |  1 +
- arch/csky/mm/dma-mapping.c              |  1 +
- arch/microblaze/mm/consistent.c         |  1 +
- arch/mips/mm/dma-noncoherent.c          |  1 +
- arch/nios2/mm/dma-mapping.c             |  1 +
- arch/powerpc/mm/dma-noncoherent.c       |  1 +
- arch/riscv/mm/dma-noncoherent.c         |  1 +
- drivers/iommu/arm/arm-smmu/arm-smmu.c   |  9 ++++-
- drivers/iommu/arm/arm-smmu/qcom_iommu.c | 58 ++++++++++++++++++++++++++++++++-
- 10 files changed, 73 insertions(+), 2 deletions(-)
+This causes two cache-aliasing hazards across hibernation:
+
+1. During snapshot creation, safe_copy_page() reads pages through the
+   MT_NORMAL linear map, which can hit stale speculative cache lines
+   instead of recent non-cacheable or device writes in DRAM.
+2. During image restore, swsusp_arch_suspend_exit() copies pages through
+   the linear map and only cleans them to the Point of Unification (dc
+   cvau), leaving restored data above the Point of Coherence (PoC) and
+   leaving valid cacheable lines allocated in D-cache over MT_NORMAL_NC
+   buffers.
+
+Add a flush_dcache_hibernate_page() hook implemented on arm64 via
+dcache_clean_inval_poc() before safe_copy_page() reads each page, and
+use dc civac + dsb sy in swsusp_arch_suspend_exit() so every restored
+page is cleaned and invalidated to PoC.
+
+Signed-off-by: Peter Favrholdt <linux@how.dk>
 ---
-base-commit: e79dd793b0596318e0edde5d622e8d6d07c58566
-change-id: 20261227-qcom-iommu-dma-for-ipa2-7fe1a4773c83
+ arch/arm64/include/asm/cacheflush.h |  8 ++++++++
+ arch/arm64/kernel/hibernate-asm.S   | 17 +++++++++++------
+ include/linux/cacheflush.h          |  6 ++++++
+ kernel/power/snapshot.c             |  1 +
+ 4 files changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/arch/arm64/include/asm/cacheflush.h b/arch/arm64/include/asm/cacheflush.h
+index 382b4ac373..6132309a3a 100644
+--- a/arch/arm64/include/asm/cacheflush.h
++++ b/arch/arm64/include/asm/cacheflush.h
+@@ -141,6 +141,14 @@ static __always_inline void icache_inval_all_pou(void)
+ 	dsb(ish);
+ }
+ 
++static inline void flush_dcache_hibernate_page(void *addr)
++{
++	dcache_clean_inval_poc((unsigned long)addr,
++			       (unsigned long)addr + PAGE_SIZE);
++}
++
++#define flush_dcache_hibernate_page flush_dcache_hibernate_page
++
+ #include <asm-generic/cacheflush.h>
+ 
+ #endif /* __ASM_CACHEFLUSH_H */
+diff --git a/arch/arm64/kernel/hibernate-asm.S b/arch/arm64/kernel/hibernate-asm.S
+index ef8c0b926d..00e13bf18e 100644
+--- a/arch/arm64/kernel/hibernate-asm.S
++++ b/arch/arm64/kernel/hibernate-asm.S
+@@ -37,8 +37,9 @@
+  * All of memory gets written to, including code. We need to clean the kernel
+  * text to the Point of Coherence (PoC) before secondary cores can be booted.
+  * Because the kernel modules and executable pages mapped to user space are
+- * also written as data, we clean all pages we touch to the Point of
+- * Unification (PoU).
++ * also written as data, and non-cacheable DMA/driver allocations remain mapped
++ * as Normal Cacheable in the linear map, we clean and invalidate all pages we
++ * touch to the Point of Coherence (PoC).
+  *
+  * x0: physical address of temporary page tables
+  * x1: physical address of swapper page tables
+@@ -70,19 +71,23 @@ SYM_TYPED_FUNC_START(swsusp_arch_suspend_exit)
+ 	copy_page	x0, x1, x2, x3, x4, x5, x6, x7, x8, x9
+ 
+ 	add	x1, x10, #PAGE_SIZE
+-	/* Clean the copied page to PoU - based on caches_clean_inval_pou() */
++	/*
++	 * Clean and invalidate the copied page to PoC so non-cacheable DMA and
++	 * driver mappings (MT_NORMAL_NC) see restored data in DRAM without
++	 * stale or dirty linear-map cache aliases.
++	 */
+ 	raw_dcache_line_size x2, x3
+ 	sub	x3, x2, #1
+ 	bic	x4, x10, x3
+-2:	/* clean D line / unified line */
+-alternative_insn "dc cvau, x4",  "dc civac, x4",  ARM64_WORKAROUND_CLEAN_CACHE
++2:	/* clean & invalidate D line / unified line to PoC */
++	dc	civac, x4
+ 	add	x4, x4, x2
+ 	cmp	x4, x1
+ 	b.lo	2b
+ 
+ 	ldr	x19, [x19, #HIBERN_PBE_NEXT]
+ 	cbnz	x19, 1b
+-	dsb	ish		/* wait for PoU cleaning to finish */
++	dsb	sy		/* wait for PoC cleaning to finish */
+ 
+ 	/* switch to the restored kernels page tables */
+ 	break_before_make_ttbr_switch	x25, x21, x6, x8
+diff --git a/include/linux/cacheflush.h b/include/linux/cacheflush.h
+index 55f297b2c2..2c5c511631 100644
+--- a/include/linux/cacheflush.h
++++ b/include/linux/cacheflush.h
+@@ -26,4 +26,10 @@ static inline void flush_icache_pages(struct vm_area_struct *vma,
+ 
+ #define flush_icache_page(vma, page)	flush_icache_pages(vma, page, 1)
+ 
++#ifndef flush_dcache_hibernate_page
++static inline void flush_dcache_hibernate_page(void *addr)
++{
++}
++#endif
++
+ #endif /* _LINUX_CACHEFLUSH_H */
+diff --git a/kernel/power/snapshot.c b/kernel/power/snapshot.c
+index 69e526319f..66bd534e6d 100644
+--- a/kernel/power/snapshot.c
++++ b/kernel/power/snapshot.c
+@@ -1445,6 +1445,7 @@ static int safe_copy_page(void *dst, struct page *s_page, bool *zeros_only)
+ 	err = hibernate_map_page(s_page);
+ 	if (err)
+ 		return err;
++	flush_dcache_hibernate_page(page_address(s_page));
+ 	*zeros_only = do_copy_page(dst, page_address(s_page));
+ 	return hibernate_unmap_page(s_page);
+ }
+
+---
+base-commit: 47c288728a64eb14e1a8f739bcb6309dcb0173e7
+change-id: 20261227-arm64-hibernate-poc-720b63633591
 
 Best regards,
 --  
-Nickolay Goppen <setotau@mainlining.org>
+Peter Favrholdt <linux@how.dk>
+
 
 
