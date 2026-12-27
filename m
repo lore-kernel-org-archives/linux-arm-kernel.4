@@ -2,87 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A403C606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 04:35:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38932606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 04:55:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FarBJtdG;
-	dkim=pass (1024-bit key) header.d=vip.qq.com header.i=@vip.qq.com header.a=rsa-sha256 header.s=s201512 header.b=qDI1nwHC
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B/C1ETwN;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FRCUpMii
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Subject:Cc:To:From:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Bnk9Z3sck5eUElAFqRAAIVgebP6WRgeHm+Jn2nqvKK4=; b=FarBJtdGQ6ZY4k
-	XWnFSSDfJ02EEJvCYEUwHP76Yp57+j89VWPyCnu8MqmxcIl2/SXLtGvWYDalKcVDQ2A9doHIEOOya
-	53IxUEKLNJLET3hiDQLM0m7vxhIMSdqLybqAoLvsJjrFysqkzTpcfE2dyI2MuzMvVJQinwyu9OHK+
-	6JhigLYRnpUOqPL1GpmXSY7/W0ErMuvznuewOpnW4hx+Rg6CI3UL8IMDkMIAADFz//5Ji0Q+Yi8ul
-	Tp1cbM9UqxVk+P6T/YTIt+ougV+pZCyg4rlD7XVpzbu8TXMh1jgpnyTvqzLBAwPucwpOMP0taGAKz
-	CnPRFypAUZlQEta2X+Cw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=4VYxhEoyFxBLe+VdXb8U3xuBKvzJu3UMCy1bb2OtvBQ=; b=B/C1ETwNZZFRhGBTf2Oxcm/MZd
+	cBooSsOWI6PV71prgESVm5qX8pcMa2icWLNBAbwb77JZhduh8uW/LIQfONQnz3WPzcko57dNrWxP2
+	I0FRlFbMZWGNtPqo2IL91oNdcLmJQ6rOji2+6PJkuPZNTlgv9nd3ccJuaR4QQou7RPCrK4whtu8Li
+	cjV6J9KS2KBkwxjORSmZEnnv/YJhiQMoZ1YaUoYNrcenQE43Ti6ljPC635+GSgf9gpnAd9BPzLked
+	gUH9EgcfFAiDe4FlIii/QAMK5Tontv8da0OvaSPAJm7+gaci/eSo4sz3/EjAA1ACs5Q4B3l23FsWK
+	DVRf9Cmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhfyt-00000000SGu-2PbS;
-	Sun, 27 Dec 2026 04:35:39 +0000
-Received: from out203-205-221-205.mail.qq.com ([203.205.221.205])
+	id 1xhgIM-00000000SqG-1WPs;
+	Sun, 27 Dec 2026 04:55:46 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhfyp-00000000SFe-2nAi;
-	Sun, 27 Dec 2026 04:35:37 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=vip.qq.com;
-	s=s201512; t=1798346131;
-	bh=Bnk9Z3sck5eUElAFqRAAIVgebP6WRgeHm+Jn2nqvKK4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=qDI1nwHCQzTqVLvFqWHWgxLF83ebhRZwXDSl2Hj885geETgLyj/DH/FYFQK5DJMHQ
-	 mz1EhEH94BjZRPdK3jfGeoWO5cD2ps5y/INvKNP7yWPRoBKqdugahfKBH2zc/dGiUB
-	 VuWYeIEiwNnz+iXcXQau3sZ+aNX4nxW30336/sSs=
-Received: from localhost ([122.4.102.198])
-	by newxmesmtplogicsvrszb51-1.qq.com (NewEsmtp) with SMTP
-	id 8DD1E493; Sun, 27 Dec 2026 12:35:29 +0800
-X-QQ-mid: xmsmtpt1798346129tnnnjf745
-Message-ID: <tencent_3D3B3A49E6B75C36B286C5F68F5C85056009@qq.com>
-X-QQ-XMAILINFO: OcN56dxiYj5TQ/GtjssZ30xRIGl4iipVymCkyx+V2N7kMgIXDpdjKMBGQeEIGA
-	 8LJZmO6ktYa5ozkEAP7tmaVydZv/EhB6+O4rSm1e6BdQWa8PRqiD3bCylTXGnIN73Tm1Qv7vhP+j
-	 WeJZSoT0GtRZd1XVd/y/xigd7o4fMo8fJWFrtTQu1nAM38GHUUtdFYwnc+WEKfXBNIsTAOFsn3jA
-	 4B447fAMJH4ysXZRAPX+/aJCbd5toqeTd7T0I+0Gnr2emqPoHbrH7Kdy+Ya+Dmdw0hKof4fIo4Wl
-	 ncvQdrxRJS66DttVMbL8c0hu6iwfGTEPFmb82hX4ObVewlfuY4CBcdUXkv6Mt1rbl6KIafjP8uEU
-	 y/0Eb5PqZXL8G7TeNZCQePC86BMtfDocIFl0UYhjPY7AYMImv23GwB7H0lhYondUyAsda8Qasktx
-	 myQAIrqwxTOvpEe1rnAEVSxY7EP595t3AWLhKRVbvwP0JxlZn08Tn4NIcTFfLOsk4FmByCjvTQST
-	 kHdvf01N7oLg/lROqhhjJcF6FbhaR/BU433s0Li/gc/pRjG+SxFCXdTYUwWYrhbBSQ1u+bKVGP8T
-	 wPXm7ih/ClopF8Sb4Ls5vVfZ/iHBCCaRXN3sSOene1cew1m2AMkGHzJIwBOZ7N2dMxJCn69hQCm3
-	 3OpRBQ5al3yurXH5uYwTY/BcfxFAUhd0gGQcpokcWVOW4ux4tXCeHAppSCdwgV3AvuGSTmygzPQc
-	 6vobULSHynMKjw7D2GBP2nJ1GArfkGvY68JuJS5f0I41XduYciUwsyqgw9rZtkRbR4Zpr0xRLaTB
-	 CuDCU68jM8nd9OB9tP8IpaV1pMEt6sS2nP0YBFFvD2NTn/FzG+PYol/97SIl5yHzeUf6xNJ0SHEv
-	 rYoo/UXaNK/LvNycKD8GQwWVUYBwK0xq/zXVcRVJKkBBFsYdknzh6ybWU1FY+HbGRwvZl+Fq+8gf
-	 wmgvG0AYULOagAAOVq9TUk2FSh5RPN7OYuPRnUxeazU6t+milyEA3DUJnXh7QZm4TyVYh9W3wss+
-	 ymrOHAloRQQU2eVonJQ6KFtHyjMeAXx4WuyGq7lVX/CrmT5Q/8jAwCFgLAE9WBO6v8y8biHBO4Rf
-	 HNalYYvmO7P+ZUkHoQxwiKiCCdS3jtD8aGd/le
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-Date: Sun, 27 Dec 2026 12:35:28 +0800
-X-OQ-MSGID: <c749a9689fa171fe5c0dbdf937e345ce@vip.qq.com>
-From: Ruiqi Liu <Pnut@vip.qq.com>
-To: Mark Brown <broonie@kernel.org>,
- Heiko Stuebner <heiko@sntech.de>,
- Alexey Charkov <alchark@flipper.net>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Liam Girdwood <lgirdwood@gmail.com>,
- Shengfei Xu <xsf@rock-chips.com>,
- linux-kernel@vger.kernel.org,
- linux-rockchip@lists.infradead.org,
+	id 1xhgIL-00000000SqA-2GmL
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 27 Dec 2026 04:55:45 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E336B41FB6;
+	Sun, 27 Dec 2026 04:55:44 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E69331F000DA;
+	Sun, 27 Dec 2026 04:55:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798347344;
+	bh=4VYxhEoyFxBLe+VdXb8U3xuBKvzJu3UMCy1bb2OtvBQ=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=FRCUpMiigqt6jHfYUdx5BsktFXnlaGvhM964NP3VxwmV1W2FAQT/BFdTN/uhc9WbR
+	 44u/UFVyhuOS3/3PCRKlyJCtnpziNeBM6T6nUvhTXFVr6mzW5AL/aUadBZWUW+gptJ
+	 M3b+csYbgxdGvXqkivZpEKp8oSw4gyvUqbinwyTJJWuaLmoYwjdPV6UMn86CuAancc
+	 2hIGyLsbhGrpjXbp7o9jMowGgnD2a3vhfpr5mNDjMeud0CX5AocVaQhSdmRR3M8IVt
+	 vPkSn4dnFQ66Kh8FDEQermOdf86aD9L3G8xzQat61S9AlvyEq9UYuCOSj0M8epTBad
+	 J7C8t6X9fFN4A==
+Subject: Re: [PATCH] net: stmmac: skip end-of-burst TX IC while the TX timer
+ is pending
+From: netdev-bot+sashiko@kernel.org
+To: charjenkins@tesla.com
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com, sashal@kernel.org,
+ contact@c127.dev, bjorn@kernel.org, netdev@vger.kernel.org,
+ linux-stm32@st-md-mailman.stormreply.com,
  linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH] regulator: rk808: Use write-masked is_enabled for RK806
- LDOs
-In-Reply-To: <cc3c128c-8e16-4eda-ad4c-2c45f2c70bce@sirena.org.uk>
-References: <20261225-b4-rk806-ldo-is-enabled-v1-1-87e33e2ce3be@vip.qq.com>
- <ay8B7eWYmNs_wHuF@saturn>
- <tencent_660D88991E79098FC13A759ACFFFBBDC640A@qq.com>
- <cc3c128c-8e16-4eda-ad4c-2c45f2c70bce@sirena.org.uk>
+Date: Sun, 27 Dec 2026 04:55:43 +0000
+Message-ID: <179834734345.179043.13836964269905101111@kernel.org>
+In-Reply-To: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
+References: <20261222-stmmac_burst-v1-1-c247e3500dd2@tesla.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Transfer-Encoding: 7bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261226_203536_041627_2DA1DFE9 
-X-CRM114-Status: GOOD (  11.72  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,71 +73,398 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 27, 2026 at 12:30:47AM +0000, Mark Brown wrote:
-> Please send v2.
+Thank you for your contribution! Sashiko AI review found 7 potential
+issue(s) to consider.
 
-Thanks, Mark. Please leave v1 unapplied. As agreed with Alexey, I'll
-hold the combined v2 until the RK3576 HDMI supplies are covered in a
-common tree and we know that older DTBs will still keep the PHY powered.
-That includes PHY supply management, keeping power on during DRM bind,
-and the bindings and three board DT updates, or an equivalent fix.
+Critical: 0 · High: 1 (1) · Medium: 5 (2) · Low: 1 (2)
 
-Would an early [PATCH RFC v2] be useful for review? If so, I'd mark it
-DO NOT APPLY and spell out the dependencies and old-DTB risk both up
-front and below the separator. If a regression turns up after merging,
-I'd ask to revert the regulator change and keep the independent supply
-fixes.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-I agree with Heiko's suggestion to "put all 3 into one patch".
-https://lore.kernel.org/r/qCppsU-BS-m11u2Jwd8xcA@sntech.de
+- [High] The new end-of-burst test in stmmac_xmit() and stmmac_tso_xmit()
+  uses hrtimer_active(&tx_q->txtimer) to mean "TX work is outstanding…
+- [Medium] The commit message's only safety argument, "a TX clean is
+  guaranteed within tx-usecs, so the end-of-burst IC is not needed",…
+- [Medium] With tx-usecs = 0 and tx-frames = N (N > 1), which
+  __stmmac_set_coalesce() accepts, the patch does not restore tx-frames…
+- [Medium] hrtimer_active() returns true while the timer callback is
+  still executing, not only while the timer is queued.
+- [Medium] The IC decision in stmmac_xmit() and stmmac_tso_xmit() checks
+  only whether txtimer is active, not whether timer mitigation is still…
+- [Medium] The patch skips the end-of-burst IC on the assumption that an
+  active timer guarantees a TX clean, but another CPU can cancel that…
+- [Low] The commit message says the end-of-burst IC is set only when the
+  timer is idle.
 
-I'll use rk8xx_is_enabled_wmsk_regmap() for 22 outputs, covering all
-seven RK801 rails, the 11 RK806 LDOs out of 21 rails, and the four RK816
-bucks out of ten rails. The RK816 LDOs already use it. The affected ops
-are
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but
+  __stmmac_release() cancels the TX coalescing hrtimers before it…
+- [Medium] This problem wasn't introduced by this patch, but the tx-
+  frames threshold is defined in packets by the ethtool uAPI while…
+- [Medium] This problem wasn't introduced by this patch, but with tx-
+  usecs = 0 the driver can stop its TX queue in the middle of a burst…
+- [Low] This problem wasn't introduced by this patch, but the comment
+  above the TX mitigation block in stmmac_xmit() is inaccurate.
+- [Low] This problem wasn't introduced by this patch, but the kernel-doc
+  for stmmac_tx_timer() says the handler directly invokes…
 
-  RK801  rk801_buck_ops, rk801_reg_ops, rk801_switch_ops
-  RK806  rk806_ops_nldo, rk806_ops_pldo
-  RK816  rk816_buck1_2_ops_ranges, rk816_buck4_ops_ranges
-         and a new rk816_switch_ops for DCDC3
+--
 
-For DCDC3 I'll copy rk808_switch_ops and change only is_enabled. This
-leaves the shared RK808/RK818 ops and suspend handling of bits 2 and 6
-in register 0x25 alone.
+net: stmmac: skip end-of-burst TX IC while the TX timer is pending
 
-Only the v1 RK806 path was tested on a Cool Pi CM5 GenBook, with a
-separate sysfs fix in that kernel. That did not cover off states or
-RK3576 HDMI. For RK801 and RK816 I checked the manuals and driver. I
-built the combined change for arm64 and checked it offline with
-simulated reads.
+This commit stops setting the IC bit on the last frame of an xmit burst when
+the TX coalescing timer is already active and the TX NAPI is not scheduled.
+The aim is to restore tx-frames coalescing for traffic sent one frame per
+xmit, which lost it after d21a374995df. It also adds a small helper,
+stmmac_tx_napi(), to select the NAPI instance for a TX queue.
 
-I'll keep the three Fixes tags (f991a220a447, 5eb068da74a0 and
-3e10bbd9c8a6), drop the stable request and use
-stable+noautosel@kernel.org because late cleanup can cut HDMI power
-without the matching PHY, DRM and DT changes. Sebastian, given the wider
-scope and new ops, I'll leave off your v1 review tag and ask for a fresh
-review.
+> If the TX coalescing timer is already pending, a TX clean is guaranteed
+> within tx-usecs, so the end-of-burst IC is not needed.
 
-In 66 in-tree DTBs at f0457033b I found 70 enabled RK806 PMICs. Of 760
-explicit LDO nodes, 753 are always-on. The other seven have no in-tree
-*-supply references. Three are the boot-on NLDO3 rails in Alexey's
-series (rk3576-evb1-v10, rk3576-evb2-v10 and rk3576-khadas-edge-2l).
+[Severity: Medium]
+Is a TX clean of the new frame really guaranteed within tx-usecs?
 
-Could the board maintainers check what both NLDO3 outputs feed on
-rk3588s-evb1-v10? Neither PMIC marks NLDO3 boot-on or always-on. The
-board enables eDP and HDPTX, but I can't infer a connection from the DT.
-The last two are NLDO5 on rk3588s-indiedroid-nova and rk3588s-odroid-m2.
-Both DTS comments say unused per schematic. I haven't verified those
-loads.
+In drivers/net/ethernet/stmicro/stmmac/stmmac_main.c, stmmac_tx_timer() only
+schedules NAPI, and the resulting stmmac_tx_clean() stops at the first
+descriptor the DMA still owns:
 
-Thanks,
-Ruiqi
+	if (unlikely(status & tx_dma_own))
+		break;
 
+If a frame without an IC is queued shortly before the pending timer fires and
+has not finished transmitting, it is not reclaimed by that poll.
+stmmac_napi_poll_tx() then arms the timer again for a full period:
+
+	if (pending_packets)
+		stmmac_tx_timer_arm(priv, chan);
+
+stmmac_napi_poll_rxtx() does the same for queues with an XSK pool.
+
+Without later traffic, completion of that frame can take close to twice
+tx-usecs (about 10 ms with the default 5000 us), and longer if transmission is
+held up. Could the message state the real bound, or could the code be changed
+to meet the stated one?
+
+> Only set it when the
+> timer is idle. A frame sent after an idle period will complete immediately.
+
+[Severity: Low]
+This isn't a runtime bug, but does this sentence match the code? Both
+stmmac_xmit() and stmmac_tso_xmit() also set the IC when the timer is pending
+and the TX NAPI is scheduled:
+
+	(!hrtimer_active(&tx_q->txtimer) ||
+	 napi_is_scheduled(stmmac_tx_napi(priv, tx_q)))
+
+The second condition appears to be needed because stmmac_tx_timer_arm(),
+called at the end of the same xmit, cancels the timer when NAPI is scheduled.
+A frame sent without an IC at that point could lose its fallback.
+
+Could this dependency be described in the commit message or in a code comment?
+
+One-frame xmits issued while NAPI is scheduled also still raise an IC each.
+The measurements showing that coalescing is only partly restored (6.18 pkts/ic
+against 24.41 originally) are below the --- line, so they won't be kept in the
+git history. Could they be moved into the commit message?
+
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> index 296ada1990f90..2b6c91dae3b71 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> @@ -3372,18 +3372,24 @@ static int stmmac_init_dma_engine(struct stmmac_priv *priv)
+
+[ ... ]
+
+>  static void stmmac_tx_timer_arm(struct stmmac_priv *priv, u32 queue)
+>  {
+>  	struct stmmac_tx_queue *tx_q = &priv->dma_conf.tx_queue[queue];
+>  	u32 tx_coal_timer = priv->tx_coal_timer[queue];
+> -	struct stmmac_channel *ch;
+>  	struct napi_struct *napi;
+>  
+>  	if (!tx_coal_timer)
+>  		return;
+>  
+> -	ch = &priv->channel[queue];
+> -	napi = tx_q->xsk_pool ? &ch->rxtx_napi : &ch->tx_napi;
+> +	napi = stmmac_tx_napi(priv, tx_q);
+>  
+>  	/* Arm timer only if napi is not already scheduled.
+>  	 * Try to cancel any timer if napi is scheduled, timer will be armed
+
+[Severity: High]
+This is a pre-existing issue, but can an in-flight xmit arm txtimer here after
+__stmmac_release() has already cancelled it?
+
+__stmmac_release() cancels the timers before it stops the transmit path:
+
+	stmmac_disable_all_queues(priv);
+
+	for (chan = 0; chan < priv->plat->tx_queues_to_use; chan++)
+		hrtimer_cancel(&priv->dma_conf.tx_queue[chan].txtimer);
+
+	netif_tx_disable(dev);
+
+An xmit that has already passed the !napi_is_scheduled() check in
+stmmac_tx_timer_arm() can call hrtimer_start() after hrtimer_cancel() has
+returned.
+
+When the interface is running and either the old or the new MTU is above 1500,
+stmmac_change_mtu() reopens it straight away:
+
+stmmac_change_mtu()
+  __stmmac_release()
+  __stmmac_open()
+    memcpy(&priv->dma_conf, dma_conf, sizeof(*dma_conf));
+
+Would that memcpy() overwrite the embedded txtimer while it is still linked in
+the hrtimer queue, corrupting the queue or leading to a call through a NULL
+callback pointer?
+
+stmmac_xdp_release() calls netif_tx_disable() before disabling NAPI and
+cancelling the timers. Could __stmmac_release() use the same order?
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the kernel-doc for
+stmmac_tx_timer(), just below this function, says:
+
+ * This is the timer handler to directly invoke the stmmac_tx_clean.
+
+The handler only disables the DMA TX interrupt and calls __napi_schedule(). It
+never calls stmmac_tx_clean() itself. Could the description be updated?
+
+[ ... ]
+
+> @@ -5014,7 +5022,9 @@ static netdev_tx_t stmmac_xmit(struct sk_buff *skb, struct net_device *dev)
+>  		set_ic = true;
+>  	else if (!tx_coal)
+>  		set_ic = false;
+> -	else if (!netdev_xmit_more())
+> +	else if (!netdev_xmit_more() &&
+> +		 (!hrtimer_active(&tx_q->txtimer) ||
+> +		  napi_is_scheduled(stmmac_tx_napi(priv, tx_q))))
+>  		set_ic = true;
+
+[Severity: High]
+Does this bring back the stall that d21a374995df fixed? The check treats an
+active txtimer as a sign that TX work is outstanding, but the timer stays
+armed after the ring has been fully cleaned.
+
+stmmac_tx_timer_arm() starts the timer after every xmit that finds it idle,
+including frames that already carry an IC. stmmac_napi_poll_tx() doesn't touch
+the timer when the clean drains the ring:
+
+	if (pending_packets)
+		stmmac_tx_timer_arm(priv, chan);
+
+With the default tx-usecs=5000 and tx-frames=25, can this happen?
+
+  burst A: ring empty, timer idle, IC set, 5 ms timer started
+  IC interrupt: stmmac_tx_clean() reclaims everything, timer stays queued
+  burst B: hrtimer_active() is true, NAPI is not scheduled, and only a few
+           descriptors are queued, so set_ic = false
+
+Burst B's skbs are then held until burst A's timer expires, even though the
+ring was empty when they were queued. A TSQ-limited sender can't queue more in
+the meantime, so it gets about one prompt completion per timer period.
+
+d21a374995df reported BBR capped at 5.24 Mbit/s against 207 Mbit/s for CUBIC
+when completions waited for this timer. The same condition is used in
+stmmac_tso_xmit().
+
+Should the IC decision depend on whether earlier descriptors are still
+outstanding, or should the timer be cancelled when stmmac_tx_clean() empties
+the ring?
+
+[Severity: Medium]
+Can a frame end up with no IC, no timer and no scheduled NAPI if this runs
+while stmmac_tx_timer() is still executing? hrtimer_active() also returns true
+for a running callback:
+
+	if (timer->is_queued || READ_ONCE(base->running) == timer)
+		return true;
+
+With threaded NAPI, for example:
+
+CPU1
+stmmac_tx_timer()
+  __napi_schedule(napi);      <- callback has not returned yet
+
+CPU2
+NAPI kthread
+  stmmac_tx_clean()           <- nothing pending
+  napi_complete_done()
+
+CPU0
+stmmac_xmit()
+  hrtimer_active() is true, napi_is_scheduled() is false, set_ic = false
+  stmmac_tx_timer_arm()
+    hrtimer_active() is still true, hrtimer_start() is skipped
+
+CPU1
+  return HRTIMER_NORESTART;
+
+The skb then stays on the ring until another xmit on that queue. If BQL has
+stopped the queue, recovery would need the TX watchdog.
+
+stmmac_tso_xmit() has the same check. The test in stmmac_tx_timer_arm() is
+older, but the unconditional end-of-burst IC covered this case until now.
+
+The commit message says "already pending", which corresponds to
+hrtimer_is_queued() rather than hrtimer_active(). Was that the intended test?
+
+[Severity: Medium]
+What prevents another CPU from cancelling the timer after this check has
+relied on it? stmmac_tx_timer_arm() tests NAPI and then cancels, with no lock
+of its own:
+
+	if (unlikely(!napi_is_scheduled(napi))) {
+		...
+	} else {
+		hrtimer_try_to_cancel(&tx_q->txtimer);
+	}
+
+It is called without the TX queue lock from the end of stmmac_napi_poll_tx()
+and stmmac_napi_poll_rxtx(), and from stmmac_finalize_xdp_rx().
+
+Taking the XDP_TX case, with txtimer still queued from an earlier frame:
+
+CPU1
+stmmac_finalize_xdp_rx()
+  stmmac_tx_timer_arm()
+    napi_is_scheduled() is true, takes the else branch
+
+CPU2
+stmmac_napi_poll_tx()
+  napi_complete_done()        <- ring already cleaned
+
+CPU0
+stmmac_xmit()
+  timer active, NAPI not scheduled, set_ic = false
+  stmmac_tx_timer_arm()       <- timer active, nothing to do
+
+CPU1
+    hrtimer_try_to_cancel()   <- removes the timer
+
+Is CPU0's frame then left with no IC, no armed timer and no scheduled NAPI?
+Before this patch it carried its own IC, so the late cancel was harmless.
+stmmac_tso_xmit() is affected in the same way.
+
+Could the arm/cancel decision be serialized with xmit, for example under the
+TX queue lock, or could these callers avoid cancelling?
+
+[Severity: Medium]
+Should this also check that priv->tx_coal_timer[queue] is non-zero before
+skipping the IC?
+
+__stmmac_set_coalesce() in stmmac_ethtool.c accepts tx-usecs 0 with a non-zero
+tx-frames on a live interface. It only stores the new values and leaves a
+pending txtimer alone. Until that timer expires, this check still skips the IC
+in stmmac_xmit() and stmmac_tso_xmit().
+
+If the old timer then fires while the DMA still owns the last descriptor:
+
+stmmac_napi_poll_tx()
+  stmmac_tx_clean()           <- stops on tx_dma_own, pending_packets = true
+  stmmac_tx_timer_arm()
+    if (!tx_coal_timer)
+        return;
+
+The hardware later completes the descriptor with no TX interrupt requested and
+no timer to reclaim it. Does the skb then stay on the ring until later
+traffic, or until the TX watchdog fires if BQL has stopped the queue?
+
+Could __stmmac_set_coalesce() also flush timer-dependent work when it disables
+the timer?
+
+[Severity: Medium]
+Is tx-frames coalescing still ineffective when tx-usecs is 0? For example,
+__stmmac_set_coalesce() accepts:
+
+	ethtool -C <dev> tx-usecs 0 tx-frames 64
+
+In that mode stmmac_tx_timer_arm() returns early, so txtimer is never armed.
+Once any old timer has expired, !hrtimer_active() is always true, and the
+condition reduces to the previous !netdev_xmit_more() test in both
+stmmac_xmit() and stmmac_tso_xmit(). Traffic sent one frame per xmit still
+gets an IC on every frame.
+
+The struct ethtool_coalesce documentation describes this setting as
+coalescing by frame count only:
+
+	(max_frames > 0 && completed_frames >= max_frames)
+
+If the early IC is deliberate, because no timer exists to complete a trailing
+partial batch, could a comment or the commit message say so?
+
+[Severity: Low]
+This is a pre-existing issue, but the comment above this block in
+stmmac_xmit() doesn't match the code:
+
+	/* According to the coalesce parameter the IC bit for the latest
+	 * segment is reset and the timer re-started to clean the tx status.
+
+The code sets the IC on the latest segment when the timer is idle or NAPI is
+scheduled, and stmmac_tx_timer_arm() never re-starts a timer that is already
+active. The new condition relies on the pending timer keeping its original
+expiry. Could the comment be updated along with this change?
+
+>  	else if (tx_packets > tx_coal)
+>  		set_ic = true;
+
+[Severity: Medium]
+This isn't a bug introduced by this patch, but is tx_coal being compared
+against the wrong unit here? The ethtool uAPI defines tx_max_coalesced_frames
+in packets, and __stmmac_set_coalesce() stores that value unmodified in
+tx_coal_frames.
+
+stmmac_xmit() counts descriptors instead:
+
+	tx_packets = CIRC_CNT(entry + 1, first_tx, priv->dma_conf.dma_tx_size);
+	tx_q->tx_count_frames += tx_packets;
+
+stmmac_tso_xmit() does the same with tx_q->cur_tx. A packet with a head and
+one fragment counts as two, so with tx-frames set to 2 a single such packet
+reaches the threshold on its own.
+
+[Severity: Medium]
+This is a pre-existing issue, but can the TX queue be stopped in the middle of
+a burst with no completion interrupt requested when tx-usecs is 0?
+
+Both stmmac_xmit() and stmmac_tso_xmit() choose the IC first and only then
+check for ring space:
+
+	if (unlikely(stmmac_tx_avail(priv, queue) <= (MAX_SKB_FRAGS + 1))) {
+		...
+		netif_tx_stop_queue(netdev_get_tx_queue(priv->dev, queue));
+	}
+
+If that stops the queue while netdev_xmit_more() is true and the tx-frames
+threshold has not been reached, dev_hard_start_xmit() ends the burst early:
+
+	if (netif_tx_queue_stopped(txq) && skb) {
+		rc = NETDEV_TX_BUSY;
+		break;
+	}
+
+For example, take an empty 64-entry TX ring with a zero frame counter,
+tx-usecs 0, tx-frames 64 and MAX_SKB_FRAGS of 17. A list of more than 45
+single-descriptor skbs stops the queue after the 45th, with no IC set on any
+of them.
+
+stmmac_tx_timer_arm() returns early because tx_coal_timer is 0. Does the queue
+then stay stopped until the TX watchdog resets the adapter?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261222-stmmac_burst-v1-1-c247e3500dd2%40tesla.com
 
