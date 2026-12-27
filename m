@@ -2,68 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB6A606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 11:40:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BEDA606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 12:11:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dEQ3taXQ;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=PzuehFJj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F5CmfygN;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pB+uzLXo
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=cIc2pfoxdC/pE+vYGpzy1x6OmIVslU5ceTIdcEYfX+E=; b=dEQ3taXQW2/InkqY2MfTfivi6C
-	mTwVZTHNctkIyHUqJfhiqA7aaAnq3+6BAY3NzdGVIfiAaoOCgJnxPGtIGLuiEJyHL+Ae6wCkDPeZ8
-	v9Qpfm7mF1PZjZFHV2oiPX+kTMTjUrfpBxcAwCcfbKpLKbQby0dV49tqRwGSVYd4Hgrxw/vvnGr2v
-	+mSILpL8UKnIuRycY3JJmbw9/s1chfj0kFZYEU5rr5piuqK724yMs/9hUJMCEpfAoeTIcPqMzD+Gh
-	W4cVrhHdJ88SnzibFQvpJ/3TlF+aT2G5rukVRipGSjz8gUbJsdEOsRssIvB8J4u/h8OgbS9BXoRE1
-	tpSpK0rA==;
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=XmNib2bloWi5217gJRkshNic9fFFgMUCJbE6NFwBz/E=; b=F5CmfygNFj5fsi
+	oFN878g/Ni2L58r5qr1SWJWfGXKzeygqz6GIemhmC5N0HCMzgFt+h7G5xrjqIabVrVunSdFivD0w7
+	KnSHD181LaN1wzgcMHRqf0MWun+e0k8SiRTeGmokiVQmkImpDXM03lc7As/N7uqJqeRUgz08MljAe
+	UDdetyVw6i0zCuNX06ND3/h7+6F9cVndNmJM4OYrQSHZgt739vIoeJqRMiHh+Ej29driE/GRXWl+Z
+	4B+Owb+PtDbftPREZJPd7cbRZ1Glq+u/v4lI7Nq+U8FfaLyzeMl+FoIO5BrgZC285E8WSmtty1IsE
+	JlCdpAepzZ+cM8ANszmA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhmcI-00000000d4R-1Yf9;
-	Sun, 27 Dec 2026 11:40:46 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xhn5b-00000000dkN-1QON;
+	Sun, 27 Dec 2026 12:11:03 +0000
+Received: from mail-pf1-x434.google.com ([2607:f8b0:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhmbS-00000000cyK-0Xij
+	id 1xhn5Y-00000000dk1-149A
 	for linux-arm-kernel@lists.infradead.org;
-	Sun, 27 Dec 2026 11:39:56 +0000
-Received: from lgs.. (unknown [101.76.242.43])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 725bfd74d;
-	Sun, 27 Dec 2026 19:39:44 +0800 (GMT+08:00)
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-To: mani@kernel.org,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com
-Cc: jbrunet@baylibre.com,
+	Sun, 27 Dec 2026 12:11:01 +0000
+Received: by mail-pf1-x434.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so2159336b3a.3
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 27 Dec 2026 04:10:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798373459; x=1798978259; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XmNib2bloWi5217gJRkshNic9fFFgMUCJbE6NFwBz/E=;
+        b=pB+uzLXocqTpcks3Ol5APrG3BvWanVVbxNB8nuM0LvmzmS6gYNczwIuRNzt0aPCVPP
+         pXTF1p5Ax1Tv3gGSp1YBMIbul8HhLE8DphSLOGI2O+PztQoo9RqQPMdAoPyoISUdWin9
+         m75fo2Q6FzrYspBJwTiFu18E8lLCYq5rSkbriB506D0jwMod/L0EWegKnKH31+lhkocF
+         8doDWCyfs0V7PSrM3Gkn12o4Pprq8BfaEZ+Fmcgs/0VnQs52Yui4D9ln4qDjBEZFRvFG
+         y3MRl8EUsRc85Fx2htD5y7FH0hZKJp+25gol/On0hcfeYZ8MY8M5hznQosdvPHKSbqX3
+         uy2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798373459; x=1798978259;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XmNib2bloWi5217gJRkshNic9fFFgMUCJbE6NFwBz/E=;
+        b=ZW6vaWDIKkDjPDuwzTs6j+55YLsCUrIIf44KsjxbUYulcSL+6eYh5ejogRZWUPZfcf
+         gMKJ1CjpsibNOyOMNvmylUoyUtrWt9rmpHi/KXFjDN5h/i4NIgYwRuwInuIUqUwWY8ft
+         EUI4diOU1mq5roMAbn0W42nEe30FTIU7tpMC1T/4T4BRrcTRsBcusrHCt/W0yPUzmwEh
+         VNWIZKp8QU10bg1yowtc8lVIemKhYxmG+8eOqNO9gpf7wyysqlwSqJYk3pe2VGRoPznu
+         6TxG4q1BXGQzZADL1OvGZukt6/AQz8oWF+uk28UsKQpkSROuPzQTkczhBapqHZlwSLIy
+         /FmA==
+X-Forwarded-Encrypted: i=1; AL+hErFkX7ot8Tw72oCcwSz/M6gVqU1eCw7mME+eKWxYQBjIpMUUrrm2QJ9VaMX9niYcXpU094pQKDdqI5kDH4RqykWa@lists.infradead.org
+X-Gm-Message-State: AB4q+uFPl6wK0X2fKrgHkWUTF1/wRPbfRJLn0cjNltda1yeYyoLCvTLm
+	R9EEAsfH+PCMC7FtwWDicC9IJe8CyPDfiefRg0S94BgEDZjdssQSGf/9
+X-Gm-Gg: AZFdTZf0cpFo5d69VIzaV86hObJeq3aYFYVhlqS+RRh0FxbEg3s93Nf77qSx7+eY1Ea
+	VdFxrxdnHHjovq15T5laoYzX0xEJ9hV9BYAg7+415Ef3QDiFxZwpLzalo8PqfMwtODWP/RiTjPk
+	On+ECIs45tRLiSC5n6aBkShScljM57rK8EPZFkbkxb7BAJklCl9/6FYWMRyZ0z0hwvVLsUX9QHG
+	v6IF7kmueRl9iWq0JEP6ZDRsuNpRMMk3Qvpvr32mnZ7SlzDWJTATmPtLg1exX68x4GraqG58sJt
+	QZXWLUIxNaEzw4Z+itPJI3mEaKVt9cNH0bryLJpf3/Ximqi7oCMI+eXxZZhj8KP0m6p2H/HFKD+
+	JRGtqz1Z2NmKVi+TvYW69jTG+UnJ7xKmDVgwpD1OnVZjkPh2r1bEYpq9wV7KYGEbktdG84C/cdv
+	tyqAwP7hz0pcDCh8uHJVIavqNDwqI6bcK58jC+K1pPOEBYrE7BpOPJbHZElzYStWnqz41GRC3kF
+	4uSnP/qOedLUoPSlExPdWktwPYG9EEjlU4N8OUQugYDwXZrK94hDeR8S3o3WTvD5RS/cl5aHMPQ
+	SDQRRFG+iNtNKQn+0HOnEUwqFSYEF25mhwVluklON5LDxN6SQbzt9ScrH5oFy7HUnYapBMqlCfm
+	p7lp8DqbKNA5BaduLT6cFnySReAvRqlruKNfw13V2kEYRCWROKOvPhqKUxl4L2AaJSw==
+X-Received: by 2002:a17:90b:1847:b0:3b5:d94a:fdeb with SMTP id 98e67ed59e1d1-3bbbaeb5620mr12581290a91.6.1798373458792;
+        Sun, 27 Dec 2026 04:10:58 -0800 (PST)
+Received: from gmail.com ([212.87.193.62])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb6afbecfesm37854970a91.17.2026.12.27.04.10.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 04:10:58 -0800 (PST)
+From: Kunwu Chan <kunwu.chan@gmail.com>
+To: Haris Okanovic <harisokn@amazon.com>
+Cc: Kunwu Chan <kunwu.chan@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Will Deacon <will@kernel.org>,
+	"Mark Rutland" <mark.rutland@arm.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	"Ingo Molnar" <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dinghao.liu@sdu.edu.cn,
-	guoshanqing@sdu.edu.cn
-Subject: [PATCH v2] clk: bm1880: Release clocks before unmapping their registers
-Date: Sun, 27 Dec 2026 19:39:43 +0800
-Message-ID: <20261227113943.1498289-1-liguangshuo@mail.sdu.edu.cn>
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/3] perf/core: Add PERF_PMU_SCOPE_DEVICE
+Date: Sun, 27 Dec 2026 20:10:48 +0800
+Message-ID: <20261227121049.3357616-1-kunwu.chan@gmail.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209204223.2830795-2-harisokn@amazon.com>
+References: 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa2b74ca80103a1kunm7a2c26c1285f56
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHhpMVh4eTktOHU0fGkhJQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9JVU9IWVdZFhoPEhUdFFlBWU9LSFVKS0hKTE
-	xJVUpLS1VKQktLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=PzuehFJjOu0cZPWl1A2Oz8HuqjkbiiR6IvrODsL6d3tzYRZ+lA4umrG8NQpfHz0DthtYOrZf5cmgbkWlkqxv70hYToSelByajoBLEu1RnquYr4BoFiughjT+Bp9OSmCXjDc7KcXvxxkMABTD8KRd6ATYUN9QrGS9wEigQROyUjg=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=cIc2pfoxdC/pE+vYGpzy1x6OmIVslU5ceTIdcEYfX+E=;
-	h=date:mime-version:subject:message-id:from;
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_033954_475166_0CC9C195 
-X-CRM114-Status: GOOD (  16.43  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261227_041100_351160_680BE688 
+X-CRM114-Status: GOOD (  52.69  )
+X-Spam-Score: 0.6 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,410 +114,532 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-12.4 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,FSL_HELO_FAKE,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-bm1880_clk_probe() maps its PLL and system control registers and
-registers its OF clock provider with devres, but registers the PLL,
-divider, mux, gate, and composite clocks without tying their lifetime to
-the platform device, and ignores registration failures in probe. If a
-later registration step fails or the device is unbound, those clocks
-remain registered against unmapped MMIO regions.
+On Wed, 9 Dec 2026 14:42:21 -0600 Haris Okanovic <harisokn@amazon.com> wrote:
 
-Pass struct device to the registration helpers, manage the clock
-registrations and composite sub-components through devres, and propagate
-registration errors from bm1880_clk_probe().
+> Add a "device" pmu::scope for PMUs counted on a single CPU drawn
+> from a driver-supplied set instead of a fixed topology.
+> 
+> This mechanism is implemented by new callbacks: filter_allowed_cpus()
+> is invoked to constrain the running CPU set to an allowed set for a
+> particular device; migrate_cpu() is used to perform any device specific
+> migration steps. Both are optional, e.g. for devices that can run on
+> any CPU or have no additional migration steps.
+> 
+> Placement initially happens in perf_pmu_register(), before the PMU's
+> device is created and before it becomes visible to perf_try_init_event(),
+> and is subsequently re-evaluated on hotplug events. A new CPU selection
+> is made only when the previous one is offline or no longer allowed by
+> filter_allowed_cpus(), and starts from a cursor so that several devices
+> spread out rather than piling onto one CPU.
+> 
+> PMU events of these devices follow the chosen CPU. They are initially
+> bound to a CPU in perf_try_init_event() then reassigned by
+> perf_pmu_migrate_context() when a new CPU is selected.
+> 
+> A PMU whose allowed CPUs are all offline is left without one, rather
+> than counted on an offline CPU. Its 'cpumask' attribute then reads
+> empty, perf_try_init_event() fails with -ENODEV, and a later hotplug
+> event places it again. The same happens while the system is shutting
+> down, where following every dying CPU in turn would cost an RCU grace
+> period per hop for counters nobody will read again.
+> 
+> The initial CPU assignment can race with migration, leaving a stranded
+> event. A sequence counter is added to close this gap without additional
+> locks. A count in struct pmu increments on each migration and is copied
+> to struct perf_event on init. The copied count is checked again before
+> the event is installed, under the same context mutex, which causes
+> perf_event_open() and perf_event_create_kernel_counter() to return -EBUSY
+> during migration periods.
+> 
+> Signed-off-by: Haris Okanovic <harisokn@amazon.com>
+> ---
+>  include/linux/perf_event.h |  39 ++++++
+>  kernel/events/core.c       | 257 +++++++++++++++++++++++++++++++++++--
+>  2 files changed, 286 insertions(+), 10 deletions(-)
+> 
+> diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
+> index b52348eca6ef1..46cf11176c306 100644
+> --- a/include/linux/perf_event.h
+> +++ b/include/linux/perf_event.h
+> @@ -317,6 +317,7 @@ enum perf_pmu_scope {
+>  	PERF_PMU_SCOPE_CLUSTER,
+>  	PERF_PMU_SCOPE_PKG,
+>  	PERF_PMU_SCOPE_SYS_WIDE,
+> +	PERF_PMU_SCOPE_DEVICE,
+>  	PERF_PMU_MAX_SCOPE,
+>  };
+>  
+> @@ -351,6 +352,15 @@ struct pmu {
+>  	 */
+>  	unsigned int			scope;
+>  
+> +	/* The CPU this PMU counts on for PERF_PMU_SCOPE_DEVICE */
+> +	int				cpu;
+> +
+> +	/*
+> +	 * Ticks before and after changes to pmu::cpu, so that an event
+> +	 * being created can tell whether the PMU moved under it.
+> +	 */
+> +	unsigned int			migrate_seq;
+> +
+>  	struct perf_cpu_pmu_context * __percpu *cpu_pmu_context;
+>  	atomic_t			exclusive_cnt; /* < 0: cpu; > 0: tsk */
+>  	int				task_ctx_nr;
+> @@ -589,6 +599,29 @@ struct pmu {
+>  	 * Check period value for PERF_EVENT_IOC_PERIOD ioctl.
+>  	 */
+>  	int (*check_period)		(struct perf_event *event, u64 value); /* optional */
+> +
+> +	/*
+> +	 * Narrow @allowed_cpus (a set of candidate CPUs) down to the ones this
+> +	 * PMU can be counted on. Called when CPU assignment needs to be
+> +	 * reconsidered. Returning an error, or an empty @allowed_cpus, leaves
+> +	 * the PMU without a CPU until the next hotplug event.
+> +	 * Runs on PERF_PMU_SCOPE_DEVICE PMUs only, with pmus_lock held, and may
+> +	 * be called from a CPU hotplug notifier with cpu_hotplug_lock held.
+> +	 * It must therefore not take cpus_read_lock(), nor register or
+> +	 * unregister a PMU.
+> +	 */
+> +	int (*filter_allowed_cpus)(struct pmu *pmu, struct cpumask *allowed_cpus); /* optional */
+> +
+> +	/*
+> +	 * Called when the PMU is assigned @cpu, with its events stopped: for
+> +	 * the first assignment while pmu::cpu is still -1, and afterwards
+> +	 * from inside perf_pmu_migrate_context(), before pmu::cpu is updated.
+> +	 * Runs on PERF_PMU_SCOPE_DEVICE PMUs only, with pmus_lock held, and may
+> +	 * be called from a CPU hotplug notifier with cpu_hotplug_lock held.
+> +	 * It must therefore not take cpus_read_lock(), nor register or
+> +	 * unregister a PMU.
+> +	 */
+> +	void (*migrate_cpu)(struct pmu *pmu, unsigned int cpu); /* optional */
+>  };
+>  
+>  enum perf_addr_filter_action_t {
+> @@ -855,6 +888,12 @@ struct perf_event {
+>  	int				oncpu;
+>  	int				cpu;
+>  
+> +	/*
+> +	 * Copy of pmu::migrate_seq on event init to detect migration of the
+> +	 * PMU under PERF_PMU_SCOPE_DEVICE.
+> +	 */
+> +	unsigned int			pmu_migrate_seq;
+> +
+>  	struct list_head		owner_entry;
+>  	struct task_struct		*owner;
+>  
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 365fe0e38ae45..cd39c8e48f64e 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -470,8 +470,18 @@ static cpumask_var_t perf_online_die_mask;
+>  static cpumask_var_t perf_online_cluster_mask;
+>  static cpumask_var_t perf_online_pkg_mask;
+>  static cpumask_var_t perf_online_sys_mask;
+> +static cpumask_var_t perf_device_scope_mask;
+>  static struct kmem_cache *perf_event_cache;
+>  
+> +/*
+> + * Where to start looking for the next PERF_PMU_SCOPE_DEVICE PMU's CPU,
+> + * so that several of them spread out instead of piling onto one CPU.
+> + */
+> +static int perf_device_scope_cursor = -1;
+> +
+> +/* Set by perf_reboot() while the system is on its way down. */
+> +static bool perf_shutting_down __read_mostly;
+> +
+>  #ifdef CONFIG_PERF_GUEST_MEDIATED_PMU
+>  static DEFINE_PER_CPU(bool, guest_ctx_loaded);
+>  
+> @@ -12874,12 +12884,99 @@ static inline struct cpumask *perf_scope_cpumask(unsigned int scope)
+>  	return NULL;
+>  }
+>  
+> +/*
+> + * Move a PERF_PMU_SCOPE_DEVICE PMU to one of @requested_cpus.
+> + *
+> + * Uses the pre-allocated perf_device_scope_mask global to avoid
+> + * allocation during hotplug; protected by pmus_lock.
+> + */
+> +static int perf_pmu_set_cpu(struct pmu *pmu,
+> +			    const struct cpumask *requested_cpus)
+> +{
+> +	struct cpumask *allowed_cpus = perf_device_scope_mask;
+> +	int new_cpu, ret;
+> +
+> +	lockdep_assert_held(&pmus_lock);
+> +
+> +	/* A PMU can only be counted on a CPU that perf has online. */
+> +	cpumask_and(allowed_cpus, requested_cpus, perf_online_mask);
+> +	if (cpumask_empty(allowed_cpus))
+> +		return -ENODEV;
+> +
+> +	if (pmu->filter_allowed_cpus) {
+> +		ret = pmu->filter_allowed_cpus(pmu, allowed_cpus);
+> +		if (ret)
+> +			return ret;
+> +
+> +		if (cpumask_empty(allowed_cpus))
+> +			return -ENODEV;
+> +	}
+> +
+> +	/* Stay where we are for as long as that CPU is still allowed. */
+> +	if ((unsigned int)pmu->cpu < nr_cpu_ids &&
+> +	    cpumask_test_cpu(pmu->cpu, allowed_cpus))
+> +		return 0;
+> +
+> +	new_cpu = cpumask_next_wrap(perf_device_scope_cursor, allowed_cpus);
+> +	if ((unsigned int)new_cpu >= nr_cpu_ids)
+> +		return -ENODEV;
+> +
+> +	perf_device_scope_cursor = new_cpu;
+> +
+> +	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
+> +	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
+> +
+> +	/*
+> +	 * A PMU being placed for the first time (pmu->cpu = -1) has no events
+> +	 * yet, and no CPU to migrate them from.
+> +	 */
+> +	if ((unsigned int)pmu->cpu < nr_cpu_ids) {
+> +		perf_pmu_migrate_context(pmu, pmu->cpu, new_cpu);
+> +	} else {
+> +		if (pmu->migrate_cpu)
+> +			pmu->migrate_cpu(pmu, new_cpu);
+> +
+> +		WRITE_ONCE(pmu->cpu, new_cpu);
+> +	}
+> +
+> +	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
+> +	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
+> +
+> +	return 0;
+> +}
+> +
+> +/* Did the PMU move after the event was initialized? */
+> +static bool perf_event_pmu_moved(struct perf_event *event)
+> +{
+> +	struct pmu *pmu = event->pmu;
+> +
+> +	if (pmu->scope != PERF_PMU_SCOPE_DEVICE)
+> +		return false;
+> +
+> +	/*
+> +	 * An odd seq means the event was created during a move, so treat it
+> +	 * as moved.
+> +	 */
+> +	return (event->pmu_migrate_seq & 1) ||
+> +	       READ_ONCE(pmu->migrate_seq) != event->pmu_migrate_seq;
 
-Fixes: 1ab4601da55b ("clk: Add common clock driver for BM1880 SoC")
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
----
-Changes in v2:
-- Pass struct device *dev directly to the registration helpers instead of
-  storing it in struct bm1880_clock_data, and keep the base pointer
-  argument on the per-clock helpers (Jerome Brunet).
-- Drop the driver-local clk_init_data preservation workaround in favor of
-  handling static clk_hw re-registration in the clk core (Jerome Brunet).
+Would event->cpu != READ_ONCE(pmu->cpu) suffice here?
 
- drivers/clk/clk-bm1880.c | 185 ++++++++++++++++++---------------------
- 1 file changed, 84 insertions(+), 101 deletions(-)
+Both callers hold ctx->mutex through installation, and
+perf_pmu_migrate_context() takes both context mutexes. If we
+install on A first, the move to B picks up the event.
 
-diff --git a/drivers/clk/clk-bm1880.c b/drivers/clk/clk-bm1880.c
-index da8ff672ee0f..22dd8c197277 100644
---- a/drivers/clk/clk-bm1880.c
-+++ b/drivers/clk/clk-bm1880.c
-@@ -505,7 +505,8 @@ static const struct clk_ops bm1880_pll_ops = {
- 	.recalc_rate	= bm1880_pll_recalc_rate,
- };
- 
--static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_clk,
-+static struct clk_hw *bm1880_clk_register_pll(struct device *dev,
-+					      struct bm1880_pll_hw_clock *pll_clk,
- 					      void __iomem *sys_base)
- {
- 	struct clk_hw *hw;
-@@ -514,14 +515,15 @@ static struct clk_hw *bm1880_clk_register_pll(struct bm1880_pll_hw_clock *pll_cl
- 	pll_clk->base = sys_base;
- 	hw = &pll_clk->hw;
- 
--	err = clk_hw_register(NULL, hw);
-+	err = devm_clk_hw_register(dev, hw);
- 	if (err)
- 		return ERR_PTR(err);
- 
- 	return hw;
- }
- 
--static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
-+static int bm1880_clk_register_plls(struct device *dev,
-+				    struct bm1880_pll_hw_clock *clks,
- 				    int num_clks,
- 				    struct bm1880_clock_data *data)
- {
-@@ -532,26 +534,21 @@ static int bm1880_clk_register_plls(struct bm1880_pll_hw_clock *clks,
- 	for (i = 0; i < num_clks; i++) {
- 		struct bm1880_pll_hw_clock *bm1880_clk = &clks[i];
- 
--		hw = bm1880_clk_register_pll(bm1880_clk, pll_base);
-+		hw = bm1880_clk_register_pll(dev, bm1880_clk, pll_base);
- 		if (IS_ERR(hw)) {
- 			pr_err("%s: failed to register clock %s\n",
- 			       __func__, bm1880_clk->pll.name);
--			goto err_clk;
-+			return PTR_ERR(hw);
- 		}
- 
- 		data->hw_data.hws[clks[i].pll.id] = hw;
- 	}
- 
- 	return 0;
--
--err_clk:
--	while (i--)
--		clk_hw_unregister(data->hw_data.hws[clks[i].pll.id]);
--
--	return PTR_ERR(hw);
- }
- 
--static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
-+static int bm1880_clk_register_mux(struct device *dev,
-+				   const struct bm1880_mux_clock *clks,
- 				   int num_clks,
- 				   struct bm1880_clock_data *data)
- {
-@@ -560,29 +557,23 @@ static int bm1880_clk_register_mux(const struct bm1880_mux_clock *clks,
- 	int i;
- 
- 	for (i = 0; i < num_clks; i++) {
--		hw = clk_hw_register_mux(NULL, clks[i].name,
--					 clks[i].parents,
--					 clks[i].num_parents,
--					 clks[i].flags,
--					 sys_base + clks[i].reg,
--					 clks[i].shift, 1, 0,
--					 &bm1880_clk_lock);
-+		hw = devm_clk_hw_register_mux(dev, clks[i].name,
-+					      clks[i].parents,
-+					      clks[i].num_parents,
-+					      clks[i].flags,
-+					      sys_base + clks[i].reg,
-+					      clks[i].shift, 1, 0,
-+					      &bm1880_clk_lock);
- 		if (IS_ERR(hw)) {
- 			pr_err("%s: failed to register clock %s\n",
- 			       __func__, clks[i].name);
--			goto err_clk;
-+			return PTR_ERR(hw);
- 		}
- 
- 		data->hw_data.hws[clks[i].id] = hw;
- 	}
- 
- 	return 0;
--
--err_clk:
--	while (i--)
--		clk_hw_unregister_mux(data->hw_data.hws[clks[i].id]);
--
--	return PTR_ERR(hw);
- }
- 
- static unsigned long bm1880_clk_div_recalc_rate(struct clk_hw *hw,
-@@ -666,7 +657,8 @@ static const struct clk_ops bm1880_clk_div_ops = {
- 	.set_rate = bm1880_clk_div_set_rate,
- };
- 
--static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_clk,
-+static struct clk_hw *bm1880_clk_register_div(struct device *dev,
-+					      struct bm1880_div_hw_clock *div_clk,
- 					      void __iomem *sys_base)
- {
- 	struct clk_hw *hw;
-@@ -677,14 +669,15 @@ static struct clk_hw *bm1880_clk_register_div(struct bm1880_div_hw_clock *div_cl
- 	div_clk->lock = &bm1880_clk_lock;
- 
- 	hw = &div_clk->hw;
--	err = clk_hw_register(NULL, hw);
-+	err = devm_clk_hw_register(dev, hw);
- 	if (err)
- 		return ERR_PTR(err);
- 
- 	return hw;
- }
- 
--static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
-+static int bm1880_clk_register_divs(struct device *dev,
-+				    struct bm1880_div_hw_clock *clks,
- 				    int num_clks,
- 				    struct bm1880_clock_data *data)
- {
-@@ -695,11 +688,11 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
- 	for (i = 0; i < num_clks; i++) {
- 		struct bm1880_div_hw_clock *bm1880_clk = &clks[i];
- 
--		hw = bm1880_clk_register_div(bm1880_clk, sys_base);
-+		hw = bm1880_clk_register_div(dev, bm1880_clk, sys_base);
- 		if (IS_ERR(hw)) {
- 			pr_err("%s: failed to register clock %s\n",
- 			       __func__, bm1880_clk->div.name);
--			goto err_clk;
-+			return PTR_ERR(hw);
- 		}
- 
- 		id = clks[i].div.id;
-@@ -707,15 +700,10 @@ static int bm1880_clk_register_divs(struct bm1880_div_hw_clock *clks,
- 	}
- 
- 	return 0;
--
--err_clk:
--	while (i--)
--		clk_hw_unregister(data->hw_data.hws[clks[i].div.id]);
--
--	return PTR_ERR(hw);
- }
- 
--static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
-+static int bm1880_clk_register_gate(struct device *dev,
-+				    const struct bm1880_gate_clock *clks,
- 				    int num_clks,
- 				    struct bm1880_clock_data *data)
- {
-@@ -724,31 +712,31 @@ static int bm1880_clk_register_gate(const struct bm1880_gate_clock *clks,
- 	int i;
- 
- 	for (i = 0; i < num_clks; i++) {
--		hw = clk_hw_register_gate(NULL, clks[i].name,
--					  clks[i].parent,
--					  clks[i].flags,
--					  sys_base + clks[i].gate_reg,
--					  clks[i].gate_shift, 0,
--					  &bm1880_clk_lock);
-+		hw = devm_clk_hw_register_gate(dev, clks[i].name,
-+					       clks[i].parent,
-+					       clks[i].flags,
-+					       sys_base + clks[i].gate_reg,
-+					       clks[i].gate_shift, 0,
-+					       &bm1880_clk_lock);
- 		if (IS_ERR(hw)) {
- 			pr_err("%s: failed to register clock %s\n",
- 			       __func__, clks[i].name);
--			goto err_clk;
-+			return PTR_ERR(hw);
- 		}
- 
- 		data->hw_data.hws[clks[i].id] = hw;
- 	}
- 
- 	return 0;
-+}
- 
--err_clk:
--	while (i--)
--		clk_hw_unregister_gate(data->hw_data.hws[clks[i].id]);
--
--	return PTR_ERR(hw);
-+static void bm1880_clk_unregister_composite(void *hw)
-+{
-+	clk_hw_unregister_composite(hw);
- }
- 
--static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_clock *clks,
-+static struct clk_hw *bm1880_clk_register_composite(struct device *dev,
-+						    struct bm1880_composite_clock *clks,
- 						    void __iomem *sys_base)
- {
- 	struct clk_hw *hw;
-@@ -763,7 +751,7 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
- 	int ret;
- 
- 	if (clks->mux_shift >= 0) {
--		mux = kzalloc_obj(*mux);
-+		mux = devm_kzalloc_obj(dev, *mux);
- 		if (!mux)
- 			return ERR_PTR(-ENOMEM);
- 
-@@ -783,11 +771,9 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
- 	}
- 
- 	if (clks->gate_shift >= 0) {
--		gate = kzalloc_obj(*gate);
--		if (!gate) {
--			ret = -ENOMEM;
--			goto err_out;
--		}
-+		gate = devm_kzalloc_obj(dev, *gate);
-+		if (!gate)
-+			return ERR_PTR(-ENOMEM);
- 
- 		gate->reg = sys_base + clks->gate_reg;
- 		gate->bit_idx = clks->gate_shift;
-@@ -798,11 +784,9 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
- 	}
- 
- 	if (clks->div_shift >= 0) {
--		div_hws = kzalloc_obj(*div_hws);
--		if (!div_hws) {
--			ret = -ENOMEM;
--			goto err_out;
--		}
-+		div_hws = devm_kzalloc_obj(dev, *div_hws);
-+		if (!div_hws)
-+			return ERR_PTR(-ENOMEM);
- 
- 		div_hws->base = sys_base;
- 		div_hws->div.reg = clks->div_reg;
-@@ -818,27 +802,22 @@ static struct clk_hw *bm1880_clk_register_composite(struct bm1880_composite_cloc
- 		div_ops = &bm1880_clk_div_ops;
- 	}
- 
--	hw = clk_hw_register_composite(NULL, clks->name, parent_names,
-+	hw = clk_hw_register_composite(dev, clks->name, parent_names,
- 				       num_parents, mux_hw, mux_ops, div_hw,
- 				       div_ops, gate_hw, gate_ops,
- 				       clks->flags);
-+	if (IS_ERR(hw))
-+		return hw;
- 
--	if (IS_ERR(hw)) {
--		ret = PTR_ERR(hw);
--		goto err_out;
--	}
-+	ret = devm_add_action_or_reset(dev, bm1880_clk_unregister_composite, hw);
-+	if (ret)
-+		return ERR_PTR(ret);
- 
- 	return hw;
--
--err_out:
--	kfree(div_hws);
--	kfree(gate);
--	kfree(mux);
--
--	return ERR_PTR(ret);
- }
- 
--static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
-+static int bm1880_clk_register_composites(struct device *dev,
-+					  struct bm1880_composite_clock *clks,
- 					  int num_clks,
- 					  struct bm1880_clock_data *data)
- {
-@@ -849,23 +828,17 @@ static int bm1880_clk_register_composites(struct bm1880_composite_clock *clks,
- 	for (i = 0; i < num_clks; i++) {
- 		struct bm1880_composite_clock *bm1880_clk = &clks[i];
- 
--		hw = bm1880_clk_register_composite(bm1880_clk, sys_base);
-+		hw = bm1880_clk_register_composite(dev, bm1880_clk, sys_base);
- 		if (IS_ERR(hw)) {
- 			pr_err("%s: failed to register clock %s\n",
- 			       __func__, bm1880_clk->name);
--			goto err_clk;
-+			return PTR_ERR(hw);
- 		}
- 
- 		data->hw_data.hws[clks[i].id] = hw;
- 	}
- 
- 	return 0;
--
--err_clk:
--	while (i--)
--		clk_hw_unregister_composite(data->hw_data.hws[clks[i].id]);
--
--	return PTR_ERR(hw);
- }
- 
- static int bm1880_clk_probe(struct platform_device *pdev)
-@@ -873,7 +846,7 @@ static int bm1880_clk_probe(struct platform_device *pdev)
- 	struct bm1880_clock_data *clk_data;
- 	void __iomem *pll_base, *sys_base;
- 	struct device *dev = &pdev->dev;
--	int num_clks, i;
-+	int num_clks, i, ret;
- 
- 	pll_base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(pll_base))
-@@ -901,25 +874,35 @@ static int bm1880_clk_probe(struct platform_device *pdev)
- 
- 	clk_data->hw_data.num = num_clks;
- 
--	bm1880_clk_register_plls(bm1880_pll_clks,
--				 ARRAY_SIZE(bm1880_pll_clks),
--				 clk_data);
--
--	bm1880_clk_register_divs(bm1880_div_clks,
--				 ARRAY_SIZE(bm1880_div_clks),
--				 clk_data);
--
--	bm1880_clk_register_mux(bm1880_mux_clks,
--				ARRAY_SIZE(bm1880_mux_clks),
--				clk_data);
--
--	bm1880_clk_register_composites(bm1880_composite_clks,
--				       ARRAY_SIZE(bm1880_composite_clks),
-+	ret = bm1880_clk_register_plls(dev, bm1880_pll_clks,
-+				       ARRAY_SIZE(bm1880_pll_clks),
- 				       clk_data);
-+	if (ret)
-+		return ret;
- 
--	bm1880_clk_register_gate(bm1880_gate_clks,
--				 ARRAY_SIZE(bm1880_gate_clks),
--				 clk_data);
-+	ret = bm1880_clk_register_divs(dev, bm1880_div_clks,
-+				       ARRAY_SIZE(bm1880_div_clks),
-+				       clk_data);
-+	if (ret)
-+		return ret;
-+
-+	ret = bm1880_clk_register_mux(dev, bm1880_mux_clks,
-+				      ARRAY_SIZE(bm1880_mux_clks),
-+				      clk_data);
-+	if (ret)
-+		return ret;
-+
-+	ret = bm1880_clk_register_composites(dev, bm1880_composite_clks,
-+					     ARRAY_SIZE(bm1880_composite_clks),
-+					     clk_data);
-+	if (ret)
-+		return ret;
-+
-+	ret = bm1880_clk_register_gate(dev, bm1880_gate_clks,
-+				       ARRAY_SIZE(bm1880_gate_clks),
-+				       clk_data);
-+	if (ret)
-+		return ret;
- 
- 	return devm_of_clk_add_hw_provider(dev, of_clk_hw_onecell_get,
- 				      &clk_data->hw_data);
+perf_try_init_event() can read an odd migrate_seq and CPU B
+after perf_pmu_migrate_context() has dropped both mutexes.
+We'd still fail the open even if migrate_seq is even again
+by the time we take B's mutex. Why return -EBUSY here?
 
-base-commit: 64d0b2eb8742862beb59c400a33fafcf924f1165
--- 
-2.43.0
+
+> +}
+> +
+>  static ssize_t cpumask_show(struct device *dev, struct device_attribute *attr,
+>  			    char *buf)
+>  {
+>  	struct pmu *pmu = dev_get_drvdata(dev);
+> -	struct cpumask *mask = perf_scope_cpumask(pmu->scope);
+> +	struct cpumask *mask;
+> +
+> +	/* These PMU devices count on a single CPU; see pmu::cpu. */
+> +	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
+> +		int cpu = READ_ONCE(pmu->cpu);
+>  
+> +		if ((unsigned int)cpu >= nr_cpu_ids)
+> +			return 0;
+> +		return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(cpumask_of(cpu)));
+> +	}
+> +
+> +	mask = perf_scope_cpumask(pmu->scope);
+>  	if (mask)
+>  		return sysfs_emit(buf, "%*pbl\n", cpumask_pr_args(mask));
+>  	return 0;
+> @@ -13037,6 +13134,12 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
+>  		      "Can not register a pmu with an invalid scope.\n"))
+>  		return -EINVAL;
+>  
+> +	if (WARN_ONCE(pmu->scope != PERF_PMU_SCOPE_DEVICE &&
+> +		      (pmu->filter_allowed_cpus || pmu->migrate_cpu),
+> +		      "Can not register a pmu with CPU callbacks outside device scope.\n"))
+> +		return -EINVAL;
+> +
+> +	pmu->cpu = -1; /* chosen below for PERF_PMU_SCOPE_DEVICE */
+>  	pmu->name = name;
+>  
+>  	if (type >= 0)
+> @@ -13069,6 +13172,16 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
+>  		__perf_mux_hrtimer_init(cpc, cpu);
+>  	}
+>  
+> +	/*
+> +	 * Pick the initial CPU to count on. Failure is not fatal: the PMU
+> +	 * registers without a CPU and the next hotplug event places it.
+> +	 */
+> +	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
+> +		int ret = perf_pmu_set_cpu(pmu, perf_online_mask);
+> +
+> +		WARN_ON(ret);
+> +	}
+> +
+>  	if (pmu_bus_running && !pmu->dev) {
+>  		int ret = pmu_dev_alloc(pmu);
+>  		if (ret)
+> @@ -13311,7 +13424,27 @@ static int perf_try_init_event(struct pmu *pmu, struct perf_event *event)
+>  		goto err_destroy;
+>  	}
+>  
+> -	if (pmu->scope != PERF_PMU_SCOPE_NONE && event->cpu >= 0) {
+> +	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
+> +		int cpu;
+> +
+> +		/* A device is not per-task; its counters cannot follow one. */
+> +		if (event->attach_state & PERF_ATTACH_TASK) {
+> +			ret = -EINVAL;
+> +			goto err_destroy;
+> +		}
+> +
+> +		event->pmu_migrate_seq = READ_ONCE(pmu->migrate_seq);
+> +		smp_rmb(); /* pairs with the smp_wmb()s in perf_pmu_set_cpu() */
+> +
+> +		cpu = READ_ONCE(pmu->cpu);
+> +		if ((unsigned int)cpu >= nr_cpu_ids) {
+> +			/* No CPU this PMU may be counted on is online. */
+> +			ret = -ENODEV;
+> +			goto err_destroy;
+> +		}
+> +
+> +		event->cpu = cpu;
+> +	} else if (pmu->scope != PERF_PMU_SCOPE_NONE && event->cpu >= 0) {
+>  		const struct cpumask *cpumask;
+>  		struct cpumask *pmu_cpumask;
+>  		int cpu;
+> @@ -14270,6 +14403,12 @@ SYSCALL_DEFINE5(perf_event_open,
+>  		goto err_locked;
+>  	}
+>  
+> +	/* The PMU may have moved since it was picked; retry if so. */
+> +	if (perf_event_pmu_moved(event)) {
+> +		err = -EBUSY;
+> +		goto err_locked;
+> +	}
+> +
+>  	if (!task) {
+>  		/*
+>  		 * Check if the @cpu we're creating an event for is online.
+> @@ -14574,6 +14713,12 @@ perf_event_create_kernel_counter(struct perf_event_attr *attr, int cpu,
+>  	}
+>  	event->pmu_ctx = pmu_ctx;
+>  
+> +	/* The PMU may have moved since it was picked; retry if so. */
+> +	if (perf_event_pmu_moved(event)) {
+> +		err = -EBUSY;
+> +		goto err_pmu_ctx;
+> +	}
+> +
+>  	if (!task) {
+>  		/*
+>  		 * Check if the @cpu we're creating an event for is online.
+> @@ -14703,15 +14848,24 @@ void perf_pmu_migrate_context(struct pmu *pmu, int src_cpu, int dst_cpu)
+>  
+>  	__perf_pmu_remove(src_ctx, pmu, &events);
+>  
+> -	if (!list_empty(&events)) {
+> -		/*
+> -		 * Wait for the events to quiesce before re-instating them.
+> -		 */
+> +	/*
+> +	 * Wait for the events to quiesce before re-instating them.
+> +	 */
+> +	if (!list_empty(&events))
+>  		synchronize_rcu();
+>  
+> -		__perf_pmu_install(dst_ctx, dst_cpu, pmu, &events);
+> +	if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
+> +		lockdep_assert_held(&pmus_lock);
+> +
+> +		if (pmu->migrate_cpu)
+> +			pmu->migrate_cpu(pmu, dst_cpu);
+> +
+> +		WRITE_ONCE(pmu->cpu, dst_cpu);
+>  	}
+>  
+> +	if (!list_empty(&events))
+> +		__perf_pmu_install(dst_ctx, dst_cpu, pmu, &events);
+> +
+>  	mutex_unlock(&dst_ctx->mutex);
+>  	mutex_unlock(&src_ctx->mutex);
+>  }
+> @@ -15349,6 +15503,7 @@ static void __init perf_event_init_all_cpus(void)
+>  	zalloc_cpumask_var(&perf_online_cluster_mask, GFP_KERNEL);
+>  	zalloc_cpumask_var(&perf_online_pkg_mask, GFP_KERNEL);
+>  	zalloc_cpumask_var(&perf_online_sys_mask, GFP_KERNEL);
+> +	zalloc_cpumask_var(&perf_device_scope_mask, GFP_KERNEL);
+>  
+>  
+>  	for_each_possible_cpu(cpu) {
+> @@ -15385,6 +15540,65 @@ static void perf_swevent_init_cpu(unsigned int cpu)
+>  	mutex_unlock(&swhash->hlist_mutex);
+>  }
+>  
+> +/*
+> + * Leave @pmu without a CPU, because none of the CPUs it is allowed to
+> + * count on are presently online.
+> + */
+> +static void perf_pmu_unplace(struct pmu *pmu)
+> +{
+> +	lockdep_assert_held(&pmus_lock);
+> +
+> +	/*
+> +	 * Nothing to do if it is already unplaced, and nothing to be done
+> +	 * while its CPU is still online
+> +	 */
+> +	if ((unsigned int)pmu->cpu >= nr_cpu_ids ||
+> +	    cpumask_test_cpu(pmu->cpu, perf_online_mask))
+> +		return;
+> +
+> +	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
+> +	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
+> +
+> +	WRITE_ONCE(pmu->cpu, -1);
+> +
+> +	smp_wmb(); /* pairs with the smp_rmb() in perf_try_init_event() */
+> +	WRITE_ONCE(pmu->migrate_seq, pmu->migrate_seq + 1);
+> +}
+> +
+> +static void perf_pmu_rebind(struct pmu *pmu)
+> +{
+> +	lockdep_assert_held(&pmus_lock);
+> +
+> +	/*
+> +	 * An empty mask legitimately happens for the last CPU in the
+> +	 * perf_reboot() teardown, when there is nothing left to migrate to.
+> +	 * Avoid a migration storm on shutdown by unplacing the PMU when
+> +	 * perf_shutting_down is set.
+> +	 */
+> +	if (READ_ONCE(perf_shutting_down) || cpumask_empty(perf_online_mask)) {
+> +		perf_pmu_unplace(pmu);
+> +		return;
+> +	}
+> +
+> +	/* A PMU may be constrained to CPUs that are all presently offline. */
+> +	if (perf_pmu_set_cpu(pmu, perf_online_mask))
+> +		perf_pmu_unplace(pmu);
+> +}
+> +
+> +static void perf_pmu_rebind_all(void)
+> +{
+> +	struct pmu *pmu;
+> +
+> +	lockdep_assert_held(&pmus_lock);
+> +
+> +	list_for_each_entry(pmu, &pmus, entry) {
+> +		if (pmu->scope != PERF_PMU_SCOPE_DEVICE)
+> +			continue;
+> +
+> +		perf_pmu_rebind(pmu);
+> +	}
+> +}
+> +
+>  #if defined CONFIG_HOTPLUG_CPU || defined CONFIG_KEXEC_CORE
+>  static void __perf_event_exit_context(void *__info)
+>  {
+> @@ -15408,10 +15622,17 @@ static void perf_event_clear_cpumask(unsigned int cpu)
+>  	cpumask_clear_cpu(cpu, perf_online_mask);
+>  
+>  	for (scope = PERF_PMU_SCOPE_NONE + 1; scope < PERF_PMU_MAX_SCOPE; scope++) {
+> -		const struct cpumask *cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
+> -		struct cpumask *pmu_cpumask = perf_scope_cpumask(scope);
+> +		const struct cpumask *cpumask;
+> +		struct cpumask *pmu_cpumask;
+>  
+>  		target[scope] = -1;
+> +
+> +		if (scope == PERF_PMU_SCOPE_DEVICE)
+> +			continue;
+> +
+> +		cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
+> +		pmu_cpumask = perf_scope_cpumask(scope);
+> +
+>  		if (WARN_ON_ONCE(!pmu_cpumask || !cpumask))
+>  			continue;
+>  
+> @@ -15428,6 +15649,12 @@ static void perf_event_clear_cpumask(unsigned int cpu)
+>  		    WARN_ON_ONCE(pmu->scope >= PERF_PMU_MAX_SCOPE))
+>  			continue;
+>  
+> +		if (pmu->scope == PERF_PMU_SCOPE_DEVICE) {
+> +			if (pmu->cpu == (int)cpu)
+> +				perf_pmu_rebind(pmu);
+> +			continue;
+> +		}
+> +
+>  		if (target[pmu->scope] >= 0 && target[pmu->scope] < nr_cpu_ids)
+>  			perf_pmu_migrate_context(pmu, cpu, target[pmu->scope]);
+>  	}
+> @@ -15473,6 +15700,9 @@ static void perf_event_setup_cpumask(unsigned int cpu)
+>  	 */
+>  	if (cpumask_empty(perf_online_mask)) {
+>  		for (scope = PERF_PMU_SCOPE_NONE + 1; scope < PERF_PMU_MAX_SCOPE; scope++) {
+> +			if (scope == PERF_PMU_SCOPE_DEVICE)
+> +				continue;
+> +
+>  			pmu_cpumask = perf_scope_cpumask(scope);
+>  			if (WARN_ON_ONCE(!pmu_cpumask))
+>  				continue;
+> @@ -15482,8 +15712,12 @@ static void perf_event_setup_cpumask(unsigned int cpu)
+>  	}
+>  
+>  	for (scope = PERF_PMU_SCOPE_NONE + 1; scope < PERF_PMU_MAX_SCOPE; scope++) {
+> -		const struct cpumask *cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
+> +		const struct cpumask *cpumask;
+> +
+> +		if (scope == PERF_PMU_SCOPE_DEVICE)
+> +			continue;
+>  
+> +		cpumask = perf_scope_cpu_topology_cpumask(scope, cpu);
+>  		pmu_cpumask = perf_scope_cpumask(scope);
+>  
+>  		if (WARN_ON_ONCE(!pmu_cpumask || !cpumask))
+> @@ -15512,6 +15746,7 @@ int perf_event_init_cpu(unsigned int cpu)
+>  	mutex_lock(&ctx->mutex);
+>  	cpuctx->online = 1;
+>  	mutex_unlock(&ctx->mutex);
+> +	perf_pmu_rebind_all();
+>  	mutex_unlock(&pmus_lock);
+>  
+>  	return 0;
+> @@ -15528,6 +15763,8 @@ perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
+>  {
+>  	int cpu;
+>  
+> +	WRITE_ONCE(perf_shutting_down, true);
+> +
+>  	for_each_online_cpu(cpu)
+>  		perf_event_exit_cpu(cpu);
+>  
+> -- 
+> Haris Okanovic
+> AWS Graviton
+> 
+> 
 
 
