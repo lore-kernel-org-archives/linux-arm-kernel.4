@@ -2,117 +2,113 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D139606A31A
-	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 18:07:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60021606A31A
+	for <linux-arm-kernel@archiver.kernel.org>; Sun, 27 Dec 2026 18:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NXTlYEJG;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V10c08Ul
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4fpoA7d7;
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EH3W+NXk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
-	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:Cc:To:Subject:
+	Message-ID:Date:From:In-Reply-To:References:MIME-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YbFQ2ltBJAl6OYRm+p6Uk5Wc+gwEecMOx+Vas9lFANE=; b=NXTlYEJGpbFKJJfO8q2fVM/pAM
-	2JkDX6+bMPeiOY6cBU5lVg3jR0KQUanxWYwyH8P9LkL8NU36CqHOKzfyGUMi4W+r+Jcoa939f+EKX
-	K+KXyESAnJ5MV/j7jmplAeKTDTAamgi8nHoS2M3pHQV+VRHhIprthk8/goViDhwRG/lswe4GhLdYt
-	jgF/Ch8GpKC8EejqIgEily/sOkjBSxyi/hrSzUZ0tfH0ZYDR2bSxWDZbIYgPpSRu8FDkuBg+4maKE
-	Tat8qJscU3tYL73YvGA4V7utF2oGheSnF1swDPPAby0jo0Kpg1l4ShRgu5DBXDWqyQWE/HloUoPdx
-	UhaaB+jg==;
+	bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=; b=4fpoA7d7q75qP3M1Ns781IDDON
+	A8T1mhruZ/72XGuPqx9lczfykmobq6a83dTTPbrHmCD8+FAmXHniI/xYCINvDYEfKimjx+Fv91GDN
+	63RIu+TgZPNcaUEbnIW5LUT10AfC42YGfrgeKOtjVya6S9sDPyFFtcqkxCESNP7clVaeq4eCOLAu8
+	MY2JW8t5FfZYMYVY6wTDGxum8M/TVLly+jThYOrxaHZpkM7rBSoRCQsOFhnloxMH67bAHRL2kbIGI
+	LEW2VXTLLxBPwNk7qoMS2gcNAg6o8yzXWCwjiZnNir+enMqfxqE7BKqgmo2jM/s1VdRs8FLtyxEKO
+	yL/7XBcA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhsej-00000001Bim-01U8;
-	Sun, 27 Dec 2026 18:07:41 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xhsv3-00000001CpA-3ROY;
+	Sun, 27 Dec 2026 18:24:33 +0000
+Received: from mail-qt1-x832.google.com ([2607:f8b0:4864:20::832])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhseh-00000001BiH-0Pdv;
-	Sun, 27 Dec 2026 18:07:39 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 416E260DB4;
-	Sun, 27 Dec 2026 18:07:37 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798394857;
-	b=u8/iGq0lE7DOzIqk6O1TPVXerOmfvtQ3KMpNh14OiZ/+W+IgQeEncMil7S5pgYIvySAo
-	 IA9E9P8z5FEjWyFDUG5LE8djoem94KreHUy5HJ1k6bY9pY75l4SjFAvO0Y9fAIkcvebfO
-	 2d1xNQxgn26IqmkFQv4ViTyhG0LkdKmFQ807CwM6COG68GBn6elbjv+iZjRlay3NQB/Nu
-	 uk63w5wS5yVVNq8GjryazMQWzwC+VgjXY4nBaI51c3VOsg8kvg7tMRqvCWZBmdY0uhmPV
-	 95Ey9ElTycZCSufazXb2z1hNhn7k5TiYRsGsekXKgoYK6pjWPgSI/aOP/mkHI1glpnQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798394857;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=YbFQ2ltBJAl6OYRm+p6Uk5Wc+gwEecMOx+Vas9lFANE=;
-	b=YT2ME+MqWLZ1j4lqCJ7o1c9NremjikZLwUpR4ctrlllVloQK8iGX/uKlrU5hKe1YWGw6
-	 e6XzH+ZCSwFNmp4ZlFbTeRVgrYQ/qrcrTWWZmC7h3DHf+Fgrm9MK/mPeoG20G3nazt4s+
-	 AVI8NjkMZJlJEgGPMKhd4PMQ7LSH4mni3dfnUxnlHEt/2e4/GPBEaxGLJX9lRJ7BPpSob
-	 TJXlwq2EUYxFGs9R6FxtUY/OHQqsvSdtl2xPGEPw0okFCYtTvLmx7QP0YmZSJTikmLCBk
-	 UlE6+rVN8OusrT58vHWSOC81eJBywJz4EA1zmuonwdvOy779GsKHLQSYltHFzODVEsA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6EF641F000DA;
-	Sun, 27 Dec 2026 18:07:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798394856;
-	bh=YbFQ2ltBJAl6OYRm+p6Uk5Wc+gwEecMOx+Vas9lFANE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=V10c08UlEwN9XM6hvzaL+oemI1UNfsmiM7WTrji1CzaW1RbSHFNGm7vXGXx+9NnoL
-	 N8sk7d3hnc9y6hNhkjwttRu9wHR+8WgBsZMMpyPy0X/WO4YSTJLtp2bXvCY9cJcwvF
-	 37x0QlNm7uhHyDB/1reQu9nZS/KFNvFTQf4YZAiFjVbbYz+N5fCe31PR9xsXa0PXdm
-	 PJhc12/GC1wUvOtWBQdomyCyCNgpzmPH15ONAbFxulr46dZHDQNAlMzPhCNr++Y9vF
-	 Vc2gKH6vY7oTJmqPt8jG2Ya7jXO0q9VVt5dB51liHwRxlilyOxwYM2NcsEzQfv3+Bx
-	 i3AZTLr+2wapg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C29DF5817B;
-	Sun, 27 Dec 2026 18:07:35 +0000 (UTC)
-From: YuChia-Kan via B4 Relay <devnull+raspberrykan.stu.hqu.edu.cn@kernel.org>
-Date: Mon, 28 Dec 2026 02:07:32 +0800
-Subject: [PATCH] arm64: dts: amlogic: fix Wi-Fi host-wake interrupt on
- Xiaomi Mi Box 4
+	id 1xhsv1-00000001Coq-1pZF
+	for linux-arm-kernel@lists.infradead.org;
+	Sun, 27 Dec 2026 18:24:32 +0000
+Received: by mail-qt1-x832.google.com with SMTP id d75a77b69052e-560a49573dfso23901311cf.1
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 27 Dec 2026 10:24:30 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1798395870; cv=none;
+        d=google.com; s=arc-20260327;
+        b=itTx2fkvl/G4aTT0eYviygzi1q1DuR/OByPQXjwDl8QuJbMOuI9o20aYUumuYnkesP
+         jbyOQPoTMfdcaUktlSrshWAMOiw1MzOLyEsRaGkS+/IkyFLjXJwcSEnnn08DqdX3BaFF
+         ytetTEa1zWiEcMGj0Pl4u0/1pHLY4eBNYT0lMZS3eIUiwuUlMUQC6nA2k7YOoFRzBfY9
+         KQI4h+UZ6BcKYBBJFKWATe/HRNX9aCbT2MFHXcd0Om3tnzx47wonzdme29L2g7O/DWh4
+         1IaWGnYIdshlX6he+tBlIDO4Fohk54qQLI4q9z0K+t82xkxt+LWBC1B0AEEuLWfTLD5i
+         MigA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+        fh=EXJG5NpCvDBlrqGHreQZpCCqdx3Qro/q9gaZTYcz6VA=;
+        b=ZyVNuRzI9NdhV3tfSWR1uUTL8eDjPY5rMR7sMjeogpTrMe9dIB9V4z9j6Df/IRnxyT
+         3O1FpHOcCpyrxcDYtC5C1NNScrCRvGOGVEXE33ycDqs6DCpV9tGgwax8XQAYDOuJhhYE
+         cgKh7FZlPFjB3r7XymsMU2OvF5WFciVSHWKlfyKqkdKEQvgyLShmADozseDOQPjK4aHR
+         yFIwpHPoqpo0wdXONDt8u0YakD0bi8YzkO++/5BIM+WJ6GQj6WHuwVxKUllhqKo6w4S8
+         piTMyEfR9PursJLYrzxzvdg7iG55glxudH/P37ZrslTX+G56dL1LDPBxNyxxxy5uXZXV
+         +Y1Q==;
+        darn=lists.infradead.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798395870; x=1799000670; darn=lists.infradead.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+        b=EH3W+NXkQsIxQx6n/BDvBVYCZ0bvNlGKzSl/IRRLhUqAVdqerHHgL1WXRkZvwb//nP
+         WysZ3Lzb2nyBPZXDuRR8ybTD3kfeVZrtlsTL4ynzrY0384+2NwFBNtpZe8MGicfiqdXW
+         C4MSTT2YCXBb5y159pL855A8Dwqd2sEX48F8Lp5fsIU/GBahqYJ+XOcQpJalI8IFhc1f
+         bILe8TChFN68c4FUNhjLKes/R/vS4hCfqOAgZOWG50/rKsw5WfYcHyoUffR/a3h2RpbM
+         vIu5lB55oi5UPYaleNTffm85ZqH1tEAwsz0s9sp7xBydbSN5C1yttB/25kUn3V5XbrGc
+         vWmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798395870; x=1799000670;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hN8ErHFAXSa7f28mrS1xmngrY1gNdA7LhWDPPbnL16k=;
+        b=of7iUPqvmI9TtTh9/rqgoZTxFcb5I8isfJ+Ns67P41J/0tNHAdnqXbi/Ai8NqpcHON
+         wBLXRjpsYmddN6+taRX2LLz3O7uUJvIdq8fMZocSWWgX+EMMJgFr00Ya7TSKAlAU4Mp+
+         Tlo73vJgw4FRuWjY1uiaCl9/m57YkVlq0V9/c4AsjQadVIDzKz8DWAkwG1+gBeTOE5Mt
+         yNfA/oQgTs0HkAgOPECAK+da0Ynaaoujw00tqLlS6c15uqo8XSMhhjAuM4pl7dqenWPY
+         ekZQDjz/I68wJNN03s6rD8jstCS5Sg5CsL+0ZAsA/6gAfuwnc2sgC0EM66qnfRUPE4yV
+         ehuQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQwfM9qA/ZioKDZz2LWt5BvfYm5gF3NilZnormJJgW40upXn2l6H/yA47Bss0zev/t7N9vLONnqowgluXEsOW5@lists.infradead.org
+X-Gm-Message-State: AB4q+uFu+SECbT40VeE17auy5tfmY0/T5eHoV9Vrs3a6/1oAGMlf/u7C
+	kyFe6DReirOa1WQ4nKpSBD+7Nv0DcL8XqGknnSSQgb7g22FNEikAjsqfqvT1SeShUgLLLdIBypY
+	XEtLQ/ovh3OhAX0T2oPQSVdGwN95N0eg=
+X-Gm-Gg: AZFdTZc0W2hZZ1KpJiBADA3xEgRDCDNBlD3c1f0rKetrAdoWo+vMj6MsdGwCWc1Wfl0
+	s+uv21Wab8repR3H6OuZJH/p6E/OLl+ogT3cBcxSgDLzhtNzdk50LhjS8GJa+GmKqPU/zeZVGuT
+	5jzbpCKjr8NVST8kumkrC113z1cJEd14Ng8BKQ7fm8mtKvZASeqOxK/H2N6Zv6BFHoZoLXxGv4D
+	Qwk5VMH40zWRijfboGzH2+7N7vs4fxx1P7wgaLM1FGJ8oEKyTXjfam5xMYSiulMEiD+vnQoeq4x
+	RAnJqI+jXuxf0ZGs26cLk9p0avX+pvmMT0Fkx8X7rBk574yPJptY7BC9hrO4QAf8BOqQ5JG1lRu
+	aoEX3cqvf4duy7EdG1Ev28n9ON89+68MVQJqUuZ/KFT3w2aeJaEdS/C0of6zi1yKha5dnsKDCcK
+	Hxdjug9K32be6HH4YsmREp4bFvmgbIhV1mtLN2m8xd
+X-Received: by 2002:ac8:5d52:0:b0:560:3d0a:6c9d with SMTP id
+ d75a77b69052e-5609bf06e4amr248199931cf.62.1798395870038; Sun, 27 Dec 2026
+ 10:24:30 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-mibox4-fix-wifi-irq-v1-1-e88f31d6596e@stu.hqu.edu.cn>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMWQqDMBSF4a3IffZCkjrhVqQPDjf1CE5Jq4K49
- 6b28eNw/pO8OIinMjrJyQaPeQrQcURtX08vYXTBZJTJtDEFj2jmI2GLg3dYMNzKqerywtZKq+R
- B4bk4CftdrZ5/+08zSPv+pei6vqY5X5V3AAAA
-X-Change-ID: 20261228-mibox4-fix-wifi-irq-50d78fa01043
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1648;
- i=raspberrykan@stu.hqu.edu.cn; h=from:subject:message-id;
- bh=5dWnjaRz6blGYJGreZZd9HYQ0RxR+HRQSYG+3CxevAk=;
- b=owEBbQKS/ZANAwAKAZoNcluxItUHAcsmYgBrMVPoxkJH98oq6De1EsTBoBoRBt/q9Tw9sLooy
- h1nfSJruvyJAjMEAAEKAB0WIQTDd02egjFwFlgfDD2aDXJbsSLVBwUCazFT6AAKCRCaDXJbsSLV
- B6QED/9L9TYdFvcS2JvIPxRTMNuv7bwUchPxmUoaR0gUoKqmHIVT7apLMprwgzvSx2tRB0d8SmO
- aiG0B2xQv7+LLyw2wcPEAbf3jR3ZCYz3qkvKMDM6mQmYTX/jR2+mfZI1few8JSvoKwaKPhH1g/h
- 77gj39Yym03a5MlqgIpyxl2vBUyF/J2nDNk0Ueltu+ZQlOp0ZuJT6bv4bsARO58vkftKO9DEYPw
- uzLHOKEt1KZ5S4qceOVLODOq8Fd0xRYNAVoFr9f+GP+yqmxX6dxAlILA/bKz3uIRgu0FnPiPshO
- 9/7A31APKnsZLd/8Zx+a+h9WkohNGA/bYW4WPbBSQ6zyKYzQ3rMAP3w0N6igQjDIyXupYA3JgIV
- K5FrR7YRZi6Q6Zh9gis/sbGPCLICgPl4iRArdOAfAlTL7hFzbrJc4Gf2NXIOqEMwt825EECWsRn
- tqwuBicBFZyQ1exgkM8pxK85ifV4XQ8HbVCryspvP6hVMSlSctmks3Le6STEfhTYPp/ToUK/QtR
- rgVPTWKwJ6sDIrux2aQehcxvoyOi27yiOC7FlX/l3UY03vScbrDYtt2vzEzniwlNUw90X/Ff+rc
- RZKWF4wwHIK7zvBz1wzhvQt165C8eluuTjhuA8XdL4mR6xVEH17Y4d/mI8XXSNPM+D/p4SvUJbs
- hGHi0I0+mZ7KSRA==
-X-Developer-Key: i=raspberrykan@stu.hqu.edu.cn; a=openpgp;
- fpr=C3774D9E82317016581F0C3D9A0D725BB122D507
-X-Endpoint-Received: by B4 Relay for raspberrykan@stu.hqu.edu.cn/default
- with auth_id=2020
-X-Original-From: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
-Content-Transfer-Encoding: 7bit
+References: <20261227123318.615-1-hacenbm144@gmail.com> <20261227171409.GA133626@l14.localdomain>
+In-Reply-To: <20261227171409.GA133626@l14.localdomain>
+From: hacen BM <hacenbm144@gmail.com>
+Date: Sun, 27 Dec 2026 18:24:18 +0000
+X-Gm-Features: Aa3M54oy0bUyg73pwTvdi9HKE6sbztDzOjl-2-KvsC41z7CeTxwJkizk5ziZA0M
+Message-ID: <CACxOQYQvYMpZxsM20iLmtY-wEcgj_g5LT8TMt1=8Xc2LYsyy3w@mail.gmail.com>
+Subject: Re: [PATCH] tty: serial: samsung: Allow baud rates up to 4 Mbaud
+To: Henrik Grimler <henrik@grimler.se>
+Cc: gregkh@linuxfoundation.org, jirislaby@kernel.org, krzk@kernel.org, 
+	peter.griffin@linaro.org, alim.akhtar@samsung.com, 
+	linux-serial@vger.kernel.org, linux-samsung-soc@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261227_102431_542635_4347D128 
+X-CRM114-Status: GOOD (  12.98  )
+X-Spam-Score: -0.8 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -122,60 +118,49 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: raspberrykan@stu.hqu.edu.cn
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-20.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
+Hi Henrik,
 
-The stock device tree uses GPIO offset 0x56 (86) for the Wi-Fi
-host-wake signal, corresponding to GPIOX_7.
+Thanks for the review.
 
-However, the Meson GPIO interrupt controller uses a different
-numbering scheme. According to Table III.22.9 (GPIO Interrupt
-Sources) of the Amlogic S905X datasheet, GPIOX_0 through GPIOX_18
-map to interrupt inputs 89 through 107.
+> Does the vendor kernel for S22 change the max baud rate in the same
+> way as done in this patch?
 
-Using GPIOX_7 directly as the interrupt specifier selects
-GPIODV_27 instead of GPIOX_7.
+Same place, but a higher value. The 5.10 vendor driver (exynos_tty.c)
+passes MAX_BAUD to uart_get_baud_rate(), and MAX_BAUD is 4800000:
 
-Use interrupt input 96 to select GPIOX_7.
+https://github.com/LineageOS/android_kernel_samsung_s5e9925/blob/lineage-24.0/drivers/tty/serial/exynos_tty.c#L87
 
-Fixes: 36f28822232a ("arm64: dts: amlogic: add Xiaomi Mi Box 4 support")
-Link: https://dl.khadas.com/products/vim1/datasheet/s905x-datasheet-v0.3.pdf#page=94
-Signed-off-by: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
----
- arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+I used 4000000 because that is the rate this Bluetooth chip uses, and
+the highest one I tested.
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts b/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
-index 3b293dc31..9a07e1b52 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
-@@ -286,7 +286,8 @@ rtl8723ds: wifi@1 {
- 		nvmem-cells = <&wifi_mac>;
- 		nvmem-cell-names = "mac-address";
- 		interrupt-parent = <&gpio_intc>;
--		interrupts = <GPIOX_7 IRQ_TYPE_LEVEL_HIGH>;
-+		/* WLAN_HOST_WAKE on GPIOX_7 */
-+		interrupts = <96 IRQ_TYPE_LEVEL_HIGH>;
- 		interrupt-names = "host-wake";
- 	};
- };
+> The above paragraph belongs below the ---.
 
----
-base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
-change-id: 20261228-mibox4-fix-wifi-irq-50d78fa01043
+I will move it in v2.
+
+> Please test on 7.4 as well, you might very well discover some other
+> regression when doing so.
+
+I will. My tree for this phone is on 6.17 so far, so I have to bring
+what Bluetooth needs to 7.4 first. Until now I only ran the
+set_termios code of 7.4 with the change on my 6.17 kernel. Bluetooth
+starts with it, and it does not start with the unpatched 6.17 driver.
+I will send v2 after a test on a real 7.4 kernel.
+
+v2 will also have a new first patch. The Sashiko review found that a
+clock which is too slow for the rate can give a divisor of zero in
+s3c24xx_serial_getclk(). Please do not apply v1.
+
+This reply was prepared with the help of an AI assistant (Claude).
 
 Best regards,
---  
-YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
-
-
+Mohammed
 
