@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BA7606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B6A606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zS9rSszt;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6Bs2W3G
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1CcXNmkH;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j1RqD9PT
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=0yeuT+2/OecwWkrd/ku+HsvdYCuEV/PkaiNt78Ll/UU=; b=zS9rSsztAzAOqy
-	Po9J1rASEUBIVYZByWkOPNbK9PVJLLT0ta9O9YRL1ewU4xCxkDjAXXjY6whvqNX5mxnZxOfblVMSC
-	4YYz82ELwe6/CsRbnk7/9Qk9E+lnOwBSxepnI6YmllSCh52S8KO5u8ZSdji5SewB85x1ezS6dHhZ0
-	XKMojvqZfzt6n5/0BdfTd23q+3Eul7fbJ6QpngkThMqsbi5KTCV6TRFJuq1YKAuFjMrHLNwwqQsEH
-	635LiPCFVN3KBReJZxLawS0dFck65BpR5JEa53D4W7Owfd7pWPiWrUeLgofYUMlAl3Qxkk1+mIlD0
-	BYLCJNvze14NXFUi0OhQ==;
+	List-Owner; bh=7/bWEHkTbrQJTLfSHTkxoy4j8JR898SUKjW6qxGEppI=; b=1CcXNmkHIsI0vO
+	B9S5OU9/zI87vH/IBpoAHFQXbwrSqrKcc7nmIeAs9FEi9MHlCQmwyLbQSfuWOssPK89uBnOsmUKTy
+	/Rx2dWHWAsEgYMLQvyrZG96vcKbzCjjhTsXCK5tGpr5jDN2GZNvNpzxkOfeiyqGlMfhyhhbXBv/aa
+	qawzU5DCEFXOh+7jjgH9GJibZt+kk1sYGF8e7lprqe2FH66UQDA6RyoGfeJ00EhuqH0BDNUMJ1e51
+	/60S3flnR74emUs3sGehbV+UFJES8npd8JydMdJgRyR38xZGGKUzdxvoUB+omx/JIBmyITaqf0kPB
+	w4YImevnJ+sjnPa0iKZg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6u-000000030Th-2c7m;
-	Mon, 28 Dec 2026 22:22:32 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xiJ6v-000000030Uc-1bil;
+	Mon, 28 Dec 2026 22:22:33 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6d-000000030JS-0rHB
+	id 1xiJ6e-000000030KF-3of6
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 22:22:15 +0000
+	Mon, 28 Dec 2026 22:22:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 71FDB40670;
+	by tor.source.kernel.org (Postfix) with ESMTP id 1198860D61;
+	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 78DE41F000DA;
 	Mon, 28 Dec 2026 22:22:14 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E82F51F000D9;
-	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798496534;
-	bh=0yeuT+2/OecwWkrd/ku+HsvdYCuEV/PkaiNt78Ll/UU=;
+	bh=7/bWEHkTbrQJTLfSHTkxoy4j8JR898SUKjW6qxGEppI=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y6Bs2W3GscXM1kpX0rO8PSGoJAG1IoAH8FXTMjICMENHkAUAdW6rKoW9bTDGIHCl2
-	 TMhAhHORtYuxMtzJoC+lnIPc/+WTh0DGhc285hR1AcGsAmuYuUxDyJxrsGd+Zs3BmH
-	 GKEFE5H155zEsKizkoC6GVo4ateJxm97/2eNSIkLmOnvOYNjTLNQbNIjdj1GTSo9Xc
-	 xk5dakob2yaKRcf8/vMq2sBkvJ3C48Ks15QikO02OwAYnq4I283G9vM1zcF2BP/9wz
-	 EWls0sHckQ/2cblbnWrN1aIAw3mPujR3qioxe/OS0ro+qMlCBlsEQ6TRf3csGczHx/
-	 TrS6fa32ENbIA==
+	b=j1RqD9PTM7DWP1eolJenHKKd4vdMsfpjYykQk5y8sAweAMMSPykXeGrJt4yzjOkDv
+	 IhCCp3AT7aT79xE9TcCUjECsrNhn34KIZYE43MJfD69I8Jgj+TZmQaaiewzZeIjoWS
+	 mWf5ClX8EhgfXcgcmwMZFBMknO3bvMvCYE8OMTyYgdoNrO/ccdDI+CN1zIEk4w9gYY
+	 xxAgp4e94+8aZhug6xRvI79NwqTnpOg8JfD8Dl++u/mXUA67OSTWL0MakKP9ZsIx/H
+	 tOvNVblA8Od6xGP1NgznDNZ4mXCDZprFRZj0nP3Qykf3t+QttDJkCOm6m0r2hZ5TVQ
+	 TnldDPiUYV9iw==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -58,9 +58,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>,
 	stable@vger.kernel.org
-Subject: [PATCH 02/40] crypto: arm/ghash-ce - Disable on big-endian kernels
-Date: Mon, 28 Dec 2026 14:21:05 -0800
-Message-ID: <20261228222145.1157409-3-ebiggers@kernel.org>
+Subject: [PATCH 03/40] crypto: powerpc/p10-aes-gcm - Avoid TOC-relative loads in assembly
+Date: Mon, 28 Dec 2026 14:21:06 -0800
+Message-ID: <20261228222145.1157409-4-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -80,49 +80,99 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-arch/arm/crypto/ghash-ce-core.S has two big-endian bugs:
+aes-gcm-p10.S loads the vpermxor control vector 'permx' using
+TOC-relative relocations permx@toc@ha and permx@toc@l against r2.  This
+is broken when CONFIG_PPC_KERNEL_PCREL=y:
 
-- gcm_aes_setkey() expands the AES round keys as CPU-endian u32 words,
-  whereas aes_encrypt loads them using vld1.8 rather than vld1.32.  On
-  big-endian kernels this loads each round key word with its bytes
-  reversed and produces wrong AES-GCM output.
+- When built as a module, loading aes-gcm-p10-crypto.ko fails with
+  -ENOEXEC because arch/powerpc/kernel/module_64.c omits R_PPC64_TOC16*
+  relocation handling.
 
-- ghash_update loads the optional head block using vld1.64 rather than
-  vld1.8 before unconditionally running vrev64.8 on it.  On big-endian
-  kernels, the two byte-swaps cancel out and produce wrong GHASH output
-  whenever a head block is passed.  This affects split AAD in AES-GCM,
-  and in older kernels it also affects standalone GHASH.
+- When built into vmlinux, the linker resolves the relocations, but r2
+  is no longer a TOC pointer.  The kernel poisons r2 with -1 at boot and
+  exception entry, and C code may use it as a caller-saved register.  So
+  an AES-GCM call with cryptlen >= 64 reads from a bogus address,
+  typically causing a kernel page fault or loading garbage data.
 
-For stable backports, just disable CRYPTO_GHASH_ARM_CE on big-endian
-kernels so that a working implementation is used instead.  A later
-commit migrating this code into lib/crypto/ will fix this to be
-endian-independent.
+This went unnoticed because CONFIG_PPC_KERNEL_PCREL defaults to n and
+requires CONFIG_POWER10_CPU=y, whereas distro kernels typically target
+POWER8 or POWER9.
 
-Fixes: b575b5a1e625 ("ARM: 9286/1: crypto: Implement fused AES-CTR/GHASH version of GCM")
+Replace the TOC-relative loads with PC-relative loads using 'bcl 20, 31,
+$+4', preserving LR in gcm_update where SAVE_REGS is not used.  Also
+drop the mismatched SYM_DATA_START_LOCAL(PERMX) / SYM_DATA_END(permx)
+wrappers and rename permx to the local label .Lpermx.
+
+Tested in QEMU with CONFIG_POWER10_CPU=y and CONFIG_PPC_KERNEL_PCREL=y.
+
+Fixes: 7aa747edcb26 ("crypto: powerpc/p10-aes-gcm - Re-write AES/GCM stitched implementation")
 Cc: stable@vger.kernel.org
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- arch/arm/crypto/Kconfig | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ arch/powerpc/crypto/aes-gcm-p10.S | 24 +++++++++++++++---------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
-diff --git a/arch/arm/crypto/Kconfig b/arch/arm/crypto/Kconfig
-index f884b8b2fd933..b3819016b8b45 100644
---- a/arch/arm/crypto/Kconfig
-+++ b/arch/arm/crypto/Kconfig
-@@ -4,7 +4,7 @@ menu "Accelerated Cryptographic Algorithms for CPU (arm)"
+diff --git a/arch/powerpc/crypto/aes-gcm-p10.S b/arch/powerpc/crypto/aes-gcm-p10.S
+index 89f50eef35121..17f0444d0b565 100644
+--- a/arch/powerpc/crypto/aes-gcm-p10.S
++++ b/arch/powerpc/crypto/aes-gcm-p10.S
+@@ -598,8 +598,12 @@ SYM_FUNC_START(gcm_update)
+ 	li	10, 80
+ 	lxvd2x	5+32, 10, 4	# Hh
  
- config CRYPTO_GHASH_ARM_CE
- 	tristate "AEAD cipher: AES in GCM mode (ARMv8 Crypto Extensions)"
--	depends on KERNEL_MODE_NEON
-+	depends on KERNEL_MODE_NEON && !CPU_BIG_ENDIAN
- 	select CRYPTO_AEAD
- 	select CRYPTO_LIB_AES
- 	select CRYPTO_LIB_GF128MUL
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	mflr	0
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	mtlr	0
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 
+ 	li	9, 64
+@@ -666,8 +670,10 @@ SYM_FUNC_START(aes_p10_gcm_encrypt)
+ 	vspltisb 22, 1
+ 	vsldoi	31, 31, 22,1	# counter 1
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 	li	11, 0
+ 
+@@ -944,8 +950,10 @@ SYM_FUNC_START(aes_p10_gcm_decrypt)
+ 	vspltisb 22, 1
+ 	vsldoi	31, 31, 22,1	# counter 1
+ 
+-	addis	11, 2, permx@toc@ha
+-	addi	11, 11, permx@toc@l
++	bcl	20, 31, $+4
++1:
++	mflr	11
++	addi	11, 11, .Lpermx - 1b
+ 	lxv	10, 0(11)	# vs10: vpermxor vector
+ 	li	11, 0
+ 
+@@ -1228,9 +1236,7 @@ __Invalid_msg_len:
+ 	blr
+ SYM_FUNC_END(aes_gcm_out)
+ 
+-SYM_DATA_START_LOCAL(PERMX)
+ .align 4
+ # for vector permute and xor
+-permx:
++.Lpermx:
+ .long 0x4c5d6e7f, 0x08192a3b, 0xc4d5e6f7, 0x8091a2b3
+-SYM_DATA_END(permx)
 -- 
 2.98.0
 
