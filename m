@@ -2,104 +2,104 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7613606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 17:04:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A4DA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 17:10:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TQlaT+se;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJpkCnko
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N1030yzk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CdqRpefr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	Content-Transfer-Encoding:Cc:To:In-Reply-To:References:Message-Id:
-	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Cc:To:Message-Id:Content-Type:MIME-Version:Subject:
+	Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=jJ20elE01I0q4Qq1UwXI+eTpftwZJGD6mtuuYx1Z2Gw=; b=TQlaT+sejZdLZvisNsiZXcYXzZ
-	0Ux7h+xbwYDWfEcgrVyUSsEPBLQJ/bDedVYz2W1lSttTYxmOhCAaTvDpU8DtqpZuvkTYpey5ZHwCr
-	1Qu19ajFq4axM5vgV2gQuN0JiBZO7S9uiQ2u1HP7hvkqZ7KvpoHCUyg7g16OF8jvluXB6haNSvXXb
-	GQJnmpJqmEahvlCedmSeJs5wIWrSyxV4EjXOfB1v3jLrswperLEF88OVrJ5ZKJg7VbXeas8GEQ+37
-	YixbSlnIsfwTXPHOJGRCuMEn+zUihXmxZzSXL//qJs4mBDZunBpR4T5aJKb+jNbTXvHghdT75O30m
-	v8xxeRfw==;
+	bh=EFoe4oY6N/xwYWyf7hz+2PTW234IaMX4exnBTywCuiE=; b=N1030yzkaaFzopS7ShQMTlVimg
+	yRgjc9QB1YsMXwbQfD6lmERwBB4998RVk85b1BN/abN04Wn2i7aIFxRLJbQsaWihV+VRjUN8E5ZoP
+	ZaHWFzFUIMCHtwiNBIwOKqlz1AHqsI7dk5THOHT0P7icijRdqadq+ZW5ySBEH1dq8r66LmduSg8HD
+	osFGPxG2OMjlhZUEdo28GGHs9+8HCeYvlLzRDWsY+fI98B4xntYVFOqwm244sBVVc7V/QB/pNAlP3
+	2zcO1o7QsNiHmz4c6IlVgLcukzWvCICO64z1NvgBOzXRugob7vj9eebNyFmTSyP2iMdJTaotzlAHp
+	yme8Zdow==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiE9A-00000002bom-4AqV;
-	Mon, 28 Dec 2026 17:04:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiEEi-00000002cAy-3Rce;
+	Mon, 28 Dec 2026 17:10:16 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiE91-00000002bl4-0XxL
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 17:04:23 +0000
+	id 1xiEEh-00000002cAp-0lLG;
+	Mon, 28 Dec 2026 17:10:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7B602444A5;
-	Mon, 28 Dec 2026 17:04:22 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9A951419AB;
+	Mon, 28 Dec 2026 17:10:14 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798477462;
-	b=JS3YR2P6mWWDqYcopfjMfdcmubqHbKpRxcHBn5ARc/FJ7R9d1GJSKoIEijgf6VdZB4LX
-	 tqJ2u9IPTGjG6g/BsbChxnch/hjY8YgWZQ3mdWawQow7WF8PEzzxPCz8Gt+aJSpoPMo3I
-	 xAa/ufXauBDl4QMSksuidRSLxUouBXDs03UCsbUmWqS9LxOo39oikpuTZajXBTRFsVkvs
-	 j9i2PQvv/l7jAjHtY/pJ+4kKJ232fKY0HOu7rmAGdc8YWkG7I2lSpOh6C+zX/3rUdSo73
-	 vXvVRsg+K6GArJmbswoSPSQRVIeFTGCIrK1D/NIyYR2rG/o+paRM+PHflMNPfuZFEKQ==
+	t=1798477814;
+	b=PBYglp8Ew0IaO5ZqpApuDsA7ciX4cd8tINnCrHq9kFgKWm9cVh0TbIHZg56/vGuqN9FB
+	 /NbMjIYA5Bq74A6mJQGuJBw2nArRpWLWkvfIAj0VyBrRWMndYELzpSL/uZnM1r8tUMDIX
+	 HFv7IMlnGDWzQ5vBXFz7C/H1XCLPEBgMEnnj/P239KrjILsT7tTAQxxHn2qI5AnzyRm0w
+	 aEcf1RftFL2+LlUZC/fblNo2zRAGkA60GxtjiKu5S7JEbPmwWYGl6PUY+wk26W/TuRLTQ
+	 3luIdZc9VeW7gyDw+DZZawwlSU48J6ZtkWXBwQa0dSUSYq21Yv8e02+a32CdtGeRP8Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798477462;
+	c=relaxed/relaxed; t=1798477814;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=jJ20elE01I0q4Qq1UwXI+eTpftwZJGD6mtuuYx1Z2Gw=;
-	b=xxTvKFTyd4nJh+6KaArKJ5wIjgTk6/5Yx/bT1jAzkP/AZ4T1d+hx/hhnl+E504LP+AG6
-	 gxO1YkodhVx3PLJuWZMzRKxwewvnHv7WZ/vdOplcFRj4JVA235qoFcKZ/sjoCYAEeH0dn
-	 c5H2EWZJaqURDvpj1DBfQJ91slE08+O1NzIcs+WLFIWH6568cI3WU8Wlfu9MHj2M3BFAo
-	 0IxWORJ1Zblk/8Dh6CMAlH8SLME1PV2W1h3B1oWDYSO2sp8zNzJ2qjNdHhmFbt0LxP0YN
-	 YvDV2rIr+ZF4pQmAeqCmzd+EPFcFVFlZMt6b67xetMPAif9K5673QLrrljAmiAvUXxA==
+	bh=EFoe4oY6N/xwYWyf7hz+2PTW234IaMX4exnBTywCuiE=;
+	b=Z2APzQgSfktA+eEohVtRwI4wXun32aKMlCSDwYNnj23cMU7VxgpoZTGngYPa5Sd1FNpC
+	 6IMnRkGJM0ZUQ/bSqwoRQVJZooC/MOgq7czML3EDoTIT6LIOluUCyWVT7ByIOPDZtrN7r
+	 opeYuGHHeBMHZ2c4nuNIzQ/qQxHruTrbr5iTXCdD2aTAYTg6xzRmykxoX1My4xGuyCDa7
+	 FQjtFVo7YAjb6PH1YvxPYagKq6ZlBt4u2W3LgAfPrnKxRQhZT9JrM9JGs950Lqf4sclEM
+	 vkuKDPsduK47BdfCZ3+22Bbw0Dm8zd4dfr36fhwD/YrPsAaWz2wusJVgfchT2rLCeWA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C0B931F000DB;
-	Mon, 28 Dec 2026 17:04:21 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id F14BD1F000D9;
+	Mon, 28 Dec 2026 17:10:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798477462;
-	bh=jJ20elE01I0q4Qq1UwXI+eTpftwZJGD6mtuuYx1Z2Gw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gJpkCnkoV7vqYn1VCVa+25wIBwgtd0JB/0g1HZ1+3asqMWA4oK8yZ61oW0gjjU3OG
-	 DzGsAqL5iyuEHd7IWa1rlmLtkfiFmSR6YCw/b1+hdymNl8OL4Z60fr7bkUGTFBnqDE
-	 uIwptUpgAcGCYrrBSNi1YdgF5hzA5YJ54IvHwdWdnmz6BUX8gO6/ozYgMvS4rH9wMX
-	 5QChmQAS9BemidByEL9qoWB3Lmw3QawkGfcHmKPVkW0pB3IOYZdyH4g/PjjbuW5cZM
-	 RBvRRwJ7JtwzuQ5wpgdo+bY41NEUu9UjhqZiD0US480DNPqD7aiE+0bPUNEKf5vRAW
-	 0bGvmAh7AtSWA==
+	s=k20260515; t=1798477814;
+	bh=EFoe4oY6N/xwYWyf7hz+2PTW234IaMX4exnBTywCuiE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=CdqRpefrpHP8WlgJCuB9gBz+UPhCLA7z44u4E9SIKbIbZ7dstLjodzFygFd9fRMRe
+	 FdklPcdNDDVPxlByK6fYWvPhDzjnIZxEWGMAAaxbCjDri3uKMurfEhPSiHZ1krR02k
+	 jCSkCWBoO3mRQRvyK8r+GhuciCz7sKl85LReVRk7v/2NtjCdawQblpY/wKUq9cmEyl
+	 5bKSfLhCPyJZ8cZtHIY8UOmiTarQaqwTAT8LRkEea6EsV7cqEgF1FbPlmMQFxlMPFd
+	 aDs73vMqggfIF5ObyAg1UT3di+TCHEFjxmkJuBkeMFqHd+WSpi+VWG1Hbr51SCrnrn
+	 0fqzEBk2xLQjg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 48A1E58409;
-	Mon, 28 Dec 2026 17:04:21 +0000 (UTC)
-From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
-Date: Mon, 28 Dec 2026 12:04:22 -0500
-Subject: [PATCH v2 2/2] regulator: isl6271a: add DT support, mask readback,
- keep slew rate
+	by lkml.kernel.org (Postfix) with ESMTP id 5108458401;
+	Mon, 28 Dec 2026 17:10:13 +0000 (UTC)
+From: Tom Fitzhenry via B4 Relay <devnull+tom.tom-fitzhenry.me.uk@kernel.org>
+Date: Tue, 29 Dec 2026 04:07:17 +1100
+Subject: [PATCH] arm64: dts: rockchip: rk3588-quartzpro64: enable HDMI RX
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261228-b4-series-2-isl6271a-v2-2-f2a5cc874aec@gmail.com>
-References: <20261228-b4-series-2-isl6271a-v2-0-f2a5cc874aec@gmail.com>
-In-Reply-To: <20261228-b4-series-2-isl6271a-v2-0-f2a5cc874aec@gmail.com>
-To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Xingjian Du <xingjian.du97@gmail.com>
-Cc: Uwe Kleine-Koenig <u.kleine-koenig@baylibre.com>, 
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798477460; l=5937;
- i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
- bh=hF6CJeDkL7EYxlyrYE7HWVELNJXBSwmuPTWcUw1aKmo=;
- b=pT2n0qIzneUWQbTWwMRr7RoVoA/RIT+PdeH6EgWDbw7sU7mI8VxFSf1IA0WV74s/VgWhVktLE
- LhtahApGk9oDg8QhD+XgehaovLA/2OpC76Dj4D3CgU5Pgb/XGcMYa36
-X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
- pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
-X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
- auth_id=2024
-X-Original-From: Xingjian Du <xingjian.du97@gmail.com>
+Message-Id: <20261229-rk3588-quartzpro64-hdmirx-v1-1-42772940c395@tom-fitzhenry.me.uk>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw6CQAyF4VchXdPEzuBk8FWICy5VKpFLBwyB8
+ O6MmrP6FuffIbAKB7glOyh/JMjQR1CaQN2W/ZNRmmgwF+PIGI/a2av3OC2lztuog8uwbd6iK5I
+ jl8XlliqI/1H5IeuvXdz/Dkv14nr+BuE4ToMslI59AAAA
+X-Change-ID: 20261228-rk3588-quartzpro64-hdmirx-16164646931b
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openssh-sha256; t=1798477808; l=1484;
+ i=tom@tom-fitzhenry.me.uk; h=from:subject:message-id;
+ bh=BC0Mbs9pF/Y5iSOpZ00OnwUsoiA3ggD+q/GMrI2rQgM=;
+ b=U1NIU0lHAAAAAQAAAEoAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAAAgDXehCuTKA
+ LHgb0dV4iN0i0u2llSZLYgKMx+YPQY94aMAAAAEc3NoOgAAAAZwYXRhdHQAAAAAAAAABnNoYTUx
+ MgAAAGcAAAAac2stc3NoLWVkMjU1MTlAb3BlbnNzaC5jb20AAABAw/Zm/GSbZ2lECaxNqyS3t4s
+ p3TVwXwodIgxn5Ffgmorm3f5Pa1enEyJLwNEuz3wcQsj8g+XlEr65NUv0TMCSDQEAAPOJ
+X-Developer-Key: i=tom@tom-fitzhenry.me.uk; a=openssh;
+ fpr=SHA256:iW7ZhkItpYkdkVqq2vhEns5lEAcinyFe0f7Wyyt9NdA
+X-Endpoint-Received: by B4 Relay for tom@tom-fitzhenry.me.uk/default with
+ auth_id=2025
+X-Original-From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
 Content-Transfer-Encoding: 7bit
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -110,185 +110,72 @@ List-Post: <mailto:linux-arm-kernel@lists.infradead.org>
 List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
-Reply-To: xingjian.du97@gmail.com
+Reply-To: tom@tom-fitzhenry.me.uk
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	FREEMAIL_REPLYTO_END_DIGIT,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xingjian Du <xingjian.du97@gmail.com>
+From: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
 
-The existing ISL6271A driver previously only supported legacy board-file
-platform data, which has been removed for PXA27x machines such as the
-Sharp Zaurus SL-Cxx00 series. Add Device Tree matching (isil,isl6271a)
-with regulator subnode names (core-buck, ldo1, ldo2), and fix register
-handling and probing for reliable DVFS:
+Enable the HDMI RX controller, its CMA reserve pool, and the
+HDMIIRX_DET_L HPD GPIO (GPIO2_B5) on the Pine64 QuartzPro64.
 
-- Mask the readback value in isl6271a_get_voltage_sel() with 0x0f. Per
-  the ISL6271A datasheet, bits 3:0 hold the 4-bit voltage DAC code while
-  bits 5:4 hold the slew-rate setting. On Zaurus hardware the chip reads
-  back 0x1a (1.35 V with 1 mV/us slew rate), which exceeds n_voltages
-  (16) if left unmasked.
-- Preserve bits D5:D4 = 01 (0x10, 1 mV/us default slew rate) when
-  writing the voltage selector byte in isl6271a_set_voltage_sel(),
-  rather than clearing them to 00 (0.5 mV/us).
-- Set ramp_delay = 500 (500 uV/us, a 2x safety margin over the 1 mV/us
-  nominal slew rate) on Core Buck so the regulator core waits for the
-  core rail to settle before cpufreq-dt raises the CPU frequency.
-- Check that the chip responds over I2C with an initial
-  i2c_smbus_read_byte() in probe(), and log isl_rd[i].name via
-  dev_err_probe() instead of dereferencing i2c_client_get_device_id(),
-  which can be NULL on Device Tree probes.
-
-Fixes: a9b2899b9dee ("regulator: isl6271a: Convert to get_voltage_sel")
-Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
+Signed-off-by: Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
 ---
- MAINTAINERS                            |  1 +
- drivers/regulator/isl6271a-regulator.c | 43 +++++++++++++++++++++++++++-------
- 2 files changed, 36 insertions(+), 8 deletions(-)
+Reviewed and formatted with Gemini; tested on a Pine64 QuartzPro64.
+---
+ arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 4ba55d977..e4c4bc3b0 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -14105,6 +14105,7 @@ INTERSIL ISL6271A VOLTAGE REGULATOR
- M:	Xingjian Du <xingjian.du97@gmail.com>
- S:	Maintained
- F:	Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
-+F:	drivers/regulator/isl6271a-regulator.c
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts b/arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts
+index b2336c36da01..855f8f3fee72 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-quartzpro64.dts
+@@ -291,6 +291,18 @@ &gpu {
+ 	status = "okay";
+ };
  
- INTERSIL ISL7998X VIDEO DECODER DRIVER
- M:	Michael Tretter <m.tretter@pengutronix.de>
-diff --git a/drivers/regulator/isl6271a-regulator.c b/drivers/regulator/isl6271a-regulator.c
-index 819324033..6741d30a0 100644
---- a/drivers/regulator/isl6271a-regulator.c
-+++ b/drivers/regulator/isl6271a-regulator.c
-@@ -19,6 +19,9 @@
- #define	ISL6271A_VOLTAGE_MIN	850000
- #define	ISL6271A_VOLTAGE_MAX	1600000
- #define	ISL6271A_VOLTAGE_STEP	50000
-+#define	ISL6271A_VOLTAGE_MASK	0x0f
-+/* D5:D4 = 01 selects the default 1 mV/us slew rate (matching Sharp 0x1a). */
-+#define	ISL6271A_SLEW_1MV_US	0x10
- 
- /* PMIC details */
- struct isl_pmic {
-@@ -38,7 +41,11 @@ static int isl6271a_get_voltage_sel(struct regulator_dev *dev)
- 		dev_err(&pmic->client->dev, "Error getting voltage\n");
- 
- 	mutex_unlock(&pmic->mtx);
--	return idx;
-+	if (idx < 0)
-+		return idx;
-+
-+	/* Voltage DAC code is in bits 3:0; bits 5:4 hold the slew rate. */
-+	return idx & ISL6271A_VOLTAGE_MASK;
- }
- 
- static int isl6271a_set_voltage_sel(struct regulator_dev *dev,
-@@ -49,7 +56,9 @@ static int isl6271a_set_voltage_sel(struct regulator_dev *dev,
- 
- 	mutex_lock(&pmic->mtx);
- 
--	err = i2c_smbus_write_byte(pmic->client, selector);
-+	err = i2c_smbus_write_byte(pmic->client,
-+				   (selector & ISL6271A_VOLTAGE_MASK) |
-+				   ISL6271A_SLEW_1MV_US);
- 	if (err < 0)
- 		dev_err(&pmic->client->dev, "Error setting voltage\n");
- 
-@@ -71,6 +80,8 @@ static const struct regulator_ops isl_fixed_ops = {
- static const struct regulator_desc isl_rd[] = {
- 	{
- 		.name		= "Core Buck",
-+		.of_match	= "core-buck",
-+		.regulators_node = "regulators",
- 		.id		= 0,
- 		.n_voltages	= 16,
- 		.ops		= &isl_core_ops,
-@@ -78,8 +89,11 @@ static const struct regulator_desc isl_rd[] = {
- 		.owner		= THIS_MODULE,
- 		.min_uV		= ISL6271A_VOLTAGE_MIN,
- 		.uV_step	= ISL6271A_VOLTAGE_STEP,
-+		.ramp_delay	= 500,
- 	}, {
- 		.name		= "LDO1",
-+		.of_match	= "ldo1",
-+		.regulators_node = "regulators",
- 		.id		= 1,
- 		.n_voltages	= 1,
- 		.ops		= &isl_fixed_ops,
-@@ -88,6 +102,8 @@ static const struct regulator_desc isl_rd[] = {
- 		.min_uV		= 1100000,
- 	}, {
- 		.name		= "LDO2",
-+		.of_match	= "ldo2",
-+		.regulators_node = "regulators",
- 		.id		= 2,
- 		.n_voltages	= 1,
- 		.ops		= &isl_fixed_ops,
-@@ -99,16 +115,20 @@ static const struct regulator_desc isl_rd[] = {
- 
- static int isl6271a_probe(struct i2c_client *i2c)
- {
--	const struct i2c_device_id *id = i2c_client_get_device_id(i2c);
- 	struct regulator_dev *rdev;
- 	struct regulator_config config = { };
- 	struct regulator_init_data *init_data	= dev_get_platdata(&i2c->dev);
- 	struct isl_pmic *pmic;
--	int i;
-+	int i, ret;
- 
- 	if (!i2c_check_functionality(i2c->adapter, I2C_FUNC_SMBUS_BYTE_DATA))
- 		return -EIO;
- 
-+	ret = i2c_smbus_read_byte(i2c);
-+	if (ret < 0)
-+		return dev_err_probe(&i2c->dev, ret,
-+				     "failed to read initial voltage\n");
-+
- 	pmic = devm_kzalloc_obj(&i2c->dev, struct isl_pmic);
- 	if (!pmic)
- 		return -ENOMEM;
-@@ -126,10 +146,10 @@ static int isl6271a_probe(struct i2c_client *i2c)
- 		config.driver_data = pmic;
- 
- 		rdev = devm_regulator_register(&i2c->dev, &isl_rd[i], &config);
--		if (IS_ERR(rdev)) {
--			dev_err(&i2c->dev, "failed to register %s\n", id->name);
--			return PTR_ERR(rdev);
--		}
-+		if (IS_ERR(rdev))
-+			return dev_err_probe(&i2c->dev, PTR_ERR(rdev),
-+					     "failed to register %s\n",
-+					     isl_rd[i].name);
- 	}
- 
- 	i2c_set_clientdata(i2c, pmic);
-@@ -144,9 +164,16 @@ static const struct i2c_device_id isl6271a_id[] = {
- 
- MODULE_DEVICE_TABLE(i2c, isl6271a_id);
- 
-+static const struct of_device_id isl6271a_of_match[] = {
-+	{ .compatible = "isil,isl6271a" },
-+	{ }
++&hdmi_receiver {
++	hpd-gpios = <&gpio2 RK_PB5 GPIO_ACTIVE_LOW>;
++	pinctrl-names = "default";
++	pinctrl-0 = <&hdmim1_rx_cec &hdmim1_rx_hpdin &hdmim1_rx_scl
++		     &hdmim1_rx_sda &hdmirx_det>;
++	status = "okay";
 +};
-+MODULE_DEVICE_TABLE(of, isl6271a_of_match);
 +
- static struct i2c_driver isl6271a_i2c_driver = {
- 	.driver = {
- 		.name = "isl6271a",
-+		.of_match_table = isl6271a_of_match,
- 		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
- 	},
- 	.probe = isl6271a_probe,
++&hdmi_receiver_cma {
++	status = "okay";
++};
++
+ &i2c2 {
+ 	status = "okay";
+ 
+@@ -352,6 +364,12 @@ &pd_gpu {
+ };
+ 
+ &pinctrl {
++	hdmirx {
++		hdmirx_det: hdmirx-det {
++			rockchip,pins = <2 RK_PB5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++
+ 	hym8563 {
+ 		hym8563_int: hym8563-int {
+ 			rockchip,pins = <0 RK_PD4 RK_FUNC_GPIO &pcfg_pull_up>;
 
--- 
-2.98.0
+---
+base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
+change-id: 20261228-rk3588-quartzpro64-hdmirx-16164646931b
+
+Best regards,
+--  
+Tom Fitzhenry <tom@tom-fitzhenry.me.uk>
 
 
 
