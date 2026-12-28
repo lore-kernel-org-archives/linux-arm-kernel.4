@@ -2,82 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E482606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:36:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AC84606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:36:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zu9f4Uov;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ViQjJAHd;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kY93Us0f
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:
-	Subject:To:From:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=; b=Zu9f4UovaEHT6pNNl7fihZvKvw
-	fXZdpldhrc6ndj1IDqIWDtJ/12dVMJ3PTcT5a7KnNbma8KIpf+ZcbaKmZoIKrq/W5WvEYbJ7Yzp40
-	tJBTjhf5ds+7dNaJxuLmf0I+KRDeI88Rz1UzmCpdrEDPRFakbgxH8n+6bTPvRwx6BYl4LCSHL6wtY
-	31X52eSVvInxwrfWw+Q5Yo9dzhw95ELemsnWYL+TxBkfNTd7ja1nr5o310WByNFZnjhNklKPlXCWS
-	DoHmlS6flwfSIDNHLQO9kQH1oe4YPJvN7aplULjhfnm2siwWsYUe6a3ueWEwL25Kk9PtG/9BQNRrB
-	x4AayvKg==;
+	bh=z7khsrK9lhpJ+1wU0LBMsKNO8TIN9u3jhRYaUtODyKI=; b=ViQjJAHd/+g8MB4txZ7I/TFh+Y
+	XpJj7sbXuGHbbhvHqKSb2mrCt4vq6uLKnxqDo/bQRx5Oz5+CVbtZEHcVjEqDWzunjh8a0BN8Gxp3T
+	20VI2gUF3jccyYdlyxPgPQO+JUPlQi/U7sY9nxXYKJnUzKPLTJ4t5dgIKvxWy7s7dxo0Sfbu7h9at
+	DQEstEC3YwOzVANAKFuE2WH8sZJt1USPGqt5NOQSmdN82z4Ti/UHQjafDUdJyksHF26Ihnv3niU4H
+	dgjpWvUDQ26N94EorOlwPAnavvLU/9YTt0Hrug+s/pAtkxyp6VHYynGTHmExj2roV8/9tWWItS8BS
+	viB9yHJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi85V-00000001v7C-29T4;
-	Mon, 28 Dec 2026 10:36:21 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xi85u-00000001vNy-1BZs;
+	Mon, 28 Dec 2026 10:36:46 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi85T-00000001v6T-3d3m;
-	Mon, 28 Dec 2026 10:36:20 +0000
+	id 1xi85o-00000001vIg-0atZ
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 28 Dec 2026 10:36:40 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8945360623;
-	Mon, 28 Dec 2026 10:36:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B8C31F000D9;
-	Mon, 28 Dec 2026 10:36:17 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id D01E44069B;
+	Mon, 28 Dec 2026 10:36:39 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88FF41F000DB;
+	Mon, 28 Dec 2026 10:36:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454178;
-	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
-	h=Date:From:To:Subject:Cc:References:In-Reply-To;
-	b=LzAUbK38mcnG1WlUvvM4DCkUAjNqUCnuysJFSgE7vExtbHPac3MezTc6jnvfUt+Oj
-	 bKDgZyj+rtWIrpsf3Ce/dNeeIDQrb9v06gOMlYgZG5f2J723j7GXJriiOfnlN3IynF
-	 AcRnhr7780JV1ackvX4e4Q7rlyFGgzYIkTQAfaQAG+gSz1W0B/yIWTOWSyO8dlGH1N
-	 A0jxPMu1+1vwDWIGwyW8ibZJFHO2Mfacx6TnfDHrdLJlKBttU6MM4Z5QC+XNJUOP+4
-	 shBBKnE7mtKhqpm4nvThS7WFRGS1zUfKe6SX9XIn28KHNIko3m7UsmOeeSqocfr2HG
-	 uKzGkrASPeN1g==
+	s=k20260515; t=1798454199;
+	bh=z7khsrK9lhpJ+1wU0LBMsKNO8TIN9u3jhRYaUtODyKI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kY93Us0fNsTIfzWT5lJiUxeNIA8BswuwoaW/5Ea+LTyZBO4hezdSLxp85dV7KuZ62
+	 1+wgvDJj6rozvQJ4rj0ogziyLzp6fDm5AIIJTLqyVCS99INuMphcUVWPrVLYXFg0bG
+	 dNYe0nURxa3zzr9+lPBwA3YEsk+dYtwj9CAPRo040Nr6HNoM0tqEJRZTdmIGl0919V
+	 dhvhFzMAZWVZriCXvWU0ZM0pxGA09x9Sck9sRWBU6uCKXCJprwQTB6YvQgG+znuadR
+	 CZVpBvPUybUOnL5JJBsUUM4Gd8DzkclA3NylXMYrnGFVxi9F8c8lilBSPnmVqmpzpg
+	 iq5fR7iWOCqag==
+Date: Mon, 28 Dec 2026 11:36:35 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: linux-pm@vger.kernel.org, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Marek Szyprowski <m.szyprowski@samsung.com>, Alexey Klimov <alexey.klimov@linaro.org>, 
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, Ulf Hansson <ulfh@kernel.org>, 
+	Alim Akhtar <alim.akhtar@samsung.com>
+Subject: Re: [PATCH v9 2/9] pmdomain: samsung: convert to using regmap
+Message-ID: <20261228-tuscan-wapiti-of-tenacity-54ada1@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-2-82aed26e3e52@linaro.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 28 Dec 2026 11:36:13 +0100
-Message-Id: <DNWASPLJ058G.IIXAHRCTNGVP@kernel.org>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
- <Takahiro.Kuwano@infineon.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
- <xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
- <valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
- <haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
- <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
- <pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
- <tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
- <mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
- <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
- <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
- <yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
- <j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
- <thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
- <chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
- <imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com> <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com> <874ic3564c.fsf@bootlin.com>
-In-Reply-To: <874ic3564c.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-gs101-pd-v9-2-82aed26e3e52@linaro.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,66 +75,38 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
 
-On Thu Dec 24, 2026 at 11:24 AM CET, Miquel Raynal wrote:
->
->>> >>>>> That being said, there is another angle to this: mode bits. At th=
-e
->>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
->>> >>>>> assuming they are only used for xip, which we don't support or ev=
-er
->>> >>>>> intent to support. *But* the jedec standard says the controller
->>> >>>>> shall tristate their output during dummy cycles, so they are not
->>> >>>>> just wait states but also a turnaround time for bidirectional sig=
-nal
->>> >>>>> lines (so you don't have two drivers on one signal line). So if a
->>> >>>>> controller will tristate it's output the (conflated) mode bits mi=
-ght
->>> >>>>> sample as random values. Thus I think we must not conflate the mo=
-de
->>> >>>>> cycles and the dummy cycles. During mode cycles the controller ha=
-s
->>> >>>>> to drive a known value on the bus; that is also what the standard
->>
->> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
->> bits match with the pattern, the device enters continuous mode [1].
->
-> Aouch.
->
-> This would require a lot more than just identifying the mode bits. It
-> requires a buffer attached to the dummy operation or, as hinted on the
-> wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
+On Sat, 26 Dec 2026 08:28:55 +0000, Andr=C3=A9 Draszik wrote:
+> On platforms such as Google GS101, direct MMIO register access to the
+> PMU registers does not necessarily work (writes require Arm SMCCC calls)
+> and access must happen via a regmap created by the PMU driver instead.
+>=20
+> Convert the existing MMIO accesses to a regmap wrapper so a follow-up
+> commit can acquire the PMU-created regmap without changing the rest of
+> the driver.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  drivers/pmdomain/samsung/Kconfig             |   1 +
+>  drivers/pmdomain/samsung/exynos-pm-domains.c | 113 +++++++++++++++++++++=
+------
+>  2 files changed, 88 insertions(+), 26 deletions(-)
+>=20
 
-But that should be part of the controller, because it's clearly a
-workaround for controllers that doesn't support mode bits.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
--michael
-
-> I will have a look this afternoon, I saw the Cadence xspi also seems to
-> support mode bits. We will see if I can do something useful with it.
+Best regards,
+Krzysztof
 
 
---e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
-Content-Type: application/pgp-signature; name="signature.asc"
 
------BEGIN PGP SIGNATURE-----
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI7nhIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/i+HwGAl6vhkgm/eaKfm1MljN9uEp8xUzqWPEQS
-8TWY6ksUpLN+g21J9BNJN5jJdU1Dwb8LAXwK3yiYQztlafvHnZcdA6zTZFWBbUnA
-nqnSP4ZBXiT0c19XalO0u39y10DaLYSmwMY=
-=vA2a
------END PGP SIGNATURE-----
-
---e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e--
 
