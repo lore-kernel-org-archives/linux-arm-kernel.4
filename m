@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46072606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 14:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71412606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 14:59:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xIx26Y3O;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHwmCq9Q
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Aq3Zf5Lk;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXENwg8d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,65 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8QTLZqZSP9awwjocaCeGgUPe0XLHxhOZ3M4dfBe9R8A=; b=xIx26Y3Owz1XdIJQv3W+fBW0a4
-	IUqMW+PTOEMNSKROFcRWOF70nb22DJm+YfO8wnqdbQziAu/APXK0Lgvkb3zWDDGcsaHqTh/fX3Uhs
-	KR9xTFiNpfnJAViT5EZGePJ6fI9nZKB7SVhBYGIteSOXpfA6ltxX3+0ddW3ERqIHlpa+f6VI8HP72
-	RfcyFYa7r+hVu6zzpqhV3Sl7b24I8Ovi78Olc76mytTzULE5/MiS8yDd+qhxa1J1IfzpSx7sYxNxF
-	f64oqZZE9l5BMAM9GM7HgyX8Uvbjy54fZ6SVcLG6vc70WLYkoUMfYMy8EJj6uK7dZoQ2beZQegvri
-	jRiStTNw==;
+	bh=vBDKyezxd7ab97CJbhwvaJhvntsCp5Dd9kopK5FZ9qc=; b=Aq3Zf5LkHb+UBfrnSCC2qZnPyf
+	3o8Jx5PdntcikPXJFTNFVbuBnbIIVcYqnHIBQ+0UYoje9C9aM7gADluQtTT60DaVTMjf/t/kxTPpV
+	E8UjKMPWYKq+JTmB7BUynrcl+ErGliRBr4tN2bInn+G5VEyTyG69jltez7g8dERWwo1j9Kn2hbYZO
+	OQ60Wy5V8DXTBzyjga9JE39p7v8GOe/1/yKWGazTCB12w78aPA0a72tBYcJbRpW66lIw4z8T9xFF4
+	QYuaB0j7a/42wK2zlW5Ayy4er4aI1YdLBApiwqBU4cFJRyXCL0xEY5U+y9hlCsOuJjhhohQFz70Wa
+	FGIu/qbQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiC9S-00000002UnM-1Sjt;
-	Mon, 28 Dec 2026 14:56:42 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiCCB-00000002V3x-2phQ;
+	Mon, 28 Dec 2026 14:59:31 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiC9Q-00000002Uma-2i3A
+	id 1xiCC9-00000002V3p-3DHG
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 14:56:40 +0000
+	Mon, 28 Dec 2026 14:59:29 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1025B43E65;
-	Mon, 28 Dec 2026 14:56:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AC181F000D9;
-	Mon, 28 Dec 2026 14:56:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id D658160E45;
+	Mon, 28 Dec 2026 14:59:28 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F4881F000E7;
+	Mon, 28 Dec 2026 14:59:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469799;
-	bh=8QTLZqZSP9awwjocaCeGgUPe0XLHxhOZ3M4dfBe9R8A=;
+	s=k20260515; t=1798469968;
+	bh=vBDKyezxd7ab97CJbhwvaJhvntsCp5Dd9kopK5FZ9qc=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lHwmCq9QaltrlsbDdbWCkeMoK2V41jHC115hANIq0Etk632M66kggZkYjGMDYUrcO
-	 FIcdIagcGe7dmbJsIDOXLyKdWVGMUWjKx/YcaTOKRhY6iLMhMg7qpg3r6hMPFIH0XH
-	 umLybiO1MlU6TIRiozB1qfqeuEqlRWPNsmxoJvFaqflzWCuirfDZZP28o5aVal5IQQ
-	 68dQqbvPYXK5CCOdOiwAUe1xP+OWxodlE/tayUt5FIA7vDZWrtm1wIKEI2Y/5HtgcB
-	 IHWlk9dUZWEVgD8ADz1MiKjlEx9VPa2K/n4FTwp6NqFIzw5T02xWY1/F7aBLlT73yX
-	 VtKfUZZQZQUKA==
-Date: Mon, 28 Dec 2026 08:56:38 -0600
+	b=fXENwg8dNuRsmP0NjAnN1p5iq/Sem6VIQzXyr7+yjyFlSjJXroohsx7OmCmmA3xp9
+	 5oL8cocol2JuYDnaJGlQKLJQbn2pt2fKk84a6A8di0tuntizFT42T0x0AFGYCAirh2
+	 ce/jI0CYLYcp1uv2rKWENuU3o83itKpu1PzRFmJz5TlOHUgZqjpsvigmwaPVcRVa84
+	 KM838hH8hscFTfwO8P2piK7BKUMMtbzlwoCnY39AojF0cXc+qewD71/jHTRtzcorOA
+	 h4AbE1VTdnmIJ+ZSwDvn+cX3VZDqMmzVGB2T8yS7GKgUmVFtRumzlW7h9iRMx3sFn8
+	 chZSbw03V9C+Q==
+Date: Mon, 28 Dec 2026 08:59:26 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Fabricio Akio <fabricioakio@gmail.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Robin Murphy <robin.murphy@arm.com>, iommu@lists.linux.dev,
-	Martin Botka <martin.botka@somainline.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@somainline.org>,
-	Bibek Kumar Patro <bibek.patro@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Will Deacon <will@kernel.org>,
-	Rob Clark <robin.clark@oss.qualcomm.com>,
-	Bjorn Andersson <andersson@kernel.org>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Cc: Alim Akhtar <alim.akhtar@samsung.com>, devicetree@vger.kernel.org,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	Dmitry Baryshkov <lumag@kernel.org>, linux-kernel@vger.kernel.org,
-	Abel Vesa <abelvesa@kernel.org>
-Subject: Re: [PATCH 1/4] dt-bindings: iommu: arm,smmu: Allow interconnects on
- non-Adreno SDM630 SMMUs
-Message-ID: <179846979753.4177386.10825769130351014188.robh@kernel.org>
-References: <20261224-sdm630-mmss-smmu-path-v1-0-59eb5f9fc6d7@gmail.com>
- <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
+	Peter Griffin <peter.griffin@linaro.org>,
+	linux-samsung-soc@vger.kernel.org
+Subject: Re: [PATCH] dt-bindings: arm: samsung: Document preferred naming
+ convention for compatibles
+Message-ID: <179846996619.4182155.3707141271250993235.robh@kernel.org>
+References: <20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261224-sdm630-mmss-smmu-path-v1-1-59eb5f9fc6d7@gmail.com>
+In-Reply-To: <20261225090624.37619-2-krzysztof.kozlowski@oss.qualcomm.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -92,20 +81,32 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Thu, 24 Dec 2026 14:37:56 -0300, Fabricio Akio wrote:
-> The MMSS SMMU of SDM630 and SDM660 sits behind the multimedia NoC and
-> needs that NoC's bus clock. The CPU reaches the SMMU's registers through
-> the same NoC.
+On Fri, 25 Dec 2026 10:06:25 +0100, Krzysztof Kozlowski wrote:
+> Samsung changed naming of Exynos chips around 2020 and SoCs released after
+> that have marketing name which does not match product ID register in
+> ChipID.  A few chipsets were accepted with such marketing name for the
+> compatible (e.g. Exynos850 reporting S5E3830), however preference for
+> new devices being upstreamed is to use compatible derived from the
+> product ID.
 > 
-> Allow the interconnects property on SDM630's SMMUs, except on the Adreno
-> one, to describe that path.
+> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 > 
-> Signed-off-by: Fabricio Akio <fabricioakio@gmail.com>
 > ---
->  .../devicetree/bindings/iommu/arm,smmu.yaml          | 20 +++++++++++++-------
->  1 file changed, 13 insertions(+), 7 deletions(-)
+> 
+> We had different opinions and different choices recently. See also
+> discussion at:
+> https://lore.kernel.org/all/CADrjBPp+fyNoPdix6=Wp4cDCRFq2Mui8NS6WENejcHn+H1M-jA@mail.gmail.com/
+> 
+> Latest accepted SoC was by product ID name Exynos8855 (marketing:
+> Exynos1580), so shall we continue this?
+> 
+> Currently upstreamed is:
+> https://lore.kernel.org/all/179818892435.33409.7695376578219695679.b4-reply@b4/
+> ---
+>  .../devicetree/bindings/arm/samsung/samsung-boards.yaml    | 7 +++++++
+>  1 file changed, 7 insertions(+)
 > 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Rob Herring (Arm) <robh@kernel.org>
 
 
