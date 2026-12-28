@@ -2,51 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E60BC606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10287606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ji9amnQm;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=fkf2pcSt
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XMkldoJq;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=HL/7G8Z8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=jHl4v2bxCnlAEqqjtUiqpr3CSTZ6j0R7tsCYtFzujrI=; b=Ji9amnQm4emG7m
-	SLFPEpNnAJaylLB4zteaeumBbQep7UwVEXWGJUW/l7nRZI2zxGuqdIXFbp30g4cp17HxV/LGGMgSt
-	V7S1ZZbdNs/D+M0va7PRL618HuJk50Vsf/gdIJbVn4ZMVjDXBkRv7+qOWbY9GghAHGJnBzjXFKS62
-	4Blr+NKXlBs54/rSY/sS6vEgfzNtsE4L2F7E/bTh9zHiFj43TgK6wku/SjTQ6Ol9Rw4ALxhQLUdzH
-	C8TulHAKaj0UWFyEWk4nusgLwrsDG4cRv9i1LzuGM5ZhKqsV9HhRONPf+G/ymMFUngX30Qlp0501b
-	yH01UVmuUN7/q4VnrIcw==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=; b=XMkldoJqSTCSjndwFaKWkjB6XD
+	+aT4SywwSOdTu0DGDq1awoeQz2vQPnTGjCOTYeKKH9uCHQ4ELZUlgUpYQrpptG73pT+bmjxqJ5fAe
+	S0+uXVNs/23c8xOXxaxlzry6QI8txctRq8A7bEDGSodfgiQjbIWZ4TlA5zkN84mqICqH/7FuhYZSU
+	73zr7rqqrLhVtoFwmg7FUiVEmmRpqMt2qxClbQfLqscU+ekDbQwVzo808Mv+Zux7DBn9YcDh7Fb25
+	Jz9mXnJE++4Uzeq6RgzMMflY9VS4u0SLVLhuuJVNnfgDs8biM848FD7Yr3qGwwf9uL1E565xzlO4b
+	PSDNXZGQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8eJ-000000024d4-3e1C;
+	id 1xi8eJ-000000024dE-41mO;
 	Mon, 28 Dec 2026 11:12:19 +0000
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8ds-000000024Qz-14l3
+	id 1xi8ds-000000024Qs-0HBx
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 28 Dec 2026 11:11:54 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=jHl4v2bxCnlAEqqjtUiqpr3CSTZ6j0R7tsCYtFzujrI=; t=1798456312; x=1799665912; 
-	b=fkf2pcStI1gSI9jpyyhbIWQK6YhYR5lyrldbtbwfs4QWRRAYPFVRWtkXwYLjteYJVutPso5fZuR
-	0bCEzARPGeeEcph/R2vAHUOVGT5jlgeTCD6ADRXtEIN5ToBk9H0PAm0BFjMhw6GKL/Fv4vfCy0vcD
-	8z5F/86d29kGL1Tr5wmubrX2NXouwGqMTVm0bWjXADPpeICpg/V86bWvjCZl71XX8xQs9BJ+3P2vG
-	iIqn+OcP+tbmJor79G3EvadNS64gNZmX7KtsFdGalTJRixbOXTdP4pgudXG0Aw5pTVFsSDWdA4y8I
-	fMNzlGQCTcAuuNfXfAG/lr291pZGBr8bWbWA==;
+	d=kemnade.info; s=20220719; h=Cc:To:Subject:From:Reply-To:Content-ID:
+	Content-Description:In-Reply-To:References;
+	bh=r/KcDl+iNTAc98RKcekUfNcs4NAzp/np2dzgL8isEZ4=; t=1798456311; x=1799665911; 
+	b=HL/7G8Z8/lRZI9cx0g+VKEgYIVHbvHMGJuvjVykrmR32OKmqlYCSF8SrgBFcDs5R3AbKQkRDeBd
+	VHOeoqpcP/YtXLng+2Hyy53fEXIyPU5kXlKQgc68HIudIwqT1aCSFydXT4/6MjsHsJ/7WARZrz9ds
+	OUTdrt+2xN/guc4x6F8+T/NIDWCDxne7Nbt6QyM4HGIm1WZ5auTqnTG/JXaSLsZiRjXIcrdF4cGpZ
+	37wa1um8El0ZdxYtZoldoR10ll5hgTvVBcy2Tzdos3t1WE7DpqlsNFDtSHETu4xnpMQt6wgqYAEhz
+	LOEV0vu5tvZ6hzLgkb5jyiefEAkd8V6agsiA==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:01 +0100
-Subject: [PATCH v2 08/11] drm/bridge: tc358762: Basic support for 2 lanes
+Subject: [PATCH v2 00/11] drm: panel: Add support for Epson Moverio BT 200
+ display
+Date: Mon, 28 Dec 2026 12:09:53 +0100
+Message-Id: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-8-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+X-B4-Tracking: v=1; b=H4sIAIJDMmsC/22Oyw6CMBBFf4V0bQ0dag2u/A/DooWpjo+CLTQaw
+ r9bUOPG5Z2ce8+MLKAnDGyXjcxjpECtSwFWGatP2h2RU5MygxxUXoLgBninHV55JM2NpyYhRks
+ ot9IoAZalZufR0mNZPVTvHAZzxrqfpz6Ex/uQdP0PO1HoW/9cfolivn618FcbBc+53FhbKFMoW
+ dv9BW9ON7gmZ1tWTdP0AnyusFbgAAAA
+X-Change-ID: 20260921-b2-panel-via-bridge-ba42974b612f
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, 
@@ -66,25 +71,25 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8609; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=q+7rN/03JzBb1wSW3uA8yuWN9dwHcUdSJKES7ypNFeo=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOpQycjdfqDxt9DGwYb34EVGQ5UfwiJxsz/F
- /hhLZ+Hv9eJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDqQAKCRCEYUX6QCjc
- 8ScuD/461r1+Zl3HPWdVbu31gn4fddQOpnloA+8np4yuMtGfLwT3SJ11rHAPkT+46mvBsz6usov
- rKeMzZZ0kOXS3EZYDBA1BZvn1IWYm2Rd6SoXg+JvPnj9flmypK6syuW7KCFc+1NRH1//1xd7jYE
- 0X/aVL9eBrr6h/mfdAtwBwQ5zESXPLvZ38bbL+wrFBKg3mMN32OQJS73ZZTnL6l0U3BDHCnNcYf
- 1wiMZJTOpvo6FAq+V9exGERCBp8yXQFqRPaDNdJ1VREo4jCcy7HihiOoMqHKkXJTjgjo+jmCDi4
- gDn7Ur4XVOzVs3SONne5RpNWFiyM6LFG3bk6B3+uknVKCiSjB+IVjSt00Vyj4c6DaOqsyoAFDka
- 1tVA8ziVkIb8qI5JG5y/jIMixXNm5RlFWYMRaCFSnH3EwTabk/A7A+KnKpHFBXYy2WziasmVdgX
- iWJp+HtHbSvsTkwITgmQwrTPARZ9WCcfqPg/h3HXkaxs6JpXeNiQA3NsrDHMMif5u0nrmFx9JMW
- 7wtdVMyrYtp2yafPL5JlAoSSqTafcFFL/2bXMERxHZ8Ja8I0NZQQd5pYo/X0G8ziED+OIfqeU0j
- kC7eHddlGfmtoXKWl1Rp4BrPxtUmlnvdOAXcbHmDpjXvnwcKe4qD2ynE025h9VP5dQSnB4647l5
- p7ggwbsc9JDnbqQ==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3229; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=YB4TFXWuASELPqV6OfnM6S8dMdnWcS/Pcb4p+qPCl/Y=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOOCI5uetLaEVEb5yicIM81VpM3XtHOTOwYC
+ vxLtbnfQXCJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDjgAKCRCEYUX6QCjc
+ 8eHcD/9dzHLymu5VZ73Mzd8WudcVT70IytHwUk+C8xyOVL4sa+SFpdYvAV2lSn17LVv5OWfipqI
+ CuD2wfMfw5Tv3EOYayHlvUpKf2PmOMe3WMavba4HlHEpnPkZ9BwBu7IfQLXHQmmSWYQe7NqqvxQ
+ JU748eUu4eTMw5q4+lzOWVBu9N8/zLIxMXlRsa0/zTapCSfr+bpnUFJzCRZlVO2SavB5J7KA7fK
+ u2FtvV9TtPReQlSXcpPThm3DQK7lFOkbmVe1y9zp4AvvccqO+9ORsjJ9N8lw9TdSe1FFiDha49O
+ hgrhkVH5H428WlKUD9lbPnJ2X2vXoGBV+ARlfgm3FdlTmFpCYng4K7fUmGaL4ZVpp3IG4Bj7da3
+ ncNfr0Er07KltsDpoouheGEbKfsl8G3ge6P4LmJHgQCrEfy2Quaj456NDnmfz8ZFwOohfz8Rsfy
+ B9NTD8cKJXuNOs5nzNNsSHksREliTvI+WVxy19EgU9N1Xx9B8QciyLXSWPZpdgQOrnVbdPcF1rw
+ hyH2yahfi3bbIk+cpTVoZbFrRrtBOEB2t1V0oy75BnwSkC5lUgWfaJpMuEOcVhTszFgTo/cYmBF
+ J7c7c2GAReDc+Fj7jvpiIv+nSaT/NNePkWFeHSEfRQ7861ZTR8hNTPVhvjqSnb17fOkEovAhhU3
+ BDHxAnu6hEBTZpA==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_031152_495713_63379F30 
-X-CRM114-Status: GOOD (  23.35  )
+X-CRM114-CacheID: sfid-20261228_031152_109775_70F0FB42 
+X-CRM114-Status: GOOD (  14.77  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,276 +109,72 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add support for 2 data lanes. Enabling the PLL is required. This are
-the values working for the Epson Moverio BT-200. With the standard mode
-flags, the panel mode was deemed unusable, adjust them to have more freedom
-in case of 2 data lanes operation.
+The Epson Moverio BT200 AR glasses have two displays. Each is behind a
+TC358762. As disassembly of that unit is not feasible, not much can be
+found out about the display chip itself, so no good compatible name for
+the panel can be found. Also I do not have access to a full datasheet
+for the bridge, so my knowledge there is limited
+As the panel needs to be configured via SPI, add support in the bridge
+for that, also the initialisation needs to be moved to pre_enable()
+to be able to use SPI in the panel driver alse in prepare(). To be able
+to properly narrow down any issues, add some read checks. Since two
+lanes are in use, the intenal PLL needs to be configured to derive
+proper clocks. Check for success there.
+Input clock is set to a plausible value derived from vendor
+PLL configuration.
 
-Setting the required register needs special sequences, entering ULPS in
-between is the way to do it in the vendor kernel. It seems that some
-stop mode transitions are also good. This all seems not to work
-if LPM is used for writing the register, to temporarily disable that.
+Issues / Limitations:
+- SPI only works if bridge is pre-enabled, probably does not matter
+  as the main use case is to control the display behind it and
+  SPI transactions are properly rejected if the bridge is not ready.
+- error messages on first read in reinitialisation without reset,
+  no practical problems seem to be connected to this.
+  As in most cases, a reset will be there, it matters even less.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/gpu/drm/bridge/tc358762.c | 157 +++++++++++++++++++++++++++++++++++---
- 1 file changed, 148 insertions(+), 9 deletions(-)
+Changes in v2:
+- proper PLL configuration with input clock
+- NVMEM usage for intialisation if available
+- display initialisation split up 
+- style cleanup
+- error message on backlight init failure (Uwe)
+- description for lptxtimecnt
+- do not move LCDCTRL setup
+- wire up backlight
+- no mod_devicetable.h include (Uwe)
+- Link to v1: https://patch.msgid.link/20260922-b2-panel-via-bridge-v1-0-45ff36b364cf@kemnade.info
 
-diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
-index 26278729a4823..283aab0e0ee8b 100644
---- a/drivers/gpu/drm/bridge/tc358762.c
-+++ b/drivers/gpu/drm/bridge/tc358762.c
-@@ -11,6 +11,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
- #include <linux/module.h>
-@@ -101,8 +102,19 @@
- #define SYSCTRL_PCLKDIV_DIV_2	2
- #define SYSCTRL_PCLKDIV_DIV_3	4
- 
-+#define SYSPLL3                         0x0470          /*  */
-+#define SYSPLL3_INTE_MASK	GENMASK_U32(31, 26)
-+#define SYSPLL3_REFDIV_MASK	GENMASK_U32(25, 21)
-+#define SYSPLL3_OUTDIV_MASK	GENMASK_U32(20, 16)
-+
- #define IDREG			0x04A0 /* Chip and Revision ID */
- 
-+#define MIN_ICO 200000
-+#define MAX_ICO 400000
-+
-+/* define some invalid value to return if nothing is found */
-+#define INVALID_SYSPLL3 0
-+
- struct tc358762 {
- 	struct device *dev;
- 	struct drm_bridge bridge;
-@@ -111,6 +123,7 @@ struct tc358762 {
- 	struct gpio_desc *reset_gpio;
- 	struct mutex spi_lock; /* serialize SPI writes and pre_enabled */
- 	struct spi_controller *spi;
-+	struct clk *refclk;
- 	bool pre_enabled;
- 	int error;
- 	u32 lcdctrl;
-@@ -118,6 +131,46 @@ struct tc358762 {
- 	bool use_vtg;
- };
- 
-+static u32 tc358762_calc_syspll3(unsigned long refclk, u32 pclk)
-+{
-+	u32 sclk = pclk * 2;
-+	u32 best_freq;
-+	u32 syspll3 = INVALID_SYSPLL3;
-+
-+	/* lets use khz */
-+	refclk /= 1000;
-+	/* add some max margin */
-+	best_freq = refclk * 4 / 5;
-+
-+	for (u8 outdiv = 1 ; outdiv < 32; outdiv++) {
-+		u32 ico = sclk * outdiv;
-+
-+		if (ico < MIN_ICO)
-+			continue;
-+
-+		if (ico > MAX_ICO)
-+			break;
-+
-+		for (u8 refdiv = 1; refdiv < 32; refdiv++)
-+			for (u8 inte = 1 ; inte < 64; inte++) {
-+				u32 f = ico * refdiv / inte;
-+
-+				if (f > refclk)
-+					continue;
-+
-+				if (f < best_freq)
-+					continue;
-+
-+				best_freq = f;
-+				syspll3 = FIELD_PREP(SYSPLL3_INTE_MASK, inte) |
-+					  FIELD_PREP(SYSPLL3_REFDIV_MASK, refdiv) |
-+					  FIELD_PREP(SYSPLL3_OUTDIV_MASK, outdiv);
-+			}
-+	}
-+
-+	return syspll3;
-+}
-+
- static int tc358762_clear_error(struct tc358762 *ctx)
- {
- 	int ret = ctx->error;
-@@ -186,6 +239,7 @@ static void tc358762_post_disable(struct drm_bridge *bridge,
- 	if (!ctx->pre_enabled)
- 		return;
- 
-+	to_mipi_dsi_device(ctx->dev)->mode_flags |= MIPI_DSI_MODE_LPM;
- 	guard(mutex)(&ctx->spi_lock);
- 	ctx->pre_enabled = false;
- 
-@@ -210,12 +264,15 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	struct tc358762 *ctx = bridge_to_tc358762(bridge);
- 	struct drm_connector_state *conn_state;
- 	struct drm_bridge_state *bridge_state;
-+	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
- 	struct drm_crtc_state *crtc_state;
- 	struct drm_connector *connector;
- 	struct drm_display_mode *mode;
- 	int ret;
- 	u32 id;
-+	u32 sysctrl;
- 
-+	to_mipi_dsi_device(ctx->dev)->mode_flags |= MIPI_DSI_MODE_LPM;
- 	ret = regulator_enable(ctx->regulator);
- 	if (ret < 0)
- 		dev_err(ctx->dev, "error enabling regulators (%d)\n", ret);
-@@ -240,15 +297,26 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 
- 	tc358762_write(ctx, RDPKTLN, 3);
- 
--	tc358762_write(ctx, SYSCTRL,
--		       FIELD_PREP(SYSCTRL_DPIDATA_IO_MASK, SYSCTRL_DPIDATA_IO_4MA) |
--		       FIELD_PREP(SYSCTRL_DPISTB_IO_MASK, SYSCTRL_DPISTB_IO_4MA) |
--		       FIELD_PREP(SYSCTRL_PCLKDIV_MASK, SYSCTRL_PCLKDIV_DIV_3));
-+	sysctrl = FIELD_PREP(SYSCTRL_DPIDATA_IO_MASK, SYSCTRL_DPIDATA_IO_4MA) |
-+		  FIELD_PREP(SYSCTRL_DPISTB_IO_MASK, SYSCTRL_DPISTB_IO_4MA);
-+
-+	if (to_mipi_dsi_device(ctx->dev)->lanes == 2)
-+		sysctrl |= FIELD_PREP(SYSCTRL_PCLKDIV_MASK, SYSCTRL_PCLKDIV_DIV_2);
-+	else
-+		sysctrl |= FIELD_PREP(SYSCTRL_PCLKDIV_MASK, SYSCTRL_PCLKDIV_DIV_3);
-+
-+	tc358762_write(ctx, SYSCTRL, sysctrl);
- 
- 	msleep(100);
- 
--	tc358762_write(ctx, DSI_LANEENABLE,
--		       DSI_LANEENABLE_L0EN | DSI_LANEENABLE_CLEN);
-+	if (to_mipi_dsi_device(ctx->dev)->lanes == 2)  {
-+		tc358762_write(ctx, DSI_LANEENABLE,
-+			       DSI_LANEENABLE_L0EN | DSI_LANEENABLE_CLEN |
-+			       DSI_LANEENABLE_L1EN);
-+	} else {
-+		tc358762_write(ctx, DSI_LANEENABLE,
-+			       DSI_LANEENABLE_L0EN | DSI_LANEENABLE_CLEN);
-+	}
- 	tc358762_write(ctx, PPI_D0S_CLRSIPOCOUNT, 5);
- 	tc358762_write(ctx, PPI_D1S_CLRSIPOCOUNT, 5);
- 	tc358762_write(ctx, PPI_D0S_ATMR, 0);
-@@ -327,6 +395,52 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	else if (id != 0x6200)
- 		dev_info(ctx->dev, "unknown chip with id %x\n", id);
- 
-+	if (dsi->lanes == 2) {
-+		u32 syspll_wanted = tc358762_calc_syspll3(clk_get_rate(ctx->refclk), mode->clock);
-+		u32 syspll;
-+
-+		dev_dbg(ctx->dev,
-+			"clk rates: refclk: %lu mode clk: %d mode crtc_clk %d, syspll: %x\n",
-+			clk_get_rate(ctx->refclk), mode->clock, mode->crtc_clock, syspll_wanted);
-+
-+		if (syspll_wanted == INVALID_SYSPLL3) {
-+			dev_err(ctx->dev, "cannot find valid PLL setting\n");
-+			return;
-+		}
-+
-+		ret = tc358762_read(ctx, SYSPLL3, &syspll);
-+		dev_dbg(ctx->dev, "syspll reg: %x\n", syspll);
-+		/*
-+		 * as handling of these registers is bound to certain
-+		 * conditions, avoid write if already set
-+		 */
-+		if (syspll != syspll_wanted) {
-+			dsi->mode_flags &= ~MIPI_DSI_MODE_LPM;
-+			/*
-+			 * SYSPLL3 seems to get set to 0x47000000 without it.
-+			 * Also trigger some stop mode transitions
-+			 */
-+			tc358762_write(ctx, SYSPLL3, syspll_wanted);
-+			ret = tc358762_clear_error(ctx);
-+			if (ret) {
-+				dev_err(ctx->dev, "error writing to SYSPLL3: %d\n", ret);
-+				return;
-+			}
-+
-+			msleep(20);
-+			/*
-+			 * control read to see if this worked, probably also includes
-+			 * stop mode transitions
-+			 */
-+			ret = tc358762_read(ctx, SYSPLL3, &syspll);
-+
-+			if (ret || (syspll != syspll_wanted)) {
-+				dev_err(ctx->dev, "failed to configure PLL %d\n", ret);
-+				return;
-+			}
-+		}
-+	}
-+
- 	guard(mutex)(&ctx->spi_lock);
- 	ctx->pre_enabled = true;
- }
-@@ -368,6 +482,7 @@ static int tc358762_parse_dt(struct tc358762 *ctx)
- {
- 	struct drm_bridge *panel_bridge;
- 	struct device *dev = ctx->dev;
-+	u32 lanes;
- 
- 	panel_bridge = devm_drm_of_get_bridge(dev, dev->of_node, 1, 0);
- 	if (IS_ERR(panel_bridge))
-@@ -380,6 +495,13 @@ static int tc358762_parse_dt(struct tc358762 *ctx)
- 	if (IS_ERR(ctx->reset_gpio))
- 		return PTR_ERR(ctx->reset_gpio);
- 
-+	if (!device_property_read_u32(dev, "dsi-lanes", &lanes)) {
-+		if (lanes > 2)
-+			return -EINVAL;
-+
-+		to_mipi_dsi_device(ctx->dev)->lanes = lanes;
-+	}
-+
- 	ctx->lpx_period = 3;
- 	device_property_read_u32(dev, "toshiba,lptxtimecnt", &ctx->lpx_period);
- 
-@@ -476,13 +598,30 @@ static int tc358762_probe(struct mipi_dsi_device *dsi)
- 	 */
- 	dsi->lanes = 1;
- 	dsi->format = MIPI_DSI_FMT_RGB888;
--	dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
--			  MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_VIDEO_HSE;
--
- 	ret = tc358762_parse_dt(ctx);
- 	if (ret < 0)
- 		return ret;
- 
-+	if (dsi->lanes == 2) {
-+		dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_BURST |
-+				  MIPI_DSI_CLOCK_NON_CONTINUOUS |
-+				  MIPI_DSI_MODE_LPM;
-+		/*
-+		 * should be kept enabled as long as the PLL is enabled, procedure to
-+		 * disable it is not known, in case of shared resets no guarantee
-+		 * can be given that the chip gets reset, so keep it enabled for
-+		 * simplicy.
-+		 */
-+		ctx->refclk = devm_clk_get_enabled(dev, NULL);
-+		if (IS_ERR(ctx->refclk))
-+			return dev_err_probe(dev, PTR_ERR(ctx->refclk), "failed to get clock\n");
-+
-+		dsi->hs_rate = 800000000;
-+		dsi->lp_rate = 9200000;
-+	} else
-+		dsi->mode_flags = MIPI_DSI_MODE_VIDEO | MIPI_DSI_MODE_VIDEO_SYNC_PULSE |
-+				  MIPI_DSI_MODE_LPM | MIPI_DSI_MODE_VIDEO_HSE;
-+
- 	ret = tc358762_configure_regulators(ctx);
- 	if (ret < 0)
- 		return ret;
+---
+Andreas Kemnade (11):
+      dt-bindings: display: panel: Add panel for Epson Moverio BT-200
+      drm: panel: Add panel for Epson Moverio BT200
+      dt-bindings: display: bridge: tc358762: Add some missing properties
+      drm/bridge: tc358762: Move initialisation to pre_enable
+      drm/bridge: tc358762: add SPI master support to control panels
+      drm/bridge: tc358762: make LPTXTIMECNT configurable
+      drm/bridge: tc358762: read back ID register
+      drm/bridge: tc358762: Basic support for 2 lanes
+      ARM: OMAP2+: enable shared gpios
+      ARM: dts: ti/omap: embt2: add eeprom
+      ARM: dts: ti/omap: omap4-embt2ws: Add displays
 
--- 
-2.47.3
+ .../bindings/display/bridge/toshiba,tc358762.yaml  |  16 +
+ .../bindings/display/panel/epson,panel-bt200.yaml  |  52 +++
+ arch/arm/boot/dts/ti/omap/omap4-epson-embt2ws.dts  | 178 +++++++++-
+ arch/arm/mach-omap2/Kconfig                        |   1 +
+ drivers/gpu/drm/bridge/tc358762.c                  | 333 +++++++++++++++++--
+ drivers/gpu/drm/panel/Kconfig                      |  10 +
+ drivers/gpu/drm/panel/Makefile                     |   1 +
+ drivers/gpu/drm/panel/panel-epson-bt200.c          | 367 +++++++++++++++++++++
+ 8 files changed, 918 insertions(+), 40 deletions(-)
+---
+base-commit: 9ca8ec2d657977718af097b914509fa4fe7e482a
+base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
+change-id: 20260921-b2-panel-via-bridge-ba42974b612f
+
+Best regards,
+--  
+Andreas Kemnade <andreas@kemnade.info>
 
 
