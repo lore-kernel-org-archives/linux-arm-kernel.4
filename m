@@ -2,60 +2,68 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D448606A68A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 05:13:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 898F5606A69E
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 05:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iAqthjKX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jbOFyrkr;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ag8GBvVd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:CC:
-	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=f66tI0I7or4fWQiDKf62aja2g/CxeSz0PFFEsp0PAso=; b=iAqthjKXviYv/R
-	1LKT3lcfSLlGgXkbCFucD+jr+zfzPk2qWRbIWBd5xZLki+53xInFY/JwGgV9Ohc07U2lQ/3NjsJ1O
-	ahLBMqB5FmaoSGYnbzkp/ml+qe80XHfgea8ltoXnSttUP8ULMjPkiLyXNnwkJJ1cE73Ur+o8av1zj
-	Rvu1RqpB38T3SlxuStuEL83gWQwiNenflTPeIIM6jVVkVq2717dg6ujjxT2gmxCQC12nudpNM1wqI
-	fbJPaOhtpw+2jdj0KBHiMeeqeNWYUpTcc9Kq0SrtY3g3nJzMbRSwugyT7VivlqfJXRTYx0xjOZ8hr
-	9HJfm8eT2fzxJV1JYT7g==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=FcaG/+Dyae+owsolfI6jcp8/hgKLca0mTv91iE0hTTQ=; b=jbOFyrkriIAQ4cq9JwbPbTsCDR
+	79KiXbRjLphlyHhAQAkm4pz9ieUVhz2Ftnt1Qzy3ks77gmWutbobAejg+n5pq31wPh7gF/mDxgCBV
+	yj2UZuXM7FqccQJS4B8bhD6fEynosIkLPR2hfZ8Bv73Gi+LWF8F286rdYliftfzyMUqtJUyWd436E
+	6Bm52Oxvqfr5KoAUklgZWaBBQe7kZUa+s+DMhUl/Orz2E82CCxXqAxwUk0TEjVRhOD0ZPhvmdX3n7
+	EhZJiHLmSPUQsMJtpy1xrIYPHXZcANryFw04mIL3Q844uHDaMwfxVtBoZOiu2fCFcIzT+MwmGSbhm
+	Sv4plyhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi32z-00000001baF-20re;
-	Mon, 28 Dec 2026 05:13:25 +0000
-Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
+	id 1xi3QP-00000001dVx-3eb6;
+	Mon, 28 Dec 2026 05:37:37 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi32p-00000001bUO-0Rod;
-	Mon, 28 Dec 2026 05:13:16 +0000
-Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
- with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Sun, 27 Dec
- 2026 21:12:55 -0800
-From: Cheng Li <cheng.li@amlogic.com>
-To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
-	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
-	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
-	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
-	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
-	<simona@ffwll.ch>
-CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
-Subject: [PATCH v2 4/6] drm/meson: cvbs: switch to PHY consumer API
-Date: Mon, 28 Dec 2026 05:11:13 +0000
-Message-ID: <20261228-cvbs-community-v2-4-aae2a041b48b@amlogic.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
-References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+	id 1xi3QN-00000001dVU-3XjE
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 28 Dec 2026 05:37:36 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 5D04D42DB5;
+	Mon, 28 Dec 2026 05:37:35 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 172D61F008B4;
+	Mon, 28 Dec 2026 05:37:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798436255;
+	bh=FcaG/+Dyae+owsolfI6jcp8/hgKLca0mTv91iE0hTTQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ag8GBvVdAUJzUTHvZt9EvDX3Q1vv2jbkOoH3d49SFzPpOiVd02Xx4Xk4lh+HlMRWt
+	 uVHCCkBkghW1ustFyaItBkk+EG3nwECt3YQvwqVu+6uLX8XB8l/6bx0hK+hjAfAJ0d
+	 jccWCyIBLtsg6b5I2+4x+OV4Mb/wm4YjLNdMSyibJ4b4+uar6TJYzOwEObMYvE0rAF
+	 VSM+CIapKDojthPm4d0JhajPYkRMpBXIukpbcHXUHkBODGTjo/SPjlTH26S6oVc1X0
+	 c3RHL1EbSbam7TgT/ohFfLWulkEMC7w4AqwxLlSmPJe3NGe73nLkwvy+1W/ds0ZwGo
+	 mH8NQIIlhpcVw==
+Date: Mon, 28 Dec 2026 06:37:30 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: linux-samsung-soc@vger.kernel.org, 
+	Alexey Klimov <alexey.klimov@linaro.org>, Peter Griffin <peter.griffin@linaro.org>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Ulf Hansson <ulfh@kernel.org>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	linux-kernel@vger.kernel.org, Tudor Ambarus <tudor.ambarus@linaro.org>
+Subject: Re: [PATCH v9 3/3] dt-bindings: soc: google: gs101-pmu: allow power
+ domains as children
+Message-ID: <20261228-chamois-of-majestic-reputation-be2f25@quoll>
+References: <20261226-b4-gs101-pmu-bindings-v9-0-838d7d490cd5@linaro.org>
+ <20261226-b4-gs101-pmu-bindings-v9-3-838d7d490cd5@linaro.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
- (10.8.11.35)
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_211315_152059_7771EB34 
-X-CRM114-Status: GOOD (  23.33  )
-X-Spam-Score: -1.1 (-)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-b4-gs101-pmu-bindings-v9-3-838d7d490cd5@linaro.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,406 +74,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The VPU driver currently hardcodes the initialization, power-on and
-power-off sequences for the CVBS DAC by directly writing to the
-HHI_VDAC_CNTL registers. As the CVBS DAC is a separate hardware block
-it can be modelled as a PHY, which allows de-coupling the VPU driver
-from the HHI register area (at least for this part of the
-implementation).
 
-Switch the CVBS encoder to the generic PHY consumer API so that all
-SoC-specific VDAC register handling is moved into the dedicated
-phy-meson-cvbs-dac driver.
+On Sat, 26 Dec 2026 08:25:12 +0000, Andr=C3=A9 Draszik wrote:
+> Power domains on Google GS101 are implemented in the PMU and should be
+> modelled as child nodes of the PMU.
+>=20
+> Allow power-domain@ child nodes (requiring compatible) and the
+> corresponding ranges, #address-cells, and #size-cells properties.
+> Conditionally require ranges, #address-cells, and #size-cells when any
+> power-domain@ child node is present, and link them via dependentRequired
+> so partial bus properties without children are also caught while
+> existing GS101 DTS files without power-domain children continue to
+> validate cleanly.
+>=20
+> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
+> ---
+>  .../bindings/soc/google/google,gs101-pmu.yaml      | 63 ++++++++++++++++=
+++++++
+>  1 file changed, 63 insertions(+)
+>=20
 
-The PHY is initialized once when the bridge is attached and exited
-when it is detached, while power_on/power_off are called for each
-enable/disable cycle. This matches the lifecycle of the CVBS DAC,
-which only needs its reserved bits cleared once but must be powered
-up for each display session.
+My bot found errors running 'make DT_CHECKER_FLAGS=3D-m dt_binding_check'
+on your patch (DT_CHECKER_FLAGS is new in v5.13):
 
-The VDAC is now disabled by the PHY driver's power_off callback
-instead of being directly written by meson_venc_init(). This is
-part of the de-coupling effort.
+yamllint warnings/errors:
 
-For backwards compatibility with old .dtbs that don't have a CVBS DAC
-PHY node, dynamically register a platform device (which creates a
-lookup entry to compensate for the missing .dtb entry) so the PHY
-driver can be probed via its platform_device_id table. If the PHY
-cannot be obtained, CVBS support is disabled but the rest of the DRM
-driver continues to work.
+dtschema/dtc warnings/errors:
+Documentation/devicetree/bindings/soc/google/google,gs101-pmu.example.dtb: =
+power-domain@1e00 (google,gs101-pd): samsung,dtzpc: {"$bytes":[255,255,255,=
+255]} is not of types "null", "boolean", "integer", "array", "object"
+	from schema $id: http://devicetree.org/schemas/dt-core.yaml
 
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
----
- drivers/gpu/drm/meson/Kconfig              |   1 +
- drivers/gpu/drm/meson/meson_encoder_cvbs.c | 210 ++++++++++++++++++++++++-----
- drivers/gpu/drm/meson/meson_venc.c         |  13 --
- 3 files changed, 174 insertions(+), 50 deletions(-)
+doc reference errors (make refcheckdocs):
 
-diff --git a/drivers/gpu/drm/meson/Kconfig b/drivers/gpu/drm/meson/Kconfig
-index 417f79829cf8f..09312aa449d6c 100644
---- a/drivers/gpu/drm/meson/Kconfig
-+++ b/drivers/gpu/drm/meson/Kconfig
-@@ -13,6 +13,7 @@ config DRM_MESON
- 	select REGMAP_MMIO
- 	select MESON_CANVAS
- 	select CEC_CORE if CEC_NOTIFIER
-+	imply PHY_MESON_CVBS_DAC
- 
- config DRM_MESON_DW_HDMI
- 	tristate "HDMI Synopsys Controller support for Amlogic Meson Display"
-diff --git a/drivers/gpu/drm/meson/meson_encoder_cvbs.c b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-index f5de3d5c2dfb0..32f35276e559f 100644
---- a/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_cvbs.c
-@@ -11,29 +11,26 @@
- 
- #include <linux/export.h>
- #include <linux/of_graph.h>
-+#include <linux/phy/phy.h>
-+#include <linux/platform_device.h>
- 
- #include <drm/drm_atomic_helper.h>
- #include <drm/drm_bridge.h>
- #include <drm/drm_bridge_connector.h>
- #include <drm/drm_device.h>
- #include <drm/drm_edid.h>
--#include <drm/drm_encoder.h>
- #include <drm/drm_probe_helper.h>
-+#include <drm/drm_encoder.h>
- 
- #include "meson_registers.h"
- #include "meson_vclk.h"
- #include "meson_encoder_cvbs.h"
- 
--/* HHI VDAC Registers */
--#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL0_G12A	0x2EC /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
--#define HHI_VDAC_CNTL1_G12A	0x2F0 /* 0xbe offset in data sheet */
--
- struct meson_encoder_cvbs {
- 	struct drm_encoder	encoder;
- 	struct drm_bridge	bridge;
- 	struct meson_drm	*priv;
-+	struct phy		*phy;
- };
- 
- #define bridge_to_meson_encoder_cvbs(x) \
-@@ -87,9 +84,40 @@ static int meson_encoder_cvbs_attach(struct drm_bridge *bridge,
- {
- 	struct meson_encoder_cvbs *meson_encoder_cvbs =
- 					bridge_to_meson_encoder_cvbs(bridge);
-+	int ret;
-+
-+	if (meson_encoder_cvbs->phy) {
-+		ret = phy_init(meson_encoder_cvbs->phy);
-+		if (ret) {
-+			dev_err(meson_encoder_cvbs->priv->dev,
-+				"Failed to init CVBS PHY: %d\n", ret);
-+			return ret;
-+		}
-+	} else {
-+		dev_dbg(meson_encoder_cvbs->priv->dev, "No CVBS PHY available\n");
-+	}
- 
--	return drm_bridge_attach(encoder, meson_encoder_cvbs->bridge.next_bridge,
-+	ret = drm_bridge_attach(encoder, meson_encoder_cvbs->bridge.next_bridge,
- 				 &meson_encoder_cvbs->bridge, flags);
-+	if (ret && meson_encoder_cvbs->phy)
-+		phy_exit(meson_encoder_cvbs->phy);
-+
-+	return ret;
-+}
-+
-+static void meson_encoder_cvbs_detach(struct drm_bridge *bridge)
-+{
-+	struct meson_encoder_cvbs *meson_encoder_cvbs =
-+					bridge_to_meson_encoder_cvbs(bridge);
-+	int ret;
-+
-+	if (!meson_encoder_cvbs->phy)
-+		return;
-+
-+	ret = phy_exit(meson_encoder_cvbs->phy);
-+	if (ret)
-+		dev_warn(meson_encoder_cvbs->priv->dev,
-+			"Failed to exit the CVBS DAC\n");
- }
- 
- static int meson_encoder_cvbs_get_modes(struct drm_bridge *bridge,
-@@ -141,6 +169,7 @@ static int meson_encoder_cvbs_atomic_check(struct drm_bridge *bridge,
- static void meson_encoder_cvbs_atomic_enable(struct drm_bridge *bridge,
- 					     struct drm_atomic_commit *state)
- {
-+	int ret;
- 	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
- 	struct meson_drm *priv = encoder_cvbs->priv;
- 	const struct meson_cvbs_mode *meson_mode;
-@@ -176,34 +205,23 @@ static void meson_encoder_cvbs_atomic_enable(struct drm_bridge *bridge,
- 	writel_bits_relaxed(VENC_VDAC_SEL_ATV_DMD, 0,
- 			    priv->io_base + _REG(VENC_VDAC_DACSEL0));
- 
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 1);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 0);
--	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
--		 meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0xf0001);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 0);
--	} else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0x906001);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
-+	if (encoder_cvbs->phy) {
-+		ret = phy_power_on(encoder_cvbs->phy);
-+		if (ret)
-+			dev_err(encoder_cvbs->priv->dev,
-+				"Failed to power on CVBS PHY: %d\n", ret);
- 	}
- }
- 
- static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
- 					      struct drm_atomic_commit *state)
- {
--	struct meson_encoder_cvbs *meson_encoder_cvbs =
--					bridge_to_meson_encoder_cvbs(bridge);
--	struct meson_drm *priv = meson_encoder_cvbs->priv;
-+	struct meson_encoder_cvbs *encoder_cvbs = bridge_to_meson_encoder_cvbs(bridge);
-+	struct meson_drm *priv = encoder_cvbs->priv;
- 
- 	/* Disable CVBS VDAC */
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 0);
--	} else {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
--	}
-+	if (encoder_cvbs->phy)
-+		phy_power_off(encoder_cvbs->phy);
- 
- 	writel_relaxed(0, priv->io_base + _REG(ENCI_VIDEO_EN));
- 	priv->venc.current_mode = MESON_VENC_MODE_NONE;
-@@ -211,6 +229,7 @@ static void meson_encoder_cvbs_atomic_disable(struct drm_bridge *bridge,
- 
- static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
- 	.attach = meson_encoder_cvbs_attach,
-+	.detach = meson_encoder_cvbs_detach,
- 	.mode_valid = meson_encoder_cvbs_mode_valid,
- 	.get_modes = meson_encoder_cvbs_get_modes,
- 	.atomic_enable = meson_encoder_cvbs_atomic_enable,
-@@ -221,6 +240,107 @@ static const struct drm_bridge_funcs meson_encoder_cvbs_bridge_funcs = {
- 	.atomic_create_state = drm_atomic_helper_bridge_create_state,
- };
- 
-+struct meson_encoder_cvbs_pdev_ctx {
-+	struct platform_device *pdev;
-+	struct phy *phy;
-+};
-+
-+static void meson_encoder_cvbs_phy_release(void *data)
-+{
-+	struct meson_encoder_cvbs_pdev_ctx *ctx = data;
-+
-+	if (ctx->phy) {
-+		module_put(ctx->phy->ops->owner);
-+		put_device(&ctx->phy->dev);
-+	}
-+
-+	if (ctx->pdev)
-+		platform_device_unregister(ctx->pdev);
-+
-+	kfree(ctx);
-+}
-+
-+static struct phy *meson_encoder_cvbs_get_pdev_phy(struct device *dev,
-+						   const char *phy_name)
-+{
-+	int ret;
-+	struct phy *phy;
-+	struct platform_device *pdev;
-+	struct meson_encoder_cvbs_pdev_ctx *ctx;
-+
-+	ctx = kzalloc_obj(*ctx, GFP_KERNEL);
-+	if (!ctx)
-+		return ERR_PTR(-ENOMEM);
-+
-+	ret = devm_add_action_or_reset(dev, meson_encoder_cvbs_phy_release, ctx);
-+	if (ret)
-+		return ERR_PTR(ret);
-+
-+	pdev = platform_device_register_simple(phy_name, PLATFORM_DEVID_NONE, NULL, 0);
-+	if (IS_ERR(pdev))
-+		return ERR_CAST(pdev);
-+	ctx->pdev = pdev;
-+
-+	phy = platform_get_drvdata(pdev);
-+	if (!phy)
-+		return ERR_PTR(-EPROBE_DEFER);
-+
-+	/*
-+	 * platform_get_drvdata() does not bump the module reference
-+	 * count like devm_phy_get() does, so do it manually here.
-+	 */
-+	if (!try_module_get(phy->ops->owner))
-+		return ERR_PTR(-ENODEV);
-+	get_device(&phy->dev);
-+	ctx->phy = phy;
-+
-+	return phy;
-+}
-+
-+static const char *meson_encoder_cvbs_get_pdev_phy_name(enum vpu_compatible compat)
-+{
-+	switch (compat) {
-+	case VPU_COMPATIBLE_GXBB:
-+		return "meson-gxbb-cvbs-dac";
-+	case VPU_COMPATIBLE_GXL:
-+	case VPU_COMPATIBLE_GXM:
-+		return "meson-gxl-cvbs-dac";
-+	case VPU_COMPATIBLE_G12A:
-+		return "meson-g12a-cvbs-dac";
-+	default:
-+		return NULL;
-+	}
-+}
-+
-+static int meson_encoder_cvbs_get_phy(struct meson_encoder_cvbs *encoder_cvbs)
-+{
-+	const char *phy_name;
-+	struct meson_drm *priv = encoder_cvbs->priv;
-+
-+	encoder_cvbs->phy = devm_phy_optional_get(priv->dev, "cvbs-dac");
-+	if (IS_ERR(encoder_cvbs->phy))
-+		return PTR_ERR(encoder_cvbs->phy);
-+	if (encoder_cvbs->phy)
-+		return 0;
-+
-+	phy_name = meson_encoder_cvbs_get_pdev_phy_name(priv->compat);
-+	if (!phy_name) {
-+		dev_info(priv->dev, "CVBS DAC PHY not supported, CVBS disabled\n");
-+		return 0;
-+	}
-+
-+	encoder_cvbs->phy = meson_encoder_cvbs_get_pdev_phy(priv->dev, phy_name);
-+	if (IS_ERR(encoder_cvbs->phy)) {
-+		if (PTR_ERR(encoder_cvbs->phy) == -EPROBE_DEFER)
-+			return -EPROBE_DEFER;
-+
-+		dev_warn(priv->dev, "CVBS DAC PHY unavailable, CVBS disabled\n");
-+		encoder_cvbs->phy = NULL;
-+	}
-+
-+	return 0;
-+}
-+
- static const struct drm_encoder_funcs meson_encoder_cvbs_funcs = {
- 	.destroy = drm_encoder_cleanup,
- };
-@@ -259,17 +379,23 @@ int meson_encoder_cvbs_probe(struct meson_drm *priv)
- 	meson_encoder_cvbs->bridge.ops = DRM_BRIDGE_OP_MODES;
- 	meson_encoder_cvbs->bridge.interlace_allowed = true;
- 
--	drm_bridge_add(&meson_encoder_cvbs->bridge);
--
- 	meson_encoder_cvbs->priv = priv;
- 
-+	/* CVBS Connector DAC PHY */
-+	ret = meson_encoder_cvbs_get_phy(meson_encoder_cvbs);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret, "Failed to get CVBS DAC PHY\n");
-+
-+	drm_bridge_add(&meson_encoder_cvbs->bridge);
-+
- 	/* Encoder */
- 	ret = drm_encoder_init(priv->drm, &meson_encoder_cvbs->encoder,
- 			       &meson_encoder_cvbs_funcs,
- 			       DRM_MODE_ENCODER_TVDAC, NULL);
--	if (ret)
--		return dev_err_probe(priv->dev, ret,
--				     "Failed to init CVBS encoder\n");
-+	if (ret) {
-+		dev_err_probe(priv->dev, ret, "Failed to init CVBS encoder\n");
-+		goto err_remove_bridge;
-+	}
- 
- 	meson_encoder_cvbs->encoder.possible_crtcs = BIT(0);
- 
-@@ -278,18 +404,26 @@ int meson_encoder_cvbs_probe(struct meson_drm *priv)
- 				DRM_BRIDGE_ATTACH_NO_CONNECTOR);
- 	if (ret) {
- 		dev_err(priv->dev, "Failed to attach bridge: %d\n", ret);
--		return ret;
-+		goto err_encoder_cleanup;
- 	}
- 
- 	/* Initialize & attach Bridge Connector */
- 	connector = drm_bridge_connector_init(priv->drm, &meson_encoder_cvbs->encoder);
--	if (IS_ERR(connector))
--		return dev_err_probe(priv->dev, PTR_ERR(connector),
--				     "Unable to create CVBS bridge connector\n");
-+	if (IS_ERR(connector)) {
-+		ret = dev_err_probe(priv->dev, PTR_ERR(connector),
-+				    "Unable to create CVBS bridge connector\n");
-+		goto err_encoder_cleanup;
-+	}
- 
- 	priv->encoders[MESON_ENC_CVBS] = meson_encoder_cvbs;
- 
- 	return 0;
-+
-+err_encoder_cleanup:
-+	drm_encoder_cleanup(&meson_encoder_cvbs->encoder);
-+err_remove_bridge:
-+	drm_bridge_remove(&meson_encoder_cvbs->bridge);
-+	return ret;
- }
- 
- void meson_encoder_cvbs_remove(struct meson_drm *priv)
-@@ -301,3 +435,5 @@ void meson_encoder_cvbs_remove(struct meson_drm *priv)
- 		drm_bridge_remove(&meson_encoder_cvbs->bridge);
- 	}
- }
-+
-+MODULE_SOFTDEP("pre: phy-meson-cvbs-dac");
-diff --git a/drivers/gpu/drm/meson/meson_venc.c b/drivers/gpu/drm/meson/meson_venc.c
-index 4abd0c09b442e..502e04f8064f6 100644
---- a/drivers/gpu/drm/meson/meson_venc.c
-+++ b/drivers/gpu/drm/meson/meson_venc.c
-@@ -62,10 +62,6 @@
- 
- /* HHI Registers */
- #define HHI_GCLK_MPEG2		0x148 /* 0x52 offset in data sheet */
--#define HHI_VDAC_CNTL0		0x2F4 /* 0xbd offset in data sheet */
--#define HHI_VDAC_CNTL0_G12A	0x2EC /* 0xbb offset in data sheet */
--#define HHI_VDAC_CNTL1		0x2F8 /* 0xbe offset in data sheet */
--#define HHI_VDAC_CNTL1_G12A	0x2F0 /* 0xbc offset in data sheet */
- #define HHI_HDMI_PHY_CNTL0	0x3a0 /* 0xe8 offset in data sheet */
- 
- struct meson_cvbs_enci_mode meson_cvbs_enci_pal = {
-@@ -1968,15 +1964,6 @@ void meson_venc_disable_vsync(struct meson_drm *priv)
- 
- void meson_venc_init(struct meson_drm *priv)
- {
--	/* Disable CVBS VDAC */
--	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0_G12A, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1_G12A, 8);
--	} else {
--		regmap_write(priv->hhi, HHI_VDAC_CNTL0, 0);
--		regmap_write(priv->hhi, HHI_VDAC_CNTL1, 8);
--	}
--
- 	/* Power Down Dacs */
- 	writel_relaxed(0xff, priv->io_base + _REG(VENC_VDAC_SETTING));
- 
+See https://patchwork.kernel.org/project/devicetree/patch/20261226-b4-gs101=
+-pmu-bindings-v9-3-838d7d490cd5@linaro.org
 
--- 
-2.49.0
+This check can fail if there are any dependencies. The base for a patch
+series is generally the most recent rc1.
+
+If you already ran 'make dt_binding_check' and didn't see the above
+error(s), then make sure 'yamllint' is installed and dt-schema is up to
+date:
+
+pip3 install dtschema --upgrade
+
+Please check and re-submit.
+
 
