@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 134EA606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:08:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE8F0606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:13:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OUPZgVAN;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvueAoCV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ypJckBf0;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PTk70IYv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
@@ -14,44 +14,44 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=; b=OUPZgVANbOnwgB5OAJVQqeULn8
-	g0tRcnAAOx/n3hPa0tmPBWbT14RCidCrWhyWROOYiL+QsamARHyTm3OT6ljICIeQmax27c6ipWcUV
-	bZgnyPpMZ7QvjX4WJH3fccIEhPBmP/6hnEx3cRC8kca3Tn5F+efdq9OyUkGhoXgOwmpFlZF06/AWX
-	ha2m5vK2uF860pHjDl0J5dJ8abiFI3/XARIYR5YteG42oF49MOuhkdG/EOCfjspfvtI2Ug8GWms2B
-	24aVSNek2v5TA7Kqc9XSNuEmouUruK3SMrvfr5Yk9u6mRpNobvyRUAQYt6Dn5SuuPuRYSXy9eJPFI
-	y/bNQYVw==;
+	bh=0cIqO/8plDOLkbJyZpDfOQkrCFmRNX8Yjw3A8X9r/iE=; b=ypJckBf0zIO5ITITWiotxPCVtk
+	Jufq9YVTz9EBzsIR2joIDmiqKVi3um2JbTP2u1J8jgYnw94vv0Q8n6Ac4ArNjrl41rtPiGdg+CHc3
+	zeJCAmCIl0ldrQ33e8dnRqc80E0HUSX9zbRm1V4zCOSqFZeGvbwFev2NFuXvYyWW389X28LlUQN89
+	wb8lvj07GSgSU/wGX5IdrdWAVvQN+Y4LDu9NZw7ey9EFXk9gk8j3kqkAqhYvlM7YeqGw7VrOnBlkj
+	4J9HWgoB36KhcuoKR8rIWO2VdzP7/dJZknzzFdYIErFGSFFsyobLlD7OqHvj4yErBHyOmFhzliCAH
+	wWqMyH8A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDH9-00000002Y2J-0BRU;
-	Mon, 28 Dec 2026 16:08:43 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xiDLi-00000002YGZ-2okS;
+	Mon, 28 Dec 2026 16:13:26 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDH8-00000002Y2B-0JZQ
+	id 1xiDLg-00000002YGS-3Chu
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 16:08:42 +0000
+	Mon, 28 Dec 2026 16:13:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 81C0B40BCF;
-	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A2471F000D9;
-	Mon, 28 Dec 2026 16:08:41 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id CCDD2612DD;
+	Mon, 28 Dec 2026 16:13:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7CAEC1F000D9;
+	Mon, 28 Dec 2026 16:13:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798474121;
-	bh=RCRU33y8EVklyX8RSdw2tXrfwakopmVADqWrV9hXZ5I=;
+	s=k20260515; t=1798474403;
+	bh=0cIqO/8plDOLkbJyZpDfOQkrCFmRNX8Yjw3A8X9r/iE=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=dvueAoCV61o+EaX2smXrb3LfYwmbL3ZMXBMoDm9yPGPP6Su2A9EAaRb7eLsRwEVUJ
-	 TaqlIYshOK0vWeM7+0J+oaIGUJhWzpt1d19WG7Jnrh1IlI5O/hfNuzVXrhKK9n99pP
-	 T4tcqwpYWCc/K+r4bKlDSm4fqLdzsy9gm1tsiBadQh5IuFhMTIQAg5lXn3uRwVCTh+
-	 N5WA0O1xzXveSxg097xfaafi03w9g45gjUaOSdAIYoBB+JK5Dkjky31Es5pXL0kxx1
-	 yAh0+H8aQ91rvq2uS5cHNFTJUtWZZTfL9EOMTaJIQGjoOmNFMa4ey1vhgG/MW9M1ky
-	 MIwutVtKy0kQg==
+	b=PTk70IYvmD6eBRe7/YJGvTGmSCUvpR3mS8XTyBnG+c4SxIcwYzBDMK3E0ChU9Uwho
+	 WKNTKNeMC5Q+AeHXBP7l/c1Z0pUD/U3qXpu1ocTgVI4KHaaqXcpV7isr/aoWImFVln
+	 SO6IN4DYzDjlLkb2r5HoC0em2bfomErWYbRu+4ZRp29KTJlU1rFY79e61luBDDuN1E
+	 9L4dgelmZR/PzaZOGdNzs5XoH1yP4dF7LHNgMyVjh3x2JN/sJ5dskD6nAt4ysT4Xnh
+	 Jx+uwThK7EkX9cK3KB2VPMK/Ke/qNNQal0cMVbubwpaHlGO/WCPVb7JBwhsR4FsEZA
+	 3tfBpVQYl8e9g==
 Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
 	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
 	(Exim 4.98.2)
 	(envelope-from <maz@kernel.org>)
-	id 1xiDH4-0000000Fy0m-2RO9;
-	Mon, 28 Dec 2026 16:08:38 +0000
-Date: Mon, 28 Dec 2026 16:10:54 +0000
-Message-ID: <87pkulmlm9.wl-maz@kernel.org>
+	id 1xiDLd-0000000Fy5O-1nSI;
+	Mon, 28 Dec 2026 16:13:21 +0000
+Date: Mon, 28 Dec 2026 16:15:38 +0000
+Message-ID: <87o6a5mled.wl-maz@kernel.org>
 From: Marc Zyngier <maz@kernel.org>
 To: Haseeb Ashraf <haseebashraf091@gmail.com>
 Cc: Oliver Upton <oupton@kernel.org>,
@@ -78,10 +78,9 @@ Cc: Oliver Upton <oupton@kernel.org>,
 	linux-doc@vger.kernel.org,
 	kvm@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
-In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
+Subject: Re: [PATCH v2 0/5] KVM: arm64: Work around AmpereOne timer erratum AC04_CPU_14
+In-Reply-To: <cover.1798440271.git.haseeb.ashraf@siemens.com>
 References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
-	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
 User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
  FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
  (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
@@ -102,126 +101,43 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 07:04:12 +0000,
+On Mon, 28 Dec 2026 07:04:11 +0000,
 Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
 > 
 > From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
 > 
-> kvm_counter_compute_delta() converts the distance to a guest deadline
-> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
-> 64-bit multiplication can wrap for a far-away deadline, such as an
-> all-ones CVAL. This can produce a short timeout or zero for an unexpired
-> timer. The nanoseconds may also not fit in a ktime_t.
-
-Why does it matter that this does not fit ktime_t? Don't you think it
-is valuable to explain it?
-
+> AmpereOne AC04 and AC04_1 r0p0 are affected by erratum AC04_CPU_14:
+> when a timer compare value is at least 2^63 counts away from the
+> counter, the timer condition can be inverted. An enabled virtual timer
+> with CVAL set to all ones can therefore assert ISTATUS and deliver an
+> interrupt that does not clear, which can leave the guest stalled. Such
+> a CVAL is a valid deadline that any guest may program, and the
+> architecture requires that the timer does not fire before it.
 > 
-> Fall back to a wide multiplication when cyc2ns() would overflow, and
-> bound the result so that it is nonzero for an unexpired timer and can
-> be added to the current time. Preserve the existing conversion for
-> ordinary deadlines.
+> On affected CPUs with FEAT_ECV, KVM traps the timer-register accesses
+> and retains the guest's architectural CVAL in vCPU state. It derives
+> ISTATUS from the guest CVAL and counter, and programs hardware with a
+> CVAL no more than 2^63 - 1 counts ahead (or the current counter for an
+> expired timer). The hardware value is recalculated on vCPU load and
+> timer-register access. If FEAT_ECV is missing, KVM warns and leaves
+> guest timers affected.
 
-What is ordinary? Do you mean non-overflowing?
+AmpereOne always have ECV, doesn't it? So why do we need to care about
+non-ECV boxes for the purpose of this workaround?
 
-> 
-> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> ---
->  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
->  1 file changed, 34 insertions(+), 9 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index b2c5ba4..da5546f 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
-> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
->  static unsigned int host_ptimer_irq;
->  static u32 host_vtimer_irq_flags;
->  static u32 host_ptimer_irq_flags;
-> +static u64 cyc2ns_max_cycles;
+More importantly, we already have full timer emulation for the purpose
+of both QC's braindead virtual counter, and the lack of CNTPOFF on
+most machines. Why can't these workarounds be forced on A1? Why do we
+need something new?
 
-So here's a nice global variable...
-
->  
->  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
->  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
-> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
->  	return IRQ_HANDLED;
->  }
->  
-> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
-> +				    u64 cycles, const struct timecounter *tc,
-> +				    u64 max_cycles)
-
-... and here's a seemingly unrelated parameter...
-
-> +{
-> +	const struct cyclecounter *cc = tc->cc;
-> +	u64 ns;
-> +
-> +	if (cycles <= max_cycles) {
-> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
-> +					 &timer_ctx->ns_frac);
-> +	} else {
-> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
-> +
-> +		/*
-> +		 * A far away deadline, for which cyc2ns() would overflow. Do
-> +		 * the multiplication wide instead, once the cycles have been
-> +		 * limited so that the result fits in 64 bits.
-> +		 */
-> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
-> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
-> +	}
-> +
-> +	/* An unexpired timer must not look expired, nor overflow a ktime_t */
-> +	return clamp_t(u64, ns, 1, KTIME_MAX / 2);
-> +}
-> +
->  static u64 kvm_counter_compute_delta(struct arch_timer_context *timer_ctx,
->  				     u64 val)
->  {
->  	u64 now = kvm_phys_timer_read() - timer_get_offset(timer_ctx);
->  
-> -	if (now < val) {
-> -		u64 ns;
-> -
-> -		ns = cyclecounter_cyc2ns(timecounter->cc,
-> -					 val - now,
-> -					 timecounter->mask,
-> -					 &timer_ctx->ns_frac);
-> -		return ns;
-> -	}
-> +	if (now < val)
-> +		return kvm_counter_cycles_to_ns(timer_ctx, val - now,
-> +						timecounter, cyc2ns_max_cycles);
-
-... and the parameter can only take the global variable...
-
->
->  	return 0;
->  }
-> @@ -1454,6 +1475,10 @@ int __init kvm_timer_hyp_init(bool has_gic)
->  		return -ENODEV;
->  	}
->  
-> +	/* The most cycles that cyc2ns() converts without overflowing */
-> +	cyc2ns_max_cycles = div_u64(U64_MAX - timecounter->mask,
-> +				    timecounter->cc->mult);
-> +
-
-... which takes a single possible value.
-
-This is all in great taste.
+Also, why isn't this coming from the Ampere folks themselves?
 
 	M.
 
