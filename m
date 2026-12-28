@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79B0606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAA606A335
 	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=O+RfhLnr;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cx7vK/mn
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NfRcqcA+;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DnOELOS4
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=dD/1X54x3swhlGmXJ7ANWep7/7Ji/E3dUy/Ggh4TO0o=; b=O+RfhLnrfwcEI9
-	BpoEwb+ua61hSg9JGr05Wst2UdsHi31HSi7zl74fQjApgAXYHSAyU66GUwiLGOmoJlhaW97R9IOEY
-	QoR0pfyC7+bkiGGW/tvAn+yk6nVv6yqS++yOm5crOW1zEOWDipa/geJYTziFr3+goP0YA2uhDKmIT
-	jI6Sd9th4HNEJVIBR54z9rPxV2CVI/ubPBMfno86gk8GhD5100m608365aDtd0iIC3InTwb+VN/tf
-	3N0wHqJr+q3ruePdDvOSI8S2yAGIpC0OPGqGFF8AYUVi0mXHJh6HLqm7+98ATg/V+edfdO3ROf64D
-	RJMMaAxvzj6yY3/EZKDg==;
+	List-Owner; bh=KnDdZzZujWQwWfiUv7oG4cHSqr8sSrElYHSzzqr3IbE=; b=NfRcqcA+midOOA
+	zBRt5DyrvbgkKQb8m8DnhPNqQGZhkgSdNmDOkLSVpl2N5gAfEj84uEmMUJZI/uV+lrUlsR9v6qqIh
+	tEy2obFy+tNB4qpQeKZFZYu87NbNzpklH8BAofqMQmdILh3C8lUAWEaRgDrDJLpMYkhUrSW+9V34y
+	nz85xGpVMe50jfIUm2RCLjPgfdGJ76oceSvsqUkV9UsuBSUaJTEt/VIMr+W1TB4rO9/DMaptvT91U
+	iz+PUx7QfSeLfsjHVJfXSxJYWcSf51yAgN23g+xwUZ4Yj0ejlxmPFWVFGyi48LaEfFgfrlg+QhyM+
+	/VbfaUk67tvopeb1FnXg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6v-000000030UI-0Ob7;
+	id 1xiJ6v-000000030Uz-2PKF;
 	Mon, 28 Dec 2026 22:22:33 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6d-000000030Jm-39Es
+	id 1xiJ6f-000000030KH-0kyd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 22:22:15 +0000
+	Mon, 28 Dec 2026 22:22:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8050343251;
-	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 096891F000DE;
-	Mon, 28 Dec 2026 22:22:15 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9F01E60F0A;
+	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18ECF1F000DA;
+	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496535;
-	bh=dD/1X54x3swhlGmXJ7ANWep7/7Ji/E3dUy/Ggh4TO0o=;
+	s=k20260515; t=1798496536;
+	bh=KnDdZzZujWQwWfiUv7oG4cHSqr8sSrElYHSzzqr3IbE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Cx7vK/mnQP2d7+7EO60/IVXAoIrR1Yj3veUJOP+UTv7qyfENmEsMquMGSVj/03lCW
-	 atL/Z2ZdWG6WfggRJqYUI0mHLiTXgL0EzjDrewuuk7GKdnk1xKeEn0n6HR1gOmxi1+
-	 s+30Xerwx0Jxm5Uf/5c7Bn5fweX5RjiWBVTHVH+4ir1Ezl9VaJTucWgiHo6jelxkVQ
-	 8U3MKUkCu52/7fwktDVXxXhHmM7X4zeJXj/ceFvjs6H2dWR+dgijti6iuVvpKA22VC
-	 6ME01H19IRYRhv26vidyBUlPcyfsARvt4vv8kqDQKTtzBhZ5z8/4nmbyPdnEtD3yp3
-	 /68Bxmz9hYmbg==
+	b=DnOELOS4H1voQZvbwXW+03UDZOzvhcUndsKY1p3uyj/9racJEZEv24TYhHKZyE/h9
+	 QyhVOKbkPAizWvb2gihkX5/UDfsg28MZE5j2SyozCLGxdgy2AemZUckrN5elDee1+V
+	 L6NTfM+4b+hVRheZ+0oYISQnYKZ6SfNGBKhcwuXTwmv47OPN8qBuDvU3+ZjcokZy93
+	 vseLX4QHUrQ8LKTSd53NqCQrMHk9fYVdBw+OxChs2lyIfBvuyYsJlw2c/XrprF/6XH
+	 96TnWgCE+omhvDKJD/8bGewt73AqkH3446czCyTwBvlPS4ySDCH7Olwj/fFnv9tBrs
+	 5fbJtQ6J7sBGA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -57,9 +57,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 04/40] lib/crypto: tests: Add long-length incremental AEAD and skcipher tests
-Date: Mon, 28 Dec 2026 14:21:07 -0800
-Message-ID: <20261228222145.1157409-5-ebiggers@kernel.org>
+Subject: [PATCH 06/40] lib/crypto: aes-ccm: Keep CBC-MAC accumulator unencrypted
+Date: Mon, 28 Dec 2026 14:21:09 -0800
+Message-ID: <20261228222145.1157409-7-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -84,368 +84,222 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-To bound preemption latency while using kernel-mode SIMD/FPU,
-arch-optimized symmetric cipher implementations can process data in
-chunks, often 4 KiB or 32 KiB.  Of the code tested by
-{aead,skcipher}-test-template.h, currently only the x86 AES-GCM code
-actually does this, but more code is expected to do it soon.
+Change the AES-CCM library to leave the CBC-MAC accumulator unencrypted
+on block boundaries rather than encrypting it immediately.
 
-Commit 50f027997152 ("lib/crypto: tests: Test some longer lengths in
-AEAD tests") and commit 048d80634195 ("lib/crypto: tests: Test some
-longer lengths in skcipher tests") helped, but testing gaps remain such
-as AES-{GCM,CCM} incremental updates and AES-XTS continuation calls.
+This prepares for stitched implementations such as arm64's, which
+process AES-CTR and CBC-MAC in parallel.  Because decryption cannot
+encrypt the current CBC-MAC block until AES-CTR produces the plaintext,
+the parallel loop instead encrypts the previous CBC-MAC block alongside
+the current counter block.  This leaves the CBC-MAC block unencrypted on
+block boundaries.
 
-Therefore, add test_aead_incremental_long() and
-test_skcipher_incremental_long() to cover these cases.
-
-Do this instead of simply increasing the max_data_len of
-test_aead_incremental_updates() and test_skcipher_incremental() so that
-the test runtime does not greatly increase and so that specific edge
-cases are tested.
+This change also slightly simplifies the generic code.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- lib/crypto/tests/aead-test-template.h     | 146 ++++++++++++++++++++++
- lib/crypto/tests/skcipher-test-template.h | 137 +++++++++++++++-----
- 2 files changed, 251 insertions(+), 32 deletions(-)
+ include/crypto/aes-ccm.h | 11 ++++---
+ lib/crypto/aes.c         | 66 +++++++++++++++++++++-------------------
+ 2 files changed, 41 insertions(+), 36 deletions(-)
 
-diff --git a/lib/crypto/tests/aead-test-template.h b/lib/crypto/tests/aead-test-template.h
-index 3971ba0223c24..dfc0840d5a855 100644
---- a/lib/crypto/tests/aead-test-template.h
-+++ b/lib/crypto/tests/aead-test-template.h
-@@ -544,6 +544,151 @@ static void test_aead_incremental_updates(struct kunit *test)
- 	}
- }
+diff --git a/include/crypto/aes-ccm.h b/include/crypto/aes-ccm.h
+index c52982dd91d2c..cd33844a24898 100644
+--- a/include/crypto/aes-ccm.h
++++ b/include/crypto/aes-ccm.h
+@@ -38,9 +38,10 @@ struct aes_ccm_ctx {
+ 	 */
+ 	const struct aes_ccm_key *key;
+ 	/*
+-	 * The current CBC-MAC chaining value.  When not on a block boundary,
+-	 * the partial block has been XOR'ed into this.  The number of partial
+-	 * bytes is 'partial_len'.
++	 * The current CBC-MAC chaining value.  When partial_len == 0, this
++	 * holds a full block awaiting encryption.  Otherwise, the previous
++	 * block has already been encrypted and the first 'partial_len' bytes of
++	 * the current block have been XOR'ed into the result.
+ 	 */
+ 	u8 mac[AES_BLOCK_SIZE] __aligned(__alignof__(__be64));
+ 	/* The current counter, a 128-bit big endian value */
+@@ -55,8 +56,8 @@ struct aes_ccm_ctx {
+ 	u64 data_remaining;
+ 	/* Current partial block length, 0 <= partial_len < AES_BLOCK_SIZE */
+ 	u32 partial_len;
+-	/* True if associated data padding has been done */
+-	bool ad_padded;
++	/* True once en/decrypted data processing has started */
++	bool data_started;
+ };
  
-+static size_t aead_min_nonce_len(void)
-+{
-+	size_t min_len = AEAD_VALID_NONCE_LENS[0];
-+
-+	for (size_t i = 1; i < ARRAY_SIZE(AEAD_VALID_NONCE_LENS); i++)
-+		min_len = min(min_len, AEAD_VALID_NONCE_LENS[i]);
-+	return min_len;
-+}
-+
-+/*
-+ * Test incremental encryption and decryption with long updates up to 64 KiB,
-+ * focusing on common SIMD chunk boundaries of 4 KiB and 32 KiB.  Each length is
-+ * tested as a single update, after a small partial-block prefix, and before a
-+ * small suffix.  Exact-size guarded buffers are used to detect overruns.
-+ */
-+static void test_aead_incremental_long(struct kunit *test)
-+{
-+	static const size_t lens[] = {
-+		4095, 4096, 4097, 16384, 32767, 32768, 32769, 65535, 65536,
-+	};
-+	static const struct {
-+		size_t prefix_len;
-+		size_t suffix_len;
-+	} splits[] = {
-+		{ 0, 0 },
-+		{ 7, 0 },
-+		{ 0, 7 },
-+	};
-+	const size_t max_len = 7 + 65536;
-+	/*
-+	 * Use the shortest valid nonce length.  For AES-CCM, longer nonces
-+	 * restrict the maximum message length to as little as 65535 bytes.
-+	 */
-+	const size_t nonce_len = aead_min_nonce_len();
-+	size_t tag_len;
-+	struct AEAD_KEY *key = aead_alloc_random_key(test, &tag_len);
-+	struct AEAD_CTX *ctx = alloc_buf(test, sizeof(*ctx));
-+	const u8 *pt_end = alloc_guarded_rand_buf(test, max_len) + max_len;
-+	const u8 *ad_end = alloc_guarded_rand_buf(test, max_len) + max_len;
-+	const u8 *nonce = alloc_rand_buf(test, nonce_len);
-+	u8 *ct_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 *out_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 *tag = alloc_buf(test, tag_len);
-+	u8 *tag2 = alloc_buf(test, tag_len);
-+	int err;
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(lens); i++) {
-+		const size_t len = lens[i];
-+
-+		for (size_t j = 0; j < ARRAY_SIZE(splits); j++) {
-+			const size_t prefix_len = splits[j].prefix_len;
-+			const size_t suffix_len = splits[j].suffix_len;
-+			const size_t total_len = prefix_len + len + suffix_len;
-+			const u8 *pt, *ad;
-+			u8 *ct, *out;
-+
-+			KUNIT_ASSERT_LE(test, total_len, max_len);
-+			pt = pt_end - total_len;
-+			ad = ad_end - total_len;
-+			ct = ct_end - total_len;
-+			out = out_end - total_len;
-+
-+			/* One-shot encryption and decryption. */
-+			memset(ct, 0, total_len);
-+			memset(tag, 0, tag_len);
-+			err = AEAD_ENCRYPT(ct, pt, total_len, tag, ad,
-+					   total_len, nonce, nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			memset(out, 0, total_len);
-+			err = AEAD_DECRYPT(out, ct, total_len, tag, ad,
-+					   total_len, nonce, nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, pt, out, total_len,
-+				"Decryption didn't invert encryption; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+
-+			/* Incremental encryption. */
-+			memset(out, 0, total_len);
-+			memset(tag2, 0, tag_len);
-+			err = AEAD_INIT(ctx, total_len, total_len, nonce,
-+					nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			if (prefix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad, prefix_len);
-+			AEAD_AUTH_UPDATE(ctx, ad + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad + prefix_len + len,
-+						 suffix_len);
-+			if (prefix_len)
-+				AEAD_ENCRYPT_UPDATE(ctx, out, pt, prefix_len);
-+			AEAD_ENCRYPT_UPDATE(ctx, out + prefix_len,
-+					    pt + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_ENCRYPT_UPDATE(ctx, out + prefix_len + len,
-+						    pt + prefix_len + len,
-+						    suffix_len);
-+			AEAD_ENCRYPT_FINAL(ctx, tag2);
-+			KUNIT_ASSERT_TRUE_MSG(
-+				test, mem_is_zero(ctx, sizeof(*ctx)),
-+				"encrypt_final didn't zeroize context");
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, ct, out, total_len,
-+				"One-shot and incremental encryption gave different ciphertexts; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, tag, tag2, tag_len,
-+				"One-shot and incremental encryption gave different auth tags; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+
-+			/* Incremental decryption. */
-+			memset(out, 0, total_len);
-+			err = AEAD_INIT(ctx, total_len, total_len, nonce,
-+					nonce_len, key);
-+			KUNIT_ASSERT_EQ(test, 0, err);
-+			if (prefix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad, prefix_len);
-+			AEAD_AUTH_UPDATE(ctx, ad + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_AUTH_UPDATE(ctx, ad + prefix_len + len,
-+						 suffix_len);
-+			if (prefix_len)
-+				AEAD_DECRYPT_UPDATE(ctx, out, ct, prefix_len);
-+			AEAD_DECRYPT_UPDATE(ctx, out + prefix_len,
-+					    ct + prefix_len, len);
-+			if (suffix_len)
-+				AEAD_DECRYPT_UPDATE(ctx, out + prefix_len + len,
-+						    ct + prefix_len + len,
-+						    suffix_len);
-+			err = AEAD_DECRYPT_FINAL(ctx, tag);
-+			KUNIT_ASSERT_EQ_MSG(
-+				test, 0, err,
-+				"Incremental decryption failed; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+			KUNIT_ASSERT_TRUE_MSG(
-+				test, mem_is_zero(ctx, sizeof(*ctx)),
-+				"decrypt_final didn't zeroize context");
-+			KUNIT_ASSERT_MEMEQ_MSG(
-+				test, pt, out, total_len,
-+				"One-shot and incremental decryption gave different plaintexts; len=%zu prefix_len=%zu suffix_len=%zu",
-+				len, prefix_len, suffix_len);
-+		}
-+	}
-+}
-+
- /*
-  * Test using guarded buffers for the plaintext, ciphertext, and associated
-  * data.  This detects out-of-bounds accesses, even in assembly code.
-@@ -1018,6 +1163,7 @@ static void benchmark_aead(struct kunit *test)
- 	KUNIT_CASE(test_aead_all_nonce_lens),		\
- 	KUNIT_CASE(test_aead_all_tag_lens),		\
- 	KUNIT_CASE(test_aead_incremental_updates),	\
-+	KUNIT_CASE(test_aead_incremental_long),		\
- 	KUNIT_CASE(test_aead_data_buffer_overruns),	\
- 	KUNIT_CASE(test_aead_alignment_consistency),	\
- 	KUNIT_CASE(test_aead_inplace),			\
-diff --git a/lib/crypto/tests/skcipher-test-template.h b/lib/crypto/tests/skcipher-test-template.h
-index 6053bc407c001..e1ff8fdaef985 100644
---- a/lib/crypto/tests/skcipher-test-template.h
-+++ b/lib/crypto/tests/skcipher-test-template.h
-@@ -570,6 +570,106 @@ static void test_skcipher_incremental(struct kunit *test)
- 	}
- }
+ /**
+diff --git a/lib/crypto/aes.c b/lib/crypto/aes.c
+index dc045a31c70de..82410ed593f0e 100644
+--- a/lib/crypto/aes.c
++++ b/lib/crypto/aes.c
+@@ -1895,7 +1895,7 @@ int aes_ccm_init(struct aes_ccm_ctx *ctx, u64 data_len, u64 ad_len,
+ 	ctx->key = key;
+ 	ctx->ad_remaining = ad_len;
+ 	ctx->data_remaining = data_len;
+-	ctx->ad_padded = false;
++	ctx->data_started = false;
  
-+static void skcipher_check_split(struct kunit *test,
-+				 const struct SKCIPHER_KEY *key, const u8 *pt,
-+				 const u8 *ct, u8 *out, size_t data_len,
-+				 size_t split, const u8 *orig_iv,
-+				 const u8 *next_iv_enc, const u8 *next_iv_dec)
-+{
-+	const bool check_iv = skcipher_is_next_iv_defined(data_len);
-+	u8 iv[SKCIPHER_IV_BUF_SIZE];
-+
-+	memset(out, 0, data_len);
-+	skcipher_copy_iv(iv, orig_iv);
-+	SKCIPHER_ENCRYPT(out, pt, split, iv, key, false);
-+	SKCIPHER_ENCRYPT(&out[split], &pt[split], data_len - split, iv, key,
-+			 true);
-+	KUNIT_ASSERT_MEMEQ_MSG(test, ct, out, data_len,
-+			       "Wrong ciphertext with data_len=%zu split=%zu",
-+			       data_len, split);
-+	if (check_iv)
-+		KUNIT_ASSERT_MEMEQ_MSG(
-+			test, next_iv_enc, iv, SKCIPHER_IV_LEN,
-+			"Wrong next IV after encryption with data_len=%zu split=%zu",
-+			data_len, split);
-+
-+	memset(out, 0, data_len);
-+	skcipher_copy_iv(iv, orig_iv);
-+	SKCIPHER_DECRYPT(out, ct, split, iv, key, false);
-+	SKCIPHER_DECRYPT(&out[split], &ct[split], data_len - split, iv, key,
-+			 true);
-+	KUNIT_ASSERT_MEMEQ_MSG(test, pt, out, data_len,
-+			       "Wrong plaintext with data_len=%zu split=%zu",
-+			       data_len, split);
-+	if (check_iv)
-+		KUNIT_ASSERT_MEMEQ_MSG(
-+			test, next_iv_dec, iv, SKCIPHER_IV_LEN,
-+			"Wrong next IV after decryption with data_len=%zu split=%zu",
-+			data_len, split);
-+}
-+
-+/*
-+ * Test incremental encryption and decryption with long updates up to 64 KiB,
-+ * focusing on common SIMD chunk boundaries of 4 KiB and 32 KiB.  Each length is
-+ * tested after a minimal non-final prefix and, when aligned, before a minimal
-+ * suffix.  Exact-size guarded buffers are used to detect overruns.
-+ */
-+static void test_skcipher_incremental_long(struct kunit *test)
-+{
-+	static const size_t lens[] = {
-+		4080,  4095,  4096,  4097,  4112,  16384, 32752,
-+		32767, 32768, 32769, 32784, 65520, 65535, 65536,
-+	};
-+	const size_t prefix_len =
-+		max(SKCIPHER_MIN_DATA_LEN, SKCIPHER_NONFINAL_DATA_LEN_ALIGN);
-+	const size_t max_len = prefix_len + 65536;
-+	const struct skcipher_test_keys *keys = skcipher_alloc_test_keys(test);
-+	const u8 *pt_end = alloc_guarded_rand_buf(test, max_len) + max_len;
-+	u8 *ct_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 *out_end = alloc_guarded_buf(test, max_len) + max_len;
-+	u8 orig_iv[SKCIPHER_IV_BUF_SIZE];
-+	u8 next_iv_enc[SKCIPHER_IV_BUF_SIZE];
-+	u8 next_iv_dec[SKCIPHER_IV_BUF_SIZE];
-+
-+	for (size_t i = 0; i < ARRAY_SIZE(lens); i++) {
-+		const size_t len = lens[i];
-+		const size_t data_len = prefix_len + len;
-+		const struct SKCIPHER_KEY *key = skcipher_pick_key(keys, i);
-+		const u8 *pt;
-+		u8 *ct, *out;
-+
-+		if (!skcipher_is_data_len_valid(len))
-+			continue;
-+
-+		KUNIT_ASSERT_LE(test, data_len, max_len);
-+		pt = pt_end - data_len;
-+		ct = ct_end - data_len;
-+		out = out_end - data_len;
-+
-+		rand_bytes(orig_iv, sizeof(orig_iv));
-+
-+		/* Compute the expected results using one-shot en/decryption. */
-+		memset(ct, 0, data_len);
-+		skcipher_copy_iv(next_iv_enc, orig_iv);
-+		SKCIPHER_ENCRYPT(ct, pt, data_len, next_iv_enc, key, false);
-+		memset(out, 0, data_len);
-+		skcipher_copy_iv(next_iv_dec, orig_iv);
-+		SKCIPHER_DECRYPT(out, ct, data_len, next_iv_dec, key, false);
-+		KUNIT_ASSERT_MEMEQ_MSG(
-+			test, pt, out, data_len,
-+			"Decryption didn't invert encryption; data_len=%zu",
-+			data_len);
-+
-+		skcipher_check_split(test, key, pt, ct, out, data_len,
-+				     prefix_len, orig_iv, next_iv_enc,
-+				     next_iv_dec);
-+		if (len % SKCIPHER_NONFINAL_DATA_LEN_ALIGN == 0)
-+			skcipher_check_split(test, key, pt, ct, out, data_len,
-+					     len, orig_iv, next_iv_enc,
-+					     next_iv_dec);
-+	}
-+}
-+
- static void skcipher_check_all_splits(struct kunit *test,
- 				      const struct SKCIPHER_KEY *key,
- 				      const u8 *pt, u8 *ct, u8 *out,
-@@ -578,13 +678,10 @@ static void skcipher_check_all_splits(struct kunit *test,
- 	u8 orig_iv[SKCIPHER_IV_BUF_SIZE];
- 	u8 next_iv_enc[SKCIPHER_IV_BUF_SIZE];
- 	u8 next_iv_dec[SKCIPHER_IV_BUF_SIZE];
--	u8 iv[SKCIPHER_IV_BUF_SIZE];
+ 	/*
+ 	 * Initialize the zero-th counter block to:
+@@ -1916,19 +1916,18 @@ int aes_ccm_init(struct aes_ccm_ctx *ctx, u64 data_len, u64 ad_len,
  
- 	rand_bytes(orig_iv, sizeof(orig_iv));
- 
- 	for (size_t data_len = 0; data_len <= max_data_len; data_len++) {
--		bool check_iv = skcipher_is_next_iv_defined(data_len);
+ 	/*
+ 	 * Generate S_0 by encrypting the counter (this is used to encrypt the
+-	 * auth tag later), and encrypt the zero-th CBC-MAC block.
++	 * auth tag later).  Then increment the counter from 0 to 1.
+ 	 */
+ 	aes_encrypt(&key->aes, ctx->s0, ctx->ctr);
+-	aes_encrypt(&key->aes, ctx->mac, ctx->mac);
 -
- 		if (!skcipher_is_data_len_valid(data_len))
- 			continue;
+-	/* Increment the counter from 0 to 1. */
+ 	ctx->ctr[15] = 1;
  
-@@ -597,35 +694,10 @@ static void skcipher_check_all_splits(struct kunit *test,
- 
- 		for (size_t split = SKCIPHER_MIN_DATA_LEN;
- 		     split + SKCIPHER_MIN_DATA_LEN <= data_len;
--		     split += SKCIPHER_NONFINAL_DATA_LEN_ALIGN) {
--			skcipher_copy_iv(iv, orig_iv);
--			SKCIPHER_ENCRYPT(out, pt, split, iv, key, false);
--			SKCIPHER_ENCRYPT(&out[split], &pt[split],
--					 data_len - split, iv, key, true);
--			KUNIT_ASSERT_MEMEQ_MSG(
--				test, ct, out, data_len,
--				"Wrong ciphertext with data_len=%zu split=%zu",
--				data_len, split);
--			if (check_iv)
--				KUNIT_ASSERT_MEMEQ_MSG(
--					test, next_iv_enc, iv, SKCIPHER_IV_LEN,
--					"Wrong next IV after encryption with data_len=%zu split=%zu",
--					data_len, split);
--
--			skcipher_copy_iv(iv, orig_iv);
--			SKCIPHER_DECRYPT(out, ct, split, iv, key, false);
--			SKCIPHER_DECRYPT(&out[split], &ct[split],
--					 data_len - split, iv, key, true);
--			KUNIT_ASSERT_MEMEQ_MSG(
--				test, pt, out, data_len,
--				"Wrong plaintext with data_len=%zu split=%zu",
--				data_len, split);
--			if (check_iv)
--				KUNIT_ASSERT_MEMEQ_MSG(
--					test, next_iv_dec, iv, SKCIPHER_IV_LEN,
--					"Wrong next IV after decryption with data_len=%zu split=%zu",
--					data_len, split);
--		}
-+		     split += SKCIPHER_NONFINAL_DATA_LEN_ALIGN)
-+			skcipher_check_split(test, key, pt, ct, out, data_len,
-+					     split, orig_iv, next_iv_enc,
-+					     next_iv_dec);
+ 	if (ad_len) {
+ 		/*
+-		 * Update CBC-MAC with the associated data length, represented
+-		 * using either 2, 6, or 10 bytes depending on the length.
++		 * Encrypt the zero-th CBC-MAC block.  Then update CBC-MAC with
++		 * the associated data length, represented using either 2, 6, or
++		 * 10 bytes depending on the length.
+ 		 */
++		aes_encrypt(&key->aes, ctx->mac, ctx->mac);
+ 		if (likely(ad_len < 0xff00)) {
+ 			*(__be16 *)&ctx->mac[0] ^= cpu_to_be16(ad_len);
+ 			ctx->partial_len = 2;
+@@ -1948,6 +1947,7 @@ int aes_ccm_init(struct aes_ccm_ctx *ctx, u64 data_len, u64 ad_len,
+ 			ctx->partial_len = 10;
+ 		}
+ 	} else {
++		/* Leave the zero-th CBC-MAC block unencrypted in ctx->mac. */
+ 		ctx->partial_len = 0;
  	}
- }
+ 	return 0;
+@@ -1957,10 +1957,12 @@ EXPORT_SYMBOL_GPL(aes_ccm_init);
+ void aes_ccm_auth_update(struct aes_ccm_ctx *ctx, const u8 *ad, size_t len)
+ {
+ 	size_t partial_len = ctx->partial_len;
+-	bool enc_before = false;
+ 	size_t nblocks;
  
-@@ -1223,6 +1295,7 @@ static void benchmark_skcipher(struct kunit *test)
- #ifdef SKCIPHER_INCREMENTAL
- #define SKCIPHER_INCREMENTAL_KUNIT_CASES			\
- 	KUNIT_CASE(test_skcipher_incremental),			\
-+	KUNIT_CASE(test_skcipher_incremental_long),		\
- 	KUNIT_CASE(test_skcipher_incremental_all_splits),
- #else
- #define SKCIPHER_INCREMENTAL_KUNIT_CASES
+-	WARN_ON_ONCE(ctx->ad_padded);
++	WARN_ON_ONCE(ctx->data_started);
++
++	if (unlikely(len == 0))
++		return;
+ 
+ 	/*
+ 	 * We could warn on len > ad_remaining here, but underflow will be
+@@ -1976,21 +1978,20 @@ void aes_ccm_auth_update(struct aes_ccm_ctx *ctx, const u8 *ad, size_t len)
+ 		ad += n;
+ 		len -= n;
+ 		partial_len += n;
+-		if (partial_len < AES_BLOCK_SIZE) {
+-			ctx->partial_len = partial_len;
++		if (len == 0) {
++			ctx->partial_len = partial_len % AES_BLOCK_SIZE;
+ 			return;
+ 		}
+-		enc_before = true;
+ 	}
+ 
+ 	nblocks = len / AES_BLOCK_SIZE;
+ 	len %= AES_BLOCK_SIZE;
+ 	if (nblocks == 0) {
+-		if (enc_before)
+-			aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
++		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
+ 	} else {
+ 		aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, ad, nblocks,
+-				  enc_before, /* enc_after= */ true);
++				  /* enc_before= */ true,
++				  /* enc_after= */ len != 0);
+ 		ad += nblocks * AES_BLOCK_SIZE;
+ 	}
+ 	crypto_xor(ctx->mac, ad, len);
+@@ -2017,10 +2018,14 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 	 */
+ 	ctx->data_remaining -= len;
+ 
+-	if (!ctx->ad_padded) {
+-		ctx->ad_padded = true;
+-		if (partial_len)
+-			aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
++	if (!ctx->data_started) {
++		/*
++		 * On the first data update, finish the associated data phase by
++		 * treating ctx->mac as a full block awaiting encryption.  If
++		 * the last associated data block was partial, this implicitly
++		 * zero-pads it.  Ignore any leftover partial_len.
++		 */
++		ctx->data_started = true;
+ 	} else if (partial_len) {
+ 		/*
+ 		 * The previous call ended on a non-block-aligned data_len, so
+@@ -2040,7 +2045,6 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 			ctx->partial_len = partial_len;
+ 			return;
+ 		}
+-		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
+ 	}
+ 
+ 	if (len >= AES_BLOCK_SIZE) {
+@@ -2048,13 +2052,13 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 		nblocks = len / AES_BLOCK_SIZE;
+ 		if (enc)
+ 			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
+-					  nblocks, /* enc_before= */ false,
+-					  /* enc_after= */ true);
++					  nblocks, /* enc_before= */ true,
++					  /* enc_after= */ false);
+ 		aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
+ 		if (!enc)
+ 			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
+-					  nblocks, /* enc_before= */ false,
+-					  /* enc_after= */ true);
++					  nblocks, /* enc_before= */ true,
++					  /* enc_after= */ false);
+ 		dst += n;
+ 		src += n;
+ 		len -= n;
+@@ -2062,10 +2066,12 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 
+ 	if (len) {
+ 		/*
+-		 * Ending on a non-block aligned data_len.  Generate the next
+-		 * keystream block, use the needed portion of it, and leave it
+-		 * cached in ctx->keystream in case this isn't the final call.
++		 * Ending on a non-block-aligned data_len.  Encrypt the pending
++		 * block in ctx->mac.  Then generate the next keystream block,
++		 * use the needed portion of it, and leave it cached in
++		 * ctx->keystream in case this isn't the final call.
+ 		 */
++		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
+ 		aes_encrypt(&ctx->key->aes, ctx->keystream, ctx->ctr);
+ 		inc_be128_ctr(ctx->ctr);
+ 		if (enc)
+@@ -2095,8 +2101,7 @@ void aes_ccm_encrypt_final(struct aes_ccm_ctx *ctx, u8 *authtag)
+ {
+ 	WARN_ON_ONCE(ctx->ad_remaining != 0);
+ 	WARN_ON_ONCE(ctx->data_remaining != 0);
+-	if (ctx->partial_len)
+-		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
++	aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
+ 	crypto_xor_cpy(authtag, ctx->mac, ctx->s0, ctx->key->authtag_len);
+ 	aes_ccm_zeroize_ctx(ctx);
+ }
+@@ -2112,8 +2117,7 @@ int aes_ccm_decrypt_final(struct aes_ccm_ctx *ctx, const u8 *authtag)
+ 		goto out;
+ 	}
+ 
+-	if (ctx->partial_len)
+-		aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
++	aes_encrypt(&ctx->key->aes, ctx->mac, ctx->mac);
+ 	crypto_xor(ctx->mac, ctx->s0, ctx->key->authtag_len);
+ 	err = crypto_memneq(ctx->mac, authtag, ctx->key->authtag_len) ?
+ 		      -EBADMSG :
 -- 
 2.98.0
 
