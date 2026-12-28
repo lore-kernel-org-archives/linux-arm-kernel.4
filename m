@@ -2,96 +2,103 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBABB606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:46:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35B0606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:46:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gCszwpCO;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JFPk8OCB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HbR+g1W8;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=P1rZdgXB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
-	References:In-Reply-To:Subject:Cc:To:From:Message-ID:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=b9lHCqc1oxJgPyPFJuYwAecAodKkaEXn5KzM5p5w6T0=; b=gCszwpCOulDIPYpKz4pHynCJWO
-	zpMTdD/fxL5V10ozGqdInt4aTG43aXAATIsw0PQ5r+lOVabBkANxtibiW93QawEN1zCoRJwHZLspW
-	725PHSgbNevi2OhSaKgT2Y9y2O6WQB8mXBbMne9sCOiTRar1Qry0R45qKmVM4Y92nNFVD+9EB02m/
-	5QdzJWx3x+0MSVs1pXwqr68R+VlN2lGnsJh8bBZ4qHh9mC7Q7rgSb0MpawEXtzW0vHiPVB0yE7NWU
-	hdHfiXZCvtX2Co0tiPeWGiTipqtC6VboLDXuc1G+3gfm4vdE2Sx1XelrYal3xDUXhXc3JP4e/7Rxp
-	xpdn/icg==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=OKFRc6ztCSTp6M7OFCT2zIKA8qvTbYUh96bVpwU8qdI=; b=HbR+g1W8wBUp2+
+	pr20dNKJcJ6A0OLLrfUbQeUV0nVdyTN2xNv/VTaAxKPZ0Eab3tlntgt8Y3yxfrCzZU1sTIQr3jT/L
+	DXI0bnhhWOH8E2YsMIpM7SL0Nzpd/X04JJaAGMXrXCEu7POYSDUVhmRo1Ymxn6ewlOTdCNU2XTKTQ
+	4hn1V8Vi3x9uCyeiwN9nGsgm0XtzLuIQTr6jC5zX7LyVBBBotw0DkdGeJmzYf24sPJOj0WHKhdARs
+	TFSiAVMrJ2AnniL+t2JHXwb/VtfkpsEAMmsqpmsbX4ZVkV/q4mRPdCkUAybfTWDqY75rNAQyTCPqb
+	i9p8GEGByZZt1Mnxftyw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDrO-00000002afP-0E7C;
-	Mon, 28 Dec 2026 16:46:10 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xiDrr-00000002ajP-2Dj3;
+	Mon, 28 Dec 2026 16:46:39 +0000
+Received: from mail-ed1-x530.google.com ([2a00:1450:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDrM-00000002afH-03gl
+	id 1xiDrk-00000002ahA-1qvf
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 16:46:08 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6E0E442F52;
-	Mon, 28 Dec 2026 16:46:07 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4CC1E1F000DA;
-	Mon, 28 Dec 2026 16:46:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798476367;
-	bh=b9lHCqc1oxJgPyPFJuYwAecAodKkaEXn5KzM5p5w6T0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=JFPk8OCB1QXrK4YQYwIyiLWxo3oZdIE87Yz+ezK64p+NZKvmyZHIicA0Mhwy9sG0D
-	 fxeZdFXvhqO/dUetXCsybnIpBQxyu6Vc9wKSb1ql/wy7PDsKutBxs/5QqON+ycW5/x
-	 AA5cCGSoVYFEg5xlAdgqRP7hGDXRm0BSlr78630QjEEU/KWjVkrqJd9mggOne6WvAT
-	 kHVkoKyjXIMgI+RQSy/6XETu17Xzrxqscl7wQ5jJNBqoMlAOkF7XFDDU47QrvMeDkV
-	 t5+VtJqK0k+kmQ5Bi+ScYjLKlTDy8hK2kZMCh32CL++Xx6XFfyPvh8EVKxPdI8fNXG
-	 0WpVdDFT9iiwA==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=lobster-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xiDrI-0000000FyZh-45Wa;
-	Mon, 28 Dec 2026 16:46:05 +0000
-Date: Mon, 28 Dec 2026 16:48:21 +0000
-Message-ID: <87mrppmjvu.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Haseeb Ashraf <haseebashraf091@gmail.com>
-Cc: Oliver Upton <oupton@kernel.org>,
-	kvmarm@lists.linux.dev,
-	Haseeb Ashraf <haseeb.ashraf@siemens.com>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Quentin Perret <qperret@google.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	D Scott Phillips <scott@os.amperecomputing.com>,
-	Zaid Alali <zaidal@os.amperecomputing.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Sean Christopherson <seanjc@google.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-doc@vger.kernel.org,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH v2 1/5] KVM: arm64: timer: Make the cycles to ns conversion overflow safe
-In-Reply-To: <f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
-References: <cover.1798440271.git.haseeb.ashraf@siemens.com>
-	<f60ab2d6a468d10204b439ff84b0dd77f9079914.1798440271.git.haseeb.ashraf@siemens.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	Mon, 28 Dec 2026 16:46:34 +0000
+Received: by mail-ed1-x530.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so3344956a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 08:46:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798476390; x=1799081190; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OKFRc6ztCSTp6M7OFCT2zIKA8qvTbYUh96bVpwU8qdI=;
+        b=P1rZdgXBUqFnZ46jQB/Ybu+kjK6JP9XaYD5oQCFA8I4QFX4mOR6RRu1iWWrj2LUaMF
+         e3YtJ1bPaRcX/2+jjrlvUcjjTerzpjXlP7RWfSKl8EOif9o/mcw0LfIoFiWLSPcKjd30
+         +XOVl+rZWd0JVXZQiEjF0OyY49gqayHJcD52kbkBwZNnUEZuDUBivl0m5dUvV/8AzJ2D
+         69Ni0mTMX9vPDMC+dtMkpTCzQf18t8GP0N1u5Zwd291RrU06UpypYc97n1DyQCsjJZQG
+         9Do/k12SX6DbX2pIUP7ZGFL0DyXUjRewyy7vdBWVH1q+US3NM43/QykrC/Rm8auEcOpQ
+         OzVw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798476390; x=1799081190;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OKFRc6ztCSTp6M7OFCT2zIKA8qvTbYUh96bVpwU8qdI=;
+        b=26onbcquiHMI7Wo6/ajHBBDtF1wwNo0Bg5ADZ/gkhSj/rm9PnbWRK0rU1FRjeSZveK
+         dIRloWyDLeJdfUxamgmlERRctI9ydsjxmbey7EAbTRA3DUq2TxsTIqy4dLcb2P9oeYce
+         bTtmsrQ4MlYKiQFluTq3bzB9RK1dgOWraXugmCA4FBRrnQK9SOgBrRLgN11XFyRBAdXs
+         d0dnhHg80LOVHLerhYsTkUNsWmQdE8cHM3DwBKrFzm9wyDaC4leD8+iUQvwuudUbWyxL
+         JGXOA5w+kAQ02tv2Xr8Wv6V/3wiaYaTlUJILdSGCchqzQo8fKKvB51Cpcgnibo5/xU77
+         XGpA==
+X-Forwarded-Encrypted: i=1; AL+hErGOzrNXZDQUu6z0zM++NaCGcNHws+UlAQ12JpjdqstpO2DdNkm0jRdKWDvHwO5ScHpLYdMrkhbzZjMQoAaidbzA@lists.infradead.org
+X-Gm-Message-State: AB4q+uGO7DKx/Fgn+W+5+SsojKJ/kmoKPpEWE/QOm/5HHAM0uTo2PMeb
+	+n37jY4yrAb+k9pzrKy4z3rkPFMvLx5wbNP3fXqpNEVBQhGLr5hTAGdOhTqBW9hi3Qc=
+X-Gm-Gg: AZFdTZf0Aye8FAu2eyQ0FIvLg0eleXStR4oeb3Fn9VoOfg0FPm15mRTNd2FsXuhadEi
+	s8VPxRZiNYpPgxgtBhjXC/YT2E+xqSqEtqC1umowwneTniGEdjzCcdk6DJ4wwwe5o/6w7XU3z8Q
+	nG43xAm25sZDMGzgvYIXNuGwBpvTqDzA06xGSS9wyhJjKzo1txFBi3xbD+TXfklhGCux/2VyU1P
+	+IVe19S/r/9vkU3hI63UYhYqUGeDSBjedY4fRnDWsqQBMaMLpEWAgB9HuG7QEr5d7Wz/m/5wRhq
+	IgSeF2rs0PvxikaCke0tQIaCttpSvrSlR+vqVaX2IXqQSwF9pr6qWNfpPu6wxaCNpPPBkYs18Sj
+	K/HyXd8F5bRDQ/1rDbQgG5w9XMhDGUy6fi2FFYn8RKwarbC8HBbtzYZ+v9NCqBDRGnE0RGbQZPd
+	y45/iwh4h+j76gAgbNv06fBj31wwkioGgqf4Y1XsVKcC8ZwyGggCrGpUQz2gbQB1Ub4kUM/5yjW
+	pHeFjQ9FD609ciTFuB7XOtrBQY9jVW3M/zFlWRhTFuiPAorAHO6brAnSDgNyxuFXTRxGAOXdEdm
+	7mYjvrD5bf4mzjJKhF7ZayR9OE8Iet19CXDl4YjsjbjxLMP5Cx6N22VMLflw6kJEpAbIGqOY2ap
+	ktLXpAVX1sE64xtbIqTLzr051Jo1SDR8oIQHiKFc=
+X-Received: by 2002:a05:6402:3643:b0:6d2:5323:921e with SMTP id 4fb4d7f45d1cf-6d300084ebamr9616318a12.39.1798476390524;
+        Mon, 28 Dec 2026 08:46:30 -0800 (PST)
+Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d5c4af2867sm4246729a12.33.2026.12.28.08.46.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:46:30 -0800 (PST)
+From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Date: Mon, 28 Dec 2026 16:46:26 +0000
+Subject: [PATCH v10 1/3] dt-bindings: soc: google: add google,gs101-dtzpc
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: haseebashraf091@gmail.com, oupton@kernel.org, kvmarm@lists.linux.dev, haseeb.ashraf@siemens.com, joey.gouly@arm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, fuad.tabba@linux.dev, qperret@google.com, mark.rutland@arm.com, scott@os.amperecomputing.com, zaidal@os.amperecomputing.com, seiden@linux.ibm.com, corbet@lwn.net, pbonzini@redhat.com, shuah@kernel.org, skhan@linuxfoundation.org, rdunlap@infradead.org, seanjc@google.com, linux-arm-kernel@lists.infradead.org, linux-doc@vger.kernel.org, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261228-b4-gs101-pmu-bindings-v10-1-7147996543f4@linaro.org>
+References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Peter Griffin <peter.griffin@linaro.org>, 
+ Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Alexey Klimov <alexey.klimov@linaro.org>, Ulf Hansson <ulfh@kernel.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ devicetree@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+X-Mailer: b4 0.15.2
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_084632_499113_7EC32285 
+X-CRM114-Status: GOOD (  12.35  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -102,90 +109,89 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 07:04:12 +0000,
-Haseeb Ashraf <haseebashraf091@gmail.com> wrote:
-> 
-> From: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> 
-> kvm_counter_compute_delta() converts the distance to a guest deadline
-> from counter cycles to nanoseconds with cyclecounter_cyc2ns(), whose
-> 64-bit multiplication can wrap for a far-away deadline, such as an
-> all-ones CVAL. This can produce a short timeout or zero for an unexpired
-> timer. The nanoseconds may also not fit in a ktime_t.
-> 
-> Fall back to a wide multiplication when cyc2ns() would overflow, and
-> bound the result so that it is nonzero for an unexpired timer and can
-> be added to the current time. Preserve the existing conversion for
-> ordinary deadlines.
+The Exynos Distributed TrustZone Protection Control (D_TZPC) provides
+an interface to the protection bits that are included in the TrustZone
+design in a secure system. It configures each area of the memory as
+secure or non-secure.
 
-This stuff kept nagging me, because in the end it is not just poor
-taste. It feels like a particular sort of wrong, see below.
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
+Signed-off-by: André Draszik <andre.draszik@linaro.org>
+---
+ .../bindings/soc/google/google,gs101-dtzpc.yaml    | 42 ++++++++++++++++++++++
+ MAINTAINERS                                        |  1 +
+ 2 files changed, 43 insertions(+)
 
-> 
-> Fixes: 53e724067a4e ("ARM: KVM: arch_timers: Add guest timer core support")
-> Signed-off-by: Haseeb Ashraf <haseeb.ashraf@siemens.com>
-> ---
->  arch/arm64/kvm/arch_timer.c | 43 +++++++++++++++++++++++++++++--------
->  1 file changed, 34 insertions(+), 9 deletions(-)
-> 
-> diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
-> index b2c5ba4..da5546f 100644
-> --- a/arch/arm64/kvm/arch_timer.c
-> +++ b/arch/arm64/kvm/arch_timer.c
-> @@ -28,6 +28,7 @@ static unsigned int host_vtimer_irq;
->  static unsigned int host_ptimer_irq;
->  static u32 host_vtimer_irq_flags;
->  static u32 host_ptimer_irq_flags;
-> +static u64 cyc2ns_max_cycles;
->  
->  static DEFINE_STATIC_KEY_FALSE(has_gic_active_state);
->  DEFINE_STATIC_KEY_FALSE(broken_cntvoff_key);
-> @@ -239,20 +240,40 @@ static irqreturn_t kvm_arch_timer_handler(int irq, void *dev_id)
->  	return IRQ_HANDLED;
->  }
->  
-> +static u64 kvm_counter_cycles_to_ns(struct arch_timer_context *timer_ctx,
-> +				    u64 cycles, const struct timecounter *tc,
-> +				    u64 max_cycles)
-> +{
-> +	const struct cyclecounter *cc = tc->cc;
-> +	u64 ns;
-> +
-> +	if (cycles <= max_cycles) {
-> +		ns = cyclecounter_cyc2ns(cc, cycles, tc->mask,
-> +					 &timer_ctx->ns_frac);
-> +	} else {
-> +		u64 ns_per_cycle = (cc->mult + BIT_ULL(cc->shift) - 1) >> cc->shift;
-
-Why does this need to be recomputed on each use? Is it expected to
-change? What happens if the counter frequency is more than 1GHz, so
-that the number of ns per cycle is less than one?
-
-> +
-> +		/*
-> +		 * A far away deadline, for which cyc2ns() would overflow. Do
-> +		 * the multiplication wide instead, once the cycles have been
-> +		 * limited so that the result fits in 64 bits.
-> +		 */
-> +		cycles = min(cycles, div64_u64(U64_MAX, ns_per_cycle));
-> +		ns = mul_u64_u32_shr(cycles, cc->mult, cc->shift);
-
-Why do you think it is OK to get rid of the fractional ns that we
-carefully preserve in the non-overflowing case? What of the value left
-in the previous round?
-
-This feels pretty broken to me.
-
-	M.
+diff --git a/Documentation/devicetree/bindings/soc/google/google,gs101-dtzpc.yaml b/Documentation/devicetree/bindings/soc/google/google,gs101-dtzpc.yaml
+new file mode 100644
+index 000000000000..263d04af4e06
+--- /dev/null
++++ b/Documentation/devicetree/bindings/soc/google/google,gs101-dtzpc.yaml
+@@ -0,0 +1,42 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/soc/google/google,gs101-dtzpc.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Samsung Exynos Distributed TrustZone Protection Control
++
++description:
++  Distributed TrustZone Protection Control (D_TZPC) provides an interface to the
++  protection bits that are included in the TrustZone design in a secure system.
++  It configures each area of the memory as secure or non-secure.
++
++maintainers:
++  - André Draszik <andre.draszik@linaro.org>
++
++properties:
++  compatible:
++    const: google,gs101-dtzpc
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++required:
++  - compatible
++  - reg
++  - clocks
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/clock/google,gs101.h>
++
++    dtzpc@11010000 {
++        compatible = "google,gs101-dtzpc";
++        reg = <0x11010000 0x10000>;
++        clocks = <&cmu_hsi0 CLK_GOUT_HSI0_D_TZPC_HSI0_PCLK>;
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 89e33ec33fda..5e5417a48d0b 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -11614,6 +11614,7 @@ C:	irc://irc.oftc.net/pixel6-kernel-dev
+ F:	Documentation/devicetree/bindings/clock/google,gs101-clock.yaml
+ F:	Documentation/devicetree/bindings/mailbox/google,lga-mailbox-array.yaml
+ F:	Documentation/devicetree/bindings/phy/google,lga-usb-phy.yaml
++F:	Documentation/devicetree/bindings/soc/google/google,gs101-dtzpc.yaml
+ F:	Documentation/devicetree/bindings/soc/google/google,gs101-pmu-intr-gen.yaml
+ F:	Documentation/devicetree/bindings/usb/google,lga-dwc3.yaml
+ F:	arch/arm64/boot/dts/exynos/google/
 
 -- 
-Jazz isn't dead. It just smells funny.
+2.98.0.rc2.307.g244b56dba8-goog
+
 
