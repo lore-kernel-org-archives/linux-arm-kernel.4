@@ -2,60 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD7B0606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 13:43:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D2D6606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 13:54:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zYbzNcbA;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=jzEoIFIm
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U4oaZPVJ;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=EO27054L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
-	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Subject:Cc
-	:To:From:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Date:Cc:To:From
+	:Subject:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JKyNQ07R6j9iTLhdrLi/lTKvzbgaZ/79GEQyRcXd+aw=; b=zYbzNcbALgIsO7LaSfgK4/lIuh
-	ZrGomfX7B7GSOtaRkCzZMaWgHmnh5MDHtvRAaQGbi+DmwccZ2sTmblKo2Evo2S95FnNUUvadj0pGU
-	AnsNsrqAJtgdmKwdKNiSO1UmO7EzbN7Ck8sbJt3acab6cqQM15TSx+kZuQXnBUQgjqP6HKf9T1awL
-	WKgpIoJGp5NGF3XwBglIPFow6mcHESB+wKm/Fv4irTcuek5Vz53KogRqqlB30VutXTupUSS3sVMdn
-	+sjHJdG0CaSfTRIjDpy3h3ZnvC/bRBYRdir5aIXwjE6eC/zeJckk9wZ9iw+W28nnKIxJbjN0y6c4v
-	iYC1dWdg==;
+	bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=; b=U4oaZPVJbYkGN4UA60VJoVE6ZS
+	9/kLWDf90InFCAfhNx30YBdtm8CuMbFafBqCZLUbicSMEYAogrg8VHZ5a+VDb3e+9ln/W2MVqjzpS
+	j1/lLWOyjgg7lhGEt1Al4UBaMTbxLpbG/QnIMbYttaM1eGzs0V6sczk4uKIiUyoOQTVbrEyAieQZZ
+	Hokj/4s5jSHlpXskOolRmkFKU3PXJKL4OnJBxH5PR2uHnhzjNB4vkVMLTYpo175BnF3Xsvjf9u8vz
+	7uvr/EuVKwto2utTq3KIly8VPUnhDSWWtaKY8b27Du6z8rrh/bxv9sLnAybOU/AUb7cEQy8XpR4kM
+	rh4P0fLg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiB07-00000002Om2-46xY;
-	Mon, 28 Dec 2026 13:42:59 +0000
-Received: from perceval.ideasonboard.com ([213.167.242.64])
+	id 1xiBB5-00000002PUK-3wzf;
+	Mon, 28 Dec 2026 13:54:19 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiB04-00000002OlT-1eWL
+	id 1xiBB3-00000002PTd-2WHH
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 13:42:58 +0000
-Received: from killaraus.ideasonboard.com (81-175-209-152.bb.dnainternet.fi [81.175.209.152])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id C8A322E0;
-	Mon, 28 Dec 2026 14:39:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1798465193;
-	bh=PGsCre9PwFUzidZkvgpBcR12kiE9FHnUFfygAsTheNA=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=jzEoIFImzi3GFD4ZDOjdOw1qLx2trF8eORzpLc7TLySDcEyEqzafQTQQLKNlSWZTx
-	 UXpRdsFfeLKOz1bukkQMJnrCvuUf/korVHK6zoMmFGzR8oit64l76QvFOuBKnKUnzy
-	 GeMu1yyi0LheOvgWcMRHRHuGhrfGHvjNreIhJZMM=
-Message-ID: <57a697bbd9b5b0e7459771184e9c8489@killaraus.ideasonboard.com>
-From: laurent.pinchart@ideasonboard.com
-To: Bingxian Yan <yanbingxian86@gmail.com>
-Cc: Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
- Michal Simek <michal.simek@amd.com>, dri-devel@lists.freedesktop.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/xlnx: zynqmp_disp: use clipped plane coordinates
-Date: Mon, 28 Dec 2026 15:42:40 +0200
-In-Reply-To: <CAKoTxXPtHG3ch7qytx-D_fdKm=aZesh+-BL8qC7=YzGoUx-6VA@mail.gmail.com>
-References: <CAKoTxXPtHG3ch7qytx-D_fdKm=aZesh+-BL8qC7=YzGoUx-6VA@mail.gmail.com>
-Content-Type: text/plain; charset="utf-8"
+	Mon, 28 Dec 2026 13:54:18 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4f15bc78ad7so1206223f8f.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 05:54:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1798466055; x=1799070855; darn=lists.infradead.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
+        b=EO27054Lcdwww30stJBipUiwqSPOhmxS97o2eoDmH0m3B7J4w+d7wRRB2884jPamPD
+         qGSZyei5oce04z2uqd1/wsj1u+Rwg4OucGAAovH7L0WEN/WPlaNbs+AG/GRaWMY2tyGp
+         1l1GjUA/KiSmZzeAao0p4aMqOMz04scAWQ8LRZw4i2Sd8ODro00mUcJI5gLy20iCV6/o
+         nch8EccUm7BKEt7Jm1yCtnMkS5KL1s4JvD/kvJYrMNi6nNeYNEpZFGX89phdsNauT3Kb
+         OXS5JwAuTIMfS1nbbpA5G6ll4cbmsKvMedPfi+awFpXqBVvl68tgYhznRTxjhAwvB/D5
+         Jq5g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798466055; x=1799070855;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zpHFbDx7jMWuwyfaVRYCAeovAdmDdO5qrU1rjFJCfcQ=;
+        b=TR14fygQvK+3uTQnCk0bp96OBFbLTZPSC1e/Xy/mYbdc3eDQPj3/X5u2sg1GwiJc8V
+         RgWmc2Mv94zIXVeTByNKaby2EfJQEslPl3zHFDdfYAMVy/nhAJSnSYZr1Mdc/j8HsX2a
+         ktSaTv2yx/RiOl34Sk8X6/rAnfNbmOLPv6DMDETIbdnenhFCoaib5qaW8WJcc4p2bd1r
+         b/S+JHwi11E+5+Gv/dr3LVepEiDNKVYMioGXomAPlVAADedehqmVnndbcB90JisOpvuo
+         6kaWzt0lU+8p9O1GIp9qDdhG5nUytzfwPKGoruRkFt2qMn1CDvc/w+drwan1P/tos4v7
+         r9Vw==
+X-Forwarded-Encrypted: i=1; AL+hErESOUKqvPO0V13pCQ/doFLz99nilwugKhMeB2R5gT4LjnLgkC7U56GHyny/DrV//MJroHb6gObJQthPgmWxIGo0@lists.infradead.org
+X-Gm-Message-State: AB4q+uGgCtpZcUeABVqeYq5twraSdZk9/F7c8JBinSp/84yjK8b5vcfV
+	GSI3INzPPHBzlEDwsCYY2oh+oXJcG3lqEMBZ9IG16yHnD9tL2GV6/4HyNBD3BIPuh3M=
+X-Gm-Gg: AZFdTZcCqpfgdHXFxYvIS8gfanDaeoYtag5PYixeSQWWaDy47NKqCqGfH64s3jmIqwu
+	t4rqYfyCPxhIGqkEkBhruqccPNjpVM0qDkFT9E968PWsxMeVb5lOGv24tFHzOMJntRWRSehN4Vf
+	1w36E6/hLFK3WMYQNG+H372JIQAO6R7YIfICque7b7WKGbswut1P8h/ZB7umQ3rjh9cTdvLAnSK
+	dSOKyTy25FLD2SnFi3/a4DL1zE8HmZZQ8rEMANvTDjyimaZJBrZMcILbKGtuKHDHZ77nBSmp7aZ
+	9RQmLqYYutGEIbmJDGeoecbV43mmcqGsxzpa0EoCT919AU7GlJ3xc3RwzScJqa162DD4tSuOBxm
+	SrEgdn4Ph2kbCS1bK/Lsr4q/08KVtNXyujhPx/+Z6x7l9eJferK0ElcUBfOwdPkrkysY3pLrQfP
+	DVAhC28+MASw17faLejmLMymAsNTnq4TmQzYv3T9enkVCQbQcrLunbv3V5+pQHxW+KIXSTWTj2P
+	X99L3Fov1oHxvGmXVuknECPbYhuNZnQytbgiuKdk0KNu4bhxo14luyVutM3e1AGsb0KDTCJJHxL
+	jn8HioMcG/pmlURcDtYtC1kA3B2scfgoxCoxlaK058/sFI0+YWH+E+s=
+X-Received: by 2002:a05:6000:2f86:b0:4eb:b9bb:6c48 with SMTP id ffacd0b85a97d-4effe8b8679mr30751330f8f.33.1798466055328;
+        Mon, 28 Dec 2026 05:54:15 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f16cdb738dsm5295185f8f.22.2026.12.28.05.54.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 05:54:14 -0800 (PST)
+Message-ID: <c01a73f9d3cc4600983ac14620982d3f0b541b7c.camel@linaro.org>
+Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
+ pr_err()
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+ Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>,  Liam Girdwood
+ <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Marek Szyprowski	
+ <m.szyprowski@samsung.com>, Peter Griffin <peter.griffin@linaro.org>, Tudor
+ Ambarus <tudor.ambarus@linaro.org>, Alexey Klimov
+ <alexey.klimov@linaro.org>, 	linux-arm-kernel@lists.infradead.org,
+ linux-samsung-soc@vger.kernel.org, 	devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, 	linux-pm@vger.kernel.org
+Date: Mon, 28 Dec 2026 13:55:05 +0000
+In-Reply-To: <20261228-radical-important-badger-830dc6@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+	 <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+	 <20261228-radical-important-badger-830dc6@quoll>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.1-4 
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_054256_889415_A4233F4E 
-X-CRM114-Status: GOOD (  18.23  )
+X-CRM114-CacheID: sfid-20261228_055417_688889_68997368 
+X-CRM114-Status: GOOD (  10.11  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -67,85 +112,37 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+Hi Krzysztof,
 
-This is an automated reply.
+Thanks for your review!
 
-You have sent a patch or bug report that appears to have been generated
-by an LLM. The commit message, code and/or problem description show
-little to no real understanding of the issue and changes being proposed,
-and lacks adequate testing on real hardware.
-
-Such patches or reports require a large amount of work to handle. They
-rely on maintainers to propose - and often even implement - a proper
-design. The probability that the author will learn from the experience
-to improve their future contributions is close to zero.
-
-As a result, to make good use of maintainer time and keep the kernel
-development process sustainable, your contribution has been rejected.
-
-If you believe the change you proposed is important, take time to study
-the problem, learn, and develop a solution without AI assistance.
-Answering this e-mail or generating a new version of a patch by feeding
-this reply to an LLM will only result in your e-mails being ignored.
-
-Please note that if your patch attempted to address an important
-problem, maintainers or other contributors can submit and merge a
-similar or entirely different fix without crediting you.
-
-Your contributions to the Linux kernel will be welcome if you genuinely
-desire to invest your time and learn. If you however persist wasting
-maintainer and reviewer time, your e-mail address will be added to my
-block list.
-
-Thank you,
-
-Laurent's mail bot
-
-On Mon, 28 Dec 2026 05:13:37 -0800, Bingxian Yan <yanbingxian86@gmail.com> wr=
-ote:
-> zynqmp_disp_layer_update() computes the DMA dimensions from the raw CRTC
-> width and height and starts from the unclipped framebuffer address.
-> Plane clipping from drm_atomic_helper_check_plane_state() is stored in
-> state->dst and state->src, so a plane larger than the CRTC still fetches
-> the full requested rectangle.
+On Mon, 2026-12-28 at 11:35 +0100, Krzysztof Kozlowski wrote:
+> > @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *=
+domain, bool power_on)
+> > =C2=A0=09pwr =3D power_on ? pd->local_pwr_cfg : 0;
+> > =C2=A0=09err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
+> > =C2=A0=09if (err) {
+> > -=09=09pr_err("Regmap write for power domain %s %sable failed: %d\n",
+> > -=09=09=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 domain->name, power_on ? "e=
+n" : "dis", err);
+> > +=09=09dev_err(pd->dev,
+> > +=09=09=09"Regmap write for power domain %s %sable failed: %d\n",
+> > +=09=09=09domain->name, power_on ? "en" : "dis", err);
 >=20
-> Use the clipped destination dimensions and
-> drm_fb_dma_get_gem_clipped_addr() for the DMA descriptors.
->=20
-> Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
-> ---
->  drivers/gpu/drm/xlnx/zynqmp_disp.c | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
->=20
-> diff --git a/drivers/gpu/drm/xlnx/zynqmp_disp.c
-> b/drivers/gpu/drm/xlnx/zynqmp_disp.c
-> index 0753236b9546..70621e62fce5 100644
-> --- a/drivers/gpu/drm/xlnx/zynqmp_disp.c
-> +++ b/drivers/gpu/drm/xlnx/zynqmp_disp.c
-> @@ -1165,10 +1165,10 @@ int zynqmp_disp_layer_update(struct
-> zynqmp_disp_layer *layer,
->  		unsigned int width;
->  		unsigned int height;
->=20
-> -		width =3D drm_format_info_plane_width(info, state->crtc_w, i);
-> -		height =3D drm_format_info_plane_height(info, state->crtc_h, i);
-> +		width =3D drm_format_info_plane_width(info, drm_rect_width(&state->dst),=
- i);
-> +		height =3D drm_format_info_plane_height(info, drm_rect_height(&state->ds=
-t), i);
->=20
-> -		dma_addr =3D drm_fb_dma_get_gem_addr(state->fb, state, i);
-> +		dma_addr =3D drm_fb_dma_get_gem_clipped_addr(state->fb, state, i);
->=20
->  		dma->xt.numf =3D height;
->  		dma->sgl.size =3D drm_format_info_min_pitch(info, i, width);
+> Your patch #2 seems to change it, so that should be squashed there. I
+> wonder why I did not suggest it earlier, maybe the patchset had
+> different layout?
+
+Patch 2 essentially just moved the existing pr_err message. I'll move
+this patch here to earlier to avoid touching this line twice.
+
+Cheers,
+A.
 
