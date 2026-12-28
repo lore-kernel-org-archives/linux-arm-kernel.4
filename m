@@ -2,111 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B7C8606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 07:40:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 032ED606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 07:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=08x80RmI;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=El5EMsnX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uhgt6zyo;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IQ17fSnk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:References:Cc:To:From:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+c/vg/Thhm997hZDcrE5AXMTqYDTCt6KwoGZXehe54Y=; b=08x80RmInuKcC1
-	KVf03lIxOLACZTJho1OJYOaPLLBt81N2xBDyT0yXlh/9isIe8QVlfkTMZpB+xgca/3mCGsR7X3hFH
-	ewV21bY7IZWhLGSPg8mUYXZAC25d36h8vPtz7p8ekijRJtj+1eyrXDbe2jnuROZGaU4te539J1CEE
-	W3YHYwwn933HiM4EkYA2g/+nnO1LEE0eOiApM0+Xyd4CM7GHWEpfZXDWu6GvJM28jUsEQUbZfO0dY
-	EzNzVOT3Di2HDQqH9tL7lLwGzK/V244mCr5iJnDuWq5k/Cc+UDKz2gYGGKQYRs/rSkSXGDSAw3rnN
-	XA8PsD6C4ze7hsODOOhQ==;
+	List-Owner; bh=pBPCSvO70ljTPJAl0iQG5xxJ8HVrMcKJLsQic9TGuTI=; b=uhgt6zyoE8+sml
+	D9N32dPpO51Oh5lLy7wNtmmhjA93t+oPJZubpkM3L/SNCfvhFFInrcecu1opZQgrPSzB+GrhMW/wz
+	i00utIEJHTk+rbjKplyiIe3AL28dIBcRoHLjAxyZEbJqGUr8BqneX/R/TlovZXZkV2gMigFFP1yRw
+	tNXy5nvvrbx6u2rTeDDhj/Mzdx2Paip+kosJf856A3VjmpY4lbezK4Ov0HMS7BGcEtjFh0nAL9S3X
+	NCHe0b/pO8XlFgSXxpdS7ssX9y+Q+FVlYxsnv5slvQuJ0JeBynLsTBBYQiUhQEce5wOhh+S2avZzM
+	DGKzX1bHTsIAswFMdVfw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi5Lc-00000001mPu-0hcL;
-	Mon, 28 Dec 2026 07:40:48 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xi5QQ-00000001msB-0Dzu;
+	Mon, 28 Dec 2026 07:45:46 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi5La-00000001mPl-0kYM
+	id 1xi5QP-00000001ms2-3WLW
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 07:40:46 +0000
+	Mon, 28 Dec 2026 07:45:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 6DEB760AA2;
-	Mon, 28 Dec 2026 07:40:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A7911F000DA;
-	Mon, 28 Dec 2026 07:40:38 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4C35F404D1;
+	Mon, 28 Dec 2026 07:45:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D7AC1F000DA;
+	Mon, 28 Dec 2026 07:45:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798443645;
-	bh=+c/vg/Thhm997hZDcrE5AXMTqYDTCt6KwoGZXehe54Y=;
-	h=Date:Subject:From:To:Cc:References:In-Reply-To;
-	b=El5EMsnX+MGpc9lQZogh/+Jzbp1d9Vj9Wvm8Lv1pG77ONDOzFaq1yO/QQzYtFt+sy
-	 yexUuExf6LMUuGU9PnZM49lz9kWqYrxFL4Mj+gH+gHJ2Tr5vLjJYMPa09zwAEIQXAR
-	 M0hFkMuaS04/jIYQqd3x2dQToF3woXampsClzqRkIswsUeWYbPK/8H1O5tsIu4FIM6
-	 j35V7tG0hm0X7Y6kJT3R+EMJCsNm1E1Cj1QNZI5VoKfKSW1hGDpVekVcbN1NexVuX4
-	 JL6zYfq1WdL9ecJoDlLs0l0XkfLXfh07Zm2i342uKzvL4QUnobOLefwhDaVYuDfmrC
-	 HfUop6PRAe0fg==
-Message-ID: <31d99bd2-4d22-4de4-b799-d218025a77c2@kernel.org>
-Date: Mon, 28 Dec 2026 08:40:35 +0100
+	s=k20260515; t=1798443945;
+	bh=pBPCSvO70ljTPJAl0iQG5xxJ8HVrMcKJLsQic9TGuTI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=IQ17fSnkairlTXleZVIbrAfI6BkcNp3lkqWlxcD/O8EVWAPFcE3nbpgPKvXhBituU
+	 u0pSXqEfbqEZi1ZMENtChHZy4xnkruNbKTjulEDGHj7KsTGVo7VThNvuWC22Nsgiqy
+	 5WA56TJqyDb35Jdf6NHoNGvGoZlxccpZV8ohUFjJep2y9lwuxRX3irnWviXW7YC/F3
+	 f6o8nQmuvVYahLMOqaAP+WJTnJSKyai2euFQQUUxDiXZSBhmSed+cA+N/6U0YJS+tB
+	 1h8i0+LwBwwCyjSSeG20o7AvucyXFWjHggztFthG5OadmZkEUZnfK1NUQGFjSeCR4T
+	 82IdEoq2T6EIQ==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/2] dt-bindings: mfd: samsung,exynos5433-lpass:
- Describe Exynos7420
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jiang Tianyou <jiangtianyou189@gmail.com>
-Cc: peter.griffin@linaro.org, s.nawrocki@samsung.com, conor+dt@kernel.org,
- robh@kernel.org, lee@kernel.org, krzk+dt@kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- alim.akhtar@samsung.com, linux-samsung-soc@vger.kernel.org,
- linux-kernel@vger.kernel.org, mfd@lists.linux.dev
-References: <20261226-mfd-exynos-lpass-exynos7420-v2-0-88eb74fe39b1@gmail.com>
- <20261226-mfd-exynos-lpass-exynos7420-v2-1-88eb74fe39b1@gmail.com>
- <20261228-deft-neon-cuscus-84ef8c@quoll>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261228-deft-neon-cuscus-84ef8c@quoll>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] dt-bindings: regulator: add Intersil ISL6271A
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Xingjian Du <xingjian.du97@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+ <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+Date: Mon, 28 Dec 2026 08:45:39 +0100
+Message-Id: <179844393957.57310.2559403621799116898.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -117,54 +71,146 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 28/12/2026 08:36, Krzysztof Kozlowski wrote:
-> On Sat, Dec 26, 2026 at 11:49:52AM +0000, Jiang Tianyou wrote:
->> Add samsung,exynos7420-lpass alongside samsung,exynos5433-lpass.
->> Exynos7420 (hardware VERSION register 0x00370100 observed on silicon;
->> Samsung's universal7420 driver maps the compatible to LPASS_VER_370210
->> without reading a version register) retains both the LPASS TOP
->> (0x11400000) and LPASS-s (0x11500000) register ranges, matching
->> exynos7420.dtsi and sound/soc/samsung/lpass.c.
->>
->> Keep the existing Exynos5433 sfr0_ctrl clock and example untouched.
-> 
-> I do not see how you kept sfr0_ctrl untouched. Or what is this even
-> about. Your new device does not have sfr0_ctrl, so are you speaking
-> about existing device? But how could you even touch existing binding?
-> 
-> Sorry, this does not go to the right direction and LLM gives you all the
-> time wrong hints.
-> 
->> Unlike Exynos5433's CLK_PCLK_SFR0_CTRL, Exynos7420 CMU_AUD does not
->> register a pclk_sfr0 gate (drivers/clk/samsung/clk-exynos7420.c:80,
->> 3320-3332 declares the enum entry without a gate). For Exynos7420,
-> 
-> Drivers are irrelevant. You describe here hardware.
-> 
->> describe the sramc clock and the reset-only dmac clock (briefly
->> enabled around the DMA software reset pulse so ADMA can clock-gate
->> independently afterward) and provide a full example with power-domains
->> and child nodes. The example uses literal clock IDs corresponding to
->> ACLK_ADMA (5), ACLK_SRAMC (8), PCLK_I2S (3), SCLK_I2S (1),
->> PCLK_UART (6) and SCLK_UART (7) from the Exynos7 clock series so it
->> validates standalone.
-> 
-> I understand nothing from entire commit msg.
+On 2026-12-27 23:38 -0500, Xingjian Du wrote:
+> Add a YAML Device Tree binding schema for the Intersil ISL6271A I2C
 
-And to be clear: whatever you claim here that Exynos7420 does not have
-SFR0 is not true. It has. Its address space is almost the same as
-Exynos5433, so SFR exists and it has the same or almost the same
-register layout as Exynos5433. Exynos7420 comes additionally with two
-watchdogs, sysreg and VIC.
+Yuo hit combo... all possible name redundancies. Just "Add a binding for
+for the Intersil...".
+
+> voltage regulator used with Intel/Marvell PXA27x SoCs.
+> 
+> The chip provides one programmable core buck converter (core-buck,
+> 0.85 V to 1.60 V in 50 mV steps) and two fixed LDO outputs (ldo1 at
+> 1.1 V and ldo2 at 1.3 V). Also add a MAINTAINERS entry covering the
+> binding and driver.
+
+Drop last sentence, pretty pointless to explain what you did here.
+Especially if it is not correct - you should not add here maintainer
+entry for driver because driver does not even exist.
+
+
+> 
+> Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
+> ---
+>  .../bindings/regulator/isil,isl6271a.yaml          | 74 ++++++++++++++++++++++
+>  MAINTAINERS                                        |  7 ++
+>  2 files changed, 81 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml b/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+> new file mode 100644
+> index 000000000..9f344a7f1
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+> @@ -0,0 +1,74 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/regulator/isil,isl6271a.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Intersil ISL6271A Voltage Regulator
+> +
+> +maintainers:
+> +  - Xingjian Du <xingjian.du97@gmail.com>
+> +
+> +description: |
+
+Do not need '|' unless you need to preserve formatting.
+
+> +  The Intersil ISL6271A is a single-phase buck regulator with two fixed LDOs
+> +  intended for Intel XScale PXA27x core voltage scaling over I2C.
+> +
+> +properties:
+> +  compatible:
+> +    const: isil,isl6271a
+> +
+> +  reg:
+> +    maxItems: 1
+> +
+> +  regulators:
+> +    type: object
+> +    additionalProperties: false
+> +
+> +    properties:
+> +      core-buck:
+> +        type: object
+> +        $ref: regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Core buck converter (0.85 V to 1.60 V in 50 mV steps).
+> +
+> +      ldo1:
+> +        type: object
+> +        $ref: regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Fixed 1.1 V LDO regulator.
+> +
+> +      ldo2:
+> +        type: object
+> +        $ref: regulator.yaml#
+> +        unevaluatedProperties: false
+> +        description: Fixed 1.3 V LDO regulator.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - regulators
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    i2c {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        pmic@c {
+> +            compatible = "isil,isl6271a";
+> +            reg = <0x0c>;
+> +
+> +            regulators {
+> +                core-buck {
+> +                    regulator-name = "vcc_core";
+> +                    regulator-min-microvolt = <850000>;
+> +                    regulator-max-microvolt = <1600000>;
+> +                    regulator-always-on;
+> +                    regulator-boot-on;
+> +                };
+> +            };
+> +        };
+> +    };
+> +...
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index f5e41ccac..5c80195c8 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -14101,6 +14101,13 @@ L:	linux-iio@vger.kernel.org
+>  F:	Documentation/devicetree/bindings/counter/interrupt-counter.yaml
+>  F:	drivers/counter/interrupt-cnt.c
+>  
+> +INTERSIL ISL6271A VOLTAGE REGULATOR
+> +M:	Xingjian Du <xingjian.du97@gmail.com>
+> +L:	linux-kernel@vger.kernel.org
+
+No need to mention LKML. That's completely redundant.
+
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+> +F:	drivers/regulator/isl6271a-regulator.c
+
+Path does not exist.
+
 
 Best regards,
 Krzysztof
+
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
 
