@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39457606A69A
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 14:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4E88606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 14:42:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rxwnRiIX;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2CTWexo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wiD3EMpX;
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=mhFwTVXC
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,58 +14,50 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HBs9DBbk7rh6yZw4+90GZj8XAwKTi51mwQXYDZr1djY=; b=rxwnRiIXfMfdniRc1GfbX3Nch7
-	2KUphvEStN2FZs0eGjFLEHHhMv8in8AA0Dr1VIJruI70V2vcn0/Gp/BUOvvBlXSndN99Ur2oOuH1i
-	I2VJ5KCoZsJ7c3MgwPwXAC/1zobe5G5Qj8wjaXIyKp6ocEZSosmS5XTtppz2vymk4e5faqU13Bk/E
-	jN7pR014bi15L0j/mnb8Dj3YNv2OvURjt3nTAU2Ja//+yQPd1yCtpv8IA3/SE7M2jpaQURPZkZ2cZ
-	F+nDUyQfaQQZOpk3xXVMLuUZMHhPkP6pMW/zVz/wgKkMbTrSToBhFC0i5BNEJhshmQ+/et8s7PAxx
-	9BUQN8dQ==;
+	bh=d3qqS+MWSkgZhGHNhRVANli5NFynxiQ5A3yegwRFvfQ=; b=wiD3EMpXF+7ApojeGOaejB9UDB
+	Bcmd5t4UZRfbbU1qwiDKrwUJ5DeqCYh5uwPp9gnce/53eq20VeeqyFsYt397VFqcX+fMIq7TuXwO8
+	eHK1D9flHM/XUZ4dT4C1OEosj8NikM/lVAGcf+k5OxmLIJIUCs59ggOaRQozsLHqf/eKNMLDy8h3Y
+	IkRbGFSTsBK8M4sW2MrRpgRMYt8XPRA9nm1dnv+DJWT4H56MTDTR6xWkCcCZo4yp+PcXjh7bdO14G
+	+nrXgv0QncfZ+7aTMkgDDOjeOgyi3jrTC31zGptbL3XheSmfios9L3iPbJ/MRtKn+P66PzpC8bfSG
+	Txovjc9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBfO-00000002RiM-0Mlg;
-	Mon, 28 Dec 2026 14:25:38 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiBfM-00000002Rgy-1lmn;
-	Mon, 28 Dec 2026 14:25:36 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9236C612F6;
-	Mon, 28 Dec 2026 14:25:35 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7271F000DA;
-	Mon, 28 Dec 2026 14:25:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798467935;
-	bh=HBs9DBbk7rh6yZw4+90GZj8XAwKTi51mwQXYDZr1djY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h2CTWexo+M/pfOeDlGYQ6ZNvEHBJ4n1/TFEyqooud1gJz+KWczbmuzw45JQEPd1Gt
-	 7qfjsQFFy3XTRqSxPdnYATRMlmJyEnX81ZML+IbFpoLs83L11CgNhzjcCdEHNUEB29
-	 TphVXarvqrQkTng9cwsbb7LkYGEFw8VvmrC7h9OetoPklo1Ldq+LU8j2botHK2iINo
-	 kBBEaJMzvZAsUhPpBCrv/6wpe9D18IEMVxneEEGR9QBMJ0tWDV5Yyfo5M7zWNUy2IZ
-	 WOoyWF5wgyzY+Qkcmde6oX50CL+jGBUxoOQCtjInxuQP2bNRLyocqm9Bc5N+DmXacT
-	 +qM450U8htevg==
-Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
-	id 466044279579; Mon, 28 Dec 2026 14:25:09 +0000 (GMT)
-Date: Mon, 28 Dec 2026 14:25:09 +0000
-From: Mark Brown <broonie@kernel.org>
-To: phucduc.bui@gmail.com
-Cc: Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
-	Sugar Zhang <sugar.zhang@rock-chips.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	cassiogabrielcontato@gmail.com, linux-sound@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v3 0/3] ASoC: rockchip: rockchip_i2s: Improve runtime PM
- clock management
-Message-ID: <acfe5914-e330-4ec5-92cf-f594edc72a1b@sirena.org.uk>
-References: <20261228111426.153806-1-phucduc.bui@gmail.com>
+	id 1xiBvc-00000002TBA-3aT8;
+	Mon, 28 Dec 2026 14:42:24 +0000
+Received: from foss.arm.com ([217.140.110.172])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xiBvZ-00000002TAG-2hAj
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 28 Dec 2026 14:42:23 +0000
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id EA9F0497;
+	Mon, 28 Dec 2026 06:42:10 -0800 (PST)
+Received: from localhost (cesw-lenovo-m90-1s-i9-03.blr.arm.com [10.164.19.7])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D06293F673;
+	Mon, 28 Dec 2026 06:42:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1798468928; bh=MKn7p2z9pauLYD9sANNJ+oHHcyYkDgMt+BhK9KykIr4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=mhFwTVXCSm3yElXzlThQtOFETQOf+jvmWYfrylCe8uF9gF2EPwLJvQ7rKHJs6BLnF
+	 XbqtluH2aIiSwpscM5LcWyLEFl2bx3bWz2FUYZKtAD+4F1jhoE2jh08Hcc5VTyMaaE
+	 liPHNqjNXtCFPqn6QfHQGMsrvXeq3ZZeBIWA/ug8=
+Date: Mon, 28 Dec 2026 20:12:05 +0530
+From: Omkar Anand Kulkarni <omkar.kulkarni@arm.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, james.morse@arm.com
+Subject: Re: [PATCH] mailbox: pcc: Use threaded IRQ for shared platform IRQs
+Message-ID: <kovsdwsvqbgonhnemrfihmwijccbegee2lgpybnyzg2u56ltpi@oxiesofeptyd>
+References: <20261123161231.3912629-1-omkar.kulkarni@arm.com>
+ <20261123-imported-dainty-chicken-6409ac@sudeepholla>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="D6IBAADAV6JdBN8Y"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261228111426.153806-1-phucduc.bui@gmail.com>
-X-Cookie: Phasers locked on target, Captain.
+In-Reply-To: <20261123-imported-dainty-chicken-6409ac@sudeepholla>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_064221_849722_BFF53684 
+X-CRM114-Status: GOOD (  23.27  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -83,33 +75,82 @@ X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On Mon, Nov 23, 2026 at 04:45:59PM +0000, Sudeep Holla wrote:
+> Hi Omkar,
+> 
+> Next time, please use get_maintainer.pl that would list proper lists and
+> maintainers.
+> 
+> On Mon, Nov 23, 2026 at 09:42:31PM +0530, Omkar Anand Kulkarni wrote:
+> > PCC platform interrupts can be shared with other ACPI interrupt
+> > consumers. One observed case is a PCC platform interrupt sharing the
+> > same hardware IRQ line with ACPI GED.
+> > 
+> 
+> Hmm, interesting.
+> 
+> > ACPI GED requests shared interrupts with request_threaded_irq() and
+> > IRQF_ONESHOT. If PCC requests the same shared IRQ without IRQF_ONESHOT,
+> > genirq rejects the second registration because the shared IRQ users do
+> > not agree on oneshot semantics.
+> > 
+> 
+> Fair enough.
+> 
+> > Commit 673327028cd6 ("mailbox: pcc: Remove spurious IRQF_ONESHOT usage")
+> > removed IRQF_ONESHOT from the PCC request because PCC was using
+> > devm_request_irq(), and IRQF_ONESHOT is only valid with a threaded
+> > handler.
+> > 
+> 
+> Indeed, but ..
+> 
+> > Fix the shared platform IRQ case by requesting it with
+> > devm_request_threaded_irq() and IRQF_SHARED | IRQF_ONESHOT. Keep
+> > non-shared platform IRQs on devm_request_irq().
+> > 
+> 
+> The issue is multiple PCC sub-space can share the interrupt line.
+> By moving it into threaded irq, access to the IRQ related registers
+> may need to be protected which is otherwise not required and is totally
+> unnecessary. I need to think through it to see if it can be done just
+> within the handler instead of register level locking.
+> 
+> Or am I overthinking here ? Let me read the code, PCC part of ACPI spec
+> and think.
+>
 
---D6IBAADAV6JdBN8Y
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thanks, this is a valid concern.
 
-On Mon, Dec 28, 2026 at 06:14:23PM +0700, phucduc.bui@gmail.com wrote:
+I have addressed this in v2 by keeping the threaded IRQ path limited to
+PCC interrupts that firmware marks shareable. Non-shareable PCC
+interrupts continue to use devm_request_irq().
 
-> Link v2:=20
-> https://lore.kernel.org/all/20261223125105.4862-1-phucduc.bui@gmail.com/
-> Changes since v2:=20
->  - Add Heiko Stuebner's Reviewed-by tag.
->  - Add a blank line between the two clk_prepare_enable() calls.
+For the shared case, v2 adds a primary hard-IRQ filter which only wakes
+the threaded handler when the interrupt belongs to that PCC channel.
+This keeps unrelated interrupts on the shared line from running the full
+PCC completion path.
 
-I already have v2 in my CI queue, please send an incremental change for
-the blank line.
+I also added a spinlock around the PCC register read-modify-write and
+error-clear sequences. This covers the doorbell, platform interrupt
+acknowledgement, command-complete update and error-clear paths. The lock
+is kept narrow and is not held across mbox_chan_received_data(),
+mbox_chan_txdone(), or any client callback.
 
---D6IBAADAV6JdBN8Y
-Content-Type: application/pgp-signature; name="signature.asc"
+I also moved the platform IRQ ACK after the channel/completion checks,
+so PCC does not acknowledge an interrupt that does not belong to that
+subspace.
 
------BEGIN PGP SIGNATURE-----
+I tested v2 on a Phoenix platform where ACPI GED shares IRQ 13 and IRQ
+14 with multiple pcc-mbox users. SCMI over PCC initialized successfully,
+cppc_cpufreq was active, cpufreq policy reads completed, and I did not
+observe a genirq IRQF_ONESHOT mismatch, PCC timeout, IRQ storm, RCU
+stall, or lockup.
 
-iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCazJxRAAKCRAv73Ows9A4
-iSytAQDhSoLVQ1Tl3XjM3aYa6VjBueA/CIEk6UAzguLPoVTDzwEAh33w4tO+hdmf
-ZSpndcUz9qszsip54yqy7y1QOZlxMQw=
-=NM4e
------END PGP SIGNATURE-----
+I will send v2 with these updates.
 
---D6IBAADAV6JdBN8Y--
+> -- 
+> Regards,
+> Sudeep
+> 
 
