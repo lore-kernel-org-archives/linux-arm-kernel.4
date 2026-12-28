@@ -2,73 +2,132 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4B02606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 09:24:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 463CB606A690
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 09:26:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JyCf0DDu;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=W/783JUP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dfpBWB+b;
+	dkim=pass (2048-bit key, unprotected) header.d=heitbaum.com header.i=@heitbaum.com header.a=rsa-sha256 header.s=selector1 header.b=POc3TNOr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Message-ID:Date:Subject:Cc:To:From:Reply-To:
 	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
 	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=; b=JyCf0DDulve/4c9s2utBECE1e9
-	u+Wx2QQuLp8VJxIr2xNbERh2rRbL3bsQ2M94f9npKslJDnVSLH1jonINaMqM9F4VwdOeAUIGxvv9y
-	yXChLi8kx4/LTkKVw9LRg3SSJCoeAXEj5GZpsAu2mmtp3ZtiBvQdVER3GFJtw6ENx9+wmjbf+0VQd
-	9NYY/qZ6I5KVcvsaCy1+8IUJtUVy8+IIR2vNeBZLqUcQg67XdA+qy3+XOqI8fbamsrN7cplmkjcaG
-	omtj0Xpc0mR8pRptmSgxT/tkByfzKoc8XwRyE6S0TAyXN0xeGohy871HxzqBYrArCFb5b4Jo8WTQt
-	119AA0xw==;
+	bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=; b=dfpBWB+b4PFtCWGcwsj6hQe5a+
+	LzjB7Rv81HsHMx+QEtgNkt5svf2Ud4ce5TXkB9TE1KxD5xZjUDdLmiAMo8kWUH1OUW5E6CLSLqaR8
+	cMcWM/UIYqCqelDMkZ5sS420UD6YrL6Q/CgPpjexeEErmufvx+KW4VhE3LT/iKAqC9LsUjvNmUNDo
+	Aum+jamvpEGLKv9BvtYCPb2R5zI19aHwFDLFJ3G9vegoiqZDDrmHqycym/KUzOHzFvyUfeIjoU6Bl
+	Gwx8Hzro11V1N8au4w61EbOgyowUDztr34zv8eHLqpzfM22iyfApA+RI8Tv5RimzsJqnFRBpQySax
+	/MQ7HVhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi6xw-00000001qwE-0wm0;
-	Mon, 28 Dec 2026 09:24:28 +0000
-Received: from mx3.molgen.mpg.de ([141.14.17.11])
+	id 1xi6zu-00000001rEi-2Zl6;
+	Mon, 28 Dec 2026 09:26:31 +0000
+Received: from mail-australiaeastazlp170120004.outbound.protection.outlook.com ([2a01:111:f403:c40d::4] helo=SY5PR01CU010.outbound.protection.outlook.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi6xs-00000001qvW-45Mt;
-	Mon, 28 Dec 2026 09:24:27 +0000
-Received: from abreu.localdomain (dynamic-078-054-023-170.78.54.pool.telefonica.de [78.54.23.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id 155324C4DE3C4F;
-	Mon, 28 Dec 2026 10:23:40 +0100 (CET)
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-To: Eddie Huang <eddie.huang@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Lee Jones <lee@kernel.org>,
-	Macpaul Lin <macpaul.lin@mediatek.com>
-Cc: Paul Menzel <pmenzel@molgen.mpg.de>,
+	id 1xi6zp-00000001rDT-3Ta1;
+	Mon, 28 Dec 2026 09:26:27 +0000
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=RgfrGS9T3T+f0gYBK49x331sl2kuyhq9MD+MMa9SmUCep0rezke9350W4wVMmqYT/E6LjDe3zPdw86mR5oECFQQY66H0+iIXvZhCg+Pbtsjg1TtrBPnPAf6jfu/PCBf/5K2PEJXQFHYp5Lp1NHguXLFmZ3wbNuUfubg44J1sltZoGcixAEMG4B/RjuuL2ebjqVl1Pc36w2rEjcI3UF7IdBoE2JKRHN5HcEUS0wGJuRp1Kz8oZNepCrXBaviYD6tHsS3l6wLqY0ei7S6GLOh9J+lszuE4/PjwULRbuOCxLNhRYA88bj48MnVqoJJ5OOPpfcm8/bYnwfrf+6ajQ3i6hA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
+ b=P8ktiQNJVazJF6A5Bo7B9JzdQiQVzs57dfJTWtH9RLHo4YGJ5tgM5aajpXCDpDbMNQt51uFWoPv2nYycZUtrwoKaqmfzDwaFceKyK2p3RJvLHzZe6CqLFxzfmCxslj/hDBKE7c/tDdk1mn6iq5bY6yN84S6U3bKTpeOnLKqNDIrO09hHWrnfRW1KxVeOAaHPPBwfAgvsfRZ6VfIVuZsfA7HxjvOfa3lK6soGXEKqNG+6im/kkxMDXCsprrdyjrejydkN/iAZQ3ia76RgYBBE/tuPU9cOHYUHIltQnuTOLUKVM+yf5aVvA5NDOaJGX7IaKPloekY0TkAnYg9ITB7HhQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=heitbaum.com; dmarc=pass action=none header.from=heitbaum.com;
+ dkim=pass header.d=heitbaum.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=heitbaum.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kZS/UCA0GL2QkoBirBtyNb8QnT+BGcw1LVizJDLxnXU=;
+ b=POc3TNOrj7ZH29eLEmbgspXol4aVhdMuRTMUkvI965auYiPimz26nmQL7yuXfjqYS7nHd0bSDUkYc3zkMKV+ypCJPXt8qqlULPT64sdak2kKzpyOHuOWNZijY6whTRUlVEFoRS4XJbHeaAeHTIX2w+W13RT9ODLDdhSdb0opNfrVH3/VaUx2oqSI8mzqJF/JJNDjlDcvXiAn1pIXYTNn3zMEYGNgPSYiHCwCmr6lfi1eVPibxR86jGjwqtibNP6yi8isRZJy3J3JHqBGK/OyF+MTi5/jR1o4tUY3yNZ5iMDpWhx+0ZdCzFVkqgO+FQ/J/uDpmq+XGbZtaAGWS9euvQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=heitbaum.com;
+Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM (2603:10c6:10:369::12)
+ by ME5P282MB440030.AUSP282.PROD.OUTLOOK.COM (2603:10c6:220:29d::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.755.14; Mon, 28 Dec
+ 2026 09:26:11 +0000
+Received: from SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::5187:184f:1cc4:9777]) by SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ ([fe80::5187:184f:1cc4:9777%3]) with mapi id 15.21.0755.013; Mon, 28 Dec 2026
+ 09:26:10 +0000
+From: Rudi Heitbaum <rudi@heitbaum.com>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org,
-	linux-rtc@vger.kernel.org,
+	linux-rockchip@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev
-Subject: [PATCH] rtc: mt6397: Count the years from 1968 again
-Date: Mon, 28 Dec 2026 10:23:24 +0100
-Message-ID: <20261228092327.410425-1-pmenzel@molgen.mpg.de>
-X-Mailer: git-send-email 2.55.0
+	Rudi Heitbaum <rudi@heitbaum.com>
+Subject: [PATCH] arm64: dts: rockchip: add an overlay for the ROCK Pi N10 bluetooth
+Date: Mon, 28 Dec 2026 20:25:51 +1100
+Message-ID: <20261228092551.8527-1-rudi@heitbaum.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MEWP282CA0206.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:220:1da::6) To SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+ (2603:10c6:10:369::12)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798449821; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=/wHWM0Shx1yCuYmzDVbGp9yEEk+OcEAEcQYGov2QUAU=; 
-	b=W/783JUPQS9+nPk6D8CfQkpXtabiSC1eA9Y5qOpLJyUm3j4+93DNeBnA0FBhpuitvQ2DpiTRxxtr
-	/atbekvWvjrSYdDSIRD6YKu0smWHttgGfboU09Flm5wXRXL7Lv0fzEMnrU6JDtvfU+eNYmJsxml6Se
-	E3l8wZqW+v2MRYdJd/0I8fHkqaQ/4lTnqiUhbHX6pLMC1x4bw0lTMeFptLUiCoJckk0TPvhkgPbcsy
-	GJbTMLozLYab47qoydyWtOIWCWSB5o2ucnwiTD5UHSb6rhFGJh1DtoB2VTA/oOuBtAVIorgRcGu28h
-	wvUUCL37+ERdVqKXyioq9MK3TmGuFVWg==
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SY1P282MB6587:EE_|ME5P282MB440030:EE_
+X-MS-Office365-Filtering-Correlation-Id: c198eb30-997f-4304-9101-08df64c49c3d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|261223233116899003|376014|366016|1800799024|56012099006|3023799007|18002099003|261102123227099003|261026121527099003|261021121427099003|261022113327099003|261022075727099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info: N8niw0JPm/3Y64bQygTGwNfGkvWVqkX3bUI6jygBJyifn+tNyUXI8p6N0praOs4Vi+GLkft8Q2r6gVK47AODtBHKf52J+MJxCULA+LZbV9l3ra/JVgZe5x08U/P+Q1423v4aGxI51MAGMJMIhYSznNvvEZ8rbPIqEf0V8cijhz0N/efMdl/lqcR1un5e8wUOmz3PifGX9NS15dOcUaugw3HlvjdyuegRj/FDiVEjGkctSSqhv9PImXFTUG0IV2Srg6AFiGVeVx5RhBkb0XLXOpEqqqxAl/JQhwMkgrCHGDq/MwTxIxflvXpxOgr0tzRmyLJYQ/gZ54bwCMRByMcLC4wQkvz8rk11P8Y5BR90CYlShgmowkX/FHVLLbZGVyIBoOk3hUj1z3awpm/BRm+A0m41+QlxUH2gyyE/K0tvUGChFzfOKIpC1dnjNa5rp6//ESL7hVp5ZO4CIDA7VMsWNnEZVCwQ9uvNqmZLIxGGXm437duDI+zPrrHAWPBlP0qNtTX8XXeVPgIlzIthWH/GhrW02Zi1Y1VMAyeKo5AFF2afwjA74mX0OMXesDgM+37IUSSoIw2CWGV5kD/bHtXxUbOeuvw+sao5TShLMntlIn0HFFV1KP0WOZQQMA71uoFKnUNAe6iuF3hiMAp+nZE9AQasgNIzOBIawwcUMFfju9Q=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(261223233116899003)(376014)(366016)(1800799024)(56012099006)(3023799007)(18002099003)(261102123227099003)(261026121527099003)(261021121427099003)(261022113327099003)(261022075727099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?tQZdE6RH6JbGZteX/5uynmLtNdWxkFPufCIu961NJ4O+t6xMw9EWBQaT8vq2?=
+ =?us-ascii?Q?k3T+6JCL4JbNHG83YpFGL9WPIDI8EzV1DhJ8TgEpcjx8UmlrDsn25MluN6ci?=
+ =?us-ascii?Q?gPBpkkDvRZ31s0Ky7aQfxOtlzBv6jPDfCPQyftZwBeIpt4onZtnJKE7Wx1T0?=
+ =?us-ascii?Q?6KXv72WRIpmG2ElPeFJ7gf1vW2wqkmvMEoCTZmkcLUh9y9eGA2YUYyLx2Bnr?=
+ =?us-ascii?Q?GbNqfJJo/EXI3OqccYocVy9ofhvRyEuKdU8ChBmMUpfweSzQxWRLz+mxpGQt?=
+ =?us-ascii?Q?8cnJEqpd/UWqc61v5zZjI4g1xStCx7pz40tv2ENYNVJQjBuHiItO+QJ05VqC?=
+ =?us-ascii?Q?NBcJ63RUExW1hf/Vk9xB91Oircoz6Tr1l4cXNEpfYBM+Enb4OsQ0riFFrNTz?=
+ =?us-ascii?Q?HLRjAbVmPnWDAkY2hj+IC6+pPZcLCb1FLhWo963Gnf87eGmL1rz6UVbVKIPn?=
+ =?us-ascii?Q?3cVGcHub/pGP7wAioYiXHO+IN4yz/spwJ9SS6kYi8NXNSum2JfcftuJpQlgM?=
+ =?us-ascii?Q?thPH7UB93fzuKERvWIKRkAJ09hF6ojNQcmVizjkese5BcY1b/yDCkfPd2it/?=
+ =?us-ascii?Q?FDZ9M8Rpi9BOHQnCPtGA8BtgUH2fVeYBcQRNvF/7MKoav48EN+oOZlwrga4F?=
+ =?us-ascii?Q?hqi3/koT/oqySoC9fbq7ckO+YtlTSlyRgvDVTnAKTxAysUgI3yr6sBJPodWd?=
+ =?us-ascii?Q?IhzrrifsbvgFmb/nrRmYilJjV5cbg95aghS93vH8EV6ipZFx9noczj28BClG?=
+ =?us-ascii?Q?zlXVLrRnFIOWfIu6rF+WNM7FHekActyMOukqvjcS/aLrnUyfmCbv/JJN26Va?=
+ =?us-ascii?Q?X4dtsocXXtu84KQ8vAU4U2DDK7bfRym53yK94TjybABBdLCqMcvlCL2LyG3E?=
+ =?us-ascii?Q?24ZZfDaN2I5f6RIvb1ftWUmTRzDXzhlPXGIsSzss+t8otUMo3ts46ERZxKgT?=
+ =?us-ascii?Q?zK1wh6N+txOI1+sypG8ubpoqNvgD2mR6cDUf3XcQHz3nWaoxgSAKcS0imuLr?=
+ =?us-ascii?Q?6MFutvabBChDJ3uVjgk13lv8WIu/2KF+u1l4V0w0XaNoSRPy+BklgM5uC2jg?=
+ =?us-ascii?Q?DuTU9HvXiuHOH6kVGk7Dxznn918upvtKmraU0tiGjOib9oO7hHbbo5uCW1+Q?=
+ =?us-ascii?Q?pdF7K+VmM6CcHOHbVpXcg60m79qPjg/7ivAv0oxXL81aIdfrkVCEacmOFYNg?=
+ =?us-ascii?Q?etePVEeDIDI/zZLXylJxXsZOr/kyDpOZcXZBsIQaxA+y2luAOfaHwXZW1/5i?=
+ =?us-ascii?Q?MkBNuJ/5J6EVUpSQoEHM8a0s++P3QXY3Puo/JtH8yUaIQVpvRs+mwglMlGpW?=
+ =?us-ascii?Q?qIZUiuvLj7vYwa5vhSNSoiC6YcqHpCzGP8eJ2wT4eY9zx0X9DzuEZx18SRPx?=
+ =?us-ascii?Q?yj8WnWOB5aMg0ew2ZVZrfURP8co0NDYEDUYteOW4qjKae3UCnZk2wT3l1LUB?=
+ =?us-ascii?Q?ne81iQlNKFYWNFTjY4SHj8ckV8yJEaSYKZEJ1p3vcfJzR8mkjkElD5lCnUO4?=
+ =?us-ascii?Q?lyB8y7lAheNZjn1iwCM23zDY96Sp+tzEuTxBZCp/t9xXO6WfwyiKFD0w4a6A?=
+ =?us-ascii?Q?B1kkRC/bjB200z6D6EtS3SytyWlTGd4niVn8MnlLuK5tyMHhGvbNkVN1lynh?=
+ =?us-ascii?Q?rInqaHjH2MDjFFEY1ytWdIclbsi7pURDkdPUhRHenGPk4KW6WbFwxVIfbOMs?=
+ =?us-ascii?Q?aHvO6Haw/getQDq1GuroA302qIFeWG8tPGbu6Nu17hpbqP+A?=
+X-OriginatorOrg: heitbaum.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c198eb30-997f-4304-9101-08df64c49c3d
+X-MS-Exchange-CrossTenant-AuthSource: SY1P282MB6587.AUSP282.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 28 Dec 2026 09:26:10.8564
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 35ffebb5-7282-4da6-8519-efab29b0108e
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: nTUTTd9ucNoBeOoJ3VStf7jkE0N4Z97Rb1gD9cmxq1OAmT7Tn66xBI++tMYmBXSo/OPdzvy5Xa90RB40ZTX33Q==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ME5P282MB440030
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_012425_488918_B8E286FC 
-X-CRM114-Status: GOOD (  16.22  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261228_012625_883332_47A3F26C 
+X-CRM114-Status: GOOD (  14.75  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -82,120 +141,113 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Since Linux 6.13, the date is wrong on the Acer Chromebook R13 (MT8173 with
-MT6397) after switching between kernels. Linux 7.4 reads the date set by
-Linux 6.12 as 2086:
+The M.2 E-key socket on the Dalang carrier takes an optional wireless
+module. With the Radxa A3 (AMPAK AP6398S, BCM4359C0) fitted, the wifi side
+on sdio0 enumerates by itself, but the bluetooth side on uart0 is a serdev
+device and has to be described.
 
-    mt6397-rtc mt6397-rtc: setting system clock to 2086-12-27T08:17:30 UTC (3691815450)
+The module is an option, so describe it in an overlay: the uart0 RTS pin
+the socket routes to E-key pin 38, the RTC clkout that feeds the module's
+32.768 kHz LPO on pin 52, and the control lines, which reach the socket
+through the som:
 
-After Linux 7.4 has set the clock, Linux 6.12 reads the year 2094.
+  BT_REG_ON  gpio2 RK_PD4  shutdown-gpios
+  BT_WAKE    gpio2 RK_PD2  device-wakeup-gpios
+  BT_HOST    gpio0 RK_PA5  host-wakeup interrupt
 
-The year register has seven bits. Before the commit below, the driver stored
-the year minus 1968, so 2026 is 58. Now it stores the year minus 1900, so
-2026 is 126. The commit wants to keep the reading, and sets start_secs to
-1968-01-02 for that, but this only selects the window of 128 years. The
-content of the register still differs: 58 is read as 1958, and moved by 128
-years to 2086. The day is missing, as 1900 is not a leap year.
+Values read from the vendor device tree's bluetooth-platdata node.
+hci_bcm has no bcm4359 compatible, so use the generic brcm,bcm4329-bt.
 
-The firmware (coreboot, src/soc/mediatek/common/rtc.c) counts from 1968, too.
-
-Counting from 1900 also breaks after February 2028. The register value is 0
-then, so Linux treats the year as 1900, which has no February 29th. With 1968
-as the base, the leap years match until the end of the range in 2095.
-
-So, subtract 1968 again, and set the range to what the register can hold. The
-offset by the RTC core is then not needed, and the devicetree property
-start-year still works.
-
-The date is wrong once after updating from a kernel with the commit below,
-until the clock is set again.
-
-Fixes: 34bbdc12d04e ("rtc: mt6359: Add RTC hardware range and add support for start-year")
-Signed-off-by: Paul Menzel <pmenzel@molgen.mpg.de>
+Signed-off-by: Rudi Heitbaum <rudi@heitbaum.com>
 ---
+ arch/arm64/boot/dts/rockchip/Makefile         |  5 ++
+ .../rk3399pro-rock-pi-n10-ap6398s.dtso        | 46 +++++++++++++++++++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
 
-Notes:
-    Written with the help of Claude Code (claude-opus-5-6); cause calculated from boot logs of the device.
-
- drivers/rtc/rtc-mt6397.c       | 15 +++++++--------
- include/linux/mfd/mt6397/rtc.h |  4 ++++
- 2 files changed, 11 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/rtc/rtc-mt6397.c b/drivers/rtc/rtc-mt6397.c
-index ab402f9f85c3c..c6d39ea0dd72c 100644
---- a/drivers/rtc/rtc-mt6397.c
-+++ b/drivers/rtc/rtc-mt6397.c
-@@ -78,7 +78,7 @@ static int __mtk_rtc_read_time(struct mt6397_rtc *rtc,
- 	tm->tm_mday = data[RTC_OFFSET_DOM];
- 	tm->tm_wday = data[RTC_OFFSET_DOW];
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_TC_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR];
-+	tm->tm_year = data[RTC_OFFSET_YEAR] + RTC_MIN_YEAR_OFFSET;
+diff --git a/arch/arm64/boot/dts/rockchip/Makefile b/arch/arm64/boot/dts/rockchip/Makefile
+index 175c788e698a..40f8a75f5f41 100644
+--- a/arch/arm64/boot/dts/rockchip/Makefile
++++ b/arch/arm64/boot/dts/rockchip/Makefile
+@@ -92,6 +92,7 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-rockpro64-screen.dtbo
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-sapphire.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-sapphire-excavator.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-vicharak-vaaman.dtb
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10-ap6398s.dtbo
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-armsom-sige1.dtb
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3528-hinlink-h28k.dtb
+@@ -309,6 +310,10 @@ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399-rockpro64-v2-screen.dtb
+ rk3399-rockpro64-v2-screen-dtbs := rk3399-rockpro64-v2.dtb \
+ 	rk3399-rockpro64-screen.dtbo
  
- 	ret = regmap_read(rtc->regmap, rtc->addr_base + RTC_TC_SEC, sec);
- exit:
-@@ -120,7 +120,7 @@ static int mtk_rtc_set_time(struct device *dev, struct rtc_time *tm)
- 	data[RTC_OFFSET_DOM] = tm->tm_mday;
- 	data[RTC_OFFSET_DOW] = tm->tm_wday;
- 	data[RTC_OFFSET_MTH] = tm->tm_mon;
--	data[RTC_OFFSET_YEAR] = tm->tm_year;
-+	data[RTC_OFFSET_YEAR] = tm->tm_year - RTC_MIN_YEAR_OFFSET;
- 
- 	mutex_lock(&rtc->lock);
- 	ret = regmap_bulk_write(rtc->regmap, rtc->addr_base + RTC_TC_SEC,
-@@ -166,7 +166,7 @@ static int mtk_rtc_read_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	tm->tm_hour = data[RTC_OFFSET_HOUR] & RTC_AL_HOU_MASK;
- 	tm->tm_mday = data[RTC_OFFSET_DOM] & RTC_AL_DOM_MASK;
- 	tm->tm_mon = data[RTC_OFFSET_MTH] & RTC_AL_MTH_MASK;
--	tm->tm_year = data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK;
-+	tm->tm_year = (data[RTC_OFFSET_YEAR] & RTC_AL_YEA_MASK) + RTC_MIN_YEAR_OFFSET;
- 
- 	tm->tm_mon--;
- 
-@@ -202,7 +202,7 @@ static int mtk_rtc_set_alarm(struct device *dev, struct rtc_wkalrm *alm)
- 	data[RTC_OFFSET_MTH] = ((data[RTC_OFFSET_MTH] & ~(RTC_AL_MTH_MASK)) |
- 				(tm->tm_mon & RTC_AL_MTH_MASK));
- 	data[RTC_OFFSET_YEAR] = ((data[RTC_OFFSET_YEAR] & ~(RTC_AL_YEA_MASK)) |
--				(tm->tm_year & RTC_AL_YEA_MASK));
-+				((tm->tm_year - RTC_MIN_YEAR_OFFSET) & RTC_AL_YEA_MASK));
- 
- 	if (alm->enabled) {
- 		ret = regmap_bulk_write(rtc->regmap,
-@@ -371,10 +371,9 @@ static int mtk_rtc_probe(struct platform_device *pdev)
- 	device_init_wakeup(&pdev->dev, true);
- 
- 	rtc->rtc_dev->ops = &mtk_rtc_ops;
--	rtc->rtc_dev->range_min = RTC_TIMESTAMP_BEGIN_1900;
--	rtc->rtc_dev->range_max = mktime64(2027, 12, 31, 23, 59, 59);
--	rtc->rtc_dev->start_secs = mktime64(1968, 1, 2, 0, 0, 0);
--	rtc->rtc_dev->set_start_time = true;
-+	/* The year register has 7 bits, and firmware and Linux count from 1968. */
-+	rtc->rtc_dev->range_min = mktime64(RTC_MIN_YEAR, 1, 1, 0, 0, 0);
-+	rtc->rtc_dev->range_max = mktime64(RTC_MIN_YEAR + 127, 12, 31, 23, 59, 59);
- 
- 	ret = devm_rtc_register_device(rtc->rtc_dev);
- 	if (ret)
-diff --git a/include/linux/mfd/mt6397/rtc.h b/include/linux/mfd/mt6397/rtc.h
-index f4da579ec6385..f9a7224d5dcff 100644
---- a/include/linux/mfd/mt6397/rtc.h
-+++ b/include/linux/mfd/mt6397/rtc.h
-@@ -67,6 +67,10 @@
- #define RTC_PDN2               0x002e
- #define RTC_PDN2_PWRON_ALARM   BIT(4)
- 
-+#define RTC_MIN_YEAR           1968
-+#define RTC_BASE_YEAR          1900
-+#define RTC_MIN_YEAR_OFFSET    (RTC_MIN_YEAR - RTC_BASE_YEAR)
++dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3399pro-rock-pi-n10-ap6398s.dtb
++rk3399pro-rock-pi-n10-ap6398s-dtbs := rk3399pro-rock-pi-n10.dtb \
++	rk3399pro-rock-pi-n10-ap6398s.dtbo
 +
- #define MTK_RTC_POLL_DELAY_US  10
- #define MTK_RTC_POLL_TIMEOUT   (jiffies_to_usecs(HZ))
- 
+ dtb-$(CONFIG_ARCH_ROCKCHIP) += rk3566-qnap-ts133-pcb-13.dtb
+ rk3566-qnap-ts133-pcb-13-dtbs := rk3566-qnap-ts133.dtb \
+ 	rk3566-qnap-ts133-pcb-13.dtbo
+diff --git a/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso b/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
+new file mode 100644
+index 000000000000..8da2fe1af3ed
+--- /dev/null
++++ b/arch/arm64/boot/dts/rockchip/rk3399pro-rock-pi-n10-ap6398s.dtso
+@@ -0,0 +1,46 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/*
++ * DT-overlay for the AMPAK AP6398S wifi/bluetooth module in the M.2 E-key
++ * socket of the Radxa ROCK Pi N10. The wifi side on sdio0 enumerates by
++ * itself; this describes the bluetooth side on uart0.
++ */
++
++/dts-v1/;
++/plugin/;
++
++#include <dt-bindings/gpio/gpio.h>
++#include <dt-bindings/interrupt-controller/irq.h>
++#include <dt-bindings/pinctrl/rockchip.h>
++
++&pinctrl {
++	bluetooth {
++		bt_enable_h: bt-enable-h {
++			rockchip,pins = <2 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		bt_host_wake_l: bt-host-wake-l {
++			rockchip,pins = <0 RK_PA5 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++
++		bt_wake_l: bt-wake-l {
++			rockchip,pins = <2 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
++		};
++	};
++};
++
++&uart0 {
++	pinctrl-0 = <&uart0_xfer &uart0_cts &uart0_rts>;
++
++	bluetooth {
++		compatible = "brcm,bcm4329-bt";
++		clocks = <&hym8563>;
++		clock-names = "lpo";
++		device-wakeup-gpios = <&gpio2 RK_PD2 GPIO_ACTIVE_HIGH>;
++		interrupt-names = "host-wakeup";
++		interrupt-parent = <&gpio0>;
++		interrupts = <RK_PA5 IRQ_TYPE_LEVEL_HIGH>;
++		pinctrl-names = "default";
++		pinctrl-0 = <&bt_enable_h &bt_host_wake_l &bt_wake_l>;
++		shutdown-gpios = <&gpio2 RK_PD4 GPIO_ACTIVE_HIGH>;
++	};
++};
+
+base-commit: b26739a0015c6bf48c488be6965c86b4ae0e95b9
 -- 
-2.56.1
+2.53.0
 
 
