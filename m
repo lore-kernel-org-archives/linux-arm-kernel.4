@@ -2,102 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45541606A697
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:48:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDFA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:54:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C7wDkbZ1;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tz/eCqhQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EfejzHYS;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NOldzbTr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
-	List-Unsubscribe-Post:List-Owner;
-	bh=zWXc8vG2MUDU3Ozlo/mEWU0jkhGodfPV2wHmRRPb1d8=; b=C7wDkbZ1Cn81Ugx/bsE23+QDoa
-	yE/b3OZvGW4frVP399EMKjHnUQzqjhCYK61QnqSd4Az/Z7/oBVJreQ5KNntihSjUsWASFP2lPT/5h
-	o+hSwbMkJGN6FE0iuJYPw6vdjYNMcLWRrptD9aPrH5Sc8dOghCioMoYtQwq8dLVht+SDCyYu7/7dJ
-	+kRN8cOmKnSyPssJhDC0C4134tjS787vvMDBO6M1/Fppk0feXXdVrHwHG0ZJb3Zd11ajyXK0BFlXh
-	ogpH1Amt+oQb0sLx7dOBKr2xQXoz8npif8ue0RsBGFP00oZhQlVlyQjBPcSSQ8ciZpcvwvWU9+rAx
-	KHIrPRvw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:MIME-Version:
+	Content-Transfer-Encoding:References:In-Reply-To:Message-ID:Date:Subject:Cc:
+	To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=s5LzedDv4yarR+Q2fCUeWbFir+Rh2Q6aAxmDllgtzYo=; b=EfejzHYSM7S7Ac
+	FfKf3kcSab0kn0BjEFfZWgiscPcjKLVjyjgNXcZF9kEQcXN5TyoQzN7/REr4AQlMqKSv7e8AGfrLx
+	H7+VPGAsmOrK76TsGlIpUaK+OWJsTOp6Vyk/7sQCJL9hbMWuqpwU+7ovUC8zHwdPrDTAPc+FNYnLp
+	WTbEQUd7TEni3x113lfKj0eyugcSlNNNG9yVASYmlBn+LZ6cgZ2nNXJACWVrI9F1eqRfaToZN1M0+
+	sgiqIV07dxT6pGthqWk9m9uOc5VJZVuEV3jmTRCgMYwuKTGlVdA3eGKR1k2xVnDbJWB0t4zZaQ0D8
+	IurCajqSnlyN4C+Wigmw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDtj-00000002bAx-38uy;
-	Mon, 28 Dec 2026 16:48:35 +0000
-Received: from mgamail.intel.com ([198.175.65.10])
+	id 1xiDzb-00000002bLX-1R3Q;
+	Mon, 28 Dec 2026 16:54:39 +0000
+Received: from mail-qk1-x731.google.com ([2607:f8b0:4864:20::731])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDth-00000002bAa-16U6
+	id 1xiDzZ-00000002bL9-2DEd
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 16:48:34 +0000
+	Mon, 28 Dec 2026 16:54:38 +0000
+Received: by mail-qk1-x731.google.com with SMTP id af79cd13be357-930c0f9c1b1so756466085a.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 08:54:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798476513; x=1830012513;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=zWXc8vG2MUDU3Ozlo/mEWU0jkhGodfPV2wHmRRPb1d8=;
-  b=Tz/eCqhQNcRcDjbUenUrMfqA+tCon2NLeTGq4fWlBOAeDdhp7xVkL+eZ
-   LlzAInGC1mT6bk9L/WYD83Dvy03/spq30a5ZY6Sz42l1S1y+hUSriZ4IB
-   zhVvlEe2AK9e/5zgQMIb1JaaetWnngeGMNvPt7SxMZxOQGL+box7xNB74
-   v+lewajrokl16y2oAM0Bmu5eBe7V/a1Km5pb2BpoW70BV/OpWNbuQow01
-   CHDqiC0ufRCmwl+8ZRoRLXOnD9a80F8siFTXzd5j/E5zClNr1t9mVzVw8
-   dCgxXGy9lYMl6Sd7L666em6E6ThPeqUh6wTIXX+v++/bylZGtv39XIME/
-   g==;
-X-CSE-ConnectionGUID: dpB6CkCJRmG6MLbvS0AoxA==
-X-CSE-MsgGUID: AuAlqiz5T4KExPy2NwCOtw==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7376515"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7376515"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 08:48:32 -0800
-X-CSE-ConnectionGUID: DP0weGVCSD26VR5mIUXTZQ==
-X-CSE-MsgGUID: +bLzgKNyTaev7i56g9726w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="20141972"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa006.jf.intel.com with ESMTP; 28 Dec 2026 08:48:26 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiDtY-000000003mN-0r9C;
-	Mon, 28 Dec 2026 16:48:24 +0000
-Date: Mon, 28 Dec 2026 17:47:38 +0100
-From: kernel test robot <lkp@intel.com>
-To: Andreas Kemnade <andreas@kemnade.info>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrzej Hajda <andrzej.hajda@intel.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Marek Vasut <marex@denx.de>, Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	hns@goldelico.com
-Cc: oe-kbuild-all@lists.linux.dev, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	Andreas Kemnade <andreas@kemnade.info>
-Subject: Re: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
-Message-ID: <20261228174405.tt6h1vXF-lkp@intel.com>
-References: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
+        d=gmail.com; s=20260707; t=1798476876; x=1799081676; darn=lists.infradead.org;
+        h=content-type:mime-version:content-transfer-encoding:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=s5LzedDv4yarR+Q2fCUeWbFir+Rh2Q6aAxmDllgtzYo=;
+        b=NOldzbTr5co3wkAMZTh1JDBAq3RXOilXIY11zQ/Ml/4qh9tRW0jhiYEh2QuWVBSVwU
+         lutaE873h/w9GfU2MKqBDe/v/0xd1MKPiPvARok5N0LFNkvNmjH5rC/rgFi9z4vdsv7e
+         rsJBijtqozrJ/tvZBczTILS68U+qU5N6I5yfPlISo5CkxPcrVrHhOj3UKq+Dti6LyJzt
+         P38lDlv9ig0ieW/OrDOpnrcuy6yBohs8+cMrsBYQzDtvpZQNBPvKoWVzdO9oa/iBqHj6
+         1er6DFAlrGh703dtpwO4H6DG7t61zZ1pI/6sRfF5njRvfZ8pX5mEtwlow7J4xklW/h4m
+         xO5w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798476876; x=1799081676;
+        h=content-type:mime-version:content-transfer-encoding:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=s5LzedDv4yarR+Q2fCUeWbFir+Rh2Q6aAxmDllgtzYo=;
+        b=roxmghDxkuzolklhl8V3QtHRVc9gjhZB2p9wQ+S8/B9BrZSQgPNrg6viEVmGfSQW9p
+         LBCeI9BFuJ1niJ9EXWB6ryq4mubfi0lVaEh67gEjHcTqaVEPn+CSq/9j+vxrL22sqq8p
+         8ggdTsbTuW67JrPNA5opZllGMvbmOtTxzI6h1wbuWYJKkFuCitpfZXj23PYs8tzBWugT
+         W89e5dQU/egkCgI3OdwVXdW4NZtgi9n1tzZvJ9rkqqhd+68wv+iUNnDztbw5T2RI2wqk
+         BTstcANS3BqGtnJ+baNWznyo6G8UFLEXTKtkMzCRb/FONUCs+oHkyP0QJsPBqTiOH2PC
+         2XFw==
+X-Forwarded-Encrypted: i=1; AL+hErHyvdbMpZCgXFICFAyo/P5HKcqhsRjJ6zq1uWEWdhp+BIqWOtwCAxmB3Lxg/4R1O4qQ6IfZMg7ngSg9OpzLsuS4@lists.infradead.org
+X-Gm-Message-State: AB4q+uFfeVr5ch/PXS4StZjYYh/vOwN0M2pPBvz8itkK4kip+HXgk2ZN
+	vvYQuueSygPPzY5VXWvbCdjGUQ3Nf+0hWM02/rbUglc6emW+qzR6mG8B
+X-Gm-Gg: AZFdTZeM4vxZHBJlAtXxGKPq0dtUTkHi6LDBBu15uNSYD/rJgnMg8GxtJlu7zDD3N4K
+	f1m6BATCoGNt5fZTrkUFyGbA9ue6kEIBXinsKER4nyaMm2vX9ninNnTV94NhR/jiiNnMfm2fV4M
+	36qcCqMTxD9OONOVfZkFuhetIZavmCRHmffuFlo9e1jcCj6iJ7WP95cgaaS5jHKpo+NG4iveO5W
+	n8iNCe/gtS0WzxLvZGoihh0gDQ3OFxFmQ3Lr+tTQ/cQ7RgXezwJXhw7cxrDlH9kdYYtChxYJyY1
+	4OZQz3w15tij3huizL2bjdQ6G/B7UIicWjY18DOGI99g/pMuEw9s/ogxzixt3DJ2o+PwzFexsTA
+	7lLFG+EyXrRsRahAo2SABXtrJcGnrjeQ8A2Ywurz7O1p46nAXoAeaWFvAjTl/gksLNXzI91UNPh
+	88T0IVVl/gmeA+L4I6kTBdheLCwG8zWrSvnRVAoA1nfwP5AgMXZTKqrK0hMdh/QR79DG21h4k5u
+	nEbKugpoL8Opohfsm2/xf7J+mvwlm91CoJBJD39EoeI++P4IU5XJytqKoQN80Y82BXlpbDGAsWW
+	8MfxqSIBcLxzz0th+vEIWvWuweAybLJ/2+IZjp7uX5Ap9XNptiD2a2LkWejYlNeEp+vYyz7Pumh
+	vodeSRU7Rw90JV1bABahk4qtsM9gOKDGuxTPlrWXmD+YEYy8V30TKpKZz5oDKiAatLQfU7mVIrY
+	czlIrxwfk7mebzcsxztwv8Gzwvs8cdxxj0cBNrgsgOPOPqNJZ6y4Bf253YjySZnUdJzroI9n2uG
+	tXPS3rdThlI11wfdJoRkg==
+X-Received: by 2002:a05:620a:448f:b0:939:fde0:a71b with SMTP id af79cd13be357-956248ca469mr3417450885a.0.1798476875867;
+        Mon, 28 Dec 2026 08:54:35 -0800 (PST)
+Received: from [127.0.1.1] (nat.dr01.bb.hop.net.rochester.edu. [128.151.150.104])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-951df42d52bsm2130065485a.19.2026.12.28.08.54.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 08:54:35 -0800 (PST)
+From: Xingjian Du <xingjian.du97@gmail.com>
+To: Dominik Brodowski <linux@dominikbrodowski.net>
+Cc: Daniel Mack <daniel@zonque.org>, 
+ Haojian Zhuang <haojian.zhuang@gmail.com>, 
+ Robert Jarzmik <robert.jarzmik@free.fr>, 
+ Russell King <linux@armlinux.org.uk>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
+ Bartosz Golaszewski <brgl@kernel.org>, Arnd Bergmann <arnd@kernel.org>, 
+ soc@kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-clk@vger.kernel.org, linux-gpio@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 5/6] pcmcia: pxa2xx: update socket timing after every
+ CPU frequency change
+Date: Mon, 28 Dec 2026 11:54:34 -0500
+Message-ID: <20261228-reply-pxa2xx-pcmcia-13df5336f141@gmail.com>
+In-Reply-To: <azHuLlLvU9BIKRlk@scops.dominikbrodowski.net>
+References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
+ <20261227-b4-series-1-pxa27x-fixes-v1-5-a63c1416be8d@gmail.com>
+ <azHuLlLvU9BIKRlk@scops.dominikbrodowski.net>
+Content-Transfer-Encoding: 7bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
+X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset="utf-8"
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798476874; l=1187;
+ i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
+ bh=s5LzedDv4yarR+Q2fCUeWbFir+Rh2Q6aAxmDllgtzYo=;
+ b=hwhm9PIWS+pYk7lsPyzAvbma65vzH+/aN6HJfRb1YiVfzAbtu/ykLbJYTjgJTn4RzVg6Xr/nl
+ MOsixI4RRggBPghEHfXqxhU6LFlkI9Zk458/4+z3MSF/9Zoy9GAHcxD
+X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
+ pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_084833_371647_3C88CE65 
-X-CRM114-Status: GOOD (  11.93  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261228_085437_585973_21FF535D 
+X-CRM114-Status: GOOD (  11.06  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,83 +122,39 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Andreas,
+On Mon, Dec 28, 2026 at 06:05:50AM +0100, Dominik Brodowski wrote:
+> Shouldn't pxa2xx_pcmcia_set_timing() be updated to make use of freqs->new
+> instead?
 
-kernel test robot noticed the following build warnings:
+Hi Dominik,
 
-[auto build test WARNING on 9ca8ec2d657977718af097b914509fa4fe7e482a]
+Unlike SA1100, PXA2xx PCMCIA wait states are timed by the memory bus
+clock (CLK_MEMC, queried via clk_get_rate(skt->clk)), not the CPU core
+frequency passed in freqs->new.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Andreas-Kemnade/dt-bindings-display-panel-Add-panel-for-Epson-Moverio-BT-200/20261228-120954
-base:   9ca8ec2d657977718af097b914509fa4fe7e482a
-patch link:    https://lore.kernel.org/r/20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5%40kemnade.info
-patch subject: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
-config: sparc64-randconfig-2001-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228174405.tt6h1vXF-lkp@intel.com/config)
-compiler: sparc64-linux-gcc (GCC) 8.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228174405.tt6h1vXF-lkp@intel.com/reproduce)
+On PXA27x, the core frequency and CLK_MEMC are not 1:1: for example, the
+312, 416, 520, and 624 MHz operating points all share a 208 MHz memory
+bus, while 104, 156, and 208 MHz use 104 MHz. Passing freqs->new
+directly into pxa2xx_mcxx_asst() would both miscalculate wait states and
+overflow the 5-bit MCXX_ASST field (at 416 MHz with a 300 ns card, the
+assert count wraps past 31 down to 10).
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228174405.tt6h1vXF-lkp@intel.com/
+To avoid leaving a brief window of too-short strobes while scaling up
+(between the clock change and CPUFREQ_POSTCHANGE), I plan in v2 to widen
+the socket wait states to the safe hardware maximum (MCXX_MAX_TIMING)
+during CPUFREQ_PRECHANGE when freqs->new > freqs->old, and then always
+program the exact timings from clk_get_rate(skt->clk) during
+CPUFREQ_POSTCHANGE. Does that approach look good to you?
 
-All warnings (new ones prefixed by >>):
+Best regards,
+Xingjian
 
-   In file included from include/linux/device.h:15,
-                    from include/linux/blk_types.h:11,
-                    from include/linux/writeback.h:13,
-                    from include/linux/memcontrol.h:23,
-                    from include/linux/swap.h:9,
-                    from include/linux/suspend.h:5,
-                    from include/linux/regulator/consumer.h:35,
-                    from drivers/gpu/drm/bridge/tc358762.c:20:
-   drivers/gpu/drm/bridge/tc358762.c: In function 'tc358762_read':
->> drivers/gpu/drm/bridge/tc358762.c:140:21: warning: format '%d' expects argument of type 'int', but argument 3 has type 'ssize_t' {aka 'long int'} [-Wformat=]
-      dev_err(ctx->dev, "gen read failed: %d\n", ret);
-                        ^~~~~~~~~~~~~~~~~~~~~~~
-   include/linux/dev_printk.h:110:16: note: in definition of macro 'dev_printk_index_wrap'
-      _p_func(dev, fmt, ##__VA_ARGS__);   \
-                   ^~~
-   include/linux/dev_printk.h:154:49: note: in expansion of macro 'dev_fmt'
-     dev_printk_index_wrap(_dev_err, KERN_ERR, dev, dev_fmt(fmt), ##__VA_ARGS__)
-                                                    ^~~~~~~
-   drivers/gpu/drm/bridge/tc358762.c:140:3: note: in expansion of macro 'dev_err'
-      dev_err(ctx->dev, "gen read failed: %d\n", ret);
-      ^~~~~~~
-
-
-vim +140 drivers/gpu/drm/bridge/tc358762.c
-
-   128	
-   129	static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
-   130	{
-   131		struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-   132		ssize_t ret;
-   133		u8 addr_buf[2];
-   134		u8 buf[4];
-   135	
-   136		put_unaligned_le16(addr, addr_buf);
-   137	
-   138		ret = mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
-   139		if (ret < 0) {
- > 140			dev_err(ctx->dev, "gen read failed: %d\n", ret);
-   141			return ret;
-   142		}
-   143		dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
-   144			buf[0], buf[1], buf[2], buf[3]);
-   145	
-   146		*val = get_unaligned_le32(buf);
-   147		return ret;
-   148	}
-   149	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
 
