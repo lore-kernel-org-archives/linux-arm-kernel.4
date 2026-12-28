@@ -2,69 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549EA606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:13:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8020606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:14:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kAty1dAu;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yul2m1vx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rn15Wd3h;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JzlNmmVr
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=94lUN8bDDtuBa6EcsSilS3ae5elzj4LtuiDLL0V47D0=; b=kAty1dAuWbzUdmzP+3aIVRBChV
-	aj+rf1SaRfWCmuqynOAd0kvOT9AKkyXfT+En04CF4dD3vEzAjyt+g1zgm9VogJ1HzYNiq9G9byIqq
-	053zW/zNaQaYFuloAG5Nn3/MSo/GOTcp7DT73PNg3ruwiaDrBNw9ux3SciYcviiiECcqPoI25uG5X
-	Iu+muMMtUsCgib6frzUHAeCiaeOv//Z2rdFo59tEzQmzZCT52hjdHSR+xhuwG1ZjfMqh4FsocG31y
-	DqTL+rr1Dog9TVh2Zw1vLF67MIlFDU/BGo3q3HpNGhbDUmNB3A7D4gS2ANv2/rucOZ6NzFF0Oy0cV
-	MaQ9NB4Q==;
+	bh=p1ci/0lIgmBmsiCJCwyz6PnmgkyYtlUQkwE5aJ4McDE=; b=rn15Wd3hLr3F4NRoJH3UHWXcMG
+	IihvyS8i0vSNQcZKV2I1HjsDp185PUyxt9IjgsO8MBg78fa/T3CgiHNe76GxktLSenTTTlkHsmrZo
+	MueFQoYyq22xq3IQJA2kbSVadtdlQRcFuYAHNniJ+0HUQMBZsOJ8JxIgvJDEgbbXhtwRtJ23NJDx2
+	rAOfrxLcPcssPeiNZbtMsbEVaQ6copqL/3JEvz4ji3dU3EkuJ2nxETD+mM5mFSsQFw6/pWd8Fx5jn
+	P8JEA5O5gMC0y7a2ycSXidS9n9r1O6l6dNtW97pp4ECvO61+jSCiEOBjjmA/EuGdbvCFCAvLMPDZF
+	uvvxwfdg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8fY-000000025D6-17VI;
-	Mon, 28 Dec 2026 11:13:36 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xi8gj-000000025P5-2E9I;
+	Mon, 28 Dec 2026 11:14:49 +0000
+Received: from mail-pf1-x42b.google.com ([2607:f8b0:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8fX-000000025Cz-1tlj
+	id 1xi8gg-000000025Nv-0mNP
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 11:13:35 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 8750560A98;
-	Mon, 28 Dec 2026 11:13:34 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418FE1F000D9;
-	Mon, 28 Dec 2026 11:13:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798456414;
-	bh=94lUN8bDDtuBa6EcsSilS3ae5elzj4LtuiDLL0V47D0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Yul2m1vxz8jDLPUjDztvw0CGlSeg6aHn4yl/C8zEBSsuro2CHHYs1f6n4amA7FJPf
-	 4VvE6M3m8ODn9DWVDDm20xoLtDYNGK6Vihxv4R9Iob+QfsN3aRK9cPiWb/sFL9cOm3
-	 TjE/+zERgBMsXmD1FWqMaWmBJmvjW4Tqp3zNT7AmJVZf8aLP2aUIs92KZPuMPiyoJh
-	 ohUVK2U6j/uoZouc8KKeElKkzR0+6iImO96ytkaySDcK6Rke7opMx0W/IIqMD2iqMn
-	 QFaVypwuJlxU5pcti6/vAfQyEvJYTa9WbzSUG7vhiv7HxaTsQ/krup8bZhXWUOOTh1
-	 A23Yjlk8XeQ2Q==
-Date: Mon, 28 Dec 2026 12:13:30 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Patrick DELAUNAY <patrick.delaunay@foss.st.com>
-Cc: Ulf Hansson <ulfh@kernel.org>, 
-	Alexandre TORGUE <alexandre.torgue@foss.st.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Linux STM32 <linux-stm32@st-md-mailman.stormreply.com>, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/7] dt-bindings: power: st: add STM32MP PM domain
-Message-ID: <20261228-ubiquitous-clay-swift-e5dec8@quoll>
-References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
- <20261203181556.v3.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
- <20261209-transparent-imported-husky-53b2bf@quoll>
- <de073fa0-f188-4a81-aefd-70f7dd0327bd@foss.st.com>
+	Mon, 28 Dec 2026 11:14:48 +0000
+Received: by mail-pf1-x42b.google.com with SMTP id d2e1a72fcca58-8dfd7870927so3024149b3a.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 03:14:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798456485; x=1799061285; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p1ci/0lIgmBmsiCJCwyz6PnmgkyYtlUQkwE5aJ4McDE=;
+        b=JzlNmmVrT6Qx9d9+KmCfvgjOEbYqk1fErtWicZRS2ZfXe7x3tQr4hSWn4b2c0MuPUt
+         FJAaouhJeQMbTTpLIZbqUPrLBCjadQuZfs4aaWoh0kwTspty8hLQNYzq1XM9lY7XloDP
+         LaeeG2CaduCZW6nyppUcyjN3iPplOj1MjKvrgAveKv8pkcQWFb+QVp1XOR+42qBCqWvq
+         1lZ4I0CKbqjb3EI14qMij+tX2v2qvLJVZ2XgeeCL7Kyzwj404l/ilnRw7APTrcK2j2fs
+         NkBbeoHyIH5hGNlJrLHyRAWern2xS/69UqZcRkPqgNkbnzB7hEUFkFW3qjmcoi56UoK3
+         BNhQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798456485; x=1799061285;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p1ci/0lIgmBmsiCJCwyz6PnmgkyYtlUQkwE5aJ4McDE=;
+        b=vkD5tt1a885ruvpjxKPYlwyz0+ZO+qBzpZ6/FkZwJUpJBzheIEI6/Uhzg37WR32R9L
+         A3dxqKfVGCeKxpUAJjrT3EinvS8aitm+AK0F8BTyRI8IYnQgNspwPDRkn4RxZRir13yb
+         I6nhmFc1tlgzFwSVDJOmLXwOnkUu3x3ew9KJB/WNIbsuYZ3LVyL/TxZAWbcg5wop5IMb
+         /wiqM7iKOjNiOAJmgAL+zfGGQJncAuZSxTvMckpm5JUcdXYncZ14V3KF6sj8HtYaO9CC
+         sA0uBNOCps4tMqf5iZVl6vQMuwsW7SNYB+raVTNdo570oF2JYMSCm9CasKQTM5VzUYPG
+         d4fg==
+X-Forwarded-Encrypted: i=1; AL+hErGyqfxJp9sxWYlwMMG8+6cGTkkMeue9yEVSQlvcaIetqNAusCrOSk22nXX5V1p80f8TA8747OE9CBfJBrlqE4l9@lists.infradead.org
+X-Gm-Message-State: AB4q+uGR/jtnaYiSXuIFXRPlmPkllXdaaORizNmjNT0ge3a+j++mRFEF
+	twEWBknFJPxvmxwBJGOb5Z9pHmbvWJynu0kGtjua7p2b6c46X2QWjwkQ
+X-Gm-Gg: AZFdTZfuOLLGIdBBl+mwXe86qbSN4LHrNMCRM/JZxuoPtahmPWCRGbRhu0knmGHuctr
+	SJKrCPm+iG+Zo5NOaEVnBh/xVYjph9dSrVnVOiOkTTDQbe7XITztn32KGAJGGNkJm6hdfo3w0F9
+	7OUPVOjSUJ+d+GZzJdlJfONFi+VH0GRvfGRpIzuN05a2OK6+zX8A2jY5QyckHaKA4R3He85Vaeu
+	50OeAR4E6GewtgkZKMgxwsTR7KdLx/sA0BFlrwqbR7mDESmxn/ljHQK31L2s2rWpbn56l5A+Bv/
+	ufICk3XlhIYaohDXEDqe/jy7mJSI4jWPt/4q7NYq6QF3d+gu9slFrraqDOKXVkCJjCxgrTpsZqm
+	ZerlPAtkIjCMlGPmxM23O+dooBcVgz3uHA/nzQSGXAPX2nxaiBr0HTuRImh0b3EScQkXqhu9NM2
+	cenafwrdxtBdq/JzotcN9aKXIWKvr5EF0NcXAtNBeR5Jnrjx/0Ozx5GN1RzXCVvc4HFvVvBrMgi
+	XpMRRMevhFlDgh7DltReSVxZSAWCGPvSBcw+BXIozZcbw4mhF+KbaKMWaTa7FyplqD3j6EqC1mf
+	ToPXSEl8UUDSnmYGn+0luRrI2j3e+sLolmUrsku8cBNV2Rf2IFhPEp16jlK/FSw0CWe5raWU/+Q
+	IYygZKW+BuSL01cV6HWqwbERGW5xu1eUNF6mY5nH9JUR2ZjtI9Wh020liIjDqI3ZNkA==
+X-Received: by 2002:a17:90b:4a47:b0:3bb:fd09:9f0b with SMTP id 98e67ed59e1d1-3bbfd09a268mr10750178a91.57.1798456484857;
+        Mon, 28 Dec 2026 03:14:44 -0800 (PST)
+Received: from phuc-desktop.. ([183.91.15.56])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce472a28a66sm4472905a12.13.2026.12.28.03.14.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 03:14:44 -0800 (PST)
+From: phucduc.bui@gmail.com
+To: Mark Brown <broonie@kernel.org>,
+	Heiko Stuebner <heiko@sntech.de>,
+	linux-rockchip@lists.infradead.org
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	Sugar Zhang <sugar.zhang@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	cassiogabrielcontato@gmail.com,
+	linux-sound@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	bui duc phuc <phucduc.bui@gmail.com>
+Subject: [PATCH v3 0/3] ASoC: rockchip: rockchip_i2s: Improve runtime PM clock management
+Date: Mon, 28 Dec 2026 18:14:23 +0700
+Message-ID: <20261228111426.153806-1-phucduc.bui@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <de073fa0-f188-4a81-aefd-70f7dd0327bd@foss.st.com>
+Content-Transfer-Encoding: 8bit
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_031446_232900_8F04830B 
+X-CRM114-Status: UNSURE (   8.62  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,124 +108,49 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Fri, Dec 11, 2026 at 07:43:22PM +0100, Patrick DELAUNAY wrote:
-> > Same comments as before, as previous explanation was unreadable. Please
-> > respond using "normal" email clients, so text is properly wrapped.
-> >=20
-> > I understand zero from this:
-> > https://lore.kernel.org/lkml/7493faea-092a-412b-8332-8fd68d20057e@foss.=
-st.com/
-> > because it is just one big flow of text.
-> >=20
-> > This device does nothing, your drivers do nothing. Express the
-> > dependency of devices on final power domains without intermediaries.
-> >=20
->=20
->=20
-> I understand your concern. Let me clarify what the D1 domain represents
-> and why I added it.
->=20
-> D1 is a real hardware power domain in PWR, powered by VDDCPU, and it
-> includes the Cortex-A35 cluster. The corresponding power switch is
-> managed by OP-TEE, not by the Linux genpd node.
+From: bui duc phuc <phucduc.bui@gmail.com>
 
-Then please point me to driver code which talks with Optee when this
-domain has to be turned on/off.
+Hi all,
 
->=20
-> STM32MP SoCs have a functional dependency: for devices assigned to
-> CPU1 (the Cortex-A35 cluster), RCC provides the required clocks only
-> while the cluster is active. These devices are otherwise powered by
-> VDDCORE and belong to the PWR D2 domain, which is not represented in
-> the Linux device tree.
->=20
-> The wake-up path is separate from this clock dependency. For example,
-> a USART wake-up interrupt is routed through EXTI1, which belongs to
-> ret_pd. During S2Idle, ret_pd must remain active for wake-up, while
-> cluster_pd should be allowed to power down so that the system can enter
-> Stop1.
->=20
-> With the current PSCI/genpd behavior, attaching the USART directly to
-> cluster_pd also propagates its active wake-up requirement to
-> cluster_pd. As a result, cluster_pd remains on and Stop1 cannot be
-> entered.
->=20
-> The proposed d1_pd represents only the clock dependency: the device
-> depends on d1_pd, which is a child of cluster_pd. The device's wake-up
-> path goes separately through EXTI1 to ret_pd. This allows ret_pd to
-> remain active for wake-up without keeping cluster_pd active.
->=20
-> The expected S2Idle states with the added D1 domain are:
->=20
-> - When device wake-up is disabled:
->    - Device PM state: suspended
->    - d1_pd and cluster_pd: OFF
->    - EXTI wake-up: disabled
->    - ret_pd: OFF
->    - PSCI idle mode: LPLV-Stop1
->=20
-> - When device wake-up is enabled:
->    - Device PM state: suspended
->    - d1_pd and cluster_pd: OFF
->    - EXTI wake-up: enabled
->    - ret_pd: ON
->    - PSCI idle mode: Stop1 or LP-Stop1
->=20
-> The CPUIdle states with the added D1 domain are:
->=20
-> - When the device is active:
->    - Device runtime-PM state: active
->    - Device interrupt: any
->    - d1_pd, cluster_pd and ret_pd : ON
->    - PSCI idle mode: N/A (Run)
->=20
-> - When the device is suspended and its interrupt is disabled:
->    - d1_pd and cluster_pd: OFF
->    - EXTI runtime-PM state: suspended
->    - ret_pd: OFF
->    - PSCI idle mode: LPLV-Stop1
->=20
-> - When the device is suspended and its interrupt is enabled:
->    - d1_pd and cluster_pd: OFF
->    - EXTI runtime-PM state: enabled
->    - ret_pd: ON
->    - PSCI idle mode: Stop1 or LP-Stop1
->=20
-> In CPUIdle, the expected behavior is unchanged. In S2Idle, this
-> separation allows Stop1 to remain available when the device's wake-up
-> source is enabled.
->=20
-> I agree that the Linux genpd node may look like an unnecessary
-> intermediary. Is there a way to represent these separate clock and
-> wake-up dependencies without it, using the current genpd/PSCI model?
+This series moves hclk management to runtime PM so it can be disabled
+while the device is suspended, reducing power consumption. It also
+fixes a few issues in the error paths.
 
-That's long text, readable, but unfortunately way past my allocated time
-for one email. So I fed it to Claude and it agrees - this does not
-represent hardware and it is instead a driver workaround.
+Compile-tested only.
 
-Below is Claude's slop-reply, maybe useful, maybe not:
+Link v1: 
+https://lore.kernel.org/all/20261223053905.184995-1-phucduc.bui@gmail.com/
+Changes since v1: 
+ - Set the regmap to cache-only mode in probe()
 
- - In hardware, these peripherals live in D2 (VDDCORE), not D1.
-   Describing them as D1 consumers is wrong for that reason alone.
- - The "clock only while the cluster is active" dependency belongs to
-   RCC, or the clock provider. It isn't a power domain property of the
-   peripheral.
- - If attaching wakeup devices to a PSCI cluster domain wrongly keeps it
-   on, fix it in genpd or PSCI: the wakeup flag handling, or a way to
-   say the wakeup path is EXTI =E2=86=92 ret_pd (for example, the EXTI or
-   irqchip side holding ret_pd). Don't add a fake domain to DT to dodge
-   the flag.
- - DT has to describe hardware. A node that only exists to steer Linux
-   suspend policy fails that test.
+Link v2: 
+https://lore.kernel.org/all/20261223125105.4862-1-phucduc.bui@gmail.com/
+Changes since v2: 
+ - Add Heiko Stuebner's Reviewed-by tag.
+ - Add a blank line between the two clk_prepare_enable() calls.
 
 Best regards,
-Krzysztof
+Phuc
+
+bui duc phuc (3):
+  ASoC: rockchip: rockchip_i2s: Restore regcache cache-only mode on sync
+    failure
+  ASoC: rockchip: rockchip_i2s: Fix unbalanced clk disable on probe
+    failure
+  ASoC: rockchip: rockchip_i2s: Let runtime PM control hclk
+
+ sound/soc/rockchip/rockchip_i2s.c | 26 ++++++++++++++++++++++----
+ 1 file changed, 22 insertions(+), 4 deletions(-)
+
+-- 
+2.43.0
 
 
