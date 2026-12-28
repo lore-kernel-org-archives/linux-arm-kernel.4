@@ -2,94 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10366606A335
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:46:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30301606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 16:47:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rkj5zWBC;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Ou6orIKJ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OGoCSOVM;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=GFh+ly18
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=Gp8uCT1iG/rlHqvuQfEY7Ir3kSrRn5ORvot3gS8y2BU=; b=Rkj5zWBCDPSvf/PT8C2L9K7XN8
-	Ypi76gzRBgKUMtVB1Nej/nyLNikCU4MQwOeczHwpoJHq1U+Ea1jB2x0DGJHyNDF9pMWftgtQs8BZf
-	/1Kj05OLOtbLijIKCNiKDncGGAB6SQU4nSpfCeA1lbQhagWXHRpBzeA6aRmva6sTclF9mw1dZadSO
-	f1/M858VWAP1YpeZCcEGc6hOMBJ1e1LhJulqbxp3l15KarmBhbj9Gh1bQ2uMhM7zBWhCpxKpQQjKv
-	GzoNkfgwi3V1+oRaw/Wc9uHO0VDGSF77IOT48AicKfiBXieITqA4W16ASnAoWOvpWkD63VTMpQwec
-	Lb4NAq+w==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=C5MjLP5TZVeJ7uExk832vG6OXpwqZPWEfjB+fBaED+w=; b=OGoCSOVMMQa+i5
+	UlrYTFa8l8iuQpZ8V7VpoqZVX27H3ZqWsY77jXCWzEZGN1UfooJUOAKCKqy8dE6kxlUYb3/NDLGBJ
+	448hmwKYk6D4SOY0GNcGN68nn7v/NCQqVMdwvlsTdLdTRw+jls1NfnuI8Fi+sCWSVWFNZeSmExFX/
+	B9jy3hHOBZeeoafZvUli2PovuZCsdaXB1/jyfXEa8XYa7oqenqMO1Bd5d1igiutXA3XlrXNetvWzo
+	KPdiKNgEsO5m/AqhRMEJPdjdFPDqhFAZD7GKhL/neGDqzLrkTV3S9srkIlspuBDk4QXL+gZEf/b+D
+	0kgsPniKRZAmfei/jQ6A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDrq-00000002aj2-0sxT;
-	Mon, 28 Dec 2026 16:46:38 +0000
-Received: from mail-ed1-x52e.google.com ([2a00:1450:4864:20::52e])
+	id 1xiDsC-00000002apq-0Ciw;
+	Mon, 28 Dec 2026 16:47:00 +0000
+Received: from mail-ed1-x52c.google.com ([2a00:1450:4864:20::52c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiDrk-00000002ah9-04mZ
+	id 1xiDro-00000002aiR-0max
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 16:46:33 +0000
-Received: by mail-ed1-x52e.google.com with SMTP id 4fb4d7f45d1cf-6d695597f12so3344943a12.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 08:46:31 -0800 (PST)
+	Mon, 28 Dec 2026 16:46:40 +0000
+Received: by mail-ed1-x52c.google.com with SMTP id 4fb4d7f45d1cf-6de3e578338so720992a12.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 08:46:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1798476390; x=1799081190; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Gp8uCT1iG/rlHqvuQfEY7Ir3kSrRn5ORvot3gS8y2BU=;
-        b=Ou6orIKJkYEyXGyP+6d88e8jYlLIqf5w8geGhnB9ANT9nTkJkw9ujs2XXhy2CSux6l
-         eCResn0UnBcJqghItm/NMveQGb/Dxjfqj31PVhujv051V0VrwLHGUEQLsscTAiMxBhMr
-         7cGedg/KNPBhXhSn0vnsbk8Epr0O8mc6Bjmt2IRz1qwxIuz0u9AmbxgBMsjwOj6IoJjP
-         unLxLNIGM875VXabh9vTISabzlHyNr1wFBeJ8XVz+MWylf8rGq71lKsLRKeKGqDPWuht
-         XsN39Gors7rEa9uUQscGDdzOX5X8FrU14iVjwF2HrYEO5MzhnljM3NbUmOvvQ8homsdX
-         pi0A==
+        d=linaro.org; s=google; t=1798476394; x=1799081194; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=C5MjLP5TZVeJ7uExk832vG6OXpwqZPWEfjB+fBaED+w=;
+        b=GFh+ly18QNOmBe0AWQH6SKvLMbZBdVZrCTyNA4pE7lC0m0uONUcGsSOJLbcIBfAd89
+         M/7/s8lkwzScxnC6+zD7RyAc5WJ7VGZk7fJgkyg5ZTqlIyh6+TTSTOvzA79AxAoESXzU
+         YpSdoptH34NcYbfeoDhXeQ/etH0cfRuKwt106v0nea5k7DY+ya9AVl66F/3QCint/vEd
+         mg7GBkWwXUkAzkFgMZ48Q7jOGRLCDbOhohi9EW9Z0S5QSLT/aJnth06e39RhZ8hWqBDB
+         gTBTdTAXEavfw71B0CCDiiCbUX0ZYeRKRn3XLbGGrBAtCvJX1YpKSDXzBpKltfImZ/j+
+         d6vg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798476390; x=1799081190;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Gp8uCT1iG/rlHqvuQfEY7Ir3kSrRn5ORvot3gS8y2BU=;
-        b=M8qBHQxGKIWYPz/iLny8nNg3O2OOCmDHBtiIEfTTZESobUoICZGUj9yffg2v0d0+rc
-         ZhtItcNfgUcuA5TATckAmpxk2N+tZlPdRZKgyyWALNvcShZX6goaqCyodWhK+oGnUK5r
-         GZ3Ppzd56IFkURtpwupp3hNklZ22GHCoh6FJzkG3CFnpF+0rQH6mtgQL2CP4wwRxvqEu
-         fd/4TwKrgcpNUX3H/tQa3zEjFdTgKXjQXRUgjIKnQoSU13j9WpTtwjoWlmlucgpZRG+J
-         0wI4fENGgzAeCViy1j8PaU5A1vTIV3dyiVA4lCPFvuEQah+5FpvAAYbpQ6yqVAEp4Eo6
-         txEQ==
-X-Forwarded-Encrypted: i=1; AL+hErEpHtysslNpZIjMd4QYVMfNmdn1U20BJt1K9udx9k3n6S7A1ANmM8+CIm74AhuGzSmUhiOCIZp+kZLxmQgTwtwU@lists.infradead.org
-X-Gm-Message-State: AB4q+uG6p6Li4uXARBfeSy03rtR7ZmMwCYOw4SjNCDJmosa02LRu7YKd
-	CNiz62HncYWkVi555gkXOR8BXK9xQ7DJLb2UOxwvsWuw7absMdXxFHNElaayeqDrAkA=
-X-Gm-Gg: AZFdTZd0qxe9f1ATkfkMymHLtosz+x558+i/4TM+SbTl65mBYnxxgnNlC5AUCGBedH6
-	wQY3L1ZMqTWYvEd+mmIgpxMoE/OFfIHnMFlKsIbd0TyImptfnmQleHsGiRuh3yUa9kAv6IkqdAs
-	qrh0CuOLg8oZAKWRfzEStJgdeqPMqgEupjh8yri1+P6dG7lyiKVJX0/sqMq6rSefTgFQ2wJpeOZ
-	v6F1MtFh6YnLewHI1Nr9p1wkFNGxNrtWpEr3uiihJ4EDKRCrws6Z3VJSfYFhhNQhj2vA9X1pYra
-	Sso8tjtiiXDshz6dXbVrKOpmsmcrT2JRbT5sobe382/M7yoania1CxkBaVkPisBEU70Fu6MHfGU
-	Tc8Ly+20SMtusn52qELsG0bvFlDd8AQ63Z9FQpULflxiwEZvjMbb94O4Pv5+42gnqvIINDj6IHF
-	ExaC4BX/r/kzKi1XgP13/laPpWOuiBJ1lRgGTh3qSrFZzbcQxd/KM6DnIcC2E4w7U+KH4/eO5JU
-	3CWkohQzchVaxSW4G+kDuc2xP4xL7H6YXlQLfmja0YOFLvnKhE2xhll4lQ0HVa+P/8R/Omfesjs
-	zH4FFcDpsaosD/B8Im7GnDy1VISzAwmh0jSnh38vP3E4JuoyOMKIqL3lknjwr5WT6TqR5/cBPii
-	L9uj+Qp1SPGYouvKAIOURLevMaCBvB4BQuvg7qy0=
-X-Received: by 2002:a05:6402:916:b0:6d2:398c:34e7 with SMTP id 4fb4d7f45d1cf-6d2fef25edfmr11080731a12.15.1798476389999;
-        Mon, 28 Dec 2026 08:46:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798476394; x=1799081194;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C5MjLP5TZVeJ7uExk832vG6OXpwqZPWEfjB+fBaED+w=;
+        b=WABsn1E1xZuV8CbHlKYmgI7morMWhW+7vLC1vvEKSLlgY6iSj/+kL8ByjTVI9gJyMr
+         Ci4ys2AJcwSq97LoWIHhSFK8NJPy6ttwRaiY1spCCZqP9eicsJgVw+x8g7u0t8khhTzG
+         n2q6oIlL3PzgXvA7BocdBWbuh3Hz8YIp1mD1puuaw4uXgu1UGBO+XaaN4LX5Aj1k61cq
+         E17Npd5iievaHVlF79PVWv8SIQXt3WeAogAVbM/obQBdNXN6Ny5+BCCTrQ31Gk6OWkqc
+         xmGnNkzUNahRARV0dpBFn0sRa6Xk8aXLPr0Nbm5ojhApIA8E/tSX4ktVrxvCiLRQHYJO
+         Rm9g==
+X-Forwarded-Encrypted: i=1; AL+hErEEGgLUl2TpKT5qIOyTYlL0wsOLoxfT6CsxPIa8PkoHv8jPdSTqCWXYrVtsaDr0jeJczlNTRbX7jijsXUznmJxE@lists.infradead.org
+X-Gm-Message-State: AB4q+uG1UtnXSTTRQTEU+n/DQhK5G84eRXdi4Faxw2JMW4VlTmlLU2qo
+	2SEsibKOy4X0t2EDnYbRCvDtWF06mJ72wD9Mi1YC0qytexYPuTR50O4xmDqwk4dSwzk=
+X-Gm-Gg: AZFdTZeISfgmditKZ8uXoMo583Yvqa3SFf1fmISD5KfB86w5xX014SvK90a7+WJZxhb
+	24eO4wm2FFB2Brs7Hm/BaAfhYAkXhyBiquloidvgcEx7kMXl0WkTlhrDh3OO6h38cLaxO+rBM8M
+	iORNTxS83vvzRUIC3qTiSgzpL/eAOZ+HsM/zzqCqvemM4MWY/Y041OXIBeKvCoB4xYu1wb7IL0e
+	QIQ8LMby8mTKD0o/wAmeoqt1v4o0IMwadaSQKxDNsK0KTzC7BqPt8Npxzf6t53DdT5kaiCiBb81
+	hVCGUUiN6WsryfvrAJz6XLj96ew1WeNr5p5NqVtsE1gWcU+1uRb0xNA/MgO+t/nSd83Xdb1qCet
+	JAtOJ0QnsLZrM4Eyk2hBP0T+h0/v2Mrot1gwlWnvWws/BVKRcCvbBQdMDTHVCrEyQn9d9NRNPUr
+	kvTZbMug4HPpzrN3LEfhQGefAPJ0lAsGHO0w88oLtf6wV4dXEnJcRZpvs2w6CgtjYBlmHFKZEOF
+	7OF7y87VDC6WBdCpNpQdmB6AdDbnVPQYrWvd5QKbyki6X7klvhzkG9Tbr7T0REdkOmDkPoHcbGG
+	oiqyzunEj6czoaE/GGAlRzw6A7GwZ6Ul77ubyF5ku4fzwFXQOXENPaF6hegRD26Xoqvv8ZYMcCQ
+	vOuzi+IW4LOacLpEibsIPlfqCy+yclV6vsJtLagY=
+X-Received: by 2002:a05:6402:916:b0:6c6:e89e:ad13 with SMTP id 4fb4d7f45d1cf-6d2fed38233mr10687231a12.13.1798476394179;
+        Mon, 28 Dec 2026 08:46:34 -0800 (PST)
 Received: from puffmais2.c.googlers.com (226.124.90.34.bc.googleusercontent.com. [34.90.124.226])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d5c4af2867sm4246729a12.33.2026.12.28.08.46.28
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6d5c4af2867sm4246729a12.33.2026.12.28.08.46.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 08:46:28 -0800 (PST)
+        Mon, 28 Dec 2026 08:46:33 -0800 (PST)
 From: =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
-Subject: [PATCH v10 0/3] dt-bindings: soc: google: add GS101 DTZPC and PMU
- power-domain bindings
-Date: Mon, 28 Dec 2026 16:46:25 +0000
-Message-Id: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+Date: Mon, 28 Dec 2026 16:46:28 +0000
+Subject: [PATCH v10 3/3] dt-bindings: soc: google: gs101-pmu: allow power
+ domains as children
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAGGSMmsC/3XSS04DMQwG4KugrAmy8w4r7oFY5DXTIJipJu0IV
- PXuZIpKU0UsHeXzb0s+kZKWnAp5fjiRJa255HmqBcLjAwk7N42J5lgfCAOmkDFOvaBjQUC6/zx
- Sn6eYp7FQy4010iQTwZBq90sa8tel8evbb12O/j2Fw9Zs+7HL5TAv35fkFbd/W4ZEAHUNiHRFC
- nSA4CEAJqf9y0ee3DI/zctItr4ra6VtJKuSD8Kp6JkbuO0kbyS2mbxK7Tloq7lVSXdSXKUCZKa
- Rosrgk/ZROgEKOilvkoFspKwyxSRsiF5qpzqpbpLfSVWlCd5KHtBpxjupW9nuqasEPuigrZLey
- U6aRmK7p6mSCZSMCwUe+z3tn6w3o/65mdVuo3MTdRQWQrwf4Hw+/wDwvtFIngIAAA==
-X-Change-ID: 20261223-b4-gs101-pmu-bindings-9389858e8d08
+Message-Id: <20261228-b4-gs101-pmu-bindings-v10-3-7147996543f4@linaro.org>
+References: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
+In-Reply-To: <20261228-b4-gs101-pmu-bindings-v10-0-7147996543f4@linaro.org>
 To: Krzysztof Kozlowski <krzk@kernel.org>, 
  Alim Akhtar <alim.akhtar@samsung.com>, Rob Herring <robh@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, 
@@ -102,8 +97,9 @@ Cc: Peter Griffin <peter.griffin@linaro.org>,
  =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_084632_118985_67801A67 
-X-CRM114-Status: GOOD (  15.42  )
+X-CRM114-CacheID: sfid-20261228_084637_461500_3D19CBB5 
+X-CRM114-Status: UNSURE (   9.84  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,118 +119,121 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Power domains on Google GS101 are implemented in the PMU and should be
+modelled as child nodes of the PMU.
 
-This series prepares the Google GS101 SoC DT bindings for power domain
-support:
-* add the Distributed TrustZone Protection Control (google,gs101-dtzpc)
-  binding,
-* split google,gs101-pmu out of samsung/exynos-pmu.yaml into its own
-  binding file, and
-* allow power-domain@ child nodes under google,gs101-pmu.
-
-Dual-licensing request (patch 2):
-Patch 2 splits google,gs101-pmu out of GPL-2.0 exynos-pmu.yaml into a
-new google,gs101-pmu.yaml licensed under (GPL-2.0-only OR BSD-2-Clause)
-per DT binding guidelines. Krzysztof Kozlowski and Peter Griffin, please
-provide your Acked-by for dual-licensing the copied and moved lines
-(reboot-mode, syscon-poweroff, syscon-reboot,
-google,pmu-intr-gen-syscon, the reboot-mode pattern, and
-unevaluatedProperties).
-
-Merge plan:
-These patches were previously part of the v8 pmdomain series [1] and
-have been split out here for the Samsung SoC tree alongside the
-companion series "pmdomain: samsung: add support for Google GS101" [2]
-for the pmdomain tree. Both series can be merged independently in any
-order without an immutable branch. Applying only this series introduces
-no build, dt_binding_check, or dtbs_check warnings and leaves existing
-GS101 behavior unchanged. Only the follow-up GS101 DTS update adding
-the DTZPC and power-domain nodes depends on both series having landed.
-
-Link: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org [1]
-Link: https://lore.kernel.org/r/20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org [2]
+Allow power-domain@ child nodes (requiring compatible) and the
+corresponding ranges, #address-cells, and #size-cells properties.
+Conditionally require ranges, #address-cells, and #size-cells when any
+power-domain@ child node is present, and link them via dependentRequired
+so partial bus properties without children are also caught while
+existing GS101 DTS files without power-domain children continue to
+validate cleanly.
 
 Signed-off-by: André Draszik <andre.draszik@linaro.org>
 ---
-Changes in v10:
-- patch 3: drop optional samsung,dtzpc from the google,gs101-pmu.yaml
-  example to fix standalone dt_binding_check (dt-core.yaml) under newer
-  dtschema, as samsung,dtzpc is defined in the companion pd-samsung.yaml
-  series (Krzysztof, DT bot)
-- Link to v9: https://patch.msgid.link/20261226-b4-gs101-pmu-bindings-v9-0-838d7d490cd5@linaro.org
+ .../bindings/soc/google/google,gs101-pmu.yaml      | 62 ++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
 
-Changes in v9:
-- split out from the pmdomain series (Krzysztof)
-- patch 1: fix TruztZone typo and trailing period in title (Sashiko),
-  update SPDX identifier, order reg before clocks, use 4-space example
-  indent without unused label, and collect Peter's v7 Reviewed-by
-- patch 2: carry over upstream exynos-pmu.yaml updates, drop redundant
-  "binding" from subject, list omitted properties in commit message and
-  add syscon-poweroff/syscon-reboot to example (Krzysztof), add trailing
-  '#' to syscon-reboot-mode $ref, and collect Peter's v7 Reviewed-by
-- patch 3: require #address-cells, #size-cells, and ranges only when
-  power-domain@ children exist (Krzysztof, Sashiko), require compatible
-  on power-domain@ children, order ranges before #address-cells and
-  #size-cells, fix self-referential samsung,dtzpc phandle (Sashiko), and
-  drop Rob's v8 Reviewed-by and Peter's v7 Reviewed-by due to schema
-  rework
-- Link to v8: https://lore.kernel.org/r/20260318-gs101-pd-v8-0-241523460b10@linaro.org
+diff --git a/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml b/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
+index 9974941af439..4b48da7f1fbb 100644
+--- a/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
++++ b/Documentation/devicetree/bindings/soc/google/google,gs101-pmu.yaml
+@@ -16,6 +16,14 @@ properties:
+   reg:
+     maxItems: 1
+ 
++  ranges: true
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 1
++
+   reboot-mode:
+     $ref: /schemas/power/reset/syscon-reboot-mode.yaml#
+     description:
+@@ -45,11 +53,47 @@ properties:
+     description:
+       Phandle to PMU interrupt generation interface.
+ 
++patternProperties:
++  "^power-domain@[0-9a-f]+$":
++    type: object
++    description: Child node describing one power domain within the PMU
++
++    additionalProperties: true
++
++    properties:
++      compatible:
++        const: google,gs101-pd
++
++    required:
++      - compatible
++
+ required:
+   - compatible
+   - reg
+   - google,pmu-intr-gen-syscon
+ 
++dependentRequired:
++  ranges:
++    - "#address-cells"
++    - "#size-cells"
++  "#address-cells":
++    - ranges
++    - "#size-cells"
++  "#size-cells":
++    - ranges
++    - "#address-cells"
++
++allOf:
++  - if:
++      not:
++        patternProperties:
++          "^power-domain@[0-9a-f]+$": false
++    then:
++      required:
++        - ranges
++        - "#address-cells"
++        - "#size-cells"
++
+ additionalProperties: false
+ 
+ examples:
+@@ -57,6 +101,9 @@ examples:
+     system-controller@17460000 {
+         compatible = "google,gs101-pmu";
+         reg = <0x17460000 0x10000>;
++        ranges = <0x0 0x17460000 0x10000>;
++        #address-cells = <1>;
++        #size-cells = <1>;
+ 
+         google,pmu-intr-gen-syscon = <&pmu_intr_gen>;
+ 
+@@ -70,4 +117,19 @@ examples:
+         syscon-reboot {
+             compatible = "google,gs101-reboot";
+         };
++
++        pd_g3d: power-domain@1e00 {
++            compatible = "google,gs101-pd";
++            reg = <0x1e00 0x80>;
++            #power-domain-cells = <0>;
++            label = "g3d";
++        };
++
++        power-domain@2000 {
++            compatible = "google,gs101-pd";
++            reg = <0x2000 0x80>;
++            #power-domain-cells = <0>;
++            power-domains = <&pd_g3d>;
++            label = "embedded_g3d";
++        };
+     };
 
-Changes in v8:
-- correct use of ranges in google,gs101-pmu (Rob)
-- Link to v7: https://lore.kernel.org/r/20260306-gs101-pd-v7-0-03f7c7965ba5@linaro.org
-
-Changes in v7:
-- really be consistent with quoting in google,gs101-pmu (Krzysztof)
-- drop invalid tested-by tag on google,gs101-pmu patches (Krzysztof)
-- Link to v6: https://lore.kernel.org/r/20260305-gs101-pd-v6-0-8cb953c1a723@linaro.org
-
-Changes in v6:
-- collect tags
-- google,gs101-pmu: update commit message footer to clarify that while
-  old/existing DT are now incomplete, they'll be updated once binding
-  is accepted.
-- Link to v5: https://lore.kernel.org/r/20260205-gs101-pd-v5-0-ede49cdb57a6@linaro.org
-
-Changes in v5:
-- no changes to these bindings
-- Link to v4: https://lore.kernel.org/r/20260128-gs101-pd-v4-0-cbe7bd5a4060@linaro.org
-
-Changes in v4:
-- rebase
-- DTZPC related changes
-- Link to v3: https://lore.kernel.org/r/20251016-gs101-pd-v3-0-7b30797396e7@linaro.org
-
-Changes in v3:
-- use additionalProperties, not unevaluatedProperties in patch 2
-- fix path in $id in patch 2 (Rob)
-- drop comment around 'select' in patch 2 (Rob)
-- collect tags
-- Link to v2: https://lore.kernel.org/r/20251009-gs101-pd-v2-0-3f4a6db2af39@linaro.org
-
-Changes in v2:
-- move google,gs101-pmu binding into separate file (Krzysztof)
-- collect tags
-- Link to v1: https://lore.kernel.org/r/20251006-gs101-pd-v1-0-f0cb0c01ea7b@linaro.org
-
----
-André Draszik (3):
-      dt-bindings: soc: google: add google,gs101-dtzpc
-      dt-bindings: soc: samsung: exynos-pmu: split out google,gs101-pmu
-      dt-bindings: soc: google: gs101-pmu: allow power domains as children
-
- .../bindings/soc/google/google,gs101-dtzpc.yaml    |  42 +++++++
- .../bindings/soc/google/google,gs101-pmu.yaml      | 135 +++++++++++++++++++++
- .../bindings/soc/samsung/exynos-pmu.yaml           |  27 -----
- MAINTAINERS                                        |   2 +
- 4 files changed, 179 insertions(+), 27 deletions(-)
----
-base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
-change-id: 20261223-b4-gs101-pmu-bindings-9389858e8d08
-
-Best regards,
---  
-André Draszik <andre.draszik@linaro.org>
+-- 
+2.98.0.rc2.307.g244b56dba8-goog
 
 
