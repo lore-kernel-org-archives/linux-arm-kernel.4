@@ -2,91 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CF5606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56374606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:40:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a5S3ex0x;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=X8C7RCsE;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BR02Wyiy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
-	Cc:Subject:To:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=; b=a5S3ex0xiO/2VtCHYgpFv9t+tf
-	iNXelNWhdmKYGWmcSZ+CVzYDErnpGOweqEmYAh3Mj9lnmC/zk1jZu0z9XAhNaj1g1qEy1zmN8Si8T
-	DWdidiiUXDMWvkV7QPZtyTX6bXPYsPjaT27tUBvEK46Yi/5UqEhPtyeCJsuQnS9Sr9HPFXniWOD1r
-	qMLxkcnuwWudDGiE4kUQ/sAl8rosoEA/QQ74GA8Fnz42R5HK9oiNcyttFfF8vff475xfJTzwtUs4t
-	CQvJG7WGN9i1jeR0vuHcWvY4Dfa1T+56rUD1fiMnoQilyd0tBM1K4t4j2UPOm8Csn69vxNcOCyULl
-	5q5TvZwQ==;
+	bh=bw22fJcFo476yigkSSfPWWTnlFlN1OrJ7h0G2Y3u19k=; b=X8C7RCsEuAI0LQvv1A+bAvUPGn
+	uO5XceFCkY8BmT5yajUwAvhLOZ4xvc0E9eUCwTPdY48ajWihGNbNjxsESkMB/jVLfxpz0wZJRGsRK
+	Db7S6jbHQ04DnDOd91qJUTKXQoHsWrMd+rmV7imKPrr3wj1lE1VTpYVKTT4pK3AFYqLZNdAv5ba69
+	Sh10Jc32Zztu97g92uG+/Tq+dR7ECUfgyE6diplJiZD3uDoYSs9gmRN3eKY+PQResOH+8z4RfreLU
+	ozyGAkWoEeayBszz/d7X+fYW21fcneIENNlJigo9BG8llxgspWh+5mxypAVM/xqrh1smhmDALHmI/
+	0KkwESkA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi89C-00000001wIM-0a2A;
-	Mon, 28 Dec 2026 10:40:10 +0000
+	id 1xi89r-00000001wbT-1OWn;
+	Mon, 28 Dec 2026 10:40:51 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi893-00000001wDo-06wS;
-	Mon, 28 Dec 2026 10:40:01 +0000
+	id 1xi89q-00000001wb1-2Gbo
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 28 Dec 2026 10:40:50 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 73DBF440FE;
-	Mon, 28 Dec 2026 10:40:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17451F000E7;
-	Mon, 28 Dec 2026 10:39:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 4FDAB41B71;
+	Mon, 28 Dec 2026 10:40:50 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 399DC1F000D9;
+	Mon, 28 Dec 2026 10:40:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454400;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=QlWn44XLsaOMTThkq7Zmt+kKdOrRiqB9JYsojLL25EbVr+xYZw3wgnhrfVY28MP0B
-	 TWHIgPpMIiUZtP+pgsIsSTeKXLYvTmXA31wYGbSe8r587/or2BvWDmIR+m8wgw6CNI
-	 q03+drPuYxPZok6dwhjuAnJLqfj8kkZMsd414SOB36NEKPnEnA8g9gdYi9P56Ti+2D
-	 gnW2O27YJSJQW0FDMYx5W83Emmhmy5SkDhklKvstJ7VlE8jU/VEHW8C0eJFhhOu3eF
-	 jQtpf1CcTYGKO7pLczlPeXgSxwP5r9icnjIQylOBZ3R6C5B0LNDLm/nqph7lv4vMNL
-	 Km0Rr9xTrxs6Q==
+	s=k20260515; t=1798454450;
+	bh=bw22fJcFo476yigkSSfPWWTnlFlN1OrJ7h0G2Y3u19k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BR02Wyiy/vrWSJDcJ8fdJPaxZZo0n8/1+4eZ183Zdhodb0qFDI/g9nckqOCBmCyQG
+	 M+ztMf1Yyi6AKSnINfhEAMgHkCKWAay4OXhFxDHUn77G+O2qI6lGKjelGzAnVKhDaA
+	 kIDy/Siw3Rw4RTbZQhwkMs1R4bBU3uDMnBEPR0USOFoA/UskWT7Y6XmLOf8VFZvpTb
+	 1t7xOzyu0ArFu7l5pBG1sWOw6EAJMwYkkXRk3+joRVFy+JKCfTAcJk5XTKnWWFo7XZ
+	 47gxfr8kIdr5wHOuOEVMto1IeHq5SK1LnrNw7JCZ2enW62C77NdTIoNjWb2KF+PR9e
+	 3JvbWuTOXyW6g==
+Date: Mon, 28 Dec 2026 11:40:45 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
+Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
+	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
+	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
+	Alexey Klimov <alexey.klimov@linaro.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-pm@vger.kernel.org
+Subject: Re: [PATCH v9 8/9] pmdomain: samsung: implement domain-supply
+ regulator
+Message-ID: <20261228-burrowing-origami-rhino-aebb6e@quoll>
+References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
+ <20261226-gs101-pd-v9-8-82aed26e3e52@linaro.org>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c;
- micalg=pgp-sha384; protocol="application/pgp-signature"
-Date: Mon, 28 Dec 2026 11:39:56 +0100
-Message-Id: <DNWAVK26UXIS.1TPOBWP1H38H6@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261226-gs101-pd-v9-8-82aed26e3e52@linaro.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,104 +76,46 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+On Sat, Dec 26, 2026 at 08:29:01AM +0000, Andr=C3=A9 Draszik wrote:
+> Some power domains on Exynos are fed by a regulator rail and need
+> regulator control during power domain transitions. On Google GS101,
+> HSI0 (USB) is one example of such a power domain.
+>=20
+> Fetch the optional domain-supply regulator during probe and enable it
+> before powering on, and disable it after powering off (including when
+> exynos_pd_power_off() finds the hardware already off). If a domain is
+> already powered on at probe time, enable the supply after parsing the
+> DT access-controller resource and before issuing the probe SMC, so the
+> regulator reference count stays balanced across
+> regulator_late_cleanup() and the first power-off while DT validation
+> errors cannot toggle the rail.
+>=20
+> Track whether the supply is currently enabled by this driver so that:
+> - if restoring a domain off fails during exynos_pd_power_on() rollback,
+>   the supply is left enabled with a warning rather than cutting power
+>   to a domain that may still be on, without double-enabling on retry,
 
-On Fri Dec 18, 2026 at 5:38 PM CET, Miquel Raynal wrote:
-> Can you show me how to use those mode bits in the fspi driver? If you
-> can give me a diff that can be applied and writes nmodes and ndummy cycle=
-s
-> to the correct fields, I'll have a look. Don't bother about the external
-> details, just assume you get those two u8 variables as part of the
-> op->dummy structure, show me how you would use them.
+Driver should not handle the supply differently than standard usage. It
+seems you add now own counting just to work around the issue your code
+introduced in the first place - you handle callbacks non-atomically,
+thus now need to implement own reference counting.
 
-Totally untested/unverified:
 
---snip--
---- a/drivers/spi/spi-nxp-fspi.c
-+++ b/drivers/spi/spi-nxp-fspi.c
-@@ -652,16 +652,43 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
- 		lutidx++;
- 	}
+> - on driver removal after pm_genpd_remove() succeeds, a non-always-on
+>   domain with an active supply vote is powered off via
+>   exynos_pd_power_off() so the supply is released cleanly before
+>   devm_regulator_release() calls regulator_put() without cutting the
+>   rail under a live block (always-on domains or failed power-offs keep
+>   the rail enabled).
 
--	/* dummy bytes, if needed */
--	if (op->dummy.nbytes) {
--		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : =
-LUT_DUMMY,
-+	/* mode bits, if needed */
-+	if (op->mode.nbits) {
-+		u8 lut_op;
-+
-+		switch (op->mode.nbits) {
-+			case 1: lut_op =3D LUT_MODE; break;
-+			case 2: lut_op =3D LUT_MODE2; break;
-+			case 4: lut_op =3D LUT_MODE4; break;
-+			case 8: lut_op =3D LUT_MODE8; break;
-+			default:
-+				/* should of course go into spi_mem_supports_op() */
-+				return -EOPNOTSUPP;
-+		}
-+
-+		if (op->addr.dtr)
-+			lut_op |=3D 0x20; /* translate LUT_MODEx to LUT_MODEx_DDR */
-+
-+
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, lut_op,
-+					      LUT_PAD(op->addr.buswidth),
-+					      op->mode.value);
-+		lutidx++;
-+	}
-+
-+	/* dummy cycles, if needed */
-+	if (op->dummy.ncycles) {
- 		/*
-+		 * Can we always use DUMMY_SDR, even if address phase and data
-+		 * phase is in DDR mode? That would simplify things.  Assuming
-+		 * we can. Otherwise use DUMMY_DDR with ncycles * 2.
-+		 *
- 		 * Due to FlexSPI controller limitation number of PAD for dummy
- 		 * buswidth needs to be programmed as equal to data buswidth.
- 		 */
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, LUT_DUMMY,
- 					      LUT_PAD(op->data.buswidth),
--					      op->dummy.nbytes * 8 /
--					      op->dummy.buswidth);
-+					      op->dummy.ncycles);
- 		lutidx++;
- 	}
---snip--
+Best regards,
+Krzysztof
 
-I wouldn't conflate the mode bits with the dummy cycles. The mode
-bits has an actual value, thus it should be counted in bits along
-with the actual value.
-
-Dummy cycles are really.. just cycles, no matter if SDR or DDR,
-though some controllers as the fspi one might need to convert it to
-DDR half cycles, if you cannot mix SDR mode cycles with DDR
-address/data phases.
-
--michael
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI8fRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h5EQF/cJfo6NsRRHBQWZqB36kDP9RxzDMC7ysz
-ZX59j7g2CD1rYlkEwuepFwB6xVr3bcrAAX9KsCsCbjcLLpM3xDrii+iRX/6WJlbZ
-6KF7ebD3DIauW9xTZebEJ+gXz4vzAKOVnZI=
-=YFEw
------END PGP SIGNATURE-----
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c--
 
