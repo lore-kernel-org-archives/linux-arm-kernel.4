@@ -2,104 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A1C3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 15:25:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF191606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 15:35:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eqqPscRL;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=A9ZvadDY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZvchoTHn;
+	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=sAIHbmId
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=; b=eqqPscRLc9KmThnw3s4YMdViPi
-	GxCje6NSzEAq1Oc8gdNzzWnbHEFnIjKg4vdZRfEe3vGyoBzEboKbtLMlbWlIvokbeMRKxbLVhTBMU
-	xHF6XD8kxpyKO1uBeQMIsD8T4EUnVE5IAeG7+3SBSJRNyUFyeWzDxHqi7F7gVku6R1bh8e8edJ2P0
-	oWpQ0Hm9kMVylyFjGjXD3Ybg5lHLGZQlUnpWW3q2GAb+pXf7GpAj5E+iLOvXmkQX8q91oGUzJG0/K
-	9j6OZXPvJHBfyr9jZ7IGLs7q7AgPF1wNLm0FeTAqEspGdVF6KBJE6Zk4kg18APAEg2bXi/WIZipz+
-	vxhspO0g==;
+	bh=j3cAcuIXj23yscoMOz8KLW4bVmQdwtVBGbZJ5Bp009M=; b=ZvchoTHnnBV0DLQiBk9j3RdSK6
+	DJQ7zv60Q19ecf/uq7hMzcDtwbMH3HBs40nxt3YZuvZv7EgAhmu45WidtKjiPBojYF2KVfu08lBGc
+	i6+KuqFNn/ddqzlhrAmtEhxky73iK0nT1ybsIR6OCftkxGHeYqlUx6K7A8l5BKCL7KCxLRb9FuxF4
+	2ctRomGnYTndf01URKCz7KE5QTQb2GbeKX4+r7H3TwNgf9QFkJTzidWrcASLHZUin+Lks4DFBYHny
+	rDrmYIxnPmuyxkYw6sHv9hom5OOkL9IaM+fGP/vioMp+aZL5wPxlRIPw3LD1vZrt6JYbzjAIh2ksF
+	HwEi+1tQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiCbP-00000002VtY-2IbA;
-	Mon, 28 Dec 2026 15:25:35 +0000
-Received: from mgamail.intel.com ([198.175.65.21])
+	id 1xiClI-00000002WTf-39Lo;
+	Mon, 28 Dec 2026 15:35:48 +0000
+Received: from pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com ([35.155.198.111])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiCbM-00000002Vst-0Spj
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 15:25:34 +0000
+	id 1xiClC-00000002WSt-3aw1;
+	Mon, 28 Dec 2026 15:35:44 +0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798471532; x=1830007532;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=cx3DAKyUTxST5iOeIXsUk7es7yDzx8Yo4bNJwDZIqe8=;
-  b=A9ZvadDY3Td8ALbl1rVRXqhV6eg/ab9ymEapjipNqkar82KvC1aKOISk
-   1EEfSYkHWby3VUP/a84g8gRUzNLA+UyF93mBI+6PM8tD6d+kQmq/7nvgY
-   2fgjxTPevR25HeKOyHsUwXGeRPkVfrgV6u3UaW5OYzC2gGue9tNACFxYK
-   5bNNITp9dSBmCfwd3fJ0hFWmXiGOHL9A3N5upDe2MiYqfbvKaLlIoWWLl
-   +q7Lph8Ii2OR41XS4PnrJ0s1SzhkbzcVQ3OvUQX5zM7ZLjiMzC3X6dPu+
-   f9RlbekN19FzkrK638z7arZNBm7Wl9HWDThxX8v45G0dYxJbIh/J1AqxZ
-   w==;
-X-CSE-ConnectionGUID: S3Us7PjfSU60rTEJ+yU/Cw==
-X-CSE-MsgGUID: pMZQEtsVSIS+hfiaAN6DlQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12009"; a="7546612"
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="7546612"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 07:25:31 -0800
-X-CSE-ConnectionGUID: uRpkOcHqT1yovAbVOquLfg==
-X-CSE-MsgGUID: AYHUdhCQR02HoJBoUcoVuA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,132,1794902400"; 
-   d="scan'208";a="22206351"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by fmviesa013.fm.intel.com with ESMTP; 28 Dec 2026 07:25:25 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xiCbC-000000003l5-2yFD;
-	Mon, 28 Dec 2026 15:25:22 +0000
-Date: Mon, 28 Dec 2026 16:25:04 +0100
-From: kernel test robot <lkp@intel.com>
-To: Hongyu Xie <xiehongyu1@kylinos.cn>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: oe-kbuild-all@lists.linux.dev,
-	Linux Memory Management List <linux-mm@kvack.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>, Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org, kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev, linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org
-Subject: Re: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and
- nohz_full heartbeat monitor
-Message-ID: <20261228162355.WOG1AQKF-lkp@intel.com>
-References: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
+  t=1798472142; x=1830008142;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=j3cAcuIXj23yscoMOz8KLW4bVmQdwtVBGbZJ5Bp009M=;
+  b=sAIHbmIdgsdnzO0mtNFugRIMAQZ+mZFmGbL5E7DgfT/ex5XuPrFGqoED
+   fKx6FlExpzPQAUL44jHP5HwabfIq3f5Mkz9IYsrk3qR8Ys8RnTyjnobTT
+   vrGWajZ3ixrl30QfR4YEpSVgq7TwRvLuHcAvmpoQi7UNAFxmkblH/dcBv
+   vgWy33FNcim/pk/lKblZf47Pfm5BGY1yMG7jcY55sP4dOnt7Vu0BZdQCC
+   0xB3DOq6EuvGUtyaSXS04RNlCQOlyFG8hBFUngskGTlfNKCFfRgEmLJB2
+   tf081Dimpxbp5f/UfPoov2cloDd1B7OMxVKZ8vFM8fNHzVNJnnYtvO6w7
+   g==;
+X-CSE-ConnectionGUID: aWhReh18SE+LzfsRjdodeg==
+X-CSE-MsgGUID: zrQRlqyQRt+aI2SqazPBbA==
+X-IronPort-AV: E=Sophos;i="6.29,132,1794873600"; 
+   d="scan'208";a="38213015"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-009.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 28 Dec 2026 15:35:31 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:24179]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.17.185:2525] with esmtp (Farcaster)
+ id b10f0e28-bee4-4866-8523-babd4702f4bd; Mon, 28 Dec 2026 15:35:31 +0000 (UTC)
+X-Farcaster-Flow-ID: b10f0e28-bee4-4866-8523-babd4702f4bd
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Mon, 28 Dec 2026 15:35:30 +0000
+Received: from dev-dsk-ddinoiu-1a-72ab907a.eu-west-1.amazon.com
+ (172.19.107.143) by EX19D001UWA001.ant.amazon.com (10.13.138.214) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58; Mon, 28 Dec 2026
+ 15:35:28 +0000
+From: Damian Dinoiu <ddinoiu@amazon.de>
+To: Chris Down <chris@chrisdown.name>
+CC: Pasha Tatashin <tatashin@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+	Pratyush Yadav <pratyush@kernel.org>, Andrew Morton
+	<akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, "Catalin
+ Marinas" <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, "David
+ Woodhouse" <dwmw@amazon.co.uk>, Evangelos Petrongonas <epetron@amazon.de>,
+	<nh-open-source@amazon.com>, <liveupdate@lists.linux.dev>,
+	<kexec@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>
+Subject: Re: [RFC PATCH 00/13] liveupdate: cpu_preserve: Cooperative kexec for parked CPUs
+Date: Mon, 28 Dec 2026 15:35:16 +0000
+Message-ID: <20261228153516.79775-1-ddinoiu@amazon.de>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <ay7Bb6ZNOx8ZN1ji@chrisdown.name>
+References: <ay7Bb6ZNOx8ZN1ji@chrisdown.name>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261228055646.13626-7-xiehongyu1@kylinos.cn>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC004.ant.amazon.com (10.13.139.246) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_072532_212475_2F089A0E 
-X-CRM114-Status: GOOD (  13.39  )
-X-Spam-Score: -5.7 (-----)
+X-CRM114-CacheID: sfid-20261228_073542_978420_37DF0643 
+X-CRM114-Status: GOOD (  18.42  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -110,69 +95,53 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Hongyu,
+Hi Chris,
 
-kernel test robot noticed the following build warnings:
+Thank you very much for having a look.
 
-[auto build test WARNING on linus/master]
-[also build test WARNING on next-20261221]
-[cannot apply to groeck-staging/hwmon groeck-staging/hwmon-next groeck-staging/watchdog groeck-staging/watchdog-next arm64/for-next/core v7.4]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+On Fri, Dec 25, 2026 at 07:18:07PM +0000, Chris Down wrote:
+> I think the general approach is right. But I do have concerns about that
+> every CPU parked without a workload is now taken back at boot.
+>
+> Also this oopses at boot with BTI:
+>
+>     Internal error: Oops - BTI: 0000000036000002 [#1]  SMP
+>     pc : cpu_preserve_early_init+0x0/0x124
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Hongyu-Xie/watchdog-add-touch-budget-limit-to-detect-touch_nmi_watchdog-livelocks/20261228-135640
-base:   linus/master
-patch link:    https://lore.kernel.org/r/20261228055646.13626-7-xiehongyu1%40kylinos.cn
-patch subject: [PATCH 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
-config: i386-randconfig-2002-20261228 (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261228/20261228162355.WOG1AQKF-lkp@intel.com/reproduce)
+The cpu_preserve files are built with -mbranch-protection=none to
+prevent PAC key mismatch aborts, which also disables the BTI landing
+pads. Could you please give it another try with either
+-mbranch-protection=bti or CONFIG_ARM64_BTI_KERNEL disabled?
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261228162355.WOG1AQKF-lkp@intel.com/
+> Damian Dinoiu writes:
+> >This RFC presents cooperative kexec as a release mechanism, but it can
+> >also be packaged as a workload. The incoming kernel would then look for
+> >the CPUs that run the cooperative workload and release only those at
+> >boot. Cooperative kexec can also release the CPUs of other workloads,
+>
+> I'd do that. With this design the next kernel can't tell a CPU that is
+> waiting for it from one that was parked for something other reason, and
+> userspace cannot signal anything either :-) That seems bad.
 
-All warnings (new ones prefixed by >>):
+The next kernel does tell them apart by the capabilities in the mailbox:
+it releases only a CPU that waits in its park loop with CAP_COOP.
+Indeed, right now there is no mechanism that userspace can use to either
+set the capabilities or choose between different workloads. We should
+definitely add those in future iterations so that userspace will have
+full control over the behaviour.
 
->> kernel/watchdog.c:509:22: warning: 'watchdog_nohz_heartbeat_read_beats' defined but not used [-Wunused-function]
-     509 | VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-         |                      ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> kernel/watchdog.c:501:23: warning: 'watchdog_nohz_heartbeat_is_registered' defined but not used [-Wunused-function]
-     501 | VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-         |                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+I would still prefer to keep cooperative kexec as a release mechanism.
+It could be used in case a workload exits early, or even to release CPUs
+after boot. But it can be easily moved to a workload if needed.
 
-
-vim +/watchdog_nohz_heartbeat_read_beats +509 kernel/watchdog.c
-
-   500	
- > 501	VISIBLE_IF_KUNIT bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
-   502	{
-   503		if (cpu >= nr_cpu_ids)
-   504			return false;
-   505		return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
-   506	}
-   507	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_is_registered);
-   508	
- > 509	VISIBLE_IF_KUNIT u64 watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
-   510	{
-   511		if (cpu >= nr_cpu_ids)
-   512			return 0;
-   513		return atomic64_read(&per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
-   514	}
-   515	EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
-   516	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Damian Dinoiu
 
