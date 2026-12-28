@@ -2,90 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64813606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 549EA606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:13:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dienpZyE;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=QuRN7vvU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kAty1dAu;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yul2m1vx
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
-	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
-	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=e4a1znRIJHgplyS9vg5DHmENVNeVLrdenvRvjpRsBmQ=; b=dienpZyEIiU5xf
-	O2Wr8ZpoJQ/nWVvseXkPP39qOZp8w8heprjpr/RhizljOsSxHoxs7sY8kEQ535Tag+qFbdh5EJ3VD
-	boHw25hWVXPFk64VGAsnjAajcwhGd2Nj2URYSJJOu9HMolgCBUIaYgqGeYCRER0KDbRR2a1zhDTpo
-	CdoNThJXz2xGUcSs5fGCFsqDO1MaaKvVEyH3rZeyaglhgoz1Lw7lzqwsTkNtr+UJrvXsQwwx9M41v
-	cJT023RJilsdB1QtM22amkGJttd7tg3jzccroKTN9w3iyBCQu3z+G/ve5/W97Hi8XZWk/dWZsD077
-	KVpcjCmOBiPTQ4UtLClw==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
+	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=94lUN8bDDtuBa6EcsSilS3ae5elzj4LtuiDLL0V47D0=; b=kAty1dAuWbzUdmzP+3aIVRBChV
+	aj+rf1SaRfWCmuqynOAd0kvOT9AKkyXfT+En04CF4dD3vEzAjyt+g1zgm9VogJ1HzYNiq9G9byIqq
+	053zW/zNaQaYFuloAG5Nn3/MSo/GOTcp7DT73PNg3ruwiaDrBNw9ux3SciYcviiiECcqPoI25uG5X
+	Iu+muMMtUsCgib6frzUHAeCiaeOv//Z2rdFo59tEzQmzZCT52hjdHSR+xhuwG1ZjfMqh4FsocG31y
+	DqTL+rr1Dog9TVh2Zw1vLF67MIlFDU/BGo3q3HpNGhbDUmNB3A7D4gS2ANv2/rucOZ6NzFF0Oy0cV
+	MaQ9NB4Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8eK-000000024f4-2QaI;
-	Mon, 28 Dec 2026 11:12:20 +0000
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	id 1xi8fY-000000025D6-17VI;
+	Mon, 28 Dec 2026 11:13:36 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8ds-000000024Qy-2Zw9
+	id 1xi8fX-000000025Cz-1tlj
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 11:11:55 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=e4a1znRIJHgplyS9vg5DHmENVNeVLrdenvRvjpRsBmQ=; t=1798456312; x=1799665912; 
-	b=QuRN7vvUdko0mj14g31KTkg2uVq1G99Tv7dtorEvFJ6kqjTPobRv29Ft1DltMuO+nfR/4YSOmuw
-	aVtfMJQ4aMIEj5su6CS8HEzduDXI074x+I8s5rBTDKuuNcPNMqoNWJzOQubRlPwGqzfFKkE0CFJAA
-	zGAJ7++8biZen3BosxvToUrnxitSuLl2F324GoKH8GMNgfULkx+1PPwT9lu0I3yc4hmNu7gvZgtsa
-	gqtrRuvrGzbZrihCFRou0wDh5a3GcclTNj1+cxL8KS/3dCLuqLaqgHurXiqR4DBlgAvYSruh1HwUP
-	g0u+lpcdD818kGYMHaouFFdupl7h23bgGzeg==;
-From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:10:00 +0100
-Subject: [PATCH v2 07/11] drm/bridge: tc358762: read back ID register
+	Mon, 28 Dec 2026 11:13:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 8750560A98;
+	Mon, 28 Dec 2026 11:13:34 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 418FE1F000D9;
+	Mon, 28 Dec 2026 11:13:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798456414;
+	bh=94lUN8bDDtuBa6EcsSilS3ae5elzj4LtuiDLL0V47D0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Yul2m1vxz8jDLPUjDztvw0CGlSeg6aHn4yl/C8zEBSsuro2CHHYs1f6n4amA7FJPf
+	 4VvE6M3m8ODn9DWVDDm20xoLtDYNGK6Vihxv4R9Iob+QfsN3aRK9cPiWb/sFL9cOm3
+	 TjE/+zERgBMsXmD1FWqMaWmBJmvjW4Tqp3zNT7AmJVZf8aLP2aUIs92KZPuMPiyoJh
+	 ohUVK2U6j/uoZouc8KKeElKkzR0+6iImO96ytkaySDcK6Rke7opMx0W/IIqMD2iqMn
+	 QFaVypwuJlxU5pcti6/vAfQyEvJYTa9WbzSUG7vhiv7HxaTsQ/krup8bZhXWUOOTh1
+	 A23Yjlk8XeQ2Q==
+Date: Mon, 28 Dec 2026 12:13:30 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Patrick DELAUNAY <patrick.delaunay@foss.st.com>
+Cc: Ulf Hansson <ulfh@kernel.org>, 
+	Alexandre TORGUE <alexandre.torgue@foss.st.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Linux STM32 <linux-stm32@st-md-mailman.stormreply.com>, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/7] dt-bindings: power: st: add STM32MP PM domain
+Message-ID: <20261228-ubiquitous-clay-swift-e5dec8@quoll>
+References: <20261203171721.1525015-1-patrick.delaunay@foss.st.com>
+ <20261203181556.v3.1.If3d55e03486413ca40ac73f9bf07046e76a00f0a@changeid>
+ <20261209-transparent-imported-husky-53b2bf@quoll>
+ <de073fa0-f188-4a81-aefd-70f7dd0327bd@foss.st.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-7-d33db8c0c0b5@kemnade.info>
-References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>, 
- Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- hns@goldelico.com
-Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Andreas Kemnade <andreas@kemnade.info>
-X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3144; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=OCHUoG5s8JHeQJqVIBnxjz5RnKpHNpyw/iNeHG/EUUY=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOmlhRPrIdncXl2YIfyN5iqOZ7DhFDlEjjY0
- P4S2oaCO5KJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDpgAKCRCEYUX6QCjc
- 8et5D/9C8NRK6dnP3g2bJ1swAvy93fWR++5C+LMjXclKhKd0W+xD9vZ6UN1qv8GPOYK5u2Krgl3
- +3pP3AKbSfQh0G01RKRRatQ1TQ+TL6gKaCkfT+wCmLTy0JR6LJtHIzzu6sBskzRnPRntMHyk57x
- mRYavu5wY+WmkNLweAZtsct8g5+3iovFxYAKFz8dSR1ZbRd1uOWPGq5daAwqCkkYZyK8ntBbbI7
- nB97AIA9luZG9qYCHvTGfFs9/DeUm3TzUoj3bfXsc3seQXOC3LyyuNcyEyUgcjxQQ31+qKfR40y
- JeezyaywsdpJq+7oWi7kUYq7BBZPxgR1DOmGpkuVbxgQh64eR+vEmLcXpGkcJpZU025++e1qNnN
- GXiX52OfapfKr994c6mS/aG/APduDWYAlm2HEdXMBNqUi4nXqBTBGop0LSu40T7RUM/ztU6Va3M
- SegvfZcslSZlm17RS+r3VFoR1mo87mq4wLktZfYCZ2uQckMg2myTWN2YvhW39/PYxSid/nJPoKc
- Voc39nXU28ppjAWQNxQK8ZyhvEv6ktuVXeAFmKAyM3BgSjhe0DG8Y61dDqwbz1BTI8iZFT6fuAl
- /yYbizaC6ja47+oFILPIMncMfKBFiYFZw/MJS/0idC9Q5OR0WjzCK89M6q5lvejnUtfZeSAqOS6
- yHyiwjW1GjQ8yuA==
-X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
- fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_031152_659979_AA6E3D70 
-X-CRM114-Status: GOOD (  13.90  )
-X-Spam-Score: -2.1 (--)
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <de073fa0-f188-4a81-aefd-70f7dd0327bd@foss.st.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -96,112 +75,124 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-to check if reading works and in preparation for the PLL setup, read back
-the ID register value. Also this produces better errors if chip is not
-connected. In the Epson Moverio BT200, the DSI busses are on a (probably
-not hot-) detachable cable.
+On Fri, Dec 11, 2026 at 07:43:22PM +0100, Patrick DELAUNAY wrote:
+> > Same comments as before, as previous explanation was unreadable. Please
+> > respond using "normal" email clients, so text is properly wrapped.
+> >=20
+> > I understand zero from this:
+> > https://lore.kernel.org/lkml/7493faea-092a-412b-8332-8fd68d20057e@foss.=
+st.com/
+> > because it is just one big flow of text.
+> >=20
+> > This device does nothing, your drivers do nothing. Express the
+> > dependency of devices on final power domains without intermediaries.
+> >=20
+>=20
+>=20
+> I understand your concern. Let me clarify what the D1 domain represents
+> and why I added it.
+>=20
+> D1 is a real hardware power domain in PWR, powered by VDDCPU, and it
+> includes the Cortex-A35 cluster. The corresponding power switch is
+> managed by OP-TEE, not by the Linux genpd node.
 
-Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
----
- drivers/gpu/drm/bridge/tc358762.c | 40 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
+Then please point me to driver code which talks with Optee when this
+domain has to be turned on/off.
 
-diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
-index 929d330a86188..26278729a4823 100644
---- a/drivers/gpu/drm/bridge/tc358762.c
-+++ b/drivers/gpu/drm/bridge/tc358762.c
-@@ -52,6 +52,8 @@
- #define DSI_LANEENABLE_L0EN	BIT(1)
- #define DSI_LANEENABLE_L1EN	BIT(2)
- 
-+#define RDPKTLN			0x0410 /* Packet length */
-+
- /* LCDC/DPI Registers */
- #define LCDCTRL			0x0420 /* Video Path Control */
- #define LCDCTRL_MSF		BIT(0) /* Magic square in RGB666 */
-@@ -99,6 +101,8 @@
- #define SYSCTRL_PCLKDIV_DIV_2	2
- #define SYSCTRL_PCLKDIV_DIV_3	4
- 
-+#define IDREG			0x04A0 /* Chip and Revision ID */
-+
- struct tc358762 {
- 	struct device *dev;
- 	struct drm_bridge bridge;
-@@ -122,6 +126,27 @@ static int tc358762_clear_error(struct tc358762 *ctx)
- 	return ret;
- }
- 
-+static int tc358762_read(struct tc358762 *ctx, u16 addr, u32 *val)
-+{
-+	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-+	ssize_t ret;
-+	u8 addr_buf[2];
-+	u8 buf[4];
-+
-+	put_unaligned_le16(addr, addr_buf);
-+
-+	ret = mipi_dsi_generic_read(dsi, addr_buf, 2, buf, sizeof(buf));
-+	if (ret < 0) {
-+		dev_err(ctx->dev, "gen read failed: %d\n", ret);
-+		return ret;
-+	}
-+	dev_dbg(ctx->dev, "read return %02x %02x %02x %02x\n",
-+		buf[0], buf[1], buf[2], buf[3]);
-+
-+	*val = get_unaligned_le32(buf);
-+	return ret;
-+}
-+
- static void tc358762_write(struct tc358762 *ctx, u16 addr, u32 val)
- {
- 	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
-@@ -189,6 +214,7 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	struct drm_connector *connector;
- 	struct drm_display_mode *mode;
- 	int ret;
-+	u32 id;
- 
- 	ret = regulator_enable(ctx->regulator);
- 	if (ret < 0)
-@@ -212,6 +238,8 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	 */
- 	tc358762_write(ctx, LCDCTRL, 0);
- 
-+	tc358762_write(ctx, RDPKTLN, 3);
-+
- 	tc358762_write(ctx, SYSCTRL,
- 		       FIELD_PREP(SYSCTRL_DPIDATA_IO_MASK, SYSCTRL_DPIDATA_IO_4MA) |
- 		       FIELD_PREP(SYSCTRL_DPISTB_IO_MASK, SYSCTRL_DPISTB_IO_4MA) |
-@@ -287,6 +315,18 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
- 	if (ret < 0)
- 		dev_err(ctx->dev, "error initializing bridge (%d)\n", ret);
- 
-+	/*
-+	 * This generates an ack with error if the device is reinitialized
-+	 * without reset, ignore the error here, the second read should be
-+	 * successful.
-+	 */
-+	tc358762_read(ctx, IDREG, &id);
-+	ret = tc358762_read(ctx, IDREG, &id);
-+	if (ret < 0)
-+		dev_err(ctx->dev, "read id  failed (%d)\n", ret);
-+	else if (id != 0x6200)
-+		dev_info(ctx->dev, "unknown chip with id %x\n", id);
-+
- 	guard(mutex)(&ctx->spi_lock);
- 	ctx->pre_enabled = true;
- }
+>=20
+> STM32MP SoCs have a functional dependency: for devices assigned to
+> CPU1 (the Cortex-A35 cluster), RCC provides the required clocks only
+> while the cluster is active. These devices are otherwise powered by
+> VDDCORE and belong to the PWR D2 domain, which is not represented in
+> the Linux device tree.
+>=20
+> The wake-up path is separate from this clock dependency. For example,
+> a USART wake-up interrupt is routed through EXTI1, which belongs to
+> ret_pd. During S2Idle, ret_pd must remain active for wake-up, while
+> cluster_pd should be allowed to power down so that the system can enter
+> Stop1.
+>=20
+> With the current PSCI/genpd behavior, attaching the USART directly to
+> cluster_pd also propagates its active wake-up requirement to
+> cluster_pd. As a result, cluster_pd remains on and Stop1 cannot be
+> entered.
+>=20
+> The proposed d1_pd represents only the clock dependency: the device
+> depends on d1_pd, which is a child of cluster_pd. The device's wake-up
+> path goes separately through EXTI1 to ret_pd. This allows ret_pd to
+> remain active for wake-up without keeping cluster_pd active.
+>=20
+> The expected S2Idle states with the added D1 domain are:
+>=20
+> - When device wake-up is disabled:
+>    - Device PM state: suspended
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI wake-up: disabled
+>    - ret_pd: OFF
+>    - PSCI idle mode: LPLV-Stop1
+>=20
+> - When device wake-up is enabled:
+>    - Device PM state: suspended
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI wake-up: enabled
+>    - ret_pd: ON
+>    - PSCI idle mode: Stop1 or LP-Stop1
+>=20
+> The CPUIdle states with the added D1 domain are:
+>=20
+> - When the device is active:
+>    - Device runtime-PM state: active
+>    - Device interrupt: any
+>    - d1_pd, cluster_pd and ret_pd : ON
+>    - PSCI idle mode: N/A (Run)
+>=20
+> - When the device is suspended and its interrupt is disabled:
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI runtime-PM state: suspended
+>    - ret_pd: OFF
+>    - PSCI idle mode: LPLV-Stop1
+>=20
+> - When the device is suspended and its interrupt is enabled:
+>    - d1_pd and cluster_pd: OFF
+>    - EXTI runtime-PM state: enabled
+>    - ret_pd: ON
+>    - PSCI idle mode: Stop1 or LP-Stop1
+>=20
+> In CPUIdle, the expected behavior is unchanged. In S2Idle, this
+> separation allows Stop1 to remain available when the device's wake-up
+> source is enabled.
+>=20
+> I agree that the Linux genpd node may look like an unnecessary
+> intermediary. Is there a way to represent these separate clock and
+> wake-up dependencies without it, using the current genpd/PSCI model?
 
--- 
-2.47.3
+That's long text, readable, but unfortunately way past my allocated time
+for one email. So I fed it to Claude and it agrees - this does not
+represent hardware and it is instead a driver workaround.
+
+Below is Claude's slop-reply, maybe useful, maybe not:
+
+ - In hardware, these peripherals live in D2 (VDDCORE), not D1.
+   Describing them as D1 consumers is wrong for that reason alone.
+ - The "clock only while the cluster is active" dependency belongs to
+   RCC, or the clock provider. It isn't a power domain property of the
+   peripheral.
+ - If attaching wakeup devices to a PSCI cluster domain wrongly keeps it
+   on, fix it in genpd or PSCI: the wakeup flag handling, or a way to
+   say the wakeup path is EXTI =E2=86=92 ret_pd (for example, the EXTI or
+   irqchip side holding ret_pd). Don't add a fake domain to DT to dodge
+   the flag.
+ - DT has to describe hardware. A node that only exists to steer Linux
+   suspend policy fails that test.
+
+Best regards,
+Krzysztof
 
 
