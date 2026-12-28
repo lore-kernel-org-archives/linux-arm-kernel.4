@@ -2,79 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3874606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDED3606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4F9nU9Jn;
-	dkim=pass (2048-bit key) header.d=molgen.mpg.de header.i=@molgen.mpg.de header.a=rsa-sha256 header.s=20260906 header.b=Jtxfo0eS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GnUnE7La;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NpfsYmR/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:
-	Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
+	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=pupXMKE2cM7eS1pNeMv1gio3Qz/MSf24c4HHDoE6IbM=; b=4F9nU9JnZHjLRr
-	vnN18DOljevReMx9jUa3YTXHeOYQ4GhEP7gJ8M4+yPFBef83iJh5Y8lXP1GMqTJwl/E+hKNp782Cm
-	6pd7dRQ+jAqNqxtKpa8PxAw/dcxutVfvmwnhqGbHyEVv58PEnq8eG2rw4VsroP3sMEEFPffgfK/lT
-	5EwSPHPV8RdA33gA6cc3mt5ZOOoyq/yiqN1vZ4fTb2GuhmTkjl95qr4g3UKcsFLFWovPXlRzm5cws
-	jOyg8UooLa+dQVsL+uOefs7jfDFj/B7fCkyV/wLCX9o2mXUQdkPwTeJcHMhHNPoFDWYq02TOy3Pa1
-	nQQMW36i3KLTM1VCVN2g==;
+	List-Owner; bh=SaCskmUeuM+3PPMx+qGMVG5dMWe1OFwsyOQ6wv/hWFk=; b=GnUnE7La0db86R
+	4wLFa1899fFzIt/9c1NRK0QQb+E80PxbBtCA/OAPzdzwAJ82UbWIdl/XsL/MDeKCULdnFah33ofDD
+	zkHtFEwr5MJty8tjtzuk0Wexmg1y/EPAhdMx0ZCXTkUAV3z3vyqQAZJZUTI86GJythUSkMQ+Fy8OG
+	aMYzhOEpewPMyx51Ict8ZVvPSvSSaEFjAx7sf9OsaAWno3REx0pDEQ4/HU6HyZtLojSycFO3+Wh4e
+	MyxFLMsAzkFfGDbkmDKT3nW0EJAZ2BPW0pOmpqzMzEVh74Srtxha/YfcfYcIU4KY3JgRx0FNcWgPx
+	kwAIaDeZkUvZq5ztzwhQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiIuu-00000002zEp-3Gwv;
-	Mon, 28 Dec 2026 22:10:08 +0000
-Received: from mx3.molgen.mpg.de ([141.14.17.11])
+	id 1xiJ6d-000000030Jf-1meY;
+	Mon, 28 Dec 2026 22:22:15 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiIum-00000002z9Y-1Fmv;
-	Mon, 28 Dec 2026 22:10:06 +0000
-Received: from [192.168.0.21] (ip-095-090-242-213.vkd79.pools.vodafone-ip.de [95.90.242.213])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: pmenzel)
-	by mx.molgen.mpg.de (Postfix) with ESMTPSA id BDC974C2C90B5E;
-	Mon, 28 Dec 2026 23:09:39 +0100 (CET)
-Message-ID: <8a232466-b5ae-4279-8885-5e102ebafd0e@molgen.mpg.de>
-Date: Mon, 28 Dec 2026 23:09:38 +0100
+	id 1xiJ6c-000000030JH-0auA
+	for linux-arm-kernel@lists.infradead.org;
+	Mon, 28 Dec 2026 22:22:14 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id E127243F0D;
+	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 639C71F000DB;
+	Mon, 28 Dec 2026 22:22:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798496533;
+	bh=SaCskmUeuM+3PPMx+qGMVG5dMWe1OFwsyOQ6wv/hWFk=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=NpfsYmR/umaTYRiPaNjxtmJb3wry5aZ5qaHLVZh7S4REu+kcDOmWM+0LA+WPckE8c
+	 eRTKeAluqmqzykP/6KAjqRn8jV+c1ZH5ZR29fAUxdFojs5Z7iJdy/1qHJKxDEZFXNe
+	 44/xzXYGN9dZcdk8+OT9chRie9ercW0+YWGVbrU+5B2f1Y4DNXhouE8EPDHRJwvd/+
+	 6bnZpLTKyissLK3Ur0AFQxBBc3D9Kp5bJK4BqcReeDV5Urm1fYXsjwmO4RsADfg6Sy
+	 5v3DILuUXq4yGmvtq0OgPQEaNNACKzsrzSwHcADPr8Davi/bjRee6XO7as1ACuTkxZ
+	 D9VGvbIlm1s5g==
+From: Eric Biggers <ebiggers@kernel.org>
+To: linux-crypto@vger.kernel.org
+Cc: Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-arm-kernel@lists.infradead.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-s390@vger.kernel.org,
+	=?UTF-8?q?Breno=20Leit=C3=A3o?= <leitao@debian.org>,
+	Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	Eric Biggers <ebiggers@kernel.org>,
+	stable@vger.kernel.org
+Subject: [PATCH 01/40] crypto: aes - Prioritize library modes over template instances
+Date: Mon, 28 Dec 2026 14:21:04 -0800
+Message-ID: <20261228222145.1157409-2-ebiggers@kernel.org>
+X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
+References: <20261228222145.1157409-1-ebiggers@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 17/18] clk: mediatek: Fix MT8173 onecell IDs after
- common probe migration
-To: Akari Tsuyukusa <akkun11.open@gmail.com>
-Cc: AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Matthias Brugger <matthias.bgg@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Ryan Brue <ryanbrue.dev@gmail.com>,
- Chen-Yu Tsai <wenst@chromium.org>, Daniel Golle <daniel@makrotopia.org>,
- Jianhui Zhao <zhaojh329@gmail.com>, Ryder Lee <ryder.lee@kernel.org>,
- Sam Shih <sam.shih@mediatek.com>, Miles Chen <miles.chen@mediatek.com>,
- linux-clk@vger.kernel.org, linux-mediatek@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261221134402.3672780-1-akkun11.open@gmail.com>
- <20261221134402.3672780-18-akkun11.open@gmail.com>
-Content-Language: en-US
-From: Paul Menzel <pmenzel@molgen.mpg.de>
-In-Reply-To: <20261221134402.3672780-18-akkun11.open@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=molgen.mpg.de; s=20260906; 
-	t=1798495781; 
-	h=from:from:subject:date:message-id:mime-version:content-type:content-transfer-encoding; 
-	bh=pupXMKE2cM7eS1pNeMv1gio3Qz/MSf24c4HHDoE6IbM=; 
-	b=Jtxfo0eS0c86o0g/htnTERD8DEe2yQnHIehnsmtzHZWfUGMT6QeEsY3tVwuP6p1zhzVEUezJYeRc
-	zQrzAaNK5YAirupCQdOJr6lC4WfoWsHC5aJD+MipPCJCW4teD2Bt9GTXYOsZ7LJdm+7Rl74xw6aONS
-	qPU8RaMyyUEOYas3uJuzjAOGGt2HMBKKNFnq3CtVmsKJco9QRzL6U27U0taHFsp9YgN23Im4xAk9SA
-	de6VUmk22H8gpOfybnAsR5x6YMR4E1bk8IA7LZxslvLXmBlYbM+NlojstQHclSV+D4KV7a4bllTeit
-	IiDGhN8315n7tk4Kqt62pBkdG+Q2pETQ==
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_141000_862124_8DCD8D94 
-X-CRM114-Status: UNSURE (   8.28  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,49 +77,111 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1 autolearn=unavailable
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=unavailable autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Dear Akari,
+The "*-aes-lib" crypto_skcipher and crypto_aead algorithms directly
+implement various AES modes without using the corresponding template.
+Currently, several of these algorithms have the same priority as the
+underlying algorithms (or in some cases, even lower).  This specifically
+affects: "cts", "xts", "gcm", "rfc4106", and "ccm".
 
+This makes them tie (or lose to) the template instances if those get
+instantiated too.  That's undesirable since it can make the less
+efficient template instances be used instead of the proper direct
+implementation of the modes.
 
-Thank you for your patch.
+Of course, normally the existence of the direct implementations blocks
+the templates from being instantiated.  However, it's still possible for
+it to happen, e.g. via a user requesting "xts(ecb-aes-lib)".
 
-Am 21.12.26 um 14:44 schrieb Akari Tsuyukusa:
-> Migrating the MT8173 infracfg clock driver to the common probe/remove
-> helpers stopped using CLK_*_NR for onecell data allocation, causing
-> a out-of-bounds registration due to an missing dummy slot for ID 0.
-> 
-> Add the missing dummy slot so all clock IDs stay within bounds.
-> 
-> Fixes: 8c9dacbf42f1 ("clk: mediatek: mt8173-infracfg: Switch to common probe/remove helpers")
-> Signed-off-by: Akari Tsuyukusa <akkun11.open@gmail.com>
-> Tested-by: Ryan Brue <ryanbrue.dev@gmail.com> # MT8173, amazon-suez
+Fix this by bumping up the priorities of the direct algorithm
+implementations to be above that of the underlying algorithms.
 
-Without the change, CPU frequency scaling does not work on the Acer 
-Chromebook R13 (MT8173, google,elm), as the clock for the Cortex-A72 
-cores is not found, and they stay at 851 MHz:
+Fixes: 20df21a482aa ("crypto: aes - Add CBC and CBC-CTS support using library")
+Fixes: 94efa0c9fb36 ("crypto: aes - Add XTS support using library")
+Fixes: 8ca62072faa1 ("crypto: aes - Add GCM support using library")
+Fixes: f70ad727d1d6 ("crypto: aes - Add CCM support using library")
+Cc: stable@vger.kernel.org
+Acked-by: Ard Biesheuvel <ardb@kernel.org>
+Signed-off-by: Eric Biggers <ebiggers@kernel.org>
+---
+ crypto/aes.c | 24 +++++++++++++++++++-----
+ 1 file changed, 19 insertions(+), 5 deletions(-)
 
-     cpu cpu2: error -ENOENT: cpu2: failed to get cpu clk
-     mtk-cpufreq mtk-cpufreq: probe with driver mtk-cpufreq failed with 
-error -2
+diff --git a/crypto/aes.c b/crypto/aes.c
+index 2d884ff8c6945..71f4bf9f31c79 100644
+--- a/crypto/aes.c
++++ b/crypto/aes.c
+@@ -672,9 +672,10 @@ static struct skcipher_alg skcipher_algs[] = {
+ 	{
+ 		.base.cra_name = "cts(cbc(aes))",
+ 		.base.cra_driver_name = "cts-cbc-aes-lib",
++		/* 10 above cts(cbc-aes-lib) */
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_SPARC) ||
+-				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
+ 		.base.cra_blocksize = AES_BLOCK_SIZE,
+ 		.base.cra_ctxsize = sizeof(struct aes_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -726,9 +727,10 @@ static struct skcipher_alg skcipher_algs[] = {
+ 	{
+ 		.base.cra_name = "xts(aes)",
+ 		.base.cra_driver_name = "xts-aes-lib",
++		/* 10 above xts(ecb-aes-lib) */
+ 		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
+ 				      IS_ENABLED(CONFIG_SPARC) ||
+-				      IS_ENABLED(CONFIG_X86)) ? 500 : 110,
++				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
+ 		.base.cra_blocksize = AES_BLOCK_SIZE,
+ 		.base.cra_ctxsize = sizeof(struct aes_xts_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -1209,7 +1211,10 @@ static struct aead_alg aead_algs[] = {
+ 	{
+ 		.base.cra_name = "gcm(aes)",
+ 		.base.cra_driver_name = "gcm-aes-lib",
+-		.base.cra_priority = IS_ENABLED(CONFIG_X86) ? 500 : 110,
++		/* 10 above gcm_base(ctr-aes-lib,ghash-lib) */
++		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
++				      IS_ENABLED(CONFIG_SPARC) ||
++				      IS_ENABLED(CONFIG_X86)) ? 510 : 120,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_gcm_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -1224,7 +1229,10 @@ static struct aead_alg aead_algs[] = {
+ 	{
+ 		.base.cra_name = "rfc4106(gcm(aes))",
+ 		.base.cra_driver_name = "rfc4106-gcm-aes-lib",
+-		.base.cra_priority = IS_ENABLED(CONFIG_X86) ? 500 : 110,
++		/* 10 above rfc4106(gcm-aes-lib) */
++		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
++				      IS_ENABLED(CONFIG_SPARC) ||
++				      IS_ENABLED(CONFIG_X86)) ? 520 : 130,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_rfc4106_key),
+ 		.base.cra_module = THIS_MODULE,
+@@ -1251,7 +1259,13 @@ static struct aead_alg aead_algs[] = {
+ 	{
+ 		.base.cra_name = "ccm(aes)",
+ 		.base.cra_driver_name = "ccm-aes-lib",
+-		.base.cra_priority = 110,
++		/*
++		 * 10 above ccm_base(ctr-aes-lib,cbcmac-aes-lib), which averages
++		 * ctr-aes-lib (500 or 110) and cbcmac-aes-lib (300).
++		 */
++		.base.cra_priority = (IS_ENABLED(CONFIG_RISCV) ||
++				      IS_ENABLED(CONFIG_SPARC) ||
++				      IS_ENABLED(CONFIG_X86)) ? 410 : 215,
+ 		.base.cra_blocksize = 1,
+ 		.base.cra_ctxsize = sizeof(struct aes_ccm_key),
+ 		.base.cra_module = THIS_MODULE,
+-- 
+2.98.0
 
-With the same one-line change on top of commit a79543c10b20 (plus 
-unrelated local patches), the errors are gone, and both clusters scale 
-with the load, the Cortex-A72 cores up to 2106 MHz.
-
-In Linus’ master branch, the commit in the Fixes: tag is 21a99b158f84.
-
-Tested-by: Paul Menzel <pmenzel@molgen.mpg.de> # MT8173, Acer Chromebook 
-R13 (google,elm)
-
-
-Kind regards,
-
-Paul
 
