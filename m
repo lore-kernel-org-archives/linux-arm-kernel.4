@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F7D9606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 14:52:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C27606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 14:55:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CTyv+NlB;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m/QtjhBF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sKqlvLm6;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCPIahLl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
@@ -14,61 +14,68 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FUMhbCsGoe9wk5oh1AEkRPfdSQ4P1Cahz4RSJVddaJ0=; b=CTyv+NlB6FQ10nb5W2d2Abmt+i
-	Hj6+cbIS5OWh3uQ8wYR3CGpdW5g+B+j1gZ4wxcliUrvX9Sy32u/t8WEom8nnninFZvFfePRCJdUbB
-	MvFhuCL55oujkOUk+TTYvOnNo1x1c2EPx3arV1+V/1ldcVz31h2beH19JzsoRogPOYdE7dv3ZuWZm
-	moo84svtdTvYhkf0Cmq2dBDdd/jVHD5g/OiovJeqrUk46IwFb2dE+y3zFowyH/mY+LZ5Os6knevbc
-	chGklimWFVCPdErvMiEBoNMV5ehASa2tmjuvZmednroxJa0e25XecZbrvrSIT0ApCwhfCzbSGGFof
-	pH+DCCLg==;
+	bh=Yp1v1dlLWbb0YqC9pg8WPVI1xZVnbZUVHfKZBni6mu4=; b=sKqlvLm6tcrrsw4iHrC1d8BgLC
+	Y7PZNYN3mCL12LcBf6v0PAbipmtf6wDG85aTKER9Nz7FOLkNK6E/+QDl94MhMGyvlFoKX1owmMm3f
+	FF98XKYVY64pRPgeWXcdpD9u/JMrizmlAeDCl/EZzXMhyMQtOF3vFYPzld34iVjLnIXRfiP8J7kRW
+	HGFUMndmowaxIT9eTkr1bezFNoh8GZ4hT3zaBIdPY0KM8cZ9rNCuUvlmDO/ONFklBY5kVUiEYxIPb
+	S3s6Yvaj1wq42UcXhzleyBlX9JEIvOAtkbJfVh+8Fyg0N9iXwOwsH+SR48aQDgpXvsdc+YkbWNwh6
+	Zt31JJng==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiC56-00000002Tjv-0uTu;
-	Mon, 28 Dec 2026 14:52:12 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xiC7p-00000002TwC-3CNl;
+	Mon, 28 Dec 2026 14:55:01 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiC54-00000002Tjp-12rC
+	id 1xiC7o-00000002Tv6-1pO3
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 14:52:10 +0000
+	Mon, 28 Dec 2026 14:55:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id AEA9F60A05;
-	Mon, 28 Dec 2026 14:52:09 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BF201F000E7;
-	Mon, 28 Dec 2026 14:52:08 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E50A843403;
+	Mon, 28 Dec 2026 14:54:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733C91F000D9;
+	Mon, 28 Dec 2026 14:54:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798469529;
-	bh=FUMhbCsGoe9wk5oh1AEkRPfdSQ4P1Cahz4RSJVddaJ0=;
+	s=k20260515; t=1798469699;
+	bh=Yp1v1dlLWbb0YqC9pg8WPVI1xZVnbZUVHfKZBni6mu4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=m/QtjhBFhS4WrZlq9p3Z8YueCzkvHJWU0QFLIEjGqPHfayoFSDPpoDzONVndOblWl
-	 7BR+TrErn/D5OG0w1LDnsNFgQDn7SAN3pF/3uqx6gvTSJj7zJmr6odvUbrhdzM7lX9
-	 cIOsw/LFEa/PfJP81GMQ3QFN6TvWh8cZx/zHg212rS6LfsOaK5fRS3UWrdt2nk+HJa
-	 vfAHqJ7QncePd2/iX8M+byTcE35XQ06wtnvSLgEb/1rjoudjOsfT8LCStqIaW9COS7
-	 vqWYdB2+/el0LYfQuANjOBYnQMIjE5G6S/Jq0TwVNI4BHBRlUdcCQ8hzJhj8g34NXN
-	 auQetOp0fZlXA==
-Date: Mon, 28 Dec 2026 08:52:07 -0600
+	b=NCPIahLl6D3qX5JePFtWOelL2m6YTO/+H0mJT19iQQoUX7lDVjiBxu5iw/dn80rqC
+	 xUzvkhZYnZxszpo4KQW7qhLIUKPmzFD4U01Jp9IeaG13HDG0DxoqLhP1AiWs10q245
+	 dBdZrPJdq8CpK0MFjGeF1yNoHidJCUruNPoUafPY/Bt2Np4bIRs1pDFuFiZT18rvmt
+	 0t1UVJmJIpvDw7g1XXUqRvTBVI/MuaGzbT1QjG2emwqn+ivggErkWCgxsNiPZO2oG0
+	 qGunR7gSApHwUKCyyF08DMLH2hinHQ1aij2HBO1rTJPTqT2SV/6nCxnlSuqV40/twy
+	 ljKzgUw2vYBLA==
+Date: Mon, 28 Dec 2026 08:54:58 -0600
 From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Cc: Sam Protsenko <joe.skb7@gmail.com>,
+To: Ho Jie Feng <hjf3108@gmail.com>
+Cc: Jerome Brunet <jbrunet+clk@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Sylwester Nawrocki <s.nawrocki@samsung.com>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Peter Griffin <peter.griffin@linaro.org>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>, linux-clk@vger.kernel.org,
-	Stephen Boyd <sboyd@kernel.org>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>
-Subject: Re: [PATCH v2 4/5] dt-bindings: clock: samsung,exynos7870-cmu:
- Remove define with number of clocks
-Message-ID: <179846952709.4169706.11741189941324759537.robh@kernel.org>
-References: <20261222-clk-samsung-nr-clks-v2-0-331151a43e79@oss.qualcomm.com>
- <20261222-clk-samsung-nr-clks-v2-4-331151a43e79@oss.qualcomm.com>
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Anand Gore <anand.gore@broadcom.com>,
+	Brian Masney <bmasney+clk@redhat.com>, mfd@lists.linux.dev,
+	Linus Walleij <linusw@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	linux-doc@vger.kernel.org,
+	=?utf-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-pm@vger.kernel.org,
+	Conor Dooley <conor+dt@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ulf Hansson <ulfh@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
+	William Zhang <william.zhang@broadcom.com>,
+	Lee Jones <lee@kernel.org>, Kursad Oney <kursad.oney@broadcom.com>,
+	linux-kernel@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+	Stephen Boyd <sboyd@kernel.org>, linux-hwmon@vger.kernel.org,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Guenter Roeck <linux@roeck-us.net>, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: Re: [PATCH 1/7] dt-bindings: mfd: brcm,bcm6846-pmc: Add BCM47622
+Message-ID: <179846969765.4174581.2031752270984989668.robh@kernel.org>
+References: <20261224073316.285601-1-hjf3108@gmail.com>
+ <20261224073316.285601-2-hjf3108@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261222-clk-samsung-nr-clks-v2-4-331151a43e79@oss.qualcomm.com>
+In-Reply-To: <20261224073316.285601-2-hjf3108@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,19 +95,24 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Tue, 22 Dec 2026 16:18:16 +0100, Krzysztof Kozlowski wrote:
-> Number of clocks supported by Linux drivers might vary - sometimes we
-> add new clocks, not exposed previously.  Therefore these numbers of
-> clocks should not be in the bindings, as that prevents changing them.
-> Remove it entirely from the bindings, once Linux drivers stopped using
-> them.
+On Thu, 24 Dec 2026 15:32:53 +0800, Ho Jie Feng wrote:
+> The BCM47622 has the same PMC3 Power Management Bus as the BCM6846.
 > 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Add its compatibles, and BCM47622 specific data.
+> 
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
 > ---
->  include/dt-bindings/clock/samsung,exynos7870-cmu.h | 7 -------
->  1 file changed, 7 deletions(-)
+>  .../bindings/mfd/brcm,bcm6846-pmc.yaml        | 35 ++++++++++++++-----
+>  MAINTAINERS                                   |  3 ++
+>  include/dt-bindings/clock/brcm,bcm47622-pmb.h |  8 +++++
+>  include/dt-bindings/power/brcm,bcm47622-pmb.h |  8 +++++
+>  include/dt-bindings/reset/brcm,bcm47622-pmb.h |  8 +++++
+>  5 files changed, 53 insertions(+), 9 deletions(-)
+>  create mode 100644 include/dt-bindings/clock/brcm,bcm47622-pmb.h
+>  create mode 100644 include/dt-bindings/power/brcm,bcm47622-pmb.h
+>  create mode 100644 include/dt-bindings/reset/brcm,bcm47622-pmb.h
 > 
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
 
