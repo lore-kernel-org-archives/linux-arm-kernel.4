@@ -2,64 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E7C606A68E
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:56:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE17B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:56:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q+FPV0eX
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jXsDTE/h
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=yEt/wE0NEddI6b1s+VnPxHvLIzTDraTDHPgJ3Lw2RQg=; b=Q+FPV0eX/6D533
-	xac1H1CXcPTI5HcMitjVpBeW1WBoNHd2JnUN/lcJYqgnBMaIunv1WN/4Bc5Xvol5dGFZsXZVhyEzR
-	BQX97C5gnY9VTBpZ9jqLsiN8e+4li/UExhU8yP7pX0Q24IPnknCPsovccExi4yNXydoI9NjbhtcUC
-	rB/28Rn6I5MGWHwNnj+0hZY6sbaugGPLtuKLwZthMIZgk8sOl6rcaACuLAEmbsnTMIId1qXsYeNMr
-	Du3cYQYjsO4cd57DaHYvTf5okc/J7ljD8lbrIE6QOfCb4zwzcsR1GTVMxMMhZG47C/QuJYqdcwDbv
-	845uDlOikq1YOz0QmZcg==;
+	List-Owner; bh=RkZWZh42FXHwfz3o4/jVmWGUi2bOKI8h4Kl7q1+sUOg=; b=jXsDTE/hNKLwgZ
+	Coa6zzLutEjs2qSluO4fqz3Dy7/BD6qBlVXChjbqfWYMqgYnHdPi7+K1py+TqgX3I6jlACChIrc1+
+	vKmZ/EpNiE/8xZ031N69wc6JRQYHdM1da6tuETOJGtkZk7Nz79P9eTZm2jnMo+LXURxsTfBrZ3isA
+	I24XRJfHEmt2W6sHZqlMXM/Q0/itOZs15Wbq234CTSm/OeEgWC2sT9QqESrkULS0j4NLHQMaC8no7
+	azjvZ4e6dQ499/xnB7FGVq73WyZx3nqY9nbQ3FsrSwzl6N8zHEZTHrwJ0EMEBlDxudvyn9SIkou8a
+	3mmF98XVitnMjV1Ku8Jg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJdc-000000036zv-23NE;
-	Mon, 28 Dec 2026 22:56:21 +0000
-Received: from mail-pl1-f169.google.com ([209.85.214.169])
+	id 1xiJdl-0000000375s-1NHB;
+	Mon, 28 Dec 2026 22:56:29 +0000
+Received: from mail-pl1-f177.google.com ([209.85.214.177])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJdW-000000036w0-3avf
+	id 1xiJdi-0000000372g-0Hdt
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 22:56:17 +0000
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f47a86637fso29244185ad.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 14:56:14 -0800 (PST)
+	Mon, 28 Dec 2026 22:56:28 +0000
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f723cd65f8so24523755ad.0
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 14:56:25 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498574; x=1799103374;
+        d=1e100.net; s=20260707; t=1798498585; x=1799103385;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=yEt/wE0NEddI6b1s+VnPxHvLIzTDraTDHPgJ3Lw2RQg=;
-        b=GSuel3SIsP+vtzC6f43VFHk8GKnSNkSl1r0JG7MWsjYt5I8FQHZ/8A10Ioq4wIBOA3
-         Vfdwv+YeJqX6ykECWXTkyqZyhaSsKBBynlKwINFnjGJcZp/o5JALpEhWwyC3bVejzljA
-         wyczArupQe1zak+moLmYTPBVzS+OmgUDi1hmXgUaaGC4svnGTTyRw9YICPrtYkv/Zrjx
-         sARTgSwMhtn8mItNNKzae4H+arKHAZuoVwdClwTiHuJXFw071nC4+goW+gx/+CBvdBel
-         EfU7Ah70wadRr8YQf/qgNx7YFpe4ABz6PA8RyZY5SzughSHZFxUDD9drcdhNpnt16Ng0
-         fLnw==
-X-Forwarded-Encrypted: i=1; AL+hErHhuHpC7LCVSGKu0+b22JxMKKtoo5crnCXhdlICoHVYKgp13RD+ohl3mSo23T4EIH9cnxy4A+I5E8RFm5ewEKd+@lists.infradead.org
-X-Gm-Message-State: AB4q+uGtczHeQr950jv6oG/SqEd/fRaIBK8UVG3utJq4P3ya9/0IJn7v
-	ICwLWqoBhK0VdJkR67p33siJGqRom88esupZYTlaZkYK4F88Pt/Bgaxc
-X-Gm-Gg: AZFdTZf34Xf8Bel/9k9iWTreFaDT73t9qT5lDRFQw9KWvW1q5dYeSNT9RSL9E/SdcCr
-	P9qipnKsGHPpvwsEH6e8WPhYj430Jla2QPYKNHonbfMXoOZcjQRX5/tJF5Eq0lKdSNX6WxemWy4
-	VJMv4+wv2HUJ8CCtJgBGq2ExEy/4HRsX46MoNe89CeOb6jOlFUbV9CoKiHIBhK/ilAHKQzNT/Sn
-	13BCrxT45FP4HfHSnoLTwX8v1QmJ5sNLdEy/pV03Qm1gQsnFe8YZw0l5+tXt69sKoF9bby2jNHr
-	jyXS8Qpu9R/0C784A+kJFXwe5M1kZSE4Cmklh7mj+MuEeqhL+W47RzjCZoxR5L41CSonGB6TG1U
-	8keHKYdsqCisoSrcFqFKSDbnoppFeOVhUwgb3PNAbRkoMvjOaXCu2ebG41xQbSxIV2c+wHCcHwv
-	w8iRiOuAS7Rcr+T1aL2+mb+IROqF8ecXSdnrZELYJ1duc78yvuC/jdLB/pyOMMEdihwmIUZc17U
-	IO2CqMTdJer9qhd1EthkNDQ7Xnt2+oHvJvpGtlpLneD5g1/aLn2YyEussWy9UJsHzEduv2axPIy
-	QtDMhKWb2k5GSTkd183ppiic7jKbKca0YTJ0rkDjCwRjkA7yprfJpHMV/Sei1fqU4uy/4DW1RCB
-	x
-X-Received: by 2002:a17:902:da8b:b0:2f7:6f9b:7526 with SMTP id d9443c01a7336-2f77236ec85mr166415755ad.36.1798498573464;
-        Mon, 28 Dec 2026 14:56:13 -0800 (PST)
+        bh=RkZWZh42FXHwfz3o4/jVmWGUi2bOKI8h4Kl7q1+sUOg=;
+        b=B3rF2dKjFDB2kBtpmHkp1x23V6YNO07EO3nRVB/c04PjcMIijxyHvE0V1N2ADV2cxi
+         RENEo/U+HF8Ys2Lkfy2X//6f9aDlQHcKX8D8WlcVvfZhzQdwwqgarEDBKQBW5k3O9Kah
+         vSCM1U3ylYRTy8AUULAnEcbGJGd14MNbUN6cFV20Ami3ngFLvIDjtMmq3uM3ayVG5NNR
+         nZGX4dRIyaO42YejK5EnMousz1Tts0+odmht7SmNzGjcHmG+Zc0QSDkCcF8Fz1SEDZEF
+         0oT8gXxCz+KdxwYTOSFwhGck5FlpzcByMlW/WcEHHnD2ya7zXp1cnPookHz1UUqKc1P1
+         zHWQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEnA0TT5Wwua9exWqpFVlvVQWPBzOtEv0NJ4SmNj7m1MnyQbPqBkX2JbIzw2ijEB+aIkjztyMKJ+9/k06TprPP@lists.infradead.org
+X-Gm-Message-State: AB4q+uEsYtVxAPMNoTL/ykHz27IcCa0BADuIFCvvIxz2c01jjR1p8blk
+	1g6/bbEUnstrx21XR/yOztjTPLCAJx8yH81quB+8gqnAdzTMP/DqkGAq
+X-Gm-Gg: AZFdTZf5BhyE/WMlYKAjMUZrcQkry5dpjuKIuK4dM3WKUC72QpH1NCEA37KZziBSeGs
+	gofk2K1FvOLScI/qjxeheDcw6iiIVWCtGccW8ftZx9uJM7N8MyFTVpORR8LImvg5ntc0B3Uc37Q
+	0YWZ1jIUm7z3+LXiR6Hj6NevLzywIZ/JCpT1QciDZ68Eekd5Cb3pI1GIZkyISsXyah0SFF0w3YK
+	eanhZdiZRUFp260o0zTES7A/3aY6TLXhPCQKquTsZKpkrLX96t5IOFSGNgk52CBFq/+bpR6FVGm
+	/BvZqRLYvKz82Zp0f8Rto2PAllpaFsi17HdagXdaleUDrGvkyCe4GyNUeQ9JipXfHPFUBRoG4Vl
+	AigVBJEwapxvD6SwvgMUjRYeiLKMjLJWOL90MqDzFwrGHTAf2kdaUAOjP8rV0l8MytTnAwsEBsR
+	BYOcH/t/0GWnq5aqHENo70T0cW1y4yAhKKPG9gBBz7wmQRBlKAsWJxdvK/MdDB1n91POf91yz5A
+	MBu5S7xCQfWq9g7UlELAyUWTrbR/A0npGTEkPRgaNJVAYq0lDSR/2bjY7DWGppUNItolOI2R+gi
+	RKY+YpC7RkM6L4vA4PuNAgMasnhGB3Lar+q0gfmZSL2FRZZGK9i9/s/RnN0P4HS15GJZfZHzZQj
+	l+6GIOErVtCneF83tLLGrVg==
+X-Received: by 2002:a17:903:b84:b0:2f5:540f:cc0d with SMTP id d9443c01a7336-2f772280513mr122762545ad.36.1798498584637;
+        Mon, 28 Dec 2026 14:56:24 -0800 (PST)
 Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.56.04
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.56.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:56:13 -0800 (PST)
+        Mon, 28 Dec 2026 14:56:24 -0800 (PST)
 From: Hongyu Xie <xiehongyu1@kylinos.cn>
 To: Catalin Marinas <catalin.marinas@arm.com>,
 	Will Deacon <will@kernel.org>,
@@ -92,9 +92,9 @@ Cc: Jonathan Corbet <corbet@lwn.net>,
 	linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v3 5/7] perf: arm_pmuv3: reserve cycle counter for kernel hardlockup watchdog
-Date: Tue, 29 Dec 2026 06:55:10 +0800
-Message-Id: <20261228225512.92926-6-xiehongyu1@kylinos.cn>
+Subject: [PATCH v3 6/7] watchdog: add cross-CPU idle diagnostics and nohz_full heartbeat monitor
+Date: Tue, 29 Dec 2026 06:55:11 +0800
+Message-Id: <20261228225512.92926-7-xiehongyu1@kylinos.cn>
 X-Mailer: git-send-email 2.32.0
 In-Reply-To: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
 References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
@@ -102,8 +102,8 @@ X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_145614_936683_CEE8077D 
-X-CRM114-Status: GOOD (  26.40  )
+X-CRM114-CacheID: sfid-20261228_145626_189808_3CB68313 
+X-CRM114-Status: GOOD (  20.64  )
 X-Spam-Score: -1.6 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,431 +122,571 @@ X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On arm64 platforms using CONFIG_HARDLOCKUP_DETECTOR_PERF with NMI-capable
-PMU interrupts, pinned userspace or profiling CPU_CYCLES events can
-occupy PMCCNTR_EL0 and exhaust hardware counters, causing hardlockup
-watchdog scheduling or hotplug re-enablement to fail with -EAGAIN and
-move into PERF_EVENT_STATE_ERROR.
+Extend hardlockup diagnostics to address two blind spots:
 
-Add a read-only (0444) module parameter reserve_cycle_for_watchdog
-(enabled by default when CONFIG_HARDLOCKUP_DETECTOR_PERF=y) in
-arm_pmuv3 and document arm_pmuv3.reserve_cycle_for_watchdog= in
-kernel-parameters.txt. Record per-PMU NMI delivery capability in
-armpmu->irq_is_nmi across supported CPUs upon PMU registration and ACPI
-CPU association. When reservation is enabled on an NMI-capable PMU with
-sufficient general-purpose counters (requiring at least 2 GP counters
-when redirecting 64-bit cycle events to a chained even/odd counter pair
-on pre-FEAT_PMUv3p5 PMUs) and the perf hardlockup watchdog uses
-CPU_CYCLES (hardlockup_detector_perf_uses_cycles()), non-watchdog
-CPU_CYCLES events (identified via
-hardlockup_detector_perf_is_watchdog_event()) decline PMCCNTR_EL0 in
-armv8pmu_can_use_pmccntr() and fall back to general-purpose
-programmable counters (while rejecting 64-bit direct user-access cycle
-events on pre-ARMv8.5 PMUs lacking FEAT_PMUv3p5 long event counters),
-keeping PMCCNTR_EL0 available for the kernel hardlockup watchdog.
+1. Remote idle/tick context: when a buddy CPU detects a remote
+   hardlockup, log the target CPU's read-only idle_cpu() and
+   tick_nohz_tick_stopped_cpu() state to distinguish legitimate deep
+   cpuidle from an active kernel thread wedged in an IRQ-disabled
+   state.
+2. Isolated nohz_full cores: provide cacheline-aligned per-CPU lockless
+   heartbeat APIs (watchdog_nohz_heartbeat_register, unregister, kick)
+   and /proc/sys/kernel/watchdog_nohz_thresh (default 0, disabled) so
+   housekeeping CPUs can externally monitor isolated polling loops with
+   zero atomic RMW or tick/NMI jitter, polling only a hotplug-gated
+   registered cpumask from an on-demand 1 Hz pinned timer and per-CPU
+   work item placed on a non-monitored housekeeping CPU.
 
 Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
 ---
- .../admin-guide/kernel-parameters.txt         | 11 +++
- drivers/perf/arm_pmu.c                        | 39 +++++++++--
- drivers/perf/arm_pmu_acpi.c                   |  1 +
- drivers/perf/arm_pmuv3.c                      | 69 +++++++++++++++++--
- include/linux/nmi.h                           | 19 +++++
- include/linux/perf/arm_pmu.h                  |  2 +
- include/linux/perf/arm_pmuv3.h                |  5 ++
- kernel/watchdog_perf.c                        | 62 +++++++++++++++++
- 8 files changed, 196 insertions(+), 12 deletions(-)
+ Documentation/admin-guide/sysctl/kernel.rst |  16 +
+ include/linux/nmi.h                         |  29 ++
+ kernel/watchdog.c                           | 430 +++++++++++++++++++-
+ 3 files changed, 474 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
-index a6869aca7697..73a2abd2fc04 100644
---- a/Documentation/admin-guide/kernel-parameters.txt
-+++ b/Documentation/admin-guide/kernel-parameters.txt
-@@ -595,6 +595,17 @@ Kernel parameters
- 	arm64.nowfxt    [ARM64] Unconditionally disable Wait For Event with
- 			Timeout and Wait For Interrupt with Timeout support
- 
-+	arm_pmuv3.reserve_cycle_for_watchdog=
-+			[ARM64,PERF]
-+			Format: <bool>
-+			Reserve the dedicated 64-bit cycle counter
-+			(PMCCNTR_EL0) for the kernel perf hardlockup
-+			watchdog when CONFIG_HARDLOCKUP_DETECTOR_PERF is
-+			enabled so non-watchdog CPU_CYCLES events allocate
-+			general-purpose programmable counters instead
-+			(default: Y if CONFIG_HARDLOCKUP_DETECTOR_PERF=y,
-+			otherwise N).
+diff --git a/Documentation/admin-guide/sysctl/kernel.rst b/Documentation/admin-guide/sysctl/kernel.rst
+index 50b3ca72c473..0adc8570e889 100644
+--- a/Documentation/admin-guide/sysctl/kernel.rst
++++ b/Documentation/admin-guide/sysctl/kernel.rst
+@@ -1758,3 +1758,19 @@ The counter resets automatically whenever hrtimer interrupts advance.
+ Valid values are 0 through 100 (default: 0). The default value 0
+ preserves legacy unlimited exemptions; KGDB debugger sessions are
+ exempted automatically.
 +
- 	ataflop=	[HW,M68k]
- 
- 	atkbd.extra=	[HW] Enable extra LEDs and keys on IBM RapidAccess,
-diff --git a/drivers/perf/arm_pmu.c b/drivers/perf/arm_pmu.c
-index 115069565389..d392461fa07f 100644
---- a/drivers/perf/arm_pmu.c
-+++ b/drivers/perf/arm_pmu.c
-@@ -614,6 +614,35 @@ armpmu_find_irq_ops(const struct cpumask *affinity, int irq)
- 	return ops;
- }
- 
-+static int armpmu_get_cpu_irq(struct arm_pmu *pmu, int cpu)
-+{
-+	struct pmu_hw_events __percpu *hw_events = pmu->hw_events;
 +
-+	return per_cpu(hw_events->irq, cpu);
-+}
++watchdog_nohz_thresh
++====================
 +
-+void armpmu_update_irq_nmi(struct arm_pmu *pmu)
-+{
-+	bool has_irq = false, all_nmi = true;
-+	int cpu;
++Timeout in seconds for external zero-jitter heartbeat monitoring of
++isolated (``nohz_full``) CPUs running kernel-space polling threads or
++drivers (as well as LKDTM fault-injection tests) registered via
++``watchdog_nohz_heartbeat_register()``. A pinned housekeeping timer and
++per-CPU workqueue item poll registered per-CPU cacheline-aligned counters
++at 1 Hz independently
++of ``watchdog_thresh`` without injecting timer ticks or NMI interrupts
++onto the isolated CPU until a stall is detected, at which point a
++cross-CPU backtrace is triggered.
 +
-+	for_each_cpu(cpu, &pmu->supported_cpus) {
-+		const struct pmu_irq_ops *ops;
-+
-+		if (!armpmu_get_cpu_irq(pmu, cpu)) {
-+			all_nmi = false;
-+			break;
-+		}
-+		has_irq = true;
-+		ops = per_cpu(cpu_irq_ops, cpu);
-+		if (ops != &pmunmi_ops && ops != &percpu_pmunmi_ops) {
-+			all_nmi = false;
-+			break;
-+		}
-+	}
-+	WRITE_ONCE(pmu->irq_is_nmi, has_irq && all_nmi);
-+}
-+
- void armpmu_free_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu)
- {
- 	if (per_cpu(cpu_irq, cpu) == 0)
-@@ -625,6 +654,8 @@ void armpmu_free_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu)
- 
- 	per_cpu(cpu_irq, cpu) = 0;
- 	per_cpu(cpu_irq_ops, cpu) = NULL;
-+	if (*per_cpu_ptr(armpmu, cpu))
-+		armpmu_update_irq_nmi(*per_cpu_ptr(armpmu, cpu));
- }
- 
- int armpmu_request_irq(struct arm_pmu * __percpu *pcpu_armpmu, int irq, int cpu)
-@@ -697,12 +728,6 @@ int armpmu_request_irq(struct arm_pmu * __percpu *pcpu_armpmu, int irq, int cpu)
- 	return err;
- }
- 
--static int armpmu_get_cpu_irq(struct arm_pmu *pmu, int cpu)
--{
--	struct pmu_hw_events __percpu *hw_events = pmu->hw_events;
--	return per_cpu(hw_events->irq, cpu);
--}
--
- bool arm_pmu_irq_is_nmi(void)
- {
- 	return has_nmi;
-@@ -942,6 +967,8 @@ int armpmu_register(struct arm_pmu *pmu)
- 	if (!pmu->set_event_filter)
- 		pmu->pmu.capabilities |= PERF_PMU_CAP_NO_EXCLUDE;
- 
-+	armpmu_update_irq_nmi(pmu);
-+
- 	ret = perf_pmu_register(&pmu->pmu, pmu->name, -1);
- 	if (ret)
- 		goto out_destroy;
-diff --git a/drivers/perf/arm_pmu_acpi.c b/drivers/perf/arm_pmu_acpi.c
-index ca6bf8f86cfe..2746f8289a76 100644
---- a/drivers/perf/arm_pmu_acpi.c
-+++ b/drivers/perf/arm_pmu_acpi.c
-@@ -305,6 +305,7 @@ static void arm_pmu_acpi_associate_pmu_cpu(struct arm_pmu *pmu,
- 	}
- 
- 	cpumask_set_cpu(cpu, &pmu->supported_cpus);
-+	armpmu_update_irq_nmi(pmu);
- }
- 
- /*
-diff --git a/drivers/perf/arm_pmuv3.c b/drivers/perf/arm_pmuv3.c
-index 6dff978deca3..e5aaaf6d7ec7 100644
---- a/drivers/perf/arm_pmuv3.c
-+++ b/drivers/perf/arm_pmuv3.c
-@@ -18,19 +18,27 @@
- #include <linux/acpi.h>
- #include <linux/bitfield.h>
- #include <linux/clocksource.h>
-+#include <kunit/visibility.h>
-+#include <linux/moduleparam.h>
-+#include <linux/nmi.h>
- #include <linux/of.h>
- #include <linux/perf/arm_pmu.h>
- #include <linux/perf/arm_pmuv3.h>
- #include <linux/platform_device.h>
- #include <linux/sched_clock.h>
- #include <linux/smp.h>
--#include <linux/nmi.h>
- 
- #include "arm_brbe.h"
- 
- /* ARMv8 Cortex-A53 specific event types. */
- #define ARMV8_A53_PERFCTR_PREF_LINEFILL				0xC2
- 
-+static bool reserve_cycle_for_watchdog =
-+	IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF);
-+module_param(reserve_cycle_for_watchdog, bool, 0444);
-+MODULE_PARM_DESC(reserve_cycle_for_watchdog,
-+		 "Reserve PMCCNTR_EL0 for kernel hardlockup watchdog cycle event");
-+
- /* ARMv8 Cavium ThunderX specific event types. */
- #define ARMV8_THUNDER_PERFCTR_L1D_CACHE_MISS_ST			0xE9
- #define ARMV8_THUNDER_PERFCTR_L1D_CACHE_PREF_ACCESS		0xEA
-@@ -983,16 +991,62 @@ static int armv8pmu_get_chain_idx(struct pmu_hw_events *cpuc,
- 	return -EAGAIN;
- }
- 
-+VISIBLE_IF_KUNIT bool
-+armv8pmu_is_watchdog_cycle_event(struct perf_event *event)
-+{
-+	if (hardlockup_detector_perf_is_watchdog_event(event))
-+		return true;
-+
-+	return false;
-+}
-+EXPORT_SYMBOL_IF_KUNIT(armv8pmu_is_watchdog_cycle_event);
-+
-+static bool armv8pmu_cycle_reserved_for_watchdog(struct arm_pmu *armpmu,
-+						 struct perf_event *event,
-+						 int cpu)
-+{
-+	unsigned int min_gp;
-+
-+	if (!IS_ENABLED(CONFIG_HARDLOCKUP_DETECTOR_PERF) ||
-+	    !reserve_cycle_for_watchdog || !READ_ONCE(armpmu->irq_is_nmi))
-+		return false;
-+
-+	if (armv8pmu_is_watchdog_cycle_event(event))
-+		return false;
-+
-+	if (!hardlockup_detector_perf_uses_cycles(cpu, &armpmu->supported_cpus,
-+						  ARMV8_PMU_EVTYPE_EVENT,
-+						  ARMV8_PMUV3_PERFCTR_CPU_CYCLES))
-+		return false;
-+
-+	/*
-+	 * Pre-FEAT_PMUv3p5 64-bit cycle events require an even/odd chainable
-+	 * pair of general-purpose counters; only reserve PMCCNTR_EL0 if the
-+	 * PMU has enough GP counters to host the redirected event.
-+	 */
-+	min_gp = (!armv8pmu_has_long_event(armpmu) &&
-+		  armv8pmu_event_is_64bit(event)) ? 2 : 1;
-+
-+	return bitmap_weight(armpmu->cntr_mask, ARMV8_PMU_CYCLE_IDX) >= min_gp;
-+}
-+
- static bool armv8pmu_can_use_pmccntr(struct pmu_hw_events *cpuc,
- 				     struct perf_event *event)
- {
- 	struct arm_pmu *cpu_pmu = to_arm_pmu(event->pmu);
- 	struct hw_perf_event *hwc = &event->hw;
- 	unsigned long evtype = hwc->config_base & ARMV8_PMU_EVTYPE_EVENT;
-+	int cpu = event->cpu;
- 
- 	if (evtype != ARMV8_PMUV3_PERFCTR_CPU_CYCLES)
- 		return false;
- 
-+	if (cpu < 0 && cpuc == raw_cpu_ptr(cpu_pmu->hw_events))
-+		cpu = raw_smp_processor_id();
-+
-+	if (armv8pmu_cycle_reserved_for_watchdog(cpu_pmu, event, cpu))
-+		return false;
-+
- 	/*
- 	 * A CPU_CYCLES event with threshold counting cannot use PMCCNTR_EL0
- 	 * since it lacks threshold support.
-@@ -1024,12 +1078,13 @@ static int armv8pmu_get_event_idx(struct pmu_hw_events *cpuc,
- 	if (armv8pmu_can_use_pmccntr(cpuc, event)) {
- 		if (!test_and_set_bit(ARMV8_PMU_CYCLE_IDX, cpuc->used_mask))
- 			return ARMV8_PMU_CYCLE_IDX;
--		else if (armv8pmu_event_is_64bit(event) &&
--			   armv8pmu_event_want_user_access(event) &&
--			   !armv8pmu_has_long_event(cpu_pmu))
--				return -EAGAIN;
- 	}
- 
-+	if (armv8pmu_event_is_64bit(event) &&
-+	    armv8pmu_event_want_user_access(event) &&
-+	    !armv8pmu_has_long_event(cpu_pmu))
-+		return -EAGAIN;
-+
- 	/*
- 	 * Always prefer to place a instruction counter into the instruction counter,
- 	 * but don't expose the instruction counter to userspace access as userspace
-@@ -1250,7 +1305,9 @@ static int __armv8_pmuv3_map_event(struct perf_event *event,
- 			return -EINVAL;
- 		if (armv8pmu_event_is_64bit(event) &&
- 		    (hw_event_id != ARMV8_PMUV3_PERFCTR_CPU_CYCLES ||
--		     armpmu->avoid_pmccntr) &&
-+		     armpmu->avoid_pmccntr ||
-+		     armv8pmu_cycle_reserved_for_watchdog(armpmu, event,
-+							  event->cpu)) &&
- 		    !armv8pmu_has_long_event(armpmu))
- 			return -EOPNOTSUPP;
- 
++Valid values are 0 through 600 (default: 0, disabled).
 diff --git a/include/linux/nmi.h b/include/linux/nmi.h
-index 805449f1fa79..27c40e7f8bff 100644
+index 27c40e7f8bff..2c340e87e77d 100644
 --- a/include/linux/nmi.h
 +++ b/include/linux/nmi.h
-@@ -106,15 +106,34 @@ bool watchdog_touch_budget_allow(bool hrint_advanced, unsigned int *consec,
+@@ -105,6 +105,35 @@ bool watchdog_touch_budget_allow(bool hrint_advanced, unsigned int *consec,
+ #endif
  #endif
  
- #if defined(CONFIG_HARDLOCKUP_DETECTOR_PERF)
-+struct cpumask;
-+struct perf_event;
- extern void hardlockup_detector_perf_stop(void);
- extern void hardlockup_detector_perf_restart(void);
- extern void hardlockup_config_perf_event(const char *str);
- extern void hardlockup_detector_perf_adjust_period(u64 period);
-+bool hardlockup_detector_perf_is_watchdog_event(const struct perf_event *event);
-+bool hardlockup_detector_perf_uses_cycles(int cpu,
-+					  const struct cpumask *pmu_cpus,
-+					  u64 raw_mask, u64 raw_cycles);
- #else
-+struct cpumask;
-+struct perf_event;
- static inline void hardlockup_detector_perf_stop(void) { }
- static inline void hardlockup_detector_perf_restart(void) { }
- static inline void hardlockup_config_perf_event(const char *str) { }
- static inline void hardlockup_detector_perf_adjust_period(u64 period) { }
-+static inline bool hardlockup_detector_perf_is_watchdog_event(const struct perf_event *event)
++#if defined(CONFIG_LOCKUP_DETECTOR)
++void watchdog_nohz_heartbeat_register(unsigned int cpu);
++void watchdog_nohz_heartbeat_unregister(unsigned int cpu);
++void watchdog_nohz_heartbeat_kick(void);
++bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu);
++unsigned int watchdog_nohz_heartbeat_thresh(void);
++#if IS_ENABLED(CONFIG_KUNIT)
++bool watchdog_nohz_hb_check_one(unsigned long cur_beats,
++				unsigned long *saved_beats,
++				unsigned long *last_jiffies, bool *warned,
++				unsigned long now_jiffies,
++				unsigned long thresh_jiffies);
++unsigned long watchdog_nohz_heartbeat_read_beats(unsigned int cpu);
++#endif
++#else
++static inline void watchdog_nohz_heartbeat_register(unsigned int cpu) { }
++static inline void watchdog_nohz_heartbeat_unregister(unsigned int cpu) { }
++static inline void watchdog_nohz_heartbeat_kick(void) { }
++static inline bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
 +{
 +	return false;
 +}
 +
-+static inline bool
-+hardlockup_detector_perf_uses_cycles(int cpu, const struct cpumask *pmu_cpus,
-+				     u64 raw_mask, u64 raw_cycles)
++static inline unsigned int watchdog_nohz_heartbeat_thresh(void)
 +{
-+	return false;
++	return 0;
 +}
- #endif
- 
- void watchdog_hardlockup_stop(void);
-diff --git a/include/linux/perf/arm_pmu.h b/include/linux/perf/arm_pmu.h
-index 02d2c7f45b52..d27cf3d01c74 100644
---- a/include/linux/perf/arm_pmu.h
-+++ b/include/linux/perf/arm_pmu.h
-@@ -110,6 +110,7 @@ struct arm_pmu {
- 	int		(*map_pmuv3_event)(unsigned int eventsel);
- 	DECLARE_BITMAP(cntr_mask, ARMPMU_MAX_HWEVENTS);
- 	bool		secure_access; /* 32-bit ARM only */
-+	bool		irq_is_nmi;
- 	struct platform_device	*plat_device;
- 	struct pmu_hw_events	__percpu *hw_events;
- 	struct hlist_node	node;
-@@ -191,6 +192,7 @@ void armpmu_free(struct arm_pmu *pmu);
- int armpmu_register(struct arm_pmu *pmu);
- int armpmu_request_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu);
- void armpmu_free_irq(struct arm_pmu * __percpu *armpmu, int irq, int cpu);
-+void armpmu_update_irq_nmi(struct arm_pmu *pmu);
- 
- #define ARMV8_PMU_PDEV_NAME "armv8-pmu"
- 
-diff --git a/include/linux/perf/arm_pmuv3.h b/include/linux/perf/arm_pmuv3.h
-index d698efba28a2..500d256474cd 100644
---- a/include/linux/perf/arm_pmuv3.h
-+++ b/include/linux/perf/arm_pmuv3.h
-@@ -315,4 +315,9 @@
- 
- #include <asm/arm_pmuv3.h>
- 
-+#if IS_ENABLED(CONFIG_KUNIT)
-+struct perf_event;
-+bool armv8pmu_is_watchdog_cycle_event(struct perf_event *event);
 +#endif
 +
- #endif
-diff --git a/kernel/watchdog_perf.c b/kernel/watchdog_perf.c
-index a4f677c16b20..443127850fec 100644
---- a/kernel/watchdog_perf.c
-+++ b/kernel/watchdog_perf.c
-@@ -12,6 +12,7 @@
- 
- #define pr_fmt(fmt) "NMI watchdog: " fmt
- 
-+#include <linux/cpumask.h>
- #include <linux/panic.h>
+ #if defined(CONFIG_HARDLOCKUP_DETECTOR_PERF)
+ struct cpumask;
+ struct perf_event;
+diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+index f9fb8223b7e4..d763e39c7645 100644
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -24,9 +24,12 @@
+ #include <linux/mm.h>
+ #include <linux/module.h>
  #include <linux/nmi.h>
- #include <linux/atomic.h>
-@@ -118,6 +119,65 @@ static void watchdog_overflow_callback(struct perf_event *event,
- 	watchdog_hardlockup_check(smp_processor_id(), regs);
++#include <linux/spinlock.h>
+ #include <linux/stop_machine.h>
+ #include <linux/sysctl.h>
+ #include <linux/tick.h>
++#include <linux/timer.h>
++#include <linux/workqueue.h>
+ #include <linux/sys_info.h>
+ 
+ #include <linux/sched/clock.h>
+@@ -424,7 +427,16 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
+ 	if (budget_exhausted)
+ 		pr_emerg("CPU%u: Watchdog touch budget (%u) exhausted on cpu %u\n",
+ 			 this_cpu, exhausted_budget, cpu);
+-	pr_emerg("CPU%u: Watchdog detected hard LOCKUP on cpu %u\n", this_cpu, cpu);
++	if (cpu != this_cpu) {
++		int idle = idle_cpu(cpu);
++		bool tick_stopped = tick_nohz_tick_stopped_cpu(cpu);
++
++		pr_emerg("CPU%u: Watchdog detected hard LOCKUP on cpu %u (idle_cpu=%d, tick_stopped=%d)\n",
++			 this_cpu, cpu, idle, tick_stopped);
++	} else {
++		pr_emerg("CPU%u: Watchdog detected hard LOCKUP on cpu %u\n",
++			 this_cpu, cpu);
++	}
+ 	printk_cpu_sync_get_irqsave(flags);
+ 
+ 	print_modules();
+@@ -460,6 +472,340 @@ static inline void watchdog_hardlockup_reset_touch_state(unsigned int cpu) { }
+ 
+ #endif /* !CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER */
+ 
++/*
++ * Split the isolated nohz_full writer counter (beats) from the housekeeping
++ * monitor state (lock, saved_beats, last_advance_jiffies, registered, warned)
++ * onto separate SMP cache lines so 1 Hz housekeeping updates never dirty or
++ * invalidate the isolated CPU's L1D cache line. Use unsigned long so lockless
++ * cross-CPU READ_ONCE()/WRITE_ONCE() never tears on 32-bit SMP.
++ */
++struct watchdog_nohz_hb_cnt {
++	unsigned long beats;
++} ____cacheline_aligned_in_smp;
++
++struct watchdog_nohz_hb_mon {
++	raw_spinlock_t lock;
++	unsigned long saved_beats;
++	unsigned long last_advance_jiffies;
++	bool registered;
++	bool warned;
++} ____cacheline_aligned_in_smp;
++
++static unsigned int __read_mostly sysctl_watchdog_nohz_thresh;
++static DEFINE_PER_CPU(struct watchdog_nohz_hb_cnt, watchdog_nohz_hb_cnts);
++static DEFINE_PER_CPU(struct watchdog_nohz_hb_mon, watchdog_nohz_hb_mons) = {
++	.lock = __RAW_SPIN_LOCK_UNLOCKED(watchdog_nohz_hb_mons.lock),
++};
++
++static DEFINE_RAW_SPINLOCK(watchdog_nohz_mask_lock);
++static cpumask_t watchdog_nohz_hb_mask;
++/* Non-reentrant single work-item scratch masks (kept off kworker stack). */
++static cpumask_t watchdog_nohz_scan_mask;
++static cpumask_t watchdog_nohz_stalled_mask;
++
++static int watchdog_nohz_mon_cpu = WORK_CPU_UNBOUND;
++static int watchdog_nohz_mon_timer_cpu = WORK_CPU_UNBOUND;
++static bool watchdog_nohz_mon_armed;
++static void watchdog_nohz_mon_workfn(struct work_struct *work);
++static void watchdog_nohz_mon_timer_fn(struct timer_list *t);
++static DECLARE_WORK(watchdog_nohz_mon_work, watchdog_nohz_mon_workfn);
++static DEFINE_TIMER(watchdog_nohz_mon_timer, watchdog_nohz_mon_timer_fn);
++
++static void watchdog_nohz_mon_timer_fn(struct timer_list *t)
++{
++	unsigned long flags;
++	int cpu;
++
++	raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, flags);
++	if (!READ_ONCE(sysctl_watchdog_nohz_thresh) ||
++	    cpumask_empty(&watchdog_nohz_hb_mask)) {
++		watchdog_nohz_mon_armed = false;
++	} else {
++		cpu = watchdog_nohz_mon_cpu;
++		if (cpu != WORK_CPU_UNBOUND && cpu_online(cpu))
++			queue_work_on(cpu, system_long_wq,
++				      &watchdog_nohz_mon_work);
++		else
++			queue_work(system_long_wq, &watchdog_nohz_mon_work);
++	}
++	raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock, flags);
++}
++
++static void watchdog_nohz_queue_mon_work_locked(int exclude_cpu)
++{
++	int hk_cpu = WORK_CPU_UNBOUND;
++	int c;
++
++	lockdep_assert_held(&watchdog_nohz_mask_lock);
++
++	/*
++	 * Pin both the 1 Hz timer and per-CPU system_long_wq work onto an
++	 * online housekeeping CPU outside watchdog_nohz_hb_mask without
++	 * calling smp_processor_id(), avoiding isolated-CPU timer jitter
++	 * and self-starvation if a monitored housekeeping CPU stalls.
++	 */
++	for_each_cpu_and(c, housekeeping_cpumask(HK_TYPE_TIMER),
++			 cpu_online_mask) {
++		if (c != exclude_cpu &&
++		    !cpumask_test_cpu(c, &watchdog_nohz_hb_mask)) {
++			hk_cpu = c;
++			break;
++		}
++	}
++	if (hk_cpu == WORK_CPU_UNBOUND) {
++		for_each_online_cpu(c) {
++			if (c != exclude_cpu &&
++			    !cpumask_test_cpu(c, &watchdog_nohz_hb_mask)) {
++				hk_cpu = c;
++				break;
++			}
++		}
++	}
++
++	watchdog_nohz_mon_cpu = hk_cpu;
++
++	if (watchdog_nohz_mon_armed) {
++		bool timer_cpu_valid =
++			watchdog_nohz_mon_timer_cpu != WORK_CPU_UNBOUND &&
++			watchdog_nohz_mon_timer_cpu != exclude_cpu &&
++			cpu_online(watchdog_nohz_mon_timer_cpu) &&
++			!cpumask_test_cpu(watchdog_nohz_mon_timer_cpu,
++					  &watchdog_nohz_hb_mask);
++
++		if (timer_cpu_valid ||
++		    (hk_cpu == WORK_CPU_UNBOUND &&
++		     watchdog_nohz_mon_timer_cpu == WORK_CPU_UNBOUND))
++			return;
++		if (!timer_delete(&watchdog_nohz_mon_timer))
++			return;
++	} else {
++		watchdog_nohz_mon_timer.expires = jiffies + HZ;
++		watchdog_nohz_mon_armed = true;
++	}
++
++	watchdog_nohz_mon_timer_cpu = hk_cpu;
++	if (hk_cpu != WORK_CPU_UNBOUND)
++		add_timer_on(&watchdog_nohz_mon_timer, hk_cpu);
++	else
++		add_timer_global(&watchdog_nohz_mon_timer);
++}
++
++VISIBLE_IF_KUNIT bool watchdog_nohz_hb_check_one(unsigned long cur_beats,
++						 unsigned long *saved_beats,
++						 unsigned long *last_jiffies,
++						 bool *warned,
++						 unsigned long now_jiffies,
++						 unsigned long thresh_jiffies)
++{
++	if (cur_beats != *saved_beats) {
++		*saved_beats = cur_beats;
++		*last_jiffies = now_jiffies;
++		*warned = false;
++		return false;
++	}
++
++	if (!*warned && time_after_eq(now_jiffies, *last_jiffies + thresh_jiffies)) {
++		*warned = true;
++		return true;
++	}
++
++	return false;
++}
++EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_hb_check_one);
++
++static void watchdog_nohz_mon_workfn(struct work_struct *work)
++{
++	unsigned long mflags;
++	unsigned int thresh;
++	unsigned int cpu;
++
++	cpus_read_lock();
++	raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, mflags);
++	thresh = READ_ONCE(sysctl_watchdog_nohz_thresh);
++	if (!thresh || cpumask_empty(&watchdog_nohz_hb_mask)) {
++		watchdog_nohz_mon_armed = false;
++		raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock, mflags);
++		cpus_read_unlock();
++		return;
++	}
++	cpumask_copy(&watchdog_nohz_scan_mask, &watchdog_nohz_hb_mask);
++	raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock, mflags);
++
++	cpumask_clear(&watchdog_nohz_stalled_mask);
++
++	for_each_cpu(cpu, &watchdog_nohz_scan_mask) {
++		struct watchdog_nohz_hb_cnt *cnt =
++			per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu);
++		struct watchdog_nohz_hb_mon *mon =
++			per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
++		unsigned long cpu_now = jiffies;
++		unsigned long flags;
++		unsigned long beats = 0;
++		bool stalled = false;
++
++		if (!cpu_online(cpu) || !READ_ONCE(mon->registered))
++			continue;
++
++		raw_spin_lock_irqsave(&mon->lock, flags);
++		if (mon->registered) {
++			beats = READ_ONCE(cnt->beats);
++			stalled = watchdog_nohz_hb_check_one(beats,
++							     &mon->saved_beats,
++							     &mon->last_advance_jiffies,
++							     &mon->warned,
++							     cpu_now,
++							     secs_to_jiffies(thresh));
++		}
++		raw_spin_unlock_irqrestore(&mon->lock, flags);
++
++		if (stalled && READ_ONCE(mon->registered)) {
++			pr_emerg("nohz_full CPU%u heartbeat stalled for >=%us (beats=%lu, idle_cpu=%d, tick_stopped=%d)\n",
++				 cpu, thresh, beats, idle_cpu(cpu),
++				 tick_nohz_tick_stopped_cpu(cpu));
++			cpumask_set_cpu(cpu, &watchdog_nohz_stalled_mask);
++		}
++	}
++
++	if (!cpumask_empty(&watchdog_nohz_stalled_mask))
++		trigger_cpumask_backtrace(&watchdog_nohz_stalled_mask);
++
++	raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, mflags);
++	watchdog_nohz_mon_armed = false;
++	if (READ_ONCE(sysctl_watchdog_nohz_thresh) &&
++	    !cpumask_empty(&watchdog_nohz_hb_mask))
++		watchdog_nohz_queue_mon_work_locked(-1);
++	raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock, mflags);
++	cpus_read_unlock();
++}
++
++void watchdog_nohz_heartbeat_register(unsigned int cpu)
++{
++	struct watchdog_nohz_hb_cnt *cnt;
++	struct watchdog_nohz_hb_mon *mon;
++	unsigned long flags;
++	bool online;
++
++	if (cpu >= nr_cpu_ids)
++		return;
++	cnt = per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu);
++	mon = per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
++
++	cpus_read_lock();
++	raw_spin_lock_irqsave(&mon->lock, flags);
++	mon->saved_beats = READ_ONCE(cnt->beats);
++	mon->last_advance_jiffies = jiffies;
++	mon->warned = false;
++	WRITE_ONCE(mon->registered, true);
++	raw_spin_lock(&watchdog_nohz_mask_lock);
++	online = cpu_online(cpu);
++	if (online) {
++		cpumask_set_cpu(cpu, &watchdog_nohz_hb_mask);
++		if (READ_ONCE(sysctl_watchdog_nohz_thresh))
++			watchdog_nohz_queue_mon_work_locked(-1);
++	}
++	raw_spin_unlock(&watchdog_nohz_mask_lock);
++	raw_spin_unlock_irqrestore(&mon->lock, flags);
++	cpus_read_unlock();
++}
++EXPORT_SYMBOL_GPL(watchdog_nohz_heartbeat_register);
++
++void watchdog_nohz_heartbeat_unregister(unsigned int cpu)
++{
++	struct watchdog_nohz_hb_mon *mon;
++	unsigned long flags;
++
++	if (cpu >= nr_cpu_ids)
++		return;
++	mon = per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
++	raw_spin_lock_irqsave(&mon->lock, flags);
++	WRITE_ONCE(mon->registered, false);
++	mon->warned = false;
++	raw_spin_lock(&watchdog_nohz_mask_lock);
++	cpumask_clear_cpu(cpu, &watchdog_nohz_hb_mask);
++	raw_spin_unlock(&watchdog_nohz_mask_lock);
++	raw_spin_unlock_irqrestore(&mon->lock, flags);
++
++	/* Ensure no in-flight monitor work still targets this CPU. */
++	flush_work(&watchdog_nohz_mon_work);
++}
++EXPORT_SYMBOL_GPL(watchdog_nohz_heartbeat_unregister);
++
++static void watchdog_nohz_heartbeat_rearm_cpu(unsigned int cpu, bool online)
++{
++	struct watchdog_nohz_hb_cnt *cnt = per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu);
++	struct watchdog_nohz_hb_mon *mon = per_cpu_ptr(&watchdog_nohz_hb_mons, cpu);
++	unsigned long flags;
++
++	raw_spin_lock_irqsave(&mon->lock, flags);
++	if (mon->registered) {
++		mon->saved_beats = READ_ONCE(cnt->beats);
++		mon->last_advance_jiffies = jiffies;
++		mon->warned = false;
++	}
++	raw_spin_lock(&watchdog_nohz_mask_lock);
++	if (online && mon->registered) {
++		cpumask_set_cpu(cpu, &watchdog_nohz_hb_mask);
++		if (READ_ONCE(sysctl_watchdog_nohz_thresh))
++			watchdog_nohz_queue_mon_work_locked(-1);
++	} else {
++		cpumask_clear_cpu(cpu, &watchdog_nohz_hb_mask);
++		if (!online && READ_ONCE(sysctl_watchdog_nohz_thresh) &&
++		    !cpumask_empty(&watchdog_nohz_hb_mask))
++			watchdog_nohz_queue_mon_work_locked((int)cpu);
++	}
++	raw_spin_unlock(&watchdog_nohz_mask_lock);
++	raw_spin_unlock_irqrestore(&mon->lock, flags);
++}
++
++static int watchdog_nohz_hb_online_cpu(unsigned int cpu)
++{
++	watchdog_nohz_heartbeat_rearm_cpu(cpu, true);
++	return 0;
++}
++
++static int watchdog_nohz_hb_offline_cpu(unsigned int cpu)
++{
++	watchdog_nohz_heartbeat_rearm_cpu(cpu, false);
++	return 0;
++}
++
++void watchdog_nohz_heartbeat_kick(void)
++{
++	unsigned long *beats = raw_cpu_ptr(&watchdog_nohz_hb_cnts.beats);
++
++	/*
++	 * Callers are pinned polling loops on an isolated nohz_full CPU;
++	 * use raw_cpu_ptr() + WRITE_ONCE() so single-writer updates incur no
++	 * atomic RMW overhead or CONFIG_DEBUG_PREEMPT warnings.
++	 */
++	WRITE_ONCE(*beats, *beats + 1);
++}
++EXPORT_SYMBOL_GPL(watchdog_nohz_heartbeat_kick);
++
++bool watchdog_nohz_heartbeat_is_registered(unsigned int cpu)
++{
++	if (cpu >= nr_cpu_ids)
++		return false;
++	return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_mons, cpu)->registered);
++}
++EXPORT_SYMBOL_GPL(watchdog_nohz_heartbeat_is_registered);
++
++unsigned int watchdog_nohz_heartbeat_thresh(void)
++{
++	return READ_ONCE(sysctl_watchdog_nohz_thresh);
++}
++EXPORT_SYMBOL_GPL(watchdog_nohz_heartbeat_thresh);
++
++#if IS_ENABLED(CONFIG_KUNIT)
++VISIBLE_IF_KUNIT unsigned long watchdog_nohz_heartbeat_read_beats(unsigned int cpu)
++{
++	if (cpu >= nr_cpu_ids)
++		return 0;
++	return READ_ONCE(per_cpu_ptr(&watchdog_nohz_hb_cnts, cpu)->beats);
++}
++EXPORT_SYMBOL_IF_KUNIT(watchdog_nohz_heartbeat_read_beats);
++#endif
++
+ /*
+  * These functions can be overridden based on the configured hardlockdup detector.
+  *
+@@ -1375,6 +1721,74 @@ static int proc_watchdog_cpumask(const struct ctl_table *table, int write,
  }
  
-+bool hardlockup_detector_perf_is_watchdog_event(const struct perf_event *event)
+ static const int sixty = 60;
++static const int six_hundred = 600;
++
++static int proc_watchdog_nohz_thresh(const struct ctl_table *table, int write,
++				     void *buffer, size_t *lenp, loff_t *ppos)
 +{
-+	return event && event->overflow_handler == watchdog_overflow_callback;
-+}
-+EXPORT_SYMBOL_GPL(hardlockup_detector_perf_is_watchdog_event);
++	unsigned int val;
++	const struct ctl_table tmp = {
++		.procname	= table->procname,
++		.data		= &val,
++		.maxlen		= sizeof(val),
++		.mode		= table->mode,
++		.extra1		= table->extra1,
++		.extra2		= table->extra2,
++	};
++	unsigned long mflags;
++	unsigned int old_val;
++	int err;
 +
-+static bool wd_attr_using_fallback __read_mostly;
++	mutex_lock(&watchdog_mutex);
++	old_val = READ_ONCE(sysctl_watchdog_nohz_thresh);
++	val = old_val;
++	err = proc_douintvec_minmax(&tmp, write, buffer, lenp, ppos);
++	if (!err && write) {
++		if (!val) {
++			raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, mflags);
++			WRITE_ONCE(sysctl_watchdog_nohz_thresh, 0);
++			raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock,
++						   mflags);
++			timer_delete_sync(&watchdog_nohz_mon_timer);
++			cancel_work_sync(&watchdog_nohz_mon_work);
++			raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, mflags);
++			watchdog_nohz_mon_armed = false;
++			watchdog_nohz_mon_timer_cpu = WORK_CPU_UNBOUND;
++			raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock,
++						   mflags);
++		} else if (!old_val || val < old_val) {
++			unsigned int cpu;
 +
-+bool hardlockup_detector_perf_uses_cycles(int cpu,
-+					  const struct cpumask *pmu_cpus,
-+					  u64 raw_mask, u64 raw_cycles)
-+{
-+	const struct perf_event_attr *attr = READ_ONCE(wd_attr_using_fallback) ?
-+					     &fallback_wd_hw_attr : &wd_hw_attr;
-+	bool is_cycles;
-+
-+	if (attr->type == PERF_TYPE_HARDWARE &&
-+	    attr->config == PERF_COUNT_HW_CPU_CYCLES)
-+		is_cycles = true;
-+	else if (raw_mask && attr->type == PERF_TYPE_RAW &&
-+		 (attr->config & raw_mask) == raw_cycles)
-+		is_cycles = true;
-+	else
-+		is_cycles = false;
-+
-+	if (!is_cycles || cpu >= nr_cpu_ids)
-+		return false;
-+
-+	if (cpu >= 0) {
-+		if (READ_ONCE(per_cpu(watchdog_ev, cpu)))
-+			return true;
-+		return (READ_ONCE(watchdog_enabled) &
-+			WATCHDOG_HARDLOCKUP_ENABLED) &&
-+		       READ_ONCE(watchdog_thresh) > 0 &&
-+		       cpumask_test_cpu(cpu, &watchdog_cpumask);
-+	}
-+
-+	if (pmu_cpus) {
-+		unsigned int c;
-+
-+		for_each_cpu(c, pmu_cpus) {
-+			if (READ_ONCE(per_cpu(watchdog_ev, c)))
-+				return true;
++			/*
++			 * Rearm online CPUs under cpus_read_lock() before
++			 * publishing a lowered threshold under
++			 * watchdog_nohz_mask_lock so an in-flight scan cannot
++			 * fire spuriously against stale timestamps.
++			 */
++			cpus_read_lock();
++			for_each_online_cpu(cpu)
++				watchdog_nohz_heartbeat_rearm_cpu(cpu, true);
++			raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, mflags);
++			WRITE_ONCE(sysctl_watchdog_nohz_thresh, val);
++			if (!cpumask_empty(&watchdog_nohz_hb_mask))
++				watchdog_nohz_queue_mon_work_locked(-1);
++			raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock,
++						   mflags);
++			cpus_read_unlock();
++		} else {
++			cpus_read_lock();
++			raw_spin_lock_irqsave(&watchdog_nohz_mask_lock, mflags);
++			WRITE_ONCE(sysctl_watchdog_nohz_thresh, val);
++			if (!cpumask_empty(&watchdog_nohz_hb_mask))
++				watchdog_nohz_queue_mon_work_locked(-1);
++			raw_spin_unlock_irqrestore(&watchdog_nohz_mask_lock,
++						   mflags);
++			cpus_read_unlock();
 +		}
-+		return (READ_ONCE(watchdog_enabled) &
-+			WATCHDOG_HARDLOCKUP_ENABLED) &&
-+		       READ_ONCE(watchdog_thresh) > 0 &&
-+		       cpumask_intersects(pmu_cpus, &watchdog_cpumask);
 +	}
-+
-+	if (atomic_read(&watchdog_cpus) > 0)
-+		return true;
-+
-+	return (READ_ONCE(watchdog_enabled) & WATCHDOG_HARDLOCKUP_ENABLED) &&
-+	       READ_ONCE(watchdog_thresh) > 0 &&
-+	       !cpumask_empty(&watchdog_cpumask);
++	mutex_unlock(&watchdog_mutex);
++	return err;
 +}
-+EXPORT_SYMBOL_GPL(hardlockup_detector_perf_uses_cycles);
-+
- static struct perf_event *hardlockup_detector_event_create(unsigned int cpu)
- {
- 	struct perf_event_attr *wd_attr;
-@@ -134,6 +194,8 @@ static struct perf_event *hardlockup_detector_event_create(unsigned int cpu)
- 		wd_attr->sample_period = hw_nmi_get_sample_period(watchdog_thresh);
- 		evt = perf_event_create_kernel_counter(wd_attr, cpu, NULL,
- 						       watchdog_overflow_callback, NULL);
-+		if (!IS_ERR(evt))
-+			WRITE_ONCE(wd_attr_using_fallback, true);
- 	}
  
- 	return evt;
+ static const struct ctl_table watchdog_sysctls[] = {
+ 	{
+@@ -1402,6 +1816,15 @@ static const struct ctl_table watchdog_sysctls[] = {
+ 		.mode		= 0644,
+ 		.proc_handler	= proc_watchdog_cpumask,
+ 	},
++	{
++		.procname	= "watchdog_nohz_thresh",
++		.data		= &sysctl_watchdog_nohz_thresh,
++		.maxlen		= sizeof(unsigned int),
++		.mode		= 0644,
++		.proc_handler	= proc_watchdog_nohz_thresh,
++		.extra1		= SYSCTL_ZERO,
++		.extra2		= (void *)&six_hundred,
++	},
+ #ifdef CONFIG_SOFTLOCKUP_DETECTOR
+ 	{
+ 		.procname       = "soft_watchdog",
+@@ -1569,6 +1992,11 @@ void __init lockup_detector_init(void)
+ 	cpumask_copy(&watchdog_cpumask,
+ 		     housekeeping_cpumask(HK_TYPE_TIMER));
+ 
++	cpuhp_setup_state_nocalls(CPUHP_AP_ONLINE_DYN,
++				  "watchdog/nohz_hb:online",
++				  watchdog_nohz_hb_online_cpu,
++				  watchdog_nohz_hb_offline_cpu);
++
+ 	if (!watchdog_hardlockup_probe())
+ 		watchdog_hardlockup_available = true;
+ 	else
 -- 
 2.32.0
 
