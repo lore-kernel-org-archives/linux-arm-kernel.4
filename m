@@ -2,110 +2,74 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B0D7606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 13:05:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51304606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 13:09:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iACofG8u;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Cdj09o17
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DvBOd5Sg;
+	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=YWE1A7ln
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
-	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:
+	Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:Message-ID:Date
+	:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=; b=iACofG8uphnaJttm2BrXd+xiCF
-	OfgxYF5c0pEQX6C6n9BeUJcd6+Uj6xChPW/Q0f7gJUDK5LTZTVbo6QHyw4Zoiby0FcHxtJJf++DHi
-	GyVBwdXDNha5IXALGsflsmjolIv3tROfMAgbS369d2J//qfb/rCYjWj6Fk5NYXBdj/euikvgiEDK9
-	4Qoyl7nq+vAhj2UEvSBBuNtrhQMqE9iZy1V1H9ZPBw1UVCCRFC++hzMxKI0O2kIFWZTO75SQnakS7
-	bGd7tkgAZzESnTUcMBXbDV6H7y35et1KEfEKY0q2K8JHsArwyA7VNCyvoiT3sXd4uc1G8aFPKtAP8
-	tKxsvpZQ==;
+	bh=UnR1eiM9+OwKWtZ8zTCD1a3xE3GVL5HmfT04Toipq5A=; b=DvBOd5SgSxyGHBAhEdnSZHHnbj
+	Wf87BM9axZuQuDGbr+RJhuCwKKohOp7fWLjDoX+Z2ri2B4S3jkYB3uauqF+0KTJspV+Dol5UkBx8L
+	s9n1I95OYQiX8cxZE2jc6nuBhiLgPsLWivVMPVZsJ/bgjL+B8P8u3PYWWrWr5AQDig8W9NdMK4aPU
+	Em7w3e3yQ88TX2gL7eLtCFo3TXEKovo/XLlONpXtT5I7gJA3ZPV0Ld3e1G23rC0nRjtb/3sZHLPsS
+	jUO8ALbhvsTXoOC4L/W02/3iwGdJYplnD5zZO70E1Sg2tb/MvN8hM2GBp+a00Lp1DZZSsvzuieLUk
+	kfTCec9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAPZ-00000002HZ1-3Dk4;
-	Mon, 28 Dec 2026 13:05:13 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xiATZ-00000002I6K-1vb7;
+	Mon, 28 Dec 2026 13:09:21 +0000
+Received: from canpmsgout03.his.huawei.com ([113.46.200.218])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAPX-00000002HXw-0R4B
+	id 1xiATV-00000002I4o-0euZ
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 13:05:12 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4f16819c856so801036f8f.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 05:05:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1798463109; x=1799067909; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
-        b=Cdj09o17+vUuJhkU0nBQei0ZGiMx68EEDG6PbAM2zihHl3E9+m4Bna+Y8MaroPueEh
-         sPxbQqlwzDTBGzTOC5suEcjeudzvS6NCewhSGClu+p5hlXVwWyFPQ2fd42pFrDNSNbyH
-         rDJkJ2tVaiGjuSvTwmABmwoB5T5ptvkIMw64SyMqoO6Za4DmM0n3O9qh3ZzjUw6Ng3EY
-         bxxoAMoYzdPVj7zGmVa181fgW93rTSgiMWim6JrsJJo8/joOZzCJg50e80gKFhXEQiOT
-         /d+t0w9zzhmMHeqEixyCQqVxqYQu56933Z6R8NCgb3e6fvQwslI3vfTT69hGZfG9smRr
-         QSYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798463109; x=1799067909;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NWQDy6J07Abr26epYbwBovN7wBlkVPEUZw7oeQFB6JY=;
-        b=rvSycQaO919fmdZ6j7DxFhkIDinAcGD8KMnl7AjagYUGJUAQMgVel2A/RuryiROkVA
-         6ICZj7FrCoWutvKBdDCy0JjxaX4GxR2mDKiSpDxjvsIo2jdmzlMwFuMtZJ0/bj1Z46xV
-         50bcsvkUo553HI83+fhxddc07hUAcJA5r/QKlCUKiVOfoY3R/NPisvZxS7Q4CUjIA8E0
-         Jvc3exBBVqcJGv4fUYDHl9PaPWA2atFyHT29Vb6baIFCHNtQrfbGpb8mlw7m8IvPYslL
-         Eyx0BWC0jguUo14G5uQ3QXv61CSy+9uOLc+PK/iZhebKNExeOQxK/Ub1lip5rn+2Psqb
-         ORFg==
-X-Forwarded-Encrypted: i=1; AL+hErFKbYlyrnXifovGwqvrK8TMxMGzZSeu8zepsyyUl2NMtH1FF9jkditSq3K3ca5aX1OBgkAWG+5TtF0rswfxt2ux@lists.infradead.org
-X-Gm-Message-State: AB4q+uFwDj3Cbwp/uRr9HUwpnGSuzDB/pQ1uFne+XbQP5IN4LtldMcGe
-	FtyyP2DvklFpkLZ/tJueYR+1IRZCfYX9o3BjtYThQeoBRavcKW5MnAQISG/l6RS+ndAHuruLq/c
-	JGqPV
-X-Gm-Gg: AZFdTZfkPkk2sjfFye+nh5RG5npSLkejbAZSUCm6FL8waLH8d2TCh3FqzHPh+B7ZEjt
-	7Eb7py9cGjArcTJiSZwBh4FCJ7T+M8JjtndND6xGAlke4H6pbGsi5WYCHIbWj/i2GhlsXaCkvhe
-	z2+XOdbmcJmPn7z7CF8pyFUGNOMojzY6ot9Ywiri4xrLZak9KnjPryFUNxOzCXlNlKD5wmE1cKV
-	XJkpHptc4/h/ITPfQYVFKyP/vdLpvxjR14KlsGJI2KSFGy3gF0WfKAQBc2ONtufx24NTWrEuCWp
-	TZQiAju9rG3/GZgihK5RU1U50LUTVOU4VnfzwB4AxBt56/vPZsa7OP4EefeAlAyONY7F4RDSFi5
-	Avs6wqxzwnMCv/x4lcemay32XM9LDNfQbye166G9394JtAUjWgPVoZELutb0jxuy4xkv3ATnwN2
-	CoCru/MJ4055jiea6qMh42PBlsckLBALv/RGQlEDlaqODR6qWJ9WdVAlh/AwZennoSq6CjsGS8i
-	iATyancaozcI4KKWbyvm70WAy3p1NcqbN8W7BQzxY/NY+3QOkPAMoNg5SV8NoK+MPVfN5Xb7K1f
-	fhM26VMfnzZG4JkQFAOCHfTkxEW6XxuYQXOI9u8R7RSorP2H0FV4vfUK
-X-Received: by 2002:a05:6000:2109:b0:4f1:490f:d653 with SMTP id ffacd0b85a97d-4f1490fd7a1mr20379976f8f.12.1798463108738;
-        Mon, 28 Dec 2026 05:05:08 -0800 (PST)
-Received: from localhost ([2a02:8071:6e30:8500:1d24:d58d:2b65:c291])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm34829351f8f.35.2026.12.28.05.05.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 05:05:07 -0800 (PST)
-Date: Mon, 28 Dec 2026 14:05:03 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-To: Stefan Wahren <wahrenst@gmx.net>
-Cc: Gregor Herburger <gregor.herburger@linutronix.de>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Florian Fainelli <florian.fainelli@broadcom.com>, 
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Dave Stevenson <dave.stevenson@raspberrypi.com>, 
-	devicetree@vger.kernel.org, linux-rpi-kernel@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	regressions@lists.linux.dev, Artem Martus <artemmartus2012@gmail.com>, 
-	Peter Robinson <pbrobinson@gmail.com>, Phil Elwell <phil@raspberrypi.com>
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-Message-ID: <azJTnz5xJot0kk_C@monoceros>
-References: <20260810-bcm2712-d-stepping-compatible-v4-0-73f74479539c@linutronix.de>
- <20260810-bcm2712-d-stepping-compatible-v4-2-73f74479539c@linutronix.de>
- <ay5oircIf0RCLGqV@monoceros>
- <a74b3a97-1aaf-40c7-a95f-f707f924c2a1@gmx.net>
- <azBmJwDKBRqGDbs7@monoceros>
- <azEZi38YEIVuAT5v@monoceros>
- <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
+	Mon, 28 Dec 2026 13:09:19 +0000
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=UnR1eiM9+OwKWtZ8zTCD1a3xE3GVL5HmfT04Toipq5A=;
+	b=YWE1A7lnpmlNPxK/vB6CxVCwDoghx/XSfFIYfahrv6RmoSG8VflhwUqLp+9mXIQk+rycynb/K
+	xgz9zcGT62xob611C9diAASUWy1H5ksHaeEUkiCNvvIAKg4NDKqzY5sxo7gvWU5AxgYtl/+xSOY
+	D8nZUhtDB4NyMJLvhOlYz8o=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jyc7D58qmzpT1H;
+	Mon, 28 Dec 2026 21:07:04 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id 2244E40561;
+	Mon, 28 Dec 2026 21:09:06 +0800 (CST)
+Received: from huawei.com (10.90.53.73) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 28 Dec
+ 2026 21:09:05 +0800
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+To: <catalin.marinas@arm.com>, <will@kernel.org>, <mark.rutland@arm.com>,
+	<linusw@kernel.org>, <ada.coupriediaz@arm.com>, <kevin.brodsky@arm.com>,
+	<jonathan.cameron@oss.qualcomm.com>, <ardb@kernel.org>, <hppiscas@163.com>,
+	<aneesh.kumar@kernel.org>, <kmehltretter@gmail.com>, <james.morse@arm.com>,
+	<maz@kernel.org>, <yeoreum.yun@arm.com>, <ryan.roberts@arm.com>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+CC: <ruanjinjie@huawei.com>
+Subject: [RFC PATCH 1/3] arm64: syscall: Dispatch system calls with direct calls
+Date: Mon, 28 Dec 2026 21:09:29 +0800
+Message-ID: <20261228130931.3205272-2-ruanjinjie@huawei.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261228130931.3205272-1-ruanjinjie@huawei.com>
+References: <20261228130931.3205272-1-ruanjinjie@huawei.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="gtmpciduthpzgdgi"
-Content-Disposition: inline
-In-Reply-To: <f1363f4a-6144-4af5-9d04-c45407dc7b21@gmx.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_050511_165879_3EDC508F 
-X-CRM114-Status: GOOD (  17.17  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261228_050917_816363_AE48A37A 
+X-CRM114-Status: GOOD (  15.02  )
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,70 +80,218 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Dispatching through sys_call_table[] makes every syscall entry point a
+legitimate indirect branch target: the dispatch itself is a
+data-dependent indirect branch, and the branch target can also be
+influenced by speculative execution.
 
---gtmpciduthpzgdgi
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 2/2] arm64: dts: broadcom: bcm2712-d-rpi-5-b: add
- compatible
-MIME-Version: 1.0
+Dispatch through a binary decision tree of direct calls instead: the
+branch targets are immediate operands of direct branches in read-only
+kernel text.  Build syscall.o with -fno-jump-tables to keep the switch
+a decision tree rather than a jump table, and with
+-foptimize-sibling-calls so the syscall entry points are tail called,
+as kernel builds otherwise disable sibling calls when frame pointers
+are enabled.
 
-Hallo Stefan,
+sys_call_table[] is kept, as init_ftrace_syscalls() still resolves
+syscall addresses through it, but nothing dispatches through it
+anymore.  compat_sys_call_table[] has no users at all and is removed,
+along with its declaration.
 
-On Sun, Dec 27, 2026 at 04:13:48PM +0100, Stefan Wahren wrote:
-> > > While the documentation suggests this would work, it doesn't.
-> > After some reports in this thread that os_check=3D0 help, I double chec=
-ked,
-> > and I still confirm I get
-> >=20
-> >   62.30 Read bcm2712-d-rpi-5-b.dtb bytes    27088 hnd 0xafb
-> >   62.93 dt-match: compatible: raspberrypi,5-model-b-d0 match: brcm,bcm2=
-712
-> >   62.93 dt-match: compatible: brcm,bcm2712-d0 match: brcm,bcm2712
-> >   62.45 DT: bcm2712-d-rpi-5-b.dtb does not match compatible string brcm=
-,bcm2712
-> >   62.52
-> >   62.53 The installed operating system (OS) does not indicate support f=
-or Raspberry Pi 5
-> >   62.60 Update the OS or set os_check=3D0 in config.txt to skip this ch=
-eck.
-> So it seems your os_check entry in the config.txt seems to be ignored.
->=20
-> Nevertheless there was a related issue [1], which has been fixed in the
-> EEPROM bootloader. Could you please tell your firmware version?
+Build tested.
 
-rpi-eeprom-update tells:
+Signed-off-by: Jinjie Ruan <ruanjinjie@huawei.com>
+---
+ arch/arm64/include/asm/syscall.h |  6 ++-
+ arch/arm64/kernel/Makefile       |  8 ++++
+ arch/arm64/kernel/sys32.c        | 14 -------
+ arch/arm64/kernel/syscall.c      | 63 +++++++++++++++++++++++++-------
+ 4 files changed, 62 insertions(+), 29 deletions(-)
 
-   CURRENT: Fri 25 Sep 15:59:09 UTC 2026 (1790351949)
-    LATEST: Wed  2 Dec 07:14:07 UTC 2026 (1796195647)
+diff --git a/arch/arm64/include/asm/syscall.h b/arch/arm64/include/asm/syscall.h
+index e3e716575846..6b233598dc19 100644
+--- a/arch/arm64/include/asm/syscall.h
++++ b/arch/arm64/include/asm/syscall.h
+@@ -11,11 +11,15 @@
+ #include <linux/rseq.h>
+ 
+ typedef long (*syscall_fn_t)(const struct pt_regs *regs);
++typedef long (*syscall_call_t)(const struct pt_regs *regs, unsigned int nr);
+ 
++noinstr long arm64_sys_call(const struct pt_regs *regs, unsigned int nr);
++
++/* Not used for dispatch; init_ftrace_syscalls() resolves addresses from it. */
+ extern const syscall_fn_t sys_call_table[];
+ 
+ #ifdef CONFIG_COMPAT
+-extern const syscall_fn_t compat_sys_call_table[];
++noinstr long arm64_compat_sys_call(const struct pt_regs *regs, unsigned int nr);
+ #endif
+ 
+ static inline int syscall_get_nr(struct task_struct *task,
+diff --git a/arch/arm64/kernel/Makefile b/arch/arm64/kernel/Makefile
+index 442f628bf9ce..57bf2459c527 100644
+--- a/arch/arm64/kernel/Makefile
++++ b/arch/arm64/kernel/Makefile
+@@ -13,6 +13,14 @@ CFLAGS_REMOVE_return_address.o = $(CC_FLAGS_FTRACE)
+ CFLAGS_REMOVE_syscall.o	 = -fstack-protector -fstack-protector-strong
+ CFLAGS_syscall.o	+= -fno-stack-protector
+ 
++# The syscall dispatchers must compile into binary decision trees of direct
++# (tail) calls rather than jump tables: the syscall entry points are __nobti
++# and cannot be the target of an indirect branch.  Kernel builds normally
++# disable sibling calls when frame pointers are enabled; the dispatchers
++# explicitly want them so that the syscall entry points return straight to
++# the syscall entry path.
++CFLAGS_syscall.o	+= -fno-jump-tables -foptimize-sibling-calls
++
+ # When KASAN is enabled, a stack trace is recorded for every alloc/free, which
+ # can significantly impact performance. Avoid instrumenting the stack trace
+ # collection code to minimize this impact.
+diff --git a/arch/arm64/kernel/sys32.c b/arch/arm64/kernel/sys32.c
+index 8ac07aeb018d..5f015263f05d 100644
+--- a/arch/arm64/kernel/sys32.c
++++ b/arch/arm64/kernel/sys32.c
+@@ -111,17 +111,3 @@ COMPAT_SYSCALL_DEFINE6(aarch32_fallocate, int, fd, int, mode,
+ {
+ 	return ksys_fallocate(fd, mode, arg_u64(offset), arg_u64(len));
+ }
+-
+-#define __SYSCALL_WITH_COMPAT(nr, sym, compat) __SYSCALL(nr, compat)
+-
+-#undef __SYSCALL
+-#define __SYSCALL(nr, sym)	asmlinkage long __arm64_##sym(const struct pt_regs *);
+-#include <asm/syscall_table_32.h>
+-
+-#undef __SYSCALL
+-#define __SYSCALL(nr, sym)	[nr] = __arm64_##sym,
+-
+-const syscall_fn_t compat_sys_call_table[__NR_compat32_syscalls] = {
+-	[0 ... __NR_compat32_syscalls - 1] = __arm64_sys_ni_syscall,
+-#include <asm/syscall_table_32.h>
+-};
+diff --git a/arch/arm64/kernel/syscall.c b/arch/arm64/kernel/syscall.c
+index 2535cae9413d..0806445b6df5 100644
+--- a/arch/arm64/kernel/syscall.c
++++ b/arch/arm64/kernel/syscall.c
+@@ -20,6 +20,48 @@
+ long compat_arm_syscall(struct pt_regs *regs, int scno);
+ long sys_ni_syscall(void);
+ 
++#define __SYSCALL(nr, sym)		asmlinkage long __arm64_##sym(const struct pt_regs *);
++#define __SYSCALL_NORETURN(nr, sym)	__SYSCALL(nr, sym)
++#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, native)
++#include <asm/syscall_table_64.h>
++
++/*
++ * Dispatch system calls with a binary decision tree of direct (tail) calls.
++ *
++ * This file is built with -fno-jump-tables, so the compiler cannot turn the
++ * switches below into jump tables; @nr is therefore never used as an array
++ * index.
++ */
++#undef __SYSCALL
++#define __SYSCALL(nr, sym)	case nr: return __arm64_##sym(regs);
++
++noinstr long arm64_sys_call(const struct pt_regs *regs, unsigned int nr)
++{
++	switch (nr) {
++#include <asm/syscall_table_64.h>
++	default: return __arm64_sys_ni_syscall(regs);
++	}
++}
++
++#ifdef CONFIG_COMPAT
++#undef __SYSCALL
++#define __SYSCALL(nr, sym)		asmlinkage long __arm64_##sym(const struct pt_regs *);
++#undef __SYSCALL_WITH_COMPAT
++#define __SYSCALL_WITH_COMPAT(nr, native, compat)	__SYSCALL(nr, compat)
++#include <asm/syscall_table_32.h>
++
++#undef __SYSCALL
++#define __SYSCALL(nr, sym)	case nr: return __arm64_##sym(regs);
++
++noinstr long arm64_compat_sys_call(const struct pt_regs *regs, unsigned int nr)
++{
++	switch (nr) {
++#include <asm/syscall_table_32.h>
++	default: return __arm64_sys_ni_syscall(regs);
++	}
++}
++#endif
++
+ static long do_ni_syscall(struct pt_regs *regs, int scno)
+ {
+ 	if (is_compat_task()) {
+@@ -31,23 +73,16 @@ static long do_ni_syscall(struct pt_regs *regs, int scno)
+ 	return sys_ni_syscall();
+ }
+ 
+-static long __invoke_syscall(struct pt_regs *regs, syscall_fn_t syscall_fn)
+-{
+-	return syscall_fn(regs);
+-}
+-
+ static void invoke_syscall(struct pt_regs *regs, unsigned int scno,
+-			   unsigned int sc_nr,
+-			   const syscall_fn_t syscall_table[])
++			   unsigned int sc_nr, syscall_call_t syscall_call)
+ {
+ 	long ret;
+ 
+ 	add_random_kstack_offset();
+ 
+ 	if (likely(scno < sc_nr)) {
+-		syscall_fn_t syscall_fn;
+-		syscall_fn = syscall_table[array_index_nospec(scno, sc_nr)];
+-		ret = __invoke_syscall(regs, syscall_fn);
++		scno = array_index_nospec(scno, sc_nr);
++		ret = syscall_call(regs, scno);
+ 	} else {
+ 		ret = do_ni_syscall(regs, scno);
+ 	}
+@@ -56,7 +91,7 @@ static void invoke_syscall(struct pt_regs *regs, unsigned int scno,
+ }
+ 
+ static __always_inline void el0_svc_common(struct pt_regs *regs, int scno, int sc_nr,
+-					   const syscall_fn_t syscall_table[])
++					   syscall_call_t syscall_call)
+ {
+ 	unsigned long flags = read_thread_flags();
+ 	unsigned long work;
+@@ -120,20 +155,20 @@ static __always_inline void el0_svc_common(struct pt_regs *regs, int scno, int s
+ 			goto trace_exit;
+ 	}
+ 
+-	invoke_syscall(regs, scno, sc_nr, syscall_table);
++	invoke_syscall(regs, scno, sc_nr, syscall_call);
+ trace_exit:
+ 	syscall_exit_to_user_mode_work(regs);
+ }
+ 
+ void do_el0_svc(struct pt_regs *regs)
+ {
+-	el0_svc_common(regs, regs->regs[8], __NR_syscalls, sys_call_table);
++	el0_svc_common(regs, regs->regs[8], __NR_syscalls, arm64_sys_call);
+ }
+ 
+ #ifdef CONFIG_COMPAT
+ void do_el0_svc_compat(struct pt_regs *regs)
+ {
+ 	el0_svc_common(regs, regs->regs[7], __NR_compat32_syscalls,
+-		       compat_sys_call_table);
++		       arm64_compat_sys_call);
+ }
+ #endif
+-- 
+2.34.1
 
-After updating to the December version os_check=3D0 started working.
-
-Best regards
-Uwe
-
---gtmpciduthpzgdgi
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsyXnsACgkQj4D7WH0S
-/k72Fgf8Cl2n2CqUKeZwS17Ox9sdkZYvE08fZu60Eqw97UMuy8D46V1VN5wMcyI/
-SPtMIsruehifOS09DZeEPBdI12poYdMFx8iXdOzXIZIch0ktIqD8eF8I/EtDGxj7
-HZP0jYl2++3AkP3L8LZ8GmgUu13fLyZ0Yf4vS3rym6aLhnsOViqhAIDebLgZOBm4
-q2c8nmB5WeYFFKmTiqkEORbIN6Ze1ZWnaVnDhl+jnZJReGeM3rBos05dB0DYly/8
-0f6mu7Qm8cu7aawIvEW2RZp8dY1gfyFi1TxFuXtqWci7Ra/thJL1R+LRkTuZXMMY
-YdLT7zs3TTOMoFBi3B6YBdwrYnQVNQ==
-=Q5Be
------END PGP SIGNATURE-----
-
---gtmpciduthpzgdgi--
 
