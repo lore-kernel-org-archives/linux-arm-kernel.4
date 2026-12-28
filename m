@@ -2,66 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8B92606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 06:08:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77BC6606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 06:32:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=szQnPS1G;
-	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=W1iF4S8x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B07qjWSp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oK2cgdzZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=npTPG8M0BG56MwSIXWq5p+5S+3KnfeeBlswTvXfiavE=; b=szQnPS1G/iJGcFJINk4BB78efS
-	QK2wI2WRTb0tk5qyDwMitGM0fqnwbJu4Q5LrF0LBP0g5FijSfDeXs/nG0bGLPW6GagHifzCXOjl2i
-	3xWVX0jlg1/4b7bGjvrMCBFYbvfDw1tprqo3rKMTt9VN3jaKQVGCkwIwLsQnR4MRq/h7M+WRdHwss
-	SGccQo026GQa28kNo5Eu0l2NIm9QzPeExOWBglJvCmE+OVzOGilI9nMQ9o8d1HRWQ0bjMkrkQ5NuI
-	o2aeIKkqqMOfb3wEQaHr+4+/4Zb7bA6SnhrbU82GQt3dIzjiz6PxUEL3Gi9kLzj5R5NqCZadQrR3u
-	T/F8bDlg==;
+	bh=yvIhvBwfVn2jVihUGcpqrxdB/hADZ9gZsApQo3V3IXw=; b=B07qjWSp24iBfH20dRoptH4mmn
+	uDwvHRC/t7aMmtVwo7/XL8zO8L+o9q25KjgkO7fqSejFd28+FXbxcj0s6KEuTMDeuk/lYS7GvEPwf
+	/4f1b8x4foQwNcnxCgWaeNO6SMLw0zv6D/pjKoRWlHQH45qQDQbjTqzsbdehS8oRiqeb9g8KMMFbR
+	OWyM6rsjvKulCwR7CtggyaE0vjfyDR2HmZE9FrXHj+QHOD3dTBVaoqvgZklq8VZ/F4sN+XXW3YAEm
+	OHNKzTy/wNZ+/irPbLEwzkescZXOC2wGD/c4+zeYf57tjm9rp3i3uuj8GEIOPza8QfHI3q3azpApz
+	j7EfdETw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3ty-00000001fxB-3un6;
-	Mon, 28 Dec 2026 06:08:10 +0000
-Received: from out28-123.mail.aliyun.com ([115.124.28.123])
+	id 1xi4HW-00000001hPh-49Ee;
+	Mon, 28 Dec 2026 06:32:31 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi3tk-00000001fta-1txR
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 06:07:59 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1798438071; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=npTPG8M0BG56MwSIXWq5p+5S+3KnfeeBlswTvXfiavE=;
-	b=W1iF4S8x+DIkNL6KeTi5avX/9vSH1QE1/tTgfEmxuQxSd5I30xuNDMlm2Xx6MVNguaRXgYmTjc7ZvnH4+ABrTwpRPkzN0TKjtL9eRd6kylb+PZjjcf9I80I+777tvOTddY3kN0eEbfgYUX3fvqccVSLLJbaxHVPaPZq8isNewYI=
-X-Alimail-AntiSpam: AC=CONTINUE;BC=0.07767604|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00279768-0.00221307-0.994989;FP=10031626814717923194|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=liuwb@xiaopeng.com;NM=1;PH=DS;RN=11;RT=11;SR=0;TI=SMTPD_---.kXZBRR8_1798438066;
-Received: from localhost(mailfrom:liuwb@xiaopeng.com fp:SMTPD_---.kXZBRR8_1798438066 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Mon, 28 Dec 2026 14:07:47 +0800
-From: Liu Weibin <liuwb@xiaopeng.com>
-To: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
-	Alain Volmat <alain.volmat@foss.st.com>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Wolfram Sang <wsa@kernel.org>,
-	M'boumba Cedric Madianga <cedric.madianga@gmail.com>,
-	linux-i2c@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
+	id 1xi4HW-00000001hPR-0vlc;
+	Mon, 28 Dec 2026 06:32:30 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 5D67661179;
+	Mon, 28 Dec 2026 06:32:29 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5658F1F000D9;
+	Mon, 28 Dec 2026 06:32:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798439549;
+	bh=yvIhvBwfVn2jVihUGcpqrxdB/hADZ9gZsApQo3V3IXw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oK2cgdzZKRLQR6IzLCB6D6ZLY1SJBUAOClGRydceuVYQBnOJOf2lU5zKFoVSh6Gnr
+	 SVmHgWO03/j4blDkRmFaduwlRS1jivnFfZeZLiWWg+N7D7ReOFcRFzAPBK50I+GED5
+	 bo9iHRlonS55SCWTVSFbVZcyeGvVL9mSlR79t58kqFQxV02bdSqxilhQWBgyW5ReJC
+	 NV9AKFdAE0rlKzDOxYu10VALzoGGl3N3KtYUyRAYZszOYJY3l7WagXj1fIqaAFCBeM
+	 3nCPOFGwf+Gm1ICsBSTDlern0+pHv8Cn0Cgkq1vSRtxqmQxcW4B8WZ/IBbN6+xNCa6
+	 TlDJK/OxZfQaA==
+Date: Mon, 28 Dec 2026 07:32:25 +0100
+From: Lorenzo Bianconi <lorenzo@kernel.org>
+To: Yanghan Ye <yyh94306@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
 	linux-arm-kernel@lists.infradead.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] i2c: stm32f7: reject an oversized SMBus block length
-Date: Mon, 28 Dec 2026 14:07:46 +0800
-Message-ID: <20261228060746.4082487-1-liuwb@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	linux-mediatek@lists.infradead.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net v2] net: airoha: ppe: program egress MTU across all
+ PPE instances
+Message-ID: <azICeZeH_jbYQERN@lore-qca>
+References: <20261227180136.75068-1-yyh94306@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_220756_719938_1BE10260 
-X-CRM114-Status: UNSURE (   8.23  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="QsihJ39VqEk4EmRF"
+Content-Disposition: inline
+In-Reply-To: <20261227180136.75068-1-yyh94306@gmail.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,53 +72,248 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=unavailable
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-For SMBus block transfers the first received byte is written to the
-NBYTES transfer counter without validation. The remote device controls
-this byte; a value larger than I2C_SMBUS_BLOCK_MAX makes the controller
-receive more bytes than the smbus_buf array (I2C_SMBUS_BLOCK_MAX + 3
-bytes) can hold.
+--QsihJ39VqEk4EmRF
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Discard the transfer when the reported count exceeds the SMBus limit.
+> Each PPE checks the length of forwarded packets against the MTU
+> configured for the egress port in that PPE.
+>=20
+> Commit a7c6debfec17 ("net: airoha: fix max receive size configuration")
+> replaced the initialization of all egress MTU slots on all PPEs in
+> airoha_ppe_hw_init() with per-port MTU updates. However,
+> airoha_ppe_set_xmit_frame_size() only programs the PPE selected
+> according to the calling netdevice's LAN/WAN role.
+>=20
+> On EN7581 with PPE1 enabled, packets received on WAN enter PPE1,
+> whereas a LAN netdevice only programs its egress MTU in PPE0. On a
+> Gemtek XR1710G (EN7581) with GDM2 as WAN and GDM4 as 10G LAN, the
+> MTU for GDM4 (slot 7) remained zero in PPE1 after NPU PPE
+> initialization, causing WAN-to-GDM4 traffic to fail hardware
+> forwarding with EXCEED_MTU.
+>=20
+> Program the egress port MTU on all physical PPE instances. Read
+> sibling MTUs with READ_ONCE() to pair with WRITE_ONCE() in
+> airoha_dev_change_mtu(), and serialize the scan and packed
+> REG_PPE_MTU read-modify-writes with a dedicated spinlock since
+> airoha_ppe_hw_init() runs under flow_offload_mutex while netdevice
+> MTU/state updates run under RTNL.
 
-No hardware testing was possible; verified with a userspace replica of
-the affected code path in QEMU.
+I think you are fixing two different problems here. Can you please split the
+patches? Moreover, I think we do not need to add a brand new spinlock here,=
+ we
+just need to grab flow_offload_mutex. Something like:
 
-Fixes: aeb068c57214 ("i2c: i2c-stm32f7: add driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Liu Weibin <liuwb@xiaopeng.com>
----
-
-v2:
- - drop off-list Reviewed-by trailer; review requested on the mailing list
-
- drivers/i2c/busses/i2c-stm32f7.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/i2c/busses/i2c-stm32f7.c b/drivers/i2c/busses/i2c-stm32f7.c
-index 2e1cc6a92b81..c3b76efbc601 100644
---- a/drivers/i2c/busses/i2c-stm32f7.c
-+++ b/drivers/i2c/busses/i2c-stm32f7.c
-@@ -838,6 +838,12 @@ static void stm32f7_i2c_smbus_reload(struct stm32f7_i2c_dev *i2c_dev)
- 	 */
- 	val = f7_msg->buf - sizeof(u8);
- 	f7_msg->count = *val;
-+	if (f7_msg->count > I2C_SMBUS_BLOCK_MAX) {
-+		dev_err(i2c_dev->dev, "Invalid block length %u\n", f7_msg->count);
-+		f7_msg->count = 0;
-+		return;
-+	}
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.c b/drivers/net/etherne=
+t/airoha/airoha_eth.c
+index 044ad0302ef3..4f33d88e2f85 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.c
++++ b/drivers/net/ethernet/airoha/airoha_eth.c
+@@ -2160,17 +2160,24 @@ static void airoha_update_netdev_features(struct ai=
+roha_gdm_dev *dev)
+ 	}
+ }
+=20
+-static void airoha_dev_set_xmit_frame_size(struct net_device *netdev)
++static void __airoha_dev_set_xmit_frame_size(struct net_device *netdev)
+ {
+ 	struct airoha_gdm_dev *dev =3D netdev_priv(netdev);
+=20
+-	airoha_ppe_set_xmit_frame_size(dev);
++	__airoha_ppe_set_xmit_frame_size(dev);
+ 	if (!airoha_is_lan_gdm_dev(dev))
+ 		airoha_fe_rmw(dev->eth, REG_WAN_MTU0, WAN_MTU0_MASK,
+ 			      FIELD_PREP(WAN_MTU0_MASK,
+ 					 VLAN_ETH_HLEN + netdev->mtu));
+ }
+=20
++static void airoha_dev_set_xmit_frame_size(struct net_device *netdev)
++{
++	mutex_lock(&flow_offload_mutex);
++	__airoha_dev_set_xmit_frame_size(netdev);
++	mutex_unlock(&flow_offload_mutex);
++}
 +
- 	cr2 = readl_relaxed(i2c_dev->base + STM32F7_I2C_CR2);
- 	cr2 &= ~(STM32F7_I2C_CR2_NBYTES_MASK | STM32F7_I2C_CR2_RELOAD);
- 	cr2 |= STM32F7_I2C_CR2_NBYTES(f7_msg->count);
--- 
-2.50.1
+ static int airoha_dev_open(struct net_device *netdev)
+ {
+ 	struct airoha_gdm_dev *dev =3D netdev_priv(netdev);
+@@ -3525,7 +3532,7 @@ static void airoha_disable_qos_for_gdm34(struct net_d=
+evice *netdev)
+ 	airoha_dev_set_qdma(dev);
+=20
+ 	airoha_set_macaddr(dev, netdev->dev_addr);
+-	airoha_ppe_set_xmit_frame_size(dev);
++	__airoha_ppe_set_xmit_frame_size(dev);
+=20
+ 	if (netif_running(netdev))
+ 		airoha_set_gdm_port_fwd_cfg(dev->eth,
+@@ -3574,7 +3581,7 @@ static int airoha_enable_qos_for_gdm34(struct net_dev=
+ice *netdev,
+ 	if (err)
+ 		goto error_disable_loopback;
+=20
+-	airoha_dev_set_xmit_frame_size(netdev);
++	__airoha_dev_set_xmit_frame_size(netdev);
+ 	if (netif_running(netdev)) {
+ 		u32 pse_port;
+=20
+diff --git a/drivers/net/ethernet/airoha/airoha_eth.h b/drivers/net/etherne=
+t/airoha/airoha_eth.h
+index d270729e22ff..b40c12238954 100644
+--- a/drivers/net/ethernet/airoha/airoha_eth.h
++++ b/drivers/net/ethernet/airoha/airoha_eth.h
+@@ -757,7 +757,14 @@ airoha_qdma_deref(struct airoha_gdm_dev *dev)
+ 					 lockdep_is_held(&flow_offload_mutex));
+ }
+=20
+-void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev);
++void __airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev);
++static inline void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *d=
+ev)
++{
++	mutex_lock(&flow_offload_mutex);
++	__airoha_ppe_set_xmit_frame_size(dev);
++	mutex_unlock(&flow_offload_mutex);
++}
++
+ void airoha_ppe_set_cpu_port(struct airoha_gdm_dev *dev, u8 ppe_id, u8 fpo=
+rt);
+ bool airoha_ppe_is_enabled(struct airoha_eth *eth, int index);
+ void airoha_ppe_check_skb(struct airoha_ppe_dev *dev, struct sk_buff *skb,
+diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/etherne=
+t/airoha/airoha_ppe.c
+index e1f7a90ec560..13430c03fa3e 100644
+--- a/drivers/net/ethernet/airoha/airoha_ppe.c
++++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+@@ -100,13 +100,15 @@ void airoha_ppe_set_cpu_port(struct airoha_gdm_dev *d=
+ev, u8 ppe_id, u8 fport)
+ 		      __field_prep(DFT_CPORT_MASK(fport), fe_cpu_port));
+ }
+=20
+-void airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
++void __airoha_ppe_set_xmit_frame_size(struct airoha_gdm_dev *dev)
+ {
+ 	struct airoha_gdm_port *port =3D dev->port;
+ 	struct airoha_eth *eth =3D dev->eth;
+ 	int i, ppe_id, index;
+ 	u32 len =3D 0;
+=20
++	lockdep_assert_held(&flow_offload_mutex);
++
+ 	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
+ 		struct airoha_gdm_dev *d =3D port->devs[i];
+ 		struct net_device *netdev;
+@@ -215,7 +217,7 @@ static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
+ 				 airoha_ppe_is_enabled(eth, 1);
+ 			fport =3D airoha_get_fe_port(dev);
+ 			airoha_ppe_set_cpu_port(dev, ppe_id, fport);
+-			airoha_ppe_set_xmit_frame_size(dev);
++			__airoha_ppe_set_xmit_frame_size(dev);
+ 		}
+ 	}
+ }
+
+
+Regards,
+Lorenzo
+
+>=20
+> Fixes: a7c6debfec17 ("net: airoha: fix max receive size configuration")
+> Signed-off-by: Yanghan Ye <yyh94306@gmail.com>
+> ---
+> Changes in v2:
+> - Program the port's egress MTU across all physical PPE instances
+>   instead of aggregating MTUs per PPE. Hardware testing on EN7581
+>   showed that the ingress PPE checks the egress port's MTU; with GDM4
+>   used only as LAN, v1 programmed PPE1 slot 7 to VLAN_ETH_HLEN
+>   (18 bytes), which still triggered EXCEED_MTU on WAN-to-GDM4 traffic.
+> - Read sibling MTUs with READ_ONCE() and serialize the scan and
+>   packed REG_PPE_MTU updates across RTNL and flow_offload_mutex paths
+>   with ppe_mtu_lock.
+>=20
+> v1: https://lore.kernel.org/netdev/20261225025717.103336-1-yyh94306@gmail=
+=2Ecom/
+>=20
+>  drivers/net/ethernet/airoha/airoha_ppe.c | 19 +++++++++++++------
+>  1 file changed, 13 insertions(+), 6 deletions(-)
+>=20
+> diff --git a/drivers/net/ethernet/airoha/airoha_ppe.c b/drivers/net/ether=
+net/airoha/airoha_ppe.c
+> index e1f7a90ec..b50f16083 100644
+> --- a/drivers/net/ethernet/airoha/airoha_ppe.c
+> +++ b/drivers/net/ethernet/airoha/airoha_ppe.c
+> @@ -20,6 +20,8 @@
+>   */
+>  DEFINE_MUTEX(flow_offload_mutex);
+>  static DEFINE_SPINLOCK(ppe_lock);
+> +/* Serialize REG_PPE_MTU updates across RTNL and flow_offload_mutex path=
+s. */
+> +static DEFINE_SPINLOCK(ppe_mtu_lock);
+> =20
+>  static const struct rhashtable_params airoha_flow_table_params =3D {
+>  	.head_offset =3D offsetof(struct airoha_flow_table_entry, node),
+> @@ -104,9 +106,11 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_gd=
+m_dev *dev)
+>  {
+>  	struct airoha_gdm_port *port =3D dev->port;
+>  	struct airoha_eth *eth =3D dev->eth;
+> -	int i, ppe_id, index;
+> +	int i, index;
+>  	u32 len =3D 0;
+> =20
+> +	spin_lock(&ppe_mtu_lock);
+> +
+>  	for (i =3D 0; i < ARRAY_SIZE(port->devs); i++) {
+>  		struct airoha_gdm_dev *d =3D port->devs[i];
+>  		struct net_device *netdev;
+> @@ -116,15 +120,18 @@ void airoha_ppe_set_xmit_frame_size(struct airoha_g=
+dm_dev *dev)
+> =20
+>  		netdev =3D netdev_from_priv(d);
+>  		if (netif_running(netdev))
+> -			len =3D max_t(u32, len, netdev->mtu);
+> +			len =3D max_t(u32, len, READ_ONCE(netdev->mtu));
+>  	}
+>  	len +=3D VLAN_ETH_HLEN;
+> =20
+> -	ppe_id =3D !airoha_is_lan_gdm_dev(dev) && airoha_ppe_is_enabled(eth, 1);
+> +	/* Each ingress PPE checks the MTU of the egress port. */
+>  	index =3D port->id =3D=3D AIROHA_GDM4_IDX ? 7 : port->id;
+> -	airoha_fe_rmw(eth, REG_PPE_MTU(ppe_id, index),
+> -		      FP_EGRESS_MTU_MASK(index),
+> -		      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +	for (i =3D 0; i < eth->soc->num_ppe; i++)
+> +		airoha_fe_rmw(eth, REG_PPE_MTU(i, index),
+> +			      FP_EGRESS_MTU_MASK(index),
+> +			      __field_prep(FP_EGRESS_MTU_MASK(index), len));
+> +
+> +	spin_unlock(&ppe_mtu_lock);
+>  }
+> =20
+>  static void airoha_ppe_hw_init(struct airoha_ppe *ppe)
+> --=20
+> 2.43.0
+>=20
+
+--QsihJ39VqEk4EmRF
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCazICeQAKCRA6cBh0uS2t
+rNG4AQCdrK/D338GdZ1ZHhPT7e6uxQ/1Ll4YqT6kgDFYdr/p+gEA4Llcc5S5qLAz
+LkC8ahZwDIjXnsWsRNQ+2+XcOo4FlAk=
+=nMfZ
+-----END PGP SIGNATURE-----
+
+--QsihJ39VqEk4EmRF--
 
