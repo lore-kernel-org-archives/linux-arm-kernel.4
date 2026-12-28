@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E291606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04188606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AFjjQ+31;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCcjDf0r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hPP/C/3w;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AJ+BqPps
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=HnJv5ty35H497iy0b2C6dXr8slg6CfQGgZnVCNBeJcg=; b=AFjjQ+31YAYASg
-	naG6hq96g1dQ0YC7U+7La/er+8pfJ2Ep6i4YuPr8J7uqdAO+AxGuEc/meINZU3OslFLqpJDkmr6Ll
-	YQlYeyZ1OSOpg8th72Fqzb6/uf0m/PUVo3MScEeynRrrc9OH8mLspffeQNesSn8CoOndMU5uis4vN
-	3d4rFAcoO6uxJMe2EOA2lrxJy3VLFe8dDTBqid435Ci4xdlH6tnvry6DPO/X6ZIE/NyBEMUhe+SMF
-	I/sdhnwnI3D84Ge1yIfsiq69UDW/S6QQQj5ADx4M4Szi0poCVo6PTDVdzC2TyqP3SGiOljvfljKSz
-	T52ReiESEwcINLE+VaYA==;
+	List-Owner; bh=mrHhYwjdtd63ogUpLBak5Scek+rsvFw6Rt4/xnzet4o=; b=hPP/C/3wDOmQKe
+	kvcs6pGYYXATzZkMafcvwJ0Bf+3DMOauIH8B8CEHNDUmzQl2PO1/XWJDwImVS+Z7pOG5ETpy0m3SB
+	TLFLXvCyhiSf9fFq6Q1oPqM5XKnmKRpV69f04jQCvDXRdR/MEB/RGC8s33dYtoRZzOM99oAXW2Lik
+	KmvlFAs9cN6k9xH1MwYNALqY+YcswRnl7exWzhc7hZJrK02SRw4Ym8Ec4qXA3Q7BO5lPj7v6g6RPV
+	+Q+84kNhrJv4OEBMH45fz9EI1shMu7R8lFV41lwahEaDRuDgC9x3wGRNr2MI/FPuEyN1RiZu8KMWU
+	tNDDywPRSVNst+cVrO0w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6z-000000030dX-2r3W;
-	Mon, 28 Dec 2026 22:22:37 +0000
+	id 1xiJ72-000000030kb-3C52;
+	Mon, 28 Dec 2026 22:22:40 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6k-000000030NN-20Df
+	id 1xiJ6m-000000030OM-030d
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 22:22:22 +0000
+	Mon, 28 Dec 2026 22:22:24 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3DE3940D8D;
-	Mon, 28 Dec 2026 22:22:22 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB5291F000D9;
-	Mon, 28 Dec 2026 22:22:21 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C262A434DD;
+	Mon, 28 Dec 2026 22:22:23 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4BE891F000DA;
+	Mon, 28 Dec 2026 22:22:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496542;
-	bh=HnJv5ty35H497iy0b2C6dXr8slg6CfQGgZnVCNBeJcg=;
+	s=k20260515; t=1798496543;
+	bh=mrHhYwjdtd63ogUpLBak5Scek+rsvFw6Rt4/xnzet4o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FCcjDf0r9GUxqElSqN/HspVuaiO1+/FZfJryIao822mBrGvQs3Kv4aRlQ+db1b6Q1
-	 C0AiJZRM1hDrJ+RqY2hBoG7riPMTOqmzVC1Q2O/dW3LnH6rFJBYW5EO5JOk4qeoumt
-	 0jUWwHdT3SdFuaHmJDrSbfKiPvo/UjXdqc/rtfhK2FYaIIzfs630kwd1i/NlPDjoTf
-	 6CnWaNgvokNu05D97BPHIMaqQsvIlAOKiy0JxG59X+80ec2uL55NKl/5URwP2Xxneu
-	 HKNBzqPrlcKLZkMtxYRMaB+/EtvdD2aB+1BQg1rFvm6+Lln9PqszPPLlYDezbrbmJK
-	 Y0Hs1T7POaRDg==
+	b=AJ+BqPpsz53zoA1hyUAkImut0pln45jN/mxVyssYsytQkTYfY0/HwMyJq8ahr5DFM
+	 QGqyq/88GAU9yIo7u/P+c9gsVNociYatDamnqciaMogfvzPKbZg+l6FUf3KiW5WPNP
+	 v71kqNYtZSP1HNG398aQ4018QSqMEcAaHG5AjVkOh0+w2g1TVcNdop7ngTRqS9qNTc
+	 2H/AJpFCajAaey1i1A0KM6ahsKqPRfXuLFROWbkUAeCsiNbMmTJi1w81b0uq5uT0ar
+	 9E/jgj9JCYwTqenJuaqDBglLkAdqqxevgfJ9vKGjOwwVNWtUTOnkoKNqunFiDn5bpR
+	 iUnyJHwiohNMQ==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -57,9 +57,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 17/40] lib/crypto: arm64/gf128hash: Add 64-bit PMULL accelerated GHASH
-Date: Mon, 28 Dec 2026 14:21:20 -0800
-Message-ID: <20261228222145.1157409-18-ebiggers@kernel.org>
+Subject: [PATCH 20/40] lib/crypto: arm/aes: Add CE key expansion and single-block AES
+Date: Mon, 28 Dec 2026 14:21:23 -0800
+Message-ID: <20261228222145.1157409-21-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -84,372 +84,253 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Previously, libgf128hash on arm64 accelerated POLYVAL with 64-bit PMULL
-instructions, while GHASH block processing only used the 8-bit
-polynomial multiply (ASIMD) fallback in ghash-neon-core.S.  The 4-way
-64-bit PMULL GHASH routine still lives in
-arch/arm64/crypto/ghash-ce-core.S alongside the AES-GCM assembly code.
+Wire up ARMv8 Crypto Extensions key expansion and single-block AES
+en/decryption in libaes when AES instructions are available.
 
-Copy that routine into lib/crypto/arm64/ghash-ce-core.S as
-pmull_ghash_blocks_p64(), avoiding loading H^2..H^4 when fewer than 4
-blocks are processed so short inputs such as AAD do not pay for unused
-key loads.  Store precomputed key powers H^1..H^4 in struct ghash_key on
-arm64, and call pmull_ghash_blocks_p64() in ghash_blocks_arch() when
-PMULL is available.
+Previously, arch/arm/crypto/ used CE instructions for key expansion,
+AES-XTS ciphertext stealing, and AES-GCM J_0 and partial-block
+encryption, while libaes always used generic C key expansion and scalar
+assembly.  Because lib/crypto/aes.c delegates AES-XTS ciphertext
+stealing and incremental AES-GCM J_0 and partial-block handling to
+aes_encrypt() and aes_decrypt(), adding CE key expansion and
+single-block AES prevents those paths from regressing to scalar
+table-based AES when the modes are migrated.
 
-This speeds up standalone GHASH as well as AES-GCM associated data
-processing, and prepares for migrating the arm64 AES-GCM code into
-libaes.
+The CE-expanded round keys use the same format as
+aes_expandkey_generic(), and non-SIMD contexts fall back to scalar AES.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- include/crypto/gf128hash.h       |   5 +
- lib/crypto/Makefile              |   3 +-
- lib/crypto/arm64/gf128hash.h     |  65 +++++++++---
- lib/crypto/arm64/ghash-ce-core.S | 176 +++++++++++++++++++++++++++++++
- 4 files changed, 232 insertions(+), 17 deletions(-)
- create mode 100644 lib/crypto/arm64/ghash-ce-core.S
+ lib/crypto/arm/aes-ce-core.S |  24 ++++++
+ lib/crypto/arm/aes.h         | 151 ++++++++++++++++++++++++++++++++++-
+ 2 files changed, 174 insertions(+), 1 deletion(-)
 
-diff --git a/include/crypto/gf128hash.h b/include/crypto/gf128hash.h
-index 5c38fc38fd9c4..e2c0fe1091d01 100644
---- a/include/crypto/gf128hash.h
-+++ b/include/crypto/gf128hash.h
-@@ -80,6 +80,11 @@ struct ghash_key {
- #if defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && defined(CONFIG_X86_64)
- 	/** @k: Prepared key in x86_64 format */
- 	struct gf128hash_key_x86 k;
-+#elif defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && defined(CONFIG_ARM64)
-+	/**
-+	 * @h_powers: Powers of the hash key H^1 through H^4, in POLYVAL format
+diff --git a/lib/crypto/arm/aes-ce-core.S b/lib/crypto/arm/aes-ce-core.S
+index 312428d83eedb..bfe45231eb383 100644
+--- a/lib/crypto/arm/aes-ce-core.S
++++ b/lib/crypto/arm/aes-ce-core.S
+@@ -165,6 +165,30 @@ ENDPROC(aes_decrypt_4x)
+ 	vld1.32		{q14}, [ip]		@ load last round key
+ 	.endm
+ 
++	/*
++	 * ce_aes_encrypt(u8 out[16], const u8 in[16], const u32 rk[],
++	 *		  int rounds)
++	 * ce_aes_decrypt(u8 out[16], const u8 in[16], const u32 rk[],
++	 *		  int rounds)
 +	 */
-+	struct polyval_elem h_powers[4];
- #else
- #if defined(CONFIG_CRYPTO_LIB_GF128HASH_ARCH) && defined(CONFIG_PPC64)
- 	/** @htable: GHASH key format used by the POWER8 assembly code */
-diff --git a/lib/crypto/Makefile b/lib/crypto/Makefile
-index b269a9d6edc95..e727b8a36d063 100644
---- a/lib/crypto/Makefile
-+++ b/lib/crypto/Makefile
-@@ -28,7 +28,8 @@ libgf128hash-y := gf128hash.o
- ifeq ($(CONFIG_CRYPTO_LIB_GF128HASH_ARCH),y)
- CFLAGS_gf128hash.o += -I$(src)/$(SRCARCH)
- libgf128hash-$(CONFIG_ARM) += arm/ghash-neon-core.o
--libgf128hash-$(CONFIG_ARM64) += arm64/ghash-neon-core.o \
-+libgf128hash-$(CONFIG_ARM64) += arm64/ghash-ce-core.o \
-+				arm64/ghash-neon-core.o \
- 				arm64/polyval-ce-core.o
- 
- ifeq ($(CONFIG_PPC),y)
-diff --git a/lib/crypto/arm64/gf128hash.h b/lib/crypto/arm64/gf128hash.h
-index 1d1179f87f8d1..0b73478a7d1f4 100644
---- a/lib/crypto/arm64/gf128hash.h
-+++ b/lib/crypto/arm64/gf128hash.h
-@@ -7,7 +7,8 @@
- #include <asm/simd.h>
- #include <linux/cpufeature.h>
- 
--#define NUM_H_POWERS 8
-+#define GHASH_NUM_H_POWERS 4
-+#define POLYVAL_NUM_H_POWERS 8
- 
- static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_asimd);
- static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_pmull);
-@@ -15,32 +16,57 @@ static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_pmull);
- asmlinkage void pmull_ghash_update_p8(size_t blocks, struct polyval_elem *dg,
- 				      const u8 *src,
- 				      const struct polyval_elem *h);
-+asmlinkage void
-+pmull_ghash_blocks_p64(size_t blocks, struct polyval_elem *dg, const u8 *src,
-+		       const struct polyval_elem h[GHASH_NUM_H_POWERS]);
- asmlinkage void polyval_mul_pmull(struct polyval_elem *a,
- 				  const struct polyval_elem *b);
- asmlinkage void polyval_blocks_pmull(struct polyval_elem *acc,
- 				     const struct polyval_key *key,
- 				     const u8 *data, size_t nblocks);
- 
-+#define ghash_preparekey_arch ghash_preparekey_arch
-+static void ghash_preparekey_arch(struct ghash_key *key,
-+				  const u8 raw_key[GHASH_BLOCK_SIZE])
-+{
-+	struct polyval_elem *h = &key->h_powers[0];
++ENTRY(ce_aes_encrypt)
++	push		{r3, lr}
++	prepare_key	r2, r3
++	vld1.8		{q0}, [r1]
++	bl		aes_encrypt
++	vst1.8		{q0}, [r0]
++	pop		{r3, pc}
++ENDPROC(ce_aes_encrypt)
 +
-+	static_assert(ARRAY_SIZE(key->h_powers) == GHASH_NUM_H_POWERS);
-+	ghash_key_to_polyval(raw_key, h);
-+	if (static_branch_likely(&have_pmull) && may_use_simd()) {
-+		scoped_ksimd() {
-+			for (int i = 1; i < GHASH_NUM_H_POWERS; i++) {
-+				key->h_powers[i] = key->h_powers[i - 1];
-+				polyval_mul_pmull(&key->h_powers[i], h);
-+			}
-+		}
-+	} else {
-+		for (int i = 1; i < GHASH_NUM_H_POWERS; i++) {
-+			key->h_powers[i] = key->h_powers[i - 1];
-+			polyval_mul_generic(&key->h_powers[i], h);
-+		}
-+	}
++ENTRY(ce_aes_decrypt)
++	push		{r3, lr}
++	prepare_key	r2, r3
++	vld1.8		{q0}, [r1]
++	bl		aes_decrypt
++	vst1.8		{q0}, [r0]
++	pop		{r3, pc}
++ENDPROC(ce_aes_decrypt)
++
+ 	/*
+ 	 * aes_ecb_encrypt(u8 out[], u8 const in[], u32 const rk[], int rounds,
+ 	 *		   int blocks)
+diff --git a/lib/crypto/arm/aes.h b/lib/crypto/arm/aes.h
+index 71a0c5c5e10df..e0c780f301a30 100644
+--- a/lib/crypto/arm/aes.h
++++ b/lib/crypto/arm/aes.h
+@@ -2,7 +2,7 @@
+ /*
+  * AES block cipher, optimized for ARM
+  *
+- * Copyright (C) 2017 Linaro Ltd.
++ * Copyright (C) 2015 - 2017 Linaro Ltd.
+  * Copyright 2026 Google LLC
+  */
+ 
+@@ -39,10 +39,146 @@ EXPORT_SYMBOL_NS_GPL(aesbs_xts_encrypt, "CRYPTO_INTERNAL");
+ EXPORT_SYMBOL_NS_GPL(aesbs_xts_decrypt, "CRYPTO_INTERNAL");
+ #endif
+ 
++#ifdef CONFIG_KERNEL_MODE_NEON
++#include <asm/hwcap.h>
++#include <asm/simd.h>
++#include <linux/unaligned.h>
++
++static __ro_after_init DEFINE_STATIC_KEY_FALSE(have_aes);
++
++static inline bool aes_ce_usable(void)
++{
++	return static_branch_likely(&have_aes) && likely(may_use_simd());
 +}
 +
- #define polyval_preparekey_arch polyval_preparekey_arch
- static void polyval_preparekey_arch(struct polyval_key *key,
- 				    const u8 raw_key[POLYVAL_BLOCK_SIZE])
- {
--	static_assert(ARRAY_SIZE(key->h_powers) == NUM_H_POWERS);
--	memcpy(&key->h_powers[NUM_H_POWERS - 1], raw_key, POLYVAL_BLOCK_SIZE);
-+	struct polyval_elem *h = &key->h_powers[POLYVAL_NUM_H_POWERS - 1];
++struct aes_block {
++	u8 b[AES_BLOCK_SIZE];
++};
 +
-+	static_assert(ARRAY_SIZE(key->h_powers) == POLYVAL_NUM_H_POWERS);
-+	memcpy(h, raw_key, POLYVAL_BLOCK_SIZE);
- 	if (static_branch_likely(&have_pmull) && may_use_simd()) {
- 		scoped_ksimd() {
--			for (int i = NUM_H_POWERS - 2; i >= 0; i--) {
-+			for (int i = POLYVAL_NUM_H_POWERS - 2; i >= 0; i--) {
- 				key->h_powers[i] = key->h_powers[i + 1];
--				polyval_mul_pmull(
--					&key->h_powers[i],
--					&key->h_powers[NUM_H_POWERS - 1]);
-+				polyval_mul_pmull(&key->h_powers[i], h);
- 			}
- 		}
- 	} else {
--		for (int i = NUM_H_POWERS - 2; i >= 0; i--) {
-+		for (int i = POLYVAL_NUM_H_POWERS - 2; i >= 0; i--) {
- 			key->h_powers[i] = key->h_powers[i + 1];
--			polyval_mul_generic(&key->h_powers[i],
--					    &key->h_powers[NUM_H_POWERS - 1]);
-+			polyval_mul_generic(&key->h_powers[i], h);
- 		}
- 	}
- }
-@@ -73,14 +99,14 @@ static void polyval_mul_arm64(struct polyval_elem *a,
- static void ghash_mul_arch(struct polyval_elem *acc,
- 			   const struct ghash_key *key)
- {
--	polyval_mul_arm64(acc, &key->h);
-+	polyval_mul_arm64(acc, &key->h_powers[0]);
- }
- 
- #define polyval_mul_arch polyval_mul_arch
- static void polyval_mul_arch(struct polyval_elem *acc,
- 			     const struct polyval_key *key)
- {
--	polyval_mul_arm64(acc, &key->h_powers[NUM_H_POWERS - 1]);
-+	polyval_mul_arm64(acc, &key->h_powers[POLYVAL_NUM_H_POWERS - 1]);
- }
- 
- #define ghash_blocks_arch ghash_blocks_arch
-@@ -89,10 +115,16 @@ static void ghash_blocks_arch(struct polyval_elem *acc,
- 			      const u8 *data, size_t nblocks)
- {
- 	if (static_branch_likely(&have_asimd) && may_use_simd()) {
--		scoped_ksimd()
--			pmull_ghash_update_p8(nblocks, acc, data, &key->h);
-+		scoped_ksimd() {
-+			if (static_branch_likely(&have_pmull))
-+				pmull_ghash_blocks_p64(nblocks, acc, data,
-+						       key->h_powers);
-+			else
-+				pmull_ghash_update_p8(nblocks, acc, data,
-+						      &key->h_powers[0]);
-+		}
- 	} else {
--		ghash_blocks_generic(acc, &key->h, data, nblocks);
-+		ghash_blocks_generic(acc, &key->h_powers[0], data, nblocks);
- 	}
- }
- 
-@@ -105,7 +137,8 @@ static void polyval_blocks_arch(struct polyval_elem *acc,
- 		scoped_ksimd()
- 			polyval_blocks_pmull(acc, key, data, nblocks);
- 	} else {
--		polyval_blocks_generic(acc, &key->h_powers[NUM_H_POWERS - 1],
-+		polyval_blocks_generic(acc,
-+				       &key->h_powers[POLYVAL_NUM_H_POWERS - 1],
- 				       data, nblocks);
- 	}
- }
-diff --git a/lib/crypto/arm64/ghash-ce-core.S b/lib/crypto/arm64/ghash-ce-core.S
-new file mode 100644
-index 0000000000000..781d94fd5fe4a
---- /dev/null
-+++ b/lib/crypto/arm64/ghash-ce-core.S
-@@ -0,0 +1,176 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
++asmlinkage u32 ce_aes_sub(u32 input);
++asmlinkage void ce_aes_invert(void *dst, const void *src);
++asmlinkage void ce_aes_encrypt(u8 out[AES_BLOCK_SIZE],
++			       const u8 in[AES_BLOCK_SIZE], const u32 rk[],
++			       int rounds);
++asmlinkage void ce_aes_decrypt(u8 out[AES_BLOCK_SIZE],
++			       const u8 in[AES_BLOCK_SIZE], const u32 inv_rk[],
++			       int rounds);
++
 +/*
-+ * Accelerated GHASH implementation with ARMv8 PMULL instructions.
-+ *
-+ * Copyright (C) 2014 - 2018 Linaro Ltd. <ard.biesheuvel@linaro.org>
++ * Expand an AES key using the crypto extensions if supported and usable.  The
++ * expanded key format is compatible with aes_expandkey_generic().  The outputs
++ * are @rndkeys (required) and @inv_rndkeys (optional).
 + */
++static bool aes_expandkey_ce(u32 rndkeys[], u32 *inv_rndkeys, const u8 *in_key,
++			     int key_len, int nrounds)
++{
++	static const u8 rcon[] = {
++		0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80, 0x1b, 0x36,
++	};
++	u32 kwords = key_len / sizeof(u32);
++	struct aes_block *key_enc, *key_dec;
++	int i, j;
 +
-+#include <linux/linkage.h>
-+#include <asm/assembler.h>
++	if (!aes_ce_usable())
++		return false;
 +
-+	SHASH		.req	v0
-+	SHASH2		.req	v1
-+	T1		.req	v2
-+	T2		.req	v3
-+	MASK		.req	v4
-+	XM		.req	v5
-+	XL		.req	v6
-+	XH		.req	v7
-+	IN1		.req	v7
++	for (i = 0; i < kwords; i++)
++		rndkeys[i] = get_unaligned_le32(&in_key[i * sizeof(u32)]);
 +
-+	XL2		.req	v8
-+	XM2		.req	v9
-+	XH2		.req	v10
-+	XL3		.req	v11
-+	XM3		.req	v12
-+	XH3		.req	v13
-+	TT3		.req	v14
-+	TT4		.req	v15
-+	HH		.req	v16
-+	HH3		.req	v17
-+	HH4		.req	v18
-+	HH34		.req	v19
++	scoped_ksimd() {
++		for (i = 0; i < sizeof(rcon); i++) {
++			u32 *rki = &rndkeys[i * kwords];
++			u32 *rko = rki + kwords;
 +
-+	.text
-+	.arch		armv8-a+crypto
++			rko[0] = ror32(ce_aes_sub(rki[kwords - 1]), 8) ^
++				 rcon[i] ^ rki[0];
++			rko[1] = rko[0] ^ rki[1];
++			rko[2] = rko[1] ^ rki[2];
++			rko[3] = rko[2] ^ rki[3];
 +
-+	.macro		__pmull_reduce_p64
-+	pmull		T2.1q, XL.1d, MASK.1d
-+	eor		XM.16b, XM.16b, T1.16b
++			if (key_len == AES_KEYSIZE_192) {
++				if (i >= 7)
++					break;
++				rko[4] = rko[3] ^ rki[4];
++				rko[5] = rko[4] ^ rki[5];
++			} else if (key_len == AES_KEYSIZE_256) {
++				if (i >= 6)
++					break;
++				rko[4] = ce_aes_sub(rko[3]) ^ rki[4];
++				rko[5] = rko[4] ^ rki[5];
++				rko[6] = rko[5] ^ rki[6];
++				rko[7] = rko[6] ^ rki[7];
++			}
++		}
 +
-+	mov		XH.d[0], XM.d[1]
-+	mov		XM.d[1], XL.d[0]
++		/*
++		 * Generate the decryption keys for the Equivalent Inverse
++		 * Cipher.  This involves reversing the order of the round
++		 * keys, and applying the Inverse Mix Columns transformation on
++		 * all but the first and the last one.
++		 */
++		if (inv_rndkeys) {
++			key_enc = (struct aes_block *)rndkeys;
++			key_dec = (struct aes_block *)inv_rndkeys;
++			j = nrounds;
 +
-+	eor		XL.16b, XM.16b, T2.16b
-+	ext		T2.16b, XL.16b, XL.16b, #8
-+	pmull		XL.1q, XL.1d, MASK.1d
-+	.endm
++			key_dec[0] = key_enc[j];
++			for (i = 1, j--; j > 0; i++, j--)
++				ce_aes_invert(key_dec + i, key_enc + j);
++			key_dec[i] = key_enc[0];
++		}
++	}
++	return true;
++}
 +
-+	/*
-+	 * void pmull_ghash_blocks_p64(size_t blocks, struct polyval_elem *dg,
-+	 *			       const u8 *src,
-+	 *			       const struct polyval_elem h[4]);
-+	 *
-+	 * Requires blocks > 0.
-+	 */
-+SYM_FUNC_START(pmull_ghash_blocks_p64)
-+	ld1		{SHASH.2d}, [x3], #16
-+	ld1		{XL.2d}, [x1]
++static bool aes_encrypt_ce(const struct aes_enckey *key, u8 out[AES_BLOCK_SIZE],
++			   const u8 in[AES_BLOCK_SIZE])
++{
++	if (!aes_ce_usable())
++		return false;
++	scoped_ksimd()
++		ce_aes_encrypt(out, in, key->k.rndkeys, key->nrounds);
++	return true;
++}
 +
-+	movi		MASK.16b, #0xe1
-+	shl		MASK.2d, MASK.2d, #57
++static bool aes_decrypt_ce(const struct aes_key *key, u8 out[AES_BLOCK_SIZE],
++			   const u8 in[AES_BLOCK_SIZE])
++{
++	if (!aes_ce_usable())
++		return false;
++	scoped_ksimd()
++		ce_aes_decrypt(out, in, key->inv_k.inv_rndkeys, key->nrounds);
++	return true;
++}
++#else /* CONFIG_KERNEL_MODE_NEON */
++static inline bool aes_expandkey_ce(u32 rndkeys[], u32 *inv_rndkeys,
++				    const u8 *in_key, int key_len, int nrounds)
++{
++	return false;
++}
 +
-+	/* Process leading blocks one by one until blocks is a multiple of 4. */
-+	tst		x0, #3
-+	b.eq		.L4blocks_setup
++static inline bool aes_encrypt_ce(const struct aes_enckey *key,
++				  u8 out[AES_BLOCK_SIZE],
++				  const u8 in[AES_BLOCK_SIZE])
++{
++	return false;
++}
 +
-+	ext		SHASH2.16b, SHASH.16b, SHASH.16b, #8
-+	eor		SHASH2.16b, SHASH2.16b, SHASH.16b
++static inline bool aes_decrypt_ce(const struct aes_key *key,
++				  u8 out[AES_BLOCK_SIZE],
++				  const u8 in[AES_BLOCK_SIZE])
++{
++	return false;
++}
++#endif /* !CONFIG_KERNEL_MODE_NEON */
 +
-+.L1block_loop:
-+	ld1		{T1.16b}, [x2], #16
-+	sub		x0, x0, #1
+ static void aes_preparekey_arch(union aes_enckey_arch *k,
+ 				union aes_invkey_arch *inv_k,
+ 				const u8 *in_key, int key_len, int nrounds)
+ {
++	if (aes_expandkey_ce(k->rndkeys, inv_k ? inv_k->inv_rndkeys : NULL,
++			     in_key, key_len, nrounds))
++		return;
+ 	aes_expandkey_generic(k->rndkeys, inv_k ? inv_k->inv_rndkeys : NULL,
+ 			      in_key, key_len);
+ }
+@@ -51,6 +187,8 @@ static void aes_encrypt_arch(const struct aes_enckey *key,
+ 			     u8 out[AES_BLOCK_SIZE],
+ 			     const u8 in[AES_BLOCK_SIZE])
+ {
++	if (aes_encrypt_ce(key, out, in))
++		return;
+ 	if (!IS_ENABLED(CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS) &&
+ 	    !IS_ALIGNED((uintptr_t)out | (uintptr_t)in, 4)) {
+ 		u8 bounce_buf[AES_BLOCK_SIZE] __aligned(4);
+@@ -68,6 +206,8 @@ static void aes_decrypt_arch(const struct aes_key *key,
+ 			     u8 out[AES_BLOCK_SIZE],
+ 			     const u8 in[AES_BLOCK_SIZE])
+ {
++	if (aes_decrypt_ce(key, out, in))
++		return;
+ 	if (!IS_ENABLED(CONFIG_HAVE_EFFICIENT_UNALIGNED_ACCESS) &&
+ 	    !IS_ALIGNED((uintptr_t)out | (uintptr_t)in, 4)) {
+ 		u8 bounce_buf[AES_BLOCK_SIZE] __aligned(4);
+@@ -80,3 +220,12 @@ static void aes_decrypt_arch(const struct aes_key *key,
+ 	}
+ 	__aes_arm_decrypt(key->inv_k.inv_rndkeys, key->nrounds, in, out);
+ }
 +
-+	/* compute XL = (XL ^ T1) * SHASH in GF(2^128) */
-+	rev64		T1.16b, T1.16b
-+
-+	ext		T2.16b, XL.16b, XL.16b, #8
-+	ext		IN1.16b, T1.16b, T1.16b, #8
-+	eor		T1.16b, T1.16b, T2.16b
-+	eor		XL.16b, XL.16b, IN1.16b
-+
-+	pmull2		XH.1q, XL.2d, SHASH.2d		// a1 * b1
-+	eor		T1.16b, T1.16b, XL.16b
-+	pmull		XL.1q, XL.1d, SHASH.1d		// a0 * b0
-+	pmull		XM.1q, T1.1d, SHASH2.1d		// (a1 + a0)(b1 + b0)
-+
-+	eor		T2.16b, XL.16b, XH.16b
-+	ext		T1.16b, XL.16b, XH.16b, #8
-+	eor		XM.16b, XM.16b, T2.16b
-+
-+	__pmull_reduce_p64
-+
-+	eor		T2.16b, T2.16b, XH.16b
-+	eor		XL.16b, XL.16b, T2.16b
-+
-+	tst		x0, #3
-+	b.ne		.L1block_loop
-+	cbz		x0, .Ldone
-+
-+.L4blocks_setup:
-+	ld1		{HH.2d-HH4.2d}, [x3]
-+
-+	trn1		SHASH2.2d, SHASH.2d, HH.2d
-+	trn2		T1.2d, SHASH.2d, HH.2d
-+	eor		SHASH2.16b, SHASH2.16b, T1.16b
-+
-+	trn1		HH34.2d, HH3.2d, HH4.2d
-+	trn2		T1.2d, HH3.2d, HH4.2d
-+	eor		HH34.16b, HH34.16b, T1.16b
-+
-+.L4blocks_loop:
-+	ld1		{XM3.16b-TT4.16b}, [x2], #64
-+
-+	sub		x0, x0, #4
-+
-+	rev64		T1.16b, XM3.16b
-+	rev64		T2.16b, XH3.16b
-+	rev64		TT4.16b, TT4.16b
-+	rev64		TT3.16b, TT3.16b
-+
-+	ext		IN1.16b, TT4.16b, TT4.16b, #8
-+	ext		XL3.16b, TT3.16b, TT3.16b, #8
-+
-+	eor		TT4.16b, TT4.16b, IN1.16b
-+	pmull2		XH2.1q, SHASH.2d, IN1.2d	// a1 * b1
-+	pmull		XL2.1q, SHASH.1d, IN1.1d	// a0 * b0
-+	pmull		XM2.1q, SHASH2.1d, TT4.1d	// (a1 + a0)(b1 + b0)
-+
-+	eor		TT3.16b, TT3.16b, XL3.16b
-+	pmull2		XH3.1q, HH.2d, XL3.2d		// a1 * b1
-+	pmull		XL3.1q, HH.1d, XL3.1d		// a0 * b0
-+	pmull2		XM3.1q, SHASH2.2d, TT3.2d	// (a1 + a0)(b1 + b0)
-+
-+	ext		IN1.16b, T2.16b, T2.16b, #8
-+	eor		XL2.16b, XL2.16b, XL3.16b
-+	eor		XH2.16b, XH2.16b, XH3.16b
-+	eor		XM2.16b, XM2.16b, XM3.16b
-+
-+	eor		T2.16b, T2.16b, IN1.16b
-+	pmull2		XH3.1q, HH3.2d, IN1.2d		// a1 * b1
-+	pmull		XL3.1q, HH3.1d, IN1.1d		// a0 * b0
-+	pmull		XM3.1q, HH34.1d, T2.1d		// (a1 + a0)(b1 + b0)
-+
-+	eor		XL2.16b, XL2.16b, XL3.16b
-+	eor		XH2.16b, XH2.16b, XH3.16b
-+	eor		XM2.16b, XM2.16b, XM3.16b
-+
-+	ext		IN1.16b, T1.16b, T1.16b, #8
-+	ext		TT3.16b, XL.16b, XL.16b, #8
-+	eor		XL.16b, XL.16b, IN1.16b
-+	eor		T1.16b, T1.16b, TT3.16b
-+
-+	pmull2		XH.1q, HH4.2d, XL.2d		// a1 * b1
-+	eor		T1.16b, T1.16b, XL.16b
-+	pmull		XL.1q, HH4.1d, XL.1d		// a0 * b0
-+	pmull2		XM.1q, HH34.2d, T1.2d		// (a1 + a0)(b1 + b0)
-+
-+	eor		XL.16b, XL.16b, XL2.16b
-+	eor		XH.16b, XH.16b, XH2.16b
-+	eor		XM.16b, XM.16b, XM2.16b
-+
-+	eor		T2.16b, XL.16b, XH.16b
-+	ext		T1.16b, XL.16b, XH.16b, #8
-+	eor		XM.16b, XM.16b, T2.16b
-+
-+	__pmull_reduce_p64
-+
-+	eor		T2.16b, T2.16b, XH.16b
-+	eor		XL.16b, XL.16b, T2.16b
-+
-+	cbnz		x0, .L4blocks_loop
-+
-+.Ldone:
-+	st1		{XL.2d}, [x1]
-+	ret
-+SYM_FUNC_END(pmull_ghash_blocks_p64)
++#ifdef CONFIG_KERNEL_MODE_NEON
++#define aes_mod_init_arch aes_mod_init_arch
++static void aes_mod_init_arch(void)
++{
++	if ((elf_hwcap & HWCAP_NEON) && (elf_hwcap2 & HWCAP2_AES))
++		static_branch_enable(&have_aes);
++}
++#endif /* CONFIG_KERNEL_MODE_NEON */
 -- 
 2.98.0
 
