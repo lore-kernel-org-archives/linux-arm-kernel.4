@@ -2,95 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A98C606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 21:01:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4CD606A684
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 21:01:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IGEQ2cka;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P8pdJOfk
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RBuNoy4p;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=npdB1wuZ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Message-Id:Date:Subject:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=OtSS8/QQGiN8MC+D5LAE+MJ7YdSbPY/tolophoGQzBg=; b=IGEQ2ckaSJpiN1piX85siP7S5G
-	yzMpqh+xRGVum2+ujTCv1D6dLRLjg++kULLnGifZmgQ6rat6HF5CGF/1NYDbdvzThmcPAtdxxyw0F
-	JWA+jD5XFF6p2fHF5xpkQI2nwpUb712zLO33jjLSzPjYlxw3+WykMl8WLKzYjZ+0OgTAZ7fiDdCki
-	zTcy9W+BlDDAMc/Kx1wiRN35ymDJ0Aq7MT4qBXcaR5SQ+VBt8M7QuN7YsOMWaqSsBRw+OoJnZRiHi
-	VFh5UJa/6GkINPIWlxJin/UcFf3gfZuABitXz4R5yuQQgjAMEErCnKfoBRp8xM3bfOEHv9EfvJyN5
-	ShOE9+bg==;
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=Nsxw5quGOb2W+uk+MT+cqOqoQOAHQeMpBpeqD+K75tg=; b=RBuNoy4pDLa5yP
+	Fj0D/ZmIJQoa9p+xEHSea3sA9jRzJv4NQk80+pnfr3BY7AsftXhKB6AqRH9t6tkiLGg9SJCuwolgX
+	/1aZwlSdzaIkh6gL3WGrlZ+Go6qFakKUXZRzkTFxWd08Ou+NMDiQR4plmR/mdUaLwfXoIsPSRG3Z8
+	NZz65MjVFV0zI/5tEnfENJ4bg8ZzRYu9ToN2L2wF4xYlSmvhg/eTREj7etVFnyMuRmZVW6RBAQj8Z
+	etKoo6P8uS6N14kslZqWpwqti+BHIu8427PIVcIOY40PTF8pU68eYV0ineiso7pxXV1OTvKOJERQf
+	vd10uhM75xkp0kz+nPKQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHqV-00000002s4z-1mIG;
-	Mon, 28 Dec 2026 21:01:31 +0000
-Received: from mail-oo1-xc2c.google.com ([2607:f8b0:4864:20::c2c])
+	id 1xiHql-00000002s9P-2ghy;
+	Mon, 28 Dec 2026 21:01:48 +0000
+Received: from mail-oo1-xc29.google.com ([2607:f8b0:4864:20::c29])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHqS-00000002s3a-0lHf
+	id 1xiHqT-00000002s3r-1vkx
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 21:01:29 +0000
-Received: by mail-oo1-xc2c.google.com with SMTP id 006d021491bc7-732d3364b75so3148199eaf.3
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 13:01:27 -0800 (PST)
+	Mon, 28 Dec 2026 21:01:30 +0000
+Received: by mail-oo1-xc29.google.com with SMTP id 006d021491bc7-702fd86d674so6771539eaf.2
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 13:01:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491686; x=1799096486; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=OtSS8/QQGiN8MC+D5LAE+MJ7YdSbPY/tolophoGQzBg=;
-        b=P8pdJOfklOS+47mRqShaYiIYjGdeq3yqosHW1mC0ZbyoUlirstV7r4pHy9lSOfIqmJ
-         fObr6PzpOuzS5A2FB8aDvxtz5Ex3DvwbUO+ZtB1GwEMtznU5w8oGZwacWGsdZaHYytnK
-         ZPlCI7+iE5nab8YUjZB4su6Bpy/uZ/rVam9s8VcJYDvoEvuOixWcVmzB5hmDMBPg6Hpr
-         iaNb4D940MC/Nfxbxh3b/4ga/9vNtsgp4aLIOMcX2p1NqbgGxHW6CrRL4qHY5Tete8D/
-         I6myst0S8bWLtA9t0v5qOQK0DO6bCM2PDoWa4vZejcY8/bWRs3EUlJqS+gUlg4nSsQDp
-         zzJA==
+        d=gmail.com; s=20260707; t=1798491688; x=1799096488; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Nsxw5quGOb2W+uk+MT+cqOqoQOAHQeMpBpeqD+K75tg=;
+        b=npdB1wuZJ3ceXOVzVwHcFEtvAWA/oUoSYeyzjjiYVrxeZdrgJuubNCDEmexBfiBChk
+         Aj/sk3HhDZSRlFHK3vtBDrPrmV72py139qsDeIlCrpxRjt+ijKdk2YZn+c6igPAm9t18
+         jKSUKdwB1AonQlLULM2A+SpDnqlJmCrQIxaxHD+bS6ohlpVo2VoxEdvgxf+QBBnbL3Vs
+         TgHAxWEf/qP5u7MeDz852x1DKXZ3n2aXvKmQBBNhhftakJ5YBLUoR5MXQM/q/pmfWmST
+         dcjQE7Uv0pXOHXrQOupdsqaZNlg1sbGFbcHQri/1/nbTLPo/LCRy7jCB79zHtGoxglbM
+         oIpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491686; x=1799096486;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=OtSS8/QQGiN8MC+D5LAE+MJ7YdSbPY/tolophoGQzBg=;
-        b=j0XJ6RzwqcBTdYtJGs0oPCELR2hNB+HNKtWjg7C4rictBGPewdukuB7/8Mw4Ua22kx
-         khXmr8672gnyzCM1xv4lNZs6GWMAW8KX0Cukc/DryWDE1d7DJk+o/Tt9XWo88IPRRbCq
-         ojpVGimIGOSQ+2fEwowf2urDFZbliwwHbs4idN7DTaF7DpDRJm1bPg/Vfkg/wV6R1tR7
-         oAmOrthvakGmxGWb14nJnKe7b1NQG0meFlh1jj8g3aBGzJt/7ANTr3bLVAAJzTVHL6lp
-         XGwDIqqA9DN/g6rLGmN73ky1aLsNxOub/EaxmwnQyIG9Vi/GE6k5Q3+2KaEKWVFs3LZB
-         vrrg==
-X-Forwarded-Encrypted: i=1; AL+hErGVRcon4RHUgKYBsyKZTWYw56zfhZc9WnNiIp1G8ZA0GkhtUNvm79qonEnPu6ZU9ATmWclUWoEtDO30PUX84j6u@lists.infradead.org
-X-Gm-Message-State: AB4q+uEYSfJ1WMogdwlflT/cw8apYcAuGcE6IBVuK7jkg8llcM899xnI
-	86smz094+0SBj6vEAvHPRMIGw/bxd0q7yplg/QjOGIASK2pnrkkR/Ali
-X-Gm-Gg: AZFdTZfzxy8cHg9x3MVOO2ldcIGR5tdjdg1eAblNQcNDzu0xUFsEemzjfEQKDpouU6Q
-	+xfFQNHZZdzmLAbinbBS+pCJCyqfnMc6bq4cknqbppUQz7tq6BGwLrWm9tGiABucqmDviTVFv/3
-	52NKAwVKUrLpFoC0DfTh4oh5CslkRdJJ5gcxXrZhRd7EjAGA3bn5ZjNucQTVAsx6q9N6o7vkwTZ
-	Ov1ri0gQ018rB0slIJzf/1h++xPZpGYHx/QdwXimjt0zx7OSLExKRIK/KG9y+/CeJRI9TmZ5SMI
-	3SNslrZVqBxBTPZ5eWxzOi9CIqc+iXIRya5wB+MvHlBwqdggCj/ZhHGxdSLYEO5xnoEIGzONkyA
-	k9Ocd5qFebQmBheaInCri8mqg37Th/YX2r6RwSL3xkInoIZlASfWUT7O2tOHc7fhrYiRZlrKZk9
-	ZAKNlTxbPrBj3W4b74g63yJEsTSpWySr0/OcmXPv1FX7LX9HrZOrqgOqng0V19PV27p8vYsEjDG
-	BOjCEgFrPrwObHLu3b1BShbn9UZIoJTO/WyYPebdNdAWobNbJj1BATeVW2kouFHmTKrciS+x/dk
-	sVrtjKcWt1HgoxGNqcrw86K2P7mEWCq1Zcnp2IAh93ILPZwGSZYpq6yMOge4Np59t2R1J7lfbk6
-	24QRgO39NIhHr/jKr2p3/f37sK7jpyQJvwthgm3Ntno8dkzIaXXLSFfisbrKZdNaArobyY8tZ9m
-	p2wSfIg93ayFHzZYKtwLTloGgArlmwD/8m+R+J0/x+6WcqYtQSnyoeuNCvOOvllxL9VjMtAM5ZO
-	kq3
-X-Received: by 2002:a05:6820:809:b0:71b:bfdc:456e with SMTP id 006d021491bc7-73ac8738cf9mr15792112eaf.85.1798491686350;
-        Mon, 28 Dec 2026 13:01:26 -0800 (PST)
+        d=1e100.net; s=20260707; t=1798491688; x=1799096488;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Nsxw5quGOb2W+uk+MT+cqOqoQOAHQeMpBpeqD+K75tg=;
+        b=AL8xlbI8aGL7v5uXRJAA/euh4XAPhbARHT4pvH8N5L84YfW3BPblf/4Ll8upd0K/HH
+         NmNwCsrB+WkqVfntns8OFIA+iYYY2LvoR3f/OBJ4PzU0LT2+6Dk+9P/rD7L9yy9Xz8kY
+         0d8GPCxOgkSVS1zIGE56v0mm/3VNodYMVM4abgDTh5Vxj4xqTyrxfXGL8e1/r1GI5KaC
+         U6bG65ZMFuz3CIEA13u7tRG24jKc6blf6953/ItbH80h7jEv7p++vOMGGSfyPUqJo88b
+         7qRgBN0yFuphGBjj5tM7mZF8uKfXhA4MQ9IGcdmc6nWEff2ASNjpXBP09roSYV138qz8
+         9a0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGUYzg1CF9N9nE6s/Hn+sKwsuhTTbxWHYY2I91/Uxcha20lq01FMK8UUWH/uQbbfpMacaCoUHAm697JtJj/83MX@lists.infradead.org
+X-Gm-Message-State: AB4q+uEGAuu/volymaNkWcNDPUbcSLlTr5hmBejz6o4RbilyXzjyf7CZ
+	tYHVyp4HkHJfZPIjeLntfQUepFvBvYalfrhrLVN4nuccQxQ2PjocqM9e
+X-Gm-Gg: AZFdTZeT9mlUM62c2yBDmCow0TskpgdRXUuU23yno+RZgdNR8nlL3nu+hEmk+dAIUj0
+	x0esq4b+zrype7498qaXeNaaeLSaSTFOj6MNq+9RY8ogii8m0tOumt8yZ5uLVlrnmhiEL3dq3f8
+	v+YgVCI4MQ2WlSXHce4LFEyhQdFNLCbKeHTFzOj4wJcZgMOZBjIwMF2ivvusMutIPHrQNAzakHL
+	vgP8vFKXrz0rToFop4nBDwZjCwA6H7it3T5p7trAXhxvxJx5MtaLakEIdYT23/iw/FAgnubEHGT
+	6ld3HBUc4ZyschIJKQ3WbqIG3YvaXnM4f60bQGp5uF64q8eEl7f5inYq5GZx3MrYqOoQsh/azWm
+	ei79uXpn07gJng4vpMbAZ6yranJjCm7/H7gKkTuIbdssAPe4dBksLxOJ9C8pnnP68plJxwq/FpY
+	wVOFdo1o6DawFS0//hYcL1sNipPvj6uN29T3RXJ3hDxx39/NjrrCOMbUm8pQTtlt0a5zY7hQTHB
+	Qb1xMYyqiiA+aVxHhS3L04MFM7F3SPQjKJ7R+GKgA+FjZFdJfVY0d+ZoU3/U+v1kNLwvd3i50yK
+	9cUzZm6j0f0+a+Jzq0JrHR71HRbNFHI3daukaNRH1+UtOVbUWGjq5l/pNJ9C6gHAUaH0fnNmgfF
+	y6ZSLiUVZwwKQB0TNjKMIfMpLJLiCpuugBLsavTU2OZbyVZRwW25b+Rt9y6HxgHjuGiXeWWH94c
+	q+iwJqIAiAYutt0JOuTCLeq7oUeH71gfXkvzcf/K/HMJ7gdNvoDN1o9ObJSZvb03xYZh8jovM9q
+	bRf
+X-Received: by 2002:a05:6820:1384:b0:71b:d111:221a with SMTP id 006d021491bc7-73ac6866f49mr16547232eaf.60.1798491688256;
+        Mon, 28 Dec 2026 13:01:28 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18888364eaf.8.2026.12.28.13.01.25
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18888364eaf.8.2026.12.28.13.01.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:01:25 -0800 (PST)
+        Mon, 28 Dec 2026 13:01:27 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Subject: [PATCH v6 0/8] dmaengine: sun4i: fix callback lifetime and IRQ
- ownership
-Date: Mon, 28 Dec 2026 14:00:56 -0700
-Message-Id: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
+Date: Mon, 28 Dec 2026 14:00:58 -0700
+Subject: [PATCH v6 2/8] dmaengine: sun4i: mark lockless accesses to the
+ physical channel owner
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5XOzUrEMBQF4FcZsjaS/zSz8j3ERX5uZq42rbS1K
- EPf3XRcWLuqEAgHLt85NzLCgDCS8+lGBphxxL6rwTycSLz67gIUU81EMGE4Z5KOH6HgVL9OIU3
- F0+jbNvj4RlvMMGEBOnMaDHeCGRasyaRa7wNk/Lz3PL/85Aq9QpxWfL244jj1w9d9yMzXu/921
- sepitozoyVnKj9disf2MfaFrJ2z2KhcH1UFZTQHm4RuLBO52atyq7qjqqyqdFJ7yLpJwe1V9au
- K41tVVcFyr0H7xjm1V/VWPbxVV9VmY5NzRij2Z+uyLN/Afb7jRAIAAA==
-X-Change-ID: 20261103-submit-sun4i-dma-callback-lifetime-v1-b6192060b76f
+Message-Id: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-2-1d58e487b30a@gmail.com>
+References: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
+In-Reply-To: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
  Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
  Samuel Holland <samuel@sholland.org>, Hans de Goede <hansg@kernel.org>, 
@@ -101,8 +97,8 @@ Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_130128_239173_0CA5518C 
-X-CRM114-Status: GOOD (  10.52  )
+X-CRM114-CacheID: sfid-20261228_130129_500391_E08901EE 
+X-CRM114-Status: GOOD (  14.31  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -114,95 +110,62 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-21.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
 	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Allwinner sun4i DMA controllers, a cyclic callback can still be
-running when the driver frees its descriptor. Reusing a physical
-channel can let an interrupt from the previous transfer complete a new
-one or disable its interrupts. Queued-transfer residue can also include
-the active transfer's hardware byte count. Terminating one transfer can
-leave another virtual channel waiting for a physical channel idle.
+When a physical channel is released or reassigned, the interrupt
+handler can read its owner concurrently with the update. Writers hold
+the device lock, but the handler reads the pointer without that lock.
+The compiler could reload a different pointer after the NULL check.
 
-Patch 1 adds a virt-dma helper for callback-safe descriptor retirement.
-Patch 2 marks the lockless physical-channel owner lookup. Patches 3
-and 4 correct queued-transfer residue and keep cyclic position queries
-short under the channel lock. Patch 5 serializes interrupt handling with
-termination. Patch 6 drains cyclic callbacks before reclaiming their
-descriptors. Patch 7 retires interrupt state before channel reuse.
-Patch 8 limits IRQ redispatch and wakes waiters after termination.
+Use READ_ONCE() to take a single snapshot in the handler and pair it
+with WRITE_ONCE() in the allocation and release paths. The snapshot
+identifies a candidate owner; it does not pin the channel assignment.
 
+Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on sun[457]i SoCs")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
-
 ---
-Changes in v6:
-- Ignore stale half-transfer status for contracts without half interrupts.
-- Dispatch channels waiting on a physical slot freed by termination.
-- Link to v5: https://patch.msgid.link/20261219-submit-sun4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com
+ drivers/dma/sun4i-dma.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Changes in v5:
-- Document the retained descriptor's list requirement.
-- Ignore masked IRQ status on both interrupt passes.
-- Retry waiters only after a channel in their pool becomes available.
-- Link to v4: https://patch.msgid.link/20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com
+diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
+index c877defeddfe..776b3951ea1c 100644
+--- a/drivers/dma/sun4i-dma.c
++++ b/drivers/dma/sun4i-dma.c
+@@ -322,7 +322,7 @@ static struct sun4i_dma_pchan *find_and_use_pchan(struct sun4i_dma_dev *priv,
+ 	spin_lock_irqsave(&priv->lock, flags);
+ 	for_each_clear_bit_from(i, priv->pchans_used, max) {
+ 		pchan = &pchans[i];
+-		pchan->vchan = vchan;
++		WRITE_ONCE(pchan->vchan, vchan);
+ 		set_bit(i, priv->pchans_used);
+ 		break;
+ 	}
+@@ -339,7 +339,7 @@ static void release_pchan(struct sun4i_dma_dev *priv,
+ 
+ 	spin_lock_irqsave(&priv->lock, flags);
+ 
+-	pchan->vchan = NULL;
++	WRITE_ONCE(pchan->vchan, NULL);
+ 	clear_bit(nr, priv->pchans_used);
+ 
+ 	spin_unlock_irqrestore(&priv->lock, flags);
+@@ -1128,7 +1128,7 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
+ 
+ 	for_each_set_bit(bit, &pendirq, 32) {
+ 		pchan = &pchans[bit >> 1];
+-		vchan = pchan->vchan;
++		vchan = READ_ONCE(pchan->vchan);
+ 		if (!vchan) /* a terminated channel may still interrupt */
+ 			continue;
+ 		contract = vchan->contract;
 
-Changes in v4:
-- Correct queued-transfer residue and cache cyclic residue before
-  adding the interrupt-side virtual-channel lock.
-- Batch completed-channel retirement and avoid claiming idle channels
-  during redispatch.
-- Track waiting channels so the IRQ handler can skip unrelated virtual
-  channel locks.
-- Reclaim non-cyclic descriptors at termination; defer only the active
-  cyclic descriptor to avoid accumulation across repeated aborts.
-- Rename the helper to vchan_terminate_engine_owned_descriptors()
-  to describe which descriptors it retires (Frank Li).
-- Split the READ_ONCE()/WRITE_ONCE() changes and the IRQ locking
-  changes into separate patches (Frank Li).
-- Rebase on dmaengine/fixes.
-- Link to v3: https://patch.msgid.link/20261119-submit-sun4i-dma-callback-lifetime-v1-v3-0-3935aef58db9@gmail.com
-
-Changes in v3:
-- Leave prepared descriptors with the client during termination so they
-  can still be submitted after synchronization, following Frank's review:
-  https://lore.kernel.org/r/av8mu_ZFxNKSgFTK@SMW015318/
-- Link to v2: https://patch.msgid.link/20261115-submit-sun4i-dma-callback-lifetime-v1-v2-0-fb7d258702f8@gmail.com
-
-Changes in v2:
-- Add a shared virt-dma descriptor-retirement helper before the sun4i
-  fix, following Frank's review.
-- Retain all collected descriptors until synchronization, avoiding
-  provider-specific cyclic checks and preserving repeated termination.
-- Retire pending IRQ state before physical-channel reuse and acknowledge
-  events under the owning virtual channel's lock in a separate fix.
-- Link to v1: https://patch.msgid.link/20261103-submit-sun4i-dma-callback-lifetime-v1-v1-1-4c5a0653104f@gmail.com
-
----
-James Hilliard (8):
-      dmaengine: virt-dma: share callback-safe descriptor retirement
-      dmaengine: sun4i: mark lockless accesses to the physical channel owner
-      dmaengine: sun4i: keep active byte count out of queued residue
-      dmaengine: sun4i: cache cyclic residue outside the channel lock
-      dmaengine: sun4i: serialize IRQ handling with channel termination
-      dmaengine: sun4i: retain cyclic descriptors until callbacks drain
-      dmaengine: sun4i: retire interrupt state before channel reuse
-      dmaengine: sun4i: limit IRQ redispatch to channels needing service
-
- drivers/dma/sun4i-dma.c | 274 ++++++++++++++++++++++++++++--------------------
- drivers/dma/virt-dma.h  |  30 +++++-
- 2 files changed, 187 insertions(+), 117 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine.git fixes
-change-id: 20261103-submit-sun4i-dma-callback-lifetime-v1-b6192060b76f
-
-Best regards,
---  
-James Hilliard <james.hilliard1@gmail.com>
+-- 
+2.53.0
 
 
