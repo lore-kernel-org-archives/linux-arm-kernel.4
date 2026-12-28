@@ -2,79 +2,95 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E6D7606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 02:10:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF63E606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 02:44:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EBSwB2YX;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SCLx8g4E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZF/kpa0q;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dGRtfZ4D
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=Fxt0Qs2gr+1V24mo/x71I2X19TBTwbjRe7OQUXnmI5A=; b=EBSwB2YXFvnd+A
-	0OwGwYlRoQ1o3mJbl5nXk71qLxqU/zVqXn6yb6f+q+v+3g3RpbSUs1Itcax9qyNKxP4lGse16ayuv
-	tpsSt894TuZsBaT/EBKBHD/6+zyy2L2uypjzM0oMzyYsaMUYEFbosKjioCyCNq9EfQI/lEUr4RRzO
-	p/E/fprAIiIlfhDJhgmaGBr2BOgAx3EEpBtEhpdi+bKPXwUuZae9sCHrwl8VjR3rKoraOmmk1y+Yf
-	4Ipl5sFZVQ/niWcExTpmJhK5+KTYV9857keok2y7PnLFEVR5w2Et2Q+3Vki7SgWnJGhiwhOpEisZ5
-	DTzlieA9RGnQwqM12vXw==;
+	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
+	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Unsubscribe-Post:List-Owner;
+	bh=WibwSsAR19dQqD6NrqlCcursYaC/or/XZ2wgLJHoy0U=; b=ZF/kpa0qbMo4qXFmeiJ+abKakZ
+	v3xy7yiF7IiuVBl/fqA+zgfnBKRh0oPbqEDgqurVTnPImXUtye90US1Ekn0KV/tSBOJb/bQhP8Olz
+	cSFIfgoI2PDFRl+MylFckQqeY1dVpBtOO4krPtGWsMa3cN/i5/WdP1W0DeMF4hpU+hOItLSQud7Jp
+	sWFzTwugL7hgXvhSth3AsZ7p/H4ZKl/xUaZoF5VjwrjGRv2HWWozR6Z0iukF5sdtFCgOMn3rWIVnZ
+	cIH6y+Kwi48L71qkj3JgEsW8q+pKdf2M6mmG+/Iu68FtahqbUwIgFnDbKVm0JGM8rO36JI6r3xGGt
+	WNS6G9DQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi0Bu-00000001Rxj-1spT;
-	Mon, 28 Dec 2026 02:10:26 +0000
-Received: from foss.arm.com ([217.140.110.172])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi0Bo-00000001RwE-461v
+	id 1xi0j2-00000001TWs-1y4e;
+	Mon, 28 Dec 2026 02:44:40 +0000
+Received: from mail-pg1-x534.google.com ([2607:f8b0:4864:20::534])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xi0iz-00000001TWJ-2K3E
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 02:10:22 +0000
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 452CA143D;
-	Sun, 27 Dec 2026 18:10:17 -0800 (PST)
-Received: from entos-yitian-01.Arm.com (unknown [10.168.197.87])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id DF5CB3F85F;
-	Sun, 27 Dec 2026 18:10:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1798423819; bh=rEv9j+b0bG/ldxvGlNbelua4EOboWVTT8P/ApGnYMnc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=SCLx8g4EGMLq79N6c6rewG0gSxzNsa+i7q/WtNHTEYa/PCKvLgRFXewLzY05XMtgy
-	 5qjmlCj2fAP9mkhtm+LmAAG3YMZCjbzr484bvomeoJO3ZFC3LHhRqDcobz8hixl4et
-	 2D3+mKfZUmeIJ55gkQN21XQAceoHZD5myFDiGFQM=
-From: Jia He <justin.he@arm.com>
-To: Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>
-Cc: nd@arm.com,
-	WeiLin.Chang@arm.com,
-	Jia He <justin.he@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Steffen Eiden <seiden@linux.ibm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Paolo Bonzini <pbonzini@redhat.com>,
-	Sean Christopherson <seanjc@google.com>,
-	Shuah Khan <shuah@kernel.org>,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] KVM: selftests: arm64: Test nested GICv3 ELRSR/EISR/MISR emulation
-Date: Mon, 28 Dec 2026 02:09:45 +0000
-Message-Id: <20261228020945.1175235-3-justin.he@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261228020945.1175235-1-justin.he@arm.com>
-References: <20261228020945.1175235-1-justin.he@arm.com>
+	Mon, 28 Dec 2026 02:44:38 +0000
+Received: by mail-pg1-x534.google.com with SMTP id 41be03b00d2f7-ce48c455f41so166952a12.2
+        for <linux-arm-kernel@lists.infradead.org>; Sun, 27 Dec 2026 18:44:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798425876; x=1799030676; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=WibwSsAR19dQqD6NrqlCcursYaC/or/XZ2wgLJHoy0U=;
+        b=dGRtfZ4DAgJ/IvXnLA53RY7bnpAc2PX6nTyNVn/cU9KhyKFyz7LXJv8DCM49B7zT04
+         qxXzAXL4i6b0Y1Us6vIQDhy6ErPlwtvBUNaCCCrsZPpt5KWcnMYhZlI6Q8IVeOAc6FX1
+         VcpKcRMk/Zw24FOtZdd2iwcvIrW4kAypAnAobUvAN88FfqsXyep3eBVS+drC02iUyrPT
+         51x7nPzBXgOBO9FY8hKymxzE23Xyum459zXZLI1yJonQvg0CSgxRLrWa1tGL7KPaB8FX
+         E9SSdVCPHMLb6DJiROUXLbmJWARwsopkZCv+BfV2FdvE2JM79wXvn9a2XzQSf0bAwR7t
+         bozw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798425876; x=1799030676;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WibwSsAR19dQqD6NrqlCcursYaC/or/XZ2wgLJHoy0U=;
+        b=rq3WXpvdQ/9YnWc0fW9mSDFC+zrIQTxWS0MKOOSi+ilyfdyCIwrGUpiHBgqxG6OP3i
+         /cjLabhtGeDe6HdDicGZhvrdJO+7Z7Orqu5yUVNvFlKnc45w6hyN2xZc18bEQltMsHCT
+         KyXnJt4faiz2NO7LNxb5Xkivp+JaJk3vjTgiNt3JPXbsJJ/KN2B8toBzLp6sPBAh4YPk
+         UVfoRd1/reEzxE3TdchK7L3j8zaDKQJ+danaNANDjJw+rFIk5HRGtxN5NG8MynnQtcFx
+         E8YLyRIqWBQcWpx0SGFXWlHtmuGxdCma8hMrOAHnyk6X0HO3az2O9gSjQjXBzLfplIkc
+         YbQQ==
+X-Gm-Message-State: AB4q+uEq+4lPTvejKa2g16An1V8nJhcpYmEe4Cf6fuiHAzxS3c/rvFiW
+	egZOEsrK7YJ2GTe4evFLXb0VVRg/HS1XmwbxGFL6ewxwSYf6ttfKtPLCi8BdLA==
+X-Gm-Gg: AZFdTZfkLTzt0pRvQpWUG3CaU7ArnVkSnBl6MMGJav6ws9harExRAarjrGBOL0kkBVx
+	lgGpymV5PoFsBC592q2hSc2Tapz0MbolusKUzgGWMC1NzNjCwUTIL4i0THZK2bXoD69VlDiF9py
+	80pT7UVRyqgFPIWGXpfIQ4xq+nyezD5tT/cgdCmzDFkrAbmmv043+hPAfQBbHK5Gj2wHS1ohgRs
+	VCruayGMl3Uy0kzV1gRNogWK1hbhXnc4QMCRrBB+Y6EHB0YeiGehebj0MDwkmDmlUIbUTvDp2TD
+	O9DMouGjBKwctnUeAXrh9irybuHZvtFsAKELvwoT6i/0Ez6wzahKXZCcld5A7/I6jAR9nRYgRRA
+	4cZHBT1/6qyUwQA1ax8C0IRpgrq20RZmrmipZxsegQjDx2f1Xg1J17HpjzT4koB7CFS+wA0bAOt
+	uKwjgMplRiBNSkpji6u4wl9YExJGZeRUxECVodJwr6omASfY4DuN/CoRZlhcO+8X26y5agLdCOn
+	0025gS242djApT5CIGKsscrLfMLi55+0CiSfSMD0oxxm49NfSGc1nif5KGxJ3r+FJfP5ptt2I61
+	kYeySOafrW70L8u0R1H7tdcmWHj6oMGFSfdQOdmFdYzDp4jKWmdnGR8sEO601Cn4MK6OMzeqVLz
+	2RNXsPmN5JNYA6t0sh6EXXk9G/un/BIJiu0Xs2RKjcexBFFb2gdTVdVq7o0tEUaY8SXRzUO5xzK
+	RGkC4OTcqFxzqLa5VjB7QG6qO7qeefCdwOfy3KivoISvms/1lBVplwz8CZmOU=
+X-Received: by 2002:a05:6300:218d:b0:42e:5291:126a with SMTP id adf61e73a8af0-430e05cff87mr18089859637.65.1798425876161;
+        Sun, 27 Dec 2026 18:44:36 -0800 (PST)
+Received: from ryzen.lan ([2601:644:8000:37f::e35])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce476c7079bsm3303225a12.2.2026.12.27.18.44.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 27 Dec 2026 18:44:35 -0800 (PST)
+From: Rosen Penev <rosenp@gmail.com>
+To: Russell King <linux@armlinux.org.uk>,
+	Tony Lindgren <tony@atomide.com>,
+	John Bonesio <bones@secretlab.ca>,
+	Grant Likely <grant.likely@secretlab.ca>,
+	Nicolas Pitre <nico@fluxnic.net>
+Cc: linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] ARM: decompressor: do not use a stale appended DTB after relocation
+Date: Sun, 27 Dec 2026 18:44:11 -0800
+Message-ID: <20261228024411.589861-1-rosenp@gmail.com>
+X-Mailer: git-send-email 2.98.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261227_181021_107384_2663E623 
-X-CRM114-Status: GOOD (  18.40  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261227_184437_618266_2E773310 
+X-CRM114-Status: GOOD (  19.28  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -85,301 +101,59 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Test how KVM reports invalid LRs with a pending EOI. They must appear
-in ICH_EISR_EL2 and stay out of ICH_ELRSR_EL2 without counting as
-valid interrupts for underflow.
+The decompressor looks for an appended DTB at _edata. If it has to move
+itself out of the way of the decompressed kernel, it starts over and
+looks again at the new location. The copy ends at _edata, rounded up to
+32 bytes. If the size is already a multiple of 32, the word after _edata
+is not copied and the second check reads whatever was in RAM.
 
-Each LR gets its own SPI vINTID in [32, 47]. When HW is set, LR bit 41
-is pINTID[9] instead of EOI, so testing HW=1 with bit 41 clear and set
-uses two SPI ranges: [32, 47] and [544, 559]. Configure the vGICv3 with
-576 interrupts to cover 559 while meeting the 32-interrupt alignment
-requirement.
+With kexec, this can be the DTB of the previous kernel. If that was the
+same zImage with an appended DTB, its decompressor moved the DTB to
+exactly this address. The new kernel then ignores the DTB and the command
+line it was given.
 
-Signed-off-by: Jia He <justin.he@arm.com>
+Copy the word after _edata as well, so that the second check gives the
+same result as the first.
+
+Found with kexec on a Linksys WRT3200ACM, where U-Boot boots a zImage
+with an appended DTB. Booting the same zImage with kexec and a modified
+DTB used the old DTB in two of two attempts. With only this instruction
+changed in the zImage, the new kernel gets the right DTB.
+
+Fixes: e2a6a3aafa98 ("ARM: zImage: Allow the appending of a device tree binary")
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 ---
- tools/testing/selftests/kvm/Makefile.kvm      |   1 +
- .../selftests/kvm/arm64/vgic_v3_nested_mi.c   | 251 ++++++++++++++++++
- 2 files changed, 252 insertions(+)
- create mode 100644 tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
+ arch/arm/boot/compressed/head.S | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/tools/testing/selftests/kvm/Makefile.kvm b/tools/testing/selftests/kvm/Makefile.kvm
-index 283c59d7649c..194c31363cc9 100644
---- a/tools/testing/selftests/kvm/Makefile.kvm
-+++ b/tools/testing/selftests/kvm/Makefile.kvm
-@@ -198,6 +198,7 @@ TEST_GEN_PROGS_arm64 += arm64/vgic_init
- TEST_GEN_PROGS_arm64 += arm64/vgic_irq
- TEST_GEN_PROGS_arm64 += arm64/vgic_its_save
- TEST_GEN_PROGS_arm64 += arm64/vgic_lpi_stress
-+TEST_GEN_PROGS_arm64 += arm64/vgic_v3_nested_mi
- TEST_GEN_PROGS_arm64 += arm64/vgic_v5
- TEST_GEN_PROGS_arm64 += arm64/vpmu_counter_access
- TEST_GEN_PROGS_arm64 += arm64/no-vgic
-diff --git a/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-new file mode 100644
-index 000000000000..47f99cd44bbf
---- /dev/null
-+++ b/tools/testing/selftests/kvm/arm64/vgic_v3_nested_mi.c
-@@ -0,0 +1,251 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/* Check nested GICv3 list register and maintenance interrupt status. */
-+#include "kvm_util.h"
-+#include "gic.h"
-+#include "processor.h"
-+#include "test_util.h"
-+#include "ucall.h"
-+#include "vgic.h"
-+
-+#include <asm/sysreg.h>
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+
-+#define MAX_LRS			16
-+#define HCR_IE_MASK		GENMASK_ULL(7, 1)
-+#define VMCR_GROUPS		(ICH_VMCR_EL2_VENG0 | ICH_VMCR_EL2_VENG1)
-+
-+#define LOW_PINTID_BASE		MIN_SPI
-+#define HIGH_PINTID_BASE	(MIN_SPI + BIT(9))
-+#define NR_IRQS			576
-+#define NR_ENCODINGS		14
-+
-+static u64 make_lr(unsigned int slot, u8 state, bool eoi)
-+{
-+	u64 lr = FIELD_PREP(ICH_LR_STATE, state) | (MIN_SPI + slot);
-+
-+	return eoi ? (lr | ICH_LR_EOI) : lr;
-+}
-+
-+static u64 make_hw_lr(unsigned int slot, u8 state, u32 pintid_base)
-+{
-+	u32 pintid = pintid_base + slot;
-+
-+	return FIELD_PREP(ICH_LR_STATE, state) | ICH_LR_HW |
-+	       FIELD_PREP(ICH_LR_PHYS_ID_MASK, pintid) | (MIN_SPI + slot);
-+}
-+
-+static void program_lrs(const u64 *lrs, unsigned int nr_lr)
-+{
-+#define WRITE_LR(n)							\
-+	do {								\
-+		if (nr_lr > (n))					\
-+			write_sysreg_s(lrs[n], SYS_ICH_LR##n##_EL2);	\
-+	} while (0)
-+
-+	WRITE_LR(0);
-+	WRITE_LR(1);
-+	WRITE_LR(2);
-+	WRITE_LR(3);
-+	WRITE_LR(4);
-+	WRITE_LR(5);
-+	WRITE_LR(6);
-+	WRITE_LR(7);
-+	WRITE_LR(8);
-+	WRITE_LR(9);
-+	WRITE_LR(10);
-+	WRITE_LR(11);
-+	WRITE_LR(12);
-+	WRITE_LR(13);
-+	WRITE_LR(14);
-+	WRITE_LR(15);
-+#undef WRITE_LR
-+	isb();
-+}
-+
-+static void check_state(const u64 *lrs, unsigned int nr_lr, u64 hcr, u64 vmcr)
-+{
-+	u64 eisr = 0, elrsr = 0, misr = 0;
-+	u64 actual_eisr, actual_elrsr, actual_misr;
-+	unsigned int valid = 0;
-+	bool pending = false;
-+
-+	write_sysreg_s(vmcr, SYS_ICH_VMCR_EL2);
-+	write_sysreg_s(hcr, SYS_ICH_HCR_EL2);
-+	isb();
-+
-+	for (unsigned int i = 0; i < nr_lr; i++) {
-+		u64 lr = lrs[i];
-+
-+		if (lr & ICH_LR_STATE) {
-+			valid++;
-+			pending |= (lr & ICH_LR_STATE) == ICH_LR_PENDING_BIT;
-+			continue;
-+		}
-+		if (!(lr & ICH_LR_HW) && (lr & ICH_LR_EOI))
-+			eisr |= BIT_ULL(i);
-+		if ((lr & ICH_LR_HW) || !(lr & ICH_LR_EOI))
-+			elrsr |= BIT_ULL(i);
-+	}
-+
-+	if (eisr)
-+		misr |= ICH_MISR_EL2_EOI;
-+	if ((hcr & ICH_HCR_EL2_UIE) && valid <= 1)
-+		misr |= ICH_MISR_EL2_U;
-+	if ((hcr & ICH_HCR_EL2_LRENPIE) &&
-+	    FIELD_GET(ICH_HCR_EL2_EOIcount_MASK, hcr))
-+		misr |= ICH_MISR_EL2_LRENP;
-+	if ((hcr & ICH_HCR_EL2_NPIE) && !pending)
-+		misr |= ICH_MISR_EL2_NP;
-+	if ((hcr & ICH_HCR_EL2_VGrp0EIE) && (vmcr & ICH_VMCR_EL2_VENG0))
-+		misr |= ICH_MISR_EL2_VGrp0E;
-+	if ((hcr & ICH_HCR_EL2_VGrp0DIE) && !(vmcr & ICH_VMCR_EL2_VENG0))
-+		misr |= ICH_MISR_EL2_VGrp0D;
-+	if ((hcr & ICH_HCR_EL2_VGrp1EIE) && (vmcr & ICH_VMCR_EL2_VENG1))
-+		misr |= ICH_MISR_EL2_VGrp1E;
-+	if ((hcr & ICH_HCR_EL2_VGrp1DIE) && !(vmcr & ICH_VMCR_EL2_VENG1))
-+		misr |= ICH_MISR_EL2_VGrp1D;
-+
-+	actual_eisr = read_sysreg_s(SYS_ICH_EISR_EL2);
-+	actual_elrsr = read_sysreg_s(SYS_ICH_ELRSR_EL2);
-+	actual_misr = read_sysreg_s(SYS_ICH_MISR_EL2);
-+
-+	GUEST_ASSERT_EQ(actual_eisr, eisr);
-+	GUEST_ASSERT_EQ(actual_elrsr, elrsr);
-+	GUEST_ASSERT_EQ(actual_misr, misr);
-+}
-+
-+static void check_single_lr(u64 *lrs, unsigned int nr_lr,
-+			    unsigned int slot, u64 lr)
-+{
-+	lrs[slot] = lr;
-+	program_lrs(lrs, nr_lr);
-+	check_state(lrs, nr_lr, 0, 0);
-+	check_state(lrs, nr_lr, HCR_IE_MASK | ICH_HCR_EL2_En, VMCR_GROUPS);
-+}
-+
-+static void test_matrix(const u64 *lrs, unsigned int nr_lr)
-+{
-+	program_lrs(lrs, nr_lr);
-+	for (unsigned int vmcr = 0; vmcr <= VMCR_GROUPS; vmcr++) {
-+		for (unsigned int count = 0; count < 2; count++) {
-+			for (unsigned int en = 0; en < 2; en++) {
-+				u64 base = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count) |
-+					   (en ? ICH_HCR_EL2_En : 0);
-+
-+				for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
-+					check_state(lrs, nr_lr,
-+						    base | FIELD_PREP(HCR_IE_MASK, ie),
-+						    vmcr);
-+			}
-+		}
-+	}
-+}
-+
-+static void guest_code(void)
-+{
-+	static u64 encodings[MAX_LRS][NR_ENCODINGS];
-+	u64 lrs[MAX_LRS] = {};
-+	unsigned int nr_lr;
-+
-+	GUEST_ASSERT_EQ(get_current_el(), 2);
-+	local_irq_disable();
-+	nr_lr = FIELD_GET(ICH_VTR_EL2_ListRegs_MASK, read_sysreg_s(SYS_ICH_VTR_EL2)) + 1;
-+	GUEST_ASSERT(nr_lr <= MAX_LRS);
-+
-+	for (unsigned int i = 0; i < nr_lr; i++) {
-+		unsigned int n = 0;
-+
-+		for (u8 state = 0b00; state <= 0b11; state++) {
-+			encodings[i][n++] = make_lr(i, state, false);
-+			encodings[i][n++] = make_lr(i, state, true);
-+		}
-+
-+		/* HW=1, State=0b11 is architecturally invalid. */
-+		for (u8 state = 0b00; state <= 0b10; state++) {
-+			encodings[i][n++] = make_hw_lr(i, state, LOW_PINTID_BASE);
-+			encodings[i][n++] = make_hw_lr(i, state, HIGH_PINTID_BASE);
-+		}
-+
-+		GUEST_ASSERT_EQ(n, NR_ENCODINGS);
-+		for (unsigned int j = 0; j < n; j++)
-+			check_single_lr(lrs, nr_lr, i, encodings[i][j]);
-+		lrs[i] = 0;
-+	}
-+
-+	/* All LRs clear, then no empty LR with zero, one and two valid LRs. */
-+	test_matrix(lrs, nr_lr);
-+	for (unsigned int i = 0; i < nr_lr; i++)
-+		lrs[i] = make_lr(i, 0b00, true);
-+	test_matrix(lrs, nr_lr);
-+	for (u8 state = 0b01; state <= 0b11; state++) {
-+		lrs[0] = make_lr(0, state, false);
-+		test_matrix(lrs, nr_lr);
-+	}
-+	if (nr_lr >= 2) {
-+		lrs[0] = make_lr(0, 0b10, false);
-+		lrs[nr_lr - 1] = make_hw_lr(nr_lr - 1, 0b01, LOW_PINTID_BASE);
-+		test_matrix(lrs, nr_lr);
-+		check_single_lr(lrs, nr_lr, 0, make_lr(0, 0b11, false));
-+		check_single_lr(lrs, nr_lr, nr_lr - 1,
-+				make_hw_lr(nr_lr - 1, 0b00, HIGH_PINTID_BASE));
-+		lrs[0] = make_lr(0, 0b10, false);
-+	}
-+
-+	/* With three or more LRs, split invalid entries between EISR and ELRSR. */
-+	lrs[nr_lr - 1] = 0;
-+	program_lrs(lrs, nr_lr);
-+	for (unsigned int count = 0; count <= FIELD_MAX(ICH_HCR_EL2_EOIcount_MASK); count++)
-+		check_state(lrs, nr_lr, ICH_HCR_EL2_UIE | ICH_HCR_EL2_LRENPIE |
-+			    FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, count), 0);
-+
-+	/* Rotate the encodings across the LRs. */
-+	for (unsigned int base = 0; base < NR_ENCODINGS; base++) {
-+		u64 count = FIELD_PREP(ICH_HCR_EL2_EOIcount_MASK, base & 1);
-+		u64 vmcr = (base >> 1) & VMCR_GROUPS;
-+
-+		for (unsigned int i = 0; i < nr_lr; i++)
-+			lrs[i] = encodings[i][(base + i) % NR_ENCODINGS];
-+		program_lrs(lrs, nr_lr);
-+		for (unsigned int ie = 0; ie <= FIELD_MAX(HCR_IE_MASK); ie++)
-+			check_state(lrs, nr_lr, count | FIELD_PREP(HCR_IE_MASK, ie), vmcr);
-+	}
-+
-+	write_sysreg_s(0, SYS_ICH_HCR_EL2);
-+	isb();
-+	GUEST_DONE();
-+}
-+
-+int main(void)
-+{
-+	struct kvm_vcpu_init init;
-+	struct kvm_vcpu *vcpu;
-+	struct kvm_vm *vm;
-+	struct ucall uc;
-+	int gic_fd;
-+	u64 cmd;
-+
-+	ksft_print_header();
-+	TEST_REQUIRE(test_supports_el2());
-+	test_disable_default_vgic();
-+
-+	vm = vm_create(1);
-+	kvm_get_default_vcpu_target(vm, &init);
-+	init.features[0] |= BIT(KVM_ARM_VCPU_HAS_EL2);
-+	vcpu = aarch64_vcpu_add(vm, 0, &init, guest_code);
-+	gic_fd = vgic_v3_setup(vm, 1, NR_IRQS);
-+	TEST_ASSERT(gic_fd >= 0, "Failed to create VGICv3");
-+	vm_init_descriptor_tables(vm);
-+	vcpu_init_descriptor_tables(vcpu);
-+	ksft_set_plan(1);
-+
-+	vcpu_run(vcpu);
-+	cmd = get_ucall(vcpu, &uc);
-+	if (cmd == UCALL_ABORT)
-+		REPORT_GUEST_ASSERT(uc);
-+	TEST_ASSERT_EQ(cmd, UCALL_DONE);
-+	close(gic_fd);
-+	kvm_vm_free(vm);
-+	ksft_test_result_pass("Nested GICv3 ELRSR, EISR and MISR\n");
-+	ksft_finished();
-+}
+diff --git a/arch/arm/boot/compressed/head.S b/arch/arm/boot/compressed/head.S
+index b19acb11c943..bab3167c8c46 100644
+--- a/arch/arm/boot/compressed/head.S
++++ b/arch/arm/boot/compressed/head.S
+@@ -495,8 +495,13 @@ dtb_check_done:
+ 1:
+ #endif
+ 
++		/*
++		 * Copy the word after _edata as well. We look for an appended
++		 * DTB again after the relocation, and must not find a stale one
++		 * that a previous kernel left at the destination.
++		 */
+ 		sub	r9, r6, r5		@ size to copy
+-		add	r9, r9, #31		@ rounded up to a multiple
++		add	r9, r9, #4 + 31		@ rounded up to a multiple
+ 		bic	r9, r9, #31		@ ... of 32 bytes
+ 		add	r6, r9, r5
+ 		add	r9, r9, r10
 -- 
-2.34.1
+2.98.0
 
 
