@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE76606A698
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 04:38:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D98D5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 04:39:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IQWYVPlF;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dZNoGSVd
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uRN99gxL;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oHsWoUq3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,73 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=o6eE3zpay7sna3M9e1XvUnO37Q7YfNyoLy6jHrvP7sE=; b=IQWYVPlFksBV3QwgFnSoW5Dpvq
-	Eeru0KlMp4QO0QMWLLLpOlvhJbqbSQX1Y9h0qc+wfgnn10ZvlIVSY0G3adubGLPVhRNFT2Brj0g29
-	IKGPFI8jHYZFTLvU+NnUj7BdgY9iBxMONcf9NfciXeIIRBWXTE2HO3k6wzABkLOdhtDKBt75/K9re
-	qxfk0hFHywGWkzpLlKR+Z33zdi+g3F/j+Sc5Q+hMtaFIm8m70luzvy3cUNu8pKI41CtV/HYUgxL9G
-	rUVLQavvyk+R9VN9M7mdR6v/RyqpfwTZJHKZJs+AXdlqm+KM7U5p5sN+KWpfFKU0iqFXuNk5ihZan
-	ExzlJB1A==;
+	bh=vPgIn4xm8Dx5hRTbZaybXz49/PjX0Qoi+sM4vT0AwF0=; b=uRN99gxLVmsBgNhTkX3NY5TP3I
+	MTmFWty8Ay7gDFpD9WXcN3uXxpIVaso+TTT1rjLXQ1Ppwwabp3arwT/TA4+eHhlsgW48qp6KeOLh4
+	gC4WADDIV50ahcVJRHnf+g0DTyb4Z4KzE++viqY44RUO3wj9tMyl/LE+qd8VNugfATI2xAdIdrS6c
+	Jh/RKW/RfugOjCPsr73h17WAxi9p8DlkPLJ0OgtnWPTYEtQY02fum0gbU6Jf9gXiUU45WXhwx8e56
+	EiTrwTAO/J41cR8qUve+kjEHpWx7vlPJ4rIZwd8oMW+x7n+K6UyngWV/YWTTZwTf4uysShYjA2yw0
+	YLOHSgrQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi2VO-00000001ZNO-2IJ3;
-	Mon, 28 Dec 2026 04:38:42 +0000
+	id 1xi2Vd-00000001ZR6-3Xiy;
+	Mon, 28 Dec 2026 04:38:57 +0000
 Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi2VN-00000001ZN5-1VCJ
+	id 1xi2VO-00000001ZNN-2M2Z
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 04:38:41 +0000
+	Mon, 28 Dec 2026 04:38:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id BBB9743738;
-	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2D87E441D0;
+	Mon, 28 Dec 2026 04:38:42 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798432720;
-	b=IvxzgxCQNAL0iohvZSBUxetGxmSPsLcltxctEaL79Z3kJxnOuO+3f8RYkQd2E+MMUV/N
-	 tGyWPGPQrBgFLcrZSwmjSXwjlckHgTP3Ng0Re3lU624s1YDKsjUf30YnLz1d0oG5qZnmh
-	 huWmGbQz04o3ZdK2+jTn72iRTgPk+jvEm4hrQAqChv2XSOuH90rzWua0JaHjKcmSxGGC+
-	 sLe9ganogHsMC4m2FrjPCzak5pfZlU1n1aH8BVS+0dKBnitr9iQB9K2Y/WqoBGG9tOA3u
-	 6j+gb2O4rQYDQaEPQdvqxoA1GwA1eFl0wC6Xg0zJ7JqKIXWGAMK5cR64gF0U53hberA==
+	t=1798432722;
+	b=FznjVMfutCSc8BOC6E6yHn8iS8hC/w2semQhsLSvL3Wqy3V5JtaP/LRBRZl5/vV45Nrz
+	 zraBsAEpAee1F5O7OaevyujwA1lIVuA7PztZhy6B/ZcmYdZuS95JBJAkITldxhPx2Oc9c
+	 WBbcK8PG2zecifDAVc3XVOHfRwGeHjdf+UGuTvDuZJnjUbiwHmVO4eaV+vTrnPiCAWr6t
+	 j6ec0+qaLTTOMYo11Nv2jrGMNzj4dG6hyBOUOq/CBNLQ262msHeTRpsxHKo3T2XTOZBML
+	 Ra0XaVJ3NTdcSlda0oKhgnfh2Uyc67927QkdvqZtflxdSlmRtU5J7dNI0Xhb5YoM8hA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798432720;
+	c=relaxed/relaxed; t=1798432722;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=o6eE3zpay7sna3M9e1XvUnO37Q7YfNyoLy6jHrvP7sE=;
-	b=vbLRy7wE3n1qldF6GnVp2ixIwE1yyCOnz7am9kt2LNP3383prwykg/l2rwOcZ7YBCs8L
-	 Ohb/Cz7ArO6HfYCReXcrZjY65DJMmDqUJoST3pd4hBBA6bwy7zzx62YaZaIN84YrfvKUJ
-	 au03asZMPgKlp/aogrBppke4wNq5kBygaFvnwqtKSfjMsFjH6fMiBsz65ZdDIXKMoXLa+
-	 HNQAD0ic9y69sEyJGVjlVIRWQkj9fSc33b20Km0EiE4E1rsO0mzEMQbaFeIX4vOAccE0q
-	 Udbo/NtMEQOdUdJovysSdqB6Bz5TLO16L48XQNZSyIkZzEm3wGIf2J6JGpcpUoxs8fg==
+	bh=vPgIn4xm8Dx5hRTbZaybXz49/PjX0Qoi+sM4vT0AwF0=;
+	b=cdqMBVPoyv5QR04nZQPGy7iSU0CyF/bRaMj412cZgssy0Mf74XMVh8fL4qypgUZLJ2id
+	 h3UVhvJ9qZ8SG7cgpNhDiJyvOveFYXrt+ri4Ms8XqchDWQ2JZXjnJwcsD1JUFv4D2+e9o
+	 vkgC/oj2+2Nu5CWDTwyXiVFqxTk4Jq0poqFLXvR/S+TwY8jg7YXKMk8qJOfdnVt+/x26j
+	 TNVK6RtAADzOWtKas493zfHY4v1jytxY64qp20kRlS1wo23q5GTEPZRSvgvp3Dsl3UlPZ
+	 55nQ+8B50bxsq5sB19fNhY23XX1yv5Nos2UF7e8twIl+uUHSfalvaID+qHEXcpHKTgw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 17B931F000DA;
-	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 67B851F008B5;
+	Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798432720;
-	bh=o6eE3zpay7sna3M9e1XvUnO37Q7YfNyoLy6jHrvP7sE=;
+	s=k20260515; t=1798432722;
+	bh=vPgIn4xm8Dx5hRTbZaybXz49/PjX0Qoi+sM4vT0AwF0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dZNoGSVds0GEF8TrUlB3dVlpcSmQLUEix1nmPuAQV6ywDR+yHp4xOWmY+T+kLs6Vz
-	 RsLY5AeNt8Jz6HNsO0Dz0OSd9ezsyQ/pDWE18b9lvWduLO4cbX8j+EhkzeYkYIxMzT
-	 tRWzTPcuU7Ko1wSdbLqwW0X+CDupMs1kP7FzD6YfUXKk7q7SrOYvsqI3wQSGZKkMpB
-	 HsV7fhEc6JlKfu9u948NfyKBIGUVf+9A/33zYyxc/nxC0auZAgwaM+tn3s47pz8Nvi
-	 9Aoe8kQkNmhIH1MaWNxTqWgPC+NTkH/G6h4lop8WIiI0XQEf8LJqJk7h4j2XOW5fkZ
-	 nERu6nqYFMS2g==
+	b=oHsWoUq3lhXGw2/H1MezE46IWQ7PiWXMLBKXtbzT1zwty9X1iajgE0qb4BAcnmOr+
+	 7PiU71nXLIupuTXkyq0LMYeVSsugGGoMerHtq2LaDHT9/WWOwSs1T2FBXubNljcytu
+	 zFgbnstwXBFHsn/8gXctvh78L7vmJfT3Ay9MCPglevns6hPIamy7F7vqa50Jcj09pa
+	 4yrGhTvL3wVtFkqK93yNHwHbtljCV6QXODLD6sY+noomBWoRoh/E/0KZl3SCmEN3Hh
+	 UxoTmOyoWkazq7GCVJ7Jg1NTqMBUoLq1oRUBXc0wecAOvWnUyD4bOY8qkTm6rnmpva
+	 tjizxihK4uHaA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 975C458288;
-	Mon, 28 Dec 2026 04:38:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id E7606582A1;
+	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
 From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:38:39 -0500
-Subject: [PATCH 1/6] clk: pxa: add determine_rate to muxes that have
- set_parent
+Date: Sun, 27 Dec 2026 23:38:44 -0500
+Subject: [PATCH 6/6] ARM: pxa27x: enable PCFR_PI2CEN when power I2C is
+ enabled in DT
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-1-a63c1416be8d@gmail.com>
+Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-6-a63c1416be8d@gmail.com>
 References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
 In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
 To: Daniel Mack <daniel@zonque.org>, 
@@ -96,11 +96,11 @@ Cc: Arnd Bergmann <arnd@kernel.org>, soc@kernel.org,
  linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
  Xingjian Du <xingjian.du97@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=1180;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=1729;
  i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
- bh=saM9ecqYJiJKaCjdNgWemetQY53prlxLEpvzWqBtX50=;
- b=lHCMNZCqYOdXMAxMXBEc7FdImsaK3nM139m2S3SDozws42SY1B9wGxT2BmzGeRK0hajKeltfI
- ZxsUmSDFlzBBjg3pqA/aW8Bd21PZzxBG4cFx6s5z71WW8OlaZ7DIZL1
+ bh=gMFEAoDzg67WmgHSDjGApHA8LVj61OwPAQbG2al8yUg=;
+ b=AGrmhCHnJy1D4uHR4H+qi5AcYtY5Pj8DtlbhOxA13i1vksYeOzR39WzxSd2qRUNrtiYSv4Tj0
+ xhGs4Yz661hAQAiPJhU699xkhxk2lXyO75ZsDriwR5D7wt3cRA83Wz4
 X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
  pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
 X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
@@ -128,35 +128,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xingjian Du <xingjian.du97@gmail.com>
 
-Clocks declared with MUX_RO_RATE_RO_OPS (such as the PXA27x system_bus,
-memory, and lcd_base clocks) set .set_parent = dummy_clk_set_parent
-without providing .determine_rate.
+On PXA27x SoCs, the Power Manager I2C (PI2C) controller at 0x40f00180
+(used to talk to the core voltage PMIC) only drives its pins when
+PCFR[PI2CEN] is set. Previously, legacy board files called
+pxa27x_set_i2c_power_info(), which set PCFR_PI2CEN before registering
+the controller.
 
-In __clk_core_init(), the common clock framework rejects any clock that
-implements .set_parent without .determine_rate and returns -EINVAL. As a
-result, these core clocks fail to register during boot.
+With legacy board files removed and boards booting from Device Tree,
+nothing sets PCFR_PI2CEN if the bootloader left it clear, so transfers
+on the power I2C bus fail.
 
-Wire up clk_hw_determine_rate_no_reparent in MUX_RO_RATE_RO_OPS so the
-clocks register cleanly while keeping their existing non-reparenting
-behavior.
+In pxa27x_init() (which runs at postcore_initcall, before i2c-pxa
+probes), check whether /pxabus/i2c@40f00180 is enabled in the Device
+Tree and set PCFR_PI2CEN if so.
 
 Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
 ---
- drivers/clk/pxa/clk-pxa.h | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm/mach-pxa/pxa27x.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/drivers/clk/pxa/clk-pxa.h b/drivers/clk/pxa/clk-pxa.h
-index 7ec2d2821..695d02f22 100644
---- a/drivers/clk/pxa/clk-pxa.h
-+++ b/drivers/clk/pxa/clk-pxa.h
-@@ -22,6 +22,7 @@
- 	static const struct clk_ops name ## _mux_ops = {	\
- 		.get_parent = name ## _get_parent,		\
- 		.set_parent = dummy_clk_set_parent,		\
-+		.determine_rate = clk_hw_determine_rate_no_reparent, \
- 	};							\
- 	static const struct clk_ops name ## _rate_ops = {	\
- 		.recalc_rate = name ## _get_rate,		\
+diff --git a/arch/arm/mach-pxa/pxa27x.c b/arch/arm/mach-pxa/pxa27x.c
+index 617af2256..06bc4ef39 100644
+--- a/arch/arm/mach-pxa/pxa27x.c
++++ b/arch/arm/mach-pxa/pxa27x.c
+@@ -16,6 +16,7 @@
+ #include <linux/kernel.h>
+ #include <linux/init.h>
+ #include <linux/irqchip.h>
++#include <linux/of.h>
+ #include <linux/suspend.h>
+ #include <linux/platform_device.h>
+ #include <linux/syscore_ops.h>
+@@ -273,12 +274,24 @@ static int __init pxa27x_init(void)
+ 	int ret = 0;
+ 
+ 	if (cpu_is_pxa27x()) {
++		struct device_node *np;
++
+ 		pxa_register_wdt(RCSR);
+ 
+ 		pxa27x_init_pm();
+ 
+ 		register_syscore(&pxa_irq_syscore);
+ 		register_syscore(&pxa2xx_mfp_syscore);
++
++		np = of_find_node_by_path("/pxabus/i2c@40f00180");
++		if (np && of_device_is_available(np)) {
++			unsigned long flags;
++
++			local_irq_save(flags);
++			PCFR |= PCFR_PI2CEN;
++			local_irq_restore(flags);
++		}
++		of_node_put(np);
+ 	}
+ 
+ 	return ret;
 
 -- 
 2.98.0
