@@ -2,115 +2,128 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30D76606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 21:18:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A51F7606A335
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 21:18:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=knBbWLp4;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vfrII2jS
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fR6HgUIr;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=MF3gLZgG;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hq3Rjz4W
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=; b=knBbWLp4S6O6cX
-	w8+HHu2vFk+tuZrfKkjfh2JdO14/CDd7l/Gw+HItek/NqyFDeyZ+8W6YP3mNdUtW1JBXxeDYsPA1O
-	k641Lq7RGPsqyYcpmTMj6GJIXEJ2tMd+PIGNfVD3wlzBBRLJNC3dvBGtt0Kz99sH/u/uRlPLGMs+i
-	c5P/SX8H1GkjQEPSzfiWe8zDuvIJryQ0MI0D0Wf3I6IbBGuyLJ/DoMSbLVJ5YRUjbOXLbHhtLBupG
-	mxFq1mgop+tZ81BAQnmuIrYzZ+/TsNHwAxQ6Qyy5jBwG1kNidHYoFmenB8QP/rNaHS9bZOwnWTwE2
-	JjCnjfSeguPA1jit5jeg==;
+	List-Owner; bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=; b=fR6HgUIrOa3nbX
+	1Xb8knWtf3iP3dRc0QJ+BGh791K/1BSrKaubW2umtEZ85SUJvl5HZooSx1NWgNo7JGGxhnJQU5Rd3
+	EcHFgYiuTNUDavZITYIu1y1SNilMpExyT1JxAV8JqNRo7FQHSAQwlARdkp90OUCpVM8sbOPr32Sle
+	CiA3odzk6/VgvC1qXw3nEUgOAKBrsLaG3zscjhMMsD7Tfl7xuW0ydZSRVWH8zWwJ9hYiSwQ5jwjhm
+	gek7oun+YiWzePL5QgrAQ9VM3iAXd55qIsUQNholjpImuwHpDojHdNIjLfO4/7rhOqN1jtyX/GrXk
+	Y3gZo+Gf+KR+xbxRAc5g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiI6c-00000002tQ5-0ScP;
-	Mon, 28 Dec 2026 21:18:10 +0000
-Received: from mail-wm2-x07.google.com ([2a00:1450:4864:31::7])
+	id 1xiI6k-00000002tTX-1JKi;
+	Mon, 28 Dec 2026 21:18:18 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiI6X-00000002tOg-0Pwg
+	id 1xiI6e-00000002tQh-0Egw
+	for linux-arm-kernel@bombadil.infradead.org;
+	Mon, 28 Dec 2026 21:18:12 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
+	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=; b=MF3gLZgGlpeA+yoIRETC1cbSWy
+	UGF94EE6JEXdk2+07kkKOSW23iYgQ7Sur/6tV43Z63ZIX755nwFg36m7MWp68VDONKkVfw65wcRuI
+	ORT/nGFQosqGD1SSSK73j/W31qjoFCC8rliK1A78l240VQpK2lMLNTn3M8IPiZ3xnjTqLn4lyziNV
+	Nu2xllWJShlRsAdWPFr9KdRau7vkhyB3Ecz+irJtaANQnC/l2Zwy0MC8fYNc5QIDbVf+kEZEKMPKi
+	9VNVSUbWT3yhsDfs1REll3pfkplHhz9bJbjTwYraun/MXkeo4HghLqx81RTyrfFllBNDt4GqpShfc
+	OZxtQQxg==;
+Received: from mail-wm2-x0b.google.com ([2a00:1450:4864:31::b])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xiI6a-0000000FCgj-1PgX
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 21:18:08 +0000
-Received: by mail-wm2-x07.google.com with SMTP id 5b1f17b1804b1-4bdd39802fbso13472665e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 13:18:04 -0800 (PST)
+	Mon, 28 Dec 2026 21:18:10 +0000
+Received: by mail-wm2-x0b.google.com with SMTP id 5b1f17b1804b1-4bf3caf1d6bso766865e9.1
+        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 13:18:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798492683; x=1799097483; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798492686; x=1799097486; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
-        b=vfrII2jSgWkFr2boINb0KPCjDFCssiCxLh33PracYs14wf8jOgPDgE7r6Zi26TAo+J
-         MD10hd+3DZ7F8kjuA7fiW+o2mqvzLuYUQzlvDLInR5vjo4A5b9/fevceE1wh2xWAStMB
-         jcnztCd/CiiDIQWtnlVHpKmulUkobGZkXHq5pRfC5t7x99R+bq7hjUwm8p31Z03VasdV
-         WlZ//gVZkNpnDx8xMFQrCKXlLNr5BhgjSMYdYeRH37EIzubSm8r8yYn9+MN9Cezhi2rq
-         JtvH+EiIEM/rqSyd4gv/uc3rh0/3j2uI/+Ird1a7kAdvZRzZ10NUOvS24YWzhnOiC5JN
-         OXLA==
+        bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
+        b=hq3Rjz4WqqDtCAZYEH9xfPoS3ua5O/plcUpBlMnumModNmLNxioFaE3jnV2/Oolq5+
+         O1tDclAqUz3zKXf6e5jxOhzf99i55Z/VNZAjqJFZj+47Za+/h3/l2XR3L7NoXvpK0v9R
+         ECCGVUxNfXhrdTbv25hfdIxf9lu+6VXpsHdWZiEom4UKnlKFhCtTt4Psl608ZAbSjurF
+         t+NkpJt/fl8yYWpmRq6bDp1+SwPfHQy45+AnsYh0SGxGG/SVLIXAAIc4deB/YPG8QKzn
+         8xAjkj+LEaZRUbFoesjtOvMljOXR90EW9JoFN3iyWQpD6dQOU4nq+P57rGYrQDISnX9Y
+         nGUQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798492683; x=1799097483;
+        d=1e100.net; s=20260707; t=1798492686; x=1799097486;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VRMrkDAp+z4/R81cFHQJ3IXlltfQLlgvlnokBGsHQJM=;
-        b=aNzUKClnM6i2PMoXTCS1BYoapksJsoIU7KiHaj66k1GFprrAUPl94/4x6+SYJaaW1N
-         cvJ4ZdavpQF3fRJJnyC2uUkNz7ngatvASUXdIIQPHS8waMEBVKbxZvzSeLvYhGIy3gnA
-         7KZLUamcyKoRnt2vcy8N6z9cDE25Jgiallb+9KHp37ePsVRpQWuTpR2ez2dPtr4sCT05
-         xI4RjYsBz9Ws5Ty7GQfd/R0cWzI46f7r24yzaMZGEvdhicF75g0d+XtwVvPKtzsUKpqx
-         LygBw3rHNxn96eWnwuIEjTm7g51l739gaEBkhzo5u3Jj4dPTmGRgi5k2SBHs9W5ny4Fj
-         e/Ww==
-X-Forwarded-Encrypted: i=1; AL+hErEGOSPKEzIAhgIPHUa2XpIMmFck/vNCRqfUq6w7QAAGSJwc4sgXByfY0jmQAPglKiSVlvSVhKe8RDcduHfc0+JQ@lists.infradead.org
-X-Gm-Message-State: AB4q+uGlwd+IVhmgs4d7MQRJ619Dud900aVeJU5l+XYJj8xt9BAk+4H0
-	8LefKWSQOWvdpsJvpOvAs2h7MYGzvmUfaHPaowIk/1TN07ddwLZs6kd+
-X-Gm-Gg: AZFdTZcjYyXXFxVmD30Pjo3+F7zBgfoEQ40XEEzSr1SMiU54jGQjE4V8Q6Zy0XgnYGG
-	VcScCaYc8gTX2Ctzc+H5MWlSC2blUIxn9cl/8V4QXYku36yPnLcy26qo4BgwCvuS1i57mj2Axgo
-	I5W8nAwEIt1/rrz3yyldg9+C7CZOpoP5mSqhECz2utlQW/2LWUYfJAkzXfTGa3Wuuw9gDY+9pKe
-	sLPdHxU387BkdsPeo0ZqJM9cGdI1pkRZXvFfRPYbiDotvDLN881vh2G3RPDiDhK+ql5wWAQJHB5
-	ibEs/9v2+/rmR9YKyoNoCoFnUPpxM8YLGjfRDXuJg0zQytMY++bkh8DT9TOrH6xx7e1UEn94qj2
-	WIDSv54BKWDHE3klgSwMKv3ANpErTlG1nLk4ev6zn1KgGLLlHuNGHLzAmpVlUecKrEHcdNQTFtP
-	Pq8pFrI7Nn/KVUIvXcxEqHzKwz8A8RU+cKUVjo4LdHkSTR5SkvevbUav7F8COpJhszgIXN5vT2c
-	Ja2kdG8Ogfizbt9Ch+suYBFxZ1Ao6cKCzg5/iA9xMQQu/LEbS6QBJW/XY1kESf+r5RwPtnLDjvl
-	wvEbFlHbq9i+NFSCwuBKciVSSwqdwxJt/JCxdMdup84dGhanFFIY7IlrC3MD4pvKp18zGRf62gB
-	XNxzl6r+HbE2Ipb0XQycKaNEgtyA0P7pyCs8lMQyl5UPYaXRll8fLCg==
-X-Received: by 2002:a05:600c:6610:b0:4bd:c1d2:ef1c with SMTP id 5b1f17b1804b1-4bdcf8c0573mr310945735e9.32.1798492683080;
-        Mon, 28 Dec 2026 13:18:03 -0800 (PST)
+        bh=qhSD14/DGmxiZq9MjO42PUBA+TZD3RBMBP+9C30oKoM=;
+        b=ks8RRBT3/ILxhui+0OYieShJ/l/AQXAS9H2n5X7XX0yr6D9rwxVUtWkSdK+HFRQiCc
+         rMshbVFJ1s0LANMUKTSQkOEkMn68BUNugeUxzXHUS1hzjIgN3uGnRND600Tdm7Cw8U9Z
+         h3VAqypisTGYrkzy52tIH3wzKk8Hxb45u+rHmSGg5SOnxLfESVdXK1FyKGpJ+UidAbl3
+         3H4fvrMu1xgNDFo0QptusqTdyCyBY6+t8D+LfiAHeWZcaz5GEeRb6jNGdZ1IPIMxIigO
+         VV5HD1f3D8rPHelvgTQ3pZBFqV2RLDYlCVGb8kxrpcNFE4yuTlldzL1iAVj2y+J7etUp
+         ZMNQ==
+X-Forwarded-Encrypted: i=1; AL+hErH5M66H5Tbh7obkFELFoawKH9LYBwqkrWtYJYGYhz9BbZH4+zyBeQtHI8+Pv+XlvkNnbYkM2oFQGBK7RDD/4Hlb@lists.infradead.org
+X-Gm-Message-State: AB4q+uGWr4MpjftpRd+F3PKVujEyIqHKLcas+b0KC2JI/kn0wRJhlsvY
+	p+Gd77zRdE+rMXM2hp/th24qGi94q5mKmuh5KXMT1GWhCsD3H5BPXsup
+X-Gm-Gg: AZFdTZeB2ZISxRIJxx5gvRVa3UeXMglrkWDzfYC8iyeX6+eGKBtpTNvcBf0m1urkUO7
+	hvfrWKXx++O8PffuuYy/KcLApGo9x6j8Ge6MYUgT2YA8gfAFE+e4QrxTsYa8bWjmIflCiMJD0r7
+	koKcDF72z6dhgH38/3os4vxMJIbmXEiGwOjLE5fpAJ7sSVho8v7qIv/F1Zf/LrH22W2yJg1SXbI
+	GZ/46MEdtjZYaejX6dXBc9w5Lv4jYxfWLTQx513zdarYVv5ynnZkw2aC8Mt4QpKT0LUfSyTrVHz
+	HjFGHha6e7fxRK8HEnHF/m1VV3/AtsoyqoO4kRpg2U1elVP8axETTpfFlYzlHt5HgBekLs11SyC
+	6hWLNI60H3bfjNqE++Q2+fy3s55P+a77g3V8zEaxmf181YIH8vQyU9MQ21hwFCNbaA9z1EckLKy
+	VUCxze3kdNohA6Qw7keh2kIb5L/FImt4PhUbsLt6j/BQbovtJzCCle70Th0KhWepkVgHQu7+L2k
+	+z4n0m+Ltoh77Oy+O9P4x05ydBrnRjC53Xu/z7/wTjBJTTuytgnM34h0t6PJWDLaP0JUJLB3g43
+	+gsaOf1ETHHH5oeLZMRMfNFYPqWn/Hjwyr2RQgmULSCCJ4HGmaCpWMsMIWNx12IGOSjHdoShOzD
+	1RHxevWVR6GcivDRnvJo2Ky5Rrc+Ju230md8zgF7ASCpNGaP9wMMA4w==
+X-Received: by 2002:a05:600c:3e85:b0:4bd:86e1:712c with SMTP id 5b1f17b1804b1-4bdcf8dc30bmr336332745e9.27.1798492685986;
+        Mon, 28 Dec 2026 13:18:05 -0800 (PST)
 Received: from lenovo-5-pro ([188.25.171.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdd83888d2sm394346515e9.4.2026.12.28.13.18.00
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdb7f9889fsm575783645e9.1.2026.12.28.13.18.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 13:18:02 -0800 (PST)
+        Mon, 28 Dec 2026 13:18:05 -0800 (PST)
 From: Alexander Grec <alex092lap@gmail.com>
-To: tien.nguyenminh@embeddedlinux.blog
-Cc: wilken.gottwalt@posteo.net,
-	andersson@kernel.org,
-	baolin.wang@linux.alibaba.com,
+To: alastair@d-silva.org
+Cc: wens@kernel.org,
+	jernej.skrabec@gmail.com,
+	samuel@sholland.org,
+	sboyd@kernel.org,
+	ulfh@kernel.org,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org,
-	pjw@kernel.org,
-	palmer@dabbelt.com,
-	aou@eecs.berkeley.edu,
-	alex@ghiti.fr,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	jbrunet@baylibre.com,
 	p.zabel@pengutronix.de,
+	junhui.liu@pigmoral.tech,
 	andre.przywara@arm.com,
-	bage@debian.org,
-	linux-remoteproc@vger.kernel.org,
+	linux-sunxi@lists.linux.dev,
+	linux-clk@vger.kernel.org,
+	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev,
-	linux-riscv@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] hwspinlock: sun6i: Get the clock and the reset without names
-Date: Mon, 28 Dec 2026 23:17:59 +0200
-Message-ID: <20261228211759.467573-1-alex092lap@gmail.com>
+Subject: Re: [PATCH 4/4] arm64: dts: allwinner: sun60i-a733: Add MSI-Lite power domain nodes
+Date: Mon, 28 Dec 2026 23:18:03 +0200
+Message-ID: <20261228211803.467648-1-alex092lap@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260927025626.69614-2-tien.nguyenminh@embeddedlinux.blog>
-References: <20260927025626.69614-2-tien.nguyenminh@embeddedlinux.blog>
+In-Reply-To: <20261220222937.3460442-5-alastair@d-silva.org>
+References: <20261220222937.3460442-5-alastair@d-silva.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_131807_046356_68659F44 
-X-CRM114-Status: UNSURE (   9.89  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261228_211808_778291_6B1A825C 
+X-CRM114-Status: GOOD (  13.26  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -129,20 +142,43 @@ X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+Hi Alastair,
 
-this is needed and works on the Allwinner A733 too (Orange Pi 4 Pro). I had
-made the same two-line change there, the patch id is identical to yours. The
-node is in my local device tree, the A733 isn't described in mainline yet.
+I tried the series on an Orange Pi 4 Pro (8 GB, Rev B). The domains and
+the clock tree work, but it's worth knowing that anything behind
+MSI-Lite0 has to reference the domain, otherwise it stops working.
+mbus-msi-lite0 is only turned on by the domain now, and it ends up gated
+after boot.
 
-The driver probes and finds 32 locks. On each of them a lock taken through the
-hwspinlock API reads back as taken and shows up in the status register, and one
-taken directly in the register is refused by hwspin_trylock().
+With Jerome's DMA patch (dma0 node as posted, no power-domains) on top:
 
-The API also takes a software lock, so for contention I used the lock register
-directly: all eight cores (A55 and A76) added 1 to a shared counter 200000
-times each. With the lock the total was exact, without it over 80% of the
-updates were lost. I didn't test against the other processors on the chip.
+  0x020025e0 = 0x40000000
+  dmatest: dma0chan0-copy0: summary 20 tests, 20 failures
+
+Same kernel, with only bit 29 of that register set by hand first:
+
+  dmatest: dma0chan0-copy0: summary 20 tests, 0 failures
+
+And with this in the dma0 node instead:
+
+  power-domains = <&msi_lite0>;
+
+the domain comes up on its own and it's again 20 tests, 0 failures. So
+the DMA node needs that line. I think the DMA binding also needs
+power-domains added for it.
+
+Ethernet is similar. With Jerome's v3 driver and a gmac0 node of my own,
+opening the interface fails with "Failed to reset the dma". With
+power-domains in that node it comes up and links at 1 Gbps. I don't get
+any received packets on this linux-next build, also with
+clk_ignore_unused, so that's something else that I haven't tracked down.
+
+This is next-20261218 plus posted A733 patches. I haven't run it without
+your series, but from the code mbus-msi-lite0 isn't critical there
+either. I only tried memcpy on one DMA channel, nothing with SPI or the
+crypto engine. SD card reads were fine.
+
+For the series:
 
 Tested-by: Alexander Grec <alex092lap@gmail.com> # Orange Pi 4 Pro
 
