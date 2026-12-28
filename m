@@ -2,71 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F0AE606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 19:38:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58A3B606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 19:50:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HqTKqMDR;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=o+EofN07
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SHOlXRPE;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=61Gddz8s;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=KDUHfPof
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:In-Reply-To:Message-ID:Subject:Cc:To:
-	From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
+	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=; b=HqTKqMDRp7C+HT
-	7yTikIjMySWbDQo/GncoPUo+g28zsisFWx+ddG2KOdv38ANR3BXIJDvAFFoVh2EzfBA4iDcKCEIP9
-	hMsO5+//Zm0oX343w0/vGKCr1RI0NgDwYm+evmfU5bGqvnSV1hwwx6NcgHPPkM9pYy6Q8e1E0fjP7
-	9yJd17mvyb20mHh5nbFbnOuZAV2VCM7Qcln2GkcgVH2j+jpGMciT3u6nZrNJxrmO2AUiPV1yXa5W0
-	ig66hXuoy9WDl2cPhQNjg0CQVLiuAlavp1EBl65TL0y21bIiKRQ4U4cf1uGtQFs8Ia8YzsqqtVCip
-	wTiTh9vG80/NVnJj54OA==;
+	List-Owner; bh=bt/H2oLw2qcecSf01vqzH3LjdvQjykn4aUHNxCTXzgo=; b=SHOlXRPE7wJcEY
+	1ER8RD9jBDRRVW5d5ZHrErFB+zwSrUyPgXKrX8RF2yGlDAxexrqxkGTUig/8RvHFifcDtOvyxQc30
+	KBT8iugIUn8veGKTy8JW2q3Ghw2yMlRKuAqxTVuExYswF2Fh2E+YUzPfakE2r+JM/kAl1NKhAgi8g
+	A6fwkPkR9gbJv5mRR7zoXKyWEkUjKsMwiIcr6WWqtsfdWym5XOfftW/YKcHtcJplFhdoo2GcT3I8w
+	NS6Edi+WK14Cb3qFB0RkLKmomHFGidNXP++Wl/WuWya6HTOfm0YTjHn91ilGGHInHzTI4LXCvF/9F
+	NxxrZgRn/jp4Y+M0v0sg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiGXi-00000002muZ-0O4m;
-	Mon, 28 Dec 2026 19:38:02 +0000
-Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
+	id 1xiGk4-00000002nP6-3Ex5;
+	Mon, 28 Dec 2026 19:50:48 +0000
+Received: from mail.mainlining.org ([5.75.144.95])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiGXf-00000002mu7-14FC
+	id 1xiGk2-00000002nO9-2lG9
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 19:38:00 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=AyK2WyFaaiQpPpamxZLGPKml+fjDJJO+pGISBAFNLCo=; t=1798486679; x=1799696279; 
-	b=o+EofN07wr15xZ0sHQwliRlti/GW6CjDW5PvLAdpUakXdI3BUarU175XGCWhLSzGjfGKYxyTpvm
-	qzqtKTUQ8WtgYsILLpMsCsi7reWepbhHbFRlICMG9QP3wpncRx2J2v0ItNvefKjO3uHk2t5SQPoak
-	lB6I0TQIYrfIH4z2tkK1bXNOdiNPgNU5KazTJaRDj6vyrxm5TzBWDCtCayEihv8GR8lctcOfzwUt6
-	38sYApoKHsQh74poJeYRvGDc0v8Ywa0gX2NWwNKeS9U7dcTJGXdmdlabWB3JDHBnp4uGb/Xz3L9zb
-	Nu1XPbiXxoCQ4+rbyS7nZZJJv6aNUJ7B0c/w==;
-Date: Mon, 28 Dec 2026 20:36:29 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: Lee Jones <lee@kernel.org>, Daniel Thompson <danielt@kernel.org>, Jingoo
- Han <jingoohan1@gmail.com>, Pavel Machek <pavel@kernel.org>, Griffin
- Kroah-Hartman <griffin@kroah.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Helge
- Deller <deller@gmx.de>, Frank Li <Frank.Li@nxp.com>, Sascha Hauer
- <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>,
- Fabio Estevam <festevam@gmail.com>, Russell King <linux@armlinux.org.uk>,
- junjie.cao@linux.dev, dri-devel@lists.freedesktop.org,
- linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-fbdev@vger.kernel.org,
- imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/4] video: backlight: Add Awinic AW99703
-Message-ID: <20261228203629.32880cc8@kemnade.info>
-In-Reply-To: <20261228173355.56119-1-lukapanio@gmail.com>
-References: <20261202-bl-aw99703-upstr-v2-0-cc41570c0404@kemnade.info>
-	<20261202-bl-aw99703-upstr-v2-2-cc41570c0404@kemnade.info>
-	<179681574315.43862.5332645907446183833@kernel.org>
-	<20261216153239.4107a2ef@kemnade.info>
-	<20261228173355.56119-1-lukapanio@gmail.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	Mon, 28 Dec 2026 19:50:47 +0000
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798487367; bh=bt/H2oLw2qcecSf01vqzH3L
+	jdvQjykn4aUHNxCTXzgo=; b=61Gddz8sZXLFRyS4kGqR2V8g8aTmjd/YebRx5KCUBUTkJOzuNl
+	1A/FVc7yOj8ettuSWldv0h7nnA1NpY8daBDg==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=To:Message-Id:Subject:Date:From; t=1798487367; bh=bt/H2oLw2qcecSf01vqzH3L
+	jdvQjykn4aUHNxCTXzgo=; b=KDUHfPof4/Nm52zumdUbsvQunqxi2MfbyZl/oOjyQAKLObFQKz
+	VhNhWprd/bKFARplP30ZhIHnTyDtuCk2WH1jdH7ZBFQCue9qCLNnkfTU1UEKyHRzL2YCTmOPbic
+	wwZFsSyaFxUXMuaBCPkVPqg57z5/VtrXrzoXitpKT02Ve87qolbyWL9lQn/7oH0Uzd5aTKmlFn7
+	HlBqdIt98tqbON36TGVoZwl9KxxVKGUGqgbcWpC9m/bQGIZbUpYqtVRr/gvzsYBOY6V0c0YOTKj
+	inzyZLcAi0FA0BVglDBwyl7WpDJYeZdP9AtvPMGlnv4/eBw2EnjjizsO62LVkFjVbPA==;
+Message-Instance: m=1; h=sha256:WvhF/HmXXNs4TmnxgxJ7rR/U8+drmP5wPz4YwoA+
+	Hn4=:k+RvOKheUY0jrztJp/UtGizeslFn+7fP7CFo8K2RDsc=;
+DKIM2-Signature: i=1; m=1; t=1798487367; d=mainlining.org; mf=PHNldG90YXVA bWFpbmxpbmluZy5vcmc+; rt=PGpvcm9AOGJ5dGVzLm9yZz4=,PHJvYmluLm11cnBoeUBhcm0u Y29tPg==,PHdpbGxAa2VybmVsLm9yZz4=,PGxpbnV4LWFybS1rZXJuZWxAbGlzdHMuaW5mcmFk ZWFkLm9yZz4=,PGlvbW11QGxpc3RzLmxpbnV4LmRldj4=,PHNldG90YXVAbWFpbmxpbmluZy5v cmc+,PHJvYmluLmNsYXJrQG9zcy5xdWFsY29tbS5jb20+,PGpyb2VkZWxAc3VzZS5kZT4=,PGxp bnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==; s=v2-ed25519-20261206: ed25519-sha256:hvLGfthbJaG3hGgDqFiymuWPlgVX67zRV0v2hMsHjDM0FEit0q+zMPE96SEL fKuZBptbh5LEMJhtG1hFauW1BA==|v2-mldsa44-20261206:mldsa44:IvmSh3TvhAaxzuup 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|v2-rsa-20261206:rsa-sha256: LKm7zw6qKIw9oVTCxhZa5NA8pOIT14OR3ZL5PB8tIpGiGjYJAnKFqF2AiPXVk7fejeg7lX/W kc/B7oRKdBPYopHfkTqHKAPlK/cPnwxLAscjxgoiybFbQZMD9Kbw4y0i1d1DOPxP/3g8cgRt KyR3L/cqEGGTWuUN1WXrYRZ1lF4IZrEZW5XbNRDmcsxxGuMI8+sUH39MBWZjZtG9Bkcc1Oek
+ /Hj1iR1JI+esoX4EMVcOrFoQG5FBdptVpAm7fx7RIR31dbUrYPY8YAYR6SI1To5AzcL6+jls XbHQFHlD3VwaI3OlrOgQe5ShcUJzC98qvuNLvKbu9zHzjknQU8BQyA==;
+From: Nickolay Goppen <setotau@mainlining.org>
+Date: Mon, 28 Dec 2026 22:49:21 +0300
+Subject: [PATCH v2 1/2] iommu/arm-smmu: do not clobber group with ungrouped
+ SID
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261228-qcom-iommu-dma-for-ipa2-v2-1-863c61cce9a3@mainlining.org>
+References: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
+In-Reply-To: <20261228-qcom-iommu-dma-for-ipa2-v2-0-863c61cce9a3@mainlining.org>
+To: Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+ "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+ Rob Clark <robin.clark@oss.qualcomm.com>, Joerg Roedel <jroedel@suse.de>
+Cc: Nickolay Goppen <setotau@mainlining.org>, 
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798487366; l=2039;
+ i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
+ bh=k+RvOKheUY0jrztJp/UtGizeslFn+7fP7CFo8K2RDsc=;
+ b=NZ7CYrGm1/UxvfbdfcDILrNYYNk9boV9wwpOy/3uUsF2/NexeosyhC9/azHlEBNOchFukkz7x
+ KQAJO53VH8mAYoCULaWkVfJHimDvaizhtoWdQ+jnsHj2U1lU0QbD73q
+X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
+ pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_113759_310136_CF0A7A20 
-X-CRM114-Status: GOOD (  19.75  )
+X-CRM114-CacheID: sfid-20261228_115046_731028_D75A111C 
+X-CRM114-Status: GOOD (  11.08  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -78,53 +83,74 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_2 autolearn=ham autolearn_force=no
-	version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 28 Dec 2026 18:33:55 +0100
-Luka Panio <lukapanio@gmail.com> wrote:
+arm_smmu_device_group() overwrote a found group with NULL from an
+ungrouped stream ID, so a device with one grouped and one ungrouped
+SID got a second group and reprogammed the shared context bank.
 
-> On Wed, 16 Dec 2026 15:32:39 +0100, Andreas Kemnade wrote:
-> > hmm, it is defined in patch 1. I cannot reproduce it. Did something on your
-> > end mess up with the parallel submission of two drivers for the same chip?
-> >
-> > In general before doing anything else, do your review comments indicate that
-> > you are fine with having two separate drivers for AW99703/6? Looking at the
-> > diffstat for adding AW99703 support to the AW99706 deos not look like much
-> > similarity.  
-> 
-> Some context for Lee, since the two series were never linked on this
-> thread: I posted a separate AW99703 driver in October [1], and Daniel
+Only assign group when the stream entry has one.
 
-And you are replying on a separate AW99703 driver, I wrote in parallel.
+Fixes: 588888a7399db352d2b1a41c9d5b3bf0fd482390 ("iommu/arm-smmu: Intelligent SMR allocation")
+Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+---
+ drivers/iommu/arm/arm-smmu/arm-smmu.c | 30 +++++++++++++++++++-----------
+ 1 file changed, 19 insertions(+), 11 deletions(-)
 
-I have put /* backlight aw99703 at 0x36 */
-in the dts hoping that that will help me get notified if someone submits
-a driver. But no tool picks up that.
+diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu.c b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+index d233781dfa22..6c690a0853c8 100644
+--- a/drivers/iommu/arm/arm-smmu/arm-smmu.c
++++ b/drivers/iommu/arm/arm-smmu/arm-smmu.c
+@@ -1544,22 +1544,30 @@ static struct iommu_group *arm_smmu_device_group(struct device *dev)
+ 			return ERR_PTR(-EINVAL);
+ 		}
+ 
+-		group = smmu->s2crs[idx].group;
++		/*
++		 * Do not clobber a found group with NULL from an ungrouped
++		 * stream ID: a device with one grouped and one ungrouped SID
++		 * would otherwise lose its group and get a second one,
++		 * reprogramming the shared context bank.
++		 */
++		if (smmu->s2crs[idx].group)
++			group = smmu->s2crs[idx].group;
+ 	}
+ 
+ 	if (group) {
+-		mutex_unlock(&smmu->stream_map_mutex);
+-		return iommu_group_ref_get(group);
++		group = iommu_group_ref_get(group);
++	} else {
++		if (dev_is_pci(dev))
++			group = pci_device_group(dev);
++		else if (dev_is_fsl_mc(dev))
++			group = fsl_mc_device_group(dev);
++		else
++			group = generic_device_group(dev);
+ 	}
+ 
+-	if (dev_is_pci(dev))
+-		group = pci_device_group(dev);
+-	else if (dev_is_fsl_mc(dev))
+-		group = fsl_mc_device_group(dev);
+-	else
+-		group = generic_device_group(dev);
+-
+-	/* Remember group for faster lookups */
++	/* Remember group for faster lookups, including previously
++	 * ungrouped stream IDs.
++	 */
+ 	if (!IS_ERR(group))
+ 		for_each_cfg_sme(cfg, fwspec, i, idx)
+ 			smmu->s2crs[idx].group = group;
 
-> asked for it to be folded into aw99706 instead [2]. The result is v2 of
-> "backlight: aw99706: Add Awinic AW99703 support" [3], which Andreas
-> tested on the Kobo Clara 2e and gave his Tested-by for. Both series add
-> the same compatible and the same awinic,aw99703.yaml.
-> 
-> Andreas is right that the register maps indeed have little in common, which is
-> why most of the AW99703 part is per-chip data. What the two chips share
-> is the rest: probe, HWEN and supply handling, DT parsing, the brightness
-> write and the enable logic, and the fixes that go with them (the chip ID
-> read before HWEN, the initial state fix Andreas sent).
-> 
-One bit to enable, two brightness registers (with a different bit count on both
-chips), one gpio to enable, probably a lot of chips share that.
+-- 
+2.98.0
 
-> Lee, Daniel: please tell which way  you want it, and Andreas and I will settle on one series.
-> 
-Yes, in the end it is you doing big part of the maintenance work there... 
-
-Regards,
-Andreas
 
