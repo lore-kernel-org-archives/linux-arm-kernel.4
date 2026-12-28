@@ -2,99 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 518A2606A687
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:54:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CD55606A682
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ix/1ZoOA;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=jy/uyK3p
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XgYaOK2G;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=mPLumEC/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=c/+8Ig55H8y5RMbWDRdVbg+7BVHuzn6pJ02NjN0uW0E=; b=ix/1ZoOAv4T5q/
-	u1ybFRjRwH0T61bwl/1Dw4Ug1tzJoScZ01zzwkTGrst7e29W2KIulZzIvCYY/nBfPOQqI+VuzlptP
-	g6dyLT2cT4owQJnUR1uW4zrdaLy41ID5tCpU9/Gp76r2LLUUabKdscRMwEv16zyPWtuGWVGAP2R+V
-	SPghOSNEaSOFfX/HmJLrvJdjEmT+cE1jgU4vFlZoZgpCJpRXtt7cAhwM+yGZrOclVPpzIVdBJxkm3
-	T/q8t5u/9cfUqVHTGBmpTV9xrCK1fS6/i/dry9HuXl9Df3ZZgakhV9PdlwiK7+C6+tIjDmm1xyUBh
-	pMgeCuJr9EIa6p31UjNg==;
+	List-Owner; bh=ZSJ5NIlZnKM0ylDnvAd/QmAm+hOPHg9AO3EH3ULyaKE=; b=XgYaOK2GuEo4Y1
+	vJ+Vg3UxCi5hUhJJSUdU/1p5fqtxgIZQIDj6C8OJOfP1EFJWVuNDrNu5qELm/OmogsJuHxzA8v8mS
+	/p/2fDcGeS2YGpOwxOheV4uZq7Dc0FXS3ComhNbX+qU5SYwMaMfTfwbNqkYhwL6giLVvFm1qEYgl9
+	gVo+NkZK+7She8TtbY06LOw5eSV8jShEAiOQMjfOc2NGnGXeyMpzyFGv4HsdBPQ5Vf4dMEL9N88j9
+	h2QLUQmDs83Ps7rXJGuO7aVsdJ+COQ7n50KnNXdaAfL7p/cgUCz5S1iI+01/mv3sXNHbv1txmGCJA
+	iL0RBF4jIIiOaer15IgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8MX-00000001xXW-1B3K;
-	Mon, 28 Dec 2026 10:53:57 +0000
-Received: from mail-dy1-x1335.google.com ([2607:f8b0:4864:20::1335])
+	id 1xi8dv-000000024UD-2USZ;
+	Mon, 28 Dec 2026 11:11:55 +0000
+Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8MS-00000001xUY-2KeE
+	id 1xi8ds-000000024Qw-0cS4
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 10:53:53 +0000
-Received: by mail-dy1-x1335.google.com with SMTP id 5a478bee46e88-38d387cb0a3so1635908eec.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 02:53:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1798455232; x=1799060032; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c/+8Ig55H8y5RMbWDRdVbg+7BVHuzn6pJ02NjN0uW0E=;
-        b=jy/uyK3pt/fsVoBkb5KBiIySRoPe9AVAQrP4Sjik2yzv33GhoKrC7eQxf2f8vQooRb
-         ulGsX7FufyJvqJcvjvoYSzR84UqUp9u11Km5Kp+gA75SBvturqLZAW3gA2t6VzwpLQMf
-         jqrb/I4h9S6X/1JPZFDSnOMKaPhxq016+tB3c=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798455232; x=1799060032;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c/+8Ig55H8y5RMbWDRdVbg+7BVHuzn6pJ02NjN0uW0E=;
-        b=L5DxhNKe1nBME9RGDbJy55FcAuzzdkRE9GuUFrEG8W1fXuo3pZHCTzno5tck5QnEsN
-         JjY0O21LaJxVXMNwx1HNc2p1TWMxXBKs5pPTC5tLCIPSq5D93Y7kuwkQ9M2Ef2gNJX4q
-         /5Vlc5lvJYCXYvFATunlQw4EC/aiJe1Xd/GHuKfIAAzEdmqz+lnZIse51gZoK8cy3UPq
-         SbjWEUhna+BbgOMXTYeupZg7tndzF7rSYrpCwIgBHz8lESTmwQHAY/9YkbJMRyZw2dDq
-         5C4tAG1274gUGrhk4Em5Hps2wgMTER9cmUxfOiz7OHSu/YdrtH7Y84s4d6QXqY6sfKEn
-         79Xg==
-X-Forwarded-Encrypted: i=1; AL+hErHcH3vS4Pu1tY/fZC2cJQ8rJ5upuIgu7ESDHCq69mv3w5OBKIe518RM+yzM9npM0A1qrf9qMv0Q0spnnf9wVfmu@lists.infradead.org
-X-Gm-Message-State: AB4q+uHv0vRUdmLKidLPffS23js6/BCgcnZq2Amad+cObx3KgZQsRmV7
-	cgSW1UolW2gFOljtZGwcPFi1WbnOGCCDDN8/x/pcRlDBPlr50nbjafHaFxi7OLLqPA==
-X-Gm-Gg: AZFdTZd7z8w7aNXlcyOzPHGG2YV5H+39MFafsC2MqsHCTe9JdnRTVQ1amv72N2IGRSX
-	6qdlTnMNOc96HBud0ilEfYkFH1PKOWdWyh00bB5ATsO3meOnQ3CW5laIw2OUPIqTOxE98aRoA/U
-	Fv1L3nhKB6Yun/ekksxdlw3+F1DszOADcanDpk6Jk/HJKqbDp6B2c74A0mQANQozsMuIdrrqJJY
-	vEjFpC2sHm4sSNMV8bnjS7nRyydBeN0NRj5jQe/Hx955jXWnVvFm9tDaGkIBr+sj5xAA/yCp7uJ
-	hyKFskMNGc+wUCPwrXNKaAugF+pasfdyuI816iuHV0OfVkw2Ypm0ejN3Wqf4wizWqdo9Gi1OiCc
-	cT8iV3y+YxL2R1j810Fl8RnRQvf+woGFnRaA/yir+o3jpeb+dnSZcZ+VNrROHKb+P4nCkAJemFT
-	hOypkE2gAeW8I0X4BRU1jpGQQHSMPFdnIRUmUBKu7VaZgE8+70qfSSKqHtO/v3mojqRusoxFTrk
-	NS9W23+fI70HEqLp1PXDnO3lllu3dWY+FtXo41HAu3VQaZKj6gB+1S60dpyzGUplBwvjnvybYs7
-	5cEIMkBWzdlj1nFyBoEC0G+IwT6783ago9OkVV3gPsRAfvSVGmpZC3asrW7ntnXDMrISRkewLPn
-	kK934IUQS3IGR8Gm/6zW6w7oEDTZyFCyVrukOLOyM
-X-Received: by 2002:a05:693c:8604:b0:38d:289d:b304 with SMTP id 5a478bee46e88-38d289dba0dmr14137506eec.1.1798455231595;
-        Mon, 28 Dec 2026 02:53:51 -0800 (PST)
-Received: from fshao-cloudtop.c.googlers.com (244.140.236.35.bc.googleusercontent.com. [35.236.140.244])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38d3eff0d06sm21674342eec.17.2026.12.28.02.53.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:53:50 -0800 (PST)
-From: Fei Shao <fshao@chromium.org>
-Date: Mon, 28 Dec 2026 18:53:19 +0800
-Subject: [PATCH 2/2] PCI: mediatek-gen3: Allow MSI and INTx IRQs to wake
- system
+	Mon, 28 Dec 2026 11:11:54 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=ZSJ5NIlZnKM0ylDnvAd/QmAm+hOPHg9AO3EH3ULyaKE=; t=1798456312; x=1799665912; 
+	b=mPLumEC/dcTxzUp7m/Ose2RE5XIpgdC5GypxJkaUma9sAVHvsD/r2UGA8Q2XZLccCz1/QN769Xn
+	CdJTXW3obW+8efSccaI1ziBFtv3NC++JPUJhcHG/BosCpbOiXVD/6WfxaM8Hrxi9w+qX8EAtIln+w
+	tYIazkl3UnVfDSu+aBP3rDzZT7RNQI1d8/l/58nuIZcvemAW0xYQEJlXg4COGPzJ58IknEcRLeEs+
+	HUDLsWGycWETs+j8D4UCz2jrTO/3yrfvZPFFzkWPnmebk3iFtODlrkF7BEhAGSimQKKzlxg3TWFpC
+	RZ3skR1GELQV8smD7GioQ3e59WtCJvoWszaQ==;
+From: Andreas Kemnade <andreas@kemnade.info>
+Date: Mon, 28 Dec 2026 12:09:58 +0100
+Subject: [PATCH v2 05/11] drm/bridge: tc358762: add SPI master support to
+ control panels
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-2-d3adc44b5934@chromium.org>
-References: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
-In-Reply-To: <20261228-b4-mtk-pcie-gen3-skip-set-wake-v1-0-d3adc44b5934@chromium.org>
-To: Ryder Lee <ryder.lee@mediatek.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>
-Cc: Jianjun Wang <jianjun.wang@mediatek.com>, linux-pci@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, Fei Shao <fshao@chromium.org>
-X-Mailer: b4 0.16.0
+Message-Id: <20261228-b2-panel-via-bridge-v2-5-d33db8c0c0b5@kemnade.info>
+References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Marek Vasut <marex@denx.de>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ hns@goldelico.com
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Andreas Kemnade <andreas@kemnade.info>
+X-Mailer: b4 0.17-dev-1b309
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4718; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=cXVH+DGex5/JqICFudQnng8lrIu7rWBRHwerU3yBkc4=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOfwPgGu1kyhCjtVVVVr5XdgimdP2ew48L3F
+ HiflE3x4P+JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDnwAKCRCEYUX6QCjc
+ 8XjhD/4wc42F6N2aVlbhIxJnpJdH6QQxB/lT2kyEuaAwyx4q5h14XEnileHNN+OnPSBJC8uk/g5
+ 41DEhECKXNkfLiJ61YZOrjoU0kw0bVW9rGFADATYR6/OXpUtpR7Ei86AsKNhyWRZoNSEapRj9xx
+ cwEtD/wWHeBBfTa2NFraD1vRcDII22rCHNi2Fa1Qxswpud9F2ug3yJLR1Q/oCwumHK5BQ+D7r5c
+ /AliISR1CeQor6/whvvP1DLXNjr6V1CHqRAlfTSC27+VxIeAKde0MAbWEfmWB1sPPMUCIzi/qiy
+ kBA331vmxNWtf33c889VJBX16RYvqp6PcITWqrx+obZpAWJsvVx5eIfI2u2JTW7D+puHYomN6w3
+ 5aaLFuEgSynr2P+jXb9Cpbw8msbNZbG8kMnnj624ndI7l66V2xluAwFui8389vK3BHTO63Gxpnz
+ 4V3cZ1p8yMY0iTDr5arxk2hPqaWzcrlKU1EQVpapuAaNJThcgKCJMDtpbTXtgrfOrh1ELDsTBzo
+ r83kKoQuVV9SLywg/qs8nbXtHKhZtzQ9CJH7xeePnDpyw/jCwHGN+T9LBEsO2zfZT/dc+54ddg+
+ w11l18am8wutPevEHztbrlJIwmr0eQLZjGd2qf1UDiu2Xhm2rtJP4jHzQerq3ztg0LbgkQt8n24
+ Wc3DSi5GXYjkwlg==
+X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
+ fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_025352_612222_4A148795 
-X-CRM114-Status: GOOD (  12.28  )
-X-Spam-Score: -3.4 (---)
+X-CRM114-CacheID: sfid-20261228_031152_214269_EFB16E64 
+X-CRM114-Status: GOOD (  20.47  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,68 +100,173 @@ Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
 	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
-	autolearn=unavailable autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The MediaTek Gen3 PCIe MSI and INTx irqchips lack wakeup support, so
-enable_irq_wake() fails with -ENXIO. As a result, pcie_pme_suspend()
-disables Root Port PME interrupts instead of arming them, breaking PCIe
-wakeup when the controller stays powered during s2idle.
+To allow to use panels with their SPI port connected to the bridge, add
+SPI master support. Due to lack of a complete datasheet, mode and speed
+are not configurable. It is also unclear how CS behaves.
 
-Set IRQCHIP_SKIP_SET_WAKE on both the MSI and INTx irqchips. These
-irqchips have no dedicated wakeup mask registers, and all supported SoCs
-route the chained pcie->irq directly to GICv3, which already sets
-IRQCHIP_SKIP_SET_WAKE.
-
-Signed-off-by: Fei Shao <fshao@chromium.org>
+Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- drivers/pci/controller/pcie-mediatek-gen3.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ drivers/gpu/drm/bridge/tc358762.c | 80 ++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 79 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/pci/controller/pcie-mediatek-gen3.c b/drivers/pci/controller/pcie-mediatek-gen3.c
-index 6c1e124e72a4..4ad4e3b5d5c5 100644
---- a/drivers/pci/controller/pcie-mediatek-gen3.c
-+++ b/drivers/pci/controller/pcie-mediatek-gen3.c
-@@ -613,13 +613,26 @@ static int mtk_pcie_startup_port(struct mtk_gen3_pcie *pcie)
- 				 MSI_FLAG_PCI_MSIX		| \
- 				 MSI_FLAG_MULTI_PCI_MSI)
+diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
+index 58f798b2bc024..c5ddfce549bfb 100644
+--- a/drivers/gpu/drm/bridge/tc358762.c
++++ b/drivers/gpu/drm/bridge/tc358762.c
+@@ -14,8 +14,12 @@
+ #include <linux/delay.h>
+ #include <linux/gpio/consumer.h>
+ #include <linux/module.h>
++#include <linux/mutex.h>
+ #include <linux/of_graph.h>
+ #include <linux/regulator/consumer.h>
++#include <linux/spi/spi.h>
++
++#include <linux/unaligned.h>
  
-+static bool mtk_pcie_init_dev_msi_info(struct device *dev,
-+				       struct irq_domain *domain,
-+				       struct irq_domain *real_parent,
-+				       struct msi_domain_info *info)
+ #include <video/mipi_display.h>
+ #include <video/videomode.h>
+@@ -72,7 +76,11 @@
+ 
+ /* SPI Master Registers */
+ #define SPICMR			0x0450
+-#define SPITCR			0x0454
++#define SPI_SEL_CS0		0x0002
++
++#define SPITCR1			0x0454
++
++#define WCMDQUE			0x0500
+ 
+ /* System Controller Registers */
+ #define SYSCTRL			0x0464
+@@ -98,6 +106,8 @@ struct tc358762 {
+ 	struct regulator *regulator;
+ 	struct drm_bridge *panel_bridge;
+ 	struct gpio_desc *reset_gpio;
++	struct mutex spi_lock; /* serialize SPI writes and pre_enabled */
++	struct spi_controller *spi;
+ 	bool pre_enabled;
+ 	int error;
+ 	u32 lcdctrl;
+@@ -151,6 +161,7 @@ static void tc358762_post_disable(struct drm_bridge *bridge,
+ 	if (!ctx->pre_enabled)
+ 		return;
+ 
++	guard(mutex)(&ctx->spi_lock);
+ 	ctx->pre_enabled = false;
+ 
+ 	/* Turn off the DPI output */
+@@ -253,15 +264,30 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
+ 	if (bridge_state->output_bus_cfg.flags & DRM_BUS_FLAG_DE_LOW)
+ 		ctx->lcdctrl |= LCDCTRL_DE_POL;
+ 
++	/*
++	 * value just copied from vendor driver, no idea which settings
++	 * are configured
++	 */
++	if (ctx->spi)
++		tc358762_write(ctx, SPITCR1, 0x00000122);
++
+ 	tc358762_write(ctx, PPI_STARTPPI, PPI_STARTPPI_STARTPPI);
+ 	tc358762_write(ctx, DSI_STARTDSI, DSI_STARTDSI_STARTDSI);
+ 
+ 	msleep(100);
+ 
++	/*
++	 * no idea when CS is actually asserted, maybe once per handling of
++	 * one packet written to WCMDQUE? Maybe just after setting SPI_SEL_CS0
++	 */
++	if (ctx->spi)
++		tc358762_write(ctx, SPICMR, SPI_SEL_CS0);
++
+ 	ret = tc358762_clear_error(ctx);
+ 	if (ret < 0)
+ 		dev_err(ctx->dev, "error initializing bridge (%d)\n", ret);
+ 
++	guard(mutex)(&ctx->spi_lock);
+ 	ctx->pre_enabled = true;
+ }
+ 
+@@ -317,6 +343,41 @@ static int tc358762_parse_dt(struct tc358762 *ctx)
+ 	return 0;
+ }
+ 
++static int tc358762_spi_transfer_one(struct spi_controller *ctlr,
++				     struct spi_device *spi,
++				     struct spi_transfer *t)
 +{
-+	if (!msi_lib_init_dev_msi_info(dev, domain, real_parent, info))
-+		return false;
++	struct tc358762 *ctx = spi_controller_get_devdata(ctlr);
++	struct mipi_dsi_device *dsi = to_mipi_dsi_device(ctx->dev);
++	/*
++	 * limits to be determined, just define something which is
++	 * enough for current use case.
++	 */
++	u8 data[8];
 +
-+	info->chip->flags |= IRQCHIP_SKIP_SET_WAKE;
++	guard(mutex)(&ctx->spi_lock);
++	if (!ctx->pre_enabled)
++		return -ENODEV;
 +
-+	return true;
++	if (t->len > sizeof(data) - 2)
++		return -EOVERFLOW;
++
++	/*
++	 * Half duplex is supported by the bridge, but due to lack of testing
++	 * possibilities, support only simplex write.
++	 */
++	if (t->rx_buf)
++		return -EINVAL;
++
++	if (!t->tx_buf)
++		return -EINVAL;
++
++	put_unaligned_le16(WCMDQUE, data);
++	memcpy(data + 2, t->tx_buf, t->len);
++
++	return mipi_dsi_generic_write(dsi, data, t->len + 2);
 +}
 +
- static const struct msi_parent_ops mtk_msi_parent_ops = {
- 	.required_flags		= MTK_MSI_FLAGS_REQUIRED,
- 	.supported_flags	= MTK_MSI_FLAGS_SUPPORTED,
- 	.bus_select_token	= DOMAIN_BUS_PCI_MSI,
- 	.chip_flags		= MSI_CHIP_FLAG_SET_ACK,
- 	.prefix			= "MTK3-",
--	.init_dev_msi_info	= msi_lib_init_dev_msi_info,
-+	.init_dev_msi_info	= mtk_pcie_init_dev_msi_info,
- };
+ static int tc358762_configure_regulators(struct tc358762 *ctx)
+ {
+ 	ctx->regulator = devm_regulator_get(ctx->dev, "vddc");
+@@ -330,6 +391,7 @@ static int tc358762_probe(struct mipi_dsi_device *dsi)
+ {
+ 	struct device *dev = &dsi->dev;
+ 	struct tc358762 *ctx;
++	struct device_node *spi_node;
+ 	int ret;
  
- static void mtk_compose_msi_msg(struct irq_data *data, struct msi_msg *msg)
-@@ -785,6 +798,7 @@ static struct irq_chip mtk_intx_irq_chip = {
- 	.irq_unmask		= mtk_intx_unmask,
- 	.irq_eoi		= mtk_intx_eoi,
- 	.name			= "INTx",
-+	.flags			= IRQCHIP_SKIP_SET_WAKE,
- };
+ 	ctx = devm_drm_bridge_alloc(dev, struct tc358762, bridge,
+@@ -341,6 +403,22 @@ static int tc358762_probe(struct mipi_dsi_device *dsi)
  
- static int mtk_pcie_intx_map(struct irq_domain *domain, unsigned int irq,
+ 	ctx->dev = dev;
+ 	ctx->pre_enabled = false;
++	mutex_init(&ctx->spi_lock);
++
++	if (IS_ENABLED(CONFIG_SPI)) {
++		spi_node = of_get_child_by_name(dev->of_node, "spi");
++		if (spi_node) {
++			ctx->spi = devm_spi_alloc_host(dev, 0);
++			spi_controller_set_devdata(ctx->spi, ctx);
++			ctx->spi->transfer_one = tc358762_spi_transfer_one;
++			ctx->spi->dev.of_node = spi_node;
++			ret = devm_spi_register_controller(dev, ctx->spi);
++			if (ret < 0) {
++				of_node_put(spi_node);
++				return dev_err_probe(dev, ret, "register spi controller  failed\n");
++			}
++		}
++	}
+ 
+ 	/* Always use VTG */
+ 	ctx->use_vtg = true;
 
 -- 
-2.98.0.rc2.307.g244b56dba8-goog
+2.47.3
 
 
