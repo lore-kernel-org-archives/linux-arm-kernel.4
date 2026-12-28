@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47DCA606A684
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 04:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11611606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 04:39:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lyDQVGN4;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OFAg32lD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u1U7i4B9;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CVqyjQS3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Reply-To:List-Subscribe:
 	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
@@ -14,92 +14,85 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Content-Type:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HkZ1b9LmHZVROtb1evEHsjUrVaB87MrEht5Q80yvCGg=; b=lyDQVGN4u78pmzETvrRdw/6Zg7
-	zy+JEU86sTKqjGbbDUcZt6o0iw0Hnczmop8wJDhdLXoJGbWD0+kKt05PVkVUFkyVlK7bireh2LmOO
-	lJUW+3OfhBSsU+eFZaMTJ7al2BZc84YMAYUDm8B5uwTKTr8hxYMFbY4UQeF1rcWwptp8ttrxkvmgA
-	EzpuuU8ctsclYaA38iRUcR+TysT+H022sBrRlAPta/y6qF5A5y1Vv/qnCxMLbr3FxUUgykDLkSnKu
-	RNgC8wHu4RxCp/iqGv8ltrB1eo6ZlRwGTYETkGuTSJ0XDEsyJ0RfT4ON+bgtTfVDB7u45BZPiawnP
-	J8AFUnmQ==;
+	bh=262kZXuDdvlecuvrnvsbQKpmJ7reRz4cI8yyRR1LIKw=; b=u1U7i4B9ltLPEDJrpsG2zIpCpB
+	Fr+8coagKMpBFPDYXOIzys7L4Ub67gtW/OjomHAhdJoKxdOsiqCeYRyyjcH23g8z0aU/smZYin3+4
+	iMZIUPkaO8n9V6GSikg150eHwg5z6D2Cf0jRzujGssYxOHgyctH24xTxXksjJKk+o9PfiVjeU2BVI
+	i26KByBV29PlKh1o9Y5lirCqKfW6pmzteczuhoBGgJwV8QKgACQZ+DDXFrSC+VTZ3RsAOC7hY4HBx
+	p1yhXGoewHNBaBZGq5/L0H7nXjoyysvvY47pzJxLMIOPxRKMlGhefIL2nK2NrAGhTMr0Ae7JNQMy8
+	lopuJXag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi2Ve-00000001ZRs-0fpl;
+	id 1xi2Ve-00000001ZS8-17dE;
 	Mon, 28 Dec 2026 04:38:58 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi2VP-00000001ZNL-1HUx
+	id 1xi2VZ-00000001ZPC-07Nl
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 04:38:43 +0000
+	Mon, 28 Dec 2026 04:38:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 69BBC605C6;
-	Mon, 28 Dec 2026 04:38:41 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id C87E944208;
+	Mon, 28 Dec 2026 04:38:52 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798432721;
-	b=HE7IlJinvgRz7JRPq9HQgLugilGVQfpBo9rm49ocUllcqKDM7mxPJtP+K8GkJ8rc2iOa
-	 A+dhx5Rxuk4oYdaO2XOPvuEG0m/CxbxC8gvsN3fjTJf6zdSVdZIQ+C2FlD8cvcFIc3R4w
-	 9E5FrjkEiSEC6o1fQLz9MRZfieQvQNia+EZisUoKG3O37ZdyoYFVEqMfBTyetpu601ZOD
-	 YOsDsTVlPWHW3tCdWaZjTgBiF7S33y8ska/yfPgl+caAYC09srzlGcqx6c/Mc5xLHtfOh
-	 9W6VkzVebG+AqIuEWOByg6zE+o7noGlXoA/Y/Eq7qfo+yLUz6/8Sfl+i2VfC8a3NDyQ==
+	t=1798432732;
+	b=N4+7RGlfIIzcUePG6H6mt0vRvNkkTWOPjv4qE4wm2x2wlyGP/QuaTHE12cKdJ1KtXBR9
+	 czI688xU1L+Dpxg3ka6sHkz9AIANSr90nEw4SvZxTbdWNGLFbjte7H+3LmpcPREn2byRv
+	 CzfUXUOcyueDwnC1ssgV2Os2Z1F2tk52UfCc4RdjtjrMySThhNB5FjFqSiLAdO7/RZ81S
+	 E3kxHkyGZfs5qiAt3cRL77RYuJj87saJ2ft7xdFk/pnlEYuBrXJ7fC8IPcbrNrCq1q/2l
+	 Cn6rbNFxlSimt53iXOS8tQCOnx4eIPeekdi9ek6BhJMqdheKfZoK6gkviLB+Tv47Omg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798432721;
+	c=relaxed/relaxed; t=1798432732;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=HkZ1b9LmHZVROtb1evEHsjUrVaB87MrEht5Q80yvCGg=;
-	b=Z91iGjHEBSrZomiimyTfg4AthR1ygh0vgMFdqSIcJXWNICc0JXRrdjx2GZgut3RZsdtn
-	 WxlC3Hv7PWfeWkT3NmTyTr+g3kD03sZOwRWlotZPWjrxYx/1FW0oaVnSfKDBDhChiWmZg
-	 NKi4AIBQdp5qG9J72NZnIYXiZUORUORStDb5L2Ya888/FKJZZGQ0zLvI5/etvL+2zLwn3
-	 zhI3rNrloSa3utH3iYXFQBRUWjk7TXqiA6+wnos7zvWmVWyDdatq2QLFT0SKv/4i6eedu
-	 h+gA9JrV3LjV+sapxeZFonioRJNzgVTma/XI9MF0iB5GXSCuNZMCuVbcSoOE2Clv1sw==
+	bh=262kZXuDdvlecuvrnvsbQKpmJ7reRz4cI8yyRR1LIKw=;
+	b=qZrnyjA6HckVQxzlDxFhrpXXD3+0MdN26bRxcq0QvOm/m9bNZ8fuA2iIji/5cwtiy2fs
+	 GcRQcsbtkwys8mjyWgWUq9oNqFIwRKOWfDrNV2rT0JXm/epEhfpcFebMrXhLVt3y9ZPRq
+	 nlnTIIaeaolC/tQvDeM4DFgV3LADJQkmcqz5evsQfb6ZfMqrgqywVyuQh3t+8FH6wdLYR
+	 unKQoRu7wBvJdrPhXhxGU3e2cZU4ykXq9JsKWuDxH/b7RV07QOl+EjL5/3/2QS+we742v
+	 wq9zGrmcO+35rz2AZtcvftaNVoFSkxSg5dAhaYLzY7UErjOSGF8+xWlTS+g2IcQZMkg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5A3041F000DC;
-	Mon, 28 Dec 2026 04:38:40 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 02B741F000DB;
+	Mon, 28 Dec 2026 04:38:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798432721;
-	bh=HkZ1b9LmHZVROtb1evEHsjUrVaB87MrEht5Q80yvCGg=;
+	s=k20260515; t=1798432732;
+	bh=262kZXuDdvlecuvrnvsbQKpmJ7reRz4cI8yyRR1LIKw=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=OFAg32lDdGKqURza+iR2zLBBfWMuS2s7kpGna96OwgAt0b58suVEWi7UhcP8gz1dB
-	 Xg9k05AYpezC4vfesZZP/4UPH+uuUP1P9m3rdDPnEXfJrEgYlkApZQspo8l/RNRSrI
-	 WKymAcV3Tam6HEcwVd5rOiB8ZlFuru0dZD9RoT2o7ja4jbRMe54x7lkhLnK0ruMr9m
-	 2i6ppqXSmQvzM5ypZ2qfvHxhK9shM+CcePLNcQ9ztSH1pCs74RSj01H7RBjehJnpNF
-	 JRpbbn5z5Z7G2ImjETjTRRk2fZdrA95NFzdmwivbcFcFk3nxTMyiydjFiKVEIEKJCk
-	 Yx/DhHbUsMEgg==
+	b=CVqyjQS3z2ievPfA/EPxaFnJiNs+ZBDlJglB2z83NIEx2iERSxEjR+0r06lIBqh/7
+	 BjwMgKrXqHCCsihDKBdKJIyWua6r1Mj1yL6eTXiSmyOCCjLIH1DnfPoDsiD0B9yoBi
+	 NKAjkl3yDlb3oxNIOHQPK53kaXDm2m/KuL7zHW5oWsoIOYkm5gtvimo1DWMRwmtdmF
+	 5jFQEy7QBa/eejXvlEe3+NPCUzWIKkkk2exHDdFpzebVUJfgxh31Z7N6TiTYoNPWBc
+	 9sQhR6fbGjORO5oR5eMM/4d60At5G0oeXfluhJ4QlPCrwtsKC5+CAUVzlQ6c8B08Vb
+	 7X0Tph327G3dg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id DAA0058291;
-	Mon, 28 Dec 2026 04:38:39 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 88045582A4;
+	Mon, 28 Dec 2026 04:38:51 +0000 (UTC)
 From: Xingjian Du via B4 Relay <devnull+xingjian.du97.gmail.com@kernel.org>
-Date: Sun, 27 Dec 2026 23:38:40 -0500
-Subject: [PATCH 2/6] clk: pxa27x: use the memory clock for the card timing
+Date: Sun, 27 Dec 2026 23:38:52 -0500
+Subject: [PATCH 1/2] dt-bindings: regulator: add Intersil ISL6271A
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261227-b4-series-1-pxa27x-fixes-v1-2-a63c1416be8d@gmail.com>
-References: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
-In-Reply-To: <20261227-b4-series-1-pxa27x-fixes-v1-0-a63c1416be8d@gmail.com>
-To: Daniel Mack <daniel@zonque.org>, 
- Haojian Zhuang <haojian.zhuang@gmail.com>, 
- Robert Jarzmik <robert.jarzmik@free.fr>, 
- Russell King <linux@armlinux.org.uk>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>, 
- Bartosz Golaszewski <brgl@kernel.org>, 
- Dominik Brodowski <linux@dominikbrodowski.net>
-Cc: Arnd Bergmann <arnd@kernel.org>, soc@kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org, 
- linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xingjian Du <xingjian.du97@gmail.com>
+Message-Id: <20261227-b4-series-2-isl6271a-v1-1-5854436b4ab5@gmail.com>
+References: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+In-Reply-To: <20261227-b4-series-2-isl6271a-v1-0-5854436b4ab5@gmail.com>
+To: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Xingjian Du <xingjian.du97@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432719; l=1661;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798432731; l=3406;
  i=xingjian.du97@gmail.com; s=20261228; h=from:subject:message-id;
- bh=sL6pKtPxuJl7nNy0dUKNH3koEIQd5uErj6Qq/LUok1g=;
- b=J56ekRwQruuzJy5JnlKlvnGXbHDy9R7jsHSByx2gS4QCfyVs88JRvq7uljIfqxd+lscAoxbo4
- C1tX3L23QQtBCRYNy2qtCYUq0/HEdkYbNwbshjoRi6zTihR1rjjDmIr
+ bh=gdExLozMannVy4711gA5x4LfXTCa4M2iexlAXTNrk48=;
+ b=933OoXVj7OpyFb9zHV8PwV8Qw7zwrgPqGKxMMt0Uzz5ClK2TRxUi6KiO7eECuTg22iGoohR1l
+ q8czW6vxwGBCQ7wa515gZlc3CPMPhYsqMx05oEkgdsNyDjsLbSKBCVT
 X-Developer-Key: i=xingjian.du97@gmail.com; a=ed25519;
  pk=GpFy4vAWEcPF9KpjB4bG0NmCI97UaWCgbQow8i5E0gc=
 X-Endpoint-Received: by B4 Relay for xingjian.du97@gmail.com/20261228 with
@@ -127,40 +120,118 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Xingjian Du <xingjian.du97@gmail.com>
 
-On PXA27x, PCMCIA and CompactFlash wait states are timed in memory clock
-cycles, so the PCMCIA driver queries CLK_MEMC (pxa27x_membus) to
-calculate its strobe durations.
+Add a YAML Device Tree binding schema for the Intersil ISL6271A I2C
+voltage regulator used with Intel/Marvell PXA27x SoCs.
 
-Currently pxa27x_membus is parented to lcd_base instead of memory. Those
-two clocks only run at the same rate while CCCR[A] is clear. When
-CCCR[A] is set (the normal configuration on PXA270 systems such as the
-Sharp Zaurus SL-C3200), the memory clock runs at the system bus rate (up
-to twice as fast as lcd_base), so the PCMCIA driver underestimates
-the clock and programs wait states that are up to half as long as the
-card requires.
-
-Reparent pxa27x_membus to memory. Observed in QEMU's terrier machine:
-with CCCR = 0x02000210 (CCCR[A] = 1), MCMEM0 changes from 0x0002861f to
-0x00050b3e, while timings remain unchanged when CCCR[A] is clear.
+The chip provides one programmable core buck converter (core-buck,
+0.85 V to 1.60 V in 50 mV steps) and two fixed LDO outputs (ldo1 at
+1.1 V and ldo2 at 1.3 V). Also add a MAINTAINERS entry covering the
+binding and driver.
 
 Signed-off-by: Xingjian Du <xingjian.du97@gmail.com>
 ---
- drivers/clk/pxa/clk-pxa27x.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../bindings/regulator/isil,isl6271a.yaml          | 74 ++++++++++++++++++++++
+ MAINTAINERS                                        |  7 ++
+ 2 files changed, 81 insertions(+)
 
-diff --git a/drivers/clk/pxa/clk-pxa27x.c b/drivers/clk/pxa/clk-pxa27x.c
-index 2bea89874..63644cd21 100644
---- a/drivers/clk/pxa/clk-pxa27x.c
-+++ b/drivers/clk/pxa/clk-pxa27x.c
-@@ -119,7 +119,7 @@ PARENTS(pxa27x_pbus) = { "osc_13mhz", "ppll_312mhz" };
- PARENTS(pxa27x_sbus) = { "system_bus", "system_bus" };
- PARENTS(pxa27x_32Mhz_bus) = { "osc_32_768khz", "osc_32_768khz" };
- PARENTS(pxa27x_lcd_bus) = { "lcd_base", "lcd_base" };
--PARENTS(pxa27x_membus) = { "lcd_base", "lcd_base" };
-+PARENTS(pxa27x_membus) = { "memory", "memory" };
+diff --git a/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml b/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+new file mode 100644
+index 000000000..9f344a7f1
+--- /dev/null
++++ b/Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
+@@ -0,0 +1,74 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/regulator/isil,isl6271a.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Intersil ISL6271A Voltage Regulator
++
++maintainers:
++  - Xingjian Du <xingjian.du97@gmail.com>
++
++description: |
++  The Intersil ISL6271A is a single-phase buck regulator with two fixed LDOs
++  intended for Intel XScale PXA27x core voltage scaling over I2C.
++
++properties:
++  compatible:
++    const: isil,isl6271a
++
++  reg:
++    maxItems: 1
++
++  regulators:
++    type: object
++    additionalProperties: false
++
++    properties:
++      core-buck:
++        type: object
++        $ref: regulator.yaml#
++        unevaluatedProperties: false
++        description: Core buck converter (0.85 V to 1.60 V in 50 mV steps).
++
++      ldo1:
++        type: object
++        $ref: regulator.yaml#
++        unevaluatedProperties: false
++        description: Fixed 1.1 V LDO regulator.
++
++      ldo2:
++        type: object
++        $ref: regulator.yaml#
++        unevaluatedProperties: false
++        description: Fixed 1.3 V LDO regulator.
++
++required:
++  - compatible
++  - reg
++  - regulators
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        pmic@c {
++            compatible = "isil,isl6271a";
++            reg = <0x0c>;
++
++            regulators {
++                core-buck {
++                    regulator-name = "vcc_core";
++                    regulator-min-microvolt = <850000>;
++                    regulator-max-microvolt = <1600000>;
++                    regulator-always-on;
++                    regulator-boot-on;
++                };
++            };
++        };
++    };
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f5e41ccac..5c80195c8 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -14101,6 +14101,13 @@ L:	linux-iio@vger.kernel.org
+ F:	Documentation/devicetree/bindings/counter/interrupt-counter.yaml
+ F:	drivers/counter/interrupt-cnt.c
  
- #define PXA27X_CKEN_1RATE(dev_id, con_id, bit, parents, delay)		\
- 	PXA_CKEN_1RATE(dev_id, con_id, bit, parents,			\
++INTERSIL ISL6271A VOLTAGE REGULATOR
++M:	Xingjian Du <xingjian.du97@gmail.com>
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/regulator/isil,isl6271a.yaml
++F:	drivers/regulator/isl6271a-regulator.c
++
+ INTERSIL ISL7998X VIDEO DECODER DRIVER
+ M:	Michael Tretter <m.tretter@pengutronix.de>
+ R:	Pengutronix Kernel Team <kernel@pengutronix.de>
 
 -- 
 2.98.0
