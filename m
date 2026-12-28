@@ -2,103 +2,64 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94404606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC99606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:37:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sHY7rBFR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sRdbRddc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mAJogdgG;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TINjReWW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=; b=sHY7rBFR6adJoW
-	CcWhbuEVGeR5FqenZio9nzEKigrAFxTaJBtYKxvUAYAFx9QhWLlBgoxVamBDNaZcC4OLR9go1n6EL
-	QjXL3T2kdvMbGZp67ctxVvGMYywdD6FE2EaG1TbL64ZGnh4aoGu9zLQp3aZJobzi0cSg/jY/bX3Az
-	TttlwICsIy5mS9s6oPG8a3dHrQElm38GbqRJf5ByHidN2fz62bqN0Qgj2MrTuq1qchp3Jcn4ReGSw
-	6Xm4wpft5I7Rx+cMkkAlSWnxafjH1HThpXS4FwFUpA82uLgjfyUQXrocODKGVOEDHJtpLidwzfd8X
-	9UdRtCkYvEeyQtZ1aP6w==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:MIME-Version:
+	Content-Transfer-Encoding:Content-Type:References:In-Reply-To:Message-ID:Date
+	:Cc:To:From:Subject:Reply-To:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=; b=mAJogdgG2a0AK+VzhpJmXO9gys
+	xPDqmiwnCbKc6/dqlj0kNbnh6U8qTr/yJFENCbuAK6xXasxzLYGjlR0IA/uSzPiNFZ8i+Ox9VeR2l
+	CAiIYsfj5M00zZ7kbU+sYMo6qBOWwjeRpNd9zuXhmPkswOhbZU0wm8FcOGUEYu5nmSel5Z6uAsyrM
+	JzTGSYtNm7CrLYRzFhs6T7XOkh4df++RjaSPVoDBpKWaEGPIOc4E39ihCmG1oGj7B+gSqgbfCKs/s
+	eQWA/fK4YCzAh9uLroolUHWz9nkdsMVTk3Ofl1moCn+8ef9WLZGeVxrfMbDY/hop5CfblsDHhNr7B
+	XBVkyzJA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8uC-000000027Z4-2AgC;
-	Mon, 28 Dec 2026 11:28:44 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xi92p-000000028Fg-1iOy;
+	Mon, 28 Dec 2026 11:37:39 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8u9-000000027Yd-1BFn
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 11:28:42 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4f16c8604f0so328460f8f.2
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 03:28:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798457319; x=1799062119; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-        b=sRdbRddctebNKtAF+4aWPtl2wFtk8BmXWG9pFnGCF3lPjIrJv+2/uC7317s49MVnub
-         xUUR1jZposrWZv2QZjqgTVqhfetudwGf9t6d7Wt+B3GM3JWuc1/nvVQaasN3/EDIbZ0r
-         pS7HdAd0IhlqfW4zNK169WaXy33AhiJsM41jU55h355QjQjKBxVKghTmAp3+NeShdhXE
-         ICZY+KCxi1rq2QxJmuHu+dQWBjlBXGJZRT7pAZFvyGnol6bUbmeRzgzJKUUtzohUy87A
-         E/kFWAC/q5asWfFLrL/pVYdcNfywHHO0xVRl2hHjnvnIV2mkSl/AurJdFDqi5mAe3Sto
-         6SMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798457319; x=1799062119;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=NHJdWR3og8FOHF5bxVCC8lgt9MsdDbAyEVCP/Nincq8=;
-        b=bYPAUVVSua37QYQptyM+W63vJsLDwXXbjvMu1S5Uy8fbpEKilVKmr/Nm/bawoeLG1e
-         tj65Ar99ErjYxvkrPNrx/FOYcPCSV857fDkfuhLnd54ec0MmYiWZQ366ERJROWMuWhY8
-         q8Fz1gnS+uKNvoebp6+aD9A8rC8ZwMBzrXLGUz0zph2GavX8eW3jjcrVVBZY/uo2kODX
-         5iKswp4oYTPhoD1tncxYHZTqKRogExFH8/mNMbyGh/MF1kDGou1bFmZpRQz1QjpBDryq
-         2NNBOSTGqSBXTtEPvoXtCoJMOxOVxa0UjKL7pMPZKD0BAGVNfO2ET1lTe7v5jB4Sg3WU
-         lFkw==
-X-Gm-Message-State: AB4q+uGXX6VU7fY6cfaM0wC5t2ht9S/ATOYeH666Z8Tw93OD4zVgrWtD
-	I6ml6JleUK5I2KgV0egXScBTF9AEr+o+yEuEQyEFknX0XFTxe2qCJn/2
-X-Gm-Gg: AZFdTZfcgmARJ6/9OsCWApo/XNItxX1RiI9VvYdojfEyufneXbGru1mKilsV0bRMBov
-	JkHWFtk8ATrYOp57T6J3DbGcR3VK4dm8L6MBUVlkrbQ9qRFthW9vWXu0tFTJEhgaVhNELpDSWYI
-	puR2okz7bg8r3VShotu3i0u3PCUTDkc09DvJZ+A7BPfi9e1+/5C7SMTF1aUmL4YTsO7+42AGIpR
-	QC6aB+oPk9bayfnOYT8oo4OdWFLGuY2cyPyqoTNRz1pJ9+s7XZPRkDeTNEWbt38YzWOJ9eFwQMs
-	QpiQ0X94uHO3EGEnTULDe5/l5tbXxr2yo83utlQd/UN2kwbtpSgMIDtNl4h0M9kx8HFDEqoLSL1
-	bKSB4GYve0ID4fY7P2AK+xkgv98oRhfsWP9S+QnrUYTWKst+LCIW5oxXygP67Jc4EjeSfq/1EhV
-	kkw6Mg4DDDiffRfDuuw+aX2weAsbhVhvefkT7UbgDNm/bdDf8Yksh4JsBQdTijUo5XBtaPHP7/8
-	0Z7f2BmzKOsa46YCLG16ZLqCkPKLIdFXxz6rDrk8vLT2oX42ruzSkpRAbW2v4fouBC+e4WVLeKa
-	XiA3RY76Jad+abNR5dFdDXKSO/g04BvjCrgHbMHXwos7koW3s0vtgynO9HrNwgFS1c1Ef+aURV7
-	HAvZXoBlJT/YapGEUD2j2TA39IDDt9l3sXutMIGZxZD1Qxe/32e6M/CiC+VZEzbtb6bsa/UFIpS
-	0=
-X-Received: by 2002:a05:6000:41de:b0:48e:66d0:664c with SMTP id ffacd0b85a97d-4effbcc015cmr34157002f8f.15.1798457319364;
-        Mon, 28 Dec 2026 03:28:39 -0800 (PST)
-Received: from DESKTOP-C7CH80I.localdomain ([154.121.26.239])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f135d086desm37685333f8f.32.2026.12.28.03.28.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 03:28:39 -0800 (PST)
-From: Mohammed Benachir <hacenbm144@gmail.com>
-To: youngmin.nam@samsung.com,
-	krzk@kernel.org,
-	s.nawrocki@samsung.com,
-	alim.akhtar@samsung.com,
-	linus.walleij@linaro.org,
-	peter.griffin@linaro.org,
-	semen.protsenko@linaro.org,
-	ivo.ivanov.ivanov1@gmail.com
-Cc: linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/5] pinctrl: samsung: fix incorrect pin-bank entries on Exynos2200/7885/8890/8895
-Date: Mon, 28 Dec 2026 11:24:58 +0000
-Message-ID: <20261228112458.589-1-hacenbm144@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20251202093613.852109-3-youngmin.nam@samsung.com>
-References: <20251202093613.852109-3-youngmin.nam@samsung.com>
+	id 1xi92o-000000028FQ-2iz0;
+	Mon, 28 Dec 2026 11:37:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id C26C36120D;
+	Mon, 28 Dec 2026 11:37:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 031671F000DA;
+	Mon, 28 Dec 2026 11:37:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798457857;
+	bh=xRYOC6XbibFmt5mh8+lZGL2Ju/ZHzGFsTzUv36yBdXM=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TINjReWW3jBLbLsXeOOi31+H6a5IyQP1CoE1vhVjEgb5hulIb3lx0JhMxCUEhhliU
+	 Cs6es6/uGIK81dlWzT85mVsFoxqoDWtq7ATFMM3EDoEq6t+b9HHGXPMq/REEkpNgVd
+	 POsLWZcCoS+XFRUigVJuT+1s/aJE4uT2JsRL9VlF3nCb7DrSYe5vVleAUkXKMeCACQ
+	 WaTCs0NYxPP/V6KjodkR4MJzf9FV5qF7SyhjOm/Jdr4jy5VWYO3KniV3LLnZ8dTc4+
+	 IKaBMSS1OYuC/vsX3wJQUgBP539vGEVQEtsYL4ugp1LKwYeKK4WqkGm561EuWd8798
+	 AWrG+BgYzoxxw==
+Subject: Re: [PATCH v2] net: pcs: xpcs: rockchip: fix RK3288 regression from
+ PM_GENERIC_DOMAINS
+From: netdev-bot+sashiko@kernel.org
+To: shawn.lin@rock-chips.com
+Cc: andrew+netdev@lunn.ch, kuba@kernel.org, linux-rockchip@lists.infradead.org,
+ netdev@vger.kernel.org, marius@psihoexpert.ro, heiko@sntech.de,
+ coiaprant@gmail.com, edumazet@kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Date: Mon, 28 Dec 2026 11:37:36 +0000
+Message-ID: <179845785655.179043.7516493717642353617@kernel.org>
+In-Reply-To: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+References: <20261224112737.1381154-1-shawn.lin@rock-chips.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_032841_334501_1CE8AEFB 
-X-CRM114-Status: GOOD (  13.26  )
-X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,65 +70,157 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Youngmin,
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On Tue, 2 Dec 2025 at 18:36, Youngmin Nam wrote:
-> Exynos2200
-> - gpq0/1/2 were using EXYNOS_PIN_BANK_EINTN(), which implies a
->   'bank_type_off' layout (.fld_width = {4,1,2,2,2,2}).
-> - Per the SoC TRM these banks must use the 'alive' layout
->   (.fld_width = {4,1,4,4}).
+Critical: 0 · High: 1 · Medium: 0 · Low: 2
 
-I tested the Exynos2200 part of this patch on a Galaxy S22 Ultra
-(SM-S908B, b0s): patches 1/5 and 2/5 on a 6.17 kernel with my
-own drivers and two SELinux fixes. The Exynos8890 hunks do not apply there
-because 6.17 does not have that SoC, I left them out.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-The patch is right, gpq0/1/2 have 4-bit pull and drive fields. Registers
-of the alive controller (0x15850000):
+- [High] The patch removes one trigger of the RK3288 breakage and leaves
+  the cause in place.
+- [Low] The commit message says the affected devices 'fail probe when
+  CONFIG_MODULES=n', which suggests that modular kernels are unaffected.
+- [Low] After this patch, nothing in the PCS_XPCS_ROCKCHIP Kconfig entry
+  says that the XPCS needs a power-domain provider.
 
-         PUD      DRV
-  gpq0   0x3330   0x00
-  gpq1   0x0011   0x44
-  gpq2   0x0011   0x00
+--
 
-gpq0 was set by my Bluetooth driver (pull-up on pins 1 to 3). gpq1 and
-gpq2 have two pins each and I know of nothing in my kernel that sets them,
-so these should be the values left by the bootloader.
+net: pcs: xpcs: rockchip: fix RK3288 regression from PM_GENERIC_DOMAINS
 
-"pins" in debugfs, the lines that differ:
+This commit drops the PM_GENERIC_DOMAINS select from PCS_XPCS_ROCKCHIP, so
+that enabling DWMAC_ROCKCHIP on 32-bit RK3288 no longer turns on genpd when
+no power-domain provider is built. RK356x continues to get PM_GENERIC_DOMAINS
+through ROCKCHIP_PM_DOMAINS.
 
-            before            after
-  gpq0-1    PUD 0  DRV 0      PUD 3  DRV 0
-  gpq0-3    PUD 0  DRV 0      PUD 3  DRV 0
-  gpq1-0    PUD 1  DRV 0      PUD 1  DRV 4
-  gpq1-1    PUD 0  DRV 1      PUD 1  DRV 4
-  gpq2-1    PUD 0  DRV 0      PUD 1  DRV 0
+Closes: https://lore.kernel.org/linux-rockchip/ayqmOrAOREbtzgdZ@GRAPHRT/
 
-With the patch I also let the driver write the same pull values again
-through pin_config_set() for all 8 pins, and the registers did not change.
-gpq0 is the UART of the Bluetooth chip (uart1_bus in
-exynos2200-pinctrl.dtsi, all four pins with pull-up). From the code, the
-old table would write 0xff there instead of 0x3333.
+> PSCI. All devices with power-domains then fail to attach to a domain and
+> fail probe when CONFIG_MODULES=n:
 
-The phone boots Android with this kernel. Music and a phone call over
-Bluetooth work. They also worked before, because my Bluetooth driver sets
-these pins itself.
+[Severity: Low]
+This isn't a problem with the code change, but is the failure really limited
+to CONFIG_MODULES=n?
 
-Not tested: patch 3/5 (FLTCON) and system suspend.
+With PM_GENERIC_DOMAINS=y and no provider, __genpd_dev_pm_attach() returns
+driver_deferred_probe_check_state(), which never returns 0:
 
-Tested-by: Mohammed Benachir <hacenbm144@gmail.com> # Exynos2200
+drivers/base/dd.c:driver_deferred_probe_check_state() {
+	...
+	if (!driver_deferred_probe_timeout && initcalls_done) {
+		dev_warn(dev, "deferred probe timeout, ignoring dependency\n");
+		return -ETIMEDOUT;
+	}
 
-I used an AI assistant (Claude) for the test modules and this mail.
+	return -EPROBE_DEFER;
+}
 
-Regards,
-Mohammed
+With CONFIG_MODULES=y the devices first get -EPROBE_DEFER, then -ETIMEDOUT
+once the deferred probe timeout (10 seconds by default) expires. In both
+cases platform_probe() returns before calling the driver's own probe.
+
+Could the changelog describe CONFIG_MODULES=n as the reported configuration
+rather than as a condition for the failure?
+
+> diff --git a/drivers/net/pcs/Kconfig b/drivers/net/pcs/Kconfig
+> index 108d47257bee2..19ae5af2335a9 100644
+> --- a/drivers/net/pcs/Kconfig
+> +++ b/drivers/net/pcs/Kconfig
+> @@ -27,7 +27,6 @@ config PCS_XPCS_ROCKCHIP
+>  	tristate "Rockchip XPCS controller support"
+>  	depends on OF && (ARCH_ROCKCHIP || COMPILE_TEST)
+>  	select GENERIC_PHY
+> -	select PM_GENERIC_DOMAINS if PM
+
+[Severity: High]
+Does removing this select fix the cause of the RK3288 probe failures, or only
+one way of reaching them?
+
+The commit message says "RK3288 has no usable genpd provider because
+ROCKCHIP_PM_DOMAINS depends on HAVE_ARM_SMCCC_DISCOVERY, while RK3288 uses
+rockchip,rk3066-smp instead of PSCI."
+
+The tree does have an RK3288 provider. rockchip_pm_domain_dt_match[] in
+drivers/pmdomain/rockchip/pm-domains.c contains
+"rockchip,rk3288-power-controller", and rk3288.dtsi instantiates that node.
+
+The driver doesn't appear to need PSCI firmware either, since
+rockchip_do_pmu_set_power_domain() skips the SMC call without a conduit:
+
+	/* Inform firmware to keep this pd on or off */
+	if (arm_smccc_1_1_get_conduit() != SMCCC_CONDUIT_NONE)
+		arm_smccc_smc(ROCKCHIP_SIP_SUSPEND_MODE, ROCKCHIP_SLEEP_PD_CONFIG,
+
+So the provider seems to be missing only because of the Kconfig dependency,
+which can't be met on 32-bit arm when CONFIG_ARM_PSCI=n.
+
+Is that dependency still needed? Commit bc4bc2a16097 ("pmdomain: rockchip: Fix
+build error") added it to avoid an undefined reference to
+arm_smccc_1_1_get_conduit().
+
+Commit 6cc03818814a ("firmware: smccc: Provide stubs for
+HAVE_ARM_SMCCC_DISCOVERY=n"), already in this tree, now covers that case:
+
+	#define arm_smccc_1_1_get_conduit()	SMCCC_CONDUIT_NONE
+
+With this patch, an RK3288 kernel with ARM_PSCI=n still has no power-domain
+driver. Won't the same probe failures return as soon as something else enables
+PM_GENERIC_DOMAINS?
+
+In a multi-platform ARMv7 kernel, ARCH_EXYNOS and ARCH_OMAP2PLUS both select
+it, and the path is then:
+
+platform_probe()
+  dev_pm_domain_attach()
+    genpd_dev_pm_attach()
+      __genpd_dev_pm_attach()
+        driver_deferred_probe_check_state()
+
+Would it be better to drop the HAVE_ARM_SMCCC_DISCOVERY dependency from
+ROCKCHIP_PM_DOMAINS, or relax it to HAVE_ARM_SMCCC? The RK3288 devices would
+then find their provider, and the select removed here would be harmless.
+
+This alternative comes from reading the source and has not been built or
+booted. COMPILE_TEST on other architectures would need checking if the
+dependency is dropped completely.
+
+>  	help
+>  	  Support for XPCS controller on Rockchip RK356x SoC.
+
+[Severity: Low]
+This isn't a regression, but could the help text mention that the XPCS needs
+ROCKCHIP_PM_DOMAINS?
+
+The binding lists power-domains as required, and xpcs_rk_serdes_phy_poweron()
+fails the probe without genpd:
+
+	ret = dev_pm_genpd_rpm_always_on(dev, true);
+	if (ret) {
+		dev_err(dev, "Failed to power on power-domains\n");
+		return ret;
+	}
+
+On arm64 with ROCKCHIP_PM_DOMAINS=n (or REGULATOR=n) and nothing else enabling
+PM_GENERIC_DOMAINS, the driver still builds but its probe always fails with
+-EOPNOTSUPP. xpcs_rk_create() then returns -EPROBE_DEFER to dwmac-rk, which
+hides the real reason.
+
+The removed select enabled only the genpd framework and not the provider, so
+the XPCS was already unusable in that configuration before this patch.
+Restoring the select would bring back the RK3288 problem, so a sentence in the
+help text should be enough.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261224112737.1381154-1-shawn.lin%40rock-chips.com
 
