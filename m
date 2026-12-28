@@ -2,50 +2,50 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41008606A683
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D37BD606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 11:12:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gk2m3RNw;
-	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=tS95vJ8N
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=i1ABvLcv;
+	dkim=pass (2048-bit key) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=Qh6tk4aH
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=NERoXMchpKeoyfmJ5mScbKaltYz87jKcGKI31g7dgj4=; b=gk2m3RNwt6dG+a
-	nyjDdShxayPtk+YTiyOiF9K6JK9J4qJDkYnkbC8oRNQHDX8U1v5gSUiE28xvHu6odZNsrqCjVaflH
-	zvQG3HtjKobyRk+Qp+FM130xvsJS5gGxxO4HrUVEJvlLNsafiXGrF/HtX6vyn6dp2xxQR/3D9g4ee
-	IDt6BoWsXXf5xl/WTon32l/aPfd7bNG6jF00jw3X2WGKRdAXGHi0tAAR2IU01xuFPGOU1z7JrmxJD
-	/xuGoZ+E463ZGwZBawG9iOaBJA7H4zFmFevw9ybe2ZcxHsv6XYweVfvUOhiTts9kEfppLhY+l5izp
-	fLjmU8Cd2sPPx0awBdLA==;
+	List-Owner; bh=gUxNWtyO8GVKQEmYGOhmpAENs/7gnKrFh7PZSj/Z9UY=; b=i1ABvLcvztvzCX
+	RpyjdQV6kKd2FMlKaFaLz195JNcAGGlsjdRNlsMNKN01RkjkIqY6g6fpDBXi9Ksk5l5d0rlfwGAWb
+	3PiTR0+MNwpESAys8M01WFJH/UckePhRYc4TM0ojxQKeYonDK1tR7RHpF3aQF43IabvccEkENsVq7
+	8HtCeupdq6b8/u5fMkc9iI9qNsJDpakC1BmBbYPMz6fPTe8SvRolxX+kfbJg/1ZgfvqqPu9mXxNDF
+	QEU67xR6elvabz6jdhm0rvL1JJkKTfisBKmP6vVA1IBH4qH5T1C9Qvf2QCc10fTiarV2OV2OeZhmR
+	f+/C47h+f3G7NwxdbR3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8dv-000000024U9-29LD;
+	id 1xi8dv-000000024Tz-1jgB;
 	Mon, 28 Dec 2026 11:11:55 +0000
 Received: from mail.andi.de1.cc ([2a02:c205:3004:2154::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi8dr-000000024Qt-3TFO
+	id 1xi8dr-000000024Qu-3RVP
 	for linux-arm-kernel@lists.infradead.org;
 	Mon, 28 Dec 2026 11:11:53 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=kemnade.info; s=20220719; h=Cc:To:In-Reply-To:References:Subject:From:
 	Reply-To:Content-ID:Content-Description;
-	bh=NERoXMchpKeoyfmJ5mScbKaltYz87jKcGKI31g7dgj4=; t=1798456311; x=1799665911; 
-	b=tS95vJ8N0+QLdwzMc6HKVtBtrLcbU7q9pvVZZobbaCcxWIvuiJcqscHQqWZffwgJTfmJ1az9NHG
-	d7n8aDtsv82okZMpByOLRTcAXU+WbaGDXL6wyrTVIdd2y1htV8BKrzc2f/BNTMseON38UeLtDWE0j
-	FFjN+gDrok5YBH9W6B+qejdqbZAcC5n70CXG7f51NPu253gpDhZ6hIMk5JOrDKfip7kPKhE3JFJTe
-	WxYfQEepI/aIaQFIB3fTxv7Q0nchp2SbX/TS/mJmeH31gP79ogjXFmbQyxacyrqETM+yaBDwHZQXj
-	xq57EXO4HYXEdjUkAgdXc2V43p+vYE1dK+vA==;
+	bh=gUxNWtyO8GVKQEmYGOhmpAENs/7gnKrFh7PZSj/Z9UY=; t=1798456311; x=1799665911; 
+	b=Qh6tk4aHLTqdYUaLK4XcxUSp9OEQeNb6h/TC9ShCKHQzZBjMc4CMCMRHIqv344uau1zSsmblwwO
+	nSReJuCUQSt1UAQg+sweS6o7sNrSlj6K57O9WO2hCq4TpWr3cd388e83ZZSvrR23llWm5zRmbAtyu
+	g+l9fViQkt854fzVHACloGpLVwNYfzCu9KOAg/mhO/tCgBtOV2ERNHi+HNqyAnj6bf5UH4ODDDucd
+	Tj0lCgftVts9b2Vb2veVE6fNxTzfIg3PmQnYpDgbjZTQer6nvYLBZIBNsKoMEAa0Tyzqow0JIHdeb
+	KOusse530+vNBr3W20hLMzdus70Qk17xY35Q==;
 From: Andreas Kemnade <andreas@kemnade.info>
-Date: Mon, 28 Dec 2026 12:09:54 +0100
-Subject: [PATCH v2 01/11] dt-bindings: display: panel: Add panel for Epson
- Moverio BT-200
+Date: Mon, 28 Dec 2026 12:09:57 +0100
+Subject: [PATCH v2 04/11] drm/bridge: tc358762: Move initialisation to
+ pre_enable
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-b2-panel-via-bridge-v2-1-d33db8c0c0b5@kemnade.info>
+Message-Id: <20261228-b2-panel-via-bridge-v2-4-d33db8c0c0b5@kemnade.info>
 References: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 In-Reply-To: <20261228-b2-panel-via-bridge-v2-0-d33db8c0c0b5@kemnade.info>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -67,25 +67,25 @@ Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, 
  Andreas Kemnade <andreas@kemnade.info>
 X-Mailer: b4 0.17-dev-1b309
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1789; i=andreas@kemnade.info;
- h=from:subject:message-id; bh=s4GmiYw1CIBjYPKbhAiBryIM3tRNuADZgfsCtB2wvyw=;
- b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkORvlAx2Ql4rAPPHfB7Py0/t9lkScNMLAql6
- Si+nZ/t9a6JAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDkQAKCRCEYUX6QCjc
- 8SwMD/0Ro1dz/OlUOWP4684CjEry0yjI5sa8B0PPKIu9W+rC9KUAcIachMk6kbkVqFUam/UDo3J
- 5d8qWVf9YzUoO780V4PasM3tFi9Hn6A4B2qiqXvFoiQ6FP8jzALYAGIzkuyoqpBUQlKt5GPJ8oa
- rg1K/UMq+uAp/AmErdeNAkouRmSS+akCQhVLkjbLzlE6Coe+LHmUeqRgeYFK0qL3TYHxeWbLFhH
- O1O4K5ZBbPXvouDrRq8bGkM9M03uue04WoPXlXPDvrRSWBCBgRS1AKQkzntHnys71/qob5CaHuQ
- 1fdmGrpCqT7RBpClBr++HPLnVN/lkpUKF9Lr9oxlGdXkCMZx9OCJxAjzU5HwtKN4Ozkx257XBw0
- rBJpixcdSP6wFC+7h/I30Bl+SkgPdZb22VPRTyYnUE4KIY4cKZgPaj+raqNK/WmatPt4WDsfhni
- gYWTLn+Y7GRvJRisdgq+AFLNJJUF2yC0Bu3n2T7gdU4atqeTri3xzO2JswthicXU3onuMoE1i33
- D2Yo0YPXU55oxIShepuNlMUlKzfGA512a2NMW1K4VUUHDwqGwepXcEl2WzjqevaTR0uWoa6C5w4
- t1xWyJRYn/QPThZ5QxvkHFF6aLsEfaiGxpUN+cs+BTH4Y5WVvENFMmI1U5ATF6bJBnrhgl2IG5S
- 0igJBxQJtrIyg6A==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3609; i=andreas@kemnade.info;
+ h=from:subject:message-id; bh=QtNzF5W5m4bKuFBfxx0ZgvqsyL2m74pgB+KL5hgQ54E=;
+ b=owEBbQKS/ZANAwAKAYRhRfpAKNzxAcsmYgBrMkOc5J53AirnfLNfG2bCWEI5LSC7lGcX+nVrv
+ m7xIfBEN7WJAjMEAAEKAB0WIQTY6xCZL0TEE1XHfFiEYUX6QCjc8QUCazJDnAAKCRCEYUX6QCjc
+ 8fNxD/95HQpS6fTSWchAq28cWFPSJRWnSFi6rqWD8B5gF8h/92RQlC+hbeumOARsJmZbpoNr/zX
+ ofhJRaiYMPk6eaQyKa0J4SqPLLoV5GXA7eoExZA4uWswQrJUZQYOl4HRbmlUIf+FyQxA3jube2R
+ oQa6n32j1gAYMhsrm53cmPXzCCaOk+YiK4d+wXfujWvsnJCtKEZpt5NSiqwBceFdUFkB9cR7jm8
+ V9c9JzTsRtQCbKA4Rr0J9OVDBQj3npXvgxYNx/dUnp/rnHmrBHemSdibBcmqE5A05iKSSrT0e03
+ SyRT2Xt3ONL8S8xTQHY8q6yjKua+pcyWdY/+4MjuAmE4BZm1Yg0MxCbPB13Yfyzn1HsqIkJOJNX
+ m46yWMtNmU/tK64Z75vo26ct6au43wh61DK9JsPwIerlxPp9EUxgFoZvINIkkL9l+pligj/1t9S
+ 8X/zS2uyaF2ZkZF+YgEPUKXuJMPKSDPPI8YwVZ7qGulsItHlgJchHw9JdQ7dI5uEl+1X+sVKgon
+ JwIX7FbShYYpWkqJYUFENsOcEOjbW9ayRDj78NpuE0avbeVaJsHAZd94ZTZ6A5lD4npjjzKL3WO
+ P7LB8Qbmxs4v3+9jf+3Wd/uNmqvXILlzjb41JPcFHFGh/bL/qLbGndnEIXkCC4waaNuy5Af+gNZ
+ 7Q8nOwo0BG/NHbQ==
 X-Developer-Key: i=andreas@kemnade.info; a=openpgp;
  fpr=EEC0DB858E66C0DA70620AC07DBD6AC74DE29324
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_031151_913277_397808D9 
-X-CRM114-Status: GOOD (  10.77  )
+X-CRM114-CacheID: sfid-20261228_031151_914587_806970AF 
+X-CRM114-Status: GOOD (  12.56  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,74 +105,115 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Epson Moverio BT200 has two DPI panels with SPI control
-input in its glasses. The chip is unknown and not feasible to
-non-destructively find out more, so just add a more generic
-compatible.
+To allow panels to use SPI already in the prepare function, have things
+already setup here, but do not enable output by setting LCDCTRL there yet.
 
 Signed-off-by: Andreas Kemnade <andreas@kemnade.info>
 ---
- .../bindings/display/panel/epson,panel-bt200.yaml  | 52 ++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
+ drivers/gpu/drm/bridge/tc358762.c | 51 +++++++++++++++++++++------------------
+ 1 file changed, 27 insertions(+), 24 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.yaml b/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.yaml
-new file mode 100644
-index 0000000000000..18d85001f8d55
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/panel/epson,panel-bt200.yaml
-@@ -0,0 +1,52 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/panel/epson,panel-bt200.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/drivers/gpu/drm/bridge/tc358762.c b/drivers/gpu/drm/bridge/tc358762.c
+index 4e9da4bf41d2c..58f798b2bc024 100644
+--- a/drivers/gpu/drm/bridge/tc358762.c
++++ b/drivers/gpu/drm/bridge/tc358762.c
+@@ -100,6 +100,7 @@ struct tc358762 {
+ 	struct gpio_desc *reset_gpio;
+ 	bool pre_enabled;
+ 	int error;
++	u32 lcdctrl;
+ 	bool use_vtg;
+ };
+ 
+@@ -171,6 +172,11 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
+ 				struct drm_atomic_commit *state)
+ {
+ 	struct tc358762 *ctx = bridge_to_tc358762(bridge);
++	struct drm_connector_state *conn_state;
++	struct drm_bridge_state *bridge_state;
++	struct drm_crtc_state *crtc_state;
++	struct drm_connector *connector;
++	struct drm_display_mode *mode;
+ 	int ret;
+ 
+ 	ret = regulator_enable(ctx->regulator);
+@@ -182,21 +188,6 @@ static void tc358762_pre_enable(struct drm_bridge *bridge,
+ 		usleep_range(5000, 10000);
+ 	}
+ 
+-	ctx->pre_enabled = true;
+-}
+-
+-static void tc358762_enable(struct drm_bridge *bridge,
+-			    struct drm_atomic_commit *state)
+-{
+-	struct tc358762 *ctx = bridge_to_tc358762(bridge);
+-	struct drm_connector_state *conn_state;
+-	struct drm_bridge_state *bridge_state;
+-	struct drm_crtc_state *crtc_state;
+-	struct drm_connector *connector;
+-	struct drm_display_mode *mode;
+-	u32 lcdctrl;
+-	int ret;
+-
+ 	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
+ 
+ 	connector = drm_atomic_get_new_connector_for_encoder(state, bridge->encoder);
+@@ -244,26 +235,23 @@ static void tc358762_enable(struct drm_bridge *bridge,
+ 		tc358762_write(ctx, LCDC_VFUEN, BIT(0));
+ 	}
+ 
+-	lcdctrl = FIELD_PREP(LCDCTRL_PXLFORM, LCDCTRL_PXLFORM_RGB888) |
+-		  LCDCTRL_DPI_EN;
++	ctx->lcdctrl = FIELD_PREP(LCDCTRL_PXLFORM, LCDCTRL_PXLFORM_RGB888) | LCDCTRL_DPI_EN;
+ 
+ 	if (ctx->use_vtg)
+-		lcdctrl |= LCDCTRL_VTGEN;
++		ctx->lcdctrl |= LCDCTRL_VTGEN;
+ 
+ 	/* Note: DCLK_POL affects pixdata, de and syncs */
+ 	if (bridge_state->output_bus_cfg.flags & DRM_BUS_FLAG_PIXDATA_DRIVE_POSEDGE)
+-		lcdctrl |= LCDCTRL_DCLK_POL;
++		ctx->lcdctrl |= LCDCTRL_DCLK_POL;
+ 
+ 	if (mode->flags & DRM_MODE_FLAG_PHSYNC)
+-		lcdctrl |= LCDCTRL_HSYNC_POL;
++		ctx->lcdctrl |= LCDCTRL_HSYNC_POL;
+ 
+ 	if (mode->flags & DRM_MODE_FLAG_PVSYNC)
+-		lcdctrl |= LCDCTRL_VSYNC_POL;
++		ctx->lcdctrl |= LCDCTRL_VSYNC_POL;
+ 
+ 	if (bridge_state->output_bus_cfg.flags & DRM_BUS_FLAG_DE_LOW)
+-		lcdctrl |= LCDCTRL_DE_POL;
+-
+-	tc358762_write(ctx, LCDCTRL, lcdctrl);
++		ctx->lcdctrl |= LCDCTRL_DE_POL;
+ 
+ 	tc358762_write(ctx, PPI_STARTPPI, PPI_STARTPPI_STARTPPI);
+ 	tc358762_write(ctx, DSI_STARTDSI, DSI_STARTDSI_STARTDSI);
+@@ -273,6 +261,21 @@ static void tc358762_enable(struct drm_bridge *bridge,
+ 	ret = tc358762_clear_error(ctx);
+ 	if (ret < 0)
+ 		dev_err(ctx->dev, "error initializing bridge (%d)\n", ret);
 +
-+title: Panels of the Epson Moverio BT-200 head unit
++	ctx->pre_enabled = true;
++}
 +
-+maintainers:
-+  - Andreas Kemnade <andreas@kemnade.info>
++static void tc358762_enable(struct drm_bridge *bridge,
++			    struct drm_atomic_commit *state)
++{
++	struct tc358762 *ctx = bridge_to_tc358762(bridge);
++	int ret;
 +
-+allOf:
-+  - $ref: panel-common.yaml#
-+  - $ref: /schemas/spi/spi-peripheral-props.yaml#
++	tc358762_write(ctx, LCDCTRL, ctx->lcdctrl);
 +
-+properties:
-+  compatible:
-+    const: epson,panel-bt200
-+
-+  reg:
-+    const: 0
-+
-+  nvmem-cells:
-+    items:
-+      - description: calibrated display init data
-+
-+required:
-+  - compatible
-+  - port
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    spi {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        panel: panel@0 {
-+            compatible = "epson,panel-bt200";
-+            reg = <0>;
-+
-+            port {
-+                lcd_in: endpoint {
-+                    remote-endpoint = <&dpi_out>;
-+                };
-+            };
-+        };
-+    };
-+
-+...
++	ret = tc358762_clear_error(ctx);
++	if (ret < 0)
++		dev_err(ctx->dev, "error enabling bridge (%d)\n", ret);
+ }
+ 
+ static int tc358762_attach(struct drm_bridge *bridge,
 
 -- 
 2.47.3
