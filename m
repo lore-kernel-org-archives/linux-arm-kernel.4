@@ -2,102 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C0E3606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:40:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CF5606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lKraMoIx;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2s0DPaj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a5S3ex0x;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-Type:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:From:
+	Cc:Subject:To:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=; b=lKraMoIxERcTKR1WGojGflT6jJ
-	+TKWxgAt9SG/mGAHfVJMheEKbwPap4ocnfA65QPIw+4jureAUovFQXKfFufPiOzp87UmJwkkLRapZ
-	AqrdpzSyivaCV4SGMp6nBRpxt+FCQ1AV+xDSjV6tbqCuenpCiuRiMfweYReGCvOhHJFN0ihcG8kUA
-	r20YHPgozH5ZdrH+uoIcKsqD1hJnWQnzT+N8zkF/4HANKCgUR4ds8XbjmG5iJzdAtxcswdDr2wuyc
-	smLmuA/hyYF5imNCfjNKFn+n8Iw4HaIO7GCqkg1ayjRzJloNToyDPSfWGLUZqkMiqzjkGbKv39G1c
-	nJNBNPMw==;
+	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=; b=a5S3ex0xiO/2VtCHYgpFv9t+tf
+	iNXelNWhdmKYGWmcSZ+CVzYDErnpGOweqEmYAh3Mj9lnmC/zk1jZu0z9XAhNaj1g1qEy1zmN8Si8T
+	DWdidiiUXDMWvkV7QPZtyTX6bXPYsPjaT27tUBvEK46Yi/5UqEhPtyeCJsuQnS9Sr9HPFXniWOD1r
+	qMLxkcnuwWudDGiE4kUQ/sAl8rosoEA/QQ74GA8Fnz42R5HK9oiNcyttFfF8vff475xfJTzwtUs4t
+	CQvJG7WGN9i1jeR0vuHcWvY4Dfa1T+56rUD1fiMnoQilyd0tBM1K4t4j2UPOm8Csn69vxNcOCyULl
+	5q5TvZwQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi891-00000001wDZ-3wpL;
-	Mon, 28 Dec 2026 10:39:59 +0000
-Received: from mail-wm1-x331.google.com ([2a00:1450:4864:20::331])
+	id 1xi89C-00000001wIM-0a2A;
+	Mon, 28 Dec 2026 10:40:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi88z-00000001wCz-3WAG
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 10:39:59 +0000
-Received: by mail-wm1-x331.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so27020645e9.1
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 02:39:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798454395; x=1799059195; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
-        b=V2s0DPajXQV18cWm5WFDSpSO3mMWbGF5MPN6FRdg1UnqXg9riJ1eMc6ejBSpq8JxWe
-         ATd5ymkrDQFreJFDygPUwP4BZHO40Zt7iTqd9dsrKavYiGPcpQocWQKYL/CzkxOrye3/
-         a7EFzLrP5AYdaxGTug9kjqC5xMYXi5CjXuP7OSPuOSG+WrN5mVGDRN32xLLe2zJ9dkQx
-         LOscXb7+H2OzmnpBiR2KsaVpM3uW3oQfsbXj+SW//WTJ8t31k8YZsObW2CqeAOMF7M8z
-         TPlj9J8FF3W/fYNMWcwgGz/PVhXRwpUHpqw4zBR2Ia8xjpTpgENcDd3xCVnSqutsgLLV
-         rW7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798454395; x=1799059195;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VrX/BLjYU7xWEHk5PtbbdbKVLQDOPu2PZrCMeBcxTDE=;
-        b=uMkdnN2R+HWyQFdlaPTc9i/37f9zohSZk0KQa21DWx91sGHk8QI5KQy1xrGXdO6I4L
-         G6Vk8+5/ndD5jMQbS6F5hX1wfMJcHoaaBwImvcXnvNwmhW3RY4SsdlWqWCiPLkbncgVU
-         0Tv7ZuULrFLvuwveEbI1LiRjYobKyByyTsXYfg9wwNhcLY0cIjopojxrd1iVjbf6LgR6
-         GyQZtDlewKK+GD71n0I4+cTQe4Qwf56MQSd5bRYCYS8kk3jNkXwCt5uiqGRIHJRwEWnQ
-         2y0kZLY0Dm7IeQSIYQuiMobUT6wL9xQvhaiq0VDd1cz9aovVdpLdAt8hQ8elq5uVGn9z
-         jV1w==
-X-Forwarded-Encrypted: i=1; AL+hErEdOWWqOzdUP8rJHvIZwfU9r1oEj0XlJraQ9MOS1ffjo018Pz6XpdEHjBdBquZMcuHSn5kj7B8QOa94QCRuTyO6@lists.infradead.org
-X-Gm-Message-State: AB4q+uG/Zubc1qni6TrDopyku3MluFKKXynxV62dbp6ncpAgCT1dD7ni
-	WiE4BjcqMd83e1ynPMoQqkrnjcxsQss+kdke9qCEPTqmHtp9IVBesDTXVYXPaWjA
-X-Gm-Gg: AZFdTZfCUMxU2+Heom6C02Mqa7Wp8nez7TnjPy2MKed8JWJuplf1nmANTih2F8JRE3M
-	7K+UBVeD5rV/JQrLcGrkDeSENne8surEz5U3AwNO1bkWLhDnkyRGkCxskhcNEweX8VjCp4xCsep
-	oBN7D3YveXcr5FQLDsPNn98KLMpfSfpEVxB2k44/JxU0ZdkGQZH8oM4YNS4xHME9O2pr8PpNQot
-	l40RnC+1hEcPxjHxr28As1awd3LHaLXu6q6CS5gEWTqoLlMd0L5QVfY7h7yzr4inJ017nPxc8xY
-	n4rc3a3C3f7DFuURefgKul77XM5YUJxOwtZPrhksYxBjAQRVqQw9JgKD7BStMxjXFlPn+v4fity
-	4kkU811Dv7K858V4Y8Gx/7oaXGGQLKbtU34D78xgpQHSEjfcF9ne4vYHPxzg2EsT7O1uMpvUlxj
-	0c0A32nB+Ywcne9iXwNhFGh8Ux6n6V7ze5k93KcDpnraZB4t21z9IjoD79PlFEfWLgpPKiT8J42
-	biUIKFdNj3FAn5w8MhlLlM0uiulUQNZHeZ2dxtlyMWphJiDH6e8/dBjoJempYno6POdHmuSojuJ
-	vh77WvzIRbFM9K+KPXByOrfV2y83NJjlUGO9S3L1B3T92pYpCyIj0nPZEh+kpwCKe2dKiIvkF6d
-	Ydk3V7loPpgEAxxI10MSRh4iqRtcInJEY7zjvHikaxHPplJE4xJ5tLnJ0AELW2xl2PQFYTU6KIl
-	riwVE=
-X-Received: by 2002:a05:600c:3f0d:b0:4bc:2e89:8d05 with SMTP id 5b1f17b1804b1-4bdcf85be62mr269655335e9.3.1798454395510;
-        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
-Received: from fast-linux-poke (2a02-1810-4e2e-a00-dcd6-2c06-bf3c-f73c.ip6.access.telenet.be. [2a02:1810:4e2e:a00:dcd6:2c06:bf3c:f73c])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f14e68a5c3sm27675149f8f.3.2026.12.28.02.39.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 02:39:55 -0800 (PST)
-From: Igor Klochko <igor.klochko@gmail.com>
-To: wens@kernel.org,
-	jernej.skrabec@gmail.com,
-	samuel@sholland.org
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	noodles@earth.li,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Igor Klochko <igor.klochko@gmail.com>
-Subject: [PATCH] ARM: dts: sun5i: chip: Add the Bluetooth reset GPIO
-Date: Mon, 28 Dec 2026 11:39:52 +0100
-Message-ID: <20261228103952.951895-1-igor.klochko@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	id 1xi893-00000001wDo-06wS;
+	Mon, 28 Dec 2026 10:40:01 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with UTF8SMTP id 73DBF440FE;
+	Mon, 28 Dec 2026 10:40:00 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17451F000E7;
+	Mon, 28 Dec 2026 10:39:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798454400;
+	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
+	h=Date:To:Subject:Cc:From:References:In-Reply-To;
+	b=QlWn44XLsaOMTThkq7Zmt+kKdOrRiqB9JYsojLL25EbVr+xYZw3wgnhrfVY28MP0B
+	 TWHIgPpMIiUZtP+pgsIsSTeKXLYvTmXA31wYGbSe8r587/or2BvWDmIR+m8wgw6CNI
+	 q03+drPuYxPZok6dwhjuAnJLqfj8kkZMsd414SOB36NEKPnEnA8g9gdYi9P56Ti+2D
+	 gnW2O27YJSJQW0FDMYx5W83Emmhmy5SkDhklKvstJ7VlE8jU/VEHW8C0eJFhhOu3eF
+	 jQtpf1CcTYGKO7pLczlPeXgSxwP5r9icnjIQylOBZ3R6C5B0LNDLm/nqph7lv4vMNL
+	 Km0Rr9xTrxs6Q==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_023957_916043_DBC1311F 
-X-CRM114-Status: GOOD (  14.30  )
-X-Spam-Score: -2.1 (--)
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 28 Dec 2026 11:39:56 +0100
+Message-Id: <DNWAVK26UXIS.1TPOBWP1H38H6@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
+ <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
+ Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
+ <conor.dooley@microchip.com>, "Valentina Fernandez"
+ <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
+ <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
+ Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
+ "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
+ <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
+ "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
+ <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
+ <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
+ <nicolas.ferre@microchip.com>, "Alexandre Belloni"
+ <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
+ <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
+ "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
+ "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
+ <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
+ Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
+ <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
+ <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
+ <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+From: "Michael Walle" <mwalle@kernel.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
+In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,64 +97,104 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS autolearn=unavailable autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On the C.H.I.P., Bluetooth is missing after a warm reboot and only comes
-back after a power cycle. hci_h5 registers, but the RTL8723BS never answers
-and no hci device shows up. Nothing is logged.
+--8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-The driver has no way to reset the chip. It opens the port at 115200 baud,
-but the previous boot has switched the controller to another rate, which it
-most likely keeps over the reboot.
+On Fri Dec 18, 2026 at 5:38 PM CET, Miquel Raynal wrote:
+> Can you show me how to use those mode bits in the fspi driver? If you
+> can give me a diff that can be applied and writes nmodes and ndummy cycle=
+s
+> to the correct fields, I'll have a look. Don't bother about the external
+> details, just assume you get those two u8 variables as part of the
+> op->dummy structure, show me how you would use them.
 
-According to the C.H.I.P. v1.0 schematic, the Bluetooth reset pin is wired
-to PB4 (net BT-RST-N). Describe it as enable-gpios, which hci_h5 already
-pulses before it talks to the controller.
+Totally untested/unverified:
 
-Tested on a PocketCHIP (C.H.I.P. with a carrier board) running v7.4.
-Without this change the controller did not answer after either of 2 warm
-reboots. With it, it answered after all 16.
+--snip--
+--- a/drivers/spi/spi-nxp-fspi.c
++++ b/drivers/spi/spi-nxp-fspi.c
+@@ -652,16 +652,43 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
+ 		lutidx++;
+ 	}
 
-The cause was found, and this change and its description were written, with
-the help of an AI coding assistant, using
-the schematic, the driver source and boot logs from the device.
+-	/* dummy bytes, if needed */
+-	if (op->dummy.nbytes) {
+-		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : =
+LUT_DUMMY,
++	/* mode bits, if needed */
++	if (op->mode.nbits) {
++		u8 lut_op;
++
++		switch (op->mode.nbits) {
++			case 1: lut_op =3D LUT_MODE; break;
++			case 2: lut_op =3D LUT_MODE2; break;
++			case 4: lut_op =3D LUT_MODE4; break;
++			case 8: lut_op =3D LUT_MODE8; break;
++			default:
++				/* should of course go into spi_mem_supports_op() */
++				return -EOPNOTSUPP;
++		}
++
++		if (op->addr.dtr)
++			lut_op |=3D 0x20; /* translate LUT_MODEx to LUT_MODEx_DDR */
++
++
++		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, lut_op,
++					      LUT_PAD(op->addr.buswidth),
++					      op->mode.value);
++		lutidx++;
++	}
++
++	/* dummy cycles, if needed */
++	if (op->dummy.ncycles) {
+ 		/*
++		 * Can we always use DUMMY_SDR, even if address phase and data
++		 * phase is in DDR mode? That would simplify things.  Assuming
++		 * we can. Otherwise use DUMMY_DDR with ncycles * 2.
++		 *
+ 		 * Due to FlexSPI controller limitation number of PAD for dummy
+ 		 * buswidth needs to be programmed as equal to data buswidth.
+ 		 */
++		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, LUT_DUMMY,
+ 					      LUT_PAD(op->data.buswidth),
+-					      op->dummy.nbytes * 8 /
+-					      op->dummy.buswidth);
++					      op->dummy.ncycles);
+ 		lutidx++;
+ 	}
+--snip--
 
-Fixes: efb09e4ea81a ("ARM: dts: sun5i: chip: Enable bluetooth")
-Signed-off-by: Igor Klochko <igor.klochko@gmail.com>
----
-In 1 of the 16 warm reboots with this change, the controller answered, but
-the firmware upload then failed:
+I wouldn't conflate the mode bits with the dummy cycles. The mode
+bits has an actual value, thus it should be counted in bits along
+with the actual value.
 
-  Bluetooth: hci0: Invalid header checksum
-  Bluetooth: hci0: command 0xfc20 tx timeout
-  Bluetooth: hci0: RTL: download fw command failed (-110)
+Dummy cycles are really.. just cycles, no matter if SDR or DDR,
+though some controllers as the fspi one might need to convert it to
+DDR half cycles, if you cannot mix SDR mode cycles with DDR
+address/data phases.
 
-That looks like a separate problem and is not addressed here.
+-michael
 
- arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts | 1 +
- 1 file changed, 1 insertion(+)
+--8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
+Content-Type: application/pgp-signature; name="signature.asc"
 
-diff --git a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
-index 8c784a2c0..a03dea273 100644
---- a/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
-+++ b/arch/arm/boot/dts/allwinner/sun5i-r8-chip.dts
-@@ -258,6 +258,7 @@ &uart3 {
- 
- 	bluetooth {
- 		compatible = "realtek,rtl8723bs-bt";
-+		enable-gpios = <&pio 1 4 GPIO_ACTIVE_HIGH>; /* PB4 */
- 		device-wake-gpios = <&axp_gpio 3 GPIO_ACTIVE_HIGH>;
- 		host-wake-gpios = <&pio 1 3 GPIO_ACTIVE_HIGH>; /* PB3 */
- 	};
+-----BEGIN PGP SIGNATURE-----
 
-base-commit: 87b69755cfd30f028f8f8822a7f1ea88036f7d88
--- 
-2.56.1
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI8fRIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/h5EQF/cJfo6NsRRHBQWZqB36kDP9RxzDMC7ysz
+ZX59j7g2CD1rYlkEwuepFwB6xVr3bcrAAX9KsCsCbjcLLpM3xDrii+iRX/6WJlbZ
+6KF7ebD3DIauW9xTZebEJ+gXz4vzAKOVnZI=
+=YFEw
+-----END PGP SIGNATURE-----
 
+--8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c--
 
