@@ -2,109 +2,76 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3065D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:56:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61516606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 23:12:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WeBMy8Fj
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NJsabk7S;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OTc2ux8T
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
-	MIME-Version:References:In-Reply-To:Message-Id:Date:Subject:Cc:To:From:
-	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=+/sl7wljg2w1lYGYa1zWHySQmWulEa/cxkawN9oWE0o=; b=WeBMy8FjaNzG0E
-	xVPtxAyxLfvRmfjn+FTYH4zh+nTZE5L7/ium0trP+P1xfmmYnP1cqzyiCR+jeByt/qworoqOH/ywp
-	vfmkSZ58OyybcyFnW3HnhKV0g/1SaLo/C6m1fPYKW4xAVAlYQWg526fSUFxJiHKT+LFojxB9j91F6
-	k2KClA1JBcesVlQeb+BVztEy2nXuC0eMj9Mh7BOCN8pK8YSB5LtBvcoisLO2BJLGSnSSRxg/T5EZn
-	i2q2ARpKgeJMFpkQ+d0AKj2PcKWC/54wXntFcK86ROnyscPRhIxmc362RfxKlBNoH4zTbMiq4qC4g
-	sm1GjS3Srq7HJX7VFBng==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=; b=NJsabk7S1lk3/H2TKnqpj5MsvE
+	EGOGNN2rjVn1qxp46ZXegXLG4LRe+9tZDphkGSsxItQAmzJl2eIURhk+YHR1jY1xjPWsboOb5m4Be
+	W/TCpk7/wXBfQq5PJbCvMMCNhNSttMz0eK3ZIhO5vJZWY7BV0Jss01wKJrxvdhrmGlQujODXqBQyM
+	ZG7aCu06JlUeJSga1AuzVh8ufXTQ3A7cI5pugIlUwUWsuk2ahR937AwUhKA8nRESmwSTlfjGowS1A
+	ruaJf4RdMesJZgByDjRsZHkiP/etxHweINbZHuKSgSnKi0zKwymn0cZDC3/pSvpVH0tCIJrJtd9yB
+	UBla84jQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJdx-000000037ER-361W;
-	Mon, 28 Dec 2026 22:56:41 +0000
-Received: from mail-pl1-f177.google.com ([209.85.214.177])
+	id 1xiJtO-000000038Cu-05yX;
+	Mon, 28 Dec 2026 23:12:38 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJds-000000037Ak-0RmT
+	id 1xiJtM-000000038Co-42st
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 22:56:38 +0000
-Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f71330bc20so48903715ad.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 14:56:35 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798498595; x=1799103395;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+/sl7wljg2w1lYGYa1zWHySQmWulEa/cxkawN9oWE0o=;
-        b=kRrtIvgNSxr4T/YM8zC1c0PON91foVsuOPd6nxdFtllHS/Z8AH8BR/LHbgyubWjX+/
-         /u7SYGX+Yb3XIZ3WyD8DfZY/8+P+3dpaXpxeBbPmi2eOtIoN9l/EKsDN/CEKzYPuNFBv
-         12QBfD+Cvohyz9GoOGXeyaJrQofSDpln38Bki9WZoFPtpV4EmYeUq8VRupABM/TOVo9O
-         Bkc3F6RcWkBkhFANEa9o8NZM3dbQZwIFPrNbohM6uaMtdAwB2I2fbF8eHsvOGHNU5V/u
-         POtk8lnTz1W/LRV2gNmxrCEhoBvBJWoARNX9WlWLw/6vkXamdk6aa+T6WC57C9LJAWyT
-         tqOw==
-X-Forwarded-Encrypted: i=1; AL+hErFxuWdVk3DmJbRete0r1yMJBZx462OCvoDmyn1d2Gk81O9wVejNIShGGfF3TYxxHJMVdhr5jC7oFoNUK3pfziso@lists.infradead.org
-X-Gm-Message-State: AB4q+uFjvvgGWAwHfSAscjnT0riCGBOHOJ/3RB0vQw1Pjxyl2ACvzpNz
-	QiSBFNZX40TBqH2pzRZz0w/c1Ms5iaPHHbHPoHfVMte2/JIJJAVPebvV
-X-Gm-Gg: AZFdTZdYcFFq2Qq6pdwtxi8tT0CFA+un33/I5UG7Xt/K+/OOCThbrZr7AMinB5YKNni
-	FbxWIEyDr2MXZPUehvExZmov7xIuFNKU6va9zUa0lQws73hdQD8tqMon9bAXEAx1ClRJEo78oIi
-	JxLPmhLJD4GR/Jeo2Zgom51KpBnWD/mbQfe0FoWYp/wXvOV6J7cl3UzS3Mn4G98DIKqxluvlkrZ
-	1S5252xyPbmo5teXx+/5IpSn7dPbaInkIiNTehDp/v6JdCCOk/jefAncimYpnw1RZLOYsB1b1ix
-	CElccZsCIhgS0lbieO6jzrPcPrWjRqQKINUZSg1u8sWHQ7XTX5z9uY5UVmnJIPbM0TSPaQJlIrM
-	sxeDK6SXBI/fMoY1BX6JTaY4UN+Zl3yuR9fMimh7yqkss7qJh71AL4qPv8yiuMbZdY+4NNoO/iG
-	UQU7lyinhcpXalvamTP/bq02Y/tTKaTOD4wN7eEUNpqXGV35c9ec/e6sPetSvBZswRhj8cjKox5
-	GSiMINZMFR/kCckwOmUrPBm7/mfzQ8a9dtt5Yzev5wO1m/ieZnoI/Z+pKtnDkX2OF2ozqswd+A/
-	fuk0kMxent2UBuqNhK8zOE27fOoPknwWAPaknPSQv+gtgqlM0lWSfp1UMP7hdrDzzlsGxL+7t6N
-	P
-X-Received: by 2002:a17:903:1a4e:b0:2f5:9f8e:73a2 with SMTP id d9443c01a7336-2f7722ffbe4mr169957845ad.9.1798498594827;
-        Mon, 28 Dec 2026 14:56:34 -0800 (PST)
-Received: from localhost.localdomain ([134.195.101.30])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f7165f8cd7sm178314165ad.53.2026.12.28.14.56.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 14:56:34 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To: Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Marc Zyngier <maz@kernel.org>,
-	Oliver Upton <oupton@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Kees Cook <kees@kernel.org>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Juergen Gross <jgross@suse.com>,
-	Tony Luck <tony.luck@intel.com>,
-	"Guilherme G . Piccoli" <gpiccoli@igalia.com>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-watchdog@vger.kernel.org,
-	kvmarm@lists.linux.dev,
-	virtualization@lists.linux.dev,
-	linux-perf-users@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Hongyu Xie <xiehongyu1@kylinos.cn>
-Subject: [PATCH v3 7/7] lkdtm/bugs & watchdog: add KUnit white-box and arm64 hardlockup fault-injection tests
-Date: Tue, 29 Dec 2026 06:55:12 +0800
-Message-Id: <20261228225512.92926-8-xiehongyu1@kylinos.cn>
-X-Mailer: git-send-email 2.32.0
-In-Reply-To: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
-References: <20261228225512.92926-1-xiehongyu1@kylinos.cn>
+	Mon, 28 Dec 2026 23:12:37 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 1A67B61228;
+	Mon, 28 Dec 2026 23:12:36 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46C5B1F000DA;
+	Mon, 28 Dec 2026 23:12:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798499555;
+	bh=xas/TH0po9sctbBobOJZ+lZ53WFkBsoo26+cBNhrWug=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OTc2ux8T94xtTYXoYBIoMnQKfD7xdfGnjjzH4tgpSgKQeNBYLBbFXIiwyxl9KAZ7B
+	 oP4mfVnaR3MlpLENwPYUnkBMOzf7jnAXUTPcP7gf7hBADE2u583n2/GmvydZ5kP9sU
+	 de6hRtxyrFeoPodlXn2VxtBSXO4FlmaDWfN9AfcLaaSvVeF/uAGejdC3xLTdFP0nT7
+	 JAuDTWHkqoDrwiPFQJ06cWzwQKBRcvDe7UVe1oGQlucgbIlRxxDqnrY05g4F34e0RY
+	 dwKqS3z4plvtrIJHar/30vW3fwdiCxbkvmkAbX+muCq4wl1iLcoV9ZRqptUus8DMG1
+	 FD28CGIhMNKdQ==
+Date: Mon, 28 Dec 2026 15:12:28 -0800
+From: Eric Biggers <ebiggers@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-s390@vger.kernel.org, Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Ard Biesheuvel <ardb@kernel.org>,
+	"Jason A . Donenfeld" <Jason@zx2c4.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+	linux-crypto@vger.kernel.org,
+	=?us-ascii?B?PT9VVEYtOD9xP0JyZW5vPTIwTGVpdD1DMz1BM28/PQ==?= <leitao@debian.org>,
+	Nayna Jain <nayna@linux.ibm.com>,
+	Paulo Flabiano Smorigo <pfsmorigo@gmail.com>,
+	Harald Freudenberger <freude@linux.ibm.com>,
+	Holger Dengler <dengler@linux.ibm.com>,
+	Eric Biggers <ebiggers@kernel.org>
+Subject: Re: [PATCH 00/40] Migrate remaining arch-optimized AES modes into
+ lib/crypto/
+Message-ID: <20261228231228.GL2550@sol>
+References: <20261228222145.1157409-1-ebiggers@kernel.org>
+ <sashiko-outbox-290954@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_145636_199255_70EFE452 
-X-CRM114-Status: GOOD (  24.21  )
-X-Spam-Score: -1.6 (-)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-290954@kernel.org>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -115,701 +82,70 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add per-patch KUnit unit/white-box tests and deterministic LKDTM
-fault-injection triggers for the arm64 hardlockup blind-spot
-mitigations:
+On Mon, Dec 28, 2026 at 10:43:19PM +0000, sashiko-bot@kernel.org wrote:
+> Sashiko has finished reviewing this 40-patch series:
+> 
+> - Patches 2-7, 10-12, 14, 17-20, 27-32, and 36-39: no issues found.
+> - Patch 1 ("crypto: aes - Prioritize library modes over template..."): 2
+>   potential issues (1 Medium, 1 Low)
+> - Patch 8 ("crypto: arm64/aes-neonbs - Use 32-bit registers for..."): 1
+>   potential issue (1 Low)
+> - Patch 9 ("crypto: arm64/ghash-ce - Use 32-bit register for 'in..."): 1
+>   potential issue (1 Low)
+> - Patch 13 ("lib/crypto: arm64/aes-cbc: Migrate optimized code in..."):
+>   2 potential issues (1 Medium, 1 Low)
+> - Patch 15 ("lib/crypto: arm64/aes-xts: Migrate optimized code in..."):
+>   1 potential issue (1 Medium)
+> - Patch 16 ("lib/crypto: arm64/aes-ccm: Migrate optimized code in..."):
+>   1 potential issue (1 Medium)
+> - Patch 21 ("lib/crypto: arm/aes-ecb: Migrate optimized code into..."):
+>   1 potential issue (1 Medium)
+> - Patch 22 ("lib/crypto: arm/aes-cbc: Migrate optimized code into..."):
+>   1 potential issue (1 Medium)
+> - Patch 23 ("lib/crypto: arm/aes-ctr: Migrate optimized code into..."):
+>   1 potential issue (1 Medium)
+> - Patch 24 ("lib/crypto: arm/aes-xts: Migrate optimized code into..."):
+>   2 potential issues (1 Medium, 1 Low)
+> - Patch 25 ("lib/crypto: arm/gf128hash: Add 64-bit PMULL accelera..."):
+>   1 potential issue (1 Low)
+> - Patch 26 ("lib/crypto: arm/aes-gcm: Migrate optimized code into..."):
+>   2 potential issues (1 Medium, 1 Low)
+> - Patch 33 ("lib/crypto: powerpc/aes-ecb: Migrate optimized code..."): 1
+>   potential issue (1 Medium)
+> - Patch 34 ("lib/crypto: powerpc/aes-cbc: Migrate optimized code..."): 3
+>   potential issues (1 High, 2 Medium)
+> - Patch 35 ("lib/crypto: powerpc/aes-ctr: Migrate optimized code..."): 1
+>   potential issue (1 Medium)
+> - Patch 40 ("crypto: aes - Drop obsolete per-architecture priorit..."):
+>   1 potential issue (1 Medium)
+> 
+> Detailed reviews have been sent as separate replies to patches 1, 8, 9,
+> 13, 15, 16, 21-26, 33-35, and 40.
 
-- kernel/watchdog_kunit.c (CONFIG_WATCHDOG_KUNIT_TEST): 11 KUnit unit
-  and white-box tests covering Patch 1 (touch budget saturation and
-  runtime increase), Patch 2 (arm64 PV_TIME_ST threshold & pause
-  detection), Patch 3 (WDOG_STOP_ON_PANIC policy & atomic panic stop
-  handler), Patch 4 (cpuhp stall state & step name resolution),
-  Patch 5 (arm_pmuv3 watchdog cycle counter filter), and Patch 6
-  (nohz_full per-CPU heartbeat FSM & APIs).
-- drivers/misc/lkdtm/bugs.c: add HARDLOCKUP_TOUCH, HARDLOCKUP_DAIF,
-  HARDLOCKUP_WFI, HARDLOCKUP_ALLCPU, CPUHP_AP_STALL, and NOHZ_HB_STALL
-  crash types.
+11 of the 21 findings are for the static algorithm priorities, which are
+intentional and fix a lot of cases where drivers/crypto/ was incorrectly
+overriding working and faster code.  It can be revisited if needed, but
+for the already-migrated code it's been working well so far.  Sashiko
+also often overlooks cases where drivers/crypto/ couldn't have been used
+anyway, for various reasons like incompatible flags or algorithms.
 
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
----
- drivers/misc/lkdtm/bugs.c | 139 ++++++++++++
- kernel/Makefile           |   1 +
- kernel/watchdog_kunit.c   | 452 ++++++++++++++++++++++++++++++++++++++
- lib/Kconfig.debug         |  15 ++
- 4 files changed, 607 insertions(+)
- create mode 100644 kernel/watchdog_kunit.c
+The rest is mostly a combination of known low-impact tradeoffs and some
+minor things that are worth fixing (though some belong as follow-ups).
 
-diff --git a/drivers/misc/lkdtm/bugs.c b/drivers/misc/lkdtm/bugs.c
-index 7c799fef89a8..d6dfec937d9c 100644
---- a/drivers/misc/lkdtm/bugs.c
-+++ b/drivers/misc/lkdtm/bugs.c
-@@ -7,9 +7,13 @@
-  */
- #include "lkdtm.h"
- #include <linux/cpu.h>
-+#include <linux/cpuhotplug.h>
-+#include <linux/delay.h>
- #include <linux/efi.h>
-+#include <linux/limits.h>
- #include <linux/list.h>
- #include <linux/hrtimer.h>
-+#include <linux/nmi.h>
- #include <linux/sched.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/task_stack.h>
-@@ -338,6 +342,135 @@ static void lkdtm_HARDLOCKUP(void)
- 		cpu_relax();
- }
- 
-+static void lkdtm_HARDLOCKUP_TOUCH(void)
-+{
-+	local_irq_disable();
-+	for (;;) {
-+		touch_nmi_watchdog();
-+		mdelay(100);
-+	}
-+}
-+
-+static void lkdtm_HARDLOCKUP_DAIF(void)
-+{
-+#ifdef CONFIG_ARM64
-+	/* Mask both PSTATE.I and PSTATE.F to preserve the arm64 DAIF invariant. */
-+	asm volatile("msr daifset, #3" ::: "memory");
-+	for (;;)
-+		cpu_relax();
-+#else
-+	pr_info("XFAIL: this test is arm64-only\n");
-+#endif
-+}
-+
-+static void lkdtm_HARDLOCKUP_WFI(void)
-+{
-+#ifdef CONFIG_ARM64
-+	asm volatile("msr daifset, #3" ::: "memory");
-+	for (;;)
-+		asm volatile("wfi" ::: "memory");
-+#else
-+	pr_info("XFAIL: this test is arm64-only\n");
-+#endif
-+}
-+
-+static void lkdtm_allcpu_lockup_fn(void *unused)
-+{
-+	local_irq_disable();
-+	for (;;)
-+		cpu_relax();
-+}
-+
-+static void lkdtm_HARDLOCKUP_ALLCPU(void)
-+{
-+	on_each_cpu(lkdtm_allcpu_lockup_fn, NULL, 0);
-+}
-+
-+static DEFINE_MUTEX(lkdtm_cpuhp_stall_lock);
-+static unsigned int lkdtm_cpuhp_stall_target = UINT_MAX;
-+
-+static int lkdtm_cpuhp_stall_cb(unsigned int cpu)
-+{
-+	unsigned long flags;
-+
-+	if (cpu != READ_ONCE(lkdtm_cpuhp_stall_target))
-+		return 0;
-+
-+	local_irq_save(flags);
-+	pr_info("CPU%u stalling inside cpuhp AP callback for 17s\n", cpu);
-+	mdelay(17000);
-+	local_irq_restore(flags);
-+	return 0;
-+}
-+
-+static void lkdtm_CPUHP_AP_STALL(void)
-+{
-+	unsigned int target;
-+	int state;
-+
-+	mutex_lock(&lkdtm_cpuhp_stall_lock);
-+	cpus_read_lock();
-+	target = cpumask_any_but(cpu_online_mask, raw_smp_processor_id());
-+	cpus_read_unlock();
-+	if (target >= nr_cpu_ids) {
-+		pr_info("XFAIL: requires at least 2 online CPUs\n");
-+		mutex_unlock(&lkdtm_cpuhp_stall_lock);
-+		return;
-+	}
-+
-+	WRITE_ONCE(lkdtm_cpuhp_stall_target, target);
-+	state = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN,
-+				  "lkdtm/cpuhp_ap_stall:online",
-+				  lkdtm_cpuhp_stall_cb, NULL);
-+	WRITE_ONCE(lkdtm_cpuhp_stall_target, UINT_MAX);
-+	if (state < 0) {
-+		pr_err("failed to register cpuhp stall state (%d)\n", state);
-+		mutex_unlock(&lkdtm_cpuhp_stall_lock);
-+		return;
-+	}
-+	cpuhp_remove_state_nocalls(state);
-+	mutex_unlock(&lkdtm_cpuhp_stall_lock);
-+}
-+
-+static void lkdtm_NOHZ_HB_STALL(void)
-+{
-+	unsigned int thresh, cpu;
-+	int i;
-+
-+	if (!IS_ENABLED(CONFIG_LOCKUP_DETECTOR)) {
-+		pr_info("XFAIL: CONFIG_LOCKUP_DETECTOR is disabled\n");
-+		return;
-+	}
-+
-+	thresh = watchdog_nohz_heartbeat_thresh();
-+	if (!thresh) {
-+		pr_info("XFAIL: watchdog_nohz_thresh is 0\n");
-+		return;
-+	}
-+
-+	cpu = raw_smp_processor_id();
-+	if (watchdog_nohz_heartbeat_is_registered(cpu)) {
-+		pr_info("XFAIL: CPU%u already has a live nohz heartbeat monitor\n",
-+			cpu);
-+		return;
-+	}
-+
-+	pr_info("registering nohz_full heartbeat on CPU%u (thresh=%us)\n",
-+		cpu, thresh);
-+	watchdog_nohz_heartbeat_register(cpu);
-+	for (i = 0; i < 20; i++) {
-+		get_cpu();
-+		watchdog_nohz_heartbeat_kick();
-+		put_cpu();
-+		msleep(50);
-+	}
-+	pr_info("stopping nohz_full heartbeat kicks on CPU%u for %us\n",
-+		cpu, thresh + 2);
-+	msleep((thresh + 2) * 1000);
-+	watchdog_nohz_heartbeat_unregister(cpu);
-+	pr_info("unregistered nohz_full heartbeat on CPU%u cleanly\n", cpu);
-+}
-+
- static void __lkdtm_SMP_CALL_LOCKUP(void *unused)
- {
- 	for (;;)
-@@ -894,6 +1027,12 @@ static struct crashtype crashtypes[] = {
- 	CRASHTYPE(UNALIGNED_LOAD_STORE_WRITE),
- 	CRASHTYPE(SOFTLOCKUP),
- 	CRASHTYPE(HARDLOCKUP),
-+	CRASHTYPE(HARDLOCKUP_TOUCH),
-+	CRASHTYPE(HARDLOCKUP_DAIF),
-+	CRASHTYPE(HARDLOCKUP_WFI),
-+	CRASHTYPE(HARDLOCKUP_ALLCPU),
-+	CRASHTYPE(CPUHP_AP_STALL),
-+	CRASHTYPE(NOHZ_HB_STALL),
- 	CRASHTYPE(SMP_CALL_LOCKUP),
- 	CRASHTYPE(SPINLOCKUP),
- 	CRASHTYPE(HUNG_TASK),
-diff --git a/kernel/Makefile b/kernel/Makefile
-index 68dd69072462..d74e368ac93e 100644
---- a/kernel/Makefile
-+++ b/kernel/Makefile
-@@ -143,6 +143,7 @@ obj-$(CONFIG_RESOURCE_KUNIT_TEST) += resource_kunit.o
- obj-$(CONFIG_CRED_KUNIT_TEST) += cred_kunit.o
- obj-$(CONFIG_SYSCTL_KUNIT_TEST) += sysctl-test.o
- obj-$(CONFIG_USER_NS_MAP_KUNIT_TEST) += tests/user_ns_map_kunit.o
-+obj-$(CONFIG_WATCHDOG_KUNIT_TEST) += watchdog_kunit.o
- 
- CFLAGS_kstack_erase.o += $(DISABLE_KSTACK_ERASE)
- CFLAGS_kstack_erase.o += $(call cc-option,-mgeneral-regs-only)
-diff --git a/kernel/watchdog_kunit.c b/kernel/watchdog_kunit.c
-new file mode 100644
-index 000000000000..13bef4a243eb
---- /dev/null
-+++ b/kernel/watchdog_kunit.c
-@@ -0,0 +1,452 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Per-patch KUnit unit & white-box tests for arm64 hardlockup detection and
-+ * debuggability extensions (Patches 1..6).
-+ */
-+
-+#include <kunit/test.h>
-+#include <kunit/visibility.h>
-+#include <linux/cpuhotplug.h>
-+#include <linux/cpumask.h>
-+#include <linux/errno.h>
-+#include <linux/jiffies.h>
-+#include <linux/ktime.h>
-+#include <linux/module.h>
-+#include <linux/nmi.h>
-+#include <linux/perf_event.h>
-+#include <linux/types.h>
-+#include <linux/watchdog.h>
-+#ifdef CONFIG_ARM64
-+#include <asm/paravirt.h>
-+#endif
-+#if IS_ENABLED(CONFIG_ARM_PMUV3)
-+#include <linux/perf/arm_pmuv3.h>
-+#endif
-+
-+MODULE_IMPORT_NS("EXPORTED_FOR_KUNIT_TESTING");
-+
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
-+/* Patch 1: Normal hrtimer progress resets consecutive touch counter */
-+static void p1_touch_budget_normal_advance_test(struct kunit *test)
-+{
-+	unsigned int consec = 2;
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(true, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 0U);
-+}
-+
-+/* Patch 1: Consecutive touches saturate at budget and support runtime increase */
-+static void p1_touch_budget_exhaustion_test(struct kunit *test)
-+{
-+	unsigned int consec = 0;
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 1U);
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 2U);
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 3U);
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_touch_budget_allow(false, &consec, 3, false));
-+	KUNIT_EXPECT_EQ(test, consec, 3U);
-+
-+	/* Raising budget at runtime from 3 to 4 grants one more exemption */
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 4, false));
-+	KUNIT_EXPECT_EQ(test, consec, 4U);
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_touch_budget_allow(false, &consec, 4, false));
-+}
-+
-+/* Patch 1: Budget == 0 preserves legacy unlimited touch exemptions */
-+static void p1_touch_budget_zero_unlimited_test(struct kunit *test)
-+{
-+	unsigned int consec = 0;
-+	int i;
-+
-+	for (i = 0; i < 10; i++)
-+		KUNIT_EXPECT_TRUE(test,
-+				  watchdog_touch_budget_allow(false, &consec,
-+							      0, false));
-+	KUNIT_EXPECT_EQ(test, consec, 0U);
-+}
-+
-+/* Patch 1: Active KGDB debugger session stays exempt past budget */
-+static void p1_touch_budget_debugger_exempt_test(struct kunit *test)
-+{
-+	unsigned int consec = 5;
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_touch_budget_allow(false, &consec, 2, true));
-+	KUNIT_EXPECT_EQ(test, consec, 5U);
-+}
-+#endif /* CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER */
-+
-+#if defined(CONFIG_ARM64) && defined(CONFIG_PARAVIRT)
-+/* Patch 2: Steal-time pause threshold (2/5 * watchdog_thresh) & 1s floor */
-+static void p2_arm64_pv_steal_thresh_calc_test(struct kunit *test)
-+{
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(0), NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(1), NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(2), NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(10),
-+			4ULL * NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, arm64_pv_steal_thresh_ns(20),
-+			8ULL * NSEC_PER_SEC);
-+}
-+
-+/* Patch 2: Split-burst steal accumulation, 1s+4s freeze, overcommit & rollback */
-+static void p2_arm64_pv_steal_pause_detection_test(struct kunit *test)
-+{
-+	u64 last_steal = 0, last_mono = 0, accum = 0;
-+	bool inited = false;
-+	u64 thresh = 4ULL * NSEC_PER_SEC;
-+	int i;
-+
-+	/* First sample initializes baseline without false positive */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(20ULL * NSEC_PER_SEC,
-+						      100ULL * NSEC_PER_SEC,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+	KUNIT_EXPECT_TRUE(test, inited);
-+	KUNIT_EXPECT_EQ(test, last_steal, 20ULL * NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Steady 5% trickle steal stays below burst gate */
-+	for (i = 1; i <= 30; i++) {
-+		u64 s = (20ULL * NSEC_PER_SEC) + (u64)i * 200000000ULL;
-+		u64 m = (100ULL * NSEC_PER_SEC) + (u64)i * 4ULL * NSEC_PER_SEC;
-+
-+		KUNIT_EXPECT_FALSE(test,
-+				   arm64_pv_steal_check_pause(s, m, &last_steal,
-+							      &last_mono,
-+							      &accum, &inited,
-+							      thresh));
-+	}
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Sustained 50% overcommit must not accumulate into a false pause */
-+	for (i = 1; i <= 5; i++) {
-+		u64 s = last_steal + 2ULL * NSEC_PER_SEC;
-+		u64 m = last_mono + 4ULL * NSEC_PER_SEC;
-+
-+		KUNIT_EXPECT_FALSE(test,
-+				   arm64_pv_steal_check_pause(s, m, &last_steal,
-+							      &last_mono,
-+							      &accum, &inited,
-+							      thresh));
-+	}
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* 1s normal execution followed by a 4s host freeze triggers */
-+	KUNIT_EXPECT_TRUE(test,
-+			  arm64_pv_steal_check_pause(last_steal + 4ULL * NSEC_PER_SEC,
-+						     last_mono + 5ULL * NSEC_PER_SEC,
-+						     &last_steal, &last_mono,
-+						     &accum, &inited, thresh));
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Split host pause across two callers (2.2s + 2.2s >= 4.0s) triggers */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(last_steal + 2200000000ULL,
-+						      last_mono + 2210000000ULL,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+	KUNIT_EXPECT_TRUE(test,
-+			  arm64_pv_steal_check_pause(last_steal + 2200000000ULL,
-+						     last_mono + 2210000000ULL,
-+						     &last_steal, &last_mono,
-+						     &accum, &inited, thresh));
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+
-+	/* Back-to-back caller in same tick observes zero remaining delta */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(last_steal, last_mono + 1000ULL,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+
-+	/* Live-migration steal counter rollback resets baseline cleanly */
-+	KUNIT_EXPECT_FALSE(test,
-+			   arm64_pv_steal_check_pause(1ULL * NSEC_PER_SEC,
-+						      last_mono + NSEC_PER_SEC,
-+						      &last_steal, &last_mono,
-+						      &accum, &inited, thresh));
-+	KUNIT_EXPECT_EQ(test, last_steal, 1ULL * NSEC_PER_SEC);
-+	KUNIT_EXPECT_EQ(test, accum, 0ULL);
-+}
-+#endif
-+
-+#if IS_REACHABLE(CONFIG_WATCHDOG_CORE)
-+struct mock_wdt_ctx {
-+	int stop_calls;
-+	int ret_code;
-+};
-+
-+static int mock_wdt_start(struct watchdog_device *wdd)
-+{
-+	return 0;
-+}
-+
-+static int mock_wdt_stop(struct watchdog_device *wdd)
-+{
-+	struct mock_wdt_ctx *ctx = watchdog_get_drvdata(wdd);
-+
-+	ctx->stop_calls++;
-+	return ctx->ret_code;
-+}
-+
-+static const struct watchdog_ops mock_wdt_ops = {
-+	.owner = THIS_MODULE,
-+	.start = mock_wdt_start,
-+	.stop = mock_wdt_stop,
-+};
-+
-+/* Patch 3: WDOG_STOP_ON_PANIC bit & module-parameter override policy */
-+static void p3_watchdog_stop_on_panic_policy_test(struct kunit *test)
-+{
-+	struct watchdog_device wdd = { };
-+
-+	KUNIT_EXPECT_FALSE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+	watchdog_stop_on_panic(&wdd);
-+	KUNIT_EXPECT_TRUE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* -1 preserves driver opt-in */
-+	watchdog_apply_stop_on_panic_policy(&wdd, -1);
-+	KUNIT_EXPECT_TRUE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* 0 forces policy off */
-+	watchdog_apply_stop_on_panic_policy(&wdd, 0);
-+	KUNIT_EXPECT_FALSE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* 1 forces policy on for atomic-safe drivers */
-+	watchdog_apply_stop_on_panic_policy(&wdd, 1);
-+	KUNIT_EXPECT_TRUE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+
-+	/* 1 must not enable non-atomic drivers */
-+	clear_bit(WDOG_STOP_ON_PANIC, &wdd.status);
-+	clear_bit(WDOG_ATOMIC_PANIC_STOP, &wdd.status);
-+	watchdog_apply_stop_on_panic_policy(&wdd, 1);
-+	KUNIT_EXPECT_FALSE(test, test_bit(WDOG_STOP_ON_PANIC, &wdd.status));
-+}
-+
-+/* Patch 3: Atomic panic stop handler clears both RUNNING and ACTIVE on success */
-+static void p3_watchdog_panic_handler_mock_test(struct kunit *test)
-+{
-+	struct mock_wdt_ctx ctx = { .stop_calls = 0, .ret_code = 0 };
-+	struct watchdog_device wdd = { .ops = &mock_wdt_ops };
-+
-+	watchdog_set_drvdata(&wdd, &ctx);
-+
-+	/* Inactive hardware watchdog is not stopped */
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 0);
-+
-+	/* Running hardware watchdog is stopped and bits cleared; nested panic is a no-op */
-+	set_bit(WDOG_HW_RUNNING, &wdd.status);
-+	set_bit(WDOG_ACTIVE, &wdd.status);
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 1);
-+	KUNIT_EXPECT_FALSE(test, watchdog_hw_running(&wdd));
-+	KUNIT_EXPECT_FALSE(test, watchdog_active(&wdd));
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 1);
-+
-+	/* Failed stop preserves WDOG_HW_RUNNING bit */
-+	ctx.ret_code = -EIO;
-+	set_bit(WDOG_HW_RUNNING, &wdd.status);
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), -EIO);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 2);
-+	KUNIT_EXPECT_TRUE(test, watchdog_hw_running(&wdd));
-+
-+	/* Active window during watchdog_stop() still triggers panic stop */
-+	ctx.ret_code = 0;
-+	clear_bit(WDOG_HW_RUNNING, &wdd.status);
-+	set_bit(WDOG_ACTIVE, &wdd.status);
-+	KUNIT_EXPECT_EQ(test, watchdog_handle_panic_device(&wdd), 0);
-+	KUNIT_EXPECT_EQ(test, ctx.stop_calls, 3);
-+	KUNIT_EXPECT_FALSE(test, watchdog_active(&wdd));
-+}
-+#endif /* CONFIG_WATCHDOG_CORE */
-+
-+#ifdef CONFIG_SMP
-+/* Patch 4: CPU hotplug AP stall state selector & step name lookup */
-+static void p4_cpuhp_ap_stall_state_and_name_test(struct kunit *test)
-+{
-+	const char *name;
-+
-+	/* Active callback overrides post-decremented teardown st->state */
-+	KUNIT_EXPECT_EQ(test,
-+			cpuhp_ap_stall_state(false, CPUHP_AP_ONLINE_DYN,
-+					     CPUHP_INVALID,
-+					     CPUHP_AP_ONLINE_DYN - 1),
-+			CPUHP_AP_ONLINE_DYN);
-+
-+	/* Idle multi-step fallback when no callback is currently active */
-+	KUNIT_EXPECT_EQ(test,
-+			cpuhp_ap_stall_state(false, CPUHP_INVALID,
-+					     CPUHP_AP_ONLINE_DYN,
-+					     CPUHP_TEARDOWN_CPU),
-+			CPUHP_TEARDOWN_CPU);
-+
-+	/* Single-callback mode fallback when no callback is currently active */
-+	KUNIT_EXPECT_EQ(test,
-+			cpuhp_ap_stall_state(true, CPUHP_INVALID,
-+					     CPUHP_AP_ONLINE_DYN,
-+					     CPUHP_TEARDOWN_CPU),
-+			CPUHP_AP_ONLINE_DYN);
-+
-+	name = cpuhp_ap_stall_step_name(CPUHP_TEARDOWN_CPU);
-+	KUNIT_ASSERT_NOT_NULL(test, name);
-+	KUNIT_EXPECT_NE(test, strcmp(name, "unnamed"), 0);
-+
-+	/* Out-of-bounds state safely falls back to "unnamed" */
-+	KUNIT_EXPECT_STREQ(test,
-+			   cpuhp_ap_stall_step_name((enum cpuhp_state)9999),
-+			   "unnamed");
-+}
-+#endif /* CONFIG_SMP */
-+
-+#if IS_ENABLED(CONFIG_ARM_PMUV3)
-+static void dummy_non_wdog_overflow(struct perf_event *event,
-+				    struct perf_sample_data *data,
-+				    struct pt_regs *regs)
-+{
-+}
-+
-+/* Patch 5: arm_pmuv3 watchdog cycle counter predicate rejects non-watchdog events */
-+static void p5_arm_pmuv3_watchdog_event_filter_test(struct kunit *test)
-+{
-+	struct perf_event *ev;
-+
-+	ev = kunit_kzalloc(test, sizeof(*ev), GFP_KERNEL);
-+	KUNIT_ASSERT_NOT_NULL(test, ev);
-+
-+	/* Arbitrary pinned kernel CPU_CYCLES event (e.g. rcutorture) -> false */
-+	ev->attach_state = 0;
-+	ev->attr.pinned = 1;
-+	ev->overflow_handler = dummy_non_wdog_overflow;
-+	ev->attr.type = PERF_TYPE_HARDWARE;
-+	ev->attr.config = PERF_COUNT_HW_CPU_CYCLES;
-+	KUNIT_EXPECT_FALSE(test, armv8pmu_is_watchdog_cycle_event(ev));
-+
-+	/* Task-attached userspace pinned cycle event -> false */
-+	ev->attach_state = PERF_ATTACH_TASK;
-+	KUNIT_EXPECT_FALSE(test, armv8pmu_is_watchdog_cycle_event(ev));
-+
-+	/* NULL overflow handler -> false */
-+	ev->attach_state = 0;
-+	ev->overflow_handler = NULL;
-+	KUNIT_EXPECT_FALSE(test, armv8pmu_is_watchdog_cycle_event(ev));
-+}
-+#endif /* CONFIG_ARM_PMUV3 */
-+
-+#ifdef CONFIG_LOCKUP_DETECTOR
-+/* Patch 6: nohz_full heartbeat FSM & live per-CPU register/kick/unregister */
-+static void p6_s4_nohz_heartbeat_stall_and_api_test(struct kunit *test)
-+{
-+	unsigned long saved = 10;
-+	unsigned long last_j = 1000;
-+	unsigned long thresh = 5 * HZ;
-+	bool warned = false;
-+	unsigned int cpu, kcpu;
-+	unsigned long b0, b1;
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						      &warned, 1000 + 2 * HZ,
-+						      thresh));
-+	KUNIT_EXPECT_EQ(test, saved, 11UL);
-+	KUNIT_EXPECT_EQ(test, last_j, 1000UL + 2 * HZ);
-+	KUNIT_EXPECT_FALSE(test, warned);
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						      &warned, 1000 + 6 * HZ,
-+						      thresh));
-+	KUNIT_EXPECT_FALSE(test, warned);
-+
-+	KUNIT_EXPECT_TRUE(test,
-+			  watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						     &warned, 1000 + 7 * HZ,
-+						     thresh));
-+	KUNIT_EXPECT_TRUE(test, warned);
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(11, &saved, &last_j,
-+						      &warned, 1000 + 8 * HZ,
-+						      thresh));
-+
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_hb_check_one(12, &saved, &last_j,
-+						      &warned, 1000 + 9 * HZ,
-+						      thresh));
-+	KUNIT_EXPECT_FALSE(test, warned);
-+
-+	/* Out-of-range CPU safety check */
-+	watchdog_nohz_heartbeat_register(nr_cpu_ids + 4);
-+	KUNIT_EXPECT_FALSE(test,
-+			   watchdog_nohz_heartbeat_is_registered(nr_cpu_ids));
-+
-+	/* Do not clobber an active live nohz heartbeat monitor */
-+	cpu = raw_smp_processor_id();
-+	if (watchdog_nohz_heartbeat_is_registered(cpu))
-+		kunit_skip(test, "CPU%u already has a live heartbeat monitor",
-+			   cpu);
-+
-+	watchdog_nohz_heartbeat_register(cpu);
-+	KUNIT_EXPECT_TRUE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-+
-+	/* Capture beats inside get_cpu()/put_cpu(), assert outside atomic ctx */
-+	kcpu = get_cpu();
-+	b0 = watchdog_nohz_heartbeat_read_beats(kcpu);
-+	watchdog_nohz_heartbeat_kick();
-+	b1 = watchdog_nohz_heartbeat_read_beats(kcpu);
-+	put_cpu();
-+	KUNIT_EXPECT_EQ(test, b1, b0 + 1);
-+
-+	watchdog_nohz_heartbeat_unregister(cpu);
-+	KUNIT_EXPECT_FALSE(test, watchdog_nohz_heartbeat_is_registered(cpu));
-+}
-+#endif /* CONFIG_LOCKUP_DETECTOR */
-+
-+static struct kunit_case watchdog_kunit_cases[] = {
-+#ifdef CONFIG_HARDLOCKUP_DETECTOR_COUNTS_HRTIMER
-+	KUNIT_CASE(p1_touch_budget_normal_advance_test),
-+	KUNIT_CASE(p1_touch_budget_exhaustion_test),
-+	KUNIT_CASE(p1_touch_budget_zero_unlimited_test),
-+	KUNIT_CASE(p1_touch_budget_debugger_exempt_test),
-+#endif
-+#if defined(CONFIG_ARM64) && defined(CONFIG_PARAVIRT)
-+	KUNIT_CASE(p2_arm64_pv_steal_thresh_calc_test),
-+	KUNIT_CASE(p2_arm64_pv_steal_pause_detection_test),
-+#endif
-+#if IS_REACHABLE(CONFIG_WATCHDOG_CORE)
-+	KUNIT_CASE(p3_watchdog_stop_on_panic_policy_test),
-+	KUNIT_CASE(p3_watchdog_panic_handler_mock_test),
-+#endif
-+#ifdef CONFIG_SMP
-+	KUNIT_CASE(p4_cpuhp_ap_stall_state_and_name_test),
-+#endif
-+#if IS_ENABLED(CONFIG_ARM_PMUV3)
-+	KUNIT_CASE(p5_arm_pmuv3_watchdog_event_filter_test),
-+#endif
-+#ifdef CONFIG_LOCKUP_DETECTOR
-+	KUNIT_CASE(p6_s4_nohz_heartbeat_stall_and_api_test),
-+#endif
-+	{}
-+};
-+
-+static struct kunit_suite watchdog_kunit_suite = {
-+	.name = "watchdog-hardlockup-debug",
-+	.test_cases = watchdog_kunit_cases,
-+};
-+
-+kunit_test_suite(watchdog_kunit_suite);
-+
-+MODULE_DESCRIPTION("KUnit tests for hardlockup debuggability extensions");
-+MODULE_LICENSE("GPL");
-diff --git a/lib/Kconfig.debug b/lib/Kconfig.debug
-index ad803ac4bd3a..ba7ac7b6e86f 100644
---- a/lib/Kconfig.debug
-+++ b/lib/Kconfig.debug
-@@ -2860,6 +2860,21 @@ config SYSCTL_KUNIT_TEST
- 
- 	  If unsure, say N.
- 
-+config WATCHDOG_KUNIT_TEST
-+	tristate "KUnit test for hardlockup watchdog debuggability extensions" if !KUNIT_ALL_TESTS
-+	depends on KUNIT
-+	depends on LOCKUP_DETECTOR || WATCHDOG_CORE || SMP || ARM_PMUV3 || (ARM64 && PARAVIRT)
-+	depends on WATCHDOG_CORE || !WATCHDOG_CORE
-+	default KUNIT_ALL_TESTS
-+	help
-+	  This builds the per-patch KUnit unit and white-box test suite
-+	  covering hardlockup touch budget limits, arm64 PV_TIME_ST guest
-+	  pause detection, WDOG_STOP_ON_PANIC policy, CPU hotplug AP stall
-+	  diagnostics, arm_pmuv3 cycle counter reservation, and cross-CPU
-+	  idle / nohz_full heartbeat monitoring.
-+
-+	  If unsure, say N.
-+
- config ERRSEQ_KUNIT_TEST
- 	tristate "KUnit test for errseq" if !KUNIT_ALL_TESTS
- 	depends on KUNIT
--- 
-2.32.0
+powerpc not supporting VSX in softirq context is a pre-existing issue in
+the kernel's powerpc support.
 
+The powerpc AES-CBC alignment finding, which was the only High finding,
+is the only really interesting one.  It looks to be a pre-existing bug
+that affects OpenSSL too, and it's well-hidden from the tests...  If it
+needs fixing, which it probably does, it will be a separate bugfix.
+
+- Eric
 
