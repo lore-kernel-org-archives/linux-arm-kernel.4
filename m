@@ -2,70 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359E9606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:36:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E482606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 10:36:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=agD5N9I5;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQOPvC5x
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Zu9f4Uov;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LzAUbK38
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:References:Message-ID:
-	Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:Resent-Date:
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:
+	Subject:To:From:Message-Id:Date:Content-Type:Mime-Version:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=; b=agD5N9I5fTKN1nxBj0WxuoVn83
-	Vy0aXtD8jY8eHDLMdbUxEbgNz2aTyOosbOcA3CwynZ36hXWSZ/TGAXTIikzxpSgMiy95Jlvn077RC
-	tF1SbIijcXoQqjRfVWySD2d3Gsbyxjr/QY4DmOevaCr9iz8zgR3l9OYd26vKG1p54WZN7E29IGD1a
-	jy3mSNW82x0nrF2h+LDxNxExIkpb0GFAiFYurlQqnn6tzoARQHIEo6HwF9tj9D2lE3GB6d1fljlxF
-	eL4g/wnL1jy0yYvBHAAyAXPMLw+cLDvNC4K5z/HkQKDT/XxIqpTCLP3JFuV1dkfiA+XGOrS/Fw0Uo
-	OszfphiA==;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=; b=Zu9f4UovaEHT6pNNl7fihZvKvw
+	fXZdpldhrc6ndj1IDqIWDtJ/12dVMJ3PTcT5a7KnNbma8KIpf+ZcbaKmZoIKrq/W5WvEYbJ7Yzp40
+	tJBTjhf5ds+7dNaJxuLmf0I+KRDeI88Rz1UzmCpdrEDPRFakbgxH8n+6bTPvRwx6BYl4LCSHL6wtY
+	31X52eSVvInxwrfWw+Q5Yo9dzhw95ELemsnWYL+TxBkfNTd7ja1nr5o310WByNFZnjhNklKPlXCWS
+	DoHmlS6flwfSIDNHLQO9kQH1oe4YPJvN7aplULjhfnm2siwWsYUe6a3ueWEwL25Kk9PtG/9BQNRrB
+	x4AayvKg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi85F-00000001v4O-2mNT;
-	Mon, 28 Dec 2026 10:36:05 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xi85V-00000001v7C-29T4;
+	Mon, 28 Dec 2026 10:36:21 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi85D-00000001v4H-2Zpq
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 10:36:03 +0000
+	id 1xi85T-00000001v6T-3d3m;
+	Mon, 28 Dec 2026 10:36:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EE4A442282;
-	Mon, 28 Dec 2026 10:36:02 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CB81F000D9;
-	Mon, 28 Dec 2026 10:36:01 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with UTF8SMTP id 8945360623;
+	Mon, 28 Dec 2026 10:36:18 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 7B8C31F000D9;
+	Mon, 28 Dec 2026 10:36:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454162;
-	bh=7veupnFPqyhs9wJmYWO+cMiPbWrEGiWcjZgXa8j75kI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQOPvC5x+5DNEmWrPUUcRlBsunrXa8R3excFGHUsNmQh+YCB0lcU+RXg82L1OHQre
-	 VK+T7zjrTn1d5inWaE9zhre3QLfr7PYYxKW85h4V09IFjBSTlZEJfEQ8GFJGwuxJuL
-	 rSdlJcq8NvAmjnD7fq7DLD3iLWi/2SCS4JbtAwG6tTpSxuMOR7q6e36zdz6Qs04+5w
-	 2CXXIsVTX1Pdj4xfM9eo8fEvKj0USNEWFA3swKknCGnwQFAPlyAQmItQn9yU4Lw+eV
-	 ludC55IuP/NCnozn5ngzc/pwZJl0gAajQjMTHzRLt9Zptuj7cHWFHMdG2mVu5uEj5v
-	 F3OnpO1yq31eQ==
-Date: Mon, 28 Dec 2026 11:35:58 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: =?utf-8?B?QW5kcsOp?= Draszik <andre.draszik@linaro.org>
-Cc: Ulf Hansson <ulfh@kernel.org>, Alim Akhtar <alim.akhtar@samsung.com>, 
-	Rob Herring <robh@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Liam Girdwood <lgirdwood@gmail.com>, 
-	Mark Brown <broonie@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>, 
-	Peter Griffin <peter.griffin@linaro.org>, Tudor Ambarus <tudor.ambarus@linaro.org>, 
-	Alexey Klimov <alexey.klimov@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	linux-samsung-soc@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-pm@vger.kernel.org
-Subject: Re: [PATCH v9 5/9] pmdomain: samsung: use dev_err() instead of
- pr_err()
-Message-ID: <20261228-radical-important-badger-830dc6@quoll>
-References: <20261226-gs101-pd-v9-0-82aed26e3e52@linaro.org>
- <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+	s=k20260515; t=1798454178;
+	bh=qvoCcNO96chW2CYlt8XFncFq0bdTfBChx1xOAMO997s=;
+	h=Date:From:To:Subject:Cc:References:In-Reply-To;
+	b=LzAUbK38mcnG1WlUvvM4DCkUAjNqUCnuysJFSgE7vExtbHPac3MezTc6jnvfUt+Oj
+	 bKDgZyj+rtWIrpsf3Ce/dNeeIDQrb9v06gOMlYgZG5f2J723j7GXJriiOfnlN3IynF
+	 AcRnhr7780JV1ackvX4e4Q7rlyFGgzYIkTQAfaQAG+gSz1W0B/yIWTOWSyO8dlGH1N
+	 A0jxPMu1+1vwDWIGwyW8ibZJFHO2Mfacx6TnfDHrdLJlKBttU6MM4Z5QC+XNJUOP+4
+	 shBBKnE7mtKhqpm4nvThS7WFRGS1zUfKe6SX9XIn28KHNIko3m7UsmOeeSqocfr2HG
+	 uKzGkrASPeN1g==
 X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261226-gs101-pd-v9-5-82aed26e3e52@linaro.org>
+Mime-Version: 1.0
+Content-Type: multipart/signed;
+ boundary=e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e;
+ micalg=pgp-sha384; protocol="application/pgp-signature"
+Date: Mon, 28 Dec 2026 11:36:13 +0100
+Message-Id: <DNWASPLJ058G.IIXAHRCTNGVP@kernel.org>
+From: "Michael Walle" <mwalle@kernel.org>
+To: "Miquel Raynal" <miquel.raynal@bootlin.com>,
+ <Takahiro.Kuwano@infineon.com>
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+Cc: <broonie@kernel.org>, <liang.yang@amlogic.com>, <feng.chen@amlogic.com>,
+ <xianwei.zhao@amlogic.com>, <han.xu@nxp.com>, <conor.dooley@microchip.com>,
+ <valentina.fernandezalanis@microchip.com>, <daire.mcnamara@microchip.com>,
+ <haibo.chen@nxp.com>, <jyanchou@realtek.com>, <eleanor.lin@realtek.com>,
+ <mcoquelin.stm32@gmail.com>, <alexandre.torgue@foss.st.com>,
+ <pratyush@kernel.org>, <richard@nod.at>, <vigneshr@ti.com>,
+ <tudor.ambarus@linaro.org>, <rostedt@goodmis.org>, <mhiramat@kernel.org>,
+ <mathieu.desnoyers@efficios.com>, <nicolas.ferre@microchip.com>,
+ <alexandre.belloni@bootlin.com>, <claudiu.beznea@tuxon.dev>,
+ <matthias.bgg@gmail.com>, <angelogioacchino.delregno@collabora.com>,
+ <yogeshgaur.83@gmail.com>, <chris.packham@alliedtelesis.co.nz>,
+ <j.neuschaefer@gmx.net>, <michal.simek@amd.com>,
+ <thomas.petazzoni@bootlin.com>, <alvinzhou@mxic.com.tw>,
+ <chengminglin@mxic.com.tw>, <linux-spi@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
+ <imx@lists.linux.dev>, <linux-riscv@lists.infradead.org>,
+ <linux-stm32@st-md-mailman.stormreply.com>,
+ <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
+ <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
+ <openbmc@lists.ozlabs.org>
+X-Mailer: aerc 0.20.0
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com> <MA9PR03MB6724383B85555A20BB0A3B54A19326A@MA9PR03MB672438.eurprd03.prod.outlook.com> <874ic3564c.fsf@bootlin.com>
+In-Reply-To: <874ic3564c.fsf@bootlin.com>
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -76,55 +88,66 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-6.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Dec 26, 2026 at 08:28:58AM +0000, Andr=C3=A9 Draszik wrote:
-> dev_err() gives us more consistent error messages, which include the
-> device. Switch to using dev_err().
->=20
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@linaro.org>
-> Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-> Tested-by: Marek Szyprowski <m.szyprowski@samsung.com>
-> Signed-off-by: Andr=C3=A9 Draszik <andre.draszik@linaro.org>
-> ---
->  drivers/pmdomain/samsung/exynos-pm-domains.c | 12 ++++++++----
->  1 file changed, 8 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/pmdomain/samsung/exynos-pm-domains.c b/drivers/pmdom=
-ain/samsung/exynos-pm-domains.c
-> index 3005364fc8f5..7c0237aae31c 100644
-> --- a/drivers/pmdomain/samsung/exynos-pm-domains.c
-> +++ b/drivers/pmdomain/samsung/exynos-pm-domains.c
-> @@ -32,6 +32,7 @@ struct exynos_pm_domain_config {
->   */
->  struct exynos_pm_domain {
->  	struct regmap *regmap;
-> +	struct device *dev;
->  	struct generic_pm_domain pd;
->  	struct of_phandle_args parent;
->  	u32 local_pwr_cfg;
-> @@ -50,8 +51,9 @@ static int exynos_pd_power(struct generic_pm_domain *do=
-main, bool power_on)
->  	pwr =3D power_on ? pd->local_pwr_cfg : 0;
->  	err =3D regmap_write(pd->regmap, pd->configuration_reg, pwr);
->  	if (err) {
-> -		pr_err("Regmap write for power domain %s %sable failed: %d\n",
-> -		       domain->name, power_on ? "en" : "dis", err);
-> +		dev_err(pd->dev,
-> +			"Regmap write for power domain %s %sable failed: %d\n",
-> +			domain->name, power_on ? "en" : "dis", err);
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
 
-Your patch #2 seems to change it, so that should be squashed there. I
-wonder why I did not suggest it earlier, maybe the patchset had
-different layout?
+On Thu Dec 24, 2026 at 11:24 AM CET, Miquel Raynal wrote:
+>
+>>> >>>>> That being said, there is another angle to this: mode bits. At th=
+e
+>>> >>>>> moment, spi-nor just conflate both phases into the dummy phase,
+>>> >>>>> assuming they are only used for xip, which we don't support or ev=
+er
+>>> >>>>> intent to support. *But* the jedec standard says the controller
+>>> >>>>> shall tristate their output during dummy cycles, so they are not
+>>> >>>>> just wait states but also a turnaround time for bidirectional sig=
+nal
+>>> >>>>> lines (so you don't have two drivers on one signal line). So if a
+>>> >>>>> controller will tristate it's output the (conflated) mode bits mi=
+ght
+>>> >>>>> sample as random values. Thus I think we must not conflate the mo=
+de
+>>> >>>>> cycles and the dummy cycles. During mode cycles the controller ha=
+s
+>>> >>>>> to drive a known value on the bus; that is also what the standard
+>>
+>> Yes, this is a known issue. During 1-4-4 read, if the last 4 address
+>> bits match with the pattern, the device enters continuous mode [1].
+>
+> Aouch.
+>
+> This would require a lot more than just identifying the mode bits. It
+> requires a buffer attached to the dummy operation or, as hinted on the
+> wepage, 16 byte aligned reads (which is mostly fine in Linux I guess).
 
-Best regards,
-Krzysztof
+But that should be part of the controller, because it's clearly a
+workaround for controllers that doesn't support mode bits.
 
+-michael
+
+> I will have a look this afternoon, I saw the Cadence xspi also seems to
+> support mode bits. We will see if I can do something useful with it.
+
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI7nhIcbXdhbGxlQGtl
+cm5lbC5vcmcACgkQEic87j4CH/i+HwGAl6vhkgm/eaKfm1MljN9uEp8xUzqWPEQS
+8TWY6ksUpLN+g21J9BNJN5jJdU1Dwb8LAXwK3yiYQztlafvHnZcdA6zTZFWBbUnA
+nqnSP4ZBXiT0c19XalO0u39y10DaLYSmwMY=
+=vA2a
+-----END PGP SIGNATURE-----
+
+--e4f0c4f0a75a9fc9af0101f8318b400f4bcbb9c340e421a93e83c0cd2d8e--
 
