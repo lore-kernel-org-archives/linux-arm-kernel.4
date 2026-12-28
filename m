@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64986606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0F4606A683
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 22:22:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mjLBIJWM;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PWY4uT3w
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WWVo3TOp;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a95TteGD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Transfer-Encoding:
 	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:
 	Reply-To:Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BDJHGAirZlaCap8N9dBecfS4tz+BKcFOonCqDPvISR4=; b=mjLBIJWMFcA6PJ
-	mV2kfybG/HPsJOvFYL3MOm0EVn4zscm+P9XgXy1KKaWliJyC7yJS2aWTnAnFpwMviDQoOWM6YHlaw
-	IsGsYkpB3KdSXjDxoHuI6Nol5C0WQVvzWT4ktn2y3zcm05iaV31/wiWbMH8KuampprUlCIem3XbbR
-	BMhL75avtdQs5h05RU2QdvXIdQLF1exai1yhJIG5Uq/KT+X/bQodHe+goHE2CGNVOlArchX5BFSIl
-	z6y5w5mME7iWzF+ct0CJis2H1LJq/zhzJeMOtgldeH/dn6kwJT2gFPa363gTu3ZGpNQu5BO6EODY2
-	ScRQx0ziLV1AqRRIgOAw==;
+	List-Owner; bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=; b=WWVo3TOpWgIig/
+	wzWH6euP3rvo5c88zQ3gvmgBaNB2sIPdBIqrUtsHrpUr1C+qBiWaj9/Bt4Jv7O3znxg1hOyEX+uRj
+	ozZSaI9ePMhvPZHgOMknSt2kTaiu+YkMHUEBcb1l1VW/WFFYbAniwUdKIAd9E30GSEayQ9NomXZpu
+	pZGV+IYlMlgGN4VvorNVv47YfJd6J8g6FEJb1xgytp7cQBXFXjTSne3sNi3l/Yg6D/mafM8XnuGhN
+	jd9i4J5AntSN+/FbIjyBenQmjaP3HsgMmk8I700Hhgpw0f7ZCvM8mCcC7q+RHMqiA0yjLmaOLiZ4X
+	1cXJZbuOTrT/uwCtKswA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6w-000000030Xj-3Yag;
-	Mon, 28 Dec 2026 22:22:34 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xiJ6v-000000030VJ-3T2B;
+	Mon, 28 Dec 2026 22:22:33 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiJ6g-000000030LF-38C1
+	id 1xiJ6f-000000030KQ-1Ny4
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 22:22:18 +0000
+	Mon, 28 Dec 2026 22:22:17 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 30F1C611DD;
-	Mon, 28 Dec 2026 22:22:18 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F7A91F000DA;
+	by sea.source.kernel.org (Postfix) with ESMTP id 1B2434445A;
 	Mon, 28 Dec 2026 22:22:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9684B1F000DD;
+	Mon, 28 Dec 2026 22:22:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798496538;
-	bh=BDJHGAirZlaCap8N9dBecfS4tz+BKcFOonCqDPvISR4=;
+	s=k20260515; t=1798496537;
+	bh=oU3Ae3hr49uaoZ1iO6ALGoy09UsxHVVj3k2AXg938tE=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=PWY4uT3wt8hUWv7L1tigaSR3pB9s+xExKx4c/iOCnYlrBVUAjoFjTC65vzHBnfOmD
-	 jBmAT0QysWXJF+DcVwZ6h0Sox4gSco01ivjvgXXPYpstZWoaHC+ebt2EFerzThO1BK
-	 B/yMnrOZlAClb6IrDjn9nJDxmsvLHGm10V80IrkS75F88N3f5cAwfJRRiRfyF6sv4U
-	 L1EMwef7gBV0yRR0pdnkwI9m0mS+fmXsEVtqWTlw2j7P+5fVo+mYy1B5vxNvroyBtg
-	 fy/s93OYTP72SQtK9Ut2Bs2pS4WR8W8HO7SDRhDPP5mL6ScVz1k1mF/x9DIz4RkVGv
-	 SQrTjaBGu0gwg==
+	b=a95TteGD9MJxiPchSRGZAygqVJXHSLfEiIDH84zU1oD79KJxYNZa2i4k5qypU+62m
+	 UxBf3CxeDq4C4sAPsEB3LJ1583WLpwSJA6q8mB1CgLSY0lvTdH9nuXwbl+YVSVi6vl
+	 aBsOMjCUisvin3EdGiTlit2dXduJdUGxPxbmY7vuQCNdmg0qiPvbKSBGwmE2BWqyRM
+	 Xy1C0JqSo5YgMD0UhFKAJ5gaj21DEOvk/9DelD2SNTAreaBHjKfXjogd1KOBszzoqR
+	 jJrriZDRvliqsbIrwvaSE0qGteLvW6C3+7DNhetyP+fDmHn+/qsKRvdZ+S+XvGGtI9
+	 8nNP7cHlRXoDA==
 From: Eric Biggers <ebiggers@kernel.org>
 To: linux-crypto@vger.kernel.org
 Cc: Ard Biesheuvel <ardb@kernel.org>,
@@ -57,9 +57,9 @@ Cc: Ard Biesheuvel <ardb@kernel.org>,
 	Harald Freudenberger <freude@linux.ibm.com>,
 	Holger Dengler <dengler@linux.ibm.com>,
 	Eric Biggers <ebiggers@kernel.org>
-Subject: [PATCH 09/40] crypto: arm64/ghash-ce - Use 32-bit register for 'int rounds'
-Date: Mon, 28 Dec 2026 14:21:12 -0800
-Message-ID: <20261228222145.1157409-10-ebiggers@kernel.org>
+Subject: [PATCH 07/40] lib/crypto: aes-ccm: Add architecture hooks for stitched implementations
+Date: Mon, 28 Dec 2026 14:21:10 -0800
+Message-ID: <20261228222145.1157409-8-ebiggers@kernel.org>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228222145.1157409-1-ebiggers@kernel.org>
 References: <20261228222145.1157409-1-ebiggers@kernel.org>
@@ -84,74 +84,120 @@ X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Per AAPCS64, the upper 32 bits of registers holding 32-bit integer
-arguments are unspecified.  Zero-extend 'int rounds' in load_round_keys
-rather than relying on the upper 32 bits of x7 being zero, and use w7
-consistently in enc_block and pmull_gcm_enc_4x.
+arch/arm64/crypto/ has a "stitched" implementation of AES-CCM that does
+the AES-CBC-MAC and AES-CTR steps together.  To allow the library to use
+that code, add aes_ccm_encrypt_update_arch() and
+aes_ccm_decrypt_update_arch() hooks to lib/crypto/aes.c.  They are very
+similar to the AES-GCM update hooks.
 
-In practice, this bug was very unlikely to be hit with the existing
-callers in ghash-ce-glue.c.  On arm64, 32-bit loads zero the upper 32
-bits of the destination register.  'rounds' is always loaded directly
-from the u32 field ctx->aes_key.nrounds, with no adjacent field accessed
-that a compiler might coalesce into a 64-bit load.  Still, the assembly
-should comply with the ABI.
-
-'bytes' has the same bug.  A later commit will fix that separately.
+For now no one-shot hooks are provided.  Those are worth it for AES-GCM
+to get every last bit of performance; however, AES-CCM is not used as
+much, and only one architecture (arm64) optimizes AES-CCM specially
+anyway.  The update hooks are good enough to preserve the main benefit
+of arm64's stitched AES-CCM assembly code.
 
 Signed-off-by: Eric Biggers <ebiggers@kernel.org>
 ---
- arch/arm64/crypto/ghash-ce-core.S | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ lib/crypto/aes.c | 72 ++++++++++++++++++++++++++++++++++++++++--------
+ 1 file changed, 61 insertions(+), 11 deletions(-)
 
-diff --git a/arch/arm64/crypto/ghash-ce-core.S b/arch/arm64/crypto/ghash-ce-core.S
-index ba350d57fc766..68b2de8009e75 100644
---- a/arch/arm64/crypto/ghash-ce-core.S
-+++ b/arch/arm64/crypto/ghash-ce-core.S
-@@ -203,7 +203,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
- 	add		\tmp, \rk, #64
- 	ld1		{K0.4s-K3.4s}, [\rk]
- 	ld1		{K4.4s-K5.4s}, [\tmp]
--	add		\tmp, \rk, \rounds, lsl #4
-+	add		\tmp, \rk, \rounds, uxtw #4
- 	sub		\tmp, \tmp, #32
- 	ld1		{KK.4s-KM.4s}, [\tmp]
- 	.endm
-@@ -254,7 +254,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
- 	.macro		pmull_gcm_do_crypt, enc
- 	frame_push	1
+diff --git a/lib/crypto/aes.c b/lib/crypto/aes.c
+index 82410ed593f0e..50870703ce1c3 100644
+--- a/lib/crypto/aes.c
++++ b/lib/crypto/aes.c
+@@ -1855,6 +1855,45 @@ static inline void aes_gcm_fips_test(void)
+ #endif /* !CONFIG_CRYPTO_LIB_AES_GCM */
  
--	load_round_keys	x7, x6, x8
-+	load_round_keys	w7, x6, x8
+ #if IS_ENABLED(CONFIG_CRYPTO_LIB_AES_CCM)
++/*
++ * Hooks for optimized AES-CCM implementations, overridable by the architecture.
++ * They are called with len > 0 && len % AES_BLOCK_SIZE == 0.  I.e. they aren't
++ * expected to handle empty inputs or partial blocks, as those cases are handled
++ * by non-arch-specific code instead.
++ *
++ * mac is the CBC-MAC accumulator, unencrypted on both entry and exit.  For each
++ * plaintext block, encrypt mac and XOR the block into it.
++ *
++ * ctr is the big-endian counter block for the first block to process and must
++ * be advanced past the processed blocks.  Incrementing only the low 64 bits of
++ * ctr without carry suffices, as CCM's counter field is at most 8 bytes.
++ *
++ * Returning false causes the fallback implementation to be used instead.  In
++ * that case, mac and ctr must be left unmodified.
++ *
++ * These hooks are used only for en/decrypted data.  For the associated data
++ * aes_cbcmac_blocks() is called instead, so aes_cbcmac_blocks_arch() should be
++ * implemented too.
++ */
++#ifndef aes_ccm_encrypt_update_arch
++static bool aes_ccm_encrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					u8 mac[AES_BLOCK_SIZE],
++					u8 ctr[AES_BLOCK_SIZE],
++					const struct aes_enckey *key)
++{
++	return false;
++}
++#endif
++#ifndef aes_ccm_decrypt_update_arch
++static bool aes_ccm_decrypt_update_arch(u8 *dst, const u8 *src, size_t len,
++					u8 mac[AES_BLOCK_SIZE],
++					u8 ctr[AES_BLOCK_SIZE],
++					const struct aes_enckey *key)
++{
++	return false;
++}
++#endif
++
+ int aes_ccm_preparekey(struct aes_ccm_key *key, const u8 *in_key,
+ 		       size_t key_len, size_t authtag_len)
+ {
+@@ -2004,7 +2043,7 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
+ 						 size_t len, bool enc)
+ {
+ 	size_t partial_len = ctx->partial_len;
+-	size_t n, nblocks;
++	size_t n;
  
- 	ld1		{SHASH.2d}, [x3], #16
- 	ld1		{HH.2d-HH4.2d}, [x3]
-@@ -354,7 +354,7 @@ SYM_FUNC_END(pmull_ghash_update_p64)
- 	ld1		{KS0.16b}, [x5]
- 	mov		KS0.s[3], w11
+ 	if (unlikely(len == 0))
+ 		return;
+@@ -2049,16 +2088,27 @@ static __always_inline void aes_ccm_crypt_update(struct aes_ccm_ctx *ctx,
  
--	enc_block	KS0, x7, x6, x12
-+	enc_block	KS0, w7, x6, x12
- 
- 	ext		XL.16b, XL.16b, XL.16b, #8
- 	rev64		XL.16b, XL.16b
-@@ -538,7 +538,7 @@ SYM_FUNC_START_LOCAL(pmull_gcm_enc_4x)
- 	enc_qround	KS0, KS1, KS2, KS3, \key
- 	.endr
- 
--	tbnz		x7, #2, .Lnot128
-+	tbnz		w7, #2, .Lnot128
- 	.subsection	1
- .Lnot128:
- 	ld1		{K8.4s-K9.4s}, [x10], #32
-@@ -549,7 +549,7 @@ SYM_FUNC_START_LOCAL(pmull_gcm_enc_4x)
- 	.irp		key, K8, K9
- 	enc_qround	KS0, KS1, KS2, KS3, \key
- 	.endr
--	tbz		x7, #1, .Lout192
-+	tbz		w7, #1, .Lout192
- 	b		.Lout256
- 	.previous
- 
+ 	if (len >= AES_BLOCK_SIZE) {
+ 		n = round_down(len, AES_BLOCK_SIZE);
+-		nblocks = len / AES_BLOCK_SIZE;
+-		if (enc)
+-			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
+-					  nblocks, /* enc_before= */ true,
+-					  /* enc_after= */ false);
+-		aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
+-		if (!enc)
+-			aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
+-					  nblocks, /* enc_before= */ true,
+-					  /* enc_after= */ false);
++		if (enc) {
++			if (unlikely(!aes_ccm_encrypt_update_arch(
++				    dst, src, n, ctx->mac, ctx->ctr,
++				    &ctx->key->aes))) {
++				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, src,
++						  n / AES_BLOCK_SIZE,
++						  /* enc_before= */ true,
++						  /* enc_after= */ false);
++				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
++			}
++		} else {
++			if (unlikely(!aes_ccm_decrypt_update_arch(
++				    dst, src, n, ctx->mac, ctx->ctr,
++				    &ctx->key->aes))) {
++				aes_ctr(dst, src, n, ctx->ctr, &ctx->key->aes);
++				aes_cbcmac_blocks(ctx->mac, &ctx->key->aes, dst,
++						  n / AES_BLOCK_SIZE,
++						  /* enc_before= */ true,
++						  /* enc_after= */ false);
++			}
++		}
+ 		dst += n;
+ 		src += n;
+ 		len -= n;
 -- 
 2.98.0
 
