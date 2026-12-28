@@ -2,107 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4EB606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 12:54:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A47F606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 12:55:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=kMKChkFR;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KApMkpXM
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NB/I+ReV;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NG9dkXQS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
-	:List-Post:List-Archive:List-Unsubscribe:List-Id:Content-Type:To:Subject:
-	Message-ID:Date:MIME-Version:From:Reply-To:Cc:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
-	Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
-	List-Unsubscribe-Post:List-Owner;
-	bh=eef4i340wJyUs6DxTuq8YtjbIB3HGdLUPRmF0RrXsO4=; b=kMKChkFRUWLT1jibLWaXwUhpW3
-	N13yWMsqLissVSCM4es72+54RsEsxOcQv6Za9QTyGE6yol9pucxsBWlTVerpWIuajQZqzlI7M0I3W
-	bV994KYOJ4O+aCchQYKUvOHL+mraF5u9holUBU8fxj3RFbW1vzkg5eWhuAaQDaKDFPW2RyszNez2X
-	mEufOkbCNlsr6ZjGeTXqMl5qSficttzzn77x6pBXs06CrmPOzIBvRXXLw5+dZz8uk1hOoFoGoH1pG
-	qySUa/oKX/T/GS5lM6qREjrf2MY9Q5iYBWLVipA1Y+fZhth6QIdzWO/Ji/leajizdg+OlkYQLiGx4
-	b3SWrrZQ==;
+	:List-Post:List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:
+	In-Reply-To:Cc:To:From:Subject:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
+	List-Owner; bh=ffi965sPsB4EKcRp4W+cMV873m/zWweU0N/6AosB44E=; b=NB/I+ReV6WIajT
+	ZOOaaaAskPWDqN11y3o6C8eS2cOqOfvutIhTj9wV2brgKVAsC11d2pZuEThtiVyBFPifmyTgB1vUQ
+	pkp/M2+tPLahouWDpINcyj+/jDO8a9k6E9K29lADmdkCbN34ZKkdNmNxSORBcnillPdhmabNq46Uu
+	7uLdcCoZx0pEfooPQvfy6eLrfsDRhVymQq8Zl4bX6+sq5dXy8dH7zFyO7ahvqBTxnNtFp4vzVi+ZB
+	1VgkqTr0P4HSqs7jjAXz3vXCByQLrNivmRy1ASaAAQJbU0kK9FGA6a8ESRe27t2gMiD3NhCv7mY4l
+	0XDP6mt9eOf/h30QnWzQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAFQ-00000002Fc7-1dWo;
-	Mon, 28 Dec 2026 12:54:44 +0000
-Received: from mail-lr2-x07.google.com ([2a00:1450:4864:38::7])
+	id 1xiAFp-00000002Fi2-2Gsx;
+	Mon, 28 Dec 2026 12:55:09 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiAFO-00000002FbL-2Ois
-	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 12:54:43 +0000
-Received: by mail-lr2-x07.google.com with SMTP id 38308e7fff4ca-3c290cda39bso27756671fa.0
-        for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 04:54:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798462480; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ollY/aAP5tBMgjvoBynKqQhkAvoJHSpR5QkZ56O3BXxjM/yAPEgClJbL05dtyIbysx
-         7NHxaIhuPcNvtmPqNlntLulMsK03PSobnWL6H9sbQ4hzLL0sf4+djw20POij2tws4f2I
-         YUvvLN2MBQHFGe60J3ob3YH0y/h72KNRsUEd462bkrj5IErB7CXAEhKaJOFUIjUpni4u
-         vqC3s+ZRyzwtML8QPS+9O09FmT/VsX+jW3rvaVXHAC+6H7ZxrLwolsAqM6Z5slyh5JBI
-         rR6YNkIU/a//FHA13CZDCL8Yjb73vEoGgZiHk0aeJ0mnXW8g64U0JcHyDwT5N84AdxsW
-         XyMg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=eef4i340wJyUs6DxTuq8YtjbIB3HGdLUPRmF0RrXsO4=;
-        fh=8vNO1dkkRYv2WCqrndXkrgBOYNK44ZQ6URpdFRIB6Ck=;
-        b=J9lv2d0+UyMsPA4h897hattSCFw9cRYR+OkIjQbi2+bEju9gCk9rrEE3qd+6ZtFyJo
-         DFL4W1rvfYnn8UqgZh3TSOEPNh3o+kpkI9pE+DKM8B1fkWt/mq9IK2sqWNSPc+MCLHnB
-         0td0Q4O+VfCHjhF1XX87GzRJBkLuc7ja+4Jgki75Uo0FPd1N3Xj4rQG4bIjEqdv/3G5b
-         4gq67gkjIymrnyQOJP1ftiKlNrOyAx4h29+xk+mkaqREiKsPKUSZ37BKpZQSENkd0gDa
-         ZZVK+6vVAtyFa9/WUAqfT4FA+mYKKrKF25k3SFuODhCmh+uoSIBSKq36CWs+DRro88Av
-         Q+XA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798462480; x=1799067280; darn=lists.infradead.org;
-        h=content-type:to:subject:message-id:date:mime-version:from:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=eef4i340wJyUs6DxTuq8YtjbIB3HGdLUPRmF0RrXsO4=;
-        b=KApMkpXMPiPtZU829B5ZaYwdtoGWIe6mCTmNwNJstebVB5z6yPIZ325B+DrLdaUX40
-         t82St974brxioF2W9zIPPfIucmG9jDUjP7BWZMJoCF8NsyV9/ill/klLSaYeuJItZX6M
-         HceOI4etMo+jNuoRHaWg+s/sNMO+MEYC3EUYgMauiKrVmgQwdG4QOI7aV/qM6DjJjjrv
-         rYN4dYruZeJol1ocPeHMa6ojy3Ay6nZamH08IlWM2VCHtL4QF4ynvW5jggIuFSNiRTxy
-         lcZjdFq/HPjhP3h8+hKA2ofiAnbtgNxmhs9UuGXXS/VrGBA8+zlmb4qV9igFd8J8bFhh
-         +dYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798462480; x=1799067280;
-        h=content-type:to:subject:message-id:date:mime-version:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eef4i340wJyUs6DxTuq8YtjbIB3HGdLUPRmF0RrXsO4=;
-        b=EzoTug5UkU4P3kV9eaF/H2nSW9K4Z2vintowJbKogOHePU8Jl2eKEtPa/jVGjZRDyn
-         Zg9PYtTN4P6H4vxmL2d3hpzhPXgH4HgGkMWEL0Drh8cWSybG7zfXX6OiDfAXH7SPzPlo
-         jApO/NSXLBVhZgqHB6KFhmFM7lorTVKLz372I+Wf8PGXTO4dfaYw7IFJUUBWvPi7dA8h
-         9tsQK4dYb5dNWacxCheT75mdn/SMSQ0nEFg/X5RtsHYfPCP+gFgupkucrAGdK6KTO03C
-         PLvS23IzkpFgTcQLMgdNuROU1l0kJw98x5IBNrHjv/hAIPD5CjVFubyyFo2Vp9+oy5rK
-         iFkg==
-X-Gm-Message-State: AB4q+uGAWMIorSRuBrC+zvMxNVJYvZ5UoMoJ3HulK6dh4hnxJLYVbM3a
-	eQJqCx7HRhnHNNflLlwrTBW8t1+JLkWANHEzhDjqjPL1x6Baajow70aVFyds5kFS/VKBtqjuT4K
-	OE1BEs8Pq/W+F2z2/c95G/5U+GHkiR2UKU9oFYv6Q+jhmfKk=
-X-Gm-Gg: AZFdTZcbLmoNE8t2BqrhInoqlRQ6HA3TXZ8s+l7DHAGojbdmEBQUjTipa8GUOlnApgh
-	Z8DQUf44qRSELDwU7SEzgl9K2n05B9e8765RiVQ1v3sH9JNhdH1nqSGjbIlQauwyCadntRnXwvo
-	1EMBm4t68E93Wgh1n3VmIYaZgh0s75GC0cQJjb6NBiPZljTVGGQW04esRoODd3nP4mbBe3meAxv
-	y+d4JWvodX2+SixektaJk3PPb3nC83YXxz2iDbfBPIx1V/XgzOOZjrPilzOQNIV+iMy+FneV//B
-	+G2j9hQsRMWS4DIMmUFe9NtG7mNFfInLGanu73oN471onCvWtLSrY4f3vE2bTVZKsK7LAh7J63P
-	jLRwvyrvJd7U9jP7olQ/XaYXXrDDGc1NuujUOzA2zRe95BxT+2EOXgNTgnDlCxCujBvbi0lMdYR
-	2R9om2B4JRXQy6bWrCjXM2qFRVXvNx1L1yn/qR
-X-Received: by 2002:a2e:a813:0:b0:3ab:3bf3:1606 with SMTP id
- 38308e7fff4ca-3c255abcc66mr48148411fa.24.1798462479948; Mon, 28 Dec 2026
- 04:54:39 -0800 (PST)
-Received: from 406964657835 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 28 Dec 2026 04:54:38 -0800
-From: Bingxian Yan <yanbingxian86@gmail.com>
-X-Mailer: git-send-email 2.98.0
+	id 1xiAFo-00000002FhO-0fUB;
+	Mon, 28 Dec 2026 12:55:08 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 9AF6343843;
+	Mon, 28 Dec 2026 12:55:07 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B0C61F000DA;
+	Mon, 28 Dec 2026 12:55:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798462507;
+	bh=ffi965sPsB4EKcRp4W+cMV873m/zWweU0N/6AosB44E=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=NG9dkXQSRZgUVeUBEh1EXXdMkZ/gJOYw2RZ1ud/lEBmeaETQV8bPUCKXA40VrUKiJ
+	 6NyH4cfGu4hiamTRrJLRDFXEbt+M5fTuv1EAOc+T8x4m08v3bmLy9m/bwXmQBf4EiU
+	 3BmayKtDYuK/6Hjlq6h83g1im+4Q8Xgr0cnuk2fJMfMR4wdNsiXiJsvzQ4BowuDaJ/
+	 fJbB3HQGCbwyD+WCDwTK9ZYn5+bTfObShHQjeTaSsq6xZRNNzm2+Bvkc7rb4ehTolI
+	 lDxiOGKXxgkYWMVTwvAQTDCtDDklaIkEY8icwTQGHgLKhH2awmoTEQyvM/cW0noj77
+	 HhkyDyp34CfGg==
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 04:54:38 -0800
-X-Gm-Features: Aa3M54qlVLziEyptbrjncv-DgPbsoHZNVHY_yZoLl7JZqoyQs_X8Ey3L5ryySU0
-Message-ID: <CAKoTxXNPpe4PGy_X4gKEmvsfmtX3mDqd-vW2qRvBHCMBvFCsUQ@mail.gmail.com>
-Subject: [PATCH] drm/imx/dc: use clipped framebuffer address
-To: linux-arm-kernel@lists.infradead.org
-Content-Type: text/plain; charset="UTF-8"
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_045442_628924_5223E8AB 
-X-CRM114-Status: GOOD (  10.07  )
-X-Spam-Score: -0.8 (/)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v2 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Cheng Li <cheng.li@amlogic.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org, 
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+ khilman@baylibre.com, jbrunet@baylibre.com, 
+ martin.blumenstingl@googlemail.com, maarten.lankhorst@linux.intel.com, 
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch, 
+ linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com>
+ <20261228-cvbs-community-v2-1-aae2a041b48b@amlogic.com>
+Date: Mon, 28 Dec 2026 13:55:03 +0100
+Message-Id: <179846250314.103090.3795572184682660547.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,52 +75,102 @@ List-Help: <mailto:linux-arm-kernel-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-arm-kernel>,
  <mailto:linux-arm-kernel-request@lists.infradead.org?subject=subscribe>
 Sender: "linux-arm-kernel" <linux-arm-kernel-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
-	DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-19.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_AU,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dc_plane_atomic_check() calls drm_atomic_helper_check_plane_state(), and
-the update path already uses the clipped source width and height.  The
-framebuffer address is still calculated from the unclipped source
-position, so the alignment check and the programmed base address do not
-match the visible rectangle.
+On 2026-12-28 05:11 +0000, Cheng Li wrote:
+> From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> 
+> Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+> bindings for this IP.
+> 
+> The VDAC clock is part of the VPU clock tree and is currently managed
+> by the DRM CVBS encoder through the VPU node, so this binding does not
+> describe a clock for the PHY.
+> 
+> Also declare the compatible for the S4 SoC, which shares the same
+> programming interface.
+> 
+> Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+> ---
+>  .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 90 ++++++++++++++++++++++
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  |  9 +++
+>  2 files changed, 99 insertions(+)
 
-Use drm_fb_dma_get_gem_clipped_addr() in both places.
+This needs a lot of fixes...
 
-Signed-off-by: Bingxian Yan <yanbingxian86@gmail.com>
----
- drivers/gpu/drm/imx/dc/dc-plane.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> new file mode 100644
+> index 0000000000000..e759890563f0c
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> @@ -0,0 +1,90 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +# Copyright (C) 2026 Amlogic, Inc. All rights reserved
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic Meson Composite Video Baseband Signal DAC
+> +
+> +maintainers:
+> +  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> +
+> +description: |+
+> +  On Meson8 and Meson8b SoCs the CVBS DAC node should be the child of a
+> +  syscon node with the required property:
+> +
+> +  compatible = "amlogic,meson-hhi-sysctrl", "simple-mfd", "syscon"
 
-diff --git a/drivers/gpu/drm/imx/dc/dc-plane.c
-b/drivers/gpu/drm/imx/dc/dc-plane.c
-index 62dd0576fadc..35eb5039f5ac 100644
---- a/drivers/gpu/drm/imx/dc/dc-plane.c
-+++ b/drivers/gpu/drm/imx/dc/dc-plane.c
-@@ -65,7 +65,7 @@ static int
-dc_plane_check_max_source_resolution(struct drm_plane_state *state)
- static int dc_plane_check_fb(struct drm_plane_state *state)
- {
- 	struct drm_framebuffer *fb = state->fb;
--	dma_addr_t baseaddr = drm_fb_dma_get_gem_addr(fb, state, 0);
-+	dma_addr_t baseaddr = drm_fb_dma_get_gem_clipped_addr(fb, state, 0);
+Not relevant
 
- 	/* base address alignment */
- 	if (baseaddr & 0x3) {
-@@ -146,7 +146,7 @@ dc_plane_atomic_update(struct drm_plane *plane,
-struct drm_atomic_commit *state)
- 	src_w = drm_rect_width(&new_state->src) >> 16;
- 	src_h = drm_rect_height(&new_state->src) >> 16;
+> +
+> +  On GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is the child of a
+> +  syscon node with the required property:
+> +
+> +  compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon"
 
--	baseaddr = drm_fb_dma_get_gem_addr(fb, new_state, 0);
-+	baseaddr = drm_fb_dma_get_gem_clipped_addr(fb, new_state, 0);
+Not relevant
 
- 	fu_ops = dc_fu_get_ops(dplane->fu);
+> +
+> +  Refer to the bindings described in
+> +  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+> +
+> +  On S4 the CVBS DAC registers are located in the ANACTRL register area
+> +  which is not modeled as a syscon. The CVBS DAC node is then a standalone
+> +  node with its own reg property describing the VDAC registers.
+> +
+> +properties:
+> +  $nodename:
+> +    pattern: "^video-dac@[0-9a-f]+$"
+
+Drop
+
+> +
+> +  compatible:
+> +    items:
+> +      - enum:
+> +          - amlogic,meson8-cvbs-dac
+> +          - amlogic,meson8b-cvbs-dac
+> +          - amlogic,meson-gxbb-cvbs-dac
+> +          - amlogic,meson-gxl-cvbs-dac
+> +          - amlogic,meson-g12a-cvbs-dac
+> +          - amlogic,meson-s4-cvbs-dac
+> +      - const: amlogic,meson-cvbs-dac
+
+You should use proper SoC-specific compatibles.
+
+Best regards,
+Krzysztof
 
 -- 
-2.98.0
+Krzysztof Kozlowski <krzk@kernel.org>
 
