@@ -2,89 +2,89 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA82D606A31F
-	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 21:01:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41AF6606A31F
+	for <linux-arm-kernel@archiver.kernel.org>; Mon, 28 Dec 2026 21:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t3/C/3E6;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=A1pcTcoD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JRAP3fMc;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dycqcfEd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:List-Subscribe:List-Help
 	:List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References
 	:Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Unsubscribe-Post:
-	List-Owner; bh=BEe7lEJGLbt8svv3dmKV8i8y0xx59CMAK/Rvgx5BxhM=; b=t3/C/3E6Gh+IaU
-	vVBFCr2cAOBe2YHXyqETPAOA/AqSuCMxuAPdx3zumtM4s+nOFJQiMQvsUFl0FAUG5j15/GPRtxDPr
-	LmYCrk7tquAaXBTbZNeixilU9JGarzVSZgoHTziazhjSIpKYpsRyqWEvOCTuajwdd8h/d/xCylVZt
-	FOthpx2KFT04+/Mc9zxXbDpuKqyaJuQ4Es3ie47aOF654jVWodbn/PFyLrzgVmaKMeqTHRHkBHjsT
-	fxm6L8HcJKSD/oEpl4ZXJm9kiT3C1yrpuvPfoYOP7ZId+wYy4wcfojX1hTsSUEbCEUZIGiLerIUiK
-	6cfW8sKixbXGZ4Ow60Og==;
+	List-Owner; bh=2pE9y9GOQit0Qr3Y+Frt7U0iZDN6RP9OQ2f8eP/McOg=; b=JRAP3fMcPc4sd6
+	tcDTWMeLz2WSI54XqlvpEnf2n9dsSNdoF7SgOlPzAUHDDEggvaCP/7jNNyHJIHKGxkeIb0QS3Ko02
+	HV/ldavKICNDOh+U0SAA+0iNvvKf+qMlNyVmNvmR0RcjnFSnIgp9jQg5gYaaLu5kI2VMq0SEptL/u
+	pp5F6ID2kL1fZSmu3gf5jWHp+FK/OXOcNA77oprR9wBkcWEfffAfE/fxzXGRn7gxUF1gvK4og6I0o
+	te18jNd8zn5t/ByLBjEQEmPaZJkdGAqkGDAtmlCR51AzF4ZBKgLlIZXKp/t5DRMsddqxb8vCShJUT
+	3yqUGxey25Qw3dLCXs3w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHqm-00000002s9u-1ijJ;
+	id 1xiHqm-00000002s9k-1GI8;
 	Mon, 28 Dec 2026 21:01:48 +0000
-Received: from mail-oo1-xc29.google.com ([2607:f8b0:4864:20::c29])
+Received: from mail-oo1-xc2a.google.com ([2607:f8b0:4864:20::c2a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiHqW-00000002s5M-09JI
+	id 1xiHqV-00000002s4n-1ozB
 	for linux-arm-kernel@lists.infradead.org;
-	Mon, 28 Dec 2026 21:01:33 +0000
-Received: by mail-oo1-xc29.google.com with SMTP id 006d021491bc7-71dfc4d5104so3273903eaf.1
+	Mon, 28 Dec 2026 21:01:32 +0000
+Received: by mail-oo1-xc2a.google.com with SMTP id 006d021491bc7-71d6627acb3so3329418eaf.0
         for <linux-arm-kernel@lists.infradead.org>; Mon, 28 Dec 2026 13:01:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798491691; x=1799096491; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798491690; x=1799096490; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=BEe7lEJGLbt8svv3dmKV8i8y0xx59CMAK/Rvgx5BxhM=;
-        b=A1pcTcoDw/cF/s0+iuT6Yvj1X6NgePHwzZUuqxy9WeW+thXyNge91NXYoQOEEkgLSx
-         va2/1zkbXbM3QND5spsYQdYoACXWnGyKCe5mOAorbPOjchbBmo0irdir4KI1KA4DUk/e
-         wRMlhFkElcy2tnjV8dctmu1i5tMe+Vp0avQ4mXZGTp3cA3T4J64mA3kM4J59lK2+Uc9t
-         aBtAGo+O78i9MQyapW1UMnZhq1USaAuBR5QjAxerk8bK40sQXnJMJJ85herAmg4NG4OC
-         +oA9S7jphSbBfT8Q/EkHOmZuCC9o9F90z4/Ha1VL9tfJnlCMzL5mLeplc3zZy2Izrkbg
-         yeeg==
+        bh=2pE9y9GOQit0Qr3Y+Frt7U0iZDN6RP9OQ2f8eP/McOg=;
+        b=dycqcfEd04dlUMixjHGjV2+iWcY+leEI2O7Vi3AN1uNiHymEoOSNBZX9i/NhwxS0nE
+         XI47tacsIjHW/7LW2gXjcamuGSXYURdCU2AVlmQR0m9LvDkmnf2omxdn0AMcnPmhWfn4
+         CTyB/SjRI7ZIfSnapxg5i3Lk8yjthbbOzRAya17007GtM9ZGP90EGFtD65npYdx8XDjs
+         pYvrEfvmLfwikrii41Vwo5rPCI0K00WPU/4FhChNf/ICKaW7bNQ8AchyItU2w7gdp7AU
+         SS/VEQpOmbahSXZYGIbJFMj+Suk54BavB2/N+AFNR25RCLUV6rbIfKCh9zEHYnXErIdT
+         PbMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798491691; x=1799096491;
+        d=1e100.net; s=20260707; t=1798491690; x=1799096490;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=BEe7lEJGLbt8svv3dmKV8i8y0xx59CMAK/Rvgx5BxhM=;
-        b=bg+8QRQDkNzx3ssXwLfy3vwovelm8zboI9kpPY19DAR+kCF55U+cFIaZdHDEYz6GDS
-         LofxRt2h29znlWmVOjK58jtm4Sz/zHmq4QVuiclXIM4e0Egnt35nCuYucZSJ3wbOwWvB
-         vi+EsJ6/9s87BjA8TYfwRbfS8AG3TSbHLfhOO8uokXOdQmKpnbySmVSz1LNlM54HU3g2
-         S5H/yEdkDEjJCQPFWnsno15kwSYX359rZSa7DePYKjUaIWKxTHM2WNKiHR6tUsGuFcCf
-         WHWD5M4vmVrbli3FhI4k3Qv1gKkgIId59MsW42gcO9tabOPP7Kzn3PVdEP7KKQp7jp/H
-         C/tw==
-X-Forwarded-Encrypted: i=1; AL+hErEqeiUcgP148PmjKumghSNssjkNaFqWyT4z8O/TmeGRQtZOZnyLqtWCHvRWrEd8F9xp7MZ8LR25OnJl30BpkVKv@lists.infradead.org
-X-Gm-Message-State: AB4q+uFdRsi+MpsBnF1+VJghbBacFD/t9kj8RjaX7z15+dvWEL0gJBR1
-	SCv0XCALuaJhifgn/TMss6PZZaFiVp1uVdVj6Wz3YDe45e6yZS7T/+/2
-X-Gm-Gg: AZFdTZdxRGGTgKNrk01Aohh1xCSgjI84O2WItJY7xZ82gqUHQKM+MaezXfw20dT+A3D
-	wRkKx552UG2l0gE6W9QoOAxufvgcLCiayhewgoJEYNFS7xgUuswqS844Hk/G+S4uNyU+IL5BiLI
-	dMLyNM3kF3jQB7T5GtmBlgahCMYB+MB2E0hKgv21+NqyJnQzLjn7+I70ziXZ01p51jCAUpy5dTS
-	RkzQ7xsAVbwC5hzXVwbyFWaPoMYnS6fZupH0psrzuhxX24d6s0wPIZqeSd1RVlCTgWKbd9ffVH7
-	TEhytfuXwtJWov3GFh2P0lj1Hvmfo1oKLCL1x+ubtqYVcrV0nyP54XwYRaV639OqLVVpG9J0xQa
-	gxGUU2N3L5aFp4LYIWJMQWMYEGgnGRjLuhrvKwFcXrasSGoF8TNjMVFnK90Cd35gUayiPz1CsAV
-	XqBp0D31EJFwWt4mMiOKzZSu8R6zqlDge+zsrm7UMsdqJCPcyVp2TmKrtWLuLFfssYSi3wF9LYR
-	WZRsdKh+oF1XFNavGDbwBUjJ1PwNKPdR4Ec2Cq3T7jTdDe/AXEUCPmW8v8ozgEuslcIibHxc9NR
-	Zij7mNqbms5gqr1mBkimFjcLAbPkUZFeHul4e0ix9fqE4v6Jt+kz1rQr/bzrm+rDfLTHeTEh69U
-	C07PwqdtktM9eUcObDNiFvu92lt+a72f8mlDYzycQKwW+/qaKhiC7C3PegVzu6dYLUQrNJG2UoV
-	nIP1/iZyvgavM1kU/kXuB2rg80fAZBCElC7HbCUdVveqFfEiCuHcXmTitv+yNbPYk2oCPPFxxq/
-	O+7
-X-Received: by 2002:a05:6820:1513:b0:73c:4ac4:7ef4 with SMTP id 006d021491bc7-73c4ac4807amr16735189eaf.14.1798491691226;
-        Mon, 28 Dec 2026 13:01:31 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18888364eaf.8.2026.12.28.13.01.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        bh=2pE9y9GOQit0Qr3Y+Frt7U0iZDN6RP9OQ2f8eP/McOg=;
+        b=ZL3I8FNCTS2nzhOYWXc4W3kfHEPYOvpE2CnYOOwtdBW2N2e+4/TrwTWaD3tFZo6Hjn
+         MumwQAuvGdSRyi9Nr1KgkqQtLI+OCbua4F7QLhDygY/kRuBY6YIUb4VVo7Hh2zKpYnk2
+         u/FIXiNHhaDqYRbdqIT86yO/qG1m0P3hlPAraUIMXwLnWCuRHBillxQAcV9b9E95t/r1
+         N0e0EcTtdHcuPCGLI+N2+k0HJNz9F6dkqHPNAPoNlZlC4f64b0//oBBDWVcRa/ECgwNk
+         LnsMLeZcaCWSLg9BBr8cVh8JUD71tOrEOH2BC2wDLK3pctaUjo7oHgtOcz7GiE03dU44
+         CrJQ==
+X-Forwarded-Encrypted: i=1; AL+hErGkdNlTPfGVQ2iuHd8KH0kpWZW6jCBR45leOOKj436kzF2PxHdh0tzn/LupCZiJ9LMRlwH0wsL7dU4WqUQeT3VM@lists.infradead.org
+X-Gm-Message-State: AB4q+uFrfmR3FwYwY/XnCSjDtBmMZyZImuUC9B45ldZYcd7JXXjlX2iI
+	Ns1zP5JTAHdyTGJiW+iAd80LpHy6KA5bCJQUj5TaIw5GYD5+jwMjSubGnDX4fw==
+X-Gm-Gg: AZFdTZfSAqZXYNjacZ9G0+vTl4mAZzF/zsXL/3KALIvxyTZ1tOT6ixYKrUKhTi/GcIs
+	c8raiwL4MTxOprwUcnVZWnmGja2vRwf9xNfk1QCH9XqLlvyfd3VY9DkyAQJkeszg/ypFj8GGp/t
+	u8NkHHnJWYiAXANNrNYiz39ApkDkps2XvR/RXQi8VbZNptY266aslyDztKo2tpo3ibg0+lyJmVl
+	+xfpgcF1Oon6Qh3HSScFqGhZYjBuV4XOvdzTYeYprR0XvRqTXZzBN0l/5xJaGuWPfGYL9tzksWC
+	3yfqh+YiJqTOIXirgYemt5RkfrYIKnaBIY8nHk4Ugdeh0KtW0uLDZSwZJbi/jnhPt3oU6+BpHww
+	4ha2bq8QIMFt/D6o81m5T4xZfYXUMH7gCP1HKBDAG8o17kt4k8j7TO5VFfTRoX0kXIA1BPxsXaJ
+	RuaUeRVflUozCtouJwmqKZ0lXIv+Afgd3ZesYQ886/k7/fVMpE6PXBCKgu6nCxOPUf1I4qmEa5m
+	cJSrYvmstvyWPnr/r7hODSkwqmncUQRY7LsfSy8+omn3NhNAWl8Sxt5KR8xv3EfqK1R0VVwJEAZ
+	JGVZI4zj/xCHm97TDkt9iMfa7xBHt1kvxBSPgEOM0+w4NjZvaoc2QQQ088zHdQt9yHo39TbZdKg
+	2/sGp9fZQgG9BiIL4P9aB97C1vMyt+RGkvcgyxL9JfvxS2ItpaJp0kJIQFP3T6e3e5lhEc8q7uV
+	3bSGCmg6x7LboHn+jUOz1qGql3qxkhrzH3+HRLLhHxQmiwOBM86+gHWuDqEkH/K1WKIt/Fqw8Bo
+	DSW
+X-Received: by 2002:a05:6820:f04:b0:71a:e389:925d with SMTP id 006d021491bc7-73ac7e903dcmr15722003eaf.74.1798491690157;
         Mon, 28 Dec 2026 13:01:30 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-732d3ee8ac4sm18888364eaf.8.2026.12.28.13.01.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 28 Dec 2026 13:01:29 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Mon, 28 Dec 2026 14:01:01 -0700
-Subject: [PATCH v6 5/8] dmaengine: sun4i: serialize IRQ handling with
- channel termination
+Date: Mon, 28 Dec 2026 14:01:00 -0700
+Subject: [PATCH v6 4/8] dmaengine: sun4i: cache cyclic residue outside the
+ channel lock
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-5-1d58e487b30a@gmail.com>
+Message-Id: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-4-1d58e487b30a@gmail.com>
 References: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
 In-Reply-To: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
@@ -97,8 +97,8 @@ Cc: dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_130132_108913_7250FB2D 
-X-CRM114-Status: GOOD (  19.09  )
+X-CRM114-CacheID: sfid-20261228_130131_495533_24807FA0 
+X-CRM114-Status: GOOD (  19.19  )
 X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-arm-kernel@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,104 +118,87 @@ X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIM_SIGNED,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An interrupt racing with termination can access a detached transfer.
-The half-transfer path reads the contract without locking, and the
-end-transfer path looks it up before taking the virtual channel lock.
-Termination also samples the physical channel before taking that lock
-and drops it between collecting descriptors and stopping the channel.
+When an audio client queries the position of a cyclic transfer,
+tx_status() walks the remaining promises under the virtual channel
+lock. The end-transfer interrupt handler needs the same lock to
+program the next transfer, so a longer list can delay the restart.
+The next patch extends this locking to half-transfer interrupts.
 
-Hold the virtual channel lock while stopping the physical channel and
-detaching the transfer. Take the same lock for both interrupt sources
-and check that the virtual channel still owns the physical channel
-and has work in progress before accessing the contract.
+Cache the number of bytes from the start of each promise to the end
+of the buffer when preparing the cyclic descriptor. In tx_status(),
+use the first remaining promise's cached count, substituting the
+hardware byte count for its full length only if it is active. This
+avoids the list walk and accounts for a short final promise.
 
-For cyclic audio transfers that pair two periods, the IRQ handler now
-takes the lock twice per pair instead of once. A half-transfer callback
-can therefore be delayed by a concurrent PCM position query. Caching
-the cyclic residue avoids the list walk, but the query still reads the
-hardware byte count under the lock. Taking the lock prevents
-termination from detaching the transfer between the ownership check
-and callback publication.
-
-Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on sun[457]i SoCs")
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/dma/sun4i-dma.c | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+ drivers/dma/sun4i-dma.c | 30 ++++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
 
 diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
-index 390d9943434c..d811feb5dd39 100644
+index 94f17ad15ba6..390d9943434c 100644
 --- a/drivers/dma/sun4i-dma.c
 +++ b/drivers/dma/sun4i-dma.c
-@@ -973,13 +973,12 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
- {
- 	struct sun4i_dma_dev *priv = to_sun4i_dma_dev(chan->device);
- 	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
--	struct sun4i_dma_pchan *pchan = vchan->pchan;
-+	struct sun4i_dma_pchan *pchan;
- 	LIST_HEAD(head);
- 	unsigned long flags;
+@@ -206,6 +206,8 @@ struct sun4i_dma_promise {
+ 	dma_addr_t			src;
+ 	dma_addr_t			dst;
+ 	size_t				len;
++	/* Bytes from the start of this promise to the end of the buffer. */
++	size_t				cyclic_residue;
+ 	struct list_head		list;
+ };
  
- 	spin_lock_irqsave(&vchan->vc.lock, flags);
--	vchan_get_all_descriptors(&vchan->vc, &head);
--	spin_unlock_irqrestore(&vchan->vc.lock, flags);
-+	pchan = vchan->pchan;
- 
- 	/*
- 	 * Clearing the configuration register will halt the pchan. Interrupts
-@@ -994,10 +993,12 @@ static int sun4i_dma_terminate_all(struct dma_chan *chan)
- 		release_pchan(priv, pchan);
- 	}
- 
--	spin_lock_irqsave(&vchan->vc.lock, flags);
- 	/* Clear these so the vchan is usable again */
- 	vchan->processing = NULL;
- 	vchan->pchan = NULL;
-+	vchan->contract = NULL;
-+
-+	vchan_get_all_descriptors(&vchan->vc, &head);
- 	spin_unlock_irqrestore(&vchan->vc.lock, flags);
- 
- 	vchan_dma_desc_free_list(&vchan->vc, &head);
-@@ -1138,6 +1139,12 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- 		vchan = READ_ONCE(pchan->vchan);
- 		if (!vchan) /* a terminated channel may still interrupt */
- 			continue;
-+
-+		spin_lock(&vchan->vc.lock);
-+		if (vchan->pchan != pchan || !vchan->processing) {
-+			spin_unlock(&vchan->vc.lock);
-+			continue;
-+		}
- 		contract = vchan->contract;
- 
- 		/*
-@@ -1145,8 +1152,6 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- 		 * interrupt (odd bit)
- 		 */
- 		if (bit & 1) {
--			spin_lock(&vchan->vc.lock);
--
- 			/*
- 			 * Move the promise into the completed list now that
- 			 * we're done with it
-@@ -1180,8 +1185,6 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- 				disableirqs |= BIT(bit);
- 				release_pchan(priv, pchan);
- 			}
--
--			spin_unlock(&vchan->vc.lock);
- 		} else {
- 			/* Half done interrupt */
- 			if (contract->is_cyclic)
-@@ -1189,6 +1192,7 @@ static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
- 			else
- 				disableirqs |= BIT(bit);
+@@ -860,6 +862,7 @@ sun4i_dma_prep_dma_cyclic(struct dma_chan *chan, dma_addr_t buf, size_t len,
+ 			return NULL;
  		}
-+		spin_unlock(&vchan->vc.lock);
- 	}
+ 		promise->cfg |= endpoints;
++		promise->cyclic_residue = len - offset;
  
- 	/* Disable the IRQs for events we handled */
+ 		/* Then add it to the contract */
+ 		list_add_tail(&promise->list, &contract->demands);
+@@ -1049,7 +1052,7 @@ static enum dma_status sun4i_dma_tx_status(struct dma_chan *chan,
+ 	struct sun4i_dma_vchan *vchan = to_sun4i_dma_vchan(chan);
+ 	struct sun4i_dma_pchan *pchan;
+ 	struct sun4i_dma_contract *contract;
+-	struct sun4i_dma_promise *promise;
++	struct sun4i_dma_promise *first, *promise;
+ 	struct virt_dma_desc *vd;
+ 	unsigned long flags;
+ 	enum dma_status ret;
+@@ -1065,19 +1068,22 @@ static enum dma_status sun4i_dma_tx_status(struct dma_chan *chan,
+ 		goto exit;
+ 	contract = to_sun4i_dma_contract(vd);
+ 
+-	list_for_each_entry(promise, &contract->demands, list)
+-		bytes += promise->len;
++	first = list_first_entry_or_null(&contract->demands,
++					 struct sun4i_dma_promise, list);
++	if (!first)
++		goto exit;
+ 
+-	/*
+-	 * The hardware is configured to return the remaining byte
+-	 * quantity. If possible, replace the first listed element's
+-	 * full size with the actual remaining amount
+-	 */
+-	promise = list_first_entry_or_null(&contract->demands,
+-					   struct sun4i_dma_promise, list);
++	if (contract->is_cyclic) {
++		bytes = first->cyclic_residue;
++	} else {
++		list_for_each_entry(promise, &contract->demands, list)
++			bytes += promise->len;
++	}
++
++	/* The hardware byte count belongs only to the active promise. */
+ 	pchan = vchan->pchan;
+-	if (promise && pchan && promise == vchan->processing) {
+-		bytes -= promise->len;
++	if (pchan && first == vchan->processing) {
++		bytes -= first->len;
+ 		if (pchan->is_dedicated)
+ 			bytes += readl(pchan->base + SUN4I_DDMA_BYTE_COUNT_REG);
+ 		else
 
 -- 
 2.53.0
